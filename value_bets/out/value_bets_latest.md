@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-11-29 03:00 IST
+# Cricket value bets - 2026-11-29 04:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 1551 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 442 prices
+- **smarkets**: ok, 510 prices
 - **feedl**: ok, 410 prices, 18 events
-- **feedk**: ok, 188 prices, 6 events
-- **feedj**: ok, 253 prices, 3 events
+- **feedk**: ok, 188 prices, 5 events
 - **feede**: ok, 446 prices, 15 events
+- **feedj**: ok, 253 prices, 3 events
 - **feedf**: ok, 472 prices, 8 events
-- **feedh**: ok, 1288 prices, 78 events
-- **feedi**: ok, 1390 prices, 60 events
+- **feedh**: ok, 1288 prices, 71 events
+- **feedi**: ok, 1432 prices, 60 events
 
-Matches starting in next 168h: **35**, markets priced: **445**, value bets: **4** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **35**, markets priced: **445**, value bets: **4** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -36,4 +36,4 @@ Matches starting in next 168h: **35**, markets priced: **445**, value bets: **4*
 
 Unmatched team names (add to mappings/teams.csv): Central Hinds (W) (female), Danube Titans (W) (female), Dolphins (W) (female), Dolphins (Women) (female), Dolphins (female), Easterns (male), Elite Cricket Academy (male), Fidelity Titans (W) (female), Garden Route Badgers (W) (female), Garden Route Badgers (female), Karnali Province (male), Kowloon Cricket Club (male), Lions (W) (female), Lions (Women) (female), Lions (female), Lumbini Province (male), Muscat Shaheens (W) (female), Muscat Thunders (W) (female), Nrna (male), South Western Districts (Women) (female), South Western Districts (male), Sunny 11 Pratishtan (male), Titans (W) (female), Titans (Women) (female), Titans (female), Tribhuwan Army Club (male)
 
-Runtime 177.8s. Snapshot: `odds_20261128T213036Z.jsonl.gz`
+Runtime 213.3s. Snapshot: `odds_20261128T223035Z.jsonl.gz`
