@@ -1,4 +1,69 @@
 {
- "generated_at_ist": "2026-11-29 00:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-11-29 01:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Desert Vipers|Gulf Giants|2026-11-29",
+   "match": "Desert Vipers vs Gulf Giants",
+   "start_utc": "2026-11-29T14:30:00Z",
+   "start_ist": "2026-11-29 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "Batter Total Match Fours",
+   "team_scope": "",
+   "selection": "LS Livingstone under 1.5",
+   "player_matched_as": "LS Livingstone",
+   "player_id": "50c6bc2b",
+   "player_team": "Gulf Giants",
+   "stat": "fours",
+   "inn": 0,
+   "line": 1.5,
+   "side": "under",
+   "best_odds": 1.8,
+   "best_source": "moviodds_bet365",
+   "effective_odds_after_commission": 1.8,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0794,
+   "implied_prob": 0.5556,
+   "fair_odds": 1.712,
+   "fair_prob": 0.584,
+   "model_prob": 0.6163,
+   "market_prob": 0.5575,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0511,
+   "edge_pct": 5.11,
+   "kelly_quarter_stake_pct": 1.6,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 62% vs market 56% for under 1.5 fours; form 1.5 fours/inn recency-weighted T20 (n_eff 82.7; last 5: 0, 0, 2, 0, 2), bats in 93% of games played; at Dubai International Cricket Stadium, Dubai: 12 inns avg 1.5; vs Desert Vipers: 2 inns avg 3.0; weather: cloud cover 81%",
+   "notes": "2 market source(s) for fair price; model 0.616 vs market 0.557; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting",
+   "model_detail": {
+    "n_eff": 82.7,
+    "expected": 1.61,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.926,
+    "venue_matched": "dubai international cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "ven_fours",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 70,
+    "cloud_pct": 81,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "4a9b130298b728db",
+   "alert_key": "male|Desert Vipers|Gulf Giants|2026-11-29|batter_fours||LS Livingstone under 1.5|1.5|under",
+   "alerted_at_ist": "2026-11-29 01:04 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
