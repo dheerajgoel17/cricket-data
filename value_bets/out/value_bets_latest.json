@@ -1,72 +1,72 @@
 {
- "generated_at_utc": "2026-11-28T19:30:37Z",
- "generated_at_ist": "2026-11-29 01:00 IST",
- "runtime_secs": 221.7,
+ "generated_at_utc": "2026-11-28T20:30:38Z",
+ "generated_at_ist": "2026-11-29 02:00 IST",
+ "runtime_secs": 240.7,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-11-28",
-  "commit": "5d70250e79"
+  "commit": "d6413ad5a9"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 1537,
-   "secs": 0.4
+   "rows": 1543,
+   "secs": 0.6
   },
   "feedg": {
    "status": "error",
    "reason": "HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
-   "secs": 1.7
+   "secs": 1.8
   },
   "smarkets": {
    "status": "ok",
-   "rows": 503,
-   "secs": 2.2
+   "rows": 543,
+   "secs": 3.0
   },
   "feedl": {
    "status": "ok",
    "rows": 412,
-   "secs": 11.3,
+   "secs": 13.3,
    "events": 21
   },
   "feedk": {
    "status": "ok",
    "rows": 188,
-   "secs": 15.4,
+   "secs": 15.8,
    "events": 6
   },
   "feede": {
    "status": "ok",
-   "rows": 410,
-   "secs": 36.4,
-   "events": 14
+   "rows": 446,
+   "secs": 40.8,
+   "events": 15
   },
   "feedf": {
    "status": "ok",
    "rows": 472,
-   "secs": 45.9,
+   "secs": 49.4,
    "events": 8
   },
   "feedj": {
    "status": "ok",
    "rows": 644,
-   "secs": 60.1,
+   "secs": 65.1,
    "events": 9
   },
   "feedh": {
    "status": "ok",
-   "rows": 1363,
-   "secs": 83.1,
-   "events": 80
+   "rows": 1508,
+   "secs": 91.8,
+   "events": 81
   },
   "feedi": {
    "status": "ok",
-   "rows": 1489,
-   "secs": 137.4,
+   "rows": 1370,
+   "secs": 157.4,
    "events": 63
   }
  },
- "snapshot": "odds_20261128T193037Z.jsonl.gz",
+ "snapshot": "odds_20261128T203038Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -148,51 +148,51 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 44,
-  "rows_in_window": 6941,
-  "selections_with_model": 2991,
-  "selections_with_market_fair": 3560,
-  "markets_in_window": 522,
-  "value_bets": 7,
+  "events_in_window": 41,
+  "rows_in_window": 7049,
+  "selections_with_model": 3019,
+  "selections_with_market_fair": 3465,
+  "markets_in_window": 509,
+  "value_bets": 6,
   "dropped_by_filter": {
-   "odds_range": 137,
-   "model_market_gap": 1582,
-   "rarely_selected": 4,
+   "odds_range": 152,
+   "model_market_gap": 1629,
+   "rarely_selected": 5,
    "market_disabled": 5,
-   "model_only_no_market": 160,
+   "model_only_no_market": 152,
    "model_disagrees": 4,
-   "top_wide_book": 2,
+   "top_wide_book": 1,
    "suspect_edge": 3,
-   "policy_max_odds": 6,
+   "policy_max_odds": 8,
    "policy_min_edge": 3,
-   "loose_name_match": 1,
+   "loose_name_match": 2,
    "small_sample": 1
   },
   "suspect_edges": 3,
-  "innings_milestones_unmodelled": 100,
+  "innings_milestones_unmodelled": 52,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 756,
+    "n_prices": 796,
     "mean_model_p": 0.058,
     "mean_market_p": 0.064,
-    "mean_logit_diff_model_minus_market": 0.271,
+    "mean_logit_diff_model_minus_market": 0.283,
     "mean_abs_logit_diff": 0.895,
-    "corr": 0.69
+    "corr": 0.692
    },
    "top_bowler_team": {
-    "n_prices": 453,
-    "mean_model_p": 0.109,
-    "mean_market_p": 0.102,
-    "mean_logit_diff_model_minus_market": 0.026,
-    "mean_abs_logit_diff": 0.388,
-    "corr": 0.62
+    "n_prices": 476,
+    "mean_model_p": 0.108,
+    "mean_market_p": 0.101,
+    "mean_logit_diff_model_minus_market": 0.023,
+    "mean_abs_logit_diff": 0.384,
+    "corr": 0.627
    },
    "batter_runs": {
-    "n_prices": 904,
+    "n_prices": 952,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.584,
+    "mean_abs_logit_diff": 0.563,
     "corr": 0.111
    },
    "batter_sixes": {
@@ -200,7 +200,7 @@
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.266,
+    "mean_abs_logit_diff": 0.267,
     "corr": 0.923
    },
    "batter_fours": {
@@ -208,7 +208,7 @@
     "mean_model_p": 0.499,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.004,
-    "mean_abs_logit_diff": 0.256,
+    "mean_abs_logit_diff": 0.254,
     "corr": 0.622
    },
    "bowler_wickets": {
@@ -216,57 +216,44 @@
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.25,
+    "mean_abs_logit_diff": 0.252,
     "corr": 0.958
    },
    "batter_milestone": {
-    "n_prices": 1060,
-    "mean_model_p": 0.437,
-    "mean_market_p": 0.456,
-    "mean_logit_diff_model_minus_market": -0.121,
-    "mean_abs_logit_diff": 0.727,
+    "n_prices": 1074,
+    "mean_model_p": 0.438,
+    "mean_market_p": 0.457,
+    "mean_logit_diff_model_minus_market": -0.12,
+    "mean_abs_logit_diff": 0.718,
     "corr": 0.979
    },
    "bowler_milestone": {
     "n_prices": 175,
     "mean_model_p": 0.198,
     "mean_market_p": 0.222,
-    "mean_logit_diff_model_minus_market": -0.276,
-    "mean_abs_logit_diff": 0.344,
+    "mean_logit_diff_model_minus_market": -0.281,
+    "mean_abs_logit_diff": 0.349,
     "corr": 0.989
    },
    "top_batter_match": {
-    "n_prices": 747,
+    "n_prices": 799,
     "mean_model_p": 0.018,
-    "mean_market_p": 0.032,
-    "mean_logit_diff_model_minus_market": -0.169,
-    "mean_abs_logit_diff": 1.076,
-    "corr": 0.517
+    "mean_market_p": 0.029,
+    "mean_logit_diff_model_minus_market": -0.153,
+    "mean_abs_logit_diff": 1.039,
+    "corr": 0.554
    },
    "top_bowler_match": {
-    "n_prices": 494,
-    "mean_model_p": 0.039,
-    "mean_market_p": 0.039,
-    "mean_logit_diff_model_minus_market": -0.008,
-    "mean_abs_logit_diff": 1.834,
-    "corr": 0.141
+    "n_prices": 557,
+    "mean_model_p": 0.038,
+    "mean_market_p": 0.037,
+    "mean_logit_diff_model_minus_market": 0.028,
+    "mean_abs_logit_diff": 1.861,
+    "corr": 0.256
    }
   }
  },
  "events_in_window": [
-  {
-   "event": "male|Otago Volts|Wellington Firebirds|2026-11-28",
-   "start_ist": "2026-11-29 02:42 IST",
-   "format": null,
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Otago Volts",
-    "Wellington Firebirds"
-   ],
-   "sources": [
-    "feedi_d"
-   ]
-  },
   {
    "event": "female|Canterbury|Wellington|2026-11-28",
    "start_ist": "2026-11-29 03:00 IST",
@@ -277,7 +264,6 @@
     "Wellington"
    ],
    "sources": [
-    "feedi_d",
     "feedj_d",
     "smarkets"
    ]
@@ -292,7 +278,6 @@
     "Northern Districts"
    ],
    "sources": [
-    "feedi_d",
     "feedj_d",
     "smarkets"
    ]
@@ -304,7 +289,6 @@
    "format_source": "name",
    "teams_matched": null,
    "sources": [
-    "feedi_d",
     "feedj_d",
     "smarkets"
    ]
@@ -343,32 +327,6 @@
    ],
    "sources": [
     "feedh_d"
-   ]
-  },
-  {
-   "event": "male|Auckland Aces|Canterbury|2026-11-28",
-   "start_ist": "2026-11-29 03:00 IST",
-   "format": null,
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Auckland Aces",
-    "Canterbury"
-   ],
-   "sources": [
-    "feedi_d"
-   ]
-  },
-  {
-   "event": "male|Central Stags|Northern Districts|2026-11-28",
-   "start_ist": "2026-11-29 03:00 IST",
-   "format": null,
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Central Stags",
-    "Northern Districts"
-   ],
-   "sources": [
-    "feedi_d"
    ]
   },
   {
@@ -698,7 +656,9 @@
     "Gulf Giants"
    ],
    "sources": [
+    "feede_lb",
     "feedf_p",
+    "feedh_d",
     "feedi_d",
     "feedk_leoal",
     "feedl",
@@ -1193,65 +1153,6 @@
     "cloud_pct": 10,
     "source": "Open-Meteo forecast"
    }
-  },
-  {
-   "event_key": "male|Desert Vipers|Gulf Giants|2026-11-29",
-   "match": "Desert Vipers vs Gulf Giants",
-   "start_utc": "2026-11-29T14:30:00Z",
-   "start_ist": "2026-11-29 20:00 IST",
-   "format": "T20",
-   "gender": "male",
-   "market_type": "batter_fours",
-   "market": "Batter Total Match Fours",
-   "team_scope": "",
-   "selection": "LS Livingstone under 1.5",
-   "player_matched_as": "LS Livingstone",
-   "player_id": "50c6bc2b",
-   "player_team": "Gulf Giants",
-   "stat": "fours",
-   "inn": 0,
-   "line": 1.5,
-   "side": "under",
-   "best_odds": 1.8,
-   "best_source": "moviodds_bet365",
-   "effective_odds_after_commission": 1.8,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0794,
-   "implied_prob": 0.5556,
-   "fair_odds": 1.712,
-   "fair_prob": 0.584,
-   "model_prob": 0.6163,
-   "market_prob": 0.5575,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0511,
-   "edge_pct": 5.11,
-   "kelly_quarter_stake_pct": 1.6,
-   "n_sources": 2,
-   "confidence": "medium",
-   "why": "Model 62% vs market 56% for under 1.5 fours; form 1.5 fours/inn recency-weighted T20 (n_eff 82.7; last 5: 0, 0, 2, 0, 2), bats in 93% of games played; at Dubai International Cricket Stadium, Dubai: 12 inns avg 1.5; vs Desert Vipers: 2 inns avg 3.0; weather: cloud cover 81%",
-   "notes": "2 market source(s) for fair price; model 0.616 vs market 0.557; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting",
-   "model_detail": {
-    "n_eff": 82.7,
-    "expected": 1.61,
-    "nb_alpha": 0.958,
-    "p_bats_or_bowls": 0.926,
-    "venue_matched": "dubai international cricket stadium",
-    "context_terms": [
-     "p_bat",
-     "env_fours",
-     "ven_fours",
-     "h2h_runs"
-    ]
-   },
-   "rain_risk": false,
-   "weather": {
-    "rain_prob_max_pct": 0,
-    "rain_mm_in_window": 0.0,
-    "humidity_pct": 70,
-    "cloud_pct": 81,
-    "source": "Open-Meteo forecast"
-   }
   }
  ],
  "suspect_not_alerted": [
@@ -1303,7 +1204,6 @@
  ],
  "unmatched_teams": [
   "Central Hinds (W) (female)",
-  "Central Hinds (Women) (female)",
   "Central Hinds (female)",
   "Central Hinds (male)",
   "Danube Titans (W) (female)",
@@ -1341,7 +1241,6 @@
   "A Selvaraj",
   "A Tarakhail",
   "A de Silva",
-  "Abby Elizabeth Treder",
   "Abby Fookes",
   "Abby McCissock",
   "Abby Treder",
@@ -1375,14 +1274,11 @@
   "Chloe Deerness",
   "Christopher Britz",
   "Ciara Elizabeth Hartland",
-  "Ciara Hartland",
   "Curtis Campher",
   "Devine",
   "Dewan Marais",
   "Divyaansh Saxena",
-  "Eden Carson",
   "Eden J Carson",
-  "Elizabeth Cohr",
   "Elizabeth Jaine Cohr",
   "Ella Drumm",
   "Ella GC Drumm",
@@ -1391,7 +1287,6 @@
   "Emma McLeod",
   "Emma Parker",
   "Eve Louise Meachen",
-  "Eve Meachen",
   "F Allen",
   "F Malik",
   "FH Allen",
@@ -1408,15 +1303,15 @@
   "Grace Foreman",
   "Grace Scrivens",
   "Hannah O'connor",
-  "Hannah O\u2019Connor",
   "Hannah Rowe",
   "Hannah Ryan",
   "Harper",
   "Harriet Cuttance",
-  "Henry Shipley",
   "I Ahmed",
   "I Khan",
   "I Mir",
+  "Imran",
+  "Imran Mir",
   "Isy Parry",
   "Izzy Fox",
   "J Rew",
@@ -1425,7 +1320,6 @@
   "James Rew",
   "James Vince",
   "Jessica Brooke Ogden",
-  "Jessica Ogden",
   "Jessica Smith",
   "Jessie Hollard",
   "Jurie Snyman",
@@ -1435,7 +1329,6 @@
   "KarthikB Nair",
   "Kat Thomas",
   "Kate Gaging",
-  "Kerry Anne Tomlinson",
   "Kerry-Anne Tomlinson",
   "Khalil Gurbaz",
   "Kira Meghan Chathli",
@@ -1446,7 +1339,6 @@
   "LK Hamilton",
   "Lauren Smith",
   "Linsey Smith",
-  "Louisa Kotkamp",
   "Lousia Kotkamp",
   "Lucy Hamilton",
   "M Bhavsar",
@@ -1464,7 +1356,6 @@
   "Mignon du Preez",
   "Mikayla Friday",
   "Mohammad Imran",
-  "Mohammad Saleem",
   "Mohammad Saqib",
   "N Aziz",
   "N Keswani",
@@ -1486,7 +1377,6 @@
   "Rishika Jaswal",
   "Ronan Hermann",
   "Rosemary Mair",
-  "Ryan Tsourgas",
   "S Ashraf",
   "S Ranjane",
   "S Safi",
@@ -1531,8 +1421,10 @@
   "Wengappuli Achchilage Dulaj Samuditha",
   "WengappuliAchchilageDulaj Samuditha",
   "Wolvaardt",
-  "Yasa Cullen",
-  "Yasir Ali"
+  "Yasir Ali",
+  "Yasmeen Kareem",
+  "Yssa Cullen",
+  "van Beek,Logan"
  ],
  "unmatched_players_detail": {
   "LK Hamilton": [
@@ -2054,11 +1946,6 @@
     "match": "Wellington Blaze vs Canterbury Magicians",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Neha Ramanathan": [
@@ -2070,11 +1957,6 @@
    {
     "match": "Wellington Blaze vs Canterbury Magicians",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2088,11 +1970,6 @@
     "match": "Wellington Blaze vs Canterbury Magicians",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Emma Parker": [
@@ -2104,11 +1981,6 @@
    {
     "match": "Wellington Blaze vs Canterbury Magicians",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2141,11 +2013,6 @@
     "match": "Wellington Blaze vs Canterbury Magicians",
     "competition": "One Day Competition, Women",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Izzy Fox": [
@@ -2157,11 +2024,6 @@
    {
     "match": "Wellington Blaze vs Canterbury Magicians",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2175,11 +2037,6 @@
     "match": "Wellington Blaze vs Canterbury Magicians",
     "competition": "One Day Competition, Women",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Samantha Borcoski": [
@@ -2191,11 +2048,6 @@
    {
     "match": "Wellington Blaze vs Canterbury Magicians",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2245,11 +2097,6 @@
     "match": "Northern Districts vs Auckland Hearts",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Northern Districts (Women) vs Auckland Hearts (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Kat Thomas": [
@@ -2261,11 +2108,6 @@
    {
     "match": "Northern Districts vs Auckland Hearts",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Northern Districts (Women) vs Auckland Hearts (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2279,11 +2121,6 @@
     "match": "Northern Districts vs Auckland Hearts",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Northern Districts (Women) vs Auckland Hearts (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Anika Tauwhare": [
@@ -2295,11 +2132,6 @@
    {
     "match": "Northern Districts vs Auckland Hearts",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Northern Districts (Women) vs Auckland Hearts (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2325,11 +2157,6 @@
     "match": "Northern Districts vs Auckland Hearts",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Northern Districts (Women) vs Auckland Hearts (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Cate Pedersen": [
@@ -2341,11 +2168,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": "One Day Competition, Women",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2371,11 +2193,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": "One Day Competition, Women",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Flora Devonshire": [
@@ -2387,11 +2204,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": "One Day Competition, Women",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2405,11 +2217,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": "One Day Competition, Women",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Grace Foreman": [
@@ -2422,11 +2229,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Hannah Rowe": [
@@ -2438,11 +2240,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2468,11 +2265,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Kate Gaging": [
@@ -2484,11 +2276,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2514,11 +2301,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Yasmeen Kareem": [
@@ -2542,11 +2324,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2572,11 +2349,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Ashtuti Kumar": [
@@ -2588,11 +2360,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2606,11 +2373,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Anna Browning": [
@@ -2622,11 +2384,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": "One Day Competition, Women",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2640,11 +2397,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": "One Day Competition, Women",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Chloe Deerness": [
@@ -2656,11 +2408,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2686,11 +2433,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Gemma Burleigh": [
@@ -2703,11 +2445,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Georgie McEwan": [
@@ -2719,11 +2456,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2749,11 +2481,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Lousia Kotkamp": [
@@ -2778,11 +2505,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Polly Inglis": [
@@ -2794,11 +2516,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2812,11 +2529,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": "One Day Competition, Women",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Suzie Bates": [
@@ -2829,11 +2541,6 @@
     "match": "Central Hinds vs Otago Sparks",
     "competition": "One Day Competition, Women",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Abby Fookes": [
@@ -2845,11 +2552,6 @@
    {
     "match": "Central Hinds vs Otago Sparks",
     "competition": " /  / ",
-    "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-11-28T21:30:00Z"
    }
   ],
@@ -2980,7 +2682,28 @@
     "start": "2026-11-29T10:00:00Z"
    }
   ],
-  "J Rew": [
+  "Alick Athanaze": [
+   {
+    "match": "Desert Vipers vs Gulf Giants",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T14:30:00Z"
+   }
+  ],
+  "Curtis Campher": [
+   {
+    "match": "Desert Vipers vs Gulf Giants",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T14:30:00Z"
+   }
+  ],
+  "Imran": [
+   {
+    "match": "Desert Vipers vs Gulf Giants",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T14:30:00Z"
+   }
+  ],
+  "G Linde": [
    {
     "match": "Abu Dhabi Knight Riders vs Sharjah",
     "competition": "",
@@ -2994,13 +2717,6 @@
     "start": "2026-11-29T10:00:00Z"
    }
   ],
-  "A Naseer": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah",
-    "competition": "",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
   "R Gleeson": [
    {
     "match": "Abu Dhabi Knight Riders vs Sharjah",
@@ -3008,7 +2724,7 @@
     "start": "2026-11-29T10:00:00Z"
    }
   ],
-  "G Linde": [
+  "A Naseer": [
    {
     "match": "Abu Dhabi Knight Riders vs Sharjah",
     "competition": "",
@@ -3022,7 +2738,7 @@
     "start": "2026-11-29T10:00:00Z"
    }
   ],
-  "PaulIan Walter": [
+  "J Rew": [
    {
     "match": "Abu Dhabi Knight Riders vs Sharjah",
     "competition": "",
@@ -3036,11 +2752,32 @@
     "start": "2026-11-29T10:00:00Z"
    }
   ],
+  "PaulIan Walter": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah",
+    "competition": "",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
   "B Berry": [
    {
     "match": "Brisbane Heat (Wom) vs Perth Scorchers (Wom)",
     "competition": "",
     "start": "2026-11-29T01:00:00Z"
+   }
+  ],
+  "Wali Muhammad": [
+   {
+    "match": "Desert Vipers vs Gulf Giants",
+    "competition": "",
+    "start": "2026-11-29T14:30:00Z"
+   }
+  ],
+  "Abdullah Ahmadzai": [
+   {
+    "match": "Desert Vipers vs Gulf Giants",
+    "competition": "",
+    "start": "2026-11-29T14:30:00Z"
    }
   ],
   "WanujaSahan Kumara": [
@@ -3064,32 +2801,18 @@
     "start": "2026-11-29T10:00:00Z"
    }
   ],
-  "Wali Muhammad": [
+  "KarthikB Nair": [
    {
-    "match": "Desert Vipers vs Gulf Giants",
+    "match": "Kerala vs Vidarbha CT",
     "competition": "",
-    "start": "2026-11-29T14:30:00Z"
+    "start": "2026-11-30T05:30:00Z"
    }
   ],
-  "Mohammad Saleem": [
+  "SharafuddeenN M": [
    {
-    "match": "Desert Vipers vs Gulf Giants",
+    "match": "Kerala vs Vidarbha CT",
     "competition": "",
-    "start": "2026-11-29T14:30:00Z"
-   }
-  ],
-  "Abdullah Ahmadzai": [
-   {
-    "match": "Desert Vipers vs Gulf Giants",
-    "competition": "",
-    "start": "2026-11-29T14:30:00Z"
-   }
-  ],
-  "Curtis Campher": [
-   {
-    "match": "Desert Vipers vs Gulf Giants",
-    "competition": "",
-    "start": "2026-11-29T14:30:00Z"
+    "start": "2026-11-30T05:30:00Z"
    }
   ],
   "Vignesh Puthur": [
@@ -3101,20 +2824,6 @@
    {
     "match": "Kerala vs Vidarbha",
     "competition": " /  / ",
-    "start": "2026-11-30T05:30:00Z"
-   }
-  ],
-  "SharafuddeenN M": [
-   {
-    "match": "Kerala vs Vidarbha CT",
-    "competition": "",
-    "start": "2026-11-30T05:30:00Z"
-   }
-  ],
-  "KarthikB Nair": [
-   {
-    "match": "Kerala vs Vidarbha CT",
-    "competition": "",
     "start": "2026-11-30T05:30:00Z"
    }
   ],
@@ -3388,11 +3097,6 @@
     "match": "Northern Brave vs Auckland Hearts",
     "competition": "One Day Competition, Women",
     "start": "2026-11-28T21:30:00Z"
-   },
-   {
-    "match": "Northern Districts (Women) vs Auckland Hearts (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
    }
   ],
   "Tristan Janse van Rensburg": [
@@ -3631,7 +3335,7 @@
     "start": "2026-11-29T10:00:00Z"
    }
   ],
-  "Alick Athanaze": [
+  "Imran Mir": [
    {
     "match": "Desert Vipers vs Gulf Giants",
     "competition": "UAE. International League T20",
@@ -3650,97 +3354,6 @@
     "match": "South Western Districts (Women) vs Lions (Women)",
     "competition": "CSA Pro20. Women",
     "start": "2026-11-29T08:00:00Z"
-   }
-  ],
-  "Yaz Kareem": [
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Jessica Ogden": [
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Abby Elizabeth Treder": [
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Elizabeth Cohr": [
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Kerry Anne Tomlinson": [
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Eden Carson": [
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Louisa Kotkamp": [
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Hannah O\u2019Connor": [
-   {
-    "match": "Central Hinds (Women) vs Otago Sparks (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Eve Meachen": [
-   {
-    "match": "Northern Districts (Women) vs Auckland Hearts (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Ciara Hartland": [
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Yasa Cullen": [
-   {
-    "match": "Wellington Blaze (Women) vs Canterbury Magicians (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-11-28T21:30:00Z"
-   }
-  ],
-  "Henry Shipley": [
-   {
-    "match": "Otago Volts vs Wellington Firebirds",
-    "competition": "New Zealand. Plunket Shield",
-    "start": "2026-11-28T21:12:00Z"
-   }
-  ],
-  "Ryan Tsourgas": [
-   {
-    "match": "Otago Volts vs Wellington Firebirds",
-    "competition": "New Zealand. Plunket Shield",
-    "start": "2026-11-28T21:12:00Z"
    }
   ]
  },
@@ -3867,32 +3480,32 @@
   }
  },
  "log": [
-  "[01:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[01:00 IST] history: 24361 matches, last 2026-11-28, players 439979",
-  "[01:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1537, 'secs': 0.4}",
-  "[01:03 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.7}",
-  "[01:03 IST] source smarkets: {'status': 'ok', 'rows': 503, 'secs': 2.2}",
-  "[01:03 IST] source feedl: {'status': 'ok', 'rows': 412, 'secs': 11.3, 'events': 21}",
-  "[01:03 IST] source feedk: {'status': 'ok', 'rows': 188, 'secs': 15.4, 'events': 6}",
-  "[01:03 IST] source feede: {'status': 'ok', 'rows': 410, 'secs': 36.4, 'events': 14}",
-  "[01:03 IST] source feedf: {'status': 'ok', 'rows': 472, 'secs': 45.9, 'events': 8}",
-  "[01:03 IST] source feedj: {'status': 'ok', 'rows': 644, 'secs': 60.1, 'events': 9}",
-  "[01:03 IST] source feedh: {'status': 'ok', 'rows': 1363, 'secs': 83.1, 'events': 80}",
-  "[01:03 IST] source feedi: {'status': 'ok', 'rows': 1489, 'secs': 137.4, 'events': 63}",
-  "[01:03 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[01:03 IST] 67 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[01:03 IST] 156 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[01:03 IST] 100 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[01:03 IST] name map: Eastern Storm vs Northern Cape -> Eastern Storm vs Northern Cape Heat (2026-11-29T08:00:00Z)",
-  "[01:03 IST] name map: Abu Dhabi Knight Riders vs Sharjah Warriors -> Abu Dhabi Knight Riders vs Sharjah Warriorz (2026-11-29T10:00:00Z)",
-  "[01:03 IST] name map: Easterns vs Northern Cape -> Eastern Storm vs Northern Cape Heat (2026-11-29T08:00:00Z)",
-  "[01:03 IST] name map: Abu Dhabi Knight Riders vs Sharjah -> Abu Dhabi Knight Riders vs Sharjah Warriorz (2026-11-29T10:00:00Z)",
-  "[01:03 IST] name map: Kerala vs Vidarbha CT -> Kerala vs Vidarbha (2026-11-30T05:30:00Z)",
-  "[01:03 IST] held back 32 player and 13 fancy lines first priced after their match started (not pre-match prices)",
-  "[01:03 IST] book lines: 556 player lines from 8 source(s)",
-  "[01:03 IST] 56 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[01:04 IST] weather: forecasts for 10 events, 0 failed",
-  "[01:04 IST] prop model: 1653 prop selections modelled, 536 milestone ladder prices anchored to O/U",
-  "[01:04 IST] ledger upsert model: {'upserted': 7, 'skipped_settled': 0}"
+  "[02:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[02:00 IST] history: 24362 matches, last 2026-11-28, players 440003",
+  "[02:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1543, 'secs': 0.6}",
+  "[02:03 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.8}",
+  "[02:03 IST] source smarkets: {'status': 'ok', 'rows': 543, 'secs': 3.0}",
+  "[02:03 IST] source feedl: {'status': 'ok', 'rows': 412, 'secs': 13.3, 'events': 21}",
+  "[02:03 IST] source feedk: {'status': 'ok', 'rows': 188, 'secs': 15.8, 'events': 6}",
+  "[02:03 IST] source feede: {'status': 'ok', 'rows': 446, 'secs': 40.8, 'events': 15}",
+  "[02:03 IST] source feedf: {'status': 'ok', 'rows': 472, 'secs': 49.4, 'events': 8}",
+  "[02:03 IST] source feedj: {'status': 'ok', 'rows': 644, 'secs': 65.1, 'events': 9}",
+  "[02:03 IST] source feedh: {'status': 'ok', 'rows': 1508, 'secs': 91.8, 'events': 81}",
+  "[02:03 IST] source feedi: {'status': 'ok', 'rows': 1370, 'secs': 157.4, 'events': 63}",
+  "[02:03 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[02:03 IST] 67 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[02:03 IST] 108 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[02:03 IST] 52 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[02:03 IST] name map: Eastern Storm vs Northern Cape -> Eastern Storm vs Northern Cape Heat (2026-11-29T08:00:00Z)",
+  "[02:03 IST] name map: Abu Dhabi Knight Riders vs Sharjah Warriors -> Abu Dhabi Knight Riders vs Sharjah Warriorz (2026-11-29T10:00:00Z)",
+  "[02:03 IST] name map: Easterns vs Northern Cape -> Eastern Storm vs Northern Cape Heat (2026-11-29T08:00:00Z)",
+  "[02:03 IST] name map: Abu Dhabi Knight Riders vs Sharjah -> Abu Dhabi Knight Riders vs Sharjah Warriorz (2026-11-29T10:00:00Z)",
+  "[02:03 IST] name map: Kerala vs Vidarbha CT -> Kerala vs Vidarbha (2026-11-30T05:30:00Z)",
+  "[02:03 IST] held back 32 player and 13 fancy lines first priced after their match started (not pre-match prices)",
+  "[02:03 IST] book lines: 552 player lines from 8 source(s)",
+  "[02:03 IST] 56 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[02:04 IST] weather: forecasts for 10 events, 0 failed",
+  "[02:04 IST] prop model: 1641 prop selections modelled, 536 milestone ladder prices anchored to O/U",
+  "[02:04 IST] ledger upsert model: {'upserted': 6, 'skipped_settled': 0}"
  ]
 }
