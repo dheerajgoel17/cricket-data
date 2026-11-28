@@ -1,16 +1,16 @@
-# Cricket value bets - 2026-11-28 18:57 IST
+# Cricket value bets - 2026-11-28 19:06 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1595 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 558 prices
+- **moviodds_bet365**: ok, 1599 prices
+- **smarkets**: ok, 550 prices
 - **feedl**: ok, 506 prices, 17 events
 - **feedk**: ok, 188 prices, 6 events
 - **feede**: ok, 414 prices, 12 events
-- **feedf**: ok, 410 prices, 7 events
-- **feedj**: ok, 593 prices, 8 events
+- **feedf**: ok, 402 prices, 7 events
+- **feedj**: ok, 739 prices, 10 events
 - **feedh**: ok, 1488 prices, 57 events
 - **feedi**: ok, 1521 prices, 55 events
 
@@ -45,4 +45,4 @@ Matches starting in next 168h: **32**, markets priced: **497**, value bets: **7*
 
 Unmatched team names (add to mappings/teams.csv): Central Hinds (W) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds (male), Danube Titans (W) (female), Elite Cricket Academy (male), Garden Route Badgers (W) (female), Lions (W) (female), Muscat Shaheens (W) (female), Sunny 11 Pratishtan (male)
 
-Runtime 237.2s. Snapshot: `odds_20261128T132732Z.jsonl.gz`
+Runtime 238.3s. Snapshot: `odds_20261128T133642Z.jsonl.gz`
