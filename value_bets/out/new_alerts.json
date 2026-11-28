@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-11-29 02:44 IST",
- "alerts": []
+ "generated_at_ist": "2026-11-29 03:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Abu Dhabi Knight Riders|Sharjah Warriorz|2026-11-29",
+   "match": "Abu Dhabi Knight Riders vs Sharjah Warriorz",
+   "start_utc": "2026-11-29T10:00:00Z",
+   "start_ist": "2026-11-29 15:30 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_sixes",
+   "market": "Batsman Total Match Sixes",
+   "team_scope": "",
+   "selection": "TL Seifert under 0.5",
+   "player_matched_as": "Tim Seifert",
+   "player_id": "4663bd23",
+   "player_team": "Sharjah Warriorz",
+   "stat": "sixes",
+   "inn": 0,
+   "line": 0.5,
+   "side": "under",
+   "best_odds": 2.75,
+   "best_source": "moviodds_bet365",
+   "effective_odds_after_commission": 2.75,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0779,
+   "implied_prob": 0.3636,
+   "fair_odds": 2.513,
+   "fair_prob": 0.398,
+   "model_prob": 0.405,
+   "market_prob": 0.3923,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0945,
+   "edge_pct": 9.45,
+   "kelly_quarter_stake_pct": 1.35,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 41% vs market 39% for under 0.5 sixes; form 1.5 sixes/inn recency-weighted T20 (n_eff 99.2; last 5: 5, 1, 2, 5, 0), bats in 96% of games played; vs Abu Dhabi Knight Riders: 1 inns avg 1.0; context adj: venue environment +25%",
+   "notes": "2 market source(s) for fair price; model 0.405 vs market 0.392; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting",
+   "model_detail": {
+    "n_eff": 99.2,
+    "expected": 1.96,
+    "nb_alpha": 1.536,
+    "p_bats_or_bowls": 0.963,
+    "venue_matched": "zayed cricket stadium",
+    "context_terms": [
+     "env_sixes",
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 16,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 48,
+    "cloud_pct": 14,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "e97985db096808f3",
+   "alert_key": "male|Abu Dhabi Knight Riders|Sharjah Warriorz|2026-11-29|batter_sixes||TL Seifert under 0.5|0.5|under",
+   "alerted_at_ist": "2026-11-29 03:03 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }

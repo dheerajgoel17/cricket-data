@@ -63,5 +63,10 @@
   "edge": 0.0511,
   "start_utc": "2026-11-29T14:30:00Z",
   "alerted_at": "2026-11-28T19:34:17.090524+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Sharjah Warriorz|2026-11-29|batter_sixes||TL Seifert under 0.5|0.5|under": {
+  "edge": 0.0945,
+  "start_utc": "2026-11-29T10:00:00Z",
+  "alerted_at": "2026-11-28T21:33:33.728047+00:00"
  }
 }
