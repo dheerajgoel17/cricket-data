@@ -1,72 +1,72 @@
 {
- "generated_at_utc": "2026-11-28T17:30:40Z",
- "generated_at_ist": "2026-11-28 23:00 IST",
- "runtime_secs": 258.0,
+ "generated_at_utc": "2026-11-28T18:30:34Z",
+ "generated_at_ist": "2026-11-29 00:00 IST",
+ "runtime_secs": 243.3,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-11-28",
-  "commit": "4abd5ed36f"
+  "commit": "6d1663a2b9"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 1292,
-   "secs": 1.2
+   "rows": 1290,
+   "secs": 0.6
   },
   "feedg": {
    "status": "error",
    "reason": "HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
-   "secs": 1.9
+   "secs": 1.8
   },
   "smarkets": {
    "status": "ok",
-   "rows": 539,
-   "secs": 3.0
+   "rows": 499,
+   "secs": 3.1
   },
   "feedl": {
    "status": "ok",
    "rows": 382,
-   "secs": 11.6,
-   "events": 18
+   "secs": 10.9,
+   "events": 20
   },
   "feedk": {
    "status": "ok",
    "rows": 156,
-   "secs": 14.3,
+   "secs": 13.8,
    "events": 5
   },
   "feede": {
    "status": "ok",
-   "rows": 394,
-   "secs": 33.5,
-   "events": 12
+   "rows": 410,
+   "secs": 37.5,
+   "events": 14
   },
   "feedf": {
    "status": "ok",
-   "rows": 366,
-   "secs": 49.6,
+   "rows": 422,
+   "secs": 52.0,
    "events": 8
   },
   "feedj": {
    "status": "ok",
-   "rows": 642,
-   "secs": 62.4,
+   "rows": 644,
+   "secs": 59.5,
    "events": 9
   },
   "feedh": {
    "status": "ok",
-   "rows": 1335,
-   "secs": 96.0,
-   "events": 73
+   "rows": 1363,
+   "secs": 93.5,
+   "events": 80
   },
   "feedi": {
    "status": "ok",
-   "rows": 1366,
-   "secs": 171.7,
-   "events": 61
+   "rows": 1370,
+   "secs": 163.4,
+   "events": 63
   }
  },
- "snapshot": "odds_20261128T173040Z.jsonl.gz",
+ "snapshot": "odds_20261128T183034Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -148,58 +148,58 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 40,
-  "rows_in_window": 6355,
-  "selections_with_model": 2645,
-  "selections_with_market_fair": 3172,
-  "markets_in_window": 462,
+  "events_in_window": 43,
+  "rows_in_window": 6459,
+  "selections_with_model": 2683,
+  "selections_with_market_fair": 3246,
+  "markets_in_window": 468,
   "value_bets": 6,
   "dropped_by_filter": {
-   "odds_range": 125,
-   "model_market_gap": 1481,
+   "odds_range": 127,
+   "model_market_gap": 1543,
    "rarely_selected": 3,
-   "market_disabled": 4,
-   "model_only_no_market": 148,
+   "market_disabled": 5,
+   "model_only_no_market": 152,
    "top_wide_book": 1,
    "suspect_edge": 3,
    "policy_max_odds": 2,
    "policy_min_edge": 3,
-   "model_disagrees": 2,
+   "model_disagrees": 1,
    "small_sample": 1
   },
   "suspect_edges": 3,
   "innings_milestones_unmodelled": 100,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 693,
-    "mean_model_p": 0.058,
-    "mean_market_p": 0.064,
-    "mean_logit_diff_model_minus_market": 0.26,
-    "mean_abs_logit_diff": 0.883,
-    "corr": 0.689
+    "n_prices": 723,
+    "mean_model_p": 0.059,
+    "mean_market_p": 0.065,
+    "mean_logit_diff_model_minus_market": 0.283,
+    "mean_abs_logit_diff": 0.898,
+    "corr": 0.686
    },
    "top_bowler_team": {
-    "n_prices": 402,
+    "n_prices": 403,
     "mean_model_p": 0.11,
-    "mean_market_p": 0.105,
-    "mean_logit_diff_model_minus_market": 0.015,
-    "mean_abs_logit_diff": 0.388,
-    "corr": 0.587
+    "mean_market_p": 0.104,
+    "mean_logit_diff_model_minus_market": 0.019,
+    "mean_abs_logit_diff": 0.391,
+    "corr": 0.588
    },
    "batter_runs": {
-    "n_prices": 836,
+    "n_prices": 850,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.601,
-    "corr": 0.107
+    "mean_abs_logit_diff": 0.611,
+    "corr": 0.105
    },
    "batter_sixes": {
     "n_prices": 198,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.278,
+    "mean_abs_logit_diff": 0.279,
     "corr": 0.93
    },
    "batter_fours": {
@@ -207,23 +207,23 @@
     "mean_model_p": 0.499,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.005,
-    "mean_abs_logit_diff": 0.256,
-    "corr": 0.592
+    "mean_abs_logit_diff": 0.258,
+    "corr": 0.593
    },
    "bowler_wickets": {
-    "n_prices": 100,
+    "n_prices": 114,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.232,
-    "corr": 0.962
+    "mean_abs_logit_diff": 0.242,
+    "corr": 0.958
    },
    "batter_milestone": {
-    "n_prices": 903,
-    "mean_model_p": 0.436,
-    "mean_market_p": 0.457,
-    "mean_logit_diff_model_minus_market": -0.133,
-    "mean_abs_logit_diff": 0.71,
+    "n_prices": 931,
+    "mean_model_p": 0.438,
+    "mean_market_p": 0.458,
+    "mean_logit_diff_model_minus_market": -0.129,
+    "mean_abs_logit_diff": 0.784,
     "corr": 0.979
    },
    "bowler_milestone": {
@@ -238,17 +238,17 @@
     "n_prices": 746,
     "mean_model_p": 0.017,
     "mean_market_p": 0.031,
-    "mean_logit_diff_model_minus_market": -0.184,
-    "mean_abs_logit_diff": 1.08,
-    "corr": 0.501
+    "mean_logit_diff_model_minus_market": -0.187,
+    "mean_abs_logit_diff": 1.082,
+    "corr": 0.504
    },
    "top_bowler_match": {
     "n_prices": 472,
     "mean_model_p": 0.039,
     "mean_market_p": 0.038,
-    "mean_logit_diff_model_minus_market": 0.001,
-    "mean_abs_logit_diff": 1.805,
-    "corr": 0.222
+    "mean_logit_diff_model_minus_market": 0.013,
+    "mean_abs_logit_diff": 1.791,
+    "corr": 0.224
    }
   }
  },
@@ -482,19 +482,6 @@
    ]
   },
   {
-   "event": "male|Dolphins|Warriors|2026-11-29",
-   "start_ist": "2026-11-29 12:30 IST",
-   "format": null,
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Dolphins",
-    "Warriors"
-   ],
-   "sources": [
-    "feedi_d"
-   ]
-  },
-  {
    "event": "male|nrna|tribhuwan army club|2026-11-29",
    "start_ist": "2026-11-29 12:45 IST",
    "format": null,
@@ -546,6 +533,7 @@
    "format_source": "name",
    "teams_matched": null,
    "sources": [
+    "feede_lb",
     "moviodds_bet365",
     "smarkets"
    ]
@@ -560,9 +548,40 @@
     "Northern Cape Heat"
    ],
    "sources": [
+    "feedf_p",
     "feedj_d",
     "moviodds_bet365",
     "smarkets"
+   ]
+  },
+  {
+   "event": "male|Lions|south western districts|2026-11-29",
+   "start_ist": "2026-11-29 13:30 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feedh_d"
+   ]
+  },
+  {
+   "event": "male|Northern Cape Heat|easterns|2026-11-29",
+   "start_ist": "2026-11-29 13:30 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feedh_d"
+   ]
+  },
+  {
+   "event": "female|lions|south western districts|2026-11-29",
+   "start_ist": "2026-11-29 13:30 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feedi_d"
    ]
   },
   {
@@ -795,6 +814,19 @@
    ]
   },
   {
+   "event": "female|England U19-Women|India U19-Women|2026-12-01",
+   "start_ist": "2026-12-01 18:00 IST",
+   "format": "T20",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "England U19-Women",
+    "India U19-Women"
+   ],
+   "sources": [
+    "moviodds_bet365"
+   ]
+  },
+  {
    "event": "female|England|India|2026-12-01",
    "start_ist": "2026-12-01 18:00 IST",
    "format": "T20",
@@ -936,18 +968,18 @@
    "back_liquidity": null,
    "overround": 0.0726,
    "implied_prob": 0.2105,
-   "fair_odds": 4.264,
-   "fair_prob": 0.2345,
+   "fair_odds": 4.314,
+   "fair_prob": 0.2318,
    "model_prob": 0.2199,
-   "market_prob": 0.2465,
+   "market_prob": 0.2415,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.114,
-   "edge_pct": 11.4,
-   "kelly_quarter_stake_pct": 0.76,
+   "edge": 0.1011,
+   "edge_pct": 10.11,
+   "kelly_quarter_stake_pct": 0.67,
    "n_sources": 7,
    "confidence": "medium",
-   "why": "Model 22% vs market 25% for 50+ runs; form 30.1 runs/inn recency-weighted T20 (n_eff 35.1; last 5: 32, 85, 10, 13, 21), bats in 98% of games played; vs Australia: 3 inns avg 42.3; weather: rain chance up to 41%, high humidity 91%",
-   "notes": "7 market source(s) for fair price; model 0.220 vs market 0.246; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "why": "Model 22% vs market 24% for 50+ runs; form 30.1 runs/inn recency-weighted T20 (n_eff 35.1; last 5: 32, 85, 10, 13, 21), bats in 98% of games played; vs Australia: 3 inns avg 42.3; weather: rain chance up to 41%, high humidity 91%",
+   "notes": "7 market source(s) for fair price; model 0.220 vs market 0.242; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
    "model_detail": {
     "n_eff": 35.1,
     "expected": 32.71,
@@ -1200,16 +1232,22 @@
   "Dolphins (W) (female)",
   "Dolphins (Women) (female)",
   "Dolphins (female)",
+  "Easterns (male)",
   "Elite Cricket Academy (male)",
   "Fidelity Titans (W) (female)",
   "Garden Route Badgers (W) (female)",
+  "Garden Route Badgers (female)",
   "Karnali Province (male)",
   "Kowloon Cricket Club (male)",
   "Lions (W) (female)",
+  "Lions (Women) (female)",
+  "Lions (female)",
   "Lumbini Province (male)",
   "Muscat Shaheens (W) (female)",
   "Muscat Thunders (W) (female)",
   "Nrna (male)",
+  "South Western Districts (Women) (female)",
+  "South Western Districts (male)",
   "Sunny 11 Pratishtan (male)",
   "Titans (W) (female)",
   "Titans (Women) (female)",
@@ -1235,6 +1273,7 @@
   "Anna Browning",
   "Anne Bosch",
   "Anneke Bosch",
+  "Annerie Dercksen",
   "Anvi Verma",
   "Arun Selvaraj",
   "Ashraf Sharafuddin",
@@ -1242,16 +1281,20 @@
   "Ayush Doseja",
   "B Berry",
   "B.Munish Varma",
+  "Babette de Leede",
   "Banton",
   "Bella James",
   "Biju Narayanan",
+  "Blake Simpson",
   "Bonnie Berry",
   "Cate Pedersen",
   "Chamari Athapaththu",
   "Chloe Deerness",
+  "Christopher Britz",
   "Ciara Elizabeth Hartland",
   "Ciara Hartland",
   "Devine",
+  "Dewan Marais",
   "Divyaansh Saxena",
   "Eden Carson",
   "Eden J Carson",
@@ -1298,7 +1341,9 @@
   "Jessica Ogden",
   "Jessica Smith",
   "Jessie Hollard",
+  "Jurie Snyman",
   "K Gurbaz",
+  "Kabelo Walter Sekhukhune",
   "Kadiyam Pavana Sai Rahul",
   "KarthikB Nair",
   "Kat Thomas",
@@ -1309,6 +1354,7 @@
   "Kira Meghan Chathli",
   "Knott",
   "Krishna Devan",
+  "Kyle Jacobs",
   "LCN Smith",
   "LK Hamilton",
   "Lauren Smith",
@@ -1325,12 +1371,15 @@
   "Maggie Clark",
   "Marathala Dhanush",
   "Miane Smit",
+  "Mignon Du Preez",
+  "Mignon du Preez",
   "Mikayla Friday",
   "Mohammad Imran",
   "Mohammad Saqib",
   "N Aziz",
   "Nabeel Aziz",
   "Neha Ramanathan",
+  "Nonelela Yikha",
   "Ocean Bartlett",
   "Olivia Gain",
   "PJ Watkins",
@@ -1344,6 +1393,7 @@
   "Revanth Reddy",
   "Richard Gleeson",
   "Rishika Jaswal",
+  "Ronan Hermann",
   "Rosemary Mair",
   "Ryan Tsourgas",
   "S Ashraf",
@@ -1352,7 +1402,6 @@
   "Samantha Borcoski",
   "Satyanarayana Raju",
   "Scott Currie",
-  "Semal Pillay",
   "Sharafuddeen N M",
   "SharafuddeenN M",
   "Sharafuddin Ashraf",
@@ -1360,6 +1409,7 @@
   "Sharujan Shanmuganathan",
   "Singh Rathi,Digvesh",
   "Sophie Court",
+  "Steve Stolk",
   "Sune Luus",
   "Suved Parkar",
   "Suzie Bates",
@@ -1371,11 +1421,13 @@
   "Talia Hurley",
   "Tanish Suri",
   "Tanisha Singh",
+  "Tazmin Brits",
   "Thomas Rew",
   "Tiaan van Vuuren",
   "Tim Seifert",
   "Trenaman",
   "Tristan Janse van Rensburg",
+  "Tristan van Rensburg",
   "Vignesh Puthur",
   "Vishwapratap Singh",
   "Vrinda Dinesh",
@@ -1753,6 +1805,80 @@
     "match": "Adelaide Strikers vs Hobart Hurricanes",
     "competition": "Big Bash League, Women",
     "start": "2026-11-29T04:30:00Z"
+   }
+  ],
+  "James Rew": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "James Vince": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "Richard Gleeson": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T10:00:00Z"
+   },
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah",
+    "competition": "",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "Sharafuddin Ashraf": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T10:00:00Z"
+   },
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriorz",
+    "competition": " /  / ",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "Tanish Suri": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T10:00:00Z"
+   },
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriorz",
+    "competition": " /  / ",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "Tim Seifert": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "Abdullah Tarakhail": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
+    "competition": "international-league-t20",
+    "start": "2026-11-29T10:00:00Z"
+   },
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah",
+    "competition": "",
+    "start": "2026-11-29T10:00:00Z"
+   },
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah Warriorz",
+    "competition": " /  / ",
+    "start": "2026-11-29T10:00:00Z"
    }
   ],
   "Isy Parry": [
@@ -2677,77 +2803,10 @@
     "start": "2026-12-01T11:30:00Z"
    }
   ],
-  "James Rew": [
+  "Sharujan Shanmuganathan": [
    {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
-    "competition": "international-league-t20",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "James Vince": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
-    "competition": "international-league-t20",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "Richard Gleeson": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
-    "competition": "international-league-t20",
-    "start": "2026-11-29T10:00:00Z"
-   },
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah",
-    "competition": "",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "Sharafuddin Ashraf": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
-    "competition": "international-league-t20",
-    "start": "2026-11-29T10:00:00Z"
-   },
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriorz",
-    "competition": " /  / ",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "Tanish Suri": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
-    "competition": "international-league-t20",
-    "start": "2026-11-29T10:00:00Z"
-   },
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriorz",
-    "competition": " /  / ",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "Tim Seifert": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
-    "competition": "international-league-t20",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "Abdullah Tarakhail": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriors",
-    "competition": "international-league-t20",
-    "start": "2026-11-29T10:00:00Z"
-   },
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah",
-    "competition": "",
-    "start": "2026-11-29T10:00:00Z"
-   },
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah Warriorz",
-    "competition": " /  / ",
+    "match": "Sri Lanka A vs Pakistan A",
+    "competition": "list-a-acc-asia-cup-rising-stars",
     "start": "2026-11-29T10:00:00Z"
    }
   ],
@@ -2758,49 +2817,7 @@
     "start": "2026-11-29T10:00:00Z"
    }
   ],
-  "Sharujan Shanmuganathan": [
-   {
-    "match": "Sri Lanka A vs Pakistan A",
-    "competition": "list-a-acc-asia-cup-rising-stars",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "PaulIan Walter": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah",
-    "competition": "",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "van Beek,Logan": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah",
-    "competition": "",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
   "J Rew": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah",
-    "competition": "",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "G Linde": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah",
-    "competition": "",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "W Salamkheil": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Sharjah",
-    "competition": "",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "A Naseer": [
    {
     "match": "Abu Dhabi Knight Riders vs Sharjah",
     "competition": "",
@@ -2821,6 +2838,48 @@
     "start": "2026-11-29T10:00:00Z"
    }
   ],
+  "W Salamkheil": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah",
+    "competition": "",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "G Linde": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah",
+    "competition": "",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "A Naseer": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah",
+    "competition": "",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "van Beek,Logan": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah",
+    "competition": "",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "PaulIan Walter": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Sharjah",
+    "competition": "",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
+  "Mohammad Imran": [
+   {
+    "match": "Sri Lanka A vs Pakistan A",
+    "competition": "",
+    "start": "2026-11-29T10:00:00Z"
+   }
+  ],
   "WanujaSahan Kumara": [
    {
     "match": "Sri Lanka A vs Pakistan A",
@@ -2833,20 +2892,6 @@
     "match": "Sri Lanka A vs Pakistan A",
     "competition": "",
     "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "Mohammad Imran": [
-   {
-    "match": "Sri Lanka A vs Pakistan A",
-    "competition": "",
-    "start": "2026-11-29T10:00:00Z"
-   }
-  ],
-  "KarthikB Nair": [
-   {
-    "match": "Kerala vs Vidarbha CT",
-    "competition": "",
-    "start": "2026-11-30T05:30:00Z"
    }
   ],
   "Vignesh Puthur": [
@@ -2862,6 +2907,13 @@
    }
   ],
   "SharafuddeenN M": [
+   {
+    "match": "Kerala vs Vidarbha CT",
+    "competition": "",
+    "start": "2026-11-30T05:30:00Z"
+   }
+  ],
+  "KarthikB Nair": [
    {
     "match": "Kerala vs Vidarbha CT",
     "competition": "",
@@ -2936,6 +2988,69 @@
     "match": "Hollywoodbets Dolphins vs Fidelity Titans",
     "competition": " /  / ",
     "start": "2026-11-29T07:30:00Z"
+   }
+  ],
+  "Tazmin Brits": [
+   {
+    "match": "Garden Route Badgers vs Lions",
+    "competition": "Women's CSA Pro20",
+    "start": "2026-11-29T08:00:00Z"
+   },
+   {
+    "match": "South Western Districts vs Dp World Lions",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   },
+   {
+    "match": "South Western Districts (Women) vs Lions (Women)",
+    "competition": "CSA Pro20. Women",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Mignon du Preez": [
+   {
+    "match": "Garden Route Badgers vs Lions",
+    "competition": "Women's CSA Pro20",
+    "start": "2026-11-29T08:00:00Z"
+   },
+   {
+    "match": "South Western Districts vs Dp World Lions",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Babette de Leede": [
+   {
+    "match": "Garden Route Badgers vs Lions",
+    "competition": "Women's CSA Pro20",
+    "start": "2026-11-29T08:00:00Z"
+   },
+   {
+    "match": "South Western Districts vs Dp World Lions",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   },
+   {
+    "match": "South Western Districts (Women) vs Lions (Women)",
+    "competition": "CSA Pro20. Women",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Annerie Dercksen": [
+   {
+    "match": "Garden Route Badgers vs Lions",
+    "competition": "Women's CSA Pro20",
+    "start": "2026-11-29T08:00:00Z"
+   },
+   {
+    "match": "South Western Districts vs Dp World Lions",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   },
+   {
+    "match": "South Western Districts (Women) vs Lions (Women)",
+    "competition": "CSA Pro20. Women",
+    "start": "2026-11-29T08:00:00Z"
    }
   ],
   "Vishwapratap Singh": [
@@ -3035,6 +3150,18 @@
     "match": "India A (Women) vs England A (Women)",
     "competition": "India A (Women) vs England A (Women)",
     "start": "2026-11-30T07:30:00Z"
+   }
+  ],
+  "Tristan van Rensburg": [
+   {
+    "match": "Eastern Storm vs Northern Cape",
+    "competition": "CSA One-Day Challenge Div 2",
+    "start": "2026-11-29T08:00:00Z"
+   },
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
    }
   ],
   "T Seifert": [
@@ -3173,6 +3300,69 @@
     "start": "2026-11-29T04:30:00Z"
    }
   ],
+  "Blake Simpson": [
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Nonelela Yikha": [
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Kyle Jacobs": [
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Steve Stolk": [
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Dewan Marais": [
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Kabelo Walter Sekhukhune": [
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Christopher Britz": [
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Jurie Snyman": [
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
+  "Ronan Hermann": [
+   {
+    "match": "Easterns vs Northern Cape",
+    "competition": " /  / ",
+    "start": "2026-11-29T08:00:00Z"
+   }
+  ],
   "Govind Dev Pai": [
    {
     "match": "Kerala vs Vidarbha",
@@ -3248,6 +3438,13 @@
     "match": "Dolphins (Women) vs Titans (Women)",
     "competition": "CSA Pro20. Women",
     "start": "2026-11-29T07:30:00Z"
+   }
+  ],
+  "Mignon Du Preez": [
+   {
+    "match": "South Western Districts (Women) vs Lions (Women)",
+    "competition": "CSA Pro20. Women",
+    "start": "2026-11-29T08:00:00Z"
    }
   ],
   "Yaz Kareem": [
@@ -3339,13 +3536,6 @@
     "match": "Otago Volts vs Wellington Firebirds",
     "competition": "New Zealand. Plunket Shield",
     "start": "2026-11-28T21:12:00Z"
-   }
-  ],
-  "Semal Pillay": [
-   {
-    "match": "Warriors vs Dolphins",
-    "competition": "South Africa. 1st Class Series",
-    "start": "2026-11-29T07:00:00Z"
    }
   ]
  },
@@ -3472,31 +3662,32 @@
   }
  },
  "log": [
-  "[23:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[23:00 IST] history: 24361 matches, last 2026-11-28, players 439979",
-  "[23:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1292, 'secs': 1.2}",
-  "[23:03 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.9}",
-  "[23:03 IST] source smarkets: {'status': 'ok', 'rows': 539, 'secs': 3.0}",
-  "[23:03 IST] source feedl: {'status': 'ok', 'rows': 382, 'secs': 11.6, 'events': 18}",
-  "[23:03 IST] source feedk: {'status': 'ok', 'rows': 156, 'secs': 14.3, 'events': 5}",
-  "[23:03 IST] source feede: {'status': 'ok', 'rows': 394, 'secs': 33.5, 'events': 12}",
-  "[23:03 IST] source feedf: {'status': 'ok', 'rows': 366, 'secs': 49.6, 'events': 8}",
-  "[23:03 IST] source feedj: {'status': 'ok', 'rows': 642, 'secs': 62.4, 'events': 9}",
-  "[23:03 IST] source feedh: {'status': 'ok', 'rows': 1335, 'secs': 96.0, 'events': 73}",
-  "[23:03 IST] source feedi: {'status': 'ok', 'rows': 1366, 'secs': 171.7, 'events': 61}",
-  "[23:04 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[23:04 IST] 56 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[23:04 IST] 156 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[23:04 IST] 100 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[23:04 IST] name map: Eastern Storm vs Northern Cape -> Eastern Storm vs Northern Cape Heat (2026-11-29T08:00:00Z)",
-  "[23:04 IST] name map: Abu Dhabi Knight Riders vs Sharjah Warriors -> Abu Dhabi Knight Riders vs Sharjah Warriorz (2026-11-29T10:00:00Z)",
-  "[23:04 IST] name map: Abu Dhabi Knight Riders vs Sharjah -> Abu Dhabi Knight Riders vs Sharjah Warriorz (2026-11-29T10:00:00Z)",
-  "[23:04 IST] name map: Kerala vs Vidarbha CT -> Kerala vs Vidarbha (2026-11-30T05:30:00Z)",
-  "[23:04 IST] held back 32 player and 13 fancy lines first priced after their match started (not pre-match prices)",
-  "[23:04 IST] book lines: 483 player lines from 8 source(s)",
-  "[23:04 IST] 56 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[23:04 IST] weather: forecasts for 9 events, 0 failed",
-  "[23:04 IST] prop model: 1409 prop selections modelled, 442 milestone ladder prices anchored to O/U",
-  "[23:04 IST] ledger upsert model: {'upserted': 6, 'skipped_settled': 0}"
+  "[00:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[00:00 IST] history: 24361 matches, last 2026-11-28, players 439979",
+  "[00:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1290, 'secs': 0.6}",
+  "[00:03 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.8}",
+  "[00:03 IST] source smarkets: {'status': 'ok', 'rows': 499, 'secs': 3.1}",
+  "[00:03 IST] source feedl: {'status': 'ok', 'rows': 382, 'secs': 10.9, 'events': 20}",
+  "[00:03 IST] source feedk: {'status': 'ok', 'rows': 156, 'secs': 13.8, 'events': 5}",
+  "[00:03 IST] source feede: {'status': 'ok', 'rows': 410, 'secs': 37.5, 'events': 14}",
+  "[00:03 IST] source feedf: {'status': 'ok', 'rows': 422, 'secs': 52.0, 'events': 8}",
+  "[00:03 IST] source feedj: {'status': 'ok', 'rows': 644, 'secs': 59.5, 'events': 9}",
+  "[00:03 IST] source feedh: {'status': 'ok', 'rows': 1363, 'secs': 93.5, 'events': 80}",
+  "[00:03 IST] source feedi: {'status': 'ok', 'rows': 1370, 'secs': 163.4, 'events': 63}",
+  "[00:03 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[00:03 IST] 56 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[00:03 IST] 156 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[00:03 IST] 100 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[00:03 IST] name map: Eastern Storm vs Northern Cape -> Eastern Storm vs Northern Cape Heat (2026-11-29T08:00:00Z)",
+  "[00:03 IST] name map: Abu Dhabi Knight Riders vs Sharjah Warriors -> Abu Dhabi Knight Riders vs Sharjah Warriorz (2026-11-29T10:00:00Z)",
+  "[00:03 IST] name map: Easterns vs Northern Cape -> Eastern Storm vs Northern Cape Heat (2026-11-29T08:00:00Z)",
+  "[00:03 IST] name map: Abu Dhabi Knight Riders vs Sharjah -> Abu Dhabi Knight Riders vs Sharjah Warriorz (2026-11-29T10:00:00Z)",
+  "[00:03 IST] name map: Kerala vs Vidarbha CT -> Kerala vs Vidarbha (2026-11-30T05:30:00Z)",
+  "[00:03 IST] held back 32 player and 13 fancy lines first priced after their match started (not pre-match prices)",
+  "[00:03 IST] book lines: 492 player lines from 8 source(s)",
+  "[00:03 IST] 56 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[00:04 IST] weather: forecasts for 9 events, 0 failed",
+  "[00:04 IST] prop model: 1447 prop selections modelled, 442 milestone ladder prices anchored to O/U",
+  "[00:04 IST] ledger upsert model: {'upserted': 6, 'skipped_settled': 0}"
  ]
 }
