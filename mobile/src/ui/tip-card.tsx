@@ -118,14 +118,12 @@ export function TipCard({ tip }: { tip: TipRow }) {
           <Text style={styles.text} numberOfLines={3}>{tip.text}</Text>
         ) : null}
         <View style={styles.foot}>
-          <View style={styles.source}>
-            <SourceMark source={tip.source} size={11} tint={color["muted-foreground"]} />
-            <Text style={styles.meta}>{tip.source === "twitter" ? "X" : "Telegram"}</Text>
-          </View>
+          <Text style={styles.meta}>{tip.source === "twitter" ? "X" : "Telegram"}</Text>
           <Text style={[styles.meta, { color: tone }]}>{STATUS[tip.status] || tip.status}</Text>
-          {tip.pnl_u != null && (tip.status === "won" || tip.status === "lost") ? (
+          {tip.pnl_u != null && (tip.status === "won" || tip.status === "lost" || tip.status === "push") ? (
             <Text style={styles.meta}>{tip.pnl_u > 0 ? "+" : ""}{Number(tip.pnl_u).toFixed(2)}u</Text>
           ) : null}
+          {tip.result_value != null && ["won", "lost", "push"].includes(tip.status) ? <Text style={styles.meta}>Result {tip.result_value}</Text> : null}
           {tip.match_key ? <Text style={styles.meta} numberOfLines={1}>{tip.match_key}</Text> : null}
         </View>
       </View>
@@ -142,7 +140,7 @@ export function TipCard({ tip }: { tip: TipRow }) {
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: "row", gap: space.snug, paddingVertical: space.stack, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.border },
+  card: { flexDirection: "row", gap: space.snug, paddingVertical: space.stack, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.hairline },
   body: { flex: 1, minWidth: 0, gap: space.tight },
   face: { overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: color.muted, borderWidth: StyleSheet.hairlineWidth, borderColor: color.border },
   initials: { ...t.caption, color: color.foreground, fontWeight: "600" },
@@ -153,6 +151,5 @@ const styles = StyleSheet.create({
   line: { ...t.bodyStrong },
   text: { ...t.callout, color: color["muted-foreground"] },
   foot: { flexDirection: "row", flexWrap: "wrap", gap: space.tight, alignItems: "center" },
-  source: { flexDirection: "row", alignItems: "center", gap: 4 },
   meta: { ...t.footnote, color: color["muted-foreground"] },
 });

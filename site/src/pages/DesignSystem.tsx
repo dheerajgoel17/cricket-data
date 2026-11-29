@@ -664,14 +664,14 @@ export function DesignSystemPage() {
     tips: (
       <>
         <PreviewFrame title="TipCard" description="Tipster face + X/Telegram mark, Back/Lay Nu @ odds (lay units = liability). Links to the player when pid is known." source="components/app/tip-card.tsx" canvasClassName="items-stretch bg-background">
-          <div className="w-full max-w-lg px-gutter">
+          <div className="w-full max-w-lg divide-y divide-hairline px-gutter">
             <TipCard tip={{ id: "sample-1", source: "telegram", tipster_key: "sample_tg", tipster_name: "Sample TG", tipster_avatar: "", posted_at: "2026-11-29T10:00:00Z", kind: "prop", side: "over", line: 24.5, player_name: "Virat Kohli", stat: "runs", odds: 1.85, action: "back", units: 1, status: "open", match_key: "IND vs AUS" }} />
             <TipCard tip={{ id: "sample-2", source: "twitter", tipster_key: "sample_x", tipster_name: "Sample X", tipster_avatar: "https://unavatar.io/twitter/TradeCric", posted_at: "2026-11-28T10:00:00Z", kind: "prop", side: "under", line: 29.5, player_name: "Rohit Sharma", stat: "runs", odds: 1.5, action: "lay", units: 5, liability_u: 5, status: "won", result_value: 12, pnl_u: 10, match_key: "IND vs AUS" }} />
           </div>
         </PreviewFrame>
-        <PreviewFrame title="TipsterChip" description="Tipster strip on Tips: face + name + settled W–L record." source="components/app/tip-card.tsx">
+        <PreviewFrame title="TipsterChip" description="Shared filter chip with a tipster face, name and settled W–L record when available." source="components/app/tip-card.tsx">
           <div className="flex gap-tight">
-            <TipsterChip a={{ tipster_key: "", tipster_name: "All", won: 0, lost: 0, push: 0, void: 0, settled: 0, pnl_u: 0 }} selected onSelect={() => undefined} />
+            <TipsterChip a={{ tipster_key: "", tipster_name: "All tipsters", won: 0, lost: 0, push: 0, void: 0, settled: 0, pnl_u: 0 }} selected onSelect={() => undefined} />
             <TipsterChip a={{ tipster_key: "sample_tg", tipster_name: "Sample TG", avatar: "", won: 8, lost: 3, push: 1, void: 0, settled: 12, pnl_u: 2.4 }} selected={false} onSelect={() => undefined} />
             <TipsterChip a={{ tipster_key: "sample_x", tipster_name: "Sample X", avatar: "https://unavatar.io/twitter/TradeCric", source: "twitter", won: 5, lost: 2, push: 0, void: 0, settled: 7, pnl_u: 1.1 }} selected={false} onSelect={() => undefined} />
           </div>
