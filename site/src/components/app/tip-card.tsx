@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SourceMark } from "@/components/app/source-mark";
+import { Chip } from "./chip";
 import { cn } from "@/lib/utils";
 
 export type TipRow = {
@@ -123,7 +124,7 @@ export function TipCard({ tip, onOpen }: { tip: TipRow; onOpen?: () => void }) {
     "text-muted-foreground";
   const name = tip.tipster_name || tip.tipster_key;
   const inner = (
-    <article className="flex gap-snug border-b border-border/60 py-stack last:border-0">
+    <article className="flex gap-snug py-stack">
       <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size="default" />
       <div className="min-w-0 flex-1 flex flex-col gap-tight">
         <header className="flex items-baseline justify-between gap-snug">
@@ -139,10 +140,7 @@ export function TipCard({ tip, onOpen }: { tip: TipRow; onOpen?: () => void }) {
           <p className="text-callout text-muted-foreground line-clamp-3">{tip.text}</p>
         ) : null}
         <footer className="flex flex-wrap items-center gap-tight text-footnote text-muted-foreground">
-          <span className="inline-flex items-center gap-hair font-label">
-            <SourceMark source={tip.source} className="size-3 opacity-80" />
-            <span className="uppercase tracking-wide">{tip.source === "twitter" ? "X" : "Telegram"}</span>
-          </span>
+          <span>{tip.source === "twitter" ? "X" : "Telegram"}</span>
           <span aria-hidden>·</span>
           <span className={cn("font-label", tone)}>{status}</span>
           {tip.pnl_u != null && (tip.status === "won" || tip.status === "lost" || tip.status === "push") ? (
@@ -168,24 +166,14 @@ export function TipCard({ tip, onOpen }: { tip: TipRow; onOpen?: () => void }) {
 
 /** Compact tipster record chip for the Tips strip. */
 export function TipsterChip({ a, selected, onSelect }: { a: TipsterAgg; selected: boolean; onSelect: () => void }) {
-  const record = a.settled ? `${a.won}-${a.lost}` : "—";
+  const record = a.settled ? `${a.won}–${a.lost}` : "";
   const name = a.tipster_name || a.tipster_key || "All";
   const showFace = Boolean(a.tipster_key);
   return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={selected}
-      onClick={onSelect}
-      className={cn(
-        "inline-flex shrink-0 items-center gap-tight rounded-full border py-hair text-callout transition-colors",
-        showFace ? "pl-hair pr-snug" : "px-snug",
-        selected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground",
-      )}
-    >
+    <Chip on={selected} onClick={onSelect}>
       {showFace ? <TipsterFace name={name} avatar={a.avatar} size="sm" /> : null}
-      <span className="font-emphasis">{name}</span>
-      <span className={cn("tabular-nums font-label", selected ? "text-primary-foreground/80" : "text-muted-foreground")}>{record}</span>
-    </button>
+      <span className="max-w-40 truncate">{name}</span>
+      {record && <span className={cn("tabular-nums", selected ? "text-primary-foreground/80" : "text-muted-foreground")}>{record}</span>}
+    </Chip>
   );
 }

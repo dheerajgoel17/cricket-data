@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-11-29 — Tips feed controls and rows
+- **Path:** `site/src/pages/Tips.tsx`, `site/src/components/app/tip-card.tsx`, `mobile/src/app/(tabs)/tips.tsx`, `mobile/src/ui/tip-card.tsx`
+- **Change:** Tips uses the shared filter row, Source sheet, applied chip, and feed states. Tipster chips use the standard control height and selected fill. Hairlines separate feed rows. Settlement details use the same hierarchy on web and app.
+- **Callers:** Tips tab on web and app, plus the Tips stage in the design catalogue.
+
 ### 2026-11-29 — TipsterFace + SourceMark (X / Telegram)
 - **Path:** `site/src/components/app/source-mark.tsx`, `tip-card.tsx` (`TipsterFace`), `mobile/src/ui/source-mark.tsx`, `mobile/src/ui/tip-card.tsx`, DesignSystem Tips stage
 - **Change:** Tips rows and tipster chips show the tipster profile picture (or initials) with an X / Telegram mark. Feed joins `tipsters.avatar`; X handles use unavatar; private TG photos upload to the public `avatars/tipsters/` bucket on poll.
