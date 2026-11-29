@@ -39,6 +39,12 @@ _TO_SCORE = re.compile(
     r"^(?:backed|laid)\s+(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+to\s+score\s+(?P<line>\d+(?:\.\d+)?)\s+"
     r"(?P<side>yes|not|no|over|under)\s+in\s+(?P<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])", re.I,
 )
+_MATCH_TOTAL = re.compile(
+    r"\btotal\s+match\s+(?P<stat>boundaries|fours|sixes)\s+"
+    r"(?:(?P<side>not\s+over|over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
+    r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
+)
+_SERIES_TAIL = re.compile(r"\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$", re.I)
 _FANCY_NAME = re.compile(r"\b(total|team|innings|fancy|session|overs?)\b", re.I)
 _RESULTISH = re.compile(
     r"\b(won|wins|winning|lost|loss|lose|losing|done|booked|cashed?\s*out|"
@@ -188,7 +194,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     vs = _VS.search(raw)
     match_bits: dict[str, str] = {}
     if vs:
-        match_bits = {"match_a": _clean(vs.group(1)), "match_b": _clean(vs.group(2))}
+        match_bits = {"match_a": _clean(vs.group(1)), "match_b": _clean(_SERIES_TAIL.sub("", vs.group(2)))}
 
     # Missing odds → default 1.85 (tipster posts often omit price).
     odds = _extract_odds(raw)
@@ -216,6 +222,12 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": _clean(scored["team"]), "market": f"overs_{int(scored['overs'])}",
                 "inn": 0, "side": "over" if side in ("yes", "over") else "under",
                 "line": float(scored["line"]), **stake_bits, **match_bits}
+    mtotal = _MATCH_TOTAL.search(raw)
+    if not pick and mtotal:
+        side = (mtotal["side"] or mtotal["xside"]).lower()
+        pick = {"kind": "fancy", "team": "", "market": f"match_total_{mtotal['stat'].lower()}", "inn": 0,
+                "side": "over" if side in ("over", "o", "yes") else "under",
+                "line": float(mtotal["line"] or mtotal["xline"]), **stake_bits, **match_bits}
     prop = _PROP.search(raw)
     if not pick and prop:
         side = _side(prop.group(2))

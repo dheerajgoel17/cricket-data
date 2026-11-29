@@ -98,3 +98,11 @@ def test_real_channel_shapes_innings_totals_and_to_score():
     got = parse_tip_text("Backed NZ to Score 309 Yes in 50 Overs ✅")
     assert (got["team"], got["market"], got["side"], got["line"], got["intent"]) == ("NZ", "overs_50", "over", 309, "tip")
     assert parse_tip_text("Draw Laid @ 2.4\n\n#NZvIND") is None
+
+
+def test_total_match_boundaries_parse_and_clean_match_names():
+    got = parse_tip_text("NZ v IND 5th ODI\n\n#PreMatch\n\nTotal Match Boundaries\n\n63 Yes ✅\n\nAvailable at the book\n\nThreats: Siraj")
+    assert (got["kind"], got["market"], got["side"], got["line"], got["team"]) == ("fancy", "match_total_boundaries", "over", 63, "")
+    assert (got["match_a"], got["match_b"]) == ("NZ", "IND")
+    got = parse_tip_text("SS W v MS W #PreMatch Total Match Fours Under 30.5")
+    assert (got["market"], got["side"], got["line"]) == ("match_total_fours", "under", 30.5)
