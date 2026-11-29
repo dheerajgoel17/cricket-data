@@ -96,3 +96,15 @@ def test_team_initials_with_explicit_test_innings():
                     innings("Bangladesh", 140), winner="South Africa"), "fmt": 2}
     got = settle_one(tip, [], [match], scorecard=lambda _: score)
     assert (got["team"], got["inn"], got["result_value"], got["status"]) == ("South Africa", 1, 494, "lost")
+
+
+def test_total_match_boundaries_sum_both_innings_and_void_when_shortened():
+    tip = {**TIP, "side": "over", "line": 20.5, "market": "match_total_boundaries", "match_a": "North Stars", "match_b": "South",
+           "text": "North Stars v South #PreMatch Total Match Boundaries 20.5 Yes ✅"}
+    score = card(innings("North Stars", 150, f4=10, f6=4), innings("South", 151, f4=5, f6=2))
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"], got["market"]) == (21, "won", "match_total_boundaries")
+    assert settle_one({**tip, "line": 21}, [], [MATCH], scorecard=lambda _: score)["status"] == "push"  # 21 on a 21 line
+    assert settle_one({**tip, "line": 22.5}, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"
+    short = card(innings("North Stars", 60, balls=60, f4=6, f6=2), innings("South", 55, balls=60, f4=5, f6=1), dls=1)
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: short)["status"] == "void"

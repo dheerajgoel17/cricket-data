@@ -29,3 +29,19 @@ def test_parse_syndication_since():
 def test_parse_since_date():
     assert parse_since("2026-11-01") == datetime(2026, 11, 1, tzinfo=timezone.utc)
     assert parse_since("") is None
+
+
+def test_timeline_reports_throttling(monkeypatch):
+    from urllib.error import HTTPError
+
+    from value_bets import tips_x
+
+    monkeypatch.setenv("TIPS_X_SYNDICATION_BASE", "https://example.invalid")
+
+    def throttled(*args, **kwargs):
+        raise HTTPError("", 429, "Too Many Requests", None, None)
+
+    monkeypatch.setattr(tips_x.urllib.request, "urlopen", throttled)
+    diagnostics = {}
+    assert tips_x.fetch_handle_timeline("example", diagnostics=diagnostics) == []
+    assert diagnostics == {"status": "http_429"}

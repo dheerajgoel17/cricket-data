@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -113,6 +114,12 @@ def _payload(
 ) -> dict[str, Any] | None:
     """Build an ingest row, or None when the post is commentary / non-tip (not tracked)."""
     pick = tips_parse.parse_tip_text(text)
+    if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(text):
+        from . import tips_ai
+
+        recovered = tips_ai.recover_pick(text) if not (pick and pick.get("intent") == "result_update") else None
+        if recovered:
+            pick = recovered
     intent = (pick or {}).get("intent") or "commentary"
     if tips_parse.is_position_update(text):
         return {"id": ext_id, "source": source, "tipster_key": tipster.get("tipster_key") or tipster.get("key") or "unknown",
@@ -150,8 +157,13 @@ def collect(
     state: dict[str, Any],
     *,
     since: datetime | None = None,
+    diagnostics: dict[str, Any] | None = None,
+    avatars: bool = True,
+    telegram_only: bool = False,
+    audit_posts: list[tuple[str, str, bool]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     tips: list[dict[str, Any]] = []
+    diagnostics = diagnostics if diagnostics is not None else {}
     # Backfill from ``since`` ignores saved cursors so November history is pulled once.
     tg_state = {} if since else dict(state.get("tg") or {})
     x_state = {} if since else dict(state.get("x") or {})
@@ -177,12 +189,25 @@ def collect(
                 url=p.get("url") or "",
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
+            if audit_posts is not None:
+                audit_posts.append((t["tipster_key"], p.get("text") or "", bool(row and row.get("pick"))))
             if row:
                 tips.append(row)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
     if private:
-        priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since)
+        private_status: dict[str, str] = {}
+        try:
+            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, diagnostics=private_status, avatars=avatars, audit=audit_posts is not None)
+        except Exception as exc:
+            priv_posts = []
+            private_status["session"] = type(exc).__name__
+        for t in private:
+            key = t["tipster_key"]
+            diagnostics[f"telegram:{key}"] = {
+                "status": private_status.get(key) or private_status.get("session") or "unavailable",
+                "posts": sum(p.get("tipster_key") == key for p in priv_posts),
+            }
         for p in priv_posts:
             chan = str(p.get("channel") or "")
             mid = int(p["id"])
@@ -202,16 +227,26 @@ def collect(
                 avatar=str(p.get("avatar") or ""),
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
+            if audit_posts is not None:
+                audit_posts.append((owner["tipster_key"], p.get("audit_text") or "", bool(row and row.get("pick"))))
+            audit = diagnostics[f"telegram:{owner['tipster_key']}"]
+            if p.get("has_photo"):
+                category = "readable_photo_posts" if p.get("text") else "unreadable_photo_posts"
+                audit[category] = audit.get(category, 0) + 1
+            if not row and re.search(r"\b(?:over|under|fours?|sixes?|wickets?|innings|session)\b", p.get("text") or "", re.I):
+                audit["not_published_with_market_terms"] = audit.get("not_published_with_market_terms", 0) + 1
             if row:
                 tips.append(row)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
-    for t in tipsters:
+    for t in ([] if telegram_only else tipsters):
         handle = str(t.get("x_handle") or t.get("twitter") or "").lstrip("@")
         if not handle:
             continue
         after = int(x_state.get(handle) or 0)
-        posts = tips_x.fetch_handle_timeline(handle, after_id=after, since=since)
+        timeline: dict[str, str] = {}
+        posts = tips_x.fetch_handle_timeline(handle, after_id=after, since=since, diagnostics=timeline)
+        diagnostics[f"twitter:{t['tipster_key']}"] = {**timeline, "posts": len(posts)}
         for p in posts:
             sid = str(p["id"])
             row = _payload(
@@ -238,6 +273,10 @@ def collect(
             x_keep[k] = max(int(x_keep.get(k) or 0), int(v or 0))
         except (TypeError, ValueError):
             x_keep[k] = v
+    for source, stats in diagnostics.items():
+        provider, key = source.split(":", 1)
+        stats["picks"] = sum(row["source"] == provider and row["tipster_key"] == key and bool(row.get("pick"))
+                             for row in tips)
     return tips, {"tg": tg_keep, "x": x_keep}
 
 
@@ -246,17 +285,39 @@ def run(
     config: Path = DEFAULT_CONFIG,
     state_path: Path = DEFAULT_STATE,
     dry_run: bool = False,
+    telegram_only: bool = False,
     since: datetime | None = None,
+    ai_audit: bool = False,
 ) -> dict[str, Any]:
     tipsters = load_tipsters(config)
     state = load_state(state_path)
-    tips, new_state = collect(tipsters, state, since=since)
-    result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips)}
+    sources: dict[str, Any] = {}
+    posts: list[tuple[str, str, bool]] | None = [] if ai_audit else None
+    if ai_audit:
+        from . import tips_audit
+
+        dry_run = telegram_only = True
+        try:
+            endpoint, token = tips_audit.audit_config()
+            smoke, _ = tips_audit._classify(["North Stars total fours 10.5 Yes", "Good morning"], endpoint, token)
+        except tips_audit.AuditError as exc:
+            return {"ok": False, "audit_error": str(exc)}
+        if smoke != ["fancy", "commentary"]:
+            return {"ok": False, "audit_error": "synthetic_classification_failed", "synthetic_labels": smoke}
+        print(json.dumps({"workers_ai_authenticated": True, "synthetic_labels": smoke}), flush=True)
+    tips, new_state = collect(tipsters, state, since=since, diagnostics=sources, avatars=not dry_run,
+                              telegram_only=telegram_only, audit_posts=posts)
+    result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
+    from . import tips_ai
+
+    if tips_ai.enabled():
+        result["ai_recovery"] = tips_ai.usage()
+    if posts is not None:
+        result["ai_audit"] = tips_audit.audit_posts(posts, endpoint, token)
     if since:
         result["since"] = since.isoformat()
     if dry_run:
         result["dry_run"] = True
-        result["sample"] = tips[:5]
         return result
     if tips:
         try:
@@ -274,6 +335,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     ap.add_argument("--state", type=Path, default=DEFAULT_STATE)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--telegram-only", action="store_true")
+    ap.add_argument("--ai-audit", action="store_true")
     ap.add_argument(
         "--since",
         default="",
@@ -281,8 +344,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = ap.parse_args(argv)
     since = parse_since(args.since or None)
-    out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, since=since)
+    if args.ai_audit and since is None:
+        ap.error("--ai-audit requires --since")
+    out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, telegram_only=args.telegram_only,
+              since=since, ai_audit=args.ai_audit)
     print(json.dumps(out, indent=2))
+    if out.get("audit_error"):
+        return 1
     return 0 if out.get("ok") or out.get("dry_run") or out.get("collected") == 0 else 1
 
 

@@ -23,14 +23,31 @@ def _as_utc(dt: datetime | None) -> datetime | None:
     return dt.astimezone(timezone.utc)
 
 
+def _channel_peer(key: str) -> int:
+    """Normalize a raw channel id to its marked Telegram peer id."""
+    return int(key) if key.startswith("-100") else int(f"-100{abs(int(key))}")
+
+
+async def _channel_entity(client, key: str, dialogs: dict[int, Any]):
+    if not key.lstrip("-").isdigit():
+        return await client.get_entity(key)
+    peer = _channel_peer(key)
+    if peer in dialogs:
+        return dialogs[peer]
+    return await client.get_entity(peer)
+
+
 async def _fetch_async(
     channels: list[dict[str, Any]],
     cursors: dict[str, int],
     *,
     since: datetime | None = None,
+    diagnostics: dict[str, str] | None = None,
+    avatars: bool = True,
+    audit: bool = False,
 ) -> list[dict[str, Any]]:
     try:
-        from telethon import TelegramClient  # type: ignore
+        from telethon import TelegramClient, utils  # type: ignore
         from telethon.sessions import StringSession  # type: ignore
     except ImportError:
         return []
@@ -41,29 +58,33 @@ async def _fetch_async(
     out: list[dict[str, Any]] = []
     since_utc = _as_utc(since)
     async with TelegramClient(StringSession(session), api_id, api_hash) as client:
+        # A fresh StringSession lacks cached access hashes for private numeric
+        # peers. Dialogs supply the entities for channels the account can read.
+        dialogs = {}
+        try:
+            async for dialog in client.iter_dialogs():
+                if dialog.is_channel:
+                    dialogs[utils.get_peer_id(dialog.entity)] = dialog.entity
+        except Exception as exc:
+            if diagnostics is not None:
+                diagnostics["dialogs"] = type(exc).__name__
         for ch in channels:
             key = str(ch.get("tg_channel") or ch.get("channel") or "").lstrip("@")
             if not key:
                 continue
+            tipster_key = str(ch.get("tipster_key") or key)
             after = int(cursors.get(key) or 0)
             try:
-                entity = await client.get_entity(key if not key.lstrip("-").isdigit() else int(key))
-            except Exception:
-                # Channel peer ids from web often need the -100 prefix.
-                if key.lstrip("-").isdigit():
-                    n = abs(int(key))
-                    alt = int(f"-100{n}") if not str(n).startswith("100") else -n
-                    try:
-                        entity = await client.get_entity(alt)
-                        key = str(alt)
-                    except Exception:
-                        continue
-                else:
-                    continue
-            tipster_key = str(ch.get("tipster_key") or key)
+                entity = await _channel_entity(client, key, dialogs)
+            except Exception as exc:
+                if diagnostics is not None:
+                    diagnostics[tipster_key] = f"resolve_{type(exc).__name__}"
+                continue
+            if diagnostics is not None:
+                diagnostics[tipster_key] = "ok"
             from . import tips_avatar
 
-            avatar = await tips_avatar.fetch_telegram_avatar(client, entity, tipster_key)
+            avatar = await tips_avatar.fetch_telegram_avatar(client, entity, tipster_key) if avatars else ""
             offset_id = 0
             reached_since = False
             while True:
@@ -73,12 +94,14 @@ async def _fetch_async(
                     if offset_id:
                         kwargs["offset_id"] = offset_id
                     messages = await client.get_messages(entity, **kwargs)
-                except Exception:
+                except Exception as exc:
+                    if diagnostics is not None:
+                        diagnostics[tipster_key] = f"history_{type(exc).__name__}"
                     break
                 batch = list(messages or [])
                 if not batch:
                     break
-                from . import tips_ocr
+                from . import tips_ocr, tips_parse
 
                 for msg in batch:
                     mid = int(getattr(msg, "id", 0) or 0)
@@ -89,11 +112,16 @@ async def _fetch_async(
                         break
                     if mid <= after:
                         continue
-                    ocr = ""
-                    if getattr(msg, "photo", None):
-                        ocr = await tips_ocr.ocr_telethon_message(client, msg)
-                    text = tips_ocr.merge_caption_ocr(caption, ocr)
-                    if not text:
+                    photo = bool(getattr(msg, "photo", None))
+                    pick = tips_parse.parse_tip_text(caption)
+                    caption_is_pick = (pick and pick.get("intent") == "tip") or tips_parse.is_position_update(caption)
+                    ocr = await tips_ocr.ocr_telethon_message(client, msg) if photo and (audit or not caption_is_pick) else ""
+                    if caption_is_pick:
+                        # OCR often contains account controls or old lines alongside a valid caption.
+                        text = caption
+                    else:
+                        text = tips_ocr.merge_caption_ocr(caption, ocr)
+                    if not text and not photo and not audit:
                         continue
                     row = {
                         "tipster_key": tipster_key,
@@ -102,9 +130,12 @@ async def _fetch_async(
                         "id": mid,
                         "reply_to": getattr(msg, "reply_to_msg_id", None),
                         "text": text,
+                        "has_photo": photo,
                         "posted_at": date.isoformat() if date else "",
                         "url": "",
                     }
+                    if audit:
+                        row["audit_text"] = tips_ocr.merge_caption_ocr(caption, ocr)
                     if avatar:
                         row["avatar"] = avatar
                     out.append(row)
@@ -128,8 +159,13 @@ def fetch_private_channels(
     cursors: dict[str, int] | None = None,
     *,
     since: datetime | None = None,
+    diagnostics: dict[str, str] | None = None,
+    avatars: bool = True,
+    audit: bool = False,
 ) -> list[dict[str, Any]]:
     """No-op when Telethon or session secrets are missing."""
     if not session_ready() or not channels:
+        if diagnostics is not None and channels:
+            diagnostics["session"] = "missing_configuration"
         return []
-    return asyncio.run(_fetch_async(channels, cursors or {}, since=since))
+    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, diagnostics=diagnostics, avatars=avatars, audit=audit))
