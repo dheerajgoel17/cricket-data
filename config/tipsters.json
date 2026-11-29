@@ -1,22 +1,22 @@
 {
   "tipsters": [
     {
-      "tipster_key": "tg_2046338074",
-      "name": "Tipster 2046338074",
+      "tipster_key": "the_boss",
+      "name": "THE BOSS",
       "tg_kind": "private",
-      "tg_channel": "-2046338074"
+      "tg_channel": "-1002046338074"
     },
     {
-      "tipster_key": "tg_2003706982",
-      "name": "Tipster 2003706982",
+      "tipster_key": "capperhodor",
+      "name": "CapperHodor",
       "tg_kind": "private",
-      "tg_channel": "-2003706982"
+      "tg_channel": "-1002003706982"
     },
     {
-      "tipster_key": "tg_4459104170",
-      "name": "Tipster 4459104170",
+      "tipster_key": "tc_edge",
+      "name": "TC Edge",
       "tg_kind": "private",
-      "tg_channel": "-4459104170"
+      "tg_channel": "-1004459104170"
     },
     {
       "tipster_key": "x_cricket_07",
