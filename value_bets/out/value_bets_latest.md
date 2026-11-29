@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-11-29 05:00 IST
+# Cricket value bets - 2026-11-29 06:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1560 prices
+- **moviodds_bet365**: ok, 1566 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 478 prices
-- **feedl**: ok, 410 prices, 18 events
+- **smarkets**: ok, 445 prices
+- **feedl**: ok, 456 prices, 17 events
 - **feedk**: ok, 188 prices, 5 events
-- **feede**: ok, 446 prices, 15 events
-- **feedf**: ok, 472 prices, 8 events
-- **feedj**: ok, 548 prices, 6 events
-- **feedh**: ok, 1300 prices, 62 events
-- **feedi**: ok, 1679 prices, 59 events
+- **feede**: ok, 414 prices, 15 events
+- **feedf**: ok, 400 prices, 7 events
+- **feedj**: ok, 436 prices, 6 events
+- **feedh**: ok, 1156 prices, 60 events
+- **feedi**: ok, 1492 prices, 57 events
 
-Matches starting in next 168h: **35**, markets priced: **463**, value bets: **6** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **35**, markets priced: **443**, value bets: **6** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -26,18 +26,18 @@ Matches starting in next 168h: **35**, markets priced: **463**, value bets: **6*
 | 11-29 13:45 IST | Australia vs England | G9182 batter_fours | Harry Brook under 2.5 | 1.80 @ feedi_d | 1.71 | 0.6611 | 5.5% | 1.73% | medium |
 
 ### Why / notes per bet
-- **Brisbane Heat (W) vs Perth Scorchers (W) / Batsman Match Runs / BL Mooney under 29.5** - why: Model 62% vs market 54% for under 29.5 runs; form 31.8 runs/inn recency-weighted T20 (n_eff 82.5; last 5: 7, 21, 2, 7, 28), bats in 97% of games played; at Karen Rolton Oval, Adelaide, South Australia: 5 inns avg 47.6. Notes: 2 market source(s) for fair price; model 0.622 vs market 0.536; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
+- **Brisbane Heat (W) vs Perth Scorchers (W) / Batsman Match Runs / BL Mooney under 29.5** - why: Model 62% vs market 54% for under 29.5 runs; form 31.8 runs/inn recency-weighted T20 (n_eff 82.4; last 5: 7, 21, 2, 7, 28), bats in 97% of games played; at Karen Rolton Oval, Adelaide, South Australia: 5 inns avg 47.6. Notes: 2 market source(s) for fair price; model 0.622 vs market 0.536; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
 - **Adelaide Strikers (W) vs Hobart Hurricanes (W) / Batsman Match Runs / E de Broughe under 18.5** - why: Model 63% vs market 54% for under 18.5 runs; form 19.3 runs/inn recency-weighted T20 (n_eff 16.2; last 5: 28, 6, 0, 4, 51), bats in 92% of games played; at Karen Rolton Oval, Adelaide, South Australia: 1 inns avg 4.0; vs Hobart Hurricanes Women: 1 inns avg 40.0; context adj: team H2H context +2%. Notes: 2 market source(s) for fair price; model 0.631 vs market 0.536; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
-- **Australia vs England / 1st innings - Donald, Aneurin to score 50 / Aneurin Donald 50+ yes** - why: Model 22% vs market 25% for 50+ runs; form 30.1 runs/inn recency-weighted T20 (n_eff 35.1; last 5: 32, 85, 10, 13, 21), bats in 98% of games played; vs Australia: 3 inns avg 42.3; weather: rain chance up to 41%, high humidity 86%. Notes: 7 market source(s) for fair price; model 0.220 vs market 0.246; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **Australia vs England / G9181 batter_sixes / Philip Salt under 0.5** - why: Model 50% vs market 43% for under 0.5 sixes; form 1.3 sixes/inn recency-weighted T20 (n_eff 90.3; last 5: 0, 4, 0, 0, 0), bats in 96% of games played; vs Australia: 6 inns avg 1.5; context adj: venue environment -10%; weather: rain chance up to 41%, high humidity 86%. Notes: 3 market source(s) for fair price; model 0.498 vs market 0.432; assumes bet void if player doesn't bat/bowl - check book rules
-- **Australia vs England / G9182 batter_fours / Nikhil Chaudhary under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.9 fours/inn recency-weighted T20 (n_eff 33.5; last 5: 2, 4, 6, 2, 1), bats in 91% of games played; at Sydney Cricket Ground, Sydney: 1 inns avg 0.0; vs England: 3 inns avg 4.0; context adj: venue environment +1%, at this venue -4%, team H2H context -4%; weather: rain chance up to 41%, high humidity 86%. Notes: 2 market source(s) for fair price; model 0.599 vs market 0.459; assumes bet void if player doesn't bat/bowl - check book rules
+- **Australia vs England / 1st innings - Donald, Aneurin to score 50 / Aneurin Donald 50+ yes** - why: Model 22% vs market 25% for 50+ runs; form 30.1 runs/inn recency-weighted T20 (n_eff 35.0; last 5: 32, 85, 10, 13, 21), bats in 98% of games played; vs Australia: 3 inns avg 42.3; weather: rain chance up to 41%, high humidity 86%. Notes: 7 market source(s) for fair price; model 0.220 vs market 0.246; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **Australia vs England / G9181 batter_sixes / Philip Salt under 0.5** - why: Model 50% vs market 43% for under 0.5 sixes; form 1.3 sixes/inn recency-weighted T20 (n_eff 90.2; last 5: 0, 4, 0, 0, 0), bats in 96% of games played; vs Australia: 6 inns avg 1.5; context adj: venue environment -10%; weather: rain chance up to 41%, high humidity 86%. Notes: 3 market source(s) for fair price; model 0.498 vs market 0.432; assumes bet void if player doesn't bat/bowl - check book rules
+- **Australia vs England / G9182 batter_fours / Nikhil Chaudhary under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.9 fours/inn recency-weighted T20 (n_eff 33.4; last 5: 2, 4, 6, 2, 1), bats in 91% of games played; at Sydney Cricket Ground, Sydney: 1 inns avg 0.0; vs England: 3 inns avg 4.0; context adj: venue environment +1%, at this venue -4%, team H2H context -4%; weather: rain chance up to 41%, high humidity 86%. Notes: 2 market source(s) for fair price; model 0.600 vs market 0.459; assumes bet void if player doesn't bat/bowl - check book rules
 - **Australia vs England / G9182 batter_fours / Harry Brook under 2.5** - why: Model 66% vs market 53% for under 2.5 fours; form 2.5 fours/inn recency-weighted T20 (n_eff 53.3; last 5: 0, 1, 4, 3, 1), bats in 92% of games played; at Sydney Cricket Ground, Sydney: 1 inns avg 0.0; vs Australia: 6 inns avg 1.5; context adj: venue environment +1%, at this venue -4%; weather: rain chance up to 41%, high humidity 86%. Notes: 3 market source(s) for fair price; model 0.661 vs market 0.525; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 11-29 10:00 IST Adelaide Strikers (W) vs Hobart Hurricanes (W) / Batsman Total Match Sixes / ME Bouchier over 0.5 @ 6.00 (moviodds_bet365): edge 46.0%, model 0.3, market 0.197
 - 11-29 10:00 IST Adelaide Strikers (Women) vs Hobart Hurricanes (Women) / G9181 batter_sixes / Maia Bouchier over 0.5 @ 6.00 (feedi_d): edge 46.0%, model 0.3, market 0.197
-- 11-29 15:30 IST Abu Dhabi Knight Riders vs Sharjah Warriorz / To score at least 50 Runs / James Rew 50+ yes @ 8.00 (feedk_leoal): edge 32.4%, model 0.1396, market 0.1867
+- 11-29 15:30 IST Abu Dhabi Knight Riders vs Sharjah Warriorz / To score at least 50 Runs / James Rew 50+ yes @ 8.00 (feedk_leoal): edge 32.4%, model 0.1395, market 0.1867
 
 Unmatched team names (add to mappings/teams.csv): Central Hinds (W) (female), Danube Titans (W) (female), Dolphins (W) (female), Dolphins (Women) (female), Dolphins (female), Easterns (male), Elite Cricket Academy (male), Fidelity Titans (W) (female), Garden Route Badgers (W) (female), Garden Route Badgers (female), Karnali Province (male), Kowloon Cricket Club (male), Lions (W) (female), Lions (Women) (female), Lions (female), Lumbini Province (male), Muscat Shaheens (W) (female), Muscat Thunders (W) (female), Nrna (male), South Western Districts (Women) (female), South Western Districts (male), Sunny 11 Pratishtan (male), Titans (W) (female), Titans (Women) (female), Titans (female), Tribhuwan Army Club (male)
 
-Runtime 203.1s. Snapshot: `odds_20261128T233035Z.jsonl.gz`
+Runtime 194.0s. Snapshot: `odds_20261129T003033Z.jsonl.gz`
