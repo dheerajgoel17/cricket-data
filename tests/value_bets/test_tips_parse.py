@@ -74,3 +74,13 @@ def test_labelled_fancy_markets_keep_team_and_scope():
     assert (total["team"], total["market"], total["line"]) == ("North Stars", "team_total_fours", 10.5)
     session = parse_tip_text("North Stars 6 overs runs – Under 42.5")
     assert (session["team"], session["market"], session["side"]) == ("North Stars", "overs_6", "under")
+
+
+def test_telegram_exchange_side_follows_labelled_line():
+    yes = parse_tip_text("ADKR 20 Over Runs\n\n213 Yes ✅\n\nAvailable at the exchange\n#ADKRvSW")
+    assert (yes["intent"], yes["team"], yes["market"], yes["side"], yes["line"]) == (
+        "tip", "ADKR", "overs_20", "over", 213,
+    )
+    no = parse_tip_text("PAK A total fours 20 Not")
+    assert (no["team"], no["market"], no["side"], no["line"]) == ("PAK A", "team_total_fours", "under", 20)
+    assert parse_tip_text("AUS Backed @ 2.1") is None

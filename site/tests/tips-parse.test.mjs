@@ -105,3 +105,11 @@ test("labelled fancy markets retain the team and scope", () => {
   const session = parseTipText("North Stars 6 overs runs – Under 42.5");
   assert.deepEqual([session.team, session.market, session.side], ["North Stars", "overs_6", "under"]);
 });
+
+test("Telegram exchange Yes and Not follow a labelled fancy line", () => {
+  const yes = parseTipText("ADKR 20 Over Runs\n\n213 Yes ✅\n\nAvailable at the exchange\n#ADKRvSW");
+  assert.deepEqual([yes.intent, yes.team, yes.market, yes.side, yes.line], ["tip", "ADKR", "overs_20", "over", 213]);
+  const no = parseTipText("PAK A total fours 20 Not");
+  assert.deepEqual([no.team, no.market, no.side, no.line], ["PAK A", "team_total_fours", "under", 20]);
+  assert.equal(parseTipText("AUS Backed @ 2.1"), null);
+});
