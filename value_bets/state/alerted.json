@@ -53,5 +53,15 @@
   "edge": 0.0764,
   "start_utc": "2026-12-01T14:30:00Z",
   "alerted_at": "2026-11-29T21:33:09.922338+00:00"
+ },
+ "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_sixes||Rahmanullah Gurbaz under 0.5|0.5|under": {
+  "edge": 0.1687,
+  "start_utc": "2026-12-01T14:30:00Z",
+  "alerted_at": "2026-11-29T22:32:44.603296+00:00"
+ },
+ "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_fours||Liam Livingstone under 1.5|1.5|under": {
+  "edge": 0.1115,
+  "start_utc": "2026-12-01T14:30:00Z",
+  "alerted_at": "2026-11-29T22:32:44.603296+00:00"
  }
 }
