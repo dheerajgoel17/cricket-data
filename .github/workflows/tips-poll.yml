@@ -45,6 +45,7 @@ jobs:
     env:
       BASE_DATA_URL: ${{ secrets.BASE_DATA_URL }}
       SITE_URL: ${{ vars.SITE_URL }}
+      DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
       TIPS_INGEST_TOKEN: ${{ secrets.TIPS_INGEST_TOKEN }}
       TIPS_TG_PREVIEW_BASE: ${{ secrets.TIPS_TG_PREVIEW_BASE }}
       TIPS_X_SYNDICATION_BASE: ${{ secrets.TIPS_X_SYNDICATION_BASE }}
