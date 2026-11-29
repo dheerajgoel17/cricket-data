@@ -156,3 +156,15 @@ test("exchange Yes and No are half-point lines, so an equal score never pushes",
 test("'Not over' is not a betting side", () => {
   assert.equal(parseTipText("ADKR 20 Over Runs Not over 213"), null);
 });
+
+test("value-bets post shapes and amount-based units (1 unit is 10,000)", () => {
+  const a = parseTipText("ILT20 | ADKR vs GG | 8 PM  ✴️Total Fours: Under 25 | 1 Unit / ₹10,000  • Dubai is a good ground");
+  assert.deepEqual([a.market, a.side, a.line, a.units, a.match_a, a.match_b], ["match_total_fours", "under", 25, 1, "ADKR", "GG"]);
+  const b = parseTipText("🌟 Total match fours 24 Not 1.25 unit / 12,500\n\nDubai Capitals 🆚 Gulf Giants");
+  assert.deepEqual([b.side, b.line, b.units, b.match_a, b.match_b], ["under", 23.5, 1.25, "Dubai Capitals", "Gulf Giants"]);
+  const c = parseTipText("✴️ PAK A total fours 20 Not 1.25 units");
+  assert.deepEqual([c.team, c.market, c.side, c.line, c.units], ["PAK A", "team_total_fours", "under", 19.5, 1.25]);
+  assert.equal(parseTipText("✴️ AUS 6 over runs 48 Yes ₹12,500").units, 1.25);
+  assert.equal(parseTipText("AUS 6 over runs 48 Yes stake 25000").units, 2.5);
+  assert.equal(parseTipText("AUS 6 over runs 48 Yes").units, 1);
+});

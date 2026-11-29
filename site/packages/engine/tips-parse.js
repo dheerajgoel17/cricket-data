@@ -73,6 +73,11 @@ function extractAction(raw) {
  * Stake/liability size. "5u", "5 units", "5 points" (size), "lay 5 at". Default 1.
  * Avoid treating the odds number as units when it follows @ / at / odds.
  */
+const UNIT_AMOUNT = 10000;
+const NUM = "\\d{1,3}(?:,\\d{2,3})+|\\d{4,7}";
+const AMOUNT = new RegExp(
+  `(?:(?:₹|\\brs\\.?|\\binr)\\s*(?<a>${NUM})\\b)|(?:\\b(?<b>${NUM})\\s*(?:₹|/-|\\brs\\b|\\binr\\b))|(?:\\b(?:stake|amount|bet|invest\\w*)\\s*[:\\-]?\\s*(?<c>${NUM})\\b)`, "i");
+
 function extractUnits(raw) {
   const t = String(raw || "");
   const patterns = [
@@ -90,6 +95,11 @@ function extractUnits(raw) {
     const around = t.slice(Math.max(0, m.index - 8), m.index + m[0].length + 8);
     if (/(?:@|odds)\s*\d/i.test(around) && n < 5 && String(m[1]).includes(".")) continue;
     return Math.round(n * 10000) / 10000;
+  }
+  const amount = AMOUNT.exec(t)?.groups;
+  if (amount) {  // 1 unit is 10,000, so 12,500 is 1.25 units
+    const value = Number((amount.a || amount.b || amount.c).replace(/,/g, "")) / UNIT_AMOUNT;
+    if (value > 0 && value <= 1000) return Math.round(value * 10000) / 10000;
   }
   const wordU = /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:units?|u|points?)\b/i.exec(t);
   if (wordU && WORD_NUM[wordU[1].toLowerCase()] != null) return WORD_NUM[wordU[1].toLowerCase()];
@@ -144,10 +154,10 @@ export function classifyTipIntent(raw, pick) {
  * @returns {null | object}
  */
 export function parseTipText(text) {
-  const raw = String(text || "").replace(/\s+/g, " ").trim();
+  const raw = String(text || "").replace(/\s+/g, " ").trim().replace(/^[^A-Za-z0-9]+/, ""); // marker emoji would defeat anchored patterns
   if (!raw) return null;
 
-  const vs = /\b([A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+v(?:s\.?|ersus)?\s+([A-Za-z][A-Za-z0-9 .&'-]{1,40})\b/i.exec(raw);
+  const vs = /\b([A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?:v(?:s\.?|ersus)?|🆚)\s+([A-Za-z][A-Za-z0-9 .&'-]{1,40})\b/i.exec(raw);
   const match_a = vs ? cleanName(vs[1]) : undefined;
   const match_b = vs ? cleanName(vs[2].replace(/\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$/i, "")) : undefined;
 
@@ -196,7 +206,7 @@ export function parseTipText(text) {
       odds: extractOdds(`@ ${won.odds}`) ?? 1.85, ...matchBits,
     };
   }
-  const mtotal = /\btotal\s+match\s+(?<stat>boundaries|fours|sixes|impact\s+overs)\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  const mtotal = /\btotal\s+(?:match\s+)?(?<stat>boundaries|fours|sixes|impact\s+overs)\s*[:–—-]?\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
   if (!pick && mtotal) {
     const mside = (mtotal.side ?? mtotal.xside).toLowerCase();
     pick = {
