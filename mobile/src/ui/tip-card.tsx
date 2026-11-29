@@ -119,7 +119,7 @@ export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
       <View style={styles.head}>
         <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size={32} />
         <View style={styles.who}>
-          <Text style={t.calloutStrong} numberOfLines={1}>{name}</Text>
+          <Text style={styles.name} numberOfLines={1}>{name}</Text>
           <Text style={styles.when} numberOfLines={1}>{tip.source === "twitter" ? "X" : "Telegram"} · {when(tip.posted_at)}</Text>
         </View>
         <TipStatus status={tip.status} />
@@ -127,14 +127,14 @@ export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
       {title ? (
         <View style={styles.pick}>
           <View style={styles.pickText}>
-            <Text style={t.bodyStrong} numberOfLines={2}>{title}</Text>
+            <Text style={[t.bodyStrong, styles.foreground]} numberOfLines={2}>{title}</Text>
             {posted ? <Text style={styles.when} numberOfLines={1}>“{posted}”</Text> : null}
             <Text style={styles.when} numberOfLines={1}><Text style={styles.stake}>{tipStake(tip)}</Text>{tip.match_key ? ` · ${tip.match_key}` : ""}</Text>
           </View>
           {tip.odds != null ? (
             <View style={styles.odds}>
               <Text style={styles.oddsCap}>Odds</Text>
-              <Text style={dStrong.title}>{Number(tip.odds).toFixed(2)}</Text>
+              <Text style={[dStrong.title, styles.foreground]}>{Number(tip.odds).toFixed(2)}</Text>
             </View>
           ) : null}
         </View>
@@ -234,7 +234,8 @@ const styles = StyleSheet.create({
   face: { overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: color.muted, borderWidth: StyleSheet.hairlineWidth, borderColor: color.border },
   initials: { ...t.caption, color: color.foreground, fontWeight: "600" },
   badge: { position: "absolute", alignItems: "center", justifyContent: "center", backgroundColor: color.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color.background },
-  name: { ...t.calloutStrong, flexShrink: 1 },
+  foreground: { color: color.foreground },
+  name: { ...t.calloutStrong, color: color.foreground, flexShrink: 1 },
   grow: { flex: 1, minWidth: 0 },
   when: { ...t.footnote, color: color["muted-foreground"] },
   stake: { ...t.footnoteLabel, color: color.foreground },
@@ -250,10 +251,10 @@ const styles = StyleSheet.create({
   tipsterOn: { borderColor: color.primary, backgroundColor: tint.primary(0.1) },
   tipsterHead: { flexDirection: "row", alignItems: "center", gap: space.snug },
   tipsterStats: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" },
-  record: { ...d.body },
+  record: { ...d.body, color: color.foreground },
   unit: { ...d.callout },
   tiles: { flexDirection: "row", gap: space.snug },
   tile: { flex: 1, ...surface.card, padding: space.snug, gap: 2 },
   cap: { ...cap, color: color["muted-foreground"] },
-  tileValue: { ...dStrong.title },
+  tileValue: { ...dStrong.title, color: color.foreground },
 });
