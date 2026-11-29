@@ -44,6 +44,24 @@ describe("narrowing and ordering rows", () => {
     expect(narrow(rows, { ...DEFAULTS, team: "australia" }).map((r: any) => r.id)).toEqual([2]);
     expect(narrow(rows, { ...DEFAULTS, comp: "IPL" }).map((r: any) => r.id)).toEqual([1]);
   });
+  it("groups fixture aliases under the scheduled side and keeps men's and women's results distinct", () => {
+    const team = "Melbourne Renegades";
+    const sides = [`${team} Women`, "Melbourne Stars Women"] as const;
+    const women = [
+      row({ id: 1, team }),
+      row({ id: 2, team: sides[0] }),
+      row({ id: 3, team: "Melbourne Stars" }),
+    ];
+    expect(options(women, "team", sides)).toEqual(sides);
+    expect(narrow(women, { ...DEFAULTS, team: sides[0] }, sides)).toEqual(women.slice(0, 2));
+
+    const womensMatch = women.map((r) => ({ ...r, match: sides.join(" vs ") }));
+    const mensMatch = row({ id: 4, team, match: `${team} vs Melbourne Stars` });
+    const mixed = [...womensMatch, mensMatch];
+    expect(options(mixed, "team")).toEqual([sides[0], team, sides[1]]);
+    expect(narrow(mixed, { ...DEFAULTS, team })).toEqual([mensMatch]);
+    expect(narrow(mixed, { ...DEFAULTS, team: sides[0] })).toEqual(womensMatch.slice(0, 2));
+  });
   it("a minimum hit rate drops rows with no sample rather than guessing", () => {
     expect(narrow(rows, { ...DEFAULTS, min: 70 }).map((r: any) => r.id)).toEqual([1, 2]);
     expect(narrow(rows, { ...DEFAULTS, min: 80 }).map((r: any) => r.id)).toEqual([2]);

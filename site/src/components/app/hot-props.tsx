@@ -544,14 +544,15 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
   const rows = useMemo(() => {
     const ranks = new Map<any, ((n: string) => number | null) | null>();
     const rank = teams ? (r: any) => { const m = matchOf(r); if (!m) return null; if (!ranks.has(m)) ranks.set(m, scorecardRank(m)); return ranks.get(m)?.(r.name) ?? null; } : null;
-    return order(narrow(scored, sc), sc, rank).slice(0, MAX_ROWS);
+    return order(narrow(scored, sc, teams), sc, rank).slice(0, MAX_ROWS);
   }, [scored, sc]); // eslint-disable-line react-hooks/exhaustive-deps
   // what the filter view may offer: the values the day's rows really have
   const dayRows = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : r.day === Number(day))), [data, teams, day, start]); // eslint-disable-line react-hooks/exhaustive-deps
   const choices = useMemo(() => ({
+    saveAndShare: urlState,
     days: teams ? [] : hotDayLabels(), matches: teams ? [] : matchChips.map((c) => ({ id: c.id, label: `${abbr(c.a)} v ${abbr(c.b)}` })),
-    teams: options(dayRows as any, "team"), formats: options(dayRows as any, "fmt"), comps: options(dayRows as any, "comp"), winLabel: Object.fromEntries(WINS.map(([k, l]) => [k, l])),
-  }), [dayRows, teams, matchChips]);
+    teams: options(dayRows as any, "team", teams), formats: teams ? [] : options(dayRows as any, "fmt"), comps: teams ? [] : options(dayRows as any, "comp"), winLabel: Object.fromEntries(WINS.map(([k, l]) => [k, l])),
+  }), [dayRows, teams, matchChips, urlState]);
   const active = activeFilters(sc, { day: (d) => hotDayLabels().find(([k]) => k === d)?.[1] ?? d, match: (id) => choices.matches.find((m) => m.id === id)?.label ?? id });
   const priced = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : true)), [data, teams, start]);
   if (!isLoading && !scoring && !priced.length && !otherDay) return null;
@@ -581,7 +582,7 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
           {active.length > 0 && (
             <ScrollRow className="flex items-center gap-snug px-gutter py-snug" aria-label="Active filters">
               {active.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => update(clearFilter(sc, f.key))} />)}
-              <button type="button" onClick={() => update(clearFilter(sc, "all"))} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
+              <button type="button" onClick={() => update({ ...DEFAULTS, stat: sc.stat })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
             </ScrollRow>
           )}
         </StickyFilterBand>
@@ -594,12 +595,12 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
           {active.length > 0 && (
             <ScrollRow className="-mx-gutter flex items-center gap-snug px-gutter" aria-label="Active filters">
               {active.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => update(clearFilter(sc, f.key))} />)}
-              <button type="button" onClick={() => update(clearFilter(sc, "all"))} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
+              <button type="button" onClick={() => update({ ...DEFAULTS, stat: sc.stat })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
             </ScrollRow>
           )}
         </div>
       )}
-      <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={(s) => update({ ...s, stat: sc.stat === s.stat ? sc.stat : s.stat })} choices={choices} />
+      <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={update} choices={choices} />
       <AnimatedHeight>
         {waiting ? <RowsSkeleton /> : !rows.length ? (
           <div className="px-inset py-stack">
@@ -607,7 +608,7 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
               icon={<ChartBarIcon />}
               title={phase ? EMPTY_PHASE[phase].title : active.length ? "No props match these filters" : "No rows in this window"}
               body={phase ? EMPTY_PHASE[phase].body : active.length ? "Clear a filter to see the rest of the day's lines." : "Open Filters to widen the day, match or sample window."}
-              action={active.length ? <button type="button" className="text-callout font-label text-primary underline-offset-2 hover:underline" onClick={() => update(clearFilter(sc, "all"))}>Clear filters</button> : undefined}
+              action={active.length ? <button type="button" className="text-callout font-label text-primary underline-offset-2 hover:underline" onClick={() => update({ ...DEFAULTS, stat: sc.stat })}>Clear filters</button> : undefined}
             />
           </div>
         ) : (

@@ -6,7 +6,7 @@ import { nextMatchRates } from "@cricket/engine/next-match.js";
 import { abbr, localTime, odds } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
-import { Button } from "@/components/ui/button";
+import { Chip } from "./chip";
 import { Badge } from "@/components/ui/badge";
 import { MatchStatus } from "./match-status";
 import { TeamBadge } from "./badges";
@@ -142,17 +142,17 @@ export function MatchupRates({ next, entries, line, side, inline }: { next: Next
 }
 
 /** Quick picks inside the Filters sheet: only games against his next opponent, only games at its ground. */
-export function NextFilters({ next, q, navigateWith }: { next: NextMatchInfo; q: Record<string, string>; navigateWith: (p: Record<string, unknown>) => void }) {
+export function NextFilters({ next, q, navigateWith }: { next: NextMatchInfo; q: Record<string, string>; navigateWith: (p: Record<string, string>) => void }) {
   const chips: [string, string, string][] = [];
   if (next.opp) chips.push(["opp", next.opp, `vs ${next.opp}`]);
   if (next.known) chips.push(["venue", next.known, `At ${next.ground.split(",")[0]}`]);
   return <>{chips.map(([k, v, label]) => {
     const on = q[k] === v;
     return (
-      <Button key={k} variant={on ? "default" : "secondary"} className="h-control rounded-full px-snug text-callout" aria-pressed={on}
+      <Chip key={k} on={on}
         onClick={() => { track("player_filter", { kind: k, on: on ? 0 : 1 }); navigateWith({ [k]: on ? "" : v }); }}>
-        {on ? `${label} ✓` : `Only ${label}`}
-      </Button>
+        {label}
+      </Chip>
     );
   })}</>;
 }

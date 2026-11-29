@@ -5,6 +5,7 @@ import { ScreenerFilters, type FilterChoices } from "./screener-filters";
 import { DEFAULTS } from "@/lib/screener";
 
 const choices: FilterChoices = {
+  saveAndShare: true,
   days: [["0", "Today"], ["1", "Tomorrow"]],
   matches: [{ id: "m1", label: "IND v AUS" }, { id: "m2", label: "ENG v NZ" }],
   teams: ["India", "Australia"], formats: ["T20", "ODI"], comps: ["IPL", "BBL"], winLabel: { season: "2026", h2h: "H2H", ven: "Venue", l5: "L5", l10: "L10" },
@@ -45,6 +46,19 @@ describe("ScreenerFilters", () => {
     expect(screen.queryByRole("button", { name: /^Format/ })).toBeNull();
     expect(screen.queryByRole("button", { name: /^Competition/ })).toBeNull();
     expect(screen.queryByRole("button", { name: /^Match/ })).toBeNull();
+  });
+  it("omits fixture context and save actions when the fixture owns the view", () => {
+    const { onApply } = setup({ ...DEFAULTS, stat: "fours", min: 70 }, {
+      days: [], matches: [], formats: [], comps: [], saveAndShare: false,
+    });
+    for (const name of ["Day", "Match", "Format", "Competition", "Save and share"]) {
+      expect(screen.queryByRole("button", { name: new RegExp(`^${name}`) })).toBeNull();
+    }
+    expect(screen.getByRole("button", { name: /^Team/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Clear all" }));
+    expect(onApply).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    expect(onApply).toHaveBeenCalledWith({ ...DEFAULTS, stat: "fours" });
   });
   it("saves the combination to the account and refuses an empty one", async () => {
     setup({ ...DEFAULTS, min: 70 });

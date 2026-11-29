@@ -27,7 +27,7 @@ import { fixtureBooks } from "@cricket/engine/lines.js";
 import { LineMovesStrip } from "@/components/app/line-moves";
 import { fixtureState, useFixtureBooks, useFixtures, usePricedFixtures } from "@/hooks/useEngine";
 import { useLiveMatch } from "@/hooks/useLive";
-import { Field, LiveForm, NativeSelect, useQ } from "@/components/app/forms";
+import { Field, NativeSelect, useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { GridFilterBar } from "@/components/app/grid-filters";
 import { HotProps } from "@/components/app/hot-props";
@@ -46,11 +46,9 @@ import { AnimatedHeight } from "@/components/app/animated-height";
 import { ListSkeleton, MatchHeaderSkeleton, RowsSkeleton } from "@/components/app/skeletons";
 import { Crumbs, DataTable, Muted, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
 import { EmptyState } from "@/components/app/empty-state";
-import { Input } from "@/components/ui/input";
 import { abbr } from "@/lib/format";
 
 const STAT_OPTIONS: [string, string][] = Object.entries(STATS).map(([k, v]: any) => [k, v.label]);
-const GAMES: [number, string][] = [5, 10, 15, 20, 30].map((n) => [n, `Last ${n}`]);
 const HITS: [number, string][] = [[0.5, "50%+"], [0.6, "60%+"], [0.7, "70%+"], [0.8, "80%+"]];
 const fmtOf = (f: any) => (FORMATS.includes(f?.fmt) ? f.fmt : "T20");
 
@@ -253,14 +251,15 @@ export function TrendsPage() {
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], ["Tools", "/tools"], ["Player trends"]]} />
       <PageTitle sub="Strongest recent hit-rate streaks for the players in an upcoming match.">Player trends</PageTitle>
-      <LiveForm onValues={(v) => setQ(v)} key={sel?.id}>
-        <Field label="Fixture"><NativeSelect name="f" defaultValue={sel?.id} options={fxs.map((f) => [f.id, `${fixtureWhen(f, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}  ${f.a} v ${f.b} (${f.fmt || "T20"})`])} className="max-w-72" /></Field>
-        <Field label="Format"><NativeSelect name="fmt" options={FORMATS.map((f: string) => [f, f])} defaultValue={fmt} /></Field>
-        <Field label="Stat"><NativeSelect name="stat" options={STAT_OPTIONS} defaultValue={stat} /></Field>
-        <Field label="Line"><Input name="line" type="number" step="0.5" defaultValue={line} className="w-24" /></Field>
-        <Field label="Games"><NativeSelect name="n" options={GAMES} defaultValue={n} /></Field>
-        <Field label="Min hit rate"><NativeSelect name="hit" options={HITS} defaultValue={q.hit || "0.6"} /></Field>
-      </LiveForm>
+      {sel && <>
+        <div className="flex flex-wrap gap-snug">
+          <Field label="Fixture"><NativeSelect name="f" value={sel.id} onChange={(event) => setQ({ f: event.target.value })}
+            options={fxs.map((f) => [f.id, `${fixtureWhen(f, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}  ${f.a} v ${f.b} (${f.fmt || "T20"})`])} className="max-w-72" /></Field>
+          <Field label="Format"><NativeSelect name="fmt" value={fmt} onChange={(event) => setQ({ fmt: event.target.value })}
+            options={FORMATS.map((f: string) => [f, f])} /></Field>
+        </div>
+        <GridFilterBar {...{ stat, line, setQ }} games={n} hit={q.hit || "0.6"} items={STAT_OPTIONS} />
+      </>}
       {!sel ? <EmptyState title="No fixtures to trend" body="No upcoming matches with known teams right now." /> : (
         <div className="flex flex-col gap-snug"><h2 className="text-title font-emphasis">{sel.a} v {sel.b}</h2>
           {grids.data ? <TrendCards grids={grids.data} line={line} minHit={Number(q.hit || 0.6)} stat={stat} /> : <ListSkeleton rows={4} />}
