@@ -153,3 +153,27 @@ def test_draw_market_uses_hashtag_codes_and_the_test_result():
     assert settle_one({**draw, "text": "Draw Laid @ 2.4"}, [], [test]) is None  # no way to tell which match
     back_team = settle_one(_winner_tip("IND Backed @ 3", market="match_winner", team="IND", odds=3.0), [], [test])
     assert (back_team["status"], back_team["pnl_u"]) == ("lost", -1)  # a draw loses a team-winner bet
+
+
+def test_team_codes_women_tag_indonesia_and_hashtag_prefix():
+    wbbl = {"date": DAY, "team_a": "Adelaide Strikers", "team_b": "Perth Scorchers", "result": "win", "winner": "Perth Scorchers", "gender": "female"}
+    got = settle_one(_winner_tip("AS W Backed @ 2.0", market="match_winner", team="AS W", odds=2.0), [], [wbbl])
+    assert (got["status"], got["team"]) == ("lost", "Adelaide Strikers")
+    assert settle_one(_winner_tip("AS Backed @ 2.0", market="match_winner", team="AS", odds=2.0), [], [wbbl]) is None  # no W: not the women's match
+    indonesia = {"date": DAY, "team_a": "Indonesia", "team_b": "China", "result": "win", "winner": "Indonesia", "gender": "male"}
+    assert settle_one(_winner_tip("IND Backed @ 2.0", market="match_winner", team="IND", odds=2.0), [], [indonesia]) is None
+    fiji = {"date": DAY, "team_a": "Fijian Warriors", "team_b": "Samoa Stars", "result": "win", "winner": "Fijian Warriors", "gender": "male"}
+    tagged = _winner_tip("FIJ Backed @ 2.0\n#FIJvSAM", market="match_winner", team="FIJ", odds=2.0)
+    assert settle_one(tagged, [], [fiji])["status"] == "won"  # leading letters accepted only with the tag naming both sides
+
+
+def test_test_match_tip_posted_days_after_start_and_session_is_first_innings():
+    test = {"date": "2026-11-26", "team_a": "South Africa", "team_b": "Bangladesh", "result": "win", "winner": "South Africa",
+            "gender": "male", "match_type": "Test"}
+    tip = {**TIP, "posted_at": "2026-11-29T08:00:00Z", "side": "over", "line": 100.5, "market": "overs_20", "team": "SA", "inn": 0, "text": "SA 20 Over Runs Over 100.5"}
+    first, second = innings("South Africa", 300, balls=480, ov=[0] * 19 + [104]), innings("Bangladesh", 200, balls=400)
+    again = innings("South Africa", 90, balls=200, ov=[0] * 19 + [50])
+    score = {**card(first, second, again, winner="South Africa"), "fmt": 2, "res": 0, "days": 5}
+    got = settle_one(tip, [], [test], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"], got["match_key"]) == (104, "won", "South Africa vs Bangladesh")  # first innings only
+    assert settle_one({**tip, "posted_at": "2026-12-05T08:00:00Z"}, [], [test], scorecard=lambda _: score) is None  # beyond the window

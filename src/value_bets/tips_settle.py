@@ -118,22 +118,35 @@ _WOMEN = re.compile(r"\bwomen'?s?\b|\(w\)|\sw$", re.I)
 _FANCY = {"team_total_runs": "runs", "team_total_fours": "fours", "team_total_sixes": "sixes"}
 
 
-def _code_hit(name: str, side: str) -> bool:
-    """A channel's team code (AUS, SA, MS W) against a full side name, by initials or leading letters."""
-    code = re.sub(r"[^A-Za-z]", "", name)
-    if not (2 <= len(code) <= 6 and re.fullmatch(r"[A-Z ]+", name.strip())):
+_NATIONAL = {
+    "AUS": "Australia", "IND": "India", "ENG": "England", "NZ": "New Zealand", "SA": "South Africa", "PAK": "Pakistan",
+    "SL": "Sri Lanka", "BAN": "Bangladesh", "AFG": "Afghanistan", "ZIM": "Zimbabwe", "WI": "West Indies",
+    "IRE": "Ireland", "NED": "Netherlands", "SCO": "Scotland", "NEP": "Nepal", "UAE": "United Arab Emirates",
+    "USA": "United States of America", "OMAN": "Oman", "NAM": "Namibia", "CAN": "Canada", "THA": "Thailand",
+}
+
+
+def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) -> bool:
+    """A channel's team code (AUS, SA, AS W) against a full side name by initials. Leading letters (IND for
+    India, but also Indonesia) are accepted only when a #AAAvBBB tag confirms the opponent (prefix=True)."""
+    if not re.fullmatch(r"[A-Z][A-Z ]{1,7}", name.strip()):
         return False
-    words = re.findall(r"[A-Za-z]+", side)
+    code = re.sub(r"[^A-Z]", "", name.upper())
+    words = [w for w in re.findall(r"[A-Za-z]+", side) if w.lower() not in ("women", "womens")]
     if not words:
         return False
     initials = "".join(w[0] for w in words).upper()
-    return code == initials or (len(code) >= 3 and words[0].upper().startswith(code))
+    forms = {code, code[:-1]} if female and code.endswith("W") and len(code) > 2 else {code}
+    named = [_NATIONAL[f] for f in forms if f in _NATIONAL]
+    if named:  # a national code names one country exactly, never a longer name that starts alike
+        return any(archive.team_key(side) == archive.team_key(n) for n in named)
+    return initials in forms or (prefix and any(len(f) >= 3 and words[0].upper().startswith(f) for f in forms))
 
 
 _HASH_VS = re.compile(r"#([A-Za-z]{2,6})v([A-Za-z]{2,6})\b")
 
 
-def _team_match(name: str, sides: tuple[str, str], female: bool) -> str | None:
+def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
     key = archive.team_key(name)
@@ -142,9 +155,19 @@ def _team_match(name: str, sides: tuple[str, str], female: bool) -> str | None:
         s for s in sides if alike(name, s) or (
             re.fullmatch(r"[A-Z]{2}", name)
             and "".join(word[0] for word in re.findall(r"[A-Za-z]+", _WOMEN.sub("", s))).upper() == name
-        ) or _code_hit(name, s)
+        ) or _code_hit(name, s, female, prefix)
     ]
     return hits[0] if len(hits) == 1 else None
+
+
+def _test_days(tip: dict) -> set[str]:
+    """A Test keeps its start date for five days, so a tip can come up to six days after it."""
+    stamp = parse_ts(tip.get("start_utc")) or parse_ts(tip.get("posted_at"))
+    return {(stamp - timedelta(days=n)).date().isoformat() for n in range(1, 7)} if stamp else set()
+
+
+def _date_ok(m: dict, days: set[str], tdays: set[str]) -> bool:
+    return m["date"] in days or (m.get("match_type") == "Test" and m["date"] in tdays)
 
 
 def _pick(tip: dict) -> tuple[str, str, int, int, bool]:
@@ -179,10 +202,10 @@ def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, playe
         a, b = tip.get("match_a"), tip.get("match_b")
     keys = frozenset(archive.team_key(n) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
-    days = _match_days(tip)
+    days, tdays = _match_days(tip), _test_days(tip)
     hits = []
     for m in matches:
-        if m["date"] not in days:
+        if not _date_ok(m, days, tdays):
             continue
         sides = m["team_a"], m["team_b"]
         female = m.get("gender") == "female"
@@ -243,6 +266,8 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
     if not rows:
         return None, False
     if overs:
+        if m["fmt"] == 2 and not inn:  # a session line in a Test is the first innings
+            rows = rows[:1]
         if stat != "runs" or (not inn and len(rows) > 1) or overs > INN_LEN.get(m["fmt"], overs):
             return None, False
         row = rows[0]
@@ -300,13 +325,13 @@ def _draw_matches(tip: dict, matches: list[dict]) -> list[tuple[dict, str | None
     found = _HASH_VS.search(tip.get("text") or "")
     if not found:
         return []
-    days, hits = _match_days(tip), []
+    days, tdays, hits = _match_days(tip), _test_days(tip), []
     for m in matches:
-        if m["date"] not in days:
+        if not _date_ok(m, days, tdays):
             continue
         sides = m["team_a"], m["team_b"]
         female = m.get("gender") == "female"
-        a, b = (_team_match(code.upper(), sides, female) for code in found.groups())
+        a, b = (_team_match(code.upper(), sides, female, prefix=True) for code in found.groups())
         if a and b and a != b:
             hits.append((m, None, None))
     return hits
@@ -365,10 +390,18 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
     hits = _matches(tip, matches, index, team, player, pid) if team else []
     if mtotal:
         hits = _matches(tip, matches, index, "", "", "")
+    if team and tip["kind"] == "fancy" and len(pair := _draw_matches(tip, matches)) == 1:
+        m = pair[0][0]
+        if side := _team_match(team, (m["team_a"], m["team_b"]), m.get("gender") == "female", prefix=True):
+            hits = [(m, side, None)]
     wmarket = str(tip.get("market") or "") if tip["kind"] == "fancy" and tip.get("market") in ("match_winner", "match_draw") else ""
     if wmarket:
         hits = _matches(tip, matches, index, tip.get("team") or "", "", "") if wmarket == "match_winner" else \
             (_matches(tip, matches, index, "", "", "") if tip.get("match_a") and tip.get("match_b") else _draw_matches(tip, matches))
+        if wmarket == "match_winner" and len(pair := _draw_matches(tip, matches)) == 1:
+            m = pair[0][0]
+            if side := _team_match(tip.get("team") or "", (m["team_a"], m["team_b"]), m.get("gender") == "female", prefix=True):
+                hits = [(m, side, None)]
         if wmarket == "match_winner":  # a code like AUS carries no women's tag unless the channel wrote one
             hits = [h for h in hits if bool(_WOMEN.search(tip.get("team") or "")) == (h[0].get("gender") == "female")]
         if len(hits) == 1 and hits[0][0].get("result") in ("win", "draw"):
@@ -451,7 +484,7 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
         return
     index = ledger._archive_index(archive_root)
     store = Store(data_root)
-    days = set().union(*(_match_days(tip) for tip in open_tips))
+    days = set().union(*(_match_days(tip) | _test_days(tip) for tip in open_tips))
     months = {d[:7] for d in days}
     matches = [m for m in pending_provisional(store) if m["date"] in days]
     players = defaultdict(list)
