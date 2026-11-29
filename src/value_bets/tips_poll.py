@@ -70,8 +70,8 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
     token = (os.environ.get("TIPS_INGEST_TOKEN") or "").strip()
     if not url or not token or not tips:
         return {"skipped": True, "reason": "missing SITE_URL/TIPS_INGEST_TOKEN or empty", "n": len(tips)}
-    # Chunk large backfills so the ingest function stays under body limits.
-    chunk = 80
+    # Chunk so the Worker stays under body + subrequest limits (batched tipster + tip upserts).
+    chunk = 40
     upserted = 0
     last: dict[str, Any] = {}
     for i in range(0, len(tips), chunk):
@@ -86,9 +86,13 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
                 "User-Agent": UA,
             },
         )
-        with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310
-            last = json.loads(r.read().decode("utf-8"))
-            upserted += int(last.get("upserted") or last.get("n") or len(tips[i : i + chunk]))
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:  # noqa: S310
+                last = json.loads(r.read().decode("utf-8"))
+                upserted += int(last.get("upserted") or last.get("n") or len(last.get("accepted") or []) or len(tips[i : i + chunk]))
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", errors="replace")[:240]
+            raise RuntimeError(f"ingest HTTP {e.code}: {detail}") from e
     last["upserted_total"] = upserted
     last["chunks"] = (len(tips) + chunk - 1) // chunk
     return last
