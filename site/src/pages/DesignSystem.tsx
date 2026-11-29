@@ -34,7 +34,7 @@ import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, P
 import { PillGroup } from "@/components/app/pill-group";
 import { PillTabs } from "@/components/app/pill-tabs";
 import { RowsSkeleton } from "@/components/app/skeletons";
-import { TipCard, TipsterChip } from "@/components/app/tip-card";
+import { TipCard, TipsterCard } from "@/components/app/tip-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -83,7 +83,7 @@ const PAGE_BLURB: Record<string, string> = {
   feedback: "Empty, loading, and explanatory notes for every list state.",
   data: "Titles, metrics, charts, dense tables, badges, and priced ladders.",
   rows: "PropLines + FancyLines: density=auto (compact below lg, dense from lg) on every web page. App stays compact.",
-  tips: "Tipster feed rows and tipster record chips for the Tips tab (web + app twin).",
+  tips: "Tipster feed cards and tipster record cards for the Tips tab (web + app twin).",
   forms: "Live filters with disabled and invalid states.",
   icons: "Heroicons jobs used in product chrome.",
   rules: "Hard constraints for contributors.",
@@ -100,7 +100,7 @@ const PAGE_WHEN: Record<string, string> = {
   feedback: "Every empty, unknown, or error list uses EmptyState — never a bare spinner or blank panel.",
   data: "StatTile for glances; ChartBars for line history; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
   rows: "Breakpoint density, not page chrome. PropLines + FancyLines share SCAN_ROW_GRID / ScanEdge.",
-  tips: "Reuse TipCard / TipsterChip — no page-local tip row forks. Stats framing only (past data, not advice).",
+  tips: "Reuse TipCard / TipsterCard — no page-local tip row forks. Stats framing only (past data, not advice).",
   forms: "LiveForm for filters that apply as you change them; pair Field with NativeSelect or Input.",
   icons: "Heroicons only under components/app, components/ui, and pages — never Lucide.",
   rules: "Follow these before adding a component, page, or token.",
@@ -178,7 +178,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
   ],
   tips: [
     { id: slugify("TipCard"), label: "TipCard" },
-    { id: slugify("TipsterChip"), label: "TipsterChip" },
+    { id: slugify("TipsterCard"), label: "TipsterCard" },
   ],
   forms: [
     { id: slugify("FilterSheet"), label: "FilterSheet" },
@@ -209,7 +209,7 @@ const COMPONENT_CARDS: readonly { id: string; title: string; detail: string; pre
   { id: "feedback", title: "Empty & notes", detail: "EmptyState, skeletons, Note", preview: <span className="text-footnote text-muted-foreground">Nothing saved yet</span> },
   { id: "data", title: "Data & metrics", detail: "StatTile, Panel, StickyFilterBand, DetailSplit, CardGrid", preview: <span className="font-condensed text-title tabular-nums text-primary">1.61</span> },
   { id: "rows", title: "Prop & Fancy lines", detail: "Breakpoint auto density", preview: <span className="text-footnote font-label text-muted-foreground">O 24.5 · Edge</span> },
-  { id: "tips", title: "Tips feed", detail: "TipCard + tipster chips", preview: <span className="text-footnote font-label text-muted-foreground">Over 24.5 · Open</span> },
+  { id: "tips", title: "Tips feed", detail: "TipCard + tipster cards", preview: <span className="text-footnote font-label text-muted-foreground">Over 24.5 · Open</span> },
   { id: "forms", title: "Forms", detail: "LiveForm, Field, NativeSelect", preview: <span className="rounded border border-hairline px-snug py-hair text-footnote">Format ▾</span> },
   { id: "icons", title: "Icons", detail: "Heroicons in product jobs", preview: <StarIcon className="size-5" aria-hidden /> },
 ];
@@ -663,17 +663,17 @@ export function DesignSystemPage() {
 
     tips: (
       <>
-        <PreviewFrame title="TipCard" description="Tipster face + X/Telegram mark, Back/Lay Nu @ odds (lay units = liability). Links to the player when pid is known." source="components/app/tip-card.tsx" canvasClassName="items-stretch bg-background">
-          <div className="w-full max-w-lg divide-y divide-hairline px-gutter">
+        <PreviewFrame title="TipCard" description="Card: tipster face + X/Telegram mark, status badge, the pick with Back/Lay Nu and odds, then Result and units once settled. Links to the player when pid is known." source="components/app/tip-card.tsx" canvasClassName="items-stretch bg-background">
+          <div className="flex w-full max-w-lg flex-col gap-snug px-gutter">
             <TipCard tip={{ id: "sample-1", source: "telegram", tipster_key: "sample_tg", tipster_name: "Sample TG", tipster_avatar: "", posted_at: "2026-11-29T10:00:00Z", kind: "prop", side: "over", line: 24.5, player_name: "Virat Kohli", stat: "runs", odds: 1.85, action: "back", units: 1, status: "open", match_key: "IND vs AUS" }} />
             <TipCard tip={{ id: "sample-2", source: "twitter", tipster_key: "sample_x", tipster_name: "Sample X", tipster_avatar: "https://unavatar.io/twitter/TradeCric", posted_at: "2026-11-28T10:00:00Z", kind: "prop", side: "under", line: 29.5, player_name: "Rohit Sharma", stat: "runs", odds: 1.5, action: "lay", units: 5, liability_u: 5, status: "won", result_value: 12, pnl_u: 10, match_key: "IND vs AUS" }} />
           </div>
         </PreviewFrame>
-        <PreviewFrame title="TipsterChip" description="Shared filter chip with a tipster face, name and settled W–L record when available." source="components/app/tip-card.tsx">
-          <div className="flex gap-tight">
-            <TipsterChip a={{ tipster_key: "", tipster_name: "All tipsters", won: 0, lost: 0, push: 0, void: 0, settled: 0, pnl_u: 0 }} selected onSelect={() => undefined} />
-            <TipsterChip a={{ tipster_key: "sample_tg", tipster_name: "Sample TG", avatar: "", won: 8, lost: 3, push: 1, void: 0, settled: 12, pnl_u: 2.4 }} selected={false} onSelect={() => undefined} />
-            <TipsterChip a={{ tipster_key: "sample_x", tipster_name: "Sample X", avatar: "https://unavatar.io/twitter/TradeCric", source: "twitter", won: 5, lost: 2, push: 0, void: 0, settled: 7, pnl_u: 1.1 }} selected={false} onSelect={() => undefined} />
+        <PreviewFrame title="TipsterCard" description="Rail card with a tipster face, name, W–L, hit rate and units; filled ring when selected." source="components/app/tip-card.tsx">
+          <div className="flex gap-snug overflow-x-auto px-gutter">
+            <TipsterCard a={{ tipster_key: "", tipster_name: "All tipsters", won: 13, lost: 5, push: 1, void: 0, settled: 19, pnl_u: 3.5 }} selected onSelect={() => undefined} />
+            <TipsterCard a={{ tipster_key: "sample_tg", tipster_name: "Sample TG", avatar: "", won: 8, lost: 3, push: 1, void: 0, settled: 12, pnl_u: 2.4 }} selected={false} onSelect={() => undefined} />
+            <TipsterCard a={{ tipster_key: "sample_x", tipster_name: "Sample X", avatar: "https://unavatar.io/twitter/TradeCric", source: "twitter", won: 5, lost: 2, push: 0, void: 0, settled: 7, pnl_u: 1.1 }} selected={false} onSelect={() => undefined} />
           </div>
         </PreviewFrame>
       </>

@@ -675,3 +675,9 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `site/src/components/app/tip-card.tsx`, `mobile/src/ui/tip-card.tsx` (`pickLine`)
 - **Change:** Match winner and draw picks read "Team to win" and "Draw" (the Back or Lay stake label already shows the side). Match totals read "Match boundaries over 63" and similar instead of the raw market key. No new component or variant.
 - **Callers:** Tips feed and tipster pages on web and app.
+
+### 2026-11-29 — Tips page redesign (cards, record strip, day groups)
+- **Path:** `site/src/components/app/tip-card.tsx` (`TipCard`, `TipStatus`, `TipsterCard` replaces `TipsterChip`, `summarize`), `site/src/pages/Tips.tsx`, DesignSystem Tips stage
+- **Change:** Tips are ringed cards (same surface as FixtureCard): tipster and time, status badge (tick / cross for Won / Lost), the pick as the title with a large odds figure, Result and units once settled. The page opens with Settled / Hit rate / Units tiles (StatTile) for the chosen tipster, then a rail of tipster record cards (W–L, hit %, units). Status pills and Filters stay sticky; the feed is grouped under Today / Yesterday / date headings and runs two columns from md up.
+- **Callers:** Tips page on web and app. App twin: `mobile/src/ui/tip-card.tsx` (`TipCard`, `TipStatus`, `TipsterCard`, `TipsRecord`, `summarize`) and `mobile/src/app/(tabs)/tips.tsx` (same record tiles, rail and day groups); the app's tipster chip is gone.
+
