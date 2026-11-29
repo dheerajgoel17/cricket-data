@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SourceMark } from "@/components/app/source-mark";
-import { Chip } from "./chip";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { ResultStamp } from "./result-stamp";
 import { cn } from "@/lib/utils";
 
 export type TipRow = {
@@ -96,7 +98,7 @@ function initials(name: string) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-/** Tipster face + source badge (X / Telegram) for TipCard and TipsterChip. */
+/** Tipster face + source badge (X / Telegram) for TipCard and TipsterCard. */
 export function TipsterFace({
   name,
   avatar,
@@ -123,67 +125,121 @@ export function TipsterFace({
   );
 }
 
-/** One tipster tip in the Tips feed. */
+const SETTLED = ["won", "lost", "push"];
+export const units = (n: number) => `${n > 0 ? "+" : ""}${n.toFixed(2)}u`;
+
+/** Record of one tipster, or of all of them: W–L, hit rate (won ÷ won + lost) and units. */
+export function summarize(rows: TipsterAgg[]) {
+  const t = rows.reduce((a, r) => ({ won: a.won + r.won, lost: a.lost + r.lost, settled: a.settled + r.settled, pnl: a.pnl + r.pnl_u }), { won: 0, lost: 0, settled: 0, pnl: 0 });
+  return { ...t, hit: t.won + t.lost ? t.won / (t.won + t.lost) : null };
+}
+
+/** Status mark for a tip: Open, Won (tick), Lost (cross), Push / Void / Text only (muted). */
+export function TipStatus({ status }: { status: string }) {
+  const label = STATUS[status] || status;
+  if (status === "won") return <Badge className="gap-hair bg-primary/15 text-primary"><ResultStamp kind="Hit" className="size-3" />{label}</Badge>;
+  if (status === "lost") return <Badge variant="miss" className="gap-hair"><ResultStamp kind="Miss" className="size-3" />{label}</Badge>;
+  if (status === "open") return <Badge variant="outline" className="border-primary/40 text-primary">{label}</Badge>;
+  return <Badge variant="secondary" className="text-muted-foreground">{label}</Badge>;
+}
+
+/** One tipster tip in the Tips feed: who and when, the pick with its price, and (once settled) the result and units. */
 export function TipCard({ tip, onOpen }: { tip: TipRow; onOpen?: () => void }) {
   const line = pickLine(tip);
-  const status = STATUS[tip.status] || tip.status;
-  const tone =
-    tip.status === "won" ? "text-primary" :
-    tip.status === "lost" ? "text-miss" :
-    tip.status === "open" ? "text-foreground" :
-    "text-muted-foreground";
   const name = tip.tipster_name || tip.tipster_key;
-  const inner = (
-    <article className="flex gap-snug py-stack">
-      <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size="default" />
-      <div className="min-w-0 flex-1 flex flex-col gap-tight">
-        <header className="flex items-baseline justify-between gap-snug">
-          <p className="min-w-0 truncate text-callout font-emphasis">{name}</p>
-          <p className="shrink-0 text-footnote text-muted-foreground tabular-nums">{when(tip.posted_at)}</p>
-        </header>
-        {line ? (
-          <p className="text-body font-emphasis">
-            <span className="capitalize">{line}</span>
-            <span className="ml-tight text-callout text-muted-foreground tabular-nums">· {stakeLabel(tip)}</span>
-          </p>
-        ) : tip.text ? (
-          <p className="text-callout text-muted-foreground line-clamp-3">{tip.text}</p>
-        ) : null}
-        <footer className="flex flex-wrap items-center gap-tight text-footnote text-muted-foreground">
-          <span>{tip.source === "twitter" ? "X" : "Telegram"}</span>
-          <span aria-hidden>·</span>
-          <span className={cn("font-label", tone)}>{status}</span>
-          {tip.pnl_u != null && (tip.status === "won" || tip.status === "lost" || tip.status === "push") ? (
-            <><span aria-hidden>·</span><span className="tabular-nums">{tip.pnl_u > 0 ? "+" : ""}{Number(tip.pnl_u).toFixed(2)}u</span></>
+  const settled = SETTLED.includes(tip.status);
+  const pnl = tip.pnl_u != null && settled ? Number(tip.pnl_u) : null;
+  const linked = Boolean(tip.player_id);
+  const body = (
+    <Card className={cn("gap-snug rounded-2xl border-0 bg-card p-inset py-inset shadow-none ring-1 ring-hairline transition-colors", linked && "group-hover:bg-surface-raised")}>
+      <header className="flex items-center gap-snug">
+        <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size="sm" />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <p className="truncate text-callout font-emphasis">{name}</p>
+          <p className="truncate text-footnote text-muted-foreground tabular-nums">{tip.source === "twitter" ? "X" : "Telegram"} · {when(tip.posted_at)}</p>
+        </div>
+        <TipStatus status={tip.status} />
+      </header>
+      {line ? (
+        <div className="flex items-end justify-between gap-snug">
+          <div className="flex min-w-0 flex-col gap-hair">
+            <p className="text-title font-emphasis leading-tight first-letter:uppercase">{line}</p>
+            <p className="truncate text-footnote text-muted-foreground">
+              <span className="font-label text-foreground">{tip.action === "lay" ? "Lay" : "Back"} {tip.units != null && Number.isFinite(Number(tip.units)) ? Number(tip.units) : 1}u</span>
+              {tip.match_key ? <> · {tip.match_key}</> : null}
+            </p>
+          </div>
+          {tip.odds != null ? (
+            <div className="flex shrink-0 flex-col items-end">
+              <span className="label-cap text-caption text-muted-foreground">Odds</span>
+              <span className="font-condensed text-stat font-emphasis leading-none tabular-nums">{Number(tip.odds).toFixed(2)}</span>
+            </div>
           ) : null}
-          {tip.status === "won" || tip.status === "lost" || tip.status === "push" ? (
-            tip.result_value != null ? <><span aria-hidden>·</span><span className="tabular-nums">Result {tip.result_value}</span></> : null
-          ) : null}
-          {tip.match_key ? <><span aria-hidden>·</span><span className="truncate">{tip.match_key}</span></> : null}
+        </div>
+      ) : tip.text ? (
+        <p className="line-clamp-3 rounded-xl bg-secondary/60 px-snug py-snug text-callout text-muted-foreground">{tip.text}</p>
+      ) : null}
+      {settled && (tip.result_value != null || pnl != null) ? (
+        <footer className="flex items-center justify-between border-t border-hairline pt-snug text-callout">
+          <span className="text-muted-foreground">{tip.result_value != null ? <>Result <b className="font-label text-foreground tabular-nums">{tip.result_value}</b></> : "Settled"}</span>
+          {pnl != null ? <span className={cn("font-emphasis tabular-nums", pnl > 0 ? "text-primary" : pnl < 0 ? "text-miss" : "text-muted-foreground")}>{units(pnl)}</span> : null}
         </footer>
-      </div>
-    </article>
+      ) : null}
+    </Card>
   );
-  if (tip.player_id) {
+  if (linked) {
     return (
-      <Link to={`/player/${encodeURIComponent(tip.player_id)}`} onClick={onOpen} className="block outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        {inner}
+      <Link to={`/player/${encodeURIComponent(tip.player_id as string)}`} onClick={onOpen} className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        {body}
       </Link>
     );
   }
-  return <div onClick={onOpen}>{inner}</div>;
+  return <div onClick={onOpen}>{body}</div>;
 }
 
-/** Compact tipster record chip for the Tips strip. */
-export function TipsterChip({ a, selected, onSelect }: { a: TipsterAgg; selected: boolean; onSelect: () => void }) {
-  const record = a.settled ? `${a.won}–${a.lost}` : "";
-  const name = a.tipster_name || a.tipster_key || "All";
-  const showFace = Boolean(a.tipster_key);
+/** Tipster record card for the Tips rail: face, name, W–L, hit rate and units. Selecting it filters the feed; the same card with no key is "All tipsters". */
+export function TipsterCard({ a, selected, onSelect }: { a: TipsterAgg; selected: boolean; onSelect: () => void }) {
+  const name = a.tipster_name || a.tipster_key || "All tipsters";
+  const s = summarize([a]);
   return (
-    <Chip on={selected} onClick={onSelect}>
-      {showFace ? <TipsterFace name={name} avatar={a.avatar} size="sm" /> : null}
-      <span className="max-w-40 truncate">{name}</span>
-      {record && <span className={cn("tabular-nums", selected ? "text-primary-foreground/80" : "text-muted-foreground")}>{record}</span>}
-    </Chip>
+    <button type="button" aria-pressed={selected} onClick={onSelect}
+      className={cn("flex w-40 shrink-0 flex-col gap-snug rounded-2xl p-snug text-left outline-none ring-1 transition-[transform,colors] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98]",
+        selected ? "bg-primary/10 ring-primary" : "bg-card ring-hairline hover:bg-surface-raised")}>
+      <span className="flex items-center gap-snug">
+        {a.tipster_key ? <TipsterFace name={name} avatar={a.avatar} source={a.source} size="sm" /> : null}
+        <span className="min-w-0 truncate text-callout font-emphasis">{name}</span>
+      </span>
+      {s.settled ? (
+        <span className="flex items-baseline justify-between gap-tight tabular-nums">
+          <span className="text-callout font-label">{s.won}–{s.lost}<span className="ml-tight text-footnote font-copy text-muted-foreground">{s.hit != null ? `${Math.round(s.hit * 100)}%` : ""}</span></span>
+          <span className={cn("text-footnote font-label", s.pnl > 0 ? "text-primary" : s.pnl < 0 ? "text-miss" : "text-muted-foreground")}>{units(s.pnl)}</span>
+        </span>
+      ) : (
+        <span className="text-footnote text-muted-foreground">No settled tips yet</span>
+      )}
+    </button>
+  );
+}
+
+/** Cumulative units after each settled tip, oldest first (the feed is newest first). Push / void add nothing. */
+export function pnlSeries(tips: TipRow[]): number[] {
+  let run = 0;
+  return tips.filter((t) => SETTLED.includes(t.status) && t.pnl_u != null).reverse().map((t) => (run += Number(t.pnl_u)));
+}
+
+/** Units curve of the settled tips shown: a line from the first tip to the latest total, with a dashed zero line. Needs two settled tips. */
+export function PnlCurve({ series, className }: { series: number[]; className?: string }) {
+  if (series.length < 2) return null;
+  const pts = [0, ...series];
+  const lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
+  const x = (i: number) => (i / (pts.length - 1)) * 100;
+  const y = (v: number) => 36 - ((v - lo) / span) * 32;
+  const end = series[series.length - 1];
+  const tone = end >= 0 ? "var(--primary)" : "var(--miss)";
+  return (
+    <svg viewBox="0 0 100 40" preserveAspectRatio="none" className={cn("h-16 w-full", className)} role="img" aria-label={`Units over the last ${series.length} settled tips, now ${units(end)}`}>
+      <line x1="0" x2="100" y1={y(0)} y2={y(0)} stroke="currentColor" strokeOpacity="0.3" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
+      <polyline fill="none" stroke={tone} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={pts.map((v, i) => `${x(i)},${y(v)}`).join(" ")} />
+    </svg>
   );
 }
