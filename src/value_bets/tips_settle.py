@@ -603,7 +603,7 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
         return
     index = ledger._archive_index(archive_root)
     store = Store(data_root)
-    days = set().union(*(_match_days(tip) | _test_days(tip) for tip in open_tips))
+    days = set().union(*(_match_days(tip) | _match_days(tip, ahead=True) | _test_days(tip) for tip in open_tips))
     months = {d[:7] for d in days}
     matches = [m for m in pending_provisional(store) if m["date"] in days]
     players = defaultdict(list)

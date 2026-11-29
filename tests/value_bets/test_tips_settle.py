@@ -62,7 +62,7 @@ def test_player_name_recovered_and_missing_archive_result_stays_open():
     assert settle_one({**tip, "text": "unidentified pick", "player_id": "bad"}, [], [match]) is None
 
 
-def test_base_zip_supplies_score_for_open_tip(tmp_path: Path):
+def test_base_zip_supplies_next_day_score_for_open_tip(tmp_path: Path):
     data = tmp_path / "data"
     store = Store(data)
     store.upsert([MatchRecord("123", DAY, "T20", gender="female", team_a="North Stars", team_b="South", result="win", winner="South")])
@@ -74,7 +74,7 @@ def test_base_zip_supplies_score_for_open_tip(tmp_path: Path):
                for _ in range(6)]}]}]}
     with ZipFile(archive, "w") as z:
         z.writestr("123.json", json.dumps(doc))
-    tip = {**TIP, "id": "tip", "text": "North Stars over 5 in 1 over", "line": 5}
+    tip = {**TIP, "id": "tip", "posted_at": "2026-11-28T12:00:00Z", "text": "North Stars over 5 in 1 over", "line": 5}
     [(tip_id, result)] = list(settlement_patches([tip], tmp_path / "archive", data, archive))
     assert (tip_id, result["status"], result["result_value"]) == ("tip", "won", 6)
 
