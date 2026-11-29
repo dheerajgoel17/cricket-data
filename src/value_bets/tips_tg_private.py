@@ -115,10 +115,11 @@ async def _fetch_async(
                     photo = bool(getattr(msg, "photo", None))
                     pick = tips_parse.parse_tip_text(caption)
                     caption_is_pick = (pick and pick.get("intent") == "tip") or tips_parse.is_position_update(caption)
-                    ocr = await tips_ocr.ocr_telethon_message(client, msg) if photo and (audit or not caption_is_pick) else ""
+                    needs_context = pick and pick.get("market") == "runline"
+                    ocr = await tips_ocr.ocr_telethon_message(client, msg, psm=6 if needs_context else 3) if photo and (audit or needs_context or not caption_is_pick) else ""
                     if caption_is_pick:
                         # OCR often contains account controls or old lines alongside a valid caption.
-                        text = caption
+                        text = tips_ocr.market_context(caption, ocr, pick["line"]) if needs_context else caption
                     else:
                         text = tips_ocr.merge_caption_ocr(caption, ocr)
                     if not text and not photo and not audit:

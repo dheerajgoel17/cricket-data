@@ -23,7 +23,7 @@ from cricket_site.parse import INN_LEN, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
 from . import archive, ledger
-from .tips_parse import classify_tip_intent, parse_tip_text, slip_picks
+from .tips_parse import announced_bundle, classify_tip_intent, is_personal_slip, parse_tip_text
 from .util import now_utc, parse_ts
 
 
@@ -231,10 +231,10 @@ def _one_each(hits: list[tuple[dict, str | None, dict | None]]) -> list[tuple[di
 
 
 def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str, prefix: bool, ahead: bool = False) -> list[tuple[dict, str | None, dict | None]]:
-    a, b = archive._sides({"match": tip.get("match_key")})
+    a, b = tip.get("match_a"), tip.get("match_b")
     if not (a and b):
-        a, b = tip.get("match_a"), tip.get("match_b")
-    keys = frozenset(archive.team_key(n) for n in (a, b) if n)
+        a, b = archive._sides({"match": tip.get("match_key")})
+    keys = frozenset(archive.team_key(_NATIONAL.get(n, n)) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
     days, tdays = _match_days(tip, ahead), _test_days(tip)
     hits = []
@@ -370,8 +370,14 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
     innings = m.get("innings") or []
     if not innings or m.get("incomplete"):
         return None, False
+    if stat == "first_innings_runs":
+        return (None, True) if m.get("dls") else (innings[0]["runs"], False)
     if not qualifies(m):
         return None, True
+    if stat == "first_innings_runs_premium":
+        return innings[0]["runs"], False
+    if stat == "runs":
+        return sum(i["runs"] for i in innings), False
     if stat == "impact_overs":
         return _impact_overs(innings, m["bpo"], line), False
     if stat == "highest_over":
@@ -465,7 +471,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
 def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None) -> dict[str, Any] | None:
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
-    if classify_tip_intent(tip.get("text") or "", tip) != "tip" and not slip_picks(tip.get("text") or ""):  # a slip's text reads as a recap, its bets are picks
+    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
@@ -474,15 +480,18 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(boundaries|fours|sixes|impact_overs|highest_over|bowler_runs)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|impact_overs|highest_over|bowler_runs)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    total_market = mtotal[1] if mtotal else None
+    if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium"):
+        total_market = tip["market"]
     hits = _matches(tip, matches, index, team, player, pid) if team else []
-    if mtotal:
+    if total_market:
         hits = _matches(tip, matches, index, "", "", "")
     if team and tip["kind"] == "fancy" and len(pair := _draw_matches(tip, matches)) == 1:
         m = pair[0][0]
         if side := _team_match(team, (m["team_a"], m["team_b"]), m.get("gender") == "female", prefix=True):
             hits = [(m, side, None)]
-    if len(hits) > 1 and team and not mtotal and scorecard:  # two matches fit (the code names no opponent): the same grade in each is still the grade
+    if len(hits) > 1 and team and not total_market and scorecard:  # two matches fit (the code names no opponent): the same grade in each is still the grade
         outs = [settle_one(tip, index, [h[0]], scorecard=scorecard) for h in hits]
         if all(o and o["status"] == outs[0]["status"] and o["status"] != "void" for o in outs):
             return {k: v for k, v in outs[0].items() if k not in ("match_key", "match_a", "match_b", "start_utc")}
@@ -516,14 +525,19 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         score = scorecard(match)
         if mtotal and mtotal[1] == "bowler_runs":  # the most runs any one bowler conceded, from the players' rows
             conceded = [int(p["runs_conceded"]) for p in match.get("players") or [] if str(p.get("runs_conceded") or "").strip().isdigit()]
+            if score and score.get("bowl"):
+                conceded = [b["rc"] for b in score["bowl"]]
             if conceded and score:
                 value, voided = (None, True) if not qualifies(score) else (max(conceded), False)
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": tip["market"]}
-        elif score and mtotal:
-            value, voided = _match_total(score, mtotal[1], tip["line"])
+        elif score and total_market:
+            value, voided = _match_total(score, total_market, tip["line"])
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "",
                         "market": tip["market"]}
         elif score:
+            if score["fmt"] == 2 and not inn and stat == "runs" and re.search(r"\blambi\b", tip.get("text") or "", re.I):
+                if sum(i["team"] == side for i in score["innings"]) == 1:
+                    inn = 1
             day = (parse_ts(tip.get("posted_at")).date() - date.fromisoformat(match["date"])).days if parse_ts(tip.get("posted_at")) else 0
             value, voided = _fancy_value(score, side, stat, inn, overs, bat_first, max(day, 0), tip["line"])
             resolved = {"kind": "fancy", "team": side, "inn": inn, "player_id": None, "player_name": "", "stat": "",
@@ -589,7 +603,7 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
         return
     index = ledger._archive_index(archive_root)
     store = Store(data_root)
-    days = set().union(*(_match_days(tip) | _test_days(tip) for tip in open_tips))
+    days = set().union(*(_match_days(tip) | _match_days(tip, ahead=True) | _test_days(tip) for tip in open_tips))
     months = {d[:7] for d in days}
     matches = [m for m in pending_provisional(store) if m["date"] in days]
     players = defaultdict(list)
@@ -647,7 +661,7 @@ def settle_live(tip: dict, live: list[dict], index: list[dict]) -> dict[str, Any
     total waits for the match to qualify (a shortened match voids it). Whole-number lines need the count to go above the line, never level with it."""
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
-    if classify_tip_intent(tip.get("text") or "", tip) != "tip" and not slip_picks(tip.get("text") or ""):  # a slip's text reads as a recap, its bets are picks
+    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
@@ -713,20 +727,24 @@ _REREAD = ("kind", "side", "line", "team", "market", "inn")
 
 
 def reread(tip: dict) -> dict[str, Any] | None:
-    """The fields of an open tip when the current reader reads its saved text differently (a slip read as one junk pick, a market the reader did not know yet). A tip the
-    reader cannot read as a pick is left as it is; the units of a slip bet come from its own stake."""
+    """Refresh an announced open tip when the current reader recognizes its saved text."""
     if tip.get("status") != "open" or tip.get("parent_id") or tip.get("kind") not in ("prop", "fancy"):
         return None
     text = tip.get("text") or ""
-    pick = (slip_picks(text) or [parse_tip_text(text)])[0]
+    bundle = announced_bundle(text)
+    suffix = re.search(r"#(\d+)$", tip.get("id") or "")
+    index = int(suffix[1]) - 1 if suffix else 0
+    pick = bundle[index] if 0 <= index < len(bundle) else parse_tip_text(text) if not bundle and not is_personal_slip(text) else None
     if not pick or pick.get("intent") != "tip" or pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None:
         return None
     fresh = {"kind": pick["kind"], "side": pick["side"], "line": float(pick["line"]), "team": pick.get("team") or "", "market": pick.get("market") or "",
              "inn": int(pick.get("inn") or 0)}
-    if all((tip.get(k) if k == "line" else tip.get(k) or ("" if k not in ("inn",) else 0)) == v for k, v in fresh.items()):
+    sides = {key: pick[key] for key in ("match_a", "match_b") if pick.get(key) and not tip.get(key)}
+    unchanged = all((tip.get(k) if k == "line" else tip.get(k) or ("" if k != "inn" else 0)) == v for k, v in fresh.items())
+    if unchanged and not sides and (not bundle or tip.get("units") == pick["units"]):
         return None
     return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": pick.get("units") or tip.get("units") or 1,
-            "odds": pick.get("odds") or tip.get("odds"), **({"match_a": pick["match_a"], "match_b": pick["match_b"]} if pick.get("match_a") and pick.get("match_b") else {})}
+            "odds": pick.get("odds") or tip.get("odds"), **sides}
 
 
 def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data",
@@ -752,7 +770,7 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
     graded = {tip_id for tip_id, _ in graded_ids}
-    junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy") and not slip_picks(t.get("text") or "")
+    junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy")
             and classify_tip_intent(t.get("text") or "", t) != "tip"]  # a menu screenshot or a recap saved as a pick by an older reader: never gradable
     if junk and not dry_run:
         for tip_id in junk:

@@ -62,7 +62,7 @@ def test_player_name_recovered_and_missing_archive_result_stays_open():
     assert settle_one({**tip, "text": "unidentified pick", "player_id": "bad"}, [], [match]) is None
 
 
-def test_base_zip_supplies_score_for_open_tip(tmp_path: Path):
+def test_base_zip_supplies_next_day_score_for_open_tip(tmp_path: Path):
     data = tmp_path / "data"
     store = Store(data)
     store.upsert([MatchRecord("123", DAY, "T20", gender="female", team_a="North Stars", team_b="South", result="win", winner="South")])
@@ -74,7 +74,7 @@ def test_base_zip_supplies_score_for_open_tip(tmp_path: Path):
                for _ in range(6)]}]}]}
     with ZipFile(archive, "w") as z:
         z.writestr("123.json", json.dumps(doc))
-    tip = {**TIP, "id": "tip", "text": "North Stars over 5 in 1 over", "line": 5}
+    tip = {**TIP, "id": "tip", "posted_at": "2026-11-28T12:00:00Z", "text": "North Stars over 5 in 1 over", "line": 5}
     [(tip_id, result)] = list(settlement_patches([tip], tmp_path / "archive", data, archive))
     assert (tip_id, result["status"], result["result_value"]) == ("tip", "won", 6)
 
@@ -304,12 +304,37 @@ def test_pre_match_post_a_day_ahead_and_one_match_listed_twice():
     assert (won["result_value"], won["status"]) == (190, "won")
 
 
-def test_reread_fixes_an_open_slip_row_and_leaves_unreadable_ones():
+def test_reread_does_not_turn_a_personal_slip_into_an_announced_pick():
     from value_bets.tips_settle import reread
     slip = "https://x.test/s Select Match: All 1St Innings - P&L Eastern Storm Stakes Total Fours Over 11.5 15580 Odds:1.9"
     old = {"status": "open", "kind": "fancy", "side": "over", "line": 11.5, "team": "Fours", "market": "Fours", "inn": 0, "text": slip, "units": 1, "odds": 1.85}
-    got = reread(old)
-    assert (got["team"], got["market"], got["inn"], got["odds"]) == ("Eastern Storm", "team_total_fours", 1, 1.9)
-    assert reread({**old, **{k: got[k] for k in ("team", "market", "inn")}}) is None  # already right
+    assert reread(old) is None
     assert reread({**old, "text": "no pick here at all"}) is None
     assert reread({**old, "status": "won"}) is None
+
+
+def test_bowler_market_uses_scorecard_and_clean_match_sides():
+    from value_bets.tips_settle import settle_one
+
+    tip = {"kind": "fancy", "market": "match_total_bowler_runs", "line": 47.5, "side": "under",
+           "match_key": "AUS vs ENG 1st T20I", "match_a": "AUS", "match_b": "ENG",
+           "posted_at": "2026-11-20T17:52:00Z", "odds": 1.85, "text": "Most runs given by a bowler 48 Not"}
+    match = {"match_id": "123", "date": "2026-11-21", "team_a": "Australia", "team_b": "England",
+             "match_type": "T20", "gender": "male", "result": "win"}
+    score = {"fmt": 0, "overs": 20, "bpo": 6, "dls": 0, "res": 0, "winner": "Australia",
+             "innings": [{"team": "England", "runs": 187, "balls": 120, "wkts": 5},
+                         {"team": "Australia", "runs": 191, "balls": 119, "wkts": 7}],
+             "bowl": [{"rc": 22}, {"rc": 49}]}
+    result = settle_one(tip, [], [match], scorecard=lambda _: score)
+    assert (result["status"], result["result_value"], result["pnl_u"]) == ("lost", 49, -1.0)
+
+
+def test_first_innings_fancy_voids_on_dls_premium_uses_exchange_qualification():
+    from value_bets.tips_settle import _match_total
+
+    full = {"fmt": 1, "overs": 50, "bpo": 6, "dls": 1, "res": 0,
+            "innings": [{"runs": 134, "balls": 246, "wkts": 5}, {"runs": 113, "balls": 246, "wkts": 5}]}
+    assert _match_total(full, "first_innings_runs") == (None, True)
+    assert _match_total(full, "first_innings_runs_premium") == (134, False)
+    full["innings"][1]["balls"] = 156
+    assert _match_total(full, "first_innings_runs_premium") == (None, True)

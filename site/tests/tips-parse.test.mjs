@@ -168,3 +168,29 @@ test("value-bets post shapes and amount-based units (1 unit is 10,000)", () => {
   assert.equal(parseTipText("AUS 6 over runs 48 Yes stake 25000").units, 2.5);
   assert.equal(parseTipText("AUS 6 over runs 48 Yes").units, 1);
 });
+
+test("hashtags and URLs do not supply decimal odds", () => {
+  for (const post of ["WP Total Fours\nOver 11.5 ✅\n#CSAT20", "Eastern Storm Total Fours Over 10.5 #CSAT20"]) {
+    assert.equal(parseTipText(post).odds, 1.85);
+  }
+  assert.equal(parseTipText("North Stars Total Fours Over 10.5 #Odds20 https://example.invalid/@99 Odds:1.90").odds, 1.9);
+  assert.equal(parseTipText("North Stars Total Fours Over 10.5 at 2").odds, 2);
+});
+
+test("a multi-digit stake on a receipt is evidence of a recap", () => {
+  const pick = { kind: "fancy", side: "over", line: 11.5 };
+  assert.equal(classifyTipIntent("WP Total Fours\nOver 11.5 ✅", pick), "tip");
+  assert.equal(classifyTipIntent("Western Province Total Fours Over 11.5 Over 11.5 Stakes 18655 1943", pick), "result_update");
+});
+
+test("reads Lambi as runs and first innings totals with compact fixture tags", () => {
+  const named = parseTipText("India Lambi 471 Not | 1.5 Units\nNZvIND Test");
+  assert.deepEqual([named.team, named.market, named.line], ["India", "team_total_runs", 470.5]);
+  const first = parseTipText("First Innings Total 305 | Not 1.5 Units\nNZvsIND");
+  assert.deepEqual([first.market, first.line, first.match_a, first.match_b], ["first_innings_runs", 304.5, "NZ", "IND"]);
+});
+
+test("uses verified image heading for a teamless Lambi caption", () => {
+  const p = parseTipText("Lambi 323 Not 1.5 units\nINDvsUAE\nImage market: first innings - India total");
+  assert.deepEqual([p.team, p.inn, p.line, p.side], ["India", 1, 322.5, "under"]);
+});

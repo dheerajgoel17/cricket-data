@@ -153,19 +153,54 @@ def test_valuebets_post_shapes_and_amount_units():
     assert (parse_tip_text("Won ✅🏆 Show some love via reactions") or {}).get("intent") != "tip"
 
 
-def test_slip_screenshots_give_every_bet_and_highest_over_header():
-    from value_bets.tips_parse import parse_tip_text, slip_picks
-    ocr = ("Select Match: All Show Details 1St Innings - P&L Eastern Storm Stakes Total Fours Over 11.5 15580 +14022.00 Odds:1.9 "
-           "1st Innings - Eastern Storm Stakes P&L Total Fours Over 10.5 16496 +14021.60 Odds:1.85 "
-           "P&L 20 Over Run Es Stakes 20000 +20000.00 Runs/Odds:145 06/11/2026 21:36:38")  # the 20 over line is not read: its side is not on the slip
-    got = [(p["team"], p["market"], p["inn"], p["side"], p["line"], p["odds"]) for p in slip_picks(ocr)]
-    assert got == [("Eastern Storm", "team_total_fours", 1, "over", 11.5, 1.9), ("Eastern Storm", "team_total_fours", 1, "over", 10.5, 1.85)]
-    test = ("SINGLE 9 Nov 2026, 11:15 OPEN Second innings ICC Test Championship Bangladesh vs West Indies 79:398 2 innings overs 0 to 25 - Bangladesh "
-            "total over 77.5 49:398 Total Odds 1.82 Stake 50000.00 = Potential Win 91000.00")
-    (pick,) = slip_picks(test)
-    assert (pick["team"], pick["market"], pick["inn"], pick["line"], pick["units"], pick["odds"]) == ("Bangladesh", "overs_25", 2, 77.5, 5.0, 1.82)
-    assert slip_picks("Bangladesh over 33.5 Fours backed with 5 points") == []
+def test_personal_receipt_is_not_a_second_announced_pick():
+    from value_bets.tips_poll import _payload
+
+    def payload(text):
+        return _payload({"tipster_key": "edge"}, source="telegram", ext_id="tg:test:1", text=text,
+                        posted_at="2026-11-07T16:04:37Z", parent_id="tg:test:0")
+
+    original = payload("WP Total Fours\nOver 11.5 ✅\n#CSAT20")
+    assert original["pick"]["line"] == 11.5
+    slip = "Western Province v Lions Ist Innings - Western Province Total Fours Over 11.5 Over 11.5 20 Over Run Wp Stakes 18655 1943"
+    assert payload(slip) is None
+    assert payload("Green out at 1.34")["parent_id"] == "tg:test:0"
+
+
+def test_highest_over_and_bowler_runs_headers():
     pick = parse_tip_text("Total in the highest scoring over 19 Not 1.5 unit/15,000\n\n• Bet Available at: http://zircon7.com\n\nNZ🆚IND")
     assert (pick["market"], pick["side"], pick["line"], pick["units"], pick["match_a"], pick["match_b"]) == ("match_total_highest_over", "under", 18.5, 1.5, "NZ", "IND")
     bowler = parse_tip_text("AUS v ENG 1st T20I\n\n#PreMatch\n\nMost Runs Given By A Bowler\n\n48 Not 🔻\n\nAvailable at Tnbook777.com")
     assert (bowler["market"], bowler["side"], bowler["line"], bowler["match_a"]) == ("match_total_bowler_runs", "under", 47.5, "AUS")
+
+
+def test_hashtag_and_urls_cannot_supply_decimal_odds():
+    from value_bets.tips_parse import _extract_odds
+
+    for post in ("WP Total Fours\nOver 11.5 ✅\n#CSAT20", "Eastern Storm Total Fours Over 10.5 #CSAT20"):
+        assert parse_tip_text(post)["odds"] == 1.85
+        assert _extract_odds(post) is None
+    assert _extract_odds("North Stars Over 10.5 #Odds20 https://example.invalid/@99 Odds:1.90") == 1.9
+    assert _extract_odds("North Stars Over 10.5 at 2") == 2
+
+
+def test_combined_post_keeps_existing_fours_id_and_bat_first_team_lines():
+    from value_bets.tips_poll import _announced_rows
+
+    text = ("PREMATCH BETS FOR SIXERSvsHOBART\n● SIXERS 156.5 YES\n● HOBART 158 YES\n"
+            "● TOTAL MATCH RUNS 305.5 YES\n● TOTAL FOURS 33.5 YES\nAll with HALF STAKES")
+    rows = _announced_rows({"tipster_key": "e"}, ext_id="tg:e:1", text=text, source="telegram",
+                           posted_at="2026-11-01T05:24:00Z")
+    assert [(row["id"], row["pick"]["market"], row["units"]) for row in rows] == [
+        ("tg:e:1", "match_total_fours", 0.5), ("tg:e:1#2", "team_total_runs_bf", 0.5),
+        ("tg:e:1#3", "team_total_runs_bf", 0.5), ("tg:e:1#4", "match_total_runs", 0.5),
+    ]
+    assert parse_tip_text("Hobart Team Runs 158 Yes")["market"] == "team_total_runs"
+
+
+def test_lambi_runline_and_first_innings_market():
+    named = parse_tip_text("India Lambi 471 Not | 1.5 Units\nNZvIND Test")
+    assert (named["team"], named["market"], named["line"]) == ("India", "team_total_runs", 470.5)
+    assert parse_tip_text("Lambi 323 Not\nINDvsUAE")["market"] == "runline"
+    first = parse_tip_text("First Innings Total 305 | Not 1.5 Units\nNZvsIND")
+    assert (first["market"], first["line"], first["match_a"], first["match_b"]) == ("first_innings_runs", 304.5, "NZ", "IND")

@@ -18,4 +18,10 @@ describe("Tips screen contract", () => {
     expect(card).toMatch(/memo\(function TipCard/);
     expect(card).toMatch(/@cricket\/engine\/tip-label\.js/);
   });
+  it("sets foreground text on the dark Tips cards", () => {
+    expect(card).toMatch(/foreground: \{ color: color\.foreground \}/);
+    expect(card).toMatch(/style=\{\[t\.bodyStrong, styles\.foreground\]\}/);
+    expect(card).toMatch(/style=\{\[dStrong\.title, styles\.foreground\]\}/);
+    expect(card).toMatch(/tileValue: \{ \.\.\.dStrong\.title, color: color\.foreground \}/);
+  });
 });

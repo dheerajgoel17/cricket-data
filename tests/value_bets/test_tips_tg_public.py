@@ -52,3 +52,22 @@ def test_preview_page_gives_the_channel_photo():
     p = _PreviewParser()
     p.feed('<div class="tgme_channel_info_header"><i class="tgme_page_photo_image bgcolor1"><img src="https://cdn.example/photo.jpg"></i></div>')
     assert p.avatar == "https://cdn.example/photo.jpg"
+
+
+def test_preview_retains_public_bet_image_for_caption_context():
+    from value_bets.tips_ocr import market_context
+    from value_bets.tips_parse import parse_tip_text
+
+    [post] = parse_preview_html("""
+    <div class="tgme_widget_message" data-post="sample/4112">
+      <a class="tgme_widget_message_photo_wrap" style="background-image:url('https://example.invalid/post.jpg')"></a>
+      <div class="tgme_widget_message_text js-message_text">Lambi 323 Not 1.5 units<br>INDvsUAE</div>
+    </div>
+    """)
+    assert post["photo_url"] == "https://example.invalid/post.jpg"
+    before = parse_tip_text(post["text"])
+    assert before["market"] == "runline"
+    assert market_context(post["text"], "First innings - India total 312.5", 322.5) == post["text"]
+    text = market_context(post["text"], "First innings - India total Over Under 322.5 1.85 322.5 1.85", 322.5)
+    after = parse_tip_text(text)
+    assert (after["team"], after["inn"], after["side"], after["line"], after["units"]) == ("India", 1, "under", 322.5, 1.5)
