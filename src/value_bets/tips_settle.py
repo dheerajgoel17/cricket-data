@@ -428,12 +428,18 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     base, key = sb
     open_tips = list_open(base, key)
     counts: dict[str, int] = {}
+    graded_ids: list[tuple[str, dict]] = []
     for tip_id, patch in settlement_patches(open_tips, archive_root, data_root, base_zip):
+        graded_ids.append((tip_id, patch))
         if not dry_run:
             patch_tip(base, key, tip_id, patch)
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
-    return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts}
+    graded = {tip_id for tip_id, _ in graded_ids}
+    cutoff = now_utc() - timedelta(hours=48)
+    stale = sum(1 for tip in open_tips if tip["id"] not in graded and (parse_ts(tip.get("posted_at")) or now_utc()) < cutoff)
+    return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts,
+            "open_over_48h": stale}
 
 
 def main(argv: list[str] | None = None) -> int:
