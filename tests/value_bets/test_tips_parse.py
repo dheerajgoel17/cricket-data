@@ -88,3 +88,13 @@ def test_telegram_exchange_side_follows_labelled_line():
                           ("213 Under", "under"), ("Not over 213", "under")):
         pick = parse_tip_text(f"ADKR 20 Over Runs {wording}")
         assert (pick["side"], pick["line"]) == (side, 213)
+
+
+def test_real_channel_shapes_innings_totals_and_to_score():
+    got = parse_tip_text("SA 1st Inns Runs\n\nUnder 442.5 🔻\n\nAvailable at the book\n\n#SAvBAN")
+    assert (got["team"], got["market"], got["inn"], got["side"], got["line"]) == ("SA", "team_total_runs", 1, "under", 442.5)
+    got = parse_tip_text("IND 1st Inns Runs\n\n579 Yes ✅\n\nAvailable at the book\n\n#NZvIND")
+    assert (got["team"], got["market"], got["inn"], got["side"], got["line"]) == ("IND", "team_total_runs", 1, "over", 579)
+    got = parse_tip_text("Backed NZ to Score 309 Yes in 50 Overs ✅")
+    assert (got["team"], got["market"], got["side"], got["line"], got["intent"]) == ("NZ", "overs_50", "over", 309, "tip")
+    assert parse_tip_text("Draw Laid @ 2.4\n\n#NZvIND") is None
