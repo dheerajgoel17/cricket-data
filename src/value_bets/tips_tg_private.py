@@ -63,8 +63,12 @@ async def _fetch_async(
             offset_id = 0
             reached_since = False
             while True:
+                # Telethon rejects offset_id=None (max(None, int) TypeError); omit when 0.
                 try:
-                    messages = await client.get_messages(entity, limit=100, offset_id=offset_id or None)
+                    kwargs: dict[str, Any] = {"limit": 100}
+                    if offset_id:
+                        kwargs["offset_id"] = offset_id
+                    messages = await client.get_messages(entity, **kwargs)
                 except Exception:
                     break
                 batch = list(messages or [])
