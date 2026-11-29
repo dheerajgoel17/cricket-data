@@ -141,7 +141,7 @@ export function parseTipText(text) {
 
   const vs = /\b([A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+v(?:s\.?|ersus)?\s+([A-Za-z][A-Za-z0-9 .&'-]{1,40})\b/i.exec(raw);
   const match_a = vs ? cleanName(vs[1]) : undefined;
-  const match_b = vs ? cleanName(vs[2]) : undefined;
+  const match_b = vs ? cleanName(vs[2].replace(/\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$/i, "")) : undefined;
 
   // Missing odds → default 1.85 (tipster posts often omit price).
   const oddsOk = extractOdds(raw) ?? 1.85;
@@ -176,6 +176,15 @@ export function parseTipText(text) {
       kind: "fancy", team: cleanName(scored.team), market: `overs_${Number(scored.overs)}`, inn: 0,
       side: ["yes", "over"].includes(scored.side.toLowerCase()) ? "over" : "under",
       line: Number(scored.line), ...stakeBits, ...matchBits,
+    };
+  }
+  const mtotal = /\btotal\s+match\s+(?<stat>boundaries|fours|sixes)\s+(?:(?<side>not\s+over|over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  if (!pick && mtotal) {
+    const mside = (mtotal.side ?? mtotal.xside).toLowerCase();
+    pick = {
+      kind: "fancy", team: "", market: `match_total_${mtotal.stat.toLowerCase()}`, inn: 0,
+      side: ["over", "o", "yes"].includes(mside) ? "over" : "under",
+      line: Number(mtotal.line ?? mtotal.xline), ...stakeBits, ...matchBits,
     };
   }
   if (!pick && prop) {

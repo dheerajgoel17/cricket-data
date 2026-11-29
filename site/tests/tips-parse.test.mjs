@@ -127,3 +127,9 @@ test("real channel shapes: innings totals and to-score lines", () => {
   const c = parseTipText("Backed NZ to Score 309 Yes in 50 Overs ✅");
   assert.deepEqual([c.team, c.market, c.side, c.line, c.intent], ["NZ", "overs_50", "over", 309, "tip"]);
 });
+
+test("total match boundaries parse with cleaned match names", () => {
+  const got = parseTipText("NZ v IND 5th ODI\n\n#PreMatch\n\nTotal Match Boundaries\n\n63 Yes ✅\n\nAvailable at the book\n\nThreats: Siraj");
+  assert.deepEqual([got.kind, got.market, got.side, got.line, got.team, got.match_a, got.match_b],
+    ["fancy", "match_total_boundaries", "over", 63, "", "NZ", "IND"]);
+});
