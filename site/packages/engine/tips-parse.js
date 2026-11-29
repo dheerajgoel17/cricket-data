@@ -166,7 +166,9 @@ export function parseTipText(text) {
   const oddsOk = extractOdds(raw) ?? 1.85;
   const action = extractAction(raw);
   const units = extractUnits(raw);
-  const matchBits = match_a && match_b ? { match_a, match_b } : {};
+  const compact = /\b([A-Z]{2,12})(?:vs|v)([A-Z]{2,12})\b/.exec(text);
+  const matchBits = compact ? { match_a: compact[1], match_b: compact[2] }
+    : match_a && match_b ? { match_a, match_b } : {};
   const stakeBits = {
     action,
     units,
@@ -176,8 +178,19 @@ export function parseTipText(text) {
 
   const prop = /([A-Za-z][A-Za-z .'-]{1,40}?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?/i.exec(raw);
   let pick = null;
+  const runline = /^(?:(?<team>[A-Za-z][A-Za-z .&'-]{0,35}?)\s+)?(?<market>lambi|first innings total)\s+(?<line>\d+(?:\.\d+)?)\s*[|:]?\s+(?<side>yes|no|not|over|under)\b/i.exec(raw)?.groups;
+  if (runline) {
+    const side = runline.side.toLowerCase();
+    const team = cleanName(runline.team ?? "");
+    const market = runline.market.toLowerCase() === "first innings total"
+      ? (/\bpremium\b/i.test(raw) ? "first_innings_runs_premium" : "first_innings_runs")
+      : team ? "team_total_runs" : "runline";
+    pick = { kind: "fancy", team, market, inn: 0,
+      side: ["yes", "over"].includes(side) ? "over" : "under",
+      line: half(side, Number(runline.line)), ...stakeBits, ...matchBits };
+  }
   const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
-  if (labelled) {
+  if (!pick && labelled) {
     const overs = Number(labelled.overs || 0);
     const side = (labelled.side ?? labelled.exchangeSide).toLowerCase();
     pick = {
@@ -207,7 +220,7 @@ export function parseTipText(text) {
       odds: extractOdds(`@ ${won.odds}`) ?? 1.85, ...matchBits,
     };
   }
-  const mtotal = /\btotal\s+(?:match\s+)?(?<stat>boundaries|fours|sixes|impact\s+overs)\s*[:–—-]?\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  const mtotal = /\btotal\s+(?:match\s+)?(?<stat>boundaries|fours|sixes|impact\s+overs)\s*[:–—-]?\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups ?? /\btotal\s+(?:match\s+)?(?<stat>runs)\s+(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no)\b/i.exec(raw)?.groups;
   if (!pick && mtotal) {
     const mside = (mtotal.side ?? mtotal.xside).toLowerCase();
     pick = {

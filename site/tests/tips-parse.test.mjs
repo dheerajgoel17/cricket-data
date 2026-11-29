@@ -182,3 +182,10 @@ test("a multi-digit stake on a receipt is evidence of a recap", () => {
   assert.equal(classifyTipIntent("WP Total Fours\nOver 11.5 ✅", pick), "tip");
   assert.equal(classifyTipIntent("Western Province Total Fours Over 11.5 Over 11.5 Stakes 18655 1943", pick), "result_update");
 });
+
+test("reads Lambi as runs and first innings totals with compact fixture tags", () => {
+  const named = parseTipText("India Lambi 471 Not | 1.5 Units\nNZvIND Test");
+  assert.deepEqual([named.team, named.market, named.line], ["India", "team_total_runs", 470.5]);
+  const first = parseTipText("First Innings Total 305 | Not 1.5 Units\nNZvsIND");
+  assert.deepEqual([first.market, first.line, first.match_a, first.match_b], ["first_innings_runs", 304.5, "NZ", "IND"]);
+});

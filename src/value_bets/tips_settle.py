@@ -23,7 +23,7 @@ from cricket_site.parse import INN_LEN, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
 from . import archive, ledger
-from .tips_parse import classify_tip_intent, is_personal_slip, parse_tip_text
+from .tips_parse import announced_bundle, classify_tip_intent, is_personal_slip, parse_tip_text
 from .util import now_utc, parse_ts
 
 
@@ -370,8 +370,14 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
     innings = m.get("innings") or []
     if not innings or m.get("incomplete"):
         return None, False
+    if stat == "first_innings_runs":
+        return (None, True) if m.get("dls") else (innings[0]["runs"], False)
     if not qualifies(m):
         return None, True
+    if stat == "first_innings_runs_premium":
+        return innings[0]["runs"], False
+    if stat == "runs":
+        return sum(i["runs"] for i in innings), False
     if stat == "impact_overs":
         return _impact_overs(innings, m["bpo"], line), False
     if stat == "highest_over":
@@ -474,15 +480,18 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(boundaries|fours|sixes|impact_overs|highest_over|bowler_runs)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|impact_overs|highest_over|bowler_runs)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    total_market = mtotal[1] if mtotal else None
+    if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium"):
+        total_market = tip["market"]
     hits = _matches(tip, matches, index, team, player, pid) if team else []
-    if mtotal:
+    if total_market:
         hits = _matches(tip, matches, index, "", "", "")
     if team and tip["kind"] == "fancy" and len(pair := _draw_matches(tip, matches)) == 1:
         m = pair[0][0]
         if side := _team_match(team, (m["team_a"], m["team_b"]), m.get("gender") == "female", prefix=True):
             hits = [(m, side, None)]
-    if len(hits) > 1 and team and not mtotal and scorecard:  # two matches fit (the code names no opponent): the same grade in each is still the grade
+    if len(hits) > 1 and team and not total_market and scorecard:  # two matches fit (the code names no opponent): the same grade in each is still the grade
         outs = [settle_one(tip, index, [h[0]], scorecard=scorecard) for h in hits]
         if all(o and o["status"] == outs[0]["status"] and o["status"] != "void" for o in outs):
             return {k: v for k, v in outs[0].items() if k not in ("match_key", "match_a", "match_b", "start_utc")}
@@ -521,11 +530,14 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             if conceded and score:
                 value, voided = (None, True) if not qualifies(score) else (max(conceded), False)
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": tip["market"]}
-        elif score and mtotal:
-            value, voided = _match_total(score, mtotal[1], tip["line"])
+        elif score and total_market:
+            value, voided = _match_total(score, total_market, tip["line"])
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "",
                         "market": tip["market"]}
         elif score:
+            if score["fmt"] == 2 and not inn and stat == "runs" and re.search(r"\blambi\b", tip.get("text") or "", re.I):
+                if sum(i["team"] == side for i in score["innings"]) == 1:
+                    inn = 1
             day = (parse_ts(tip.get("posted_at")).date() - date.fromisoformat(match["date"])).days if parse_ts(tip.get("posted_at")) else 0
             value, voided = _fancy_value(score, side, stat, inn, overs, bat_first, max(day, 0), tip["line"])
             resolved = {"kind": "fancy", "team": side, "inn": inn, "player_id": None, "player_name": "", "stat": "",
@@ -719,15 +731,20 @@ def reread(tip: dict) -> dict[str, Any] | None:
     if tip.get("status") != "open" or tip.get("parent_id") or tip.get("kind") not in ("prop", "fancy"):
         return None
     text = tip.get("text") or ""
-    pick = parse_tip_text(text) if not is_personal_slip(text) else None
+    bundle = announced_bundle(text)
+    suffix = re.search(r"#(\d+)$", tip.get("id") or "")
+    index = int(suffix[1]) - 1 if suffix else 0
+    pick = bundle[index] if 0 <= index < len(bundle) else parse_tip_text(text) if not bundle and not is_personal_slip(text) else None
     if not pick or pick.get("intent") != "tip" or pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None:
         return None
     fresh = {"kind": pick["kind"], "side": pick["side"], "line": float(pick["line"]), "team": pick.get("team") or "", "market": pick.get("market") or "",
              "inn": int(pick.get("inn") or 0)}
-    if all((tip.get(k) if k == "line" else tip.get(k) or ("" if k not in ("inn",) else 0)) == v for k, v in fresh.items()):
+    sides = {key: pick[key] for key in ("match_a", "match_b") if pick.get(key) and not tip.get(key)}
+    unchanged = all((tip.get(k) if k == "line" else tip.get(k) or ("" if k != "inn" else 0)) == v for k, v in fresh.items())
+    if unchanged and not sides and (not bundle or tip.get("units") == pick["units"]):
         return None
     return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": pick.get("units") or tip.get("units") or 1,
-            "odds": pick.get("odds") or tip.get("odds"), **({"match_a": pick["match_a"], "match_b": pick["match_b"]} if pick.get("match_a") and pick.get("match_b") else {})}
+            "odds": pick.get("odds") or tip.get("odds"), **sides}
 
 
 def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data",

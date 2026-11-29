@@ -182,3 +182,25 @@ def test_hashtag_and_urls_cannot_supply_decimal_odds():
         assert _extract_odds(post) is None
     assert _extract_odds("North Stars Over 10.5 #Odds20 https://example.invalid/@99 Odds:1.90") == 1.9
     assert _extract_odds("North Stars Over 10.5 at 2") == 2
+
+
+def test_combined_post_keeps_existing_fours_id_and_bat_first_team_lines():
+    from value_bets.tips_poll import _announced_rows
+
+    text = ("PREMATCH BETS FOR SIXERSvsHOBART\n● SIXERS 156.5 YES\n● HOBART 158 YES\n"
+            "● TOTAL MATCH RUNS 305.5 YES\n● TOTAL FOURS 33.5 YES\nAll with HALF STAKES")
+    rows = _announced_rows({"tipster_key": "e"}, ext_id="tg:e:1", text=text, source="telegram",
+                           posted_at="2026-11-01T05:24:00Z")
+    assert [(row["id"], row["pick"]["market"], row["units"]) for row in rows] == [
+        ("tg:e:1", "match_total_fours", 0.5), ("tg:e:1#2", "team_total_runs_bf", 0.5),
+        ("tg:e:1#3", "team_total_runs_bf", 0.5), ("tg:e:1#4", "match_total_runs", 0.5),
+    ]
+    assert parse_tip_text("Hobart Team Runs 158 Yes")["market"] == "team_total_runs"
+
+
+def test_lambi_runline_and_first_innings_market():
+    named = parse_tip_text("India Lambi 471 Not | 1.5 Units\nNZvIND Test")
+    assert (named["team"], named["market"], named["line"]) == ("India", "team_total_runs", 470.5)
+    assert parse_tip_text("Lambi 323 Not\nINDvsUAE")["market"] == "runline"
+    first = parse_tip_text("First Innings Total 305 | Not 1.5 Units\nNZvsIND")
+    assert (first["market"], first["line"], first["match_a"], first["match_b"]) == ("first_innings_runs", 304.5, "NZ", "IND")

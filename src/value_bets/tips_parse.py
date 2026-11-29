@@ -40,10 +40,17 @@ _TO_SCORE = re.compile(
     r"(?P<side>yes|not|no|over|under)\s+in\s+(?P<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])", re.I,
 )
 _MATCH_TOTAL = re.compile(
-    r"\btotal\s+(?:match\s+)?(?P<stat>boundaries|fours|sixes|impact\s+overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
+    r"\btotal\s+(?:match\s+)?(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
+_COMPACT_VS = re.compile(r"\b([A-Z]{2,12})(?:vs|v)([A-Z]{2,12})\b")
+_RUNLINE = re.compile(
+    r"^(?:(?P<team>[A-Za-z][A-Za-z .&'-]{0,35}?)\s+)?(?P<market>lambi|first innings total)\s+"
+    r"(?P<line>\d+(?:\.\d+)?)\s*[|:]?\s+(?P<side>yes|no|not|over|under)\b", re.I,
+)
+_BUNDLE_TEAM_LINE = re.compile(r"^([A-Za-z][A-Za-z .'-]{1,35})\s+(\d+(?:\.\d+)?)\s+(yes|not|no|over|under)\b", re.I)
+
 _BOWLER_RUNS = re.compile(
     r"\b(?:most|highest)\s+runs?\s+(?:given|conceded)\s+by\s+a\s+bowler\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
@@ -233,6 +240,9 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     if vs:
         match_bits = {"match_a": _clean(vs.group(1)), "match_b": _clean(_SERIES_TAIL.sub("", vs.group(2)))}
 
+    if compact := _COMPACT_VS.search(text):
+        match_bits = {"match_a": compact[1], "match_b": compact[2]}
+
     # Missing odds → default 1.85 (tipster posts often omit price).
     odds = _extract_odds(raw)
     if odds is None:
@@ -244,8 +254,19 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         stake_bits["liability_u"] = units
 
     pick: dict[str, Any] | None = None
+    runline = _RUNLINE.match(raw)
+    if runline:
+        first = runline["market"].lower() == "first innings total"
+        team = _clean(runline["team"] or "")
+        market = ("first_innings_runs_premium" if re.search(r"\bpremium\b", raw, re.I) else "first_innings_runs") if first else (
+            "team_total_runs" if team else "runline"
+        )
+        side = runline["side"].lower()
+        pick = {"kind": "fancy", "team": team, "market": market, "inn": 0,
+                "side": "over" if side in ("over", "yes") else "under", "line": _half(side, float(runline["line"])),
+                **stake_bits, **match_bits}
     labelled = _TEAM_MARKET.match(raw)
-    if labelled:
+    if not pick and labelled:
         overs = int(labelled["overs"] or 0)
         stat = (labelled["stat"] or "runs").lower()
         side = (labelled["side"] or labelled["exchange_side"]).lower()
@@ -267,7 +288,8 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 "market": "match_draw" if draw else "match_winner", "side": "over" if back else "under", "line": 0.5,
                 **stake_bits, "action": "back" if back else "lay", **match_bits}
         pick["odds"] = _extract_odds(f"@ {won['odds']}") or 1.85
-    mtotal = _MATCH_TOTAL.search(raw)
+    totals = list(_MATCH_TOTAL.finditer(raw))
+    mtotal = next((m for m in totals if m["stat"].lower() != "runs"), totals[0] if totals else None)
     if not pick and mtotal:
         side = (mtotal["side"] or mtotal["xside"]).lower()
         pick = {"kind": "fancy", "team": "", "market": "match_total_" + ("highest_over" if "highest" in mtotal["stat"].lower() else re.sub(r"\s+", "_", mtotal["stat"].lower())), "inn": 0,
@@ -328,3 +350,29 @@ def tip_id_telegram(chat_key: str, msg_id: int | str) -> str:
 
 def tip_id_twitter(status_id: int | str) -> str:
     return f"x:{status_id}"
+
+
+def announced_bundle(text: str) -> list[dict[str, Any]]:
+    """Explicit bullet picks in a pre-match post. A paired team run line is batting-first only."""
+    heading, _, body = text.partition("\n")
+    sides = _COMPACT_VS.search(heading)
+    if not sides or not re.match(r"^pre[ -]?match bets for\b", heading.strip(), re.I) or is_personal_slip(text):
+        return []
+    fixture = {"match_a": sides[1], "match_b": sides[2]}
+    units = 0.5 if re.search(r"\bhalf stakes?\b", body, re.I) else _extract_units(body)
+    picks = []
+    for line in re.findall(r"^\s*[●•]\s*(.+)$", body, re.M):
+        team_line = _BUNDLE_TEAM_LINE.match(line)
+        if team_line and team_line[1].casefold() in (sides[1].casefold(), sides[2].casefold()):
+            side = team_line[3].lower()
+            pick = {"kind": "fancy", "team": team_line[1], "inn": 0, "market": "team_total_runs_bf",
+                    "line": _half(side, float(team_line[2])), "side": "over" if side in ("over", "yes") else "under",
+                    "intent": "tip", "action": "back", "odds": _extract_odds(line) or 1.85}
+        else:
+            pick = parse_tip_text(line)
+        if pick and pick.get("intent") == "tip":
+            picks.append({**pick, **fixture, "units": units})
+    # Keep the existing id on the same selection when a replay adds the other announced picks.
+    original = parse_tip_text(text) or {}
+    picks.sort(key=lambda p: not all(p.get(key) == original.get(key) for key in ("market", "side", "line")))
+    return picks if len(picks) > 1 else []

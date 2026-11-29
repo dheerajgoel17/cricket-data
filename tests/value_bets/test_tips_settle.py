@@ -327,3 +327,14 @@ def test_bowler_market_uses_scorecard_and_clean_match_sides():
              "bowl": [{"rc": 22}, {"rc": 49}]}
     result = settle_one(tip, [], [match], scorecard=lambda _: score)
     assert (result["status"], result["result_value"], result["pnl_u"]) == ("lost", 49, -1.0)
+
+
+def test_first_innings_fancy_voids_on_dls_premium_uses_exchange_qualification():
+    from value_bets.tips_settle import _match_total
+
+    full = {"fmt": 1, "overs": 50, "bpo": 6, "dls": 1, "res": 0,
+            "innings": [{"runs": 134, "balls": 246, "wkts": 5}, {"runs": 113, "balls": 246, "wkts": 5}]}
+    assert _match_total(full, "first_innings_runs") == (None, True)
+    assert _match_total(full, "first_innings_runs_premium") == (134, False)
+    full["innings"][1]["balls"] = 156
+    assert _match_total(full, "first_innings_runs_premium") == (None, True)
