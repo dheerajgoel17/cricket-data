@@ -48,5 +48,10 @@
   "edge": 0.0827,
   "start_utc": "2026-11-30T14:30:00Z",
   "alerted_at": "2026-11-29T20:33:06.199493+00:00"
+ },
+ "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_fours||Heinrich Klaasen under 1.5|1.5|under": {
+  "edge": 0.0764,
+  "start_utc": "2026-12-01T14:30:00Z",
+  "alerted_at": "2026-11-29T21:33:09.922338+00:00"
  }
 }
