@@ -25,7 +25,10 @@ def test_recovers_team_session_misparsed_as_prop():
     got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
     assert (got["kind"], got["market"], got["match_key"]) == ("fancy", "overs_6", "North Stars vs South")
     assert (got["result_value"], got["status"], got["pnl_u"]) == (48, "won", 1.6)
-    assert settle_one(tip, [], [MATCH, {**MATCH, "team_b": "East"}], scorecard=lambda _: score) is None
+    slow = card(innings("North Stars", 150, ov=[5, 9, 12, 20, 25, 30]), innings("East", 151))
+    assert settle_one(tip, [], [MATCH, {**MATCH, "team_b": "East"}], scorecard=lambda m: slow if m["team_b"] == "East" else score) is None  # two fits, two grades
+    both = settle_one(tip, [], [MATCH, {**MATCH, "team_b": "East"}], scorecard=lambda _: score)  # two fits, the same grade
+    assert both["status"] == "won" and "match_key" not in both
     assert settle_one(tip, [], [{**MATCH, "gender": "male"}], scorecard=lambda _: score) is None
 
 
@@ -263,3 +266,37 @@ def test_twenty_over_line_settles_without_an_over_tape():
     tip = {**TIP, "market": "overs_20", "team": "North Stars", "line": 191.5, "text": "North Stars 20 Over Runs Over 191.5"}
     got = settle_one(tip, [], [MATCH], scorecard=lambda _: card(innings("North Stars", 171), innings("South", 172, balls=100), winner="South"))
     assert (got["result_value"], got["status"]) == (171, "lost")
+
+
+def test_highest_over_bowler_runs_and_test_team_fours():
+    first = [4, 5, 11, 5, 6, 5] + [5] * 14  # runs of each over: the best is 11
+    ov = [sum(first[:n + 1]) for n in range(20)]
+    score = card(innings("North Stars", ov[-1], ov=ov), innings("South", 60, ov=[3 * (n + 1) for n in range(20)]))
+    highest = {**TIP, "market": "match_total_highest_over", "text": "Total Highest Scoring Over 11 Yes", "line": 10.5, "side": "over", "team": "", "match_a": "North Stars", "match_b": "South"}
+    got = settle_one(highest, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"]) == (11, "won")
+    assert settle_one({**highest, "line": 11.5}, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"
+    assert settle_one(highest, [], [MATCH], scorecard=lambda _: card(innings("North Stars", 150), innings("South", 100))) is None  # no over tape: stays open
+    players = [{"player": "A", "runs_conceded": "31"}, {"player": "B", "runs_conceded": "48"}, {"player": "C", "runs_conceded": ""}]
+    bowler = {**TIP, "market": "match_total_bowler_runs", "text": "Most Runs Given By A Bowler 48 Not", "line": 47.5, "side": "under", "team": "", "match_a": "North Stars", "match_b": "South"}
+    got = settle_one(bowler, [], [{**MATCH, "players": players}], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"]) == (48, "lost")  # a bowler gave 48: the under 47.5 lost
+    test = {**MATCH, "match_type": "Test", "team_a": "West Indies", "team_b": "Bangladesh", "result": "draw"}
+    test_card = {"innings": [innings("West Indies", 300, balls=500, f4=30, wkts=10), innings("Bangladesh", 280, balls=500, f4=34, wkts=10), innings("West Indies", 100, balls=200, f4=9)],
+                 "fmt": 2, "overs": 0, "bpo": 6, "winner": None, "res": 3, "dls": 0, "days": 5}
+    fours = {**TIP, "kind": "prop", "player_name": "Bangladesh", "stat": "fours", "side": "over", "line": 33.5, "text": "Bangladesh over 33.5 Fours backed with 5 points"}
+    got = settle_one(fours, [], [test], scorecard=lambda _: test_card)
+    assert (got["result_value"], got["status"]) == (34, "won")  # no scope in a Test is the first innings of that side; a draw does not void it
+
+
+def test_pre_match_post_a_day_ahead_and_one_match_listed_twice():
+    day_after = {**MATCH, "date": "2026-11-30", "team_a": "New Zealand", "team_b": "India", "gender": "male", "result": "win", "winner": "India"}
+    tip = {**TIP, "market": "match_total_fours", "text": "NZ v IND 4th ODI #PreMatch Total Match Fours 50 Yes", "match_a": "NZ", "match_b": "IND", "line": 49.5, "team": ""}
+    score = {**card(innings("New Zealand", 280, balls=300, f4=26, f6=0), innings("India", 281, balls=290, f4=25, f6=0), winner="India"), "fmt": 1, "overs": 50}
+    got = settle_one(tip, [], [day_after], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"]) == (51, "won")
+    twin = {**day_after, "team_a": "Keralam", "team_b": "Puducherry", "match_id": "1"}
+    copy = {**twin, "team_a": "Kerala", "match_id": "crex-ker-vs-pud"}
+    bet = {**TIP, "market": "overs_20", "team": "Pondicherry", "line": 183.5, "text": "Pondicherry 20 Over Runs Over 183.5", "posted_at": "2026-11-30T08:00:00Z"}
+    won = settle_one(bet, [], [copy, twin], scorecard=lambda _: card(innings("Puducherry", 190), innings("Keralam", 150), winner="Puducherry"))
+    assert (won["result_value"], won["status"]) == (190, "won")
