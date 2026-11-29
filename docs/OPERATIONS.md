@@ -229,7 +229,7 @@ The Tips tab (`/tips` web + app) shows tipster picks and tracks them. **No tipst
 
 **Jobs.** `.github/workflows/tips-poll.yml` hourly (also started by the scheduler Worker at :12): `python -m value_bets.tips_poll` then `python -m value_bets.tips_settle`. Cursors in `value_bets/out/tips_poll_state.json`. Install private support with `pip install -e ".[tips]"` (Telethon).
 
-**Backfill.** `workflow_dispatch` input `since` (UTC `YYYY-MM-DD`) or locally `python -m value_bets.tips_poll --since 2026-11-01`. Private Telegram pages back to that date; public preview pages with `?before=`; free X syndication only returns a short recent window (best-effort, not a full month). Ingest is idempotent on tip id.
+**Backfill.** Enable `dry_run` to report per-source fetch status, posts received, and picks parsed without publishing or advancing cursors. Use the `workflow_dispatch` input `since` (UTC `YYYY-MM-DD`) or locally `python -m value_bets.tips_poll --since 2026-11-01`. Private Telegram pages back to that date; public preview pages with `?before=`; free X syndication only returns a short recent window (best-effort, not a full month). Ingest is idempotent on tip id.
 
 **Cloudflare routes.** `site/cloudflare/worker.js` serves `GET /api/tips` (query filters) and `POST /api/tips-ingest` (token-gated). Deployed with the site Worker secrets file.
 

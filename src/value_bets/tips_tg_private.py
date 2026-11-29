@@ -43,6 +43,7 @@ async def _fetch_async(
     *,
     since: datetime | None = None,
     diagnostics: dict[str, str] | None = None,
+    avatars: bool = True,
 ) -> list[dict[str, Any]]:
     try:
         from telethon import TelegramClient, utils  # type: ignore
@@ -82,7 +83,7 @@ async def _fetch_async(
                 diagnostics[tipster_key] = "ok"
             from . import tips_avatar
 
-            avatar = await tips_avatar.fetch_telegram_avatar(client, entity, tipster_key)
+            avatar = await tips_avatar.fetch_telegram_avatar(client, entity, tipster_key) if avatars else ""
             offset_id = 0
             reached_since = False
             while True:
@@ -150,10 +151,11 @@ def fetch_private_channels(
     *,
     since: datetime | None = None,
     diagnostics: dict[str, str] | None = None,
+    avatars: bool = True,
 ) -> list[dict[str, Any]]:
     """No-op when Telethon or session secrets are missing."""
     if not session_ready() or not channels:
         if diagnostics is not None and channels:
             diagnostics["session"] = "missing_configuration"
         return []
-    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, diagnostics=diagnostics))
+    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, diagnostics=diagnostics, avatars=avatars))

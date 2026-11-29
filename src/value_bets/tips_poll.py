@@ -151,6 +151,7 @@ def collect(
     *,
     since: datetime | None = None,
     diagnostics: dict[str, Any] | None = None,
+    avatars: bool = True,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     tips: list[dict[str, Any]] = []
     diagnostics = diagnostics if diagnostics is not None else {}
@@ -186,7 +187,7 @@ def collect(
     if private:
         private_status: dict[str, str] = {}
         try:
-            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, diagnostics=private_status)
+            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, diagnostics=private_status, avatars=avatars)
         except Exception as exc:
             priv_posts = []
             private_status["session"] = type(exc).__name__
@@ -270,7 +271,7 @@ def run(
     tipsters = load_tipsters(config)
     state = load_state(state_path)
     sources: dict[str, Any] = {}
-    tips, new_state = collect(tipsters, state, since=since, diagnostics=sources)
+    tips, new_state = collect(tipsters, state, since=since, diagnostics=sources, avatars=not dry_run)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
     if since:
         result["since"] = since.isoformat()

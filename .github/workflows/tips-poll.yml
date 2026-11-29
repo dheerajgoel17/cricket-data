@@ -12,6 +12,10 @@ on:
         description: "Backfill from UTC date (YYYY-MM-DD). Leave empty for incremental poll."
         required: false
         default: ""
+      dry_run:
+        description: "Report source coverage without publishing tips or advancing cursors."
+        type: boolean
+        default: false
   pull_request:
     paths:
       - "src/value_bets/tips_*.py"
@@ -52,20 +56,16 @@ jobs:
       - name: Install
         run: pip install -e ".[tips]"
       - name: Poll tipsters
-        if: ${{ github.event_name != 'pull_request' }}
         env:
-          TIPS_SINCE: ${{ github.event.inputs.since || '' }}
+          TIPS_SINCE: ${{ inputs.since || '' }}
+          TIPS_DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
         run: |
-          if [ -n "$TIPS_SINCE" ]; then
-            python -m value_bets.tips_poll --since "$TIPS_SINCE"
-          else
-            python -m value_bets.tips_poll
-          fi
-      - name: Dry-run on PR
-        if: ${{ github.event_name == 'pull_request' }}
-        run: python -m value_bets.tips_poll --dry-run
+          args=()
+          if [ "$TIPS_DRY_RUN" = true ]; then args+=(--dry-run); fi
+          if [ -n "$TIPS_SINCE" ]; then args+=(--since "$TIPS_SINCE"); fi
+          python -m value_bets.tips_poll "${args[@]}"
       - name: Base archive cache date
-        if: ${{ github.event_name != 'pull_request' && env.SUPABASE_SERVICE_KEY != '' }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.dry_run && env.SUPABASE_SERVICE_KEY != '' }}
         id: day
         run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - name: Restore Base archive
@@ -90,7 +90,7 @@ jobs:
             python -m value_bets.tips_settle
           fi
       - name: Commit poll cursors
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.dry_run }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
