@@ -63,5 +63,15 @@
   "edge": 0.0945,
   "start_utc": "2026-11-29T10:00:00Z",
   "alerted_at": "2026-11-28T21:33:33.728047+00:00"
+ },
+ "male|Australia|England|2026-11-29|batter_fours||Mitchell Marsh under 2.5|2.5|under": {
+  "edge": 0.0584,
+  "start_utc": "2026-11-29T08:15:00Z",
+  "alerted_at": "2026-11-29T02:33:13.242856+00:00"
+ },
+ "male|Desert Vipers|Gulf Giants|2026-11-29|batter_sixes||Rahmanullah Gurbaz under 0.5|0.5|under": {
+  "edge": 0.1297,
+  "start_utc": "2026-11-29T14:30:00Z",
+  "alerted_at": "2026-11-29T02:33:13.242856+00:00"
  }
 }
