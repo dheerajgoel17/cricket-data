@@ -4,13 +4,14 @@ import { LightBulbIcon } from "@heroicons/react/24/outline";
 import { ActiveChip, Chip, FilterButton } from "@/components/app/chip";
 import { FilterSheet } from "@/components/app/filter-sheet";
 import { ScrollRow } from "@/components/app/scroll-row";
-import { StatTile, StickyFilterBand } from "@/components/app/page";
+import { Panel, StatTile, StickyFilterBand } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
-import { type TipRow, TipCard, TipsterCard, summarize, units } from "@/components/app/tip-card";
+import { type TipRow, PnlCurve, TipCard, TipsterCard, pnlSeries, summarize, units } from "@/components/app/tip-card";
 import { EmptyState } from "@/components/app/empty-state";
 import { useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { track } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 import { TabTitle } from "@/lib/header-slot";
 import { setTitle } from "@/lib/title";
 import { loadTips } from "@/lib/tips-feed";
@@ -67,6 +68,7 @@ export function TipsPage() {
   const all = summarize(tipsters);
   const sum = tipster ? summarize(tipsters.filter((a) => a.tipster_key === tipster)) : all;
   const days = groupByDay(tips);
+  const pnl = pnlSeries(tips);
   const clear = () => setQ({ t: "", s: "", src: "" });
   const changeSource = (value: string) => { track("tips_filter", { source: value }); setQ({ src: value }); };
 
@@ -80,6 +82,11 @@ export function TipsPage() {
             <StatTile k="Hit rate" v={<span className="text-title">{sum.hit != null ? `${Math.round(sum.hit * 100)}%` : "–"}</span>} s="of decided" />
             <StatTile k="Units" v={<span className={"text-title " + (sum.pnl > 0 ? "text-primary" : sum.pnl < 0 ? "text-miss" : "")}>{units(sum.pnl)}</span>} s="flat stakes" />
           </section>
+          {pnl.length > 1 && (
+            <Panel title={<span className="flex items-baseline justify-between">P&L<span className={cn("text-callout tabular-nums", pnl[pnl.length - 1] >= 0 ? "text-primary" : "text-miss")}>{units(pnl[pnl.length - 1])}<span className="ml-tight font-copy text-footnote text-muted-foreground">last {pnl.length} settled</span></span></span>}>
+              <PnlCurve series={pnl} />
+            </Panel>
+          )}
           <ScrollRow className="-mx-gutter flex gap-snug px-gutter" aria-label="Tipsters">
             <TipsterCard
               a={{ tipster_key: "", tipster_name: "All tipsters", won: all.won, lost: all.lost, push: 0, void: 0, settled: all.settled, pnl_u: all.pnl }}

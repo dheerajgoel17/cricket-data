@@ -220,3 +220,26 @@ export function TipsterCard({ a, selected, onSelect }: { a: TipsterAgg; selected
     </button>
   );
 }
+
+/** Cumulative units after each settled tip, oldest first (the feed is newest first). Push / void add nothing. */
+export function pnlSeries(tips: TipRow[]): number[] {
+  let run = 0;
+  return tips.filter((t) => SETTLED.includes(t.status) && t.pnl_u != null).reverse().map((t) => (run += Number(t.pnl_u)));
+}
+
+/** Units curve of the settled tips shown: a line from the first tip to the latest total, with a dashed zero line. Needs two settled tips. */
+export function PnlCurve({ series, className }: { series: number[]; className?: string }) {
+  if (series.length < 2) return null;
+  const pts = [0, ...series];
+  const lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
+  const x = (i: number) => (i / (pts.length - 1)) * 100;
+  const y = (v: number) => 36 - ((v - lo) / span) * 32;
+  const end = series[series.length - 1];
+  const tone = end >= 0 ? "var(--primary)" : "var(--miss)";
+  return (
+    <svg viewBox="0 0 100 40" preserveAspectRatio="none" className={cn("h-16 w-full", className)} role="img" aria-label={`Units over the last ${series.length} settled tips, now ${units(end)}`}>
+      <line x1="0" x2="100" y1={y(0)} y2={y(0)} stroke="currentColor" strokeOpacity="0.3" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
+      <polyline fill="none" stroke={tone} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={pts.map((v, i) => `${x(i)},${y(v)}`).join(" ")} />
+    </svg>
+  );
+}

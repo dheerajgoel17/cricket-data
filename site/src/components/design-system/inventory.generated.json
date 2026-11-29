@@ -98,7 +98,6 @@
     "dependencies": [
       "mobile/src/ui/lazy-tab.tsx",
       "mobile/src/ui/liquid-refresh.tsx",
-      "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/brand.tsx",
       "mobile/src/ui/empty-state.tsx",
@@ -1298,11 +1297,16 @@
     "platform": "native",
     "route": false,
     "exports": [
+      "PnlCurve",
       "TipCard",
+      "TipStatus",
+      "TipsRecord",
+      "TipsterCard",
       "TipsterFace"
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx",
+      "mobile/src/ui/badge.tsx",
       "mobile/src/ui/source-mark.tsx"
     ]
   },
@@ -2232,6 +2236,7 @@
     "platform": "web",
     "route": false,
     "exports": [
+      "PnlCurve",
       "TipCard",
       "TipStatus",
       "TipsterCard",

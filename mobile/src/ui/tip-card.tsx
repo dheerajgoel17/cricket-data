@@ -4,6 +4,7 @@ import { Text } from "@/ui/text";
 import { Ionicons } from "@expo/vector-icons";
 import { color, d, dStrong, icon, radius, space, surface, t, tint, cap, fs } from "@/ui/tokens";
 import { Badge } from "@/ui/badge";
+import Svg, { Line, Polyline } from "react-native-svg";
 import { push } from "@/lib/nav";
 import { SourceMark } from "@/ui/source-mark";
 
@@ -214,7 +215,36 @@ export function TipsRecord({ rows }: { rows: TipsterAgg[] }) {
   );
 }
 
+/** Cumulative units after each settled tip, oldest first (the feed is newest first). Twin of the site's `pnlSeries`. */
+export function pnlSeries(tips: TipRow[]): number[] {
+  let run = 0;
+  return tips.filter((x) => SETTLED.includes(x.status) && x.pnl_u != null).reverse().map((x) => (run += Number(x.pnl_u)));
+}
+
+/** Units curve with a dashed zero line. Twin of the site's `PnlCurve`; needs two settled tips. */
+export function PnlCurve({ series }: { series: number[] }) {
+  if (series.length < 2) return null;
+  const pts = [0, ...series];
+  const lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
+  const end = series[series.length - 1];
+  const y = (v: number) => 36 - ((v - lo) / span) * 32;
+  return (
+    <View style={styles.pnlCard} accessibilityRole="image" accessibilityLabel={`Units over the last ${series.length} settled tips, now ${units(end)}`}>
+      <View style={styles.pnlHead}>
+        <Text style={styles.cap}>P&L</Text>
+        <Text style={[styles.unit, { color: pnlColor(end) }]}>{units(end)}<Text style={styles.when}>  last {series.length} settled</Text></Text>
+      </View>
+      <Svg width="100%" height={64} viewBox="0 0 100 40" preserveAspectRatio="none">
+        <Line x1="0" x2="100" y1={y(0)} y2={y(0)} stroke={color["muted-foreground"]} strokeOpacity={0.4} strokeDasharray="2 2" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        <Polyline fill="none" stroke={end >= 0 ? color.primary : color.miss} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={pts.map((v, i) => `${(i / (pts.length - 1)) * 100},${y(v)}`).join(" ")} />
+      </Svg>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  pnlCard: { ...surface.card, padding: space.inset, gap: space.snug },
+  pnlHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
   card: { ...surface.card, padding: space.inset, gap: space.snug },
   head: { flexDirection: "row", alignItems: "center", gap: space.snug },
   who: { flex: 1, minWidth: 0 },

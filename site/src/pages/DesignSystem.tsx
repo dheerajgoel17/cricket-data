@@ -34,7 +34,7 @@ import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, P
 import { PillGroup } from "@/components/app/pill-group";
 import { PillTabs } from "@/components/app/pill-tabs";
 import { RowsSkeleton } from "@/components/app/skeletons";
-import { TipCard, TipsterCard } from "@/components/app/tip-card";
+import { PnlCurve, TipCard, TipsterCard } from "@/components/app/tip-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -179,6 +179,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
   tips: [
     { id: slugify("TipCard"), label: "TipCard" },
     { id: slugify("TipsterCard"), label: "TipsterCard" },
+    { id: slugify("PnlCurve"), label: "PnlCurve" },
   ],
   forms: [
     { id: slugify("FilterSheet"), label: "FilterSheet" },
@@ -668,6 +669,9 @@ export function DesignSystemPage() {
             <TipCard tip={{ id: "sample-1", source: "telegram", tipster_key: "sample_tg", tipster_name: "Sample TG", tipster_avatar: "", posted_at: "2026-11-29T10:00:00Z", kind: "prop", side: "over", line: 24.5, player_name: "Virat Kohli", stat: "runs", odds: 1.85, action: "back", units: 1, status: "open", match_key: "IND vs AUS" }} />
             <TipCard tip={{ id: "sample-2", source: "twitter", tipster_key: "sample_x", tipster_name: "Sample X", tipster_avatar: "https://unavatar.io/twitter/TradeCric", posted_at: "2026-11-28T10:00:00Z", kind: "prop", side: "under", line: 29.5, player_name: "Rohit Sharma", stat: "runs", odds: 1.5, action: "lay", units: 5, liability_u: 5, status: "won", result_value: 12, pnl_u: 10, match_key: "IND vs AUS" }} />
           </div>
+        </PreviewFrame>
+        <PreviewFrame title="PnlCurve" description="Cumulative units across the settled tips shown, dashed zero line; green when up, red when down." source="components/app/tip-card.tsx">
+          <div className="w-full max-w-lg px-gutter"><PnlCurve series={[1, 0, 2.5, 2, 4, 3.2, 5.1]} /></div>
         </PreviewFrame>
         <PreviewFrame title="TipsterCard" description="Rail card with a tipster face, name, W–L, hit rate and units; filled ring when selected." source="components/app/tip-card.tsx">
           <div className="flex gap-snug overflow-x-auto px-gutter">

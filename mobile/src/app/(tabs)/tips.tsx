@@ -11,7 +11,7 @@ import { AppHeader } from "@/ui/brand";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
 import { Working } from "@/ui/motion";
-import { TipCard, TipsRecord, TipsterCard, summarize, type TipRow, type TipsterAgg } from "@/ui/tip-card";
+import { PnlCurve, TipCard, TipsRecord, pnlSeries, TipsterCard, summarize, type TipRow, type TipsterAgg } from "@/ui/tip-card";
 import { ActiveChip, Chips, ChipsEdge, ChoiceChip, ChoiceRow, FilterButton, filterBar } from "@/ui/chips";
 import { Button } from "@/ui/button";
 import { FilterSection, FilterSheet } from "@/ui/sheet";
@@ -40,6 +40,7 @@ function Tips() {
   const all = summarize(tipsters);
   const chips: TipsterAgg[] = [{ tipster_key: "", tipster_name: "All tipsters", won: all.won, lost: all.lost, settled: all.settled, pnl_u: all.pnl }, ...tipsters];
   const days = groupByDay(tips);
+  const pnl = pnlSeries(tips);
   const loading = feed.isLoading || feed.isPlaceholderData;
   const failed = !loading && (feed.isError || !!feed.data?.error);
   const filtered = !!(tipster || status || source);
@@ -52,6 +53,7 @@ function Tips() {
         {tipsters.length > 0 || tipster ? (
           <>
             <View style={styles.record}><TipsRecord rows={tipster ? tipsters.filter((x) => x.tipster_key === tipster) : tipsters} /></View>
+            {pnl.length > 1 ? <View style={styles.record}><PnlCurve series={pnl} /></View> : null}
             <HScroll contentContainerStyle={styles.chips} accessibilityRole="tablist" accessibilityLabel="Tipsters">
               {chips.map((a) => (
                 <TipsterCard key={a.tipster_key || "all"} a={a} selected={tipster === a.tipster_key}
