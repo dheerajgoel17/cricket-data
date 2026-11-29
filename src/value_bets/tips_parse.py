@@ -20,7 +20,7 @@ _WORD_NUM = {
 }
 
 _VS = re.compile(
-    r"\b([A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+v(?:s\.?|ersus)?\s+([A-Za-z][A-Za-z0-9 .&'-]{1,40})\b",
+    r"\b([A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?:v(?:s\.?|ersus)?|🆚)\s+([A-Za-z][A-Za-z0-9 .&'-]{1,40})\b",
     re.I,
 )
 _PROP = re.compile(
@@ -40,7 +40,7 @@ _TO_SCORE = re.compile(
     r"(?P<side>yes|not|no|over|under)\s+in\s+(?P<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])", re.I,
 )
 _MATCH_TOTAL = re.compile(
-    r"\btotal\s+match\s+(?P<stat>boundaries|fours|sixes|impact\s+overs)\s+"
+    r"\btotal\s+(?:match\s+)?(?P<stat>boundaries|fours|sixes|impact\s+overs)\s*[:–—-]?\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
@@ -169,6 +169,14 @@ def _extract_action(raw: str) -> str:
     return "back"
 
 
+_UNIT_AMOUNT = 10_000
+_NUM = r"\d{1,3}(?:,\d{2,3})+|\d{4,7}"
+_AMOUNT = re.compile(
+    rf"(?:(?:₹|\brs\.?|\binr)\s*(?P<a>{_NUM})\b)|(?:\b(?P<b>{_NUM})\s*(?:₹|/-|\brs\b|\binr\b))|"
+    rf"(?:\b(?:stake|amount|bet|invest\w*)\s*[:\-]?\s*(?P<c>{_NUM})\b)", re.I,
+)
+
+
 def _extract_units(raw: str) -> float:
     patterns = [
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b", re.I),
@@ -187,6 +195,11 @@ def _extract_units(raw: str) -> float:
         if re.search(r"(?:@|odds)\s*\d", around, re.I) and n < 5 and "." in m.group(1):
             continue
         return round(n, 4)
+    amount = _AMOUNT.search(raw)
+    if amount:  # 1 unit is 10,000, so 12,500 is 1.25 units
+        value = float((amount["a"] or amount["b"] or amount["c"]).replace(",", "")) / _UNIT_AMOUNT
+        if 0 < value <= 1000:
+            return round(value, 4)
     word_u = re.search(r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:units?|u|points?)\b", raw, re.I)
     if word_u and word_u.group(1).lower() in _WORD_NUM:
         return float(_WORD_NUM[word_u.group(1).lower()])
@@ -203,6 +216,7 @@ def classify_tip_intent(raw: str, pick: dict[str, Any] | None) -> str:
 
 def parse_tip_text(text: str) -> dict[str, Any] | None:
     raw = re.sub(r"\s+", " ", (text or "").strip())
+    raw = re.sub(r"^[^A-Za-z0-9]+", "", raw)  # leading marker emoji (✴️ 🌟 •) would defeat the anchored patterns
     if not raw:
         return None
     vs = _VS.search(raw)

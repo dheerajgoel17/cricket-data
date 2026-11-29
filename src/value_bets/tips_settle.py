@@ -210,9 +210,12 @@ def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, playe
         sides = m["team_a"], m["team_b"]
         female = m.get("gender") == "female"
         side = _team_match(team, sides, female) if team else None
-        if len(keys) == 2 and (any(_WOMEN.search(n) for n in (a, b)) and not female
-                               or not same_pair(keys, frozenset(archive.team_key(n) for n in sides))):
-            continue
+        if len(keys) == 2:
+            codes = all(re.fullmatch(r"[A-Z][A-Z ]{1,7}", n or "") for n in (a, b))  # a header like "ADKR vs GG"
+            resolved_codes = codes and len({_team_match(n, sides, female, prefix=True) for n in (a, b)} - {None}) == 2
+            if (any(_WOMEN.search(n) for n in (a, b)) and not female
+                    or not (same_pair(keys, frozenset(archive.team_key(n) for n in sides)) or resolved_codes)):
+                continue
         if team and not side:
             continue
         if not team and len(keys) != 2 and not _player(m, player, pid):

@@ -185,3 +185,13 @@ def test_test_match_tip_posted_days_after_start_and_session_is_first_innings():
     got = settle_one(tip, [], [test], scorecard=lambda _: score)
     assert (got["result_value"], got["status"], got["match_key"]) == (104, "won", "South Africa vs Bangladesh")  # first innings only
     assert settle_one({**tip, "posted_at": "2026-12-05T08:00:00Z"}, [], [test], scorecard=lambda _: score) is None  # beyond the window
+
+
+def test_header_team_codes_resolve_the_match_for_a_match_total():
+    m = {"date": DAY, "team_a": "Abu Dhabi Knight Riders", "team_b": "Gulf Giants", "result": "win", "winner": "Gulf Giants", "gender": "male"}
+    tip = {**TIP, "side": "under", "line": 25.0, "market": "match_total_fours", "match_a": "ADKR", "match_b": "GG", "odds": 1.85,
+           "text": "ILT20 | ADKR vs GG | 8 PM Total Fours: Under 25 | 1 Unit / ₹10,000"}
+    score = card(innings("Abu Dhabi Knight Riders", 150, f4=12, f6=5), innings("Gulf Giants", 151, f4=10, f6=4))
+    got = settle_one(tip, [], [m], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"], got["match_key"]) == (22, "won", "Abu Dhabi Knight Riders vs Gulf Giants")  # 12 + 10 fours, under 25
+    assert settle_one({**tip, "match_b": "XX"}, [], [m], scorecard=lambda _: score) is None

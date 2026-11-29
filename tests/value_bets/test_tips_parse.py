@@ -134,3 +134,20 @@ def test_exchange_yes_no_are_half_point_lines_so_equal_never_pushes():
 
 def test_not_over_is_not_a_betting_side():
     assert parse_tip_text("ADKR 20 Over Runs Not over 213") is None
+
+
+def test_valuebets_post_shapes_and_amount_units():
+    got = parse_tip_text("ILT20 | ADKR vs GG | 8 PM  ✴️Total Fours: Under 25 | 1 Unit / ₹10,000  • Dubai is a good ground")
+    assert (got["market"], got["side"], got["line"], got["units"], got["match_a"], got["match_b"]) == (
+        "match_total_fours", "under", 25.0, 1.0, "ADKR", "GG")
+    got = parse_tip_text("🌟 Total match fours 24 Not 1.25 unit / 12,500\n\nDubai Capitals 🆚 Gulf Giants")
+    assert (got["side"], got["line"], got["units"], got["match_a"], got["match_b"]) == ("under", 23.5, 1.25, "Dubai Capitals", "Gulf Giants")
+    got = parse_tip_text("✴️ PAK A total fours 20 Not 1.25 units")
+    assert (got["team"], got["market"], got["side"], got["line"], got["units"]) == ("PAK A", "team_total_fours", "under", 19.5, 1.25)
+    # 1 unit is 10,000: an amount alone sets the stake
+    assert parse_tip_text("✴️ AUS 6 over runs 48 Yes ₹12,500")["units"] == 1.25
+    assert parse_tip_text("AUS 6 over runs 48 Yes stake 25000")["units"] == 2.5
+    assert parse_tip_text("AUS 6 over runs 48 Yes 15,000/-")["units"] == 1.5
+    assert parse_tip_text("AUS 6 over runs 48 Yes")["units"] == 1.0
+    assert parse_tip_text("T20I | AUS vs ENG | 1:45 PM ✴️ Highest Pship balls 47 Not | 1.5 units / 15,000") is None  # no market data yet
+    assert (parse_tip_text("Won ✅🏆 Show some love via reactions") or {}).get("intent") != "tip"

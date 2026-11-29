@@ -19,6 +19,12 @@
       "tg_channel": "-1004459104170"
     },
     {
+      "tipster_key": "valuebets_28",
+      "name": "Value Bets",
+      "tg_kind": "public",
+      "tg_channel": "ValueBets_28"
+    },
+    {
       "tipster_key": "x_cricket_07",
       "name": "Cricket___07",
       "x_handle": "Cricket___07",
