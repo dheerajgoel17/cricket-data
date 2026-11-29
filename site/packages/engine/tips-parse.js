@@ -39,17 +39,15 @@ function cleanName(s) {
 /** "one point fifty" / "1 point 5" → 1.5 */
 export function parseOddsWords(raw) {
   const t = String(raw || "").toLowerCase();
-  const m = /\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s*point\s*(fifty|five|zero|\d{1,2})\b/.exec(t);
+  const m = /\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s*point\s*(?:(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[ -]+(one|two|three|four|five|six|seven|eight|nine))?|(zero|one|two|three|four|five|six|seven|eight|nine|\d{1,2}))\b/.exec(t);
   if (!m) return null;
   const whole = WORD_NUM[m[1]] != null ? WORD_NUM[m[1]] : Number(m[1]);
-  let frac = m[2];
-  if (frac === "fifty" || frac === "five") frac = "5";
-  if (frac === "zero") frac = "0";
+  const frac = m[2] ? WORD_NUM[m[2]] + (WORD_NUM[m[3]] || 0) : WORD_NUM[m[4]] ?? m[4];
   const n = Number(`${whole}.${frac}`);
   return Number.isFinite(n) && n >= 1.01 ? n : null;
 }
 
-function extractOdds(raw) {
+export function extractOdds(raw) {
   const words = parseOddsWords(raw);
   if (words != null) return words;
   const oddsM = /(?:@|at|odds)\s*(\d+(?:\.\d+)?)/i.exec(raw);
@@ -58,7 +56,7 @@ function extractOdds(raw) {
 }
 
 function extractAction(raw) {
-  if (/\b(laying|lays|lay)\b/i.test(raw)) return "lay";
+  if (/\b(laying|lays|laid|lay)\b/i.test(raw)) return "lay";
   if (/\b(backing|backs|back)\b/i.test(raw)) return "back";
   return "back";
 }
@@ -72,7 +70,7 @@ function extractUnits(raw) {
   const patterns = [
     /\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b/i,
     /\b(\d+(?:\.\d+)?)\s*points?\b/i,
-    /\b(?:lay|lays|laying|back|backs|backing)\s+(\d+(?:\.\d+)?)\b/i,
+    /\b(?:lay|lays|laid|laying|back|backs|backing)\s+(\d+(?:\.\d+)?)\b/i,
     /\b(\d+(?:\.\d+)?)\s*(?:unit|u)\s+(?:lay|back|at|@)/i,
   ];
   for (const re of patterns) {
@@ -91,7 +89,31 @@ function extractUnits(raw) {
 }
 
 const RESULTISH = /\b(won|wins|winning|lost|loss|lose|losing|done|booked|cashed?\s*out|green(?:ed|ing)?\s*up|profit|personally|my\s+pnl|banked)\b/i;
-const GREENISH = /\b(green(?:ed|ing)?\s*up|cash(?:ed|ing)?\s*out|reduce(?:d|s)?\s+(?:stake|liability|units?)|hedge(?:d|s)?)\b/i;
+const CASHOUT = /\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|(?:full\s+)?exit(?:ed|ing)?(?=\s+(?:at|@|odds))|squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b/i;
+
+function tipCaption(text) {
+  return String(text || "").split(/\n\s*(?:available at\b|#)/i, 1)[0];
+}
+
+export function isCashoutUpdate(text) {
+  return CASHOUT.test(tipCaption(text));
+}
+
+export function cashoutOdds(text) {
+  const raw = tipCaption(text);
+  if (/\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't/i.test(raw)) return null;
+  const m = CASHOUT.exec(raw);
+  if (!m) return null;
+  const quote = raw.slice(m.index + m[0].length).replace(/^\s*(?:now\s+)?(?:at\s*|@\s*|odds\s+)?/i, "");
+  const price = /^(\d+\.\d+)\b/.exec(quote);
+  if (price && !/^\s*(?:(?:or|to)\b|[-–/])/i.test(quote.slice(price[0].length))) {
+    return extractOdds(`@ ${price[1]}`) ?? null;
+  }
+  return /^(?:[a-z]+|\d+)\s+point\s+/i.test(quote) ? parseOddsWords(quote) : null;
+}
+
+const RECAP = /\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|personally|(?:easy|easiest|another|session|big)\s+win|(?:won|lost|booked|banked)\b|what you guys (?:done|did))\b/i;
+const SLIP = /\b(?:select match:\s*all|show details|stakes\s+(?:total|\d)|\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost))\b/i;
 
 /**
  * Classify post: tip (track), result_update (settle/patch existing only), commentary (skip).
@@ -101,12 +123,10 @@ const GREENISH = /\b(green(?:ed|ing)?\s*up|cash(?:ed|ing)?\s*out|reduce(?:d|s)?\
 export function classifyTipIntent(raw, pick) {
   const t = String(raw || "");
   const hasPick = !!(pick && pick.kind && pick.side != null && pick.line != null);
-  if (hasPick && !RESULTISH.test(t)) return "tip";
-  if (hasPick && RESULTISH.test(t) && /\b(over|under|lay|back|@|odds)\b/i.test(t)) return "tip";
-  if (GREENISH.test(t) && hasPick) return "result_update";
-  if (RESULTISH.test(t) && !hasPick) return "commentary";
-  if (hasPick) return "tip";
-  return "commentary";
+  if (!hasPick) return "commentary";
+  const caption = tipCaption(t);
+  if (CASHOUT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
+  return "tip";
 }
 
 /**
@@ -172,7 +192,7 @@ export function parseTipText(text) {
   }
 
   // Lay/back without over/under line still gets stake bits for greening patches (no kind).
-  const intent = classifyTipIntent(raw, pick);
+  const intent = classifyTipIntent(text, pick);
   if (!pick) {
     // Only tag result/green chatter; plain chat stays null (poller skips either way).
     if (intent === "result_update" || (intent === "commentary" && RESULTISH.test(raw))) {

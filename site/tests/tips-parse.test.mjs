@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { classifyTipIntent, parseOddsWords, parseTipText, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, classifyTipIntent, parseOddsWords, parseTipText, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
 
 test("prop over with stat and odds", () => {
   const p = parseTipText("Virat Kohli Over 24.5 runs @ 1.85");
@@ -71,4 +71,23 @@ test("unparseable text", () => {
 test("tip ids", () => {
   assert.equal(tipIdTelegram("chan", 12), "tg:chan:12");
   assert.equal(tipIdTwitter("99"), "x:99");
+});
+
+test("recaps quoting a line do not become new tips", () => {
+  assert.equal(parseTipText("Another win: North Stars over 175.5").intent, "result_update");
+  assert.equal(parseTipText("Select Match: All Show Details North Stars over 175.5").intent, "result_update");
+  const caption = parseTipText("Laid North Stars over 175.5 with 5u at 1.30 ✅\nAvailable at the book\nCASHOUT");
+  assert.equal(caption.intent, "tip");
+  assert.equal(caption.action, "lay");
+});
+
+test("cash-out language requires one quoted exit and a full close", () => {
+  for (const phrase of ["Green out at 1.34", "Green @ 1.34", "Exit at one point thirty four",
+    "Cash-out now @ 1.34", "Square off at 1.34", "Book profit both sides at 1.34", "Book loss at 1.34"]) {
+    assert.equal(cashoutOdds(phrase), 1.34, phrase);
+  }
+  for (const phrase of ["Green out at 1.34 for 50%", "Don't green out at 1.34", "Green out at 1.34 or 1.35",
+    "Green out when it gets to 1.34", "Book profit both sides"]) {
+    assert.equal(cashoutOdds(phrase), null, phrase);
+  }
 });

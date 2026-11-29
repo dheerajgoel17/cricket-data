@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -34,6 +35,11 @@ class _PreviewParser(HTMLParser):
             self._buf = []
         if tag == "a" and "tgme_widget_message_date" in cls:
             self._cur["url"] = d.get("href", "")
+        if tag == "a" and "tgme_widget_message_reply" in cls.split():
+            path = urllib.parse.urlparse(d.get("href", "")).path.rstrip("/")
+            parts = path.rsplit("/", 2)
+            if len(parts) == 3 and parts[1].casefold() == self._cur["channel"].casefold() and parts[2].isdigit():
+                self._cur["reply_to"] = parts[2]
         if tag == "time" and d.get("datetime"):
             self._cur["posted_at"] = d["datetime"]
         if tag == "br" and self._capture == "text":

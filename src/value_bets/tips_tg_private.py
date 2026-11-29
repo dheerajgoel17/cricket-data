@@ -100,6 +100,7 @@ async def _fetch_async(
                         "tipster_name": ch.get("name") or ch.get("tipster_name") or key,
                         "channel": key,
                         "id": mid,
+                        "reply_to": getattr(msg, "reply_to_msg_id", None),
                         "text": text,
                         "posted_at": date.isoformat() if date else "",
                         "url": "",

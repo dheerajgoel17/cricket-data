@@ -23,7 +23,7 @@ from cricket_site.parse import INN_LEN, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
 from . import archive, ledger
-from .tips_parse import parse_tip_text
+from .tips_parse import classify_tip_intent, parse_tip_text
 from .util import now_utc, parse_ts
 
 
@@ -287,6 +287,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
 
 def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None) -> dict[str, Any] | None:
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
+        return None
+    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)

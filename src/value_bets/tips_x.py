@@ -127,7 +127,10 @@ def parse_syndication_body(
                                 continue
                         except ValueError:
                             pass
-                    posts.append({"id": str(tid), "text": str(text), "posted_at": posted, "url": ""})
+                    legacy = cur.get("legacy") if isinstance(cur.get("legacy"), dict) else {}
+                    reply = cur.get("in_reply_to_status_id_str") or legacy.get("in_reply_to_status_id_str")
+                    posts.append({"id": str(tid), "text": str(text), "posted_at": posted, "url": "",
+                                  **({"reply_to": str(reply)} if reply else {})})
             stack.extend(cur.values())
         elif isinstance(cur, list):
             stack.extend(cur)
