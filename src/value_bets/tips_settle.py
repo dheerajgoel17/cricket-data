@@ -248,12 +248,31 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
     return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
 
 
+def _impact_overs(innings: list[dict], bpo: int) -> int | None:
+    """Overs with 10 or more runs across the match. Needs every innings' over-by-over tape; an unfinished
+    last over that already holds 10 runs is ambiguous, so it stays open."""
+    count = 0
+    for row in innings:
+        cum = row.get("ov")
+        if not cum or len(cum) != row["balls"] // bpo:
+            return None
+        prev = 0
+        for total in cum:
+            count += total - prev >= 10
+            prev = total
+        if row["balls"] % bpo and row["runs"] - prev >= 10:
+            return None
+    return count
+
+
 def _match_total(m: dict, stat: str) -> tuple[Any, bool]:
     innings = m.get("innings") or []
     if not innings or m.get("incomplete"):
         return None, False
     if not qualifies(m):
         return None, True
+    if stat == "impact_overs":
+        return _impact_overs(innings, m["bpo"]), False
     fours, sixes = (sum(i.get(k) for i in innings) if all(i.get(k) is not None for i in innings) else None
                     for k in ("f4", "f6"))
     if fours is None or sixes is None:
@@ -309,7 +328,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         parsed = parse_tip_text(tip.get("text") or "") or {}
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
-    mtotal = re.fullmatch(r"match_total_(boundaries|fours|sixes)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(boundaries|fours|sixes|impact_overs)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     hits = _matches(tip, matches, index, team, player, pid) if team else []
     if mtotal:
         hits = _matches(tip, matches, index, "", "", "")

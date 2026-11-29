@@ -133,3 +133,8 @@ test("total match boundaries parse with cleaned match names", () => {
   assert.deepEqual([got.kind, got.market, got.side, got.line, got.team, got.match_a, got.match_b],
     ["fancy", "match_total_boundaries", "over", 63, "", "NZ", "IND"]);
 });
+
+test("impact overs parse as a match total", () => {
+  const got = parseTipText("SS W v MS W\n\n#PreMatch\n\nTotal Match Impact Overs\n\n13 Yes ✅\n\nAvailable at the book");
+  assert.deepEqual([got.market, got.side, got.line], ["match_total_impact_overs", "over", 13]);
+});

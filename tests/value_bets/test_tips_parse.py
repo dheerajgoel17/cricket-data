@@ -106,3 +106,8 @@ def test_total_match_boundaries_parse_and_clean_match_names():
     assert (got["match_a"], got["match_b"]) == ("NZ", "IND")
     got = parse_tip_text("SS W v MS W #PreMatch Total Match Fours Under 30.5")
     assert (got["market"], got["side"], got["line"]) == ("match_total_fours", "under", 30.5)
+
+
+def test_impact_overs_market():
+    got = parse_tip_text("SS W v MS W\n\n#PreMatch\n\nTotal Match Impact Overs\n\n13 Yes ✅\n\nAvailable at the book")
+    assert (got["market"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("match_total_impact_overs", "over", 13, "SS W", "MS W")

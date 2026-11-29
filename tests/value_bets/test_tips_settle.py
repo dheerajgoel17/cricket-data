@@ -108,3 +108,18 @@ def test_total_match_boundaries_sum_both_innings_and_void_when_shortened():
     assert settle_one({**tip, "line": 22.5}, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"
     short = card(innings("North Stars", 60, balls=60, f4=6, f6=2), innings("South", 55, balls=60, f4=5, f6=1), dls=1)
     assert settle_one(tip, [], [MATCH], scorecard=lambda _: short)["status"] == "void"
+
+
+def test_impact_overs_count_double_digit_overs_across_innings():
+    tip = {**TIP, "side": "over", "line": 4.5, "market": "match_total_impact_overs", "match_a": "North Stars", "match_b": "South",
+           "text": "North Stars v South #PreMatch Total Match Impact Overs 4.5 Yes ✅"}
+    # North Stars per over 12, 8, 14, 6 (two impact overs); South 10, 9, 11, 10 (three) -> 5 in the match
+    first = innings("North Stars", 40, balls=24, ov=[12, 20, 34, 40])
+    second = innings("South", 40, balls=24, ov=[10, 19, 30, 40])
+    score = {**card(first, second), "overs": 4}
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"]) == (5, "won")
+    assert settle_one({**tip, "line": 5}, [], [MATCH], scorecard=lambda _: score)["status"] == "push"
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**card(innings("North Stars", 40, balls=24), second), "overs": 4}) is None  # no tape
+    partial = innings("South", 52, balls=27, ov=[10, 19, 30, 40])  # unfinished 5th over already holds 12
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**card(first, partial), "overs": 4}) is None

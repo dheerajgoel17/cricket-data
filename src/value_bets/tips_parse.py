@@ -40,7 +40,7 @@ _TO_SCORE = re.compile(
     r"(?P<side>yes|not|no|over|under)\s+in\s+(?P<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])", re.I,
 )
 _MATCH_TOTAL = re.compile(
-    r"\btotal\s+match\s+(?P<stat>boundaries|fours|sixes)\s+"
+    r"\btotal\s+match\s+(?P<stat>boundaries|fours|sixes|impact\s+overs)\s+"
     r"(?:(?P<side>not\s+over|over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
@@ -225,7 +225,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     mtotal = _MATCH_TOTAL.search(raw)
     if not pick and mtotal:
         side = (mtotal["side"] or mtotal["xside"]).lower()
-        pick = {"kind": "fancy", "team": "", "market": f"match_total_{mtotal['stat'].lower()}", "inn": 0,
+        pick = {"kind": "fancy", "team": "", "market": "match_total_" + re.sub(r"\s+", "_", mtotal["stat"].lower()), "inn": 0,
                 "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": float(mtotal["line"] or mtotal["xline"]), **stake_bits, **match_bits}
     prop = _PROP.search(raw)
