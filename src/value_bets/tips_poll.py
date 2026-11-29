@@ -190,6 +190,11 @@ def collect(
         chan = str(t["tg_channel"]).lstrip("@")
         after = int(tg_state.get(chan) or 0)
         posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since)
+        face = ""
+        if posts and avatars and not t.get("avatar"):  # a public channel has no MTProto photo: take the one its preview page shows
+            from . import tips_avatar
+
+            face = tips_avatar.upload_from_url(t["tipster_key"], tips_tg_public.public_avatar_url(chan))
         for p in posts:
             mid = int(p["id"])
             rows = _payloads(
@@ -199,6 +204,7 @@ def collect(
                 text=p.get("text") or "",
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
+                avatar=face,
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
             if audit_posts is not None:

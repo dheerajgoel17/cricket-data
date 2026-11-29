@@ -19,10 +19,16 @@ class _PreviewParser(HTMLParser):
         self._cur: dict[str, Any] | None = None
         self._capture: str | None = None
         self._buf: list[str] = []
+        self.avatar = ""
+        self._in_photo = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         d = {k: v or "" for k, v in attrs}
         cls = d.get("class", "")
+        if "tgme_page_photo_image" in cls.split():
+            self._in_photo = True
+        if tag == "img" and self._in_photo and not self.avatar and d.get("src", "").startswith("http"):
+            self.avatar = d["src"]  # the channel's own profile photo, as the preview page serves it
         if tag == "div" and "tgme_widget_message" in cls.split() and "data-post" in d:
             post = d["data-post"]  # channel/id
             mid = post.rsplit("/", 1)[-1]
@@ -129,6 +135,22 @@ def fetch_public_channel(
         before = oldest
     out.sort(key=lambda x: int(x["id"]))
     return out
+
+
+def public_avatar_url(username: str) -> str:
+    """The channel's profile photo URL from its preview page, or ''."""
+    base = preview_base()
+    if not base:
+        return ""
+    req = urllib.request.Request(f"{base}/{username.lstrip('@')}", headers={"User-Agent": UA, "Accept": "text/html"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
+            html = r.read().decode("utf-8", "replace")
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return ""
+    p = _PreviewParser()
+    p.feed(html)
+    return p.avatar
 
 
 def parse_preview_html(html: str) -> list[dict[str, Any]]:

@@ -45,3 +45,10 @@ def test_cashout_reply_only_links_within_channel():
                    posted_at="2026-11-29T10:00:00Z", parent_id="tg:demo:41")
     assert row["parent_id"] == "tg:demo:41"
     assert "pick" not in row
+
+
+def test_preview_page_gives_the_channel_photo():
+    from value_bets.tips_tg_public import _PreviewParser
+    p = _PreviewParser()
+    p.feed('<div class="tgme_channel_info_header"><i class="tgme_page_photo_image bgcolor1"><img src="https://cdn.example/photo.jpg"></i></div>')
+    assert p.avatar == "https://cdn.example/photo.jpg"
