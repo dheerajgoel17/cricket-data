@@ -233,7 +233,7 @@ The Tips tab (`/tips` web + app) shows tipster picks and tracks them. **No tipst
 
 **Cloudflare routes.** `site/cloudflare/worker.js` serves `GET /api/tips` (query filters) and `POST /api/tips-ingest` (token-gated). Deployed with the site Worker secrets file.
 
-**Parse.** Deterministic text → pick (`site/packages/engine/tips-parse.js` / `value_bets.tips_parse`); unparseable posts show as text only. Settlement reuses ledger over/under rules against `value_bets/archive`.
+**Parse.** Deterministic text → pick (`site/packages/engine/tips-parse.js` / `value_bets.tips_parse`): back/lay, units (default 1; **lay units = liability**), odds words (`one point fifty`). Missing odds → **1.85**. Intent `tip` | `result_update` | `commentary` — only tips are ingested; personal win/result posts without a prior tip are skipped. Private TG photos go through free **Tesseract** OCR (`tips_ocr.py`; `tesseract-ocr` on the Actions runner) then the same parser. Settlement uses back/lay unit PnL against `value_bets/archive`.
 
 **What belongs on Cloudflare rather than GitHub Actions:** anything on a clock tighter than about 15 minutes (GitHub cron is best-effort and a public repository's schedules are paused after 60 days of no activity) and anything whose source refuses GitHub's US runners (the Mumbai relay already). Heavy batch work (the Python data build, image sync) stays on GitHub.
 

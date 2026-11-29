@@ -19,8 +19,11 @@ export type TipRow = {
   team?: string;
   market?: string;
   odds?: number | null;
+  action?: string;
+  units?: number | null;
   status: string;
   result_value?: number | null;
+  pnl_u?: number | null;
   match_key?: string;
 };
 
@@ -44,6 +47,13 @@ function pickLine(tip: TipRow) {
   return null;
 }
 
+function stakeLabel(tip: TipRow) {
+  const action = tip.action === "lay" ? "Lay" : "Back";
+  const u = tip.units != null && Number.isFinite(Number(tip.units)) ? Number(tip.units) : 1;
+  const odds = tip.odds != null ? ` @ ${Number(tip.odds).toFixed(2)}` : "";
+  return `${action} ${u}u${odds}`;
+}
+
 export function TipCard({ tip }: { tip: TipRow }) {
   const line = pickLine(tip);
   const tone =
@@ -59,7 +69,7 @@ export function TipCard({ tip }: { tip: TipRow }) {
       </View>
       {line ? (
         <Text style={styles.line}>
-          {line}{tip.odds != null ? ` · ${Number(tip.odds).toFixed(2)}` : ""}
+          {line} · {stakeLabel(tip)}
         </Text>
       ) : tip.text ? (
         <Text style={styles.text} numberOfLines={3}>{tip.text}</Text>
@@ -67,6 +77,9 @@ export function TipCard({ tip }: { tip: TipRow }) {
       <View style={styles.foot}>
         <Text style={styles.meta}>{tip.source === "twitter" ? "X" : "Telegram"}</Text>
         <Text style={[styles.meta, { color: tone }]}>{STATUS[tip.status] || tip.status}</Text>
+        {tip.pnl_u != null && (tip.status === "won" || tip.status === "lost") ? (
+          <Text style={styles.meta}>{tip.pnl_u > 0 ? "+" : ""}{Number(tip.pnl_u).toFixed(2)}u</Text>
+        ) : null}
         {tip.match_key ? <Text style={styles.meta} numberOfLines={1}>{tip.match_key}</Text> : null}
       </View>
     </View>

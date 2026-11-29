@@ -1,6 +1,6 @@
 /**
  * Tip pick helpers: normalize → line shape, grade over/under to won/lost/push/void, tipster aggregates.
- * Verdicts mirror lineVerdict + side mapping used by the ledger (flat 1u when odds present).
+ * PnL: back units = stake; lay units = liability (stake held = liability / (odds - 1)).
  */
 import { lineVerdict } from "./live.js";
 
@@ -13,13 +13,34 @@ export function tipSideOutcome(side, verdict) {
   return "push";
 }
 
-/** Flat 1u paper P&L. */
-export function tipPnlU(status, odds) {
-  if (status === "won") {
-    const o = Number(odds);
-    return Number.isFinite(o) && o >= 1.01 ? Math.round((o - 1) * 10000) / 10000 : 0;
+/**
+ * Paper P&L in units.
+ * @param {string} status
+ * @param {number|null|undefined} odds
+ * @param {{ action?: string, units?: number }=} opts
+ */
+export function tipPnlU(status, odds, opts = {}) {
+  const action = opts.action === "lay" ? "lay" : "back";
+  const units = Number(opts.units);
+  const u = Number.isFinite(units) && units > 0 ? units : 1;
+  const o = Number(odds);
+  const oddsOk = Number.isFinite(o) && o >= 1.01;
+
+  if (status === "push" || status === "void") return 0;
+
+  if (action === "lay") {
+    // units = liability; stake held = liability / (odds - 1)
+    const stake = oddsOk ? u / (o - 1) : u;
+    if (status === "won") return Math.round(stake * 10000) / 10000;
+    if (status === "lost") return Math.round(-u * 10000) / 10000;
+    return 0;
   }
-  if (status === "lost") return -1;
+
+  // back: units = stake
+  if (status === "won") {
+    return oddsOk ? Math.round(u * (o - 1) * 10000) / 10000 : 0;
+  }
+  if (status === "lost") return Math.round(-u * 10000) / 10000;
   return 0;
 }
 
@@ -35,7 +56,11 @@ export function gradeTip(tip, value, { voided = false } = {}) {
   if (value == null) return null;
   const verdict = lineVerdict(value, tip.line, "final");
   const status = tipSideOutcome(tip.side, verdict);
-  return { status, result_value: value, pnl_u: tipPnlU(status, tip.odds) };
+  return {
+    status,
+    result_value: value,
+    pnl_u: tipPnlU(status, tip.odds, { action: tip.action, units: tip.units }),
+  };
 }
 
 /** Book-line shaped object for settleLines / lineStanding. */
@@ -87,6 +112,11 @@ export function normalizeIngestTip(body, parsed) {
     return { error: "id, source, tipster_key and posted_at are required" };
   }
   const pick = parsed || body?.pick || null;
+  const intent = pick?.intent || body?.intent || "";
+  // Commentary / result-only without a structured tip must not become open tips.
+  if (intent === "commentary" || intent === "result_update") {
+    return { skip: true, intent, tip: null };
+  }
   const text = String(body?.text || "").slice(0, 4000);
   const url = String(body?.url || "").slice(0, 1000);
   const match_a = String(body?.match_a || pick?.match_a || "").slice(0, 120);
@@ -96,7 +126,11 @@ export function normalizeIngestTip(body, parsed) {
   const kind = pick?.kind === "prop" || pick?.kind === "fancy" ? pick.kind : "";
   const side = pick?.side === "over" || pick?.side === "under" ? pick.side : "";
   const line = pick?.line != null && Number.isFinite(Number(pick.line)) ? Number(pick.line) : null;
+  const action = pick?.action === "lay" || body?.action === "lay" ? "lay" : "back";
+  const unitsRaw = pick?.units != null ? Number(pick.units) : body?.units != null ? Number(body.units) : 1;
+  const units = Number.isFinite(unitsRaw) && unitsRaw > 0 ? Math.round(unitsRaw * 10000) / 10000 : 1;
   const status = kind && side && line != null ? "open" : "unparseable";
+  const parent_id = body?.parent_id ? String(body.parent_id).slice(0, 200) : null;
   return {
     tip: {
       id,
@@ -119,7 +153,14 @@ export function normalizeIngestTip(body, parsed) {
       team: String(pick?.team || "").slice(0, 120),
       inn: Number.isFinite(Number(pick?.inn)) ? Number(pick.inn) : 0,
       market: String(pick?.market || "").slice(0, 120),
-      odds: pick?.odds != null && Number.isFinite(Number(pick.odds)) ? Number(pick.odds) : (body?.odds != null && Number.isFinite(Number(body.odds)) ? Number(body.odds) : null),
+      odds: (() => {
+        const raw = pick?.odds != null ? Number(pick.odds) : body?.odds != null ? Number(body.odds) : 1.85;
+        return Number.isFinite(raw) && raw >= 1.01 ? raw : 1.85;
+      })(),
+      action,
+      units,
+      liability_u: action === "lay" ? units : null,
+      parent_id,
       status,
     },
   };

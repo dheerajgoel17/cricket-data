@@ -94,8 +94,15 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
     return last
 
 
-def _payload(tipster: dict[str, Any], *, source: str, ext_id: str, text: str, posted_at: str, url: str = "") -> dict[str, Any]:
+def _payload(tipster: dict[str, Any], *, source: str, ext_id: str, text: str, posted_at: str, url: str = "") -> dict[str, Any] | None:
+    """Build an ingest row, or None when the post is commentary / non-tip (not tracked)."""
     pick = tips_parse.parse_tip_text(text)
+    intent = (pick or {}).get("intent") or "commentary"
+    # Only structured tips are ingested. Result-only / personal win posts are skipped.
+    if intent != "tip":
+        return None
+    if not pick or pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None:
+        return None
     row: dict[str, Any] = {
         "id": ext_id,
         "source": source,
@@ -103,11 +110,12 @@ def _payload(tipster: dict[str, Any], *, source: str, ext_id: str, text: str, po
         "tipster_name": tipster.get("name") or tipster.get("tipster_name") or tipster.get("tipster_key") or "",
         "posted_at": posted_at or "1970-01-01T00:00:00Z",
         "text": text,
+        "pick": pick,
+        "action": pick.get("action") or "back",
+        "units": pick.get("units") if pick.get("units") is not None else 1,
     }
     if url:
         row["url"] = url
-    if pick:
-        row["pick"] = pick
     return row
 
 
@@ -134,14 +142,16 @@ def collect(
         posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since)
         for p in posts:
             mid = int(p["id"])
-            tips.append(_payload(
+            row = _payload(
                 t,
                 source="telegram",
                 ext_id=tips_parse.tip_id_telegram(chan, mid),
                 text=p.get("text") or "",
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
-            ))
+            )
+            if row:
+                tips.append(row)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
     if private:
@@ -155,14 +165,16 @@ def collect(
             by_key = next((t for t in private if t.get("tipster_key") == p.get("tipster_key")), None)
             if by_key:
                 owner = by_key
-            tips.append(_payload(
+            row = _payload(
                 owner,
                 source="telegram",
                 ext_id=tips_parse.tip_id_telegram(chan, mid),
                 text=p.get("text") or "",
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
-            ))
+            )
+            if row:
+                tips.append(row)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
     for t in tipsters:
@@ -173,14 +185,16 @@ def collect(
         posts = tips_x.fetch_handle_timeline(handle, after_id=after, since=since)
         for p in posts:
             sid = str(p["id"])
-            tips.append(_payload(
+            row = _payload(
                 t,
                 source="twitter",
                 ext_id=tips_parse.tip_id_twitter(sid),
                 text=p.get("text") or "",
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
-            ))
+            )
+            if row:
+                tips.append(row)
             try:
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
             except ValueError:

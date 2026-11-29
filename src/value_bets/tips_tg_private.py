@@ -74,14 +74,22 @@ async def _fetch_async(
                 batch = list(messages or [])
                 if not batch:
                     break
+                from . import tips_ocr
+
                 for msg in batch:
                     mid = int(getattr(msg, "id", 0) or 0)
-                    text = (getattr(msg, "message", None) or "").strip()
+                    caption = (getattr(msg, "message", None) or "").strip()
                     date = _as_utc(getattr(msg, "date", None))
                     if since_utc and date and date < since_utc:
                         reached_since = True
                         break
-                    if mid <= after or not text:
+                    if mid <= after:
+                        continue
+                    ocr = ""
+                    if getattr(msg, "photo", None):
+                        ocr = await tips_ocr.ocr_telethon_message(client, msg)
+                    text = tips_ocr.merge_caption_ocr(caption, ocr)
+                    if not text:
                         continue
                     out.append({
                         "tipster_key": ch.get("tipster_key") or key,

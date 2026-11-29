@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-11-29 — TipCard stake (Back/Lay · Nu)
+- **Path:** `site/src/components/app/tip-card.tsx`, `mobile/src/ui/tip-card.tsx`, `DesignSystem.tsx` Tips stage
+- **Change:** Tip rows show **Back/Lay Nu @ odds** (lay units = liability). Settled rows can show paper PnL in units. Catalogue TipCard demo uses a lay example.
+- **Callers:** Tips tab web + app; DesignSystem Tips feed stage.
+
 ### 2026-11-29 — Tips tab (5th primary nav) + TipCard
 - **Path:** `site/src/components/layout/nav.ts`, `IosTabBar.tsx`, `site/src/components/app/tip-card.tsx`, `site/src/pages/Tips.tsx`, `mobile/src/lib/tabs.ts`, `mobile/src/ui/tip-card.tsx`, `mobile/src/app/(tabs)/tips.tsx`, `site/cloudflare/worker.js`, `DesignSystem.tsx` Tips stage
 - **Change:** Fifth primary tab **Tips** (Heroicon `LightBulbIcon` / ionicons `bulb`) on web and app. Shared tip row (`TipCard`) and tipster chip; feed filters for status / source / tipster. Cloudflare Worker serves `/api/tips` + `/api/tips-ingest`. Catalogue Navigation (5 tabs) + Tips feed stage.

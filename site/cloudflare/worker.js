@@ -21,7 +21,7 @@ const routes = new Map([
   ["/api/tips-ingest", tipsIngest],
 ]);
 const POST_BODY = new Set([adsAdmin, tipsIngest]);
-const POST_MAX = new Map([[adsAdmin, 8192], [tipsIngest, 256_000]]);
+const POST_MAX = new Map([[adsAdmin, 8192], [tipsIngest, 512_000]]);
 
 async function readBody(request, maxBytes) {
   const reader = request.body?.getReader();

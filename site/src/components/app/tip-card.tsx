@@ -19,6 +19,9 @@ export type TipRow = {
   team?: string;
   market?: string;
   odds?: number | null;
+  action?: string;
+  units?: number | null;
+  liability_u?: number | null;
   status: string;
   result_value?: number | null;
   pnl_u?: number | null;
@@ -62,6 +65,14 @@ function pickLine(t: TipRow) {
   return null;
 }
 
+function stakeLabel(t: TipRow) {
+  const action = t.action === "lay" ? "Lay" : "Back";
+  const u = t.units != null && Number.isFinite(Number(t.units)) ? Number(t.units) : 1;
+  const bits = [`${action} ${u}u`];
+  if (t.odds != null) bits.push(`@ ${Number(t.odds).toFixed(2)}`);
+  return bits.join(" ");
+}
+
 /** One tipster tip in the Tips feed. */
 export function TipCard({ tip, onOpen }: { tip: TipRow; onOpen?: () => void }) {
   const line = pickLine(tip);
@@ -80,7 +91,7 @@ export function TipCard({ tip, onOpen }: { tip: TipRow; onOpen?: () => void }) {
       {line ? (
         <p className="text-body font-emphasis">
           <span className="capitalize">{line}</span>
-          {tip.odds != null ? <span className="ml-tight text-callout text-muted-foreground tabular-nums">· {Number(tip.odds).toFixed(2)}</span> : null}
+          <span className="ml-tight text-callout text-muted-foreground tabular-nums">· {stakeLabel(tip)}</span>
         </p>
       ) : tip.text ? (
         <p className="text-callout text-muted-foreground line-clamp-3">{tip.text}</p>
@@ -89,6 +100,9 @@ export function TipCard({ tip, onOpen }: { tip: TipRow; onOpen?: () => void }) {
         <span className="uppercase tracking-wide">{tip.source === "twitter" ? "X" : "Telegram"}</span>
         <span aria-hidden>·</span>
         <span className={cn("font-label", tone)}>{status}</span>
+        {tip.pnl_u != null && (tip.status === "won" || tip.status === "lost" || tip.status === "push") ? (
+          <><span aria-hidden>·</span><span className="tabular-nums">{tip.pnl_u > 0 ? "+" : ""}{Number(tip.pnl_u).toFixed(2)}u</span></>
+        ) : null}
         {tip.status === "won" || tip.status === "lost" || tip.status === "push" ? (
           tip.result_value != null ? <><span aria-hidden>·</span><span className="tabular-nums">Result {tip.result_value}</span></> : null
         ) : null}

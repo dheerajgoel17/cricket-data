@@ -663,10 +663,10 @@ export function DesignSystemPage() {
 
     tips: (
       <>
-        <PreviewFrame title="TipCard" description="One tipster pick: tipster, pick line or raw text, source, standing status. Links to the player when pid is known." source="components/app/tip-card.tsx" canvasClassName="items-stretch bg-background">
+        <PreviewFrame title="TipCard" description="One tipster pick with Back/Lay Nu @ odds (lay units = liability). Links to the player when pid is known." source="components/app/tip-card.tsx" canvasClassName="items-stretch bg-background">
           <div className="w-full max-w-lg px-gutter">
-            <TipCard tip={{ id: "demo-1", source: "telegram", tipster_key: "alpha", tipster_name: "Demo Alpha", posted_at: "2026-11-29T10:00:00Z", kind: "prop", side: "over", line: 24.5, player_name: "Virat Kohli", stat: "runs", odds: 1.85, status: "open", match_key: "IND vs AUS" }} />
-            <TipCard tip={{ id: "demo-2", source: "twitter", tipster_key: "beta", tipster_name: "Demo Beta", posted_at: "2026-11-28T10:00:00Z", kind: "prop", side: "under", line: 29.5, player_name: "Rohit Sharma", stat: "runs", odds: 1.9, status: "won", result_value: 12, match_key: "IND vs AUS" }} />
+            <TipCard tip={{ id: "demo-1", source: "telegram", tipster_key: "alpha", tipster_name: "Demo Alpha", posted_at: "2026-11-29T10:00:00Z", kind: "prop", side: "over", line: 24.5, player_name: "Virat Kohli", stat: "runs", odds: 1.85, action: "back", units: 1, status: "open", match_key: "IND vs AUS" }} />
+            <TipCard tip={{ id: "demo-2", source: "twitter", tipster_key: "beta", tipster_name: "Demo Beta", posted_at: "2026-11-28T10:00:00Z", kind: "prop", side: "under", line: 29.5, player_name: "Rohit Sharma", stat: "runs", odds: 1.5, action: "lay", units: 5, liability_u: 5, status: "won", result_value: 12, pnl_u: 10, match_key: "IND vs AUS" }} />
           </div>
         </PreviewFrame>
         <PreviewFrame title="TipsterChip" description="Tipster strip on Tips: name + settled W–L record." source="components/app/tip-card.tsx">
