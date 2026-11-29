@@ -20,13 +20,18 @@
   "alerted_at": "2026-11-29T10:57:19.270040+00:00"
  },
  "male|Australia|England|2026-12-02|batter_milestone||Aneurin Donald 50+ yes|49.5|over": {
-  "edge": 0.1197,
+  "edge": 0.1803,
   "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-11-29T12:36:59.357473+00:00"
+  "alerted_at": "2026-11-29T13:37:04.594229+00:00"
  },
  "male|Australia|England|2026-12-02|batter_fours||PD Salt under 2.5|2.5|under": {
   "edge": 0.058,
   "start_utc": "2026-12-02T08:15:00Z",
   "alerted_at": "2026-11-29T12:36:59.357473+00:00"
+ },
+ "male|Australia|England|2026-12-02|batter_fours||Philip Salt under 2.5|2.5|under": {
+  "edge": 0.058,
+  "start_utc": "2026-12-02T08:15:00Z",
+  "alerted_at": "2026-11-29T13:37:04.594229+00:00"
  }
 }

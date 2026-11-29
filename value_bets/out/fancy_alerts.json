@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-11-29T12:38:06Z",
+ "generated_at_utc": "2026-11-29T13:38:27Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -162,9 +162,9 @@
    "hits": 25,
    "played": 36,
    "window": 20,
-   "chance": 0.6494,
-   "edge": 0.2403,
-   "edge_pct": 24,
+   "chance": 0.6495,
+   "edge": 0.2406,
+   "edge_pct": 24.1,
    "bat_first": false
   },
   {
@@ -180,14 +180,14 @@
    "inn": 0,
    "side": "under",
    "line": 6.5,
-   "best_odds": 2.14,
-   "best_source": "Dafabet",
+   "best_odds": 2.15,
+   "best_source": "VBET",
    "hits": 12,
-   "played": 19,
+   "played": 20,
    "window": 20,
-   "chance": 0.5629,
-   "edge": 0.2046,
-   "edge_pct": 20.5,
+   "chance": 0.5437,
+   "edge": 0.1689,
+   "edge_pct": 16.9,
    "bat_first": false
   }
  ]
