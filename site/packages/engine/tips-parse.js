@@ -56,6 +56,13 @@ export function extractOdds(raw) {
   return Number.isFinite(oddsN) && oddsN >= 1.01 ? oddsN : undefined;
 }
 
+const EXCHANGE_WORDS = ["yes", "no", "not"];
+
+/** Exchange Yes/No at N: Yes wins on N or more (over N-0.5), No on N-1 or fewer (under N-0.5). */
+function half(sideWord, line) {
+  return EXCHANGE_WORDS.includes(String(sideWord).toLowerCase()) && Number.isInteger(line) ? line - 0.5 : line;
+}
+
 function extractAction(raw) {
   if (/\b(laying|lays|laid|lay)\b/i.test(raw)) return "lay";
   if (/\b(backing|backs|back)\b/i.test(raw)) return "back";
@@ -158,7 +165,7 @@ export function parseTipText(text) {
 
   const prop = /([A-Za-z][A-Za-z .'-]{1,40}?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?/i.exec(raw);
   let pick = null;
-  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>not\s+over|over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
   if (labelled) {
     const overs = Number(labelled.overs || 0);
     const side = (labelled.side ?? labelled.exchangeSide).toLowerCase();
@@ -167,7 +174,7 @@ export function parseTipText(text) {
       market: overs ? `overs_${overs}` : `team_total_${(labelled.stat || "runs").toLowerCase()}`,
       inn: Number(labelled.inn || labelled.inn2 || 0),
       side: ["over", "o", "yes"].includes(side) ? "over" : "under",
-      line: Number(labelled.line ?? labelled.exchangeLine),
+      line: half(side, Number(labelled.line ?? labelled.exchangeLine)),
       ...stakeBits, ...matchBits,
     };
   }
@@ -176,7 +183,7 @@ export function parseTipText(text) {
     pick = {
       kind: "fancy", team: cleanName(scored.team), market: `overs_${Number(scored.overs)}`, inn: 0,
       side: ["yes", "over"].includes(scored.side.toLowerCase()) ? "over" : "under",
-      line: Number(scored.line), ...stakeBits, ...matchBits,
+      line: half(scored.side, Number(scored.line)), ...stakeBits, ...matchBits,
     };
   }
   const won = /^(?<sel>draw|[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*(?:@\s*)?(?<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])/i.exec(raw)?.groups;
@@ -189,13 +196,13 @@ export function parseTipText(text) {
       odds: extractOdds(`@ ${won.odds}`) ?? 1.85, ...matchBits,
     };
   }
-  const mtotal = /\btotal\s+match\s+(?<stat>boundaries|fours|sixes|impact\s+overs)\s+(?:(?<side>not\s+over|over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  const mtotal = /\btotal\s+match\s+(?<stat>boundaries|fours|sixes|impact\s+overs)\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
   if (!pick && mtotal) {
     const mside = (mtotal.side ?? mtotal.xside).toLowerCase();
     pick = {
       kind: "fancy", team: "", market: `match_total_${mtotal.stat.toLowerCase().replace(/\s+/g, "_")}`, inn: 0,
       side: ["over", "o", "yes"].includes(mside) ? "over" : "under",
-      line: Number(mtotal.line ?? mtotal.xline), ...stakeBits, ...matchBits,
+      line: half(mside, Number(mtotal.line ?? mtotal.xline)), ...stakeBits, ...matchBits,
     };
   }
   if (!pick && prop) {

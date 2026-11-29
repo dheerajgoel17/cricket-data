@@ -32,7 +32,7 @@ _TEAM_MARKET = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+"
     r"(?:(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?"
     r"(?:(?P<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?P<stat>runs|fours|sixes)|innings\s+total|(?P<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)"
-    r"\s*[:–—-]?\s*(?:(?P<side>not\s+over|over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>not\s+over|over|under|yes|not|no|o|u))"
+    r"\s*[:–—-]?\s*(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>over|under|yes|not|no|o|u))"
     r"(?=$|[\s✅🔻@])", re.I,
 )
 _TO_SCORE = re.compile(
@@ -41,8 +41,8 @@ _TO_SCORE = re.compile(
 )
 _MATCH_TOTAL = re.compile(
     r"\btotal\s+match\s+(?P<stat>boundaries|fours|sixes|impact\s+overs)\s+"
-    r"(?:(?P<side>not\s+over|over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
-    r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
+    r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
+    r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
 _SERIES_TAIL = re.compile(r"\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$", re.I)
 _WINNER = re.compile(
@@ -100,6 +100,14 @@ _SLIP = re.compile(
     r"\b(?:select match:\s*all|show details|stakes\s+(?:total|\d)|"
     r"\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost))\b", re.I,
 )
+
+
+_EXCHANGE_WORDS = ("yes", "no", "not")
+
+
+def _half(side_word: str, line: float) -> float:
+    """Exchange Yes/No at N: Yes wins on N or more (over N-0.5), No on N-1 or fewer (under N-0.5)."""
+    return line - 0.5 if side_word.lower() in _EXCHANGE_WORDS and line == int(line) else line
 
 
 def _side(s: str) -> str | None:
@@ -221,13 +229,13 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": _clean(labelled["team"]),
                 "market": f"overs_{overs}" if overs else f"team_total_{stat}",
                 "inn": int(labelled["inn"] or labelled["inn2"] or 0), "side": "over" if side in ("over", "o", "yes") else "under",
-                "line": float(labelled["line"] or labelled["exchange_line"]), **stake_bits, **match_bits}
+                "line": _half(side, float(labelled["line"] or labelled["exchange_line"])), **stake_bits, **match_bits}
     scored = _TO_SCORE.match(raw)
     if not pick and scored:
         side = scored["side"].lower()
         pick = {"kind": "fancy", "team": _clean(scored["team"]), "market": f"overs_{int(scored['overs'])}",
                 "inn": 0, "side": "over" if side in ("yes", "over") else "under",
-                "line": float(scored["line"]), **stake_bits, **match_bits}
+                "line": _half(side, float(scored["line"])), **stake_bits, **match_bits}
     won = _WINNER.match(raw)
     if not pick and won and not re.search(r"\b(?:to\s+score|total|runs?|overs?)\b", raw, re.I):
         back = won["act"].lower().startswith("back")
@@ -241,7 +249,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         side = (mtotal["side"] or mtotal["xside"]).lower()
         pick = {"kind": "fancy", "team": "", "market": "match_total_" + re.sub(r"\s+", "_", mtotal["stat"].lower()), "inn": 0,
                 "side": "over" if side in ("over", "o", "yes") else "under",
-                "line": float(mtotal["line"] or mtotal["xline"]), **stake_bits, **match_bits}
+                "line": _half(side, float(mtotal["line"] or mtotal["xline"])), **stake_bits, **match_bits}
     prop = _PROP.search(raw)
     if not pick and prop:
         side = _side(prop.group(2))

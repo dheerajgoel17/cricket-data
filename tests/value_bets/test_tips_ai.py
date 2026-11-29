@@ -18,12 +18,12 @@ def test_validate_accepts_only_values_present_in_the_post():
 
 def test_session_and_player_and_match_total():
     s = tips_ai.validate("HH 6 overs 48 Yes", {**AI, "market": "session_runs", "subject": "HH", "line": "48", "overs": 6, "innings": 0})
-    assert (s["market"], s["line"], s["side"]) == ("overs_6", 48.0, "over")
+    assert (s["market"], s["line"], s["side"]) == ("overs_6", 47.5, "over")
     assert tips_ai.validate("HH 6 overs 48 Yes", {**AI, "market": "session_runs", "subject": "HH", "line": "48", "overs": 10}) is None
     p = tips_ai.validate("Siraj wickets 2.5 under", {**AI, "market": "player_stat", "subject": "Siraj", "side": "under", "line": "2.5", "stat": "wickets"})
     assert (p["kind"], p["player_name"], p["stat"]) == ("prop", "Siraj", "wickets")
     m = tips_ai.validate("NZ v IND total match boundaries 63 yes", {**AI, "market": "match_total_boundaries", "subject": "", "line": "63"})
-    assert (m["market"], m["team"], m["line"]) == ("match_total_boundaries", "", 63.0)
+    assert (m["market"], m["team"], m["line"]) == ("match_total_boundaries", "", 62.5)
 
 
 def test_disabled_without_flag_and_poller_uses_validated_recovery(monkeypatch):
@@ -37,3 +37,12 @@ def test_disabled_without_flag_and_poller_uses_validated_recovery(monkeypatch):
     assert row and row["pick"]["via"] == "ai" and row["pick"]["line"] == 154.5
     monkeypatch.setattr(tips_ai, "_STATE", {"calls": 99, "neurons": 0.0})
     assert _payload({"tipster_key": "x"}, source="telegram", ext_id="tg:x:2", text=text, posted_at="2026-11-29T10:00:00Z") is None
+
+
+def test_exchange_yes_no_become_half_point_lines():
+    yes = tips_ai.validate("Strikers 1st innings total 200 Yes", {**AI, "line": "200"})
+    assert (yes["side"], yes["line"]) == ("over", 199.5)
+    no = tips_ai.validate("Strikers 1st innings total 200 No", {**AI, "line": "200", "side": "under"})
+    assert (no["side"], no["line"]) == ("under", 199.5)
+    plain = tips_ai.validate("Strikers 1st innings total Over 200", {**AI, "line": "200"})
+    assert plain["line"] == 200.0
