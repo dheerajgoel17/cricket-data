@@ -709,6 +709,26 @@ def _live_body() -> dict | None:
         return None
 
 
+_REREAD = ("kind", "side", "line", "team", "market", "inn")
+
+
+def reread(tip: dict) -> dict[str, Any] | None:
+    """The fields of an open tip when the current reader reads its saved text differently (a slip read as one junk pick, a market the reader did not know yet). A tip the
+    reader cannot read as a pick is left as it is; the units of a slip bet come from its own stake."""
+    if tip.get("status") != "open" or tip.get("parent_id") or tip.get("kind") not in ("prop", "fancy"):
+        return None
+    text = tip.get("text") or ""
+    pick = (slip_picks(text) or [parse_tip_text(text)])[0]
+    if not pick or pick.get("intent") != "tip" or pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None:
+        return None
+    fresh = {"kind": pick["kind"], "side": pick["side"], "line": float(pick["line"]), "team": pick.get("team") or "", "market": pick.get("market") or "",
+             "inn": int(pick.get("inn") or 0)}
+    if all((tip.get(k) if k == "line" else tip.get(k) or ("" if k not in ("inn",) else 0)) == v for k, v in fresh.items()):
+        return None
+    return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": pick.get("units") or tip.get("units") or 1,
+            "odds": pick.get("odds") or tip.get("odds"), **({"match_a": pick["match_a"], "match_b": pick["match_b"]} if pick.get("match_a") and pick.get("match_b") else {})}
+
+
 def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data",
         base_zip: Path | None = None, dry_run: bool = False) -> dict[str, Any]:
     sb = _sb()
@@ -716,6 +736,13 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
         return {"ok": False, "error": "SUPABASE_URL / SUPABASE_SERVICE_KEY missing"}
     base, key = sb
     open_tips = list_open(base, key)
+    reread_n = 0
+    for tip in open_tips:
+        if fields := reread(tip):
+            reread_n += 1
+            if not dry_run:
+                patch_tip(base, key, tip["id"], fields)
+            tip.update(fields)
     counts: dict[str, int] = {}
     graded_ids: list[tuple[str, dict]] = []
     for tip_id, patch in settlement_patches(open_tips, archive_root, data_root, base_zip):
@@ -742,7 +769,7 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     cutoff = now_utc() - timedelta(hours=48)
     stale = sum(1 for tip in open_tips if tip["id"] not in graded and (parse_ts(tip.get("posted_at")) or now_utc()) < cutoff)
     return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts,
-            "mid_match": live_n, "unparseable": len(junk), "open_over_48h": stale}
+            "reread": reread_n, "mid_match": live_n, "unparseable": len(junk), "open_over_48h": stale}
 
 
 def main(argv: list[str] | None = None) -> int:

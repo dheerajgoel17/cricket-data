@@ -302,3 +302,14 @@ def test_pre_match_post_a_day_ahead_and_one_match_listed_twice():
     bet = {**TIP, "market": "overs_20", "team": "Pondicherry", "line": 183.5, "text": "Pondicherry 20 Over Runs Over 183.5", "posted_at": "2026-11-30T08:00:00Z"}
     won = settle_one(bet, [], [copy, twin], scorecard=lambda _: card(innings("Puducherry", 190), innings("Keralam", 150), winner="Puducherry"))
     assert (won["result_value"], won["status"]) == (190, "won")
+
+
+def test_reread_fixes_an_open_slip_row_and_leaves_unreadable_ones():
+    from value_bets.tips_settle import reread
+    slip = "https://x.test/s Select Match: All 1St Innings - P&L Eastern Storm Stakes Total Fours Over 11.5 15580 Odds:1.9"
+    old = {"status": "open", "kind": "fancy", "side": "over", "line": 11.5, "team": "Fours", "market": "Fours", "inn": 0, "text": slip, "units": 1, "odds": 1.85}
+    got = reread(old)
+    assert (got["team"], got["market"], got["inn"], got["odds"]) == ("Eastern Storm", "team_total_fours", 1, 1.9)
+    assert reread({**old, **{k: got[k] for k in ("team", "market", "inn")}}) is None  # already right
+    assert reread({**old, "text": "no pick here at all"}) is None
+    assert reread({**old, "status": "won"}) is None
