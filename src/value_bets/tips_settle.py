@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from collections import defaultdict
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -291,27 +291,26 @@ def _archive_player(tip: dict, arc: dict) -> tuple[str | None, Any]:
     return pid, value
 
 
-def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first: bool) -> tuple[Any, bool]:
+def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first: bool, day: int = 0, line: float | None = None) -> tuple[Any, bool]:
     innings = m.get("innings") or []
     if not innings:
         return None, False
     if bat_first and not inn and innings[0]["team"] != side:
         return None, True
-    if m["fmt"] == 2 and not inn and not overs and stat in ("fours", "sixes"):
-        inn = 1  # a Test team's fours / sixes line with no scope is its first innings
+    if m["fmt"] == 2 and not inn and (overs or stat in ("fours", "sixes")):
+        inn = 1 + min(day // 2, 1)  # no scope in a Test: the side's innings of the day it was posted (days 1-2 its first, day 3 on its second)
     rows = [i for i in innings if i["team"] == side]
     if inn:
         rows = rows[inn - 1:inn]
     if not rows:
         return None, False
     if overs:
-        if m["fmt"] == 2 and not inn:  # a session line in a Test is the first innings
-            rows = rows[:1]
         if stat != "runs" or (not inn and len(rows) > 1) or overs > INN_LEN.get(m["fmt"], overs):
             return None, False
         row = rows[0]
         if len(row.get("ov", [])) >= overs:
-            return row["ov"][overs - 1], False
+            value = row["ov"][overs - 1]
+            return (None, False) if line is not None and row.get("slack") and value <= line < value + row["slack"] else (value, False)
         if overs == INN_LEN.get(m["fmt"]) and row["balls"] >= overs * m["bpo"]:  # the whole innings is the session: no tape needed
             return row["runs"], False
         if row["balls"] < overs * m["bpo"] and (row["wkts"] >= 10 or
@@ -333,24 +332,26 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
     return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
 
 
-def _impact_overs(innings: list[dict], bpo: int) -> int | None:
-    """Overs with 10 or more runs across the match. Needs every innings' over-by-over tape; an unfinished
-    last over that already holds 10 runs is ambiguous, so it stays open."""
-    count = 0
+def _impact_overs(innings: list[dict], bpo: int, line: float | None = None) -> int | None:
+    """Overs with 10 or more runs across the match. Needs every innings' over-by-over tape; an unfinished last over that already holds 10 runs is ambiguous, so it stays
+    open. A tape that lacks a run (``slack``) could turn an over of 9 into a ten: the count is given unless the line sits where those overs could move it."""
+    count = flex = 0
     for row in innings:
         cum = row.get("ov")
         if not cum or len(cum) != row["balls"] // bpo:
             return None
-        prev = 0
+        prev, nines = 0, 0
         for total in cum:
             count += total - prev >= 10
+            nines += total - prev == 9
             prev = total
+        flex += min(nines, row.get("slack") or 0)
         if row["balls"] % bpo and row["runs"] - prev >= 10:
             return None
-    return count
+    return None if line is not None and count <= line < count + flex else count
 
 
-def _highest_over(innings: list[dict], bpo: int) -> int | None:
+def _highest_over(innings: list[dict], bpo: int, line: float | None = None) -> int | None:
     """The most runs in one over across the match (a part over counts as it was bowled). Needs every innings' over-by-over tape."""
     best = 0
     for row in innings:
@@ -361,19 +362,20 @@ def _highest_over(innings: list[dict], bpo: int) -> int | None:
         for total in [*cum, *([row["runs"]] if row["balls"] % bpo else [])]:
             best = max(best, total - prev)
             prev = total
-    return best
+    slack = sum(row.get("slack") or 0 for row in innings)
+    return None if line is not None and slack and best <= line < best + slack else best
 
 
-def _match_total(m: dict, stat: str) -> tuple[Any, bool]:
+def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bool]:
     innings = m.get("innings") or []
     if not innings or m.get("incomplete"):
         return None, False
     if not qualifies(m):
         return None, True
     if stat == "impact_overs":
-        return _impact_overs(innings, m["bpo"]), False
+        return _impact_overs(innings, m["bpo"], line), False
     if stat == "highest_over":
-        return _highest_over(innings, m["bpo"]), False
+        return _highest_over(innings, m["bpo"], line), False
     fours, sixes = (sum(i.get(k) for i in innings) if all(i.get(k) is not None for i in innings) else None
                     for k in ("f4", "f6"))
     if fours is None or sixes is None:
@@ -398,6 +400,24 @@ def _draw_matches(tip: dict, matches: list[dict]) -> list[tuple[dict, str | None
     return hits
 
 
+def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
+    """Running score after each completed over, read from the official score printed on every ball. The same ball rows' own ``total`` can drift by a run or two; the printed
+    score is what the scoreboard said, so it is used whenever the innings ends on the stated total."""
+    ordered = sorted(rows, key=lambda b: int(b["seq"]))
+    try:
+        if not ordered or int(str(ordered[-1]["score"]).split("/")[0]) != runs:
+            return None
+        legal: dict[int, int] = defaultdict(int)
+        last: dict[int, int] = {}
+        for b in ordered:
+            legal[int(b["over"])] += int(b["legal"] or 0)
+            last[int(b["over"])] = int(str(b["score"]).split("/")[0])
+    except (KeyError, ValueError):
+        return None
+    done = [last[k] for k in sorted(last) if legal[k] >= bpo]
+    return done if len(done) == sum(1 for k in last if legal[k] >= bpo) else None
+
+
 def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) -> dict | None:
     mid = m["match_id"]
     if base and f"{mid}.json" in base.NameToInfo:
@@ -420,12 +440,19 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         i = {"team": team, "runs": row["runs"], "wkts": row["wickets"], "balls": row["balls"]}
         if tape and n < len(tape["innings"]):
             t = tape["innings"][n]
-            if all(t[k] == i[k] for k in ("team", "runs", "balls", "wkts")):
-                i["ov"] = t["ov"]
+            slack = i["runs"] - t["runs"]  # a run or two the tape lacks (a penalty, a missed extra) still gives the right overs, but not a line it could change
+            if all(t[k] == i[k] for k in ("team", "balls", "wkts")) and t["team"] == i["team"] and 0 <= slack <= 1:
+                mine = [b for b in deliveries if str(b.get("innings")) == str(n + 1)]  # boundaries off the bat, counted ball by ball
+                official = _official_overs(mine, i["runs"], score["bpo"])
+                i["ov"], i["slack"] = (official, 0) if official and len(official) == len(t["ov"]) else (t["ov"], slack)
+                i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
         if score["fmt"] != 2 and m.get("players"):
             batters = [p for p in m["players"] if archive.team_key(p.get("team")) == archive.team_key(team)]
             if batters and sum(int(p.get("balls") or 0) for p in batters) >= i["balls"]:
                 i.update(f4=sum(int(p.get("fours") or 0) for p in batters), f6=sum(int(p.get("sixes") or 0) for p in batters))
+        tape_f4, tape_f6 = i.pop("_f4", None), i.pop("_f6", None)
+        if i.get("f4") is None and tape_f4 is not None:  # the players' rows are the official count; the ball tape fills in when they are missing
+            i["f4"], i["f6"] = tape_f4, tape_f6
         score["innings"].append(i)
     if score["fmt"] != 2:
         if len(stated) != 2:
@@ -438,7 +465,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
 def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None) -> dict[str, Any] | None:
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
-    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
+    if classify_tip_intent(tip.get("text") or "", tip) != "tip" and not slip_picks(tip.get("text") or ""):  # a slip's text reads as a recap, its bets are picks
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
@@ -493,11 +520,12 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 value, voided = (None, True) if not qualifies(score) else (max(conceded), False)
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": tip["market"]}
         elif score and mtotal:
-            value, voided = _match_total(score, mtotal[1])
+            value, voided = _match_total(score, mtotal[1], tip["line"])
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "",
                         "market": tip["market"]}
         elif score:
-            value, voided = _fancy_value(score, side, stat, inn, overs, bat_first)
+            day = (parse_ts(tip.get("posted_at")).date() - date.fromisoformat(match["date"])).days if parse_ts(tip.get("posted_at")) else 0
+            value, voided = _fancy_value(score, side, stat, inn, overs, bat_first, max(day, 0), tip["line"])
             resolved = {"kind": "fancy", "team": side, "inn": inn, "player_id": None, "player_name": "", "stat": "",
                         "market": (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if bat_first else "")}
     elif not hits and tip.get("kind") == "prop":
@@ -619,7 +647,7 @@ def settle_live(tip: dict, live: list[dict], index: list[dict]) -> dict[str, Any
     total waits for the match to qualify (a shortened match voids it). Whole-number lines need the count to go above the line, never level with it."""
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
-    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
+    if classify_tip_intent(tip.get("text") or "", tip) != "tip" and not slip_picks(tip.get("text") or ""):  # a slip's text reads as a recap, its bets are picks
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
