@@ -178,15 +178,17 @@ def test_team_codes_women_tag_indonesia_and_hashtag_prefix():
     assert settle_one(tagged, [], [fiji])["status"] == "won"  # leading letters accepted only with the tag naming both sides
 
 
-def test_test_match_tip_posted_days_after_start_and_session_is_first_innings():
+def test_test_tip_without_scope_is_the_innings_of_the_day_it_was_posted():
     test = {"date": "2026-11-26", "team_a": "South Africa", "team_b": "Bangladesh", "result": "win", "winner": "South Africa",
             "gender": "male", "match_type": "Test"}
     tip = {**TIP, "posted_at": "2026-11-29T08:00:00Z", "side": "over", "line": 100.5, "market": "overs_20", "team": "SA", "inn": 0, "text": "SA 20 Over Runs Over 100.5"}
     first, second = innings("South Africa", 300, balls=480, ov=[0] * 19 + [104]), innings("Bangladesh", 200, balls=400)
     again = innings("South Africa", 90, balls=200, ov=[0] * 19 + [50])
     score = {**card(first, second, again, winner="South Africa"), "fmt": 2, "res": 0, "days": 5}
-    got = settle_one(tip, [], [test], scorecard=lambda _: score)
-    assert (got["result_value"], got["status"], got["match_key"]) == (104, "won", "South Africa vs Bangladesh")  # first innings only
+    got = settle_one({**tip, "posted_at": "2026-11-26T08:00:00Z"}, [], [test], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"], got["match_key"]) == (104, "won", "South Africa vs Bangladesh")  # posted on day 1: first innings
+    got = settle_one(tip, [], [test], scorecard=lambda _: score)  # posted on day 4: the side's second innings
+    assert (got["result_value"], got["status"]) == (50, "lost")
     assert settle_one({**tip, "posted_at": "2026-12-05T08:00:00Z"}, [], [test], scorecard=lambda _: score) is None  # beyond the window
 
 

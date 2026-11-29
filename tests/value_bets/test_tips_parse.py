@@ -157,10 +157,9 @@ def test_slip_screenshots_give_every_bet_and_highest_over_header():
     from value_bets.tips_parse import parse_tip_text, slip_picks
     ocr = ("Select Match: All Show Details 1St Innings - P&L Eastern Storm Stakes Total Fours Over 11.5 15580 +14022.00 Odds:1.9 "
            "1st Innings - Eastern Storm Stakes P&L Total Fours Over 10.5 16496 +14021.60 Odds:1.85 "
-           "P&L 20 Over Run Es Stakes 20000 +20000.00 Runs/Odds:145 06/11/2026 21:36:38")
+           "P&L 20 Over Run Es Stakes 20000 +20000.00 Runs/Odds:145 06/11/2026 21:36:38")  # the 20 over line is not read: its side is not on the slip
     got = [(p["team"], p["market"], p["inn"], p["side"], p["line"], p["odds"]) for p in slip_picks(ocr)]
-    assert got == [("Eastern Storm", "team_total_fours", 1, "over", 11.5, 1.9), ("Eastern Storm", "team_total_fours", 1, "over", 10.5, 1.85),
-                   ("ES", "overs_20", 0, "over", 144.5, 1.85)]
+    assert got == [("Eastern Storm", "team_total_fours", 1, "over", 11.5, 1.9), ("Eastern Storm", "team_total_fours", 1, "over", 10.5, 1.85)]
     test = ("SINGLE 9 Nov 2026, 11:15 OPEN Second innings ICC Test Championship Bangladesh vs West Indies 79:398 2 innings overs 0 to 25 - Bangladesh "
             "total over 77.5 49:398 Total Odds 1.82 Stake 50000.00 = Potential Win 91000.00")
     (pick,) = slip_picks(test)

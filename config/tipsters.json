@@ -7,12 +7,6 @@
       "tg_channel": "-1002046338074"
     },
     {
-      "tipster_key": "capperhodor",
-      "name": "CapperHodor",
-      "tg_kind": "private",
-      "tg_channel": "-1002003706982"
-    },
-    {
       "tipster_key": "tc_edge",
       "name": "TC Edge",
       "tg_kind": "private",
@@ -46,7 +40,9 @@
       "tipster_key": "x_iamenaam",
       "name": "iamenaam",
       "x_handle": "iamenaam",
-      "avatar": "https://unavatar.io/twitter/iamenaam"
+      "avatar": "https://unavatar.io/twitter/iamenaam",
+      "tg_kind": "public",
+      "tg_channel": "enaamthecricketanalyst"
     }
   ]
 }
