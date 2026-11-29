@@ -20,6 +20,7 @@ import { LeagueBadge, TeamBadge, TeamFlag } from "@/components/app/badges";
 import { BookTable } from "@/components/app/book-table";
 import { ActiveChip, Chip } from "@/components/app/chip";
 import { EmptyState } from "@/components/app/empty-state";
+import { FancyFilters } from "@/components/app/fancy-filters";
 import { Field, LiveForm, NativeSelect } from "@/components/app/forms";
 import { HeroWash, sideAccent } from "@/components/app/hero-wash";
 import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
@@ -172,6 +173,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("Settled — compact"), label: "Settled" },
   ],
   forms: [
+    { id: slugify("FilterSheet"), label: "FilterSheet" },
     { id: slugify("LiveForm"), label: "LiveForm" },
     { id: slugify("Disabled"), label: "Disabled" },
     { id: slugify("Invalid"), label: "Invalid" },
@@ -242,6 +244,8 @@ function Swatch({ name, value }: { name: string; value: string }) {
 export function DesignSystemPage() {
   setTitle("Design system");
   const reduce = useReducedMotion();
+  const [filterPreview, setFilterPreview] = useState(false);
+  const [previewWindow, setPreviewWindow] = useState(10);
   const [pill, setPill] = useState("t20");
   const [seg, setSeg] = useState("over");
   const [sub, setSub] = useState("live");
@@ -650,6 +654,10 @@ export function DesignSystemPage() {
 
     forms: (
       <>
+        <PreviewFrame title="FilterSheet" description="Shared bottom sheet on smaller screens and right drawer on desktop. Apply commits the draft. Clear all resets the draft." source="components/app/filter-sheet.tsx">
+          <Button type="button" variant="secondary" onClick={() => setFilterPreview(true)}>Filters · L{previewWindow}</Button>
+          <FancyFilters open={filterPreview} onOpenChange={setFilterPreview} win={previewWindow} here={false} venueName="" hasVenue={false} onApply={({ win }) => setPreviewWindow(win)} />
+        </PreviewFrame>
         <PreviewFrame title="LiveForm" description="Filters apply as you change them; typed fields debounce." source="components/app/forms.tsx">
           <LiveForm onValues={() => undefined} className="max-w-xl border-0 bg-transparent p-0 shadow-none">
             <Field label="Format"><NativeSelect name="fmt" options={[["T20", "T20"], ["ODI", "ODI"], ["Test", "Test"]]} /></Field>

@@ -52,7 +52,7 @@ export function LiveForm({ onValues, children, className, delay = 350 }: { onVal
 /** Native select styled like shadcn's Input (keeps FormData-based live forms trivial and accessible). */
 export function NativeSelect({ name, options, defaultValue, className, ...rest }: { name: string; options: [string | number, string][]; defaultValue?: string | number; className?: string } & React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select name={name} defaultValue={String(defaultValue ?? "")} className={cn("h-control rounded-md border border-input bg-input px-snug text-callout outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} {...rest}>
+    <select name={name} defaultValue={rest.value === undefined ? String(defaultValue ?? "") : undefined} className={cn("h-control rounded-md border border-input bg-input px-snug text-callout outline-none focus-visible:ring-2 focus-visible:ring-ring", className)} {...rest}>
       {options.map(([v, l]) => <option key={String(v)} value={String(v)}>{l}</option>)}
     </select>
   );

@@ -83,7 +83,7 @@ export default function FixturePage() {
   const here = useMemo(() => (f ? rows.filter((r) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: f.a, b: f.b, start: f.start, fmt: f.fmt })) : []), [rows, f]);
   const statKeys = useMemo(() => [...new Set(here.map((r) => r.stat))], [here]);
   const stat = statKeys.includes(filters.stat) ? filters.stat : "all";
-  const propTeams = useMemo(() => options(here, "team"), [here]);
+  const propTeams = useMemo(() => options(here, "team", scope?.teams), [here, scope]);
   const active = activeFilters(filters);
   const shown = useMemo(() => {
     const { win } = filters;
@@ -92,8 +92,8 @@ export default function FixturePage() {
       .map((r) => ({ ...r, ...modelSide(r[win], r.prior, r.over, r.under), live: matchOf(r)?.status === "live", out: outOf(r) }));
     // players in scorecard order (crease, bowler now, batting order, bowling order) while the match is on
     const place = scorecardRank(item?.live);
-    return order(narrow(scored, filters), filters, place ? (r: any) => place(r.name) : null).slice(0, MAX_ROWS);
-  }, [here, stat, filters, matchOf, outOf, item?.live]);
+    return order(narrow(scored, filters, scope?.teams), filters, place ? (r: any) => place(r.name) : null).slice(0, MAX_ROWS);
+  }, [here, stat, filters, matchOf, outOf, item?.live, scope]);
 
   const stats = useStore();
   const store: any = stats.data?.store;

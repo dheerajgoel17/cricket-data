@@ -1,10 +1,7 @@
+import { FilterSheet } from "./filter-sheet";
 import { useEffect, useState } from "react";
 import { FilterButton } from "@/components/app/chip";
 import { ScrollRow } from "@/components/app/scroll-row";
-import { XMarkIcon } from "@heroicons/react/24/outline";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { ActiveChip, Chip } from "./chip";
 import { LineStepper } from "./line-stepper";
 import { PillGroup } from "./pill-group";
@@ -20,50 +17,34 @@ export function GridLineSheet({ open, onOpenChange, line, games, hit, onApply }:
   open: boolean; onOpenChange: (o: boolean) => void; line: number; games: number; hit?: string;
   onApply: (next: { line: number; games: number; hit?: string }) => void;
 }) {
-  const wide = !useIsMobile();
   const withHit = hit !== undefined;
   const [draftLine, setDraftLine] = useState(line);
   const [draftGames, setDraftGames] = useState(games);
   const [draftHit, setDraftHit] = useState(hit ?? DEFAULT_HIT);
   useEffect(() => { if (open) { setDraftLine(line); setDraftGames(games); setDraftHit(hit ?? DEFAULT_HIT); } }, [open, line, games, hit]);
-  const dirty = draftLine !== line || draftGames !== games || (withHit && draftHit !== hit);
-  const apply = () => { onApply({ line: draftLine, games: draftGames, ...(withHit ? { hit: draftHit } : {}) }); onOpenChange(false); };
   const clear = () => { setDraftLine(DEFAULT_LINE); setDraftGames(DEFAULT_GAMES); if (withHit) setDraftHit(DEFAULT_HIT); };
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side={wide ? "right" : "bottom"} showCloseButton={false}
-        className={wide ? "w-[26rem] max-w-full gap-0 border-l border-hairline sm:max-w-[26rem]" : "h-auto max-h-[85dvh] gap-0 rounded-t-[1.25rem] border-0 pt-snug"}>
-        <header className="flex h-header shrink-0 items-center justify-between gap-snug border-b border-hairline px-gutter">
-          <SheetTitle className="text-title font-emphasis tracking-tight">Filters</SheetTitle>
-          <SheetDescription className="sr-only">Set the custom line, how many recent games to score, and the minimum hit rate.</SheetDescription>
-          <button type="button" aria-label="Close filters" onClick={() => onOpenChange(false)} className="grid size-control place-items-center rounded-full bg-secondary outline-none focus-visible:ring-2 focus-visible:ring-ring"><XMarkIcon className="size-5" /></button>
-        </header>
-        <div className="flex flex-col gap-stack overflow-y-auto px-gutter py-stack">
-          <section className="flex flex-col gap-snug">
-            <h3 className="text-body font-label">Custom line</h3>
-            <LineStepper value={draftLine} label="O" min={0} onStep={(d) => setDraftLine(Math.max(0, Math.round((draftLine + d) * 2) / 2))} />
-            <p className="text-footnote text-muted-foreground">The over line each cell and streak is scored against.</p>
-          </section>
-          <section className="flex flex-col gap-snug">
-            <h3 className="text-body font-label">Hit-rate window</h3>
-            <div className="flex flex-wrap gap-snug">{GAMES.map((n) => <Chip key={n} on={draftGames === n} onClick={() => setDraftGames(n)}>L{n}</Chip>)}</div>
-            <p className="text-footnote text-muted-foreground">How many of each team's recent games in this format to show.</p>
-          </section>
-          {withHit && (
-            <section className="flex flex-col gap-snug">
-              <h3 className="text-body font-label">Minimum hit rate</h3>
-              <div className="flex flex-wrap gap-snug">{HITS.map(([v, l]) => <Chip key={v} on={draftHit === v} onClick={() => setDraftHit(v)}>{l}</Chip>)}</div>
-              <p className="text-footnote text-muted-foreground">Only list players who clear the custom line at least this often in the window.</p>
-            </section>
-          )}
-        </div>
-        <footer className="flex shrink-0 items-center gap-snug border-t border-hairline bg-background px-gutter pt-snug pb-[max(var(--space-snug),env(safe-area-inset-bottom))]">
-          <Button type="button" variant="secondary" className="h-(--touch) flex-1 rounded-full text-body" disabled={draftLine === DEFAULT_LINE && draftGames === DEFAULT_GAMES && (!withHit || draftHit === DEFAULT_HIT)} onClick={clear}>Clear</Button>
-          <Button type="button" className="h-(--touch) flex-[2] rounded-full bg-primary text-body font-label text-primary-foreground" onClick={apply}>{dirty ? "Apply" : "Done"}</Button>
-        </footer>
-      </SheetContent>
-    </Sheet>
+    <FilterSheet {...{ open, onOpenChange }} description="Set the custom line and recent games used to score it."
+      canClear={draftLine !== DEFAULT_LINE || draftGames !== DEFAULT_GAMES || (withHit && draftHit !== DEFAULT_HIT)} onClear={clear} onApply={() => onApply({ line: draftLine, games: draftGames, ...(withHit ? { hit: draftHit } : {}) })}>
+      <section className="flex flex-col gap-snug">
+        <h3 className="text-body font-label">Custom line</h3>
+        <LineStepper value={draftLine} label="O" min={0} onStep={(d) => setDraftLine(Math.max(0, Math.round((draftLine + d) * 2) / 2))} />
+        <p className="text-footnote text-muted-foreground">The over line each cell and streak is scored against.</p>
+      </section>
+      <section className="flex flex-col gap-snug">
+        <h3 className="text-body font-label">Hit-rate window</h3>
+        <div className="flex flex-wrap gap-snug">{GAMES.map((n) => <Chip key={n} on={draftGames === n} onClick={() => setDraftGames(n)}>L{n}</Chip>)}</div>
+        <p className="text-footnote text-muted-foreground">How many of each team's recent games in this format to show.</p>
+      </section>
+      {withHit && (
+        <section className="flex flex-col gap-snug">
+          <h3 className="text-body font-label">Minimum hit rate</h3>
+          <div className="flex flex-wrap gap-snug">{HITS.map(([v, l]) => <Chip key={v} on={draftHit === v} onClick={() => setDraftHit(v)}>{l}</Chip>)}</div>
+          <p className="text-footnote text-muted-foreground">Only list players who clear the custom line at least this often in the window.</p>
+        </section>
+      )}
+    </FilterSheet>
   );
 }
 

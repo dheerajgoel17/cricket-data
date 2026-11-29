@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-11-29 — FilterSheet
+- **Path:** `site/src/components/app/filter-sheet.tsx`
+- **Change:** Shared bottom sheet and desktop drawer, with a scrollable body and consistent Clear all and Apply actions. The catalogue includes a working example.
+- **Callers:** Web Props, Player, Match Fancy, Toss, Odd / Even, Grid, Custom line, Player trends and Ground.
+
 ### 2026-11-24 — LiquidRefresh (app pull-to-refresh, Cue mobile, converted)
 - **Path:** `mobile/src/ui/liquid-refresh.tsx`, `mobile/src/ui/curves.ts` (`bounce.liquid`), `mobile/src/app/(tabs)/index.tsx`
 - **Change:** Pull-to-refresh on every tab is a drop of liquid that stretches from the top edge, breaks into a ring while it loads and turns into a check (from Cue's mobile "Liquid pull to refresh", converted: colours from `color.*`, type from `type.footnote`, spring in `curves.ts`, dark only, no demo or web handlers). A phone with reduce motion on gets the system control. The ring spins while loading (the no-spinner rule is waived for this one control).

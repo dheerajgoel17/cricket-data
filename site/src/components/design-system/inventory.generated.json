@@ -1467,8 +1467,7 @@
       "FancyFilters"
     ],
     "dependencies": [
-      "site/src/components/ui/button.tsx",
-      "site/src/components/ui/sheet.tsx",
+      "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/chip.tsx"
     ]
   },
@@ -1494,6 +1493,18 @@
       "site/src/components/app/result-stamp.tsx",
       "site/src/components/app/tick.tsx",
       "site/src/components/ui/tooltip.tsx"
+    ]
+  },
+  {
+    "path": "site/src/components/app/filter-sheet.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "FilterSheet"
+    ],
+    "dependencies": [
+      "site/src/components/ui/button.tsx",
+      "site/src/components/ui/sheet.tsx"
     ]
   },
   {
@@ -1566,10 +1577,9 @@
       "GridLineSheet"
     ],
     "dependencies": [
+      "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/app/scroll-row.tsx",
-      "site/src/components/ui/button.tsx",
-      "site/src/components/ui/sheet.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/app/line-stepper.tsx",
       "site/src/components/app/pill-group.tsx"
@@ -1601,8 +1611,7 @@
       "GroundGenderSheet"
     ],
     "dependencies": [
-      "site/src/components/ui/button.tsx",
-      "site/src/components/ui/sheet.tsx",
+      "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/chip.tsx"
     ]
   },
@@ -1894,7 +1903,7 @@
       "UnpricedNote"
     ],
     "dependencies": [
-      "site/src/components/ui/button.tsx",
+      "site/src/components/app/chip.tsx",
       "site/src/components/ui/badge.tsx",
       "site/src/components/app/match-status.tsx",
       "site/src/components/app/badges.tsx",
@@ -2066,10 +2075,10 @@
       "ScreenerFilters"
     ],
     "dependencies": [
+      "site/src/components/app/filter-sheet.tsx",
       "site/src/components/ui/accordion.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/input.tsx",
-      "site/src/components/ui/sheet.tsx",
       "site/src/components/ui/switch.tsx",
       "site/src/components/app/chip.tsx"
     ]
@@ -2720,6 +2729,7 @@
       "site/src/components/app/book-table.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/fancy-filters.tsx",
       "site/src/components/app/forms.tsx",
       "site/src/components/app/hero-wash.tsx",
       "site/src/components/app/line-ladder.tsx",
@@ -2771,8 +2781,7 @@
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/page.tsx",
-      "site/src/components/app/empty-state.tsx",
-      "site/src/components/ui/input.tsx"
+      "site/src/components/app/empty-state.tsx"
     ]
   },
   {
@@ -2893,6 +2902,7 @@
       "PlayerPage"
     ],
     "dependencies": [
+      "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/input.tsx",

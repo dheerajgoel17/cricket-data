@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // The Props screener's filter state: what the URL says, what is on by default, which filters are active and how rows are narrowed and ordered. Pure (no React,
 // no DOM), so it is tested on its own and a native app can reuse it. Only filters the rows can answer exist: nothing here approximates a missing field.
-import { hotOrder, norm } from "./hot-lines";
+import { hotOrder } from "./hot-lines";
+import { teamKey } from "@cricket/engine/lines.js";
 import { sideRate } from "@cricket/engine/props-view.js";
 
 export type Win = "season" | "h2h" | "ven" | "l5" | "l10";
@@ -67,6 +68,7 @@ export function activeFilters(s: Screener, names: { day?: (d: string) => string;
   if (s.min) out.push({ key: "min", label: "Hit rate", value: `${s.min}%+` });
   if (s.value) out.push({ key: "value", label: "Edge", value: "positive" });
   if (s.sort !== DEFAULTS.sort) out.push({ key: "sort", label: "Sort", value: SORT_LABEL[s.sort] });
+  if (!s.bars) out.push({ key: "bars", label: "Form charts", value: "Off" });
   return out;
 }
 
@@ -77,13 +79,25 @@ export function clearFilter(s: Screener, key: keyof Screener | "all"): Screener 
 }
 
 /** The fields of a row the filters read. `p`: its hit rate in the chosen window; `played` the games behind it. */
-export interface FilterRow { fmt: string; team: string; comp?: string; stat: string; edge: number | null; over: number; live?: boolean; out?: boolean; [k: string]: any }
+export interface FilterRow { fmt: string; team: string; comp?: string; match?: string; stat: string; edge: number | null; over: number; live?: boolean; out?: boolean; [k: string]: any }
+
+// A price feed may omit the women's suffix from a player row. Resolve aliases against the two sides of
+// that fixture before comparing filter values, and keep men's and women's teams distinct across fixtures.
+const filterTeamKey = (name: string) => `${teamKey(name.trim())}:${/(?:\(w\)|\s(?:wom(?:en'?s?)?|w))$/i.test(name.trim()) ? "women" : "men"}`;
+
+function rowTeam(row: FilterRow, sides?: readonly [string, string]): string {
+  const pair = sides ?? String(row.match || "").split(/\s+vs\s+/i, 2);
+  const key = teamKey(row.team);
+  if (!key || pair.length !== 2) return row.team;
+  const matches = pair.filter((side) => teamKey(side) === key);
+  return matches.length === 1 ? matches[0] : row.team;
+}
 
 /** Narrow by the filters that are about the row itself (day, match and stat are handled where the rows are fetched and ranked). */
-export function narrow<T extends FilterRow>(rows: T[], s: Screener): T[] {
+export function narrow<T extends FilterRow>(rows: T[], s: Screener, sides?: readonly [string, string]): T[] {
   return rows.filter((r) => {
     if (s.fmt !== "all" && r.fmt !== s.fmt) return false;
-    if (s.team !== "all" && norm(r.team) !== norm(s.team)) return false;
+    if (s.team !== "all" && filterTeamKey(rowTeam(r, sides) || "") !== filterTeamKey(s.team)) return false;
     if (s.comp !== "all" && (r.comp || "") !== s.comp) return false;
     if (s.value && (r.out || !((r.edge ?? 0) > 0))) return false;
     if (s.min) { const p = sideRate((r as any)[s.win]?.p ?? null, (r as any).side); if (p == null || p * 100 < s.min) return false; }
@@ -111,10 +125,17 @@ export function order<T extends FilterRow>(rows: T[], s: Screener, rank?: ((r: T
 }
 
 /** The values a filter can take in these rows (so the filter view lists real choices only), most common first. */
-export function options<T extends FilterRow>(rows: T[], field: "fmt" | "team" | "comp"): string[] {
-  const n = new Map<string, number>();
-  for (const r of rows) { const v = (r as any)[field]; if (v) n.set(v, (n.get(v) || 0) + 1); }
-  return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v]) => v);
+export function options<T extends FilterRow>(rows: T[], field: "fmt" | "team" | "comp", sides?: readonly [string, string]): string[] {
+  const choices = new Map<string, { label: string; count: number }>();
+  for (const row of rows) {
+    const label = field === "team" ? rowTeam(row, sides) : row[field];
+    if (!label) continue;
+    const key = field === "team" ? filterTeamKey(label) : label;
+    const existing = choices.get(key);
+    if (existing) existing.count++;
+    else choices.set(key, { label, count: 1 });
+  }
+  return [...choices.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).map(({ label }) => label);
 }
 
 /** `?query` of the screener, for a shareable link or a saved combination; "" when nothing differs from the default. */

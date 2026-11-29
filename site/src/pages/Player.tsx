@@ -1,3 +1,4 @@
+import { FilterSheet } from "@/components/app/filter-sheet";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { FilterButton } from "@/components/app/chip";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -41,7 +42,7 @@ import { venueStem } from "@cricket/engine/markets.js";
 import { matchPhase, matchSide, pickPricedMatch, teamIndexByName } from "@cricket/engine/next-match.js";
 import { bookVariant } from "@/lib/books";
 import { MatchupRates, NextFilters, NextMatch, UnpricedNote } from "@/components/app/next-match";
-import { Field, HOME_AWAY, LiveForm, NativeSelect } from "@/components/app/forms";
+import { Field, HOME_AWAY, NativeSelect } from "@/components/app/forms";
 import { TeamBadge } from "@/components/app/badges";
 import { ChartBars } from "@/components/app/chart";
 import { HeroWash, sideAccent } from "@/components/app/hero-wash";
@@ -61,6 +62,8 @@ import { OutcomeDonut } from "@/components/app/viz";
 import { Tick, TrendArrow } from "@/components/app/tick";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ActiveChip } from "@/components/app/chip";
+
+const CLEAR_HISTORY = { opp: "", venue: "", vt: "", inn: "", pos: "", since: "", until: "", last: "", comp: "", lvl: "" };
 
 const FILTER_SKIP = new Set(["Player", "Stat", "Format", "Line", "Side", "Test innings"]); // those are on screen already (the Scope switch for the last)
 const band = (p: number | null) => (p == null ? "" : p >= 0.6 ? "hi" : p >= 0.4 ? "mid" : "lo");
@@ -220,10 +223,13 @@ function PlayerScreen({ idx }: { idx: number }) {
   };
   const loading = lines.isLoading || res.isLoading || !res.data;
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [draftFilters, setDraftFilters] = useState<Record<string, string>>({});
+  const setDraft = (patch: Record<string, string>) => setDraftFilters((prev) => ({ ...prev, ...patch }));
+  const filterField = (key: string) => ({ name: key, value: draftFilters[key] || "", onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setDraft({ [key]: e.target.value }) });
   useHeaderFlush(true);
   const activeFilters = (res.data?.ok ? res.data.filters || [] : []).filter(([k]: [string]) => !FILTER_SKIP.has(k)) as [string, unknown][];
   const statLabel = (STATS as any)[stat]?.label || stat;
-  const clearFilters = () => navigateWith(Object.fromEntries(["opp", "venue", "vt", "inn", "pos", "since", "until", "last", "comp", "lvl", "line", "side"].map((k) => [k, ""])));
+  const clearFilters = () => navigateWith(CLEAR_HISTORY);
 
   return (
     <div className="flex flex-col gap-stack" data-flush>
@@ -243,26 +249,30 @@ function PlayerScreen({ idx }: { idx: number }) {
       </div>
       {/* Sticky chrome stays solid elevated when stuck (shell flush). Wash is hero-bound only — scrolls away with identity (app EntityHeroWash twin). */}
       <StickyFilterBand>
-        {/* Format + Filters on the hairline (the selected format's underline sits on the line: no bottom padding on the row). Filled rows: snug pad/gap (tight read as missing; stack on sub pills left a hole under the header that jumped on sticky). */}
-        <div className="flex min-w-0 items-end gap-snug border-b border-hairline px-gutter pt-snug">
-          {fmts.length > 1 ? (
+        {fmts.length > 1 && (
+          <div className="border-b border-hairline px-gutter pt-snug">
             <PillGroup sub layoutId="pl-fmt" label="Format" value={String(fmtVal)} onChange={(v) => navigateWith({ fmt: v, line: "", scope: "", start: "" })}
-              className="min-w-0 flex-1" items={fmts.map(([i, f]) => [String(i), f])} />
-          ) : <span className="min-w-0 flex-1" />}
-          <div className="pb-snug"><FilterButton count={activeFilters.length} onClick={() => setFiltersOpen(true)} /></div>
-        </div>
+              items={fmts.map(([i, f]) => [String(i), f])} />
+          </div>
+        )}
         <div className="flex flex-col gap-snug px-gutter py-snug">
           {testBat && (
             <PillGroup layoutId="pl-scope" label="Innings" value={String(scope)} onChange={(v) => navigateWith({ scope: v, line: "" })}
               items={[0, 1, 2].map((n) => [String(n), SCOPE_LABEL[n]] as [string, string])} />
           )}
-          <PillGroup layoutId="pl-stat" label="Prop" value={stat} onChange={(k) => { track("player_stat", { stat: k, offered: pricedSet.has(k) ? 1 : 0 }); navigateWith({ stat: k, line: "", side: q.side }); }} items={statItems} />
+          <div className="flex min-w-0 items-center gap-snug">
+            <PillGroup chips className="min-w-0 flex-1" layoutId="pl-stat" label="Prop" value={stat} onChange={(k) => { track("player_stat", { stat: k, offered: pricedSet.has(k) ? 1 : 0 }); navigateWith({ stat: k, line: "", side: q.side }); }} items={statItems} />
+            <FilterButton count={activeFilters.length} onClick={() => {
+              setDraftFilters(Object.fromEntries(Object.keys(CLEAR_HISTORY).map((key) => [key, q[key] || ""])));
+              setFiltersOpen(true);
+            }} />
+          </div>
         </div>
         {activeFilters.length > 0 && (
           <div className="flex items-center gap-snug overflow-x-auto px-gutter pb-snug [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Active filters">
             {activeFilters.map(([k, v], i) => (
               <ActiveChip key={i} label={k || "Filter"} value={String(v)}
-                onRemove={() => navigateWith(CHIP_CLEAR[k] || Object.fromEntries(["opp", "venue", "vt", "inn", "pos", "since", "until", "last", "comp", "lvl"].map((x) => [x, ""])))} />
+                onRemove={() => navigateWith(CHIP_CLEAR[k] || CLEAR_HISTORY)} />
             ))}
             <button type="button" onClick={clearFilters} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
           </div>
@@ -274,31 +284,35 @@ function PlayerScreen({ idx }: { idx: number }) {
       {loading ? <PlayerSkeleton />
         : res.data.ok ? <Loaded key={`${stat}-${fmtVal}-${JSON.stringify(plan.filters)}-${plan.venue}-${plan.competition}-${book ? 1 : 0}`} {...{ idx, name, pid, stat, next: nextMatch, res: res.data, q, book, navigateWith, scope, fmt: FORMATS[fmtVal] }} />
         : <EmptyState title="Could not load games" body={String(res.data.error || "Try again in a moment.")} />}
-      <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
-        <SheetContent side="bottom" className="z-[70] mx-auto max-h-[90vh] max-w-xl overflow-y-auto rounded-t-2xl">
-          <SheetHeader><SheetTitle>Filters</SheetTitle><SheetDescription>Filters apply as you change them.</SheetDescription></SheetHeader>
-          {nextMatch && (nextMatch.opp || nextMatch.known) ? (
-            <div className="flex flex-col gap-snug border-b border-hairline px-gutter pb-stack">
-              <span className="label-cap text-footnote text-muted-foreground">This match</span>
-              <div className="flex flex-wrap gap-snug"><NextFilters next={nextMatch} {...{ q, navigateWith }} /></div>
-            </div>
-          ) : null}
-          <datalist id="dl-teams">{[...new Set<string>(store.teams.map((t: any) => t.n))].map((n) => <option key={n} value={n} />)}</datalist>
-          <datalist id="dl-venues">{store.venues.map((n: string) => <option key={n} value={n} />)}</datalist>
-          <LiveForm onValues={(v) => { navigateWith({ ...v, line: "", side: "" }); }} className="grid grid-cols-2 border-0 bg-transparent px-gutter pb-section">
-            <Field label="Opposition"><Input name="opp" list="dl-teams" defaultValue={q.opp} /></Field>
-            <Field label="Venue"><Input name="venue" list="dl-venues" defaultValue={q.venue} /></Field>
-            <Field label="Home/away"><NativeSelect name="vt" options={HOME_AWAY} defaultValue={q.vt} className="w-full" /></Field>
-            <Field label="Batted first / chasing"><NativeSelect name="inn" options={[["", "any"], ["first", "batted first"], ["second", "chasing"]]} defaultValue={q.inn} className="w-full" /></Field>
-            <Field label="Position"><NativeSelect name="pos" options={[["", "any"], ["1-2", "openers"], ["1-3", "top 3"], ["4-6", "middle"], ["7-11", "lower"], ...Array.from({ length: 11 }, (_, i) => [`${i + 1}`, `No. ${i + 1}`] as [string, string])]} defaultValue={q.pos} className="w-full" /></Field>
-            <Field label="Level"><NativeSelect name="lvl" options={[["", "all"], ["intl", "international"], ["club", "club / league"]]} defaultValue={q.lvl} className="w-full" /></Field>
-            <Field label="From"><Input name="since" type="date" defaultValue={q.since} /></Field>
-            <Field label="To"><Input name="until" type="date" defaultValue={q.until} /></Field>
-            <Field label="Last N"><Input name="last" type="number" min="1" defaultValue={q.last} /></Field>
-            <Field label="Competition"><Input name="comp" placeholder="IPL, BBL…" defaultValue={q.comp} /></Field>
-          </LiveForm>
-        </SheetContent>
-      </Sheet>
+      <FilterSheet open={filtersOpen} onOpenChange={setFiltersOpen} description="Choose which past matches to include in the player's history."
+        canClear={Object.values(draftFilters).some(Boolean)} onClear={() => setDraftFilters(CLEAR_HISTORY)}
+        onApply={() => { if (Object.entries(draftFilters).some(([key, value]) => value !== (q[key] || ""))) navigateWith(draftFilters); }}>
+        {nextMatch && (nextMatch.opp || nextMatch.known) ? (
+          <div className="flex flex-col gap-snug">
+            <span className="text-body font-label">This match</span>
+            <div className="flex flex-wrap gap-snug"><NextFilters next={nextMatch} q={draftFilters} navigateWith={setDraft} /></div>
+          </div>
+        ) : null}
+        <datalist id="dl-teams">{[...new Set<string>(store.teams.map((t: any) => t.n))].map((n) => <option key={n} value={n} />)}</datalist>
+        <datalist id="dl-venues">{store.venues.map((n: string) => <option key={n} value={n} />)}</datalist>
+        <div className="grid gap-snug">
+          <Field label="Opposition"><Input {...filterField("opp")} list="dl-teams" /></Field>
+          <Field label="Venue"><Input {...filterField("venue")} list="dl-venues" /></Field>
+        </div>
+        <details className="border-t border-hairline">
+          <summary className="cursor-pointer py-snug text-body font-label">More filters</summary>
+          <div className="grid min-w-0 grid-cols-2 gap-snug">
+            <Field label="Home/away"><NativeSelect {...filterField("vt")} options={HOME_AWAY} className="w-full" /></Field>
+            <Field label="Batted first / chasing"><NativeSelect {...filterField("inn")} options={[["", "any"], ["first", "batted first"], ["second", "chasing"]]} className="w-full" /></Field>
+            <Field label="Batting position"><NativeSelect {...filterField("pos")} options={[["", "any"], ["1-2", "openers"], ["1-3", "top 3"], ["4-6", "middle"], ["7-11", "lower"], ...Array.from({ length: 11 }, (_, i) => [`${i + 1}`, `No. ${i + 1}`] as [string, string])]} className="w-full" /></Field>
+            <Field label="Level"><NativeSelect {...filterField("lvl")} options={[["", "all"], ["intl", "international"], ["club", "club / league"]]} className="w-full" /></Field>
+            <Field label="From"><Input {...filterField("since")} type="date" /></Field>
+            <Field label="To"><Input {...filterField("until")} type="date" /></Field>
+            <Field label="Maximum games"><Input {...filterField("last")} type="number" min="1" /></Field>
+            <Field label="Competition"><Input {...filterField("comp")} placeholder="IPL, BBL…" /></Field>
+          </div>
+        </details>
+      </FilterSheet>
     </div>
   );
 }
@@ -431,7 +445,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
               title={`No ${res.sample?.unit || "games"}`}
               body={active.length ? `No games match these filters (${active.map(([k, v]: [string, unknown]) => `${k ? `${k} ` : ""}${v}`).join(", ")}). Relax a filter to see a sample.` : "No games match this selection. Relax a filter to see a sample."}
             />
-            {active.length > 0 && <Button variant="secondary" className="h-control rounded-full px-snug text-callout" onClick={() => navigateWith(Object.fromEntries(["opp", "venue", "vt", "inn", "pos", "since", "until", "last", "comp", "lvl", "line", "side"].map((k) => [k, ""])))}>Clear filters</Button>}
+            {active.length > 0 && <Button variant="secondary" className="h-control rounded-full px-snug text-callout" onClick={() => navigateWith(CLEAR_HISTORY)}>Clear filters</Button>}
           </div>
         </>
       ) : (
@@ -491,7 +505,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                   </Popover>
                 </>
               ) : null}
-              {cur.played < 5 ? <>{mix.out > 0 ? " " : ""}Too few for a steady read{active.length ? ": relax a filter" : ""}.{active.length > 0 ? <> <button type="button" className="font-label underline-offset-2 hover:underline" onClick={() => navigateWith(Object.fromEntries(["opp", "venue", "vt", "inn", "pos", "since", "until", "last", "comp", "lvl", "line", "side"].map((k) => [k, ""])))}>Clear filters</button></> : null}</> : null}
+              {cur.played < 5 ? <>{mix.out > 0 ? " " : ""}Too few for a steady read{active.length ? ": relax a filter" : ""}.{active.length > 0 ? <> <button type="button" className="font-label underline-offset-2 hover:underline" onClick={() => navigateWith(CLEAR_HISTORY)}>Clear filters</button></> : null}</> : null}
             </p>
           ) : null}
           {/* Ground-style bordered blocks: hit-rate meters, then Over / Under book lanes. */}

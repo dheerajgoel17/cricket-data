@@ -329,3 +329,25 @@ Engine (`site/packages/engine/live.js`): distinct `Toss delay` in `sessionLabel`
 - **Do not wait for the first ball to move a match to In play** once the source reports toss done or a delay status. Silent clock-only delay stays Pre-match Delayed on purpose.
 - **Regression suite:** Toss delay status `0`, rain delay status `0`, toss-won text status `1` with no score, published feed snapshot with no totals, mobile `rail.test` session-without-totals. From `site/`: `node --test tests/live.test.mjs tests/feed.test.mjs`. From `mobile/`: `npx jest src/lib/rail.test.ts`.
 - **Live check:** decode `/api/live` for the pair — `status`, `session`, empty team displays; confirm books still price it; Home In play should show the session badge; Pre-match Delayed only when the source is still silent Upcoming.
+
+## Incident review — duplicate team filters in Props, 29 November 2026
+
+### What users saw
+
+A women's fixture could show both “Melbourne Renegades Women” and “Melbourne Renegades” in its team filter, with player rows split across those choices. The November 22, 25, and 28 archives contain both forms of the Renegades name on player rows. Fixture Props also offered a Day section with no choices, and Player filters updated immediately while other filter sheets waited for Apply.
+
+### Cause and fix
+
+The archive preserves the team spelling that came with each player line. The filter built its choices from those strings, so two feeds could produce two labels for the same side. Its old comparison folded women's suffixes, which also meant a global team filter could match the men's and women's sides with the same club name.
+
+The shared web and mobile screener now resolves each player row against the two sides of its fixture using the existing team key. The fixture view supplies scheduled names. The global view uses the sides on the row's match, and its filter key preserves the women's designation. Both choice generation and row filtering use the same rule. The archive and the price lines retain their original data.
+
+Web filter sheets now share their layout, Apply and Clear all. Fixture Props omit Day, Match, Format, Competition and Save and share. Player history puts opposition and venue first, with additional fields under More filters. Applying or clearing history filters preserves the selected prop line and side.
+
+### How to catch a repeat
+
+- When changing team filters, test two player rows for the same women's side with suffixed and unsuffixed names, a row for the opponent, and a men's row from a different fixture. Expect one scheduled label per fixture side, all of that side's rows under its label, and distinct men's and women's results in the global filter.
+- Use the same shared screener rule for building choices and narrowing results. Resolve names inside a known fixture before comparing across fixtures.
+- When wiring filters to a fixture, check that every section has relevant choices and that Clear all resets the applied filters after Apply. Verify that closing the sheet discards the draft.
+- Run the focused checks from `site/` with `npx vitest run src/lib/screener.test.ts src/components/app/screener-filters.test.tsx` and run the mobile suite for changes to the shared screener.
+- After deployment, open a priced women's fixture or an archived match with both spellings. Select each team in Props and confirm its player rows appear together. Check a player deep link with a line selected and confirm that applying and clearing a history filter keep that line.
