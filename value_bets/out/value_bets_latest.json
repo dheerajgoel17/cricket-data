@@ -1,72 +1,72 @@
 {
- "generated_at_utc": "2026-11-29T10:31:13Z",
- "generated_at_ist": "2026-11-29 16:01 IST",
- "runtime_secs": 105.5,
+ "generated_at_utc": "2026-11-29T10:55:15Z",
+ "generated_at_ist": "2026-11-29 16:25 IST",
+ "runtime_secs": 125.0,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-11-29",
-  "commit": "99437b53e3"
+  "commit": "2c207de81f"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 307,
-   "secs": 0.2
+   "secs": 0.6
   },
   "feedg": {
    "status": "error",
    "reason": "HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
-   "secs": 1.6
+   "secs": 1.7
   },
   "smarkets": {
    "status": "ok",
-   "rows": 351,
-   "secs": 1.9
+   "rows": 381,
+   "secs": 2.5
   },
   "feedk": {
    "status": "ok",
    "rows": 36,
-   "secs": 5.4,
+   "secs": 5.8,
    "events": 2
   },
   "feedl": {
    "status": "ok",
    "rows": 200,
-   "secs": 5.6,
+   "secs": 6.6,
    "events": 10
   },
   "feedf": {
    "status": "ok",
    "rows": 70,
-   "secs": 18.9,
+   "secs": 21.0,
    "events": 5
   },
   "feede": {
    "status": "ok",
-   "rows": 276,
-   "secs": 23.4,
+   "rows": 308,
+   "secs": 24.0,
    "events": 9
   },
   "feedj": {
    "status": "ok",
    "rows": 251,
-   "secs": 34.3,
+   "secs": 38.5,
    "events": 3
   },
   "feedh": {
    "status": "ok",
-   "rows": 569,
-   "secs": 61.8,
+   "rows": 695,
+   "secs": 81.5,
    "events": 22
   },
   "feedi": {
    "status": "ok",
-   "rows": 789,
-   "secs": 67.9,
+   "rows": 851,
+   "secs": 87.8,
    "events": 26
   }
  },
- "snapshot": "odds_20261129T103113Z.jsonl.gz",
+ "snapshot": "odds_20261129T105515Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -148,17 +148,17 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 16,
-  "rows_in_window": 2684,
-  "selections_with_model": 1066,
-  "selections_with_market_fair": 1285,
-  "markets_in_window": 187,
-  "value_bets": 0,
+  "events_in_window": 17,
+  "rows_in_window": 2934,
+  "selections_with_model": 1220,
+  "selections_with_market_fair": 1439,
+  "markets_in_window": 203,
+  "value_bets": 2,
   "dropped_by_filter": {
    "odds_range": 44,
-   "model_market_gap": 650,
+   "model_market_gap": 770,
    "loose_name_match": 2,
-   "model_disagrees": 1,
+   "model_disagrees": 2,
    "policy_max_odds": 6,
    "small_sample": 2,
    "model_only_no_market": 1,
@@ -168,84 +168,84 @@
   "innings_milestones_unmodelled": 12,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 362,
-    "mean_model_p": 0.066,
+    "n_prices": 392,
+    "mean_model_p": 0.067,
     "mean_market_p": 0.059,
-    "mean_logit_diff_model_minus_market": 0.431,
-    "mean_abs_logit_diff": 0.816,
-    "corr": 0.814
+    "mean_logit_diff_model_minus_market": 0.459,
+    "mean_abs_logit_diff": 0.876,
+    "corr": 0.766
    },
    "top_bowler_team": {
-    "n_prices": 246,
-    "mean_model_p": 0.107,
-    "mean_market_p": 0.098,
+    "n_prices": 262,
+    "mean_model_p": 0.108,
+    "mean_market_p": 0.099,
     "mean_logit_diff_model_minus_market": 0.015,
-    "mean_abs_logit_diff": 0.346,
-    "corr": 0.71
+    "mean_abs_logit_diff": 0.342,
+    "corr": 0.691
    },
    "batter_runs": {
-    "n_prices": 478,
+    "n_prices": 510,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.489,
-    "corr": 0.061
+    "mean_abs_logit_diff": 0.51,
+    "corr": 0.056
    },
    "batter_sixes": {
     "n_prices": 57,
     "mean_model_p": 0.498,
     "mean_market_p": 0.499,
     "mean_logit_diff_model_minus_market": -0.001,
-    "mean_abs_logit_diff": 0.184,
-    "corr": 0.716
+    "mean_abs_logit_diff": 0.197,
+    "corr": 0.67
    },
    "batter_fours": {
     "n_prices": 57,
     "mean_model_p": 0.495,
     "mean_market_p": 0.498,
     "mean_logit_diff_model_minus_market": -0.013,
-    "mean_abs_logit_diff": 0.225,
-    "corr": 0.826
+    "mean_abs_logit_diff": 0.235,
+    "corr": 0.794
    },
    "bowler_wickets": {
     "n_prices": 14,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
-    "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.333,
-    "corr": 0.983
+    "mean_logit_diff_model_minus_market": 0.0,
+    "mean_abs_logit_diff": 0.318,
+    "corr": 0.979
    },
    "batter_milestone": {
-    "n_prices": 389,
-    "mean_model_p": 0.478,
+    "n_prices": 407,
+    "mean_model_p": 0.479,
     "mean_market_p": 0.483,
-    "mean_logit_diff_model_minus_market": -0.027,
-    "mean_abs_logit_diff": 0.648,
-    "corr": 0.985
+    "mean_logit_diff_model_minus_market": -0.025,
+    "mean_abs_logit_diff": 0.652,
+    "corr": 0.986
    },
    "bowler_milestone": {
     "n_prices": 35,
     "mean_model_p": 0.193,
-    "mean_market_p": 0.231,
-    "mean_logit_diff_model_minus_market": -0.447,
-    "mean_abs_logit_diff": 0.447,
+    "mean_market_p": 0.23,
+    "mean_logit_diff_model_minus_market": -0.428,
+    "mean_abs_logit_diff": 0.428,
     "corr": 0.993
    },
    "top_batter_match": {
-    "n_prices": 313,
-    "mean_model_p": 0.019,
-    "mean_market_p": 0.033,
-    "mean_logit_diff_model_minus_market": -0.256,
-    "mean_abs_logit_diff": 1.068,
-    "corr": 0.652
+    "n_prices": 373,
+    "mean_model_p": 0.018,
+    "mean_market_p": 0.03,
+    "mean_logit_diff_model_minus_market": -0.233,
+    "mean_abs_logit_diff": 1.089,
+    "corr": 0.604
    },
    "top_bowler_match": {
-    "n_prices": 232,
-    "mean_model_p": 0.036,
-    "mean_market_p": 0.04,
-    "mean_logit_diff_model_minus_market": -0.213,
-    "mean_abs_logit_diff": 1.972,
-    "corr": -0.192
+    "n_prices": 278,
+    "mean_model_p": 0.031,
+    "mean_market_p": 0.037,
+    "mean_logit_diff_model_minus_market": -0.198,
+    "mean_abs_logit_diff": 1.895,
+    "corr": -0.086
    }
   }
  },
@@ -455,10 +455,24 @@
     "Melbourne Renegades Women"
    ],
    "sources": [
+    "feede_lb",
     "feedi_d",
     "feedj_d",
     "moviodds_bet365",
     "smarkets"
+   ]
+  },
+  {
+   "event": "male|Brisbane Heat|Melbourne Renegades|2026-12-01",
+   "start_ist": "2026-12-01 13:40 IST",
+   "format": "T20",
+   "format_source": "last-meeting",
+   "teams_matched": [
+    "Brisbane Heat",
+    "Melbourne Renegades"
+   ],
+   "sources": [
+    "feedh_d"
    ]
   },
   {
@@ -488,7 +502,124 @@
    ]
   }
  ],
- "value_bets": [],
+ "value_bets": [
+  {
+   "event_key": "male|Desert Vipers|Gulf Giants|2026-11-29",
+   "match": "Desert Vipers vs Gulf Giants",
+   "start_utc": "2026-11-29T14:30:00Z",
+   "start_ist": "2026-11-29 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_sixes",
+   "market": "Batsman Total Match Sixes",
+   "team_scope": "",
+   "selection": "Azmatullah Omarzai under 0.5",
+   "player_matched_as": "Azmatullah Omarzai",
+   "player_id": "8f6dd463",
+   "player_team": "Gulf Giants",
+   "stat": "sixes",
+   "inn": 0,
+   "line": 0.5,
+   "side": "under",
+   "best_odds": 2.5,
+   "best_source": "moviodds_bet365",
+   "effective_odds_after_commission": 2.5,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0667,
+   "implied_prob": 0.4,
+   "fair_odds": 2.312,
+   "fair_prob": 0.4325,
+   "model_prob": 0.5028,
+   "market_prob": 0.375,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0812,
+   "edge_pct": 8.12,
+   "kelly_quarter_stake_pct": 1.35,
+   "n_sources": 1,
+   "confidence": "low",
+   "why": "Model 50% vs market 38% for under 0.5 sixes; form 1.4 sixes/inn recency-weighted T20 (n_eff 55.8; last 5: 0, 1, 1, 0, 1), bats in 86% of games played; at Dubai International Cricket Stadium, Dubai: 10 inns avg 1.1; vs Desert Vipers: 2 inns avg 0.5; context adj: venue environment -3%",
+   "notes": "1 market source(s) for fair price; model 0.503 vs market 0.375; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting",
+   "model_detail": {
+    "n_eff": 55.8,
+    "expected": 1.22,
+    "nb_alpha": 1.536,
+    "p_bats_or_bowls": 0.856,
+    "venue_matched": "dubai international cricket stadium",
+    "context_terms": [
+     "env_sixes",
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 65,
+    "cloud_pct": 31,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "male|Desert Vipers|Gulf Giants|2026-11-29",
+   "match": "Desert Vipers vs Gulf Giants",
+   "start_utc": "2026-11-29T14:30:00Z",
+   "start_ist": "2026-11-29 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "Batter Total Match Fours",
+   "team_scope": "",
+   "selection": "Ibrahim Zadran under 2.5",
+   "player_matched_as": "Ibrahim Zadran",
+   "player_id": "d4550956",
+   "player_team": "Gulf Giants",
+   "stat": "fours",
+   "inn": 0,
+   "line": 2.5,
+   "side": "under",
+   "best_odds": 1.833,
+   "best_source": "moviodds_bet365",
+   "effective_odds_after_commission": 1.833,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0909,
+   "implied_prob": 0.5455,
+   "fair_odds": 1.719,
+   "fair_prob": 0.5818,
+   "model_prob": 0.6111,
+   "market_prob": 0.5579,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0667,
+   "edge_pct": 6.67,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 61% vs market 56% for under 2.5 fours; form 2.9 fours/inn recency-weighted T20 (n_eff 38.1; last 5: 0, 5, 4, 4, 0), bats in 96% of games played; at Dubai International Cricket Stadium, Dubai: 9 inns avg 3.4; context adj: at this venue +4%",
+   "notes": "3 market source(s) for fair price; model 0.611 vs market 0.558; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting",
+   "model_detail": {
+    "n_eff": 38.1,
+    "expected": 2.68,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.965,
+    "venue_matched": "dubai international cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "ven_fours",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 65,
+    "cloud_pct": 31,
+    "source": "Open-Meteo forecast"
+   }
+  }
+ ],
  "suspect_not_alerted": [
   {
    "match": "New Zealand vs India",
@@ -804,6 +935,57 @@
     "start": "2026-12-01T08:00:00Z"
    }
   ],
+  "Bonnie Berry": [
+   {
+    "match": "Melbourne Renegades (W) vs Brisbane Heat (W)",
+    "competition": "big-bash-league-women",
+    "start": "2026-12-01T08:10:00Z"
+   },
+   {
+    "match": "Melbourne Renegades vs Brisbane Heat",
+    "competition": "Big Bash League, Women",
+    "start": "2026-12-01T08:10:00Z"
+   },
+   {
+    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
+    "competition": "Big Bash League. Women",
+    "start": "2026-12-01T08:10:00Z"
+   }
+  ],
+  "Lucy Hamilton": [
+   {
+    "match": "Melbourne Renegades (W) vs Brisbane Heat (W)",
+    "competition": "big-bash-league-women",
+    "start": "2026-12-01T08:10:00Z"
+   },
+   {
+    "match": "Melbourne Renegades vs Brisbane Heat",
+    "competition": "Big Bash League, Women",
+    "start": "2026-12-01T08:10:00Z"
+   },
+   {
+    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
+    "competition": "Big Bash League. Women",
+    "start": "2026-12-01T08:10:00Z"
+   }
+  ],
+  "Lucy Wilson": [
+   {
+    "match": "Melbourne Renegades (W) vs Brisbane Heat (W)",
+    "competition": "big-bash-league-women",
+    "start": "2026-12-01T08:10:00Z"
+   },
+   {
+    "match": "Melbourne Renegades vs Brisbane Heat",
+    "competition": "Big Bash League, Women",
+    "start": "2026-12-01T08:10:00Z"
+   },
+   {
+    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
+    "competition": "Big Bash League. Women",
+    "start": "2026-12-01T08:10:00Z"
+   }
+  ],
   "Wali Muhammad": [
    {
     "match": "Desert Vipers vs Gulf Giants",
@@ -825,15 +1007,10 @@
     "start": "2026-12-01T08:00:00Z"
    }
   ],
-  "Vignesh Puthur": [
+  "KarthikB Nair": [
    {
     "match": "Kerala vs Vidarbha CT",
     "competition": "",
-    "start": "2026-11-30T05:30:00Z"
-   },
-   {
-    "match": "Kerala vs Vidarbha",
-    "competition": " /  / ",
     "start": "2026-11-30T05:30:00Z"
    }
   ],
@@ -844,10 +1021,15 @@
     "start": "2026-11-30T05:30:00Z"
    }
   ],
-  "KarthikB Nair": [
+  "Vignesh Puthur": [
    {
     "match": "Kerala vs Vidarbha CT",
     "competition": "",
+    "start": "2026-11-30T05:30:00Z"
+   },
+   {
+    "match": "Kerala vs Vidarbha",
+    "competition": " /  / ",
     "start": "2026-11-30T05:30:00Z"
    }
   ],
@@ -971,42 +1153,6 @@
     "start": "2026-11-30T07:30:00Z"
    }
   ],
-  "Lucy Hamilton": [
-   {
-    "match": "Melbourne Renegades vs Brisbane Heat",
-    "competition": "Big Bash League, Women",
-    "start": "2026-12-01T08:10:00Z"
-   },
-   {
-    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
-    "competition": "Big Bash League. Women",
-    "start": "2026-12-01T08:10:00Z"
-   }
-  ],
-  "Bonnie Berry": [
-   {
-    "match": "Melbourne Renegades vs Brisbane Heat",
-    "competition": "Big Bash League, Women",
-    "start": "2026-12-01T08:10:00Z"
-   },
-   {
-    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
-    "competition": "Big Bash League. Women",
-    "start": "2026-12-01T08:10:00Z"
-   }
-  ],
-  "Lucy Wilson": [
-   {
-    "match": "Melbourne Renegades vs Brisbane Heat",
-    "competition": "Big Bash League, Women",
-    "start": "2026-12-01T08:10:00Z"
-   },
-   {
-    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
-    "competition": "Big Bash League. Women",
-    "start": "2026-12-01T08:10:00Z"
-   }
-  ],
   "Klaasen": [
    {
     "match": "Desert Vipers vs Gulf Giants",
@@ -1049,13 +1195,6 @@
     "start": "2026-11-29T14:30:00Z"
    }
   ],
-  "Shipra Ramdular Giri": [
-   {
-    "match": "India A (Women) vs England A (Women)",
-    "competition": "India A (Women) vs England A (Women)",
-    "start": "2026-11-30T07:30:00Z"
-   }
-  ],
   "Sharafuddeen NM": [
    {
     "match": "Kerala vs Vidarbha",
@@ -1089,6 +1228,13 @@
     "match": "Andhra vs Mumbai",
     "competition": "Syed Mushtaq Ali Trophy",
     "start": "2026-11-30T08:00:00Z"
+   }
+  ],
+  "Shipra Ramdular Giri": [
+   {
+    "match": "India A (Women) vs England A (Women)",
+    "competition": "India A (Women) vs England A (Women)",
+    "start": "2026-11-30T07:30:00Z"
    }
   ]
  },
@@ -1215,28 +1361,28 @@
   }
  },
  "log": [
-  "[16:01 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[16:01 IST] history: 24366 matches, last 2026-11-29, players 440094",
-  "[16:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 307, 'secs': 0.2}",
-  "[16:02 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.6}",
-  "[16:02 IST] source smarkets: {'status': 'ok', 'rows': 351, 'secs': 1.9}",
-  "[16:02 IST] source feedk: {'status': 'ok', 'rows': 36, 'secs': 5.4, 'events': 2}",
-  "[16:02 IST] source feedl: {'status': 'ok', 'rows': 200, 'secs': 5.6, 'events': 10}",
-  "[16:02 IST] source feedf: {'status': 'ok', 'rows': 70, 'secs': 18.9, 'events': 5}",
-  "[16:02 IST] source feede: {'status': 'ok', 'rows': 276, 'secs': 23.4, 'events': 9}",
-  "[16:02 IST] source feedj: {'status': 'ok', 'rows': 251, 'secs': 34.3, 'events': 3}",
-  "[16:02 IST] source feedh: {'status': 'ok', 'rows': 569, 'secs': 61.8, 'events': 22}",
-  "[16:02 IST] source feedi: {'status': 'ok', 'rows': 789, 'secs': 67.9, 'events': 26}",
-  "[16:02 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[16:02 IST] 11 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[16:02 IST] 28 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[16:02 IST] 12 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[16:02 IST] name map: Kerala vs Vidarbha CT -> Kerala vs Vidarbha (2026-11-30T05:30:00Z)",
-  "[16:02 IST] held back 9 player and 0 fancy lines first priced after their match started (not pre-match prices)",
-  "[16:02 IST] book lines: 159 player lines from 8 source(s)",
-  "[16:02 IST] 20 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[16:02 IST] weather: forecasts for 7 events, 0 failed",
-  "[16:02 IST] prop model: 465 prop selections modelled, 94 milestone ladder prices anchored to O/U",
-  "[16:02 IST] ledger upsert model: {'upserted': 0, 'skipped_settled': 0}"
+  "[16:25 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[16:25 IST] history: 24366 matches, last 2026-11-29, players 440094",
+  "[16:26 IST] source moviodds_bet365: {'status': 'ok', 'rows': 307, 'secs': 0.6}",
+  "[16:26 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.7}",
+  "[16:26 IST] source smarkets: {'status': 'ok', 'rows': 381, 'secs': 2.5}",
+  "[16:26 IST] source feedk: {'status': 'ok', 'rows': 36, 'secs': 5.8, 'events': 2}",
+  "[16:26 IST] source feedl: {'status': 'ok', 'rows': 200, 'secs': 6.6, 'events': 10}",
+  "[16:26 IST] source feedf: {'status': 'ok', 'rows': 70, 'secs': 21.0, 'events': 5}",
+  "[16:26 IST] source feede: {'status': 'ok', 'rows': 308, 'secs': 24.0, 'events': 9}",
+  "[16:26 IST] source feedj: {'status': 'ok', 'rows': 251, 'secs': 38.5, 'events': 3}",
+  "[16:26 IST] source feedh: {'status': 'ok', 'rows': 695, 'secs': 81.5, 'events': 22}",
+  "[16:26 IST] source feedi: {'status': 'ok', 'rows': 851, 'secs': 87.8, 'events': 26}",
+  "[16:27 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[16:27 IST] 11 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[16:27 IST] 28 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[16:27 IST] 12 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[16:27 IST] name map: Kerala vs Vidarbha CT -> Kerala vs Vidarbha (2026-11-30T05:30:00Z)",
+  "[16:27 IST] held back 9 player and 0 fancy lines first priced after their match started (not pre-match prices)",
+  "[16:27 IST] book lines: 183 player lines from 8 source(s)",
+  "[16:27 IST] 20 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[16:27 IST] weather: forecasts for 7 events, 0 failed",
+  "[16:27 IST] prop model: 497 prop selections modelled, 94 milestone ladder prices anchored to O/U",
+  "[16:27 IST] ledger upsert model: {'upserted': 2, 'skipped_settled': 0}"
  ]
 }

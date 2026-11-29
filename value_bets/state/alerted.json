@@ -8,5 +8,15 @@
   "edge": 0.1297,
   "start_utc": "2026-11-29T14:30:00Z",
   "alerted_at": "2026-11-29T02:33:13.242856+00:00"
+ },
+ "male|Desert Vipers|Gulf Giants|2026-11-29|batter_sixes||Azmatullah Omarzai under 0.5|0.5|under": {
+  "edge": 0.0812,
+  "start_utc": "2026-11-29T14:30:00Z",
+  "alerted_at": "2026-11-29T10:57:19.270040+00:00"
+ },
+ "male|Desert Vipers|Gulf Giants|2026-11-29|batter_fours||Ibrahim Zadran under 2.5|2.5|under": {
+  "edge": 0.0667,
+  "start_utc": "2026-11-29T14:30:00Z",
+  "alerted_at": "2026-11-29T10:57:19.270040+00:00"
  }
 }
