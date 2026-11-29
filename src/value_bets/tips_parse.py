@@ -16,7 +16,7 @@ _STAT_MAP = {
 _WORD_NUM = {
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
     "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
-    "fourteen": 14, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+    "fourteen": 14, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
 }
 
 _VS = re.compile(
@@ -34,9 +34,50 @@ _RESULTISH = re.compile(
     r"green(?:ed|ing)?\s*up|profit|personally|my\s+pnl|banked)\b",
     re.I,
 )
-_GREENISH = re.compile(
-    r"\b(green(?:ed|ing)?\s*up|cash(?:ed|ing)?\s*out|reduce(?:d|s)?\s+(?:stake|liability|units?)|hedge(?:d|s)?)\b",
-    re.I,
+_CASHOUT = re.compile(
+    r"\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|"
+    r"(?:full\s+)?exit(?:ed|ing)?(?=\s+(?:at|@|odds))|"
+    r"squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b", re.I,
+)
+
+_ADJUSTMENT = re.compile(
+    r"\b(?:partial(?:ly)?\s+(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|exit(?:ed|ing)?)|"
+    r"(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|cover(?:ed|ing)?)\s+half|"
+    r"(?:cut|reduce[ds]?|trim(?:med|ming)?)\s+(?:the\s+)?(?:stake|exposure|liability)|"
+    r"(?:add(?:ed|ing)?|top(?:ped|ping)?\s+up)\s+\d+(?:\.\d+)?\s*(?:u|units?|points?)\b)", re.I,
+)
+
+
+def _tip_caption(text: str) -> str:
+    return re.split(r"\n\s*(?:available at\b|#)", text, maxsplit=1, flags=re.I)[0]
+
+
+def is_position_update(text: str) -> bool:
+    caption = _tip_caption(text)
+    return bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption))
+
+
+def cashout_odds(text: str) -> float | None:
+    text = _tip_caption(text)
+    if _ADJUSTMENT.search(text) or re.search(r"\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't", text, re.I):
+        return None
+    update = _CASHOUT.search(text)
+    if not update:
+        return None
+    quote = re.sub(r"^\s*(?:now\s+)?(?:at\s*|@\s*|odds\s+)?", "", text[update.end():], count=1, flags=re.I)
+    price = re.match(r"^(\d+\.\d+)\b", quote)
+    if price and not re.match(r"\s*(?:(?:or|to)\b|[-–/])", quote[price.end():], re.I):
+        return _extract_odds(f"@ {price[1]}")
+    return parse_odds_words(quote) if re.match(r"^(?:[a-z]+|\d+)\s+point\s+", quote, re.I) else None
+
+
+_RECAP = re.compile(
+    r"\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|personally|"
+    r"(?:easy|easiest|another|session|big)\s+win|(?:won|lost|booked|banked)\b|what you guys (?:done|did))\b", re.I,
+)
+_SLIP = re.compile(
+    r"\b(?:select match:\s*all|show details|stakes\s+(?:total|\d)|"
+    r"\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost))\b", re.I,
 )
 
 
@@ -56,7 +97,9 @@ def _clean(s: str) -> str:
 def parse_odds_words(raw: str) -> float | None:
     t = (raw or "").lower()
     m = re.search(
-        r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s*point\s*(fifty|five|zero|\d{1,2})\b",
+        r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s*point\s*"
+        r"(?:(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[ -]+(one|two|three|four|five|six|seven|eight|nine))?|"
+        r"(zero|one|two|three|four|five|six|seven|eight|nine|\d{1,2}))\b",
         t,
     )
     if not m:
@@ -68,11 +111,7 @@ def parse_odds_words(raw: str) -> float | None:
             whole = int(whole_s)
         except ValueError:
             return None
-    frac = m.group(2)
-    if frac in ("fifty", "five"):
-        frac = "5"
-    if frac == "zero":
-        frac = "0"
+    frac = _WORD_NUM[m[2]] + _WORD_NUM.get(m[3], 0) if m[2] else _WORD_NUM.get(m[4], m[4])
     try:
         n = float(f"{whole}.{frac}")
     except ValueError:
@@ -92,7 +131,7 @@ def _extract_odds(raw: str) -> float | None:
 
 
 def _extract_action(raw: str) -> str:
-    if re.search(r"\b(laying|lays|lay)\b", raw, re.I):
+    if re.search(r"\b(laying|lays|laid|lay)\b", raw, re.I):
         return "lay"
     if re.search(r"\b(backing|backs|back)\b", raw, re.I):
         return "back"
@@ -103,7 +142,7 @@ def _extract_units(raw: str) -> float:
     patterns = [
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b", re.I),
         re.compile(r"\b(\d+(?:\.\d+)?)\s*points?\b", re.I),
-        re.compile(r"\b(?:lay|lays|laying|back|backs|backing)\s+(\d+(?:\.\d+)?)\b", re.I),
+        re.compile(r"\b(?:lay|lays|laid|laying|back|backs|backing)\s+(\d+(?:\.\d+)?)\b", re.I),
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:unit|u)\s+(?:lay|back|at|@)", re.I),
     ]
     for cre in patterns:
@@ -124,18 +163,11 @@ def _extract_units(raw: str) -> float:
 
 
 def classify_tip_intent(raw: str, pick: dict[str, Any] | None) -> str:
-    has_pick = bool(pick and pick.get("kind") and pick.get("side") is not None and pick.get("line") is not None)
-    if has_pick and not _RESULTISH.search(raw):
-        return "tip"
-    if has_pick and _RESULTISH.search(raw) and re.search(r"\b(over|under|lay|back|@|odds)\b", raw, re.I):
-        return "tip"
-    if _GREENISH.search(raw) and has_pick:
-        return "result_update"
-    if _RESULTISH.search(raw) and not has_pick:
+    if not (pick and pick.get("kind") and pick.get("side") is not None and pick.get("line") is not None):
         return "commentary"
-    if has_pick:
-        return "tip"
-    return "commentary"
+    caption = _tip_caption(raw)
+    return "result_update" if _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or _SLIP.search(caption) else "tip"
+
 
 
 def parse_tip_text(text: str) -> dict[str, Any] | None:
@@ -193,7 +225,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                     **match_bits,
                 }
 
-    intent = classify_tip_intent(raw, pick)
+    intent = classify_tip_intent(text, pick)
     if not pick:
         # Only tag result/green chatter; plain chat stays None (poller skips either way).
         if intent == "result_update" or (intent == "commentary" and _RESULTISH.search(raw)):

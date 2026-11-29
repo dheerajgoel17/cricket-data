@@ -3,6 +3,7 @@
  * PnL: back units = stake; lay units = liability (stake held = liability / (odds - 1)).
  */
 import { lineVerdict } from "./live.js";
+import { classifyTipIntent } from "./tips-parse.js";
 
 /** Map over/under + cleared/missed/push → won/lost/push. */
 export function tipSideOutcome(side, verdict) {
@@ -112,7 +113,8 @@ export function normalizeIngestTip(body, parsed) {
     return { error: "id, source, tipster_key and posted_at are required" };
   }
   const pick = parsed || body?.pick || null;
-  const intent = pick?.intent || body?.intent || "";
+  const intent = classifyTipIntent(body?.text, pick) === "result_update"
+    ? "result_update" : pick?.intent || body?.intent || "";
   // Commentary / result-only without a structured tip must not become open tips.
   if (intent === "commentary" || intent === "result_update") {
     return { skip: true, intent, tip: null };

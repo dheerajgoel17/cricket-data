@@ -2,7 +2,7 @@
 // Authorization: Bearer <TIPS_INGEST_TOKEN>. Off (503) until the token is set. Service role writes to tipsters + tips.
 // Batches tipster + tip upserts (one request each) so Cloudflare Worker subrequest limits are not blown on backfills.
 import { timingSafeEqual } from "node:crypto";
-import { parseTipText } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, extractOdds, isPositionUpdate, parseTipText } from "@cricket/engine/tips-parse.js";
 import { normalizeIngestTip } from "@cricket/engine/tips.js";
 
 const UA = "cricket-props-hub-tips-ingest/0.1 (server)";
@@ -25,7 +25,7 @@ function sb() {
   return base && key ? { base, key } : null;
 }
 
-async function upsertRows(db, table, rows, onConflict) {
+async function upsertRows(db, table, rows, onConflict, resolution = "merge-duplicates") {
   if (!rows.length) return;
   const r = await fetch(`${db.base}/rest/v1/${table}?on_conflict=${onConflict}`, {
     method: "POST",
@@ -33,7 +33,7 @@ async function upsertRows(db, table, rows, onConflict) {
       apikey: db.key,
       Authorization: `Bearer ${db.key}`,
       "Content-Type": "application/json",
-      Prefer: "resolution=merge-duplicates,return=minimal",
+      Prefer: `resolution=${resolution},return=minimal`,
       "User-Agent": UA,
     },
     body: JSON.stringify(rows),
@@ -42,6 +42,37 @@ async function upsertRows(db, table, rows, onConflict) {
     const t = await r.text().catch(() => "");
     throw new Error(`${table} upsert HTTP ${r.status}: ${t.slice(0, 160)}`);
   }
+}
+
+function cashoutRow({ id, source, tipster_key, posted_at, text, url, odds }, parent_id = null) {
+  return { id, source, tipster_key, posted_at, text, url, odds, parent_id, status: "unsettled" };
+}
+
+async function closeTip(db, update) {
+  const { id, parent_id, source, tipster_key, posted_at, odds } = update;
+  if (!id || !parent_id || id === parent_id || !tipster_key || !["telegram", "twitter"].includes(source)
+      || !Number.isFinite(Date.parse(posted_at)) || (source === "telegram" && id.split(":").slice(0, -1).join(":") !==
+        parent_id.split(":").slice(0, -1).join(":"))) return false;
+  const filter = new URLSearchParams({ id: `eq.${parent_id}`, tipster_key: `eq.${tipster_key}`,
+    source: `eq.${source}`, status: "eq.open" });
+  const target = `${db.base}/rest/v1/tips?${filter}`;
+  const headers = { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": "application/json" };
+  const r = await fetch(`${target}&select=*&limit=1`, { headers });
+  if (!r.ok) throw new Error(`read cash-out parent HTTP ${r.status}`);
+  const [parent] = await r.json();
+  if (!parent || !["prop", "fancy"].includes(parent.kind) || !(Date.parse(parent.posted_at) < Date.parse(posted_at))
+      || !Number.isFinite(parent.units) || parent.units <= 0 || parent.odds < 1.01
+      || extractOdds(parent.text || "") !== parent.odds) return false;
+
+  const ratio = parent.odds / odds;
+  const value = parent.action === "lay" ? (parent.units / (parent.odds - 1)) * (1 - ratio) : parent.units * (ratio - 1);
+  const pnl_u = Math.round(value * 10000) / 10000;
+  await upsertRows(db, "tips", [cashoutRow(update, parent_id)], "id", "ignore-duplicates");
+  const patch = await fetch(target, { method: "PATCH", headers: { ...headers, Prefer: "return=representation" },
+    body: JSON.stringify({ status: pnl_u > 0 ? "won" : pnl_u < 0 ? "lost" : "push", pnl_u,
+      result_value: null, settled_at: posted_at }) });
+  if (!patch.ok) throw new Error(`apply cash-out HTTP ${patch.status}`);
+  return (await patch.json()).length > 0;
 }
 
 function one(raw) {
@@ -57,10 +88,27 @@ export async function ingestTips(items, db = sb()) {
   const rejected = [];
   const skipped = [];
   const tipsterByKey = new Map();
+  const cashoutTipsters = new Map();
   const tips = [];
+  const cashouts = [];
   const now = new Date().toISOString();
 
   for (const raw of list) {
+    const text = String(raw?.text || "").slice(0, 4000);
+    if (isPositionUpdate(text)) {
+      const { id, parent_id, source, tipster_key, posted_at } = raw;
+      if (!id || !tipster_key || !["telegram", "twitter"].includes(source) || !Number.isFinite(Date.parse(posted_at))) {
+        rejected.push({ id, error: "id, source, tipster_key and posted_at are required" });
+        continue;
+      }
+      cashouts.push({ id, parent_id, source, tipster_key, posted_at, text, url: String(raw.url || "").slice(0, 1000),
+        odds: cashoutOdds(text) });
+      if (!cashoutTipsters.has(tipster_key)) {
+        cashoutTipsters.set(tipster_key, { tipster_key, name: String(raw.tipster_name || tipster_key),
+          sources: [source], last_seen_at: now });
+      }
+      continue;
+    }
     const out = one(raw);
     if (out.skip) {
       skipped.push({ id: raw?.id, intent: out.intent });
@@ -70,8 +118,7 @@ export async function ingestTips(items, db = sb()) {
       rejected.push({ id: raw?.id, error: out.error || "invalid" });
       continue;
     }
-    // Do not store unparseable commentary as open tips — still accept structured unparseable only if caller forced pick.
-    if (out.tip.status === "unparseable" && !raw?.pick) {
+    if (out.tip.status === "unparseable") {
       skipped.push({ id: raw?.id, intent: "unparseable" });
       continue;
     }
@@ -90,10 +137,23 @@ export async function ingestTips(items, db = sb()) {
   }
 
   await upsertRows(db, "tipsters", [...tipsterByKey.values()], "tipster_key");
+  await upsertRows(db, "tipsters", [...cashoutTipsters.values()].filter((row) => !tipsterByKey.has(row.tipster_key)),
+    "tipster_key", "ignore-duplicates");
   // Keep tip batches small enough for PostgREST + Worker CPU; still 2 subrequests total for a typical poll.
   const TIP_BATCH = 40;
   for (let i = 0; i < tips.length; i += TIP_BATCH) {
-    await upsertRows(db, "tips", tips.slice(i, i + TIP_BATCH), "id");
+    await upsertRows(db, "tips", tips.slice(i, i + TIP_BATCH), "id", "ignore-duplicates");
+  }
+  const unresolved = [];
+  for (const update of cashouts.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
+    if (update.odds != null && await closeTip(db, update)) accepted.push(update.id);
+    else {
+      unresolved.push(cashoutRow(update));
+      skipped.push({ id: update.id, intent: "unresolved_position_update" });
+    }
+  }
+  for (let i = 0; i < unresolved.length; i += TIP_BATCH) {
+    await upsertRows(db, "tips", unresolved.slice(i, i + TIP_BATCH), "id", "ignore-duplicates");
   }
   return { ok: true, accepted, rejected, skipped, status: 200 };
 }

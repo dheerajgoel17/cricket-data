@@ -22,3 +22,26 @@ def test_parse_preview_html():
     assert posts[0]["id"] == "42"
     assert "Kohli" in posts[0]["text"]
     assert posts[0]["posted_at"].startswith("2026-11-29")
+
+
+
+def test_cashout_reply_only_links_within_channel():
+    from value_bets.tips_poll import _payload
+
+    html = """
+    <div class="tgme_widget_message" data-post="demo/42">
+      <a class="tgme_widget_message_reply" href="https://example.invalid/demo/41">Reply</a>
+      <div class="tgme_widget_message_text js-message_text">Green out at 1.34</div>
+    </div>
+    <div class="tgme_widget_message" data-post="demo/43">
+      <a class="tgme_widget_message_reply" href="https://example.invalid/unrelated/41">Reply</a>
+      <div class="tgme_widget_message_text js-message_text">Green out at 1.35</div>
+    </div>
+    """
+    first, second = parse_preview_html(html)
+    assert first["reply_to"] == "41"
+    assert "reply_to" not in second
+    row = _payload({"key": "demo"}, source="telegram", ext_id="tg:demo:42", text=first["text"],
+                   posted_at="2026-11-29T10:00:00Z", parent_id="tg:demo:41")
+    assert row["parent_id"] == "tg:demo:41"
+    assert "pick" not in row

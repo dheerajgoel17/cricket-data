@@ -71,11 +71,13 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
     if not url or not token or not tips:
         return {"skipped": True, "reason": "missing SITE_URL/TIPS_INGEST_TOKEN or empty", "n": len(tips)}
     # Chunk so the Worker stays under body + subrequest limits (batched tipster + tip upserts).
-    chunk = 40
+    picks = [tip for tip in tips if tip.get("pick")]
+    updates = sorted((tip for tip in tips if not tip.get("pick")), key=lambda tip: tip["posted_at"])
+    batches = [rows[i:i + size] for rows, size in ((picks, 40), (updates, 12)) for i in range(0, len(rows), size)]
     upserted = 0
     last: dict[str, Any] = {}
-    for i in range(0, len(tips), chunk):
-        body = json.dumps({"tips": tips[i : i + chunk]}).encode("utf-8")
+    for batch in batches:
+        body = json.dumps({"tips": batch}).encode("utf-8")
         req = urllib.request.Request(
             url,
             data=body,
@@ -89,12 +91,12 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
         try:
             with urllib.request.urlopen(req, timeout=90) as r:  # noqa: S310
                 last = json.loads(r.read().decode("utf-8"))
-                upserted += int(last.get("upserted") or last.get("n") or len(last.get("accepted") or []) or len(tips[i : i + chunk]))
+                upserted += int(last.get("upserted") or last.get("n") or len(last.get("accepted") or []) or 0)
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", errors="replace")[:240]
             raise RuntimeError(f"ingest HTTP {e.code}: {detail}") from e
     last["upserted_total"] = upserted
-    last["chunks"] = (len(tips) + chunk - 1) // chunk
+    last["chunks"] = len(batches)
     return last
 
 
@@ -107,10 +109,14 @@ def _payload(
     posted_at: str,
     url: str = "",
     avatar: str = "",
+    parent_id: str = "",
 ) -> dict[str, Any] | None:
     """Build an ingest row, or None when the post is commentary / non-tip (not tracked)."""
     pick = tips_parse.parse_tip_text(text)
     intent = (pick or {}).get("intent") or "commentary"
+    if tips_parse.is_position_update(text):
+        return {"id": ext_id, "source": source, "tipster_key": tipster.get("tipster_key") or tipster.get("key") or "unknown",
+                "tipster_name": tipster.get("name"), "posted_at": posted_at, "text": text, "url": url, "parent_id": parent_id}
     # Only structured tips are ingested. Result-only / personal win posts are skipped.
     if intent != "tip":
         return None
@@ -169,6 +175,7 @@ def collect(
                 text=p.get("text") or "",
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
+                parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
             if row:
                 tips.append(row)
@@ -193,6 +200,7 @@ def collect(
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 avatar=str(p.get("avatar") or ""),
+                parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
             if row:
                 tips.append(row)
@@ -213,6 +221,7 @@ def collect(
                 text=p.get("text") or "",
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
+                parent_id=tips_parse.tip_id_twitter(p["reply_to"]) if p.get("reply_to") else "",
             )
             if row:
                 tips.append(row)

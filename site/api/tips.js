@@ -1,5 +1,6 @@
 // GET /api/tips — tipster feed + tipster aggregates. Service role read (RLS blocks anon). Empty without SUPABASE_*.
 // Query: tipster=, status=, source=, limit= (default 100, max 300).
+import { classifyTipIntent } from "@cricket/engine/tips-parse.js";
 import { tipsterAggregates } from "@cricket/engine/tips.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
 
@@ -22,28 +23,40 @@ function clampLimit(n) {
   return Math.min(300, Math.floor(x));
 }
 
+function isTip(row) {
+  return ["prop", "fancy"].includes(row?.kind) && ["over", "under"].includes(row.side)
+    && Number.isFinite(row.line) && row.status !== "unparseable" && classifyTipIntent(row.text, row) === "tip";
+}
+
 export async function loadTips(query = {}, client = db()) {
   if (!client) return empty({ error: "tips feed is off" });
   const limit = clampLimit(query.limit);
-  const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc", `limit=${limit}`];
+  const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc,id", "kind=in.(prop,fancy)"];
   if (query.tipster) qs.push(`tipster_key=eq.${encodeURIComponent(String(query.tipster))}`);
-  if (query.status) qs.push(`status=eq.${encodeURIComponent(String(query.status))}`);
+  qs.push(query.status ? `status=eq.${encodeURIComponent(String(query.status))}` : "status=neq.unparseable");
   if (query.source === "telegram" || query.source === "twitter") qs.push(`source=eq.${query.source}`);
 
-  const r = await fetch(`${client.base}/rest/v1/tips?${qs.join("&")}`, {
-    headers: { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA },
-    signal: AbortSignal.timeout(FETCH_MS),
-  });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const rawTips = await r.json();
-  const tips = (Array.isArray(rawTips) ? rawTips : []).map((row) => {
+  const headers = { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA };
+  const rawTips = [];
+  const pageSize = Math.max(100, limit);
+  for (let offset = 0; rawTips.length < limit; offset += pageSize) {
+    const r = await fetch(`${client.base}/rest/v1/tips?${qs.join("&")}&limit=${pageSize}&offset=${offset}`, {
+      headers, signal: AbortSignal.timeout(FETCH_MS),
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const rows = await r.json();
+    if (!Array.isArray(rows)) break;
+    rawTips.push(...rows.filter(isTip));
+    if (rows.length < pageSize) break;
+  }
+  const tips = rawTips.slice(0, limit).map((row) => {
     const { tipsters: join, ...rest } = row || {};
     const avatar = join && typeof join === "object" ? String(join.avatar || "") : "";
     return avatar ? { ...rest, tipster_avatar: avatar } : rest;
   });
 
   // Aggregates over recent settled tips for the same tipsters (wider window).
-  const aggQs = "select=tipster_key,tipster_name,status,pnl_u&status=in.(won,lost,push,void)&order=posted_at.desc&limit=2000";
+  const aggQs = "select=tipster_key,tipster_name,status,pnl_u,kind,side,line,text&status=in.(won,lost,push,void)&order=posted_at.desc&limit=2000";
   const ar = await fetch(`${client.base}/rest/v1/tips?${aggQs}`, {
     headers: { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA },
     signal: AbortSignal.timeout(FETCH_MS),
@@ -55,7 +68,7 @@ export async function loadTips(query = {}, client = db()) {
   });
   const tipsterRows = faces.ok ? await faces.json() : [];
   const byKey = new Map((Array.isArray(tipsterRows) ? tipsterRows : []).map((t) => [t.tipster_key, t]));
-  const tipsters = tipsterAggregates(settled).map((a) => {
+  const tipsters = tipsterAggregates(Array.isArray(settled) ? settled.filter(isTip) : []).map((a) => {
     const meta = byKey.get(a.tipster_key);
     if (!meta) return a;
     const sources = Array.isArray(meta.sources) ? meta.sources : [];

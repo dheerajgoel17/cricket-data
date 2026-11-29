@@ -40,3 +40,30 @@ def test_tip_pnl_back_lay():
     assert tip_pnl_u("lost", 1.9) == -1.0
     assert tip_pnl_u("won", 1.5, action="lay", units=5) == 10.0
     assert tip_pnl_u("lost", 1.5, action="lay", units=5) == -5.0
+
+
+def test_priced_cashout_and_recaps():
+    from value_bets.tips_parse import cashout_odds
+
+    assert cashout_odds("Green out at 1.34") == 1.34
+    assert cashout_odds("Green out at one point thirty four") == 1.34
+    assert cashout_odds("Square off at 1.34") == 1.34
+    assert cashout_odds("Book loss at 1.34") == 1.34
+    assert cashout_odds("Don't green out at 1.34") is None
+    assert cashout_odds("Green out at 1.34 or 1.35") is None
+    assert cashout_odds("Green out at 1.34 for 50%") is None
+    assert cashout_odds("Cash-out now @ 1.34") == 1.34
+    assert cashout_odds("Book profit both sides at 1.34") == 1.34
+    assert cashout_odds("If the odds get there, green out at 1.34") is None
+    assert cashout_odds("Green out half at 1.34") is None
+    assert parse_tip_text("Another win: North Stars over 175.5")["intent"] == "result_update"
+    assert parse_tip_text("Laid North Stars over 175.5 with 5u at 1.30")["action"] == "lay"
+
+
+
+def test_partial_position_changes_are_not_full_closes():
+    from value_bets.tips_parse import cashout_odds, is_position_update
+
+    for text in ("Book half at 1.34", "Reduce the liability", "Add 2u at 1.50"):
+        assert is_position_update(text)
+        assert cashout_odds(text) is None
