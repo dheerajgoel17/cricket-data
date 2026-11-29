@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-11-29 16:25 IST
+# Cricket value bets - 2026-11-29 17:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 307 prices
+- **moviodds_bet365**: ok, 325 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 381 prices
-- **feedk**: ok, 36 prices, 2 events
+- **smarkets**: ok, 355 prices
 - **feedl**: ok, 200 prices, 10 events
+- **feedk**: ok, 36 prices, 2 events
 - **feedf**: ok, 70 prices, 5 events
 - **feede**: ok, 308 prices, 9 events
-- **feedj**: ok, 251 prices, 3 events
-- **feedh**: ok, 695 prices, 22 events
+- **feedj**: ok, 219 prices, 2 events
+- **feedh**: ok, 707 prices, 23 events
 - **feedi**: ok, 851 prices, 26 events
 
-Matches starting in next 168h: **17**, markets priced: **203**, value bets: **2** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **20**, markets priced: **200**, value bets: **2** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -28,6 +28,6 @@ Matches starting in next 168h: **17**, markets priced: **203**, value bets: **2*
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 11-30 03:30 IST New Zealand vs India / G1006 / Tom Blundell @ 12.50 (feedi_d): edge 54.6%, model 0.0806, market 0.1468
 
-Unmatched team names (add to mappings/teams.csv): Danube Titans (W) (female), Garden Route Badgers (W) (female), Lions (W) (female), Muscat Shaheens (W) (female), Muscat Thunders (W) (female), Nrna (male), Tribhuwan Army Club (male)
+Unmatched team names (add to mappings/teams.csv): Danube Titans (W) (female), East Zone (W) (female), Garden Route Badgers (W) (female), Lions (W) (female), Muscat Shaheens (W) (female), Muscat Thunders (W) (female), North East Zone (W) (female), North Zone (W) (female), North Zone (male), Nrna (male), Tribhuwan Army Club (male), West Zone (W) (female), West Zone (male)
 
-Runtime 125.0s. Snapshot: `odds_20261129T105515Z.jsonl.gz`
+Runtime 376.6s. Snapshot: `odds_20261129T113040Z.jsonl.gz`
