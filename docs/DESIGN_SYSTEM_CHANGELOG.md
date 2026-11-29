@@ -682,3 +682,9 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Callers:** Tips page on web and app. App twin: `mobile/src/ui/tip-card.tsx` (`TipCard`, `TipStatus`, `TipsterCard`, `TipsRecord`, `summarize`) and `mobile/src/app/(tabs)/tips.tsx` (same record tiles, rail and day groups); the app's tipster chip is gone.
 - **Also:** `PnlCurve` + `pnlSeries` (web and app): cumulative units across the settled tips shown, dashed zero line, green up / red down, under the record tiles. New component, added to the catalogue Tips stage.
 
+
+### 2026-11-30 — Tip cards: one wording helper, contained text, lighter app list
+- **Path:** `site/packages/engine/tip-label.js` (`tipTitle`, `tipPosted`, `tipStake`), web `TipCard`, app `TipCard`, `Tips` page and app tab.
+- **Change:** The pick title is built once for web and app and says what a line counts ("PAK A fours under 19.5", "Bangladesh 2nd inns 25 over runs over 77.5"); the tipster's own words show under it in quotes. Titles clamp to two lines and the tipster, match and result rows truncate, so nothing runs out of a phone-width card. The first eight cards rise in with a short stagger (reduced motion: none). Type sizes follow the other cards (pick at body weight 700, odds as a figure). The Source filter (Telegram / X) is gone; the status pills are the only filter.
+- **App:** The Tips tab is a FlashList with day headings as rows (cards recycle instead of every card being mounted), `TipCard` is memoised, only the first six rows animate in, and a contract test keeps it that way.
+- **Callers:** Tips page on web and app; tipster pages that render `TipCard`.

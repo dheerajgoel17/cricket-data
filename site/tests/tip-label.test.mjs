@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { tipPosted, tipStake, tipTitle } from "../packages/engine/tip-label.js";
+
+test("a team's fours line says what it counts and which innings", () => {
+  assert.equal(tipTitle({ kind: "fancy", market: "team_total_fours", team: "PAK A", side: "under", line: 19.5 }), "PAK A fours under 19.5");
+  assert.equal(tipTitle({ kind: "fancy", market: "team_total_fours", team: "Eastern Storm", inn: 1, side: "over", line: 11.5 }), "Eastern Storm 1st inns fours over 11.5");
+  assert.equal(tipTitle({ kind: "fancy", market: "overs_25", team: "Bangladesh", inn: 2, side: "over", line: 77.5 }), "Bangladesh 2nd inns 25 over runs over 77.5");
+  assert.equal(tipTitle({ kind: "fancy", market: "overs_20_bf", team: "WAR", side: "over", line: 213.5 }), "WAR 20 over runs over 213.5");
+});
+
+test("match markets, winner, draw and props read plainly", () => {
+  assert.equal(tipTitle({ kind: "fancy", market: "match_winner", team: "AUS", side: "over", line: 0.5 }), "AUS to win");
+  assert.equal(tipTitle({ kind: "fancy", market: "match_draw", side: "under", line: 0.5 }), "Draw");
+  assert.equal(tipTitle({ kind: "fancy", market: "match_total_highest_over", side: "under", line: 18.5 }), "Highest over in the match under 18.5");
+  assert.equal(tipTitle({ kind: "prop", player_name: "Babar Azam", stat: "runs_conceded", side: "over", line: 30 }), "Babar Azam over 30 runs conceded");
+  assert.equal(tipTitle({ kind: "prop", side: "over" }), null);
+});
+
+test("the tipster's own words are kept, trimmed, and never a slip's screen text", () => {
+  const t = { kind: "fancy", market: "overs_20", team: "WAR", side: "over", line: 213.5, text: "WAR 20 Over Runs\n\n214 Yes ✅️\n\nAvailable at FairWin247.pro" };
+  assert.equal(tipPosted(t), "WAR 20 Over Runs 214 Yes");
+  assert.equal(tipPosted({ ...t, text: "1St Innings - Eastern Storm Stakes Total Fours Over 11.5 Select Match: All" }), "");
+  assert.equal(tipPosted({ ...t, text: "x".repeat(200) }).length, 90);
+  assert.equal(tipPosted({ kind: "fancy", market: "match_draw", side: "under", line: 0.5, text: "Draw" }), "");
+});
+
+test("units are the stake of a back and the liability of a lay", () => {
+  assert.equal(tipStake({ units: 2, action: "lay" }), "Lay 2u");
+  assert.equal(tipStake({ units: 0.5 }), "Back 0.5u");
+  assert.equal(tipStake({}), "Back 1u");
+});

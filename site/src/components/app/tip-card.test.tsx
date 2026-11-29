@@ -19,3 +19,19 @@ describe("TipCard match markets", () => {
     expect(screen.getByText("Match impact overs over 13")).toBeInTheDocument();
   });
 });
+
+describe("TipCard pick and wording", () => {
+  it("names what a team line counts, so a fours line is not mistaken for runs", () => {
+    card({ market: "team_total_fours", team: "PAK A", side: "under", line: 19.5 });
+    expect(screen.getByText("PAK A fours under 19.5")).toBeInTheDocument();
+  });
+
+  it("shows the tipster's own words under the pick and keeps long text inside the card", () => {
+    const long = "A very long side name that would not fit a phone ".repeat(4).trim();
+    card({ market: "overs_20", team: long, side: "over", line: 213.5, text: "WAR 20 Over Runs\n\n214 Yes\n\nAvailable at the book" });
+    expect(screen.getByText("“WAR 20 Over Runs 214 Yes”")).toBeInTheDocument();
+    const title = screen.getByTitle(new RegExp(long.slice(0, 20)));
+    expect(title.className).toMatch(/line-clamp-2/);
+    expect(title.className).toMatch(/break-words/);
+  });
+});

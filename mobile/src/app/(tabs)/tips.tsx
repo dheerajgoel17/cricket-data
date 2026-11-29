@@ -1,26 +1,28 @@
 import { mark } from "@/lib/perf";
 import { lazyTab } from "@/ui/lazy-tab";
-import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { useCallback, useMemo, useState } from "react";
+import { Platform, StyleSheet, View } from "react-native";
+import { FlashList } from "@shopify/flash-list";
 import { useQuery } from "@tanstack/react-query";
-import { LiquidScroll } from "@/ui/liquid-refresh";
+import { useLiquidList } from "@/ui/liquid-refresh";
 import { Text } from "@/ui/text";
 import * as Haptics from "expo-haptics";
 import { tipsQuery } from "@/lib/queries";
 import { AppHeader } from "@/ui/brand";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
-import { Working } from "@/ui/motion";
+import { Rise, Working } from "@/ui/motion";
 import { PnlCurve, TipCard, TipsRecord, pnlSeries, TipsterCard, summarize, type TipRow, type TipsterAgg } from "@/ui/tip-card";
-import { ActiveChip, Chips, ChipsEdge, ChoiceChip, ChoiceRow, FilterButton, filterBar } from "@/ui/chips";
+import { Chips, ChipsEdge, filterBar } from "@/ui/chips";
 import { Button } from "@/ui/button";
-import { FilterSection, FilterSheet } from "@/ui/sheet";
 import { HScroll } from "@/ui/h-scroll";
 import { cap, color, space } from "@/ui/tokens";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
 
 const STATUS: [string, string][] = [["", "All statuses"], ["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["unparseable", "Text"]];
-const SOURCES: [string, string][] = [["", "All sources"], ["telegram", "Telegram"], ["twitter", "X"]];
+
+/** One row of the recycling list: a day heading or a tip. */
+type Item = { kind: "day"; key: string; label: string } | { kind: "tip"; key: string; tip: TipRow; n: number };
 
 function Tips() {
   const onDockScroll = useTabDockScroll();
@@ -28,68 +30,79 @@ function Tips() {
   const inset = useScreenInsets();
   const [status, setStatus] = useState("");
   const [tipster, setTipster] = useState("");
-  const [source, setSource] = useState("");
-  const [draftSource, setDraftSource] = useState("");
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const feed = useQuery({
-    ...tipsQuery({ status: status || undefined, tipster: tipster || undefined, source: source || undefined }),
+    ...tipsQuery({ status: status || undefined, tipster: tipster || undefined }),
     placeholderData: (previous) => previous,
   });
+  const Scroller = useLiquidList(() => feed.refetch());
   const tips: TipRow[] = feed.data?.tips || [];
   const tipsters: TipsterAgg[] = feed.data?.tipsters || [];
   const all = summarize(tipsters);
-  const chips: TipsterAgg[] = [{ tipster_key: "", tipster_name: "All tipsters", won: all.won, lost: all.lost, settled: all.settled, pnl_u: all.pnl }, ...tipsters];
-  const days = groupByDay(tips);
-  const pnl = pnlSeries(tips);
+  const chips: TipsterAgg[] = useMemo(() => [{ tipster_key: "", tipster_name: "All tipsters", won: all.won, lost: all.lost, settled: all.settled, pnl_u: all.pnl }, ...tipsters], [tipsters, all.won, all.lost, all.settled, all.pnl]);
+  const items = useMemo<Item[]>(() => {
+    const out: Item[] = [];
+    let n = 0;
+    for (const [day, rows] of groupByDay(tips)) {
+      out.push({ kind: "day", key: `d:${day}`, label: day });
+      for (const tip of rows) out.push({ kind: "tip", key: tip.id, tip, n: n++ });
+    }
+    return out;
+  }, [tips]);
+  const pnl = useMemo(() => pnlSeries(tips), [tips]);
   const loading = feed.isLoading || feed.isPlaceholderData;
   const failed = !loading && (feed.isError || !!feed.data?.error);
-  const filtered = !!(tipster || status || source);
-  const clear = () => { setTipster(""); setStatus(""); setSource(""); };
+  const filtered = !!(tipster || status);
+  const clear = () => { setTipster(""); setStatus(""); };
+  const pickTipster = useCallback((key: string) => { void Haptics.selectionAsync(); setTipster(key); }, []);
+
+  const header = (
+    <>
+      {tipsters.length > 0 || tipster ? (
+        <>
+          <View style={styles.record}><TipsRecord rows={tipster ? tipsters.filter((x) => x.tipster_key === tipster) : tipsters} /></View>
+          {pnl.length > 1 ? <View style={styles.record}><PnlCurve series={pnl} /></View> : null}
+          <HScroll contentContainerStyle={styles.chips} accessibilityRole="tablist" accessibilityLabel="Tipsters">
+            {chips.map((a) => (
+              <TipsterCard key={a.tipster_key || "all"} a={a} selected={tipster === a.tipster_key} onSelect={() => { if (tipster !== a.tipster_key) pickTipster(a.tipster_key); }} />
+            ))}
+          </HScroll>
+        </>
+      ) : null}
+      <View style={filterBar.row}>
+        <ChipsEdge><Chips flush items={STATUS} value={status} onChange={setStatus} /></ChipsEdge>
+      </View>
+    </>
+  );
 
   return (
     <View style={[styles.root, { paddingTop: inset.top }]}>
       <AppHeader title="Tips" />
-      <LiquidScroll onScroll={onDockScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: inset.bottom + 24 }} onRefresh={() => feed.refetch()}>
-        {tipsters.length > 0 || tipster ? (
-          <>
-            <View style={styles.record}><TipsRecord rows={tipster ? tipsters.filter((x) => x.tipster_key === tipster) : tipsters} /></View>
-            {pnl.length > 1 ? <View style={styles.record}><PnlCurve series={pnl} /></View> : null}
-            <HScroll contentContainerStyle={styles.chips} accessibilityRole="tablist" accessibilityLabel="Tipsters">
-              {chips.map((a) => (
-                <TipsterCard key={a.tipster_key || "all"} a={a} selected={tipster === a.tipster_key}
-                  onSelect={() => { if (tipster !== a.tipster_key) { void Haptics.selectionAsync(); setTipster(a.tipster_key); } }} />
-              ))}
-            </HScroll>
-          </>
-        ) : null}
-        <View style={filterBar.row}>
-          <ChipsEdge><Chips flush items={STATUS} value={status} onChange={setStatus} /></ChipsEdge>
-          <FilterButton count={source ? 1 : 0} onPress={() => { setDraftSource(source); setFiltersOpen(true); }} />
-        </View>
-        {source ? <HScroll contentContainerStyle={filterBar.active} accessibilityLabel="Active filters">
-          <ActiveChip label={source === "twitter" ? "Source X" : "Source Telegram"} onClear={() => setSource("")} />
-        </HScroll> : null}
-        <View style={styles.feed}>
-          {loading ? <Working label="Loading tips…" rows={5} /> : null}
-          {failed ? <ErrorState title="Could not load tips" onRetry={() => void feed.refetch()} /> : null}
-          {!loading && !failed && !tips.length ? (
-            <EmptyState title={filtered ? "No tips match these filters" : "No tips yet"}
-              action={filtered ? <Button size="sm" variant="secondary" label="Clear filters" onPress={clear} /> : undefined} />
-          ) : null}
-          {!loading && !failed ? days.map(([day, rows]) => (
-            <View key={day} style={styles.day}>
-              <Text style={styles.dayLabel}>{day}</Text>
-              {rows.map((tip) => <TipCard key={tip.id} tip={tip} />)}
-            </View>
-          )) : null}
-        </View>
-      </LiquidScroll>
-      <FilterSheet visible={filtersOpen} onClose={() => setFiltersOpen(false)} onClear={() => setDraftSource("")}
-        onApply={() => { setSource(draftSource); setFiltersOpen(false); }}>
-        <FilterSection label="Source">
-          <ChoiceRow>{SOURCES.map(([id, label]) => <ChoiceChip key={id} label={label} on={draftSource === id} onPress={() => setDraftSource(id)} />)}</ChoiceRow>
-        </FilterSection>
-      </FilterSheet>
+      <FlashList
+        onScroll={onDockScroll}
+        scrollEventThrottle={16}
+        renderScrollComponent={Scroller}
+        data={loading || failed ? [] : items}
+        keyExtractor={(x) => x.key}
+        getItemType={(x) => x.kind}
+        renderItem={({ item }) => item.kind === "day"
+          ? <Text style={styles.dayLabel}>{item.label}</Text>
+          : <Rise i={item.n} on={item.n < 6} style={styles.row}><TipCard tip={item.tip} /></Rise>}
+        ListHeaderComponent={header}
+        contentContainerStyle={{ paddingBottom: inset.bottom + 24 }}
+        ListEmptyComponent={
+          <View style={styles.feed}>
+            {loading ? <Working label="Loading tips…" rows={5} /> : null}
+            {failed ? <ErrorState title="Could not load tips" onRetry={() => void feed.refetch()} /> : null}
+            {!loading && !failed ? (
+              <EmptyState title={filtered ? "No tips match these filters" : "No tips yet"}
+                action={filtered ? <Button size="sm" variant="secondary" label="Clear filters" onPress={clear} /> : undefined} />
+            ) : null}
+          </View>
+        }
+        showsVerticalScrollIndicator={false}
+        drawDistance={Platform.OS === "android" ? 280 : 480}
+        removeClippedSubviews={Platform.OS === "android"}
+      />
     </View>
   );
 }
@@ -114,8 +127,8 @@ const styles = StyleSheet.create({
   record: { paddingHorizontal: space.gutter, paddingTop: space.snug },
   chips: { gap: space.snug, paddingTop: space.snug, paddingHorizontal: space.gutter },
   feed: { paddingHorizontal: space.gutter, paddingTop: space.snug, gap: space.stack },
-  day: { gap: space.snug },
-  dayLabel: { ...cap, color: color["muted-foreground"] },
+  row: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
+  dayLabel: { ...cap, color: color["muted-foreground"], paddingHorizontal: space.gutter, paddingTop: space.stack, paddingBottom: space.snug },
 });
 
 export default lazyTab(Tips);

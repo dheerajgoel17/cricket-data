@@ -1,8 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { LightBulbIcon } from "@heroicons/react/24/outline";
-import { ActiveChip, Chip, FilterButton } from "@/components/app/chip";
-import { FilterSheet } from "@/components/app/filter-sheet";
 import { ScrollRow } from "@/components/app/scroll-row";
 import { Panel, StatTile, StickyFilterBand } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
@@ -25,8 +23,6 @@ const STATUS_ITEMS: [string, string][] = [
   ["unparseable", "Text"],
 ];
 
-const SOURCE_ITEMS: [string, string][] = [["", "All sources"], ["telegram", "Telegram"], ["twitter", "X"]];
-
 /** Tips grouped under Today / Yesterday / date headings, newest first (the feed already is). */
 function groupByDay(tips: TipRow[]): [string, TipRow[]][] {
   const out: [string, TipRow[]][] = [];
@@ -48,12 +44,9 @@ export function TipsPage() {
   const [q, setQ] = useQ();
   const tipster = q.t || "";
   const status = q.s || "";
-  const source = q.src || "";
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [draftSource, setDraftSource] = useState("");
   const feed = useQuery({
-    queryKey: ["tips", tipster, status, source],
-    queryFn: () => loadTips({ tipster: tipster || undefined, status: status || undefined, source: source || undefined }),
+    queryKey: ["tips", tipster, status],
+    queryFn: () => loadTips({ tipster: tipster || undefined, status: status || undefined }),
     placeholderData: (previous) => previous,
     refetchInterval: 60_000,
   });
@@ -64,13 +57,13 @@ export function TipsPage() {
   const tipsters = feed.data?.tipsters || [];
   const loading = feed.isLoading || feed.isPlaceholderData;
   const failed = !loading && (feed.isError || !!feed.data?.error);
-  const filtered = !!(tipster || status || source);
+  const filtered = !!(tipster || status);
   const all = summarize(tipsters);
   const sum = tipster ? summarize(tipsters.filter((a) => a.tipster_key === tipster)) : all;
   const days = groupByDay(tips);
+  const order = new Map(tips.slice(0, 8).map((x, i) => [x.id, i])); // the first screenful of cards rises in; the rest appear at once
   const pnl = pnlSeries(tips);
-  const clear = () => setQ({ t: "", s: "", src: "" });
-  const changeSource = (value: string) => { track("tips_filter", { source: value }); setQ({ src: value }); };
+  const clear = () => setQ({ t: "", s: "" });
 
   return (
     <div className="flex flex-col gap-stack">
@@ -101,26 +94,11 @@ export function TipsPage() {
         </>
       )}
       <StickyFilterBand>
-        <div className="flex min-w-0 items-center gap-snug px-gutter py-snug">
+        <div className="flex min-w-0 items-center px-gutter py-snug">
           <PillGroup chips className="min-w-0 flex-1" layoutId="tips-status" label="Status" value={status || "all"}
             onChange={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { status: next }); setQ({ s: next }); }} items={STATUS_ITEMS} />
-          <FilterButton count={source ? 1 : 0} onClick={() => { setDraftSource(source); setFiltersOpen(true); }} />
         </div>
-        {source && (
-          <ScrollRow className="flex items-center gap-snug px-gutter pb-snug" aria-label="Active filters">
-            <ActiveChip label="Source" value={source === "twitter" ? "X" : "Telegram"} onRemove={() => changeSource("")} />
-          </ScrollRow>
-        )}
       </StickyFilterBand>
-      <FilterSheet open={filtersOpen} onOpenChange={setFiltersOpen} description="Filter tips by the source that published them."
-        canClear={!!draftSource} onClear={() => setDraftSource("")} onApply={() => changeSource(draftSource)}>
-        <section className="flex flex-col gap-snug" aria-label="Source">
-          <h2 className="text-body font-label">Source</h2>
-          <div className="flex flex-wrap gap-snug">
-            {SOURCE_ITEMS.map(([id, label]) => <Chip key={id} on={draftSource === id} onClick={() => setDraftSource(id)}>{label}</Chip>)}
-          </div>
-        </section>
-      </FilterSheet>
       {loading ? <RowsSkeleton /> : null}
       {failed && (
         <EmptyState icon={<LightBulbIcon />} title="Could not load tips"
@@ -135,8 +113,8 @@ export function TipsPage() {
           {days.map(([day, rows]) => (
             <div key={day} className="flex flex-col gap-snug">
               <h2 className="label-cap text-footnote font-emphasis text-muted-foreground">{day}</h2>
-              <div className="grid gap-snug md:grid-cols-2">
-                {rows.map((tip) => <TipCard key={tip.id} tip={tip} onOpen={() => track("tips_open", { id: tip.id, tipster: tip.tipster_key })} />)}
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-snug md:grid-cols-2">
+                {rows.map((tip) => <TipCard key={tip.id} tip={tip} index={order.get(tip.id)} onOpen={() => track("tips_open", { id: tip.id, tipster: tip.tipster_key })} />)}
               </div>
             </div>
           ))}
