@@ -113,7 +113,8 @@ export function normalizeIngestTip(body, parsed) {
     return { error: "id, source, tipster_key and posted_at are required" };
   }
   const pick = parsed || body?.pick || null;
-  const intent = classifyTipIntent(body?.text, pick) === "result_update"
+  // The poller's own reading says what a post is; a slip screenshot's text reads like a recap to the text check, though each bet on it is a pick.
+  const intent = pick?.intent !== "tip" && classifyTipIntent(body?.text, pick) === "result_update"
     ? "result_update" : pick?.intent || body?.intent || "";
   // Commentary / result-only without a structured tip must not become open tips.
   if (intent === "commentary" || intent === "result_update") {

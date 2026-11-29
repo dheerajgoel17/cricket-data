@@ -79,3 +79,19 @@ test("tipster upserts keep uniform keys when only some tipsters have an avatar",
     global.fetch = original;
   }
 });
+
+test("each bet on a slip screenshot is saved although its text reads like a recap", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const orig = global.fetch;
+  global.fetch = async () => ({ ok: true, text: async () => "" });
+  try {
+    const text = "Select Match: All Show Details 1St Innings - Eastern Storm Stakes Total Fours Over 11.5 Odds:1.9";
+    const base = { source: "telegram", tipster_key: "a", posted_at: "2026-11-06T17:39:00Z", text };
+    const pick = { kind: "fancy", team: "Eastern Storm", market: "team_total_fours", inn: 1, side: "over", line: 11.5, units: 1, odds: 1.9, intent: "tip" };
+    const out = await ingestTips([{ ...base, id: "tg:c:9", pick }, { ...base, id: "tg:c:9#2", pick: { ...pick, line: 10.5 } }], db);
+    assert.deepEqual(out.accepted, ["tg:c:9", "tg:c:9#2"]);
+    assert.equal(out.skipped.length, 0);
+  } finally {
+    global.fetch = orig;
+  }
+});
