@@ -279,3 +279,17 @@ test("a priced toss delay with no score stays live on the published feed", async
   assert.equal(m.summary, "Toss Delay");
   assert.equal(m.teams.every((t) => !t.display), true);
 });
+
+test("settle: false leaves out each match's `lines` (the match-state writer without alerts never reads them); the default keeps them", async () => {
+  const mk = (extra) => createFeed({
+    now: () => 0, cardBudgetMs: 40, base: () => "https://src.test", booksUrl: "books", scheduleUrl: "schedule.csv", ...extra,
+    getJson: async () => ({ lines: [{ pid: "p1", player: "Kavem Hodge", book_name: "Kavem Hodge", team: "West Indies", stat: "runs", line: 10.5, match: "West Indies vs Bangladesh", start_utc: START, fmt: "Test" }] }),
+    getText: async () => "", loadIdentity: async () => NO_IDENTITY,
+    getHtml: async (url) => (url.endsWith("/") || url.endsWith("/schedule") ? schedule : url.includes("/match/live") ? livePage : ""),
+  });
+  const on = (await mk({}).snapshot()).matches.find((m) => m.id === "LIVE1");
+  const off = (await mk({ settle: false }).snapshot()).matches.find((m) => m.id === "LIVE1");
+  assert.ok(Array.isArray(on.lines));
+  assert.ok(off && !("lines" in off));
+  assert.equal(off.status, on.status);
+});

@@ -20,7 +20,7 @@ export const CARD_BUDGET_MS = 700;
  * `base()` is the source's address (throws when it is not configured); `getJson` / `getText` / `getHtml` fetch a URL (and throw on a bad status); `loadIdentity()` gives the
  * player-identity index (a function, because where the table lives differs by runtime). Returns `snapshot()`: the body of /api/live, cached for ttlMs, one read in flight at a time.
  */
-export function createFeed({ base, getJson, getText, getHtml, loadIdentity, now = () => Date.now(), booksUrl = BOOKS_URL, scheduleUrl = SCHEDULE_URL, cardBudgetMs = CARD_BUDGET_MS, ttlMs = LIVE_TTL_MS, readBudget = READ_BUDGET, pool = POOL, pageMs = PAGE_MS, liveWaitMs = LIVE_WAIT_MS }) {
+export function createFeed({ base, getJson, getText, getHtml, loadIdentity, now = () => Date.now(), booksUrl = BOOKS_URL, scheduleUrl = SCHEDULE_URL, cardBudgetMs = CARD_BUDGET_MS, ttlMs = LIVE_TTL_MS, readBudget = READ_BUDGET, pool = POOL, pageMs = PAGE_MS, liveWaitMs = LIVE_WAIT_MS, settle = true }) {
   let inflight = null;
   const cache = new Map(); // match page URL -> { t, pages }: the last good read of a match (any status)
   let memo = { t: 0, body: null, books: null };
@@ -91,7 +91,7 @@ export function createFeed({ base, getJson, getText, getHtml, loadIdentity, now 
         const prior = priorById.get(String(m.id));
         const { url, ...pub } = pages.has(m) ? buildMatch(m, pages.get(m).live, pages.get(m).card, prior) : m;
         if (stale.has(m)) pub.stale = true;
-        return { ...pub, lines: settleLines(pub, booksDoc.lines, idn) };
+        return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching
       });
       const reads = { live: liveCards.length, read: fresh.size, held: wanted.length - liveCards.length - due.length, skipped: due.length - rest.length, timedOut };
       const body = { asOf: new Date().toISOString(), source: "live", delaySec: ttlMs / 1000, linked: idn.size, reads, matches };

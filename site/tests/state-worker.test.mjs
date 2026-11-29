@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker from "../../state/worker.js";
+import worker, { resetFeeds } from "../../state/worker.js";
 
 const req = (key) => new Request("https://worker.test/", { headers: key ? { "x-state-key": key } : {} });
 
@@ -33,6 +33,7 @@ function withFakeNetwork(fn) {
   };
   return fn(urls).finally(() => { globalThis.fetch = real; });
 }
+test.beforeEach(() => resetFeeds()); // the Worker keeps its feed (and page cache) for the life of the isolate; each test starts cold
 const env = { STATE_WRITE_TOKEN: "tok", LIVE_SOURCE_BASE: "https://src.test", SUPABASE_URL: "https://db.test", SUPABASE_ANON_KEY: "k" };
 
 test("the manual trigger previews the channel alerts by default: the messages are in the answer, nothing is sent", () => withFakeNetwork(async (urls) => {

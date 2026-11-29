@@ -1191,6 +1191,26 @@ export function lineBelongs(match, l) {
   return !(Number.isFinite(t) && l.start_utc && Math.abs(Date.parse(l.start_utc) - t) >= sameMatchWindowFor(match?.fmt, l.fmt));
 }
 
+const sideIndexes = new WeakMap(); // a book file's `lines` array -> side key -> positions of the lines naming that side (built once per file, not per match per snapshot)
+
+/** The lines that could belong to `match` (those naming one of its two sides), in file order; `lineBelongs` still decides. Cuts matches x lines tests to matches x (lines of its own sides). */
+function candidateLines(match, lines) {
+  if (!Array.isArray(lines)) return [];
+  let idx = sideIndexes.get(lines);
+  if (!idx) {
+    idx = new Map();
+    lines.forEach((l, i) => {
+      const [a, b] = String(l?.match).split(/\s+vs\s+/i);
+      for (const k of new Set([teamKey(a), teamKey(b)])) (idx.get(k) || idx.set(k, []).get(k)).push(i);
+    });
+    sideIndexes.set(lines, idx);
+  }
+  const keys = [...new Set((match?.teams || []).map((t) => teamKey(t.name)))];
+  if (keys.length !== 2) return [];
+  const pos = [...new Set(keys.flatMap((k) => idx.get(k) || []))].sort((x, y) => x - y);
+  return pos.map((i) => lines[i]);
+}
+
 /**
  * Where every line the books priced for this match stands, settled on the server so the browser does no name matching of its own: one entry per priced line,
  * `{pid, stat, line, value, state, verdict}` with `state` and `verdict` as `liveState` and `lineVerdict` give them (and `inn` on a Test's first- or second-innings line, whose
@@ -1201,7 +1221,7 @@ export function lineBelongs(match, l) {
  */
 export function settleLines(match, lines, idn = NO_IDENTITY) {
   const out = [];
-  for (const l of lines || []) {
+  for (const l of candidateLines(match, lines)) {
     if (!l.pid || !lineBelongs(match, l)) continue;
     const got = readLine(match, l, idn);
     if (got) out.push({ pid: l.pid, stat: l.stat, line: l.line, ...(l.inn ? { inn: l.inn } : {}), ...got });
