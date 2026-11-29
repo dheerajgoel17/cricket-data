@@ -102,6 +102,14 @@ _SLIP = re.compile(
 )
 
 
+_EXCHANGE_WORDS = ("yes", "no", "not")
+
+
+def _half(side_word: str, line: float) -> float:
+    """Exchange Yes/No at N: Yes wins on N or more (over N-0.5), No on N-1 or fewer (under N-0.5)."""
+    return line - 0.5 if side_word.lower() in _EXCHANGE_WORDS and line == int(line) else line
+
+
 def _side(s: str) -> str | None:
     t = (s or "").lower()
     if t in ("o", "over"):
@@ -221,13 +229,13 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": _clean(labelled["team"]),
                 "market": f"overs_{overs}" if overs else f"team_total_{stat}",
                 "inn": int(labelled["inn"] or labelled["inn2"] or 0), "side": "over" if side in ("over", "o", "yes") else "under",
-                "line": float(labelled["line"] or labelled["exchange_line"]), **stake_bits, **match_bits}
+                "line": _half(side, float(labelled["line"] or labelled["exchange_line"])), **stake_bits, **match_bits}
     scored = _TO_SCORE.match(raw)
     if not pick and scored:
         side = scored["side"].lower()
         pick = {"kind": "fancy", "team": _clean(scored["team"]), "market": f"overs_{int(scored['overs'])}",
                 "inn": 0, "side": "over" if side in ("yes", "over") else "under",
-                "line": float(scored["line"]), **stake_bits, **match_bits}
+                "line": _half(side, float(scored["line"])), **stake_bits, **match_bits}
     won = _WINNER.match(raw)
     if not pick and won and not re.search(r"\b(?:to\s+score|total|runs?|overs?)\b", raw, re.I):
         back = won["act"].lower().startswith("back")
@@ -241,7 +249,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         side = (mtotal["side"] or mtotal["xside"]).lower()
         pick = {"kind": "fancy", "team": "", "market": "match_total_" + re.sub(r"\s+", "_", mtotal["stat"].lower()), "inn": 0,
                 "side": "over" if side in ("over", "o", "yes") else "under",
-                "line": float(mtotal["line"] or mtotal["xline"]), **stake_bits, **match_bits}
+                "line": _half(side, float(mtotal["line"] or mtotal["xline"])), **stake_bits, **match_bits}
     prop = _PROP.search(raw)
     if not pick and prop:
         side = _side(prop.group(2))

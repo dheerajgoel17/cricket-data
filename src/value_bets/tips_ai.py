@@ -72,7 +72,9 @@ def validate(text: str, ai: dict[str, Any]) -> dict[str, Any] | None:
     inn = int(ai.get("innings") or 0)
     if inn not in (0, 1, 2) or (overs and not re.search(rf"\b{overs}\s*(?:over|ov)", flat, re.I)):
         return None
-    base = {"intent": "tip", "side": side, "line": float(line), "action": "back", "units": 1.0, "via": "ai"}
+    exchange = re.search(rf"(?<![\d.]){re.escape(line)}\s*(?:yes|no|not)\b|\b(?:yes|no|not)\s+{re.escape(line)}(?![\d])", flat, re.I)
+    value = float(line) - 0.5 if exchange and float(line) == int(float(line)) else float(line)  # exchange Yes/No at N is a half-point line
+    base = {"intent": "tip", "side": side, "line": value, "action": "back", "units": 1.0, "via": "ai"}
     if market == "player_stat":
         stat = ai.get("stat")
         return None if stat not in STATS else {**base, "kind": "prop", "player_name": subject, "stat": stat}

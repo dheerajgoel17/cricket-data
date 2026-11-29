@@ -79,28 +79,30 @@ def test_labelled_fancy_markets_keep_team_and_scope():
 def test_telegram_exchange_side_follows_labelled_line():
     yes = parse_tip_text("ADKR 20 Over Runs\n\n213 Yes ✅\n\nAvailable at the exchange\n#ADKRvSW")
     assert (yes["intent"], yes["team"], yes["market"], yes["side"], yes["line"]) == (
-        "tip", "ADKR", "overs_20", "over", 213,
+        "tip", "ADKR", "overs_20", "over", 212.5,
     )
     no = parse_tip_text("PAK A total fours 20 Not")
-    assert (no["team"], no["market"], no["side"], no["line"]) == ("PAK A", "team_total_fours", "under", 20)
-    for wording, side in (("Yes 213", "over"), ("No 213", "under"), ("213 Over", "over"),
-                          ("213 Under", "under"), ("Not over 213", "under")):
+    assert (no["team"], no["market"], no["side"], no["line"]) == ("PAK A", "team_total_fours", "under", 19.5)
+    # Yes at N wins on N or more (over N-0.5); No at N wins on N-1 or fewer (under N-0.5). Over/Under keep their line.
+    for wording, side, line in (("Yes 213", "over", 212.5), ("No 213", "under", 212.5), ("213 Yes", "over", 212.5),
+                                ("213 Not", "under", 212.5), ("213 Over", "over", 213), ("213 Under", "under", 213),
+                                ("Over 212.5", "over", 212.5)):
         pick = parse_tip_text(f"ADKR 20 Over Runs {wording}")
-        assert (pick["side"], pick["line"]) == (side, 213)
+        assert (pick["side"], pick["line"]) == (side, line), wording
 
 
 def test_real_channel_shapes_innings_totals_and_to_score():
     got = parse_tip_text("SA 1st Inns Runs\n\nUnder 442.5 🔻\n\nAvailable at the book\n\n#SAvBAN")
     assert (got["team"], got["market"], got["inn"], got["side"], got["line"]) == ("SA", "team_total_runs", 1, "under", 442.5)
     got = parse_tip_text("IND 1st Inns Runs\n\n579 Yes ✅\n\nAvailable at the book\n\n#NZvIND")
-    assert (got["team"], got["market"], got["inn"], got["side"], got["line"]) == ("IND", "team_total_runs", 1, "over", 579)
+    assert (got["team"], got["market"], got["inn"], got["side"], got["line"]) == ("IND", "team_total_runs", 1, "over", 578.5)
     got = parse_tip_text("Backed NZ to Score 309 Yes in 50 Overs ✅")
-    assert (got["team"], got["market"], got["side"], got["line"], got["intent"]) == ("NZ", "overs_50", "over", 309, "tip")
+    assert (got["team"], got["market"], got["side"], got["line"], got["intent"]) == ("NZ", "overs_50", "over", 308.5, "tip")
 
 
 def test_total_match_boundaries_parse_and_clean_match_names():
     got = parse_tip_text("NZ v IND 5th ODI\n\n#PreMatch\n\nTotal Match Boundaries\n\n63 Yes ✅\n\nAvailable at the book\n\nThreats: Siraj")
-    assert (got["kind"], got["market"], got["side"], got["line"], got["team"]) == ("fancy", "match_total_boundaries", "over", 63, "")
+    assert (got["kind"], got["market"], got["side"], got["line"], got["team"]) == ("fancy", "match_total_boundaries", "over", 62.5, "")
     assert (got["match_a"], got["match_b"]) == ("NZ", "IND")
     got = parse_tip_text("SS W v MS W #PreMatch Total Match Fours Under 30.5")
     assert (got["market"], got["side"], got["line"]) == ("match_total_fours", "under", 30.5)
@@ -108,7 +110,7 @@ def test_total_match_boundaries_parse_and_clean_match_names():
 
 def test_impact_overs_market():
     got = parse_tip_text("SS W v MS W\n\n#PreMatch\n\nTotal Match Impact Overs\n\n13 Yes ✅\n\nAvailable at the book")
-    assert (got["market"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("match_total_impact_overs", "over", 13, "SS W", "MS W")
+    assert (got["market"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("match_total_impact_overs", "over", 12.5, "SS W", "MS W")
 
 
 def test_match_winner_and_draw_back_lay():
@@ -121,3 +123,10 @@ def test_match_winner_and_draw_back_lay():
     assert (got["team"], got["odds"], got["action"]) == ("Netherlands W", 2.0, "back")
     assert parse_tip_text("Draw backed again @ 8.6")["odds"] == 8.6
     assert parse_tip_text("Backed NZ to Score 309 Yes in 50 Overs ✅")["market"] == "overs_50"  # still a fancy line
+
+
+def test_exchange_yes_no_are_half_point_lines_so_equal_never_pushes():
+    yes = parse_tip_text("HH 20 Over Runs\n\n200 Yes ✅")
+    no = parse_tip_text("HH 20 Over Runs\n\n200 No")
+    assert (yes["side"], yes["line"]) == ("over", 199.5)    # 200 or more wins
+    assert (no["side"], no["line"]) == ("under", 199.5)     # 199 or fewer wins

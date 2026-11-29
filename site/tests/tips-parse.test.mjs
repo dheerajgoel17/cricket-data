@@ -108,13 +108,13 @@ test("labelled fancy markets retain the team and scope", () => {
 
 test("Telegram exchange Yes and Not follow a labelled fancy line", () => {
   const yes = parseTipText("ADKR 20 Over Runs\n\n213 Yes ✅\n\nAvailable at the exchange\n#ADKRvSW");
-  assert.deepEqual([yes.intent, yes.team, yes.market, yes.side, yes.line], ["tip", "ADKR", "overs_20", "over", 213]);
+  assert.deepEqual([yes.intent, yes.team, yes.market, yes.side, yes.line], ["tip", "ADKR", "overs_20", "over", 212.5]);
   const no = parseTipText("PAK A total fours 20 Not");
-  assert.deepEqual([no.team, no.market, no.side, no.line], ["PAK A", "team_total_fours", "under", 20]);
-  for (const [wording, side] of [["Yes 213", "over"], ["No 213", "under"], ["213 Over", "over"],
-    ["213 Under", "under"], ["Not over 213", "under"]]) {
+  assert.deepEqual([no.team, no.market, no.side, no.line], ["PAK A", "team_total_fours", "under", 19.5]);
+  for (const [wording, side, line] of [["Yes 213", "over", 212.5], ["No 213", "under", 212.5], ["213 Yes", "over", 212.5],
+    ["213 Not", "under", 212.5], ["213 Over", "over", 213], ["213 Under", "under", 213], ["Over 212.5", "over", 212.5]]) {
     const pick = parseTipText(`ADKR 20 Over Runs ${wording}`);
-    assert.deepEqual([pick.side, pick.line], [side, 213]);
+    assert.deepEqual([pick.side, pick.line], [side, line], wording);
   }
 });
 
@@ -122,20 +122,20 @@ test("real channel shapes: innings totals and to-score lines", () => {
   const a = parseTipText("SA 1st Inns Runs\n\nUnder 442.5 🔻\n\nAvailable at the book\n\n#SAvBAN");
   assert.deepEqual([a.team, a.market, a.inn, a.side, a.line], ["SA", "team_total_runs", 1, "under", 442.5]);
   const b = parseTipText("IND 1st Inns Runs\n\n579 Yes ✅\n\nAvailable at the book\n\n#NZvIND");
-  assert.deepEqual([b.team, b.market, b.inn, b.side, b.line], ["IND", "team_total_runs", 1, "over", 579]);
+  assert.deepEqual([b.team, b.market, b.inn, b.side, b.line], ["IND", "team_total_runs", 1, "over", 578.5]);
   const c = parseTipText("Backed NZ to Score 309 Yes in 50 Overs ✅");
-  assert.deepEqual([c.team, c.market, c.side, c.line, c.intent], ["NZ", "overs_50", "over", 309, "tip"]);
+  assert.deepEqual([c.team, c.market, c.side, c.line, c.intent], ["NZ", "overs_50", "over", 308.5, "tip"]);
 });
 
 test("total match boundaries parse with cleaned match names", () => {
   const got = parseTipText("NZ v IND 5th ODI\n\n#PreMatch\n\nTotal Match Boundaries\n\n63 Yes ✅\n\nAvailable at the book\n\nThreats: Siraj");
   assert.deepEqual([got.kind, got.market, got.side, got.line, got.team, got.match_a, got.match_b],
-    ["fancy", "match_total_boundaries", "over", 63, "", "NZ", "IND"]);
+    ["fancy", "match_total_boundaries", "over", 62.5, "", "NZ", "IND"]);
 });
 
 test("impact overs parse as a match total", () => {
   const got = parseTipText("SS W v MS W\n\n#PreMatch\n\nTotal Match Impact Overs\n\n13 Yes ✅\n\nAvailable at the book");
-  assert.deepEqual([got.market, got.side, got.line], ["match_total_impact_overs", "over", 13]);
+  assert.deepEqual([got.market, got.side, got.line], ["match_total_impact_overs", "over", 12.5]);
 });
 
 test("match winner and draw picks parse as back or lay on a 0.5 line", () => {
@@ -144,4 +144,11 @@ test("match winner and draw picks parse as back or lay on a 0.5 line", () => {
   const b = parseTipText("Draw Laid @ 2.4\n\n#NZvIND");
   assert.deepEqual([b.market, b.team, b.side, b.action, b.odds], ["match_draw", "", "under", "lay", 2.4]);
   assert.equal(parseTipText("Netherlands W backed @ Evens #NEDvSCO").odds, 2);
+});
+
+test("exchange Yes and No are half-point lines, so an equal score never pushes", () => {
+  const yes = parseTipText("HH 20 Over Runs\n\n200 Yes ✅");
+  const no = parseTipText("HH 20 Over Runs\n\n200 No");
+  assert.deepEqual([yes.side, yes.line], ["over", 199.5]);
+  assert.deepEqual([no.side, no.line], ["under", 199.5]);
 });

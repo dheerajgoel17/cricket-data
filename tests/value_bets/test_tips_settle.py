@@ -153,3 +153,11 @@ def test_draw_market_uses_hashtag_codes_and_the_test_result():
     assert settle_one({**draw, "text": "Draw Laid @ 2.4"}, [], [test]) is None  # no way to tell which match
     back_team = settle_one(_winner_tip("IND Backed @ 3", market="match_winner", team="IND", odds=3.0), [], [test])
     assert (back_team["status"], back_team["pnl_u"]) == ("lost", -1)  # a draw loses a team-winner bet
+
+
+def test_exchange_yes_and_no_at_the_same_score_never_push():
+    score = card(innings("North Stars", 200), innings("South", 150))
+    yes = {**TIP, "side": "over", "line": 199.5, "market": "team_total_runs", "team": "North Stars", "inn": 0, "text": "North Stars team total runs 200 Yes"}
+    no = {**yes, "side": "under", "text": "North Stars team total runs 200 No"}
+    assert settle_one(yes, [], [MATCH], scorecard=lambda _: score)["status"] == "won"   # 200 or more wins a 200 Yes
+    assert settle_one(no, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"   # a 200 No needs 199 or fewer
