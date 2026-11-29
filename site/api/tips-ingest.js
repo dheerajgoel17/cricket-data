@@ -1,5 +1,6 @@
 // POST /api/tips-ingest — token-gated upsert of tipster tips (pollers / manual). Idempotent on tip id.
 // Authorization: Bearer <TIPS_INGEST_TOKEN>. Off (503) until the token is set. Service role writes to tipsters + tips.
+// Batches tipster + tip upserts (one request each) so Cloudflare Worker subrequest limits are not blown on backfills.
 import { timingSafeEqual } from "node:crypto";
 import { parseTipText } from "@cricket/engine/tips-parse.js";
 import { normalizeIngestTip } from "@cricket/engine/tips.js";
@@ -24,17 +25,9 @@ function sb() {
   return base && key ? { base, key } : null;
 }
 
-async function upsertTipster(db, tip, avatar = "") {
-  const now = new Date().toISOString();
-  const row = {
-    tipster_key: tip.tipster_key,
-    name: tip.tipster_name,
-    sources: [tip.source],
-    last_seen_at: now,
-  };
-  const face = String(avatar || "").trim().slice(0, 500);
-  if (face) row.avatar = face;
-  const r = await fetch(`${db.base}/rest/v1/tipsters?on_conflict=tipster_key`, {
+async function upsertRows(db, table, rows, onConflict) {
+  if (!rows.length) return;
+  const r = await fetch(`${db.base}/rest/v1/${table}?on_conflict=${onConflict}`, {
     method: "POST",
     headers: {
       apikey: db.key,
@@ -43,28 +36,11 @@ async function upsertTipster(db, tip, avatar = "") {
       Prefer: "resolution=merge-duplicates,return=minimal",
       "User-Agent": UA,
     },
-    body: JSON.stringify(row),
-  });
-  if (!r.ok) throw new Error(`tipster upsert HTTP ${r.status}`);
-}
-
-async function upsertTip(db, tip) {
-  const now = new Date().toISOString();
-  const body = { ...tip, updated_at: now };
-  const r = await fetch(`${db.base}/rest/v1/tips?on_conflict=id`, {
-    method: "POST",
-    headers: {
-      apikey: db.key,
-      Authorization: `Bearer ${db.key}`,
-      "Content-Type": "application/json",
-      Prefer: "resolution=merge-duplicates,return=minimal",
-      "User-Agent": UA,
-    },
-    body: JSON.stringify(body),
+    body: JSON.stringify(rows),
   });
   if (!r.ok) {
     const t = await r.text().catch(() => "");
-    throw new Error(`tip upsert HTTP ${r.status}: ${t.slice(0, 120)}`);
+    throw new Error(`${table} upsert HTTP ${r.status}: ${t.slice(0, 160)}`);
   }
 }
 
@@ -80,6 +56,10 @@ export async function ingestTips(items, db = sb()) {
   const accepted = [];
   const rejected = [];
   const skipped = [];
+  const tipsterByKey = new Map();
+  const tips = [];
+  const now = new Date().toISOString();
+
   for (const raw of list) {
     const out = one(raw);
     if (out.skip) {
@@ -95,9 +75,25 @@ export async function ingestTips(items, db = sb()) {
       skipped.push({ id: raw?.id, intent: "unparseable" });
       continue;
     }
-    await upsertTipster(db, out.tip, raw?.avatar || raw?.tipster_avatar || "");
-    await upsertTip(db, out.tip);
+    const face = String(raw?.avatar || raw?.tipster_avatar || "").trim().slice(0, 500);
+    const prev = tipsterByKey.get(out.tip.tipster_key);
+    const sources = new Set([...(prev?.sources || []), out.tip.source].filter(Boolean));
+    tipsterByKey.set(out.tip.tipster_key, {
+      tipster_key: out.tip.tipster_key,
+      name: out.tip.tipster_name,
+      sources: [...sources],
+      last_seen_at: now,
+      ...(face || prev?.avatar ? { avatar: face || prev.avatar } : {}),
+    });
+    tips.push({ ...out.tip, updated_at: now });
     accepted.push(out.tip.id);
+  }
+
+  await upsertRows(db, "tipsters", [...tipsterByKey.values()], "tipster_key");
+  // Keep tip batches small enough for PostgREST + Worker CPU; still 2 subrequests total for a typical poll.
+  const TIP_BATCH = 40;
+  for (let i = 0; i < tips.length; i += TIP_BATCH) {
+    await upsertRows(db, "tips", tips.slice(i, i + TIP_BATCH), "id");
   }
   return { ok: true, accepted, rejected, skipped, status: 200 };
 }
