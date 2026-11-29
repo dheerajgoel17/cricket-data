@@ -105,7 +105,6 @@
       "mobile/src/ui/tip-card.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/button.tsx",
-      "mobile/src/ui/sheet.tsx",
       "mobile/src/ui/h-scroll.tsx",
       "mobile/src/components/tab-dock-scroll.tsx"
     ]
@@ -1307,6 +1306,7 @@
     "dependencies": [
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/badge.tsx",
+      "mobile/src/ui/press.tsx",
       "mobile/src/ui/source-mark.tsx"
     ]
   },
@@ -3045,8 +3045,6 @@
       "TipsPage"
     ],
     "dependencies": [
-      "site/src/components/app/chip.tsx",
-      "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/scroll-row.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/ui/button.tsx",

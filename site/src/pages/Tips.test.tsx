@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
@@ -27,19 +27,14 @@ describe("TipsPage", () => {
     expect(await screen.findByText("No tips yet")).toBeInTheDocument();
   });
 
-  it("keeps a source draft until Apply and lets users remove it from the rail", async () => {
+  it("has no source filter: the status pills are the only filter", async () => {
     view();
     await screen.findByText("No tips yet");
+    expect(screen.queryByRole("button", { name: "Filters" })).toBeNull();
     vi.mocked(loadTips).mockClear();
-    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
-    const sheet = screen.getByRole("dialog", { name: "Filters" });
-    fireEvent.click(within(sheet).getByRole("button", { name: "Telegram" }));
-    expect(loadTips).not.toHaveBeenCalled();
-    fireEvent.click(within(sheet).getByRole("button", { name: "Apply" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Won" }));
     await screen.findByText("No tips match these filters");
-    expect(loadTips).toHaveBeenLastCalledWith(expect.objectContaining({ source: "telegram" }));
-    fireEvent.click(screen.getByRole("button", { name: "Remove Source filter" }));
-    await screen.findByText("No tips yet");
+    expect(loadTips).toHaveBeenLastCalledWith({ tipster: undefined, status: "won" });
   });
 
   it("can return from a status deep link to all statuses", async () => {

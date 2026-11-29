@@ -1,10 +1,13 @@
+import { memo } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
 import { Text } from "@/ui/text";
 import { Ionicons } from "@expo/vector-icons";
-import { color, d, dStrong, icon, radius, space, surface, t, tint, cap, fs } from "@/ui/tokens";
+import { color, d, dStrong, icon, radius, space, surface, t, tint, cap } from "@/ui/tokens";
 import { Badge } from "@/ui/badge";
 import Svg, { Line, Polyline } from "react-native-svg";
+import { tipPosted, tipStake, tipTitle } from "@cricket/engine/tip-label.js";
+import { Press } from "@/ui/press";
 import { push } from "@/lib/nav";
 import { SourceMark } from "@/ui/source-mark";
 
@@ -41,26 +44,6 @@ function when(iso: string) {
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return "";
   return new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-}
-
-const MATCH_MARKETS: Record<string, string> = {
-  match_total_boundaries: "Match boundaries",
-  match_total_fours: "Match fours",
-  match_total_sixes: "Match sixes",
-  match_total_impact_overs: "Match impact overs",
-};
-
-function pickLine(tip: TipRow) {
-  if (tip.kind === "prop" && tip.line != null && tip.side) {
-    return `${tip.player_name || "Player"} ${tip.side} ${tip.line}${tip.stat ? ` ${tip.stat}` : ""}`;
-  }
-  if (tip.kind === "fancy" && tip.line != null && tip.side) {
-    if (tip.market === "match_winner") return `${tip.team || "Team"} to win`;
-    if (tip.market === "match_draw") return "Draw";
-    const label = (tip.market && MATCH_MARKETS[tip.market]) || tip.team || tip.market || "Total";
-    return `${label} ${tip.side} ${tip.line}`;
-  }
-  return null;
 }
 
 function initials(name: string) {
@@ -121,33 +104,37 @@ export function TipStatus({ status }: { status: string }) {
   return <Badge variant="secondary">{label}</Badge>;
 }
 
-/** One tipster tip: who and when, the pick with its price, and (once settled) the result and units. Twin of the site's `TipCard`. */
-export function TipCard({ tip }: { tip: TipRow }) {
-  const line = pickLine(tip);
+/**
+ * One tipster tip: who and when, the pick (two lines at most) with its price, the tipster's own words, and (once settled) the result and units. Twin of the site's `TipCard`, but
+ * memoised and flat (no nested shadow or animated wrappers) because a long feed of them sits in a recycling list.
+ */
+export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
+  const title = tipTitle(tip);
+  const posted = tipPosted(tip);
   const name = tip.tipster_name || tip.tipster_key;
   const settled = SETTLED.includes(tip.status);
   const pnl = tip.pnl_u != null && settled ? Number(tip.pnl_u) : null;
-  const stake = `${tip.action === "lay" ? "Lay" : "Back"} ${tip.units != null && Number.isFinite(Number(tip.units)) ? Number(tip.units) : 1}u`;
   const body = (
     <View style={styles.card}>
       <View style={styles.head}>
         <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size={32} />
         <View style={styles.who}>
-          <Text style={styles.name} numberOfLines={1}>{name}</Text>
+          <Text style={t.calloutStrong} numberOfLines={1}>{name}</Text>
           <Text style={styles.when} numberOfLines={1}>{tip.source === "twitter" ? "X" : "Telegram"} · {when(tip.posted_at)}</Text>
         </View>
         <TipStatus status={tip.status} />
       </View>
-      {line ? (
+      {title ? (
         <View style={styles.pick}>
           <View style={styles.pickText}>
-            <Text style={styles.line}>{line.charAt(0).toUpperCase() + line.slice(1)}</Text>
-            <Text style={styles.when} numberOfLines={1}><Text style={styles.stake}>{stake}</Text>{tip.match_key ? ` · ${tip.match_key}` : ""}</Text>
+            <Text style={t.bodyStrong} numberOfLines={2}>{title}</Text>
+            {posted ? <Text style={styles.when} numberOfLines={1}>“{posted}”</Text> : null}
+            <Text style={styles.when} numberOfLines={1}><Text style={styles.stake}>{tipStake(tip)}</Text>{tip.match_key ? ` · ${tip.match_key}` : ""}</Text>
           </View>
           {tip.odds != null ? (
             <View style={styles.odds}>
               <Text style={styles.oddsCap}>Odds</Text>
-              <Text style={styles.oddsValue}>{Number(tip.odds).toFixed(2)}</Text>
+              <Text style={dStrong.title}>{Number(tip.odds).toFixed(2)}</Text>
             </View>
           ) : null}
         </View>
@@ -156,21 +143,17 @@ export function TipCard({ tip }: { tip: TipRow }) {
       ) : null}
       {settled && (tip.result_value != null || pnl != null) ? (
         <View style={styles.result}>
-          <Text style={styles.when}>{tip.result_value != null ? <>Result <Text style={styles.stake}>{tip.result_value}</Text></> : "Settled"}</Text>
-          {pnl != null ? <Text style={[styles.pnl, { color: pnlColor(pnl) }]}>{units(pnl)}</Text> : null}
+          <Text style={[styles.when, styles.grow]} numberOfLines={1}>{tip.result_value != null ? <>Result <Text style={styles.stake}>{tip.result_value}</Text></> : "Settled"}</Text>
+          {pnl != null ? <Text style={[dStrong.body, { color: pnlColor(pnl) }]}>{units(pnl)}</Text> : null}
         </View>
       ) : null}
     </View>
   );
   if (tip.player_id) {
-    return (
-      <Pressable accessibilityRole="button" onPress={() => push(`/player/${tip.player_id}`)}>
-        {body}
-      </Pressable>
-    );
+    return <Press accessibilityRole="button" accessibilityLabel={title || name} onPress={() => push(`/player/${tip.player_id}`)}>{body}</Press>;
   }
   return body;
-}
+});
 
 /** Tipster record card for the Tips rail: face, name, W–L, hit rate and units. No key = "All tipsters". Twin of the site's `TipsterCard`. */
 export function TipsterCard({ a, selected, onSelect }: { a: TipsterAgg; selected: boolean; onSelect: () => void }) {
@@ -252,19 +235,17 @@ const styles = StyleSheet.create({
   initials: { ...t.caption, color: color.foreground, fontWeight: "600" },
   badge: { position: "absolute", alignItems: "center", justifyContent: "center", backgroundColor: color.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color.background },
   name: { ...t.calloutStrong, flexShrink: 1 },
+  grow: { flex: 1, minWidth: 0 },
   when: { ...t.footnote, color: color["muted-foreground"] },
   stake: { ...t.footnoteLabel, color: color.foreground },
-  status: { flexDirection: "row", alignItems: "center", gap: 2, borderRadius: 999, paddingHorizontal: space.snug, paddingVertical: 2 },
+  status: { flexDirection: "row", alignItems: "center", gap: 2, borderRadius: 999, paddingHorizontal: space.snug, paddingVertical: 2, flexShrink: 0 },
   statusText: { ...t.captionStrong },
-  pick: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: space.snug },
+  pick: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: space.snug },
   pickText: { flex: 1, minWidth: 0, gap: 2 },
-  line: { ...t.bodyStrong, fontSize: fs.title, lineHeight: fs.title + 4 },
-  odds: { alignItems: "flex-end" },
+  odds: { alignItems: "flex-end", flexShrink: 0 },
   oddsCap: { ...cap, color: color["muted-foreground"] },
-  oddsValue: { ...dStrong.title, fontSize: fs.stat, lineHeight: fs.stat + 2 },
   text: { ...t.callout, color: color["muted-foreground"], backgroundColor: tint.white(0.04), borderRadius: radius.control, padding: space.snug },
   result: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, paddingTop: space.snug },
-  pnl: { ...dStrong.body },
   tipster: { width: 160, ...surface.card, padding: space.snug, gap: space.snug, borderWidth: 1, borderColor: color.hairline },
   tipsterOn: { borderColor: color.primary, backgroundColor: tint.primary(0.1) },
   tipsterHead: { flexDirection: "row", alignItems: "center", gap: space.snug },

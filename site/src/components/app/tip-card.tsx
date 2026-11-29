@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
+import { tipPosted, tipStake, tipTitle } from "@cricket/engine/tip-label.js";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SourceMark } from "@/components/app/source-mark";
 import { Badge } from "@/components/ui/badge";
@@ -62,35 +64,6 @@ function when(iso: string) {
   return new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
-const MATCH_MARKETS: Record<string, string> = {
-  match_total_boundaries: "Match boundaries",
-  match_total_fours: "Match fours",
-  match_total_sixes: "Match sixes",
-  match_total_impact_overs: "Match impact overs",
-};
-
-function pickLine(t: TipRow) {
-  if (t.kind === "prop" && t.line != null && t.side) {
-    const who = t.player_name || "Player";
-    return `${who} ${t.side} ${t.line}${t.stat ? ` ${t.stat}` : ""}`;
-  }
-  if (t.kind === "fancy" && t.line != null && t.side) {
-    if (t.market === "match_winner") return `${t.team || "Team"} to win`;
-    if (t.market === "match_draw") return "Draw";
-    const label = (t.market && MATCH_MARKETS[t.market]) || t.team || t.market || "Total";
-    return `${label} ${t.side} ${t.line}`;
-  }
-  return null;
-}
-
-function stakeLabel(t: TipRow) {
-  const action = t.action === "lay" ? "Lay" : "Back";
-  const u = t.units != null && Number.isFinite(Number(t.units)) ? Number(t.units) : 1;
-  const bits = [`${action} ${u}u`];
-  if (t.odds != null) bits.push(`@ ${Number(t.odds).toFixed(2)}`);
-  return bits.join(" ");
-}
-
 function initials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return "?";
@@ -143,58 +116,61 @@ export function TipStatus({ status }: { status: string }) {
   return <Badge variant="secondary" className="text-muted-foreground">{label}</Badge>;
 }
 
-/** One tipster tip in the Tips feed: who and when, the pick with its price, and (once settled) the result and units. */
-export function TipCard({ tip, onOpen }: { tip: TipRow; onOpen?: () => void }) {
-  const line = pickLine(tip);
+/** One tipster tip in the Tips feed: who and when, the pick with its price, the tipster's own words, and (once settled) the result and units. `index` staggers the first rows in. */
+export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => void; index?: number }) {
+  const calm = useReducedMotion();
+  const title = tipTitle(tip);
+  const posted = tipPosted(tip);
   const name = tip.tipster_name || tip.tipster_key;
   const settled = SETTLED.includes(tip.status);
   const pnl = tip.pnl_u != null && settled ? Number(tip.pnl_u) : null;
   const linked = Boolean(tip.player_id);
   const body = (
-    <Card className={cn("gap-snug rounded-2xl border-0 bg-card p-inset py-inset shadow-none ring-1 ring-hairline transition-colors", linked && "group-hover:bg-surface-raised")}>
+    <Card className={cn("min-w-0 gap-snug rounded-2xl border-0 bg-card p-inset py-inset shadow-none ring-1 ring-hairline transition-colors", linked && "group-hover:bg-surface-raised")}>
       <header className="flex items-center gap-snug">
         <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size="sm" />
         <div className="flex min-w-0 flex-1 flex-col">
           <p className="truncate text-callout font-emphasis">{name}</p>
           <p className="truncate text-footnote text-muted-foreground tabular-nums">{tip.source === "twitter" ? "X" : "Telegram"} · {when(tip.posted_at)}</p>
         </div>
-        <TipStatus status={tip.status} />
+        <div className="shrink-0"><TipStatus status={tip.status} /></div>
       </header>
-      {line ? (
-        <div className="flex items-end justify-between gap-snug">
-          <div className="flex min-w-0 flex-col gap-hair">
-            <p className="text-title font-emphasis leading-tight first-letter:uppercase">{line}</p>
+      {title ? (
+        <div className="flex items-start justify-between gap-snug">
+          <div className="flex min-w-0 flex-1 flex-col gap-hair">
+            <p className="line-clamp-2 break-words text-body font-emphasis leading-snug" title={title}>{title}</p>
+            {posted ? <p className="truncate text-footnote text-muted-foreground" title={posted}>“{posted}”</p> : null}
             <p className="truncate text-footnote text-muted-foreground">
-              <span className="font-label text-foreground">{tip.action === "lay" ? "Lay" : "Back"} {tip.units != null && Number.isFinite(Number(tip.units)) ? Number(tip.units) : 1}u</span>
+              <span className="font-label text-foreground">{tipStake(tip)}</span>
               {tip.match_key ? <> · {tip.match_key}</> : null}
             </p>
           </div>
           {tip.odds != null ? (
             <div className="flex shrink-0 flex-col items-end">
               <span className="label-cap text-caption text-muted-foreground">Odds</span>
-              <span className="font-condensed text-stat font-emphasis leading-none tabular-nums">{Number(tip.odds).toFixed(2)}</span>
+              <span className="font-condensed text-title font-emphasis leading-none tabular-nums">{Number(tip.odds).toFixed(2)}</span>
             </div>
           ) : null}
         </div>
       ) : tip.text ? (
-        <p className="line-clamp-3 rounded-xl bg-secondary/60 px-snug py-snug text-callout text-muted-foreground">{tip.text}</p>
+        <p className="line-clamp-3 break-words rounded-xl bg-secondary/60 px-snug py-snug text-callout text-muted-foreground">{tip.text}</p>
       ) : null}
       {settled && (tip.result_value != null || pnl != null) ? (
-        <footer className="flex items-center justify-between border-t border-hairline pt-snug text-callout">
-          <span className="text-muted-foreground">{tip.result_value != null ? <>Result <b className="font-label text-foreground tabular-nums">{tip.result_value}</b></> : "Settled"}</span>
-          {pnl != null ? <span className={cn("font-emphasis tabular-nums", pnl > 0 ? "text-primary" : pnl < 0 ? "text-miss" : "text-muted-foreground")}>{units(pnl)}</span> : null}
+        <footer className="flex items-center justify-between gap-snug border-t border-hairline pt-snug text-callout">
+          <span className="min-w-0 truncate text-muted-foreground">{tip.result_value != null ? <>Result <b className="font-label text-foreground tabular-nums">{tip.result_value}</b></> : "Settled"}</span>
+          {pnl != null ? <span className={cn("shrink-0 font-emphasis tabular-nums", pnl > 0 ? "text-primary" : pnl < 0 ? "text-miss" : "text-muted-foreground")}>{units(pnl)}</span> : null}
         </footer>
       ) : null}
     </Card>
   );
-  if (linked) {
-    return (
-      <Link to={`/player/${encodeURIComponent(tip.player_id as string)}`} onClick={onOpen} className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        {body}
-      </Link>
-    );
-  }
-  return <div onClick={onOpen}>{body}</div>;
+  const inner = linked ? (
+    <Link to={`/player/${encodeURIComponent(tip.player_id as string)}`} onClick={onOpen} className="group block rounded-2xl outline-none transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99]">
+      {body}
+    </Link>
+  ) : <div onClick={onOpen}>{body}</div>;
+  // Only the first screenful rises in (a short stagger); a card further down just appears, so a long feed costs no animation work.
+  if (calm || index == null || index > 7) return inner;
+  return <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.03, duration: 0.28, ease: [0.23, 1, 0.32, 1] }}>{inner}</motion.div>;
 }
 
 /** Tipster record card for the Tips rail: face, name, W–L, hit rate and units. Selecting it filters the feed; the same card with no key is "All tipsters". */

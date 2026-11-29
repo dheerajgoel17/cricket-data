@@ -1,0 +1,58 @@
+// How a tip reads on a card, in one place for the site and the app: the pick as a short title ("PAK A 1st inns fours over 19.5"), and the tipster's own words
+// ("PAK A 20 Over Runs 214 Yes") so a normalised line never stands alone. Pure; no DOM.
+
+const STAT = { runs: "runs", fours: "fours", sixes: "sixes", wickets: "wickets", runs_conceded: "runs conceded", balls: "balls", balls_bowled: "balls bowled", catches: "catches" };
+const TEAM_STAT = { team_total_runs: "runs", team_total_fours: "fours", team_total_sixes: "sixes" };
+const MATCH = {
+  match_total_boundaries: "Match boundaries",
+  match_total_fours: "Match fours",
+  match_total_sixes: "Match sixes",
+  match_total_impact_overs: "Match impact overs",
+  match_total_highest_over: "Highest over in the match",
+  match_total_bowler_runs: "Most runs by one bowler",
+};
+const INNINGS = { 1: "1st inns", 2: "2nd inns" };
+
+const upper = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+const num = (n) => (Number.isInteger(n) ? String(n) : String(+n.toFixed(2)));
+
+/** The pick as one short line, or null when the tip has no readable pick (the card then shows the post's text). */
+export function tipTitle(t) {
+  if (!t || t.line == null || !t.side) return null;
+  const end = `${t.side} ${num(Number(t.line))}`;
+  if (t.kind === "prop") return upper(`${t.player_name || "Player"} ${end}${t.stat ? ` ${STAT[t.stat] || t.stat}` : ""}`);
+  if (t.kind !== "fancy") return null;
+  const market = String(t.market || "");
+  if (market === "match_winner") return `${t.team || "Team"} to win`;
+  if (market === "match_draw") return "Draw";
+  if (MATCH[market]) return `${MATCH[market]} ${end}`;
+  const team = t.team || "Team";
+  const inn = INNINGS[t.inn] ? `${INNINGS[t.inn]} ` : "";
+  if (TEAM_STAT[market]) return upper(`${team} ${inn}${TEAM_STAT[market]} ${end}`);
+  const session = /^overs_(\d+)(?:_bf)?$/.exec(market);
+  if (session) return upper(`${team} ${inn}${session[1]} over runs ${end}`);
+  return upper(`${t.team || market || "Total"} ${end}`);
+}
+
+const NOISE = /\s*(?:\bbet\s+)?available\s+at\b.*$/i;
+
+/**
+ * What the tipster wrote, trimmed to the pick: the first lines of the post up to the "Available at …" line or the hashtags, with links and marks removed. Empty for a slip's
+ * screen text or when it only repeats the title. At most 90 characters.
+ */
+export function tipPosted(t) {
+  const raw = String(t?.text || "");
+  if (!raw || /select match|show details|stakes\s+(?:total|\d)|\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost)/i.test(raw)) return "";
+  const head = raw.split(/\n\s*(?:available at\b|bet available|#)/i)[0];
+  const line = head.replace(/https?:\/\/\S+/g, " ").replace(NOISE, "").replace(/[✅🔻✴️❌✅️•]/gu, " ").replace(/\s+/g, " ").trim();
+  if (!line || line.length < 4) return "";
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9.]/g, "");
+  if (norm(line) === norm(tipTitle(t) || "")) return "";
+  return line.length > 90 ? `${line.slice(0, 89).trimEnd()}…` : line;
+}
+
+/** "Back 1u" / "Lay 2u": units are the stake for a back and the liability for a lay. */
+export function tipStake(t) {
+  const u = t?.units != null && Number.isFinite(Number(t.units)) && Number(t.units) > 0 ? Number(t.units) : 1;
+  return `${t?.action === "lay" ? "Lay" : "Back"} ${num(u)}u`;
+}
