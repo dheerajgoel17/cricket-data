@@ -40,12 +40,22 @@ function when(iso: string) {
   return new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
+const MATCH_MARKETS: Record<string, string> = {
+  match_total_boundaries: "Match boundaries",
+  match_total_fours: "Match fours",
+  match_total_sixes: "Match sixes",
+  match_total_impact_overs: "Match impact overs",
+};
+
 function pickLine(tip: TipRow) {
   if (tip.kind === "prop" && tip.line != null && tip.side) {
     return `${tip.player_name || "Player"} ${tip.side} ${tip.line}${tip.stat ? ` ${tip.stat}` : ""}`;
   }
   if (tip.kind === "fancy" && tip.line != null && tip.side) {
-    return `${tip.team || tip.market || "Total"} ${tip.side} ${tip.line}`;
+    if (tip.market === "match_winner") return `${tip.team || "Team"} to win`;
+    if (tip.market === "match_draw") return "Draw";
+    const label = (tip.market && MATCH_MARKETS[tip.market]) || tip.team || tip.market || "Total";
+    return `${label} ${tip.side} ${tip.line}`;
   }
   return null;
 }

@@ -111,7 +111,6 @@ test("Telegram exchange Yes and Not follow a labelled fancy line", () => {
   assert.deepEqual([yes.intent, yes.team, yes.market, yes.side, yes.line], ["tip", "ADKR", "overs_20", "over", 213]);
   const no = parseTipText("PAK A total fours 20 Not");
   assert.deepEqual([no.team, no.market, no.side, no.line], ["PAK A", "team_total_fours", "under", 20]);
-  assert.equal(parseTipText("AUS Backed @ 2.1"), null);
   for (const [wording, side] of [["Yes 213", "over"], ["No 213", "under"], ["213 Over", "over"],
     ["213 Under", "under"], ["Not over 213", "under"]]) {
     const pick = parseTipText(`ADKR 20 Over Runs ${wording}`);
@@ -132,4 +131,17 @@ test("total match boundaries parse with cleaned match names", () => {
   const got = parseTipText("NZ v IND 5th ODI\n\n#PreMatch\n\nTotal Match Boundaries\n\n63 Yes ✅\n\nAvailable at the book\n\nThreats: Siraj");
   assert.deepEqual([got.kind, got.market, got.side, got.line, got.team, got.match_a, got.match_b],
     ["fancy", "match_total_boundaries", "over", 63, "", "NZ", "IND"]);
+});
+
+test("impact overs parse as a match total", () => {
+  const got = parseTipText("SS W v MS W\n\n#PreMatch\n\nTotal Match Impact Overs\n\n13 Yes ✅\n\nAvailable at the book");
+  assert.deepEqual([got.market, got.side, got.line], ["match_total_impact_overs", "over", 13]);
+});
+
+test("match winner and draw picks parse as back or lay on a 0.5 line", () => {
+  const a = parseTipText("AUS Backed @ 2.1\n\nAvailable at the book");
+  assert.deepEqual([a.market, a.team, a.side, a.line, a.action, a.odds], ["match_winner", "AUS", "over", 0.5, "back", 2.1]);
+  const b = parseTipText("Draw Laid @ 2.4\n\n#NZvIND");
+  assert.deepEqual([b.market, b.team, b.side, b.action, b.odds], ["match_draw", "", "under", "lay", 2.4]);
+  assert.equal(parseTipText("Netherlands W backed @ Evens #NEDvSCO").odds, 2);
 });

@@ -83,7 +83,6 @@ def test_telegram_exchange_side_follows_labelled_line():
     )
     no = parse_tip_text("PAK A total fours 20 Not")
     assert (no["team"], no["market"], no["side"], no["line"]) == ("PAK A", "team_total_fours", "under", 20)
-    assert parse_tip_text("AUS Backed @ 2.1") is None
     for wording, side in (("Yes 213", "over"), ("No 213", "under"), ("213 Over", "over"),
                           ("213 Under", "under"), ("Not over 213", "under")):
         pick = parse_tip_text(f"ADKR 20 Over Runs {wording}")
@@ -97,7 +96,6 @@ def test_real_channel_shapes_innings_totals_and_to_score():
     assert (got["team"], got["market"], got["inn"], got["side"], got["line"]) == ("IND", "team_total_runs", 1, "over", 579)
     got = parse_tip_text("Backed NZ to Score 309 Yes in 50 Overs ✅")
     assert (got["team"], got["market"], got["side"], got["line"], got["intent"]) == ("NZ", "overs_50", "over", 309, "tip")
-    assert parse_tip_text("Draw Laid @ 2.4\n\n#NZvIND") is None
 
 
 def test_total_match_boundaries_parse_and_clean_match_names():
@@ -106,3 +104,20 @@ def test_total_match_boundaries_parse_and_clean_match_names():
     assert (got["match_a"], got["match_b"]) == ("NZ", "IND")
     got = parse_tip_text("SS W v MS W #PreMatch Total Match Fours Under 30.5")
     assert (got["market"], got["side"], got["line"]) == ("match_total_fours", "under", 30.5)
+
+
+def test_impact_overs_market():
+    got = parse_tip_text("SS W v MS W\n\n#PreMatch\n\nTotal Match Impact Overs\n\n13 Yes ✅\n\nAvailable at the book")
+    assert (got["market"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("match_total_impact_overs", "over", 13, "SS W", "MS W")
+
+
+def test_match_winner_and_draw_back_lay():
+    got = parse_tip_text("AUS Backed @ 2.1\n\nAvailable at the book")
+    assert (got["kind"], got["market"], got["team"], got["side"], got["line"], got["action"], got["odds"]) == (
+        "fancy", "match_winner", "AUS", "over", 0.5, "back", 2.1)
+    got = parse_tip_text("Draw Laid @ 2.4\n\n#NZvIND")
+    assert (got["market"], got["team"], got["side"], got["action"], got["odds"]) == ("match_draw", "", "under", "lay", 2.4)
+    got = parse_tip_text("Netherlands W backed @ Evens #NEDvSCO")
+    assert (got["team"], got["odds"], got["action"]) == ("Netherlands W", 2.0, "back")
+    assert parse_tip_text("Draw backed again @ 8.6")["odds"] == 8.6
+    assert parse_tip_text("Backed NZ to Score 309 Yes in 50 Overs ✅")["market"] == "overs_50"  # still a fancy line

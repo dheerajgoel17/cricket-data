@@ -118,6 +118,21 @@ _WOMEN = re.compile(r"\bwomen'?s?\b|\(w\)|\sw$", re.I)
 _FANCY = {"team_total_runs": "runs", "team_total_fours": "fours", "team_total_sixes": "sixes"}
 
 
+def _code_hit(name: str, side: str) -> bool:
+    """A channel's team code (AUS, SA, MS W) against a full side name, by initials or leading letters."""
+    code = re.sub(r"[^A-Za-z]", "", name)
+    if not (2 <= len(code) <= 6 and re.fullmatch(r"[A-Z ]+", name.strip())):
+        return False
+    words = re.findall(r"[A-Za-z]+", side)
+    if not words:
+        return False
+    initials = "".join(w[0] for w in words).upper()
+    return code == initials or (len(code) >= 3 and words[0].upper().startswith(code))
+
+
+_HASH_VS = re.compile(r"#([A-Za-z]{2,6})v([A-Za-z]{2,6})\b")
+
+
 def _team_match(name: str, sides: tuple[str, str], female: bool) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
@@ -127,7 +142,7 @@ def _team_match(name: str, sides: tuple[str, str], female: bool) -> str | None:
         s for s in sides if alike(name, s) or (
             re.fullmatch(r"[A-Z]{2}", name)
             and "".join(word[0] for word in re.findall(r"[A-Za-z]+", _WOMEN.sub("", s))).upper() == name
-        )
+        ) or _code_hit(name, s)
     ]
     return hits[0] if len(hits) == 1 else None
 
@@ -248,17 +263,53 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
     return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
 
 
+def _impact_overs(innings: list[dict], bpo: int) -> int | None:
+    """Overs with 10 or more runs across the match. Needs every innings' over-by-over tape; an unfinished
+    last over that already holds 10 runs is ambiguous, so it stays open."""
+    count = 0
+    for row in innings:
+        cum = row.get("ov")
+        if not cum or len(cum) != row["balls"] // bpo:
+            return None
+        prev = 0
+        for total in cum:
+            count += total - prev >= 10
+            prev = total
+        if row["balls"] % bpo and row["runs"] - prev >= 10:
+            return None
+    return count
+
+
 def _match_total(m: dict, stat: str) -> tuple[Any, bool]:
     innings = m.get("innings") or []
     if not innings or m.get("incomplete"):
         return None, False
     if not qualifies(m):
         return None, True
+    if stat == "impact_overs":
+        return _impact_overs(innings, m["bpo"]), False
     fours, sixes = (sum(i.get(k) for i in innings) if all(i.get(k) is not None for i in innings) else None
                     for k in ("f4", "f6"))
     if fours is None or sixes is None:
         return None, False
     return {"boundaries": fours + sixes, "fours": fours, "sixes": sixes}[stat], False
+
+
+def _draw_matches(tip: dict, matches: list[dict]) -> list[tuple[dict, str | None, dict | None]]:
+    """Matches on the post's days whose two sides both resolve from the post's #AAAvBBB codes."""
+    found = _HASH_VS.search(tip.get("text") or "")
+    if not found:
+        return []
+    days, hits = _match_days(tip), []
+    for m in matches:
+        if m["date"] not in days:
+            continue
+        sides = m["team_a"], m["team_b"]
+        female = m.get("gender") == "female"
+        a, b = (_team_match(code.upper(), sides, female) for code in found.groups())
+        if a and b and a != b:
+            hits.append((m, None, None))
+    return hits
 
 
 def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) -> dict | None:
@@ -309,13 +360,26 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         parsed = parse_tip_text(tip.get("text") or "") or {}
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
-    mtotal = re.fullmatch(r"match_total_(boundaries|fours|sixes)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    value, voided, resolved = None, False, {}
+    mtotal = re.fullmatch(r"match_total_(boundaries|fours|sixes|impact_overs)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     hits = _matches(tip, matches, index, team, player, pid) if team else []
     if mtotal:
         hits = _matches(tip, matches, index, "", "", "")
-    value, voided, resolved = None, False, {}
+    wmarket = str(tip.get("market") or "") if tip["kind"] == "fancy" and tip.get("market") in ("match_winner", "match_draw") else ""
+    if wmarket:
+        hits = _matches(tip, matches, index, tip.get("team") or "", "", "") if wmarket == "match_winner" else \
+            (_matches(tip, matches, index, "", "", "") if tip.get("match_a") and tip.get("match_b") else _draw_matches(tip, matches))
+        if wmarket == "match_winner":  # a code like AUS carries no women's tag unless the channel wrote one
+            hits = [h for h in hits if bool(_WOMEN.search(tip.get("team") or "")) == (h[0].get("gender") == "female")]
+        if len(hits) == 1 and hits[0][0].get("result") in ("win", "draw"):
+            match, side, _ = hits[0]
+            if wmarket == "match_draw":
+                value = int(match["result"] == "draw")
+            else:
+                value = int(match["result"] == "win" and archive.team_key(match.get("winner")) == archive.team_key(side))
+            resolved = {"kind": "fancy", "team": side or "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": wmarket}
     arc = None
-    if len(hits) == 1 and scorecard and hits[0][0].get("result") in ("win", "tie", "draw"):
+    if value is None and not wmarket and len(hits) == 1 and scorecard and hits[0][0].get("result") in ("win", "tie", "draw"):
         match, side, arc = hits[0]
         score = scorecard(match)
         if score and mtotal:

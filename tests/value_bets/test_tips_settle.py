@@ -108,3 +108,48 @@ def test_total_match_boundaries_sum_both_innings_and_void_when_shortened():
     assert settle_one({**tip, "line": 22.5}, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"
     short = card(innings("North Stars", 60, balls=60, f4=6, f6=2), innings("South", 55, balls=60, f4=5, f6=1), dls=1)
     assert settle_one(tip, [], [MATCH], scorecard=lambda _: short)["status"] == "void"
+
+
+def test_impact_overs_count_double_digit_overs_across_innings():
+    tip = {**TIP, "side": "over", "line": 4.5, "market": "match_total_impact_overs", "match_a": "North Stars", "match_b": "South",
+           "text": "North Stars v South #PreMatch Total Match Impact Overs 4.5 Yes ✅"}
+    # North Stars per over 12, 8, 14, 6 (two impact overs); South 10, 9, 11, 10 (three) -> 5 in the match
+    first = innings("North Stars", 40, balls=24, ov=[12, 20, 34, 40])
+    second = innings("South", 40, balls=24, ov=[10, 19, 30, 40])
+    score = {**card(first, second), "overs": 4}
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"]) == (5, "won")
+    assert settle_one({**tip, "line": 5}, [], [MATCH], scorecard=lambda _: score)["status"] == "push"
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**card(innings("North Stars", 40, balls=24), second), "overs": 4}) is None  # no tape
+    partial = innings("South", 52, balls=27, ov=[10, 19, 30, 40])  # unfinished 5th over already holds 12
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**card(first, partial), "overs": 4}) is None
+
+
+def _winner_tip(text, **kw):
+    return {**TIP, "kind": "fancy", "side": "over", "line": 0.5, "odds": 2.1, "units": 1, "text": text, **kw}
+
+
+def test_match_winner_back_and_lay_from_the_result():
+    men = {"date": DAY, "team_a": "Australia", "team_b": "England", "result": "win", "winner": "Australia", "gender": "male"}
+    back = _winner_tip("AUS Backed @ 2.1", market="match_winner", team="AUS")
+    got = settle_one(back, [], [men])
+    assert (got["status"], got["result_value"], got["pnl_u"], got["team"], got["match_key"]) == ("won", 1, 1.1, "Australia", "Australia vs England")
+    lost = settle_one(_winner_tip("ENG Backed @ 2.1", market="match_winner", team="ENG"), [], [men])
+    assert (lost["status"], lost["pnl_u"]) == ("lost", -1)
+    lay = settle_one(_winner_tip("ENG Laid @ 2.0", market="match_winner", team="ENG", side="under", action="lay", odds=2.0, units=3), [], [men])
+    assert (lay["status"], lay["pnl_u"]) == ("won", 3)  # liability 3 at 2.0 -> stake 3
+    assert settle_one(back, [], [{**men, "result": "tie"}]) is None            # super over unknown: stays open
+    assert settle_one(back, [], [{**men, "gender": "female"}]) is None         # AUS without W is not the women's match
+    assert settle_one(back, [], [men, {**men, "team_b": "Pakistan", "winner": "Pakistan"}]) is None  # ambiguous
+
+
+def test_draw_market_uses_hashtag_codes_and_the_test_result():
+    test = {"date": DAY, "team_a": "New Zealand", "team_b": "India", "result": "draw", "winner": None, "gender": "male"}
+    draw = _winner_tip("Draw Laid @ 2.4\n\n#NZvIND", market="match_draw", team="", side="under", action="lay", odds=2.4, units=2)
+    got = settle_one(draw, [], [test])
+    assert (got["status"], got["result_value"], got["pnl_u"]) == ("lost", 1, -2)  # laid the draw and it drew
+    won = {**test, "result": "win", "winner": "India"}
+    assert settle_one(draw, [], [won])["status"] == "won"
+    assert settle_one({**draw, "text": "Draw Laid @ 2.4"}, [], [test]) is None  # no way to tell which match
+    back_team = settle_one(_winner_tip("IND Backed @ 3", market="match_winner", team="IND", odds=3.0), [], [test])
+    assert (back_team["status"], back_team["pnl_u"]) == ("lost", -1)  # a draw loses a team-winner bet

@@ -60,13 +60,23 @@ function when(iso: string) {
   return new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
+const MATCH_MARKETS: Record<string, string> = {
+  match_total_boundaries: "Match boundaries",
+  match_total_fours: "Match fours",
+  match_total_sixes: "Match sixes",
+  match_total_impact_overs: "Match impact overs",
+};
+
 function pickLine(t: TipRow) {
   if (t.kind === "prop" && t.line != null && t.side) {
     const who = t.player_name || "Player";
     return `${who} ${t.side} ${t.line}${t.stat ? ` ${t.stat}` : ""}`;
   }
   if (t.kind === "fancy" && t.line != null && t.side) {
-    return `${t.team || t.market || "Total"} ${t.side} ${t.line}`;
+    if (t.market === "match_winner") return `${t.team || "Team"} to win`;
+    if (t.market === "match_draw") return "Draw";
+    const label = (t.market && MATCH_MARKETS[t.market]) || t.team || t.market || "Total";
+    return `${label} ${t.side} ${t.line}`;
   }
   return null;
 }
