@@ -100,7 +100,7 @@ async def _fetch_async(
                 batch = list(messages or [])
                 if not batch:
                     break
-                from . import tips_ocr
+                from . import tips_ocr, tips_parse
 
                 for msg in batch:
                     mid = int(getattr(msg, "id", 0) or 0)
@@ -111,11 +111,15 @@ async def _fetch_async(
                         break
                     if mid <= after:
                         continue
-                    ocr = ""
-                    if getattr(msg, "photo", None):
-                        ocr = await tips_ocr.ocr_telethon_message(client, msg)
-                    text = tips_ocr.merge_caption_ocr(caption, ocr)
-                    if not text:
+                    photo = bool(getattr(msg, "photo", None))
+                    pick = tips_parse.parse_tip_text(caption)
+                    if (pick and pick.get("intent") == "tip") or tips_parse.is_position_update(caption):
+                        # OCR often contains account controls or old lines alongside a valid caption.
+                        text = caption
+                    else:
+                        ocr = await tips_ocr.ocr_telethon_message(client, msg) if photo else ""
+                        text = tips_ocr.merge_caption_ocr(caption, ocr)
+                    if not text and not photo:
                         continue
                     row = {
                         "tipster_key": tipster_key,
@@ -124,6 +128,7 @@ async def _fetch_async(
                         "id": mid,
                         "reply_to": getattr(msg, "reply_to_msg_id", None),
                         "text": text,
+                        "has_photo": photo,
                         "posted_at": date.isoformat() if date else "",
                         "url": "",
                     }

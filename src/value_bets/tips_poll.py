@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -152,6 +153,7 @@ def collect(
     since: datetime | None = None,
     diagnostics: dict[str, Any] | None = None,
     avatars: bool = True,
+    telegram_only: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     tips: list[dict[str, Any]] = []
     diagnostics = diagnostics if diagnostics is not None else {}
@@ -216,11 +218,17 @@ def collect(
                 avatar=str(p.get("avatar") or ""),
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
+            audit = diagnostics[f"telegram:{owner['tipster_key']}"]
+            if p.get("has_photo"):
+                category = "readable_photo_posts" if p.get("text") else "unreadable_photo_posts"
+                audit[category] = audit.get(category, 0) + 1
+            if not row and re.search(r"\b(?:over|under|fours?|sixes?|wickets?|innings|session)\b", p.get("text") or "", re.I):
+                audit["not_published_with_market_terms"] = audit.get("not_published_with_market_terms", 0) + 1
             if row:
                 tips.append(row)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
-    for t in tipsters:
+    for t in ([] if telegram_only else tipsters):
         handle = str(t.get("x_handle") or t.get("twitter") or "").lstrip("@")
         if not handle:
             continue
@@ -266,12 +274,13 @@ def run(
     config: Path = DEFAULT_CONFIG,
     state_path: Path = DEFAULT_STATE,
     dry_run: bool = False,
+    telegram_only: bool = False,
     since: datetime | None = None,
 ) -> dict[str, Any]:
     tipsters = load_tipsters(config)
     state = load_state(state_path)
     sources: dict[str, Any] = {}
-    tips, new_state = collect(tipsters, state, since=since, diagnostics=sources, avatars=not dry_run)
+    tips, new_state = collect(tipsters, state, since=since, diagnostics=sources, avatars=not dry_run, telegram_only=telegram_only)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
     if since:
         result["since"] = since.isoformat()
@@ -294,6 +303,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     ap.add_argument("--state", type=Path, default=DEFAULT_STATE)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--telegram-only", action="store_true")
     ap.add_argument(
         "--since",
         default="",
@@ -301,7 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = ap.parse_args(argv)
     since = parse_since(args.since or None)
-    out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, since=since)
+    out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, telegram_only=args.telegram_only, since=since)
     print(json.dumps(out, indent=2))
     return 0 if out.get("ok") or out.get("dry_run") or out.get("collected") == 0 else 1
 

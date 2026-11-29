@@ -16,6 +16,10 @@ on:
         description: "Report source coverage without publishing tips or advancing cursors."
         type: boolean
         default: false
+      telegram_only:
+        description: "Check Telegram channels only."
+        type: boolean
+        default: false
   pull_request:
     paths:
       - "src/value_bets/tips_*.py"
@@ -58,10 +62,12 @@ jobs:
       - name: Poll tipsters
         env:
           TIPS_SINCE: ${{ inputs.since || '' }}
+          TIPS_TELEGRAM_ONLY: ${{ inputs.telegram_only }}
           TIPS_DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
         run: |
           args=()
           if [ "$TIPS_DRY_RUN" = true ]; then args+=(--dry-run); fi
+          if [ "$TIPS_TELEGRAM_ONLY" = true ]; then args+=(--telegram-only); fi
           if [ -n "$TIPS_SINCE" ]; then args+=(--since "$TIPS_SINCE"); fi
           python -m value_bets.tips_poll "${args[@]}"
       - name: Base archive cache date

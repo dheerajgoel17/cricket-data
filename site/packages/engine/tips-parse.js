@@ -157,7 +157,17 @@ export function parseTipText(text) {
 
   const prop = /([A-Za-z][A-Za-z .'-]{1,40}?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?/i.exec(raw);
   let pick = null;
-  if (prop) {
+  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total)\s*[:–—-]?\s*(?<side>over|under|o|u)\s+(?<line>\d+(?:\.\d+)?)(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  if (labelled) {
+    const overs = Number(labelled.overs || 0);
+    pick = {
+      kind: "fancy", team: cleanName(labelled.team),
+      market: overs ? `overs_${overs}` : `team_total_${(labelled.stat || "runs").toLowerCase()}`,
+      inn: Number(labelled.inn || 0), side: normSide(labelled.side), line: Number(labelled.line),
+      ...stakeBits, ...matchBits,
+    };
+  }
+  if (!pick && prop) {
     const side = normSide(prop[2]);
     const line = Number(prop[3]);
     const hasStat = !!prop[4];

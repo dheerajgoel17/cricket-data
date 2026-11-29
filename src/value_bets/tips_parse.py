@@ -28,6 +28,13 @@ _PROP = re.compile(
     r"(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?",
     re.I,
 )
+_TEAM_MARKET = re.compile(
+    r"^(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+"
+    r"(?:(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?"
+    r"(?:(?P<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?P<stat>runs|fours|sixes)|innings\s+total)"
+    r"\s*[:–—-]?\s*(?P<side>over|under|o|u)\s+(?P<line>\d+(?:\.\d+)?)"
+    r"(?=$|[\s✅🔻@])", re.I,
+)
 _FANCY_NAME = re.compile(r"\b(total|team|innings|fancy|session|overs?)\b", re.I)
 _RESULTISH = re.compile(
     r"\b(won|wins|winning|lost|loss|lose|losing|done|booked|cashed?\s*out|"
@@ -190,8 +197,16 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         stake_bits["liability_u"] = units
 
     pick: dict[str, Any] | None = None
+    labelled = _TEAM_MARKET.match(raw)
+    if labelled:
+        overs = int(labelled["overs"] or 0)
+        stat = (labelled["stat"] or "runs").lower()
+        pick = {"kind": "fancy", "team": _clean(labelled["team"]),
+                "market": f"overs_{overs}" if overs else f"team_total_{stat}",
+                "inn": int(labelled["inn"] or 0), "side": _side(labelled["side"]),
+                "line": float(labelled["line"]), **stake_bits, **match_bits}
     prop = _PROP.search(raw)
-    if prop:
+    if not pick and prop:
         side = _side(prop.group(2))
         line = float(prop.group(3))
         has_stat = bool(prop.group(4))

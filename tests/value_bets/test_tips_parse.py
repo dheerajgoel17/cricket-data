@@ -67,3 +67,10 @@ def test_partial_position_changes_are_not_full_closes():
     for text in ("Book half at 1.34", "Reduce the liability", "Add 2u at 1.50"):
         assert is_position_update(text)
         assert cashout_odds(text) is None
+
+
+def test_labelled_fancy_markets_keep_team_and_scope():
+    total = parse_tip_text("North Stars Total Fours: Over 10.5")
+    assert (total["team"], total["market"], total["line"]) == ("North Stars", "team_total_fours", 10.5)
+    session = parse_tip_text("North Stars 6 overs runs – Under 42.5")
+    assert (session["team"], session["market"], session["side"]) == ("North Stars", "overs_6", "under")

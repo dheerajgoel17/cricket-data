@@ -98,3 +98,10 @@ test("partial and stake changes remain position updates", () => {
     assert.equal(cashoutOdds(message), null);
   }
 });
+
+test("labelled fancy markets retain the team and scope", () => {
+  const total = parseTipText("North Stars Total Fours: Over 10.5");
+  assert.deepEqual([total.team, total.market, total.line], ["North Stars", "team_total_fours", 10.5]);
+  const session = parseTipText("North Stars 6 overs runs – Under 42.5");
+  assert.deepEqual([session.team, session.market, session.side], ["North Stars", "overs_6", "under"]);
+});
