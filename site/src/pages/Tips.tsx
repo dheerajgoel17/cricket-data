@@ -1,7 +1,9 @@
 import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { LightBulbIcon } from "@heroicons/react/24/outline";
+import type { ReactNode } from "react";
 import { TipCard, TipsterChip } from "@/components/app/tip-card";
+import { SourceMark } from "@/components/app/source-mark";
 import { EmptyState } from "@/components/app/empty-state";
 import { useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
@@ -19,10 +21,19 @@ const STATUS_ITEMS: [string, string][] = [
   ["unparseable", "Text"],
 ];
 
-const SOURCE_ITEMS: [string, string][] = [
+function sourceLabel(mark: "telegram" | "twitter", label: string): ReactNode {
+  return (
+    <span className="inline-flex items-center gap-hair">
+      <SourceMark source={mark} className="size-3.5" />
+      {label}
+    </span>
+  );
+}
+
+const SOURCE_ITEMS: [string, ReactNode][] = [
   ["", "All sources"],
-  ["telegram", "Telegram"],
-  ["twitter", "X"],
+  ["telegram", sourceLabel("telegram", "Telegram")],
+  ["twitter", sourceLabel("twitter", "X")],
 ];
 
 /** Tips: tipster picks from Telegram / X, tracked against results. Stats framing only. */

@@ -12,6 +12,10 @@ test("side outcome and pnl (hand-computed)", () => {
   assert.equal(tipPnlU("won", 1.9), 0.9);
   assert.equal(tipPnlU("lost", 1.9), -1);
   assert.equal(tipPnlU("push", 1.9), 0);
+  // Lay 5u liability @ 1.5 → stake held 10; win +10, lose -5
+  assert.equal(tipPnlU("won", 1.5, { action: "lay", units: 5 }), 10);
+  assert.equal(tipPnlU("lost", 1.5, { action: "lay", units: 5 }), -5);
+  assert.equal(tipPnlU("won", 2, { action: "back", units: 3 }), 3);
 });
 
 test("gradeTip over cleared", () => {
@@ -40,6 +44,8 @@ test("normalize ingest with parse", () => {
   assert.equal(tip.status, "open");
   assert.equal(tip.kind, "prop");
   assert.equal(tip.line, 24.5);
+  assert.equal(tip.action, "back");
+  assert.equal(tip.units, 1);
 });
 
 test("normalize unparseable", () => {
@@ -51,6 +57,19 @@ test("normalize unparseable", () => {
     text: "watch this space",
   }, null);
   assert.equal(tip.status, "unparseable");
+});
+
+test("normalize skips commentary intent", () => {
+  const text = "Won personally today";
+  const out = normalizeIngestTip({
+    id: "tg:c:3",
+    source: "telegram",
+    tipster_key: "alpha",
+    posted_at: "2026-11-29T10:00:00Z",
+    text,
+  }, parseTipText(text));
+  assert.equal(out.skip, true);
+  assert.equal(out.intent, "commentary");
 });
 
 test("tipster aggregates", () => {

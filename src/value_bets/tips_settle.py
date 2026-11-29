@@ -1,4 +1,4 @@
-"""Settle open tipster tips from value_bets/archive player results (flat 1u when odds present)."""
+"""Settle open tipster tips from value_bets/archive player results (back/lay units PnL)."""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,31 @@ from typing import Any
 
 from . import ledger
 from .util import now_utc
+
+
+def tip_pnl_u(status: str, odds, *, action: str = "back", units: float = 1.0) -> float:
+    """Back: units = stake. Lay: units = liability; stake held = liability / (odds - 1)."""
+    u = float(units) if units and float(units) > 0 else 1.0
+    try:
+        o = float(odds) if odds is not None else None
+    except (TypeError, ValueError):
+        o = None
+    odds_ok = o is not None and o >= 1.01
+    if status in ("push", "void"):
+        return 0.0
+    if (action or "back") == "lay":
+        stake = (u / (o - 1.0)) if odds_ok else u
+        if status == "won":
+            return round(stake, 4)
+        if status == "lost":
+            return round(-u, 4)
+        return 0.0
+    if status == "won":
+        return round(u * (o - 1.0), 4) if odds_ok else 0.0
+    if status == "lost":
+        return round(-u, 4)
+    return 0.0
+
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ARCHIVE = ROOT / "value_bets" / "archive"
@@ -105,7 +130,12 @@ def settle_one(tip: dict[str, Any], index: list[dict]) -> dict[str, Any] | None:
     return {
         "status": status,
         "result_value": value,
-        "pnl_u": ledger.pnl_u(status, tip.get("odds")),
+        "pnl_u": tip_pnl_u(
+            status,
+            tip.get("odds"),
+            action=str(tip.get("action") or "back"),
+            units=float(tip.get("units") or 1),
+        ),
         "settled_at": now_utc().isoformat(),
     }
 

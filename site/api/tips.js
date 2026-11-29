@@ -25,7 +25,7 @@ function clampLimit(n) {
 export async function loadTips(query = {}, client = db()) {
   if (!client) return empty({ error: "tips feed is off" });
   const limit = clampLimit(query.limit);
-  const qs = ["select=*", "order=posted_at.desc", `limit=${limit}`];
+  const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc", `limit=${limit}`];
   if (query.tipster) qs.push(`tipster_key=eq.${encodeURIComponent(String(query.tipster))}`);
   if (query.status) qs.push(`status=eq.${encodeURIComponent(String(query.status))}`);
   if (query.source === "telegram" || query.source === "twitter") qs.push(`source=eq.${query.source}`);
@@ -35,7 +35,12 @@ export async function loadTips(query = {}, client = db()) {
     signal: AbortSignal.timeout(FETCH_MS),
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const tips = await r.json();
+  const rawTips = await r.json();
+  const tips = (Array.isArray(rawTips) ? rawTips : []).map((row) => {
+    const { tipsters: join, ...rest } = row || {};
+    const avatar = join && typeof join === "object" ? String(join.avatar || "") : "";
+    return avatar ? { ...rest, tipster_avatar: avatar } : rest;
+  });
 
   // Aggregates over recent settled tips for the same tipsters (wider window).
   const aggQs = "select=tipster_key,tipster_name,status,pnl_u&status=in.(won,lost,push,void)&order=posted_at.desc&limit=2000";
@@ -44,10 +49,23 @@ export async function loadTips(query = {}, client = db()) {
     signal: AbortSignal.timeout(FETCH_MS),
   });
   const settled = ar.ok ? await ar.json() : [];
+  const faces = await fetch(`${client.base}/rest/v1/tipsters?select=tipster_key,avatar,sources`, {
+    headers: { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA },
+    signal: AbortSignal.timeout(FETCH_MS),
+  });
+  const tipsterRows = faces.ok ? await faces.json() : [];
+  const byKey = new Map((Array.isArray(tipsterRows) ? tipsterRows : []).map((t) => [t.tipster_key, t]));
+  const tipsters = tipsterAggregates(settled).map((a) => {
+    const meta = byKey.get(a.tipster_key);
+    if (!meta) return a;
+    const sources = Array.isArray(meta.sources) ? meta.sources : [];
+    const source = sources.includes("twitter") ? "twitter" : sources.includes("telegram") ? "telegram" : "";
+    return { ...a, avatar: meta.avatar || "", source };
+  });
   return {
     asOf: new Date().toISOString(),
-    tips: Array.isArray(tips) ? tips : [],
-    tipsters: tipsterAggregates(settled),
+    tips,
+    tipsters,
   };
 }
 
