@@ -248,6 +248,19 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
     return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
 
 
+def _match_total(m: dict, stat: str) -> tuple[Any, bool]:
+    innings = m.get("innings") or []
+    if not innings or m.get("incomplete"):
+        return None, False
+    if not qualifies(m):
+        return None, True
+    fours, sixes = (sum(i.get(k) for i in innings) if all(i.get(k) is not None for i in innings) else None
+                    for k in ("f4", "f6"))
+    if fours is None or sixes is None:
+        return None, False
+    return {"boundaries": fours + sixes, "fours": fours, "sixes": sixes}[stat], False
+
+
 def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) -> dict | None:
     mid = m["match_id"]
     if base and f"{mid}.json" in base.NameToInfo:
@@ -296,13 +309,20 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         parsed = parse_tip_text(tip.get("text") or "") or {}
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
+    mtotal = re.fullmatch(r"match_total_(boundaries|fours|sixes)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     hits = _matches(tip, matches, index, team, player, pid) if team else []
+    if mtotal:
+        hits = _matches(tip, matches, index, "", "", "")
     value, voided, resolved = None, False, {}
     arc = None
     if len(hits) == 1 and scorecard and hits[0][0].get("result") in ("win", "tie", "draw"):
         match, side, arc = hits[0]
         score = scorecard(match)
-        if score:
+        if score and mtotal:
+            value, voided = _match_total(score, mtotal[1])
+            resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "",
+                        "market": tip["market"]}
+        elif score:
             value, voided = _fancy_value(score, side, stat, inn, overs, bat_first)
             resolved = {"kind": "fancy", "team": side, "inn": inn, "player_id": None, "player_name": "", "stat": "",
                         "market": (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if bat_first else "")}
@@ -408,12 +428,18 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     base, key = sb
     open_tips = list_open(base, key)
     counts: dict[str, int] = {}
+    graded_ids: list[tuple[str, dict]] = []
     for tip_id, patch in settlement_patches(open_tips, archive_root, data_root, base_zip):
+        graded_ids.append((tip_id, patch))
         if not dry_run:
             patch_tip(base, key, tip_id, patch)
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
-    return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts}
+    graded = {tip_id for tip_id, _ in graded_ids}
+    cutoff = now_utc() - timedelta(hours=48)
+    stale = sum(1 for tip in open_tips if tip["id"] not in graded and (parse_ts(tip.get("posted_at")) or now_utc()) < cutoff)
+    return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts,
+            "open_over_48h": stale}
 
 
 def main(argv: list[str] | None = None) -> int:

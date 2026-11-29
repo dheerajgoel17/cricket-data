@@ -118,3 +118,18 @@ test("Telegram exchange Yes and Not follow a labelled fancy line", () => {
     assert.deepEqual([pick.side, pick.line], [side, 213]);
   }
 });
+
+test("real channel shapes: innings totals and to-score lines", () => {
+  const a = parseTipText("SA 1st Inns Runs\n\nUnder 442.5 🔻\n\nAvailable at the book\n\n#SAvBAN");
+  assert.deepEqual([a.team, a.market, a.inn, a.side, a.line], ["SA", "team_total_runs", 1, "under", 442.5]);
+  const b = parseTipText("IND 1st Inns Runs\n\n579 Yes ✅\n\nAvailable at the book\n\n#NZvIND");
+  assert.deepEqual([b.team, b.market, b.inn, b.side, b.line], ["IND", "team_total_runs", 1, "over", 579]);
+  const c = parseTipText("Backed NZ to Score 309 Yes in 50 Overs ✅");
+  assert.deepEqual([c.team, c.market, c.side, c.line, c.intent], ["NZ", "overs_50", "over", 309, "tip"]);
+});
+
+test("total match boundaries parse with cleaned match names", () => {
+  const got = parseTipText("NZ v IND 5th ODI\n\n#PreMatch\n\nTotal Match Boundaries\n\n63 Yes ✅\n\nAvailable at the book\n\nThreats: Siraj");
+  assert.deepEqual([got.kind, got.market, got.side, got.line, got.team, got.match_a, got.match_b],
+    ["fancy", "match_total_boundaries", "over", 63, "", "NZ", "IND"]);
+});

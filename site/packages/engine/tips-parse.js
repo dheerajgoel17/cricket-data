@@ -141,7 +141,7 @@ export function parseTipText(text) {
 
   const vs = /\b([A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+v(?:s\.?|ersus)?\s+([A-Za-z][A-Za-z0-9 .&'-]{1,40})\b/i.exec(raw);
   const match_a = vs ? cleanName(vs[1]) : undefined;
-  const match_b = vs ? cleanName(vs[2]) : undefined;
+  const match_b = vs ? cleanName(vs[2].replace(/\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$/i, "")) : undefined;
 
   // Missing odds → default 1.85 (tipster posts often omit price).
   const oddsOk = extractOdds(raw) ?? 1.85;
@@ -157,17 +157,34 @@ export function parseTipText(text) {
 
   const prop = /([A-Za-z][A-Za-z .'-]{1,40}?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?/i.exec(raw);
   let pick = null;
-  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total)\s*[:–—-]?\s*(?:(?<side>not\s+over|over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>not\s+over|over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
   if (labelled) {
     const overs = Number(labelled.overs || 0);
     const side = (labelled.side ?? labelled.exchangeSide).toLowerCase();
     pick = {
       kind: "fancy", team: cleanName(labelled.team),
       market: overs ? `overs_${overs}` : `team_total_${(labelled.stat || "runs").toLowerCase()}`,
-      inn: Number(labelled.inn || 0),
+      inn: Number(labelled.inn || labelled.inn2 || 0),
       side: ["over", "o", "yes"].includes(side) ? "over" : "under",
       line: Number(labelled.line ?? labelled.exchangeLine),
       ...stakeBits, ...matchBits,
+    };
+  }
+  const scored = /^(?:backed|laid)\s+(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+to\s+score\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\s+in\s+(?<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  if (!pick && scored) {
+    pick = {
+      kind: "fancy", team: cleanName(scored.team), market: `overs_${Number(scored.overs)}`, inn: 0,
+      side: ["yes", "over"].includes(scored.side.toLowerCase()) ? "over" : "under",
+      line: Number(scored.line), ...stakeBits, ...matchBits,
+    };
+  }
+  const mtotal = /\btotal\s+match\s+(?<stat>boundaries|fours|sixes)\s+(?:(?<side>not\s+over|over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  if (!pick && mtotal) {
+    const mside = (mtotal.side ?? mtotal.xside).toLowerCase();
+    pick = {
+      kind: "fancy", team: "", market: `match_total_${mtotal.stat.toLowerCase()}`, inn: 0,
+      side: ["over", "o", "yes"].includes(mside) ? "over" : "under",
+      line: Number(mtotal.line ?? mtotal.xline), ...stakeBits, ...matchBits,
     };
   }
   if (!pick && prop) {

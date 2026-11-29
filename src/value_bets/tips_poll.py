@@ -114,6 +114,12 @@ def _payload(
 ) -> dict[str, Any] | None:
     """Build an ingest row, or None when the post is commentary / non-tip (not tracked)."""
     pick = tips_parse.parse_tip_text(text)
+    if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(text):
+        from . import tips_ai
+
+        recovered = tips_ai.recover_pick(text) if not (pick and pick.get("intent") == "result_update") else None
+        if recovered:
+            pick = recovered
     intent = (pick or {}).get("intent") or "commentary"
     if tips_parse.is_position_update(text):
         return {"id": ext_id, "source": source, "tipster_key": tipster.get("tipster_key") or tipster.get("key") or "unknown",
@@ -302,6 +308,10 @@ def run(
     tips, new_state = collect(tipsters, state, since=since, diagnostics=sources, avatars=not dry_run,
                               telegram_only=telegram_only, audit_posts=posts)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
+    from . import tips_ai
+
+    if tips_ai.enabled():
+        result["ai_recovery"] = tips_ai.usage()
     if posts is not None:
         result["ai_audit"] = tips_audit.audit_posts(posts, endpoint, token)
     if since:
