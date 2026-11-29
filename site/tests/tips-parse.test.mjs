@@ -189,3 +189,8 @@ test("reads Lambi as runs and first innings totals with compact fixture tags", (
   const first = parseTipText("First Innings Total 305 | Not 1.5 Units\nNZvsIND");
   assert.deepEqual([first.market, first.line, first.match_a, first.match_b], ["first_innings_runs", 304.5, "NZ", "IND"]);
 });
+
+test("uses verified image heading for a teamless Lambi caption", () => {
+  const p = parseTipText("Lambi 323 Not 1.5 units\nINDvsUAE\nImage market: first innings - India total");
+  assert.deepEqual([p.team, p.inn, p.line, p.side], ["India", 1, 322.5, "under"]);
+});

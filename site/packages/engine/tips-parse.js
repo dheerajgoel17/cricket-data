@@ -181,11 +181,13 @@ export function parseTipText(text) {
   const runline = /^(?:(?<team>[A-Za-z][A-Za-z .&'-]{0,35}?)\s+)?(?<market>lambi|first innings total)\s+(?<line>\d+(?:\.\d+)?)\s*[|:]?\s+(?<side>yes|no|not|over|under)\b/i.exec(raw)?.groups;
   if (runline) {
     const side = runline.side.toLowerCase();
-    const team = cleanName(runline.team ?? "");
+    const evidence = !runline.team && runline.market.toLowerCase() === "lambi"
+      ? /^Image market:\s*(first|second) innings - ([A-Za-z][A-Za-z .'-]{0,45}) total\s*$/im.exec(text) : null;
+    const team = cleanName(runline.team ?? evidence?.[2] ?? "");
     const market = runline.market.toLowerCase() === "first innings total"
       ? (/\bpremium\b/i.test(raw) ? "first_innings_runs_premium" : "first_innings_runs")
       : team ? "team_total_runs" : "runline";
-    pick = { kind: "fancy", team, market, inn: 0,
+    pick = { kind: "fancy", team, market, inn: evidence ? (evidence[1].toLowerCase() === "first" ? 1 : 2) : 0,
       side: ["yes", "over"].includes(side) ? "over" : "under",
       line: half(side, Number(runline.line)), ...stakeBits, ...matchBits };
   }

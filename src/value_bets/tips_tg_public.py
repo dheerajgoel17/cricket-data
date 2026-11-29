@@ -1,6 +1,7 @@
 """Public Telegram channel preview → posts. Preview base URL from env (never a hardcoded host)."""
 from __future__ import annotations
 
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -36,6 +37,10 @@ class _PreviewParser(HTMLParser):
             self.posts.append(self._cur)
         if not self._cur:
             return
+        if tag == "a" and "tgme_widget_message_photo_wrap" in cls.split():
+            photo = re.search(r"""background-image\s*:\s*url\(\s*['"]?(https://[^)'"]+)""", d.get("style", ""))
+            if photo:
+                self._cur.setdefault("photo_url", photo[1])
         if tag == "div" and "tgme_widget_message_text" in cls and "js-message_text" in cls:
             self._capture = "text"
             self._buf = []

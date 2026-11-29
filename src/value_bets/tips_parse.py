@@ -49,6 +49,7 @@ _RUNLINE = re.compile(
     r"^(?:(?P<team>[A-Za-z][A-Za-z .&'-]{0,35}?)\s+)?(?P<market>lambi|first innings total)\s+"
     r"(?P<line>\d+(?:\.\d+)?)\s*[|:]?\s+(?P<side>yes|no|not|over|under)\b", re.I,
 )
+_IMAGE_TOTAL = re.compile(r"^Image market:\s*(first|second) innings - ([A-Za-z][A-Za-z .'-]{0,45}) total\s*$", re.M | re.I)
 _BUNDLE_TEAM_LINE = re.compile(r"^([A-Za-z][A-Za-z .'-]{1,35})\s+(\d+(?:\.\d+)?)\s+(yes|not|no|over|under)\b", re.I)
 
 _BOWLER_RUNS = re.compile(
@@ -258,11 +259,15 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     if runline:
         first = runline["market"].lower() == "first innings total"
         team = _clean(runline["team"] or "")
+        innings = 0
+        if not team and not first and (evidence := _IMAGE_TOTAL.search(text)):
+            team = _clean(evidence[2])
+            innings = 1 if evidence[1].lower() == "first" else 2
         market = ("first_innings_runs_premium" if re.search(r"\bpremium\b", raw, re.I) else "first_innings_runs") if first else (
             "team_total_runs" if team else "runline"
         )
         side = runline["side"].lower()
-        pick = {"kind": "fancy", "team": team, "market": market, "inn": 0,
+        pick = {"kind": "fancy", "team": team, "market": market, "inn": innings,
                 "side": "over" if side in ("over", "yes") else "under", "line": _half(side, float(runline["line"])),
                 **stake_bits, **match_bits}
     labelled = _TEAM_MARKET.match(raw)

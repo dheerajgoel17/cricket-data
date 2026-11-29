@@ -197,11 +197,16 @@ def collect(
             face = tips_avatar.upload_from_url(t["tipster_key"], tips_tg_public.public_avatar_url(chan))
         for p in posts:
             mid = int(p["id"])
+            caption = p.get("text") or ""
+            if p.get("photo_url") and (parsed := tips_parse.parse_tip_text(caption)) and parsed.get("market") == "runline":
+                from . import tips_ocr
+
+                caption = tips_ocr.market_context(caption, tips_ocr.ocr_public_photo(p["photo_url"]), parsed["line"])
             rows = _announced_rows(
                 t,
                 source="telegram",
                 ext_id=tips_parse.tip_id_telegram(chan, mid),
-                text=p.get("text") or "",
+                text=caption,
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 avatar=face,

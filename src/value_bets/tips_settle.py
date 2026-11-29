@@ -234,7 +234,7 @@ def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, pl
     a, b = tip.get("match_a"), tip.get("match_b")
     if not (a and b):
         a, b = archive._sides({"match": tip.get("match_key")})
-    keys = frozenset(archive.team_key(n) for n in (a, b) if n)
+    keys = frozenset(archive.team_key(_NATIONAL.get(n, n)) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
     days, tdays = _match_days(tip, ahead), _test_days(tip)
     hits = []
