@@ -1,24 +1,4 @@
 {
- "male|Desert Vipers|Gulf Giants|2026-11-29|batter_fours||LS Livingstone under 1.5|1.5|under": {
-  "edge": 0.0511,
-  "start_utc": "2026-11-29T14:30:00Z",
-  "alerted_at": "2026-11-28T19:34:17.090524+00:00"
- },
- "male|Desert Vipers|Gulf Giants|2026-11-29|batter_sixes||Rahmanullah Gurbaz under 0.5|0.5|under": {
-  "edge": 0.1297,
-  "start_utc": "2026-11-29T14:30:00Z",
-  "alerted_at": "2026-11-29T02:33:13.242856+00:00"
- },
- "male|Desert Vipers|Gulf Giants|2026-11-29|batter_sixes||Azmatullah Omarzai under 0.5|0.5|under": {
-  "edge": 0.0812,
-  "start_utc": "2026-11-29T14:30:00Z",
-  "alerted_at": "2026-11-29T10:57:19.270040+00:00"
- },
- "male|Desert Vipers|Gulf Giants|2026-11-29|batter_fours||Ibrahim Zadran under 2.5|2.5|under": {
-  "edge": 0.0667,
-  "start_utc": "2026-11-29T14:30:00Z",
-  "alerted_at": "2026-11-29T10:57:19.270040+00:00"
- },
  "male|Australia|England|2026-12-02|batter_milestone||Aneurin Donald 50+ yes|49.5|over": {
   "edge": 0.1803,
   "start_utc": "2026-12-02T08:15:00Z",
