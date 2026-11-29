@@ -1,3 +1,42 @@
 {
-  "tipsters": []
+  "tipsters": [
+    {
+      "tipster_key": "tg_2046338074",
+      "name": "Tipster 2046338074",
+      "tg_kind": "private",
+      "tg_channel": "-2046338074"
+    },
+    {
+      "tipster_key": "tg_2003706982",
+      "name": "Tipster 2003706982",
+      "tg_kind": "private",
+      "tg_channel": "-2003706982"
+    },
+    {
+      "tipster_key": "tg_4459104170",
+      "name": "Tipster 4459104170",
+      "tg_kind": "private",
+      "tg_channel": "-4459104170"
+    },
+    {
+      "tipster_key": "x_cricket_07",
+      "name": "Cricket___07",
+      "x_handle": "Cricket___07"
+    },
+    {
+      "tipster_key": "x_tradecric",
+      "name": "TradeCric",
+      "x_handle": "TradeCric"
+    },
+    {
+      "tipster_key": "x_theogtrades",
+      "name": "THEOGTRADES",
+      "x_handle": "THEOGTRADES"
+    },
+    {
+      "tipster_key": "x_iamenaam",
+      "name": "iamenaam",
+      "x_handle": "iamenaam"
+    }
+  ]
 }

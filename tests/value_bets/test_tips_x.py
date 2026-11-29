@@ -1,3 +1,6 @@
+from datetime import datetime, timezone
+
+from value_bets.tips_poll import parse_since
 from value_bets.tips_x import parse_syndication_body
 
 FIXTURE = """
@@ -14,3 +17,15 @@ def test_parse_syndication_after_id():
     assert len(posts) == 1
     assert posts[0]["id"] == "100"
     assert "Kohli" in posts[0]["text"]
+
+
+def test_parse_syndication_since():
+    posts = parse_syndication_body(
+        FIXTURE, after_id=0, since=datetime(2026, 11, 29, tzinfo=timezone.utc)
+    )
+    assert [p["id"] for p in posts] == ["100"]
+
+
+def test_parse_since_date():
+    assert parse_since("2026-11-01") == datetime(2026, 11, 1, tzinfo=timezone.utc)
+    assert parse_since("") is None

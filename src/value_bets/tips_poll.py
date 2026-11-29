@@ -7,6 +7,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -39,6 +40,22 @@ def save_state(path: Path, state: dict[str, Any]) -> None:
     path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def parse_since(raw: str | None) -> datetime | None:
+    """Parse YYYY-MM-DD or ISO datetime as UTC start bound (inclusive)."""
+    if not raw or not str(raw).strip():
+        return None
+    s = str(raw).strip()
+    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+        return datetime(int(s[0:4]), int(s[5:7]), int(s[8:10]), tzinfo=timezone.utc)
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError as e:
+        raise SystemExit(f"invalid --since {raw!r}: {e}") from e
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
 def site_ingest_url() -> str:
     base = (os.environ.get("SITE_URL") or os.environ.get("TIPS_INGEST_URL") or "").rstrip("/")
     if not base:
@@ -53,19 +70,28 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
     token = (os.environ.get("TIPS_INGEST_TOKEN") or "").strip()
     if not url or not token or not tips:
         return {"skipped": True, "reason": "missing SITE_URL/TIPS_INGEST_TOKEN or empty", "n": len(tips)}
-    body = json.dumps({"tips": tips}).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=body,
-        method="POST",
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "User-Agent": UA,
-        },
-    )
-    with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310
-        return json.loads(r.read().decode("utf-8"))
+    # Chunk large backfills so the ingest function stays under body limits.
+    chunk = 80
+    upserted = 0
+    last: dict[str, Any] = {}
+    for i in range(0, len(tips), chunk):
+        body = json.dumps({"tips": tips[i : i + chunk]}).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=body,
+            method="POST",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": UA,
+            },
+        )
+        with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310
+            last = json.loads(r.read().decode("utf-8"))
+            upserted += int(last.get("upserted") or last.get("n") or len(tips[i : i + chunk]))
+    last["upserted_total"] = upserted
+    last["chunks"] = (len(tips) + chunk - 1) // chunk
+    return last
 
 
 def _payload(tipster: dict[str, Any], *, source: str, ext_id: str, text: str, posted_at: str, url: str = "") -> dict[str, Any]:
@@ -77,17 +103,27 @@ def _payload(tipster: dict[str, Any], *, source: str, ext_id: str, text: str, po
         "tipster_name": tipster.get("name") or tipster.get("tipster_name") or tipster.get("tipster_key") or "",
         "posted_at": posted_at or "1970-01-01T00:00:00Z",
         "text": text,
-        "url": url,
     }
+    if url:
+        row["url"] = url
     if pick:
         row["pick"] = pick
     return row
 
 
-def collect(tipsters: list[dict[str, Any]], state: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def collect(
+    tipsters: list[dict[str, Any]],
+    state: dict[str, Any],
+    *,
+    since: datetime | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     tips: list[dict[str, Any]] = []
-    tg_state = dict(state.get("tg") or {})
-    x_state = dict(state.get("x") or {})
+    # Backfill from ``since`` ignores saved cursors so November history is pulled once.
+    tg_state = {} if since else dict(state.get("tg") or {})
+    x_state = {} if since else dict(state.get("x") or {})
+    # Keep prior cursors so we can write max(old, new) after a backfill.
+    tg_keep = dict(state.get("tg") or {})
+    x_keep = dict(state.get("x") or {})
 
     public = [t for t in tipsters if (t.get("tg_kind") or "public") == "public" and t.get("tg_channel")]
     private = [t for t in tipsters if t.get("tg_kind") == "private" and t.get("tg_channel")]
@@ -95,7 +131,7 @@ def collect(tipsters: list[dict[str, Any]], state: dict[str, Any]) -> tuple[list
     for t in public:
         chan = str(t["tg_channel"]).lstrip("@")
         after = int(tg_state.get(chan) or 0)
-        posts = tips_tg_public.fetch_public_channel(chan, after_id=after)
+        posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since)
         for p in posts:
             mid = int(p["id"])
             tips.append(_payload(
@@ -109,11 +145,16 @@ def collect(tipsters: list[dict[str, Any]], state: dict[str, Any]) -> tuple[list
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
     if private:
-        priv_posts = tips_tg_private.fetch_private_channels(private, tg_state)
+        priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since)
         for p in priv_posts:
             chan = str(p.get("channel") or "")
             mid = int(p["id"])
-            owner = next((t for t in private if str(t.get("tg_channel") or "").lstrip("@") == chan), private[0])
+            owner = next((t for t in private if str(t.get("tg_channel") or "").lstrip("@") == chan
+                          or str(t.get("tg_channel") or "") in (chan, f"-{chan.lstrip('-')}")), private[0])
+            # Prefer matching by tipster_key from the private fetch when present.
+            by_key = next((t for t in private if t.get("tipster_key") == p.get("tipster_key")), None)
+            if by_key:
+                owner = by_key
             tips.append(_payload(
                 owner,
                 source="telegram",
@@ -129,7 +170,7 @@ def collect(tipsters: list[dict[str, Any]], state: dict[str, Any]) -> tuple[list
         if not handle:
             continue
         after = int(x_state.get(handle) or 0)
-        posts = tips_x.fetch_handle_timeline(handle, after_id=after)
+        posts = tips_x.fetch_handle_timeline(handle, after_id=after, since=since)
         for p in posts:
             sid = str(p["id"])
             tips.append(_payload(
@@ -145,14 +186,30 @@ def collect(tipsters: list[dict[str, Any]], state: dict[str, Any]) -> tuple[list
             except ValueError:
                 x_state[handle] = sid
 
-    return tips, {"tg": tg_state, "x": x_state}
+    # Merge cursors: never move backwards after a since-backfill.
+    for k, v in tg_state.items():
+        tg_keep[k] = max(int(tg_keep.get(k) or 0), int(v or 0))
+    for k, v in x_state.items():
+        try:
+            x_keep[k] = max(int(x_keep.get(k) or 0), int(v or 0))
+        except (TypeError, ValueError):
+            x_keep[k] = v
+    return tips, {"tg": tg_keep, "x": x_keep}
 
 
-def run(*, config: Path = DEFAULT_CONFIG, state_path: Path = DEFAULT_STATE, dry_run: bool = False) -> dict[str, Any]:
+def run(
+    *,
+    config: Path = DEFAULT_CONFIG,
+    state_path: Path = DEFAULT_STATE,
+    dry_run: bool = False,
+    since: datetime | None = None,
+) -> dict[str, Any]:
     tipsters = load_tipsters(config)
     state = load_state(state_path)
-    tips, new_state = collect(tipsters, state)
+    tips, new_state = collect(tipsters, state, since=since)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips)}
+    if since:
+        result["since"] = since.isoformat()
     if dry_run:
         result["dry_run"] = True
         result["sample"] = tips[:5]
@@ -173,8 +230,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     ap.add_argument("--state", type=Path, default=DEFAULT_STATE)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument(
+        "--since",
+        default="",
+        help="Backfill from this UTC date (YYYY-MM-DD). Ignores prior cursors for the pull.",
+    )
     args = ap.parse_args(argv)
-    out = run(config=args.config, state_path=args.state, dry_run=args.dry_run)
+    since = parse_since(args.since or None)
+    out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, since=since)
     print(json.dumps(out, indent=2))
     return 0 if out.get("ok") or out.get("dry_run") or out.get("collected") == 0 else 1
 

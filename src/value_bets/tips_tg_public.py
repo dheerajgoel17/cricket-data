@@ -4,6 +4,7 @@ from __future__ import annotations
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from typing import Any
 
@@ -50,41 +51,76 @@ class _PreviewParser(HTMLParser):
 
 
 def preview_base() -> str:
-    return ( __import__("os").environ.get("TIPS_TG_PREVIEW_BASE") or "").rstrip("/")
+    return (__import__("os").environ.get("TIPS_TG_PREVIEW_BASE") or "").rstrip("/")
 
 
-def fetch_public_channel(username: str, *, after_id: int = 0, pause: float = 1.0) -> list[dict[str, Any]]:
-    """Newest posts from a public channel preview. ``after_id`` keeps only newer message ids."""
+def _parse_dt(raw: str) -> datetime | None:
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def fetch_public_channel(
+    username: str,
+    *,
+    after_id: int = 0,
+    pause: float = 1.0,
+    since: datetime | None = None,
+    max_pages: int = 40,
+) -> list[dict[str, Any]]:
+    """Posts newer than ``after_id``. With ``since``, pages backwards until that date."""
     base = preview_base()
     if not base:
         return []
     user = username.lstrip("@")
-    url = f"{base}/{user}"
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
-            html = r.read().decode("utf-8", "replace")
-            # redirects to a non-preview page usually mean private / no preview
-            if r.geturl().rstrip("/").endswith(f"/{user}") is False and "/s/" not in r.geturl():
-                pass
-    except urllib.error.HTTPError:
-        return []
-    except urllib.error.URLError:
-        return []
-    time.sleep(max(0.0, pause))
-    p = _PreviewParser()
-    p.feed(html)
-    out = []
-    for post in p.posts:
+    since_utc = since.astimezone(timezone.utc) if since and since.tzinfo else (
+        since.replace(tzinfo=timezone.utc) if since else None
+    )
+    pages = max_pages if since_utc else 1
+    before: int | None = None
+    seen: set[int] = set()
+    out: list[dict[str, Any]] = []
+    for _ in range(pages):
+        url = f"{base}/{user}" if before is None else f"{base}/{user}?before={before}"
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
         try:
-            mid = int(post["id"])
-        except (TypeError, ValueError):
-            continue
-        if mid <= after_id:
-            continue
-        if not post.get("text"):
-            continue
-        out.append(post)
+            with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
+                html = r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError:
+            break
+        except urllib.error.URLError:
+            break
+        time.sleep(max(0.0, pause))
+        p = _PreviewParser()
+        p.feed(html)
+        page_ids: list[int] = []
+        reached_since = False
+        for post in p.posts:
+            try:
+                mid = int(post["id"])
+            except (TypeError, ValueError):
+                continue
+            page_ids.append(mid)
+            if mid in seen or mid <= after_id or not post.get("text"):
+                continue
+            dt = _parse_dt(str(post.get("posted_at") or ""))
+            if since_utc and dt and dt < since_utc:
+                reached_since = True
+                continue
+            seen.add(mid)
+            out.append(post)
+        if not page_ids or reached_since:
+            break
+        oldest = min(page_ids)
+        if before is not None and oldest >= before:
+            break
+        before = oldest
     out.sort(key=lambda x: int(x["id"]))
     return out
 

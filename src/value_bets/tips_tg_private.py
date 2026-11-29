@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+from datetime import datetime, timezone
 from typing import Any
 
 
@@ -14,7 +15,20 @@ def session_ready() -> bool:
     )
 
 
-async def _fetch_async(channels: list[dict[str, Any]], cursors: dict[str, int]) -> list[dict[str, Any]]:
+def _as_utc(dt: datetime | None) -> datetime | None:
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+async def _fetch_async(
+    channels: list[dict[str, Any]],
+    cursors: dict[str, int],
+    *,
+    since: datetime | None = None,
+) -> list[dict[str, Any]]:
     try:
         from telethon import TelegramClient  # type: ignore
         from telethon.sessions import StringSession  # type: ignore
@@ -25,6 +39,7 @@ async def _fetch_async(channels: list[dict[str, Any]], cursors: dict[str, int]) 
     api_hash = os.environ["TIPS_TG_API_HASH"]
     session = os.environ["TIPS_TG_SESSION"]
     out: list[dict[str, Any]] = []
+    since_utc = _as_utc(since)
     async with TelegramClient(StringSession(session), api_id, api_hash) as client:
         for ch in channels:
             key = str(ch.get("tg_channel") or ch.get("channel") or "").lstrip("@")
@@ -34,31 +49,67 @@ async def _fetch_async(channels: list[dict[str, Any]], cursors: dict[str, int]) 
             try:
                 entity = await client.get_entity(key if not key.lstrip("-").isdigit() else int(key))
             except Exception:
-                continue
-            try:
-                messages = await client.get_messages(entity, limit=40)
-            except Exception:
-                continue
-            for msg in reversed(list(messages or [])):
-                mid = int(getattr(msg, "id", 0) or 0)
-                text = (getattr(msg, "message", None) or "").strip()
-                if mid <= after or not text:
+                # Channel peer ids from web often need the -100 prefix.
+                if key.lstrip("-").isdigit():
+                    n = abs(int(key))
+                    alt = int(f"-100{n}") if not str(n).startswith("100") else -n
+                    try:
+                        entity = await client.get_entity(alt)
+                        key = str(alt)
+                    except Exception:
+                        continue
+                else:
                     continue
-                date = getattr(msg, "date", None)
-                out.append({
-                    "tipster_key": ch.get("tipster_key") or key,
-                    "tipster_name": ch.get("name") or ch.get("tipster_name") or key,
-                    "channel": key,
-                    "id": mid,
-                    "text": text,
-                    "posted_at": date.isoformat() if date else "",
-                    "url": "",
-                })
+            offset_id = 0
+            reached_since = False
+            while True:
+                try:
+                    messages = await client.get_messages(entity, limit=100, offset_id=offset_id or None)
+                except Exception:
+                    break
+                batch = list(messages or [])
+                if not batch:
+                    break
+                for msg in batch:
+                    mid = int(getattr(msg, "id", 0) or 0)
+                    text = (getattr(msg, "message", None) or "").strip()
+                    date = _as_utc(getattr(msg, "date", None))
+                    if since_utc and date and date < since_utc:
+                        reached_since = True
+                        break
+                    if mid <= after or not text:
+                        continue
+                    out.append({
+                        "tipster_key": ch.get("tipster_key") or key,
+                        "tipster_name": ch.get("name") or ch.get("tipster_name") or key,
+                        "channel": key,
+                        "id": mid,
+                        "text": text,
+                        "posted_at": date.isoformat() if date else "",
+                        "url": "",
+                    })
+                if reached_since:
+                    break
+                # Incremental poll: stop once we hit messages we already have.
+                if after and all(int(getattr(m, "id", 0) or 0) <= after for m in batch):
+                    break
+                oldest = int(getattr(batch[-1], "id", 0) or 0)
+                if oldest <= 0 or oldest == offset_id:
+                    break
+                offset_id = oldest
+                if not since_utc:
+                    # Hourly run: one page of newest is enough when not backfilling.
+                    break
     return out
 
 
-def fetch_private_channels(channels: list[dict[str, Any]], cursors: dict[str, int] | None = None) -> list[dict[str, Any]]:
+def fetch_private_channels(
+    channels: list[dict[str, Any]],
+    cursors: dict[str, int] | None = None,
+    *,
+    since: datetime | None = None,
+) -> list[dict[str, Any]]:
     """No-op when Telethon or session secrets are missing."""
     if not session_ready() or not channels:
         return []
-    return asyncio.run(_fetch_async(channels, cursors or {}))
+    return asyncio.run(_fetch_async(channels, cursors or {}, since=since))

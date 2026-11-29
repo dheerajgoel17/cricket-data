@@ -2,10 +2,16 @@ name: Tips poll
 
 # Poll tipster Telegram (public HTML + optional private MTProto) and X syndication, then settle open tips.
 # Off until SITE_URL + TIPS_INGEST_TOKEN (and optional TG/X env) are set. Free paths only — no paid X API.
+# Manual run: set `since` to YYYY-MM-DD (e.g. 2026-11-01) for a one-shot backfill.
 on:
   schedule:
     - cron: "12 * * * *"
   workflow_dispatch:
+    inputs:
+      since:
+        description: "Backfill from UTC date (YYYY-MM-DD). Leave empty for incremental poll."
+        required: false
+        default: ""
   pull_request:
     paths:
       - "src/value_bets/tips_*.py"
@@ -22,7 +28,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       SITE_URL: ${{ vars.SITE_URL }}
       TIPS_INGEST_TOKEN: ${{ secrets.TIPS_INGEST_TOKEN }}
@@ -43,7 +49,14 @@ jobs:
         run: pip install -e ".[tips]"
       - name: Poll tipsters
         if: ${{ github.event_name != 'pull_request' }}
-        run: python -m value_bets.tips_poll
+        env:
+          TIPS_SINCE: ${{ github.event.inputs.since || '' }}
+        run: |
+          if [ -n "$TIPS_SINCE" ]; then
+            python -m value_bets.tips_poll --since "$TIPS_SINCE"
+          else
+            python -m value_bets.tips_poll
+          fi
       - name: Dry-run on PR
         if: ${{ github.event_name == 'pull_request' }}
         run: python -m value_bets.tips_poll --dry-run
