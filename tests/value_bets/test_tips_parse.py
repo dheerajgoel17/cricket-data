@@ -130,3 +130,7 @@ def test_exchange_yes_no_are_half_point_lines_so_equal_never_pushes():
     no = parse_tip_text("HH 20 Over Runs\n\n200 No")
     assert (yes["side"], yes["line"]) == ("over", 199.5)    # 200 or more wins
     assert (no["side"], no["line"]) == ("under", 199.5)     # 199 or fewer wins
+
+
+def test_not_over_is_not_a_betting_side():
+    assert parse_tip_text("ADKR 20 Over Runs Not over 213") is None

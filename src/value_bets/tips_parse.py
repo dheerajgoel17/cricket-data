@@ -32,7 +32,7 @@ _TEAM_MARKET = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+"
     r"(?:(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?"
     r"(?:(?P<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?P<stat>runs|fours|sixes)|innings\s+total|(?P<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)"
-    r"\s*[:–—-]?\s*(?:(?P<side>not\s+over|over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>not\s+over|over|under|yes|not|no|o|u))"
+    r"\s*[:–—-]?\s*(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>over|under|yes|not|no|o|u))"
     r"(?=$|[\s✅🔻@])", re.I,
 )
 _TO_SCORE = re.compile(
@@ -41,8 +41,8 @@ _TO_SCORE = re.compile(
 )
 _MATCH_TOTAL = re.compile(
     r"\btotal\s+match\s+(?P<stat>boundaries|fours|sixes|impact\s+overs)\s+"
-    r"(?:(?P<side>not\s+over|over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
-    r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
+    r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
+    r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
 _SERIES_TAIL = re.compile(r"\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$", re.I)
 _WINNER = re.compile(

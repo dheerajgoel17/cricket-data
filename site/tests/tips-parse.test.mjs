@@ -152,3 +152,7 @@ test("exchange Yes and No are half-point lines, so an equal score never pushes",
   assert.deepEqual([yes.side, yes.line], ["over", 199.5]);
   assert.deepEqual([no.side, no.line], ["under", 199.5]);
 });
+
+test("'Not over' is not a betting side", () => {
+  assert.equal(parseTipText("ADKR 20 Over Runs Not over 213"), null);
+});
