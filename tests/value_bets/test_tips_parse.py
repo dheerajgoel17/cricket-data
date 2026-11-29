@@ -169,3 +169,13 @@ def test_slip_screenshots_give_every_bet_and_highest_over_header():
     assert (pick["market"], pick["side"], pick["line"], pick["units"], pick["match_a"], pick["match_b"]) == ("match_total_highest_over", "under", 18.5, 1.5, "NZ", "IND")
     bowler = parse_tip_text("AUS v ENG 1st T20I\n\n#PreMatch\n\nMost Runs Given By A Bowler\n\n48 Not 🔻\n\nAvailable at Tnbook777.com")
     assert (bowler["market"], bowler["side"], bowler["line"], bowler["match_a"]) == ("match_total_bowler_runs", "under", 47.5, "AUS")
+
+
+def test_hashtag_and_urls_cannot_supply_decimal_odds():
+    from value_bets.tips_parse import _extract_odds
+
+    for post in ("WP Total Fours\nOver 11.5 ✅\n#CSAT20", "Eastern Storm Total Fours Over 10.5 #CSAT20"):
+        assert parse_tip_text(post)["odds"] == 1.85
+        assert _extract_odds(post) is None
+    assert _extract_odds("North Stars Over 10.5 #Odds20 https://example.invalid/@99 Odds:1.90") == 1.9
+    assert _extract_odds("North Stars Over 10.5 at 2") == 2

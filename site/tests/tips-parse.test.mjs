@@ -168,3 +168,11 @@ test("value-bets post shapes and amount-based units (1 unit is 10,000)", () => {
   assert.equal(parseTipText("AUS 6 over runs 48 Yes stake 25000").units, 2.5);
   assert.equal(parseTipText("AUS 6 over runs 48 Yes").units, 1);
 });
+
+test("hashtags and URLs do not supply decimal odds", () => {
+  for (const post of ["WP Total Fours\nOver 11.5 ✅\n#CSAT20", "Eastern Storm Total Fours Over 10.5 #CSAT20"]) {
+    assert.equal(parseTipText(post).odds, 1.85);
+  }
+  assert.equal(parseTipText("North Stars Total Fours Over 10.5 #Odds20 https://example.invalid/@99 Odds:1.90").odds, 1.9);
+  assert.equal(parseTipText("North Stars Total Fours Over 10.5 at 2").odds, 2);
+});

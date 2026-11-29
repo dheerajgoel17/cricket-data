@@ -48,10 +48,11 @@ export function parseOddsWords(raw) {
 }
 
 export function extractOdds(raw) {
+  raw = String(raw || "").replace(/https?:\/\/\S+|#\w+/gi, "");
   const words = parseOddsWords(raw);
   if (words != null) return words;
-  if (/(?:@|at|odds)\s*evens?\b/i.test(raw)) return 2;
-  const oddsM = /(?:@|at|odds)\s*(\d+(?:\.\d+)?)/i.exec(raw);
+  if (/(?:@\s*|\bat\s+|\bodds\s*:?\s*)evens?\b/i.test(raw)) return 2;
+  const oddsM = /(?:@\s*|\bat\s+|\bodds\s*:?\s*)(\d+(?:\.\d+)?)(?!\w|[.\/]\d)/i.exec(raw);
   const oddsN = oddsM ? Number(oddsM[1]) : NaN;
   return Number.isFinite(oddsN) && oddsN >= 1.01 ? oddsN : undefined;
 }

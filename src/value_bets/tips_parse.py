@@ -153,12 +153,13 @@ def parse_odds_words(raw: str) -> float | None:
 
 
 def _extract_odds(raw: str) -> float | None:
+    raw = re.sub(r"https?://\S+|#\w+", "", raw, flags=re.I)
     words = parse_odds_words(raw)
     if words is not None:
         return words
-    if re.search(r"(?:@|at|odds)\s*evens?\b", raw, re.I):
+    if re.search(r"(?:@\s*|\bat\s+|\bodds\s*:?\s*)evens?\b", raw, re.I):
         return 2.0
-    m = re.search(r"(?:@|at|odds)\s*(\d+(?:\.\d+)?)", raw, re.I)
+    m = re.search(r"(?:@\s*|\bat\s+|\bodds\s*:?\s*)(\d+(?:\.\d+)?)(?!\w|[./]\d)", raw, re.I)
     if not m:
         return None
     o = float(m.group(1))
