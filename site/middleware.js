@@ -21,8 +21,14 @@ export function crawlerSharePath(url) {
   return path;
 }
 
+const keys = new Map(); // the imported HMAC key per secret: every /data request checks the cookie, and importing the key each time was the bulk of its CPU
+function hmacKey(secret) {
+  if (!keys.has(secret)) keys.set(secret, crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]));
+  return keys.get(secret);
+}
+
 async function hmacHex(secret, msg) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const key = await hmacKey(secret);
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msg));
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }

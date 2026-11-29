@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ballsToOvers, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat,
+  ballsToOvers, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
   matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseFixtureCsv, parseMatchPage, parseOvers, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
 } from "@cricket/engine/live.js";
 import { identityIndex } from "@cricket/engine/identity.js";
@@ -1419,4 +1419,17 @@ test("scorecardRank: crease first (striker first), then the bowler, then batting
   assert.ok(rank("A Hunter") < rank("G Lewis") && rank("L Maritz") < rank("L Little") && rank("L Little") < rank("I Dulani"));
   assert.equal(rank("Nobody"), null);
   assert.equal(scorecardRank(null), null);
+});
+
+test("settleLines: the side index returns the same lines in the same order as testing every line (aliased side names, other fixtures, file order)", () => {
+  const m = chase();
+  const [a, b] = m.teams.map((t) => t.name);
+  const line = (match, pid, extra = {}) => ({ pid, player: "P " + pid, book_name: "P " + pid, team: a, fmt: m.fmt, stat: "runs", line: 20.5, match, start_utc: m.start, ...extra });
+  const lines = [line(`${b} vs ${a}`, "p1"), line("Other X vs Other Y", "p2"), line(`${a} vs ${b}`, "p3"), line(`${a} vs Other Y`, "p4"), line(`${a.toUpperCase()} vs ${b}`, "p5"), line(`${a} vs ${a}`, "p6")];
+  const brute = lines.filter((l) => l.pid && lineBelongs(m, l)).map((l) => l.pid);
+  const got = settleLines(m, lines).map((x) => x.pid);
+  for (const pid of got) assert.ok(brute.includes(pid));
+  assert.deepEqual(got, brute.filter((p) => got.includes(p)), "file order kept");
+  assert.equal(settleLines({ ...m, teams: [m.teams[0]] }, lines).length, 0, "a match without two sides settles nothing");
+  assert.deepEqual(settleLines(m, null), []);
 });

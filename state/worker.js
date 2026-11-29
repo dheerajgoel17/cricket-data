@@ -22,12 +22,24 @@ const json = get(UA, "application/json"), text = get(UA, "*/*"), html = get(HTML
 /** What to do with the alerts: "post" (the schedule; only with the bot token and the channel set), "preview" (build the messages that would go out, send and mark nothing; needs no bot) or "off". */
 export const alertMode = (env, want = "post") => (want === "preview" ? "preview" : want === "post" && env?.TELEGRAM_BOT_TOKEN && env?.TELEGRAM_CHAT_ID ? "post" : "off");
 
+// CPU: a run used to build a fresh feed, so every minute re-read and re-parsed every match page (a finished match is only due every 10 minutes, an upcoming one every 2) and matched every
+// book line to every match, ending past the plan's CPU limit ("Exceeded CPU Time Limits"). The feed now lives as long as the isolate (its page cache keeps those intervals), a cold run reads at
+// most `STATE_READ_BUDGET` matches (live ones always; the rest roll over to the next minutes), and the per-line settling is only done when the alerts will read it.
+const READ_BUDGET = 24;
+const feeds = new Map();
+export const resetFeeds = () => feeds.clear();
+function feedFor(env, base, settle) {
+  const k = `${base}|${settle}`;
+  if (!feeds.has(k)) feeds.set(k, createFeed({ base: () => base, getJson: (u) => json(u, "json"), getText: (u) => text(u), getHtml: (u) => html(u), loadIdentity: async () => NO_IDENTITY, cardBudgetMs: Infinity, readBudget: Number(env.STATE_READ_BUDGET) || READ_BUDGET, settle }));
+  return feeds.get(k);
+}
+
 export async function run(env, { alerts = "post" } = {}) {
   for (const k of ["LIVE_SOURCE_BASE", "SUPABASE_URL", "SUPABASE_ANON_KEY", "STATE_WRITE_TOKEN"]) if (!env?.[k]) throw new Error(`${k} is not set`);
-  const base = String(env.LIVE_SOURCE_BASE).replace(/\/+$/, "");
-  const feed = createFeed({ base: () => base, getJson: (u) => json(u, "json"), getText: (u) => text(u), getHtml: (u) => html(u), loadIdentity: async () => NO_IDENTITY, cardBudgetMs: Infinity });
+  const base = String(env.LIVE_SOURCE_BASE).replace(/\/+$/, ""), mode = alertMode(env, alerts);
+  const feed = feedFor(env, base, mode !== "off");
   const { matches } = await feed.snapshot();
-  const db = { base: String(env.SUPABASE_URL).replace(/\/+$/, ""), key: env.SUPABASE_ANON_KEY, token: env.STATE_WRITE_TOKEN }, mode = alertMode(env, alerts);
+  const db = { base: String(env.SUPABASE_URL).replace(/\/+$/, ""), key: env.SUPABASE_ANON_KEY, token: env.STATE_WRITE_TOKEN };
   // the two are independent: a Telegram or alert-file problem never stops the state table, and the other way round
   const [state, posted] = await Promise.allSettled([
     syncState({ matches, ...db }),
