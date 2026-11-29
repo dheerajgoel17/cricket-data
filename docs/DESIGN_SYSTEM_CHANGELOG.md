@@ -670,3 +670,8 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `site/packages/engine/live.js` (`sessionLabel`), `site/src/pages/DesignSystem.tsx` (StatusLabel catalogue)
 - **Change:** Source "Toss delay" / "Delayed toss" maps to a distinct session badge (before generic Delayed). Catalogue stage shows Toss delay next to Rain delay. No new `StatusLabel` variant — same `tone="session"`.
 - **Callers:** FixtureCard / match header session badges on web and app; design-host StatusLabel stage.
+
+### 2026-11-29 — Tip card labels for match markets
+- **Path:** `site/src/components/app/tip-card.tsx`, `mobile/src/ui/tip-card.tsx` (`pickLine`)
+- **Change:** Match winner and draw picks read "Team to win" and "Draw" (the Back or Lay stake label already shows the side). Match totals read "Match boundaries over 63" and similar instead of the raw market key. No new component or variant.
+- **Callers:** Tips feed and tipster pages on web and app.

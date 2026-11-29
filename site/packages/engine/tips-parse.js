@@ -50,6 +50,7 @@ export function parseOddsWords(raw) {
 export function extractOdds(raw) {
   const words = parseOddsWords(raw);
   if (words != null) return words;
+  if (/(?:@|at|odds)\s*evens?\b/i.test(raw)) return 2;
   const oddsM = /(?:@|at|odds)\s*(\d+(?:\.\d+)?)/i.exec(raw);
   const oddsN = oddsM ? Number(oddsM[1]) : NaN;
   return Number.isFinite(oddsN) && oddsN >= 1.01 ? oddsN : undefined;
@@ -176,6 +177,16 @@ export function parseTipText(text) {
       kind: "fancy", team: cleanName(scored.team), market: `overs_${Number(scored.overs)}`, inn: 0,
       side: ["yes", "over"].includes(scored.side.toLowerCase()) ? "over" : "under",
       line: Number(scored.line), ...stakeBits, ...matchBits,
+    };
+  }
+  const won = /^(?<sel>draw|[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*(?:@\s*)?(?<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])/i.exec(raw)?.groups;
+  if (!pick && won && !/\b(?:to\s+score|total|runs?|overs?)\b/i.test(raw)) {
+    const back = won.act.toLowerCase().startsWith("back");
+    const draw = won.sel.toLowerCase() === "draw";
+    pick = {
+      kind: "fancy", team: draw ? "" : cleanName(won.sel), inn: 0, market: draw ? "match_draw" : "match_winner",
+      side: back ? "over" : "under", line: 0.5, ...stakeBits, action: back ? "back" : "lay",
+      odds: extractOdds(`@ ${won.odds}`) ?? 1.85, ...matchBits,
     };
   }
   const mtotal = /\btotal\s+match\s+(?<stat>boundaries|fours|sixes|impact\s+overs)\s+(?:(?<side>not\s+over|over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;

@@ -45,6 +45,10 @@ _MATCH_TOTAL = re.compile(
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
 _SERIES_TAIL = re.compile(r"\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$", re.I)
+_WINNER = re.compile(
+    r"^(?P<sel>draw|[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?P<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*"
+    r"(?:@\s*)?(?P<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])", re.I,
+)
 _FANCY_NAME = re.compile(r"\b(total|team|innings|fancy|session|overs?)\b", re.I)
 _RESULTISH = re.compile(
     r"\b(won|wins|winning|lost|loss|lose|losing|done|booked|cashed?\s*out|"
@@ -140,6 +144,8 @@ def _extract_odds(raw: str) -> float | None:
     words = parse_odds_words(raw)
     if words is not None:
         return words
+    if re.search(r"(?:@|at|odds)\s*evens?\b", raw, re.I):
+        return 2.0
     m = re.search(r"(?:@|at|odds)\s*(\d+(?:\.\d+)?)", raw, re.I)
     if not m:
         return None
@@ -222,6 +228,14 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": _clean(scored["team"]), "market": f"overs_{int(scored['overs'])}",
                 "inn": 0, "side": "over" if side in ("yes", "over") else "under",
                 "line": float(scored["line"]), **stake_bits, **match_bits}
+    won = _WINNER.match(raw)
+    if not pick and won and not re.search(r"\b(?:to\s+score|total|runs?|overs?)\b", raw, re.I):
+        back = won["act"].lower().startswith("back")
+        draw = won["sel"].lower() == "draw"
+        pick = {"kind": "fancy", "team": "" if draw else _clean(won["sel"]), "inn": 0,
+                "market": "match_draw" if draw else "match_winner", "side": "over" if back else "under", "line": 0.5,
+                **stake_bits, "action": "back" if back else "lay", **match_bits}
+        pick["odds"] = _extract_odds(f"@ {won['odds']}") or 1.85
     mtotal = _MATCH_TOTAL.search(raw)
     if not pick and mtotal:
         side = (mtotal["side"] or mtotal["xside"]).lower()
