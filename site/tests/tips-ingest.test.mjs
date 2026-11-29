@@ -55,3 +55,27 @@ test("a priced full cash-out closes only the linked earlier pick", async () => {
     global.fetch = original;
   }
 });
+
+test("tipster upserts keep uniform keys when only some tipsters have an avatar", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const bodies = [];
+  global.fetch = async (url, options = {}) => {
+    if (String(url).includes("/tipsters")) bodies.push(JSON.parse(options.body));
+    return { ok: true, text: async () => "", json: async () => [] };
+  };
+  try {
+    const row = (key, extra = {}) => ({ id: `tg:${key}:1`, source: "telegram", tipster_key: key, posted_at: "2026-11-29T00:00:00Z",
+      text: "Kohli Over 24.5 runs", ...extra });
+    const out = await ingestTips([row("a", { avatar: "https://example.invalid/a.jpg" }), row("b"), row("c", { avatar: "https://example.invalid/c.jpg" })], db);
+    assert.equal(out.status, 200);
+    assert.ok(bodies.length >= 2);
+    for (const body of bodies) {
+      const shapes = new Set(body.map((tipster) => Object.keys(tipster).sort().join(",")));
+      assert.equal(shapes.size, 1, "every row in one bulk upsert carries the same keys");
+    }
+    assert.deepEqual(bodies.flat().map((t) => t.tipster_key).sort(), ["a", "b", "c"]);
+  } finally {
+    global.fetch = original;
+  }
+});
