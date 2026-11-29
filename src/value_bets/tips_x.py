@@ -52,6 +52,7 @@ def fetch_handle_timeline(
     after_id: int = 0,
     pause: float = 1.5,
     since: datetime | None = None,
+    diagnostics: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Return recent posts newer than ``after_id``. Empty when env unset or the surface throttles.
 
@@ -59,6 +60,8 @@ def fetch_handle_timeline(
     """
     base = syndication_base()
     if not base:
+        if diagnostics is not None:
+            diagnostics["status"] = "missing_configuration"
         return []
     user = handle.lstrip("@")
     # Path shape is env-defined; default suffix is the common embed timeline profile path.
@@ -68,10 +71,16 @@ def fetch_handle_timeline(
     try:
         with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
             body = r.read().decode("utf-8", "replace")
-    except (urllib.error.HTTPError, urllib.error.URLError):
+    except (urllib.error.URLError, TimeoutError) as exc:
+        if diagnostics is not None:
+            diagnostics["status"] = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
         return []
     time.sleep(max(0.0, pause))
-    return parse_syndication_body(body, after_id=after_id, since=since)
+    posts = parse_syndication_body(body, since=since)
+    new = [p for p in posts if int(p["id"]) > after_id]
+    if diagnostics is not None:
+        diagnostics["status"] = "ok" if new else "no_new_posts" if posts else "empty_timeline"
+    return new
 
 
 def parse_syndication_body(

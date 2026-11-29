@@ -150,8 +150,10 @@ def collect(
     state: dict[str, Any],
     *,
     since: datetime | None = None,
+    diagnostics: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     tips: list[dict[str, Any]] = []
+    diagnostics = diagnostics if diagnostics is not None else {}
     # Backfill from ``since`` ignores saved cursors so November history is pulled once.
     tg_state = {} if since else dict(state.get("tg") or {})
     x_state = {} if since else dict(state.get("x") or {})
@@ -182,7 +184,18 @@ def collect(
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
     if private:
-        priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since)
+        private_status: dict[str, str] = {}
+        try:
+            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, diagnostics=private_status)
+        except Exception as exc:
+            priv_posts = []
+            private_status["session"] = type(exc).__name__
+        for t in private:
+            key = t["tipster_key"]
+            diagnostics[f"telegram:{key}"] = {
+                "status": private_status.get(key) or private_status.get("session") or "unavailable",
+                "posts": sum(p.get("tipster_key") == key for p in priv_posts),
+            }
         for p in priv_posts:
             chan = str(p.get("channel") or "")
             mid = int(p["id"])
@@ -211,7 +224,9 @@ def collect(
         if not handle:
             continue
         after = int(x_state.get(handle) or 0)
-        posts = tips_x.fetch_handle_timeline(handle, after_id=after, since=since)
+        timeline: dict[str, str] = {}
+        posts = tips_x.fetch_handle_timeline(handle, after_id=after, since=since, diagnostics=timeline)
+        diagnostics[f"twitter:{t['tipster_key']}"] = {**timeline, "posts": len(posts)}
         for p in posts:
             sid = str(p["id"])
             row = _payload(
@@ -238,6 +253,10 @@ def collect(
             x_keep[k] = max(int(x_keep.get(k) or 0), int(v or 0))
         except (TypeError, ValueError):
             x_keep[k] = v
+    for source, stats in diagnostics.items():
+        provider, key = source.split(":", 1)
+        stats["picks"] = sum(row["source"] == provider and row["tipster_key"] == key and bool(row.get("pick"))
+                             for row in tips)
     return tips, {"tg": tg_keep, "x": x_keep}
 
 
@@ -250,13 +269,13 @@ def run(
 ) -> dict[str, Any]:
     tipsters = load_tipsters(config)
     state = load_state(state_path)
-    tips, new_state = collect(tipsters, state, since=since)
-    result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips)}
+    sources: dict[str, Any] = {}
+    tips, new_state = collect(tipsters, state, since=since, diagnostics=sources)
+    result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
     if since:
         result["since"] = since.isoformat()
     if dry_run:
         result["dry_run"] = True
-        result["sample"] = tips[:5]
         return result
     if tips:
         try:
