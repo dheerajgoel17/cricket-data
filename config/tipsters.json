@@ -21,22 +21,26 @@
     {
       "tipster_key": "x_cricket_07",
       "name": "Cricket___07",
-      "x_handle": "Cricket___07"
+      "x_handle": "Cricket___07",
+      "avatar": "https://unavatar.io/twitter/Cricket___07"
     },
     {
       "tipster_key": "x_tradecric",
       "name": "TradeCric",
-      "x_handle": "TradeCric"
+      "x_handle": "TradeCric",
+      "avatar": "https://unavatar.io/twitter/TradeCric"
     },
     {
       "tipster_key": "x_theogtrades",
       "name": "THEOGTRADES",
-      "x_handle": "THEOGTRADES"
+      "x_handle": "THEOGTRADES",
+      "avatar": "https://unavatar.io/twitter/THEOGTRADES"
     },
     {
       "tipster_key": "x_iamenaam",
       "name": "iamenaam",
-      "x_handle": "iamenaam"
+      "x_handle": "iamenaam",
+      "avatar": "https://unavatar.io/twitter/iamenaam"
     }
   ]
 }

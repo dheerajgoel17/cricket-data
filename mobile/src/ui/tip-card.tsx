@@ -1,13 +1,16 @@
 import { Pressable, StyleSheet, View } from "react-native";
+import { Image } from "expo-image";
 import { Text } from "@/ui/text";
 import { color, space, t } from "@/ui/tokens";
 import { push } from "@/lib/nav";
+import { SourceMark } from "@/ui/source-mark";
 
 export type TipRow = {
   id: string;
   source: "telegram" | "twitter";
   tipster_key: string;
   tipster_name?: string;
+  tipster_avatar?: string;
   posted_at: string;
   text?: string;
   kind?: string;
@@ -54,8 +57,46 @@ function stakeLabel(tip: TipRow) {
   return `${action} ${u}u${odds}`;
 }
 
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+export function TipsterFace({
+  name,
+  avatar,
+  source,
+  size = 36,
+}: {
+  name: string;
+  avatar?: string;
+  source?: "telegram" | "twitter" | string;
+  size?: number;
+}) {
+  const badge = Math.max(14, Math.round(size * 0.38));
+  return (
+    <View style={{ width: size, height: size }}>
+      <View style={[styles.face, { width: size, height: size, borderRadius: size / 2 }]}>
+        {avatar ? (
+          <Image source={{ uri: avatar }} style={{ width: size, height: size }} contentFit="cover" recyclingKey={avatar} cachePolicy="memory-disk" />
+        ) : (
+          <Text style={styles.initials}>{initials(name)}</Text>
+        )}
+      </View>
+      {source ? (
+        <View style={[styles.badge, { width: badge, height: badge, borderRadius: badge / 2, right: -2, bottom: -2 }]}>
+          <SourceMark source={source} size={Math.round(badge * 0.55)} tint={color.foreground} />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
 export function TipCard({ tip }: { tip: TipRow }) {
   const line = pickLine(tip);
+  const name = tip.tipster_name || tip.tipster_key;
   const tone =
     tip.status === "won" ? color.primary :
     tip.status === "lost" ? color.miss :
@@ -63,24 +104,30 @@ export function TipCard({ tip }: { tip: TipRow }) {
     color["muted-foreground"];
   const body = (
     <View style={styles.card}>
-      <View style={styles.head}>
-        <Text style={styles.name} numberOfLines={1}>{tip.tipster_name || tip.tipster_key}</Text>
-        <Text style={styles.when}>{when(tip.posted_at)}</Text>
-      </View>
-      {line ? (
-        <Text style={styles.line}>
-          {line} · {stakeLabel(tip)}
-        </Text>
-      ) : tip.text ? (
-        <Text style={styles.text} numberOfLines={3}>{tip.text}</Text>
-      ) : null}
-      <View style={styles.foot}>
-        <Text style={styles.meta}>{tip.source === "twitter" ? "X" : "Telegram"}</Text>
-        <Text style={[styles.meta, { color: tone }]}>{STATUS[tip.status] || tip.status}</Text>
-        {tip.pnl_u != null && (tip.status === "won" || tip.status === "lost") ? (
-          <Text style={styles.meta}>{tip.pnl_u > 0 ? "+" : ""}{Number(tip.pnl_u).toFixed(2)}u</Text>
+      <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size={36} />
+      <View style={styles.body}>
+        <View style={styles.head}>
+          <Text style={styles.name} numberOfLines={1}>{name}</Text>
+          <Text style={styles.when}>{when(tip.posted_at)}</Text>
+        </View>
+        {line ? (
+          <Text style={styles.line}>
+            {line} · {stakeLabel(tip)}
+          </Text>
+        ) : tip.text ? (
+          <Text style={styles.text} numberOfLines={3}>{tip.text}</Text>
         ) : null}
-        {tip.match_key ? <Text style={styles.meta} numberOfLines={1}>{tip.match_key}</Text> : null}
+        <View style={styles.foot}>
+          <View style={styles.source}>
+            <SourceMark source={tip.source} size={11} tint={color["muted-foreground"]} />
+            <Text style={styles.meta}>{tip.source === "twitter" ? "X" : "Telegram"}</Text>
+          </View>
+          <Text style={[styles.meta, { color: tone }]}>{STATUS[tip.status] || tip.status}</Text>
+          {tip.pnl_u != null && (tip.status === "won" || tip.status === "lost") ? (
+            <Text style={styles.meta}>{tip.pnl_u > 0 ? "+" : ""}{Number(tip.pnl_u).toFixed(2)}u</Text>
+          ) : null}
+          {tip.match_key ? <Text style={styles.meta} numberOfLines={1}>{tip.match_key}</Text> : null}
+        </View>
       </View>
     </View>
   );
@@ -95,12 +142,17 @@ export function TipCard({ tip }: { tip: TipRow }) {
 }
 
 const styles = StyleSheet.create({
-  card: { gap: space.tight, paddingVertical: space.stack, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.border },
+  card: { flexDirection: "row", gap: space.snug, paddingVertical: space.stack, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.border },
+  body: { flex: 1, minWidth: 0, gap: space.tight },
+  face: { overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: color.muted, borderWidth: StyleSheet.hairlineWidth, borderColor: color.border },
+  initials: { ...t.caption, color: color.foreground, fontWeight: "600" },
+  badge: { position: "absolute", alignItems: "center", justifyContent: "center", backgroundColor: color.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color.background },
   head: { flexDirection: "row", justifyContent: "space-between", gap: space.snug },
   name: { ...t.calloutStrong, flexShrink: 1 },
   when: { ...t.footnote, color: color["muted-foreground"] },
   line: { ...t.bodyStrong },
   text: { ...t.callout, color: color["muted-foreground"] },
-  foot: { flexDirection: "row", flexWrap: "wrap", gap: space.tight },
+  foot: { flexDirection: "row", flexWrap: "wrap", gap: space.tight, alignItems: "center" },
+  source: { flexDirection: "row", alignItems: "center", gap: 4 },
   meta: { ...t.footnote, color: color["muted-foreground"] },
 });

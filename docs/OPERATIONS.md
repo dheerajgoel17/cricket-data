@@ -212,12 +212,12 @@ The Tips tab (`/tips` web + app) shows tipster picks and tracks them. **No tipst
 
 ```json
 { "tipsters": [
-  { "tipster_key": "alpha", "name": "Alpha", "tg_kind": "public", "tg_channel": "somechannel", "x_handle": "somehandle" },
+  { "tipster_key": "alpha", "name": "Alpha", "tg_kind": "public", "tg_channel": "somechannel", "x_handle": "somehandle", "avatar": "https://unavatar.io/twitter/somehandle" },
   { "tipster_key": "beta", "name": "Beta", "tg_kind": "private", "tg_channel": "-1001234567890" }
 ]}
 ```
 
-`tg_kind` is `public` (HTML preview) or `private` (MTProto user session). No provider hosts in that file.
+`tg_kind` is `public` (HTML preview) or `private` (MTProto user session). No cricket data-source hosts in that file. Optional `avatar` (X: unavatar URL) is upserted into `tipsters.avatar` on ingest; private TG channels download the channel photo into the public `avatars` bucket (`tipsters/{key}.jpg`) via `tips_avatar.py`.
 
 **Secrets / env (repository secrets; hosts never in tracked files):**
 - `SITE_URL` (repo variable) + `TIPS_INGEST_TOKEN` (secret) — poller posts to `https://<SITE_URL>/api/tips-ingest`

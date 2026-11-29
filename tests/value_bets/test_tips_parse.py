@@ -1,4 +1,10 @@
-from value_bets.tips_parse import classify_tip_intent, parse_odds_words, parse_tip_text, tip_id_telegram, tip_id_twitter
+from value_bets.tips_parse import (
+    classify_tip_intent,
+    parse_odds_words,
+    parse_tip_text,
+    tip_id_telegram,
+    tip_id_twitter,
+)
 from value_bets.tips_settle import tip_pnl_u
 
 

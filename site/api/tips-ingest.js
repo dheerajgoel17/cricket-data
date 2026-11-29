@@ -24,7 +24,7 @@ function sb() {
   return base && key ? { base, key } : null;
 }
 
-async function upsertTipster(db, tip) {
+async function upsertTipster(db, tip, avatar = "") {
   const now = new Date().toISOString();
   const row = {
     tipster_key: tip.tipster_key,
@@ -32,6 +32,8 @@ async function upsertTipster(db, tip) {
     sources: [tip.source],
     last_seen_at: now,
   };
+  const face = String(avatar || "").trim().slice(0, 500);
+  if (face) row.avatar = face;
   const r = await fetch(`${db.base}/rest/v1/tipsters?on_conflict=tipster_key`, {
     method: "POST",
     headers: {
@@ -93,7 +95,7 @@ export async function ingestTips(items, db = sb()) {
       skipped.push({ id: raw?.id, intent: "unparseable" });
       continue;
     }
-    await upsertTipster(db, out.tip);
+    await upsertTipster(db, out.tip, raw?.avatar || raw?.tipster_avatar || "");
     await upsertTip(db, out.tip);
     accepted.push(out.tip.id);
   }

@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-11-29 — TipsterFace + SourceMark (X / Telegram)
+- **Path:** `site/src/components/app/source-mark.tsx`, `tip-card.tsx` (`TipsterFace`), `mobile/src/ui/source-mark.tsx`, `mobile/src/ui/tip-card.tsx`, DesignSystem Tips stage
+- **Change:** Tips rows and tipster chips show the tipster profile picture (or initials) with an X / Telegram mark. Feed joins `tipsters.avatar`; X handles use unavatar; private TG photos upload to the public `avatars/tipsters/` bucket on poll.
+- **Callers:** Tips tab web + app; DesignSystem Tips feed stage.
+- **PR:** #358
+
 ### 2026-11-29 — TipCard stake (Back/Lay · Nu)
 - **Path:** `site/src/components/app/tip-card.tsx`, `mobile/src/ui/tip-card.tsx`, `DesignSystem.tsx` Tips stage
 - **Change:** Tip rows show **Back/Lay Nu @ odds** (lay units = liability). Settled rows can show paper PnL in units. Catalogue TipCard demo uses a lay example.

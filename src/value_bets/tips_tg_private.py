@@ -60,6 +60,10 @@ async def _fetch_async(
                         continue
                 else:
                     continue
+            tipster_key = str(ch.get("tipster_key") or key)
+            from . import tips_avatar
+
+            avatar = await tips_avatar.fetch_telegram_avatar(client, entity, tipster_key)
             offset_id = 0
             reached_since = False
             while True:
@@ -91,15 +95,18 @@ async def _fetch_async(
                     text = tips_ocr.merge_caption_ocr(caption, ocr)
                     if not text:
                         continue
-                    out.append({
-                        "tipster_key": ch.get("tipster_key") or key,
+                    row = {
+                        "tipster_key": tipster_key,
                         "tipster_name": ch.get("name") or ch.get("tipster_name") or key,
                         "channel": key,
                         "id": mid,
                         "text": text,
                         "posted_at": date.isoformat() if date else "",
                         "url": "",
-                    })
+                    }
+                    if avatar:
+                        row["avatar"] = avatar
+                    out.append(row)
                 if reached_since:
                     break
                 # Incremental poll: stop once we hit messages we already have.

@@ -94,7 +94,16 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
     return last
 
 
-def _payload(tipster: dict[str, Any], *, source: str, ext_id: str, text: str, posted_at: str, url: str = "") -> dict[str, Any] | None:
+def _payload(
+    tipster: dict[str, Any],
+    *,
+    source: str,
+    ext_id: str,
+    text: str,
+    posted_at: str,
+    url: str = "",
+    avatar: str = "",
+) -> dict[str, Any] | None:
     """Build an ingest row, or None when the post is commentary / non-tip (not tracked)."""
     pick = tips_parse.parse_tip_text(text)
     intent = (pick or {}).get("intent") or "commentary"
@@ -103,6 +112,8 @@ def _payload(tipster: dict[str, Any], *, source: str, ext_id: str, text: str, po
         return None
     if not pick or pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None:
         return None
+    from . import tips_avatar
+
     row: dict[str, Any] = {
         "id": ext_id,
         "source": source,
@@ -116,6 +127,11 @@ def _payload(tipster: dict[str, Any], *, source: str, ext_id: str, text: str, po
     }
     if url:
         row["url"] = url
+    face = avatar or tipster.get("avatar") or ""
+    if not face and source == "twitter":
+        face = tips_avatar.x_avatar_url(str(tipster.get("x_handle") or tipster.get("twitter") or ""))
+    if face:
+        row["avatar"] = face
     return row
 
 
@@ -172,6 +188,7 @@ def collect(
                 text=p.get("text") or "",
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
+                avatar=str(p.get("avatar") or ""),
             )
             if row:
                 tips.append(row)

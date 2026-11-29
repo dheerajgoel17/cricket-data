@@ -12,7 +12,8 @@ import { AppHeader } from "@/ui/brand";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
 import { Working } from "@/ui/motion";
-import { TipCard } from "@/ui/tip-card";
+import { TipCard, TipsterFace } from "@/ui/tip-card";
+import { SourceMark } from "@/ui/source-mark";
 import { HScroll } from "@/ui/h-scroll";
 import { color, radius, space, t } from "@/ui/tokens";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
@@ -25,13 +26,20 @@ const STATUS = [
   { id: "unparseable", label: "Text" },
 ];
 
+const SOURCES = [
+  { id: "", label: "All sources" },
+  { id: "telegram", label: "Telegram", mark: "telegram" as const },
+  { id: "twitter", label: "X", mark: "twitter" as const },
+];
+
 function Tips() {
   const onDockScroll = useTabDockScroll();
   mark("render:Tips");
   const inset = useScreenInsets();
   const [status, setStatus] = useState("");
   const [tipster, setTipster] = useState("");
-  const feed = useQuery(tipsQuery({ status: status || undefined, tipster: tipster || undefined }));
+  const [source, setSource] = useState("");
+  const feed = useQuery(tipsQuery({ status: status || undefined, tipster: tipster || undefined, source: source || undefined }));
   const tips = feed.data?.tips || [];
   const tipsters = feed.data?.tipsters || [];
   const chips = useMemo(() => [{ tipster_key: "", tipster_name: "All", won: 0, lost: 0, settled: 0 }, ...tipsters], [tipsters]);
@@ -46,7 +54,8 @@ function Tips() {
             {chips.map((a) => {
               const on = tipster === a.tipster_key;
               return (
-                <Press key={a.tipster_key || "all"} onPress={() => { if (!on) { void Haptics.selectionAsync(); setTipster(a.tipster_key); } }} accessibilityRole="tab" accessibilityState={{ selected: on }} style={[styles.chip, on && styles.chipOn]}>
+                <Press key={a.tipster_key || "all"} onPress={() => { if (!on) { void Haptics.selectionAsync(); setTipster(a.tipster_key); } }} accessibilityRole="tab" accessibilityState={{ selected: on }} style={[styles.chip, on && styles.chipOn, a.tipster_key ? styles.chipFace : null]}>
+                  {a.tipster_key ? <TipsterFace name={a.tipster_name || a.tipster_key} avatar={a.avatar} size={22} /> : null}
                   <Text style={[styles.chipText, on && { color: color["primary-foreground"] }]} numberOfLines={1}>{a.tipster_name || a.tipster_key || "All"}</Text>
                   {a.settled ? <Text style={[styles.chipMeta, on && { color: color["primary-foreground"] }]}>{a.won}-{a.lost}</Text> : null}
                 </Press>
@@ -59,6 +68,17 @@ function Tips() {
             const on = status === s.id;
             return (
               <Press key={s.id || "all-status"} onPress={() => { if (!on) { void Haptics.selectionAsync(); setStatus(s.id); } }} accessibilityRole="tab" accessibilityState={{ selected: on }} style={[styles.chip, on && styles.chipOn]}>
+                <Text style={[styles.chipText, on && { color: color["primary-foreground"] }]}>{s.label}</Text>
+              </Press>
+            );
+          })}
+        </HScroll>
+        <HScroll contentContainerStyle={styles.chips}>
+          {SOURCES.map((s) => {
+            const on = source === s.id;
+            return (
+              <Press key={s.id || "all-source"} onPress={() => { if (!on) { void Haptics.selectionAsync(); setSource(s.id); } }} accessibilityRole="tab" accessibilityState={{ selected: on }} style={[styles.chip, on && styles.chipOn]}>
+                {s.mark ? <SourceMark source={s.mark} size={12} tint={on ? color["primary-foreground"] : color.foreground} /> : null}
                 <Text style={[styles.chipText, on && { color: color["primary-foreground"] }]}>{s.label}</Text>
               </Press>
             );
@@ -78,6 +98,7 @@ const styles = StyleSheet.create({
   blurb: { ...t.callout, color: color["muted-foreground"], marginBottom: space.snug },
   chips: { gap: space.tight, paddingVertical: space.tight, paddingRight: space.stack },
   chip: { flexDirection: "row", alignItems: "center", gap: space.hair, paddingHorizontal: space.snug, paddingVertical: space.hair, borderRadius: radius.chip, borderWidth: StyleSheet.hairlineWidth, borderColor: color.border, backgroundColor: color.card },
+  chipFace: { paddingLeft: space.hair },
   chipOn: { backgroundColor: color.primary, borderColor: color.primary },
   chipText: { ...t.calloutStrong, color: color.foreground },
   chipMeta: { ...t.caption, color: color["muted-foreground"] },
