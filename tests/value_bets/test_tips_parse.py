@@ -84,3 +84,7 @@ def test_telegram_exchange_side_follows_labelled_line():
     no = parse_tip_text("PAK A total fours 20 Not")
     assert (no["team"], no["market"], no["side"], no["line"]) == ("PAK A", "team_total_fours", "under", 20)
     assert parse_tip_text("AUS Backed @ 2.1") is None
+    for wording, side in (("Yes 213", "over"), ("No 213", "under"), ("213 Over", "over"),
+                          ("213 Under", "under"), ("Not over 213", "under")):
+        pick = parse_tip_text(f"ADKR 20 Over Runs {wording}")
+        assert (pick["side"], pick["line"]) == (side, 213)

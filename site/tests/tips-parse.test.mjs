@@ -112,4 +112,9 @@ test("Telegram exchange Yes and Not follow a labelled fancy line", () => {
   const no = parseTipText("PAK A total fours 20 Not");
   assert.deepEqual([no.team, no.market, no.side, no.line], ["PAK A", "team_total_fours", "under", 20]);
   assert.equal(parseTipText("AUS Backed @ 2.1"), null);
+  for (const [wording, side] of [["Yes 213", "over"], ["No 213", "under"], ["213 Over", "over"],
+    ["213 Under", "under"], ["Not over 213", "under"]]) {
+    const pick = parseTipText(`ADKR 20 Over Runs ${wording}`);
+    assert.deepEqual([pick.side, pick.line], [side, 213]);
+  }
 });

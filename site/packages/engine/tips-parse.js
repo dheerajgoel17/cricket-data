@@ -157,14 +157,15 @@ export function parseTipText(text) {
 
   const prop = /([A-Za-z][A-Za-z .'-]{1,40}?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?/i.exec(raw);
   let pick = null;
-  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total)\s*[:–—-]?\s*(?:(?<side>over|under|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>yes|not|no))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total)\s*[:–—-]?\s*(?:(?<side>not\s+over|over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>not\s+over|over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
   if (labelled) {
     const overs = Number(labelled.overs || 0);
+    const side = (labelled.side ?? labelled.exchangeSide).toLowerCase();
     pick = {
       kind: "fancy", team: cleanName(labelled.team),
       market: overs ? `overs_${overs}` : `team_total_${(labelled.stat || "runs").toLowerCase()}`,
       inn: Number(labelled.inn || 0),
-      side: labelled.side ? normSide(labelled.side) : labelled.exchangeSide.toLowerCase() === "yes" ? "over" : "under",
+      side: ["over", "o", "yes"].includes(side) ? "over" : "under",
       line: Number(labelled.line ?? labelled.exchangeLine),
       ...stakeBits, ...matchBits,
     };
