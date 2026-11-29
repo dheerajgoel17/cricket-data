@@ -129,13 +129,22 @@ _NATIONAL = {
 def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) -> bool:
     """A channel's team code (AUS, SA, AS W) against a full side name by initials. Leading letters (IND for
     India, but also Indonesia) are accepted only when a #AAAvBBB tag confirms the opponent (prefix=True)."""
-    if not re.fullmatch(r"[A-Z][A-Z ]{1,7}", name.strip()):
+    name = name.strip()
+    if re.fullmatch(r"[A-Za-z]{2,4} A", name):
+        name = name.upper()  # "PAk A" is PAK A
+    if not re.fullmatch(r"[A-Z][A-Z ]{1,7}", name):
         return False
+    young = re.fullmatch(r"([A-Z]{2,4}) A", name)  # IND A, PAK A, SL A: a national code and the A side
+    if young and young[1] in _NATIONAL:
+        return archive.team_key(side) == archive.team_key(f"{_NATIONAL[young[1]]} A")
     code = re.sub(r"[^A-Z]", "", name.upper())
     words = [w for w in re.findall(r"[A-Za-z]+", side) if w.lower() not in ("women", "womens")]
     if not words:
         return False
     initials = "".join(w[0] for w in words).upper()
+    parts = name.split()
+    if len(parts) > 1 and len(parts) == len(words) and all(w.upper().startswith(x) for x, w in zip(parts, words, strict=True)):
+        return True  # MI E for MI Emirates: each part opens the same word of the side
     forms = {code, code[:-1]} if female and code.endswith("W") and len(code) > 2 else {code}
     named = [_NATIONAL[f] for f in forms if f in _NATIONAL]
     if named:  # a national code names one country exactly, never a longer name that starts alike
@@ -146,9 +155,13 @@ def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) 
 _HASH_VS = re.compile(r"#([A-Za-z]{2,6})v([A-Za-z]{2,6})\b")
 
 
+_SPELLED = {"pondicherry": "Puducherry"}
+
+
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
+    name = _SPELLED.get(archive.team_key(name), name)
     key = archive.team_key(name)
     exact = [s for s in sides if archive.team_key(s) == key]
     hits = exact or [
@@ -197,6 +210,14 @@ def _match_days(tip: dict) -> set[str]:
 
 
 def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str) -> list[tuple[dict, str | None, dict | None]]:
+    hits = _matches_by(tip, matches, index, team, player, pid, False)
+    if not hits and team and re.fullmatch(r"[A-Z]{3,6}", team):  # WAR for Warriors: leading letters, accepted only when that day has one such side
+        hits = _matches_by(tip, matches, index, team, player, pid, True)
+        hits = hits if len(hits) == 1 else []
+    return hits
+
+
+def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str, prefix: bool) -> list[tuple[dict, str | None, dict | None]]:
     a, b = archive._sides({"match": tip.get("match_key")})
     if not (a and b):
         a, b = tip.get("match_a"), tip.get("match_b")
@@ -209,7 +230,7 @@ def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, playe
             continue
         sides = m["team_a"], m["team_b"]
         female = m.get("gender") == "female"
-        side = _team_match(team, sides, female) if team else None
+        side = _team_match(team, sides, female, prefix) if team else None
         if len(keys) == 2:
             codes = all(re.fullmatch(r"[A-Z][A-Z ]{1,7}", n or "") for n in (a, b))  # a header like "ADKR vs GG"
             resolved_codes = codes and len({_team_match(n, sides, female, prefix=True) for n in (a, b)} - {None}) == 2
@@ -276,6 +297,8 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         row = rows[0]
         if len(row.get("ov", [])) >= overs:
             return row["ov"][overs - 1], False
+        if overs == INN_LEN.get(m["fmt"]) and row["balls"] >= overs * m["bpo"]:  # the whole innings is the session: no tape needed
+            return row["runs"], False
         if row["balls"] < overs * m["bpo"] and (row["wkts"] >= 10 or
                 (row is innings[-1] and m["fmt"] != 2 and m.get("winner") == side
                  and len(innings) == 2 and row["runs"] > innings[0]["runs"] and not m["dls"])):
@@ -407,6 +430,12 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 hits = [(m, side, None)]
         if wmarket == "match_winner":  # a code like AUS carries no women's tag unless the channel wrote one
             hits = [h for h in hits if bool(_WOMEN.search(tip.get("team") or "")) == (h[0].get("gender") == "female")]
+        if len(hits) == 1 and hits[0][0].get("result") == "no result":  # abandoned: every winner / draw bet is void
+            match, side, _ = hits[0]
+            a, b = match["team_a"], match["team_b"]
+            return {"kind": "fancy", "team": side or "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": wmarket,
+                    "match_key": f"{a} vs {b}", "match_a": a, "match_b": b, "status": "void", "result_value": None, "pnl_u": 0.0,
+                    "settled_at": now_utc().isoformat()}
         if len(hits) == 1 and hits[0][0].get("result") in ("win", "draw"):
             match, side, _ = hits[0]
             if wmarket == "match_draw":
@@ -520,6 +549,93 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
             base.close()
 
 
+_LIVE_STAT = {"runs": "runs", "fours": "fours", "sixes": "sixes", "wickets": "wickets", "runs_conceded": "conceded"}
+
+
+def _live_matches(body: dict) -> list[dict]:
+    """The site's live body as the match rows the matchers read. Only a limited-overs match being played: a Test has two innings per side and a
+    count that can start again, so it waits for its end like before."""
+    out = []
+    for m in (body or {}).get("matches") or []:
+        names = [t.get("name") for t in m.get("teams") or []]
+        start = parse_ts(m.get("start"))
+        if m.get("status") != "live" or len(names) != 2 or not start or m.get("fmt") == "Test":
+            continue
+        out.append({"match_id": f"live-{m.get('id') or start.isoformat()}", "date": start.date().isoformat(), "team_a": names[0], "team_b": names[1],
+                    "gender": "female" if any(_WOMEN.search(n or "") for n in names) else "male", "match_type": m.get("fmt"), "result": "live",
+                    "players": [{"player": p.get("name") or "", "player_id": "", **{k: p.get(f) for k, f in _LIVE_STAT.items()}} for p in m.get("players") or []],
+                    "live": m})
+    return out
+
+
+def settle_live(tip: dict, live: list[dict], index: list[dict]) -> dict[str, Any] | None:
+    """Grade a tip while its match is still on, when the count has already passed the line: counts only go up, so an over is won and an under is lost for good.
+    A miss is never read mid-match. Session lines (first N overs) and a player's runs / fours / sixes / wickets / runs conceded settle this way; a team's innings
+    total waits for the match to qualify (a shortened match voids it). Whole-number lines need the count to go above the line, never level with it."""
+    if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
+        return None
+    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
+        return None
+    pid, player = tip.get("player_id"), tip.get("player_name") or ""
+    team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
+    resolved: dict[str, Any] = {}
+    if tip["kind"] == "fancy":
+        if not (team and overs and stat == "runs" and not inn and not bat_first):
+            return None
+        hits = _matches(tip, live, index, team, "", "")
+        if len(hits) != 1:
+            return None
+        match, side, _ = hits[0]
+        rows = [i for i in match["live"].get("innings") or [] if archive.team_key(i.get("team")) == archive.team_key(side)]
+        row = rows[0] if len(rows) == 1 else None
+        if not row or row.get("runs") is None or row.get("overs") is None or row["overs"] > overs:
+            return None  # past the session the live total is no longer the session score
+        value = row["runs"]
+        resolved = {"kind": "fancy", "team": side, "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": f"overs_{overs}"}
+    else:
+        if int(tip.get("inn") or 0):
+            return None
+        hits = _matches(tip, live, index, "", player, pid or "")
+        if len(hits) != 1:
+            return None
+        match = hits[0][0]
+        p = _player(match, player, "")
+        prop_stat = tip.get("stat") or "runs"
+        if not p or prop_stat not in _LIVE_STAT or p.get(prop_stat) is None:
+            return None
+        value = p[prop_stat]
+        resolved = {"player_id": None, "player_name": p["player"], "stat": prop_stat}
+    if not value > tip["line"]:
+        return None
+    a, b = match["team_a"], match["team_b"]
+    resolved.update(match_key=f"{a} vs {b}", match_a=a, match_b=b)
+    status = ledger.side_outcome(tip["side"], ledger.line_verdict(value, tip["line"]))
+    return {**resolved, "status": status, "result_value": value,
+            "pnl_u": tip_pnl_u(status, tip.get("odds"), action=tip.get("action") or "back", units=tip.get("units") or 1),
+            "settled_at": now_utc().isoformat()}
+
+
+def live_patches(open_tips: list[dict], body: dict, archive_root: Path):
+    live = _live_matches(body)
+    if not live or not open_tips:
+        return
+    index = ledger._archive_index(archive_root)
+    for tip in open_tips:
+        if patch := settle_live(tip, live, index):
+            yield tip["id"], patch
+
+
+def _live_body() -> dict | None:
+    site = (os.environ.get("SITE_URL") or "").rstrip("/")
+    if not site:
+        return None
+    try:
+        return archive._read_body(f"{site}/api/live")
+    except (OSError, ValueError) as e:  # the live route being down must not fail the run: the next one tries again
+        print(f"::warning::live route not read ({type(e).__name__}); no mid-match settlement")
+        return None
+
+
 def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data",
         base_zip: Path | None = None, dry_run: bool = False) -> dict[str, Any]:
     sb = _sb()
@@ -536,10 +652,18 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
     graded = {tip_id for tip_id, _ in graded_ids}
+    live_n = 0
+    if body := _live_body():
+        for tip_id, patch in live_patches([t for t in open_tips if t["id"] not in graded], body, archive_root):
+            graded.add(tip_id)
+            live_n += 1
+            if not dry_run:
+                patch_tip(base, key, tip_id, patch)
+            counts[patch["status"]] = counts.get(patch["status"], 0) + 1
     cutoff = now_utc() - timedelta(hours=48)
     stale = sum(1 for tip in open_tips if tip["id"] not in graded and (parse_ts(tip.get("posted_at")) or now_utc()) < cutoff)
     return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts,
-            "open_over_48h": stale}
+            "mid_match": live_n, "open_over_48h": stale}
 
 
 def main(argv: list[str] | None = None) -> int:

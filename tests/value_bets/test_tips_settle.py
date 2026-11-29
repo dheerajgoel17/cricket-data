@@ -195,3 +195,71 @@ def test_header_team_codes_resolve_the_match_for_a_match_total():
     got = settle_one(tip, [], [m], scorecard=lambda _: score)
     assert (got["result_value"], got["status"], got["match_key"]) == (22, "won", "Abu Dhabi Knight Riders vs Gulf Giants")  # 12 + 10 fours, under 25
     assert settle_one({**tip, "match_b": "XX"}, [], [m], scorecard=lambda _: score) is None
+
+
+def live_body(**match):
+    base = {"id": "m1", "status": "live", "fmt": "T20", "start": f"{DAY}T04:00:00Z",
+            "teams": [{"name": "North Stars"}, {"name": "South"}],
+            "innings": [{"n": 1, "team": "North Stars", "runs": 52, "wkts": 1, "overs": 7.2}],
+            "players": [{"name": "A Singh", "team": "North Stars", "runs": 38, "wickets": None},
+                        {"name": "B Rao", "team": "South", "runs": None, "wickets": 2}]}
+    return {"matches": [{**base, **match}]}
+
+
+def test_live_session_line_settles_once_passed():
+    from value_bets.tips_settle import live_patches
+    tip = {"id": "t1", **TIP, "market": "overs_10", "team": "North Stars", "text": "North Stars 10 Over Runs Over 49.5", "line": 49.5}
+    got = dict(live_patches([tip], live_body(), Path("none")))["t1"]
+    assert (got["status"], got["result_value"], got["market"], got["pnl_u"]) == ("won", 52, "overs_10", 1.6)
+    lay = {**tip, "id": "t2", "side": "under"}
+    assert dict(live_patches([lay], live_body(), Path("none")))["t2"]["status"] == "lost"
+    assert not dict(live_patches([{**tip, "line": 52}], live_body(), Path("none")))  # level with a whole line is not passed
+    assert not dict(live_patches([{**tip, "line": 60.5}], live_body(), Path("none")))  # still to play for: never a miss
+    later = live_body(innings=[{"n": 1, "team": "North Stars", "runs": 90, "wkts": 2, "overs": 12.0}])
+    assert not dict(live_patches([tip], later, Path("none")))  # past 10 overs the total is no longer the session score
+    assert not dict(live_patches([{**tip, "market": "team_total_runs", "text": "North Stars Over 49.5"}], live_body(), Path("none")))  # team totals wait
+
+
+def test_live_player_line_and_guards():
+    from value_bets.tips_settle import live_patches
+    tip = {"id": "p1", "kind": "prop", "posted_at": f"{DAY}T08:00:00Z", "side": "over", "line": 34.5, "odds": 1.9, "units": 1,
+           "player_name": "A Singh", "stat": "runs", "match_a": "North Stars", "match_b": "South", "text": "A Singh runs Over 34.5"}
+    got = dict(live_patches([tip], live_body(), Path("none")))["p1"]
+    assert (got["status"], got["result_value"], got["pnl_u"]) == ("won", 38, 0.9)
+    assert not dict(live_patches([tip], live_body(status="final"), Path("none")))
+    assert not dict(live_patches([tip], live_body(fmt="Test"), Path("none")))
+
+
+def test_channel_codes_resolve_a_sides_parts_and_spellings():
+    def hit(team, a, b, **extra):
+        m = {**MATCH, "team_a": a, "team_b": b, "gender": "male"}
+        tip = {**TIP, "kind": "fancy", "market": "overs_50", "team": team, "line": 300.5, **extra}
+        score = {**card(innings(a, 320, balls=300), innings(b, 250, balls=300), winner=a), "fmt": 1, "overs": 50}
+        return settle_one(tip, [], [m], scorecard=lambda _: score)
+    assert hit("IND A", "India A", "Nepal")["result_value"] == 320
+    assert hit("PAk A", "United Arab Emirates", "Pakistan A")["result_value"] == 250  # the A side batted second
+    assert hit("IND A", "India", "Nepal") is None  # India is not India A
+    win = {**MATCH, "team_a": "MI Emirates", "team_b": "Desert Vipers", "gender": "male", "winner": "MI Emirates"}
+    bet = {**TIP, "market": "match_winner", "team": "MI E", "line": 0.5, "text": "MI E Backed more @ Evens"}
+    assert settle_one(bet, [], [win])["status"] == "won"
+    assert settle_one({**bet, "team": "Pondicherry", "market": "overs_20", "text": "x"}, [], [{**win, "team_a": "Keralam", "team_b": "Puducherry"}],
+                      scorecard=lambda _: card(innings("Keralam", 150), innings("Puducherry", 190), winner="Puducherry"))["result_value"] == 190
+
+
+def test_prefix_code_only_when_one_side_fits_and_abandoned_winner_is_void():
+    day = {**MATCH, "gender": "male", "team_a": "Warriors", "team_b": "Dolphins"}
+    tip = {**TIP, "market": "overs_20", "team": "WAR", "line": 213.5}
+    got = settle_one(tip, [], [day], scorecard=lambda _: card(innings("Warriors", 214, ov=[0] * 19 + [214]), innings("Dolphins", 150), winner="Warriors"))
+    assert (got["result_value"], got["status"]) == (214, "won")
+    other = {**day, "team_a": "Warwickshire", "team_b": "Wales"}
+    assert settle_one(tip, [], [day, other], scorecard=lambda _: card(innings("Warriors", 214), innings("Dolphins", 150))) is None
+    washed = {**MATCH, "gender": "female", "team_a": "Melbourne Stars", "team_b": "Melbourne Renegades", "result": "no result"}
+    bet = {**TIP, "market": "match_winner", "team": "MS W", "line": 0.5, "text": "MS W Backed @ 2.4"}
+    got = settle_one(bet, [], [washed])
+    assert (got["status"], got["pnl_u"]) == ("void", 0.0)
+
+
+def test_twenty_over_line_settles_without_an_over_tape():
+    tip = {**TIP, "market": "overs_20", "team": "North Stars", "line": 191.5, "text": "North Stars 20 Over Runs Over 191.5"}
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: card(innings("North Stars", 171), innings("South", 172, balls=100), winner="South"))
+    assert (got["result_value"], got["status"]) == (171, "lost")
