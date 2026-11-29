@@ -1,18 +1,30 @@
-"""Settle open tipster tips from value_bets/archive player results (back/lay units PnL)."""
+"""Settle open tipster tips from completed cricket results (back/lay units PnL)."""
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
+from collections import defaultdict
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
-from . import ledger
-from .util import now_utc
+from cricket_data.registry import pending_provisional
+from cricket_data.store import Store
+from cricket_site.build import _dls_margin
+from cricket_site.crex_doc import balls_doc
+from cricket_site.parse import INN_LEN, parse_match, qualifies
+from cricket_site.sides import alike, same_pair
+
+from . import archive, ledger
+from .tips_parse import parse_tip_text
+from .util import now_utc, parse_ts
 
 
 def tip_pnl_u(status: str, odds, *, action: str = "back", units: float = 1.0) -> float:
@@ -74,7 +86,7 @@ def _req(method: str, url: str, key: str, data: Any = None) -> tuple[int, str]:
 def list_open(base: str, key: str) -> list[dict[str, Any]]:
     out, start = [], 0
     while True:
-        url = f"{base}/rest/v1/tips?select=*&status=eq.open&order=posted_at&limit=500&offset={start}"
+        url = f"{base}/rest/v1/tips?select=*&status=eq.open&order=posted_at,id&limit=500&offset={start}"
         code, body = _req("GET", url, key)
         if code >= 400:
             raise RuntimeError(f"list open tips HTTP {code}: {body[:120]}")
@@ -92,78 +104,324 @@ def patch_tip(base: str, key: str, tip_id: str, payload: dict[str, Any]) -> None
         raise RuntimeError(f"patch tip HTTP {code}: {body[:120]}")
 
 
-def resolve_value(tip: dict[str, Any], arc: dict[str, Any]) -> tuple[Any, bool]:
-    """Return (value, voided)."""
-    if tip.get("kind") != "prop":
-        return None, False
-    pid = tip.get("player_id") or ledger.resolve_player_id({
-        "player_id": tip.get("player_id"),
-        "stat": tip.get("stat"),
-        "selection": tip.get("player_name") or "",
-    }, arc)
+_TEAM_PICK = re.compile(
+    r"(?P<team>[a-z][a-z .&'-]{0,45}?)"
+    r"(?:\s+(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?)?"
+    r"(?:\s+(?:total\s+)?(?P<stat>runs|fours|sixes))?\s+"
+    r"(?P<side>over|under|o|u)\s+(?P<line>\d+(?:\.\d+)?)"
+    r"(?:\s+(?P<after>runs|fours|sixes))?"
+    r"(?:\s+(?:backed|laid))?(?:\s+with\s+\d+(?:\.\d+)?\s+(?:points|units?))?"
+    r"(?:\s+in\s+(?P<overs>\d+)\s+overs?)?(?:\s*[@]\s*\d+(?:\.\d+)?)?[\s✅🔻\ufe0f]*",
+    re.I,
+)
+_WOMEN = re.compile(r"\bwomen'?s?\b|\(w\)|\sw$", re.I)
+_FANCY = {"team_total_runs": "runs", "team_total_fours": "fours", "team_total_sixes": "sixes"}
+
+
+def _team_match(name: str, sides: tuple[str, str], female: bool) -> str | None:
+    if not name or (_WOMEN.search(name) and not female):
+        return None
+    key = archive.team_key(name)
+    exact = [s for s in sides if archive.team_key(s) == key]
+    hits = exact or [
+        s for s in sides if alike(name, s) or (
+            re.fullmatch(r"[A-Z]{2}", name)
+            and "".join(word[0] for word in re.findall(r"[A-Za-z]+", _WOMEN.sub("", s))).upper() == name
+        )
+    ]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _pick(tip: dict) -> tuple[str, str, int, int, bool]:
+    """Recover team market and scope without trusting ambiguous screenshot text."""
+    market = str(tip.get("market") or "").lower()
+    if tip.get("kind") == "fancy":
+        key = market.removesuffix("_bf")
+        session = re.fullmatch(r"overs_(\d+)", key)
+        if key in _FANCY or session:
+            return tip.get("team") or "", _FANCY.get(key, "runs"), int(tip.get("inn") or 0), int(session[1]) if session else 0, market.endswith("_bf")
+    raw = re.split(r"\n\s*(?:available at\b|#)", tip.get("text") or "", maxsplit=1, flags=re.I)[0]
+    match = _TEAM_PICK.fullmatch(" ".join(raw.split()))
+    if match and match["side"][0].lower() == tip["side"][0] and float(match["line"]) == tip["line"]:
+        team = match["team"].strip()
+        stat = (match["stat"] or match["after"] or "runs").lower()
+        return team, stat, int(match["inn"] or 0), int(match["overs"] or 0), False
+    return "", "", 0, 0, False
+
+
+def _match_days(tip: dict) -> set[str]:
+    start = parse_ts(tip.get("start_utc"))
+    stamp = start or parse_ts(tip.get("posted_at"))
+    if stamp is None:
+        return set()
+    # The feed timestamps are UTC, while fixture dates may use the competition's local date.
+    return {(stamp + timedelta(hours=h)).date().isoformat() for h in (-12, 0, 14)} if start else {stamp.date().isoformat(), (stamp + timedelta(hours=5, minutes=30)).date().isoformat()}
+
+
+def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str) -> list[tuple[dict, str | None, dict | None]]:
+    a, b = archive._sides({"match": tip.get("match_key")})
+    if not (a and b):
+        a, b = tip.get("match_a"), tip.get("match_b")
+    keys = frozenset(archive.team_key(n) for n in (a, b) if n)
+    start = parse_ts(tip.get("start_utc"))
+    days = _match_days(tip)
+    hits = []
+    for m in matches:
+        if m["date"] not in days:
+            continue
+        sides = m["team_a"], m["team_b"]
+        female = m.get("gender") == "female"
+        side = _team_match(team, sides, female) if team else None
+        if len(keys) == 2 and (any(_WOMEN.search(n) for n in (a, b)) and not female
+                               or not same_pair(keys, frozenset(archive.team_key(n) for n in sides))):
+            continue
+        if team and not side:
+            continue
+        if not team and len(keys) != 2 and not _player(m, player, pid):
+            continue
+        arcs = [arc for arc in index if same_pair(arc["k"], frozenset(archive.team_key(n) for n in sides))
+                and arc["start"].date().isoformat() in days and
+                (start is None or abs((arc["start"] - start).total_seconds()) < archive.SAME)
+                and _archive_gender(arc) == female]
+        if start and not arcs and m["date"] != start.date().isoformat():
+            continue
+        hits.append((m, side, arcs[0] if len(arcs) == 1 else None))
+    if team:
+        exact = [hit for hit in hits if archive.team_key(hit[1]) == archive.team_key(team)]
+        return exact or hits
+    if start:
+        return [hit for hit in hits if hit[2]] or hits
+    return hits
+
+
+def _archive_gender(arc: dict) -> bool:
+    return any(_WOMEN.search(n) for n in archive._sides({"match": arc["match"]}))
+
+
+def _player(match: dict, name: str, pid: str) -> dict | None:
+    rows = match.get("players") or []
+    named = [p for p in rows if name and ledger._name_key(p.get("player", "")) == ledger._name_key(name)]
+    hits = [p for p in rows if pid and p.get("player_id") == pid] or named
+    return hits[0] if len(hits) == 1 else None
+
+
+def _archive_player(tip: dict, arc: dict) -> tuple[str | None, Any]:
     stat = tip.get("stat") or "runs"
+    pid = ledger.resolve_player_id({**tip, "stat": stat, "selection": tip.get("player_name") or ""}, arc)
     inn = int(tip.get("inn") or 0)
-    if not pid:
+    value = arc["results"].get((pid, stat, inn))
+    if value is None and tip.get("player_id") and tip.get("player_name"):
+        pid = ledger.resolve_player_id({"stat": stat, "selection": tip["player_name"]}, arc)
+        value = arc["results"].get((pid, stat, inn))
+    return pid, value
+
+
+def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first: bool) -> tuple[Any, bool]:
+    innings = m.get("innings") or []
+    if not innings:
         return None, False
-    key = (pid, stat, inn)
-    if key in arc.get("results") or {}:
-        return arc["results"][key], False
-    if arc.get("has_results"):
-        return None, True  # played out, player missing → void
-    return None, False
+    if bat_first and not inn and innings[0]["team"] != side:
+        return None, True
+    rows = [i for i in innings if i["team"] == side]
+    if inn:
+        rows = rows[inn - 1:inn]
+    if not rows:
+        return None, False
+    if overs:
+        if stat != "runs" or (not inn and len(rows) > 1) or overs > INN_LEN.get(m["fmt"], overs):
+            return None, False
+        row = rows[0]
+        if len(row.get("ov", [])) >= overs:
+            return row["ov"][overs - 1], False
+        if row["balls"] < overs * m["bpo"] and (row["wkts"] >= 10 or
+                (row is innings[-1] and m["fmt"] != 2 and m.get("winner") == side
+                 and len(innings) == 2 and row["runs"] > innings[0]["runs"] and not m["dls"])):
+            return row["runs"], False
+        return None, False
+    if m.get("incomplete"):
+        return None, False
+    if m["fmt"] == 2 and not inn:  # plain team-total text gives no scope in a multi-innings match
+        return None, False
+    if not qualifies(m):
+        return None, True
+    field = {"runs": "runs", "fours": "f4", "sixes": "f6"}[stat]
+    return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
 
 
-def settle_one(tip: dict[str, Any], index: list[dict]) -> dict[str, Any] | None:
-    match = tip.get("match_key") or ""
-    if tip.get("match_a") and tip.get("match_b") and not match:
-        match = f"{tip['match_a']} vs {tip['match_b']}"
-    arc = ledger._find_archive(index, match, tip.get("start_utc"))
-    if not arc or not arc.get("has_results"):
+def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) -> dict | None:
+    mid = m["match_id"]
+    if base and f"{mid}.json" in base.NameToInfo:
+        return parse_match(mid, json.loads(base.read(f"{mid}.json")))
+    info = {"dates": [m["date"]], "teams": [m["team_a"], m["team_b"]],
+            "event": m.get("event"), "match_type": m.get("match_type"),
+            "outcome": {"winner": m.get("winner"), "result": m.get("result"),
+                        **({"method": "DLS"} if _dls_margin(m) else {})}}
+    score = parse_match(mid, {"info": info, "innings": []})
+    stated = m.get("innings") or []
+    if not score or not stated:
         return None
-    value, voided = resolve_value(tip, arc)
-    if voided:
-        return {"status": "void", "result_value": None, "pnl_u": 0.0, "settled_at": now_utc().isoformat()}
-    if value is None:
+    # The provisional file supplies official innings totals including extras. Only
+    # use a delivery tape when its ending score and ball count corroborate it.
+    tape = parse_match(mid, balls_doc(deliveries, info)) if deliveries else None
+    for n, row in enumerate(stated):
+        team = next((name for name in info["teams"] if archive.team_key(name) == archive.team_key(row["team"])), None)
+        if team is None:
+            return None
+        i = {"team": team, "runs": row["runs"], "wkts": row["wickets"], "balls": row["balls"]}
+        if tape and n < len(tape["innings"]):
+            t = tape["innings"][n]
+            if all(t[k] == i[k] for k in ("team", "runs", "balls", "wkts")):
+                i["ov"] = t["ov"]
+        if score["fmt"] != 2 and m.get("players"):
+            batters = [p for p in m["players"] if archive.team_key(p.get("team")) == archive.team_key(team)]
+            if batters and sum(int(p.get("balls") or 0) for p in batters) >= i["balls"]:
+                i.update(f4=sum(int(p.get("fours") or 0) for p in batters), f6=sum(int(p.get("sixes") or 0) for p in batters))
+        score["innings"].append(i)
+    if score["fmt"] != 2:
+        if len(stated) != 2:
+            return None
+        if not score["dls"] and score["winner"] == score["innings"][1]["team"] and stated[1]["runs"] <= stated[0]["runs"]:
+            score["incomplete"] = True  # incomplete chase or an unmarked weather adjustment
+    return score
+
+
+def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None) -> dict[str, Any] | None:
+    if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
-    verdict = ledger.line_verdict(value, tip.get("line"))
-    status = ledger.side_outcome(tip.get("side"), verdict)
-    return {
-        "status": status,
-        "result_value": value,
-        "pnl_u": tip_pnl_u(
-            status,
-            tip.get("odds"),
-            action=str(tip.get("action") or "back"),
-            units=float(tip.get("units") or 1),
-        ),
-        "settled_at": now_utc().isoformat(),
-    }
+    pid, player = tip.get("player_id"), tip.get("player_name") or ""
+    team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
+    if tip.get("kind") == "prop" and not player and not pid:
+        parsed = parse_tip_text(tip.get("text") or "") or {}
+        if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
+            player = parsed.get("player_name") or ""
+    hits = _matches(tip, matches, index, team, player, pid) if team else []
+    value, voided, resolved = None, False, {}
+    arc = None
+    if len(hits) == 1 and scorecard and hits[0][0].get("result") in ("win", "tie", "draw"):
+        match, side, arc = hits[0]
+        score = scorecard(match)
+        if score:
+            value, voided = _fancy_value(score, side, stat, inn, overs, bat_first)
+            resolved = {"kind": "fancy", "team": side, "inn": inn, "player_id": None, "player_name": "", "stat": "",
+                        "market": (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if bat_first else "")}
+    elif not hits and tip.get("kind") == "prop":
+        candidates = _matches(tip, matches, index, "", player, pid)
+        if len(candidates) == 1:
+            match, _, arc = candidates[0]
+            p = _player(match, player, pid)
+            if p and match.get("result") in ("win", "tie", "draw") and not int(tip.get("inn") or 0):
+                prop_stat = tip.get("stat") or "runs"
+                participation = {"runs": "balls", "fours": "balls", "sixes": "balls",
+                                 "wickets": "balls_bowled", "runs_conceded": "balls_bowled"}
+                field = participation.get(prop_stat)
+                if field and p.get(prop_stat) not in (None, ""):
+                    value = int(p[prop_stat])
+                    if not int(p.get(field) or 0) and not value:
+                        value, voided = None, True
+                resolved = {"player_id": p.get("player_id") or None, "player_name": p["player"], "stat": prop_stat}
+            if value is None and not voided and arc:
+                player_id, value = _archive_player({**tip, "player_name": player, **resolved}, arc)
+                if player_id:
+                    resolved["player_id"] = player_id
+            hits = candidates
+        elif not candidates:
+            a, b = archive._sides({"match": tip.get("match_key")})
+            a, b = (a, b) if a and b else (tip.get("match_a") or "", tip.get("match_b") or "")
+            keys = frozenset(archive.team_key(name) for name in (a, b) if name)
+            start = parse_ts(tip.get("start_utc"))
+            days = _match_days(tip)
+            archives = []
+            for item in index:
+                if item["start"].date().isoformat() not in days:
+                    continue
+                if start and abs((item["start"] - start).total_seconds()) >= archive.SAME:
+                    continue
+                if len(keys) == 2 and (not same_pair(keys, item["k"]) or
+                                       ((_WOMEN.search(a) or _WOMEN.search(b)) and not _archive_gender(item))):
+                    continue
+                player_id, result = _archive_player({**tip, "player_name": player}, item)
+                if player_id and (len(keys) == 2 or any(line.get("pid") == player_id for line in item["lines"])):
+                    archives.append((item, player_id, result))
+            if len(archives) == 1:
+                arc, player_id, value = archives[0]
+                a, b = archive._sides(arc)
+                resolved.update(match_key=arc["match"], match_a=a, match_b=b, player_id=player_id)
+    if value is None and not voided:
+        return None
+    if len(hits) == 1:
+        match, _, arc = hits[0]
+        a, b = match["team_a"], match["team_b"]
+        resolved.update(match_key=f"{a} vs {b}", match_a=a, match_b=b)
+    if arc:
+        resolved["start_utc"] = arc["start"].isoformat()
+    status = "void" if voided else ledger.side_outcome(tip["side"], ledger.line_verdict(value, tip["line"]))
+    return {**resolved, "status": status, "result_value": value,
+            "pnl_u": tip_pnl_u(status, tip.get("odds"), action=tip.get("action") or "back", units=tip.get("units") or 1),
+            "settled_at": now_utc().isoformat()}
 
 
-def run(*, archive_root: Path = DEFAULT_ARCHIVE) -> dict[str, Any]:
+def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Path, base_zip: Path | None = None):
+    if not open_tips:
+        return
+    index = ledger._archive_index(archive_root)
+    store = Store(data_root)
+    days = set().union(*(_match_days(tip) for tip in open_tips))
+    months = {d[:7] for d in days}
+    matches = [m for m in pending_provisional(store) if m["date"] in days]
+    players = defaultdict(list)
+    deliveries = defaultdict(list)
+    for month in sorted(months):
+        matches.extend(m for m in store.read("matches", month) if m["date"] in days)
+        for p in store.read("players", month):
+            if p["date"] in days:
+                players[p["match_id"]].append(p)
+        for ball in store.read("balls", month):
+            if ball["date"] in days:
+                deliveries[ball["match_id"]].append(ball)
+    for m in matches:
+        m.setdefault("players", players[m["match_id"]])
+    base = zipfile.ZipFile(base_zip) if base_zip else None
+    scores = {}
+
+    def scorecard(m):
+        mid = m["match_id"]
+        if mid not in scores:
+            scores[mid] = _scorecard(m, deliveries[mid], base)
+        return scores[mid]
+
+    try:
+        for tip in open_tips:
+            if patch := settle_one(tip, index, matches, scorecard=scorecard):
+                yield tip["id"], patch
+    finally:
+        if base:
+            base.close()
+
+
+def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data",
+        base_zip: Path | None = None, dry_run: bool = False) -> dict[str, Any]:
     sb = _sb()
     if not sb:
         return {"ok": False, "error": "SUPABASE_URL / SUPABASE_SERVICE_KEY missing"}
     base, key = sb
-    index = ledger._archive_index(archive_root)
     open_tips = list_open(base, key)
-    settled = 0
-    for tip in open_tips:
-        if tip.get("kind") != "prop" or tip.get("line") is None:
-            continue
-        patch = settle_one(tip, index)
-        if not patch:
-            continue
-        patch_tip(base, key, tip["id"], patch)
-        settled += 1
-    return {"ok": True, "open": len(open_tips), "settled": settled}
+    counts: dict[str, int] = {}
+    for tip_id, patch in settlement_patches(open_tips, archive_root, data_root, base_zip):
+        if not dry_run:
+            patch_tip(base, key, tip_id, patch)
+        status = patch["status"]
+        counts[status] = counts.get(status, 0) + 1
+    return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts}
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Settle open tipster tips from the archive")
+    ap = argparse.ArgumentParser(description="Settle open tipster tips from completed cricket data")
     ap.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
+    ap.add_argument("--data", type=Path, default=ROOT / "data")
+    ap.add_argument("--zip", type=Path, help="Base ball-by-ball ZIP for canonical innings and sessions")
+    ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
-    out = run(archive_root=args.archive)
+    out = run(archive_root=args.archive, data_root=args.data, base_zip=args.zip, dry_run=args.dry_run)
     print(json.dumps(out, indent=2))
     return 0 if out.get("ok") else 1
 

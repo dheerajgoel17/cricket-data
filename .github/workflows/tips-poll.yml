@@ -15,6 +15,7 @@ on:
   pull_request:
     paths:
       - "src/value_bets/tips_*.py"
+      - "tests/value_bets/test_tips_*.py"
       - "config/tipsters.json"
       - ".github/workflows/tips-poll.yml"
 
@@ -30,6 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      BASE_DATA_URL: ${{ secrets.BASE_DATA_URL }}
       SITE_URL: ${{ vars.SITE_URL }}
       TIPS_INGEST_TOKEN: ${{ secrets.TIPS_INGEST_TOKEN }}
       TIPS_TG_PREVIEW_BASE: ${{ secrets.TIPS_TG_PREVIEW_BASE }}
@@ -62,10 +64,31 @@ jobs:
       - name: Dry-run on PR
         if: ${{ github.event_name == 'pull_request' }}
         run: python -m value_bets.tips_poll --dry-run
-      - name: Settle tips
-        if: ${{ github.event_name != 'pull_request' }}
-        run: python -m value_bets.tips_settle
+      - name: Base archive cache date
+        if: ${{ github.event_name != 'pull_request' && env.SUPABASE_SERVICE_KEY != '' }}
+        id: day
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Restore Base archive
+        if: ${{ steps.day.outputs.date != '' }}
+        uses: actions/cache@v4
+        with:
+          path: .tipscache/all_json.zip
+          key: tips-base-${{ steps.day.outputs.date }}
+      - name: Fetch Base archive
+        if: ${{ steps.day.outputs.date != '' && env.BASE_DATA_URL != '' }}
+        run: |
+          if [ ! -f .tipscache/all_json.zip ]; then
+            python scripts/download_base_archive.py .tipscache/all_json.zip
+          fi
         continue-on-error: true
+      - name: Settle tips
+        if: ${{ steps.day.outputs.date != '' }}
+        run: |
+          if [ -f .tipscache/all_json.zip ]; then
+            python -m value_bets.tips_settle --zip .tipscache/all_json.zip
+          else
+            python -m value_bets.tips_settle
+          fi
       - name: Commit poll cursors
         if: ${{ github.event_name != 'pull_request' }}
         run: |

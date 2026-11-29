@@ -1,0 +1,98 @@
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+from cricket_data.models import MatchRecord, PlayerPerf
+from cricket_data.store import Store
+from value_bets.tips_settle import settle_one, settlement_patches
+
+DAY = "2026-11-29"
+MATCH = {"date": DAY, "team_a": "North Stars", "team_b": "South", "result": "win", "gender": "female"}
+TIP = {"kind": "fancy", "posted_at": f"{DAY}T08:00:00Z", "side": "over", "line": 40, "odds": 1.8, "units": 2}
+
+
+def innings(team, runs, balls=120, **extras):
+    return {"team": team, "runs": runs, "balls": balls, "wkts": 3, **extras}
+
+
+def card(*rows, winner="South", dls=0):
+    return {"innings": list(rows), "fmt": 0, "overs": 20, "bpo": 6, "winner": winner, "res": 0, "dls": dls}
+
+
+def test_recovers_team_session_misparsed_as_prop():
+    tip = {**TIP, "kind": "prop", "player_name": "Stars Women", "text": "Stars Women over 40 backed with 2 points in 6 overs"}
+    score = card(innings("North Stars", 150, ov=[9, 17, 26, 32, 38, 48]), innings("South", 151))
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["kind"], got["market"], got["match_key"]) == ("fancy", "overs_6", "North Stars vs South")
+    assert (got["result_value"], got["status"], got["pnl_u"]) == (48, "won", 1.6)
+    assert settle_one(tip, [], [MATCH, {**MATCH, "team_b": "East"}], scorecard=lambda _: score) is None
+    assert settle_one(tip, [], [{**MATCH, "gender": "male"}], scorecard=lambda _: score) is None
+
+
+def test_fancy_uses_real_totals_and_void_rules():
+    tip = {**TIP, "text": "North Stars Total Fours\nOver 10.5 ✅️\n\nAvailable at the book", "line": 10.5}
+    score = card(innings("North Stars", 150, f4=10), innings("South", 151, balls=55))
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"], got["pnl_u"]) == (10, "lost", -2)
+    shortened = card(innings("North Stars", 60, balls=60, f4=7), innings("South", 55, balls=60), winner="North Stars", dls=1)
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: shortened)["status"] == "void"
+    batting_first = {**TIP, "team": "South", "market": "team_total_runs_bf"}
+    assert settle_one(batting_first, [], [MATCH], scorecard=lambda _: score)["status"] == "void"
+
+
+def test_session_requires_checkpoint_or_natural_end():
+    tip = {**TIP, "text": "South over 40 in 6 overs"}
+    quick_chase = card(innings("North Stars", 35), innings("South", 36, balls=23))
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: quick_chase)
+    assert (got["result_value"], got["status"]) == (36, "lost")
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**quick_chase, "dls": 1}) is None
+    full_chase = card(innings("North Stars", 150), innings("South", 151, balls=110))
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: full_chase) is None
+
+
+def test_player_name_recovered_and_missing_archive_result_stays_open():
+    p = PlayerPerf("m", DAY, "Asha Rao", player_id="player", runs=43, balls=30).row()
+    match = {**MATCH, "players": [p]}
+    tip = {**TIP, "kind": "prop", "text": "Asha Rao over 40 runs"}
+    got = settle_one(tip, [], [match])
+    assert (got["player_id"], got["result_value"], got["status"]) == ("player", 43, "won")
+    assert settle_one({**tip, "text": "unidentified pick", "player_id": "bad"}, [], [match]) is None
+
+
+def test_base_zip_supplies_score_for_open_tip(tmp_path: Path):
+    data = tmp_path / "data"
+    store = Store(data)
+    store.upsert([MatchRecord("123", DAY, "T20", gender="female", team_a="North Stars", team_b="South", result="win", winner="South")])
+    archive = tmp_path / "base.zip"
+    doc = {"info": {"dates": [DAY], "teams": ["North Stars", "South"], "match_type": "T20",
+                    "outcome": {"winner": "South"}},
+           "innings": [{"team": "North Stars", "overs": [{"over": 0, "deliveries": [
+               {"batter": "A", "non_striker": "B", "bowler": "C", "runs": {"total": 1, "batter": 1, "extras": 0}}
+               for _ in range(6)]}]}]}
+    with ZipFile(archive, "w") as z:
+        z.writestr("123.json", json.dumps(doc))
+    tip = {**TIP, "id": "tip", "text": "North Stars over 5 in 1 over", "line": 5}
+    [(tip_id, result)] = list(settlement_patches([tip], tmp_path / "archive", data, archive))
+    assert (tip_id, result["status"], result["result_value"]) == ("tip", "won", 6)
+
+
+def test_player_archive_match_without_start_or_match_key():
+    from value_bets.util import parse_ts
+
+    archived = {"match": "North Stars vs South", "start": parse_ts(f"{DAY}T07:55:00Z"),
+                "k": frozenset(("northstars", "south")), "results": {("p1", "runs", 0): 43},
+                "lines": [{"pid": "p1", "player": "Asha Rao", "stat": "runs"}]}
+    tip = {**TIP, "kind": "prop", "player_id": "stale", "player_name": "Asha Rao"}
+    got = settle_one(tip, [archived])
+    assert (got["match_key"], got["player_id"], got["status"]) == ("North Stars vs South", "p1", "won")
+    assert settle_one(tip, [{**archived, "results": {}}]) is None
+    assert settle_one(tip, [archived, {**archived, "match": "North Stars vs East"}]) is None
+
+
+def test_team_initials_with_explicit_test_innings():
+    match = {**MATCH, "team_a": "South Africa", "team_b": "Bangladesh", "gender": "male"}
+    tip = {**TIP, "side": "under", "line": 442.5, "text": "SA 1st Inns Runs\nUnder 442.5 🔻"}
+    score = {**card(innings("South Africa", 494), innings("Bangladesh", 135),
+                    innings("Bangladesh", 140), winner="South Africa"), "fmt": 2}
+    got = settle_one(tip, [], [match], scorecard=lambda _: score)
+    assert (got["team"], got["inn"], got["result_value"], got["status"]) == ("South Africa", 1, 494, "lost")
