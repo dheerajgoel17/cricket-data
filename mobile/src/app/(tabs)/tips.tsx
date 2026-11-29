@@ -14,7 +14,7 @@ import { useScreenInsets } from "@/ui/insets";
 import { Working } from "@/ui/motion";
 import { TipCard } from "@/ui/tip-card";
 import { HScroll } from "@/ui/h-scroll";
-import { color, font, radius, space, t } from "@/ui/tokens";
+import { color, radius, space, t } from "@/ui/tokens";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
 
 const STATUS = [
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   chips: { gap: space.tight, paddingVertical: space.tight, paddingRight: space.stack },
   chip: { flexDirection: "row", alignItems: "center", gap: space.hair, paddingHorizontal: space.snug, paddingVertical: space.hair, borderRadius: radius.chip, borderWidth: StyleSheet.hairlineWidth, borderColor: color.border, backgroundColor: color.card },
   chipOn: { backgroundColor: color.primary, borderColor: color.primary },
-  chipText: { ...t.callout, fontFamily: font.bold, color: color.foreground },
+  chipText: { ...t.calloutStrong, color: color.foreground },
   chipMeta: { ...t.caption, color: color["muted-foreground"] },
 });
 

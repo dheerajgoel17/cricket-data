@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { Text } from "@/ui/text";
-import { color, font, space, t } from "@/ui/tokens";
+import { color, space, t } from "@/ui/tokens";
 import { push } from "@/lib/nav";
 
 export type TipRow = {
@@ -84,9 +84,9 @@ export function TipCard({ tip }: { tip: TipRow }) {
 const styles = StyleSheet.create({
   card: { gap: space.tight, paddingVertical: space.stack, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.border },
   head: { flexDirection: "row", justifyContent: "space-between", gap: space.snug },
-  name: { ...t.callout, fontFamily: font.bold, flexShrink: 1 },
+  name: { ...t.calloutStrong, flexShrink: 1 },
   when: { ...t.footnote, color: color["muted-foreground"] },
-  line: { ...t.body, fontFamily: font.bold },
+  line: { ...t.bodyStrong },
   text: { ...t.callout, color: color["muted-foreground"] },
   foot: { flexDirection: "row", flexWrap: "wrap", gap: space.tight },
   meta: { ...t.footnote, color: color["muted-foreground"] },

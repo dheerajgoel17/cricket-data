@@ -91,6 +91,24 @@
     ]
   },
   {
+    "path": "mobile/src/app/(tabs)/tips.tsx",
+    "platform": "native",
+    "route": true,
+    "exports": [],
+    "dependencies": [
+      "mobile/src/ui/lazy-tab.tsx",
+      "mobile/src/ui/liquid-refresh.tsx",
+      "mobile/src/ui/press.tsx",
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/brand.tsx",
+      "mobile/src/ui/empty-state.tsx",
+      "mobile/src/ui/motion.tsx",
+      "mobile/src/ui/tip-card.tsx",
+      "mobile/src/ui/h-scroll.tsx",
+      "mobile/src/components/tab-dock-scroll.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/app/_layout.tsx",
     "platform": "native",
     "route": true,
@@ -1262,6 +1280,17 @@
     ]
   },
   {
+    "path": "mobile/src/ui/tip-card.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "TipCard"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/toss.tsx",
     "platform": "native",
     "route": false,
@@ -2172,6 +2201,16 @@
     "dependencies": []
   },
   {
+    "path": "site/src/components/app/tip-card.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "TipCard",
+      "TipsterChip"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "site/src/components/app/tournament-stats.tsx",
     "platform": "web",
     "route": false,
@@ -2743,6 +2782,7 @@
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/pill-tabs.tsx",
       "site/src/components/app/skeletons.tsx",
+      "site/src/components/app/tip-card.tsx",
       "site/src/components/ui/badge.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/input.tsx",
@@ -2955,6 +2995,21 @@
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/forms.tsx"
+    ]
+  },
+  {
+    "path": "site/src/pages/Tips.tsx",
+    "platform": "web",
+    "route": true,
+    "exports": [
+      "TipsPage"
+    ],
+    "dependencies": [
+      "site/src/components/app/tip-card.tsx",
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/forms.tsx",
+      "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/skeletons.tsx"
     ]
   },
   {

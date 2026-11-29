@@ -53,7 +53,7 @@ def preview_base() -> str:
     return ( __import__("os").environ.get("TIPS_TG_PREVIEW_BASE") or "").rstrip("/")
 
 
-def fetch_public_channel(username: str, *, after_id: int = 0, limit: float = 1.0) -> list[dict[str, Any]]:
+def fetch_public_channel(username: str, *, after_id: int = 0, pause: float = 1.0) -> list[dict[str, Any]]:
     """Newest posts from a public channel preview. ``after_id`` keeps only newer message ids."""
     base = preview_base()
     if not base:
