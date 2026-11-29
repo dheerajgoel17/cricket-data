@@ -136,7 +136,11 @@ export async function ingestTips(items, db = sb()) {
     accepted.push(out.tip.id);
   }
 
-  await upsertRows(db, "tipsters", [...tipsterByKey.values()], "tipster_key");
+  // A bulk upsert needs every row to carry the same keys. Rows with an avatar and rows without go separately,
+  // so a tipster with no avatar never blanks another's and a new channel cannot fail the whole batch.
+  const known = [...tipsterByKey.values()];
+  await upsertRows(db, "tipsters", known.filter((row) => "avatar" in row), "tipster_key");
+  await upsertRows(db, "tipsters", known.filter((row) => !("avatar" in row)), "tipster_key");
   await upsertRows(db, "tipsters", [...cashoutTipsters.values()].filter((row) => !tipsterByKey.has(row.tipster_key)),
     "tipster_key", "ignore-duplicates");
   // Keep tip batches small enough for PostgREST + Worker CPU; still 2 subrequests total for a typical poll.
