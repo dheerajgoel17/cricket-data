@@ -281,27 +281,29 @@ def run(
     dry_run: bool = False,
     telegram_only: bool = False,
     since: datetime | None = None,
-    grok_audit: bool = False,
+    ai_audit: bool = False,
 ) -> dict[str, Any]:
     tipsters = load_tipsters(config)
     state = load_state(state_path)
     sources: dict[str, Any] = {}
-    posts: list[tuple[str, str, bool]] | None = [] if grok_audit else None
-    if grok_audit:
+    posts: list[tuple[str, str, bool]] | None = [] if ai_audit else None
+    if ai_audit:
         from . import tips_audit
 
         dry_run = telegram_only = True
         try:
             endpoint, token = tips_audit.audit_config()
-            smoke = tips_audit._classify(["North Stars total fours 10.5 Yes", "Good morning"], endpoint, token)
+            smoke, _ = tips_audit._classify(["North Stars total fours 10.5 Yes", "Good morning"], endpoint, token)
         except tips_audit.AuditError as exc:
             return {"ok": False, "audit_error": str(exc)}
-        print(json.dumps({"grok_authenticated": True, "synthetic_labels": smoke}), flush=True)
+        if smoke != ["fancy", "commentary"]:
+            return {"ok": False, "audit_error": "synthetic_classification_failed", "synthetic_labels": smoke}
+        print(json.dumps({"workers_ai_authenticated": True, "synthetic_labels": smoke}), flush=True)
     tips, new_state = collect(tipsters, state, since=since, diagnostics=sources, avatars=not dry_run,
                               telegram_only=telegram_only, audit_posts=posts)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
     if posts is not None:
-        result["grok_audit"] = tips_audit.audit_posts(posts, endpoint, token)
+        result["ai_audit"] = tips_audit.audit_posts(posts, endpoint, token)
     if since:
         result["since"] = since.isoformat()
     if dry_run:
@@ -324,7 +326,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--state", type=Path, default=DEFAULT_STATE)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--telegram-only", action="store_true")
-    ap.add_argument("--grok-audit", action="store_true")
+    ap.add_argument("--ai-audit", action="store_true")
     ap.add_argument(
         "--since",
         default="",
@@ -332,10 +334,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = ap.parse_args(argv)
     since = parse_since(args.since or None)
-    if args.grok_audit and since is None:
-        ap.error("--grok-audit requires --since")
+    if args.ai_audit and since is None:
+        ap.error("--ai-audit requires --since")
     out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, telegram_only=args.telegram_only,
-              since=since, grok_audit=args.grok_audit)
+              since=since, ai_audit=args.ai_audit)
     print(json.dumps(out, indent=2))
     if out.get("audit_error"):
         return 1

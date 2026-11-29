@@ -20,8 +20,8 @@ on:
         description: "Check Telegram channels only."
         type: boolean
         default: false
-      grok_audit:
-        description: "Read-only Telegram text audit using Grok. Requires since."
+      ai_audit:
+        description: "Read-only Telegram text audit using Workers AI. Requires since."
         type: boolean
         default: false
   pull_request:
@@ -66,20 +66,21 @@ jobs:
       - name: Poll tipsters
         env:
           TIPS_SINCE: ${{ inputs.since || '' }}
-          TIPS_GROK_AUDIT: ${{ inputs.grok_audit }}
-          TIPS_XAI_RESPONSES_URL: ${{ inputs.grok_audit && vars.TIPS_XAI_RESPONSES_URL || '' }}
-          XAI_API_KEY: ${{ inputs.grok_audit && secrets.XAI_API_KEY || '' }}
+          TIPS_AI_AUDIT: ${{ inputs.ai_audit }}
+          TIPS_CLOUDFLARE_API_BASE: ${{ inputs.ai_audit && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ inputs.ai_audit && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
+          CLOUDFLARE_API_TOKEN: ${{ inputs.ai_audit && secrets.CLOUDFLARE_API_TOKEN || '' }}
           TIPS_TELEGRAM_ONLY: ${{ inputs.telegram_only }}
           TIPS_DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
         run: |
           args=()
           if [ "$TIPS_DRY_RUN" = true ]; then args+=(--dry-run); fi
-          if [ "$TIPS_GROK_AUDIT" = true ]; then args+=(--grok-audit); fi
+          if [ "$TIPS_AI_AUDIT" = true ]; then args+=(--ai-audit); fi
           if [ "$TIPS_TELEGRAM_ONLY" = true ]; then args+=(--telegram-only); fi
           if [ -n "$TIPS_SINCE" ]; then args+=(--since "$TIPS_SINCE"); fi
           python -m value_bets.tips_poll "${args[@]}"
       - name: Base archive cache date
-        if: ${{ github.event_name != 'pull_request' && !inputs.dry_run && !inputs.grok_audit && env.SUPABASE_SERVICE_KEY != '' }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.dry_run && !inputs.ai_audit && env.SUPABASE_SERVICE_KEY != '' }}
         id: day
         run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - name: Restore Base archive
@@ -104,7 +105,7 @@ jobs:
             python -m value_bets.tips_settle
           fi
       - name: Commit poll cursors
-        if: ${{ github.event_name != 'pull_request' && !inputs.dry_run && !inputs.grok_audit }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.dry_run && !inputs.ai_audit }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

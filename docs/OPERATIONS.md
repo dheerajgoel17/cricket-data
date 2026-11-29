@@ -25,7 +25,7 @@ Accounts and where things live (names only, never paste secrets in chat, issues 
 | `ADSENSE_SLOT` | GitHub variable (optional) | repo Settings -> Variables | AdSense display unit id when catalogue paths remount (`site/src/components/app/ad-slot.tsx`, allowlist in `site/src/lib/ad-slots.ts`; catalogue currently empty). Default unit "stats footer"; `none` draws no network unit. Manual ads from `/admin/ads` override it |
 | `ANDROID_APP_URL` | GitHub variable (optional) | Play Store listing or a direct `.apk` URL | inlined as `VITE_ANDROID_APP_URL` on the site deploy (`site.yml`). Empty or a GitHub releases *page*: the banner resolves the latest release’s `.apk` via the GitHub API and downloads it. Set a Play Store URL when the listing is live. The banner hides when the native package is already installed (Chrome `getInstalledRelatedApps`; site `manifest.webmanifest` `related_applications` + `public/.well-known/assetlinks.json` fingerprint for `cash.fancy.app`). After rotating the Android signing key, update that fingerprint from the new APK. App Links intent filter on the next Android build (`mobile/app.json`) completes the association |
 | `INPLAY_LOG` | GitHub variable | repo Settings -> Variables | `storage` saves changed in-play lines as compressed files and enables grading. `1` selects the SQL log. Apply the migration for the selected mode before setting the variable. Unset disables logging. The same run then also reads `SITE_URL` (the live scores) and the secret `DATA_WRAP_KEY` (to unwrap them) |
-| `XAI_API_KEY`, `XAI_MODEL` | Vercel env (Production) | `vercel env add` or dashboard | `site/api/ask.js` |
+| `CLOUDFLARE_API_TOKEN`, `XAI_MODEL` | Vercel env (Production) | `vercel env add` or dashboard | `site/api/ask.js` |
 | `GEMINI_API_KEY`, `GEMINI_MODELS` | Vercel env (optional) | same | `site/api/ask.js` fallback |
 | `ASK_PER_MINUTE`, `ASK_DAILY_CAP` | Vercel env (optional) | same | rate limits (defaults 12 / 800) |
 | `SYNC_LIMIT` | workflow input / env | `site.yml` | max images copied per run (default 1500) |
@@ -81,7 +81,7 @@ Job times, what is shown, and Test innings 0/1/2 rules: [SITE.md — Cadence and
 **Free-tier size watch.** The Supabase free plan holds 500 MB of database in all (the site's own tables use a small part). At the estimate above a day with five T20s is about 60 MB, so the log would fill the plan in roughly a week or two of a busy calendar. Watch the size weekly (Supabase dashboard, Database; or the `pg_size_pretty` query above) and decide before it nears 400 MB: export what is there (CSV, to offline storage), thin the rows going forward (for example a `ctx`-free row, or only the kinds worth grading), or move to a paid plan. The log is never trimmed by a job: freeing space is the maintainer's deliberate act (drop the `inplay_log_no_change` trigger, delete, re-create it), and a database that is full stops every write to the site's own tables, so do not let it get there.
 
 ## Routine tasks
-**Rotate the xAI key**: console.x.ai -> API Keys -> create new, delete old; then `cd site && printf '%s' "$NEW" | npx vercel env add XAI_API_KEY production --sensitive --yes` (or the dashboard), then redeploy (`npx vercel deploy --prod --yes`).
+**Rotate the xAI key**: console.x.ai -> API Keys -> create new, delete old; then `cd site && printf '%s' "$NEW" | npx vercel env add CLOUDFLARE_API_TOKEN production --sensitive --yes` (or the dashboard), then redeploy (`npx vercel deploy --prod --yes`).
 **Change the LLM model**: set `XAI_MODEL` (names from `GET https://api.x.ai/v1/models`) and redeploy.
 **Deploy manually**: Actions -> Site -> Run workflow on `main` (publishes the Cloudflare Worker). Rollback to Vercel: build data (see PROJECT_GUIDE section 7), then `cd site && npx vercel deploy --prod --yes && rm -f .env.local`, clear `SITE_HOST` and remove the Worker route (see "Cloudflare website fallback").
 **Force a site refresh now**: Actions -> Site -> Run workflow (optionally `sync_limit`).
@@ -122,7 +122,7 @@ At 06:20 IST, the Site workflow reached data guard check b and stopped before de
 
 ## Cost and limits
 Everything runs on free tiers (GitHub Actions on a public repo, Vercel Hobby, Supabase free). Watch: Supabase free projects pause after inactivity (the hourly sync keeps it active);
-1 GB storage / 500 MB DB; Vercel function limits; xAI Grok is the one **metered** dependency (a few hundred tokens per question), remove `XAI_API_KEY` to go fully free.
+1 GB storage / 500 MB DB; Vercel function limits; xAI Grok is the one **metered** dependency (a few hundred tokens per question), remove `CLOUDFLARE_API_TOKEN` to go fully free.
 
 **Vercel Fluid Active CPU (Hobby 4 h per rolling 30 days):** read it at the team's Usage page (Fluid Active CPU, by project); Hobby has no per-function breakdown, metrics API or billing API (checked 2026-11-20: ~3 h 48 m used, ~10 min a day). The polled routes (`/api/live`, `/api/inplay`, `/api/state`) run about once per cache window per region while anyone has the site open, so their CPU per run is what counts. Wrapping a ~200 KB `/api/live` body with `wrap.js` (one awaited Web Crypto digest per 32 bytes) cost ~40-75 ms of CPU; the functions now use `wrap-node.js` (`wireSync`, byte-identical output, ~7 ms). Keep any new per-request work in these routes synchronous and small, and never use `wrap.js` in a Node function.
 
@@ -231,7 +231,7 @@ The Tips tab (`/tips` web + app) shows tipster picks and tracks them. **No tipst
 
 **Backfill.** Enable `dry_run` to report per-source fetch status, posts received, and picks parsed without publishing or advancing cursors. Use the `workflow_dispatch` input `since` (UTC `YYYY-MM-DD`) or locally `python -m value_bets.tips_poll --since 2026-11-01`. Private Telegram pages back to that date; public preview pages with `?before=`; free X syndication only returns a short recent window (best-effort, not a full month). Ingest is idempotent on tip id.
 
-**Telegram classification audit.** Dispatch Tips poll with `since` and `grok_audit` enabled. This requires the `XAI_API_KEY` secret and `TIPS_XAI_RESPONSES_URL` repository variable. The audit sends readable post text and screenshot OCR to the configured classifier, strips links, and reports labels and parser disagreements by channel. It publishes no tips, advances no cursors, and does not run settlement. Provider labels are review candidates and supply no odds, lines, stakes, or results.
+**Telegram classification audit.** Dispatch Tips poll with `since` and `ai_audit` enabled. This requires the `CLOUDFLARE_API_TOKEN` secret with Workers AI read permission and the `TIPS_CLOUDFLARE_API_BASE` and `CLOUDFLARE_ACCOUNT_ID` repository variables. The audit sends readable post text and screenshot OCR to the configured classifier, strips links, and reports labels and parser disagreements by channel. It publishes no tips, advances no cursors, and does not run settlement. Provider labels are review candidates and supply no odds, lines, stakes, or results.
 
 **Cloudflare routes.** `site/cloudflare/worker.js` serves `GET /api/tips` (query filters) and `POST /api/tips-ingest` (token-gated). Deployed with the site Worker secrets file.
 
