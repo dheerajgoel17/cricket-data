@@ -23,7 +23,7 @@ from cricket_site.parse import INN_LEN, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
 from . import archive, ledger
-from .tips_parse import classify_tip_intent, parse_tip_text
+from .tips_parse import classify_tip_intent, parse_tip_text, slip_picks
 from .util import now_utc, parse_ts
 
 
@@ -200,30 +200,43 @@ def _pick(tip: dict) -> tuple[str, str, int, int, bool]:
     return "", "", 0, 0, False
 
 
-def _match_days(tip: dict) -> set[str]:
+def _match_days(tip: dict, ahead: bool = False) -> set[str]:
     start = parse_ts(tip.get("start_utc"))
     stamp = start or parse_ts(tip.get("posted_at"))
     if stamp is None:
         return set()
     # The feed timestamps are UTC, while fixture dates may use the competition's local date.
-    return {(stamp + timedelta(hours=h)).date().isoformat() for h in (-12, 0, 14)} if start else {stamp.date().isoformat(), (stamp + timedelta(hours=5, minutes=30)).date().isoformat()}
+    return {(stamp + timedelta(hours=h)).date().isoformat() for h in (-12, 0, 14)} if start else {(stamp + timedelta(hours=h)).date().isoformat() for h in ((24,) if ahead else (0, 5.5))}
 
 
 def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str) -> list[tuple[dict, str | None, dict | None]]:
-    hits = _matches_by(tip, matches, index, team, player, pid, False)
-    if not hits and team and re.fullmatch(r"[A-Z]{3,6}", team):  # WAR for Warriors: leading letters, accepted only when that day has one such side
-        hits = _matches_by(tip, matches, index, team, player, pid, True)
-        hits = hits if len(hits) == 1 else []
-    return hits
+    for ahead in (False, True):  # a pre-match post can come the day before the match
+        hits = _one_each(_matches_by(tip, matches, index, team, player, pid, False, ahead))
+        if not hits and team and re.fullmatch(r"[A-Z]{3,6}", team):  # WAR for Warriors: leading letters, accepted only when that day has one such side
+            hits = _one_each(_matches_by(tip, matches, index, team, player, pid, True, ahead))
+            hits = hits if len(hits) == 1 else []
+        if hits:
+            return hits
+    return []
 
 
-def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str, prefix: bool) -> list[tuple[dict, str | None, dict | None]]:
+def _one_each(hits: list[tuple[dict, str | None, dict | None]]) -> list[tuple[dict, str | None, dict | None]]:
+    """One match listed twice (the canonical file and a provisional one that spells a side differently): keep the canonical one."""
+    out: list[tuple[dict, str | None, dict | None]] = []
+    for hit in sorted(hits, key=lambda h: str(h[0].get("match_id") or "").startswith("crex-")):
+        keys = frozenset(archive.team_key(n) for n in (hit[0]["team_a"], hit[0]["team_b"]))
+        if not any(o[0]["date"] == hit[0]["date"] and same_pair(keys, frozenset(archive.team_key(n) for n in (o[0]["team_a"], o[0]["team_b"]))) for o in out):
+            out.append(hit)
+    return out
+
+
+def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str, prefix: bool, ahead: bool = False) -> list[tuple[dict, str | None, dict | None]]:
     a, b = archive._sides({"match": tip.get("match_key")})
     if not (a and b):
         a, b = tip.get("match_a"), tip.get("match_b")
     keys = frozenset(archive.team_key(n) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
-    days, tdays = _match_days(tip), _test_days(tip)
+    days, tdays = _match_days(tip, ahead), _test_days(tip)
     hits = []
     for m in matches:
         if not _date_ok(m, days, tdays):
@@ -284,6 +297,8 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         return None, False
     if bat_first and not inn and innings[0]["team"] != side:
         return None, True
+    if m["fmt"] == 2 and not inn and not overs and stat in ("fours", "sixes"):
+        inn = 1  # a Test team's fours / sixes line with no scope is its first innings
     rows = [i for i in innings if i["team"] == side]
     if inn:
         rows = rows[inn - 1:inn]
@@ -308,7 +323,11 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         return None, False
     if m["fmt"] == 2 and not inn:  # plain team-total text gives no scope in a multi-innings match
         return None, False
-    if not qualifies(m):
+    if m["fmt"] == 2:  # a Test innings market stands once that innings is over (all out, or the next one has begun), however the match ended
+        row = rows[0]
+        if not (row["wkts"] >= 10 or innings.index(row) < len(innings) - 1 or m.get("res") in (0, 1)):
+            return None, False
+    elif not qualifies(m):
         return None, True
     field = {"runs": "runs", "fours": "f4", "sixes": "f6"}[stat]
     return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
@@ -331,6 +350,20 @@ def _impact_overs(innings: list[dict], bpo: int) -> int | None:
     return count
 
 
+def _highest_over(innings: list[dict], bpo: int) -> int | None:
+    """The most runs in one over across the match (a part over counts as it was bowled). Needs every innings' over-by-over tape."""
+    best = 0
+    for row in innings:
+        cum = row.get("ov")
+        if not cum or len(cum) != row["balls"] // bpo:
+            return None
+        prev = 0
+        for total in [*cum, *([row["runs"]] if row["balls"] % bpo else [])]:
+            best = max(best, total - prev)
+            prev = total
+    return best
+
+
 def _match_total(m: dict, stat: str) -> tuple[Any, bool]:
     innings = m.get("innings") or []
     if not innings or m.get("incomplete"):
@@ -339,6 +372,8 @@ def _match_total(m: dict, stat: str) -> tuple[Any, bool]:
         return None, True
     if stat == "impact_overs":
         return _impact_overs(innings, m["bpo"]), False
+    if stat == "highest_over":
+        return _highest_over(innings, m["bpo"]), False
     fours, sixes = (sum(i.get(k) for i in innings) if all(i.get(k) is not None for i in innings) else None
                     for k in ("f4", "f6"))
     if fours is None or sixes is None:
@@ -412,7 +447,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(boundaries|fours|sixes|impact_overs)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(boundaries|fours|sixes|impact_overs|highest_over|bowler_runs)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     hits = _matches(tip, matches, index, team, player, pid) if team else []
     if mtotal:
         hits = _matches(tip, matches, index, "", "", "")
@@ -420,6 +455,11 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         m = pair[0][0]
         if side := _team_match(team, (m["team_a"], m["team_b"]), m.get("gender") == "female", prefix=True):
             hits = [(m, side, None)]
+    if len(hits) > 1 and team and not mtotal and scorecard:  # two matches fit (the code names no opponent): the same grade in each is still the grade
+        outs = [settle_one(tip, index, [h[0]], scorecard=scorecard) for h in hits]
+        if all(o and o["status"] == outs[0]["status"] and o["status"] != "void" for o in outs):
+            return {k: v for k, v in outs[0].items() if k not in ("match_key", "match_a", "match_b", "start_utc")}
+        return None
     wmarket = str(tip.get("market") or "") if tip["kind"] == "fancy" and tip.get("market") in ("match_winner", "match_draw") else ""
     if wmarket:
         hits = _matches(tip, matches, index, tip.get("team") or "", "", "") if wmarket == "match_winner" else \
@@ -447,7 +487,12 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
     if value is None and not wmarket and len(hits) == 1 and scorecard and hits[0][0].get("result") in ("win", "tie", "draw"):
         match, side, arc = hits[0]
         score = scorecard(match)
-        if score and mtotal:
+        if mtotal and mtotal[1] == "bowler_runs":  # the most runs any one bowler conceded, from the players' rows
+            conceded = [int(p["runs_conceded"]) for p in match.get("players") or [] if str(p.get("runs_conceded") or "").strip().isdigit()]
+            if conceded and score:
+                value, voided = (None, True) if not qualifies(score) else (max(conceded), False)
+            resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": tip["market"]}
+        elif score and mtotal:
             value, voided = _match_total(score, mtotal[1])
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "",
                         "market": tip["market"]}
@@ -652,6 +697,12 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
     graded = {tip_id for tip_id, _ in graded_ids}
+    junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy") and not slip_picks(t.get("text") or "")
+            and classify_tip_intent(t.get("text") or "", t) != "tip"]  # a menu screenshot or a recap saved as a pick by an older reader: never gradable
+    if junk and not dry_run:
+        for tip_id in junk:
+            patch_tip(base, key, tip_id, {"status": "unparseable"})
+    graded |= set(junk)
     live_n = 0
     if body := _live_body():
         for tip_id, patch in live_patches([t for t in open_tips if t["id"] not in graded], body, archive_root):
@@ -663,7 +714,7 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     cutoff = now_utc() - timedelta(hours=48)
     stale = sum(1 for tip in open_tips if tip["id"] not in graded and (parse_ts(tip.get("posted_at")) or now_utc()) < cutoff)
     return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts,
-            "mid_match": live_n, "open_over_48h": stale}
+            "mid_match": live_n, "unparseable": len(junk), "open_over_48h": stale}
 
 
 def main(argv: list[str] | None = None) -> int:
