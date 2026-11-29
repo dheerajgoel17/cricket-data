@@ -1,48 +1,8 @@
 {
- "male|Australia|England|2026-11-29|batter_milestone||Aneurin Donald 50+ yes|49.5|over": {
-  "edge": 0.1705,
-  "start_utc": "2026-11-29T08:15:00Z",
-  "alerted_at": "2026-11-27T13:32:50.013358+00:00"
- },
- "male|Australia|England|2026-11-29|batter_sixes||Aneurin Donald under 0.5|0.5|under": {
-  "edge": 0.0958,
-  "start_utc": "2026-11-29T08:15:00Z",
-  "alerted_at": "2026-11-27T22:17:44.329802+00:00"
- },
- "male|Australia|England|2026-11-29|batter_sixes||Jake Fraser-McGurk under 0.5|0.5|under": {
-  "edge": 0.091,
-  "start_utc": "2026-11-29T08:15:00Z",
-  "alerted_at": "2026-11-28T02:34:29.280056+00:00"
- },
- "male|Australia|England|2026-11-29|batter_sixes||Philip Salt under 0.5|0.5|under": {
-  "edge": 0.082,
-  "start_utc": "2026-11-29T08:15:00Z",
-  "alerted_at": "2026-11-28T02:34:29.280056+00:00"
- },
- "male|Australia|England|2026-11-29|batter_fours||Harry Brook under 2.5|2.5|under": {
-  "edge": 0.0554,
-  "start_utc": "2026-11-29T08:15:00Z",
-  "alerted_at": "2026-11-28T02:34:29.280056+00:00"
- },
- "male|Australia|England|2026-11-29|batter_sixes||Nikhil Chaudhary under 0.5|0.5|under": {
-  "edge": 0.1116,
-  "start_utc": "2026-11-29T08:15:00Z",
-  "alerted_at": "2026-11-28T03:34:29.148955+00:00"
- },
- "male|Australia|England|2026-11-29|batter_fours||Jake Fraser-McGurk under 1.5|1.5|under": {
-  "edge": 0.0615,
-  "start_utc": "2026-11-29T08:15:00Z",
-  "alerted_at": "2026-11-28T03:34:29.148955+00:00"
- },
  "male|Abu Dhabi Knight Riders|Sharjah Warriorz|2026-11-29|batter_milestone||G Naib 50+ no|49.5|under": {
   "edge": 0.0626,
   "start_utc": "2026-11-29T10:00:00Z",
   "alerted_at": "2026-11-28T07:33:53.209072+00:00"
- },
- "male|Australia|England|2026-11-29|batter_fours||Nikhil Chaudhary under 1.5|1.5|under": {
-  "edge": 0.0706,
-  "start_utc": "2026-11-29T08:15:00Z",
-  "alerted_at": "2026-11-28T08:33:12.754749+00:00"
  },
  "male|Desert Vipers|Gulf Giants|2026-11-29|batter_fours||LS Livingstone under 1.5|1.5|under": {
   "edge": 0.0511,
@@ -53,11 +13,6 @@
   "edge": 0.0945,
   "start_utc": "2026-11-29T10:00:00Z",
   "alerted_at": "2026-11-28T21:33:33.728047+00:00"
- },
- "male|Australia|England|2026-11-29|batter_fours||Mitchell Marsh under 2.5|2.5|under": {
-  "edge": 0.0584,
-  "start_utc": "2026-11-29T08:15:00Z",
-  "alerted_at": "2026-11-29T02:33:13.242856+00:00"
  },
  "male|Desert Vipers|Gulf Giants|2026-11-29|batter_sixes||Rahmanullah Gurbaz under 0.5|0.5|under": {
   "edge": 0.1297,
