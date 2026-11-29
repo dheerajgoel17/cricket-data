@@ -13,6 +13,7 @@ odds are served from their own backend (bookmaker logos, plus a "Sportsbook Odds
 | `/league/<slug>/<id>` | competition page (standings, stats) | `/leagues` (picker) and `/league/<event idx>` | **Stats** (top run-scorer, wicket-taker, lists for batting, bowling and overall, season by season), Markets, Teams (W/L), Results. Standings need points rules per tournament: not built |
 | `/player-trends` | cards of players clearing a line, with per-game strip | `/trends` | pick an upcoming fixture, stat, line, min hit rate |
 | `/prophunter`, `/prop-screener` | find players clearing a line, then check the price | `/props` (Prop Hunter) + `/trends` | price comes from our value-bets output, not a bookmaker feed |
+| tipster / tips feeds | n/a | `/tips` | Tipster picks from Telegram + X, tracked records; free pollers → `/api/tips` |
 | `/team-screener`, `/team-stats`, `/player-stats` | landing + screeners | `/teams`, `/players`, `/tools` | |
 | `/referees` | referee card stats | not built | Base has officials; umpire/referee markets are rare for cricket |
 | `/odds-converter` | fractional/decimal/American converter | `/odds` | **decimal only** (house rule): implied probability, margin removal, EV, Kelly |

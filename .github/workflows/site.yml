@@ -206,6 +206,7 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           CARD_API_KEY: ${{ secrets.CARD_API_KEY }}
+          TIPS_INGEST_TOKEN: ${{ secrets.TIPS_INGEST_TOKEN }}
           SITE_URL: ${{ vars.SITE_URL }}
           VITE_SITE_HOST: cloudflare
         run: |
@@ -216,7 +217,7 @@ jobs:
           umask 077
           file=$(mktemp)
           trap 'rm -f "$file"' EXIT
-          node -e 'const names = ["DATA_WRAP_KEY", "LIVE_SOURCE_BASE", "SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_KEY", "CARD_API_KEY"]; process.stdout.write(JSON.stringify(Object.fromEntries(names.filter(name => process.env[name]).map(name => [name, process.env[name]]))))' > "$file"
+          node -e 'const names = ["DATA_WRAP_KEY", "LIVE_SOURCE_BASE", "SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_KEY", "CARD_API_KEY", "TIPS_INGEST_TOKEN"]; process.stdout.write(JSON.stringify(Object.fromEntries(names.filter(name => process.env[name]).map(name => [name, process.env[name]]))))' > "$file"
           worker=cricket-props-fallback
           if [ "$GITHUB_REF_NAME" != main ]; then worker=cricket-props-performance-preview; fi
           npx --yes wrangler@4.166.0 deploy --name "$worker" --config cloudflare/wrangler.jsonc --secrets-file "$file"

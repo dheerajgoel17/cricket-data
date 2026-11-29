@@ -1,0 +1,61 @@
+name: Tips poll
+
+# Poll tipster Telegram (public HTML + optional private MTProto) and X syndication, then settle open tips.
+# Off until SITE_URL + TIPS_INGEST_TOKEN (and optional TG/X env) are set. Free paths only — no paid X API.
+on:
+  schedule:
+    - cron: "12 * * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/value_bets/tips_*.py"
+      - "config/tipsters.json"
+      - ".github/workflows/tips-poll.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tips-poll
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      TIPS_INGEST_TOKEN: ${{ secrets.TIPS_INGEST_TOKEN }}
+      TIPS_TG_PREVIEW_BASE: ${{ secrets.TIPS_TG_PREVIEW_BASE }}
+      TIPS_X_SYNDICATION_BASE: ${{ secrets.TIPS_X_SYNDICATION_BASE }}
+      TIPS_X_SYNDICATION_PATH: ${{ secrets.TIPS_X_SYNDICATION_PATH }}
+      TIPS_TG_API_ID: ${{ secrets.TIPS_TG_API_ID }}
+      TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
+      TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[tips]"
+      - name: Poll tipsters
+        if: ${{ github.event_name != 'pull_request' }}
+        run: python -m value_bets.tips_poll
+      - name: Dry-run on PR
+        if: ${{ github.event_name == 'pull_request' }}
+        run: python -m value_bets.tips_poll --dry-run
+      - name: Settle tips
+        if: ${{ github.event_name != 'pull_request' }}
+        run: python -m value_bets.tips_settle
+        continue-on-error: true
+      - name: Commit poll cursors
+        if: ${{ github.event_name != 'pull_request' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add value_bets/out/tips_poll_state.json || true
+          git diff --cached --quiet || git commit -m "chore(tips): advance tipster poll cursors"
+          git push || true

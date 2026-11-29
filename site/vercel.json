@@ -49,6 +49,12 @@
     },
     "api/ads-admin.js": {
       "maxDuration": 15
+    },
+    "api/tips.js": {
+      "maxDuration": 15
+    },
+    "api/tips-ingest.js": {
+      "maxDuration": 20
     }
   },
   "headers": [

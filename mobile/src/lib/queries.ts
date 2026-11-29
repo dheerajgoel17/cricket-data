@@ -71,6 +71,22 @@ export const inplayQuery = queryOptions({
   refetchInterval: LIVE_TTL_MS, staleTime: LIVE_TTL_MS, gcTime: FEED_GC_MS, retry: false,
 });
 
+/** Tipster feed from /api/tips (Telegram / X pollers → ingest → settle). */
+export const tipsQuery = (q: { tipster?: string; status?: string; source?: string } = {}) => queryOptions({
+  queryKey: ["tips", q.tipster || "", q.status || "", q.source || ""],
+  queryFn: async (): Promise<any> => {
+    const p = new URLSearchParams();
+    if (q.tipster) p.set("tipster", q.tipster);
+    if (q.status) p.set("status", q.status);
+    if (q.source) p.set("source", q.source);
+    p.set("limit", "100");
+    const qs = p.toString();
+    try { return await getJson(`/api/tips${qs ? `?${qs}` : ""}`); }
+    catch { return { tips: [], tipsters: [], error: "unavailable" }; }
+  },
+  refetchInterval: 60_000, staleTime: 30_000, gcTime: FEED_GC_MS, retry: false,
+});
+
 /**
  * The published history of every priced line (`/data/hot-rows.json`, built with the data: docs/PROJECT_GUIDE.md 5.11), so a cold start draws the props without the player files and the scoring pass.
  * Null when there is none or it is for another build of the data than `meta.json` names (its row numbers are positions in that build's player list); the lines are then scored on the phone.

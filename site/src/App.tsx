@@ -26,6 +26,7 @@ const page = <T extends Record<string, unknown>>(mod: () => Promise<T>, name: ke
 const FixturePage = page(() => import("@/pages/Fixtures"), "FixturePage");
 const TrendsPage = page(() => import("@/pages/Fixtures"), "TrendsPage");
 const LeaguesPage = page(() => import("@/pages/Leagues"), "LeaguesPage");
+const TipsPage = page(() => import("@/pages/Tips"), "TipsPage");
 const CompetitionsPage = page(() => import("@/pages/Markets"), "CompetitionsPage"), LeaguePage = page(() => import("@/pages/Markets"), "LeaguePage");
 const PropsPage = page(() => import("@/pages/Lists"), "PropsPage"), FancyPage = page(() => import("@/pages/Lists"), "FancyPage"), PairPage = page(() => import("@/pages/Tools"), "PairPage");
 const ToolsPage = page(() => import("@/pages/Simple"), "ToolsPage"), OddsPage = page(() => import("@/pages/Simple"), "OddsPage"), GlossaryPage = page(() => import("@/pages/Simple"), "GlossaryPage");
@@ -79,6 +80,7 @@ export function App() {
         <Routes>
           <Route element={<Shell />}>
             <Route index element={<HomePage />} />
+            <Route path="tips" element={<TipsPage />} />
             <Route element={<HistoryGate />}>
             <Route path="fixtures" element={<Navigate to="/" replace />} />
             <Route path="fixture/*" element={<FixturePage />} />

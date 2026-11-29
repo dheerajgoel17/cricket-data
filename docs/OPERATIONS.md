@@ -203,6 +203,36 @@ Each alert's `alert_id` is the schedule's fixture id plus market, team, innings 
 4. Check before it posts anything: `curl -H "x-state-key: <STATE_WRITE_TOKEN>" "https://match-state.<account>.workers.dev/"` runs one sync and **previews** the alerts: `alerts.messages` is the text that would be sent, nothing is sent or marked, and it works before the bot exists. `?alerts=post` posts now, `?alerts=off` skips them.
 Without `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` the scheduled run posts nothing and reads no alert file. To stop posting: delete those two secrets (`wrangler secret delete`). Telegram allows about 20 messages a minute to one chat; the cap above stays well under it.
 
+## Tipster Tips tab (ingest + settle)
+The Tips tab (`/tips` web + app) shows tipster picks and tracks them. **No tipster bot** — tipster channels are public and private and we cannot add our bot. Free paths only (no paid X API).
+
+**Tables.** Apply `supabase/migrations/20261129_tips.sql` (`tipsters`, `tips`, append-only, service role only). Public clients read via `GET /api/tips`; pollers write via `POST /api/tips-ingest`.
+
+**Allowlist.** `config/tipsters.json` lists tipsters. Shape:
+
+```json
+{ "tipsters": [
+  { "tipster_key": "alpha", "name": "Alpha", "tg_kind": "public", "tg_channel": "somechannel", "x_handle": "somehandle" },
+  { "tipster_key": "beta", "name": "Beta", "tg_kind": "private", "tg_channel": "-1001234567890" }
+]}
+```
+
+`tg_kind` is `public` (HTML preview) or `private` (MTProto user session). No provider hosts in that file.
+
+**Secrets / env (repository secrets; hosts never in tracked files):**
+- `SITE_URL` (repo variable) + `TIPS_INGEST_TOKEN` (secret) — poller posts to `https://<SITE_URL>/api/tips-ingest`
+- Cloudflare Worker gets `TIPS_INGEST_TOKEN` (+ existing `SUPABASE_*`) from `site.yml` deploy `--secrets-file` (same path as `CARD_API_KEY`). Production host is Cloudflare (`vars.SITE_HOST=cloudflare`), not Vercel.
+- `TIPS_TG_PREVIEW_BASE` — public channel HTML preview root (path includes the public preview segment)
+- `TIPS_TG_API_ID`, `TIPS_TG_API_HASH`, `TIPS_TG_SESSION` — Telethon user session for **private** channels (account must already be a member). Without these, private channels are skipped; public + X still run
+- `TIPS_X_SYNDICATION_BASE` (+ optional `TIPS_X_SYNDICATION_PATH`) — best-effort free X timeline; throttles easily
+- `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` — ingest API + settle job
+
+**Jobs.** `.github/workflows/tips-poll.yml` hourly (also started by the scheduler Worker at :12): `python -m value_bets.tips_poll` then `python -m value_bets.tips_settle`. Cursors in `value_bets/out/tips_poll_state.json`. Install private support with `pip install -e ".[tips]"` (Telethon).
+
+**Cloudflare routes.** `site/cloudflare/worker.js` serves `GET /api/tips` (query filters) and `POST /api/tips-ingest` (token-gated). Deployed with the site Worker secrets file.
+
+**Parse.** Deterministic text → pick (`site/packages/engine/tips-parse.js` / `value_bets.tips_parse`); unparseable posts show as text only. Settlement reuses ledger over/under rules against `value_bets/archive`.
+
 **What belongs on Cloudflare rather than GitHub Actions:** anything on a clock tighter than about 15 minutes (GitHub cron is best-effort and a public repository's schedules are paused after 60 days of no activity) and anything whose source refuses GitHub's US runners (the Mumbai relay already). Heavy batch work (the Python data build, image sync) stays on GitHub.
 
 ## Scheduler Worker (the data workflows' clock)
@@ -216,6 +246,7 @@ Without `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` the scheduled run posts noth
 | `value-bets.yml` | minute 30 of every hour, all 24 hours |
 | `site.yml` | minute 50 of every hour |
 | `balls-update.yml` | minute 47 of every second hour (00, 02, ... 22) |
+| `tips-poll.yml` | minute 12 of every hour |
 | `inplay.yml` | every minute (a run takes about a minute, so the next one starts when it finishes) |
 
 For each job it reads the workflow's latest runs (`GET /repos/<repo>/actions/workflows/<file>/runs?branch=main&per_page=5`; pull-request dry runs are ignored, they commit nothing) and **skips** when a run was created since the slot began (GitHub's own cron firing late never doubles a run) or when one is queued or in progress (a run still "running" after 2 hours is stuck and does not block). Otherwise it starts the workflow: `POST .../dispatches` with `{"ref":"main"}` and the token as `Authorization: Bearer`. A slot that is handled costs no further calls; a failed call is retried after 5 minutes; one job failing never stops the others, and the cron handler never throws (it logs and counts). A late run still gets its slot: if the previous run is still going when a slot starts, the dispatch follows as soon as it has finished.
