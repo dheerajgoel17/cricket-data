@@ -1,11 +1,11 @@
-# Cricket value bets - 2026-11-29 08:00 IST
+# Cricket value bets - 2026-11-29 08:07 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 1254 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 493 prices
+- **smarkets**: ok, 508 prices
 - **feedl**: ok, 414 prices, 16 events
 - **feedk**: ok, 156 prices, 4 events
 - **feede**: ok, 414 prices, 14 events
@@ -14,7 +14,7 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedh**: ok, 1156 prices, 47 events
 - **feedi**: ok, 1490 prices, 44 events
 
-Matches starting in next 168h: **32**, markets priced: **413**, value bets: **8** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **32**, markets priced: **413**, value bets: **8** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -45,4 +45,4 @@ Matches starting in next 168h: **32**, markets priced: **413**, value bets: **8*
 
 Unmatched team names (add to mappings/teams.csv): Central Hinds (W) (female), Danube Titans (W) (female), Dolphins (W) (female), Dolphins (Women) (female), Dolphins (female), Easterns (male), Elite Cricket Academy (male), Fidelity Titans (W) (female), Garden Route Badgers (W) (female), Garden Route Badgers (female), Karnali Province (male), Kowloon Cricket Club (male), Lions (W) (female), Lions (Women) (female), Lions (female), Lumbini Province (male), Muscat Shaheens (W) (female), Muscat Thunders (W) (female), Nrna (male), South Western Districts (Women) (female), South Western Districts (male), Sunny 11 Pratishtan (male), Titans (W) (female), Titans (Women) (female), Titans (female), Tribhuwan Army Club (male)
 
-Runtime 191.0s. Snapshot: `odds_20261129T023004Z.jsonl.gz`
+Runtime 141.8s. Snapshot: `odds_20261129T023729Z.jsonl.gz`
