@@ -38,5 +38,15 @@
   "edge": 0.1508,
   "start_utc": "2026-12-01T14:30:00Z",
   "alerted_at": "2026-11-29T19:32:40.085886+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|MI Emirates|2026-11-30|batter_fours||Andre Fletcher under 1.5|1.5|under": {
+  "edge": 0.1488,
+  "start_utc": "2026-11-30T14:30:00Z",
+  "alerted_at": "2026-11-29T20:33:06.199493+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|MI Emirates|2026-11-30|batter_fours||Tajinder Singh under 1.5|1.5|under": {
+  "edge": 0.0827,
+  "start_utc": "2026-11-30T14:30:00Z",
+  "alerted_at": "2026-11-29T20:33:06.199493+00:00"
  }
 }
