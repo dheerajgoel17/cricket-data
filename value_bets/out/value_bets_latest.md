@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-11-29 10:00 IST
+# Cricket value bets - 2026-11-29 11:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 943 prices
-- **smarkets**: ok, 398 prices
+- **moviodds_bet365**: ok, 929 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
+- **smarkets**: ok, 382 prices
+- **feedl**: ok, 418 prices, 15 events
 - **feedk**: ok, 124 prices, 3 events
-- **feedl**: ok, 402 prices, 15 events
 - **feede**: ok, 380 prices, 13 events
 - **feedf**: ok, 346 prices, 10 events
-- **feedj**: ok, 431 prices, 4 events
-- **feedh**: ok, 1016 prices, 40 events
-- **feedi**: ok, 1270 prices, 39 events
+- **feedj**: ok, 463 prices, 5 events
+- **feedh**: ok, 1016 prices, 39 events
+- **feedi**: ok, 1319 prices, 38 events
 
-Matches starting in next 168h: **28**, markets priced: **341**, value bets: **6** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **28**, markets priced: **343**, value bets: **6** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -26,11 +26,11 @@ Matches starting in next 168h: **28**, markets priced: **341**, value bets: **6*
 | 11-29 15:30 IST | Abu Dhabi Knight Riders vs Sharjah Warriorz | Batsman Total Match Sixes | TL Seifert under 0.5 | 2.75 @ moviodds_bet365 | 2.51 | 0.405 | 9.5% | 1.35% | medium |
 
 ### Why / notes per bet
-- **Australia vs England / 1st innings - Donald, Aneurin to score 50 / Aneurin Donald 50+ yes** - why: Model 22% vs market 25% for 50+ runs; form 30.1 runs/inn recency-weighted T20 (n_eff 35.0; last 5: 32, 85, 10, 13, 21), bats in 98% of games played; vs Australia: 3 inns avg 42.3; weather: high humidity 92%. Notes: 7 market source(s) for fair price; model 0.220 vs market 0.246; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **Australia vs England / G9181 batter_sixes / Philip Salt under 0.5** - why: Model 50% vs market 43% for under 0.5 sixes; form 1.3 sixes/inn recency-weighted T20 (n_eff 90.2; last 5: 0, 4, 0, 0, 0), bats in 96% of games played; vs Australia: 6 inns avg 1.5; context adj: venue environment -10%; weather: high humidity 92%. Notes: 3 market source(s) for fair price; model 0.498 vs market 0.432; assumes bet void if player doesn't bat/bowl - check book rules
-- **Australia vs England / G9182 batter_fours / Nikhil Chaudhary under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.9 fours/inn recency-weighted T20 (n_eff 33.4; last 5: 2, 4, 6, 2, 1), bats in 91% of games played; at Sydney Cricket Ground, Sydney: 1 inns avg 0.0; vs England: 3 inns avg 4.0; context adj: venue environment +1%, at this venue -4%, team H2H context -4%; weather: high humidity 92%. Notes: 2 market source(s) for fair price; model 0.600 vs market 0.459; assumes bet void if player doesn't bat/bowl - check book rules
-- **Australia vs England / G9182 batter_fours / Mitchell Marsh under 2.5** - why: Model 61% vs market 51% for under 2.5 fours; form 3.2 fours/inn recency-weighted T20 (n_eff 62.7; last 5: 1, 0, 3, 1, 5), bats in 96% of games played; at Sydney Cricket Ground, Sydney: 4 inns avg 1.8; vs England: 9 inns avg 1.6; context adj: venue environment +1%, at this venue -5%, team H2H context -4%; weather: high humidity 92%. Notes: 3 market source(s) for fair price; model 0.613 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules
-- **Australia vs England / G9182 batter_fours / Harry Brook under 2.5** - why: Model 66% vs market 53% for under 2.5 fours; form 2.5 fours/inn recency-weighted T20 (n_eff 53.3; last 5: 0, 1, 4, 3, 1), bats in 92% of games played; at Sydney Cricket Ground, Sydney: 1 inns avg 0.0; vs Australia: 6 inns avg 1.5; context adj: venue environment +1%, at this venue -4%; weather: high humidity 92%. Notes: 3 market source(s) for fair price; model 0.661 vs market 0.525; assumes bet void if player doesn't bat/bowl - check book rules
+- **Australia vs England / 1st innings - Donald, Aneurin to score 50 / Aneurin Donald 50+ yes** - why: Model 22% vs market 25% for 50+ runs; form 30.1 runs/inn recency-weighted T20 (n_eff 35.0; last 5: 32, 85, 10, 13, 21), bats in 98% of games played; vs Australia: 3 inns avg 42.3. Notes: 7 market source(s) for fair price; model 0.220 vs market 0.246; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **Australia vs England / G9181 batter_sixes / Philip Salt under 0.5** - why: Model 50% vs market 43% for under 0.5 sixes; form 1.3 sixes/inn recency-weighted T20 (n_eff 90.2; last 5: 0, 4, 0, 0, 0), bats in 96% of games played; vs Australia: 6 inns avg 1.5; context adj: venue environment -10%. Notes: 3 market source(s) for fair price; model 0.498 vs market 0.432; assumes bet void if player doesn't bat/bowl - check book rules
+- **Australia vs England / G9182 batter_fours / Nikhil Chaudhary under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.9 fours/inn recency-weighted T20 (n_eff 33.4; last 5: 2, 4, 6, 2, 1), bats in 91% of games played; at Sydney Cricket Ground, Sydney: 1 inns avg 0.0; vs England: 3 inns avg 4.0; context adj: venue environment +1%, at this venue -4%, team H2H context -4%. Notes: 2 market source(s) for fair price; model 0.600 vs market 0.459; assumes bet void if player doesn't bat/bowl - check book rules
+- **Australia vs England / G9182 batter_fours / Mitchell Marsh under 2.5** - why: Model 61% vs market 51% for under 2.5 fours; form 3.2 fours/inn recency-weighted T20 (n_eff 62.7; last 5: 1, 0, 3, 1, 5), bats in 96% of games played; at Sydney Cricket Ground, Sydney: 4 inns avg 1.8; vs England: 9 inns avg 1.6; context adj: venue environment +1%, at this venue -5%, team H2H context -4%. Notes: 3 market source(s) for fair price; model 0.613 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules
+- **Australia vs England / G9182 batter_fours / Harry Brook under 2.5** - why: Model 66% vs market 53% for under 2.5 fours; form 2.5 fours/inn recency-weighted T20 (n_eff 53.3; last 5: 0, 1, 4, 3, 1), bats in 92% of games played; at Sydney Cricket Ground, Sydney: 1 inns avg 0.0; vs Australia: 6 inns avg 1.5; context adj: venue environment +1%, at this venue -4%. Notes: 3 market source(s) for fair price; model 0.661 vs market 0.525; assumes bet void if player doesn't bat/bowl - check book rules
 - **Abu Dhabi Knight Riders vs Sharjah Warriorz / Batsman Total Match Sixes / TL Seifert under 0.5** - why: Model 41% vs market 39% for under 0.5 sixes; form 1.5 sixes/inn recency-weighted T20 (n_eff 99.1; last 5: 5, 1, 2, 5, 0), bats in 96% of games played; vs Abu Dhabi Knight Riders: 1 inns avg 1.0; context adj: venue environment +25%. Notes: 2 market source(s) for fair price; model 0.405 vs market 0.392; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
@@ -39,4 +39,4 @@ Matches starting in next 168h: **28**, markets priced: **341**, value bets: **6*
 
 Unmatched team names (add to mappings/teams.csv): Danube Titans (W) (female), Dolphins (W) (female), Dolphins (Women) (female), Dolphins (female), Easterns (male), Elite Cricket Academy (male), Fidelity Titans (W) (female), Garden Route Badgers (W) (female), Garden Route Badgers (female), Karnali Province (male), Kowloon Cricket Club (male), Lions (W) (female), Lions (Women) (female), Lions (female), Lumbini Province (male), Muscat Shaheens (W) (female), Muscat Thunders (W) (female), Nrna (male), South Western Districts (Women) (female), South Western Districts (male), Sunny 11 Pratishtan (male), Titans (W) (female), Titans (Women) (female), Titans (female), Tribhuwan Army Club (male)
 
-Runtime 150.2s. Snapshot: `odds_20261129T043031Z.jsonl.gz`
+Runtime 442.8s. Snapshot: `odds_20261129T053034Z.jsonl.gz`
