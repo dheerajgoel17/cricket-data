@@ -53,6 +53,7 @@ export const ROUTES = {
   fancy: { title: "Cricket fancy lines: match totals and over/unders", description: "Match totals and fancy lines for every priced cricket match, with the edge against the last ten results." },
   players: { title: "Cricket player stats and prop hit rates", description: "Search any cricketer: runs, wickets, sixes and fours hit rates over every line, recent form and listed lines." },
   teams: { title: "Cricket teams and grounds", description: "Team and ground stats: how many runs, sixes and fours fall at each venue, with team form and the player grid." },
+  tips: { title: "Cricket tipster tips: tracked picks and records", description: "Tipster picks from public channels, tracked against match results: open and settled lines with tipster win/loss records. Stats and data only — not betting advice." },
   leagues: { title: "Cricket leagues: stats, top run-scorers and wicket-takers", description: "Most runs, most wickets, best figures, most sixes and team totals for every league and series, season by season, with the trend in scoring." },
   competitions: { title: "Cricket competitions and leagues", description: "Every league and series in the data: season stats, most runs and wickets, team tables, match totals, sixes, fours and top scores." },
   trends: { title: "Cricket player trends", description: "Players on a run: hit rates and form for today's matches, line by line." },

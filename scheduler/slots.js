@@ -6,6 +6,7 @@ export const JOBS = [
   { file: "value-bets.yml", cron: "30 * * * *" },
   { file: "site.yml", cron: "50 * * * *" },
   { file: "balls-update.yml", cron: "47 */2 * * *" },
+  { file: "tips-poll.yml", cron: "12 * * * *" }, // tipster poll + settle (hourly)
   { file: "inplay.yml", cron: "* * * * *" }, // the in-play snapshot: a one-minute run, so every minute is a slot (a run still going counts as "running" and the next minute starts it)
 ];
 

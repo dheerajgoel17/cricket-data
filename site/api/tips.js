@@ -1,0 +1,64 @@
+// GET /api/tips — tipster feed + tipster aggregates. Service role read (RLS blocks anon). Empty without SUPABASE_*.
+// Query: tipster=, status=, source=, limit= (default 100, max 300).
+import { tipsterAggregates } from "@cricket/engine/tips.js";
+import { wireSync } from "@cricket/engine/wrap-node.js";
+
+const UA = "cricket-props-hub-tips/0.1 (server)";
+const FETCH_MS = 8000;
+
+function empty(extra = {}) {
+  return { asOf: new Date().toISOString(), tips: [], tipsters: [], ...extra };
+}
+
+function db() {
+  const base = String(process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+  const key = String(process.env.SUPABASE_SERVICE_KEY || "").trim();
+  return base && key ? { base, key } : null;
+}
+
+function clampLimit(n) {
+  const x = Number(n);
+  if (!Number.isFinite(x) || x < 1) return 100;
+  return Math.min(300, Math.floor(x));
+}
+
+export async function loadTips(query = {}, client = db()) {
+  if (!client) return empty({ error: "tips feed is off" });
+  const limit = clampLimit(query.limit);
+  const qs = ["select=*", "order=posted_at.desc", `limit=${limit}`];
+  if (query.tipster) qs.push(`tipster_key=eq.${encodeURIComponent(String(query.tipster))}`);
+  if (query.status) qs.push(`status=eq.${encodeURIComponent(String(query.status))}`);
+  if (query.source === "telegram" || query.source === "twitter") qs.push(`source=eq.${query.source}`);
+
+  const r = await fetch(`${client.base}/rest/v1/tips?${qs.join("&")}`, {
+    headers: { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA },
+    signal: AbortSignal.timeout(FETCH_MS),
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const tips = await r.json();
+
+  // Aggregates over recent settled tips for the same tipsters (wider window).
+  const aggQs = "select=tipster_key,tipster_name,status,pnl_u&status=in.(won,lost,push,void)&order=posted_at.desc&limit=2000";
+  const ar = await fetch(`${client.base}/rest/v1/tips?${aggQs}`, {
+    headers: { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA },
+    signal: AbortSignal.timeout(FETCH_MS),
+  });
+  const settled = ar.ok ? await ar.json() : [];
+  return {
+    asOf: new Date().toISOString(),
+    tips: Array.isArray(tips) ? tips : [],
+    tipsters: tipsterAggregates(settled),
+  };
+}
+
+export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=60");
+  if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
+  try {
+    const body = await loadTips(req.query || {});
+    return res.status(200).json(wireSync(body, process.env.DATA_WRAP_KEY));
+  } catch (e) {
+    const msg = e.name === "TimeoutError" ? "timeout" : String(e.message || "unavailable").slice(0, 80);
+    return res.status(502).json(wireSync(empty({ error: msg }), process.env.DATA_WRAP_KEY));
+  }
+}

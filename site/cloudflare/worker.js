@@ -6,6 +6,8 @@ import inplay from "../api/inplay.js";
 import { liveHandler } from "../api/live.js";
 import { unwrapJson } from "../api/load-data.js";
 import state from "../api/state.js";
+import tips from "../api/tips.js";
+import tipsIngest from "../api/tips-ingest.js";
 import middleware, { CRAWLER, crawlerSharePath } from "../middleware.js";
 import { media } from "./cards.js";
 export { Cards } from "./cards.js";
@@ -15,29 +17,45 @@ const routes = new Map([
   ["/api/gate", gate],
   ["/api/geo", geo],
   ["/api/ads-admin", adsAdmin],
+  ["/api/tips", tips], // query filters (?tipster=&status=); not DO-cached
+  ["/api/tips-ingest", tipsIngest],
 ]);
+const POST_BODY = new Set([adsAdmin, tipsIngest]);
+const POST_MAX = new Map([[adsAdmin, 8192], [tipsIngest, 256_000]]);
+
+async function readBody(request, maxBytes) {
+  const reader = request.body?.getReader();
+  const decoder = new TextDecoder();
+  let size = 0, text = "";
+  while (reader) {
+    const part = await reader.read();
+    if (part.done) break;
+    size += part.value.length;
+    if (size > maxBytes) {
+      await reader.cancel();
+      return { error: Response.json({ error: "Request too large" }, { status: 413 }) };
+    }
+    text += decoder.decode(part.value, { stream: true });
+  }
+  text += decoder.decode();
+  return { text };
+}
 
 async function runHandler(handler, request) {
   const headers = new Headers();
   let status = 200;
   let body;
-  const req = { method: request.method, headers: Object.fromEntries(request.headers), secure: true };
-  if (handler === adsAdmin && request.method === "POST") {
-    const reader = request.body?.getReader();
-    const decoder = new TextDecoder();
-    let size = 0;
-    req.body = "";
-    while (reader) {
-      const part = await reader.read();
-      if (part.done) break;
-      size += part.value.length;
-      if (size > 8192) {
-        await reader.cancel();
-        return Response.json({ error: "Request too large" }, { status: 413 });
-      }
-      req.body += decoder.decode(part.value, { stream: true });
-    }
-    req.body += decoder.decode();
+  const url = new URL(request.url);
+  const req = {
+    method: request.method,
+    headers: Object.fromEntries(request.headers),
+    secure: true,
+    query: Object.fromEntries(url.searchParams),
+  };
+  if (POST_BODY.has(handler) && request.method === "POST") {
+    const got = await readBody(request, POST_MAX.get(handler) || 8192);
+    if (got.error) return got.error;
+    req.body = got.text;
   }
   req.headers["x-forwarded-for"] = request.headers.get("cf-connecting-ip") || "?";
   const res = {

@@ -73,7 +73,7 @@ test("a missing asset is a real uncacheable 404, a page route still gets the app
       assert.equal(res.headers.get("cache-control"), "no-store", path);
       assert.doesNotMatch(await res.text(), /shell/, path);
     }
-    for (const path of ["/props", "/fancy", "/leagues", "/player/123?stat=runs", "/fixture/9"]) {
+    for (const path of ["/props", "/fancy", "/tips", "/leagues", "/player/123?stat=runs", "/fixture/9"]) {
       const res = await get(path);
       assert.equal(res.status, 200, path);
       assert.equal(await res.text(), "<html>shell</html>");

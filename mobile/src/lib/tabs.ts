@@ -8,5 +8,6 @@ export const TABS: { name: string; href: string; label: string; icon: Icon; on: 
   { name: "index", href: "/", label: "Fixtures", icon: "calendar-outline", on: "calendar" },
   { name: "props", href: "/props", label: "Player props", icon: "stats-chart-outline", on: "stats-chart" },
   { name: "fancy", href: "/fancy", label: "Fancy", icon: "dice-outline", on: "dice" },
+  { name: "tips", href: "/tips", label: "Tips", icon: "bulb-outline", on: "bulb" },
   { name: "leagues", href: "/leagues", label: "Leagues", icon: "trophy-outline", on: "trophy" },
 ];

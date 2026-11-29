@@ -11,8 +11,8 @@ const ago = (min) => iso(T - min * MIN);
 const TOKEN = "tok-abc-123456";
 const env = { GITHUB_DISPATCH_TOKEN: TOKEN, GITHUB_REPO: "own/repo" };
 const job = (file) => JOBS.find((j) => j.file === file);
-// the four data workflows the older tests are about; the in-play snapshot (every minute) has its own tests at the end
-const DATA_JOBS = JOBS.filter((j) => j.file !== "inplay.yml");
+// the four data workflows the older tests are about; tips-poll and the in-play snapshot have their own slot tests
+const DATA_JOBS = JOBS.filter((j) => j.file !== "inplay.yml" && j.file !== "tips-poll.yml");
 const FILES = DATA_JOBS.map((j) => j.file);
 
 beforeEach(() => { mock.method(console, "error", () => {}); mock.method(console, "log", () => {}); });
@@ -49,11 +49,12 @@ const slotsOfDay = (j) => {
 };
 const hh = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0"));
 
-test("slot rules across a whole day: scraper at :07 and :37, value-bets at :30 (all 24 hours), site at :50, balls at :47 of every second hour", () => {
+test("slot rules across a whole day: scraper at :07 and :37, value-bets at :30 (all 24 hours), site at :50, balls at :47 of every second hour, tips at :12", () => {
   assert.deepEqual(slotsOfDay(job("scraper-update.yml")), hh.flatMap((h) => [`${h}:07`, `${h}:37`]));
   assert.deepEqual(slotsOfDay(job("value-bets.yml")), hh.map((h) => `${h}:30`));
   assert.deepEqual(slotsOfDay(job("site.yml")), hh.map((h) => `${h}:50`));
   assert.deepEqual(slotsOfDay(job("balls-update.yml")), ["00:47", "02:47", "04:47", "06:47", "08:47", "10:47", "12:47", "14:47", "16:47", "18:47", "20:47", "22:47"]);
+  assert.deepEqual(slotsOfDay(job("tips-poll.yml")), hh.map((h) => `${h}:12`));
 });
 
 test("slotStart is the latest slot at or before now: exactly on a slot, one millisecond before it, at T, and across midnight, a month and a year", () => {
@@ -370,8 +371,9 @@ test("in-play: dispatched when nothing ran this minute, left alone while its las
   assert.equal(gh.posts().length, 2);
 });
 
-test("the default Worker lists all five jobs, the in-play snapshot among them", async () => {
+test("the default Worker lists all six jobs, tips-poll and the in-play snapshot among them", async () => {
   const gh = fakeGithub(), res = await createScheduler({ fetchImpl: gh.fetchImpl }).tick(env, T);
-  assert.deepEqual(res.counts, { dispatched: 5, skipped: 0, failed: 0 });
+  assert.deepEqual(res.counts, { dispatched: 6, skipped: 0, failed: 0 });
   assert.ok(gh.posts().some((c) => c.file === "inplay.yml"));
+  assert.ok(gh.posts().some((c) => c.file === "tips-poll.yml"));
 });

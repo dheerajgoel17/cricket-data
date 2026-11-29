@@ -151,7 +151,7 @@ export function DesignReference({ section }: { section?: string } = {}) {
         ["Section selection", "PillTabs", "Segmented", "Selection and typography"],
         ["Data table", "DataTable", "DataTable", "Alignment, spacing, bleed"],
         ["Loading", "Skeletons", "Working and skeletons", "Shape and reduced motion"],
-        ["Navigation", "Shell and IosTabBar", "Floating TabBar", "Both collapse on scroll and support touch swipes."],
+        ["Navigation", "Shell and IosTabBar (5 tabs)", "Floating TabBar (5 tabs)", "Fixtures, Props, Fancy, Tips, Leagues. Both collapse on scroll and support touch swipes."],
         ["Actions", "Button", "Press-based controls", "Accessible labels and feedback"],
       ]} />
     </section>}
