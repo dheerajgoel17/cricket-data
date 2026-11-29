@@ -384,3 +384,22 @@ Web filter sheets now share their layout, Apply and Clear all. Fixture Props omi
 - When wiring filters to a fixture, check that every section has relevant choices and that Clear all resets the applied filters after Apply. Verify that closing the sheet discards the draft.
 - Run the focused checks from `site/` with `npx vitest run src/lib/screener.test.ts src/components/app/screener-filters.test.tsx` and run the mobile suite for changes to the shared screener.
 - After deployment, open a priced women's fixture or an archived match with both spellings. Select each team in Props and confirm its player rows appear together. Check a player deep link with a line selected and confirm that applying and clearing a history filter keep that line.
+
+## Incident review — Tips feed controls diverged from Props, 29 November 2026
+
+### What users saw
+
+Tips opened with three stacked rows of controls for tipster, status, and source. Each filter group used a different presentation, and the repeated rows pushed the feed down on smaller screens. Empty results from a filter looked like an empty feed. On mobile an unavailable response could also appear empty because the API wrapper returns an error payload.
+
+### Cause and fix
+
+The first version composed the filter layout separately in each app. The web status rail also used an empty string as a selectable item, while the shared pill group uses an empty value to signal deselection. That made it hard to return from a status deep link to all statuses.
+
+Tips now follows Props. Tipster and status stay in view, and Source uses the shared Filters sheet with draft edits and Apply. An applied source is visible as a removable chip. Web uses a non-empty control value for All statuses and translates it back to a missing query parameter. The feed distinguishes loading, a failed request, an empty feed, and filters with no results. Web and app rows keep the tipster, pick, and settlement details in the same order.
+
+### How to catch a repeat
+
+- Use the existing filter bar, sheet, and feed states for new tabs. Keep frequent choices visible and put secondary filters in the sheet.
+- Test filter changes from a deep link. Exercise Apply, direct removal of an applied filter, and returning to the default status. Verify that loading a new filter does not briefly show results from the previous selection.
+- Test both a successful empty response and a response containing an error. Give filtered emptiness a clear action and failed requests a retry.
+- Run `npx vitest run src/pages/Tips.test.tsx` from `site/` and the mobile suite. Review the Tips catalogue example and check the production Tips route and feed after the deploy.
