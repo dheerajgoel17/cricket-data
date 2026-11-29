@@ -304,12 +304,26 @@ def test_pre_match_post_a_day_ahead_and_one_match_listed_twice():
     assert (won["result_value"], won["status"]) == (190, "won")
 
 
-def test_reread_fixes_an_open_slip_row_and_leaves_unreadable_ones():
+def test_reread_does_not_turn_a_personal_slip_into_an_announced_pick():
     from value_bets.tips_settle import reread
     slip = "https://x.test/s Select Match: All 1St Innings - P&L Eastern Storm Stakes Total Fours Over 11.5 15580 Odds:1.9"
     old = {"status": "open", "kind": "fancy", "side": "over", "line": 11.5, "team": "Fours", "market": "Fours", "inn": 0, "text": slip, "units": 1, "odds": 1.85}
-    got = reread(old)
-    assert (got["team"], got["market"], got["inn"], got["odds"]) == ("Eastern Storm", "team_total_fours", 1, 1.9)
-    assert reread({**old, **{k: got[k] for k in ("team", "market", "inn")}}) is None  # already right
+    assert reread(old) is None
     assert reread({**old, "text": "no pick here at all"}) is None
     assert reread({**old, "status": "won"}) is None
+
+
+def test_bowler_market_uses_scorecard_and_clean_match_sides():
+    from value_bets.tips_settle import settle_one
+
+    tip = {"kind": "fancy", "market": "match_total_bowler_runs", "line": 47.5, "side": "under",
+           "match_key": "AUS vs ENG 1st T20I", "match_a": "AUS", "match_b": "ENG",
+           "posted_at": "2026-11-20T17:52:00Z", "odds": 1.85, "text": "Most runs given by a bowler 48 Not"}
+    match = {"match_id": "123", "date": "2026-11-21", "team_a": "Australia", "team_b": "England",
+             "match_type": "T20", "gender": "male", "result": "win"}
+    score = {"fmt": 0, "overs": 20, "bpo": 6, "dls": 0, "res": 0, "winner": "Australia",
+             "innings": [{"team": "England", "runs": 187, "balls": 120, "wkts": 5},
+                         {"team": "Australia", "runs": 191, "balls": 119, "wkts": 7}],
+             "bowl": [{"rc": 22}, {"rc": 49}]}
+    result = settle_one(tip, [], [match], scorecard=lambda _: score)
+    assert (result["status"], result["result_value"], result["pnl_u"]) == ("lost", 49, -1.0)

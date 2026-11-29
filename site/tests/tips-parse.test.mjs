@@ -176,3 +176,9 @@ test("hashtags and URLs do not supply decimal odds", () => {
   assert.equal(parseTipText("North Stars Total Fours Over 10.5 #Odds20 https://example.invalid/@99 Odds:1.90").odds, 1.9);
   assert.equal(parseTipText("North Stars Total Fours Over 10.5 at 2").odds, 2);
 });
+
+test("a multi-digit stake on a receipt is evidence of a recap", () => {
+  const pick = { kind: "fancy", side: "over", line: 11.5 };
+  assert.equal(classifyTipIntent("WP Total Fours\nOver 11.5 ✅", pick), "tip");
+  assert.equal(classifyTipIntent("Western Province Total Fours Over 11.5 Over 11.5 Stakes 18655 1943", pick), "result_update");
+});

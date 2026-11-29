@@ -111,19 +111,19 @@ def _payload(
     url: str = "",
     avatar: str = "",
     parent_id: str = "",
-    pick: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
-    """Build an ingest row, or None when the post is commentary / non-tip (not tracked)."""
-    preset = pick is not None
-    pick = pick if preset else tips_parse.parse_tip_text(text)
-    if not preset and not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(text):
+    """Build the announced pick or position update from a post."""
+    if tips_parse.is_personal_slip(text):
+        return None
+    pick = tips_parse.parse_tip_text(text)
+    if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(text):
         from . import tips_ai
 
         recovered = tips_ai.recover_pick(text) if not (pick and pick.get("intent") == "result_update") else None
         if recovered:
             pick = recovered
     intent = (pick or {}).get("intent") or "commentary"
-    if tips_parse.is_position_update(text) and not preset:
+    if tips_parse.is_position_update(text):
         return {"id": ext_id, "source": source, "tipster_key": tipster.get("tipster_key") or tipster.get("key") or "unknown",
                 "tipster_name": tipster.get("name"), "posted_at": posted_at, "text": text, "url": url, "parent_id": parent_id}
     # Only structured tips are ingested. Result-only / personal win posts are skipped.
@@ -152,16 +152,6 @@ def _payload(
     if face:
         row["avatar"] = face
     return row
-
-
-def _payloads(tipster: dict[str, Any], *, ext_id: str, text: str, **kw: Any) -> list[dict[str, Any]]:
-    """The ingest rows of one post: a bookmaker slip lists several bets, one row each (``ID``, ``ID#2`` ...); any other post is one row or none."""
-    slips = tips_parse.slip_picks(text)
-    if not slips:
-        row = _payload(tipster, ext_id=ext_id, text=text, **kw)
-        return [row] if row else []
-    rows = [_payload(tipster, ext_id=ext_id if n == 1 else f"{ext_id}#{n}", text=text, pick=pick, **kw) for n, pick in enumerate(slips, 1)]
-    return [r for r in rows if r]
 
 
 def collect(
@@ -197,7 +187,7 @@ def collect(
             face = tips_avatar.upload_from_url(t["tipster_key"], tips_tg_public.public_avatar_url(chan))
         for p in posts:
             mid = int(p["id"])
-            rows = _payloads(
+            row = _payload(
                 t,
                 source="telegram",
                 ext_id=tips_parse.tip_id_telegram(chan, mid),
@@ -208,8 +198,9 @@ def collect(
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
             if audit_posts is not None:
-                audit_posts.append((t["tipster_key"], p.get("text") or "", bool(rows and rows[0].get("pick"))))
-            tips.extend(rows)
+                audit_posts.append((t["tipster_key"], p.get("text") or "", bool(row and row.get("pick"))))
+            if row:
+                tips.append(row)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
     if private:
@@ -234,7 +225,7 @@ def collect(
             by_key = next((t for t in private if t.get("tipster_key") == p.get("tipster_key")), None)
             if by_key:
                 owner = by_key
-            rows = _payloads(
+            row = _payload(
                 owner,
                 source="telegram",
                 ext_id=tips_parse.tip_id_telegram(chan, mid),
@@ -245,14 +236,15 @@ def collect(
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
             if audit_posts is not None:
-                audit_posts.append((owner["tipster_key"], p.get("audit_text") or "", bool(rows and rows[0].get("pick"))))
+                audit_posts.append((owner["tipster_key"], p.get("audit_text") or "", bool(row and row.get("pick"))))
             audit = diagnostics[f"telegram:{owner['tipster_key']}"]
             if p.get("has_photo"):
                 category = "readable_photo_posts" if p.get("text") else "unreadable_photo_posts"
                 audit[category] = audit.get(category, 0) + 1
-            if not rows and re.search(r"\b(?:over|under|fours?|sixes?|wickets?|innings|session)\b", p.get("text") or "", re.I):
+            if not row and re.search(r"\b(?:over|under|fours?|sixes?|wickets?|innings|session)\b", p.get("text") or "", re.I):
                 audit["not_published_with_market_terms"] = audit.get("not_published_with_market_terms", 0) + 1
-            tips.extend(rows)
+            if row:
+                tips.append(row)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
     for t in ([] if telegram_only else tipsters):
@@ -265,7 +257,7 @@ def collect(
         diagnostics[f"twitter:{t['tipster_key']}"] = {**timeline, "posts": len(posts)}
         for p in posts:
             sid = str(p["id"])
-            rows = _payloads(
+            row = _payload(
                 t,
                 source="twitter",
                 ext_id=tips_parse.tip_id_twitter(sid),
@@ -274,7 +266,8 @@ def collect(
                 url=p.get("url") or "",
                 parent_id=tips_parse.tip_id_twitter(p["reply_to"]) if p.get("reply_to") else "",
             )
-            tips.extend(rows)
+            if row:
+                tips.append(row)
             try:
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
             except ValueError:

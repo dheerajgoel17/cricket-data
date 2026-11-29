@@ -23,7 +23,7 @@ from cricket_site.parse import INN_LEN, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
 from . import archive, ledger
-from .tips_parse import classify_tip_intent, parse_tip_text, slip_picks
+from .tips_parse import classify_tip_intent, is_personal_slip, parse_tip_text
 from .util import now_utc, parse_ts
 
 
@@ -231,9 +231,9 @@ def _one_each(hits: list[tuple[dict, str | None, dict | None]]) -> list[tuple[di
 
 
 def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str, prefix: bool, ahead: bool = False) -> list[tuple[dict, str | None, dict | None]]:
-    a, b = archive._sides({"match": tip.get("match_key")})
+    a, b = tip.get("match_a"), tip.get("match_b")
     if not (a and b):
-        a, b = tip.get("match_a"), tip.get("match_b")
+        a, b = archive._sides({"match": tip.get("match_key")})
     keys = frozenset(archive.team_key(n) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
     days, tdays = _match_days(tip, ahead), _test_days(tip)
@@ -465,7 +465,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
 def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None) -> dict[str, Any] | None:
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
-    if classify_tip_intent(tip.get("text") or "", tip) != "tip" and not slip_picks(tip.get("text") or ""):  # a slip's text reads as a recap, its bets are picks
+    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
@@ -516,6 +516,8 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         score = scorecard(match)
         if mtotal and mtotal[1] == "bowler_runs":  # the most runs any one bowler conceded, from the players' rows
             conceded = [int(p["runs_conceded"]) for p in match.get("players") or [] if str(p.get("runs_conceded") or "").strip().isdigit()]
+            if score and score.get("bowl"):
+                conceded = [b["rc"] for b in score["bowl"]]
             if conceded and score:
                 value, voided = (None, True) if not qualifies(score) else (max(conceded), False)
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": tip["market"]}
@@ -647,7 +649,7 @@ def settle_live(tip: dict, live: list[dict], index: list[dict]) -> dict[str, Any
     total waits for the match to qualify (a shortened match voids it). Whole-number lines need the count to go above the line, never level with it."""
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
-    if classify_tip_intent(tip.get("text") or "", tip) != "tip" and not slip_picks(tip.get("text") or ""):  # a slip's text reads as a recap, its bets are picks
+    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
@@ -713,12 +715,11 @@ _REREAD = ("kind", "side", "line", "team", "market", "inn")
 
 
 def reread(tip: dict) -> dict[str, Any] | None:
-    """The fields of an open tip when the current reader reads its saved text differently (a slip read as one junk pick, a market the reader did not know yet). A tip the
-    reader cannot read as a pick is left as it is; the units of a slip bet come from its own stake."""
+    """Refresh an announced open tip when the current reader recognizes its saved text."""
     if tip.get("status") != "open" or tip.get("parent_id") or tip.get("kind") not in ("prop", "fancy"):
         return None
     text = tip.get("text") or ""
-    pick = (slip_picks(text) or [parse_tip_text(text)])[0]
+    pick = parse_tip_text(text) if not is_personal_slip(text) else None
     if not pick or pick.get("intent") != "tip" or pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None:
         return None
     fresh = {"kind": pick["kind"], "side": pick["side"], "line": float(pick["line"]), "team": pick.get("team") or "", "market": pick.get("market") or "",
@@ -752,7 +753,7 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
     graded = {tip_id for tip_id, _ in graded_ids}
-    junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy") and not slip_picks(t.get("text") or "")
+    junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy")
             and classify_tip_intent(t.get("text") or "", t) != "tip"]  # a menu screenshot or a recap saved as a pick by an older reader: never gradable
     if junk and not dry_run:
         for tip_id in junk:

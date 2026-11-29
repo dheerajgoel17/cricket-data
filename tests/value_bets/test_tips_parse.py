@@ -153,18 +153,21 @@ def test_valuebets_post_shapes_and_amount_units():
     assert (parse_tip_text("Won ✅🏆 Show some love via reactions") or {}).get("intent") != "tip"
 
 
-def test_slip_screenshots_give_every_bet_and_highest_over_header():
-    from value_bets.tips_parse import parse_tip_text, slip_picks
-    ocr = ("Select Match: All Show Details 1St Innings - P&L Eastern Storm Stakes Total Fours Over 11.5 15580 +14022.00 Odds:1.9 "
-           "1st Innings - Eastern Storm Stakes P&L Total Fours Over 10.5 16496 +14021.60 Odds:1.85 "
-           "P&L 20 Over Run Es Stakes 20000 +20000.00 Runs/Odds:145 06/11/2026 21:36:38")  # the 20 over line is not read: its side is not on the slip
-    got = [(p["team"], p["market"], p["inn"], p["side"], p["line"], p["odds"]) for p in slip_picks(ocr)]
-    assert got == [("Eastern Storm", "team_total_fours", 1, "over", 11.5, 1.9), ("Eastern Storm", "team_total_fours", 1, "over", 10.5, 1.85)]
-    test = ("SINGLE 9 Nov 2026, 11:15 OPEN Second innings ICC Test Championship Bangladesh vs West Indies 79:398 2 innings overs 0 to 25 - Bangladesh "
-            "total over 77.5 49:398 Total Odds 1.82 Stake 50000.00 = Potential Win 91000.00")
-    (pick,) = slip_picks(test)
-    assert (pick["team"], pick["market"], pick["inn"], pick["line"], pick["units"], pick["odds"]) == ("Bangladesh", "overs_25", 2, 77.5, 5.0, 1.82)
-    assert slip_picks("Bangladesh over 33.5 Fours backed with 5 points") == []
+def test_personal_receipt_is_not_a_second_announced_pick():
+    from value_bets.tips_poll import _payload
+
+    def payload(text):
+        return _payload({"tipster_key": "edge"}, source="telegram", ext_id="tg:test:1", text=text,
+                        posted_at="2026-11-07T16:04:37Z", parent_id="tg:test:0")
+
+    original = payload("WP Total Fours\nOver 11.5 ✅\n#CSAT20")
+    assert original["pick"]["line"] == 11.5
+    slip = "Western Province v Lions Ist Innings - Western Province Total Fours Over 11.5 Over 11.5 20 Over Run Wp Stakes 18655 1943"
+    assert payload(slip) is None
+    assert payload("Green out at 1.34")["parent_id"] == "tg:test:0"
+
+
+def test_highest_over_and_bowler_runs_headers():
     pick = parse_tip_text("Total in the highest scoring over 19 Not 1.5 unit/15,000\n\n• Bet Available at: http://zircon7.com\n\nNZ🆚IND")
     assert (pick["market"], pick["side"], pick["line"], pick["units"], pick["match_a"], pick["match_b"]) == ("match_total_highest_over", "under", 18.5, 1.5, "NZ", "IND")
     bowler = parse_tip_text("AUS v ENG 1st T20I\n\n#PreMatch\n\nMost Runs Given By A Bowler\n\n48 Not 🔻\n\nAvailable at Tnbook777.com")
