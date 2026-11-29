@@ -41,6 +41,20 @@ def upload_tipster_avatar(tipster_key: str, body: bytes, content_type: str = "im
     return f"{base}/storage/v1/object/public/avatars/{path}"
 
 
+def upload_from_url(tipster_key: str, url: str) -> str:
+    """Copy a profile photo from a URL into the avatars bucket; the public URL or ''."""
+    if not url.startswith("https://"):
+        return ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "cricket-props-hub-tips-poll/0.1"})
+        with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — a photo URL the channel page gave
+            body = r.read(250_000)
+            kind = r.headers.get("Content-Type") or "image/jpeg"
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return ""
+    return upload_tipster_avatar(tipster_key, body, kind)
+
+
 def x_avatar_url(handle: str) -> str:
     """Free X avatar proxy (unavatar). Empty when handle missing."""
     h = (handle or "").lstrip("@").strip()
