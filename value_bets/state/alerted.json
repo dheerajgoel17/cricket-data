@@ -33,5 +33,10 @@
   "edge": 0.1136,
   "start_utc": "2026-12-01T08:00:00Z",
   "alerted_at": "2026-11-29T16:35:50.954749+00:00"
+ },
+ "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_milestone||James Vince 50+ yes|49.5|over": {
+  "edge": 0.1508,
+  "start_utc": "2026-12-01T14:30:00Z",
+  "alerted_at": "2026-11-29T19:32:40.085886+00:00"
  }
 }
