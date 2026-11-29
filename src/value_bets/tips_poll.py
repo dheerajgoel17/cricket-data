@@ -114,7 +114,7 @@ def _payload(
     """Build an ingest row, or None when the post is commentary / non-tip (not tracked)."""
     pick = tips_parse.parse_tip_text(text)
     intent = (pick or {}).get("intent") or "commentary"
-    if tips_parse.is_cashout_update(text):
+    if tips_parse.is_position_update(text):
         return {"id": ext_id, "source": source, "tipster_key": tipster.get("tipster_key") or tipster.get("key") or "unknown",
                 "tipster_name": tipster.get("name"), "posted_at": posted_at, "text": text, "url": url, "parent_id": parent_id}
     # Only structured tips are ingested. Result-only / personal win posts are skipped.

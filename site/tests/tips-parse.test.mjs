@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cashoutOdds, classifyTipIntent, parseOddsWords, parseTipText, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, classifyTipIntent, isPositionUpdate, parseOddsWords, parseTipText, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
 
 test("prop over with stat and odds", () => {
   const p = parseTipText("Virat Kohli Over 24.5 runs @ 1.85");
@@ -89,5 +89,12 @@ test("cash-out language requires one quoted exit and a full close", () => {
   for (const phrase of ["Green out at 1.34 for 50%", "Don't green out at 1.34", "Green out at 1.34 or 1.35",
     "Green out when it gets to 1.34", "Book profit both sides"]) {
     assert.equal(cashoutOdds(phrase), null, phrase);
+  }
+});
+
+test("partial and stake changes remain position updates", () => {
+  for (const message of ["Book half at 1.34", "Reduce the liability", "Add 2u at 1.50"]) {
+    assert.equal(isPositionUpdate(message), true);
+    assert.equal(cashoutOdds(message), null);
   }
 });

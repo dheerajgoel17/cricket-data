@@ -58,3 +58,12 @@ def test_priced_cashout_and_recaps():
     assert cashout_odds("Green out half at 1.34") is None
     assert parse_tip_text("Another win: North Stars over 175.5")["intent"] == "result_update"
     assert parse_tip_text("Laid North Stars over 175.5 with 5u at 1.30")["action"] == "lay"
+
+
+
+def test_partial_position_changes_are_not_full_closes():
+    from value_bets.tips_parse import cashout_odds, is_position_update
+
+    for text in ("Book half at 1.34", "Reduce the liability", "Add 2u at 1.50"):
+        assert is_position_update(text)
+        assert cashout_odds(text) is None

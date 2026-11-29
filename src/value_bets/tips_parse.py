@@ -40,18 +40,26 @@ _CASHOUT = re.compile(
     r"squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b", re.I,
 )
 
+_ADJUSTMENT = re.compile(
+    r"\b(?:partial(?:ly)?\s+(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|exit(?:ed|ing)?)|"
+    r"(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|cover(?:ed|ing)?)\s+half|"
+    r"(?:cut|reduce[ds]?|trim(?:med|ming)?)\s+(?:the\s+)?(?:stake|exposure|liability)|"
+    r"(?:add(?:ed|ing)?|top(?:ped|ping)?\s+up)\s+\d+(?:\.\d+)?\s*(?:u|units?|points?)\b)", re.I,
+)
+
 
 def _tip_caption(text: str) -> str:
     return re.split(r"\n\s*(?:available at\b|#)", text, maxsplit=1, flags=re.I)[0]
 
 
-def is_cashout_update(text: str) -> bool:
-    return bool(_CASHOUT.search(_tip_caption(text)))
+def is_position_update(text: str) -> bool:
+    caption = _tip_caption(text)
+    return bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption))
 
 
 def cashout_odds(text: str) -> float | None:
     text = _tip_caption(text)
-    if re.search(r"\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't", text, re.I):
+    if _ADJUSTMENT.search(text) or re.search(r"\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't", text, re.I):
         return None
     update = _CASHOUT.search(text)
     if not update:
@@ -158,7 +166,7 @@ def classify_tip_intent(raw: str, pick: dict[str, Any] | None) -> str:
     if not (pick and pick.get("kind") and pick.get("side") is not None and pick.get("line") is not None):
         return "commentary"
     caption = _tip_caption(raw)
-    return "result_update" if _CASHOUT.search(caption) or _RECAP.search(caption) or _SLIP.search(caption) else "tip"
+    return "result_update" if _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or _SLIP.search(caption) else "tip"
 
 
 

@@ -90,18 +90,20 @@ function extractUnits(raw) {
 
 const RESULTISH = /\b(won|wins|winning|lost|loss|lose|losing|done|booked|cashed?\s*out|green(?:ed|ing)?\s*up|profit|personally|my\s+pnl|banked)\b/i;
 const CASHOUT = /\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|(?:full\s+)?exit(?:ed|ing)?(?=\s+(?:at|@|odds))|squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b/i;
+const ADJUSTMENT = /\b(?:partial(?:ly)?\s+(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|exit(?:ed|ing)?)|(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|cover(?:ed|ing)?)\s+half|(?:cut|reduce[ds]?|trim(?:med|ming)?)\s+(?:the\s+)?(?:stake|exposure|liability)|(?:add(?:ed|ing)?|top(?:ped|ping)?\s+up)\s+\d+(?:\.\d+)?\s*(?:u|units?|points?)\b)/i;
 
 function tipCaption(text) {
   return String(text || "").split(/\n\s*(?:available at\b|#)/i, 1)[0];
 }
 
-export function isCashoutUpdate(text) {
-  return CASHOUT.test(tipCaption(text));
+export function isPositionUpdate(text) {
+  const caption = tipCaption(text);
+  return CASHOUT.test(caption) || ADJUSTMENT.test(caption);
 }
 
 export function cashoutOdds(text) {
   const raw = tipCaption(text);
-  if (/\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't/i.test(raw)) return null;
+  if (ADJUSTMENT.test(raw) || /\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't/i.test(raw)) return null;
   const m = CASHOUT.exec(raw);
   if (!m) return null;
   const quote = raw.slice(m.index + m[0].length).replace(/^\s*(?:now\s+)?(?:at\s*|@\s*|odds\s+)?/i, "");
@@ -125,7 +127,7 @@ export function classifyTipIntent(raw, pick) {
   const hasPick = !!(pick && pick.kind && pick.side != null && pick.line != null);
   if (!hasPick) return "commentary";
   const caption = tipCaption(t);
-  if (CASHOUT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
+  if (CASHOUT.test(caption) || ADJUSTMENT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
   return "tip";
 }
 

@@ -2,7 +2,7 @@
 // Authorization: Bearer <TIPS_INGEST_TOKEN>. Off (503) until the token is set. Service role writes to tipsters + tips.
 // Batches tipster + tip upserts (one request each) so Cloudflare Worker subrequest limits are not blown on backfills.
 import { timingSafeEqual } from "node:crypto";
-import { cashoutOdds, extractOdds, isCashoutUpdate, parseTipText } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, extractOdds, isPositionUpdate, parseTipText } from "@cricket/engine/tips-parse.js";
 import { normalizeIngestTip } from "@cricket/engine/tips.js";
 
 const UA = "cricket-props-hub-tips-ingest/0.1 (server)";
@@ -95,7 +95,7 @@ export async function ingestTips(items, db = sb()) {
 
   for (const raw of list) {
     const text = String(raw?.text || "").slice(0, 4000);
-    if (isCashoutUpdate(text)) {
+    if (isPositionUpdate(text)) {
       const { id, parent_id, source, tipster_key, posted_at } = raw;
       if (!id || !tipster_key || !["telegram", "twitter"].includes(source) || !Number.isFinite(Date.parse(posted_at))) {
         rejected.push({ id, error: "id, source, tipster_key and posted_at are required" });
@@ -149,7 +149,7 @@ export async function ingestTips(items, db = sb()) {
     if (update.odds != null && await closeTip(db, update)) accepted.push(update.id);
     else {
       unresolved.push(cashoutRow(update));
-      skipped.push({ id: update.id, intent: "unresolved_cashout" });
+      skipped.push({ id: update.id, intent: "unresolved_position_update" });
     }
   }
   for (let i = 0; i < unresolved.length; i += TIP_BATCH) {
