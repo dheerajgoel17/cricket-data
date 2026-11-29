@@ -9,11 +9,6 @@
   "start_utc": "2026-11-29T08:15:00Z",
   "alerted_at": "2026-11-27T22:17:44.329802+00:00"
  },
- "female|Adelaide Strikers Women|Hobart Hurricanes Women|2026-11-29|batter_runs||E de Broughe under 18.5|18.5|under": {
-  "edge": 0.0613,
-  "start_utc": "2026-11-29T04:30:00Z",
-  "alerted_at": "2026-11-28T01:34:35.573911+00:00"
- },
  "male|Australia|England|2026-11-29|batter_sixes||Jake Fraser-McGurk under 0.5|0.5|under": {
   "edge": 0.091,
   "start_utc": "2026-11-29T08:15:00Z",
@@ -38,11 +33,6 @@
   "edge": 0.0615,
   "start_utc": "2026-11-29T08:15:00Z",
   "alerted_at": "2026-11-28T03:34:29.148955+00:00"
- },
- "female|Adelaide Strikers Women|Hobart Hurricanes Women|2026-11-29|batter_fours||Nicola Carey under 2.5|2.5|under": {
-  "edge": 0.0516,
-  "start_utc": "2026-11-29T04:30:00Z",
-  "alerted_at": "2026-11-28T06:33:35.993353+00:00"
  },
  "male|Abu Dhabi Knight Riders|Sharjah Warriorz|2026-11-29|batter_milestone||G Naib 50+ no|49.5|under": {
   "edge": 0.0626,
