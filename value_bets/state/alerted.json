@@ -23,5 +23,15 @@
   "edge": 0.0509,
   "start_utc": "2026-12-01T11:30:00Z",
   "alerted_at": "2026-11-29T15:33:08.324475+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-01|bowler_milestone||Taskin Ahmed 2+ yes|1.5|over": {
+  "edge": 0.1262,
+  "start_utc": "2026-12-01T08:00:00Z",
+  "alerted_at": "2026-11-29T16:35:50.954749+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-01|bowler_milestone||Shoriful Islam 2+ yes|1.5|over": {
+  "edge": 0.1136,
+  "start_utc": "2026-12-01T08:00:00Z",
+  "alerted_at": "2026-11-29T16:35:50.954749+00:00"
  }
 }
