@@ -13,5 +13,15 @@
   "edge": 0.058,
   "start_utc": "2026-12-02T08:15:00Z",
   "alerted_at": "2026-11-29T13:37:04.594229+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-01|batter_milestone||Quinton de Kock 50+ no|49.5|under": {
+  "edge": 0.1505,
+  "start_utc": "2026-12-01T08:00:00Z",
+  "alerted_at": "2026-11-29T15:33:08.324475+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-01|batter_fours||Tristan Stubbs under 1.5|1.5|under": {
+  "edge": 0.0509,
+  "start_utc": "2026-12-01T11:30:00Z",
+  "alerted_at": "2026-11-29T15:33:08.324475+00:00"
  }
 }
