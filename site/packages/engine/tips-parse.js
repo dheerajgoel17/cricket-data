@@ -83,6 +83,7 @@ function extractUnits(raw) {
   const t = String(raw || "");
   const patterns = [
     /\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b/i,
+    /\b(\d+(?:\.\d+)?)\s+stakes?\b/i,
     /\b(\d+(?:\.\d+)?)\s*points?\b/i,
     /\b(?:lay|lays|laid|laying|back|backs|backing)\s+(\d+(?:\.\d+)?)\b/i,
     /\b(\d+(?:\.\d+)?)\s*(?:unit|u)\s+(?:lay|back|at|@)/i,
@@ -102,7 +103,8 @@ function extractUnits(raw) {
     const value = Number((amount.a || amount.b || amount.c).replace(/,/g, "")) / UNIT_AMOUNT;
     if (value > 0 && value <= 1000) return Math.round(value * 10000) / 10000;
   }
-  const wordU = /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:units?|u|points?)\b/i.exec(t);
+  if (/\bhalf\s+stakes?\b/i.test(t)) return 0.5;
+  const wordU = /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:full\s+)?(?:units?|u|points?|stakes?)\b/i.exec(t);
   if (wordU && WORD_NUM[wordU[1].toLowerCase()] != null) return WORD_NUM[wordU[1].toLowerCase()];
   return 1;
 }
@@ -133,7 +135,7 @@ export function cashoutOdds(text) {
   return /^(?:[a-z]+|\d+)\s+point\s+/i.test(quote) ? parseOddsWords(quote) : null;
 }
 
-const RECAP = /\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|personally|(?:easy|easiest|another|session|big)\s+win|(?:won|lost|booked|banked)\b|what you guys (?:done|did))\b/i;
+const RECAP = /\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|personally|what you guys (?:done|did))\b/i;
 const SLIP = /\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes\s+(?:total|\d+)|\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost))\b/i;
 
 /**
@@ -146,7 +148,8 @@ export function classifyTipIntent(raw, pick) {
   const hasPick = !!(pick && pick.kind && pick.side != null && pick.line != null);
   if (!hasPick) return "commentary";
   const caption = tipCaption(t);
-  if (CASHOUT.test(caption) || ADJUSTMENT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
+  if (/^[^\n]{1,80}\bpinned\s+«/i.test(caption) ||
+      CASHOUT.test(caption) || ADJUSTMENT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
   return "tip";
 }
 
@@ -178,8 +181,22 @@ export function parseTipText(text) {
 
   const prop = /([A-Za-z][A-Za-z .'-]{1,40}?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?/i.exec(raw);
   let pick = null;
-  const runline = /^(?:(?<team>[A-Za-z][A-Za-z .&'-]{0,35}?)\s+)?(?<market>lambi|first innings total)\s+(?<line>\d+(?:\.\d+)?)\s*[|:]?\s+(?<side>yes|no|not|over|under)\b/i.exec(raw)?.groups;
-  if (runline) {
+  const lines = String(text).split("\n").map((line) => line.trim().replace(/^[^A-Za-z0-9]+/, "")).filter(Boolean);
+  const first = lines[0] || raw;
+  const selection = lines.length > 1 && /^pre[ -]?match\s+(?:bets?|beta)\s+for\b/i.test(first) ? lines[1] : first;
+  const pp = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups;
+  const high = /^highest\s+runs?\s+in\s+an\s+over\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups;
+  const runs = /\bstakes?\b/i.test(raw)
+    ? /^(?<team>[A-Za-z][A-Za-z .'-]{1,30})\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|overs?|unders?)\s*[!✅]*$/i.exec(first)?.groups : null;
+  const quote = pp || high || runs;
+  if (quote) {
+    pick = { kind: pp ? "prop" : "fancy", side: ["yes", "over", "overs"].includes(quote.side.toLowerCase()) ? "over" : "under",
+      line: half(quote.side, Number(quote.line)), ...stakeBits, ...matchBits,
+      ...(pp ? { player_name: cleanName(pp.player), stat: "points" }
+        : { team: runs ? cleanName(runs.team) : "", market: runs ? "team_total_runs" : "match_total_highest_over", inn: 0 }) };
+  }
+  const runline = /^(?:(?<team>[A-Za-z][A-Za-z0-9 .&'-]{0,35}?)\s+)?(?<market>lambi|first innings total)\s+(?<line>\d+(?:\.\d+)?)\s*[|:]?\s+(?<side>yes|no|not|over|under)\b/i.exec(raw)?.groups;
+  if (!pick && runline) {
     const side = runline.side.toLowerCase();
     const evidence = !runline.team && runline.market.toLowerCase() === "lambi"
       ? /^Image market:\s*(first|second) innings - ([A-Za-z][A-Za-z .'-]{0,45}) total\s*$/im.exec(text) : null;
@@ -191,7 +208,7 @@ export function parseTipText(text) {
       side: ["yes", "over"].includes(side) ? "over" : "under",
       line: half(side, Number(runline.line)), ...stakeBits, ...matchBits };
   }
-  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
+  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+(?:runs?|total))?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
   if (!pick && labelled) {
     const overs = Number(labelled.overs || 0);
     const side = (labelled.side ?? labelled.exchangeSide).toLowerCase();
@@ -212,8 +229,8 @@ export function parseTipText(text) {
       line: half(scored.side, Number(scored.line)), ...stakeBits, ...matchBits,
     };
   }
-  const won = /^(?<sel>draw|[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*(?:@\s*)?(?<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])/i.exec(raw)?.groups;
-  if (!pick && won && !/\b(?:to\s+score|total|runs?|overs?)\b/i.test(raw)) {
+  const won = /^(?<sel>draw|[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)\s+(?<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*(?:(?:@|at\b)\s*)?(?<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])/i.exec(first)?.groups;
+  if (!pick && won && !/\b(?:to\s+score|total|runs?|overs?)\b/i.test(first)) {
     const back = won.act.toLowerCase().startsWith("back");
     const draw = won.sel.toLowerCase() === "draw";
     pick = {

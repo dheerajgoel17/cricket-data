@@ -31,7 +31,7 @@ _PROP = re.compile(
 _TEAM_MARKET = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+"
     r"(?:(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?"
-    r"(?:(?P<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+runs?)?|(?:team\s+(?:total\s+)?|total\s+)(?P<stat>runs|fours|sixes)|innings\s+total|(?P<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)"
+    r"(?:(?P<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+(?:runs?|total))?|(?:team\s+(?:total\s+)?|total\s+)(?P<stat>runs|fours|sixes)|innings\s+total|(?P<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)"
     r"\s*[:–—-]?\s*(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>over|under|yes|not|no|o|u))"
     r"(?=$|[\s✅🔻@])", re.I,
 )
@@ -46,11 +46,21 @@ _MATCH_TOTAL = re.compile(
 )
 _COMPACT_VS = re.compile(r"\b([A-Z]{2,12})(?:vs|v)([A-Z]{2,12})\b")
 _RUNLINE = re.compile(
-    r"^(?:(?P<team>[A-Za-z][A-Za-z .&'-]{0,35}?)\s+)?(?P<market>lambi|first innings total)\s+"
+    r"^(?:(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,35}?)\s+)?(?P<market>lambi|first innings total)\s+"
     r"(?P<line>\d+(?:\.\d+)?)\s*[|:]?\s+(?P<side>yes|no|not|over|under)\b", re.I,
 )
 _IMAGE_TOTAL = re.compile(r"^Image market:\s*(first|second) innings - ([A-Za-z][A-Za-z .'-]{0,45}) total\s*$", re.M | re.I)
 _BUNDLE_TEAM_LINE = re.compile(r"^([A-Za-z][A-Za-z .'-]{1,35})\s+(\d+(?:\.\d+)?)\s+(yes|not|no|over|under)\b", re.I)
+_STAKED_RUNLINE = re.compile(
+    r"^(?P<team>[A-Za-z][A-Za-z .'-]{1,30})\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|overs?|unders?)\s*[!✅]*$", re.I,
+)
+_ANNOUNCED_PP = re.compile(
+    r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
+)
+_ANNOUNCED_HIGH_OVER = re.compile(
+    r"^highest\s+runs?\s+in\s+an\s+over\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
+)
+_PREMATCH = re.compile(r"^pre[ -]?match\s+(?:bets?|beta)\s+for\b", re.I)
 
 _BOWLER_RUNS = re.compile(
     r"\b(?:most|highest)\s+runs?\s+(?:given|conceded)\s+by\s+a\s+bowler\s+"
@@ -58,8 +68,8 @@ _BOWLER_RUNS = re.compile(
 )
 _SERIES_TAIL = re.compile(r"\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$", re.I)
 _WINNER = re.compile(
-    r"^(?P<sel>draw|[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?P<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*"
-    r"(?:@\s*)?(?P<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])", re.I,
+    r"^(?P<sel>draw|[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)\s+(?P<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*"
+    r"(?:(?:@|at\b)\s*)?(?P<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])", re.I,
 )
 _FANCY_NAME = re.compile(r"\b(total|team|innings|fancy|session|overs?)\b", re.I)
 _RESULTISH = re.compile(
@@ -106,7 +116,7 @@ def cashout_odds(text: str) -> float | None:
 
 _RECAP = re.compile(
     r"\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|personally|"
-    r"(?:easy|easiest|another|session|big)\s+win|(?:won|lost|booked|banked)\b|what you guys (?:done|did))\b", re.I,
+    r"(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|what you guys (?:done|did))\b", re.I,
 )
 _SLIP = re.compile(
     r"\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes\s+(?:total|\d+)|"
@@ -197,6 +207,7 @@ _AMOUNT = re.compile(
 def _extract_units(raw: str) -> float:
     patterns = [
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b", re.I),
+        re.compile(r"\b(\d+(?:\.\d+)?)\s+stakes?\b", re.I),
         re.compile(r"\b(\d+(?:\.\d+)?)\s*points?\b", re.I),
         re.compile(r"\b(?:lay|lays|laid|laying|back|backs|backing)\s+(\d+(?:\.\d+)?)\b", re.I),
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:unit|u)\s+(?:lay|back|at|@)", re.I),
@@ -217,7 +228,9 @@ def _extract_units(raw: str) -> float:
         value = float((amount["a"] or amount["b"] or amount["c"]).replace(",", "")) / _UNIT_AMOUNT
         if 0 < value <= 1000:
             return round(value, 4)
-    word_u = re.search(r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:units?|u|points?)\b", raw, re.I)
+    if re.search(r"\bhalf\s+stakes?\b", raw, re.I):
+        return 0.5
+    word_u = re.search(r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:full\s+)?(?:units?|u|points?|stakes?)\b", raw, re.I)
     if word_u and word_u.group(1).lower() in _WORD_NUM:
         return float(_WORD_NUM[word_u.group(1).lower()])
     return 1.0
@@ -227,7 +240,8 @@ def classify_tip_intent(raw: str, pick: dict[str, Any] | None) -> str:
     if not (pick and pick.get("kind") and pick.get("side") is not None and pick.get("line") is not None):
         return "commentary"
     caption = _tip_caption(raw)
-    return "result_update" if _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or _SLIP.search(caption) else "tip"
+    pinned = re.match(r"^[^\n]{1,80}\bpinned\s+«", caption, re.I)
+    return "result_update" if pinned or _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or _SLIP.search(caption) else "tip"
 
 
 
@@ -254,16 +268,32 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     if action == "lay":
         stake_bits["liability_u"] = units
 
+    lines = [re.sub(r"^[^A-Za-z0-9]+", "", line.strip()) for line in text.splitlines() if line.strip()]
+    first = lines[0] if lines else raw
+    selection = lines[1] if len(lines) > 1 and _PREMATCH.match(first) else first
     pick: dict[str, Any] | None = None
+    pp = _ANNOUNCED_PP.match(selection)
+    high = _ANNOUNCED_HIGH_OVER.match(selection)
+    runs = _STAKED_RUNLINE.fullmatch(first) if re.search(r"\bstakes?\b", raw, re.I) else None
+    if quote := pp or high or runs:
+        side = quote["side"].lower()
+        pick = {"kind": "prop" if pp else "fancy", "side": "over" if side in ("yes", "over", "overs") else "under",
+                "line": _half(side, float(quote["line"])), **stake_bits, **match_bits}
+        if pp:
+            pick.update(player_name=_clean(pp["player"]), stat="points")
+        elif high:
+            pick.update(team="", market="match_total_highest_over", inn=0)
+        elif runs:
+            pick.update(team=_clean(runs["team"]), market="team_total_runs", inn=0)
     runline = _RUNLINE.match(raw)
-    if runline:
-        first = runline["market"].lower() == "first innings total"
+    if not pick and runline:
+        first_innings = runline["market"].lower() == "first innings total"
         team = _clean(runline["team"] or "")
         innings = 0
-        if not team and not first and (evidence := _IMAGE_TOTAL.search(text)):
+        if not team and not first_innings and (evidence := _IMAGE_TOTAL.search(text)):
             team = _clean(evidence[2])
             innings = 1 if evidence[1].lower() == "first" else 2
-        market = ("first_innings_runs_premium" if re.search(r"\bpremium\b", raw, re.I) else "first_innings_runs") if first else (
+        market = ("first_innings_runs_premium" if re.search(r"\bpremium\b", raw, re.I) else "first_innings_runs") if first_innings else (
             "team_total_runs" if team else "runline"
         )
         side = runline["side"].lower()
@@ -285,8 +315,8 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": _clean(scored["team"]), "market": f"overs_{int(scored['overs'])}",
                 "inn": 0, "side": "over" if side in ("yes", "over") else "under",
                 "line": _half(side, float(scored["line"])), **stake_bits, **match_bits}
-    won = _WINNER.match(raw)
-    if not pick and won and not re.search(r"\b(?:to\s+score|total|runs?|overs?)\b", raw, re.I):
+    won = _WINNER.match(first)
+    if not pick and won and not re.search(r"\b(?:to\s+score|total|runs?|overs?)\b", first, re.I):
         back = won["act"].lower().startswith("back")
         draw = won["sel"].lower() == "draw"
         pick = {"kind": "fancy", "team": "" if draw else _clean(won["sel"]), "inn": 0,

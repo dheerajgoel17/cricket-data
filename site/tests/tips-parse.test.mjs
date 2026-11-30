@@ -194,3 +194,15 @@ test("uses verified image heading for a teamless Lambi caption", () => {
   const p = parseTipText("Lambi 323 Not 1.5 units\nINDvsUAE\nImage market: first innings - India total");
   assert.deepEqual([p.team, p.inn, p.line, p.side], ["India", 1, 322.5, "under"]);
 });
+
+test("explicit line and stake phrasing matches the poller", () => {
+  const lay = parseTipText("Adelaide Girls LAID AT 1.44\n2 STAKES");
+  assert.deepEqual([lay.market, lay.action, lay.odds, lay.units], ["match_winner", "lay", 1.44, 2]);
+  const runs = parseTipText("Hobart 137 UNDERS\nHALF STAKE");
+  assert.deepEqual([runs.market, runs.side, runs.line, runs.units], ["team_total_runs", "under", 137, 0.5]);
+  const pp = parseTipText("PREMATCH BET FOR AAvBB\n● Nicola Carey PP 40.5 YES\nHALF STAKE");
+  assert.deepEqual([pp.player_name, pp.stat, pp.line, pp.units], ["Nicola Carey", "points", 40.5, 0.5]);
+  const over = parseTipText("PREMATCH BET FOR SIXERSvsSTARS\n● Highest run in an over 18 Not\nWon in 7 out of 9 games.");
+  assert.deepEqual([over.market, over.side, over.line, over.intent], ["match_total_highest_over", "under", 17.5, "tip"]);
+  assert.equal(parseTipText("Total match fours 48 Not 1.7 units\nBatting won't be easy.").intent, "tip");
+});
