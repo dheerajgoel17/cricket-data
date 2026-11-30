@@ -1,4 +1,69 @@
 {
- "generated_at_ist": "2026-11-30 08:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-11-30 09:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Abu Dhabi Knight Riders|MI Emirates|2026-11-30",
+   "match": "Abu Dhabi Knight Riders vs MI Emirates",
+   "start_utc": "2026-11-30T14:30:00Z",
+   "start_ist": "2026-11-30 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "G9182 batter_fours",
+   "team_scope": "",
+   "selection": "Alishan Sharafu under 1.5",
+   "player_matched_as": "Alishan Sharafu",
+   "player_id": "06cad4f0",
+   "player_team": "Abu Dhabi Knight Riders",
+   "stat": "fours",
+   "inn": 0,
+   "line": 1.5,
+   "side": "under",
+   "best_odds": 2.0,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 2.0,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.079,
+   "implied_prob": 0.5,
+   "fair_odds": 1.855,
+   "fair_prob": 0.5392,
+   "model_prob": 0.5425,
+   "market_prob": 0.5366,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0785,
+   "edge_pct": 7.85,
+   "kelly_quarter_stake_pct": 1.96,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 54% vs market 54% for under 1.5 fours; form 2.4 fours/inn recency-weighted T20 (n_eff 45.6; last 5: 1, 4, 5, 1, 1), bats in 93% of games played; at Zayed Cricket Stadium, Abu Dhabi: 2 inns avg 2.5; vs MI Emirates: 9 inns avg 2.7; context adj: venue environment -3%, team H2H context -6%",
+   "notes": "2 market source(s) for fair price; model 0.542 vs market 0.537; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 45.6,
+    "expected": 2.06,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.935,
+    "venue_matched": "zayed cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "ven_fours",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 61,
+    "cloud_pct": 30,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "a53ddb0e0840c87a",
+   "alert_key": "male|Abu Dhabi Knight Riders|MI Emirates|2026-11-30|batter_fours||Alishan Sharafu under 1.5|1.5|under",
+   "alerted_at_ist": "2026-11-30 09:02 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
