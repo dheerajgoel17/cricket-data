@@ -32,3 +32,13 @@ def test_a_first_read_of_the_x_feed_ignores_posts_older_than_two_months(monkeypa
     monkeypatch.setattr(tips_x, "fetch_handle_timeline", lambda handle, **kw: list(posts))
     tips, _ = tips_poll.collect([{"tipster_key": "x_t", "name": "T", "x_handle": "t"}], {"tg": {}, "x": {}}, avatars=False)
     assert [t["id"] for t in tips] == ["x:1"]
+
+
+def test_a_telegram_post_that_shares_the_tipsters_own_x_post_with_a_line_of_chatter_is_read_through_the_link():
+    from value_bets.tips_poll import _own_link
+
+    link = "https://x.com/kad75263/status/2121238551350349846?a=QQZipsNcT4u8JH0lGac&s=46"
+    assert _own_link(link, "kad75263") == "2121238551350349846"
+    assert _own_link(f"{link} Go and check bet there 🤝 If maximum like then will post good parley", "kad75263") == "2121238551350349846"
+    assert _own_link(f"{link} Go and check bet there", "someoneelse") == ""
+    assert _own_link("Total fours under 46.5 Australia vs England https://x.com/kad75263/status/2121238551350349846", "kad75263") == ""  # the post is a pick itself

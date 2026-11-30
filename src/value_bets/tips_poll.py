@@ -206,6 +206,18 @@ def _payload(
     return row
 
 
+def _own_link(caption: str, handle: str) -> str:
+    """The tipster's own X post a Telegram post shares: the link alone, or the link with a line of chatter ("... Go and check bet there").
+    A post that is itself a pick keeps its own words."""
+    urls = re.findall(r"https://\S+", caption)
+    status = next((sid for url in urls if (sid := tips_x.own_status_id(url, handle))), "")
+    if not status:
+        return ""
+    rest = re.sub(r"https://\S+", " ", caption).strip()
+    pick = tips_parse.parse_tip_text(rest) if rest else None
+    return "" if pick and pick.get("intent") == "tip" else status
+
+
 def _pick_key(row: dict) -> tuple:
     pick = row.get("pick") or {}
     return (pick.get("market"), pick.get("side"), pick.get("line"), str(pick.get("team") or "").lower(), pick.get("player_name"), pick.get("stat"))
@@ -307,7 +319,7 @@ def collect(
             caption = p.get("text") or ""
             ext_id = tips_parse.tip_id_telegram(chan, mid)
             parent = tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else ""
-            status_id = tips_x.own_status_id(caption.strip(), handle) if handle and re.fullmatch(r"https://\S+", caption.strip()) else ""
+            status_id = _own_link(caption, handle) if handle else ""
             if audit_posts is not None:
                 from . import tips_ocr
 
