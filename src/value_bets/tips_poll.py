@@ -381,7 +381,7 @@ def collect(
                     "posted_at": p.get("posted_at"), "reply_to": p.get("reply_to"),
                     "caption": p.get("caption"), "ocr": p.get("ocr"), "text": p.get("text"),
                     "quote_text": p.get("quote_text"), "fwd": p.get("fwd"), "urls": p.get("urls"),
-                    "has_photo": p.get("has_photo"), "image": p.get("image") or b"", "media_kind": p.get("media_kind"),
+                    "has_photo": p.get("has_photo"), "image": p.get("image") or b"", "media_kind": p.get("media_kind"), "fwd_origin": p.get("fwd_origin"),
                     "parsed": {k: parsed.get(k) for k in ("intent", "kind", "market", "side", "line", "odds", "units", "action")},
                     "position_update": tips_parse.is_position_update(p.get("audit_text") or ""),
                     "rows": [r["id"] for r in rows if r.get("pick")],

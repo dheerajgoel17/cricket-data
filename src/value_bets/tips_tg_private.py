@@ -174,6 +174,14 @@ async def _fetch_async(
                             fwd=str(getattr(fwd, "from_name", "") or getattr(getattr(fwd, "from_id", None), "channel_id", "") or "") if fwd else "",
                             urls=[u for u in [getattr(getattr(getattr(msg, "media", None), "webpage", None), "url", "")] if u],
                         )
+                    if media and fwd is not None and not (caption or ocr):
+                        origin = {"channel_post": getattr(fwd, "channel_post", None), "fwd_date": str(getattr(fwd, "date", "")), "post_author": getattr(fwd, "post_author", None)}
+                        try:  # the original post, when this account can read the source channel
+                            source = await client.get_messages(getattr(fwd, "from_id", None), ids=origin["channel_post"])
+                            origin.update(readable=bool(source), text=(getattr(source, "message", "") or "")[:600], kind=_media_kind(source) if source else {})
+                        except Exception as exc:
+                            origin["fetch_error"] = type(exc).__name__
+                        row["fwd_origin"] = origin
                     if avatar:
                         row["avatar"] = avatar
                     out.append(row)
