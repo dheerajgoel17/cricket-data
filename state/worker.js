@@ -30,7 +30,7 @@ const feeds = new Map();
 export const resetFeeds = () => feeds.clear();
 function feedFor(env, base, settle) {
   const k = `${base}|${settle}`;
-  if (!feeds.has(k)) feeds.set(k, createFeed({ base: () => base, getJson: (u) => json(u, "json"), getText: (u) => text(u), getHtml: (u) => html(u), loadIdentity: async () => NO_IDENTITY, cardBudgetMs: Infinity, readBudget: Number(env.STATE_READ_BUDGET) || READ_BUDGET, settle }));
+  if (!feeds.has(k)) feeds.set(k, createFeed({ base: () => base, getJson: (u) => json(u, "json"), getText: (u) => text(u), getHtml: (u) => html(u), loadIdentity: async () => NO_IDENTITY, cardBudgetMs: Infinity, shareInflight: false, readBudget: Number(env.STATE_READ_BUDGET) || READ_BUDGET, settle }));
   return feeds.get(k);
 }
 

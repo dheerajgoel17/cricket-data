@@ -164,6 +164,31 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, **kwargs) -> list[
             (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=text, announced_pick=pick, **kwargs))]
 
 
+def _check_coverage(tips: list[dict], diagnostics: dict[str, Any]) -> None:
+    """Check which parsed picks are absent in production without exposing raw posts."""
+    from urllib.parse import urlencode
+
+    from .tips_settle import _req, _sb
+
+    creds = _sb()
+    if not creds:
+        return
+    base, key = creds
+    for source, stats in diagnostics.items():
+        provider, owner = source.split(":", 1)
+        ids = sorted({r["id"] for r in tips if r["source"] == provider and r["tipster_key"] == owner and r.get("pick")})
+        visible = set()
+        for i in range(0, len(ids), 40):
+            query = urlencode({"select": "id", "id": "in.(" + ",".join(ids[i:i + 40]) + ")", "status": "neq.unparseable"})
+            code, body = _req("GET", f"{base}/rest/v1/tips?{query}", key)
+            if code != 200:
+                stats["coverage_status"] = f"http_{code}"
+                break
+            visible.update(r["id"] for r in json.loads(body))
+        else:
+            stats["parsed_picks_missing_from_db"] = len(set(ids) - visible)
+
+
 def collect(
     tipsters: list[dict[str, Any]],
     state: dict[str, Any],
@@ -182,6 +207,7 @@ def collect(
     # Keep prior cursors so we can write max(old, new) after a backfill.
     tg_keep = dict(state.get("tg") or {})
     x_keep = dict(state.get("x") or {})
+    shared = dict(state.get("shared_x") or {})
 
     public = [t for t in tipsters if (t.get("tg_kind") or "public") == "public" and t.get("tg_channel")]
     private = [t for t in tipsters if t.get("tg_kind") == "private" and t.get("tg_channel")]
@@ -190,6 +216,8 @@ def collect(
         chan = str(t["tg_channel"]).lstrip("@")
         after = int(tg_state.get(chan) or 0)
         posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since)
+        stats = diagnostics[f"telegram:{t['tipster_key']}"] = {"status": "ok", "posts": len(posts)}
+        handle = str(t.get("x_handle") or "").lstrip("@")
         face = ""
         if posts and avatars and not t.get("avatar"):  # a public channel has no MTProto photo: take the one its preview page shows
             from . import tips_avatar
@@ -198,6 +226,20 @@ def collect(
         for p in posts:
             mid = int(p["id"])
             caption = p.get("text") or ""
+            ext_id = tips_parse.tip_id_telegram(chan, mid)
+            parent = tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else ""
+            status_id = tips_x.own_status_id(caption.strip(), handle) if handle and re.fullmatch(r"https://\S+", caption.strip()) else ""
+            if status_id:
+                preview = p.get("preview_text") if tips_x.own_status_id(p.get("preview_url", ""), handle) == status_id else ""
+                caption = preview or tips_x.fetch_status_text(handle, status_id)
+                stats["linked_x_posts"] = stats.get("linked_x_posts", 0) + 1
+                if not caption:
+                    stats["unreadable_x_posts"] = stats.get("unreadable_x_posts", 0) + 1
+                    # The short timeline can temporarily lose an embed. Leave it for a dated replay.
+                    tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
+                    continue
+                shared[ext_id] = tips_parse.tip_id_twitter(status_id)
+                ext_id = shared[ext_id]
             if p.get("photo_url") and (parsed := tips_parse.parse_tip_text(caption)) and parsed.get("market") == "runline":
                 from . import tips_ocr
 
@@ -205,16 +247,17 @@ def collect(
             rows = _announced_rows(
                 t,
                 source="telegram",
-                ext_id=tips_parse.tip_id_telegram(chan, mid),
+                ext_id=ext_id,
                 text=caption,
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 avatar=face,
-                parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
+                parent_id=shared.get(parent, parent),
             )
             if audit_posts is not None:
                 audit_posts.append((t["tipster_key"], p.get("text") or "", any(r.get("pick") for r in rows)))
-            tips.extend(rows)
+            if not status_id or all(r.get("pick") for r in rows):
+                tips.extend(rows)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
     if private:
@@ -260,6 +303,7 @@ def collect(
             tips.extend(rows)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
+    shared_ids = {r["id"] for r in tips if r.get("pick")}
     for t in ([] if telegram_only else tipsters):
         handle = str(t.get("x_handle") or t.get("twitter") or "").lstrip("@")
         if not handle:
@@ -270,16 +314,18 @@ def collect(
         diagnostics[f"twitter:{t['tipster_key']}"] = {**timeline, "posts": len(posts)}
         for p in posts:
             sid = str(p["id"])
+            ext_id = tips_parse.tip_id_twitter(sid)
             rows = _announced_rows(
                 t,
                 source="twitter",
-                ext_id=tips_parse.tip_id_twitter(sid),
+                ext_id=ext_id,
                 text=p.get("text") or "",
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 parent_id=tips_parse.tip_id_twitter(p["reply_to"]) if p.get("reply_to") else "",
             )
-            tips.extend(rows)
+            if ext_id not in shared_ids:
+                tips.extend(rows)
             try:
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
             except ValueError:
@@ -297,7 +343,7 @@ def collect(
         provider, key = source.split(":", 1)
         stats["picks"] = sum(row["source"] == provider and row["tipster_key"] == key and bool(row.get("pick"))
                              for row in tips)
-    return tips, {"tg": tg_keep, "x": x_keep}
+    return tips, {"tg": tg_keep, "x": x_keep, **({"shared_x": shared} if shared else {})}
 
 
 def run(
@@ -308,8 +354,13 @@ def run(
     telegram_only: bool = False,
     since: datetime | None = None,
     ai_audit: bool = False,
+    tipster: str = "",
 ) -> dict[str, Any]:
     tipsters = load_tipsters(config)
+    if tipster:
+        tipsters = [t for t in tipsters if t["tipster_key"] == tipster]
+        if not tipsters:
+            raise ValueError("unknown tipster key")
     state = load_state(state_path)
     sources: dict[str, Any] = {}
     posts: list[tuple[str, str, bool]] | None = [] if ai_audit else None
@@ -337,6 +388,8 @@ def run(
     if since:
         result["since"] = since.isoformat()
     if dry_run:
+        if tipster:
+            _check_coverage(tips, sources)
         result["dry_run"] = True
         return result
     if tips:
@@ -357,6 +410,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--telegram-only", action="store_true")
     ap.add_argument("--ai-audit", action="store_true")
+    ap.add_argument("--tipster", default="", help="Only poll this configured tipster key")
     ap.add_argument(
         "--since",
         default="",
@@ -367,7 +421,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.ai_audit and since is None:
         ap.error("--ai-audit requires --since")
     out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, telegram_only=args.telegram_only,
-              since=since, ai_audit=args.ai_audit)
+              since=since, ai_audit=args.ai_audit, tipster=args.tipster)
     print(json.dumps(out, indent=2))
     if out.get("audit_error"):
         return 1

@@ -50,11 +50,12 @@ function cashoutRow({ id, source, tipster_key, posted_at, text, url, odds }, par
 
 async function closeTip(db, update) {
   const { id, parent_id, source, tipster_key, posted_at, odds } = update;
+  const shared = source === "telegram" && /^tg:[^:]+:\d+$/.test(id || "") && /^x:\d{15,22}$/.test(parent_id || "");
   if (!id || !parent_id || id === parent_id || !tipster_key || !["telegram", "twitter"].includes(source)
-      || !Number.isFinite(Date.parse(posted_at)) || (source === "telegram" && id.split(":").slice(0, -1).join(":") !==
+      || !Number.isFinite(Date.parse(posted_at)) || (source === "telegram" && !shared && id.split(":").slice(0, -1).join(":") !==
         parent_id.split(":").slice(0, -1).join(":"))) return false;
   const filter = new URLSearchParams({ id: `eq.${parent_id}`, tipster_key: `eq.${tipster_key}`,
-    source: `eq.${source}`, status: "eq.open" });
+    source: shared ? "in.(telegram,twitter)" : `eq.${source}`, status: "eq.open" });
   const target = `${db.base}/rest/v1/tips?${filter}`;
   const headers = { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": "application/json" };
   const r = await fetch(`${target}&select=*&limit=1`, { headers });
@@ -63,6 +64,12 @@ async function closeTip(db, update) {
   if (!parent || !["prop", "fancy"].includes(parent.kind) || !(Date.parse(parent.posted_at) < Date.parse(posted_at))
       || !Number.isFinite(parent.units) || parent.units <= 0 || parent.odds < 1.01
       || extractOdds(parent.text || "") !== parent.odds) return false;
+  if (shared && parent.market === "match_winner") {
+    // An exit can quote the other side. Only use a named quote for the original selection.
+    const selection = /\b(?:at|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)(?=[^\w .'-]|$)/i.exec(update.text.split("\n")[0]);
+    const fold = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (selection && fold(selection[1]) !== fold(parent.team)) return false;
+  }
 
   const ratio = parent.odds / odds;
   const value = parent.action === "lay" ? (parent.units / (parent.odds - 1)) * (1 - ratio) : parent.units * (ratio - 1);

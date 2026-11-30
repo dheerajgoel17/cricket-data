@@ -114,7 +114,7 @@ _TEAM_PICK = re.compile(
     r"(?:\s+in\s+(?P<overs>\d+)\s+overs?)?(?:\s*[@]\s*\d+(?:\.\d+)?)?[\s✅🔻\ufe0f]*",
     re.I,
 )
-_WOMEN = re.compile(r"\bwomen'?s?\b|\(w\)|\sw$", re.I)
+_WOMEN = re.compile(r"\b(?:women'?s?|girls)\b|\(w\)|\sw$", re.I)
 _FANCY = {"team_total_runs": "runs", "team_total_fours": "fours", "team_total_sixes": "sixes"}
 
 
@@ -161,6 +161,12 @@ _SPELLED = {"pondicherry": "Puducherry"}
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
+    name = re.sub(r"\bgirls\b", "Women", name, flags=re.I)
+    if youth := re.fullmatch(r"([A-Z]{2,4})\s*U19", name, re.I):
+        country = _NATIONAL.get(youth[1].upper())
+        if country:
+            hits = [s for s in sides if alike(country + " U19", s) and re.search(r"\bu(?:nder[ -]?)?19\b", s, re.I)]
+            return hits[0] if len(hits) == 1 else None
     name = _SPELLED.get(archive.team_key(name), name)
     key = archive.team_key(name)
     exact = [s for s in sides if archive.team_key(s) == key]
@@ -604,6 +610,8 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                     value = int(p[prop_stat])
                     if not int(p.get(field) or 0) and not value:
                         value, voided = None, True
+                if prop_stat == "points" and p.get("points") not in (None, ""):
+                    value = int(p["points"])
                 resolved = {"player_id": p.get("player_id") or None, "player_name": p["player"], "stat": prop_stat}
             if value is None and not voided and arc:
                 player_id, value = _archive_player({**tip, "player_name": player, **resolved}, arc)

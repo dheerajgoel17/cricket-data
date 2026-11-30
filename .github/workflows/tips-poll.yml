@@ -20,6 +20,10 @@ on:
         description: "Check Telegram channels only."
         type: boolean
         default: false
+      tipster:
+        description: "Only poll this configured tipster key"
+        required: false
+        default: ""
       ai_audit:
         description: "Read-only Telegram text audit using Workers AI. Requires since."
         type: boolean
@@ -50,6 +54,7 @@ jobs:
       TIPS_TG_PREVIEW_BASE: ${{ secrets.TIPS_TG_PREVIEW_BASE }}
       TIPS_X_SYNDICATION_BASE: ${{ secrets.TIPS_X_SYNDICATION_BASE }}
       TIPS_X_SYNDICATION_PATH: ${{ secrets.TIPS_X_SYNDICATION_PATH }}
+      TIPS_X_OEMBED_URL: ${{ vars.TIPS_X_OEMBED_URL }}
       TIPS_TG_API_ID: ${{ secrets.TIPS_TG_API_ID }}
       TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
       TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
@@ -73,6 +78,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1') && github.event_name != 'pull_request' && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
           CLOUDFLARE_API_TOKEN: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1') && github.event_name != 'pull_request' && (secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN) || '' }}
           TIPS_TELEGRAM_ONLY: ${{ inputs.telegram_only }}
+          TIPS_TIPSTER: ${{ inputs.tipster }}
           TIPS_DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
         run: |
           args=()
@@ -80,6 +86,7 @@ jobs:
           if [ "$TIPS_AI_AUDIT" = true ]; then args+=(--ai-audit); fi
           if [ "$TIPS_TELEGRAM_ONLY" = true ]; then args+=(--telegram-only); fi
           if [ -n "$TIPS_SINCE" ]; then args+=(--since "$TIPS_SINCE"); fi
+          if [ -n "$TIPS_TIPSTER" ]; then args+=(--tipster "$TIPS_TIPSTER"); fi
           python -m value_bets.tips_poll "${args[@]}"
       - name: Base archive cache date
         if: ${{ github.event_name != 'pull_request' && !inputs.dry_run && !inputs.ai_audit && env.SUPABASE_SERVICE_KEY != '' }}

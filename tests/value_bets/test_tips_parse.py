@@ -205,3 +205,16 @@ def test_lambi_runline_and_first_innings_market():
     assert parse_tip_text("Lambi 323 Not\nINDvsUAE")["market"] == "runline"
     first = parse_tip_text("First Innings Total 305 | Not 1.5 Units\nNZvsIND")
     assert (first["market"], first["line"], first["match_a"], first["match_b"]) == ("first_innings_runs", 304.5, "NZ", "IND")
+
+
+def test_explicit_multiline_announcements_and_value_bets_variants():
+    pp = parse_tip_text("PREMATCH BETA FOR PERTHvsTHUNDERS:-\n\n● Chloe Ainsworth PP 20.5 YES\nHALF STAKE")
+    assert (pp["stat"], pp["player_name"], pp["line"], pp["units"], pp["match_a"]) == ("points", "Chloe Ainsworth", 20.5, 0.5, "PERTH")
+    over = parse_tip_text("PREMATCH BET FOR SIXERSvsSTARS:-\n\n● HIGHEST RUN IN AN OVER 18 NOT\n\nWon in 7 out of last 9 games.")
+    assert (over["intent"], over["market"], over["side"], over["line"]) == ("tip", "match_total_highest_over", "under", 17.5)
+    youth = parse_tip_text("IND U19 Lambi 297 Not 1.5 units\nINDvsUAE U19 Live")
+    assert (youth["market"], youth["team"], youth["line"]) == ("team_total_runs", "IND U19", 296.5)
+    session = parse_tip_text("India 10 over total 46 Not 1 unit/10,000\nNZvsIND Live")
+    assert (session["market"], session["team"], session["line"]) == ("overs_10", "India", 45.5)
+    assert parse_tip_text("Total match fours 48 Not 1.7 units\nBatting won't be easy.")["intent"] == "tip"
+    assert parse_tip_text("Total match fours 48 Not 1.7 units\nLost by one.")["intent"] == "result_update"

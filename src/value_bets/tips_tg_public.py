@@ -22,6 +22,7 @@ class _PreviewParser(HTMLParser):
         self._buf: list[str] = []
         self.avatar = ""
         self._in_photo = False
+        self._preview = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         d = {k: v or "" for k, v in attrs}
@@ -35,6 +36,7 @@ class _PreviewParser(HTMLParser):
             mid = post.rsplit("/", 1)[-1]
             self._cur = {"id": mid, "channel": post.split("/", 1)[0], "text": "", "posted_at": "", "url": ""}
             self.posts.append(self._cur)
+            self._preview = False
         if not self._cur:
             return
         if tag == "a" and "tgme_widget_message_photo_wrap" in cls.split():
@@ -43,6 +45,12 @@ class _PreviewParser(HTMLParser):
                 self._cur.setdefault("photo_url", photo[1])
         if tag == "div" and "tgme_widget_message_text" in cls and "js-message_text" in cls:
             self._capture = "text"
+            self._buf = []
+        if tag == "a" and "tgme_widget_message_link_preview" in cls.split():
+            self._preview = True
+            self._cur["preview_url"] = d.get("href", "")
+        if tag == "div" and self._preview and "link_preview_description" in cls.split():
+            self._capture = "preview_text"
             self._buf = []
         if tag == "a" and "tgme_widget_message_date" in cls:
             self._cur["url"] = d.get("href", "")
@@ -53,17 +61,19 @@ class _PreviewParser(HTMLParser):
                 self._cur["reply_to"] = parts[2]
         if tag == "time" and d.get("datetime"):
             self._cur["posted_at"] = d["datetime"]
-        if tag == "br" and self._capture == "text":
+        if tag == "br" and self._capture:
             self._buf.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "div" and self._capture == "text" and self._cur is not None:
-            self._cur["text"] = "".join(self._buf).strip()
+        if tag == "a":
+            self._preview = False
+        if tag == "div" and self._capture and self._cur is not None:
+            self._cur[self._capture] = "".join(self._buf).strip()
             self._capture = None
             self._buf = []
 
     def handle_data(self, data: str) -> None:
-        if self._capture == "text":
+        if self._capture:
             self._buf.append(data)
 
 

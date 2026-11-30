@@ -95,3 +95,29 @@ test("each bet on a slip screenshot is saved although its text reads like a reca
     global.fetch = orig;
   }
 });
+
+test("a Telegram reply to an X preview closes only a quote on the original selection", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const patches = [];
+  global.fetch = async (url, options = {}) => {
+    if (options.method === "PATCH") {
+      patches.push(JSON.parse(options.body));
+      return { ok: true, json: async () => [{ id: "x:2126928118577496228" }] };
+    }
+    if (options.method === "POST") return { ok: true };
+    assert.equal(new URL(url).searchParams.get("source"), "in.(telegram,twitter)");
+    return { ok: true, json: async () => [{ kind: "fancy", market: "match_winner", team: "Adelaide Girls",
+      action: "lay", odds: 1.44, units: 2, text: "Adelaide Girls LAID AT 1.44\n2 STAKES", posted_at: "2026-11-29T00:00:00Z" }] };
+  };
+  try {
+    const update = { id: "tg:c:2", parent_id: "x:2126928118577496228", source: "telegram", tipster_key: "a",
+      posted_at: "2026-11-29T01:00:00Z" };
+    const result = await ingestTips([{ ...update, text: "Greening up at 1.22 Hobart" },
+      { ...update, id: "tg:c:3", text: "Greening up at 1.55 Adelaide Girls" }], db);
+    assert.deepEqual(result.accepted, ["tg:c:3"]);
+    assert.equal(patches[0].pnl_u, 0.3226);
+  } finally {
+    global.fetch = original;
+  }
+});
