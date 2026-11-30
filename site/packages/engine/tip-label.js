@@ -10,6 +10,7 @@ const MATCH = {
   match_total_impact_overs: "Match impact overs",
   match_total_highest_over: "Highest over in the match",
   match_total_bowler_runs: "Most runs by one bowler",
+  match_total_bowler_dots: "Most dot balls by one bowler",
 };
 const INNINGS = { 1: "1st inns", 2: "2nd inns" };
 

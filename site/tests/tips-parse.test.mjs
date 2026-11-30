@@ -215,3 +215,16 @@ test("stakes on a separate line from a session comment are not a receipt", () =>
 test("redding out is a quoted exit", () => {
   assert.equal(cashoutOdds("Redding out at 1.10 Lions"), 1.1);
 });
+
+test("most dot balls applies the exchange yes/no threshold", () => {
+  const pick = parseTipText("✴️ Most dot balls by a bowler 12 Not 1.5 unit/15,000\n\nNZvIND");
+  assert.deepEqual([pick.market, pick.line, pick.side, pick.units, pick.match_a, pick.match_b],
+    ["match_total_bowler_dots", 11.5, "under", 1.5, "NZ", "IND"]);
+});
+
+test("a conditional price note stays out of the tips feed", () => {
+  const text = "Will lay again at 315 - 320";
+  assert.equal(parseTipText(text), null);
+  assert.equal(classifyTipIntent(text, { kind: "fancy", side: "under", line: 0.5 }), "commentary");
+  assert.equal(parseTipText("Adelaide laid again @ 1.30").intent, "tip");
+});

@@ -30,3 +30,8 @@ test("units are the stake of a back and the liability of a lay", () => {
   assert.equal(tipStake({ units: 0.5 }), "Back 0.5u");
   assert.equal(tipStake({}), "Back 1u");
 });
+
+test("dot-ball market cards name the bowler measure", () => {
+  assert.equal(tipTitle({ kind: "fancy", market: "match_total_bowler_dots", side: "under", line: 11.5 }),
+    "Most dot balls by one bowler under 11.5");
+});
