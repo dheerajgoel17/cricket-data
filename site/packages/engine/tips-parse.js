@@ -245,7 +245,7 @@ export function parseTipText(text) {
       odds: extractOdds(`@ ${won.odds}`) ?? 1.85, ...matchBits,
     };
   }
-  const mtotal = /\btotal\s+(?:match\s+)?(?<stat>boundaries|fours|sixes|impact\s+overs)\s*[:–—-]?\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups ?? /\btotal\s+(?:match\s+)?(?<stat>runs)\s+(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no)\b/i.exec(raw)?.groups;
+  const mtotal = /\btotal\s+(?:match\s+)?(?<stat>boundaries|fours|sixes|impact\s+overs|overs)\s*[:–—-]?\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups ?? /\btotal\s+(?:match\s+)?(?<stat>runs)\s+(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no)\b/i.exec(raw)?.groups;
   if (!pick && mtotal) {
     const mside = (mtotal.side ?? mtotal.xside).toLowerCase();
     pick = {

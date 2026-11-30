@@ -40,7 +40,7 @@ _TO_SCORE = re.compile(
     r"(?P<side>yes|not|no|over|under)\s+in\s+(?P<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])", re.I,
 )
 _MATCH_TOTAL = re.compile(
-    r"\btotal\s+(?:match\s+)?(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
+    r"\btotal\s+(?:match\s+)?(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )

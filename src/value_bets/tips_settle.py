@@ -414,6 +414,8 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
         return innings[0]["runs"], False
     if stat == "runs":
         return sum(i["runs"] for i in innings), False
+    if stat == "overs":  # completed overs from legal balls: 1890 balls is 315 overs, so "315 Yes" (over 314.5) wins on exactly 315 overs and 1889 balls (314.5 overs) is still under
+        return sum(i["balls"] for i in innings) // m["bpo"], False
     if stat == "impact_overs":
         return _impact_overs(innings, m["bpo"], line), False
     if stat == "highest_over":
@@ -591,7 +593,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|impact_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|overs|impact_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     total_market = mtotal[1] if mtotal else None
     if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium"):
         total_market = tip["market"]

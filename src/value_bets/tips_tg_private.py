@@ -28,6 +28,24 @@ def _channel_peer(key: str) -> int:
     return int(key) if key.startswith("-100") else int(f"-100{abs(int(key))}")
 
 
+def _media_kind(msg) -> dict[str, Any]:
+    """What a post without readable text carries: media class, document type and size, poll question, service action."""
+    media = getattr(msg, "media", None)
+    out: dict[str, Any] = {"media": type(media).__name__ if media else "", "action": type(getattr(msg, "action", None)).__name__ if getattr(msg, "action", None) else ""}
+    doc = getattr(media, "document", None)
+    if doc is not None:
+        out.update(mime=getattr(doc, "mime_type", ""), size=getattr(doc, "size", 0),
+                   attrs=[type(a).__name__ for a in getattr(doc, "attributes", [])],
+                   duration=next((getattr(a, "duration", 0) for a in getattr(doc, "attributes", []) if hasattr(a, "duration")), 0),
+                   name=next((a.file_name for a in getattr(doc, "attributes", []) if hasattr(a, "file_name")), ""))
+    poll = getattr(media, "poll", None)
+    if poll is not None:
+        q = getattr(poll, "question", "")
+        out["poll"] = {"q": getattr(q, "text", q), "answers": [getattr(getattr(a, "text", ""), "text", getattr(a, "text", "")) for a in poll.answers]}
+    out["views"] = getattr(msg, "views", None)
+    return out
+
+
 async def _channel_entity(client, key: str, dialogs: dict[int, Any]):
     if not key.lstrip("-").isdigit():
         return await client.get_entity(key)
@@ -147,6 +165,7 @@ async def _fetch_async(
                         reply = getattr(msg, "reply_to", None)
                         fwd = getattr(msg, "fwd_from", None)
                         row.update(
+                            media_kind=_media_kind(msg),
                             caption=caption, ocr=ocr, image=raw[0] if raw else b"",
                             quote_text=getattr(reply, "quote_text", None) or "",
                             fwd=str(getattr(fwd, "from_name", "") or getattr(getattr(fwd, "from_id", None), "channel_id", "") or "") if fwd else "",
