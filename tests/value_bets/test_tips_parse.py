@@ -272,3 +272,13 @@ def test_total_match_overs_market():
 def test_draw_in_a_test_is_the_draw_market():
     got = parse_tip_text("Backing Draw in Bangladesh test at 5 with 5 points")
     assert (got["market"], got["side"], got["odds"], got["units"], got["team"]) == ("match_draw", "over", 5.0, 5.0, "")
+
+
+def test_prematch_header_team_market_bat_first_and_six_hitters():
+    got = parse_tip_text("PAK v SL\n\n#PreMatch\n\nSL 1st Inns 10 Over Runs\n\nOver 28.5 ✅️ \n\nAvailable at the book")
+    assert (got["team"], got["market"], got["inn"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("SL", "overs_10", 1, "over", 28.5, "PAK", "SL")
+    got = parse_tip_text("PS W v ST W\n\n#PreMatch\n\nPS W 20 Over Runs\n\n158 Not 🔻 (Valid only if PS W Bats First)\n\nAvailable at the book")
+    assert (got["market"], got["side"], got["line"]) == ("overs_20_bf", "under", 157.5)
+    got = parse_tip_text("SS W v HH W #Pick2\n\n#PreMatch\n\nTotal Match Six Hitters\n\n4 Yes ✅️\n\nAvailable at the book")
+    assert (got["market"], got["side"], got["line"]) == ("match_total_six_hitters", "over", 3.5)
+    assert parse_tip_text("Bangladesh U19 over 241 backed with 5 points")["team"] == "Bangladesh U19"
