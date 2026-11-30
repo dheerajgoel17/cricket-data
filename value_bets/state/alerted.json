@@ -73,5 +73,15 @@
   "edge": 0.0699,
   "start_utc": "2026-11-30T14:30:00Z",
   "alerted_at": "2026-11-30T11:32:37.959902+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-01|batter_fours||Towhid Hridoy under 1.5|1.5|under": {
+  "edge": 0.0714,
+  "start_utc": "2026-12-01T08:00:00Z",
+  "alerted_at": "2026-11-30T13:35:48.596576+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-01|batter_fours||Najmul Hossain Shanto under 2.5|2.5|under": {
+  "edge": 0.0535,
+  "start_utc": "2026-12-01T08:00:00Z",
+  "alerted_at": "2026-11-30T13:35:48.596576+00:00"
  }
 }
