@@ -504,6 +504,28 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--ai-audit requires --since")
     out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, telegram_only=args.telegram_only,
               since=since, ai_audit=args.ai_audit, tipster=args.tipster)
+    if args.ai_audit and "ai_audit" in out:
+        import base64
+        import subprocess
+        import tempfile
+
+        cert = os.environ.get("TIPS_AUDIT_REPORT_CERT", "")
+        if cert:
+            with tempfile.TemporaryDirectory() as directory:
+                certificate = Path(directory) / "report.pem"
+                certificate.write_bytes(base64.b64decode(cert, validate=True))
+                sealed = subprocess.run(
+                    ["openssl", "cms", "-encrypt", "-binary", "-outform", "DER", "-aes256", str(certificate)],
+                    input=json.dumps(out).encode(), capture_output=True, check=True,
+                )
+                print("ENCRYPTED_TELEGRAM_AUDIT " + base64.b64encode(sealed.stdout).decode())
+        audit = out["ai_audit"]
+        audit["review_rows"] = len(audit.pop("posts", []))
+        for stats in out["sources"].values():
+            stats.pop("missing_pick_ids", None)
+            photos = stats.pop("photos_needing_review", None)
+            if photos is not None:
+                stats["photos_needing_review_count"] = len(photos)
     print(json.dumps(out, indent=2))
     if out.get("audit_error"):
         return 1
