@@ -20,7 +20,7 @@ export const CARD_BUDGET_MS = 700;
  * `base()` is the source's address (throws when it is not configured); `getJson` / `getText` / `getHtml` fetch a URL (and throw on a bad status); `loadIdentity()` gives the
  * player-identity index (a function, because where the table lives differs by runtime). Returns `snapshot()`: the body of /api/live, cached for ttlMs, one read in flight at a time.
  */
-export function createFeed({ base, getJson, getText, getHtml, loadIdentity, now = () => Date.now(), booksUrl = BOOKS_URL, scheduleUrl = SCHEDULE_URL, cardBudgetMs = CARD_BUDGET_MS, ttlMs = LIVE_TTL_MS, readBudget = READ_BUDGET, pool = POOL, pageMs = PAGE_MS, liveWaitMs = LIVE_WAIT_MS, settle = true }) {
+export function createFeed({ base, getJson, getText, getHtml, loadIdentity, now = () => Date.now(), booksUrl = BOOKS_URL, scheduleUrl = SCHEDULE_URL, cardBudgetMs = CARD_BUDGET_MS, ttlMs = LIVE_TTL_MS, readBudget = READ_BUDGET, pool = POOL, pageMs = PAGE_MS, liveWaitMs = LIVE_WAIT_MS, settle = true, shareInflight = true }) {
   let inflight = null;
   const cache = new Map(); // match page URL -> { t, pages }: the last good read of a match (any status)
   let memo = { t: 0, body: null, books: null };
@@ -30,7 +30,7 @@ export function createFeed({ base, getJson, getText, getHtml, loadIdentity, now 
   async function snapshot() {
     const t0 = now();
     if (memo.body && t0 - memo.t < ttlMs) return memo.body;
-    if (inflight) return inflight;
+    if (shareInflight && inflight) return inflight; // a Worker that keeps this feed between requests must not await a read another request started: that promise can never settle once its request has ended
     inflight = (async () => {
       if (!discovery || t0 - discovery.t >= LIVE_TTL_MS) {
         const inputs = await Promise.all([
