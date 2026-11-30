@@ -509,7 +509,8 @@ def test_fall_of_wicket_runs_uses_the_score_at_that_wicket():
     got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
     assert (got["result_value"], got["status"], got["market"]) == (113, "won", "fow_4")
     assert settle_one({**tip, "line": 112.5}, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"
-    assert settle_one({**tip, "team": "South", "text": "South Fall of 4 wicket Runs 115 Not"}, [], [MATCH], scorecard=lambda _: score)["status"] == "void"  # only two wickets fell
+    got = settle_one({**tip, "team": "South", "text": "South Fall of 4 wicket Runs 115 Not"}, [], [MATCH], scorecard=lambda _: score)  # only two wickets fell: the final total of 60 counts
+    assert (got["result_value"], got["status"]) == (60, "won")
 
 
 def test_reread_keeps_the_odds_already_on_the_row():

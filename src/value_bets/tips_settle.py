@@ -335,7 +335,7 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         return None, False
     if bat_first and not inn and innings[0]["team"] != side:
         return None, True
-    if stat.startswith("fow"):  # the side's score when its nth wicket fell; an innings that ends with fewer wickets voids the market
+    if stat.startswith("fow"):  # the side's score when its nth wicket fell; an innings that ends with fewer wickets counts its final total
         rows = [i for i in innings if i["team"] == side]
         rows = rows[inn - 1:inn] if inn else rows
         if len(rows) != 1 or m.get("incomplete") or (m["fmt"] != 2 and not qualifies(m)):
@@ -343,7 +343,7 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         fow, n = rows[0].get("fow"), int(stat[3:])
         if fow is None:
             return None, False
-        return (fow[n - 1], False) if len(fow) >= n else (None, True)
+        return (fow[n - 1], False) if len(fow) >= n else (rows[0]['runs'], False)  # an innings that ends before the nth wicket counts its final total
     if m["fmt"] == 2 and not inn and (overs or stat in ("fours", "sixes")):
         inn = 1 + min(day // 2, 1)  # no scope in a Test: the side's innings of the day it was posted (days 1-2 its first, day 3 on its second)
     rows = [i for i in innings if i["team"] == side]
