@@ -230,7 +230,7 @@ The Tips tab (`/tips` web + app) shows tipster picks and tracks them. **No tipst
 - `TIPS_X_OEMBED_URL` (optional repo variable) — public embed endpoint for a configured tipster's own X post shared to their Telegram channel without a readable Telegram preview
 - `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` — ingest API + settle job
 
-**Jobs.** `.github/workflows/tips-poll.yml` hourly (also started by the scheduler Worker at :12): `python -m value_bets.tips_poll` then `python -m value_bets.tips_settle`. Cursors in `value_bets/out/tips_poll_state.json`. Install private support with `pip install -e ".[tips]"` (Telethon).
+**Jobs.** `.github/workflows/tips-poll.yml` every five minutes (started by the scheduler Worker; its own cron is the fallback): `python -m value_bets.tips_poll` then `python -m value_bets.tips_settle`. Cursors in `value_bets/out/tips_poll_state.json`. Install private support with `pip install -e ".[tips]"` (Telethon).
 
 **Backfill.** Enable `dry_run` to report per-source fetch status, posts received, and picks parsed without publishing or advancing cursors. Use the `workflow_dispatch` input `since` (UTC `YYYY-MM-DD`) or locally `python -m value_bets.tips_poll --since 2026-11-01`. Private Telegram pages back to that date; public preview pages with `?before=`; free X syndication only returns a short recent window (best-effort, not a full month). Ingest is idempotent on tip id.
 
@@ -275,7 +275,7 @@ In a three-way market, a single price on another selection cannot close an entry
 | `value-bets.yml` | minute 30 of every hour, all 24 hours |
 | `site.yml` | minute 50 of every hour |
 | `balls-update.yml` | minute 47 of every second hour (00, 02, ... 22) |
-| `tips-poll.yml` | minute 12 of every hour |
+| `tips-poll.yml` | every five minutes |
 | `inplay.yml` | every minute (a run takes about a minute, so the next one starts when it finishes) |
 
 For each job it reads the workflow's latest runs (`GET /repos/<repo>/actions/workflows/<file>/runs?branch=main&per_page=5`; pull-request dry runs are ignored, they commit nothing) and **skips** when a run was created since the slot began (GitHub's own cron firing late never doubles a run) or when one is queued or in progress (a run still "running" after 2 hours is stuck and does not block). Otherwise it starts the workflow: `POST .../dispatches` with `{"ref":"main"}` and the token as `Authorization: Bearer`. A slot that is handled costs no further calls; a failed call is retried after 5 minutes; one job failing never stops the others, and the cron handler never throws (it logs and counts). A late run still gets its slot: if the previous run is still going when a slot starts, the dispatch follows as soon as it has finished.
