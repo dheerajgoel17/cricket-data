@@ -64,14 +64,16 @@ def ocr_public_photo(url: str) -> str:
     return ocr_image_bytes(data, psm=6) if len(data) <= limit else ""
 
 
-async def ocr_telethon_message(client: Any, msg: Any, *, psm: int = 3) -> str:
-    """Download photo (if any) from a Telethon message and OCR it."""
+async def ocr_telethon_message(client: Any, msg: Any, *, psm: int = 3, sink: list | None = None) -> str:
+    """Download photo (if any) from a Telethon message and OCR it. ``sink`` receives the raw bytes."""
     photo = getattr(msg, "photo", None)
     if not photo:
         return ""
     try:
         buf = io.BytesIO()
         await client.download_media(msg, file=buf)
+        if sink is not None:
+            sink.append(buf.getvalue())
         return ocr_image_bytes(buf.getvalue(), psm=psm)
     except Exception:
         return ""

@@ -247,6 +247,7 @@ def collect(
     avatars: bool = True,
     telegram_only: bool = False,
     audit_posts: list[tuple[str, str, bool, str]] | None = None,
+    evidence: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     tips: list[dict[str, Any]] = []
     diagnostics = diagnostics if diagnostics is not None else {}
@@ -338,7 +339,7 @@ def collect(
     if private:
         private_status: dict[str, str] = {}
         try:
-            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, until=until, diagnostics=private_status, avatars=avatars, audit=audit_posts is not None)
+            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, until=until, diagnostics=private_status, avatars=avatars, audit=audit_posts is not None or evidence is not None, media=evidence is not None)
         except Exception as exc:
             priv_posts = []
             private_status["session"] = type(exc).__name__
@@ -373,6 +374,18 @@ def collect(
                 avatar=str(p.get("avatar") or ""),
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
+            if evidence is not None:
+                parsed = tips_parse.parse_tip_text(p.get("audit_text") or "") or {}
+                evidence.append({
+                    "id": tips_parse.tip_id_telegram(chan, mid), "tipster_key": owner["tipster_key"],
+                    "posted_at": p.get("posted_at"), "reply_to": p.get("reply_to"),
+                    "caption": p.get("caption"), "ocr": p.get("ocr"), "text": p.get("text"),
+                    "quote_text": p.get("quote_text"), "fwd": p.get("fwd"), "urls": p.get("urls"),
+                    "has_photo": p.get("has_photo"), "image": p.get("image") or b"",
+                    "parsed": {k: parsed.get(k) for k in ("intent", "kind", "market", "side", "line", "odds", "units", "action")},
+                    "position_update": tips_parse.is_position_update(p.get("audit_text") or ""),
+                    "rows": [r["id"] for r in rows if r.get("pick")],
+                })
             if audit_posts is not None:
                 body = p.get("audit_text") or ""
                 previous = private_context.setdefault(chan, [])
@@ -444,6 +457,7 @@ def run(
     until: datetime | None = None,
     ai_audit: bool = False,
     tipster: str = "",
+    evidence_dir: Path | None = None,
 ) -> dict[str, Any]:
     tipsters = load_tipsters(config)
     if tipster:
@@ -453,6 +467,9 @@ def run(
     state = load_state(state_path)
     sources: dict[str, Any] = {}
     posts: list[tuple[str, str, bool, str]] | None = [] if ai_audit else None
+    evidence: list[dict[str, Any]] | None = None
+    if evidence_dir:
+        evidence, dry_run, telegram_only = [], True, True
     if ai_audit:
         from . import tips_audit
 
@@ -466,7 +483,7 @@ def run(
             return {"ok": False, "audit_error": "synthetic_classification_failed", "synthetic_labels": smoke}
         print(json.dumps({"workers_ai_authenticated": True, "synthetic_labels": smoke}), flush=True)
     tips, new_state = collect(tipsters, state, since=since, until=until, diagnostics=sources, avatars=not dry_run,
-                              telegram_only=telegram_only, audit_posts=posts)
+                              telegram_only=telegram_only, audit_posts=posts, evidence=evidence)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
     from . import tips_ai
 
@@ -474,6 +491,10 @@ def run(
         result["ai_recovery"] = tips_ai.usage()
     if posts is not None:
         result["ai_audit"] = tips_audit.audit_posts(posts, endpoint, token)
+    if evidence is not None:
+        from . import tips_evidence
+
+        result["evidence"] = tips_evidence.write_bundle(evidence, evidence_dir)
     if since:
         result["since"] = since.isoformat()
     if until:
@@ -508,15 +529,19 @@ def main(argv: list[str] | None = None) -> int:
         help="Backfill from this UTC date (YYYY-MM-DD). Ignores prior cursors for the pull.",
     )
     ap.add_argument("--until", default="", help="Exclusive end date or ISO timestamp for an AI audit batch.")
+    ap.add_argument("--evidence-dir", type=Path, default=None,
+                    help="Write an encrypted evidence bundle (private posts, OCR, screenshots) here; read-only, no ingest.")
     args = ap.parse_args(argv)
     since = parse_since(args.since or None)
     if args.ai_audit and since is None:
         ap.error("--ai-audit requires --since")
     until = parse_since(args.until or None)
-    if until and (not args.ai_audit or since is None or until <= since):
-        ap.error("--until requires --ai-audit and must be later than --since")
+    if args.evidence_dir and since is None:
+        ap.error("--evidence-dir requires --since")
+    if until and (not (args.ai_audit or args.evidence_dir) or since is None or until <= since):
+        ap.error("--until requires --ai-audit or --evidence-dir and must be later than --since")
     out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, telegram_only=args.telegram_only,
-              since=since, until=until, ai_audit=args.ai_audit, tipster=args.tipster)
+              since=since, until=until, ai_audit=args.ai_audit, tipster=args.tipster, evidence_dir=args.evidence_dir)
     if args.ai_audit and "ai_audit" in out:
         audit = out["ai_audit"]
         audit["review_rows"] = len(audit.pop("posts", []))

@@ -46,6 +46,7 @@ async def _fetch_async(
     diagnostics: dict[str, str] | None = None,
     avatars: bool = True,
     audit: bool = False,
+    media: bool = False,
 ) -> list[dict[str, Any]]:
     try:
         from telethon import TelegramClient, utils  # type: ignore
@@ -119,7 +120,8 @@ async def _fetch_async(
                     pick = tips_parse.parse_tip_text(caption)
                     caption_is_pick = (pick and pick.get("intent") == "tip") or tips_parse.is_position_update(caption)
                     needs_context = pick and pick.get("market") == "runline"
-                    ocr = await tips_ocr.ocr_telethon_message(client, msg, psm=6 if needs_context else 3) if photo and (audit or needs_context or not caption_is_pick) else ""
+                    raw: list[bytes] = []
+                    ocr = await tips_ocr.ocr_telethon_message(client, msg, psm=6 if needs_context else 3, sink=raw) if photo and (audit or needs_context or not caption_is_pick) else ""
                     if caption_is_pick:
                         # OCR often contains account controls or old lines alongside a valid caption.
                         text = tips_ocr.market_context(caption, ocr, pick["line"]) if needs_context else caption
@@ -141,6 +143,15 @@ async def _fetch_async(
                     if audit:
                         row["audit_text"] = tips_ocr.merge_caption_ocr(caption, ocr)
                         row["audit_photo_readable"] = bool(ocr)
+                    if media:
+                        reply = getattr(msg, "reply_to", None)
+                        fwd = getattr(msg, "fwd_from", None)
+                        row.update(
+                            caption=caption, ocr=ocr, image=raw[0] if raw else b"",
+                            quote_text=getattr(reply, "quote_text", None) or "",
+                            fwd=str(getattr(fwd, "from_name", "") or getattr(getattr(fwd, "from_id", None), "channel_id", "") or "") if fwd else "",
+                            urls=[u for u in [getattr(getattr(getattr(msg, "media", None), "webpage", None), "url", "")] if u],
+                        )
                     if avatar:
                         row["avatar"] = avatar
                     out.append(row)
@@ -168,10 +179,11 @@ def fetch_private_channels(
     diagnostics: dict[str, str] | None = None,
     avatars: bool = True,
     audit: bool = False,
+    media: bool = False,
 ) -> list[dict[str, Any]]:
     """No-op when Telethon or session secrets are missing."""
     if not session_ready() or not channels:
         if diagnostics is not None and channels:
             diagnostics["session"] = "missing_configuration"
         return []
-    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, until=until, diagnostics=diagnostics, avatars=avatars, audit=audit))
+    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, until=until, diagnostics=diagnostics, avatars=avatars, audit=audit, media=media))

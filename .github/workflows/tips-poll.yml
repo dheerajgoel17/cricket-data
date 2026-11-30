@@ -36,6 +36,10 @@ on:
         description: "Read-only Telegram text audit using Workers AI. Requires since."
         type: boolean
         default: false
+      evidence:
+        description: "Read-only private Telegram evidence bundle (encrypted artifact). Requires since."
+        type: boolean
+        default: false
   pull_request:
     paths:
       - "src/value_bets/tips_*.py"
@@ -90,6 +94,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1') && github.event_name != 'pull_request' && (secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN) || '' }}
           TIPS_TELEGRAM_ONLY: ${{ inputs.telegram_only }}
           TIPS_TIPSTER: ${{ inputs.tipster }}
+          TIPS_EVIDENCE: ${{ inputs.evidence }}
           TIPS_DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
         run: |
           if [ "$TIPS_GROQ_PROBE" = true ]; then
@@ -103,9 +108,17 @@ jobs:
           if [ -n "$TIPS_SINCE" ]; then args+=(--since "$TIPS_SINCE"); fi
           if [ -n "$TIPS_TIPSTER" ]; then args+=(--tipster "$TIPS_TIPSTER"); fi
           if [ -n "$TIPS_UNTIL" ]; then args+=(--until "$TIPS_UNTIL"); fi
+          if [ "$TIPS_EVIDENCE" = true ]; then args+=(--evidence-dir "$RUNNER_TEMP/evidence"); fi
           python -m value_bets.tips_poll "${args[@]}"
+      - name: Upload encrypted evidence
+        if: ${{ inputs.evidence && github.event_name != 'pull_request' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tips-evidence
+          path: ${{ runner.temp }}/evidence
+          retention-days: 2
       - name: Base archive cache date
-        if: ${{ github.event_name != 'pull_request' && !inputs.groq_probe && !inputs.dry_run && !inputs.ai_audit && env.SUPABASE_SERVICE_KEY != '' }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.groq_probe && !inputs.dry_run && !inputs.ai_audit && !inputs.evidence && env.SUPABASE_SERVICE_KEY != '' }}
         id: day
         run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - name: Restore Base archive
