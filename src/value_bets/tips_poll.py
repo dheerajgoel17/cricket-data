@@ -433,6 +433,9 @@ def collect(
         after = int(x_state.get(handle) or 0)
         timeline: dict[str, str] = {}
         posts = tips_x.fetch_handle_timeline(handle, after_id=after, since=since, diagnostics=timeline)
+        if not since and not after:  # the free feed also lists old and pinned posts: a first read takes only the last two months
+            floor = datetime.now(timezone.utc).timestamp() - 60 * 86400
+            posts = [p for p in posts if (stamp := tips_tg_public._parse_dt(str(p.get("posted_at") or ""))) is None or stamp.timestamp() >= floor]
         diagnostics[f"twitter:{t['tipster_key']}"] = {**timeline, "posts": len(posts)}
         for p in posts:
             sid = str(p["id"])
