@@ -128,3 +128,28 @@ test("a Telegram reply to an X preview uses the verified exit selection", async 
     global.fetch = original;
   }
 });
+
+test("a draw lay in a three-way market requires a quote on the draw", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const patches = [];
+  global.fetch = async (url, options = {}) => {
+    if (options.method === "PATCH") {
+      patches.push(JSON.parse(options.body));
+      return { ok: true, json: async () => [{ id: "tg:c:1" }] };
+    }
+    if (options.method === "POST") return { ok: true };
+    return { ok: true, json: async () => [{ kind: "fancy", market: "match_draw", team: "",
+      action: "lay", odds: 2.4, units: 1, text: "Draw laid @ 2.4", posted_at: "2026-11-29T00:00:00Z" }] };
+  };
+  try {
+    const update = { id: "tg:c:2", parent_id: "tg:c:1", source: "telegram", tipster_key: "a",
+      posted_at: "2026-11-29T01:00:00Z" };
+    const result = await ingestTips([{ ...update, text: "Greening up at 1.34 India" },
+      { ...update, id: "tg:c:3", text: "Greening up at 3.0 the draw" }], db);
+    assert.deepEqual(result.accepted, ["tg:c:3"]);
+    assert.deepEqual(patches.map((patch) => [patch.status, patch.pnl_u]), [["unsettled", null], ["won", 0.1429]]);
+  } finally {
+    global.fetch = original;
+  }
+});

@@ -66,9 +66,11 @@ async function closeTip(db, update) {
       || extractOdds(parent.text || "") !== parent.odds) return false;
   const firstLine = update.text.split("\n")[0];
   const selection = /(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)(?=[^\w .'-]|$)/i.exec(firstLine);
-  const fold = (name) => String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const otherSelection = parent.market === "match_winner" && selection && fold(selection[1]) !== fold(parent.team);
-  const opponent = otherSelection && fold(selection[1]) === fold(update.opponent_quote);
+  const fold = (name) => String(name || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+  const outcomeMarket = ["match_winner", "match_draw"].includes(parent.market);
+  const entrySelection = parent.market === "match_draw" ? "draw" : parent.team;
+  const otherSelection = outcomeMarket && selection && fold(selection[1]) !== fold(entrySelection);
+  const opponent = parent.market === "match_winner" && otherSelection && fold(selection[1]) === fold(update.opponent_quote);
   const ratio = parent.odds / odds;
   // Lay the opponent to close an original lay, or back the opponent to close an original back.
   // These balance the two outcomes of the fixture that the poller verified.
@@ -79,8 +81,7 @@ async function closeTip(db, update) {
   const description = firstLine.split(/\d+\.\d+/)[0];
   const inconsistent = (/\bgreen(?:ed|ing)?\b/i.test(description) && pnl_u < 0) ||
     (/\bred(?:ded|ding)?\s+out\b/i.test(description) && pnl_u > 0);
-  const ambiguous = (otherSelection && !opponent) || ((shared || parent.market === "match_winner") &&
-    inconsistent);
+  const ambiguous = (otherSelection && !opponent) || ((shared || outcomeMarket) && inconsistent);
   await upsertRows(db, "tips", [cashoutRow(update, parent_id)], "id", "ignore-duplicates");
   const result = ambiguous ? { status: "unsettled", pnl_u: null, result_value: null, settled_at: null } :
     { status: pnl_u > 0 ? "won" : pnl_u < 0 ? "lost" : "push", pnl_u, result_value: null, settled_at: posted_at };
