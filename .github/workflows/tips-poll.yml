@@ -61,7 +61,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 65
     env:
       BASE_DATA_URL: ${{ secrets.BASE_DATA_URL }}
       SITE_URL: ${{ vars.SITE_URL }}
@@ -86,6 +86,7 @@ jobs:
       - name: Install
         run: pip install -e ".[tips]"
       - name: Poll tipsters
+        if: ${{ github.event_name == 'pull_request' || inputs.since != '' || inputs.groq_probe || inputs.dry_run || inputs.telegram_only || inputs.tipster != '' || inputs.ai_audit || inputs.explain_matches != '' || inputs.evidence }}
         env:
           TIPS_GROQ_PROBE: ${{ inputs.groq_probe }}
           GROQ_API_KEY: ${{ inputs.groq_probe && secrets.GROQ_API_KEY || '' }}
@@ -138,6 +139,15 @@ jobs:
             python scripts/download_base_archive.py .tipscache/all_json.zip
           fi
         continue-on-error: true
+      - name: Poll and settle loop (about 55 minutes, Telegram every 30 s)
+        id: loop
+        if: ${{ github.event_name != 'pull_request' && inputs.since == '' && !inputs.groq_probe && !inputs.dry_run && !inputs.telegram_only && inputs.tipster == '' && !inputs.ai_audit && inputs.explain_matches == '' && !inputs.evidence }}
+        env:
+          TIPS_AI_RECOVER: ${{ vars.TIPS_AI_RECOVER == '1' && '1' || '' }}
+          TIPS_CLOUDFLARE_API_BASE: ${{ vars.TIPS_AI_RECOVER == '1' && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.TIPS_AI_RECOVER == '1' && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
+          CLOUDFLARE_API_TOKEN: ${{ vars.TIPS_AI_RECOVER == '1' && (secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN) || '' }}
+        run: bash scripts/tips_loop.sh
       - name: Explain match scorecards
         if: ${{ inputs.explain_matches != '' && steps.day.outputs.date != '' }}
         env:
@@ -146,7 +156,7 @@ jobs:
           python scripts/download_base_archive.py .tipscache/all_json.zip 2>/dev/null || true
           python -m value_bets.tips_settle --zip .tipscache/all_json.zip --explain $EXPLAIN
       - name: Settle tips
-        if: ${{ inputs.explain_matches == '' && steps.day.outputs.date != '' }}
+        if: ${{ steps.loop.outcome == 'skipped' && inputs.explain_matches == '' && steps.day.outputs.date != '' }}
         run: |
           if [ -f .tipscache/all_json.zip ]; then
             python -m value_bets.tips_settle --zip .tipscache/all_json.zip

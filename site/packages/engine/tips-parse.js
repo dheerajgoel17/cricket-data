@@ -170,8 +170,8 @@ export function parseTipText(text) {
   const match_a = vs ? cleanName(vs[1]) : undefined;
   const match_b = vs ? cleanName(vs[2].replace(/\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$/i, "")) : undefined;
 
-  // Missing odds → default 1.85 (tipster posts often omit price).
-  const oddsOk = extractOdds(raw) ?? 1.85;
+  // Missing odds → 2.0 for a whole-number Yes / Not / No line (rate 100), else 1.85 (tipster posts often omit price).
+  const oddsOk = extractOdds(raw) ?? (/(?<![\d.])\d{2,3}(?![\d.]|,\d)\s*[|:]?\s+(?:yes|not|no|unders?|overs?)\b|\b(?:yes|not|no)\s+\d{2,3}(?![\d.]|,\d)\b/i.test(raw) ? 2.0 : 1.85);
   const action = extractAction(raw);
   const units = extractUnits(raw);
   const compact = /\b([A-Z]{2,12})(?:vs|v)([A-Z]{2,12})\b/.exec(text);

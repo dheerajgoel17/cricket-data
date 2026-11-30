@@ -228,3 +228,10 @@ test("a conditional price note stays out of the tips feed", () => {
   assert.equal(classifyTipIntent(text, { kind: "fancy", side: "under", line: 0.5 }), "commentary");
   assert.equal(parseTipText("Adelaide laid again @ 1.30").intent, "tip");
 });
+
+test("default odds: a whole-number Yes / Not line is even money, a x.5 line is 1.85", () => {
+  assert.equal(parseTipText("ABU DHABI 143 YES\nHALF STAKE").odds, 2.0);
+  assert.equal(parseTipText("ENG 20 Over Runs 166 Not 🔻").odds, 2.0);
+  assert.equal(parseTipText("Total fours under 25.5").odds, 1.85);
+  assert.equal(parseTipText("Total match fours 48 Not 1.7 units / 17,000").odds, 2.0);
+});
