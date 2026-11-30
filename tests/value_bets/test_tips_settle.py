@@ -354,3 +354,51 @@ def test_opponent_quote_requires_one_verified_two_way_fixture():
     youth = {"market": "match_winner", "team": "India U19", "posted_at": "2026-11-08T08:00:00+00:00"}
     odi = {**match, "date": "2026-11-08", "team_a": "India U19", "team_b": "Pakistan U19", "gender": "male", "match_type": "ODI"}
     assert is_cashout_opponent(youth, "PAKU19", [odi])
+
+
+def test_partnership_balls_settle_from_the_ball_tape_and_the_line():
+    from value_bets.tips_settle import _stand_json, _stand_rows
+    rows = [{"innings": "1", "seq": str(n), "legal": "1", "wicket": "1" if n in (10, 58) else "0"} for n in range(1, 61)]
+    assert _stand_rows(rows, [{"balls": 60}]) == {"max": 48, "complete": True}  # stands of 10, 48 and 2 balls
+    assert _stand_rows(rows, [{"balls": 70}])["complete"] is False
+    doc = {"innings": [{"overs": [{"deliveries": [{"extras": {"wides": 1}}, {}, {"wickets": [{}]}, {}, {"extras": {"noballs": 1}}, {}]}]}]}
+    assert _stand_json(doc) == {"max": 2, "complete": True}  # a wide and a no-ball are not legal balls: 2 before the wicket, 2 after
+    tip = {**TIP, "market": "match_total_pship_balls", "text": "Highest Pship balls 47 Not", "line": 46.5, "side": "under", "team": "", "match_a": "North Stars", "match_b": "South"}
+    score = {**card(innings("North Stars", 150), innings("South", 100)), "stand": {"max": 48, "complete": False}}
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"]) == (48, "lost")  # a 48 ball stand beats 46.5 whatever else is missing
+    short = {**score, "stand": {"max": 40, "complete": False}}
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: short) is None
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**short, "stand": {"max": 40, "complete": True}})["status"] == "won"
+
+
+def test_resulted_slips_are_records_and_a_receipt_of_an_announced_bet_is_not_a_second_play():
+    from value_bets.tips_parse import announced_bundle, is_personal_slip
+    from value_bets.tips_settle import duplicate_slips
+    bet = "Western Province v Lions Ist Innings - Western Province Total Fours Over 11.5 Stakes 18655 1943 Stakes 20000"
+    won = "SINGLE 8 Nov 2026, 18:49 WON Pakistan vs Sri Lanka linnings overs 0 to 10 - Sri Lanka total over 28.5 Total Odds 1.75 Stake 48855.13 You Won 85496.48"
+    assert not is_personal_slip(bet) and is_personal_slip(won)
+    assert [(p["team"], p["market"], p["inn"], p["line"]) for p in announced_bundle(bet)] == [("Western Province", "team_total_fours", 1, 11.5)]
+    assert announced_bundle(won) == []
+    fields = {"tipster_key": "edge", "side": "over", "line": 11.5, "team": "Western Province", "market": "team_total_fours", "inn": 1}
+    slip = {**fields, "id": "b", "posted_at": "2026-11-07T17:28:00Z", "text": bet, "status": "open"}
+    first = {**fields, "id": "a", "posted_at": "2026-11-07T16:04:00Z", "text": "WP Total Fours\nOver 11.5 ✅", "status": "won"}
+    assert duplicate_slips([slip], [first, slip]) == ["b"]
+    assert duplicate_slips([slip], [slip]) == []  # no earlier announcement: the slip is the play
+
+
+def test_a_slip_with_the_tipsters_own_play_in_the_text_is_only_that_play():
+    from value_bets.tips_parse import announced_bundle, slip_caption
+    ocr = "Select Match: All 1St Innings - Eastern Storm Stakes Total Fours Over 10.5 Odds:1.85 1st Innings - Eastern Storm Stakes Total Sixes Over 4.5 Odds:1.9"
+    post = f"AUS 6 Over Runs\n\n48 Yes ✅\n\n{ocr}"
+    assert slip_caption(post).startswith("AUS 6 Over Runs") and "Eastern" not in slip_caption(post)
+    (only,) = announced_bundle(post)
+    assert (only["team"], only["market"], only["line"]) == ("AUS", "overs_6", 47.5)  # the slip's fours and sixes are other bets
+    assert [(p["market"], p["line"]) for p in announced_bundle(ocr)] == [("team_total_fours", 10.5), ("team_total_sixes", 4.5)]  # a bare slip is read bet by bet
+
+
+def test_the_image_text_fills_in_what_the_tipsters_words_leave_out():
+    from value_bets.tips_parse import announced_bundle
+    post = "Total over 11.5 ✅\n\nSelect Match: All 1St Innings - Eastern Storm Stakes Total Fours Over 11.5 Odds:1.9 1st Innings - Eastern Storm Stakes Total Sixes Over 4.5"
+    got = announced_bundle(post)
+    assert [(p["team"], p["market"], p["inn"], p["line"]) for p in got] == [("Eastern Storm", "team_total_fours", 1, 11.5)]

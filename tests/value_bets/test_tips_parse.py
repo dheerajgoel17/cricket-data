@@ -149,7 +149,8 @@ def test_valuebets_post_shapes_and_amount_units():
     assert parse_tip_text("AUS 6 over runs 48 Yes stake 25000")["units"] == 2.5
     assert parse_tip_text("AUS 6 over runs 48 Yes 15,000/-")["units"] == 1.5
     assert parse_tip_text("AUS 6 over runs 48 Yes")["units"] == 1.0
-    assert parse_tip_text("T20I | AUS vs ENG | 1:45 PM ✴️ Highest Pship balls 47 Not | 1.5 units / 15,000") is None  # no market data yet
+    got = parse_tip_text("T20I | AUS vs ENG | 1:45 PM ✴️ Highest Pship balls 47 Not | 1.5 units / 15,000")
+    assert (got["market"], got["side"], got["line"], got["units"]) == ("match_total_pship_balls", "under", 46.5, 1.5)
     assert (parse_tip_text("Won ✅🏆 Show some love via reactions") or {}).get("intent") != "tip"
 
 

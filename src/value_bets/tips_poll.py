@@ -160,8 +160,8 @@ def _payload(
     announced_pick: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
     """Build the announced pick or position update from a post."""
-    if tips_parse.is_personal_slip(text):
-        return None
+    if tips_parse.is_personal_slip(text) or (announced_pick is None and tips_parse.is_slip(text)):
+        return None  # a resulted slip is a record; a bet slip is read bet by bet (`announced_bundle`), never as one junk pick
     pick = announced_pick or tips_parse.parse_tip_text(text)
     if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(text):
         from . import tips_ai
