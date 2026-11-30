@@ -114,9 +114,11 @@ test("a Telegram reply to an X preview closes only a quote on the original selec
     const update = { id: "tg:c:2", parent_id: "x:2126928118577496228", source: "telegram", tipster_key: "a",
       posted_at: "2026-11-29T01:00:00Z" };
     const result = await ingestTips([{ ...update, text: "Greening up at 1.22 Hobart" },
-      { ...update, id: "tg:c:3", text: "Greening up at 1.55 Adelaide Girls" }], db);
-    assert.deepEqual(result.accepted, ["tg:c:3"]);
-    assert.equal(patches[0].pnl_u, 0.3226);
+      { ...update, id: "tg:c:3", text: "Greening up at 1.40" },
+      { ...update, id: "tg:c:4", text: "Greening up at 1.55 Adelaide Girls" }], db);
+    assert.deepEqual(result.accepted, ["tg:c:4"]);
+    assert.deepEqual(patches.map((patch) => [patch.status, patch.pnl_u]),
+      [["unsettled", null], ["unsettled", null], ["won", 0.3226]]);
   } finally {
     global.fetch = original;
   }
