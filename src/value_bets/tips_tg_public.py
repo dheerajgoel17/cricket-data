@@ -100,6 +100,7 @@ def fetch_public_channel(
     pause: float = 1.0,
     since: datetime | None = None,
     max_pages: int = 40,
+    include_media_only: bool = False,
 ) -> list[dict[str, Any]]:
     """Posts newer than ``after_id``. With ``since``, pages backwards until that date."""
     base = preview_base()
@@ -134,7 +135,7 @@ def fetch_public_channel(
             except (TypeError, ValueError):
                 continue
             page_ids.append(mid)
-            if mid in seen or mid <= after_id or not post.get("text"):
+            if mid in seen or mid <= after_id or (not include_media_only and not post.get("text")):
                 continue
             dt = _parse_dt(str(post.get("posted_at") or ""))
             if since_utc and dt and dt < since_utc:

@@ -232,7 +232,9 @@ def _check_coverage(tips: list[dict], diagnostics: dict[str, Any]) -> None:
                 break
             visible.update(r["id"] for r in json.loads(body))
         else:
-            stats["parsed_picks_missing_from_db"] = len(set(ids) - visible)
+            missing = sorted(set(ids) - visible)
+            stats["parsed_picks_missing_from_db"] = len(missing)
+            stats["missing_pick_ids"] = missing
 
 
 def collect(
@@ -243,7 +245,7 @@ def collect(
     diagnostics: dict[str, Any] | None = None,
     avatars: bool = True,
     telegram_only: bool = False,
-    audit_posts: list[tuple[str, str, bool]] | None = None,
+    audit_posts: list[tuple[str, str, bool, str]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     tips: list[dict[str, Any]] = []
     diagnostics = diagnostics if diagnostics is not None else {}
@@ -258,10 +260,21 @@ def collect(
     public = [t for t in tipsters if (t.get("tg_kind") or "public") == "public" and t.get("tg_channel")]
     private = [t for t in tipsters if t.get("tg_kind") == "private" and t.get("tg_channel")]
 
+    def audit_context(post: dict, captions: dict[str, str], previous: str, body: str) -> str:
+        if not body.strip():
+            return ""
+        parent = captions.get(str(post.get("reply_to") or ""), "")
+        context = previous[-350:] if previous else ""
+        if parent and parent != previous:
+            context += "\nReply parent: " + parent[:450]
+        return f"Context: {context}\nTARGET: {body}" if context else body
+
     for t in public:
         chan = str(t["tg_channel"]).lstrip("@")
         after = int(tg_state.get(chan) or 0)
-        posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since)
+        posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since, include_media_only=audit_posts is not None)
+        prior = ""
+        captions = {str(post["id"]): post.get("preview_text") or post.get("text") or "" for post in posts}
         stats = diagnostics[f"telegram:{t['tipster_key']}"] = {"status": "ok", "posts": len(posts)}
         handle = str(t.get("x_handle") or "").lstrip("@")
         face = ""
@@ -275,6 +288,16 @@ def collect(
             ext_id = tips_parse.tip_id_telegram(chan, mid)
             parent = tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else ""
             status_id = tips_x.own_status_id(caption.strip(), handle) if handle and re.fullmatch(r"https://\S+", caption.strip()) else ""
+            if audit_posts is not None:
+                from . import tips_ocr
+
+                photo = p.get("photo_url")
+                photo_text = tips_ocr.ocr_public_photo(photo) if photo else ""
+                audit_body = tips_ocr.merge_caption_ocr(captions[str(mid)], photo_text)
+                if photo and not photo_text:
+                    stats["photos_needing_review"] = stats.get("photos_needing_review", []) + [mid]
+                audit_body = audit_context(p, captions, prior, audit_body)
+                prior = captions[str(mid)]
             if status_id:
                 preview = p.get("preview_text") if tips_x.own_status_id(p.get("preview_url", ""), handle) == status_id else ""
                 caption = preview or tips_x.fetch_status_text(handle, status_id)
@@ -283,6 +306,8 @@ def collect(
                     stats["unreadable_x_posts"] = stats.get("unreadable_x_posts", 0) + 1
                     # The short timeline can temporarily lose an embed. Leave it for a dated replay.
                     tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
+                    if audit_posts is not None:
+                        audit_posts.append((t["tipster_key"], audit_body, False, ext_id))
                     continue
                 shared[ext_id] = tips_parse.tip_id_twitter(status_id)
                 ext_id = shared[ext_id]
@@ -301,7 +326,7 @@ def collect(
                 parent_id=shared.get(parent, parent),
             )
             if audit_posts is not None:
-                audit_posts.append((t["tipster_key"], p.get("text") or "", any(r.get("pick") for r in rows)))
+                audit_posts.append((t["tipster_key"], audit_body, any(r.get("pick") for r in rows), tips_parse.tip_id_telegram(chan, mid)))
             if not status_id or all(r.get("pick") for r in rows):
                 tips.extend(rows)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
@@ -319,6 +344,12 @@ def collect(
                 "status": private_status.get(key) or private_status.get("session") or "unavailable",
                 "posts": sum(p.get("tipster_key") == key for p in priv_posts),
             }
+        private_context: dict[str, str] = {}
+        private_captions: dict[str, dict[str, str]] = {}
+        if audit_posts is not None:
+            priv_posts.sort(key=lambda post: (str(post["channel"]), int(post["id"])))
+            for post in priv_posts:
+                private_captions.setdefault(str(post["channel"]), {})[str(post["id"])] = post.get("audit_text") or ""
         for p in priv_posts:
             chan = str(p.get("channel") or "")
             mid = int(p["id"])
@@ -339,8 +370,13 @@ def collect(
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
             if audit_posts is not None:
-                audit_posts.append((owner["tipster_key"], p.get("audit_text") or "", any(r.get("pick") for r in rows)))
+                body = p.get("audit_text") or ""
+                context = audit_context(p, private_captions[chan], private_context.get(chan, ""), body)
+                audit_posts.append((owner["tipster_key"], context, any(r.get("pick") for r in rows), tips_parse.tip_id_telegram(chan, mid)))
+                private_context[chan] = body
             audit = diagnostics[f"telegram:{owner['tipster_key']}"]
+            if audit_posts is not None and p.get("has_photo") and not p.get("audit_photo_readable"):
+                audit.setdefault("photos_needing_review", []).append(mid)
             if p.get("has_photo"):
                 category = "readable_photo_posts" if p.get("text") else "unreadable_photo_posts"
                 audit[category] = audit.get(category, 0) + 1
@@ -409,7 +445,7 @@ def run(
             raise ValueError("unknown tipster key")
     state = load_state(state_path)
     sources: dict[str, Any] = {}
-    posts: list[tuple[str, str, bool]] | None = [] if ai_audit else None
+    posts: list[tuple[str, str, bool, str]] | None = [] if ai_audit else None
     if ai_audit:
         from . import tips_audit
 
@@ -434,7 +470,7 @@ def run(
     if since:
         result["since"] = since.isoformat()
     if dry_run:
-        if tipster:
+        if tipster or ai_audit:
             _check_coverage(tips, sources)
         result["dry_run"] = True
         return result

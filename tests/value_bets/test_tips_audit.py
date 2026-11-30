@@ -13,15 +13,17 @@ def test_audit_counts_model_candidates_and_unreadable_posts(monkeypatch):
 
     monkeypatch.setattr(tips_audit, "_classify", classify)
     result = tips_audit.audit_posts([
-        ("a", "A 6 over runs 45 Yes https://example.invalid/promo", False),
-        ("a", "A won", True),
-        ("b", "Green out at 1.55", False),
-        ("b", "", False),
+        ("a", "A 6 over runs 45 Yes https://example.invalid/promo", False, "1"),
+        ("a", "A won", True, "2"),
+        ("b", "Green out at 1.55", False, "3"),
+        ("b", "", False, "4"),
     ], "https://example.invalid", "secret")
     assert result["channels"]["a"]["model_only_supported_candidates"] == 1
     assert result["channels"]["a"]["parser_picks_flagged_for_review"] == 1
     assert result["channels"]["b"]["no_readable_text"] == 1
     assert result["channels"]["b"]["unclassified"] == 0
+    assert [row["id"] for row in result["posts"]] == ["1", "2", "3", "4"]
+    assert result["posts"][-1]["status"] == "no_readable_text"
     assert "A won" not in str(result)
 
 
