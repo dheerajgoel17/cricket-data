@@ -229,3 +229,18 @@ def test_redding_out_is_a_quoted_exit():
     from value_bets.tips_parse import cashout_odds
 
     assert cashout_odds("Redding out at 1.10 Lions") == 1.10
+
+
+def test_most_dot_balls_market_from_value_bets():
+    pick = parse_tip_text("✴️ Most dot balls by a bowler 12 Not 1.5 unit/15,000\n\nNZvIND")
+    assert (pick["market"], pick["line"], pick["side"], pick["units"]) == ("match_total_bowler_dots", 11.5, "under", 1.5)
+    assert (pick["match_a"], pick["match_b"]) == ("NZ", "IND")
+
+
+def test_conditional_entries_do_not_produce_tips():
+    from value_bets.tips_parse import classify_tip_intent
+
+    text = "Will lay again at 315 - 320"
+    assert parse_tip_text(text) is None
+    assert classify_tip_intent(text, {"kind": "fancy", "side": "under", "line": 0.5}) == "commentary"
+    assert parse_tip_text("Adelaide laid again @ 1.30")["intent"] == "tip"

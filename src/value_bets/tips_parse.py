@@ -70,6 +70,11 @@ _BOWLER_RUNS = re.compile(
     r"\b(?:most|highest)\s+runs?\s+(?:given|conceded)\s+by\s+a\s+bowler\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
+_BOWLER_DOTS = re.compile(
+    r"\b(?:most|highest)\s+dot\s+balls?\s+by\s+(?:a|one|any)\s+bowler\s*[:–—-]?\s+"
+    r"(?:(?P<side>over|under|yes|not|no)\s+(?P<line>\d+(?:\.\d+)?)|"
+    r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no))\b", re.I,
+)
 _SERIES_TAIL = re.compile(r"\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$", re.I)
 _WINNER = re.compile(
     r"^(?P<sel>draw|(?!(?:will|i|we|you|may|might|should|would)\b)[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)\s+(?P<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*"
@@ -264,15 +269,20 @@ def _extract_units(raw: str) -> float:
 
 
 def classify_tip_intent(raw: str, pick: dict[str, Any] | None) -> str:
-    if not (pick and pick.get("kind") and pick.get("side") is not None and pick.get("line") is not None):
+    if is_conditional_entry(raw) or not (pick and pick.get("kind") and pick.get("side") is not None and pick.get("line") is not None):
         return "commentary"
     caption = _tip_caption(raw)
     pinned = re.match(r"^[^\n]{1,80}\bpinned\s+«", caption, re.I)
     return "result_update" if pinned or _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or is_personal_slip(raw) else "tip"
 
 
+def is_conditional_entry(text: str) -> bool:
+    return bool(re.match(r"^[^A-Za-z0-9]*(?:will|may|might|would|plan to|looking to)\s+(?:back|lay)\b", text, re.I))
+
 
 def parse_tip_text(text: str) -> dict[str, Any] | None:
+    if is_conditional_entry(text):
+        return None
     raw = re.sub(r"\s+", " ", (text or "").strip())
     raw = re.sub(r"^[^A-Za-z0-9]+", "", raw)  # leading marker emoji (✴️ 🌟 •) would defeat the anchored patterns
     if not raw:
@@ -372,6 +382,12 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         side = (bowler["side"] or bowler["xside"]).lower()
         pick = {"kind": "fancy", "team": "", "market": "match_total_bowler_runs", "inn": 0, "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(bowler["line"] or bowler["xline"])), **stake_bits, **match_bits}
+    dots = _BOWLER_DOTS.search(raw)
+    if not pick and dots:
+        side = (dots["side"] or dots["xside"]).lower()
+        pick = {"kind": "fancy", "team": "", "market": "match_total_bowler_dots", "inn": 0,
+                "side": "over" if side in ("over", "yes") else "under",
+                "line": _half(side, float(dots["line"] or dots["xline"])), **stake_bits, **match_bits}
     prop = _PROP.search(raw)
     if not pick and prop:
         side = _side(prop.group(2))

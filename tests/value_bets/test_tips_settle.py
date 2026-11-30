@@ -404,6 +404,47 @@ def test_the_image_text_fills_in_what_the_tipsters_words_leave_out():
     assert [(p["team"], p["market"], p["inn"], p["line"]) for p in got] == [("Eastern Storm", "team_total_fours", 1, 11.5)]
 
 
+def test_bowler_dots_count_only_legal_balls_with_nothing_charged_to_bowler():
+    from value_bets.tips_settle import _max_bowler_dots
+
+    def ball(bowler, runs=0, **extras):
+        return {"bowler": bowler, "runs": {"batter": runs, "total": runs + sum(extras.values())}, "extras": extras}
+
+    def tape(team, *deliveries, super_over=False):
+        return {"team": team, "super_over": super_over, "overs": [{"deliveries": deliveries}]}
+
+    doc = {"innings": [
+        tape("North Stars", ball("A"), ball("A", byes=1), ball("A", legbyes=2), ball("A", wides=1),
+             ball("A", noballs=1, legbyes=1), ball("A", 1), ball("A", penalty=5)),
+        tape("South", ball("B"), ball("B")),
+        tape("North Stars", ball("A")),
+        tape("South", *(ball("B") for _ in range(6)), super_over=True),
+    ]}
+    assert _max_bowler_dots(doc) == 4  # A's zero-charge balls across both innings
+    assert _max_bowler_dots({"innings": [tape("North Stars", ball(""))]}) is None
+
+    tip = {**TIP, "market": "match_total_bowler_dots", "line": 11.5, "side": "under",
+           "text": "Most dot balls by a bowler 12 Not", "match_a": "North Stars", "match_b": "South"}
+    score = card(innings("North Stars", 150), innings("South", 155))
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: score) is None
+    for actual, status in ((11, "won"), (12, "lost")):
+        result = settle_one(tip, [], [MATCH], scorecard=lambda _, actual=actual: {**score, "bowler_dots": actual})
+        assert (result["status"], result["result_value"]) == (status, actual)
+    rain = card(innings("North Stars", 150, balls=90), innings("South", 80, balls=36), dls=1)
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**rain, "bowler_dots": 12})["status"] == "void"
+
+
+def test_tied_two_way_match_voids_team_winner_and_any_prior_cashout():
+    tip = {**TIP, "team": "North Stars Women", "market": "match_winner", "line": 0.5,
+           "text": "North Stars Women laid @ 1.60"}
+    tied = {**MATCH, "result": "tie", "match_type": "T20"}
+    for cashout in (False, True):
+        patch = settle_one(tip, [], [tied], cashout=cashout)
+        assert (patch["status"], patch["pnl_u"], patch["result_value"]) == ("void", 0, None)
+    assert settle_one(tip, [], [{**tied, "match_type": "Test"}], cashout=True) is None
+    assert settle_one(tip, [], [{**tied, "result": "win", "winner": "South"}], cashout=True) is None
+
+
 def test_player_performance_bet_settles_from_points_with_a_name_given_in_full():
     from value_bets.tips_parse import announced_bundle
     post = "PREMATCH BET FOR HOBARTvsRENEGADES:-\n\n● Nicola Carey PP 40.5 YES\nHALF STAKE\n\nShe bats, bowls and fields."

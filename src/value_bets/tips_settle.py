@@ -83,10 +83,10 @@ def _req(method: str, url: str, key: str, data: Any = None) -> tuple[int, str]:
         return e.code, e.read().decode("utf-8", "replace")
 
 
-def list_open(base: str, key: str) -> list[dict[str, Any]]:
+def _settlement_rows(base: str, key: str, filters: str) -> list[dict[str, Any]]:
     out, start = [], 0
     while True:
-        url = f"{base}/rest/v1/tips?select=*&status=eq.open&order=posted_at,id&limit=500&offset={start}"
+        url = f"{base}/rest/v1/tips?select=*&{filters}&order=posted_at,id&limit=500&offset={start}"
         code, body = _req("GET", url, key)
         if code >= 400:
             raise RuntimeError(f"list open tips HTTP {code}: {body[:120]}")
@@ -97,9 +97,14 @@ def list_open(base: str, key: str) -> list[dict[str, Any]]:
         start += 500
 
 
-def patch_tip(base: str, key: str, tip_id: str, payload: dict[str, Any]) -> None:
+def list_open(base: str, key: str) -> list[dict[str, Any]]:
+    return _settlement_rows(base, key, "status=eq.open")
+
+
+def patch_tip(base: str, key: str, tip_id: str, payload: dict[str, Any], *, cashout: bool = False) -> None:
     q = urllib.parse.quote(tip_id, safe="")
-    code, body = _req("PATCH", f"{base}/rest/v1/tips?id=eq.{q}&status=eq.open", key, payload)
+    filters = "status=in.(won,lost,push)&result_value=is.null" if cashout else "status=eq.open"
+    code, body = _req("PATCH", f"{base}/rest/v1/tips?id=eq.{q}&{filters}", key, payload)
     if code >= 400:
         raise RuntimeError(f"patch tip HTTP {code}: {body[:120]}")
 
@@ -218,6 +223,9 @@ def _match_days(tip: dict, ahead: bool = False) -> set[str]:
     return {(stamp + timedelta(hours=h)).date().isoformat() for h in (-12, 0, 14)} if start else {(stamp + timedelta(hours=h)).date().isoformat() for h in ((24,) if ahead else (0, 5.5))}
 
 
+_TWO_WAY_FORMATS = ("T20", "IT20", "T20I", "ODI", "ODM", "List A", "T10", "Hundred", "O60")
+
+
 def is_cashout_opponent(tip: dict, quote: str, matches: list[dict]) -> bool:
     """A reply names the other team in one verified limited-overs fixture."""
     if tip.get("market") != "match_winner" or not tip.get("team") or not quote:
@@ -229,7 +237,7 @@ def is_cashout_opponent(tip: dict, quote: str, matches: list[dict]) -> bool:
         quote_side = _team_match(quote, sides, match.get("gender") == "female")
         if quote_side and quote_side != entry_side:
             eligible.append(match)
-    return len(eligible) == 1 and eligible[0]["match_type"] in ("T20", "IT20", "T20I", "ODI", "ODM", "List A", "T10", "Hundred", "O60")
+    return len(eligible) == 1 and eligible[0]["match_type"] in _TWO_WAY_FORMATS
 
 
 def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str) -> list[tuple[dict, str | None, dict | None]]:
@@ -410,6 +418,8 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
         return _impact_overs(innings, m["bpo"], line), False
     if stat == "highest_over":
         return _highest_over(innings, m["bpo"], line), False
+    if stat == "bowler_dots":
+        return m.get("bowler_dots"), False
     fours, sixes = (sum(i.get(k) for i in innings) if all(i.get(k) is not None for i in innings) else None
                     for k in ("f4", "f6"))
     if fours is None or sixes is None:
@@ -472,6 +482,29 @@ def _stand_json(doc: dict) -> dict[str, Any] | None:
     return _stand(streaks, True) if streaks else None
 
 
+def _max_bowler_dots(doc: dict) -> int | None:
+    """Count legal deliveries with zero runs charged to each bowler."""
+    dots: dict[tuple[str, str], int] = defaultdict(int)
+    legal = 0
+    people = (doc.get("info", {}).get("registry") or {}).get("people", {})
+    for inn in doc.get("innings") or []:
+        if inn.get("super_over"):
+            continue
+        for over in inn.get("overs") or []:
+            for ball in over["deliveries"]:
+                extras = ball.get("extras") or {}
+                if "wides" in extras or "noballs" in extras:
+                    continue
+                bowler = ball.get("bowler")
+                if not bowler or not inn.get("team"):
+                    return None
+                legal += 1
+                runs = ball["runs"]
+                byes = extras.get("byes", 0) + extras.get("legbyes", 0)
+                dots[inn["team"], people.get(bowler) or bowler] += int(runs["batter"] == 0 and runs["total"] == byes)
+    return max(dots.values()) if legal else None
+
+
 def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
     """Running score after each completed over, read from the official score printed on every ball. The same ball rows' own ``total`` can drift by a run or two; the printed
     score is what the scoreboard said, so it is used whenever the innings ends on the stated total."""
@@ -497,6 +530,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         full = parse_match(mid, doc)
         if full:
             full["stand"] = _stand_json(doc)
+            full["bowler_dots"] = _max_bowler_dots(doc)
         return full
     info = {"dates": [m["date"]], "teams": [m["team_a"], m["team_b"]],
             "event": m.get("event"), "match_type": m.get("match_type"),
@@ -508,7 +542,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         return None
     # The provisional file supplies official innings totals including extras. Only
     # use a delivery tape when its ending score and ball count corroborate it.
-    tape = parse_match(mid, balls_doc(deliveries, info)) if deliveries else None
+    tape_doc = balls_doc(deliveries, info) if deliveries else None
+    tape = parse_match(mid, tape_doc) if tape_doc else None
     for n, row in enumerate(stated):
         team = next((name for name in info["teams"] if archive.team_key(name) == archive.team_key(row["team"])), None)
         if team is None:
@@ -531,6 +566,11 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
             i["f4"], i["f6"] = tape_f4, tape_f6
         score["innings"].append(i)
     score["stand"] = _stand_rows(deliveries, stated)
+    if tape and len(stated) == len(tape["innings"]) and all(
+        all(official[k] == recorded[k] for k in ("team", "runs", "balls", "wkts"))
+        for official, recorded in zip(score["innings"], tape["innings"], strict=True)
+    ):
+        score["bowler_dots"] = _max_bowler_dots(tape_doc)
     if score["fmt"] != 2:
         if len(stated) != 2:
             return None
@@ -539,7 +579,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
     return score
 
 
-def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None) -> dict[str, Any] | None:
+def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None, cashout: bool = False) -> dict[str, Any] | None:
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
     if classify_tip_intent(tip.get("text") or "", tip) != "tip":
@@ -551,7 +591,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|impact_overs|highest_over|bowler_runs|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|impact_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     total_market = mtotal[1] if mtotal else None
     if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium"):
         total_market = tip["market"]
@@ -584,7 +624,12 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             winners = {archive.team_key(h[0].get("winner")) for h in hits}
             if len(winners) == 1:
                 hits = hits[:1]
-        if len(hits) == 1 and hits[0][0].get("result") == "no result":  # abandoned: every winner / draw bet is void
+        tied = len(hits) == 1 and wmarket == "match_winner" and hits[0][0].get("result") == "tie" and (
+            hits[0][0].get("match_type") in _TWO_WAY_FORMATS
+        )
+        if cashout and not tied:
+            return None
+        if len(hits) == 1 and (tied or hits[0][0].get("result") == "no result"):
             match, side, _ = hits[0]
             a, b = match["team_a"], match["team_b"]
             return {"kind": "fancy", "team": side or "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": wmarket,
@@ -683,7 +728,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             "settled_at": now_utc().isoformat()}
 
 
-def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Path, base_zip: Path | None = None):
+def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Path, base_zip: Path | None = None, *, cashouts=frozenset()):
     if not open_tips:
         return
     index = ledger._archive_index(archive_root)
@@ -714,7 +759,7 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
 
     try:
         for tip in open_tips:
-            if patch := settle_one(tip, index, matches, scorecard=scorecard):
+            if patch := settle_one(tip, index, matches, scorecard=scorecard, cashout=tip["id"] in cashouts):
                 yield tip["id"], patch
     finally:
         if base:
@@ -873,10 +918,12 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
             tip.update(fields)
     counts: dict[str, int] = {}
     graded_ids: list[tuple[str, dict]] = []
-    for tip_id, patch in settlement_patches(open_tips, archive_root, data_root, base_zip):
+    closed = _settlement_rows(base, key, "market=eq.match_winner&status=in.(won,lost,push)&result_value=is.null")
+    cashouts = {t["id"] for t in closed}
+    for tip_id, patch in settlement_patches(open_tips + closed, archive_root, data_root, base_zip, cashouts=cashouts):
         graded_ids.append((tip_id, patch))
         if not dry_run:
-            patch_tip(base, key, tip_id, patch)
+            patch_tip(base, key, tip_id, patch, cashout=tip_id in cashouts)
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
     graded = {tip_id for tip_id, _ in graded_ids}
