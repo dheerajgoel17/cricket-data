@@ -435,6 +435,8 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
         return m.get("bowler_dots"), False
     if stat == "six_hitters":
         return m.get("six_hitters"), False
+    if stat == "dismissals":  # every wicket of the match, run outs and retirements out included
+        return (sum(i["wkts"] for i in innings), False) if all(i.get("wkts") is not None for i in innings) else (None, False)
     fours, sixes = (sum(i.get(k) for i in innings) if all(i.get(k) is not None for i in innings) else None
                     for k in ("f4", "f6"))
     if fours is None or sixes is None:
@@ -655,7 +657,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|six_hitters|overs|impact_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|six_hitters|dismissals|overs|impact_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     total_market = mtotal[1] if mtotal else None
     if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium"):
         total_market = tip["market"]

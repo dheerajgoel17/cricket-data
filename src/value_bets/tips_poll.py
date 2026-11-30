@@ -180,6 +180,11 @@ def _payload(
         return None
     from . import tips_avatar
 
+    if tipster.get("lay_units") == "stake" and pick.get("action") == "lay" and (pick.get("odds") or 0) > 1:
+        # This tipster sizes a lay by what it wins ("LAID 2 STAKES" wins 2): store the liability, like every other lay.
+        liability = round(float(pick.get("units") or 1) * (float(pick["odds"]) - 1), 4)
+        pick = {**pick, "units": liability, "liability_u": liability}
+
     row: dict[str, Any] = {
         "id": ext_id,
         "source": source,

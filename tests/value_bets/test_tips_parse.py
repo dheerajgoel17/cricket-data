@@ -287,3 +287,15 @@ def test_prematch_header_team_market_bat_first_and_six_hitters():
 def test_fall_of_wicket_runs_market():
     got = parse_tip_text("ENG Fall of 4 wicket Runs\n\n115 Not 🔻\n\nAvailable at the book\n\n#AUSvENG")
     assert (got["team"], got["market"], got["side"], got["line"]) == ("ENG", "fow_4", "under", 114.5)
+
+
+def test_team_stat_lines_first_innings_side_first_and_dismissals():
+    got = parse_tip_text("West Indies a fours under 22.5 Live bet England lion vs wi a Don’t go high with this one")
+    assert (got["market"], got["team"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("team_total_fours", "West Indies a", "under", 22.5, "England lion", "wi a")
+    assert parse_tip_text("Pakistan sixes over 6.5")["market"] == "team_total_sixes"
+    assert parse_tip_text("Sam Curran fours over 1.5")["kind"] == "prop"  # a line no team reaches stays a player prop
+    got = parse_tip_text("Same bet Total fours under 54.5 Australia vs England 54.5 line very high")
+    assert (got["market"], got["line"]) == ("match_total_fours", 54.5)
+    got = parse_tip_text("First innings total under 293.5 Australia vs England Tough pitch")
+    assert (got["market"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("first_innings_runs", "under", 293.5, "Australia", "England")
+    assert parse_tip_text("Total dismissals OVER 13.5 England vs Australia Play within your limit")["market"] == "match_total_dismissals"

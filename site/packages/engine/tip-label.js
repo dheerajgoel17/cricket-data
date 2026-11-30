@@ -8,6 +8,7 @@ const MATCH = {
   match_total_fours: "Match fours",
   match_total_sixes: "Match sixes",
   match_total_overs: "Overs bowled in the match",
+  match_total_dismissals: "Dismissals in the match",
   match_total_six_hitters: "Six hitters in the match",
   match_total_impact_overs: "Match impact overs",
   match_total_highest_over: "Highest over in the match",

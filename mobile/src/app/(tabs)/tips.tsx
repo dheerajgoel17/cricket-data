@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useLiquidList } from "@/ui/liquid-refresh";
 import { Text } from "@/ui/text";
 import * as Haptics from "expo-haptics";
+import { tipsterNote } from "@cricket/engine/tipster-note.js";
 import { tipsQuery } from "@/lib/queries";
 import { AppHeader } from "@/ui/brand";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
@@ -16,7 +17,7 @@ import { PnlCurve, TipCard, TipsRecord, pnlSeries, TipsterCard, summarize, type 
 import { Chips, ChipsEdge, filterBar } from "@/ui/chips";
 import { Button } from "@/ui/button";
 import { HScroll } from "@/ui/h-scroll";
-import { cap, color, space } from "@/ui/tokens";
+import { cap, color, space, type } from "@/ui/tokens";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
 
 const STATUS: [string, string][] = [["", "All statuses"], ["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["unparseable", "Text"]];
@@ -48,6 +49,7 @@ function Tips() {
     }
     return out;
   }, [tips]);
+  const note = tipster ? tipsterNote(tipster) : null;
   const pnl = useMemo(() => pnlSeries(tips), [tips]);
   const loading = feed.isLoading || feed.isPlaceholderData;
   const failed = !loading && (feed.isError || !!feed.data?.error);
@@ -66,6 +68,12 @@ function Tips() {
               <TipsterCard key={a.tipster_key || "all"} a={a} selected={tipster === a.tipster_key} onSelect={() => { if (tipster !== a.tipster_key) pickTipster(a.tipster_key); }} />
             ))}
           </HScroll>
+          {note ? (
+            <View style={styles.note} accessibilityRole="summary" accessibilityLabel={note.title}>
+              <Text style={styles.noteTitle}>{note.title}</Text>
+              {note.items.map((t: string) => <Text key={t} style={styles.noteItem}>{t}</Text>)}
+            </View>
+          ) : null}
         </>
       ) : null}
       <View style={filterBar.row}>
@@ -128,6 +136,9 @@ const styles = StyleSheet.create({
   chips: { gap: space.snug, paddingTop: space.snug, paddingHorizontal: space.gutter },
   feed: { paddingHorizontal: space.gutter, paddingTop: space.snug, gap: space.stack },
   row: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
+  note: { marginHorizontal: space.gutter, marginTop: space.snug, paddingLeft: space.snug, borderLeftWidth: 2, borderLeftColor: color.hairline, gap: 4 },
+  noteTitle: { ...cap, color: color["muted-foreground"] },
+  noteItem: { ...type.footnote, color: color["muted-foreground"] },
   dayLabel: { ...cap, color: color["muted-foreground"], paddingHorizontal: space.gutter, paddingTop: space.stack, paddingBottom: space.snug },
 });
 

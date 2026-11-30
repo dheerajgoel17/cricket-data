@@ -683,6 +683,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Also:** `PnlCurve` + `pnlSeries` (web and app): cumulative units across the settled tips shown, dashed zero line, green up / red down, under the record tiles. New component, added to the catalogue Tips stage.
 
 
+### 2026-11-30 — Tipster reading note on Tips
+- **Path:** `site/packages/engine/tipster-note.js`, web `Tips` page (shared `Note`), app Tips tab.
+- **Change:** When a tipster whose wording needs explaining is selected (Enaam: "LAID 2 STAKES" wins 2 stakes, liability 2 × (odds − 1)), Tips shows a short reading note under the tipster row. The text lives once in the engine and both surfaces read it. No new web component: the existing `Note` is reused; the app draws the same note as a rule, a caps title and one line per point.
+- **Callers:** Tips page on web and the Tips tab in the app.
+
 ### 2026-11-30 — Tip cards: one wording helper, contained text, lighter app list
 - **Path:** `site/packages/engine/tip-label.js` (`tipTitle`, `tipPosted`, `tipStake`), web `TipCard`, app `TipCard`, `Tips` page and app tab.
 - **Change:** The pick title is built once for web and app and says what a line counts ("PAK A fours under 19.5", "Bangladesh 2nd inns 25 over runs over 77.5"); the tipster's own words show under it in quotes. Titles clamp to two lines and the tipster, match and result rows truncate, so nothing runs out of a phone-width card. The first eight cards rise in with a short stagger (reduced motion: none). Type sizes follow the other cards (pick at body weight 700, odds as a figure). The Source filter (Telegram / X) is gone; the status pills are the only filter.
