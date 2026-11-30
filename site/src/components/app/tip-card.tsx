@@ -49,6 +49,7 @@ export type TipsterAgg = {
 };
 
 const STATUS: Record<string, string> = {
+  position_entry: "Added to position",
   open: "Open",
   won: "Won",
   lost: "Lost",

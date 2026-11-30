@@ -668,6 +668,7 @@ export function DesignSystemPage() {
           <div className="flex w-full max-w-lg flex-col gap-snug px-gutter">
             <TipCard tip={{ id: "sample-1", source: "telegram", tipster_key: "sample_tg", tipster_name: "Sample TG", tipster_avatar: "", posted_at: "2026-11-29T10:00:00Z", kind: "prop", side: "over", line: 24.5, player_name: "Virat Kohli", stat: "runs", odds: 1.85, action: "back", units: 1, status: "open", match_key: "IND vs AUS" }} />
             <TipCard tip={{ id: "sample-2", source: "twitter", tipster_key: "sample_x", tipster_name: "Sample X", tipster_avatar: "https://unavatar.io/twitter/TradeCric", posted_at: "2026-11-28T10:00:00Z", kind: "prop", side: "under", line: 29.5, player_name: "Rohit Sharma", stat: "runs", odds: 1.5, action: "lay", units: 5, liability_u: 5, status: "won", result_value: 12, pnl_u: 10, match_key: "IND vs AUS" }} />
+            <TipCard tip={{ id: "sample-add", source: "telegram", tipster_key: "sample_tg", tipster_name: "Sample TG", posted_at: "2026-11-29T11:00:00Z", kind: "fancy", side: "over", line: 0.5, market: "match_draw", odds: 8.6, action: "back", units: 1, status: "position_entry", match_key: "IND vs AUS" }} />
           </div>
         </PreviewFrame>
         <PreviewFrame title="PnlCurve" description="Cumulative units across the settled tips shown, dashed zero line; green when up, red when down." source="components/app/tip-card.tsx">

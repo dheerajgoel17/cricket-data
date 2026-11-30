@@ -18,3 +18,31 @@ test("feed and W–L exclude legacy recap and text-only rows", async () => {
     global.fetch = original;
   }
 });
+
+test("the live feed returns one cash-out outcome and preserves the add-on entry", async () => {
+  const primary = { id: "first", tipster_key: "edge", kind: "fancy", market: "match_draw", team: "",
+    match_key: "Afghanistan vs Zimbabwe", side: "over", line: 0.5, settled_at: "2026-11-30T10:00:00Z",
+    result_value: null, status: "lost", pnl_u: -0.3425, odds: 2.4, text: "Draw backed @ 2.4" };
+  const addOn = { ...primary, id: "added", parent_id: "first", status: "won", pnl_u: 1.3562,
+    odds: 8.6, text: "Draw backed again @ 8.6" };
+  const distinct = { ...primary, id: "distinct", parent_id: "first", settled_at: "2026-11-29T10:00:00Z",
+    status: "lost", pnl_u: -0.5 };
+  const items = [addOn, primary, distinct];
+  const original = global.fetch;
+  global.fetch = async (url) => ({ ok: true, json: async () => url.includes("/tipsters?") ? [] : items });
+  const client = { base: "https://example.invalid", key: "k" };
+  try {
+    const feed = await loadTips({}, client);
+    assert.deepEqual(feed.tips.map(({ id, status, odds, pnl_u }) => [id, status, odds, pnl_u]), [
+      ["added", "position_entry", 8.6, null], ["first", "won", 2.4, 1.0137], ["distinct", "lost", 2.4, -0.5],
+    ]);
+    const [record] = feed.tipsters;
+    assert.deepEqual([record.won, record.lost, record.settled, record.pnl_u], [1, 1, 2, 0.5137]);
+    const showsWins = await loadTips({ status: "won" }, client);
+    assert.deepEqual(showsWins.tips.map(({ id }) => id), ["first"]);
+    const showsLosses = await loadTips({ status: "lost" }, client);
+    assert.deepEqual(showsLosses.tips.map(({ id }) => id), ["distinct"]);
+  } finally {
+    global.fetch = original;
+  }
+});
