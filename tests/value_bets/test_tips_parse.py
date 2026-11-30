@@ -261,3 +261,14 @@ def test_verb_first_match_lays_and_hedge_captions():
     assert cashout_odds("Will look to green @ 1.35") is None
     assert is_position_update("All liability off at 1.28")
     assert cashout_odds("All liability off at 1.28") is None
+
+
+def test_total_match_overs_market():
+    got = parse_tip_text("SA v BAN 1st Test\n\n#PreMatch\n\nTotal Match Overs\n\n315 Not 🔻\n\nAvailable at the book")
+    assert (got["intent"], got["market"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("tip", "match_total_overs", "under", 314.5, "SA", "BAN")
+    assert parse_tip_text("Total Match Overs 315 Yes")["side"] == "over"
+
+
+def test_draw_in_a_test_is_the_draw_market():
+    got = parse_tip_text("Backing Draw in Bangladesh test at 5 with 5 points")
+    assert (got["market"], got["side"], got["odds"], got["units"], got["team"]) == ("match_draw", "over", 5.0, 5.0, "")

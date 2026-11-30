@@ -28,6 +28,27 @@ def _channel_peer(key: str) -> int:
     return int(key) if key.startswith("-100") else int(f"-100{abs(int(key))}")
 
 
+def _media_kind(msg) -> dict[str, Any]:
+    """What a post without readable text carries: media class, document type and size, poll question, service action."""
+    media = getattr(msg, "media", None)
+    out: dict[str, Any] = {"media": type(media).__name__ if media else "", "action": type(getattr(msg, "action", None)).__name__ if getattr(msg, "action", None) else ""}
+    doc = getattr(media, "document", None)
+    if doc is not None:
+        out.update(mime=getattr(doc, "mime_type", ""), size=getattr(doc, "size", 0),
+                   attrs=[type(a).__name__ for a in getattr(doc, "attributes", [])],
+                   duration=next((getattr(a, "duration", 0) for a in getattr(doc, "attributes", []) if hasattr(a, "duration")), 0),
+                   name=next((a.file_name for a in getattr(doc, "attributes", []) if hasattr(a, "file_name")), ""))
+    poll = getattr(media, "poll", None)
+    if poll is not None:
+        q = getattr(poll, "question", "")
+        out["poll"] = {"q": getattr(q, "text", q), "answers": [getattr(getattr(a, "text", ""), "text", getattr(a, "text", "")) for a in poll.answers]}
+    out["views"] = getattr(msg, "views", None)
+    out["raw"] = ascii(getattr(msg, "message", None) or "")[:200]
+    out["entities"] = [type(e).__name__ for e in getattr(msg, "entities", None) or []]
+    out["flags"] = {k: bool(getattr(msg, k, None)) for k in ("sticker", "gif", "video", "voice", "audio", "document", "web_preview", "contact", "geo", "dice", "game", "invoice", "venue", "forward")}
+    return out
+
+
 async def _channel_entity(client, key: str, dialogs: dict[int, Any]):
     if not key.lstrip("-").isdigit():
         return await client.get_entity(key)
@@ -42,9 +63,11 @@ async def _fetch_async(
     cursors: dict[str, int],
     *,
     since: datetime | None = None,
+    until: datetime | None = None,
     diagnostics: dict[str, str] | None = None,
     avatars: bool = True,
     audit: bool = False,
+    media: bool = False,
 ) -> list[dict[str, Any]]:
     try:
         from telethon import TelegramClient, utils  # type: ignore
@@ -110,13 +133,16 @@ async def _fetch_async(
                     if since_utc and date and date < since_utc:
                         reached_since = True
                         break
+                    if until and (not date or date >= until):
+                        continue
                     if mid <= after:
                         continue
                     photo = bool(getattr(msg, "photo", None))
                     pick = tips_parse.parse_tip_text(caption)
                     caption_is_pick = (pick and pick.get("intent") == "tip") or tips_parse.is_position_update(caption)
                     needs_context = pick and pick.get("market") == "runline"
-                    ocr = await tips_ocr.ocr_telethon_message(client, msg, psm=6 if needs_context else 3) if photo and (audit or needs_context or not caption_is_pick) else ""
+                    raw: list[bytes] = []
+                    ocr = await tips_ocr.ocr_telethon_message(client, msg, psm=6 if needs_context else 3, sink=raw) if photo and (audit or needs_context or not caption_is_pick) else ""
                     if caption_is_pick:
                         # OCR often contains account controls or old lines alongside a valid caption.
                         text = tips_ocr.market_context(caption, ocr, pick["line"]) if needs_context else caption
@@ -138,6 +164,24 @@ async def _fetch_async(
                     if audit:
                         row["audit_text"] = tips_ocr.merge_caption_ocr(caption, ocr)
                         row["audit_photo_readable"] = bool(ocr)
+                    if media:
+                        reply = getattr(msg, "reply_to", None)
+                        fwd = getattr(msg, "fwd_from", None)
+                        row.update(
+                            media_kind=_media_kind(msg),
+                            caption=caption, ocr=ocr, image=raw[0] if raw else b"",
+                            quote_text=getattr(reply, "quote_text", None) or "",
+                            fwd=str(getattr(fwd, "from_name", "") or getattr(getattr(fwd, "from_id", None), "channel_id", "") or "") if fwd else "",
+                            urls=[u for u in [getattr(getattr(getattr(msg, "media", None), "webpage", None), "url", "")] if u],
+                        )
+                    if media and fwd is not None and not (caption or ocr):
+                        origin = {"channel_post": getattr(fwd, "channel_post", None), "fwd_date": str(getattr(fwd, "date", "")), "post_author": getattr(fwd, "post_author", None)}
+                        try:  # the original post, when this account can read the source channel
+                            source = await client.get_messages(getattr(fwd, "from_id", None), ids=origin["channel_post"])
+                            origin.update(readable=bool(source), text=(getattr(source, "message", "") or "")[:600], kind=_media_kind(source) if source else {})
+                        except Exception as exc:
+                            origin["fetch_error"] = type(exc).__name__
+                        row["fwd_origin"] = origin
                     if avatar:
                         row["avatar"] = avatar
                     out.append(row)
@@ -161,13 +205,15 @@ def fetch_private_channels(
     cursors: dict[str, int] | None = None,
     *,
     since: datetime | None = None,
+    until: datetime | None = None,
     diagnostics: dict[str, str] | None = None,
     avatars: bool = True,
     audit: bool = False,
+    media: bool = False,
 ) -> list[dict[str, Any]]:
     """No-op when Telethon or session secrets are missing."""
     if not session_ready() or not channels:
         if diagnostics is not None and channels:
             diagnostics["session"] = "missing_configuration"
         return []
-    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, diagnostics=diagnostics, avatars=avatars, audit=audit))
+    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, until=until, diagnostics=diagnostics, avatars=avatars, audit=audit, media=media))

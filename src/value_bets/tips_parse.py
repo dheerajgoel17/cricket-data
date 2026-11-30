@@ -40,7 +40,7 @@ _TO_SCORE = re.compile(
     r"(?P<side>yes|not|no|over|under)\s+in\s+(?P<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])", re.I,
 )
 _MATCH_TOTAL = re.compile(
-    r"\btotal\s+(?:match\s+)?(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
+    r"\btotal\s+(?:match\s+)?(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
@@ -369,7 +369,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     won = _WINNER.match(first) or _WINNER_PREFIX.match(first)
     if not pick and won and not re.search(r"\b(?:to\s+score|total|runs?|overs?)\b", first, re.I):
         back = won["act"].lower().startswith("back")
-        draw = won["sel"].lower() == "draw"
+        draw = bool(re.fullmatch(r"draw(?:\s+in\s+[A-Za-z .&'-]+?\s+tests?)?", won["sel"].strip(), re.I))  # "Draw in Bangladesh test" is the draw, not a team
         pick = {"kind": "fancy", "team": "" if draw else _clean(won["sel"]), "inn": 0,
                 "market": "match_draw" if draw else "match_winner", "side": "over" if back else "under", "line": 0.5,
                 **stake_bits, "action": "back" if back else "lay", **match_bits}

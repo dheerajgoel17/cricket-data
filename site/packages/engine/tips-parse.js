@@ -238,14 +238,14 @@ export function parseTipText(text) {
     ?? /^(?<act>backed|backing|laid|laying)(?:\s+(?:again|more))?\s+(?<sel>[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)(?:\s+(?:again|more))?\s+(?:(?:@|at\b)\s*)?(?<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])/i.exec(first)?.groups;
   if (!pick && won && !/\b(?:to\s+score|total|runs?|overs?)\b/i.test(first)) {
     const back = won.act.toLowerCase().startsWith("back");
-    const draw = won.sel.toLowerCase() === "draw";
+    const draw = /^draw(?:\s+in\s+[A-Za-z .&'-]+?\s+tests?)?$/i.test(won.sel.trim());
     pick = {
       kind: "fancy", team: draw ? "" : cleanName(won.sel), inn: 0, market: draw ? "match_draw" : "match_winner",
       side: back ? "over" : "under", line: 0.5, ...stakeBits, action: back ? "back" : "lay",
       odds: extractOdds(`@ ${won.odds}`) ?? 1.85, ...matchBits,
     };
   }
-  const mtotal = /\btotal\s+(?:match\s+)?(?<stat>boundaries|fours|sixes|impact\s+overs)\s*[:–—-]?\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups ?? /\btotal\s+(?:match\s+)?(?<stat>runs)\s+(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no)\b/i.exec(raw)?.groups;
+  const mtotal = /\btotal\s+(?:match\s+)?(?<stat>boundaries|fours|sixes|impact\s+overs|overs)\s*[:–—-]?\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups ?? /\btotal\s+(?:match\s+)?(?<stat>runs)\s+(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no)\b/i.exec(raw)?.groups;
   if (!pick && mtotal) {
     const mside = (mtotal.side ?? mtotal.xside).toLowerCase();
     pick = {

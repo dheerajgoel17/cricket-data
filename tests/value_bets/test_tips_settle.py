@@ -467,3 +467,18 @@ def test_whole_team_names_and_repeated_fixtures_for_match_winner():
              {"date": "2026-11-30", "team_a": "West Indies A", "team_b": "England A", "result": "win", "winner": "England A", "gender": "male"}]
     laid = _winner_tip("West Indies A LAID AT 1.8", market="match_winner", team="West Indies A", side="under", action="lay", odds=1.8, units=1)
     assert settle_one(laid, [], twice)["status"] == "won"  # England A won both: the lay won whichever one it was
+
+
+def test_total_match_overs_counts_legal_balls_and_boundary_at_315():
+    test = {**MATCH, "match_type": "Test", "team_a": "South Africa", "team_b": "Bangladesh", "result": "win", "winner": "South Africa"}
+
+    def total(balls):
+        return {"innings": [innings("South Africa", 400, balls=balls // 2, wkts=10), innings("Bangladesh", 200, balls=balls - balls // 2, wkts=10)],
+                "fmt": 2, "overs": 0, "bpo": 6, "winner": "South Africa", "res": 0, "dls": 0, "days": 5}
+    under = {**TIP, "market": "match_total_overs", "text": "SA v BAN 1st Test Total Match Overs 315 Not", "line": 314.5, "side": "under", "team": "", "match_a": "South Africa", "match_b": "Bangladesh"}
+    got = settle_one(under, [], [test], scorecard=lambda _: total(1695))  # 282 overs 3 balls
+    assert (got["result_value"], got["status"]) == (282, "won")
+    assert settle_one(under, [], [test], scorecard=lambda _: total(1889))["status"] == "won"  # 314 overs 5 balls is still under 315
+    assert settle_one(under, [], [test], scorecard=lambda _: total(1890))["status"] == "lost"  # exactly 315 overs
+    over = {**under, "side": "over", "text": "Total Match Overs 315 Yes"}
+    assert settle_one(over, [], [test], scorecard=lambda _: total(1890))["status"] == "won"
