@@ -73,5 +73,15 @@
   "edge": 0.0947,
   "start_utc": "2026-12-01T08:00:00Z",
   "alerted_at": "2026-11-30T20:33:24.025114+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-01|bowler_wickets||Taskin Ahmed over 1.5|1.5|over": {
+  "edge": 0.0888,
+  "start_utc": "2026-12-01T08:00:00Z",
+  "alerted_at": "2026-11-30T23:34:56.133888+00:00"
+ },
+ "male|Gulf Giants|Sharjah Warriorz|2026-12-01|bowler_wickets||Richard Gleeson over 1.5|1.5|over": {
+  "edge": 0.1034,
+  "start_utc": "2026-12-01T14:30:00Z",
+  "alerted_at": "2026-11-30T23:34:56.133888+00:00"
  }
 }
