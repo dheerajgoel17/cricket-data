@@ -135,13 +135,13 @@ def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) 
     """A channel's team code (AUS, SA, AS W) against a full side name by initials. Leading letters (IND for
     India, but also Indonesia) are accepted only when a #AAAvBBB tag confirms the opponent (prefix=True)."""
     name = name.strip()
-    if re.fullmatch(r"[A-Za-z]{2,4} A", name):
+    if re.fullmatch(r"[A-Za-z]{2,4} ?(?:A|U\d{2})", name):
         name = name.upper()  # "PAk A" is PAK A
-    if not re.fullmatch(r"[A-Z][A-Z ]{1,7}", name):
+    if not re.fullmatch(r"[A-Z][A-Z0-9 ]{1,8}", name):
         return False
-    young = re.fullmatch(r"([A-Z]{2,4}) A", name)  # IND A, PAK A, SL A: a national code and the A side
+    young = re.fullmatch(r"([A-Z]{2,4}) ?(A|U\d{2})", name)  # IND A, PAK A, BAN U19: a national code and its A or youth side
     if young and young[1] in _NATIONAL:
-        return archive.team_key(side) == archive.team_key(f"{_NATIONAL[young[1]]} A")
+        return archive.team_key(re.sub(r"\bunder[ -]?(\d{2})\b", r"U\1", side, flags=re.I)) == archive.team_key(f"{_NATIONAL[young[1]]} {young[2]}")
     code = re.sub(r"[^A-Z]", "", name.upper())
     words = [w for w in re.findall(r"[A-Za-z]+", side) if w.lower() not in ("women", "womens")]
     if not words:
@@ -182,7 +182,9 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
             and "".join(word[0] for word in re.findall(r"[A-Za-z]+", _WOMEN.sub("", s))).upper() == name
         ) or _code_hit(name, s, female, prefix)
     ]
-    return hits[0] if len(hits) == 1 else None
+    if len(hits) == 1:
+        return hits[0]
+    return _team_match(name[:-1], sides, female, prefix) if not hits and len(name) > 6 and name.upper().endswith("S") else None  # THUNDERS for Thunder
 
 
 def _test_days(tip: dict) -> set[str]:
@@ -275,7 +277,7 @@ def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, pl
         side = _team_match(team, sides, female, prefix) if team else None
         if len(keys) == 2:
             codes = all(re.fullmatch(r"[A-Z][A-Z ]{1,7}", n or "") for n in (a, b))  # a header like "ADKR vs GG"
-            resolved_codes = codes and len({_team_match(n, sides, female, prefix=True) for n in (a, b)} - {None}) == 2
+            resolved_codes = (codes or all(len(n or "") >= 4 for n in (a, b))) and len({_team_match(n, sides, female, prefix=True) for n in (a, b)} - {None}) == 2  # ADKR vs GG, or HOBART vs RENEGADES
             if (any(_WOMEN.search(n) for n in (a, b)) and not female
                     or not (same_pair(keys, frozenset(archive.team_key(n) for n in sides)) or resolved_codes)):
                 continue
@@ -306,6 +308,11 @@ def _player(match: dict, name: str, pid: str) -> dict | None:
     rows = match.get("players") or []
     named = [p for p in rows if name and ledger._name_key(p.get("player", "")) == ledger._name_key(name)]
     hits = [p for p in rows if pid and p.get("player_id") == pid] or named
+    if not hits and name:  # "Nicola Carey" for "NJ Carey": the surname and the first initial, when that is one player in the match
+        words = name.split()
+        initial = words[0][:1].upper()
+        hits = [p for p in rows if len(words) > 1 and (p.get("player") or "").split()[-1:] == words[-1:]
+                and len((p.get("player") or "").split()) > 1 and (p["player"].split()[0] or "")[:1].upper() == initial]
     return hits[0] if len(hits) == 1 else None
 
 
@@ -609,7 +616,14 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             if side := _team_match(tip.get("team") or "", (m["team_a"], m["team_b"]), m.get("gender") == "female", prefix=True):
                 hits = [(m, side, None)]
         if wmarket == "match_winner":  # a code like AUS carries no women's tag unless the channel wrote one
-            hits = [h for h in hits if bool(_WOMEN.search(tip.get("team") or "")) == (h[0].get("gender") == "female")]
+            team_w = bool(_WOMEN.search(tip.get("team") or "") or re.fullmatch(r"(?:[A-Z]{2,4})W", tip.get("team") or "") and (tip.get("team") or "")[:-1] in _NATIONAL)  # PAKW
+            same_gender = [h for h in hits if team_w == (h[0].get("gender") == "female")]
+            full_name = len(tip.get("team") or "") >= 6 and not team_w  # RENEGADES is a whole name, so a women's match it alone fits is that match (a short code like AUS stays the men's)
+            hits = same_gender or (hits if full_name and len({h[0].get("gender") for h in hits}) == 1 else [])
+        if len(hits) > 1 and all(h[0].get("result") == "win" for h in hits):  # the same two sides on two days: a winner both times is still the winner
+            winners = {archive.team_key(h[0].get("winner")) for h in hits}
+            if len(winners) == 1:
+                hits = hits[:1]
         tied = len(hits) == 1 and wmarket == "match_winner" and hits[0][0].get("result") == "tie" and (
             hits[0][0].get("match_type") in _TWO_WAY_FORMATS
         )

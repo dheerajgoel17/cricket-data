@@ -443,3 +443,27 @@ def test_tied_two_way_match_voids_team_winner_and_any_prior_cashout():
         assert (patch["status"], patch["pnl_u"], patch["result_value"]) == ("void", 0, None)
     assert settle_one(tip, [], [{**tied, "match_type": "Test"}], cashout=True) is None
     assert settle_one(tip, [], [{**tied, "result": "win", "winner": "South"}], cashout=True) is None
+
+
+def test_player_performance_bet_settles_from_points_with_a_name_given_in_full():
+    from value_bets.tips_parse import announced_bundle
+    post = "PREMATCH BET FOR HOBARTvsRENEGADES:-\n\n● Nicola Carey PP 40.5 YES\nHALF STAKE\n\nShe bats, bowls and fields."
+    (pick,) = announced_bundle(post)
+    assert (pick["player_name"], pick["stat"], pick["side"], pick["line"], pick["units"]) == ("Nicola Carey", "points", "over", 40.5, 0.5)
+    match = {"date": DAY, "team_a": "Hobart Hurricanes", "team_b": "Melbourne Renegades", "result": "win", "winner": "Melbourne Renegades", "gender": "female",
+             "players": [{"player": "NJ Carey", "points": "102", "runs": "62", "wickets": "2"}, {"player": "NM Hancock", "points": "10"}]}
+    tip = {"kind": "prop", "posted_at": f"{DAY}T04:00:00Z", "side": "over", "line": 40.5, "odds": 1.85, "units": 0.5, "action": "back", "text": post, **{k: pick[k] for k in ("player_name", "stat", "match_a", "match_b")}}
+    got = settle_one(tip, [], [match])
+    assert (got["result_value"], got["status"], got["pnl_u"]) == (102, "won", 0.425)  # 62 runs + 2 wickets x 20, half a unit at 1.85
+    assert settle_one({**tip, "player_name": "Nina Smith"}, [], [match]) is None  # nobody of that name in the match
+
+
+def test_whole_team_names_and_repeated_fixtures_for_match_winner():
+    women = {"date": DAY, "team_a": "Hobart Hurricanes", "team_b": "Melbourne Renegades", "result": "win", "winner": "Melbourne Renegades", "gender": "female"}
+    lay = _winner_tip("RENEGADES LAID AT 1.38 2 STAKES", market="match_winner", team="RENEGADES", side="under", action="lay", odds=1.38, units=2)
+    assert settle_one(lay, [], [women])["status"] == "lost"  # a whole name that only the women's match fits is that match
+    assert settle_one(_winner_tip("AUS Backed @ 2.0", market="match_winner", team="AUS", odds=2.0), [], [{**women, "team_a": "Australia", "team_b": "England"}]) is None  # a short code is the men's
+    twice = [{"date": DAY, "team_a": "West Indies A", "team_b": "England A", "result": "win", "winner": "England A", "gender": "male"},
+             {"date": "2026-11-30", "team_a": "West Indies A", "team_b": "England A", "result": "win", "winner": "England A", "gender": "male"}]
+    laid = _winner_tip("West Indies A LAID AT 1.8", market="match_winner", team="West Indies A", side="under", action="lay", odds=1.8, units=1)
+    assert settle_one(laid, [], twice)["status"] == "won"  # England A won both: the lay won whichever one it was

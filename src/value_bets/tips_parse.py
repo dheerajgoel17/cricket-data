@@ -77,9 +77,12 @@ _BOWLER_DOTS = re.compile(
 )
 _SERIES_TAIL = re.compile(r"\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$", re.I)
 _WINNER = re.compile(
-    r"^(?P<sel>draw|[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)\s+(?P<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*"
+    r"^(?P<sel>draw|(?!(?:will|i|we|you|may|might|should|would)\b)[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)\s+(?P<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*"
     r"(?:(?:@|at\b)\s*)?(?P<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])", re.I,
 )
+_PP = re.compile(
+    r"^(?P<name>[A-Za-z][A-Za-z .'-]{1,40}?)\s+PP\s+(?P<line>\d+(?:\.\d+)?)\s*(?P<side>yes|not|no|over|under)\b", re.I,
+)  # "Nicola Carey PP 40.5 YES": player performance points (1 a run, 20 a wicket, 10 a catch, 25 a stumping)
 _FANCY_NAME = re.compile(r"\b(total|team|innings|fancy|session|overs?)\b", re.I)
 _RESULTISH = re.compile(
     r"\b(won|wins|winning|lost|loss|lose|losing|done|booked|cashed?\s*out|"
@@ -334,6 +337,11 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": team, "market": market, "inn": innings,
                 "side": "over" if side in ("over", "yes") else "under", "line": _half(side, float(runline["line"])),
                 **stake_bits, **match_bits}
+    pp = _PP.match(re.sub(r"^[^A-Za-z0-9]+", "", raw))
+    if not pick and pp:
+        side = pp["side"].lower()
+        pick = {"kind": "prop", "player_name": _clean(pp["name"]), "stat": "points", "side": "over" if side in ("over", "yes") else "under",
+                "line": _half(side, float(pp["line"])), **stake_bits, **match_bits}
     labelled = _TEAM_MARKET.match(raw)
     if not pick and labelled:
         overs = int(labelled["overs"] or 0)
@@ -446,7 +454,7 @@ def announced_bundle(text: str) -> list[dict[str, Any]]:
         return slip_picks(text)
     heading, _, body = text.partition("\n")
     sides = _COMPACT_VS.search(heading)
-    if not sides or not re.match(r"^pre[ -]?match bets for\b", heading.strip(), re.I) or is_personal_slip(text):
+    if not sides or not re.match(r"^pre[ -]?match bet(?:s|a)?\s+for\b", heading.strip(), re.I) or is_personal_slip(text):
         return []
     fixture = {"match_a": sides[1], "match_b": sides[2]}
     units = 0.5 if re.search(r"\bhalf stakes?\b", body, re.I) else _extract_units(body)
@@ -465,7 +473,7 @@ def announced_bundle(text: str) -> list[dict[str, Any]]:
     # Keep the existing id on the same selection when a replay adds the other announced picks.
     original = parse_tip_text(text) or {}
     picks.sort(key=lambda p: not all(p.get(key) == original.get(key) for key in ("market", "side", "line")))
-    return picks if len(picks) > 1 else []
+    return picks if len(picks) > 1 or (picks and picks[0].get("stat") == "points") else []
 
 
 _SLIP_FOURS = re.compile(
