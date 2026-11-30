@@ -963,7 +963,7 @@ def reread(tip: dict) -> dict[str, Any] | None:
     if unchanged and not sides and (not bundle or tip.get("units") == pick["units"]):
         return None
     return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": pick.get("units") or tip.get("units") or 1,
-            "odds": pick.get("odds") or tip.get("odds"), **sides}
+            "odds": tip.get("odds") or pick.get("odds"), **sides}
 
 
 def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data",

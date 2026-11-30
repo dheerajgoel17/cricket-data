@@ -510,3 +510,12 @@ def test_fall_of_wicket_runs_uses_the_score_at_that_wicket():
     assert (got["result_value"], got["status"], got["market"]) == (113, "won", "fow_4")
     assert settle_one({**tip, "line": 112.5}, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"
     assert settle_one({**tip, "team": "South", "text": "South Fall of 4 wicket Runs 115 Not"}, [], [MATCH], scorecard=lambda _: score)["status"] == "void"  # only two wickets fell
+
+
+def test_reread_keeps_the_odds_already_on_the_row():
+    from value_bets.tips_settle import reread
+
+    tip = {"id": "x:1", "status": "open", "kind": "fancy", "side": "over", "line": 64.5, "team": "ENG L", "market": "overs_10", "inn": 0, "odds": 2.0, "units": 1,
+           "text": "England A 10 Over Runs 65 Yes", "match_a": "England A", "match_b": "West Indies A"}
+    got = reread(tip)
+    assert got is None or got["odds"] == 2.0
