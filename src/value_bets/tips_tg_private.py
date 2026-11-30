@@ -42,6 +42,7 @@ async def _fetch_async(
     cursors: dict[str, int],
     *,
     since: datetime | None = None,
+    until: datetime | None = None,
     diagnostics: dict[str, str] | None = None,
     avatars: bool = True,
     audit: bool = False,
@@ -110,6 +111,8 @@ async def _fetch_async(
                     if since_utc and date and date < since_utc:
                         reached_since = True
                         break
+                    if until and (not date or date >= until):
+                        continue
                     if mid <= after:
                         continue
                     photo = bool(getattr(msg, "photo", None))
@@ -161,6 +164,7 @@ def fetch_private_channels(
     cursors: dict[str, int] | None = None,
     *,
     since: datetime | None = None,
+    until: datetime | None = None,
     diagnostics: dict[str, str] | None = None,
     avatars: bool = True,
     audit: bool = False,
@@ -170,4 +174,4 @@ def fetch_private_channels(
         if diagnostics is not None and channels:
             diagnostics["session"] = "missing_configuration"
         return []
-    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, diagnostics=diagnostics, avatars=avatars, audit=audit))
+    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, until=until, diagnostics=diagnostics, avatars=avatars, audit=audit))

@@ -12,6 +12,14 @@ on:
         description: "Backfill from UTC date (YYYY-MM-DD). Leave empty for incremental poll."
         required: false
         default: ""
+      groq_probe:
+        description: "Test the configured Groq audit model using synthetic examples only."
+        type: boolean
+        default: false
+      until:
+        description: "Exclusive end date or ISO timestamp for a read-only Telegram audit batch."
+        required: false
+        default: ""
       dry_run:
         description: "Report source coverage without publishing tips or advancing cursors."
         type: boolean
@@ -71,6 +79,9 @@ jobs:
         run: pip install -e ".[tips]"
       - name: Poll tipsters
         env:
+          TIPS_GROQ_PROBE: ${{ inputs.groq_probe }}
+          GROQ_API_KEY: ${{ inputs.groq_probe && secrets.GROQ_API_KEY || '' }}
+          TIPS_UNTIL: ${{ inputs.until }}
           TIPS_SINCE: ${{ inputs.since || '' }}
           TIPS_AI_AUDIT: ${{ inputs.ai_audit }}
           TIPS_AI_RECOVER: ${{ !inputs.ai_audit && vars.TIPS_AI_RECOVER == '1' && github.event_name != 'pull_request' && '1' || '' }}
@@ -81,15 +92,20 @@ jobs:
           TIPS_TIPSTER: ${{ inputs.tipster }}
           TIPS_DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
         run: |
+          if [ "$TIPS_GROQ_PROBE" = true ]; then
+            python -m value_bets.tips_audit
+            exit
+          fi
           args=()
           if [ "$TIPS_DRY_RUN" = true ]; then args+=(--dry-run); fi
           if [ "$TIPS_AI_AUDIT" = true ]; then args+=(--ai-audit); fi
           if [ "$TIPS_TELEGRAM_ONLY" = true ]; then args+=(--telegram-only); fi
           if [ -n "$TIPS_SINCE" ]; then args+=(--since "$TIPS_SINCE"); fi
           if [ -n "$TIPS_TIPSTER" ]; then args+=(--tipster "$TIPS_TIPSTER"); fi
+          if [ -n "$TIPS_UNTIL" ]; then args+=(--until "$TIPS_UNTIL"); fi
           python -m value_bets.tips_poll "${args[@]}"
       - name: Base archive cache date
-        if: ${{ github.event_name != 'pull_request' && !inputs.dry_run && !inputs.ai_audit && env.SUPABASE_SERVICE_KEY != '' }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.groq_probe && !inputs.dry_run && !inputs.ai_audit && env.SUPABASE_SERVICE_KEY != '' }}
         id: day
         run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - name: Restore Base archive
@@ -114,7 +130,7 @@ jobs:
             python -m value_bets.tips_settle
           fi
       - name: Commit poll cursors
-        if: ${{ github.event_name != 'pull_request' && !inputs.dry_run && !inputs.ai_audit }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.groq_probe && !inputs.dry_run && !inputs.ai_audit }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
