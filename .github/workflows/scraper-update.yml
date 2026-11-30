@@ -14,6 +14,9 @@ on:
       backfill_priority:
         description: "Comma-separated task-key prefixes to backfill first, e.g. 2025-12-18-Jharkhand"
         default: ""
+      provisional_days:
+        description: "How many days back to look for finished matches not yet saved (a manual catch-up of a gap; the schedule uses 7)"
+        default: "7"
       health_check:
         description: "Also run the sitemap health check (the daily run does; the scheduler Worker's 30-minute dispatches must not)"
         type: boolean
@@ -69,8 +72,9 @@ jobs:
           RAPIDAPI_CRICKET_KEY: ${{ secrets.RAPIDAPI_CRICKET_KEY }}
           BACKFILL_BATCH_SIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.backfill_batch_size || (github.event.schedule == '17 3 * * *' && '30' || '0') }}
           BACKFILL_PRIORITY: ${{ inputs.backfill_priority }}
+          PROVISIONAL_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.provisional_days || '7' }}
         run: |
-          cricket-data update --enable-scraper --provisional-days 7 \
+          cricket-data update --enable-scraper --provisional-days "$PROVISIONAL_DAYS" \
             --backfill-batch-size "$BACKFILL_BATCH_SIZE" \
             --backfill-priority "$BACKFILL_PRIORITY" 2>&1 | tee scraper_output.log
           echo "exit_code=${PIPESTATUS[0]}" >> $GITHUB_OUTPUT
