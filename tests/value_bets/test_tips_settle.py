@@ -499,3 +499,14 @@ def test_six_hitters_count_different_batters():
     assert settle_one(tip, [], [MATCH], scorecard=lambda _: score)["status"] == "won"
     assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**score, "six_hitters": 3})["status"] == "lost"
     assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**score, "six_hitters": None}) is None
+
+
+def test_fall_of_wicket_runs_uses_the_score_at_that_wicket():
+    north = {**innings("North Stars", 150), "fow": [10, 40, 90, 113, 140]}
+    short = {**innings("South", 60), "fow": [5, 20]}
+    tip = {**TIP, "market": "fow_4", "team": "North Stars", "text": "North Stars Fall of 4 wicket Runs 115 Not", "line": 114.5, "side": "under", "match_a": "North Stars", "match_b": "South"}
+    score = card(north, short)
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"], got["market"]) == (113, "won", "fow_4")
+    assert settle_one({**tip, "line": 112.5}, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"
+    assert settle_one({**tip, "team": "South", "text": "South Fall of 4 wicket Runs 115 Not"}, [], [MATCH], scorecard=lambda _: score)["status"] == "void"  # only two wickets fell

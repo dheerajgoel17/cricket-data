@@ -202,6 +202,8 @@ def _pick(tip: dict) -> tuple[str, str, int, int, bool]:
     market = str(tip.get("market") or "").lower()
     if tip.get("kind") == "fancy":
         key = market.removesuffix("_bf")
+        if fall := re.fullmatch(r"fow_(\d+)", key):
+            return tip.get("team") or "", f"fow{fall[1]}", int(tip.get("inn") or 0), 0, False
         session = re.fullmatch(r"overs_(\d+)", key)
         if key in _FANCY or session:
             return tip.get("team") or "", _FANCY.get(key, "runs"), int(tip.get("inn") or 0), int(session[1]) if session else 0, market.endswith("_bf")
@@ -333,6 +335,15 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         return None, False
     if bat_first and not inn and innings[0]["team"] != side:
         return None, True
+    if stat.startswith("fow"):  # the side's score when its nth wicket fell; an innings that ends with fewer wickets voids the market
+        rows = [i for i in innings if i["team"] == side]
+        rows = rows[inn - 1:inn] if inn else rows
+        if len(rows) != 1 or m.get("incomplete") or (m["fmt"] != 2 and not qualifies(m)):
+            return None, m["fmt"] != 2 and not qualifies(m)
+        fow, n = rows[0].get("fow"), int(stat[3:])
+        if fow is None:
+            return None, False
+        return (fow[n - 1], False) if len(fow) >= n else (None, True)
     if m["fmt"] == 2 and not inn and (overs or stat in ("fours", "sixes")):
         inn = 1 + min(day // 2, 1)  # no scope in a Test: the side's innings of the day it was posted (days 1-2 its first, day 3 on its second)
     rows = [i for i in innings if i["team"] == side]
@@ -523,6 +534,34 @@ def _six_hitters(doc: dict) -> int | None:
     return len(hitters) if balls else None
 
 
+def _fow_from_doc(doc: dict) -> list[list[int]]:
+    """Per innings (super overs left out), the team score after each wicket, from a ball-by-ball match file."""
+    out = []
+    for inn in doc.get("innings") or []:
+        if inn.get("super_over"):
+            continue
+        total, falls = 0, []
+        for over in inn.get("overs") or []:
+            for ball in over["deliveries"]:
+                total += ball["runs"]["total"]
+                falls.extend(total for _ in ball.get("wickets") or [])
+        out.append(falls)
+    return out
+
+
+def _fow_from_rows(rows: list[dict]) -> list[int] | None:
+    """The same from one innings' ball rows, using the score printed on every ball ("runs/wickets")."""
+    falls, seen = [], 0
+    try:
+        for b in sorted(rows, key=lambda x: int(x["seq"])):
+            runs, wkts = (int(x) for x in str(b["score"]).split("/"))
+            falls.extend(runs for _ in range(wkts - seen))
+            seen = max(seen, wkts)
+    except (KeyError, ValueError):
+        return None
+    return falls
+
+
 def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
     """Running score after each completed over, read from the official score printed on every ball. The same ball rows' own ``total`` can drift by a run or two; the printed
     score is what the scoreboard said, so it is used whenever the innings ends on the stated total."""
@@ -550,6 +589,10 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
             full["stand"] = _stand_json(doc)
             full["bowler_dots"] = _max_bowler_dots(doc)
             full["six_hitters"] = _six_hitters(doc)
+            falls = _fow_from_doc(doc)
+            if len(falls) == len(full["innings"]):
+                for row, fow in zip(full["innings"], falls, strict=True):
+                    row["fow"] = fow
         return full
     info = {"dates": [m["date"]], "teams": [m["team_a"], m["team_b"]],
             "event": m.get("event"), "match_type": m.get("match_type"),
@@ -575,6 +618,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
                 mine = [b for b in deliveries if str(b.get("innings")) == str(n + 1)]  # boundaries off the bat, counted ball by ball
                 official = _official_overs(mine, i["runs"], score["bpo"])
                 i["ov"], i["slack"] = (official, 0) if official and len(official) == len(t["ov"]) else (t["ov"], slack)
+                i["fow"] = _fow_from_rows(mine)
                 i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
         if score["fmt"] != 2 and m.get("players"):
             batters = [p for p in m["players"] if archive.team_key(p.get("team")) == archive.team_key(team)]
@@ -689,7 +733,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             day = (parse_ts(tip.get("posted_at")).date() - date.fromisoformat(match["date"])).days if parse_ts(tip.get("posted_at")) else 0
             value, voided = _fancy_value(score, side, stat, inn, overs, bat_first, max(day, 0), tip["line"])
             resolved = {"kind": "fancy", "team": side, "inn": inn, "player_id": None, "player_name": "", "stat": "",
-                        "market": (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if bat_first else "")}
+                        "market": tip["market"] if stat.startswith("fow") else (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if bat_first else "")}
     elif not hits and tip.get("kind") == "prop":
         candidates = _matches(tip, matches, index, "", player, pid)
         if len(candidates) == 1:
