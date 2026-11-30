@@ -43,6 +43,9 @@ def _media_kind(msg) -> dict[str, Any]:
         q = getattr(poll, "question", "")
         out["poll"] = {"q": getattr(q, "text", q), "answers": [getattr(getattr(a, "text", ""), "text", getattr(a, "text", "")) for a in poll.answers]}
     out["views"] = getattr(msg, "views", None)
+    out["raw"] = ascii(getattr(msg, "message", None) or "")[:200]
+    out["entities"] = [type(e).__name__ for e in getattr(msg, "entities", None) or []]
+    out["flags"] = {k: bool(getattr(msg, k, None)) for k in ("sticker", "gif", "video", "voice", "audio", "document", "web_preview", "contact", "geo", "dice", "game", "invoice", "venue", "forward")}
     return out
 
 
