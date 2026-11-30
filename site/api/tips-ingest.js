@@ -55,7 +55,7 @@ async function closeTip(db, update) {
       || !Number.isFinite(Date.parse(posted_at)) || (source === "telegram" && !shared && id.split(":").slice(0, -1).join(":") !==
         parent_id.split(":").slice(0, -1).join(":"))) return false;
   const filter = new URLSearchParams({ id: `eq.${parent_id}`, tipster_key: `eq.${tipster_key}`,
-    source: shared ? "in.(telegram,twitter)" : `eq.${source}`, status: "eq.open" });
+    source: shared ? "in.(telegram,twitter)" : `eq.${source}`, status: "in.(open,unsettled)" });
   const target = `${db.base}/rest/v1/tips?${filter}`;
   const headers = { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": "application/json" };
   const r = await fetch(`${target}&select=*&limit=1`, { headers });
@@ -64,22 +64,31 @@ async function closeTip(db, update) {
   if (!parent || !["prop", "fancy"].includes(parent.kind) || !(Date.parse(parent.posted_at) < Date.parse(posted_at))
       || !Number.isFinite(parent.units) || parent.units <= 0 || parent.odds < 1.01
       || extractOdds(parent.text || "") !== parent.odds) return false;
-  if (shared && parent.market === "match_winner") {
-    // An exit can quote the other side. Only use a named quote for the original selection.
-    const selection = /\b(?:at|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)(?=[^\w .'-]|$)/i.exec(update.text.split("\n")[0]);
-    const fold = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-    if (selection && fold(selection[1]) !== fold(parent.team)) return false;
-  }
-
+  const firstLine = update.text.split("\n")[0];
+  const selection = /(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)(?=[^\w .'-]|$)/i.exec(firstLine);
+  const fold = (name) => String(name || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+  const outcomeMarket = ["match_winner", "match_draw"].includes(parent.market);
+  const entrySelection = parent.market === "match_draw" ? "draw" : parent.team;
+  const otherSelection = outcomeMarket && selection && fold(selection[1]) !== fold(entrySelection);
+  const opponent = parent.market === "match_winner" && otherSelection && fold(selection[1]) === fold(update.opponent_quote);
   const ratio = parent.odds / odds;
-  const value = parent.action === "lay" ? (parent.units / (parent.odds - 1)) * (1 - ratio) : parent.units * (ratio - 1);
+  // Lay the opponent to close an original lay, or back the opponent to close an original back.
+  // These balance the two outcomes of the fixture that the poller verified.
+  const value = parent.action === "lay"
+    ? (opponent ? parent.units * (ratio / (parent.odds - 1) - 1) : (parent.units / (parent.odds - 1)) * (1 - ratio))
+    : (opponent ? parent.units * (parent.odds - 1 - ratio) : parent.units * (ratio - 1));
   const pnl_u = Math.round(value * 10000) / 10000;
+  const description = firstLine.split(/\d+\.\d+/)[0];
+  const inconsistent = (/\bgreen(?:ed|ing)?\b/i.test(description) && pnl_u < 0) ||
+    (/\bred(?:ded|ding)?\s+out\b/i.test(description) && pnl_u > 0);
+  const ambiguous = (otherSelection && !opponent) || ((shared || outcomeMarket) && inconsistent);
   await upsertRows(db, "tips", [cashoutRow(update, parent_id)], "id", "ignore-duplicates");
+  const result = ambiguous ? { status: "unsettled", pnl_u: null, result_value: null, settled_at: null } :
+    { status: pnl_u > 0 ? "won" : pnl_u < 0 ? "lost" : "push", pnl_u, result_value: null, settled_at: posted_at };
   const patch = await fetch(target, { method: "PATCH", headers: { ...headers, Prefer: "return=representation" },
-    body: JSON.stringify({ status: pnl_u > 0 ? "won" : pnl_u < 0 ? "lost" : "push", pnl_u,
-      result_value: null, settled_at: posted_at }) });
+    body: JSON.stringify(result) });
   if (!patch.ok) throw new Error(`apply cash-out HTTP ${patch.status}`);
-  return (await patch.json()).length > 0;
+  return !ambiguous && (await patch.json()).length > 0;
 }
 
 function one(raw) {
@@ -109,7 +118,7 @@ export async function ingestTips(items, db = sb()) {
         continue;
       }
       cashouts.push({ id, parent_id, source, tipster_key, posted_at, text, url: String(raw.url || "").slice(0, 1000),
-        odds: cashoutOdds(text) });
+        odds: cashoutOdds(text), opponent_quote: String(raw.opponent_quote || "").slice(0, 120) });
       if (!cashoutTipsters.has(tipster_key)) {
         cashoutTipsters.set(tipster_key, { tipster_key, name: String(raw.tipster_name || tipster_key),
           sources: [source], last_seen_at: now });

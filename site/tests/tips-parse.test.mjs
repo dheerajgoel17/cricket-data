@@ -206,3 +206,12 @@ test("explicit line and stake phrasing matches the poller", () => {
   assert.deepEqual([over.market, over.side, over.line, over.intent], ["match_total_highest_over", "under", 17.5, "tip"]);
   assert.equal(parseTipText("Total match fours 48 Not 1.7 units\nBatting won't be easy.").intent, "tip");
 });
+
+test("stakes on a separate line from a session comment are not a receipt", () => {
+  const tip = parseTipText("Haryana laid at 1.55\n1.5 stakes\n\n6 over 71 is a joke here.");
+  assert.deepEqual([tip.intent, tip.odds, tip.units], ["tip", 1.55, 1.5]);
+});
+
+test("redding out is a quoted exit", () => {
+  assert.equal(cashoutOdds("Redding out at 1.10 Lions"), 1.1);
+});
