@@ -1,27 +1,27 @@
 {
- "generated_at_utc": "2026-11-30T11:30:41Z",
- "generated_at_ist": "2026-11-30 17:00 IST",
- "runtime_secs": 118.1,
+ "generated_at_utc": "2026-11-30T12:05:58Z",
+ "generated_at_ist": "2026-11-30 17:35 IST",
+ "runtime_secs": 97.1,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-11-30",
-  "commit": "01fbfe0e99"
+  "commit": "c97f0ad598"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 1580,
-   "secs": 1.0
+   "rows": 1605,
+   "secs": 0.1
   },
   "smarkets": {
    "status": "ok",
    "rows": 209,
-   "secs": 1.6
+   "secs": 0.8
   },
   "feedg": {
    "status": "error",
    "reason": "HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
-   "secs": 2.4
+   "secs": 1.7
   },
   "feedj": {
    "status": "skipped",
@@ -30,41 +30,41 @@
   "feedl": {
    "status": "ok",
    "rows": 470,
-   "secs": 6.1,
+   "secs": 5.1,
    "events": 10
   },
   "feedk": {
    "status": "ok",
    "rows": 205,
-   "secs": 14.1,
+   "secs": 13.5,
    "events": 5
   },
   "feede": {
    "status": "ok",
    "rows": 210,
-   "secs": 21.0,
+   "secs": 20.9,
    "events": 8
   },
   "feedf": {
    "status": "ok",
-   "rows": 396,
-   "secs": 32.8,
+   "rows": 404,
+   "secs": 31.9,
    "events": 5
-  },
-  "feedi": {
-   "status": "ok",
-   "rows": 1211,
-   "secs": 67.1,
-   "events": 17
   },
   "feedh": {
    "status": "ok",
-   "rows": 797,
-   "secs": 74.1,
+   "rows": 809,
+   "secs": 65.4,
    "events": 19
+  },
+  "feedi": {
+   "status": "ok",
+   "rows": 1183,
+   "secs": 66.6,
+   "events": 17
   }
  },
- "snapshot": "odds_20261130T113041Z.jsonl.gz",
+ "snapshot": "odds_20261130T120558Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -147,16 +147,16 @@
  },
  "stats": {
   "events_in_window": 15,
-  "rows_in_window": 5037,
-  "selections_with_model": 2141,
-  "selections_with_market_fair": 2347,
-  "markets_in_window": 310,
+  "rows_in_window": 5066,
+  "selections_with_model": 2161,
+  "selections_with_market_fair": 2364,
+  "markets_in_window": 311,
   "value_bets": 11,
   "dropped_by_filter": {
-   "model_market_gap": 1225,
-   "odds_range": 116,
-   "policy_max_odds": 6,
-   "model_only_no_market": 162,
+   "model_market_gap": 1195,
+   "odds_range": 134,
+   "policy_max_odds": 7,
+   "model_only_no_market": 164,
    "model_disagrees": 6,
    "loose_name_match": 2,
    "policy_min_edge": 6,
@@ -164,47 +164,47 @@
    "market_disabled": 4
   },
   "suspect_edges": 0,
-  "innings_milestones_unmodelled": 16,
+  "innings_milestones_unmodelled": 0,
   "model_vs_market": {
    "top_batter_team": {
     "n_prices": 490,
     "mean_model_p": 0.037,
     "mean_market_p": 0.059,
-    "mean_logit_diff_model_minus_market": -0.031,
-    "mean_abs_logit_diff": 0.883,
-    "corr": 0.757
+    "mean_logit_diff_model_minus_market": -0.024,
+    "mean_abs_logit_diff": 0.873,
+    "corr": 0.76
    },
    "top_bowler_team": {
-    "n_prices": 249,
-    "mean_model_p": 0.103,
-    "mean_market_p": 0.097,
-    "mean_logit_diff_model_minus_market": 0.017,
-    "mean_abs_logit_diff": 0.357,
-    "corr": 0.6
+    "n_prices": 281,
+    "mean_model_p": 0.097,
+    "mean_market_p": 0.093,
+    "mean_logit_diff_model_minus_market": 0.003,
+    "mean_abs_logit_diff": 0.347,
+    "corr": 0.639
    },
    "batter_runs": {
-    "n_prices": 544,
+    "n_prices": 552,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.384,
-    "corr": 0.198
+    "mean_abs_logit_diff": 0.381,
+    "corr": 0.196
    },
    "batter_sixes": {
-    "n_prices": 161,
-    "mean_model_p": 0.501,
-    "mean_market_p": 0.501,
-    "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.399,
-    "corr": 0.654
+    "n_prices": 164,
+    "mean_model_p": 0.497,
+    "mean_market_p": 0.5,
+    "mean_logit_diff_model_minus_market": -0.013,
+    "mean_abs_logit_diff": 0.404,
+    "corr": 0.655
    },
    "batter_fours": {
-    "n_prices": 162,
-    "mean_model_p": 0.498,
-    "mean_market_p": 0.499,
-    "mean_logit_diff_model_minus_market": -0.003,
-    "mean_abs_logit_diff": 0.366,
-    "corr": 0.389
+    "n_prices": 165,
+    "mean_model_p": 0.496,
+    "mean_market_p": 0.5,
+    "mean_logit_diff_model_minus_market": -0.014,
+    "mean_abs_logit_diff": 0.37,
+    "corr": 0.379
    },
    "bowler_wickets": {
     "n_prices": 146,
@@ -215,11 +215,11 @@
     "corr": 0.907
    },
    "batter_milestone": {
-    "n_prices": 901,
+    "n_prices": 893,
     "mean_model_p": 0.425,
     "mean_market_p": 0.447,
-    "mean_logit_diff_model_minus_market": -0.153,
-    "mean_abs_logit_diff": 0.576,
+    "mean_logit_diff_model_minus_market": -0.154,
+    "mean_abs_logit_diff": 0.573,
     "corr": 0.982
    },
    "bowler_milestone": {
@@ -234,17 +234,17 @@
     "n_prices": 708,
     "mean_model_p": 0.014,
     "mean_market_p": 0.027,
-    "mean_logit_diff_model_minus_market": -0.456,
-    "mean_abs_logit_diff": 1.102,
-    "corr": 0.626
+    "mean_logit_diff_model_minus_market": -0.427,
+    "mean_abs_logit_diff": 1.11,
+    "corr": 0.623
    },
    "top_bowler_match": {
-    "n_prices": 523,
-    "mean_model_p": 0.031,
+    "n_prices": 525,
+    "mean_model_p": 0.035,
     "mean_market_p": 0.036,
-    "mean_logit_diff_model_minus_market": -0.305,
-    "mean_abs_logit_diff": 1.667,
-    "corr": 0.111
+    "mean_logit_diff_model_minus_market": -0.124,
+    "mean_abs_logit_diff": 1.634,
+    "corr": 0.11
    }
   }
  },
@@ -348,6 +348,7 @@
    ],
    "sources": [
     "feede_lb",
+    "feedf_f",
     "feedf_p",
     "feedh_d",
     "feedi_d",
@@ -888,7 +889,7 @@
    "kelly_quarter_stake_pct": 0.47,
    "n_sources": 3,
    "confidence": "medium",
-   "why": "Model 22% vs market 23% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.1; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%; weather: cloud cover 72%",
+   "why": "Model 22% vs market 23% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.1; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%",
    "notes": "3 market source(s) for fair price; model 0.224 vs market 0.227; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)",
    "model_detail": {
     "n_eff": 100.1,
@@ -905,8 +906,8 @@
    "weather": {
     "rain_prob_max_pct": 0,
     "rain_mm_in_window": 0.0,
-    "humidity_pct": 66,
-    "cloud_pct": 72,
+    "humidity_pct": 67,
+    "cloud_pct": 54,
     "source": "Open-Meteo forecast"
    }
   },
@@ -1115,6 +1116,7 @@
   "B Berry",
   "B McKinney",
   "Bonnie Berry",
+  "Brevis",
   "C Harrison",
   "Curtis Campher",
   "E Singh",
@@ -1175,7 +1177,6 @@
   "Ross Adair",
   "S Ashraf",
   "S Ranjane",
-  "SW Currie",
   "Salman Khan",
   "Sarmad Bhatti",
   "Scott Currie",
@@ -1193,6 +1194,7 @@
   "W Salamkheil",
   "Y Ali",
   "Yasir Ali",
+  "de Kock",
   "van Beek,Logan",
   "van Vuuren,Tiaan"
  ],
@@ -1552,13 +1554,6 @@
     "start": "2026-12-02T08:15:00Z"
    }
   ],
-  "SW Currie": [
-   {
-    "match": "Australia vs England",
-    "competition": "Australia v England - 5th T20 Match",
-    "start": "2026-12-02T08:15:00Z"
-   }
-  ],
   "A Tribe": [
    {
     "match": "Australia vs England",
@@ -1587,14 +1582,14 @@
     "start": "2026-12-01T08:10:00Z"
    },
    {
-    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
-    "competition": "Big Bash League. Women",
-    "start": "2026-12-01T08:10:00Z"
-   },
-   {
     "match": "Melbourne Renegades vs Brisbane Heat",
     "competition": " /  / ",
     "start": "2026-12-01T07:25:00Z"
+   },
+   {
+    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
+    "competition": "Big Bash League. Women",
+    "start": "2026-12-01T08:10:00Z"
    }
   ],
   "Lucy Hamilton": [
@@ -1616,14 +1611,14 @@
     "start": "2026-12-01T08:10:00Z"
    },
    {
-    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
-    "competition": "Big Bash League. Women",
-    "start": "2026-12-01T08:10:00Z"
-   },
-   {
     "match": "Melbourne Renegades vs Brisbane Heat",
     "competition": " /  / ",
     "start": "2026-12-01T07:25:00Z"
+   },
+   {
+    "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
+    "competition": "Big Bash League. Women",
+    "start": "2026-12-01T08:10:00Z"
    }
   ],
   "Scott Currie": [
@@ -1679,8 +1674,8 @@
    },
    {
     "match": "Sharjah Warriorz vs Gulf Giants",
-    "competition": "UAE. International League T20",
-    "start": "2026-12-01T14:30:00Z"
+    "competition": " /  / ",
+    "start": "2026-12-01T14:00:00Z"
    }
   ],
   "Curtis Campher": [
@@ -1696,8 +1691,8 @@
    },
    {
     "match": "Sharjah Warriorz vs Gulf Giants",
-    "competition": "UAE. International League T20",
-    "start": "2026-12-01T14:30:00Z"
+    "competition": " /  / ",
+    "start": "2026-12-01T14:00:00Z"
    }
   ],
   "Imran": [
@@ -1744,8 +1739,8 @@
    },
    {
     "match": "Sharjah Warriorz vs Gulf Giants",
-    "competition": "UAE. International League T20",
-    "start": "2026-12-01T14:30:00Z"
+    "competition": " /  / ",
+    "start": "2026-12-01T14:00:00Z"
    }
   ],
   "Tim Seifert": [
@@ -1755,27 +1750,6 @@
     "start": "2026-12-01T14:30:00Z"
    }
   ],
-  "W Salamkheil": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
-  "A Naseer": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
-  "M Nabi": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
   "J Rew": [
    {
     "match": "Sharjah vs Gulf Giants",
@@ -1783,14 +1757,7 @@
     "start": "2026-12-01T14:00:00Z"
    }
   ],
-  "G Linde": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
-  "S Ranjane": [
+  "PaulIan Walter": [
    {
     "match": "Sharjah vs Gulf Giants",
     "competition": "",
@@ -1804,7 +1771,35 @@
     "start": "2026-12-01T14:00:00Z"
    }
   ],
-  "PaulIan Walter": [
+  "A Naseer": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "S Ranjane": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "M Nabi": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "G Linde": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "W Salamkheil": [
    {
     "match": "Sharjah vs Gulf Giants",
     "competition": "",
@@ -1837,6 +1832,203 @@
     "match": "Sharjah Warriors vs Gulf Giants",
     "competition": "International League T20",
     "start": "2026-12-01T14:30:00Z"
+   }
+  ],
+  "de Kock": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": " /  / ",
+    "start": "2026-12-01T07:30:00Z"
+   }
+  ],
+  "Brevis": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": " /  / ",
+    "start": "2026-12-01T07:30:00Z"
+   }
+  ],
+  "Molineux": [
+   {
+    "match": "Melbourne Renegades vs Brisbane Heat",
+    "competition": " /  / ",
+    "start": "2026-12-01T07:25:00Z"
+   }
+  ],
+  "Knott": [
+   {
+    "match": "Melbourne Renegades vs Brisbane Heat",
+    "competition": " /  / ",
+    "start": "2026-12-01T07:25:00Z"
+   }
+  ],
+  "Redmayne": [
+   {
+    "match": "Melbourne Renegades vs Brisbane Heat",
+    "competition": " /  / ",
+    "start": "2026-12-01T07:25:00Z"
+   }
+  ],
+  "Khushdil Shah": [
+   {
+    "match": "Multan Region vs Fata Region",
+    "competition": " /  / ",
+    "start": "2026-12-01T04:30:00Z"
+   },
+   {
+    "match": "Multan Region vs FATA Region",
+    "competition": "Pakistan. Quaid e-Azam Trophy",
+    "start": "2026-12-01T04:30:00Z"
+   }
+  ],
+  "Salman Khan": [
+   {
+    "match": "Multan Region vs Fata Region",
+    "competition": " /  / ",
+    "start": "2026-12-01T04:30:00Z"
+   },
+   {
+    "match": "Multan Region vs FATA Region",
+    "competition": "Pakistan. Quaid e-Azam Trophy",
+    "start": "2026-12-01T04:30:00Z"
+   }
+  ],
+  "Usman Khan": [
+   {
+    "match": "Multan Region vs Fata Region",
+    "competition": " /  / ",
+    "start": "2026-12-01T04:30:00Z"
+   },
+   {
+    "match": "Multan Region vs FATA Region",
+    "competition": "Pakistan. Quaid e-Azam Trophy",
+    "start": "2026-12-01T04:30:00Z"
+   }
+  ],
+  "Hammad Khan": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Rohail Nazir": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Hasan Nawaz": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Shahid Islam": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Ali Shan": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Mohammad Shahid Khan": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Abdul Samad": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Sarmad Bhatti": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Sudais Ulfat": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Raja Hamza Waheed": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Ali Imran": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Azeem Bari": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Irfan Khan": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Atiq-ur Rehman": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Asim Ali": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Malik Abdul Rafay": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Faham Ul Haq": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": " /  / ",
+    "start": "2026-12-03T04:30:00Z"
+   }
+  ],
+  "Munro": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Mi Emirates",
+    "competition": " /  / ",
+    "start": "2026-11-30T14:00:00Z"
    }
   ],
   "Asa Tribe": [
@@ -1923,141 +2115,7 @@
     "start": "2026-12-01T14:30:00Z"
    }
   ],
-  "Khushdil Shah": [
-   {
-    "match": "Multan Region vs FATA Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T04:30:00Z"
-   },
-   {
-    "match": "Multan Region vs Fata Region",
-    "competition": " /  / ",
-    "start": "2026-12-01T04:30:00Z"
-   }
-  ],
-  "Usman Khan": [
-   {
-    "match": "Multan Region vs FATA Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T04:30:00Z"
-   },
-   {
-    "match": "Multan Region vs Fata Region",
-    "competition": " /  / ",
-    "start": "2026-12-01T04:30:00Z"
-   }
-  ],
-  "Salman Khan": [
-   {
-    "match": "Multan Region vs FATA Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T04:30:00Z"
-   },
-   {
-    "match": "Multan Region vs Fata Region",
-    "competition": " /  / ",
-    "start": "2026-12-01T04:30:00Z"
-   }
-  ],
-  "Ali Imran": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Sarmad Bhatti": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Asim Ali": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
   "Ateeq Ur Rehman": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Sudais Ulfat": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Faham Ul Haq": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Raja Hamza Waheed": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Azeem Bari": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Malik Abdul Rafay": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Ali Shan": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Mohammad Shahid Khan": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Shahid Islam": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Hammad Khan": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Abdul Samad": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": "Pakistan. Quaid e-Azam Trophy",
-    "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Rohail Nazir": [
    {
     "match": "Faisalabad Region vs Islamabad Region",
     "competition": "Pakistan. Quaid e-Azam Trophy",
@@ -2069,55 +2127,6 @@
     "match": "Faisalabad Region vs Islamabad Region",
     "competition": "Pakistan. Quaid e-Azam Trophy",
     "start": "2026-12-01T05:00:00Z"
-   }
-  ],
-  "Molineux": [
-   {
-    "match": "Melbourne Renegades vs Brisbane Heat",
-    "competition": " /  / ",
-    "start": "2026-12-01T07:25:00Z"
-   }
-  ],
-  "Knott": [
-   {
-    "match": "Melbourne Renegades vs Brisbane Heat",
-    "competition": " /  / ",
-    "start": "2026-12-01T07:25:00Z"
-   }
-  ],
-  "Redmayne": [
-   {
-    "match": "Melbourne Renegades vs Brisbane Heat",
-    "competition": " /  / ",
-    "start": "2026-12-01T07:25:00Z"
-   }
-  ],
-  "Hasan Nawaz": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": " /  / ",
-    "start": "2026-12-03T04:30:00Z"
-   }
-  ],
-  "Irfan Khan": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": " /  / ",
-    "start": "2026-12-03T04:30:00Z"
-   }
-  ],
-  "Atiq-ur Rehman": [
-   {
-    "match": "Faisalabad Region vs Islamabad Region",
-    "competition": " /  / ",
-    "start": "2026-12-03T04:30:00Z"
-   }
-  ],
-  "Munro": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Mi Emirates",
-    "competition": " /  / ",
-    "start": "2026-11-30T14:00:00Z"
    }
   ]
  },
@@ -2244,29 +2253,28 @@
   }
  },
  "log": [
-  "[17:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[17:00 IST] history: 24378 matches, last 2026-11-30, players 440363",
-  "[17:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1580, 'secs': 1.0}",
-  "[17:02 IST] source smarkets: {'status': 'ok', 'rows': 209, 'secs': 1.6}",
-  "[17:02 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 2.4}",
-  "[17:02 IST] source feedj: {'status': 'skipped', 'reason': 'Feed J listing HTTP 503'}",
-  "[17:02 IST] source feedl: {'status': 'ok', 'rows': 470, 'secs': 6.1, 'events': 10}",
-  "[17:02 IST] source feedk: {'status': 'ok', 'rows': 205, 'secs': 14.1, 'events': 5}",
-  "[17:02 IST] source feede: {'status': 'ok', 'rows': 210, 'secs': 21.0, 'events': 8}",
-  "[17:02 IST] source feedf: {'status': 'ok', 'rows': 396, 'secs': 32.8, 'events': 5}",
-  "[17:02 IST] source feedi: {'status': 'ok', 'rows': 1211, 'secs': 67.1, 'events': 17}",
-  "[17:02 IST] source feedh: {'status': 'ok', 'rows': 797, 'secs': 74.1, 'events': 19}",
-  "[17:02 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[17:02 IST] 73 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[17:02 IST] 32 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[17:02 IST] 16 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[17:02 IST] name map: Sharjah Warriors vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:30:00Z)",
-  "[17:02 IST] name map: Sharjah vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:00:00Z)",
-  "[17:02 IST] held back 8 player and 0 fancy lines first priced after their match started (not pre-match prices)",
-  "[17:02 IST] book lines: 413 player lines from 7 source(s)",
-  "[17:02 IST] 16 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[17:02 IST] weather: forecasts for 4 events, 0 failed",
-  "[17:02 IST] prop model: 1201 prop selections modelled, 527 milestone ladder prices anchored to O/U",
-  "[17:02 IST] ledger upsert model: {'upserted': 11, 'skipped_settled': 0}"
+  "[17:35 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[17:36 IST] history: 24379 matches, last 2026-11-30, players 440385",
+  "[17:37 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1605, 'secs': 0.1}",
+  "[17:37 IST] source smarkets: {'status': 'ok', 'rows': 209, 'secs': 0.8}",
+  "[17:37 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.7}",
+  "[17:37 IST] source feedj: {'status': 'skipped', 'reason': 'Feed J listing HTTP 503'}",
+  "[17:37 IST] source feedl: {'status': 'ok', 'rows': 470, 'secs': 5.1, 'events': 10}",
+  "[17:37 IST] source feedk: {'status': 'ok', 'rows': 205, 'secs': 13.5, 'events': 5}",
+  "[17:37 IST] source feede: {'status': 'ok', 'rows': 210, 'secs': 20.9, 'events': 8}",
+  "[17:37 IST] source feedf: {'status': 'ok', 'rows': 404, 'secs': 31.9, 'events': 5}",
+  "[17:37 IST] source feedh: {'status': 'ok', 'rows': 809, 'secs': 65.4, 'events': 19}",
+  "[17:37 IST] source feedi: {'status': 'ok', 'rows': 1183, 'secs': 66.6, 'events': 17}",
+  "[17:37 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[17:37 IST] 84 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[17:37 IST] 4 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[17:37 IST] name map: Sharjah Warriors vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:30:00Z)",
+  "[17:37 IST] name map: Sharjah vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:00:00Z)",
+  "[17:37 IST] held back 2 player and 0 fancy lines first priced after their match started (not pre-match prices)",
+  "[17:37 IST] book lines: 416 player lines from 7 source(s)",
+  "[17:37 IST] 4 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[17:37 IST] weather: forecasts for 4 events, 0 failed",
+  "[17:37 IST] prop model: 1205 prop selections modelled, 527 milestone ladder prices anchored to O/U",
+  "[17:37 IST] ledger upsert model: {'upserted': 11, 'skipped_settled': 0}"
  ]
 }

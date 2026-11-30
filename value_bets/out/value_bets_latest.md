@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-11-30 17:00 IST
+# Cricket value bets - 2026-11-30 17:35 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1580 prices
+- **moviodds_bet365**: ok, 1605 prices
 - **smarkets**: ok, 209 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
 - **feedj**: skipped - Feed J listing HTTP 503
 - **feedl**: ok, 470 prices, 10 events
 - **feedk**: ok, 205 prices, 5 events
 - **feede**: ok, 210 prices, 8 events
-- **feedf**: ok, 396 prices, 5 events
-- **feedi**: ok, 1211 prices, 17 events
-- **feedh**: ok, 797 prices, 19 events
+- **feedf**: ok, 404 prices, 5 events
+- **feedh**: ok, 809 prices, 19 events
+- **feedi**: ok, 1183 prices, 17 events
 
-Matches starting in next 168h: **15**, markets priced: **310**, value bets: **11** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **15**, markets priced: **311**, value bets: **11** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -38,11 +38,11 @@ Matches starting in next 168h: **15**, markets priced: **310**, value bets: **11
 - **South Africa vs Bangladesh / Bowler Milestones / Shoriful Islam 2+ yes** - why: Model 40% vs market 25% for 2+ wkts; form 1.7 wkts/spell recency-weighted ODI (n_eff 14.6; last 5: 0, 2, 4, 0, 6), bowls in 94% of games, 8.3 overs/spell; vs South Africa: 4 spells avg 1.0. Notes: 1 market source(s) for fair price; model 0.398 vs market 0.252; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on moviodds_bet365 O/U 1.5 (de-vigged 0.269); price via unofficial Book A mirror - confirm on Book A before betting
 - **South Africa vs Bangladesh / To score 50 - Quinton de Kock / Quinton de Kock 50+ no** - why: Model 74% vs market 62% for 50+ runs; form 42.4 runs/inn recency-weighted ODI (n_eff 13.6; last 5: 0, 15, 14, 106, 8), bats in 96% of games played; at Buffalo Park, KuGumpo City: 2 inns avg 60.5; vs Bangladesh: 7 inns avg 79.7. Notes: 5 market source(s) for fair price; model 0.737 vs market 0.621; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **South Africa vs Bangladesh / G9182 batter_fours / Tristan Stubbs under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.2 fours/inn recency-weighted ODI (n_eff 8.4; last 5: 1, 1, 1, 2, 0), bats in 94% of games played; at Buffalo Park, KuGumpo City: 1 inns avg 0.0. Notes: 2 market source(s) for fair price; model 0.601 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules
-- **Gulf Giants vs Sharjah Warriorz / To score at least 50 Runs / James Vince 50+ yes** - why: Model 22% vs market 23% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.1; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%; weather: cloud cover 72%. Notes: 3 market source(s) for fair price; model 0.224 vs market 0.227; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)
+- **Gulf Giants vs Sharjah Warriorz / To score at least 50 Runs / James Vince 50+ yes** - why: Model 22% vs market 23% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.1; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%. Notes: 3 market source(s) for fair price; model 0.224 vs market 0.227; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)
 - **Australia vs England / Aneurin Donald To Score 50 / Aneurin Donald 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 29.5 runs/inn recency-weighted T20 (n_eff 36.0; last 5: 7, 32, 85, 10, 13), bats in 98% of games played; vs Australia: 4 inns avg 33.5. Notes: 5 market source(s) for fair price; model 0.216 vs market 0.241; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Australia vs England / G9182 batter_fours / Philip Salt under 2.5** - why: Model 61% vs market 46% for under 2.5 fours; form 2.7 fours/inn recency-weighted T20 (n_eff 91.0; last 5: 1, 0, 5, 0, 3), bats in 96% of games played; at Manuka Oval, Canberra: 1 inns avg 0.0; vs Australia: 7 inns avg 2.3; context adj: venue environment +3%, at this venue -4%. Notes: 2 market source(s) for fair price; model 0.609 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules
 - **Australia vs England / Batter Total Match Fours / PD Salt under 2.5** - why: Model 61% vs market 46% for under 2.5 fours; form 2.7 fours/inn recency-weighted T20 (n_eff 91.0; last 5: 1, 0, 5, 0, 3), bats in 96% of games played; at Manuka Oval, Canberra: 1 inns avg 0.0; vs Australia: 7 inns avg 2.3; context adj: venue environment +3%, at this venue -4%. Notes: 2 market source(s) for fair price; model 0.609 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
 
 Unmatched team names (add to mappings/teams.csv): Faisalabad Region (male)
 
-Runtime 118.1s. Snapshot: `odds_20261130T113041Z.jsonl.gz`
+Runtime 97.1s. Snapshot: `odds_20261130T120558Z.jsonl.gz`
