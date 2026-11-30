@@ -338,3 +338,19 @@ def test_first_innings_fancy_voids_on_dls_premium_uses_exchange_qualification():
     assert _match_total(full, "first_innings_runs_premium") == (134, False)
     full["innings"][1]["balls"] = 156
     assert _match_total(full, "first_innings_runs_premium") == (None, True)
+
+
+def test_opponent_quote_requires_one_verified_two_way_fixture():
+    from value_bets.tips_settle import is_cashout_opponent
+
+    tip = {"market": "match_winner", "team": "Adelaide Girls", "posted_at": "2026-11-29T06:36:01+00:00"}
+    match = {"match_id": "1", "date": "2026-11-29", "team_a": "Adelaide Strikers Women",
+             "team_b": "Hobart Hurricanes Women", "gender": "female", "match_type": "T20"}
+    assert is_cashout_opponent(tip, "Hobart", [match])
+    assert not is_cashout_opponent(tip, "Adelaide", [match])
+    assert not is_cashout_opponent(tip, "Perth", [match])
+    assert not is_cashout_opponent(tip, "Hobart", [{**match, "match_type": "Test"}])
+    assert not is_cashout_opponent(tip, "Hobart", [{**match, "gender": "male"}])
+    youth = {"market": "match_winner", "team": "India U19", "posted_at": "2026-11-08T08:00:00+00:00"}
+    odi = {**match, "date": "2026-11-08", "team_a": "India U19", "team_b": "Pakistan U19", "gender": "male", "match_type": "ODI"}
+    assert is_cashout_opponent(youth, "PAKU19", [odi])

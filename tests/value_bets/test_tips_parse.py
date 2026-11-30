@@ -217,3 +217,8 @@ def test_explicit_multiline_announcements_and_value_bets_variants():
     assert (session["market"], session["team"], session["line"]) == ("overs_10", "India", 45.5)
     assert parse_tip_text("Total match fours 48 Not 1.7 units\nBatting won't be easy.")["intent"] == "tip"
     assert parse_tip_text("Total match fours 48 Not 1.7 units\nLost by one.")["intent"] == "result_update"
+
+
+def test_stakes_before_commentary_number_does_not_read_like_receipt():
+    tip = parse_tip_text("Haryana laid at 1.55\n1.5 stakes\n\n6 over 71 is a joke here.")
+    assert (tip["intent"], tip["odds"], tip["units"]) == ("tip", 1.55, 1.5)

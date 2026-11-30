@@ -119,7 +119,7 @@ _RECAP = re.compile(
     r"(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|what you guys (?:done|did))\b", re.I,
 )
 _SLIP = re.compile(
-    r"\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes\s+(?:total|\d+)|"
+    r"\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes[ \t]+(?:total|\d+)|"
     r"\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost))\b", re.I,
 )
 

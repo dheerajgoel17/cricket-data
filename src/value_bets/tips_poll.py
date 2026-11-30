@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -74,6 +76,7 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
     # Chunk so the Worker stays under body + subrequest limits (batched tipster + tip upserts).
     picks = [tip for tip in tips if tip.get("pick")]
     updates = sorted((tip for tip in tips if not tip.get("pick")), key=lambda tip: tip["posted_at"])
+    _confirm_opponent_quotes(picks, updates)
     batches = [rows[i:i + size] for rows, size in ((picks, 40), (updates, 12)) for i in range(0, len(rows), size)]
     upserted = 0
     last: dict[str, Any] = {}
@@ -99,6 +102,49 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
     last["upserted_total"] = upserted
     last["chunks"] = len(batches)
     return last
+
+
+def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
+    from cricket_data.registry import pending_provisional
+    from cricket_data.store import Store
+
+    from .tips_settle import _match_days, _req, _sb, is_cashout_opponent
+
+    entries = {r["id"]: {**r, **r["pick"]} for r in picks}
+    candidates = []
+    creds = _sb()
+    for update in updates:
+        parent_id = update.get("parent_id")
+        selection = re.search(r"(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)", update["text"].split("\n")[0], re.I)
+        if not (parent_id and selection and tips_parse.cashout_odds(update["text"]) is not None):
+            continue
+        parent = entries.get(parent_id)
+        if not parent and creds:
+            base, key = creds
+            query = urllib.parse.urlencode({"id": f"eq.{parent_id}", "tipster_key": f"eq.{update['tipster_key']}", "limit": 1})
+            try:
+                code, body = _req("GET", f"{base}/rest/v1/tips?{query}", key)
+                if code == 200:
+                    parent = next(iter(json.loads(body)), None)
+            except (OSError, ValueError):
+                continue
+        if parent and parent.get("market") == "match_winner" and parent["tipster_key"] == update["tipster_key"]:
+            candidates.append((update, parent, selection[1].strip()))
+    if not candidates:
+        return
+    store = Store(ROOT / "data")
+    days = set().union(*(_match_days(p) | _match_days(p, ahead=True) for _, p, _ in candidates))
+    matches = [m for m in pending_provisional(store) if m["date"] in days]
+    for month in sorted({d[:7] for d in days}):
+        matches.extend(m for m in store.read("matches", month) if m["date"] in days)
+    schedule = store.root / "fixtures" / "upcoming.csv"
+    if schedule.is_file():
+        with schedule.open(encoding="utf-8", newline="") as f:
+            matches.extend({**m, "date": m["start_utc"][:10], "match_type": m["format"]} for m in csv.DictReader(f)
+                           if m["start_utc"][:10] in days)
+    for update, parent, quote in candidates:
+        if is_cashout_opponent(parent, quote, matches):
+            update["opponent_quote"] = quote
 
 
 def _payload(

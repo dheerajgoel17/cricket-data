@@ -165,7 +165,8 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     if youth := re.fullmatch(r"([A-Z]{2,4})\s*U19", name, re.I):
         country = _NATIONAL.get(youth[1].upper())
         if country:
-            hits = [s for s in sides if alike(country + " U19", s) and re.search(r"\bu(?:nder[ -]?)?19\b", s, re.I)]
+            hits = [s for s in sides if archive.team_key(re.sub(r"\bu(?:nder[ -]?)?19\b", "U19", s, flags=re.I))
+                    == archive.team_key(country + " U19")]
             return hits[0] if len(hits) == 1 else None
     name = _SPELLED.get(archive.team_key(name), name)
     key = archive.team_key(name)
@@ -213,6 +214,20 @@ def _match_days(tip: dict, ahead: bool = False) -> set[str]:
         return set()
     # The feed timestamps are UTC, while fixture dates may use the competition's local date.
     return {(stamp + timedelta(hours=h)).date().isoformat() for h in (-12, 0, 14)} if start else {(stamp + timedelta(hours=h)).date().isoformat() for h in ((24,) if ahead else (0, 5.5))}
+
+
+def is_cashout_opponent(tip: dict, quote: str, matches: list[dict]) -> bool:
+    """A reply names the other team in one verified limited-overs fixture."""
+    if tip.get("market") != "match_winner" or not tip.get("team") or not quote:
+        return False
+    hits = _matches(tip, matches, [], tip["team"], "", "")
+    eligible = []
+    for match, entry_side, _ in hits:
+        sides = match["team_a"], match["team_b"]
+        quote_side = _team_match(quote, sides, match.get("gender") == "female")
+        if quote_side and quote_side != entry_side:
+            eligible.append(match)
+    return len(eligible) == 1 and eligible[0]["match_type"] in ("T20", "IT20", "T20I", "ODI", "ODM", "List A", "T10", "Hundred", "O60")
 
 
 def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str) -> list[tuple[dict, str | None, dict | None]]:

@@ -44,7 +44,8 @@ test("a priced full cash-out closes only the linked earlier pick", async () => {
       { ...update, id: "tg:c:4", parent_id: "" }], db);
     assert.deepEqual(result.accepted, ["tg:c:2"]);
     assert.equal(result.skipped.length, 2);
-    assert.match(calls[1].url, /tipster_key=eq.a.*status=eq.open/);
+    assert.equal(new URL(calls[1].url).searchParams.get("tipster_key"), "eq.a");
+    assert.equal(new URL(calls[1].url).searchParams.get("status"), "in.(open,unsettled)");
     assert.equal(JSON.parse(calls[2].body)[0].parent_id, "tg:c:1");
     assert.equal(JSON.parse(calls[2].body)[0].status, "unsettled");
     assert.deepEqual(JSON.parse(calls[3].body), {
@@ -96,7 +97,7 @@ test("each bet on a slip screenshot is saved although its text reads like a reca
   }
 });
 
-test("a Telegram reply to an X preview closes only a quote on the original selection", async () => {
+test("a Telegram reply to an X preview uses the verified exit selection", async () => {
   const db = { base: "https://example.invalid", key: "k" };
   const original = global.fetch;
   const patches = [];
@@ -119,6 +120,10 @@ test("a Telegram reply to an X preview closes only a quote on the original selec
     assert.deepEqual(result.accepted, ["tg:c:4"]);
     assert.deepEqual(patches.map((patch) => [patch.status, patch.pnl_u]),
       [["unsettled", null], ["unsettled", null], ["won", 0.3226]]);
+    const matched = await ingestTips([{ ...update, id: "tg:c:5", text: "Greening up at 1.22 Hobart",
+      opponent_quote: "Hobart" }], db);
+    assert.deepEqual(matched.accepted, ["tg:c:5"]);
+    assert.equal(patches.at(-1).pnl_u, 3.3651);
   } finally {
     global.fetch = original;
   }

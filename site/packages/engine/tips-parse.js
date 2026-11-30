@@ -136,7 +136,7 @@ export function cashoutOdds(text) {
 }
 
 const RECAP = /\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|personally|what you guys (?:done|did))\b/i;
-const SLIP = /\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes\s+(?:total|\d+)|\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost))\b/i;
+const SLIP = /\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes[ \t]+(?:total|\d+)|\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost))\b/i;
 
 /**
  * Classify post: tip (track), result_update (settle/patch existing only), commentary (skip).

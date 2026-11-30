@@ -55,7 +55,7 @@ async function closeTip(db, update) {
       || !Number.isFinite(Date.parse(posted_at)) || (source === "telegram" && !shared && id.split(":").slice(0, -1).join(":") !==
         parent_id.split(":").slice(0, -1).join(":"))) return false;
   const filter = new URLSearchParams({ id: `eq.${parent_id}`, tipster_key: `eq.${tipster_key}`,
-    source: shared ? "in.(telegram,twitter)" : `eq.${source}`, status: shared ? "in.(open,unsettled)" : "eq.open" });
+    source: shared ? "in.(telegram,twitter)" : `eq.${source}`, status: "in.(open,unsettled)" });
   const target = `${db.base}/rest/v1/tips?${filter}`;
   const headers = { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": "application/json" };
   const r = await fetch(`${target}&select=*&limit=1`, { headers });
@@ -64,14 +64,19 @@ async function closeTip(db, update) {
   if (!parent || !["prop", "fancy"].includes(parent.kind) || !(Date.parse(parent.posted_at) < Date.parse(posted_at))
       || !Number.isFinite(parent.units) || parent.units <= 0 || parent.odds < 1.01
       || extractOdds(parent.text || "") !== parent.odds) return false;
-  const ratio = parent.odds / odds;
-  const value = parent.action === "lay" ? (parent.units / (parent.odds - 1)) * (1 - ratio) : parent.units * (ratio - 1);
-  const pnl_u = Math.round(value * 10000) / 10000;
   const firstLine = update.text.split("\n")[0];
   const selection = /(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)(?=[^\w .'-]|$)/i.exec(firstLine);
   const fold = (name) => String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  // A green exit that computes a loss, or names the opposition, needs a verified price on the entry side.
-  const ambiguous = shared && ((parent.market === "match_winner" && selection && fold(selection[1]) !== fold(parent.team)) ||
+  const otherSelection = parent.market === "match_winner" && selection && fold(selection[1]) !== fold(parent.team);
+  const opponent = otherSelection && fold(selection[1]) === fold(update.opponent_quote);
+  const ratio = parent.odds / odds;
+  // Lay the opponent to close an original lay, or back the opponent to close an original back.
+  // These balance the two outcomes of the fixture that the poller verified.
+  const value = parent.action === "lay"
+    ? (opponent ? parent.units * (ratio / (parent.odds - 1) - 1) : (parent.units / (parent.odds - 1)) * (1 - ratio))
+    : (opponent ? parent.units * (parent.odds - 1 - ratio) : parent.units * (ratio - 1));
+  const pnl_u = Math.round(value * 10000) / 10000;
+  const ambiguous = (otherSelection && !opponent) || ((shared || parent.market === "match_winner") &&
     (/\bgreen(?:ed|ing)?\b/i.test(firstLine) && pnl_u < 0));
   await upsertRows(db, "tips", [cashoutRow(update, parent_id)], "id", "ignore-duplicates");
   const result = ambiguous ? { status: "unsettled", pnl_u: null, result_value: null, settled_at: null } :
@@ -109,7 +114,7 @@ export async function ingestTips(items, db = sb()) {
         continue;
       }
       cashouts.push({ id, parent_id, source, tipster_key, posted_at, text, url: String(raw.url || "").slice(0, 1000),
-        odds: cashoutOdds(text) });
+        odds: cashoutOdds(text), opponent_quote: String(raw.opponent_quote || "").slice(0, 120) });
       if (!cashoutTipsters.has(tipster_key)) {
         cashoutTipsters.set(tipster_key, { tipster_key, name: String(raw.tipster_name || tipster_key),
           sources: [source], last_seen_at: now });
