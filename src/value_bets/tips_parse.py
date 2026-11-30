@@ -52,6 +52,10 @@ _RUNLINE = re.compile(
 _IMAGE_TOTAL = re.compile(r"^Image market:\s*(first|second) innings - ([A-Za-z][A-Za-z .'-]{0,45}) total\s*$", re.M | re.I)
 _BUNDLE_TEAM_LINE = re.compile(r"^([A-Za-z][A-Za-z .'-]{1,35})\s+(\d+(?:\.\d+)?)\s+(yes|not|no|over|under)\b", re.I)
 
+_PSHIP = re.compile(
+    r"\bhighest\s+(?:pship|partnership)\s+balls?\s+"
+    r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@|])", re.I,
+)
 _BOWLER_RUNS = re.compile(
     r"\b(?:most|highest)\s+runs?\s+(?:given|conceded)\s+by\s+a\s+bowler\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
@@ -114,8 +118,18 @@ _SLIP = re.compile(
 )
 
 
-def is_personal_slip(text: str) -> bool:
+def is_slip(text: str) -> bool:
     return bool(_SLIP.search(_tip_caption(text)))
+
+
+_RESULTED = re.compile(r"\b(?:won|lost|you won|P&L)\b|[+-]\d[\d,]*\.\d{2}\b", re.I)
+
+
+def is_personal_slip(text: str) -> bool:
+    """A bookmaker slip that already has its result (WON / LOST, a P&L figure) or sits under a win recap: a record of a bet, not a new play. A slip with no result is the bet
+    itself (`slip_picks` reads it)."""
+    caption = _tip_caption(text)
+    return bool(_SLIP.search(caption) and (_RESULTED.search(caption) or _RECAP.search(caption)))
 
 
 _EXCHANGE_WORDS = ("yes", "no", "not")
@@ -227,7 +241,7 @@ def classify_tip_intent(raw: str, pick: dict[str, Any] | None) -> str:
     if not (pick and pick.get("kind") and pick.get("side") is not None and pick.get("line") is not None):
         return "commentary"
     caption = _tip_caption(raw)
-    return "result_update" if _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or _SLIP.search(caption) else "tip"
+    return "result_update" if _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or is_personal_slip(raw) else "tip"
 
 
 
@@ -300,6 +314,11 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": "", "market": "match_total_" + ("highest_over" if "highest" in mtotal["stat"].lower() else re.sub(r"\s+", "_", mtotal["stat"].lower())), "inn": 0,
                 "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(mtotal["line"] or mtotal["xline"])), **stake_bits, **match_bits}
+    pship = _PSHIP.search(raw)
+    if not pick and pship:
+        side = (pship["side"] or pship["xside"]).lower()
+        pick = {"kind": "fancy", "team": "", "market": "match_total_pship_balls", "inn": 0, "side": "over" if side in ("over", "o", "yes") else "under",
+                "line": _half(side, float(pship["line"] or pship["xline"])), **stake_bits, **match_bits}
     bowler = _BOWLER_RUNS.search(raw)
     if not pick and bowler:
         side = (bowler["side"] or bowler["xside"]).lower()
@@ -359,6 +378,8 @@ def tip_id_twitter(status_id: int | str) -> str:
 
 def announced_bundle(text: str) -> list[dict[str, Any]]:
     """Explicit bullet picks in a pre-match post. A paired team run line is batting-first only."""
+    if _SLIP.search(_tip_caption(text)) and not is_personal_slip(text):
+        return slip_picks(text)  # a bet slip: every bet on it is a play
     heading, _, body = text.partition("\n")
     sides = _COMPACT_VS.search(heading)
     if not sides or not re.match(r"^pre[ -]?match bets for\b", heading.strip(), re.I) or is_personal_slip(text):
@@ -381,3 +402,46 @@ def announced_bundle(text: str) -> list[dict[str, Any]]:
     original = parse_tip_text(text) or {}
     picks.sort(key=lambda p: not all(p.get(key) == original.get(key) for key in ("market", "side", "line")))
     return picks if len(picks) > 1 else []
+
+
+_SLIP_FOURS = re.compile(
+    r"(?P<inn>1\s*st|ist|[1l]|first|2\s*nd|second)\s*inn(?:ings)?\s*-\s*(?:P&L\s*)?(?P<team>[A-Za-z][A-Za-z .&']*?)\s+(?:Stakes\s+)?(?:P&L\s+)?"
+    r"Total\s+(?P<stat>Fours|Sixes)\s+(?P<side>Over|Under)\s+(?P<line>\d+(?:\.\d+)?)(?:[^A-Za-z]{0,60}?Odds:\s*(?P<odds>\d+(?:\.\d+)?))?", re.I,
+)
+_SLIP_SESSION = re.compile(
+    r"(?P<inn>[1Il2]|first|second)\s*inn(?:ings)?\s+overs\s+0\s+to\s+(?P<n>\d{1,3})\s*-\s*(?P<team>[A-Za-z][A-Za-z .&']*?)\s+total\s+"
+    r"(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)(?P<tail>.{0,120})", re.I,
+)
+
+
+def _slip_inn(token: str) -> int:
+    return 2 if token.lower().startswith(("2", "second")) else 1
+
+
+def slip_picks(text: str) -> list[dict[str, Any]]:
+    """Every bet on a bookmaker slip screenshot (OCR text): a team's 1st / 2nd innings total fours or sixes, a Test session line (overs 0 to N).
+    A slip lists several bets and the plain parser reads one, so this is tried first. The stake on a session slip (when the slip prints one) sets the units, 10,000 = 1."""
+    raw = re.sub(r"\s+", " ", text or "")
+    picks: list[dict[str, Any]] = []
+    seen: set = set()
+
+    def add(pick: dict[str, Any]) -> None:
+        key = (pick["team"].lower(), pick["market"], pick["inn"], pick["side"], pick["line"])
+        if key not in seen:
+            seen.add(key)
+            picks.append({**pick, "action": "back", "intent": "tip"})
+
+    for m in _SLIP_FOURS.finditer(raw):
+        stat = m["stat"].lower()
+        add({"kind": "fancy", "team": _clean(m["team"]), "market": f"team_total_{stat}", "inn": _slip_inn(m["inn"]), "side": m["side"].lower(),
+             "line": float(m["line"]), "units": 1.0, "odds": float(m["odds"]) if m["odds"] else 1.85})
+    for m in _SLIP_SESSION.finditer(raw):
+        tail = m["tail"]
+        odds = re.search(r"Total Odds\s+(\d+(?:\.\d+)?)", tail)
+        won = re.search(r"(?:You Won|Potential Win)\s+([\d.]+)", tail)
+        stake = re.search(r"Stake\s+([\d.]+)", tail)
+        o = float(odds[1]) if odds else 1.85
+        amount = float(won[1]) / o if won and odds else (float(stake[1]) if stake else 0.0)
+        add({"kind": "fancy", "team": _clean(m["team"]), "market": f"overs_{int(m['n'])}", "inn": _slip_inn(m["inn"]), "side": m["side"].lower(),
+             "line": float(m["line"]), "units": round(amount / _UNIT_AMOUNT, 2) if amount >= 1000 else 1.0, "odds": o})
+    return picks

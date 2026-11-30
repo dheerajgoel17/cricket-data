@@ -23,7 +23,7 @@ from cricket_site.parse import INN_LEN, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
 from . import archive, ledger
-from .tips_parse import announced_bundle, classify_tip_intent, is_personal_slip, parse_tip_text
+from .tips_parse import announced_bundle, classify_tip_intent, is_personal_slip, is_slip, parse_tip_text
 from .util import now_utc, parse_ts
 
 
@@ -406,6 +406,44 @@ def _draw_matches(tip: dict, matches: list[dict]) -> list[tuple[dict, str | None
     return hits
 
 
+def _stand(streaks: list[int], complete: bool) -> dict[str, Any]:
+    return {"max": max(streaks, default=0), "complete": complete}
+
+
+def _stand_rows(deliveries: list[dict], stated: list[dict]) -> dict[str, Any] | None:
+    """The longest stand in legal balls (a wicket ends it; the innings' last stand runs to its end), from a ball tape. Complete when every innings' legal balls equal the stated ones."""
+    if not deliveries:
+        return None
+    streaks, legal_by_inn = [], defaultdict(int)
+    run: dict[str, int] = defaultdict(int)
+    for b in sorted(deliveries, key=lambda x: (int(x["innings"]), int(x["seq"]))):
+        inn = str(b["innings"])
+        n = int(b.get("legal") or 0)
+        legal_by_inn[inn] += n
+        run[inn] += n
+        if str(b.get("wicket") or "0") not in ("", "0"):
+            streaks.append(run[inn])
+            run[inn] = 0
+    streaks += list(run.values())
+    return _stand(streaks, bool(stated) and all(legal_by_inn[str(k + 1)] == row["balls"] for k, row in enumerate(stated)))
+
+
+def _stand_json(doc: dict) -> dict[str, Any] | None:
+    """The same from a ball-by-ball match file (wides and no-balls are not legal balls)."""
+    streaks = []
+    for inn in doc.get("innings") or []:
+        run = 0
+        for over in inn.get("overs") or []:
+            for d in over.get("deliveries") or []:
+                extras = d.get("extras") or {}
+                run += 0 if "wides" in extras or "noballs" in extras else 1
+                if d.get("wickets"):
+                    streaks.append(run)
+                    run = 0
+        streaks.append(run)
+    return _stand(streaks, True) if streaks else None
+
+
 def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
     """Running score after each completed over, read from the official score printed on every ball. The same ball rows' own ``total`` can drift by a run or two; the printed
     score is what the scoreboard said, so it is used whenever the innings ends on the stated total."""
@@ -427,7 +465,11 @@ def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
 def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) -> dict | None:
     mid = m["match_id"]
     if base and f"{mid}.json" in base.NameToInfo:
-        return parse_match(mid, json.loads(base.read(f"{mid}.json")))
+        doc = json.loads(base.read(f"{mid}.json"))
+        full = parse_match(mid, doc)
+        if full:
+            full["stand"] = _stand_json(doc)
+        return full
     info = {"dates": [m["date"]], "teams": [m["team_a"], m["team_b"]],
             "event": m.get("event"), "match_type": m.get("match_type"),
             "outcome": {"winner": m.get("winner"), "result": m.get("result"),
@@ -460,6 +502,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         if i.get("f4") is None and tape_f4 is not None:  # the players' rows are the official count; the ball tape fills in when they are missing
             i["f4"], i["f6"] = tape_f4, tape_f6
         score["innings"].append(i)
+    score["stand"] = _stand_rows(deliveries, stated)
     if score["fmt"] != 2:
         if len(stated) != 2:
             return None
@@ -480,7 +523,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|impact_overs|highest_over|bowler_runs)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|impact_overs|highest_over|bowler_runs|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     total_market = mtotal[1] if mtotal else None
     if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium"):
         total_market = tip["market"]
@@ -523,7 +566,12 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
     if value is None and not wmarket and len(hits) == 1 and scorecard and hits[0][0].get("result") in ("win", "tie", "draw"):
         match, side, arc = hits[0]
         score = scorecard(match)
-        if mtotal and mtotal[1] == "bowler_runs":  # the most runs any one bowler conceded, from the players' rows
+        if mtotal and mtotal[1] == "pship_balls":  # settles the moment a stand reaches the line; a shorter one needs the whole tape
+            stand = (score or {}).get("stand")
+            if stand and (stand["max"] > tip["line"] or stand["complete"]):
+                value = stand["max"]
+            resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": tip["market"]}
+        elif mtotal and mtotal[1] == "bowler_runs":  # the most runs any one bowler conceded, from the players' rows
             conceded = [int(p["runs_conceded"]) for p in match.get("players") or [] if str(p.get("runs_conceded") or "").strip().isdigit()]
             if score and score.get("bowl"):
                 conceded = [b["rc"] for b in score["bowl"]]
@@ -723,6 +771,31 @@ def _live_body() -> dict | None:
         return None
 
 
+def list_recent(base: str, key: str, days: int = 10) -> list[dict[str, Any]]:
+    since = (now_utc() - timedelta(days=days)).isoformat()
+    url = f"{base}/rest/v1/tips?select=id,tipster_key,posted_at,kind,side,line,team,market,inn,text,status&kind=in.(prop,fancy)&posted_at=gte.{urllib.parse.quote(since, safe='')}&limit=2000"
+    code, body = _req("GET", url, key)
+    return json.loads(body) if code < 400 else []
+
+
+def duplicate_slips(open_tips: list[dict], recent: list[dict]) -> list[str]:
+    """Open bet slips that only show a bet the tipster already announced (same side, team, market, innings and line within three days): a receipt, not a second play."""
+    same = ("tipster_key", "side", "line", "team", "market", "inn")
+    out = []
+    for tip in open_tips:
+        if not is_slip(tip.get("text") or "") or is_personal_slip(tip.get("text") or ""):
+            continue
+        posted = parse_ts(tip.get("posted_at"))
+        for other in recent:
+            if other["id"] == tip["id"] or is_slip(other.get("text") or "") or not posted:
+                continue
+            when = parse_ts(other.get("posted_at"))
+            if when and abs((when - posted).total_seconds()) <= 3 * 86400 and all((other.get(k) or "") == (tip.get(k) or "") for k in same):
+                out.append(tip["id"])
+                break
+    return out
+
+
 _REREAD = ("kind", "side", "line", "team", "market", "inn")
 
 
@@ -770,6 +843,11 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
     graded = {tip_id for tip_id, _ in graded_ids}
+    dupes = duplicate_slips([t for t in open_tips if t["id"] not in graded], list_recent(base, key))
+    if dupes and not dry_run:
+        for tip_id in dupes:
+            patch_tip(base, key, tip_id, {"status": "unparseable"})
+    graded |= set(dupes)
     junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy")
             and classify_tip_intent(t.get("text") or "", t) != "tip"]  # a menu screenshot or a recap saved as a pick by an older reader: never gradable
     if junk and not dry_run:
@@ -787,7 +865,7 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     cutoff = now_utc() - timedelta(hours=48)
     stale = sum(1 for tip in open_tips if tip["id"] not in graded and (parse_ts(tip.get("posted_at")) or now_utc()) < cutoff)
     return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts,
-            "reread": reread_n, "mid_match": live_n, "unparseable": len(junk), "open_over_48h": stale}
+            "reread": reread_n, "mid_match": live_n, "unparseable": len(junk) + len(dupes), "open_over_48h": stale}
 
 
 def main(argv: list[str] | None = None) -> int:

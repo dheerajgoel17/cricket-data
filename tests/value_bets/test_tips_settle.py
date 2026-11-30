@@ -338,3 +338,34 @@ def test_first_innings_fancy_voids_on_dls_premium_uses_exchange_qualification():
     assert _match_total(full, "first_innings_runs_premium") == (134, False)
     full["innings"][1]["balls"] = 156
     assert _match_total(full, "first_innings_runs_premium") == (None, True)
+
+
+def test_partnership_balls_settle_from_the_ball_tape_and_the_line():
+    from value_bets.tips_settle import _stand_json, _stand_rows
+    rows = [{"innings": "1", "seq": str(n), "legal": "1", "wicket": "1" if n in (10, 58) else "0"} for n in range(1, 61)]
+    assert _stand_rows(rows, [{"balls": 60}]) == {"max": 48, "complete": True}  # stands of 10, 48 and 2 balls
+    assert _stand_rows(rows, [{"balls": 70}])["complete"] is False
+    doc = {"innings": [{"overs": [{"deliveries": [{"extras": {"wides": 1}}, {}, {"wickets": [{}]}, {}, {"extras": {"noballs": 1}}, {}]}]}]}
+    assert _stand_json(doc) == {"max": 2, "complete": True}  # a wide and a no-ball are not legal balls: 2 before the wicket, 2 after
+    tip = {**TIP, "market": "match_total_pship_balls", "text": "Highest Pship balls 47 Not", "line": 46.5, "side": "under", "team": "", "match_a": "North Stars", "match_b": "South"}
+    score = {**card(innings("North Stars", 150), innings("South", 100)), "stand": {"max": 48, "complete": False}}
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"]) == (48, "lost")  # a 48 ball stand beats 46.5 whatever else is missing
+    short = {**score, "stand": {"max": 40, "complete": False}}
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: short) is None
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**short, "stand": {"max": 40, "complete": True}})["status"] == "won"
+
+
+def test_resulted_slips_are_records_and_a_receipt_of_an_announced_bet_is_not_a_second_play():
+    from value_bets.tips_parse import announced_bundle, is_personal_slip
+    from value_bets.tips_settle import duplicate_slips
+    bet = "Western Province v Lions Ist Innings - Western Province Total Fours Over 11.5 Stakes 18655 1943 Stakes 20000"
+    won = "SINGLE 8 Nov 2026, 18:49 WON Pakistan vs Sri Lanka linnings overs 0 to 10 - Sri Lanka total over 28.5 Total Odds 1.75 Stake 48855.13 You Won 85496.48"
+    assert not is_personal_slip(bet) and is_personal_slip(won)
+    assert [(p["team"], p["market"], p["inn"], p["line"]) for p in announced_bundle(bet)] == [("Western Province", "team_total_fours", 1, 11.5)]
+    assert announced_bundle(won) == []
+    fields = {"tipster_key": "edge", "side": "over", "line": 11.5, "team": "Western Province", "market": "team_total_fours", "inn": 1}
+    slip = {**fields, "id": "b", "posted_at": "2026-11-07T17:28:00Z", "text": bet, "status": "open"}
+    first = {**fields, "id": "a", "posted_at": "2026-11-07T16:04:00Z", "text": "WP Total Fours\nOver 11.5 ✅", "status": "won"}
+    assert duplicate_slips([slip], [first, slip]) == ["b"]
+    assert duplicate_slips([slip], [slip]) == []  # no earlier announcement: the slip is the play
