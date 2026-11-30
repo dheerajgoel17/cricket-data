@@ -113,18 +113,21 @@ const RESULTISH = /\b(won|wins|winning|lost|loss|lose|losing|done|booked|cashed?
 const CASHOUT = /\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|red(?:ded|ding)?\s+out|(?:full\s+)?exit(?:ed|ing)?(?=\s+(?:at|@|odds))|squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b/i;
 const ADJUSTMENT = /\b(?:partial(?:ly)?\s+(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|exit(?:ed|ing)?)|(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|cover(?:ed|ing)?)\s+half|(?:cut|reduce[ds]?|trim(?:med|ming)?)\s+(?:the\s+)?(?:stake|exposure|liability)|(?:add(?:ed|ing)?|top(?:ped|ping)?\s+up)\s+\d+(?:\.\d+)?\s*(?:u|units?|points?)\b)/i;
 
+const PLANNED_EXIT = /\b(?:will|would|plan to|looking to|look to|want to)\s+(?:look to\s+)?(?:green|exit|cash|hedge)\b/i;
+const LIABILITY_OFF = /\b(?:all liability off|no liability left|free[ -]?roll)\b/i;
+
 function tipCaption(text) {
   return String(text || "").split(/\n\s*(?:available at\b|#)/i, 1)[0];
 }
 
 export function isPositionUpdate(text) {
   const caption = tipCaption(text);
-  return CASHOUT.test(caption) || ADJUSTMENT.test(caption);
+  return !PLANNED_EXIT.test(caption) && (CASHOUT.test(caption) || ADJUSTMENT.test(caption) || LIABILITY_OFF.test(caption));
 }
 
 export function cashoutOdds(text) {
   const raw = tipCaption(text);
-  if (ADJUSTMENT.test(raw) || /\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't/i.test(raw)) return null;
+  if (PLANNED_EXIT.test(raw) || LIABILITY_OFF.test(raw) || ADJUSTMENT.test(raw) || /\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't/i.test(raw)) return null;
   const m = CASHOUT.exec(raw);
   if (!m) return null;
   const quote = raw.slice(m.index + m[0].length).replace(/^\s*(?:now\s+)?(?:at\s*|@\s*|odds\s+)?/i, "");
@@ -231,7 +234,8 @@ export function parseTipText(text) {
       line: half(scored.side, Number(scored.line)), ...stakeBits, ...matchBits,
     };
   }
-  const won = /^(?<sel>draw|[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)\s+(?<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*(?:(?:@|at\b)\s*)?(?<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])/i.exec(first)?.groups;
+  const won = /^(?<sel>draw|[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)\s+(?<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*(?:(?:@|at\b)\s*)?(?<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])/i.exec(first)?.groups
+    ?? /^(?<act>backed|backing|laid|laying)(?:\s+(?:again|more))?\s+(?<sel>[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)(?:\s+(?:again|more))?\s+(?:(?:@|at\b)\s*)?(?<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])/i.exec(first)?.groups;
   if (!pick && won && !/\b(?:to\s+score|total|runs?|overs?)\b/i.test(first)) {
     const back = won.act.toLowerCase().startsWith("back");
     const draw = won.sel.toLowerCase() === "draw";

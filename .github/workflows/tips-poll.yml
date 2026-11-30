@@ -28,10 +28,6 @@ on:
         description: "Read-only Telegram text audit using Workers AI. Requires since."
         type: boolean
         default: false
-      audit_report_cert:
-        description: "Base64 PEM public certificate for an encrypted message-level audit report."
-        required: false
-        default: ""
   pull_request:
     paths:
       - "src/value_bets/tips_*.py"
@@ -77,7 +73,6 @@ jobs:
         env:
           TIPS_SINCE: ${{ inputs.since || '' }}
           TIPS_AI_AUDIT: ${{ inputs.ai_audit }}
-          TIPS_AUDIT_REPORT_CERT: ${{ inputs.audit_report_cert }}
           TIPS_AI_RECOVER: ${{ !inputs.ai_audit && vars.TIPS_AI_RECOVER == '1' && github.event_name != 'pull_request' && '1' || '' }}
           TIPS_CLOUDFLARE_API_BASE: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1') && github.event_name != 'pull_request' && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
           CLOUDFLARE_ACCOUNT_ID: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1') && github.event_name != 'pull_request' && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
