@@ -1,4 +1,69 @@
 {
- "generated_at_ist": "2026-11-30 16:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-11-30 17:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Abu Dhabi Knight Riders|MI Emirates|2026-11-30",
+   "match": "MI Emirates vs Abu Dhabi Knight Riders",
+   "start_utc": "2026-11-30T14:30:00Z",
+   "start_ist": "2026-11-30 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "Batter Total Match Fours",
+   "team_scope": "",
+   "selection": "C Munro under 1.5",
+   "player_matched_as": "C Munro",
+   "player_id": "af2c687b",
+   "player_team": "Abu Dhabi Knight Riders",
+   "stat": "fours",
+   "inn": 0,
+   "line": 1.5,
+   "side": "under",
+   "best_odds": 2.25,
+   "best_source": "moviodds_bet365",
+   "effective_odds_after_commission": 2.25,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0808,
+   "implied_prob": 0.4444,
+   "fair_odds": 2.103,
+   "fair_prob": 0.4755,
+   "model_prob": 0.4903,
+   "market_prob": 0.4634,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0699,
+   "edge_pct": 6.99,
+   "kelly_quarter_stake_pct": 1.4,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 49% vs market 46% for under 1.5 fours; form 2.7 fours/inn recency-weighted T20 (n_eff 68.1; last 5: 1, 4, 4, 3, 3), bats in 99% of games played; vs MI Emirates: 4 inns avg 1.8; context adj: venue environment -3%, team H2H context -6%",
+   "notes": "2 market source(s) for fair price; model 0.490 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting",
+   "model_detail": {
+    "n_eff": 68.1,
+    "expected": 2.45,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.987,
+    "venue_matched": "zayed cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "ven_fours",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 58,
+    "cloud_pct": 47,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "c8176ac7f573f20f",
+   "alert_key": "male|Abu Dhabi Knight Riders|MI Emirates|2026-11-30|batter_fours||C Munro under 1.5|1.5|under",
+   "alerted_at_ist": "2026-11-30 17:02 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
