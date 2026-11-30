@@ -1,16 +1,16 @@
-# Cricket value bets - 2026-11-30 07:00 IST
+# Cricket value bets - 2026-11-30 07:10 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 1523 prices
-- **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
 - **smarkets**: ok, 349 prices
+- **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
 - **feedl**: ok, 473 prices, 17 events
 - **feedk**: ok, 210 prices, 5 events
 - **feedf**: ok, 72 prices, 6 events
 - **feede**: ok, 390 prices, 13 events
-- **feedj**: ok, 522 prices, 9 events
+- **feedj**: ok, 439 prices, 8 events
 - **feedh**: ok, 1096 prices, 40 events
 - **feedi**: ok, 1439 prices, 38 events
 
@@ -42,4 +42,4 @@ Matches starting in next 168h: **26**, markets priced: **382**, value bets: **8*
 
 Unmatched team names (add to mappings/teams.csv): Armed Police Force Club (male), Bagmati Province (male), Central Zone (W) (female), Central Zone (Women) (female), Central Zone (male), East Zone (W) (female), Faisalabad Region (male), Madhesh Province (male), North East Zone (W) (female), North Zone (W) (female), North Zone (Women) (female), North Zone (male), South Zone (W) (female), South Zone (Women) (female), South Zone (male), West Zone (W) (female), West Zone (Women) (female), West Zone (male)
 
-Runtime 333.2s. Snapshot: `odds_20261130T013039Z.jsonl.gz`
+Runtime 139.4s. Snapshot: `odds_20261130T014003Z.jsonl.gz`

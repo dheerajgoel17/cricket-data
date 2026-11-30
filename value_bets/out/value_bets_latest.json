@@ -1,72 +1,72 @@
 {
- "generated_at_utc": "2026-11-30T01:30:39Z",
- "generated_at_ist": "2026-11-30 07:00 IST",
- "runtime_secs": 333.2,
+ "generated_at_utc": "2026-11-30T01:40:03Z",
+ "generated_at_ist": "2026-11-30 07:10 IST",
+ "runtime_secs": 139.4,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-11-29",
-  "commit": "b4dac1b8df"
+  "commit": "1e53559426"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 1523,
-   "secs": 0.8
-  },
-  "feedg": {
-   "status": "error",
-   "reason": "HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
-   "secs": 1.8
+   "secs": 0.2
   },
   "smarkets": {
    "status": "ok",
    "rows": 349,
-   "secs": 2.2
+   "secs": 1.5
+  },
+  "feedg": {
+   "status": "error",
+   "reason": "HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
+   "secs": 1.6
   },
   "feedl": {
    "status": "ok",
    "rows": 473,
-   "secs": 9.4,
+   "secs": 8.7,
    "events": 17
   },
   "feedk": {
    "status": "ok",
    "rows": 210,
-   "secs": 13.7,
+   "secs": 13.3,
    "events": 5
   },
   "feedf": {
    "status": "ok",
    "rows": 72,
-   "secs": 22.6,
+   "secs": 21.1,
    "events": 6
   },
   "feede": {
    "status": "ok",
    "rows": 390,
-   "secs": 34.4,
+   "secs": 33.9,
    "events": 13
   },
   "feedj": {
    "status": "ok",
-   "rows": 522,
-   "secs": 58.9,
-   "events": 9
+   "rows": 439,
+   "secs": 53.7,
+   "events": 8
   },
   "feedh": {
    "status": "ok",
    "rows": 1096,
-   "secs": 76.4,
+   "secs": 70.4,
    "events": 40
   },
   "feedi": {
    "status": "ok",
    "rows": 1439,
-   "secs": 118.1,
+   "secs": 95.0,
    "events": 38
   }
  },
- "snapshot": "odds_20261130T013039Z.jsonl.gz",
+ "snapshot": "odds_20261130T014003Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -149,50 +149,50 @@
  },
  "stats": {
   "events_in_window": 26,
-  "rows_in_window": 6053,
-  "selections_with_model": 2494,
-  "selections_with_market_fair": 2863,
+  "rows_in_window": 5970,
+  "selections_with_model": 2474,
+  "selections_with_market_fair": 2839,
   "markets_in_window": 382,
   "value_bets": 8,
   "dropped_by_filter": {
-   "model_market_gap": 1392,
-   "odds_range": 143,
+   "model_market_gap": 1366,
+   "odds_range": 140,
    "market_disabled": 4,
    "policy_min_edge": 6,
    "policy_max_odds": 7,
-   "model_only_no_market": 137,
+   "model_only_no_market": 141,
    "model_disagrees": 6,
    "loose_name_match": 3,
    "small_sample": 5,
-   "rarely_selected": 2,
-   "suspect_edge": 1
+   "suspect_edge": 1,
+   "rarely_selected": 1
   },
   "suspect_edges": 1,
   "innings_milestones_unmodelled": 0,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 719,
-    "mean_model_p": 0.046,
+    "n_prices": 684,
+    "mean_model_p": 0.045,
     "mean_market_p": 0.06,
-    "mean_logit_diff_model_minus_market": 0.034,
-    "mean_abs_logit_diff": 0.829,
-    "corr": 0.716
+    "mean_logit_diff_model_minus_market": 0.026,
+    "mean_abs_logit_diff": 0.827,
+    "corr": 0.719
    },
    "top_bowler_team": {
-    "n_prices": 418,
+    "n_prices": 398,
     "mean_model_p": 0.104,
-    "mean_market_p": 0.1,
-    "mean_logit_diff_model_minus_market": -0.017,
-    "mean_abs_logit_diff": 0.359,
-    "corr": 0.661
+    "mean_market_p": 0.101,
+    "mean_logit_diff_model_minus_market": -0.024,
+    "mean_abs_logit_diff": 0.356,
+    "corr": 0.669
    },
    "batter_runs": {
-    "n_prices": 844,
+    "n_prices": 828,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
-    "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.447,
-    "corr": 0.187
+    "mean_logit_diff_model_minus_market": 0.0,
+    "mean_abs_logit_diff": 0.445,
+    "corr": 0.188
    },
    "batter_sixes": {
     "n_prices": 144,
@@ -219,11 +219,11 @@
     "corr": 0.93
    },
    "batter_milestone": {
-    "n_prices": 1082,
-    "mean_model_p": 0.437,
-    "mean_market_p": 0.455,
-    "mean_logit_diff_model_minus_market": -0.129,
-    "mean_abs_logit_diff": 0.623,
+    "n_prices": 1066,
+    "mean_model_p": 0.436,
+    "mean_market_p": 0.454,
+    "mean_logit_diff_model_minus_market": -0.13,
+    "mean_abs_logit_diff": 0.614,
     "corr": 0.98
    },
    "bowler_milestone": {
@@ -238,8 +238,8 @@
     "n_prices": 728,
     "mean_model_p": 0.014,
     "mean_market_p": 0.027,
-    "mean_logit_diff_model_minus_market": -0.399,
-    "mean_abs_logit_diff": 1.077,
+    "mean_logit_diff_model_minus_market": -0.4,
+    "mean_abs_logit_diff": 1.076,
     "corr": 0.69
    },
    "top_bowler_match": {
@@ -248,7 +248,7 @@
     "mean_market_p": 0.038,
     "mean_logit_diff_model_minus_market": -0.196,
     "mean_abs_logit_diff": 1.634,
-    "corr": -0.016
+    "corr": -0.015
    }
   }
  },
@@ -522,7 +522,6 @@
    "sources": [
     "feede_lb",
     "feedi_d",
-    "feedj_d",
     "feedk_leoal",
     "moviodds_bet365",
     "smarkets"
@@ -683,8 +682,14 @@
      "h2h_runs"
     ]
    },
-   "rain_risk": null,
-   "weather": null
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 61,
+    "cloud_pct": 30,
+    "source": "Open-Meteo forecast"
+   }
   },
   {
    "event_key": "male|Abu Dhabi Knight Riders|MI Emirates|2026-11-30",
@@ -736,8 +741,14 @@
      "h2h_runs"
     ]
    },
-   "rain_risk": null,
-   "weather": null
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 61,
+    "cloud_pct": 30,
+    "source": "Open-Meteo forecast"
+   }
   },
   {
    "event_key": "male|Bangladesh|South Africa|2026-12-01",
@@ -1633,11 +1644,6 @@
     "start": "2026-12-01T08:10:00Z"
    },
    {
-    "match": "Melbourne Renegades vs Brisbane Heat",
-    "competition": "Big Bash League, Women",
-    "start": "2026-12-01T08:10:00Z"
-   },
-   {
     "match": "Melbourne Renegades (Women) vs Brisbane Heat (Women)",
     "competition": "Big Bash League. Women",
     "start": "2026-12-01T08:10:00Z"
@@ -1651,7 +1657,7 @@
    },
    {
     "match": "Melbourne Renegades vs Brisbane Heat",
-    "competition": "Big Bash League, Women",
+    "competition": " /  / ",
     "start": "2026-12-01T08:10:00Z"
    },
    {
@@ -1668,7 +1674,7 @@
    },
    {
     "match": "Melbourne Renegades vs Brisbane Heat",
-    "competition": "Big Bash League, Women",
+    "competition": " /  / ",
     "start": "2026-12-01T08:10:00Z"
    },
    {
@@ -2691,27 +2697,26 @@
   }
  },
  "log": [
-  "[07:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[07:00 IST] history: 24374 matches, last 2026-11-29, players 440275",
-  "[07:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1523, 'secs': 0.8}",
-  "[07:02 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.8}",
-  "[07:02 IST] source smarkets: {'status': 'ok', 'rows': 349, 'secs': 2.2}",
-  "[07:02 IST] source feedl: {'status': 'ok', 'rows': 473, 'secs': 9.4, 'events': 17}",
-  "[07:02 IST] source feedk: {'status': 'ok', 'rows': 210, 'secs': 13.7, 'events': 5}",
-  "[07:02 IST] source feedf: {'status': 'ok', 'rows': 72, 'secs': 22.6, 'events': 6}",
-  "[07:02 IST] source feede: {'status': 'ok', 'rows': 390, 'secs': 34.4, 'events': 13}",
-  "[07:02 IST] source feedj: {'status': 'ok', 'rows': 522, 'secs': 58.9, 'events': 9}",
-  "[07:02 IST] source feedh: {'status': 'ok', 'rows': 1096, 'secs': 76.4, 'events': 40}",
-  "[07:02 IST] source feedi: {'status': 'ok', 'rows': 1439, 'secs': 118.1, 'events': 38}",
-  "[07:03 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[07:03 IST] 57 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[07:03 IST] name map: Sharjah Warriors vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:30:00Z)",
-  "[07:03 IST] name map: Kerala vs Vidarbha CT -> Kerala vs Vidarbha (2026-11-30T05:30:00Z)",
-  "[07:03 IST] name map: Sharjah vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:30:00Z)",
-  "[07:03 IST] book lines: 423 player lines from 8 source(s)",
-  "[07:06 IST] weather failed for male|Abu Dhabi Knight Riders|MI Emirates|2026-11-30: <urlopen error _ssl.c:994: The handshake operation timed out>",
-  "[07:06 IST] weather: forecasts for 8 events, 1 failed",
-  "[07:06 IST] prop model: 1403 prop selections modelled, 532 milestone ladder prices anchored to O/U",
-  "[07:06 IST] ledger upsert model: {'upserted': 8, 'skipped_settled': 0}"
+  "[07:10 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[07:10 IST] history: 24374 matches, last 2026-11-29, players 440275",
+  "[07:11 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1523, 'secs': 0.2}",
+  "[07:11 IST] source smarkets: {'status': 'ok', 'rows': 349, 'secs': 1.5}",
+  "[07:11 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.6}",
+  "[07:11 IST] source feedl: {'status': 'ok', 'rows': 473, 'secs': 8.7, 'events': 17}",
+  "[07:11 IST] source feedk: {'status': 'ok', 'rows': 210, 'secs': 13.3, 'events': 5}",
+  "[07:11 IST] source feedf: {'status': 'ok', 'rows': 72, 'secs': 21.1, 'events': 6}",
+  "[07:11 IST] source feede: {'status': 'ok', 'rows': 390, 'secs': 33.9, 'events': 13}",
+  "[07:11 IST] source feedj: {'status': 'ok', 'rows': 439, 'secs': 53.7, 'events': 8}",
+  "[07:11 IST] source feedh: {'status': 'ok', 'rows': 1096, 'secs': 70.4, 'events': 40}",
+  "[07:11 IST] source feedi: {'status': 'ok', 'rows': 1439, 'secs': 95.0, 'events': 38}",
+  "[07:12 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[07:12 IST] 57 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[07:12 IST] name map: Sharjah Warriors vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:30:00Z)",
+  "[07:12 IST] name map: Kerala vs Vidarbha CT -> Kerala vs Vidarbha (2026-11-30T05:30:00Z)",
+  "[07:12 IST] name map: Sharjah vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:30:00Z)",
+  "[07:12 IST] book lines: 416 player lines from 8 source(s)",
+  "[07:12 IST] weather: forecasts for 9 events, 0 failed",
+  "[07:12 IST] prop model: 1389 prop selections modelled, 532 milestone ladder prices anchored to O/U",
+  "[07:12 IST] ledger upsert model: {'upserted': 8, 'skipped_settled': 0}"
  ]
 }
