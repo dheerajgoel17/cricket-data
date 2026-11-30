@@ -227,11 +227,14 @@ The Tips tab (`/tips` web + app) shows tipster picks and tracks them. **No tipst
 - `TIPS_TG_PREVIEW_BASE` — public channel HTML preview root (path includes the public preview segment)
 - `TIPS_TG_API_ID`, `TIPS_TG_API_HASH`, `TIPS_TG_SESSION` — Telethon user session for **private** channels (account must already be a member). Without these, private channels are skipped; public + X still run
 - `TIPS_X_SYNDICATION_BASE` (+ optional `TIPS_X_SYNDICATION_PATH`) — best-effort free X timeline; throttles easily
+- `TIPS_X_OEMBED_URL` (optional repo variable) — public embed endpoint for a configured tipster's own X post shared to their Telegram channel without a readable Telegram preview
 - `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` — ingest API + settle job
 
 **Jobs.** `.github/workflows/tips-poll.yml` hourly (also started by the scheduler Worker at :12): `python -m value_bets.tips_poll` then `python -m value_bets.tips_settle`. Cursors in `value_bets/out/tips_poll_state.json`. Install private support with `pip install -e ".[tips]"` (Telethon).
 
 **Backfill.** Enable `dry_run` to report per-source fetch status, posts received, and picks parsed without publishing or advancing cursors. Use the `workflow_dispatch` input `since` (UTC `YYYY-MM-DD`) or locally `python -m value_bets.tips_poll --since 2026-11-01`. Private Telegram pages back to that date; public preview pages with `?before=`; free X syndication only returns a short recent window (best-effort, not a full month). Ingest is idempotent on tip id.
+
+Use `tipster` to limit a manual replay or dry run to one configured key. A targeted dry run with database credentials counts parsed picks missing from production. A public Telegram post that shares only the tipster's own X link uses the preview text first and the public embed as a fallback. Both surfaces use the X post ID for the pick. Telegram reply IDs are linked to that pick for subsequent exits.
 
 **Match markets in tips.** Besides props and team or session fancy lines, the Tips tab tracks match winner and draw back or lay picks (`market` `match_winner` or `match_draw`, stored as a 0.5 line: over is back, under is lay) and match totals (`match_total_boundaries`, `_fours`, `_sixes`, `_impact_overs`, where an impact over is an over with 10 or more runs). All are settled from completed results and scorecards, never from the tipster. A tie stays open (super over unknown), an abandoned match stays open, a shortened match voids a total. Team codes resolve by initials, a women's tag (`AS W`) against a women's fixture, or a national-team table (`IND` is India, never Indonesia); leading-letter matches are accepted only when a `#AAAvBBB` tag names both sides. A Test keeps matching for six days after its start date and a session line in a Test (`45 Over Runs`) is the first innings. A team code with no women's tag only matches a men's fixture, and a draw pick with no teams in the text needs its `#AAAvBBB` tag.
 

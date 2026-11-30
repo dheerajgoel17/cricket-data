@@ -6,9 +6,11 @@ import os
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from typing import Any
 
 UA = "Mozilla/5.0 (compatible; cricket-props-hub-tips-poll/0.1)"
@@ -18,6 +20,58 @@ _SNOWFLAKE_EPOCH_MS = 1288834974657
 
 def syndication_base() -> str:
     return (os.environ.get("TIPS_X_SYNDICATION_BASE") or "").rstrip("/")
+
+
+def own_status_id(url: str, handle: str) -> str:
+    try:
+        parsed = urllib.parse.urlsplit(url)
+    except ValueError:
+        return ""
+    match = re.fullmatch(r"/([A-Za-z0-9_]+)/status/(\d{15,22})/?", parsed.path)
+    if parsed.scheme == "https" and parsed.netloc.lower() in {"x.com", "www.x.com", "twitter.com", "www.twitter.com"}:
+        if match and match[1].casefold() == handle.casefold():
+            return match[2]
+    return ""
+
+
+class _EmbedText(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: list[str] = []
+        self.in_text = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "p":
+            self.in_text = True
+        elif self.in_text and tag == "br":
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "p":
+            self.in_text = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_text:
+            self.parts.append(data)
+
+
+def fetch_status_text(handle: str, status_id: str) -> str:
+    endpoint = os.environ.get("TIPS_X_OEMBED_URL", "")
+    if not endpoint:
+        return ""
+    query = urllib.parse.urlencode({"url": f"https://x.com/{handle}/status/{status_id}", "omit_script": "true"})
+    req = urllib.request.Request(f"{endpoint}?{query}", headers={"User-Agent": UA, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=6) as response:  # noqa: S310
+            data = json.loads(response.read(65536))
+    except (OSError, ValueError):
+        return ""
+    html = data.get("html") if isinstance(data, dict) else None
+    if not isinstance(html, str):
+        return ""
+    parser = _EmbedText()
+    parser.feed(html)
+    return "".join(parser.parts).strip()
 
 
 def snowflake_time(tid: int | str) -> datetime | None:
