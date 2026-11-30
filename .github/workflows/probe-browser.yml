@@ -1,0 +1,44 @@
+name: Browser probe
+
+# Read-only: can a real (headless and headed) Chromium on a GitHub runner read a sportsbook's cricket prices with no login?
+# Prints a redacted summary (statuses, market names, counts, never a host) and commits nothing. The page address is the
+# repository secret PROBE_BROWSER_URL. Runs on a PR that touches the probe (proves it from GitHub's own runners) or by hand.
+on:
+  pull_request:
+    paths: ["scripts/probe_browser.py", ".github/workflows/probe-browser.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: probe-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [headless, headed]
+    env:
+      PROBE_BROWSER_URL: ${{ secrets.PROBE_BROWSER_URL }}
+      PROBE_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Probe
+        run: |
+          if [ "$PROBE_MODE" = "headed" ]; then
+            xvfb-run -a python scripts/probe_browser.py | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            python scripts/probe_browser.py | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
