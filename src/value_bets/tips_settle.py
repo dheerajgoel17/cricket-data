@@ -972,13 +972,32 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
             "reread": reread_n, "mid_match": live_n, "unparseable": len(junk) + len(dupes), "open_over_48h": stale}
 
 
+def explain_matches(match_ids: list[str], data_root: Path, base_zip: Path | None) -> list[dict[str, Any]]:
+    """What settlement sees for a match: format, innings, rain flags and the exchange qualification verdict."""
+    store = Store(data_root)
+    wanted = set(match_ids)
+    found = [m for month in sorted({d.name[:7] for d in (data_root / "matches").glob("*.csv.gz")}) for m in store.read("matches", month) if m["match_id"] in wanted]
+    base = zipfile.ZipFile(base_zip) if base_zip else None
+    out = []
+    for m in found:
+        card = _scorecard(m, [], base)
+        out.append({"match_id": m["match_id"], "date": m["date"], "teams": [m["team_a"], m["team_b"]], "result": m.get("result"), "margin": m.get("result_margin"),
+                    "has_card": bool(card), **({"fmt": card["fmt"], "overs": card["overs"], "res": card.get("res"), "dls": card.get("dls"), "incomplete": card.get("incomplete"),
+                                                "qualifies": qualifies(card), "innings": [{k: i.get(k) for k in ("team", "runs", "balls", "wkts")} for i in card["innings"]]} if card else {})})
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Settle open tipster tips from completed cricket data")
     ap.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     ap.add_argument("--zip", type=Path, help="Base ball-by-ball ZIP for canonical innings and sessions")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--explain", nargs="+", default=[], metavar="MATCH_ID", help="Print the scorecard summary settlement reads for these match ids (public match data only)")
     args = ap.parse_args(argv)
+    if args.explain:
+        print(json.dumps(explain_matches(args.explain, args.data, args.zip), indent=2))
+        return 0
     out = run(archive_root=args.archive, data_root=args.data, base_zip=args.zip, dry_run=args.dry_run)
     print(json.dumps(out, indent=2))
     return 0 if out.get("ok") else 1
