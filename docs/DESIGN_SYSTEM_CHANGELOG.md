@@ -693,3 +693,7 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `mobile/src/ui/tip-card.tsx`, Tips card and record components.
 - **Change:** Main pick text, tipster names, odds, and record numbers use the shared foreground colour on the dark card surface. Existing muted text and win/loss colours retain their assigned roles.
 - **Callers:** Mobile Tips feed and tipster record cards.
+
+### 2026-11-30 — Tips add-on entry status
+- **Path:** Web and app `TipStatus`, Tips catalogue.
+- **Change:** Linked add-on entries use the existing muted badge to say “Added to position.” The original entry shows the combined close.

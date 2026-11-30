@@ -6,6 +6,7 @@ import { wireSync } from "@cricket/engine/wrap-node.js";
 
 const UA = "cricket-props-hub-tips/0.1 (server)";
 const FETCH_MS = 8000;
+const CASHOUT_STATUSES = ["won", "lost", "push"];
 
 function empty(extra = {}) {
   return { asOf: new Date().toISOString(), tips: [], tipsters: [], ...extra };
@@ -28,25 +29,54 @@ function isTip(row) {
     && Number.isFinite(row.line) && row.status !== "unparseable" && classifyTipIntent(row.text, row) === "tip";
 }
 
+function cashoutPositions(tips) {
+  // A structured add-on links to an earlier entry. The same recorded close identifies one cash-out.
+  const closed = tips.filter((t) => CASHOUT_STATUSES.includes(t.status) && t.result_value === null &&
+    t.settled_at && t.match_key && Number.isFinite(t.pnl_u));
+  const byId = new Map(closed.map((t) => [t.id, t]));
+  const changes = new Map();
+  for (const entry of closed) {
+    const parent = byId.get(entry.parent_id);
+    if (!parent || parent.id === entry.id || parent.parent_id || parent.tipster_key !== entry.tipster_key ||
+        parent.settled_at !== entry.settled_at || parent.match_key !== entry.match_key ||
+        parent.kind !== entry.kind || parent.market !== entry.market || parent.team !== entry.team ||
+        parent.side !== entry.side || parent.line !== entry.line || parent.inn !== entry.inn ||
+        parent.player_id !== entry.player_id || parent.player_name !== entry.player_name || parent.stat !== entry.stat) continue;
+    const pnl = Math.round(((changes.get(parent.id)?.pnl_u ?? parent.pnl_u) + entry.pnl_u) * 10000) / 10000;
+    changes.set(parent.id, { status: pnl > 0 ? "won" : pnl < 0 ? "lost" : "push", pnl_u: pnl });
+    changes.set(entry.id, { status: "position_entry", pnl_u: null });
+  }
+  return changes;
+}
+
 export async function loadTips(query = {}, client = db()) {
   if (!client) return empty({ error: "tips feed is off" });
   const limit = clampLimit(query.limit);
   const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc,id", "kind=in.(prop,fancy)"];
   if (query.tipster) qs.push(`tipster_key=eq.${encodeURIComponent(String(query.tipster))}`);
-  qs.push(query.status ? `status=eq.${encodeURIComponent(String(query.status))}` : "status=neq.unparseable");
+  const status = String(query.status || "");
+  const statusFilter = [...CASHOUT_STATUSES, "position_entry"].includes(status)
+    ? "status=in.(won,lost,push)" : `status=eq.${encodeURIComponent(status)}`;
+  qs.push(status ? statusFilter : "status=neq.unparseable");
   if (query.source === "telegram" || query.source === "twitter") qs.push(`source=eq.${query.source}`);
 
   const headers = { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA };
+  const read = (path) => fetch(`${client.base}/rest/v1/${path}`, { headers, signal: AbortSignal.timeout(FETCH_MS) });
+  // The wider record window covers linked entries even when only one fits on the feed page.
+  const aggQs = "select=id,parent_id,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
+  const [ar, faces] = await Promise.all([read(`tips?${aggQs}`), read("tipsters?select=tipster_key,avatar,sources")]);
+  const settled = ar.ok ? await ar.json() : [];
+  const settledTips = Array.isArray(settled) ? settled.filter(isTip) : [];
+  const positions = cashoutPositions(settledTips);
+  const project = (t) => positions.has(t.id) ? { ...t, ...positions.get(t.id) } : t;
   const rawTips = [];
   const pageSize = Math.max(100, limit);
   for (let offset = 0; rawTips.length < limit; offset += pageSize) {
-    const r = await fetch(`${client.base}/rest/v1/tips?${qs.join("&")}&limit=${pageSize}&offset=${offset}`, {
-      headers, signal: AbortSignal.timeout(FETCH_MS),
-    });
+    const r = await read(`tips?${qs.join("&")}&limit=${pageSize}&offset=${offset}`);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const rows = await r.json();
     if (!Array.isArray(rows)) break;
-    rawTips.push(...rows.filter(isTip));
+    rawTips.push(...rows.filter(isTip).map(project).filter((t) => !status || t.status === status));
     if (rows.length < pageSize) break;
   }
   const tips = rawTips.slice(0, limit).map((row) => {
@@ -55,20 +85,9 @@ export async function loadTips(query = {}, client = db()) {
     return avatar ? { ...rest, tipster_avatar: avatar } : rest;
   });
 
-  // Aggregates over recent settled tips for the same tipsters (wider window).
-  const aggQs = "select=tipster_key,tipster_name,status,pnl_u,kind,side,line,text&status=in.(won,lost,push,void)&order=posted_at.desc&limit=2000";
-  const ar = await fetch(`${client.base}/rest/v1/tips?${aggQs}`, {
-    headers: { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA },
-    signal: AbortSignal.timeout(FETCH_MS),
-  });
-  const settled = ar.ok ? await ar.json() : [];
-  const faces = await fetch(`${client.base}/rest/v1/tipsters?select=tipster_key,avatar,sources`, {
-    headers: { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA },
-    signal: AbortSignal.timeout(FETCH_MS),
-  });
   const tipsterRows = faces.ok ? await faces.json() : [];
   const byKey = new Map((Array.isArray(tipsterRows) ? tipsterRows : []).map((t) => [t.tipster_key, t]));
-  const tipsters = tipsterAggregates(Array.isArray(settled) ? settled.filter(isTip) : []).map((a) => {
+  const tipsters = tipsterAggregates(settledTips.map(project)).map((a) => {
     const meta = byKey.get(a.tipster_key);
     if (!meta) return a;
     const sources = Array.isArray(meta.sources) ? meta.sources : [];
