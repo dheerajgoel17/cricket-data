@@ -110,7 +110,7 @@ def patch_tip(base: str, key: str, tip_id: str, payload: dict[str, Any], *, cash
 
 
 _TEAM_PICK = re.compile(
-    r"(?P<team>[a-z][a-z .&'-]{0,45}?)"
+    r"(?P<team>[a-z][a-z .&'-]{0,45}?(?:\s+u\d{2})?)"
     r"(?:\s+(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?)?"
     r"(?:\s+(?:total\s+)?(?P<stat>runs|fours|sixes))?\s+"
     r"(?P<side>over|under|o|u)\s+(?P<line>\d+(?:\.\d+)?)"
@@ -422,6 +422,8 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
         return _highest_over(innings, m["bpo"], line), False
     if stat == "bowler_dots":
         return m.get("bowler_dots"), False
+    if stat == "six_hitters":
+        return m.get("six_hitters"), False
     fours, sixes = (sum(i.get(k) for i in innings) if all(i.get(k) is not None for i in innings) else None
                     for k in ("f4", "f6"))
     if fours is None or sixes is None:
@@ -507,6 +509,20 @@ def _max_bowler_dots(doc: dict) -> int | None:
     return max(dots.values()) if legal else None
 
 
+def _six_hitters(doc: dict) -> int | None:
+    """Different batters who hit at least one six off the bat across the match (a super over is its own game)."""
+    hitters, balls = set(), 0
+    for inn in doc.get("innings") or []:
+        if inn.get("super_over"):
+            continue
+        for over in inn.get("overs") or []:
+            for ball in over["deliveries"]:
+                balls += 1
+                if ball["runs"]["batter"] == 6:
+                    hitters.add((inn.get("team"), ball.get("batter")))
+    return len(hitters) if balls else None
+
+
 def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
     """Running score after each completed over, read from the official score printed on every ball. The same ball rows' own ``total`` can drift by a run or two; the printed
     score is what the scoreboard said, so it is used whenever the innings ends on the stated total."""
@@ -533,6 +549,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         if full:
             full["stand"] = _stand_json(doc)
             full["bowler_dots"] = _max_bowler_dots(doc)
+            full["six_hitters"] = _six_hitters(doc)
         return full
     info = {"dates": [m["date"]], "teams": [m["team_a"], m["team_b"]],
             "event": m.get("event"), "match_type": m.get("match_type"),
@@ -573,6 +590,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         for official, recorded in zip(score["innings"], tape["innings"], strict=True)
     ):
         score["bowler_dots"] = _max_bowler_dots(tape_doc)
+        score["six_hitters"] = _six_hitters(tape_doc)
     if score["fmt"] != 2:
         if len(stated) != 2:
             return None
@@ -593,7 +611,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|overs|impact_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|six_hitters|overs|impact_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     total_market = mtotal[1] if mtotal else None
     if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium"):
         total_market = tip["market"]

@@ -24,7 +24,7 @@ _VS = re.compile(
     re.I,
 )
 _PROP = re.compile(
-    r"([A-Za-z][A-Za-z .'-]{1,40}?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)"
+    r"([A-Za-z][A-Za-z .'-]{1,40}?(?:\s+(?:U|Under\s?)\d{2})?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)"
     r"(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?",
     re.I,
 )
@@ -40,7 +40,7 @@ _TO_SCORE = re.compile(
     r"(?P<side>yes|not|no|over|under)\s+in\s+(?P<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])", re.I,
 )
 _MATCH_TOTAL = re.compile(
-    r"\btotal\s+(?:match\s+)?(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
+    r"\btotal\s+(?:match\s+)?(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|six\s+hitters|overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
@@ -351,13 +351,14 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         side = pp["side"].lower()
         pick = {"kind": "prop", "player_name": _clean(pp["name"]), "stat": "points", "side": "over" if side in ("over", "yes") else "under",
                 "line": _half(side, float(pp["line"])), **stake_bits, **match_bits}
-    labelled = _TEAM_MARKET.match(raw)
+    body = re.sub(r"^.{1,80}?#pre[ -]?match\s+(?:#pick\d+\s+)?", "", raw, flags=re.I) if _VS.search(raw.split("#", 1)[0]) else ""
+    labelled = _TEAM_MARKET.match(raw) or (_TEAM_MARKET.match(body) if body else None)  # "PAK v SL #PreMatch SL 1st Inns 10 Over Runs Over 28.5"
     if not pick and labelled:
         overs = int(labelled["overs"] or 0)
         stat = (labelled["stat"] or "runs").lower()
         side = (labelled["side"] or labelled["exchange_side"]).lower()
         pick = {"kind": "fancy", "team": _clean(labelled["team"]),
-                "market": f"overs_{overs}" if overs else f"team_total_{stat}",
+                "market": (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if re.search(r"\bvalid only if\b[^()]*\bbats?\s+first\b", raw, re.I) else ""),
                 "inn": int(labelled["inn"] or labelled["inn2"] or 0), "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(labelled["line"] or labelled["exchange_line"])), **stake_bits, **match_bits}
     scored = _TO_SCORE.match(raw)

@@ -482,3 +482,20 @@ def test_total_match_overs_counts_legal_balls_and_boundary_at_315():
     assert settle_one(under, [], [test], scorecard=lambda _: total(1890))["status"] == "lost"  # exactly 315 overs
     over = {**under, "side": "over", "text": "Total Match Overs 315 Yes"}
     assert settle_one(over, [], [test], scorecard=lambda _: total(1890))["status"] == "won"
+
+
+def test_youth_team_line_without_a_scope_settles_on_that_side():
+    match = {**MATCH, "team_a": "Sri Lanka U19", "team_b": "Bangladesh U19", "gender": "male", "result": "win", "winner": "Bangladesh U19"}
+    tip = {**TIP, "market": "Bangladesh U19", "team": "Bangladesh U19", "text": "Bangladesh U19 over 241 backed with 5 points", "line": 241.0, "side": "over", "units": 5,
+           "match_a": "Sri Lanka U19", "match_b": "Bangladesh U19"}
+    score = card(innings("Sri Lanka U19", 200), innings("Bangladesh U19", 245), winner="Bangladesh U19")
+    got = settle_one(tip, [], [match], scorecard=lambda _: score)
+    assert got and (got["result_value"], got["status"]) == (245, "won")
+
+
+def test_six_hitters_count_different_batters():
+    tip = {**TIP, "market": "match_total_six_hitters", "text": "Total Match Six Hitters 4 Yes", "line": 3.5, "side": "over", "team": "", "match_a": "North Stars", "match_b": "South"}
+    score = {**card(innings("North Stars", 150), innings("South", 100)), "six_hitters": 4}
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: score)["status"] == "won"
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**score, "six_hitters": 3})["status"] == "lost"
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: {**score, "six_hitters": None}) is None
