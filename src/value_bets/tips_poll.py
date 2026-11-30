@@ -242,6 +242,7 @@ def collect(
     state: dict[str, Any],
     *,
     since: datetime | None = None,
+    until: datetime | None = None,
     diagnostics: dict[str, Any] | None = None,
     avatars: bool = True,
     telegram_only: bool = False,
@@ -273,6 +274,8 @@ def collect(
         chan = str(t["tg_channel"]).lstrip("@")
         after = int(tg_state.get(chan) or 0)
         posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since, include_media_only=audit_posts is not None)
+        if until:
+            posts = [post for post in posts if (stamp := tips_tg_public._parse_dt(post.get("posted_at", ""))) and stamp < until]
         prior: list[str] = []
         captions = {str(post["id"]): post.get("preview_text") or post.get("text") or "" for post in posts}
         stats = diagnostics[f"telegram:{t['tipster_key']}"] = {"status": "ok", "posts": len(posts)}
@@ -335,7 +338,7 @@ def collect(
     if private:
         private_status: dict[str, str] = {}
         try:
-            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, diagnostics=private_status, avatars=avatars, audit=audit_posts is not None)
+            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, until=until, diagnostics=private_status, avatars=avatars, audit=audit_posts is not None)
         except Exception as exc:
             priv_posts = []
             private_status["session"] = type(exc).__name__
@@ -438,6 +441,7 @@ def run(
     dry_run: bool = False,
     telegram_only: bool = False,
     since: datetime | None = None,
+    until: datetime | None = None,
     ai_audit: bool = False,
     tipster: str = "",
 ) -> dict[str, Any]:
@@ -461,7 +465,7 @@ def run(
         if smoke != ["fancy", "commentary"]:
             return {"ok": False, "audit_error": "synthetic_classification_failed", "synthetic_labels": smoke}
         print(json.dumps({"workers_ai_authenticated": True, "synthetic_labels": smoke}), flush=True)
-    tips, new_state = collect(tipsters, state, since=since, diagnostics=sources, avatars=not dry_run,
+    tips, new_state = collect(tipsters, state, since=since, until=until, diagnostics=sources, avatars=not dry_run,
                               telegram_only=telegram_only, audit_posts=posts)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
     from . import tips_ai
@@ -472,6 +476,8 @@ def run(
         result["ai_audit"] = tips_audit.audit_posts(posts, endpoint, token)
     if since:
         result["since"] = since.isoformat()
+    if until:
+        result["until"] = until.isoformat()
     if dry_run:
         if tipster or ai_audit:
             _check_coverage(tips, sources)
@@ -501,12 +507,16 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="Backfill from this UTC date (YYYY-MM-DD). Ignores prior cursors for the pull.",
     )
+    ap.add_argument("--until", default="", help="Exclusive end date or ISO timestamp for an AI audit batch.")
     args = ap.parse_args(argv)
     since = parse_since(args.since or None)
     if args.ai_audit and since is None:
         ap.error("--ai-audit requires --since")
+    until = parse_since(args.until or None)
+    if until and (not args.ai_audit or since is None or until <= since):
+        ap.error("--until requires --ai-audit and must be later than --since")
     out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, telegram_only=args.telegram_only,
-              since=since, ai_audit=args.ai_audit, tipster=args.tipster)
+              since=since, until=until, ai_audit=args.ai_audit, tipster=args.tipster)
     if args.ai_audit and "ai_audit" in out:
         audit = out["ai_audit"]
         audit["review_rows"] = len(audit.pop("posts", []))
