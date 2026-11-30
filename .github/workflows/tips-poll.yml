@@ -36,6 +36,10 @@ on:
         description: "Read-only Telegram text audit using Workers AI. Requires since."
         type: boolean
         default: false
+      explain_matches:
+        description: "Space-separated match ids: print the public scorecard summary settlement reads (no private data)."
+        required: false
+        default: ""
       evidence:
         description: "Read-only private Telegram evidence bundle (encrypted artifact). Requires since."
         type: boolean
@@ -134,8 +138,15 @@ jobs:
             python scripts/download_base_archive.py .tipscache/all_json.zip
           fi
         continue-on-error: true
+      - name: Explain match scorecards
+        if: ${{ inputs.explain_matches != '' && steps.day.outputs.date != '' }}
+        env:
+          EXPLAIN: ${{ inputs.explain_matches }}
+        run: |
+          python scripts/download_base_archive.py .tipscache/all_json.zip 2>/dev/null || true
+          python -m value_bets.tips_settle --zip .tipscache/all_json.zip --explain $EXPLAIN
       - name: Settle tips
-        if: ${{ steps.day.outputs.date != '' }}
+        if: ${{ inputs.explain_matches == '' && steps.day.outputs.date != '' }}
         run: |
           if [ -f .tipscache/all_json.zip ]; then
             python -m value_bets.tips_settle --zip .tipscache/all_json.zip
