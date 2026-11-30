@@ -118,6 +118,15 @@ _SLIP = re.compile(
 )
 
 
+_SLIP_START = re.compile(r"\bselect match\b|\bshow details\b|\bSINGLE\s+\d{1,2}\s+[A-Za-z]{3}\s+\d{4}|\b(?:1\s*st|ist|first|2\s*nd|second)\s+inn(?:ings)?\s*-", re.I)
+
+
+def slip_caption(text: str) -> str:
+    """What the tipster wrote with the screenshot: the text before the slip's own screen text (and without links)."""
+    head = _SLIP_START.split(text or "", maxsplit=1)[0]
+    return re.sub(r"https?://\S+", " ", head).strip()
+
+
 def is_slip(text: str) -> bool:
     return bool(_SLIP.search(_tip_caption(text)))
 
@@ -379,7 +388,15 @@ def tip_id_twitter(status_id: int | str) -> str:
 def announced_bundle(text: str) -> list[dict[str, Any]]:
     """Explicit bullet picks in a pre-match post. A paired team run line is batting-first only."""
     if _SLIP.search(_tip_caption(text)) and not is_personal_slip(text):
-        return slip_picks(text)  # a bet slip: every bet on it is a play
+        # The tipster's own words are the play; the bets on the screenshot may be his other markets. Only a bare slip is read bet by bet.
+        official = parse_tip_text(slip_caption(text)) if slip_caption(text) else None
+        if official and official.get("intent") == "tip":
+            if not official.get("team") and official.get("kind") == "fancy":  # the image says which side and innings the words mean
+                image = next((p for p in slip_picks(text) if p["side"] == official["side"] and p["line"] == official["line"]), None)
+                if image:
+                    official = {**official, "team": image["team"], "inn": image["inn"], "market": image["market"]}
+            return [official]
+        return slip_picks(text)
     heading, _, body = text.partition("\n")
     sides = _COMPACT_VS.search(heading)
     if not sides or not re.match(r"^pre[ -]?match bets for\b", heading.strip(), re.I) or is_personal_slip(text):

@@ -369,3 +369,20 @@ def test_resulted_slips_are_records_and_a_receipt_of_an_announced_bet_is_not_a_s
     first = {**fields, "id": "a", "posted_at": "2026-11-07T16:04:00Z", "text": "WP Total Fours\nOver 11.5 ✅", "status": "won"}
     assert duplicate_slips([slip], [first, slip]) == ["b"]
     assert duplicate_slips([slip], [slip]) == []  # no earlier announcement: the slip is the play
+
+
+def test_a_slip_with_the_tipsters_own_play_in_the_text_is_only_that_play():
+    from value_bets.tips_parse import announced_bundle, slip_caption
+    ocr = "Select Match: All 1St Innings - Eastern Storm Stakes Total Fours Over 10.5 Odds:1.85 1st Innings - Eastern Storm Stakes Total Sixes Over 4.5 Odds:1.9"
+    post = f"AUS 6 Over Runs\n\n48 Yes ✅\n\n{ocr}"
+    assert slip_caption(post).startswith("AUS 6 Over Runs") and "Eastern" not in slip_caption(post)
+    (only,) = announced_bundle(post)
+    assert (only["team"], only["market"], only["line"]) == ("AUS", "overs_6", 47.5)  # the slip's fours and sixes are other bets
+    assert [(p["market"], p["line"]) for p in announced_bundle(ocr)] == [("team_total_fours", 10.5), ("team_total_sixes", 4.5)]  # a bare slip is read bet by bet
+
+
+def test_the_image_text_fills_in_what_the_tipsters_words_leave_out():
+    from value_bets.tips_parse import announced_bundle
+    post = "Total over 11.5 ✅\n\nSelect Match: All 1St Innings - Eastern Storm Stakes Total Fours Over 11.5 Odds:1.9 1st Innings - Eastern Storm Stakes Total Sixes Over 4.5"
+    got = announced_bundle(post)
+    assert [(p["team"], p["market"], p["inn"], p["line"]) for p in got] == [("Eastern Storm", "team_total_fours", 1, 11.5)]
