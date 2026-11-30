@@ -282,3 +282,8 @@ def test_prematch_header_team_market_bat_first_and_six_hitters():
     got = parse_tip_text("SS W v HH W #Pick2\n\n#PreMatch\n\nTotal Match Six Hitters\n\n4 Yes ✅️\n\nAvailable at the book")
     assert (got["market"], got["side"], got["line"]) == ("match_total_six_hitters", "over", 3.5)
     assert parse_tip_text("Bangladesh U19 over 241 backed with 5 points")["team"] == "Bangladesh U19"
+
+
+def test_fall_of_wicket_runs_market():
+    got = parse_tip_text("ENG Fall of 4 wicket Runs\n\n115 Not 🔻\n\nAvailable at the book\n\n#AUSvENG")
+    assert (got["team"], got["market"], got["side"], got["line"]) == ("ENG", "fow_4", "under", 114.5)

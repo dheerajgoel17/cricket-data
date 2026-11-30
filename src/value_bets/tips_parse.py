@@ -44,6 +44,10 @@ _MATCH_TOTAL = re.compile(
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
+_FOW = re.compile(
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+fall\s+of\s+(?P<n>\d{1,2})(?:st|nd|rd|th)?\s+wickets?\s+runs?\s*[:–—-]?\s*"
+    r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
+)
 _COMPACT_VS = re.compile(r"\b([A-Z]{2,12})(?:vs|v)([A-Z]{2,12})\b")
 _RUNLINE = re.compile(
     r"^(?:(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,35}?)\s+)?(?P<market>lambi|first innings total)\s+"
@@ -361,6 +365,11 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 "market": (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if re.search(r"\bvalid only if\b[^()]*\bbats?\s+first\b", raw, re.I) else ""),
                 "inn": int(labelled["inn"] or labelled["inn2"] or 0), "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(labelled["line"] or labelled["exchange_line"])), **stake_bits, **match_bits}
+    fow = _FOW.match(raw)
+    if not pick and fow:  # "ENG Fall of 4 wicket Runs 115 Not": the side's score when its nth wicket falls
+        side = (fow["side"] or fow["xside"]).lower()
+        pick = {"kind": "fancy", "team": _clean(fow["team"]), "market": f"fow_{int(fow['n'])}", "inn": 0, "side": "over" if side in ("over", "o", "yes") else "under",
+                "line": _half(side, float(fow["line"] or fow["xline"])), **stake_bits, **match_bits}
     scored = _TO_SCORE.match(raw)
     if not pick and scored:
         side = scored["side"].lower()

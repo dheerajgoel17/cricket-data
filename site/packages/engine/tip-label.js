@@ -32,6 +32,8 @@ export function tipTitle(t) {
   const team = t.team || "Team";
   const inn = INNINGS[t.inn] ? `${INNINGS[t.inn]} ` : "";
   if (TEAM_STAT[market]) return upper(`${team} ${inn}${TEAM_STAT[market]} ${end}`);
+  const fall = /^fow_(\d+)$/.exec(market);
+  if (fall) return upper(`${team} score at ${fall[1]}th wicket ${end}`);
   const session = /^overs_(\d+)(?:_bf)?$/.exec(market);
   if (session) return upper(`${team} ${inn}${session[1]} over runs ${end}`);
   return upper(`${t.team || market || "Total"} ${end}`);
