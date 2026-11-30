@@ -211,3 +211,7 @@ test("stakes on a separate line from a session comment are not a receipt", () =>
   const tip = parseTipText("Haryana laid at 1.55\n1.5 stakes\n\n6 over 71 is a joke here.");
   assert.deepEqual([tip.intent, tip.odds, tip.units], ["tip", 1.55, 1.5]);
 });
+
+test("redding out is a quoted exit", () => {
+  assert.equal(cashoutOdds("Redding out at 1.10 Lions"), 1.1);
+});

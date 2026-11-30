@@ -79,6 +79,7 @@ _RESULTISH = re.compile(
 )
 _CASHOUT = re.compile(
     r"\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|"
+    r"red(?:ded|ding)?\s+out|"
     r"(?:full\s+)?exit(?:ed|ing)?(?=\s+(?:at|@|odds))|"
     r"squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b", re.I,
 )

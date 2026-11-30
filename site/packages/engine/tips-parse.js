@@ -110,7 +110,7 @@ function extractUnits(raw) {
 }
 
 const RESULTISH = /\b(won|wins|winning|lost|loss|lose|losing|done|booked|cashed?\s*out|green(?:ed|ing)?\s*up|profit|personally|my\s+pnl|banked)\b/i;
-const CASHOUT = /\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|(?:full\s+)?exit(?:ed|ing)?(?=\s+(?:at|@|odds))|squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b/i;
+const CASHOUT = /\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|red(?:ded|ding)?\s+out|(?:full\s+)?exit(?:ed|ing)?(?=\s+(?:at|@|odds))|squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b/i;
 const ADJUSTMENT = /\b(?:partial(?:ly)?\s+(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|exit(?:ed|ing)?)|(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|cover(?:ed|ing)?)\s+half|(?:cut|reduce[ds]?|trim(?:med|ming)?)\s+(?:the\s+)?(?:stake|exposure|liability)|(?:add(?:ed|ing)?|top(?:ped|ping)?\s+up)\s+\d+(?:\.\d+)?\s*(?:u|units?|points?)\b)/i;
 
 function tipCaption(text) {

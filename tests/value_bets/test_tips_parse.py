@@ -222,3 +222,9 @@ def test_explicit_multiline_announcements_and_value_bets_variants():
 def test_stakes_before_commentary_number_does_not_read_like_receipt():
     tip = parse_tip_text("Haryana laid at 1.55\n1.5 stakes\n\n6 over 71 is a joke here.")
     assert (tip["intent"], tip["odds"], tip["units"]) == ("tip", 1.55, 1.5)
+
+
+def test_redding_out_is_a_quoted_exit():
+    from value_bets.tips_parse import cashout_odds
+
+    assert cashout_odds("Redding out at 1.10 Lions") == 1.10

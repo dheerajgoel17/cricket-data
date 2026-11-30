@@ -76,8 +76,11 @@ async function closeTip(db, update) {
     ? (opponent ? parent.units * (ratio / (parent.odds - 1) - 1) : (parent.units / (parent.odds - 1)) * (1 - ratio))
     : (opponent ? parent.units * (parent.odds - 1 - ratio) : parent.units * (ratio - 1));
   const pnl_u = Math.round(value * 10000) / 10000;
+  const description = firstLine.split(/\d+\.\d+/)[0];
+  const inconsistent = (/\bgreen(?:ed|ing)?\b/i.test(description) && pnl_u < 0) ||
+    (/\bred(?:ded|ding)?\s+out\b/i.test(description) && pnl_u > 0);
   const ambiguous = (otherSelection && !opponent) || ((shared || parent.market === "match_winner") &&
-    (/\bgreen(?:ed|ing)?\b/i.test(firstLine) && pnl_u < 0));
+    inconsistent);
   await upsertRows(db, "tips", [cashoutRow(update, parent_id)], "id", "ignore-duplicates");
   const result = ambiguous ? { status: "unsettled", pnl_u: null, result_value: null, settled_at: null } :
     { status: pnl_u > 0 ? "won" : pnl_u < 0 ? "lost" : "push", pnl_u, result_value: null, settled_at: posted_at };
