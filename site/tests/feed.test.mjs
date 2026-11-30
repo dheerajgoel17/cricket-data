@@ -293,3 +293,15 @@ test("settle: false leaves out each match's `lines` (the match-state writer with
   assert.ok(off && !("lines" in off));
   assert.equal(off.status, on.status);
 });
+
+test("shareInflight: false never awaits a read another call started (a Worker's feed outlives its requests); the default shares one read", async () => {
+  const mk = (extra) => { let reads = 0; const feed = createFeed({
+    now: () => 0, cardBudgetMs: 40, base: () => "https://src.test", booksUrl: "books", scheduleUrl: "schedule.csv", ...extra,
+    getJson: async () => { reads++; await new Promise((r) => setTimeout(r, 30)); return { lines: [] }; },
+    getText: async () => "", loadIdentity: async () => NO_IDENTITY, getHtml: async (url) => (url.endsWith("/") || url.endsWith("/schedule") ? schedule : ""),
+  }); return { feed, reads: () => reads }; };
+  const shared = mk({}); await Promise.all([shared.feed.snapshot(), shared.feed.snapshot()]);
+  const own = mk({ shareInflight: false }); await Promise.all([own.feed.snapshot(), own.feed.snapshot()]);
+  assert.equal(shared.reads(), 1);
+  assert.equal(own.reads(), 2);
+});
