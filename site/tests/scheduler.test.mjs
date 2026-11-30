@@ -49,12 +49,12 @@ const slotsOfDay = (j) => {
 };
 const hh = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0"));
 
-test("slot rules across a whole day: scraper at :07 and :37, value-bets at :30 (all 24 hours), site at :50, balls at :47 of every second hour, tips at :12", () => {
+test("slot rules across a whole day: scraper at :07 and :37, value-bets at :30 (all 24 hours), site at :50, balls at :47 of every second hour, tips every five minutes", () => {
   assert.deepEqual(slotsOfDay(job("scraper-update.yml")), hh.flatMap((h) => [`${h}:07`, `${h}:37`]));
   assert.deepEqual(slotsOfDay(job("value-bets.yml")), hh.map((h) => `${h}:30`));
   assert.deepEqual(slotsOfDay(job("site.yml")), hh.map((h) => `${h}:50`));
   assert.deepEqual(slotsOfDay(job("balls-update.yml")), ["00:47", "02:47", "04:47", "06:47", "08:47", "10:47", "12:47", "14:47", "16:47", "18:47", "20:47", "22:47"]);
-  assert.deepEqual(slotsOfDay(job("tips-poll.yml")), hh.map((h) => `${h}:12`));
+  assert.deepEqual(slotsOfDay(job("tips-poll.yml")), hh.flatMap((h) => Array.from({ length: 12 }, (_, i) => `${h}:${String(i * 5).padStart(2, "0")}`)));
 });
 
 test("slotStart is the latest slot at or before now: exactly on a slot, one millisecond before it, at T, and across midnight, a month and a year", () => {

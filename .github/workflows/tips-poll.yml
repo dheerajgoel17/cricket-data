@@ -5,7 +5,7 @@ name: Tips poll
 # Manual run: set `since` to YYYY-MM-DD (e.g. 2026-11-01) for a one-shot backfill.
 on:
   schedule:
-    - cron: "12 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       since:
