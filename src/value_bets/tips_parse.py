@@ -270,7 +270,7 @@ def _extract_units(raw: str) -> float:
         n = float(m.group(1))
         if n <= 0 or n > 1000:
             continue
-        if re.search(r"\b(?:over|under|yes|not|no)\s*$", raw[max(0, m.start(1) - 8):m.start(1)], re.I):
+        if cre is patterns[1] and re.search(r"\b(?:over|under|yes|not|no)\s*$", raw[max(0, m.start(1) - 8):m.start(1)], re.I):
             continue  # "under 11.5 Stake less": the number is the line, "stake" opens the next words
         around = raw[max(0, m.start() - 8) : m.end() + 8]
         if re.search(r"(?:@|odds)\s*\d", around, re.I) and n < 5 and "." in m.group(1):
