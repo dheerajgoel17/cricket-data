@@ -230,7 +230,7 @@ The Tips tab (`/tips` web + app) shows tipster picks and tracks them. **No tipst
 - `TIPS_X_OEMBED_URL` (optional repo variable) — public embed endpoint for a configured tipster's own X post shared to their Telegram channel without a readable Telegram preview
 - `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` — ingest API + settle job
 
-**Jobs.** `.github/workflows/tips-poll.yml` every five minutes (started by the scheduler Worker; its own cron is the fallback): `python -m value_bets.tips_poll` then `python -m value_bets.tips_settle`. Cursors in `value_bets/out/tips_poll_state.json`. Install private support with `pip install -e ".[tips]"` (Telethon).
+**Jobs.** `.github/workflows/tips-poll.yml` (started every five minutes by the scheduler Worker; a run still going is skipped, its own cron is the fallback). A scheduled run is a loop of about 55 minutes (`scripts/tips_loop.sh`): Telegram every 30 s (`TIPS_TG_EVERY`), then every 5 minutes the full poll (adds X) and `python -m value_bets.tips_settle`; cursors are committed every 10 minutes and at the end. A new post or exit is on the site within about a minute; manual runs with inputs stay single-shot. Cursors in `value_bets/out/tips_poll_state.json`. Install private support with `pip install -e ".[tips]"` (Telethon).
 
 **Backfill.** Enable `dry_run` to report per-source fetch status, posts received, and picks parsed without publishing or advancing cursors. Use the `workflow_dispatch` input `since` (UTC `YYYY-MM-DD`) or locally `python -m value_bets.tips_poll --since 2026-11-01`. Private Telegram pages back to that date; public preview pages with `?before=`; free X syndication only returns a short recent window (best-effort, not a full month). Ingest is idempotent on tip id.
 

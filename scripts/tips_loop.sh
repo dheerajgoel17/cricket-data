@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Tips poll loop: keeps one Actions run polling for ~55 minutes instead of one poll per run.
+# Telegram every TIPS_TG_EVERY s (default 30), the full poll (adds X) and settlement every 5 min,
+# cursors committed every 10 min and at the end. The scheduler Worker starts the next run once this one ends.
+set -u
+dur=${TIPS_LOOP_SECONDS:-3300}; tg=${TIPS_TG_EVERY:-30}
+start=$SECONDS; last_full=-9999; last_settle=-9999; last_commit=0
+log=$(mktemp)
+
+commit_cursors() {
+  git config user.name "github-actions[bot]"
+  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+  git add value_bets/out/tips_poll_state.json || true
+  git diff --cached --quiet && return 0
+  git commit -qm "chore(tips): advance tipster poll cursors"
+  git push -q || { git pull --rebase --autostash -q && git push -q; } || true
+}
+
+while :; do
+  t=$((SECONDS - start))
+  [ "$t" -ge "$dur" ] && break
+  if [ $((t - last_full)) -ge 300 ]; then args=(); last_full=$t; else args=(--telegram-only); fi
+  python -m value_bets.tips_poll ${args[@]+"${args[@]}"} >"$log" 2>&1 || { echo "poll failed ($t s)"; tail -n 40 "$log"; }
+  grep -q '"collected": [1-9]' "$log" && { echo "poll ($t s):"; grep -E '"(collected|ingest)' "$log"; }
+  if [ $((t - last_settle)) -ge 300 ]; then
+    last_settle=$t
+    if [ -f .tipscache/all_json.zip ]; then python -m value_bets.tips_settle --zip .tipscache/all_json.zip; else python -m value_bets.tips_settle; fi || echo "settle failed"
+  fi
+  if [ $((t - last_commit)) -ge 600 ]; then last_commit=$t; commit_cursors; fi
+  sleep "$tg"
+done
+commit_cursors

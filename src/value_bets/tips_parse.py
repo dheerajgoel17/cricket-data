@@ -225,6 +225,10 @@ def parse_odds_words(raw: str) -> float | None:
     return n if n >= 1.01 else None
 
 
+_WHOLE_YES_NO = re.compile(  # "143 YES", "46 Not", "137 UNDERS", "Yes 143": a whole-number line, never "156.5 YES" or "1.5 units"
+    r"(?<![\d.])\d{2,3}(?![\d.]|,\d)\s*[|:]?\s+(?:yes|not|no|unders?|overs?)\b|\b(?:yes|not|no)\s+\d{2,3}(?![\d.]|,\d)\b", re.I)
+
+
 def _extract_odds(raw: str) -> float | None:
     raw = re.sub(r"https?://\S+|#\w+", "", raw, flags=re.I)
     words = parse_odds_words(raw)
@@ -321,10 +325,10 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     if compact := _COMPACT_VS.search(text):
         match_bits = {"match_a": compact[1], "match_b": compact[2]}
 
-    # Missing odds → default 1.85 (tipster posts often omit price).
+    # Missing odds → a default: 2.0 for a whole-number Yes / Not / No line (rate 100), 1.85 otherwise (tipster posts often omit price).
     odds = _extract_odds(raw)
     if odds is None:
-        odds = 1.85
+        odds = 2.0 if _WHOLE_YES_NO.search(raw) else 1.85
     action = _extract_action(raw)
     units = _extract_units(raw)
     stake_bits: dict[str, Any] = {"action": action, "units": units, "odds": odds}

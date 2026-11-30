@@ -309,3 +309,12 @@ def test_a_line_followed_by_the_word_stake_is_not_the_stake_size():
 def test_fall_of_first_n_wickets_with_a_stated_price():
     got = parse_tip_text("Adelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90 🏏\n\nPredict On")
     assert (got["team"], got["market"], got["side"], got["line"], got["odds"]) == ("Adelaide", "fow_4", "over", 119.5, 1.9)
+
+
+def test_default_odds_whole_yes_no_line_is_even_money():
+    from value_bets.tips_parse import parse_tip_text
+    assert parse_tip_text("ABU DHABI 143 YES\nHALF STAKE")["odds"] == 2.0
+    assert parse_tip_text("ENG 20 Over Runs 166 Not 🔻")["odds"] == 2.0
+    assert parse_tip_text("Total fours under 25.5")["odds"] == 1.85
+    assert parse_tip_text("Total match fours 48 Not 1.7 units / 17,000")["odds"] == 2.0
+    assert parse_tip_text("ABU DHABI 143 YES @ 1.95") is None or parse_tip_text("ABU DHABI 143 YES @ 1.95")["odds"] == 1.95
