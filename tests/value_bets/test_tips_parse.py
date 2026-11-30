@@ -299,3 +299,9 @@ def test_team_stat_lines_first_innings_side_first_and_dismissals():
     got = parse_tip_text("First innings total under 293.5 Australia vs England Tough pitch")
     assert (got["market"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("first_innings_runs", "under", 293.5, "Australia", "England")
     assert parse_tip_text("Total dismissals OVER 13.5 England vs Australia Play within your limit")["market"] == "match_total_dismissals"
+
+
+def test_a_line_followed_by_the_word_stake_is_not_the_stake_size():
+    got = parse_tip_text("Dubai capitals forus under 11.5 Stake less Taking risk here Live ilt20 match")
+    assert (got["market"], got["line"], got["units"]) == ("team_total_fours", 11.5, 1.0)
+    assert parse_tip_text("HOBART 137 UNDERS HALF STAKE")["units"] == 0.5
