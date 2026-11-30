@@ -1,26 +1,25 @@
-# Cricket value bets - 2026-11-30 09:00 IST
+# Cricket value bets - 2026-11-30 10:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1558 prices
-- **smarkets**: ok, 349 prices
+- **moviodds_bet365**: ok, 1546 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **feedl**: ok, 473 prices, 15 events
+- **smarkets**: ok, 349 prices
+- **feedl**: ok, 463 prices, 15 events
 - **feedk**: ok, 210 prices, 5 events
 - **feede**: ok, 352 prices, 12 events
-- **feedf**: ok, 458 prices, 9 events
-- **feedj**: ok, 400 prices, 8 events
+- **feedf**: ok, 470 prices, 9 events
+- **feedj**: ok, 518 prices, 9 events
 - **feedh**: ok, 1046 prices, 34 events
-- **feedi**: ok, 1453 prices, 33 events
+- **feedi**: ok, 1372 prices, 33 events
 
-Matches starting in next 168h: **22**, markets priced: **384**, value bets: **10** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **22**, markets priced: **382**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
 | 11-30 20:00 IST | Abu Dhabi Knight Riders vs MI Emirates | G9182 batter_fours | Andre Fletcher under 1.5 | 2.25 @ feedi_d | 1.96 | 0.5415 | 14.9% | 2.00% | medium |
 | 11-30 20:00 IST | Abu Dhabi Knight Riders vs MI Emirates | G9182 batter_fours | Tajinder Singh under 1.5 | 1.91 @ feedi_d | 1.76 | 0.6493 | 8.3% | 2.00% | medium |
-| 11-30 20:00 IST | Abu Dhabi Knight Riders vs MI Emirates | G9182 batter_fours | Alishan Sharafu under 1.5 | 2.00 @ feedi_d | 1.85 | 0.5425 | 7.8% | 1.96% | medium |
 | 12-01 13:30 IST | South Africa vs Bangladesh | Bowler Milestones | Taskin Ahmed 2+ yes | 3.50 @ moviodds_bet365 | 3.11 | 0.4031 | 12.6% | 1.26% | low |
 | 12-01 13:30 IST | South Africa vs Bangladesh | Bowler Milestones | Shoriful Islam 2+ yes | 3.50 @ moviodds_bet365 | 3.14 | 0.3984 | 11.3% | 1.14% | low |
 | 12-01 13:30 IST | South Africa vs Bangladesh | G9182 batter_fours | Tristan Stubbs under 1.5 | 2.00 @ feedi_d | 1.90 | 0.6013 | 5.1% | 1.27% | medium |
@@ -31,8 +30,7 @@ Matches starting in next 168h: **22**, markets priced: **384**, value bets: **10
 
 ### Why / notes per bet
 - **Abu Dhabi Knight Riders vs MI Emirates / G9182 batter_fours / Andre Fletcher under 1.5** - why: Model 54% vs market 49% for under 1.5 fours; form 2.3 fours/inn recency-weighted T20 (n_eff 59.0; last 5: 1, 1, 3, 1, 1), bats in 97% of games played; at Zayed Cricket Stadium, Abu Dhabi: 2 inns avg 1.0; vs MI Emirates: 1 inns avg 1.0; context adj: venue environment -3%, at this venue -4%, team H2H context -6%. Notes: 2 market source(s) for fair price; model 0.541 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
-- **Abu Dhabi Knight Riders vs MI Emirates / G9182 batter_fours / Tajinder Singh under 1.5** - why: Model 65% vs market 50% for under 1.5 fours; form 1.6 fours/inn recency-weighted T20 (n_eff 22.0; last 5: 0, 1, 0, 1, 2), bats in 81% of games played; at Zayed Cricket Stadium, Abu Dhabi: 3 inns avg 0.3; vs Abu Dhabi Knight Riders: 1 inns avg 1.0; context adj: venue environment -3%, at this venue -8%, team H2H context +9%. Notes: 2 market source(s) for fair price; model 0.649 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **Abu Dhabi Knight Riders vs MI Emirates / G9182 batter_fours / Alishan Sharafu under 1.5** - why: Model 54% vs market 54% for under 1.5 fours; form 2.4 fours/inn recency-weighted T20 (n_eff 45.6; last 5: 1, 4, 5, 1, 1), bats in 93% of games played; at Zayed Cricket Stadium, Abu Dhabi: 2 inns avg 2.5; vs MI Emirates: 9 inns avg 2.7; context adj: venue environment -3%, team H2H context -6%. Notes: 2 market source(s) for fair price; model 0.542 vs market 0.537; assumes bet void if player doesn't bat/bowl - check book rules
+- **Abu Dhabi Knight Riders vs MI Emirates / G9182 batter_fours / Tajinder Singh under 1.5** - why: Model 65% vs market 50% for under 1.5 fours; form 1.6 fours/inn recency-weighted T20 (n_eff 22.0; last 5: 0, 1, 0, 1, 2), bats in 81% of games played; at Zayed Cricket Stadium, Abu Dhabi: 3 inns avg 0.3; vs Abu Dhabi Knight Riders: 1 inns avg 1.0; context adj: venue environment -3%, at this venue -8%, team H2H context +9%. Notes: 3 market source(s) for fair price; model 0.649 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **South Africa vs Bangladesh / Bowler Milestones / Taskin Ahmed 2+ yes** - why: Model 40% vs market 26% for 2+ wkts; form 1.7 wkts/spell recency-weighted ODI (n_eff 21.4; last 5: 2, 3, 2, 2, 2), bowls in 95% of games, 8.3 overs/spell; at Buffalo Park, KuGumpo City: 1 spells avg 2.0; vs South Africa: 6 spells avg 1.7. Notes: 1 market source(s) for fair price; model 0.403 vs market 0.255; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on moviodds_bet365 O/U 1.5 (de-vigged 0.269); price via unofficial Book A mirror - confirm on Book A before betting
 - **South Africa vs Bangladesh / Bowler Milestones / Shoriful Islam 2+ yes** - why: Model 40% vs market 25% for 2+ wkts; form 1.7 wkts/spell recency-weighted ODI (n_eff 14.6; last 5: 0, 2, 4, 0, 6), bowls in 94% of games, 8.3 overs/spell; vs South Africa: 4 spells avg 1.0. Notes: 1 market source(s) for fair price; model 0.398 vs market 0.252; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on moviodds_bet365 O/U 1.5 (de-vigged 0.269); price via unofficial Book A mirror - confirm on Book A before betting
 - **South Africa vs Bangladesh / G9182 batter_fours / Tristan Stubbs under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.2 fours/inn recency-weighted ODI (n_eff 8.4; last 5: 1, 1, 1, 2, 0), bats in 94% of games played; at Buffalo Park, KuGumpo City: 1 inns avg 0.0. Notes: 2 market source(s) for fair price; model 0.601 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules
@@ -46,4 +44,4 @@ Matches starting in next 168h: **22**, markets priced: **384**, value bets: **10
 
 Unmatched team names (add to mappings/teams.csv): Bagmati Province (male), Central Zone (W) (female), Central Zone (Women) (female), Central Zone (male), East Zone (W) (female), Faisalabad Region (male), Madhesh Province (male), North East Zone (W) (female), North Zone (W) (female), South Zone (W) (female), South Zone (Women) (female), South Zone (male), West Zone (W) (female)
 
-Runtime 121.4s. Snapshot: `odds_20261130T033031Z.jsonl.gz`
+Runtime 322.0s. Snapshot: `odds_20261130T043036Z.jsonl.gz`
