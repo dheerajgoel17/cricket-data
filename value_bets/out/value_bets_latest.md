@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-11-30 13:00 IST
+# Cricket value bets - 2026-11-30 14:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1542 prices
+- **moviodds_bet365**: ok, 1540 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 297 prices
-- **feedl**: ok, 425 prices, 11 events
+- **smarkets**: ok, 316 prices
+- **feedl**: ok, 471 prices, 11 events
 - **feedk**: ok, 210 prices, 5 events
-- **feede**: ok, 250 prices, 10 events
-- **feedf**: ok, 436 prices, 7 events
+- **feede**: ok, 250 prices, 9 events
+- **feedf**: ok, 436 prices, 6 events
 - **feedj**: ok, 462 prices, 6 events
 - **feedh**: ok, 861 prices, 18 events
-- **feedi**: ok, 1168 prices, 19 events
+- **feedi**: ok, 1215 prices, 19 events
 
-Matches starting in next 168h: **17**, markets priced: **319**, value bets: **8** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **16**, markets priced: **321**, value bets: **8** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -42,4 +42,4 @@ Matches starting in next 168h: **17**, markets priced: **319**, value bets: **8*
 
 Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), Faisalabad Region (male), Madhesh Province (male), South Zone (W) (female)
 
-Runtime 296.3s. Snapshot: `odds_20261130T073039Z.jsonl.gz`
+Runtime 115.0s. Snapshot: `odds_20261130T083038Z.jsonl.gz`
