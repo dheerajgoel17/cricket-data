@@ -117,3 +117,24 @@ def test_collect_shared_own_post_once_and_match_later_reply(monkeypatch):
 
     assert not tips_x.own_status_id(url.replace("/trader/", "/other/"), "trader")
     assert not tips_x.own_status_id(url.replace("x.com", "spoof.x.com"), "trader")
+
+
+def test_audit_window_excludes_posts_at_end(monkeypatch):
+    from datetime import datetime, timezone
+
+    from value_bets import tips_poll, tips_tg_public
+
+    day = datetime(2026, 11, 2, tzinfo=timezone.utc)
+    posts = [
+        {"id": "1", "posted_at": "2026-11-01T23:59:59+00:00", "text": "Good morning"},
+        {"id": "2", "posted_at": day.isoformat(), "text": "Good evening"},
+    ]
+    monkeypatch.setattr(tips_tg_public, "fetch_public_channel", lambda *args, **kwargs: posts)
+    audit = []
+    diagnostics = {}
+    tips_poll.collect(
+        [{"tipster_key": "channel", "tg_channel": "channel"}], {},
+        until=day, avatars=False, telegram_only=True, audit_posts=audit, diagnostics=diagnostics,
+    )
+    assert [row[3] for row in audit] == ["tg:channel:1"]
+    assert diagnostics["telegram:channel"]["posts"] == 1

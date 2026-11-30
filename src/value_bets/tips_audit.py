@@ -12,6 +12,8 @@ from collections import Counter
 from typing import Any
 
 MODEL = "@cf/qwen/qwen3.8-27b"
+GROQ_MODEL = "qwen/qwen3.8-27b"
+GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 MAX_OUTPUT_TOKENS = 256
 AUDIT_NEURON_BUDGET = 8_500
 LABELS = ("prop", "fancy", "match_winner", "position_update", "recap", "commentary", "unclear")
@@ -79,7 +81,7 @@ def _neuron_usage(prompt_tokens: int, completion_tokens: int) -> float:
     return (40_909 * prompt_tokens + 290_909 * completion_tokens) / 1_000_000
 
 
-def _classify(texts: list[str], endpoint: str, token: str) -> tuple[list[str], float]:
+def _classify(texts: list[str], endpoint: str, token: str, *, groq_model: str = GROQ_MODEL) -> tuple[list[str], float]:
     posts = [{"index": i, "text": text} for i, text in enumerate(texts)]
     data = {
         "model": MODEL,
@@ -92,6 +94,18 @@ def _classify(texts: list[str], endpoint: str, token: str) -> tuple[list[str], f
         "response_format": {"type": "json_schema", "json_schema": {k: v for k, v in FORMAT.items() if k != "type"}},
         "max_completion_tokens": MAX_OUTPUT_TOKENS,
     }
+    if endpoint == GROQ_ENDPOINT:
+        data["model"] = groq_model
+        data["response_format"] = {"type": "json_object"}
+        data["messages"][0]["content"] += (
+            '\nReturn JSON: {"labels":[{"index":0,"label":"commentary"}]}. '
+            "Include every supplied index exactly once, using the matching label."
+        )
+        del data["chat_template_kwargs"]
+        del data["store"]
+        if groq_model == GROQ_MODEL:
+            data["reasoning_effort"] = "none"
+            data["reasoning_format"] = "hidden"
     request = urllib.request.Request(
         endpoint, data=json.dumps(data).encode(),
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
@@ -103,7 +117,15 @@ def _classify(texts: list[str], endpoint: str, token: str) -> tuple[list[str], f
             break
         except urllib.error.HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == 3:
-                raise AuditError(f"http_{exc.code}") from None
+                suffix = ""
+                if endpoint == GROQ_ENDPOINT:
+                    try:
+                        error_code = json.load(exc).get("error", {}).get("code")
+                    except (OSError, ValueError, AttributeError):
+                        error_code = None
+                    if isinstance(error_code, str) and re.fullmatch(r"[a-z_]{1,40}", error_code):
+                        suffix = ":" + error_code
+                raise AuditError(f"http_{exc.code}" + suffix) from None
             try:
                 delay = float(exc.headers.get("Retry-After") or 2 ** (attempt + 1))
             except (AttributeError, ValueError):
@@ -178,3 +200,33 @@ def audit_posts(posts: list[tuple[str, str, bool, str]], endpoint: str, token: s
         counts["unclassified"] = counts["posts"] - counts["classified"] - counts["no_readable_text"]
     return {"model": MODEL, "channels": {key: dict(counts) for key, counts in stats.items()}, "errors": dict(errors),
             "estimated_neurons": round(neurons), "posts": ledger}
+
+
+
+def _groq_probe() -> int:
+    token = os.environ.get("GROQ_API_KEY", "").strip()
+    if not token:
+        print(json.dumps({"model": GROQ_MODEL, "error": "missing_groq_key"}))
+        return 1
+    posts = [
+        "Laying Team A 1.46 with 5 points",
+        "Context: Laying Team A 1.46 with 5 points\nTARGET: Laid Team A again at 1.38",
+        "Context: Laid Team A at 1.46 and at 1.38 in a two-outcome match against Team B.\nTARGET: Green out Team B 1.28",
+        "Will look to green @ 1.35",
+    ]
+    expected = ["match_winner", "match_winner", "position_update", "commentary"]
+    passed = False
+    for model in (GROQ_MODEL, "llama-3.1-8b-instant"):
+        try:
+            actual, _ = _classify(posts, GROQ_ENDPOINT, token, groq_model=model)
+        except AuditError as error:
+            print(json.dumps({"model": model, "error": str(error)}))
+            continue
+        ok = actual == expected
+        print(json.dumps({"model": model, "labels": actual, "expected": expected, "ok": ok}))
+        passed |= ok
+    return int(not passed)
+
+
+if __name__ == "__main__":
+    raise SystemExit(_groq_probe())
