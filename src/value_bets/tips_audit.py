@@ -81,7 +81,7 @@ def _neuron_usage(prompt_tokens: int, completion_tokens: int) -> float:
     return (40_909 * prompt_tokens + 290_909 * completion_tokens) / 1_000_000
 
 
-def _classify(texts: list[str], endpoint: str, token: str) -> tuple[list[str], float]:
+def _classify(texts: list[str], endpoint: str, token: str, *, groq_model: str = GROQ_MODEL) -> tuple[list[str], float]:
     posts = [{"index": i, "text": text} for i, text in enumerate(texts)]
     data = {
         "model": MODEL,
@@ -95,7 +95,7 @@ def _classify(texts: list[str], endpoint: str, token: str) -> tuple[list[str], f
         "max_completion_tokens": MAX_OUTPUT_TOKENS,
     }
     if endpoint == GROQ_ENDPOINT:
-        data["model"] = GROQ_MODEL
+        data["model"] = groq_model
         data["response_format"] = {"type": "json_object"}
         data["messages"][0]["content"] += (
             '\nReturn JSON: {"labels":[{"index":0,"label":"commentary"}]}. '
@@ -103,8 +103,9 @@ def _classify(texts: list[str], endpoint: str, token: str) -> tuple[list[str], f
         )
         del data["chat_template_kwargs"]
         del data["store"]
-        data["reasoning_effort"] = "none"
-        data["reasoning_format"] = "hidden"
+        if groq_model == GROQ_MODEL:
+            data["reasoning_effort"] = "none"
+            data["reasoning_format"] = "hidden"
     request = urllib.request.Request(
         endpoint, data=json.dumps(data).encode(),
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
@@ -116,7 +117,15 @@ def _classify(texts: list[str], endpoint: str, token: str) -> tuple[list[str], f
             break
         except urllib.error.HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == 3:
-                raise AuditError(f"http_{exc.code}") from None
+                suffix = ""
+                if endpoint == GROQ_ENDPOINT:
+                    try:
+                        error_code = json.load(exc).get("error", {}).get("code")
+                    except (OSError, ValueError, AttributeError):
+                        error_code = None
+                    if isinstance(error_code, str) and re.fullmatch(r"[a-z_]{1,40}", error_code):
+                        suffix = ":" + error_code
+                raise AuditError(f"http_{exc.code}" + suffix) from None
             try:
                 delay = float(exc.headers.get("Retry-After") or 2 ** (attempt + 1))
             except (AttributeError, ValueError):
@@ -206,13 +215,17 @@ def _groq_probe() -> int:
         "Will look to green @ 1.35",
     ]
     expected = ["match_winner", "match_winner", "position_update", "commentary"]
-    try:
-        actual, _ = _classify(posts, GROQ_ENDPOINT, token)
-    except AuditError as error:
-        print(json.dumps({"model": GROQ_MODEL, "error": str(error)}))
-        return 1
-    print(json.dumps({"model": GROQ_MODEL, "labels": actual, "expected": expected, "ok": actual == expected}))
-    return int(actual != expected)
+    passed = False
+    for model in (GROQ_MODEL, "llama-3.1-8b-instant"):
+        try:
+            actual, _ = _classify(posts, GROQ_ENDPOINT, token, groq_model=model)
+        except AuditError as error:
+            print(json.dumps({"model": model, "error": str(error)}))
+            continue
+        ok = actual == expected
+        print(json.dumps({"model": model, "labels": actual, "expected": expected, "ok": ok}))
+        passed |= ok
+    return int(not passed)
 
 
 if __name__ == "__main__":
