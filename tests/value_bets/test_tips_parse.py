@@ -244,3 +244,20 @@ def test_conditional_entries_do_not_produce_tips():
     assert parse_tip_text(text) is None
     assert classify_tip_intent(text, {"kind": "fancy", "side": "under", "line": 0.5}) == "commentary"
     assert parse_tip_text("Adelaide laid again @ 1.30")["intent"] == "tip"
+
+
+def test_verb_first_match_lays_and_hedge_captions():
+    from value_bets.tips_parse import cashout_odds, is_position_update
+
+    first = parse_tip_text("Laying Renegades 1.46 with 5 points")
+    again = parse_tip_text("Laid Renegades again at 1.38 with 2 points")
+    assert (first["market"], first["team"], first["action"], first["odds"], first["units"]) == (
+        "match_winner", "Renegades", "lay", 1.46, 5,
+    )
+    assert (again["action"], again["odds"], again["units"]) == ("lay", 1.38, 2)
+    assert is_position_update("Green out Stars 1.28")
+    assert cashout_odds("Green out Stars 1.28") is None
+    assert not is_position_update("Will look to green @ 1.35")
+    assert cashout_odds("Will look to green @ 1.35") is None
+    assert is_position_update("All liability off at 1.28")
+    assert cashout_odds("All liability off at 1.28") is None

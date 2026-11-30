@@ -137,6 +137,7 @@ async def _fetch_async(
                     }
                     if audit:
                         row["audit_text"] = tips_ocr.merge_caption_ocr(caption, ocr)
+                        row["audit_photo_readable"] = bool(ocr)
                     if avatar:
                         row["avatar"] = avatar
                     out.append(row)

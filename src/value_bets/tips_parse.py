@@ -54,6 +54,11 @@ _BUNDLE_TEAM_LINE = re.compile(r"^([A-Za-z][A-Za-z .'-]{1,35})\s+(\d+(?:\.\d+)?)
 _STAKED_RUNLINE = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z .'-]{1,30})\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|overs?|unders?)\s*[!✅]*$", re.I,
 )
+_WINNER_PREFIX = re.compile(
+    r"^(?P<act>backed|backing|laid|laying)(?:\s+(?:again|more))?\s+"
+    r"(?P<sel>[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)(?:\s+(?:again|more))?\s+"
+    r"(?:(?:@|at\b)\s*)?(?P<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])", re.I,
+)
 _ANNOUNCED_PP = re.compile(
     r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
 )
@@ -104,18 +109,22 @@ _ADJUSTMENT = re.compile(
 )
 
 
+_PLANNED_EXIT = re.compile(r"\b(?:will|would|plan to|looking to|look to|want to)\s+(?:look to\s+)?(?:green|exit|cash|hedge)\b", re.I)
+_LIABILITY_OFF = re.compile(r"\b(?:all liability off|no liability left|free[ -]?roll)\b", re.I)
+
+
 def _tip_caption(text: str) -> str:
     return re.split(r"\n\s*(?:available at\b|#)", text, maxsplit=1, flags=re.I)[0]
 
 
 def is_position_update(text: str) -> bool:
     caption = _tip_caption(text)
-    return bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption))
+    return not _PLANNED_EXIT.search(caption) and bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _LIABILITY_OFF.search(caption))
 
 
 def cashout_odds(text: str) -> float | None:
     text = _tip_caption(text)
-    if _ADJUSTMENT.search(text) or re.search(r"\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't", text, re.I):
+    if _PLANNED_EXIT.search(text) or _LIABILITY_OFF.search(text) or _ADJUSTMENT.search(text) or re.search(r"\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't", text, re.I):
         return None
     update = _CASHOUT.search(text)
     if not update:
@@ -357,7 +366,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": _clean(scored["team"]), "market": f"overs_{int(scored['overs'])}",
                 "inn": 0, "side": "over" if side in ("yes", "over") else "under",
                 "line": _half(side, float(scored["line"])), **stake_bits, **match_bits}
-    won = _WINNER.match(first)
+    won = _WINNER.match(first) or _WINNER_PREFIX.match(first)
     if not pick and won and not re.search(r"\b(?:to\s+score|total|runs?|overs?)\b", first, re.I):
         back = won["act"].lower().startswith("back")
         draw = won["sel"].lower() == "draw"
