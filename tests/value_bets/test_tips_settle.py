@@ -519,3 +519,10 @@ def test_reread_keeps_the_odds_already_on_the_row():
            "text": "England A 10 Over Runs 65 Yes", "match_a": "England A", "match_b": "West Indies A"}
     got = reread(tip)
     assert got is None or got["odds"] == 2.0
+
+
+def test_dismissals_count_every_wicket_of_the_match():
+    tip = {**TIP, "market": "match_total_dismissals", "text": "Total dismissals OVER 13.5", "line": 13.5, "side": "over", "team": "", "match_a": "North Stars", "match_b": "South"}
+    score = card(innings("North Stars", 150, wkts=8), innings("South", 100, wkts=6))
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: score)["status"] == "won"
+    assert settle_one({**tip, "line": 14.5}, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"

@@ -4,6 +4,8 @@ import { LightBulbIcon } from "@heroicons/react/24/outline";
 import { ScrollRow } from "@/components/app/scroll-row";
 import { Panel, StatTile, StickyFilterBand } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
+import { tipsterNote } from "@cricket/engine/tipster-note.js";
+import { Note } from "@/components/app/note";
 import { type TipRow, PnlCurve, TipCard, TipsterCard, pnlSeries, summarize, units } from "@/components/app/tip-card";
 import { EmptyState } from "@/components/app/empty-state";
 import { useQ } from "@/components/app/forms";
@@ -60,6 +62,7 @@ export function TipsPage() {
   const filtered = !!(tipster || status);
   const all = summarize(tipsters);
   const sum = tipster ? summarize(tipsters.filter((a) => a.tipster_key === tipster)) : all;
+  const note = tipster ? tipsterNote(tipster) : null;
   const days = groupByDay(tips);
   const order = new Map(tips.slice(0, 8).map((x, i) => [x.id, i])); // the first screenful of cards rises in; the rest appear at once
   const pnl = pnlSeries(tips);
@@ -91,6 +94,7 @@ export function TipsPage() {
                 onSelect={() => { track("tips_filter", { tipster: a.tipster_key }); setQ({ t: a.tipster_key }); }} />
             ))}
           </ScrollRow>
+          {note ? <Note title={note.title} items={note.items} /> : null}
         </>
       )}
       <StickyFilterBand>

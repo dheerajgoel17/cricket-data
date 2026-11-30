@@ -42,7 +42,15 @@
       "x_handle": "iamenaam",
       "avatar": "https://unavatar.io/twitter/iamenaam",
       "tg_kind": "public",
-      "tg_channel": "enaamthecricketanalyst"
+      "tg_channel": "enaamthecricketanalyst",
+      "lay_units": "stake"
+    },
+    {
+      "tipster_key": "rocking_bets",
+      "name": "Rocking Bets",
+      "tg_kind": "public",
+      "tg_channel": "Rockingbets0105",
+      "x_handle": "kad75263"
     }
   ]
 }
