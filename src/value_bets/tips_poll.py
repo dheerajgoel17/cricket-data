@@ -260,12 +260,12 @@ def collect(
     public = [t for t in tipsters if (t.get("tg_kind") or "public") == "public" and t.get("tg_channel")]
     private = [t for t in tipsters if t.get("tg_kind") == "private" and t.get("tg_channel")]
 
-    def audit_context(post: dict, captions: dict[str, str], previous: str, body: str) -> str:
+    def audit_context(post: dict, captions: dict[str, str], previous: list[str], body: str) -> str:
         if not body.strip():
             return ""
         parent = captions.get(str(post.get("reply_to") or ""), "")
-        context = previous[-350:] if previous else ""
-        if parent and parent != previous:
+        context = "\n".join(caption[:250] for caption in previous[-4:] if caption)
+        if parent and parent not in previous:
             context += "\nReply parent: " + parent[:450]
         return f"Context: {context}\nTARGET: {body}" if context else body
 
@@ -273,7 +273,7 @@ def collect(
         chan = str(t["tg_channel"]).lstrip("@")
         after = int(tg_state.get(chan) or 0)
         posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since, include_media_only=audit_posts is not None)
-        prior = ""
+        prior: list[str] = []
         captions = {str(post["id"]): post.get("preview_text") or post.get("text") or "" for post in posts}
         stats = diagnostics[f"telegram:{t['tipster_key']}"] = {"status": "ok", "posts": len(posts)}
         handle = str(t.get("x_handle") or "").lstrip("@")
@@ -297,7 +297,8 @@ def collect(
                 if photo and not photo_text:
                     stats["photos_needing_review"] = stats.get("photos_needing_review", []) + [mid]
                 audit_body = audit_context(p, captions, prior, audit_body)
-                prior = captions[str(mid)]
+                prior.append(captions[str(mid)])
+                del prior[:-4]
             if status_id:
                 preview = p.get("preview_text") if tips_x.own_status_id(p.get("preview_url", ""), handle) == status_id else ""
                 caption = preview or tips_x.fetch_status_text(handle, status_id)
@@ -344,7 +345,7 @@ def collect(
                 "status": private_status.get(key) or private_status.get("session") or "unavailable",
                 "posts": sum(p.get("tipster_key") == key for p in priv_posts),
             }
-        private_context: dict[str, str] = {}
+        private_context: dict[str, list[str]] = {}
         private_captions: dict[str, dict[str, str]] = {}
         if audit_posts is not None:
             priv_posts.sort(key=lambda post: (str(post["channel"]), int(post["id"])))
@@ -371,9 +372,11 @@ def collect(
             )
             if audit_posts is not None:
                 body = p.get("audit_text") or ""
-                context = audit_context(p, private_captions[chan], private_context.get(chan, ""), body)
+                previous = private_context.setdefault(chan, [])
+                context = audit_context(p, private_captions[chan], previous, body)
                 audit_posts.append((owner["tipster_key"], context, any(r.get("pick") for r in rows), tips_parse.tip_id_telegram(chan, mid)))
-                private_context[chan] = body
+                previous.append(body)
+                del previous[:-4]
             audit = diagnostics[f"telegram:{owner['tipster_key']}"]
             if audit_posts is not None and p.get("has_photo") and not p.get("audit_photo_readable"):
                 audit.setdefault("photos_needing_review", []).append(mid)
