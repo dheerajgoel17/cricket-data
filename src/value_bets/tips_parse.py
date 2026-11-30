@@ -45,7 +45,7 @@ _MATCH_TOTAL = re.compile(
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
 _FOW = re.compile(
-    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+fall\s+of\s+(?:(?:1st|first)\s+)?(?P<n>\d{1,2})(?:st|nd|rd|th)?\s+wickets?\s+runs?\s*[:–—-]?\s*"
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+fall\s+of\s+(?:(?:1st|first)\s+)?(?P<n>\d{1,2})(?:st|nd|rd|th)?\s+wickets?\s+(?:runs?\s*)?[:–—-]?\s*"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
 _COMPACT_VS = re.compile(r"\b([A-Z]{2,12})(?:vs|v)([A-Z]{2,12})\b")
