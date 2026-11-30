@@ -369,7 +369,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     won = _WINNER.match(first) or _WINNER_PREFIX.match(first)
     if not pick and won and not re.search(r"\b(?:to\s+score|total|runs?|overs?)\b", first, re.I):
         back = won["act"].lower().startswith("back")
-        draw = won["sel"].lower() == "draw"
+        draw = bool(re.fullmatch(r"draw(?:\s+in\s+[A-Za-z .&'-]+?\s+tests?)?", won["sel"].strip(), re.I))  # "Draw in Bangladesh test" is the draw, not a team
         pick = {"kind": "fancy", "team": "" if draw else _clean(won["sel"]), "inn": 0,
                 "market": "match_draw" if draw else "match_winner", "side": "over" if back else "under", "line": 0.5,
                 **stake_bits, "action": "back" if back else "lay", **match_bits}

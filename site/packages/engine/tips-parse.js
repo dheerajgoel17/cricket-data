@@ -238,7 +238,7 @@ export function parseTipText(text) {
     ?? /^(?<act>backed|backing|laid|laying)(?:\s+(?:again|more))?\s+(?<sel>[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)(?:\s+(?:again|more))?\s+(?:(?:@|at\b)\s*)?(?<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])/i.exec(first)?.groups;
   if (!pick && won && !/\b(?:to\s+score|total|runs?|overs?)\b/i.test(first)) {
     const back = won.act.toLowerCase().startsWith("back");
-    const draw = won.sel.toLowerCase() === "draw";
+    const draw = /^draw(?:\s+in\s+[A-Za-z .&'-]+?\s+tests?)?$/i.test(won.sel.trim());
     pick = {
       kind: "fancy", team: draw ? "" : cleanName(won.sel), inn: 0, market: draw ? "match_draw" : "match_winner",
       side: back ? "over" : "under", line: 0.5, ...stakeBits, action: back ? "back" : "lay",

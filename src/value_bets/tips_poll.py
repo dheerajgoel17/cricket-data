@@ -201,6 +201,17 @@ def _payload(
     return row
 
 
+def _pick_key(row: dict) -> tuple:
+    pick = row.get("pick") or {}
+    return (pick.get("market"), pick.get("side"), pick.get("line"), str(pick.get("team") or "").lower(), pick.get("player_name"), pick.get("stat"))
+
+
+def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
+    """A reply that quotes a receipt of the play it answers (same market, side, line and selection) is that play, not a new entry."""
+    seen = {_pick_key(r) for r in parent_rows if r.get("pick")}
+    return [r for r in rows if not (r.get("pick") and _pick_key(r) in seen)]
+
+
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, **kwargs) -> list[dict]:
     picks = tips_parse.announced_bundle(text)
     if not picks:
@@ -355,6 +366,8 @@ def collect(
             priv_posts.sort(key=lambda post: (str(post["channel"]), int(post["id"])))
             for post in priv_posts:
                 private_captions.setdefault(str(post["channel"]), {})[str(post["id"])] = post.get("audit_text") or ""
+        announced: dict[int, list[dict]] = {}
+        priv_posts.sort(key=lambda post: (str(post["channel"]), int(post["id"])))  # parents before replies
         for p in priv_posts:
             chan = str(p.get("channel") or "")
             mid = int(p["id"])
@@ -374,6 +387,9 @@ def collect(
                 avatar=str(p.get("avatar") or ""),
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
             )
+            if p.get("reply_to") and rows:
+                rows = drop_receipts(rows, announced.get(int(p["reply_to"]), []))
+            announced[mid] = rows
             if evidence is not None:
                 parsed = tips_parse.parse_tip_text(p.get("audit_text") or "") or {}
                 evidence.append({
