@@ -17,7 +17,7 @@ import { PnlCurve, TipCard, TipsRecord, pnlSeries, TipsterCard, summarize, type 
 import { Chips, ChipsEdge, filterBar } from "@/ui/chips";
 import { Button } from "@/ui/button";
 import { HScroll } from "@/ui/h-scroll";
-import { cap, color, space } from "@/ui/tokens";
+import { cap, color, space, type } from "@/ui/tokens";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
 
 const STATUS: [string, string][] = [["", "All statuses"], ["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["unparseable", "Text"]];
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   row: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
   note: { marginHorizontal: space.gutter, marginTop: space.snug, paddingLeft: space.snug, borderLeftWidth: 2, borderLeftColor: color.hairline, gap: 4 },
   noteTitle: { ...cap, color: color["muted-foreground"] },
-  noteItem: { color: color["muted-foreground"], fontSize: 13, lineHeight: 18 },
+  noteItem: { ...type.footnote, color: color["muted-foreground"] },
   dayLabel: { ...cap, color: color["muted-foreground"], paddingHorizontal: space.gutter, paddingTop: space.stack, paddingBottom: space.snug },
 });
 
