@@ -1,17 +1,17 @@
 {
- "generated_at_utc": "2026-12-01T11:30:46Z",
- "generated_at_ist": "2026-12-01 17:00 IST",
- "runtime_secs": 120.0,
+ "generated_at_utc": "2026-12-01T12:31:12Z",
+ "generated_at_ist": "2026-12-01 18:01 IST",
+ "runtime_secs": 120.9,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
-  "history_last_match": "2026-11-30",
-  "commit": "0a2fc9be6d"
+  "history_last_match": "2026-12-01",
+  "commit": "230e966a00"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 1414,
-   "secs": 0.9
+   "rows": 1446,
+   "secs": 0.3
   },
   "feedg": {
    "status": "error",
@@ -20,53 +20,53 @@
   },
   "smarkets": {
    "status": "ok",
-   "rows": 270,
-   "secs": 2.0
+   "rows": 279,
+   "secs": 1.9
   },
   "feedl": {
    "status": "ok",
-   "rows": 460,
-   "secs": 7.2,
-   "events": 11
+   "rows": 466,
+   "secs": 6.9,
+   "events": 12
   },
   "feedk": {
    "status": "ok",
    "rows": 156,
-   "secs": 13.8,
+   "secs": 13.9,
    "events": 5
   },
   "feede": {
    "status": "ok",
    "rows": 280,
-   "secs": 26.8,
-   "events": 10
+   "secs": 24.5,
+   "events": 9
   },
   "feedf": {
    "status": "ok",
    "rows": 302,
-   "secs": 44.4,
-   "events": 9
+   "secs": 36.2,
+   "events": 8
   },
   "feedj": {
    "status": "ok",
-   "rows": 451,
-   "secs": 59.0,
-   "events": 5
+   "rows": 550,
+   "secs": 40.2,
+   "events": 6
   },
   "feedi": {
    "status": "ok",
-   "rows": 1146,
-   "secs": 87.6,
-   "events": 23
+   "rows": 1347,
+   "secs": 78.0,
+   "events": 24
   },
   "feedh": {
    "status": "ok",
-   "rows": 666,
-   "secs": 88.8,
-   "events": 24
+   "rows": 776,
+   "secs": 79.9,
+   "events": 28
   }
  },
- "snapshot": "odds_20261201T113046Z.jsonl.gz",
+ "snapshot": "odds_20261201T123112Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -148,22 +148,22 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 17,
-  "rows_in_window": 4702,
-  "selections_with_model": 1912,
-  "selections_with_market_fair": 2103,
-  "markets_in_window": 284,
-  "value_bets": 8,
+  "events_in_window": 22,
+  "rows_in_window": 5174,
+  "selections_with_model": 2082,
+  "selections_with_market_fair": 2401,
+  "markets_in_window": 315,
+  "value_bets": 9,
   "dropped_by_filter": {
-   "model_market_gap": 952,
-   "odds_range": 106,
-   "model_disagrees": 3,
-   "model_only_no_market": 76,
+   "model_market_gap": 1065,
+   "odds_range": 102,
+   "policy_min_edge": 4,
+   "market_disabled": 6,
+   "model_only_no_market": 75,
+   "model_disagrees": 2,
    "suspect_edge": 1,
-   "loose_name_match": 4,
-   "policy_min_edge": 3,
+   "loose_name_match": 5,
    "rarely_selected": 1,
-   "market_disabled": 5,
    "policy_max_odds": 7,
    "small_sample": 4
   },
@@ -171,44 +171,44 @@
   "innings_milestones_unmodelled": 40,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 501,
-    "mean_model_p": 0.044,
-    "mean_market_p": 0.055,
-    "mean_logit_diff_model_minus_market": 0.034,
-    "mean_abs_logit_diff": 0.765,
-    "corr": 0.761
+    "n_prices": 602,
+    "mean_model_p": 0.042,
+    "mean_market_p": 0.056,
+    "mean_logit_diff_model_minus_market": -0.023,
+    "mean_abs_logit_diff": 0.79,
+    "corr": 0.756
    },
    "top_bowler_team": {
-    "n_prices": 291,
-    "mean_model_p": 0.086,
-    "mean_market_p": 0.085,
-    "mean_logit_diff_model_minus_market": -0.056,
-    "mean_abs_logit_diff": 0.403,
-    "corr": 0.544
+    "n_prices": 361,
+    "mean_model_p": 0.088,
+    "mean_market_p": 0.086,
+    "mean_logit_diff_model_minus_market": -0.055,
+    "mean_abs_logit_diff": 0.401,
+    "corr": 0.603
    },
    "batter_runs": {
-    "n_prices": 712,
+    "n_prices": 746,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.35,
-    "corr": 0.164
+    "mean_abs_logit_diff": 0.348,
+    "corr": 0.162
    },
    "batter_sixes": {
     "n_prices": 177,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
-    "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.254,
-    "corr": 0.589
+    "mean_logit_diff_model_minus_market": -0.0,
+    "mean_abs_logit_diff": 0.251,
+    "corr": 0.579
    },
    "batter_fours": {
     "n_prices": 175,
     "mean_model_p": 0.499,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.003,
-    "mean_abs_logit_diff": 0.26,
-    "corr": 0.613
+    "mean_abs_logit_diff": 0.274,
+    "corr": 0.582
    },
    "bowler_wickets": {
     "n_prices": 120,
@@ -219,12 +219,12 @@
     "corr": 0.972
    },
    "batter_milestone": {
-    "n_prices": 861,
-    "mean_model_p": 0.44,
-    "mean_market_p": 0.454,
-    "mean_logit_diff_model_minus_market": -0.095,
-    "mean_abs_logit_diff": 0.485,
-    "corr": 0.985
+    "n_prices": 870,
+    "mean_model_p": 0.443,
+    "mean_market_p": 0.456,
+    "mean_logit_diff_model_minus_market": -0.092,
+    "mean_abs_logit_diff": 0.497,
+    "corr": 0.986
    },
    "bowler_milestone": {
     "n_prices": 149,
@@ -235,50 +235,24 @@
     "corr": 0.993
    },
    "top_batter_match": {
-    "n_prices": 594,
+    "n_prices": 683,
     "mean_model_p": 0.011,
     "mean_market_p": 0.022,
-    "mean_logit_diff_model_minus_market": -0.457,
-    "mean_abs_logit_diff": 1.138,
-    "corr": 0.777
+    "mean_logit_diff_model_minus_market": -0.494,
+    "mean_abs_logit_diff": 1.117,
+    "corr": 0.737
    },
    "top_bowler_match": {
-    "n_prices": 370,
-    "mean_model_p": 0.026,
-    "mean_market_p": 0.032,
-    "mean_logit_diff_model_minus_market": -0.368,
-    "mean_abs_logit_diff": 1.767,
-    "corr": 0.119
+    "n_prices": 416,
+    "mean_model_p": 0.028,
+    "mean_market_p": 0.034,
+    "mean_logit_diff_model_minus_market": -0.423,
+    "mean_abs_logit_diff": 1.723,
+    "corr": 0.124
    }
   }
  },
  "events_in_window": [
-  {
-   "event": "female|England U19-Women|India U19-Women|2026-12-01",
-   "start_ist": "2026-12-01 18:00 IST",
-   "format": "T20",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "England U19-Women",
-    "India U19-Women"
-   ],
-   "sources": [
-    "moviodds_bet365"
-   ]
-  },
-  {
-   "event": "female|England|India|2026-12-01",
-   "start_ist": "2026-12-01 18:00 IST",
-   "format": "T20",
-   "format_source": "name",
-   "teams_matched": [
-    "England",
-    "India"
-   ],
-   "sources": [
-    "smarkets"
-   ]
-  },
   {
    "event": "male|Gulf Giants|Sharjah|2026-12-01",
    "start_ist": "2026-12-01 19:30 IST",
@@ -326,6 +300,16 @@
    ]
   },
   {
+   "event": "male|central zone|east zone|2026-12-02",
+   "start_ist": "2026-12-02 08:30 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feedh_d"
+   ]
+  },
+  {
    "event": "male|Baroda|Keralam|2026-12-02",
    "start_ist": "2026-12-02 09:00 IST",
    "format": null,
@@ -346,6 +330,7 @@
    "format_source": "name",
    "teams_matched": null,
    "sources": [
+    "feedi_d",
     "smarkets"
    ]
   },
@@ -356,6 +341,7 @@
    "format_source": "name",
    "teams_matched": null,
    "sources": [
+    "feedi_d",
     "smarkets"
    ]
   },
@@ -372,6 +358,26 @@
     "feedh_d",
     "feedi_d",
     "feedj_d"
+   ]
+  },
+  {
+   "event": "male|north zone|south zone|2026-12-02",
+   "start_ist": "2026-12-02 09:00 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feedh_d"
+   ]
+  },
+  {
+   "event": "male|Islamabad Region|faisalabad region|2026-12-02",
+   "start_ist": "2026-12-02 10:00 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feedi_d"
    ]
   },
   {
@@ -398,6 +404,7 @@
    "format_source": "name",
    "teams_matched": null,
    "sources": [
+    "feedi_d",
     "smarkets"
    ]
   },
@@ -415,6 +422,16 @@
     "feedh_d",
     "feedi_d",
     "smarkets"
+   ]
+  },
+  {
+   "event": "male|north east zone|west zone|2026-12-02",
+   "start_ist": "2026-12-02 13:30 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feedh_d"
    ]
   },
   {
@@ -462,6 +479,16 @@
    ]
   },
   {
+   "event": "female|muscat thunders|wadi kabir royals|2026-12-02",
+   "start_ist": "2026-12-02 16:00 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "smarkets"
+   ]
+  },
+  {
    "event": "male|Mumbai|Punjab|2026-12-02",
    "start_ist": "2026-12-02 16:30 IST",
    "format": "T20",
@@ -492,10 +519,35 @@
     "feedf_p",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedk_leoal",
     "feedl",
     "moviodds_bet365",
     "smarkets"
+   ]
+  },
+  {
+   "event": "female|danube titans|sohar smashers|2026-12-02",
+   "start_ist": "2026-12-02 20:30 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "smarkets"
+   ]
+  },
+  {
+   "event": "female|Brisbane Heat Women|Perth Scorchers Women|2026-12-03",
+   "start_ist": "2026-12-03 13:40 IST",
+   "format": "T20",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Brisbane Heat Women",
+    "Perth Scorchers Women"
+   ],
+   "sources": [
+    "feedi_d",
+    "moviodds_bet365"
    ]
   },
   {
@@ -516,6 +568,65 @@
   }
  ],
  "value_bets": [
+  {
+   "event_key": "male|Gulf Giants|Sharjah Warriorz|2026-12-01",
+   "match": "Sharjah Warriorz vs Gulf Giants",
+   "start_utc": "2026-12-01T14:30:00Z",
+   "start_ist": "2026-12-01 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "G9182 batter_fours",
+   "team_scope": "",
+   "selection": "Liam Livingstone under 1.5",
+   "player_matched_as": "Liam Livingstone",
+   "player_id": "50c6bc2b",
+   "player_team": "Gulf Giants",
+   "stat": "fours",
+   "inn": 0,
+   "line": 1.5,
+   "side": "under",
+   "best_odds": 1.8,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.8,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0794,
+   "implied_prob": 0.5556,
+   "fair_odds": 1.619,
+   "fair_prob": 0.6175,
+   "model_prob": 0.6676,
+   "market_prob": 0.5766,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.1116,
+   "edge_pct": 11.16,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 67% vs market 58% for under 1.5 fours; form 1.4 fours/inn recency-weighted T20 (n_eff 84.4; last 5: 0, 0, 0, 0, 2), bats in 93% of games played; at Sharjah Cricket Stadium, Sharjah: 10 inns avg 0.4; vs Sharjah Warriorz: 3 inns avg 0.7; context adj: venue environment -3%, at this venue -15%, team H2H context +3%; weather: cloud cover 87%",
+   "notes": "2 market source(s) for fair price; model 0.668 vs market 0.577; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 84.4,
+    "expected": 1.35,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.928,
+    "venue_matched": "sharjah cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "ven_fours",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 65,
+    "cloud_pct": 87,
+    "source": "Open-Meteo forecast"
+   }
+  },
   {
    "event_key": "male|Gulf Giants|Sharjah Warriorz|2026-12-01",
    "match": "Gulf Giants vs Sharjah Warriorz",
@@ -541,18 +652,18 @@
    "back_liquidity": null,
    "overround": null,
    "implied_prob": 0.2105,
-   "fair_odds": 4.42,
-   "fair_prob": 0.2263,
+   "fair_odds": 4.438,
+   "fair_prob": 0.2253,
    "model_prob": 0.2236,
-   "market_prob": 0.2285,
+   "market_prob": 0.2267,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0748,
-   "edge_pct": 7.48,
-   "kelly_quarter_stake_pct": 0.5,
+   "edge": 0.0702,
+   "edge_pct": 7.02,
+   "kelly_quarter_stake_pct": 0.47,
    "n_sources": 3,
    "confidence": "medium",
-   "why": "Model 22% vs market 23% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.0; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%; weather: cloud cover 72%",
-   "notes": "3 market source(s) for fair price; model 0.224 vs market 0.228; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)",
+   "why": "Model 22% vs market 23% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.0; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%; weather: cloud cover 87%",
+   "notes": "3 market source(s) for fair price; model 0.224 vs market 0.227; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)",
    "model_detail": {
     "n_eff": 100.0,
     "expected": 33.02,
@@ -568,8 +679,8 @@
    "weather": {
     "rain_prob_max_pct": 0,
     "rain_mm_in_window": 0.0,
-    "humidity_pct": 54,
-    "cloud_pct": 72,
+    "humidity_pct": 65,
+    "cloud_pct": 87,
     "source": "Open-Meteo forecast"
    }
   },
@@ -751,6 +862,63 @@
    "start_ist": "2026-12-02 13:45 IST",
    "format": "T20",
    "gender": "male",
+   "market_type": "batter_sixes",
+   "market": "G9181 batter_sixes",
+   "team_scope": "",
+   "selection": "Jordan Matthew Cox under 0.5",
+   "player_matched_as": "Jordan Cox",
+   "player_id": "ff154ecd",
+   "player_team": "England",
+   "stat": "sixes",
+   "inn": 0,
+   "line": 0.5,
+   "side": "under",
+   "best_odds": 2.3,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 2.3,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0713,
+   "implied_prob": 0.4348,
+   "fair_odds": 2.106,
+   "fair_prob": 0.4748,
+   "model_prob": 0.5387,
+   "market_prob": 0.4225,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.092,
+   "edge_pct": 9.2,
+   "kelly_quarter_stake_pct": 1.77,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 54% vs market 42% for under 0.5 sixes; form 1.1 sixes/inn recency-weighted T20 (n_eff 61.7; last 5: 1, 1, 0, 1, 2), bats in 89% of games played; vs Australia: 5 inns avg 0.4; context adj: venue environment -5%",
+   "notes": "2 market source(s) for fair price; model 0.539 vs market 0.422; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 61.7,
+    "expected": 1.03,
+    "nb_alpha": 1.536,
+    "p_bats_or_bowls": 0.89,
+    "venue_matched": "manuka oval",
+    "context_terms": [
+     "env_sixes",
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 58,
+    "cloud_pct": 2,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "male|Australia|England|2026-12-02",
+   "match": "Australia vs England",
+   "start_utc": "2026-12-02T08:15:00Z",
+   "start_ist": "2026-12-02 13:45 IST",
+   "format": "T20",
+   "gender": "male",
    "market_type": "batter_fours",
    "market": "Batter Total Match Fours",
    "team_scope": "",
@@ -828,82 +996,23 @@
    "back_liquidity": null,
    "overround": 0.079,
    "implied_prob": 0.5,
-   "fair_odds": 1.858,
-   "fair_prob": 0.5381,
+   "fair_odds": 1.879,
+   "fair_prob": 0.5321,
    "model_prob": 0.6096,
-   "market_prob": 0.4796,
+   "market_prob": 0.4687,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0762,
-   "edge_pct": 7.62,
-   "kelly_quarter_stake_pct": 1.91,
+   "edge": 0.0642,
+   "edge_pct": 6.42,
+   "kelly_quarter_stake_pct": 1.6,
    "n_sources": 3,
    "confidence": "medium",
-   "why": "Model 61% vs market 48% for under 2.5 fours; form 3.3 fours/inn recency-weighted T20 (n_eff 63.6; last 5: 9, 1, 0, 3, 1), bats in 96% of games played; at Manuka Oval, Canberra: 6 inns avg 1.7; vs England: 10 inns avg 2.3; context adj: venue environment +3%, at this venue -7%, team H2H context -4%",
-   "notes": "3 market source(s) for fair price; model 0.610 vs market 0.480; assumes bet void if player doesn't bat/bowl - check book rules",
+   "why": "Model 61% vs market 47% for under 2.5 fours; form 3.3 fours/inn recency-weighted T20 (n_eff 63.6; last 5: 9, 1, 0, 3, 1), bats in 96% of games played; at Manuka Oval, Canberra: 6 inns avg 1.7; vs England: 10 inns avg 2.3; context adj: venue environment +3%, at this venue -7%, team H2H context -4%",
+   "notes": "3 market source(s) for fair price; model 0.610 vs market 0.469; assumes bet void if player doesn't bat/bowl - check book rules",
    "model_detail": {
     "n_eff": 63.6,
     "expected": 2.69,
     "nb_alpha": 0.958,
     "p_bats_or_bowls": 0.964,
-    "venue_matched": "manuka oval",
-    "context_terms": [
-     "p_bat",
-     "env_fours",
-     "ven_fours",
-     "h2h_runs"
-    ]
-   },
-   "rain_risk": false,
-   "weather": {
-    "rain_prob_max_pct": 0,
-    "rain_mm_in_window": 0.0,
-    "humidity_pct": 58,
-    "cloud_pct": 2,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "male|Australia|England|2026-12-02",
-   "match": "Australia vs England",
-   "start_utc": "2026-12-02T08:15:00Z",
-   "start_ist": "2026-12-02 13:45 IST",
-   "format": "T20",
-   "gender": "male",
-   "market_type": "batter_fours",
-   "market": "G9182 batter_fours",
-   "team_scope": "",
-   "selection": "Jake Fraser-McGurk under 1.5",
-   "player_matched_as": "Jake Fraser-McGurk",
-   "player_id": "9b6e1b3f",
-   "player_team": "Australia",
-   "stat": "fours",
-   "inn": 0,
-   "line": 1.5,
-   "side": "under",
-   "best_odds": 1.909,
-   "best_source": "feedi_d",
-   "effective_odds_after_commission": 1.909,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0794,
-   "implied_prob": 0.5238,
-   "fair_odds": 1.809,
-   "fair_prob": 0.5527,
-   "model_prob": 0.582,
-   "market_prob": 0.5288,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0551,
-   "edge_pct": 5.51,
-   "kelly_quarter_stake_pct": 1.52,
-   "n_sources": 3,
-   "confidence": "medium",
-   "why": "Model 58% vs market 53% for under 1.5 fours; form 1.4 fours/inn recency-weighted T20 (n_eff 36.2; last 5: 0, 1, 1, 0, 0), bats in 96% of games played; at Manuka Oval, Canberra: 2 inns avg 2.5; vs England: 5 inns avg 1.2; context adj: venue environment +3%, at this venue +5%, team H2H context -4%",
-   "notes": "3 market source(s) for fair price; model 0.582 vs market 0.529; assumes bet void if player doesn't bat/bowl - check book rules",
-   "model_detail": {
-    "n_eff": 36.2,
-    "expected": 1.81,
-    "nb_alpha": 0.958,
-    "p_bats_or_bowls": 0.958,
     "venue_matched": "manuka oval",
     "context_terms": [
      "p_bat",
@@ -973,7 +1082,7 @@
    "weather": {
     "rain_prob_max_pct": 0,
     "rain_mm_in_window": 0.0,
-    "humidity_pct": 58,
+    "humidity_pct": 59,
     "cloud_pct": 34,
     "source": "Open-Meteo forecast"
    }
@@ -998,11 +1107,28 @@
  ],
  "unmatched_teams": [
   "Central Zone (W) (female)",
+  "Central Zone (Women) (female)",
+  "Central Zone (male)",
+  "Danube Titans (W) (female)",
   "East Zone (W) (female)",
+  "East Zone (Women) (female)",
+  "East Zone (male)",
+  "Faisalabad Region (male)",
+  "Muscat Thunders (W) (female)",
   "North East Zone (W) (female)",
+  "North East Zone (Women) (female)",
+  "North East Zone (male)",
   "North Zone (W) (female)",
+  "North Zone (Women) (female)",
+  "North Zone (male)",
+  "Sohar Smashers (W) (female)",
   "South Zone (W) (female)",
-  "West Zone (W) (female)"
+  "South Zone (Women) (female)",
+  "South Zone (male)",
+  "Wadi Kabir Royals (W) (female)",
+  "West Zone (W) (female)",
+  "West Zone (Women) (female)",
+  "West Zone (male)"
  ],
  "unmatched_players_in_window": [
   "A Ahmad",
@@ -1015,14 +1141,21 @@
   "A Tribe",
   "Abdullah Ahmadzai",
   "Abdullah Tarakhail",
+  "Abedullah Safi",
   "Alick Athanaze",
   "Arun Selvaraj",
   "Asa Mark Tribe",
   "Asa Tribe",
   "Ashraf Sharafuddin",
+  "B Berry",
   "BKG Mendis",
+  "Bonnie Berry",
   "Curtis Campher",
   "David Payne",
+  "Dayalan Hemalatha",
+  "Debasmita Debabrata Dutta",
+  "Disha Deepak Kasat",
+  "Disha Kasat",
   "F Allen",
   "F Dawoodzai",
   "F Malik",
@@ -1033,6 +1166,7 @@
   "G Dockrell",
   "G Linde",
   "Gurbaz",
+  "Humaira Yusufamir Kazi",
   "I Ahmed",
   "I Khan",
   "I Mir",
@@ -1041,27 +1175,42 @@
   "J Rew",
   "James Rew",
   "K Gurbaz",
+  "Kanika Ahuja",
+  "Kanika S Ahuja",
   "Khalil Gurbaz",
   "Klaasen",
   "Kusal Mendis",
+  "LK Hamilton",
+  "Lucy Hamilton",
   "Luke Wood",
   "M Adair",
   "M Arfan",
   "M Bhavsar",
+  "M Friday",
   "M Khan",
   "M Nabi",
   "MB Azam",
   "MJ Siddique",
   "Mark Adair",
+  "Matty James Potts",
+  "Matty Potts",
+  "Mikayla Friday",
   "Mohammad Saqib",
   "Mohammed Shafeequddin",
   "Muhammad Afridi,Wali",
+  "Muhammad Zafar",
   "N Aziz",
   "N Keswani",
   "Nabeel Aziz",
   "Nooristani Omarzai",
+  "Nuzhat Masih Parween",
+  "Nuzhat Parween",
   "PaulIan Walter",
+  "Pranavi Chandra",
+  "Pranavi Chandra Srinivas Velagapudi",
+  "Priya Punia",
   "R Adair",
+  "Raghvi Anand Singh Bist",
   "Raizal Nadir",
   "Ramnivas Golada",
   "Ravija Sandaruwan",
@@ -1069,6 +1218,9 @@
   "S Ashraf",
   "S Ranjane",
   "S Safi",
+  "Samauita Pradhan",
+  "Sanika Chalke",
+  "Satheesh Shubha",
   "Scott Currie",
   "Seifert",
   "Sharafuddin Ashraf",
@@ -1078,11 +1230,18 @@
   "T Seifert",
   "Tahir Zaman",
   "Tanish Suri",
+  "Tanmayee Behera",
+  "Tanusree Makhanlal Sarkar",
+  "Tanusree Sarkar",
+  "Tejal Hasabnis",
   "Thomas Rew",
   "Tim Seifert",
   "Tom Kohler-Cadmore",
   "U Najeeb",
+  "Uma Chetry",
   "Ur Rahman,Mujeeb",
+  "Vanlalruatpuii",
+  "Vanshika Lila",
   "W Muhammad",
   "W Salamkheil",
   "Wali Muhammad",
@@ -1372,6 +1531,27 @@
     "start": "2026-12-02T14:30:00Z"
    }
   ],
+  "M Friday": [
+   {
+    "match": "Perth Scorchers (W) vs Brisbane Heat (W)",
+    "competition": "T20 Big Bash Women",
+    "start": "2026-12-03T08:10:00Z"
+   }
+  ],
+  "B Berry": [
+   {
+    "match": "Perth Scorchers (W) vs Brisbane Heat (W)",
+    "competition": "T20 Big Bash Women",
+    "start": "2026-12-03T08:10:00Z"
+   }
+  ],
+  "LK Hamilton": [
+   {
+    "match": "Perth Scorchers (W) vs Brisbane Heat (W)",
+    "competition": "T20 Big Bash Women",
+    "start": "2026-12-03T08:10:00Z"
+   }
+  ],
   "Asa Mark Tribe": [
    {
     "match": "Australia vs England",
@@ -1504,6 +1684,13 @@
     "start": "2026-12-02T14:30:00Z"
    }
   ],
+  "Matty Potts": [
+   {
+    "match": "Dubai Capitals vs Mi Emirates",
+    "competition": "international-league-t20",
+    "start": "2026-12-02T14:30:00Z"
+   }
+  ],
   "Abdullah Tarakhail": [
    {
     "match": "Abu Dhabi Knight Riders vs Desert Vipers",
@@ -1518,49 +1705,7 @@
     "start": "2026-12-02T10:00:00Z"
    }
   ],
-  "J Rew": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
-  "S Ranjane": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
-  "A Naseer": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
-  "W Salamkheil": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
-  "M Nabi": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
-  "BKG Mendis": [
-   {
-    "match": "Sharjah vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-01T14:00:00Z"
-   }
-  ],
-  "G Linde": [
+  "van Beek,Logan": [
    {
     "match": "Sharjah vs Gulf Giants",
     "competition": "",
@@ -1574,21 +1719,63 @@
     "start": "2026-12-01T14:00:00Z"
    }
   ],
-  "van Beek,Logan": [
+  "M Nabi": [
    {
     "match": "Sharjah vs Gulf Giants",
     "competition": "",
     "start": "2026-12-01T14:00:00Z"
    }
   ],
-  "Ur Rahman,Mujeeb": [
+  "S Ranjane": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "W Salamkheil": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "G Linde": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "A Naseer": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "J Rew": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "BKG Mendis": [
+   {
+    "match": "Sharjah vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-01T14:00:00Z"
+   }
+  ],
+  "Muhammad Afridi,Wali": [
    {
     "match": "Abu Dhabi Knight Riders vs Desert Vipers",
     "competition": "",
     "start": "2026-12-02T10:00:00Z"
    }
   ],
-  "Muhammad Afridi,Wali": [
+  "Ur Rahman,Mujeeb": [
    {
     "match": "Abu Dhabi Knight Riders vs Desert Vipers",
     "competition": "",
@@ -1661,6 +1848,54 @@
     "start": "2026-12-02T10:00:00Z"
    }
   ],
+  "Faridoon Dawoodzai": [
+   {
+    "match": "Dubai Capitals vs Mi Emirates",
+    "competition": "International League T20",
+    "start": "2026-12-02T14:30:00Z"
+   },
+   {
+    "match": "Dubai Capitals vs MI Emirates",
+    "competition": "UAE. International League T20",
+    "start": "2026-12-02T14:30:00Z"
+   }
+  ],
+  "Mark Adair": [
+   {
+    "match": "Dubai Capitals vs Mi Emirates",
+    "competition": "International League T20",
+    "start": "2026-12-02T14:30:00Z"
+   },
+   {
+    "match": "Dubai Capitals vs MI Emirates",
+    "competition": "UAE. International League T20",
+    "start": "2026-12-02T14:30:00Z"
+   }
+  ],
+  "Nooristani Omarzai": [
+   {
+    "match": "Dubai Capitals vs Mi Emirates",
+    "competition": "International League T20",
+    "start": "2026-12-02T14:30:00Z"
+   },
+   {
+    "match": "Dubai Capitals vs MI Emirates",
+    "competition": "UAE. International League T20",
+    "start": "2026-12-02T14:30:00Z"
+   }
+  ],
+  "Tom Kohler-Cadmore": [
+   {
+    "match": "Dubai Capitals vs Mi Emirates",
+    "competition": "International League T20",
+    "start": "2026-12-02T14:30:00Z"
+   },
+   {
+    "match": "Dubai Capitals vs MI Emirates",
+    "competition": "UAE. International League T20",
+    "start": "2026-12-02T14:30:00Z"
+   }
+  ],
   "Arun Selvaraj": [
    {
     "match": "Sharjah Warriorz vs Gulf Giants",
@@ -1724,14 +1959,7 @@
     "start": "2026-12-02T10:00:00Z"
    }
   ],
-  "Nooristani Omarzai": [
-   {
-    "match": "Dubai Capitals vs MI Emirates",
-    "competition": "UAE. International League T20",
-    "start": "2026-12-02T14:30:00Z"
-   }
-  ],
-  "Tom Kohler-Cadmore": [
+  "Matty James Potts": [
    {
     "match": "Dubai Capitals vs MI Emirates",
     "competition": "UAE. International League T20",
@@ -1745,21 +1973,7 @@
     "start": "2026-12-02T14:30:00Z"
    }
   ],
-  "Mark Adair": [
-   {
-    "match": "Dubai Capitals vs MI Emirates",
-    "competition": "UAE. International League T20",
-    "start": "2026-12-02T14:30:00Z"
-   }
-  ],
   "Mohammed Shafeequddin": [
-   {
-    "match": "Dubai Capitals vs MI Emirates",
-    "competition": "UAE. International League T20",
-    "start": "2026-12-02T14:30:00Z"
-   }
-  ],
-  "Faridoon Dawoodzai": [
    {
     "match": "Dubai Capitals vs MI Emirates",
     "competition": "UAE. International League T20",
@@ -1771,6 +1985,267 @@
     "match": "Dubai Capitals vs MI Emirates",
     "competition": "UAE. International League T20",
     "start": "2026-12-02T14:30:00Z"
+   }
+  ],
+  "Mikayla Friday": [
+   {
+    "match": "Perth Scorchers (Women) vs Brisbane Heat (Women)",
+    "competition": "Big Bash League. Women",
+    "start": "2026-12-03T08:10:00Z"
+   }
+  ],
+  "Bonnie Berry": [
+   {
+    "match": "Perth Scorchers (Women) vs Brisbane Heat (Women)",
+    "competition": "Big Bash League. Women",
+    "start": "2026-12-03T08:10:00Z"
+   }
+  ],
+  "Lucy Hamilton": [
+   {
+    "match": "Perth Scorchers (Women) vs Brisbane Heat (Women)",
+    "competition": "Big Bash League. Women",
+    "start": "2026-12-03T08:10:00Z"
+   }
+  ],
+  "Priya Punia": [
+   {
+    "match": "North Zone (Women) vs South Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:00:00Z"
+   },
+   {
+    "match": "North Zone vs South Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:30:00Z"
+   }
+  ],
+  "Pranavi Chandra": [
+   {
+    "match": "North Zone (Women) vs South Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:00:00Z"
+   }
+  ],
+  "Kanika Ahuja": [
+   {
+    "match": "North Zone (Women) vs South Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:00:00Z"
+   }
+  ],
+  "Satheesh Shubha": [
+   {
+    "match": "North Zone (Women) vs South Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:00:00Z"
+   },
+   {
+    "match": "North Zone vs South Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:30:00Z"
+   }
+  ],
+  "Vanshika Lila": [
+   {
+    "match": "North Zone (Women) vs South Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:00:00Z"
+   },
+   {
+    "match": "North Zone vs South Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:30:00Z"
+   }
+  ],
+  "Dayalan Hemalatha": [
+   {
+    "match": "North Zone (Women) vs South Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:00:00Z"
+   },
+   {
+    "match": "North Zone vs South Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:30:00Z"
+   }
+  ],
+  "Nuzhat Masih Parween": [
+   {
+    "match": "Central Zone (Women) vs East Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:30:00Z"
+   }
+  ],
+  "Tanusree Sarkar": [
+   {
+    "match": "Central Zone (Women) vs East Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:30:00Z"
+   }
+  ],
+  "Disha Kasat": [
+   {
+    "match": "Central Zone (Women) vs East Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:30:00Z"
+   }
+  ],
+  "Raghvi Anand Singh Bist": [
+   {
+    "match": "Central Zone (Women) vs East Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:30:00Z"
+   },
+   {
+    "match": "Central Zone vs East Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:00:00Z"
+   }
+  ],
+  "Uma Chetry": [
+   {
+    "match": "Central Zone (Women) vs East Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:30:00Z"
+   },
+   {
+    "match": "Central Zone vs East Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:00:00Z"
+   }
+  ],
+  "Tanmayee Behera": [
+   {
+    "match": "Central Zone (Women) vs East Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T03:30:00Z"
+   },
+   {
+    "match": "Central Zone vs East Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:00:00Z"
+   }
+  ],
+  "Humaira Yusufamir Kazi": [
+   {
+    "match": "North East Zone (Women) vs West Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T07:00:00Z"
+   },
+   {
+    "match": "North East Zone vs West Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "Tejal Hasabnis": [
+   {
+    "match": "North East Zone (Women) vs West Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T07:00:00Z"
+   },
+   {
+    "match": "North East Zone vs West Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "Sanika Chalke": [
+   {
+    "match": "North East Zone (Women) vs West Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T07:00:00Z"
+   },
+   {
+    "match": "North East Zone vs West Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "Debasmita Debabrata Dutta": [
+   {
+    "match": "North East Zone (Women) vs West Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T07:00:00Z"
+   },
+   {
+    "match": "North East Zone vs West Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "Samauita Pradhan": [
+   {
+    "match": "North East Zone (Women) vs West Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T07:00:00Z"
+   },
+   {
+    "match": "North East Zone vs West Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "Vanlalruatpuii": [
+   {
+    "match": "North East Zone (Women) vs West Zone (Women)",
+    "competition": "India. Interzonal. Women",
+    "start": "2026-12-02T07:00:00Z"
+   },
+   {
+    "match": "North East Zone vs West Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T08:00:00Z"
+   }
+  ],
+  "Abedullah Safi": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": "Pakistan. Quaid e-Azam Trophy",
+    "start": "2026-12-02T04:30:00Z"
+   }
+  ],
+  "Muhammad Zafar": [
+   {
+    "match": "Faisalabad Region vs Islamabad Region",
+    "competition": "Pakistan. Quaid e-Azam Trophy",
+    "start": "2026-12-02T04:30:00Z"
+   }
+  ],
+  "Tanusree Makhanlal Sarkar": [
+   {
+    "match": "Central Zone vs East Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:00:00Z"
+   }
+  ],
+  "Nuzhat Parween": [
+   {
+    "match": "Central Zone vs East Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:00:00Z"
+   }
+  ],
+  "Disha Deepak Kasat": [
+   {
+    "match": "Central Zone vs East Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:00:00Z"
+   }
+  ],
+  "Pranavi Chandra Srinivas Velagapudi": [
+   {
+    "match": "North Zone vs South Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:30:00Z"
+   }
+  ],
+  "Kanika S Ahuja": [
+   {
+    "match": "North Zone vs South Zone",
+    "competition": " /  / ",
+    "start": "2026-12-02T03:30:00Z"
    }
   ],
   "Seifert": [
@@ -1918,29 +2393,29 @@
   }
  },
  "log": [
-  "[17:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[17:00 IST] history: 24382 matches, last 2026-11-30, players 440455",
-  "[17:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1414, 'secs': 0.9}",
-  "[17:02 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.8}",
-  "[17:02 IST] source smarkets: {'status': 'ok', 'rows': 270, 'secs': 2.0}",
-  "[17:02 IST] source feedl: {'status': 'ok', 'rows': 460, 'secs': 7.2, 'events': 11}",
-  "[17:02 IST] source feedk: {'status': 'ok', 'rows': 156, 'secs': 13.8, 'events': 5}",
-  "[17:02 IST] source feede: {'status': 'ok', 'rows': 280, 'secs': 26.8, 'events': 10}",
-  "[17:02 IST] source feedf: {'status': 'ok', 'rows': 302, 'secs': 44.4, 'events': 9}",
-  "[17:02 IST] source feedj: {'status': 'ok', 'rows': 451, 'secs': 59.0, 'events': 5}",
-  "[17:02 IST] source feedi: {'status': 'ok', 'rows': 1146, 'secs': 87.6, 'events': 23}",
-  "[17:02 IST] source feedh: {'status': 'ok', 'rows': 666, 'secs': 88.8, 'events': 24}",
-  "[17:02 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[17:02 IST] 124 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[17:02 IST] 108 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[17:02 IST] 40 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[17:02 IST] name map: Sharjah Warriors vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:30:00Z)",
-  "[17:02 IST] name map: Gulf Giants vs Sharjah Warriors -> Gulf Giants vs Sharjah Warriorz (2026-12-01T14:30:00Z)",
-  "[17:02 IST] name map: Sharjah vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:00:00Z)",
-  "[17:02 IST] book lines: 426 player lines from 8 source(s)",
-  "[17:02 IST] 68 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[17:02 IST] weather: forecasts for 9 events, 0 failed",
-  "[17:02 IST] prop model: 1139 prop selections modelled, 441 milestone ladder prices anchored to O/U",
-  "[17:02 IST] ledger upsert model: {'upserted': 8, 'skipped_settled': 0}"
+  "[18:01 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[18:01 IST] history: 24383 matches, last 2026-12-01, players 440477",
+  "[18:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1446, 'secs': 0.3}",
+  "[18:02 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.8}",
+  "[18:02 IST] source smarkets: {'status': 'ok', 'rows': 279, 'secs': 1.9}",
+  "[18:02 IST] source feedl: {'status': 'ok', 'rows': 466, 'secs': 6.9, 'events': 12}",
+  "[18:02 IST] source feedk: {'status': 'ok', 'rows': 156, 'secs': 13.9, 'events': 5}",
+  "[18:02 IST] source feede: {'status': 'ok', 'rows': 280, 'secs': 24.5, 'events': 9}",
+  "[18:02 IST] source feedf: {'status': 'ok', 'rows': 302, 'secs': 36.2, 'events': 8}",
+  "[18:02 IST] source feedj: {'status': 'ok', 'rows': 550, 'secs': 40.2, 'events': 6}",
+  "[18:02 IST] source feedi: {'status': 'ok', 'rows': 1347, 'secs': 78.0, 'events': 24}",
+  "[18:02 IST] source feedh: {'status': 'ok', 'rows': 776, 'secs': 79.9, 'events': 28}",
+  "[18:02 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[18:03 IST] 129 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[18:03 IST] 108 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[18:03 IST] 40 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[18:03 IST] name map: Sharjah Warriors vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:30:00Z)",
+  "[18:03 IST] name map: Gulf Giants vs Sharjah Warriors -> Gulf Giants vs Sharjah Warriorz (2026-12-01T14:30:00Z)",
+  "[18:03 IST] name map: Sharjah vs Gulf Giants -> Sharjah Warriorz vs Gulf Giants (2026-12-01T14:00:00Z)",
+  "[18:03 IST] book lines: 444 player lines from 8 source(s)",
+  "[18:03 IST] 68 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[18:03 IST] weather: forecasts for 10 events, 0 failed",
+  "[18:03 IST] prop model: 1187 prop selections modelled, 436 milestone ladder prices anchored to O/U",
+  "[18:03 IST] ledger upsert model: {'upserted': 9, 'skipped_settled': 0}"
  ]
 }
