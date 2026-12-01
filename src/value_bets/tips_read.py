@@ -111,6 +111,16 @@ def _photo(url: str) -> dict | None:
     return {"inline_data": {"mime_type": mime, "data": base64.b64encode(data).decode()}} if 0 < len(data) <= 4_000_000 and mime.startswith("image/") else None
 
 
+def _reason(exc: Exception) -> str:
+    """The provider's short error code (letters and underscores only), so a 403 says why."""
+    try:
+        err = json.load(exc).get("error", {})  # type: ignore[arg-type]
+        code = err.get("code") or err.get("status") if isinstance(err, dict) else None
+    except (OSError, ValueError, AttributeError, TypeError):
+        return ""
+    return f" ({code})" if isinstance(code, str) and re.fullmatch(r"[A-Za-z_]{1,40}", code) else ""
+
+
 def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[dict], photo: dict | None) -> dict | None:
     name, ids = reader["name"], {e["id"] for e in entries}
     prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps(entries) + "\n\nPOST:\n" + text
@@ -145,7 +155,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
             return _clean(json.loads(content), ids)
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
             _STATE["errors"] += 1
-            _STATE["last_error"] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}"  # never the key or the post
+            _STATE["last_error"] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}{_reason(exc)}"  # never the key or the post
             if getattr(exc, "code", 0) in (400, 401, 403, 404):  # the key or the request is wrong: asking again cannot help
                 return None
             time.sleep(8 * (attempt + 1))
@@ -198,14 +208,16 @@ def _evaluate() -> int:
     """Live check against the golden posts: every one must be read as the golden file says. Needs GEMINI_API_KEY; prints no key."""
     have = readers()
     print("readers:", ", ".join(f"{r['name']} ({r['model']})" for r in have) or "none")
+    down = [r["name"] for r in have if _ask(r, "SA A LAID AT 1.52", [], [], None) is None and print(f"{r['name']} is not working: {_STATE.get('last_error') or 'no answer'}") is None]
+    have = [r for r in have if r["name"] not in down]
+    if os.getenv("TIPS_EVAL_SOLO") == "1" and len(have) == 1:  # diagnosis only: one reader answers both slots, to see how good it is alone
+        have = have * 2
+        print(f"SOLO MODE: {have[0]['name']} reads every post twice; this does not show that two readers agree")
     if len(have) < 2:
-        print("need at least two readers configured (Cloudflare and Groq keys, or a Gemini key)")
+        print("need at least two working readers (400/401/403 = key or request rejected, 429 = a limit)")
         return 2
+    globals()["readers"] = lambda: have  # the cases below use exactly the readers that answered
     wrong = 0
-    for r in have:
-        if _ask(r, "SA A LAID AT 1.52", [], [], None) is None:
-            print(f"{r['name']} is not working: {_STATE.get('last_error') or 'no answer'} (400/401/403 = key or request rejected, 429 = a limit)")
-            return 2
     for scenario in json.loads(GOLDEN.read_text(encoding="utf-8"))["scenarios"]:
         _STATE["history"], _STATE["entries"] = {}, {}
         for case in scenario["posts"]:
