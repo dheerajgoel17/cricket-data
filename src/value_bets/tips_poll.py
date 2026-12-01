@@ -239,6 +239,7 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
     rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
+    rows = _board_odds(rows, text, photo_url)
     fixtures = _fixtures_for(str(kwargs.get("posted_at") or "")) if tips_read.enabled() else None
     return tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""), photo_url, fixtures)
 
@@ -271,6 +272,21 @@ def _fixtures_for(posted_at: str) -> list[dict]:
                 seen.setdefault((m["team_a"], m["team_b"]), {"a": m["team_a"], "b": m["team_b"]})
         _FIXTURES[days] = list(seen.values())[:40]
     return _FIXTURES[days]
+
+
+def _board_odds(rows: list[dict], text: str, photo_url: str) -> list[dict]:
+    """A post that names no price but attaches the bet board takes his side's price from the image, not the 1.85 default."""
+    if not photo_url or tips_parse._extract_odds(text) is not None or not any(
+            (r.get("pick") or {}).get("side") in ("over", "under") and (r.get("pick") or {}).get("action") != "lay" for r in rows):
+        return rows
+    from . import tips_ocr
+
+    prices = tips_ocr.board_odds(photo_url)
+    for r in rows:
+        pick = r.get("pick") or {}
+        if pick.get("side") in prices and pick.get("action") != "lay":
+            pick["odds"] = prices[pick["side"]]
+    return rows
 
 
 def _read_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", **kwargs) -> list[dict]:

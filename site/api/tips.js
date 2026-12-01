@@ -1,7 +1,7 @@
 // GET /api/tips — tipster feed + tipster aggregates. Service role read (RLS blocks anon). Empty without SUPABASE_*.
 // Query: tipster=, status=, source=, from=, to= (ISO times: posted in [from, to)), limit= (default 100, max 300). `first` is the earliest settled post, for the page's month filter; `curve` is the units of the last 100 settled tips (oldest first) of the tipster and window, whatever the status.
 import { classifyTipIntent } from "@cricket/engine/tips-parse.js";
-import { tipsterAggregates } from "@cricket/engine/tips.js";
+import { dedupeTips, tipsterAggregates } from "@cricket/engine/tips.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
 
 const UA = "cricket-props-hub-tips/0.1 (server)";
@@ -77,7 +77,7 @@ export async function loadTips(query = {}, client = db()) {
   const [ar, faces, ur] = await Promise.all([read(`tips?${aggQs}`), read("tipsters?select=tipster_key,avatar,sources"),
     read("tips?select=*,tipsters(avatar)&parent_id=not.is.null&order=posted_at.desc&limit=300")]);
   const settled = ar.ok ? await ar.json() : [];
-  const settledTips = Array.isArray(settled) ? settled.filter(isTip) : [];
+  const settledTips = dedupeTips(Array.isArray(settled) ? settled.filter(isTip) : []);  // one bet posted on two channels counts once
   const positions = cashoutPositions(settledTips);
   const project = (t) => positions.has(t.id) ? { ...t, ...positions.get(t.id) } : t;
   const rawTips = [];
@@ -101,13 +101,14 @@ export async function loadTips(query = {}, client = db()) {
     const parent = settledTips.find((p) => p.id === u.parent_id);
     if (!parent || parent.result_value !== null || Date.parse(parent.settled_at) !== Date.parse(u.posted_at) || !Number.isFinite(parent.pnl_u) || !(u.odds >= 1.01)) return [];
     const how = /green/i.test(u.text || "") ? "green" : "exit";
-    const { id, source, tipster_key, tipster_name, posted_at, text, url, odds, tipsters } = u;
+    const { id, source, tipster_key, posted_at, text, url, odds, tipsters } = u;
+    const { tipster_name } = parent;  // the update row only carries the tipster's key
     const { match_key, kind, market, team, side, line, inn, player_id, player_name, stat, action, units, pnl_u } = parent;
     return [{ entry: withFace({ id, source, tipster_key, tipster_name, posted_at, text, url, odds, tipsters, match_key, kind, market, team, side, line, inn, player_id,
       player_name, stat, action, units, pnl_u, status: "exit", exit_of: parent.id, exit_how: how }), parent: parent.id, odds, how }];
   });
   const closedBy = new Map(exits.map((e) => [e.parent, { exit_odds: e.odds, exit_how: e.how }]));
-  const picks = rawTips.slice(0, limit).map((row) => (closedBy.has(row.id) ? { ...withFace(row), ...closedBy.get(row.id) } : withFace(row)));
+  const picks = dedupeTips(rawTips).slice(0, limit).map((row) => (closedBy.has(row.id) ? { ...withFace(row), ...closedBy.get(row.id) } : withFace(row)));
   const cutoff = picks.length >= limit ? Date.parse(picks[picks.length - 1].posted_at) : -Infinity;
   const extra = status ? [] : exits.map((e) => e.entry).filter((e) => inWindow(e) && Date.parse(e.posted_at) >= cutoff
     && (!query.tipster || e.tipster_key === String(query.tipster)) && (!["telegram", "twitter"].includes(query.source) || e.source === query.source));
