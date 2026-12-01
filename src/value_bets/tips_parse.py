@@ -497,27 +497,42 @@ def is_parlay_post(text: str) -> bool:
 
 
 def _parlay_slip_legs(caption: str, image: str) -> list[dict[str, Any]]:
-    """Read a slip whose decimal-odds column is emitted separately by OCR."""
+    """Read decimal prices beside the selections or in a separate OCR column."""
+    price_pattern = r"[1-9]\d*\.\d{2}"
     rows = [line.strip() for line in image.splitlines() if line.strip()]
-    odds = [float(line) for line in rows if re.fullmatch(r"[1-9]\d*\.\d{2}", line)]
-    labels = [line for line in rows if not re.fullmatch(r"[1-9]\d*\.\d{2}", line) and not re.fullmatch(r"[^A-Za-z0-9]*[a-zA-Z]?[^A-Za-z0-9]*", line)]
+    odds, labels, inline = [], [], []
+    for line in rows:
+        if re.fullmatch(price_pattern, line):
+            odds.append(float(line))
+        elif price := re.fullmatch(rf"(.+?)\s+({price_pattern})", line):
+            inline.append(len(labels))
+            labels.append(price[1])
+            odds.append(float(price[2]))
+        elif not re.fullmatch(r"[^A-Za-z0-9]*[A-Za-z]{0,2}[^A-Za-z0-9]*", line):
+            labels.append(line)
     if not 2 <= len(odds) <= 12 or len(labels) != 3 * len(odds) or any(price < 1.01 for price in odds):
+        return []
+    if inline and inline != list(range(1, len(labels), 3)):
         return []
     legs = []
     for n, price in enumerate(odds):
         fixture, selection, market = labels[3*n:3*n+3]
-        selection = _clean(re.sub(r"^[^A-Za-z0-9]+", "", selection))
+        fixture = re.sub(r"\s+x$", "", fixture, flags=re.I)
+        selection = _clean(selection)
         sides = re.fullmatch(r"([A-Za-z][A-Za-z0-9 .&'-]+?)\s+[-–—]\s+([A-Za-z][A-Za-z0-9 .&'-]+)", fixture)
         if not sides:
             return []
         pick = {"kind": "fancy", "line": 0.5, "side": "over", "odds": price, "text": f"{selection} {market}"}
-        if re.fullmatch(r"Winner \(Incl\. Super Over\)", market, re.I) and selection.casefold() in (s.lower() for s in sides.groups()):
-            pick.update(market="match_winner_super_over", team=selection)
+        if re.fullmatch(r"Winner \(Incl\. Super Over\)", market, re.I):
+            selected = [side for side in sides.groups() if re.search(rf"\b{re.escape(side)}$", selection, re.I)]
+            if len(selected) != 1:
+                return []
+            pick.update(market="match_winner_super_over", team=selected[0], text=f"{selected[0]} {market}")
             if not fixture.endswith("..."):
                 pick.update(match_a=sides[1], match_b=sides[2])
-        elif re.match(r"1st Innings\s*-\s*Any Player to Scor", market, re.I):
+        elif re.match(r"1st Innings\s*-\s*Any Player to Sco", market, re.I):
             score = re.search(r"any player to score (\d{1,3}) in (?:the )?first innings (yes|no)\b", caption, re.I)
-            if not score or selection.casefold() != score[2].lower() or fixture.endswith("...") or n != len(odds) - 1:
+            if not score or not re.search(rf"\b{score[2]}$", selection, re.I) or fixture.endswith("...") or n != len(odds) - 1:
                 return []
             pick.update(market="first_innings_top_score", line=int(score[1]) - 0.5,
                         side="over" if score[2].lower() == "yes" else "under", match_a=sides[1], match_b=sides[2])

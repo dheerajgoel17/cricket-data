@@ -79,13 +79,28 @@ Yes
 1.16
 1.27
 1.22"""
+    inline_image = """Karnataka U23 - Jammu And Kashnii... x
+Karnataka U23 1.16
+Winner (Incl. Super Over)
+Assam U23 - Uttar Pradesh U23 x
+gi Uttar Pradesh U23 1.27
+Winner (Incl. Super Over)
+South Africa A - England Lions x
+Yes 1.22
+eA
+1st Innings - Any Player to Scot..."""
+    from value_bets.tips_parse import parse_parlay
+
+    for ocr in (image, inline_image):
+        assert [leg["odds"] for leg in parse_parlay(caption, image=ocr)["legs"]] == [1.16, 1.27, 1.22]
+        assert parse_parlay(caption, image=ocr.replace("1.16", "116")) is None
     post = {"id": "1", "text": caption, "photo_url": "https://example.test/ticket.jpg", "posted_at": "2026-11-30T19:02:12Z"}
     monkeypatch.setattr(tips_tg_public, "fetch_public_channel", lambda channel, **kwargs: [post])
     monkeypatch.setattr(tips_ocr, "ocr_public_photo", lambda url, **kwargs: "")
 
     def photo(channel, message_id):
         assert (channel, message_id) == ("example", 1)
-        return image
+        return inline_image
 
     monkeypatch.setattr(tips_tg_private, "public_photo_ocr", photo)
     channel = {"tipster_key": "example", "tg_channel": "example"}
