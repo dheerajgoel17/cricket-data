@@ -23,7 +23,7 @@ const num = (n) => (Number.isInteger(n) ? String(n) : String(+n.toFixed(2)));
 
 /** The pick as one short line, or null when the tip has no readable pick (the card then shows the post's text). */
 export function tipTitle(t) {
-  if (t?.kind === "parlay") return `${t.legs?.length || 0}-leg parlay`;
+  if (t?.kind === "parlay") return t.legs?.length ? `${t.legs?.length}-leg parlay` : "Parlay";
   if (!t || t.line == null || !t.side) return null;
   const end = `${t.side} ${num(Number(t.line))}`;
   if (t.kind === "prop") return upper(`${t.player_name || "Player"} ${end}${t.stat ? ` ${STAT[t.stat] || t.stat}` : ""}`);
@@ -50,7 +50,7 @@ const NOISE = /\s*(?:\bbet\s+)?available\s+at\b.*$/i;
  * screen text or when it only repeats the title. At most 90 characters.
  */
 export function tipPosted(t) {
-  if (t?.kind === "parlay") return (t.legs || []).map(tipTitle).filter(Boolean).join(" · ");
+  if (t?.kind === "parlay" && t.legs?.length) return t.legs.map(tipTitle).filter(Boolean).join(" · ");
   const raw = String(t?.text || "");
   if (!raw || /select match|show details|stakes\s+(?:total|\d)|\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost)/i.test(raw)) return "";
   const head = raw.split(/\n\s*(?:available at\b|bet available|#)/i)[0];

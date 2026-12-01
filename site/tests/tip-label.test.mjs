@@ -35,3 +35,9 @@ test("dot-ball market cards name the bowler measure", () => {
   assert.equal(tipTitle({ kind: "fancy", market: "match_total_bowler_dots", side: "under", line: 11.5 }),
     "Most dot balls by one bowler under 11.5");
 });
+
+test("historical parlays retain the original description without structured legs", () => {
+  const historical = { kind: "parlay", legs: null, text: "Parlay: Gujarat win + Andhra win + Tamil Nadu win" };
+  assert.equal(tipTitle(historical), "Parlay");
+  assert.equal(tipPosted(historical), historical.text);
+});
