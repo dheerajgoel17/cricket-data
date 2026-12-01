@@ -1,4 +1,60 @@
 {
- "generated_at_ist": "2026-12-01 11:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-01 12:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Bangladesh|South Africa|2026-12-01",
+   "match": "South Africa vs Bangladesh",
+   "start_utc": "2026-12-01T08:00:00Z",
+   "start_ist": "2026-12-01 13:30 IST",
+   "format": "ODI",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "G9182 batter_fours",
+   "team_scope": "",
+   "selection": "Towhid Hridoy under 1.5",
+   "player_matched_as": "Towhid Hridoy",
+   "player_id": "9e52a414",
+   "player_team": "Bangladesh",
+   "stat": "fours",
+   "inn": 0,
+   "line": 1.5,
+   "side": "under",
+   "best_odds": 2.375,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 2.375,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0734,
+   "implied_prob": 0.4211,
+   "fair_odds": 2.138,
+   "fair_prob": 0.4677,
+   "model_prob": 0.5231,
+   "market_prob": 0.4225,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.1109,
+   "edge_pct": 11.09,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 52% vs market 42% for under 1.5 fours; form 2.1 fours/inn recency-weighted ODI (n_eff 23.2; last 5: 0, 0, 0, 5, 1), bats in 92% of games played",
+   "notes": "2 market source(s) for fair price; model 0.523 vs market 0.422; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 23.2,
+    "expected": 2.26,
+    "nb_alpha": 1.037,
+    "p_bats_or_bowls": 0.918,
+    "venue_matched": "buffalo park",
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": null,
+   "weather": null,
+   "alert_id": "bb8863e52a03af84",
+   "alert_key": "male|Bangladesh|South Africa|2026-12-01|batter_fours||Towhid Hridoy under 1.5|1.5|under",
+   "alerted_at_ist": "2026-12-01 12:02 IST",
+   "realert": true,
+   "previous_edge": 0.0714
+  }
+ ]
 }
