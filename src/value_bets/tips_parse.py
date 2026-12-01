@@ -127,9 +127,12 @@ def _tip_caption(text: str) -> str:
     return re.split(r"\n\s*(?:available at\b|#)", text, maxsplit=1, flags=re.I)[0]
 
 
+_NEGATED_EXIT = re.compile(r"\b(?:no point|not worth|not going to|won'?t|don'?t|do not|never|will not)\s+(?:in\s+)?(?:green|cash|exit|hedge|book)", re.I)
+
+
 def is_position_update(text: str) -> bool:
     caption = _tip_caption(text)
-    return not _PLANNED_EXIT.search(caption) and bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _LIABILITY_OFF.search(caption))
+    return not _PLANNED_EXIT.search(caption) and not _NEGATED_EXIT.search(caption) and bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _LIABILITY_OFF.search(caption))
 
 
 _PROFIT_SHIFT = re.compile(r"^\W*shift(?:ed|ing)?\s+(?:all\s+(?:the\s+)?)?profits?\s+(?:on|to)\s+[A-Za-z][A-Za-z0-9 .&'-]{0,40}?\s+(?:at|@)\s*\d+(?:\.\d+)?\b", re.I)

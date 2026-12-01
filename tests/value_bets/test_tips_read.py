@@ -1,0 +1,65 @@
+import json
+from pathlib import Path
+
+from value_bets import tips_read
+from value_bets.tips_read import ACTIONABLE, rules_intent, verdict
+
+GOLDEN = json.loads((Path(__file__).parent / "golden_tips.json").read_text(encoding="utf-8"))
+CASES = [(s["name"], c) for s in GOLDEN["scenarios"] for c in s["posts"]]
+
+
+def _clean(models, ids):
+    return [tips_read._clean(m, ids) for m in models]
+
+
+def test_the_rules_read_every_golden_post_as_recorded():
+    for name, c in CASES:
+        assert rules_intent(c["text"]) == c["rules"], (name, c["id"])
+
+
+def test_verdict_on_the_recorded_model_replies_acts_only_on_what_is_true():
+    for name, c in CASES:
+        ids = {x["id"] for x in next(s for s in GOLDEN["scenarios"] if s["name"] == name)["posts"]}
+        a, b = _clean(c["models"], ids)
+        state, _ = verdict(c["rules"], a, b, c.get("parent", ""))
+        assert state == c["state"], (c["id"], state)
+        acted = state == "accept" and c["rules"] in ACTIONABLE
+        assert acted == (c["want"] in ACTIONABLE), (c["id"], "acted on a post that is not a position change, or missed one")
+        if acted:
+            assert c["rules"] == c["want"] or {c["rules"], c["want"]} <= {"exit", "green_up"}, c["id"]
+
+
+def test_a_model_that_cannot_answer_leaves_the_rules_in_charge_and_is_counted():
+    assert verdict("exit", None, {"intent": "exit", "closes": None}) == ("unverified", "a model gave no answer")
+
+
+def test_models_that_disagree_with_each_other_or_the_rules_hold_the_post():
+    assert verdict("entry", {"intent": "chatter", "closes": None}, {"intent": "chatter", "closes": None})[0] == "hold"
+    assert verdict("chatter", {"intent": "exit", "closes": None}, {"intent": "exit", "closes": None})[0] == "hold"
+    assert verdict("exit", {"intent": "exit", "closes": "a"}, {"intent": "exit", "closes": "b"})[0] == "hold"
+    assert verdict("exit", {"intent": "exit", "closes": "a"}, {"intent": "exit", "closes": "a"}, parent_id="z")[0] == "hold"
+
+
+def test_a_model_reply_never_carries_a_number_or_an_unknown_entry_into_a_row():
+    reply = {"intent": "exit", "closes": "made-up", "price": 9.9, "note": "x"}
+    assert tips_read._clean(reply, {"p3"}) == {"intent": "exit", "closes": None, "note": "x"}
+    assert tips_read._clean([{"intent": "exit", "closes": "p3"}], {"p3"})["closes"] == "p3"
+    assert tips_read._clean({"intent": "buy"}, set()) is None
+
+
+def test_vet_is_off_without_the_flag_and_holds_nothing(monkeypatch):
+    monkeypatch.delenv("TIPS_AI_READ", raising=False)
+    rows = [{"id": "x"}]
+    assert tips_read.vet(rows, "EXITED AT 1.37 SA A", "t", "x") is rows
+
+
+def test_vet_drops_a_held_post_and_reports_it(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0})
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: ({"intent": "chatter", "closes": None, "note": ""}, {"intent": "chatter", "closes": None, "note": ""}))
+    rows = [{"id": "tg:c:1", "pick": {"kind": "fancy", "side": "under", "line": 0.5, "action": "lay", "intent": "tip", "team": "SA A"}}]
+    assert tips_read.vet(rows, "SA A LAID AT 1.52\n2 STAKES", "t", "tg:c:1") == []
+    assert tips_read.usage()["held"][0]["rules"] == "entry"
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: ({"intent": "entry", "closes": None, "note": ""}, {"intent": "entry", "closes": None, "note": ""}))
+    assert tips_read.vet(rows, "SA A LAID AT 1.52\n2 STAKES", "t", "tg:c:2") == rows

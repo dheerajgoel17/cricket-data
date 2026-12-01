@@ -114,6 +114,7 @@ const CASHOUT = /\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at
 const ADJUSTMENT = /\b(?:partial(?:ly)?\s+(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|exit(?:ed|ing)?)|(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|cover(?:ed|ing)?)\s+half|(?:cut|reduce[ds]?|trim(?:med|ming)?)\s+(?:the\s+)?(?:stake|exposure|liability)|(?:add(?:ed|ing)?|top(?:ped|ping)?\s+up)\s+\d+(?:\.\d+)?\s*(?:u|units?|points?)\b)/i;
 
 const PLANNED_EXIT = /\b(?:will|would|plan to|looking to|look to|want to)\s+(?:look to\s+)?(?:green|exit|cash|hedge)\b/i;
+const NEGATED_EXIT = /\b(?:no point|not worth|not going to|won'?t|don'?t|do not|never|will not)\s+(?:in\s+)?(?:green|cash|exit|hedge|book)/i;
 const LIABILITY_OFF = /\b(?:all liability off|no liability left|free[ -]?roll)\b/i;
 
 function tipCaption(text) {
@@ -122,7 +123,7 @@ function tipCaption(text) {
 
 export function isPositionUpdate(text) {
   const caption = tipCaption(text);
-  return !PLANNED_EXIT.test(caption) && (CASHOUT.test(caption) || ADJUSTMENT.test(caption) || LIABILITY_OFF.test(caption));
+  return !PLANNED_EXIT.test(caption) && !NEGATED_EXIT.test(caption) && (CASHOUT.test(caption) || ADJUSTMENT.test(caption) || LIABILITY_OFF.test(caption));
 }
 
 const PROFIT_SHIFT = /^\W*shift(?:ed|ing)?\s+(?:all\s+(?:the\s+)?)?profits?\s+(?:on|to)\s+(?<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+(?:at|@)\s*(?<odds>\d+(?:\.\d+)?)\b/i;

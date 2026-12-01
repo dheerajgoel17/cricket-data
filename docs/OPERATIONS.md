@@ -432,3 +432,9 @@ Tips now follows Props. Tipster and status stay in view, and Source uses the sha
 - Test filter changes from a deep link. Exercise Apply, direct removal of an applied filter, and returning to the default status. Verify that loading a new filter does not briefly show results from the previous selection.
 - Test both a successful empty response and a response containing an error. Give filtered emptiness a clear action and failed requests a retry.
 - Run `npx vitest run src/pages/Tips.test.tsx` from `site/` and the mobile suite. Review the Tips catalogue example and check the production Tips route and feed after the deploy.
+
+
+## Tip reading by two models (`TIPS_AI_READ`)
+Every tipster post is also read by two free Gemini Flash Lite models (`src/value_bets/tips_read.py`; text and the post's image). The rules in `tips_parse` stay the only source of numbers: the models say what KIND of post it is (entry, exit, green-up, profit shift, chatter) and which earlier entry an exit closes. The poller sends a post only when the rules and both models agree; otherwise it is held for review (listed under `ai_read.held` in the poll summary) and settles nothing. If a model is down or rate limited the rules decide alone and `ai_read.unverified` counts it.
+
+Turn on: add the repository secret `GEMINI_API_KEY` and the repository variable `TIPS_AI_READ=1`. Before that, run `python -m value_bets.tips_read --eval` with the key in the shell: every golden case in `tests/value_bets/golden_tips.json` must pass. Free-tier limits (checked in the AI Studio rate-limit page): 15 requests a minute and 500 a day per Flash Lite model, enough for every post at under 100 a day. Add a real post and its right reading to the golden file whenever one is misread.
