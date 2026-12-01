@@ -45,7 +45,7 @@ test("a priced full cash-out closes only the linked earlier pick", async () => {
     assert.deepEqual(result.accepted, ["tg:c:2"]);
     assert.equal(result.skipped.length, 2);
     assert.equal(new URL(calls[1].url).searchParams.get("tipster_key"), "eq.a");
-    assert.equal(new URL(calls[1].url).searchParams.get("status"), "in.(open,unsettled)");
+    assert.match(new URL(calls[1].url).searchParams.get("or"), /^\(status\.in\.\(open,unsettled\),and\(status\.in\.\(won,lost,push\),settled_at\.gt\./);
     assert.equal(JSON.parse(calls[2].body)[0].parent_id, "tg:c:1");
     assert.equal(JSON.parse(calls[2].body)[0].status, "unsettled");
     assert.deepEqual(JSON.parse(calls[3].body), {
@@ -203,6 +203,25 @@ test("an exit that spells the entry's own side differently still closes it", asy
     const closed = await ingestTips([{ ...update, same_quote: "SA A" }], db);
     assert.deepEqual(closed.accepted, ["tg:c:10285"]);
     assert.equal(patches.at(-1).pnl_u, -0.0876);
+  } finally {
+    global.fetch = original;
+  }
+});
+
+test("an exit read after the pick was graded on the result still closes it, never one graded after a later exit", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  let seen;
+  global.fetch = async (url, options = {}) => {
+    if (options.method === "PATCH") { seen = new URL(url).searchParams.get("or"); return { ok: true, json: async () => [{ id: "x:1" }] }; }
+    if (options.method === "POST") return { ok: true };
+    return { ok: true, json: async () => [{ kind: "fancy", market: "match_winner", team: "A", action: "back", odds: 2, units: 1,
+      text: "A BACK AT 2", posted_at: "2026-12-01T10:00:00Z" }] };
+  };
+  try {
+    await ingestTips([{ id: "tg:c:9", parent_id: "x:1000000000000000000", source: "telegram", tipster_key: "a",
+      posted_at: "2026-12-01T11:51:36Z", text: "EXITED AT 2.5 A" }], db);
+    assert.ok(seen.includes("settled_at.gt.2026-12-01T11:51:36.000Z"), seen);
   } finally {
     global.fetch = original;
   }

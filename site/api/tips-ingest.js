@@ -54,8 +54,10 @@ async function closeTip(db, update) {
   if (!id || !parent_id || id === parent_id || !tipster_key || !["telegram", "twitter"].includes(source)
       || !Number.isFinite(Date.parse(posted_at)) || (source === "telegram" && !shared && id.split(":").slice(0, -1).join(":") !==
         parent_id.split(":").slice(0, -1).join(":"))) return false;
+  // An exit posted before the pick was graded on the result replaces that grade: the settler can run before the exit is read.
   const filter = new URLSearchParams({ id: `eq.${parent_id}`, tipster_key: `eq.${tipster_key}`,
-    source: shared ? "in.(telegram,twitter)" : `eq.${source}`, status: "in.(open,unsettled)" });
+    source: shared ? "in.(telegram,twitter)" : `eq.${source}`,
+    or: `(status.in.(open,unsettled),and(status.in.(won,lost,push),settled_at.gt.${new Date(posted_at).toISOString()}))` });
   const target = `${db.base}/rest/v1/tips?${filter}`;
   const headers = { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": "application/json" };
   const r = await fetch(`${target}&select=*&limit=1`, { headers });
