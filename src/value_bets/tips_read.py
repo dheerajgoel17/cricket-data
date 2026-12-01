@@ -229,7 +229,7 @@ def _evaluate() -> int:
             acted = state == "accept" and rules in ACTIONABLE
             ok = (state == "accept" and rules == case["want"]) or (state == "hold" and case["want"] == "review") or (not acted and case["want"] == "chatter" and rules == "chatter")
             wrong += not ok
-            print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and m['intent'] for m in (a, b)]} -> {state} ({why}){' ' + _STATE.get('last_error', '') if state == 'unverified' else ''}")
+            print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and (m['intent'] + (':' + m['closes'] if m['closes'] else '')) for m in (a, b)]} entries={[e['id'] for e in _STATE['entries'].get(scenario['name'], [])]} -> {state} ({why}){' ' + _STATE.get('last_error', '') if state == 'unverified' else ''}")
             _STATE["history"].setdefault(scenario["name"], []).append(case["text"])
             if state == "accept" and a and a["intent"] in CLOSING and a.get("closes"):
                 _STATE["entries"][scenario["name"]] = [e for e in _STATE["entries"].get(scenario["name"], []) if e["id"] != a["closes"]]
