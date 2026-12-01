@@ -2,7 +2,7 @@
 // Authorization: Bearer <TIPS_INGEST_TOKEN>. Off (503) until the token is set. Service role writes to tipsters + tips.
 // Batches tipster + tip upserts (one request each) so Cloudflare Worker subrequest limits are not blown on backfills.
 import { timingSafeEqual } from "node:crypto";
-import { cashoutOdds, extractOdds, isPositionUpdate, parseTipText } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, extractOdds, isPositionUpdate, parseTipText, profitShift } from "@cricket/engine/tips-parse.js";
 import { normalizeIngestTip } from "@cricket/engine/tips.js";
 
 const UA = "cricket-props-hub-tips-ingest/0.1 (server)";
@@ -91,6 +91,28 @@ async function closeTip(db, update) {
   return !ambiguous && (await patch.json()).length > 0;
 }
 
+/** "Shifted all profits on ENG A at 2.4": back that team at that price, staked with the profit the earlier trade booked
+ * (the shift replies to the green-up, which replies to the trade). Nothing is opened until that profit is known. */
+async function openShift(db, update) {
+  const shift = profitShift(update.text);
+  if (!shift || !update.parent_id) return false;
+  const headers = { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": "application/json" };
+  const read = async (id) => {
+    const q = new URLSearchParams({ id: `eq.${id}`, tipster_key: `eq.${update.tipster_key}`, select: "*", limit: "1" });
+    const r = await fetch(`${db.base}/rest/v1/tips?${q}`, { headers });
+    if (!r.ok) throw new Error(`read shift parent HTTP ${r.status}`);
+    return (await r.json())[0];
+  };
+  const green = await read(update.parent_id);
+  const trade = green?.parent_id ? await read(green.parent_id) : null;
+  if (!trade || !(trade.pnl_u > 0) || trade.market !== "match_winner" || !["won", "lost"].includes(trade.status)) return false;
+  const out = normalizeIngestTip(update, { kind: "fancy", market: "match_winner", team: shift.team, inn: 0, side: "over", line: 0.5,
+    action: "back", odds: shift.odds, units: trade.pnl_u, intent: "tip", match_a: trade.match_a, match_b: trade.match_b, start_utc: trade.start_utc });
+  if (out.error || !out.tip) return false;
+  await upsertRows(db, "tips", [{ ...out.tip, updated_at: new Date().toISOString() }], "id", "ignore-duplicates");
+  return true;
+}
+
 function one(raw) {
   const parsed = raw?.pick || parseTipText(raw?.text || "");
   return normalizeIngestTip(raw, parsed);
@@ -107,10 +129,16 @@ export async function ingestTips(items, db = sb()) {
   const cashoutTipsters = new Map();
   const tips = [];
   const cashouts = [];
+  const shifts = [];
   const now = new Date().toISOString();
 
   for (const raw of list) {
     const text = String(raw?.text || "").slice(0, 4000);
+    if (profitShift(text)) {
+      shifts.push({ id: raw.id, source: raw.source, tipster_key: raw.tipster_key, tipster_name: raw.tipster_name,
+        posted_at: raw.posted_at, parent_id: raw.parent_id, text, url: String(raw.url || "").slice(0, 1000) });
+      continue;
+    }
     if (isPositionUpdate(text)) {
       const { id, parent_id, source, tipster_key, posted_at } = raw;
       if (!id || !tipster_key || !["telegram", "twitter"].includes(source) || !Number.isFinite(Date.parse(posted_at))) {
@@ -173,6 +201,10 @@ export async function ingestTips(items, db = sb()) {
       unresolved.push(cashoutRow(update));
       skipped.push({ id: update.id, intent: "unresolved_position_update" });
     }
+  }
+  for (const shift of shifts.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
+    if (await openShift(db, shift)) accepted.push(shift.id);
+    else skipped.push({ id: shift.id, intent: "unresolved_profit_shift" });
   }
   for (let i = 0; i < unresolved.length; i += TIP_BATCH) {
     await upsertRows(db, "tips", unresolved.slice(i, i + TIP_BATCH), "id", "ignore-duplicates");

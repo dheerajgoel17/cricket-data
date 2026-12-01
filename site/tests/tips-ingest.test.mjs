@@ -153,3 +153,35 @@ test("a draw lay in a three-way market requires a quote on the draw", async () =
     global.fetch = original;
   }
 });
+
+test("a profit shift opens a back staked with the profit its trade booked", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const posted = [];
+  const rows = {
+    "tg:c:2": { id: "tg:c:2", parent_id: "x:100" },
+    "x:100": { id: "x:100", market: "match_winner", status: "won", pnl_u: 1.2, match_a: "", match_b: "", start_utc: null },
+  };
+  global.fetch = async (url, options = {}) => {
+    if (options.method === "POST") { posted.push(JSON.parse(options.body)); return { ok: true }; }
+    const id = new URL(url).searchParams.get("id").replace("eq.", "");
+    return { ok: true, json: async () => (rows[id] ? [rows[id]] : []) };
+  };
+  try {
+    const item = { id: "tg:c:3", source: "telegram", tipster_key: "t", posted_at: "2026-12-01T15:11:00Z", parent_id: "tg:c:2",
+      text: "Shifted all profits on ENG A at 2.4\n\nZero liability" };
+    const out = await ingestTips([item], db);
+    assert.deepEqual(out.accepted, ["tg:c:3"]);
+    const tip = posted.flat().find((row) => row.id === "tg:c:3");
+    assert.equal(tip.team, "ENG A");
+    assert.equal(tip.market, "match_winner");
+    assert.equal(tip.odds, 2.4);
+    assert.equal(tip.units, 1.2);
+    assert.equal(tip.action, "back");
+    rows["x:100"].pnl_u = null;
+    const again = await ingestTips([{ ...item, id: "tg:c:4" }], db);
+    assert.deepEqual(again.skipped, [{ id: "tg:c:4", intent: "unresolved_profit_shift" }]);
+  } finally {
+    global.fetch = original;
+  }
+});

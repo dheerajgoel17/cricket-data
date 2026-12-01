@@ -132,6 +132,14 @@ def is_position_update(text: str) -> bool:
     return not _PLANNED_EXIT.search(caption) and bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _LIABILITY_OFF.search(caption))
 
 
+_PROFIT_SHIFT = re.compile(r"^\W*shift(?:ed|ing)?\s+(?:all\s+(?:the\s+)?)?profits?\s+(?:on|to)\s+[A-Za-z][A-Za-z0-9 .&'-]{0,40}?\s+(?:at|@)\s*\d+(?:\.\d+)?\b", re.I)
+
+
+def is_profit_shift(text: str) -> bool:
+    """"Shifted all profits on ENG A at 2.4": a new risk-free back, sized from the earlier trade at ingest."""
+    return bool(_PROFIT_SHIFT.search(_tip_caption(text).split("\n", 1)[0]))
+
+
 def cashout_odds(text: str) -> float | None:
     text = _tip_caption(text)
     if _PLANNED_EXIT.search(text) or _LIABILITY_OFF.search(text) or _ADJUSTMENT.search(text):

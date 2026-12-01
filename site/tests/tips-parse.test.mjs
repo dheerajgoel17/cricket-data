@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cashoutOdds, classifyTipIntent, isPositionUpdate, parseOddsWords, parseTipText, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, classifyTipIntent, isPositionUpdate, parseOddsWords, parseTipText, profitShift, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
 
 test("prop over with stat and odds", () => {
   const p = parseTipText("Virat Kohli Over 24.5 runs @ 1.85");
@@ -240,4 +240,10 @@ test("an exit line keeps its price when the chatter under it hedges; a stake typ
   assert.equal(cashoutOdds("EXITED AT 1.37 SA A\n\nWill see later.\n\nOne wkt here could fuck us up"), 1.37);
   assert.equal(cashoutOdds("Green out at 1.34 if it gets there"), null);
   assert.equal(parseTipText("AFRICA A LAID AT 1.43\n2 STAKEA").units, 2);
+});
+
+test("a profit shift is read as a new back, not chatter", () => {
+  assert.deepEqual(profitShift("Shifted all profits on ENG A at 2.4\n\nZero liability"), { team: "ENG A", odds: 2.4 });
+  assert.equal(profitShift("Shifted all profits"), null);
+  assert.equal(isPositionUpdate("Shifted all profits on ENG A at 2.4"), false);
 });

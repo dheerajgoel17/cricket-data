@@ -326,3 +326,11 @@ def test_exit_price_survives_hedging_chatter_below_it():
     assert tips_parse.cashout_odds("EXITED AT 1.37 SA A\n\nWill see later.\n\nOne wkt here could fuck us up") == 1.37
     assert tips_parse.cashout_odds("Green out at 1.34 if it gets there") is None
     assert tips_parse.parse_tip_text("AFRICA A LAID AT 1.43\n2 STAKEA")["units"] == 2
+
+
+def test_profit_shift_is_its_own_post_kind():
+    from value_bets import tips_parse
+
+    assert tips_parse.is_profit_shift("Shifted all profits on ENG A at 2.4\n\nZero liability")
+    assert not tips_parse.is_profit_shift("Shifted all profits")
+    assert not tips_parse.is_position_update("Shifted all profits on ENG A at 2.4")

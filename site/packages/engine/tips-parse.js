@@ -125,6 +125,15 @@ export function isPositionUpdate(text) {
   return !PLANNED_EXIT.test(caption) && (CASHOUT.test(caption) || ADJUSTMENT.test(caption) || LIABILITY_OFF.test(caption));
 }
 
+const PROFIT_SHIFT = /^\W*shift(?:ed|ing)?\s+(?:all\s+(?:the\s+)?)?profits?\s+(?:on|to)\s+(?<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+(?:at|@)\s*(?<odds>\d+(?:\.\d+)?)\b/i;
+
+/** "Shifted all profits on ENG A at 2.4": a new, risk-free back of that team, staked with what the earlier trade made. */
+export function profitShift(text) {
+  const g = PROFIT_SHIFT.exec(tipCaption(text).split("\n", 1)[0])?.groups;
+  const odds = g ? Number(g.odds) : NaN;
+  return g && odds >= 1.01 ? { team: cleanName(g.team), odds } : null;
+}
+
 export function cashoutOdds(text) {
   const raw = tipCaption(text);
   if (PLANNED_EXIT.test(raw) || LIABILITY_OFF.test(raw) || ADJUSTMENT.test(raw)) return null;
