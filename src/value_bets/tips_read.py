@@ -162,6 +162,11 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
     return None
 
 
+def _entry(entry_id: str, pick: dict, text: str) -> dict:
+    """An open entry as the models see it: who, which side, and the first words of the post."""
+    return {"id": entry_id, "team": pick.get("team") or pick.get("player_name") or "", "action": pick.get("action") or "", "post": " ".join(text.split())[:80]}
+
+
 def read(text: str, tipster_key: str, photo_url: str = "") -> tuple[dict | None, dict | None]:
     """Two readings: the first two readers in parallel; a reader that gives nothing is replaced by the next one."""
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
@@ -195,7 +200,7 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
         entries[:] = [e for e in entries if e["id"] != a["closes"]]  # a closed entry is no longer one the next post can close
     for row in rows:
         if row.get("pick") and row["pick"].get("kind") in ("prop", "fancy"):
-            entries.append({"id": row["id"], "team": row["pick"].get("team") or row["pick"].get("player_name"), "action": row["pick"].get("action")})
+            entries.append(_entry(row["id"], row["pick"], str(row.get("text") or "")))
     return rows
 
 
@@ -234,7 +239,7 @@ def _evaluate() -> int:
             if state == "accept" and a and a["intent"] in CLOSING and a.get("closes"):
                 _STATE["entries"][scenario["name"]] = [e for e in _STATE["entries"].get(scenario["name"], []) if e["id"] != a["closes"]]
             if case["want"] == "entry":
-                _STATE["entries"].setdefault(scenario["name"], []).append({"id": case["id"], "team": "", "action": ""})
+                _STATE["entries"].setdefault(scenario["name"], []).append(_entry(case["id"], tips_parse.parse_tip_text(case["text"]) or {}, case["text"]))
     print("every golden case passes" if not wrong else f"{wrong} golden case(s) fail: do not enable TIPS_AI_READ")
     return 1 if wrong else 0
 
