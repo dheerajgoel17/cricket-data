@@ -81,21 +81,27 @@ def rules_intent(text: str, pick: dict | None = None) -> str:
 
 def verdict(rules: str, a: dict | None, b: dict | None, parent_id: str = "") -> tuple[str, str]:
     """-> ("accept" | "hold" | "unverified", reason). Hold means: act on nothing, report it."""
-    if not a or not b:
-        return "unverified", "a model gave no answer"
+    if not a and not b:
+        return "unverified", "no model answered"
+    note = ""
+    if not a or not b:  # one provider is resting or out of allowance: rely on the other; the post still needs the rules and that reader to agree
+        a = b = a or b
+        note = " (one reader; the other is resting)"
     ia, ib = a["intent"], b["intent"]
     norm = lambda i: "close" if i in CLOSING else i  # noqa: E731
     if norm(ia) != norm(ib) or (ia in CLOSING and a.get("closes") != b.get("closes")):
-        return ("hold", "the models disagree") if rules in ACTIONABLE or ia in ACTIONABLE or ib in ACTIONABLE else ("accept", "both chatter-like")
+        return ("hold", "the models disagree" + note) if rules in ACTIONABLE or ia in ACTIONABLE or ib in ACTIONABLE else ("accept", "both chatter-like" + note)
     if norm(ia) != norm(rules):
-        return ("hold", f"rules read {rules}, both models read {ia}") if rules in ACTIONABLE or ia in ACTIONABLE else ("accept", "no action either way")
+        return ("hold", f"rules read {rules}, the models read {ia}{note}") if rules in ACTIONABLE or ia in ACTIONABLE else ("accept", "no action either way" + note)
     if rules in CLOSING and parent_id and a.get("closes") and a["closes"] != parent_id:
-        return "hold", "the models close a different entry than the reply points at"
-    return "accept", "rules and both models agree"
+        return "hold", "the models close a different entry than the reply points at" + note
+    return "accept", "rules and both models agree" if not note else "rules and the one reader agree" + note
 
 
 def agreed_side(a: dict | None, b: dict | None) -> str:
     """The team both readers name from today's list, else "" (one blank, or two different names, is no answer)."""
+    if bool(a) != bool(b):  # one reader only
+        return (a or b).get("side") or ""
     return a["side"] if a and b and a.get("side") and a["side"] == b.get("side") else ""
 
 
@@ -239,6 +245,8 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
     history.append(text)
     if state == "unverified":
         _STATE["unverified"] += 1
+    elif not (a and b):
+        _STATE["solo"] = _STATE.get("solo", 0) + 1  # read by one provider only
     if state == "hold":
         _STATE["held"].append({"id": ext_id, "rules": rules, "models": [m and m["intent"] for m in (a, b)], "why": why})
         return []
@@ -264,7 +272,7 @@ def _names_a_side(team: str, fixtures: list[dict]) -> bool:
 
 def usage() -> dict[str, Any]:
     return {"calls": _STATE["calls"], "errors": _STATE["errors"], "last_error": _STATE.get("last_error", ""), "unverified": _STATE["unverified"], "held": _STATE["held"], "renamed": _STATE.get("renamed", []),
-            "tripped": _STATE.get("tripped", []), "skipped": _STATE.get("skipped", 0), "model_seconds": round(_STATE.get("spent", 0.0), 1)}
+            "solo": _STATE.get("solo", 0), "tripped": _STATE.get("tripped", []), "skipped": _STATE.get("skipped", 0), "model_seconds": round(_STATE.get("spent", 0.0), 1)}
 
 
 GOLDEN = Path(__file__).resolve().parents[2] / "tests" / "value_bets" / "golden_tips.json"

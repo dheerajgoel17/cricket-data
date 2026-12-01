@@ -30,7 +30,7 @@ def test_verdict_on_the_recorded_model_replies_acts_only_on_what_is_true():
 
 
 def test_a_model_that_cannot_answer_leaves_the_rules_in_charge_and_is_counted():
-    assert verdict("exit", None, {"intent": "exit", "closes": None}) == ("unverified", "a model gave no answer")
+    assert verdict("exit", None, None) == ("unverified", "no model answered")
 
 
 def test_models_that_disagree_with_each_other_or_the_rules_hold_the_post():
@@ -207,3 +207,27 @@ def test_past_the_time_budget_the_models_are_skipped_and_the_rules_decide(monkey
     tips_read._STATE["spent"] = tips_read.BUDGET_SECONDS + 1
     reader = {"name": "groq", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
     assert tips_read._ask(reader, "post", [], [], None) is None and calls == []
+
+
+def test_one_working_reader_is_relied_on_when_the_other_is_resting():
+    ex = {"intent": "exit", "closes": "x:1", "side": ""}
+    assert verdict("exit", ex, None, parent_id="x:1")[0] == "accept"      # rules and the one reader agree
+    assert verdict("exit", None, ex, parent_id="x:1")[0] == "accept"
+    assert verdict("exit", {"intent": "chatter", "closes": None, "side": ""}, None)[0] == "hold"  # they disagree: hold
+    assert verdict("chatter", {"intent": "exit", "closes": None, "side": ""}, None)[0] == "hold"
+    assert verdict("exit", ex, None, parent_id="x:9")[0] == "hold"        # it closes another entry than the reply points at
+    assert verdict("chatter", {"intent": "chatter", "closes": None, "side": ""}, None)[0] == "accept"
+    assert tips_read.agreed_side({"side": "Bangladesh"}, None) == "Bangladesh"
+    assert tips_read.agreed_side({"side": "Bangladesh"}, {"side": "South Africa"}) == ""
+
+
+def test_vet_counts_a_post_read_by_one_provider(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "solo": 0, "seeded": set()})
+    chat = {"intent": "chatter", "closes": None, "side": "", "note": ""}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (chat, None))
+    rows = [{"id": "x"}]
+    assert tips_read.vet(rows, "Some batting", "t", "x") == rows
+    usage = tips_read.usage()
+    assert usage["solo"] == 1 and usage["unverified"] == 0
