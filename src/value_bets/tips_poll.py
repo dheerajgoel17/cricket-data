@@ -10,7 +10,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -240,7 +240,60 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
     rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
     rows = _board_odds(rows, text, photo_url)
-    return tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""), photo_url)
+    fixtures = _fixtures_for(str(kwargs.get("posted_at") or "")) if tips_read.enabled() else None
+    return tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""), photo_url, fixtures, _recent_context)
+
+
+def _recent_context(tipster_key: str) -> tuple[list[str], list[dict]]:
+    """What the models need to link a new post to an earlier one: the tipster's posts and entries from the last day (empty without the database)."""
+    from .tips_settle import _req, _sb
+
+    creds = _sb()
+    if not creds:
+        return [], []
+    base, key = creds
+    since = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(hours=30)).isoformat(), safe="")
+    url = (f"{base}/rest/v1/tips?select=id,posted_at,text,kind,market,team,player_name,action,side,line,parent_id"
+           f"&tipster_key=eq.{urllib.parse.quote(tipster_key, safe='')}&posted_at=gte.{since}&order=posted_at.asc&limit=80")
+    try:
+        code, body = _req("GET", url, key)
+        rows = json.loads(body) if code < 400 else []
+    except (OSError, ValueError):
+        return [], []
+    posts = [str(r.get("text") or "") for r in rows if r.get("text")][-12:]
+    entries = [tips_read._entry(r["id"], {"team": r.get("team"), "player_name": r.get("player_name"), "action": r.get("action")}, str(r.get("text") or ""))
+               for r in rows if r.get("kind") in ("prop", "fancy") and not r.get("parent_id")][-12:]
+    return posts, entries
+
+
+_FIXTURES: dict[tuple, list[dict]] = {}
+
+
+def _fixtures_for(posted_at: str) -> list[dict]:
+    """The matches around a post's time (schedule, stored matches, pending scrapes) as sides the models may name; empty when unknown."""
+    from cricket_data.registry import pending_provisional
+    from cricket_data.store import Store
+
+    from .tips_settle import _match_days
+
+    days = tuple(sorted(_match_days({"posted_at": posted_at}) | _match_days({"posted_at": posted_at}, ahead=True)))
+    if not days:
+        return []
+    if days not in _FIXTURES:
+        store, found = Store(ROOT / "data"), []
+        found.extend(m for m in pending_provisional(store) if m["date"] in days)
+        for month in sorted({d[:7] for d in days}):
+            found.extend(m for m in store.read("matches", month) if m["date"] in days)
+        schedule = store.root / "fixtures" / "upcoming.csv"
+        if schedule.is_file():
+            with schedule.open(encoding="utf-8", newline="") as f:
+                found.extend({"team_a": m["team_a"], "team_b": m["team_b"]} for m in csv.DictReader(f) if m["start_utc"][:10] in days)
+        seen: dict[tuple, dict] = {}
+        for m in found:
+            if m.get("team_a") and m.get("team_b"):
+                seen.setdefault((m["team_a"], m["team_b"]), {"a": m["team_a"], "b": m["team_b"]})
+        _FIXTURES[days] = list(seen.values())[:40]
+    return _FIXTURES[days]
 
 
 def _board_odds(rows: list[dict], text: str, photo_url: str) -> list[dict]:
