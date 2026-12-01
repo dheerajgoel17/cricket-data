@@ -72,6 +72,7 @@ jobs:
       TIPS_X_SYNDICATION_PATH: ${{ secrets.TIPS_X_SYNDICATION_PATH }}
       TIPS_X_OEMBED_URL: ${{ vars.TIPS_X_OEMBED_URL }}
       TIPS_X_FEED_BASE: ${{ vars.TIPS_X_FEED_BASE }}
+      TIPS_X_RELAY_URL: ${{ vars.TIPS_X_RELAY == '1' && vars.SITE_URL && format('{0}/api/x-feed', vars.SITE_URL) || '' }}
       TIPS_TG_API_ID: ${{ secrets.TIPS_TG_API_ID }}
       TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
       TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}

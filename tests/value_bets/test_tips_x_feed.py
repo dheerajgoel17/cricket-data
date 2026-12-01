@@ -60,3 +60,48 @@ def test_the_timeline_reads_the_feed_first_and_falls_back_to_the_embed(monkeypat
     monkeypatch.setattr(tips_x.urllib.request, "urlopen", down)
     diag = {}
     assert tips_x.fetch_handle_timeline("h", diagnostics=diag) == [] and diag["feed"] == "http_429" and diag["status"] == "missing_configuration"
+
+
+def test_the_relay_is_asked_first_and_the_mirror_and_embed_follow(monkeypatch):
+    import json
+
+    monkeypatch.setenv("TIPS_X_RELAY_URL", "https://site.invalid/api/x-feed")
+    monkeypatch.setenv("TIPS_INGEST_TOKEN", "tok")
+    monkeypatch.setenv("TIPS_X_FEED_BASE", "https://mirror.invalid")
+    monkeypatch.delenv("TIPS_X_SYNDICATION_BASE", raising=False)
+    monkeypatch.setattr(tips_x.time, "sleep", lambda s: None)
+    calls = []
+
+    class Resp:
+        def __init__(self, body):
+            self.body = body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return self.body.encode()
+
+    def relay_ok(req, timeout=0):
+        calls.append((req.full_url, req.headers.get("Authorization")))
+        return Resp(json.dumps({"handle": "h", "xml": FEED}))
+
+    monkeypatch.setattr(tips_x.urllib.request, "urlopen", relay_ok)
+    diag: dict = {}
+    posts = tips_x.fetch_handle_timeline("@h", diagnostics=diag)
+    assert len(posts) == 3 and diag == {"status": "ok", "via": "relay"}
+    assert calls == [("https://site.invalid/api/x-feed?h=h", "Bearer tok")]
+
+    def relay_down(req, timeout=0):
+        if "site.invalid" in req.full_url:
+            raise tips_x.urllib.error.HTTPError(req.full_url, 502, "bad", {}, None)
+        return Resp(FEED)
+
+    monkeypatch.setattr(tips_x.urllib.request, "urlopen", relay_down)
+    diag = {}
+    assert len(tips_x.fetch_handle_timeline("h", diagnostics=diag)) == 3 and diag["relay"] == "http_502" and diag["via"] == "feed"
+    monkeypatch.delenv("TIPS_INGEST_TOKEN")
+    assert tips_x.relay_url() == ""  # no token: the relay is not used

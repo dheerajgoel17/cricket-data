@@ -28,6 +28,11 @@ def feed_base() -> str:
     return (os.environ.get("TIPS_X_FEED_BASE") or "").rstrip("/")
 
 
+def relay_url() -> str:
+    """The site's token-gated relay that reads X timelines from Cloudflare's network (GitHub's addresses can be refused); empty when off."""
+    return (os.environ.get("TIPS_X_RELAY_URL") or "").rstrip("/") if os.environ.get("TIPS_INGEST_TOKEN") else ""
+
+
 def parse_feed(xml: str, *, after_id: int = 0, since: datetime | None = None) -> list[dict[str, Any]]:
     """Posts from an RSS timeline feed, oldest first: status id from the item link, time from pubDate, text from the description."""
     since_utc = since.astimezone(timezone.utc) if since is not None and since.tzinfo else (since.replace(tzinfo=timezone.utc) if since is not None else None)
@@ -142,6 +147,19 @@ def fetch_handle_timeline(
     Free syndication only returns a short recent window — a Nov backfill is best-effort for X.
     """
     user = handle.lstrip("@")
+    if relay := relay_url():  # first: the relay, which asks the mirror from Cloudflare
+        try:
+            req = urllib.request.Request(f"{relay}?h={urllib.parse.quote(user, safe='')}", headers={
+                "User-Agent": UA, "Accept": "application/json", "Authorization": f"Bearer {os.environ['TIPS_INGEST_TOKEN'].strip()}"})
+            with urllib.request.urlopen(req, timeout=25) as r:  # noqa: S310 — the site's own URL from env
+                posts = parse_feed(json.load(r).get("xml") or "", after_id=after_id, since=since)
+            time.sleep(max(0.0, pause))
+            if diagnostics is not None:
+                diagnostics.update(status="ok" if posts else "no_new_posts", via="relay")
+            return posts
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            if diagnostics is not None:
+                diagnostics["relay"] = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
     if mirror := feed_base():  # the full timeline as RSS first: it is not throttled like the embed surface; the embed below is the fallback
         try:
             req = urllib.request.Request(f"{mirror}/{user}/feed.xml", headers={"User-Agent": UA, "Accept": "application/rss+xml,text/xml"})

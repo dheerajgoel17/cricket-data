@@ -8,6 +8,7 @@ import { unwrapJson } from "../api/load-data.js";
 import state from "../api/state.js";
 import tips from "../api/tips.js";
 import tipsIngest from "../api/tips-ingest.js";
+import xFeed from "../api/x-feed.js";
 import middleware, { CRAWLER, crawlerSharePath } from "../middleware.js";
 import { media } from "./cards.js";
 export { Cards } from "./cards.js";
@@ -19,6 +20,7 @@ const routes = new Map([
   ["/api/ads-admin", adsAdmin],
   ["/api/tips", tips], // query filters (?tipster=&status=); not DO-cached
   ["/api/tips-ingest", tipsIngest],
+  ["/api/x-feed", xFeed], // the poller reads X timelines through here (token-gated)
 ]);
 const POST_BODY = new Set([adsAdmin, tipsIngest]);
 const POST_MAX = new Map([[adsAdmin, 8192], [tipsIngest, 512_000]]);
