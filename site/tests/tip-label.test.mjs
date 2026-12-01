@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { tipPosted, tipStake, tipTitle } from "../packages/engine/tip-label.js";
+import { tipExitNote, tipPosted, tipStake, tipTitle, tipType } from "../packages/engine/tip-label.js";
 
 test("a team's fours line says what it counts and which innings", () => {
   assert.equal(tipTitle({ kind: "fancy", market: "team_total_fours", team: "PAK A", side: "under", line: 19.5 }), "PAK A fours under 19.5");
@@ -40,4 +40,16 @@ test("historical parlays retain the original description without structured legs
   const historical = { kind: "parlay", legs: null, text: "Parlay: Gujarat win + Andhra win + Tamil Nadu win" };
   assert.equal(tipTitle(historical), "Parlay");
   assert.equal(tipPosted(historical), historical.text);
+});
+
+test("a lay reads as what it bets on, and an exit names the pick it closed", () => {
+  const lay = { kind: "fancy", market: "match_winner", team: "SA A", side: "under", line: 0.5, action: "lay" };
+  assert.equal(tipTitle(lay), "SA A to lose");
+  assert.equal(tipType(lay), "Lay");
+  assert.equal(tipTitle({ ...lay, exit_of: "x:1", exit_how: "exit" }), "Exit · SA A to lose");
+  assert.equal(tipTitle({ ...lay, exit_of: "x:1", exit_how: "green" }), "Green-up · SA A to lose");
+  assert.equal(tipType({ ...lay, exit_of: "x:1" }), "Exit");
+  assert.equal(tipExitNote({ exit_odds: 1.37, exit_how: "exit" }), "exited at 1.37");
+  assert.equal(tipExitNote({ exit_odds: 1.43, exit_how: "green" }), "greened up at 1.43");
+  assert.equal(tipExitNote({}), "");
 });

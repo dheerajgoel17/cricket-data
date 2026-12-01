@@ -64,4 +64,19 @@ describe("TipsPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(screen.getByText("No tips yet")).toBeInTheDocument());
   });
+
+  it("shows a lay by what it bets on, the exit as its own slip, and how the lay was closed", async () => {
+    const lay = { id: "x:1", source: "twitter", tipster_key: "e", tipster_name: "iamenaam", posted_at: "2026-12-01T11:44:20Z", text: "AFRICA A LAID AT 1.43\n2 STAKEA",
+      kind: "fancy", market: "match_winner", team: "AFRICA A", side: "under", line: 0.5, action: "lay", odds: 1.43, units: 0.86,
+      status: "lost", pnl_u: -0.0876, exit_odds: 1.37, exit_how: "exit" };
+    const exit = { ...lay, id: "tg:c:1", source: "telegram", posted_at: "2026-12-01T11:51:36Z", text: "EXITED AT 1.37 SA A", odds: 1.37,
+      status: "exit", exit_of: "x:1", exit_odds: undefined };
+    vi.mocked(loadTips).mockResolvedValueOnce({ asOf: "2026-12-01T12:00:00Z", tips: [exit, lay], tipsters: [] } as never);
+    view();
+    expect(await screen.findByText("Exit · AFRICA A to lose")).toBeInTheDocument();
+    expect(screen.getByText("AFRICA A to lose")).toBeInTheDocument();
+    expect(screen.getByText("Closed the position")).toBeInTheDocument();
+    expect(screen.getByText("Lost · exited at 1.37")).toBeInTheDocument();
+    expect(screen.queryByText(/to win/)).toBeNull();
+  });
 });

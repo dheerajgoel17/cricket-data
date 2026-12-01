@@ -21,17 +21,22 @@ const INNINGS = { 1: "1st inns", 2: "2nd inns" };
 const upper = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 const num = (n) => (Number.isInteger(n) ? String(n) : String(+n.toFixed(2)));
 
-/** The pick as one short line, or null when the tip has no readable pick (the card then shows the post's text). */
+/** The pick as one short line, or null when the tip has no readable pick (the card then shows the post's text). A lay reads as what it bets on: "SA A to lose", never "SA A to win". An exit entry names the pick it closed. */
 export function tipTitle(t) {
+  if (t?.exit_of) {
+    const pick = tipTitle({ ...t, exit_of: undefined });
+    return pick ? `${t.exit_how === "green" ? "Green-up" : "Exit"} · ${pick}` : t.exit_how === "green" ? "Green-up" : "Exit";
+  }
   if (t?.kind === "parlay") return t.legs?.length ? `${t.legs?.length}-leg parlay` : "Parlay";
   if (!t || t.line == null || !t.side) return null;
   const end = `${t.side} ${num(Number(t.line))}`;
   if (t.kind === "prop") return upper(`${t.player_name || "Player"} ${end}${t.stat ? ` ${STAT[t.stat] || t.stat}` : ""}`);
   if (t.kind !== "fancy") return null;
   const market = String(t.market || "");
-  if (market === "match_winner_super_over") return `${t.team || "Team"} to win (incl. Super Over)`;
-  if (market === "match_winner") return `${t.team || "Team"} to win`;
-  if (market === "match_draw") return "Draw";
+  const lay = t.action === "lay";
+  if (market === "match_winner_super_over") return `${t.team || "Team"} to ${lay ? "lose" : "win"} (incl. Super Over)`;
+  if (market === "match_winner") return `${t.team || "Team"} to ${lay ? "lose" : "win"}`;
+  if (market === "match_draw") return lay ? "No draw" : "Draw";
   if (MATCH[market]) return `${MATCH[market]} ${end}`;
   const team = t.team || "Team";
   const inn = INNINGS[t.inn] ? `${INNINGS[t.inn]} ` : "";
@@ -65,4 +70,15 @@ export function tipPosted(t) {
 export function tipStake(t) {
   const u = t?.units != null && Number.isFinite(Number(t.units)) && Number(t.units) > 0 ? Number(t.units) : 1;
   return `${t?.action === "lay" ? "Lay" : "Back"} ${num(u)}u`;
+}
+
+/** The slip's Type line: Back, Lay, or Exit for the entry that closed an earlier pick. */
+export function tipType(t) {
+  return t?.exit_of ? "Exit" : t?.action === "lay" ? "Lay" : "Back";
+}
+
+/** "exited at 1.37" / "greened up at 1.43": how an earlier pick was closed, shown with its result so the close is never hidden. */
+export function tipExitNote(t) {
+  const o = Number(t?.exit_odds);
+  return Number.isFinite(o) && o >= 1.01 ? `${t.exit_how === "green" ? "greened up" : "exited"} at ${o.toFixed(2)}` : "";
 }

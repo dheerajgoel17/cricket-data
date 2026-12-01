@@ -73,8 +73,9 @@ export async function loadTips(query = {}, client = db()) {
   const headers = { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA };
   const read = (path) => fetch(`${client.base}/rest/v1/${path}`, { headers, signal: AbortSignal.timeout(FETCH_MS) });
   // The wider record window covers linked entries even when only one fits on the feed page.
-  const aggQs = "select=id,parent_id,posted_at,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
-  const [ar, faces] = await Promise.all([read(`tips?${aggQs}`), read("tipsters?select=tipster_key,avatar,sources")]);
+  const aggQs = "select=id,parent_id,posted_at,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
+  const [ar, faces, ur] = await Promise.all([read(`tips?${aggQs}`), read("tipsters?select=tipster_key,avatar,sources"),
+    read("tips?select=*,tipsters(avatar)&parent_id=not.is.null&order=posted_at.desc&limit=300")]);
   const settled = ar.ok ? await ar.json() : [];
   const settledTips = Array.isArray(settled) ? settled.filter(isTip) : [];
   const positions = cashoutPositions(settledTips);
@@ -89,11 +90,28 @@ export async function loadTips(query = {}, client = db()) {
     rawTips.push(...rows.filter(isTip).map(project).filter((t) => (!status || t.status === status) && inWindow(t)));
     if (rows.length < pageSize) break;
   }
-  const tips = rawTips.slice(0, limit).map((row) => {
+  const withFace = (row) => {
     const { tipsters: join, ...rest } = row || {};
     const avatar = join && typeof join === "object" ? String(join.avatar || "") : "";
     return avatar ? { ...rest, tipster_avatar: avatar } : rest;
+  };
+  // An exit or green-up the tipster posted is its own entry on the feed (with the result it locked in), and the pick it closed says how it was closed.
+  const updates = ur.ok ? await ur.json() : [];
+  const exits = (Array.isArray(updates) ? updates : []).filter((u) => !["prop", "fancy", "parlay"].includes(u.kind)).flatMap((u) => {
+    const parent = settledTips.find((p) => p.id === u.parent_id);
+    if (!parent || parent.result_value !== null || Date.parse(parent.settled_at) !== Date.parse(u.posted_at) || !Number.isFinite(parent.pnl_u) || !(u.odds >= 1.01)) return [];
+    const how = /green/i.test(u.text || "") ? "green" : "exit";
+    const { id, source, tipster_key, tipster_name, posted_at, text, url, odds, tipsters } = u;
+    const { match_key, kind, market, team, side, line, inn, player_id, player_name, stat, action, units, pnl_u } = parent;
+    return [{ entry: withFace({ id, source, tipster_key, tipster_name, posted_at, text, url, odds, tipsters, match_key, kind, market, team, side, line, inn, player_id,
+      player_name, stat, action, units, pnl_u, status: "exit", exit_of: parent.id, exit_how: how }), parent: parent.id, odds, how }];
   });
+  const closedBy = new Map(exits.map((e) => [e.parent, { exit_odds: e.odds, exit_how: e.how }]));
+  const picks = rawTips.slice(0, limit).map((row) => (closedBy.has(row.id) ? { ...withFace(row), ...closedBy.get(row.id) } : withFace(row)));
+  const cutoff = picks.length >= limit ? Date.parse(picks[picks.length - 1].posted_at) : -Infinity;
+  const extra = status ? [] : exits.map((e) => e.entry).filter((e) => inWindow(e) && Date.parse(e.posted_at) >= cutoff
+    && (!query.tipster || e.tipster_key === String(query.tipster)) && (!["telegram", "twitter"].includes(query.source) || e.source === query.source));
+  const tips = extra.length ? [...picks, ...extra].sort((a, b) => Date.parse(b.posted_at) - Date.parse(a.posted_at) || String(a.id).localeCompare(String(b.id))) : picks;
 
   const tipsterRows = faces.ok ? await faces.json() : [];
   const byKey = new Map((Array.isArray(tipsterRows) ? tipsterRows : []).map((t) => [t.tipster_key, t]));

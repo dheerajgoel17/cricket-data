@@ -14,7 +14,7 @@ describe("TipCard match markets", () => {
     card({ market: "match_winner", team: "AUS", side: "over" });
     expect(screen.getByText("AUS to win")).toBeInTheDocument();
     card({ market: "match_draw", team: "", side: "under", action: "lay" });
-    expect(screen.getByText("Draw")).toBeInTheDocument();
+    expect(screen.getByText("No draw")).toBeInTheDocument();  // a lay on the draw bets that it does not happen
     card({ market: "match_total_impact_overs", team: "", side: "over", line: 13 });
     expect(screen.getByText("Match impact overs over 13")).toBeInTheDocument();
   });

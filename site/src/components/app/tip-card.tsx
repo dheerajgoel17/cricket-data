@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { tipPosted, tipStake, tipTitle } from "@cricket/engine/tip-label.js";
+import { tipExitNote, tipPosted, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SourceMark } from "@/components/app/source-mark";
 import { Badge } from "@/components/ui/badge";
@@ -36,6 +36,10 @@ export type TipRow = {
   status: string;
   result_value?: number | null;
   pnl_u?: number | null;
+  /** Set on the entry for an exit or green-up (the pick it closed), and on the closed pick (the price it closed at). */
+  exit_of?: string;
+  exit_odds?: number | null;
+  exit_how?: "exit" | "green";
 };
 
 export type TipsterAgg = {
@@ -60,6 +64,7 @@ const STATUS: Record<string, string> = {
   void: "Void",
   unsettled: "Unsettled",
   unparseable: "Text only",
+  exit: "Closed",
 };
 
 function when(iso: string) {
@@ -130,14 +135,17 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
   const posted = tipPosted(tip);
   const name = tip.tipster_name || tip.tipster_key;
   const settled = SETTLED.includes(tip.status);
-  const pnl = tip.pnl_u != null && settled ? Number(tip.pnl_u) : null;
+  const closing = tip.status === "exit";
+  const pnl = tip.pnl_u != null && (settled || closing) ? Number(tip.pnl_u) : null;
   const decided = pnl != null && (tip.status === "won" || tip.status === "lost");
+  const note = tipExitNote(tip);
   const linked = Boolean(tip.player_id);
   const strip = tip.status === "unparseable" ? null
-    : decided ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: pnl > 0 ? "Won" : "Lost", stamp: pnl > 0 ? "Hit" : "Miss" }
+    : closing && pnl != null ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: "Closed the position", stamp: "" }
+    : decided ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, stamp: pnl > 0 ? "Hit" : "Miss" }
     : tip.status === "open" ? { tone: "bg-amber/15 text-amber", label: "Open", stamp: "" }
     : { tone: "bg-secondary text-muted-foreground", label: STATUS[tip.status] || tip.status, stamp: "" };
-  const lines: [string, string][] = [["Type", tip.action === "lay" ? "Lay" : "Back"], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled && tip.result_value != null ? String(tip.result_value) : "–"]];
+  const lines: [string, string][] = [["Type", tipType(tip)], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled && tip.result_value != null ? String(tip.result_value) : "–"]];
   const body = (
     <div className={cn("relative flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline transition-colors", linked && "group-hover:bg-surface-raised")}>
       <header className="flex items-center gap-snug px-inset pt-inset">
@@ -176,7 +184,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
       {strip ? (
         <div className={cn("flex items-center justify-between border-t border-dashed border-hairline px-inset py-snug text-footnote font-emphasis", strip.tone)}>
           <span className="flex items-center gap-hair">{strip.stamp ? <ResultStamp kind={strip.stamp as "Hit" | "Miss"} className="size-3" /> : null}{strip.label}</span>
-          {pnl != null && settled ? <span className="num-cond text-callout">{units(pnl)}</span> : null}
+          {pnl != null && (settled || closing) ? <span className="num-cond text-callout">{units(pnl)}</span> : null}
         </div>
       ) : null}
     </div>

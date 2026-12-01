@@ -9,7 +9,7 @@ import Svg, { Line, Polyline } from "react-native-svg";
 import { Chips } from "@/ui/chips";
 import { HScroll } from "@/ui/h-scroll";
 import { CHIP_SLOP } from "@/ui/platform";
-import { tipPosted, tipStake, tipTitle } from "@cricket/engine/tip-label.js";
+import { tipExitNote, tipPosted, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
 import { Press } from "@/ui/press";
 import { push } from "@/lib/nav";
 import { SourceMark } from "@/ui/source-mark";
@@ -37,10 +37,14 @@ export type TipRow = {
   result_value?: number | null;
   pnl_u?: number | null;
   match_key?: string;
+  exit_of?: string;
+  exit_odds?: number | null;
+  exit_how?: "exit" | "green";
 };
 
 const STATUS: Record<string, string> = {
   position_entry: "Added to position",
+  exit: "Closed",
   open: "Open", won: "Won", lost: "Lost", push: "Push", void: "Void", unsettled: "Unsettled", unparseable: "Text only",
 };
 
@@ -111,14 +115,17 @@ export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
   const posted = tipPosted(tip);
   const name = tip.tipster_name || tip.tipster_key;
   const settled = SETTLED.includes(tip.status);
-  const pnl = tip.pnl_u != null && settled ? Number(tip.pnl_u) : null;
+  const closing = tip.status === "exit";
+  const pnl = tip.pnl_u != null && (settled || closing) ? Number(tip.pnl_u) : null;
   const decided = pnl != null && (tip.status === "won" || tip.status === "lost");
+  const note = tipExitNote(tip);
   const strip = tip.status === "unparseable" ? null
-    : decided ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: pnl > 0 ? "Won" : "Lost", glyph: pnl > 0 ? "checkmark" : "close" }
+    : closing && pnl != null ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: "Closed the position", glyph: "" }
+    : decided ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, glyph: pnl > 0 ? "checkmark" : "close" }
     : tip.status === "open" ? { bg: tint.amber(0.15), fg: color.amber, label: "Open", glyph: "" }
     : { bg: color.secondary, fg: color["muted-foreground"], label: STATUS[tip.status] || tip.status, glyph: "" };
-  const lines: [string, string][] = [["Type", tip.action === "lay" ? "Lay" : "Back"], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled && tip.result_value != null ? String(tip.result_value) : "–"]];
-  const spoken = [name, title || tip.text, title ? lines.map(([k, v]) => `${k} ${v}`).join(", ") : "", strip?.label, pnl != null && settled ? units(pnl) : ""].filter(Boolean).join(", ");
+  const lines: [string, string][] = [["Type", tipType(tip)], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled && tip.result_value != null ? String(tip.result_value) : "–"]];
+  const spoken = [name, title || tip.text, title ? lines.map(([k, v]) => `${k} ${v}`).join(", ") : "", strip?.label, pnl != null && (settled || closing) ? units(pnl) : ""].filter(Boolean).join(", ");
   const body = (
     <View style={styles.slip} accessible accessibilityLabel={spoken}>
       <View style={styles.head}>
@@ -161,7 +168,7 @@ export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
             {strip.glyph ? <Ionicons name={strip.glyph as "checkmark" | "close"} size={icon.xs} color={strip.fg} /> : null}
             <Text style={[styles.stripText, { color: strip.fg }]}>{strip.label}</Text>
           </View>
-          {pnl != null && settled ? <Text style={[dStrong.callout, { color: strip.fg }]}>{units(pnl)}</Text> : null}
+          {pnl != null && (settled || closing) ? <Text style={[dStrong.callout, { color: strip.fg }]}>{units(pnl)}</Text> : null}
         </View>
       ) : null}
     </View>
