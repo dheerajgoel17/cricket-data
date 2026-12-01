@@ -37,7 +37,7 @@ function Who({ name, team, sides, strike, short, plain, className }: { name: str
 }
 
 /** The player's avatar (silhouette when the name is unknown), resolved the same way as `Who`. */
-function Face({ name, team, sides, size = "md", className }: { name: string; team?: string; sides?: Side[]; size?: "sm" | "md"; className?: string }) {
+function Face({ name, team, sides, size = "md", className }: { name: string; team?: string; sides?: Side[]; size?: "sm" | "md" | "lg" | "xl"; className?: string }) {
   return <PlayerFace idx={usePlayerIdx(name, team, sides)} size={size} className={className} />;
 }
 
@@ -367,14 +367,14 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
   const bowl = (
     <>
       {bw ? (
-        <div className="flex min-w-0 items-baseline justify-between gap-snug lg:items-center">
-          <span className="flex min-w-0 items-center gap-snug">
-            <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Face name={bw.name} team={bw.team} sides={teams} size="lg" /></span>
+        <div className="flex min-w-0 items-baseline gap-snug lg:items-center lg:gap-inset">
+          <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Face name={bw.name} team={bw.team} sides={teams} size="xl" /></span>
+          <div className="flex min-w-0 flex-1 items-baseline justify-between gap-snug lg:grid lg:justify-start lg:gap-hair">
             <Who name={bw.name} team={bw.team} sides={teams} short className="min-w-0 truncate text-callout" />
-          </span>
-          <span className="shrink-0 font-condensed text-callout font-emphasis tabular-nums text-muted-foreground">
-            {[ov(bw) ?? "–", bw.conceded ?? 0, bw.wickets ?? 0].join("-")}
-          </span>
+            <span className="shrink-0 font-condensed text-callout font-emphasis tabular-nums text-muted-foreground lg:text-body">
+              {[ov(bw) ?? "–", bw.conceded ?? 0, bw.wickets ?? 0].join("-")}
+            </span>
+          </div>
         </div>
       ) : (
         <span className="text-footnote text-muted-foreground">—</span>
@@ -387,17 +387,17 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
     </>
   );
   const bat = batters.length ? batters.map((p: any) => (
-    <div key={p.name} className="flex min-w-0 items-baseline justify-between gap-snug lg:items-center">
-      <span className="flex min-w-0 items-center gap-hair lg:gap-snug">
-        <span className={cn("size-1.5 shrink-0 rounded-full", p.strike ? "bg-foreground" : "bg-transparent")} aria-hidden />
-        <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Face name={p.name} team={p.team} sides={teams} size="lg" /></span>
+    <div key={p.name} className="flex min-w-0 items-baseline gap-snug lg:items-center lg:gap-inset">
+      <span className={cn("size-1.5 shrink-0 rounded-full", p.strike ? "bg-foreground" : "bg-transparent")} aria-hidden />
+      <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Face name={p.name} team={p.team} sides={teams} size="xl" /></span>
+      <div className="flex min-w-0 flex-1 items-baseline justify-between gap-snug lg:grid lg:justify-start lg:gap-hair">
         <Who name={p.name} team={p.team} sides={teams} short className="min-w-0 truncate text-callout" />
-      </span>
-      <span className="shrink-0 font-condensed text-callout tabular-nums">
-        <b className="font-emphasis text-foreground">{p.runs ?? 0}</b>
-        {" "}
-        <span className="text-muted-foreground">{p.balls ?? 0}</span>
-      </span>
+        <span className="shrink-0 font-condensed text-callout tabular-nums lg:text-body">
+          <b className="font-emphasis text-foreground">{p.runs ?? 0}</b>
+          {" "}
+          <span className="text-muted-foreground">{p.balls ?? 0}</span>
+        </span>
+      </div>
     </div>
   )) : (
     <span className="text-footnote text-muted-foreground">—</span>
