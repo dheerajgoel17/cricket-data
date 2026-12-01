@@ -868,3 +868,7 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 The desktop fixture strip shows the shared player avatar in the team kit (`PlayerAvatar`, 64 px, name above score; the two batters side by side) beside the active batters and current bowler. The MatchScoreboard catalogue renders the same strip. Compact web layouts and the native scorecard retain their existing density.
 
 The strip's portraits (`PlayerPortrait`) have no circle or background and stand on the strip's bottom edge; the current over's balls sit to the bowler's right. The expanded scorecard's batting and bowling rows use the round `PlayerAvatar` in the team kit.
+
+### 2026-12-01 · Tip card: lay titles, exits as their own entry
+
+`TipCard` (web and app, one wording in `engine/tip-label.js`): a lay is titled by what it bets on ("SA A to lose", not "SA A to win"; "No draw" for a draw lay). An exit or green-up the tipster posts is its own slip in the feed, same card, no new variant: title "Exit · <the pick it closed>" (or "Green-up · …"), Type "Exit", the closed size and the exit price, the tipster's own words, and a "Closed the position" strip with the units it locked in. The pick it closed keeps its Won / Lost result and adds how it was closed in the strip ("Lost · exited at 1.37"). Exit entries have status `exit`: they are never counted in the record or the units curve (the closed pick already carries the result). Shown when no status filter is on.

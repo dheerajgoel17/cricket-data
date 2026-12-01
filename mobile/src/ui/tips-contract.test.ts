@@ -24,7 +24,7 @@ describe("Tips screen contract", () => {
     expect(card).toMatch(/cellValue: \{ \.\.\.dStrong\.body, color: color\.foreground \}/);
   });
   it("is a bet slip with Type, Stake, Odds and Result lines and a status strip", () => {
-    expect(card).toMatch(/\["Type", tip\.action === "lay" \? "Lay" : "Back"\]/);
+    expect(card).toMatch(/\["Type", tipType\(tip\)\]/);
     expect(card).toMatch(/\["Stake", tipStake\(tip\)\.replace/);
     expect(card).toMatch(/styles\.strip/);
     expect(card).toMatch(/strokeDasharray="4 4"/);
