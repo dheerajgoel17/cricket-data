@@ -119,3 +119,17 @@ test("dedupeTips: one bet posted on two channels is one tip, keeping the copy wi
   assert.equal(dedupeTips([tg, { ...x, line: 18.5 }]).length, 2);        // another line is another bet
   assert.equal(dedupeTips([tg, { ...x, tipster_key: "o" }]).length, 2);  // another tipster is another bet
 });
+
+test("dedupeTips: the X copy with hashtags and a link is the same post as the Telegram one", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const words = "Total sixes under 17.5 \n\nEngland vs Australia \n\n18 high line there ..line will down for sure \n\nSo take fastt guyss \n\nStarts tomorrow 1 pm";
+  const base = { tipster_key: "r", kind: "fancy", market: "match_total_sixes", team: "", side: "under", line: 17.5, inn: 0, action: "back" };
+  const tg = { ...base, id: "tg:r:2749", posted_at: "2026-12-01T18:11:28Z", odds: 1.75, text: words };
+  const x = { ...base, id: "x:2127829884525563995", posted_at: "2026-12-01T18:19:12Z", odds: 1.85,
+    text: `${words}\n\n#ausvseng #australiacricket #EnglandCricket #mitchellmarsh #CricketTwitter #BettingTips https://t.co/FswRCBPHFm` };
+  assert.deepEqual(dedupeTips([x, tg]).map((t) => t.id), ["tg:r:2749"]);
+  assert.deepEqual(dedupeTips([tg, { ...x, text: `${words} Join our channel for more` }]).map((t) => t.id), ["tg:r:2749"]);
+  assert.equal(dedupeTips([tg, { ...x, text: "Total sixes under 17.5 England vs Australia" }]).length, 1);  // a copy cut short is still the same post
+  assert.equal(dedupeTips([tg, { ...x, text: "Total sixes under 17.5 Australia vs England second innings only please" }]).length, 2);  // other words: another bet
+  assert.equal(dedupeTips([tg, { ...x, line: 16.5 }]).length, 2);
+});
