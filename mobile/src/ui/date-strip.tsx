@@ -36,7 +36,7 @@ export function DateStrip({ cells, value, onChange }: {
         const on = cell.key === value;
         return (
           <Press key={cell.key} style={[styles.cell, { width: cellWidth }]}
-            accessibilityRole="tab" accessibilityLabel={cell.label} accessibilityState={{ selected: on }}
+            accessibilityRole="tab" accessibilityLabel={cell.label} aria-selected={on}
             onPress={() => {
               if (on) return;
               void Haptics.selectionAsync();

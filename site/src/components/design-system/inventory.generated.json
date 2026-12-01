@@ -19,7 +19,7 @@
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/brand.tsx",
-      "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/date-strip.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/fancy-row.tsx",
       "mobile/src/ui/fixture-card.tsx",
@@ -76,6 +76,7 @@
     "dependencies": [
       "mobile/src/ui/lazy-tab.tsx",
       "mobile/src/ui/brand.tsx",
+      "mobile/src/ui/date-strip.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/liquid-refresh.tsx",
@@ -578,6 +579,20 @@
       "TABLE"
     ],
     "dependencies": [
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/date-strip.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "DateStrip"
+    ],
+    "dependencies": [
+      "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/h-scroll.tsx",
+      "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
   },
