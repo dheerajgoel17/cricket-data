@@ -1,23 +1,23 @@
 import { mark } from "@/lib/perf";
 import { lazyTab } from "@/ui/lazy-tab";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useQuery } from "@tanstack/react-query";
 import { useLiquidList } from "@/ui/liquid-refresh";
 import { Text } from "@/ui/text";
-import * as Haptics from "expo-haptics";
 import { tipsterNote } from "@cricket/engine/tipster-note.js";
+import { cumulative, monthChips, monthRange } from "@cricket/engine/tips-period.js";
 import { tipsQuery } from "@/lib/queries";
 import { AppHeader } from "@/ui/brand";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
 import { Rise, Working } from "@/ui/motion";
-import { PnlCurve, TipCard, TipsRecord, pnlSeries, TipsterCard, summarize, type TipRow, type TipsterAgg } from "@/ui/tip-card";
+import { TipCard, TipsHero, TipsterPills, pnlSeries, summarize, type TipRow, type TipsterAgg } from "@/ui/tip-card";
+import { Note } from "@/ui/data-table";
 import { Chips, ChipsEdge, filterBar } from "@/ui/chips";
 import { Button } from "@/ui/button";
-import { HScroll } from "@/ui/h-scroll";
-import { cap, color, space, type } from "@/ui/tokens";
+import { cap, color, space } from "@/ui/tokens";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
 
 const STATUS: [string, string][] = [["", "All statuses"], ["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["unparseable", "Text"]];
@@ -31,15 +31,21 @@ function Tips() {
   const inset = useScreenInsets();
   const [status, setStatus] = useState("");
   const [tipster, setTipster] = useState("");
+  const [period, setPeriod] = useState("");
+  const range = monthRange(period);
   const feed = useQuery({
-    ...tipsQuery({ status: status || undefined, tipster: tipster || undefined }),
+    ...tipsQuery({ status: status || undefined, tipster: tipster || undefined, from: range?.from, to: range?.to }),
     placeholderData: (previous) => previous,
   });
   const Scroller = useLiquidList(() => feed.refetch());
   const tips: TipRow[] = feed.data?.tips || [];
   const tipsters: TipsterAgg[] = feed.data?.tipsters || [];
-  const all = summarize(tipsters);
-  const chips: TipsterAgg[] = useMemo(() => [{ tipster_key: "", tipster_name: "All tipsters", won: all.won, lost: all.lost, settled: all.settled, pnl_u: all.pnl }, ...tipsters], [tipsters, all.won, all.lost, all.settled, all.pnl]);
+  // The head (tipster pills, month chips, record card) stays put while a filter loads or matches nothing: it remembers every tipster and the first month seen, and only its figures follow the filter.
+  const seen = useRef<{ tipsters: Map<string, TipsterAgg>; first: string }>({ tipsters: new Map(), first: "" });
+  for (const a of tipsters) seen.current.tipsters.set(a.tipster_key, a);
+  if (feed.data?.first) seen.current.first = feed.data.first;
+  const pills = [...seen.current.tipsters.values()];
+  const sum = summarize(tipster ? tipsters.filter((x) => x.tipster_key === tipster) : tipsters);
   const items = useMemo<Item[]>(() => {
     const out: Item[] = [];
     let n = 0;
@@ -50,34 +56,28 @@ function Tips() {
     return out;
   }, [tips]);
   const note = tipster ? tipsterNote(tipster) : null;
-  const pnl = useMemo(() => pnlSeries(tips), [tips]);
+  // The curve comes with the feed (the tipster and month, not the status shown); an older feed without it falls back to the tips on the page.
+  const pnl = useMemo(() => (feed.data?.curve ? (cumulative(feed.data.curve) as number[]) : pnlSeries(tips)), [feed.data?.curve, tips]);
   const loading = feed.isLoading || feed.isPlaceholderData;
   const failed = !loading && (feed.isError || !!feed.data?.error);
-  const filtered = !!(tipster || status);
-  const clear = () => { setTipster(""); setStatus(""); };
-  const pickTipster = useCallback((key: string) => { void Haptics.selectionAsync(); setTipster(key); }, []);
+  const filtered = !!(tipster || status || period);
+  const clear = () => { setTipster(""); setStatus(""); setPeriod(""); };
+  const pickTipster = useCallback((key: string) => setTipster(key), []);
 
   const header = (
     <>
-      {tipsters.length > 0 || tipster ? (
+      {pills.length > 0 || tipster ? (
         <>
-          <View style={styles.record}><TipsRecord rows={tipster ? tipsters.filter((x) => x.tipster_key === tipster) : tipsters} /></View>
-          {pnl.length > 1 ? <View style={styles.record}><PnlCurve series={pnl} /></View> : null}
-          <HScroll contentContainerStyle={styles.chips} accessibilityRole="tablist" accessibilityLabel="Tipsters">
-            {chips.map((a) => (
-              <TipsterCard key={a.tipster_key || "all"} a={a} selected={tipster === a.tipster_key} onSelect={() => { if (tipster !== a.tipster_key) pickTipster(a.tipster_key); }} />
-            ))}
-          </HScroll>
-          {note ? (
-            <View style={styles.note} accessibilityRole="summary" accessibilityLabel={note.title}>
-              <Text style={styles.noteTitle}>{note.title}</Text>
-              {note.items.map((t: string) => <Text key={t} style={styles.noteItem}>{t}</Text>)}
-            </View>
-          ) : null}
+          <View style={styles.pills}><TipsterPills rows={pills} value={tipster} onChange={pickTipster} /></View>
+          <View style={styles.record}>
+            <TipsHero name={tipster ? seen.current.tipsters.get(tipster)?.tipster_name || tipster : "All tipsters"} sum={sum} series={pnl}
+              periods={monthChips(seen.current.first) as [string, string][]} period={period} onPeriod={(v) => setPeriod(v === "all" ? "" : v)} />
+          </View>
+          {note ? <View style={styles.record}><Note title={note.title} items={note.items} /></View> : null}
         </>
       ) : null}
       <View style={filterBar.row}>
-        <ChipsEdge><Chips flush items={STATUS} value={status} onChange={setStatus} /></ChipsEdge>
+        <ChipsEdge><Chips sub flush items={STATUS} value={status} onChange={setStatus} /></ChipsEdge>
       </View>
     </>
   );
@@ -132,13 +132,10 @@ function groupByDay(tips: TipRow[]): [string, TipRow[]][] {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: color.background },
+  pills: { paddingTop: space.snug },
   record: { paddingHorizontal: space.gutter, paddingTop: space.snug },
-  chips: { gap: space.snug, paddingTop: space.snug, paddingHorizontal: space.gutter },
   feed: { paddingHorizontal: space.gutter, paddingTop: space.snug, gap: space.stack },
   row: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
-  note: { marginHorizontal: space.gutter, marginTop: space.snug, paddingLeft: space.snug, borderLeftWidth: 2, borderLeftColor: color.hairline, gap: 4 },
-  noteTitle: { ...cap, color: color["muted-foreground"] },
-  noteItem: { ...type.footnote, color: color["muted-foreground"] },
   dayLabel: { ...cap, color: color["muted-foreground"], paddingHorizontal: space.gutter, paddingTop: space.stack, paddingBottom: space.snug },
 });
 

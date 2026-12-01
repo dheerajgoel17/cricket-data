@@ -4,9 +4,7 @@ const NOTES = {
   x_iamenaam: {
     title: "How Enaam's lays are graded",
     items: [
-      "He sizes a lay by what it wins: “LAID 2 STAKES” wins 2 stakes, and the liability is 2 × (odds − 1).",
-      "A lay at 1.5 for 2 stakes is graded as 2 won or 1 lost, and shows 1u (the liability) on its card.",
-      "Greens and exits use the price he posts, and a green closes the lay at one combined result.",
+      "“Laid 2 stakes” means he wins 2 if the lay holds, so a lay at 1.5 shows 1u risked; greens and exits use his posted price and count as one result.",
     ],
   },
 };

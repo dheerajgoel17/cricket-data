@@ -54,6 +54,20 @@ export const StatTile = ({ k, v, s }: { k: string; v: ReactNode; s?: ReactNode }
   </Card>
 );
 
+/** One card of divided figures (small-caps key over a condensed number): League season facts, the Tips record. `tone` colours a figure up / down. */
+export function StatStrip({ cells, className }: { cells: [string, ReactNode, ("up" | "down")?][]; className?: string }) {
+  return (
+    <dl className={cn("grid divide-x divide-hairline rounded-2xl bg-card py-snug ring-1 ring-hairline", className)} style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))` }}>
+      {cells.map(([k, v, tone]) => (
+        <div key={k} className="flex min-w-0 flex-col gap-hair px-snug">
+          <dt className="label-cap truncate text-caption font-copy text-muted-foreground">{k}</dt>
+          <dd className={cn("num-cond truncate text-metric font-emphasis", tone === "up" && "text-primary", tone === "down" && "text-miss")}>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export const StatGridCards = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-stack">{children}</div>
 );

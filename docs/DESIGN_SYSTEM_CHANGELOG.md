@@ -702,3 +702,93 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 ### 2026-11-30 — Tips add-on entry status
 - **Path:** Web and app `TipStatus`, Tips catalogue.
 - **Change:** Linked add-on entries use the existing muted badge to say “Added to position.” The original entry shows the combined close.
+
+### 2026-12-01 — Web tipster card width
+- **Path:** `site/src/components/app/tip-card.tsx`, `TipsterCard`.
+- **Change:** The card is `w-48` (was `w-40`) and the record row never wraps, so "125–135 48%" and the units stay on one line.
+- **Callers:** Web Tips rail (All tipsters and each tipster).
+
+### 2026-12-01 — Web tipster rail selected ring
+- **Path:** `site/src/pages/Tips.tsx`, tipster `ScrollRow`.
+- **Change:** The rail has 4px vertical padding (offset by a negative margin) so the selected card's ring is no longer clipped top and bottom by the scroll container.
+- **Callers:** Web Tips rail.
+
+### 2026-12-01 — Note on a card
+- **Path:** `site/src/components/app/note.tsx`, `mobile/src/ui/data-table.tsx` (`Note`).
+- **Change:** The reading note is a card (card surface, hairline ring, rounded) with a sentence-case title beside the info mark and dotted points, replacing the left rule and all-caps condensed title.
+- **Callers:** Tips tipster note (web and app), `/design-system` catalogue.
+
+### 2026-12-01 — Web Tips page on the shared figures
+- **Path:** `site/src/components/app/page.tsx` (`StatStrip`), `tip-card.tsx` (`PnlCard`, `TipsterCard`), `tournament-stats.tsx` (`Facts`), `note.tsx`, `site/src/pages/Tips.tsx`.
+- **Change:** New shared `StatStrip` (one card, divided columns, small-caps key over a condensed figure) replaces the three `StatTile`s on Tips (Settled, W–L, Hit rate, Units) and is also what the League season facts render. The P&L panel is a card with a small-caps title and the total in the same condensed figure. Tipster cards use the condensed figure for the record and units. `Note` uses native list markers for several points.
+- **Callers:** Web Tips, League season facts, any `Note`.
+
+### 2026-12-01 — Web Tips head: tipster chips + record hero
+- **Path:** `site/src/components/app/tip-card.tsx` (`TipsHero`, `TipsterLabel`; `TipsterCard` and `PnlCard` removed), `site/src/pages/Tips.tsx`, `site/src/pages/DesignSystem.tsx`.
+- **Change:** The tipster cards are now `PillGroup` chips (face + name) at the top, and one `TipsHero` card shows the chosen record: units as the big figure, the curve, then Settled / W–L / Hit rate. This replaces the stat strip, the separate P&L card and the rail cards, which repeated the same numbers. The app's Tips screen keeps its own layout.
+- **Callers:** Web Tips; `/design-system` Tips section.
+
+### 2026-12-01 — Tips record card month filter
+- **Path:** `site/src/components/app/tip-card.tsx` (`TipsHero` takes `periods`, `period`, `onPeriod`), `site/src/pages/Tips.tsx`, `site/src/lib/tips-feed.ts`, `site/api/tips.js`.
+- **Change:** The record card starts with `PillGroup` chips: All time and one per month since the first settled tip (shown when the record spans more than one month). A month narrows the record, the curve and the feed below (URL `?p=2026-11`); the feed API takes `from` / `to` and returns `first`.
+- **Callers:** Web Tips.
+
+### 2026-12-01 — Tips record card motion
+- **Path:** `site/src/components/app/tip-card.tsx` (`TipsHero`, `PnlCurve`).
+- **Change:** The record card rises in once; its figures count to the new value when the tipster or month changes (the shared `AnimatedNumber`); the units curve draws in (0.7 s) and redraws on a change. All of it is instant under reduced motion.
+- **Callers:** Web Tips; the `/design-system` PnlCurve preview.
+
+### 2026-12-01 — Web tip card (compact, result strip)
+- **Path:** `site/src/components/app/tip-card.tsx` (`TipCard`), `site/src/pages/Tips.tsx`, `site/src/pages/DesignSystem.tsx`.
+- **Change:** The tip card puts the pick first with the odds as a large condensed figure, then the tipster's own words, then time · tipster · Back/Lay Nu · match. A settled tip gets a green or red strip along the bottom (Won / Lost and the units) and shows the result under the odds; an open, push or void tip shows its status badge under the odds. The header row with the status badge and the separate result footer are gone. The feed is two columns from `md`. The app's tip card is unchanged.
+- **Callers:** Web Tips feed; `/design-system` Tips section.
+
+### 2026-12-01 — Badge `hit` variant; tip status badges standardised
+- **Path:** `site/src/components/ui/badge.tsx`, `site/src/components/app/tip-card.tsx` (`TipStatus`), `site/src/pages/Simple.tsx`, `site/src/pages/DesignSystem.tsx`.
+- **Change:** `Badge` gains `hit` (the green wash that was written inline as `bg-primary/15 text-primary`). Tip status uses only the shared variants at the one badge size: Open = `outline`, Won = `hit`, Lost = `miss`, Push / Void / Text only = `secondary`; the custom border, gap and text colour overrides are gone. The Simple page badge uses `hit`.
+- **Callers:** Web Tips, Simple, `/design-system`.
+
+### 2026-12-01 — Badge `pending` variant
+- **Path:** `site/src/components/ui/badge.tsx`, `site/src/components/app/tip-card.tsx` (`TipStatus`), `site/src/pages/DesignSystem.tsx`.
+- **Change:** `Badge` gains `pending` (amber wash) for a state not decided yet. A tip's Open badge uses it, so Open / Won / Lost are all the same washed pill (amber / green / red) instead of an outlined pill beside washed ones.
+- **Callers:** Web Tips, `/design-system` Badge.
+
+### 2026-12-01 — Tip card status strip for every status
+- **Path:** `site/src/components/app/tip-card.tsx` (`TipCard`).
+- **Change:** Every tip carries its status in the strip along the bottom of the card (Open amber, Won green, Lost red, Push / Void neutral), the same design as settled tips. The badge under the odds is gone, so the right column is the odds and the result number only. Text-only tips have no strip.
+- **Callers:** Web Tips feed.
+
+### 2026-12-01 — Tip card as a bet slip
+- **Path:** `site/src/components/app/tip-card.tsx` (`TipCard`), `site/src/pages/DesignSystem.tsx`.
+- **Change:** The tip card is a bet slip: tipster and time at the top, the pick with the tipster's own words, a dashed tear line with a notch at each edge, then Stake / Odds / Result as condensed figures, and a dashed-topped status strip at the foot (Open amber, Won / Lost green / red with the units, Push / Void neutral). Text-only tips have no slip lines or strip. The app's tip card is unchanged.
+- **Callers:** Web Tips feed; `/design-system` Tips section.
+
+### 2026-12-01 — Tip slip type and spacing
+- **Path:** `site/src/components/app/tip-card.tsx` (`TipCard`).
+- **Change:** Calmer type on the slip: the pick is `text-callout`, the Stake / Odds / Result figures `text-body` condensed (were `text-metric`), the status label `text-footnote` with the units at `text-callout`. Spacing is on the token steps: `inset` around the header and pick, `snug` between the slip lines and above and below the status text.
+- **Callers:** Web Tips feed.
+
+### 2026-12-01 — Tip slip: Type line
+- **Path:** `site/src/components/app/tip-card.tsx` (`TipCard`).
+- **Change:** Back / Lay is its own slip line (Type), so Stake shows only the units ("1u"). The slip lines are Type / Stake / Odds / Result.
+- **Callers:** Web Tips feed.
+
+### 2026-12-01 — Tips curve follows the record, not the status
+- **Path:** `site/src/components/app/tip-card.tsx` (`PnlCurve`), `site/src/pages/Tips.tsx`, `site/api/tips.js`.
+- **Change:** The units curve comes from the feed's `curve` (the last 100 settled tips of the chosen tipster and month, whatever status the list shows), so picking Open / Won / Lost no longer reshapes or empties it. The draw-in is a clip reveal, not a dash `pathLength`, which left a gap in the line.
+- **Callers:** Web Tips; the `/design-system` PnlCurve preview.
+
+### 2026-12-01 — Tips filters: parent pills and sub chips
+- **Path:** `site/src/pages/Tips.tsx`.
+- **Change:** The tipster row is the parent filter, a default `PillGroup` (filled primary when selected, as the day pills on Fancy and Props). The month chips in the record card and the status chips stay `PillGroup chips`, the second level. Before, all three rows were the same outlined chip.
+- **Callers:** Web Tips.
+
+### 2026-12-01 — MatchScoreboard: split header
+- **Path:** `site/src/components/app/match-scoreboard.tsx`, `site/src/pages/Fixtures.tsx`, `site/src/pages/DesignSystem.tsx`.
+- **Change:** The fixture header is two full-bleed halves (crest cropped off the outer edge; abbr, large score and overs on the inner side), with series · format and the status pill on a top row. The batting side's half is lighter and its overs line carries a dot (`BoardSide.batting`, from the live batters). Before: crest · score · centre pill · crest · score on one row.
+- **Callers:** Web fixture page; the `/design-system` MatchScoreboard preview. App `match-header.tsx` still has the old layout (twin pending).
+
+### 2026-12-01 — App Tips tab on the new design
+- **Path:** `mobile/src/ui/tip-card.tsx` (`TipCard`, `TipsHero`, `TipsterPills`, `PnlCurve`; `TipsterCard`, `TipsRecord`, `TipStatus` removed), `mobile/src/ui/chips.tsx` (`Chips sub`), `mobile/src/ui/data-table.tsx` (`Note`), `mobile/src/app/(tabs)/tips.tsx`, `mobile/src/lib/queries.ts`, `site/packages/engine/tips-period.js` (shared month helpers).
+- **Change:** The app follows the web: parent filled pills for tipsters (face and name), a record card (month sub chips, units as the one big figure, curve, Settled / W–L / Hit rate), the status sub chips, and each tip as a bet slip (Type / Stake / Odds / Result, dashed tear line with notches, status strip). `Chips` gains `sub`, the second-level outlined chip (the web `PillGroup chips`). The head stays while a filter loads or matches nothing. Native: haptic on selection, touch targets topped up to 44 pt / 48 dp through `hitSlop`, one spoken label per slip, flat memoised rows in the recycling list, no per-row animation on the slip itself.
+- **Callers:** App Tips tab.

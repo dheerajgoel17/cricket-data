@@ -1,20 +1,18 @@
-import { useEffect } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { LightBulbIcon } from "@heroicons/react/24/outline";
-import { ScrollRow } from "@/components/app/scroll-row";
-import { Panel, StatTile, StickyFilterBand } from "@/components/app/page";
+import { StickyFilterBand } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
 import { tipsterNote } from "@cricket/engine/tipster-note.js";
 import { Note } from "@/components/app/note";
-import { type TipRow, PnlCurve, TipCard, TipsterCard, pnlSeries, summarize, units } from "@/components/app/tip-card";
+import { type TipRow, type TipsterAgg, TipCard, TipsHero, TipsterLabel, pnlSeries, summarize, units } from "@/components/app/tip-card";
 import { EmptyState } from "@/components/app/empty-state";
 import { useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { track } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
 import { TabTitle } from "@/lib/header-slot";
 import { setTitle } from "@/lib/title";
-import { loadTips } from "@/lib/tips-feed";
+import { loadTips, monthChips, monthRange, cumulative } from "@/lib/tips-feed";
 import { RowsSkeleton } from "@/components/app/skeletons";
 
 const STATUS_ITEMS: [string, string][] = [
@@ -46,9 +44,11 @@ export function TipsPage() {
   const [q, setQ] = useQ();
   const tipster = q.t || "";
   const status = q.s || "";
+  const period = /^\d{4}-\d{2}$/.test(q.p || "") ? q.p : "";
+  const range = monthRange(period);
   const feed = useQuery({
-    queryKey: ["tips", tipster, status],
-    queryFn: () => loadTips({ tipster: tipster || undefined, status: status || undefined }),
+    queryKey: ["tips", tipster, status, period],
+    queryFn: () => loadTips({ tipster: tipster || undefined, status: status || undefined, from: range?.from, to: range?.to }),
     placeholderData: (previous) => previous,
     refetchInterval: 60_000,
   });
@@ -57,43 +57,36 @@ export function TipsPage() {
 
   const tips = feed.data?.tips || [];
   const tipsters = feed.data?.tipsters || [];
+  // The head of the page (tipster chips, month chips, record card) stays put while a filter loads or matches nothing: it remembers every tipster and the first month seen, and only its figures follow the filter.
+  const seen = useRef<{ tipsters: Map<string, TipsterAgg>; first: string }>({ tipsters: new Map(), first: "" });
+  for (const a of tipsters) seen.current.tipsters.set(a.tipster_key, a);
+  if (feed.data?.first) seen.current.first = feed.data.first;
+  const chipTipsters = [...seen.current.tipsters.values()];
   const loading = feed.isLoading || feed.isPlaceholderData;
   const failed = !loading && (feed.isError || !!feed.data?.error);
-  const filtered = !!(tipster || status);
+  const filtered = !!(tipster || status || period);
   const all = summarize(tipsters);
   const sum = tipster ? summarize(tipsters.filter((a) => a.tipster_key === tipster)) : all;
   const note = tipster ? tipsterNote(tipster) : null;
   const days = groupByDay(tips);
   const order = new Map(tips.slice(0, 8).map((x, i) => [x.id, i])); // the first screenful of cards rises in; the rest appear at once
-  const pnl = pnlSeries(tips);
-  const clear = () => setQ({ t: "", s: "" });
+  // The curve comes with the feed (the tipster and month, not the status shown); an older feed without it falls back to the tips on the page.
+  const pnl = feed.data?.curve ? cumulative(feed.data.curve) : pnlSeries(tips);
+  const clear = () => setQ({ t: "", s: "", p: "" });
 
   return (
     <div className="flex flex-col gap-stack">
       <TabTitle>Tips</TabTitle>
-      {(tipsters.length > 0 || tipster) && (
+      {(chipTipsters.length > 0 || tipster) && (
         <>
-          <section aria-label="Record" className="grid grid-cols-3 gap-snug">
-            <StatTile k="Settled" v={<span className="text-title">{sum.settled}</span>} s={`${sum.won}–${sum.lost}`} />
-            <StatTile k="Hit rate" v={<span className="text-title">{sum.hit != null ? `${Math.round(sum.hit * 100)}%` : "–"}</span>} s="of decided" />
-            <StatTile k="Units" v={<span className={"text-title " + (sum.pnl > 0 ? "text-primary" : sum.pnl < 0 ? "text-miss" : "")}>{units(sum.pnl)}</span>} s="flat stakes" />
-          </section>
-          {pnl.length > 1 && (
-            <Panel title={<span className="flex items-baseline justify-between">P&L<span className={cn("text-callout tabular-nums", pnl[pnl.length - 1] >= 0 ? "text-primary" : "text-miss")}>{units(pnl[pnl.length - 1])}<span className="ml-tight font-copy text-footnote text-muted-foreground">last {pnl.length} settled</span></span></span>}>
-              <PnlCurve series={pnl} />
-            </Panel>
-          )}
-          <ScrollRow className="-mx-gutter flex gap-snug px-gutter" aria-label="Tipsters">
-            <TipsterCard
-              a={{ tipster_key: "", tipster_name: "All tipsters", won: all.won, lost: all.lost, push: 0, void: 0, settled: all.settled, pnl_u: all.pnl }}
-              selected={!tipster}
-              onSelect={() => { track("tips_filter", { tipster: "" }); setQ({ t: "" }); }}
-            />
-            {tipsters.map((a) => (
-              <TipsterCard key={a.tipster_key} a={a} selected={tipster === a.tipster_key}
-                onSelect={() => { track("tips_filter", { tipster: a.tipster_key }); setQ({ t: a.tipster_key }); }} />
-            ))}
-          </ScrollRow>
+          <div className="-mx-gutter">
+            <PillGroup className="px-gutter" layoutId="tips-tipster" label="Tipster" value={tipster || "all"}
+              onChange={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { tipster: next }); setQ({ t: next }); }}
+              items={[["all", "All tipsters"], ...chipTipsters.map((a): [string, ReactNode] => [a.tipster_key, <TipsterLabel key={a.tipster_key} a={a} />])]} />
+          </div>
+          <TipsHero name={tipster ? seen.current.tipsters.get(tipster)?.tipster_name || tipster : "All tipsters"} sum={sum} series={pnl}
+            periods={monthChips(seen.current.first)} period={period}
+            onPeriod={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { period: next }); setQ({ p: next }); }} />
           {note ? <Note title={note.title} items={note.items} /> : null}
         </>
       )}

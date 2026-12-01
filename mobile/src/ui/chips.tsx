@@ -12,13 +12,13 @@ import { color, control, radius, space, type, font, tint, duration, t, d, state,
 import { CHIP_SLOP } from "@/ui/platform";
 
 /** The site's series chips: one row that scrolls sideways, the chosen one filled with the accent colour (the fill fades between chips); each carries how many matches it holds. */
-export function Chips({ items, value: valueProp, onChange: onChangeProp, flush }: { items: [id: string, label: string, count?: number | string, muted?: boolean][]; value: string; onChange: (id: string) => void; flush?: boolean }) {
+export function Chips({ items, value: valueProp, onChange: onChangeProp, flush, sub }: { items: [id: string, label: string, count?: number | string, muted?: boolean][]; value: string; onChange: (id: string) => void; flush?: boolean; /** The second level (the site's `PillGroup chips`): small outlined chips, the chosen one outlined in the accent; under a parent row of filled chips. */ sub?: boolean }) {
   const [value, onChange] = useChoice(valueProp, onChangeProp);
   const calm = useReducedMotion();
   return (
     <HScroll contentContainerStyle={flush ? styles.flushRow : styles.row} accessibilityRole="tablist">
       {items.map(([id, label, count, muted]) => (
-        <Chip key={id} calm={calm} label={label} count={count} muted={muted} on={id === value} onPress={() => { if (id !== value) { void Haptics.selectionAsync(); onChange(id); } }} />
+        <Chip key={id} sub={sub} calm={calm} label={label} count={count} muted={muted} on={id === value} onPress={() => { if (id !== value) { void Haptics.selectionAsync(); onChange(id); } }} />
       ))}
     </HScroll>
   );
@@ -27,8 +27,18 @@ export function Chips({ items, value: valueProp, onChange: onChangeProp, flush }
 export const chipFillTransition = { transitionProperty: "backgroundColor", transitionDuration: duration.fast, transitionTimingFunction: "ease-out" } as const;
 export const chipTextTransition = { ...chipFillTransition, transitionProperty: "color" } as const;
 
-function Chip({ label, count, on, muted, onPress, calm }: { calm: boolean; label: string; count?: number | string; on: boolean; muted?: boolean; onPress: () => void }) {
-  const ink = on ? color["primary-foreground"] : color.foreground;
+function Chip({ label, count, on, muted, onPress, calm, sub }: { sub?: boolean; calm: boolean; label: string; count?: number | string; on: boolean; muted?: boolean; onPress: () => void }) {
+  const ink = sub ? (on ? color.foreground : color["muted-foreground"]) : on ? color["primary-foreground"] : color.foreground;
+  if (sub) {
+    return (
+      <Press hitSlop={CHIP_SLOP} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={onPress}>
+        <View style={[styles.subChip, on && styles.subChipOn]}>
+          <Text style={[styles.subLabel, { color: ink }]}>{label}</Text>
+          {count != null ? <Text style={[styles.count, { color: color["muted-foreground"] }]}>{count}</Text> : null}
+        </View>
+      </Press>
+    );
+  }
   return (
     <Press hitSlop={CHIP_SLOP} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={onPress}>
       <Animated.View style={[styles.chip, { backgroundColor: on ? color.primary : color.card }, !calm && chipFillTransition, muted && !on && state.dim]}>
@@ -97,6 +107,9 @@ const styles = StyleSheet.create({
   flushRow: { gap: space.tight },
   row: { gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.snug },
   chip: { height: control, paddingHorizontal: space.stack, borderRadius: radius.chip, flexDirection: "row", alignItems: "center", gap: space.tight },
+  subChip: { height: 32, paddingHorizontal: space.snug, borderRadius: radius.chip, flexDirection: "row", alignItems: "center", gap: space.tight, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
+  subChipOn: { borderColor: color.primary, backgroundColor: color.card },
+  subLabel: { ...t.footnoteLabel },
   label: { ...t.calloutLabel },
   count: { ...d.footnote },
   active: { height: control, flexDirection: "row", alignItems: "center", gap: space.hair, paddingLeft: space.snug, paddingRight: space.tight, borderRadius: radius.chip, backgroundColor: tint.primary(0.15) },

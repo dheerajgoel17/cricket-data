@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text } from "@/ui/text";
 import { Ionicons } from "@expo/vector-icons";
-import { cap, color, font, space, type, tint, fs, radius, d, dStrong, w, icon } from "@/ui/tokens";
+import { cap, color, font, space, type, t, surface, tint, fs, radius, d, dStrong, w, icon } from "@/ui/tokens";
 
 /** Stats tables / game logs boxed in the page margin with a hairline on all four sides (mirrors web `TABLE_BLEED`). */
 export const TABLE_BLEED = {
@@ -39,15 +39,17 @@ export function Pill({ text, tone, width = 60 }: { text: string; tone: "up" | "d
   return <View style={[styles.pill, { width, backgroundColor: bg }]}><Text style={[styles.pillText, { color: fg }]} numberOfLines={1}>{text}</Text></View>;
 }
 
-/** A reading note: an info mark, a short title and one point per line, on a quiet rule at the left. For "how these numbers are worked out" (the site's `Note`). */
+/** A reading note on a card: an info mark, a short title and one dotted point per line (the site's `Note`). */
 export function Note({ title, items }: { title: string; items: ReactNode[] }) {
   return (
     <View style={styles.note} accessibilityRole="summary" accessibilityLabel={title}>
-      <Ionicons name="information-circle-outline" size={icon.sm} color={color["muted-foreground"]} style={{ marginTop: 1 }} />
-      <View style={{ flex: 1, gap: space.tight }}>
+      <View style={styles.noteHead}>
+        <Ionicons name="information-circle-outline" size={icon.sm} color={color["muted-foreground"]} />
         <Text style={styles.noteTitle}>{title}</Text>
-        {items.map((t, i) => <Text key={i} style={styles.noteText}>{t}</Text>)}
       </View>
+      {items.map((t, i) => (
+        <View key={i} style={styles.noteRow}>{items.length > 1 ? <View style={styles.noteDot} /> : null}<Text style={styles.noteText}>{t}</Text></View>
+      ))}
     </View>
   );
 }
@@ -78,9 +80,12 @@ const styles = StyleSheet.create({
   head: { ...type.footnote, color: color["muted-foreground"], ...cap },
   cell: { ...d.callout, fontSize: fs.body, color: color.foreground },
   first: { ...w.copy, fontSize: fs.callout, lineHeight: 18 },
-  note: { flexDirection: "row", gap: space.snug, borderLeftWidth: 2, borderLeftColor: color.hairline, paddingLeft: space.snug },
-  noteTitle: { ...type.callout, color: tint.white(0.8), ...cap },
-  noteText: { ...type.footnote, lineHeight: 17, color: color["muted-foreground"] },
+  note: { ...surface.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline, padding: space.snug, gap: space.tight },
+  noteHead: { flexDirection: "row", alignItems: "center", gap: space.snug },
+  noteTitle: { ...t.calloutStrong, color: color.foreground },
+  noteRow: { flexDirection: "row", gap: space.snug },
+  noteDot: { width: 4, height: 4, borderRadius: 2, marginTop: 7, backgroundColor: tint.white(0.4) },
+  noteText: { ...type.footnote, flex: 1, lineHeight: 17, color: color["muted-foreground"] },
   metric: { width: "33.33%", gap: 4, paddingRight: space.tight },
   metricSub: { ...type.footnote, color: color["muted-foreground"] },
   metricKey: { ...type.footnote, color: color["muted-foreground"], ...cap },

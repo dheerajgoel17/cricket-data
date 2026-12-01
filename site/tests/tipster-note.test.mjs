@@ -5,7 +5,8 @@ import { tipsterNote } from "../packages/engine/tipster-note.js";
 test("Enaam has a note on how his lays are graded; other tipsters have none", () => {
   const note = tipsterNote("x_iamenaam");
   assert.match(note.title, /lays are graded/);
-  assert.ok(note.items.some((t) => /2 STAKES/.test(t) && /liability/.test(t)));
+  assert.equal(note.items.length, 1);
+  assert.ok(note.items.some((t) => /Laid 2 stakes/.test(t) && /risked/.test(t)));
   assert.equal(tipsterNote("the_boss"), null);
   assert.equal(tipsterNote(""), null);
 });

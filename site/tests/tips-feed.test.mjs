@@ -46,3 +46,41 @@ test("the live feed returns one cash-out outcome and preserves the add-on entry"
     global.fetch = original;
   }
 });
+
+test("from / to keep the feed and the records to one window and `first` is the earliest post", async () => {
+  const tip = { kind: "fancy", side: "over", line: 175.5, tipster_key: "a", text: "Team A over 175.5" };
+  const items = [
+    { ...tip, id: "dec", status: "lost", pnl_u: -1, posted_at: "2026-12-01T10:00:00Z" },
+    { ...tip, id: "nov", status: "won", pnl_u: 0.9, posted_at: "2026-11-20T10:00:00Z" },
+  ];
+  const original = global.fetch;
+  global.fetch = async (url) => ({ ok: true, json: async () => url.includes("/tipsters?") ? [] : items });
+  try {
+    const feed = await loadTips({ from: "2026-11-01T00:00:00Z", to: "2026-12-01T00:00:00Z" }, { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(feed.tips.map((t) => t.id), ["nov"]);
+    assert.deepEqual([feed.tipsters[0].won, feed.tipsters[0].lost], [1, 0]);
+    assert.equal(feed.first, "2026-11-20T10:00:00Z");
+    const all = await loadTips({ from: "garbage" }, { base: "https://example.invalid", key: "k" });
+    assert.equal(all.tips.length, 2);
+  } finally {
+    global.fetch = original;
+  }
+});
+
+test("the units curve follows the tipster and window, not the status shown", async () => {
+  const tip = { kind: "fancy", side: "over", line: 175.5, text: "Team A over 175.5" };
+  const items = [
+    { ...tip, id: "3", tipster_key: "a", status: "lost", pnl_u: -1, posted_at: "2026-11-23T10:00:00Z" },
+    { ...tip, id: "2", tipster_key: "b", status: "won", pnl_u: 5, posted_at: "2026-11-22T10:00:00Z" },
+    { ...tip, id: "1", tipster_key: "a", status: "won", pnl_u: 0.9, posted_at: "2026-11-21T10:00:00Z" },
+  ];
+  const original = global.fetch;
+  global.fetch = async (url) => ({ ok: true, json: async () => url.includes("/tipsters?") ? [] : items });
+  const client = { base: "https://example.invalid", key: "k" };
+  try {
+    assert.deepEqual((await loadTips({ status: "won" }, client)).curve, [0.9, 5, -1]);
+    assert.deepEqual((await loadTips({ status: "won", tipster: "a" }, client)).curve, [0.9, -1]);
+  } finally {
+    global.fetch = original;
+  }
+});
