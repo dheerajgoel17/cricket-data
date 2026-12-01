@@ -314,6 +314,8 @@ test("dropOutOfOrderBalls: a fall with an earlier ball than the wicket before it
   assert.deepEqual(fow.map((w) => w.balls), [22, 52, 67, null, null, 73], "4 and 5 disagree: both go; 6 (73) is after 3 (67), so it stays");
   assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: 2 }, { runs: 22, balls: 20 }]).map((w) => w.balls), [2, 20], "a sound list is left alone");
   assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: null }, { runs: 22, balls: 20 }]).map((w) => w.balls), [null, 20], "an unknown ball never counts as out of order");
+  assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: 100 }, { runs: 22, balls: null }, { runs: 30, balls: 90 }]).map((w) => w.balls), [null, null, null], "a gap does not hide a later wicket that is before an earlier one");
+  assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: 10 }, { runs: 22, balls: 60 }, { runs: 30, balls: 50 }, { runs: 40, balls: 55 }]).map((w) => w.balls), [10, null, null, 55], "the later 55 is after the kept 10, so it stays");
 });
 
 test("ballKind classifies every kind of delivery for colour coding", () => {

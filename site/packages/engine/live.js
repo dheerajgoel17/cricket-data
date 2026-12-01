@@ -684,12 +684,17 @@ function idMaps(state) {
  */
 /**
  * Wickets fall in order, so the ball of each fall is at least the one before it. When the source gives a later wicket an earlier ball (76/5 at over 11.1 after 58/4 at 12.1),
- * one of the two is wrong and there is no telling which: both lose their over (null) rather than show a wrong one. Runs and the order stay.
+ * one of the two is wrong and there is no telling which: both lose their over (null) rather than show a wrong one. Every kept over is checked, not only the neighbour, so a
+ * gap left by a dropped over does not let a later wicket slip past an earlier one. Runs and the order stay.
  */
 export function dropOutOfOrderBalls(fow) {
-  for (let i = 1; i < fow.length; i++) {
-    const a = fow[i - 1], b = fow[i];
-    if (a.balls != null && b.balls != null && b.balls < a.balls) { a.balls = null; b.balls = null; }
+  const kept = [];
+  for (let i = 0; i < fow.length; i++) {
+    const b = fow[i];
+    if (b.balls == null) continue;
+    let bad = false;
+    while (kept.length && fow[kept[kept.length - 1]].balls > b.balls) { fow[kept.pop()].balls = null; bad = true; }
+    if (bad) b.balls = null; else kept.push(i);
   }
   return fow;
 }
