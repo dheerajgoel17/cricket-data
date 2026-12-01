@@ -865,4 +865,4 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ### 2026-12-01 · LiveBoard desktop player photos
 
-The desktop fixture strip shows the shared player face (xl, 64 px, name above score) beside the active batters and current bowler. The MatchScoreboard catalogue renders the same strip. Compact web layouts and the native scorecard retain their existing density.
+The desktop fixture strip shows the shared player face (xl, 64 px, name above score; the two batters side by side) beside the active batters and current bowler. The MatchScoreboard catalogue renders the same strip. Compact web layouts and the native scorecard retain their existing density.
