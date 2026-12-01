@@ -367,8 +367,11 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
   const bowl = (
     <>
       {bw ? (
-        <div className="flex min-w-0 items-baseline justify-between gap-snug">
-          <Who name={bw.name} team={bw.team} sides={teams} short className="min-w-0 truncate text-callout" />
+        <div className="flex min-w-0 items-baseline justify-between gap-snug lg:items-center">
+          <span className="flex min-w-0 items-center gap-snug">
+            <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Face name={bw.name} team={bw.team} sides={teams} size="sm" /></span>
+            <Who name={bw.name} team={bw.team} sides={teams} short className="min-w-0 truncate text-callout" />
+          </span>
           <span className="shrink-0 font-condensed text-callout font-emphasis tabular-nums text-muted-foreground">
             {[ov(bw) ?? "–", bw.conceded ?? 0, bw.wickets ?? 0].join("-")}
           </span>
@@ -384,9 +387,10 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
     </>
   );
   const bat = batters.length ? batters.map((p: any) => (
-    <div key={p.name} className="flex min-w-0 items-baseline justify-between gap-snug">
-      <span className="flex min-w-0 items-center gap-hair">
+    <div key={p.name} className="flex min-w-0 items-baseline justify-between gap-snug lg:items-center">
+      <span className="flex min-w-0 items-center gap-hair lg:gap-snug">
         <span className={cn("size-1.5 shrink-0 rounded-full", p.strike ? "bg-foreground" : "bg-transparent")} aria-hidden />
+        <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Face name={p.name} team={p.team} sides={teams} size="sm" /></span>
         <Who name={p.name} team={p.team} sides={teams} short className="min-w-0 truncate text-callout" />
       </span>
       <span className="shrink-0 font-condensed text-callout tabular-nums">

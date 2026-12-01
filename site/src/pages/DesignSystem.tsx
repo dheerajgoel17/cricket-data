@@ -32,7 +32,7 @@ import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
 import { hotDayCells } from "@/lib/hot-lines";
-import { Ball } from "@/components/app/live-board";
+import { Ball, LiveBoard } from "@/components/app/live-board";
 import { DateStrip } from "@/components/app/date-strip";
 import { PillGroup } from "@/components/app/pill-group";
 import { PillTabs } from "@/components/app/pill-tabs";
@@ -590,7 +590,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MatchScoreboard"
-          description="Fixture header: split halves (cropped crest, score, run rate; bat mark) · live strip · info row (series · format, LIVE caption with the on-air dot) with the scorecard bar (bowler O-R-W + ongoing over | batters)."
+          description="Fixture header: split halves (cropped crest, score, run rate; bat mark) · live strip · info row (series · format, LIVE caption with the on-air dot) with the scorecard bar (bowler O-R-W + ongoing over | batters). Desktop shows player photos with the shared helmet fallback."
           source="components/app/match-scoreboard.tsx · live-board.tsx"
           canvasClassName="items-stretch bg-background"
         >
@@ -599,49 +599,18 @@ export function DesignSystemPage() {
               a={{ name: "India", ix: -1, score: { display: "210/5", runs: 210, wkts: 5, overs: 20 } }}
               b={{ name: "Australia", ix: -1, score: { display: "48/2", runs: 48, wkts: 2, overs: 5.4 } }}
               live
-              strip={
-                <section aria-label="Live scoreboard demo" className="grid grid-cols-2 gap-snug border-t border-hairline bg-secondary/40 px-gutter py-snug">
-                  <div className="grid min-w-0 content-start gap-tight border-r border-hairline pr-snug">
-                    <div className="flex min-w-0 items-baseline justify-between gap-snug">
-                      <span className="truncate text-callout">J Bumrah</span>
-                      <span className="shrink-0 font-condensed text-callout font-emphasis tabular-nums text-muted-foreground">3.5-8-1</span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-hair">
-                      {["W", "0", "4", "1LB", "0"].map((b) => (
-                        <span
-                          key={b}
-                          className={cn(
-                            "grid h-6 shrink-0 place-items-center text-caption font-emphasis tabular-nums",
-                            b.length > 1 ? "min-w-6 rounded-full px-snug" : "size-6 rounded-full",
-                            b === "W" && "bg-miss/25 text-miss",
-                            /^[456]$/.test(b) && "bg-foreground text-background",
-                            /\d*(WD|NB|LB|B|PEN)$/i.test(b) && "bg-muted text-foreground",
-                            !/^(W|[456])$/i.test(b) && !/\d*(WD|NB|LB|B|PEN)$/i.test(b) && "bg-secondary text-foreground",
-                          )}
-                        >
-                          {b}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="grid min-w-0 content-start gap-tight pl-snug">
-                    {[
-                      { n: "D Warner", r: 0, b: 1, strike: true },
-                      { n: "G Maxwell", r: 52, b: 38, strike: false },
-                    ].map((p) => (
-                      <div key={p.n} className="flex min-w-0 items-baseline justify-between gap-snug">
-                        <span className="flex min-w-0 items-center gap-hair">
-                          <span className={cn("size-1.5 shrink-0 rounded-full", p.strike ? "bg-foreground" : "bg-transparent")} aria-hidden />
-                          <span className="truncate text-callout">{p.n}</span>
-                        </span>
-                        <span className="shrink-0 font-condensed text-callout tabular-nums">
-                          <b className="font-emphasis">{p.r}</b> <span className="text-muted-foreground">{p.b}</span>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              }
+              strip={<LiveBoard
+                order={["India", "Australia"]}
+                match={{
+                  teams: [{ name: "Australia", batting: true, overs: 5.4 }],
+                  players: [
+                    { name: "David Warner", team: "Australia", runs: 16, balls: 12, strike: true },
+                    { name: "Glenn Maxwell", team: "Australia", runs: 24, balls: 10 },
+                    { name: "Jasprit Bumrah", team: "India", ballsBowled: 16, conceded: 8, wickets: 1, current: true },
+                  ],
+                  overs: [{ n: 6, balls: ["W", "0", "4", "1LB"] }],
+                }}
+              />}
             />
             <MatchInfoRow badge="LIVE" livePulse series="ICC T20 World Cup" meta={<>T20 · Men</>} className="border-t border-hairline" />
           </div>

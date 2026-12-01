@@ -54,6 +54,12 @@ describe("Fixture scorecard", () => {
     ] };
     render(<MemoryRouter><LiveBoard match={live} /><ScorecardAccordion match={live} inPlay /></MemoryRouter>);
     expect(screen.getByText("S Shakeel")).toBeInTheDocument();
+    const faces = [...screen.getByRole("region", { name: "Live scoreboard" }).querySelectorAll('[data-slot="avatar"]')];
+    expect(faces).toHaveLength(3);
+    for (const face of faces) {
+      expect(face.parentElement).toHaveClass("hidden", "lg:inline-flex");
+      expect(face.parentElement).toHaveAttribute("aria-hidden", "true");
+    }
     expect(screen.getByText("15.2-64-2")).toBeInTheDocument();
     expect(screen.getByLabelText(/This over/)).toBeInTheDocument();
     expect(screen.queryByText("CRR")).toBeNull();

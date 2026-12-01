@@ -862,3 +862,7 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `mobile/src/ui/live-board.tsx`.
 - **Change:** The expanded scorecard reuses the app's loading skeleton while its tables render. The scorecard uses one cached player lookup for the name, portrait, and fall-of-wickets link.
 - **Callers:** Live and finished fixture scorecards in the app.
+
+### 2026-12-01 · LiveBoard desktop player photos
+
+The desktop fixture strip shows the shared player face beside the active batters and current bowler. The MatchScoreboard catalogue renders the same strip. Compact web layouts and the native scorecard retain their existing density.
