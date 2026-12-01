@@ -191,10 +191,16 @@ def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] 
     return got[0], got[1]
 
 
-def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "", fixtures: list[dict] | None = None) -> list[dict]:
+def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "", fixtures: list[dict] | None = None,
+        context: Any = None) -> list[dict]:
     """The rows to send for one post: all of them when rules and both models agree (or the models are unavailable), none when held for review."""
     if not enabled():
         return rows
+    if context and tipster_key not in _STATE.setdefault("seeded", set()):
+        _STATE["seeded"].add(tipster_key)  # each poll is a new process: start from what the tipster posted in the last day and his open entries, not from nothing
+        seen_posts, open_entries = context(tipster_key)
+        _STATE["history"].setdefault(tipster_key, [])[:0] = seen_posts
+        _STATE["entries"].setdefault(tipster_key, [])[:0] = open_entries
     a, b = read(text, tipster_key, photo_url, fixtures)
     rules = rules_intent(text, (rows[0].get("pick") if rows else None) or None)
     state, why = verdict(rules, a, b, parent_id)

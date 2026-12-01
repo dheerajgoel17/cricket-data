@@ -130,3 +130,21 @@ def test_a_nickname_becomes_the_fixtures_own_side_only_when_both_models_name_it(
     rules_know = [{"id": "x:3", "pick": {"kind": "fancy", "team": "Bangladesh", "side": "over", "line": 1, "action": "back", "intent": "tip"}}]
     monkeypatch.setattr(tips_read, "read", lambda *a, **k: (tips_read._clean(reply("South Africa"), set(), sides),) * 2)
     assert tips_read.vet(rules_know, "Bangladesh over 1", "t", "x:3", fixtures=fixtures)[0]["pick"]["team"] == "Bangladesh"  # the rules already resolve it: not overridden
+
+
+def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "seeded": set()})
+    seen = {}
+    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None: seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
+    loads = []
+
+    def context(key):
+        loads.append(key)
+        return ["AFRICA A LAID AT 1.43\n2 STAKEA"], [{"id": "x:1", "team": "AFRICA A", "action": "lay", "post": "AFRICA A LAID AT 1.43"}]
+
+    tips_read.vet([{"id": "tg:c:2"}], "EXITED AT 1.37 SA A", "t", "tg:c:2", parent_id="x:1", context=context)
+    tips_read.vet([{"id": "tg:c:3"}], "Some batting", "t", "tg:c:3", context=context)
+    assert loads == ["t"]  # loaded once per tipster per run
+    assert seen["history"][0].startswith("AFRICA A LAID") and seen["entries"][0]["id"] == "x:1"

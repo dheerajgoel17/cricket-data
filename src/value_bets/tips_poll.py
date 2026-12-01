@@ -10,7 +10,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -241,7 +241,29 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
     rows = _board_odds(rows, text, photo_url)
     fixtures = _fixtures_for(str(kwargs.get("posted_at") or "")) if tips_read.enabled() else None
-    return tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""), photo_url, fixtures)
+    return tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""), photo_url, fixtures, _recent_context)
+
+
+def _recent_context(tipster_key: str) -> tuple[list[str], list[dict]]:
+    """What the models need to link a new post to an earlier one: the tipster's posts and entries from the last day (empty without the database)."""
+    from .tips_settle import _req, _sb
+
+    creds = _sb()
+    if not creds:
+        return [], []
+    base, key = creds
+    since = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(hours=30)).isoformat(), safe="")
+    url = (f"{base}/rest/v1/tips?select=id,posted_at,text,kind,market,team,player_name,action,side,line,parent_id"
+           f"&tipster_key=eq.{urllib.parse.quote(tipster_key, safe='')}&posted_at=gte.{since}&order=posted_at.asc&limit=80")
+    try:
+        code, body = _req("GET", url, key)
+        rows = json.loads(body) if code < 400 else []
+    except (OSError, ValueError):
+        return [], []
+    posts = [str(r.get("text") or "") for r in rows if r.get("text")][-12:]
+    entries = [tips_read._entry(r["id"], {"team": r.get("team"), "player_name": r.get("player_name"), "action": r.get("action")}, str(r.get("text") or ""))
+               for r in rows if r.get("kind") in ("prop", "fancy") and not r.get("parent_id")][-12:]
+    return posts, entries
 
 
 _FIXTURES: dict[tuple, list[dict]] = {}
