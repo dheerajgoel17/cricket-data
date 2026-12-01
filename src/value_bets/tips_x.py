@@ -1,6 +1,7 @@
 """Best-effort free X timeline via public syndication/embed (base URL from env). No paid API."""
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -20,6 +21,34 @@ _SNOWFLAKE_EPOCH_MS = 1288834974657
 
 def syndication_base() -> str:
     return (os.environ.get("TIPS_X_SYNDICATION_BASE") or "").rstrip("/")
+
+
+def feed_base() -> str:
+    """A public RSS mirror of X timelines (host from env, like the syndication base); empty when not configured."""
+    return (os.environ.get("TIPS_X_FEED_BASE") or "").rstrip("/")
+
+
+def parse_feed(xml: str, *, after_id: int = 0, since: datetime | None = None) -> list[dict[str, Any]]:
+    """Posts from an RSS timeline feed, oldest first: status id from the item link, time from pubDate, text from the description."""
+    since_utc = since.astimezone(timezone.utc) if since is not None and since.tzinfo else (since.replace(tzinfo=timezone.utc) if since is not None else None)
+    out: list[dict[str, Any]] = []
+    for item in re.findall(r"<item>(.*?)</item>", xml or "", re.S):
+        link = re.search(r"<link>\s*([^<\s]+)\s*</link>", item)
+        sid = re.search(r"/status/(\d{15,22})", link[1]) if link else None
+        desc = re.search(r"<description>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</description>", item, re.S)
+        when = re.search(r"<pubDate>\s*([^<]+?)\s*</pubDate>", item)
+        if not sid or not desc or int(sid[1]) <= after_id:
+            continue
+        text = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</p>", "\n", html.unescape(desc[1])))
+        text = re.sub(r"\n{3,}", "\n\n", "\n".join(" ".join(line.split()) for line in text.splitlines())).strip()
+        try:
+            posted = parsedate_to_datetime(when[1]).astimezone(timezone.utc) if when else None
+        except (TypeError, ValueError):
+            posted = None
+        if not text or (since_utc and posted and posted < since_utc):
+            continue
+        out.append({"id": sid[1], "text": text, "posted_at": posted.strftime("%Y-%m-%dT%H:%M:%SZ") if posted else normalize_posted_at("", sid[1]), "url": ""})
+    return sorted(out, key=lambda p: int(p["id"]))
 
 
 def own_status_id(url: str, handle: str) -> str:
@@ -112,12 +141,24 @@ def fetch_handle_timeline(
 
     Free syndication only returns a short recent window — a Nov backfill is best-effort for X.
     """
+    user = handle.lstrip("@")
+    if mirror := feed_base():  # the full timeline as RSS first: it is not throttled like the embed surface; the embed below is the fallback
+        try:
+            req = urllib.request.Request(f"{mirror}/{user}/feed.xml", headers={"User-Agent": UA, "Accept": "application/rss+xml,text/xml"})
+            with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
+                posts = parse_feed(r.read().decode("utf-8", "replace"), after_id=after_id, since=since)
+            time.sleep(max(0.0, pause))
+            if diagnostics is not None:
+                diagnostics.update(status="ok" if posts else "no_new_posts", via="feed")
+            return posts
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if diagnostics is not None:
+                diagnostics["feed"] = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
     base = syndication_base()
     if not base:
         if diagnostics is not None:
-            diagnostics["status"] = "missing_configuration"
+            diagnostics.setdefault("status", "missing_configuration")
         return []
-    user = handle.lstrip("@")
     # Path shape is env-defined; default suffix is the common embed timeline profile path.
     path = os.environ.get("TIPS_X_SYNDICATION_PATH") or "/srv/timeline-profile/screen-name/{handle}"
     url = base + path.format(handle=user)
