@@ -58,6 +58,9 @@ PROMPT = (
     "chatter = commentary, a plan, a result recap, a promotion, or saying he is NOT closing. Do not output prices, lines or stakes. "
     'When today\'s matches are listed and the post is about a team (by any nickname or short form), put in "side" that team exactly as the list spells it; otherwise "".'
 )
+BREAKER_SECONDS = 600  # a reader that is refused (limit reached, outage) is not asked again for 10 minutes
+BUDGET_SECONDS = 25.0  # model time per poll process: past it the rules decide alone (a slow free tier must never delay the 30 s loop)
+BREAKER_FILE = Path(os.getenv("TIPS_READ_BREAKER") or ".tipscache/read_breaker.json")  # survives between polls on the runner
 _STATE: dict[str, Any] = {"calls": 0, "errors": 0, "unverified": 0, "held": [], "last": {}, "history": {}, "entries": {}}
 _LOCK = threading.Lock()
 
@@ -118,6 +121,23 @@ def _photo(url: str) -> dict | None:
     return {"inline_data": {"mime_type": mime, "data": base64.b64encode(data).decode()}} if 0 < len(data) <= 4_000_000 and mime.startswith("image/") else None
 
 
+def _breaker_open(name: str) -> bool:
+    try:
+        return time.time() < float(json.loads(BREAKER_FILE.read_text(encoding="utf-8")).get(name) or 0)
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def _trip(name: str) -> None:
+    try:
+        data = json.loads(BREAKER_FILE.read_text(encoding="utf-8")) if BREAKER_FILE.exists() else {}
+        BREAKER_FILE.parent.mkdir(parents=True, exist_ok=True)
+        BREAKER_FILE.write_text(json.dumps({**data, name: time.time() + BREAKER_SECONDS}), encoding="utf-8")
+    except (OSError, ValueError):
+        pass
+    _STATE.setdefault("tripped", []).append(name)
+
+
 def _reason(exc: Exception) -> str:
     """The provider's short error code (letters and underscores only), so a 403 says why."""
     try:
@@ -130,6 +150,10 @@ def _reason(exc: Exception) -> str:
 
 def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[dict], photo: dict | None, fixtures: list[dict] | None = None) -> dict | None:
     name, ids = reader["name"], {e["id"] for e in entries}
+    if not _STATE.get("eval") and (_STATE.get("spent", 0.0) >= BUDGET_SECONDS or _breaker_open(name)):
+        _STATE["skipped"] = _STATE.get("skipped", 0) + 1
+        return None
+    started = time.time()
     sides = {s for f in fixtures or [] for s in (f["a"], f["b"])}
     listing = "\n\nToday's matches: " + "; ".join(f"{f['a']} v {f['b']}" for f in fixtures or []) if fixtures else ""
     prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps(entries) + listing + "\n\nPOST:\n" + text
@@ -155,9 +179,9 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
     if wait > 0:
         time.sleep(wait)
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=headers)
-    for attempt in range(3):  # a free tier is often busy: wait and ask again before giving up
+    for attempt in range(2):  # one retry for a busy moment; a refusal ("limit reached") trips the breaker instead of waiting
         try:
-            with urllib.request.urlopen(req, timeout=75) as r:  # noqa: S310 - fixed HTTPS endpoints
+            with urllib.request.urlopen(req, timeout=40) as r:  # noqa: S310 - fixed HTTPS endpoints
                 out = json.load(r)
             _STATE["calls"] += 1
             content = out["candidates"][0]["content"]["parts"][0]["text"] if name == "gemini" else out["choices"][0]["message"]["content"]
@@ -165,9 +189,16 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
             _STATE["errors"] += 1
             _STATE["last_error"] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}{_reason(exc)}"  # never the key or the post
-            if getattr(exc, "code", 0) in (400, 401, 403, 404):  # the key or the request is wrong: asking again cannot help
+            code = getattr(exc, "code", 0)
+            if code in (400, 401, 403, 404):  # the key or the request is wrong: asking again cannot help
                 return None
-            time.sleep(8 * (attempt + 1))
+            if code == 429 or attempt == 1:  # limit reached, or a second failure: rest this reader
+                _trip(name)
+                return None
+            time.sleep(3)
+        finally:
+            _STATE["spent"] = _STATE.get("spent", 0.0) + (time.time() - started)
+            started = time.time()
     return None
 
 
@@ -232,7 +263,8 @@ def _names_a_side(team: str, fixtures: list[dict]) -> bool:
 
 
 def usage() -> dict[str, Any]:
-    return {"calls": _STATE["calls"], "errors": _STATE["errors"], "last_error": _STATE.get("last_error", ""), "unverified": _STATE["unverified"], "held": _STATE["held"], "renamed": _STATE.get("renamed", [])}
+    return {"calls": _STATE["calls"], "errors": _STATE["errors"], "last_error": _STATE.get("last_error", ""), "unverified": _STATE["unverified"], "held": _STATE["held"], "renamed": _STATE.get("renamed", []),
+            "tripped": _STATE.get("tripped", []), "skipped": _STATE.get("skipped", 0), "model_seconds": round(_STATE.get("spent", 0.0), 1)}
 
 
 GOLDEN = Path(__file__).resolve().parents[2] / "tests" / "value_bets" / "golden_tips.json"
@@ -240,6 +272,7 @@ GOLDEN = Path(__file__).resolve().parents[2] / "tests" / "value_bets" / "golden_
 
 def _evaluate() -> int:
     """Live check against the golden posts: every one must be read as the golden file says. Needs GEMINI_API_KEY; prints no key."""
+    _STATE["eval"] = True  # the eval asks every reader every time: no time budget, no resting
     have = readers()
     print("readers:", ", ".join(f"{r['name']} ({r['model']})" for r in have) or "none")
     down = [r["name"] for r in have if _ask(r, "SA A LAID AT 1.52", [], [], None) is None and print(f"{r['name']} is not working: {_STATE.get('last_error') or 'no answer'}") is None]
