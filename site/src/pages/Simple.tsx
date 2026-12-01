@@ -37,7 +37,7 @@ export function ToolsPage() {
           <motion.div key={r} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} whileHover={{ y: -3 }}>
             <Link to={`/${r}`}>
               <Card className="h-full gap-hair px-inset py-stack shadow-none transition-colors hover:bg-surface-raised">
-                {b ? <Badge className="w-fit bg-primary/15 text-primary">{b}</Badge> : null}
+                {b ? <Badge variant="hit" className="w-fit">{b}</Badge> : null}
                 <h3 className="text-title font-label">{t}</h3>
                 <Muted>{d}</Muted>
                 <OddsText>Open →</OddsText>

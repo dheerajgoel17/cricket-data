@@ -72,14 +72,16 @@ export const inplayQuery = queryOptions({
 });
 
 /** Tipster feed from /api/tips (Telegram / X pollers → ingest → settle). */
-export const tipsQuery = (q: { tipster?: string; status?: string; source?: string } = {}) => queryOptions({
-  queryKey: ["tips", q.tipster || "", q.status || "", q.source || ""],
+export const tipsQuery = (q: { tipster?: string; status?: string; source?: string; from?: string; to?: string } = {}) => queryOptions({
+  queryKey: ["tips", q.tipster || "", q.status || "", q.source || "", q.from || ""],
   queryFn: async (): Promise<any> => {
     const p = new URLSearchParams();
     if (q.tipster) p.set("tipster", q.tipster);
     if (q.status) p.set("status", q.status);
     if (q.source) p.set("source", q.source);
-    p.set("limit", "100");
+    if (q.from) p.set("from", q.from);
+    if (q.to) p.set("to", q.to);
+    p.set("limit", q.from ? "300" : "100");
     const qs = p.toString();
     try { return await getJson(`/api/tips${qs ? `?${qs}` : ""}`); }
     catch { return { tips: [], tipsters: [], error: "unavailable" }; }

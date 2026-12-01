@@ -103,9 +103,9 @@
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/tip-card.tsx",
+      "mobile/src/ui/data-table.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/button.tsx",
-      "mobile/src/ui/h-scroll.tsx",
       "mobile/src/components/tab-dock-scroll.tsx"
     ]
   },
@@ -1298,14 +1298,14 @@
     "exports": [
       "PnlCurve",
       "TipCard",
-      "TipStatus",
-      "TipsRecord",
-      "TipsterCard",
-      "TipsterFace"
+      "TipsHero",
+      "TipsterFace",
+      "TipsterPills"
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx",
-      "mobile/src/ui/badge.tsx",
+      "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/source-mark.tsx"
     ]
@@ -1996,6 +1996,7 @@
       "PageTitle",
       "Panel",
       "StatGridCards",
+      "StatStrip",
       "StatTile",
       "StickyFilterBand",
       "StickyPanel",
@@ -2239,14 +2240,16 @@
       "PnlCurve",
       "TipCard",
       "TipStatus",
-      "TipsterCard",
-      "TipsterFace"
+      "TipsHero",
+      "TipsterFace",
+      "TipsterLabel"
     ],
     "dependencies": [
       "site/src/components/ui/avatar.tsx",
       "site/src/components/app/source-mark.tsx",
       "site/src/components/ui/badge.tsx",
-      "site/src/components/ui/card.tsx",
+      "site/src/components/app/animated-number.tsx",
+      "site/src/components/app/pill-group.tsx",
       "site/src/components/app/result-stamp.tsx"
     ]
   },
@@ -2266,6 +2269,7 @@
       "site/src/components/app/badges.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/page.tsx",
       "site/src/components/app/player-name.tsx",
       "site/src/components/app/portrait.tsx",
       "site/src/components/app/skeletons.tsx"
@@ -3045,7 +3049,6 @@
       "TipsPage"
     ],
     "dependencies": [
-      "site/src/components/app/scroll-row.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/app/note.tsx",

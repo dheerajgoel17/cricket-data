@@ -39,7 +39,7 @@ function dataVersion(): Plugin {
   };
 }
 
-/** Dev only: serves /api/* with the same handlers Vercel runs, unless SITE_URL is set (then those routes come from production). */
+/** Dev only: serves /api/* with the same handlers Vercel runs, unless SITE_URL is set (then every route but ads-admin and tips comes from production, so local and production show the same data). */
 function devApi(localLive: boolean): Plugin {
   return {
     name: "dev-api",
@@ -51,12 +51,14 @@ function devApi(localLive: boolean): Plugin {
           : name === "inplay" && localLive ? () => import("./api/inplay.js")
           : name === "gate" && localLive ? () => import("./api/gate.js")
           : name === "ads-admin" ? () => import("./api/ads-admin.js")
+          : name === "tips" && process.env.SUPABASE_SERVICE_KEY ? () => import("./api/tips.js") // same database as production, read only; lets a feed change show before it is deployed
           : null;
         if (!load) return next();
         const { default: handler } = await load();
         let raw = "";
         for await (const c of req) raw += c;
         (req as any).body = raw; // eslint-disable-line @typescript-eslint/no-explicit-any
+        (req as any).query = Object.fromEntries(new URL(req.url || "/", "http://localhost").searchParams); // eslint-disable-line @typescript-eslint/no-explicit-any
         (res as any).status = (c: number) => { res.statusCode = c; return res; }; // eslint-disable-line @typescript-eslint/no-explicit-any
         (res as any).json = (o: unknown) => { res.setHeader("content-type", "application/json"); res.end(JSON.stringify(o)); }; // eslint-disable-line @typescript-eslint/no-explicit-any
         return handler(req, res);
@@ -69,8 +71,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, import.meta.dirname, "");
   const site = String(env.SITE_URL || process.env.SITE_URL || "").replace(/\/$/, "");
   const useProd = !!site && mode !== "test";
-  if (useProd) console.info(`[vite] ${site} for /data, /api/gate, /api/live, /api/inplay`);
-  const proxy = useProd ? { "/data": prodProxy(site), "/api/gate": prodProxy(site), "/api/live": prodProxy(site), "/api/inplay": prodProxy(site) } : undefined;
+  if (useProd) console.info(`[vite] ${site} for /data and every /api route except ads-admin and tips (those run here)`);
+  const proxy = useProd ? { "/data": prodProxy(site), [env.SUPABASE_SERVICE_KEY ? "^/api/(?!ads-admin|tips)" : "^/api/(?!ads-admin)"]: prodProxy(site) } : undefined;
   return {
     plugins: [react(), tailwindcss(), dataVersion(), devApi(!useProd)],
     resolve: { alias: [{ find: "@", replacement: path.resolve(import.meta.dirname, "src") }, { find: /^cn$/, replacement: path.resolve(import.meta.dirname, "src/lib/utils.ts") }] },

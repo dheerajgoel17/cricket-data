@@ -16,6 +16,7 @@ import { AnimatedHeight } from "./animated-height";
 import { PlayerBadge, TeamBadge } from "./badges";
 import { EmptyState } from "./empty-state";
 import { PillGroup } from "./pill-group";
+import { StatStrip } from "./page";
 import { PlayerName } from "./player-name";
 import { PlayerAvatar } from "./portrait";
 import { LeagueSkeleton } from "./skeletons";
@@ -102,16 +103,7 @@ const fact = (x: number | null | undefined, digits = 0) => (x == null ? "–" : 
 function Facts({ s }: { s: any }) {
   if (!s.counted) return null;
   const cells: [string, string][] = [["Matches", String(s.matches)], ["Avg 1st inns", fact(s.avgFirst)], ["6s a match", fact(s.sixesPerMatch, 1)], ["Bat 1st won", s.batFirstWinPct == null ? "–" : `${fact(s.batFirstWinPct)}%`]];
-  return (
-    <dl className={cn(CARD, "grid grid-cols-4 divide-x divide-hairline py-snug")}>
-      {cells.map(([k, v]) => (
-        <div key={k} className="flex min-w-0 flex-col gap-hair px-snug">
-          <dt className={cn(HEAD, "truncate")}>{k}</dt>
-          <dd className="num-cond text-metric font-emphasis">{v}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return <StatStrip cells={cells} />;
 }
 
 function Loading({ done, total }: { done: number; total: number }) {

@@ -1,11 +1,14 @@
 import { memo } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
 import { Text } from "@/ui/text";
 import { Ionicons } from "@expo/vector-icons";
-import { color, d, dStrong, icon, radius, space, surface, t, tint, cap } from "@/ui/tokens";
-import { Badge } from "@/ui/badge";
+import { color, control, d, dStrong, icon, metric, radius, space, surface, t, tint, cap } from "@/ui/tokens";
 import Svg, { Line, Polyline } from "react-native-svg";
+import { Chips } from "@/ui/chips";
+import { HScroll } from "@/ui/h-scroll";
+import { CHIP_SLOP } from "@/ui/platform";
 import { tipPosted, tipStake, tipTitle } from "@cricket/engine/tip-label.js";
 import { Press } from "@/ui/press";
 import { push } from "@/lib/nav";
@@ -96,116 +99,100 @@ export function summarize(rows: TipsterAgg[]) {
 }
 const pnlColor = (n: number) => (n > 0 ? color.primary : n < 0 ? color.miss : color["muted-foreground"]);
 
-/** Status mark: Open, Won (tick), Lost (cross), Push / Void / Text only (muted). */
-export function TipStatus({ status }: { status: string }) {
-  const label = STATUS[status] || status;
-  if (status === "won") return <View style={[styles.status, { backgroundColor: tint.primary(0.15) }]}><Ionicons name="checkmark" size={icon.xs} color={color.primary} /><Text style={[styles.statusText, { color: color.primary }]}>{label}</Text></View>;
-  if (status === "lost") return <View style={[styles.status, { backgroundColor: tint.miss(0.15) }]}><Ionicons name="close" size={icon.xs} color={color.miss} /><Text style={[styles.statusText, { color: color.miss }]}>{label}</Text></View>;
-  if (status === "open") return <Badge variant="outline">{label}</Badge>;
-  return <Badge variant="secondary">{label}</Badge>;
+/** Cumulative units after each settled tip, oldest first (the feed is newest first). Twin of the site's `pnlSeries`; the feed's own `curve` is preferred. */
+export function pnlSeries(tips: TipRow[]): number[] {
+  let run = 0;
+  return tips.filter((x) => SETTLED.includes(x.status) && x.pnl_u != null).reverse().map((x) => (run += Number(x.pnl_u)));
 }
 
-/**
- * One tipster tip: who and when, the pick (two lines at most) with its price, the tipster's own words, and (once settled) the result and units. Twin of the site's `TipCard`, but
- * memoised and flat (no nested shadow or animated wrappers) because a long feed of them sits in a recycling list.
- */
+/** One tipster tip as a bet slip (twin of the site's `TipCard`): who and when, the pick with the tipster's own words, a perforated tear line notched at both edges, the slip lines Type / Stake / Odds / Result, and a status strip at the foot (Open amber, Won / Lost with units green / red, Push / Void neutral). Memoised and flat (no nested shadows or animated wrappers) because a long feed of them sits in a recycling list. */
 export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
   const title = tipTitle(tip);
   const posted = tipPosted(tip);
   const name = tip.tipster_name || tip.tipster_key;
   const settled = SETTLED.includes(tip.status);
   const pnl = tip.pnl_u != null && settled ? Number(tip.pnl_u) : null;
+  const decided = pnl != null && (tip.status === "won" || tip.status === "lost");
+  const strip = tip.status === "unparseable" ? null
+    : decided ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: pnl > 0 ? "Won" : "Lost", glyph: pnl > 0 ? "checkmark" : "close" }
+    : tip.status === "open" ? { bg: tint.amber(0.15), fg: color.amber, label: "Open", glyph: "" }
+    : { bg: color.secondary, fg: color["muted-foreground"], label: STATUS[tip.status] || tip.status, glyph: "" };
+  const lines: [string, string][] = [["Type", tip.action === "lay" ? "Lay" : "Back"], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled && tip.result_value != null ? String(tip.result_value) : "–"]];
+  const spoken = [name, title || tip.text, title ? lines.map(([k, v]) => `${k} ${v}`).join(", ") : "", strip?.label, pnl != null && settled ? units(pnl) : ""].filter(Boolean).join(", ");
   const body = (
-    <View style={styles.card}>
+    <View style={styles.slip} accessible accessibilityLabel={spoken}>
       <View style={styles.head}>
         <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size={32} />
         <View style={styles.who}>
           <Text style={styles.name} numberOfLines={1}>{name}</Text>
-          <Text style={styles.when} numberOfLines={1}>{tip.source === "twitter" ? "X" : "Telegram"} · {when(tip.posted_at)}</Text>
+          <Text style={styles.when} numberOfLines={1}>{when(tip.posted_at)}{tip.match_key ? ` · ${tip.match_key}` : ""}</Text>
         </View>
-        <TipStatus status={tip.status} />
+      </View>
+      <View style={styles.pick}>
+        {title ? (
+          <>
+            <Text style={[t.calloutStrong, styles.foreground]} numberOfLines={2}>{title}</Text>
+            {posted ? <Text style={styles.when} numberOfLines={1}>“{posted}”</Text> : null}
+          </>
+        ) : (
+          <Text style={styles.text} numberOfLines={3}>{tip.text}</Text>
+        )}
       </View>
       {title ? (
-        <View style={styles.pick}>
-          <View style={styles.pickText}>
-            <Text style={[t.bodyStrong, styles.foreground]} numberOfLines={2}>{title}</Text>
-            {posted ? <Text style={styles.when} numberOfLines={1}>“{posted}”</Text> : null}
-            <Text style={styles.when} numberOfLines={1}><Text style={styles.stake}>{tipStake(tip)}</Text>{tip.match_key ? ` · ${tip.match_key}` : ""}</Text>
+        <>
+          <View style={styles.tear}>
+            <Svg height={1} width="100%"><Line x1="0" x2="100%" y1={0.5} y2={0.5} stroke={color["muted-foreground"]} strokeOpacity={0.4} strokeWidth={1} strokeDasharray="4 4" /></Svg>
+            <View style={[styles.notch, { left: -8 }]} />
+            <View style={[styles.notch, { right: -8 }]} />
           </View>
-          {tip.odds != null ? (
-            <View style={styles.odds}>
-              <Text style={styles.oddsCap}>Odds</Text>
-              <Text style={[dStrong.title, styles.foreground]}>{Number(tip.odds).toFixed(2)}</Text>
-            </View>
-          ) : null}
-        </View>
-      ) : tip.text ? (
-        <Text style={styles.text} numberOfLines={3}>{tip.text}</Text>
+          <View style={styles.lines}>
+            {lines.map(([k, v]) => (
+              <View key={k} style={styles.line}>
+                <Text style={styles.cap}>{k}</Text>
+                <Text style={styles.lineValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{v}</Text>
+              </View>
+            ))}
+          </View>
+        </>
       ) : null}
-      {settled && (tip.result_value != null || pnl != null) ? (
-        <View style={styles.result}>
-          <Text style={[styles.when, styles.grow]} numberOfLines={1}>{tip.result_value != null ? <>Result <Text style={styles.stake}>{tip.result_value}</Text></> : "Settled"}</Text>
-          {pnl != null ? <Text style={[dStrong.body, { color: pnlColor(pnl) }]}>{units(pnl)}</Text> : null}
+      {strip ? (
+        <View style={[styles.strip, { backgroundColor: strip.bg }]}>
+          <View style={styles.stripLabel}>
+            {strip.glyph ? <Ionicons name={strip.glyph as "checkmark" | "close"} size={icon.xs} color={strip.fg} /> : null}
+            <Text style={[styles.stripText, { color: strip.fg }]}>{strip.label}</Text>
+          </View>
+          {pnl != null && settled ? <Text style={[dStrong.callout, { color: strip.fg }]}>{units(pnl)}</Text> : null}
         </View>
       ) : null}
     </View>
   );
   if (tip.player_id) {
-    return <Press accessibilityRole="button" accessibilityLabel={title || name} onPress={() => push(`/player/${tip.player_id}`)}>{body}</Press>;
+    return <Press accessibilityRole="button" accessibilityLabel={spoken} onPress={() => push(`/player/${tip.player_id}`)}>{body}</Press>;
   }
   return body;
 });
 
-/** Tipster record card for the Tips rail: face, name, W–L, hit rate and units. No key = "All tipsters". Twin of the site's `TipsterCard`. */
-export function TipsterCard({ a, selected, onSelect }: { a: TipsterAgg; selected: boolean; onSelect: () => void }) {
-  const name = a.tipster_name || a.tipster_key || "All tipsters";
-  const s = summarize([a]);
+/** Parent filter of the Tips tab (twin of the site's parent `PillGroup`): one filled pill per tipster, the face and the name; the chosen one is filled with the accent. 44 pt / 48 dp touch targets. */
+export function TipsterPills({ rows, value, onChange }: { rows: TipsterAgg[]; value: string; onChange: (key: string) => void }) {
+  const all: TipsterAgg = { tipster_key: "", tipster_name: "All tipsters", won: 0, lost: 0, settled: 0, pnl_u: 0 };
   return (
-    <Pressable accessibilityRole="tab" accessibilityState={{ selected }} onPress={onSelect} style={[styles.tipster, selected && styles.tipsterOn]}>
-      <View style={styles.tipsterHead}>
-        {a.tipster_key ? <TipsterFace name={name} avatar={a.avatar} source={a.source} size={28} /> : null}
-        <Text style={styles.name} numberOfLines={1}>{name}</Text>
-      </View>
-      {s.settled ? (
-        <View style={styles.tipsterStats}>
-          <Text style={styles.record}>{s.won}–{s.lost}<Text style={styles.when}>{s.hit != null ? `  ${Math.round(s.hit * 100)}%` : ""}</Text></Text>
-          <Text style={[styles.unit, { color: pnlColor(s.pnl) }]}>{units(s.pnl)}</Text>
-        </View>
-      ) : (
-        <Text style={styles.when}>No settled tips yet</Text>
-      )}
-    </Pressable>
+    <HScroll contentContainerStyle={styles.pills} accessibilityRole="tablist" accessibilityLabel="Tipsters">
+      {[all, ...rows].map((a) => {
+        const on = a.tipster_key === value;
+        return (
+          <Press key={a.tipster_key || "all"} hitSlop={CHIP_SLOP} accessibilityRole="tab" accessibilityState={{ selected: on }}
+            onPress={() => { if (!on) { void Haptics.selectionAsync(); onChange(a.tipster_key); } }}
+            style={[styles.pill, on && styles.pillOn]}>
+            {a.tipster_key ? <TipsterFace name={a.tipster_name} avatar={a.avatar} size={24} /> : null}
+            <Text style={[styles.pillText, { color: on ? color["primary-foreground"] : color.foreground }]} numberOfLines={1}>{a.tipster_name}</Text>
+          </Press>
+        );
+      })}
+    </HScroll>
   );
 }
 
-/** Settled / Hit rate / Units tiles for the chosen tipster (or all). Twin of the site's `StatTile` row. */
-export function TipsRecord({ rows }: { rows: TipsterAgg[] }) {
-  const s = summarize(rows);
-  const tiles: [string, string, string, string?][] = [
-    ["Settled", String(s.settled), `${s.won}–${s.lost}`],
-    ["Hit rate", s.hit != null ? `${Math.round(s.hit * 100)}%` : "–", "of decided"],
-    ["Units", units(s.pnl), "flat stakes", pnlColor(s.pnl)],
-  ];
-  return (
-    <View style={styles.tiles} accessibilityLabel="Record">
-      {tiles.map(([k, v, sub, c]) => (
-        <View key={k} style={styles.tile}>
-          <Text style={styles.cap}>{k}</Text>
-          <Text style={[styles.tileValue, c ? { color: c } : null]} numberOfLines={1}>{v}</Text>
-          <Text style={styles.when}>{sub}</Text>
-        </View>
-      ))}
-    </View>
-  );
-}
-
-/** Cumulative units after each settled tip, oldest first (the feed is newest first). Twin of the site's `pnlSeries`. */
-export function pnlSeries(tips: TipRow[]): number[] {
-  let run = 0;
-  return tips.filter((x) => SETTLED.includes(x.status) && x.pnl_u != null).reverse().map((x) => (run += Number(x.pnl_u)));
-}
-
-/** Units curve with a dashed zero line. Twin of the site's `PnlCurve`; needs two settled tips. */
+/** The units curve with a dashed zero line (twin of the site's `PnlCurve`); needs two settled tips. */
 export function PnlCurve({ series }: { series: number[] }) {
   if (series.length < 2) return null;
   const pts = [0, ...series];
@@ -213,49 +200,69 @@ export function PnlCurve({ series }: { series: number[] }) {
   const end = series[series.length - 1];
   const y = (v: number) => 36 - ((v - lo) / span) * 32;
   return (
-    <View style={styles.pnlCard} accessibilityRole="image" accessibilityLabel={`Units over the last ${series.length} settled tips, now ${units(end)}`}>
-      <View style={styles.pnlHead}>
-        <Text style={styles.cap}>P&L</Text>
-        <Text style={[styles.unit, { color: pnlColor(end) }]}>{units(end)}<Text style={styles.when}>  last {series.length} settled</Text></Text>
+    <Svg width="100%" height={64} viewBox="0 0 100 40" preserveAspectRatio="none" accessibilityLabel={`Units over the last ${series.length} settled tips, now ${units(end)}`}>
+      <Line x1="0" x2="100" y1={y(0)} y2={y(0)} stroke={color["muted-foreground"]} strokeOpacity={0.4} strokeDasharray="2 2" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+      <Polyline fill="none" stroke={end >= 0 ? color.primary : color.miss} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={pts.map((v, i) => `${(i / (pts.length - 1)) * 100},${y(v)}`).join(" ")} />
+    </Svg>
+  );
+}
+
+/** The head of the Tips tab (twin of the site's `TipsHero`): month sub chips, whose record it is, units as the one big figure, the curve, then Settled / W–L / Hit rate. */
+export function TipsHero({ name, sum, series, periods, period, onPeriod }: { name: string; sum: ReturnType<typeof summarize>; series: number[]; periods?: [string, string][]; period?: string; onPeriod?: (v: string) => void }) {
+  const cells: [string, string][] = [["Settled", String(sum.settled)], ["W–L", `${sum.won}–${sum.lost}`], ["Hit rate", sum.hit != null ? `${Math.round(sum.hit * 100)}%` : "–"]];
+  return (
+    <View style={styles.hero} accessibilityLabel={`${name} record`}>
+      {periods && periods.length > 0 && onPeriod ? <View style={styles.heroChips}><Chips sub flush items={periods} value={period || "all"} onChange={onPeriod} /></View> : null}
+      <View style={styles.heroHead}>
+        <Text style={styles.cap} numberOfLines={1}>{name} · units</Text>
+        <Text style={[styles.heroUnits, { color: pnlColor(sum.pnl) }]} accessibilityRole="header">{units(sum.pnl)}</Text>
+        <Text style={styles.when}>Flat stakes{series.length > 1 ? ` · last ${series.length} settled` : ""}</Text>
       </View>
-      <Svg width="100%" height={64} viewBox="0 0 100 40" preserveAspectRatio="none">
-        <Line x1="0" x2="100" y1={y(0)} y2={y(0)} stroke={color["muted-foreground"]} strokeOpacity={0.4} strokeDasharray="2 2" strokeWidth={1} vectorEffect="non-scaling-stroke" />
-        <Polyline fill="none" stroke={end >= 0 ? color.primary : color.miss} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={pts.map((v, i) => `${(i / (pts.length - 1)) * 100},${y(v)}`).join(" ")} />
-      </Svg>
+      {series.length > 1 ? <View style={styles.heroCurve}><PnlCurve series={series} /></View> : null}
+      <View style={styles.cells}>
+        {cells.map(([k, v], i) => (
+          <View key={k} style={[styles.cell, i > 0 && styles.cellDivider]}>
+            <Text style={styles.cap}>{k}</Text>
+            <Text style={styles.cellValue} numberOfLines={1}>{v}</Text>
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  pnlCard: { ...surface.card, padding: space.inset, gap: space.snug },
-  pnlHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
-  card: { ...surface.card, padding: space.inset, gap: space.snug },
-  head: { flexDirection: "row", alignItems: "center", gap: space.snug },
+  slip: { ...surface.card, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
+  head: { flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.inset, paddingTop: space.inset },
   who: { flex: 1, minWidth: 0 },
   face: { overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: color.muted, borderWidth: StyleSheet.hairlineWidth, borderColor: color.border },
   initials: { ...t.caption, color: color.foreground, fontWeight: "600" },
   badge: { position: "absolute", alignItems: "center", justifyContent: "center", backgroundColor: color.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color.background },
   foreground: { color: color.foreground },
   name: { ...t.calloutStrong, color: color.foreground, flexShrink: 1 },
-  grow: { flex: 1, minWidth: 0 },
   when: { ...t.footnote, color: color["muted-foreground"] },
-  stake: { ...t.footnoteLabel, color: color.foreground },
-  status: { flexDirection: "row", alignItems: "center", gap: 2, borderRadius: 999, paddingHorizontal: space.snug, paddingVertical: 2, flexShrink: 0 },
-  statusText: { ...t.captionStrong },
-  pick: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: space.snug },
-  pickText: { flex: 1, minWidth: 0, gap: 2 },
-  odds: { alignItems: "flex-end", flexShrink: 0 },
-  oddsCap: { ...cap, color: color["muted-foreground"] },
-  text: { ...t.callout, color: color["muted-foreground"], backgroundColor: tint.white(0.04), borderRadius: radius.control, padding: space.snug },
-  result: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, paddingTop: space.snug },
-  tipster: { width: 160, ...surface.card, padding: space.snug, gap: space.snug, borderWidth: 1, borderColor: color.hairline },
-  tipsterOn: { borderColor: color.primary, backgroundColor: tint.primary(0.1) },
-  tipsterHead: { flexDirection: "row", alignItems: "center", gap: space.snug },
-  tipsterStats: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" },
-  record: { ...d.body, color: color.foreground },
-  unit: { ...d.callout },
-  tiles: { flexDirection: "row", gap: space.snug },
-  tile: { flex: 1, ...surface.card, padding: space.snug, gap: 2 },
+  pick: { gap: 2, paddingHorizontal: space.inset, paddingTop: space.snug, paddingBottom: space.inset },
+  text: { ...t.callout, color: color["muted-foreground"] },
+  tear: { height: 1, justifyContent: "center" },
+  notch: { position: "absolute", top: -7, width: 16, height: 16, borderRadius: 8, backgroundColor: color.background, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
+  lines: { flexDirection: "row", gap: space.snug, paddingHorizontal: space.inset, paddingVertical: space.snug },
+  line: { flex: 1, minWidth: 0, gap: 2 },
   cap: { ...cap, color: color["muted-foreground"] },
-  tileValue: { ...dStrong.title, color: color.foreground },
+  lineValue: { ...dStrong.body, color: color.foreground },
+  strip: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.inset, paddingVertical: space.snug },
+  stripLabel: { flexDirection: "row", alignItems: "center", gap: 2 },
+  stripText: { ...t.footnoteStrong },
+  pills: { gap: space.tight, paddingHorizontal: space.gutter },
+  pill: { height: control, flexDirection: "row", alignItems: "center", gap: space.tight, paddingHorizontal: space.snug, borderRadius: radius.chip, backgroundColor: color.card },
+  pillOn: { backgroundColor: color.primary },
+  pillText: { ...t.calloutLabel, flexShrink: 1 },
+  hero: { ...surface.card, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
+  heroChips: { paddingTop: space.inset, paddingHorizontal: space.inset },
+  heroHead: { gap: 2, paddingHorizontal: space.inset, paddingTop: space.inset },
+  heroUnits: { ...metric },
+  heroCurve: { paddingHorizontal: space.inset, paddingTop: space.snug },
+  cells: { flexDirection: "row", marginTop: space.snug, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
+  cell: { flex: 1, minWidth: 0, gap: 2, paddingHorizontal: space.inset, paddingVertical: space.snug },
+  cellDivider: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: color.hairline },
+  cellValue: { ...dStrong.body, color: color.foreground },
 });

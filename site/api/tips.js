@@ -1,5 +1,5 @@
 // GET /api/tips — tipster feed + tipster aggregates. Service role read (RLS blocks anon). Empty without SUPABASE_*.
-// Query: tipster=, status=, source=, limit= (default 100, max 300).
+// Query: tipster=, status=, source=, from=, to= (ISO times: posted in [from, to)), limit= (default 100, max 300). `first` is the earliest settled post, for the page's month filter; `curve` is the units of the last 100 settled tips (oldest first) of the tipster and window, whatever the status.
 import { classifyTipIntent } from "@cricket/engine/tips-parse.js";
 import { tipsterAggregates } from "@cricket/engine/tips.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
@@ -22,6 +22,11 @@ function clampLimit(n) {
   const x = Number(n);
   if (!Number.isFinite(x) || x < 1) return 100;
   return Math.min(300, Math.floor(x));
+}
+
+function isoOrNull(v) {
+  const t = Date.parse(String(v || ""));
+  return Number.isFinite(t) ? new Date(t).toISOString() : null;
 }
 
 function isTip(row) {
@@ -52,18 +57,22 @@ function cashoutPositions(tips) {
 export async function loadTips(query = {}, client = db()) {
   if (!client) return empty({ error: "tips feed is off" });
   const limit = clampLimit(query.limit);
+  const from = isoOrNull(query.from), to = isoOrNull(query.to);
+  const inWindow = (t) => { const at = Date.parse(t.posted_at); return !Number.isFinite(at) || ((!from || at >= Date.parse(from)) && (!to || at < Date.parse(to))); };
   const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc,id", "kind=in.(prop,fancy)"];
   if (query.tipster) qs.push(`tipster_key=eq.${encodeURIComponent(String(query.tipster))}`);
   const status = String(query.status || "");
   const statusFilter = [...CASHOUT_STATUSES, "position_entry"].includes(status)
     ? "status=in.(won,lost,push)" : `status=eq.${encodeURIComponent(status)}`;
+  if (from) qs.push(`posted_at=gte.${encodeURIComponent(from)}`);
+  if (to) qs.push(`posted_at=lt.${encodeURIComponent(to)}`);
   qs.push(status ? statusFilter : "status=neq.unparseable");
   if (query.source === "telegram" || query.source === "twitter") qs.push(`source=eq.${query.source}`);
 
   const headers = { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA };
   const read = (path) => fetch(`${client.base}/rest/v1/${path}`, { headers, signal: AbortSignal.timeout(FETCH_MS) });
   // The wider record window covers linked entries even when only one fits on the feed page.
-  const aggQs = "select=id,parent_id,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
+  const aggQs = "select=id,parent_id,posted_at,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
   const [ar, faces] = await Promise.all([read(`tips?${aggQs}`), read("tipsters?select=tipster_key,avatar,sources")]);
   const settled = ar.ok ? await ar.json() : [];
   const settledTips = Array.isArray(settled) ? settled.filter(isTip) : [];
@@ -76,7 +85,7 @@ export async function loadTips(query = {}, client = db()) {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const rows = await r.json();
     if (!Array.isArray(rows)) break;
-    rawTips.push(...rows.filter(isTip).map(project).filter((t) => !status || t.status === status));
+    rawTips.push(...rows.filter(isTip).map(project).filter((t) => (!status || t.status === status) && inWindow(t)));
     if (rows.length < pageSize) break;
   }
   const tips = rawTips.slice(0, limit).map((row) => {
@@ -87,7 +96,13 @@ export async function loadTips(query = {}, client = db()) {
 
   const tipsterRows = faces.ok ? await faces.json() : [];
   const byKey = new Map((Array.isArray(tipsterRows) ? tipsterRows : []).map((t) => [t.tipster_key, t]));
-  const tipsters = tipsterAggregates(settledTips.map(project)).map((a) => {
+  const inRecord = settledTips.map(project).filter(inWindow);
+  // The curve is the record, not the list: the last 100 settled tips of the chosen tipster and window, whatever status the feed is showing.
+  const curve = inRecord
+    .filter((t) => ["won", "lost", "push"].includes(t.status) && Number.isFinite(t.pnl_u) && (!query.tipster || t.tipster_key === String(query.tipster)))
+    .sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))
+    .slice(-100).map((t) => t.pnl_u);
+  const tipsters = tipsterAggregates(inRecord).map((a) => {
     const meta = byKey.get(a.tipster_key);
     if (!meta) return a;
     const sources = Array.isArray(meta.sources) ? meta.sources : [];
@@ -98,6 +113,8 @@ export async function loadTips(query = {}, client = db()) {
     asOf: new Date().toISOString(),
     tips,
     tipsters,
+    curve,
+    first: settledTips.map((t) => t.posted_at).filter(Boolean).sort()[0] || "",
   };
 }
 
