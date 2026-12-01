@@ -148,7 +148,7 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing new."; else
             N=$(git diff --cached --name-only | wc -l)
             git commit -m "data: update match data ($N files, $(date -u +%F))"
-            git pull --rebase -q && git push
+            git pull --rebase -X theirs -q && git push
           fi
       - name: Upload scraper report
         if: always()
