@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-01 08:26 IST
+# Cricket value bets - 2026-12-01 09:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -10,11 +10,11 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedk**: ok, 178 prices, 4 events
 - **feede**: ok, 306 prices, 14 events
 - **feedf**: ok, 488 prices, 12 events
-- **feedj**: ok, 757 prices, 8 events
-- **feedh**: ok, 1064 prices, 48 events
-- **feedi**: ok, 1684 prices, 48 events
+- **feedj**: ok, 757 prices, 7 events
+- **feedh**: ok, 1064 prices, 38 events
+- **feedi**: ok, 1536 prices, 35 events
 
-Matches starting in next 168h: **26**, markets priced: **415**, value bets: **12** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **24**, markets priced: **415**, value bets: **13** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,8 @@ Matches starting in next 168h: **26**, markets priced: **415**, value bets: **12
 | 12-01 13:30 IST | South Africa vs Bangladesh | G9182 batter_fours | Towhid Hridoy under 1.5 | 2.38 @ feedi_d | 2.18 | 0.5231 | 8.9% | 1.62% | medium |
 | 12-01 13:30 IST | South Africa vs Bangladesh | Bowler Total Match Wickets | Taskin Ahmed over 1.5 | 3.00 @ moviodds_bet365 | 2.75 | 0.4245 | 8.9% | 1.11% | medium |
 | 12-01 13:30 IST | South Africa vs Bangladesh | To score 50 - Quinton de Kock | Quinton de Kock 50+ no | 1.57 @ feedi_d | 1.49 | 0.7373 | 5.3% | 2.00% | medium |
-| 12-01 20:00 IST | Gulf Giants vs Sharjah Warriorz | To score at least 50 Runs | James Vince 50+ yes | 4.75 @ feedk_leoal | 4.42 | 0.2236 | 7.5% | 0.50% | medium |
+| 12-01 20:00 IST | Gulf Giants vs Sharjah Warriorz | To score at least 50 Runs | James Vince 50+ yes | 4.75 @ feedk_leoal | 4.26 | 0.2236 | 11.5% | 0.77% | medium |
+| 12-01 20:00 IST | Sharjah Warriorz vs Gulf Giants | G9182 batter_fours | Liam Livingstone under 1.5 | 1.80 @ feedi_d | 1.62 | 0.6676 | 11.2% | 2.00% | medium |
 | 12-02 13:45 IST | Australia vs England | Aneurin Donald To Score 50 | Aneurin Donald 50+ yes | 5.00 @ feede_lb | 4.39 | 0.2164 | 13.9% | 0.87% | medium |
 | 12-02 13:45 IST | Australia vs England | G9181 batter_sixes | Nikhil Chaudhary under 0.5 | 2.10 @ feedi_d | 1.88 | 0.5964 | 11.5% | 2.00% | medium |
 | 12-02 13:45 IST | Australia vs England | Batsman Total Match Sixes | PD Salt under 0.5 | 2.50 @ moviodds_bet365 | 2.29 | 0.4881 | 9.4% | 1.56% | medium |
@@ -37,7 +38,8 @@ Matches starting in next 168h: **26**, markets priced: **415**, value bets: **12
 - **South Africa vs Bangladesh / G9182 batter_fours / Towhid Hridoy under 1.5** - why: Model 52% vs market 41% for under 1.5 fours; form 2.1 fours/inn recency-weighted ODI (n_eff 23.2; last 5: 0, 0, 0, 5, 1), bats in 92% of games played. Notes: 2 market source(s) for fair price; model 0.523 vs market 0.406; assumes bet void if player doesn't bat/bowl - check book rules
 - **South Africa vs Bangladesh / Bowler Total Match Wickets / Taskin Ahmed over 1.5** - why: Model 42% vs market 31% for over 1.5 wkts; form 1.7 wkts/spell recency-weighted ODI (n_eff 21.4; last 5: 2, 3, 2, 2, 2), bowls in 95% of games, 8.3 overs/spell; at Buffalo Park, KuGumpo City: 1 spells avg 2.0; vs South Africa: 6 spells avg 1.7. Notes: 2 market source(s) for fair price; model 0.424 vs market 0.313; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
 - **South Africa vs Bangladesh / To score 50 - Quinton de Kock / Quinton de Kock 50+ no** - why: Model 74% vs market 62% for 50+ runs; form 42.4 runs/inn recency-weighted ODI (n_eff 13.6; last 5: 0, 15, 14, 106, 8), bats in 96% of games played; at Buffalo Park, KuGumpo City: 2 inns avg 60.5; vs Bangladesh: 7 inns avg 79.7. Notes: 7 market source(s) for fair price; model 0.737 vs market 0.615; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **Gulf Giants vs Sharjah Warriorz / To score at least 50 Runs / James Vince 50+ yes** - why: Model 22% vs market 23% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.0; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%. Notes: 3 market source(s) for fair price; model 0.224 vs market 0.228; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)
+- **Gulf Giants vs Sharjah Warriorz / To score at least 50 Runs / James Vince 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.0; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%. Notes: 3 market source(s) for fair price; model 0.224 vs market 0.244; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)
+- **Sharjah Warriorz vs Gulf Giants / G9182 batter_fours / Liam Livingstone under 1.5** - why: Model 67% vs market 58% for under 1.5 fours; form 1.4 fours/inn recency-weighted T20 (n_eff 84.4; last 5: 0, 0, 0, 0, 2), bats in 93% of games played; at Sharjah Cricket Stadium, Sharjah: 10 inns avg 0.4; vs Sharjah Warriorz: 3 inns avg 0.7; context adj: venue environment -3%, at this venue -15%, team H2H context +3%. Notes: 2 market source(s) for fair price; model 0.668 vs market 0.577; assumes bet void if player doesn't bat/bowl - check book rules
 - **Australia vs England / Aneurin Donald To Score 50 / Aneurin Donald 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 29.5 runs/inn recency-weighted T20 (n_eff 35.9; last 5: 7, 32, 85, 10, 13), bats in 98% of games played; vs Australia: 4 inns avg 33.5. Notes: 7 market source(s) for fair price; model 0.216 vs market 0.237; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Australia vs England / G9181 batter_sixes / Nikhil Chaudhary under 0.5** - why: Model 60% vs market 48% for under 0.5 sixes; form 0.7 sixes/inn recency-weighted T20 (n_eff 34.3; last 5: 1, 0, 1, 2, 0), bats in 91% of games played; vs England: 4 inns avg 1.0; context adj: venue environment -5%. Notes: 3 market source(s) for fair price; model 0.596 vs market 0.478; assumes bet void if player doesn't bat/bowl - check book rules
 - **Australia vs England / Batsman Total Match Sixes / PD Salt under 0.5** - why: Model 49% vs market 40% for under 0.5 sixes; form 1.2 sixes/inn recency-weighted T20 (n_eff 90.9; last 5: 0, 0, 4, 0, 0), bats in 96% of games played; at Manuka Oval, Canberra: 1 inns avg 0.0; vs Australia: 7 inns avg 1.3; context adj: venue environment -5%. Notes: 3 market source(s) for fair price; model 0.488 vs market 0.396; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
@@ -47,8 +49,9 @@ Matches starting in next 168h: **26**, markets priced: **415**, value bets: **12
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-01 13:30 IST South Africa vs Bangladesh / Bowler Milestones / Shoriful Islam 3+ yes @ 10.00 (moviodds_bet365): edge 36.3%, model 0.1918, market 0.0909
+- 12-01 20:00 IST Gulf Giants vs Sharjah Warriorz / Batter Milestones / BJ McMullen 50+ yes @ 8.00 (moviodds_bet365): edge 31.6%, model 0.1381, market 0.1861
 - 12-01 20:00 IST Gulf Giants vs Sharjah Warriorz / Bowler Milestones / R Gleeson 3+ yes @ 10.00 (moviodds_bet365): edge 31.7%, model 0.1197, market 0.1416
 
 Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), East Zone (W) (female), Faisalabad Region (male), Karachi Region Blues (male), Lahore Region Whites (male), Lumbini Province (male), North East Zone (W) (female), North Zone (W) (female), Peshawar Blues (male), Sialkot Blues (male), South Zone (W) (female), Sudurpashchim Province (male), West Zone (W) (female)
 
-Runtime 156.3s. Snapshot: `odds_20261201T025622Z.jsonl.gz`
+Runtime 143.0s. Snapshot: `odds_20261201T033041Z.jsonl.gz`
