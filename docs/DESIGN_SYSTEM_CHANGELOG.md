@@ -857,3 +857,8 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `mobile/src/ui/date-strip.tsx`, Props and Fancy tab headers.
 - **Change:** Both tabs use the web calendar labels with a flat weekday and date row, a selected date pill and underline, scrollable touch targets, and native selection haptics.
 - **Callers:** App Props and Match Fancy tabs.
+
+### 2026-12-01 — Native scorecard loading feedback
+- **Path:** `mobile/src/ui/live-board.tsx`.
+- **Change:** The expanded scorecard reuses the app's loading skeleton while its tables render. The scorecard uses one cached player lookup for the name, portrait, and fall-of-wickets link.
+- **Callers:** Live and finished fixture scorecards in the app.

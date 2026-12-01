@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { ReduceMotion, useReducedMotion, ZoomIn } from "react-native-reanimated";
 import { useQuery } from "@tanstack/react-query";
@@ -11,10 +11,12 @@ import { INNINGS_BALLS, shortDismissal, shortName } from "@site/lib/scorecard-na
 import { teamColor, teamColors } from "@site/lib/team-colors";
 import { storeQuery } from "@/lib/data";
 import { push } from "@/lib/nav";
+import { useLater } from "@/lib/use-later";
 import { teamTint } from "@/lib/team-tint";
 import { Accordion } from "@/ui/accordion";
 import { Bleed } from "@/ui/bleed";
 import { BatIcon } from "@/ui/cricket-icons";
+import { Working } from "@/ui/motion";
 import { PlayerAvatar } from "@/ui/player-avatar";
 import { Press } from "@/ui/press";
 import { Segmented } from "@/ui/segmented";
@@ -30,31 +32,30 @@ const useStorePeek = () => useQuery({ ...storeQuery, enabled: false }).data;
 /** The batters and the bowler are lines 18 points apart, so their targets grow by half that and no more (they would overlap): a dense strip, not 48. */
 const NAME_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
 
-/** The player a name is, by store index (the batter's own side first, then the other: the same ranking the book lines use, so a namesake of another team cannot take the name). */
-function usePlayerIdx(name: string, team?: string, sides?: Side[]): number | null {
+/** Resolve names against the fixture sides and reuse the result for the portrait, link and wicket row. */
+function useScorecardPlayers(sides?: Side[]) {
   const stats = useStorePeek();
-  const rz: any = stats?.rz, store: any = stats?.store;
+  const rz = stats?.rz, store = stats?.store;
   return useMemo(() => {
-    if (!rz || !store?.P) return null;
-    const names = [team, ...(sides || []).map(([n]) => n).filter((n) => n !== team)].filter(Boolean) as string[];
-    const teamIdx = (n: string) => sides?.find(([x]) => x === n)?.[1] ?? -1;
-    return resolveBookPlayer(name, names, rz, store, teamIdx)?.idx ?? null; // a debutant or unknown name stays plain text
-  }, [rz, store, name, team, sides]);
+    const cache = new Map<string, ReturnType<typeof resolveBookPlayer>>();
+    const known = (sides || []).map(([name]) => name);
+    const teamIdx = (name: string) => sides?.find(([side]) => side === name)?.[1] ?? -1;
+    return (name: string, team?: string) => {
+      if (!rz || !store?.P) return null;
+      const key = JSON.stringify([name, team]);
+      if (!cache.has(key)) {
+        const choices = team ? [team, ...known.filter((side) => side !== team)] : known;
+        cache.set(key, resolveBookPlayer(name, choices, rz, store, teamIdx));
+      }
+      return cache.get(key) ?? null;
+    };
+  }, [rz, store, sides]);
 }
 
-function Who({ name, team, sides, short, strike, style }: { name: string; team?: string; sides?: Side[]; short?: boolean; strike?: boolean; style?: object }) {
-  const idx = usePlayerIdx(name, team, sides);
+function Who({ name, idx, short, strike, style }: { name: string; idx?: number; short?: boolean; strike?: boolean; style?: object }) {
   const text = (short ? shortName(name) : name) + (strike ? "*" : "");
-  const t = <Text style={[styles.name, strike && { color: color.primary }, style]} numberOfLines={1}>{text}</Text>;
-  return idx != null ? <Press scale={0.97} hitSlop={NAME_SLOP} onPress={() => push(`/player/${idx}`)} accessibilityRole="link" accessibilityLabel={name}>{t}</Press> : t;
-}
-
-/** The player's avatar (the helmet when the name is not one of ours), resolved like `Who`. */
-function Face({ name, team, sides, size = 32 }: { name: string; team?: string; sides?: Side[]; size?: number }) {
-  const idx = usePlayerIdx(name, team, sides);
-  const stats = useStorePeek();
-  const pid: string = idx != null ? (stats?.store as any)?.P?.id?.[idx] || "" : "";
-  return <PlayerAvatar pid={pid} team={team} size={size} name={name} />;
+  const label = <Text style={[styles.name, strike && { color: color.primary }, style]} numberOfLines={1}>{text}</Text>;
+  return idx != null ? <Press scale={0.97} hitSlop={NAME_SLOP} onPress={() => push(`/player/${idx}`)} accessibilityRole="link" accessibilityLabel={name}>{label}</Press> : label;
 }
 
 const ov = (p: any) => {
@@ -126,6 +127,7 @@ function OverBalls({ balls }: { balls: string[] }) {
  * balls under the side bowling (`order` = [left, right] team names of the band; unknown: bowler left). The divider is the band's seam. Edge to edge, no headers.
  */
 export function LiveBoard({ match, teams, order, flat }: { match: any; teams?: Side[]; order?: [string, string]; flat?: boolean }) {
+  const playerFor = useScorecardPlayers(teams);
   const board = liveBoard(match);
   if (!board || (!board.batters.length && !board.bowler && !board.overs.length)) return null;
   const bw = board.bowler;
@@ -137,7 +139,7 @@ export function LiveBoard({ match, teams, order, flat }: { match: any; teams?: S
     <>
       {bw ? (
         <View style={styles.rowBetween}>
-          <Who name={bw.name} team={bw.team} sides={teams} short style={styles.stripName} />
+          <Who name={bw.name} idx={playerFor(bw.name, bw.team)?.idx} short style={styles.stripName} />
           <Text style={styles.figures}>{[ov(bw) ?? "–", bw.conceded ?? 0, bw.wickets ?? 0].join("-")}</Text>
         </View>
       ) : (
@@ -150,7 +152,7 @@ export function LiveBoard({ match, teams, order, flat }: { match: any; teams?: S
     <View key={p.name} style={styles.rowBetween}>
       <View style={styles.batterName}>
         <View style={[styles.strikeDot, p.strike ? styles.strikeOn : null]} />
-        <Who name={p.name} team={p.team} sides={teams} short style={styles.stripName} />
+        <Who name={p.name} idx={playerFor(p.name, p.team)?.idx} short style={styles.stripName} />
       </View>
       <Text style={styles.batFigs}>
         <Text style={styles.batRuns}>{p.runs ?? 0}</Text>
@@ -205,7 +207,10 @@ function WicketTrack({ fow, ballsSoFar, limitBalls }: { fow: any[]; ballsSoFar: 
  * aligned tables (avatar · short name · dismissal by surname; R B 4s 6s SR / O M R W Econ; extras and total as rows; the not-out batter carries the bat mark, 50+ and wickets in primary) →
  * Fall of wickets (a track with a marker per wicket, then slim rows) → Yet to bat. No partnership / CRR strip (the live strip has it). So-far only, never settlement.
  */
-function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?: Side[]; limitBalls?: number | null }) {
+type ScorecardBodyProps = { match: any; teams?: Side[]; limitBalls?: number | null };
+
+const ScorecardBody = memo(function ScorecardBody({ match, teams, limitBalls }: ScorecardBodyProps) {
+  const playerFor = useScorecardPlayers(teams);
   const [pick, setPick] = useState<string>();
   const card = cardInns(match);
   if (!card.length) return null;
@@ -245,13 +250,15 @@ function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?: Side[
             {inn.batters.map((p: any) => {
               const out = !!p.out || (p.dismissal && !/not out/i.test(p.dismissal));
               const runs = p.runs ?? 0;
+              const team = p.team || inn.team;
+              const player = playerFor(p.name, team);
               return (
                 <View key={p.id || p.name} style={styles.tr}>
                   <View style={styles.who}>
-                    <Face name={p.name} team={p.team || inn.team} sides={teams} size={32} />
+                    <PlayerAvatar pid={player?.pid || ""} team={team} size={32} name={p.name} />
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <View style={styles.nameRow}>
-                        <Who name={p.name} team={p.team || inn.team} sides={teams} short strike={onStrike(p.name)} />
+                        <Who name={p.name} idx={player?.idx} short strike={onStrike(p.name)} />
                         {!out ? <BatIcon size={14} color={color.primary} label="Not out" /> : null}
                       </View>
                       <Text style={[styles.how, !out && { color: color.primary }]} numberOfLines={1}>{shortDismissal(p.dismissal) || (out ? "out" : "not out")}</Text>
@@ -282,7 +289,7 @@ function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?: Side[
               <View key={`${x.wkts}-${x.name}`} style={[styles.tr, styles.trSlim]}>
                 <View style={styles.who}>
                   <View style={styles.wkt} accessible accessibilityLabel={`Wicket ${x.wkts}`}><Text style={styles.wktText}>{x.wkts}</Text></View>
-                  <Who name={x.name} team={inn.team} sides={teams} short />
+                  <Who name={x.name} idx={playerFor(x.name, inn.team)?.idx} short />
                 </View>
                 <Cell w={52} strong>{x.runs}/{x.wkts}</Cell><Cell w={40}>{x.balls != null ? fmtOv(ballsToOvers(x.balls)) : "–"}</Cell><Cell w={46}>{Math.max(0, (x.runs ?? 0) - (inn.fow[i - 1]?.runs ?? 0))}</Cell>
               </View>
@@ -303,18 +310,28 @@ function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?: Side[
           <Text style={styles.sectionHead} accessibilityRole="header">Bowling</Text>
           <View style={styles.table}>
             <View style={styles.th}><Text style={[styles.cap, { flex: 1 }]}>Bowler</Text><Cell w={BOWL.o}>O</Cell><Cell w={BOWL.m}>M</Cell><Cell w={BOWL.r}>R</Cell><Cell w={BOWL.w}>W</Cell><Cell w={BOWL.e}>Econ</Cell></View>
-            {inn.bowlers.map((p: any) => (
-              <View key={p.id || p.name} style={[styles.tr, styles.trSlim]}>
+            {inn.bowlers.map((p: any) => {
+              const player = playerFor(p.name, p.team);
+              return <View key={p.id || p.name} style={[styles.tr, styles.trSlim]}>
                 <View style={styles.who}>
-                  <Face name={p.name} team={p.team} sides={teams} size={24} />
-                  <Who name={p.name} team={p.team} sides={teams} short />
+                  <PlayerAvatar pid={player?.pid || ""} team={p.team} size={24} name={p.name} />
+                  <Who name={p.name} idx={player?.idx} short />
                 </View>
                 <Cell w={BOWL.o}>{fmtOv(p.overs)}</Cell><Cell w={BOWL.m}>{p.maidens ?? 0}</Cell><Cell w={BOWL.r}>{p.conceded ?? 0}</Cell><Cell w={BOWL.w} strong hot={(p.wickets ?? 0) > 0}>{p.wickets ?? 0}</Cell><Cell w={BOWL.e}>{p.econ != null ? Number(p.econ).toFixed(2) : "—"}</Cell>
-              </View>
-            ))}
+              </View>;
+            })}
           </View>
         </>
       ) : null}
+    </View>
+  );
+});
+
+function ExpandedScorecard(props: ScorecardBodyProps) {
+  const ready = useLater();
+  return (
+    <View style={styles.fullBody}>
+      {ready ? <ScorecardBody {...props} /> : <Working label="Loading scorecard" />}
     </View>
   );
 }
@@ -337,11 +354,7 @@ export function ScorecardCard({ match, teams, header, info, order, limitBalls }:
             <Text style={styles.fullText}>{open ? "Hide scorecard" : "Full scorecard"}</Text>
             <Ionicons name={open ? "chevron-up" : "chevron-down"} size={icon.sm} color={color["muted-foreground"]} />
           </Press>
-          {open ? (
-            <View style={styles.fullBody}>
-              <ScorecardBody match={match} teams={teams} limitBalls={limitBalls} />
-            </View>
-          ) : null}
+          {open && <ExpandedScorecard match={match} teams={teams} limitBalls={limitBalls} />}
         </>
       ) : null}
     </View>
@@ -350,14 +363,14 @@ export function ScorecardCard({ match, teams, header, info, order, limitBalls }:
 
 /** Scorecard accordion for finished / non-live matches — lives inside fixture `scoreShell` (`flush`). Form stays a web-only tab. */
 export function MatchAccordions({ match, teams, noCard, limitBalls }: { match?: any; teams: Side[]; noCard?: boolean; limitBalls?: number | null }) {
+  const [open, setOpen] = useState(false);
+  const [opened, setOpened] = useState(false);
   const card = match && !noCard ? cardInns(match) : [];
   if (!card.length) return null;
   const last = card[card.length - 1];
   return (
-    <Accordion flush title="Scorecard" right={<Text style={styles.sum} numberOfLines={1}>{last.team} {innScore(last)}</Text>}>
-      <View style={styles.fullBody}>
-        <ScorecardBody match={match} teams={teams} limitBalls={limitBalls} />
-      </View>
+    <Accordion flush title="Scorecard" open={open} onToggle={(next) => { setOpen(next); if (next) setOpened(true); }} right={<Text style={styles.sum} numberOfLines={1}>{last.team} {innScore(last)}</Text>}>
+      {opened && <ExpandedScorecard match={match} teams={teams} limitBalls={limitBalls} />}
     </Accordion>
   );
 }

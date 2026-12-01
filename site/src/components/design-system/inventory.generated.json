@@ -856,6 +856,7 @@
       "mobile/src/ui/accordion.tsx",
       "mobile/src/ui/bleed.tsx",
       "mobile/src/ui/cricket-icons.tsx",
+      "mobile/src/ui/motion.tsx",
       "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/segmented.tsx",

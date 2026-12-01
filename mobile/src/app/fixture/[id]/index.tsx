@@ -101,8 +101,10 @@ export default function FixturePage() {
   const matchesReady = stats.matchesReady;
   const [gStat, setGStat] = useState("sixes"), [gLine, setGLine] = useState(0.5), [games, setGames] = useState(10), [hit, setHit] = useState(0.6);
   const fmt = f && FORMATS.includes(f.fmt) ? f.fmt : "T20";
-  const teams: [string, number][] = f ? [[f.a, f.a_ix], [f.b, f.b_ix]] : [];
-  const known = teams.filter(([, i]) => i >= 0);
+  const known = useMemo(() => {
+    const teams: [string, number][] = f ? [[f.a, f.a_ix], [f.b, f.b_ix]] : [];
+    return teams.filter(([, i]) => i >= 0);
+  }, [f]);
   const grids = useQuery({
     queryKey: ["fx-grids", id, fmt, gStat, games], enabled: !!store && matchesReady && !!f && f.fmt !== "FC" && tab === "trends",
     queryFn: async () => Promise.all(known.map(async ([name, i]) => ({ name, team: i, g: await collectGrid(store, i, fmt, gStat, games) }))),
