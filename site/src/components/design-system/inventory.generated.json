@@ -557,6 +557,16 @@
     ]
   },
   {
+    "path": "mobile/src/ui/cricket-icons.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "BallIcon",
+      "BatIcon"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "mobile/src/ui/data-table.tsx",
     "platform": "native",
     "route": false,
@@ -830,8 +840,11 @@
     "dependencies": [
       "mobile/src/ui/accordion.tsx",
       "mobile/src/ui/bleed.tsx",
+      "mobile/src/ui/cricket-icons.tsx",
+      "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/segmented.tsx",
+      "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/text.tsx"
     ]
   },
@@ -920,11 +933,13 @@
     "platform": "native",
     "route": false,
     "exports": [
-      "MatchHeader"
+      "MatchHeader",
+      "MatchInfoRow"
     ],
     "dependencies": [
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
+      "mobile/src/ui/cricket-icons.tsx",
       "mobile/src/ui/status-label.tsx",
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/tick.tsx"
@@ -1834,7 +1849,6 @@
     "route": false,
     "exports": [
       "Ball",
-      "INNINGS",
       "LiveBoard",
       "ScorecardAccordion",
       "ScorecardBody"
