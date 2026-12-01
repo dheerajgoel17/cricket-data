@@ -131,3 +131,17 @@ def test_exit_and_shift_posts_are_updates_even_when_they_share_an_x_link():
     assert _is_update("GREENING UP AT 1.43 ENG A BOYS")
     assert _is_update("Shifted all profits on ENG A at 2.4")
     assert not _is_update("SA A LAID AT 1.52\n2 STAKES")
+
+
+def test_a_post_without_a_price_takes_its_sides_price_from_the_attached_board(monkeypatch):
+    from value_bets import tips_ocr
+    from value_bets.tips_poll import _board_odds
+
+    monkeypatch.setattr(tips_ocr, "board_odds", lambda url: {"over": 1.90, "under": 1.75})
+    rows = [{"id": "x", "pick": {"kind": "fancy", "side": "under", "line": 17.5, "action": "back", "odds": 1.85}}]
+    assert _board_odds(rows, "Total sixes under 17.5\n\n18 high line there", "https://example.invalid/p.jpg")[0]["pick"]["odds"] == 1.75
+    rows = [{"id": "x", "pick": {"kind": "fancy", "side": "under", "line": 17.5, "action": "back", "odds": 1.85}}]
+    assert _board_odds(rows, "Total sixes under 17.5 @ 1.80", "https://example.invalid/p.jpg")[0]["pick"]["odds"] == 1.85  # the post's own price wins (read elsewhere)
+    assert _board_odds(rows, "Total sixes under 17.5", "")[0]["pick"]["odds"] == 1.85
+    lay = [{"id": "y", "pick": {"kind": "fancy", "side": "under", "line": 0.5, "action": "lay", "odds": 1.85}}]
+    assert _board_odds(lay, "SA A", "https://example.invalid/p.jpg")[0]["pick"]["odds"] == 1.85

@@ -105,3 +105,17 @@ test("normalizes a parlay as one open tip and validates all legs", () => {
   assert.ok(normalizeIngestTip(body, { ...pick, legs: [first, { ...second, action: "lay" }] }).error);
   assert.ok(normalizeIngestTip(body, { ...pick, legs: [first, { ...second, odds: null }] }).error);
 });
+
+test("dedupeTips: one bet posted on two channels is one tip, keeping the copy with its own price", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "r", kind: "fancy", market: "match_total_sixes", side: "under", line: 17.5, text: "Total sixes under 17.5\n\nEngland vs Australia", match_key: "" };
+  const tg = { ...base, id: "tg:r:1", posted_at: "2026-12-01T18:11:28Z", odds: 1.85 };
+  const x = { ...base, id: "x:1", posted_at: "2026-12-01T18:19:12Z", odds: 1.85, text: "Total sixes under 17.5\n\nEngland vs Australia https://t.co/abc" };
+  assert.deepEqual(dedupeTips([x, tg]).map((t) => t.id), ["tg:r:1"]);
+  assert.deepEqual(dedupeTips([{ ...tg, odds: 1.75 }, x]).map((t) => t.id), ["tg:r:1"]);
+  assert.deepEqual(dedupeTips([tg, { ...x, odds: 1.75 }]).map((t) => t.id), ["x:1"]);
+  const later = { ...x, posted_at: "2026-12-02T08:19:12Z" };
+  assert.equal(dedupeTips([tg, later]).length, 2);                       // a day later is a new bet
+  assert.equal(dedupeTips([tg, { ...x, line: 18.5 }]).length, 2);        // another line is another bet
+  assert.equal(dedupeTips([tg, { ...x, tipster_key: "o" }]).length, 2);  // another tipster is another bet
+});
