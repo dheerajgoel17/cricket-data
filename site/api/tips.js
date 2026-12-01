@@ -30,6 +30,7 @@ function isoOrNull(v) {
 }
 
 function isTip(row) {
+  if (row?.kind === "parlay") return row.status !== "unparseable";
   return ["prop", "fancy"].includes(row?.kind) && ["over", "under"].includes(row.side)
     && Number.isFinite(row.line) && row.status !== "unparseable" && classifyTipIntent(row.text, row) === "tip";
 }
@@ -59,7 +60,7 @@ export async function loadTips(query = {}, client = db()) {
   const limit = clampLimit(query.limit);
   const from = isoOrNull(query.from), to = isoOrNull(query.to);
   const inWindow = (t) => { const at = Date.parse(t.posted_at); return !Number.isFinite(at) || ((!from || at >= Date.parse(from)) && (!to || at < Date.parse(to))); };
-  const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc,id", "kind=in.(prop,fancy)"];
+  const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc,id", "kind=in.(prop,fancy,parlay)"];
   if (query.tipster) qs.push(`tipster_key=eq.${encodeURIComponent(String(query.tipster))}`);
   const status = String(query.status || "");
   const statusFilter = [...CASHOUT_STATUSES, "position_entry"].includes(status)

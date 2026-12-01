@@ -42,3 +42,75 @@ def test_a_telegram_post_that_shares_the_tipsters_own_x_post_with_a_line_of_chat
     assert _own_link(f"{link} Go and check bet there 🤝 If maximum like then will post good parley", "kad75263") == "2121238551350349846"
     assert _own_link(f"{link} Go and check bet there", "someoneelse") == ""
     assert _own_link("Total fours under 46.5 Australia vs England https://x.com/kad75263/status/2121238551350349846", "kad75263") == ""  # the post is a pick itself
+
+
+def test_parlay_is_one_ticket_and_requires_every_leg():
+    from value_bets.tips_poll import _announced_rows
+
+    caption = "Playing this parley\nThree events"
+    text = (caption + "\n1. Karnataka to win @ 1.50\n2. Uttar Pradesh to win @ 1.60\n"
+            "3. Any player to score 50 in first innings yes Assam vs Bengal @ 1.20\nCombined odds: 2.9\n2 units")
+    args = dict(ext_id="tg:example:1", source="telegram", posted_at="2026-11-30T19:02:12Z")
+    assert _announced_rows({}, text=caption, **args) == []
+    assert _announced_rows({}, text=text.replace("@ 1.60", ""), **args) == []
+    assert _announced_rows({}, text="\n".join(text.splitlines()[:4]), **args) == []
+    row, = _announced_rows({}, text=text, **args)
+    assert row["id"] == args["ext_id"]
+    assert row["units"] == 2
+    assert row["pick"]["odds"] == 2.9
+    assert [leg["market"] for leg in row["pick"]["legs"]] == ["match_winner", "match_winner", "first_innings_top_score"]
+    assert row["pick"]["legs"][-1]["line"] == 49.5
+
+
+def test_public_parlay_poll_reads_the_slip_when_preview_photo_fails(monkeypatch):
+    from value_bets import tips_ocr, tips_poll, tips_tg_private, tips_tg_public
+
+    caption = "Playing this parley\nThree good event there\nLast one is any player to score 50 in first innings yes"
+    image = """Karnataka U23 - Jammu And Kashiii...
+@ Karnataka U23
+Winner (Incl. Super Over)
+Assam U23 - Uttar Pradesh U23
+Uttar Pradesh U23
+Winner (Incl. Super Over)
+South Africa A - England Lions
+Yes
+¥)
+1st Innings - Any Player to Scor...
+1.16
+1.27
+1.22"""
+    inline_image = """Karnataka U23 - Jammu And Kashnii... x
+Karnataka U23 1.16
+Winner (Incl. Super Over)
+Assam U23 - Uttar Pradesh U23 x
+gi Uttar Pradesh U23 1.27
+Winner (Incl. Super Over)
+South Africa A - England Lions x
+Yes 1.22
+eA
+1st Innings - Any Player to Scot..."""
+    from value_bets.tips_parse import parse_parlay
+
+    for ocr in (image, inline_image):
+        assert [leg["odds"] for leg in parse_parlay(caption, image=ocr)["legs"]] == [1.16, 1.27, 1.22]
+        assert parse_parlay(caption, image=ocr.replace("1.16", "116")) is None
+        assert parse_parlay(caption, image=ocr + "\nTotal odds: 1.81")["odds"] == 1.81
+    post = {"id": "1", "text": caption, "photo_url": "https://example.test/ticket.jpg", "posted_at": "2026-11-30T19:02:12Z"}
+    monkeypatch.setattr(tips_tg_public, "fetch_public_channel", lambda channel, **kwargs: [post])
+    monkeypatch.setattr(tips_ocr, "ocr_public_photo", lambda url, **kwargs: "")
+
+    def photo(channel, message_id):
+        assert (channel, message_id) == ("example", 1)
+        return inline_image
+
+    monkeypatch.setattr(tips_tg_private, "public_photo_ocr", photo)
+    channel = {"tipster_key": "example", "tg_channel": "example"}
+    (row,), state = tips_poll.collect([channel], {}, avatars=False, telegram_only=True)
+    assert state["tg"]["example"] == 1
+    assert row["id"] == "tg:example:1"
+    assert row["text"] == caption
+    assert row["pick"]["kind"] == "parlay"
+    first, second, third = row["pick"]["legs"]
+    assert (first["team"], first["market"], first["odds"]) == ("Karnataka U23", "match_winner_super_over", 1.16)
+    assert (second["team"], second["match_a"], second["odds"]) == ("Uttar Pradesh U23", "Assam U23", 1.27)
+    assert (third["match_a"], third["match_b"], third["line"], third["odds"]) == ("South Africa A", "England Lions", 49.5, 1.22)

@@ -126,13 +126,28 @@ export function normalizeIngestTip(body, parsed) {
   const match_b = String(body?.match_b || pick?.match_b || "").slice(0, 120);
   const match_key = String(body?.match_key || (match_a && match_b ? `${match_a} vs ${match_b}` : "")).slice(0, 240);
   const start_utc = body?.start_utc ? new Date(body.start_utc).toISOString() : pick?.start_utc || null;
-  const kind = pick?.kind === "prop" || pick?.kind === "fancy" ? pick.kind : "";
+  const kind = ["prop", "fancy", "parlay"].includes(pick?.kind) ? pick.kind : "";
+  let legs;
+  if (kind === "parlay") {
+    if (!Array.isArray(pick.legs) || pick.legs.length < 2 || pick.legs.length > 12 ||
+        !pick.legs.every((leg) => ["prop", "fancy"].includes(leg?.kind) && leg.action !== "lay" &&
+          Number.isFinite(leg.odds) && leg.odds >= 1.01 &&
+          (leg.match_a && leg.match_b || leg.team || leg.player_name || leg.player_id))) {
+      return { error: "parlay requires 2–12 identified back legs with decimal odds" };
+    }
+    legs = pick.legs.map((leg) => normalizeIngestTip({
+      id, source, tipster_key, posted_at, text: leg.text,
+    }, { ...leg, intent: "tip" }).tip);
+    if (legs.some((leg) => leg.status !== "open")) return { error: "invalid parlay leg" };
+    legs = legs.map(({ kind, side, line, team, market, inn, player_id, player_name, stat, match_a, match_b, start_utc, odds, text }) =>
+      ({ kind, side, line, team, market, inn, player_id, player_name, stat, match_a, match_b, start_utc, odds, text }));
+  }
   const side = pick?.side === "over" || pick?.side === "under" ? pick.side : "";
   const line = pick?.line != null && Number.isFinite(Number(pick.line)) ? Number(pick.line) : null;
-  const action = pick?.action === "lay" || body?.action === "lay" ? "lay" : "back";
+  const action = !legs && (pick?.action === "lay" || body?.action === "lay") ? "lay" : "back";
   const unitsRaw = pick?.units != null ? Number(pick.units) : body?.units != null ? Number(body.units) : 1;
   const units = Number.isFinite(unitsRaw) && unitsRaw > 0 ? Math.round(unitsRaw * 10000) / 10000 : 1;
-  const status = kind && side && line != null ? "open" : "unparseable";
+  const status = legs || (kind && side && line != null) ? "open" : "unparseable";
   const parent_id = body?.parent_id ? String(body.parent_id).slice(0, 200) : null;
   return {
     tip: {
@@ -156,7 +171,10 @@ export function normalizeIngestTip(body, parsed) {
       team: String(pick?.team || "").slice(0, 120),
       inn: Number.isFinite(Number(pick?.inn)) ? Number(pick.inn) : 0,
       market: String(pick?.market || "").slice(0, 120),
+      ...(legs ? { legs } : {}),
       odds: (() => {
+        if (legs) return Number.isFinite(pick.odds) && pick.odds >= 1.01
+          ? pick.odds : Number(legs.reduce((odds, leg) => odds * leg.odds, 1).toPrecision(15));
         const raw = pick?.odds != null ? Number(pick.odds) : body?.odds != null ? Number(body.odds) : 1.85;
         return Number.isFinite(raw) && raw >= 1.01 ? raw : 1.85;
       })(),

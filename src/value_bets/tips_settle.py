@@ -12,6 +12,7 @@ import urllib.request
 import zipfile
 from collections import defaultdict
 from datetime import date, timedelta
+from math import prod
 from pathlib import Path
 from typing import Any
 
@@ -421,6 +422,8 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
         return (None, True) if m.get("dls") else (innings[0]["runs"], False)
     if not qualifies(m):
         return None, True
+    if stat == "first_innings_top_score":
+        return max((b["r"] for b in innings[0].get("bat", {}).values()), default=None), False
     if stat == "first_innings_runs_premium":
         return innings[0]["runs"], False
     if stat == "runs":
@@ -621,10 +624,13 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
                 official = _official_overs(mine, i["runs"], score["bpo"])
                 i["ov"], i["slack"] = (official, 0) if official and len(official) == len(t["ov"]) else (t["ov"], slack)
                 i["fow"] = _fow_from_rows(mine)
+                i["bat"] = t["bat"]
                 i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
         if score["fmt"] != 2 and m.get("players"):
             batters = [p for p in m["players"] if archive.team_key(p.get("team")) == archive.team_key(team)]
             if batters and sum(int(p.get("balls") or 0) for p in batters) >= i["balls"]:
+                i.setdefault("bat", {n: {"r": int(p["runs"])} for n, p in enumerate(batters)
+                                     if str(p.get("runs", "")).isdigit()})
                 i.update(f4=sum(int(p.get("fours") or 0) for p in batters), f6=sum(int(p.get("sixes") or 0) for p in batters))
         tape_f4, tape_f6 = i.pop("_f4", None), i.pop("_f6", None)
         if i.get("f4") is None and tape_f4 is not None:  # the players' rows are the official count; the ball tape fills in when they are missing
@@ -659,7 +665,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
     value, voided, resolved = None, False, {}
     mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|six_hitters|dismissals|overs|impact_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     total_market = mtotal[1] if mtotal else None
-    if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium"):
+    if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium", "first_innings_top_score"):
         total_market = tip["market"]
     hits = _matches(tip, matches, index, team, player, pid) if team else []
     if total_market:
@@ -673,15 +679,16 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if all(o and o["status"] == outs[0]["status"] and o["status"] != "void" for o in outs):
             return {k: v for k, v in outs[0].items() if k not in ("match_key", "match_a", "match_b", "start_utc")}
         return None
-    wmarket = str(tip.get("market") or "") if tip["kind"] == "fancy" and tip.get("market") in ("match_winner", "match_draw") else ""
+    wmarket = str(tip.get("market") or "") if tip["kind"] == "fancy" and tip.get("market") in ("match_winner", "match_winner_super_over", "match_draw") else ""
     if wmarket:
-        hits = _matches(tip, matches, index, tip.get("team") or "", "", "") if wmarket == "match_winner" else \
+        winner_market = wmarket != "match_draw"
+        hits = _matches(tip, matches, index, tip.get("team") or "", "", "") if winner_market else \
             (_matches(tip, matches, index, "", "", "") if tip.get("match_a") and tip.get("match_b") else _draw_matches(tip, matches))
-        if wmarket == "match_winner" and len(pair := _draw_matches(tip, matches)) == 1:
+        if winner_market and len(pair := _draw_matches(tip, matches)) == 1:
             m = pair[0][0]
             if side := _team_match(tip.get("team") or "", (m["team_a"], m["team_b"]), m.get("gender") == "female", prefix=True):
                 hits = [(m, side, None)]
-        if wmarket == "match_winner":  # a code like AUS carries no women's tag unless the channel wrote one
+        if winner_market:  # a code like AUS carries no women's tag unless the channel wrote one
             team_w = bool(_WOMEN.search(tip.get("team") or "") or re.fullmatch(r"(?:[A-Z]{2,4})W", tip.get("team") or "") and (tip.get("team") or "")[:-1] in _NATIONAL)  # PAKW
             same_gender = [h for h in hits if team_w == (h[0].get("gender") == "female")]
             full_name = len(tip.get("team") or "") >= 6 and not team_w  # RENEGADES is a whole name, so a women's match it alone fits is that match (a short code like AUS stays the men's)
@@ -690,6 +697,13 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             winners = {archive.team_key(h[0].get("winner")) for h in hits}
             if len(winners) == 1:
                 hits = hits[:1]
+        if wmarket == "match_winner_super_over":
+            age = re.search(r"\bU(\d{2})\b", tip.get("team") or "", re.I)
+            if age:
+                age_tag = rf"\b(?:U|Under)[ -]?{age[1]}\b"
+                hits = [hit for hit in hits if re.search(age_tag, hit[1] or "", re.I) or re.search(age_tag, hit[0].get("event") or "", re.I)]
+            if len(hits) != 1 or hits[0][0].get("result") == "tie":
+                return None  # A unique fixture and a verified winner are required.
         tied = len(hits) == 1 and wmarket == "match_winner" and hits[0][0].get("result") == "tie" and (
             hits[0][0].get("match_type") in _TWO_WAY_FORMATS
         )
@@ -794,12 +808,36 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             "settled_at": now_utc().isoformat()}
 
 
+def settle_parlay(tip: dict, index: list[dict], matches: list[dict], *, scorecard=None) -> dict | None:
+    legs = tip.get("legs") or []
+    if len(legs) < 2:
+        return None
+    results = [settle_one({**leg, "posted_at": tip["posted_at"]}, index, matches, scorecard=scorecard) for leg in legs]
+    statuses = [result["status"] if result else "open" for result in results]
+    odds = tip["odds"]
+    if "lost" in statuses:
+        status = "lost"
+    elif "open" in statuses:
+        return None
+    elif "won" in statuses:
+        status = "won"
+        # A quoted price may include a boost. A reduced ticket uses the remaining leg prices.
+        if any(leg_status != "won" for leg_status in statuses):
+            odds = prod(leg["odds"] for leg, leg_status in zip(legs, statuses, strict=True) if leg_status == "won")
+    else:
+        status = "push" if "push" in statuses else "void"
+    return {"status": status, "pnl_u": tip_pnl_u(status, odds, units=tip["units"]),
+            "settled_at": now_utc().isoformat()}
+
+
 def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Path, base_zip: Path | None = None, *, cashouts=frozenset()):
     if not open_tips:
         return
     index = ledger._archive_index(archive_root)
     store = Store(data_root)
-    days = set().union(*(_match_days(tip) | _match_days(tip, ahead=True) | _test_days(tip) for tip in open_tips))
+    selections = [{**leg, "posted_at": tip["posted_at"]} for tip in open_tips
+                  for leg in (tip.get("legs") if tip.get("kind") == "parlay" else [tip]) or []]
+    days = set().union(*(_match_days(tip) | _match_days(tip, ahead=True) | _test_days(tip) for tip in selections))
     months = {d[:7] for d in days}
     matches = [m for m in pending_provisional(store) if m["date"] in days]
     players = defaultdict(list)
@@ -825,7 +863,9 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
 
     try:
         for tip in open_tips:
-            if patch := settle_one(tip, index, matches, scorecard=scorecard, cashout=tip["id"] in cashouts):
+            patch = (settle_parlay(tip, index, matches, scorecard=scorecard) if tip.get("kind") == "parlay"
+                     else settle_one(tip, index, matches, scorecard=scorecard, cashout=tip["id"] in cashouts))
+            if patch:
                 yield tip["id"], patch
     finally:
         if base:

@@ -161,8 +161,10 @@ export async function ingestTips(items, db = sb()) {
     "tipster_key", "ignore-duplicates");
   // Keep tip batches small enough for PostgREST + Worker CPU; still 2 subrequests total for a typical poll.
   const TIP_BATCH = 40;
-  for (let i = 0; i < tips.length; i += TIP_BATCH) {
-    await upsertRows(db, "tips", tips.slice(i, i + TIP_BATCH), "id", "ignore-duplicates");
+  for (const group of [tips.filter((tip) => !tip.legs), tips.filter((tip) => tip.legs)]) {
+    for (let i = 0; i < group.length; i += TIP_BATCH) {
+      await upsertRows(db, "tips", group.slice(i, i + TIP_BATCH), "id", "ignore-duplicates");
+    }
   }
   const unresolved = [];
   for (const update of cashouts.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {

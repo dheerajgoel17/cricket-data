@@ -4,6 +4,7 @@
 const STAT = { runs: "runs", fours: "fours", sixes: "sixes", wickets: "wickets", runs_conceded: "runs conceded", balls: "balls", balls_bowled: "balls bowled", catches: "catches" };
 const TEAM_STAT = { team_total_runs: "runs", team_total_fours: "fours", team_total_sixes: "sixes" };
 const MATCH = {
+  first_innings_top_score: "First innings highest batter score",
   match_total_boundaries: "Match boundaries",
   match_total_fours: "Match fours",
   match_total_sixes: "Match sixes",
@@ -22,11 +23,13 @@ const num = (n) => (Number.isInteger(n) ? String(n) : String(+n.toFixed(2)));
 
 /** The pick as one short line, or null when the tip has no readable pick (the card then shows the post's text). */
 export function tipTitle(t) {
+  if (t?.kind === "parlay") return t.legs?.length ? `${t.legs?.length}-leg parlay` : "Parlay";
   if (!t || t.line == null || !t.side) return null;
   const end = `${t.side} ${num(Number(t.line))}`;
   if (t.kind === "prop") return upper(`${t.player_name || "Player"} ${end}${t.stat ? ` ${STAT[t.stat] || t.stat}` : ""}`);
   if (t.kind !== "fancy") return null;
   const market = String(t.market || "");
+  if (market === "match_winner_super_over") return `${t.team || "Team"} to win (incl. Super Over)`;
   if (market === "match_winner") return `${t.team || "Team"} to win`;
   if (market === "match_draw") return "Draw";
   if (MATCH[market]) return `${MATCH[market]} ${end}`;
@@ -47,6 +50,7 @@ const NOISE = /\s*(?:\bbet\s+)?available\s+at\b.*$/i;
  * screen text or when it only repeats the title. At most 90 characters.
  */
 export function tipPosted(t) {
+  if (t?.kind === "parlay" && t.legs?.length) return t.legs.map(tipTitle).filter(Boolean).join(" · ");
   const raw = String(t?.text || "");
   if (!raw || /select match|show details|stakes\s+(?:total|\d)|\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost)/i.test(raw)) return "";
   const head = raw.split(/\n\s*(?:available at\b|bet available|#)/i)[0];

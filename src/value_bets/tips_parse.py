@@ -486,6 +486,101 @@ def tip_id_twitter(status_id: int | str) -> str:
     return f"x:{status_id}"
 
 
+_PARLAY_HEADING = re.compile(r"^\s*(?:playing this\s+)?(?:\d+[ -]leg\s+)?(?:parlay|parley|accumulator)\b", re.I)
+_PARLAY_ODDS = re.compile(r"^\s*(?:total|combined|parlay) odds\s*:?\s*(\d+(?:\.\d+)?)\s*$", re.M | re.I)
+_PARLAY_LEG = re.compile(r"^\s*(?:[•●]|\d+[.)])\s*(.+)$")
+_PARLAY_WINNER = re.compile(r"^(?:back\s+)?([A-Za-z][A-Za-z .&'-]{1,39}?)\s+(?:to win|match winner)\s*(?:@|at\b|odds\b)", re.I)
+_FIRST_INNINGS_SCORE = re.compile(r"^any player to score (\d{1,3}) in (?:the )?first innings (yes|no)\b", re.I)
+
+
+def is_parlay_post(text: str) -> bool:
+    return bool(_PARLAY_HEADING.match(text))
+
+
+def _parlay_slip_legs(caption: str, image: str) -> list[dict[str, Any]]:
+    """Read decimal prices beside the selections or in a separate OCR column."""
+    price_pattern = r"[1-9]\d*\.\d{2}"
+    rows = [line.strip() for line in image.splitlines() if line.strip() and not _PARLAY_ODDS.fullmatch(line)]
+    odds, labels, inline = [], [], []
+    for line in rows:
+        if re.fullmatch(price_pattern, line):
+            odds.append(float(line))
+        elif price := re.fullmatch(rf"(.+?)\s+({price_pattern})", line):
+            inline.append(len(labels))
+            labels.append(price[1])
+            odds.append(float(price[2]))
+        elif not re.fullmatch(r"[^A-Za-z0-9]*[A-Za-z]{0,2}[^A-Za-z0-9]*", line):
+            labels.append(line)
+    if not 2 <= len(odds) <= 12 or len(labels) != 3 * len(odds) or any(price < 1.01 for price in odds):
+        return []
+    if inline and inline != list(range(1, len(labels), 3)):
+        return []
+    legs = []
+    for n, price in enumerate(odds):
+        fixture, selection, market = labels[3*n:3*n+3]
+        fixture = re.sub(r"\s+x$", "", fixture, flags=re.I)
+        selection = _clean(selection)
+        sides = re.fullmatch(r"([A-Za-z][A-Za-z0-9 .&'-]+?)\s+[-–—]\s+([A-Za-z][A-Za-z0-9 .&'-]+)", fixture)
+        if not sides:
+            return []
+        pick = {"kind": "fancy", "line": 0.5, "side": "over", "odds": price, "text": f"{selection} {market}"}
+        if re.fullmatch(r"Winner \(Incl\. Super Over\)", market, re.I):
+            selected = [side for side in sides.groups() if re.search(rf"\b{re.escape(side)}$", selection, re.I)]
+            if len(selected) != 1:
+                return []
+            pick.update(market="match_winner_super_over", team=selected[0], text=f"{selected[0]} {market}")
+            if not fixture.endswith("..."):
+                pick.update(match_a=sides[1], match_b=sides[2])
+        elif re.match(r"1st Innings\s*-\s*Any Player to Sco", market, re.I):
+            score = re.search(r"any player to score (\d{1,3}) in (?:the )?first innings (yes|no)\b", caption, re.I)
+            if not score or not re.search(rf"\b{score[2]}$", selection, re.I) or fixture.endswith("...") or n != len(odds) - 1:
+                return []
+            pick.update(market="first_innings_top_score", line=int(score[1]) - 0.5,
+                        side="over" if score[2].lower() == "yes" else "under", match_a=sides[1], match_b=sides[2])
+        else:
+            return []
+        legs.append(pick)
+    return legs
+
+
+def parse_parlay(text: str, *, image: str = "") -> dict[str, Any] | None:
+    """Read one announced ticket. Every leg needs an explicit price and identifiable selection."""
+    if not is_parlay_post(text) or is_personal_slip(text) or _RECAP.search(_tip_caption(text)):
+        return None
+    legs = []
+    for line in text.splitlines()[1:]:
+        match = _PARLAY_LEG.match(line)
+        if not match:
+            continue
+        selection = match[1]
+        odds = _extract_odds(selection)
+        pick = parse_tip_text(selection)
+        if not pick and (winner := _PARLAY_WINNER.match(selection)):
+            pick = {"kind": "fancy", "market": "match_winner", "team": _clean(winner[1]),
+                    "line": 0.5, "side": "over", "intent": "tip"}
+        if score := _FIRST_INNINGS_SCORE.match(selection):
+            fixture = re.split(r"@|\bodds\b|\bat\s+\d", selection, maxsplit=1, flags=re.I)[0]
+            sides = _VS.search(fixture[score.end():].strip(" -–—"))
+            pick = {"kind": "fancy", "market": "first_innings_top_score", "line": int(score[1]) - 0.5,
+                    "side": "over" if score[2].lower() == "yes" else "under", "intent": "tip",
+                    "match_a": _clean(sides[1]), "match_b": _clean(sides[2])} if sides else None
+        if not (odds and pick and pick.get("intent") == "tip" and pick.get("action") != "lay"
+                and (pick.get("team") or pick.get("player_name") or pick.get("match_a") and pick.get("match_b"))):
+            return None
+        legs.append({**pick, "odds": odds, "text": selection})
+    legs = legs or _parlay_slip_legs(text, image)
+    if not 2 <= len(legs) <= 12:
+        return None
+    count = re.search(r"\b(\d+|two|three|four|five|six|seven|eight|nine|ten)[ -]+(?:good[ -]+)?(?:legs?|events?)\b", text, re.I)
+    if count and (int(count[1]) if count[1].isdigit() else _WORD_NUM[count[1].lower()]) != len(legs):
+        return None
+    quoted = {float(price) for price in _PARLAY_ODDS.findall(text + "\n" + image)}
+    if len(quoted) > 1 or any(price < 1.01 for price in quoted):
+        return None
+    return {"kind": "parlay", "legs": legs, "intent": "tip", "units": _extract_units(text),
+            **({"odds": quoted.pop()} if quoted else {})}
+
+
 def announced_bundle(text: str) -> list[dict[str, Any]]:
     """Explicit bullet picks in a pre-match post. A paired team run line is batting-first only."""
     if _SLIP.search(_tip_caption(text)) and not is_personal_slip(text):

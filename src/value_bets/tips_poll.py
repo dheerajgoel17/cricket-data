@@ -176,7 +176,7 @@ def _payload(
     # Only structured tips are ingested. Result-only / personal win posts are skipped.
     if intent != "tip":
         return None
-    if not pick or pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None:
+    if not pick or (pick.get("kind") != "parlay" and (pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None)):
         return None
     from . import tips_avatar
 
@@ -229,7 +229,11 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
     return [r for r in rows if not (r.get("pick") and _pick_key(r) in seen)]
 
 
-def _announced_rows(tipster: dict, *, ext_id: str, text: str, **kwargs) -> list[dict]:
+def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", **kwargs) -> list[dict]:
+    if tips_parse.is_parlay_post(text):
+        pick = tips_parse.parse_parlay(text, image=image)
+        row = _payload(tipster, ext_id=ext_id, text=text, announced_pick=pick, **kwargs) if pick else None
+        return [row] if row else []
     picks = tips_parse.announced_bundle(text)
     if not picks:
         row = _payload(tipster, ext_id=ext_id, text=text, **kwargs)
@@ -344,7 +348,14 @@ def collect(
                     continue
                 shared[ext_id] = tips_parse.tip_id_twitter(status_id)
                 ext_id = shared[ext_id]
-            if p.get("photo_url") and (parsed := tips_parse.parse_tip_text(caption)) and parsed.get("market") == "runline":
+            image = ""
+            if p.get("photo_url") and tips_parse.is_parlay_post(caption):
+                from . import tips_ocr
+
+                image = tips_ocr.ocr_public_photo(p["photo_url"], psm=3, preserve_lines=True)
+                if not tips_parse.parse_parlay(caption, image=image):
+                    image = tips_tg_private.public_photo_ocr(chan, mid)
+            elif p.get("photo_url") and (parsed := tips_parse.parse_tip_text(caption)) and parsed.get("market") == "runline":
                 from . import tips_ocr
 
                 caption = tips_ocr.market_context(caption, tips_ocr.ocr_public_photo(p["photo_url"]), parsed["line"])
@@ -353,11 +364,14 @@ def collect(
                 source="telegram",
                 ext_id=ext_id,
                 text=caption,
+                image=image,
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 avatar=face,
                 parent_id=shared.get(parent, parent),
             )
+            if not rows and tips_parse.is_parlay_post(caption):
+                stats["unreadable_parlays"] = stats.get("unreadable_parlays", 0) + 1
             if audit_posts is not None:
                 audit_posts.append((t["tipster_key"], audit_body, any(r.get("pick") for r in rows), tips_parse.tip_id_telegram(chan, mid)))
             if not status_id or all(r.get("pick") for r in rows):

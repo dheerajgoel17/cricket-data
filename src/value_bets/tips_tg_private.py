@@ -217,3 +217,29 @@ def fetch_private_channels(
             diagnostics["session"] = "missing_configuration"
         return []
     return asyncio.run(_fetch_async(channels, cursors or {}, since=since, until=until, diagnostics=diagnostics, avatars=avatars, audit=audit, media=media))
+
+
+
+def public_photo_ocr(channel: str, message_id: int) -> str:
+    """Use the configured Telegram session when the public preview image is unavailable."""
+    if not session_ready():
+        return ""
+
+    async def read() -> str:
+        from telethon import TelegramClient
+        from telethon.sessions import StringSession
+
+        from .tips_ocr import ocr_telethon_message
+
+        async with TelegramClient(StringSession(os.environ["TIPS_TG_SESSION"]), int(os.environ["TIPS_TG_API_ID"]),
+                                  os.environ["TIPS_TG_API_HASH"], request_retries=0, connection_retries=0) as client:
+            message = await client.get_messages(channel, ids=message_id)
+            return await ocr_telethon_message(client, message, preserve_lines=True) if getattr(message, "photo", None) else ""
+
+    async def timed_read() -> str:
+        return await asyncio.wait_for(read(), timeout=20)
+
+    try:
+        return asyncio.run(timed_read())
+    except Exception:
+        return ""

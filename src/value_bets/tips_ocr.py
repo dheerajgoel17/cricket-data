@@ -8,7 +8,7 @@ import urllib.request
 from typing import Any
 
 
-def ocr_image_bytes(data: bytes, *, lang: str = "eng", psm: int = 3) -> str:
+def ocr_image_bytes(data: bytes, *, lang: str = "eng", psm: int = 3, preserve_lines: bool = False) -> str:
     """Return OCR text or empty string. Never raises to the poller."""
     if not data:
         return ""
@@ -22,7 +22,7 @@ def ocr_image_bytes(data: bytes, *, lang: str = "eng", psm: int = 3) -> str:
         if img.mode not in ("RGB", "L"):
             img = img.convert("RGB")
         text = pytesseract.image_to_string(img, lang=lang, config=f"--psm {psm}", timeout=15) or ""
-        return " ".join(text.split())
+        return text.strip() if preserve_lines else " ".join(text.split())
     except Exception:
         return ""
 
@@ -50,7 +50,7 @@ def market_context(text: str, ocr: str, line: float) -> str:
     return f"{text.rstrip()}\nImage market: {scope} innings - {team} total"
 
 
-def ocr_public_photo(url: str) -> str:
+def ocr_public_photo(url: str, *, psm: int = 6, preserve_lines: bool = False) -> str:
     if urllib.parse.urlsplit(url).scheme != "https":
         return ""
     limit = 5 * 1024 * 1024
@@ -61,10 +61,10 @@ def ocr_public_photo(url: str) -> str:
             data = response.read(limit + 1)
     except (OSError, ValueError):
         return ""
-    return ocr_image_bytes(data, psm=6) if len(data) <= limit else ""
+    return ocr_image_bytes(data, psm=psm, preserve_lines=preserve_lines) if len(data) <= limit else ""
 
 
-async def ocr_telethon_message(client: Any, msg: Any, *, psm: int = 3, sink: list | None = None) -> str:
+async def ocr_telethon_message(client: Any, msg: Any, *, psm: int = 3, sink: list | None = None, preserve_lines: bool = False) -> str:
     """Download photo (if any) from a Telethon message and OCR it. ``sink`` receives the raw bytes."""
     photo = getattr(msg, "photo", None)
     if not photo:
@@ -74,6 +74,6 @@ async def ocr_telethon_message(client: Any, msg: Any, *, psm: int = 3, sink: lis
         await client.download_media(msg, file=buf)
         if sink is not None:
             sink.append(buf.getvalue())
-        return ocr_image_bytes(buf.getvalue(), psm=psm)
+        return ocr_image_bytes(buf.getvalue(), psm=psm, preserve_lines=preserve_lines)
     except Exception:
         return ""
