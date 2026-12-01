@@ -527,3 +527,34 @@ def test_dismissals_count_every_wicket_of_the_match():
     score = card(innings("North Stars", 150, wkts=8), innings("South", 100, wkts=6))
     assert settle_one(tip, [], [MATCH], scorecard=lambda _: score)["status"] == "won"
     assert settle_one({**tip, "line": 14.5}, [], [MATCH], scorecard=lambda _: score)["status"] == "lost"
+
+
+def test_parlay_books_one_stake_and_reprices_neutral_legs(monkeypatch):
+    from value_bets import tips_settle
+
+    def grade(leg, *args, **kwargs):
+        return {"status": leg["test_status"]} if leg["test_status"] else None
+
+    monkeypatch.setattr(tips_settle, "settle_one", grade)
+    ticket = {"posted_at": "2026-12-01T00:00:00Z", "units": 2, "odds": 3.2}
+
+    def result(*statuses):
+        legs = [{"odds": price, "test_status": status} for price, status in zip((1.5, 2), statuses, strict=True)]
+        patch = tips_settle.settle_parlay({**ticket, "legs": legs}, [], [])
+        return (patch["status"], patch["pnl_u"]) if patch else None
+
+    assert result("won", "won") == ("won", 4.4)
+    assert result("won", "void") == ("won", 1.0)
+    assert result("push", "void") == ("push", 0.0)
+    assert result("void", "void") == ("void", 0.0)
+    assert result("lost", None) == ("lost", -2.0)
+    assert result("won", None) is None
+
+
+def test_first_innings_top_score_uses_only_first_innings():
+    from value_bets.tips_settle import _match_total
+
+    score = {"fmt": 2, "res": 0, "innings": [{"bat": {"a": {"r": 49}, "b": {"r": 50}}}, {"bat": {"c": {"r": 90}}}]}
+    assert _match_total(score, "first_innings_top_score", 49.5) == (50, False)
+    score["innings"][0].pop("bat")
+    assert _match_total(score, "first_innings_top_score", 49.5) == (None, False)

@@ -176,7 +176,7 @@ def _payload(
     # Only structured tips are ingested. Result-only / personal win posts are skipped.
     if intent != "tip":
         return None
-    if not pick or pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None:
+    if not pick or (pick.get("kind") != "parlay" and (pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None)):
         return None
     from . import tips_avatar
 
@@ -230,6 +230,10 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 
 
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, **kwargs) -> list[dict]:
+    if tips_parse.is_parlay_post(text):
+        pick = tips_parse.parse_parlay(text)
+        row = _payload(tipster, ext_id=ext_id, text=text, announced_pick=pick, **kwargs) if pick else None
+        return [row] if row else []
     picks = tips_parse.announced_bundle(text)
     if not picks:
         row = _payload(tipster, ext_id=ext_id, text=text, **kwargs)
@@ -344,7 +348,11 @@ def collect(
                     continue
                 shared[ext_id] = tips_parse.tip_id_twitter(status_id)
                 ext_id = shared[ext_id]
-            if p.get("photo_url") and (parsed := tips_parse.parse_tip_text(caption)) and parsed.get("market") == "runline":
+            if p.get("photo_url") and tips_parse.is_parlay_post(caption):
+                from . import tips_ocr
+
+                caption = tips_ocr.merge_caption_ocr(caption, tips_ocr.ocr_public_photo(p["photo_url"], preserve_lines=True))
+            elif p.get("photo_url") and (parsed := tips_parse.parse_tip_text(caption)) and parsed.get("market") == "runline":
                 from . import tips_ocr
 
                 caption = tips_ocr.market_context(caption, tips_ocr.ocr_public_photo(p["photo_url"]), parsed["line"])
@@ -358,6 +366,8 @@ def collect(
                 avatar=face,
                 parent_id=shared.get(parent, parent),
             )
+            if not rows and tips_parse.is_parlay_post(caption):
+                stats["unreadable_parlays"] = stats.get("unreadable_parlays", 0) + 1
             if audit_posts is not None:
                 audit_posts.append((t["tipster_key"], audit_body, any(r.get("pick") for r in rows), tips_parse.tip_id_telegram(chan, mid)))
             if not status_id or all(r.get("pick") for r in rows):

@@ -86,3 +86,19 @@ test("tipster aggregates", () => {
   assert.equal(a.settled, 2);
   assert.equal(a.pnl_u, -0.1);
 });
+
+test("normalizes a parlay as one open tip and validates all legs", () => {
+  const body = { id: "tg:test:1", source: "telegram", tipster_key: "test", posted_at: "2026-12-01T00:00:00Z" };
+  const first = { kind: "fancy", market: "match_winner", side: "over", line: 0.5, odds: 1.5, team: "Team A" };
+  const second = { ...first, team: "Team B", odds: 2 };
+  const pick = { kind: "parlay", intent: "tip", units: 2, legs: [first, second] };
+  const { tip } = normalizeIngestTip(body, pick);
+  assert.equal(tip.kind, "parlay");
+  assert.equal(tip.status, "open");
+  assert.equal(tip.units, 2);
+  assert.equal(tip.odds, 3);
+  assert.equal(tip.line, null);
+  assert.equal(tip.legs.length, 2);
+  assert.ok(normalizeIngestTip(body, { ...pick, legs: [first, { ...second, action: "lay" }] }).error);
+  assert.ok(normalizeIngestTip(body, { ...pick, legs: [first, { ...second, odds: null }] }).error);
+});

@@ -42,3 +42,21 @@ def test_a_telegram_post_that_shares_the_tipsters_own_x_post_with_a_line_of_chat
     assert _own_link(f"{link} Go and check bet there 🤝 If maximum like then will post good parley", "kad75263") == "2121238551350349846"
     assert _own_link(f"{link} Go and check bet there", "someoneelse") == ""
     assert _own_link("Total fours under 46.5 Australia vs England https://x.com/kad75263/status/2121238551350349846", "kad75263") == ""  # the post is a pick itself
+
+
+def test_parlay_is_one_ticket_and_requires_every_leg():
+    from value_bets.tips_poll import _announced_rows
+
+    caption = "Playing this parley\nThree events"
+    text = (caption + "\n1. Karnataka to win @ 1.50\n2. Uttar Pradesh to win @ 1.60\n"
+            "3. Any player to score 50 in first innings yes Assam vs Bengal @ 1.20\nCombined odds: 2.9\n2 units")
+    args = dict(ext_id="tg:example:1", source="telegram", posted_at="2026-11-30T19:02:12Z")
+    assert _announced_rows({}, text=caption, **args) == []
+    assert _announced_rows({}, text=text.replace("@ 1.60", ""), **args) == []
+    assert _announced_rows({}, text="\n".join(text.splitlines()[:4]), **args) == []
+    row, = _announced_rows({}, text=text, **args)
+    assert row["id"] == args["ext_id"]
+    assert row["units"] == 2
+    assert row["pick"]["odds"] == 2.9
+    assert [leg["market"] for leg in row["pick"]["legs"]] == ["match_winner", "match_winner", "first_innings_top_score"]
+    assert row["pick"]["legs"][-1]["line"] == 49.5
