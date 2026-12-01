@@ -1,0 +1,47 @@
+name: X source probe
+
+# One-off: which free X timeline sources answer from GitHub's servers. Delete once a source is chosen.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/x-probe.yml"
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Try each source for one public account
+        run: |
+          python3 - <<'PY'
+          import datetime, re, urllib.request
+          H = "CricketRahul7"
+          URLS = [
+              "https://fxtwitter.com/{h}/feed.xml",
+              "https://fixupx.com/{h}/feed.xml",
+              "https://vxtwitter.com/{h}/feed.xml",
+              "https://nitter.net/{h}/rss",
+              "https://xcancel.com/{h}/rss",
+              "https://nitter.poast.org/{h}/rss",
+              "https://nitter.privacydev.net/{h}/rss",
+              "https://nitter.mie.foundation/{h}/rss",
+              "https://rsshub.app/twitter/user/{h}",
+              "https://rss-bridge.org/bridge01/?action=display&bridge=TwitterBridge&context=By+username&u={h}&format=Atom",
+              "https://syndication.twitter.com/srv/timeline-profile/screen-name/{h}",
+              "https://cdn.syndication.twimg.com/timeline/profile?screen_name={h}&suppress_response_codes=true",
+          ]
+          for tpl in URLS:
+              url = tpl.format(h=H)
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "*/*"})
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as r:
+                      body = r.read().decode("utf-8", "replace"); code = r.status
+              except Exception as e:
+                  code = getattr(e, "code", type(e).__name__); body = ""
+              ids = sorted({int(x) for x in re.findall(r"/status/(\d{15,22})", body)})
+              newest = ""
+              if ids:
+                  newest = datetime.datetime.fromtimestamp(((ids[-1] >> 22) + 1288834974657) / 1000, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")
+              print(f"{str(code):<8} {len(body):>7}B posts={len(ids):<3} newest={newest or '-':<16} {tpl.split('/')[2]}")
+          PY
