@@ -487,6 +487,7 @@ def tip_id_twitter(status_id: int | str) -> str:
 
 
 _PARLAY_HEADING = re.compile(r"^\s*(?:playing this\s+)?(?:\d+[ -]leg\s+)?(?:parlay|parley|accumulator)\b", re.I)
+_PARLAY_ODDS = re.compile(r"^\s*(?:total|combined|parlay) odds\s*:?\s*(\d+(?:\.\d+)?)\s*$", re.M | re.I)
 _PARLAY_LEG = re.compile(r"^\s*(?:[•●]|\d+[.)])\s*(.+)$")
 _PARLAY_WINNER = re.compile(r"^(?:back\s+)?([A-Za-z][A-Za-z .&'-]{1,39}?)\s+(?:to win|match winner)\s*(?:@|at\b|odds\b)", re.I)
 _FIRST_INNINGS_SCORE = re.compile(r"^any player to score (\d{1,3}) in (?:the )?first innings (yes|no)\b", re.I)
@@ -499,7 +500,7 @@ def is_parlay_post(text: str) -> bool:
 def _parlay_slip_legs(caption: str, image: str) -> list[dict[str, Any]]:
     """Read decimal prices beside the selections or in a separate OCR column."""
     price_pattern = r"[1-9]\d*\.\d{2}"
-    rows = [line.strip() for line in image.splitlines() if line.strip()]
+    rows = [line.strip() for line in image.splitlines() if line.strip() and not _PARLAY_ODDS.fullmatch(line)]
     odds, labels, inline = [], [], []
     for line in rows:
         if re.fullmatch(price_pattern, line):
@@ -573,9 +574,11 @@ def parse_parlay(text: str, *, image: str = "") -> dict[str, Any] | None:
     count = re.search(r"\b(\d+|two|three|four|five|six|seven|eight|nine|ten)[ -]+(?:good[ -]+)?(?:legs?|events?)\b", text, re.I)
     if count and (int(count[1]) if count[1].isdigit() else _WORD_NUM[count[1].lower()]) != len(legs):
         return None
-    combined = re.search(r"^\s*(?:total|combined|parlay) odds\s*:?\s*(\d+(?:\.\d+)?)\s*$", text, re.M | re.I)
+    quoted = {float(price) for price in _PARLAY_ODDS.findall(text + "\n" + image)}
+    if len(quoted) > 1 or any(price < 1.01 for price in quoted):
+        return None
     return {"kind": "parlay", "legs": legs, "intent": "tip", "units": _extract_units(text),
-            **({"odds": float(combined[1])} if combined else {})}
+            **({"odds": quoted.pop()} if quoted else {})}
 
 
 def announced_bundle(text: str) -> list[dict[str, Any]]:

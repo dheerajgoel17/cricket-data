@@ -94,6 +94,7 @@ eA
     for ocr in (image, inline_image):
         assert [leg["odds"] for leg in parse_parlay(caption, image=ocr)["legs"]] == [1.16, 1.27, 1.22]
         assert parse_parlay(caption, image=ocr.replace("1.16", "116")) is None
+        assert parse_parlay(caption, image=ocr + "\nTotal odds: 1.81")["odds"] == 1.81
     post = {"id": "1", "text": caption, "photo_url": "https://example.test/ticket.jpg", "posted_at": "2026-11-30T19:02:12Z"}
     monkeypatch.setattr(tips_tg_public, "fetch_public_channel", lambda channel, **kwargs: [post])
     monkeypatch.setattr(tips_ocr, "ocr_public_photo", lambda url, **kwargs: "")
