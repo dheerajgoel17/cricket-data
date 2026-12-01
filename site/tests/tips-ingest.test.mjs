@@ -185,3 +185,25 @@ test("a profit shift opens a back staked with the profit its trade booked", asyn
     global.fetch = original;
   }
 });
+
+test("an exit that spells the entry's own side differently still closes it", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const patches = [];
+  global.fetch = async (url, options = {}) => {
+    if (options.method === "PATCH") { patches.push(JSON.parse(options.body)); return { ok: true, json: async () => [{ id: "x:2127730400726491215" }] }; }
+    if (options.method === "POST") return { ok: true };
+    return { ok: true, json: async () => [{ kind: "fancy", market: "match_winner", team: "AFRICA A", action: "lay", odds: 1.43,
+      units: 0.86, text: "AFRICA A LAID AT 1.43\n2 STAKEA", posted_at: "2026-12-01T11:44:20Z" }] };
+  };
+  try {
+    const update = { id: "tg:c:10285", parent_id: "x:2127730400726491215", source: "telegram", tipster_key: "a",
+      posted_at: "2026-12-01T11:51:36Z", text: "EXITED AT 1.37 SA A\n\nWill see later.\n\nOne wkt here could fuck us up" };
+    assert.deepEqual((await ingestTips([update], db)).accepted, []);
+    const closed = await ingestTips([{ ...update, same_quote: "SA A" }], db);
+    assert.deepEqual(closed.accepted, ["tg:c:10285"]);
+    assert.equal(patches.at(-1).pnl_u, -0.0876);
+  } finally {
+    global.fetch = original;
+  }
+});

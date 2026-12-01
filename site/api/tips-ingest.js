@@ -69,7 +69,7 @@ async function closeTip(db, update) {
   const fold = (name) => String(name || "").toLowerCase().replace(/^the\s+/, "").replace(/\s+(?:boys|lads|guys|team|side)$/, "").replace(/[^a-z0-9]/g, "");
   const outcomeMarket = ["match_winner", "match_draw"].includes(parent.market);
   const entrySelection = parent.market === "match_draw" ? "draw" : parent.team;
-  const otherSelection = outcomeMarket && selection && fold(selection[1]) !== fold(entrySelection);
+  const otherSelection = outcomeMarket && selection && fold(selection[1]) !== fold(entrySelection) && fold(selection[1]) !== fold(update.same_quote);
   const opponent = parent.market === "match_winner" && otherSelection && fold(selection[1]) === fold(update.opponent_quote);
   const ratio = parent.odds / odds;
   // Lay the opponent to close an original lay, or back the opponent to close an original back.
@@ -146,7 +146,7 @@ export async function ingestTips(items, db = sb()) {
         continue;
       }
       cashouts.push({ id, parent_id, source, tipster_key, posted_at, text, url: String(raw.url || "").slice(0, 1000),
-        odds: cashoutOdds(text), opponent_quote: String(raw.opponent_quote || "").slice(0, 120) });
+        odds: cashoutOdds(text), opponent_quote: String(raw.opponent_quote || "").slice(0, 120), same_quote: String(raw.same_quote || "").slice(0, 120) });
       if (!cashoutTipsters.has(tipster_key)) {
         cashoutTipsters.set(tipster_key, { tipster_key, name: String(raw.tipster_name || tipster_key),
           sources: [source], last_seen_at: now });

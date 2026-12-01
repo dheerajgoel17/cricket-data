@@ -145,6 +145,8 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
     for update, parent, quote in candidates:
         if is_cashout_opponent(parent, quote, matches):
             update["opponent_quote"] = quote
+        elif is_cashout_opponent(parent, quote, matches, same=True):
+            update["same_quote"] = quote
 
 
 def _payload(
@@ -204,6 +206,10 @@ def _payload(
     if face:
         row["avatar"] = face
     return row
+
+
+def _is_update(text: str) -> bool:
+    return tips_parse.is_position_update(text) or tips_parse.is_profit_shift(text)
 
 
 def _own_link(caption: str, handle: str) -> str:
@@ -348,7 +354,8 @@ def collect(
                         audit_posts.append((t["tipster_key"], audit_body, False, ext_id))
                     continue
                 shared[ext_id] = tips_parse.tip_id_twitter(status_id)
-                ext_id = shared[ext_id]
+                if not _is_update(caption):  # an exit / green-up keeps its Telegram id: ingest closes the earlier pick by it (the X timeline can be empty)
+                    ext_id = shared[ext_id]
             image = ""
             if p.get("photo_url") and tips_parse.is_parlay_post(caption):
                 from . import tips_ocr
@@ -375,7 +382,7 @@ def collect(
                 stats["unreadable_parlays"] = stats.get("unreadable_parlays", 0) + 1
             if audit_posts is not None:
                 audit_posts.append((t["tipster_key"], audit_body, any(r.get("pick") for r in rows), tips_parse.tip_id_telegram(chan, mid)))
-            if not status_id or all(r.get("pick") for r in rows):
+            if not status_id or _is_update(caption) or all(r.get("pick") for r in rows):
                 tips.extend(rows)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 

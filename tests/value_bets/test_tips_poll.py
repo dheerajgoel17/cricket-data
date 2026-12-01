@@ -122,3 +122,12 @@ def test_own_link_takes_the_shared_tweet_not_the_one_it_replies_to():
     lay = "https://x.com/iamenaam/status/2127730400726491215?a=I_-WhUPqxLsHw_vO5SM&s=19"
     exit_ = "https://x.com/iamenaam/status/2127732296417714682?a=AoBNkhs7YvHnRODa0qw&s=19"
     assert _own_link(f"{lay}\n{exit_}", "iamenaam") == "2127732296417714682"
+
+
+def test_exit_and_shift_posts_are_updates_even_when_they_share_an_x_link():
+    from value_bets.tips_poll import _is_update
+
+    assert _is_update("EXITED AT 1.37 SA A\n\nWill see later.\n\nOne wkt here could fuck us up")
+    assert _is_update("GREENING UP AT 1.43 ENG A BOYS")
+    assert _is_update("Shifted all profits on ENG A at 2.4")
+    assert not _is_update("SA A LAID AT 1.52\n2 STAKES")
