@@ -78,7 +78,7 @@ def test_a_model_that_gives_nothing_is_replaced_by_the_next_in_the_list(monkeypa
 
 
 def test_readers_follow_the_keys_that_are_set(monkeypatch):
-    for k in ("GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
+    for k in ("GROQ_API_KEY", "GEMINI_API_KEY", "AI_GATEWAY_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
         monkeypatch.delenv(k, raising=False)
     assert tips_read.readers() == []
     monkeypatch.setenv("GROQ_API_KEY", "g")
@@ -231,3 +231,16 @@ def test_vet_counts_a_post_read_by_one_provider(monkeypatch):
     assert tips_read.vet(rows, "Some batting", "t", "x") == rows
     usage = tips_read.usage()
     assert usage["solo"] == 1 and usage["unverified"] == 0
+
+
+def test_the_gateway_reader_is_third_so_it_only_fills_in_for_a_free_one(monkeypatch):
+    for k in ("GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "g")
+    monkeypatch.setenv("AI_GATEWAY_API_KEY", "v")
+    got = tips_read.readers()
+    assert [r["name"] for r in got] == ["groq", "vercel"] and got[1]["model"] == "anthropic/claude-haiku-5.5"
+    monkeypatch.setenv("TIPS_CLOUDFLARE_API_BASE", "https://example.invalid/client/v4")
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
+    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "vercel"]  # the first two are asked; the gateway only when one gives nothing

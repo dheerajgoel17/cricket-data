@@ -97,6 +97,7 @@ jobs:
           TIPS_AI_AUDIT: ${{ inputs.ai_audit }}
           TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request' && '1' || '' }}
           GEMINI_API_KEY: ${{ vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
+          AI_GATEWAY_API_KEY: ${{ vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request' && secrets.AI_GATEWAY_API_KEY || '' }}
           TIPS_AI_RECOVER: ${{ !inputs.ai_audit && vars.TIPS_AI_RECOVER == '1' && github.event_name != 'pull_request' && '1' || '' }}
           TIPS_CLOUDFLARE_API_BASE: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && github.event_name != 'pull_request' && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
           CLOUDFLARE_ACCOUNT_ID: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && github.event_name != 'pull_request' && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
@@ -149,6 +150,7 @@ jobs:
         env:
           TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && '1' || '' }}
           GEMINI_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.GEMINI_API_KEY || '' }}
+          AI_GATEWAY_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.AI_GATEWAY_API_KEY || '' }}
           GROQ_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.GROQ_API_KEY || '' }}
           TIPS_AI_RECOVER: ${{ vars.TIPS_AI_RECOVER == '1' && '1' || '' }}
           TIPS_CLOUDFLARE_API_BASE: ${{ (vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
