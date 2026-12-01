@@ -93,5 +93,25 @@
   "edge": 0.0537,
   "start_utc": "2026-12-04T11:30:00Z",
   "alerted_at": "2026-12-01T16:28:54.456941+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-04|bowler_wickets||Mohammad Shoriful Islam over 1.5|1.5|over": {
+  "edge": 0.1225,
+  "start_utc": "2026-12-04T11:30:00Z",
+  "alerted_at": "2026-12-01T19:33:40.010916+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-04|batter_milestone||Quinton de Kock 50+ no|49.5|under": {
+  "edge": 0.06,
+  "start_utc": "2026-12-04T11:30:00Z",
+  "alerted_at": "2026-12-01T19:33:40.010916+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-04|batter_fours||Tristan Stubbs under 1.5|1.5|under": {
+  "edge": 0.0511,
+  "start_utc": "2026-12-04T11:30:00Z",
+  "alerted_at": "2026-12-01T19:33:40.010916+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-04|batter_fours||Dewald Brevis under 1.5|1.5|under": {
+  "edge": 0.0504,
+  "start_utc": "2026-12-04T11:30:00Z",
+  "alerted_at": "2026-12-01T19:33:40.010916+00:00"
  }
 }
