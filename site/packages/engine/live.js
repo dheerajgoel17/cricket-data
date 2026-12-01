@@ -682,6 +682,18 @@ function idMaps(state) {
  * A wicket cannot fall after the innings ended: its runs are at most the innings total and its balls at most the balls bowled. The source sometimes
  * writes a fall with the two fields crossed (a run-out: "280 runs at ball 223" in a 223/6 after 280 balls); when the crossed values fit, swap them back.
  */
+/**
+ * Wickets fall in order, so the ball of each fall is at least the one before it. When the source gives a later wicket an earlier ball (76/5 at over 11.1 after 58/4 at 12.1),
+ * one of the two is wrong and there is no telling which: both lose their over (null) rather than show a wrong one. Runs and the order stay.
+ */
+export function dropOutOfOrderBalls(fow) {
+  for (let i = 1; i < fow.length; i++) {
+    const a = fow[i - 1], b = fow[i];
+    if (a.balls != null && b.balls != null && b.balls < a.balls) { a.balls = null; b.balls = null; }
+  }
+  return fow;
+}
+
 export function fixFall(w, totalRuns, totalBalls) {
   if (w.runs != null && w.balls != null && totalRuns != null && totalBalls != null
     && (w.runs > totalRuns || w.balls > totalBalls) && w.balls <= totalRuns && w.runs <= totalBalls) {
@@ -764,6 +776,7 @@ export function parseCardPage(html) {
     }
     if (tot) for (const w of fow) fixFall(w, +tot[1], balls);
     fow.sort((x, y) => x.runs - y.runs || (x.balls ?? 0) - (y.balls ?? 0)).forEach((w, k) => { w.wkts = k + 1; }); // the card lists batters in order, wickets fell in another
+    dropOutOfOrderBalls(fow);
     const extras = extrasOf(String(row.e || "").split("."));
     return {
       n: i + 1, team: batTeam, batters, bowlers: (row.a || []).map((raw) => cardBowler(raw, names, bowlTeam)),
