@@ -679,15 +679,16 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if all(o and o["status"] == outs[0]["status"] and o["status"] != "void" for o in outs):
             return {k: v for k, v in outs[0].items() if k not in ("match_key", "match_a", "match_b", "start_utc")}
         return None
-    wmarket = str(tip.get("market") or "") if tip["kind"] == "fancy" and tip.get("market") in ("match_winner", "match_draw") else ""
+    wmarket = str(tip.get("market") or "") if tip["kind"] == "fancy" and tip.get("market") in ("match_winner", "match_winner_super_over", "match_draw") else ""
     if wmarket:
-        hits = _matches(tip, matches, index, tip.get("team") or "", "", "") if wmarket == "match_winner" else \
+        winner_market = wmarket != "match_draw"
+        hits = _matches(tip, matches, index, tip.get("team") or "", "", "") if winner_market else \
             (_matches(tip, matches, index, "", "", "") if tip.get("match_a") and tip.get("match_b") else _draw_matches(tip, matches))
-        if wmarket == "match_winner" and len(pair := _draw_matches(tip, matches)) == 1:
+        if winner_market and len(pair := _draw_matches(tip, matches)) == 1:
             m = pair[0][0]
             if side := _team_match(tip.get("team") or "", (m["team_a"], m["team_b"]), m.get("gender") == "female", prefix=True):
                 hits = [(m, side, None)]
-        if wmarket == "match_winner":  # a code like AUS carries no women's tag unless the channel wrote one
+        if winner_market:  # a code like AUS carries no women's tag unless the channel wrote one
             team_w = bool(_WOMEN.search(tip.get("team") or "") or re.fullmatch(r"(?:[A-Z]{2,4})W", tip.get("team") or "") and (tip.get("team") or "")[:-1] in _NATIONAL)  # PAKW
             same_gender = [h for h in hits if team_w == (h[0].get("gender") == "female")]
             full_name = len(tip.get("team") or "") >= 6 and not team_w  # RENEGADES is a whole name, so a women's match it alone fits is that match (a short code like AUS stays the men's)
@@ -696,6 +697,13 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             winners = {archive.team_key(h[0].get("winner")) for h in hits}
             if len(winners) == 1:
                 hits = hits[:1]
+        if wmarket == "match_winner_super_over":
+            age = re.search(r"\bU(\d{2})\b", tip.get("team") or "", re.I)
+            if age:
+                age_tag = rf"\b(?:U|Under)[ -]?{age[1]}\b"
+                hits = [hit for hit in hits if re.search(age_tag, hit[1] or "", re.I) or re.search(age_tag, hit[0].get("event") or "", re.I)]
+            if len(hits) != 1 or hits[0][0].get("result") == "tie":
+                return None  # A unique fixture and a verified winner are required.
         tied = len(hits) == 1 and wmarket == "match_winner" and hits[0][0].get("result") == "tie" and (
             hits[0][0].get("match_type") in _TWO_WAY_FORMATS
         )

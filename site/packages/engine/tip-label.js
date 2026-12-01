@@ -29,6 +29,7 @@ export function tipTitle(t) {
   if (t.kind === "prop") return upper(`${t.player_name || "Player"} ${end}${t.stat ? ` ${STAT[t.stat] || t.stat}` : ""}`);
   if (t.kind !== "fancy") return null;
   const market = String(t.market || "");
+  if (market === "match_winner_super_over") return `${t.team || "Team"} to win (incl. Super Over)`;
   if (market === "match_winner") return `${t.team || "Team"} to win`;
   if (market === "match_draw") return "Draw";
   if (MATCH[market]) return `${MATCH[market]} ${end}`;

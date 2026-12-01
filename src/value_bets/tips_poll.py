@@ -229,9 +229,9 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
     return [r for r in rows if not (r.get("pick") and _pick_key(r) in seen)]
 
 
-def _announced_rows(tipster: dict, *, ext_id: str, text: str, **kwargs) -> list[dict]:
+def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", **kwargs) -> list[dict]:
     if tips_parse.is_parlay_post(text):
-        pick = tips_parse.parse_parlay(text)
+        pick = tips_parse.parse_parlay(text, image=image)
         row = _payload(tipster, ext_id=ext_id, text=text, announced_pick=pick, **kwargs) if pick else None
         return [row] if row else []
     picks = tips_parse.announced_bundle(text)
@@ -348,10 +348,13 @@ def collect(
                     continue
                 shared[ext_id] = tips_parse.tip_id_twitter(status_id)
                 ext_id = shared[ext_id]
+            image = ""
             if p.get("photo_url") and tips_parse.is_parlay_post(caption):
                 from . import tips_ocr
 
-                caption = tips_ocr.merge_caption_ocr(caption, tips_ocr.ocr_public_photo(p["photo_url"], preserve_lines=True))
+                image = tips_ocr.ocr_public_photo(p["photo_url"], psm=3, preserve_lines=True)
+                if not tips_parse.parse_parlay(caption, image=image):
+                    image = tips_tg_private.public_photo_ocr(chan, mid)
             elif p.get("photo_url") and (parsed := tips_parse.parse_tip_text(caption)) and parsed.get("market") == "runline":
                 from . import tips_ocr
 
@@ -361,6 +364,7 @@ def collect(
                 source="telegram",
                 ext_id=ext_id,
                 text=caption,
+                image=image,
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 avatar=face,

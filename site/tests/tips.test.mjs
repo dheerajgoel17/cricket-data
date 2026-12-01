@@ -99,6 +99,9 @@ test("normalizes a parlay as one open tip and validates all legs", () => {
   assert.equal(tip.odds, 3);
   assert.equal(tip.line, null);
   assert.equal(tip.legs.length, 2);
+  const legs = [{ ...first, odds: 1.16 }, { ...second, odds: 1.27 }, { ...second, team: "Team C", odds: 1.22 }];
+  assert.equal(normalizeIngestTip(body, { ...pick, legs }).tip.odds, 1.797304);
+  assert.equal(normalizeIngestTip(body, { ...pick, legs, odds: 1.82 }).tip.odds, 1.82);
   assert.ok(normalizeIngestTip(body, { ...pick, legs: [first, { ...second, action: "lay" }] }).error);
   assert.ok(normalizeIngestTip(body, { ...pick, legs: [first, { ...second, odds: null }] }).error);
 });

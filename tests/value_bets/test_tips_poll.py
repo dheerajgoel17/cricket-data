@@ -60,3 +60,41 @@ def test_parlay_is_one_ticket_and_requires_every_leg():
     assert row["pick"]["odds"] == 2.9
     assert [leg["market"] for leg in row["pick"]["legs"]] == ["match_winner", "match_winner", "first_innings_top_score"]
     assert row["pick"]["legs"][-1]["line"] == 49.5
+
+
+def test_public_parlay_poll_reads_the_slip_when_preview_photo_fails(monkeypatch):
+    from value_bets import tips_ocr, tips_poll, tips_tg_private, tips_tg_public
+
+    caption = "Playing this parley\nThree good event there\nLast one is any player to score 50 in first innings yes"
+    image = """Karnataka U23 - Jammu And Kashiii...
+@ Karnataka U23
+Winner (Incl. Super Over)
+Assam U23 - Uttar Pradesh U23
+Uttar Pradesh U23
+Winner (Incl. Super Over)
+South Africa A - England Lions
+Yes
+¥)
+1st Innings - Any Player to Scor...
+1.16
+1.27
+1.22"""
+    post = {"id": "1", "text": caption, "photo_url": "https://example.test/ticket.jpg", "posted_at": "2026-11-30T19:02:12Z"}
+    monkeypatch.setattr(tips_tg_public, "fetch_public_channel", lambda channel, **kwargs: [post])
+    monkeypatch.setattr(tips_ocr, "ocr_public_photo", lambda url, **kwargs: "")
+
+    def photo(channel, message_id):
+        assert (channel, message_id) == ("example", 1)
+        return image
+
+    monkeypatch.setattr(tips_tg_private, "public_photo_ocr", photo)
+    channel = {"tipster_key": "example", "tg_channel": "example"}
+    (row,), state = tips_poll.collect([channel], {}, avatars=False, telegram_only=True)
+    assert state["tg"]["example"] == 1
+    assert row["id"] == "tg:example:1"
+    assert row["text"] == caption
+    assert row["pick"]["kind"] == "parlay"
+    first, second, third = row["pick"]["legs"]
+    assert (first["team"], first["market"], first["odds"]) == ("Karnataka U23", "match_winner_super_over", 1.16)
+    assert (second["team"], second["match_a"], second["odds"]) == ("Uttar Pradesh U23", "Assam U23", 1.27)
+    assert (third["match_a"], third["match_b"], third["line"], third["odds"]) == ("South Africa A", "England Lions", 49.5, 1.22)

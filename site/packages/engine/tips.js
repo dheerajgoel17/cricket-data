@@ -174,7 +174,7 @@ export function normalizeIngestTip(body, parsed) {
       ...(legs ? { legs } : {}),
       odds: (() => {
         if (legs) return Number.isFinite(pick.odds) && pick.odds >= 1.01
-          ? pick.odds : Number(legs.reduce((odds, leg) => odds * leg.odds, 1).toFixed(4));
+          ? pick.odds : Number(legs.reduce((odds, leg) => odds * leg.odds, 1).toPrecision(15));
         const raw = pick?.odds != null ? Number(pick.odds) : body?.odds != null ? Number(body.odds) : 1.85;
         return Number.isFinite(raw) && raw >= 1.01 ? raw : 1.85;
       })(),

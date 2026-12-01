@@ -496,7 +496,38 @@ def is_parlay_post(text: str) -> bool:
     return bool(_PARLAY_HEADING.match(text))
 
 
-def parse_parlay(text: str) -> dict[str, Any] | None:
+def _parlay_slip_legs(caption: str, image: str) -> list[dict[str, Any]]:
+    """Read a slip whose decimal-odds column is emitted separately by OCR."""
+    rows = [line.strip() for line in image.splitlines() if line.strip()]
+    odds = [float(line) for line in rows if re.fullmatch(r"[1-9]\d*\.\d{2}", line)]
+    labels = [line for line in rows if not re.fullmatch(r"[1-9]\d*\.\d{2}", line) and not re.fullmatch(r"[^A-Za-z0-9]*[a-zA-Z]?[^A-Za-z0-9]*", line)]
+    if not 2 <= len(odds) <= 12 or len(labels) != 3 * len(odds) or any(price < 1.01 for price in odds):
+        return []
+    legs = []
+    for n, price in enumerate(odds):
+        fixture, selection, market = labels[3*n:3*n+3]
+        selection = _clean(re.sub(r"^[^A-Za-z0-9]+", "", selection))
+        sides = re.fullmatch(r"([A-Za-z][A-Za-z0-9 .&'-]+?)\s+[-–—]\s+([A-Za-z][A-Za-z0-9 .&'-]+)", fixture)
+        if not sides:
+            return []
+        pick = {"kind": "fancy", "line": 0.5, "side": "over", "odds": price, "text": f"{selection} {market}"}
+        if re.fullmatch(r"Winner \(Incl\. Super Over\)", market, re.I) and selection.casefold() in (s.lower() for s in sides.groups()):
+            pick.update(market="match_winner_super_over", team=selection)
+            if not fixture.endswith("..."):
+                pick.update(match_a=sides[1], match_b=sides[2])
+        elif re.match(r"1st Innings\s*-\s*Any Player to Scor", market, re.I):
+            score = re.search(r"any player to score (\d{1,3}) in (?:the )?first innings (yes|no)\b", caption, re.I)
+            if not score or selection.casefold() != score[2].lower() or fixture.endswith("...") or n != len(odds) - 1:
+                return []
+            pick.update(market="first_innings_top_score", line=int(score[1]) - 0.5,
+                        side="over" if score[2].lower() == "yes" else "under", match_a=sides[1], match_b=sides[2])
+        else:
+            return []
+        legs.append(pick)
+    return legs
+
+
+def parse_parlay(text: str, *, image: str = "") -> dict[str, Any] | None:
     """Read one announced ticket. Every leg needs an explicit price and identifiable selection."""
     if not is_parlay_post(text) or is_personal_slip(text) or _RECAP.search(_tip_caption(text)):
         return None
@@ -521,6 +552,7 @@ def parse_parlay(text: str) -> dict[str, Any] | None:
                 and (pick.get("team") or pick.get("player_name") or pick.get("match_a") and pick.get("match_b"))):
             return None
         legs.append({**pick, "odds": odds, "text": selection})
+    legs = legs or _parlay_slip_legs(text, image)
     if not 2 <= len(legs) <= 12:
         return None
     count = re.search(r"\b(\d+|two|three|four|five|six|seven|eight|nine|ten)[ -]+(?:good[ -]+)?(?:legs?|events?)\b", text, re.I)

@@ -55,7 +55,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: tips-poll${{ inputs.ai_audit && '-audit' || '' }}
+  group: tips-poll${{ inputs.ai_audit && '-audit' || inputs.dry_run && format('-dry-run-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:
