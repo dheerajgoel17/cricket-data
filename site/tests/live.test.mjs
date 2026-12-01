@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ballKind, ballsToOvers, dropOutOfOrderBalls, fixFall, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  ballKind, ballsToOvers, dropOutOfOrderBalls, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
   matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseFixtureCsv, parseMatchPage, parseOvers, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
 } from "@cricket/engine/live.js";
 import { identityIndex } from "@cricket/engine/identity.js";
@@ -316,6 +316,20 @@ test("dropOutOfOrderBalls: a fall with an earlier ball than the wicket before it
   assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: null }, { runs: 22, balls: 20 }]).map((w) => w.balls), [null, 20], "an unknown ball never counts as out of order");
   assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: 100 }, { runs: 22, balls: null }, { runs: 30, balls: 90 }]).map((w) => w.balls), [null, null, null], "a gap does not hide a later wicket that is before an earlier one");
   assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: 10 }, { runs: 22, balls: 60 }, { runs: 30, balls: 50 }, { runs: 40, balls: 55 }]).map((w) => w.balls), [10, null, null, 55], "the later 55 is after the kept 10, so it stays");
+});
+
+test("sanitizeFalls: a card kept from earlier polls is made sound too (a wicket past the total goes, a crossed fall is put back, overs stay in order)", () => {
+  const inn = { team: "WP", runs: 168, wkts: 10, overs: 46.4, fow: [
+    { wkts: 1, runs: 83, balls: null, name: "a" }, { wkts: 3, runs: 98, balls: 196, name: "c" }, { wkts: 4, runs: 104, balls: 205, name: "d" },
+    { wkts: 7, runs: 140, balls: 71, name: "g" }, { wkts: 8, runs: 147, balls: 282, name: "h" }, { wkts: 9, runs: 153, balls: 307, name: "i" }, { wkts: 11, runs: 960, balls: null, name: "k" }] };
+  const out = sanitizeFalls(inn);
+  assert.deepEqual(out.fow.map((w) => [w.name, w.wkts, w.balls]), [["a", 1, null], ["c", 2, null], ["d", 3, null], ["g", 4, null], ["h", 5, 282], ["i", 6, 307]], "960 > 168 is not a wicket; 71 is before 196 and 205: all three lose their over");
+  assert.equal(inn.fow.length, 7, "the input is not changed");
+  const crossed = { runs: 223, overs: 46.4, fow: [{ wkts: 1, runs: 8, balls: 2 }, { wkts: 2, runs: 280, balls: 223 }] };
+  assert.deepEqual(sanitizeFalls(crossed).fow[1], { wkts: 2, runs: 223, balls: 280 }, "crossed runs / balls put back");
+  const sound = { runs: 100, overs: 20, fow: [{ wkts: 1, runs: 8, balls: 2 }, { wkts: 2, runs: 50, balls: 40 }] };
+  assert.equal(sanitizeFalls(sound), sound, "a sound innings is returned as it is");
+  assert.equal(sanitizeFalls({ runs: 1, fow: [] }).fow.length, 0);
 });
 
 test("ballKind classifies every kind of delivery for colour coding", () => {

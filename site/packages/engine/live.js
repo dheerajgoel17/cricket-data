@@ -699,6 +699,20 @@ export function dropOutOfOrderBalls(fow) {
   return fow;
 }
 
+/**
+ * One innings with its falls of wicket made sound, whatever built it (a fresh parse, a card page kept from earlier polls, a carried innings): a fall past the innings total is not a
+ * wicket (a "960" in a 168 all out) and is dropped, a crossed fall is put back (`fixFall`), and overs that go backwards are removed (`dropOutOfOrderBalls`). Wickets are renumbered in order.
+ * Returns the same innings when nothing is wrong.
+ */
+export function sanitizeFalls(inn) {
+  if (!inn?.fow?.length) return inn;
+  const total = inn.runs, balls = inn.overs != null ? oversToBalls(inn.overs) : null;
+  const fow = inn.fow.map((w) => fixFall({ ...w }, total, balls)).filter((w) => total == null || w.runs == null || w.runs <= total);
+  fow.forEach((w, k) => { w.wkts = k + 1; });
+  dropOutOfOrderBalls(fow);
+  return JSON.stringify(fow) === JSON.stringify(inn.fow) ? inn : { ...inn, fow };
+}
+
 export function fixFall(w, totalRuns, totalBalls) {
   if (w.runs != null && w.balls != null && totalRuns != null && totalBalls != null
     && (w.runs > totalRuns || w.balls > totalBalls) && w.balls <= totalRuns && w.runs <= totalBalls) {
@@ -897,7 +911,7 @@ export function buildMatch(row, live, card, prior = null) {
     teams: lined,
     innings,
     players: cardPlayers.length ? flagLive(cardPlayers, live?.players || []) : (live?.players || []),
-    card: card?.card || [],
+    card: (card?.card || []).map(sanitizeFalls), // a card kept from earlier polls was built before the checks existed
     partnership: live?.partnership ?? null,
     crr: live?.crr ?? null,
     rrr: live?.rrr ?? null,
