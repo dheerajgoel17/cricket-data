@@ -63,3 +63,15 @@ def test_vet_drops_a_held_post_and_reports_it(monkeypatch):
     assert tips_read.usage()["held"][0]["rules"] == "entry"
     monkeypatch.setattr(tips_read, "read", lambda *a, **k: ({"intent": "entry", "closes": None, "note": ""}, {"intent": "entry", "closes": None, "note": ""}))
     assert tips_read.vet(rows, "SA A LAID AT 1.52\n2 STAKES", "t", "tg:c:2") == rows
+
+
+def test_a_model_that_gives_nothing_is_replaced_by_the_next_in_the_list(monkeypatch):
+    monkeypatch.setattr(tips_read, "MODELS", ("a", "b", "c"))
+    tips_read._STATE.update({"history": {}, "entries": {}})
+    answers = {"a": {"intent": "exit", "closes": None, "note": ""}, "b": None, "c": {"intent": "exit", "closes": None, "note": ""}}
+    asked = []
+    monkeypatch.setattr(tips_read, "_ask", lambda model, *args: asked.append(model) or answers[model])
+    got = tips_read.read("EXITED AT 1.37 SA A", "t")
+    assert [g["intent"] for g in got] == ["exit", "exit"] and sorted(asked) == ["a", "b", "c"]
+    answers["c"] = None
+    assert tips_read.read("EXITED AT 1.37 SA A", "t")[1] is None  # still none: the rules decide, counted as unverified

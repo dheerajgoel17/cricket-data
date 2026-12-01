@@ -25,7 +25,7 @@ from . import tips_parse
 INTENTS = ("entry", "exit", "green_up", "profit_shift", "chatter")
 CLOSING = {"exit", "green_up"}  # one action for settlement: the position is closed
 ACTIONABLE = {"entry", "exit", "green_up", "profit_shift"}
-MODELS = tuple(m.strip() for m in (os.getenv("TIPS_AI_MODELS") or "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",") if m.strip())
+MODELS = tuple(m.strip() for m in (os.getenv("TIPS_AI_MODELS") or "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.1-flash-lite-preview").split(",") if m.strip())
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GAP = 4.5  # seconds between calls to one model: stays under the 15 requests a minute of a Flash Lite model
 PROMPT = (
@@ -104,23 +104,33 @@ def _ask(model: str, text: str, history: list[str], entries: list[dict], photo: 
         time.sleep(wait)
     req = urllib.request.Request(ENDPOINT.format(model=model), data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 - fixed HTTPS endpoint
-            out = json.load(r)
-        _STATE["calls"] += 1
-        return _clean(json.loads(out["candidates"][0]["content"]["parts"][0]["text"]), ids)
-    except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
-        _STATE["errors"] += 1
-        _STATE["last_error"] = f"{model}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}"  # never the key or the post
-        return None
+    for attempt in range(3):  # a free-tier model is often busy: wait and ask again before giving up
+        try:
+            with urllib.request.urlopen(req, timeout=75) as r:  # noqa: S310 - fixed HTTPS endpoint
+                out = json.load(r)
+            _STATE["calls"] += 1
+            return _clean(json.loads(out["candidates"][0]["content"]["parts"][0]["text"]), ids)
+        except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
+            _STATE["errors"] += 1
+            _STATE["last_error"] = f"{model}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}"  # never the key or the post
+            if getattr(exc, "code", 0) in (400, 401, 403, 404):  # the key or the request is wrong: asking again cannot help
+                return None
+            time.sleep(8 * (attempt + 1))
+    return None
 
 
 def read(text: str, tipster_key: str, photo_url: str = "") -> tuple[dict | None, dict | None]:
+    """Two readings: the first two models in parallel; a model that gives nothing is replaced by the next one in the list."""
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
     photo = _photo(photo_url) if photo_url else None
-    with ThreadPoolExecutor(max_workers=len(MODELS[:2])) as pool:
-        a, b = pool.map(lambda m: _ask(m, text, list(history), list(entries), photo), MODELS[:2])
-    return a, b
+    ask = lambda m: _ask(m, text, list(history), list(entries), photo)  # noqa: E731
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        got = list(pool.map(ask, MODELS[:2]))
+    spare = list(MODELS[2:])
+    for i, g in enumerate(got):
+        while g is None and spare:
+            g = got[i] = ask(spare.pop(0))
+    return got[0], got[1]
 
 
 def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "") -> list[dict]:
@@ -169,7 +179,7 @@ def _evaluate() -> int:
             acted = state == "accept" and rules in ACTIONABLE
             ok = (state == "accept" and rules == case["want"]) or (state == "hold" and case["want"] == "review") or (not acted and case["want"] == "chatter" and rules == "chatter")
             wrong += not ok
-            print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and m['intent'] for m in (a, b)]} -> {state} ({why})")
+            print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and m['intent'] for m in (a, b)]} -> {state} ({why}){' ' + _STATE.get('last_error', '') if state == 'unverified' else ''}")
             _STATE["history"].setdefault(scenario["name"], []).append(case["text"])
             if case["want"] == "entry":
                 _STATE["entries"].setdefault(scenario["name"], []).append({"id": case["id"], "team": "", "action": ""})
