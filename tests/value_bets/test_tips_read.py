@@ -245,3 +245,13 @@ def test_the_gateway_readers_fill_in_free_first_and_paid_last(monkeypatch):
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
     assert [r["name"] for r in tips_read.readers()][:3] == ["cloudflare", "groq", "gw-nemotron"]  # the first two are asked; the rest only fill a gap, the paid one last
+
+
+def test_json_is_found_inside_a_wrapped_reply():
+    assert tips_read._json_in('{"intent": "chatter"}') == {"intent": "chatter"}
+    assert tips_read._json_in('Here you go:\n```json\n{"intent": "exit", "closes": "x:1"}\n```') == {"intent": "exit", "closes": "x:1"}
+    assert tips_read._json_in('I think so. {"intent": "entry", "note": "a {b}"} Done.')["intent"] == "entry"
+    import pytest
+
+    with pytest.raises(ValueError):
+        tips_read._json_in("no json here")

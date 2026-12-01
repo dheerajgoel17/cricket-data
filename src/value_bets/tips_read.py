@@ -150,13 +150,25 @@ def _trip(name: str) -> None:
 
 
 def _reason(exc: Exception) -> str:
-    """The provider's short error code (letters and underscores only), so a 403 says why."""
+    """The provider's short error code or message (letters, digits and basic punctuation, 80 characters), so a 403 says why."""
     try:
         err = json.load(exc).get("error", {})  # type: ignore[arg-type]
-        code = err.get("code") or err.get("status") if isinstance(err, dict) else None
+        text = (err.get("code") or err.get("type") or err.get("message") or err.get("status")) if isinstance(err, dict) else err
     except (OSError, ValueError, AttributeError, TypeError):
         return ""
-    return f" ({code})" if isinstance(code, str) and re.fullmatch(r"[A-Za-z_]{1,40}", code) else ""
+    text = re.sub(r"[^A-Za-z0-9 _.,:;'()/-]", "", str(text or ""))[:80].strip()
+    return f" ({text})" if text else ""
+
+
+def _json_in(content: str) -> Any:
+    """The JSON object in a model reply, even when it is wrapped in a code fence or follows a few words of reasoning."""
+    try:
+        return json.loads(content)
+    except ValueError:
+        start, end = content.find("{"), content.rfind("}")
+        if 0 <= start < end:
+            return json.loads(content[start:end + 1])
+        raise
 
 
 def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[dict], photo: dict | None, fixtures: list[dict] | None = None) -> dict | None:
@@ -198,7 +210,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
                 out = json.load(r)
             _STATE["calls"] += 1
             content = out["candidates"][0]["content"]["parts"][0]["text"] if name == "gemini" else out["choices"][0]["message"]["content"]
-            return _clean(json.loads(content), ids, sides)
+            return _clean(_json_in(content), ids, sides)
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
             _STATE["errors"] += 1
             _STATE["last_error"] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}{_reason(exc)}"  # never the key or the post
