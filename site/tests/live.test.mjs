@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ballKind, ballsToOvers, fixFall, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  ballKind, ballsToOvers, dropOutOfOrderBalls, fixFall, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
   matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseFixtureCsv, parseMatchPage, parseOvers, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
 } from "@cricket/engine/live.js";
 import { identityIndex } from "@cricket/engine/identity.js";
@@ -306,6 +306,14 @@ test("fixFall puts a crossed fall of wicket back: runs and balls cannot be past 
   assert.deepEqual(fixFall({ runs: 280, balls: 400 }, 223, 280), { runs: 280, balls: 400 }, "swapped values that do not fit are not guessed");
   assert.deepEqual(fixFall({ runs: 8, balls: null }, 223, 280), { runs: 8, balls: null }, "an unknown ball is left alone");
   assert.deepEqual(fixFall({ runs: 280, balls: 223 }, null, null), { runs: 280, balls: 223 }, "no total to check against");
+});
+
+test("dropOutOfOrderBalls: a fall with an earlier ball than the wicket before it loses its over, along with that wicket", () => {
+  const fow = [{ wkts: 1, runs: 15, balls: 22 }, { wkts: 2, runs: 32, balls: 52 }, { wkts: 3, runs: 51, balls: 67 }, { wkts: 4, runs: 58, balls: 73 }, { wkts: 5, runs: 76, balls: 67 }, { wkts: 6, runs: 81, balls: 73 }];
+  dropOutOfOrderBalls(fow);
+  assert.deepEqual(fow.map((w) => w.balls), [22, 52, 67, null, null, 73], "4 and 5 disagree: both go; 6 (73) is after 3 (67), so it stays");
+  assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: 2 }, { runs: 22, balls: 20 }]).map((w) => w.balls), [2, 20], "a sound list is left alone");
+  assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: null }, { runs: 22, balls: 20 }]).map((w) => w.balls), [null, 20], "an unknown ball never counts as out of order");
 });
 
 test("ballKind classifies every kind of delivery for colour coding", () => {

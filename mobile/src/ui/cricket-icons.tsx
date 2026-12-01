@@ -2,7 +2,7 @@ import Svg, { Circle, G, Path, Rect } from "react-native-svg";
 
 /** Batting / bowling marks (24 grid, drawn in `color`). Twin of the site's `cricket-icons.tsx`. Decorative unless given a `label`, which makes it one image for screen readers. */
 type IconProps = { size?: number; color: string; label?: string };
-const a11y = (label?: string) => (label ? ({ accessible: true, accessibilityRole: "image", accessibilityLabel: label } as const) : ({ accessibilityElementsHidden: true, importantForAccessibility: "no-hide-descendants" } as const));
+const a11y = (label?: string) => (label ? ({ accessibilityRole: "image", accessibilityLabel: label } as const) : ({ accessibilityElementsHidden: true, importantForAccessibility: "no-hide-descendants" } as const));
 
 export function BatIcon({ size = 16, color, label }: IconProps) {
   return (

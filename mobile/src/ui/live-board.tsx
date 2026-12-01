@@ -246,7 +246,7 @@ const ScorecardBody = memo(function ScorecardBody({ match, teams, limitBalls }: 
         <>
           <Text style={styles.sectionHead} accessibilityRole="header">Batting</Text>
           <View style={styles.table}>
-            <View style={styles.th}><Text style={[styles.cap, { flex: 1 }]}>Batter</Text><Cell w={BAT.r}>R</Cell><Cell w={BAT.b}>B</Cell><Cell w={BAT.f}>4s</Cell><Cell w={BAT.s}>6s</Cell><Cell w={BAT.sr}>SR</Cell></View>
+            <View style={styles.th}><Text style={[styles.cap, styles.firstCol]}>Batter</Text><Cell w={BAT.r}>R</Cell><Cell w={BAT.b}>B</Cell><Cell w={BAT.f}>4s</Cell><Cell w={BAT.s}>6s</Cell><Cell w={BAT.sr}>SR</Cell></View>
             {inn.batters.map((p: any) => {
               const out = !!p.out || (p.dismissal && !/not out/i.test(p.dismissal));
               const runs = p.runs ?? 0;
@@ -268,10 +268,10 @@ const ScorecardBody = memo(function ScorecardBody({ match, teams, limitBalls }: 
                 </View>
               );
             })}
-            {inn.extras ? <View style={styles.tr}><Text style={[styles.muted, { flex: 1 }]}>Extras{extras ? ` (${extras})` : ""}</Text><Cell w={BAT.r} strong>{inn.extras.total}</Cell><View style={{ width: BAT.b + BAT.f + BAT.s + BAT.sr }} /></View> : null}
+            {inn.extras ? <View style={styles.tr}><Text style={[styles.muted, styles.firstCol]}>Extras{extras ? ` (${extras})` : ""}</Text><Cell w={BAT.r} strong>{inn.extras.total}</Cell><View style={{ width: BAT.b + BAT.f + BAT.s + BAT.sr }} /></View> : null}
             {inn.runs != null ? (
               <View style={styles.tr}>
-                <Text style={[styles.name, { flex: 1 }]}>Total<Text style={styles.muted}>  {inn.wkts != null ? `${inn.wkts} wkts` : ""}{inn.overs != null ? ` · ${fmtOv(inn.overs)} ov` : ""}</Text></Text>
+                <Text style={[styles.name, styles.firstCol]}>Total<Text style={styles.muted}>  {inn.wkts != null ? `${inn.wkts} wkts` : ""}{inn.overs != null ? ` · ${fmtOv(inn.overs)} ov` : ""}</Text></Text>
                 <Cell w={BAT.r} strong>{inn.runs}</Cell><View style={{ width: BAT.b + BAT.f + BAT.s + BAT.sr }} />
               </View>
             ) : null}
@@ -284,7 +284,7 @@ const ScorecardBody = memo(function ScorecardBody({ match, teams, limitBalls }: 
           <Text style={styles.sectionHead} accessibilityRole="header">Fall of wickets</Text>
           <WicketTrack fow={inn.fow} ballsSoFar={balls} limitBalls={limitBalls} />
           <View style={styles.table}>
-            <View style={styles.th}><Text style={[styles.cap, { flex: 1 }]}>Batter out</Text><Cell w={52}>Score</Cell><Cell w={40}>Over</Cell><Cell w={46}>Stand</Cell></View>
+            <View style={styles.th}><Text style={[styles.cap, styles.firstCol]}>Batter out</Text><Cell w={52}>Score</Cell><Cell w={40}>Over</Cell><Cell w={46}>Stand</Cell></View>
             {inn.fow.map((x: any, i: number) => (
               <View key={`${x.wkts}-${x.name}`} style={[styles.tr, styles.trSlim]}>
                 <View style={styles.who}>
@@ -309,7 +309,7 @@ const ScorecardBody = memo(function ScorecardBody({ match, teams, limitBalls }: 
         <>
           <Text style={styles.sectionHead} accessibilityRole="header">Bowling</Text>
           <View style={styles.table}>
-            <View style={styles.th}><Text style={[styles.cap, { flex: 1 }]}>Bowler</Text><Cell w={BOWL.o}>O</Cell><Cell w={BOWL.m}>M</Cell><Cell w={BOWL.r}>R</Cell><Cell w={BOWL.w}>W</Cell><Cell w={BOWL.e}>Econ</Cell></View>
+            <View style={styles.th}><Text style={[styles.cap, styles.firstCol]}>Bowler</Text><Cell w={BOWL.o}>O</Cell><Cell w={BOWL.m}>M</Cell><Cell w={BOWL.r}>R</Cell><Cell w={BOWL.w}>W</Cell><Cell w={BOWL.e}>Econ</Cell></View>
             {inn.bowlers.map((p: any) => {
               const player = playerFor(p.name, p.team);
               return <View key={p.id || p.name} style={[styles.tr, styles.trSlim]}>
@@ -437,6 +437,7 @@ const styles = StyleSheet.create({
   bandSub: { ...type.footnote, color: tint.white(0.7), fontVariant: ["tabular-nums"] },
   sectionHead: { ...t.bodyLabel, color: color.foreground, paddingTop: space.snug, paddingBottom: space.tight },
   table: { marginHorizontal: -space.gutter, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
+  firstCol: { flex: 1, paddingLeft: space.gutter },
   who: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: space.snug, paddingLeft: space.gutter },
   nameRow: { flexDirection: "row", alignItems: "center", gap: space.tight },
   how: { ...type.footnote, color: color["muted-foreground"] },
