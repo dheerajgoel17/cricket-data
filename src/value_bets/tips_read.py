@@ -188,7 +188,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
                                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
     else:
         url, headers = reader["endpoint"], {"Authorization": f"Bearer {reader['token']}", "Content-Type": "application/json", "User-Agent": "cricket-tips-reader/1.0"}
-        body = {"model": reader["model"], "temperature": 0, "max_completion_tokens": 200,
+        body = {"model": reader["model"], "temperature": 0, "max_completion_tokens": 1500 if name.startswith("gw-") else 200,  # a gateway model may think before it answers
                 "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": prompt}]}
         if name == "groq":
             body["response_format"] = {"type": "json_object"}
