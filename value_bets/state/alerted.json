@@ -14,25 +14,10 @@
   "start_utc": "2026-12-02T08:15:00Z",
   "alerted_at": "2026-11-29T13:37:04.594229+00:00"
  },
- "male|Bangladesh|South Africa|2026-12-01|batter_milestone||Quinton de Kock 50+ no|49.5|under": {
-  "edge": 0.1505,
-  "start_utc": "2026-12-01T08:00:00Z",
-  "alerted_at": "2026-11-29T15:33:08.324475+00:00"
- },
  "male|Bangladesh|South Africa|2026-12-01|batter_fours||Tristan Stubbs under 1.5|1.5|under": {
   "edge": 0.0509,
   "start_utc": "2026-12-01T11:30:00Z",
   "alerted_at": "2026-11-29T15:33:08.324475+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-01|bowler_milestone||Taskin Ahmed 2+ yes|1.5|over": {
-  "edge": 0.1262,
-  "start_utc": "2026-12-01T08:00:00Z",
-  "alerted_at": "2026-11-29T16:35:50.954749+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-01|bowler_milestone||Shoriful Islam 2+ yes|1.5|over": {
-  "edge": 0.1136,
-  "start_utc": "2026-12-01T08:00:00Z",
-  "alerted_at": "2026-11-29T16:35:50.954749+00:00"
  },
  "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_milestone||James Vince 50+ yes|49.5|over": {
   "edge": 0.1508,
@@ -54,40 +39,10 @@
   "start_utc": "2026-12-01T14:30:00Z",
   "alerted_at": "2026-11-29T22:32:44.603296+00:00"
  },
- "male|Bangladesh|South Africa|2026-12-01|batter_fours||Towhid Hridoy under 1.5|1.5|under": {
-  "edge": 0.1109,
-  "start_utc": "2026-12-01T08:00:00Z",
-  "alerted_at": "2026-12-01T06:32:39.977230+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-01|batter_fours||Najmul Hossain Shanto under 2.5|2.5|under": {
-  "edge": 0.0535,
-  "start_utc": "2026-12-01T08:00:00Z",
-  "alerted_at": "2026-11-30T13:35:48.596576+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-01|batter_fours||Tony de Zorzi under 2.5|2.5|under": {
-  "edge": 0.0961,
-  "start_utc": "2026-12-01T08:00:00Z",
-  "alerted_at": "2026-11-30T14:35:44.332773+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-01|batter_sixes||Quinton de Kock under 0.5|0.5|under": {
-  "edge": 0.0947,
-  "start_utc": "2026-12-01T08:00:00Z",
-  "alerted_at": "2026-11-30T20:33:24.025114+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-01|bowler_wickets||Taskin Ahmed over 1.5|1.5|over": {
-  "edge": 0.0888,
-  "start_utc": "2026-12-01T08:00:00Z",
-  "alerted_at": "2026-11-30T23:34:56.133888+00:00"
- },
  "male|Gulf Giants|Sharjah Warriorz|2026-12-01|bowler_wickets||Richard Gleeson over 1.5|1.5|over": {
   "edge": 0.1034,
   "start_utc": "2026-12-01T14:30:00Z",
   "alerted_at": "2026-11-30T23:34:56.133888+00:00"
- },
- "female|Brisbane Heat Women|Melbourne Renegades Women|2026-12-01|batter_sixes||Georgia Wareham under 0.5|0.5|under": {
-  "edge": 0.1101,
-  "start_utc": "2026-12-01T08:10:00Z",
-  "alerted_at": "2026-12-01T00:34:20.487418+00:00"
  },
  "male|Australia|England|2026-12-02|batter_sixes||Jordan Matthew Cox under 0.5|0.5|under": {
   "edge": 0.1543,
