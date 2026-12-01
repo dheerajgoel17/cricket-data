@@ -179,6 +179,13 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
         for pl in doc.get("players", []):
             stats["rows"] += 1
             if pl.get("player_id"):
+                # An id minted before Base (or a hand-checked alias) knew the player is replaced once the alias exists, so a scrape that raced a mapping fix heals itself.
+                g = _gender(doc.get("gender", ""), pl.get("team", ""))
+                alias = aliases.get((_key(pl.get("player", "")), _team(pl.get("team", "")))) or aliases.get((_key(pl.get("player", "")), ""))
+                if alias and alias != pl["player_id"] and pl["player_id"] == minted_id(pl.get("player", ""), g):
+                    pl["player_id"], changed = alias, True
+                    stats["linked"] += 1
+                    continue
                 stats["already"] += 1
                 continue
             pid, reason, cands = resolve(pl.get("player", ""), pl.get("team", ""), rosters, aliases,

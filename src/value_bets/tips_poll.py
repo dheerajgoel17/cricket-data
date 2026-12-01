@@ -129,7 +129,7 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
             except (OSError, ValueError):
                 continue
         if parent and parent.get("market") == "match_winner" and parent["tipster_key"] == update["tipster_key"]:
-            candidates.append((update, parent, selection[1].strip()))
+            candidates.append((update, parent, re.sub(r"\s+(?:boys|lads|guys|team|side)$", "", selection[1].strip(), flags=re.I)))
     if not candidates:
         return
     store = Store(ROOT / "data")
@@ -163,14 +163,14 @@ def _payload(
     if tips_parse.is_conditional_entry(text) or tips_parse.is_personal_slip(text) or (announced_pick is None and tips_parse.is_slip(text)):
         return None  # a resulted slip is a record; a bet slip is read bet by bet (`announced_bundle`), never as one junk pick
     pick = announced_pick or tips_parse.parse_tip_text(text)
-    if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(text):
+    if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(text) and not tips_parse.is_profit_shift(text):
         from . import tips_ai
 
         recovered = tips_ai.recover_pick(text) if not (pick and pick.get("intent") == "result_update") else None
         if recovered:
             pick = recovered
     intent = (pick or {}).get("intent") or "commentary"
-    if tips_parse.is_position_update(text):
+    if tips_parse.is_position_update(text) or tips_parse.is_profit_shift(text):
         return {"id": ext_id, "source": source, "tipster_key": tipster.get("tipster_key") or tipster.get("key") or "unknown",
                 "tipster_name": tipster.get("name"), "posted_at": posted_at, "text": text, "url": url, "parent_id": parent_id}
     # Only structured tips are ingested. Result-only / personal win posts are skipped.
@@ -210,7 +210,8 @@ def _own_link(caption: str, handle: str) -> str:
     """The tipster's own X post a Telegram post shares: the link alone, or the link with a line of chatter ("... Go and check bet there").
     A post that is itself a pick keeps its own words."""
     urls = re.findall(r"https://\S+", caption)
-    status = next((sid for url in urls if (sid := tips_x.own_status_id(url, handle))), "")
+    # A post that replies to one of his own tweets can list that tweet first: the one it shares is the last.
+    status = next((sid for url in reversed(urls) if (sid := tips_x.own_status_id(url, handle))), "")
     if not status:
         return ""
     rest = re.sub(r"https://\S+", " ", caption).strip()

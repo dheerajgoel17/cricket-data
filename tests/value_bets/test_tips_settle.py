@@ -558,3 +558,13 @@ def test_first_innings_top_score_uses_only_first_innings():
     assert _match_total(score, "first_innings_top_score", 49.5) == (50, False)
     score["innings"][0].pop("bat")
     assert _match_total(score, "first_innings_top_score", 49.5) == (None, False)
+
+
+def test_a_side_name_never_matches_the_senior_team():
+    from value_bets.tips_settle import _team_match
+
+    assert _team_match("AFRICA A", ("South Africa", "Bangladesh"), False) is None
+    assert _team_match("SA A", ("South Africa", "Bangladesh"), False) is None
+    assert _team_match("AFRICA A", ("South Africa A", "England A"), False) == "South Africa A"
+    assert _team_match("ENG A", ("South Africa A", "England Lions"), False) == "England Lions"
+    assert _team_match("South Africa", ("South Africa", "Bangladesh"), False) == "South Africa"

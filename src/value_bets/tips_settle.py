@@ -168,6 +168,11 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     if not name or (_WOMEN.search(name) and not female):
         return None
     name = re.sub(r"\bgirls\b", "Women", name, flags=re.I)
+    if squad := re.fullmatch(r"(.+?)\s+A", name.strip()):  # "AFRICA A" / "SA A" is the A side, never the senior team of that country
+        base = squad[1]
+        sides = tuple(s for s in sides if re.search(r"\sA$", s) or not (alike(base, s) and len(re.findall(r"\w+", s)) <= len(re.findall(r"\w+", base)) + 1))
+        if not sides:
+            return None
     if youth := re.fullmatch(r"([A-Z]{2,4})\s*U19", name, re.I):
         country = _NATIONAL.get(youth[1].upper())
         if country:

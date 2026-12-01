@@ -142,3 +142,22 @@ def test_one_person_one_id_in_scraped_data():
     for name, team, want in (("Anushka Sharma", "India A Women", "9b3b9987"), ("Amshi de Silva", "Abu Dhabi Knight Riders", "dbe38f35"),
                              ("Kartik Sharma", "Rajasthan", "7b679de5"), ("Rubin Hermann", "Titans", "9c821d2e")):
         assert resolve(name, team, {}, al)[0] == want
+
+
+def test_link_players_replaces_a_minted_id_once_an_alias_names_the_player(tmp_path):
+    import json
+
+    from cricket_data.registry import link_players, minted_id
+
+    store = Store(tmp_path)
+    (tmp_path / "mappings").mkdir()
+    (tmp_path / "mappings" / "player_aliases.csv").write_text("raw_name,team,player_id\nRubin Hermann,,9c821d2e\n", encoding="utf-8")
+    (tmp_path / "provisional").mkdir()
+    doc = {"date": "2026-12-01", "gender": "male", "match_id": "m", "players": [
+        {"player": "Rubin Hermann", "team": "England A", "player_id": minted_id("Rubin Hermann", "male")},
+        {"player": "Other Man", "team": "England A", "player_id": "abc12345"}]}
+    f = tmp_path / "provisional" / "m.json"
+    f.write_text(json.dumps(doc), encoding="utf-8")
+    link_players(store)
+    ids = [p["player_id"] for p in json.loads(f.read_text(encoding="utf-8"))["players"]]
+    assert ids == ["9c821d2e", "abc12345"]

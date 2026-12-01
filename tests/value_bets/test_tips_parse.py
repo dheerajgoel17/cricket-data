@@ -318,3 +318,19 @@ def test_default_odds_whole_yes_no_line_is_even_money():
     assert parse_tip_text("Total fours under 25.5")["odds"] == 1.85
     assert parse_tip_text("Total match fours 48 Not 1.7 units / 17,000")["odds"] == 2.0
     assert parse_tip_text("ABU DHABI 143 YES @ 1.95") is None or parse_tip_text("ABU DHABI 143 YES @ 1.95")["odds"] == 1.95
+
+
+def test_exit_price_survives_hedging_chatter_below_it():
+    from value_bets import tips_parse
+
+    assert tips_parse.cashout_odds("EXITED AT 1.37 SA A\n\nWill see later.\n\nOne wkt here could fuck us up") == 1.37
+    assert tips_parse.cashout_odds("Green out at 1.34 if it gets there") is None
+    assert tips_parse.parse_tip_text("AFRICA A LAID AT 1.43\n2 STAKEA")["units"] == 2
+
+
+def test_profit_shift_is_its_own_post_kind():
+    from value_bets import tips_parse
+
+    assert tips_parse.is_profit_shift("Shifted all profits on ENG A at 2.4\n\nZero liability")
+    assert not tips_parse.is_profit_shift("Shifted all profits")
+    assert not tips_parse.is_position_update("Shifted all profits on ENG A at 2.4")
