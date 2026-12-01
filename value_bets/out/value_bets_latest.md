@@ -1,18 +1,18 @@
-# Cricket value bets - 2026-12-01 14:00 IST
+# Cricket value bets - 2026-12-01 15:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1362 prices
+- **moviodds_bet365**: ok, 1370 prices
 - **smarkets**: ok, 302 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **feedl**: ok, 465 prices, 8 events
+- **feedl**: ok, 463 prices, 8 events
 - **feedk**: ok, 92 prices, 3 events
 - **feede**: ok, 190 prices, 7 events
-- **feedj**: ok, 486 prices, 4 events
+- **feedj**: ok, 387 prices, 3 events
 - **feedf**: ok, 302 prices, 9 events
-- **feedi**: ok, 1133 prices, 22 events
 - **feedh**: ok, 692 prices, 23 events
+- **feedi**: ok, 1126 prices, 22 events
 
 Matches starting in next 168h: **14**, markets priced: **255**, value bets: **8** (new alerts: 0). Min edge 5%.
 
@@ -28,8 +28,8 @@ Matches starting in next 168h: **14**, markets priced: **255**, value bets: **8*
 | 12-02 13:45 IST | Australia vs England | G9182 batter_fours | Jake Fraser-McGurk under 1.5 | 1.91 @ feedi_d | 1.81 | 0.582 | 5.5% | 1.52% | medium |
 
 ### Why / notes per bet
-- **Gulf Giants vs Sharjah Warriorz / To score at least 50 Runs / James Vince 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.0; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%. Notes: 3 market source(s) for fair price; model 0.224 vs market 0.244; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)
-- **Sharjah Warriorz vs Gulf Giants / G9182 batter_fours / Liam Livingstone under 1.5** - why: Model 67% vs market 58% for under 1.5 fours; form 1.4 fours/inn recency-weighted T20 (n_eff 84.4; last 5: 0, 0, 0, 0, 2), bats in 93% of games played; at Sharjah Cricket Stadium, Sharjah: 10 inns avg 0.4; vs Sharjah Warriorz: 3 inns avg 0.7; context adj: venue environment -3%, at this venue -15%, team H2H context +3%. Notes: 2 market source(s) for fair price; model 0.668 vs market 0.577; assumes bet void if player doesn't bat/bowl - check book rules
+- **Gulf Giants vs Sharjah Warriorz / To score at least 50 Runs / James Vince 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.0; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%; weather: cloud cover 72%. Notes: 3 market source(s) for fair price; model 0.224 vs market 0.244; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)
+- **Sharjah Warriorz vs Gulf Giants / G9182 batter_fours / Liam Livingstone under 1.5** - why: Model 67% vs market 58% for under 1.5 fours; form 1.4 fours/inn recency-weighted T20 (n_eff 84.4; last 5: 0, 0, 0, 0, 2), bats in 93% of games played; at Sharjah Cricket Stadium, Sharjah: 10 inns avg 0.4; vs Sharjah Warriorz: 3 inns avg 0.7; context adj: venue environment -3%, at this venue -15%, team H2H context +3%; weather: cloud cover 72%. Notes: 2 market source(s) for fair price; model 0.668 vs market 0.577; assumes bet void if player doesn't bat/bowl - check book rules
 - **Australia vs England / Aneurin Donald To Score 50 / Aneurin Donald 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 29.5 runs/inn recency-weighted T20 (n_eff 35.9; last 5: 7, 32, 85, 10, 13), bats in 98% of games played; vs Australia: 4 inns avg 33.5. Notes: 7 market source(s) for fair price; model 0.216 vs market 0.237; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Australia vs England / G9181 batter_sixes / Nikhil Chaudhary under 0.5** - why: Model 60% vs market 48% for under 0.5 sixes; form 0.7 sixes/inn recency-weighted T20 (n_eff 34.3; last 5: 1, 0, 1, 2, 0), bats in 91% of games played; vs England: 4 inns avg 1.0; context adj: venue environment -5%. Notes: 3 market source(s) for fair price; model 0.596 vs market 0.478; assumes bet void if player doesn't bat/bowl - check book rules
 - **Australia vs England / Batsman Total Match Sixes / PD Salt under 0.5** - why: Model 49% vs market 40% for under 0.5 sixes; form 1.2 sixes/inn recency-weighted T20 (n_eff 90.9; last 5: 0, 0, 4, 0, 0), bats in 96% of games played; at Manuka Oval, Canberra: 1 inns avg 0.0; vs Australia: 7 inns avg 1.3; context adj: venue environment -5%. Notes: 3 market source(s) for fair price; model 0.488 vs market 0.396; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
@@ -43,4 +43,4 @@ Matches starting in next 168h: **14**, markets priced: **255**, value bets: **8*
 
 Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), East Zone (W) (female), North East Zone (W) (female), North Zone (W) (female), South Zone (W) (female), West Zone (W) (female)
 
-Runtime 118.2s. Snapshot: `odds_20261201T083042Z.jsonl.gz`
+Runtime 195.6s. Snapshot: `odds_20261201T093037Z.jsonl.gz`
