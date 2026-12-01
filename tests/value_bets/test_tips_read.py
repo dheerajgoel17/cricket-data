@@ -92,3 +92,14 @@ def test_readers_follow_the_keys_that_are_set(monkeypatch):
     assert [r["name"] for r in tips_read.readers()] == ["gemini", "cloudflare"]
     monkeypatch.setenv("TIPS_AI_READ", "1")
     assert tips_read.enabled()
+
+
+def test_an_accepted_exit_removes_its_entry_from_the_open_list(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
+    tips_read._STATE.update({"history": {}, "entries": {"t": [{"id": "x:1", "team": "A", "action": "lay"}, {"id": "x:2", "team": "B", "action": "back"}]}, "held": []})
+    both = {"intent": "exit", "closes": "x:1", "note": ""}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (both, both))
+    rows = [{"id": "tg:c:9"}]
+    assert tips_read.vet(rows, "EXITED AT 1.37 SA A", "t", "tg:c:9", parent_id="x:1") == rows
+    assert [e["id"] for e in tips_read._STATE["entries"]["t"]] == ["x:2"]

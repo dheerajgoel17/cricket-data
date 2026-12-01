@@ -131,7 +131,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
                                 "contents": [{"role": "user", "parts": [{"text": prompt}, *([photo] if photo else [])]}],
                                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
     else:
-        url, headers = reader["endpoint"], {"Authorization": f"Bearer {reader['token']}", "Content-Type": "application/json"}
+        url, headers = reader["endpoint"], {"Authorization": f"Bearer {reader['token']}", "Content-Type": "application/json", "User-Agent": "cricket-tips-reader/1.0"}
         body = {"model": reader["model"], "temperature": 0, "max_completion_tokens": 200,
                 "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": prompt}]}
         if name == "groq":
@@ -191,6 +191,8 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
     if state == "hold":
         _STATE["held"].append({"id": ext_id, "rules": rules, "models": [m and m["intent"] for m in (a, b)], "why": why})
         return []
+    if state == "accept" and a and a["intent"] in CLOSING and a.get("closes"):
+        entries[:] = [e for e in entries if e["id"] != a["closes"]]  # a closed entry is no longer one the next post can close
     for row in rows:
         if row.get("pick") and row["pick"].get("kind") in ("prop", "fancy"):
             entries.append({"id": row["id"], "team": row["pick"].get("team") or row["pick"].get("player_name"), "action": row["pick"].get("action")})
@@ -229,6 +231,8 @@ def _evaluate() -> int:
             wrong += not ok
             print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and m['intent'] for m in (a, b)]} -> {state} ({why}){' ' + _STATE.get('last_error', '') if state == 'unverified' else ''}")
             _STATE["history"].setdefault(scenario["name"], []).append(case["text"])
+            if state == "accept" and a and a["intent"] in CLOSING and a.get("closes"):
+                _STATE["entries"][scenario["name"]] = [e for e in _STATE["entries"].get(scenario["name"], []) if e["id"] != a["closes"]]
             if case["want"] == "entry":
                 _STATE["entries"].setdefault(scenario["name"], []).append({"id": case["id"], "team": "", "action": ""})
     print("every golden case passes" if not wrong else f"{wrong} golden case(s) fail: do not enable TIPS_AI_READ")
