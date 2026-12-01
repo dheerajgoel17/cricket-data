@@ -89,16 +89,16 @@ jobs:
         if: ${{ github.event_name == 'pull_request' || inputs.since != '' || inputs.groq_probe || inputs.dry_run || inputs.telegram_only || inputs.tipster != '' || inputs.ai_audit || inputs.explain_matches != '' || inputs.evidence }}
         env:
           TIPS_GROQ_PROBE: ${{ inputs.groq_probe }}
-          GROQ_API_KEY: ${{ inputs.groq_probe && secrets.GROQ_API_KEY || '' }}
+          GROQ_API_KEY: ${{ (inputs.groq_probe || (vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request')) && secrets.GROQ_API_KEY || '' }}
           TIPS_UNTIL: ${{ inputs.until }}
           TIPS_SINCE: ${{ inputs.since || '' }}
           TIPS_AI_AUDIT: ${{ inputs.ai_audit }}
           TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request' && '1' || '' }}
           GEMINI_API_KEY: ${{ vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
           TIPS_AI_RECOVER: ${{ !inputs.ai_audit && vars.TIPS_AI_RECOVER == '1' && github.event_name != 'pull_request' && '1' || '' }}
-          TIPS_CLOUDFLARE_API_BASE: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1') && github.event_name != 'pull_request' && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1') && github.event_name != 'pull_request' && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
-          CLOUDFLARE_API_TOKEN: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1') && github.event_name != 'pull_request' && (secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN) || '' }}
+          TIPS_CLOUDFLARE_API_BASE: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && github.event_name != 'pull_request' && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && github.event_name != 'pull_request' && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
+          CLOUDFLARE_API_TOKEN: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && github.event_name != 'pull_request' && (secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN) || '' }}
           TIPS_TELEGRAM_ONLY: ${{ inputs.telegram_only }}
           TIPS_TIPSTER: ${{ inputs.tipster }}
           TIPS_EVIDENCE: ${{ inputs.evidence }}
@@ -147,10 +147,11 @@ jobs:
         env:
           TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && '1' || '' }}
           GEMINI_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.GEMINI_API_KEY || '' }}
+          GROQ_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.GROQ_API_KEY || '' }}
           TIPS_AI_RECOVER: ${{ vars.TIPS_AI_RECOVER == '1' && '1' || '' }}
-          TIPS_CLOUDFLARE_API_BASE: ${{ vars.TIPS_AI_RECOVER == '1' && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.TIPS_AI_RECOVER == '1' && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
-          CLOUDFLARE_API_TOKEN: ${{ vars.TIPS_AI_RECOVER == '1' && (secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN) || '' }}
+          TIPS_CLOUDFLARE_API_BASE: ${{ (vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ (vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
+          CLOUDFLARE_API_TOKEN: ${{ (vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && (secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN) || '' }}
         run: bash scripts/tips_loop.sh
       - name: Explain match scorecards
         if: ${{ inputs.explain_matches != '' && steps.day.outputs.date != '' }}
