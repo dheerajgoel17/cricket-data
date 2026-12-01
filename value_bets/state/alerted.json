@@ -14,11 +14,6 @@
   "start_utc": "2026-12-02T08:15:00Z",
   "alerted_at": "2026-11-29T13:37:04.594229+00:00"
  },
- "male|Bangladesh|South Africa|2026-12-01|batter_fours||Tristan Stubbs under 1.5|1.5|under": {
-  "edge": 0.0509,
-  "start_utc": "2026-12-01T11:30:00Z",
-  "alerted_at": "2026-11-29T15:33:08.324475+00:00"
- },
  "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_milestone||James Vince 50+ yes|49.5|over": {
   "edge": 0.1508,
   "start_utc": "2026-12-01T14:30:00Z",
@@ -88,5 +83,10 @@
   "edge": 0.0862,
   "start_utc": "2026-12-02T08:15:00Z",
   "alerted_at": "2026-12-01T10:34:01.118209+00:00"
+ },
+ "male|Dubai Capitals|MI Emirates|2026-12-02|batter_runs||MDKJ Perera under 21.5|21.5|under": {
+  "edge": 0.0508,
+  "start_utc": "2026-12-02T14:30:00Z",
+  "alerted_at": "2026-12-01T11:32:44.862325+00:00"
  }
 }
