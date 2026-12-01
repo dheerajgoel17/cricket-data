@@ -14,31 +14,6 @@
   "start_utc": "2026-12-02T08:15:00Z",
   "alerted_at": "2026-11-29T13:37:04.594229+00:00"
  },
- "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_milestone||James Vince 50+ yes|49.5|over": {
-  "edge": 0.1508,
-  "start_utc": "2026-12-01T14:30:00Z",
-  "alerted_at": "2026-11-29T19:32:40.085886+00:00"
- },
- "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_fours||Heinrich Klaasen under 1.5|1.5|under": {
-  "edge": 0.0764,
-  "start_utc": "2026-12-01T14:30:00Z",
-  "alerted_at": "2026-11-29T21:33:09.922338+00:00"
- },
- "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_sixes||Rahmanullah Gurbaz under 0.5|0.5|under": {
-  "edge": 0.1687,
-  "start_utc": "2026-12-01T14:30:00Z",
-  "alerted_at": "2026-11-29T22:32:44.603296+00:00"
- },
- "male|Gulf Giants|Sharjah Warriorz|2026-12-01|batter_fours||Liam Livingstone under 1.5|1.5|under": {
-  "edge": 0.1115,
-  "start_utc": "2026-12-01T14:30:00Z",
-  "alerted_at": "2026-11-29T22:32:44.603296+00:00"
- },
- "male|Gulf Giants|Sharjah Warriorz|2026-12-01|bowler_wickets||Richard Gleeson over 1.5|1.5|over": {
-  "edge": 0.1034,
-  "start_utc": "2026-12-01T14:30:00Z",
-  "alerted_at": "2026-11-30T23:34:56.133888+00:00"
- },
  "male|Australia|England|2026-12-02|batter_sixes||Jordan Matthew Cox under 0.5|0.5|under": {
   "edge": 0.1543,
   "start_utc": "2026-12-02T08:15:00Z",
