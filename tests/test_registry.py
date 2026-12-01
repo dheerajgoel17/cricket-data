@@ -146,6 +146,7 @@ def test_one_person_one_id_in_scraped_data():
 
 def test_link_players_replaces_a_minted_id_once_an_alias_names_the_player(tmp_path):
     import json
+
     from cricket_data.registry import link_players, minted_id
 
     store = Store(tmp_path)
