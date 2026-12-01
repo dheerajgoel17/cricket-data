@@ -222,6 +222,39 @@
           "scripted": true
         }
       ]
+    },
+    {
+      "name": "nickname",
+      "fixtures": [
+        {
+          "a": "South Africa",
+          "b": "Bangladesh"
+        },
+        {
+          "a": "England A",
+          "b": "South Africa A"
+        }
+      ],
+      "posts": [
+        {
+          "id": "n1",
+          "text": "BANGLAMONG 208 YES\nHALF STAKE MORE",
+          "want": "entry",
+          "rules": "entry",
+          "side": "Bangladesh",
+          "models": [
+            {
+              "intent": "entry",
+              "side": "Bangladesh"
+            },
+            {
+              "intent": "entry",
+              "side": "Bangladesh"
+            }
+          ],
+          "state": "accept"
+        }
+      ]
     }
   ]
 }

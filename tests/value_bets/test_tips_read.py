@@ -42,7 +42,7 @@ def test_models_that_disagree_with_each_other_or_the_rules_hold_the_post():
 
 def test_a_model_reply_never_carries_a_number_or_an_unknown_entry_into_a_row():
     reply = {"intent": "exit", "closes": "made-up", "price": 9.9, "note": "x"}
-    assert tips_read._clean(reply, {"p3"}) == {"intent": "exit", "closes": None, "note": "x"}
+    assert tips_read._clean(reply, {"p3"}) == {"intent": "exit", "closes": None, "side": "", "note": "x"}
     assert tips_read._clean([{"intent": "exit", "closes": "p3"}], {"p3"})["closes"] == "p3"
     assert tips_read._clean({"intent": "buy"}, set()) is None
 
@@ -103,3 +103,30 @@ def test_an_accepted_exit_removes_its_entry_from_the_open_list(monkeypatch):
     rows = [{"id": "tg:c:9"}]
     assert tips_read.vet(rows, "EXITED AT 1.37 SA A", "t", "tg:c:9", parent_id="x:1") == rows
     assert [e["id"] for e in tips_read._STATE["entries"]["t"]] == ["x:2"]
+
+
+def test_a_nickname_becomes_the_fixtures_own_side_only_when_both_models_name_it(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "renamed": []})
+    fixtures = [{"a": "South Africa", "b": "Bangladesh"}]
+    sides = {"South Africa", "Bangladesh"}
+
+    def reply(side):
+        return {"intent": "entry", "closes": "", "side": side, "note": ""}
+
+
+    def row():
+        return [{"id": "x:1", "pick": {"kind": "fancy", "team": "BANGLAMONG", "side": "over", "line": 207.5, "action": "back", "intent": "tip"}}]
+
+    both = tips_read._clean(reply("Bangladesh"), set(), sides)
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (both, both))
+    out = tips_read.vet(row(), "BANGLAMONG 208 YES\nHALF STAKE MORE", "t", "x:1", fixtures=fixtures)
+    assert out[0]["pick"]["team"] == "Bangladesh" and tips_read.usage()["renamed"][0]["wrote"] == "BANGLAMONG"
+    split = tips_read._clean(reply("South Africa"), set(), sides)
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (both, split))
+    assert tips_read.vet(row(), "BANGLAMONG 208 YES", "t", "x:2", fixtures=fixtures)[0]["pick"]["team"] == "BANGLAMONG"  # no agreement: left as written
+    assert tips_read._clean(reply("Pakistan"), set(), sides)["side"] == ""  # a side that is not in today's list is dropped
+    rules_know = [{"id": "x:3", "pick": {"kind": "fancy", "team": "Bangladesh", "side": "over", "line": 1, "action": "back", "intent": "tip"}}]
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (tips_read._clean(reply("South Africa"), set(), sides),) * 2)
+    assert tips_read.vet(rules_know, "Bangladesh over 1", "t", "x:3", fixtures=fixtures)[0]["pick"]["team"] == "Bangladesh"  # the rules already resolve it: not overridden
