@@ -590,7 +590,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MatchScoreboard"
-          description="Fixture header: split halves (cropped crest, score, run rate; bat mark) · live strip · info row (series · format, LIVE caption with the on-air dot) with the scorecard bar (bowler O-R-W + ongoing over | batters). Desktop shows large (64 px) player photos with the name above the score, with the shared helmet fallback."
+          description="Fixture header: split halves (cropped crest, score, run rate; bat mark) · live strip · info row (series · format, LIVE caption with the on-air dot) with the scorecard bar (bowler O-R-W + ongoing over | batters). Desktop shows large (64 px) player photos in the team kit with the name above the score, with the shared helmet fallback."
           source="components/app/match-scoreboard.tsx · live-board.tsx"
           canvasClassName="items-stretch bg-background"
         >

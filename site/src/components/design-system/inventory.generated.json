@@ -1874,6 +1874,7 @@
       "site/src/components/app/cricket-icons.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/badges.tsx",
+      "site/src/components/app/portrait.tsx",
       "site/src/components/app/page.tsx"
     ]
   },

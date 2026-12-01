@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { BatIcon } from "@/components/app/cricket-icons";
 import { PillGroup } from "@/components/app/pill-group";
 import { PlayerFace, TeamBadge } from "@/components/app/badges";
+import { PlayerAvatar } from "@/components/app/portrait";
 import { DataTable } from "@/components/app/page";
 import { abbr } from "@/lib/format";
 import { shortDismissal, shortName } from "@/lib/scorecard-names";
@@ -34,6 +35,12 @@ function Who({ name, team, sides, strike, short, plain, className }: { name: str
   const label = <>{text}{strike ? <span className="text-primary">*</span> : null}</>;
   const cls = cn("truncate font-label", strike && "text-primary", className);
   return idx != null ? <Link to={`/player/${idx}`} title={short ? name : undefined} className={cn(cls, plain ? "transition-colors hover:text-primary active:opacity-70" : "underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-primary active:opacity-70")}>{label}</Link> : <span title={short ? name : undefined} className={cls}>{label}</span>;
+}
+
+/** Desktop strip portrait: the player's face in his team's shirt (`PlayerAvatar`); the helmet when the name is unknown. */
+function Kit({ name, team, sides }: { name: string; team?: string; sides?: Side[] }) {
+  const idx = usePlayerIdx(name, team, sides);
+  return idx != null ? <PlayerAvatar idx={idx} team={team} className="size-16" /> : <PlayerFace idx={null} size="xl" />;
 }
 
 /** The player's avatar (silhouette when the name is unknown), resolved the same way as `Who`. */
@@ -368,7 +375,7 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
     <>
       {bw ? (
         <div className="flex min-w-0 items-baseline gap-snug lg:items-center lg:gap-inset">
-          <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Face name={bw.name} team={bw.team} sides={teams} size="xl" /></span>
+          <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Kit name={bw.name} team={bw.team} sides={teams} /></span>
           <div className="flex min-w-0 flex-1 items-baseline justify-between gap-snug lg:grid lg:justify-start lg:gap-hair">
             <Who name={bw.name} team={bw.team} sides={teams} short className="min-w-0 truncate text-callout" />
             <span className="shrink-0 font-condensed text-callout font-emphasis tabular-nums text-muted-foreground lg:text-body">
@@ -389,7 +396,7 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
   const bat = batters.length ? batters.map((p: any) => (
     <div key={p.name} className="flex min-w-0 items-baseline gap-snug lg:items-center lg:gap-inset">
       <span className={cn("size-1.5 shrink-0 rounded-full", p.strike ? "bg-foreground" : "bg-transparent")} aria-hidden />
-      <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Face name={p.name} team={p.team} sides={teams} size="xl" /></span>
+      <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Kit name={p.name} team={p.team} sides={teams} /></span>
       <div className="flex min-w-0 flex-1 items-baseline justify-between gap-snug lg:grid lg:justify-start lg:gap-hair">
         <Who name={p.name} team={p.team} sides={teams} short className="min-w-0 truncate text-callout" />
         <span className="shrink-0 font-condensed text-callout tabular-nums lg:text-body">
