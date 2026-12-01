@@ -118,5 +118,15 @@
   "edge": 0.082,
   "start_utc": "2026-12-02T08:15:00Z",
   "alerted_at": "2026-12-01T01:33:07.924581+00:00"
+ },
+ "male|Australia|England|2026-12-02|batter_fours||Mitchell Marsh under 2.5|2.5|under": {
+  "edge": 0.0762,
+  "start_utc": "2026-12-02T08:15:00Z",
+  "alerted_at": "2026-12-01T02:58:57.524893+00:00"
+ },
+ "male|Australia|England|2026-12-02|batter_fours||Jake Fraser-McGurk under 1.5|1.5|under": {
+  "edge": 0.0551,
+  "start_utc": "2026-12-02T08:15:00Z",
+  "alerted_at": "2026-12-01T02:58:57.524893+00:00"
  }
 }
