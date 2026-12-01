@@ -1,0 +1,227 @@
+{
+  "note": "Real posts from one public tipster channel. 'rules' is what tips_parse reads, 'models' the two Gemini replies seen on 2026-12-01 (scripted ones timed out live), 'state' what tips_read.verdict must decide. python -m value_bets.tips_read --eval runs the live models over these.",
+  "scenarios": [
+    {
+      "name": "england-a-v-south-africa-a",
+      "posts": [
+        {
+          "id": "p1",
+          "text": "Banglamongs 248 YES\nHALF STAKE\n\nA little high line for my kiking, but they should get this in these conditions.",
+          "want": "entry",
+          "rules": "entry",
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept",
+          "scripted": true
+        },
+        {
+          "id": "p2",
+          "text": "BANGLAMONG 208 YES\nHALF STAKE MORE",
+          "want": "entry",
+          "rules": "entry",
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "p3",
+          "text": "AFRICA A LAID AT 1.43\n2 STAKEA",
+          "want": "entry",
+          "rules": "entry",
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "p4",
+          "text": "Wkt gone, so take at a better price!!",
+          "want": "chatter",
+          "rules": "chatter",
+          "models": [
+            {
+              "intent": "green_up",
+              "closes": "p3"
+            },
+            {
+              "intent": "chatter"
+            }
+          ],
+          "state": "hold"
+        },
+        {
+          "id": "p5",
+          "text": "EXITED AT 1.37 SA A\n\nWill see later.\n\nOne wkt here could fuck us up",
+          "want": "exit",
+          "rules": "exit",
+          "models": [
+            {
+              "intent": "exit",
+              "closes": "p3"
+            },
+            {
+              "intent": "exit",
+              "closes": "p3"
+            }
+          ],
+          "state": "accept",
+          "parent": "p3"
+        },
+        {
+          "id": "p6",
+          "text": "SA A LAID AT 1.52\n2 STAKES\n\nGot the start, all about maintaining the momentum.\n\nDon't think spinners will trouble alot here",
+          "want": "entry",
+          "rules": "entry",
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "p7",
+          "text": "Some batting",
+          "want": "chatter",
+          "rules": "chatter",
+          "models": [
+            {
+              "intent": "chatter"
+            },
+            {
+              "intent": "chatter"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "p8",
+          "text": "GREENING UP AT 1.43 ENG A BOYS\n\nLovely batting by Harrison",
+          "want": "green_up",
+          "rules": "green_up",
+          "models": [
+            {
+              "intent": "green_up",
+              "closes": "p6"
+            },
+            {
+              "intent": "green_up",
+              "closes": "p6"
+            }
+          ],
+          "state": "accept",
+          "parent": "p6"
+        },
+        {
+          "id": "p9",
+          "text": "Shifted all profits on ENG A at 2.4\n\nZero liability",
+          "want": "profit_shift",
+          "rules": "profit_shift",
+          "models": [
+            {
+              "intent": "profit_shift"
+            },
+            {
+              "intent": "profit_shift"
+            }
+          ],
+          "state": "accept"
+        }
+      ]
+    },
+    {
+      "name": "older-green-up",
+      "posts": [
+        {
+          "id": "h1",
+          "text": "Adelaide Girls LAID AT 1.44\n2 STAKES",
+          "want": "entry",
+          "rules": "entry",
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "h2",
+          "text": "GREENING UP AT 1.22 HOBART\n\nMuch needed for me and my confidence",
+          "want": "green_up",
+          "rules": "green_up",
+          "models": [
+            {
+              "intent": "green_up",
+              "closes": "h1"
+            },
+            {
+              "intent": "green_up",
+              "closes": "h1"
+            }
+          ],
+          "state": "accept",
+          "parent": "h1"
+        }
+      ]
+    },
+    {
+      "name": "older-chatter",
+      "posts": [
+        {
+          "id": "c1",
+          "text": "No point greening up here.\n\n12 is huge here.\n\nJust pray!!",
+          "want": "chatter",
+          "rules": "chatter",
+          "models": [
+            {
+              "intent": "chatter"
+            },
+            {
+              "intent": "chatter"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "c2",
+          "text": "GREENING UP AT 1.23\n\nGOD MODE",
+          "want": "green_up",
+          "rules": "green_up",
+          "models": [
+            {
+              "intent": "green_up"
+            },
+            {
+              "intent": "green_up"
+            }
+          ],
+          "state": "accept",
+          "scripted": true
+        }
+      ]
+    }
+  ]
+}

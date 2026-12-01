@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from . import tips_parse, tips_tg_private, tips_tg_public, tips_x
+from . import tips_parse, tips_read, tips_tg_private, tips_tg_public, tips_x
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "config" / "tipsters.json"
@@ -236,7 +236,13 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
     return [r for r in rows if not (r.get("pick") and _pick_key(r) in seen)]
 
 
-def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", **kwargs) -> list[dict]:
+def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
+    """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
+    rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
+    return tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""), photo_url)
+
+
+def _read_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", **kwargs) -> list[dict]:
     if tips_parse.is_parlay_post(text):
         pick = tips_parse.parse_parlay(text, image=image)
         row = _payload(tipster, ext_id=ext_id, text=text, announced_pick=pick, **kwargs) if pick else None
@@ -376,6 +382,7 @@ def collect(
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 avatar=face,
+                photo_url=str(p.get("photo_url") or ""),
                 parent_id=shared.get(parent, parent),
             )
             if not rows and tips_parse.is_parlay_post(caption):
@@ -547,6 +554,8 @@ def run(
 
     if tips_ai.enabled():
         result["ai_recovery"] = tips_ai.usage()
+    if tips_read.enabled():
+        result["ai_read"] = tips_read.usage()
     if posts is not None:
         result["ai_audit"] = tips_audit.audit_posts(posts, endpoint, token)
     if evidence is not None:

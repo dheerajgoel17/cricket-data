@@ -247,3 +247,8 @@ test("a profit shift is read as a new back, not chatter", () => {
   assert.equal(profitShift("Shifted all profits"), null);
   assert.equal(isPositionUpdate("Shifted all profits on ENG A at 2.4"), false);
 });
+
+test("saying he is not closing is chatter, not a green-up", () => {
+  assert.equal(isPositionUpdate("No point greening up here.\n\n12 is huge here.\n\nJust pray!!"), false);
+  assert.equal(isPositionUpdate("GREENING UP AT 1.23\n\nGOD MODE"), true);
+});
