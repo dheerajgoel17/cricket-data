@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-01 22:03 IST
+# Cricket value bets - 2026-12-01 22:39 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -6,15 +6,15 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **moviodds_bet365**: ok, 1384 prices
 - **smarkets**: ok, 314 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **feedl**: ok, 386 prices, 15 events
+- **feedl**: ok, 386 prices, 22 events
 - **feedk**: ok, 156 prices, 5 events
 - **feedf**: ok, 230 prices, 7 events
 - **feede**: ok, 338 prices, 14 events
-- **feedj**: ok, 578 prices, 7 events
-- **feedh**: ok, 1119 prices, 45 events
-- **feedi**: ok, 1661 prices, 46 events
+- **feedj**: ok, 497 prices, 6 events
+- **feedh**: ok, 1131 prices, 45 events
+- **feedi**: ok, 1657 prices, 46 events
 
-Matches starting in next 168h: **35**, markets priced: **326**, value bets: **13** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **35**, markets priced: **324**, value bets: **13** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -49,4 +49,4 @@ Matches starting in next 168h: **35**, markets priced: **326**, value bets: **13
 
 Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), Central Zone (Women) (female), Central Zone (male), Danube Titans (W) (female), East Zone (W) (female), East Zone (Women) (female), East Zone (male), Faisalabad Region (male), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (W) (female), North East Zone (W) (female), North East Zone (Women) (female), North East Zone (male), North Zone (W) (female), North Zone (Women) (female), North Zone (male), Sohar Smashers (W) (female), South Australia Redbacks (male), South Zone (W) (female), South Zone (Women) (female), South Zone (male), Tasmanian Tigers (male), Tribhuwan Army Club (male), Wadi Kabir Royals (W) (female), West Zone (W) (female), West Zone (Women) (female), West Zone (male), Western Australia Warriors (male)
 
-Runtime 161.3s. Snapshot: `odds_20261201T163340Z.jsonl.gz`
+Runtime 156.8s. Snapshot: `odds_20261201T170936Z.jsonl.gz`
