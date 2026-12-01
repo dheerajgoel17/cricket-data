@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-01 20:00 IST
+# Cricket value bets - 2026-12-01 21:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1164 prices
+- **moviodds_bet365**: ok, 1192 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 249 prices
-- **feedl**: ok, 355 prices, 13 events
+- **smarkets**: ok, 259 prices
+- **feedl**: ok, 386 prices, 13 events
 - **feedk**: ok, 156 prices, 5 events
-- **feede**: ok, 278 prices, 11 events
+- **feede**: ok, 278 prices, 12 events
 - **feedf**: ok, 230 prices, 7 events
-- **feedj**: ok, 446 prices, 4 events
-- **feedh**: ok, 912 prices, 34 events
-- **feedi**: ok, 1303 prices, 32 events
+- **feedj**: ok, 570 prices, 8 events
+- **feedh**: ok, 981 prices, 40 events
+- **feedi**: ok, 1481 prices, 38 events
 
-Matches starting in next 168h: **23**, markets priced: **267**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **29**, markets priced: **290**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,6 +35,6 @@ Matches starting in next 168h: **23**, markets priced: **267**, value bets: **7*
 - **Australia vs England / G9182 batter_fours / Mitchell Marsh under 2.5** - why: Model 61% vs market 47% for under 2.5 fours; form 3.3 fours/inn recency-weighted T20 (n_eff 63.6; last 5: 9, 1, 0, 3, 1), bats in 96% of games played; at Manuka Oval, Canberra: 6 inns avg 1.7; vs England: 10 inns avg 2.3; context adj: venue environment +3%, at this venue -7%, team H2H context -4%. Notes: 3 market source(s) for fair price; model 0.610 vs market 0.469; assumes bet void if player doesn't bat/bowl - check book rules
 - **Dubai Capitals vs MI Emirates / Batsman Match Runs / MDKJ Perera under 21.5** - why: Model 62% vs market 54% for under 21.5 runs; form 22.9 runs/inn recency-weighted T20 (n_eff 54.8; last 5: 1, 76, 33, 6, 58), bats in 93% of games played; at Dubai International Cricket Stadium, Dubai: 13 inns avg 25.6; vs Dubai Capitals: 4 inns avg 16.5; context adj: team H2H context -2%. Notes: 2 market source(s) for fair price; model 0.618 vs market 0.536; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
 
-Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), Central Zone (Women) (female), Central Zone (male), Danube Titans (W) (female), East Zone (W) (female), East Zone (Women) (female), East Zone (male), Faisalabad Region (male), Muscat Thunders (W) (female), North East Zone (W) (female), North East Zone (Women) (female), North East Zone (male), North Zone (W) (female), North Zone (Women) (female), North Zone (male), Sohar Smashers (W) (female), South Zone (W) (female), South Zone (Women) (female), South Zone (male), Wadi Kabir Royals (W) (female), West Zone (W) (female), West Zone (Women) (female), West Zone (male), Western Australia Warriors (male)
+Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), Central Zone (Women) (female), Central Zone (male), Danube Titans (W) (female), East Zone (W) (female), East Zone (Women) (female), East Zone (male), Faisalabad Region (male), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (W) (female), North East Zone (W) (female), North East Zone (Women) (female), North East Zone (male), North Zone (W) (female), North Zone (Women) (female), North Zone (male), Sohar Smashers (W) (female), South Australia Redbacks (male), South Zone (W) (female), South Zone (Women) (female), South Zone (male), Tasmanian Tigers (male), Tribhuwan Army Club (male), Wadi Kabir Royals (W) (female), West Zone (W) (female), West Zone (Women) (female), West Zone (male), Western Australia Warriors (male)
 
-Runtime 182.5s. Snapshot: `odds_20261201T143042Z.jsonl.gz`
+Runtime 151.8s. Snapshot: `odds_20261201T153043Z.jsonl.gz`
