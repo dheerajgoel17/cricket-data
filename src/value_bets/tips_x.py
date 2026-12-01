@@ -154,6 +154,11 @@ def fetch_handle_timeline(
         except (urllib.error.URLError, TimeoutError) as exc:
             if diagnostics is not None:
                 diagnostics["feed"] = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
+                if isinstance(exc, urllib.error.HTTPError):  # what the mirror said, so a block can be told from a wrong address
+                    try:
+                        diagnostics["feed_says"] = " ".join(re.sub(r"<[^>]+>", " ", exc.read(400).decode("utf-8", "replace")).split())[:120]
+                    except OSError:
+                        pass
     base = syndication_base()
     if not base:
         if diagnostics is not None:
