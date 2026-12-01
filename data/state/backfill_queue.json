@@ -1,5 +1,5 @@
 {
- "afghanistan_enumerated_at": "2026-11-30T13:54:16",
+ "afghanistan_enumerated_at": "2026-12-01T21:30:38",
  "already_in_cricsheet": [
   {
    "canonical_id": "1290881",
@@ -19898,6 +19898,38 @@
    "checked_at": "2026-11-29T12:06:45",
    "key": "2026-11-28-Afghanistan-Australia",
    "reason": "date 2027-10-18 != 2026-11-28; sitemap date 2026-11-28 != page date 2027-10-18; match status is 'Upcoming', not finished"
+  },
+  {
+   "checked": [
+    "14P4"
+   ],
+   "checked_at": "2026-12-01T21:30:41",
+   "key": "2026-11-30-Afghanistan-Pakistan",
+   "reason": "date 2027-10-08 != 2026-11-30; sitemap date 2026-11-30 != page date 2027-10-08; match status is 'Upcoming', not finished"
+  },
+  {
+   "checked": [
+    "14PA"
+   ],
+   "checked_at": "2026-12-01T21:30:48",
+   "key": "2026-11-30-Afghanistan-Zimbabwe",
+   "reason": "date 2027-10-11 != 2026-11-30; sitemap date 2026-11-30 != page date 2027-10-11; match status is 'Upcoming', not finished"
+  },
+  {
+   "checked": [
+    "14PF"
+   ],
+   "checked_at": "2026-12-01T21:30:55",
+   "key": "2026-11-30-Afghanistan-India",
+   "reason": "date 2027-10-14 != 2026-11-30; sitemap date 2026-11-30 != page date 2027-10-14; match status is 'Upcoming', not finished"
+  },
+  {
+   "checked": [
+    "14PM"
+   ],
+   "checked_at": "2026-12-01T21:31:02",
+   "key": "2026-11-30-Afghanistan-Australia",
+   "reason": "date 2027-10-18 != 2026-11-30; sitemap date 2026-11-30 != page date 2027-10-18; match status is 'Upcoming', not finished"
   }
  ],
  "pending": []
