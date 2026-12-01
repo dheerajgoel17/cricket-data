@@ -55,7 +55,7 @@ def test_vet_is_off_without_the_flag_and_holds_nothing(monkeypatch):
 
 def test_vet_drops_a_held_post_and_reports_it(monkeypatch):
     monkeypatch.setenv("TIPS_AI_READ", "1")
-    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
     tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0})
     monkeypatch.setattr(tips_read, "read", lambda *a, **k: ({"intent": "chatter", "closes": None, "note": ""}, {"intent": "chatter", "closes": None, "note": ""}))
     rows = [{"id": "tg:c:1", "pick": {"kind": "fancy", "side": "under", "line": 0.5, "action": "lay", "intent": "tip", "team": "SA A"}}]
@@ -66,12 +66,29 @@ def test_vet_drops_a_held_post_and_reports_it(monkeypatch):
 
 
 def test_a_model_that_gives_nothing_is_replaced_by_the_next_in_the_list(monkeypatch):
-    monkeypatch.setattr(tips_read, "MODELS", ("a", "b", "c"))
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": n} for n in "abc"])
     tips_read._STATE.update({"history": {}, "entries": {}})
     answers = {"a": {"intent": "exit", "closes": None, "note": ""}, "b": None, "c": {"intent": "exit", "closes": None, "note": ""}}
     asked = []
-    monkeypatch.setattr(tips_read, "_ask", lambda model, *args: asked.append(model) or answers[model])
+    monkeypatch.setattr(tips_read, "_ask", lambda reader, *args: asked.append(reader["name"]) or answers[reader["name"]])
     got = tips_read.read("EXITED AT 1.37 SA A", "t")
     assert [g["intent"] for g in got] == ["exit", "exit"] and sorted(asked) == ["a", "b", "c"]
     answers["c"] = None
     assert tips_read.read("EXITED AT 1.37 SA A", "t")[1] is None  # still none: the rules decide, counted as unverified
+
+
+def test_readers_follow_the_keys_that_are_set(monkeypatch):
+    for k in ("GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
+        monkeypatch.delenv(k, raising=False)
+    assert tips_read.readers() == []
+    monkeypatch.setenv("GROQ_API_KEY", "g")
+    monkeypatch.setenv("GEMINI_API_KEY", "m")
+    assert [r["name"] for r in tips_read.readers()] == ["groq", "gemini"]
+    monkeypatch.setenv("TIPS_CLOUDFLARE_API_BASE", "https://example.invalid/client/v4")
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
+    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "gemini"]
+    monkeypatch.setenv("TIPS_AI_READERS", "gemini,cloudflare")
+    assert [r["name"] for r in tips_read.readers()] == ["gemini", "cloudflare"]
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    assert tips_read.enabled()
