@@ -234,6 +234,7 @@ A new status = a new tone (or surface) here, with the web + app twins, the `/des
 | --- | --- | --- |
 | Empty state | `EmptyState` | `mobile/src/ui/empty-state` (compatible) |
 | Failed load with retry | `ErrorState` (app) | `mobile/src/ui/empty-state`: `EmptyState` plus a "Try again" button; web uses the page's own retry |
+| Day filter | `DateStrip` | `DateStrip` (shared calendar labels, native press and selection feedback) |
 | Chips / filters | `Chip` / `PillGroup` / `PillTabs` | `Chips` / `ActiveChip` / `ChoiceChip` / Capsule |
 | Sticky filter band | `StickyFilterBand` (+ flush header) | **Native-designed** — `BlurBar merge` (Player + Fixture); list/header scroll (Props / Fancy); short sticky section only (Ground); no blind web sticky under BlurBar |
 | Fixture scoreboard shell | `-mx-gutter bg-card border-b` | `scoreShell` + flush accordion / live strip — **twin** |

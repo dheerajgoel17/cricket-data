@@ -852,3 +852,8 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `mobile/src/ui/match-header.tsx`, `mobile/src/ui/live-board.tsx`, `mobile/src/ui/cricket-icons.tsx`, `mobile/src/app/fixture/[id]/index.tsx`.
 - **Change:** The fixture uses the split team-colour header, bat and ball marks, run rate, and a match info row below the live strip. The strip aligns batters and the bowler under their teams and uses shared ball outcomes for colour and accessible labels. The expanded scorecard has innings controls, player avatars, short names, aligned batting and bowling columns, and the fall-of-wickets track and rows.
 - **Callers:** Native fixture and its expanded scorecard.
+
+### 2026-12-01 — Native date strip
+- **Path:** `mobile/src/ui/date-strip.tsx`, Props and Fancy tab headers.
+- **Change:** Both tabs use the web calendar labels with a flat weekday and date row, a selected date pill and underline, scrollable touch targets, and native selection haptics.
+- **Callers:** App Props and Match Fancy tabs.
