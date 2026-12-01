@@ -117,15 +117,15 @@ def test_a_nickname_becomes_the_fixtures_own_side_only_when_both_models_name_it(
 
 
     def row():
-        return [{"id": "x:1", "pick": {"kind": "fancy", "team": "BANGLAMONG", "side": "over", "line": 207.5, "action": "back", "intent": "tip"}}]
+        return [{"id": "x:1", "pick": {"kind": "fancy", "team": "TIGERS", "side": "over", "line": 207.5, "action": "back", "intent": "tip"}}]
 
     both = tips_read._clean(reply("Bangladesh"), set(), sides)
     monkeypatch.setattr(tips_read, "read", lambda *a, **k: (both, both))
-    out = tips_read.vet(row(), "BANGLAMONG 208 YES\nHALF STAKE MORE", "t", "x:1", fixtures=fixtures)
-    assert out[0]["pick"]["team"] == "Bangladesh" and tips_read.usage()["renamed"][0]["wrote"] == "BANGLAMONG"
+    out = tips_read.vet(row(), "TIGERS 208 YES\nHALF STAKE MORE", "t", "x:1", fixtures=fixtures)
+    assert out[0]["pick"]["team"] == "Bangladesh" and tips_read.usage()["renamed"][0]["wrote"] == "TIGERS"
     split = tips_read._clean(reply("South Africa"), set(), sides)
     monkeypatch.setattr(tips_read, "read", lambda *a, **k: (both, split))
-    assert tips_read.vet(row(), "BANGLAMONG 208 YES", "t", "x:2", fixtures=fixtures)[0]["pick"]["team"] == "BANGLAMONG"  # no agreement: left as written
+    assert tips_read.vet(row(), "TIGERS 208 YES", "t", "x:2", fixtures=fixtures)[0]["pick"]["team"] == "TIGERS"  # no agreement: left as written
     assert tips_read._clean(reply("Pakistan"), set(), sides)["side"] == ""  # a side that is not in today's list is dropped
     rules_know = [{"id": "x:3", "pick": {"kind": "fancy", "team": "Bangladesh", "side": "over", "line": 1, "action": "back", "intent": "tip"}}]
     monkeypatch.setattr(tips_read, "read", lambda *a, **k: (tips_read._clean(reply("South Africa"), set(), sides),) * 2)
