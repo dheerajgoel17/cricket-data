@@ -1,25 +1,26 @@
-# Cricket value bets - 2026-12-01 10:00 IST
+# Cricket value bets - 2026-12-01 11:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1978 prices
+- **moviodds_bet365**: ok, 1968 prices
 - **smarkets**: ok, 292 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **feedl**: ok, 624 prices, 10 events
+- **feedl**: ok, 628 prices, 10 events
 - **feedk**: ok, 178 prices, 5 events
-- **feede**: ok, 306 prices, 11 events
-- **feedf**: ok, 488 prices, 12 events
+- **feede**: ok, 306 prices, 10 events
 - **feedj**: ok, 757 prices, 7 events
-- **feedh**: ok, 992 prices, 34 events
-- **feedi**: ok, 1511 prices, 35 events
+- **feedf**: ok, 488 prices, 12 events
+- **feedh**: ok, 992 prices, 38 events
+- **feedi**: ok, 1530 prices, 27 events
 
-Matches starting in next 168h: **20**, markets priced: **401**, value bets: **12** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **20**, markets priced: **403**, value bets: **13** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
 | 12-01 13:30 IST | South Africa vs Bangladesh | Bowler Milestones | Shoriful Islam 2+ yes | 3.50 @ moviodds_bet365 | 3.14 | 0.3984 | 11.3% | 1.13% | low |
-| 12-01 13:30 IST | South Africa vs Bangladesh | G9181 batter_sixes | Quinton de Kock under 0.5 | 2.20 @ feedi_d | 2.01 | 0.569 | 9.5% | 1.97% | medium |
+| 12-01 13:30 IST | South Africa vs Bangladesh | G9182 batter_fours | Tony de Zorzi under 2.5 | 2.10 @ feedi_d | 1.92 | 0.5989 | 9.6% | 2.00% | medium |
+| 12-01 13:30 IST | South Africa vs Bangladesh | G9182 batter_fours | Towhid Hridoy under 1.5 | 2.38 @ feedi_d | 2.18 | 0.5231 | 8.9% | 1.62% | medium |
 | 12-01 13:30 IST | South Africa vs Bangladesh | Bowler Total Match Wickets | Taskin Ahmed over 1.5 | 3.00 @ moviodds_bet365 | 2.75 | 0.4245 | 8.9% | 1.11% | medium |
 | 12-01 13:30 IST | South Africa vs Bangladesh | To score 50 - Quinton de Kock | Quinton de Kock 50+ no | 1.57 @ feedi_d | 1.49 | 0.7373 | 5.3% | 2.00% | medium |
 | 12-01 20:00 IST | Gulf Giants vs Sharjah Warriorz | To score at least 50 Runs | James Vince 50+ yes | 4.75 @ feedk_leoal | 4.26 | 0.2236 | 11.5% | 0.77% | medium |
@@ -33,7 +34,8 @@ Matches starting in next 168h: **20**, markets priced: **401**, value bets: **12
 
 ### Why / notes per bet
 - **South Africa vs Bangladesh / Bowler Milestones / Shoriful Islam 2+ yes** - why: Model 40% vs market 25% for 2+ wkts; form 1.7 wkts/spell recency-weighted ODI (n_eff 14.5; last 5: 0, 2, 4, 0, 6), bowls in 94% of games, 8.3 overs/spell; vs South Africa: 4 spells avg 1.0. Notes: 1 market source(s) for fair price; model 0.398 vs market 0.252; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on moviodds_bet365 O/U 1.5 (de-vigged 0.269); price via unofficial Book A mirror - confirm on Book A before betting
-- **South Africa vs Bangladesh / G9181 batter_sixes / Quinton de Kock under 0.5** - why: Model 57% vs market 44% for under 0.5 sixes; form 1.6 sixes/inn recency-weighted ODI (n_eff 13.6; last 5: 0, 2, 1, 6, 0), bats in 96% of games played; at Buffalo Park, KuGumpo City: 2 inns avg 2.0; vs Bangladesh: 7 inns avg 1.7. Notes: 3 market source(s) for fair price; model 0.569 vs market 0.439; assumes bet void if player doesn't bat/bowl - check book rules
+- **South Africa vs Bangladesh / G9182 batter_fours / Tony de Zorzi under 2.5** - why: Model 60% vs market 46% for under 2.5 fours; form 3.7 fours/inn recency-weighted ODI (n_eff 11.5; last 5: 0, 6, 7, 0, 7), bats in 86% of games played; at Buffalo Park, KuGumpo City: 1 inns avg 4.0. Notes: 2 market source(s) for fair price; model 0.599 vs market 0.459; assumes bet void if player doesn't bat/bowl - check book rules
+- **South Africa vs Bangladesh / G9182 batter_fours / Towhid Hridoy under 1.5** - why: Model 52% vs market 41% for under 1.5 fours; form 2.1 fours/inn recency-weighted ODI (n_eff 23.2; last 5: 0, 0, 0, 5, 1), bats in 92% of games played. Notes: 2 market source(s) for fair price; model 0.523 vs market 0.406; assumes bet void if player doesn't bat/bowl - check book rules
 - **South Africa vs Bangladesh / Bowler Total Match Wickets / Taskin Ahmed over 1.5** - why: Model 42% vs market 31% for over 1.5 wkts; form 1.7 wkts/spell recency-weighted ODI (n_eff 21.4; last 5: 2, 3, 2, 2, 2), bowls in 95% of games, 8.3 overs/spell; at Buffalo Park, KuGumpo City: 1 spells avg 2.0; vs South Africa: 6 spells avg 1.7. Notes: 2 market source(s) for fair price; model 0.424 vs market 0.313; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
 - **South Africa vs Bangladesh / To score 50 - Quinton de Kock / Quinton de Kock 50+ no** - why: Model 74% vs market 62% for 50+ runs; form 42.4 runs/inn recency-weighted ODI (n_eff 13.6; last 5: 0, 15, 14, 106, 8), bats in 96% of games played; at Buffalo Park, KuGumpo City: 2 inns avg 60.5; vs Bangladesh: 7 inns avg 79.7. Notes: 7 market source(s) for fair price; model 0.737 vs market 0.615; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Gulf Giants vs Sharjah Warriorz / To score at least 50 Runs / James Vince 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 30.8 runs/inn recency-weighted T20 (n_eff 100.0; last 5: 19, 23, 31, 106, 10), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 16 inns avg 29.1; vs Gulf Giants: 1 inns avg 31.0; context adj: team H2H context +4%. Notes: 3 market source(s) for fair price; model 0.224 vs market 0.244; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on feedk_leoal O/U 22.5 (de-vigged 0.500)
@@ -52,4 +54,4 @@ Matches starting in next 168h: **20**, markets priced: **401**, value bets: **12
 
 Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), East Zone (W) (female), Lumbini Province (male), North East Zone (W) (female), North Zone (W) (female), South Zone (W) (female), Sudurpashchim Province (male), West Zone (W) (female)
 
-Runtime 128.3s. Snapshot: `odds_20261201T043036Z.jsonl.gz`
+Runtime 237.8s. Snapshot: `odds_20261201T053044Z.jsonl.gz`
