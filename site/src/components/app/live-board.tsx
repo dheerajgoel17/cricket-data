@@ -8,7 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { BatIcon } from "@/components/app/cricket-icons";
 import { PillGroup } from "@/components/app/pill-group";
 import { PlayerFace, TeamBadge } from "@/components/app/badges";
-import { PlayerAvatar } from "@/components/app/portrait";
+import { PlayerAvatar, PlayerPortrait } from "@/components/app/portrait";
 import { DataTable } from "@/components/app/page";
 import { abbr } from "@/lib/format";
 import { shortDismissal, shortName } from "@/lib/scorecard-names";
@@ -37,10 +37,16 @@ function Who({ name, team, sides, strike, short, plain, className }: { name: str
   return idx != null ? <Link to={`/player/${idx}`} title={short ? name : undefined} className={cn(cls, plain ? "transition-colors hover:text-primary active:opacity-70" : "underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-primary active:opacity-70")}>{label}</Link> : <span title={short ? name : undefined} className={cls}>{label}</span>;
 }
 
-/** Desktop strip portrait: the player's face in his team's shirt (`PlayerAvatar`); the helmet when the name is unknown. */
+/** Desktop strip portrait: the player in his team's shirt, no circle or background, so the figure can stand on the strip's bottom edge (`PlayerPortrait`); the helmet when the name is unknown. */
 function Kit({ name, team, sides }: { name: string; team?: string; sides?: Side[] }) {
   const idx = usePlayerIdx(name, team, sides);
-  return idx != null ? <PlayerAvatar idx={idx} team={team} className="size-16" /> : <PlayerFace idx={null} size="xl" />;
+  return idx != null ? <PlayerPortrait idx={idx} team={team} className="w-16" /> : <PlayerFace idx={null} size="xl" />;
+}
+
+/** Scorecard-row avatar: the round face in the team's shirt (`PlayerAvatar`); the helmet when the name is unknown. */
+function RowKit({ name, team, sides }: { name: string; team?: string; sides?: Side[] }) {
+  const idx = usePlayerIdx(name, team, sides);
+  return idx != null ? <PlayerAvatar idx={idx} team={team} className="size-10" /> : <PlayerFace idx={null} size="md" />;
 }
 
 /** The player's avatar (silhouette when the name is unknown), resolved the same way as `Who`. */
@@ -252,6 +258,7 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
   const k = teams?.findIndex(([n]) => teamKey(n) === teamKey(inn.team)) ?? -1;
   const colour = two && k >= 0 ? two[k] : teamColor(inn.team || "");
   const extras = extrasText(inn.extras);
+  const bowlTeam = teams?.find(([n]) => teamKey(n) !== teamKey(inn.team))?.[0]; // the side bowling in this innings
   return (
     <div className="flex flex-col pb-snug">
       {multi ? (
@@ -283,7 +290,7 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
                   const runs = p.runs ?? 0;
                   return [
                     <span key="n" className="flex items-center gap-snug">
-                      <Face name={p.name} team={p.team || inn.team} sides={teams} className="size-8" />
+                      <RowKit name={p.name} team={p.team || inn.team} sides={teams} />
                       <span className="min-w-0">
                         <span className="flex items-center gap-tight text-callout font-label leading-snug">
                           <Who name={p.name} team={p.team || inn.team} sides={teams} strike={onStrike(p.name)} short plain />
@@ -346,7 +353,7 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
             <DataTable
               columns={["Bowler", "O", "M", "R", "W", "Econ"]}
               rows={inn.bowlers.map((p: any) => [
-                <span key="n" className="flex items-center gap-snug"><Face name={p.name} team={p.team} sides={teams} size="sm" /><Who name={p.name} team={p.team} sides={teams} short plain className="text-callout" /></span>,
+                <span key="n" className="flex items-center gap-snug"><RowKit name={p.name} team={p.team || bowlTeam} sides={teams} /><Who name={p.name} team={p.team} sides={teams} short plain className="text-callout" /></span>,
                 fmtOv(p.overs),
                 p.maidens ?? 0,
                 p.conceded ?? 0,
@@ -371,33 +378,32 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
   const batTeam = batters[0]?.team;
   // batters under the batting side, bowler under the fielding side; unknown → bowler left (the old layout)
   const batLeft = !!(batTeam && order && teamKey(batTeam) === teamKey(order[0]));
-  const bowl = (
-    <>
-      {bw ? (
-        <div className="flex min-w-0 items-baseline gap-snug lg:items-center lg:gap-inset">
-          <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Kit name={bw.name} team={bw.team} sides={teams} /></span>
-          <div className="flex min-w-0 flex-1 items-baseline justify-between gap-snug lg:grid lg:justify-start lg:gap-hair">
-            <Who name={bw.name} team={bw.team} sides={teams} short className="min-w-0 truncate text-callout" />
-            <span className="shrink-0 font-condensed text-callout font-emphasis tabular-nums text-muted-foreground lg:text-body">
-              {[ov(bw) ?? "–", bw.conceded ?? 0, bw.wickets ?? 0].join("-")}
-            </span>
-          </div>
+  const tape = balls.length ? <OverBalls balls={balls} /> : !!board.overs.length ? <Overs overs={board.overs} /> : null;
+  // desktop: the portrait stands on the strip's bottom edge, the text sits mid-height, the over's balls go to the bowler's right
+  const bowl = bw ? (
+    <div className="grid min-w-0 gap-snug lg:flex lg:items-end lg:gap-inset">
+      <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Kit name={bw.name} team={bw.team} sides={teams} /></span>
+      <div className="grid min-w-0 gap-snug lg:flex lg:flex-1 lg:items-center lg:justify-between lg:gap-inset lg:self-center lg:py-inset">
+        <div className="flex min-w-0 items-baseline justify-between gap-snug lg:grid lg:justify-start lg:gap-hair">
+          <Who name={bw.name} team={bw.team} sides={teams} short className="min-w-0 truncate text-callout" />
+          <span className="shrink-0 font-condensed text-callout font-emphasis tabular-nums text-muted-foreground lg:text-body">
+            {[ov(bw) ?? "–", bw.conceded ?? 0, bw.wickets ?? 0].join("-")}
+          </span>
         </div>
-      ) : (
-        <span className="text-footnote text-muted-foreground">—</span>
-      )}
-      {balls.length ? (
-        <OverBalls balls={balls} />
-      ) : !!board.overs.length ? (
-        <Overs overs={board.overs} />
-      ) : null}
+        {tape ? <div className="min-w-0 lg:shrink-0">{tape}</div> : null}
+      </div>
+    </div>
+  ) : (
+    <>
+      <span className="text-footnote text-muted-foreground">—</span>
+      {tape}
     </>
   );
   const bat = batters.length ? batters.map((p: any) => (
-    <div key={p.name} className="flex min-w-0 items-baseline gap-snug lg:items-center lg:gap-inset">
-      <span className={cn("size-1.5 shrink-0 rounded-full", p.strike ? "bg-foreground" : "bg-transparent")} aria-hidden />
+    <div key={p.name} className="flex min-w-0 items-baseline gap-snug lg:items-end lg:gap-inset">
+      <span className={cn("size-1.5 shrink-0 rounded-full lg:self-center", p.strike ? "bg-foreground" : "bg-transparent")} aria-hidden />
       <span className="hidden shrink-0 lg:inline-flex" aria-hidden="true"><Kit name={p.name} team={p.team} sides={teams} /></span>
-      <div className="flex min-w-0 flex-1 items-baseline justify-between gap-snug lg:grid lg:justify-start lg:gap-hair">
+      <div className="flex min-w-0 flex-1 items-baseline justify-between gap-snug lg:grid lg:justify-start lg:gap-hair lg:self-center lg:py-inset">
         <Who name={p.name} team={p.team} sides={teams} short className="min-w-0 truncate text-callout" />
         <span className="shrink-0 font-condensed text-callout tabular-nums lg:text-body">
           <b className="font-emphasis text-foreground">{p.runs ?? 0}</b>
@@ -410,9 +416,9 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
     <span className="text-footnote text-muted-foreground">—</span>
   );
   return (
-    <section aria-label="Live scoreboard" className="grid grid-cols-2 bg-card">
-      <div className={cn("grid min-w-0 content-start gap-snug border-r border-hairline py-inset pl-gutter pr-inset", batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bat : bowl}</div>
-      <div className={cn("grid min-w-0 content-start gap-snug py-inset pl-inset pr-gutter", !batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bowl : bat}</div>
+    <section aria-label="Live scoreboard" className="grid grid-cols-2 overflow-hidden bg-card">
+      <div className={cn("grid min-w-0 content-start gap-snug border-r border-hairline py-inset pl-gutter pr-inset lg:pb-0", batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bat : bowl}</div>
+      <div className={cn("grid min-w-0 content-start gap-snug py-inset pl-inset pr-gutter lg:pb-0", !batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bowl : bat}</div>
     </section>
   );
 }

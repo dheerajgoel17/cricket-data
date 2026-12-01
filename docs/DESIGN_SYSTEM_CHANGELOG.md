@@ -866,3 +866,5 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 ### 2026-12-01 · LiveBoard desktop player photos
 
 The desktop fixture strip shows the shared player avatar in the team kit (`PlayerAvatar`, 64 px, name above score; the two batters side by side) beside the active batters and current bowler. The MatchScoreboard catalogue renders the same strip. Compact web layouts and the native scorecard retain their existing density.
+
+The strip's portraits (`PlayerPortrait`) have no circle or background and stand on the strip's bottom edge; the current over's balls sit to the bowler's right. The expanded scorecard's batting and bowling rows use the round `PlayerAvatar` in the team kit.
