@@ -101,6 +101,8 @@ export function MatchHeader({ item, onShare, onGround, bare }: { item: RailItem;
   const roleOf = (name: string) => (bat ? (teamKey(name) === bat ? "bat" as const : "bowl" as const) : undefined);
   const live = m.live && !m.session, pending = m.live && !item.live;
   const aName = a?.name || f.a, bName = b?.name || f.b;
+  const showTime = !m.hasScore && !m.live && !m.final && !m.delayed && !m.started;
+  const showStatus = bare ? m.final || m.delayed || m.started : !m.live || !!m.session;
   return (
     <View style={bare ? styles.bare : styles.box}>
       {bare ? null : (
@@ -122,28 +124,28 @@ export function MatchHeader({ item, onShare, onGround, bare }: { item: RailItem;
         <Half name={bName} score={b?.score} colour={cb} mirror live={live} pending={pending} yet={!b?.score?.display && !!a?.score?.display} role={roleOf(bName)} />
       </View>
 
-      <View style={bare ? styles.details : undefined}>
-        {!m.hasScore && !m.live && !m.final ? (
-          <View style={styles.whenRow}>
-            <Text style={styles.whenDay}>{dayLabel(m.when, now)}{m.timed ? `, ${localTime(m.when).toLowerCase()}` : ""}</Text>
-            {m.timed && ms > 0 ? <Text style={styles.clock}>{countdown(ms)}</Text> : null}
-          </View>
-        ) : null}
-
-        {!m.live || m.session || m.final || m.delayed || m.started ? (
-          m.live && !m.session ? null : <Text style={styles.status}>{m.status}</Text>
-        ) : null}
-
-        {place && onGround ? (
-          <Press scale={1} onPress={() => { void Haptics.selectionAsync(); onGround(); }} hitSlop={hitSlopFor(TOUCH, 17)} accessibilityRole="link" accessibilityLabel={`Ground: ${f.venue}`} style={({ pressed }) => [styles.ground, pressed && state.pressed]}>
-            <Ionicons name="location-outline" size={icon.sm} color={color["muted-foreground"]} />
-            <Text style={styles.meta} numberOfLines={1}>{place}</Text>
-            <Ionicons name="chevron-forward" size={icon.sm} color={color["muted-foreground"]} />
-          </Press>
-        ) : place && !m.live ? (
-          <Text style={styles.meta}>{place}</Text>
-        ) : null}
-      </View>
+      {(!bare || !m.live) && (
+        <View style={bare ? styles.details : undefined}>
+          {(bare ? showTime : !m.hasScore && !m.live && !m.final) && (
+            <View style={bare ? styles.detailsTime : styles.whenRow}>
+              <Text style={bare ? styles.status : styles.whenDay}>{dayLabel(m.when, now)}{m.timed ? `, ${localTime(m.when).toLowerCase()}` : ""}</Text>
+              {m.timed && ms > 0 && (
+                <Text style={bare ? styles.whenDay : styles.clock}>{bare ? `Starts in ${countdown(ms)}` : countdown(ms)}</Text>
+              )}
+            </View>
+          )}
+          {showStatus && <Text style={styles.status}>{m.status}</Text>}
+          {place && onGround ? (
+            <Press scale={1} onPress={() => { void Haptics.selectionAsync(); onGround(); }} hitSlop={hitSlopFor(TOUCH, 17)} accessibilityRole="link" accessibilityLabel={`Ground: ${f.venue}`} style={({ pressed }) => [styles.ground, pressed && state.pressed]}>
+              <Ionicons name="location-outline" size={icon.sm} color={color["muted-foreground"]} />
+              <Text style={styles.meta} numberOfLines={1}>{place}</Text>
+              <Ionicons name="chevron-forward" size={icon.sm} color={color["muted-foreground"]} />
+            </Press>
+          ) : place && !m.live ? (
+            <Text style={styles.meta}>{place}</Text>
+          ) : null}
+        </View>
+      )}
     </View>
   );
 }
@@ -151,7 +153,8 @@ export function MatchHeader({ item, onShare, onGround, bare }: { item: RailItem;
 const styles = StyleSheet.create({
   box: { gap: space.snug },
   bare: {},
-  details: { gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug },
+  details: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", columnGap: space.snug, rowGap: space.hair, paddingHorizontal: space.gutter, paddingVertical: space.snug, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
+  detailsTime: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", columnGap: space.snug, rowGap: space.hair },
   top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.snug },
   topRight: { flexDirection: "row", alignItems: "center", gap: space.snug, flexShrink: 0 },
   series: { ...t.footnoteLabel, color: color.foreground, flex: 1 },
