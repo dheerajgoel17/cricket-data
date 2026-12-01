@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-01T22:35:29Z",
+ "generated_at_utc": "2026-12-01T23:34:24Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -27,29 +27,6 @@
    "chance": 0.7745,
    "edge": 0.3941,
    "edge_pct": 39.4,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-02-abu-dhabi-knight-riders-v-desert-vipers|team_total_sixes|Desert Vipers|0|under",
-   "fixture_id": "2026-12-02-abu-dhabi-knight-riders-v-desert-vipers",
-   "match": "Abu Dhabi Knight Riders vs Desert Vipers",
-   "format": "T20",
-   "series": "International League T20 2026",
-   "start_utc": "2026-12-02T10:00:00Z",
-   "start_ist": "2026-12-02 15:30 IST",
-   "key": "team_total_sixes",
-   "team": "Desert Vipers",
-   "inn": 0,
-   "side": "under",
-   "line": 6.5,
-   "best_odds": 2,
-   "best_source": "bet365",
-   "hits": 15,
-   "played": 20,
-   "window": 20,
-   "chance": 0.6716,
-   "edge": 0.3431,
-   "edge_pct": 34.3,
    "bat_first": false
   },
   {
@@ -93,9 +70,9 @@
    "hits": 17,
    "played": 29,
    "window": 20,
-   "chance": 0.5372,
-   "edge": 0.3108,
-   "edge_pct": 31.1,
+   "chance": 0.5363,
+   "edge": 0.3086,
+   "edge_pct": 30.9,
    "bat_first": false
   },
   {
@@ -214,6 +191,29 @@
    "bat_first": false
   },
   {
+   "alert_id": "2026-12-02-abu-dhabi-knight-riders-v-desert-vipers|team_total_boundaries|Abu Dhabi Knight Riders|0|under",
+   "fixture_id": "2026-12-02-abu-dhabi-knight-riders-v-desert-vipers",
+   "match": "Abu Dhabi Knight Riders vs Desert Vipers",
+   "format": "T20",
+   "series": "International League T20 2026",
+   "start_utc": "2026-12-02T10:00:00Z",
+   "start_ist": "2026-12-02 15:30 IST",
+   "key": "team_total_boundaries",
+   "team": "Abu Dhabi Knight Riders",
+   "inn": 0,
+   "side": "under",
+   "line": 23.5,
+   "best_odds": 1.727,
+   "best_source": "bet365",
+   "hits": 17,
+   "played": 20,
+   "window": 20,
+   "chance": 0.7455,
+   "edge": 0.2876,
+   "edge_pct": 28.8,
+   "bat_first": false
+  },
+  {
    "alert_id": "2026-12-04-south-africa-v-bangladesh|match_sixes||0|under",
    "fixture_id": "2026-12-04-south-africa-v-bangladesh",
    "match": "South Africa vs Bangladesh",
@@ -277,9 +277,9 @@
    "hits": 15,
    "played": 20,
    "window": 20,
-   "chance": 0.6749,
-   "edge": 0.2149,
-   "edge_pct": 21.5,
+   "chance": 0.6732,
+   "edge": 0.2118,
+   "edge_pct": 21.2,
    "bat_first": false
   },
   {
