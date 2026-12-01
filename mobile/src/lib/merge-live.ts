@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { liveBoard, namesMatch, teamKey } from "@cricket/engine/live.js";
 import { liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
+import { resolveBookPlayer } from "@site/lib/book-player";
 
 const links = new WeakMap<object, { day: string; names: Map<string, any> }>();
 
@@ -49,12 +50,9 @@ function namesOf(rz: any): Map<string, any> {
 
 function findPlayer(store: any, rz: any, name: string, sides: string[]) {
   const teamIdx = (n: string) => (store.teams || []).findIndex((t: any) => teamKey(t.n) === teamKey(n));
-  for (const side of sides) {
-    const ti = teamIdx(side);
-    const hits = rz.players(name, ti >= 0 ? { team: ti } : {}, 2) as { idx: number; score: number }[];
-    if (hits.length && hits[0].score >= 8) return { pid: store.P.id[hits[0].idx], name: store.P.nm[hits[0].idx], team: side };
-  }
-  return null;
+  // ranked across both sides (a namesake of another team never takes the name): the site's `resolveBookPlayer`
+  const hit = resolveBookPlayer(name, sides, rz, store, teamIdx);
+  return hit ? { pid: hit.pid, name: hit.name, team: hit.team } : null;
 }
 
 /**

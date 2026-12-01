@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HOME_TOP, HOT_DAYS, byShard, dayOffset, hotDay, hotDayLabels, hotLines, hotOrder, matchChipId, mixHomeRows, norm, otherHotCount, pool, prioritizeHotGroups, sameMatch } from "./hot-lines";
+import { HOME_TOP, HOT_DAYS, byShard, dayOffset, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder, matchChipId, mixHomeRows, norm, otherHotCount, pool, prioritizeHotGroups, sameMatch } from "./hot-lines";
 
 // local clock times, so the tests hold in any time zone
 const at = (d: number, h: number, m = 0) => new Date(2026, 9, d, h, m).getTime();
@@ -40,6 +40,19 @@ describe("hotDayLabels", () => {
     expect(items[1]).toEqual(["1", "Tomorrow"]);
     expect(items[2][0]).toBe("2");
     expect(items[2][1]).not.toMatch(/Today|Tomorrow/);
+  });
+});
+
+describe("hotDayCells", () => {
+  it("is the same days as the labels: Today, then weekday + two-digit day", () => {
+    const now = new Date(2026, 9, 30, 12).getTime(); // Fri 30 Oct
+    const cells = hotDayCells(now);
+    expect(cells).toHaveLength(10);
+    expect(cells.map((c) => c.key)).toEqual(hotDayLabels(now).map(([k]) => k));
+    expect(cells[0]).toMatchObject({ weekday: "Today", day: "30" });
+    expect(cells[1].day).toBe("31");
+    expect(cells[2].day).toBe("01");
+    expect(cells[2].weekday).not.toBe("Today");
   });
 });
 

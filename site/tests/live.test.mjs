@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ballsToOvers, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  ballKind, ballsToOvers, fixFall, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
   matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseFixtureCsv, parseMatchPage, parseOvers, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
 } from "@cricket/engine/live.js";
 import { identityIndex } from "@cricket/engine/identity.js";
@@ -300,6 +300,72 @@ test("parseMatchPage current batters and bowler (hand-computed)", () => {
   assert.deepEqual(board.overs, [{ n: 17, balls: ["1", "0", "4", "W", "0", "1"] }, { n: 18, balls: ["0", "1", "1"] }], "deliveries stay grouped by over with over numbers");
 });
 
+test("fixFall puts a crossed fall of wicket back: runs and balls cannot be past the innings", () => {
+  assert.deepEqual(fixFall({ runs: 280, balls: 223, wkts: 6 }, 223, 280), { runs: 223, balls: 280, wkts: 6 }, "223/6 after 280 balls");
+  assert.deepEqual(fixFall({ runs: 173, balls: 130 }, 223, 280), { runs: 173, balls: 130 }, "a sound fall is left alone");
+  assert.deepEqual(fixFall({ runs: 280, balls: 400 }, 223, 280), { runs: 280, balls: 400 }, "swapped values that do not fit are not guessed");
+  assert.deepEqual(fixFall({ runs: 8, balls: null }, 223, 280), { runs: 8, balls: null }, "an unknown ball is left alone");
+  assert.deepEqual(fixFall({ runs: 280, balls: 223 }, null, null), { runs: 280, balls: 223 }, "no total to check against");
+});
+
+test("ballKind classifies every kind of delivery for colour coding", () => {
+  const k = (raw) => { const { kind, runs, legal } = ballKind(raw); return [kind, runs, legal]; };
+  // runs off the bat
+  assert.deepEqual(k("0"), ["dot", 0, true]);
+  assert.equal(ballKind("0").label, "•");
+  assert.deepEqual(k("1"), ["runs", 1, true]);
+  assert.deepEqual(k("2"), ["runs", 2, true]);
+  assert.deepEqual(k("3"), ["runs", 3, true]);
+  assert.deepEqual(k("5"), ["runs", 5, true]);
+  assert.deepEqual(k("4"), ["four", 4, true]);
+  assert.deepEqual(k("6"), ["six", 6, true]);
+  // wickets, with or without runs and on an illegal delivery
+  assert.deepEqual(k("W"), ["wicket", 0, true]);
+  assert.deepEqual(k("wicket"), ["wicket", 0, true]);
+  assert.deepEqual(k("1W"), ["wicket", 1, true], "run out going for the second");
+  assert.deepEqual(k("NB+W"), ["wicket", 0, false], "run out off a no-ball: a wicket, not a legal ball");
+  assert.deepEqual(k("WD+W"), ["wicket", 0, false], "stumped off a wide");
+  // wides and no-balls (the chip counts the penalty run) do not use up a ball
+  assert.deepEqual(k("WD"), ["wide", 1, false]);
+  assert.deepEqual(k("wd"), ["wide", 1, false]);
+  assert.deepEqual(k("5WD"), ["wide", 5, false], "a wide that ran to the boundary");
+  assert.deepEqual(k("NB"), ["noball", 1, false]);
+  assert.deepEqual(k("1NB"), ["noball", 1, false]);
+  assert.deepEqual(k("5NB"), ["noball", 5, false], "no-ball + a boundary off the bat");
+  assert.deepEqual(k("7NB"), ["noball", 7, false], "no-ball + a six");
+  // byes and leg byes are legal deliveries
+  assert.deepEqual(k("B"), ["bye", 1, true]);
+  assert.deepEqual(k("4B"), ["bye", 4, true]);
+  assert.deepEqual(k("1LB"), ["legbye", 1, true]);
+  assert.deepEqual(k("4lb"), ["legbye", 4, true]);
+  // penalty runs, retirements and dead balls are not deliveries
+  assert.deepEqual(k("5PEN"), ["penalty", 5, false]);
+  assert.deepEqual(k("pen"), ["penalty", 5, false]);
+  assert.deepEqual(k("retired hurt"), ["retired", 0, false]);
+  assert.deepEqual(k("dead ball"), ["dead", 0, false]);
+  // unknown tokens stay visible, empty ones vanish
+  assert.equal(ballKind("??").kind, "other");
+  assert.equal(ballKind("").kind, "none");
+  assert.equal(ballKind(null).kind, "none");
+  // spoken words for screen readers
+  assert.equal(ballKind("0").spoken, "dot ball");
+  assert.equal(ballKind("1").spoken, "1 run");
+  assert.equal(ballKind("2").spoken, "2 runs");
+  assert.equal(ballKind("5NB").spoken, "no ball and 4 runs");
+  assert.equal(ballKind("5WD").spoken, "5 wides");
+  assert.equal(ballKind("1W").spoken, "wicket and 1 run");
+  assert.equal(ballKind("NB+W").spoken, "wicket on a no ball");
+  assert.equal(ballKind("2LB").spoken, "2 leg byes");
+});
+
+test("legalBalls counts what is bowled in an over: wides, no-balls and penalty runs do not", () => {
+  assert.equal(legalBalls(["1", "0", "WD", "4", "NB", "W"]), 4);
+  assert.equal(legalBalls(["1", "0", "4", "2", "0", "6"]), 6);
+  assert.equal(legalBalls(["WD", "5PEN"]), 0);
+  assert.equal(legalBalls(["NB+W", "1LB"]), 1);
+  assert.equal(legalBalls(null), 0);
+});
+
 test("formatBall normalises extras; ongoingOverBalls is the over in progress", () => {
   assert.equal(formatBall("nb"), "NB");
   assert.equal(formatBall("2nb"), "2NB");
@@ -309,6 +375,8 @@ test("formatBall normalises extras; ongoingOverBalls is the over in progress", (
   assert.equal(formatBall("2b"), "2B");
   assert.equal(formatBall("wicket"), "W");
   assert.equal(formatBall("4"), "4");
+  assert.equal(formatBall("retired hurt"), "RET");
+  assert.equal(formatBall("dead ball"), "DB");
   assert.deepEqual(
     ongoingOverBalls({ thisOver: ["0", "1", "nb"], overs: [{ n: 1, balls: ["4", "4", "4", "4", "4", "4"] }, { n: 2, balls: ["0", "1", "nb"] }] }),
     ["0", "1", "NB"],

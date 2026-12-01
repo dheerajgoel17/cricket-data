@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { track } from "@/lib/analytics";
@@ -7,7 +8,6 @@ import { abbr, localTime, odds } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import { Chip } from "./chip";
-import { Badge } from "@/components/ui/badge";
 import { MatchStatus } from "./match-status";
 import { TeamBadge } from "./badges";
 import { StandingMark, type Standing } from "./tick";
@@ -92,7 +92,7 @@ export function NextMatch({ next, line, side, book, statLabel, standing, out }: 
         {next.opp ? <span className="shrink-0 text-body font-emphasis">vs</span> : null}
         {next.opp ? <TeamBadge name={next.opp} size="sm" eager /> : null}
         <span className="min-w-0 flex-1 truncate text-body font-emphasis">{next.opp ? abbr(next.opp) : next.match}{when ? <span className="font-normal text-muted-foreground"> on {when}</span> : null}</span>
-        {out ? <Badge variant="outline" className="shrink-0 px-snug py-hair text-caption font-label text-muted-foreground">Not in XI</Badge> : null}
+        {out ? <StatusLabel tone="muted" surface="outline">Not in XI</StatusLabel> : null}
         {!upcoming ? <MatchStatus phase={next.phase!} className="shrink-0 text-footnote" /> : null}
         {next.id ? <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" /> : null}
       </div>

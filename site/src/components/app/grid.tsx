@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { Card } from "@/components/ui/card";
@@ -34,8 +35,8 @@ export function GridTable({ g, teamIdx, line }: { g: Grid; teamIdx: number; line
               <td className="sticky left-0 z-10 whitespace-nowrap bg-card px-3 py-tight"><Link to={`/player/${p}`} className="flex items-center gap-tight hover:text-primary"><PlayerBadge idx={p} size="xs" /><PlayerName idx={p} /></Link></td>
               <td className="px-2 text-center font-label text-primary">{vals.length ? `${k}/${vals.length}` : "–"}</td>
               {g.fx.map((m) => { const x = map.get(m); return (
-                <td key={m} className="px-1 py-hair text-center">{x ? <span className={cn("inline-block min-w-8 rounded-md px-1.5 py-hair font-label", heatClass(heatStep(x[g.def.key], line)))}>{x[g.def.key]}</span>
-                  : xi?.has(m) && store.M.xq?.[m] !== 0 ? <span title="In the XI but did not bat/bowl: bet void" className="rounded-md border border-dashed border-amber/60 px-1 text-caption text-amber">VOID</span> : <span className="text-muted-foreground">–</span>}</td>); })}
+                <td key={m} className={cn("px-1 py-hair text-center", !x && xi?.has(m) && store.M.xq?.[m] !== 0 && "bg-secondary/60")}>{x ? <span className={cn("inline-block min-w-8 rounded-md px-1.5 py-hair font-label", heatClass(heatStep(x[g.def.key], line)))}>{x[g.def.key]}</span>
+                  : xi?.has(m) && store.M.xq?.[m] !== 0 ? <StatusLabel tone="void" surface="outline" title="In the XI but did not bat/bowl: bet void" /> : <span className="text-muted-foreground">–</span>}</td>); })}
             </tr>);
         })}</tbody>
       </table>

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { StatusLabel } from "@/components/app/status-label";
 import { FilterButton } from "@/components/app/chip";
 import { ScrollRow } from "@/components/app/scroll-row";
 import { useCallback, useMemo, useState, type MouseEvent, type ReactNode } from "react";
@@ -6,7 +7,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ChartBarIcon, ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
-import { RowsSkeleton } from "./skeletons";
+import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
 import { LIVE_TTL_MS, liveForFixture, lineNotIn, lineStanding, scorecardRank } from "@cricket/engine/live.js";
 import { booksOf, groupByChip, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, scoreLine, seedRow } from "@cricket/engine/hot-rows.js";
 import { Tick } from "./tick";
@@ -27,7 +28,7 @@ import { loadJson, useData } from "@/lib/data";
 import { EmptyState } from "./empty-state";
 import { StickyFilterBand } from "./page";
 import { EMPTY_PHASE } from "./home-phase-bar";
-import { byShard, hotDay, hotDayLabels, hotLines, hotOrder, matchChipId, norm, otherHotCount, pool, prioritizeHotGroups } from "@/lib/hot-lines";
+import { byShard, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder, matchChipId, norm, otherHotCount, pool, prioritizeHotGroups } from "@/lib/hot-lines";
 import { lineHomePhase, type HomePhase } from "@/lib/home-phase";
 import { abbr, odds, shortVenue } from "@/lib/format";
 import { useLinesLive } from "@/hooks/useLinesLive";
@@ -36,6 +37,8 @@ import { Button } from "@/components/ui/button";
 import { BookBadge } from "./book-badge";
 import { BookTable } from "./book-table";
 import { TeamFlag } from "./badges";
+import { motion, useReducedMotion } from "motion/react";
+import { DateStrip } from "@/components/app/date-strip";
 import { PillGroup } from "./pill-group";
 import { MiniBars, MiniBarsSlot, SCAN_ROW_GRID, ScanEdge } from "./mini-bars";
 import { ResultStamp, sideStamp } from "./result-stamp";
@@ -288,7 +291,7 @@ export function PropLineIdentity({ r, out, linkClass, onNameClick }: { r: Row; o
 /** Graph slot: MiniBars, or Not in XI / Score unavailable in its place. */
 export function PropBarsSlot({ r, soFar, out }: { r: Row; soFar: SoFar | null; out: boolean }) {
   if (out) {
-    return <MiniBarsSlot className="label-cap text-caption font-label text-muted-foreground">Not in XI</MiniBarsSlot>;
+    return <MiniBarsSlot><StatusLabel tone="muted" surface="outline">Not in XI</StatusLabel></MiniBarsSlot>;
   }
   const inPlay = r.quotes.some((q: Quote) => q.live);
   if (inPlay && (soFar == null || (soFar.v == null && soFar.state !== "void"))) {
@@ -554,13 +557,15 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
     teams: options(dayRows as any, "team", teams), formats: teams ? [] : options(dayRows as any, "fmt"), comps: teams ? [] : options(dayRows as any, "comp"), winLabel: Object.fromEntries(WINS.map(([k, l]) => [k, l])),
   }), [dayRows, teams, matchChips, urlState]);
   const active = activeFilters(sc, { day: (d) => hotDayLabels().find(([k]) => k === d)?.[1] ?? d, match: (id) => choices.matches.find((m) => m.id === id)?.label ?? id });
+  const calm = useReducedMotion();
   const priced = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : true)), [data, teams, start]);
   if (!isLoading && !scoring && !priced.length && !otherDay) return null;
   const waiting = isLoading || (scoring && !rows.length); // rows are still coming in and none of those so far is in this window: not "no rows" yet
   return (
     <section aria-label="Player props" className="flex flex-col gap-stack">
+      {urlState && isLoading && <DateStripSkeleton flush />}
       {urlState && !isLoading && (
-        <PillGroup layoutId="hot-day" label="Day" value={day} onChange={(v) => update({ day: v, match: "all" })} items={hotDayLabels()} className="min-w-0" />
+        <DateStrip layoutId="hot-day" label="Day" value={day} onChange={(v) => update({ day: v, match: "all" })} cells={hotDayCells()} flush />
       )}
       {!teams && matchChips.length > 0 && (
         <PillGroup
@@ -574,7 +579,7 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
         />
       )}
       {urlState ? (
-        <StickyFilterBand>
+        <StickyFilterBand className="-mt-snug">
           <div className="flex min-w-0 items-center gap-snug px-gutter py-snug">
             <PillGroup chips layoutId="hot-stat" label="Prop type" resetValue={teams ? "all" : undefined} value={stat} onChange={(v) => update({ stat: v })} items={tabs} className="min-w-0 flex-1" />
             <FilterButton count={active.length} onClick={() => setFiltersOpen(true)} />
@@ -602,6 +607,7 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
       )}
       <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={update} choices={choices} />
       <AnimatedHeight>
+        <motion.div key={`${day}-${waiting ? "wait" : "rows"}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
         {waiting ? <RowsSkeleton /> : !rows.length ? (
           <div className="px-inset py-stack">
             <EmptyState
@@ -621,6 +627,7 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
             outOf={(r) => lineNotIn(matchOf(r), asLine(r), identity)}
           />
         )}
+        </motion.div>
       </AnimatedHeight>
     </section>
   );

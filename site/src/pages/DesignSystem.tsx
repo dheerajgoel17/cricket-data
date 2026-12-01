@@ -24,16 +24,19 @@ import { FancyFilters } from "@/components/app/fancy-filters";
 import { Field, LiveForm, NativeSelect } from "@/components/app/forms";
 import { HeroWash, sideAccent } from "@/components/app/hero-wash";
 import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
-import { MatchScoreboard } from "@/components/app/match-scoreboard";
+import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { Note } from "@/components/app/note";
 import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
+import { hotDayCells } from "@/lib/hot-lines";
+import { Ball } from "@/components/app/live-board";
+import { DateStrip } from "@/components/app/date-strip";
 import { PillGroup } from "@/components/app/pill-group";
 import { PillTabs } from "@/components/app/pill-tabs";
-import { RowsSkeleton } from "@/components/app/skeletons";
+import { DateStripSkeleton, RowsSkeleton } from "@/components/app/skeletons";
 import { PnlCurve, TipCard, TipsHero, TipsterLabel } from "@/components/app/tip-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -150,6 +153,9 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("PillGroup — default"), label: "PillGroup" },
     { id: slugify("PillGroup — segmented"), label: "Segmented" },
     { id: slugify("PillGroup — sub"), label: "Sub" },
+    { id: slugify("StatusLabel — marks"), label: "StatusLabel" },
+    { id: slugify("Ball chips"), label: "Ball chips" },
+    { id: slugify("DateStrip"), label: "DateStrip" },
     { id: slugify("PillTabs"), label: "PillTabs" },
   ],
   feedback: [
@@ -259,6 +265,7 @@ export function DesignSystemPage() {
   const [pill, setPill] = useState("t20");
   const [seg, setSeg] = useState("over");
   const [sub, setSub] = useState("live");
+  const [day, setDay] = useState("0");
   const [tab, setTab] = useState("log");
   const [chipOn, setChipOn] = useState(true);
   const [loadingBtn, setLoadingBtn] = useState(false);
@@ -407,10 +414,10 @@ export function DesignSystemPage() {
         <PreviewFrame title="StatusLabel" description="Match / row status: tone (live · inPlay · session · muted) × surface (pill · plain · dot). LIVE pill = match live. InPlayBadge copy = In play line (line/odds). Prop rows skip per-player Live." source="components/app/status-label.tsx">
           <div className="flex flex-col gap-stack">
             <div className="flex flex-wrap items-center gap-snug">
-              <StatusLabel tone="live" surface="pill" />
-              <StatusLabel tone="session" surface="pill">Stumps</StatusLabel>
-              <StatusLabel tone="muted" surface="pill">Final</StatusLabel>
-              <StatusLabel tone="muted" surface="pill">Started</StatusLabel>
+              <StatusLabel tone="live" surface="soft" />
+              <StatusLabel tone="session" surface="soft">Stumps</StatusLabel>
+              <StatusLabel tone="muted" surface="soft">Final</StatusLabel>
+              <StatusLabel tone="muted" surface="soft">Started</StatusLabel>
             </div>
             <div className="flex flex-wrap items-center gap-snug">
               <StatusLabel tone="live" surface="dot" />
@@ -443,6 +450,41 @@ export function DesignSystemPage() {
             <PillGroup sub layoutId="ds-sub" label="Phase" value={sub} onChange={setSub} items={[["live", "In play"], ["pre", "Pre-match"], ["done", "Completed"]]} />
           </div>
         </PreviewFrame>
+        <PreviewFrame title="StatusLabel — marks" description="The one status recipe: tone = meaning, surface = how it is drawn. Every LIVE / In play line / session / VOID / Not in XI / Hit / Miss mark is this component." source="components/app/status-label.tsx" canvasClassName="items-stretch">
+          <div className="grid w-full gap-snug">
+            {([
+              ["plain", [["live", "Live"], ["inPlay", "In play line"], ["session", "Stumps"], ["muted", "Final"], ["hit", "Hit"], ["miss", "Miss"]]],
+              ["soft", [["live", "LIVE"], ["inPlay", "In play line"], ["session", "DRINKS"], ["pending", "Open"], ["hit", "Won"], ["miss", "Lost"], ["muted", "Final"]]],
+              ["outline", [["void", "VOID"], ["muted", "Not in XI"]]],
+              ["dot", [["live", "Live"]]],
+            ] as const).map(([surface, tones]) => (
+              <div key={surface} className="flex flex-wrap items-center gap-snug">
+                <span className="w-14 shrink-0 text-footnote text-muted-foreground">{surface}</span>
+                {tones.map(([tone, text]) => <StatusLabel key={tone + text} tone={tone as never} surface={surface as never}>{text}</StatusLabel>)}
+              </div>
+            ))}
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="Ball chips" description="Ball by ball, coloured by what happened (engine ballKind): dot, runs, four, six, wicket, wide / no-ball (amber), bye / leg bye, penalty, retired. Wides and no-balls do not use a ball of the over." source="components/app/live-board.tsx · packages/engine/live.js">
+          <div className="grid w-full gap-snug">
+            {([
+              ["Runs", ["0", "1", "2", "3", "5"]],
+              ["Boundaries", ["4", "6"]],
+              ["Wicket", ["W", "1W", "NB+W"]],
+              ["Wide / no-ball", ["WD", "5WD", "NB", "5NB", "7NB"]],
+              ["Byes", ["B", "4B", "1LB", "4LB"]],
+              ["Other", ["5PEN", "RET", "DB"]],
+            ] as const).map(([name, balls]) => (
+              <div key={name} className="flex flex-wrap items-center gap-snug">
+                <span className="w-24 shrink-0 text-footnote text-muted-foreground">{name}</span>
+                <span className="flex flex-wrap items-center gap-hair">{balls.map((b) => <Ball key={b} b={b} />)}</span>
+              </div>
+            ))}
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="DateStrip" description="Day filter on Props and Fancy: weekday over two-digit date, selected = primary pill behind the number + underline on the row hairline." source="components/app/date-strip.tsx" canvasClassName="items-end bg-background">
+          <div className="w-full px-gutter"><DateStrip layoutId="ds-day" label="Day" value={day} onChange={setDay} cells={hotDayCells()} /></div>
+        </PreviewFrame>
         <PreviewFrame title="PillTabs" description="Twin of PillGroup for TabsContent panels." source="components/app/pill-tabs.tsx">
           <PillTabs layoutId="ds-tabs" value={tab} onChange={setTab} tabs={[["log", "Game log"], ["splits", "Splits"], ["hits", "When it hits"]]}>
             <p className="text-callout text-muted-foreground">Active panel: {tab}</p>
@@ -460,7 +502,7 @@ export function DesignSystemPage() {
           </div>
         </PreviewFrame>
         <PreviewFrame title="Loading skeleton" description="Page-shaped placeholders — never a bare spinner on product lists." canvasClassName="items-stretch">
-          <div className="w-full"><RowsSkeleton rows={3} /></div>
+          <div className="w-full px-gutter"><DateStripSkeleton /><RowsSkeleton rows={3} /></div>
         </PreviewFrame>
         <PreviewFrame title="Unknown / error" description="Same EmptyState job with a retry action.">
           <EmptyState compact title="Couldn’t load props" body="Check the connection and try again." action={<Button type="button" variant="secondary" size="sm">Retry</Button>} />
@@ -548,7 +590,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MatchScoreboard"
-          description="Fixture header: series + StatusLabel live pill (white on miss) · split halves (cropped crest, score, overs; batting half lifted) · live strip (bowler O-R-W + ongoing over | batters)."
+          description="Fixture header: split halves (cropped crest, score, run rate; bat mark) · live strip · info row (series · format, LIVE caption with the on-air dot) with the scorecard bar (bowler O-R-W + ongoing over | batters)."
           source="components/app/match-scoreboard.tsx · live-board.tsx"
           canvasClassName="items-stretch bg-background"
         >
@@ -556,10 +598,6 @@ export function DesignSystemPage() {
             <MatchScoreboard
               a={{ name: "India", ix: -1, score: { display: "210/5", runs: 210, wkts: 5, overs: 20 } }}
               b={{ name: "Australia", ix: -1, score: { display: "48/2", runs: 48, wkts: 2, overs: 5.4 } }}
-              badge="LIVE"
-              livePulse
-              series="ICC T20 World Cup"
-              meta={<>T20 · Men</>}
               live
               strip={
                 <section aria-label="Live scoreboard demo" className="grid grid-cols-2 gap-snug border-t border-hairline bg-secondary/40 px-gutter py-snug">
@@ -605,6 +643,7 @@ export function DesignSystemPage() {
                 </section>
               }
             />
+            <MatchInfoRow badge="LIVE" livePulse series="ICC T20 World Cup" meta={<>T20 · Men</>} className="border-t border-hairline" />
           </div>
         </PreviewFrame>
         <PreviewFrame title="TeamBadge sizes" description="xs/sm/md initials use text-caption; lg/xl use callout/title. Flag for tight rows." source="components/app/badges.tsx">

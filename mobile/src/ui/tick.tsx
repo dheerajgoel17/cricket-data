@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { StatusLabel } from "@/ui/status-label";
 import { StyleSheet, View, type TextStyle } from "react-native";
 import { Text } from "@/ui/text";
 import Animated, { interpolateColor, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
@@ -75,7 +76,7 @@ const VERDICT = { cleared: "Cleared", missed: "Missed", push: "On the line" } as
 /** So-far / final / Cleared against the booked line, flashing when the scorecard moves the number (the site's `StandingMark`). */
 export function StandingMark({ standing, line }: { standing: Standing | null | undefined; line?: number }) {
   if (!standing) return null;
-  if (standing.state === "void") return <Text style={styles.void}>VOID</Text>;
+  if (standing.state === "void") return <StatusLabel tone="void" surface="outline" />;
   const need = stillNeed(standing.v, line, standing.verdict);
   const tone = standing.verdict === "cleared" ? color.primary : standing.verdict === "missed" ? color.miss : color["muted-foreground"];
   return (
@@ -92,5 +93,4 @@ const styles = StyleSheet.create({
   clip: { overflow: "hidden" },
   rollRow: { flexDirection: "row", alignItems: "center", gap: 2 },
   text: { ...d.callout },
-  void: { ...type.caption, color: color.amber, borderWidth: StyleSheet.hairlineWidth, borderColor: color.amber, borderRadius: 4, paddingHorizontal: space.hair, borderStyle: "dashed" },
 });

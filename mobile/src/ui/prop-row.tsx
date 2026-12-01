@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { StatusLabel } from "@/ui/status-label";
 import { memo } from "react";
 import type * as React from "react";
 import { StyleSheet, View } from "react-native";
@@ -70,7 +71,7 @@ function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soF
           </View>
         ) : <View style={styles.edge} />}
         {out ? (
-          <View style={styles.statusSlot}><Text style={styles.statusMark}>Not in XI</Text></View>
+          <View style={styles.statusSlot}><StatusLabel tone="muted" surface="outline">Not in XI</StatusLabel></View>
         ) : scoreGap ? (
           <View style={styles.statusSlot}><Text style={styles.statusMark}>Score unavailable</Text></View>
         ) : bars ? (

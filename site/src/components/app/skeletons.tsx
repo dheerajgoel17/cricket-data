@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 
 // Skeletons shaped like the real content (same row heights, radii and grids), so the page does not jump when data arrives.
@@ -18,6 +19,20 @@ export function RowsSkeleton({ rows = 6 }: { rows?: number }) {
             <Skeleton className="h-3 w-36" />
             <Skeleton className="h-9 w-[72px] rounded-md" />
           </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Day strip (DateStrip): weekday over a date circle on the row hairline, edge to edge — same height as the real strip. */
+export function DateStripSkeleton({ cells = 7, flush }: { cells?: number; flush?: boolean }) {
+  return (
+    <div data-skeleton="date-strip" aria-hidden className={cn("-mx-gutter flex items-start overflow-hidden border-b border-hairline px-gutter", flush && "-mt-stack")}>
+      {Array.from({ length: cells }, (_, i) => (
+        <div key={i} className="flex w-[calc(100%/7)] flex-none flex-col items-center gap-tight pb-snug pt-snug" style={{ opacity: 1 - i * 0.08 }}>
+          <Skeleton className="h-3 w-8" />
+          <Skeleton className="size-6 rounded-full" />
         </div>
       ))}
     </div>

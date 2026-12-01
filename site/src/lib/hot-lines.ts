@@ -41,6 +41,17 @@ export function hotDayLabels(now = Date.now()): [string, string][] {
   });
 }
 
+/** The same days as strip cells: "Today" or the short weekday, the two-digit day of month, and a spoken label for screen readers. */
+export function hotDayCells(now = Date.now()): { key: string; weekday: string; day: string; label: string }[] {
+  return Array.from({ length: HOT_DAYS }, (_, d) => {
+    const t = new Date(now);
+    t.setHours(12, 0, 0, 0);
+    t.setDate(t.getDate() + d);
+    const weekday = t.toLocaleDateString(undefined, { weekday: "short" });
+    return { key: String(d), weekday: d === 0 ? "Today" : weekday, day: String(t.getDate()).padStart(2, "0"), label: t.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }) };
+  });
+}
+
 /** How many priced lines sit on another Hot props day (so the day switch stays when this day has none). */
 export function otherHotCount(lines: any[], day: number, now = Date.now()): number {
   return lines.filter((l) => {

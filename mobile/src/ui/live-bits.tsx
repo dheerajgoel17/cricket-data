@@ -2,7 +2,6 @@
 import { StyleSheet, View } from "react-native";
 import { Text } from "@/ui/text";
 import { trackOf } from "@/lib/live-track";
-import { Badge } from "@/ui/badge";
 import { StatusLabel } from "@/ui/status-label";
 import { StandingMark, type Standing } from "@/ui/tick";
 import { color, num, space, type } from "@/ui/tokens";
@@ -16,7 +15,7 @@ export function LiveBadge() {
 
 /** Line and odds are in-play ("In play line"). */
 export function InPlayBadge() {
-  return <Badge variant="miss">In play line</Badge>;
+  return <StatusLabel tone="inPlay" surface="soft" />;
 }
 
 /** Where the line stood before the match; nothing when it has not moved. Scan rows use `Opened at`. */

@@ -1,42 +1,44 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Fragment, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import { TableCellsIcon } from "@heroicons/react/24/outline";
-import { ballsToOvers, formatBall, liveBoard, liveCard, namesMatch, ongoingOverBalls, oversToBalls } from "@cricket/engine/live.js";
+import { ballKind, ballsToOvers, legalBalls, liveBoard, liveCard, namesMatch, teamKey, ongoingOverBalls, oversToBalls } from "@cricket/engine/live.js";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { BatIcon } from "@/components/app/cricket-icons";
 import { PillGroup } from "@/components/app/pill-group";
-import { TABLE_BLEED, TABLE_HEAD } from "@/components/app/page";
+import { PlayerFace, TeamBadge } from "@/components/app/badges";
+import { DataTable } from "@/components/app/page";
 import { abbr } from "@/lib/format";
+import { shortDismissal, shortName } from "@/lib/scorecard-names";
+import { teamColor, teamColors } from "@/lib/team-colors";
+import { resolveBookPlayer } from "@/lib/book-player";
 import { useData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 type Side = [string, number];
 
-/** Initial + surname for the live strip ("D Warner"); particles kept ("V Kohli" stays short). */
-function shortName(n: string) {
-  const p = String(n).trim().split(/\s+/);
-  if (p.length < 2) return n;
-  const last = p[p.length - 1], particle = p[p.length - 2];
-  const head = p[0][0]?.toUpperCase() || "";
-  if (/^(de|den|van|von|el|al|la|le|da|di)$/i.test(particle)) return `${head} ${particle} ${last}`;
-  return `${head} ${last}`;
-}
-
 function usePlayerIdx(name: string, team?: string, sides?: Side[]) {
-  const { rz } = useData();
-  const teamIdx = sides?.find(([n]) => n === team)?.[1];
+  const { rz, store } = useData();
   return useMemo(() => {
-    const hits = rz.players(name, teamIdx != null && teamIdx >= 0 ? { team: teamIdx } : {}, 2) as { idx: number; score: number }[];
-    return hits.length && hits[0].score >= 8 ? hits[0].idx : null; // the resolver's own bar for "this is the player"; a debutant or unknown name stays plain text
-  }, [rz, name, teamIdx]);
+    // the batter's own side first, then the other: the same ranking the book lines use, so a namesake of another team cannot take the name
+    const names = [team, ...(sides || []).map(([n]) => n).filter((n) => n !== team)].filter(Boolean) as string[];
+    const teamIdx = (n: string) => sides?.find(([x]) => x === n)?.[1] ?? -1;
+    return resolveBookPlayer(name, names, rz, store, teamIdx)?.idx ?? null; // a debutant or unknown name stays plain text
+  }, [rz, store, name, team, sides]);
 }
 
-function Who({ name, team, sides, strike, short, className }: { name: string; team?: string; sides?: Side[]; strike?: boolean; short?: boolean; className?: string }) {
+function Who({ name, team, sides, strike, short, plain, className }: { name: string; team?: string; sides?: Side[]; strike?: boolean; short?: boolean; /** No underline: a name inside a list row. */ plain?: boolean; className?: string }) {
   const idx = usePlayerIdx(name, team, sides);
   const text = short ? shortName(name) : name;
   const label = <>{text}{strike ? <span className="text-primary">*</span> : null}</>;
   const cls = cn("truncate font-label", strike && "text-primary", className);
-  return idx != null ? <Link to={`/player/${idx}`} className={cn(cls, "underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-primary active:opacity-70")}>{label}</Link> : <span className={cls}>{label}</span>;
+  return idx != null ? <Link to={`/player/${idx}`} title={short ? name : undefined} className={cn(cls, plain ? "transition-colors hover:text-primary active:opacity-70" : "underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-primary active:opacity-70")}>{label}</Link> : <span title={short ? name : undefined} className={cls}>{label}</span>;
+}
+
+/** The player's avatar (silhouette when the name is unknown), resolved the same way as `Who`. */
+function Face({ name, team, sides, size = "md", className }: { name: string; team?: string; sides?: Side[]; size?: "sm" | "md"; className?: string }) {
+  return <PlayerFace idx={usePlayerIdx(name, team, sides)} size={size} className={className} />;
 }
 
 function ov(p: any) {
@@ -45,31 +47,71 @@ function ov(p: any) {
   return Number.isInteger(n) ? n.toFixed(1) : String(n);
 }
 
-function ballTone(b: string) {
-  const s = formatBall(b);
-  if (/^W$/i.test(s)) return "wicket";
-  if (/^[456]$/.test(s)) return "boundary";
-  if (/\d*(WD|NB|LB|B|PEN)$/i.test(s)) return "extra";
-  return "plain";
-}
+/**
+ * One delivery chip, coloured by what happened (`ballKind` in the engine decides): dot = hollow "•"; 1 / 2 / 3 / 5 = neutral; four = green tint;
+ * six = solid green; wicket = solid red; wide and no-ball = amber tint (they do not use a ball of the over); bye and leg bye = muted;
+ * penalty runs = amber outline; retired / dead ball = grey outline. The words are the accessible name.
+ */
+const BALL_LOOK: Record<string, string> = {
+  dot: "text-muted-foreground ring-1 ring-inset ring-hairline",
+  runs: "bg-secondary text-foreground",
+  four: "bg-primary/20 text-primary",
+  six: "bg-primary text-primary-foreground",
+  wicket: "bg-miss text-primary-foreground",
+  wide: "bg-amber/20 text-amber",
+  noball: "bg-amber/20 text-amber",
+  bye: "bg-muted text-foreground",
+  legbye: "bg-muted text-foreground",
+  penalty: "text-amber ring-1 ring-inset ring-amber/60",
+  retired: "text-muted-foreground ring-1 ring-inset ring-hairline",
+  dead: "text-muted-foreground ring-1 ring-inset ring-hairline",
+  other: "bg-secondary text-foreground",
+};
 
-function Ball({ b }: { b: string }) {
-  const label = formatBall(b);
+export function Ball({ b, small }: { b: string; small?: boolean }) {
+  const { kind, label, spoken } = ballKind(b);
+  if (kind === "none") return null;
   const long = label.length > 1;
-  const tone = ballTone(label);
   return (
     <span
+      role="img"
+      aria-label={spoken}
+      title={spoken}
       className={cn(
-        "grid h-6 shrink-0 place-items-center text-caption font-emphasis tabular-nums whitespace-nowrap",
-        long ? "min-w-6 rounded-full px-snug" : "size-6 rounded-full",
-        tone === "wicket" && "bg-miss/25 text-miss",
-        tone === "boundary" && "bg-foreground text-background",
-        tone === "extra" && "bg-muted text-foreground",
-        tone === "plain" && "bg-secondary text-foreground",
+        "grid shrink-0 place-items-center font-emphasis tabular-nums whitespace-nowrap",
+        small ? "h-5 text-[0.6875rem]" : "h-6 text-caption",
+        long ? (small ? "min-w-5 rounded-full px-tight" : "min-w-6 rounded-full px-snug") : (small ? "size-5 rounded-full" : "size-6 rounded-full"),
+        BALL_LOOK[kind],
       )}
     >
       {label}
     </span>
+  );
+}
+
+/**
+ * The over in progress: a ball that arrives pops in, and while the over has balls left a dashed slot pulses after the
+ * last one — "the next result is coming". Balls on screen at mount do not animate; reduced motion keeps the slot, still.
+ */
+function OverBalls({ balls }: { balls: string[] }) {
+  const calm = useReducedMotion();
+  const seen = useRef(balls.length);
+  useEffect(() => { seen.current = balls.length; }, [balls.length]);
+  const legal = legalBalls(balls);
+  return (
+    <div className="flex flex-wrap items-center gap-hair" role="group" aria-label={`This over: ${balls.map((b) => ballKind(b).spoken).filter(Boolean).join(", ")}`}>
+      {balls.map((b, i) => (
+        <motion.span key={i} className="inline-flex" initial={calm || i < seen.current ? false : { scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 520, damping: 22 }}>
+          <Ball b={b} small />
+        </motion.span>
+      ))}
+      {legal < 6 ? (
+        <span role="img" aria-label="Next ball" className="relative grid size-5 shrink-0 place-items-center">
+          <span aria-hidden className="absolute inset-0 animate-ping rounded-full border border-muted-foreground/50 motion-reduce:animate-none" />
+          <span aria-hidden className="size-5 animate-pulse rounded-full border border-dashed border-muted-foreground/70 motion-reduce:animate-none" />
+        </span>
+      ) : null}
+    </div>
   );
 }
 
@@ -92,7 +134,7 @@ function Overs({ overs }: { overs: { n?: number | null; balls: string[] }[] }) {
   }, [sig]);
   if (!groups.length) return null;
   return (
-    <div className="flex min-w-0 items-center gap-snug" aria-label={`Ball by ball: ${groups.map((o) => `${o.n != null ? `over ${o.n} ` : ""}${o.balls.join(" ")}`).join(", ")}. Scroll left for earlier overs.`}>
+    <div className="flex min-w-0 items-center gap-snug" aria-label={`Ball by ball: ${groups.map((o) => `${o.n != null ? `over ${o.n} ` : ""}${o.balls.map((b) => ballKind(b).spoken).filter(Boolean).join(" ")}`).join("; ")}. Scroll left for earlier overs.`}>
       <span className="label-cap shrink-0 text-footnote text-muted-foreground">Ball by ball</span>
       <div className="relative min-w-0 flex-1">
         {fadeLeft ? <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-background to-transparent" /> : null}
@@ -126,24 +168,12 @@ function innScore(inn: any) {
 function extrasText(e: any) {
   if (!e) return "";
   const bits = ([["b", e.byes], ["lb", e.legByes], ["w", e.wides], ["nb", e.noBalls], ["pen", e.penalty]] as [string, number][]).filter(([, v]) => v);
-  return `${e.total ?? 0}${bits.length ? ` (${bits.map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`;
+  return bits.length ? bits.map(([k, v]) => `${k} ${v}`).join(", ") : "";
 }
 
 function fmtOv(o: number | null | undefined) {
   if (o == null) return "—";
   return Number.isInteger(o) ? o.toFixed(1) : String(o);
-}
-
-function Num({ children, className, edge }: { children: ReactNode; className?: string; edge?: boolean }) {
-  return <td className={cn("px-snug py-snug text-right text-footnote tabular-nums", edge && "pr-gutter", className)}>{children}</td>;
-}
-
-function Th({ children, edge, end }: { children: ReactNode; edge?: "start" | "end"; end?: boolean }) {
-  return (
-    <th className={cn(TABLE_HEAD, end && "text-right", edge === "start" && "pl-gutter", edge === "end" && "pr-gutter")}>
-      {children}
-    </th>
-  );
 }
 
 /** Is there a scorecard to show (a batter, a bowler or a total on any innings)? */
@@ -163,10 +193,39 @@ export function innLabel(card: any[], k: number) {
 }
 
 /**
- * Full scorecard: team/innings categories (MarketTape-style segmented tabs) → batting (edge-bleed) → FOW / yet to bat → bowling.
+ * The innings as a track: a red marker where each wicket fell (position = balls / the innings length), the grey fill is how far the innings has got.
+ * Tied to the rows under it by the wicket numbers; the track is decoration for the eye, the rows carry the words.
+ */
+function WicketTrack({ fow, ballsSoFar, limitBalls }: { fow: any[]; ballsSoFar: number | null; limitBalls?: number | null }) {
+  const last = Math.max(0, ...fow.map((w) => w.balls ?? 0));
+  const total = Math.max(limitBalls || 0, ballsSoFar || 0, last, 1);
+  const at = (balls: number) => `${Math.min(100, (balls / total) * 100)}%`;
+  const label = `Wickets fell at ${fow.map((w) => (w.balls != null ? `${fmtOv(ballsToOvers(w.balls))} overs` : "an unknown over")).join(", ")}`;
+  return (
+    <div role="img" aria-label={label} className="flex flex-col gap-hair pb-snug pt-tight">
+      <div className="relative h-3">
+        <span aria-hidden className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-secondary" />
+        {ballsSoFar ? <span aria-hidden className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-muted-foreground/40" style={{ width: at(ballsSoFar) }} /> : null}
+        {fow.map((w) => (w.balls != null ? <span key={`${w.wkts}-${w.name}`} aria-hidden title={`Wkt ${w.wkts}`} className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-miss ring-2 ring-card" style={{ left: at(w.balls) }} /> : null))}
+      </div>
+      <div className="flex justify-between text-footnote tabular-nums text-muted-foreground"><span>0</span><span>{limitBalls ? `${fmtOv(ballsToOvers(limitBalls))} ov` : ""}</span></div>
+    </div>
+  );
+}
+
+/** A section heading on the card (the same `h3` the player game log uses). */
+const CardHead = ({ children }: { children: ReactNode }) => <h3 className="pb-tight pt-snug text-body font-label">{children}</h3>;
+
+/** Tables on the card run edge to edge: the first and last cell take the page gutter. */
+const EDGE_CELLS = "[&_td:first-child]:w-full [&_td:first-child]:max-w-0 [&_td]:px-tight [&_td]:py-hair [&_th]:px-tight [&_td:first-child]:pl-gutter [&_td:last-child]:pr-gutter [&_th:first-child]:pl-gutter [&_th:last-child]:pr-gutter";
+
+/**
+ * Full scorecard, phone first and edge to edge, built from the shared pieces: an innings tab row (several innings, `PillGroup`) → a team-colour band
+ * (crest · team · score · overs · run rate) → Batting and Bowling as `DataTable`s with aligned columns (batting: avatar · name and dismissal · R · B · 4s · 6s · SR, extras
+ * and total as rows; the not-out batter carries the bat mark, 50+ turns primary; bowling: O · M · R · W · Econ) → Fall of wickets (a track of the innings with a red marker per wicket, then slim rows: wicket · batter · score · over · stand) → Yet to bat.
  * No partnership / last-wkt / CRR strip here — that stays on the live strip above. So-far only, never settlement.
  */
-export function ScorecardBody({ match, teams }: { match: any; teams?: Side[] }) {
+export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?: Side[]; /** The innings length in balls (T20 120, ODI 300 …): the fall-of-wickets track runs to it. Unknown: it runs to the overs so far. */ limitBalls?: number | null }) {
   const [pick, setPick] = useState<string>();
   const card = cardInns(match);
   if (!card.length) return null;
@@ -181,201 +240,176 @@ export function ScorecardBody({ match, teams }: { match: any; teams?: Side[] }) 
     const score = innScore(i) || "—";
     return [innId(i), <span key={innId(i)} className="min-w-0 truncate">{innLabel(card, j)} · {score}</span>];
   });
+  // the band takes the innings team's colour; two known sides never share one (same rule as the scoreboard)
+  const two = teams && teams.length === 2 ? teamColors(teams[0][0], teams[1][0]) : null;
+  const k = teams?.findIndex(([n]) => teamKey(n) === teamKey(inn.team)) ?? -1;
+  const colour = two && k >= 0 ? two[k] : teamColor(inn.team || "");
+  const extras = extrasText(inn.extras);
   return (
-    <div className="flex flex-col gap-stack">
+    <div className="flex flex-col pb-snug">
       {multi ? (
-        <PillGroup
-          segmented
-          layoutId="scorecard-side"
-          label="Innings"
-          value={innId(inn)}
-          onChange={setPick}
-          items={tabs}
-          className="w-full"
-          itemClassName="min-w-0 flex-1 justify-center"
-        />
-      ) : (
-        <div className="flex items-baseline justify-between gap-snug">
-          <h3 className="min-w-0 truncate text-body font-emphasis">{inn.team || `Innings ${inn.n}`}</h3>
-          <span className="shrink-0 font-condensed text-title font-emphasis tabular-nums">
-            {innScore(inn) || "—"}
-            {rr ? <span className="ml-snug text-footnote font-label text-muted-foreground">RR {rr}</span> : null}
-          </span>
+        <div className="pb-snug">
+          <PillGroup segmented layoutId="scorecard-side" label="Innings" value={innId(inn)} onChange={setPick} items={tabs} className="w-full" itemClassName="min-w-0 flex-1 justify-center" />
         </div>
+      ) : null}
+
+      <div className="-mx-gutter flex items-center justify-between gap-snug px-gutter py-snug text-white" style={{ backgroundColor: `color-mix(in srgb, ${colour} 55%, #101014)` }}>
+        <span className="flex min-w-0 items-center gap-snug">
+          <TeamBadge name={inn.team || ""} size="sm" className="size-7" />
+          <span className="min-w-0 truncate text-body font-emphasis">{inn.team || `Innings ${inn.n}`}</span>
+        </span>
+        <span className="flex shrink-0 items-baseline gap-snug">
+          <span className="font-condensed text-title font-emphasis tabular-nums">{inn.runs != null ? `${inn.runs}${inn.wkts != null ? `/${inn.wkts}` : ""}` : "—"}</span>
+          <span className="text-footnote tabular-nums text-white/70">{inn.overs != null ? `${fmtOv(inn.overs)} ov` : ""}{rr ? ` · RR ${rr}` : ""}</span>
+        </span>
+      </div>
+
+      {!!inn.batters?.length && (
+        <>
+          <CardHead>Batting</CardHead>
+          <div aria-label="Batting" className={cn("-mx-gutter border-t border-hairline", EDGE_CELLS, "[&_td]:align-top")}>
+            <DataTable
+              columns={["Batter", "R", "B", "4s", "6s", "SR"]}
+              rows={[
+                ...inn.batters.map((p: any) => {
+                  const out = !!p.out || (p.dismissal && !/not out/i.test(p.dismissal));
+                  const runs = p.runs ?? 0;
+                  return [
+                    <span key="n" className="flex items-center gap-snug">
+                      <Face name={p.name} team={p.team || inn.team} sides={teams} className="size-8" />
+                      <span className="min-w-0">
+                        <span className="flex items-center gap-tight text-callout font-label leading-snug">
+                          <Who name={p.name} team={p.team || inn.team} sides={teams} strike={onStrike(p.name)} short plain />
+                          {!out ? <BatIcon role="img" aria-label="Not out" className="size-3.5 shrink-0 text-primary" /> : null}
+                        </span>
+                        <span title={p.dismissal || undefined} className={cn("block truncate text-footnote leading-snug", out ? "text-muted-foreground" : "text-primary")}>{shortDismissal(p.dismissal) || (out ? "out" : "not out")}</span>
+                      </span>
+                    </span>,
+                    <b key="r" className={cn("font-condensed text-body font-emphasis", runs >= 50 ? "text-primary" : "text-foreground")}>{runs}</b>,
+                    p.balls ?? 0,
+                    p.fours ?? 0,
+                    p.sixes ?? 0,
+                    p.sr != null ? Number(p.sr).toFixed(1) : "—",
+                  ];
+                }),
+                ...(inn.extras ? [[<span key="e" className="text-callout text-muted-foreground">Extras{extras ? <span className="text-footnote"> ({extras})</span> : null}</span>, inn.extras.total, "", "", "", ""]] : []),
+                ...(inn.runs != null ? [[<span key="t" className="text-body font-emphasis">Total<span className="ml-snug text-footnote font-normal text-muted-foreground">{inn.wkts != null ? `${inn.wkts} wkts` : ""}{inn.overs != null ? ` · ${fmtOv(inn.overs)} ov` : ""}</span></span>, <b key="tr" className="font-condensed text-body font-emphasis">{inn.runs}</b>, "", "", "", ""]] : []),
+              ]}
+            />
+          </div>
+        </>
       )}
 
-      <div className="flex flex-col gap-snug">
-        {multi && rr ? (
-          <p className="text-footnote text-muted-foreground tabular-nums">RR {rr}</p>
-        ) : null}
-
-        {!!inn.batters?.length && (
-          <div className={cn(TABLE_BLEED, "overflow-x-auto")}>
-            <table className="w-full border-collapse text-footnote">
-              <thead>
-                <tr className="hover:bg-transparent">
-                  <Th edge="start">Batter</Th>
-                  <Th end>R</Th>
-                  <Th end>B</Th>
-                  <Th end>4s</Th>
-                  <Th end>6s</Th>
-                  <Th end edge="end">SR</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {inn.batters.map((p: any) => (
-                  <tr key={p.id || p.name} className="min-h-row border-t border-hairline">
-                    <td className="py-snug pl-gutter pr-snug">
-                      <div className="min-w-0">
-                        <Who name={p.name} team={p.team || inn.team} sides={teams} strike={onStrike(p.name)} className="text-callout font-label" />
-                        <div className="text-footnote text-muted-foreground">{p.dismissal || (p.out ? "out" : "not out")}</div>
-                      </div>
-                    </td>
-                    <Num className="font-label text-foreground">{p.runs ?? 0}</Num>
-                    <Num>{p.balls ?? 0}</Num>
-                    <Num>{p.fours ?? 0}</Num>
-                    <Num>{p.sixes ?? 0}</Num>
-                    <Num edge>{p.sr != null ? Number(p.sr).toFixed(2) : "—"}</Num>
-                  </tr>
-                ))}
-                {inn.extras && (
-                  <tr className="border-t border-hairline text-muted-foreground">
-                    <td className="py-snug pl-gutter pr-snug">Extras</td>
-                    <Num className="font-label text-foreground">{inn.extras.total}</Num>
-                    <td colSpan={4} className="px-snug py-snug pr-gutter text-footnote">{extrasText(inn.extras).replace(/^\d+\s*/, "")}</td>
-                  </tr>
-                )}
-                {inn.runs != null && (
-                  <tr className="border-t border-hairline">
-                    <td className="py-snug pl-gutter pr-snug font-label">Total</td>
-                    <Num className="font-label text-foreground">{inn.runs}</Num>
-                    <td colSpan={4} className="px-snug py-snug pr-gutter text-footnote text-muted-foreground">
-                      {inn.wkts != null ? `${inn.wkts} wkts` : ""}{inn.overs != null ? ` · ${fmtOv(inn.overs)} ov` : ""}
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
+      {!!inn.fow?.length && (
+        <>
+          <CardHead>Fall of wickets</CardHead>
+          <WicketTrack fow={inn.fow} ballsSoFar={balls} limitBalls={limitBalls} />
+          <div aria-label="Fall of wickets" className={cn("-mx-gutter border-t border-hairline", EDGE_CELLS)}>
+            <DataTable
+              columns={["Batter out", "Score", "Over", "Stand"]}
+              rows={inn.fow.map((w: any, i: number) => [
+                <span key="n" className="flex items-center gap-snug">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-miss text-caption font-emphasis tabular-nums text-primary-foreground" aria-label={`Wicket ${w.wkts}`}>{w.wkts}</span>
+                  <Who name={w.name} team={inn.team} sides={teams} short plain className="text-callout" />
+                </span>,
+                <b key="s" className="font-condensed text-body font-emphasis text-foreground">{w.runs}/{w.wkts}</b>,
+                w.balls != null ? fmtOv(ballsToOvers(w.balls)) : "–",
+                Math.max(0, (w.runs ?? 0) - (inn.fow[i - 1]?.runs ?? 0)), // the stand that ended with this wicket
+              ])}
+            />
           </div>
-        )}
+        </>
+      )}
 
-        {(!!inn.fow?.length || !!yet.length) && (
-          <div className="flex flex-col gap-tight text-footnote text-muted-foreground">
-            {!!inn.fow?.length && (
-              <p>
-                <span className="font-label text-foreground">FOW</span>{" "}
-                {inn.fow.map((w: any, k: number) => (
-                  <Fragment key={`${w.wkts}-${w.name}`}>
-                    {k > 0 && " · "}
-                    {w.wkts}–{w.runs} (<Who name={w.name} team={inn.team} sides={teams} className="font-copy" />
-                    {w.balls != null ? `, ${fmtOv(ballsToOvers(w.balls))}` : ""})
-                  </Fragment>
-                ))}
-              </p>
-            )}
-            {!!yet.length && (
-              <p>
-                <span className="font-label text-foreground">Yet to bat</span>{" "}
-                {yet.map((n: string, k: number) => (
-                  <Fragment key={n}>{k > 0 && ", "}<Who name={n} team={inn.team} sides={teams} className="font-copy" /></Fragment>
-                ))}
-              </p>
-            )}
-          </div>
-        )}
+      {!!yet.length && (
+        <>
+          <CardHead>Yet to bat</CardHead>
+          <p className="-mx-gutter border-t border-hairline px-gutter py-snug text-callout text-muted-foreground">
+            {yet.map((n: string, i: number) => (
+              <Fragment key={n}>{i > 0 && " · "}<Who name={n} team={inn.team} sides={teams} short plain className="font-copy" /></Fragment>
+            ))}
+          </p>
+        </>
+      )}
 
-        {!!inn.bowlers?.length && (
-          <div className="flex flex-col gap-tight">
-            <h4 className="label-cap text-footnote text-muted-foreground">Bowling</h4>
-            <div className={cn(TABLE_BLEED, "overflow-x-auto")}>
-              <table className="w-full border-collapse text-footnote">
-                <thead>
-                  <tr className="hover:bg-transparent">
-                    <Th edge="start">Bowler</Th>
-                    <Th end>O</Th>
-                    <Th end>M</Th>
-                    <Th end>R</Th>
-                    <Th end>W</Th>
-                    <Th end edge="end">Econ</Th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {inn.bowlers.map((p: any) => (
-                    <tr key={p.id || p.name} className="min-h-row border-t border-hairline">
-                      <td className="py-snug pl-gutter pr-snug">
-                        <Who name={p.name} team={p.team} sides={teams} className="text-callout font-label" />
-                      </td>
-                      <Num>{fmtOv(p.overs)}</Num>
-                      <Num>{p.maidens ?? 0}</Num>
-                      <Num>{p.conceded ?? 0}</Num>
-                      <Num className="font-label text-foreground">{p.wickets ?? 0}</Num>
-                      <Num edge>{p.econ != null ? Number(p.econ).toFixed(2) : "—"}</Num>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+      {!!inn.bowlers?.length && (
+        <>
+          <CardHead>Bowling</CardHead>
+          <div className={cn("-mx-gutter border-t border-hairline", EDGE_CELLS)}>
+            <DataTable
+              columns={["Bowler", "O", "M", "R", "W", "Econ"]}
+              rows={inn.bowlers.map((p: any) => [
+                <span key="n" className="flex items-center gap-snug"><Face name={p.name} team={p.team} sides={teams} size="sm" /><Who name={p.name} team={p.team} sides={teams} short plain className="text-callout" /></span>,
+                fmtOv(p.overs),
+                p.maidens ?? 0,
+                p.conceded ?? 0,
+                <b key="w" className={cn("font-emphasis", (p.wickets ?? 0) > 0 ? "text-primary" : "text-foreground")}>{p.wickets ?? 0}</b>,
+                p.econ != null ? Number(p.econ).toFixed(2) : "—",
+              ])}
+            />
           </div>
-        )}
-      </div>
-      <p className="text-footnote text-muted-foreground">So far this match. Not used for settlement.</p>
+        </>
+      )}
     </div>
   );
 }
 
 /** Current players and deliveries under the fixture scoreboard (bowler + balls | batters). */
-export function LiveBoard({ match, teams }: { match: any; teams?: Side[] }) {
+export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[]; /** [left, right] team names of the band above: each column sits under the side it describes. */ order?: [string, string] }) {
   const board = liveBoard(match);
   if (!board || (!board.batters.length && !board.bowler && !board.overs.length)) return null;
   const bw = board.bowler;
   const balls = ongoingOverBalls(board);
   const batters = (board.batters || []).slice(0, 2);
+  const batTeam = batters[0]?.team;
+  // batters under the batting side, bowler under the fielding side; unknown → bowler left (the old layout)
+  const batLeft = !!(batTeam && order && teamKey(batTeam) === teamKey(order[0]));
+  const bowl = (
+    <>
+      {bw ? (
+        <div className="flex min-w-0 items-baseline justify-between gap-snug">
+          <Who name={bw.name} team={bw.team} sides={teams} short className="min-w-0 truncate text-callout" />
+          <span className="shrink-0 font-condensed text-callout font-emphasis tabular-nums text-muted-foreground">
+            {[ov(bw) ?? "–", bw.conceded ?? 0, bw.wickets ?? 0].join("-")}
+          </span>
+        </div>
+      ) : (
+        <span className="text-footnote text-muted-foreground">—</span>
+      )}
+      {balls.length ? (
+        <OverBalls balls={balls} />
+      ) : !!board.overs.length ? (
+        <Overs overs={board.overs} />
+      ) : null}
+    </>
+  );
+  const bat = batters.length ? batters.map((p: any) => (
+    <div key={p.name} className="flex min-w-0 items-baseline justify-between gap-snug">
+      <span className="flex min-w-0 items-center gap-hair">
+        <span className={cn("size-1.5 shrink-0 rounded-full", p.strike ? "bg-foreground" : "bg-transparent")} aria-hidden />
+        <Who name={p.name} team={p.team} sides={teams} short className="min-w-0 truncate text-callout" />
+      </span>
+      <span className="shrink-0 font-condensed text-callout tabular-nums">
+        <b className="font-emphasis text-foreground">{p.runs ?? 0}</b>
+        {" "}
+        <span className="text-muted-foreground">{p.balls ?? 0}</span>
+      </span>
+    </div>
+  )) : (
+    <span className="text-footnote text-muted-foreground">—</span>
+  );
   return (
-    <section aria-label="Live scoreboard" className="grid grid-cols-2 gap-snug border-t border-hairline bg-secondary/40 px-gutter py-snug">
-      <div className="grid min-w-0 content-start gap-tight border-r border-hairline pr-snug">
-        {bw ? (
-          <div className="flex min-w-0 items-baseline justify-between gap-snug">
-            <Who name={bw.name} team={bw.team} sides={teams} short className="min-w-0 truncate text-callout" />
-            <span className="shrink-0 font-condensed text-callout font-emphasis tabular-nums text-muted-foreground">
-              {[ov(bw) ?? "–", bw.conceded ?? 0, bw.wickets ?? 0].join("-")}
-            </span>
-          </div>
-        ) : (
-          <span className="text-footnote text-muted-foreground">—</span>
-        )}
-        {balls.length ? (
-          <div className="flex flex-wrap items-center gap-hair" aria-label={`This over ${balls.join(" ")}`}>
-            {balls.map((b: string, i: number) => <Ball key={`${b}-${i}`} b={b} />)}
-          </div>
-        ) : !!board.overs.length ? (
-          <Overs overs={board.overs} />
-        ) : null}
-      </div>
-      <div className="grid min-w-0 content-start gap-tight pl-snug">
-        {batters.length ? batters.map((p: any) => (
-          <div key={p.name} className="flex min-w-0 items-baseline justify-between gap-snug">
-            <span className="flex min-w-0 items-center gap-hair">
-              <span className={cn("size-1.5 shrink-0 rounded-full", p.strike ? "bg-foreground" : "bg-transparent")} aria-hidden />
-              <Who name={p.name} team={p.team} sides={teams} short className="min-w-0 truncate text-callout" />
-            </span>
-            <span className="shrink-0 font-condensed text-callout tabular-nums">
-              <b className="font-emphasis text-foreground">{p.runs ?? 0}</b>
-              {" "}
-              <span className="text-muted-foreground">{p.balls ?? 0}</span>
-            </span>
-          </div>
-        )) : (
-          <span className="text-footnote text-muted-foreground">—</span>
-        )}
-      </div>
+    <section aria-label="Live scoreboard" className="grid grid-cols-2 bg-card">
+      <div className="grid min-w-0 content-start gap-snug border-r border-hairline py-inset pl-gutter pr-inset">{batLeft ? bat : bowl}</div>
+      <div className="grid min-w-0 content-start gap-snug py-inset pl-inset pr-gutter">{batLeft ? bowl : bat}</div>
     </section>
   );
 }
 
-export function ScorecardAccordion({ match, teams }: { match: any; teams?: Side[]; inPlay?: boolean }) {
+export function ScorecardAccordion({ match, teams, limitBalls }: { match: any; teams?: Side[]; inPlay?: boolean; limitBalls?: number | null }) {
   const [section, setSection] = useState("");
   return (
-    <Accordion type="single" collapsible value={section} onValueChange={setSection} className="min-w-0 border-t border-hairline">
+    <Accordion type="single" collapsible value={section} onValueChange={setSection} className="min-w-0">
       <AccordionItem value="scorecard" className="border-0">
         <AccordionTrigger className="min-h-control gap-snug rounded-none bg-background/60 px-gutter py-tight text-callout hover:bg-surface-hover hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
           <span className="flex min-w-0 items-center gap-snug">
@@ -383,9 +417,9 @@ export function ScorecardAccordion({ match, teams }: { match: any; teams?: Side[
             {section ? "Hide scorecard" : "Full scorecard"}
           </span>
         </AccordionTrigger>
-        {/* Gutter on the shell so TABLE_BLEED can pull batting/bowling to the card edges. */}
-        <AccordionContent className="flex flex-col gap-0 border-t border-dashed border-hairline px-gutter py-snug">
-          <ScorecardBody match={match} teams={teams} />
+        {/* Gutter on the shell; the band, lists and tables pull out to the card edges with -mx-gutter. */}
+        <AccordionContent className="flex flex-col gap-0 border-t border-hairline px-gutter py-0">
+          <ScorecardBody match={match} teams={teams} limitBalls={limitBalls} />
         </AccordionContent>
       </AccordionItem>
     </Accordion>

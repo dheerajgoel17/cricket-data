@@ -50,6 +50,12 @@ export function TeamBadge({ name, size = "sm", className, eager }: { name: strin
   );
 }
 
+/** A player's face by store index, or the helmet silhouette when the name is not one of ours (a debutant): always the same round avatar, never a gap. */
+export function PlayerFace({ idx, size = "sm", className }: { idx: number | null | undefined; size?: BadgeSize; className?: string }) {
+  if (idx != null) return <PlayerBadge idx={idx} size={size} className={className} />;
+  return <Circle size={size} className={className}><Silhouette /></Circle>;
+}
+
 const AVATAR_SIZE = { xs: "sm", sm: "sm", md: "default", lg: "lg", xl: "lg" } as const;
 
 /** shadcn Avatar for AvatarGroup (hashtags): one root, image fills it, initials as fallback — no nested Circle. */

@@ -792,3 +792,63 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `mobile/src/ui/tip-card.tsx` (`TipCard`, `TipsHero`, `TipsterPills`, `PnlCurve`; `TipsterCard`, `TipsRecord`, `TipStatus` removed), `mobile/src/ui/chips.tsx` (`Chips sub`), `mobile/src/ui/data-table.tsx` (`Note`), `mobile/src/app/(tabs)/tips.tsx`, `mobile/src/lib/queries.ts`, `site/packages/engine/tips-period.js` (shared month helpers).
 - **Change:** The app follows the web: parent filled pills for tipsters (face and name), a record card (month sub chips, units as the one big figure, curve, Settled / W–L / Hit rate), the status sub chips, and each tip as a bet slip (Type / Stake / Odds / Result, dashed tear line with notches, status strip). `Chips` gains `sub`, the second-level outlined chip (the web `PillGroup chips`). The head stays while a filter loads or matches nothing. Native: haptic on selection, touch targets topped up to 44 pt / 48 dp through `hitSlop`, one spoken label per slip, flat memoised rows in the recycling list, no per-row animation on the slip itself.
 - **Callers:** App Tips tab.
+
+### 2026-12-01 — Team colours for the fixture header
+- **Path:** `site/src/lib/team-colors.ts` (+ test), `site/src/components/app/match-scoreboard.tsx`, `site/src/components/app/live-board.tsx`, `site/src/components/app/cricket-icons.tsx`, `site/src/pages/Fixtures.tsx`.
+- **Change:** Each side's half takes its team colour (countries, IPL / BBL / PSL / CPL / SA20 / LPL / BPL / Hundred / counties / states; the rest a stable hash of the name). Two close colours never meet in one header (the second takes its alternate). Bat / ball marks replace the dots; the live strip puts the batters under the batting half and the bowler under the bowling half, with Batting / Bowling headers.
+- **Callers:** Web fixture page; the `/design-system` MatchScoreboard preview.
+
+### 2026-12-01 — Fixture sections: parent pills
+- **Path:** `site/src/pages/Fixtures.tsx`.
+- **Change:** The Props / Match Fancy / Ground / Form / Toss row is the default `PillGroup` (filled primary when selected, as Tips tipsters and the day pills), not the underline `sub` tabs. The fixture header also drops the bookmaker-live icon.
+- **Callers:** Web fixture page.
+
+### 2026-12-01 — DateStrip: flat week-tracker day filter
+- **Path:** `site/src/components/app/date-strip.tsx` (new), `site/src/lib/hot-lines.ts` (`hotDayCells`), `site/src/components/app/hot-props.tsx`, `site/src/pages/Lists.tsx`, `site/src/pages/DesignSystem.tsx`.
+- **Change:** The Today / Tomorrow / Thu 3 Dec day pills on Player props and Fancy are a flat row: weekday over a two-digit date, no cards. Selected = bold label, primary pill behind the number and an underline on the row's hairline (sliding thumb, same ToggleGroup as PillGroup). The day keys and the active-filter labels are unchanged.
+- **Callers:** Web Props, Fancy; the `/design-system` DateStrip preview. App day chips still the old pills (twin pending).
+- **Also:** `DateStripSkeleton` (same height as the strip, edge to edge) shows while the rows load, so the strip no longer pops in; the rows fade and rise in when the day changes (instant under reduced motion); cells press in (scale / opacity) and colour-fade. Props, Fancy.
+- **Alignment (follow-up):** the seven cells sit between the page gutters (same left/right edges as the chips and rows below) while the hairline runs edge to edge; the strip starts at the header hairline (`flush`) and the gap to the chips is the normal page gap; the selected underline sits on the hairline (it was clipped before).
+
+### 2026-12-01 — StatusLabel: one status-mark recipe
+- **Path:** `site/src/components/app/status-label.tsx` (+ test), `mobile/src/ui/status-label.tsx`; call sites `live-spot.tsx` (`InPlayBadge`), `fancy-lines.tsx`, `home-mix-table.tsx`, `grid.tsx`, `result.tsx`, `hot-props.tsx`, `next-match.tsx`, `tip-card.tsx`; app `live-bits.tsx`, `tick.tsx`, `fancy-row.tsx`, `grid-table.tsx`, `prop-row.tsx`, `next-match.tsx`; `/design-system` StatusLabel matrix.
+- **Change:** One component with tones (live, inPlay, session, pending, void, hit, miss, muted) and surfaces (plain, pill, soft, outline, dot). The hand-written VOID spans, the Not in XI captions / outline Badges, `InPlayBadge` (was a `Badge` variant) and the tip status marks now use it. Marks in the soft / outline surfaces draw in the family's small caps ("IN PLAY LINE", "NOT IN XI") like LIVE and VOID.
+- **Callers:** Web fixture, props, fancy, player, tips; the app's prop, fancy, grid, next-match rows.
+- **Follow-up:** the soft and outline surfaces drop their background and border container — row badges are coloured caption text only (colour carries the meaning); only the scoreboard `pill` keeps a fill.
+
+### 2026-12-01 — Parent → child filter spacing
+- **Path:** `site/src/pages/Fixtures.tsx`, `site/src/components/app/hot-props.tsx`.
+- **Change:** A child chip row under a parent pill row sits 18px below it everywhere (was 28px): the fixture section body and the Props prop-type chips pull up by one `snug` (the chip band's own top padding). Pill rows under pill rows stay at the page gap (16px). Tips keeps its card padding (the period chips live inside the record card).
+- **Callers:** Web fixture page (all tabs), Player props.
+- **Void is grey:** the `void` tone is grey (not amber) and a void cell in the player game grids (web `grid.tsx`, app `grid-table.tsx`) gets a light grey wash, so the column reads as "did not play". LIVE / In play line carry a pulsing on-air dot on every surface, and a long label truncates with an ellipsis instead of overflowing its slot.
+- **No pill:** the `pill` surface is gone — the scoreboard LIVE / session / Final marks are `soft` (coloured caption, on-air dot for live), so no status mark draws a container anywhere (web + app).
+
+### 2026-12-01 — Fixture header: info row inside the scorecard card
+- **Path:** `site/src/components/app/match-scoreboard.tsx` (`MatchInfoRow`, new), `site/src/pages/Fixtures.tsx`, `site/src/pages/DesignSystem.tsx`.
+- **Change:** The series · format and LIVE / status row no longer floats on the page background above the colour band. The band is flush at the top; `MatchInfoRow` is the first row of the card under the live strip, above the "Full scorecard" bar (one `bg-card` block, hairline between). `MatchScoreboard` lost its `badge` / `series` / `meta` props.
+- **Callers:** Web fixture page; the `/design-system` MatchScoreboard preview. App `match-header.tsx` still has the old layout (twin pending).
+
+### 2026-12-01 — Ball chips: colour by what happened
+- **Path:** `site/packages/engine/live.js` (`ballKind`, `legalBalls`, new), `site/src/components/app/live-board.tsx` (`Ball`), `mobile/src/ui/live-board.tsx`, `/design-system` Ball chips.
+- **Change:** One engine classifier decides every chip. Dot = hollow "•"; 1 / 2 / 3 / 5 neutral; four = green tint; six = solid green; wicket (also "1W", "NB+W") = solid red; wide and no-ball (also "5WD", "5NB") = amber tint; bye / leg bye = muted; penalty runs = amber outline; retired / dead ball = grey outline. Wides, no-balls and penalty runs do not use a ball of the over (the "next ball" slot counts `legalBalls`). Each chip has a spoken name (dot ball, four, no ball and 4 runs …). Before: four, five and six were all white, wide / no-ball / bye shared one grey, and a wicket was a pale red.
+- **Callers:** Web live strip and the ball-by-ball tape; the app's live strip.
+
+### 2026-12-01 — Full scorecard: phone-first, edge to edge
+- **Path:** `site/src/components/app/live-board.tsx` (`ScorecardBody`, `ScorecardAccordion`, `Who` `plain`), `site/src/components/app/cricket-icons.tsx`, `site/src/components/app/scorecard-card.test.tsx`.
+- **Change:** The expanded card is no longer a 6-column table in a bordered box that ran off the right edge (strike rate was clipped). Innings tabs (several innings) → a team-colour band (crest · team · score · overs · run rate) → **Batting** as two-line rows (name and R (B) over the dismissal and 4s · 6s · SR; the not-out batter carries the bat mark and the primary colour; 50+ turns primary; no underlined names) → extras and total → **Fall of wickets** as a scrolling row → **Yet to bat** → **Bowling** as a table (O · M · R · W · Econ; wickets in primary). All edge to edge with hairlines. `BatIcon` / `BallIcon` are now readable by screen readers when they carry an aria-label.
+- **Callers:** Web fixture card and `/fixture/:id/scorecard`. The native port is described below.
+- **Standardised (follow-up):** the card is built from the shared pieces — Batting rows are the standard `Item` list row (player avatar · name and dismissal · R (B) over 4s · 6s · SR, hairline inset from the avatar, as player search), Bowling is `DataTable` with an avatar in the first cell, sections use the game log's `h3`, fall of wickets is a `ScrollRow`. New `PlayerFace` (avatar, helmet silhouette for an unknown name). The "So far this match. Not used for settlement." footnote is gone.
+- **Aligned columns (follow-up):** Batting is a `DataTable` like Bowling (Batter · R · B · 4s · 6s · SR, extras and total as rows of the same table), so every figure sits under its header, row after row; both tables share one edge-to-edge cell rule. The standard `Item` row is for lists without number columns.
+- **Short forms (follow-up):** every scorecard row is one line: players as initial + surname ("N Shanto"), dismissals by surname ("c Brevis b Ngidi", "lbw b Jansen", "run out (Stubbs)") — `shortName` / `shortDismissal` in `site/src/lib/scorecard-names.ts`, full text in the tooltip; the name column truncates instead of wrapping.
+- **Fall of wickets (follow-up):** the sideways-scrolling chips are the same aligned `DataTable` as Batting and Bowling: avatar + short name of the batter out · Wkt · Score · Ov · Ptn (the stand that ended with that wicket, from the previous score). Every section of the card is now one of the shared pieces.
+- **Fall of wickets as cards (follow-up):** a horizontally scrolling row of small cards (`ScrollRow`, snap): "Wkt 1 · 0.2 ov", the score as "8/1", the batter out (avatar + short name) and "Stand 8" (the partnership that ended with that wicket). Replaces the table from the previous step; Batting and Bowling stay aligned `DataTable`s.
+- **Tighter (follow-up):** section headings sit closer (10px above, 6px below, was 16 / 10), table rows are 43px (was 53: 4px cell padding, 32px avatar, 13px names), the wicket cards use a smaller gap, and the card's bottom padding is smaller. Seven batters fit one phone screen.
+- **Fall of wickets cards, redone (follow-up):** the first card hung on the screen edge because the scroll snap ignored the row's inset (`scroll-pl-gutter` + end padding fix it: it starts at the page inset and the next card runs off the screen, so it reads as scrollable). The card is a small player card: avatar · short name · how he got out ("lbw b Jansen", from his batting line), then a hairline and the score ("8/1") with the over and "Stand 8" on the right.
+- **Fall of wickets, third design (follow-up):** a track of the innings with a red marker where each wicket fell (position = balls / the innings length: T20 120, ODI 300, T10 60, Hundred 100, O60 360, else the overs so far; grey fill = how far the innings has got), then slim one-line rows in the shared `DataTable`: numbered red wicket circle · short name · Score · Over · Stand. No cards, no avatars.
+- **Source fix:** `fixFall` (`site/packages/engine/live.js`) puts a crossed fall of wicket back (the source wrote a run-out as 280 runs at ball 223 in a 223/6 after 280 balls): runs cannot pass the innings total nor balls the balls bowled. Applies when the live API is next deployed.
+
+
+### 2026-12-01 — Native fixture scoreboard and scorecard
+- **Path:** `mobile/src/ui/match-header.tsx`, `mobile/src/ui/live-board.tsx`, `mobile/src/ui/cricket-icons.tsx`, `mobile/src/app/fixture/[id]/index.tsx`.
+- **Change:** The fixture uses the split team-colour header, bat and ball marks, run rate, and a match info row below the live strip. The strip aligns batters and the bowler under their teams and uses shared ball outcomes for colour and accessible labels. The expanded scorecard has innings controls, player avatars, short names, aligned batting and bowling columns, and the fall-of-wickets track and rows.
+- **Callers:** Native fixture and its expanded scorecard.

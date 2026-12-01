@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { resolveBookPlayer, type ResolvedPlayer } from "@/lib/book-player";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { liveBoard, namesMatch, teamKey } from "@cricket/engine/live.js";
@@ -7,7 +8,6 @@ import { useLiveDoc } from "@/hooks/useLive";
 import { useData } from "@/lib/data";
 import { inplayQuery, linesQuery } from "@/lib/queries";
 
-type ResolvedPlayer = { pid: string; name: string; team: string };
 const playerLookups = new WeakMap<object, Map<string, ResolvedPlayer | null>>();
 
 /**
@@ -31,15 +31,7 @@ export function useLinesLive() {
     const resolve = (name: string, sides: string[]) => {
       const key = JSON.stringify([name, sides]);
       if (lookup.has(key)) return lookup.get(key) ?? null;
-      let resolved: ResolvedPlayer | null = null;
-      for (const side of sides) {
-        const ti = teamIdx(side);
-        const hits = rz.players(name, ti >= 0 ? { team: ti } : {}, 2) as { idx: number; score: number }[];
-        if (hits.length && hits[0].score >= 8) {
-          resolved = { pid: store.P.id[hits[0].idx], name: store.P.nm[hits[0].idx], team: side };
-          break;
-        }
-      }
+      const resolved = resolveBookPlayer(name, sides, rz, store, teamIdx);
       if (lookup.size >= 2048) lookup.clear();
       lookup.set(key, resolved);
       return resolved;
