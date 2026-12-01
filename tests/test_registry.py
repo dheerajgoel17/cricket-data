@@ -125,3 +125,20 @@ def test_freshness_and_cli(tmp_path, capsys):
     assert "2026-10-20" in out and "4ae1755b" in out
     main(["--data-dir", str(tmp_path), "query", "Brook", "--canonical-only"])
     assert "2026-10-20" not in capsys.readouterr().out
+
+
+def test_one_person_one_id_in_scraped_data():
+    """Same-person duplicates fixed by player_aliases.csv: a minted (or wrongly linked) id must not stay in the scraped files."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "data"
+    gone = {("Anushka Sharma", "9007f640"), ("Niki Prasad", "a9325148"), ("Charis Pavely", "989d3867"), ("Bess Heath", "592c1385"),
+            ("Tim Robinson", "24619756"), ("Dean Foxcroft", "463a25ea"), ("James Rew", "7233b9d8"), ("Rubin Hermann", "558e7fdc"),
+            ("Nimna Nimsara De Silva", "94cd2abd"), ("Amshi de Silva", "7d608e12"), ("Kartik Sharma", "163b7ef5")}
+    for f in (root / "provisional").glob("*.json"):
+        for p in json.loads(f.read_text(encoding="utf-8")).get("players", []):
+            assert (p["player"], p.get("player_id")) not in gone, (f.name, p["player"])
+    al = load_aliases(Store(root))
+    for name, team, want in (("Anushka Sharma", "India A Women", "9b3b9987"), ("Amshi de Silva", "Abu Dhabi Knight Riders", "dbe38f35"),
+                             ("Kartik Sharma", "Rajasthan", "7b679de5"), ("Rubin Hermann", "Titans", "9c821d2e")):
+        assert resolve(name, team, {}, al)[0] == want
