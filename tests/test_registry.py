@@ -135,7 +135,7 @@ def test_one_person_one_id_in_scraped_data():
     gone = {("Anushka Sharma", "9007f640"), ("Niki Prasad", "a9325148"), ("Charis Pavely", "989d3867"), ("Bess Heath", "592c1385"),
             ("Tim Robinson", "24619756"), ("Dean Foxcroft", "463a25ea"), ("James Rew", "7233b9d8"), ("Rubin Hermann", "558e7fdc"),
             ("Nimna Nimsara De Silva", "94cd2abd"), ("Amshi de Silva", "7d608e12"), ("Kartik Sharma", "163b7ef5"),
-            ("Ollie Pope", "8f6630c1"), ("David Bedingham", "43bc2aa3"), ("Connor Esterhuizen", "1ec429d1"), ("Jason Smith", "93391536")}
+            ("Ollie Pope", "8f6630c1"), ("David Bedingham", "43bc2aa3"), ("Connor Esterhuizen", "1ec429d1"), ("Jason Smith", "93391536"), ("Graeme Smith", "91cd48e0")}
     for f in (root / "provisional").glob("*.json"):
         for p in json.loads(f.read_text(encoding="utf-8")).get("players", []):
             assert (p["player"], p.get("player_id")) not in gone, (f.name, p["player"])
@@ -143,7 +143,8 @@ def test_one_person_one_id_in_scraped_data():
     for name, team, want in (("Anushka Sharma", "India A Women", "9b3b9987"), ("Amshi de Silva", "Abu Dhabi Knight Riders", "dbe38f35"),
                              ("Kartik Sharma", "Rajasthan", "7b679de5"), ("Rubin Hermann", "Titans", "9c821d2e"),
                              ("Ollie Pope", "England A", "e94bc520"), ("David Bedingham", "South Africa A", "a1b69936"),
-                             ("Connor Esterhuizen", "South Africa A", "ef9acbcc"), ("Jason Smith", "South Africa A", "91cd48e0")):
+                             ("Connor Esterhuizen", "South Africa A", "ef9acbcc"), ("Jason Smith", "South Africa A", "91cd48e0"),
+                             ("Graeme Smith", "South Africa", "72861603")):
         assert resolve(name, team, {}, al)[0] == want
     # the books' spellings that used to link to a namesake: Mohammad Shoriful Islam is Shoriful Islam (not Mahfijul Islam), A de Silva is Amshi de Silva
     # (not Dhananjaya), Hemanth Reddy of Andhra is M Hemanth Reddy (not Harishankar Reddy)
