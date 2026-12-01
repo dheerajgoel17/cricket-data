@@ -206,12 +206,35 @@ Screens declare which app-DS pieces they use; never import DOM/shadcn into Expo.
 
 ---
 
+## Status marks (one recipe)
+
+Every LIVE / In play line / session / VOID / Not in XI / Hit / Miss / Open mark is `StatusLabel` (web `components/app/status-label.tsx`, app `mobile/src/ui/status-label.tsx`). Never hand-write a coloured span or Text, and do not use `Badge` for a status. Pick a **tone** (meaning) and a **surface** (how it is drawn):
+
+| Tone | Colour | Typical copy |
+| --- | --- | --- |
+| `live` | red | LIVE / Live |
+| `inPlay` | red | In play line |
+| `session`, `pending` | amber | Stumps, Lunch, Drinks, Innings break · Open |
+| `void` | grey ("did not play"); its grid cell gets a grey wash | VOID |
+| `hit`, `miss` | primary, red | Won / Hit, Lost / Miss |
+| `muted` | grey | Final, Started, Upcoming, Not in XI, DNP |
+
+| Surface | Use |
+| --- | --- |
+| `plain` | caption text |
+| `soft` | coloured caption beside a name or in a header (`InPlayBadge`, tip status, scoreboard LIVE) — no background or border |
+| `outline` | coloured caption in a table / graph slot (VOID, Not in XI) — no background or border |
+| `dot` | pulse + text on a card / rail |
+
+A new status = a new tone (or surface) here, with the web + app twins, the `/design-system` matrix and a changelog line in the same PR — not a one-off component.
+
 ## Compatibility map
 
 | Job | Web | App |
 | --- | --- | --- |
 | Empty state | `EmptyState` | `mobile/src/ui/empty-state` (compatible) |
 | Failed load with retry | `ErrorState` (app) | `mobile/src/ui/empty-state`: `EmptyState` plus a "Try again" button; web uses the page's own retry |
+| Day filter | `DateStrip` | `DateStrip` (shared calendar labels, native press and selection feedback) |
 | Chips / filters | `Chip` / `PillGroup` / `PillTabs` | `Chips` / `ActiveChip` / `ChoiceChip` / Capsule |
 | Sticky filter band | `StickyFilterBand` (+ flush header) | **Native-designed** — `BlurBar merge` (Player + Fixture); list/header scroll (Props / Fancy); short sticky section only (Ground); no blind web sticky under BlurBar |
 | Fixture scoreboard shell | `-mx-gutter bg-card border-b` | `scoreShell` + flush accordion / live strip — **twin** |

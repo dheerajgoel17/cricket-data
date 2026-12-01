@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { tipPosted, tipStake, tipTitle } from "@cricket/engine/tip-label.js";
@@ -113,9 +114,9 @@ export function summarize(rows: TipsterAgg[]) {
 /** Status mark for a tip: Open, Won (tick), Lost (cross), Push / Void / Text only (muted). */
 export function TipStatus({ status }: { status: string }) {
   const label = STATUS[status] || status;
-  if (status === "won") return <Badge variant="hit"><ResultStamp kind="Hit" className="size-3" />{label}</Badge>;
-  if (status === "lost") return <Badge variant="miss"><ResultStamp kind="Miss" className="size-3" />{label}</Badge>;
-  if (status === "open") return <Badge variant="pending">{label}</Badge>;
+  if (status === "won") return <StatusLabel tone="hit" surface="soft" className="normal-case"><ResultStamp kind="Hit" className="size-3" />{label}</StatusLabel>;
+  if (status === "lost") return <StatusLabel tone="miss" surface="soft" className="normal-case"><ResultStamp kind="Miss" className="size-3" />{label}</StatusLabel>;
+  if (status === "open") return <StatusLabel tone="pending" surface="soft" className="normal-case">{label}</StatusLabel>;
   return <Badge variant="secondary">{label}</Badge>;
 }
 

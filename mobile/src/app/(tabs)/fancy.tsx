@@ -8,14 +8,14 @@ import { FlashList } from "@shopify/flash-list";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { fancyFm } from "@cricket/engine/fancy-edge.js";
-import { hotDay, hotDayLabels, matchChipId } from "@site/lib/hot-lines";
+import { hotDay, hotDayCells, matchChipId } from "@site/lib/hot-lines";
 import { cardModel } from "@/lib/card";
 import { city, dayLabel, localTime, seriesName } from "@/lib/format";
 import { useFancyCards, type FancyCard as Card } from "@/lib/fancy";
 import { fancyMarketPath, fixturePath, push } from "@/lib/nav";
 import { useNow } from "@/lib/use-now";
 import { AppHeader } from "@/ui/brand";
-import { Chips } from "@/ui/chips";
+import { DateStrip } from "@/ui/date-strip";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { OverviewRow } from "@/ui/fancy-row";
 import { LiveScore } from "@/ui/fixture-card";
@@ -40,7 +40,7 @@ function Fancy() {
   const Scroller = useLiquidList(refetch);
   const [day, setDay] = useState("0");
   const [match, setMatch] = useState("all");
-  const days = useMemo(() => (hotDayLabels() as [string, string][]).map(([id, label]) => [id, label] as [string, string]), []);
+  const dateCells = useMemo(() => hotDayCells(), []);
   const scored = useMemo(() => cards.filter((c) => c.rows.length > 0), [cards]);
   const dayCards = useMemo(() => scored.filter((c) => hotDay(c.f.start, c.f.fmt) === Number(day)), [scored, day]);
   const matchChips = useMemo(() => dayCards.map((c) => ({ id: fxChip(c.f), a: c.f.a, b: c.f.b, start: c.f.start, fmt: c.f.fmt })), [dayCards]);
@@ -55,7 +55,7 @@ function Fancy() {
   // Chips bleed to the screen edge; cards keep gutter via contentContainerStyle.
   const header = scored.length ? (
     <View style={styles.filters}>
-      <Chips items={days} value={day} onChange={(d) => { setDay(d); setMatch("all"); }} />
+      <DateStrip cells={dateCells} value={day} onChange={(d) => { setDay(d); setMatch("all"); }} />
       {matchChips.length ? <MatchChips all items={matchChips} tags={matchTags} value={pick} onChange={setMatch} /> : null}
     </View>
   ) : null;

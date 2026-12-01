@@ -17,7 +17,7 @@ import { STATS } from "@cricket/engine/rules.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useData } from "@/lib/data";
 import { collectGrid } from "@/lib/grid";
-import { liveBlurb, liveCard, nextTestDayLine, sessionBadge, sessionLabel, teamKey, teamScore } from "@cricket/engine/live.js";
+import { liveBlurb, liveBoard, liveCard, nextTestDayLine, sessionBadge, sessionLabel, teamKey, teamScore } from "@cricket/engine/live.js";
 import { playState } from "@/lib/play-state";
 import { dayKey, dayLabel, fixtureStart, fixtureWhen, localTime } from "@/lib/format";
 import { formatCountdown, useNow } from "@/lib/clock";
@@ -37,10 +37,10 @@ import { OddEven } from "@/pages/OddEven";
 import { Toss } from "@/pages/Toss";
 import { TeamBadge, usePreloadTeams } from "@/components/app/badges";
 import { NO_SCORE } from "@/components/app/fixture-card";
-import { MatchScoreboard } from "@/components/app/match-scoreboard";
+import { LineScore, MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { LiveBoard, ScorecardAccordion, ScorecardBody, hasCard } from "@/components/app/live-board";
+import { INNINGS_BALLS } from "@/lib/scorecard-names";
 import { RecentForm, recentForms } from "@/components/app/recent-form";
-import { LiveFeed } from "@/components/app/live-feed";
 import { FixtureGroundPanel, FixtureVenue, fixtureHasGround } from "@/components/app/fixture-ground";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ListSkeleton, MatchHeaderSkeleton, RowsSkeleton } from "@/components/app/skeletons";
@@ -80,6 +80,8 @@ function MatchHeader({ f, match, live }: { f: any; match: any; live: boolean }) 
     const display = teamInnings.map((i: any) => i.wkts == null ? String(i.runs) : `${i.runs}/${i.wkts}`).join(" & ");
     return { display, overs: teamInnings.length === 1 ? teamInnings[0].overs : null };
   });
+  const batTeam = on && !session ? liveBoard(match)?.batters?.[0]?.team : "";
+  const batNow = batTeam ? teamKey(batTeam) : "";
   const start = `${dayLabel(dayKey(f))}${timed ? `, ${localTime(when)}` : ""}`;
   const tickerMain = blurb || (state === "delayed" ? "Start delayed" : final ? "Match completed" : start);
   // Live card matches the scoreboard mock: series · scores · strip — no mid ticker (session blurb is the badge).
@@ -93,7 +95,6 @@ function MatchHeader({ f, match, live }: { f: any; match: any; live: boolean }) 
   const actions = (
     <HeaderActions>
       <div className="ml-auto flex shrink-0 items-center gap-snug">
-        {live && <LiveFeed />}
         <button type="button" aria-label="Share" onClick={() => { track("share", { kind: "fixture" }); void sendShare(matchShareText({ a: f.a, b: f.b, when: `${dayLabel(dayKey(f))}${timed ? `, ${localTime(when)}` : ""}`, venue: f.venue, series: f.series, url: shareFixtureUrl(location.origin, f.id) }) || shareFixtureUrl(location.origin, f.id), `${f.a} v ${f.b}`, () => toast("Copied")); }}
           className="grid size-control place-items-center rounded-full bg-secondary outline-none focus-visible:ring-2 focus-visible:ring-ring"><ArrowUpOnSquareIcon className="size-5" /></button>
       </div>
@@ -108,21 +109,20 @@ function MatchHeader({ f, match, live }: { f: any; match: any; live: boolean }) 
     <section data-flush aria-label="Match overview" className="flex flex-col gap-snug lg:pt-stack">
       {backBtn}
       {actions}
-      <div className="-mx-gutter flex min-w-0 flex-col overflow-hidden border-b border-hairline bg-card">
+      <div className="-mx-gutter flex min-w-0 flex-col">
         <MatchScoreboard
-          a={{ name: f.a, ix: f.a_ix, score: scores[0] }}
-          b={{ name: f.b, ix: f.b_ix, score: scores[1] }}
-          badge={badge}
-          livePulse={livePulse}
-          session={!!session}
-          series={f.series || `${f.fmt || "T20"} · ${f.gender === "female" ? "Women" : "Men"}`}
-          meta={f.series ? <>{f.fmt || "T20"} · {f.gender === "female" ? "Women" : "Men"}</> : null}
+          a={{ name: f.a, ix: f.a_ix, score: scores[0], batting: !!batNow && batNow === teamKey(f.a), bowling: !!batNow && batNow !== teamKey(f.a) }}
+          b={{ name: f.b, ix: f.b_ix, score: scores[1], batting: !!batNow && batNow === teamKey(f.b), bowling: !!batNow && batNow !== teamKey(f.b) }}
           ticker={ticker}
-          strip={on ? <LiveBoard match={match} teams={knownSides} /> : null}
+          strip={on ? <LiveBoard match={match} teams={knownSides} order={[f.a, f.b]} /> : null}
           live={on && !session}
           pending={on && !match}
         />
-        {hasCard(match) && <ScorecardAccordion key={f.id} match={match} teams={knownSides} inPlay={on} />}
+        <LineScore sides={[{ name: f.a, ix: f.a_ix, score: scores[0], batting: !!batNow && batNow === teamKey(f.a), bowling: !!batNow && batNow !== teamKey(f.a) }, { name: f.b, ix: f.b_ix, score: scores[1], batting: !!batNow && batNow === teamKey(f.b), bowling: !!batNow && batNow !== teamKey(f.b) }]} />
+        <div className="overflow-hidden border-t border-hairline bg-card">
+          <MatchInfoRow badge={badge} livePulse={livePulse} session={!!session} series={f.series || `${f.fmt || "T20"} · ${f.gender === "female" ? "Women" : "Men"}`} meta={f.series ? <>{f.fmt || "T20"} · {f.gender === "female" ? "Women" : "Men"}</> : null} />
+          {hasCard(match) && <div className="border-t border-hairline"><ScorecardAccordion key={f.id} match={match} teams={knownSides} inPlay={on} limitBalls={INNINGS_BALLS[f.fmt || ""]} /></div>}
+        </div>
       </div>
     </section>
   );
@@ -191,7 +191,7 @@ export function FixturePage() {
           <ChevronLeftIcon className="size-5" />
         </button>
         <PageTitle sub={match?.session || liveBlurb(match) || undefined}>Scorecard</PageTitle>
-        {hasCard(match) ? <ScorecardBody match={match} teams={known} /> : <EmptyState title="No scorecard yet" body="There is no card for this match from our source yet. It shows here once play has started." />}
+        {hasCard(match) ? <ScorecardBody match={match} teams={known} limitBalls={INNINGS_BALLS[fx.fmt || ""]} /> : <EmptyState title="No scorecard yet" body="There is no card for this match from our source yet. It shows here once play has started." />}
       </div>
     );
   }
@@ -207,11 +207,9 @@ export function FixturePage() {
         <div className="flex min-w-0 flex-col gap-stack">
           <LineMovesStrip doc={doc} fx={fx} className="px-0" />
           <StickyFilterBand>
-            <div className="border-b border-hairline px-gutter">
-              <PillGroup sub layoutId="fx-tab" label="Sections" value={tab} onChange={switchTab} items={tabs} />
-            </div>
+            <PillGroup className="px-gutter" layoutId="fx-tab" label="Sections" value={tab} onChange={switchTab} items={tabs} />
           </StickyFilterBand>
-          <div ref={bodyRef} className="scroll-mt-32">
+          <div ref={bodyRef} className="-mt-snug scroll-mt-32">
           <AnimatedHeight>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex min-w-0 flex-col gap-stack">

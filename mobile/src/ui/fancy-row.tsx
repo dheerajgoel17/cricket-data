@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { StatusLabel } from "@/ui/status-label";
 import { useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -95,7 +96,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
         {toss ? (
           r.form?.length ? <FormChips compact results={r.form.slice(-5)} /> : <View style={styles.statusSlot}><Text style={styles.sub}>–</Text></View>
         ) : mark?.state === "void" ? (
-          <View style={styles.statusSlot}><Text style={styles.voidMark}>VOID</Text></View>
+          <View style={styles.statusSlot}><StatusLabel tone="void" surface="outline" /></View>
         ) : (
           <MiniBars last={r.last} line={r.line} width={72} />
         )}
@@ -122,7 +123,6 @@ const styles = StyleSheet.create({
   edgeLabel: { ...type.caption, textTransform: "uppercase", letterSpacing: 0.4, color: color["muted-foreground"] },
   edgeValue: { ...figure },
   statusSlot: { width: 72, minHeight: 36, alignItems: "center", justifyContent: "center" },
-  voidMark: { ...type.caption, color: color.amber, borderWidth: StyleSheet.hairlineWidth, borderColor: tint.amber(0.6), borderStyle: "dashed", borderRadius: 4, paddingHorizontal: space.hair, overflow: "hidden" },
   moreBtn: { flexDirection: "row", alignItems: "center", gap: 2, alignSelf: "flex-start", paddingHorizontal: space.gutter },
   more: { ...t.footnoteLabel, color: color["muted-foreground"] },
   bookRow: { flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter },

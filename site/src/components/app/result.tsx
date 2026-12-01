@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -92,7 +93,7 @@ function PlayerProp({ r }: { r: any }) {
       <div className="flex flex-col gap-snug">
         <h3 className="text-body font-label">Game log</h3>
         <DataTable bleed columns={["Date", "Opponent", "Venue", r.statLabel, r.chart?.auxLabel || "", "No."]}
-          rows={logs.map((e: any) => [e.date, e.opp, e.venueName || "", e.value == null ? <Badge variant="outline">{e.void ? "VOID: in XI, did not bat/bowl" : e.unknown ? "N/A: XI not recorded" : "DNP"}</Badge> : e.value, e.aux ?? "–", e.pos ?? "–"])} />
+          rows={logs.map((e: any) => [e.date, e.opp, e.venueName || "", e.value == null ? <StatusLabel tone={e.void ? "void" : "muted"} surface="outline">{e.void ? "VOID: in XI, did not bat/bowl" : e.unknown ? "N/A: XI not recorded" : "DNP"}</StatusLabel> : e.value, e.aux ?? "–", e.pos ?? "–"])} />
       </div>
       <h2 className="text-title font-emphasis">Hit rate at every line</h2>
       <LadderTable bleed ladder={r.ladder} />

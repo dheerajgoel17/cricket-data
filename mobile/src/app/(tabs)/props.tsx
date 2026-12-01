@@ -6,7 +6,7 @@ import { Platform, StyleSheet, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useQueryClient } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
-import { hotDayLabels, matchChipId } from "@site/lib/hot-lines";
+import { hotDayCells, hotDayLabels, matchChipId } from "@site/lib/hot-lines";
 import { abbr } from "@site/lib/format";
 import {
   DEFAULTS, WIN_LABEL, activeFilters, clearFilter, enoughHistory, narrow, options, order, type Screener,
@@ -15,6 +15,7 @@ import { MAX_ROWS } from "@/lib/hot";
 import { useHotView } from "@/lib/use-hot";
 import { AppHeader } from "@/ui/brand";
 import { STATS } from "@cricket/engine/rules.js";
+import { DateStrip } from "@/ui/date-strip";
 import { Chips, ActiveChip, FilterButton, ChipsEdge, filterBar } from "@/ui/chips";
 import { HScroll } from "@/ui/h-scroll";
 import { makeStabilizer } from "@/lib/stable-rows";
@@ -42,6 +43,7 @@ function PlayerProps() {
   const inset = useScreenInsets();
   const [sc, setSc] = useState<Screener>({ ...DEFAULTS });
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const dateCells = useMemo(() => hotDayCells(), []);
   const days = useMemo(() => (hotDayLabels() as [string, string][]).map(([id, label]) => [id, label] as [string, string]), []);
   const { rows: raw, isLoading, scoring, error, otherDay, soFarOf, outOf, matchOf, refetch } = useHotViewWithRefetch(Number(sc.day), sc.inns === "all" ? undefined : sc.inns);
   // a score tick gives `outOf` a new identity every 3 s while a match is on; rows keep their identity unless their own `live` / `out` changed, so the memos below and each PropRow stay put
@@ -90,7 +92,7 @@ function PlayerProps() {
   // Filters scroll with the list (ListHeader) — pinning the full chip stack outside FlashList eats the phone viewport.
   const header = (
     <View>
-      <Chips items={days} value={sc.day} onChange={(day) => setSc((s) => ({ ...s, day, match: "all" }))} />
+      <DateStrip cells={dateCells} value={sc.day} onChange={(day) => setSc((s) => ({ ...s, day, match: "all" }))} />
       {matchChips.length ? <MatchChips all items={matchChips} tags={matchTags} value={pick} onChange={(match) => setSc((s) => ({ ...s, match }))} /> : null}
       <View style={filterBar.row}>
         <ChipsEdge><Chips flush items={statTabs} value={statTabs.some(([k]) => k === sc.stat) ? sc.stat : "all"} onChange={(stat) => setSc((s) => ({ ...s, stat }))} /></ChipsEdge>

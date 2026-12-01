@@ -54,12 +54,12 @@ const HALO = { animationName: { from: { opacity: 0.55, transform: [{ scale: 1 }]
  * The LIVE mark: a steady red dot with a ring that keeps spreading out from it and fading (a broadcast "on air" light). One CSS animation on transform and opacity, on the UI
  * thread; with reduce motion on, the dot alone.
  */
-export function LiveDot() {
+export function LiveDot({ solid }: { solid?: boolean }) {
   const calm = useReducedMotion();
   return (
     <View style={styles.dotBox}>
-      {calm ? null : <Animated.View style={[styles.dot, styles.halo, HALO] as never} />}
-      <View style={styles.dot} />
+      {calm ? null : <Animated.View style={[styles.dot, styles.halo, solid && styles.dotSolid, HALO] as never} />}
+      <View style={[styles.dot, solid && styles.dotSolid]} />
     </View>
   );
 }
@@ -80,6 +80,7 @@ export function Working({ label, fill, rows = 3, shape = "rows" }: { label: stri
 const styles = StyleSheet.create({
   dotBox: { width: 6, height: 6 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: color.miss },
+  dotSolid: { backgroundColor: color.foreground },
   halo: { position: "absolute", left: 0, top: 0 },
   working: { alignSelf: "stretch", paddingVertical: space.stack },
   workingFill: { flex: 1, minHeight: 280 },

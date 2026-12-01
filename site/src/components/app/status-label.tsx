@@ -3,46 +3,60 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Match / row status marks — one recipe for LIVE, In play line, session breaks, and muted phases.
- * Use named `tone` + `surface`; do not fork colours at the call site.
+ * The one status-mark recipe — every LIVE / In play line / session / VOID / Not in XI / Hit / Miss mark is this component.
+ * Pick a `tone` (what it means) and a `surface` (how it is drawn); never hand-write a coloured span or a one-off Badge.
  *
- * - live + pill → white on miss (scoreboard: match is live)
- * - live + plain → miss caption (rarely used; props no longer mark Live per player)
- * - live + dot → miss text + pulse (fixture card / rail)
- * - inPlay → miss caption ("In play line" — line/odds are in-play; rows use `InPlayBadge`, a `Badge` variant)
- * - session → amber (Stumps / Rain delay / …)
- * - muted → Final / Started / Upcoming / Delayed
+ * Tones: live · inPlay (red) · session · pending (amber) · void (grey, "did not play") · hit (primary) · miss (red) · muted (grey: Final, Started, Not in XI).
+ * Surfaces: plain (caption text) · soft (caption beside a name / in a header) · outline (caption in a table / graph slot) · dot (pulse + text). No surface draws a background or border container.
+ *
+ * - live → red caption + on-air dot (scoreboard header, fixture card, rail)
+ * - inPlay + soft → "In play line" beside a player / market name (`InPlayBadge`); inPlay + plain → the same as a caption
+ * - session → Stumps / Lunch / Rain delay / Drinks / Innings break; void + outline → VOID in a graph slot; muted + outline → Not in XI / DNP
+ * - hit / miss / pending + soft → settled and open marks (tips status, Hit / Miss)
+ * - a text label truncates with an ellipsis when its slot is too narrow (the mark never overflows its parent)
+ * - live and inPlay carry a pulsing on-air dot on every surface; reduced motion keeps the dot, still
  */
-export const statusLabelVariants = cva("label-cap shrink-0 font-emphasis", {
+export const statusLabelVariants = cva("label-cap inline-flex max-w-full min-w-0 shrink-0 items-center font-emphasis", {
   variants: {
     tone: {
       live: "",
-      inPlay: "text-miss",
-      session: "text-amber",
-      muted: "text-muted-foreground",
+      inPlay: "",
+      session: "",
+      pending: "",
+      void: "",
+      hit: "",
+      miss: "",
+      muted: "",
     },
     surface: {
       plain: "text-caption",
-      pill: "rounded-full px-snug py-hair",
+      soft: "inline-flex items-center gap-tight text-caption",
+      outline: "inline-flex items-center gap-tight text-caption",
       dot: "inline-flex items-center gap-tight text-footnote",
     },
   },
   compoundVariants: [
-    { tone: "live", surface: "pill", class: "bg-miss text-primary-foreground" },
-    { tone: "live", surface: "plain", class: "text-miss" },
-    { tone: "live", surface: "dot", class: "text-miss" },
-    { tone: "session", surface: "pill", class: "bg-amber/20 text-amber" },
-    { tone: "session", surface: "plain", class: "text-footnote text-amber" },
-    { tone: "muted", surface: "pill", class: "bg-secondary text-muted-foreground" },
+    // plain / dot captions
+    { tone: "live", surface: ["plain", "dot"], class: "text-miss" },
+    { tone: "inPlay", surface: "plain", class: "text-miss" },
+    { tone: ["session", "pending"], surface: "plain", class: "text-footnote text-amber" },
+    { tone: "void", surface: "plain", class: "text-footnote text-muted-foreground" },
+    { tone: "hit", surface: "plain", class: "text-primary" },
+    { tone: "miss", surface: "plain", class: "text-miss" },
     { tone: "muted", surface: "plain", class: "text-footnote text-muted-foreground" },
-    { tone: "inPlay", surface: "plain", class: "text-caption text-miss" },
+    // soft / outline: caption text only — no fill, border or padding (the colour carries the meaning)
+    { tone: ["live", "inPlay", "miss"], surface: ["soft", "outline"], class: "text-miss" },
+    { tone: ["session", "pending"], surface: ["soft", "outline"], class: "text-amber" },
+    { tone: "hit", surface: ["soft", "outline"], class: "text-primary" },
+    { tone: ["muted", "void"], surface: ["soft", "outline"], class: "text-muted-foreground" },
   ],
   defaultVariants: { tone: "muted", surface: "plain" },
 });
 
+/** The "on air" light: a steady dot with a ring that spreads and fades (ping). Still under reduced motion. */
 function PulseDot() {
   return (
-    <span aria-hidden className="relative grid size-1.5 place-items-center">
+    <span aria-hidden className="relative grid size-1.5 shrink-0 place-items-center">
       <span className="absolute inline-flex size-full animate-ping rounded-full bg-miss/60 motion-reduce:animate-none" />
       <span className="relative size-1.5 rounded-full bg-miss" />
     </span>
@@ -51,26 +65,28 @@ function PulseDot() {
 
 export type StatusLabelProps = ComponentProps<"span"> &
   VariantProps<typeof statusLabelVariants> & {
-    /** Override the default copy for the tone (pill live → "LIVE", plain/dot live → "Live"). */
+    /** Override the default copy for the tone (live → "Live", inPlay → "In play line", void → "VOID"). */
     children?: ReactNode;
   };
 
 function defaultCopy(tone: StatusLabelProps["tone"], surface: StatusLabelProps["surface"]) {
-  if (tone === "live") return surface === "pill" ? "LIVE" : "Live";
+  if (tone === "live") return "Live";
   if (tone === "inPlay") return "In play line";
+  if (tone === "void") return "VOID";
   return null;
 }
 
 export function StatusLabel({ tone = "muted", surface = "plain", className, children, ...props }: StatusLabelProps) {
   const label = children ?? defaultCopy(tone, surface);
+  const pulse = tone === "live" || tone === "inPlay"; // LIVE and In play line stand out with the on-air dot on every surface
   return (
     <span
       role={tone === "live" || tone === "session" ? "status" : undefined}
-      className={cn(statusLabelVariants({ tone, surface }), className)}
+      className={cn(statusLabelVariants({ tone, surface }), pulse && "gap-tight", className)}
       {...props}
     >
-      {tone === "live" && surface === "dot" ? <PulseDot /> : null}
-      {label}
+      {pulse ? <PulseDot /> : null}
+      {typeof label === "string" ? <span className="min-w-0 truncate">{label}</span> : label}
     </span>
   );
 }

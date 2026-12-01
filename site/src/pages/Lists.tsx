@@ -8,7 +8,7 @@ import { useNow } from "@/lib/clock";
 import { dayKey, dayLabel, fixtureStart, localTime, matchDateLabel, pretty } from "@/lib/format";
 import { fancyMarketPath } from "@/lib/fancy-path";
 import { TabTitle } from "@/lib/header-slot";
-import { hotDay, hotDayLabels, matchChipId } from "@/lib/hot-lines";
+import { hotDay, hotDayCells, matchChipId } from "@/lib/hot-lines";
 import { playState } from "@/lib/play-state";
 import { setTitle } from "@/lib/title";
 import { cn } from "@/lib/utils";
@@ -16,12 +16,13 @@ import { EmptyState } from "@/components/app/empty-state";
 import { HotProps } from "@/components/app/hot-props";
 import { LiveScore, MatchChip, NO_SCORE, startsIn } from "@/components/app/fixture-card";
 import { FancyLines, fancyFm } from "@/components/app/match-fancy";
+import { DateStrip } from "@/components/app/date-strip";
 import { PillGroup } from "@/components/app/pill-group";
 import { useFancyCards } from "@/hooks/useFancyCards";
 import { useLiveMatch } from "@/hooks/useLive";
 import { TeamBadge } from "@/components/app/badges";
 import { StatusLabel } from "@/components/app/status-label";
-import { RowsSkeleton } from "@/components/app/skeletons";
+import { DateStripSkeleton, RowsSkeleton } from "@/components/app/skeletons";
 import { CardGrid } from "@/components/app/page";
 
 const seriesName = (f: any) => (f.series ? (f.series.includes(" ") ? f.series : pretty(f.series.replace(/-\d{4}$/, ""))) : `${f.gender === "female" ? "Women's" : "Men's"} cricket`);
@@ -77,13 +78,13 @@ export function FancyPage() {
   const rows = useMemo(() => (pick === "all" ? dayCards : dayCards.filter((r: any) => fxChip(r.f) === pick)), [dayCards, pick]);
   const otherDay = useMemo(() => scored.some((r: any) => { const d = hotDay(r.f.start, r.f.fmt); return d >= 0 && d !== Number(day); }), [scored, day]);
   const title = <TabTitle>Fancy</TabTitle>;
-  if (!ready) return <>{title}<RowsSkeleton /></>;
+  if (!ready) return <>{title}<DateStripSkeleton /><RowsSkeleton /></>;
   return (
     <div className="flex flex-col gap-stack">
       {title}
       {scored.length > 0 ? (
         <>
-          <PillGroup layoutId="fancy-day" label="Day" value={day} onChange={(v) => setFilter({ day: v, match: "all" })} items={hotDayLabels()} className="min-w-0" />
+          <DateStrip layoutId="fancy-day" label="Day" value={day} onChange={(v) => setFilter({ day: v, match: "all" })} cells={hotDayCells()} />
           {matchChips.length > 0 ? (
             <PillGroup
               layoutId="fancy-match"

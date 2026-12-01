@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { StatusLabel } from "@/components/app/status-label";
 import { useRef, useState, type ReactNode } from "react";
 import { ChartBarIcon } from "@heroicons/react/24/outline";
 import { bookName } from "@cricket/engine/lines.js";
@@ -143,7 +144,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
         r.form?.length ? <FormChips compact results={r.form.slice(-5)} /> : <MiniBarsSlot><span className="text-caption text-muted-foreground">–</span></MiniBarsSlot>
       ) : voided ? (
         <MiniBarsSlot>
-          <span className="rounded border border-dashed border-amber/60 px-hair text-caption text-amber">VOID</span>
+          <StatusLabel tone="void" surface="outline" />
         </MiniBarsSlot>
       ) : (
         <MiniBars last={r.last || []} line={r.line} max={r.max} />
@@ -230,7 +231,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, afterRow }: {
                     r.form?.length ? <FormChips compact results={r.form} /> : <span className="text-muted-foreground">–</span>
                   ) : voided ? (
                     <MiniBarsSlot>
-                      <span className="rounded border border-dashed border-amber/60 px-hair text-caption text-amber">VOID</span>
+                      <StatusLabel tone="void" surface="outline" />
                     </MiniBarsSlot>
                   ) : (
                     <MiniBars last={r.last || []} line={r.line} max={r.max} />

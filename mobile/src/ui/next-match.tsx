@@ -74,7 +74,7 @@ export function NextMatchCard({ next, line, side, book, statLabel, standing, out
           {next.opp ? <><Text style={styles.vs}>vs </Text>{abbr(next.opp)}</> : next.match}
         </Text>
         <View style={styles.matchMeta}>
-          {out ? <Text style={styles.notIn}>Not in XI</Text> : null}
+          {out ? <StatusLabel tone="muted" surface="outline">Not in XI</StatusLabel> : null}
           {upcoming ? (when ? <Text style={styles.when} numberOfLines={1}>{when}</Text> : null) : <MatchStatus phase={next.phase!} />}
           {next.id ? <Ionicons name="chevron-forward" size={icon.sm} color={color["muted-foreground"]} /> : null}
         </View>
@@ -150,7 +150,6 @@ const styles = StyleSheet.create({
   matchMeta: { flexShrink: 1, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", flexWrap: "wrap", gap: space.tight },
   vs: { ...type.footnote, color: color["muted-foreground"] },
   opp: { ...t.bodyLabel, color: color.foreground, flex: 1, minWidth: 0 },
-  notIn: { ...type.caption, color: color["muted-foreground"], borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline, borderRadius: 999, paddingHorizontal: space.snug, paddingVertical: 1 },
   ground: { ...type.callout, color: color["muted-foreground"] },
   lineRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.snug, rowGap: space.tight, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, paddingTop: space.tight },
   lineText: { ...d.body, color: color.foreground },

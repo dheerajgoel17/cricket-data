@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { StatusLabel } from "@/components/app/status-label";
 import { useNavigate } from "react-router-dom";
 import { ChartBarIcon } from "@heroicons/react/24/outline";
 import { edgeTag } from "@cricket/engine/props-view.js";
@@ -124,7 +125,7 @@ function FancyDenseRow({ r, onOpen }: { r: any; onOpen: () => void }) {
       <td className={TD_MID}>
         {voided ? (
           <MiniBarsSlot>
-            <span className="rounded border border-dashed border-amber/60 px-hair text-caption text-amber">VOID</span>
+            <StatusLabel tone="void" surface="outline" />
           </MiniBarsSlot>
         ) : (
           <MiniBars last={r.last || []} line={r.line} max={r.max} />

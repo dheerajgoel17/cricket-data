@@ -395,6 +395,8 @@ export function formatBall(raw) {
   const s = String(raw || "").trim();
   if (!s) return "";
   if (/^w(icket|kt)?$/i.test(s)) return "W";
+  if (/^ret(ired)?(\s*(hurt|out))?$/i.test(s)) return "RET";
+  if (/^(dead|db)(\s*ball)?$/i.test(s)) return "DB";
   const done = s.match(/^(\d*)(WD|NB|LB|B|PEN|W)$/i);
   if (done) return `${done[1]}${done[2].toUpperCase()}`;
   const m = s.match(/^(\d*)\s*[-.]?\s*(wd|wide|nb|no[\s-]?balls?|lb|leg[\s-]?byes?|b|byes?|pen(?:alty)?)$/i);
@@ -410,6 +412,44 @@ export function formatBall(raw) {
   }
   return s;
 }
+
+/**
+ * What a delivery chip means, for colouring and for screen readers. `raw` is a source ball ("0", "4", "W", "1W", "WD", "5WD", "nb", "2LB", "4B", "5PEN", "NB+W" …).
+ * `kind`: dot | runs | four | six | wicket | wide | noball | bye | legbye | penalty | retired | dead | other | none.
+ * `runs` is the number on the chip (a wide / no-ball chip counts its penalty run: "5NB" = no-ball + 4). `legal` is false for a delivery that
+ * does not use up a ball of the over (wide, no-ball, penalty runs, retired, dead ball). A wicket on a wide / no-ball ("NB+W", "WD+W") stays a wicket, not legal.
+ * `label` is the chip text (a dot shows "•"), `spoken` the words.
+ */
+export function ballKind(raw) {
+  const text = formatBall(raw);
+  if (!text) return { kind: "none", runs: 0, legal: false, label: "", spoken: "" };
+  const parts = text.toUpperCase().split(/[+/\s]+/).filter(Boolean).map((p) => formatBall(p).toUpperCase());
+  const digits = (p) => Number((p.match(/^\d+/) || [0])[0]);
+  const wicket = parts.some((p) => /^\d*W$/.test(p));
+  const extra = (t) => parts.find((p) => new RegExp(`^\\d*${t}$`).test(p));
+  const nb = extra("NB"), wd = extra("WD"), lb = extra("LB"), by = extra("B"), pen = extra("PEN");
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const out = (kind, runs, legal, spoken, label = text) => ({ kind, runs, legal, label, spoken });
+  if (wicket) {
+    const runs = parts.reduce((n, p) => n + (/^\d*W$/.test(p) ? digits(p) : /^\d+$/.test(p) ? Number(p) : 0), 0);
+    return out("wicket", runs, !nb && !wd, `wicket${nb ? " on a no ball" : wd ? " on a wide" : ""}${runs ? ` and ${plural(runs, "run")}` : ""}`);
+  }
+  if (nb) return out("noball", digits(nb) || 1, false, `no ball${digits(nb) > 1 ? ` and ${plural(digits(nb) - 1, "run")}` : ""}`);
+  if (wd) return out("wide", digits(wd) || 1, false, digits(wd) > 1 ? plural(digits(wd), "wide") : "wide");
+  if (lb) return out("legbye", digits(lb) || 1, true, plural(digits(lb) || 1, "leg bye"));
+  if (by) return out("bye", digits(by) || 1, true, plural(digits(by) || 1, "bye"));
+  if (pen) return out("penalty", digits(pen) || 5, false, plural(digits(pen) || 5, "penalty run"));
+  if (parts[0] === "RET") return out("retired", 0, false, "retired");
+  if (parts[0] === "DB") return out("dead", 0, false, "dead ball");
+  if (/^\d$/.test(text)) {
+    const n = Number(text);
+    return n === 0 ? out("dot", 0, true, "dot ball", "•") : n === 4 ? out("four", 4, true, "four") : n === 6 ? out("six", 6, true, "six") : out("runs", n, true, plural(n, "run"));
+  }
+  return out("other", 0, true, text);
+}
+
+/** Deliveries in a list of ball chips that count toward the over (not wides, no-balls, penalty runs …): an over is done at 6. */
+export const legalBalls = (balls) => (balls || []).filter((b) => ballKind(b).legal).length;
 
 function overBalls(over) {
   return (over?.overinfo || []).map((x) => formatBall(x)).filter(Boolean);
@@ -638,6 +678,18 @@ function idMaps(state) {
   return { names, teams };
 }
 
+/**
+ * A wicket cannot fall after the innings ended: its runs are at most the innings total and its balls at most the balls bowled. The source sometimes
+ * writes a fall with the two fields crossed (a run-out: "280 runs at ball 223" in a 223/6 after 280 balls); when the crossed values fit, swap them back.
+ */
+export function fixFall(w, totalRuns, totalBalls) {
+  if (w.runs != null && w.balls != null && totalRuns != null && totalBalls != null
+    && (w.runs > totalRuns || w.balls > totalBalls) && w.balls <= totalRuns && w.runs <= totalBalls) {
+    [w.runs, w.balls] = [w.balls, w.runs];
+  }
+  return w;
+}
+
 function cardBatter(row, names, team) {
   const f = String(row || "").split("/")[0].split(".");
   const id = f[0], name = names[id] || id;
@@ -710,6 +762,7 @@ export function parseCardPage(html) {
       xi.push({ id: p.id, name: p.name });
       if (p.out && p.fowRuns != null) fow.push({ name: p.name, runs: p.fowRuns, balls: p.fowBalls, wkts: fow.length + 1 });
     }
+    if (tot) for (const w of fow) fixFall(w, +tot[1], balls);
     fow.sort((x, y) => x.runs - y.runs || (x.balls ?? 0) - (y.balls ?? 0)).forEach((w, k) => { w.wkts = k + 1; }); // the card lists batters in order, wickets fell in another
     const extras = extrasOf(String(row.e || "").split("."));
     return {

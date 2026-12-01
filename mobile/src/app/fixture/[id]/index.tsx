@@ -44,7 +44,8 @@ import { useScreenInsets } from "@/ui/insets";
 import { MatchAccordions, ScorecardCard } from "@/ui/live-board";
 import { MatchFancy } from "@/ui/match-fancy";
 import { TeamBadge } from "@/ui/team-badge";
-import { MatchHeader } from "@/ui/match-header";
+import { INNINGS_BALLS } from "@site/lib/scorecard-names";
+import { MatchHeader, MatchInfoRow } from "@/ui/match-header";
 import { enter, Working } from "@/ui/motion";
 import { MatchHeaderSkeleton } from "@/ui/skeletons";
 import { PageHeader, RoundButton } from "@/ui/page-header";
@@ -142,13 +143,17 @@ export default function FixturePage() {
                   <ScorecardCard
                     match={item.live}
                     teams={known}
+                    order={[f.a, f.b]}
+                    limitBalls={INNINGS_BALLS[f.fmt || ""]}
                     header={<MatchHeader bare item={item} onGround={store && fixtureHasGround(store, f?.venue) ? () => push(groundPath(f.id)) : undefined} />}
+                    info={<MatchInfoRow item={item} />}
                   />
                 </View>
               ) : (
                 <Animated.View entering={enter(0)} style={styles.scoreShell}>
                   <MatchHeader bare item={item} onGround={store && fixtureHasGround(store, f?.venue) ? () => push(groundPath(f.id)) : undefined} />
-                  {bodyReady && f.fmt !== "FC" ? <MatchAccordions match={item.live} teams={known} /> : null}
+                  <MatchInfoRow item={item} />
+                  {bodyReady && f.fmt !== "FC" ? <MatchAccordions match={item.live} teams={known} limitBalls={INNINGS_BALLS[f.fmt || ""]} /> : null}
                 </Animated.View>
               )}
               {!bodyReady ? <Working label="Loading…" rows={4} /> : null}

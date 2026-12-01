@@ -1,5 +1,6 @@
 import { push } from "@/lib/nav";
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { StatusLabel } from "@/ui/status-label";
 import { HScroll } from "@/ui/h-scroll";
 import { FilterSection, FilterSheet } from "@/ui/sheet";
 import { useEffect, useState } from "react";
@@ -120,9 +121,9 @@ export function GridTable({ g, teamIdx, line }: { g: Grid; teamIdx: number; line
                 const x = map.get(m);
                 const [bg, fg] = x ? HEAT[heatStep(x[g.def.key], line)] : ["transparent", color["muted-foreground"]];
                 return (
-                  <View key={m} style={{ width: CELL_W, alignItems: "center" }}>
+                  <View key={m} style={{ width: CELL_W, alignItems: "center", ...(!x && xi?.has(m) && store.M.xq?.[m] !== 0 ? { backgroundColor: tint.hex(color.secondary, 0.6) } : null) }}>
                     {x ? <View style={[styles.value, { backgroundColor: bg }]}><Text style={[styles.valueText, { color: fg }]}>{x[g.def.key]}</Text></View>
-                      : xi?.has(m) && store.M.xq?.[m] !== 0 ? <Text style={styles.void}>VOID</Text> : <Text style={styles.dash}>–</Text>}
+                      : xi?.has(m) && store.M.xq?.[m] !== 0 ? <StatusLabel tone="void" surface="outline" /> : <Text style={styles.dash}>–</Text>}
                   </View>
                 );
               })}
@@ -175,7 +176,6 @@ const styles = StyleSheet.create({
   date: { ...d.caption, color: color["muted-foreground"] },
   value: { minWidth: 32, height: 28, borderRadius: radius.sm, paddingHorizontal: 6, alignItems: "center", justifyContent: "center" },
   valueText: { ...num, fontSize: fs.body },
-  void: { ...type.caption, color: color.amber, borderWidth: 1, borderStyle: "dashed", borderColor: tint.amber(0.6), borderRadius: 5, paddingHorizontal: 3, paddingVertical: 1 },
   dash: { ...type.callout, color: color["muted-foreground"] },
   trend: { flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug + 2 },
   sep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
