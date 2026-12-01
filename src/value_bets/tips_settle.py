@@ -234,8 +234,8 @@ def _match_days(tip: dict, ahead: bool = False) -> set[str]:
 _TWO_WAY_FORMATS = ("T20", "IT20", "T20I", "ODI", "ODM", "List A", "T10", "Hundred", "O60")
 
 
-def is_cashout_opponent(tip: dict, quote: str, matches: list[dict]) -> bool:
-    """A reply names the other team in one verified limited-overs fixture."""
+def is_cashout_opponent(tip: dict, quote: str, matches: list[dict], same: bool = False) -> bool:
+    """A reply names the other team (or, with ``same``, the entry's own team under another spelling: "SA A" for "AFRICA A") in one verified limited-overs fixture."""
     if tip.get("market") != "match_winner" or not tip.get("team") or not quote:
         return False
     hits = _matches(tip, matches, [], tip["team"], "", "")
@@ -243,7 +243,7 @@ def is_cashout_opponent(tip: dict, quote: str, matches: list[dict]) -> bool:
     for match, entry_side, _ in hits:
         sides = match["team_a"], match["team_b"]
         quote_side = _team_match(quote, sides, match.get("gender") == "female")
-        if quote_side and quote_side != entry_side:
+        if quote_side and (quote_side == entry_side) == same:
             eligible.append(match)
     return len(eligible) == 1 and eligible[0]["match_type"] in _TWO_WAY_FORMATS
 

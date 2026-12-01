@@ -568,3 +568,15 @@ def test_a_side_name_never_matches_the_senior_team():
     assert _team_match("AFRICA A", ("South Africa A", "England A"), False) == "South Africa A"
     assert _team_match("ENG A", ("South Africa A", "England Lions"), False) == "England Lions"
     assert _team_match("South Africa", ("South Africa", "Bangladesh"), False) == "South Africa"
+
+
+def test_same_side_quote_spells_the_entry_team_differently():
+    from value_bets.tips_settle import is_cashout_opponent
+
+    tip = {"market": "match_winner", "team": "AFRICA A", "posted_at": "2026-12-01T11:44:20+00:00"}
+    match = {"match_id": "1", "date": "2026-12-01", "team_a": "England A", "team_b": "South Africa A",
+             "gender": "male", "match_type": "ODI"}
+    assert is_cashout_opponent(tip, "SA A", [match], same=True)
+    assert not is_cashout_opponent(tip, "SA A", [match])
+    assert is_cashout_opponent(tip, "ENG A", [match])
+    assert not is_cashout_opponent(tip, "ENG A", [match], same=True)
