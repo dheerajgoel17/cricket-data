@@ -30,7 +30,7 @@ def test_verdict_on_the_recorded_model_replies_acts_only_on_what_is_true():
 
 
 def test_a_model_that_cannot_answer_leaves_the_rules_in_charge_and_is_counted():
-    assert verdict("exit", None, {"intent": "exit", "closes": None}) == ("unverified", "a model gave no answer")
+    assert verdict("exit", None, None) == ("unverified", "no model answered")
 
 
 def test_models_that_disagree_with_each_other_or_the_rules_hold_the_post():
@@ -148,3 +148,86 @@ def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypat
     tips_read.vet([{"id": "tg:c:3"}], "Some batting", "t", "tg:c:3", context=context)
     assert loads == ["t"]  # loaded once per tipster per run
     assert seen["history"][0].startswith("AFRICA A LAID") and seen["entries"][0]["id"] == "x:1"
+
+
+def _reader_call(monkeypatch, tmp_path, behaviour):
+    monkeypatch.setattr(tips_read, "BREAKER_FILE", tmp_path / "breaker.json")
+    monkeypatch.setattr(tips_read, "GAPS", {"cloudflare": 0, "groq": 0, "gemini": 0})
+    monkeypatch.setattr(tips_read.time, "sleep", lambda s: None)
+    tips_read._STATE.update({"calls": 0, "errors": 0, "spent": 0.0, "skipped": 0, "tripped": [], "last": {}, "eval": False})
+    calls = []
+
+    def fake(req, timeout=0):
+        calls.append(req.full_url)
+        return behaviour(req)
+
+    monkeypatch.setattr(tips_read.urllib.request, "urlopen", fake)
+    return calls
+
+
+def test_a_provider_that_says_limit_reached_is_rested_not_retried_on_every_post(monkeypatch, tmp_path):
+    def refuse(req):
+        raise tips_read.urllib.error.HTTPError(req.full_url, 429, "limit", {}, None)
+
+    calls = _reader_call(monkeypatch, tmp_path, refuse)
+    reader = {"name": "cloudflare", "endpoint": "https://cf.invalid/v1", "token": "t", "model": "m"}
+    assert tips_read._ask(reader, "post", [], [], None) is None
+    assert len(calls) == 1 and tips_read._STATE["tripped"] == ["cloudflare"]  # one call, no retry waits
+    assert tips_read._ask(reader, "post 2", [], [], None) is None
+    assert len(calls) == 1 and tips_read._STATE["skipped"] == 1  # rested: not asked again
+    assert tips_read._breaker_open("cloudflare") and not tips_read._breaker_open("groq")
+
+
+def test_a_busy_moment_gets_one_retry_and_a_good_answer_resets_nothing_else(monkeypatch, tmp_path):
+    import io
+
+    state = {"n": 0}
+
+    def flaky(req):
+        state["n"] += 1
+        if state["n"] == 1:
+            raise tips_read.urllib.error.HTTPError(req.full_url, 503, "busy", {}, None)
+        return io.BytesIO(json.dumps({"choices": [{"message": {"content": json.dumps({"intent": "chatter", "closes": "", "side": "", "note": ""})}}]}).encode())
+
+    class Ctx(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    calls = _reader_call(monkeypatch, tmp_path, lambda req: (Ctx(flaky(req).read())))
+    reader = {"name": "groq", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
+    got = tips_read._ask(reader, "Some batting", [], [], None)
+    assert got and got["intent"] == "chatter" and len(calls) == 2 and not tips_read._STATE["tripped"]
+
+
+def test_past_the_time_budget_the_models_are_skipped_and_the_rules_decide(monkeypatch, tmp_path):
+    calls = _reader_call(monkeypatch, tmp_path, lambda req: (_ for _ in ()).throw(AssertionError("must not be called")))
+    tips_read._STATE["spent"] = tips_read.BUDGET_SECONDS + 1
+    reader = {"name": "groq", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
+    assert tips_read._ask(reader, "post", [], [], None) is None and calls == []
+
+
+def test_one_working_reader_is_relied_on_when_the_other_is_resting():
+    ex = {"intent": "exit", "closes": "x:1", "side": ""}
+    assert verdict("exit", ex, None, parent_id="x:1")[0] == "accept"      # rules and the one reader agree
+    assert verdict("exit", None, ex, parent_id="x:1")[0] == "accept"
+    assert verdict("exit", {"intent": "chatter", "closes": None, "side": ""}, None)[0] == "hold"  # they disagree: hold
+    assert verdict("chatter", {"intent": "exit", "closes": None, "side": ""}, None)[0] == "hold"
+    assert verdict("exit", ex, None, parent_id="x:9")[0] == "hold"        # it closes another entry than the reply points at
+    assert verdict("chatter", {"intent": "chatter", "closes": None, "side": ""}, None)[0] == "accept"
+    assert tips_read.agreed_side({"side": "Bangladesh"}, None) == "Bangladesh"
+    assert tips_read.agreed_side({"side": "Bangladesh"}, {"side": "South Africa"}) == ""
+
+
+def test_vet_counts_a_post_read_by_one_provider(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "solo": 0, "seeded": set()})
+    chat = {"intent": "chatter", "closes": None, "side": "", "note": ""}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (chat, None))
+    rows = [{"id": "x"}]
+    assert tips_read.vet(rows, "Some batting", "t", "x") == rows
+    usage = tips_read.usage()
+    assert usage["solo"] == 1 and usage["unverified"] == 0
