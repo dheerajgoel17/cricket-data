@@ -161,7 +161,7 @@ def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) 
 _HASH_VS = re.compile(r"#([A-Za-z]{2,6})v([A-Za-z]{2,6})\b")
 
 
-_SPELLED = {"pondicherry": "Puducherry"}
+_SPELLED = {"pondicherry": "Puducherry", "banglamong": "Bangladesh", "banglamongs": "Bangladesh"}  # the tipsters' nickname for Bangladesh
 
 
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:

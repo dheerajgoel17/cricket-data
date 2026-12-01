@@ -580,3 +580,11 @@ def test_same_side_quote_spells_the_entry_team_differently():
     assert not is_cashout_opponent(tip, "SA A", [match])
     assert is_cashout_opponent(tip, "ENG A", [match])
     assert not is_cashout_opponent(tip, "ENG A", [match], same=True)
+
+
+def test_banglamong_is_bangladesh():
+    from value_bets.tips_settle import _team_match
+
+    for name in ("BANGLAMONG", "Banglamongs", "banglamong"):
+        assert _team_match(name, ("South Africa", "Bangladesh"), False) == "Bangladesh", name
+    assert _team_match("BANGLAMONG", ("South Africa", "Pakistan"), False) is None
