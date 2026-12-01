@@ -186,3 +186,40 @@ export function normalizeIngestTip(body, parsed) {
     },
   };
 }
+
+const DEFAULT_ODDS = 1.85;
+const canonText = (t) => String(t?.text || "").toLowerCase().replace(/https?:\/\/\S+/g, " ").replace(/[^a-z0-9.]+/g, " ").trim();
+const SAME_POST_MS = 12 * 3600 * 1000;
+
+/**
+ * One bet posted twice (Telegram and X, or a re-post) is one tip: the same tipster, pick and words within 12 hours. The copy with a price of its own (not the
+ * 1.85 default) is the one kept, else the earliest. Rows are never deleted; the feed and the record just count the bet once. Returns the rows in their order.
+ */
+export function dedupeTips(tips) {
+  const rows = Array.isArray(tips) ? tips : [];
+  const groups = new Map();
+  for (const t of rows) {
+    if (!t?.tipster_key || t.kind === "parlay" || !t.side || t.line == null || !canonText(t) || !Number.isFinite(Date.parse(t.posted_at))) continue;
+    const key = [t.tipster_key, t.kind, t.market, t.team, t.player_name, t.stat, t.side, t.line, t.inn || 0, t.action || "back", canonText(t)].join("|");
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(t);
+  }
+  const drop = new Set();
+  for (const list of groups.values()) {
+    const byTime = [...list].sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at));
+    let cluster = [];
+    const close = () => {
+      if (cluster.length > 1) {
+        const keep = cluster.find((t) => Number.isFinite(Number(t.odds)) && Number(t.odds) !== DEFAULT_ODDS) || cluster[0];
+        for (const t of cluster) if (t !== keep) drop.add(t);
+      }
+      cluster = [];
+    };
+    for (const t of byTime) {
+      if (cluster.length && Date.parse(t.posted_at) - Date.parse(cluster[0].posted_at) > SAME_POST_MS) close();
+      cluster.push(t);
+    }
+    close();
+  }
+  return rows.filter((t) => !drop.has(t));
+}

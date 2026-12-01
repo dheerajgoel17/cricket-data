@@ -105,3 +105,17 @@ test("an exit the tipster posted is its own entry, and the closed pick says how 
     global.fetch = original;
   }
 });
+
+test("a bet posted on two channels shows once and counts once in the record; an exit card carries the tipster's name", async () => {
+  const tip = { kind: "fancy", market: "match_total_sixes", side: "under", line: 17.5, tipster_key: "r", tipster_name: "Rocking Bets", text: "Total sixes under 17.5", status: "won", pnl_u: 0.75, odds: 1.75 };
+  const items = [{ ...tip, id: "x:1", source: "twitter", posted_at: "2026-12-01T18:19:12Z" }, { ...tip, id: "tg:1", source: "telegram", posted_at: "2026-12-01T18:11:28Z" }];
+  const original = global.fetch;
+  global.fetch = async (url) => ({ ok: true, json: async () => url.includes("/tipsters?") ? [] : url.includes("parent_id=not.is.null") ? [] : items });
+  try {
+    const feed = await loadTips({}, { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(feed.tips.map((t) => t.id), ["tg:1"]);
+    assert.deepEqual([feed.tipsters[0].won, feed.tipsters[0].settled, feed.tipsters[0].pnl_u], [1, 1, 0.75]);
+  } finally {
+    global.fetch = original;
+  }
+});

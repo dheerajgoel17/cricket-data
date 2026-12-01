@@ -8,7 +8,7 @@ import urllib.request
 from typing import Any
 
 
-def ocr_image_bytes(data: bytes, *, lang: str = "eng", psm: int = 3, preserve_lines: bool = False) -> str:
+def ocr_image_bytes(data: bytes, *, lang: str = "eng", psm: int = 3, preserve_lines: bool = False, scale: int = 1) -> str:
     """Return OCR text or empty string. Never raises to the poller."""
     if not data:
         return ""
@@ -21,6 +21,8 @@ def ocr_image_bytes(data: bytes, *, lang: str = "eng", psm: int = 3, preserve_li
         img = Image.open(io.BytesIO(data))
         if img.mode not in ("RGB", "L"):
             img = img.convert("RGB")
+        if scale > 1:  # a small market board reads wrong at its own size (a price loses its decimal point)
+            img = img.resize((img.width * scale, img.height * scale), Image.LANCZOS)
         text = pytesseract.image_to_string(img, lang=lang, config=f"--psm {psm}", timeout=15) or ""
         return text.strip() if preserve_lines else " ".join(text.split())
     except Exception:
@@ -50,18 +52,41 @@ def market_context(text: str, ocr: str, line: float) -> str:
     return f"{text.rstrip()}\nImage market: {scope} innings - {team} total"
 
 
-def ocr_public_photo(url: str, *, psm: int = 6, preserve_lines: bool = False) -> str:
+def _public_photo(url: str) -> bytes:
     if urllib.parse.urlsplit(url).scheme != "https":
-        return ""
+        return b""
     limit = 5 * 1024 * 1024
     try:
         with urllib.request.urlopen(url, timeout=10) as response:  # noqa: S310 - photo URL from preview markup
             if not response.headers.get_content_type().startswith("image/"):
-                return ""
+                return b""
             data = response.read(limit + 1)
     except (OSError, ValueError):
-        return ""
-    return ocr_image_bytes(data, psm=psm, preserve_lines=preserve_lines) if len(data) <= limit else ""
+        return b""
+    return data if len(data) <= limit else b""
+
+
+def ocr_public_photo(url: str, *, psm: int = 6, preserve_lines: bool = False) -> str:
+    return ocr_image_bytes(_public_photo(url), psm=psm, preserve_lines=preserve_lines)
+
+
+_PRICE = re.compile(r"(?<![\d.])([1-9]\d?\.\d{2})(?![\d])")
+
+
+def board_prices(text: str) -> dict[str, float]:
+    """Over / Under prices from the OCR of a market board ("Over Under 17.5 1.90 17.5 1.75"): only when the board names Over before Under and shows exactly two prices."""
+    low = (text or "").lower()
+    over, under = low.find("over"), low.find("under")
+    prices = [float(m) for m in _PRICE.findall(text or "") if 1.01 <= float(m) <= 50]
+    if 0 <= over < under and len(prices) == 2:
+        return {"over": prices[0], "under": prices[1]}
+    return {}
+
+
+def board_odds(url: str) -> dict[str, float]:
+    """The prices on a bet-board screenshot a tipster attached, read at 3x size; empty when the image or the board is unclear."""
+    data = _public_photo(url)
+    return board_prices(ocr_image_bytes(data, psm=11, scale=3)) if data else {}
 
 
 async def ocr_telethon_message(client: Any, msg: Any, *, psm: int = 3, sink: list | None = None, preserve_lines: bool = False) -> str:
