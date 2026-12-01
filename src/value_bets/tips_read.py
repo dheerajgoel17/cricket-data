@@ -109,8 +109,9 @@ def _ask(model: str, text: str, history: list[str], entries: list[dict], photo: 
             out = json.load(r)
         _STATE["calls"] += 1
         return _clean(json.loads(out["candidates"][0]["content"]["parts"][0]["text"]), ids)
-    except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError):
+    except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
         _STATE["errors"] += 1
+        _STATE["last_error"] = f"{model}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}"  # never the key or the post
         return None
 
 
@@ -143,7 +144,7 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
 
 
 def usage() -> dict[str, Any]:
-    return {"calls": _STATE["calls"], "errors": _STATE["errors"], "unverified": _STATE["unverified"], "held": _STATE["held"]}
+    return {"calls": _STATE["calls"], "errors": _STATE["errors"], "last_error": _STATE.get("last_error", ""), "unverified": _STATE["unverified"], "held": _STATE["held"]}
 
 
 GOLDEN = Path(__file__).resolve().parents[2] / "tests" / "value_bets" / "golden_tips.json"
@@ -155,6 +156,10 @@ def _evaluate() -> int:
         print("GEMINI_API_KEY is not set in this shell")
         return 2
     wrong = 0
+    probe = _ask(MODELS[0], "SA A LAID AT 1.52", [], [], None)
+    if probe is None:
+        print(f"the key or the models are not working: {_STATE.get('last_error') or 'no answer'} (a 400 or 403 means the key was rejected; 429 means the minute or day limit)")
+        return 2
     for scenario in json.loads(GOLDEN.read_text(encoding="utf-8"))["scenarios"]:
         _STATE["history"], _STATE["entries"] = {}, {}
         for case in scenario["posts"]:
