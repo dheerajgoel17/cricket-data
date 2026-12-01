@@ -114,3 +114,11 @@ eA
     assert (first["team"], first["market"], first["odds"]) == ("Karnataka U23", "match_winner_super_over", 1.16)
     assert (second["team"], second["match_a"], second["odds"]) == ("Uttar Pradesh U23", "Assam U23", 1.27)
     assert (third["match_a"], third["match_b"], third["line"], third["odds"]) == ("South Africa A", "England Lions", 49.5, 1.22)
+
+
+def test_own_link_takes_the_shared_tweet_not_the_one_it_replies_to():
+    from value_bets.tips_poll import _own_link
+
+    lay = "https://x.com/iamenaam/status/2127730400726491215?a=I_-WhUPqxLsHw_vO5SM&s=19"
+    exit_ = "https://x.com/iamenaam/status/2127732296417714682?a=AoBNkhs7YvHnRODa0qw&s=19"
+    assert _own_link(f"{lay}\n{exit_}", "iamenaam") == "2127732296417714682"

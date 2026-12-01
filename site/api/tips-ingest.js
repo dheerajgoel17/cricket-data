@@ -66,7 +66,7 @@ async function closeTip(db, update) {
       || extractOdds(parent.text || "") !== parent.odds) return false;
   const firstLine = update.text.split("\n")[0];
   const selection = /(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)(?=[^\w .'-]|$)/i.exec(firstLine);
-  const fold = (name) => String(name || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+  const fold = (name) => String(name || "").toLowerCase().replace(/^the\s+/, "").replace(/\s+(?:boys|lads|guys|team|side)$/, "").replace(/[^a-z0-9]/g, "");
   const outcomeMarket = ["match_winner", "match_draw"].includes(parent.market);
   const entrySelection = parent.market === "match_draw" ? "draw" : parent.team;
   const otherSelection = outcomeMarket && selection && fold(selection[1]) !== fold(entrySelection);

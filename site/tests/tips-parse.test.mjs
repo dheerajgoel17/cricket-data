@@ -235,3 +235,9 @@ test("default odds: a whole-number Yes / Not line is even money, a x.5 line is 1
   assert.equal(parseTipText("Total fours under 25.5").odds, 1.85);
   assert.equal(parseTipText("Total match fours 48 Not 1.7 units / 17,000").odds, 2.0);
 });
+
+test("an exit line keeps its price when the chatter under it hedges; a stake typo still sizes", () => {
+  assert.equal(cashoutOdds("EXITED AT 1.37 SA A\n\nWill see later.\n\nOne wkt here could fuck us up"), 1.37);
+  assert.equal(cashoutOdds("Green out at 1.34 if it gets there"), null);
+  assert.equal(parseTipText("AFRICA A LAID AT 1.43\n2 STAKEA").units, 2);
+});

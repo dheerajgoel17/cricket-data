@@ -134,10 +134,14 @@ def is_position_update(text: str) -> bool:
 
 def cashout_odds(text: str) -> float | None:
     text = _tip_caption(text)
-    if _PLANNED_EXIT.search(text) or _LIABILITY_OFF.search(text) or _ADJUSTMENT.search(text) or re.search(r"\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't", text, re.I):
+    if _PLANNED_EXIT.search(text) or _LIABILITY_OFF.search(text) or _ADJUSTMENT.search(text):
         return None
     update = _CASHOUT.search(text)
     if not update:
+        return None
+    # Hedging words veto the line that names the exit, not the chatter under it ("One wkt here could ...").
+    line = text[text.rfind("\n", 0, update.start()) + 1:].split("\n", 1)[0]
+    if re.search(r"\b(?:partial(?:ly)?|half|if|when|once|target|can|could|might|avoid|never|wait|not)\b|%|don't", line, re.I):
         return None
     quote = re.sub(r"^\s*(?:now\s+)?(?:at\s*|@\s*|odds\s+)?", "", text[update.end():], count=1, flags=re.I)
     price = re.match(r"^(\d+\.\d+)\b", quote)
@@ -262,7 +266,7 @@ _AMOUNT = re.compile(
 def _extract_units(raw: str) -> float:
     patterns = [
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b", re.I),
-        re.compile(r"\b(\d+(?:\.\d+)?)\s+stakes?\b", re.I),
+        re.compile(r"\b(\d+(?:\.\d+)?)\s+stake[sa]?\b", re.I),
         re.compile(r"\b(\d+(?:\.\d+)?)\s*points?\b", re.I),
         re.compile(r"\b(?:lay|lays|laid|laying|back|backs|backing)\s+(\d+(?:\.\d+)?)\b", re.I),
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:unit|u)\s+(?:lay|back|at|@)", re.I),

@@ -129,7 +129,7 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
             except (OSError, ValueError):
                 continue
         if parent and parent.get("market") == "match_winner" and parent["tipster_key"] == update["tipster_key"]:
-            candidates.append((update, parent, selection[1].strip()))
+            candidates.append((update, parent, re.sub(r"\s+(?:boys|lads|guys|team|side)$", "", selection[1].strip(), flags=re.I)))
     if not candidates:
         return
     store = Store(ROOT / "data")
@@ -210,7 +210,8 @@ def _own_link(caption: str, handle: str) -> str:
     """The tipster's own X post a Telegram post shares: the link alone, or the link with a line of chatter ("... Go and check bet there").
     A post that is itself a pick keeps its own words."""
     urls = re.findall(r"https://\S+", caption)
-    status = next((sid for url in urls if (sid := tips_x.own_status_id(url, handle))), "")
+    # A post that replies to one of his own tweets can list that tweet first: the one it shares is the last.
+    status = next((sid for url in reversed(urls) if (sid := tips_x.own_status_id(url, handle))), "")
     if not status:
         return ""
     rest = re.sub(r"https://\S+", " ", caption).strip()
