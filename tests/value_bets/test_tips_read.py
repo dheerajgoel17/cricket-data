@@ -233,14 +233,15 @@ def test_vet_counts_a_post_read_by_one_provider(monkeypatch):
     assert usage["solo"] == 1 and usage["unverified"] == 0
 
 
-def test_the_gateway_reader_is_third_so_it_only_fills_in_for_a_free_one(monkeypatch):
+def test_the_gateway_readers_fill_in_free_first_and_paid_last(monkeypatch):
     for k in ("GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("GROQ_API_KEY", "g")
     monkeypatch.setenv("AI_GATEWAY_API_KEY", "v")
     got = tips_read.readers()
-    assert [r["name"] for r in got] == ["groq", "vercel"] and got[1]["model"] == "anthropic/claude-haiku-5.5"
+    assert [r["name"] for r in got] == ["groq", "gw-nemotron", "gw-beam", "gw-haiku"]
+    assert [r["model"] for r in got[1:]] == ["nvidia/nemotron-3.5-lightning-free", "reflection/beam-free", "anthropic/claude-haiku-5.5"]
     monkeypatch.setenv("TIPS_CLOUDFLARE_API_BASE", "https://example.invalid/client/v4")
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
-    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "vercel"]  # the first two are asked; the gateway only when one gives nothing
+    assert [r["name"] for r in tips_read.readers()][:3] == ["cloudflare", "groq", "gw-nemotron"]  # the first two are asked; the rest only fill a gap, the paid one last

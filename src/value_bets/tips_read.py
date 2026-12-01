@@ -3,7 +3,7 @@
 The rules in ``tips_parse`` stay the source of every number (line, price, stake). The models only say what KIND of post it is (new entry, exit, green-up, profit shift, chatter)
 and which earlier entry an exit closes, so a misread can only hold a post back, never invent a trade. Anything the rules and the two models do not agree on is held for review
 and settles nothing. If the models are down, slow or rate limited the rules decide alone and the run says so.
-Disabled unless ``TIPS_AI_READ=1`` and at least two readers are configured (the Cloudflare and Groq keys the audit already uses; ``AI_GATEWAY_API_KEY`` adds a cheap third that fills in when a free one gives nothing; ``GEMINI_API_KEY`` another). Before turning it on, ``python -m value_bets.tips_read --eval`` must score every golden case.
+Disabled unless ``TIPS_AI_READ=1`` and at least two readers are configured (the Cloudflare and Groq keys the audit already uses; ``AI_GATEWAY_API_KEY`` adds two free gateway models and a cheap paid one that fill in, in that order, when a reader gives nothing; ``GEMINI_API_KEY`` another). Before turning it on, ``python -m value_bets.tips_read --eval`` must score every golden case.
 """
 from __future__ import annotations
 
@@ -28,8 +28,9 @@ INTENTS = ("entry", "exit", "green_up", "profit_shift", "chatter")
 CLOSING = {"exit", "green_up"}  # one action for settlement: the position is closed
 ACTIONABLE = {"entry", "exit", "green_up", "profit_shift"}
 VERCEL_ENDPOINT = "https://ai-gateway.vercel.sh/v1/chat/completions"
+GATEWAY_MODELS = (("gw-nemotron", "nvidia/nemotron-3.5-lightning-free"), ("gw-beam", "reflection/beam-free"), ("gw-haiku", "anthropic/claude-haiku-5.5"))
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-GAPS = {"cloudflare": 1.0, "groq": 2.5, "vercel": 0.5, "gemini": 4.5}  # seconds between calls to one reader, inside each free tier's per-minute limit
+GAPS = {"cloudflare": 1.0, "groq": 2.5, "gemini": 4.5}  # any other reader (the gateway models): 1 s  # seconds between calls to one reader, inside each free tier's per-minute limit
 SCHEMA = {"name": "tip_reading", "strict": True, "schema": {"type": "object", "additionalProperties": False, "required": ["intent", "closes", "side", "note"],
           "properties": {"intent": {"type": "string", "enum": list(INTENTS)}, "closes": {"type": "string"}, "side": {"type": "string"}, "note": {"type": "string"}}}}
 
@@ -44,11 +45,12 @@ def readers() -> list[dict[str, str]]:
         pass
     if os.getenv("GROQ_API_KEY", "").strip():
         have["groq"] = {"name": "groq", "endpoint": GROQ_ENDPOINT, "token": os.environ["GROQ_API_KEY"].strip(), "model": os.getenv("TIPS_READ_GROQ_MODEL") or GROQ_MODEL}
-    if os.getenv("AI_GATEWAY_API_KEY", "").strip():  # a paid but tiny (about $1 a month) reader that is only asked when a free one gives nothing
-        have["vercel"] = {"name": "vercel", "endpoint": VERCEL_ENDPOINT, "token": os.environ["AI_GATEWAY_API_KEY"].strip(), "model": os.getenv("TIPS_READ_VERCEL_MODEL") or "anthropic/claude-haiku-5.5"}
+    if os.getenv("AI_GATEWAY_API_KEY", "").strip():  # two free models, then a paid one (about $1 a month at most) that is asked only when every free reader gave nothing
+        for name, model in GATEWAY_MODELS:
+            have[name] = {"name": name, "endpoint": VERCEL_ENDPOINT, "token": os.environ["AI_GATEWAY_API_KEY"].strip(), "model": model}
     if os.getenv("GEMINI_API_KEY", "").strip():
         have["gemini"] = {"name": "gemini", "endpoint": "", "token": os.environ["GEMINI_API_KEY"].strip(), "model": os.getenv("TIPS_READ_GEMINI_MODEL") or "gemini-3.5-flash-lite"}
-    order = [n.strip() for n in (os.getenv("TIPS_AI_READERS") or "cloudflare,groq,vercel,gemini").split(",")]
+    order = [n.strip() for n in (os.getenv("TIPS_AI_READERS") or "cloudflare,groq,gw-nemotron,gw-beam,gw-haiku,gemini").split(",")]
     return [have[n] for n in order if n in have]
 
 
@@ -185,7 +187,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
         else:
             body["response_format"] = {"type": "json_object"}
     with _LOCK:  # one call per reader every GAP seconds
-        wait = _STATE["last"].get(name, 0.0) + GAPS[name] - time.time()
+        wait = _STATE["last"].get(name, 0.0) + GAPS.get(name, 1.0) - time.time()
         _STATE["last"][name] = time.time() + max(wait, 0)
     if wait > 0:
         time.sleep(wait)
