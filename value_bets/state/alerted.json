@@ -1,19 +1,4 @@
 {
- "male|Dubai Capitals|MI Emirates|2026-12-02|batter_runs||MDKJ Perera under 21.5|21.5|under": {
-  "edge": 0.0508,
-  "start_utc": "2026-12-02T14:30:00Z",
-  "alerted_at": "2026-12-01T11:32:44.862325+00:00"
- },
- "male|Dubai Capitals|MI Emirates|2026-12-02|batter_fours||KR Mayers over 1.5|1.5|over": {
-  "edge": 0.1084,
-  "start_utc": "2026-12-02T14:30:00Z",
-  "alerted_at": "2026-12-01T16:28:54.456941+00:00"
- },
- "male|Dubai Capitals|MI Emirates|2026-12-02|batter_fours||Nicholas Pooran under 1.5|1.5|under": {
-  "edge": 0.0708,
-  "start_utc": "2026-12-02T14:30:00Z",
-  "alerted_at": "2026-12-01T16:28:54.456941+00:00"
- },
  "male|Bangladesh|South Africa|2026-12-04|bowler_milestone||Tanvir Islam 2+ yes|1.5|over": {
   "edge": 0.1464,
   "start_utc": "2026-12-04T11:30:00Z",
