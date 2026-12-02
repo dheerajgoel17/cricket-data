@@ -372,9 +372,9 @@ def _evaluate() -> int:
     print("readers:", ", ".join(f"{r['name']} ({r['model']})" for r in have) or "none")
     down = [r["name"] for r in have if _ask(r, "SA A LAID AT 1.52", [], [], None) is None and print(f"{r['name']} is not working: {_STATE.get('last_error') or 'no answer'}") is None]
     have = [r for r in have if r["name"] not in down]
-    if os.getenv("TIPS_EVAL_SOLO") == "1" and len(have) == 1:  # diagnosis only: one reader answers both slots, to see how good it is alone
+    if len(have) == 1:  # a provider is out (its free allowance, an outage): the one that answers reads every post twice; production does the same (rules and that reader must agree)
         have = have * 2
-        print(f"SOLO MODE: {have[0]['name']} reads every post twice; this does not show that two readers agree")
+        print(f"ONE READER: {have[0]['name']} reads every post twice; this does not show that two readers agree")
     if len(have) < 2:
         print("need at least two working readers (400/401/403 = key or request rejected, 429 = a limit)")
         return 2
