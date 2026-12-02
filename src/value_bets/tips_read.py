@@ -31,7 +31,7 @@ OVER_WORDS, UNDER_WORDS = {"over", "yes", "o"}, {"under", "not", "no", "u"}
 CLOSING = {"exit", "green_up"}  # one action for settlement: the position is closed
 ACTIONABLE = {"entry", "exit", "green_up", "profit_shift"}
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-GAPS = {"cloudflare": 1.0, "groq": 2.5, "gemini": 4.5}  # seconds between calls to one reader, inside each free tier's per-minute limit
+GAPS = {"cloudflare": 1.0, "groq": 6.5, "gemini": 4.5}  # Groq: about 9 posts a minute keeps it inside its 8,000 tokens a minute  # seconds between calls to one reader, inside each free tier's per-minute limit
 SCHEMA = {"name": "tip_reading", "strict": True, "schema": {"type": "object", "additionalProperties": False, "required": ["intent", "closes", "side", "plays", "note"],
           "properties": {"intent": {"type": "string", "enum": list(INTENTS)}, "closes": {"type": "string"}, "side": {"type": "string"}, "note": {"type": "string"},
                          "plays": {"type": "array", "items": {"type": "object", "additionalProperties": False,
@@ -70,7 +70,7 @@ PROMPT = (
     'When today\'s matches are listed and the post is about a team (by any nickname or short form), put in "side" that team exactly as the list spells it; otherwise "".'
 )
 BREAKER_SECONDS = 600  # a reader that is refused (limit reached, outage) is not asked again for 10 minutes
-BUDGET_SECONDS = 25.0  # model time per poll process: past it the rules decide alone (a slow free tier must never delay the 30 s loop)
+BUDGET_SECONDS = 45.0  # model time per poll process: past it the rules decide alone (a slow free tier must never delay the 30 s loop)
 BREAKER_FILE = Path(os.getenv("TIPS_READ_BREAKER") or ".tipscache/read_breaker.json")  # survives between polls on the runner
 _STATE: dict[str, Any] = {"calls": 0, "errors": 0, "unverified": 0, "held": [], "last": {}, "history": {}, "entries": {}}
 _LOCK = threading.Lock()
@@ -294,6 +294,8 @@ def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] 
     photo = _photo(photo_url) if photo_url else None
     pool_of = readers()
     ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures)  # noqa: E731
+    if len(pool_of) == 1:  # only the eval gets here (production needs two readers): one answer, read as "one reader"
+        return ask(pool_of[0]), None
     with ThreadPoolExecutor(max_workers=2) as pool:
         got = list(pool.map(ask, pool_of[:2]))
     spare = pool_of[2:]
@@ -372,9 +374,8 @@ def _evaluate() -> int:
     print("readers:", ", ".join(f"{r['name']} ({r['model']})" for r in have) or "none")
     down = [r["name"] for r in have if _ask(r, "SA A LAID AT 1.52", [], [], None) is None and print(f"{r['name']} is not working: {_STATE.get('last_error') or 'no answer'}") is None]
     have = [r for r in have if r["name"] not in down]
-    if len(have) == 1:  # a provider is out (its free allowance, an outage): the one that answers reads every post twice; production does the same (rules and that reader must agree)
-        have = have * 2
-        print(f"ONE READER: {have[0]['name']} reads every post twice; this does not show that two readers agree")
+    if len(have) == 1:  # a provider is out (its free allowance, an outage): the one that answers reads every post; production does the same (rules and that reader must agree)
+        print(f"ONE READER: {have[0]['name']} reads every post; this does not show that two readers agree")
     if len(have) < 2:
         print("need at least two working readers (400/401/403 = key or request rejected, 429 = a limit)")
         return 2

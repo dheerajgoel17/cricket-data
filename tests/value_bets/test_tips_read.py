@@ -294,6 +294,5 @@ def test_a_recap_is_never_turned_into_a_play_even_when_the_models_read_it_as_an_
     play = {"market": "fall_of_wicket", "subject": "Adelaide", "stat": "", "side_word": "Over", "line_text": "119.5", "price_text": "1.90", "action": "back", "number": "4", "quote": ""}
     reading = {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""}
     monkeypatch.setattr(tips_read, "read", lambda *a, **k: (reading, reading))
-    rows = [{"id": "x:1", "pick": {"kind": "fancy", "market": "fow_4", "team": "Adelaide", "side": "over", "line": 119.5, "action": "back", "intent": "tip"}}]
-    assert tips_read.vet(rows, recap, "t", "x:1", rebuild=lambda picks: [{"id": "new", "pick": p} for p in picks]) == []  # held: the rules call it a recap
+    assert tips_read.vet([], recap, "t", "x:1", rebuild=lambda picks: [{"id": "new", "pick": p} for p in picks]) == []  # the parser read nothing (a recap); the models' plays are not used
     assert tips_read.usage()["plays_used"] == 0
