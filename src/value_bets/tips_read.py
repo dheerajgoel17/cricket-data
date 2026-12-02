@@ -224,13 +224,16 @@ def _trip(name: str) -> None:
 
 
 def _reason(exc: Exception) -> str:
-    """The provider's short error code (letters and underscores only), so a 403 says why."""
+    """The provider's short error code, else its message (plain characters, 80 at most), so a refusal says why."""
     try:
-        err = json.load(exc).get("error", {})  # type: ignore[arg-type]
-        code = err.get("code") or err.get("status") if isinstance(err, dict) else None
-    except (OSError, ValueError, AttributeError, TypeError):
+        body = json.load(exc)  # type: ignore[arg-type]
+        err = body.get("error") or (body.get("errors") or [{}])[0]  # OpenAI style, or a list of errors
+        code = err.get("code") or err.get("status")
+        text = code if isinstance(code, str) and re.fullmatch(r"[A-Za-z_]{1,40}", code) else err.get("message")
+    except (OSError, ValueError, AttributeError, TypeError, IndexError):
         return ""
-    return f" ({code})" if isinstance(code, str) and re.fullmatch(r"[A-Za-z_]{1,40}", code) else ""
+    text = re.sub(r"[^A-Za-z0-9 _.,:;'()-]", "", str(text or ""))[:80].strip()
+    return f" ({text})" if text else ""
 
 
 def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[dict], photo: dict | None, fixtures: list[dict] | None = None) -> dict | None:
@@ -269,6 +272,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
             with urllib.request.urlopen(req, timeout=40) as r:  # noqa: S310 - fixed HTTPS endpoints
                 out = json.load(r)
             _STATE["calls"] += 1
+            _STATE.setdefault("answered", {})[name] = _STATE.get("answered", {}).get(name, 0) + 1
             content = out["candidates"][0]["content"]["parts"][0]["text"] if name == "gemini" else out["choices"][0]["message"]["content"]
             return _clean(json.loads(content), ids, sides)
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
@@ -361,6 +365,19 @@ def _names_a_side(team: str, fixtures: list[dict]) -> bool:
     from .tips_settle import _team_match
 
     return any(_team_match(team, (f["a"], f["b"]), False) for f in fixtures)
+
+
+def status_line() -> str:
+    """One line for the poll log: which readers answered, and what fell back to the parser. Empty when this poll read nothing."""
+    if not any((_STATE.get("calls"), _STATE.get("errors"), _STATE.get("skipped"), _STATE.get("unverified"))):
+        return ""
+    answered = _STATE.get("answered", {})
+    names = [r["name"] for r in readers()]
+    line = " ".join(f"{n}={answered.get(n, 0)}" for n in names)
+    line = f"AI READER answered[{line}] parser_only={_STATE.get('unverified', 0)} one_reader={_STATE.get('solo', 0)} held={len(_STATE.get('held', []))} model_plays={_STATE.get('plays_used', 0)}"
+    if _STATE.get("errors") or _STATE.get("skipped"):
+        line += f" errors={_STATE.get('errors', 0)} rested={_STATE.get('skipped', 0)} last_error={_STATE.get('last_error') or '-'}"
+    return line
 
 
 def usage() -> dict[str, Any]:

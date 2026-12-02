@@ -635,6 +635,8 @@ def run(
         result["ai_recovery"] = tips_ai.usage()
     if tips_read.enabled():
         result["ai_read"] = tips_read.usage()
+        if line := tips_read.status_line():
+            print(line, file=sys.stderr)  # the loop log shows it, so "did the models work?" is answerable from the log
     if posts is not None:
         result["ai_audit"] = tips_audit.audit_posts(posts, endpoint, token)
     if evidence is not None:
