@@ -21,6 +21,7 @@ while :; do
   [ "$t" -ge "$dur" ] && break
   if [ $((t - last_full)) -ge 300 ]; then args=(); last_full=$t; else args=(--telegram-only); fi
   python -m value_bets.tips_poll ${args[@]+"${args[@]}"} >"$log" 2>&1 || { echo "poll failed ($t s)"; tail -n 40 "$log"; }
+  grep '^X READ FAILED' "$log" | sed "s/$/ ($t s)/"
   grep -q '"collected": [1-9]' "$log" && { echo "poll ($t s):"; grep -E '"(collected|ingest)' "$log"; }
   if [ $((t - last_settle)) -ge 300 ]; then
     last_settle=$t
