@@ -17,6 +17,7 @@ def test_feed_posts_come_out_oldest_first_with_id_time_and_clean_text():
     assert [p["id"] for p in posts] == ["2127009040593305655", "2127680558406967475", "2127729734847283292"]
     last = posts[-1]
     assert last["posted_at"] == "2026-12-01T11:41:14Z"
+    assert last["url"] == "https://x.com/h/status/2127729734847283292"
     assert last["text"] == "South Africa Fall Of 1st 4 Wickets Over 173.5 @ 1.90 🏏\n#SAvBAN"
     assert "\n\n\n" not in tips_x.parse_feed(FEED.replace("🏏<br/>", "🏏<br/><br/><br/>"))[-1]["text"]
     assert "& more" in posts[1]["text"]
@@ -37,6 +38,11 @@ def test_feed_preserves_original_x_photo_and_ignores_other_image_hosts():
     assert first["text"] == ""
     assert first["photo_url"] == "https://pbs.twimg.com/media/ticket.jpg"
     assert len(tips_x.parse_feed(item.replace(media, '<img src="https://other.invalid/media/ticket.jpg"/>'))) == 2
+
+
+def test_account_timeline_excludes_reposts_by_other_authors():
+    item = FEED.replace("/h/status/2127009040593305655", "/another/status/2127009040593305655")
+    assert [post["id"] for post in tips_x.parse_feed(item, handle="H")] == ["2127680558406967475", "2127729734847283292"]
 
 
 def test_the_timeline_reads_the_feed_first_and_falls_back_to_the_embed(monkeypatch):
