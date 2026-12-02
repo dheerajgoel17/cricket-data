@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-02 15:00 IST
+# Cricket value bets - 2026-12-02 16:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1546 prices
+- **moviodds_bet365**: ok, 1231 prices
+- **smarkets**: ok, 236 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 204 prices
-- **feedk**: ok, 96 prices, 4 events
-- **feedl**: ok, 372 prices, 17 events
-- **feedf**: ok, 204 prices, 4 events
-- **feede**: ok, 180 prices, 11 events
-- **feedj**: ok, 271 prices, 4 events
-- **feedh**: ok, 763 prices, 49 events
-- **feedi**: ok, 1450 prices, 33 events
+- **feedl**: ok, 345 prices, 15 events
+- **feedk**: ok, 64 prices, 3 events
+- **feedf**: ok, 142 prices, 4 events
+- **feede**: ok, 148 prices, 10 events
+- **feedj**: ok, 113 prices, 1 events
+- **feedh**: ok, 727 prices, 44 events
+- **feedi**: ok, 1328 prices, 29 events
 
-Matches starting in next 168h: **23**, markets priced: **258**, value bets: **10** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **21**, markets priced: **195**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -24,7 +24,6 @@ Matches starting in next 168h: **23**, markets priced: **258**, value bets: **10
 | 12-04 17:00 IST | South Africa vs Bangladesh | G3555 bowler_wickets | Mohammad Shoriful Islam over 1.5 | 3.25 @ feedi_d | 2.90 | 0.4119 | 12.2% | 1.36% | medium |
 | 12-04 17:00 IST | South Africa vs Bangladesh | Bowler Total Match Wickets | Shoriful Islam over 1.5 | 3.25 @ moviodds_bet365 | 2.90 | 0.4119 | 12.2% | 1.36% | medium |
 | 12-04 17:00 IST | South Africa vs Bangladesh | Bowler Milestones | Shoriful Islam 2+ yes | 3.25 @ moviodds_bet365 | 3.07 | 0.3884 | 5.8% | 0.65% | low |
-| 12-04 17:00 IST | South Africa vs Bangladesh | To score 50 - Quinton de Kock | Quinton de Kock 50+ no | 1.61 @ feedi_d | 1.53 | 0.7247 | 5.5% | 2.00% | medium |
 | 12-04 17:00 IST | South Africa vs Bangladesh | G9182 batter_fours | Najmul Hossain Shanto under 2.5 | 2.20 @ feedi_d | 2.09 | 0.5469 | 5.4% | 1.12% | medium |
 | 12-04 17:00 IST | South Africa vs Bangladesh | G9182 batter_fours | Tristan Stubbs under 1.5 | 2.00 @ feedi_d | 1.90 | 0.6016 | 5.1% | 1.28% | medium |
 | 12-04 17:00 IST | South Africa vs Bangladesh | G9182 batter_fours | Dewald Brevis under 1.5 | 2.00 @ feedi_d | 1.90 | 0.6008 | 5.0% | 1.26% | medium |
@@ -36,11 +35,10 @@ Matches starting in next 168h: **23**, markets priced: **258**, value bets: **10
 - **South Africa vs Bangladesh / G3555 bowler_wickets / Mohammad Shoriful Islam over 1.5** - why: Model 41% vs market 29% for over 1.5 wkts; form 1.6 wkts/spell recency-weighted ODI (n_eff 15.5; last 5: 0, 0, 2, 4, 0), bowls in 94% of games, 8.3 overs/spell; vs South Africa: 5 spells avg 0.8; weather: rain chance up to 85%. Notes: 2 market source(s) for fair price; model 0.412 vs market 0.291; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 85% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / Bowler Total Match Wickets / Shoriful Islam over 1.5** - why: Model 41% vs market 29% for over 1.5 wkts; form 1.6 wkts/spell recency-weighted ODI (n_eff 15.5; last 5: 0, 0, 2, 4, 0), bowls in 94% of games, 8.3 overs/spell; vs South Africa: 5 spells avg 0.8; weather: rain chance up to 85%. Notes: 2 market source(s) for fair price; model 0.412 vs market 0.291; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting; RAIN RISK: up to 85% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / Bowler Milestones / Shoriful Islam 2+ yes** - why: Model 39% vs market 27% for 2+ wkts; form 1.6 wkts/spell recency-weighted ODI (n_eff 15.5; last 5: 0, 0, 2, 4, 0), bowls in 94% of games, 8.3 overs/spell; vs South Africa: 5 spells avg 0.8; weather: rain chance up to 85%. Notes: 1 market source(s) for fair price; model 0.388 vs market 0.274; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on moviodds_bet365 O/U 1.5 (de-vigged 0.291); price via unofficial Book A mirror - confirm on Book A before betting; RAIN RISK: up to 85% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
-- **South Africa vs Bangladesh / To score 50 - Quinton de Kock / Quinton de Kock 50+ no** - why: Model 72% vs market 60% for 50+ runs; form 44.3 runs/inn recency-weighted ODI (n_eff 14.6; last 5: 70, 0, 15, 14, 106), bats in 96% of games played; at St George'''s Park, Gqeberha: 4 inns avg 31.2; vs Bangladesh: 8 inns avg 78.5; weather: rain chance up to 85%. Notes: 5 market source(s) for fair price; model 0.725 vs market 0.595; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 85% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / G9182 batter_fours / Najmul Hossain Shanto under 2.5** - why: Model 55% vs market 42% for under 2.5 fours; form 3.0 fours/inn recency-weighted ODI (n_eff 26.3; last 5: 0, 3, 0, 3, 1), bats in 97% of games played; vs South Africa: 2 inns avg 0.0; weather: rain chance up to 85%. Notes: 2 market source(s) for fair price; model 0.547 vs market 0.423; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 85% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / G9182 batter_fours / Tristan Stubbs under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.2 fours/inn recency-weighted ODI (n_eff 9.3; last 5: 1, 1, 1, 1, 2), bats in 95% of games played; vs Bangladesh: 1 inns avg 1.0; weather: rain chance up to 85%. Notes: 2 market source(s) for fair price; model 0.602 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 85% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / G9182 batter_fours / Dewald Brevis under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.1 fours/inn recency-weighted ODI (n_eff 8.9; last 5: 1, 0, 0, 3, 2), bats in 94% of games played; vs Bangladesh: 1 inns avg 1.0; weather: rain chance up to 85%. Notes: 2 market source(s) for fair price; model 0.601 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 85% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
 
-Unmatched team names (add to mappings/teams.csv): Danube Titans (W) (female), Lumbini Province (male), Muscat Thunders (W) (female), Muscat Thunders (male), North East Zone (W) (female), Sohar Smashers (W) (female), Wadi Kabir Royals (W) (female), West Zone (W) (female)
+Unmatched team names (add to mappings/teams.csv): Danube Titans (W) (female), Lumbini Province (male), Muscat Thunders (W) (female), Muscat Thunders (male), Sohar Smashers (W) (female), Wadi Kabir Royals (W) (female)
 
-Runtime 172.9s. Snapshot: `odds_20261202T093052Z.jsonl.gz`
+Runtime 140.4s. Snapshot: `odds_20261202T103040Z.jsonl.gz`
