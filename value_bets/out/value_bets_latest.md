@@ -1,25 +1,24 @@
-# Cricket value bets - 2026-12-02 14:00 IST
+# Cricket value bets - 2026-12-02 15:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1504 prices
-- **smarkets**: ok, 267 prices
+- **moviodds_bet365**: ok, 1546 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **feedl**: ok, 378 prices, 17 events
+- **smarkets**: ok, 204 prices
 - **feedk**: ok, 96 prices, 4 events
-- **feede**: ok, 216 prices, 10 events
-- **feedf**: ok, 280 prices, 5 events
-- **feedj**: ok, 607 prices, 8 events
-- **feedh**: ok, 925 prices, 49 events
-- **feedi**: ok, 1571 prices, 32 events
+- **feedl**: ok, 372 prices, 17 events
+- **feedf**: ok, 204 prices, 4 events
+- **feede**: ok, 180 prices, 11 events
+- **feedj**: ok, 271 prices, 4 events
+- **feedh**: ok, 763 prices, 49 events
+- **feedi**: ok, 1450 prices, 33 events
 
-Matches starting in next 168h: **23**, markets priced: **266**, value bets: **11** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **23**, markets priced: **258**, value bets: **10** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-02 15:30 IST | Abu Dhabi Knight Riders vs Desert Vipers | Batter Total Match Fours | ADS Fletcher under 1.5 | 2.25 @ moviodds_bet365 | 2.14 | 0.4996 | 5.3% | 1.06% | medium |
-| 12-02 20:00 IST | Dubai Capitals vs MI Emirates | G9182 batter_fours | Nicholas Pooran under 1.5 | 2.10 @ feedi_d | 1.99 | 0.544 | 5.8% | 1.32% | medium |
+| 12-02 20:00 IST | Dubai Capitals vs MI Emirates | G9182 batter_fours | Nicholas Pooran under 1.5 | 2.10 @ feedi_d | 1.92 | 0.544 | 9.2% | 2.00% | medium |
 | 12-02 20:00 IST | Dubai Capitals vs MI Emirates | Batsman Match Runs | MDKJ Perera under 21.5 | 1.83 @ moviodds_bet365 | 1.75 | 0.6184 | 5.1% | 1.52% | medium |
 | 12-04 17:00 IST | South Africa vs Bangladesh | Bowler Milestones | Tanvir Islam 2+ yes | 4.33 @ moviodds_bet365 | 3.78 | 0.3447 | 14.6% | 1.10% | low |
 | 12-04 17:00 IST | South Africa vs Bangladesh | G3555 bowler_wickets | Mohammad Shoriful Islam over 1.5 | 3.25 @ feedi_d | 2.90 | 0.4119 | 12.2% | 1.36% | medium |
@@ -31,8 +30,7 @@ Matches starting in next 168h: **23**, markets priced: **266**, value bets: **11
 | 12-04 17:00 IST | South Africa vs Bangladesh | G9182 batter_fours | Dewald Brevis under 1.5 | 2.00 @ feedi_d | 1.90 | 0.6008 | 5.0% | 1.26% | medium |
 
 ### Why / notes per bet
-- **Abu Dhabi Knight Riders vs Desert Vipers / Batter Total Match Fours / ADS Fletcher under 1.5** - why: Model 50% vs market 44% for under 1.5 fours; form 2.4 fours/inn recency-weighted T20 (n_eff 59.9; last 5: 4, 1, 1, 3, 1), bats in 97% of games played; at Zayed Cricket Stadium, Abu Dhabi: 3 inns avg 2.0; vs Desert Vipers: 7 inns avg 2.7; context adj: venue environment -3%, at this venue -1%, team H2H context +4%. Notes: 3 market source(s) for fair price; model 0.500 vs market 0.442; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
-- **Dubai Capitals vs MI Emirates / G9182 batter_fours / Nicholas Pooran under 1.5** - why: Model 54% vs market 47% for under 1.5 fours; form 2.0 fours/inn recency-weighted T20 (n_eff 122.4; last 5: 0, 3, 7, 1, 3), bats in 97% of games played; at Dubai International Cricket Stadium, Dubai: 27 inns avg 1.8; vs Dubai Capitals: 8 inns avg 2.0; context adj: at this venue -2%, team H2H context -2%. Notes: 3 market source(s) for fair price; model 0.544 vs market 0.471; assumes bet void if player doesn't bat/bowl - check book rules
+- **Dubai Capitals vs MI Emirates / G9182 batter_fours / Nicholas Pooran under 1.5** - why: Model 54% vs market 50% for under 1.5 fours; form 2.0 fours/inn recency-weighted T20 (n_eff 122.4; last 5: 0, 3, 7, 1, 3), bats in 97% of games played; at Dubai International Cricket Stadium, Dubai: 27 inns avg 1.8; vs Dubai Capitals: 8 inns avg 2.0; context adj: at this venue -2%, team H2H context -2%. Notes: 2 market source(s) for fair price; model 0.544 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Dubai Capitals vs MI Emirates / Batsman Match Runs / MDKJ Perera under 21.5** - why: Model 62% vs market 54% for under 21.5 runs; form 22.9 runs/inn recency-weighted T20 (n_eff 54.7; last 5: 1, 76, 33, 6, 58), bats in 93% of games played; at Dubai International Cricket Stadium, Dubai: 13 inns avg 25.6; vs Dubai Capitals: 4 inns avg 16.5; context adj: team H2H context -2%. Notes: 2 market source(s) for fair price; model 0.618 vs market 0.536; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
 - **South Africa vs Bangladesh / Bowler Milestones / Tanvir Islam 2+ yes** - why: Model 34% vs market 20% for 2+ wkts; form 1.4 wkts/spell recency-weighted ODI (n_eff 10.1; last 5: 2, 2, 0, 2, 0), bowls in 92% of games, 9.2 overs/spell; vs South Africa: 1 spells avg 2.0; weather: rain chance up to 85%. Notes: 1 market source(s) for fair price; model 0.345 vs market 0.199; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on moviodds_bet365 O/U 1.5 (de-vigged 0.217); price via unofficial Book A mirror - confirm on Book A before betting; RAIN RISK: up to 85% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / G3555 bowler_wickets / Mohammad Shoriful Islam over 1.5** - why: Model 41% vs market 29% for over 1.5 wkts; form 1.6 wkts/spell recency-weighted ODI (n_eff 15.5; last 5: 0, 0, 2, 4, 0), bowls in 94% of games, 8.3 overs/spell; vs South Africa: 5 spells avg 0.8; weather: rain chance up to 85%. Notes: 2 market source(s) for fair price; model 0.412 vs market 0.291; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 85% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
@@ -45,4 +43,4 @@ Matches starting in next 168h: **23**, markets priced: **266**, value bets: **11
 
 Unmatched team names (add to mappings/teams.csv): Danube Titans (W) (female), Lumbini Province (male), Muscat Thunders (W) (female), Muscat Thunders (male), North East Zone (W) (female), Sohar Smashers (W) (female), Wadi Kabir Royals (W) (female), West Zone (W) (female)
 
-Runtime 146.2s. Snapshot: `odds_20261202T083039Z.jsonl.gz`
+Runtime 172.9s. Snapshot: `odds_20261202T093052Z.jsonl.gz`
