@@ -1,72 +1,72 @@
 {
- "generated_at_utc": "2026-12-02T11:30:41Z",
- "generated_at_ist": "2026-12-02 17:00 IST",
- "runtime_secs": 133.2,
+ "generated_at_utc": "2026-12-02T12:30:44Z",
+ "generated_at_ist": "2026-12-02 18:00 IST",
+ "runtime_secs": 136.3,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-02",
-  "commit": "84243c6340"
+  "commit": "e198394228"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 1225,
-   "secs": 0.9
+   "rows": 1267,
+   "secs": 0.2
   },
   "smarkets": {
    "status": "ok",
-   "rows": 218,
-   "secs": 1.4
+   "rows": 208,
+   "secs": 1.3
   },
   "feedg": {
    "status": "error",
    "reason": "HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
    "secs": 1.7
   },
-  "feedk": {
-   "status": "ok",
-   "rows": 64,
-   "secs": 7.6,
-   "events": 3
-  },
   "feedl": {
    "status": "ok",
    "rows": 376,
-   "secs": 8.4,
+   "secs": 7.7,
    "events": 15
+  },
+  "feedk": {
+   "status": "ok",
+   "rows": 64,
+   "secs": 7.8,
+   "events": 3
   },
   "feedf": {
    "status": "ok",
    "rows": 142,
-   "secs": 15.1,
+   "secs": 14.6,
    "events": 2
   },
   "feede": {
    "status": "ok",
    "rows": 148,
-   "secs": 23.4,
-   "events": 9
+   "secs": 27.9,
+   "events": 11
   },
   "feedj": {
    "status": "ok",
    "rows": 410,
-   "secs": 60.6,
+   "secs": 57.6,
    "events": 5
   },
   "feedh": {
    "status": "ok",
-   "rows": 739,
-   "secs": 83.5,
-   "events": 44
+   "rows": 927,
+   "secs": 80.1,
+   "events": 46
   },
   "feedi": {
    "status": "ok",
-   "rows": 1342,
-   "secs": 93.4,
-   "events": 27
+   "rows": 1578,
+   "secs": 104.7,
+   "events": 29
   }
  },
- "snapshot": "odds_20261202T113041Z.jsonl.gz",
+ "snapshot": "odds_20261202T123044Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -148,46 +148,46 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 19,
-  "rows_in_window": 3911,
-  "selections_with_model": 1712,
-  "selections_with_market_fair": 1632,
-  "markets_in_window": 204,
-  "value_bets": 9,
+  "events_in_window": 22,
+  "rows_in_window": 4230,
+  "selections_with_model": 1876,
+  "selections_with_market_fair": 1905,
+  "markets_in_window": 219,
+  "value_bets": 10,
   "dropped_by_filter": {
-   "odds_range": 85,
-   "model_market_gap": 1117,
-   "loose_name_match": 5,
+   "odds_range": 67,
+   "model_market_gap": 1230,
+   "loose_name_match": 4,
    "model_only_no_market": 82,
-   "rarely_selected": 3,
+   "rarely_selected": 4,
    "policy_min_edge": 1,
-   "policy_max_odds": 4,
-   "model_disagrees": 1
+   "policy_max_odds": 2,
+   "small_sample": 2
   },
   "suspect_edges": 0,
-  "innings_milestones_unmodelled": 220,
+  "innings_milestones_unmodelled": 240,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 531,
-    "mean_model_p": 0.037,
-    "mean_market_p": 0.06,
-    "mean_logit_diff_model_minus_market": -0.159,
-    "mean_abs_logit_diff": 0.774,
-    "corr": 0.738
+    "n_prices": 609,
+    "mean_model_p": 0.035,
+    "mean_market_p": 0.059,
+    "mean_logit_diff_model_minus_market": -0.145,
+    "mean_abs_logit_diff": 0.872,
+    "corr": 0.711
    },
    "top_bowler_team": {
-    "n_prices": 313,
-    "mean_model_p": 0.1,
-    "mean_market_p": 0.102,
-    "mean_logit_diff_model_minus_market": -0.102,
-    "mean_abs_logit_diff": 0.388,
-    "corr": 0.711
+    "n_prices": 361,
+    "mean_model_p": 0.097,
+    "mean_market_p": 0.1,
+    "mean_logit_diff_model_minus_market": -0.087,
+    "mean_abs_logit_diff": 0.389,
+    "corr": 0.69
    },
    "batter_runs": {
     "n_prices": 428,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
-    "mean_logit_diff_model_minus_market": 0.0,
+    "mean_logit_diff_model_minus_market": -0.0,
     "mean_abs_logit_diff": 0.545,
     "corr": 0.143
    },
@@ -216,11 +216,11 @@
     "corr": 0.826
    },
    "batter_milestone": {
-    "n_prices": 590,
+    "n_prices": 588,
     "mean_model_p": 0.441,
-    "mean_market_p": 0.461,
-    "mean_logit_diff_model_minus_market": -0.131,
-    "mean_abs_logit_diff": 0.748,
+    "mean_market_p": 0.46,
+    "mean_logit_diff_model_minus_market": -0.132,
+    "mean_abs_logit_diff": 0.755,
     "corr": 0.98
    },
    "bowler_milestone": {
@@ -232,19 +232,19 @@
     "corr": 0.964
    },
    "top_batter_match": {
-    "n_prices": 565,
+    "n_prices": 615,
     "mean_model_p": 0.015,
-    "mean_market_p": 0.029,
-    "mean_logit_diff_model_minus_market": -0.345,
-    "mean_abs_logit_diff": 1.003,
-    "corr": 0.669
+    "mean_market_p": 0.03,
+    "mean_logit_diff_model_minus_market": -0.336,
+    "mean_abs_logit_diff": 1.009,
+    "corr": 0.671
    },
    "top_bowler_match": {
-    "n_prices": 456,
+    "n_prices": 472,
     "mean_model_p": 0.031,
-    "mean_market_p": 0.035,
-    "mean_logit_diff_model_minus_market": -0.166,
-    "mean_abs_logit_diff": 2.171,
+    "mean_market_p": 0.037,
+    "mean_logit_diff_model_minus_market": -0.225,
+    "mean_abs_logit_diff": 2.062,
     "corr": -0.041
    }
   }
@@ -352,6 +352,29 @@
    ]
   },
   {
+   "event": "male|Dolphins|Rocks|2026-12-03",
+   "start_ist": "2026-12-03 12:30 IST",
+   "format": "MULTI",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Dolphins",
+    "Rocks"
+   ],
+   "sources": [
+    "feedh_d"
+   ]
+  },
+  {
+   "event": "male|Dolphins|boland rocks|2026-12-03",
+   "start_ist": "2026-12-03 12:30 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feedi_d"
+   ]
+  },
+  {
    "event": "male|Saurashtra|Uttar Pradesh|2026-12-03",
    "start_ist": "2026-12-03 12:40 IST",
    "format": "T20",
@@ -375,6 +398,20 @@
    ],
    "sources": [
     "smarkets"
+   ]
+  },
+  {
+   "event": "male|Knights|Warriors|2026-12-03",
+   "start_ist": "2026-12-03 13:30 IST",
+   "format": "MULTI",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Knights",
+    "Warriors"
+   ],
+   "sources": [
+    "feedh_d",
+    "feedi_d"
    ]
   },
   {
@@ -585,7 +622,7 @@
     "rain_prob_max_pct": 0,
     "rain_mm_in_window": 0.0,
     "humidity_pct": 56,
-    "cloud_pct": 26,
+    "cloud_pct": 36,
     "source": "Open-Meteo forecast"
    }
   },
@@ -642,7 +679,7 @@
     "rain_prob_max_pct": 0,
     "rain_mm_in_window": 0.0,
     "humidity_pct": 56,
-    "cloud_pct": 26,
+    "cloud_pct": 36,
     "source": "Open-Meteo forecast"
    }
   },
@@ -877,6 +914,62 @@
    "start_ist": "2026-12-04 17:00 IST",
    "format": "ODI",
    "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Quinton de Kock",
+   "team_scope": "",
+   "selection": "Quinton de Kock 50+ no",
+   "player_matched_as": "Quinton de Kock",
+   "player_id": "372455c4",
+   "player_team": "South Africa",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.615,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.615,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0737,
+   "implied_prob": 0.6192,
+   "fair_odds": 1.53,
+   "fair_prob": 0.6534,
+   "model_prob": 0.7247,
+   "market_prob": 0.5951,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0553,
+   "edge_pct": 5.53,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 5,
+   "confidence": "medium",
+   "why": "Model 72% vs market 60% for 50+ runs; form 44.3 runs/inn recency-weighted ODI (n_eff 14.6; last 5: 70, 0, 15, 14, 106), bats in 96% of games played; at St George'''s Park, Gqeberha: 4 inns avg 31.2; vs Bangladesh: 8 inns avg 78.5; weather: rain chance up to 87%",
+   "notes": "5 market source(s) for fair price; model 0.725 vs market 0.595; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 87% rain chance, 2.3 mm forecast during the match - shortened match or void props possible",
+   "model_detail": {
+    "n_eff": 14.6,
+    "expected": 40.27,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.964,
+    "venue_matched": "st george s park",
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": true,
+   "weather": {
+    "rain_prob_max_pct": 87,
+    "rain_mm_in_window": 2.3,
+    "humidity_pct": 64,
+    "cloud_pct": 41,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "male|Bangladesh|South Africa|2026-12-04",
+   "match": "South Africa vs Bangladesh",
+   "start_utc": "2026-12-04T11:30:00Z",
+   "start_ist": "2026-12-04 17:00 IST",
+   "format": "ODI",
+   "gender": "male",
    "market_type": "batter_fours",
    "market": "G9182 batter_fours",
    "team_scope": "",
@@ -1041,6 +1134,7 @@
  ],
  "suspect_not_alerted": [],
  "unmatched_teams": [
+  "Boland Rocks (male)",
   "Danube Titans (W) (female)",
   "Muscat Thunders (W) (female)",
   "Muscat Thunders (male)",
@@ -1048,19 +1142,67 @@
   "Wadi Kabir Royals (W) (female)"
  ],
  "unmatched_players_in_window": [
+  "Akhona Mnyaka",
+  "Andile Simelane",
   "B Berry",
+  "Bandile Mbatha",
+  "Blayde Capell",
   "Bonnie Berry",
+  "Bryce Parsons",
+  "Buyanda Majola",
   "David Payne",
   "Devine",
+  "Duanne Olivier",
+  "Ethan-John Cunningham",
+  "Ferisco Adams",
+  "Gavin Kaplan",
+  "Glenton Stuurman",
+  "Gomolemo Phiri",
+  "Grant Roelofsen",
+  "Gysbert Wege",
+  "Hanu Viljoen",
+  "Imran Manack",
+  "Jade Smith",
+  "Jason Muirhead",
+  "Jevano Baron",
+  "Jhedli van Briesies",
+  "Jordan Morris",
+  "Joshua Richards",
+  "Kaden Solomons",
+  "Keith Dudgeon",
+  "Khaya Zondo",
   "Knott",
   "LK Hamilton",
+  "Lehan Botha",
+  "Lizaad Williams",
   "M Friday",
   "Mackeon",
+  "Marques Ackerman",
   "Mikayla Friday",
   "Mohammed Shafeequddin",
+  "Muhammad Manack",
+  "Nathan Jacobs",
+  "Neil Brand",
+  "Nico van Zyl",
   "Nooristani Omarzai",
+  "Ntando Soni",
+  "Ntando Zuma",
+  "Okuhle Cele",
+  "Prenelan Subrayen",
   "Redmayne",
-  "Tom Campbell"
+  "Romashan Pillay",
+  "Ross Boast",
+  "Ruan Terblanche",
+  "Ruben Maree",
+  "Sean Gilson",
+  "Semal Pillay",
+  "Siyabonga Mahima",
+  "Tim Saulez",
+  "Tladi Bokako",
+  "Tom Campbell",
+  "Tristan Luus",
+  "Yves Kamanzi",
+  "Zeden Mahomed"
  ],
  "unmatched_players_detail": {
   "Bonnie Berry": [
@@ -1082,14 +1224,14 @@
     "start": "2026-12-03T08:10:00Z"
    }
   ],
-  "M Friday": [
+  "B Berry": [
    {
     "match": "Perth Scorchers (Wom) vs Brisbane Heat (Wom)",
     "competition": "",
     "start": "2026-12-03T08:10:00Z"
    }
   ],
-  "B Berry": [
+  "M Friday": [
    {
     "match": "Perth Scorchers (Wom) vs Brisbane Heat (Wom)",
     "competition": "",
@@ -1155,6 +1297,198 @@
     "start": "2026-12-02T23:30:00Z"
    }
   ],
+  "Semal Pillay": [
+   {
+    "match": "Dolphins vs Rocks",
+    "competition": " /  / ",
+    "start": "2026-12-03T07:00:00Z"
+   },
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Ntando Zuma": [
+   {
+    "match": "Dolphins vs Rocks",
+    "competition": " /  / ",
+    "start": "2026-12-03T07:00:00Z"
+   },
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Keith Dudgeon": [
+   {
+    "match": "Dolphins vs Rocks",
+    "competition": " /  / ",
+    "start": "2026-12-03T07:00:00Z"
+   },
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Tim Saulez": [
+   {
+    "match": "Dolphins vs Rocks",
+    "competition": " /  / ",
+    "start": "2026-12-03T07:00:00Z"
+   },
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Ruan Terblanche": [
+   {
+    "match": "Dolphins vs Rocks",
+    "competition": " /  / ",
+    "start": "2026-12-03T07:00:00Z"
+   },
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Kaden Solomons": [
+   {
+    "match": "Dolphins vs Rocks",
+    "competition": " /  / ",
+    "start": "2026-12-03T07:00:00Z"
+   },
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Jevano Baron": [
+   {
+    "match": "Dolphins vs Rocks",
+    "competition": " /  / ",
+    "start": "2026-12-03T07:00:00Z"
+   },
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Ruben Maree": [
+   {
+    "match": "Knights vs Warriors",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:00:00Z"
+   },
+   {
+    "match": "Flexbrands Knights vs Warriors",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T08:00:00Z"
+   }
+  ],
+  "Ross Boast": [
+   {
+    "match": "Knights vs Warriors",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:00:00Z"
+   },
+   {
+    "match": "Flexbrands Knights vs Warriors",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T08:00:00Z"
+   }
+  ],
+  "Ntando Soni": [
+   {
+    "match": "Knights vs Warriors",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:00:00Z"
+   },
+   {
+    "match": "Flexbrands Knights vs Warriors",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T08:00:00Z"
+   }
+  ],
+  "Nico van Zyl": [
+   {
+    "match": "Knights vs Warriors",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:00:00Z"
+   },
+   {
+    "match": "Flexbrands Knights vs Warriors",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T08:00:00Z"
+   }
+  ],
+  "Muhammad Manack": [
+   {
+    "match": "Knights vs Warriors",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:00:00Z"
+   },
+   {
+    "match": "Flexbrands Knights vs Warriors",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T08:00:00Z"
+   }
+  ],
+  "Jade Smith": [
+   {
+    "match": "Knights vs Warriors",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:00:00Z"
+   },
+   {
+    "match": "Flexbrands Knights vs Warriors",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T08:00:00Z"
+   }
+  ],
+  "Jordan Morris": [
+   {
+    "match": "Knights vs Warriors",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:00:00Z"
+   },
+   {
+    "match": "Flexbrands Knights vs Warriors",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T08:00:00Z"
+   }
+  ],
+  "Tladi Bokako": [
+   {
+    "match": "Knights vs Warriors",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:00:00Z"
+   },
+   {
+    "match": "Flexbrands Knights vs Warriors",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T08:00:00Z"
+   }
+  ],
+  "Duanne Olivier": [
+   {
+    "match": "Knights vs Warriors",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:00:00Z"
+   },
+   {
+    "match": "Flexbrands Knights vs Warriors",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T08:00:00Z"
+   }
+  ],
   "Mohammed Shafeequddin": [
    {
     "match": "Dubai Capitals vs MI Emirates",
@@ -1167,6 +1501,230 @@
     "match": "Dubai Capitals vs MI Emirates",
     "competition": "UAE. International League T20",
     "start": "2026-12-02T14:30:00Z"
+   }
+  ],
+  "Khaya Zondo": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Tristan Luus": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Gomolemo Phiri": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Okuhle Cele": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Buyanda Majola": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Bandile Mbatha": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Sean Gilson": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Zeden Mahomed": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Hanu Viljoen": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Romashan Pillay": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Prenelan Subrayen": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Grant Roelofsen": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Marques Ackerman": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Bryce Parsons": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Andile Simelane": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Joshua Richards": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Jason Muirhead": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Gysbert Wege": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Nathan Jacobs": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Lehan Botha": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Gavin Kaplan": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Ethan-John Cunningham": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Yves Kamanzi": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Blayde Capell": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Siyabonga Mahima": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Akhona Mnyaka": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Imran Manack": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Neil Brand": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Ferisco Adams": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Jhedli van Briesies": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Lizaad Williams": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
+   }
+  ],
+  "Glenton Stuurman": [
+   {
+    "match": "Dolphins vs Boland Rocks",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-03T07:00:00Z"
    }
   ]
  },
@@ -1293,26 +1851,26 @@
   }
  },
  "log": [
-  "[17:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[17:00 IST] history: 24390 matches, last 2026-12-02, players 440635",
-  "[17:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1225, 'secs': 0.9}",
-  "[17:02 IST] source smarkets: {'status': 'ok', 'rows': 218, 'secs': 1.4}",
-  "[17:02 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.7}",
-  "[17:02 IST] source feedk: {'status': 'ok', 'rows': 64, 'secs': 7.6, 'events': 3}",
-  "[17:02 IST] source feedl: {'status': 'ok', 'rows': 376, 'secs': 8.4, 'events': 15}",
-  "[17:02 IST] source feedf: {'status': 'ok', 'rows': 142, 'secs': 15.1, 'events': 2}",
-  "[17:02 IST] source feede: {'status': 'ok', 'rows': 148, 'secs': 23.4, 'events': 9}",
-  "[17:02 IST] source feedj: {'status': 'ok', 'rows': 410, 'secs': 60.6, 'events': 5}",
-  "[17:02 IST] source feedh: {'status': 'ok', 'rows': 739, 'secs': 83.5, 'events': 44}",
-  "[17:02 IST] source feedi: {'status': 'ok', 'rows': 1342, 'secs': 93.4, 'events': 27}",
-  "[17:02 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[17:02 IST] 49 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[17:02 IST] 420 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[17:02 IST] 220 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[17:02 IST] book lines: 392 player lines from 8 source(s)",
-  "[17:02 IST] 200 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[17:02 IST] weather: forecasts for 6 events, 0 failed",
-  "[17:02 IST] prop model: 960 prop selections modelled, 372 milestone ladder prices anchored to O/U",
-  "[17:02 IST] ledger upsert model: {'upserted': 9, 'skipped_settled': 0}"
+  "[18:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[18:00 IST] history: 24391 matches, last 2026-12-02, players 440657",
+  "[18:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1267, 'secs': 0.2}",
+  "[18:02 IST] source smarkets: {'status': 'ok', 'rows': 208, 'secs': 1.3}",
+  "[18:02 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.7}",
+  "[18:02 IST] source feedl: {'status': 'ok', 'rows': 376, 'secs': 7.7, 'events': 15}",
+  "[18:02 IST] source feedk: {'status': 'ok', 'rows': 64, 'secs': 7.8, 'events': 3}",
+  "[18:02 IST] source feedf: {'status': 'ok', 'rows': 142, 'secs': 14.6, 'events': 2}",
+  "[18:02 IST] source feede: {'status': 'ok', 'rows': 148, 'secs': 27.9, 'events': 11}",
+  "[18:02 IST] source feedj: {'status': 'ok', 'rows': 410, 'secs': 57.6, 'events': 5}",
+  "[18:02 IST] source feedh: {'status': 'ok', 'rows': 927, 'secs': 80.1, 'events': 46}",
+  "[18:02 IST] source feedi: {'status': 'ok', 'rows': 1578, 'secs': 104.7, 'events': 29}",
+  "[18:02 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[18:02 IST] 49 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[18:02 IST] 554 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[18:02 IST] 240 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[18:02 IST] book lines: 424 player lines from 8 source(s)",
+  "[18:02 IST] 314 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[18:02 IST] weather: forecasts for 6 events, 0 failed",
+  "[18:02 IST] prop model: 960 prop selections modelled, 372 milestone ladder prices anchored to O/U",
+  "[18:03 IST] ledger upsert model: {'upserted': 10, 'skipped_settled': 0}"
  ]
 }
