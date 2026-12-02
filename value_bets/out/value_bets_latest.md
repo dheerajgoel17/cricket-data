@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-02 11:03 IST
+# Cricket value bets - 2026-12-02 12:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 1654 prices
-- **smarkets**: ok, 279 prices
+- **smarkets**: ok, 275 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **feedl**: ok, 467 prices, 19 events
+- **feedl**: ok, 504 prices, 19 events
 - **feedk**: ok, 156 prices, 5 events
 - **feede**: ok, 280 prices, 12 events
-- **feedf**: ok, 338 prices, 6 events
-- **feedj**: ok, 602 prices, 6 events
-- **feedh**: ok, 1073 prices, 55 events
-- **feedi**: ok, 1733 prices, 40 events
+- **feedf**: ok, 362 prices, 6 events
+- **feedj**: ok, 702 prices, 9 events
+- **feedh**: ok, 1085 prices, 53 events
+- **feedi**: ok, 1734 prices, 37 events
 
-Matches starting in next 168h: **29**, markets priced: **329**, value bets: **15** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **29**, markets priced: **331**, value bets: **15** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -51,6 +51,6 @@ Matches starting in next 168h: **29**, markets priced: **329**, value bets: **15
 - **South Africa vs Bangladesh / G9182 batter_fours / Tristan Stubbs under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.2 fours/inn recency-weighted ODI (n_eff 9.3; last 5: 1, 1, 1, 1, 2), bats in 95% of games played; vs Bangladesh: 1 inns avg 1.0; weather: rain chance up to 85%. Notes: 2 market source(s) for fair price; model 0.602 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 85% rain chance, 3.6 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / G9182 batter_fours / Dewald Brevis under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.1 fours/inn recency-weighted ODI (n_eff 8.9; last 5: 1, 0, 0, 3, 2), bats in 94% of games played; vs Bangladesh: 1 inns avg 1.0; weather: rain chance up to 85%. Notes: 2 market source(s) for fair price; model 0.601 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 85% rain chance, 3.6 mm forecast during the match - shortened match or void props possible
 
-Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), Danube Titans (W) (female), East Zone (W) (female), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (W) (female), Muscat Thunders (male), North East Zone (W) (female), North East Zone (Women) (female), North East Zone (male), North Zone (W) (female), Sohar Smashers (W) (female), South Australia Redbacks (male), South Zone (W) (female), Tasmanian Tigers (male), Tribhuwan Army Club (male), Wadi Kabir Royals (W) (female), West Zone (W) (female), West Zone (Women) (female), West Zone (male), Western Australia Warriors (male)
+Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), Danube Titans (W) (female), East Zone (W) (female), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (W) (female), Muscat Thunders (male), North East Zone (W) (female), North East Zone (male), Sohar Smashers (W) (female), South Australia Redbacks (male), Tasmanian Tigers (male), Tribhuwan Army Club (male), Wadi Kabir Royals (W) (female), West Zone (W) (female), West Zone (male), Western Australia Warriors (male)
 
-Runtime 191.5s. Snapshot: `odds_20261202T053324Z.jsonl.gz`
+Runtime 155.8s. Snapshot: `odds_20261202T063040Z.jsonl.gz`
