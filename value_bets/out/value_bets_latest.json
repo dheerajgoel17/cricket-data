@@ -1,72 +1,72 @@
 {
- "generated_at_utc": "2026-12-02T18:26:40Z",
- "generated_at_ist": "2026-12-02 23:56 IST",
- "runtime_secs": 197.4,
+ "generated_at_utc": "2026-12-02T18:33:44Z",
+ "generated_at_ist": "2026-12-03 00:03 IST",
+ "runtime_secs": 165.4,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-02",
-  "commit": "adf3042372"
+  "commit": "d568f2f9aa"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 1493,
-   "secs": 0.7
+   "secs": 0.3
+  },
+  "smarkets": {
+   "status": "ok",
+   "rows": 297,
+   "secs": 1.7
   },
   "feedg": {
    "status": "error",
    "reason": "HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
    "secs": 1.8
   },
-  "smarkets": {
-   "status": "ok",
-   "rows": 297,
-   "secs": 2.2
-  },
   "feedk": {
    "status": "ok",
    "rows": 120,
-   "secs": 11.4,
+   "secs": 11.6,
    "events": 4
   },
   "feedl": {
    "status": "ok",
-   "rows": 344,
-   "secs": 16.6,
+   "rows": 375,
+   "secs": 15.8,
    "events": 28
   },
   "feedf": {
    "status": "ok",
    "rows": 124,
-   "secs": 21.2,
+   "secs": 19.9,
    "events": 3
   },
   "feede": {
    "status": "ok",
    "rows": 188,
-   "secs": 36.4,
+   "secs": 36.1,
    "events": 13
   },
   "feedj": {
    "status": "ok",
    "rows": 171,
-   "secs": 47.1,
+   "secs": 47.9,
    "events": 4
   },
   "feedh": {
    "status": "ok",
    "rows": 1148,
-   "secs": 94.0,
+   "secs": 95.3,
    "events": 89
   },
   "feedi": {
    "status": "ok",
-   "rows": 1481,
-   "secs": 153.6,
-   "events": 50
+   "rows": 1487,
+   "secs": 133.1,
+   "events": 49
   }
  },
- "snapshot": "odds_20261202T182640Z.jsonl.gz",
+ "snapshot": "odds_20261202T183344Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -149,14 +149,14 @@
  },
  "stats": {
   "events_in_window": 38,
-  "rows_in_window": 4512,
-  "selections_with_model": 2166,
-  "selections_with_market_fair": 2181,
+  "rows_in_window": 4549,
+  "selections_with_model": 2172,
+  "selections_with_market_fair": 2186,
   "markets_in_window": 257,
   "value_bets": 8,
   "dropped_by_filter": {
-   "odds_range": 111,
-   "model_market_gap": 1124,
+   "odds_range": 116,
+   "model_market_gap": 1138,
    "rarely_selected": 4,
    "policy_min_edge": 1,
    "policy_max_odds": 7,
@@ -181,7 +181,7 @@
     "mean_market_p": 0.096,
     "mean_logit_diff_model_minus_market": -0.004,
     "mean_abs_logit_diff": 0.349,
-    "corr": 0.687
+    "corr": 0.688
    },
    "batter_runs": {
     "n_prices": 422,
@@ -216,10 +216,10 @@
     "corr": 0.851
    },
    "batter_milestone": {
-    "n_prices": 679,
+    "n_prices": 685,
     "mean_model_p": 0.44,
     "mean_market_p": 0.458,
-    "mean_logit_diff_model_minus_market": -0.12,
+    "mean_logit_diff_model_minus_market": -0.119,
     "mean_abs_logit_diff": 0.603,
     "corr": 0.985
    },
@@ -232,20 +232,20 @@
     "corr": 0.969
    },
    "top_batter_match": {
-    "n_prices": 562,
-    "mean_model_p": 0.02,
+    "n_prices": 597,
+    "mean_model_p": 0.019,
     "mean_market_p": 0.03,
-    "mean_logit_diff_model_minus_market": -0.12,
-    "mean_abs_logit_diff": 0.916,
-    "corr": 0.661
+    "mean_logit_diff_model_minus_market": -0.134,
+    "mean_abs_logit_diff": 0.922,
+    "corr": 0.669
    },
    "top_bowler_match": {
-    "n_prices": 509,
+    "n_prices": 507,
     "mean_model_p": 0.039,
     "mean_market_p": 0.037,
-    "mean_logit_diff_model_minus_market": -0.037,
-    "mean_abs_logit_diff": 2.028,
-    "corr": -0.108
+    "mean_logit_diff_model_minus_market": -0.019,
+    "mean_abs_logit_diff": 2.003,
+    "corr": -0.106
    }
   }
  },
@@ -1515,7 +1515,19 @@
     "start": "2026-12-04T14:30:00Z"
    }
   ],
-  "LK Hamilton": [
+  "Bonnie Berry": [
+   {
+    "match": "Perth Scorchers (Wom) vs Brisbane Heat (Wom)",
+    "competition": "",
+    "start": "2026-12-03T08:10:00Z"
+   },
+   {
+    "match": "Perth Scorchers vs Brisbane Heat",
+    "competition": " /  / ",
+    "start": "2026-12-03T08:10:00Z"
+   }
+  ],
+  "M Friday": [
    {
     "match": "Perth Scorchers (Wom) vs Brisbane Heat (Wom)",
     "competition": "",
@@ -1529,22 +1541,10 @@
     "start": "2026-12-03T08:10:00Z"
    }
   ],
-  "M Friday": [
+  "LK Hamilton": [
    {
     "match": "Perth Scorchers (Wom) vs Brisbane Heat (Wom)",
     "competition": "",
-    "start": "2026-12-03T08:10:00Z"
-   }
-  ],
-  "Bonnie Berry": [
-   {
-    "match": "Perth Scorchers (Wom) vs Brisbane Heat (Wom)",
-    "competition": "",
-    "start": "2026-12-03T08:10:00Z"
-   },
-   {
-    "match": "Perth Scorchers vs Brisbane Heat",
-    "competition": " /  / ",
     "start": "2026-12-03T08:10:00Z"
    }
   ],
@@ -2048,28 +2048,28 @@
   }
  },
  "log": [
-  "[23:56 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[23:56 IST] history: 24394 matches, last 2026-12-02, players 440727",
-  "[23:59 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1493, 'secs': 0.7}",
-  "[23:59 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.8}",
-  "[23:59 IST] source smarkets: {'status': 'ok', 'rows': 297, 'secs': 2.2}",
-  "[23:59 IST] source feedk: {'status': 'ok', 'rows': 120, 'secs': 11.4, 'events': 4}",
-  "[23:59 IST] source feedl: {'status': 'ok', 'rows': 344, 'secs': 16.6, 'events': 28}",
-  "[23:59 IST] source feedf: {'status': 'ok', 'rows': 124, 'secs': 21.2, 'events': 3}",
-  "[23:59 IST] source feede: {'status': 'ok', 'rows': 188, 'secs': 36.4, 'events': 13}",
-  "[23:59 IST] source feedj: {'status': 'ok', 'rows': 171, 'secs': 47.1, 'events': 4}",
-  "[23:59 IST] source feedh: {'status': 'ok', 'rows': 1148, 'secs': 94.0, 'events': 89}",
-  "[23:59 IST] source feedi: {'status': 'ok', 'rows': 1481, 'secs': 153.6, 'events': 50}",
-  "[23:59 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[23:59 IST] 79 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[23:59 IST] 560 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[23:59 IST] 220 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[23:59 IST] name map: Sharjah Warriors vs Desert Vipers -> Sharjah Warriorz vs Desert Vipers (2026-12-04T14:30:00Z)",
-  "[23:59 IST] name map: Sharjah vs Desert Vipers -> Sharjah Warriorz vs Desert Vipers (2026-12-04T14:30:00Z)",
-  "[23:59 IST] book lines: 456 player lines from 8 source(s)",
-  "[23:59 IST] 340 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[23:59 IST] weather: forecasts for 6 events, 0 failed",
-  "[23:59 IST] prop model: 1051 prop selections modelled, 443 milestone ladder prices anchored to O/U",
-  "[23:59 IST] ledger upsert model: {'upserted': 8, 'skipped_settled': 0}"
+  "[00:03 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[00:03 IST] history: 24394 matches, last 2026-12-02, players 440727",
+  "[00:06 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1493, 'secs': 0.3}",
+  "[00:06 IST] source smarkets: {'status': 'ok', 'rows': 297, 'secs': 1.7}",
+  "[00:06 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.8}",
+  "[00:06 IST] source feedk: {'status': 'ok', 'rows': 120, 'secs': 11.6, 'events': 4}",
+  "[00:06 IST] source feedl: {'status': 'ok', 'rows': 375, 'secs': 15.8, 'events': 28}",
+  "[00:06 IST] source feedf: {'status': 'ok', 'rows': 124, 'secs': 19.9, 'events': 3}",
+  "[00:06 IST] source feede: {'status': 'ok', 'rows': 188, 'secs': 36.1, 'events': 13}",
+  "[00:06 IST] source feedj: {'status': 'ok', 'rows': 171, 'secs': 47.9, 'events': 4}",
+  "[00:06 IST] source feedh: {'status': 'ok', 'rows': 1148, 'secs': 95.3, 'events': 89}",
+  "[00:06 IST] source feedi: {'status': 'ok', 'rows': 1487, 'secs': 133.1, 'events': 49}",
+  "[00:06 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[00:06 IST] 79 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[00:06 IST] 560 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[00:06 IST] 220 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[00:06 IST] name map: Sharjah Warriors vs Desert Vipers -> Sharjah Warriorz vs Desert Vipers (2026-12-04T14:30:00Z)",
+  "[00:06 IST] name map: Sharjah vs Desert Vipers -> Sharjah Warriorz vs Desert Vipers (2026-12-04T14:30:00Z)",
+  "[00:06 IST] book lines: 456 player lines from 8 source(s)",
+  "[00:06 IST] 340 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[00:06 IST] weather: forecasts for 6 events, 0 failed",
+  "[00:06 IST] prop model: 1056 prop selections modelled, 443 milestone ladder prices anchored to O/U",
+  "[00:06 IST] ledger upsert model: {'upserted': 8, 'skipped_settled': 0}"
  ]
 }
