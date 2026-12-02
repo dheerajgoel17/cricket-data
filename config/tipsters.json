@@ -10,7 +10,8 @@
       "tipster_key": "tc_edge",
       "name": "TC Edge",
       "tg_kind": "private",
-      "tg_channel": "-1004459104170"
+      "tg_channel": "-1004459104170",
+      "x_handle": "TradeCric"
     },
     {
       "tipster_key": "x_the_cricket_edge",
@@ -29,12 +30,6 @@
       "name": "Cricket___07",
       "x_handle": "Cricket___07",
       "avatar": "https://unavatar.io/twitter/Cricket___07"
-    },
-    {
-      "tipster_key": "x_tradecric",
-      "name": "TradeCric",
-      "x_handle": "TradeCric",
-      "avatar": "https://unavatar.io/twitter/TradeCric"
     },
     {
       "tipster_key": "x_iamenaam",

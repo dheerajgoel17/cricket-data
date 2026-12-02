@@ -201,7 +201,7 @@ def _payload(
     if url:
         row["url"] = url
     face = avatar or tipster.get("avatar") or ""
-    if not face and source == "twitter":
+    if not face and source == "twitter" and not tipster.get("tg_channel"):  # a Telegram tipster keeps its channel photo
         face = tips_avatar.x_avatar_url(str(tipster.get("x_handle") or tipster.get("twitter") or ""))
     if face:
         row["avatar"] = face

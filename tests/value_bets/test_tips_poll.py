@@ -167,3 +167,14 @@ def test_a_post_without_a_price_takes_its_sides_price_from_the_attached_board(mo
     assert _board_odds(rows, "Total sixes under 17.5", "")[0]["pick"]["odds"] == 1.85
     lay = [{"id": "y", "pick": {"kind": "fancy", "side": "under", "line": 0.5, "action": "lay", "odds": 1.85}}]
     assert _board_odds(lay, "SA A", "https://example.invalid/p.jpg")[0]["pick"]["odds"] == 1.85
+
+
+def test_a_telegram_tipster_with_an_x_handle_keeps_the_channel_photo():
+    from value_bets.tips_poll import _payload
+
+    pick = {"intent": "tip", "kind": "fancy", "market": "match_winner", "side": "over", "line": 0.5, "team": "Australia", "odds": 2.1}
+    both = {"tipster_key": "t", "name": "T", "tg_channel": "-1001", "x_handle": "Example"}
+    x_only = {"tipster_key": "x", "name": "X", "x_handle": "Example"}
+    post = {"source": "twitter", "ext_id": "x:9", "text": "AUS Backed @ 2.1", "posted_at": "2026-11-29T10:49:00Z", "announced_pick": pick}
+    assert "avatar" not in _payload(both, **post)
+    assert _payload(x_only, **post)["avatar"]
