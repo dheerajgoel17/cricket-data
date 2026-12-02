@@ -1,64 +1,4 @@
 {
- "male|Australia|England|2026-12-02|batter_milestone||Aneurin Donald 50+ yes|49.5|over": {
-  "edge": 0.1803,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-11-29T13:37:04.594229+00:00"
- },
- "male|Australia|England|2026-12-02|batter_fours||PD Salt under 2.5|2.5|under": {
-  "edge": 0.058,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-11-29T12:36:59.357473+00:00"
- },
- "male|Australia|England|2026-12-02|batter_fours||Philip Salt under 2.5|2.5|under": {
-  "edge": 0.058,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-11-29T13:37:04.594229+00:00"
- },
- "male|Australia|England|2026-12-02|batter_sixes||Jordan Matthew Cox under 0.5|0.5|under": {
-  "edge": 0.1543,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-01T01:33:07.924581+00:00"
- },
- "male|Australia|England|2026-12-02|batter_fours||Nikhil Chaudhary under 1.5|1.5|under": {
-  "edge": 0.1141,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-01T01:33:07.924581+00:00"
- },
- "male|Australia|England|2026-12-02|batter_sixes||Jake Fraser-McGurk under 0.5|0.5|under": {
-  "edge": 0.1332,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-01T13:34:05.829103+00:00"
- },
- "male|Australia|England|2026-12-02|batter_sixes||Nikhil Chaudhary under 0.5|0.5|under": {
-  "edge": 0.1411,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-01T10:34:01.118209+00:00"
- },
- "male|Australia|England|2026-12-02|batter_sixes||PD Salt under 0.5|0.5|under": {
-  "edge": 0.082,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-01T01:33:07.924581+00:00"
- },
- "male|Australia|England|2026-12-02|batter_sixes||Philip Salt under 0.5|0.5|under": {
-  "edge": 0.082,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-01T01:33:07.924581+00:00"
- },
- "male|Australia|England|2026-12-02|batter_fours||Mitchell Marsh under 2.5|2.5|under": {
-  "edge": 0.0762,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-01T02:58:57.524893+00:00"
- },
- "male|Australia|England|2026-12-02|batter_fours||Jake Fraser-McGurk under 1.5|1.5|under": {
-  "edge": 0.0853,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-01T10:34:01.118209+00:00"
- },
- "male|Australia|England|2026-12-02|batter_sixes||Sam Harper under 0.5|0.5|under": {
-  "edge": 0.0862,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-01T10:34:01.118209+00:00"
- },
  "male|Dubai Capitals|MI Emirates|2026-12-02|batter_runs||MDKJ Perera under 21.5|21.5|under": {
   "edge": 0.0508,
   "start_utc": "2026-12-02T14:30:00Z",
@@ -118,10 +58,5 @@
   "edge": 0.0529,
   "start_utc": "2026-12-02T10:00:00Z",
   "alerted_at": "2026-12-02T01:33:52.028301+00:00"
- },
- "male|Australia|England|2026-12-02|batter_sixes||T Rew under 0.5|0.5|under": {
-  "edge": 0.0928,
-  "start_utc": "2026-12-02T08:15:00Z",
-  "alerted_at": "2026-12-02T07:33:52.053159+00:00"
  }
 }
