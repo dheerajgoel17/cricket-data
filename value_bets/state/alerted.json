@@ -53,5 +53,10 @@
   "edge": 0.053,
   "start_utc": "2026-12-03T08:10:00Z",
   "alerted_at": "2026-12-02T19:34:06.790462+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-03|batter_sixes||Colin Munro under 0.5|0.5|under": {
+  "edge": 0.1095,
+  "start_utc": "2026-12-03T14:30:00Z",
+  "alerted_at": "2026-12-02T19:40:44.684452+00:00"
  }
 }
