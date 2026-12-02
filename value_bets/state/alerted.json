@@ -48,5 +48,10 @@
   "edge": 0.1272,
   "start_utc": "2026-12-03T14:30:00Z",
   "alerted_at": "2026-12-02T17:20:26.011954+00:00"
+ },
+ "female|Brisbane Heat Women|Perth Scorchers Women|2026-12-03|batter_fours||Beth Mooney under 3.5|3.5|under": {
+  "edge": 0.053,
+  "start_utc": "2026-12-03T08:10:00Z",
+  "alerted_at": "2026-12-02T19:34:06.790462+00:00"
  }
 }
