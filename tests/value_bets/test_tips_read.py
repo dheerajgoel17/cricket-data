@@ -306,3 +306,17 @@ def test_a_whole_match_line_the_parser_missed_is_read_from_the_models_plays_with
     pick = tips_read.play_pick(play, post)
     assert (pick["market"], pick["side"], pick["line"], pick["units"], pick["odds"], pick["match_a"], pick["match_b"]) == ("match_total_pship_balls", "under", 46.5, 1.25, 2.0, "Australia", "England")
     assert tips_read.play_pick({**play, "line_text": "50"}, post) is None  # a line the post does not contain
+
+
+def test_the_poll_log_line_says_which_readers_answered_and_what_fell_back(monkeypatch):
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "cloudflare"}, {"name": "groq"}])
+    saved = dict(tips_read._STATE)
+    try:
+        tips_read._STATE.update({"calls": 0, "errors": 0, "skipped": 0, "unverified": 0, "answered": {}, "held": [], "solo": 0, "plays_used": 0})
+        assert tips_read.status_line() == ""  # nothing read: no line
+        tips_read._STATE.update({"calls": 2, "errors": 1, "answered": {"groq": 2}, "solo": 2, "last_error": "cloudflare: HTTPError 429"})
+        line = tips_read.status_line()
+        assert line.startswith("AI READER answered[cloudflare=0 groq=2]") and "one_reader=2" in line and "last_error=cloudflare: HTTPError 429" in line
+    finally:
+        tips_read._STATE.clear()
+        tips_read._STATE.update(saved)
