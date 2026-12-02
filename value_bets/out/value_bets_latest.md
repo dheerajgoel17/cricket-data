@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-02 23:05 IST
+# Cricket value bets - 2026-12-02 23:11 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -11,8 +11,8 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedf**: ok, 124 prices, 3 events
 - **feede**: ok, 188 prices, 13 events
 - **feedj**: ok, 424 prices, 9 events
-- **feedh**: ok, 1148 prices, 87 events
-- **feedi**: ok, 1420 prices, 41 events
+- **feedh**: ok, 1148 prices, 86 events
+- **feedi**: ok, 1420 prices, 50 events
 
 Matches starting in next 168h: **38**, markets priced: **271**, value bets: **10** (new alerts: 0). Min edge 5%.
 
@@ -43,4 +43,4 @@ Matches starting in next 168h: **38**, markets priced: **271**, value bets: **10
 
 Unmatched team names (add to mappings/teams.csv): Abbottabad Region (male), Danube Titans (W) (female), Greytown Cc (male), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (male), Punjab Titans (male), Sohar Smashers (W) (female), Standard Cc (male), Tribhuwan Army Club (male), Young Natalians Cc (male)
 
-Runtime 166.2s. Snapshot: `odds_20261202T173512Z.jsonl.gz`
+Runtime 173.9s. Snapshot: `odds_20261202T174126Z.jsonl.gz`
