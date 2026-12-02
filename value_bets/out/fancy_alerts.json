@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-02T16:46:40Z",
+ "generated_at_utc": "2026-12-02T16:56:02Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -116,9 +116,9 @@
    "hits": 17,
    "played": 29,
    "window": 20,
-   "chance": 0.5363,
-   "edge": 0.3086,
-   "edge_pct": 30.9,
+   "chance": 0.5372,
+   "edge": 0.3108,
+   "edge_pct": 31.1,
    "bat_first": false
   },
   {
@@ -188,6 +188,29 @@
    "chance": 0.457,
    "edge": 0.2888,
    "edge_pct": 28.9,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-05-kuwait-v-canada|overs_1|Canada|0|under",
+   "fixture_id": "2026-12-05-kuwait-v-canada",
+   "match": "Kuwait vs Canada",
+   "format": "ODI",
+   "series": "WC Qualifier Playoff 2026",
+   "start_utc": "2026-12-05T03:15:00Z",
+   "start_ist": "2026-12-05 08:45 IST",
+   "key": "overs_1",
+   "team": "Canada",
+   "inn": 0,
+   "side": "under",
+   "line": 2.5,
+   "best_odds": 2.6,
+   "best_source": "Dafabet",
+   "hits": 11,
+   "played": 20,
+   "window": 20,
+   "chance": 0.4855,
+   "edge": 0.2622,
+   "edge_pct": 26.2,
    "bat_first": false
   },
   {
