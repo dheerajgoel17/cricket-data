@@ -60,6 +60,27 @@ def test_team_resolver_boland_is_the_rocks():
     assert t.resolve("Boland", "male") == t.resolve("Rocks", "male") == "Rocks"
 
 
+def test_australian_state_aliases_join_the_scheduled_first_class_fixture():
+    from value_bets.pipeline import detect_fmt, fixture_for_cluster, resolve_events
+
+    tres = TeamResolver({"male": {"Australia": 150, "New South Wales": 40, "Western Australia": 40, "Tasmania": 45, "South Australia": 45},
+                         "female": {"Australia": 80}})
+    assert tres.resolve("South Australia Redbacks") == "South Australia"
+    assert tres.resolve("Tasmania Tigers") == tres.resolve("Tasmanian Tigers") == "Tasmania"
+    assert tres.resolve("Western Australia Warriors", "female") is None
+
+    start = "2026-12-02T23:30:00Z"
+    book = {"source": "book", "event_id": "1", "gender_hint": "male", "team_a": "New South Wales", "team_b": "Western Australia Warriors", "start_utc": start}
+    clusters, unmatched = resolve_events([book], None, tres)
+    assert unmatched == []
+    cluster = clusters[book["event_key"]]
+    assert cluster["canon"] == ("New South Wales", "Western Australia")
+    cluster["canon_teams"] = list(cluster["canon"])
+    fixture = {"gender": "male", "team_a": "New South Wales", "team_b": "Western Australia", "start_utc": start, "format": "FC"}
+    assert fixture_for_cluster(cluster, [fixture], tres) == fixture
+    assert detect_fmt([], False, fixture["format"], "ODI") == ("MULTI", "fixtures")
+
+
 def test_player_resolver():
     ros = {"India": [("Ishan Kishan", "a1", "2026-10-11", 30), ("Kuldeep Yadav", "a2", "2026-10-11", 40),
                      ("MP Yadav", "a3", "2026-10-11", 10), ("Prince Yadav", "a4", "2026-10-11", 5)],
