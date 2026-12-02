@@ -1412,7 +1412,6 @@ date,match_id,team,player,reason,candidates
 2022-08-27,crex-afg-vs-sl-1st-match-asia-cup-2022-match-updates-FH0,Sri Lanka,Kusal Mendis,ambiguous,PHKD Mendis=08548b13;RTM Mendis=1be67d37;BKG Mendis=5d1e7582
 2022-08-27,crex-afg-vs-sl-1st-match-asia-cup-2022-match-updates-FH0,Sri Lanka,Wanindu Hasaranga,no_candidate,
 2022-10-16,crex-ben-vs-tn-62nd-match-syed-mushtaq-ali-trophy-2022-match-updates-GHE,Tamil Nadu,Abhishek Tanwar,no_candidate,
-2022-10-22,crex-andr-vs-brd-114th-match-syed-mushtaq-ali-trophy-2022-match-updates-GIV,Baroda,Safvan Patel,ambiguous,SD Patel=6d797d07;SK Patel=f93b43dd
 2022-11-01,crex-afg-vs-sl-32nd-match-t20-world-cup-2022-match-updates-CWL,Sri Lanka,Bhanuka Rajapaksa,ambiguous,M Bhanuka=684d21d7;PBB Rajapaksa=6c882e9a
 2022-11-01,crex-afg-vs-sl-32nd-match-t20-world-cup-2022-match-updates-CWL,Sri Lanka,Kusal Mendis,ambiguous,PHKD Mendis=08548b13;RTM Mendis=1be67d37;BKG Mendis=5d1e7582
 2022-11-01,crex-afg-vs-sl-32nd-match-t20-world-cup-2022-match-updates-CWL,Sri Lanka,Lahiru Kumara,no_candidate,
@@ -1521,7 +1520,6 @@ date,match_id,team,player,reason,candidates
 2024-11-25,crex-andr-vs-nagl-32nd-match-syed-mushtaq-ali-trophy-2024-match-updates-PWQ,Andhra,Bodhala Vinay Kumar,no_candidate,
 2024-11-25,crex-andr-vs-nagl-32nd-match-syed-mushtaq-ali-trophy-2024-match-updates-PWQ,Nagaland,Jagadeesha Suchith,no_candidate,
 2024-11-25,crex-andr-vs-nagl-32nd-match-syed-mushtaq-ali-trophy-2024-match-updates-PWQ,Andhra,Mamidi Vamsi Krishna,no_candidate,
-2024-11-25,crex-andr-vs-nagl-32nd-match-syed-mushtaq-ali-trophy-2024-match-updates-PWQ,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2024-11-25,crex-andr-vs-nagl-32nd-match-syed-mushtaq-ali-trophy-2024-match-updates-PWQ,Nagaland,Shamphri Terang,no_candidate,
 2024-11-25,crex-ap-vs-har-29th-match-syed-mushtaq-ali-trophy-2024-match-updates-PWS,Arunachal Pradesh,Aryan Malik,no_candidate,
 2024-11-25,crex-ap-vs-har-29th-match-syed-mushtaq-ali-trophy-2024-match-updates-PWS,Arunachal Pradesh,DP Licha Jhon,no_candidate,
@@ -1567,7 +1565,6 @@ date,match_id,team,player,reason,candidates
 2024-11-27,crex-ker-vs-nagl-40th-t20-syed-mushtaq-ali-trophy-2024-match-updates-PWY,Nagaland,Afzal Hussain Choudhary,no_candidate,
 2024-11-27,crex-ker-vs-nagl-40th-t20-syed-mushtaq-ali-trophy-2024-match-updates-PWY,Nagaland,Jagadeesha Suchith,no_candidate,
 2024-11-27,crex-ker-vs-nagl-40th-t20-syed-mushtaq-ali-trophy-2024-match-updates-PWY,Kerala,Maruthungal Rasheed Ajinas,no_candidate,
-2024-11-27,crex-ker-vs-nagl-40th-t20-syed-mushtaq-ali-trophy-2024-match-updates-PWY,Kerala,NP Basil,no_candidate,
 2024-11-27,crex-ker-vs-nagl-40th-t20-syed-mushtaq-ali-trophy-2024-match-updates-PWY,Nagaland,Shamphri Terang,no_candidate,
 2024-11-29,crex-ap-vs-jhkd-70th-match-syed-mushtaq-ali-trophy-2024-match-updates-R38,Arunachal Pradesh,Aditya Verma,no_candidate,
 2024-11-29,crex-ap-vs-jhkd-70th-match-syed-mushtaq-ali-trophy-2024-match-updates-R38,Arunachal Pradesh,Agnivesh Ayachi,no_candidate,
@@ -1730,7 +1727,6 @@ date,match_id,team,player,reason,candidates
 2025-11-23,crex-dol-vs-lio-28th-match-csa-t20-challenge-2025-match-updates-XDR,Lions,Siya Plaatjie,no_candidate,
 2025-11-23,crex-dol-vs-lio-28th-match-csa-t20-challenge-2025-match-updates-XDR,Lions,Zakwan Patel,no_candidate,
 2025-11-26,crex-andr-vs-asm-16th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WE6,Andhra,Pyla Avinash,no_candidate,
-2025-11-26,crex-andr-vs-asm-16th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WE6,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2025-11-26,crex-ap-vs-mnp-3rd-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIW,Arunachal Pradesh,Farman Khan,no_candidate,
 2025-11-26,crex-ap-vs-mnp-3rd-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIW,Arunachal Pradesh,Kara Hakap,no_candidate,
 2025-11-26,crex-ap-vs-mnp-3rd-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIW,Manipur,Mohammed Mustaque,no_candidate,
@@ -1779,7 +1775,6 @@ date,match_id,team,player,reason,candidates
 2025-11-26,crex-mgly-vs-sikm-2nd-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIV,Meghalaya,Swastic Chettri,no_candidate,
 2025-11-26,crex-miz-vs-nagl-1st-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIU,Mizoram,Codanda Ajit Karthik,no_candidate,
 2025-11-26,crex-miz-vs-nagl-1st-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIU,Nagaland,Ronit More,no_candidate,
-2025-11-26,crex-mum-vs-rlys-5th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WDR,Mumbai,Ayush Mhatre,no_candidate,
 2025-11-26,crex-mum-vs-rlys-5th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WDR,Railways,Duplicate Rahul Sharma,no_candidate,
 2025-11-26,crex-raj-vs-tn-10th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WDZ,Tamil Nadu,Amith Sathvik,no_candidate,
 2025-11-26,crex-raj-vs-tn-10th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WDZ,Tamil Nadu,Shivam Singh,no_candidate,
@@ -1790,7 +1785,6 @@ date,match_id,team,player,reason,candidates
 2025-11-26,crex-saur-vs-tri-6th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WDT,Tripura,Vijay Shankar,no_candidate,
 2025-11-28,crex-andr-vs-odsa-24th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJH,Odisha,Gaurav Choudhary,no_candidate,
 2025-11-28,crex-andr-vs-odsa-24th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJH,Andhra,Pyla Avinash,no_candidate,
-2025-11-28,crex-andr-vs-odsa-24th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJH,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2025-11-28,crex-ap-vs-nagl-6th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIZ,Arunachal Pradesh,Gandhi Ayush,no_candidate,
 2025-11-28,crex-ap-vs-nagl-6th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIZ,Arunachal Pradesh,Jainath Mansingh,no_candidate,
 2025-11-28,crex-ap-vs-nagl-6th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIZ,Arunachal Pradesh,Kara Hakap,no_candidate,
@@ -1834,7 +1828,6 @@ date,match_id,team,player,reason,candidates
 2025-11-28,crex-ker-vs-rlys-20th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJG,Kerala,Ankit Sharma,no_candidate,
 2025-11-28,crex-ker-vs-rlys-20th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJG,Railways,Duplicate Rahul Sharma,no_candidate,
 2025-11-28,crex-ker-vs-rlys-20th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJG,Kerala,Imran Ahammed,no_candidate,
-2025-11-28,crex-ker-vs-rlys-20th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJG,Kerala,Sharafuddeen N M,no_candidate,
 2025-11-28,crex-mgly-vs-mnp-4th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIX,Meghalaya,Aaron Nongrum,no_candidate,
 2025-11-28,crex-mgly-vs-mnp-4th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIX,Meghalaya,Abhishek Gupta,no_candidate,
 2025-11-28,crex-mgly-vs-mnp-4th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIX,Meghalaya,Arpit Bhatewara,no_candidate,
@@ -1847,16 +1840,12 @@ date,match_id,team,player,reason,candidates
 2025-11-28,crex-miz-vs-sikm-5th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIY,Sikkim,K Sai Satwik,no_candidate,
 2025-11-28,crex-miz-vs-sikm-5th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIY,Mizoram,Vanlalhruailuanga,no_candidate,
 2025-11-28,crex-mum-vs-vid-28th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJO,,Angkrish Raghuvanshi,no_candidate,
-2025-11-28,crex-mum-vs-vid-28th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJO,Mumbai,Ayush Mhatre,no_candidate,
-2025-11-28,crex-mum-vs-vid-28th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJO,Vidarbha,Dhruv Shorey,no_candidate,
 2025-11-28,crex-mum-vs-vid-28th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJO,Vidarbha,Shivam Deshmukh,no_candidate,
 2025-11-28,crex-raj-vs-tri-18th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJA,Tripura,Hanuma Vihari,no_candidate,
 2025-11-28,crex-raj-vs-tri-18th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJA,Tripura,Indrajit Pradip Debnath,no_candidate,
 2025-11-28,crex-raj-vs-tri-18th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJA,Tripura,Samrat Sutradhar,no_candidate,
 2025-11-28,crex-raj-vs-tri-18th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJA,Rajasthan,Shubham Shankar Garhwal,no_candidate,
 2025-11-28,crex-raj-vs-tri-18th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJA,Tripura,Vijay Shankar,no_candidate,
-2025-11-30,crex-andr-vs-mum-48th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK5,Mumbai,Ayush Mhatre,no_candidate,
-2025-11-30,crex-andr-vs-mum-48th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK5,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2025-11-30,crex-ap-vs-mgly-8th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ1,Meghalaya,Aaron Nongrum,no_candidate,
 2025-11-30,crex-ap-vs-mgly-8th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ1,Arunachal Pradesh,Amarjeet Sharma,no_candidate,
 2025-11-30,crex-ap-vs-mgly-8th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ1,Meghalaya,Arpit Bhatewara,no_candidate,
@@ -1877,7 +1866,6 @@ date,match_id,team,player,reason,candidates
 2025-11-30,crex-cg-vs-mah-33rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJU,Chandigarh,Rahul Singh,no_candidate,
 2025-11-30,crex-chg-vs-ker-40th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJX,Kerala,Ankit Sharma,no_candidate,
 2025-11-30,crex-chg-vs-ker-40th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJX,Kerala,Imran Ahammed,no_candidate,
-2025-11-30,crex-chg-vs-ker-40th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJX,Kerala,Sharafuddeen N M,no_candidate,
 2025-11-30,crex-chg-vs-ker-40th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJX,Kerala,Vignesh Puthur,no_candidate,
 2025-11-30,crex-del-vs-saur-45th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJZ,Saurashtra,Luckyraj Vaghela,no_candidate,
 2025-11-30,crex-del-vs-saur-45th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJZ,Saurashtra,Parswaraj Rana,no_candidate,
@@ -1897,7 +1885,6 @@ date,match_id,team,player,reason,candidates
 2025-11-30,crex-miz-vs-mnp-7th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ0,Manipur,Ningthoujam Thoiba SIngh,no_candidate,
 2025-11-30,crex-nagl-vs-sikm-9th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ2,Sikkim,Bijay Biharilall Prasad,no_candidate,
 2025-11-30,crex-nagl-vs-sikm-9th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ2,Sikkim,K Sai Satwik,no_candidate,
-2025-11-30,crex-odsa-vs-vid-44th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK4,Vidarbha,Dhruv Shorey,no_candidate,
 2025-11-30,crex-odsa-vs-vid-44th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK4,Vidarbha,Shivam Deshmukh,no_candidate,
 2025-11-30,crex-pdc-vs-ser-43rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK0,Puducherry,Ajay Rohera,no_candidate,
 2025-11-30,crex-pdc-vs-ser-43rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK0,Puducherry,Anand Bais,no_candidate,
@@ -1910,14 +1897,12 @@ date,match_id,team,player,reason,candidates
 2025-11-30,crex-pdc-vs-ser-43rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK0,Services,Vineet Dhankhar,no_candidate,
 2025-11-30,crex-tn-vs-utk-42nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJY,Tamil Nadu,Amith Sathvik,no_candidate,
 2025-12-02,crex-andr-vs-rlys-56th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKD,Railways,Duplicate Rahul Sharma,no_candidate,
-2025-12-02,crex-andr-vs-rlys-56th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKD,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2025-12-02,crex-ap-vs-miz-11th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ4,Arunachal Pradesh,Aditya Verma,no_candidate,
 2025-12-02,crex-ap-vs-miz-11th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ4,Mizoram,Codanda Ajit Karthik,no_candidate,
 2025-12-02,crex-ap-vs-miz-11th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ4,Arunachal Pradesh,Harish Kumar,no_candidate,
 2025-12-02,crex-ap-vs-miz-11th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ4,Arunachal Pradesh,TNR Mohith,no_candidate,
 2025-12-02,crex-ap-vs-miz-11th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ4,,Vanlalhruailuanga,no_candidate,
 2025-12-02,crex-ap-vs-miz-11th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ4,Arunachal Pradesh,Yash Arora,no_candidate,
-2025-12-02,crex-asm-vs-mum-60th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKK,Mumbai,Ayush Mhatre,no_candidate,
 2025-12-02,crex-asm-vs-mum-60th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKK,Assam,Sadak Anwar Hussain,no_candidate,
 2025-12-02,crex-ben-vs-hp-59th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKG,,Mayank Dagar,no_candidate,
 2025-12-02,crex-bihr-vs-mah-55th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKB,Maharashtra,Jalaj Saxena,no_candidate,
@@ -1956,9 +1941,7 @@ date,match_id,team,player,reason,candidates
 2025-12-02,crex-jhkd-vs-saur-58th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKE,Jharkhand,Vikas Kumar,no_candidate,
 2025-12-02,crex-kar-vs-tn-50th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK6,Tamil Nadu,Amith Sathvik,no_candidate,
 2025-12-02,crex-ker-vs-vid-64th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKL,Kerala,Ankit Sharma,no_candidate,
-2025-12-02,crex-ker-vs-vid-64th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKL,Vidarbha,Dhruv Shorey,no_candidate,
 2025-12-02,crex-ker-vs-vid-64th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKL,Kerala,Imran Ahammed,no_candidate,
-2025-12-02,crex-ker-vs-vid-64th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKL,Kerala,Sharafuddeen N M,no_candidate,
 2025-12-02,crex-ker-vs-vid-64th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKL,Vidarbha,Shivam Deshmukh,no_candidate,
 2025-12-02,crex-ker-vs-vid-64th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKL,Kerala,Vignesh Puthur,no_candidate,
 2025-12-02,crex-mgly-vs-nagl-10th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ3,Meghalaya,Aaron Nongrum,no_candidate,
@@ -1976,7 +1959,6 @@ date,match_id,team,player,reason,candidates
 2025-12-04,crex-andr-vs-chg-76th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL0,Chhattisgarh,Mayank Verma,no_candidate,
 2025-12-04,crex-andr-vs-chg-76th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL0,,Prateek Yadav,ambiguous,SA Yadav=271f83cd;J Yadav=81049310
 2025-12-04,crex-andr-vs-chg-76th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL0,Andhra,Pyla Avinash,no_candidate,
-2025-12-04,crex-andr-vs-chg-76th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL0,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2025-12-04,crex-ap-vs-sikm-13th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ6,Arunachal Pradesh,Aditya Verma,no_candidate,
 2025-12-04,crex-ap-vs-sikm-13th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ6,Arunachal Pradesh,Anshuman,no_candidate,
 2025-12-04,crex-ap-vs-sikm-13th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ6,Sikkim,Bijay Biharilall Prasad,no_candidate,
@@ -1984,7 +1966,6 @@ date,match_id,team,player,reason,candidates
 2025-12-04,crex-ap-vs-sikm-13th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ6,Sikkim,K Sai Satwik,no_candidate,
 2025-12-04,crex-ap-vs-sikm-13th-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WJ6,Arunachal Pradesh,TNR Mohith,no_candidate,
 2025-12-04,crex-asm-vs-vid-72nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKT,,Denish Das,no_candidate,
-2025-12-04,crex-asm-vs-vid-72nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKT,Vidarbha,Dhruv Shorey,no_candidate,
 2025-12-04,crex-asm-vs-vid-72nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKT,Vidarbha,Shivam Deshmukh,no_candidate,
 2025-12-04,crex-ben-vs-ser-70th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKP,Services,Gaurav Kochar,no_candidate,
 2025-12-04,crex-ben-vs-ser-70th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKP,Services,Mohit Rathee,no_candidate,
@@ -2006,9 +1987,7 @@ date,match_id,team,player,reason,candidates
 2025-12-04,crex-jhkd-vs-utk-69th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKN,Jharkhand,Amit Kumar,no_candidate,
 2025-12-04,crex-jhkd-vs-utk-69th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKN,Uttarakhand,Naveen Kumar Singh,no_candidate,
 2025-12-04,crex-jhkd-vs-utk-69th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKN,Jharkhand,Vikas Kumar,no_candidate,
-2025-12-04,crex-ker-vs-mum-68th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKS,Mumbai,Ayush Mhatre,no_candidate,
 2025-12-04,crex-ker-vs-mum-68th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKS,,Imran Ahammed,no_candidate,
-2025-12-04,crex-ker-vs-mum-68th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKS,Kerala,Sharafuddeen N M,no_candidate,
 2025-12-04,crex-ker-vs-mum-68th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKS,Kerala,Vignesh Puthur,no_candidate,
 2025-12-04,crex-mah-vs-mp-79th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKZ,Maharashtra,Jalaj Saxena,no_candidate,
 2025-12-04,crex-mah-vs-mp-79th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKZ,Maharashtra,Niraj Joshi,no_candidate,
@@ -2038,8 +2017,6 @@ date,match_id,team,player,reason,candidates
 2025-12-06,crex-andr-vs-ker-92nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLG,Kerala,Biju Narayanan,no_candidate,
 2025-12-06,crex-andr-vs-ker-92nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLG,Kerala,Krishna Prasad,no_candidate,
 2025-12-06,crex-andr-vs-ker-92nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLG,Andhra,Pyla Avinash,no_candidate,
-2025-12-06,crex-andr-vs-ker-92nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLG,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
-2025-12-06,crex-andr-vs-ker-92nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLG,Kerala,Sharafuddeen N M,no_candidate,
 2025-12-06,crex-andr-vs-ker-92nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLG,Kerala,Vignesh Puthur,no_candidate,
 2025-12-06,crex-asm-vs-odsa-84th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL8,Odisha,Anil Parida,no_candidate,
 2025-12-06,crex-asm-vs-odsa-84th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL8,Odisha,Gaurav Choudhary,no_candidate,
@@ -2059,7 +2036,6 @@ date,match_id,team,player,reason,candidates
 2025-12-06,crex-cg-vs-mp-81st-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL6,Chandigarh,Rahul Singh,no_candidate,
 2025-12-06,crex-chg-vs-mum-88th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL9,Chhattisgarh,Aditya Sarwate,no_candidate,
 2025-12-06,crex-chg-vs-mum-88th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL9,Chhattisgarh,Amit Kumar Yadav,no_candidate,
-2025-12-06,crex-chg-vs-mum-88th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL9,Mumbai,Ayush Mhatre,no_candidate,
 2025-12-06,crex-chg-vs-mum-88th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL9,Chhattisgarh,Mayank Verma,no_candidate,
 2025-12-06,crex-chg-vs-mum-88th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL9,Chhattisgarh,Mayank Yadav -I,no_candidate,
 2025-12-06,crex-del-vs-raj-90th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLA,Rajasthan,Shubham Shankar Garhwal,no_candidate,
@@ -2087,14 +2063,12 @@ date,match_id,team,player,reason,candidates
 2025-12-06,crex-pun-vs-ser-94th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLD,,Uday Saharan,no_candidate,
 2025-12-06,crex-pun-vs-ser-94th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLD,Services,Vineet Dhankhar,no_candidate,
 2025-12-06,crex-pun-vs-ser-94th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLD,Punjab,Vishwanath Pratap Singh,no_candidate,
-2025-12-06,crex-rlys-vs-vid-96th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLH,Vidarbha,Dhruv Shorey,no_candidate,
 2025-12-06,crex-rlys-vs-vid-96th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLH,Vidarbha,Shivam Deshmukh,no_candidate,
 2025-12-06,crex-tri-vs-utk-93rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLB,Tripura,Arjun Kshitish Debnath,no_candidate,
 2025-12-06,crex-tri-vs-utk-93rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLB,Tripura,Hanuma Vihari,no_candidate,
 2025-12-06,crex-tri-vs-utk-93rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLB,Uttarakhand,Rahul Raj Namala,no_candidate,
 2025-12-06,crex-tri-vs-utk-93rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLB,Tripura,Tejasvi Jaiswal,no_candidate,
 2025-12-06,crex-tri-vs-utk-93rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLB,Tripura,Vijay Shankar,no_candidate,
-2025-12-08,crex-andr-vs-vid-100th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLO,Vidarbha,Dhruv Shorey,no_candidate,
 2025-12-08,crex-andr-vs-vid-100th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLO,Andhra,Pyla Avinash,no_candidate,
 2025-12-08,crex-andr-vs-vid-100th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLO,Vidarbha,Shivam Deshmukh,no_candidate,
 2025-12-08,crex-andr-vs-vid-100th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLO,,Varun Bisht,no_candidate,
@@ -2102,7 +2076,6 @@ date,match_id,team,player,reason,candidates
 2025-12-08,crex-asm-vs-ker-104th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLP,Kerala,Imran Ahammed,no_candidate,
 2025-12-08,crex-asm-vs-ker-104th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLP,Kerala,Krishna Prasad,no_candidate,
 2025-12-08,crex-asm-vs-ker-104th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLP,Assam,Sadak Anwar Hussain,no_candidate,
-2025-12-08,crex-asm-vs-ker-104th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLP,Kerala,Sharafuddeen N M,no_candidate,
 2025-12-08,crex-ben-vs-har-102nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLL,Haryana,Ashish Siwach,no_candidate,
 2025-12-08,crex-ben-vs-har-102nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLL,Haryana,Ishant Bhardwaj,no_candidate,
 2025-12-08,crex-ben-vs-har-102nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLL,,Shreyan Swarup Chakraborty,no_candidate,
@@ -2111,7 +2084,6 @@ date,match_id,team,player,reason,candidates
 2025-12-08,crex-brd-vs-ser-99th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLK,Services,Abhishek Tiwari,no_candidate,
 2025-12-08,crex-brd-vs-ser-99th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLK,Services,Avinash,no_candidate,
 2025-12-08,crex-brd-vs-ser-99th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLK,Services,Mohit Rathee,no_candidate,
-2025-12-08,crex-brd-vs-ser-99th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLK,Baroda,Safvan Patel,ambiguous,SD Patel=6d797d07;SK Patel=f93b43dd
 2025-12-08,crex-brd-vs-ser-99th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLK,Services,Sandeep Nishad,no_candidate,
 2025-12-08,crex-brd-vs-ser-99th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLK,Services,Vineet Dhankhar,no_candidate,
 2025-12-08,crex-cg-vs-hyd-103rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLN,Hyderabad,Ashish Srivastav,no_candidate,
@@ -2139,7 +2111,6 @@ date,match_id,team,player,reason,candidates
 2025-12-08,crex-hp-vs-pdc-110th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLT,Puducherry,Sidak Singh,no_candidate,
 2025-12-08,crex-hp-vs-pdc-110th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLT,Puducherry,Vijai Raja,no_candidate,
 2025-12-08,crex-jhkd-vs-raj-101st-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLJ,Jharkhand,Amit Kumar,no_candidate,
-2025-12-08,crex-jhkd-vs-raj-101st-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLJ,Rajasthan,Kukna Ajay Singh,no_candidate,
 2025-12-08,crex-jhkd-vs-raj-101st-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLJ,Rajasthan,Ram Mohan Chouhan,no_candidate,
 2025-12-08,crex-jhkd-vs-raj-101st-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLJ,Jharkhand,Vikas Kumar,no_candidate,
 2025-12-08,crex-jk-vs-mp-111th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLV,Jammu and Kashmir,Murugan Ashwin,no_candidate,
@@ -2153,7 +2124,6 @@ date,match_id,team,player,reason,candidates
 2025-12-08,crex-saur-vs-tn-109th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLR,Tamil Nadu,Esakkimuthu A,no_candidate,
 2025-12-08,crex-saur-vs-tn-109th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLR,Tamil Nadu,Shivam Singh,no_candidate,
 2025-12-12,crex-andr-vs-mp-113th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK3,Andhra,Pyla Avinash,no_candidate,
-2025-12-12,crex-andr-vs-mp-113th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK3,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2025-12-12,crex-har-vs-raj-114th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK4,Haryana,Ashish Siwach,no_candidate,
 2025-12-12,crex-har-vs-raj-114th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK4,Haryana,Ishant Bhardwaj,no_candidate,
 2025-12-12,crex-har-vs-raj-114th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK4,Rajasthan,Shubham Shankar Garhwal,no_candidate,
@@ -2168,7 +2138,6 @@ date,match_id,team,player,reason,candidates
 2025-12-14,crex-andr-vs-pun-118th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK8,Punjab,Ayush Goyal,no_candidate,
 2025-12-14,crex-andr-vs-pun-118th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK8,Punjab,Harnoor Singh,no_candidate,
 2025-12-14,crex-andr-vs-pun-118th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK8,Andhra,Pyla Avinash,no_candidate,
-2025-12-14,crex-andr-vs-pun-118th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK8,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2025-12-14,crex-har-vs-mum-117th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK7,Haryana,Ashish Siwach,no_candidate,
 2025-12-14,crex-har-vs-mum-117th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK7,Haryana,Ishant Bhardwaj,no_candidate,
 2025-12-14,crex-hyd-vs-raj-119th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YK9,Hyderabad,Duplicate Chama Milind,no_candidate,
@@ -2179,7 +2148,6 @@ date,match_id,team,player,reason,candidates
 2025-12-14,crex-jhkd-vs-mp-120th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YKA,Jharkhand,Saurabh Shekhar,no_candidate,
 2025-12-14,crex-jhkd-vs-mp-120th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YKA,Jharkhand,Vikas Kumar,no_candidate,
 2025-12-16,crex-andr-vs-jhkd-123rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YKD,Andhra,Pyla Avinash,no_candidate,
-2025-12-16,crex-andr-vs-jhkd-123rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YKD,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2025-12-16,crex-andr-vs-jhkd-123rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YKD,Jharkhand,Saurabh Shekhar,no_candidate,
 2025-12-16,crex-andr-vs-jhkd-123rd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YKD,Jharkhand,Vikas Kumar,no_candidate,
 2025-12-16,crex-har-vs-hyd-124th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-YKE,Haryana,Ashish Siwach,no_candidate,
@@ -2314,7 +2282,6 @@ date,match_id,team,player,reason,candidates
 2026-10-18,crex-ker-vs-odsa-21st-first-class-ranji-trophy-elite-2026-27-match-updates-146W,Kerala,Aditya Sarwate,no_candidate,
 2026-10-18,crex-ker-vs-odsa-21st-first-class-ranji-trophy-elite-2026-27-match-updates-146W,Odisha,Om T Munde,no_candidate,
 2026-10-18,crex-ker-vs-odsa-21st-first-class-ranji-trophy-elite-2026-27-match-updates-146W,,Varun Nayanar,no_candidate,
-2026-10-18,crex-ker-vs-odsa-21st-first-class-ranji-trophy-elite-2026-27-match-updates-146W,Kerala,Vyshak Chandran,no_candidate,
 2026-10-18,crex-kng-vs-sa-e-42nd-t20-csa-pro-t20-cup-2026-match-updates-14JE,,Jacques Snyman,no_candidate,
 2026-10-18,crex-kng-vs-sa-e-42nd-t20-csa-pro-t20-cup-2026-match-updates-14JE,Knights,Ross Boast,no_candidate,
 2026-10-18,crex-lio-vs-nch-43rd-t20-csa-pro-t20-cup-2026-match-updates-14JF,Lions,Jacob Basson,no_candidate,
@@ -2409,14 +2376,11 @@ date,match_id,team,player,reason,candidates
 2026-11-02,crex-guj-vs-ker-53rd-first-class-ranji-trophy-elite-2026-27-match-updates-147O,Kerala,Aditya Sarwate,no_candidate,
 2026-11-02,crex-guj-vs-ker-53rd-first-class-ranji-trophy-elite-2026-27-match-updates-147O,Gujarat,Jaymeet Patel,ambiguous,AR Patel=2e171977;RV Patel=60500956;HP Patel=8254ea06;SN Patel=f0f0f668;HV Patel=f986ca1a
 2026-11-02,crex-guj-vs-ker-53rd-first-class-ranji-trophy-elite-2026-27-match-updates-147O,Gujarat,Manan Hingrajia,no_candidate,
-2026-11-02,crex-guj-vs-ker-53rd-first-class-ranji-trophy-elite-2026-27-match-updates-147O,Kerala,NP Basil,no_candidate,
 2026-11-02,crex-guj-vs-ker-53rd-first-class-ranji-trophy-elite-2026-27-match-updates-147O,,Priyesh Patel,ambiguous,AR Patel=2e171977;RV Patel=60500956;SJ Patel=6a091f62;SB Patel=b24e0ffd;AY Patel=fbd4f01f
 2026-11-02,crex-guj-vs-ker-53rd-first-class-ranji-trophy-elite-2026-27-match-updates-147O,Gujarat,Siddharth Desai,no_candidate,
 2026-11-02,crex-guj-vs-ker-53rd-first-class-ranji-trophy-elite-2026-27-match-updates-147O,Gujarat,Vedant Trivedi,no_candidate,
-2026-11-02,crex-guj-vs-ker-53rd-first-class-ranji-trophy-elite-2026-27-match-updates-147O,Kerala,Vyshak Chandran,no_candidate,
 2026-11-02,crex-hp-vs-raj-56th-first-class-ranji-trophy-elite-2026-27-match-updates-147S,Himachal Pradesh,Abhishek Kumar,no_candidate,
 2026-11-02,crex-hp-vs-raj-56th-first-class-ranji-trophy-elite-2026-27-match-updates-147S,Rajasthan,Danish Bhambhoo,no_candidate,
-2026-11-02,crex-hp-vs-raj-56th-first-class-ranji-trophy-elite-2026-27-match-updates-147S,Rajasthan,Kukna Ajay Singh,no_candidate,
 2026-11-02,crex-hp-vs-raj-56th-first-class-ranji-trophy-elite-2026-27-match-updates-147S,Himachal Pradesh,Mukul Negi,no_candidate,
 2026-11-02,crex-hp-vs-raj-56th-first-class-ranji-trophy-elite-2026-27-match-updates-147S,Rajasthan,Sachin Yadav,no_candidate,
 2026-11-02,crex-hp-vs-raj-56th-first-class-ranji-trophy-elite-2026-27-match-updates-147S,Rajasthan,Vishal Harsh,no_candidate,
@@ -2523,7 +2487,6 @@ date,match_id,team,player,reason,candidates
 2026-11-14,crex-ker-vs-mp-14th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YB,Kerala,Biju Narayanan,no_candidate,
 2026-11-14,crex-ker-vs-mp-14th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YB,Kerala,Imran Ahammed,no_candidate,
 2026-11-14,crex-ker-vs-mp-14th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YB,Kerala,Karthik B Nair,no_candidate,
-2026-11-14,crex-ker-vs-mp-14th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YB,Kerala,Nikhil M,no_candidate,
 2026-11-14,crex-lio-vs-war-final-csa-pro-t20-cup-2026-match-updates-151A,Warriors,Matthew Boast,no_candidate,
 2026-11-14,crex-lio-vs-war-final-csa-pro-t20-cup-2026-match-updates-151A,,Modiri Litheko,no_candidate,
 2026-11-14,crex-lio-vs-war-final-csa-pro-t20-cup-2026-match-updates-151A,Lions,Siya Plaatjie,no_candidate,
@@ -2543,16 +2506,12 @@ date,match_id,team,player,reason,candidates
 2026-11-16,crex-ker-vs-mah-30th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YR,Kerala,Biju Narayanan,no_candidate,
 2026-11-16,crex-ker-vs-mah-30th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YR,Kerala,Imran Ahammed,no_candidate,
 2026-11-16,crex-ker-vs-mah-30th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YR,Kerala,Karthik B Nair,no_candidate,
-2026-11-16,crex-ker-vs-mah-30th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YR,Kerala,Nikhil M,no_candidate,
 2026-11-16,crex-mls-w-vs-syt-w-24th-t20-womens-big-bash-league-2026-match-updates-12XR,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-11-16,crex-sl-w-vs-uae-w-16th-t20i-womens-emerging-nations-trophy-2026-match-updates-151Q,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
 2026-11-16,crex-sl-w-vs-uae-w-16th-t20i-womens-emerging-nations-trophy-2026-match-updates-151Q,Sri Lanka Women,Nimasha Madushani,no_candidate,
 2026-11-18,crex-andr-vs-ker-34th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YW,Kerala,Biju Narayanan,no_candidate,
 2026-11-18,crex-andr-vs-ker-34th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YW,Kerala,Govind Pai,no_candidate,
-2026-11-18,crex-andr-vs-ker-34th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YW,Andhra,K S Narasimha Raju,no_candidate,
 2026-11-18,crex-andr-vs-ker-34th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YW,Kerala,Karthik B Nair,no_candidate,
-2026-11-18,crex-andr-vs-ker-34th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YW,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
-2026-11-18,crex-andr-vs-ker-34th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YW,Kerala,Sharafuddeen N M,no_candidate,
 2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Ganesh Gautam,no_candidate,
 2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Jahandad Khan,no_candidate,
 2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Sahan Arachchige,no_candidate,
@@ -2577,10 +2536,7 @@ date,match_id,team,player,reason,candidates
 2026-11-21,crex-hk-vs-sl-a-5th-one-day-mens-asia-cup-rising-stars-2026-match-updates-150W,Hong Kong,Abdul Samad Khan,no_candidate,
 2026-11-22,crex-bl-vs-rg-6th-t10-italia-t10-league-2026-match-updates-157I,,Yuvraj Samra,no_candidate,
 2026-11-22,crex-guj-vs-vid-65th-match-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZT,Gujarat,Harshal Patel,ambiguous,HP Patel=8254ea06;HV Patel=f986ca1a
-2026-11-22,crex-guj-vs-vid-65th-match-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZT,Vidarbha,Saurabh Dubey,ambiguous,SR Dubey=11061889;SB Dubey=6b2ff18f
-2026-11-22,crex-guj-vs-vid-65th-match-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZT,Vidarbha,Shubham Dubey,ambiguous,SR Dubey=11061889;SB Dubey=6b2ff18f
 2026-11-22,crex-ker-vs-pdc-70th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZV,Kerala,Karthik B Nair,no_candidate,
-2026-11-22,crex-ker-vs-pdc-70th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZV,Kerala,Sharafuddeen N M,no_candidate,
 2026-11-22,crex-ker-vs-pdc-70th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZV,Kerala,Vignesh Puthur,no_candidate,
 2026-11-22,crex-ned-w-vs-sl-w-24th-t20i-womens-emerging-nations-trophy-2026-match-updates-151Y,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
 2026-11-22,crex-ned-w-vs-sl-w-24th-t20i-womens-emerging-nations-trophy-2026-match-updates-151Y,Sri Lanka Women,Nimasha Madushani,no_candidate,
@@ -2592,8 +2548,6 @@ date,match_id,team,player,reason,candidates
 2026-11-23,crex-pak-w-vs-sl-w-27th-t20i-womens-emerging-nations-trophy-2026-match-updates-1521,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
 2026-11-23,crex-pak-w-vs-sl-w-27th-t20i-womens-emerging-nations-trophy-2026-match-updates-1521,Pakistan Women,Omaima Sohail,no_candidate,
 2026-11-24,crex-asm-vs-ker-82nd-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1408,Kerala,Karthik B Nair,no_candidate,
-2026-11-24,crex-asm-vs-ker-82nd-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1408,Kerala,Sharafuddeen N M,no_candidate,
-2026-11-24,crex-asm-vs-ker-82nd-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1408,Kerala,Vyshak Chandran,no_candidate,
 2026-11-24,crex-nep-vs-pak-a-12th-one-day-mens-asia-cup-rising-stars-2026-match-updates-1513,Nepal,Abhishesh Gautam,no_candidate,
 2026-11-25,crex-ire-w-vs-sl-w-final-womens-emerging-nations-trophy-2026-match-updates-1524,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
 2026-11-25,crex-ire-w-vs-sl-w-final-womens-emerging-nations-trophy-2026-match-updates-1524,Sri Lanka Women,Nimasha Madushani,no_candidate,
@@ -2604,7 +2558,6 @@ date,match_id,team,player,reason,candidates
 2026-11-26,crex-asm-vs-tri-110th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140Z,Tripura,Saptajit Ritesh Das,no_candidate,
 2026-11-26,crex-ben-vs-raj-104th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140T,Bengal,Aditya Purohit,no_candidate,
 2026-11-26,crex-ben-vs-raj-104th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140T,Bengal,Shashank Singh,no_candidate,
-2026-11-26,crex-bihr-vs-pun-108th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140V,Punjab,Jasan Jindal,no_candidate,
 2026-11-26,crex-del-vs-rlys-103rd-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140S,,Keshav Dabas,no_candidate,
 2026-11-26,crex-dol-vs-war-15th-first-class-csa-4-day-series-division-1-2026-27-match-updates-1580,Warriors,Jade Smith,no_candidate,
 2026-11-26,crex-dol-vs-war-15th-first-class-csa-4-day-series-division-1-2026-27-match-updates-1580,Dolphins,Joshua Richards,no_candidate,
@@ -2619,8 +2572,6 @@ date,match_id,team,player,reason,candidates
 2026-11-26,crex-har-vs-jk-100th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140N,,Yawer Hassan Khan,no_candidate,
 2026-11-26,crex-hp-vs-ker-102nd-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140R,Kerala,Karthik B Nair,no_candidate,
 2026-11-26,crex-hp-vs-ker-102nd-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140R,,Rahul Chauhan,ambiguous,KL Rahul=b17e2f24;YS Chauhan=fb3233d4
-2026-11-26,crex-hp-vs-ker-102nd-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140R,Kerala,Sharafuddeen N M,no_candidate,
-2026-11-26,crex-hp-vs-ker-102nd-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-140R,Kerala,Vyshak Chandran,no_candidate,
 2026-11-26,crex-miz-vs-up-112th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1411,Uttar Pradesh,Aranav Baliyan,no_candidate,
 2026-11-26,crex-miz-vs-up-112th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1411,Uttar Pradesh,Kartik Yadav,no_candidate,
 2026-11-26,crex-miz-vs-up-112th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1411,Mizoram,Marty Lalrinhlua,no_candidate,
@@ -2669,15 +2620,7 @@ date,match_id,team,player,reason,candidates
 2026-11-30,crex-adkr-vs-mie-13th-t20-international-league-t20-2026-match-updates-14S3,Abu Dhabi Knight Riders,Finn Allen,ambiguous,FA Allen=b52ffbbd;FH Allen=bf74b130
 2026-11-30,crex-adkr-vs-mie-13th-t20-international-league-t20-2026-match-updates-14S3,MI Emirates,Kyle Mayers,no_candidate,
 2026-11-30,crex-adkr-vs-mie-13th-t20-international-league-t20-2026-match-updates-14S3,,Qais Ahmad,no_candidate,
-2026-11-30,crex-andr-vs-mum-115th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1414,Andhra,K S Narasimha Raju,no_candidate,
-2026-11-30,crex-andr-vs-mum-115th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1414,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
-2026-11-30,crex-brd-vs-del-116th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1415,Baroda,Safvan Patel,ambiguous,SD Patel=6d797d07;SK Patel=f93b43dd
 2026-11-30,crex-ker-vs-vid-114th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1413,Kerala,Karthik B Nair,no_candidate,
-2026-11-30,crex-ker-vs-vid-114th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1413,Kerala,NP Basil,no_candidate,
-2026-11-30,crex-ker-vs-vid-114th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1413,Vidarbha,Saurabh Dubey,ambiguous,SR Dubey=11061889;SB Dubey=6b2ff18f
-2026-11-30,crex-ker-vs-vid-114th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1413,Vidarbha,Shubham Dubey,ambiguous,SR Dubey=11061889;SB Dubey=6b2ff18f
-2026-11-30,crex-ker-vs-vid-114th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1413,Kerala,Vyshak Chandran,no_candidate,
-2026-11-30,crex-pun-vs-raj-113th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1412,Rajasthan,Kukna Ajay Singh,no_candidate,
 2026-12-01,crex-gg-vs-sw-14th-t20-international-league-t20-2026-match-updates-14S4,Sharjah Warriorz,Farhan Khan,no_candidate,
 2026-12-01,crex-gg-vs-sw-14th-t20-international-league-t20-2026-match-updates-14S4,Sharjah Warriorz,Harshit Kaushik,no_candidate,
 2026-12-01,crex-gg-vs-sw-14th-t20-international-league-t20-2026-match-updates-14S4,Sharjah Warriorz,Logan van Beek,no_candidate,
@@ -2686,10 +2629,6 @@ date,match_id,team,player,reason,candidates
 2026-12-02,crex-adkr-vs-dv-15th-t20-international-league-t20-2026-match-updates-14S5,Abu Dhabi Knight Riders,Finn Allen,ambiguous,FA Allen=b52ffbbd;FH Allen=bf74b130
 2026-12-02,crex-adkr-vs-dv-15th-t20-international-league-t20-2026-match-updates-14S5,Abu Dhabi Knight Riders,Qais Ahmad,no_candidate,
 2026-12-02,crex-adkr-vs-dv-15th-t20-international-league-t20-2026-match-updates-14S5,Abu Dhabi Knight Riders,Tahir Zaman,no_candidate,
-2026-12-02,crex-andr-vs-raj-118th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1417,Andhra,K S Narasimha Raju,no_candidate,
-2026-12-02,crex-andr-vs-raj-118th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1417,Rajasthan,Kukna Ajay Singh,no_candidate,
-2026-12-02,crex-andr-vs-raj-118th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1417,Andhra,Satyanarayana Raju,ambiguous,PVSN Raju=c27b5a0e;KSN Raju=d32b772a
 2026-12-02,crex-aus-vs-eng-5th-t20i-england-tour-of-australia-2026-match-updates-11BS,England,Asa Mark Tribe,no_candidate,
 2026-12-02,crex-brd-vs-ker-117th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1416,Kerala,Karthik B Nair,no_candidate,
-2026-12-02,crex-brd-vs-ker-117th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1416,Baroda,Safvan Patel,ambiguous,SD Patel=6d797d07;SK Patel=f93b43dd
-2026-12-02,crex-brd-vs-ker-117th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1416,Kerala,Sharafuddeen N M,no_candidate,
+2026-12-02,crex-mum-vs-pun-120th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1419,,Vishwanath Pratap Singh,no_candidate,
