@@ -1,10 +1,10 @@
--- Reviewed November plays for TC Edge's public X account. Four entries supplied
+-- Reviewed November plays for The Cricket Edge's public X account. Four entries supplied
 -- with dates only have manual IDs and link to the profile. The 1.50 England
 -- market update is evidence for the trade, without a confirmed hedge.
 begin;
 
 insert into public.tipsters (tipster_key, name, sources, avatar, url)
-values ('tc_edge', 'TC Edge', array['twitter'],
+values ('x_the_cricket_edge', 'The Cricket Edge', array['twitter'],
         'https://pbs.twimg.com/profile_images/2111781996196446208/kLspLsOe_400x400.jpg',
         'https://x.com/TheCricEdge0')
 on conflict (tipster_key) do update
@@ -20,7 +20,7 @@ insert into public.tips (
 )
 select id, posted_at::timestamptz, text, url, match_a, match_b, kind, side, line,
        player_name, stat, team, market, odds, action, units, liability_u, status,
-       result_value, pnl_u, 'twitter', 'tc_edge', 'TC Edge',
+       result_value, pnl_u, 'twitter', 'x_the_cricket_edge', 'The Cricket Edge',
        case when match_a <> '' and match_b <> '' then match_a || ' vs ' || match_b else '' end,
        '2026-12-02 00:00:00+00'
 from (values
@@ -62,6 +62,11 @@ from (values
   id, posted_at, text, url, match_a, match_b, kind, side, line, player_name, stat,
   team, market, odds, action, units, liability_u, status, result_value, pnl_u
 )
-on conflict (id) do nothing;
+on conflict (id) do update
+set tipster_key = excluded.tipster_key,
+    tipster_name = excluded.tipster_name
+where tips.tipster_key = 'tc_edge'
+  and tips.source = excluded.source
+  and tips.url = excluded.url;
 
 commit;

@@ -1,4 +1,4 @@
--- Five reviewed TC Edge plays from December 1–2. The WBBL match-winner bet
+-- Five reviewed The Cricket Edge plays from December 1–2. The WBBL match-winner bet
 -- voids on a regulation tie, and the Usman Tariq prop voids because he was not in the XI.
 begin;
 
@@ -9,7 +9,7 @@ insert into public.tips (
 )
 select id, posted_at::timestamptz, text, url, match_a, match_b, kind, side, line,
        player_name, stat, team, market, odds, action, units, liability_u::double precision, status,
-       result_value, pnl_u, 'twitter', 'tc_edge', 'TC Edge',
+       result_value, pnl_u, 'twitter', 'x_the_cricket_edge', 'The Cricket Edge',
        case when match_a <> '' and match_b <> '' then match_a || ' vs ' || match_b else '' end,
        current_timestamp
 from (values
@@ -22,6 +22,11 @@ from (values
   id, posted_at, text, url, match_a, match_b, kind, side, line, player_name, stat,
   team, market, odds, action, units, liability_u, status, result_value, pnl_u
 )
-on conflict (id) do nothing;
+on conflict (id) do update
+set tipster_key = excluded.tipster_key,
+    tipster_name = excluded.tipster_name
+where tips.tipster_key = 'tc_edge'
+  and tips.source = excluded.source
+  and tips.url = excluded.url;
 
 commit;

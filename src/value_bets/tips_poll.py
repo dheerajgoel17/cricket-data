@@ -200,7 +200,7 @@ def _payload(
     }
     if url:
         row["url"] = url
-    face = tipster.get("avatar") or avatar or ""
+    face = avatar or tipster.get("avatar") or ""
     if not face and source == "twitter":
         face = tips_avatar.x_avatar_url(str(tipster.get("x_handle") or tipster.get("twitter") or ""))
     if face:
