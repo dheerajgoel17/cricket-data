@@ -160,13 +160,21 @@ const CONDITIONAL_ENTRY = /^[^A-Za-z0-9]*(?:will|may|might|would|plan to|looking
  * @param {string} raw
  * @param {object|null} pick
  */
+const RESULT_MARK = /[❌✅🏆]/u;
+
+/** A reaction to an earlier pick ("Winner From Adelaide 😍✅🏆", "Horrible ❌") followed by that pick: the first line carries a result mark and no play of its own. */
+export function isRecapPost(text) {
+  const lines = String(text || "").split("\n").map((l) => l.trim()).filter((l) => l && !/^(?:[#@]\S+\s*)+$/.test(l));
+  return lines.length >= 2 && RESULT_MARK.test(lines[0]) && !/\d/.test(lines[0]);
+}
+
 export function classifyTipIntent(raw, pick) {
   const t = String(raw || "");
   const hasPick = !!(pick && pick.kind && pick.side != null && pick.line != null);
   if (!hasPick || CONDITIONAL_ENTRY.test(t)) return "commentary";
   const caption = tipCaption(t);
   if (/^[^\n]{1,80}\bpinned\s+«/i.test(caption) ||
-      CASHOUT.test(caption) || ADJUSTMENT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
+      isRecapPost(t) || CASHOUT.test(caption) || ADJUSTMENT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
   return "tip";
 }
 

@@ -321,7 +321,8 @@ def _read_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", **kwar
         row = _payload(tipster, ext_id=ext_id, text=text, **kwargs)
         return [row] if row else []
     return [row for i, pick in enumerate(picks) if
-            (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=text, announced_pick=pick, **kwargs))]
+            (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=pick.get("line_text") or text,
+                             announced_pick={k: v for k, v in pick.items() if k != "line_text"}, **kwargs))]
 
 
 def _check_coverage(tips: list[dict], diagnostics: dict[str, Any]) -> None:

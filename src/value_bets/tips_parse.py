@@ -308,12 +308,21 @@ def _extract_units(raw: str) -> float:
     return 1.0
 
 
+_RESULT_MARK = re.compile(r"[❌✅🏆]")
+
+
+def is_recap_post(text: str) -> bool:
+    """A reaction to an earlier pick ("Winner From Adelaide 😍✅🏆", "Horrible ❌") followed by that pick: the first line carries a result mark and no play of its own."""
+    lines = [ln.strip() for ln in str(text or "").splitlines() if ln.strip() and not re.fullmatch(r"(?:[#@]\S+\s*)+", ln.strip())]
+    return len(lines) >= 2 and bool(_RESULT_MARK.search(lines[0])) and not re.search(r"\d", lines[0])
+
+
 def classify_tip_intent(raw: str, pick: dict[str, Any] | None) -> str:
     if is_conditional_entry(raw) or not (pick and pick.get("kind") and pick.get("side") is not None and pick.get("line") is not None):
         return "commentary"
     caption = _tip_caption(raw)
     pinned = re.match(r"^[^\n]{1,80}\bpinned\s+«", caption, re.I)
-    return "result_update" if pinned or _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or is_personal_slip(raw) else "tip"
+    return "result_update" if pinned or is_recap_post(raw) or _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or is_personal_slip(raw) else "tip"
 
 
 def is_conditional_entry(text: str) -> bool:
@@ -596,6 +605,24 @@ def parse_parlay(text: str, *, image: str = "") -> dict[str, Any] | None:
             **({"odds": quoted.pop()} if quoted else {})}
 
 
+_ALSO = re.compile(r"^\s*(?:also|and|plus|\+|&)\s+", re.I)
+
+
+def _also_picks(text: str) -> list[dict[str, Any]]:
+    """One post, two plays: "Bangladesh Over 233.5 @ Evens" then "Also Hridoy To Score Over 27.5 @ 1.90". Each line is its own play with its own words and price."""
+    lines = [ln.strip() for ln in _tip_caption(text).splitlines() if ln.strip() and not re.fullmatch(r"(?:[#@]\S+\s*)+", ln.strip())]
+    if len(lines) < 2 or not all(_ALSO.match(ln) for ln in lines[1:]):
+        return []
+    picks = []
+    for i, ln in enumerate(lines):
+        body = _ALSO.sub("", ln) if i else ln
+        pick = parse_tip_text(body)
+        if not (pick and pick.get("intent") == "tip" and pick.get("kind") in ("prop", "fancy") and _extract_odds(body) is not None):
+            return []
+        picks.append({**pick, "line_text": body})
+    return picks
+
+
 def announced_bundle(text: str) -> list[dict[str, Any]]:
     """Explicit bullet picks in a pre-match post. A paired team run line is batting-first only."""
     if _SLIP.search(_tip_caption(text)) and not is_personal_slip(text):
@@ -608,6 +635,8 @@ def announced_bundle(text: str) -> list[dict[str, Any]]:
                     official = {**official, "team": image["team"], "inn": image["inn"], "market": image["market"]}
             return [official]
         return slip_picks(text)
+    if also := _also_picks(text):
+        return also
     heading, _, body = text.partition("\n")
     sides = _COMPACT_VS.search(heading)
     if not sides or not re.match(r"^pre[ -]?match bet(?:s|a)?\s+for\b", heading.strip(), re.I) or is_personal_slip(text):

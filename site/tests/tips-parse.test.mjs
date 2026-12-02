@@ -252,3 +252,12 @@ test("saying he is not closing is chatter, not a green-up", () => {
   assert.equal(isPositionUpdate("No point greening up here.\n\n12 is huge here.\n\nJust pray!!"), false);
   assert.equal(isPositionUpdate("GREENING UP AT 1.23\n\nGOD MODE"), true);
 });
+
+test("a reaction with a result mark that repeats an earlier pick is a recap, not a play", async () => {
+  const { isRecapPost } = await import("../packages/engine/tips-parse.js");
+  assert.equal(isRecapPost("Winner From Adelaide 😍✅🏆\n\n#WBBL\n\nAdelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90 🏏"), true);
+  assert.equal(isRecapPost("Horrible ❌\n\nTim David Over 23.5 @ 1.90 🏏 #AUSvENG"), true);
+  assert.equal(isRecapPost("Tim David Over 23.5 @ 1.90 🏏 #AUSvENG"), false);
+  const text = "Horrible ❌\n\nTim David Over 23.5 @ 1.90 🏏 #AUSvENG";
+  assert.equal(classifyTipIntent(text, parseTipText(text.split("\n").pop())), "result_update");
+});
