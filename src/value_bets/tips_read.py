@@ -409,5 +409,19 @@ def _evaluate() -> int:
     return 1 if wrong else 0
 
 
+def _ping() -> int:
+    """One short call to each configured reader: is it answering right now? Costs one small request each; prints no key."""
+    _STATE["eval"] = True  # ask even a rested reader
+    answered = 0
+    for r in readers():
+        _STATE["last_error"] = ""
+        started = time.time()
+        got = _ask(r, "SA A LAID AT 1.52", [], [], None)
+        answered += got is not None
+        print(f"{r['name']} ({r['model']}): " + (f"OK in {time.time() - started:.1f}s, read as {got['intent']}" if got else f"NOT WORKING: {_STATE.get('last_error') or 'no usable answer'}"))
+    print(f"{answered} of {len(readers())} readers answering")
+    return 0 if answered else 1
+
+
 if __name__ == "__main__":
-    sys.exit(_evaluate() if "--eval" in sys.argv else 0)
+    sys.exit(_ping() if "--ping" in sys.argv else _evaluate() if "--eval" in sys.argv else 0)

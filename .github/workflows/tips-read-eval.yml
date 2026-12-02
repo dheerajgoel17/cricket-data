@@ -14,6 +14,10 @@ on:
         description: "Diagnosis: let the one working reader answer both slots"
         type: boolean
         default: false
+      ping:
+        description: "Only check that each reader answers (one small call each)"
+        type: boolean
+        default: false
 
 jobs:
   eval:
@@ -34,4 +38,4 @@ jobs:
       - name: Install
         run: pip install -e ".[tips]"
       - name: Read the golden posts
-        run: python -m value_bets.tips_read --eval
+        run: python -m value_bets.tips_read ${{ inputs.ping && '--ping' || '--eval' }}
