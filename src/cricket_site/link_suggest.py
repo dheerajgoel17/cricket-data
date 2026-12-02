@@ -29,6 +29,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .crex_assets import fold
+from .sides import side_key
 
 WOMEN = re.compile(r"\(w\)|\(wom\)|\bwomen\b|\bwbbl\b|\bwomen's\b", re.I)
 # demonym on the source's player page -> the national side's name as Base spells it, folded
@@ -151,8 +152,9 @@ def base_candidates(raw: str, gender: str, base: dict[str, dict], since: str) ->
 def evidence(pid: str, fixture_teams: set[str], base: dict[str, dict]) -> list[str]:
     """What ties this Base player to the fixture: he played for one of its sides, or for a national side that is one of them."""
     p, why = base[pid], []
-    for t in sorted(fixture_teams):
-        if t and p["teams"].get(t):
+    keys = {side_key(t) for t in fixture_teams if t}
+    for t in sorted(p["teams"]):
+        if t and side_key(t) in keys:
             why.append(f"played for {t}")
     for nat in p["nat"]:
         if nat in fixture_teams and f"played for {nat}" not in why:

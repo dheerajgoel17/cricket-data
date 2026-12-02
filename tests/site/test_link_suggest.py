@@ -41,6 +41,17 @@ def test_a_national_side_in_the_fixture_ties_a_franchise_player():
     assert pid == "p3" and "Ireland".lower() in why[0]
 
 
+def test_checked_domestic_side_aliases_preserve_player_ambiguity():
+    base = {"wa": player("S Smith", ["Western Australia"]), "au": player("SA Smith", ["Australia"])}
+    teams = {L.clean_team("Western Australia Warriors"), L.clean_team("New South Wales")}
+    candidates = L.base_candidates("Sam Smith", "male", base, "2022-01-01")
+    assert L.choose("Sam Smith", candidates, teams, base) == ("wa", ["played for western australia"], "")
+    base["nsw"] = player("SM Smith", ["New South Wales"])
+    candidates.append(("nsw", "weak"))
+    pid, _, reason = L.choose("Sam Smith", candidates, teams, base)
+    assert pid is None and "does not separate them" in reason
+
+
 def test_source_page_is_confirmed_by_the_base_players_national_side():
     pages = {"A": {"nat": "west indies", "demonym": "west indian", "birth_place": "Jamaica"}, "B": {"nat": "england", "demonym": "english", "birth_place": ""}}
     sid, note = L.confirm_source("p1", [("andre russell", "A"), ("andre russell", "B")], BASE, lambda n, i: pages[i])

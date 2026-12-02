@@ -5,6 +5,8 @@ import unicodedata
 
 from rapidfuzz import fuzz, process
 
+from cricket_site.sides import side_key
+
 from . import config
 
 WOMEN = re.compile(r"\(w\)|\bwomen'?s?\b|\bladies\b|(?<=\s)w$", re.I)  # a trailing " W" is how some books mark a women's side
@@ -65,6 +67,10 @@ class TeamResolver:
         cands = self.norm.get(gender, {})
         if base in cands:
             return cands[base]
+        key = side_key(base)
+        if key != base.replace(" ", ""):
+            shared = [team for normalized, team in cands.items() if side_key(normalized) == key]
+            return shared[0] if len(shared) == 1 else None
         # token containment: "queensland bulls" -> "queensland", "boland" -> "boland"
         toks = set(base.split())
         sub = [(n, t) for n, t in cands.items() if n and (set(n.split()) <= toks or toks <= set(n.split()))]

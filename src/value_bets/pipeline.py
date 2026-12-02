@@ -285,7 +285,7 @@ def fixture_for_cluster(c, fixtures, tres):
 
 def detect_fmt(texts, has_draw, fixture_fmt, last_meeting_fmt):
     if fixture_fmt:
-        return {"T20": "T20", "T20I": "T20", "ODI": "ODI", "TEST": "MULTI", "Test": "MULTI"}.get(fixture_fmt,
+        return {"T20": "T20", "T20I": "T20", "ODI": "ODI", "TEST": "MULTI", "Test": "MULTI", "FC": "MULTI"}.get(fixture_fmt,
                                                                                             "T20" if "20" in fixture_fmt else None), "fixtures"
     if has_draw:
         return "MULTI", "draw-market"
