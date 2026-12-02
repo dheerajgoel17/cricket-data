@@ -10,6 +10,7 @@ from cricket_data.registry import (
     link_players,
     load_aliases,
     minted_id,
+    new_to_base,
     resolve,
 )
 from cricket_data.store import Store
@@ -60,13 +61,13 @@ def test_resolve_initials_and_ambiguity():
 def test_link_players_fills_ids_and_reports(tmp_path):
     store = Store(tmp_path)
     _canon(store)
-    p = _prov(store, names=("Harry Brook", "Nobody Known"))
+    p = _prov(store, names=("Harry Brook", "N Known"))
     st = link_players(store)
     assert st["linked"] == 1 and st["unmatched"] == 1
     doc = json.loads(p.read_text())
     assert doc["players"][0]["player_id"] == "4ae1755b"
     rep = (tmp_path / "provisional_unmatched.csv").read_text()
-    assert "Nobody Known" in rep and "Harry Brook" not in rep
+    assert "N Known" in rep and "Harry Brook" not in rep
     assert ("england", "male") in build_rosters(store)
 
 
@@ -96,6 +97,38 @@ def test_link_players_mints_ids_for_a_side_base_has_no_roster_of(tmp_path):
     assert st["unmatched"] == 0 and st["minted"] == 3
     assert "Gurbaz" not in (tmp_path / "provisional_unmatched.csv").read_text()
     assert link_players(store)["already"] == 4, "a second run leaves every id as it is"
+
+
+def test_link_players_mints_an_id_for_a_newcomer_to_a_side_base_covers(tmp_path):
+    store = Store(tmp_path)
+    _canon(store, players=(("HC Brook", "4ae1755b"), ("JE Root", "a343262c"), ("PWH de Silva", "5c0e2f11")))
+    p = _prov(store, names=("Ramnivas Golada",))
+    st = link_players(store)
+    assert st["minted"] == 1
+    assert json.loads(p.read_text())["players"][0]["player_id"] == minted_id("Ramnivas Golada")
+
+
+def test_new_to_base_refuses_anybody_base_could_already_have():
+    ros = {("england", "male"): {"a": ("GH Vihari", "2026", 5), "b": ("PWH de Silva", "2026", 5), "c": ("CV Varun", "2026", 5)}}
+    everyone = {"male": {"GH Vihari", "PWH de Silva", "CV Varun", "SS Yadav"}}
+    for known in ("Hanuma Vihari",        # a Base surname, initials in another order
+                  "Wanindu Hasaranga",    # the side's initials spell the name
+                  "Varun Chakaravarthy",  # shares a name word with a team mate
+                  "Sachin Yadav",         # a Base surname anywhere: left blank
+                  "R Golada"):            # initials alone say too little
+        assert not new_to_base(known, "England", ros, everyone), known
+    assert new_to_base("Ramnivas Golada", "England", ros, everyone)
+
+
+def test_link_players_gives_a_minted_id_back_to_base_once_it_lists_him(tmp_path):
+    store = Store(tmp_path)
+    _canon(store, players=(("R Golada", "1111aaaa"),))
+    p = _prov(store, names=("Ramnivas Golada",))
+    doc = json.loads(p.read_text())
+    doc["players"][0]["player_id"] = minted_id("Ramnivas Golada")
+    p.write_text(json.dumps(doc))
+    link_players(store)
+    assert json.loads(p.read_text())["players"][0]["player_id"] == "1111aaaa"
 
 
 def test_combined_dedupes_when_cricsheet_lands(tmp_path):

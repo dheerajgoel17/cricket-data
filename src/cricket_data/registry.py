@@ -6,7 +6,8 @@ registry id. `link_players` fills `player_id` in provisional files from, in orde
   2. an exact name match within the team's canonical roster;
   3. same surname + compatible first name/initials, accepted only when exactly one roster player fits;
   4. a team Base has no roster for at all (Afghanistan, many associates): the one Base player with exactly this full name on any team, else
-     a minted id (`minted_id`), so the side's matches build a history and its players can be priced like any other.
+     a minted id (`minted_id`), so the side's matches build a history and its players can be priced like any other;
+  5. a newcomer to a side Base does cover: a full name that nobody in Base could be (`new_to_base`) gets a minted id too.
 Anything else stays blank and is listed in data/provisional_unmatched.csv.
 """
 from __future__ import annotations
@@ -162,6 +163,34 @@ def minted_id(name: str, gender: str = "male") -> str:
     return hashlib.sha1(f"minted|{_gender(gender)}|{_key(name)}".encode()).hexdigest()[:8]
 
 
+def new_to_base(raw: str, team: str, rosters, everyone: dict[str, set[str]], gender: str = "") -> bool:
+    """True when a scraped full name cannot reasonably be anybody Base already has, so minting an id splits no history. Deliberately strict (a blank is
+    fixed by one alias line, a split history misprices a player). All of:
+    a given name and a surname (initials alone say too little); no Base player of this gender, in any year, whose surname is (nearly) any word of the name
+    ('Hanuma Vihari' is 'GH Vihari'); nobody on this side sharing a name word of four letters or more ('Varun Chakaravarthy' is 'CV Varun'), or whose
+    initials spell the name's first letters ('Wanindu Hasaranga' is 'PWH de Silva'). ``everyone``: gender -> every Base name."""
+    rt = _tokens(raw)
+    if len(rt) < 2 or _initials(rt[0]) or len(rt[-1]) < 3:
+        return False
+
+    def near(a: str, b: str) -> bool:
+        return a == b or (min(len(a), len(b)) >= 5 and difflib.SequenceMatcher(None, a, b).ratio() >= 0.85)
+
+    g = _gender(gender, team)
+    words = [t.lower() for t in rt if len(t) >= 4]
+    surnames = {t[-1].lower() for n in everyone.get(g, ()) if (t := _tokens(n))}
+    if any(near(w, s) for w in [*words, rt[-1].lower()] for s in surnames):
+        return False
+    spell = re.compile(".*".join(t[0].upper() for t in (rt[0], rt[-1])))
+    for name, _, _ in rosters.get((_team(team), g), {}).values():
+        ct = _tokens(name)
+        if any(_initials(t) and spell.search(t) for t in ct):
+            return False
+        if any(near(w, t.lower()) for t in ct if len(t) >= 4 for w in words):
+            return False
+    return True
+
+
 def link_players(store: Store, today: date | None = None) -> dict[str, int]:
     """Fill player_id in every provisional JSON file; write data/provisional_unmatched.csv."""
     rosters, aliases = build_rosters(store), load_aliases(store)
@@ -170,6 +199,9 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
         for pid, (n, _, _) in ros.items():
             by_name[(g, _key(n))].add(pid)
     base_ids = {p for ids in by_name.values() for p in ids}
+    everyone: dict[str, set[str]] = defaultdict(set)  # gender -> every name Base has ever listed, for `new_to_base`
+    for (_, g), ros in build_rosters(store, years=100).items():
+        everyone[g].update(n for n, _, _ in ros.values())
     stats = {"files": 0, "rows": 0, "already": 0, "linked": 0, "minted": 0, "unmatched": 0, "files_changed": 0}
     unmatched = []
     for path in sorted((store.root / "provisional").glob("*.json")):
@@ -186,6 +218,12 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
                     pl["player_id"], changed = alias, True
                     stats["linked"] += 1
                     continue
+                if pl["player_id"] == minted_id(pl.get("player", ""), g):  # Base has since listed him for this side: his Base id replaces the minted one
+                    found, reason, _ = resolve(pl.get("player", ""), pl.get("team", ""), rosters, aliases, doc.get("gender", ""))
+                    if found and reason in ("exact", "surname_initial"):
+                        pl["player_id"], changed = found, True
+                        stats["linked"] += 1
+                        continue
                 stats["already"] += 1
                 continue
             pid, reason, cands = resolve(pl.get("player", ""), pl.get("team", ""), rosters, aliases,
@@ -200,6 +238,11 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
                     stats["minted"] += 1
                 else:
                     reason = "id_clash"
+            elif not pid and reason == "no_candidate":
+                g = _gender(doc.get("gender", ""), pl.get("team", ""))
+                if new_to_base(pl.get("player", ""), pl.get("team", ""), rosters, everyone, g) and (m := minted_id(pl["player"], g)) not in base_ids:
+                    pid = m
+                    stats["minted"] += 1
             if pid:
                 pl["player_id"], changed = pid, True
                 stats["linked"] += 1
