@@ -152,8 +152,9 @@ def _trip(name: str) -> None:
 def _reason(exc: Exception) -> str:
     """The provider's short error code or message (letters, digits and basic punctuation, 80 characters), so a 403 says why."""
     try:
-        err = json.load(exc).get("error", {})  # type: ignore[arg-type]
-        text = (err.get("code") or err.get("type") or err.get("message") or err.get("status")) if isinstance(err, dict) else err
+        body = json.load(exc)  # type: ignore[arg-type]
+        err = body.get("error") or (body.get("errors") or [{}])[0]  # OpenAI style, or Cloudflare's list of errors
+        text = (err.get("message") or err.get("code") or err.get("type") or err.get("status")) if isinstance(err, dict) else err
     except (OSError, ValueError, AttributeError, TypeError):
         return ""
     text = re.sub(r"[^A-Za-z0-9 _.,:;'()/-]", "", str(text or ""))[:80].strip()
