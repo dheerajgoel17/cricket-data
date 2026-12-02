@@ -334,3 +334,28 @@ def test_profit_shift_is_its_own_post_kind():
     assert tips_parse.is_profit_shift("Shifted all profits on ENG A at 2.4\n\nZero liability")
     assert not tips_parse.is_profit_shift("Shifted all profits")
     assert not tips_parse.is_position_update("Shifted all profits on ENG A at 2.4")
+
+
+def test_one_tweet_with_two_plays_becomes_two_plays_with_their_own_words_and_prices():
+    from value_bets.tips_parse import announced_bundle
+
+    text = "Bangladesh Over 233.5 @ Evens 🏏\n\nAlso Hridoy To Score Over 27.5 @ 1.90\n\n#SAvAUS"
+    picks = announced_bundle(text)
+    assert len(picks) == 2
+    team, player = picks
+    assert (team["side"], team["line"], team["odds"], team["line_text"]) == ("over", 233.5, 2.0, "Bangladesh Over 233.5 @ Evens 🏏")
+    assert (player["kind"], player["stat"], player["line"], player["odds"]) == ("prop", "runs", 27.5, 1.9) and player["player_name"].startswith("Hridoy")
+    assert player["line_text"] == "Hridoy To Score Over 27.5 @ 1.90"
+    assert announced_bundle("Bangladesh Over 233.5 @ Evens 🏏\n\n#SAvAUS") == []                      # one play stays one play
+    assert announced_bundle("Bangladesh Over 233.5 @ Evens\n\nAlso very good conditions here") == []    # the second line is not a play
+
+
+def test_a_reaction_with_a_result_mark_that_repeats_a_pick_is_not_a_new_play():
+    from value_bets.tips_parse import classify_tip_intent, is_recap_post, parse_tip_text
+
+    for text in ("Winner From Adelaide 😍✅🏆\n\n#WBBL\n\nAdelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90 🏏 Predict On",
+                 "Horrible ❌\n\nTim David Over 23.5 @ 1.90 🏏 #AUSvENG"):
+        assert is_recap_post(text)
+        assert classify_tip_intent(text, parse_tip_text(text.split("\n")[-1])) == "result_update"
+    assert not is_recap_post("Tim David Over 23.5 @ 1.90 🏏 #AUSvENG")
+    assert not is_recap_post("Team A Over 150.5 yes ✅\n\nGood conditions")  # the mark is on a play line (it has a number)
