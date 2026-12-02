@@ -113,5 +113,10 @@
   "edge": 0.0504,
   "start_utc": "2026-12-04T11:30:00Z",
   "alerted_at": "2026-12-01T19:33:40.010916+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Desert Vipers|2026-12-02|batter_fours||ADS Fletcher under 1.5|1.5|under": {
+  "edge": 0.0529,
+  "start_utc": "2026-12-02T10:00:00Z",
+  "alerted_at": "2026-12-02T01:33:52.028301+00:00"
  }
 }
