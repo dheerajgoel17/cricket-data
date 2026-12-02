@@ -133,3 +133,12 @@ test("dedupeTips: the X copy with hashtags and a link is the same post as the Te
   assert.equal(dedupeTips([tg, { ...x, text: "Total sixes under 17.5 Australia vs England second innings only please" }]).length, 2);  // other words: another bet
   assert.equal(dedupeTips([tg, { ...x, line: 16.5 }]).length, 2);
 });
+
+test("dedupeTips: a bookmaker footer is not part of the bet, and a graded copy beats a void or open one", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "t", kind: "fancy", market: "match_winner", team: "Australia", side: "over", line: 0.5, odds: 2.1 };
+  const x = { ...base, id: "x:1", posted_at: "2026-11-29T10:49:13Z", text: "AUS Backed @ 2.1", status: "void" };
+  const tg = { ...base, id: "tg:r:1", posted_at: "2026-11-29T10:49:27Z", text: "AUS Backed @ 2.1 Available at Example Book", status: "lost" };
+  assert.deepEqual(dedupeTips([x, tg]).map((t) => t.id), ["tg:r:1"]);
+  assert.deepEqual(dedupeTips([{ ...x, status: "open" }, { ...tg, status: "void" }]).map((t) => t.id), ["tg:r:1"]);
+});

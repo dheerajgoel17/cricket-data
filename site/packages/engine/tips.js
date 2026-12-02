@@ -188,15 +188,16 @@ export function normalizeIngestTip(body, parsed) {
 }
 
 const DEFAULT_ODDS = 1.85;
-// The words of a post without what a channel adds: links, #hashtags, @mentions.
-const canonText = (t) => String(t?.text || "").toLowerCase().replace(/https?:\/\/\S+/g, " ").replace(/[#@]\w+/g, " ").replace(/[^a-z0-9.]+/g, " ").trim();
+// The words of a post without what a channel adds: links, #hashtags, @mentions and the "Available at <book>" footer.
+const canonText = (t) => String(t?.text || "").toLowerCase().replace(/\bavailable at\b[\s\S]*$/, " ").replace(/https?:\/\/\S+/g, " ").replace(/[#@]\w+/g, " ").replace(/[^a-z0-9.]+/g, " ").trim();
+const gradeRank = (t) => (["won", "lost", "push"].includes(t.status) ? 2 : t.status === "void" ? 1 : 0);
 const SAME_POST_MS = 12 * 3600 * 1000;
 /** The same words, or one is the other plus a tail (a footer, more hashtags): the same post on another channel. */
 const sameWords = (a, b) => a === b || (Math.min(a.length, b.length) >= 20 && (a.startsWith(b) || b.startsWith(a)));
 
 /**
  * One bet posted twice (Telegram and X, or a re-post) is one tip: the same tipster and pick, the same words (ignoring links, hashtags and a trailing footer), within 12 hours.
- * The copy with a price of its own (not the 1.85 default) is the one kept, else the earliest. Rows are never deleted; the feed and the record just count the bet once.
+ * A graded copy (won / lost / push) is kept over a void one, and a void one over an ungraded one; among those, the copy with a price of its own (not the 1.85 default), else the earliest. Rows are never deleted; the feed and the record just count the bet once.
  * Returns the rows in their order.
  */
 export function dedupeTips(tips) {
@@ -218,7 +219,9 @@ export function dedupeTips(tips) {
     }
     for (const c of clusters) {
       if (c.length < 2) continue;
-      const keep = c.find((t) => Number.isFinite(Number(t.odds)) && Number(t.odds) !== DEFAULT_ODDS) || c[0];
+      const best = Math.max(...c.map(gradeRank));
+      const graded = c.filter((t) => gradeRank(t) === best);
+      const keep = graded.find((t) => Number.isFinite(Number(t.odds)) && Number(t.odds) !== DEFAULT_ODDS) || graded[0];
       for (const t of c) if (t !== keep) drop.add(t);
     }
   }
