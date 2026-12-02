@@ -551,6 +551,8 @@ def collect(
         after = int(x_state.get(handle) or 0)
         timeline: dict[str, str] = {}
         posts = tips_x.fetch_handle_timeline(handle, after_id=after, since=since, diagnostics=timeline)
+        if tips_x.read_failed(timeline):  # a missed X read must show up in the poll log, not vanish
+            print(f"X READ FAILED {t.get('tipster_key')}: feed={timeline.get('feed') or '-'} fallback={timeline.get('status') or '-'}", file=sys.stderr)
         if not since and not after:  # the free feed also lists old and pinned posts: a first read takes only the last two months
             floor = datetime.now(timezone.utc).timestamp() - 60 * 86400
             posts = [p for p in posts if (stamp := tips_tg_public._parse_dt(str(p.get("posted_at") or ""))) is None or stamp.timestamp() >= floor]

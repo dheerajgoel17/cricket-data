@@ -105,3 +105,41 @@ def test_the_relay_is_asked_first_and_the_mirror_and_embed_follow(monkeypatch):
     assert len(tips_x.fetch_handle_timeline("h", diagnostics=diag)) == 3 and diag["relay"] == "http_502" and diag["via"] == "feed"
     monkeypatch.delenv("TIPS_INGEST_TOKEN")
     assert tips_x.relay_url() == ""  # no token: the relay is not used
+
+
+def test_a_failed_feed_read_is_retried_and_a_page_that_is_no_timeline_is_a_failure(monkeypatch):
+    monkeypatch.setenv("TIPS_X_FEED_BASE", "https://mirror.invalid")
+    monkeypatch.delenv("TIPS_X_RELAY_URL", raising=False)
+    monkeypatch.delenv("TIPS_X_SYNDICATION_BASE", raising=False)
+    monkeypatch.setattr(tips_x.time, "sleep", lambda s: None)
+    answers = ["404", "<html>busy</html>", FEED]
+
+    class Resp:
+        def __init__(self, body):
+            self.body = body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return self.body.encode()
+
+    def mirror(req, timeout=0):
+        body = answers.pop(0)
+        if body == "404":
+            raise tips_x.urllib.error.HTTPError(req.full_url, 404, "not found", {}, None)
+        return Resp(body)
+
+    monkeypatch.setattr(tips_x.urllib.request, "urlopen", mirror)
+    diag: dict = {}
+    assert len(tips_x.fetch_handle_timeline("h", diagnostics=diag)) == 3 and diag == {"status": "ok", "via": "feed"}  # third try
+    assert not tips_x.read_failed(diag)
+    answers[:] = ["404"] * 3
+    diag = {}
+    assert tips_x.fetch_handle_timeline("h", diagnostics=diag) == []
+    assert diag["feed"] == "http_404" and answers == [] and tips_x.read_failed(diag)
+    assert tips_x.read_failed({"feed": "http_404", "status": "no_new_posts"})  # the stale fallback saying "nothing new" is still a failed read
+    assert not tips_x.read_failed({"status": "no_new_posts", "via": "feed"})

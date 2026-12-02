@@ -17,6 +17,12 @@ from typing import Any
 UA = "Mozilla/5.0 (compatible; cricket-props-hub-tips-poll/0.1)"
 # Snowflake epoch (ms) used when created_at is missing.
 _SNOWFLAKE_EPOCH_MS = 1288834974657
+FEED_TRIES = 3
+
+
+def read_failed(diagnostics: dict[str, str]) -> bool:
+    """Was this account's timeline not read properly? The feed failed (whatever the stale embed then said), or no source answered."""
+    return bool(diagnostics.get("feed")) or diagnostics.get("status") not in ("ok", "no_new_posts")
 
 
 def syndication_base() -> str:
@@ -161,22 +167,30 @@ def fetch_handle_timeline(
             if diagnostics is not None:
                 diagnostics["relay"] = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
     if mirror := feed_base():  # the full timeline as RSS first: it is not throttled like the embed surface; the embed below is the fallback
-        try:
-            req = urllib.request.Request(f"{mirror}/{user}/feed.xml", headers={"User-Agent": UA, "Accept": "application/rss+xml,text/xml"})
-            with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
-                posts = parse_feed(r.read().decode("utf-8", "replace"), after_id=after_id, since=since)
-            time.sleep(max(0.0, pause))
-            if diagnostics is not None:
-                diagnostics.update(status="ok" if posts else "no_new_posts", via="feed")
-            return posts
-        except (urllib.error.URLError, TimeoutError) as exc:
-            if diagnostics is not None:
-                diagnostics["feed"] = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
-                if isinstance(exc, urllib.error.HTTPError):  # what the mirror said, so a block can be told from a wrong address
-                    try:
-                        diagnostics["feed_says"] = " ".join(re.sub(r"<[^>]+>", " ", exc.read(400).decode("utf-8", "replace")).split())[:120]
-                    except OSError:
-                        pass
+        for attempt in range(FEED_TRIES):  # the mirror answers "not found" or an empty page now and then and works a moment later
+            try:
+                req = urllib.request.Request(f"{mirror}/{user}/feed.xml", headers={"User-Agent": UA, "Accept": "application/rss+xml,text/xml"})
+                with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
+                    body = r.read().decode("utf-8", "replace")
+                if "<item>" not in body:
+                    raise ValueError("no items")  # a page that is not a timeline must not read as "nothing new"
+                posts = parse_feed(body, after_id=after_id, since=since)
+                time.sleep(max(0.0, pause))
+                if diagnostics is not None:
+                    diagnostics.update(status="ok" if posts else "no_new_posts", via="feed")
+                    for key in ("feed", "feed_says"):
+                        diagnostics.pop(key, None)
+                return posts
+            except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+                if diagnostics is not None:
+                    diagnostics["feed"] = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
+                    if isinstance(exc, urllib.error.HTTPError):  # what the mirror said, so a block can be told from a wrong address
+                        try:
+                            diagnostics["feed_says"] = " ".join(re.sub(r"<[^>]+>", " ", exc.read(400).decode("utf-8", "replace")).split())[:120]
+                        except OSError:
+                            pass
+                if attempt + 1 < FEED_TRIES:
+                    time.sleep(2 * (attempt + 1))
     base = syndication_base()
     if not base:
         if diagnostics is not None:
