@@ -1,25 +1,25 @@
-# Cricket value bets - 2026-12-02 07:00 IST
+# Cricket value bets - 2026-12-02 08:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1642 prices
+- **moviodds_bet365**: ok, 1664 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
 - **smarkets**: ok, 279 prices
+- **feedl**: ok, 498 prices, 23 events
 - **feedk**: ok, 156 prices, 5 events
-- **feedl**: ok, 494 prices, 24 events
 - **feede**: ok, 338 prices, 14 events
-- **feedf**: ok, 320 prices, 7 events
+- **feedf**: ok, 320 prices, 8 events
 - **feedj**: ok, 696 prices, 9 events
-- **feedh**: ok, 1131 prices, 63 events
-- **feedi**: ok, 1860 prices, 48 events
+- **feedh**: ok, 1119 prices, 62 events
+- **feedi**: ok, 1824 prices, 47 events
 
-Matches starting in next 168h: **37**, markets priced: **360**, value bets: **16** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **37**, markets priced: **362**, value bets: **16** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
 | 12-02 13:45 IST | Australia vs England | G9181 batter_sixes | Jake Fraser-McGurk under 0.5 | 2.62 @ feedi_d | 2.32 | 0.498 | 13.3% | 2.00% | medium |
-| 12-02 13:45 IST | Australia vs England | G9182 batter_fours | Nikhil Chaudhary under 1.5 | 2.20 @ feedi_d | 1.98 | 0.5861 | 11.4% | 2.00% | medium |
+| 12-02 13:45 IST | Australia vs England | G9182 batter_fours | Nikhil Chaudhary under 1.5 | 2.20 @ feedi_d | 1.95 | 0.5861 | 12.6% | 2.00% | medium |
 | 12-02 13:45 IST | Australia vs England | M13711 batter_sixes | Sam Harper under 0.5 | 2.00 @ feedj_d | 1.81 | 0.5204 | 10.3% | 2.00% | medium |
 | 12-02 13:45 IST | Australia vs England | 1st innings - Donald, Aneurin to score 50 | Aneurin Donald 50+ yes | 4.80 @ feedf_p | 4.38 | 0.2164 | 9.7% | 0.64% | medium |
 | 12-02 13:45 IST | Australia vs England | M13711 batter_sixes | Nikhil Chaudhary under 0.5 | 2.00 @ feedj_d | 1.84 | 0.5964 | 8.7% | 2.00% | medium |
@@ -37,7 +37,7 @@ Matches starting in next 168h: **37**, markets priced: **360**, value bets: **16
 
 ### Why / notes per bet
 - **Australia vs England / G9181 batter_sixes / Jake Fraser-McGurk under 0.5** - why: Model 50% vs market 38% for under 0.5 sixes; form 1.3 sixes/inn recency-weighted T20 (n_eff 36.2; last 5: 0, 2, 3, 0, 0), bats in 96% of games played; at Manuka Oval, Canberra: 2 inns avg 0.5; vs England: 5 inns avg 1.4; context adj: venue environment -5%. Notes: 3 market source(s) for fair price; model 0.498 vs market 0.377; assumes bet void if player doesn't bat/bowl - check book rules
-- **Australia vs England / G9182 batter_fours / Nikhil Chaudhary under 1.5** - why: Model 59% vs market 44% for under 1.5 fours; form 1.8 fours/inn recency-weighted T20 (n_eff 34.3; last 5: 0, 2, 4, 6, 2), bats in 91% of games played; vs England: 4 inns avg 3.0; context adj: venue environment +3%, team H2H context -4%. Notes: 3 market source(s) for fair price; model 0.586 vs market 0.441; assumes bet void if player doesn't bat/bowl - check book rules
+- **Australia vs England / G9182 batter_fours / Nikhil Chaudhary under 1.5** - why: Model 59% vs market 45% for under 1.5 fours; form 1.8 fours/inn recency-weighted T20 (n_eff 34.3; last 5: 0, 2, 4, 6, 2), bats in 91% of games played; vs England: 4 inns avg 3.0; context adj: venue environment +3%, team H2H context -4%. Notes: 3 market source(s) for fair price; model 0.586 vs market 0.451; assumes bet void if player doesn't bat/bowl - check book rules
 - **Australia vs England / M13711 batter_sixes / Sam Harper under 0.5** - why: Model 52% vs market 58% for under 0.5 sixes; form 1.2 sixes/inn recency-weighted T20 (n_eff 31.3; last 5: 1, 3, 0, 2, 0), bats in 95% of games played; at Manuka Oval, Canberra: 6 inns avg 0.3; vs England: 4 inns avg 1.5; context adj: venue environment -5%. Notes: 3 market source(s) for fair price; model 0.520 vs market 0.577; assumes bet void if player doesn't bat/bowl - check book rules
 - **Australia vs England / 1st innings - Donald, Aneurin to score 50 / Aneurin Donald 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 29.5 runs/inn recency-weighted T20 (n_eff 35.9; last 5: 7, 32, 85, 10, 13), bats in 98% of games played; vs Australia: 4 inns avg 33.5. Notes: 7 market source(s) for fair price; model 0.216 vs market 0.239; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Australia vs England / M13711 batter_sixes / Nikhil Chaudhary under 0.5** - why: Model 60% vs market 50% for under 0.5 sixes; form 0.7 sixes/inn recency-weighted T20 (n_eff 34.3; last 5: 1, 0, 1, 2, 0), bats in 91% of games played; vs England: 4 inns avg 1.0; context adj: venue environment -5%. Notes: 3 market source(s) for fair price; model 0.596 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
@@ -53,6 +53,6 @@ Matches starting in next 168h: **37**, markets priced: **360**, value bets: **16
 - **South Africa vs Bangladesh / G9182 batter_fours / Tristan Stubbs under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.2 fours/inn recency-weighted ODI (n_eff 9.3; last 5: 1, 1, 1, 1, 2), bats in 95% of games played; vs Bangladesh: 1 inns avg 1.0; weather: rain chance up to 94%. Notes: 2 market source(s) for fair price; model 0.602 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 94% rain chance, 3.6 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / G9182 batter_fours / Dewald Brevis under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.1 fours/inn recency-weighted ODI (n_eff 8.9; last 5: 1, 0, 0, 3, 2), bats in 94% of games played; vs Bangladesh: 1 inns avg 1.0; weather: rain chance up to 94%. Notes: 2 market source(s) for fair price; model 0.601 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 94% rain chance, 3.6 mm forecast during the match - shortened match or void props possible
 
-Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), Central Zone (Women) (female), Central Zone (male), Danube Titans (W) (female), East Zone (W) (female), East Zone (Women) (female), East Zone (male), Faisalabad Region (male), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (W) (female), Muscat Thunders (male), North East Zone (W) (female), North East Zone (Women) (female), North East Zone (male), North Zone (W) (female), North Zone (Women) (female), North Zone (male), Sohar Smashers (W) (female), South Australia Redbacks (male), South Zone (W) (female), South Zone (Women) (female), South Zone (male), Tasmanian Tigers (male), Tribhuwan Army Club (male), Wadi Kabir Royals (W) (female), West Zone (W) (female), West Zone (Women) (female), West Zone (male), Western Australia Warriors (male)
+Unmatched team names (add to mappings/teams.csv): Central Zone (W) (female), Central Zone (male), Danube Titans (W) (female), East Zone (W) (female), East Zone (male), Faisalabad Region (male), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (W) (female), Muscat Thunders (male), North East Zone (W) (female), North East Zone (Women) (female), North East Zone (male), North Zone (W) (female), Sohar Smashers (W) (female), South Australia Redbacks (male), South Zone (W) (female), Tasmanian Tigers (male), Tribhuwan Army Club (male), Wadi Kabir Royals (W) (female), West Zone (W) (female), West Zone (Women) (female), West Zone (male), Western Australia Warriors (male)
 
-Runtime 200.4s. Snapshot: `odds_20261202T013036Z.jsonl.gz`
+Runtime 188.7s. Snapshot: `odds_20261202T023041Z.jsonl.gz`
