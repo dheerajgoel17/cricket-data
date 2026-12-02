@@ -8,7 +8,7 @@ insert into public.tips (
   source, tipster_key, tipster_name, match_key, settled_at
 )
 select id, posted_at::timestamptz, text, url, match_a, match_b, kind, side, line,
-       player_name, stat, team, market, odds, action, units, liability_u, status,
+       player_name, stat, team, market, odds, action, units, liability_u::double precision, status,
        result_value, pnl_u, 'twitter', 'tc_edge', 'TC Edge',
        case when match_a <> '' and match_b <> '' then match_a || ' vs ' || match_b else '' end,
        current_timestamp
