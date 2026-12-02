@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-02 22:21 IST
+# Cricket value bets - 2026-12-02 22:28 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 1425 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 269 prices
+- **smarkets**: ok, 273 prices
 - **feedk**: ok, 120 prices, 4 events
 - **feedf**: ok, 72 prices, 3 events
-- **feedl**: ok, 327 prices, 26 events
+- **feedl**: ok, 327 prices, 28 events
 - **feede**: ok, 188 prices, 13 events
-- **feedj**: ok, 226 prices, 7 events
+- **feedj**: ok, 58 prices, 3 events
 - **feedh**: ok, 1154 prices, 77 events
-- **feedi**: ok, 1704 prices, 50 events
+- **feedi**: ok, 1572 prices, 49 events
 
-Matches starting in next 168h: **38**, markets priced: **279**, value bets: **8** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **39**, markets priced: **273**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,6 @@ Matches starting in next 168h: **38**, markets priced: **279**, value bets: **8*
 | 12-04 17:00 IST | South Africa vs Bangladesh | Bowler Total Match Wickets | Shoriful Islam over 1.5 | 3.25 @ moviodds_bet365 | 2.90 | 0.4119 | 12.2% | 1.36% | medium |
 | 12-04 17:00 IST | South Africa vs Bangladesh | Bowler Milestones | Shoriful Islam 2+ yes | 3.25 @ moviodds_bet365 | 3.07 | 0.3884 | 5.8% | 0.65% | low |
 | 12-04 17:00 IST | South Africa vs Bangladesh | G9182 batter_fours | Najmul Hossain Shanto under 2.5 | 2.20 @ feedi_d | 2.09 | 0.5469 | 5.4% | 1.12% | medium |
-| 12-04 17:00 IST | South Africa vs Bangladesh | M13700 batter_runs | Tony De Zorzi under 29.5 | 1.82 @ feedj_d | 1.73 | 0.6319 | 5.1% | 1.57% | medium |
 | 12-04 17:00 IST | South Africa vs Bangladesh | G9182 batter_fours | Tristan Stubbs under 1.5 | 2.00 @ feedi_d | 1.90 | 0.6016 | 5.1% | 1.28% | medium |
 | 12-04 17:00 IST | South Africa vs Bangladesh | G9182 batter_fours | Dewald Brevis under 1.5 | 2.00 @ feedi_d | 1.90 | 0.6008 | 5.0% | 1.26% | medium |
 
@@ -33,10 +32,9 @@ Matches starting in next 168h: **38**, markets priced: **279**, value bets: **8*
 - **South Africa vs Bangladesh / Bowler Total Match Wickets / Shoriful Islam over 1.5** - why: Model 41% vs market 29% for over 1.5 wkts; form 1.6 wkts/spell recency-weighted ODI (n_eff 15.5; last 5: 0, 0, 2, 4, 0), bowls in 94% of games, 8.3 overs/spell; vs South Africa: 5 spells avg 0.8; weather: rain chance up to 93%. Notes: 2 market source(s) for fair price; model 0.412 vs market 0.291; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting; RAIN RISK: up to 93% rain chance, 2.0 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / Bowler Milestones / Shoriful Islam 2+ yes** - why: Model 39% vs market 27% for 2+ wkts; form 1.6 wkts/spell recency-weighted ODI (n_eff 15.5; last 5: 0, 0, 2, 4, 0), bowls in 94% of games, 8.3 overs/spell; vs South Africa: 5 spells avg 0.8; weather: rain chance up to 93%. Notes: 1 market source(s) for fair price; model 0.388 vs market 0.274; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); market fair anchored on moviodds_bet365 O/U 1.5 (de-vigged 0.291); price via unofficial Book A mirror - confirm on Book A before betting; RAIN RISK: up to 93% rain chance, 2.0 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / G9182 batter_fours / Najmul Hossain Shanto under 2.5** - why: Model 55% vs market 42% for under 2.5 fours; form 3.0 fours/inn recency-weighted ODI (n_eff 26.3; last 5: 0, 3, 0, 3, 1), bats in 97% of games played; vs South Africa: 2 inns avg 0.0; weather: rain chance up to 93%. Notes: 2 market source(s) for fair price; model 0.547 vs market 0.423; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 93% rain chance, 2.0 mm forecast during the match - shortened match or void props possible
-- **South Africa vs Bangladesh / M13700 batter_runs / Tony De Zorzi under 29.5** - why: Model 63% vs market 53% for under 29.5 runs; form 38.3 runs/inn recency-weighted ODI (n_eff 12.5; last 5: 65, 0, 79, 72, 17), bats in 87% of games played; at St George'''s Park, Gqeberha: 1 inns avg 119.0; vs Bangladesh: 1 inns avg 65.0; weather: rain chance up to 93%. Notes: 2 market source(s) for fair price; model 0.632 vs market 0.533; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 93% rain chance, 2.0 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / G9182 batter_fours / Tristan Stubbs under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.2 fours/inn recency-weighted ODI (n_eff 9.3; last 5: 1, 1, 1, 1, 2), bats in 95% of games played; vs Bangladesh: 1 inns avg 1.0; weather: rain chance up to 93%. Notes: 2 market source(s) for fair price; model 0.602 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 93% rain chance, 2.0 mm forecast during the match - shortened match or void props possible
 - **South Africa vs Bangladesh / G9182 batter_fours / Dewald Brevis under 1.5** - why: Model 60% vs market 46% for under 1.5 fours; form 1.1 fours/inn recency-weighted ODI (n_eff 8.9; last 5: 1, 0, 0, 3, 2), bats in 94% of games played; vs Bangladesh: 1 inns avg 1.0; weather: rain chance up to 93%. Notes: 2 market source(s) for fair price; model 0.601 vs market 0.463; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 93% rain chance, 2.0 mm forecast during the match - shortened match or void props possible
 
-Unmatched team names (add to mappings/teams.csv): Abbottabad Region (male), Boland Rocks (male), Danube Titans (W) (female), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (male), Peshawar Whites (male), Punjab Titans (male), Sohar Smashers (W) (female), Tribhuwan Army Club (male)
+Unmatched team names (add to mappings/teams.csv): Abbottabad Region (male), Boland Rocks (male), Danube Titans (W) (female), Greytown Cc (male), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (male), Peshawar Whites (male), Punjab Titans (male), Sohar Smashers (W) (female), Standard Cc (male), Tribhuwan Army Club (male)
 
-Runtime 184.3s. Snapshot: `odds_20261202T165140Z.jsonl.gz`
+Runtime 236.6s. Snapshot: `odds_20261202T165815Z.jsonl.gz`
