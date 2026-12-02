@@ -151,7 +151,7 @@ export function cashoutOdds(text) {
   return /^(?:[a-z]+|\d+)\s+point\s+/i.test(quote) ? parseOddsWords(quote) : null;
 }
 
-const RECAP = /\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|personally|what you guys (?:done|did))\b/i;
+const RECAP = /\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|done\s*(?:&|and)\s*dusted|(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|personally|what you guys (?:done|did))\b/i;
 const SLIP = /\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes[ \t]+(?:total|\d+)|\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost))\b/i;
 const CONDITIONAL_ENTRY = /^[^A-Za-z0-9]*(?:will|may|might|would|plan to|looking to)\s+(?:back|lay)\b/i;
 
@@ -210,7 +210,9 @@ export function parseTipText(text) {
   const lines = String(text).split("\n").map((line) => line.trim().replace(/^[^A-Za-z0-9]+/, "")).filter(Boolean);
   const first = lines[0] || raw;
   const selection = lines.length > 1 && /^pre[ -]?match\s+(?:bets?|beta)\s+for\b/i.test(first) ? lines[1] : first;
-  const pp = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups;
+  const performance = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+(?<side>yes|not|no|over|under)\s+(?<line>\d+(?:\.\d+)?)\b/i;
+  const pp = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups
+    ?? lines.map((line) => performance.exec(line)).find(Boolean)?.groups;
   const high = /^highest\s+runs?\s+in\s+an\s+over\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups;
   const runs = /\bstakes?\b/i.test(raw)
     ? /^(?<team>[A-Za-z][A-Za-z .'-]{1,30})\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|overs?|unders?)\s*[!✅]*$/i.exec(first)?.groups : null;

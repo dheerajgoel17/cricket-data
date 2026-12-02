@@ -359,3 +359,13 @@ def test_a_reaction_with_a_result_mark_that_repeats_a_pick_is_not_a_new_play():
         assert classify_tip_intent(text, parse_tip_text(text.split("\n")[-1])) == "result_update"
     assert not is_recap_post("Tim David Over 23.5 @ 1.90 🏏 #AUSvENG")
     assert not is_recap_post("Team A Over 150.5 yes ✅\n\nGood conditions")  # the mark is on a play line (it has a number)
+
+
+def test_performance_line_below_fixture_is_a_points_pick_and_quoted_recap_is_not_a_new_pick():
+    from value_bets.tips_parse import parse_tip_text
+
+    text = "TODAY MATCH\n\nAUS VS ENG\n\nSAM CURRAN PERFORMANCE OVER 36.5\n\n#AUSvENG"
+    pick = parse_tip_text(text)
+    assert (pick["player_name"], pick["stat"], pick["line"], pick["intent"]) == ("SAM CURRAN", "points", 36.5, "tip")
+    assert parse_tip_text("N H SHANTO PLAYER PERFORMANCE OVER 25.5")["stat"] == "points"
+    assert parse_tip_text(f"DONE & DUSTED 🎯\n\n{text}")["intent"] == "result_update"

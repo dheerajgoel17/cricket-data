@@ -560,17 +560,28 @@ def collect(
         for p in posts:
             sid = str(p["id"])
             ext_id = tips_parse.tip_id_twitter(sid)
+            if ext_id in shared_ids:
+                x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
+                continue
+            caption = p.get("text") or ""
+            photo_url = p.get("photo_url") or ""
+            image = ""
+            if photo_url and (not caption or tips_parse.is_parlay_post(caption)):
+                from . import tips_ocr
+
+                image = tips_ocr.ocr_public_photo(photo_url, psm=3, preserve_lines=True)
             rows = _announced_rows(
                 t,
                 source="twitter",
                 ext_id=ext_id,
-                text=p.get("text") or "",
+                text=caption or image,
+                photo_url=photo_url,
+                image=image,
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 parent_id=tips_parse.tip_id_twitter(p["reply_to"]) if p.get("reply_to") else "",
             )
-            if ext_id not in shared_ids:
-                tips.extend(rows)
+            tips.extend(rows)
             try:
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
             except ValueError:

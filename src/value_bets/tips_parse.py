@@ -71,6 +71,10 @@ _WINNER_PREFIX = re.compile(
 _ANNOUNCED_PP = re.compile(
     r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
 )
+_PERFORMANCE = re.compile(
+    r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+"
+    r"(?P<side>yes|not|no|over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
+)
 _ANNOUNCED_HIGH_OVER = re.compile(
     r"^highest\s+runs?\s+in\s+an\s+over\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
 )
@@ -163,7 +167,8 @@ def cashout_odds(text: str) -> float | None:
 
 _RECAP = re.compile(
     r"\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|personally|"
-    r"(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|what you guys (?:done|did))\b", re.I,
+    r"done\s*(?:&|and)\s*dusted|(?:easy|easiest|another|session|big)\s+win|"
+    r"(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|what you guys (?:done|did))\b", re.I,
 )
 _SLIP = re.compile(
     r"\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes[ \t]+(?:total|\d+)|"
@@ -379,7 +384,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     first = lines[0] if lines else raw
     selection = lines[1] if len(lines) > 1 and _PREMATCH.match(first) else first
     pick: dict[str, Any] | None = None
-    pp = _ANNOUNCED_PP.match(selection)
+    pp = _ANNOUNCED_PP.match(selection) or next((match for ln in lines if (match := _PERFORMANCE.match(ln))), None)
     high = _ANNOUNCED_HIGH_OVER.match(selection)
     runs = _STAKED_RUNLINE.fullmatch(first) if re.search(r"\bstakes?\b", raw, re.I) else None
     if quote := pp or high or runs:

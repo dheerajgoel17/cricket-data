@@ -34,6 +34,28 @@ def test_a_first_read_of_the_x_feed_ignores_posts_older_than_two_months(monkeypa
     assert [t["id"] for t in tips] == ["x:1"]
 
 
+def test_x_parlay_poll_reads_the_attached_photo(monkeypatch):
+    from datetime import datetime, timezone
+
+    from value_bets import tips_ocr, tips_poll, tips_x
+
+    photo = "https://pbs.twimg.com/media/ticket.jpg"
+    post = {"id": "1", "text": "Playing this parlay", "photo_url": photo,
+            "posted_at": datetime.now(timezone.utc).isoformat()}
+    monkeypatch.setattr(tips_x, "fetch_handle_timeline", lambda handle, **kwargs: [post])
+
+    def read_image(url, **kwargs):
+        assert url == photo
+        return ("Karnataka U23 - Jammu And Kashmiri\nKarnataka U23 1.50\nWinner (Incl. Super Over)\n"
+                "Assam U23 - Uttar Pradesh U23\nUttar Pradesh U23 1.60\nWinner (Incl. Super Over)\n"
+                "Total odds: 2.40")
+
+    monkeypatch.setattr(tips_ocr, "ocr_public_photo", read_image)
+    (row,), state = tips_poll.collect([{"tipster_key": "example", "x_handle": "example"}], {}, avatars=False)
+    assert (row["id"], row["pick"]["kind"], row["pick"]["odds"]) == ("x:1", "parlay", 2.40)
+    assert state["x"]["example"] == 1
+
+
 def test_a_telegram_post_that_shares_the_tipsters_own_x_post_with_a_line_of_chatter_is_read_through_the_link():
     from value_bets.tips_poll import _own_link
 

@@ -39,26 +39,47 @@ def relay_url() -> str:
     return (os.environ.get("TIPS_X_RELAY_URL") or "").rstrip("/") if os.environ.get("TIPS_INGEST_TOKEN") else ""
 
 
-def parse_feed(xml: str, *, after_id: int = 0, since: datetime | None = None) -> list[dict[str, Any]]:
+def _feed_photo(markup: str) -> str:
+    """Resolve a feed's first X photo to the public image CDN before the OCR fetch."""
+    for source in re.findall(r"""<img\b[^>]*?\s+src\s*=\s*["']([^"']+)["']""", markup, re.I):
+        if "/pic/" in source:
+            source = urllib.parse.unquote(source.split("/pic/", 1)[1])
+            if source.startswith("media/"):
+                source = "https://pbs.twimg.com/" + source
+        try:
+            url = urllib.parse.urlsplit(source)
+        except ValueError:
+            continue
+        if url.scheme == "https" and url.netloc == "pbs.twimg.com" and re.fullmatch(r"/media/[A-Za-z0-9_.-]+", url.path):
+            return url.geturl()
+    return ""
+
+
+def parse_feed(xml: str, *, handle: str = "", after_id: int = 0, since: datetime | None = None) -> list[dict[str, Any]]:
     """Posts from an RSS timeline feed, oldest first: status id from the item link, time from pubDate, text from the description."""
     since_utc = since.astimezone(timezone.utc) if since is not None and since.tzinfo else (since.replace(tzinfo=timezone.utc) if since is not None else None)
     out: list[dict[str, Any]] = []
     for item in re.findall(r"<item>(.*?)</item>", xml or "", re.S):
         link = re.search(r"<link>\s*([^<\s]+)\s*</link>", item)
-        sid = re.search(r"/status/(\d{15,22})", link[1]) if link else None
+        status = re.search(r"/([A-Za-z0-9_]+)/status/(\d{15,22})(?:[/?#]|$)", link[1]) if link else None
         desc = re.search(r"<description>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</description>", item, re.S)
         when = re.search(r"<pubDate>\s*([^<]+?)\s*</pubDate>", item)
-        if not sid or not desc or int(sid[1]) <= after_id:
+        if not status or not desc or int(status[2]) <= after_id or (handle and status[1].casefold() != handle.casefold()):
             continue
-        text = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</p>", "\n", html.unescape(desc[1])))
+        markup = html.unescape(desc[1])
+        photo = _feed_photo(markup)
+        text = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</p>", "\n", markup))
         text = re.sub(r"\n{3,}", "\n\n", "\n".join(" ".join(line.split()) for line in text.splitlines())).strip()
         try:
             posted = parsedate_to_datetime(when[1]).astimezone(timezone.utc) if when else None
         except (TypeError, ValueError):
             posted = None
-        if not text or (since_utc and posted and posted < since_utc):
+        if not (text or photo) or (since_utc and posted and posted < since_utc):
             continue
-        out.append({"id": sid[1], "text": text, "posted_at": posted.strftime("%Y-%m-%dT%H:%M:%SZ") if posted else normalize_posted_at("", sid[1]), "url": ""})
+        author, sid = status.groups()
+        out.append({"id": sid, "text": text, "posted_at": posted.strftime("%Y-%m-%dT%H:%M:%SZ") if posted else normalize_posted_at("", sid),
+                    "url": f"https://x.com/{author}/status/{sid}",
+                    **({"photo_url": photo} if photo else {})})
     return sorted(out, key=lambda p: int(p["id"]))
 
 
@@ -158,7 +179,7 @@ def fetch_handle_timeline(
             req = urllib.request.Request(f"{relay}?h={urllib.parse.quote(user, safe='')}", headers={
                 "User-Agent": UA, "Accept": "application/json", "Authorization": f"Bearer {os.environ['TIPS_INGEST_TOKEN'].strip()}"})
             with urllib.request.urlopen(req, timeout=25) as r:  # noqa: S310 — the site's own URL from env
-                posts = parse_feed(json.load(r).get("xml") or "", after_id=after_id, since=since)
+                posts = parse_feed(json.load(r).get("xml") or "", handle=user, after_id=after_id, since=since)
             time.sleep(max(0.0, pause))
             if diagnostics is not None:
                 diagnostics.update(status="ok" if posts else "no_new_posts", via="relay")
@@ -174,7 +195,7 @@ def fetch_handle_timeline(
                     body = r.read().decode("utf-8", "replace")
                 if "<item>" not in body:
                     raise ValueError("no items")  # a page that is not a timeline must not read as "nothing new"
-                posts = parse_feed(body, after_id=after_id, since=since)
+                posts = parse_feed(body, handle=user, after_id=after_id, since=since)
                 time.sleep(max(0.0, pause))
                 if diagnostics is not None:
                     diagnostics.update(status="ok" if posts else "no_new_posts", via="feed")
