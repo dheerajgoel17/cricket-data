@@ -1,180 +1,27 @@
-name: Tips poll
-
-# Poll tipster Telegram (public HTML + optional private MTProto) and X syndication, then settle open tips.
-# Off until SITE_URL + TIPS_INGEST_TOKEN (and optional TG/X env) are set. Free paths only — no paid X API.
-# Manual run: set `since` to YYYY-MM-DD (e.g. 2026-11-01) for a one-shot backfill.
+name: Separate The Cricket Edge tipster
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
-      since:
-        description: "Backfill from UTC date (YYYY-MM-DD). Leave empty for incremental poll."
-        required: false
-        default: ""
-      groq_probe:
-        description: "Test the configured Groq audit model using synthetic examples only."
-        type: boolean
-        default: false
-      until:
-        description: "Exclusive end date or ISO timestamp for a read-only Telegram audit batch."
-        required: false
-        default: ""
       dry_run:
-        description: "Report source coverage without publishing tips or advancing cursors."
+        description: Check existing TC Edge rows without writing.
         type: boolean
-        default: false
-      telegram_only:
-        description: "Check Telegram channels only."
-        type: boolean
-        default: false
-      tipster:
-        description: "Only poll this configured tipster key"
-        required: false
-        default: ""
-      ai_audit:
-        description: "Read-only Telegram text audit using Workers AI. Requires since."
-        type: boolean
-        default: false
-      explain_matches:
-        description: "Space-separated match ids: print the public scorecard summary settlement reads (no private data)."
-        required: false
-        default: ""
-      evidence:
-        description: "Read-only private Telegram evidence bundle (encrypted artifact). Requires since."
-        type: boolean
-        default: false
-  pull_request:
-    paths:
-      - "src/value_bets/tips_*.py"
-      - "tests/value_bets/test_tips_*.py"
-      - "config/tipsters.json"
-      - ".github/workflows/tips-poll.yml"
-
+        default: true
 permissions:
-  contents: write
-
+  contents: read
 concurrency:
-  group: tips-poll${{ inputs.ai_audit && '-audit' || inputs.dry_run && format('-dry-run-{0}', github.run_id) || '' }}
+  group: separate-the-cricket-edge
   cancel-in-progress: false
-
 jobs:
-  run:
+  apply:
+    if: github.ref == 'refs/heads/codex/separate-the-cricket-edge'
     runs-on: ubuntu-latest
-    timeout-minutes: 65
-    env:
-      BASE_DATA_URL: ${{ secrets.BASE_DATA_URL }}
-      SITE_URL: ${{ vars.SITE_URL }}
-      DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
-      TIPS_INGEST_TOKEN: ${{ secrets.TIPS_INGEST_TOKEN }}
-      TIPS_TG_PREVIEW_BASE: ${{ secrets.TIPS_TG_PREVIEW_BASE }}
-      TIPS_X_SYNDICATION_BASE: ${{ secrets.TIPS_X_SYNDICATION_BASE }}
-      TIPS_X_SYNDICATION_PATH: ${{ secrets.TIPS_X_SYNDICATION_PATH }}
-      TIPS_X_OEMBED_URL: ${{ vars.TIPS_X_OEMBED_URL }}
-      TIPS_X_FEED_BASE: ${{ vars.TIPS_X_FEED_BASE }}
-      TIPS_X_RELAY_URL: ${{ vars.TIPS_X_RELAY == '1' && vars.SITE_URL && format('{0}/api/x-feed', vars.SITE_URL) || '' }}
-      TIPS_TG_API_ID: ${{ secrets.TIPS_TG_API_ID }}
-      TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
-      TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
-      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Install Tesseract (free OCR for tip images)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
-      - name: Install
-        run: pip install -e ".[tips]"
-      - name: Poll tipsters
-        if: ${{ github.event_name == 'pull_request' || inputs.since != '' || inputs.groq_probe || inputs.dry_run || inputs.telegram_only || inputs.tipster != '' || inputs.ai_audit || inputs.explain_matches != '' || inputs.evidence }}
+          persist-credentials: false
+      - run: python3 .github/cricket-edge-history-apply.py
         env:
-          TIPS_GROQ_PROBE: ${{ inputs.groq_probe }}
-          GROQ_API_KEY: ${{ (inputs.groq_probe || (vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request')) && secrets.GROQ_API_KEY || '' }}
-          TIPS_UNTIL: ${{ inputs.until }}
-          TIPS_SINCE: ${{ inputs.since || '' }}
-          TIPS_AI_AUDIT: ${{ inputs.ai_audit }}
-          TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request' && '1' || '' }}
-          GEMINI_API_KEY: ${{ vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
-          TIPS_AI_RECOVER: ${{ !inputs.ai_audit && vars.TIPS_AI_RECOVER == '1' && github.event_name != 'pull_request' && '1' || '' }}
-          TIPS_CLOUDFLARE_API_BASE: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && github.event_name != 'pull_request' && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && github.event_name != 'pull_request' && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
-          CLOUDFLARE_API_TOKEN: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && github.event_name != 'pull_request' && (secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN) || '' }}
-          TIPS_TELEGRAM_ONLY: ${{ inputs.telegram_only }}
-          TIPS_TIPSTER: ${{ inputs.tipster }}
-          TIPS_EVIDENCE: ${{ inputs.evidence }}
-          TIPS_DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
-        run: |
-          if [ "$TIPS_GROQ_PROBE" = true ]; then
-            python -m value_bets.tips_audit
-            exit
-          fi
-          args=()
-          if [ "$TIPS_DRY_RUN" = true ]; then args+=(--dry-run); fi
-          if [ "$TIPS_AI_AUDIT" = true ]; then args+=(--ai-audit); fi
-          if [ "$TIPS_TELEGRAM_ONLY" = true ]; then args+=(--telegram-only); fi
-          if [ -n "$TIPS_SINCE" ]; then args+=(--since "$TIPS_SINCE"); fi
-          if [ -n "$TIPS_TIPSTER" ]; then args+=(--tipster "$TIPS_TIPSTER"); fi
-          if [ -n "$TIPS_UNTIL" ]; then args+=(--until "$TIPS_UNTIL"); fi
-          if [ "$TIPS_EVIDENCE" = true ]; then args+=(--evidence-dir "$RUNNER_TEMP/evidence"); fi
-          python -m value_bets.tips_poll "${args[@]}"
-      - name: Upload encrypted evidence
-        if: ${{ inputs.evidence && github.event_name != 'pull_request' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: tips-evidence
-          path: ${{ runner.temp }}/evidence
-          retention-days: 2
-      - name: Base archive cache date
-        if: ${{ github.event_name != 'pull_request' && !inputs.groq_probe && !inputs.dry_run && !inputs.ai_audit && !inputs.evidence && env.SUPABASE_SERVICE_KEY != '' }}
-        id: day
-        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
-      - name: Restore Base archive
-        if: ${{ steps.day.outputs.date != '' }}
-        uses: actions/cache@v4
-        with:
-          path: .tipscache/all_json.zip
-          key: tips-base-${{ steps.day.outputs.date }}
-      - name: Fetch Base archive
-        if: ${{ steps.day.outputs.date != '' && env.BASE_DATA_URL != '' }}
-        run: |
-          if [ ! -f .tipscache/all_json.zip ]; then
-            python scripts/download_base_archive.py .tipscache/all_json.zip
-          fi
-        continue-on-error: true
-      - name: Poll and settle loop (about 55 minutes, Telegram every 30 s)
-        id: loop
-        if: ${{ github.event_name != 'pull_request' && inputs.since == '' && !inputs.groq_probe && !inputs.dry_run && !inputs.telegram_only && inputs.tipster == '' && !inputs.ai_audit && inputs.explain_matches == '' && !inputs.evidence }}
-        env:
-          TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && '1' || '' }}
-          GEMINI_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.GEMINI_API_KEY || '' }}
-          GROQ_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.GROQ_API_KEY || '' }}
-          TIPS_AI_RECOVER: ${{ vars.TIPS_AI_RECOVER == '1' && '1' || '' }}
-          TIPS_CLOUDFLARE_API_BASE: ${{ (vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ (vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
-          CLOUDFLARE_API_TOKEN: ${{ (vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && (secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN) || '' }}
-        run: bash scripts/tips_loop.sh
-      - name: Explain match scorecards
-        if: ${{ inputs.explain_matches != '' && steps.day.outputs.date != '' }}
-        env:
-          EXPLAIN: ${{ inputs.explain_matches }}
-        run: |
-          python scripts/download_base_archive.py .tipscache/all_json.zip 2>/dev/null || true
-          python -m value_bets.tips_settle --zip .tipscache/all_json.zip --explain $EXPLAIN
-      - name: Settle tips
-        if: ${{ steps.loop.outcome == 'skipped' && inputs.explain_matches == '' && steps.day.outputs.date != '' }}
-        run: |
-          if [ -f .tipscache/all_json.zip ]; then
-            python -m value_bets.tips_settle --zip .tipscache/all_json.zip
-          else
-            python -m value_bets.tips_settle
-          fi
-      - name: Commit poll cursors
-        if: ${{ github.event_name != 'pull_request' && !inputs.groq_probe && !inputs.dry_run && !inputs.ai_audit }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add value_bets/out/tips_poll_state.json || true
-          git diff --cached --quiet || git commit -m "chore(tips): advance tipster poll cursors"
-          git push || true
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
