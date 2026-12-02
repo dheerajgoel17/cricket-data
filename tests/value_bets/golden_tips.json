@@ -255,6 +255,82 @@
           "state": "accept"
         }
       ]
+    },
+    {
+      "name": "plays",
+      "posts": [
+        {
+          "id": "r1",
+          "text": "Bangladesh Over 233.5 @ Evens \ud83c\udfcf\n\nAlso Hridoy To Score Over 27.5 @ 1.90\n\n#SAvAUS",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "team_total_runs",
+              "over",
+              233.5
+            ],
+            [
+              "player_stat",
+              "over",
+              27.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry",
+              "plays": []
+            },
+            {
+              "intent": "entry",
+              "plays": []
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "r2",
+          "text": "Winner From Adelaide \ud83d\ude0d\u2705\ud83c\udfc6\n\n#WBBL\n\nAdelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90 \ud83c\udfcf Predict On",
+          "want": "chatter",
+          "rules": "chatter",
+          "plays": [],
+          "models": [
+            {
+              "intent": "chatter",
+              "plays": []
+            },
+            {
+              "intent": "chatter",
+              "plays": []
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "r3",
+          "text": "Adelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "fow_4",
+              "over",
+              119.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry",
+              "plays": []
+            },
+            {
+              "intent": "entry",
+              "plays": []
+            }
+          ],
+          "state": "accept"
+        }
+      ]
     }
   ]
 }

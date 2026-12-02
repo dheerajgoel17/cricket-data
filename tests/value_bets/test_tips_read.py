@@ -42,7 +42,7 @@ def test_models_that_disagree_with_each_other_or_the_rules_hold_the_post():
 
 def test_a_model_reply_never_carries_a_number_or_an_unknown_entry_into_a_row():
     reply = {"intent": "exit", "closes": "made-up", "price": 9.9, "note": "x"}
-    assert tips_read._clean(reply, {"p3"}) == {"intent": "exit", "closes": None, "side": "", "note": "x"}
+    assert tips_read._clean(reply, {"p3"}) == {"intent": "exit", "closes": None, "side": "", "plays": [], "note": "x"}
     assert tips_read._clean([{"intent": "exit", "closes": "p3"}], {"p3"})["closes"] == "p3"
     assert tips_read._clean({"intent": "buy"}, set()) is None
 
@@ -231,3 +231,55 @@ def test_vet_counts_a_post_read_by_one_provider(monkeypatch):
     assert tips_read.vet(rows, "Some batting", "t", "x") == rows
     usage = tips_read.usage()
     assert usage["solo"] == 1 and usage["unverified"] == 0
+
+
+RAHUL = "Bangladesh Over 233.5 @ Evens 🏏\n\nAlso Hridoy To Score Over 27.5 @ 1.90\n\n#SAvAUS"
+RAHUL_PLAYS = [
+    {"market": "team_total_runs", "subject": "Bangladesh", "stat": "", "side_word": "Over", "line_text": "233.5", "price_text": "Evens", "action": "back", "number": "", "quote": "Bangladesh Over 233.5 @ Evens"},
+    {"market": "player_stat", "subject": "Hridoy", "stat": "runs", "side_word": "Over", "line_text": "27.5", "price_text": "1.90", "action": "back", "number": "", "quote": "Hridoy To Score Over 27.5 @ 1.90"},
+]
+
+
+def test_a_models_plays_become_picks_only_with_words_and_numbers_from_the_post():
+    team, player = (tips_read.play_pick(p, RAHUL) for p in RAHUL_PLAYS)
+    assert (team["kind"], team["market"], team["team"], team["side"], team["line"], team["odds"]) == ("fancy", "team_total_runs", "Bangladesh", "over", 233.5, 2.0)
+    assert (player["kind"], player["player_name"], player["stat"], player["line"], player["odds"]) == ("prop", "Hridoy", "runs", 27.5, 1.9)
+    assert team["line_text"] == "Bangladesh Over 233.5 @ Evens" and player["line_text"] == "Hridoy To Score Over 27.5 @ 1.90"
+    invented = [{**RAHUL_PLAYS[0], "line_text": "240.5"}, {**RAHUL_PLAYS[0], "subject": "India"}, {**RAHUL_PLAYS[0], "market": "made_up"},
+                {**RAHUL_PLAYS[1], "stat": "sneezes"}, {**RAHUL_PLAYS[0], "side_word": "under"}]
+    assert [tips_read.play_pick(p, RAHUL) for p in invented] == [None] * 5   # a line, a name, a market, a stat, a side that the post does not contain
+    assert tips_read.play_pick({**RAHUL_PLAYS[0], "price_text": "3.50"}, RAHUL)["odds"] == 1.85  # a price not in the post is ignored, never invented
+    exchange = tips_read.play_pick({"market": "team_total_runs", "subject": "BANGLAMONG", "stat": "", "side_word": "YES", "line_text": "208", "price_text": "", "action": "back", "number": "", "quote": ""}, "BANGLAMONG 208 YES\nHALF STAKE MORE")
+    assert (exchange["side"], exchange["line"], exchange["odds"], exchange["units"]) == ("over", 207.5, 2.0, 0.5)
+    fow = tips_read.play_pick({"market": "fall_of_wicket", "subject": "Adelaide", "stat": "", "side_word": "Over", "line_text": "119.5", "price_text": "1.90", "action": "back", "number": "4", "quote": ""}, "Adelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90")
+    assert fow["market"] == "fow_4" and fow["line"] == 119.5
+
+
+def test_two_readers_must_find_the_same_plays_and_one_reader_stands_alone_when_the_other_is_resting():
+    a = {"intent": "entry", "closes": None, "side": "", "plays": RAHUL_PLAYS, "note": ""}
+    b = {**a, "plays": RAHUL_PLAYS[:1]}
+    assert len(tips_read.agreed_plays(a, a, RAHUL)) == 2
+    assert [p.get("team") for p in tips_read.agreed_plays(a, b, RAHUL)] == ["Bangladesh"]  # only what both found
+    assert len(tips_read.agreed_plays(a, None, RAHUL)) == 2
+    assert tips_read.agreed_plays(None, None, RAHUL) == []
+
+
+def test_vet_uses_the_models_plays_over_the_parser_and_keeps_the_parser_as_the_backup(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.delenv("TIPS_AI_PLAYS", raising=False)  # on by default
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "plays_used": 0, "plays_differ": [], "seeded": set()})
+    reading = {"intent": "entry", "closes": None, "side": "", "plays": RAHUL_PLAYS, "note": ""}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (reading, reading))
+    one_play_by_parser = [{"id": "x:1", "pick": {"kind": "fancy", "market": "Bangladesh", "team": "Bangladesh", "side": "over", "line": 233.5, "action": "back", "intent": "tip"}}]
+    rebuilt = lambda picks: [{"id": f"x:1#{i}", "pick": p} for i, p in enumerate(picks)]  # noqa: E731
+    out = tips_read.vet(one_play_by_parser, RAHUL, "t", "x:1", rebuild=rebuilt)
+    assert [r["pick"].get("player_name") or r["pick"]["team"] for r in out] == ["Bangladesh", "Hridoy"]
+    usage = tips_read.usage()
+    assert usage["plays_used"] == 2 and usage["plays_differ"] == [{"id": "x:1", "parser": 1, "models": 2}]
+    nothing_valid = {**reading, "plays": [{**RAHUL_PLAYS[0], "line_text": "999"}]}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (nothing_valid, nothing_valid))
+    assert tips_read.vet(one_play_by_parser, RAHUL, "t", "x:2", rebuild=rebuilt) == one_play_by_parser  # the models gave no usable play: the parser stands
+    monkeypatch.setenv("TIPS_AI_PLAYS", "0")
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (reading, reading))
+    assert tips_read.vet(one_play_by_parser, RAHUL, "t", "x:3", rebuild=rebuilt) == one_play_by_parser  # switched off with TIPS_AI_PLAYS=0: nothing changes

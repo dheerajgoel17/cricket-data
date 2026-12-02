@@ -241,7 +241,14 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
     rows = _board_odds(rows, text, photo_url)
     fixtures = _fixtures_for(str(kwargs.get("posted_at") or "")) if tips_read.enabled() else None
-    return tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""), photo_url, fixtures, _recent_context)
+
+    def rebuild(picks: list[dict]) -> list[dict]:  # the models' plays as rows, each with its own words
+        return [row for i, pick in enumerate(picks) if
+                (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=pick.get("line_text") or text,
+                                 announced_pick={k: v for k, v in pick.items() if k != "line_text"}, **kwargs))]
+
+    return tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
+                         photo_url, fixtures, _recent_context, rebuild)
 
 
 def _recent_context(tipster_key: str) -> tuple[list[str], list[dict]]:
