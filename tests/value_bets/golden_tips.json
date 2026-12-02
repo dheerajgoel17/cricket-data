@@ -204,22 +204,6 @@
             }
           ],
           "state": "accept"
-        },
-        {
-          "id": "c2",
-          "text": "GREENING UP AT 1.23\n\nGOD MODE",
-          "want": "green_up",
-          "rules": "green_up",
-          "models": [
-            {
-              "intent": "green_up"
-            },
-            {
-              "intent": "green_up"
-            }
-          ],
-          "state": "accept",
-          "scripted": true
         }
       ]
     },
@@ -253,6 +237,136 @@
             }
           ],
           "state": "accept"
+        }
+      ]
+    },
+    {
+      "name": "plays",
+      "posts": [
+        {
+          "id": "r1",
+          "text": "Bangladesh Over 233.5 @ Evens \ud83c\udfcf\n\nAlso Hridoy To Score Over 27.5 @ 1.90\n\n#SAvAUS",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "team_total_runs",
+              "over",
+              233.5
+            ],
+            [
+              "player_stat",
+              "over",
+              27.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry",
+              "plays": []
+            },
+            {
+              "intent": "entry",
+              "plays": []
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "r2",
+          "text": "Winner From Adelaide \ud83d\ude0d\u2705\ud83c\udfc6\n\n#WBBL\n\nAdelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90 \ud83c\udfcf Predict On",
+          "want": "chatter",
+          "rules": "chatter",
+          "plays": [],
+          "models": [
+            {
+              "intent": "chatter",
+              "plays": []
+            },
+            {
+              "intent": "chatter",
+              "plays": []
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "r3",
+          "text": "Adelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "fow_4",
+              "over",
+              119.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry",
+              "plays": []
+            },
+            {
+              "intent": "entry",
+              "plays": []
+            }
+          ],
+          "state": "accept"
+        }
+      ]
+    },
+    {
+      "name": "match-totals",
+      "posts": [
+        {
+          "id": "v1",
+          "text": "\ud83c\udde6\ud83c\uddfa Australia vs England | 2 PM\n\nTotal Sixes 18 Not 1.5 Units / 15,000\n\n\u2022Bet available at: http://zircon7.com (Premium Section)\n\n\u2022 A very high line for this ground. Despite both teams having plenty of big hitters, I believe this should be around 15-16.",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "match_total_sixes",
+              "under",
+              17.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry",
+              "plays": []
+            },
+            {
+              "intent": "entry",
+              "plays": []
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "v2",
+          "text": "\ud83c\udde6\ud83c\uddfa Australia vs England | 2 PM\n\nHighest Partnership Balls in the Match 47 Not 1.25 Unit / 12,500\n\n\u2022Bet available at: http://zircon247.com (Exchange)\n\n\u2022 Don't see this happening again unless someone comes up with an absolute out-of-the-world innings.",
+          "want": "entry",
+          "rules": "chatter",
+          "plays": [
+            [
+              "match_total_pship_balls",
+              "under",
+              46.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry",
+              "plays": []
+            },
+            {
+              "intent": "entry",
+              "plays": []
+            }
+          ],
+          "state": "hold",
+          "parser_misses": true
         }
       ]
     }
