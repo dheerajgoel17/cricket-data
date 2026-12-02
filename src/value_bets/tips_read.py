@@ -66,7 +66,7 @@ PROMPT = (
     'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat or match_winner), subject (the team or player as written), '
     'stat (runs, balls, fours, sixes, wickets, catches; for player_stat), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
-    "A reaction to an earlier bet (a result, a recap, a tick or cross mark) is chatter, not a new play. "
+    "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
     'When today\'s matches are listed and the post is about a team (by any nickname or short form), put in "side" that team exactly as the list spells it; otherwise "".'
 )
 BREAKER_SECONDS = 600  # a reader that is refused (limit reached, outage) is not asked again for 10 minutes
@@ -317,7 +317,7 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
     rules = rules_intent(text, (rows[0].get("pick") if rows else None) or None)
     state, why = verdict(rules, a, b, parent_id)
     intents = {m["intent"] for m in (a, b) if m}
-    picks = agreed_plays(a, b, text) if plays_enabled() and rebuild and intents == {"entry"} else []
+    picks = agreed_plays(a, b, text) if plays_enabled() and rebuild and intents == {"entry"} and not tips_parse.is_recap_post(text) else []  # a recap is never turned into a play
     if picks:  # the models read the post first: their plays (each checked against the words of the post) replace the parser's; the parser is the backup when they cannot
         state, why = "accept", "the models read the plays"
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])

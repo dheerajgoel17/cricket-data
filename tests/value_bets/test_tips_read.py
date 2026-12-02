@@ -283,3 +283,17 @@ def test_vet_uses_the_models_plays_over_the_parser_and_keeps_the_parser_as_the_b
     monkeypatch.setenv("TIPS_AI_PLAYS", "0")
     monkeypatch.setattr(tips_read, "read", lambda *a, **k: (reading, reading))
     assert tips_read.vet(one_play_by_parser, RAHUL, "t", "x:3", rebuild=rebuilt) == one_play_by_parser  # switched off with TIPS_AI_PLAYS=0: nothing changes
+
+
+def test_a_recap_is_never_turned_into_a_play_even_when_the_models_read_it_as_an_entry(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.delenv("TIPS_AI_PLAYS", raising=False)
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "plays_used": 0, "plays_differ": [], "seeded": set()})
+    recap = "Winner From Adelaide 😍✅🏆\n\n#WBBL\n\nAdelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90 🏏 Predict On"
+    play = {"market": "fall_of_wicket", "subject": "Adelaide", "stat": "", "side_word": "Over", "line_text": "119.5", "price_text": "1.90", "action": "back", "number": "4", "quote": ""}
+    reading = {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (reading, reading))
+    rows = [{"id": "x:1", "pick": {"kind": "fancy", "market": "fow_4", "team": "Adelaide", "side": "over", "line": 119.5, "action": "back", "intent": "tip"}}]
+    assert tips_read.vet(rows, recap, "t", "x:1", rebuild=lambda picks: [{"id": "new", "pick": p} for p in picks]) == []  # held: the rules call it a recap
+    assert tips_read.usage()["plays_used"] == 0

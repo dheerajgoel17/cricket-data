@@ -204,22 +204,6 @@
             }
           ],
           "state": "accept"
-        },
-        {
-          "id": "c2",
-          "text": "GREENING UP AT 1.23\n\nGOD MODE",
-          "want": "green_up",
-          "rules": "green_up",
-          "models": [
-            {
-              "intent": "green_up"
-            },
-            {
-              "intent": "green_up"
-            }
-          ],
-          "state": "accept",
-          "scripted": true
         }
       ]
     },
