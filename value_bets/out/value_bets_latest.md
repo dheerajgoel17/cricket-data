@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-02 23:26 IST
+# Cricket value bets - 2026-12-02 23:33 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -7,12 +7,12 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
 - **smarkets**: ok, 297 prices
 - **feedk**: ok, 120 prices, 4 events
-- **feedl**: ok, 343 prices, 28 events
 - **feedf**: ok, 124 prices, 3 events
+- **feedl**: ok, 343 prices, 28 events
 - **feede**: ok, 188 prices, 13 events
 - **feedj**: ok, 406 prices, 8 events
-- **feedh**: ok, 1148 prices, 86 events
-- **feedi**: ok, 1520 prices, 50 events
+- **feedh**: ok, 1148 prices, 90 events
+- **feedi**: ok, 1520 prices, 49 events
 
 Matches starting in next 168h: **38**, markets priced: **272**, value bets: **9** (new alerts: 0). Min edge 5%.
 
@@ -41,4 +41,4 @@ Matches starting in next 168h: **38**, markets priced: **272**, value bets: **9*
 
 Unmatched team names (add to mappings/teams.csv): Abbottabad Region (male), Danube Titans (W) (female), Greytown Cc (male), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (male), Punjab Titans (male), Sohar Smashers (W) (female), Standard Cc (male), Tribhuwan Army Club (male), Young Natalians Cc (male)
 
-Runtime 191.9s. Snapshot: `odds_20261202T175655Z.jsonl.gz`
+Runtime 163.3s. Snapshot: `odds_20261202T180319Z.jsonl.gz`
