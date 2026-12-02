@@ -39,6 +39,22 @@ def relay_url() -> str:
     return (os.environ.get("TIPS_X_RELAY_URL") or "").rstrip("/") if os.environ.get("TIPS_INGEST_TOKEN") else ""
 
 
+def _feed_photo(markup: str) -> str:
+    """Resolve a feed's first X photo to the public image CDN before the OCR fetch."""
+    for source in re.findall(r"""<img\b[^>]*?\s+src\s*=\s*["']([^"']+)["']""", markup, re.I):
+        if "/pic/" in source:
+            source = urllib.parse.unquote(source.split("/pic/", 1)[1])
+            if source.startswith("media/"):
+                source = "https://pbs.twimg.com/" + source
+        try:
+            url = urllib.parse.urlsplit(source)
+        except ValueError:
+            continue
+        if url.scheme == "https" and url.netloc == "pbs.twimg.com" and re.fullmatch(r"/media/[A-Za-z0-9_.-]+", url.path):
+            return url.geturl()
+    return ""
+
+
 def parse_feed(xml: str, *, after_id: int = 0, since: datetime | None = None) -> list[dict[str, Any]]:
     """Posts from an RSS timeline feed, oldest first: status id from the item link, time from pubDate, text from the description."""
     since_utc = since.astimezone(timezone.utc) if since is not None and since.tzinfo else (since.replace(tzinfo=timezone.utc) if since is not None else None)
@@ -50,15 +66,18 @@ def parse_feed(xml: str, *, after_id: int = 0, since: datetime | None = None) ->
         when = re.search(r"<pubDate>\s*([^<]+?)\s*</pubDate>", item)
         if not sid or not desc or int(sid[1]) <= after_id:
             continue
-        text = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</p>", "\n", html.unescape(desc[1])))
+        markup = html.unescape(desc[1])
+        photo = _feed_photo(markup)
+        text = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</p>", "\n", markup))
         text = re.sub(r"\n{3,}", "\n\n", "\n".join(" ".join(line.split()) for line in text.splitlines())).strip()
         try:
             posted = parsedate_to_datetime(when[1]).astimezone(timezone.utc) if when else None
         except (TypeError, ValueError):
             posted = None
-        if not text or (since_utc and posted and posted < since_utc):
+        if not (text or photo) or (since_utc and posted and posted < since_utc):
             continue
-        out.append({"id": sid[1], "text": text, "posted_at": posted.strftime("%Y-%m-%dT%H:%M:%SZ") if posted else normalize_posted_at("", sid[1]), "url": ""})
+        out.append({"id": sid[1], "text": text, "posted_at": posted.strftime("%Y-%m-%dT%H:%M:%SZ") if posted else normalize_posted_at("", sid[1]), "url": "",
+                    **({"photo_url": photo} if photo else {})})
     return sorted(out, key=lambda p: int(p["id"]))
 
 

@@ -29,6 +29,16 @@ def test_feed_respects_the_cursor_and_the_since_date():
     assert tips_x.parse_feed("") == [] and tips_x.parse_feed("<html>not a feed</html>") == []
 
 
+def test_feed_preserves_original_x_photo_and_ignores_other_image_hosts():
+    media = ('<img src="https://mirror.invalid/pic/media%2Fticket.jpg"/>'
+             '<img src="https://pbs.twimg.com.invalid/media/wrong.jpg"/>')
+    item = FEED.replace("Mitch Marsh — 119 (57)", media)
+    first = tips_x.parse_feed(item)[0]
+    assert first["text"] == ""
+    assert first["photo_url"] == "https://pbs.twimg.com/media/ticket.jpg"
+    assert len(tips_x.parse_feed(item.replace(media, '<img src="https://other.invalid/media/ticket.jpg"/>'))) == 2
+
+
 def test_the_timeline_reads_the_feed_first_and_falls_back_to_the_embed(monkeypatch):
     monkeypatch.setenv("TIPS_X_FEED_BASE", "https://mirror.invalid")
     monkeypatch.delenv("TIPS_X_SYNDICATION_BASE", raising=False)
