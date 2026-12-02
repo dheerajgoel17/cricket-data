@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-02T16:34:29Z",
+ "generated_at_utc": "2026-12-02T16:40:40Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -234,6 +234,29 @@
    "chance": 0.6404,
    "edge": 0.2226,
    "edge_pct": 22.3,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-04-nepal-v-italy|overs_1|Nepal|0|under",
+   "fixture_id": "2026-12-04-nepal-v-italy",
+   "match": "Nepal vs Italy",
+   "format": "ODI",
+   "series": "Men’s Cricket World Cup Qualifier Playoff 2026",
+   "start_utc": "2026-12-04T03:15:00Z",
+   "start_ist": "2026-12-04 08:45 IST",
+   "key": "overs_1",
+   "team": "Nepal",
+   "inn": 0,
+   "side": "under",
+   "line": 2.5,
+   "best_odds": 2.38,
+   "best_source": "Dafabet",
+   "hits": 11,
+   "played": 20,
+   "window": 20,
+   "chance": 0.4966,
+   "edge": 0.1819,
+   "edge_pct": 18.2,
    "bat_first": false
   },
   {

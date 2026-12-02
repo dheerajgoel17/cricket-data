@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-02 22:00 IST
+# Cricket value bets - 2026-12-02 22:06 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1190 prices
+- **moviodds_bet365**: ok, 1417 prices
 - **feedg**: error - HTTPError: HTTP Error 402: {"error": {"code": "402", "message": "Payment required"}}
-- **smarkets**: ok, 257 prices
+- **smarkets**: ok, 261 prices
 - **feedk**: ok, 120 prices, 4 events
+- **feedl**: ok, 317 prices, 26 events
 - **feedf**: ok, 72 prices, 3 events
-- **feedl**: ok, 286 prices, 26 events
 - **feede**: ok, 188 prices, 13 events
 - **feedj**: ok, 424 prices, 9 events
-- **feedh**: ok, 1154 prices, 74 events
+- **feedh**: ok, 1154 prices, 76 events
 - **feedi**: ok, 1714 prices, 50 events
 
-Matches starting in next 168h: **35**, markets priced: **256**, value bets: **8** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **36**, markets priced: **280**, value bets: **8** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -39,4 +39,4 @@ Matches starting in next 168h: **35**, markets priced: **256**, value bets: **8*
 
 Unmatched team names (add to mappings/teams.csv): Abbottabad Region (male), Boland Rocks (male), Danube Titans (W) (female), Lumbini Province (male), Madhesh Province (male), Muscat Thunders (male), Peshawar Whites (male), Punjab Titans (male), Sohar Smashers (W) (female), Tribhuwan Army Club (male)
 
-Runtime 163.1s. Snapshot: `odds_20261202T163047Z.jsonl.gz`
+Runtime 169.1s. Snapshot: `odds_20261202T163635Z.jsonl.gz`
