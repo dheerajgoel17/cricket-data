@@ -261,3 +261,11 @@ test("a reaction with a result mark that repeats an earlier pick is a recap, not
   const text = "Horrible ❌\n\nTim David Over 23.5 @ 1.90 🏏 #AUSvENG";
   assert.equal(classifyTipIntent(text, parseTipText(text.split("\n").pop())), "result_update");
 });
+
+test("performance lines read as points beneath a fixture header and a done-and-dusted quote stays a recap", () => {
+  const text = "TODAY MATCH\n\nAUS VS ENG\n\nSAM CURRAN PERFORMANCE OVER 36.5\n\n#AUSvENG";
+  const pick = parseTipText(text);
+  assert.deepEqual([pick.player_name, pick.stat, pick.line, pick.intent], ["SAM CURRAN", "points", 36.5, "tip"]);
+  assert.equal(parseTipText("N H SHANTO PLAYER PERFORMANCE OVER 25.5").stat, "points");
+  assert.equal(parseTipText(`DONE & DUSTED 🎯\n\n${text}`).intent, "result_update");
+});
