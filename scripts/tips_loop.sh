@@ -25,6 +25,10 @@ while :; do
   grep -q '"collected": [1-9]' "$log" && { echo "poll ($t s):"; grep -E '"(collected|ingest)' "$log"; }
   if [ $((t - last_settle)) -ge 300 ]; then
     last_settle=$t
+    git pull -q --rebase --autostash || git rebase --abort 2>/dev/null || true  # match data that landed since this hour-long run began
+    if [ -f .tipscache/all_json.zip ] && python -m value_bets.tips_settle --zip .tipscache/all_json.zip --archive-stale; then
+      python scripts/download_base_archive.py .tipscache/all_json.zip || echo "archive refresh failed"
+    fi
     if [ -f .tipscache/all_json.zip ]; then python -m value_bets.tips_settle --zip .tipscache/all_json.zip; else python -m value_bets.tips_settle; fi || echo "settle failed"
   fi
   if [ $((t - last_commit)) -ge 600 ]; then last_commit=$t; commit_cursors; fi

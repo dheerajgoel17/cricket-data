@@ -161,7 +161,8 @@ def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) 
 _HASH_VS = re.compile(r"#([A-Za-z]{2,6})v([A-Za-z]{2,6})\b")
 
 
-_SPELLED = {"pondicherry": "Puducherry", "banglamong": "Bangladesh", "banglamongs": "Bangladesh"}  # the tipsters' nickname for Bangladesh
+_SPELLED = {"pondicherry": "Puducherry", "banglamong": "Bangladesh", "banglamongs": "Bangladesh",  # the tipsters' nickname for Bangladesh
+            "kerla": "Kerala", "vidharbha": "Vidarbha"}  # spellings tipsters keep using
 
 
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
@@ -273,7 +274,7 @@ def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, pl
     a, b = tip.get("match_a"), tip.get("match_b")
     if not (a and b):
         a, b = archive._sides({"match": tip.get("match_key")})
-    keys = frozenset(archive.team_key(_NATIONAL.get(n, n)) for n in (a, b) if n)
+    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n, n))) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
     days, tdays = _match_days(tip, ahead), _test_days(tip)
     hits = []
@@ -762,7 +763,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             p = _player(match, player, pid)
             if p and match.get("result") in ("win", "tie", "draw") and not int(tip.get("inn") or 0):
                 prop_stat = tip.get("stat") or "runs"
-                participation = {"runs": "balls", "fours": "balls", "sixes": "balls",
+                participation = {"runs": "balls", "balls": "balls", "fours": "balls", "sixes": "balls",
                                  "wickets": "balls_bowled", "runs_conceded": "balls_bowled"}
                 field = participation.get(prop_stat)
                 if field and p.get(prop_stat) not in (None, ""):
@@ -1078,6 +1079,21 @@ def explain_matches(match_ids: list[str], data_root: Path, base_zip: Path | None
     return out
 
 
+def archive_stale(base_zip: Path, data_root: Path, today: date | None = None, days: int = 7) -> bool:
+    """True when the Base ZIP lacks a recent match the repository already has: without its file there is no scorecard, so team and match lines wait. A ZIP written
+    after the match files is left alone, so a match the source has not published yet is asked for once per data update, not on every round."""
+    today = today or now_utc().date()
+    since = (today - timedelta(days=days)).isoformat()
+    months = sorted({since[:7], today.isoformat()[:7]})
+    files = [f for month in months for f in (data_root / "matches").glob(f"{month}*")]
+    if not files or (base_zip.exists() and base_zip.stat().st_mtime >= max(f.stat().st_mtime for f in files)):
+        return False
+    store = Store(data_root)
+    with zipfile.ZipFile(base_zip) as base:
+        held = set(base.NameToInfo)
+    return any(m["date"] >= since and m.get("source") == "cricsheet" and f"{m['match_id']}.json" not in held for month in months for m in store.read("matches", month))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Settle open tipster tips from completed cricket data")
     ap.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
@@ -1085,7 +1101,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--zip", type=Path, help="Base ball-by-ball ZIP for canonical innings and sessions")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--explain", nargs="+", default=[], metavar="MATCH_ID", help="Print the scorecard summary settlement reads for these match ids (public match data only)")
+    ap.add_argument("--archive-stale", action="store_true", help="Exit 0 when the --zip lacks a recent match the repository has, else 1")
     args = ap.parse_args(argv)
+    if args.archive_stale:
+        return 0 if args.zip and args.zip.exists() and archive_stale(args.zip, args.data) else 1
     if args.explain:
         print(json.dumps(explain_matches(args.explain, args.data, args.zip), indent=2))
         return 0

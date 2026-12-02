@@ -1,10 +1,12 @@
 import json
+import os
+from datetime import date
 from pathlib import Path
 from zipfile import ZipFile
 
 from cricket_data.models import MatchRecord, PlayerPerf
 from cricket_data.store import Store
-from value_bets.tips_settle import settle_one, settlement_patches
+from value_bets.tips_settle import archive_stale, settle_one, settlement_patches
 
 DAY = "2026-11-29"
 MATCH = {"date": DAY, "team_a": "North Stars", "team_b": "South", "result": "win", "gender": "female"}
@@ -588,3 +590,37 @@ def test_banglamong_is_bangladesh():
     for name in ("BANGLAMONG", "Banglamongs", "banglamong"):
         assert _team_match(name, ("South Africa", "Bangladesh"), False) == "Bangladesh", name
     assert _team_match("BANGLAMONG", ("South Africa", "Pakistan"), False) is None
+
+
+def test_balls_faced_prop_grades_from_the_players_row():
+    p = PlayerPerf("m", DAY, "MK Lomror", player_id="player", runs=13, balls=16).row()
+    tip = {**TIP, "kind": "prop", "text": "Mahipal Lomror To Face Over 16.5 Balls", "player_name": "Mahipal Lomror", "stat": "balls", "line": 16.5, "side": "over"}
+    got = settle_one(tip, [], [{**MATCH, "players": [p]}])
+    assert (got["result_value"], got["status"]) == (16, "lost")
+    unused = PlayerPerf("m", DAY, "MK Lomror", player_id="player").row()
+    assert settle_one(tip, [], [{**MATCH, "players": [unused]}])["status"] == "void"  # never faced a ball
+
+
+def test_a_misspelt_opponent_still_finds_the_match():
+    match = {**MATCH, "team_a": "Delhi", "team_b": "Vidarbha"}
+    tip = {**TIP, "team": "Delhi", "market": "team_total_fours", "line": 16.5, "side": "under", "text": "Delhi fours under 16.5", "match_a": "Delhi", "match_b": "Vidharbha", "match_key": "Delhi vs Vidharbha"}
+    score = card(innings("Delhi", 150, f4=14), innings("Vidarbha", 151))
+    got = settle_one(tip, [], [match], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"]) == (14, "won")
+
+
+def test_archive_is_stale_only_while_older_than_match_data_it_lacks(tmp_path: Path):
+    data = tmp_path / "data"
+    Store(data).upsert([MatchRecord("123", DAY, "T20", team_a="North", team_b="South", source="cricsheet")])
+    archive = tmp_path / "base.zip"
+    with ZipFile(archive, "w") as z:
+        z.writestr("999.json", "{}")
+    today = date.fromisoformat(DAY)
+    os.utime(archive, (0, 0))
+    assert archive_stale(archive, data, today)
+    os.utime(archive)  # fetched after the data landed: ask again only when new data arrives
+    assert not archive_stale(archive, data, today)
+    with ZipFile(archive, "w") as z:
+        z.writestr("123.json", "{}")
+    os.utime(archive, (0, 0))
+    assert not archive_stale(archive, data, today)
