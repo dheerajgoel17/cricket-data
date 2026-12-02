@@ -376,8 +376,8 @@ def _evaluate() -> int:
     have = [r for r in have if r["name"] not in down]
     if len(have) == 1:  # a provider is out (its free allowance, an outage): the one that answers reads every post; production does the same (rules and that reader must agree)
         print(f"ONE READER: {have[0]['name']} reads every post; this does not show that two readers agree")
-    if len(have) < 2:
-        print("need at least two working readers (400/401/403 = key or request rejected, 429 = a limit)")
+    if not have:
+        print("no working reader (400/401/403 = key or request rejected, 429 = a limit)")
         return 2
     globals()["readers"] = lambda: have  # the cases below use exactly the readers that answered
     wrong = 0
