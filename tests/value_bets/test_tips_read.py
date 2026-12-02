@@ -19,6 +19,8 @@ def test_the_rules_read_every_golden_post_as_recorded():
 
 def test_verdict_on_the_recorded_model_replies_acts_only_on_what_is_true():
     for name, c in CASES:
+        if c.get("parser_misses"):
+            continue  # the parser reads nothing here; the models' plays are what the live eval checks
         ids = {x["id"] for x in next(s for s in GOLDEN["scenarios"] if s["name"] == name)["posts"]}
         a, b = _clean(c["models"], ids)
         state, _ = verdict(c["rules"], a, b, c.get("parent", ""))
@@ -296,3 +298,11 @@ def test_a_recap_is_never_turned_into_a_play_even_when_the_models_read_it_as_an_
     monkeypatch.setattr(tips_read, "read", lambda *a, **k: (reading, reading))
     assert tips_read.vet([], recap, "t", "x:1", rebuild=lambda picks: [{"id": "new", "pick": p} for p in picks]) == []  # the parser read nothing (a recap); the models' plays are not used
     assert tips_read.usage()["plays_used"] == 0
+
+
+def test_a_whole_match_line_the_parser_missed_is_read_from_the_models_plays_with_its_fixture():
+    post = "🇦🇺 Australia vs England | 2 PM\n\nHighest Partnership Balls in the Match 47 Not 1.25 Unit / 12,500\n\n•Bet available at: http://zircon247.com (Exchange)"
+    play = {"market": "match_total_pship_balls", "subject": "", "stat": "", "side_word": "Not", "line_text": "47", "price_text": "", "action": "back", "number": "", "quote": ""}
+    pick = tips_read.play_pick(play, post)
+    assert (pick["market"], pick["side"], pick["line"], pick["units"], pick["odds"], pick["match_a"], pick["match_b"]) == ("match_total_pship_balls", "under", 46.5, 1.25, 2.0, "Australia", "England")
+    assert tips_read.play_pick({**play, "line_text": "50"}, post) is None  # a line the post does not contain

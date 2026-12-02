@@ -329,6 +329,22 @@ def is_conditional_entry(text: str) -> bool:
     return bool(re.match(r"^[^A-Za-z0-9]*(?:will|may|might|would|plan to|looking to)\s+(?:back|lay)\b", text, re.I))
 
 
+def match_sides(text: str) -> dict[str, str]:
+    """The fixture a post names ("Australia vs England", "NZ🆚IND", "AUSvENG") as match_a / match_b; empty when it names none. The same reading ``parse_tip_text`` uses."""
+    raw = re.sub(r"\s+", " ", (text or "").strip())
+    raw = _FILLER.sub("", re.sub(r"^[^A-Za-z0-9]+", "", raw))
+    bits: dict[str, str] = {}
+    if vs := _VS.search(re.sub(r"(?:https?://)?[\w-]+(?:\.[\w-]+)*\.(?:com|net|pro|in|co|io|org|app)\b\S*", " ", raw)):
+        a, b = _clean(vs.group(1)), _clean(_SERIES_TAIL.sub("", vs.group(2)))
+        if len(a) > 28 or len(b) > 28 or _FIXTURE_NOISE.search(a) or _FIXTURE_NOISE.search(b):
+            a = re.split(r"\b(?:under|over|bet|live|yes|not)\b|\b\d+(?:\.\d+)?\b", a, flags=re.I)[-1].strip()
+            b = _FIXTURE_NOISE.sub("", b).strip()
+        bits = {"match_a": a, "match_b": b}
+    if compact := _COMPACT_VS.search(text or ""):
+        bits = {"match_a": compact[1], "match_b": compact[2]}
+    return bits
+
+
 def parse_tip_text(text: str) -> dict[str, Any] | None:
     if is_conditional_entry(text):
         return None

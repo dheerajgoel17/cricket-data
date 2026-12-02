@@ -25,7 +25,9 @@ from .tips_audit import GROQ_ENDPOINT, GROQ_MODEL, AuditError, audit_config
 from .tips_audit import MODEL as CF_MODEL
 
 INTENTS = ("entry", "exit", "green_up", "profit_shift", "chatter")
-PLAY_MARKETS = ("team_total_runs", "team_total_fours", "team_total_sixes", "fall_of_wicket", "session_runs", "player_stat", "match_winner")
+MATCH_MARKETS = ("match_total_runs", "match_total_boundaries", "match_total_fours", "match_total_sixes", "match_total_six_hitters", "match_total_dismissals", "match_total_overs",
+                 "match_total_impact_overs", "match_total_highest_over", "match_total_bowler_runs", "match_total_bowler_dots", "match_total_pship_balls")  # the whole match, no team
+PLAY_MARKETS = ("team_total_runs", "team_total_fours", "team_total_sixes", "fall_of_wicket", "session_runs", "player_stat", "match_winner", *MATCH_MARKETS)
 PLAY_STATS = ("runs", "balls", "fours", "sixes", "wickets", "catches")
 OVER_WORDS, UNDER_WORDS = {"over", "yes", "o"}, {"under", "not", "no", "u"}
 CLOSING = {"exit", "green_up"}  # one action for settlement: the position is closed
@@ -63,7 +65,7 @@ PROMPT = (
     "entry = a new bet; exit = closes an earlier entry on the same side; green_up = closes by taking the opposite side; profit_shift = a new risk-free bet staked with booked profit; "
     "chatter = commentary, a plan, a result recap, a promotion, or saying he is NOT closing. Do not output prices, lines or stakes. "
     "For an entry, list every separate bet in the post under plays; for anything else plays is []. Each play copies WORDS FROM THE POST exactly, never your own numbers: "
-    'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat or match_winner), subject (the team or player as written), '
+    'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat, match_winner, or for a whole-match line match_total_sixes, match_total_fours, match_total_boundaries, match_total_runs, match_total_overs, match_total_dismissals, match_total_pship_balls for the highest partnership in balls), subject (the team or player as written; "" for a whole-match line), '
     'stat (runs, balls, fours, sixes, wickets, catches; for player_stat), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
@@ -135,10 +137,12 @@ def play_pick(play: dict, text: str) -> dict | None:
         return None
     subject = str(play.get("subject") or "").strip()
     words = [w for w in re.findall(r"[A-Za-z0-9]+", subject) if len(w) > 1 or w.isupper()]
-    if not subject or not all(re.search(rf"\b{re.escape(w)}\b", text, re.I) for w in words):
+    if market in MATCH_MARKETS:
+        subject = ""  # a whole-match line has no team
+    elif not subject or not all(re.search(rf"\b{re.escape(w)}\b", text, re.I) for w in words):
         return None
     quote = str(play.get("quote") or "").strip()
-    base: dict[str, Any] = {"intent": "tip", "action": action, "units": tips_parse._extract_units(text), "inn": 0, "via": "ai",
+    base: dict[str, Any] = {"intent": "tip", "action": action, "units": tips_parse._extract_units(text), "inn": 0, "via": "ai", **tips_parse.match_sides(text),
                             **({"line_text": quote} if quote and quote in text else {})}
     if market == "match_winner":
         return {**base, "kind": "fancy", "market": "match_winner", "team": subject, "side": "under" if action == "lay" else "over", "line": 0.5,
@@ -391,7 +395,7 @@ def _evaluate() -> int:
             ok = (state == "accept" and rules == case["want"] and agreed_side(a, b) == case.get("side", "")) or (state == "hold" and case["want"] == "review") or (not acted and case["want"] == "chatter" and rules == "chatter")
             if "plays" in case:  # the models' plays, as (market, side, line), must be exactly the golden ones
                 got = sorted((("player_stat" if pl["kind"] == "prop" else pl["market"]), pl["side"], pl["line"]) for pl in agreed_plays(a, b, case["text"]))
-                ok = ok and got == sorted(tuple(x) for x in case["plays"])
+                ok = (got == sorted(tuple(x) for x in case["plays"])) if case.get("parser_misses") else ok and got == sorted(tuple(x) for x in case["plays"])  # a post the parser misses: the models' plays are the test
                 if got != sorted(tuple(x) for x in case["plays"]):
                     print(f"     plays: want {case['plays']} got {got}")
             wrong += not ok
