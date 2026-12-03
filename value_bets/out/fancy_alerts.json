@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-03T18:35:32Z",
+ "generated_at_utc": "2026-12-03T19:34:36Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -211,6 +211,29 @@
    "chance": 0.4566,
    "edge": 0.2237,
    "edge_pct": 22.4,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-05-abu-dhabi-knight-riders-v-gulf-giants|team_total_fours|Abu Dhabi Knight Riders|0|under",
+   "fixture_id": "2026-12-05-abu-dhabi-knight-riders-v-gulf-giants",
+   "match": "Abu Dhabi Knight Riders vs Gulf Giants",
+   "format": "T20",
+   "series": "ILT20 2026",
+   "start_utc": "2026-12-05T14:30:00Z",
+   "start_ist": "2026-12-05 20:00 IST",
+   "key": "team_total_fours",
+   "team": "Abu Dhabi Knight Riders",
+   "inn": 0,
+   "side": "under",
+   "line": 11.5,
+   "best_odds": 1.9,
+   "best_source": "Dafabet",
+   "hits": 14,
+   "played": 20,
+   "window": 20,
+   "chance": 0.6295,
+   "edge": 0.1961,
+   "edge_pct": 19.6,
    "bat_first": false
   },
   {
