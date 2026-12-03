@@ -80,8 +80,13 @@
   "alerted_at": "2026-12-03T18:34:19.613311+00:00"
  },
  "male|Bangladesh|South Africa|2026-12-04|bowler_wickets||Tanvir Islam over 1.5|1.5|over": {
-  "edge": 0.0969,
+  "edge": 0.1275,
   "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T20:33:32.316430+00:00"
+  "alerted_at": "2026-12-03T21:34:07.012769+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-05|batter_sixes||Matthew Tromp under 0.5|0.5|under": {
+  "edge": 0.2462,
+  "start_utc": "2026-12-05T14:30:00Z",
+  "alerted_at": "2026-12-03T21:34:07.012769+00:00"
  }
 }
