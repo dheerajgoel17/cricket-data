@@ -35,9 +35,9 @@
   "alerted_at": "2026-12-01T19:33:40.010916+00:00"
  },
  "male|Bangladesh|South Africa|2026-12-04|batter_fours||Dewald Brevis under 1.5|1.5|under": {
-  "edge": 0.0504,
+  "edge": 0.112,
   "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-01T19:33:40.010916+00:00"
+  "alerted_at": "2026-12-03T18:34:19.613311+00:00"
  },
  "male|Bangladesh|South Africa|2026-12-04|batter_runs||Tony De Zorzi under 29.5|29.5|under": {
   "edge": 0.0514,
@@ -73,5 +73,10 @@
   "edge": 0.0519,
   "start_utc": "2026-12-05T08:20:00Z",
   "alerted_at": "2026-12-03T15:33:52.557403+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-04|batter_sixes||Dewald Brevis under 0.5|0.5|under": {
+  "edge": 0.0908,
+  "start_utc": "2026-12-04T11:30:00Z",
+  "alerted_at": "2026-12-03T18:34:19.613311+00:00"
  }
 }
