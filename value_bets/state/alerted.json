@@ -20,9 +20,9 @@
   "alerted_at": "2026-12-03T10:33:20.186196+00:00"
  },
  "male|Bangladesh|South Africa|2026-12-04|bowler_wickets||Mohammad Shoriful Islam over 1.5|1.5|over": {
-  "edge": 0.1225,
+  "edge": 0.2369,
   "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-01T19:33:40.010916+00:00"
+  "alerted_at": "2026-12-03T20:33:32.316430+00:00"
  },
  "male|Bangladesh|South Africa|2026-12-04|batter_milestone||Quinton de Kock 50+ no|49.5|under": {
   "edge": 0.0903,
@@ -78,5 +78,10 @@
   "edge": 0.0908,
   "start_utc": "2026-12-04T11:30:00Z",
   "alerted_at": "2026-12-03T18:34:19.613311+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-04|bowler_wickets||Tanvir Islam over 1.5|1.5|over": {
+  "edge": 0.0969,
+  "start_utc": "2026-12-04T11:30:00Z",
+  "alerted_at": "2026-12-03T20:33:32.316430+00:00"
  }
 }
