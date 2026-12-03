@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-03T16:35:02Z",
+ "generated_at_utc": "2026-12-03T17:34:54Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -50,6 +50,29 @@
    "chance": 0.373,
    "edge": 0.3427,
    "edge_pct": 34.3,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-04-sharjah-warriorz-v-desert-vipers|match_boundaries||0|under",
+   "fixture_id": "2026-12-04-sharjah-warriorz-v-desert-vipers",
+   "match": "Sharjah Warriorz vs Desert Vipers",
+   "format": "T20",
+   "series": "International League T20 2026",
+   "start_utc": "2026-12-04T14:30:00Z",
+   "start_ist": "2026-12-04 20:00 IST",
+   "key": "match_boundaries",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 41.5,
+   "best_odds": 1.8,
+   "best_source": "bet365",
+   "hits": 28,
+   "played": 36,
+   "window": 20,
+   "chance": 0.7206,
+   "edge": 0.2971,
+   "edge_pct": 29.7,
    "bat_first": false
   },
   {
@@ -257,29 +280,6 @@
    "chance": 0.625,
    "edge": 0.1563,
    "edge_pct": 15.6,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-04-sharjah-warriorz-v-desert-vipers|team_total_fours|Desert Vipers|0|over",
-   "fixture_id": "2026-12-04-sharjah-warriorz-v-desert-vipers",
-   "match": "Sharjah Warriorz vs Desert Vipers",
-   "format": "T20",
-   "series": "International League T20 2026",
-   "start_utc": "2026-12-04T14:30:00Z",
-   "start_ist": "2026-12-04 20:00 IST",
-   "key": "team_total_fours",
-   "team": "Desert Vipers",
-   "inn": 0,
-   "side": "over",
-   "line": 11.5,
-   "best_odds": 1.81,
-   "best_source": "Dafabet",
-   "hits": 14,
-   "played": 20,
-   "window": 20,
-   "chance": 0.6374,
-   "edge": 0.1537,
-   "edge_pct": 15.4,
    "bat_first": false
   }
  ]
