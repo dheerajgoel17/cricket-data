@@ -1,4 +1,38 @@
-# Fixture- and market-scoped player overrides (matched only when team scope, date, and opponent all agree).
-raw_name,player_id,team,date,opponent,note
-Imran,16fb6e35,Gulf Giants,2026-12-01,Sharjah Warriorz,Gulf Giants team market only; verified Imran Mir
-Imran,16fb6e35,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Gulf Giants team market only; verified Imran Mir
+# Checked fixture player overrides. Default team scope requires an explicit team market; fixture scope also allows an unscoped market.
+# verified_name is identity-only fallback for a player absent from batting and bowling history.
+raw_name,player_id,team,date,opponent,note,market_scope,verified_name
+Imran,16fb6e35,Gulf Giants,2026-11-28,Dubai Capitals,2026 league squad and matching team market,fixture,
+Imran,16fb6e35,Gulf Giants,2026-11-29,Desert Vipers,2026 league squad and matching team market,fixture,
+Imran,16fb6e35,Gulf Giants,2026-12-01,Sharjah Warriorz,2026 league squad and matching team market,fixture,
+Imran,16fb6e35,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,2026 league squad and matching team market,fixture,
+Imran,16fb6e35,Gulf Giants,2026-12-05,Abu Dhabi Knight Riders,2026 league squad and matching team market,fixture,
+Imran,16fb6e35,Afghanistan A,2026-11-19,Sri Lanka A,2026 Rising Stars scorecards and matching team market,fixture,
+Imran,16fb6e35,Afghanistan A,2026-11-21,Bangladesh A,2026 Rising Stars scorecards and matching team market,fixture,
+Imran,16fb6e35,Afghanistan A,2026-11-23,Hong Kong,2026 Rising Stars scorecards and matching team market,fixture,
+I Ahmed,056b433b,Desert Vipers,2026-11-21,MI Emirates,2026 league squads name one compatible player,fixture,
+I Ahmed,056b433b,Desert Vipers,2026-11-23,Sharjah Warriorz,2026 league squads name one compatible player,fixture,
+I Ahmed,056b433b,Desert Vipers,2026-11-25,Dubai Capitals,2026 league squads name one compatible player,fixture,
+I Ahmed,056b433b,Desert Vipers,2026-11-28,MI Emirates,2026 league squads name one compatible player,fixture,
+I Ahmed,056b433b,Desert Vipers,2026-11-29,Gulf Giants,2026 league squads name one compatible player,fixture,
+I Ahmed,056b433b,Desert Vipers,2026-12-04,Sharjah Warriorz,2026 league squads name one compatible player,fixture,
+I Ahmed,056b433b,Desert Vipers,2026-12-02,Abu Dhabi Knight Riders,Ishtiaq Ahmad only when book names Desert Vipers,team,
+I Ahmed,aa47439d,Abu Dhabi Knight Riders,2026-12-02,Desert Vipers,Ibrar Ahmad only when book names Abu Dhabi Knight Riders,team,
+A Selvaraj,2b89f5dc,Sharjah Warriorz,2026-11-22,Gulf Giants,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+A Selvaraj,2b89f5dc,Sharjah Warriorz,2026-11-23,Desert Vipers,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+A Selvaraj,2b89f5dc,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+A Selvaraj,2b89f5dc,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+A Selvaraj,2b89f5dc,Sharjah Warriorz,2026-12-01,Gulf Giants,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+A Selvaraj,2b89f5dc,Sharjah Warriorz,2026-12-04,Desert Vipers,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+Arun Selvaraj,2b89f5dc,Sharjah Warriorz,2026-11-22,Gulf Giants,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+Arun Selvaraj,2b89f5dc,Sharjah Warriorz,2026-11-23,Desert Vipers,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+Arun Selvaraj,2b89f5dc,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+Arun Selvaraj,2b89f5dc,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+Arun Selvaraj,2b89f5dc,Sharjah Warriorz,2026-12-01,Gulf Giants,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+Arun Selvaraj,2b89f5dc,Sharjah Warriorz,2026-12-04,Desert Vipers,Official 2026 league squad and Kuwait development scorecard,fixture,Arunraj Selvaraj
+Tim Saulez,58eb267c,Dolphins,2026-11-01,Rocks,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez
+Tim Saulez,58eb267c,Dolphins,2026-11-03,Western Province,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez
+Tim Saulez,58eb267c,Dolphins,2026-11-06,Eastern Storm,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez
+Tim Saulez,58eb267c,Dolphins,2026-11-08,Titans,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez
+Tim Saulez,58eb267c,Dolphins,2026-11-19,Western Province,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez
+Tim Saulez,58eb267c,Dolphins,2026-11-26,Warriors,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez
+Tim Saulez,58eb267c,Dolphins,2026-12-03,Rocks,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez

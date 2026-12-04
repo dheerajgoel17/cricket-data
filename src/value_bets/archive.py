@@ -99,10 +99,19 @@ def _fixture(g: dict, fx_of: dict, schedule: list[dict]) -> dict | None:
         for x in g[kind]:
             if (f := fx_of.get((x.get("match"), x.get("start_utc")))):
                 return f
+    candidates = []
     for f in schedule:
         st = parse_ts(f.get("start_utc"))
-        if same_pair(frozenset((team_key(f.get("team_a")), team_key(f.get("team_b")))), g["k"]) and st and abs((st - g["start"]).total_seconds()) < (6 * 86400 if f.get("format") == "Test" else 12 * 3600):  # a Test is priced day by day
-            return f
+        if not st or not same_pair(frozenset((team_key(f.get("team_a")), team_key(f.get("team_b")))), g["k"]):
+            continue
+        gap = (g["start"] - st).total_seconds()
+        # A multi-day match can be relisted each morning, but never before day one.
+        days = {"Test": 6, "FC": 4}.get(f.get("format"), 0)
+        if abs(gap) < 12 * 3600 or 0 <= gap < days * 86400:
+            candidates.append((abs(gap), f))
+    candidates.sort(key=lambda c: c[0])
+    if candidates and (len(candidates) == 1 or candidates[0][0] < candidates[1][0]):
+        return candidates[0][1]
     return None
 
 
