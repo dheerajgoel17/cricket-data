@@ -1,5 +1,5 @@
 {
-  "held": [
+  "held_dropped": [
     {
       "first_held_at": "2026-12-04T16:06:03.103387+00:00",
       "id": "x:2128882787088552072",
@@ -10,11 +10,11 @@
         "source": "twitter",
         "url": "https://x.com/iamenaam/status/2128882787088552072"
       },
-      "last_try_at": "2026-12-04T16:10:31.657420+00:00",
+      "last_try_at": "2026-12-04T16:19:40.263747+00:00",
       "photo_url": "",
       "text": "Nice and Easy\u2705\ufe0f\n\nSA 277 YES HALF STAKE",
       "tipster_key": "x_iamenaam",
-      "tries": 2,
+      "tries": 4,
       "why": "rules read entry, the models read exit"
     },
     {
@@ -27,11 +27,11 @@
         "source": "twitter",
         "url": "https://x.com/iamenaam/status/2128882842021306825"
       },
-      "last_try_at": "2026-12-04T16:10:31.657420+00:00",
+      "last_try_at": "2026-12-04T16:19:40.263747+00:00",
       "photo_url": "",
       "text": "As Easy as It Gets\u2705\ufe0f\n\nSA 252 YES HALF STAKE MORE Fizz 5 over out of the way. All about playing 50 overs!!",
       "tipster_key": "x_iamenaam",
-      "tries": 2,
+      "tries": 4,
       "why": "rules read entry, the models read chatter"
     }
   ],
@@ -74,7 +74,7 @@
     "-1004459104170": 558,
     "Rockingbets0105": 2775,
     "ValueBets_28": 4182,
-    "enaamthecricketanalyst": 10326
+    "enaamthecricketanalyst": 10327
   },
   "x": {
     "CricketRahul7": 2128847219587797039,
