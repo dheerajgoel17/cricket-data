@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-05 00:51 IST
+# Cricket value bets - 2026-12-05 01:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1656 prices
 - **smarkets**: ok, 378 prices
+- **moviodds_bet365**: ok, 1656 prices
 - **feedk**: ok, 126 prices, 3 events
 - **feedg**: ok, 16 prices, 2 events
 - **feedl**: ok, 326 prices, 28 events
 - **feedf**: ok, 170 prices, 6 events
 - **feede**: ok, 318 prices, 22 events
-- **feedj**: ok, 311 prices, 6 events
+- **feedj**: ok, 307 prices, 6 events
 - **feedh**: ok, 1519 prices, 114 events
-- **feedi**: ok, 1040 prices, 31 events
+- **feedi**: ok, 1200 prices, 32 events
 
-Matches starting in next 168h: **56**, markets priced: **397**, value bets: **6** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **56**, markets priced: **396**, value bets: **6** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,4 +35,4 @@ Matches starting in next 168h: **56**, markets priced: **397**, value bets: **6*
 
 Unmatched team names (add to mappings/teams.csv): Central (male), Eldoret Tigers (male), Garden Route Badgers (W) (female), Garden Route Badgers (female), Greytown Cc (male), Howick Cc (male), Masibemunye Cc (male), McC (male), Meru Thunders (male), Peshawar Blues (male), Pondicherry U23 (male), Sialkot Blues (male), Standard Cc (male), Titans (W) (female), Titans (Women) (female), Titans (female), Ukzn Cc (male), Western Province (W) (female), Western Province (Women) (female), Western Province (female), Young Natalians Cc (male)
 
-Runtime 177.2s. Snapshot: `odds_20261204T192154Z.jsonl.gz`
+Runtime 182.6s. Snapshot: `odds_20261204T193038Z.jsonl.gz`
