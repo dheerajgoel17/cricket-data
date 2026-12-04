@@ -247,8 +247,58 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
                 (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=pick.get("line_text") or text,
                                  announced_pick={k: v for k, v in pick.items() if k != "line_text"}, **kwargs))]
 
-    return tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
-                         photo_url, fixtures, _recent_context, rebuild)
+    before = len(tips_read._STATE.get("held") or [])
+    out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
+                        photo_url, fixtures, _recent_context, rebuild)
+    held = tips_read._STATE.get("held") or []
+    if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
+        _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,
+                          "photo_url": photo_url, "why": str(held[-1].get("why") or ""),
+                          "kwargs": {k: v for k, v in kwargs.items() if v is None or isinstance(v, (str, int, float, bool))}}
+    return out
+
+
+# A post the rules read as a play but the two models did not confirm is held back. A reader's answer can differ from one call to the next, and a post
+# that is dropped at the first hold is never looked at again (the cursor has moved on), so each hold is kept in the poll state and asked again later.
+HOLD_TRIES, HOLD_GAP_S, HOLD_MAX_AGE_S, HOLD_LOG = 4, 240, 3 * 3600, 40
+_HOLDS: dict[str, dict] = {}  # posts held in this process, by id; ``collect`` moves them into the state
+
+
+def _say_hold(kind: str, hold: dict) -> None:
+    print(f"HELD POST {kind} {hold['tipster_key']} {hold['id']} (read {hold.get('tries', 1)}x): {hold.get('why') or '-'} :: {str(hold['text'])[:100]!r}", file=sys.stderr)
+
+
+def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[list[dict], list[dict], list[dict]]:
+    """Ask the readers again about each held post that is due. -> (rows now accepted, posts still waiting, posts given up on)."""
+    by_key = {str(t.get("tipster_key") or t.get("key") or ""): t for t in tipsters}
+    released: list[dict] = []
+    waiting: list[dict] = []
+    dropped: list[dict] = []
+    for hold in held:
+        tipster = by_key.get(hold.get("tipster_key"))
+        first = tips_tg_public._parse_dt(str(hold.get("first_held_at") or ""))
+        last = tips_tg_public._parse_dt(str(hold.get("last_try_at") or ""))
+        if not tipster or (first and (now - first).total_seconds() > HOLD_MAX_AGE_S):
+            dropped.append(hold)
+            _say_hold("DROPPED", hold)
+        elif last and (now - last).total_seconds() < HOLD_GAP_S:
+            waiting.append(hold)
+        else:
+            _HOLDS.pop(hold["id"], None)
+            rows = _announced_rows(tipster, ext_id=hold["id"], text=hold["text"], image=hold.get("image") or "", photo_url=hold.get("photo_url") or "",
+                                   **(hold.get("kwargs") or {}))
+            again = _HOLDS.pop(hold["id"], None)
+            if rows:
+                released.extend(rows)
+                _say_hold("RELEASED", hold)
+            elif again:
+                hold = {**hold, "why": again["why"], "tries": int(hold.get("tries") or 1) + 1, "last_try_at": now.isoformat()}
+                if hold["tries"] >= HOLD_TRIES:
+                    dropped.append(hold)
+                    _say_hold("DROPPED", hold)
+                else:
+                    waiting.append(hold)
+    return released, waiting, dropped
 
 
 def _recent_context(tipster_key: str) -> tuple[list[str], list[dict]]:
@@ -380,6 +430,14 @@ def collect(
     tg_keep = dict(state.get("tg") or {})
     x_keep = dict(state.get("x") or {})
     shared = dict(state.get("shared_x") or {})
+    # Posts the models held on an earlier poll are asked about again first; a backfill leaves the saved ones alone.
+    now = datetime.now(timezone.utc)
+    held_saved = list(state.get("held") or [])
+    if since:
+        waiting, dropped = held_saved, []
+    else:
+        released, waiting, dropped = _retry_held(tipsters, held_saved, now)
+        tips.extend(released)
 
     public = [t for t in tipsters if (t.get("tg_kind") or "public") == "public" and t.get("tg_channel")]
     private = [t for t in tipsters if t.get("tg_kind") == "private" and t.get("tg_channel")]
@@ -599,7 +657,14 @@ def collect(
         provider, key = source.split(":", 1)
         stats["picks"] = sum(row["source"] == provider and row["tipster_key"] == key and bool(row.get("pick"))
                              for row in tips)
-    return tips, {"tg": tg_keep, "x": x_keep, **({"shared_x": shared} if shared else {})}
+    waiting = [h for h in waiting if h["id"] not in _HOLDS]
+    for hold in list(_HOLDS.values()):  # held in this poll: kept for the next ones (the cursors move on either way)
+        waiting.append({**hold, "tries": 1, "first_held_at": now.isoformat(), "last_try_at": now.isoformat()})
+        _say_hold("HELD", {**hold, "tries": 1})
+    _HOLDS.clear()
+    gave_up = ([*(state.get("held_dropped") or []), *dropped])[-HOLD_LOG:]
+    return tips, {"tg": tg_keep, "x": x_keep, **({"shared_x": shared} if shared else {}), **({"held": waiting} if waiting else {}),
+                  **({"held_dropped": gave_up} if gave_up else {})}
 
 
 def run(
@@ -640,6 +705,8 @@ def run(
     tips, new_state = collect(tipsters, state, since=since, until=until, diagnostics=sources, avatars=not dry_run,
                               telegram_only=telegram_only, audit_posts=posts, evidence=evidence)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
+    if new_state.get("held"):
+        result["held_posts"] = [{"id": h["id"], "tries": h.get("tries", 1), "why": h.get("why")} for h in new_state["held"]]
     from . import tips_ai
 
     if tips_ai.enabled():
