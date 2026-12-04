@@ -88,5 +88,25 @@
   "edge": 0.2462,
   "start_utc": "2026-12-05T14:30:00Z",
   "alerted_at": "2026-12-03T21:34:07.012769+00:00"
+ },
+ "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_fours||AK Gardner under 2.5|2.5|under": {
+  "edge": 0.1319,
+  "start_utc": "2026-12-05T08:20:00Z",
+  "alerted_at": "2026-12-04T08:34:00.379697+00:00"
+ },
+ "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_fours||Ashleigh Gardner under 2.5|2.5|under": {
+  "edge": 0.1319,
+  "start_utc": "2026-12-05T08:20:00Z",
+  "alerted_at": "2026-12-04T08:34:00.379697+00:00"
+ },
+ "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_sixes||AK Gardner under 0.5|0.5|under": {
+  "edge": 0.1217,
+  "start_utc": "2026-12-05T08:20:00Z",
+  "alerted_at": "2026-12-04T08:34:00.379697+00:00"
+ },
+ "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_sixes||Ashleigh Gardner under 0.5|0.5|under": {
+  "edge": 0.1217,
+  "start_utc": "2026-12-05T08:20:00Z",
+  "alerted_at": "2026-12-04T08:34:00.379697+00:00"
  }
 }
