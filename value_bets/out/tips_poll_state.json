@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-04T16:41:22.848153+00:00",
-      "id": "x:2128891743433347307",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-04T16:38:39Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2128891743433347307"
-      },
-      "last_try_at": "2026-12-04T16:46:03.053663+00:00",
-      "photo_url": "",
-      "text": "BAN 10 Over Runs\n\n66 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro",
-      "tipster_key": "tc_edge",
-      "tries": 2,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-04T16:06:03.103387+00:00",
@@ -50,6 +31,23 @@
       "photo_url": "",
       "text": "As Easy as It Gets\u2705\ufe0f\n\nSA 252 YES HALF STAKE MORE Fizz 5 over out of the way. All about playing 50 overs!!",
       "tipster_key": "x_iamenaam",
+      "tries": 4,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-04T16:41:22.848153+00:00",
+      "id": "x:2128891743433347307",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-04T16:38:39Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2128891743433347307"
+      },
+      "last_try_at": "2026-12-04T16:55:25.251090+00:00",
+      "photo_url": "",
+      "text": "BAN 10 Over Runs\n\n66 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro",
+      "tipster_key": "tc_edge",
       "tries": 4,
       "why": "rules read entry, the models read chatter"
     }
@@ -89,7 +87,7 @@
   "tg": {
     "-1002003706982": 6367,
     "-1002046338074": 4266,
-    "-1004410773188": 1060,
+    "-1004410773188": 1061,
     "-1004459104170": 559,
     "Rockingbets0105": 2775,
     "ValueBets_28": 4182,
