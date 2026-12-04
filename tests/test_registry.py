@@ -203,3 +203,48 @@ def test_link_players_replaces_a_minted_id_once_an_alias_names_the_player(tmp_pa
     link_players(store)
     ids = [p["player_id"] for p in json.loads(f.read_text(encoding="utf-8"))["players"]]
     assert ids == ["9c821d2e", "abc12345"]
+
+
+def test_token_subset_blocks_initials_mismatch_and_cross_token_fuzzy():
+    ros = {
+        ("lions", "male"): {"15531194": ("J Richards", "2024-10-09", 7), "2cd3b457": ("M Manack", "2024-09-27", 5)},
+        ("dolphins", "male"): {"29bcd46c": ("RS Pillay", "2024-10-06", 3)},
+        ("kolkatanightriders", "male"): {"a": ("CV Varun", "2025-05-01", 20)},
+    }
+    assert resolve("Richard Seletswane", "Lions", ros, {})[0] == ""
+    assert resolve("Armaan Manack", "Lions", ros, {})[0] == ""
+    assert resolve("Semal Pillay", "Dolphins", ros, {})[0] == ""
+    assert resolve("Varun Chakaravarthy", "Kolkata Night Riders", ros, {}) == ("a", "token_subset", "")
+
+
+def test_boland_and_rocks_share_one_roster():
+    ros = {("boland", "male"): {"5ec126fa": ("I Manack", "2024-10-19", 30)}}
+    assert resolve("Imran Manack", "Rocks", ros, {})[0] == "5ec126fa"
+    assert resolve("Imran Manack", "Boland", ros, {})[0] == "5ec126fa"
+
+
+def test_link_players_refuses_duplicate_player_id_in_same_match(tmp_path):
+    store = Store(tmp_path)
+    (tmp_path / "mappings").mkdir()
+    (tmp_path / "mappings" / "player_aliases.csv").write_text(
+        "raw_name,team,player_id\nRomashan Pillay,Dolphins,29bcd46c\nSemal Pillay,Dolphins,29bcd46c\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "provisional").mkdir()
+    doc = {
+        "date": "2026-11-26",
+        "gender": "male",
+        "match_id": "m-dup",
+        "players": [
+            {"player": "Romashan Pillay", "team": "Dolphins", "player_id": "29bcd46c"},
+            {"player": "Semal Pillay", "team": "Dolphins", "player_id": ""},
+        ],
+    }
+    f = tmp_path / "provisional" / "m-dup.json"
+    f.write_text(json.dumps(doc), encoding="utf-8")
+    st = link_players(store)
+    ids = [p["player_id"] for p in json.loads(f.read_text(encoding="utf-8"))["players"]]
+    assert ids == ["29bcd46c", ""]
+    assert st["unmatched"] == 1
+    assert "duplicate_id" in (tmp_path / "provisional_unmatched.csv").read_text(encoding="utf-8")
+

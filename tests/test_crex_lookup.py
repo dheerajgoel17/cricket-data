@@ -504,3 +504,12 @@ def test_cricsheet_match_type_vocabulary():
     assert t("ODI", "50", True) == "ODI" and t("List A", "50", False) == "ODM"
     assert t("Test", "multi", True) == "Test" and t("FC", "multi", False) == "MDM"
     assert t("", "multi", False) == "MDM"
+
+
+def test_entry_family_recognizes_four_day_csa_as_multi():
+    from cricket_data.crex_lookup import entry_family
+    from cricket_data.crex_sitemap import MatchEntry
+
+    slug = "dol-vs-war-15th-first-class-csa-4-day-series-division-1-2026-27-match-updates-1580"
+    assert entry_family(MatchEntry(url="https://src.test/cricket-live-score/" + slug, match_id=slug, lastmod="2026-11-26")) == "multi"
+

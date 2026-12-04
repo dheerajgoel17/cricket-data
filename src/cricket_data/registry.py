@@ -18,7 +18,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterator
 from datetime import date, timedelta
 
@@ -45,7 +45,8 @@ def _team(s: str) -> str:
     s = (s or "").lower().replace("&", " and ")
     s = re.sub(r"\(.*?\)", "", s)
     s = re.sub(r"\s+(women|w)$", "", s.strip())
-    return re.sub(r"[^a-z0-9]", "", s)
+    k = re.sub(r"[^a-z0-9]", "", s)
+    return {"rocks": "boland", "bolandrocks": "boland"}.get(k, k)
 
 
 def _gender(g: str, team: str = "") -> str:
@@ -146,9 +147,23 @@ def resolve(raw: str, team: str, rosters, aliases, gender: str = "") -> tuple[st
             return any(t == tok or (len(tok) >= 5 and difflib.SequenceMatcher(None, t, tok).ratio() >= 0.85)
                        for t in raw_l)
         for p, (n, _, _) in roster.items():
-            full = [t.lower() for t in _tokens(n) if not _initials(t)]
-            if full and all(has(t) for t in full) and (len(full) >= 2 or len(rt) == 2):
-                cands.append(p)
+            ct = _tokens(n)
+            full = [t.lower() for t in ct if not _initials(t)]
+            if not (full and all(has(t) for t in full) and (len(full) >= 2 or len(rt) == 2)):
+                continue
+            if len(full) == 1:
+                # A single-word Base entry with initials ('CV Varun' -> 'Varun Chakaravarthy') must not
+                # bypass surname_initial when both share a surname ('J Richards' vs 'Richard Seletswane',
+                # 'RS Pillay' vs 'Semal Pillay', 'M Manack' vs 'Armaan Manack'), and every remaining raw
+                # token must match one of Base's initials.
+                if rt[-1].lower() == ct[-1].lower():
+                    continue
+                ini = {ch.lower() for t in ct if _initials(t) for ch in t}
+                unmatched = [t.lower() for t in rt if t.lower() != full[0]
+                             and not (len(full[0]) >= 5 and difflib.SequenceMatcher(None, t.lower(), full[0]).ratio() >= 0.85)]
+                if unmatched and (not ini or any(u[0] not in ini for u in unmatched)):
+                    continue
+            cands.append(p)
         cands, reason = sorted(set(cands)), "token_subset"
     if len(cands) == 1:
         return cands[0], reason, ""
@@ -208,43 +223,54 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
         doc = json.loads(path.read_text(encoding="utf-8"))
         stats["files"] += 1
         changed = False
+        pid_counts = Counter(pl["player_id"] for pl in doc.get("players", []) if pl.get("player_id"))
         for pl in doc.get("players", []):
             stats["rows"] += 1
             if pl.get("player_id"):
                 # An id minted before Base (or a hand-checked alias) knew the player is replaced once the alias exists, so a scrape that raced a mapping fix heals itself.
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
+                old_pid = pl["player_id"]
                 alias = aliases.get((_key(pl.get("player", "")), _team(pl.get("team", "")))) or aliases.get((_key(pl.get("player", "")), ""))
-                if alias and alias != pl["player_id"] and pl["player_id"] == minted_id(pl.get("player", ""), g):
+                if alias and alias != old_pid and old_pid == minted_id(pl.get("player", ""), g) and pid_counts[alias] == 0:
                     pl["player_id"], changed = alias, True
+                    pid_counts[old_pid] -= 1
+                    pid_counts[alias] += 1
                     stats["linked"] += 1
                     continue
-                if pl["player_id"] == minted_id(pl.get("player", ""), g):  # Base has since listed him for this side: his Base id replaces the minted one
+                if old_pid == minted_id(pl.get("player", ""), g):  # Base has since listed him for this side: his Base id replaces the minted one
                     found, reason, _ = resolve(pl.get("player", ""), pl.get("team", ""), rosters, aliases, doc.get("gender", ""))
-                    if found and reason in ("exact", "surname_initial"):
+                    if found and reason in ("exact", "surname_initial") and pid_counts[found] == 0:
                         pl["player_id"], changed = found, True
+                        pid_counts[old_pid] -= 1
+                        pid_counts[found] += 1
                         stats["linked"] += 1
                         continue
                 stats["already"] += 1
                 continue
             pid, reason, cands = resolve(pl.get("player", ""), pl.get("team", ""), rosters, aliases,
                                          doc.get("gender", ""))
+            minted_now = False
             if not pid and reason == "team_not_in_cricsheet" and _key(pl.get("player", "")):
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
                 same = by_name.get((g, _key(pl["player"])), set())
                 if len(same) == 1:
                     pid = next(iter(same))
                 elif (m := minted_id(pl["player"], g)) not in base_ids:
-                    pid = m
-                    stats["minted"] += 1
+                    pid, minted_now = m, True
                 else:
                     reason = "id_clash"
             elif not pid and reason == "no_candidate":
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
                 if new_to_base(pl.get("player", ""), pl.get("team", ""), rosters, everyone, g) and (m := minted_id(pl["player"], g)) not in base_ids:
-                    pid = m
-                    stats["minted"] += 1
+                    pid, minted_now = m, True
+            if pid and pid_counts[pid] > 0:
+                cands = pid
+                pid, reason, minted_now = "", "duplicate_id", False
             if pid:
                 pl["player_id"], changed = pid, True
+                pid_counts[pid] += 1
+                if minted_now:
+                    stats["minted"] += 1
                 stats["linked"] += 1
             else:
                 stats["unmatched"] += 1
