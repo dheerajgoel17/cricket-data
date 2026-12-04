@@ -1,4 +1,69 @@
 {
- "generated_at_ist": "2026-12-04 22:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-04 23:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-05",
+   "match": "Abu Dhabi Knight Riders vs Gulf Giants",
+   "start_utc": "2026-12-05T14:30:00Z",
+   "start_ist": "2026-12-05 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "G9182 batter_fours",
+   "team_scope": "",
+   "selection": "Heinrich Klaasen under 1.5",
+   "player_matched_as": "Heinrich Klaasen",
+   "player_id": "235c2bb6",
+   "player_team": "Gulf Giants",
+   "stat": "fours",
+   "inn": 0,
+   "line": 1.5,
+   "side": "under",
+   "best_odds": 1.909,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.909,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0794,
+   "implied_prob": 0.5238,
+   "fair_odds": 1.786,
+   "fair_prob": 0.56,
+   "model_prob": 0.5631,
+   "market_prob": 0.5575,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0691,
+   "edge_pct": 6.91,
+   "kelly_quarter_stake_pct": 1.9,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 56% vs market 56% for under 1.5 fours; form 2.0 fours/inn recency-weighted T20 (n_eff 85.8; last 5: 6, 4, 0, 3, 1), bats in 93% of games played; vs Abu Dhabi Knight Riders: 1 inns avg 6.0; context adj: venue environment -4%; weather: high humidity 77%",
+   "notes": "2 market source(s) for fair price; model 0.563 vs market 0.558; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 85.8,
+    "expected": 1.93,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.927,
+    "venue_matched": "zayed cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "ven_fours",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 77,
+    "cloud_pct": 3,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "d0693e0e93dfa2f6",
+   "alert_key": "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-05|batter_fours||Heinrich Klaasen under 1.5|1.5|under",
+   "alerted_at_ist": "2026-12-04 23:03 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
