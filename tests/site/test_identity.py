@@ -235,6 +235,11 @@ def test_verified_player_links_replace_conflicting_photo_matches():
         ("bb95564b", "13U", "saif hassan", "J6L", "saif ul hassan", "bb95564b"),
         ("f088b960", "B2", "sarfaraz khan", "GDP", "sayam khan", "f088b960"),
         ("f0a99c08", "8HX", "yuvraj yogender singh", "8HX", "yuvraj yogender singh", "1c914163"),
+        ("a316d663", "AM", "hardus viljoen", "73H", "hanu viljoen", "a316d663"),
+        ("15531194", "735", "joshua richards", "9PT", "richard seletswane", "15531194"),
+        ("52caf24a", "9PT", "richard seletswane", "735", "joshua richards", "52caf24a"),
+        ("4ccfcffa", "A7Q", "muhammad manack", "2PF", "imran manack", "4ccfcffa"),
+        ("e5dcfd22", "NQV", "semal pillay", "CFU", "romashan pillay", "e5dcfd22"),
     ]
     for pid, sid, name, conflicting_sid, conflicting_name, conflicting_pid in cases:
         sitemap = list({sid: name, conflicting_sid: conflicting_name}.items())

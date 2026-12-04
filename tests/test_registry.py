@@ -168,21 +168,41 @@ def test_one_person_one_id_in_scraped_data():
     gone = {("Anushka Sharma", "9007f640"), ("Niki Prasad", "a9325148"), ("Charis Pavely", "989d3867"), ("Bess Heath", "592c1385"),
             ("Tim Robinson", "24619756"), ("Dean Foxcroft", "463a25ea"), ("James Rew", "7233b9d8"), ("Rubin Hermann", "558e7fdc"),
             ("Nimna Nimsara De Silva", "94cd2abd"), ("Amshi de Silva", "7d608e12"), ("Kartik Sharma", "163b7ef5"),
-            ("Ollie Pope", "8f6630c1"), ("David Bedingham", "43bc2aa3"), ("Connor Esterhuizen", "1ec429d1"), ("Jason Smith", "93391536"), ("Graeme Smith", "91cd48e0")}
+            ("Ollie Pope", "8f6630c1"), ("David Bedingham", "43bc2aa3"), ("Connor Esterhuizen", "1ec429d1"), ("Jason Smith", "93391536"), ("Graeme Smith", "91cd48e0"),
+            ("Awais Ahmed", "f9f857dc"), ("Hardus Viljoen", "7a80e2a5"), ("Hardus Viljoen", "69c2f86b"), ("Richard Seletswane", "15531194"),
+            ("Muhammad Manack", "5ec126fa"), ("Imran Manack", "8803186e"), ("Semal Pillay", "29bcd46c")}
     for f in (root / "provisional").glob("*.json"):
         for p in json.loads(f.read_text(encoding="utf-8")).get("players", []):
             assert (p["player"], p.get("player_id")) not in gone, (f.name, p["player"])
+    f1580 = json.loads((root / "provisional" / "crex-dol-vs-war-15th-first-class-csa-4-day-series-division-1-2026-27-match-updates-1580.json").read_text(encoding="utf-8"))
+    by1580 = {p["player"]: p["player_id"] for p in f1580["players"]}
+    assert by1580["Hanu Viljoen"] == "7a80e2a5" and by1580["Joshua Richards"] == "15531194"
+    assert by1580["Romashan Pillay"] == "29bcd46c" and by1580["Semal Pillay"] == "e5dcfd22"
+    assert by1580["Jade Smith"] == "23fd4859" and by1580["Muhammad Manack"] == "4ccfcffa"
     al = load_aliases(Store(root))
     for name, team, want in (("Anushka Sharma", "India A Women", "9b3b9987"), ("Amshi de Silva", "Abu Dhabi Knight Riders", "dbe38f35"),
                              ("Kartik Sharma", "Rajasthan", "7b679de5"), ("Rubin Hermann", "Titans", "9c821d2e"),
                              ("Ollie Pope", "England A", "e94bc520"), ("David Bedingham", "South Africa A", "a1b69936"),
                              ("Connor Esterhuizen", "South Africa A", "ef9acbcc"), ("Jason Smith", "South Africa A", "91cd48e0"),
-                             ("Graeme Smith", "South Africa", "72861603")):
+                             ("Graeme Smith", "South Africa", "72861603"), ("Awais Ahmed", "Gulf Giants", "5408ddbf"),
+                             ("Awais Ahmed", "Yas Lions", "5408ddbf"), ("Jade Smith", "Warriors", "23fd4859"),
+                             ("Jevano Baron", "Rocks", "611e19c6"), ("Kaden Solomons", "Rocks", "11e42941"),
+                             ("Ruan Terblanche", "Rocks", "3706022b"), ("Jordan Morris", "Warriors", "c4af0e24"),
+                             ("Khaya Fakude", "Lions", "c17c7812"), ("Rafeeq Patel", "Lions", "304d871b"),
+                             ("Nico van Zyl", "Knights", "e48b6a3b"), ("Ross Boast", "Knights", "753e69a6"),
+                             ("Ruben Maree", "Knights", "f386746f"), ("Ntando Soni", "Knights", "d563799f"),
+                             ("Sipho Potsane", "South Africa Emerging", "95ba785f"), ("Hanu Viljoen", "Dolphins", "7a80e2a5"),
+                             ("Hardus Viljoen", "Emirates Eagles", "a316d663"), ("Joshua Richards", "Dolphins", "15531194"),
+                             ("Richard Seletswane", "Lions", "52caf24a"), ("Imran Manack", "Rocks", "5ec126fa"),
+                             ("Muhammad Manack", "Warriors", "4ccfcffa"), ("Romashan Pillay", "Dolphins", "29bcd46c"),
+                             ("Semal Pillay", "Dolphins", "e5dcfd22")):
         assert resolve(name, team, {}, al)[0] == want
     # the books' spellings that used to link to a namesake: Mohammad Shoriful Islam is Shoriful Islam (not Mahfijul Islam), A de Silva is Amshi de Silva
     # (not Dhananjaya), Hemanth Reddy of Andhra is M Hemanth Reddy (not Harishankar Reddy)
     rows = {tuple(r.split(",")[:1] + r.split(",")[1:2]) for r in (root.parent / "value_bets" / "mappings" / "players.csv").read_text(encoding="utf-8").splitlines() if r and not r.startswith("#")}
-    for spelling, pid in (("Mohammad Shoriful Islam", "bb34fd31"), ("A de Silva", "dbe38f35"), ("Hemanth Reddy Maramreddy", "82eb91c3"), ("Hemanth Reddy", "82eb91c3")):
+    for spelling, pid in (("Mohammad Shoriful Islam", "bb34fd31"), ("A de Silva", "dbe38f35"), ("Hemanth Reddy Maramreddy", "82eb91c3"), ("Hemanth Reddy", "82eb91c3"),
+                          ("A Ahmad", "5408ddbf"), ("Awais Ahmed", "5408ddbf"), ("Richard Seletswane", "52caf24a"),
+                          ("Muhammad Manack", "4ccfcffa"), ("Semal Pillay", "e5dcfd22"), ("Hardus Viljoen", "a316d663")):
         assert (spelling, pid) in rows, spelling
 
 
