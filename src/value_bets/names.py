@@ -2,6 +2,7 @@
 import csv
 import re
 import unicodedata
+from collections import defaultdict
 
 from rapidfuzz import fuzz, process
 
@@ -39,6 +40,22 @@ def _load_map(fname, ncols):
                     continue
                 out[r[0].strip().lower()] = [x.strip() for x in r[1:]]
     return out
+
+
+def _load_scoped_map(fname="players_scoped.csv"):
+    p = config.MAPPINGS / fname
+    out = defaultdict(list)
+    if p.exists():
+        with open(p, encoding="utf-8") as f:
+            lines = (line for line in f if line.strip() and not line.lstrip().startswith("#"))
+            for r in csv.DictReader(lines):
+                raw = (r.get("raw_name") or "").strip().lower()
+                pid = (r.get("player_id") or "").strip()
+                if raw and pid:
+                    out[raw].append((pid, (r.get("team") or "").strip(),
+                                     (r.get("date") or "").strip(),
+                                     (r.get("opponent") or "").strip()))
+    return dict(out)
 
 
 class TeamResolver:
@@ -97,22 +114,41 @@ def _is_initials(tok):
 
 
 class PlayerResolver:
-    def __init__(self, rosters):
+    def __init__(self, rosters, scoped_map=None):
         """rosters: {team: [(name, player_id, last_date_str, n_apps)]} (recent players for each canonical team)."""
         self.rosters = rosters
         self.map = _load_map("players.csv", 2)  # raw_name, player_id, optional team
+        self.scoped = _load_scoped_map() if scoped_map is None else scoped_map
         self.cache = {}
 
-    def resolve(self, raw, teams):
+    def resolve(self, raw, teams, match_date="", fixture_teams=(), scope_team=None):
         """-> dict(player_id, name, team, score) or None. teams: candidate canonical teams."""
         if not raw:
             return None
-        key = (raw, tuple(teams))
+        ft = tuple(fixture_teams) if fixture_teams else ()
+        key = (raw, tuple(teams), match_date, ft, scope_team)
         if key not in self.cache:
-            self.cache[key] = self._resolve(raw, [t for t in teams if t])
+            self.cache[key] = self._resolve(raw, [t for t in teams if t], match_date, ft, scope_team)
         return self.cache[key]
 
-    def _resolve(self, raw, teams):
+    def _resolve_scoped(self, raw, teams, match_date, fixture_teams, scope_team):
+        entries = self.scoped.get(raw.lower())
+        if not entries or not teams:
+            return None
+        for pid, req_team, req_date, req_opp in entries:
+            if req_date and req_date != match_date:
+                continue
+            if req_team and (scope_team != req_team or req_team not in teams):
+                continue
+            if req_opp and req_opp not in fixture_teams:
+                continue
+            return self._moved(pid, [req_team] if req_team else teams)
+        return None
+
+    def _resolve(self, raw, teams, match_date="", fixture_teams=(), scope_team=None):
+        scoped = self._resolve_scoped(raw, teams, match_date, fixture_teams, scope_team)
+        if scoped:
+            return scoped
         best = self._resolve1(raw, teams)
         if best:
             return best

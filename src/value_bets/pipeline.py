@@ -431,7 +431,14 @@ def run():
                 scope_team = canon_team_name(r["team"], c, tres)
             elif r.get("team") and mt in PLAYER_STAT_MKTS:
                 scope_team = canon_team_name(r["team"], c, tres)
-            pr = pres.resolve(r["player"], [scope_team] if scope_team in cand else cand)
+            mdate = c["start"].strftime("%Y-%m-%d") if c.get("start") else (r.get("start_utc") or "")[:10]
+            pr = pres.resolve(
+                r["player"],
+                [scope_team] if scope_team in cand else cand,
+                match_date=mdate,
+                fixture_teams=cand,
+                scope_team=scope_team,
+            )
             if pr:
                 r["player_id"], r["player_hist_name"], r["match_score"] = pr["player_id"], pr["name"], pr["score"]
                 scope_team = scope_team or pr["team"]
