@@ -255,7 +255,38 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
         _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,
                           "photo_url": photo_url, "why": str(held[-1].get("why") or ""),
                           "kwargs": {k: v for k, v in kwargs.items() if v is None or isinstance(v, (str, int, float, bool))}}
+    if EXPLAIN is not None:
+        EXPLAIN.append({"id": ext_id, "tipster": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "at": str(kwargs.get("posted_at") or ""),
+                        "text": " / ".join(text.split())[:160], "rules": [_brief(r) for r in rows] or [_why_empty(text)], "sent": [_brief(r) for r in out],
+                        "held": _HOLDS[ext_id]["why"] if ext_id in _HOLDS else ""})
     return out
+
+
+EXPLAIN: list[dict] | None = None  # set by ``run(explain=True)``: one record per post read, so "what did the poller do with this post?" has an answer
+
+
+def _brief(row: dict) -> str:
+    pick = row.get("pick") or {}
+    if not pick:
+        return "exit / update of an earlier tip"
+    who = pick.get("team") or pick.get("player_name") or ""
+    parts = [pick.get("market") or pick.get("stat") or pick.get("kind"), who, pick.get("side"), pick.get("line"), f"@{pick['odds']}" if pick.get("odds") else "",
+             f"{pick['units']}u" if pick.get("units") else "", pick.get("action")]
+    return " ".join(str(x) for x in parts if x not in (None, ""))
+
+
+def _why_empty(text: str) -> str:
+    """What the rules made of a post that produced no row."""
+    pick = tips_parse.parse_tip_text(text)
+    if (pick or {}).get("intent") == "result_update" or tips_parse.is_recap_post(text):
+        return "none: recap / result of an earlier tip"
+    if tips_parse.is_conditional_entry(text):
+        return "none: conditional (not a bet yet)"
+    if tips_parse.is_slip(text) or tips_parse.is_personal_slip(text):
+        return "none: a slip"
+    if pick:
+        return f"none: read {pick.get('market') or pick.get('kind')} but intent={pick.get('intent')}"
+    return "none: no bet in it"
 
 
 # A post the rules read as a play but the two models did not confirm is held back. A reader's answer can differ from one call to the next, and a post
@@ -678,7 +709,9 @@ def run(
     ai_audit: bool = False,
     tipster: str = "",
     evidence_dir: Path | None = None,
+    explain: bool = False,
 ) -> dict[str, Any]:
+    global EXPLAIN
     tipsters = load_tipsters(config)
     if tipster:
         tipsters = [t for t in tipsters if t["tipster_key"] == tipster]
@@ -690,6 +723,8 @@ def run(
     evidence: list[dict[str, Any]] | None = None
     if evidence_dir:
         evidence, dry_run, telegram_only = [], True, True
+    if explain:
+        dry_run, EXPLAIN = True, []  # read-only: nothing is sent and no cursor moves
     if ai_audit:
         from . import tips_audit
 
@@ -721,6 +756,11 @@ def run(
         from . import tips_evidence
 
         result["evidence"] = tips_evidence.write_bundle(evidence, evidence_dir)
+    if EXPLAIN is not None:
+        result["explain"] = EXPLAIN
+        for e in EXPLAIN:
+            print(f"EXPLAIN {e['tipster']} {e['at'][11:16]} {e['id']} | {e['text'][:90]!r} | rules: {'; '.join(e['rules'])} | sent: {'; '.join(e['sent']) or '-'}"
+                  + (f" | HELD: {e['held']}" if e["held"] else ""), file=sys.stderr)
     if since:
         result["since"] = since.isoformat()
     if until:
@@ -757,8 +797,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--until", default="", help="Exclusive end date or ISO timestamp for an AI audit batch.")
     ap.add_argument("--evidence-dir", type=Path, default=None,
                     help="Write an encrypted evidence bundle (private posts, OCR, screenshots) here; read-only, no ingest.")
+    ap.add_argument("--explain", action="store_true",
+                    help="Read-only: print what the poller made of every post in the window (rules, what would be sent, held posts). Needs --since.")
     args = ap.parse_args(argv)
     since = parse_since(args.since or None)
+    if args.explain and since is None:
+        ap.error("--explain requires --since")
     if args.ai_audit and since is None:
         ap.error("--ai-audit requires --since")
     until = parse_since(args.until or None)
@@ -767,7 +811,7 @@ def main(argv: list[str] | None = None) -> int:
     if until and (not (args.ai_audit or args.evidence_dir) or since is None or until <= since):
         ap.error("--until requires --ai-audit or --evidence-dir and must be later than --since")
     out = run(config=args.config, state_path=args.state, dry_run=args.dry_run, telegram_only=args.telegram_only,
-              since=since, until=until, ai_audit=args.ai_audit, tipster=args.tipster, evidence_dir=args.evidence_dir)
+              since=since, until=until, ai_audit=args.ai_audit, tipster=args.tipster, evidence_dir=args.evidence_dir, explain=args.explain)
     if args.ai_audit and "ai_audit" in out:
         audit = out["ai_audit"]
         audit["review_rows"] = len(audit.pop("posts", []))
