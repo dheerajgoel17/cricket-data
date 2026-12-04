@@ -28,5 +28,10 @@
   "edge": 0.1217,
   "start_utc": "2026-12-05T08:20:00Z",
   "alerted_at": "2026-12-04T08:34:00.379697+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-05|batter_fours||FH Allen under 2.5|2.5|under": {
+  "edge": 0.0524,
+  "start_utc": "2026-12-05T14:30:00Z",
+  "alerted_at": "2026-12-04T15:33:58.998456+00:00"
  }
 }

@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-04T14:34:56Z",
+ "generated_at_utc": "2026-12-04T15:35:01Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -165,6 +165,29 @@
    "chance": 0.6211,
    "edge": 0.2423,
    "edge_pct": 24.2,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-06-italy-v-namibia|overs_1|Italy|0|under",
+   "fixture_id": "2026-12-06-italy-v-namibia",
+   "match": "Italy vs Namibia",
+   "format": "ODI",
+   "series": "WC Qualifier Playoff 2026",
+   "start_utc": "2026-12-06T03:15:00Z",
+   "start_ist": "2026-12-06 08:45 IST",
+   "key": "overs_1",
+   "team": "Italy",
+   "inn": 0,
+   "side": "under",
+   "line": 2.5,
+   "best_odds": 2.38,
+   "best_source": "Dafabet",
+   "hits": 11,
+   "played": 20,
+   "window": 20,
+   "chance": 0.4967,
+   "edge": 0.1823,
+   "edge_pct": 18.2,
    "bat_first": false
   },
   {
