@@ -21,6 +21,8 @@ jobs:
       FEEDG_API: ${{ secrets.FEEDG_API }}
       FEEDG_RELAY: ${{ secrets.FEEDG_RELAY }}
       FEEDG_RELAY_KEY: ${{ secrets.FEEDG_RELAY_KEY }}
+      FEEDH_RELAY: ${{ secrets.FEEDH_RELAY }}
+      FEEDH_RELAY_KEY: ${{ secrets.FEEDH_RELAY_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +31,51 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e ".[value-bets]"
+      - name: Cloudflare hop (the Worker's own relay)
+        run: |
+          python - <<'PY'
+          import json, os, urllib.error, urllib.parse, urllib.request
+          from urllib.parse import urlparse
+          addr = os.environ.get("FEEDH_RELAY", "").strip().rstrip("/")
+          key = os.environ.get("FEEDH_RELAY_KEY", "").strip()
+          api = os.environ["FEEDG_API"].strip().rstrip("/")
+          if not addr.startswith("https://") or not key:
+              print("cloudflare: FAIL relay secret not set")
+              raise SystemExit(1)
+          host = urlparse(api).hostname or ""
+          def call(url, headers):
+              req = urllib.request.Request(url, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, r.read(), r.headers
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read(), e.headers
+          code, body, _ = call(f"{addr}?health=1", {"x-relay-key": key})
+          colo = ""
+          try:
+              colo = json.loads(body).get("colo") or ""
+          except Exception:
+              colo = ""
+          print(f"cloudflare health: HTTP {code} colo={colo or '-'}")
+          target = f"{api}/api/guest/event_list"
+          q = urllib.parse.quote(target, safe="")
+          code, body, hdrs = call(
+              f"{addr}?u={q}",
+              {"x-relay-key": key, "x-relay-origin": f"https://{host}", "x-relay-referer": f"https://{host}/"},
+          )
+          upstream = (hdrs.get("x-relay-upstream-status") if hdrs else "") or "-"
+          n = cricket = 0
+          try:
+              events = json.loads(body)["data"]["events"]
+              n = len(events)
+              cricket = sum(1 for e in events if e.get("event_type_id") == 4)
+          except Exception:
+              pass
+          ok = code == 200 and n > 0
+          print(f"cloudflare event_list: HTTP {code} upstream={upstream} events={n} cricket={cricket} ok={ok} body={body[:120]!r}")
+          if not ok:
+              raise SystemExit(1)
+          PY
       - name: Relay health (colo)
         run: |
           python - <<'PY'
