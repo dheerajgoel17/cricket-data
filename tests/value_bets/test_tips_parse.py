@@ -369,3 +369,12 @@ def test_performance_line_below_fixture_is_a_points_pick_and_quoted_recap_is_not
     assert (pick["player_name"], pick["stat"], pick["line"], pick["intent"]) == ("SAM CURRAN", "points", 36.5, "tip")
     assert parse_tip_text("N H SHANTO PLAYER PERFORMANCE OVER 25.5")["stat"] == "points"
     assert parse_tip_text(f"DONE & DUSTED 🎯\n\n{text}")["intent"] == "result_update"
+
+
+def test_fixture_header_line_is_read_alone_and_a_session_line_can_lead():
+    got = parse_tip_text("TOMMOROW MATCH\nAUS VS ENG\n\nSAM CURRUN PERFORMANCE OVER 36.5\n\nTake Your Bet on\nZircon7.com")
+    assert (got["match_a"], got["match_b"], got["player_name"], got["line"]) == ("AUS", "ENG", "SAM CURRUN", 36.5)
+    got = parse_tip_text("AUS VS ENG\n\n6 OVER AUS 60 RUNS YES KARO\n\nTake Your Bet on\nZircon7.com")
+    assert (got["team"], got["market"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("AUS", "overs_6", "over", 59.5, "AUS", "ENG")
+    assert parse_tip_text("6 Over 44 YES\n\nHALF STAKE\n\nhttp://zircon7.com") is None  # no team named: nothing to grade it on
+    assert parse_tip_text("6 over runs 45 yes") is None  # "runs" is not a team

@@ -46,3 +46,11 @@ def test_exchange_yes_no_become_half_point_lines():
     assert (no["side"], no["line"]) == ("under", 199.5)
     plain = tips_ai.validate("Strikers 1st innings total Over 200", {**AI, "line": "200"})
     assert plain["line"] == 200.0
+
+
+def test_a_session_line_read_as_a_whole_innings_total_is_a_session_or_nothing():
+    text = "AUS VS ENG\n\n6 OVER AUS 60 RUNS YES KARO"
+    pick = tips_ai.validate(text, {**AI, "subject": "AUS", "line": "60", "overs": 0, "innings": 0})
+    assert (pick["market"], pick["team"], pick["line"], pick["side"]) == ("overs_6", "AUS", 59.5, "over")  # was team_total_runs over 60: graded on the final total
+    assert tips_ai.validate("6 Over 44 YES HALF STAKE", {**AI, "subject": "6 Over", "line": "44", "overs": 0, "innings": 0}) is None  # the "team" is the session itself
+    assert tips_ai.validate("AUS 6 over fours 9 yes", {**AI, "market": "team_total_fours", "subject": "AUS", "line": "9", "overs": 0, "innings": 0}) is None
