@@ -153,3 +153,10 @@ def test_detect_fmt_test_is_a_word_not_a_substring_of_a_market_name():
     assert detect_fmt(texts, False, None, None) == ("T20", "name")
     assert detect_fmt(["Sri Lanka v Pakistan - 1st Test"], False, None, None) == ("MULTI", "name")
     assert detect_fmt(["Sheffield Shield"], False, None, None) == ("MULTI", "name")
+
+
+def test_t10_name_does_not_use_t20_history_when_no_schedule_fixture_exists():
+    from value_bets.pipeline import detect_fmt
+
+    assert detect_fmt(["Abu Dhabi. T10 League"], False, None, "T20") == (None, "unsupported-format")
+    assert detect_fmt(["Abu Dhabi T10 League"], False, "T10", "T20") == (None, "fixtures")

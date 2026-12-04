@@ -950,9 +950,7 @@ date,match_id,team,player,reason,candidates
 2013-03-13,crex-can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y,Kenya,Hiren Varaiya,no_candidate,
 2013-03-13,crex-can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y,Canada,Jimmy Hansra,no_candidate,
 2013-03-13,crex-can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y,Kenya,Morris Ouma,no_candidate,
-2013-03-13,crex-can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y,Kenya,Nelson Odhiambo,ambiguous,NN Odhiambo=753b5a2d;NM Odhiambo=c07a1f41
 2013-03-13,crex-can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y,Kenya,Ragheb Aga,no_candidate,
-2013-03-13,crex-can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y,Kenya,Rakep Patel,ambiguous,RR Patel=7fa6bd8e;RN Patel=db1bf9c2
 2013-03-13,crex-can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y,Canada,Raza-ur-Rehman,no_candidate,
 2013-03-13,crex-can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y,Canada,Rizwan Cheema,no_candidate,
 2013-03-13,crex-can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y,Canada,Ruvindu Gunasekera,no_candidate,
@@ -977,11 +975,8 @@ date,match_id,team,player,reason,candidates
 2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Scotland,Majid Haq,no_candidate,
 2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Scotland,Matt Machan,no_candidate,
 2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Kenya,Morris Ouma,no_candidate,
-2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Kenya,Nehemiah Odhiambo,ambiguous,NN Odhiambo=753b5a2d;NM Odhiambo=c07a1f41
-2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Kenya,Nelson Odhiambo,ambiguous,NN Odhiambo=753b5a2d;NM Odhiambo=c07a1f41
 2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Scotland,Preston Mommsen,no_candidate,
 2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Kenya,Ragheb Aga,no_candidate,
-2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Kenya,Rakep Patel,ambiguous,RR Patel=7fa6bd8e;RN Patel=db1bf9c2
 2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Scotland,Rob Taylor,no_candidate,
 2013-06-30,crex-ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z,Kenya,Tanmay Mishra,no_candidate,
 2013-10-06,crex-nz-w-vs-wi-w-1st-odi-new-zealand-women-tour-of-west-indies-2013-match-updates-J5A,New Zealand Women,Erin Bermingham,no_candidate,
@@ -1045,7 +1040,6 @@ date,match_id,team,player,reason,candidates
 2014-02-26,crex-nz-w-vs-wi-w-3rd-odi-west-indies-women-tour-of-new-zealand-2014-match-updates-J3I,West Indies Women,Subrina Munroe,no_candidate,
 2014-02-26,crex-nz-w-vs-wi-w-3rd-odi-west-indies-women-tour-of-new-zealand-2014-match-updates-J3I,West Indies Women,Vanessa Watts,no_candidate,
 2014-03-03,crex-afg-vs-sl-7th-match-asia-cup-2014-match-updates-3CD,Sri Lanka,Ajantha Mendis,no_candidate,
-2014-03-03,crex-afg-vs-sl-7th-match-asia-cup-2014-match-updates-3CD,Sri Lanka,Chaturanga de Silva,ambiguous,DM de Silva=7d608e12;PWH de Silva=a97c8ec2
 2014-03-03,crex-afg-vs-sl-7th-match-asia-cup-2014-match-updates-3CD,Sri Lanka,Kumar Sangakkara,no_candidate,
 2014-03-03,crex-afg-vs-sl-7th-match-asia-cup-2014-match-updates-3CD,Sri Lanka,Kusal Perera,no_candidate,
 2014-03-03,crex-afg-vs-sl-7th-match-asia-cup-2014-match-updates-3CD,Sri Lanka,Lasith Malinga,no_candidate,
@@ -1283,7 +1277,6 @@ date,match_id,team,player,reason,candidates
 2017-05-19,crex-kt-vs-leic-16th-match-county-championship-division-two-2017-match-updates-K32,Leicestershire,Clint McKay,no_candidate,
 2017-05-19,crex-kt-vs-leic-16th-match-county-championship-division-two-2017-match-updates-K32,Kent,James Harris,no_candidate,
 2017-05-19,crex-kt-vs-leic-16th-match-county-championship-division-two-2017-match-updates-K32,Kent,James Tredwell,no_candidate,
-2017-05-19,crex-kt-vs-leic-16th-match-county-championship-division-two-2017-match-updates-K32,Kent,Joe Denly,ambiguous,JK Denly=a6581d15;JL Denly=bdadf7da
 2017-05-19,crex-kt-vs-leic-16th-match-county-championship-division-two-2017-match-updates-K32,Leicestershire,Mark Cosgrove,no_candidate,
 2017-05-19,crex-kt-vs-leic-16th-match-county-championship-division-two-2017-match-updates-K32,Leicestershire,Mark Pettini,no_candidate,
 2017-05-19,crex-kt-vs-leic-16th-match-county-championship-division-two-2017-match-updates-K32,Kent,Matt Coles,no_candidate,
@@ -1296,7 +1289,6 @@ date,match_id,team,player,reason,candidates
 2017-05-26,crex-kt-vs-sus-20th-match-county-championship-division-two-2017-match-updates-K36,Sussex,Chris Nash,no_candidate,
 2017-05-26,crex-kt-vs-sus-20th-match-county-championship-division-two-2017-match-updates-K36,Kent,James Harris,no_candidate,
 2017-05-26,crex-kt-vs-sus-20th-match-county-championship-division-two-2017-match-updates-K36,Kent,James Tredwell,no_candidate,
-2017-05-26,crex-kt-vs-sus-20th-match-county-championship-division-two-2017-match-updates-K36,Kent,Joe Denly,ambiguous,JK Denly=a6581d15;JL Denly=bdadf7da
 2017-05-26,crex-kt-vs-sus-20th-match-county-championship-division-two-2017-match-updates-K36,Kent,Matt Coles,no_candidate,
 2017-05-26,crex-kt-vs-sus-20th-match-county-championship-division-two-2017-match-updates-K36,Sussex,Vernon Philander,no_candidate,
 2017-05-26,crex-kt-vs-sus-20th-match-county-championship-division-two-2017-match-updates-K36,Kent,Will Gidman,no_candidate,
@@ -1417,7 +1409,6 @@ date,match_id,team,player,reason,candidates
 2022-11-01,crex-afg-vs-sl-32nd-match-t20-world-cup-2022-match-updates-CWL,Sri Lanka,Pramod Madushan,no_candidate,
 2022-11-01,crex-afg-vs-sl-32nd-match-t20-world-cup-2022-match-updates-CWL,Sri Lanka,Wanindu Hasaranga,no_candidate,
 2022-11-01,crex-ben-vs-hp-3rd-quater-final-syed-mushtaq-ali-trophy-2022-match-updates-H5L,Bengal,Ravi Kumar,no_candidate,
-2022-11-04,crex-afg-vs-aus-38th-match-t20-world-cup-2022-match-updates-CWR,Australia,Cameron Green,ambiguous,CJ Green=19b9f399;C Green=eaa76d3c
 2022-11-30,crex-afg-vs-sl-3rd-odi-afghanistan-tour-of-sri-lanka-2022-match-updates-H4A,Sri Lanka,Kusal Mendis,no_candidate,
 2022-11-30,crex-afg-vs-sl-3rd-odi-afghanistan-tour-of-sri-lanka-2022-match-updates-H4A,Sri Lanka,Wanindu Hasaranga,no_candidate,
 2023-02-26,crex-nsw-vs-qld-21st-match-australia-domestic-one-day-cup-2022-23-match-updates-GPT,Queensland,Josh Brown,no_candidate,
@@ -1467,11 +1458,9 @@ date,match_id,team,player,reason,candidates
 2024-02-11,crex-afg-vs-sl-2nd-odi-afghanistan-tour-of-sri-lanka-2024-match-updates-NSH,Sri Lanka,Wanindu Hasaranga,no_candidate,
 2024-02-14,crex-afg-vs-sl-3rd-odi-afghanistan-tour-of-sri-lanka-2024-match-updates-NSI,Sri Lanka,Kusal Mendis,no_candidate,
 2024-02-14,crex-afg-vs-sl-3rd-odi-afghanistan-tour-of-sri-lanka-2024-match-updates-NSI,Sri Lanka,Pramod Madushan,no_candidate,
-2024-02-17,crex-afg-vs-sl-1st-t20-afghanistan-tour-of-sri-lanka-2024-match-updates-NSD,Sri Lanka,Binura Fernando,ambiguous,BOP Fernando=1d048deb;B Fernando=dabbd0ae
 2024-02-17,crex-afg-vs-sl-1st-t20-afghanistan-tour-of-sri-lanka-2024-match-updates-NSD,,Kamindu Mendis,no_candidate,
 2024-02-17,crex-afg-vs-sl-1st-t20-afghanistan-tour-of-sri-lanka-2024-match-updates-NSD,Sri Lanka,Kusal Mendis,no_candidate,
 2024-02-17,crex-afg-vs-sl-1st-t20-afghanistan-tour-of-sri-lanka-2024-match-updates-NSD,Sri Lanka,Wanindu Hasaranga,no_candidate,
-2024-02-19,crex-afg-vs-sl-2nd-t20-afghanistan-tour-of-sri-lanka-2024-match-updates-NSE,Sri Lanka,Binura Fernando,ambiguous,BOP Fernando=1d048deb;B Fernando=dabbd0ae
 2024-02-19,crex-afg-vs-sl-2nd-t20-afghanistan-tour-of-sri-lanka-2024-match-updates-NSE,Sri Lanka,Kusal Mendis,no_candidate,
 2024-02-19,crex-afg-vs-sl-2nd-t20-afghanistan-tour-of-sri-lanka-2024-match-updates-NSE,Sri Lanka,Wanindu Hasaranga,no_candidate,
 2024-02-21,crex-afg-vs-sl-3rd-t20-afghanistan-tour-of-sri-lanka-2024-match-updates-NSF,Sri Lanka,Kamindu Mendis,no_candidate,
@@ -1661,7 +1650,6 @@ date,match_id,team,player,reason,candidates
 2024-12-05,crex-hp-vs-mnp-119th-match-syed-mushtaq-ali-trophy-2024-match-updates-R4P,Himachal Pradesh,Ankush Bedi,no_candidate,
 2024-12-05,crex-hyd-vs-miz-121st-match-syed-mushtaq-ali-trophy-2024-match-updates-R4T,Hyderabad,Duplicate Chama Milind,no_candidate,
 2024-12-05,crex-hyd-vs-miz-121st-match-syed-mushtaq-ali-trophy-2024-match-updates-R4T,Hyderabad,Nitin Sai Yadav,no_candidate,
-2024-12-05,crex-hyd-vs-miz-121st-match-syed-mushtaq-ali-trophy-2024-match-updates-R4T,Hyderabad,P Nitish Reddy,ambiguous,Pragnay Reddy=9e29431f;P Nitesh Reddy=9ff77e41
 2024-12-05,crex-hyd-vs-miz-121st-match-syed-mushtaq-ali-trophy-2024-match-updates-R4T,Hyderabad,Rahul Radesh,no_candidate,
 2024-12-05,crex-jhkd-vs-up-116th-match-syed-mushtaq-ali-trophy-2024-match-updates-R4I,Jharkhand,Vikas Kumar,no_candidate,
 2024-12-05,crex-saur-vs-tri-120th-match-syed-mushtaq-ali-trophy-2024-match-updates-R4R,Tripura,Srinivas Sharath,no_candidate,
@@ -2143,7 +2131,6 @@ date,match_id,team,player,reason,candidates
 2026-10-12,crex-mlr-w-vs-prs-w-3rd-match-t20-spring-challenge-2026-match-updates-13E4,Melbourne Renegades Women,Sophie Reid,no_candidate,
 2026-10-12,crex-mls-w-vs-syt-w-4th-match-t20-spring-challenge-2026-match-updates-13E5,Melbourne Stars Women,Aanliya Cheeran,no_candidate,
 2026-10-12,crex-mls-w-vs-syt-w-4th-match-t20-spring-challenge-2026-match-updates-13E5,Melbourne Stars Women,Aarna Patel,no_candidate,
-2026-10-12,crex-mls-w-vs-syt-w-4th-match-t20-spring-challenge-2026-match-updates-13E5,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-10-13,crex-ads-w-vs-prs-w-6th-match-t20-spring-challenge-2026-match-updates-13E7,Adelaide Strikers Women,Elizabeth Worthley,no_candidate,
 2026-10-13,crex-ads-w-vs-prs-w-6th-match-t20-spring-challenge-2026-match-updates-13E7,Adelaide Strikers Women,Isabella Malgioglio,no_candidate,
 2026-10-13,crex-ads-w-vs-prs-w-6th-match-t20-spring-challenge-2026-match-updates-13E7,Adelaide Strikers Women,Maggie Clark,no_candidate,
@@ -2160,7 +2147,6 @@ date,match_id,team,player,reason,candidates
 2026-10-13,crex-bh-w-vs-syt-w-7th-match-t20-spring-challenge-2026-match-updates-13E8,Brisbane Heat Women,FG9,no_candidate,
 2026-10-13,crex-bh-w-vs-syt-w-7th-match-t20-spring-challenge-2026-match-updates-13E8,Brisbane Heat Women,M20,no_candidate,
 2026-10-13,crex-bh-w-vs-syt-w-7th-match-t20-spring-challenge-2026-match-updates-13E8,Brisbane Heat Women,QCP,no_candidate,
-2026-10-13,crex-bh-w-vs-syt-w-7th-match-t20-spring-challenge-2026-match-updates-13E8,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-10-13,crex-eci-vs-lio-36th-match-csa-pro-t20-cup-2026-match-updates-14J8,Lions,Jacob Basson,no_candidate,
 2026-10-13,crex-eci-vs-lio-36th-match-csa-pro-t20-cup-2026-match-updates-14J8,Lions,Neil Timmers,no_candidate,
 2026-10-13,crex-eci-vs-lio-36th-t20-csa-pro-t20-cup-2026-match-updates-14J8,Lions,Jacob Basson,no_candidate,
@@ -2197,7 +2183,6 @@ date,match_id,team,player,reason,candidates
 2026-10-17,crex-mlr-w-vs-syt-w-12th-t20-t20-spring-challenge-2026-match-updates-13ED,Sydney Thunder Women,Alexandra Mavros,no_candidate,
 2026-10-17,crex-mlr-w-vs-syt-w-12th-t20-t20-spring-challenge-2026-match-updates-13ED,Melbourne Renegades Women,Lucy Wilson,no_candidate,
 2026-10-17,crex-mlr-w-vs-syt-w-12th-t20-t20-spring-challenge-2026-match-updates-13ED,Melbourne Renegades Women,Olivia Henry,no_candidate,
-2026-10-17,crex-mlr-w-vs-syt-w-12th-t20-t20-spring-challenge-2026-match-updates-13ED,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-10-17,crex-mlr-w-vs-syt-w-12th-t20-t20-spring-challenge-2026-match-updates-13ED,Melbourne Renegades Women,Sophie Reid,no_candidate,
 2026-10-18,crex-ads-w-vs-bh-w-16th-t20-t20-spring-challenge-2026-match-updates-13EH,Brisbane Heat Women,Clodagh Ryall,no_candidate,
 2026-10-18,crex-ads-w-vs-bh-w-16th-t20-t20-spring-challenge-2026-match-updates-13EH,Adelaide Strikers Women,Courtney Neale,no_candidate,
@@ -2226,7 +2211,6 @@ date,match_id,team,player,reason,candidates
 2026-10-18,crex-mls-w-vs-sys-w-18th-t20-t20-spring-challenge-2026-match-updates-13EJ,Melbourne Stars Women,Charli Mclennan,no_candidate,
 2026-10-18,crex-mls-w-vs-sys-w-18th-t20-t20-spring-challenge-2026-match-updates-13EJ,Sydney Sixers Women,Elsa Hunter,no_candidate,
 2026-10-18,crex-mls-w-vs-sys-w-18th-t20-t20-spring-challenge-2026-match-updates-13EJ,Sydney Sixers Women,Juliette Morton,no_candidate,
-2026-10-18,crex-prs-w-vs-syt-w-17th-t20-t20-spring-challenge-2026-match-updates-13EI,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-10-18,crex-prs-w-vs-syt-w-17th-t20-t20-spring-challenge-2026-match-updates-13EI,Perth Scorchers Women,Shay Manolini,no_candidate,
 2026-10-20,crex-ads-w-vs-prs-w-1st-semi-final-t20-spring-challenge-2026-match-updates-13EK,Adelaide Strikers Women,Courtney Neale,no_candidate,
 2026-10-20,crex-ads-w-vs-prs-w-1st-semi-final-t20-spring-challenge-2026-match-updates-13EK,Adelaide Strikers Women,Elizabeth Worthley,no_candidate,
@@ -2238,7 +2222,6 @@ date,match_id,team,player,reason,candidates
 2026-10-20,crex-sys-w-vs-syt-w-2nd-semi-final-t20-spring-challenge-2026-match-updates-13EL,Sydney Thunder Women,Alexandra Mavros,no_candidate,
 2026-10-20,crex-sys-w-vs-syt-w-2nd-semi-final-t20-spring-challenge-2026-match-updates-13EL,Sydney Sixers Women,Elsa Hunter,no_candidate,
 2026-10-20,crex-sys-w-vs-syt-w-2nd-semi-final-t20-spring-challenge-2026-match-updates-13EL,Sydney Sixers Women,Juliette Morton,no_candidate,
-2026-10-20,crex-sys-w-vs-syt-w-2nd-semi-final-t20-spring-challenge-2026-match-updates-13EL,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-10-21,crex-afg-vs-ban-3rd-match-odi-tri-nation-series-in-uae-2026-match-updates-13TK,,Nangeyalia Kharote,no_candidate,
 2026-10-21,crex-afg-vs-ban-3rd-odi-odi-tri-nation-series-in-uae-2026-match-updates-13TK,,Nangeyalia Kharote,no_candidate,
 2026-10-21,crex-prs-w-vs-sys-w-final-t20-spring-challenge-2026-match-updates-13EM,Sydney Sixers Women,Elsa Hunter,no_candidate,
@@ -2272,13 +2255,8 @@ date,match_id,team,player,reason,candidates
 2026-10-26,crex-rlys-vs-tn-39th-first-class-ranji-trophy-elite-2026-27-match-updates-147D,Tamil Nadu,S Ajith Ram,no_candidate,
 2026-10-26,crex-rlys-vs-tn-39th-first-class-ranji-trophy-elite-2026-27-match-updates-147D,Tamil Nadu,S R Athish,no_candidate,
 2026-10-28,crex-es-vs-lio-57th-t20-csa-pro-t20-cup-2026-match-updates-1505,Lions,Neil Timmers,no_candidate,
-2026-10-29,crex-hbh-w-vs-mls-w-2nd-t20-womens-big-bash-league-2026-match-updates-12X5,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
 2026-10-29,crex-jkb-vs-kmg-5th-t20-nepal-premier-league-2026-match-updates-14EW,Kathmandu Gurkhas,Harishankar Shah,no_candidate,
-2026-10-29,crex-jkb-vs-kmg-5th-t20-nepal-premier-league-2026-match-updates-14EW,Kathmandu Gurkhas,Jahandad Khan,no_candidate,
-2026-10-29,crex-jkb-vs-kmg-5th-t20-nepal-premier-league-2026-match-updates-14EW,Kathmandu Gurkhas,Mohammad Aadil Alam,no_candidate,
-2026-10-29,crex-jkb-vs-kmg-5th-t20-nepal-premier-league-2026-match-updates-14EW,Kathmandu Gurkhas,Sam Heazlett,no_candidate,
 2026-10-29,crex-jkb-vs-kmg-5th-t20-nepal-premier-league-2026-match-updates-14EW,Kathmandu Gurkhas,Smit Patel,no_candidate,
-2026-10-29,crex-mlr-w-vs-syt-w-1st-t20-womens-big-bash-league-2026-match-updates-12X4,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-10-29,crex-ms-vs-tk-9th-t20-global-t20-canada-2026-match-updates-14ZV,,Shubham Handa,no_candidate,
 2026-10-29,crex-otg-vs-wel-3rd-list-a-the-ford-trophy-2026-27-match-updates-13KW,Otago,Thomas O'Connor,no_candidate,
 2026-10-29,crex-otg-vs-wel-3rd-list-a-the-ford-trophy-2026-27-match-updates-13KW,Otago,Tom Jones,no_candidate,
@@ -2289,11 +2267,9 @@ date,match_id,team,player,reason,candidates
 2026-10-31,crex-auck-vs-nb-4th-list-a-the-ford-trophy-2026-27-match-updates-13KX,Auckland,Jaskaran Sandhu,no_candidate,
 2026-10-31,crex-emb-vs-sha-24th-t20-emirates-d20-league-2026-match-updates-14Z1,,Wahab Hassan,no_candidate,
 2026-11-01,crex-bb-vs-ms-15th-t20-global-t20-canada-2026-match-updates-1501,,Gurjot Gosal,no_candidate,
-2026-11-01,crex-bh-w-vs-syt-w-6th-t20-womens-big-bash-league-2026-match-updates-12X9,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-11-01,crex-cs-vs-otg-6th-list-a-the-ford-trophy-2026-27-match-updates-13KZ,Central Stags,Sam Cassidy,no_candidate,
 2026-11-01,crex-cs-vs-otg-6th-list-a-the-ford-trophy-2026-27-match-updates-13KZ,Otago,Thomas O'Connor,no_candidate,
 2026-11-01,crex-cs-vs-otg-6th-list-a-the-ford-trophy-2026-27-match-updates-13KZ,Otago,Tom Jones,no_candidate,
-2026-11-01,crex-hbh-w-vs-sys-w-7th-t20-womens-big-bash-league-2026-match-updates-12XA,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
 2026-11-01,crex-lio-vs-tit-62nd-t20-csa-pro-t20-cup-2026-match-updates-150A,Lions,Jacob Basson,no_candidate,
 2026-11-01,crex-lio-vs-tit-62nd-t20-csa-pro-t20-cup-2026-match-updates-150A,Lions,Neil Timmers,no_candidate,
 2026-11-02,crex-bb-vs-mw-2nd-semi-final-global-t20-canada-2026-match-updates-1503,,Fahad Ahmed,no_candidate,
@@ -2312,11 +2288,7 @@ date,match_id,team,player,reason,candidates
 2026-11-02,crex-hp-vs-raj-56th-first-class-ranji-trophy-elite-2026-27-match-updates-147S,Himachal Pradesh,Mukul Negi,no_candidate,
 2026-11-02,crex-hp-vs-raj-56th-first-class-ranji-trophy-elite-2026-27-match-updates-147S,Rajasthan,Sachin Yadav,no_candidate,
 2026-11-02,crex-hp-vs-raj-56th-first-class-ranji-trophy-elite-2026-27-match-updates-147S,Rajasthan,Vishal Harsh,no_candidate,
-2026-11-02,crex-kmg-vs-kny-10th-t20-nepal-premier-league-2026-match-updates-14H7,Kathmandu Gurkhas,David Warner,no_candidate,
 2026-11-02,crex-kmg-vs-kny-10th-t20-nepal-premier-league-2026-match-updates-14H7,Kathmandu Gurkhas,Dev Shah,no_candidate,
-2026-11-02,crex-kmg-vs-kny-10th-t20-nepal-premier-league-2026-match-updates-14H7,Kathmandu Gurkhas,Jahandad Khan,no_candidate,
-2026-11-02,crex-kmg-vs-kny-10th-t20-nepal-premier-league-2026-match-updates-14H7,Kathmandu Gurkhas,Mohammad Aadil Alam,no_candidate,
-2026-11-02,crex-kmg-vs-kny-10th-t20-nepal-premier-league-2026-match-updates-14H7,Kathmandu Gurkhas,Santosh Yadav,no_candidate,
 2026-11-02,crex-kmg-vs-kny-10th-t20-nepal-premier-league-2026-match-updates-14H7,Kathmandu Gurkhas,Smit Patel,no_candidate,
 2026-11-04,crex-auck-vs-cs-7th-list-a-the-ford-trophy-2026-27-match-updates-13L0,Auckland,Harry Cullen Hieatt,no_candidate,
 2026-11-04,crex-auck-vs-cs-7th-list-a-the-ford-trophy-2026-27-match-updates-13L0,Auckland,Jaskaran Sandhu,no_candidate,
@@ -2324,21 +2296,12 @@ date,match_id,team,player,reason,candidates
 2026-11-04,crex-auck-vs-cs-7th-list-a-the-ford-trophy-2026-27-match-updates-13L0,,Oscar Mabin,no_candidate,
 2026-11-04,crex-auck-vs-cs-7th-list-a-the-ford-trophy-2026-27-match-updates-13L0,Central Stags,Sam Cassidy,no_candidate,
 2026-11-04,crex-auck-vs-cs-7th-list-a-the-ford-trophy-2026-27-match-updates-13L0,Auckland,Samrath Singh,no_candidate,
-2026-11-04,crex-hbh-w-vs-mlr-w-9th-t20-womens-big-bash-league-2026-match-updates-12XC,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
 2026-11-05,crex-afg-vs-zim-1st-test-afghanistan-vs-zimbabwe-in-uae-2026-match-updates-13TP,Zimbabwe,Antum Amir Naqvi,no_candidate,
-2026-11-05,crex-bk-vs-kmg-15th-t20-nepal-premier-league-2026-match-updates-14HC,Kathmandu Gurkhas,David Warner,no_candidate,
 2026-11-05,crex-bk-vs-kmg-15th-t20-nepal-premier-league-2026-match-updates-14HC,Kathmandu Gurkhas,Dev Shah,no_candidate,
-2026-11-05,crex-bk-vs-kmg-15th-t20-nepal-premier-league-2026-match-updates-14HC,Kathmandu Gurkhas,Jahandad Khan,no_candidate,
-2026-11-05,crex-bk-vs-kmg-15th-t20-nepal-premier-league-2026-match-updates-14HC,Kathmandu Gurkhas,Sahan Arachchige,no_candidate,
-2026-11-05,crex-bk-vs-kmg-15th-t20-nepal-premier-league-2026-match-updates-14HC,Kathmandu Gurkhas,Sahil Patel,no_candidate,
-2026-11-05,crex-bk-vs-kmg-15th-t20-nepal-premier-league-2026-match-updates-14HC,Kathmandu Gurkhas,Santosh Yadav,no_candidate,
 2026-11-05,crex-bk-vs-kmg-15th-t20-nepal-premier-league-2026-match-updates-14HC,Biratnagar Kings,Shehan Jayasuriya,no_candidate,
-2026-11-05,crex-bk-vs-kmg-15th-t20-nepal-premier-league-2026-match-updates-14HC,Kathmandu Gurkhas,William Bosisto,no_candidate,
-2026-11-05,crex-prs-w-vs-syt-w-11th-t20-womens-big-bash-league-2026-match-updates-12XE,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-11-05,crex-rocks-vs-war-64th-t20-csa-pro-t20-cup-2026-match-updates-150C,,Nathan Jacobs,no_candidate,
 2026-11-07,crex-aa-vs-ut-3rd-t10-abu-dhabi-t10-league-2026-match-updates-14VT,,Noor ul Rahman,no_candidate,
 2026-11-07,crex-ban-u19-vs-sl-u19-6th-youth-odi-u19-asia-cup-2026-match-updates-14T4,,All Rafi,no_candidate,
-2026-11-07,crex-bh-w-vs-hbh-w-14th-t20-womens-big-bash-league-2026-match-updates-12XH,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
 2026-11-07,crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF,Kathmandu Gurkhas,David Warner,no_candidate,
 2026-11-07,crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF,Kathmandu Gurkhas,Jahandad Khan,no_candidate,
 2026-11-07,crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF,Kathmandu Gurkhas,Mohammad Aadil Alam,no_candidate,
@@ -2358,17 +2321,7 @@ date,match_id,team,player,reason,candidates
 2026-11-08,crex-dol-vs-tit-69th-t20-csa-pro-t20-cup-2026-match-updates-150H,Titans,KU,no_candidate,
 2026-11-08,crex-dol-vs-tit-69th-t20-csa-pro-t20-cup-2026-match-updates-150H,Dolphins,Keith Dudgeon,no_candidate,
 2026-11-08,crex-dol-vs-tit-69th-t20-csa-pro-t20-cup-2026-match-updates-150H,Titans,YO,no_candidate,
-2026-11-08,crex-sys-w-vs-syt-w-15th-t20-womens-big-bash-league-2026-match-updates-12XI,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
-2026-11-09,crex-cwr-vs-kmg-20th-t20-nepal-premier-league-2026-match-updates-14HH,Kathmandu Gurkhas,David Warner,no_candidate,
-2026-11-09,crex-cwr-vs-kmg-20th-t20-nepal-premier-league-2026-match-updates-14HH,Kathmandu Gurkhas,Ganesh Gautam,no_candidate,
-2026-11-09,crex-cwr-vs-kmg-20th-t20-nepal-premier-league-2026-match-updates-14HH,Kathmandu Gurkhas,Jahandad Khan,no_candidate,
-2026-11-09,crex-cwr-vs-kmg-20th-t20-nepal-premier-league-2026-match-updates-14HH,Kathmandu Gurkhas,Mohammad Aadil Alam,no_candidate,
 2026-11-09,crex-cwr-vs-kmg-20th-t20-nepal-premier-league-2026-match-updates-14HH,Chitwan Rhinos,Mousom Dhakal,no_candidate,
-2026-11-09,crex-cwr-vs-kmg-20th-t20-nepal-premier-league-2026-match-updates-14HH,Kathmandu Gurkhas,Sahan Arachchige,no_candidate,
-2026-11-09,crex-cwr-vs-kmg-20th-t20-nepal-premier-league-2026-match-updates-14HH,Kathmandu Gurkhas,Sahil Patel,no_candidate,
-2026-11-09,crex-cwr-vs-kmg-20th-t20-nepal-premier-league-2026-match-updates-14HH,Kathmandu Gurkhas,Santosh Yadav,no_candidate,
-2026-11-09,crex-cwr-vs-kmg-20th-t20-nepal-premier-league-2026-match-updates-14HH,Kathmandu Gurkhas,William Bosisto,no_candidate,
-2026-11-10,crex-ads-w-vs-hbh-w-17th-t20-womens-big-bash-league-2026-match-updates-12XK,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
 2026-11-10,crex-grb-vs-wp-70th-t20-csa-pro-t20-cup-2026-match-updates-150I,Western Province,Sinalo Gobeni,no_candidate,
 2026-11-10,crex-ind-vs-nz-3rd-odi-india-tour-of-new-zealand-2026-match-updates-12JJ,India,2X,no_candidate,
 2026-11-10,crex-ind-vs-nz-3rd-odi-india-tour-of-new-zealand-2026-match-updates-12JJ,India,4I,no_candidate,
@@ -2384,22 +2337,11 @@ date,match_id,team,player,reason,candidates
 2026-11-11,crex-bol-vs-lio-71st-t20-csa-pro-t20-cup-2026-match-updates-150J,Boland,Lizaad Williams,no_candidate,
 2026-11-11,crex-bol-vs-lio-71st-t20-csa-pro-t20-cup-2026-match-updates-150J,Lions,Neil Timmers,no_candidate,
 2026-11-11,crex-bol-vs-lio-71st-t20-csa-pro-t20-cup-2026-match-updates-150J,Boland,Yves Kamanzi,no_candidate,
-2026-11-11,crex-prs-w-vs-syt-w-18th-t20-womens-big-bash-league-2026-match-updates-12XL,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-11-11,crex-tit-vs-war-72nd-t20-csa-pro-t20-cup-2026-match-updates-1517,Warriors,Matthew Boast,no_candidate,
 2026-11-12,crex-ire-w-vs-sl-w-1st-t20i-womens-emerging-nations-trophy-2026-match-updates-151B,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
 2026-11-13,crex-afg-vs-zim-2nd-test-afghanistan-vs-zimbabwe-in-uae-2026-match-updates-13TQ,Zimbabwe,Antum Amir Naqvi,no_candidate,
-2026-11-13,crex-kmg-vs-spr-24th-t20-nepal-premier-league-2026-match-updates-14HL,Kathmandu Gurkhas,Dushan Hemantha,no_candidate,
-2026-11-13,crex-kmg-vs-spr-24th-t20-nepal-premier-league-2026-match-updates-14HL,Kathmandu Gurkhas,Ganesh Gautam,no_candidate,
-2026-11-13,crex-kmg-vs-spr-24th-t20-nepal-premier-league-2026-match-updates-14HL,Kathmandu Gurkhas,Jahandad Khan,no_candidate,
-2026-11-13,crex-kmg-vs-spr-24th-t20-nepal-premier-league-2026-match-updates-14HL,Kathmandu Gurkhas,Mohammad Aadil Alam,no_candidate,
-2026-11-13,crex-kmg-vs-spr-24th-t20-nepal-premier-league-2026-match-updates-14HL,Kathmandu Gurkhas,Sahan Arachchige,no_candidate,
-2026-11-13,crex-kmg-vs-spr-24th-t20-nepal-premier-league-2026-match-updates-14HL,Kathmandu Gurkhas,Sahil Patel,no_candidate,
-2026-11-13,crex-kmg-vs-spr-24th-t20-nepal-premier-league-2026-match-updates-14HL,Kathmandu Gurkhas,Sam Heazlett,no_candidate,
-2026-11-13,crex-kmg-vs-spr-24th-t20-nepal-premier-league-2026-match-updates-14HL,Kathmandu Gurkhas,Santosh Yadav,no_candidate,
 2026-11-13,crex-sco-w-vs-sl-w-5th-t20i-womens-emerging-nations-trophy-2026-match-updates-151F,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
 2026-11-13,crex-sco-w-vs-sl-w-5th-t20i-womens-emerging-nations-trophy-2026-match-updates-151F,Sri Lanka Women,Nimasha Madushani,no_candidate,
-2026-11-14,crex-bh-w-vs-hbh-w-21st-t20-womens-big-bash-league-2026-match-updates-12XO,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
-2026-11-14,crex-bh-w-vs-hbh-w-21st-t20-womens-big-bash-league-2026-match-updates-12XO,Hobart Hurricanes Women,Linsey Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
 2026-11-14,crex-bol-vs-war-1st-semi-final-csa-pro-t20-cup-2026-match-updates-1518,Boland,Lizaad Williams,no_candidate,
 2026-11-14,crex-bol-vs-war-1st-semi-final-csa-pro-t20-cup-2026-match-updates-1518,Warriors,Matthew Boast,no_candidate,
 2026-11-14,crex-ker-vs-mp-14th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YB,Kerala,Biju Narayanan,no_candidate,
@@ -2408,53 +2350,31 @@ date,match_id,team,player,reason,candidates
 2026-11-14,crex-lio-vs-war-final-csa-pro-t20-cup-2026-match-updates-151A,Warriors,Matthew Boast,no_candidate,
 2026-11-14,crex-lio-vs-war-final-csa-pro-t20-cup-2026-match-updates-151A,,Modiri Litheko,no_candidate,
 2026-11-14,crex-lio-vs-wp-2nd-semi-final-csa-pro-t20-cup-2026-match-updates-1519,Western Province,Sinalo Gobeni,no_candidate,
-2026-11-15,crex-kmg-vs-pka-28th-t20-nepal-premier-league-2026-match-updates-14HP,Kathmandu Gurkhas,Ganesh Gautam,no_candidate,
-2026-11-15,crex-kmg-vs-pka-28th-t20-nepal-premier-league-2026-match-updates-14HP,Kathmandu Gurkhas,Jahandad Khan,no_candidate,
-2026-11-15,crex-kmg-vs-pka-28th-t20-nepal-premier-league-2026-match-updates-14HP,Kathmandu Gurkhas,Sahan Arachchige,no_candidate,
-2026-11-15,crex-kmg-vs-pka-28th-t20-nepal-premier-league-2026-match-updates-14HP,Kathmandu Gurkhas,Santosh Yadav,no_candidate,
 2026-11-15,crex-kmg-vs-pka-28th-t20-nepal-premier-league-2026-match-updates-14HP,Kathmandu Gurkhas,Smit Patel,no_candidate,
-2026-11-15,crex-kmg-vs-pka-28th-t20-nepal-premier-league-2026-match-updates-14HP,Kathmandu Gurkhas,Sonu Devkota,no_candidate,
-2026-11-15,crex-kmg-vs-pka-28th-t20-nepal-premier-league-2026-match-updates-14HP,Kathmandu Gurkhas,William Bosisto,no_candidate,
 2026-11-15,crex-png-w-vs-sl-w-12th-t20i-womens-emerging-nations-trophy-2026-match-updates-151M,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
 2026-11-15,crex-png-w-vs-sl-w-12th-t20i-womens-emerging-nations-trophy-2026-match-updates-151M,Sri Lanka Women,Nimasha Madushani,no_candidate,
 2026-11-16,crex-jk-vs-tn-21st-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YI,Tamil Nadu,Amith Sathvik,no_candidate,
 2026-11-16,crex-ker-vs-mah-30th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YR,Kerala,Biju Narayanan,no_candidate,
 2026-11-16,crex-ker-vs-mah-30th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YR,Kerala,Imran Ahammed,no_candidate,
 2026-11-16,crex-ker-vs-mah-30th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YR,Kerala,Karthik B Nair,no_candidate,
-2026-11-16,crex-mls-w-vs-syt-w-24th-t20-womens-big-bash-league-2026-match-updates-12XR,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-11-16,crex-sl-w-vs-uae-w-16th-t20i-womens-emerging-nations-trophy-2026-match-updates-151Q,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
 2026-11-16,crex-sl-w-vs-uae-w-16th-t20i-womens-emerging-nations-trophy-2026-match-updates-151Q,Sri Lanka Women,Nimasha Madushani,no_candidate,
 2026-11-18,crex-andr-vs-ker-34th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YW,Kerala,Biju Narayanan,no_candidate,
 2026-11-18,crex-andr-vs-ker-34th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YW,Kerala,Govind Pai,no_candidate,
 2026-11-18,crex-andr-vs-ker-34th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YW,Kerala,Karthik B Nair,no_candidate,
-2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Ganesh Gautam,no_candidate,
-2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Jahandad Khan,no_candidate,
-2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Sahan Arachchige,no_candidate,
-2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Sahil Patel,no_candidate,
-2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Sam Heazlett,no_candidate,
-2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Santosh Yadav,no_candidate,
-2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,Sonu Devkota,no_candidate,
-2026-11-18,crex-cwr-vs-kmg-eliminator-1st-match-nepal-premier-league-2026-match-updates-14HR,Kathmandu Gurkhas,William Bosisto,no_candidate,
 2026-11-18,crex-jk-vs-saur-47th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13Z8,Saurashtra,Harvansh Singh,no_candidate,
 2026-11-19,crex-ban-a-vs-hk-1st-one-day-mens-asia-cup-rising-stars-2026-match-updates-150S,Hong Kong,Abdul Samad Khan,no_candidate,
-2026-11-19,crex-bh-w-vs-syt-w-27th-t20-womens-big-bash-league-2026-match-updates-12XU,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-11-19,crex-bol-vs-kng-11th-match-csa-4-day-series-division-1-2026-27-match-updates-1573,Boland,Nathan Jacobs,no_candidate,
 2026-11-19,crex-dol-vs-wp-10th-first-class-csa-4-day-series-division-1-2026-27-match-updates-1572,Western Province,Sinalo Gobeni,no_candidate,
 2026-11-19,crex-ee-vs-ut-30th-t10-abu-dhabi-t10-league-2026-match-updates-14WK,,Luqman Faisal,no_candidate,
-2026-11-19,crex-hbh-w-vs-prs-w-26th-t20-womens-big-bash-league-2026-match-updates-12XT,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
-2026-11-19,crex-hbh-w-vs-prs-w-26th-t20-womens-big-bash-league-2026-match-updates-12XT,Hobart Hurricanes Women,Linsey Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
 2026-11-19,crex-lio-vs-nwd-12th-match-csa-4-day-series-division-1-2026-27-match-updates-1574,,Dian Forrester,no_candidate,
 2026-11-19,crex-lio-vs-nwd-12th-match-csa-4-day-series-division-1-2026-27-match-updates-1574,Lions,Greg Ford,no_candidate,
 2026-11-20,crex-ind-a-vs-nep-4th-one-day-mens-asia-cup-rising-stars-2026-match-updates-150V,Nepal,Deepak Dumre,no_candidate,
 2026-11-20,crex-ind-a-vs-nep-4th-one-day-mens-asia-cup-rising-stars-2026-match-updates-150V,,Mayan Yadav,no_candidate,
 2026-11-20,crex-ire-w-vs-pak-w-23rd-t20i-womens-emerging-nations-trophy-2026-match-updates-151X,Pakistan Women,Omaima Sohail,no_candidate,
 2026-11-20,crex-pak-a-vs-uae-3rd-one-day-mens-asia-cup-rising-stars-2026-match-updates-150U,United Arab Emirates,Omid Rehman,no_candidate,
-2026-11-21,crex-hbh-w-vs-syt-w-29th-t20-womens-big-bash-league-2026-match-updates-12XW,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
-2026-11-21,crex-hbh-w-vs-syt-w-29th-t20-womens-big-bash-league-2026-match-updates-12XW,Hobart Hurricanes Women,Linsey Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
-2026-11-21,crex-hbh-w-vs-syt-w-29th-t20-womens-big-bash-league-2026-match-updates-12XW,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-11-21,crex-hk-vs-sl-a-5th-one-day-mens-asia-cup-rising-stars-2026-match-updates-150W,Hong Kong,Abdul Samad Khan,no_candidate,
 2026-11-22,crex-bl-vs-rg-6th-t10-italia-t10-league-2026-match-updates-157I,,Yuvraj Samra,no_candidate,
-2026-11-22,crex-guj-vs-vid-65th-match-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZT,Gujarat,Harshal Patel,ambiguous,HP Patel=8254ea06;HV Patel=f986ca1a
 2026-11-22,crex-ker-vs-pdc-70th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZV,Kerala,Karthik B Nair,no_candidate,
 2026-11-22,crex-ker-vs-pdc-70th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZV,Kerala,Vignesh Puthur,no_candidate,
 2026-11-22,crex-ned-w-vs-sl-w-24th-t20i-womens-emerging-nations-trophy-2026-match-updates-151Y,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
@@ -2470,7 +2390,6 @@ date,match_id,team,player,reason,candidates
 2026-11-24,crex-nep-vs-pak-a-12th-one-day-mens-asia-cup-rising-stars-2026-match-updates-1513,Nepal,Abhishesh Gautam,no_candidate,
 2026-11-25,crex-ire-w-vs-sl-w-final-womens-emerging-nations-trophy-2026-match-updates-1524,Sri Lanka Women,Harshitha Madavi Samarawickrama,no_candidate,
 2026-11-25,crex-ire-w-vs-sl-w-final-womens-emerging-nations-trophy-2026-match-updates-1524,Sri Lanka Women,Nimasha Madushani,no_candidate,
-2026-11-26,crex-ads-w-vs-syt-w-34th-t20-womens-big-bash-league-2026-match-updates-12Y1,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
 2026-11-26,crex-bol-vs-kng-13th-match-csa-4-day-series-division-1-2026-27-match-updates-157Y,Boland,Nathan Jacobs,no_candidate,
 2026-11-26,crex-dol-vs-war-15th-first-class-csa-4-day-series-division-1-2026-27-match-updates-1580,Dolphins,Keith Dudgeon,no_candidate,
 2026-11-26,crex-dol-vs-war-15th-first-class-csa-4-day-series-division-1-2026-27-match-updates-1580,Warriors,Matthew Boast,no_candidate,
@@ -2480,8 +2399,6 @@ date,match_id,team,player,reason,candidates
 2026-11-26,crex-lio-vs-nwd-16th-match-csa-4-day-series-division-1-2026-27-match-updates-1581,Lions,Greg Ford,no_candidate,
 2026-11-26,crex-mul-vs-prb-20th-first-class-quaid-e-azam-trophy-gold-2026-match-updates-1533,,Sahibzada Abdullah,no_candidate,
 2026-11-27,crex-ban-a-vs-pak-a-2nd-semi-final-mens-asia-cup-rising-stars-2026-match-updates-1515,,Chowdhury Md Rizwan,no_candidate,
-2026-11-27,crex-hbh-w-vs-prs-w-36th-t20-womens-big-bash-league-2026-match-updates-12Y3,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
-2026-11-27,crex-hbh-w-vs-prs-w-36th-t20-womens-big-bash-league-2026-match-updates-12Y3,Hobart Hurricanes Women,Linsey Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
 2026-11-27,crex-idn-w-vs-mas-w-final-womens-t20i-tri-series-in-malaysia-2026-match-updates-157C,Indonesia Women,Ni Luh Dewi Wesika,no_candidate,
 2026-11-27,crex-idn-w-vs-mas-w-final-womens-t20i-tri-series-in-malaysia-2026-match-updates-157C,Indonesia Women,Sang Ayu Nyoman,no_candidate,
 2026-11-27,crex-ire-a-vs-zim-a-5th-one-day-ireland-a-tour-of-zimbabwe-2026-match-updates-14TK,,Gavin Hoey,no_candidate,
@@ -2492,18 +2409,13 @@ date,match_id,team,player,reason,candidates
 2026-11-27,crex-otg-vs-wel-5th-first-class-plunket-shield-2026-27-match-updates-13RX,Otago,Thomas O'Connor,no_candidate,
 2026-11-27,crex-otg-vs-wel-5th-first-class-plunket-shield-2026-27-match-updates-13RX,Otago,Toby Hart,no_candidate,
 2026-11-27,crex-otg-vs-wel-5th-first-class-plunket-shield-2026-27-match-updates-13RX,Otago,Tom Jones,no_candidate,
-2026-11-28,crex-auck-vs-cant-6th-first-class-plunket-shield-2026-27-match-updates-159E,Canterbury,Mitchell Hay,ambiguous,MJ Hay=732f711b;MW Hay=a11be10c
 2026-11-28,crex-auck-vs-cant-6th-first-class-plunket-shield-2026-27-match-updates-159E,Auckland,Samrath Singh,no_candidate,
 2026-11-28,crex-bl-vs-rg-final-italia-t10-league-2026-match-updates-157U,,Crishan Kalugamage,no_candidate,
-2026-11-28,crex-sys-w-vs-syt-w-38th-t20-womens-big-bash-league-2026-match-updates-12Y5,Sydney Thunder Women,Samantha Bates,ambiguous,SL Bates=0816fb1e;SD Bates=f5e8e3d2
-2026-11-29,crex-ads-w-vs-hbh-w-40th-t20-womens-big-bash-league-2026-match-updates-12Y7,Hobart Hurricanes Women,Lauren Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
-2026-11-29,crex-ads-w-vs-hbh-w-40th-t20-womens-big-bash-league-2026-match-updates-12Y7,Hobart Hurricanes Women,Linsey Smith,ambiguous,LCN Smith=340202b0;LG Smith=9c515112
 2026-11-29,crex-ros-vs-ysg-5th-t20-oman-d20-league-2026-match-updates-158M,,Arjun Meena,no_candidate,
 2026-11-30,crex-ker-vs-vid-114th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1413,Kerala,Karthik B Nair,no_candidate,
 2026-12-01,crex-fata-vs-mul-24th-first-class-quaid-e-azam-trophy-gold-2026-match-updates-1537,,Imam-ul-Haq,no_candidate,
 2026-12-01,crex-karb-vs-prb-21st-first-class-quaid-e-azam-trophy-gold-2026-match-updates-1534,,Mavia Bin Asad,no_candidate,
 2026-12-02,crex-brd-vs-ker-117th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1416,Kerala,Karthik B Nair,no_candidate,
-2026-12-03,crex-adkr-vs-gg-17th-t20-international-league-t20-2026-match-updates-14S7,Abu Dhabi Knight Riders,Finn Allen,ambiguous,FA Allen=b52ffbbd;FH Allen=bf74b130
 2026-12-04,crex-andr-vs-pun-121st-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-141A,Andhra,KV Sasikanth,no_candidate,
 2026-12-04,crex-bhu-vs-nep-a-1st-t20-gelephu-mens-t20i-series-2026-match-updates-15FL,Bhutan,Sonam Yeshey,no_candidate,
 2026-12-04,crex-del-vs-ker-124th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-141D,Kerala,Karthik B Nair,no_candidate,

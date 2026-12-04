@@ -32,7 +32,16 @@ import time
 import urllib.request
 from pathlib import Path
 
-from cricket_site.sides import SAME_SIDE, same_pair, youth_sides
+from cricket_site.sides import (
+    SAME_SIDE,
+    WOMEN,
+    match_gender,
+    normalize_age,
+    same_pair,
+    scoped_sides,
+    verified_event_context,
+    youth_sides,
+)
 from cricket_site.wrap import unwrap as unwrap_data
 
 from . import config
@@ -58,8 +67,14 @@ def fixture_id(start: str, a: str, b: str) -> str:
 
 def team_key(n: str) -> str:
     """The site's ``teamKey``: case, "(W)" / "Women" / a trailing W, and punctuation ignored, and a side the books and the schedule name differently is one key (``SAME_SIDE`` in site/src/engine/util.js)."""
-    k = re.sub(r"[^a-z0-9]", "", re.sub(r"\(w\)|women'?s?|\sw$", "", str(n or "").lower()))
+    k = re.sub(r"[^a-z0-9]", "", normalize_age(WOMEN.sub(" ", str(n or ""))).lower())
     return SAME_SIDE.get(k, k)
+
+
+def _pair_key(a: str, b: str) -> frozenset[str]:
+    # Public URL lookup keeps historical shorthand. New automatic joins need
+    # scoped_sides() evidence before treating bare Central as the men's Stags.
+    return frozenset("central" if WOMEN.sub(" ", n or "").strip().lower() == "central" else team_key(n) for n in (a, b))
 
 
 def _sides(x: dict) -> tuple[str, str]:
@@ -78,13 +93,18 @@ def group(book: dict) -> list[dict]:
             st = parse_ts(x.get("start_utc"))
             if not (a and b and st):
                 continue
-            ya, yb = youth_sides(a, b, x.get("competition"))
-            named = x.get("match") if (ya, yb) == (a, b) else f"{ya} vs {yb}"  # "India" v "UAE" in the U19 Asia Cup is the U19 match, filed with it
+            comp = x.get("competition")
+            context = verified_event_context(a, b, comp, x.get("start_utc"), x.get("gender"))
+            if context:
+                a, b, comp = context
+            gender = match_gender(a, b, comp, x.get("gender"))
+            ya, yb = scoped_sides(*youth_sides(a, b, comp), comp, gender, x.get("start_utc"))
+            named = x.get("match") if not context and (ya, yb) == (a, b) else f"{ya} vs {yb}"  # "India" v "UAE" in the U19 Asia Cup is the U19 match, filed with it
             a, b = ya, yb
-            k = frozenset((team_key(a), team_key(b)))
-            g = next((g for g in out if same_pair(g["k"], k) and abs((g["start"] - st).total_seconds()) < SAME), None)
+            k = _pair_key(a, b)
+            g = next((g for g in out if g["gender"] == gender and same_pair(g["k"], k) and abs((g["start"] - st).total_seconds()) < SAME), None)
             if g is None:
-                g = {"k": k, "start": st, "match": named or f"{a} vs {b}", "start_utc": x["start_utc"], "competition": x.get("competition"),
+                g = {"k": k, "gender": gender, "start": st, "match": named or f"{a} vs {b}", "start_utc": x["start_utc"], "competition": comp,
                      **{kind: [] for kind in KINDS}}
                 out.append(g)
             elif not g["competition"] and x.get("competition"):
@@ -97,12 +117,15 @@ def _fixture(g: dict, fx_of: dict, schedule: list[dict]) -> dict | None:
     """The schedule row of this match: as the pipeline resolved it (names and aliases), else by the two team names and the start."""
     for kind in KINDS:
         for x in g[kind]:
-            if (f := fx_of.get((x.get("match"), x.get("start_utc")))):
+            if (f := fx_of.get((x.get("match"), x.get("start_utc")))) and _fixture_gender(f) == g["gender"]:
                 return f
     candidates = []
     for f in schedule:
         st = parse_ts(f.get("start_utc"))
-        if not st or not same_pair(frozenset((team_key(f.get("team_a")), team_key(f.get("team_b")))), g["k"]):
+        comp = f.get("series")
+        gender = _fixture_gender(f)
+        a, b = scoped_sides(f.get("team_a") or "", f.get("team_b") or "", comp, gender)
+        if not st or gender != g["gender"] or not same_pair(_pair_key(a, b), g["k"]):
             continue
         gap = (g["start"] - st).total_seconds()
         # A multi-day match can be relisted each morning, but never before day one.
@@ -113,6 +136,16 @@ def _fixture(g: dict, fx_of: dict, schedule: list[dict]) -> dict | None:
     if candidates and (len(candidates) == 1 or candidates[0][0] < candidates[1][0]):
         return candidates[0][1]
     return None
+
+
+def _fixture_gender(f: dict) -> str:
+    return match_gender(f.get("team_a"), f.get("team_b"), f.get("series"), f.get("gender"))
+
+
+def _archived_gender(old: dict) -> str:
+    f = old.get("fixture") or {}
+    a, b = _sides(old)
+    return match_gender(f.get("a") or a, f.get("b") or b, old.get("competition") or f.get("series"), f.get("gender"))
 
 
 def _fixture_record(f: dict, fid: str) -> dict:
@@ -192,6 +225,16 @@ def update(root: Path, book: dict, now: dt.datetime, fx_of: dict | None = None, 
         path = root / fid[:7] / f"{fid}.json"
         try:
             old = _read(path)
+            if old is not None and _archived_gender(old) != g["gender"]:
+                # An old unlabeled fixture may share this date/side slug. Keep
+                # both files and never append the other side's markets to it.
+                tag = "Women" if g["gender"] == "female" else "Men"
+                fid = fixture_id(f["start_utc"] if f else g["start_utc"], f"{a} {tag}", f"{b} {tag}")
+                path = root / fid[:7] / f"{fid}.json"
+                old = _read(path)
+                if old is not None and _archived_gender(old) != g["gender"]:
+                    bad.append(fid)
+                    continue
         except (ValueError, OSError):
             bad.append(fid)
             continue
@@ -205,6 +248,7 @@ def update(root: Path, book: dict, now: dt.datetime, fx_of: dict | None = None, 
                **{k: _merge(k, (old or {}).get(k, []), [_slim(x) if k == "lines" else x for x in g[k]], refresh) for k in KINDS},
                **({"results": old["results"]} if (old or {}).get("results") else {}),  # stored by ``settle``, never touched here
                **({"held_in_play": old["held_in_play"]} if (old or {}).get("held_in_play") else {}),  # set aside by hand, carried as it is
+               **({"fixture_repair_evidence": old["fixture_repair_evidence"]} if (old or {}).get("fixture_repair_evidence") else {}),
                **({"settled_at": old["settled_at"]} if (old or {}).get("settled_at") else {})}
         for k in ("catalogue", "moves"):
             if not new.get(k) and not (old or {}).get(k):
@@ -229,7 +273,9 @@ def scheduled_wanted(schedule: list[dict] | None, now: dt.datetime) -> list[dict
         st = parse_ts(f.get("start_utc"))
         if f.get("status") == "Completed" or not st or st > now + PRE_HOLD or now >= st + TEST_KEEP:
             continue
-        out.append({"k": frozenset((team_key(f.get("team_a")), team_key(f.get("team_b")))), "start": st, "match": f"{f.get('team_a')} vs {f.get('team_b')}",
+        gender, comp = _fixture_gender(f), f.get("series")
+        a, b = scoped_sides(f.get("team_a") or "", f.get("team_b") or "", comp, gender)
+        out.append({"k": _pair_key(a, b), "gender": gender, "start": st, "match": f"{f.get('team_a')} vs {f.get('team_b')}",
                     "start_utc": f["start_utc"], "competition": f.get("series"), "scheduled": True})
     return out
 
@@ -243,13 +289,18 @@ def _wanted_matches(book: dict, extra: list[dict] | None = None) -> list[dict]:
             st = parse_ts(x.get("start_utc"))
             if not (a and b and st):
                 continue
-            ya, yb = youth_sides(a, b, x.get("competition"))
-            named = x.get("match") if (ya, yb) == (a, b) else f"{ya} vs {yb}"  # "India" v "UAE" in the U19 Asia Cup is the U19 match, filed with it
+            comp = x.get("competition")
+            context = verified_event_context(a, b, comp, x.get("start_utc"), x.get("gender"))
+            if context:
+                a, b, comp = context
+            gender = match_gender(a, b, comp, x.get("gender"))
+            ya, yb = scoped_sides(*youth_sides(a, b, comp), comp, gender, x.get("start_utc"))
+            named = x.get("match") if not context and (ya, yb) == (a, b) else f"{ya} vs {yb}"  # "India" v "UAE" in the U19 Asia Cup is the U19 match, filed with it
             a, b = ya, yb
-            k = frozenset((team_key(a), team_key(b)))
-            if any(same_pair(g["k"], k) and abs((g["start"] - st).total_seconds()) < SAME for g in out):
+            k = _pair_key(a, b)
+            if any(g.get("gender", gender) == gender and same_pair(g["k"], k) and abs((g["start"] - st).total_seconds()) < SAME for g in out):
                 continue
-            out.append({"k": k, "start": st, "match": named or f"{a} vs {b}",
+            out.append({"k": k, "gender": gender, "start": st, "match": named or f"{a} vs {b}",
                         "start_utc": x["start_utc"], "competition": x.get("competition")})
     return out
 

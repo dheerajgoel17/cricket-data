@@ -7,12 +7,13 @@ from typing import NamedTuple
 
 from rapidfuzz import fuzz, process
 
-from cricket_site.sides import side_key
+from cricket_site.sides import UNSCOPED_GEOGRAPHY, WOMEN, compatible_sides, normalize_age, side_key
 
 from . import config
 
-WOMEN = re.compile(r"\(w\)|\bwomen'?s?\b|\bladies\b|(?<=\s)w$", re.I)  # a trailing " W" is how some books mark a women's side
 SUFFIX = re.compile(r"\b(t20i?|odi|cricket|cc|xi|men)\b", re.I)
+# These two legacy aliases name separate documented women's and men's sides.
+_SHARED_TEAM_ALIASES = {"mpumalanga rhinos", "northern brave"}
 
 
 def strip_accents(s):
@@ -24,7 +25,7 @@ def norm_team(s):
     if not s:
         return "", None
     g = "female" if WOMEN.search(s) else None
-    t = WOMEN.sub(" ", s)
+    t = normalize_age(WOMEN.sub(" ", s))
     t = SUFFIX.sub(" ", t)
     t = strip_accents(t).lower().replace("&", " and ")
     t = re.sub(r"[^a-z0-9 ]", " ", t)
@@ -50,6 +51,7 @@ class ScopedPlayer(NamedTuple):
     opponent: str
     match_wide: bool = False
     verified_name: str = ""
+    gender: str = ""
 
 
 def _load_scoped_map(fname="players_scoped.csv"):
@@ -67,6 +69,7 @@ def _load_scoped_map(fname="players_scoped.csv"):
                         (r.get("opponent") or "").strip(),
                         (r.get("market_scope") or "").strip() == "fixture",
                         (r.get("verified_name") or "").strip(),
+                        (r.get("gender") or "").strip().lower(),
                     ))
     return dict(out)
 
@@ -75,7 +78,12 @@ class TeamResolver:
     def __init__(self, teams_by_gender):
         """teams_by_gender: {'male': {name: recent_count}, 'female': {...}}"""
         self.teams = teams_by_gender
-        self.norm = {g: {norm_team(t)[0]: t for t in ts} for g, ts in teams_by_gender.items()}
+        self.norm = {}
+        for g, teams in teams_by_gender.items():
+            by_name = defaultdict(list)
+            for name in teams:
+                by_name[norm_team(name)[0]].append(name)
+            self.norm[g] = by_name
         self.map = _load_map("teams.csv", 2)  # raw_name, canonical_name
         self.cache = {}
 
@@ -90,30 +98,43 @@ class TeamResolver:
         return res
 
     def _resolve(self, raw, gender):
-        m = self.map.get(raw.lower())
-        if m:
-            return m[0]
-        base, _ = norm_team(raw)
-        cands = self.norm.get(gender, {})
-        if base in cands:
-            return cands[base]
-        key = side_key(base)
-        if key != base.replace(" ", ""):
-            shared = [team for normalized, team in cands.items() if side_key(normalized) == key]
-            return shared[0] if len(shared) == 1 else None
-        # token containment: "queensland bulls" -> "queensland", "boland" -> "boland"
-        toks = set(base.split())
-        sub = [(n, t) for n, t in cands.items() if n and (set(n.split()) <= toks or toks <= set(n.split()))]
-        if len(sub) == 1:
-            return sub[0][1]
-        if len(sub) > 1:  # prefer the most active team
-            sub.sort(key=lambda x: -self.teams[gender].get(x[1], 0))
-            if self.teams[gender].get(sub[0][1], 0) >= 3 * max(1, self.teams[gender].get(sub[1][1], 0)):
-                return sub[0][1]
+        base, marker = norm_team(raw)
+        if not base or marker and marker != gender:
             return None
-        best = process.extract(base, list(cands), scorer=fuzz.token_set_ratio, limit=2)
-        if best and best[0][1] >= 92 and (len(best) < 2 or best[1][1] < best[0][1] - 4):
-            return cands[best[0][0]]
+        teams = self.teams.get(gender, {})
+        m = self.map.get(raw.lower()) or (self.map.get(base) if base in _SHARED_TEAM_ALIASES else None)
+        # Legacy CSV aliases describe men's teams unless a women's alias is explicit.
+        # A hard-coded alias is not evidence that the side exists in this gender's history.
+        if m and m[0] in teams and (gender == "male" or base in _SHARED_TEAM_ALIASES or marker == "female" and norm_team(m[0])[1] == "female"):
+            return m[0]
+        cands = self.norm.get(gender, {})
+        direct = cands.get(base, [])
+        if direct:
+            if len(direct) == 1:
+                return direct[0]
+            if gender == "female":
+                folded = [team for team in direct if marker and team.casefold() == raw.strip().casefold()]
+                marked = [team for team in direct if norm_team(team)[1] == "female"]
+                return (folded or marked or direct)[-1]
+            return direct[-1]
+        # These archive compatibility keys are not sufficient as identities outside their verified fixture.
+        if base in UNSCOPED_GEOGRAPHY:
+            return None
+        key = side_key(base)
+        legacy = {normalized: names[-1] for normalized, names in cands.items()}
+        if key != base.replace(" ", ""):
+            shared = [(normalized, team) for normalized, team in legacy.items() if side_key(normalized) == key]
+            return shared[0][1] if len(shared) == 1 and compatible_sides(base, shared[0][0]) else None
+        toks = set(base.split())
+        sub = [(n, t) for n, t in legacy.items() if n and (set(n.split()) <= toks or toks <= set(n.split()))]
+        if len(sub) == 1:
+            return sub[0][1] if compatible_sides(base, sub[0][0]) else None
+        if len(sub) > 1:
+            sub.sort(key=lambda x: -teams.get(x[1], 0))
+            return sub[0][1] if teams.get(sub[0][1], 0) >= 3 * max(1, teams.get(sub[1][1], 0)) and compatible_sides(base, sub[0][0]) else None
+        best = process.extract(base, list(legacy), scorer=fuzz.token_set_ratio, limit=2)
+        if best and best[0][1] >= 92 and (len(best) < 2 or best[1][1] < best[0][1] - 4) and compatible_sides(base, best[0][0]):
+            return legacy[best[0][0]]
         return None
 
 
@@ -134,37 +155,60 @@ class PlayerResolver:
         self.scoped = _load_scoped_map() if scoped_map is None else scoped_map
         self.cache = {}
 
-    def resolve(self, raw, teams, match_date="", fixture_teams=(), scope_team=None):
+    def resolve(self, raw, teams, match_date="", fixture_teams=(), scope_team=None, gender=None):
         """-> dict(player_id, name, team, score) or None. teams: candidate canonical teams."""
         if not raw:
             return None
         ft = tuple(fixture_teams) if fixture_teams else ()
-        key = (raw, tuple(teams), match_date, ft, scope_team)
+        key = (raw, tuple(teams), match_date, ft, scope_team, gender)
         if key not in self.cache:
-            self.cache[key] = self._resolve(raw, [t for t in teams if t], match_date, ft, scope_team)
+            self.cache[key] = self._resolve(raw, [t for t in teams if t], match_date, ft, scope_team, gender)
         return self.cache[key]
 
-    def _resolve_scoped(self, raw, teams, match_date, fixture_teams, scope_team):
+    def _resolve_scoped(self, raw, teams, match_date, fixture_teams, scope_team, gender):
         """Override only on the checked fixture; never let fuzzy matching break a known tie."""
         pair = set(fixture_teams)
-        rows = [row for row in self.scoped.get(raw.lower(), ())
-                if row.date and row.date == match_date and row.team and row.opponent
-                and pair == {row.team, row.opponent}]
+        if len(pair) != 2:
+            return False, None
+
+        def labels(value):
+            # A single split women's history may have both bare and suffixed team
+            # labels. This is not a team alias or a way to infer fixture gender.
+            key = re.sub(r"\s+(?:\(w(?:om(?:en)?)?\)|women|w)$", "", value, flags=re.I)
+            return " ".join(key.casefold().split())
+
+        rows = []
+        for row in self.scoped.get(raw.lower(), ()):
+            if not row.date or row.date != match_date or not row.team or not row.opponent:
+                continue
+            if row.gender and row.gender != gender:
+                continue
+            if pair == {row.team, row.opponent}:
+                rows.append((row, row.team))
+            elif row.gender == "female":
+                matched = [t for t in pair if labels(t) == labels(row.team)]
+                opposing = [t for t in pair if labels(t) == labels(row.opponent)]
+                if len(matched) == len(opposing) == 1 and matched != opposing:
+                    rows.append((row, matched[0]))
         if not rows:
             return False, None
-        eligible = [row for row in rows if row.team in teams and
-                    (scope_team == row.team or (scope_team is None and row.match_wide))]
-        if not eligible or len({(row.pid, row.team) for row in eligible}) != 1:
+        def same_label(row, actual, candidate):
+            return actual == candidate or (row.gender == "female" and candidate is not None and
+                                           labels(actual) == labels(candidate))
+
+        eligible = [(row, team) for row, team in rows if any(same_label(row, team, t) for t in teams) and
+                    (same_label(row, team, scope_team) or (scope_team is None and row.match_wide))]
+        if not eligible or len({(row.pid, team) for row, team in eligible}) != 1:
             return True, None
-        row = eligible[0]
-        result = self._moved(row.pid, [row.team])
+        row, team = eligible[0]
+        result = self._moved(row.pid, [team])
         if result is None and row.verified_name:
             # Identity evidence is not innings history. It does not create model samples.
-            result = dict(player_id=row.pid, name=row.verified_name, team=row.team, score=100)
+            result = dict(player_id=row.pid, name=row.verified_name, team=team, score=100)
         return True, result
 
-    def _resolve(self, raw, teams, match_date="", fixture_teams=(), scope_team=None):
-        scoped, match = self._resolve_scoped(raw, teams, match_date, fixture_teams, scope_team)
+    def _resolve(self, raw, teams, match_date="", fixture_teams=(), scope_team=None, gender=None):
+        scoped, match = self._resolve_scoped(raw, teams, match_date, fixture_teams, scope_team, gender)
         if scoped:
             return match
         best = self._resolve1(raw, teams)

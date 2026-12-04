@@ -16,7 +16,16 @@ import re
 from collections import defaultdict
 
 from cricket_site import testend
-from cricket_site.sides import alike, find_scheduled, same_pair, side_key
+from cricket_site.sides import (
+    alike,
+    find_scheduled,
+    match_gender,
+    same_pair,
+    scoped_sides,
+    side_key,
+    verified_event_context,
+    youth_sides,
+)
 
 from . import fancy as fancy_mod
 from .adapters import feede, feedf, feedg, feedh, feedi, feedj, feedk, feedl
@@ -271,7 +280,10 @@ def schedule_active(fixtures: list[dict] | None):
         st = parse_ts(row.get("start_utc"))
         if not (a and b and st):
             return False
-        key, female = frozenset((side_key(a), side_key(b))), bool(_WOMEN.search(str(row.get("match") or "")))
+        comp = row.get("competition")
+        gender = match_gender(a, b, comp, row.get("gender"))
+        a, b = scoped_sides(*youth_sides(a, b, comp), comp, gender)
+        key, female = frozenset((side_key(a), side_key(b))), gender == "female"
         return any(same_pair(key, k) and female == w and abs(st - s) <= SCHEDULE_START_DELTA for k, s, w in open_)
     return active
 
@@ -368,9 +380,6 @@ def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list |
     return public(out)
 
 
-_WOMEN = re.compile(r"\(w\)|\bwomen", re.I)
-
-
 def map_to_schedule(docs: list, fixtures: list[dict]) -> list[dict]:
     """Rename a book's match to the schedule's own when it is that match under other names, and say what was renamed.
 
@@ -382,7 +391,8 @@ def map_to_schedule(docs: list, fixtures: list[dict]) -> list[dict]:
     for f in fixtures:
         st = parse_ts(f.get("start_utc"))
         if st and f.get("format") not in ("Test", "FC") and f.get("team_a") and f.get("team_b"):
-            sched.append((f, f["team_a"], f["team_b"], st.timestamp(), (f.get("gender") or "male") == "female"))
+            sched.append((f, f["team_a"], f["team_b"], st.timestamp(),
+                          match_gender(f["team_a"], f["team_b"], f.get("series"), f.get("gender")) == "female"))
     if not sched:
         return []
     done: dict[tuple, tuple | None] = {}
@@ -399,27 +409,35 @@ def map_to_schedule(docs: list, fixtures: list[dict]) -> list[dict]:
         st = parse_ts(x.get("start_utc"))
         if not (a and b and st) or x.get("fmt") == "Test":
             return
-        key = (a, b, x.get("start_utc"))
+        comp = x.get("competition")
+        book_a, book_b = a, b
+        context = verified_event_context(a, b, comp, x.get("start_utc"), x.get("gender"))
+        if context:
+            a, b, comp = context
+        gender = match_gender(a, b, comp, x.get("gender"))
+        key = (a, b, x.get("start_utc"), comp, gender)
         if key not in done:
-            f = find_scheduled(a, b, st.timestamp(), bool(_WOMEN.search(f"{a} {b}")), sched)
+            f = find_scheduled(a, b, st.timestamp(), gender == "female", sched, comp)
             if f is None:
                 done[key] = None
             else:
                 fa, fb = f["team_a"], f["team_b"]
-                if same_pair(frozenset((side_key(a), side_key(b))), frozenset((side_key(fa), side_key(fb)))):
+                xa, xb = scoped_sides(*youth_sides(a, b, comp), comp, gender)
+                ya, yb = scoped_sides(fa, fb, f.get("series"), gender)
+                if not context and (xa, xb) == (a, b) and same_pair(frozenset((side_key(a), side_key(b))), frozenset((side_key(fa), side_key(fb)))):
                     done[key] = None  # the exact join already links it ("(W)" / "Women", an alias): names are not churned
                 else:
-                    na, nb = (fa, fb) if alike(a, fa) and alike(b, fb) else (fb, fa)
+                    na, nb = (fa, fb) if alike(xa, ya) and alike(xb, yb) else (fb, fa)
                     done[key] = (na, nb)
-                    out.append({"book": f"{a} vs {b}", "schedule": f"{na} vs {nb}", "start_utc": x.get("start_utc")})
+                    out.append({"book": f"{book_a} vs {book_b}", "schedule": f"{na} vs {nb}", "start_utc": x.get("start_utc")})
         to = done[key]
         if not to:
             return
         x["match"] = f"{to[0]} vs {to[1]}"
         if x.get("home") and x.get("away"):
             x["home"], x["away"] = to
-        if x.get("team") in (a, b):
-            x["team"] = to[0] if x["team"] == a else to[1]
+        if x.get("team") in (book_a, book_b):
+            x["team"] = to[0] if x["team"] == book_a else to[1]
 
     for doc in docs:
         for rows in (doc.values() if isinstance(doc, dict) else [doc]):

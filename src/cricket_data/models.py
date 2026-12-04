@@ -63,6 +63,7 @@ class PlayerPerf:
     catches: int = 0
     stumpings: int = 0
     run_outs: int = 0
+    source_player_id: str = ""  # optional, provisional JSON only
 
     @property
     def points(self) -> int:

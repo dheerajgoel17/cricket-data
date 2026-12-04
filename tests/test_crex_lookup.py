@@ -434,6 +434,7 @@ def test_scorecard_gives_a_row_for_every_player_with_cricsheet_columns():
     rows = {r.player: r for r in player_rows(_scorecard(), "m", "2026-10-06")}
     assert len(rows) == 22  # both XIs, including those who did not bat or bowl
     iyer = rows["Shreyas Iyer"]
+    assert _scorecard().names[iyer.source_player_id] == iyer.player and not iyer.player_id
     assert (iyer.team, iyer.opponent, iyer.runs, iyer.balls, iyer.fours, iyer.sixes) == ("India", "West Indies", 102, 43, 10, 6)
     hosein = rows["Akeal Hosein"]
     assert (hosein.team, hosein.wickets, hosein.balls_bowled, hosein.runs_conceded) == ("West Indies", 1, 24, 37)

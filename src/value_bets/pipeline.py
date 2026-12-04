@@ -11,6 +11,13 @@ import traceback
 from collections import defaultdict
 
 from cricket_site import testend
+from cricket_site.sides import (
+    hallyburton_history_sides,
+    match_gender,
+    scoped_sides,
+    verified_event_context,
+    youth_sides,
+)
 
 from . import archive, booklines, config, fancy, history, ledger, store, strategy, weather
 from .adapters import (
@@ -79,6 +86,45 @@ def scope_multiday_rows(rows):
             r["ms_scope"] = "innings"
             n += 1
     return n
+
+
+def supported_market_scope(row, cluster):
+    """Generic player fours need an explicit innings unless a single-innings fixture is verified."""
+    if not row.get("require_scope"):
+        return True
+    fmt = cluster["fmt"]
+    fixture = (cluster.get("fixture") or {}).get("format")
+    if fixture and fixture not in ("FC", "Test", "TEST", "T20", "T20I", "ODI"):
+        return False
+    if row.get("scope_hint_fmt") in ("T10", "Hundred"):
+        return False
+    if cluster.get("fmt_src") in ("last-meeting", "unknown"):
+        return False
+    return (fmt in ("T20", "ODI") and row.get("inn_hint") in (None, 1)) or (
+        fmt == "MULTI" and row.get("inn_hint") in (1, 2)
+    )
+
+
+def resolve_priced_player(resolver, womens_resolver, raw, candidates, *, match_date, fixture_teams, scope_team, gender):
+    """Prefer the established match, then try the gender-safe roster for a missing exact women's name."""
+    args = dict(match_date=match_date, fixture_teams=fixture_teams, scope_team=scope_team, gender=gender)
+    result = resolver.resolve(raw, candidates, **args)
+    if result is not None or gender != "female" or not womens_resolver:
+        return result
+    if len((raw or "").split()) < 2 or resolver._resolve_scoped(
+        raw, candidates, match_date, fixture_teams, scope_team, gender,
+    )[0]:
+        return None
+    # Joining roster spellings does not justify expanding initials or using a
+    # similar name. Accept only a single id with this exact historical display.
+    def key(label):
+        return " ".join(label.casefold().split())
+    match = {(n, pid, team) for team in candidates for n, pid, _, _ in womens_resolver.rosters.get(team, [])
+             if key(n) == key(raw or "")}
+    if len({(pid, team) for _, pid, team in match}) == 1:
+        name, pid, team = min(match)
+        return dict(player_id=pid, name=name, team=team, score=100)
+    return None
 
 
 def split_innings_milestones(rows):
@@ -269,11 +315,14 @@ def fixture_for_cluster(c, fixtures, tres):
     window = testend.TEST_WINDOW.total_seconds()
     best, best_gap = None, None
     for f in fixtures:
-        g = f.get("gender") or "male"
-        fa = tres.resolve(f["team_a"], g)
-        fb = tres.resolve(f["team_b"], g)
+        comp = f.get("series")
+        g = match_gender(f["team_a"], f["team_b"], comp, f.get("gender"))
+        a, b = youth_sides(f["team_a"], f["team_b"], comp)
+        a, b = scoped_sides(a, b, comp, g, f.get("start_utc"))
+        a, b = hallyburton_history_sides(a, b, comp, g)
+        fa, fb = tres.resolve(a, g), tres.resolve(b, g)
         st = parse_ts(f.get("start_utc"))
-        if g != c["gender"] or {fa, fb} != set(teams) or not st:
+        if g != c["gender"] or not (fa and fb and st) or {fa, fb} != set(teams):
             continue
         gap = (start - st).total_seconds()
         multi = (f.get("format") or "") in ("Test", "FC")
@@ -290,10 +339,14 @@ def detect_fmt(texts, has_draw, fixture_fmt, last_meeting_fmt):
     if has_draw:
         return "MULTI", "draw-market"
     t = " ".join(x for x in texts if x).lower()
+    if re.search(r"\bt10\b", t):
+        return None, "unsupported-format"  # preserve identities/catalogue; never borrow T20 probabilities
+    if re.search(r"\bhallyburton johnstone shield\b", t):
+        return "ODI", "name"  # a women's List A competition, not a multi-day Shield
     # whole words only: the texts include every market name, and "Fastest 50" / "Latest" / "Contest" must not make a T20 a Test
     if re.search(r"\btests?\b|\bfirst[ -]class\b|\bshield\b|trophy-grade|\branji\b", t):
         return "MULTI", "name"
-    if "t20" in t or "t10" in t or "the hundred" in t or "twenty20" in t or "bash" in t or "premier league" in t:
+    if "t20" in t or "the hundred" in t or "twenty20" in t or "bash" in t or "premier league" in t:
         return "T20", "name"
     if ("odi" in t or "one day" in t or "one-day" in t or "50 over" in t or "50-over" in t or "pro50" in t or "pro 50" in t
             or "ford trophy" in t or "hazare" in t or "league 2" in t or "list a" in t):
@@ -311,16 +364,26 @@ def resolve_events(rows, H, tres):
         k = (r["source"].split(":")[0], r["event_id"])
         if k in events:
             continue
-        g = r["gender_hint"] or "male"
-        ca = tres.resolve(r["team_a"], g) if r["team_a"] else None
-        cb = tres.resolve(r["team_b"], g) if r["team_b"] else None
+        comp = r.get("competition")
+        a, b = r["team_a"] or "", r["team_b"] or ""
+        context = verified_event_context(a, b, comp, r.get("start_utc"), r.get("gender_hint"))
+        if context:
+            a, b, comp = context
+        g = match_gender(a, b, comp, r.get("gender_hint"))
+        a, b = youth_sides(a, b, comp)
+        a, b = scoped_sides(a, b, comp, g, r.get("start_utc"))
+        a, b = hallyburton_history_sides(a, b, comp, g)
+        ca = tres.resolve(a, g) if a else None
+        cb = tres.resolve(b, g) if b else None
+        if context:
+            ca, cb = ca or a, cb or b
         for raw, c in ((r["team_a"], ca), (r["team_b"], cb)):
             if raw and not c:
                 unmatched.add(f"{raw} ({g})")
-        ta = ca or norm_team(r["team_a"])[0]
-        tb = cb or norm_team(r["team_b"])[0]
+        ta = ca or norm_team(a)[0]
+        tb = cb or norm_team(b)[0]
         events[k] = {"gender": g, "teams": frozenset((ta, tb)), "canon": (ca, cb), "start": parse_ts(r["start_utc"]),
-                     "raw": (r["team_a"], r["team_b"]), "texts": set()}
+                     "raw": (r["team_a"], r["team_b"]), "verified_source_context": bool(context), "texts": {comp} if context else set()}
     # cluster
     clusters = []
     for k, e in events.items():
@@ -354,10 +417,24 @@ def canon_team_name(raw, ev, tres):
     rl = raw.strip().lower()
     if rl in ("draw", "the draw", "tie"):
         return "DRAW"
+    base, marker = norm_team(raw)
+    if marker and marker != ev["gender"]:
+        return None
+    # Fixture resolution can safely give a short selection name the team/age
+    # inferred from this event, without teaching the global resolver that alias.
+    if len(ev.get("raw", ())) == len(ev.get("canon", ())) == 2:
+        matching = [canon for label, canon in zip(ev["raw"], ev["canon"], strict=True) if canon and base == norm_team(label)[0]]
+        if len(matching) == 1:
+            return matching[0]
+    if ev.get("verified_source_context"):
+        # In a verified age-group fixture a selection can omit the age that
+        # both event sides carry. Do not apply that rule to a roster globally.
+        matching = [canon for canon in ev.get("canon", ()) if canon and re.fullmatch(re.escape(base) + r" u\d{2}", norm_team(canon)[0])]
+        if len(matching) == 1:
+            return matching[0]
     c = tres.resolve(raw, ev["gender"])
     if c and c in ev["teams"]:
         return c
-    base = norm_team(raw)[0]
     if base in ev["teams"]:
         return base
     return c
@@ -382,6 +459,7 @@ def run():
     clusters, unmatched_teams = resolve_events(rows, H, tres)
     fixtures = load_fixtures()
     pres = PlayerResolver(H.rosters)
+    womens_pres = PlayerResolver(H.rosters_for_gender("female"))
     PM = PlayerModel(H)
     PE = PropEngine(H)
     log(f"prop model: trained through {PE.meta.get('trained_through')}, {len(PE.models)} stat/format models")
@@ -415,6 +493,8 @@ def run():
         c["fmt"], c["fmt_src"] = detect_fmt(list(c["texts"]), c["has_draw"],
                                             (c["fixture"] or {}).get("format"), c["fmt_last"])
 
+    # Do not publish generic player fours until the fixture gives the quote the right innings scope.
+    rows = [r for r in rows if supported_market_scope(r, clusters[r["event_key"]])]
     # ---- selection resolution
     for r in rows:
         c = clusters[r["event_key"]]
@@ -432,12 +512,14 @@ def run():
             elif r.get("team") and mt in PLAYER_STAT_MKTS:
                 scope_team = canon_team_name(r["team"], c, tres)
             mdate = c["start"].strftime("%Y-%m-%d") if c.get("start") else (r.get("start_utc") or "")[:10]
-            pr = pres.resolve(
+            pr = resolve_priced_player(
+                pres, womens_pres,
                 r["player"],
                 [scope_team] if scope_team in cand else cand,
                 match_date=mdate,
                 fixture_teams=cand,
                 scope_team=scope_team,
+                gender=c["gender"],
             )
             if pr:
                 r["player_id"], r["player_hist_name"], r["match_score"] = pr["player_id"], pr["name"], pr["score"]

@@ -11,7 +11,7 @@ Row layout, verified against Base records (stumpings, catches, run-outs):
 * dismissal ``code``: 1 bowled, 2 caught, 3 caught and bowled, 4 run out, 5 lbw, 8 stumped
   (other codes, e.g. retired or hit wicket, give nobody a fielding credit).
 
-Player ids are Source A's own, so ``player_id`` stays blank until Base publishes the match.
+Source A's keys are retained separately; ``player_id`` is assigned by the registry.
 """
 from __future__ import annotations
 
@@ -175,7 +175,8 @@ def player_rows(sc: Scorecard, match_id: str, date: str) -> list[PlayerPerf]:
         if pid not in rows:
             t = sc.teams.get(team_id, "")
             opp = sc.teams.get(other.get(team_id, ""), "")
-            rows[pid] = PlayerPerf(match_id=match_id, date=date, player=sc.names.get(pid, pid), team=t, opponent=opp)
+            rows[pid] = PlayerPerf(match_id=match_id, date=date, player=sc.names.get(pid, pid), team=t, opponent=opp,
+                                   source_player_id=pid)
             team_of[pid] = team_id
         return rows[pid]
 
@@ -200,7 +201,8 @@ def player_rows(sc: Scorecard, match_id: str, date: str) -> list[PlayerPerf]:
                 return rows[pid]
             if pid not in sc.names:
                 return None  # unknown substitute: no name to record
-            rows[pid] = PlayerPerf(match_id=match_id, date=date, player=sc.names[pid])  # substitute: no team, as in Base
+            rows[pid] = PlayerPerf(match_id=match_id, date=date, player=sc.names[pid],
+                                   source_player_id=pid)  # substitute: no team, as in Base
             return rows[pid]
 
         for b in inn.batters:

@@ -52,6 +52,32 @@ def _read(kind, since=None, include_provisional=True):
     return df
 
 
+def _gender_rosters(players, gender):
+    # Group only identical base labels after removing a women's suffix. Do not
+    # apply a fuzzy team alias or combine separate age-group/franchise rosters.
+    from .names import WOMEN
+
+    def key(team):
+        s = WOMEN.sub(" ", team) if gender == "female" else team
+        return " ".join(s.casefold().split())
+
+    players = players[players["team"].notna() & players["team"].ne("")]
+    p = players.assign(roster_key=players["team"].map(key)).sort_values(["date", "team"])
+    counts = p.groupby(["roster_key", "player_id"])["match_id"].nunique().to_dict()
+    labels = p.groupby(["roster_key", "player_id", "player"])["date"].max().reset_index()
+    groups = defaultdict(list)
+    for r in labels.itertuples(index=False):
+        groups[r.roster_key].append((r.player, r.player_id, str(r.date.date()), int(counts[r.roster_key, r.player_id])))
+    rosters = {}
+    for team in players["team"].unique():
+        k = key(team)
+        rosters[team] = groups[k]
+        if gender == "female":
+            base = " ".join(WOMEN.sub(" ", team).split())
+            rosters[base] = rosters[base + " Women"] = groups[k]
+    return rosters
+
+
 class History:
     def __init__(self):
         m = _read("matches")
@@ -201,6 +227,11 @@ class History:
         for r in agg.itertuples(index=False):
             ros[r.team].append((r.name, r.player_id, str(r.last.date()), int(r.n)))
         self.rosters = dict(ros)
+        # Keep the gender boundary before combining women's schedule and historical spellings.
+        # Plain names are shared by men's and women's sources, so the global roster cannot do this safely.
+        self._rosters_by_gender = {}
+        women = recent[recent["gender"] == "female"]
+        self._rosters_by_gender["female"] = _gender_rosters(women, "female")
         # team -> recent match ids (for selection probability)
         self.team_recent = {}
         for team, g in recent.groupby("team"):
@@ -213,6 +244,10 @@ class History:
             self.pop[(g, f)] = {"runs": bat["runs"].values, "sixes": bat["sixes"].values,
                                 "wkts": bowl["wickets"].values, "p_bat": float(d["batted"].mean()),
                                 "p_bowl": float(d["bowled"].mean())}
+
+    def rosters_for_gender(self, gender):
+        """Player history for one gender, under every equivalent roster lookup key."""
+        return self._rosters_by_gender.get(gender, {})
 
     def teams_by_gender(self):
         cut = self.last_date - pd.Timedelta(days=4 * 365)

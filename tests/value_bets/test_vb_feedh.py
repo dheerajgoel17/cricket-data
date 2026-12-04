@@ -157,6 +157,49 @@ def test_team_player_hit_on_a_test_is_catalogue_only():
     assert rows == [] and cat[0]["mapped"] == "batter_sixes" and cat[0]["player"] == "M. Marsh" and cat[0]["line"] == 0.5
 
 
+def test_generic_fours_distinguishes_fixture_side_confirmed_player_and_unknown_label():
+    markets = [
+        ou("Total Fours - Jaiswal, Yashasvi", 3.5, 1.91, 1.82, 1),
+        ou("Total Fours - India", 17.5, 1.84, 1.87, 2),
+        ou("Total Fours - Unverified, Person", 2.5, 1.90, 1.90, 3),
+        named("Top Batsman - India", [("Jaiswal, Yashasvi", 3.5)], 4),
+    ]
+    rows, fx, cat, _ = feedh.parse_event(event(markets), "feedh_d", STAMP)
+    fours = [r for r in rows if r["market_type"] == "batter_fours"]
+    assert [(r["player"], r["team"], r["side"], r["line"], r["back"]) for r in fours] == [
+        ("Yashasvi Jaiswal", None, "over", 3.5, 1.91), ("Yashasvi Jaiswal", None, "under", 3.5, 1.82),
+    ]
+    assert [r["key"] for r in fx] == ["team_total_fours"]
+    recovered = {r["name"]: r for r in cat}
+    unknown = recovered["Total Fours - Unverified, Person"]
+    assert (unknown["player"], unknown["team"], unknown["mapped"], unknown["line"]) == (None, None, None, 2.5)
+    assert pipeline.supported_market_scope(fours[0], {"fmt": "T20", "fmt_src": "name"})
+    assert not pipeline.supported_market_scope(fours[0], {"fmt": "T20", "fmt_src": "last-meeting"})
+    assert not pipeline.supported_market_scope(fours[0], {"fmt": "T20", "fixture": {"format": "T10"}})
+    assert not pipeline.supported_market_scope(fours[0], {"fmt": "MULTI", "fmt_src": "fixtures"})
+
+
+def test_generic_multiday_fours_require_a_book_supplied_innings():
+    markets = [
+        ou("Total Fours - Jaiswal, Yashasvi", 3.5, 1.91, 1.82, 1),
+        ou("Total Fours - Jaiswal, Yashasvi (2nd Innings)", 4.5, 1.91, 1.82, 2),
+        named("Top Batsman - India", [("Jaiswal, Yashasvi", 3.5)], 3),
+    ]
+    ev = event(markets)
+    ev["eventPaths"][-1]["name"] = "Test Series New Zealand vs India"
+    rows, fx, cat, _ = feedh.parse_event(ev, "feedh_d", STAMP)
+    fours = [r for r in rows if r["market_type"] == "batter_fours"]
+    assert not fx and len(fours) == 2
+    assert all(r["line"] == 4.5 and r["inn_hint"] == 2 for r in fours)
+    assert any(r["player"] == "Yashasvi Jaiswal" and r["line"] == 3.5 and r["mapped"] is None for r in cat)
+    assert pipeline.supported_market_scope(fours[0], {"fmt": "MULTI", "fmt_src": "fixtures"})
+    for row in fours:
+        row["fmt"] = "MULTI"
+    assert pipeline.scope_multiday_rows(fours) == 2
+    assert {r["inn"] for r in fours} == {2}
+    assert pipeline.whole_match(fours) == []
+
+
 def test_settings_and_published_names_come_from_the_environment(monkeypatch):
     monkeypatch.delenv("FEEDH_URL", raising=False)
     monkeypatch.delenv("FEEDH_NAME", raising=False)
