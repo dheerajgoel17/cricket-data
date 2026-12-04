@@ -38,5 +38,10 @@
   "edge": 0.0691,
   "start_utc": "2026-12-05T14:30:00Z",
   "alerted_at": "2026-12-04T17:33:33.851500+00:00"
+ },
+ "male|MI Emirates|Sharjah Warriorz|2026-12-06|batter_milestone||James Vince 50+ yes|49.5|over": {
+  "edge": 0.0864,
+  "start_utc": "2026-12-06T10:00:00Z",
+  "alerted_at": "2026-12-04T19:24:49.411847+00:00"
  }
 }
