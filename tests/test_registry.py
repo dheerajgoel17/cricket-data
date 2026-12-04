@@ -81,6 +81,21 @@ def _prov_side(store, mid, team, names, gender="male"):
     return p
 
 
+def test_link_players_combines_kerala_and_keralam_rosters(tmp_path):
+    store = Store(tmp_path)
+    for mid, team, name, pid in (("k1", "Kerala", "R Kunnummal", "12345678"), ("k2", "Keralam", "Karthik B Nair", "87654321")):
+        rec = MatchRecord(match_id=mid, date="2026-11-24", match_type="T20", team_type="club", gender="male", team_a=team, team_b="Assam",
+                          players=[PlayerPerf(match_id=mid, date="2026-11-24", player=name, player_id=pid, team=team)])
+        store.upsert([rec])
+    names = ("Rohan Kunnummal", "Karthik B Nair")
+    match = _prov_side(store, "ker-match", "Kerala", names)
+    rosters = build_rosters(store)
+    assert resolve("Rohan Kunnummal", "Keralam", rosters, {})[0] == "12345678"
+    assert resolve("Karthik B Nair", "Kerala Women", rosters, {}, "female")[0] == ""
+    link_players(store)
+    assert [p["player_id"] for p in json.loads(match.read_text())["players"]] == ["12345678", "87654321"]
+
+
 def test_link_players_mints_ids_for_a_side_base_has_no_roster_of(tmp_path):
     """Afghanistan has no Base roster: its players get one stable id each (the Base id when the exact full name is a Base player), not a blank."""
     store = Store(tmp_path)
@@ -203,3 +218,19 @@ def test_link_players_replaces_a_minted_id_once_an_alias_names_the_player(tmp_pa
     link_players(store)
     ids = [p["player_id"] for p in json.loads(f.read_text(encoding="utf-8"))["players"]]
     assert ids == ["9c821d2e", "abc12345"]
+
+
+def test_link_players_corrects_an_assigned_id_only_with_a_team_alias(tmp_path):
+    store = Store(tmp_path)
+    (tmp_path / "mappings").mkdir()
+    (tmp_path / "mappings" / "player_aliases.csv").write_text(
+        "raw_name,team,player_id\nSaurabh Dubey,Vidarbha,11061889\nSaurabh Dubey,,66317b81\n", encoding="utf-8")
+    vidarbha = _prov_side(store, "vid", "Vidarbha", ("Saurabh Dubey",))
+    other = _prov_side(store, "other", "Other Team", ("Saurabh Dubey",))
+    for path in (vidarbha, other):
+        doc = json.loads(path.read_text())
+        doc["players"][0]["player_id"] = "6b2ff18f"
+        path.write_text(json.dumps(doc))
+    assert link_players(store)["linked"] == 1
+    assert json.loads(vidarbha.read_text())["players"][0]["player_id"] == "11061889"
+    assert json.loads(other.read_text())["players"][0]["player_id"] == "6b2ff18f"

@@ -45,7 +45,8 @@ def _team(s: str) -> str:
     s = (s or "").lower().replace("&", " and ")
     s = re.sub(r"\(.*?\)", "", s)
     s = re.sub(r"\s+(women|w)$", "", s.strip())
-    return re.sub(r"[^a-z0-9]", "", s)
+    key = re.sub(r"[^a-z0-9]", "", s)
+    return "kerala" if key == "keralam" else key
 
 
 def _gender(g: str, team: str = "") -> str:
@@ -211,14 +212,17 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
         for pl in doc.get("players", []):
             stats["rows"] += 1
             if pl.get("player_id"):
-                # An id minted before Base (or a hand-checked alias) knew the player is replaced once the alias exists, so a scrape that raced a mapping fix heals itself.
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
-                alias = aliases.get((_key(pl.get("player", "")), _team(pl.get("team", "")))) or aliases.get((_key(pl.get("player", "")), ""))
-                if alias and alias != pl["player_id"] and pl["player_id"] == minted_id(pl.get("player", ""), g):
+                name_key, team_key = _key(pl.get("player", "")), _team(pl.get("team", ""))
+                team_alias = aliases.get((name_key, team_key)) if team_key else None
+                alias = team_alias or aliases.get((name_key, ""))
+                minted = pl["player_id"] == minted_id(pl.get("player", ""), g)
+                # A checked team alias can also correct an existing link to a namesake.
+                if alias and alias != pl["player_id"] and (team_alias or minted):
                     pl["player_id"], changed = alias, True
                     stats["linked"] += 1
                     continue
-                if pl["player_id"] == minted_id(pl.get("player", ""), g):  # Base has since listed him for this side: his Base id replaces the minted one
+                if minted:  # Base has since listed him for this side: his Base id replaces the minted one
                     found, reason, _ = resolve(pl.get("player", ""), pl.get("team", ""), rosters, aliases, doc.get("gender", ""))
                     if found and reason in ("exact", "surname_initial"):
                         pl["player_id"], changed = found, True
