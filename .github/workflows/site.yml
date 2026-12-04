@@ -1,11 +1,7 @@
 name: Site
 
-# Rebuilds the stats site's data hourly (Base ball-by-ball + provisional matches) and deploys it to the Cloudflare Worker (repository variable SITE_HOST=cloudflare; Vercel production deploys only when it is unset).
-# Runs after "Daily update" finishes, daily as a fallback, on demand, and on PRs that touch the site (build + tests, plus a Vercel *preview*
-# deployment whose URL is commented on the PR; only PRs from this repository get one, because fork PRs cannot read the secrets).
-# Secrets (repository settings, never printed): VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID, DATA_WRAP_KEY, VITE_GA_MEASUREMENT_ID, SUPABASE_ANON_KEY.
-# Without the Vercel trio the job still builds and tests, then skips the deploy. GEMINI_API_KEY is a *Vercel*
-# project environment variable (retired with /api/ask), not a GitHub secret: see docs/SITE.md.
+# Rebuilds the site data and publishes the Cloudflare Worker.
+# Pull requests build and test. Manual branch runs publish the Cloudflare preview.
 on:
   workflow_run:
     workflows: ["Daily update"]
@@ -17,10 +13,6 @@ on:
       sync_limit:
         description: "Max images to copy into our own store this run (first backfill: 6000)"
         default: "1500"
-      cloudflare_only:
-        description: "Publish a Cloudflare fallback build"
-        type: boolean
-        default: false
   push:
     branches: [main]
     paths: ["site/**", "src/cricket_site/**", "src/cricket_data/cricsheet.py", "scripts/download_base_archive.py", ".github/workflows/site.yml"]
@@ -39,7 +31,6 @@ env:
 
 permissions:
   contents: write  # the profiles step commits data/profiles (never on a pull request)
-  pull-requests: write  # to comment the preview URL
 
 concurrency:
   group: site-deploy-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
@@ -52,8 +43,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
       VITE_GA_MEASUREMENT_ID: ${{ secrets.VITE_GA_MEASUREMENT_ID }}
       VITE_ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
@@ -180,24 +169,8 @@ jobs:
         run: |
           rm -f site/public/data/crex_index.json
           python -m cricket_site.wrap --dir site/public/data
-      - name: Deploy to Vercel
-        if: github.event_name != 'pull_request' && env.VERCEL_PROJECT_ID != '' && !inputs.cloudflare_only && vars.SITE_HOST != 'cloudflare'
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          SHARE_DATA_BASE: ${{ vars.SITE_URL }}
-        working-directory: site
-        run: |
-          npx --yes vercel@latest deploy --prod --yes --force --token "$VERCEL_TOKEN" \
-            --env "SHARE_DATA_BASE=$SHARE_DATA_BASE" \
-            --build-env "DATA_WRAP_KEY=$DATA_WRAP_KEY" \
-            --build-env "VITE_GA_MEASUREMENT_ID=$VITE_GA_MEASUREMENT_ID" \
-            --build-env "VITE_ADSENSE_SLOT=$VITE_ADSENSE_SLOT" \
-            --build-env "VITE_SUPABASE_URL=$VITE_SUPABASE_URL" \
-            --build-env "VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY" \
-            --build-env "VITE_ANDROID_APP_URL=$VITE_ANDROID_APP_URL" \
-            --env "DATA_WRAP_KEY=$DATA_WRAP_KEY"
-      - name: Deploy Cloudflare fallback
-        if: github.event_name != 'pull_request' && (inputs.cloudflare_only || vars.SITE_HOST == 'cloudflare')
+      - name: Deploy to Cloudflare
+        if: github.event_name != 'pull_request'
         working-directory: site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -222,33 +195,3 @@ jobs:
           worker=cricket-props-fallback
           if [ "$GITHUB_REF_NAME" != main ]; then worker=cricket-props-performance-preview; fi
           npx --yes wrangler@4.166.0 deploy --name "$worker" --config cloudflare/wrangler.jsonc --secrets-file "$file"
-      - name: Deploy preview (pull requests from this repository)
-        id: preview
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && env.VERCEL_PROJECT_ID != ''
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        working-directory: site
-        run: |
-          URL=$(npx --yes vercel@latest deploy --yes --force --token "$VERCEL_TOKEN" \
-            --build-env "DATA_WRAP_KEY=$DATA_WRAP_KEY" \
-            --build-env "VITE_GA_MEASUREMENT_ID=$VITE_GA_MEASUREMENT_ID" \
-            --build-env "VITE_ADSENSE_SLOT=$VITE_ADSENSE_SLOT" \
-            --build-env "VITE_SUPABASE_URL=$VITE_SUPABASE_URL" \
-            --build-env "VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY" \
-            --build-env "VITE_ANDROID_APP_URL=$VITE_ANDROID_APP_URL" \
-            --env "DATA_WRAP_KEY=$DATA_WRAP_KEY" | tail -n 1)
-          echo "url=$URL" >> "$GITHUB_OUTPUT"
-          echo "### Preview: $URL" >> "$GITHUB_STEP_SUMMARY"
-      - name: Comment the preview URL on the PR
-        if: steps.preview.outputs.url != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PREVIEW_URL: ${{ steps.preview.outputs.url }}
-          PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
-            --body "Preview of ${SHA:0:7}: $PREVIEW_URL (if it asks you to log in, sign in to the Vercel account that owns the project)"
-      - name: Deploy skipped
-        if: env.VERCEL_PROJECT_ID == '' || (github.event_name == 'pull_request' && steps.preview.outcome == 'skipped')
-        run: echo "::notice::Built and tested; not deployed (fork pull request, or the VERCEL_* secrets are not set)."
