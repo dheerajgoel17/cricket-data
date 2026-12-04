@@ -1,4 +1,40 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-04T17:19:20.187801+00:00",
+      "id": "x:2128901689617035494",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-04T17:18:10Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2128901689617035494"
+      },
+      "last_try_at": "2026-12-04T17:28:06.637821+00:00",
+      "photo_url": "",
+      "text": "BAN 50 Over Runs\n\n214 Not \ud83d\udd3b\n\nBacking SA Bowlers in these conditions\n\nAvailable at https://FairWin247.pro",
+      "tipster_key": "tc_edge",
+      "tries": 3,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-04T17:19:20.187801+00:00",
+      "id": "x:2128901291665764491",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-04T17:16:35Z",
+        "source": "twitter",
+        "url": "https://x.com/iamenaam/status/2128901291665764491"
+      },
+      "last_try_at": "2026-12-04T17:28:06.637821+00:00",
+      "photo_url": "",
+      "text": "VIPERS LAID AT 1.33\n\n2 STAKES",
+      "tipster_key": "x_iamenaam",
+      "tries": 3,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-04T16:06:03.103387+00:00",
@@ -106,18 +142,18 @@
     "-1002003706982": 6367,
     "-1002046338074": 4266,
     "-1004410773188": 1061,
-    "-1004459104170": 559,
+    "-1004459104170": 560,
     "Rockingbets0105": 2775,
     "ValueBets_28": 4182,
-    "enaamthecricketanalyst": 10330
+    "enaamthecricketanalyst": 10333
   },
   "x": {
     "CricketRahul7": 2128847219587797039,
     "Cricket___07": 2128721261127991649,
     "THEOGTRADES": 2128130159832400085,
     "TheCricEdge0": 2128854782177898639,
-    "TradeCric": 2128897936717500658,
-    "iamenaam": 2128882842021306825,
+    "TradeCric": 2128901689617035494,
+    "iamenaam": 2128901291665764491,
     "kad75263": 2128098162082787725
   }
 }
