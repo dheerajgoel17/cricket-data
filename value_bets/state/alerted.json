@@ -43,5 +43,15 @@
   "edge": 0.0864,
   "start_utc": "2026-12-06T10:00:00Z",
   "alerted_at": "2026-12-04T19:24:49.411847+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-05|batter_fours||Ibrahim Zadran under 2.5|2.5|under": {
+  "edge": 0.0589,
+  "start_utc": "2026-12-05T14:30:00Z",
+  "alerted_at": "2026-12-04T20:34:20.225143+00:00"
+ },
+ "male|Desert Vipers|Dubai Capitals|2026-12-06|batter_milestone||MB Azam 50+ no|49.5|under": {
+  "edge": 0.0565,
+  "start_utc": "2026-12-06T14:30:00Z",
+  "alerted_at": "2026-12-04T20:34:20.225143+00:00"
  }
 }
