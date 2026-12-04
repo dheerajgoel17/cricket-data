@@ -219,7 +219,7 @@ The Tips tab (`/tips` web + app) shows tipster picks and tracks them. **No tipst
 ]}
 ```
 
-`tg_kind` is `public` (HTML preview) or `private` (MTProto user session). No cricket data-source hosts in that file. Optional `avatar` (X: unavatar URL) is upserted into `tipsters.avatar` on ingest; private TG channels download the channel photo into the public `avatars` bucket (`tipsters/{key}.jpg`) via `tips_avatar.py`.
+`tg_kind` is `public` (HTML preview) or `private` (MTProto user session). No cricket data-source hosts in that file. A private channel's `tg_channel` is its numeric id (`-100` + the number in its `t.me/c/<number>/<message>` link); the joined session account must be a member. The Cricket Edge (`x_the_cricket_edge`) is read from both X (`TheCricEdge0`) and its private Telegram channel (`-1004410773188`), posts stored under the same tipster key. Optional `avatar` (X: unavatar URL) is upserted into `tipsters.avatar` on ingest; private TG channels download the channel photo into the public `avatars` bucket (`tipsters/{key}.jpg`) via `tips_avatar.py`.
 
 **Secrets / env (repository secrets; hosts never in tracked files):**
 - `SITE_URL` (repo variable) + `TIPS_INGEST_TOKEN` (secret) — poller posts to `https://<SITE_URL>/api/tips-ingest`
