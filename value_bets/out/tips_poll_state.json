@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-04T17:03:01.459901+00:00",
-      "id": "x:2128897936717500658",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-04T17:03:15Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2128897936717500658"
-      },
-      "last_try_at": "2026-12-04T17:03:01.459901+00:00",
-      "photo_url": "",
-      "text": "Loss\n\nBAN 10 Over Runs 66 Yes \u2705\ufe0f Available at https://FairWin247.pro",
-      "tipster_key": "tc_edge",
-      "tries": 1,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-04T16:06:03.103387+00:00",
@@ -69,6 +50,23 @@
       "tipster_key": "tc_edge",
       "tries": 4,
       "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-04T17:03:01.459901+00:00",
+      "id": "x:2128897936717500658",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-04T17:03:15Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2128897936717500658"
+      },
+      "last_try_at": "2026-12-04T17:16:41.197712+00:00",
+      "photo_url": "",
+      "text": "Loss\n\nBAN 10 Over Runs 66 Yes \u2705\ufe0f Available at https://FairWin247.pro",
+      "tipster_key": "tc_edge",
+      "tries": 4,
+      "why": "rules read entry, the models read chatter"
     }
   ],
   "shared_x": {
@@ -101,7 +99,8 @@
     "tg:enaamthecricketanalyst:10307": "x:2128760961830133762",
     "tg:enaamthecricketanalyst:10314": "x:2128814103020163154",
     "tg:enaamthecricketanalyst:10316": "x:2128822996332925003",
-    "tg:enaamthecricketanalyst:10318": "x:2128828437523792005"
+    "tg:enaamthecricketanalyst:10318": "x:2128828437523792005",
+    "tg:enaamthecricketanalyst:10329": "x:2128901291665764491"
   },
   "tg": {
     "-1002003706982": 6367,
@@ -110,7 +109,7 @@
     "-1004459104170": 559,
     "Rockingbets0105": 2775,
     "ValueBets_28": 4182,
-    "enaamthecricketanalyst": 10327
+    "enaamthecricketanalyst": 10330
   },
   "x": {
     "CricketRahul7": 2128847219587797039,
