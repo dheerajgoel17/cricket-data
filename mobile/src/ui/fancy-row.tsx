@@ -66,7 +66,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
           : <View style={styles.icon} accessibilityElementsHidden><Ionicons name="stats-chart-outline" size={icon.md} color={color["muted-foreground"]} /></View>}
         <View style={styles.left}>
           <View style={styles.titleRow}>
-            <Text style={styles.label} numberOfLines={1}>{r.label}</Text>
+            <Text style={styles.label} numberOfLines={2}>{r.label}</Text>
             {r.live ? <InPlayBadge /> : null}
           </View>
           {subText ? <Text style={styles.sub} numberOfLines={toss ? 2 : 1}>{subText}</Text> : null}
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   left: { flex: 1, minWidth: 0, gap: space.hair },
   // the name keeps its width and the tag ("In play line") drops to the next line when they do not fit, so the market is never cut to "25 o..."
   titleRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.tight, rowGap: 2 },
-  label: { ...t.bodyStrong, color: color.foreground, maxWidth: "100%" },
+  label: { ...t.bodyStrong, color: color.foreground, maxWidth: "100%", flexShrink: 1 },
   sub: { ...type.footnote, color: color["muted-foreground"] },
   priceRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.hair, rowGap: 2 },
   priceLine: { ...t.calloutLabel, color: color.foreground, flexShrink: 1 },

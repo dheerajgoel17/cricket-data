@@ -23,8 +23,8 @@ import { LineStepper } from "./line-stepper";
 import { BookTable } from "./book-table";
 import { LadderRow, type LadderPriced } from "./line-ladder";
 import { DetailSplit, StickyFilterBand, StickyPanel, TABLE_HEAD } from "./page";
-import { FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, BAT_FIRST_TAG, batFirstBooked, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, firstInnsMs as firstInns, innTag, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveOuRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
-import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, topBatters, venueIndices } from "@cricket/engine/markets.js";
+import { FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, BAT_FIRST_TAG, batFirstBooked, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, firstInnsMs as firstInns, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveOuRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
+import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useLiveMatch } from "@/hooks/useLive";
 import { useData } from "@/lib/data";
@@ -67,7 +67,7 @@ const fancyLines = fancyFor as (doc: any, fixture: any, key: string, team?: stri
 type BookLine = LadderPriced;
 const byLine = fancyByLine as (entries: ReturnType<typeof fancyLines>) => BookLine[];
 const stepOf = (key: string) => (/runs$|score$|^overs_/.test(key) ? 5 : 1);
-const pct1 = (r: number) => `${(r * 100).toFixed(1)}%`;
+const pct1 = (r: number | null | undefined) => (r == null ? "–" : `${(r * 100).toFixed(1)}%`);
 /** Book line closest to evens (same idea as player-prop `main`); falls back to the first two-sided, then any. */
 const mainBookLine = (book: BookLine[]) => {
   const two = book.filter((l) => l.over != null && l.under != null);
@@ -108,7 +108,9 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const fxInfo = useMemo(() => ({ a: fx.a, b: fx.b, fmt: fx.fmt, startMs: fixtureStart(fx).getTime() }), [fx]);
   const booked = (k: string, teamName: string | null, inn = 0) => k !== "top_batter" && fancyLines(doc.data, fxInfo, k, teamName, inn).length > 0;
   const anyBooked = (list: [string, string][], teamName: string | null) => list.some(([k]) => FANCY_INNS.some((inn) => booked(k, teamName, inn)));
-  const scopes = [["-1", "Match", true] as const, ...teams.map(([name, i]) => [String(i), name, anyBooked(TEAM_KEYS, name)] as const)].filter(([, , on]) => on);
+  const fxSides = { a: fx.a, b: fx.b, fmt: fx.fmt };
+  const liveChips = (teamName: string | null) => liveSessionChips(doc.data, fxSides, teamName) as [string, string][];
+  const scopes = [["-1", "Match", true] as const, ...teams.map(([name, i]) => [String(i), name, anyBooked(TEAM_KEYS, name) || liveChips(name).length > 0] as const)].filter(([, , on]) => on);
   const wantSc = q.sc === "" || q.sc == null ? "-1" : q.sc;
   const scope = scopes.some(([v]) => v === wantSc) ? Number(wantSc) : scopes.length ? Number(scopes[0][0]) : -1;
   const team = teams.find(([, i]) => i === scope);
@@ -116,13 +118,24 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     const t = teams.find(([, i]) => i === sc);
     return (sc < 0 ? MATCH_KEYS : TEAM_KEYS).flatMap(([k, lab]) => (sc < 0 ? [0] : FANCY_INNS).filter((inn) => booked(k, t?.[0] ?? null, inn)).map((inn) => [fancyFm(k, inn), [innTag(inn, fx.fmt === "Test", k), batFirstBooked(fancyLines(doc.data, fxInfo, k, t?.[0] ?? null, inn), inn, sc) ? BAT_FIRST_TAG : "", lab].filter(Boolean).join(" · ")] as [string, string]));
   };
-  const keyList = keysFor(scope);
+  const keyList = (() => {
+    const base = keysFor(scope);
+    for (const chip of liveChips(scope < 0 ? null : team?.[0] ?? null)) if (!base.some(([k]) => k === chip[0])) base.push(chip);
+    return base;
+  })();
   const wantFm = String(q.fm || "");
   const fm = keyList.some(([k]) => k === wantFm) ? wantFm : peerFm(wantFm, keyList) || keyList[0]?.[0] || "";
   const { key, inn } = parseFm(fm);
   const win = WINDOWS.includes(Number(q.mw)) ? Number(q.mw) : 10;
   const fmtIdx = FORMATS.indexOf(fmt);
-  const marketLabel = (k: string) => (scope < 0 ? MATCH_KEYS : TEAM_KEYS).find(([id]) => id === k)?.[1] ?? (k === "top_batter" ? "Top batter" : ((scope < 0 ? MATCH_MARKETS : TEAM_TOTAL_MARKETS) as any)[k]?.label as string);
+  const marketLabel = (k: string) => {
+    const listed = (scope < 0 ? MATCH_KEYS : TEAM_KEYS).find(([id]) => id === k)?.[1];
+    if (listed) return listed;
+    const n = oversN(k);
+    if (n) return oversLabel(n);
+    if (k === "top_batter") return "Top batter";
+    return ((scope < 0 ? MATCH_MARKETS : TEAM_TOTAL_MARKETS) as any)[k]?.label as string;
+  };
   const setScope = (v: string) => {
     // List mode only filters the priced-lines table — never write `fm` (Fixtures redirects `?tab=fancy&fm=` to the dedicated market page).
     if (mode === "list") {
@@ -150,7 +163,12 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const here = q.mv === "1" && venueIdx.length > 0;
   const hereMatches = (n: number) => sampleMs(store, { fmt: fmtIdx, gender, teams, scope, lastN: n, venue: venueIdx }) as number[];
   const ms = useMemo(() => sampleMs(store, { fmt: fmtIdx, gender, teams, scope, lastN: win, venue: here ? venueIdx : undefined }) as number[], [store, teams, scope, fmtIdx, win, here, venueIdx]);
-  const bookedNow = useMemo(() => (!key || key === "top_batter" ? [] : fancyLines(doc.data, fxInfo, key, team?.[0] ?? null, inn)), [doc.data, fxInfo, key, team, inn]);
+  const bookedNow = useMemo(() => {
+    if (!key || key === "top_batter") return [];
+    const pre = fancyLines(doc.data, fxInfo, key, team?.[0] ?? null, inn);
+    const extra = liveOuQuotes(doc.data, { a: fx.a, b: fx.b }, key, scope < 0 ? null : team?.[0] ?? null, inn);
+    return [...pre, ...extra];
+  }, [doc.data, fxInfo, key, team, inn, scope, fx.a, fx.b]);
   const batFirstNow = batFirstBooked(bookedNow, inn, scope);
   const scoredMs = useMemo(() => (batFirstNow ? firstInnsMs(store, ms, scope) : ms), [ms, batFirstNow, store, scope]);
   const run = (k: string, line?: number | null, ms_ = scoredMs) => scoreMarket(store, ms_, scope, k, line, inn);
@@ -191,6 +209,10 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
       }),
     }));
   }, [liveList, store, teams, fx.a, fx.b, fx.fmt, fmtIdx, gender, win, venueIdx]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shownLive = useMemo(
+    () => liveScored.filter(({ m, r }) => liveOnScope(m.market, [fx.a, fx.b], scope < 0 ? null : team?.[0] ?? null, r?.team)),
+    [liveScored, scope, team, fx.a, fx.b],
+  );
   /** Keep the meter on `at` when that line is still priced after a scope/market switch; else fall back to the bookie main. */
   const lineOn = (fmId: string, sc: number, at: number) => {
     const { key: k, inn: i } = parseFm(fmId);
@@ -316,16 +338,16 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
 
       {doc.isLoading ? <FancySkeleton /> : !ms.length ? <EmptyState title="Not enough history" body={`No ${fmt} matches to base these markets on yet.`} /> : (
         <>
-          {mode === "list" && scope >= 0 && overview.length === 0 && liveList.length === 0 && (
+          {mode === "list" && scope >= 0 && overview.length === 0 && shownLive.length === 0 && (
             <EmptyState title="No bookmaker lines" body="No priced fancy markets for this scope yet." />)}
-          {mode === "list" && (listRows.length > 0 || liveList.length > 0) && (
+          {mode === "list" && (listRows.length > 0 || shownLive.length > 0) && (
             <section className="flex flex-col gap-snug" aria-label="Bookmaker lines">
               {/* in-play lines first (docs/SITE.md, "In-play lines first"): the in-play-only markets, then the scored rows with in-play ones leading, then the pre-match rows */}
-              {liveScored.length ? (
+              {shownLive.length ? (
                 <ul className="-mx-gutter">
-                  {liveScored.map(({ m, r }, i) => (
+                  {shownLive.map(({ m, r }, i) => (
                     <li key={`live-${i}-${m.market}`} className="border-t border-hairline first:border-t-0">
-                      <LiveMarketRow m={m} scored={r} />
+                      <LiveMarketRow m={m} scored={r} sides={[fx.a, fx.b]} teams={teams} test={fx.fmt === "Test"} onOpen={(row) => open(row)} />
                     </li>
                   ))}
                 </ul>
@@ -344,7 +366,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
               <AnimatedHeight>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={`${scope}-${fm}-${win}`} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.25, ease: EASE }} className="flex min-w-0 flex-col gap-snug">
-                  {key === "top_batter" ? <TopBatters ms={ms} scope={scope} teamName={team?.[0]} /> : rep && (
+                  {key === "top_batter" ? <TopBatters ms={ms} scope={scope} teamName={team?.[0]} /> : rep?.n ? (
                     <DetailSplit>
                       <section className="flex min-w-0 flex-col gap-snug">
                         <div className="flex items-baseline justify-between gap-snug">
@@ -483,7 +505,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
                           </TableBody>
                         </Table>
                       </StickyPanel>
-                    </DetailSplit>)}
+                    </DetailSplit>) : <EmptyState title={[team?.[0], marketLabel(key)].filter(Boolean).join(" · ") || "This session"} body={bookMain ? `The live line is ${bookMain.line}. Not enough completed sessions to chart it yet.` : "Not enough completed sessions to chart yet."} />}
                 </motion.div>
               </AnimatePresence>
               </AnimatedHeight>

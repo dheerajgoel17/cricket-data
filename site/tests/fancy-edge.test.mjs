@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, fancySample, innTag, istLabel, marketRow, parseFm, peerFancyFm } from "@cricket/engine/fancy-edge.js";
+import { WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm } from "@cricket/engine/fancy-edge.js";
 import { Store } from "@cricket/engine/store.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { buildDoc } from "../scripts/fancy-alerts.mjs";
@@ -227,4 +227,20 @@ test("the labelled overview names each market and puts the side's short name in 
   // Label never embeds the innings tag (CMM / 1st INN live on innScope → FancyLineMeta).
   assert.ok(!/INN|CMM/i.test(byKey.match_runs.label));
   assert.ok(!/INN|CMM/i.test(byKey.team_total_sixes.label));
+});
+
+test("a live session keeps its session name when the book spells the side differently, and the market page can open it", () => {
+  const sides = ["South Africa A", "England A"];
+  assert.deepEqual(liveOuFace("England Lions 6 Over Runs", sides), { key: "overs_6", n: 6, inn: 0, team: "England A", label: "6 overs", innScope: "" });
+  assert.equal(liveOuFace("Runs in First 6 Overs", sides).label, "6 overs");
+  assert.equal(liveOuFace("Runs in First 6 Overs", sides).team, null);
+  const doc = { live: [{ home: "South Africa A", away: "England A", markets: [
+    { kind: "ou", market: "England Lions 10 Over Runs", line: 67.5, over: 1.83, under: 1.91, book: "bet365" },
+    { kind: "ou", market: "England Lions 6 Over Runs", line: 45.5, over: 1.83, under: null, book: "bet365" },
+  ] }] };
+  const fx = { a: "South Africa A", b: "England A", fmt: "ODI" };
+  assert.deepEqual(liveSessionChips(doc, fx, "England A"), [["overs_6", "6 overs"], ["overs_10", "10 overs"]]);
+  assert.deepEqual(liveSessionChips(doc, fx, null), []);
+  assert.equal(liveOuQuotes(doc, fx, "overs_6", "England A", 0)[0].line, 45.5);
+  assert.equal(liveOuQuotes(doc, fx, "overs_6", "South Africa A", 0).length, 0);
 });

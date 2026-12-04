@@ -25,7 +25,7 @@ const one = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v);
 export default function FancyMarketPage() {
   const params = useLocalSearchParams<{ id: string; fm?: string; sc?: string; mw?: string; mv?: string; ml?: string }>();
   const id = one(params.id) || "";
-  const start = { fm: one(params.fm), sc: one(params.sc), mw: one(params.mw), mv: one(params.mv) };
+  const start = { fm: one(params.fm), sc: one(params.sc), mw: one(params.mw), mv: one(params.mv), ml: one(params.ml) };
   const inset = useScreenInsets(false);
   const now = useNow(60_000);
   const live = useQuery(liveQuery);

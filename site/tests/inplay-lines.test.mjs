@@ -290,6 +290,9 @@ test("parseLiveOu maps stretch-of-overs names onto overs_N (+ side / innings whe
   assert.deepEqual(parseLiveOu("Bangladesh Overs 0-55 Runs 1st innings", sides), { key: "overs_55", n: 55, team: "Bangladesh", inn: 1 });
   assert.deepEqual(parseLiveOu("Powerplay Runs", sides), { key: "overs_6", n: 6, team: null, inn: 0 });
   assert.equal(parseLiveOu("Runs in over 3", sides), null);
+  // the book spells England A as England Lions; the session is still that side's
+  assert.deepEqual(parseLiveOu("England Lions 6 Over Runs", ["South Africa A", "England A"]), { key: "overs_6", n: 6, team: "England A", inn: 0 });
+  assert.deepEqual(parseLiveOu("England Lions Runs in First 10 Overs", ["South Africa A", "England A"]), { key: "overs_10", n: 10, team: "England A", inn: 0 });
 });
 
 test("a batter's milestone becomes rows of his own: a named market with Yes / No, a generic one with the batters as outcomes", () => {

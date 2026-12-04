@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-04 — Match Fancy live session row
+- **Path:** `site/src/components/app/fancy-lines.tsx` (`CompactFancyItem`), `mobile/src/ui/fancy-row.tsx` (`OverviewRow`), `live-markets.tsx` / `mobile/src/ui/live-market-row.tsx`
+- **Change:** A fancy row title can wrap to two lines. An in-play session row is titled by the session (`6 overs`) and opens that market.
+- **Callers:** Match Fancy list on web and app; design-system “In play line — liveRows” stage.
+
 ### 2026-11-29 — Tips feed controls and rows
 - **Path:** `site/src/pages/Tips.tsx`, `site/src/components/app/tip-card.tsx`, `mobile/src/app/(tabs)/tips.tsx`, `mobile/src/ui/tip-card.tsx`
 - **Change:** Tips uses the shared filter row, Source sheet, applied chip, and feed states. Tipster chips use the standard control height and selected fill. Hairlines separate feed rows. Settlement details use the same hierarchy on web and app.
