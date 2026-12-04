@@ -68,6 +68,29 @@ export const baseKey = (key) => (isBf(key) ? String(key).slice(0, -BF_SUFFIX.len
 export const oversN = (key) => { const k = baseKey(key); return k === "first_over" ? 1 : +(OVERS_KEY.exec(k) || [])[1] || 0; };
 export const oversLabel = (n) => (n === 1 ? "1st over" : `${n} overs`);
 
+export function inningsRunsMarket(key) {
+  const m = /^(over_runs|fall_runs)_(\d+)$/.exec(key || "");
+  if (!m) return null;
+  const over = m[1] === "over_runs", n = Number(m[2]);
+  if (!(n > 0 && (over || n <= 10))) return null;
+  return { over, n, label: over ? `Over ${n} runs` : `Runs at fall of wicket ${n}` };
+}
+
+/** Per-match runs for a completed over or a recorded wicket, from the selected side's named innings. */
+export function inningsRunsReport(store, ms, team, key, line = null, inn = 0) {
+  const { over, n, label } = inningsRunsMarket(key);
+  const values = ms.flatMap((m) => {
+    const innings = store.M.inn[m].map((row, i) => ({ row, i })).filter(({ row }) => row[IT] === team);
+    const selected = innings[(inn || 1) - 1];
+    if (!selected) return [];
+    const tape = (over ? store.M.ov : store.M.fow)?.[m]?.[selected.i];
+    const end = tape?.[n - 1];
+    const start = over && n > 1 ? tape?.[n - 2] : 0;
+    return end != null && start != null && end >= start ? [end - start] : [];
+  });
+  return { key, label, n: values.length, summary: summarize(values, line), ladder: suggestLines(values, 1, 5).map((l) => summarize(values, l)), values };
+}
+
 /**
  * Cumulative runs after `n` completed overs. If the innings ended earlier (all out / declared) *and* we have a
  * partial tape, the innings total stands. An empty / missing tape is unknown (null) — never the full innings

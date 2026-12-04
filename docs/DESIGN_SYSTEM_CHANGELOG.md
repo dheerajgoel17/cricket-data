@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-04 — Single-over and fall-of-wicket markets
+- **Path:** `site/packages/engine/fancy-edge.js`, `site/src/components/app/match-fancy.tsx`, `mobile/src/ui/match-fancy.tsx`
+- **Change:** Existing Match Fancy rows and market drill-ins include named single-over runs and runs at a numbered wicket.
+- **Callers:** Match Fancy on web and app, and the catalogue’s In play line stage.
+
 ### 2026-12-04 — Match Fancy live session row
 - **Path:** `site/src/components/app/fancy-lines.tsx` (`CompactFancyItem`), `mobile/src/ui/fancy-row.tsx` (`OverviewRow`), `live-markets.tsx` / `mobile/src/ui/live-market-row.tsx`
 - **Change:** A fancy row title can wrap to two lines. An in-play session row is titled by the session (`6 overs`) and opens that market.

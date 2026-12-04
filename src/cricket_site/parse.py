@@ -128,6 +128,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
     runs = wkts = legal = extras = runouts = 0
     ho = 0
     ov: list[int] = []  # cumulative runs at the end of each completed over (session / first-over markets)
+    fow: list[int] = []
     seg = None
     seg_k = 0
     for over in inn.get("overs", []):
@@ -183,6 +184,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                         seg = None
                     continue
                 wkts += 1
+                fow.append(runs)
                 if kind == "run out":
                     runouts += 1
                 if kind in ("caught", "caught and bowled", "stumped"):
@@ -204,7 +206,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
     if seg is not None:
         parts.append(_close(seg, pid, None, 0))
     return {"bat": {pid(p): v for p, v in B.items() if pid(p)}, "bowl": {pid(p): v for p, v in W.items() if pid(p)}, "fld": {pid(p): v for p, v in F.items() if pid(p)},
-            "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov,
+            "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow,
             "declared": bool(inn.get("declared")), "order": [pid(p) for p in order]}
 
 

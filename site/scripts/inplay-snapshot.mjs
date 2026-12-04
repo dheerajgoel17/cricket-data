@@ -1,7 +1,5 @@
-// Keeps the latest in-play lines in Supabase while a match is on. A GitHub run (the scheduler Worker starts it every minute, .github/workflows/inplay.yml) reads the price feed a few times,
-// about 15 s apart, and each time replaces the one row of `inplay_lines` (service key; api/inplay.js reads it with the public key). Nothing is kept and nothing touches the pre-match files.
-// INPLAY_EXTRA_FILE, when set, holds the other books' started matches for the minute (written once by scripts/inplay_extra.py) and is merged into every round.
-// Needs PRICE_FEED_URL, SUPABASE_URL and SUPABASE_SERVICE_KEY in the environment (never printed). With nothing in play it writes one empty body and stops, so a quiet minute is a short run.
+// The minute workflow saves the books' started matches from INPLAY_EXTRA_FILE (scripts/inplay_extra.py) to the single Supabase inplay_lines row.
+// Manual runs can supply PRICE_FEED_URL for multiple rounds. SUPABASE_URL and SUPABASE_SERVICE_KEY are required for the write.
 // INPLAY_LOG=storage archives changes as compressed files; INPLAY_LOG=1 selects the SQL log.
 import { readFileSync } from "node:fs";
 import { mergeMatches, parseInplayFeed, stampFirst } from "../packages/engine/inplay-lines.js";
@@ -14,19 +12,20 @@ export const ROUNDS = 4, GAP_MS = 15_000;
 
 const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** The other books' started matches for the minute, or [] when the file is unset or unreadable. */
+/** The other books' started matches for the minute. Null means a configured snapshot file was unreadable. */
 export function loadExtra(path, read = readFileSync) {
   if (!path) return [];
   try {
     const doc = JSON.parse(read(path, "utf8"));
-    return Array.isArray(doc?.matches) ? doc.matches : [];
+    return Array.isArray(doc?.matches) ? doc.matches : null;
   } catch {
-    return [];
+    return null;
   }
 }
 
 /** One read of the price feed with the other books' matches merged in. A feed failure keeps the other books' matches when there are any (and says so), else it is the round's failure. */
 export async function readRound(url, extra, fetchImpl = fetch, log = console.log) {
+  if (!url) return mergeMatches(extra);
   try {
     return mergeMatches(await readFeed(url, fetchImpl), extra);
   } catch (e) {
@@ -111,12 +110,17 @@ export async function run({ read, save, record = null, sleep = sleepMs, rounds =
 
 async function main() {
   const url = String(process.env.PRICE_FEED_URL || ""), base = String(process.env.SUPABASE_URL || "").replace(/\/+$/, ""), key = String(process.env.SUPABASE_SERVICE_KEY || "").trim();
-  if (!url || !base || !key) { console.log("inplay-snapshot: PRICE_FEED_URL / SUPABASE_URL / SUPABASE_SERVICE_KEY not set, skipping"); return; }
-  const extra = loadExtra(process.env.INPLAY_EXTRA_FILE || "");
+  const extraFile = process.env.INPLAY_EXTRA_FILE || "";
+  if ((!url && !extraFile) || !base || !key) {
+    console.log("inplay-snapshot: no input configured or Supabase settings missing, skipping");
+    return;
+  }
+  const extra = loadExtra(extraFile);
+  if (!url && extra === null) throw new Error("the live books did not produce a valid snapshot");
   // Enable the file archive with INPLAY_LOG=storage after applying the bucket migration.
   const storage = process.env.INPLAY_LOG === "storage" ? historyStorage({ base, key }) : null;
   const record = storage || process.env.INPLAY_LOG === "1" ? createLogger({ base, key, load: storage?.load, append: storage?.append, siteUrl: String(process.env.SITE_URL || ""), wrapKey: String(process.env.DATA_WRAP_KEY || "").trim() }) : null;
-  const out = await run({ read: () => readRound(url, extra), save: (body) => saveBody({ base, key, body }), record, firsts: await loadFirsts({ base, key }) });
+  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), record, firsts: await loadFirsts({ base, key }) });
   console.log(JSON.stringify(out));
 }
 

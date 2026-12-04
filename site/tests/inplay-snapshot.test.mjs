@@ -77,15 +77,19 @@ test("a refused save says what the key is and what Supabase answered, never the 
 
 const EXTRA = [{ home: "Bangladesh", away: "West Indies", league: "", kickoff: null, lines: [{ kind: "team_runs", team: "Bangladesh", inn: 1, line: 250.5, over: 1.9, under: 1.8, book: "BookK" }] }];
 
-test("the other books' file is read when it is there and is [] when unset, unreadable or not a list", () => {
+test("the live books' file is read when valid, empty when unset, and null when invalid", () => {
   assert.deepEqual(loadExtra("", () => { throw new Error("must not be read"); }), []);
   assert.deepEqual(loadExtra("x.json", () => JSON.stringify({ matches: EXTRA })), EXTRA);
-  assert.deepEqual(loadExtra("x.json", () => { throw new Error("ENOENT"); }), []);
-  assert.deepEqual(loadExtra("x.json", () => "not json"), []);
-  assert.deepEqual(loadExtra("x.json", () => JSON.stringify({ matches: "no" })), []);
+  assert.deepEqual(loadExtra("x.json", () => { throw new Error("ENOENT"); }), null);
+  assert.deepEqual(loadExtra("x.json", () => "not json"), null);
+  assert.deepEqual(loadExtra("x.json", () => JSON.stringify({ matches: "no" })), null);
 });
 
 test("a round is the price feed's matches with the other books' joined in; a failing feed keeps theirs with a warning, and fails when there is nothing else", async () => {
+  const withoutMirror = await readRound("", EXTRA, () => {
+    assert.fail("the in-play workflow has no mirror URL");
+  });
+  assert.deepEqual(withoutMirror, EXTRA);
   const both = await readRound("http://feed.invalid/", EXTRA, json(DOC));
   assert.equal(both.length, 1); // the same match once
   assert.deepEqual(both[0].lines.map((l) => [l.kind, l.book || ""]), [["player_runs", ""], ["team_runs", "BookK"]]); // the feed's batter line, joined with BookK's innings line

@@ -46,6 +46,7 @@ def test_bowler_credit_penalty_wides_and_retirements():
     i0 = m["innings"][0]
     assert i0["wkts"] == 2 and i0["runs"] == 4 + 1 + 3 + 2 + 5   # retired hurt is not a wicket; penalty counts in the total
     assert i0["ex"] == 1 + 1 + 2 + 5 and i0["ro"] == 1  # wides + no-ball extra + byes + penalty; one run out
+    assert i0["fow"] == [15, 15]  # the penalty precedes the run out and catch
     assert i0["mw"] == 1 and m["mw"] == 1  # B2's catch is the only bowler wicket
     a1 = _rows(m)[(pid("A1"), 1)]
     assert (a1["r"], a1["b"]) == (6, 6)      # the wide is not a ball faced; the no-ball, byes and penalty ball are
