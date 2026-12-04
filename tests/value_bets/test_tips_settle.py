@@ -624,3 +624,18 @@ def test_archive_is_stale_only_while_older_than_match_data_it_lacks(tmp_path: Pa
         z.writestr("123.json", "{}")
     os.utime(archive, (0, 0))
     assert not archive_stale(archive, data, today)
+
+
+def test_player_names_in_capitals_and_one_letter_off_still_find_the_player():
+    from value_bets.tips_settle import _player
+    match = {"players": [{"player": "Nazmul Hossain Shanto", "player_id": "a"}, {"player": "J Overton", "player_id": "b"}, {"player": "SM Curran", "player_id": "c"}, {"player": "TK Curran", "player_id": "d"}]}
+    assert _player(match, "N H SHANTO", "")["player_id"] == "a"
+    assert _player(match, "JAMIE OVERTON", "")["player_id"] == "b"
+    assert _player(match, "SAM CURRAN", "")["player_id"] == "c"  # the first initial tells the two Currans apart
+    assert _player(match, "SAM CURRUN", "")["player_id"] == "c"  # a typo, one letter off
+    assert _player(match, "TOM CURRUN", "")["player_id"] == "d"
+    assert _player(match, "JAMES OVERTON", "")["player_id"] == "b"  # first initial J, surname exact
+    assert _player(match, "RAJ OVERTON", "") is None  # wrong first initial
+    assert _player(match, "SAM CURRYN", "")["player_id"] == "c"
+    assert _player({"players": [{"player": "A Khan"}, {"player": "A Kahn"}]}, "ALI KHAN", "")["player"] == "A Khan"  # exact beats one letter off
+    assert _player({"players": [{"player": "A Khan"}, {"player": "A Khan"}]}, "ALI KHAN", "") is None  # two players: no guess
