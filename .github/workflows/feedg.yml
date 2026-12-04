@@ -31,6 +31,32 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e ".[value-bets]"
+      - name: Vercel hop headers
+        run: |
+          python - <<'PY'
+          import os, urllib.error, urllib.parse, urllib.request
+          from urllib.parse import urlparse
+          addr = os.environ["FEEDG_RELAY"].strip().rstrip("/")
+          key = os.environ["FEEDG_RELAY_KEY"].strip()
+          api = os.environ["FEEDG_API"].strip().rstrip("/")
+          host = urlparse(api).hostname or ""
+          q = urllib.parse.quote(f"{api}/api/guest/event_list", safe="")
+          req = urllib.request.Request(
+              f"{addr}?u={q}",
+              headers={"x-relay-key": key, "x-relay-origin": f"https://{host}", "x-relay-referer": f"https://{host}/"},
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  code, body, hdrs = r.status, r.read(), r.headers
+          except urllib.error.HTTPError as e:
+              code, body, hdrs = e.code, e.read(), e.headers
+          keep = ("server", "content-type", "x-vercel-error", "x-vercel-id", "x-relay-upstream-status", "x-relay-colo")
+          print("vercel hop", code)
+          for k in keep:
+              v = hdrs.get(k) if hdrs else None
+              print(f"  {k}={'set' if k == 'x-vercel-id' and v else (v or '-')}")
+          print("  body", body[:180])
+          PY
       - name: Cloudflare hop (the Worker's own relay)
         run: |
           python - <<'PY'
