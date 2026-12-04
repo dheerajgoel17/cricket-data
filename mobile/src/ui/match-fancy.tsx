@@ -17,7 +17,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fancyByLine, fancyFor, fancyHeadline } from "@cricket/engine/lines.js";
 import { BAT_FIRST_TAG, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, buildOverview, fancyFm, fancySample, firstInnsMs, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveOuRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
 import { fancyStanding } from "@cricket/engine/live.js";
-import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
+import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { fancyShareText } from "@cricket/engine/share-text.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { abbr, odds, pc } from "@site/lib/format";
@@ -95,6 +95,8 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
     if (listed) return listed;
     const n = oversN(k);
     if (n) return oversLabel(n);
+    const inningsMarket = inningsRunsMarket(k);
+    if (inningsMarket) return inningsMarket.label;
     if (k === "top_batter") return "Top batter";
     return ((scope < 0 ? MATCH_MARKETS : TEAM_TOTAL_MARKETS) as any)[k]?.label as string;
   };

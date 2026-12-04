@@ -24,7 +24,7 @@ import { BookTable } from "./book-table";
 import { LadderRow, type LadderPriced } from "./line-ladder";
 import { DetailSplit, StickyFilterBand, StickyPanel, TABLE_HEAD } from "./page";
 import { FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, BAT_FIRST_TAG, batFirstBooked, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, firstInnsMs as firstInns, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveOuRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
-import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
+import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useLiveMatch } from "@/hooks/useLive";
 import { useData } from "@/lib/data";
@@ -133,6 +133,8 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     if (listed) return listed;
     const n = oversN(k);
     if (n) return oversLabel(n);
+    const inningsMarket = inningsRunsMarket(k);
+    if (inningsMarket) return inningsMarket.label;
     if (k === "top_batter") return "Top batter";
     return ((scope < 0 ? MATCH_MARKETS : TEAM_TOTAL_MARKETS) as any)[k]?.label as string;
   };

@@ -1525,3 +1525,28 @@ test("settleLines: the side index returns the same lines in the same order as te
   assert.equal(settleLines({ ...m, teams: [m.teams[0]] }, lines).length, 0, "a match without two sides settles nothing");
   assert.deepEqual(settleLines(m, null), []);
 });
+
+test("fall-of-wicket standing uses the wicket's score and never the later innings total", () => {
+  const row = { key: "fall_runs_2", team: "Bangladesh", line: 35 };
+  const inning = { n: 2, team: "Bangladesh", runs: 34, wkts: 1, overs: 5.2 };
+  const match = { status: "live", fmt: "ODI", innings: [inning], card: [] };
+  assert.deepEqual(fancyStanding(match, row), { v: 34, state: "live", verdict: null });
+  const second = { ...inning, runs: 45, wkts: 3, overs: 8.1 };
+  const partial = { ...second, fow: [{ runs: 14 }, { runs: 45 }] };
+  assert.equal(fancyStanding({ ...match, innings: [second], card: [partial] }, row), null);
+  const complete = { ...second, fow: [{ runs: 14 }, { runs: 35 }, { runs: 45 }] };
+  assert.deepEqual(fancyStanding({ ...match, innings: [second], card: [complete] }, row), { v: 35, state: "final", verdict: "push" });
+  assert.equal(fancyStanding({ ...match, status: "final" }, row), null);
+});
+
+test("single-over standing counts extras and waits for a confirmed complete over to settle", () => {
+  const row = { key: "over_runs_6", team: "Bangladesh", line: 9.5 };
+  const inning = { n: 2, team: "Bangladesh", runs: 34, wkts: 1, overs: 5.2 };
+  const match = { status: "live", fmt: "ODI", innings: [inning], overs: [{ n: 6, balls: ["4", "WD", "2"] }] };
+  assert.deepEqual(fancyStanding(match, row), { v: 7, state: "live", verdict: null });
+  const innings = [{ ...inning, overs: 6 }];
+  const overs = [{ n: 6, balls: ["4", "WD", "2", "1LB", "0", "W", "2"] }];
+  assert.deepEqual(fancyStanding({ ...match, innings, overs }, row), { v: 10, state: "final", verdict: "cleared" });
+  assert.equal(fancyStanding({ ...match, innings }, row), null);
+  assert.equal(fancyStanding({ ...match, status: "final" }, row), null);
+});

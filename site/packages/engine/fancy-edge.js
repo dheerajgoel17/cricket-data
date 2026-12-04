@@ -2,7 +2,7 @@
 // the pre-match edges worth announcing (site/scripts/fancy-alerts.mjs). Every number is the history of the two sides over a line the books list, through `sideEdge` (stats.js).
 import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb } from "./lines.js";
 import { liveRows, parseLiveOu } from "./inplay-lines.js";
-import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, isBf, marketReport, oversLabel, oversN, selectMatches, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
+import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
 import { shrunkProb, sideEdge } from "./stats.js";
 import { FORMATS } from "./util.js";
 import { teamKey } from "./live.js";
@@ -29,6 +29,7 @@ export const ALERT = { MIN_EDGE: 0.15, MAX_EDGE: 0.6, MIN_GAMES: 15, PER_MATCH: 
 /** A market scored over matches `ms` at `line`: `scope` -1 is the whole match, a team index that side's total (a session of overs, or one innings with `inn`). */
 export function scoreMarket(store, ms, scope, k, line, inn = 0) {
   const n = oversN(k), b = baseKey(k);
+  if (inningsRunsMarket(k)) return inningsRunsReport(store, ms, scope, k, line, inn);
   if (n && scope >= 0) return teamOversReport(store, ms, scope, n, line, inn);
   return scope < 0 ? marketReport(store, ms, b, line) : teamTotalReport(store, ms, scope, b, line, inn);
 }
@@ -105,7 +106,7 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
     chance: shrunkProb(hits, played, side === "over" ? po : pu),
     at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > line ? "hit" : v < line ? "miss" : "push" })),
   };
-  return withLabel(r, () => oversLabel(parsed.n), !!teamName, test);
+  return withLabel(r, () => inningsRunsMarket(k)?.label ?? oversLabel(parsed.n), !!teamName, test);
 }
 
 /** `marketRow` for each of `keys` (market keys; "top_batter" is a list, not a line), the best edge first. `inn` 1 or 2 is that side's own innings, scored only on that turn, never mixed into the match total. */
@@ -181,7 +182,7 @@ export function fancySample(store, { fmt, gender, teams, scope, lastN, venue }) 
 /** The tag on a team line that is only valid if that side bats first (the book voids it once the side is bowling first). */
 export const BAT_FIRST_TAG = "If bats first";
 /** Side session / innings-runs keys: never "complete match" on a Test (pre-match unscoped ⇒ 1st; in-play-only ⇒ live card's innings). */
-const TEST_SESSION_KEY = /^(team_total_runs|overs_\d+)(_bf)?$/;
+const TEST_SESSION_KEY = /^(team_total_runs|(?:overs|over_runs|fall_runs)_\d+)(_bf)?$/;
 /** A line's innings tag (same short forms as `scopeTag`: CMM / 1st INN / 2nd INN). The first-innings score market is its own innings and needs no tag. CMM is only for whole-match markets — not a side session. */
 export const innTag = (inn, test = false, key = "") => (inn === 1 ? "1st INN" : inn === 2 ? "2nd INN" : test && key && !TEST_SESSION_KEY.test(key) && key !== "first_innings_runs" ? "CMM" : "");
 
@@ -192,7 +193,7 @@ export const innTag = (inn, test = false, key = "") => (inn === 1 ? "1st INN" : 
 export function liveOuFace(market, sides = [], test = false) {
   const parsed = parseLiveOu(market, sides);
   if (!parsed) return null;
-  return { key: parsed.key, n: parsed.n, inn: parsed.inn, team: parsed.team, label: oversLabel(parsed.n), innScope: innTag(parsed.inn, test, parsed.key) };
+  return { key: parsed.key, n: parsed.n, inn: parsed.inn, team: parsed.team, label: inningsRunsMarket(parsed.key)?.label ?? oversLabel(parsed.n), innScope: innTag(parsed.inn, test, parsed.key) };
 }
 
 /** True when a live OU row belongs on this scope chip. `teamName` null is the match chip; a side's sessions stay on that side. */

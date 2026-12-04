@@ -277,7 +277,7 @@ test("a live match no book priced takes its fixture from the site's list, a fini
 
 // ---- what is shown of the live markets: only what can be judged
 
-test("runs over a stretch of overs are kept; a single over or delivery, the fall of a wicket, wickets lost and dismissal are not", () => {
+test("runs over a stretch of overs are kept; ambiguous overs, individual deliveries, wickets lost and dismissals are dropped", () => {
   for (const m of ["Runs in First 20 Overs", "Runs in First 6 Overs", "Overs 0-10 Over/Under 70.5 Runs", "Overs 1-45 Runs", "0-5 Over Runs", "6 Over Runs", "10 over runs", "Powerplay Runs"]) assert.ok(keepLiveOu(m), m);
   for (const m of ["Runs in over 3", "Over/Under 7.5 Runs In Over 12", "Runs Off Delivery 4", "Runs off 3rd ball", "Runs at Fall of 3rd Wicket", "Fall of Wicket 1 Runs", "Wickets Lost for 100 Runs", "Wicket in an over", "Runs In Over 5 odd or even", "Next Over Runs", "Method of Dismissal", "Other", ""]) assert.ok(!keepLiveOu(m), m);
 });
@@ -422,4 +422,14 @@ test("inPlayFirst puts in-play rows before pre-match ones and keeps the order in
   const rows = [{ id: "a" }, { id: "b", live: true }, { id: "c" }, { id: "d", live: true }];
   assert.deepEqual(inPlayFirst(rows).map((r) => r.id), ["b", "d", "a", "c"]);
   assert.deepEqual(inPlayFirst(undefined), []);
+});
+
+test("named single-over and fall-of-wicket runs stay on the correct team and innings", () => {
+  const sides = ["Bangladesh", "South Africa"];
+  assert.deepEqual(parseLiveOu("Bangladesh Runs In Over 36 1st innings", sides), { key: "over_runs_36", n: 36, team: "Bangladesh", inn: 1 });
+  assert.deepEqual(parseLiveOu("Bangladesh Runs At Fall Of Wicket 7", sides), { key: "fall_runs_7", n: 7, team: "Bangladesh", inn: 0 });
+  assert.deepEqual(parseLiveOu("South Africa Runs at the Fall of 3rd Wicket 2nd innings", sides), { key: "fall_runs_3", n: 3, team: "South Africa", inn: 2 });
+  for (const market of ["Bangladesh Runs In Over 36 Odd or Even", "Bangladesh Runs In Over 36 Delivery 5", "Bangladesh Runs at Fall Of Wicket 11", "Unknown Runs In Over 36", "Bangladesh Runs In Over 36 3rd innings"]) {
+    assert.equal(parseLiveOu(market, sides), null, market);
+  }
 });

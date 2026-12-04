@@ -1,6 +1,7 @@
 // Live score snapshots from Source A: the home list + schedule page (match list, URLs, scores), the match page (current pair, partnership, rates) and the scorecard page (every innings).
 // Pure: no fetch, no DOM. Numbers here are "so far", never settlement — VOID rules still apply after the innings qualifies.
 import { NO_IDENTITY } from "./identity.js";
+import { inningsRunsMarket } from "./markets.js";
 import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
 import { SAME_SIDE, norm, surnamesEq } from "./util.js";
 
@@ -1438,6 +1439,33 @@ function battingFirst(match) {
   return first?.team || null;
 }
 
+function inningsRunsStanding(match, team, inn, { over, n }) {
+  if (!team) return null;
+  const ours = (i) => teamKey(i.team) === teamKey(team);
+  const innings = (match.innings || []).filter((i) => i.runs != null || i.overs != null);
+  const row = innings.filter(ours)[inn - 1];
+  if (!row) return null;
+  const max = match.fmt === "Hundred" ? 20 : MAX_OVERS[match.fmt];
+  const ended = match.status === "final" || row.wkts >= 10 || (max != null && row.overs >= max) || innings.some((i) => i.n > row.n);
+  if (!over) {
+    const card = (match.card || []).find((i) => i.n === row.n && ours(i));
+    const falls = card?.fow;
+    // The source renumbers its falls, so a partial list cannot identify the Nth wicket.
+    if (falls?.length === card?.wkts && falls?.[n - 1]?.runs != null) return { v: falls[n - 1].runs, state: "final" };
+    return !ended && row.wkts != null && row.wkts < n && row.runs != null ? { v: row.runs, state: "live" } : null;
+  }
+  // The recent over tape belongs to the latest innings only.
+  if (row !== innings[innings.length - 1] || row.overs == null) return null;
+  const group = (match.overs || []).find((o) => o.n === n);
+  const balls = (group?.balls || []).map(ballKind);
+  if (!balls.length || balls.some((b) => b.kind === "other" || b.kind === "none" || (b.kind === "wicket" && /[+ /]/.test(b.label)))) return null;
+  const legal = balls.filter((b) => b.legal).length;
+  const completed = row.overs >= n;
+  const expected = completed ? (match.fmt === "Hundred" ? 5 : 6) : Math.round((row.overs % 1) * 10);
+  if (legal !== expected || (!completed && (ended || Math.floor(row.overs) !== n - 1))) return null;
+  return { v: balls.reduce((runs, b) => runs + b.runs, 0), state: completed ? "final" : "live" };
+}
+
 /**
  * Where a fancy market stands on the live snapshot, `{v, state, verdict}` or null: the same shape `lineStanding` gives a player prop, from the innings totals
  * (`liveMarket`) and `lineVerdict`. Overlay this at view time from the 15 s poll; do not bake it into the scored history.
@@ -1449,6 +1477,11 @@ export function fancyStanding(match, row) {
   if (batFirst && row.team && !(row.inn > 0)) {
     const first = battingFirst(match);
     if (first && teamKey(first) !== teamKey(row.team)) return { v: null, state: "void", verdict: null };
+  }
+  const special = inningsRunsMarket(row.key);
+  if (special) {
+    const scored = inningsRunsStanding(match, row.team, row.inn || 1, special);
+    return scored ? { ...scored, verdict: lineVerdict(scored.v, row.line, scored.state) } : null;
   }
   const v = liveMarket(match, row.key, row.team, row.inn || 0);
   if (v == null) return null;

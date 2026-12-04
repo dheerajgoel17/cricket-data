@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm } from "@cricket/engine/fancy-edge.js";
+import { WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket } from "@cricket/engine/fancy-edge.js";
 import { Store } from "@cricket/engine/store.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { buildDoc } from "../scripts/fancy-alerts.mjs";
@@ -243,4 +243,25 @@ test("a live session keeps its session name when the book spells the side differ
   assert.deepEqual(liveSessionChips(doc, fx, null), []);
   assert.equal(liveOuQuotes(doc, fx, "overs_6", "England A", 0)[0].line, 45.5);
   assert.equal(liveOuQuotes(doc, fx, "overs_6", "South Africa A", 0).length, 0);
+});
+
+test("single-over and fall-of-wicket history require a recorded checkpoint in that side's innings", () => {
+  const store = { M: {
+    inn: [[[1], [0], [0]], [[0]], [[0]]],
+    ov: [[[6, 12], [2, 9], [7, 10]], [[8]], []],
+    fow: [[[9, 22], [12], [1, 14]], [[25]], []],
+  } };
+  assert.deepEqual(scoreMarket(store, [0, 1, 2], 0, "over_runs_2", 5).values, [7]);
+  assert.deepEqual(scoreMarket(store, [0, 1, 2], 0, "over_runs_2", 5, 2).values, [3]);
+  assert.deepEqual(scoreMarket(store, [0, 1, 2], 0, "fall_runs_1", 20).values, [12, 25]);
+  assert.deepEqual(scoreMarket(store, [0, 1, 2], 0, "fall_runs_2", 13, 2).values, [14]);
+  assert.deepEqual(scoreMarket({ M: { inn: [[[0]]] } }, [0], 0, "fall_runs_1", 20).values, []);
+  const fixture = { a: "Bangladesh", b: "South Africa", fmt: "ODI" };
+  const market = { kind: "ou", market: "Bangladesh Runs In Over 2", book: "Book E", line: 6.5, over: 1.9, under: 1.9 };
+  const doc = { live: [{ home: fixture.a, away: fixture.b, markets: [market] }] };
+  assert.deepEqual(liveSessionChips(doc, fixture, "Bangladesh"), [["over_runs_2", "Over 2 runs"]]);
+  assert.deepEqual(liveSessionChips(doc, fixture, null), []);
+  assert.deepEqual(liveOuQuotes(doc, fixture, "over_runs_2", "Bangladesh"), [
+    { line: 6.5, over: 1.9, under: 1.9, source: "Book E", live: true },
+  ]);
 });

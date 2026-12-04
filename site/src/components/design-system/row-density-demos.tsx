@@ -283,7 +283,7 @@ export function RowDensityDemos() {
       </PreviewFrame>
       <PreviewFrame
         title="In play line — liveRows"
-        description="Match Fancy in-play rows reuse CompactFancyItem with `live`. The title is the session (6 overs), so a long book name cannot hide it. A tap opens that market. `scoreLiveOuRow` fills Edge + L10 when the overs tape has the games."
+        description="Match Fancy in-play rows reuse CompactFancyItem with `live`. Titles identify the session, single over or wicket. A tap opens that market. `scoreLiveOuRow` fills Edge + L10 when the overs tape has the games."
         canvasClassName="items-stretch justify-start bg-background"
         source="live-markets.tsx · scoreLiveOuRow"
       >
@@ -303,6 +303,22 @@ export function RowDensityDemos() {
                 m={{ kind: "ou", market: "England Lions 6 Over Runs", line: 45.5, over: 1.83, under: 1.91 }}
                 sides={["South Africa A", "England A"]}
                 teams={[["South Africa A", 3], ["England A", 2]]}
+                onOpen={() => {}}
+              />
+            </li>
+            <li className="border-t border-hairline">
+              <LiveMarketRow
+                m={{ kind: "ou", market: "England Lions Runs in Over 7", line: 5.5, over: 1.86, under: 1.88 }}
+                sides={["South Africa A", "England A"]}
+                teams={[["South Africa A", 3], ["England A", 2]]}
+                onOpen={() => {}}
+              />
+            </li>
+            <li className="border-t border-hairline">
+              <LiveMarketRow
+                m={{ kind: "ou", market: "Bangladesh Runs At Fall Of Wicket 7", line: 164.5, over: 1.83, under: 1.93 }}
+                sides={["Bangladesh", "South Africa"]}
+                teams={[["Bangladesh", 4], ["South Africa", 3]]}
                 onOpen={() => {}}
               />
             </li>

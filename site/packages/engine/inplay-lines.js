@@ -5,7 +5,7 @@
 //   any other Over / Under line    ou: the market's own name ("Runs in First 20 Overs", "Runs at Fall of 3rd Wicket", "Wickets Lost for 100 Runs", the next over's runs ...)
 //   everything else                pick: the market's name and its outcomes with their prices (top batter, method of dismissal, milestones, match winner, ...)
 // A price is decimal, back only, exactly as listed. The first two kinds feed the existing player and fancy tables (`liveMerge`). Of the rest only what can be judged is shown: over / under runs over a stretch of overs (`keepLiveOu`) as a live row,
-// and a batter's milestone ("to score 50") as a line of his own in the props (`milestoneRows`); a single over or delivery, the fall of a wicket, wickets lost, method of dismissal and the other picks are not shown.
+// and a batter's milestone ("to score 50") in Props. Single-over runs and runs at a numbered wicket also appear in Match Fancy when the batting side is known.
 import { namesMatch, teamKey } from "./live.js";
 
 /** The scope of a line (as `lines.js` `lineScope`): 0 the whole match, 1 or 2 the batter's own side's innings of a Test. */
@@ -30,8 +30,23 @@ export const SKIP_MARKET = /^(match winner|match odds|match betting|2-way match|
 const NOT_SETTLEABLE = /fall of|wickets?\b|dismissal|how out|\bdeliver|\bballs?\b|next (?:over|batt|bowl|wicket)|\b(?:in|of|for|off)\s+(?:the\s+)?over\s+\d|\b(?:odd|even)\b|single over/i;
 /** Runs over a stretch of overs: "Runs in First 20 Overs", "Overs 0-10 ...", "6 Over Runs", "Powerplay". A single over ("Runs in over 3") is not one. */
 const OVER_RANGE = /\b(?:first|1st|opening)\s+\d+\s+overs?\b|\bovers?\s+\d+\s*-\s*\d+|\b\d+\s*-\s*\d+\s+overs?\b|\b\d+\s+overs?\s+(?:runs?|session)|\bpowerplay\b/i;
-/** Does an over / under market over a stretch of overs belong on the site (the others are dropped)? */
-export const keepLiveOu = (market) => OVER_RANGE.test(String(market || "")) && !NOT_SETTLEABLE.test(String(market || ""));
+const SINGLE_OVER_RUNS = /^(?<side>.+?)\s+runs?\s+in\s+(?:the\s+)?over\s+(\d+)\b/i;
+const FALL_RUNS = /^(?<side>.+?)\s+runs?\s+at\s+(?:the\s+)?fall\s+of\s+(?:wicket\s+(\d+)|(\d+)(?:st|nd|rd|th)\s+wicket)\b/i;
+const NON_RUNS = /\b(?:odd|even|deliver\w*|balls?|wickets?\s+lost)\b/i;
+
+function inningsRunsQuote(s) {
+  if (NON_RUNS.test(s) || /^over\/under\b/i.test(s)) return null;
+  const over = SINGLE_OVER_RUNS.exec(s), fall = FALL_RUNS.exec(s);
+  const n = Number(over?.[2] ?? fall?.[2] ?? fall?.[3]);
+  if (!(Number.isSafeInteger(n) && n > 0 && (over || n <= 10))) return null;
+  return { key: `${over ? "over_runs" : "fall_runs"}_${n}`, n, side: (over || fall).groups.side };
+}
+
+/** Does the name identify a tracked runs market? */
+export const keepLiveOu = (market) => {
+  const s = String(market || "");
+  return !!inningsRunsQuote(s) || (OVER_RANGE.test(s) && !NOT_SETTLEABLE.test(s));
+};
 
 /**
  * Map a live OU market name onto a session key we can score (`overs_N`, optional side + innings).
@@ -40,6 +55,16 @@ export const keepLiveOu = (market) => OVER_RANGE.test(String(market || "")) && !
 export function parseLiveOu(market, sides = []) {
   const s = String(market || "");
   if (!keepLiveOu(s)) return null;
+  let inn = 0;
+  if (/\b2nd\s+inn/i.test(s) || /\binnings\s*[:\s#-]*2\b/i.test(s)) inn = 2;
+  else if (/\b1st\s+inn/i.test(s) || /\binnings\s*[:\s#-]*1\b/i.test(s)) inn = 1;
+  const team = sideNamed(s, sides);
+  const special = inningsRunsQuote(s);
+  if (special) {
+    const side = sides.find((t) => sameTeam(t, special.side));
+    if (!side || /\b(?:[34](?:rd|th)\s+inn|innings\s*[:\s#-]*[34]\b)/i.test(s)) return null;
+    return { key: special.key, n: special.n, team: side, inn };
+  }
   let n = 0, m;
   if (/\bpowerplay\b/i.test(s)) n = 6;
   else if ((m = /(?:first|1st|opening)\s+(\d+)\s+overs?/i.exec(s))) n = +m[1];
@@ -49,10 +74,7 @@ export function parseLiveOu(market, sides = []) {
   else if ((m = /\b(\d+)\s+overs?\s+(?:runs?|session)\b/i.exec(s))) n = +m[1];
   else if ((m = /\b(\d+)\s+over\s+runs\b/i.exec(s))) n = +m[1];
   if (!(n > 0 && n <= 100)) return null;
-  let inn = 0;
-  if (/\b2nd\s+inn/i.test(s) || /\binnings\s*[:\s#-]*2\b/i.test(s)) inn = 2;
-  else if (/\b1st\s+inn/i.test(s) || /\binnings\s*[:\s#-]*1\b/i.test(s)) inn = 1;
-  return { key: `overs_${n}`, n, team: sideNamed(s, sides), inn };
+  return { key: `overs_${n}`, n, team, inn };
 }
 
 const SESSION_WORD = /^(?:runs?|overs?|session|powerplay|total|innings?|inns|1st|2nd|3rd|4th|first|opening|in|of|the|a|an|and)$/i;
@@ -252,7 +274,7 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
           if (at) at.books.push(quote);
           else addLines.push({ pid: who.pid, player: who.name || ms.player, book_name: ms.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: ms.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
         }
-      } else if (keepLiveOu(l.market)) markets.push({ ...l, book: l.book || FEED_BOOK });
+      } else if (parseLiveOu(l.market, [refHome, refAway])) markets.push({ ...l, book: l.book || FEED_BOOK });
     }
     // the match's "1st innings score" is the same bet as the side's 1st-innings total while only one side has a 1st-innings line (the one batting): it takes the live line too
     const firstSides = new Set(addFancy.filter((f) => f.inn === 1).map((f) => teamKey(f.team)));
