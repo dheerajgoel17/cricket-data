@@ -1,0 +1,4 @@
+# Fixture- and market-scoped player overrides (matched only when team scope, date, and opponent all agree).
+raw_name,player_id,team,date,opponent,note
+Imran,16fb6e35,Gulf Giants,2026-12-01,Sharjah Warriorz,Gulf Giants team market only; verified Imran Mir
+Imran,16fb6e35,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Gulf Giants team market only; verified Imran Mir

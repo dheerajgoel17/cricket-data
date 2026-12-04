@@ -268,3 +268,44 @@ def test_team_specific_alias_keeps_yasir_ali_namesakes_separate():
     bangladesh = resolver.resolve("Yasir Ali", ["Bangladesh A", "Pakistan A"])
     assert (bangladesh["player_id"], bangladesh["team"]) == ("5791b840", "Bangladesh A")
     assert resolver.resolve("Yasir Ali", ["Spain"])["player_id"] == "79209272"
+
+
+def test_fixture_scoped_override_covers_verified_imran_fixtures_and_blocks_others():
+    resolver = PlayerResolver({
+        "Afghanistan A": [("Imran Mir", "16fb6e35", "2026-11-23", 10)],
+        "Abu Dhabi Knight Riders": [("Ibrar Ahmad", "aa47439d", "2026-11-29", 5)],
+        "Desert Vipers": [("Ishtiaq Ahmad", "056b433b", "2026-11-28", 5)],
+    })
+    dec1 = resolver.resolve("Imran", ["Gulf Giants"], match_date="2026-12-01",
+                            fixture_teams=["Gulf Giants", "Sharjah Warriorz"], scope_team="Gulf Giants")
+    assert (dec1["player_id"], dec1["name"], dec1["team"]) == ("16fb6e35", "Imran Mir", "Gulf Giants")
+    dec3 = resolver.resolve("Imran", ["Gulf Giants"], match_date="2026-12-03",
+                            fixture_teams=["Abu Dhabi Knight Riders", "Gulf Giants"], scope_team="Gulf Giants")
+    assert (dec3["player_id"], dec3["name"], dec3["team"]) == ("16fb6e35", "Imran Mir", "Gulf Giants")
+
+    # Match-wide markets without team scope must stay unresolved on Dec 1 and Dec 3
+    assert resolver.resolve("Imran", ["Gulf Giants", "Sharjah Warriorz"], match_date="2026-12-01",
+                            fixture_teams=["Gulf Giants", "Sharjah Warriorz"], scope_team=None) is None
+    assert resolver.resolve("Imran", ["Abu Dhabi Knight Riders", "Gulf Giants"], match_date="2026-12-03",
+                            fixture_teams=["Abu Dhabi Knight Riders", "Gulf Giants"], scope_team=None) is None
+    # Later/earlier fixtures and bare team lookups do NOT assume Imran -> Imran Mir
+    assert resolver.resolve("Imran", ["Gulf Giants"], match_date="2026-12-05",
+                            fixture_teams=["Abu Dhabi Knight Riders", "Gulf Giants"], scope_team="Gulf Giants") is None
+    assert resolver.resolve("Imran", ["Gulf Giants"], match_date="2026-11-28",
+                            fixture_teams=["Dubai Capitals", "Gulf Giants"], scope_team="Gulf Giants") is None
+    assert resolver.resolve("Imran", ["Afghanistan A"], match_date="2026-11-23",
+                            fixture_teams=["Afghanistan A", "Hong Kong"], scope_team="Afghanistan A") is None
+    assert resolver.resolve("Imran", ["Gulf Giants"]) is None
+
+    # I Ahmed on Dec 2 ADKR vs Desert Vipers (match-wide market, both Ibrar Ahmad & Ishtiaq Ahmad priced) stays unresolved
+    assert resolver.resolve("I Ahmed", ["Abu Dhabi Knight Riders", "Desert Vipers"], match_date="2026-12-02",
+                            fixture_teams=["Abu Dhabi Knight Riders", "Desert Vipers"], scope_team=None) is None
+
+
+def test_tazmin_brits_stays_separate_from_tiaan_brits_on_lions_roster():
+    resolver = PlayerResolver({
+        "Lions": [("Tiaan Brits", "bc041ce9", "2026-11-26", 1)],
+        "South Africa": [("T Brits", "06659caa", "2026-11-01", 140)],
+    })
+    assert resolver.resolve("Tazmin Brits", ["Lions", "Dolphins"])["player_id"] == "06659caa"
+    assert resolver.resolve("Tiaan Brits", ["Lions", "Dolphins"])["player_id"] == "bc041ce9"

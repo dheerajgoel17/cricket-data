@@ -117,7 +117,7 @@ def task_family(match_type: str) -> str | None:
 
 
 _COMPETITION_FAMILY = (
-    ("multi", r"ranji|duleep|irani|county|sheffield|plunket|four-day|first-class|championship-division|"
+    ("multi", r"ranji|duleep|irani|county|sheffield|plunket|four-day|4[- ]day|first-class|championship-division|"
               r"quaid|logan-cup|shield"),
     ("50", r"vijay-hazare|deodhar|one-day|ford-trophy|royal-london|metro-bank|marsh|jlt|list-a|"
            r"50-over|dolphins-?cup|cwc|world-cup-league"),
