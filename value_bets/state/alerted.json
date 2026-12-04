@@ -108,5 +108,10 @@
   "edge": 0.1217,
   "start_utc": "2026-12-05T08:20:00Z",
   "alerted_at": "2026-12-04T08:34:00.379697+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-04|batter_fours||Quinton de Kock under 4.5|4.5|under": {
+  "edge": 0.0904,
+  "start_utc": "2026-12-04T11:30:00Z",
+  "alerted_at": "2026-12-04T10:27:11.701417+00:00"
  }
 }

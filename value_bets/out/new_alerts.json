@@ -1,4 +1,66 @@
 {
- "generated_at_ist": "2026-12-04 15:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-04 15:54 IST",
+ "alerts": [
+  {
+   "event_key": "male|Bangladesh|South Africa|2026-12-04",
+   "match": "South Africa vs Bangladesh",
+   "start_utc": "2026-12-04T11:30:00Z",
+   "start_ist": "2026-12-04 17:00 IST",
+   "format": "ODI",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "M13710 batter_fours",
+   "team_scope": "",
+   "selection": "Quinton de Kock under 4.5",
+   "player_matched_as": "Quinton de Kock",
+   "player_id": "372455c4",
+   "player_team": "South Africa",
+   "stat": "fours",
+   "inn": 0,
+   "line": 4.5,
+   "side": "under",
+   "best_odds": 1.77,
+   "best_source": "feedj_d",
+   "effective_odds_after_commission": 1.77,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0997,
+   "implied_prob": 0.565,
+   "fair_odds": 1.623,
+   "fair_prob": 0.6161,
+   "model_prob": 0.6876,
+   "market_prob": 0.5575,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0904,
+   "edge_pct": 9.04,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 69% vs market 56% for under 4.5 fours; form 4.2 fours/inn recency-weighted ODI (n_eff 14.5; last 5: 5, 0, 0, 1, 8), bats in 96% of games played; at St George's Park, Gqeberha: 4 inns avg 4.2; vs Bangladesh: 8 inns avg 8.2; weather: rain chance up to 79%",
+   "notes": "2 market source(s) for fair price; model 0.688 vs market 0.558; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 79% rain chance, 0.9 mm forecast during the match - shortened match or void props possible",
+   "model_detail": {
+    "n_eff": 14.5,
+    "expected": 3.83,
+    "nb_alpha": 1.037,
+    "p_bats_or_bowls": 0.964,
+    "venue_matched": "st george s park",
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": true,
+   "weather": {
+    "rain_prob_max_pct": 79,
+    "rain_mm_in_window": 0.9,
+    "humidity_pct": 60,
+    "cloud_pct": 32,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "e853d27414aec73c",
+   "alert_key": "male|Bangladesh|South Africa|2026-12-04|batter_fours||Quinton de Kock under 4.5|4.5|under",
+   "alerted_at_ist": "2026-12-04 15:57 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
