@@ -1481,7 +1481,7 @@ export function fancyStanding(match, row) {
   const special = inningsRunsMarket(row.key);
   if (special) {
     const scored = inningsRunsStanding(match, row.team, row.inn || 1, special);
-    return scored ? { ...scored, verdict: lineVerdict(scored.v, row.line, scored.state) } : null;
+    return scored ? { ...scored, verdict: scored.state === "final" ? lineVerdict(scored.v, row.line, scored.state) : null } : null;
   }
   const v = liveMarket(match, row.key, row.team, row.inn || 0);
   if (v == null) return null;

@@ -1531,6 +1531,7 @@ test("fall-of-wicket standing uses the wicket's score and never the later inning
   const inning = { n: 2, team: "Bangladesh", runs: 34, wkts: 1, overs: 5.2 };
   const match = { status: "live", fmt: "ODI", innings: [inning], card: [] };
   assert.deepEqual(fancyStanding(match, row), { v: 34, state: "live", verdict: null });
+  assert.deepEqual(fancyStanding(match, { ...row, line: 32.5 }), { v: 34, state: "live", verdict: null });
   const second = { ...inning, runs: 45, wkts: 3, overs: 8.1 };
   const partial = { ...second, fow: [{ runs: 14 }, { runs: 45 }] };
   assert.equal(fancyStanding({ ...match, innings: [second], card: [partial] }, row), null);
@@ -1544,6 +1545,7 @@ test("single-over standing counts extras and waits for a confirmed complete over
   const inning = { n: 2, team: "Bangladesh", runs: 34, wkts: 1, overs: 5.2 };
   const match = { status: "live", fmt: "ODI", innings: [inning], overs: [{ n: 6, balls: ["4", "WD", "2"] }] };
   assert.deepEqual(fancyStanding(match, row), { v: 7, state: "live", verdict: null });
+  assert.deepEqual(fancyStanding(match, { ...row, line: 6.5 }), { v: 7, state: "live", verdict: null });
   const innings = [{ ...inning, overs: 6 }];
   const overs = [{ n: 6, balls: ["4", "WD", "2", "1LB", "0", "W", "2"] }];
   assert.deepEqual(fancyStanding({ ...match, innings, overs }, row), { v: 10, state: "final", verdict: "cleared" });

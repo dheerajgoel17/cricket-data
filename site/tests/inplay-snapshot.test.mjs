@@ -77,7 +77,7 @@ test("a refused save says what the key is and what Supabase answered, never the 
 
 const EXTRA = [{ home: "Bangladesh", away: "West Indies", league: "", kickoff: null, lines: [{ kind: "team_runs", team: "Bangladesh", inn: 1, line: 250.5, over: 1.9, under: 1.8, book: "BookK" }] }];
 
-test("the other books' file is read when it is there and is [] when unset, unreadable or not a list", () => {
+test("the live books' file is read when valid, empty when unset, and null when invalid", () => {
   assert.deepEqual(loadExtra("", () => { throw new Error("must not be read"); }), []);
   assert.deepEqual(loadExtra("x.json", () => JSON.stringify({ matches: EXTRA })), EXTRA);
   assert.deepEqual(loadExtra("x.json", () => { throw new Error("ENOENT"); }), null);
