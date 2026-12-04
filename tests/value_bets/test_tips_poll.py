@@ -178,3 +178,76 @@ def test_a_telegram_tipster_with_an_x_handle_keeps_the_channel_photo():
     post = {"source": "twitter", "ext_id": "x:9", "text": "AUS Backed @ 2.1", "posted_at": "2026-11-29T10:49:00Z", "announced_pick": pick}
     assert "avatar" not in _payload(both, **post)
     assert _payload(x_only, **post)["avatar"]
+
+
+def _holding_vet(monkeypatch, answers):
+    """A reader that holds a post for every False in ``answers`` (in call order) and lets it through on a True."""
+    from value_bets import tips_poll, tips_read
+
+    calls: list[str] = []
+    monkeypatch.setitem(tips_read._STATE, "held", [])
+    monkeypatch.setattr(tips_poll, "HOLD_GAP_S", 0)
+
+    def vet(rows, text, key, ext_id, *args, **kwargs):
+        calls.append(ext_id)
+        if answers[min(len(calls), len(answers)) - 1]:
+            return rows
+        tips_read._STATE["held"].append({"id": ext_id, "why": "the models disagree"})
+        return []
+
+    monkeypatch.setattr(tips_read, "vet", vet)
+    return calls
+
+
+_SA_POST = dict(ext_id="x:2128819417534648457", text="SA 10 Over Runs\n\n61 Yes ✅️\n\nAvailable at https://example.test",
+                source="twitter", posted_at="2026-12-04T11:51:15+00:00", url="https://x.com/TradeCric/status/2128819417534648457")
+_TC = {"tipster_key": "tc_edge", "name": "TC Edge"}
+
+
+def test_a_held_post_is_kept_and_released_when_the_readers_confirm_it_later(monkeypatch, capsys):
+    from value_bets import tips_poll
+
+    calls = _holding_vet(monkeypatch, [False, False, True])
+    assert tips_poll._announced_rows(_TC, **_SA_POST) == []  # held on the first read: the cursor moves on, nothing is sent
+    tips, state = tips_poll.collect([_TC], {})
+    assert tips == [] and [h["id"] for h in state["held"]] == [_SA_POST["ext_id"]] and state["held"][0]["tries"] == 1
+    tips, state = tips_poll.collect([_TC], state)  # second read: still held, still kept
+    assert tips == [] and state["held"][0]["tries"] == 2
+    tips, state = tips_poll.collect([_TC], state)  # third read: confirmed, sent with the post's own time and link
+    row, = tips
+    assert row["id"] == _SA_POST["ext_id"] and row["pick"]["market"] == "overs_10" and row["pick"]["line"] == 60.5
+    assert row["posted_at"] == _SA_POST["posted_at"] and row["url"] == _SA_POST["url"]
+    assert "held" not in state and calls == [_SA_POST["ext_id"]] * 3
+    err = capsys.readouterr().err
+    assert "HELD POST HELD tc_edge" in err and "HELD POST RELEASED tc_edge" in err
+
+
+def test_a_post_the_readers_keep_holding_is_given_up_loudly_and_remembered(monkeypatch, capsys):
+    from value_bets import tips_poll
+
+    _holding_vet(monkeypatch, [False])
+    monkeypatch.setattr(tips_poll, "HOLD_TRIES", 3)
+    assert tips_poll._announced_rows(_TC, **_SA_POST) == []
+    state: dict = {}
+    for _ in range(3):  # the hold, then two more reads
+        tips, state = tips_poll.collect([_TC], state)
+        assert tips == []
+    assert "held" not in state
+    gone, = state["held_dropped"]
+    assert gone["id"] == _SA_POST["ext_id"] and gone["tries"] == 3 and gone["text"].startswith("SA 10 Over Runs")
+    assert "HELD POST DROPPED tc_edge x:2128819417534648457" in capsys.readouterr().err
+
+
+def test_a_held_post_waits_for_its_turn_and_a_backfill_leaves_it_alone(monkeypatch):
+    from datetime import datetime, timezone
+
+    from value_bets import tips_poll
+
+    calls = _holding_vet(monkeypatch, [False, True])
+    monkeypatch.setattr(tips_poll, "HOLD_GAP_S", 240)
+    assert tips_poll._announced_rows(_TC, **_SA_POST) == []
+    tips, state = tips_poll.collect([_TC], {})
+    tips, state = tips_poll.collect([_TC], state)  # asked four minutes ago: not due yet
+    assert tips == [] and state["held"][0]["tries"] == 1 and len(calls) == 1
+    tips, again = tips_poll.collect([_TC], state, since=datetime(2026, 12, 1, tzinfo=timezone.utc))  # a replay does not read the saved holds
+    assert tips == [] and again["held"] == state["held"] and len(calls) == 1
