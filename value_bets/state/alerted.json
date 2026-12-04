@@ -1,59 +1,4 @@
 {
- "male|Bangladesh|South Africa|2026-12-04|bowler_milestone||Tanvir Islam 2+ yes|1.5|over": {
-  "edge": 0.1464,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-01T16:28:54.456941+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|bowler_wickets||Shoriful Islam over 1.5|1.5|over": {
-  "edge": 0.2368,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T19:33:32.251729+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|bowler_milestone||Shoriful Islam 2+ yes|1.5|over": {
-  "edge": 0.0585,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-01T16:28:54.456941+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|batter_fours||Najmul Hossain Shanto under 2.5|2.5|under": {
-  "edge": 0.1995,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T10:33:20.186196+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|bowler_wickets||Mohammad Shoriful Islam over 1.5|1.5|over": {
-  "edge": 0.2369,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T20:33:32.316430+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|batter_milestone||Quinton de Kock 50+ no|49.5|under": {
-  "edge": 0.0903,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T17:33:49.063807+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|batter_fours||Tristan Stubbs under 1.5|1.5|under": {
-  "edge": 0.0511,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-01T19:33:40.010916+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|batter_fours||Dewald Brevis under 1.5|1.5|under": {
-  "edge": 0.112,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T18:34:19.613311+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|batter_runs||Tony De Zorzi under 29.5|29.5|under": {
-  "edge": 0.0514,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-02T13:33:41.934540+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|batter_milestone||Towhid Hridoy 50+ no|49.5|under": {
-  "edge": 0.0513,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T06:33:21.916218+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|batter_fours||Tony de Zorzi under 2.5|2.5|under": {
-  "edge": 0.0806,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T10:33:20.186196+00:00"
- },
  "male|Desert Vipers|Sharjah Warriorz|2026-12-04|batter_fours||SO Hetmyer under 1.5|1.5|under": {
   "edge": 0.0905,
   "start_utc": "2026-12-04T14:30:00Z",
@@ -64,25 +9,10 @@
   "start_utc": "2026-12-04T14:30:00Z",
   "alerted_at": "2026-12-03T14:33:46.033908+00:00"
  },
- "male|Bangladesh|South Africa|2026-12-04|batter_sixes||Quinton de Kock under 0.5|0.5|under": {
-  "edge": 0.1103,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T15:33:52.557403+00:00"
- },
  "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_runs||Beth Mooney under 30.5|30.5|under": {
   "edge": 0.0519,
   "start_utc": "2026-12-05T08:20:00Z",
   "alerted_at": "2026-12-03T15:33:52.557403+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|batter_sixes||Dewald Brevis under 0.5|0.5|under": {
-  "edge": 0.0908,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T18:34:19.613311+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|bowler_wickets||Tanvir Islam over 1.5|1.5|over": {
-  "edge": 0.1275,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-03T21:34:07.012769+00:00"
  },
  "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-05|batter_sixes||Matthew Tromp under 0.5|0.5|under": {
   "edge": 0.2462,
@@ -108,10 +38,5 @@
   "edge": 0.1217,
   "start_utc": "2026-12-05T08:20:00Z",
   "alerted_at": "2026-12-04T08:34:00.379697+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-04|batter_fours||Quinton de Kock under 4.5|4.5|under": {
-  "edge": 0.0904,
-  "start_utc": "2026-12-04T11:30:00Z",
-  "alerted_at": "2026-12-04T10:27:11.701417+00:00"
  }
 }
