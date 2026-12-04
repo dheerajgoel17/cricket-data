@@ -1,72 +1,72 @@
 {
- "generated_at_utc": "2026-12-04T13:33:37Z",
- "generated_at_ist": "2026-12-04 19:03 IST",
- "runtime_secs": 160.3,
+ "generated_at_utc": "2026-12-04T14:30:54Z",
+ "generated_at_ist": "2026-12-04 20:00 IST",
+ "runtime_secs": 184.1,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-04",
-  "commit": "e9e101d7a2"
+  "commit": "9f21c2d8fe"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 1340,
-   "secs": 0.2
+   "rows": 1003,
+   "secs": 0.8
   },
   "feedg": {
    "status": "error",
    "reason": "HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
-   "secs": 1.8
+   "secs": 1.6
   },
   "smarkets": {
    "status": "ok",
-   "rows": 408,
-   "secs": 2.1
-  },
-  "feedl": {
-   "status": "ok",
-   "rows": 434,
-   "secs": 7.3,
-   "events": 14
+   "rows": 405,
+   "secs": 3.1
   },
   "feedk": {
    "status": "ok",
-   "rows": 126,
-   "secs": 8.7,
-   "events": 3
+   "rows": 94,
+   "secs": 6.0,
+   "events": 2
+  },
+  "feedl": {
+   "status": "ok",
+   "rows": 299,
+   "secs": 8.8,
+   "events": 14
   },
   "feedf": {
    "status": "ok",
-   "rows": 226,
-   "secs": 19.7,
-   "events": 3
+   "rows": 170,
+   "secs": 15.9,
+   "events": 2
   },
   "feede": {
    "status": "ok",
-   "rows": 210,
-   "secs": 30.9,
+   "rows": 202,
+   "secs": 32.2,
    "events": 12
   },
   "feedj": {
    "status": "ok",
-   "rows": 261,
-   "secs": 45.6,
+   "rows": 231,
+   "secs": 50.8,
    "events": 4
   },
   "feedh": {
    "status": "ok",
-   "rows": 795,
-   "secs": 90.7,
-   "events": 88
+   "rows": 724,
+   "secs": 99.4,
+   "events": 94
   },
   "feedi": {
    "status": "ok",
-   "rows": 811,
-   "secs": 124.4,
+   "rows": 839,
+   "secs": 153.5,
    "events": 32
   }
  },
- "snapshot": "odds_20261204T133337Z.jsonl.gz",
+ "snapshot": "odds_20261204T143054Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -148,153 +148,108 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 43,
-  "rows_in_window": 3878,
-  "selections_with_model": 1719,
-  "selections_with_market_fair": 2005,
-  "markets_in_window": 282,
-  "value_bets": 0,
+  "events_in_window": 42,
+  "rows_in_window": 3235,
+  "selections_with_model": 1341,
+  "selections_with_market_fair": 1470,
+  "markets_in_window": 220,
+  "value_bets": 4,
   "dropped_by_filter": {
-   "model_market_gap": 806,
-   "odds_range": 63,
-   "policy_max_odds": 4,
-   "model_only_no_market": 97,
-   "policy_min_edge": 2,
-   "market_disabled": 2,
+   "odds_range": 55,
+   "model_market_gap": 758,
+   "top_wide_book": 1,
+   "market_disabled": 3,
+   "model_only_no_market": 76,
    "rarely_selected": 1,
-   "model_disagrees": 10,
-   "small_sample": 2
+   "policy_max_odds": 1,
+   "model_disagrees": 8
   },
   "suspect_edges": 0,
   "innings_milestones_unmodelled": 110,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 501,
-    "mean_model_p": 0.052,
-    "mean_market_p": 0.059,
-    "mean_logit_diff_model_minus_market": 0.219,
-    "mean_abs_logit_diff": 0.92,
-    "corr": 0.681
+    "n_prices": 482,
+    "mean_model_p": 0.058,
+    "mean_market_p": 0.063,
+    "mean_logit_diff_model_minus_market": 0.266,
+    "mean_abs_logit_diff": 0.915,
+    "corr": 0.688
    },
    "top_bowler_team": {
-    "n_prices": 256,
-    "mean_model_p": 0.094,
-    "mean_market_p": 0.094,
-    "mean_logit_diff_model_minus_market": -0.061,
-    "mean_abs_logit_diff": 0.344,
-    "corr": 0.714
+    "n_prices": 214,
+    "mean_model_p": 0.105,
+    "mean_market_p": 0.103,
+    "mean_logit_diff_model_minus_market": -0.034,
+    "mean_abs_logit_diff": 0.303,
+    "corr": 0.764
    },
    "batter_runs": {
     "n_prices": 426,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.456,
-    "corr": 0.124
+    "mean_abs_logit_diff": 0.506,
+    "corr": 0.094
    },
    "batter_sixes": {
-    "n_prices": 80,
+    "n_prices": 67,
     "mean_model_p": 0.499,
-    "mean_market_p": 0.496,
-    "mean_logit_diff_model_minus_market": 0.013,
-    "mean_abs_logit_diff": 0.207,
-    "corr": 0.94
+    "mean_market_p": 0.497,
+    "mean_logit_diff_model_minus_market": 0.009,
+    "mean_abs_logit_diff": 0.196,
+    "corr": 0.971
    },
    "batter_fours": {
-    "n_prices": 80,
-    "mean_model_p": 0.494,
-    "mean_market_p": 0.499,
-    "mean_logit_diff_model_minus_market": -0.019,
-    "mean_abs_logit_diff": 0.28,
-    "corr": 0.465
+    "n_prices": 67,
+    "mean_model_p": 0.493,
+    "mean_market_p": 0.498,
+    "mean_logit_diff_model_minus_market": -0.02,
+    "mean_abs_logit_diff": 0.268,
+    "corr": 0.432
    },
    "bowler_wickets": {
-    "n_prices": 60,
+    "n_prices": 48,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.366,
-    "corr": 0.916
+    "mean_abs_logit_diff": 0.393,
+    "corr": 0.911
    },
    "batter_milestone": {
-    "n_prices": 490,
-    "mean_model_p": 0.434,
-    "mean_market_p": 0.454,
-    "mean_logit_diff_model_minus_market": -0.123,
-    "mean_abs_logit_diff": 0.598,
+    "n_prices": 392,
+    "mean_model_p": 0.445,
+    "mean_market_p": 0.464,
+    "mean_logit_diff_model_minus_market": -0.122,
+    "mean_abs_logit_diff": 0.72,
     "corr": 0.984
    },
    "bowler_milestone": {
-    "n_prices": 110,
-    "mean_model_p": 0.195,
-    "mean_market_p": 0.231,
-    "mean_logit_diff_model_minus_market": -0.382,
-    "mean_abs_logit_diff": 0.439,
-    "corr": 0.985
+    "n_prices": 80,
+    "mean_model_p": 0.19,
+    "mean_market_p": 0.229,
+    "mean_logit_diff_model_minus_market": -0.426,
+    "mean_abs_logit_diff": 0.476,
+    "corr": 0.984
    },
    "top_batter_match": {
-    "n_prices": 423,
-    "mean_model_p": 0.015,
-    "mean_market_p": 0.029,
-    "mean_logit_diff_model_minus_market": -0.402,
-    "mean_abs_logit_diff": 1.155,
-    "corr": 0.614
+    "n_prices": 340,
+    "mean_model_p": 0.016,
+    "mean_market_p": 0.03,
+    "mean_logit_diff_model_minus_market": -0.413,
+    "mean_abs_logit_diff": 1.16,
+    "corr": 0.601
    },
    "top_bowler_match": {
-    "n_prices": 325,
-    "mean_model_p": 0.043,
-    "mean_market_p": 0.04,
-    "mean_logit_diff_model_minus_market": -0.058,
-    "mean_abs_logit_diff": 1.631,
-    "corr": 0.06
+    "n_prices": 309,
+    "mean_model_p": 0.042,
+    "mean_market_p": 0.039,
+    "mean_logit_diff_model_minus_market": -0.066,
+    "mean_abs_logit_diff": 1.688,
+    "corr": 0.039
    }
   }
  },
  "events_in_window": [
-  {
-   "event": "male|Desert Vipers|Sharjah|2026-12-04",
-   "start_ist": "2026-12-04 19:30 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": [
-    "Desert Vipers",
-    "Sharjah"
-   ],
-   "sources": [
-    "feedl"
-   ]
-  },
-  {
-   "event": "male|Desert Vipers|Sharjah Warriorz|2026-12-04",
-   "start_ist": "2026-12-04 20:00 IST",
-   "format": "T20",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Desert Vipers",
-    "Sharjah Warriorz"
-   ],
-   "sources": [
-    "feedh_d",
-    "feedk_leoal",
-    "moviodds_bet365"
-   ]
-  },
-  {
-   "event": "male|Desert Vipers|Sharjah Warriors|2026-12-04",
-   "start_ist": "2026-12-04 20:00 IST",
-   "format": "T20",
-   "format_source": "name",
-   "teams_matched": [
-    "Desert Vipers",
-    "Sharjah Warriors"
-   ],
-   "sources": [
-    "feede_lb",
-    "feedf_p",
-    "feedj_d",
-    "smarkets"
-   ]
-  },
   {
    "event": "male|howick|ukzn|2026-12-04",
    "start_ist": "2026-12-04 20:30 IST",
@@ -570,6 +525,20 @@
    ]
   },
   {
+   "event": "male|Nepal A|Thailand|2026-12-05",
+   "start_ist": "2026-12-05 13:00 IST",
+   "format": "T20",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Nepal A",
+    "Thailand"
+   ],
+   "sources": [
+    "moviodds_bet365",
+    "smarkets"
+   ]
+  },
+  {
    "event": "male|Matabeleland Tuskers|Mid West Rhinos|2026-12-05",
    "start_ist": "2026-12-05 13:00 IST",
    "format": "ODI",
@@ -581,19 +550,6 @@
    "sources": [
     "feedh_d",
     "feedl",
-    "smarkets"
-   ]
-  },
-  {
-   "event": "male|Nepal A|Thailand|2026-12-05",
-   "start_ist": "2026-12-05 13:00 IST",
-   "format": "T20",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Nepal A",
-    "Thailand"
-   ],
-   "sources": [
     "smarkets"
    ]
   },
@@ -683,19 +639,6 @@
    ]
   },
   {
-   "event": "male|Garden Route Badgers|Warriors|2026-12-05",
-   "start_ist": "2026-12-05 13:30 IST",
-   "format": "T20",
-   "format_source": "last-meeting",
-   "teams_matched": [
-    "Garden Route Badgers",
-    "Warriors"
-   ],
-   "sources": [
-    "feedh_d"
-   ]
-  },
-  {
    "event": "male|Titans|Western Province|2026-12-05",
    "start_ist": "2026-12-05 13:30 IST",
    "format": "T20",
@@ -703,6 +646,19 @@
    "teams_matched": [
     "Titans",
     "Western Province"
+   ],
+   "sources": [
+    "feedh_d"
+   ]
+  },
+  {
+   "event": "male|Garden Route Badgers|Warriors|2026-12-05",
+   "start_ist": "2026-12-05 13:30 IST",
+   "format": "T20",
+   "format_source": "last-meeting",
+   "teams_matched": [
+    "Garden Route Badgers",
+    "Warriors"
    ],
    "sources": [
     "feedh_d"
@@ -720,6 +676,7 @@
    "sources": [
     "feede_lb",
     "feedi_d",
+    "feedj_d",
     "feedk_leoal",
     "moviodds_bet365",
     "smarkets"
@@ -791,6 +748,20 @@
    ]
   },
   {
+   "event": "male|Nepal|Uganda|2026-12-06",
+   "start_ist": "2026-12-06 08:45 IST",
+   "format": "ODI",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Nepal",
+    "Uganda"
+   ],
+   "sources": [
+    "feedh_d",
+    "smarkets"
+   ]
+  },
+  {
    "event": "female|England U19-Women|India U19-Women|2026-12-06",
    "start_ist": "2026-12-06 13:00 IST",
    "format": "T20",
@@ -817,6 +788,22 @@
    ]
   },
   {
+   "event": "male|Andhra|Baroda|2026-12-06",
+   "start_ist": "2026-12-06 16:30 IST",
+   "format": "T20",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Andhra",
+    "Baroda"
+   ],
+   "sources": [
+    "feede_lb",
+    "feedh_d",
+    "feedi_d",
+    "smarkets"
+   ]
+  },
+  {
    "event": "male|Australia|New Zealand|2026-12-09",
    "start_ist": "2026-12-09 07:50 IST",
    "format": "MULTI",
@@ -834,12 +821,244 @@
    ]
   }
  ],
- "value_bets": [],
+ "value_bets": [
+  {
+   "event_key": "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05",
+   "match": "Sydney Sixers (W) vs Perth Scorchers (W)",
+   "start_utc": "2026-12-05T08:20:00Z",
+   "start_ist": "2026-12-05 13:50 IST",
+   "format": "T20",
+   "gender": "female",
+   "market_type": "batter_fours",
+   "market": "Batter Total Match Fours",
+   "team_scope": "",
+   "selection": "AK Gardner under 2.5",
+   "player_matched_as": "A Gardner",
+   "player_id": "bc969efb",
+   "player_team": "Sydney Sixers Women",
+   "stat": "fours",
+   "inn": 0,
+   "line": 2.5,
+   "side": "under",
+   "best_odds": 2.2,
+   "best_source": "moviodds_bet365",
+   "effective_odds_after_commission": 2.2,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0736,
+   "implied_prob": 0.4545,
+   "fair_odds": 1.944,
+   "fair_prob": 0.5145,
+   "model_prob": 0.595,
+   "market_prob": 0.4487,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.1319,
+   "edge_pct": 13.19,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 59% vs market 45% for under 2.5 fours; form 2.3 fours/inn recency-weighted T20 (n_eff 71.6; last 5: 4, 0, 3, 1, 5), bats in 91% of games played; at North Sydney Oval: 43 inns avg 2.4; context adj: venue environment +15%, at this venue +2%, team H2H context +2%; weather: high humidity 82%",
+   "notes": "3 market source(s) for fair price; model 0.595 vs market 0.449; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting",
+   "model_detail": {
+    "n_eff": 71.6,
+    "expected": 2.81,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.906,
+    "venue_matched": "north sydney oval",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "ven_fours",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 82,
+    "cloud_pct": 4,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05",
+   "match": "Sydney Sixers (Women) vs Perth Scorchers (Women)",
+   "start_utc": "2026-12-05T08:20:00Z",
+   "start_ist": "2026-12-05 13:50 IST",
+   "format": "T20",
+   "gender": "female",
+   "market_type": "batter_fours",
+   "market": "G9182 batter_fours",
+   "team_scope": "",
+   "selection": "Ashleigh Gardner under 2.5",
+   "player_matched_as": "A Gardner",
+   "player_id": "bc969efb",
+   "player_team": "Sydney Sixers Women",
+   "stat": "fours",
+   "inn": 0,
+   "line": 2.5,
+   "side": "under",
+   "best_odds": 2.2,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 2.2,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0737,
+   "implied_prob": 0.4545,
+   "fair_odds": 1.944,
+   "fair_prob": 0.5145,
+   "model_prob": 0.595,
+   "market_prob": 0.4487,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.1319,
+   "edge_pct": 13.19,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 59% vs market 45% for under 2.5 fours; form 2.3 fours/inn recency-weighted T20 (n_eff 71.6; last 5: 4, 0, 3, 1, 5), bats in 91% of games played; at North Sydney Oval: 43 inns avg 2.4; context adj: venue environment +15%, at this venue +2%, team H2H context +2%; weather: high humidity 82%",
+   "notes": "3 market source(s) for fair price; model 0.595 vs market 0.449; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 71.6,
+    "expected": 2.81,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.906,
+    "venue_matched": "north sydney oval",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "ven_fours",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 82,
+    "cloud_pct": 4,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05",
+   "match": "Sydney Sixers (W) vs Perth Scorchers (W)",
+   "start_utc": "2026-12-05T08:20:00Z",
+   "start_ist": "2026-12-05 13:50 IST",
+   "format": "T20",
+   "gender": "female",
+   "market_type": "batter_sixes",
+   "market": "Batsman Total Match Sixes",
+   "team_scope": "",
+   "selection": "AK Gardner under 0.5",
+   "player_matched_as": "A Gardner",
+   "player_id": "bc969efb",
+   "player_team": "Sydney Sixers Women",
+   "stat": "sixes",
+   "inn": 0,
+   "line": 0.5,
+   "side": "under",
+   "best_odds": 2.375,
+   "best_source": "moviodds_bet365",
+   "effective_odds_after_commission": 2.375,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0732,
+   "implied_prob": 0.4211,
+   "fair_odds": 2.117,
+   "fair_prob": 0.4723,
+   "model_prob": 0.5293,
+   "market_prob": 0.4256,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.1217,
+   "edge_pct": 12.17,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 53% vs market 43% for under 0.5 sixes; form 0.9 sixes/inn recency-weighted T20 (n_eff 71.6; last 5: 5, 0, 0, 0, 4), bats in 91% of games played; at North Sydney Oval: 43 inns avg 1.2; context adj: venue environment +67%; weather: high humidity 82%",
+   "notes": "3 market source(s) for fair price; model 0.529 vs market 0.426; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting",
+   "model_detail": {
+    "n_eff": 71.6,
+    "expected": 1.08,
+    "nb_alpha": 1.536,
+    "p_bats_or_bowls": 0.906,
+    "venue_matched": "north sydney oval",
+    "context_terms": [
+     "env_sixes",
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 82,
+    "cloud_pct": 4,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05",
+   "match": "Sydney Sixers (Women) vs Perth Scorchers (Women)",
+   "start_utc": "2026-12-05T08:20:00Z",
+   "start_ist": "2026-12-05 13:50 IST",
+   "format": "T20",
+   "gender": "female",
+   "market_type": "batter_sixes",
+   "market": "G9181 batter_sixes",
+   "team_scope": "",
+   "selection": "Ashleigh Gardner under 0.5",
+   "player_matched_as": "A Gardner",
+   "player_id": "bc969efb",
+   "player_team": "Sydney Sixers Women",
+   "stat": "sixes",
+   "inn": 0,
+   "line": 0.5,
+   "side": "under",
+   "best_odds": 2.375,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 2.375,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0734,
+   "implied_prob": 0.4211,
+   "fair_odds": 2.117,
+   "fair_prob": 0.4723,
+   "model_prob": 0.5293,
+   "market_prob": 0.4257,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.1217,
+   "edge_pct": 12.17,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 53% vs market 43% for under 0.5 sixes; form 0.9 sixes/inn recency-weighted T20 (n_eff 71.6; last 5: 5, 0, 0, 0, 4), bats in 91% of games played; at North Sydney Oval: 43 inns avg 1.2; context adj: venue environment +67%; weather: high humidity 82%",
+   "notes": "3 market source(s) for fair price; model 0.529 vs market 0.426; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 71.6,
+    "expected": 1.08,
+    "nb_alpha": 1.536,
+    "p_bats_or_bowls": 0.906,
+    "venue_matched": "north sydney oval",
+    "context_terms": [
+     "env_sixes",
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 82,
+    "cloud_pct": 4,
+    "source": "Open-Meteo forecast"
+   }
+  }
+ ],
  "suspect_not_alerted": [],
  "unmatched_teams": [
   "Garden Route Badgers (W) (female)",
   "Garden Route Badgers (female)",
-  "Haryana Warriors (male)",
   "Howick (male)",
   "Howick Cc (male)",
   "MCC (male)",
@@ -862,7 +1081,7 @@
  "unmatched_players_in_window": [
   "A Athanaze",
   "A Capsey",
-  "A Selvaraj",
+  "Abhishesh Gautam",
   "Adrian Mupembe",
   "Aftab Alam",
   "Ali Aqil,Ahsan",
@@ -886,21 +1105,14 @@
   "Dylan Nzvenga",
   "E Hunter",
   "Elsa Hunter",
-  "F Malik",
-  "Fareed Ahmad",
-  "G Dockrell",
-  "G Linde",
   "G Lyons",
   "Grace Lyons",
   "Gurbaz",
   "Hannah Baker",
   "Harshit Choudhary",
-  "Hetmyer",
-  "I Ahmed",
   "I Khan",
   "I Mir",
   "Imran Mir",
-  "J Rew",
   "Jana Nell",
   "Jayden Seales",
   "Jemma Botha",
@@ -908,12 +1120,9 @@
   "Jodi Grewcock",
   "Jodie Grewcock",
   "Karnav Rathod",
-  "Kusal Mendis",
   "Lara Goodall",
   "M Bhavsar",
   "M Friday",
-  "M Nabi",
-  "MJ Siddique",
   "Mackeon",
   "Manson Chikowero",
   "Mgcini Dube",
@@ -924,19 +1133,14 @@
   "Moeen",
   "Monica Chhelaram Patel",
   "Monica Patel",
-  "N Aziz",
   "Nakul Yadav",
-  "Nangeyalia Khan",
   "Palesa Mapoo",
-  "PaulIan Walter",
   "Priya Punia",
-  "R Gleeson",
   "Romaine Morrison",
-  "S Ashraf",
   "S Ranjane",
   "Sanika Chalke",
+  "Sarvesh Patil",
   "Saurav Dihingia",
-  "Seifert",
   "Tafadzwa Mahachi",
   "Talent Dzikiti",
   "Tanatswa Bechani",
@@ -945,74 +1149,14 @@
   "Tebogo Macheke",
   "Terrence Makoroma",
   "Tillakaratne Dilshan",
-  "Tim Seifert",
   "Tinotenda TinasheMaphosa",
-  "Tom Banton",
   "Verunissa Reddy",
   "Victor Chirwa",
   "Vignesh Reddy",
-  "Vince",
-  "W Salamkheil",
   "Wasim Haque",
-  "Yash Bhagat",
-  "van Beek,Logan"
+  "Yash Bhagat"
  ],
  "unmatched_players_detail": {
-  "Nangeyalia Khan": [
-   {
-    "match": "Desert Vipers vs Sharjah Warriorz",
-    "competition": "International League T20",
-    "start": "2026-12-04T14:30:00Z"
-   },
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "N Aziz": [
-   {
-    "match": "Desert Vipers vs Sharjah Warriorz",
-    "competition": "International League T20",
-    "start": "2026-12-04T14:30:00Z"
-   }
-  ],
-  "G Dockrell": [
-   {
-    "match": "Desert Vipers vs Sharjah Warriorz",
-    "competition": "International League T20",
-    "start": "2026-12-04T14:30:00Z"
-   },
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "F Malik": [
-   {
-    "match": "Desert Vipers vs Sharjah Warriorz",
-    "competition": "International League T20",
-    "start": "2026-12-04T14:30:00Z"
-   },
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "MJ Siddique": [
-   {
-    "match": "Desert Vipers vs Sharjah Warriorz",
-    "competition": "International League T20",
-    "start": "2026-12-04T14:30:00Z"
-   },
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
   "A Capsey": [
    {
     "match": "Sydney Sixers (W) vs Perth Scorchers (W)",
@@ -1077,47 +1221,6 @@
     "match": "Abu Dhabi Knight Riders vs Gulf Giants",
     "competition": "International League T20",
     "start": "2026-12-05T14:30:00Z"
-   }
-  ],
-  "Kusal Mendis": [
-   {
-    "match": "Sharjah Warriors vs Desert Vipers",
-    "competition": "international-league-t20",
-    "start": "2026-12-04T14:30:00Z"
-   },
-   {
-    "match": "Sharjah Warriorz vs Desert Vipers",
-    "competition": " /  / ",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "Tim Seifert": [
-   {
-    "match": "Sharjah Warriors vs Desert Vipers",
-    "competition": "international-league-t20",
-    "start": "2026-12-04T14:30:00Z"
-   },
-   {
-    "match": "Desert Vipers vs Sharjah Warriors",
-    "competition": "International League T20",
-    "start": "2026-12-04T14:30:00Z"
-   }
-  ],
-  "Elsa Hunter": [
-   {
-    "match": "Sydney Sixers (W) vs Perth Scorchers (W)",
-    "competition": "big-bash-league-women",
-    "start": "2026-12-05T08:20:00Z"
-   },
-   {
-    "match": "Sydney Sixers W vs Perth Scorchers W",
-    "competition": "WBBL",
-    "start": "2026-12-05T08:20:00Z"
-   },
-   {
-    "match": "Sydney Sixers vs Perth Scorchers",
-    "competition": "WBBL",
-    "start": "2026-12-05T08:20:00Z"
    }
   ],
   "Brandon Mavuta": [
@@ -1312,6 +1415,30 @@
     "start": "2026-12-05T07:30:00Z"
    }
   ],
+  "Elsa Hunter": [
+   {
+    "match": "Sydney Sixers (W) vs Perth Scorchers (W)",
+    "competition": "big-bash-league-women",
+    "start": "2026-12-05T08:20:00Z"
+   },
+   {
+    "match": "Sydney Sixers W vs Perth Scorchers W",
+    "competition": "WBBL",
+    "start": "2026-12-05T08:20:00Z"
+   },
+   {
+    "match": "Sydney Sixers vs Perth Scorchers",
+    "competition": "WBBL",
+    "start": "2026-12-05T08:20:00Z"
+   }
+  ],
+  "Alick Athanaze": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
+    "competition": "international-league-t20",
+    "start": "2026-12-05T14:30:00Z"
+   }
+  ],
   "Hannah Baker": [
    {
     "match": "India A (W) vs England A (W)",
@@ -1387,81 +1514,18 @@
     "start": "2026-12-05T12:30:00Z"
    }
   ],
-  "Alick Athanaze": [
+  "Abhishesh Gautam": [
    {
-    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
-    "competition": "international-league-t20",
-    "start": "2026-12-05T14:30:00Z"
+    "match": "Nepal vs Uganda",
+    "competition": "icc-odi-world-cup-qualifier",
+    "start": "2026-12-06T03:15:00Z"
    }
   ],
-  "A Selvaraj": [
+  "Sarvesh Patil": [
    {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "I Ahmed": [
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "W Salamkheil": [
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "R Gleeson": [
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "G Linde": [
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "S Ashraf": [
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "M Nabi": [
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "J Rew": [
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "PaulIan Walter": [
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "van Beek,Logan": [
-   {
-    "match": "Sharjah vs Desert Vipers",
-    "competition": "",
-    "start": "2026-12-04T14:00:00Z"
+    "match": "Nepal vs Uganda",
+    "competition": "icc-odi-world-cup-qualifier",
+    "start": "2026-12-06T03:15:00Z"
    }
   ],
   "M Friday": [
@@ -1471,14 +1535,14 @@
     "start": "2026-12-05T08:20:00Z"
    }
   ],
-  "Tinotenda TinasheMaphosa": [
+  "Ali Aqil,Ahsan": [
    {
     "match": "Matabeleland Tuskers vs Mid West Rhinos",
     "competition": "",
     "start": "2026-12-05T07:30:00Z"
    }
   ],
-  "Ali Aqil,Ahsan": [
+  "Tinotenda TinasheMaphosa": [
    {
     "match": "Matabeleland Tuskers vs Mid West Rhinos",
     "competition": "",
@@ -1649,18 +1713,16 @@
     "start": "2026-12-05T08:00:00Z"
    }
   ],
-  "Fareed Ahmad": [
+  "Grace Lyons": [
    {
-    "match": "Desert Vipers vs Sharjah Warriors",
-    "competition": "International League T20",
-    "start": "2026-12-04T14:30:00Z"
-   }
-  ],
-  "Tom Banton": [
+    "match": "Sydney Sixers vs Perth Scorchers",
+    "competition": "Big Bash League, Women",
+    "start": "2026-12-05T08:20:00Z"
+   },
    {
-    "match": "Desert Vipers vs Sharjah Warriors",
-    "competition": "International League T20",
-    "start": "2026-12-04T14:30:00Z"
+    "match": "Sydney Sixers (Women) vs Perth Scorchers (Women)",
+    "competition": "Big Bash League. Women",
+    "start": "2026-12-05T08:20:00Z"
    }
   ],
   "Aftab Alam": [
@@ -1696,27 +1758,6 @@
     "match": "Sydney Sixers vs Perth Scorchers",
     "competition": " /  / ",
     "start": "2026-12-05T08:20:00Z"
-   }
-  ],
-  "Hetmyer": [
-   {
-    "match": "Sharjah Warriorz vs Desert Vipers",
-    "competition": " /  / ",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "Seifert": [
-   {
-    "match": "Sharjah Warriorz vs Desert Vipers",
-    "competition": " /  / ",
-    "start": "2026-12-04T14:00:00Z"
-   }
-  ],
-  "Vince": [
-   {
-    "match": "Sharjah Warriorz vs Desert Vipers",
-    "competition": " /  / ",
-    "start": "2026-12-04T14:00:00Z"
    }
   ],
   "Moeen": [
@@ -1843,13 +1884,6 @@
     "match": "Abu Dhabi Knight Riders vs Gulf Giants",
     "competition": "UAE. International League T20",
     "start": "2026-12-05T14:30:00Z"
-   }
-  ],
-  "Grace Lyons": [
-   {
-    "match": "Sydney Sixers (Women) vs Perth Scorchers (Women)",
-    "competition": "Big Bash League. Women",
-    "start": "2026-12-05T08:20:00Z"
    }
   ],
   "Anne Bosch": [
@@ -2004,30 +2038,27 @@
   }
  },
  "log": [
-  "[19:03 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[19:03 IST] history: 24437 matches, last 2026-12-04, players 441716",
-  "[19:05 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1340, 'secs': 0.2}",
-  "[19:05 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.8}",
-  "[19:05 IST] source smarkets: {'status': 'ok', 'rows': 408, 'secs': 2.1}",
-  "[19:05 IST] source feedl: {'status': 'ok', 'rows': 434, 'secs': 7.3, 'events': 14}",
-  "[19:05 IST] source feedk: {'status': 'ok', 'rows': 126, 'secs': 8.7, 'events': 3}",
-  "[19:05 IST] source feedf: {'status': 'ok', 'rows': 226, 'secs': 19.7, 'events': 3}",
-  "[19:05 IST] source feede: {'status': 'ok', 'rows': 210, 'secs': 30.9, 'events': 12}",
-  "[19:05 IST] source feedj: {'status': 'ok', 'rows': 261, 'secs': 45.6, 'events': 4}",
-  "[19:05 IST] source feedh: {'status': 'ok', 'rows': 795, 'secs': 90.7, 'events': 88}",
-  "[19:05 IST] source feedi: {'status': 'ok', 'rows': 811, 'secs': 124.4, 'events': 32}",
-  "[19:06 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[19:06 IST] 71 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[19:06 IST] 196 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[19:06 IST] 110 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[19:06 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
-  "[19:06 IST] name map: Sharjah Warriors vs Desert Vipers -> Sharjah Warriorz vs Desert Vipers (2026-12-04T14:30:00Z)",
-  "[19:06 IST] name map: Desert Vipers vs Sharjah Warriors -> Desert Vipers vs Sharjah Warriorz (2026-12-04T14:30:00Z)",
-  "[19:06 IST] name map: Sharjah vs Desert Vipers -> Sharjah Warriorz vs Desert Vipers (2026-12-04T14:00:00Z)",
-  "[19:06 IST] book lines: 400 player lines from 8 source(s)",
-  "[19:06 IST] 172 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[19:06 IST] weather: forecasts for 7 events, 0 failed",
-  "[19:06 IST] prop model: 1021 prop selections modelled, 373 milestone ladder prices anchored to O/U",
-  "[19:06 IST] ledger upsert model: {'upserted': 0, 'skipped_settled': 0}"
+  "[20:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[20:01 IST] history: 24438 matches, last 2026-12-04, players 441739",
+  "[20:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 1003, 'secs': 0.8}",
+  "[20:03 IST] source feedg: {'status': 'error', 'reason': 'HTTPError: HTTP Error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}', 'secs': 1.6}",
+  "[20:03 IST] source smarkets: {'status': 'ok', 'rows': 405, 'secs': 3.1}",
+  "[20:03 IST] source feedk: {'status': 'ok', 'rows': 94, 'secs': 6.0, 'events': 2}",
+  "[20:03 IST] source feedl: {'status': 'ok', 'rows': 299, 'secs': 8.8, 'events': 14}",
+  "[20:03 IST] source feedf: {'status': 'ok', 'rows': 170, 'secs': 15.9, 'events': 2}",
+  "[20:03 IST] source feede: {'status': 'ok', 'rows': 202, 'secs': 32.2, 'events': 12}",
+  "[20:03 IST] source feedj: {'status': 'ok', 'rows': 231, 'secs': 50.8, 'events': 4}",
+  "[20:03 IST] source feedh: {'status': 'ok', 'rows': 724, 'secs': 99.4, 'events': 94}",
+  "[20:03 IST] source feedi: {'status': 'ok', 'rows': 839, 'secs': 153.5, 'events': 32}",
+  "[20:03 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[20:03 IST] 55 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[20:03 IST] 196 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[20:03 IST] 110 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[20:03 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
+  "[20:03 IST] book lines: 325 player lines from 8 source(s)",
+  "[20:03 IST] 172 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[20:03 IST] weather: forecasts for 8 events, 0 failed",
+  "[20:03 IST] prop model: 823 prop selections modelled, 269 milestone ladder prices anchored to O/U",
+  "[20:03 IST] ledger upsert model: {'upserted': 4, 'skipped_settled': 0}"
  ]
 }
