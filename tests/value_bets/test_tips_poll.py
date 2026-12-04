@@ -251,3 +251,19 @@ def test_a_held_post_waits_for_its_turn_and_a_backfill_leaves_it_alone(monkeypat
     assert tips == [] and state["held"][0]["tries"] == 1 and len(calls) == 1
     tips, again = tips_poll.collect([_TC], state, since=datetime(2026, 12, 1, tzinfo=timezone.utc))  # a replay does not read the saved holds
     assert tips == [] and again["held"] == state["held"] and len(calls) == 1
+
+
+def test_explain_says_what_the_poller_made_of_each_post(monkeypatch):
+    from value_bets import tips_poll
+
+    log: list[dict] = []
+    monkeypatch.setattr(tips_poll, "EXPLAIN", log)
+    tc = {"tipster_key": "tc_edge", "name": "TC Edge"}
+    base = dict(source="twitter", posted_at="2026-12-04T11:51:15+00:00")
+    assert tips_poll._announced_rows(tc, ext_id="x:1", text="SA 10 Over Runs\n\n61 Yes ✅️\n\nAvailable at https://example.test", **base)
+    assert tips_poll._announced_rows(tc, ext_id="x:2", text="Easy✅", **base) == []
+    assert tips_poll._announced_rows(tc, ext_id="x:3", text="Winner From Perth 😍✅🏆\n\nPerth Fall Of 1st 5 Wickets Over 88.5 @ 1.90", **base) == []
+    bet, chatter, recap = log
+    assert bet["id"] == "x:1" and bet["rules"] == bet["sent"] and "overs_10" in bet["sent"][0] and "60.5" in bet["sent"][0] and not bet["held"]
+    assert chatter["rules"] == ["none: no bet in it"] and chatter["sent"] == []
+    assert recap["rules"][0].startswith("none: recap")
