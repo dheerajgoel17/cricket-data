@@ -39,6 +39,9 @@ _TO_SCORE = re.compile(
     r"^(?:backed|laid)\s+(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+to\s+score\s+(?P<line>\d+(?:\.\d+)?)\s+"
     r"(?P<side>yes|not|no|over|under)\s+in\s+(?P<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])", re.I,
 )
+_SESSION_FIRST = re.compile(  # "6 OVER AUS 60 RUNS YES KARO", "6 Over 44 YES": the session first, then the side and its line
+    r"^(?P<overs>\d{1,2})\s*overs?\s+(?:(?P<team>[A-Za-z][A-Za-z .&'-]{0,30}?)\s+)?(?P<line>\d+(?:\.\d+)?)\s*(?:runs?\s+)?(?P<side>yes|not|no|over|under)\b", re.I,
+)
 _MATCH_TOTAL = re.compile(
     r"\btotal\s+(?:match\s+)?(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|six\s+hitters|dismissals|overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
@@ -95,6 +98,17 @@ _BOWLER_DOTS = re.compile(
 )
 _FIXTURE_NOISE = re.compile(r"\s+(?:live|don|play|playing|taking|let|match|test|starts?|asia|ilt20|smat|stake|very|take|hope|tough|good|everyone|available|bet|better|plenty|syad|syed|no)\b.*$|\s+\d.*$", re.I)
 _SERIES_TAIL = re.compile(r"\s+(?:\d+(?:st|nd|rd|th)\s+)?(?:odi|t20i?|test|match)\b.*$", re.I)
+_SITE = r"(?:https?://)?[\w-]+(?:\.[\w-]+)*\.(?:com|net|pro|in|co|io|org|app)\b\S*"
+
+
+def _fixture_vs(text: str, raw: str):
+    """The match of ``_VS`` that names the fixture. A line that is only the fixture ("AUS VS ENG" under "TOMMOROW MATCH") is read alone, so the
+    lines around it never become part of a side; otherwise the whole post, as before."""
+    for line in (text or "").splitlines():
+        line = re.sub(r"^[^A-Za-z0-9]+", "", re.sub(_SITE, " ", line)).strip()
+        if line and (header := _VS.fullmatch(line)):
+            return header
+    return _VS.search(re.sub(_SITE, " ", raw))
 _WINNER = re.compile(
     r"^(?P<sel>draw|(?!(?:will|i|we|you|may|might|should|would)\b)[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)\s+(?P<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*"
     r"(?:(?:@|at\b)\s*)?(?P<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])", re.I,
@@ -339,7 +353,7 @@ def match_sides(text: str) -> dict[str, str]:
     raw = re.sub(r"\s+", " ", (text or "").strip())
     raw = _FILLER.sub("", re.sub(r"^[^A-Za-z0-9]+", "", raw))
     bits: dict[str, str] = {}
-    if vs := _VS.search(re.sub(r"(?:https?://)?[\w-]+(?:\.[\w-]+)*\.(?:com|net|pro|in|co|io|org|app)\b\S*", " ", raw)):
+    if vs := _fixture_vs(text, raw):
         a, b = _clean(vs.group(1)), _clean(_SERIES_TAIL.sub("", vs.group(2)))
         if len(a) > 28 or len(b) > 28 or _FIXTURE_NOISE.search(a) or _FIXTURE_NOISE.search(b):
             a = re.split(r"\b(?:under|over|bet|live|yes|not)\b|\b\d+(?:\.\d+)?\b", a, flags=re.I)[-1].strip()
@@ -358,7 +372,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     raw = _FILLER.sub("", raw)  # "Same bet Total fours under 54.5": the bet is what follows
     if not raw:
         return None
-    vs = _VS.search(re.sub(r"(?:https?://)?[\w-]+(?:\.[\w-]+)*\.(?:com|net|pro|in|co|io|org|app)\b\S*", " ", raw))  # "Available at zircon7.com NZ🆚IND": the site is not a side
+    vs = _fixture_vs(text, raw)  # "Available at zircon7.com NZ🆚IND": the site is not a side
     match_bits: dict[str, str] = {}
     if vs:
         a, b = _clean(vs.group(1)), _clean(_SERIES_TAIL.sub("", vs.group(2)))
@@ -448,6 +462,11 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": _clean(scored["team"]), "market": f"overs_{int(scored['overs'])}",
                 "inn": 0, "side": "over" if side in ("yes", "over") else "under",
                 "line": _half(side, float(scored["line"])), **stake_bits, **match_bits}
+    session = next((m for ln in lines if (m := _SESSION_FIRST.match(ln))), None)
+    if not pick and session and 1 <= int(session["overs"]) <= 50 and session["team"] and not re.fullmatch(r"(?:runs?|total|score)", session["team"].strip(), re.I):
+        side = session["side"].lower()  # a session line with no team named stays unread: no side to grade it on
+        pick = {"kind": "fancy", "team": _clean(session["team"]), "market": f"overs_{int(session['overs'])}", "inn": 0,
+                "side": "over" if side in ("yes", "over") else "under", "line": _half(side, float(session["line"])), **stake_bits, **match_bits}
     won = _WINNER.match(first) or _WINNER_PREFIX.match(first)
     if not pick and won and not re.search(r"\b(?:to\s+score|total|runs?|overs?)\b", first, re.I):
         back = won["act"].lower().startswith("back")

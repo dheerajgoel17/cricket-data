@@ -72,9 +72,17 @@ def validate(text: str, ai: dict[str, Any]) -> dict[str, Any] | None:
     inn = int(ai.get("innings") or 0)
     if inn not in (0, 1, 2) or (overs and not re.search(rf"\b{overs}\s*(?:over|ov)", flat, re.I)):
         return None
-    exchange = re.search(rf"(?<![\d.]){re.escape(line)}\s*(?:yes|no|not)\b|\b(?:yes|no|not)\s+{re.escape(line)}(?![\d])", flat, re.I)
+    exchange = re.search(rf"(?<![\d.]){re.escape(line)}\s*(?:runs?\s+)?(?:yes|no|not)\b|\b(?:yes|no|not)\s+{re.escape(line)}(?![\d])", flat, re.I)
     value = float(line) - 0.5 if exchange and float(line) == int(float(line)) else float(line)  # exchange Yes/No at N is a half-point line
     base = {"intent": "tip", "side": side, "line": value, "action": "back", "units": 1.0, "via": "ai"}
+    scope = re.search(r"(?<![\d.])(\d{1,2})\s*(?:overs?|ov)\b", flat, re.I)
+    if market in ("team_total_runs", "team_total_fours", "team_total_sixes") and not overs and scope and 1 <= int(scope[1]) <= 50:
+        # "6 OVER AUS 60 RUNS YES" names a session, not the whole innings: grading it on the final total would be wrong.
+        if market != "team_total_runs" or re.fullmatch(r"\d+\s*overs?", subject, re.I):
+            return None
+        market, overs = "session_runs", int(scope[1])
+    elif market == "session_runs" and re.fullmatch(r"\d+\s*overs?", subject, re.I):
+        return None  # the "team" is the session itself: no side named, so nothing to grade on
     if market == "player_stat":
         stat = ai.get("stat")
         return None if stat not in STATS else {**base, "kind": "prop", "player_name": subject, "stat": stat}

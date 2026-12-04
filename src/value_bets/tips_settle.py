@@ -320,9 +320,26 @@ def _player(match: dict, name: str, pid: str) -> dict | None:
     if not hits and name:  # "Nicola Carey" for "NJ Carey": the surname and the first initial, when that is one player in the match
         words = name.split()
         initial = words[0][:1].upper()
-        hits = [p for p in rows if len(words) > 1 and (p.get("player") or "").split()[-1:] == words[-1:]
-                and len((p.get("player") or "").split()) > 1 and (p["player"].split()[0] or "")[:1].upper() == initial]
+        surname = words[-1].lower()  # a channel that writes names in capitals ("N H SHANTO") must still match "Nazmul Hossain Shanto"
+
+        def same_initial(p: dict) -> bool:
+            parts = (p.get("player") or "").split()
+            return len(words) > 1 and len(parts) > 1 and (parts[0] or "")[:1].upper() == initial
+
+        hits = [p for p in rows if same_initial(p) and (p.get("player") or "").split()[-1].lower() == surname]
+        if not hits and len(surname) >= 5:  # one letter off ("CURRUN" for "Curran"), accepted only when that is a single player with that first initial
+            hits = [p for p in rows if same_initial(p) and _one_letter_off(surname, (p.get("player") or "").split()[-1].lower())]
     return hits[0] if len(hits) == 1 else None
+
+
+def _one_letter_off(a: str, b: str) -> bool:
+    """Same word but for one substituted, missing or extra letter; both at least five letters so short names never blur together."""
+    if a == b or min(len(a), len(b)) < 5 or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b, strict=True)) == 1
+    short, long_ = sorted((a, b), key=len)
+    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
 
 
 def _archive_player(tip: dict, arc: dict) -> tuple[str | None, Any]:
