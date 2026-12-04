@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-04T17:38:04.181817+00:00",
-      "id": "x:2124071262838522337",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-11-21T09:23:47Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2124071262838522337"
-      },
-      "last_try_at": "2026-12-04T17:38:04.181817+00:00",
-      "photo_url": "",
-      "text": "Dropped easy catch of Harry Brook and he made me look like a fool\n\nENG 20 Over Runs 166 Not \ud83d\udd3b Available at https://FairWin247.pro #AUSvENG",
-      "tipster_key": "tc_edge",
-      "tries": 1,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "shared_x": {
     "tg:enaamthecricketanalyst:10314": "x:2128814103020163154",
     "tg:enaamthecricketanalyst:10316": "x:2128822996332925003",
@@ -35,6 +16,7 @@
   "x": {
     "CricketRahul7": 2128847219587797039,
     "Cricket___07": 2128721261127991649,
+    "TheCricEdge0": 2128854782177898639,
     "TradeCric": 2128901689617035494,
     "iamenaam": 2128901291665764491,
     "kad75263": 2128083735841321035
