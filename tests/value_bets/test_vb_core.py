@@ -300,3 +300,12 @@ def test_fixture_scoped_override_covers_verified_imran_fixtures_and_blocks_other
     # I Ahmed on Dec 2 ADKR vs Desert Vipers (match-wide market, both Ibrar Ahmad & Ishtiaq Ahmad priced) stays unresolved
     assert resolver.resolve("I Ahmed", ["Abu Dhabi Knight Riders", "Desert Vipers"], match_date="2026-12-02",
                             fixture_teams=["Abu Dhabi Knight Riders", "Desert Vipers"], scope_team=None) is None
+
+
+def test_tazmin_brits_stays_separate_from_tiaan_brits_on_lions_roster():
+    resolver = PlayerResolver({
+        "Lions": [("Tiaan Brits", "bc041ce9", "2026-11-26", 1)],
+        "South Africa": [("T Brits", "06659caa", "2026-11-01", 140)],
+    })
+    assert resolver.resolve("Tazmin Brits", ["Lions", "Dolphins"])["player_id"] == "06659caa"
+    assert resolver.resolve("Tiaan Brits", ["Lions", "Dolphins"])["player_id"] == "bc041ce9"
