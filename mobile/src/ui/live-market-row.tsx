@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { liveOuFace } from "@cricket/engine/fancy-edge.js";
+import { teamKey } from "@cricket/engine/live.js";
 import { OverviewRow } from "@/ui/fancy-row";
 
 /** Lean the shorter decimal (nearer evens); Over when tied — unscored fallback only. */
@@ -7,29 +9,45 @@ function leanSide(over: number, under: number) {
   return over > 1 ? "over" : "under";
 }
 
+function scopeOf(team: string | null | undefined, teams?: [string, number][]) {
+  if (!team || !teams) return -1;
+  const hit = teams.find(([n]) => teamKey(n) === teamKey(team));
+  return hit ? hit[1] : -1;
+}
+
+/** A live session row whose title is the session ("6 overs"), so the book name cannot hide it. `key` is set when the market page can open it. */
+function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = false) {
+  const face = liveOuFace(m.market, sides, test);
+  const side = leanSide(m.over, m.under);
+  return {
+    label: face?.label || m.market,
+    team: face?.team || null,
+    key: face?.key,
+    inn: face?.inn || 0,
+    scope: scopeOf(face?.team, teams),
+    innScope: face?.innScope || "",
+    live: true,
+    line: m.line,
+    overLine: m.line,
+    underLine: m.line,
+    over: m.over,
+    under: m.under,
+    side,
+    edge: null,
+    last: [],
+  };
+}
+
 /**
  * Match Fancy `liveRows`: same OverviewRow as scored fancy — `live` → In play line.
  * Prefer `scored` from `scoreLiveOuRow` (Edge + L10). No book logo.
+ * `onOpen` opens that session's market page.
  */
-export function LiveMarketRow({ m, scored, separated }: { m: any; scored?: any | null; separated?: boolean }) {
-  if (scored) return <OverviewRow separated={separated} r={scored} />;
+export function LiveMarketRow({ m, scored, sides, teams, test, onOpen, separated }: { m: any; scored?: any | null; sides?: string[]; teams?: [string, number][]; test?: boolean; onOpen?: (r: any) => void; separated?: boolean }) {
+  if (scored) return <OverviewRow separated={separated} r={scored} onOpen={onOpen && scored.key ? () => onOpen(scored) : undefined} />;
   if (m.kind === "ou") {
-    const side = leanSide(m.over, m.under);
-    return (
-      <OverviewRow
-        separated={separated}
-        r={{
-          label: m.market,
-          live: true,
-          line: m.line,
-          over: m.over,
-          under: m.under,
-          side,
-          edge: null,
-          last: [],
-        }}
-      />
-    );
+    const row = ouRow(m, sides, teams, !!test);
+    return <OverviewRow separated={separated} r={row} onOpen={onOpen && row.key ? () => onOpen(row) : undefined} />;
   }
   const first = m.outcomes?.[0];
   return (

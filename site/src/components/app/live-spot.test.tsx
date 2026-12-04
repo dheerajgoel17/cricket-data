@@ -102,6 +102,15 @@ describe("live rows", () => {
     expect(screen.getByText(/B \(Pakistan\)/)).toBeInTheDocument();
   });
 
+  it("names the session, not the book's long name, and the row opens that market", () => {
+    const onOpen = vi.fn();
+    render(<LiveMarketRow m={{ kind: "ou", market: "England Lions 6 Over Runs", line: 45.5, over: 1.83, under: 1.91 }} sides={["South Africa A", "England A"]} teams={[["South Africa A", 1], ["England A", 0]]} onOpen={onOpen} />);
+    expect(screen.getByText("6 overs")).toBeInTheDocument();
+    expect(screen.queryByText(/England Lions/)).not.toBeInTheDocument();
+    screen.getByRole("button", { name: "Open 6 overs" }).click();
+    expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ key: "overs_6", scope: 0, line: 45.5, team: "England A" }));
+  });
+
   it("uses a scored row (Edge + L10) when Match Fancy passes scoreLiveOuRow", () => {
     const scored = {
       label: "BAN · 50 overs", live: true, line: 181.5, over: 1.83, under: 1.83, side: "over",

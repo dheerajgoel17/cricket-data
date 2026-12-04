@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { liveOuFace } from "@cricket/engine/fancy-edge.js";
+import { teamKey } from "@cricket/engine/live.js";
 import { CompactFancyItem } from "./fancy-lines";
 
 /** Lean the shorter decimal (nearer evens); Over when tied — unscored fallback only. */
@@ -7,28 +9,45 @@ function leanSide(over: number, under: number) {
   return over > 1 ? "over" : "under";
 }
 
+function scopeOf(team: string | null | undefined, teams?: [string, number][]) {
+  if (!team || !teams) return -1;
+  const hit = teams.find(([n]) => teamKey(n) === teamKey(team));
+  return hit ? hit[1] : -1;
+}
+
+/** A live session row whose title is the session ("6 overs"), so the book name cannot hide it. `key` is set when the market page can open it. */
+function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = false) {
+  const face = liveOuFace(m.market, sides, test);
+  const side = leanSide(m.over, m.under);
+  return {
+    label: face?.label || m.market,
+    team: face?.team || null,
+    key: face?.key,
+    inn: face?.inn || 0,
+    scope: scopeOf(face?.team, teams),
+    innScope: face?.innScope || "",
+    live: true,
+    line: m.line,
+    overLine: m.line,
+    underLine: m.line,
+    over: m.over,
+    under: m.under,
+    side,
+    edge: null,
+    last: [],
+  };
+}
+
 /**
  * Match Fancy `liveRows`: CompactFancyItem with `live` (In play line).
  * Prefer `scored` from `scoreLiveOuRow` (Edge + L10 from the overs tape). Unscored fallback has no book logo.
+ * `onOpen` opens that session's market page.
  */
-export function LiveMarketRow({ m, scored }: { m: any; scored?: any | null }) {
-  if (scored) return <CompactFancyItem r={scored} />;
+export function LiveMarketRow({ m, scored, sides, teams, test, onOpen }: { m: any; scored?: any | null; sides?: string[]; teams?: [string, number][]; test?: boolean; onOpen?: (r: any) => void }) {
+  if (scored) return <CompactFancyItem r={scored} onOpen={onOpen && scored.key ? () => onOpen(scored) : undefined} />;
   if (m.kind === "ou") {
-    const side = leanSide(m.over, m.under);
-    return (
-      <CompactFancyItem
-        r={{
-          label: m.market,
-          live: true,
-          line: m.line,
-          over: m.over,
-          under: m.under,
-          side,
-          edge: null,
-          last: [],
-        }}
-      />
-    );
+    const row = ouRow(m, sides, teams, !!test);
+    return <CompactFancyItem r={row} onOpen={onOpen && row.key ? () => onOpen(row) : undefined} />;
   }
   const first = m.outcomes?.[0];
   return (

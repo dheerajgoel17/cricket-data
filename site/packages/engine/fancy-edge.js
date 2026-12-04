@@ -1,7 +1,7 @@
 // The Match Fancy edge as plain functions of the data (no DOM, no clock of its own): one definition for the site (Match Fancy tab, /fancy cards) and for the server step that picks
 // the pre-match edges worth announcing (site/scripts/fancy-alerts.mjs). Every number is the history of the two sides over a line the books list, through `sideEdge` (stats.js).
 import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb } from "./lines.js";
-import { parseLiveOu } from "./inplay-lines.js";
+import { liveRows, parseLiveOu } from "./inplay-lines.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, isBf, marketReport, oversLabel, oversN, selectMatches, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
 import { shrunkProb, sideEdge } from "./stats.js";
 import { FORMATS } from "./util.js";
@@ -184,6 +184,50 @@ export const BAT_FIRST_TAG = "If bats first";
 const TEST_SESSION_KEY = /^(team_total_runs|overs_\d+)(_bf)?$/;
 /** A line's innings tag (same short forms as `scopeTag`: CMM / 1st INN / 2nd INN). The first-innings score market is its own innings and needs no tag. CMM is only for whole-match markets — not a side session. */
 export const innTag = (inn, test = false, key = "") => (inn === 1 ? "1st INN" : inn === 2 ? "2nd INN" : test && key && !TEST_SESSION_KEY.test(key) && key !== "first_innings_runs" ? "CMM" : "");
+
+/**
+ * The short face of one live session market. The label is the session ("6 overs"), never the book's full name, so a narrow row still says which session it is.
+ * `team` is the fixture's own name when the book spells the side differently ("England Lions" → "England A"). Null when the name is not a stretch of overs.
+ */
+export function liveOuFace(market, sides = [], test = false) {
+  const parsed = parseLiveOu(market, sides);
+  if (!parsed) return null;
+  return { key: parsed.key, n: parsed.n, inn: parsed.inn, team: parsed.team, label: oversLabel(parsed.n), innScope: innTag(parsed.inn, test, parsed.key) };
+}
+
+/** True when a live OU row belongs on this scope chip. `teamName` null is the match chip; a side's sessions stay on that side. */
+export function liveOnScope(market, sides, teamName, scoredTeam) {
+  const who = scoredTeam || liveOuFace(market, sides)?.team || null;
+  if (!teamName) return !who;
+  return !!who && teamKey(who) === teamKey(teamName);
+}
+
+/** Book-shaped quotes for one session the books only priced after the start, so the market page can open on that line. */
+export function liveOuQuotes(doc, fixture, key, team, inn = 0) {
+  return liveRows(doc, fixture).flatMap((m) => {
+    if (m.kind !== "ou" || !(m.line > 0)) return [];
+    const face = liveOuFace(m.market, [fixture?.a, fixture?.b]);
+    if (!face || face.key !== key || (face.inn || 0) !== (inn || 0)) return [];
+    if (team) { if (!face.team || teamKey(face.team) !== teamKey(team)) return []; }
+    else if (face.team) return [];
+    return [{ line: m.line, over: m.over > 1 ? m.over : null, under: m.under > 1 ? m.under : null, source: m.book || "live", live: true }];
+  });
+}
+
+/** Session chips for one scope (`[fm, label]`), from the in-play list. A session only priced in play is still a market the page can open. */
+export function liveSessionChips(doc, fixture, teamName) {
+  const seen = new Map();
+  for (const m of liveRows(doc, fixture)) {
+    if (m.kind !== "ou") continue;
+    const face = liveOuFace(m.market, [fixture?.a, fixture?.b], fixture?.fmt === "Test");
+    if (!face) continue;
+    if (teamName) { if (!face.team || teamKey(face.team) !== teamKey(teamName)) continue; }
+    else if (face.team) continue;
+    const fm = fancyFm(face.key, face.inn);
+    if (!seen.has(fm)) seen.set(fm, [fm, [face.innScope, face.label].filter(Boolean).join(" · "), face.n]);
+  }
+  return [...seen.values()].sort((a, b) => a[2] - b[2]).map(([fm, lab]) => [fm, lab]);
+}
 const abbr = (n) => { const w = String(n || "").replace(/\(W\)/i, "").trim().split(/\s+/).filter(Boolean); return (w.length > 1 ? w.map((x) => x[0]).join("") : (w[0] || "?")).slice(0, 3).toUpperCase(); };
 
 /** A market row as the Match Fancy tab shows it: the engine's numbers (`marketRow`) plus the id the link carries and the label (the side's short name in front when `nameInLabel`). `innScope` is the short tag (CMM / 1st INN) for the meta line beside odds — same job as props `scopeTag`, not in the title. */

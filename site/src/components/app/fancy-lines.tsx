@@ -118,7 +118,7 @@ export function FancyGround({ r }: { r: any }) {
   return <span className="truncate text-caption text-muted-foreground">Ground · {side} ({at.n})</span>;
 }
 
-/** Compact scan item (shared grid with PropLines compact). VOID replaces MiniBars (same as Not in XI on props). `inset`: nested in a padded card — drop row gutter so padding is not doubled. `onOpen` optional (in-play-only `liveRows` have nowhere to open). */
+/** Compact scan item (shared grid with PropLines compact). VOID replaces MiniBars (same as Not in XI on props). `inset`: nested in a padded card — drop row gutter so padding is not doubled. `onOpen` opens the market; a live session passes it when the page can show that session. */
 export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
   r: any; onOpen?: () => void; active?: boolean; sub?: string; standing?: Standing | null; inset?: boolean;
 }) {
@@ -132,9 +132,9 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
         ? <TeamBadge name={r.team} size="md" className="size-control" />
         : <span className="grid size-control place-items-center rounded-full bg-secondary text-muted-foreground" aria-hidden><ChartBarIcon className="size-5" /></span>}
       <span className="grid min-w-0 gap-hair">
-        <span className="flex min-w-0 items-center gap-tight">
-          <span className="min-w-0 truncate text-body font-emphasis leading-snug">{r.label}</span>
-          {r.live ? <InPlayBadge /> : r.moved ? <LineMove from={r.moved.from} line={r.moved.to} /> : null}
+        <span className="flex min-w-0 flex-wrap items-center gap-x-tight gap-y-hair">
+          <span className="line-clamp-2 min-w-0 text-body font-emphasis leading-snug">{r.label}</span>
+          {r.live ? <span className="shrink-0"><InPlayBadge /></span> : r.moved ? <span className="shrink-0"><LineMove from={r.moved.from} line={r.moved.to} /></span> : null}
         </span>
         {toss && !sub && tossSub(r) ? <TruncTip text={tossSub(r)} className="text-footnote text-muted-foreground" /> : sub ? <span className="truncate text-footnote text-muted-foreground">{sub}</span> : null}
         {toss ? <TossMeta r={r} /> : !voided ? <FancyLineMeta r={r} standing={mark} /> : null}

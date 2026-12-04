@@ -52,9 +52,22 @@ export function parseLiveOu(market, sides = []) {
   let inn = 0;
   if (/\b2nd\s+inn/i.test(s) || /\binnings\s*[:\s#-]*2\b/i.test(s)) inn = 2;
   else if (/\b1st\s+inn/i.test(s) || /\binnings\s*[:\s#-]*1\b/i.test(s)) inn = 1;
-  const lower = s.toLowerCase();
-  const team = (sides || []).find((t) => t && lower.includes(String(t).toLowerCase())) || null;
-  return { key: `overs_${n}`, n, team, inn };
+  return { key: `overs_${n}`, n, team: sideNamed(s, sides), inn };
+}
+
+const SESSION_WORD = /^(?:runs?|overs?|session|powerplay|total|innings?|inns|1st|2nd|3rd|4th|first|opening|in|of|the|a|an|and)$/i;
+/** The fixture side a session name belongs to. A substring hit first ("Bangladesh" in the name); else the leading words, by team key, so "England Lions 6 Over Runs" and "England Lions Runs in First 10 Overs" are both England A. */
+function sideNamed(market, sides) {
+  const lower = String(market || "").toLowerCase();
+  const sub = (sides || []).find((t) => t && lower.includes(String(t).toLowerCase()));
+  if (sub) return sub;
+  const kept = String(market || "").replace(/[^a-zA-Z\s]/g, " ").split(/\s+/).filter((w) => w && !SESSION_WORD.test(w));
+  for (let n = kept.length; n > 0; n--) {
+    const key = teamKey(kept.slice(0, n).join(" "));
+    const hit = (sides || []).find((t) => t && teamKey(t) === key);
+    if (hit) return hit;
+  }
+  return null;
 }
 
 const MILESTONE = /milestone|to score (?:a |an |at least )?(?:\d+|fifty|half[- ]?century|hundred|century)|\b\d+\+\s*runs?\b|\b(?:half[- ]?century|century|fifty|hundred)\b/i;
