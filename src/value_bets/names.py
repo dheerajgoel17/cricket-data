@@ -3,6 +3,7 @@ import csv
 import re
 import unicodedata
 from collections import defaultdict
+from typing import NamedTuple
 
 from rapidfuzz import fuzz, process
 
@@ -42,6 +43,15 @@ def _load_map(fname, ncols):
     return out
 
 
+class ScopedPlayer(NamedTuple):
+    pid: str
+    team: str
+    date: str
+    opponent: str
+    match_wide: bool = False
+    verified_name: str = ""
+
+
 def _load_scoped_map(fname="players_scoped.csv"):
     p = config.MAPPINGS / fname
     out = defaultdict(list)
@@ -52,9 +62,12 @@ def _load_scoped_map(fname="players_scoped.csv"):
                 raw = (r.get("raw_name") or "").strip().lower()
                 pid = (r.get("player_id") or "").strip()
                 if raw and pid:
-                    out[raw].append((pid, (r.get("team") or "").strip(),
-                                     (r.get("date") or "").strip(),
-                                     (r.get("opponent") or "").strip()))
+                    out[raw].append(ScopedPlayer(
+                        pid, (r.get("team") or "").strip(), (r.get("date") or "").strip(),
+                        (r.get("opponent") or "").strip(),
+                        (r.get("market_scope") or "").strip() == "fixture",
+                        (r.get("verified_name") or "").strip(),
+                    ))
     return dict(out)
 
 
@@ -132,23 +145,28 @@ class PlayerResolver:
         return self.cache[key]
 
     def _resolve_scoped(self, raw, teams, match_date, fixture_teams, scope_team):
-        entries = self.scoped.get(raw.lower())
-        if not entries or not teams:
-            return None
-        for pid, req_team, req_date, req_opp in entries:
-            if req_date and req_date != match_date:
-                continue
-            if req_team and (scope_team != req_team or req_team not in teams):
-                continue
-            if req_opp and req_opp not in fixture_teams:
-                continue
-            return self._moved(pid, [req_team] if req_team else teams)
-        return None
+        """Override only on the checked fixture; never let fuzzy matching break a known tie."""
+        pair = set(fixture_teams)
+        rows = [row for row in self.scoped.get(raw.lower(), ())
+                if row.date and row.date == match_date and row.team and row.opponent
+                and pair == {row.team, row.opponent}]
+        if not rows:
+            return False, None
+        eligible = [row for row in rows if row.team in teams and
+                    (scope_team == row.team or (scope_team is None and row.match_wide))]
+        if not eligible or len({(row.pid, row.team) for row in eligible}) != 1:
+            return True, None
+        row = eligible[0]
+        result = self._moved(row.pid, [row.team])
+        if result is None and row.verified_name:
+            # Identity evidence is not innings history. It does not create model samples.
+            result = dict(player_id=row.pid, name=row.verified_name, team=row.team, score=100)
+        return True, result
 
     def _resolve(self, raw, teams, match_date="", fixture_teams=(), scope_team=None):
-        scoped = self._resolve_scoped(raw, teams, match_date, fixture_teams, scope_team)
+        scoped, match = self._resolve_scoped(raw, teams, match_date, fixture_teams, scope_team)
         if scoped:
-            return scoped
+            return match
         best = self._resolve1(raw, teams)
         if best:
             return best

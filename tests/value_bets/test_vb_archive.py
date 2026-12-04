@@ -156,6 +156,26 @@ def test_a_side_the_books_and_the_schedule_name_differently_is_one_file(tmp_path
     assert [(x["player"], sorted(b["source"] for b in x["books"])) for x in d["lines"]] == [("Bryce Parsons", ["bet365", "smarkets"]), ("Gavin Kaplan", ["bet365"])]
 
 
+def test_csa_sponsor_aliases_join_the_right_fixture_and_day(tmp_path):
+    def fixture(start, a, b):
+        return {"start_utc": start, "format": "FC", "gender": "male", "team_a": a, "team_b": b,
+                "venue": "", "series": "CSA 4-Day Series"}
+
+    fixtures = [fixture("2026-11-19T08:00Z", "Knights", "Boland"),
+                fixture("2026-11-26T08:00Z", "Boland", "Knights"),
+                fixture("2026-12-03T08:00Z", "Dolphins", "Boland")]
+    pulls = {"catalogue": [
+        {"match": "Flexbrands Knights vs Boland Rocks", "start_utc": "2026-11-19T08:00:00Z"},
+        {"match": "Boland Rocks vs Flexbrands Knights", "start_utc": "2026-11-26T08:00:00Z"},
+        {"match": "Dolphins vs Boland Rocks", "start_utc": "2026-12-04T06:30:00Z"},
+    ]}
+    assert update(tmp_path, pulls, at(20), schedule=fixtures)[0] == [
+        "2026-11-19-knights-v-boland", "2026-11-26-boland-v-knights", "2026-12-03-dolphins-v-boland",
+    ]
+    assert team_key("Paarl Rocks") != team_key("Boland Rocks")
+    assert team_key("Southern Rocks") != team_key("Boland Rocks")
+
+
 def test_same_side_is_the_sites():
     src = (Path(__file__).resolve().parents[2] / "site" / "packages" / "engine" / "util.js").read_text()
     js = dict(re.findall(r'(\w+): "(\w+)"', re.search(r"SAME_SIDE = \{(.*?)\}", src).group(1)))
