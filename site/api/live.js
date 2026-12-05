@@ -2,7 +2,8 @@
 // The source's home list still shows a Test at stumps after the schedule page (live and upcoming only, cached ~5 min) has dropped it; both pages give match URLs and scores. Only matches the books price are kept.
 // A finished match drops off those pages soon after the end; a priced one that began in the keep window (24 h, 6 days for a Test, including close of play) is then read from its own match page (the path is in our schedule file).
 // For live ones (and ones about to start) the match page (max-age 10 s) adds fresh scores, the current pair, partnership and run rates,
-// and the match-scorecard page (getSC4) adds every innings. All three are HTML pages ($LIVE_SOURCE_BASE robots Allow); we never hit $LIVE_SOURCE_BASE/api.
+// and the match-scorecard page (getSC4) adds every innings. All three are HTML pages ($LIVE_SOURCE_BASE robots Allow).
+// With LIVE_FEED_BASE set, a live match's record and scorecard rows are polled from there first and the pages are the fallback (feed.js).
 // Each match also carries `lines`: where every line the books priced for it stands (value, state, Cleared / Missed / Push, Not in XI), settled here with the identity table
 // so the browser does no matching of its own. While a match is on that is "so far"; a "final" state in a finished match is its result (the archive job stores those).
 import { readFile } from "node:fs/promises";
@@ -25,6 +26,9 @@ const FETCH_MS = 8000;
 const IDENTITY_FILE = "public/data/identity.json"; // the player-identity table of this deployment, shipped with the function (vercel.json includeFiles)
 const IDENTITY_TTL_MS = 30 * 60e3;
 const IDENTITY_RETRY_MS = 60e3;
+
+// Where the polled records are (score-feed.js), read first for a live match. Unset, the pages alone are read.
+const feedBase = () => process.env.LIVE_FEED_BASE || "";
 
 async function getJson(url) {
   const r = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, signal: AbortSignal.timeout(FETCH_MS) });
@@ -67,7 +71,7 @@ async function send(res, status, body) {
 }
 
 export function liveHandler(readIdentity = () => readFile(join(process.cwd(), IDENTITY_FILE), "utf8").then(JSON.parse)) {
-  const feed = createFeed({ base, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: inplaySnapshot, ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
+  const feed = createFeed({ base, feedBase, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: inplaySnapshot, ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
   return async function handler(req, res) {
     res.setHeader("Cache-Control", `public, s-maxage=${LIVE_SCORE_TTL_MS / 1000}`);
     if (req.method !== "GET") return res.status(405).json({ error: "GET only" });

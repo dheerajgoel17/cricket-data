@@ -1,0 +1,52 @@
+name: Score log
+
+# While matches are live, record when the polled score record, the match page and our own /api/live first show each score (scripts/score-feed-compare.mjs),
+# so there is something to look back at. A run lasts while something is live, up to 5 h 30 m; the next slot starts another. Nothing on the site reads the log.
+# Run by hand with report_days to print what the last days say.
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      report_days:
+        description: "Print a report of this many days instead of logging"
+        required: false
+
+env:
+  LIVE_SOURCE_BASE: ${{ secrets.LIVE_SOURCE_BASE }}
+  LIVE_FEED_BASE: ${{ secrets.LIVE_FEED_BASE }}
+  SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+  SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+  SITE_URL: ${{ vars.SITE_URL }}
+  DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: score-log${{ inputs.report_days && '-report' || '' }}
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            site/package.json
+            site/packages/engine
+            site/scripts
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Report
+        if: ${{ inputs.report_days }}
+        env:
+          DAYS: ${{ inputs.report_days }}
+        run: cd site && node scripts/score-log-report.mjs --days "$DAYS"
+      - name: Log
+        if: ${{ !inputs.report_days && env.LIVE_FEED_BASE != '' }}
+        run: cd site && node scripts/score-feed-compare.mjs --minutes 330 --every 5 --matches 8 --idle 10 --store
