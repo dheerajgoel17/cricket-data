@@ -1,3 +1,4 @@
+import io
 import json
 import urllib.error
 import urllib.parse
@@ -221,3 +222,44 @@ def test_a_live_read_says_what_it_listed_and_why_it_gave_nothing(env, monkeypatc
     serve(monkeypatch, fail="/api/guest/event/")
     assert feedg.live_matches(parse_ts(STAMP)) == []
     assert capsys.readouterr().err.strip() == "inplay feedg listed=2 live=1 matches=0 stopped=HTTP 429"
+
+
+def test_the_cloudflare_worker_is_the_first_hop_and_a_refusal_from_the_hop_hands_over_to_the_next(env, monkeypatch):
+    for k in ("FEEDG_RELAY", "FEEDG_RELAY_KEY", "FEEDG_RELAY_ALT", "FEEDG_RELAY_ALT_KEY", "FEEDH_RELAY", "FEEDH_RELAY_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("FEEDH_RELAY", "https://worker.invalid")
+    monkeypatch.setenv("FEEDH_RELAY_KEY", "kw")
+    monkeypatch.setenv("FEEDG_RELAY", "https://vercel.invalid/api/relay")
+    monkeypatch.setenv("FEEDG_RELAY_KEY", "kv")
+    assert feedg.relay_targets() == [("https://worker.invalid", "kw"), ("https://vercel.invalid/api/relay", "kv")]
+    monkeypatch.setenv("FEEDH_RELAY", "https://vercel.invalid/api/relay")
+    monkeypatch.setenv("FEEDH_RELAY_KEY", "kv")
+    assert feedg.relay_targets() == [("https://vercel.invalid/api/relay", "kv")]  # one hop is not tried twice
+    monkeypatch.setenv("FEEDH_RELAY", "https://worker.invalid")
+    monkeypatch.setenv("FEEDH_RELAY_KEY", "kw")
+    # the hop's own refusals: Vercel's disabled deployment (402), the Worker's banned address (403 1010), an allow list without the host
+    refusals = (
+        (402, {"x-vercel-error": "DEPLOYMENT_DISABLED"}, b"Payment required\n\nDEPLOYMENT_DISABLED"),
+        (403, {}, b"error code: 1010"),
+        (403, {}, b"host not allowed:api.invalid"),
+    )
+    for code, headers, body in refusals:
+        seen = []
+
+        def get(url, method="GET", headers=None, data=None, retries=0, _code=code, _body=body, _h=headers, _seen=seen, **_):
+            _seen.append(url.split("?")[0])
+            if url.startswith("https://worker.invalid"):
+                raise urllib.error.HTTPError(url, _code, "x", _h, io.BytesIO(_body))
+            return {"ok": True}, {}
+
+        monkeypatch.setattr(feedg, "http_json", get)
+        assert feedg.request("https://api.invalid/api/guest/event_list") == {"ok": True}
+        assert seen == ["https://worker.invalid", "https://vercel.invalid/api/relay"]  # one attempt per hop
+
+    # the book's own answer through the relay (the relay passed its status on) ends the call
+    def book_no(url, **_):
+        raise urllib.error.HTTPError(url, 403, "Forbidden", {"x-relay-upstream-status": "403"}, io.BytesIO(b"Forbidden"))
+
+    monkeypatch.setattr(feedg, "http_json", book_no)
+    with pytest.raises(urllib.error.HTTPError):
+        feedg.request("https://api.invalid/x")

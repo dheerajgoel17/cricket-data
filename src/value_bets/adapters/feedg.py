@@ -70,13 +70,20 @@ def relay() -> tuple[str, str] | None:
     return (addr, key) if addr.startswith("https://") and key else None
 
 
+def cloudflare_hop() -> tuple[str, str] | None:
+    """The Cloudflare Worker hop (``FEEDH_RELAY`` / ``FEEDH_RELAY_KEY``, ``relay/worker.js``, placed in Mumbai): the repository's one Worker, which also carries Feed H."""
+    addr, key = os.environ.get("FEEDH_RELAY", "").strip(), os.environ.get("FEEDH_RELAY_KEY", "").strip()
+    return (addr, key) if addr.startswith("https://") and key else None
+
+
 def relay_targets() -> list[tuple[str, str]]:
-    """Primary hop, then optional ``FEEDG_RELAY_ALT`` (+ ``FEEDG_RELAY_ALT_KEY`` or the primary key) for a free second egress IP."""
+    """The Cloudflare Worker first when it is set up, then ``FEEDG_RELAY`` (Vercel bom1 by default), then optional ``FEEDG_RELAY_ALT`` (+ ``FEEDG_RELAY_ALT_KEY`` or the primary key). A hop that refuses (``request``) hands over to the next."""
     out: list[tuple[str, str]] = []
-    if primary := relay():
-        out.append(primary)
+    for hop in (cloudflare_hop(), relay()):
+        if hop and hop not in out:
+            out.append(hop)
     alt = os.environ.get("FEEDG_RELAY_ALT", "").strip()
-    alt_key = os.environ.get("FEEDG_RELAY_ALT_KEY", "").strip() or (out[0][1] if out else "")
+    alt_key = os.environ.get("FEEDG_RELAY_ALT_KEY", "").strip() or (out[-1][1] if out else "")
     if alt.startswith("https://") and alt_key and (alt, alt_key) not in out:
         out.append((alt, alt_key))
     return out
@@ -94,6 +101,17 @@ def _http_body(err: urllib.error.HTTPError) -> str:
     if "<!doctype html" in low or "cf-browser-verification" in low or "just a moment" in low or "cdn-cgi/challenge" in low:
         return "cloudflare challenge from the book (try FEEDG_RELAY on Vercel bom1, or FEEDG_RELAY_ALT on the other free hop)"
     return text[:240]
+
+
+def _hop_refused(code: int, headers, detail: str) -> bool:
+    """The hop said no before the book was reached: a relay answers with ``x-relay-upstream-status`` whenever it called the book, so a refusal without it (Vercel's 402 for a disabled deployment, the Worker's 403 for a banned address, an allow list that lacks the host, a wrong key) is the hop's. The next hop gets the call."""
+    if code < 400:
+        return False
+    try:
+        forwarded = bool(headers and headers.get("x-relay-upstream-status"))
+    except Exception:  # noqa: BLE001
+        forwarded = False
+    return not forwarded
 
 
 def _is_challenge(detail: str) -> bool:
@@ -120,7 +138,7 @@ def _relay_headers(url: str, body: bytes | None, key: str) -> dict[str, str]:
 
 def request(url: str, body: bytes | None = None):
     """One call to the book: direct, or through a free Mumbai hop when configured. ``body`` makes it a form POST.
-    Through the relay, Origin/Referer/UA of a Chromium-in-India XHR go along. On a Cloudflare challenge, tries ``FEEDG_RELAY_ALT`` once."""
+    Through the relay, Origin/Referer/UA of a Chromium-in-India XHR go along. On a Cloudflare challenge, any refusal from the hop itself (no upstream status from the book), the next hop gets the call (one attempt per hop)."""
     targets = relay_targets()
     if not targets:
         if body is None:
@@ -139,7 +157,7 @@ def request(url: str, body: bytes | None = None):
         except urllib.error.HTTPError as e:
             detail = _http_body(e)
             last = urllib.error.HTTPError(e.url, e.code, detail or e.reason, e.hdrs, None)
-            if i + 1 < len(targets) and _is_challenge(detail):
+            if i + 1 < len(targets) and (_is_challenge(detail) or _hop_refused(e.code, e.hdrs, detail)):
                 continue
             raise last from e
     assert last is not None

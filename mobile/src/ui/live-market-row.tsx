@@ -2,7 +2,11 @@
 import { liveOuFace } from "@cricket/engine/fancy-edge.js";
 import { liveMarketSide } from "@cricket/engine/inplay-lines.js";
 import { teamKey } from "@cricket/engine/live.js";
+import { bookName } from "@cricket/engine/lines.js";
 import { OverviewRow } from "@/ui/fancy-row";
+
+/** The book's own name for the live market and the book it came from ("South Africa 50 Over Runs · bet365"), the same line as the web twin `liveBookLine`. */
+export const liveBookLine = (m: any) => (m?.kind === "ou" && m.market ? [m.market, m.book ? bookName(m.book) : ""].filter(Boolean).join(" · ") : undefined);
 
 /** Lean the shorter decimal (nearer evens); Over when tied — unscored fallback only. */
 function leanSide(over: number, under: number) {
@@ -47,10 +51,11 @@ function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = 
  * `onOpen` opens that session's market page.
  */
 export function LiveMarketRow({ m, scored, sides, teams, test, onOpen, separated }: { m: any; scored?: any | null; sides?: string[]; teams?: [string, number][]; test?: boolean; onOpen?: (r: any) => void; separated?: boolean }) {
-  if (scored) return <OverviewRow separated={separated} r={scored} onOpen={onOpen && scored.key ? () => onOpen(scored) : undefined} />;
+  const sub = liveBookLine(m);
+  if (scored) return <OverviewRow separated={separated} r={scored} sub={sub} onOpen={onOpen && scored.key ? () => onOpen(scored) : undefined} />;
   if (m.kind === "ou") {
     const row = ouRow(m, sides, teams, !!test);
-    return <OverviewRow separated={separated} r={row} onOpen={onOpen && row.key ? () => onOpen(row) : undefined} />;
+    return <OverviewRow separated={separated} r={row} sub={sub} onOpen={onOpen && row.key ? () => onOpen(row) : undefined} />;
   }
   return (
     <OverviewRow

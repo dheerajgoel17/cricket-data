@@ -37,6 +37,12 @@ export async function loadLines(): Promise<any> {
   return withMoves(newerLines(bundle, fresh));
 }
 
+/** The odds job's latest run (generated_at_utc, per-source status) for the internal source-status page; null when it cannot be read. */
+export async function loadSourceStatus(): Promise<{ generated_at_utc: string; sources: Record<string, any> } | null> {
+  const d = await live("value_bets_latest.json", 6000);
+  return d && d.sources ? { generated_at_utc: d.generated_at_utc || "", sources: d.sources } : null;
+}
+
 /** The home rail's published settings (config/home_rail.json, read at view time so a change needs no deploy); null when it cannot be read, and the built-in ones apply. */
 export async function loadRail(): Promise<any | null> {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 3500);
