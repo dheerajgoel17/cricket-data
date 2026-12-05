@@ -1,24 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-05T15:22:01.647047+00:00",
-      "id": "x:2129234489134170455",
-      "image": "",
-      "kwargs": {
-        "avatar": "",
-        "parent_id": "",
-        "posted_at": "2026-12-05T15:20:44+00:00",
-        "source": "telegram",
-        "url": "https://t.me/enaamthecricketanalyst/10352"
-      },
-      "last_try_at": "2026-12-05T15:22:01.647047+00:00",
-      "photo_url": "",
-      "text": "ABU DHABI 176 YES\nHALF STAKE",
-      "tipster_key": "x_iamenaam",
-      "tries": 1,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-05T08:06:04.242417+00:00",
@@ -107,6 +87,24 @@
       "tipster_key": "x_the_cricket_edge",
       "tries": 4,
       "why": "the models close a different entry than the reply points at"
+    },
+    {
+      "first_held_at": "2026-12-05T15:22:01.647047+00:00",
+      "id": "x:2129234489134170455",
+      "image": "",
+      "kwargs": {
+        "avatar": "",
+        "parent_id": "",
+        "posted_at": "2026-12-05T15:20:44+00:00",
+        "source": "telegram",
+        "url": "https://t.me/enaamthecricketanalyst/10352"
+      },
+      "last_try_at": "2026-12-05T15:36:28.208936+00:00",
+      "photo_url": "",
+      "text": "ABU DHABI 176 YES\nHALF STAKE",
+      "tipster_key": "x_iamenaam",
+      "tries": 4,
+      "why": "rules read entry, the models read chatter"
     }
   ],
   "shared_x": {
@@ -126,7 +124,7 @@
     "-1004459104170": 563,
     "Rockingbets0105": 2779,
     "ValueBets_28": 4182,
-    "enaamthecricketanalyst": 10353
+    "enaamthecricketanalyst": 10356
   },
   "x": {
     "CricketRahul7": 2129138060139077971,
