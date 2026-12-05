@@ -978,7 +978,7 @@ UNTRACKED = Path(__file__).resolve().parents[2] / "config" / "untracked.json"
 
 
 def _untracked(path: Path = UNTRACKED) -> tuple[set[str], list[str]]:
-    """Formats and series (lower-case substrings) kept in the data and the archive but not published as fixtures, until the books price enough markets for them (``config/untracked.json``)."""
+    """Formats and series (lower-case substrings) kept in the data and the archive but published as fixtures only while the schedule says they are ``Live``, until the books price enough markets for them (``config/untracked.json``)."""
     try:
         c = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -1012,7 +1012,7 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
     rows += _unscheduled_priced(vb_dir, rows, now, coverage=coverage)
     rows = _drop_ended_tests(rows, vb_dir, now)
     skip_fmt, skip_series = _untracked()
-    rows = [r for r in rows if r["fmt"] not in skip_fmt and not any(x in (r.get("series") or "").lower() for x in skip_series)]
+    rows = [r for r in rows if (r.get("status") == "Live" and r.get("source") == "src") or (r["fmt"] not in skip_fmt and not any(x in (r.get("series") or "").lower() for x in skip_series))]  # a match in play is always listed
     out, seen = [], set()
     canon = {(_norm_team(t), gg): t for (t, gg) in team_ix}
     for r in sorted(rows, key=lambda r: r["start"]):

@@ -49,10 +49,11 @@ test("qualifying in-play quotes can open a source-live scorecard without pre-mat
   assert.equal(live.matches.length, 1);
   assert.equal(live.matches[0].inplayPriced, true);
   assert.deepEqual(live.matches[0].lines, []);
-  const unrelated = { ...offer, away: "Bangladesh U19" };
-  assert.deepEqual((await make(unrelated).snapshot()).matches, []);
-  const later = { ...offer, kickoff: "2026-11-06T03:00:00Z" };
-  assert.deepEqual((await make(later).snapshot()).matches, []);
+  // another side or another day: the match is still shown as in play, but not as priced
+  for (const other of [{ ...offer, away: "Bangladesh U19" }, { ...offer, kickoff: "2026-11-06T03:00:00Z" }]) {
+    const body = await make(other).snapshot();
+    assert.deepEqual(body.matches.map((m) => [m.id, !!m.inplayPriced]), [["LIVE1", false]]);
+  }
 });
 
 test("snapshot returns live cards without waiting on a slow finished card", async () => {
@@ -326,4 +327,25 @@ test("shareInflight: false never awaits a read another call started (a Worker's 
   const own = mk({ shareInflight: false }); await Promise.all([own.feed.snapshot(), own.feed.snapshot()]);
   assert.equal(shared.reads(), 1);
   assert.equal(own.reads(), 2);
+});
+
+test("every match in play is published: priced first, then unpriced ones, and a first-class match only our schedule marks Live once its page says so", async () => {
+  const csv = "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+    + `${START},FC1,Shield,FC,male,Victoria,Queensland,V,Live,/match/fc,\n`
+    + `${START},FC2,Shield,FC,male,Tasmania,South Australia,V,Live,/match/over,\n`;
+  const fcPage = pageHtml({ [LIVE]: { team1_f_n: "Victoria", team2_f_n: "Queensland", status: 1, score1: "379-8", over1: "100.0" } });
+  const overPage = pageHtml({ [LIVE]: { team1_f_n: "Tasmania", team2_f_n: "South Australia", status: 2, score1: "200", over1: "60.0", B: "Tasmania won by 8 wickets" } });
+  const feed = createFeed({
+    base: () => "https://src.test",
+    getJson: async () => ({}),
+    getText: async () => csv,
+    loadIdentity: async () => NO_IDENTITY,
+    getHtml: async (url) => url.includes("/match/fc") ? fcPage : url.includes("/match/over") ? overPage : url.includes("/match/") ? livePage : schedule,
+    cardBudgetMs: Infinity,
+    now: () => Date.parse(START) + 3600e3,
+  });
+  const body = await feed.snapshot();
+  assert.deepEqual(body.matches.map((m) => [m.id, m.status, m.fmt]), [["LIVE1", "live", "Test"], ["FC1", "live", "FC"]]);
+  assert.equal(body.matches[1].teams[0].runs, 379);
+  assert.ok(body.matches.every((m) => !("url" in m)));
 });

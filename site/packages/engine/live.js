@@ -321,6 +321,28 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
   return out;
 }
 
+/**
+ * Matches our own schedule file marks `Live` that nothing else here lists: the source's home list and schedule page leave first-class games out, so a day of them had no row at all.
+ * The schedule word alone is not evidence (it can be an hour old), so the feed keeps one only when its own match page says play is on.
+ */
+export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
+  const ids = new Set((rows || []).map((m) => String(m.id)));
+  const out = [];
+  for (const f of schedule || []) {
+    const t = Date.parse(f.start_utc || "");
+    if (f.status !== "Live" || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || now - t >= keepMsFor(f.format)) continue;
+    const there = ids.has(f.match_id) || (rows || []).some((m) => {
+      const n = (m.teams || []).map((x) => teamKey(x.name));
+      return n.includes(teamKey(f.team_a)) && n.includes(teamKey(f.team_b)) && (!m.start || Math.abs(Date.parse(m.start) - t) < sameMatchWindowFor(f.format, m.fmt === "Test" && f.format === "FC" ? "FC" : m.fmt));
+    });
+    if (there) continue;
+    ids.add(f.match_id);
+    out.push({ id: f.match_id, status: "live", fmt: f.format, start: new Date(t).toISOString(), summary: "", note: "", session: "",
+      url: `${base}${f.url}`, teams: [{ name: f.team_a, abbr: f.team_a }, { name: f.team_b, abbr: f.team_b }], innings: [], players: [] });
+  }
+  return out;
+}
+
 export function pricedLive(matches, books) {
   if (!books?.length) return [];
   return (matches || []).filter((m) => {
@@ -890,9 +912,10 @@ export function buildMatch(row, live, card, prior = null) {
     return { ...t, display, runs: last.runs, wkts: last.wkts, overs: last.overs };
   });
   const scored = lined.some((t) => t.display);
+  const multiDay = row.fmt === "Test" || row.fmt === "FC";
   const session = isSessionLine(live?.summary) || isSessionLine(row.summary);
   const tossDone = isTossComplete(live?.summary) || isTossComplete(row.summary);
-  const over = isResultLine(live?.summary) || isResultLine(row.summary) || ((row.status === "final" || live?.status === "final") && row.fmt !== "Test" && !session);
+  const over = isResultLine(live?.summary) || isResultLine(row.summary) || ((row.status === "final" || live?.status === "final") && !multiDay && !session);
   // keep schedule/match-page live (bare Live, session delay, toss done) even with no totals yet
   const status = over ? "final" : scored || session || tossDone || live?.status === "live" || row.status === "live" ? "live" : "upcoming";
   const rawLive = String(live?.summary || "").trim();
@@ -900,8 +923,8 @@ export function buildMatch(row, live, card, prior = null) {
   const raw = (over ? [rawLive, rawRow].find(isResultLine) : [rawLive, rawRow].find(isSessionLine) || [rawLive, rawRow].find(isTossComplete))
     || (rawLive && !/^live$/i.test(rawLive) ? rawLive : rawRow);
   const summary = raw && !/^live$/i.test(raw) ? raw
-    : (status === "live" && row.fmt === "Test" && (live?.status === "final" || row.status === "final") ? "Close of play" : raw);
-  const badge = over ? "" : sessionLabel(summary) || (status === "live" && row.fmt === "Test" && (live?.status === "final" || row.status === "final" || /close of play/i.test(summary)) ? "Stumps" : "");
+    : (status === "live" && multiDay && (live?.status === "final" || row.status === "final") ? "Close of play" : raw);
+  const badge = over ? "" : sessionLabel(summary) || (status === "live" && multiDay && (live?.status === "final" || row.status === "final" || /close of play/i.test(summary)) ? "Stumps" : "");
   const freshOvers = live?.overs || [];
   const overs = oversTapeReset(prior, lined) ? freshOvers : mergeOversTape(prior?.overs, freshOvers);
   return {

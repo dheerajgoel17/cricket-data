@@ -80,6 +80,12 @@ def verified_live(schedule: list[dict], now: dt.datetime, home: str, away: str, 
     return hits == 1
 
 
+def report(key: str, listed: int, live: int, matches: int, stopped: str | None = None) -> None:
+    """One stderr line for a reader: cricket events its listing held, how many it took as started, how many gave lines, and why it ended early. Without it a refused, an empty and an
+    unmatched listing all count 0. No host or address: `stopped` is a status code or an error's type name."""
+    print(f"inplay {key} listed={listed} live={live} matches={matches}" + (f" stopped={stopped}" if stopped else ""), file=sys.stderr)
+
+
 def wanted_first(items: list, wanted: list[tuple[str, str]], sides) -> list:
     """`items` with the ones whose two sides (from `sides(item)`) are a wanted pair first; the order inside each group is kept."""
     keys = {frozenset((_core(a), _core(b))) for a, b in wanted}
@@ -249,7 +255,8 @@ def all_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None, *
         try:
             return key, fn(now, wanted)
         except Exception as e:  # not configured, or down: this source gives nothing, the others carry on
-            print(f"inplay {key} skipped: {type(e).__name__}", file=sys.stderr)
+            code = getattr(e, "code", None)  # an HTTP refusal's status tells a block from a broken reader
+            print(f"inplay {key} skipped: {type(e).__name__}" + (f" {code}" if isinstance(code, int) else ""), file=sys.stderr)
             return key, []
 
     readers = (("feedk", k_matches), ("feede", e_matches), ("feedi", i_matches),

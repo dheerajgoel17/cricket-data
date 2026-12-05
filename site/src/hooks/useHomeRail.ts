@@ -51,9 +51,10 @@ export function useHomeRail(): { ready: boolean; fixtures: any[] } {
     const now = Date.now();
     const stateOf = (f: any) => fixtureState(f, liveForFixture(live.data, f)?.status);
     const ranked = rankFixtures(fx, homeTeam(), stateOf, rail);
-    // usePricedFixtures already drops source-only rows; keep the filter so a stale noProps never reappears.
+    // matches with prices first; the live ones nobody prices follow them, ordered the same way
     const priced = ranked.filter((f) => !f.noProps);
-    const arranged = arrangeFixtures(keepFinished(priced.filter((f) => stateOf(f) === "final")).concat(priced.filter((f) => stateOf(f) !== "final")), stateOf, homeTeam(), rail);
+    const arranged = arrangeFixtures(keepFinished(priced.filter((f) => stateOf(f) === "final")).concat(priced.filter((f) => stateOf(f) !== "final")), stateOf, homeTeam(), rail)
+      .concat(arrangeFixtures(ranked.filter((f) => f.noProps && stateOf(f) === "live"), stateOf, homeTeam(), rail));
     const upcoming = arranged.filter((f) => stateOf(f) === "upcoming" && Date.parse(f.start) < now + SHOW_AHEAD_MS);
     const cap = new Set(upcoming);
     return arranged.filter((f) => stateOf(f) !== "upcoming" || cap.has(f));

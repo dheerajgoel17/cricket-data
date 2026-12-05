@@ -212,3 +212,12 @@ def test_with_a_relay_every_call_goes_through_it_with_the_key_and_the_real_addre
     assert calls[1][2]["Content-Type"] == "application/x-www-form-urlencoded" and calls[2][3].startswith(b"market_ids[]=")
     monkeypatch.delenv("FEEDG_RELAY_KEY")
     assert feedg.relay() is None  # no key: direct calls
+
+
+def test_a_live_read_says_what_it_listed_and_why_it_gave_nothing(env, monkeypatch, capsys):
+    serve(monkeypatch)
+    feedg.live_matches(parse_ts(STAMP))
+    assert capsys.readouterr().err.strip() == "inplay feedg listed=2 live=1 matches=1"
+    serve(monkeypatch, fail="/api/guest/event/")
+    assert feedg.live_matches(parse_ts(STAMP)) == []
+    assert capsys.readouterr().err.strip() == "inplay feedg listed=2 live=1 matches=0 stopped=HTTP 429"

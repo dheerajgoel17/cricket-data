@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timezone
 
 import synth
 
@@ -650,6 +651,13 @@ def test_untracked_formats_and_series_are_not_published(tmp_path):
     assert B._untracked(cfg) == ({"FC"}, ["ranji"])
     assert B._untracked(tmp_path / "missing.json") == (set(), [])
     assert "FC" in B._untracked()[0]  # the shipped config hides first-class
+    (tmp_path / "fixtures").mkdir()
+    (tmp_path / "fixtures" / "upcoming.csv").write_text(
+        "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+        "2026-11-05T00:00Z,1,Shield,FC,male,Victoria,Queensland,V,Live,/u,\n"
+        "2026-11-09T00:00Z,2,Shield,FC,male,Tasmania,South Australia,V,Upcoming,/u,\n", encoding="utf-8")
+    got = B.build_fixtures(tmp_path, None, {}, datetime(2026, 11, 6, tzinfo=timezone.utc))
+    assert [(f["a"], f["status"]) for f in got] == [("Victoria", "Live")]  # in play: listed whatever the config hides
 
 
 def _minted_game(date, mid, name, pid, n=22):

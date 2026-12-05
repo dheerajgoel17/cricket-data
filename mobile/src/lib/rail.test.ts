@@ -112,6 +112,15 @@ describe("a started match (begun, no word that play is on)", () => {
   });
 });
 
+describe("matches nobody prices", () => {
+  test("a live one is listed after the priced live ones; an upcoming one is not listed", () => {
+    const fixtures = [fx("free", "Bahrain", "Bhutan", -1, { status: "Live" }), fx("paid", "Kuwait", "Canada", -2, { status: "Live" }), fx("later", "Italy", "Namibia", 5)];
+    const live = scored(["Bahrain", "Bhutan", -1], ["Kuwait", "Canada", -2]);
+    const r = buildRail({ fixtures, lines: books(["Kuwait vs Canada", -2]), live, now: NOW });
+    expect(r.map((x) => [x.fixture.id, x.noProps, !!x.live])).toEqual([["paid", false, true], ["free", true, true]]);
+  });
+});
+
 describe("fixtureState", () => {
   test("a Test at the close of a day, with no result, is still on", () => {
     expect(fixtureState(fx("t", "South Africa", "Australia", -30, { fmt: "Test", status: "Completed" }), undefined, NOW)).toBe("live");
@@ -128,15 +137,15 @@ describe("phaseView", () => {
   const item = (id: string, state: RailItem["state"], noProps = false): RailItem => ({ fixture: { id }, state, live: null, noProps });
   const items = [item("a", "live"), item("b", "live"), item("c", "upcoming"), item("d", "final"), item("e", "upcoming", true), item("f", "live", true)];
 
-  test("counts are of priced games only", () => {
-    expect(phaseView(items).counts).toEqual({ live: 2, pre: 1, final: 1 });
+  test("counts are the priced games, and under In play the unpriced live ones too", () => {
+    expect(phaseView(items).counts).toEqual({ live: 3, pre: 1, final: 1 });
   });
   test("with no tap it opens In play when anything is on", () => {
     const v = phaseView(items);
     expect(v.phase).toBe("live");
-    expect(v.shown.map((i) => i.fixture.id)).toEqual(["a", "b"]);
+    expect(v.shown.map((i) => i.fixture.id)).toEqual(["a", "b", "f"]);
   });
-  test("noProps rows stay out of every phase (including Pre-match)", () => {
+  test("noProps rows that are not live stay out (Pre-match)", () => {
     expect(phaseView(items, "pre").shown.map((i) => i.fixture.id)).toEqual(["c"]);
   });
   test("an empty In play opens Pre-match", () => {
