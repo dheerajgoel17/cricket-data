@@ -18,6 +18,8 @@ import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
+from cricket_site import sides
+
 from . import config
 from .adapters import feede, feedf, feedg, feedi, feedk, feedl
 from .adapters.base import Pace
@@ -59,25 +61,44 @@ def live_fixtures(path: str, now: dt.datetime | None = None) -> list[tuple[str, 
     return [(r["team_a"], r["team_b"]) for r in live_schedule(path)]
 
 
-def verified_live(schedule: list[dict], now: dt.datetime, home: str, away: str, kickoff: dt.datetime) -> bool:
-    """Match a book without an in-play flag to one fresh, explicitly live score fixture."""
-    def key(name):
-        return re.sub(r"[^a-z0-9]+", "", name.casefold())
-
-    pair = {key(home), key(away)}
+def schedule_row(schedule: list[dict], now: dt.datetime, home: str, away: str, kickoff: dt.datetime) -> dict | None:
+    """The one fresh, explicitly live fixture of our schedule that a book's started ``home`` v ``away`` at ``kickoff`` is, or None (none, or more than one). Sides are compared by the
+    key of ``cricket_site.sides`` (aliases, the women's marker); an age or A-team tag must be on both, and the gender must agree."""
+    pair = frozenset((sides.side_key(home), sides.side_key(away)))
     if len(pair) != 2 or kickoff > now:
-        return False
-    hits = 0
+        return None
+    gender = sides.match_gender(home, away)
+    hits = []
     for fixture in schedule:
         if fixture["status"].strip().lower() not in ("live", "innings break", "stumps"):
             continue
-        if pair != {key(fixture["team_a"]), key(fixture["team_b"])}:
+        theirs = frozenset((sides.side_key(fixture["team_a"]), sides.side_key(fixture["team_b"])))
+        hint = (fixture.get("gender") or "").strip().lower()
+        if pair != theirs or sides.match_gender(fixture["team_a"], fixture["team_b"], fixture.get("series"), hint) != gender:
             continue
         start = parse_ts(fixture.get("start_utc"))
-        window = dt.timedelta(days=6 if fixture.get("format") in ("FC", "Test") else 1)
-        if start and dt.timedelta(0) <= now - start <= window and abs(start - kickoff) <= dt.timedelta(minutes=90):
-            hits += 1
-    return hits == 1
+        multi = fixture.get("format") in ("FC", "Test")
+        window = dt.timedelta(days=6 if multi else 1)
+        if not start or not dt.timedelta(0) <= now - start <= window:
+            continue
+        apart = kickoff - start
+        if multi and apart > dt.timedelta(0):  # a book lists a first-class match afresh each day, at that day's start: compare the time of day
+            apart -= dt.timedelta(days=round(apart / dt.timedelta(days=1)))
+        if abs(apart) <= dt.timedelta(minutes=90):
+            hits.append(fixture)
+    return hits[0] if len(hits) == 1 else None
+
+
+def fixture_kickoff(fixture: dict | None, listed: str) -> str:
+    """The start a live match's lines are filed under: our fixture's own when it is a multi-day match (the book's is only today's), else the book's."""
+    if fixture and fixture.get("format") in ("FC", "Test") and (start := parse_ts(fixture.get("start_utc"))):
+        return iso(start)
+    return listed
+
+
+def verified_live(schedule: list[dict], now: dt.datetime, home: str, away: str, kickoff: dt.datetime) -> bool:
+    """Match a book without an in-play flag to one fresh, explicitly live score fixture."""
+    return schedule_row(schedule, now, home, away, kickoff) is not None
 
 
 def report(key: str, listed: int, live: int, matches: int, stopped: str | None = None) -> None:
@@ -157,6 +178,7 @@ def k_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None) -> 
     pace = Pace(config.get("FEEDK_SPACING_SECS"), lambda u: http_json(u, retries=0)[0])
     deadline = time.monotonic() + BUDGET_SECS
     out = []
+    listed = live = 0
     for aid, name in accounts.items():
         try:
             listing = pace.get(f"{base}/{aid}/listView/cricket.json?{feedk.QS}&useCombined=true&ncid={int(time.time() * 1000)}")
@@ -164,6 +186,8 @@ def k_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None) -> 
             print(f"inplay K {type(e).__name__}", file=sys.stderr)
             continue
         started = [e["event"] for e in listing.get("events") or [] if (e.get("event") or {}).get("state") == "STARTED"]
+        listed += len(listing.get("events") or [])
+        live += len(started)
         started = wanted_first(started, wanted or [], lambda ev: (ev.get("homeName"), ev.get("awayName")))
         for ev in started[:MAX_EVENTS]:
             if time.monotonic() > deadline:
@@ -178,6 +202,7 @@ def k_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None) -> 
             if lines and full.get("homeName") and full.get("awayName"):
                 comp = " / ".join(p.get("englishName") or p.get("name") or "" for p in (full.get("path") or [])[1:])
                 out.append({"home": full["homeName"], "away": full["awayName"], "league": comp, "kickoff": iso(parse_ts(full["start"])) if full.get("start") else None, "lines": lines})
+    report("feedk", listed, live, len(out))
     return out
 
 
@@ -261,7 +286,8 @@ def all_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None, *
 
     readers = (("feedk", k_matches), ("feede", e_matches), ("feedi", i_matches),
                ("feedf", lambda t, _wanted: feedf.live_matches(t, schedule or [])),
-               ("feedg", feedg.live_matches), ("feedl", feedl.live_matches))
+               ("feedg", feedg.live_matches),
+               ("feedl", lambda t, wanted: feedl.live_matches(t, wanted, schedule or [])))
     with ThreadPoolExecutor(max_workers=len(readers)) as pool:
         results = list(pool.map(read, readers))
     return [match for _, got in results for match in got], {key: len(got) for key, got in results}

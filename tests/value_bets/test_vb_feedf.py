@@ -1,3 +1,4 @@
+import datetime as dt
 import json
 import urllib.error
 from pathlib import Path
@@ -204,3 +205,33 @@ def test_a_premium_players_lines_carry_the_innings_the_market_name_wrote():
     named = [r for r in rows if r["market_type"] in ("batter_runs", "batter_milestone")]
     assert named and all(r["inn_hint"] == 1 for r in named)  # "1st innings - <Last, First> total / to score N"
     assert all(r.get("inn_hint") is None for r in rows if r["market_type"] == "player_points")
+
+
+def test_a_leading_acronym_stays_whole_in_a_short_name():
+    assert feedf.abbreviates("MIE", "MI Emirates")
+    assert not feedf.abbreviates("MIE", "Sharjah Warriors")
+    assert feedf.live_side("MIE", ("MI Emirates", "Sharjah Warriors")) == "MI Emirates"
+
+
+def test_started_match_is_found_under_the_books_other_name_for_a_side():
+    from value_bets.inplay_extra import verified_live
+
+    now = dt.datetime(2026, 12, 5, 6, tzinfo=dt.timezone.utc)
+    start = dt.datetime(2026, 12, 4, 23, 30, tzinfo=dt.timezone.utc)
+    row = {"team_a": "New South Wales", "team_b": "Western Australia", "status": "Live", "start_utc": "2026-12-04T23:30Z", "format": "FC", "series": "Sheffield Shield", "gender": "male"}
+    assert verified_live([row], now, "New South Wales Blues", "Western Australia", start)
+    assert not verified_live([row], now, "New South Wales Blues W", "Western Australia W", start)
+    assert not verified_live([row], now, "New South Wales Blues", "Victoria", start)
+
+
+def test_a_first_class_match_relisted_each_day_is_ours_and_keeps_our_start():
+    from value_bets.inplay_extra import fixture_kickoff, schedule_row
+
+    now = dt.datetime(2026, 12, 5, 6, tzinfo=dt.timezone.utc)
+    row = {"team_a": "South Australia", "team_b": "Tasmania", "status": "Live", "start_utc": "2026-12-03T00:00Z", "format": "FC", "series": "Sheffield Shield", "gender": "male"}
+    day3 = dt.datetime(2026, 12, 5, 0, tzinfo=dt.timezone.utc)
+    got = schedule_row([row], now, "South Australia Redbacks", "Tasmanian Tigers", day3)
+    assert got is row and fixture_kickoff(got, "2026-12-05T00:00:00Z") == "2026-12-03T00:00:00Z"
+    # another hour of the day is another match, and a one-day match is never re-dated
+    assert schedule_row([row], now, "South Australia", "Tasmania", day3 + dt.timedelta(hours=4)) is None
+    assert schedule_row([{**row, "format": "T20"}], now, "South Australia", "Tasmania", day3) is None

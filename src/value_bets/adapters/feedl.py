@@ -304,8 +304,28 @@ class Swarm:
         return last
 
 
-def live_lines(markets: list[dict], book: str) -> list[dict]:
-    from ..inplay_extra import SKIP_MARKET, _ou, _pick
+LIVE_BATTER = re.compile(r"^(?P<p>.+?) Total Runs 2[- ]Way$", re.I)
+LIVE_SIDE_TOTAL = re.compile(r"^(?P<team>.+?) Total Runs$", re.I)
+LIVE_OVER = re.compile(r"^(?:(?P<inn>1st|2nd) Innings, )?(?P<n>\d+)(?:st|nd|rd|th) Over, (?P<team>.+?) - Total Runs$|^(?P<team2>.+?) (?P<n2>\d+)(?:st|nd|rd|th) Over Total Runs$", re.I)
+
+
+def _live_ou(name: str, line: float, prices: dict, book: str, teams: tuple, limited: bool) -> dict:
+    """One in-play over / under under the names the engine reads: a batter's runs, a side's innings total (only when the match is known to have one innings a side: the market does not say
+    which), runs in one over; anything else keeps the book's own name."""
+    from ..inplay_extra import _ou
+
+    side = {t.casefold(): t for t in teams if t}
+    if (m := LIVE_BATTER.match(name)) and m["p"].casefold() not in side:
+        return _ou("player_runs", line, prices, book, player=m["p"])
+    if (m := LIVE_OVER.match(name)) and (team := side.get((m["team"] or m["team2"]).casefold())):
+        return _ou("ou", line, prices, book, market=f"{team} Runs in Over {m['n'] or m['n2']}" + (f" {m['inn']} Innings" if m["inn"] else ""))
+    if limited and (m := LIVE_SIDE_TOTAL.match(name)) and (team := side.get(m["team"].casefold())):
+        return _ou("team_runs", line, prices, book, team=team, inn=1)
+    return _ou("ou", line, prices, book, market=name)
+
+
+def live_lines(markets: list[dict], book: str, teams: tuple = (), limited: bool = False) -> list[dict]:
+    from ..inplay_extra import SKIP_MARKET, _pick
 
     lines = []
     for market in markets:
@@ -318,22 +338,30 @@ def live_lines(markets: list[dict], book: str) -> list[dict]:
         if quote := _ou_events(events):
             line, prices = quote
             if line is not None:
-                lines.append(_ou("ou", line, prices, book, market=name))
+                lines.append(_live_ou(name, line, prices, book, teams, limited))
         elif pick := _pick(name, _named(events), book):
             lines.append(pick)
     return lines
 
 
-def live_matches(now: dt.datetime, wanted=None) -> list[dict]:
-    return _fetch(iso(now), live=True, wanted=wanted)[1]["matches"]
+def live_matches(now: dt.datetime, wanted=None, schedule=None) -> list[dict]:
+    return _fetch(iso(now), live=True, wanted=wanted, schedule=schedule)[1]["matches"]
 
 
 def fetch(fetched_at: str):
     return _fetch(fetched_at)
 
 
-def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
-    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, report, wanted_first
+def _fetch(fetched_at: str, *, live: bool = False, wanted=None, schedule=None):
+    from ..inplay_extra import (
+        BUDGET_SECS,
+        MAX_EVENTS,
+        MAX_LINES,
+        fixture_kickoff,
+        report,
+        schedule_row,
+        wanted_first,
+    )
 
     s = settings()
     if not s:
@@ -364,7 +392,7 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
         games = [
             g for g in games
             if (g.get("markets_count") or 0) >= (1 if live else 3) and g.get("start_ts")
-            and ((live and g.get("is_live") is True and float(g["start_ts"]) <= now.timestamp())
+            and ((live and g.get("is_live") == 1 and float(g["start_ts"]) <= now.timestamp())
                  or (not live and not g.get("is_live") and now.timestamp() <= float(g["start_ts"]) <= horizon.timestamp()))
             and not SKIP_COMP.search(f"{g.get('team1_name')} {g.get('team2_name')}")
         ]
@@ -402,9 +430,10 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
             last_pull = time.monotonic()
             markets = _walk_markets(mr)
             if live:
-                lines = live_lines(markets, s["NAME"])
+                fixture = schedule_row(schedule or [], now, home, away, parse_ts(start))
+                lines = live_lines(markets, s["NAME"], (home, away), bool(fixture) and fixture.get("format") not in ("FC", "Test"))
                 if lines:
-                    matches.append({"home": home, "away": away, "league": "", "kickoff": start, "lines": lines[:MAX_LINES]})
+                    matches.append({"home": home, "away": away, "league": "", "kickoff": fixture_kickoff(fixture, start), "lines": lines[:MAX_LINES]})
                 continue
             r, fx, cat, lo = parse_markets(markets, common)
             rows += r

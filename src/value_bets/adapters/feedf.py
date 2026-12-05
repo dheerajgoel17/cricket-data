@@ -151,9 +151,12 @@ def person(last: str, first: str) -> str:
 
 
 def abbreviates(abbr: str, name: str) -> bool:
-    """True when ``abbr`` ("SL", "ENG") is the initials of ``name`` or its letters in order ("England" -> ENG)."""
+    """True when ``abbr`` ("SL", "ENG") is the initials of ``name``, its letters in order ("England" -> ENG), or a leading acronym kept whole before the other initials ("MI Emirates" -> MIE)."""
     a, words = re.sub(r"[\s.]", "", abbr.lower()), name.lower().split()
     if a == "".join(w[0] for w in words):
+        return True
+    first = name.split()[0]
+    if len(words) > 1 and 1 < len(first) <= 3 and first.isupper() and a == words[0] + "".join(w[0] for w in words[1:]):
         return True
     it = iter(name.lower().replace(" ", ""))
     return len(words) == 1 and all(ch in it for ch in a)
@@ -351,7 +354,15 @@ def fetch(fetched_at: str):
 
 
 def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
-    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, report, verified_live
+    from ..inplay_extra import (
+        BUDGET_SECS,
+        MAX_EVENTS,
+        MAX_LINES,
+        fixture_kickoff,
+        report,
+        schedule_row,
+        verified_live,
+    )
 
     live = schedule is not None
     s = settings()
@@ -405,7 +416,7 @@ def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
                         lines.extend(live_session(market.get("marketType") or "", sides, s["NAME"], over, under))
                 if lines:
                     matches.append({"home": sides[0], "away": sides[1], "league": ev["common"]["competition"],
-                                    "kickoff": ev["common"]["start_utc"], "lines": lines[:MAX_LINES]})
+                                    "kickoff": fixture_kickoff(schedule_row(schedule, now, *sides, parse_ts(ev["common"]["start_utc"])), ev["common"]["start_utc"]), "lines": lines[:MAX_LINES]})
                 continue
             r, fx, left = parse_fancy(j.get("data"), ev, fetched_at)
             rows += r; fancy += fx; info["left_out"].update(left)
