@@ -67,7 +67,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
         <View style={styles.left}>
           <View style={styles.titleRow}>
             <Text style={styles.label} numberOfLines={2}>{r.label}</Text>
-            {r.live ? <InPlayBadge /> : null}
+            {r.live ? <InPlayBadge held={r.held} /> : null}
           </View>
           {subText ? <Text style={styles.sub} numberOfLines={toss ? 2 : 1}>{subText}</Text> : null}
           {toss ? (

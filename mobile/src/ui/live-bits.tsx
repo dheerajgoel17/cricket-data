@@ -14,8 +14,9 @@ export function LiveBadge() {
 }
 
 /** Line and odds are in-play ("In play line"). */
-export function InPlayBadge() {
-  return <StatusLabel tone="inPlay" surface="soft" />;
+export function InPlayBadge({ held }: { held?: boolean }) {
+  // `held`: no book offers the line right now; it stays, and is graded, with the amber break mark
+  return held ? <StatusLabel tone="session" surface="soft">Suspended</StatusLabel> : <StatusLabel tone="inPlay" surface="soft" />;
 }
 
 /** Where the line stood before the match; nothing when it has not moved. Scan rows use `Opened at`. */

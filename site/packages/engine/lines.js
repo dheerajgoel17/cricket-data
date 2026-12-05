@@ -68,7 +68,7 @@ export function bookQuotes(lines) {
       if (b.under > 1 && !(unders.get(b.source)?.line >= l.line)) unders.set(b.source, { line: l.line, price: b.under });
       continue;
     }
-    const q = { source: b.source, name: bookName(b.source), line: l.line, over: b.over, under: b.under > 1 ? b.under : null, ...(b.live ? { live: true, ...(b.opened != null ? { opened: b.opened } : {}) } : {}), ...(b.moved ? { moved: b.moved } : {}) };
+    const q = { source: b.source, name: bookName(b.source), line: l.line, over: b.over, under: b.under > 1 ? b.under : null, ...(b.live ? { live: true, ...(b.held ? { held: true } : {}), ...(b.opened != null ? { opened: b.opened } : {}) } : {}), ...(b.moved ? { moved: b.moved } : {}) };
     const cur = mine.get(b.source);
     if (!cur || far(q) < far(cur) - 1e-9 || (Math.abs(far(q) - far(cur)) <= 1e-9 && q.line < cur.line)) mine.set(b.source, q);
   }

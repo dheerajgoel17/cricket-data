@@ -15,6 +15,10 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-05 — Suspended in-play lines
+
+`InPlayBadge` (web and app) takes `held`: the existing `StatusLabel` session tone reading "Suspended", on prop, fancy and live market rows whose line no book offers right now. No new tone or surface.
+
 ### 2026-12-05 — Unlinked in-play batter on Props
 
 A match's Props tab (web and app) lists an in-play runs line whose batter has no player of ours as the existing `LiveMarketRow`, above the scored rows. No new variant.
