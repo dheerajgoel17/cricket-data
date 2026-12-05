@@ -4,7 +4,7 @@ name: In-play probe
 # Runs on a PR that touches the probe (proves what the feed gives from GitHub's runners) or by hand. Commits nothing.
 on:
   pull_request:
-    paths: ["scripts/probe_inplay.py", ".github/workflows/inplay-probe.yml"]
+    paths: ["scripts/probe_inplay.py", "scripts/probe_inplay_readers.py", ".github/workflows/inplay-probe.yml"]
   workflow_dispatch:
 
 env:
@@ -27,3 +27,22 @@ jobs:
         run: pip install -e ".[value-bets]"
       - name: Probe
         run: python scripts/probe_inplay.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Why the other readers give no lines
+        env:
+          FEEDF_NAME: ${{ secrets.FEEDF_NAME }}
+          FEEDF_API: ${{ secrets.FEEDF_API }}
+          FEEDF_PREMIUM: ${{ secrets.FEEDF_PREMIUM }}
+          FEEDF_TENANT: ${{ secrets.FEEDF_TENANT }}
+          FEEDG_RELAY: ${{ secrets.FEEDG_RELAY }}
+          FEEDG_RELAY_KEY: ${{ secrets.FEEDG_RELAY_KEY }}
+          FEEDG_RELAY_ALT: ${{ secrets.FEEDG_RELAY_ALT }}
+          FEEDG_RELAY_ALT_KEY: ${{ secrets.FEEDG_RELAY_ALT_KEY }}
+          FEEDG_NAME: ${{ secrets.FEEDG_NAME }}
+          FEEDG_API: ${{ secrets.FEEDG_API }}
+          FEEDL_WS: ${{ secrets.FEEDL_WS }}
+          FEEDL_SITE: ${{ secrets.FEEDL_SITE }}
+          FEEDL_NAME: ${{ secrets.FEEDL_NAME }}
+          FEEDL_SOURCE: ${{ secrets.FEEDL_SOURCE }}
+        run: |
+          pip install "curl_cffi>=0.17" "websocket-client>=1.8"
+          python scripts/probe_inplay_readers.py data/fixtures/upcoming.csv | tee -a "$GITHUB_STEP_SUMMARY"
