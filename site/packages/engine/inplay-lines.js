@@ -336,6 +336,36 @@ export function liveRows(doc, fixture) {
   return (doc?.live || []).find(same)?.markets || [];
 }
 
+const savedLabel = (l) => l.market || (l.kind === "player_runs" ? `${l.player} runs` : `${l.team} ${ordinal(l.inn)}innings runs`.trim());
+const ordinal = (n) => (n === 2 ? "2nd " : n === 1 ? "1st " : "");
+const price2 = (n) => Number(n).toFixed(2);
+
+/**
+ * A match's saved in-play file (`value_bets/inplay`, written and graded by the pipeline) as result rows: one per market and line, the books that quoted it joined. The verdict is the file's;
+ * nothing is graded here. Graded rows first, then by name with numbers in order ("Over 2" before "Over 10").
+ */
+export function savedRows(doc, sides = []) {
+  const rows = new Map();
+  for (const l of doc?.lines || []) {
+    const key = [l.kind, flat(l.player), flat(l.team), l.inn || 0, flat(l.market), l.line ?? ""].join("|");
+    let row = rows.get(key);
+    if (!row) rows.set(key, (row = { key, label: savedLabel(l), team: l.team || liveMarketSide(l.market || "", sides), line: l.line ?? null, result: null, verdict: null, void: false, quotes: [] }));
+    if (l.verdict != null) { row.verdict = l.verdict; row.result = l.result; }
+    if (l.void) row.void = true;
+    const prices = l.kind === "pick" || l.outcomes ? (l.outcomes || []).map((o) => `${o.label} ${price2(o.price)}`) : [l.over > 1 ? `O ${price2(l.over)}` : "", l.under > 1 ? `U ${price2(l.under)}` : ""];
+    row.quotes.push([...prices.filter(Boolean), l.book].filter(Boolean).join(" "));
+  }
+  const graded = (r) => (r.verdict != null || r.void ? 0 : 1);
+  return [...rows.values()]
+    .map((r) => ({
+      ...r,
+      state: r.void ? "void" : r.verdict == null ? "open" : r.verdict === "push" ? "push" : "graded",
+      outcome: r.void ? "VOID" : r.verdict == null ? "No result" : `${r.result} · ${r.verdict === "over" ? "Over" : r.verdict === "under" ? "Under" : r.verdict === "push" ? "Push" : r.verdict}`,
+      sub: [r.line != null ? `Line ${r.line}` : "", r.quotes[0], r.quotes.length > 1 ? `+${r.quotes.length - 1}` : ""].filter(Boolean).join(" · "),
+    }))
+    .sort((x, y) => graded(x) - graded(y) || x.label.localeCompare(y.label, undefined, { numeric: true }) || (x.line ?? 0) - (y.line ?? 0));
+}
+
 /** How long a batter's or side's first live line is remembered after the feed last listed it (a feed that drops it for a round or two does not start it over; a new innings lists it again much later). */
 export const FIRST_GRACE_MS = 20 * 60e3;
 

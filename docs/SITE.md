@@ -200,6 +200,12 @@ Where the lines come from: `/api/inplay` (~15 s, asked only while a match is on)
 
 **The site shows a filtered view; the log keeps all of it.** Tables only fold in live prices for markets with no pre-match offer (`liveMerge`); every line the readers give — including markets that stay off the UI because they were priced before the start — is appended to the Supabase table `inplay_log` by the same snapshot job, with the score at that moment, for later grading (PROJECT_GUIDE 5.10, docs/OPERATIONS.md "In-play line log"). The site never reads that table and settlement never uses it; nothing on a page depends on it.
 
+### In-play results
+
+A fixture's kept in-play lines (`value_bets/inplay/<month>/<id>.json`, docs/VALUE_BETS.md "Saved in-play lines") are listed under Match Fancy, web and app, once the match has no live lines: one row per market and
+line with the books that quoted it and the file's result ("11 · Over", VOID, or "No result"). Graded rows come first. The grade is the pipeline's (`savedRows` only formats it). A match with no pre-match lines still opens
+from its link through this file.
+
 ## UI structure: reuse first
 Prefer the patterns already on the site over inventing a new shell, chrome or interaction for each feature. Full catalogue, compatibility with the app, and endpoint matrices: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 

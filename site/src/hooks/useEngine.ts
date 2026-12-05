@@ -5,7 +5,7 @@ import { bookFixtures, fixtureInBooks, liveForFixture, teamTotalsPresent } from 
 import { archiveFixture, preMatchBooks, keepMsFor, sameFixtureId, teamKey, withArchive } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
 import { useData } from "@/lib/data";
-import { loadArchive } from "@/lib/feeds";
+import { loadArchive, loadSavedInplay } from "@/lib/feeds";
 import { linesQuery } from "@/lib/queries";
 import { useLinesLive } from "@/hooks/useLinesLive";
 import { useLiveDoc } from "@/hooks/useLive";
@@ -36,15 +36,18 @@ export function useFixtureBooks(id: string) {
   const fid = listed?.id ?? id;
   const archive = useQuery({ queryKey: ["archive", fid], enabled: need, queryFn: () => loadArchive(fid), staleTime: Infinity });
   const entry = need ? archive.data ?? null : null;
+  // a match nobody priced before the start has no archive file; its saved in-play file still names it
+  const kept = useQuery({ queryKey: ["saved-inplay", fid], enabled: need && !listed && archive.isFetched && !entry, queryFn: () => loadSavedInplay(fid), staleTime: 10 * 60e3 });
+  const only = !listed && !entry && kept.data ? { id: kept.data.id, fixture: { start: kept.data.start, fmt: kept.data.fmt, gender: kept.data.gender, a: kept.data.a, b: kept.data.b, venue: "", series: kept.data.league } } : null;
   return useMemo(() => {
     const teamIx = (name: string, g: string) => {
       const ts: any[] = store.teams || [], gi = g === "female" ? 1 : 0, mine = (t: any) => (t.g ?? 0) === gi;
       const i = ts.findIndex((t) => mine(t) && t.n === name);
       return i >= 0 ? i : ts.findIndex((t) => mine(t) && teamKey(t.n) === teamKey(name));
     };
-    return { fx: listed ?? (entry ? archiveFixture(entry, teamIx) : null), doc: entry ? withArchive(lines.data, entry) : lines.data, archived: !!entry,
-      isLoading: fixtures.isLoading || (need && archive.isLoading) };
-  }, [listed, entry, lines.data, fixtures.isLoading, need, archive.isLoading, store]);
+    return { fx: listed ?? (entry || only ? archiveFixture(entry ?? only, teamIx) : null), doc: entry ? withArchive(lines.data, entry) : lines.data, archived: !!entry,
+      isLoading: fixtures.isLoading || (need && archive.isLoading) || kept.isLoading };
+  }, [listed, entry, only?.id, lines.data, fixtures.isLoading, need, archive.isLoading, kept.isLoading, store]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 const startedSince = (f: any, ms: number, now: number) => (f.start.length > 10 ? f.start : `${f.start}T23:59Z`) >= new Date(now - ms).toISOString();
