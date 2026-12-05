@@ -178,6 +178,7 @@ def k_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None) -> 
     pace = Pace(config.get("FEEDK_SPACING_SECS"), lambda u: http_json(u, retries=0)[0])
     deadline = time.monotonic() + BUDGET_SECS
     out = []
+    listed = live = 0
     for aid, name in accounts.items():
         try:
             listing = pace.get(f"{base}/{aid}/listView/cricket.json?{feedk.QS}&useCombined=true&ncid={int(time.time() * 1000)}")
@@ -185,6 +186,8 @@ def k_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None) -> 
             print(f"inplay K {type(e).__name__}", file=sys.stderr)
             continue
         started = [e["event"] for e in listing.get("events") or [] if (e.get("event") or {}).get("state") == "STARTED"]
+        listed += len(listing.get("events") or [])
+        live += len(started)
         started = wanted_first(started, wanted or [], lambda ev: (ev.get("homeName"), ev.get("awayName")))
         for ev in started[:MAX_EVENTS]:
             if time.monotonic() > deadline:
@@ -199,6 +202,7 @@ def k_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None) -> 
             if lines and full.get("homeName") and full.get("awayName"):
                 comp = " / ".join(p.get("englishName") or p.get("name") or "" for p in (full.get("path") or [])[1:])
                 out.append({"home": full["homeName"], "away": full["awayName"], "league": comp, "kickoff": iso(parse_ts(full["start"])) if full.get("start") else None, "lines": lines})
+    report("feedk", listed, live, len(out))
     return out
 
 
