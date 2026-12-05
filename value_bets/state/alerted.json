@@ -48,5 +48,10 @@
   "edge": 0.0524,
   "start_utc": "2026-12-07T11:30:00Z",
   "alerted_at": "2026-12-05T08:33:35.944054+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|batter_milestone||Quinton de Kock 50+ no|49.5|under": {
+  "edge": 0.0512,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-05T11:33:26.790160+00:00"
  }
 }
