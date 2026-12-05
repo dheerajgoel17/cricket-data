@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-05 21:00 IST
+# Cricket value bets - 2026-12-05 22:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1771 prices
+- **moviodds_bet365**: ok, 1775 prices
 - **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 397 prices
+- **smarkets**: ok, 377 prices
 - **feedk**: ok, 182 prices, 4 events
 - **feedl**: ok, 502 prices, 24 events
-- **feedf**: ok, 222 prices, 5 events
+- **feedf**: ok, 222 prices, 7 events
 - **feede**: ok, 230 prices, 16 events
 - **feedj**: ok, 439 prices, 7 events
-- **feedh**: ok, 1303 prices, 82 events
-- **feedi**: ok, 1301 prices, 49 events
+- **feedh**: ok, 1317 prices, 86 events
+- **feedi**: ok, 1258 prices, 49 events
 
-Matches starting in next 168h: **38**, markets priced: **329**, value bets: **6** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **37**, markets priced: **331**, value bets: **6** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,4 +35,4 @@ Matches starting in next 168h: **38**, markets priced: **329**, value bets: **6*
 
 Unmatched team names (add to mappings/teams.csv): Baroda U23 (male), Bengal U23 (male), Central (male), Garden Route Badgers (W) (female), Goa U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Jharkhand (male), Mumbai U23 (male), Odisha U23 (male), Peshawar Blues (male), Pondicherry U23 (male), Saurashtra U23 (male), Sialkot Blues (male), Titans (W) (female), Tripura U23 (male), Ukzn Cc (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female), Young Natalians Cc (male)
 
-Runtime 185.1s. Snapshot: `odds_20261205T153035Z.jsonl.gz`
+Runtime 199.1s. Snapshot: `odds_20261205T163046Z.jsonl.gz`
