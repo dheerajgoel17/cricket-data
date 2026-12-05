@@ -46,3 +46,5 @@ jobs:
         run: |
           pip install "curl_cffi>=0.17" "websocket-client>=1.8"
           python scripts/probe_inplay_readers.py data/fixtures/upcoming.csv | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "== the readers as the snapshot runs them (counts only, nothing saved)"
+          python scripts/inplay_extra.py data/fixtures/upcoming.csv > /dev/null

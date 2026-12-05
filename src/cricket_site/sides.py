@@ -16,7 +16,7 @@ SAME_SIDE = {"aucklandaces": "auckland", "canterburykings": "canterbury", "welli
              "tuskers": "matabelelandtuskers", "uae": "unitedarabemirates", "uaeu19": "unitedarabemiratesu19", "englandlions": "englanda",
              "banglatigers": "unitedtigers", "delhibulls": "uaebulls", "royalchamps": "royaldesertchampions", "keralam": "kerala",
              "westernaustraliawarriors": "westernaustralia", "southaustraliaredbacks": "southaustralia", "tasmaniatigers": "tasmania",
-             "tasmaniantigers": "tasmania"}
+             "tasmaniantigers": "tasmania", "newsouthwalesblues": "newsouthwales", "queenslandbulls": "queensland"}
 
 _YOUTH_COMP = re.compile(r"\b(?:u|under)[\s-]?(1[2-9]|2[0-3])s?\b", re.I)
 

@@ -151,9 +151,12 @@ def person(last: str, first: str) -> str:
 
 
 def abbreviates(abbr: str, name: str) -> bool:
-    """True when ``abbr`` ("SL", "ENG") is the initials of ``name`` or its letters in order ("England" -> ENG)."""
+    """True when ``abbr`` ("SL", "ENG") is the initials of ``name``, its letters in order ("England" -> ENG), or a leading acronym kept whole before the other initials ("MI Emirates" -> MIE)."""
     a, words = re.sub(r"[\s.]", "", abbr.lower()), name.lower().split()
     if a == "".join(w[0] for w in words):
+        return True
+    first = name.split()[0]
+    if len(words) > 1 and 1 < len(first) <= 3 and first.isupper() and a == words[0] + "".join(w[0] for w in words[1:]):
         return True
     it = iter(name.lower().replace(" ", ""))
     return len(words) == 1 and all(ch in it for ch in a)

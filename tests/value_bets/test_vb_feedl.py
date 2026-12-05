@@ -1,4 +1,6 @@
 """Feed L: BetConstruct-class Swarm parent — synthetic markets only (never a live socket)."""
+import datetime as dt
+
 from value_bets.adapters import feedl
 
 STAMP = "2026-11-20T12:00:00Z"
@@ -66,3 +68,42 @@ def test_live_lines_read_existing_fancy_and_ignore_match_odds():
     assert feedl.live_lines(markets, "Test Book") == [
         {"kind": "ou", "market": "England Runs in Over 4", "line": 6.5, "over": 1.78, "under": 1.92, "book": "Test Book"}
     ]
+
+
+def test_live_markets_take_the_names_the_engine_reads():
+    markets = [
+        mkt("Huzaifa Ahsan Total Runs 2 Way", "x", [("Over ", 1.8, 45.5), ("Under ", 1.9, 45.5)], base=45.5),
+        mkt("Pakistan U19 Total Runs", "x", [("Over ", 1.8, 270.5), ("Under ", 1.9, 270.5)], base=270.5),
+        mkt("30th Over, Pakistan U19 - Total Runs", "x", [("Over ", 1.8, 5.5), ("Under ", 1.9, 5.5)], base=5.5),
+    ]
+    teams = ("Pakistan U19", "England U19")
+    got = feedl.live_lines(markets, "Test Book", teams, limited=True)
+    assert [(g["kind"], g.get("player") or g.get("team") or g.get("market"), g.get("inn")) for g in got] == [
+        ("player_runs", "Huzaifa Ahsan", None), ("team_runs", "Pakistan U19", 1), ("ou", "Pakistan U19 Runs in Over 30", None)]
+    # a match that may have two innings a side: the total does not say which, so it is not filed as an innings total
+    assert feedl.live_lines(markets, "Test Book", teams)[1]["kind"] == "ou"
+
+
+def test_live_listing_reads_the_books_integer_live_flag(monkeypatch):
+    for k, v in (("FEEDL_WS", "wss://swarm.feedl.invalid/"), ("FEEDL_SITE", "1"), ("FEEDL_NAME", "SwarmDemo")):
+        monkeypatch.setenv(k, v)
+    started = {"team1_name": "Pakistan U19", "team2_name": "England U19", "start_ts": 1796443200, "markets_count": 2, "is_live": 1, "id": 7}
+
+    class Fake:
+        def __init__(self, *a):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *e):
+            pass
+
+        def call(self, command, params):
+            if "game" in params["what"]:
+                return {"data": {"game": {"7": started, "8": {**started, "id": 8, "is_live": 0}}}}
+            return {"data": {"market": {"1": mkt("Huzaifa Ahsan Total Runs 2 Way", "x", [("Over ", 1.8, 45.5), ("Under ", 1.9, 45.5)], base=45.5)}}}
+
+    monkeypatch.setattr(feedl, "Swarm", Fake)
+    got = feedl.live_matches(dt.datetime(2026, 12, 5, 8, tzinfo=dt.timezone.utc), [])
+    assert [(m["home"], [line["kind"] for line in m["lines"]]) for m in got] == [("Pakistan U19", ["player_runs"])]
