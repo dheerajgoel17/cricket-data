@@ -1,24 +1,24 @@
-# Cricket value bets - 2026-12-06 00:00 IST
+# Cricket value bets - 2026-12-06 00:57 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1785 prices
 - **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 384 prices
+- **moviodds_bet365**: ok, 1865 prices
+- **smarkets**: ok, 399 prices
 - **feedk**: ok, 182 prices, 4 events
 - **feedl**: ok, 537 prices, 27 events
 - **feedf**: ok, 222 prices, 7 events
 - **feede**: ok, 270 prices, 18 events
-- **feedj**: ok, 583 prices, 12 events
-- **feedh**: ok, 1353 prices, 103 events
-- **feedi**: ok, 1263 prices, 50 events
+- **feedj**: ok, 201 prices, 6 events
+- **feedh**: ok, 1368 prices, 105 events
+- **feedi**: ok, 1251 prices, 50 events
 
-Matches starting in next 168h: **50**, markets priced: **351**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **50**, markets priced: **316**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-06 15:30 IST | MI Emirates vs Sharjah Warriorz | To score 50 - James Vince | James Vince 50+ yes | 4.70 @ feedi_d | 4.22 | 0.2326 | 11.4% | 0.77% | medium |
+| 12-06 15:30 IST | MI Emirates vs Sharjah Warriorz | To score 50 - James Vince | James Vince 50+ yes | 4.60 @ feedi_d | 4.22 | 0.2326 | 9.1% | 0.63% | medium |
 | 12-07 17:00 IST | South Africa vs Bangladesh | Bowler Total Match Wickets | Tanvir Islam over 1.5 | 3.40 @ moviodds_bet365 | 3.08 | 0.3842 | 10.5% | 1.09% | medium |
 | 12-07 17:00 IST | South Africa vs Bangladesh | G9181 batter_sixes | Dewald Brevis under 0.5 | 2.38 @ feedi_d | 2.18 | 0.5414 | 9.1% | 1.66% | medium |
 | 12-07 17:00 IST | South Africa vs Bangladesh | Dewald Brevis To Score 50 | Dewald Brevis 50+ no | 1.40 @ feede_lb | 1.29 | 0.8509 | 8.6% | 2.00% | medium |
@@ -37,4 +37,4 @@ Matches starting in next 168h: **50**, markets priced: **351**, value bets: **7*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central (male), Central Super Girls (female), Eastern Lioness (W) (female), Garden Route Badgers (W) (female), Garden Route Badgers (female), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Jammu And Kashmir U23 (male), Jharkhand (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Masibemunye (male), Mumbai U23 (male), Northern Queens (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Sialkot Blues (male), South Western Districts (Women) (female), Southern Jaguars (W) (female), Standard (male), Tamil Nadu U23 (male), Titans (W) (female), Titans (Women) (female), Titans (female), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male)
 
-Runtime 173.3s. Snapshot: `odds_20261205T183035Z.jsonl.gz`
+Runtime 200.8s. Snapshot: `odds_20261205T192740Z.jsonl.gz`
