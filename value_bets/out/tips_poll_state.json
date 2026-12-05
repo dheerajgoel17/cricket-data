@@ -1,5 +1,5 @@
 {
-  "held": [
+  "held_dropped": [
     {
       "first_held_at": "2026-12-05T08:06:04.242417+00:00",
       "id": "x:2129124690690220186",
@@ -10,11 +10,11 @@
         "source": "twitter",
         "url": "https://x.com/iamenaam/status/2129124690690220186"
       },
-      "last_try_at": "2026-12-05T08:15:05.458708+00:00",
+      "last_try_at": "2026-12-05T08:19:34.041790+00:00",
       "photo_url": "",
       "text": "PERTH GIRLS 164 UNDERS\n\nHALF STAKE\n\nBoth captains saying it looks a tacky pitch.\n\nHope it is.\n\nAnyways can only do YES when Kemp is batting so till then its a NO From my side\n\n#WBBLFINAL",
       "tipster_key": "x_iamenaam",
-      "tries": 3,
+      "tries": 4,
       "why": "rules read entry, the models read chatter"
     }
   ],
@@ -29,7 +29,7 @@
   "tg": {
     "-1002046338074": 4266,
     "-1004410773188": 1064,
-    "-1004459104170": 561,
+    "-1004459104170": 562,
     "Rockingbets0105": 2778,
     "ValueBets_28": 4182,
     "enaamthecricketanalyst": 10343
@@ -38,7 +38,7 @@
     "CricketRahul7": 2129089231767396637,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2128901689617035494,
+    "TradeCric": 2129129957729431583,
     "iamenaam": 2129124690690220186,
     "kad75263": 2128098162082787725
   }
