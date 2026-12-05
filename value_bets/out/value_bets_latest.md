@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-05 20:00 IST
+# Cricket value bets - 2026-12-05 21:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **feedg**: ok, 0 prices, 0 events
 - **moviodds_bet365**: ok, 1771 prices
-- **smarkets**: ok, 385 prices
-- **feedl**: ok, 502 prices, 23 events
-- **feedk**: ok, 214 prices, 5 events
+- **feedg**: ok, 0 prices, 0 events
+- **smarkets**: ok, 397 prices
+- **feedk**: ok, 182 prices, 4 events
+- **feedl**: ok, 502 prices, 24 events
 - **feedf**: ok, 222 prices, 5 events
 - **feede**: ok, 230 prices, 16 events
-- **feedj**: ok, 402 prices, 7 events
-- **feedh**: ok, 1303 prices, 70 events
-- **feedi**: ok, 1434 prices, 46 events
+- **feedj**: ok, 439 prices, 7 events
+- **feedh**: ok, 1303 prices, 82 events
+- **feedi**: ok, 1301 prices, 49 events
 
-Matches starting in next 168h: **31**, markets priced: **327**, value bets: **6** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **38**, markets priced: **329**, value bets: **6** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -33,6 +33,6 @@ Matches starting in next 168h: **31**, markets priced: **327**, value bets: **6*
 - **South Africa vs Bangladesh / Dewald Brevis To Score 50 / Dewald Brevis 50+ no** - why: Model 85% vs market 71% for 50+ runs; form 21.7 runs/inn recency-weighted ODI (n_eff 9.9; last 5: 0, 10, 6, 37, 33), bats in 95% of games played; vs Bangladesh: 2 inns avg 5.0. Notes: 5 market source(s) for fair price; model 0.851 vs market 0.712; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **South Africa vs Bangladesh / To score a Half-Century / Towhid Hridoy 50+ no** - why: Model 79% vs market 69% for 50+ runs; form 32.6 runs/inn recency-weighted ODI (n_eff 25.1; last 5: 4, 68, 0, 13, 0), bats in 92% of games played; vs South Africa: 2 inns avg 36.0. Notes: 5 market source(s) for fair price; model 0.791 vs market 0.688; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
-Unmatched team names (add to mappings/teams.csv): Central (male), Garden Route Badgers (W) (female), Greytown Cc (male), Himachal Pradesh U23 (male), Masibemunye Cc (male), Peshawar Blues (male), Saurashtra U23 (male), Sialkot Blues (male), Titans (W) (female), UKZN (male), Ukzn Cc (male), Western Province (W) (female), Young Natalians (male), Young Natalians Cc (male)
+Unmatched team names (add to mappings/teams.csv): Baroda U23 (male), Bengal U23 (male), Central (male), Garden Route Badgers (W) (female), Goa U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Jharkhand (male), Mumbai U23 (male), Odisha U23 (male), Peshawar Blues (male), Pondicherry U23 (male), Saurashtra U23 (male), Sialkot Blues (male), Titans (W) (female), Tripura U23 (male), Ukzn Cc (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female), Young Natalians Cc (male)
 
-Runtime 212.8s. Snapshot: `odds_20261205T143035Z.jsonl.gz`
+Runtime 185.1s. Snapshot: `odds_20261205T153035Z.jsonl.gz`
