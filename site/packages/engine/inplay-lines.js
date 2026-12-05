@@ -4,8 +4,8 @@
 //   "<team> 1st Inns Runs"         team_runs: Over / Under a line on that side's innings total (1st .. 4th)
 //   any other Over / Under line    ou: the market's own name ("Runs in First 20 Overs", "Runs at Fall of 3rd Wicket", "Wickets Lost for 100 Runs", the next over's runs ...)
 //   everything else                pick: the market's name and its outcomes with their prices (top batter, method of dismissal, milestones, match winner, ...)
-// A price is decimal, back only, exactly as listed. The first two kinds feed the existing player and fancy tables (`liveMerge`). Of the rest only what can be judged is shown: over / under runs over a stretch of overs (`keepLiveOu`) as a live row,
-// and a batter's milestone ("to score 50") in Props. Single-over runs and runs at a numbered wicket also appear in Match Fancy when the batting side is known.
+// A price is decimal, back only, exactly as listed. The first two kinds feed the existing player and fancy tables (`liveMerge`), as does a batter's milestone ("to score 50"). Every other market is a live row in Match Fancy (`shownLive`);
+// the ones our overs tape can judge (`keepLiveOu`: runs over a stretch of overs, in one over, at the fall of a numbered wicket) are also scored and open a market page.
 import { namesMatch, teamKey } from "./live.js";
 
 /** The scope of a line (as `lines.js` `lineScope`): 0 the whole match, 1 or 2 the batter's own side's innings of a Test. */
@@ -33,6 +33,24 @@ const OVER_RANGE = /\b(?:first|1st|opening)\s+\d+\s+overs?\b|\bovers?\s+\d+\s*-\
 const SINGLE_OVER_RUNS = /^(?<side>.+?)\s+runs?\s+in\s+(?:the\s+)?over\s+(\d+)\b/i;
 const FALL_RUNS = /^(?<side>.+?)\s+runs?\s+at\s+(?:the\s+)?fall\s+of\s+(?:wicket\s+(\d+)|(\d+)(?:st|nd|rd|th)\s+wicket)\b/i;
 const NON_RUNS = /\b(?:odd|even|deliver\w*|balls?|wickets?\s+lost)\b/i;
+/** Names that are not a first-N-overs run total however many overs they mention: a count of something else, a wicket's stand, one over ("Only 10 Over"), or a stretch that does not start at the beginning. */
+const NOT_OVER_TOTAL = /boundar|\bfours?\b|\bsix(?:es)?\b|\bwkts?\b|p(?:artner)?ship|\bcaught\b|\bwides?\b|\bextras?\b|\bdots?\b|\bonly\b|\b\d+\s+to\s+\d+\b|\bovers?\s+(?:[2-9]|[1-9]\d+)\s*-\s*\d+/i;
+/** One ball: it is over before a snapshot a minute old reaches the page. */
+const ONE_BALL = /\bdeliver(?:y|ies)\b|\b(?:\d+(?:st|nd|rd|th)|next)\s+ball\b|\bball\s+\d|\b\d+\.\d\s+ball\b/i;
+
+/** An in-play over / under or pick market the page lists: all of them but match winner and single balls. Which of them can also be scored is `parseLiveOu`. */
+export const shownLive = (l) => {
+  const name = String(l?.market || "").trim();
+  if (!name || SKIP_MARKET.test(name) || ONE_BALL.test(name)) return false;
+  return l.kind === "ou" ? Number.isFinite(l.line) : l.kind === "pick" && !!l.outcomes?.length;
+};
+
+/** The one fixture side a market's name mentions ("Pakistan U19 5th wkt Pship Boundaries"); null when it names none, or both. */
+export function liveMarketSide(market, sides = []) {
+  const s = String(market || "").toLowerCase();
+  const hit = (sides || []).filter((t) => t && s.includes(String(t).toLowerCase())).sort((a, b) => b.length - a.length);
+  return hit.length && hit.slice(1).every((t) => hit[0].toLowerCase().includes(t.toLowerCase())) ? hit[0] : null;
+}
 
 function inningsRunsQuote(s) {
   if (NON_RUNS.test(s) || /^over\/under\b/i.test(s)) return null;
@@ -45,7 +63,7 @@ function inningsRunsQuote(s) {
 /** Does the name identify a tracked runs market? */
 export const keepLiveOu = (market) => {
   const s = String(market || "");
-  return !!inningsRunsQuote(s) || (OVER_RANGE.test(s) && !NOT_SETTLEABLE.test(s));
+  return !!inningsRunsQuote(s) || (OVER_RANGE.test(s) && !NOT_SETTLEABLE.test(s) && !NOT_OVER_TOTAL.test(s));
 };
 
 /**
@@ -206,7 +224,7 @@ function openedOf(entries) {
  * - a batter's innings-runs line with no pre-match runs line in that scope becomes a `lines` entry (`live: true`, `opened` from `first` via `stampFirst`);
  * - a side's innings-total with no pre-match `team_total_runs` for that side and innings becomes a `fancy` entry (`live: true`);
  * - a milestone at a rung with no pre-match line at that rung becomes a props row; a rung that was priced stays pre-match only;
- * - every other line (over / under or pick), and a batter who cannot be linked, goes to `live`: `[{ home, away, start_utc, fmt, markets }]`, shown as live rows.
+ * - every other line (over / under or pick, `shownLive`), and a batter who cannot be linked, goes to `live`: `[{ home, away, start_utc, fmt, markets }]`, shown as live rows.
  * `resolve(name, [home, away])` links a book's player name to `{ pid, name, team }` (or null). A Test's "Innings Runs" is the batter's current innings: `innOf(team, [home, away])` is 1 or 2. `soFarOf` / `teamRunsOf` are kept for callers but no longer gate what is shown. A match the books never priced before it started takes its fixture from `fixtures`. Returns `doc` itself when there is nothing live.
  * @param {any} doc
  * @param {any} inplay
@@ -264,18 +282,20 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
         if (pre.length) continue; // side total was priced before the start: pre-match row only
         const opened = l.first != null ? { line: l.first } : null;
         addFancy.push({ match: label, home: refHome, away: refAway, start_utc: ref.start_utc, fmt: ref.fmt, competition: ref.competition, key: "team_total_runs", scope: "team", team, inn: l.inn, line: l.line, over: l.over, under: l.under, source: l.book || FEED_BOOK, kind: "bookmaker", live: true, ...(opened ? { opened: opened.line } : {}) });
-      } else if (l.kind === "pick") {
-        // a batter's milestone is a props row only when that rung was not priced before the start; every other pick has nothing to be judged by and is not shown
+      } else if (l.kind === "pick" && milestoneRows(l).length) {
+        // a batter's milestone is a props row only when that rung was not priced before the start; a batter who cannot be linked keeps the market as it is listed
+        let unlinked = false;
         for (const ms of milestoneRows(l)) {
           const who = link(ms.player, [refHome, refAway]);
-          if (!who?.pid) continue;
+          if (!who?.pid) { unlinked = true; continue; }
           const inn = innsOf(who.team);
           if (lines.some((x) => pairOf(x) === pair && x.stat === "runs" && x.pid === who.pid && lineScope(x) === inn && x.line === ms.line && !x.books?.every((b) => b.live))) continue;
           const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: ms.over, under: ms.under, live: true }, at = addLines.find((x) => x.pid === who.pid && x.line === ms.line && lineScope(x) === inn);
           if (at) at.books.push(quote);
           else addLines.push({ pid: who.pid, player: who.name || ms.player, book_name: ms.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: ms.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
         }
-      } else if (parseLiveOu(l.market, [refHome, refAway])) markets.push({ ...l, book: l.book || FEED_BOOK });
+        if (unlinked && shownLive(l)) markets.push({ ...l, book: l.book || FEED_BOOK });
+      } else if (shownLive(l)) markets.push({ ...l, book: l.book || FEED_BOOK });
     }
     // the match's "1st innings score" is the same bet as the side's 1st-innings total while only one side has a 1st-innings line (the one batting): it takes the live line too
     const firstSides = new Set(addFancy.filter((f) => f.inn === 1).map((f) => teamKey(f.team)));

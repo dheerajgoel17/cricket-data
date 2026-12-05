@@ -110,7 +110,11 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const anyBooked = (list: [string, string][], teamName: string | null) => list.some(([k]) => FANCY_INNS.some((inn) => booked(k, teamName, inn)));
   const fxSides = { a: fx.a, b: fx.b, fmt: fx.fmt };
   const liveChips = (teamName: string | null) => liveSessionChips(doc.data, fxSides, teamName) as [string, string][];
-  const scopes = [["-1", "Match", true] as const, ...teams.map(([name, i]) => [String(i), name, anyBooked(TEAM_KEYS, name) || liveChips(name).length > 0] as const)].filter(([, , on]) => on);
+  const hasLive = (teamName: string | null) => (liveRows as (d: any, f: any) => any[])(doc.data, { a: fx.a, b: fx.b }).some((m: any) => liveOnScope(m.market, [fx.a, fx.b], teamName, null));
+  const teamScopes = teams.map(([name, i]) => [String(i), name, anyBooked(TEAM_KEYS, name) || liveChips(name).length > 0 || (mode === "list" && hasLive(name))] as const).filter(([, , on]) => on);
+  // "Match" is offered when the whole match has something of its own, or no side does: a match whose only lines are a side's opens on that side, not on an empty view
+  const matchOn = anyBooked(MATCH_KEYS, null) || liveChips(null).length > 0 || (mode === "list" && hasLive(null));
+  const scopes = [...(matchOn || !teamScopes.length ? [["-1", "Match", true] as const] : []), ...teamScopes];
   const wantSc = q.sc === "" || q.sc == null ? "-1" : q.sc;
   const scope = scopes.some(([v]) => v === wantSc) ? Number(wantSc) : scopes.length ? Number(scopes[0][0]) : -1;
   const team = teams.find(([, i]) => i === scope);
@@ -212,7 +216,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     }));
   }, [liveList, store, teams, fx.a, fx.b, fx.fmt, fmtIdx, gender, win, venueIdx]); // eslint-disable-line react-hooks/exhaustive-deps
   const shownLive = useMemo(
-    () => liveScored.filter(({ m, r }) => liveOnScope(m.market, [fx.a, fx.b], scope < 0 ? null : team?.[0] ?? null, r?.team)),
+    () => liveScored.filter(({ m, r }) => liveOnScope(m.market, [fx.a, fx.b], scope < 0 ? null : team?.[0] ?? null, r?.team)).sort((x, y) => Number(!!y.r) - Number(!!x.r)),
     [liveScored, scope, team, fx.a, fx.b],
   );
   /** Keep the meter on `at` when that line is still priced after a scope/market switch; else fall back to the bookie main. */
@@ -340,7 +344,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
 
       {doc.isLoading ? <FancySkeleton /> : !ms.length ? <EmptyState title="Not enough history" body={`No ${fmt} matches to base these markets on yet.`} /> : (
         <>
-          {mode === "list" && scope >= 0 && overview.length === 0 && shownLive.length === 0 && (
+          {mode === "list" && overview.length === 0 && shownLive.length === 0 && (
             <EmptyState title="No bookmaker lines" body="No priced fancy markets for this scope yet." />)}
           {mode === "list" && (listRows.length > 0 || shownLive.length > 0) && (
             <section className="flex flex-col gap-snug" aria-label="Bookmaker lines">

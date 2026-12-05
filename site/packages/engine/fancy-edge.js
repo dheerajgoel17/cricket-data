@@ -1,7 +1,7 @@
 // The Match Fancy edge as plain functions of the data (no DOM, no clock of its own): one definition for the site (Match Fancy tab, /fancy cards) and for the server step that picks
 // the pre-match edges worth announcing (site/scripts/fancy-alerts.mjs). Every number is the history of the two sides over a line the books list, through `sideEdge` (stats.js).
 import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb } from "./lines.js";
-import { liveRows, parseLiveOu } from "./inplay-lines.js";
+import { liveRows, parseLiveOu, liveMarketSide } from "./inplay-lines.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
 import { shrunkProb, sideEdge } from "./stats.js";
 import { FORMATS } from "./util.js";
@@ -198,7 +198,7 @@ export function liveOuFace(market, sides = [], test = false) {
 
 /** True when a live OU row belongs on this scope chip. `teamName` null is the match chip; a side's sessions stay on that side. */
 export function liveOnScope(market, sides, teamName, scoredTeam) {
-  const who = scoredTeam || liveOuFace(market, sides)?.team || null;
+  const who = scoredTeam || liveOuFace(market, sides)?.team || liveMarketSide(market, sides);
   if (!teamName) return !who;
   return !!who && teamKey(who) === teamKey(teamName);
 }

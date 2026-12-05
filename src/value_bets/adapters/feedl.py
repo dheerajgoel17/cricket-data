@@ -324,6 +324,9 @@ def _live_ou(name: str, line: float, prices: dict, book: str, teams: tuple, limi
     return _ou("ou", line, prices, book, market=name)
 
 
+LIVE_SKIP = re.compile(r"winner|handicap|\btoss\b|\btie\b|\b(?:deliver(?:y|ies)|(?:\d+(?:st|nd|rd|th)|next) ball)\b", re.I)  # not props or fancy, or over before the snapshot is read
+
+
 def live_lines(markets: list[dict], book: str, teams: tuple = (), limited: bool = False) -> list[dict]:
     from ..inplay_extra import SKIP_MARKET, _pick
 
@@ -333,7 +336,7 @@ def live_lines(markets: list[dict], book: str, teams: tuple = (), limited: bool 
         events = market.get("event") or {}
         if not name or not events or SKIP_MARKET.match(name):
             continue
-        if not re.search(r"runs?|top (?:batter|bowler)|(?:fifty|hundred)|fours|sixes", name, re.I):
+        if LIVE_SKIP.search(name):
             continue
         if quote := _ou_events(events):
             line, prices = quote

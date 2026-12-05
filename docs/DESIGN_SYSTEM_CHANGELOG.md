@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-05 — Match Fancy rows for every in-play market
+- **Path:** `site/src/components/app/fancy-lines.tsx` (`CompactFancyItem`), `mobile/src/ui/fancy-row.tsx` (`OverviewRow`), `live-markets.tsx` / `mobile/src/ui/live-market-row.tsx`, `match-fancy.tsx` (web and app), `hot-props.tsx`
+- **Change:** No new variant. A row flagged `pick` has no over / under price line (its outcomes are the sub line). An unscored live row naming one side carries that side's badge and chip. A match page with no player line shows the shared `EmptyState` instead of a blank tab.
+- **Callers:** Match Fancy list and the fixture Props tab on web and app.
+
 ### 2026-12-04 — Single-over and fall-of-wicket markets
 - **Path:** `site/packages/engine/fancy-edge.js`, `site/src/components/app/match-fancy.tsx`, `mobile/src/ui/match-fancy.tsx`
 - **Change:** Existing Match Fancy rows and market drill-ins include named single-over runs and runs at a numbered wicket.

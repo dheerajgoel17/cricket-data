@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { liveOuFace } from "@cricket/engine/fancy-edge.js";
+import { liveMarketSide } from "@cricket/engine/inplay-lines.js";
 import { teamKey } from "@cricket/engine/live.js";
 import { OverviewRow } from "@/ui/fancy-row";
 
@@ -19,12 +20,13 @@ function scopeOf(team: string | null | undefined, teams?: [string, number][]) {
 function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = false) {
   const face = liveOuFace(m.market, sides, test);
   const side = leanSide(m.over, m.under);
+  const named = face?.team || liveMarketSide(m.market, sides);
   return {
     label: face?.label || m.market,
-    team: face?.team || null,
+    team: named,
     key: face?.key,
     inn: face?.inn || 0,
-    scope: scopeOf(face?.team, teams),
+    scope: scopeOf(named, teams),
     innScope: face?.innScope || "",
     live: true,
     line: m.line,
@@ -49,15 +51,16 @@ export function LiveMarketRow({ m, scored, sides, teams, test, onOpen, separated
     const row = ouRow(m, sides, teams, !!test);
     return <OverviewRow separated={separated} r={row} onOpen={onOpen && row.key ? () => onOpen(row) : undefined} />;
   }
-  const first = m.outcomes?.[0];
   return (
     <OverviewRow
       separated={separated}
       r={{
         label: m.market,
+        team: liveMarketSide(m.market, sides || []),
         live: true,
-        line: first?.price ?? 0,
-        over: first?.price ?? 0,
+        pick: true,
+        line: 0,
+        over: null,
         under: null,
         side: "over",
         edge: null,

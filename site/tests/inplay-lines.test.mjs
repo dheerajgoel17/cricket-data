@@ -161,14 +161,15 @@ test("live lines only join the tables when that market was not priced before the
   assert.equal(out.fancy.find((f) => f.team === "West Indies").line, 300.5);
 });
 
-test("a batter who cannot be linked and the runs over a stretch of overs go to the live rows; dismissal and other picks are not shown; an unpriced match is left out", () => {
+test("a batter who cannot be linked and the runs over a stretch of overs go to the live rows, as do dismissal and other picks; an unpriced match is left out", () => {
   const out = liveMerge(prematch(), inplayDoc(), resolveRahim);
   assert.equal(out.live.length, 1);
   assert.deepEqual([out.live[0].home, out.live[0].away, out.live[0].fmt], ["Bangladesh", "West Indies", "Test"]);
   const names = out.live[0].markets.map((x) => x.market);
   assert.ok(names.includes("Litton Das innings runs")); // not linked: shown as a row of its own
   assert.ok(names.includes("Runs in First 20 Overs"));
-  assert.ok(!names.includes("Method of Dismissal 6-Way") && !names.includes("M Rahim Milestones")); // nothing to judge a dismissal by; the milestone is in his props
+  assert.ok(names.includes("Method of Dismissal 6-Way")); // nothing to judge it by, still listed
+  assert.ok(!names.includes("M Rahim Milestones")); // the milestone is in his props
   assert.equal(out.live[0].markets.find((x) => x.market === "Litton Das innings runs").line, 20.5);
   assert.ok(!out.live.some((m) => m.home === "Pakistan"));
 });
@@ -189,7 +190,7 @@ import { liveRows } from "@cricket/engine/inplay-lines.js";
 
 test("a fixture's other live markets, either way round, and none for another match", () => {
   const out = liveMerge(prematch(), inplayDoc(), resolveRahim);
-  assert.deepEqual(liveRows(out, { a: "West Indies", b: "Bangladesh" }).map((x) => x.market), ["Litton Das innings runs", "Towhid Hridoy innings runs", "Runs in First 20 Overs"]);
+  assert.deepEqual(liveRows(out, { a: "West Indies", b: "Bangladesh" }).map((x) => x.market), ["Litton Das innings runs", "Towhid Hridoy innings runs", "Runs in First 20 Overs", "Method of Dismissal 6-Way"]);
   assert.deepEqual(liveRows(out, { a: "India", b: "Australia" }), []);
   assert.deepEqual(liveRows(prematch(), { a: "West Indies", b: "Bangladesh" }), []);
   assert.deepEqual(liveRows(out, {}), []);
@@ -216,11 +217,11 @@ test("the match's 1st innings score takes the live line too while only one side 
   const doc = prematch();
   doc.fancy = doc.fancy.filter((f) => !(f.team === "Bangladesh" && f.key === "team_total_runs")); // no pre-match BD total so the live one can show
   doc.fancy.push({ match: "Bangladesh vs West Indies", home: "Bangladesh", away: "West Indies", start_utc: "2026-11-05T03:00:00Z", fmt: "Test", competition: "2nd Test", key: "first_innings_runs", scope: "match", team: null, line: 325.5, over: 1.83, under: 1.83, source: "bet365", kind: "bookmaker" });
-  const one = { matches: [{ home: "Bangladesh", away: "West Indies", lines: [{ kind: "team_runs", team: "Bangladesh", inn: 1, line: 250.5, over: 1.9, under: 1.8 }, { kind: "ou", market: "Runs in First 20 Overs", line: 68.5, over: 1.9, under: 1.8, book: "BookK" }, { kind: "ou", market: "Other", line: 1.5, over: 1.9, under: 1.8 }] }] }; // "Other" is not a stretch of overs: not shown
+  const one = { matches: [{ home: "Bangladesh", away: "West Indies", lines: [{ kind: "team_runs", team: "Bangladesh", inn: 1, line: 250.5, over: 1.9, under: 1.8 }, { kind: "ou", market: "Runs in First 20 Overs", line: 68.5, over: 1.9, under: 1.8, book: "BookK" }, { kind: "ou", market: "Other", line: 1.5, over: 1.9, under: 1.8 }] }] }; // "Other" cannot be scored and is listed all the same, under the feed's book
   const out = liveMerge(doc, one, resolveRahim);
   const first = out.fancy.filter((f) => f.key === "first_innings_runs");
   assert.deepEqual(first.map((f) => [f.line, f.scope, f.team, f.live]), [[325.5, "match", null, undefined], [250.5, "match", null, true]]); // pre-match match-total stays; live copy from the new BD team line
-  assert.deepEqual(out.live[0].markets.map((x) => x.book), ["BookK"]);
+  assert.deepEqual(out.live[0].markets.map((x) => x.book), ["BookK", "bet365"]);
   // both sides have a 1st-innings line (WI still has its pre-match total): the match's market is left as it was
   const two = { matches: [{ home: "Bangladesh", away: "West Indies", lines: [{ kind: "team_runs", team: "Bangladesh", inn: 1, line: 250.5, over: 1.9, under: 1.8 }, { kind: "team_runs", team: "West Indies", inn: 1, line: 300.5, over: 1.9, under: 1.8 }] }] };
   assert.equal(liveMerge(doc, two, resolveRahim).fancy.filter((f) => f.key === "first_innings_runs")[0].line, 325.5);
@@ -312,7 +313,7 @@ test("a batter's milestone becomes rows of his own: a named market with Yes / No
   for (const m of ["To Score Most Runs", "Top Batter", "Method of Dismissal 6-Way", "Next Batter Out", "Fastest Fifty", "Team to score 50+ in powerplay"]) assert.deepEqual(out(m, [{ label: "A B", price: 3 }]), [], m);
 });
 
-test("a linked batter's milestone is a live line in his props (replacing the earlier one at that line), an unlinked one is not shown, and no other pick is", () => {
+test("a linked batter's milestone is a live line in his props (replacing the earlier one at that line), an unlinked one's market stays listed, as other picks do", () => {
   const doc = prematch();
   doc.lines.push({ pid: "p-rahim", player: "Mushfiqur Rahim", team: "Bangladesh", fmt: "Test", stat: "runs", line: 49.5, match: "Bangladesh vs West Indies", competition: "2nd Test", start_utc: "2026-11-05T03:00:00Z", books: [{ source: "bet365", kind: "bookmaker", over: 3, under: null }] });
   const inplay = { matches: [{ home: "Bangladesh", away: "West Indies", lines: [
@@ -325,7 +326,7 @@ test("a linked batter's milestone is a live line in his props (replacing the ear
   // 50 was priced pre-match: no live 49.5; 100 was not: live 99.5 shows; pre-match 25.5 / 49.5 stay
   assert.deepEqual(rahim.map((l) => [l.line, l.books[0].over, l.books[0].under, l.books[0].live]).sort((a, b) => a[0] - b[0]), [[25.5, 1.8, 1.9, undefined], [49.5, 3, null, undefined], [99.5, 5, null, true]]);
   assert.equal(out.lines.filter((l) => l.pid !== "p-rahim" && l.pid !== "p-other").length, 0); // the unlinked batter has no row
-  assert.deepEqual(liveRows(out, { a: "Bangladesh", b: "West Indies" }), []); // no milestone, dismissal or pick lands in Match Fancy
+  assert.deepEqual(liveRows(out, { a: "Bangladesh", b: "West Indies" }).map((x) => x.market), ["To Score a Century", "Method of Dismissal"]); // the one with an unlinked batter, and the dismissal; the linked 50+ is only in props
 });
 
 test("a Test's live batter line is his side's current innings: only an innings with no pre-match runs gets a live row", () => {
@@ -440,4 +441,31 @@ test("named single-over and fall-of-wicket runs stay on the correct team and inn
   for (const market of ["Bangladesh Runs In Over 36 Odd or Even", "Bangladesh Runs In Over 36 Delivery 5", "Bangladesh Runs at Fall Of Wicket 11", "Unknown Runs In Over 36", "Bangladesh Runs In Over 36 3rd innings"]) {
     assert.equal(parseLiveOu(market, sides), null, market);
   }
+});
+
+import { liveMarketSide, shownLive } from "@cricket/engine/inplay-lines.js";
+import { liveOnScope } from "@cricket/engine/fancy-edge.js";
+
+test("every other in-play market is listed; match winner and single balls are not", () => {
+  const ou = (market) => ({ kind: "ou", market, line: 5.5, over: 1.9, under: 1.8 });
+  for (const m of ["Pakistan U19 5th wkt Pship Boundaries", "Huzaifa Ahsan Boundaries", "Pakistan U19 5th wkt Caught Out", "1st Over, Pakistan U19 - Wicket"]) assert.equal(shownLive(ou(m)), true, m);
+  for (const m of ["Match Winner", "Run 34.3 Ball", "Next Ball", "Over 12 Delivery 3"]) assert.equal(shownLive(ou(m)), false, m);
+  assert.equal(shownLive({ kind: "pick", market: "Method of Dismissal", outcomes: [{ label: "Caught", price: 2 }] }), true);
+  assert.equal(shownLive({ kind: "pick", market: "Method of Dismissal", outcomes: [] }), false);
+});
+
+test("a name that counts something other than a first-N-overs total is never scored as one", () => {
+  const sides = ["Pakistan U19", "England U19"];
+  for (const m of ["Pakistan U19 First 10 Overs Boundaries", "Pakistan U19 6 Over Runs Fours", "Pakistan U19 Only 10 Over Runs", "Pakistan U19 11 to 15 Over Runs", "Pakistan U19 Overs 11-20 Runs", "Pakistan U19 5th Wkt 10 Over Runs", "Pakistan U19 First 6 Overs Extras"]) assert.equal(parseLiveOu(m, sides), null, m);
+  assert.equal(parseLiveOu("Pakistan U19 45 Over Runs", sides).key, "overs_45");
+});
+
+test("a market that names one side goes on that side's chip", () => {
+  const sides = ["Pakistan U19", "England U19"];
+  assert.equal(liveMarketSide("Pakistan U19 5th wkt Caught Out", sides), "Pakistan U19");
+  assert.equal(liveMarketSide("Huzaifa Ahsan Boundaries", sides), null);
+  assert.equal(liveMarketSide("Pakistan U19 v England U19 Highest Over", sides), null);
+  assert.equal(liveOnScope("Pakistan U19 5th wkt Caught Out", sides, "Pakistan U19", null), true);
+  assert.equal(liveOnScope("Pakistan U19 5th wkt Caught Out", sides, null, null), false);
+  assert.equal(liveOnScope("Huzaifa Ahsan Boundaries", sides, null, null), true);
 });

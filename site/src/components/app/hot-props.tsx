@@ -94,7 +94,8 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
   // books generation only — live_sig must not rebuild history; quotes/live rows are patched after (see merge below).
   // Do not put fixtures.isLoading in the key: flipping true→false used to open a new cache entry and flash HomePropsSkeleton on remount.
   const key = [...scopeKey, doc.data?.generated_at_utc, archive ? doc.data?.lines?.length : null, canSeed ? seed.data?.generated_at_utc : null, phaseKey, preferSeeds];
-  const liveLines = useMemo(() => archive ? [] : hotLines(scopedLines.filter(isLiveLine), teams ? { teams, archive: false } : { day }, Date.now()), [archive, scopedLines, teams, day]);
+  // a match nobody priced before the start loads its (empty) archive too: its in-play lines are in that doc and are shown all the same
+  const liveLines = useMemo(() => hotLines(scopedLines.filter(isLiveLine), teams ? { teams, archive: !!archive } : { day }, Date.now()), [archive, scopedLines, teams, day]);
   const liveKey = useMemo(() => liveThresholdKey(liveLines), [liveLines]);
   const rows = useQuery({
     queryKey: key,
@@ -559,7 +560,7 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
   const active = activeFilters(sc, { day: (d) => hotDayLabels().find(([k]) => k === d)?.[1] ?? d, match: (id) => choices.matches.find((m) => m.id === id)?.label ?? id });
   const calm = useReducedMotion();
   const priced = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : true)), [data, teams, start]);
-  if (!isLoading && !scoring && !priced.length && !otherDay) return null;
+  if (!isLoading && !scoring && !priced.length && !otherDay) return onFixture ? <EmptyState icon={<ChartBarIcon />} title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
   const waiting = isLoading || (scoring && !rows.length); // rows are still coming in and none of those so far is in this window: not "no rows" yet
   return (
     <section aria-label="Player props" className="flex flex-col gap-stack">

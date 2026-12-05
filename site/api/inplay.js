@@ -7,8 +7,8 @@ import { wireSync } from "@cricket/engine/wrap-node.js";
 
 const UA = "cricket-props-hub-inplay/0.1 (server)";
 const FETCH_MS = 6000;
-/** A snapshot is written about every 15 s while a match is on; past this it is a dead writer, not a live price. */
-export const STALE_MS = 90_000;
+/** The writer saves once a run, and a run longer than a minute costs the next minute's slot, so saves land up to about two minutes apart. Past three minutes it is a dead writer, not a live price. */
+export const STALE_MS = 180_000;
 
 let last = null, inflight = null;
 const empty = (extra = {}) => ({ asOf: new Date().toISOString(), source: "inplay", matches: [], ...extra });

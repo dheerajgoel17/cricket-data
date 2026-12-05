@@ -210,3 +210,16 @@ describe("useHotRows", () => {
     expect(result.current.data).toHaveLength(33); // file 2 held players 2, 14 and 26
   });
 });
+
+describe("useHotRows on the page of a match priced only in play", () => {
+  it("shows the in-play player line although the (empty) archive doc was loaded", async () => {
+    const l = { ...line("id0", at(28, 9)), books: [{ source: "BookK", over: 1.85, under: 1.85, live: true }] };
+    env.doc.lines = [l];
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const wrapper = ({ children }: { children: ReactNode }) => createElement(QueryClientProvider, { client }, children);
+    const doc = env.doc;
+    const r = renderHook(() => useHotRows(doc, ["India", "Pakistan"]), { wrapper });
+    await flush(); landAll(); await settle();
+    expect(r.result.current.data.map((x: any) => [x.pid, x.line])).toEqual([["id0", 20.5]]);
+  });
+});
