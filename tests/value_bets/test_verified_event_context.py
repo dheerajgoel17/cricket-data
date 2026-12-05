@@ -158,3 +158,16 @@ def test_multan_third_day_relist_scopes_verified_players():
         assert hit["team"] == "Multan Region"
         assert resolve_priced_player(resolver, resolver, name, teams[1:], gender="male",
                                      match_date=start[:10], fixture_teams=teams, scope_team=teams[1]) is None
+
+
+def test_stafford_initial_is_scoped_to_verified_wbbl_playoffs():
+    resolver = PlayerResolver({})
+    teams = ["Brisbane Heat Women", "Perth Scorchers Women"]
+    def lookup(date, gender="female", scope=None):
+        return resolve_priced_player(resolver, resolver, "A Stafford", [scope] if scope else teams,
+                                     match_date=date, fixture_teams=teams, scope_team=scope, gender=gender)
+
+    assert lookup("2026-12-03")["player_id"] == "034e7939"
+    assert lookup("2026-12-03", scope=teams[1]) is None
+    assert lookup("2026-12-03", gender="male") is None
+    assert lookup("2026-11-29") is None
