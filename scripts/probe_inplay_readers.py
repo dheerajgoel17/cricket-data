@@ -9,7 +9,7 @@ from value_bets.adapters import feedf, feedg, feedl
 from value_bets.adapters.base import Pace
 from value_bets.util import http_json, iso, now_utc, parse_ts
 
-EVENTS, NAMES = 4, 60
+EVENTS, NAMES = 4, 30
 
 
 def names(label, found):
@@ -41,7 +41,8 @@ def probe_g(now, schedule):
     events = (pace.get((f"{s['API']}/api/guest/event_list", None)).get("data") or {}).get("events") or []
     cricket = [e for e in events if e.get("event_type_id") == feedg.CRICKET]
     print(f"cricket={len(cricket)} in_play={dict(Counter(repr(e.get('in_play')) for e in cricket))} fancy_active={dict(Counter(repr(e.get('fancy_active')) for e in cricket))}")
-    live = [e for e in cricket if str(e.get("in_play")).lower() in ("1", "true") and e.get("fancy_active")]
+    live = [e for e in cricket if str(e.get("in_play")).lower() in ("1", "true") and e.get("fancy_active") and (st := feedg.start_of(e.get("open_date"))) and parse_ts(st) <= now]
+    print(f"started with the flag: {len(live)}")
     for e in inplay_extra.wanted_first(live, [(r["team_a"], r["team_b"]) for r in schedule], lambda x: feedg.split_event(x.get("name")) or ("", ""))[:EVENTS]:
         ev = feedg._ev(e, iso(now))
         if not ev:
@@ -96,6 +97,14 @@ def probe_f(now, schedule):
             flags = Counter((m.get("status"), bool(m.get("ballRunning"))) for m in markets)
             print(f"  category {(cat.get('categoryDetails') or {}).get('catName')!r} markets={len(markets)} status/ball={dict(flags)}")
             names("names", [str(m.get("marketType")) for m in markets])
+            if (cat.get("categoryDetails") or {}).get("catName") != "Fancy Market":
+                continue
+            for m in markets:
+                r = (m.get("runners") or [{}])[0]
+                over, under = feedf.session(r.get("backRuns"), r.get("backOdds"), r.get("layRuns"), r.get("layOdds"))
+                got = feedf.live_session(m.get("marketType") or "", (ev["home"], ev["away"]), "x", over, under)
+                print(f"    {m.get('marketType')!r} suspended={r.get('rnrSuspended')!r}/{r.get('backRnrSuspended')!r}/{r.get('layRnrSuspended')!r} "
+                      f"back={r.get('backRuns')!r}@{r.get('backOdds')!r} lay={r.get('layRuns')!r}@{r.get('layOdds')!r} lines={len(got)}")
 
 
 def main():
