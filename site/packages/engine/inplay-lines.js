@@ -6,6 +6,7 @@
 //   everything else                pick: the market's name and its outcomes with their prices (top batter, method of dismissal, milestones, match winner, ...)
 // A price is decimal, back only, exactly as listed. The first two kinds feed the existing player and fancy tables (`liveMerge`), as does a batter's milestone ("to score 50"). Every other market is a live row in Match Fancy (`shownLive`);
 // the ones our overs tape can judge (`keepLiveOu`: runs over a stretch of overs, in one over, at the fall of a numbered wicket) are also scored and open a market page.
+import { isMultiDay } from "./util.js";
 import { namesMatch, teamKey } from "./live.js";
 
 /** The scope of a line (as `lines.js` `lineScope`): 0 the whole match, 1 or 2 the batter's own side's innings of a Test. */
@@ -256,7 +257,7 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
     const info = { home: refHome, away: refAway, start_utc: ref.start_utc, fmt: ref.fmt, competition: ref.competition };
     const label = ref.match || `${refHome} vs ${refAway}`, markets = [], addLines = [], addFancy = [];
     // a batter the books priced before the start is linked through those lines (the same book spells him the same way: "M Taha"); anyone else through `resolve`
-    const innsOf = (team) => (ref.fmt === "Test" && innOf ? innOf(team || "", [refHome, refAway]) || 0 : 0);
+    const innsOf = (team) => (isMultiDay(ref.fmt) && innOf ? innOf(team || "", [refHome, refAway]) || 0 : 0);
     const known = lines.filter((x) => pairOf(x) === pair && x.pid);
     const link = (name, sides) => {
       const hit = known.find((x) => namesMatch(x.book_name || x.player, name) || namesMatch(x.player, name));

@@ -12,7 +12,7 @@ import { SCOPE_LABEL } from "@cricket/engine/lines.js";
 import { lineNotIn, lineStanding, liveForFixture } from "@cricket/engine/live.js";
 import { shareText } from "@cricket/engine/share-text.js";
 import { barState, windowRate } from "@cricket/engine/windows.js";
-import { fmtIndex } from "@cricket/engine/util.js";
+import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { abbr, num, odds, pc } from "@site/lib/format";
 import { sharePlayerUrl } from "@site/lib/share";
 import { SITE_URL } from "@/lib/config";
@@ -134,7 +134,7 @@ export default function PlayerPage() {
                     </View>
                     {profile ? <Text style={styles.profile} numberOfLines={2}>{profile}</Text> : null}
                   </Animated.View>
-                  {s.pid ? <Animated.View style={portraitFx}><PlayerPortrait pid={s.pid} team={s.side || params.team} test={s.fmt === "Test"} width={112} /></Animated.View> : null}
+                  {s.pid ? <Animated.View style={portraitFx}><PlayerPortrait pid={s.pid} team={s.side || params.team} test={isMultiDay(s.fmt)} width={112} /></Animated.View> : null}
                 </View>
               </EntityHeroWash>
               {loading ? (

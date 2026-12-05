@@ -25,7 +25,7 @@ import { LadderRow, type LadderPriced } from "./line-ladder";
 import { DetailSplit, StickyFilterBand, StickyPanel, TABLE_HEAD } from "./page";
 import { FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, BAT_FIRST_TAG, batFirstBooked, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, firstInnsMs as firstInns, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveOuRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
-import { FORMATS } from "@cricket/engine/util.js";
+import { FORMATS, isMultiDay } from "@cricket/engine/util.js";
 import { useLiveMatch } from "@/hooks/useLive";
 import { useData } from "@/lib/data";
 import { useLinesLive } from "@/hooks/useLinesLive";
@@ -120,7 +120,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const team = teams.find(([, i]) => i === scope);
   const keysFor = (sc: number) => {
     const t = teams.find(([, i]) => i === sc);
-    return (sc < 0 ? MATCH_KEYS : TEAM_KEYS).flatMap(([k, lab]) => (sc < 0 ? [0] : FANCY_INNS).filter((inn) => booked(k, t?.[0] ?? null, inn)).map((inn) => [fancyFm(k, inn), [innTag(inn, fx.fmt === "Test", k), batFirstBooked(fancyLines(doc.data, fxInfo, k, t?.[0] ?? null, inn), inn, sc) ? BAT_FIRST_TAG : "", lab].filter(Boolean).join(" · ")] as [string, string]));
+    return (sc < 0 ? MATCH_KEYS : TEAM_KEYS).flatMap(([k, lab]) => (sc < 0 ? [0] : FANCY_INNS).filter((inn) => booked(k, t?.[0] ?? null, inn)).map((inn) => [fancyFm(k, inn), [innTag(inn, isMultiDay(fx.fmt), k), batFirstBooked(fancyLines(doc.data, fxInfo, k, t?.[0] ?? null, inn), inn, sc) ? BAT_FIRST_TAG : "", lab].filter(Boolean).join(" · ")] as [string, string]));
   };
   const keyList = (() => {
     const base = keysFor(scope);
@@ -211,7 +211,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     return liveList.map((m: any) => ({
       m,
       r: (scoreLiveOuRow as any)({
-        store, m, sides: [fx.a, fx.b], teams, fmt: fmtIdx, gender, lastN: win, ground, test: fx.fmt === "Test",
+        store, m, sides: [fx.a, fx.b], teams, fmt: fmtIdx, gender, lastN: win, ground, test: isMultiDay(fx.fmt),
       }),
     }));
   }, [liveList, store, teams, fx.a, fx.b, fx.fmt, fmtIdx, gender, win, venueIdx]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -241,7 +241,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     const lean = pO != null && pU != null && pO !== pU ? (pO > pU ? "over" : "under") : null;
     const vms = venueIdx.length ? (batFirstNow ? firstInnsMs(store, hereMatches(10), scope) : hereMatches(10)) : [];
     const url = shareFixtureUrl(location.origin, fx.id);
-    const text = fancyShareText({ a: fx.a, b: fx.b, label: [innTag(inn, fx.fmt === "Test", key), batFirstNow ? BAT_FIRST_TAG : "", team ? `${team[0]} ` : "", marketLabel(key)].filter(Boolean).join(" ").replace(/\s+/g, " "), line, side: lean, price: lean ? (bookHere as any)?.[lean] : null, values: rep.values, ground: venueName, groundValues: vms.length ? run(key, line, vms).values : [], url });
+    const text = fancyShareText({ a: fx.a, b: fx.b, label: [innTag(inn, isMultiDay(fx.fmt), key), batFirstNow ? BAT_FIRST_TAG : "", team ? `${team[0]} ` : "", marketLabel(key)].filter(Boolean).join(" ").replace(/\s+/g, " "), line, side: lean, price: lean ? (bookHere as any)?.[lean] : null, values: rep.values, ground: venueName, groundValues: vms.length ? run(key, line, vms).values : [], url });
     void sendShare(text || url, `${fx.a} v ${fx.b}`, () => toast("Copied"));
   };
   // how this market has gone at the ground, set against the sample on screen: a ground can sit far from the teams' form (a small, slow one)
@@ -267,7 +267,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const activeFilters: { key: string; label: string; value: string }[] = [];
   if (win !== 10) activeFilters.push({ key: "mw", label: "Window", value: `L${win}` });
   if (here) activeFilters.push({ key: "mv", label: "Ground", value: `At ${venueName}` });
-  const detailTitle = [team?.[0], innTag(inn, fx.fmt === "Test", key), batFirstNow ? BAT_FIRST_TAG : "", key ? marketLabel(key) : "Match Fancy"].filter(Boolean).join(" · ");
+  const detailTitle = [team?.[0], innTag(inn, isMultiDay(fx.fmt), key), batFirstNow ? BAT_FIRST_TAG : "", key ? marketLabel(key) : "Match Fancy"].filter(Boolean).join(" · ");
   const groundNote = ground
     ? `${ground.differs ? "Ground differs. " : ""}At ${venueName}, last ${ground.n} ${fmt} ${scope >= 0 ? `of ${team?.[0]}` : "matches"}: ${ground.under} under ${line}, ${ground.over} over${ground.max != null ? ` · highest ${ground.max}` : ""}${here ? "" : ` (teams' form: ${rep?.summary.under} of ${rep?.n} under)`}.`
     : "";
@@ -353,7 +353,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
                 <ul className="-mx-gutter">
                   {shownLive.map(({ m, r }, i) => (
                     <li key={`live-${i}-${m.market}`} className="border-t border-hairline first:border-t-0">
-                      <LiveMarketRow m={m} scored={r} sides={[fx.a, fx.b]} teams={teams} test={fx.fmt === "Test"} onOpen={(row) => open(row)} />
+                      <LiveMarketRow m={m} scored={r} sides={[fx.a, fx.b]} teams={teams} test={isMultiDay(fx.fmt)} onOpen={(row) => open(row)} />
                     </li>
                   ))}
                 </ul>

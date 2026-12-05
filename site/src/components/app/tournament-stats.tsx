@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isMultiDay } from "@cricket/engine/util.js";
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -129,7 +130,7 @@ function Lists({ ed, result }: { ed: any; result: any }) {
     <>
       {result.leaders.length > 0 && (
         <div className="-mx-gutter flex snap-x snap-mandatory gap-snug overflow-x-auto overscroll-x-contain px-gutter [scrollbar-width:none] [scroll-padding-inline:var(--gutter)] lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
-          {result.leaders.map((l: Leader) => <LeaderCard key={l.id} l={l} test={ed.fmt === "Test"} />)}
+          {result.leaders.map((l: Leader) => <LeaderCard key={l.id} l={l} test={isMultiDay(ed.fmt)} />)}
         </div>
       )}
       {groups.length > 1 && (

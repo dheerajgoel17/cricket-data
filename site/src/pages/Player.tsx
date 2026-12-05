@@ -17,7 +17,7 @@ import { LadderRow, SideBook, pricedFromBooks } from "@/components/app/line-ladd
 import { SPLITS } from "@cricket/engine/props.js";
 import { STATS } from "@cricket/engine/rules.js";
 import { sideEdge } from "@cricket/engine/stats.js";
-import { FORMATS, fmtIndex } from "@cricket/engine/util.js";
+import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { barState, windowRate, windowRates } from "@cricket/engine/windows.js";
 import { profileParts } from "@cricket/engine/props-view.js";
 import { loadJson, useData } from "@/lib/data";
@@ -176,7 +176,7 @@ function PlayerScreen({ idx }: { idx: number }) {
   // A Test batter has three views, each its own lines and its own chart, never mixed: both innings combined (the match total, which a 72.5 line is), his side's 1st innings and its
   // 2nd. `?scope=` is 0, 1 or 2; with none, the page opens on the combined view when the books price it, else on the first scope they do price. The switch is always shown for a
   // Test batting stat (T20 and ODI have one innings a player), so a scope no book prices still charts that innings. The sheet's "batted first / chasing" filter is another thing.
-  const testBat = FORMATS[fmtVal] === "Test" && (STATS as any)[stat]?.side === "bat";
+  const testBat = isMultiDay(fmtVal) && (STATS as any)[stat]?.side === "bat";
   const priced: number[] = lines.data && testBat ? bookScopesFor(lines.data, pid, stat, FORMATS[fmtVal], undefined, keep, prefer) : [];
   const asked = q.scope === undefined || q.scope === "" ? null : Number(q.scope);
   const scope = !testBat ? 0 : asked != null && [0, 1, 2].includes(asked) ? asked : priced.length && !priced.includes(0) ? priced[0] : 0;
@@ -279,7 +279,7 @@ function PlayerScreen({ idx }: { idx: number }) {
         )}
       </StickyFilterBand>
       <HeroWash page accent={sideAccent(side)} className="-mx-gutter px-gutter">
-        <PlayerHeader {...{ idx, name, fmts }} team={side} teamIx={sideIx} test={FORMATS[fmtVal] === "Test"} />
+        <PlayerHeader {...{ idx, name, fmts }} team={side} teamIx={sideIx} test={isMultiDay(fmtVal)} />
       </HeroWash>
       {loading ? <PlayerSkeleton />
         : res.data.ok ? <Loaded key={`${stat}-${fmtVal}-${JSON.stringify(plan.filters)}-${plan.venue}-${plan.competition}-${book ? 1 : 0}`} {...{ idx, name, pid, stat, next: nextMatch, res: res.data, q, book, navigateWith, scope, fmt: FORMATS[fmtVal] }} />

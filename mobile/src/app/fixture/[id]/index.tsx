@@ -77,7 +77,7 @@ export default function FixturePage() {
   const [tabAsked, setTab] = useState<string | undefined>(tabParam);
   useEffect(() => { setTab(tabParam); }, [id, tabParam]);
   const tab = tabs.some(([k]) => k === tabAsked) ? tabAsked! : tabs[0][0];
-  const scope = useMemo(() => (f && f.fmt !== "FC" && tab === "props" ? { teams: [f.a, f.b] as [string, string], archive: archived } : undefined), [f, tab, archived]);
+  const scope = useMemo(() => (f && tab === "props" ? { teams: [f.a, f.b] as [string, string], archive: archived } : undefined), [f, tab, archived]);
   const [filters, setFilters] = useState<Screener>(DEFAULTS);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [draft, setDraft] = useState({ win: DEFAULTS.win, sort: DEFAULTS.sort, team: DEFAULTS.team });
@@ -111,7 +111,7 @@ export default function FixturePage() {
     return teams.filter(([, i]) => i >= 0);
   }, [f]);
   const grids = useQuery({
-    queryKey: ["fx-grids", id, fmt, gStat, games], enabled: !!store && matchesReady && !!f && f.fmt !== "FC" && tab === "trends",
+    queryKey: ["fx-grids", id, fmt, gStat, games], enabled: !!store && matchesReady && !!f && tab === "trends",
     queryFn: async () => Promise.all(known.map(async ([name, i]) => ({ name, team: i, g: await collectGrid(store, i, fmt, gStat, games) }))),
   });
 
@@ -160,17 +160,15 @@ export default function FixturePage() {
                 <Animated.View entering={enter(0)} style={styles.scoreShell}>
                   <MatchHeader bare item={item} onGround={store && fixtureHasGround(store, f?.venue) ? () => push(groundPath(f.id)) : undefined} />
                   <MatchInfoRow item={item} />
-                  {bodyReady && f.fmt !== "FC" ? <MatchAccordions match={item.live} teams={known} limitBalls={INNINGS_BALLS[f.fmt || ""]} /> : null}
+                  {bodyReady ? <MatchAccordions match={item.live} teams={known} limitBalls={INNINGS_BALLS[f.fmt || ""]} /> : null}
                 </Animated.View>
               )}
               {!bodyReady ? <Working label="Loading…" rows={4} /> : null}
               {/* CapsuleTabs scroll with content — sticky under BlurBar hides the band on native. */}
-              {bodyReady && f.fmt !== "FC" ? (
+              {bodyReady ? (
                 <View style={styles.sections}><CapsuleTabs label="Sections" items={tabs} value={tab} onChange={setTab} /></View>
               ) : null}
-              {!bodyReady ? null : f.fmt === "FC" ? (
-                <View style={styles.pad}><EmptyState title="No props for first-class" body="First-class cricket is not part of the stats here, so there are no player props for this match." /></View>
-              ) : tab === "props" ? (
+              {!bodyReady ? null : tab === "props" ? (
                 <>
                   <View style={filterBar.row}>
                     <ChipsEdge>

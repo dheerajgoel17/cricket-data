@@ -483,3 +483,11 @@ test("a batter in play whom no player of ours matches is listed for the Props ta
   const out = liveMerge(doc, inplay, () => null, [fixture]);
   assert.deepEqual(unlinkedBatters(out, fixture).map((m) => [m.market, m.player, m.line]), [["Huzaifa Ahsan innings runs", "Huzaifa Ahsan", 98.5]]);
 });
+
+import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
+
+test("first-class is a format of its own, played over two innings a side like a Test", () => {
+  assert.notEqual(fmtIndex("FC"), fmtIndex("Test"));
+  assert.equal(FORMATS[fmtIndex("FC")], "FC");
+  assert.deepEqual(["Test", "FC", "ODI", "T20", fmtIndex("FC"), fmtIndex("ODI")].map(isMultiDay), [true, true, false, false, true, false]);
+});

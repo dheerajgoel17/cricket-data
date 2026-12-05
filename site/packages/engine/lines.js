@@ -1,7 +1,7 @@
 // Bookmaker / exchange lines for a player (value_bets/out/book_lines.json): which line is "the" line and how the market prices it.
 // All prices are decimal back prices as published; nothing here is computed by a model. Pure functions, unit-tested.
 import { bookDisplayName, bookLogoStem } from "./books.js";
-import { SAME_SIDE, canonFmt } from "./util.js";
+import { SAME_SIDE, canonFmt, isMultiDay } from "./util.js";
 
 export const BOOK_NAMES = { bet365: "bet365", smarkets: "Smarkets", betfair: "Betfair", matchbook: "Matchbook", polymarket: "Polymarket" };
 /** Display name for a feed source: stem books via books.js (handles moviodds_bet365, FairWin247 Premium, …); exchanges via BOOK_NAMES. */
@@ -51,7 +51,7 @@ export const SCOPE_LABEL = ["Both innings", "1st innings", "2nd innings"];
 /** Short Test scope on every list (props + fancy): CMM = complete match, 1st/2nd INN = that side innings. Empty for other formats. */
 export const SCOPE_TAG = ["CMM", "1st INN", "2nd INN"];
 /** The tag a Test line carries on prop/fancy lists. Empty for any other format. Same short forms as fancy `innTag`. */
-export const scopeTag = (fmt, inn) => (fmt !== "Test" ? "" : SCOPE_TAG[inn || 0]);
+export const scopeTag = (fmt, inn) => (!isMultiDay(fmt) ? "" : SCOPE_TAG[inn || 0]);
 
 /**
  * Each book's own line and over price for one player and stat, from `bookLinesFor(...).lines`: [{ source, name, line, over, under, best }], one per book, so a row can show who

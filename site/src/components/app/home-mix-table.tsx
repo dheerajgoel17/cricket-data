@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isMultiDay } from "@cricket/engine/util.js";
 import { StatusLabel } from "@/components/app/status-label";
 import { useNavigate } from "react-router-dom";
 import { ChartBarIcon } from "@heroicons/react/24/outline";
@@ -66,7 +67,7 @@ function PlayerDenseRow({ r, soFar, out, onOpen }: { r: any; soFar: any; out: bo
     <tr className="cursor-pointer border-b border-hairline last:border-b-0 hover:bg-surface-hover" onClick={onOpen}>
       <td className={TD_START}>
         <span className="flex min-w-0 items-start gap-snug">
-          <PlayerAvatar idx={r.idx} team={r.team} test={r.fmt === "Test"} className="size-control shrink-0" />
+          <PlayerAvatar idx={r.idx} team={r.team} test={isMultiDay(r.fmt)} className="size-control shrink-0" />
           <span className="grid min-w-0 flex-1 gap-hair">
             <PropLineIdentity r={r} out={out} linkClass="hover:underline focus-visible:underline" onNameClick={(e) => e.stopPropagation()} />
             <PropLineMeta r={r} soFar={soFar} out={out} />
