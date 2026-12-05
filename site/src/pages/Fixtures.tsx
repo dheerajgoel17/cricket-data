@@ -24,7 +24,7 @@ import { formatCountdown, useNow } from "@/lib/clock";
 import { setTitle } from "@/lib/title";
 import { HeaderActions, useHeaderFlush } from "@/lib/header-slot";
 import { fixtureBooks } from "@cricket/engine/lines.js";
-import { liveRows, unlinkedBatters } from "@cricket/engine/inplay-lines.js";
+import { unlinkedBatters } from "@cricket/engine/inplay-lines.js";
 import { SavedInplay, useSavedInplay } from "@/components/app/saved-inplay";
 import { LineMovesStrip } from "@/components/app/line-moves";
 import { fixtureState, useFixtureBooks, useFixtures, usePricedFixtures } from "@/hooks/useEngine";
@@ -226,7 +226,7 @@ export function FixturePage() {
               {grids.data ? <TrendCards grids={grids.data} line={line} minHit={Number(hit)} stat={stat} /> : <RowsSkeleton />}
             </>)}
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}
-          {tab === "fancy" && !liveRows(doc.data, fx).length && <SavedInplay doc={saved} sides={[fx.a, fx.b]} />}
+          {tab === "fancy" && <SavedInplay doc={saved} sides={[fx.a, fx.b]} book={doc} />}
               </motion.div>
             </AnimatePresence>
           </AnimatedHeight>

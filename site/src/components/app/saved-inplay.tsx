@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { savedRows } from "@cricket/engine/inplay-lines.js";
+import { liveRows, savedRows } from "@cricket/engine/inplay-lines.js";
 import { Button } from "@/components/ui/button";
 import { loadSavedInplay } from "@/lib/feeds";
 import { CompactFancyItem } from "./fancy-lines";
@@ -18,10 +18,11 @@ export function savedItem(r: any) {
 }
 
 /** The match's kept in-play lines and how each came out. Nothing while the file has none. */
-export function SavedInplay({ doc, sides }: { doc: any; sides: string[] }) {
+export function SavedInplay({ doc, sides, book }: { doc: any; sides: string[]; book?: any }) {
   const [all, setAll] = useState(false);
   const rows: any[] = savedRows(doc, sides);
-  if (!rows.length) return null;
+  // `book` is the book doc the tables read: while the match has live lines those are the list
+  if (!rows.length || (book && liveRows(book, { a: sides[0], b: sides[1] }).length)) return null;
   return (
     <section aria-label="In-play results" className="flex min-w-0 flex-col gap-snug">
       <h2 className="label-cap text-footnote font-label text-muted-foreground">In-play results</h2>

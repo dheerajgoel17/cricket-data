@@ -44,7 +44,7 @@ import { useScreenInsets } from "@/ui/insets";
 import { MatchAccordions, ScorecardCard } from "@/ui/live-board";
 import { MatchFancy } from "@/ui/match-fancy";
 import { LiveMarketRow } from "@/ui/live-market-row";
-import { liveRows, unlinkedBatters } from "@cricket/engine/inplay-lines.js";
+import { unlinkedBatters } from "@cricket/engine/inplay-lines.js";
 import { SavedInplay } from "@/ui/saved-inplay";
 import { TeamBadge } from "@/ui/team-badge";
 import { INNINGS_BALLS } from "@site/lib/scorecard-names";
@@ -210,7 +210,7 @@ export default function FixturePage() {
               ) : tab === "fancy" ? (
                 <>
                   <View style={[styles.pad, { paddingTop: 0 }]}><MatchFancy key={`${f.id}`} fx={f} teams={known} fmt={fmt} doc={doc} mode="list" /></View>
-                  {liveRows(doc.data, f).length ? null : <SavedInplay key={`saved-${f.id}`} doc={saved} sides={[f.a, f.b]} />}
+                  <SavedInplay key={`saved-${f.id}`} doc={saved} sides={[f.a, f.b]} book={doc} />
                 </>
               ) : tab === "toss" ? (
                 <Toss key={f.id} fx={f} doc={doc} />

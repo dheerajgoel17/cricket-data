@@ -171,7 +171,7 @@ The pipeline prices any multi-day match as one kind. Before publishing, `booklin
 
 The minute job's snapshot holds a suspended or pulled market's last quotes for up to 20 hours. Once an hour `python -m value_bets.inplay_archive` files those lines under their match, in
 `value_bets/inplay/YYYY-MM/<fixture id>.json`: one record per book and market, with its first saved quote (`opened`) and its latest. Nothing is removed, and these records never enter
-`book_lines.json` or `value_bets/archive` (those are pre-match only).
+`book_lines.json` or `value_bets/archive` (those are pre-match only). A match a book names differently is filed under the schedule's match (`find_scheduled`), or under the file an unlisted match already has.
 
 When the match's scorecard is in the data, a record gains `result` and `verdict` (`over`, `under`, `push`, or the winning label of a yes/no or odd/even pick) or `void`. Graded: batter runs
 and "to score N", a team's runs in one over (and odd/even), first-N-overs runs, runs at a fall of wicket and innings totals. Left ungraded: single balls, dismissal method, combinations, a

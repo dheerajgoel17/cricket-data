@@ -11,6 +11,11 @@ describe("SavedInplay", () => {
     expect(screen.getByText("No result")).toBeTruthy();
     expect(screen.queryByText("In play line")).toBeNull();
   });
+  it("stays out of the way while the match has live lines", () => {
+    const book = { live: [{ home: "Kuwait", away: "Canada", markets: [{ market: "x" }] }] };
+    const { container } = render(<SavedInplay sides={["Kuwait", "Canada"]} book={book} doc={{ lines: [over] }} />);
+    expect(container.innerHTML).toBe("");
+  });
   it("is nothing without lines", () => {
     const { container } = render(<SavedInplay sides={[]} doc={null} />);
     expect(container.innerHTML).toBe("");
