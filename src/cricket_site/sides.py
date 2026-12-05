@@ -149,7 +149,7 @@ def _verified_stags(a: str, b: str, competition: str | None, start: str | None) 
     return ("Central Stags", opponent, series) if _raw_key(a) in _STAGS else (opponent, "Central Stags", series)
 
 
-# CREX 2OG and published Pro50 dated scorecards. These are the observed book
+# the source 2OG and published Pro50 dated scorecards. These are the observed book
 # starts (some 30 minutes early), not an open calendar-window match.
 _PRO50_DATED = {
     "2026-11-01": ({frozenset({"mid west rhinos", "mountaineers"}), frozenset({"mashonaland eagles", "matabeleland tuskers"})}, {"07:00", "07:30"}),
