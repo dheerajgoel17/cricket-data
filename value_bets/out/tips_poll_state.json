@@ -1,20 +1,21 @@
 {
   "held": [
     {
-      "first_held_at": "2026-12-05T08:43:11.388314+00:00",
-      "id": "x:2129133361373520226",
+      "first_held_at": "2026-12-05T08:52:35.946951+00:00",
+      "id": "tg:enaamthecricketanalyst:10345",
       "image": "",
       "kwargs": {
+        "avatar": "",
         "parent_id": "",
-        "posted_at": "2026-12-05T08:38:45Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2129133361373520226"
+        "posted_at": "2026-12-05T08:50:02+00:00",
+        "source": "telegram",
+        "url": "https://t.me/enaamthecricketanalyst/10345"
       },
-      "last_try_at": "2026-12-05T08:47:36.013661+00:00",
+      "last_try_at": "2026-12-05T09:01:27.379612+00:00",
       "photo_url": "",
-      "text": "PS W 20 Over Runs\n\n153 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro\n\n#WBBL_Final",
-      "tipster_key": "tc_edge",
-      "tries": 2,
+      "text": "So effectively 161 YES\nHALF STAKE is the BET",
+      "tipster_key": "x_iamenaam",
+      "tries": 3,
       "why": "rules read entry, the models read chatter (one reader; the other is resting)"
     }
   ],
@@ -35,6 +36,23 @@
       "tipster_key": "x_iamenaam",
       "tries": 4,
       "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-05T08:43:11.388314+00:00",
+      "id": "x:2129133361373520226",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-05T08:38:45Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2129133361373520226"
+      },
+      "last_try_at": "2026-12-05T08:56:43.213481+00:00",
+      "photo_url": "",
+      "text": "PS W 20 Over Runs\n\n153 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro\n\n#WBBL_Final",
+      "tipster_key": "tc_edge",
+      "tries": 4,
+      "why": "rules read entry, the models read chatter (one reader; the other is resting)"
     }
   ],
   "shared_x": {
@@ -43,7 +61,8 @@
     "tg:enaamthecricketanalyst:10318": "x:2128828437523792005",
     "tg:enaamthecricketanalyst:10329": "x:2128901291665764491",
     "tg:enaamthecricketanalyst:10336": "x:2129084793174577194",
-    "tg:enaamthecricketanalyst:10343": "x:2129124690690220186"
+    "tg:enaamthecricketanalyst:10343": "x:2129124690690220186",
+    "tg:enaamthecricketanalyst:10344": "x:2129135943466807390"
   },
   "tg": {
     "-1002046338074": 4266,
@@ -51,14 +70,14 @@
     "-1004459104170": 563,
     "Rockingbets0105": 2778,
     "ValueBets_28": 4182,
-    "enaamthecricketanalyst": 10343
+    "enaamthecricketanalyst": 10345
   },
   "x": {
-    "CricketRahul7": 2129132976395178026,
+    "CricketRahul7": 2129138060139077971,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
     "TradeCric": 2129133361373520226,
-    "iamenaam": 2129134180567310381,
+    "iamenaam": 2129135943466807390,
     "kad75263": 2128098162082787725
   }
 }
