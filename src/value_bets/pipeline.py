@@ -554,6 +554,8 @@ def run():
     renamed = booklines.map_to_schedule([book, *([prev_book] if prev_book else [])], fixtures)  # a book's other name for a scheduled match is that match (one fixture, never a stop-gap beside it)
     for m in renamed:
         log(f"name map: {m['book']} -> {m['schedule']} ({m['start_utc']})")
+    for doc in (book, prev_book):
+        booklines.label_first_class(doc, fixtures)
     book, held = booklines.hold_started(book, prev_book, now)  # the file is pre-match prices: a started match takes no line the file did not already have (a Test is re-listed between days with prices that know the score)
     if held["lines"] or held["fancy"]:
         log(f"held back {held['lines']} player and {held['fancy']} fancy lines first priced after their match started (not pre-match prices)")
@@ -987,6 +989,7 @@ def run():
         book = archive.heal_book(book, config.ARCHIVE, now, ended, fixtures, active)
     except Exception as e:
         log(f"archive heal failed: {e!r}")
+    booklines.label_first_class(book, fixtures)  # rows healed from an older archive file say Test
     (config.OUT / "book_lines.json").write_text(json.dumps(book, separators=(",", ":")))
     (config.OUT / "new_alerts.json").write_text(json.dumps({"generated_at_ist": ist(now), "alerts": alerts},
                                                           indent=1, default=str))

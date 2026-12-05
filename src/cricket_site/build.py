@@ -918,7 +918,7 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
                 continue  # already linked to a schedule row; the upcoming stop-gap is only for a match the page has not reached yet
         elif _minutes((fx.get("start") or start)[:16] + "Z") < now_min - keep_min:
             continue  # counted from the start the row publishes (the fixture's), the clock the data guard uses; the books' start can be hours later
-        elif fmt == "Test" and (end := testend.end_of(d)) and testend.gone(end, now):
+        elif fmt in ("Test", "FC") and (end := testend.end_of(d)) and testend.gone(end, now):
             continue  # it has a result and ended more than a day ago; its fixture page opens from the archive
         if mins > now_min:
             status = "Upcoming"
@@ -969,7 +969,7 @@ def _drop_ended_tests(rows: list[dict], vb_dir: Path | None, now: datetime) -> l
     def over(r: dict) -> bool:
         st = testend.parse(r["start"])
         pair = frozenset((_side(r["a"]), _side(r["b"])))
-        return r["fmt"] == "Test" and bool(st) and any(k == pair and abs(start - st) < testend.TEST_WINDOW for k, start, _ in gone)
+        return r["fmt"] in ("Test", "FC") and bool(st) and any(k == pair and abs(start - st) < testend.TEST_WINDOW for k, start, _ in gone)
 
     return [r for r in rows if not over(r)]
 

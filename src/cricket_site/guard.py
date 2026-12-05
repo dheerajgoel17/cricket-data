@@ -145,7 +145,7 @@ def check_keep_window(fixtures: list[dict], lines: dict | None, now: float, sche
     # the published book lines: the pipeline carries a started match 40 h (a Test 6 days) at the moment it writes the file; older rows mean a finished match was kept
     ref = _ts((lines or {}).get("generated_at_utc")) or now
     rows = [x for k in ("lines", "events", "fancy") for x in (lines or {}).get(k) or []]
-    tests = {x.get("match") for x in rows if x.get("fmt") == "Test"}
+    tests = {x.get("match") for x in rows if x.get("fmt") in ("Test", "FC")}
     # the pipeline keeps a match the schedule has not called over for up to 6 days whatever its format (25 Nov 2026: four-day matches the source left open held the deploy at 40 h):
     # a row whose match is an open fixture of the schedule (not Completed, same sides, same women's marker, start within 12 h) has the 6-day window too
     if schedule is None:
@@ -168,7 +168,7 @@ def check_keep_window(fixtures: list[dict], lines: dict | None, now: float, sche
         if t is None:
             continue
         c.checked += 1
-        limit = TEST_CARRY_S if x.get("fmt") == "Test" or x.get("match") in tests or is_open(x, t) else CARRY_S
+        limit = TEST_CARRY_S if x.get("fmt") in ("Test", "FC") or x.get("match") in tests or is_open(x, t) else CARRY_S
         if ref > t + limit + GRACE_S:
             stale[(x.get("match"), x.get("start_utc"))] = (ref - t) / H
     c.problems += [f"book lines for {m} ({s[:16]}) were written {h:.0f} h after the start" for (m, s), h in sorted(stale.items(), key=lambda kv: str(kv[0]))]
