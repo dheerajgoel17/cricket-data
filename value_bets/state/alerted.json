@@ -53,5 +53,10 @@
   "edge": 0.0565,
   "start_utc": "2026-12-06T14:30:00Z",
   "alerted_at": "2026-12-04T20:34:20.225143+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|batter_milestone||Dewald Brevis 50+ no|49.5|under": {
+  "edge": 0.0992,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-05T02:03:04.769619+00:00"
  }
 }

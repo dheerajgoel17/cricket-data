@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-05T01:35:38Z",
+ "generated_at_utc": "2026-12-05T02:04:14Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -254,9 +254,9 @@
    "hits": 28,
    "played": 39,
    "window": 20,
-   "chance": 0.6699,
-   "edge": 0.2862,
-   "edge_pct": 28.6,
+   "chance": 0.6701,
+   "edge": 0.2865,
+   "edge_pct": 28.7,
    "bat_first": false
   },
   {
@@ -392,8 +392,8 @@
    "hits": 26,
    "played": 36,
    "window": 20,
-   "chance": 0.6731,
-   "edge": 0.2588,
+   "chance": 0.6733,
+   "edge": 0.2591,
    "edge_pct": 25.9,
    "bat_first": false
   },
