@@ -89,6 +89,9 @@ def test_graded_from_the_data_and_summarised(tmp_path, monkeypatch):
     monkeypatch.setattr(ia, "pending_provisional", lambda store: [match])
     monkeypatch.setattr(ia, "_scorecard", lambda m, balls, base: {"fmt": 0, "bpo": 6, "innings": [{"team": "Northland", "runs": 15, "wkts": 0, "balls": 12, "ov": [4, 15]}]})
     now = datetime(2026, 12, 6, tzinfo=timezone.utc)
+    monkeypatch.setattr(ia, "pending_provisional", lambda store: [{**match, "result": ""}])
+    assert ia.grade(root, tmp_path, None, now) == 0  # still on
+    monkeypatch.setattr(ia, "pending_provisional", lambda store: [match])
     assert ia.grade(root, tmp_path, None, now) == 1
     assert ia.grade(root, tmp_path, None, now) == 0  # graded once
     record = json.loads(next(root.glob("*/*.json")).read_text())["lines"][0]

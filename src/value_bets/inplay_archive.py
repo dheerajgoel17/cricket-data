@@ -219,7 +219,7 @@ def grade(root: Path, data_root: Path, base_zip: Path | None, now: datetime) -> 
             near = {(start + timedelta(days=d)).strftime("%Y-%m-%d") for d in (-1, 0, 1)}
             found = [m for m in matches if m["date"] in near and same_pair(_pair(m["team_a"], m["team_b"]), _pair(doc["a"], doc["b"]))
                      and (m.get("gender") == "female") == (doc.get("gender") == "female")]
-            if len(found) != 1:  # none yet, or two that fit: never guess
+            if len(found) != 1 or not found[0].get("result"):  # none yet, two that fit (never guess), or a match still on: an unfinished innings must not void a line
                 continue
             match = {**found[0], "players": found[0].get("players") or players[found[0]["match_id"]]}
             card = _scorecard(match, deliveries[match["match_id"]], base)
