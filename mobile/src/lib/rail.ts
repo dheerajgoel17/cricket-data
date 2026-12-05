@@ -53,7 +53,7 @@ export interface RailItem { fixture: any; state: FixtureState; live: any | null;
 
 /**
  * The rail in display order: matches in play, then those starting within 24 hours, then later games up to 10 days, then finished ones (`rankFixtures` / `arrangeFixtures`).
- * Books-priced only. Finished rows need live/board team totals. Live/started with a session interruption or still
+ * Books-priced, then the live matches nobody prices (`noProps`). Finished rows need live/board team totals. Live/started with a session interruption or still
  * inside the keep window stay without totals (toss/rain delay, pre-first-ball). Upcoming priced stays.
  */
 export function buildRail({ fixtures, lines, live, rail = DEFAULT_RAIL, home = null, now = Date.now() }: { fixtures: any[]; lines: any; live: any; rail?: RailConfig; home?: string | null; now?: number }): RailItem[] {
@@ -62,9 +62,10 @@ export function buildRail({ fixtures, lines, live, rail = DEFAULT_RAIL, home = n
   const liveHit = new Map<any, any>(), states = new Map<any, FixtureState>();
   const liveOf = (f: any) => { if (!liveHit.has(f)) liveHit.set(f, liveForFixture(live, f)); return liveHit.get(f); };
   const stateOf = (f: any): FixtureState => { let s = states.get(f); if (!s) { s = fixtureState(f, liveOf(f)?.status, now); states.set(f, s); } return s; };
+  const hasPrices = (f: any) => { const hit = liveOf(f); return (hit?.status === "live" && !!hit.inplayPriced) || fixtureInBooks(feed, f); };
   const showable = (f: any) => {
     const hit = liveOf(f);
-    if (!(hit?.status === "live" && hit.inplayPriced) && !fixtureInBooks(feed, f)) return false;
+    if (!hasPrices(f)) return hit?.status === "live";
     const st = stateOf(f);
     if (st === "upcoming") return true;
     if (hit?.session || ((st === "live" || st === "started") && startedSince(f, keepMsFor(f.fmt), now))) return true;
@@ -72,12 +73,15 @@ export function buildRail({ fixtures, lines, live, rail = DEFAULT_RAIL, home = n
   };
   const list = shownFixtures(fixtures, stateOf, showable, now);
   const ranked = rankFixtures(list, home, stateOf, rail);
-  const arranged = arrangeFixtures(keepFinished(ranked.filter((f) => stateOf(f) === "final"), now).concat(ranked.filter((f) => stateOf(f) !== "final")), stateOf, home, rail, now);
+  // matches with prices first; the live ones nobody prices follow them, ordered the same way
+  const priced = ranked.filter(hasPrices);
+  const arranged = arrangeFixtures(keepFinished(priced.filter((f) => stateOf(f) === "final"), now).concat(priced.filter((f) => stateOf(f) !== "final")), stateOf, home, rail, now)
+    .concat(arrangeFixtures(ranked.filter((f) => !hasPrices(f) && stateOf(f) === "live"), stateOf, home, rail, now));
   const upcoming = new Set(arranged.filter((f) => stateOf(f) === "upcoming" && Date.parse(f.start) < now + SHOW_AHEAD_MS));
   const shown = arranged.filter((f) => stateOf(f) !== "upcoming" || upcoming.has(f));
   // Match the price eligibility used by the web fixture page.
-  const matchOf = (f: any) => { const hit = liveOf(f); return hit && (hit.inplayPriced || fixtureInBooks(feed, f)) ? hit : null; };
-  return shown.map((f) => ({ fixture: f, state: stateOf(f), live: matchOf(f), noProps: false }));
+  const matchOf = (f: any) => { const hit = liveOf(f); return hit && (hit.status === "live" || hasPrices(f)) ? hit : null; };
+  return shown.map((f) => ({ fixture: f, state: stateOf(f), live: matchOf(f), noProps: !hasPrices(f) }));
 }
 
 /** The series chips for the matches under a bucket (the shared `seriesChips`): a series the books price first, then by matches. */
@@ -90,16 +94,16 @@ const feedOf = (lines: any) => (lastFeed && lastFeed.lines === lines ? lastFeed.
 /** The live feed's match for a fixture, kept only when the books price it too (as the site's `useLiveMatch`). */
 export function liveMatchFor(live: any, lines: any, f: any) {
   const feed = feedOf(lines), hit = liveForFixture(live, f);
-  return hit && (hit.inplayPriced || !feed.length || fixtureInBooks(feed, f)) ? hit : null;
+  return hit && (hit.status === "live" || hit.inplayPriced || !feed.length || fixtureInBooks(feed, f)) ? hit : null;
 }
 
 /**
- * Which games Home shows under In play / Pre-match / Resulted (site Home). Counts and lists are priced games only.
+ * Which games Home shows under In play / Pre-match / Resulted (site Home): priced games, and under In play the unpriced live ones after them.
  * `asked` is the bucket the viewer tapped; with none, the first that holds anything.
  */
 export function phaseView(items: RailItem[], asked?: HomePhase) {
-  const priced = items.filter((i) => !i.noProps);
-  const counts = countPhases(priced, (i) => phaseOf(i.state));
+  const listed = items.filter((i) => !i.noProps || i.state === "live");
+  const counts = countPhases(listed, (i) => phaseOf(i.state));
   const phase = pickHomePhase(counts, asked);
-  return { counts, phase, shown: priced.filter((i) => phaseOf(i.state) === phase) };
+  return { counts, phase, shown: listed.filter((i) => phaseOf(i.state) === phase) };
 }

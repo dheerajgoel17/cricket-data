@@ -1,6 +1,6 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, cardFetchList, cardPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseFixtureCsv, parseMatchPage, parseSchedule, parseCardPage, pricedLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, cardFetchList, cardPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseFixtureCsv, parseMatchPage, parseSchedule, parseCardPage, pricedLive, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
 import { milestoneRows, parseLiveOu } from "./inplay-lines.js";
 
 export const BOOKS_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/book_lines.json";
@@ -8,6 +8,7 @@ export const SCHEDULE_URL = "https://raw.githubusercontent.com/dheerajgoel17/cri
 const FINAL_TTL_MS = 10 * 60e3; // a finished match does not change: its pages are read once in ten minutes, not every 15 seconds
 const UPCOMING_TTL_MS = 2 * 60e3; // an upcoming match's card (XIs, toss) changes slowly: read once in two minutes
 const UPCOMING_LEAD_MS = 30 * 60e3; // ... and only from half an hour before the start
+export const OTHER_LIVE_TTL_MS = 20e3; // a live match nobody priced is shown too, but read less often than a priced one
 const STALE_LIVE_MS = 5 * 60e3; // a live card that could not be read this round is shown from the last good read for up to this long, marked `stale`
 const LIVE_BOOK_START_MS = 90 * 60e3;
 /** Page reads are paced so a day with 25 live and 30+ upcoming neither floods the source nor passes a runtime's subrequest limit. Every match is still read: live ones each round, the rest oldest-read first. */
@@ -62,8 +63,17 @@ export function createFeed({ base, getJson, getText, getHtml, loadIdentity, load
         if (candidates.length === 1) livePriced.add(candidates[0]);
       }
       for (const m of livePriced) if (!listed.includes(m)) listed.push(m);
-      const gaps = unlistedRows(listed, books, parseFixtureCsv(ours), base());
-      const rows = [...listed, ...gaps];
+      const mine = parseFixtureCsv(ours);
+      const gaps = unlistedRows(listed, books, mine, base());
+      // Every match in play is published, priced or not. The priced ones come first (their pages are read first and the rail keeps them in front); then the rest of the source's
+      // live list, then what only our schedule marks Live. The source calls a first-class match "Test"; our schedule row says which it is, and the fixture is matched on that.
+      const mineById = new Map(mine.map((r) => [r.match_id, r]));
+      const others = sourceLive.filter((m) => !listed.includes(m)).map((m) => (m.fmt === "Test" && mineById.get(m.id)?.format === "FC" ? { ...m, fmt: "FC" } : m))
+        .filter((m) => !gaps.some((g) => g.id === m.id));
+      const scheduled = scheduledLive([...listed, ...gaps, ...others, ...available], mine, base(), now());
+      for (const m of scheduled) if (cache.get(m.url)?.pages.live?.status === "final") m.status = "final"; // our Live row is behind: its page is not asked again every round
+      const unpriced = new Set([...others, ...scheduled]);
+      const rows = [...listed, ...gaps, ...unpriced];
       const pages = new Map(), fresh = new Set();
       const timed = (p) => { let id; return Promise.race([p, new Promise((_, rej) => { id = setTimeout(() => rej(new Error("timeout")), pageMs); })]).finally(() => clearTimeout(id)); };
       let timedOut = 0;
@@ -81,7 +91,7 @@ export function createFeed({ base, getJson, getText, getHtml, loadIdentity, load
       for (const u of cache.keys()) if (!urls.has(u)) cache.delete(u);
       const ageOf = (m) => (cache.has(m.url) ? now() - cache.get(m.url).t : Infinity);
       const wanted = cardFetchList(rows, now());
-      const liveCards = wanted.filter((m) => m.status === "live");
+      const liveCards = wanted.filter((m) => m.status === "live" && (!unpriced.has(m) || ageOf(m) >= OTHER_LIVE_TTL_MS));
       // the rest: a finished match once in ten minutes, an upcoming one from 30 minutes before the start once in two; never-read first, then oldest-read, within what the budget leaves
       const due = wanted.filter((m) => m.status !== "live" && ageOf(m) >= (m.status === "final" ? FINAL_TTL_MS : UPCOMING_TTL_MS) && (m.status === "final" || Date.parse(m.start) - now() < UPCOMING_LEAD_MS))
         .sort((a, b) => (a.status === b.status ? 0 : a.status === "final" ? -1 : 1) || ageOf(b) - ageOf(a));
@@ -100,12 +110,14 @@ export function createFeed({ base, getJson, getText, getHtml, loadIdentity, load
         const k = cache.get(m.url);
         if (!k || (m.status === "live" && now() - k.t >= STALE_LIVE_MS)) continue;
         pages.set(m, k.pages);
-        if (m.status === "live") stale.add(m);
+        if (m.status === "live" && !(unpriced.has(m) && now() - k.t < OTHER_LIVE_TTL_MS)) stale.add(m);
       }
       // the public body names no source: match URLs stay on the server. A match the schedule no longer lists is kept when its own page was read, or while it is still live,
       // and each match carries where its priced lines stand (the books' player lines, settled with the identity table)
       const priorById = new Map((memo.body?.matches || []).map((x) => [String(x.id), x]));
-      const matches = rows.filter((m) => !gaps.includes(m) || keepGapRow(m, pages.get(m)?.live)).map((m) => {
+      const proven = (m) => { const got = pages.get(m); return !!got?.live && buildMatch(m, got.live, got.card).status === "live"; };
+      const shown = rows.filter((m) => (gaps.includes(m) ? keepGapRow(m, pages.get(m)?.live) : !scheduled.includes(m) || proven(m)));
+      const matches = shown.map((m) => {
         const prior = priorById.get(String(m.id));
         const { url, ...pub } = pages.has(m) ? buildMatch(m, pages.get(m).live, pages.get(m).card, prior) : m;
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;

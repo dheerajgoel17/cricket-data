@@ -12,5 +12,5 @@ export function useLiveMatch(fixture: { a?: string; b?: string; start?: string; 
   const lines = useQuery(linesQuery);
   const books = bookFixtures(lines.data);
   const hit = fixture ? liveForFixture(q.data, fixture) : null;
-  return { ...q, match: hit && (hit.inplayPriced || !books.length || fixtureInBooks(books, fixture)) ? hit : null };
+  return { ...q, match: hit && (hit.status === "live" || hit.inplayPriced || !books.length || fixtureInBooks(books, fixture)) ? hit : null };
 }
