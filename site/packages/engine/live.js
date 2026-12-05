@@ -598,7 +598,11 @@ export function mergeSchedule(a, b) {
 
 /** Source A match summary page (`getSV3` in the same app-root-state). Current batters + bowler, not a full card. */
 export function parseMatchPage(html) {
-  const sv = stateAt(pageState(html), "/v3/getSV3");
+  return parseMatchRecord(stateAt(pageState(html), "/v3/getSV3"));
+}
+
+/** The match page's own record, however it was brought up to date (score-feed.js). */
+export function parseMatchRecord(sv) {
   if (!sv || typeof sv !== "object") return null;
   const aName = sv.team1_f_n || sv.rt || sv.team1, bName = sv.team2_f_n || sv.team2;
   if (!aName || !bName) return null;
@@ -687,7 +691,7 @@ function howOut(code, bowler, fielders) {
   return OUT_HOW[code] || "out";
 }
 
-function idMaps(state) {
+export function idMaps(state) {
   const names = {}, teams = {};
   for (const v of Object.values(state || {})) {
     if (!v || typeof v !== "object") continue;
@@ -797,9 +801,12 @@ function cardBowler(row, names, team) {
 /** Full Source A scorecard: batting (how-out, R, B, 4s, 6s, SR), extras, FOW, yet-to-bat, bowling (O, M, R, W, Econ). */
 export function parseCardPage(html) {
   const state = pageState(html);
-  const rows = stateAt(state, "/v3/getSC4");
+  return parseCardRows(stateAt(state, "/v3/getSC4"), idMaps(state));
+}
+
+/** Scorecard rows (one per innings) with the key -> name maps they need. */
+export function parseCardRows(rows, { names, teams }) {
   if (!Array.isArray(rows) || !rows.length) return null;
-  const { names, teams } = idMaps(state);
   const teamName = (id) => teams[id] || id || "";
   const ids = rows.map((r) => r.c).filter(Boolean);
   const otherId = (id) => ids.find((x) => x !== id) || Object.keys(teams).find((x) => x !== id) || "";
