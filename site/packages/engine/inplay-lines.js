@@ -275,7 +275,7 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
           else addLines.push({ pid: who.pid, player: who.name || l.player, book_name: l.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: l.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
           continue;
         }
-        markets.push({ kind: "ou", market: `${l.player} innings runs`, line: l.line, over: l.over, under: l.under, book: l.book || FEED_BOOK });
+        markets.push({ kind: "ou", market: `${l.player} innings runs`, player: l.player, line: l.line, over: l.over, under: l.under, book: l.book || FEED_BOOK });
       } else if (l.kind === "team_runs") {
         const team = [refHome, refAway].find((t) => sameTeam(t, l.team)) || l.team;
         const pre = fancy.filter((x) => pairOf(x) === pair && x.key === "team_total_runs" && teamKey(x.team) === teamKey(team) && (x.inn || 1) === l.inn && !x.live);
@@ -311,6 +311,12 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
   // what a cache keyed on the lines file's own timestamp must also see: which live player lines there are, and the minute they were read (a row is scored again at most once a minute while a match is on)
   const sig = lines.filter((l) => l.books?.some((b) => b.live)).map((l) => `${l.pid}|${l.stat}|${lineScope(l)}|${l.line}`).sort().join(",") + `@${Math.floor((Date.parse(inplay?.asOf) || 0) / 60000)}`;
   return { ...doc, lines, fancy, live, live_sig: sig };
+}
+
+/** The in-play batter lines of a fixture whose name is linked to no player of ours (no history to score them by): the Props tab lists them as they are priced, one per name and line. */
+export function unlinkedBatters(doc, fixture) {
+  const seen = new Set();
+  return liveRows(doc, fixture).filter((m) => m.player && !seen.has(`${m.player}|${m.line}`) && !!seen.add(`${m.player}|${m.line}`));
 }
 
 /** The row-table rule: a row whose line is in-play (`live`) comes before every pre-match row; the order inside each group is kept. Never reorders by anything else. */

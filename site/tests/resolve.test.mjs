@@ -56,3 +56,11 @@ test("the word index preserves full-scan rankings for aliases, prefixes, initial
     assert.deepEqual(indexed.players(query), fullScan.players(query), query);
   }
 });
+
+test("a book's two-word name is never read as a long spelling of its first word (Huzaifa Ahsan is not Mohammad Huzaifa)", async () => {
+  const { Resolver } = await import("@cricket/engine/resolve.js");
+  const P = { id: ["a", "b"], nm: ["Mohammad Huzaifa", "Mirza Ahsan"], g: [0, 0], last: ["2026-11-10", "2023-07-23"], n: [1, 18], tm: [0, 1], fm: [2, 1] };
+  const rz = new Resolver({ P, index: {}, venues: [], teams: [], meta: { newest_base: "2026-12-04" }, n: 0, M: { v: [], a: [], b: [] } });
+  assert.deepEqual(rz.players("Huzaifa Ahsan", { team: 0 }).filter((h) => h.score >= 8), []);
+  assert.equal(rz.players("Mohammad Huzaifa", { team: 0 })[0].name, "Mohammad Huzaifa");
+});
