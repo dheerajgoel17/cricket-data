@@ -74,7 +74,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
             <View style={styles.priceRow}>
               <Text style={styles.priceLine} numberOfLines={1}>{odds(r.over)}<Text style={styles.odds}>{` ${r.default ? "Default price" : bookName(r.overBook)}`}</Text></Text>
             </View>
-          ) : mark?.state !== "void" ? (
+          ) : mark?.state !== "void" && !r.pick ? (
             <View style={styles.priceRow}>
               <Text style={styles.priceLine} numberOfLines={1}>
                 <Text style={{ color: under ? color.miss : color.primary }}>{lean}</Text>

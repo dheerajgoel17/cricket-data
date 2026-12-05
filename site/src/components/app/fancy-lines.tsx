@@ -137,7 +137,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
           {r.live ? <span className="shrink-0"><InPlayBadge /></span> : r.moved ? <span className="shrink-0"><LineMove from={r.moved.from} line={r.moved.to} /></span> : null}
         </span>
         {toss && !sub && tossSub(r) ? <TruncTip text={tossSub(r)} className="text-footnote text-muted-foreground" /> : sub ? <span className="truncate text-footnote text-muted-foreground">{sub}</span> : null}
-        {toss ? <TossMeta r={r} /> : !voided ? <FancyLineMeta r={r} standing={mark} /> : null}
+        {toss ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
       </span>
       {voided || toss ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
       {toss ? (

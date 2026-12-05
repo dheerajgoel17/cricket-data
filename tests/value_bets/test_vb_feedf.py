@@ -235,3 +235,13 @@ def test_a_first_class_match_relisted_each_day_is_ours_and_keeps_our_start():
     # another hour of the day is another match, and a one-day match is never re-dated
     assert schedule_row([row], now, "South Australia", "Tasmania", day3 + dt.timedelta(hours=4)) is None
     assert schedule_row([{**row, "format": "T20"}], now, "South Australia", "Tasmania", day3) is None
+
+
+def test_live_session_keeps_other_markets_under_their_own_names():
+    sides = ("Pakistan U19", "England U19")
+    names = lambda name: [q["market"] for q in feedf.live_session(name, sides, "B", (4.5, 1.9), (4.5, 1.8))]  # noqa: E731
+    assert names("5th wkt Pship Boundaries  PAK U19") == ["Pakistan U19 5th wkt Pship Boundaries"]
+    assert names("5th  wkt Caught Out  PAK U19") == ["Pakistan U19 5th wkt Caught Out"]
+    assert names("Huzaifa Ahsan Boundaries") == ["Huzaifa Ahsan Boundaries"]
+    for left_out in ("Match Odds", "1st Inning 30 Over Last Digit", "Next Ball Run", "Lucky Number"):
+        assert names(left_out) == [], left_out

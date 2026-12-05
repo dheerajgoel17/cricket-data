@@ -33,7 +33,7 @@ export function useHotRows(scope?: HotScope, doc?: any, innings?: "first" | "sec
   const what = !scope ? "none" : "day" in scope ? scope.day : scope.teams.join("|");
   const stamp = new Date().toDateString();
   const generated = lines.data?.generated_at_utc ?? "";
-  const liveLines = useMemo(() => !scope || doc ? [] : hotLines((lines.data?.lines || []).filter(isLiveLine), scope, Date.now()), [scope, doc, lines.data]);
+  const liveLines = useMemo(() => !scope ? [] : hotLines((lines.data?.lines || []).filter(isLiveLine), scope, Date.now()), [scope, lines.data]);
   const liveKey = useMemo(() => liveThresholdKey(liveLines), [liveLines]);
   // books generation only — live ticks must not invalidate this cache
   const baseKey = ["hot-rows-prematch", what, stamp, generated, doc ? lines.data?.lines?.length : "", seedQ.data?.generated_at_utc ?? "", ...(innings ? [innings] : [])];

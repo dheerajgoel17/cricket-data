@@ -95,6 +95,7 @@ LIVE_OVERS = re.compile(r"^(\d+) Over Runs? (.+)$", re.I)
 LIVE_SINGLE_OVER = re.compile(r"^(?:Only (\d+)|(\d+)(?:st|nd|rd|th)) Over Runs? (.+)$", re.I)
 LIVE_FALL = re.compile(r"^(?:Fall Of )?(\d+)(?:st|nd|rd|th) Wkt(?: Runs?)? (.+)$", re.I)
 LIVE_PLAYER = re.compile(r"^([A-Za-z][A-Za-z.' -]*?) Runs?$", re.I)
+ONE_BALL = re.compile(r"\b(?:deliver(?:y|ies)|(?:\d+(?:st|nd|rd|th)|next) ball|ball \d+|\d+\.\d+ ball|lucky|digit)\b", re.I)  # over before the snapshot reaches the page; "lucky number" and "last digit" are draws, not cricket
 
 
 def live_side(label: str, sides: tuple[str, str]) -> str | None:
@@ -116,26 +117,44 @@ def live_side(label: str, sides: tuple[str, str]) -> str | None:
     return candidates[0] if len(candidates) == 1 else None
 
 
+NOT_RUNS = re.compile(r"boundar|\bcaught\b|p(?:artner)?ship|\bfours?\b|\bsix(?:es)?\b|\blost\b", re.I)
+
+
+def side_market(name: str, sides: tuple[str, str]) -> str:
+    """Any other session under the source's own name, a trailing side label ("PAK U19") written out as the fixture's side and moved in front."""
+    words = name.split()
+    for k in range(min(4, len(words) - 1), 0, -1):
+        if team := live_side(" ".join(words[-k:]), sides):
+            return f"{team} {' '.join(words[:-k])}"
+    return name
+
+
 def live_session(name, sides, book, over, under):
-    from ..inplay_extra import _ou
+    """One open in-play session as lines. Overs, one over, the fall of a wicket and a batter's runs take the names the engine scores; every other session keeps its own."""
+    from ..inplay_extra import SKIP_MARKET, _ou
 
     name = re.sub(r"\s+Adv$", "", " ".join(name.split()), flags=re.I)
-    if match := LIVE_SINGLE_OVER.fullmatch(name):
-        n, group = match[1] or match[2], match[3]
-        team = live_side(group, sides)
-        kind, detail = "ou", {"market": f"{team} Runs in Over {n}"}
-    elif match := LIVE_FALL.fullmatch(name):
+    if ONE_BALL.search(name) or SKIP_MARKET.match(name):
+        return []
+    counted = NOT_RUNS.search(name)  # "5th Wkt Caught Out PAK" looks like a fall of wicket but counts something else
+    if not counted and (match := LIVE_SINGLE_OVER.fullmatch(name)):
+        team = live_side(match[3], sides)
+        kind, detail = "ou", {"market": f"{team} Runs in Over {match[1] or match[2]}"}
+    elif not counted and (match := LIVE_FALL.fullmatch(name)):
         team = live_side(match[2], sides)
         kind, detail = "ou", {"market": f"{team} Runs at Fall of Wicket {match[1]}"}
-    elif match := LIVE_OVERS.fullmatch(name):
+    elif not counted and (match := LIVE_OVERS.fullmatch(name)):
         team = live_side(match[2], sides)
         kind, detail = "ou", {"market": f"{team} {match[1]} Over Runs"}
     elif (player := LIVE_PLAYER.fullmatch(name)) and all(word not in player[1].lower().split() for word in ("team", "innings")) and not NOT_A_PLAYER.search(player[1]):
         team = None
         kind, detail = "player_runs", {"player": player[1]}
+    elif name:
+        team = ""
+        kind, detail = "ou", {"market": side_market(name, sides)}
     else:
         return []
-    if kind == "ou" and team is None:
+    if kind == "ou" and team is None:  # a run session whose side cannot be told is not guessed
         return []
 
     quotes: dict[float, dict[str, float]] = {}

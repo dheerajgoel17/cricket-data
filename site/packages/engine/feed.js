@@ -1,7 +1,7 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
 import { bookFixtures, buildMatch, cardFetchList, cardPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseFixtureCsv, parseMatchPage, parseSchedule, parseCardPage, pricedLive, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
-import { milestoneRows, parseLiveOu } from "./inplay-lines.js";
+import { shownLive } from "./inplay-lines.js";
 
 export const BOOKS_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/book_lines.json";
 export const SCHEDULE_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/data/fixtures/upcoming.csv"; // our own schedule: the match pages of games the source's schedule no longer list
@@ -52,8 +52,7 @@ export function createFeed({ base, getJson, getText, getHtml, loadIdentity, load
       const sourceLive = available.filter((m) => m.status === "live");
       const livePriced = new Set();
       for (const offer of inplay?.matches || []) {
-        if (!(offer.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs"
-          || (l.kind === "ou" && parseLiveOu(l.market, [offer.home, offer.away])) || (l.kind === "pick" && milestoneRows(l).length))) continue;
+        if (!(offer.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs" || shownLive(l))) continue;
         const a = teamKey(offer.home), b = teamKey(offer.away), at = Date.parse(offer.kickoff);
         if (!a || !b || a === b || !Number.isFinite(at)) continue;
         const candidates = sourceLive.filter((m) => {
