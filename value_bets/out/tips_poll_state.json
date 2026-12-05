@@ -1,105 +1,24 @@
 {
-  "held_dropped": [
-    {
-      "first_held_at": "2026-12-04T16:06:03.103387+00:00",
-      "id": "x:2128882787088552072",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-04T16:03:03Z",
-        "source": "twitter",
-        "url": "https://x.com/iamenaam/status/2128882787088552072"
-      },
-      "last_try_at": "2026-12-04T16:19:40.263747+00:00",
-      "photo_url": "",
-      "text": "Nice and Easy\u2705\ufe0f\n\nSA 277 YES HALF STAKE",
-      "tipster_key": "x_iamenaam",
-      "tries": 4,
-      "why": "rules read entry, the models read exit"
-    },
-    {
-      "first_held_at": "2026-12-04T16:06:03.103387+00:00",
-      "id": "x:2128882842021306825",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-04T16:03:16Z",
-        "source": "twitter",
-        "url": "https://x.com/iamenaam/status/2128882842021306825"
-      },
-      "last_try_at": "2026-12-04T16:19:40.263747+00:00",
-      "photo_url": "",
-      "text": "As Easy as It Gets\u2705\ufe0f\n\nSA 252 YES HALF STAKE MORE Fizz 5 over out of the way. All about playing 50 overs!!",
-      "tipster_key": "x_iamenaam",
-      "tries": 4,
-      "why": "rules read entry, the models read chatter"
-    },
-    {
-      "first_held_at": "2026-12-04T16:41:22.848153+00:00",
-      "id": "x:2128891743433347307",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-04T16:38:39Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2128891743433347307"
-      },
-      "last_try_at": "2026-12-04T16:55:25.251090+00:00",
-      "photo_url": "",
-      "text": "BAN 10 Over Runs\n\n66 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro",
-      "tipster_key": "tc_edge",
-      "tries": 4,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "shared_x": {
-    "tg:enaamthecricketanalyst:10050": "x:2116898395017318704",
-    "tg:enaamthecricketanalyst:10068": "x:2117685876990087590",
-    "tg:enaamthecricketanalyst:10076": "x:2117902418726019282",
-    "tg:enaamthecricketanalyst:10084": "x:2117922138157953147",
-    "tg:enaamthecricketanalyst:10088": "x:2117934838649102402",
-    "tg:enaamthecricketanalyst:10097": "x:2118205297596784826",
-    "tg:enaamthecricketanalyst:10107": "x:2118285201025446350",
-    "tg:enaamthecricketanalyst:10119": "x:2118618905736610151",
-    "tg:enaamthecricketanalyst:10133": "x:2118963553780867492",
-    "tg:enaamthecricketanalyst:10141": "x:2119322792051323118",
-    "tg:enaamthecricketanalyst:10144": "x:2119383483827269954",
-    "tg:enaamthecricketanalyst:10156": "x:2120105112177959022",
-    "tg:enaamthecricketanalyst:10188": "x:2124398252007248004",
-    "tg:enaamthecricketanalyst:10199": "x:2125165014474711348",
-    "tg:enaamthecricketanalyst:10204": "x:2125224976928452899",
-    "tg:enaamthecricketanalyst:10209": "x:2125534339513586082",
-    "tg:enaamthecricketanalyst:10241": "x:2126603710239539493",
-    "tg:enaamthecricketanalyst:10250": "x:2126928118577496228",
-    "tg:enaamthecricketanalyst:10267": "x:2127425857950232625",
-    "tg:enaamthecricketanalyst:10270": "x:2127431349799936135",
-    "tg:enaamthecricketanalyst:10278": "x:2127678954605789523",
-    "tg:enaamthecricketanalyst:10279": "x:2127685460558585878",
-    "tg:enaamthecricketanalyst:10283": "x:2127730400726491215",
-    "tg:enaamthecricketanalyst:10285": "x:2127732296417714682",
-    "tg:enaamthecricketanalyst:10287": "x:2127743049124212788",
-    "tg:enaamthecricketanalyst:10294": "x:2127802014273097772",
-    "tg:enaamthecricketanalyst:10307": "x:2128760961830133762",
     "tg:enaamthecricketanalyst:10314": "x:2128814103020163154",
     "tg:enaamthecricketanalyst:10316": "x:2128822996332925003",
-    "tg:enaamthecricketanalyst:10318": "x:2128828437523792005"
+    "tg:enaamthecricketanalyst:10318": "x:2128828437523792005",
+    "tg:enaamthecricketanalyst:10329": "x:2128901291665764491"
   },
   "tg": {
-    "-1002003706982": 6367,
     "-1002046338074": 4266,
-    "-1004410773188": 1061,
-    "-1004459104170": 559,
-    "Rockingbets0105": 2775,
+    "-1004410773188": 1064,
+    "-1004459104170": 560,
+    "Rockingbets0105": 2777,
     "ValueBets_28": 4182,
-    "enaamthecricketanalyst": 10327
+    "enaamthecricketanalyst": 10335
   },
   "x": {
     "CricketRahul7": 2128847219587797039,
     "Cricket___07": 2128721261127991649,
-    "THEOGTRADES": 2128130159832400085,
-    "TheCricEdge0": 2128854782177898639,
-    "TradeCric": 2128891743433347307,
-    "iamenaam": 2128882842021306825,
+    "TheCricEdge0": 2129069382437667051,
+    "TradeCric": 2128901689617035494,
+    "iamenaam": 2128910368932257886,
     "kad75263": 2128098162082787725
   }
 }
