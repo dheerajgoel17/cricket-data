@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isHeld } from "@cricket/engine/hot-rows.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 import { StatusLabel } from "@/ui/status-label";
 import { memo } from "react";
@@ -47,7 +48,7 @@ function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soF
           <View style={styles.titleRow}>
             <Text style={styles.name} numberOfLines={1}>{r.name}</Text>
             <TeamBadge name={r.team} size={18} />
-            {inPlay ? <InPlayBadge /> : null}
+            {inPlay ? <InPlayBadge held={isHeld(r.quotes)} /> : null}
           </View>
           {!out ? (
             <View style={styles.priceRow}>

@@ -67,7 +67,7 @@ export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, gro
   const at = gs && gs.n >= GROUND_MIN ? { n: gs.n, over: gs.over, under: gs.under, side: gs.under > gs.over ? "under" : "over" } : null;
   const mine = side === "over" ? so : su, hits = mine ? (side === "over" ? mine.over : mine.under) : 0, played = mine ? mine.over + mine.under : 0;
   return { key: k, inn, scope, team: teamName, batFirst, line: b.line, overLine: lo?.line ?? null, underLine: lu?.line ?? null, over: lo?.over ?? null, under: lu?.under ?? null, books: shownBooks,
-    overBook: src(lo, "over"), underBook: src(lu, "under"), live: shownBooks.some((x) => x.live), opened: shownBooks.find((x) => x.opened != null)?.opened ?? null, moved: shownBooks.find((x) => x.moved)?.moved ?? null, side, edge: side === "over" ? eo : eu, hits, played, chance: shrunkProb(hits, played, side === "over" ? po : pu),
+    overBook: src(lo, "over"), underBook: src(lu, "under"), live: shownBooks.some((x) => x.live), held: shownBooks.some((x) => x.live) && shownBooks.every((x) => !x.live || x.held), opened: shownBooks.find((x) => x.opened != null)?.opened ?? null, moved: shownBooks.find((x) => x.moved)?.moved ?? null, side, edge: side === "over" ? eo : eu, hits, played, chance: shrunkProb(hits, played, side === "over" ? po : pu),
     at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > b.line ? "hit" : v < b.line ? "miss" : "push" })) };
 }
 
@@ -102,7 +102,7 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
   const r = {
     key: k, inn, scope, team: teamName, batFirst: false, line, overLine: line, underLine: line,
     over: m.over > 1 ? m.over : null, under: m.under > 1 ? m.under : null, books, overBook: m.book, underBook: m.book,
-    live: true, opened: null, side, edge: side === "over" ? eo : eu, hits, played,
+    live: true, held: !!m.held, opened: null, side, edge: side === "over" ? eo : eu, hits, played,
     chance: shrunkProb(hits, played, side === "over" ? po : pu),
     at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > line ? "hit" : v < line ? "miss" : "push" })),
   };

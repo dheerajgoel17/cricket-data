@@ -491,3 +491,23 @@ test("first-class is a format of its own, played over two innings a side like a 
   assert.equal(FORMATS[fmtIndex("FC")], "FC");
   assert.deepEqual(["Test", "FC", "ODI", "T20", fmtIndex("FC"), fmtIndex("ODI")].map(isMultiDay), [true, true, false, false, true, false]);
 });
+
+import { HOLD_MS, holdLines } from "@cricket/engine/inplay-lines.js";
+import { isHeld } from "@cricket/engine/hot-rows.js";
+
+test("a scraped line stays, marked held, while books have it suspended, and gives way when it is offered again", () => {
+  const t0 = "2026-12-05T06:50:00Z", now = Date.parse(t0) + 60e3;
+  const match = (lines) => ({ home: "Pakistan U19", away: "England U19", kickoff: "2026-12-05T04:00:00Z", lines });
+  const player = { kind: "player_runs", player: "Hasnain Dar", line: 66.5, over: 1.85, under: 1.85, book: "BookA" };
+  const over = { kind: "ou", market: "Pakistan U19 Runs in Over 39", line: 7.5, over: 1.9, under: 1.8, book: "BookA" };
+  // rain: the match is gone from every reader
+  const rain = holdLines([match([player, over])], [], t0, now);
+  assert.deepEqual(rain[0].lines.map((l) => [l.line, l.held, l.heldAt]), [[66.5, true, t0], [7.5, true, t0]]);
+  // play again: the batter is offered at a new line by another book, the old over stays held with its first time
+  const back = holdLines(rain, [match([{ ...player, line: 70.5, book: "BookB" }])], "2026-12-05T07:30:00Z", now + 40 * 60e3);
+  assert.deepEqual(back[0].lines.map((l) => [l.line, !!l.held, l.heldAt ?? null]), [[70.5, false, null], [7.5, true, t0]]);
+  assert.deepEqual(holdLines(rain, [], t0, Date.parse(t0) + HOLD_MS + 1), []);
+  const doc = liveMerge({ lines: [], fancy: [] }, { matches: rain }, () => ({ pid: "p1", name: "Hasnain Abbas Dar", team: "Pakistan U19" }), [{ a: "Pakistan U19", b: "England U19", start: t0, fmt: "ODI" }]);
+  assert.equal(isHeld(doc.lines[0].books), true);
+  assert.equal(doc.live[0].markets[0].held, true);
+});

@@ -9,7 +9,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
 import { LIVE_TTL_MS, liveForFixture, lineNotIn, lineStanding, scorecardRank } from "@cricket/engine/live.js";
-import { booksOf, groupByChip, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, scoreLine, seedRow } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, scoreLine, seedRow } from "@cricket/engine/hot-rows.js";
 import { Tick } from "./tick";
 import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture, scopeTag } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
@@ -285,7 +285,7 @@ export function PropLineIdentity({ r, out, linkClass, onNameClick }: { r: Row; o
     <span className="flex min-w-0 items-center gap-tight text-body font-emphasis leading-snug">
       <Link to={propHref(r)} className={cn("truncate", linkClass)} onClick={onNameClick}><PlayerName idx={r.idx} fallback={r.name} /></Link>
       <TeamFlag name={r.team} />
-      {inPlay ? <InPlayBadge /> : null}
+      {inPlay ? <InPlayBadge held={isHeld(r.quotes)} /> : null}
       {!inPlay && moved ? <LineMove from={moved.from} line={r.line} /> : null}
     </span>
   );

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isHeld } from "@cricket/engine/hot-rows.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 import { StatusLabel } from "@/components/app/status-label";
 import { useNavigate } from "react-router-dom";
@@ -117,7 +118,7 @@ function FancyDenseRow({ r, onOpen }: { r: any; onOpen: () => void }) {
           <span className="grid min-w-0 flex-1 gap-hair">
             <span className="flex min-w-0 items-center gap-tight text-body font-emphasis leading-snug">
               <span className="min-w-0 truncate">{r.label}</span>
-              {r.live ? <InPlayBadge /> : r.moved ? <LineMove from={r.moved.from} line={r.moved.to} /> : null}
+              {r.live ? <InPlayBadge held={r.held ?? isHeld(r.quotes)} /> : r.moved ? <LineMove from={r.moved.from} line={r.moved.to} /> : null}
             </span>
             {!voided ? <FancyLineMeta r={r} standing={mark} /> : null}
           </span>

@@ -134,7 +134,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
       <span className="grid min-w-0 gap-hair">
         <span className="flex min-w-0 flex-wrap items-center gap-x-tight gap-y-hair">
           <span className="line-clamp-2 min-w-0 text-body font-emphasis leading-snug">{r.label}</span>
-          {r.live ? <span className="shrink-0"><InPlayBadge /></span> : r.moved ? <span className="shrink-0"><LineMove from={r.moved.from} line={r.moved.to} /></span> : null}
+          {r.live ? <span className="shrink-0"><InPlayBadge held={r.held} /></span> : r.moved ? <span className="shrink-0"><LineMove from={r.moved.from} line={r.moved.to} /></span> : null}
         </span>
         {toss && !sub && tossSub(r) ? <TruncTip text={tossSub(r)} className="text-footnote text-muted-foreground" /> : sub ? <span className="truncate text-footnote text-muted-foreground">{sub}</span> : null}
         {toss ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
@@ -219,7 +219,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, afterRow }: {
                     <span className="grid min-w-0 flex-1 gap-hair">
                       <span className="flex min-w-0 items-center gap-tight text-body font-emphasis leading-snug">
                         <span className="min-w-0 truncate">{r.label}</span>
-                        {r.live ? <InPlayBadge /> : r.moved ? <LineMove from={r.moved.from} line={r.moved.to} /> : null}
+                        {r.live ? <InPlayBadge held={r.held} /> : r.moved ? <LineMove from={r.moved.from} line={r.moved.to} /> : null}
                       </span>
                       {isToss(r) ? <TossMeta r={r} /> : !voided ? <FancyLineMeta r={r} standing={mark} /> : null}
                       {afterRow?.(r)}

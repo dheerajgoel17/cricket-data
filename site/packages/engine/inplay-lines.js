@@ -189,6 +189,8 @@ export function parseInplayFeed(doc) {
 }
 
 const splitMatch = (s) => String(s || "").split(/\s+vs\.?\s+/i);
+const heldOf = (l) => (l.held ? { held: true } : {});
+const flat = (v) => String(v || "").toLowerCase().replace(/\s+/g, " ").trim();
 const pairOf = (a, b) => [teamKey(a), teamKey(b)].filter(Boolean).sort().join("|");
 const matchPair = (e) => (e.home ? pairOf(e.home, e.away) : pairOf(...splitMatch(e.match)));
 
@@ -271,18 +273,18 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
           const pre = lines.filter((x) => pairOf(x) === pair && x.stat === "runs" && x.pid === who.pid && lineScope(x) === inn && !x.books?.every((b) => b.live));
           if (pre.length) continue; // market was priced before the start: keep the pre-match row; live price is for internal tracking only
           const opened = l.first != null ? { line: l.first } : null;
-          const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: l.over, under: l.under, live: true, ...(opened ? { opened: opened.line } : {}) }, at = addLines.find((x) => x.pid === who.pid && x.line === l.line && lineScope(x) === inn);
+          const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: l.over, under: l.under, live: true, ...heldOf(l), ...(opened ? { opened: opened.line } : {}) }, at = addLines.find((x) => x.pid === who.pid && x.line === l.line && lineScope(x) === inn);
           if (at) at.books.push(quote); // the same line from another book: one entry with both
           else addLines.push({ pid: who.pid, player: who.name || l.player, book_name: l.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: l.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
           continue;
         }
-        markets.push({ kind: "ou", market: `${l.player} innings runs`, player: l.player, line: l.line, over: l.over, under: l.under, book: l.book || FEED_BOOK });
+        markets.push({ kind: "ou", market: `${l.player} innings runs`, player: l.player, line: l.line, over: l.over, under: l.under, book: l.book || FEED_BOOK, ...heldOf(l) });
       } else if (l.kind === "team_runs") {
         const team = [refHome, refAway].find((t) => sameTeam(t, l.team)) || l.team;
         const pre = fancy.filter((x) => pairOf(x) === pair && x.key === "team_total_runs" && teamKey(x.team) === teamKey(team) && (x.inn || 1) === l.inn && !x.live);
         if (pre.length) continue; // side total was priced before the start: pre-match row only
         const opened = l.first != null ? { line: l.first } : null;
-        addFancy.push({ match: label, home: refHome, away: refAway, start_utc: ref.start_utc, fmt: ref.fmt, competition: ref.competition, key: "team_total_runs", scope: "team", team, inn: l.inn, line: l.line, over: l.over, under: l.under, source: l.book || FEED_BOOK, kind: "bookmaker", live: true, ...(opened ? { opened: opened.line } : {}) });
+        addFancy.push({ match: label, home: refHome, away: refAway, start_utc: ref.start_utc, fmt: ref.fmt, competition: ref.competition, key: "team_total_runs", scope: "team", team, inn: l.inn, line: l.line, over: l.over, under: l.under, source: l.book || FEED_BOOK, kind: "bookmaker", live: true, ...heldOf(l), ...(opened ? { opened: opened.line } : {}) });
       } else if (l.kind === "pick" && milestoneRows(l).length) {
         // a batter's milestone is a props row only when that rung was not priced before the start; a batter who cannot be linked keeps the market as it is listed
         let unlinked = false;
@@ -291,7 +293,7 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
           if (!who?.pid) { unlinked = true; continue; }
           const inn = innsOf(who.team);
           if (lines.some((x) => pairOf(x) === pair && x.stat === "runs" && x.pid === who.pid && lineScope(x) === inn && x.line === ms.line && !x.books?.every((b) => b.live))) continue;
-          const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: ms.over, under: ms.under, live: true }, at = addLines.find((x) => x.pid === who.pid && x.line === ms.line && lineScope(x) === inn);
+          const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: ms.over, under: ms.under, live: true, ...heldOf(l) }, at = addLines.find((x) => x.pid === who.pid && x.line === ms.line && lineScope(x) === inn);
           if (at) at.books.push(quote);
           else addLines.push({ pid: who.pid, player: who.name || ms.player, book_name: ms.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: ms.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
         }
@@ -310,7 +312,7 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
     if (markets.length) live.push({ ...info, markets });
   }
   // what a cache keyed on the lines file's own timestamp must also see: which live player lines there are, and the minute they were read (a row is scored again at most once a minute while a match is on)
-  const sig = lines.filter((l) => l.books?.some((b) => b.live)).map((l) => `${l.pid}|${l.stat}|${lineScope(l)}|${l.line}`).sort().join(",") + `@${Math.floor((Date.parse(inplay?.asOf) || 0) / 60000)}`;
+  const sig = lines.filter((l) => l.books?.some((b) => b.live)).map((l) => `${l.pid}|${l.stat}|${lineScope(l)}|${l.line}${l.books.every((b) => !b.live || b.held) ? "|held" : ""}`).sort().join(",") + `@${Math.floor((Date.parse(inplay?.asOf) || 0) / 60000)}`;
   return { ...doc, lines, fancy, live, live_sig: sig };
 }
 
@@ -363,6 +365,29 @@ export function stampFirst(matches, prev = {}, nowMs = Date.now()) {
 }
 
 const lineId = (l) => [l.kind, l.player || "", l.team || "", l.market || "", l.inn || 0, l.line ?? "", l.book || ""].join("|");
+
+/** How long a line no book offers any more is kept in the snapshot after it was last offered: a rain delay, and a Test's night. */
+export const HOLD_MS = 20 * 3600e3;
+
+/**
+ * A line once scraped stays: when books suspend or pull a market (rain, a wicket, the session is over) its last quotes are carried into the next snapshot marked `held` (with `heldAt`, when
+ * last offered), so the row stays in the tables and is graded like any other. A market any book offers again replaces what was held. Markets are told apart by kind, batter or side,
+ * innings and name, never by line value, so a moved line is not kept beside the new one. `prevAt` is the time of the previous snapshot. Pure.
+ */
+export function holdLines(prev, next, prevAt, nowMs = Date.now()) {
+  const keyOf = (l) => [l.kind, flat(l.player), teamKey(l.team || ""), l.inn || 0, flat(l.market)].join("|");
+  const out = (next || []).map((m) => ({ ...m, lines: [...(m.lines || [])] }));
+  const offered = out.map((m) => new Set(m.lines.map(keyOf)));
+  for (const m of prev || []) {
+    const i = out.findIndex((x) => samePair(x, m, x.kickoff));
+    const kept = (m.lines || []).filter((l) => !(i >= 0 && offered[i]?.has(keyOf(l)))).map((l) => (l.held ? l : { ...l, held: true, heldAt: prevAt }))
+      .filter((l) => nowMs - Date.parse(l.heldAt) <= HOLD_MS);
+    if (!kept.length) continue;
+    if (i >= 0) out[i].lines.push(...kept);
+    else out.push({ ...m, lines: kept });
+  }
+  return out;
+}
 
 /** The matches of several readers (the price feed and the books that list started matches) as one list, a match once: its lines are joined, the same line from the same book kept once. */
 export function mergeMatches(...lists) {
