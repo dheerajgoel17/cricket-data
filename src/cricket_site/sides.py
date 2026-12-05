@@ -231,11 +231,16 @@ def verified_event_context(a: str, b: str, competition: str | None, start: str |
     base_a, base_b = (" ".join(WOMEN.sub(" ", n).split()) for n in (a, b))
     pair = frozenset({base_a.casefold(), base_b.casefold()})
     st = _canon_start(start)
-    # PCB match 36984 ran November 15–18. This book timestamp is on day two.
-    if (st == "2026-11-16T09:30:00Z" and pair == {"lahore region whites", "peshawar blues"}
+    # PCB matches 36984 and 37013. Both timestamps are mid-match relists.
+    gold_relists = {
+        "2026-11-16T09:30:00Z": "lahore region whites",
+        "2026-11-28T04:30:00Z": "multan region",
+    }
+    region = gold_relists.get(st)
+    if (region and pair == {region, "peshawar blues"}
             and match_gender(a, b, competition, gender_hint) == "male"
             and {part.strip().casefold() for part in (competition or "").split("/") if part.strip()} == {"pakistan. quaid e-azam trophy"}):
-        sides = {"lahore region whites": "Lahore Region Whites", "peshawar blues": "Peshawar Region Blue"}
+        sides = {region: region.title(), "peshawar blues": "Peshawar Region Blue"}
         return sides[base_a.casefold()], sides[base_b.casefold()], "Quaid-e-Azam Trophy Gold"
     # BCCI match centre 2026-12-05 matches 38 (03:00 UTC) and 37 (07:10 UTC).
     # Preserve the age group even before scorecard history gives these sides a key.

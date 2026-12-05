@@ -5,8 +5,8 @@ from pathlib import Path
 
 from cricket_site.sides import verified_event_context
 from value_bets import archive
-from value_bets.names import TeamResolver
-from value_bets.pipeline import canon_team_name, resolve_events
+from value_bets.names import PlayerResolver, TeamResolver
+from value_bets.pipeline import canon_team_name, resolve_events, resolve_priced_player
 
 
 def test_the_two_pakistan_bangladesh_matches_keep_distinct_scope(tmp_path):
@@ -138,3 +138,23 @@ def test_lahore_second_day_archive_requires_pair_time_and_competition():
     assert verified_event_context(*pair, comp, "2026-11-17T09:30:00Z") is None
     assert verified_event_context(*pair, comp, start, "female") is None
     assert verified_event_context(*pair, "Quaid e-Azam Trophy Silver", start) is None
+
+
+def test_multan_third_day_relist_scopes_verified_players():
+    start = "2026-11-28T04:30:00Z"
+    competition = "Pakistan. Quaid e-Azam Trophy"
+    pair = ("Multan Region", "Peshawar Blues")
+    assert verified_event_context(*pair, competition, start) == (
+        "Multan Region", "Peshawar Region Blue", "Quaid-e-Azam Trophy Gold")
+    assert verified_event_context(*pair, competition, "2026-11-29T04:30:00Z") is None
+    assert verified_event_context(*pair, competition, start, "female") is None
+    assert verified_event_context(*pair, "Quaid-e-Azam Trophy Silver", start) is None
+    resolver = PlayerResolver({})
+    teams = ["Multan Region", "Peshawar Region Blue"]
+    for name, pid in (("Sameer Minhas", "62fd0c5e"), ("Arafat Minhas", "f2e8b37c")):
+        hit = resolve_priced_player(resolver, resolver, name, teams, gender="male",
+                                    match_date=start[:10], fixture_teams=teams, scope_team=None)
+        assert hit["player_id"] == pid
+        assert hit["team"] == "Multan Region"
+        assert resolve_priced_player(resolver, resolver, name, teams[1:], gender="male",
+                                     match_date=start[:10], fixture_teams=teams, scope_team=teams[1]) is None
