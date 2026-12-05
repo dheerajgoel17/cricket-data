@@ -1,5 +1,6 @@
 import { push } from "@/lib/nav";
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isMultiDay } from "@cricket/engine/util.js";
 import { useMemo, useState } from "react";
 import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { layoutWidth } from "@/lib/fit";
@@ -98,7 +99,7 @@ function Lists({ ed, result }: { ed: any; result: any }) {
     <>
       {result.leaders.length > 0 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={cardW + space.snug} decelerationRate="fast" style={styles.bleed} contentContainerStyle={{ gap: space.snug, paddingHorizontal: space.gutter }}>
-          {result.leaders.map((l: any) => <LeaderCard key={l.id} l={l} test={ed.fmt === "Test"} width={cardW} />)}
+          {result.leaders.map((l: any) => <LeaderCard key={l.id} l={l} test={isMultiDay(ed.fmt)} width={cardW} />)}
         </ScrollView>
       ) : null}
       {groups.length > 1 ? <Segmented<string> items={groups.map((g: any) => [g.id, g.label] as [string, string])} value={group.id} onChange={setTab} label="Stats" /> : null}

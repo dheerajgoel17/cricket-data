@@ -1,5 +1,7 @@
 // Small shared helpers (pure, no DOM).
-export const FORMATS = ["T20", "ODI", "Test", "Hundred", "T10", "O60"];
+export const FORMATS = ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"];
+/** Two innings a side over days: a Test or a first-class match (by name or by index in `FORMATS`). They share the rules, never the numbers. */
+export const isMultiDay = (fmt) => { const name = typeof fmt === "number" ? FORMATS[fmt] : fmt; return name === "Test" || name === "FC"; };
 export const fmtIndex = (name) => FORMATS.findIndex((f) => f.toLowerCase() === String(name).toLowerCase());
 
 /** Site format names. T10/O60/O40/FC stay distinct from T20/ODI/Test. The pipeline calls a multi-day match MULTI. */

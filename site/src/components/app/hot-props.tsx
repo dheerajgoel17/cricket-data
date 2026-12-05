@@ -16,7 +16,7 @@ import { runPlan } from "@cricket/engine/plan.js";
 import { STATS } from "@cricket/engine/rules.js";
 import { edgeTag, modelSide } from "@cricket/engine/props-view.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
-import { fmtIndex } from "@cricket/engine/util.js";
+import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { venueStem } from "@cricket/engine/markets.js";
 import { barState, windowRate } from "@cricket/engine/windows.js";
 import { fixtureState } from "@/hooks/useEngine";
@@ -362,7 +362,7 @@ function CompactPropItem({ r, soFar, out }: { r: Row; soFar: SoFar | null; out: 
   return (
     <li className="relative border-t border-hairline first:border-t-0">
       <div className={cn(SCAN_ROW_GRID, "text-left")}>
-        <PlayerAvatar idx={r.idx} team={r.team} test={r.fmt === "Test"} className="size-control" />
+        <PlayerAvatar idx={r.idx} team={r.team} test={isMultiDay(r.fmt)} className="size-control" />
         <span className="grid min-w-0 gap-hair">
           <PropLineIdentity r={r} out={out} linkClass="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring" />
           <PropLineMeta r={r} soFar={soFar} out={out} />
@@ -412,7 +412,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf }: { rows: Row[
               <tr key={rowKey(r)} className="cursor-pointer border-b border-hairline last:border-b-0 hover:bg-surface-hover" onClick={() => nav(to)}>
                 <td className={TD_START}>
                   <span className="flex min-w-0 items-start gap-snug">
-                    <PlayerAvatar idx={r.idx} team={r.team} test={r.fmt === "Test"} className="size-control shrink-0" />
+                    <PlayerAvatar idx={r.idx} team={r.team} test={isMultiDay(r.fmt)} className="size-control shrink-0" />
                     <span className="grid min-w-0 flex-1 gap-hair">
                       <PropLineIdentity r={r} out={out} linkClass="hover:underline focus-visible:underline" onNameClick={(e) => e.stopPropagation()} />
                       <PropLineMeta r={r} soFar={soFar} out={out} />

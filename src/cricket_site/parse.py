@@ -10,12 +10,13 @@ Rules baked in here (see docs/SITE.md):
 """
 from __future__ import annotations
 
-# T20 = T20 + T20I, ODI = ODI + 50-over List A, Test = Tests only (first-class "MDM" is not a Test and is left out).
+# T20 = T20 + T20I, ODI = ODI + 50-over List A, Test = Tests only, FC = domestic multi-day ("MDM"): first-class is its own format and never counts as a Test.
 # The Hundred (5-ball overs), T10 and 60-over are their own formats so their numbers never leak into T20/ODI.
-FORMATS = {"T20": 0, "IT20": 0, "ODI": 1, "ODM": 1, "Test": 2, "T10": 4}
-HUNDRED, T10, O60 = 3, 4, 5
-FORMAT_NAMES = ["T20", "ODI", "Test", "Hundred", "T10", "O60"]
-INN_LEN = {0: 20, 1: 50, HUNDRED: 20, T10: 10, O60: 60}  # scheduled overs; Test (2) uses the result/overs rule instead
+FORMATS = {"T20": 0, "IT20": 0, "ODI": 1, "ODM": 1, "Test": 2, "T10": 4, "MDM": 6}
+HUNDRED, T10, O60, FC = 3, 4, 5, 6
+FORMAT_NAMES = ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"]
+MULTI_DAY_FMTS = (2, FC)
+INN_LEN = {0: 20, 1: 50, HUNDRED: 20, T10: 10, O60: 60}  # scheduled overs; Test (2) and FC use the result/overs rule instead
 BOWLER_WICKETS = {"bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket"}
 NOT_A_WICKET = {"retired hurt", "retired not out"}
 KINDS = ["", "bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket", "run out",
@@ -277,13 +278,13 @@ def _ended_naturally(m: dict, k: int) -> bool:
 def qualifies(m: dict) -> int:
     """Exchange-style validity of match-summary markets (1 valid, 0 void). The 80% rule is for matches cut short from outside (rain, light, a DLS result); an innings that ended naturally is complete."""
     inns = m["innings"]
-    if m["fmt"] != 2:
+    if m["fmt"] not in MULTI_DAY_FMTS:
         default = INN_LEN[m["fmt"]]
         overs = m["overs"] if 0 < m["overs"] <= default else default  # a few T20 files carry overs=50: use the format's own length
         sched = overs * m["bpo"]
         need = round(OVERS_QUAL * sched)
         return int(len(inns) >= 2 and all(inns[k]["balls"] >= need or _ended_naturally(m, k) for k in (0, 1)))
-    if m["res"] in (0, 1):  # Test with a result (win or tie)
+    if m["res"] in (0, 1):  # a multi-day match with a result (win or tie)
         return 1
     overs = sum(i["balls"] for i in inns) / m["bpo"]
     need = 300 if m["days"] >= 5 else 200

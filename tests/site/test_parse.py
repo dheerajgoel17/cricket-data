@@ -1,7 +1,7 @@
 import synth
 from synth import D, doc, pid, scripted, to_overs
 
-from cricket_site.parse import parse_match, qualifies
+from cricket_site.parse import FORMAT_NAMES, parse_match, qualifies
 
 
 def _rows(m, kind="bat"):
@@ -139,11 +139,12 @@ def test_a_weather_adjusted_result_is_flagged_and_an_ordinary_one_is_not():
     assert parse_match("m", plain)["dls"] == 1
 
 
-def test_hundred_is_its_own_format_and_first_class_is_ignored():
+def test_hundred_and_first_class_are_their_own_formats():
     inn = scripted("X", ["A", "B"], {"A": dict(runs=1), "B": dict(runs=0)}, ["Z"], pad_to=100)
     d = doc("2024-08-01", ("X", "Y"), [inn], mtype="T20", bpo=5)
     assert parse_match("h", d)["fmt"] == 3
-    assert parse_match("f", doc("2024-08-01", ("X", "Y"), [inn], mtype="MDM")) is None
+    first_class = parse_match("f", doc("2024-08-01", ("X", "Y"), [inn], mtype="MDM"))
+    assert FORMAT_NAMES[first_class["fmt"]] == "FC"  # never counted as a Test
     assert synth.make_dataset()[1]["t20"][0]["id"] == "t20_00"
 
 

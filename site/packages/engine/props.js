@@ -2,7 +2,7 @@
 import { applyFilters, aggregateByMatch, assertSingleFormat } from "./filters.js";
 import { STATS } from "./rules.js";
 import { fairOdds, summarize, suggestLines } from "./stats.js";
-import { FORMATS, median, round } from "./util.js";
+import { FORMATS, median, round, isMultiDay } from "./util.js";
 
 const LADDERS = {
   runs: [9.5, 19.5, 29.5, 39.5, 49.5, 74.5, 99.5],
@@ -57,7 +57,7 @@ export async function playerReport(store, pidx, q) {
   const f = { ...(q.filters || {}), fmt };
   const { rows: kept, dropped } = applyFilters(base, f, store);
   assertSingleFormat(kept);
-  const scope = q.scope === "match" && fmt === 2 ? "match" : "innings";
+  const scope = q.scope === "match" && isMultiDay(fmt) ? "match" : "innings";
   const { rows: chartRows } = applyFilters(base, { ...f, lastN: null }, store);
   const rows = scope === "match" ? aggregateByMatch(kept, [def.key]) : kept;
   const values = rows.map((r) => r[def.key]);
@@ -81,7 +81,7 @@ export async function playerReport(store, pidx, q) {
     venue: store.venueName(r.v), value: r[def.key], home: r.home, innings: r.bf == null ? null : r.bf ? "1st" : "2nd" }));
   if (kept.some((r) => r.pv)) notes.push(`${kept.filter((r) => r.pv).length} of these rows come from provisional (scraped) matches that the base data does not have yet.`);
   for (const [k, v] of Object.entries(dropped)) if (v) notes.push(`${v} rows left out of this view: ${k.replace(/_/g, " ")}.`);
-  const chart = buildChart(store, base.filter((r) => r.fmt === fmt), chartRows, def, f, fmt, { line: q.line ?? lineForSplit, side: q.side || "over", aggregate: fmt === 2, pidx, xi: all.xi });
+  const chart = buildChart(store, base.filter((r) => r.fmt === fmt), chartRows, def, f, fmt, { line: q.line ?? lineForSplit, side: q.side || "over", aggregate: isMultiDay(fmt), pidx, xi: all.xi });
   const corr = q.line != null || lineForSplit != null ? correlated(rows, q.stat, q.line ?? lineForSplit, q.side || "over") : null;
   return { ok: true, chart, corr, pidx, name: store.playerName(pidx), stat: q.stat, statLabel: def.label, fmt, fmtName: FORMATS[fmt], scope,
     n: rows.length, line: q.line ?? null, lineForSplit, summary, ladder, splits, last, notes, filters: f,

@@ -6,8 +6,8 @@ import { oversToBalls, teamKey } from "./live.js";
 import { suggestLines, summarize } from "./stats.js";
 
 const IT = 0, IR = 1, IW = 2, IB = 3; // innings array layout (see markets.js)
-/** Formats with six-ball overs and a tape worth reading: T20, ODI, Test, T10, O60 (index in `FORMATS`). The Hundred counts five-ball sets and is left out. */
-export const INPLAY_FORMATS = [0, 1, 2, 4, 5];
+/** Formats with six-ball overs and a tape worth reading: T20, ODI, Test, T10, O60, FC (index in `FORMATS`). The Hundred counts five-ball sets and is left out. */
+export const INPLAY_FORMATS = [0, 1, 2, 4, 5, 6];
 const TEST = 2;
 /** Fewest similar innings a figure is shown without a "small sample" note. */
 export const MIN_SAMPLE = 8;
