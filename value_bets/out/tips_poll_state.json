@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-05T06:55:11.243567+00:00",
-      "id": "x:2129106846665547995",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-05T06:53:23Z",
-        "source": "twitter",
-        "url": "https://x.com/iamenaam/status/2129106846665547995"
-      },
-      "last_try_at": "2026-12-05T06:55:11.243567+00:00",
-      "photo_url": "",
-      "text": "Rain to fuck this winning Bet.\n\nVOIDED\ud83d\udd01\n\nPAKU19 243 YES HALF STAKE",
-      "tipster_key": "x_iamenaam",
-      "tries": 1,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "shared_x": {
     "tg:enaamthecricketanalyst:10314": "x:2128814103020163154",
     "tg:enaamthecricketanalyst:10316": "x:2128822996332925003",
