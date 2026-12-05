@@ -21,3 +21,6 @@ export const IMG_CDN = (process.env.EXPO_PUBLIC_IMG_CDN ?? "").replace(/\/$/, ""
  * overrides it. Without an archive a started match, whose pre-match props the live book file has let go, has no Props tab.
  */
 export const ARCHIVE_URL = (process.env.EXPO_PUBLIC_ARCHIVE_URL || "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/archive").replace(/\/$/, "");
+
+/** Each match's saved in-play lines with their grades (kept and graded by the pipeline): the folder beside the archive. The site reads the same one (`INPLAY` in site/src/lib/feeds.ts). */
+export const SAVED_INPLAY_URL = ARCHIVE_URL.replace(/\/archive$/, "/inplay");

@@ -163,3 +163,20 @@ It also carries a match for the **3 hours before its start** (`PRE_HOLD`, 2026-1
 One scoring for every book: **1 per run, 20 per wicket, 10 per catch, 25 per stumping** (`site/packages/engine/rules.js`, `STATS.points`; `docs/PROJECT_GUIDE.md`). A source's own quotes are lines on that stat, so an adapter only maps its market to `market_type="player_points"` (rows with `player`, `line`, `side`, decimal `back`) and `booklines` publishes it as `points`; the engine's hit rates use the one scoring whatever the book. Feed F reads it from both its feeds, Feed K from "Player Performance", Feed H from "Player Performance - Last, First". Every run's log lists the performance-like market names the other sources offered and no adapter reads yet ("player performance markets not read yet": `pipeline.performance_markets`), so a source that has the market shows up in the next committed `value_bets/out/value_bets_latest.json`, and its adapter can then be pointed at it. Feed G (checked on 9 matches, 2026-10-28) has no such market.
 
 **Test side session / team runs.** A Test's unscoped side session (`overs_N`) or `team_total_runs` fancy is the side's **1st innings** when scraped pre-match (`fancy.scope_test_session_fancy` / `rescope_prev`): it is not a complete-match total (CMM on Match Fancy was wrong for "BAN · Runs"). Fancy side lines often also carry `bat_first`. In-play-only lines (not offered pre-match) take their innings from the live card / feed Inn N tag — typically **2nd** when that side comes in and the session appears; `liveMerge` already does this for `team_runs`. Other market cases can be checked at runtime later.
+
+## First-class lines
+The pipeline prices any multi-day match as one kind. Before publishing, `booklines.label_first_class` files the lines of a match the schedule calls `FC` under `FC`, so they reach that fixture and never join Test numbers. Both formats scope player lines by innings and are carried across days (`MULTI_DAY`). Archive files written earlier keep their old label.
+
+## Saved in-play lines
+
+The minute job's snapshot holds a suspended or pulled market's last quotes for up to 20 hours. Once an hour `python -m value_bets.inplay_archive` files those lines under their match, in
+`value_bets/inplay/YYYY-MM/<fixture id>.json`: one record per book and market, with its first saved quote (`opened`) and its latest. Nothing is removed, and these records never enter
+`book_lines.json` or `value_bets/archive` (those are pre-match only). A match a book names differently is filed under the schedule's match (`find_scheduled`), or under the file an unlisted match already has.
+
+When the match's scorecard is in the data, a record gains `result` and `verdict` (`over`, `under`, `push`, or the winning label of a yes/no or odd/even pick) or `void`. Graded: batter runs
+and "to score N", a team's runs in one over (and odd/even), first-N-overs runs, runs at a fall of wicket and innings totals. Left ungraded: single balls, dismissal method, combinations, a
+multi-day market that does not say which innings, a batter line of a multi-day match, and any match the data cannot identify as exactly one. A batter named in the side who never batted is
+void; a batter who is not found is left alone.
+
+`value_bets/inplay/summary.json` counts, by kind of market, side and price band, how often that price came in (pushes and voids left out). It is internal and starts from the first hourly
+read of each market, not its opening price; every price change stays in the in-play log.

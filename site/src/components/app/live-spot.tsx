@@ -23,8 +23,9 @@ export function LiveBadge({ className }: { className?: string }) {
 }
 
 /** Line and odds are in-play ("In play line"): sits beside the name (player or market), never on the line. */
-export function InPlayBadge({ className }: { className?: string }) {
-  return <StatusLabel tone="inPlay" surface="soft" className={className} />;
+export function InPlayBadge({ className, held }: { className?: string; held?: boolean }) {
+  // `held`: no book offers the line right now; it stays, and is graded, with the amber break mark
+  return held ? <StatusLabel tone="session" surface="soft" className={className}>Suspended</StatusLabel> : <StatusLabel tone="inPlay" surface="soft" className={className} />;
 }
 
 /**

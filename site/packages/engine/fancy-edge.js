@@ -4,7 +4,7 @@ import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb } from "./
 import { liveRows, parseLiveOu, liveMarketSide } from "./inplay-lines.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
 import { shrunkProb, sideEdge } from "./stats.js";
-import { FORMATS } from "./util.js";
+import { FORMATS, isMultiDay } from "./util.js";
 import { teamKey } from "./live.js";
 
 /** [market key, short label] of the whole-match and team-total markets the Match Fancy tab shows, in its order (a key a book prices that is not here is not scored). */
@@ -67,7 +67,7 @@ export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, gro
   const at = gs && gs.n >= GROUND_MIN ? { n: gs.n, over: gs.over, under: gs.under, side: gs.under > gs.over ? "under" : "over" } : null;
   const mine = side === "over" ? so : su, hits = mine ? (side === "over" ? mine.over : mine.under) : 0, played = mine ? mine.over + mine.under : 0;
   return { key: k, inn, scope, team: teamName, batFirst, line: b.line, overLine: lo?.line ?? null, underLine: lu?.line ?? null, over: lo?.over ?? null, under: lu?.under ?? null, books: shownBooks,
-    overBook: src(lo, "over"), underBook: src(lu, "under"), live: shownBooks.some((x) => x.live), opened: shownBooks.find((x) => x.opened != null)?.opened ?? null, moved: shownBooks.find((x) => x.moved)?.moved ?? null, side, edge: side === "over" ? eo : eu, hits, played, chance: shrunkProb(hits, played, side === "over" ? po : pu),
+    overBook: src(lo, "over"), underBook: src(lu, "under"), live: shownBooks.some((x) => x.live), held: shownBooks.some((x) => x.live) && shownBooks.every((x) => !x.live || x.held), opened: shownBooks.find((x) => x.opened != null)?.opened ?? null, moved: shownBooks.find((x) => x.moved)?.moved ?? null, side, edge: side === "over" ? eo : eu, hits, played, chance: shrunkProb(hits, played, side === "over" ? po : pu),
     at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > b.line ? "hit" : v < b.line ? "miss" : "push" })) };
 }
 
@@ -102,7 +102,7 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
   const r = {
     key: k, inn, scope, team: teamName, batFirst: false, line, overLine: line, underLine: line,
     over: m.over > 1 ? m.over : null, under: m.under > 1 ? m.under : null, books, overBook: m.book, underBook: m.book,
-    live: true, opened: null, side, edge: side === "over" ? eo : eu, hits, played,
+    live: true, held: !!m.held, opened: null, side, edge: side === "over" ? eo : eu, hits, played,
     chance: shrunkProb(hits, played, side === "over" ? po : pu),
     at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > line ? "hit" : v < line ? "miss" : "push" })),
   };
@@ -220,7 +220,7 @@ export function liveSessionChips(doc, fixture, teamName) {
   const seen = new Map();
   for (const m of liveRows(doc, fixture)) {
     if (m.kind !== "ou") continue;
-    const face = liveOuFace(m.market, [fixture?.a, fixture?.b], fixture?.fmt === "Test");
+    const face = liveOuFace(m.market, [fixture?.a, fixture?.b], isMultiDay(fixture?.fmt));
     if (!face) continue;
     if (teamName) { if (!face.team || teamKey(face.team) !== teamKey(teamName)) continue; }
     else if (face.team) continue;
@@ -241,14 +241,14 @@ const withLabel = (r, label, nameInLabel, test = false) => ({
 
 /** `overviewRows` of `keys` ([key, label] pairs), each with its id and label. `label` names a key the pairs do not. */
 export function buildOverview({ store, doc, fxInfo, ms, scope, teamName, keys, label, ground, inn = 0, nameInLabel = false }) {
-  return overviewRows({ store, doc, fxInfo, ms, scope, teamName, keys: keys.map(([k]) => k), ground, inn }).map((r) => withLabel(r, label, nameInLabel, fxInfo?.fmt === "Test"));
+  return overviewRows({ store, doc, fxInfo, ms, scope, teamName, keys: keys.map(([k]) => k), ground, inn }).map((r) => withLabel(r, label, nameInLabel, isMultiDay(fxInfo?.fmt)));
 }
 
 /** `fancyOverview` with each row labelled ("Total runs", "IND · Runs"); `innScope` carries CMM / 1st INN for the meta line. */
 export function collectOverview({ store, doc, fxInfo, ms, teams, ground }) {
   const matchLabel = (k) => MATCH_KEYS.find(([id]) => id === k)?.[1] ?? MATCH_MARKETS[k]?.label ?? k;
   const teamLabel = (k) => TEAM_KEYS.find(([id]) => id === k)?.[1] ?? TEAM_TOTAL_MARKETS[k]?.label ?? k;
-  return fancyOverview({ store, doc, fxInfo, ms, teams, ground }).map((r) => (r.scope < 0 ? withLabel(r, matchLabel, false, fxInfo?.fmt === "Test") : withLabel(r, teamLabel, true, fxInfo?.fmt === "Test")));
+  return fancyOverview({ store, doc, fxInfo, ms, teams, ground }).map((r) => (r.scope < 0 ? withLabel(r, matchLabel, false, isMultiDay(fxInfo?.fmt)) : withLabel(r, teamLabel, true, isMultiDay(fxInfo?.fmt))));
 }
 
 /** The matches a fixture's lines are scored on: each side's last `WINDOW` in the format, and the last `GROUND_WINDOW` at the ground (the data spells one ground several ways). `f` is a schedule row. */

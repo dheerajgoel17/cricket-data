@@ -48,7 +48,8 @@ def public(doc: dict) -> dict:
     for key, name in sorted(public_names().items(), key=lambda kv: -len(kv[0])):  # longest first: one key may start another
         s = s.replace(key, json.dumps(name)[1:-1])
     return json.loads(s)
-FMT = {"T20": "T20", "ODI": "ODI", "MULTI": "Test"}  # the pipeline calls a multi-day match MULTI; the site calls it Test
+FMT = {"T20": "T20", "ODI": "ODI", "MULTI": "Test"}  # the pipeline calls a multi-day match MULTI; ``label_first_class`` renames the schedule's first-class ones to FC
+MULTI_DAY = ("Test", "FC")  # two innings a side: scoped by innings and carried across days. Their numbers never join each other's
 
 
 def prop_events(rows: list[dict]) -> list[dict]:
@@ -80,7 +81,7 @@ def book_lines(rows: list[dict], generated_at: str, fancy: list[dict] | None = N
             continue
         fmt = FMT.get(r.get("fmt") or "")
         inn = r.get("inn") or 0
-        if fmt is None or (inn and fmt != "Test"):  # only a Test has an innings of its own to price
+        if fmt is None or (inn and fmt not in MULTI_DAY):  # only a multi-day match has an innings of its own to price
             continue
         key = (r["event_key"], pid, stat, inn, float(line))
         g = groups.setdefault(key, {
@@ -110,7 +111,7 @@ def rescope_prev(prev: dict) -> dict:
     total = {public_names().get(k, k) for k in MATCH_TOTAL_SOURCES}
     out, moved = [], []
     for x in prev.get("lines") or []:
-        if x.get("fmt") != "Test" or x.get("inn") or x.get("stat") not in ("runs", "fours", "sixes", "wickets"):
+        if x.get("fmt") not in MULTI_DAY or x.get("inn") or x.get("stat") not in ("runs", "fours", "sixes", "wickets"):
             out.append(x)
             continue
         keep = [b for b in x.get("books") or [] if b.get("source") in total]
@@ -140,7 +141,7 @@ def _rows_of(src: dict) -> list:
 def _test_starts(*docs: dict) -> tuple[set, dict]:
     """(the names of the Tests in these documents, per Test pairing every (start, raw) seen): the next Test of a series (same pair) is a window of its own."""
     rows = [x for d in docs for x in _rows_of(d)]
-    names = {x.get("match") for x in rows if x.get("fmt") == "Test"}
+    names = {x.get("match") for x in rows if x.get("fmt") in MULTI_DAY}
     starts: dict[str, list] = {}
     for m in names:
         for x in rows:
@@ -255,12 +256,38 @@ def track_moves(book: dict, prev: dict | None, now: dt.datetime) -> list[dict]:
 
     def keep(m: dict) -> bool:
         st = parse_ts(m.get("start_utc"))
-        return bool(st) and now < st + (TEST_KEEP if m.get("fmt") == "Test" else LIVE_KEEP)
+        return bool(st) and now < st + (TEST_KEEP if m.get("fmt") in MULTI_DAY else LIVE_KEEP)
 
     return public({"moves": sorted((m for m in moves.values() if keep(m)), key=lambda m: (m.get("start_utc") or "", m.get("match") or "", m.get("at") or ""))})["moves"]
 
 
 SCHEDULE_START_DELTA = dt.timedelta(hours=12)  # books and the schedule often disagree on a start by hours (the join the pipeline's fixture match uses)
+
+
+def label_first_class(book: dict | None, fixtures: list[dict] | None) -> int:
+    """File the lines of a match the schedule calls first-class under ``FC``, in place: the books and the pipeline only know "multi-day", and a first-class line filed as a Test never
+    reaches its fixture (formats are never mixed). Only the schedule says which it is; the sides must be the same two and the start within the match (a day before to four after the
+    first morning, since a book re-lists the match day by day). Returns how many rows were renamed."""
+    first = []
+    for f in fixtures or []:
+        st = parse_ts(f.get("start_utc"))
+        if f.get("format") == "FC" and st and f.get("team_a") and f.get("team_b"):
+            first.append((frozenset((side_key(f["team_a"]), side_key(f["team_b"]))), st, f.get("gender") == "female"))
+    n = 0
+    for kind in ("lines", "fancy", "events"):
+        for x in (book or {}).get(kind) or []:
+            a, b = (re.split(r"\s+vs\s+", str(x.get("match") or ""), maxsplit=1, flags=re.I) + ["", ""])[:2]
+            st = parse_ts(x.get("start_utc"))
+            if x.get("fmt") != "Test" or not (a and b and st):
+                continue
+            comp = x.get("competition")
+            female = match_gender(a, b, comp, x.get("gender")) == "female"
+            a, b = scoped_sides(*youth_sides(a, b, comp), comp, "female" if female else "male")
+            key = frozenset((side_key(a), side_key(b)))
+            if any(female == w and same_pair(key, k) and -dt.timedelta(days=1) <= st - s <= dt.timedelta(days=4) for k, s, w in first):
+                x["fmt"] = "FC"
+                n += 1
+    return n
 
 
 def schedule_active(fixtures: list[dict] | None):
@@ -319,7 +346,7 @@ def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list |
         return row
 
     def is_test(row: dict) -> bool:
-        return row.get("fmt") == "Test" or row.get("match") in test_names
+        return row.get("fmt") in MULTI_DAY or row.get("match") in test_names
 
     def alive(row: dict) -> bool:
         st = parse_ts(row.get("start_utc"))
@@ -364,7 +391,7 @@ def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list |
             y = restamp(x)
             if not alive(y):
                 continue
-            if kind == "lines" and y.get("match") in test_names and y.get("fmt") != "Test":
+            if kind == "lines" and y.get("match") in test_names and y.get("fmt") not in MULTI_DAY:
                 continue  # a leftover of a pull that filed this Test under another format (no fixture join, no "test" in the competition): its real lines are the Test ones, carried or re-priced
             k = row_key(kind, y)
             if k not in by:
@@ -407,7 +434,7 @@ def map_to_schedule(docs: list, fixtures: list[dict]) -> list[dict]:
     def fix(x: dict) -> None:
         a, b = sides_of(x)
         st = parse_ts(x.get("start_utc"))
-        if not (a and b and st) or x.get("fmt") == "Test":
+        if not (a and b and st) or x.get("fmt") in MULTI_DAY:
             return
         comp = x.get("competition")
         book_a, book_b = a, b

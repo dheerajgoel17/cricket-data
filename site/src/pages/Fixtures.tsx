@@ -25,6 +25,7 @@ import { setTitle } from "@/lib/title";
 import { HeaderActions, useHeaderFlush } from "@/lib/header-slot";
 import { fixtureBooks } from "@cricket/engine/lines.js";
 import { unlinkedBatters } from "@cricket/engine/inplay-lines.js";
+import { SavedInplay, useSavedInplay } from "@/components/app/saved-inplay";
 import { LineMovesStrip } from "@/components/app/line-moves";
 import { fixtureState, useFixtureBooks, useFixtures, usePricedFixtures } from "@/hooks/useEngine";
 import { useLiveMatch } from "@/hooks/useLive";
@@ -45,7 +46,7 @@ import { RecentForm, recentForms } from "@/components/app/recent-form";
 import { FixtureGroundPanel, FixtureVenue, fixtureHasGround } from "@/components/app/fixture-ground";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ListSkeleton, MatchHeaderSkeleton, RowsSkeleton } from "@/components/app/skeletons";
-import { Crumbs, DataTable, Muted, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
+import { Crumbs, DataTable, Muted, PageTitle, StickyFilterBand } from "@/components/app/page";
 import { EmptyState } from "@/components/app/empty-state";
 import { abbr } from "@/lib/format";
 
@@ -143,18 +144,19 @@ export function FixturePage() {
   const live = !!fx && priced && pricedFx.some((p) => p.id === fx.id);
   const { match } = useLiveMatch(fx);
   const books = fixtureBooks(doc, fx);
+  const saved = useSavedInplay(fx?.id);
   const fmt = FORMATS.includes(q.fmt) ? q.fmt : fx ? fmtOf(fx) : "T20";
   const stat = (STATS as any)[q.stat] ? q.stat : "sixes";
   const line = q.line !== undefined && q.line !== "" ? Number(q.line) : 0.5;
   const games = [5, 10, 15, 20, 30].includes(Number(q.n)) ? Number(q.n) : 10;
   const hasForm = !!fx && recentForms(store, [[fx.a, fx.a_ix], [fx.b, fx.b_ix]], fmt).some((f) => f.games.length);
-  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && unlinkedBatters(doc, fx).length > 0) : k === "fancy" ? books.fancy || (!!fx && fx.status !== "Completed") : k === "form" ? hasForm : k === "ground" ? fixtureHasGround(store, fx?.venue) : true));
+  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && unlinkedBatters(doc, fx).length > 0) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "form" ? hasForm : k === "ground" ? fixtureHasGround(store, fx?.venue) : true));
   const wanted = q.tab === "markets" ? "fancy" : q.tab; // old links used ?tab=markets
   const tab = tabs.some(([k]) => k === wanted) ? wanted : tabs[0][0];
   const hit = HITS.some(([v]) => String(v) === q.hit) ? q.hit : "0.6";
   const teams: [string, number][] = fx ? [[fx.a, fx.a_ix], [fx.b, fx.b_ix]] : [];
   const known = teams.filter(([, i]) => i >= 0);
-  const grids = useQuery({ queryKey: ["fx-grids", id, fmt, stat, games], enabled: !!fx && fx.fmt !== "FC", queryFn: async () => Promise.all(known.map(async ([name, i]) => ({ name, team: i, g: await collectGrid(store, i, fmt, stat, games) }))) });
+  const grids = useQuery({ queryKey: ["fx-grids", id, fmt, stat, games], enabled: !!fx, queryFn: async () => Promise.all(known.map(async ([name, i]) => ({ name, team: i, g: await collectGrid(store, i, fmt, stat, games) }))) });
   const bodyRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   // old links opened a market with ?tab=fancy&fm=… and scrolled the chart into view; send them to the market page instead
@@ -178,7 +180,6 @@ export function FixturePage() {
       <Button asChild variant="secondary" className="w-fit rounded-full"><Link to="/">Back to fixtures</Link></Button>
     </div>
   );
-  if (fx.fmt === "FC" && !cardDetail) return <div><h1 className="sr-only">{fx.a} v {fx.b}</h1><MatchHeader f={fx} match={match} live={false} /><Panel title="First-class match"><Muted>First-class cricket is not part of the stats here, so there is no player grid for this match.</Muted></Panel></div>;
   if (fancyDetail) {
     setTitle(`Match Fancy · ${fx.a} v ${fx.b}`);
     // phone header back only (player / ground pattern) — no second in-content “Match Fancy” crumb
@@ -225,6 +226,7 @@ export function FixturePage() {
               {grids.data ? <TrendCards grids={grids.data} line={line} minHit={Number(hit)} stat={stat} /> : <RowsSkeleton />}
             </>)}
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}
+          {tab === "fancy" && <SavedInplay doc={saved} sides={[fx.a, fx.b]} book={doc} />}
               </motion.div>
             </AnimatePresence>
           </AnimatedHeight>

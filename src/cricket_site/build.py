@@ -27,7 +27,7 @@ from . import identity, profiles, testend
 from .crex_assets import display_name as ca_display_name
 from .crex_assets import league_key
 from .crex_doc import balls_doc
-from .parse import FORMAT_NAMES, INN_STATS, KINDS, pack_inn, parse_match, qualifies, squad_quality
+from .parse import FORMAT_NAMES, FORMATS, INN_STATS, KINDS, pack_inn, parse_match, qualifies, squad_quality
 from .sides import SAME_SIDE, find_scheduled, same_pair, youth_sides
 
 NSHARD = 64
@@ -146,7 +146,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
             prov_runs = sum(int(p.get("runs") or 0) for p in d.get("players", []))
             if any(r == -1 or r is None or not prov_runs or r == prov_runs for r in seen[key]):
                 continue
-        fmt = {"T20": 0, "IT20": 0, "ODI": 1, "ODM": 1, "Test": 2, "T10": 4}.get(d.get("match_type", ""))
+        fmt = FORMATS.get(d.get("match_type", ""))
         if fmt is None:
             continue
         event = (d.get("event") or "").lower()
@@ -206,7 +206,7 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
     Gives it innings, batting order, partnerships, extras-style aggregates and a valid ``q`` like a Base
     match. Skipped (the match stays totals-only) if the deliveries do not form two innings of this fixture.
     """
-    info = {"dates": [d["date"]], "match_type": {0: "T20", 1: "ODI", 2: "Test", 3: "T20", 4: "T10", 5: "ODI"}[fmt],
+    info = {"dates": [d["date"]], "match_type": {0: "T20", 1: "ODI", 2: "Test", 3: "T20", 4: "T10", 5: "ODI", 6: "MDM"}[fmt],
             "overs": {4: 10, 5: 60}.get(fmt, 0),
             "team_type": d.get("team_type", ""), "gender": d.get("gender", ""), "teams": [d["team_a"], d["team_b"]],
             "outcome": ({"winner": d["winner"], **({"method": "D/L"} if _dls_margin(d) else {})}) if d.get("winner") else {}, "registry": {"people": registry}}
@@ -918,7 +918,7 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
                 continue  # already linked to a schedule row; the upcoming stop-gap is only for a match the page has not reached yet
         elif _minutes((fx.get("start") or start)[:16] + "Z") < now_min - keep_min:
             continue  # counted from the start the row publishes (the fixture's), the clock the data guard uses; the books' start can be hours later
-        elif fmt == "Test" and (end := testend.end_of(d)) and testend.gone(end, now):
+        elif fmt in ("Test", "FC") and (end := testend.end_of(d)) and testend.gone(end, now):
             continue  # it has a result and ended more than a day ago; its fixture page opens from the archive
         if mins > now_min:
             status = "Upcoming"
@@ -969,7 +969,7 @@ def _drop_ended_tests(rows: list[dict], vb_dir: Path | None, now: datetime) -> l
     def over(r: dict) -> bool:
         st = testend.parse(r["start"])
         pair = frozenset((_side(r["a"]), _side(r["b"])))
-        return r["fmt"] == "Test" and bool(st) and any(k == pair and abs(start - st) < testend.TEST_WINDOW for k, start, _ in gone)
+        return r["fmt"] in ("Test", "FC") and bool(st) and any(k == pair and abs(start - st) < testend.TEST_WINDOW for k, start, _ in gone)
 
     return [r for r in rows if not over(r)]
 

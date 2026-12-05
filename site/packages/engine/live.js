@@ -3,7 +3,7 @@
 import { NO_IDENTITY } from "./identity.js";
 import { inningsRunsMarket } from "./markets.js";
 import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
-import { SAME_SIDE, norm, surnamesEq } from "./util.js";
+import { SAME_SIDE, norm, surnamesEq, isMultiDay } from "./util.js";
 
 export const LIVE_TTL_MS = 15_000;
 export const LIVE_SCORE_TTL_MS = 3_000;
@@ -549,12 +549,12 @@ export function parseSchedule(html, base = "") {
     const winner = [row.winningTeam, row.w].some((x) => x != null && x !== "" && x !== -1 && x !== "-1");
     const session = isSessionLine(summary);
     // a finished match: a result line, a winner, or status 2 — except a Test at close of play, or any format on a session break (stumps / rain / paused)
-    const done = (!!row.result && !session) || winner || isResultLine(summary) || (row.status === 2 && !session && fmt !== "Test");
+    const done = (!!row.result && !session) || winner || isResultLine(summary) || (row.status === 2 && !session && !isMultiDay(fmt));
     // `bf` is the side that batted first; once both have a score the other one is in.
     const first = String(row.bf || "") === String(row.t1f || row.team1fkey || "") ? 0 : 1;
     const bat = t1.display && t2.display ? 1 - first : t1.display ? 0 : t2.display ? 1 : -1;
     const link = row.link || "";
-    const blurb = summary || (fmt === "Test" && !done && scored && row.status === 2 ? "Close of play" : "");
+    const blurb = summary || (isMultiDay(fmt) && !done && scored && row.status === 2 ? "Close of play" : "");
     // session interruption (toss/rain delay) is live even while source status is still 0; toss-complete text with status 1 is live before the first ball
     const liveWord = scored || session || (isTossComplete(summary) && Number(row.status) === 1) || /^live$/i.test(summary.trim());
     return [{

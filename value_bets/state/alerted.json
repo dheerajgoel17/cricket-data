@@ -1,33 +1,8 @@
 {
- "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_runs||Beth Mooney under 30.5|30.5|under": {
-  "edge": 0.0519,
-  "start_utc": "2026-12-05T08:20:00Z",
-  "alerted_at": "2026-12-03T15:33:52.557403+00:00"
- },
  "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-05|batter_sixes||Matthew Tromp under 0.5|0.5|under": {
   "edge": 0.2462,
   "start_utc": "2026-12-05T14:30:00Z",
   "alerted_at": "2026-12-03T21:34:07.012769+00:00"
- },
- "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_fours||AK Gardner under 2.5|2.5|under": {
-  "edge": 0.1319,
-  "start_utc": "2026-12-05T08:20:00Z",
-  "alerted_at": "2026-12-04T08:34:00.379697+00:00"
- },
- "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_fours||Ashleigh Gardner under 2.5|2.5|under": {
-  "edge": 0.1319,
-  "start_utc": "2026-12-05T08:20:00Z",
-  "alerted_at": "2026-12-04T08:34:00.379697+00:00"
- },
- "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_sixes||AK Gardner under 0.5|0.5|under": {
-  "edge": 0.1217,
-  "start_utc": "2026-12-05T08:20:00Z",
-  "alerted_at": "2026-12-04T08:34:00.379697+00:00"
- },
- "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_sixes||Ashleigh Gardner under 0.5|0.5|under": {
-  "edge": 0.1217,
-  "start_utc": "2026-12-05T08:20:00Z",
-  "alerted_at": "2026-12-04T08:34:00.379697+00:00"
  },
  "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-05|batter_fours||FH Allen under 2.5|2.5|under": {
   "edge": 0.0524,
@@ -58,5 +33,20 @@
   "edge": 0.0992,
   "start_utc": "2026-12-07T11:30:00Z",
   "alerted_at": "2026-12-05T02:03:04.769619+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|bowler_wickets||Tanvir Islam over 1.5|1.5|over": {
+  "edge": 0.1051,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-05T08:15:46.892126+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|bowler_wickets||Mustafizur Rahman over 1.5|1.5|over": {
+  "edge": 0.0845,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-05T08:15:46.892126+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|batter_milestone||Towhid Hridoy 50+ no|49.5|under": {
+  "edge": 0.0524,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-05T08:33:35.944054+00:00"
  }
 }

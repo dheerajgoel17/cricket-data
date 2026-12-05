@@ -172,6 +172,14 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
         run: python -m value_bets.archive --results "${SITE_URL%/}/api/live"
+      - name: Keep and grade in-play lines
+        # the lines the minute job holds, filed per match (value_bets/inplay, only ever added to) and graded once the scorecard is in the data
+        if: github.event.schedule != '0 7 * * 0'
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python -m value_bets.inplay_archive --base .sitecache/all_json.zip
       - name: Edge-bet ledger (fancy upsert + settle + summary)
         # internal Supabase edge_bets: every recommended model/fancy edge; flat 1u P&L; never shown on the site
         if: github.event.schedule != '0 7 * * 0'
@@ -189,6 +197,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A value_bets/out value_bets/state value_bets/archive  # .gitignore keeps caches/snapshots out; the archive is never deleted
+          if [ -d value_bets/inplay ]; then git add value_bets/inplay; fi
           git add -A value_bets/mappings/venue_geo.csv value_bets/mappings/venue_weather_daily.csv.gz
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -q -m "value-bets: $(TZ=Asia/Kolkata date '+%F %H:%M IST') [skip ci]"

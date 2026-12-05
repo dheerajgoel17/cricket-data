@@ -4,20 +4,29 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { archiveFixture, preMatchBooks, isFixtureId, teamKey, withArchive } from "@cricket/engine/lines.js";
-import { ARCHIVE_URL } from "@/lib/config";
+import { ARCHIVE_URL, SAVED_INPLAY_URL } from "@/lib/config";
 import { useStore } from "@/lib/use-store";
 import { fixturesQuery } from "@/lib/queries";
 import { useLinesLive } from "@/lib/use-lines-live";
 
-/** One match's archive file by fixture id, or null (no file, no archive address set, or a slow network: it gives up after 6 s). */
-export async function loadArchive(id: string): Promise<any | null> {
-  if (!ARCHIVE_URL || !isFixtureId(id)) return null;
+/** One match's file by fixture id from a per-month folder, or null (no file, no address set, or a slow network: it gives up after 6 s). */
+async function matchFile(base: string, id: string): Promise<any | null> {
+  if (!base || !isFixtureId(id)) return null;
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
   try {
-    const r = await fetch(`${ARCHIVE_URL}/${id.slice(0, 7)}/${id}.json`, { signal: ctl.signal });
+    const r = await fetch(`${base}/${id.slice(0, 7)}/${id}.json`, { signal: ctl.signal });
     const d = r.ok ? await r.json() : null;
     return d?.id === id ? d : null;
   } catch { return null; } finally { clearTimeout(t); }
+}
+
+export const loadArchive = (id: string) => matchFile(ARCHIVE_URL, id);
+
+const savedQuery = (id: string) => ({ queryKey: ["saved-inplay", id], queryFn: () => matchFile(SAVED_INPLAY_URL, id), staleTime: 10 * 60e3 });
+
+/** One match's saved in-play lines with their grades, or null. */
+export function useSavedInplay(id: string) {
+  return useQuery(savedQuery(id)).data ?? null;
 }
 
 /**
@@ -33,12 +42,16 @@ export function useFixtureBooks(id: string) {
   const need = settled && (!listed || !books.props || !books.fancy);
   const archive = useQuery({ queryKey: ["archive", id], enabled: need, queryFn: () => loadArchive(id), staleTime: Infinity });
   const entry = need ? archive.data ?? null : null;
+  // a match nobody priced before the start has no archive file; its saved in-play file still names it
+  const kept = useQuery({ ...savedQuery(id), enabled: need && !listed && archive.isFetched && !entry });
+  const k: any = !listed && !entry ? kept.data : null;
   return useMemo(() => {
     const teamIx = (name: string, g: string) => {
       const ts: any[] = store?.teams || [], gi = g === "female" ? 1 : 0, mine = (t: any) => (t.g ?? 0) === gi;
       const i = ts.findIndex((t) => mine(t) && t.n === name);
       return i >= 0 ? i : ts.findIndex((t) => mine(t) && teamKey(t.n) === teamKey(name));
     };
-    return { fx: listed ?? (entry ? archiveFixture(entry, teamIx) : null), doc: entry ? withArchive(lines.data, entry) : lines.data, archived: !!entry, isLoading: (fixtures.isLoading && !fixtures.data) || (need && archive.isLoading && !entry) };
-  }, [listed, entry, lines.data, fixtures.isLoading, need, archive.isLoading, store]);
+    const only = k ? { id: k.id, fixture: { start: k.start, fmt: k.fmt, gender: k.gender, a: k.a, b: k.b, venue: "", series: k.league } } : null;
+    return { fx: listed ?? (entry || only ? archiveFixture(entry ?? only, teamIx) : null), doc: entry ? withArchive(lines.data, entry) : lines.data, archived: !!entry, isLoading: (fixtures.isLoading && !fixtures.data) || (need && archive.isLoading && !entry) || kept.isLoading };
+  }, [listed, entry, k, lines.data, fixtures.isLoading, need, archive.isLoading, kept.isLoading, store]);
 }

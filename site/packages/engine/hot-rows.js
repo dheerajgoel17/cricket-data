@@ -19,6 +19,8 @@ export function matchChipId(match, start, fmt) {
 
 /** A live line is a row of its own beside the pre-match one (that stays: it is the bet we settle). */
 export const isLiveLine = (l) => !!l.books?.some((x) => x.live);
+/** Every in-play quote of a row is one no book offers right now (`holdLines`): the row is marked Suspended. */
+export const isHeld = (quotes) => { const live = (quotes || []).filter((q) => q.live); return live.length > 0 && live.every((q) => q.held); };
 
 /** One row per player, stat, match, innings scope and kind of line (pre-match or live): the key a scored row is kept under. */
 export const lineKey = (l) => `${l.pid}|${l.stat}|${l.fmt}|${matchChipId(l.match, l.start_utc, l.fmt)}|${lineScope(l)}|${isLiveLine(l) ? "live" : ""}`;

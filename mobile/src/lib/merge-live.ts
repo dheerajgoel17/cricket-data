@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isMultiDay } from "@cricket/engine/util.js";
 import { liveBoard, namesMatch, teamKey } from "@cricket/engine/live.js";
 import { liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
 import { resolveBookPlayer } from "@site/lib/book-player";
@@ -35,7 +36,7 @@ export function mergeLiveLines(lines: any, inplay: any, live: any, fixtures: any
   const soFarOf = (name: string, sides: string[]) => (boardOf(liveOf(sides))?.batters as any[] | undefined)?.find((p) => namesMatch(p.name, name))?.runs ?? null;
   const teamRunsOf = (team: string, inn: number, sides: string[], fmt: string) => {
     const own = (liveOf(sides)?.innings || []).filter((i: any) => i.runs != null && sameTeam(i.team, team)).sort((a: any, b: any) => a.n - b.n);
-    return (fmt === "Test" ? own[inn - 1] : own[0])?.runs ?? null;
+    return (isMultiDay(fmt) ? own[inn - 1] : own[0])?.runs ?? null;
   };
   return liveMerge(lines, inplay, resolve, fixtures || [], innOf, soFarOf, teamRunsOf);
 }

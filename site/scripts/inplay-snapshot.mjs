@@ -2,7 +2,7 @@
 // Manual runs can supply PRICE_FEED_URL for multiple rounds. SUPABASE_URL and SUPABASE_SERVICE_KEY are required for the write.
 // INPLAY_LOG=storage archives changes as compressed files; INPLAY_LOG=1 selects the SQL log.
 import { readFileSync } from "node:fs";
-import { mergeMatches, parseInplayFeed, stampFirst } from "../packages/engine/inplay-lines.js";
+import { holdLines, mergeMatches, parseInplayFeed, stampFirst } from "../packages/engine/inplay-lines.js";
 import { historyStorage } from "./inplay-storage.mjs";
 import { createLogger, dbHeaders } from "./inplay-log.mjs";
 
@@ -65,17 +65,21 @@ export async function saveBody({ base, key, body, fetchImpl = fetch }) {
   if (!r.ok) throw new Error(`save HTTP ${r.status} ${String(await r.text().catch(() => "")).slice(0, 120)} (key: ${describeKey(key)})`.trim());
 }
 
-/** The first-seen lines the last run kept in the row (`body.firsts`), or {} when there is none or it cannot be read: a failure only loses "first line" for lines already live, never a round. */
-export async function loadFirsts({ base, key, fetchImpl = fetch }) {
+/** What the last run kept in the row: `{ asOf, matches, firsts }`, empty when there is no row or it cannot be read (a failure only loses first and held lines, never a round). */
+export async function loadPrev({ base, key, fetchImpl = fetch }) {
+  const none = { asOf: null, matches: [], firsts: {} };
   try {
     const r = await fetchImpl(`${base}/rest/v1/inplay_lines?select=body&id=eq.1`, { headers: dbHeaders(key), signal: AbortSignal.timeout(10_000) });
-    if (!r.ok) return {};
-    const f = (await r.json())?.[0]?.body?.firsts;
-    return f && typeof f === "object" && !Array.isArray(f) ? f : {};
+    if (!r.ok) return none;
+    const b = (await r.json())?.[0]?.body, f = b?.firsts;
+    return { asOf: b?.asOf || null, matches: Array.isArray(b?.matches) ? b.matches : [], firsts: f && typeof f === "object" && !Array.isArray(f) ? f : {} };
   } catch {
-    return {};
+    return none;
   }
 }
+
+/** The first-seen lines of the last run. */
+export const loadFirsts = async (opts) => (await loadPrev(opts)).firsts;
 
 /**
  * `rounds` reads `gapMs` apart. A round with nothing in play is written (so the row says "nothing on" and is fresh) and ends the run; a failed round is logged and the next one tries again.
@@ -83,9 +87,9 @@ export async function loadFirsts({ base, key, fetchImpl = fetch }) {
  * `firsts` is what the last run remembered of where each live batter's / side's line first stood (`stampFirst`): every round stamps it on the lines (`first`) and keeps it in the row, so a line that opened in play, with no pre-match line, still has its first value however far it has moved.
  * Returns what it did: { reads, saved, failed, matches } (the last count of started matches), plus { logged, unchanged } with a log.
  */
-export async function run({ read, save, record = null, sleep = sleepMs, rounds = ROUNDS, gapMs = GAP_MS, now = () => new Date(), log = console.log, firsts: firsts0 = {} }) {
+export async function run({ read, save, record = null, sleep = sleepMs, rounds = ROUNDS, gapMs = GAP_MS, now = () => new Date(), log = console.log, firsts: firsts0 = {}, prev = null }) {
   const out = { reads: 0, saved: 0, failed: 0, matches: 0, ...(record ? { logged: 0, unchanged: 0 } : {}) };
-  let logging = Promise.resolve(), firsts = firsts0;
+  let logging = Promise.resolve(), firsts = firsts0, last = prev || { matches: [], asOf: null };
   const logRound = (matches, at) => record(matches, at).then((r) => { out.logged += r.rows; out.unchanged += r.unchanged; }, (e) => log(`::warning::in-play log failed: ${String(e.message || e).slice(0, 120)}`));
   for (let i = 0; i < rounds; i++) {
     if (i > 0) await Promise.all([sleep(gapMs), logging]);
@@ -93,7 +97,10 @@ export async function run({ read, save, record = null, sleep = sleepMs, rounds =
     out.reads++;
     try {
       const matches = await read(), at = now().toISOString(), stamped = stampFirst(matches, firsts, Date.parse(at));
-      await save({ asOf: at, source: "inplay", matches: stamped.matches, firsts: stamped.firsts });
+      // what the books have suspended or pulled since the last snapshot stays, marked held (the log below records only what is offered)
+      const kept = holdLines(last.matches, stamped.matches, last.asOf || at, Date.parse(at));
+      await save({ asOf: at, source: "inplay", matches: kept, firsts: stamped.firsts });
+      last = { matches: kept, asOf: at };
       firsts = stamped.firsts;
       out.saved++;
       out.matches = matches.length;
@@ -120,7 +127,8 @@ async function main() {
   // Enable the file archive with INPLAY_LOG=storage after applying the bucket migration.
   const storage = process.env.INPLAY_LOG === "storage" ? historyStorage({ base, key }) : null;
   const record = storage || process.env.INPLAY_LOG === "1" ? createLogger({ base, key, load: storage?.load, append: storage?.append, siteUrl: String(process.env.SITE_URL || ""), wrapKey: String(process.env.DATA_WRAP_KEY || "").trim() }) : null;
-  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), record, firsts: await loadFirsts({ base, key }) });
+  const prev = await loadPrev({ base, key });
+  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), record, firsts: prev.firsts, prev });
   console.log(JSON.stringify(out));
 }
 

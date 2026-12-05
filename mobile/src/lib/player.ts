@@ -11,7 +11,7 @@ import { runPlan } from "@cricket/engine/plan.js";
 import { SPLITS } from "@cricket/engine/props.js";
 import { STATS } from "@cricket/engine/rules.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
-import { FORMATS, fmtIndex } from "@cricket/engine/util.js";
+import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { barState, windowRates } from "@cricket/engine/windows.js";
 import { fixturesQuery, linesQuery, liveQuery } from "@/lib/queries";
 import { useStore } from "@/lib/use-store";
@@ -50,7 +50,7 @@ export function usePlayerScreen(idx: number, q: PlayerQuery) {
   const pricedStats: string[] = doc ? bookStatsFor(doc, pid, fmt, undefined, keep, prefer) : [];
   const stat = pricedStats.includes(askedStat) || (STATS as any)[askedStat] ? askedStat : pricedStats[0] || "runs";
   // a Test batter has three views, each its own lines and chart, never mixed: both innings combined, his side's 1st innings, its 2nd (scope 0, 1, 2)
-  const testBat = fmt === "Test" && (STATS as any)[stat]?.side === "bat";
+  const testBat = isMultiDay(fmt) && (STATS as any)[stat]?.side === "bat";
   const pricedScopes: number[] = doc && testBat ? bookScopesFor(doc, pid, stat, fmt, undefined, keep, prefer) : [];
   const scope = !testBat ? 0 : q.scope != null && [0, 1, 2].includes(q.scope) ? q.scope : pricedScopes.length && !pricedScopes.includes(0) ? pricedScopes[0] : 0;
   const book = doc ? bookLinesFor(doc, pid, stat, fmt, undefined, keep, scope, prefer) : null;

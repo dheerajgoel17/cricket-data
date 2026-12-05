@@ -20,7 +20,7 @@ from cricket_data.registry import pending_provisional
 from cricket_data.store import Store
 from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
-from cricket_site.parse import INN_LEN, parse_match, qualifies
+from cricket_site.parse import INN_LEN, MULTI_DAY_FMTS, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
 from . import archive, ledger
@@ -362,13 +362,13 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
     if stat.startswith("fow"):  # the side's score when its nth wicket fell; an innings that ends with fewer wickets counts its final total
         rows = [i for i in innings if i["team"] == side]
         rows = rows[inn - 1:inn] if inn else rows
-        if len(rows) != 1 or m.get("incomplete") or (m["fmt"] != 2 and not qualifies(m)):
-            return None, m["fmt"] != 2 and not qualifies(m)
+        if len(rows) != 1 or m.get("incomplete") or (m["fmt"] not in MULTI_DAY_FMTS and not qualifies(m)):
+            return None, m["fmt"] not in MULTI_DAY_FMTS and not qualifies(m)
         fow, n = rows[0].get("fow"), int(stat[3:])
         if fow is None:
             return None, False
         return (fow[n - 1], False) if len(fow) >= n else (rows[0]['runs'], False)  # an innings that ends before the nth wicket counts its final total
-    if m["fmt"] == 2 and not inn and (overs or stat in ("fours", "sixes")):
+    if m["fmt"] in MULTI_DAY_FMTS and not inn and (overs or stat in ("fours", "sixes")):
         inn = 1 + min(day // 2, 1)  # no scope in a Test: the side's innings of the day it was posted (days 1-2 its first, day 3 on its second)
     rows = [i for i in innings if i["team"] == side]
     if inn:
@@ -385,15 +385,15 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         if overs == INN_LEN.get(m["fmt"]) and row["balls"] >= overs * m["bpo"]:  # the whole innings is the session: no tape needed
             return row["runs"], False
         if row["balls"] < overs * m["bpo"] and (row["wkts"] >= 10 or
-                (row is innings[-1] and m["fmt"] != 2 and m.get("winner") == side
+                (row is innings[-1] and m["fmt"] not in MULTI_DAY_FMTS and m.get("winner") == side
                  and len(innings) == 2 and row["runs"] > innings[0]["runs"] and not m["dls"])):
             return row["runs"], False
         return None, False
     if m.get("incomplete"):
         return None, False
-    if m["fmt"] == 2 and not inn:  # plain team-total text gives no scope in a multi-innings match
+    if m["fmt"] in MULTI_DAY_FMTS and not inn:  # plain team-total text gives no scope in a multi-innings match
         return None, False
-    if m["fmt"] == 2:  # a Test innings market stands once that innings is over (all out, or the next one has begun), however the match ended
+    if m["fmt"] in MULTI_DAY_FMTS:  # a multi-day innings market stands once that innings is over (all out, or the next one has begun), however the match ended
         row = rows[0]
         if not (row["wkts"] >= 10 or innings.index(row) < len(innings) - 1 or m.get("res") in (0, 1)):
             return None, False
@@ -649,7 +649,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
                 i["fow"] = _fow_from_rows(mine)
                 i["bat"] = t["bat"]
                 i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
-        if score["fmt"] != 2 and m.get("players"):
+        if score["fmt"] not in MULTI_DAY_FMTS and m.get("players"):
             batters = [p for p in m["players"] if archive.team_key(p.get("team")) == archive.team_key(team)]
             if batters and sum(int(p.get("balls") or 0) for p in batters) >= i["balls"]:
                 i.setdefault("bat", {n: {"r": int(p["runs"])} for n, p in enumerate(batters)
@@ -666,7 +666,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
     ):
         score["bowler_dots"] = _max_bowler_dots(tape_doc)
         score["six_hitters"] = _six_hitters(tape_doc)
-    if score["fmt"] != 2:
+    if score["fmt"] not in MULTI_DAY_FMTS:
         if len(stated) != 2:
             return None
         if not score["dls"] and score["winner"] == score["innings"][1]["team"] and stated[1]["runs"] <= stated[0]["runs"]:

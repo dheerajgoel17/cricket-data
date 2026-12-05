@@ -15,6 +15,15 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-05 — In-play results on a match
+- **Path:** `site/src/components/app/saved-inplay.tsx`, `mobile/src/ui/saved-inplay.tsx`; `CompactFancyItem` / `OverviewRow`
+- **Change:** No new variant. A row with `outcome` shows the existing `StatusLabel` (hit / void / muted) where the bars would be, and no edge.
+- **Callers:** The Match Fancy tab of a fixture with no live lines, web and app.
+
+### 2026-12-05 — Suspended in-play lines
+
+`InPlayBadge` (web and app) takes `held`: the existing `StatusLabel` session tone reading "Suspended", on prop, fancy and live market rows whose line no book offers right now. No new tone or surface.
+
 ### 2026-12-05 — Unlinked in-play batter on Props
 
 A match's Props tab (web and app) lists an in-play runs line whose batter has no player of ours as the existing `LiveMarketRow`, above the scored rows. No new variant.
@@ -28,6 +37,11 @@ A match's Props tab (web and app) lists an in-play runs line whose batter has no
 - **Path:** `site/packages/engine/fancy-edge.js`, `site/src/components/app/match-fancy.tsx`, `mobile/src/ui/match-fancy.tsx`
 - **Change:** Existing Match Fancy rows and market drill-ins include named single-over runs and runs at a numbered wicket.
 - **Callers:** Match Fancy on web and app, and the catalogue’s In play line stage.
+
+### 2026-12-04 — In-play row book line
+- **Path:** `site/src/components/app/live-markets.tsx` (`liveBookLine`, `LiveMarketRow`), `mobile/src/ui/live-market-row.tsx` (`liveBookLine`, `LiveMarketRow`)
+- **Change:** An in-play session row shows the book's own market name and the book it came from on its second line (`South Africa 50 Over Runs · bet365`), under the session title. Uses the existing row subtitle; no new variant.
+- **Callers:** Match Fancy live rows on web and app; design-system "In play line — liveRows" stage.
 
 ### 2026-12-04 — Match Fancy live session row
 - **Path:** `site/src/components/app/fancy-lines.tsx` (`CompactFancyItem`), `mobile/src/ui/fancy-row.tsx` (`OverviewRow`), `live-markets.tsx` / `mobile/src/ui/live-market-row.tsx`

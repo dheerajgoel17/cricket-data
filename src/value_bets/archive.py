@@ -443,7 +443,7 @@ def settle(root: Path, bodies: list[dict], now: dt.datetime) -> tuple[list[str],
             # the first time a Test's whole-match results are stored: it was first seen over now (its innings results are stored while it is still being played, and a file that had
             # the whole match's results before this field existed is left without one: its end is estimated, see ``cricket_site.testend.end_of``)
             whole = [r for r in add if not r.get("inn")]
-            if whole and any(x.get("fmt") == "Test" for x in d.get("lines", [])) and not any(not r.get("inn") for r in d.get("results", [])) and not d.get("settled_at"):
+            if whole and any(x.get("fmt") in ("Test", "FC") for x in d.get("lines", [])) and not any(not r.get("inn") for r in d.get("results", [])) and not d.get("settled_at"):
                 d["settled_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
             d["results"] = sorted([*d.get("results", []), *add], key=lambda r: (r["pid"], r["stat"], r.get("inn", 0)))
             d["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")

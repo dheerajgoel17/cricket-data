@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isMultiDay } from "@cricket/engine/util.js";
 import { resolveBookPlayer, type ResolvedPlayer } from "@/lib/book-player";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -51,7 +52,7 @@ export function useLinesLive() {
     // ... and a side's runs in that innings (a Test side's 1st or 2nd turn; a limited-overs side has the one)
     const teamRunsOf = (team: string, inn: number, sides: string[], fmt: string) => {
       const own = (liveOf(sides)?.innings || []).filter((i: any) => i.runs != null && sameTeam(i.team, team)).sort((a: any, b: any) => a.n - b.n);
-      return (fmt === "Test" ? own[inn - 1] : own[0])?.runs ?? null;
+      return (isMultiDay(fmt) ? own[inn - 1] : own[0])?.runs ?? null;
     };
     return liveMerge(lines.data, inplay.data, resolve, fixtures.data || [], innOf, soFarOf, teamRunsOf);
   }, [on, inplay.data, lines.data, store, rz, fixtures.data, live.data]);
