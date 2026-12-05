@@ -1,4 +1,4 @@
-"""In-play lines from the books that list a match once it has started (Feed K, Feed E, and Feed I), in the shape the in-play snapshot keeps.
+"""In-play lines from the books that list a match once it has started, in the shape the in-play snapshot keeps.
 
 Read once a minute by `scripts/inplay_extra.py`; nothing here is filed in the pre-match book or the archive. Each match is `{home, away, league, kickoff, lines}`, and each line carries `book`, the
 name that book is published under (from the environment, never code):
@@ -16,9 +16,10 @@ import re
 import sys
 import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 from . import config
-from .adapters import feede, feedi, feedk
+from .adapters import feede, feedf, feedg, feedi, feedk, feedl
 from .adapters.base import Pace
 from .util import http_json, iso, parse_ts
 
@@ -43,17 +44,40 @@ def _core(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", LEVEL.sub("", (name or "").strip()).lower())
 
 
-def live_fixtures(path: str, now: dt.datetime | None = None) -> list[tuple[str, str]]:
-    """The (side, side) pairs of the matches our fixture list has as live or just started, so the readers take those matches first when a book lists more started matches than they read."""
-    out = []
+def live_schedule(path: str) -> list[dict]:
     try:
         with open(path, newline="", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if (r.get("status") or "").strip().lower() in ("live", "started", "innings break", "stumps") and r.get("team_a") and r.get("team_b"):
-                    out.append((r["team_a"], r["team_b"]))
+            return [r for r in csv.DictReader(f) if
+                    (r.get("status") or "").strip().lower() in ("live", "started", "innings break", "stumps")
+                    and r.get("team_a") and r.get("team_b")]
     except OSError:
         return []
-    return out
+
+
+def live_fixtures(path: str, now: dt.datetime | None = None) -> list[tuple[str, str]]:
+    """Prioritize an event already listed on the site's live schedule."""
+    return [(r["team_a"], r["team_b"]) for r in live_schedule(path)]
+
+
+def verified_live(schedule: list[dict], now: dt.datetime, home: str, away: str, kickoff: dt.datetime) -> bool:
+    """Match a book without an in-play flag to one fresh, explicitly live score fixture."""
+    def key(name):
+        return re.sub(r"[^a-z0-9]+", "", name.casefold())
+
+    pair = {key(home), key(away)}
+    if len(pair) != 2 or kickoff > now:
+        return False
+    hits = 0
+    for fixture in schedule:
+        if fixture["status"].strip().lower() not in ("live", "innings break", "stumps"):
+            continue
+        if pair != {key(fixture["team_a"]), key(fixture["team_b"])}:
+            continue
+        start = parse_ts(fixture.get("start_utc"))
+        window = dt.timedelta(days=6 if fixture.get("format") in ("FC", "Test") else 1)
+        if start and dt.timedelta(0) <= now - start <= window and abs(start - kickoff) <= dt.timedelta(minutes=90):
+            hits += 1
+    return hits == 1
 
 
 def wanted_first(items: list, wanted: list[tuple[str, str]], sides) -> list:
@@ -218,15 +242,19 @@ def i_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None) -> 
     return feedi.live_matches(now, wanted)
 
 
-def all_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None) -> tuple[list[dict], dict[str, int]]:
+def all_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None, *, schedule=None) -> tuple[list[dict], dict[str, int]]:
     """Every started match these books list, and how many each source gave (a source that is not configured or fails gives 0)."""
-    matches, counts = [], {}
-    for key, fn in (("feedk", k_matches), ("feede", e_matches), ("feedi", i_matches)):
+    def read(item):
+        key, fn = item
         try:
-            got = fn(now, wanted)
+            return key, fn(now, wanted)
         except Exception as e:  # not configured, or down: this source gives nothing, the others carry on
             print(f"inplay {key} skipped: {type(e).__name__}", file=sys.stderr)
-            got = []
-        counts[key] = len(got)
-        matches += got
-    return matches, counts
+            return key, []
+
+    readers = (("feedk", k_matches), ("feede", e_matches), ("feedi", i_matches),
+               ("feedf", lambda t, _wanted: feedf.live_matches(t, schedule or [])),
+               ("feedg", feedg.live_matches), ("feedl", feedl.live_matches))
+    with ThreadPoolExecutor(max_workers=len(readers)) as pool:
+        results = list(pool.map(read, readers))
+    return [match for _, got in results for match in got], {key: len(got) for key, got in results}

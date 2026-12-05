@@ -304,18 +304,49 @@ class Swarm:
         return last
 
 
+def live_lines(markets: list[dict], book: str) -> list[dict]:
+    from ..inplay_extra import SKIP_MARKET, _ou, _pick
+
+    lines = []
+    for market in markets:
+        name = (market.get("name") or "").strip()
+        events = market.get("event") or {}
+        if not name or not events or SKIP_MARKET.match(name):
+            continue
+        if not re.search(r"runs?|top (?:batter|bowler)|(?:fifty|hundred)|fours|sixes", name, re.I):
+            continue
+        if quote := _ou_events(events):
+            line, prices = quote
+            if line is not None:
+                lines.append(_ou("ou", line, prices, book, market=name))
+        elif pick := _pick(name, _named(events), book):
+            lines.append(pick)
+    return lines
+
+
+def live_matches(now: dt.datetime, wanted=None) -> list[dict]:
+    return _fetch(iso(now), live=True, wanted=wanted)[1]["matches"]
+
+
 def fetch(fetched_at: str):
+    return _fetch(fetched_at)
+
+
+def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
+    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, wanted_first
+
     s = settings()
     if not s:
         raise Skip("FEEDL_WS / FEEDL_SITE / FEEDL_NAME not set")
     pace_gap = config.get("FEEDL_SPACING_SECS")
-    deadline = time.monotonic() + config.get("FEEDL_BUDGET_SECS")
+    deadline = time.monotonic() + (BUDGET_SECS if live else config.get("FEEDL_BUDGET_SECS"))
     horizon = parse_ts(fetched_at) + dt.timedelta(hours=config.get("FEEDL_HORIZON_HOURS"))
     now = parse_ts(fetched_at)
     src = SOURCE
     rows: list[dict] = []
     fancy: list[dict] = []
     catalogue: list[dict] = []
+    matches: list[dict] = []
     left = Counter()
     info = {"events": 0, "rows": 0, "fancy": 0}
 
@@ -331,13 +362,16 @@ def fetch(fetched_at: str):
         games = _walk_games(listing)
         games = [
             g for g in games
-            if not g.get("is_live") and (g.get("markets_count") or 0) >= 3
-            and g.get("start_ts") and now.timestamp() <= float(g["start_ts"]) <= horizon.timestamp()
+            if (g.get("markets_count") or 0) >= (1 if live else 3) and g.get("start_ts")
+            and ((live and g.get("is_live") is True and float(g["start_ts"]) <= now.timestamp())
+                 or (not live and not g.get("is_live") and now.timestamp() <= float(g["start_ts"]) <= horizon.timestamp()))
             and not SKIP_COMP.search(f"{g.get('team1_name')} {g.get('team2_name')}")
         ]
         games.sort(key=lambda g: (-(g.get("markets_count") or 0), g.get("start_ts") or 0))
+        if live:
+            games = wanted_first(games, wanted or [], lambda g: (g.get("team1_name"), g.get("team2_name")))
         last_pull = 0.0
-        for g in games[: config.get("FEEDL_MAX_EVENTS")]:
+        for g in games[:MAX_EVENTS if live else config.get("FEEDL_MAX_EVENTS")]:
             if time.monotonic() > deadline:
                 info["stopped"] = "time budget"
                 break
@@ -365,7 +399,13 @@ def fetch(fetched_at: str):
                 "where": {"game": {"id": g["id"]}},
             })
             last_pull = time.monotonic()
-            r, fx, cat, lo = parse_markets(_walk_markets(mr), common)
+            markets = _walk_markets(mr)
+            if live:
+                lines = live_lines(markets, s["NAME"])
+                if lines:
+                    matches.append({"home": home, "away": away, "league": "", "kickoff": start, "lines": lines[:MAX_LINES]})
+                continue
+            r, fx, cat, lo = parse_markets(markets, common)
             rows += r
             fancy += fx
             catalogue += cat
@@ -374,6 +414,8 @@ def fetch(fetched_at: str):
             info["rows"] += len(r)
             info["fancy"] += len(fx)
 
+    if live:
+        return [], {"matches": matches}
     return rows, {
         "books": {s["NAME"]: {**info, "left_out": dict(left), "catalogue": len(catalogue)}},
         "fancy": fancy,

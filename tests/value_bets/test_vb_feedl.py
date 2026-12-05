@@ -56,3 +56,13 @@ def test_toss_winner_pair():
     rows, fancy, cat, left = feedl.parse_markets([mkt("To Win the Toss", "TossWinner", [("Australia", 1.9, None), ("England", 1.9, None)])], COMMON)
     assert [(f["key"], f["team"], f["over"]) for f in fancy] == [("toss_winner", "Australia", 1.9), ("toss_winner", "England", 1.9)]
     assert not rows and "To Win the Toss" not in left
+
+
+def test_live_lines_read_existing_fancy_and_ignore_match_odds():
+    markets = [
+        mkt("England Runs in Over 4", "OverRuns", [("Over ", 1.78, 6.5), ("Under ", 1.92, 6.5)], base=6.5),
+        mkt("Match Winner", "P1XP2", [("England", 1.9, None), ("Australia", 2.0, None)]),
+    ]
+    assert feedl.live_lines(markets, "Test Book") == [
+        {"kind": "ou", "market": "England Runs in Over 4", "line": 6.5, "over": 1.78, "under": 1.92, "book": "Test Book"}
+    ]

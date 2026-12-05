@@ -33,6 +33,28 @@ const livePage = pageHtml({
   },
 });
 
+test("qualifying in-play quotes can open a source-live scorecard without pre-match prices", async () => {
+  const markets = [{ kind: "ou", market: "West Indies Runs in Over 7", line: 6.5, under: 1.9 }];
+  const make = (offer) => createFeed({
+    base: () => "https://src.test",
+    getJson: async () => ({}),
+    getText: async () => "",
+    loadIdentity: async () => NO_IDENTITY,
+    loadInplay: async () => ({ matches: [offer] }),
+    getHtml: async (url) => url.includes("/match/") ? livePage : schedule,
+    cardBudgetMs: Infinity,
+  });
+  const offer = { home: "West Indies", away: "Bangladesh", kickoff: START, lines: markets };
+  const live = await make(offer).snapshot();
+  assert.equal(live.matches.length, 1);
+  assert.equal(live.matches[0].inplayPriced, true);
+  assert.deepEqual(live.matches[0].lines, []);
+  const unrelated = { ...offer, away: "Bangladesh U19" };
+  assert.deepEqual((await make(unrelated).snapshot()).matches, []);
+  const later = { ...offer, kickoff: "2026-11-06T03:00:00Z" };
+  assert.deepEqual((await make(later).snapshot()).matches, []);
+});
+
 test("snapshot returns live cards without waiting on a slow finished card", async () => {
   assert.equal(CARD_BUDGET_MS, 700);
   const calls = [];

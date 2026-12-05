@@ -91,6 +91,61 @@ def session(yes_line, yes_rate, no_line, no_rate) -> tuple[tuple[float, float] |
     return ov, un
 
 
+LIVE_OVERS = re.compile(r"^(\d+) Over Runs? (.+)$", re.I)
+LIVE_SINGLE_OVER = re.compile(r"^(?:Only (\d+)|(\d+)(?:st|nd|rd|th)) Over Runs? (.+)$", re.I)
+LIVE_FALL = re.compile(r"^(?:Fall Of )?(\d+)(?:st|nd|rd|th) Wkt(?: Runs?)? (.+)$", re.I)
+LIVE_PLAYER = re.compile(r"^([A-Za-z][A-Za-z.' -]*?) Runs?$", re.I)
+
+
+def live_side(label: str, sides: tuple[str, str]) -> str | None:
+    head, _, level = label.upper().rpartition(" ")
+    if not re.fullmatch(r"U-?\d{2}|A|XI|W(?:OMEN)?", level):
+        head, level = label.upper(), ""
+    for side in sides:
+        if re.sub(r"\W", "", label.casefold()) == re.sub(r"\W", "", side.casefold()):
+            return side
+    candidates = []
+    for side in sides:
+        words = side.upper().split()
+        suffix = re.fullmatch(r"U-?\d{2}|A|XI|W(?:OMEN)?", words[-1])
+        level_key = level.replace("-", "").replace("WOMEN", "W")
+        side_level = words[-1].replace("-", "").replace("WOMEN", "W") if suffix else ""
+        base = " ".join(words[:-1] if suffix else words)
+        if level_key == side_level and abbreviates(head, base):
+            candidates.append(side)
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def live_session(name, sides, book, over, under):
+    from ..inplay_extra import _ou
+
+    name = re.sub(r"\s+Adv$", "", " ".join(name.split()), flags=re.I)
+    if match := LIVE_SINGLE_OVER.fullmatch(name):
+        n, group = match[1] or match[2], match[3]
+        team = live_side(group, sides)
+        kind, detail = "ou", {"market": f"{team} Runs in Over {n}"}
+    elif match := LIVE_FALL.fullmatch(name):
+        team = live_side(match[2], sides)
+        kind, detail = "ou", {"market": f"{team} Runs at Fall of Wicket {match[1]}"}
+    elif match := LIVE_OVERS.fullmatch(name):
+        team = live_side(match[2], sides)
+        kind, detail = "ou", {"market": f"{team} {match[1]} Over Runs"}
+    elif (player := LIVE_PLAYER.fullmatch(name)) and all(word not in player[1].lower().split() for word in ("team", "innings")) and not NOT_A_PLAYER.search(player[1]):
+        team = None
+        kind, detail = "player_runs", {"player": player[1]}
+    else:
+        return []
+    if kind == "ou" and team is None:
+        return []
+
+    quotes: dict[float, dict[str, float]] = {}
+    for side, offer in (("over", over), ("under", under)):
+        if offer:
+            line, price = offer
+            quotes.setdefault(line, {})[side] = price
+    return [_ou(kind, line, prices, book, **detail) for line, prices in quotes.items()]
+
+
 def person(last: str, first: str) -> str:
     return f"{first.strip()} {last.strip()}"
 
@@ -285,40 +340,73 @@ def _event(stub: dict, sr: tuple[int | None, str], fetched_at: str) -> dict | No
                            gender_hint=female, competition=comp, start_utc=start, in_play=False, fetched_at=fetched_at)}
 
 
+def live_matches(now: dt.datetime, schedule: list[dict]) -> list[dict]:
+    if not schedule:
+        return []
+    return _fetch(iso(now), schedule=schedule)[1]["matches"]
+
+
 def fetch(fetched_at: str):
+    return _fetch(fetched_at)
+
+
+def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
+    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, verified_live
+
+    live = schedule is not None
     s = settings()
     if not s:
         raise Skip("FEEDF_* not set")
     hdr = {"x-timeZone": TZ_HEADER, "Tenant-ID": s["TENANT"]}
     pace = Pace(config.get("FEEDF_SPACING_SECS"), lambda u: http_json(u, headers=hdr, retries=0)[0])
-    deadline = time.monotonic() + config.get("FEEDF_BUDGET_SECS")
+    deadline = time.monotonic() + (BUDGET_SECS if live else config.get("FEEDF_BUDGET_SECS"))
     now = parse_ts(fetched_at)
     horizon = now + dt.timedelta(hours=config.get("FEEDF_HORIZON_HOURS"))
     info = {"events": 0, "rows": 0, "fancy": 0, "left_out": Counter()}
-    rows, fancy = [], []
+    rows, fancy, matches = [], [], []
     names = pace.get(f"{s['API']}/exchange/v2/dashboard/getEventNames")
     menu = menu_index(pace.get(f"{s['API']}/exchange/v2/dashboard/loadPlayerMenu"))
     stubs = []
     for c in ((names.get("data") or {}).get("children") or []):
         st = event_start(c.get("eventDateTime"))
-        if c.get("eventTypeId") == CRICKET and st and now < parse_ts(st) < horizon and c.get("eventId") in menu:
-            stubs.append((st, c))
+        if c.get("eventTypeId") != CRICKET or not st or c.get("eventId") not in menu:
+            continue
+        ev = _event(c, menu[c["eventId"]], fetched_at)
+        if not ev:
+            continue
+        if live:
+            if c.get("endResult") is not True and verified_live(schedule, now, ev["home"], ev["away"], parse_ts(st)):
+                stubs.append((st, ev))
+        elif now < parse_ts(st) < horizon:
+            stubs.append((st, ev))
     errors: list[Exception] = []
-    for _, stub in sorted(stubs, key=lambda x: x[0])[:config.get("FEEDF_MAX_EVENTS")]:
+    for _, ev in sorted(stubs, key=lambda x: x[0])[:MAX_EVENTS if live else config.get("FEEDF_MAX_EVENTS")]:
         if time.monotonic() > deadline:
             info["stopped"] = "time budget"
             break
-        ev = _event(stub, menu[stub["eventId"]], fetched_at)
-        if not ev:
-            continue
-        if multi_day(ev["common"]["competition"]):
+        if not live and multi_day(ev["common"]["competition"]):
             info["left_out"]["multi-day match"] += 1
             continue
         try:
-            if True:  # the event list does not flag fancy markets reliably: ask
-                j = pace.get(f"{s['API']}/exchange/v1/dashboard/getFancyEventDetails?eventId={ev['id']}")
-                r, fx, left = parse_fancy(j.get("data"), ev, fetched_at)
-                rows += r; fancy += fx; info["left_out"].update(left)
+            j = pace.get(f"{s['API']}/exchange/v1/dashboard/getFancyEventDetails?eventId={ev['id']}")
+            if live:
+                lines = []
+                sides = (ev["home"], ev["away"])
+                for cat in j.get("data") or []:
+                    if (cat.get("categoryDetails") or {}).get("catName") != "Fancy Market":
+                        continue
+                    for market in cat.get("markets") or []:
+                        r = (market.get("runners") or [{}])[0]
+                        if market.get("status") != "OPEN" or market.get("ballRunning") or r.get("rnrSuspended") or r.get("backRnrSuspended") or r.get("layRnrSuspended"):
+                            continue
+                        over, under = session(r.get("backRuns"), r.get("backOdds"), r.get("layRuns"), r.get("layOdds"))
+                        lines.extend(live_session(market.get("marketType") or "", sides, s["NAME"], over, under))
+                if lines:
+                    matches.append({"home": sides[0], "away": sides[1], "league": ev["common"]["competition"],
+                                    "kickoff": ev["common"]["start_utc"], "lines": lines[:MAX_LINES]})
+                continue
+            r, fx, left = parse_fancy(j.get("data"), ev, fetched_at)
+            rows += r; fancy += fx; info["left_out"].update(left)
             if ev["sr"]:
                 j = pace.get(f"{s['PREMIUM']}/exsr/v1/sports/getMarketWithOdds?eventId={ev['sr']}&etId=21")
                 r, fx, left = parse_premium(j.get("data") or [], ev, fetched_at)
@@ -332,6 +420,8 @@ def fetch(fetched_at: str):
             break
         info["events"] += 1
     info["rows"], info["fancy"] = len(rows), len(fancy)
-    if not rows and not fancy and errors:
+    if not rows and not fancy and not matches and errors:
         raise errors[-1]
+    if live:
+        return [], {"matches": matches}
     return rows, {"books": {s["NAME"]: {**info, "left_out": dict(info["left_out"])}}, "fancy": fancy}

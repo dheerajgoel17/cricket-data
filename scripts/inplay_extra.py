@@ -9,8 +9,9 @@ from value_bets.util import now_utc
 
 def main():
     try:
-        wanted = inplay_extra.live_fixtures(sys.argv[1]) if len(sys.argv) > 1 else []
-        matches, counts = inplay_extra.all_matches(now_utc(), wanted)
+        schedule = inplay_extra.live_schedule(sys.argv[1]) if len(sys.argv) > 1 else []
+        wanted = [(r["team_a"], r["team_b"]) for r in schedule]
+        matches, counts = inplay_extra.all_matches(now_utc(), wanted, schedule=schedule)
     except Exception as e:
         print(json.dumps({"matches": []}))
         print(f"inplay extra failed: {type(e).__name__}", file=sys.stderr)
