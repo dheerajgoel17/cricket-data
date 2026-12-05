@@ -27,7 +27,7 @@ from collections import Counter
 from .. import config
 from ..util import http_json, iso, parse_ts
 from .base import Pace, gender_hint, row
-from .feedf import RULES, abbreviates, session
+from .feedf import RULES, abbreviates, live_session, session
 
 NAME = "feedg"
 AUTO = True  # on whenever FEEDG_NAME and FEEDG_API are set; no need to list it in CV_SOURCES
@@ -195,6 +195,25 @@ def _int(x) -> int | None:
         return None
 
 
+def open_session(o: dict | None):
+    if not o or o.get("status") != "1" or o.get("suspended") == "1" or o.get("ball_running") == "1" or o.get("active_rate") != "1":
+        return None, None
+    return session(_int(o.get("back_price")), _int(o.get("back_rate")), _int(o.get("lay_price")), _int(o.get("lay_rate")))
+
+
+def live_lines(catalogue: list[dict], odds: dict, sides: tuple[str, str], book: str) -> list[dict]:
+
+    lines = []
+    for market in catalogue:
+        if market.get("fancy_type") != "RUN":
+            continue
+        over, under = open_session(odds.get(market["market_id"]))
+        if not (over or under):
+            continue
+        lines.extend(live_session(market["name"], sides, book, over, under))
+    return lines
+
+
 def parse_event(catalogue: list[dict], odds: dict[str, dict[str, str]], ev: dict) -> tuple[list[dict], list[dict], Counter]:
     """(player rows, fancy lines, a count of the market names left out) of one event: ``catalogue`` is its fancy market list, ``odds`` the decoded odds rows by market id."""
     rows, fancy, left = [], [], Counter()
@@ -207,10 +226,7 @@ def parse_event(catalogue: list[dict], odds: dict[str, dict[str, str]], ev: dict
         if m.get("fancy_type") != "RUN":
             left[name] += 1
             continue
-        o = odds.get(m["market_id"])
-        if not o or o.get("status") != "1" or o.get("suspended") == "1" or o.get("ball_running") == "1" or o.get("active_rate") != "1":
-            continue  # not open: no price
-        ov, un = session(_int(o.get("back_price")), _int(o.get("back_rate")), _int(o.get("lay_price")), _int(o.get("lay_rate")))
+        ov, un = open_session(odds.get(m["market_id"]))
         if not (ov or un):
             continue
         gk = f"{SOURCE}:{ev['id']}:{m['market_id']}"
@@ -292,25 +308,38 @@ def fetch(fetched_at: str, use_state: bool = True):
         raise
 
 
-def _fetch(fetched_at: str):
+def live_matches(now: dt.datetime, wanted=None) -> list[dict]:
+    return _fetch(iso(now), live=True, wanted=wanted)[1]["matches"]
+
+
+def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
+    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, wanted_first
+
     s = settings()
     if not s:
         raise Skip("FEEDG_* not set")
     gap = config.get("FEEDG_SPACING_SECS")
     pace = Pace(gap, request)
     post = Pace(gap, lambda a: request(*a))
-    deadline = time.monotonic() + config.get("FEEDG_BUDGET_SECS")
+    deadline = time.monotonic() + (BUDGET_SECS if live else config.get("FEEDG_BUDGET_SECS"))
     now = parse_ts(fetched_at)
     horizon = now + dt.timedelta(hours=config.get("FEEDG_HORIZON_HOURS"))
     info = {"events": 0, "rows": 0, "fancy": 0, "left_out": Counter()}
-    rows, fancy, errors = [], [], []
+    rows, fancy, errors, matches = [], [], [], []
     listing = pace.get(f"{s['API']}/api/guest/event_list")
     stubs = []
     for e in (listing.get("data") or {}).get("events") or []:
         st = start_of(e.get("open_date"))
-        if e.get("event_type_id") == CRICKET and e.get("fancy_active") and st and now < parse_ts(st) < horizon:
+        if e.get("event_type_id") != CRICKET or not e.get("fancy_active") or not st:
+            continue
+        started = str(e.get("in_play")).lower() in ("1", "true")
+        when = parse_ts(st)
+        if (live and started and when <= now) or (not live and not started and now < when < horizon):
             stubs.append((st, e))
-    for _, stub in sorted(stubs, key=lambda x: x[0])[:config.get("FEEDG_MAX_EVENTS")]:
+    stubs.sort(key=lambda x: x[0])
+    if live:
+        stubs = wanted_first(stubs, wanted or [], lambda x: split_event(x[1].get("name")) or ("", ""))
+    for _, stub in stubs[:MAX_EVENTS if live else config.get("FEEDG_MAX_EVENTS")]:
         if time.monotonic() > deadline:
             info["stopped"] = "time budget"
             break
@@ -336,12 +365,19 @@ def _fetch(fetched_at: str):
             errors.append(e)
             info["stopped"] = type(e).__name__
             break
+        if live:
+            sides = (ev["home"], ev["away"])
+            lines = live_lines(market_list, odds, sides, s["NAME"])
+            if lines:
+                matches.append({"home": sides[0], "away": sides[1], "league": stub.get("competition_name") or "",
+                                "kickoff": ev["common"]["start_utc"], "lines": lines[:MAX_LINES]})
+            continue
         r, fx, left = parse_event(market_list, odds, ev)
         rows += r
         fancy += fx
         info["events"] += 1
         info["left_out"].update(left)
     info["rows"], info["fancy"] = len(rows), len(fancy)
-    if not rows and not fancy and errors:
+    if not rows and not fancy and not matches and errors:
         raise errors[-1]
-    return rows, {"books": {s["NAME"]: {**info, "left_out": dict(info["left_out"])}}, "fancy": fancy}
+    return rows, {"matches": matches} if live else {"books": {s["NAME"]: {**info, "left_out": dict(info["left_out"])}}, "fancy": fancy}

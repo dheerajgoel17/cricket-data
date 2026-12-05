@@ -7,6 +7,7 @@ import pytest
 from value_bets import booklines, pipeline
 from value_bets.adapters import feedf
 from value_bets.adapters.base import multi_day
+from value_bets.util import parse_ts
 
 FIX = Path(__file__).parent / "fixtures"
 STAMP = "2026-10-28T10:00:00Z"
@@ -27,6 +28,31 @@ def env(monkeypatch):
 def england_sri_lanka():
     stub = next(c for c in J("feedf_names.json")["data"]["children"] if c["eventId"] == "36246014")
     return feedf._event(stub, feedf.menu_index(J("feedf_menu.json"))["36246014"], STAMP)
+
+
+def test_live_fancy_reads_the_fresh_verified_fixture_and_only_approved_run_types(env, monkeypatch):
+    event = {"eventId": "7", "eventName": "Pakistan U19 v England U19", "eventTypeId": "4", "eventDateTime": "05/12/2026 10:00:00"}
+    names = {"data": {"children": [event]}}
+    menu = {"data": {"children": [{"eventId": "7"}]}}
+    price = {"backRuns": 8, "backOdds": 100, "layRuns": 7, "layOdds": 100}
+    offers = {"data": [{"categoryDetails": {"catName": "Fancy Market"}, "markets": [
+        {"marketType": name, "status": status, "runners": [price]} for name, status in (
+            ("Only 21 Over Run PAK U19", "OPEN"), ("5th Wkt PAK U19", "OPEN"),
+            ("45 Over Run PAK U19", "OPEN"), ("Hasnain Abbas Dar Run", "OPEN"),
+            ("1st Inning 30 Over Last Digit", "OPEN"), ("25 Over Run PAK U19", "SUSPENDED"),
+        )]}]}
+    monkeypatch.setattr(feedf, "http_json", lambda url, **_: (
+        names if "getEventNames" in url else menu if "loadPlayerMenu" in url else offers, {}))
+    fixture = {"team_a": "Pakistan U19", "team_b": "England U19", "start_utc": "2026-12-05T04:30Z", "status": "Live", "format": "ODI"}
+    now = parse_ts("2026-12-05T05:00:00Z")
+    lines = feedf.live_matches(now, [fixture])[0]["lines"]
+    assert {r.get("market") or r.get("player") for r in lines} == {
+        "Pakistan U19 Runs in Over 21", "Pakistan U19 Runs at Fall of Wicket 5",
+        "Pakistan U19 45 Over Runs", "Hasnain Abbas Dar",
+    }
+    assert feedf.live_matches(now, [{**fixture, "status": "Started"}]) == []
+    assert feedf.live_matches(now, [{**fixture, "team_a": "Pakistan"}]) == []
+    assert feedf.fetch("2026-12-05T05:00:00Z")[0] == []
 
 
 def test_a_session_rate_is_even_money_at_100_and_back_and_lay_read_it_oppositely():

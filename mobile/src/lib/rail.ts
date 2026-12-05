@@ -63,21 +63,20 @@ export function buildRail({ fixtures, lines, live, rail = DEFAULT_RAIL, home = n
   const liveOf = (f: any) => { if (!liveHit.has(f)) liveHit.set(f, liveForFixture(live, f)); return liveHit.get(f); };
   const stateOf = (f: any): FixtureState => { let s = states.get(f); if (!s) { s = fixtureState(f, liveOf(f)?.status, now); states.set(f, s); } return s; };
   const showable = (f: any) => {
-    if (!fixtureInBooks(feed, f)) return false;
+    const hit = liveOf(f);
+    if (!(hit?.status === "live" && hit.inplayPriced) && !fixtureInBooks(feed, f)) return false;
     const st = stateOf(f);
     if (st === "upcoming") return true;
-    const hit = liveOf(f);
     if (hit?.session || ((st === "live" || st === "started") && startedSince(f, keepMsFor(f.fmt), now))) return true;
     return teamTotalsPresent(hit);
   };
-  // Empty book feed → empty rail (do not fall back to the whole schedule).
-  const list = feed.length ? shownFixtures(fixtures, stateOf, showable, now) : [];
+  const list = shownFixtures(fixtures, stateOf, showable, now);
   const ranked = rankFixtures(list, home, stateOf, rail);
   const arranged = arrangeFixtures(keepFinished(ranked.filter((f) => stateOf(f) === "final"), now).concat(ranked.filter((f) => stateOf(f) !== "final")), stateOf, home, rail, now);
   const upcoming = new Set(arranged.filter((f) => stateOf(f) === "upcoming" && Date.parse(f.start) < now + SHOW_AHEAD_MS));
   const shown = arranged.filter((f) => stateOf(f) !== "upcoming" || upcoming.has(f));
-  // the card's live match is the feed's, kept only when the books price the fixture too (`useLiveMatch`)
-  const matchOf = (f: any) => { const hit = liveOf(f); return hit && fixtureInBooks(feed, f) ? hit : null; };
+  // Match the price eligibility used by the web fixture page.
+  const matchOf = (f: any) => { const hit = liveOf(f); return hit && (hit.inplayPriced || fixtureInBooks(feed, f)) ? hit : null; };
   return shown.map((f) => ({ fixture: f, state: stateOf(f), live: matchOf(f), noProps: false }));
 }
 
@@ -91,7 +90,7 @@ const feedOf = (lines: any) => (lastFeed && lastFeed.lines === lines ? lastFeed.
 /** The live feed's match for a fixture, kept only when the books price it too (as the site's `useLiveMatch`). */
 export function liveMatchFor(live: any, lines: any, f: any) {
   const feed = feedOf(lines), hit = liveForFixture(live, f);
-  return hit && (!feed.length || fixtureInBooks(feed, f)) ? hit : null;
+  return hit && (hit.inplayPriced || !feed.length || fixtureInBooks(feed, f)) ? hit : null;
 }
 
 /**

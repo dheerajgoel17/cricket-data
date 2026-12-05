@@ -80,31 +80,33 @@ export function shownFixtures(fx: any[], stateOf: (f: any) => string, inBooks: (
 }
 
 /** Books-priced fixtures that the front may list.
- *  Source-only rows stay off. A finished match still needs live/board team totals. A live/started row
+ *  A live fixture can qualify from a verified in-play quote. A finished match still needs live/board team totals. A live/started row
  *  with a session interruption (toss/rain delay) or still inside the keep window stays without totals
- *  (pre-first-ball toss or a delay before scores). Upcoming priced matches stay. Empty book feed → empty list.
+ *  (pre-first-ball toss or a delay before scores). Upcoming fixtures require pre-match prices.
  *  Archive settle still keeps every priced match off-screen. */
 export function usePricedFixtures() {
   const fx = useFixtures();
   const lines = useQuery(linesQuery);
   const live = useLiveDoc();
   return useMemo(() => {
-    const feed = bookFixtures(lines.data), haveBooks = feed.length > 0;
+    const feed = bookFixtures(lines.data);
+    const inplayCount = (live.data?.matches || []).filter((m: any) => m.status === "live" && m.inplayPriced).length;
+    const haveBooks = feed.length + inplayCount > 0;
     const stateOf = (f: any) => fixtureState(f, liveForFixture(live.data, f)?.status);
     const all = shownFixtures(fx.data || [], stateOf);
     const ready = !fx.isLoading && !lines.isLoading;
     const now = Date.now();
     const showable = (f: any) => {
-      if (!fixtureInBooks(feed, f)) return false;
+      const hit = liveForFixture(live.data, f);
+      if (!(hit?.status === "live" && hit.inplayPriced) && !fixtureInBooks(feed, f)) return false;
       const st = stateOf(f);
       if (st === "upcoming") return true;
-      const hit = liveForFixture(live.data, f);
       if (hit?.session || ((st === "live" || st === "started") && startedSince(f, keepMsFor(f.fmt), now))) return true;
       return teamTotalsPresent(hit);
     };
     const fixtures = !ready || !haveBooks ? [] : shownFixtures(fx.data || [], stateOf, showable, now);
     const priced = all.filter((f) => fixtureInBooks(feed, f));
     const last = priced.length ? Math.max(...priced.map((f) => fixtureStart(f).getTime())) : 0;
-    return { loading: fx.isLoading, ready, all, fixtures, priced: haveBooks, through: priced.length ? new Date(last) : null, feedMatches: feed.length, doc: lines.data };
+    return { loading: fx.isLoading, ready, all, fixtures, priced: haveBooks, through: priced.length ? new Date(last) : null, feedMatches: feed.length + inplayCount, doc: lines.data };
   }, [fx.data, fx.isLoading, lines.isLoading, lines.data, live.data]);
 }

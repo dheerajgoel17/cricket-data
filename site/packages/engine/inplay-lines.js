@@ -180,11 +180,12 @@ const core = (n) => teamKey(String(n || "").replace(LEVEL, ""));
 export const sameTeam = (a, b) => { const x = teamKey(a), y = teamKey(b); return !!x && !!y && (x === y || (core(a) === core(b) && (core(a) === x || core(b) === y))); };
 const HOURS_3 = 3 * 3600e3;
 const near = (a, b) => { const x = Date.parse(a), y = Date.parse(b); return !Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x - y) <= HOURS_3; };
-/** Does an entry (`home`/`away` or `match: "A vs B"`) with this start belong to the match `m` (home, away, kickoff)? Spelled alike first; else a level left off a side, and then the start must be within 3 hours. */
+/** Compare kickoffs for both exact side names and aliases, since the same teams can play more than once. */
 function samePair(e, m, startOf = e.start_utc) {
   const [eh, ea] = e.home ? [e.home, e.away] : splitMatch(e.match);
+  if (!near(startOf, m.kickoff)) return false;
   if (pairOf(eh, ea) === pairOf(m.home, m.away)) return true;
-  return ((sameTeam(eh, m.home) && sameTeam(ea, m.away)) || (sameTeam(eh, m.away) && sameTeam(ea, m.home))) && near(startOf, m.kickoff);
+  return (sameTeam(eh, m.home) && sameTeam(ea, m.away)) || (sameTeam(eh, m.away) && sameTeam(ea, m.home));
 }
 
 const overProb = (o, u) => (o > 1 && u > 1 ? 1 / o / (1 / o + 1 / u) : null);

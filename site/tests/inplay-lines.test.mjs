@@ -66,6 +66,14 @@ test("match winner style markets are not kept, whichever book lists them", () =>
   assert.equal(parseQuotes([q("Next Batter Out", "A", null, 3)]).length, 1);
 });
 
+test("two fixtures between the same sides keep separate in-play quotes", () => {
+  const match = { home: "Pakistan U19", away: "England U19",
+    lines: [{ kind: "ou", market: "Pakistan U19 20 Over Runs", line: 100.5, over: 1.9 }] };
+  const today = { ...match, kickoff: "2026-12-05T04:00:00Z" };
+  const later = { ...match, kickoff: "2026-12-07T04:00:00Z" };
+  assert.deepEqual(mergeMatches([today, later]).map((m) => m.kickoff), [today.kickoff, later.kickoff]);
+});
+
 test("the readers' matches are one list: a match once, its lines joined, the same line from the same book kept once", () => {
   const a = [{ home: "Bangladesh", away: "West Indies", league: "", kickoff: null, lines: [{ kind: "team_runs", team: "Bangladesh", inn: 1, line: 250.5, over: 1.9, under: 1.8 }] }];
   const b = [{ home: "West Indies", away: "Bangladesh", league: "2nd Test", kickoff: "2026-11-05T03:30:00Z", lines: [

@@ -1,6 +1,7 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, cardFetchList, cardPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseFixtureCsv, parseMatchPage, parseSchedule, parseCardPage, pricedLive, settleLines, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, cardFetchList, cardPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseFixtureCsv, parseMatchPage, parseSchedule, parseCardPage, pricedLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { milestoneRows, parseLiveOu } from "./inplay-lines.js";
 
 export const BOOKS_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/book_lines.json";
 export const SCHEDULE_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/data/fixtures/upcoming.csv"; // our own schedule: the match pages of games the source's schedule no longer list
@@ -8,6 +9,7 @@ const FINAL_TTL_MS = 10 * 60e3; // a finished match does not change: its pages a
 const UPCOMING_TTL_MS = 2 * 60e3; // an upcoming match's card (XIs, toss) changes slowly: read once in two minutes
 const UPCOMING_LEAD_MS = 30 * 60e3; // ... and only from half an hour before the start
 const STALE_LIVE_MS = 5 * 60e3; // a live card that could not be read this round is shown from the last good read for up to this long, marked `stale`
+const LIVE_BOOK_START_MS = 90 * 60e3;
 /** Page reads are paced so a day with 25 live and 30+ upcoming neither floods the source nor passes a runtime's subrequest limit. Every match is still read: live ones each round, the rest oldest-read first. */
 export const READ_BUDGET = 60; // matches read per snapshot (2 page fetches each); live ones always, the others fill what is left and roll to the next round
 export const POOL = 8; // page reads in flight at once
@@ -20,7 +22,7 @@ export const CARD_BUDGET_MS = 700;
  * `base()` is the source's address (throws when it is not configured); `getJson` / `getText` / `getHtml` fetch a URL (and throw on a bad status); `loadIdentity()` gives the
  * player-identity index (a function, because where the table lives differs by runtime). Returns `snapshot()`: the body of /api/live, cached for ttlMs, one read in flight at a time.
  */
-export function createFeed({ base, getJson, getText, getHtml, loadIdentity, now = () => Date.now(), booksUrl = BOOKS_URL, scheduleUrl = SCHEDULE_URL, cardBudgetMs = CARD_BUDGET_MS, ttlMs = LIVE_TTL_MS, readBudget = READ_BUDGET, pool = POOL, pageMs = PAGE_MS, liveWaitMs = LIVE_WAIT_MS, settle = true, shareInflight = true }) {
+export function createFeed({ base, getJson, getText, getHtml, loadIdentity, loadInplay = async () => null, now = () => Date.now(), booksUrl = BOOKS_URL, scheduleUrl = SCHEDULE_URL, cardBudgetMs = CARD_BUDGET_MS, ttlMs = LIVE_TTL_MS, readBudget = READ_BUDGET, pool = POOL, pageMs = PAGE_MS, liveWaitMs = LIVE_WAIT_MS, settle = true, shareInflight = true }) {
   let inflight = null;
   const cache = new Map(); // match page URL -> { t, pages }: the last good read of a match (any status)
   let memo = { t: 0, body: null, books: null };
@@ -39,11 +41,27 @@ export function createFeed({ base, getJson, getText, getHtml, loadIdentity, now 
           getHtml(`${base()}/schedule`),
           getText(scheduleUrl).catch(() => ""),
           loadIdentity(),
+          loadInplay().catch(() => null),
         ]);
         discovery = { t: now(), inputs };
       }
-      const [booksDoc, homeHtml, schedule, ours, idn] = discovery.inputs;
-      const books = bookFixtures(booksDoc), listed = pricedLive(mergeSchedule(parseSchedule(homeHtml, base()), parseSchedule(schedule, base())), books);
+      const [booksDoc, homeHtml, schedule, ours, idn, inplay] = discovery.inputs;
+      const available = mergeSchedule(parseSchedule(homeHtml, base()), parseSchedule(schedule, base()));
+      const books = bookFixtures(booksDoc), listed = pricedLive(available, books);
+      const sourceLive = available.filter((m) => m.status === "live");
+      const livePriced = new Set();
+      for (const offer of inplay?.matches || []) {
+        if (!(offer.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs"
+          || (l.kind === "ou" && parseLiveOu(l.market, [offer.home, offer.away])) || (l.kind === "pick" && milestoneRows(l).length))) continue;
+        const a = teamKey(offer.home), b = teamKey(offer.away), at = Date.parse(offer.kickoff);
+        if (!a || !b || a === b || !Number.isFinite(at)) continue;
+        const candidates = sourceLive.filter((m) => {
+          const names = m.teams.map((t) => teamKey(t.name));
+          return names.includes(a) && names.includes(b) && Math.abs(Date.parse(m.start) - at) <= LIVE_BOOK_START_MS;
+        });
+        if (candidates.length === 1) livePriced.add(candidates[0]);
+      }
+      for (const m of livePriced) if (!listed.includes(m)) listed.push(m);
       const gaps = unlistedRows(listed, books, parseFixtureCsv(ours), base());
       const rows = [...listed, ...gaps];
       const pages = new Map(), fresh = new Set();
@@ -90,6 +108,7 @@ export function createFeed({ base, getJson, getText, getHtml, loadIdentity, now 
       const matches = rows.filter((m) => !gaps.includes(m) || keepGapRow(m, pages.get(m)?.live)).map((m) => {
         const prior = priorById.get(String(m.id));
         const { url, ...pub } = pages.has(m) ? buildMatch(m, pages.get(m).live, pages.get(m).card, prior) : m;
+        if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
         if (stale.has(m)) pub.stale = true;
         return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching
       });

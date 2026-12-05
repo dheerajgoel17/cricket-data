@@ -26,6 +26,16 @@ env:
   FEEDG_RELAY_KEY: ${{ secrets.FEEDG_RELAY_KEY }}
   FEEDG_RELAY_ALT: ${{ secrets.FEEDG_RELAY_ALT }}
   FEEDG_RELAY_ALT_KEY: ${{ secrets.FEEDG_RELAY_ALT_KEY }}
+  FEEDG_NAME: ${{ secrets.FEEDG_NAME }}
+  FEEDG_API: ${{ secrets.FEEDG_API }}
+  FEEDF_NAME: ${{ secrets.FEEDF_NAME }}
+  FEEDF_API: ${{ secrets.FEEDF_API }}
+  FEEDF_PREMIUM: ${{ secrets.FEEDF_PREMIUM }}
+  FEEDF_TENANT: ${{ secrets.FEEDF_TENANT }}
+  FEEDL_WS: ${{ secrets.FEEDL_WS }}
+  FEEDL_SITE: ${{ secrets.FEEDL_SITE }}
+  FEEDL_NAME: ${{ secrets.FEEDL_NAME }}
+  FEEDL_SOURCE: ${{ secrets.FEEDL_SOURCE }}
   INPLAY_LOG: ${{ vars.INPLAY_LOG }}
   SITE_URL: ${{ vars.SITE_URL }}
   DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
@@ -60,7 +70,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install -e .
+        run: pip install -e . "curl_cffi>=0.17" "websocket-client>=1.8"
       - name: The other books' live lines
         continue-on-error: true
         run: python scripts/inplay_extra.py data/fixtures/upcoming.csv > "$RUNNER_TEMP/inplay-extra.json"

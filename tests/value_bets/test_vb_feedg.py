@@ -7,6 +7,19 @@ import pytest
 
 from value_bets import booklines, pipeline
 from value_bets.adapters import feedg
+from value_bets.util import parse_ts
+
+
+def test_live_session_quotes_keep_the_verified_side_and_skip_suspended_markets():
+    names = ["45 Over Runs PAK U19", "Fall Of 5th Wkt Runs PAK U19", "17th Over Runs PAK U19",
+             "Huzaifa Ahsan Runs", "20 Over Runs PAK", "Match Odds", "20 Over Runs ENG U19"]
+    catalogue = [{"name": name, "market_id": str(i), "fancy_type": "RUN"} for i, name in enumerate(names)]
+    quote = {"status": "1", "active_rate": "1", "back_price": "114", "back_rate": "90", "lay_price": "113", "lay_rate": "110"}
+    odds = {str(i): dict(quote, ball_running="1" if i == 6 else "0") for i in range(len(names))}
+    rows = feedg.live_lines(catalogue, odds, ("Pakistan U19", "England U19"), "Test Book")
+    assert {r.get("market") or r.get("player") for r in rows} == {
+        "Pakistan U19 45 Over Runs", "Pakistan U19 Runs at Fall of Wicket 5", "Pakistan U19 Runs in Over 17", "Huzaifa Ahsan"}
+    assert [(r["line"], r["over"], r["under"]) for r in rows[:2]] == [(113.5, 1.9, None), (112.5, None, 1.909)]
 
 FIX = Path(__file__).parent / "fixtures"
 STAMP = "2026-10-28T10:00:00Z"
@@ -121,6 +134,15 @@ def test_a_run_reads_the_list_then_each_upcoming_cricket_match_with_a_catalogue_
     assert body.count("market_ids[]=") == 22 and "9.226102812490004" in body  # the 22 run markets of this match (the 4 odd/even ones are not asked for), in one call
     assert raw["books"]["Test Book"]["events"] == 1 and raw["books"]["Test Book"]["fancy"] == len(raw["fancy"]) > 0 and rows
     assert {f["source"] for f in raw["fancy"]} == {"feedg_f"}
+
+
+def test_live_reader_uses_only_the_sources_started_events(env, monkeypatch):
+    calls = serve(monkeypatch)
+    matches = feedg.live_matches(parse_ts(STAMP))
+    assert any(url.endswith("/api/guest/event/36224253") for _, url, _ in calls)
+    assert not any(url.endswith("/api/guest/event/36224613") for _, url, _ in calls)
+    assert len(matches) == 1 and matches[0]["home"] == "South Africa"
+    assert matches[0]["lines"]
 
 
 def test_an_http_error_ends_the_run_for_the_book_with_nothing_read(env, monkeypatch):
