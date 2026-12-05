@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-05T03:45:51Z",
+ "generated_at_utc": "2026-12-05T04:46:49Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -277,8 +277,8 @@
    "hits": 15,
    "played": 20,
    "window": 20,
-   "chance": 0.6583,
-   "edge": 0.2836,
+   "chance": 0.6586,
+   "edge": 0.2842,
    "edge_pct": 28.4,
    "bat_first": false
   },
