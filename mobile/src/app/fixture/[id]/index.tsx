@@ -186,7 +186,7 @@ export default function FixturePage() {
                     </HScroll>
                   ) : null}
                   {unlinked.length ? (
-                    <View style={styles.pad}>
+                    <View>
                       {unlinked.map((m: any, i: number) => <LiveMarketRow key={`${m.player}-${m.line}`} m={m} sides={[f.a, f.b]} separated={i > 0} />)}
                     </View>
                   ) : null}
