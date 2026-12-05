@@ -31,7 +31,7 @@ TEST_SESSION_KEYS = frozenset({
 def needs_test_session_scope(row: dict) -> bool:
     """True when a Test fancy row is a side session / innings-runs market with no innings yet."""
     return (
-        row.get("fmt") == "Test"
+        row.get("fmt") in ("Test", "FC")
         and not row.get("inn")
         and row.get("key") in TEST_SESSION_KEYS
         and bool(row.get("team") or (row.get("key") or "").startswith("overs_"))

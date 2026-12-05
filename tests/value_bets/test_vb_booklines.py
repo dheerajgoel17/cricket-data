@@ -586,3 +586,14 @@ def test_a_fancy_line_move_is_tracked_and_moves_go_with_their_match():
     assert (m["t"], m["key"], m["team"], m["open"], m["line"]) == ("fancy", "team_total_fours", "Perth", 4.5, 5.5)
     gone = dt.datetime(2026, 10, 29, tzinfo=dt.timezone.utc)
     assert track_moves(_book(16.5), {"moves": [m]}, gone) == []
+
+
+def test_a_scheduled_first_class_match_is_filed_as_first_class_never_as_a_test():
+    from value_bets.booklines import label_first_class
+    fixtures = [{"team_a": "Mumbai", "team_b": "Delhi", "start_utc": "2026-12-05T04:00:00Z", "format": "FC", "gender": "male"},
+                {"team_a": "India", "team_b": "Australia", "start_utc": "2026-12-05T04:00:00Z", "format": "Test", "gender": "male"}]
+    mine = row(fmt="MULTI", match="Mumbai vs Delhi", competition="Ranji Trophy", start_utc="2026-12-06T04:00:00Z")  # re-listed on day 2
+    test = row(fmt="MULTI", match="India vs Australia", competition="Test", start_utc="2026-12-05T04:00:00Z", event_key="e2")
+    book = book_lines([mine, test], "2026-12-04T10:00:00Z")
+    assert label_first_class(book, fixtures) >= 1
+    assert {x["match"]: x["fmt"] for x in book["lines"]} == {"Mumbai vs Delhi": "FC", "India vs Australia": "Test"}

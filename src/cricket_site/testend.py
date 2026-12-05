@@ -56,7 +56,7 @@ def ended(root: Path, now: datetime) -> list[tuple[str, datetime, datetime]]:
                 d = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            if not isinstance(d, dict) or not any(x.get("fmt") == "Test" for x in d.get("lines") or [] if isinstance(x, dict)):
+            if not isinstance(d, dict) or not any(x.get("fmt") in ("Test", "FC") for x in d.get("lines") or [] if isinstance(x, dict)):
                 continue
             end, start = end_of(d), parse(d.get("start_utc"))
             if end and start:
