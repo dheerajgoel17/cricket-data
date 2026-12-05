@@ -1,4 +1,24 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-05T09:15:31.330000+00:00",
+      "id": "x:2129142262848516343",
+      "image": "",
+      "kwargs": {
+        "avatar": "",
+        "parent_id": "",
+        "posted_at": "2026-12-05T09:14:15+00:00",
+        "source": "telegram",
+        "url": "https://t.me/enaamthecricketanalyst/10346"
+      },
+      "last_try_at": "2026-12-05T09:20:59.681764+00:00",
+      "photo_url": "",
+      "text": "PERTH 120 UNDERS\nHALF STAKE\n\nCan't see them getting 50 for the last 4 wkts here!!",
+      "tipster_key": "x_iamenaam",
+      "tries": 2,
+      "why": "rules read entry, the models read chatter (one reader; the other is resting)"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-05T08:06:04.242417+00:00",
@@ -60,22 +80,23 @@
     "tg:enaamthecricketanalyst:10329": "x:2128901291665764491",
     "tg:enaamthecricketanalyst:10336": "x:2129084793174577194",
     "tg:enaamthecricketanalyst:10343": "x:2129124690690220186",
-    "tg:enaamthecricketanalyst:10344": "x:2129135943466807390"
+    "tg:enaamthecricketanalyst:10344": "x:2129135943466807390",
+    "tg:enaamthecricketanalyst:10346": "x:2129142262848516343"
   },
   "tg": {
     "-1002046338074": 4266,
-    "-1004410773188": 1065,
+    "-1004410773188": 1066,
     "-1004459104170": 563,
     "Rockingbets0105": 2778,
     "ValueBets_28": 4182,
-    "enaamthecricketanalyst": 10345
+    "enaamthecricketanalyst": 10347
   },
   "x": {
     "CricketRahul7": 2129138060139077971,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
     "TradeCric": 2129133361373520226,
-    "iamenaam": 2129135943466807390,
+    "iamenaam": 2129142262848516343,
     "kad75263": 2128098162082787725
   }
 }
