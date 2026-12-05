@@ -58,5 +58,25 @@
   "edge": 0.0992,
   "start_utc": "2026-12-07T11:30:00Z",
   "alerted_at": "2026-12-05T02:03:04.769619+00:00"
+ },
+ "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_milestone||Beth Mooney 50+ no|49.5|under": {
+  "edge": 0.0715,
+  "start_utc": "2026-12-05T08:20:00Z",
+  "alerted_at": "2026-12-05T08:15:46.892126+00:00"
+ },
+ "female|Perth Scorchers Women|Sydney Sixers Women|2026-12-05|batter_runs||BL Mooney under 30.5|30.5|under": {
+  "edge": 0.0584,
+  "start_utc": "2026-12-05T08:20:00Z",
+  "alerted_at": "2026-12-05T08:15:46.892126+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|bowler_wickets||Tanvir Islam over 1.5|1.5|over": {
+  "edge": 0.1051,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-05T08:15:46.892126+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|bowler_wickets||Mustafizur Rahman over 1.5|1.5|over": {
+  "edge": 0.0845,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-05T08:15:46.892126+00:00"
  }
 }
