@@ -354,7 +354,15 @@ def fetch(fetched_at: str):
 
 
 def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
-    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, report, verified_live
+    from ..inplay_extra import (
+        BUDGET_SECS,
+        MAX_EVENTS,
+        MAX_LINES,
+        fixture_kickoff,
+        report,
+        schedule_row,
+        verified_live,
+    )
 
     live = schedule is not None
     s = settings()
@@ -408,7 +416,7 @@ def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
                         lines.extend(live_session(market.get("marketType") or "", sides, s["NAME"], over, under))
                 if lines:
                     matches.append({"home": sides[0], "away": sides[1], "league": ev["common"]["competition"],
-                                    "kickoff": ev["common"]["start_utc"], "lines": lines[:MAX_LINES]})
+                                    "kickoff": fixture_kickoff(schedule_row(schedule, now, *sides, parse_ts(ev["common"]["start_utc"])), ev["common"]["start_utc"]), "lines": lines[:MAX_LINES]})
                 continue
             r, fx, left = parse_fancy(j.get("data"), ev, fetched_at)
             rows += r; fancy += fx; info["left_out"].update(left)

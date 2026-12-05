@@ -222,3 +222,16 @@ def test_started_match_is_found_under_the_books_other_name_for_a_side():
     assert verified_live([row], now, "New South Wales Blues", "Western Australia", start)
     assert not verified_live([row], now, "New South Wales Blues W", "Western Australia W", start)
     assert not verified_live([row], now, "New South Wales Blues", "Victoria", start)
+
+
+def test_a_first_class_match_relisted_each_day_is_ours_and_keeps_our_start():
+    from value_bets.inplay_extra import fixture_kickoff, schedule_row
+
+    now = dt.datetime(2026, 12, 5, 6, tzinfo=dt.timezone.utc)
+    row = {"team_a": "South Australia", "team_b": "Tasmania", "status": "Live", "start_utc": "2026-12-03T00:00Z", "format": "FC", "series": "Sheffield Shield", "gender": "male"}
+    day3 = dt.datetime(2026, 12, 5, 0, tzinfo=dt.timezone.utc)
+    got = schedule_row([row], now, "South Australia Redbacks", "Tasmanian Tigers", day3)
+    assert got is row and fixture_kickoff(got, "2026-12-05T00:00:00Z") == "2026-12-03T00:00:00Z"
+    # another hour of the day is another match, and a one-day match is never re-dated
+    assert schedule_row([row], now, "South Australia", "Tasmania", day3 + dt.timedelta(hours=4)) is None
+    assert schedule_row([{**row, "format": "T20"}], now, "South Australia", "Tasmania", day3) is None

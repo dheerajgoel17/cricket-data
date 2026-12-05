@@ -77,10 +77,23 @@ def schedule_row(schedule: list[dict], now: dt.datetime, home: str, away: str, k
         if pair != theirs or sides.match_gender(fixture["team_a"], fixture["team_b"], fixture.get("series"), hint) != gender:
             continue
         start = parse_ts(fixture.get("start_utc"))
-        window = dt.timedelta(days=6 if fixture.get("format") in ("FC", "Test") else 1)
-        if start and dt.timedelta(0) <= now - start <= window and abs(start - kickoff) <= dt.timedelta(minutes=90):
+        multi = fixture.get("format") in ("FC", "Test")
+        window = dt.timedelta(days=6 if multi else 1)
+        if not start or not dt.timedelta(0) <= now - start <= window:
+            continue
+        apart = kickoff - start
+        if multi and apart > dt.timedelta(0):  # a book lists a first-class match afresh each day, at that day's start: compare the time of day
+            apart -= dt.timedelta(days=round(apart / dt.timedelta(days=1)))
+        if abs(apart) <= dt.timedelta(minutes=90):
             hits.append(fixture)
     return hits[0] if len(hits) == 1 else None
+
+
+def fixture_kickoff(fixture: dict | None, listed: str) -> str:
+    """The start a live match's lines are filed under: our fixture's own when it is a multi-day match (the book's is only today's), else the book's."""
+    if fixture and fixture.get("format") in ("FC", "Test") and (start := parse_ts(fixture.get("start_utc"))):
+        return iso(start)
+    return listed
 
 
 def verified_live(schedule: list[dict], now: dt.datetime, home: str, away: str, kickoff: dt.datetime) -> bool:

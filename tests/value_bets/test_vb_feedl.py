@@ -75,11 +75,12 @@ def test_live_markets_take_the_names_the_engine_reads():
         mkt("Huzaifa Ahsan Total Runs 2 Way", "x", [("Over ", 1.8, 45.5), ("Under ", 1.9, 45.5)], base=45.5),
         mkt("Pakistan U19 Total Runs", "x", [("Over ", 1.8, 270.5), ("Under ", 1.9, 270.5)], base=270.5),
         mkt("30th Over, Pakistan U19 - Total Runs", "x", [("Over ", 1.8, 5.5), ("Under ", 1.9, 5.5)], base=5.5),
+        mkt("2nd Innings, 53rd Over, England U19 - Total Runs", "x", [("Over ", 1.8, 2.5), ("Under ", 1.9, 2.5)], base=2.5),
     ]
     teams = ("Pakistan U19", "England U19")
     got = feedl.live_lines(markets, "Test Book", teams, limited=True)
     assert [(g["kind"], g.get("player") or g.get("team") or g.get("market"), g.get("inn")) for g in got] == [
-        ("player_runs", "Huzaifa Ahsan", None), ("team_runs", "Pakistan U19", 1), ("ou", "Pakistan U19 Runs in Over 30", None)]
+        ("player_runs", "Huzaifa Ahsan", None), ("team_runs", "Pakistan U19", 1), ("ou", "Pakistan U19 Runs in Over 30", None), ("ou", "England U19 Runs in Over 53 2nd Innings", None)]
     # a match that may have two innings a side: the total does not say which, so it is not filed as an innings total
     assert feedl.live_lines(markets, "Test Book", teams)[1]["kind"] == "ou"
 

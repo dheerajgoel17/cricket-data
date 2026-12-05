@@ -306,7 +306,7 @@ class Swarm:
 
 LIVE_BATTER = re.compile(r"^(?P<p>.+?) Total Runs 2[- ]Way$", re.I)
 LIVE_SIDE_TOTAL = re.compile(r"^(?P<team>.+?) Total Runs$", re.I)
-LIVE_OVER = re.compile(r"^(?P<n>\d+)(?:st|nd|rd|th) Over, (?P<team>.+?) - Total Runs$|^(?P<team2>.+?) (?P<n2>\d+)(?:st|nd|rd|th) Over Total Runs$", re.I)
+LIVE_OVER = re.compile(r"^(?:(?P<inn>1st|2nd) Innings, )?(?P<n>\d+)(?:st|nd|rd|th) Over, (?P<team>.+?) - Total Runs$|^(?P<team2>.+?) (?P<n2>\d+)(?:st|nd|rd|th) Over Total Runs$", re.I)
 
 
 def _live_ou(name: str, line: float, prices: dict, book: str, teams: tuple, limited: bool) -> dict:
@@ -318,7 +318,7 @@ def _live_ou(name: str, line: float, prices: dict, book: str, teams: tuple, limi
     if (m := LIVE_BATTER.match(name)) and m["p"].casefold() not in side:
         return _ou("player_runs", line, prices, book, player=m["p"])
     if (m := LIVE_OVER.match(name)) and (team := side.get((m["team"] or m["team2"]).casefold())):
-        return _ou("ou", line, prices, book, market=f"{team} Runs in Over {m['n'] or m['n2']}")
+        return _ou("ou", line, prices, book, market=f"{team} Runs in Over {m['n'] or m['n2']}" + (f" {m['inn']} Innings" if m["inn"] else ""))
     if limited and (m := LIVE_SIDE_TOTAL.match(name)) and (team := side.get(m["team"].casefold())):
         return _ou("team_runs", line, prices, book, team=team, inn=1)
     return _ou("ou", line, prices, book, market=name)
@@ -353,7 +353,15 @@ def fetch(fetched_at: str):
 
 
 def _fetch(fetched_at: str, *, live: bool = False, wanted=None, schedule=None):
-    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, report, schedule_row, wanted_first
+    from ..inplay_extra import (
+        BUDGET_SECS,
+        MAX_EVENTS,
+        MAX_LINES,
+        fixture_kickoff,
+        report,
+        schedule_row,
+        wanted_first,
+    )
 
     s = settings()
     if not s:
@@ -425,7 +433,7 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None, schedule=None):
                 fixture = schedule_row(schedule or [], now, home, away, parse_ts(start))
                 lines = live_lines(markets, s["NAME"], (home, away), bool(fixture) and fixture.get("format") not in ("FC", "Test"))
                 if lines:
-                    matches.append({"home": home, "away": away, "league": "", "kickoff": start, "lines": lines[:MAX_LINES]})
+                    matches.append({"home": home, "away": away, "league": "", "kickoff": fixture_kickoff(fixture, start), "lines": lines[:MAX_LINES]})
                 continue
             r, fx, cat, lo = parse_markets(markets, common)
             rows += r
