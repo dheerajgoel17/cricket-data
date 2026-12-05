@@ -351,7 +351,7 @@ def fetch(fetched_at: str):
 
 
 def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
-    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, verified_live
+    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, report, verified_live
 
     live = schedule is not None
     s = settings()
@@ -367,10 +367,12 @@ def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
     names = pace.get(f"{s['API']}/exchange/v2/dashboard/getEventNames")
     menu = menu_index(pace.get(f"{s['API']}/exchange/v2/dashboard/loadPlayerMenu"))
     stubs = []
+    listed = 0
     for c in ((names.get("data") or {}).get("children") or []):
         st = event_start(c.get("eventDateTime"))
         if c.get("eventTypeId") != CRICKET or not st or c.get("eventId") not in menu:
             continue
+        listed += 1
         ev = _event(c, menu[c["eventId"]], fetched_at)
         if not ev:
             continue
@@ -420,6 +422,8 @@ def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
             break
         info["events"] += 1
     info["rows"], info["fancy"] = len(rows), len(fancy)
+    if live:
+        report("feedf", listed, len(stubs), len(matches), info.get("stopped"))
     if not rows and not fancy and not matches and errors:
         raise errors[-1]
     if live:

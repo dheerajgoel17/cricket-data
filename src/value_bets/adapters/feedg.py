@@ -313,7 +313,7 @@ def live_matches(now: dt.datetime, wanted=None) -> list[dict]:
 
 
 def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
-    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, wanted_first
+    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, report, wanted_first
 
     s = settings()
     if not s:
@@ -328,7 +328,8 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
     rows, fancy, errors, matches = [], [], [], []
     listing = pace.get(f"{s['API']}/api/guest/event_list")
     stubs = []
-    for e in (listing.get("data") or {}).get("events") or []:
+    events = (listing.get("data") or {}).get("events") or []
+    for e in events:
         st = start_of(e.get("open_date"))
         if e.get("event_type_id") != CRICKET or not e.get("fancy_active") or not st:
             continue
@@ -378,6 +379,8 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
         info["events"] += 1
         info["left_out"].update(left)
     info["rows"], info["fancy"] = len(rows), len(fancy)
+    if live:
+        report("feedg", sum(e.get("event_type_id") == CRICKET for e in events), len(stubs), len(matches), info.get("stopped"))
     if not rows and not fancy and not matches and errors:
         raise errors[-1]
     return rows, {"matches": matches} if live else {"books": {s["NAME"]: {**info, "left_out": dict(info["left_out"])}}, "fancy": fancy}

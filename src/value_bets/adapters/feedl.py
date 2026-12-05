@@ -333,7 +333,7 @@ def fetch(fetched_at: str):
 
 
 def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
-    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, wanted_first
+    from ..inplay_extra import BUDGET_SECS, MAX_EVENTS, MAX_LINES, report, wanted_first
 
     s = settings()
     if not s:
@@ -360,6 +360,7 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
             "where": {"sport": {"id": CRICKET}},
         })
         games = _walk_games(listing)
+        listed = len(games)
         games = [
             g for g in games
             if (g.get("markets_count") or 0) >= (1 if live else 3) and g.get("start_ts")
@@ -415,6 +416,7 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
             info["fancy"] += len(fx)
 
     if live:
+        report("feedl", listed, len(games), len(matches), info.get("stopped"))
         return [], {"matches": matches}
     return rows, {
         "books": {s["NAME"]: {**info, "left_out": dict(left), "catalogue": len(catalogue)}},
