@@ -1,4 +1,24 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-05T10:56:05.111090+00:00",
+      "id": "tg:-1004410773188:1068",
+      "image": "",
+      "kwargs": {
+        "avatar": "https://fgqcuvtpguuoxgwcgqyw.supabase.co/storage/v1/object/public/avatars/tipsters/x_the_cricket_edge.jpg",
+        "parent_id": "tg:-1004410773188:1065",
+        "posted_at": "2026-12-05T10:56:12+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-05T10:56:05.111090+00:00",
+      "photo_url": "",
+      "text": "TOOK EXIT AT 23P",
+      "tipster_key": "x_the_cricket_edge",
+      "tries": 1,
+      "why": "the models close a different entry than the reply points at"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-05T08:06:04.242417+00:00",
@@ -83,7 +103,7 @@
   },
   "tg": {
     "-1002046338074": 4266,
-    "-1004410773188": 1067,
+    "-1004410773188": 1068,
     "-1004459104170": 563,
     "Rockingbets0105": 2778,
     "ValueBets_28": 4182,
