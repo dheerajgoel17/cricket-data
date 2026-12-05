@@ -1,0 +1,101 @@
+"""Saved in-play lines: they only grow, and are graded from the scorecard with hand-computed numbers."""
+import json
+from datetime import datetime, timezone
+
+from value_bets import inplay_archive as ia
+
+SCHEDULE = [{"start_utc": "2026-12-05T04:00Z", "team_a": "Northland", "team_b": "Southland", "format": "T20", "gender": "male"}]
+
+
+def snapshot(lines, at="2026-12-05T05:00:00Z"):
+    return {"asOf": at, "matches": [{"home": "Northland", "away": "Southland", "kickoff": "2026-12-05T04:10:00Z", "league": "Cup", "lines": lines}]}
+
+
+def over_line(line=6.5, over=1.8, under=1.9, **extra):
+    return {"book": "b1", "kind": "market", "market": "Northland Runs in Over 2", "line": line, "over": over, "under": under, **extra}
+
+
+def test_markets_are_read_by_name():
+    parse = ia.parse_market
+    assert parse(over_line())["stat"] == "over_runs" and parse(over_line())["n"] == 2
+    assert parse({"kind": "pick", "market": "3rd Over, Northland - Total Runs Odd/Even"})["stat"] == "over_odd_even"
+    assert parse({"kind": "market", "market": "Northland Runs at Fall of 2nd Wicket"})["stat"] == "fow"
+    assert parse({"kind": "market", "market": "Northland 6 Overs Runs"})["stat"] == "session"
+    assert parse({"kind": "pick", "market": "Northland 1st Wicket Dismissal Method"}) is None
+    assert parse({"kind": "ou", "market": "Northland Over 3 Delivery 2 Runs"}) is None
+    for market, stat, n, inn in (("Northland Runs In Over 36 1st innings", "over_runs", 36, 1), ("Northland Runs At Fall Of Wicket 3 2nd innings", "fow", 3, 2),
+                                 ("Northland Overs 0-20 Runs 2nd innings", "session", 20, 2), ("Northland First 10 Overs Runs", "session", 10, 0),
+                                 ("1st Innings, Northland Total Runs", "innings", 0, 1), ("Northland Runs In Over 2 odd or even", "over_odd_even", 2, 0)):
+        got = parse({"kind": "ou", "market": market})
+        assert (got["stat"], got["team"], got["n"], got["inn"]) == (stat, "Northland", n, inn), market
+    assert ia.line_key(over_line()) != ia.line_key(over_line(under=None)) != ia.line_key(over_line(over=None))
+
+
+def test_records_only_grow_and_keep_the_first_quote(tmp_path):
+    assert ia.save(tmp_path, snapshot([over_line()]), SCHEDULE)
+    [path] = tmp_path.glob("2026-12/*.json")
+    assert ia.save(tmp_path, snapshot([over_line()], "2026-12-05T06:00:00Z"), SCHEDULE) == []  # unchanged: no rewrite
+    ia.save(tmp_path, snapshot([over_line(7.5, 2.1, 1.65)], "2026-12-05T07:00:00Z"), SCHEDULE)
+    ia.save(tmp_path, snapshot([{"book": "b1", "kind": "player_runs", "player": "A Bat", "market": "A Bat Total Runs", "line": 20.5, "over": 1.8}], "2026-12-05T08:00:00Z"), SCHEDULE)
+    doc = json.loads(path.read_text())
+    assert len(doc["lines"]) == 2  # the market that left the snapshot stays
+    kept = next(x for x in doc["lines"] if x["kind"] == "market")
+    assert (kept["line"], kept["opened"]["line"], kept["opened"]["at"]) == (7.5, 6.5, "2026-12-05T05:00:00Z")
+
+
+def test_session_over_fall_and_odd_even_values():
+    match = {"team_a": "Northland", "team_b": "Southland", "result": "win",
+             "players": [{"player": "A Bat", "runs": "31", "balls": "20"}, {"player": "B Sat", "runs": "", "balls": "0"}]}
+    card = {"fmt": 0, "bpo": 6, "overs": 20, "dls": 0, "res": 0, "winner": "Southland", "innings": [{"team": "Northland", "runs": 40, "wkts": 10, "balls": 18, "ov": [4, 15, 40], "fow": [9, 30]},
+                                                               {"team": "Southland", "runs": 41, "wkts": 0, "balls": 12}]}
+
+    def value(market, line=None, kind="market", player=None):
+        spec = ia.parse_market({"kind": kind, "market": market, "player": player})
+        return ia.value_of(spec, match, card, line, False)
+
+    assert value("Northland Runs in Over 2") == (11, False)  # 15 - 4
+    assert value("Northland Runs in Over 4") == (None, False)  # never completed
+    assert value("2nd Over, Northland - Total Runs Odd/Even", kind="pick") == (11, False)
+    assert value("Northland Runs at Fall of 2nd Wicket") == (30, False)
+    assert value("Northland 3 Overs Runs") == (40, False)
+    assert value("x", kind="player_runs", player="A Bat") == (31, False)
+    assert value("x", kind="player_runs", player="B Sat") == (None, True)  # named, never batted
+    assert value("x", kind="player_runs", player="C Who") == (None, False)
+
+
+def test_verdicts():
+    assert ia.verdict_of(over_line(10.5), 11) == {"result": 11, "verdict": "over"}
+    assert ia.verdict_of(over_line(11), 11)["verdict"] == "push"
+    pick = {"kind": "pick", "outcomes": [{"label": "Odd", "price": 1.9}, {"label": "Even", "price": 1.9}]}
+    odd = {**pick, "market": "Northland Runs In Over 2 odd or even"}
+    assert ia.verdict_of(odd, 11)["verdict"] == "Odd"
+    fifty = {"kind": "pick", "market": "A Bat To Score 50", "outcomes": [{"label": "Yes", "price": 3.0}, {"label": "No", "price": 1.3}]}
+    assert ia.verdict_of(fifty, 50)["verdict"] == "Yes" and ia.verdict_of(fifty, 49)["verdict"] == "No"
+
+
+def test_graded_from_the_data_and_summarised(tmp_path, monkeypatch):
+    root = tmp_path / "inplay"
+    ia.save(root, snapshot([over_line(10.5, 1.9, 1.85)]), SCHEDULE)
+    match = {"match_id": "m1", "date": "2026-12-05", "team_a": "Northland", "team_b": "Southland", "gender": "male", "result": "win", "players": []}
+
+    class Empty:
+        def __init__(self, root):
+            pass
+
+        def read(self, kind, month):
+            return []
+
+    monkeypatch.setattr(ia, "Store", Empty)
+    monkeypatch.setattr(ia, "pending_provisional", lambda store: [match])
+    monkeypatch.setattr(ia, "_scorecard", lambda m, balls, base: {"fmt": 0, "bpo": 6, "innings": [{"team": "Northland", "runs": 15, "wkts": 0, "balls": 12, "ov": [4, 15]}]})
+    now = datetime(2026, 12, 6, tzinfo=timezone.utc)
+    monkeypatch.setattr(ia, "pending_provisional", lambda store: [{**match, "result": ""}])
+    assert ia.grade(root, tmp_path, None, now) == 0  # still on
+    monkeypatch.setattr(ia, "pending_provisional", lambda store: [match])
+    assert ia.grade(root, tmp_path, None, now) == 1
+    assert ia.grade(root, tmp_path, None, now) == 0  # graded once
+    record = json.loads(next(root.glob("*/*.json")).read_text())["lines"][0]
+    assert (record["result"], record["verdict"]) == (11, "over")
+    assert ia.save(root, snapshot([over_line(14.5)], "2026-12-05T09:00:00Z"), SCHEDULE) == []  # a graded record never changes
+    cells = ia.summarise(root)["over_runs"]
+    assert cells["over"]["1.8-2.0"] == {"n": 1, "hit": 1} and cells["under"]["1.8-2.0"] == {"n": 1, "hit": 0}

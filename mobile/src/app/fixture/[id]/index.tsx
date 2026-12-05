@@ -24,7 +24,7 @@ import { dayLabel, localTime, seriesName } from "@/lib/format";
 import { MAX_ROWS } from "@/lib/hot";
 import { fancyMarketPath, goBack, groundPath, push } from "@/lib/nav";
 import { linesQuery, liveQuery } from "@/lib/queries";
-import { useFixtureBooks } from "@/lib/archive";
+import { useFixtureBooks, useSavedInplay } from "@/lib/archive";
 import { fixtureState, fixtureStart, liveMatchFor, type RailItem } from "@/lib/rail";
 import { useHotView } from "@/lib/use-hot";
 import { useNow } from "@/lib/use-now";
@@ -44,7 +44,8 @@ import { useScreenInsets } from "@/ui/insets";
 import { MatchAccordions, ScorecardCard } from "@/ui/live-board";
 import { MatchFancy } from "@/ui/match-fancy";
 import { LiveMarketRow } from "@/ui/live-market-row";
-import { unlinkedBatters } from "@cricket/engine/inplay-lines.js";
+import { liveRows, unlinkedBatters } from "@cricket/engine/inplay-lines.js";
+import { SavedInplay } from "@/ui/saved-inplay";
 import { TeamBadge } from "@/ui/team-badge";
 import { INNINGS_BALLS } from "@site/lib/scorecard-names";
 import { MatchHeader, MatchInfoRow } from "@/ui/match-header";
@@ -72,8 +73,9 @@ export default function FixturePage() {
   // the schedule's row and the live book file while the match is on or to come; a finished match the feed has let go is read from its permanent archive file
   const { fx: f, doc, archived, isLoading: fxLoading } = useFixtureBooks(id);
   const item: RailItem | null = f ? { fixture: f, state: fixtureState(f, liveForFixture(live.data, f)?.status, now), live: liveMatchFor(live.data, doc, f), noProps: false } : null;
+  const saved = useSavedInplay(f?.id ?? id);
   const books = useMemo(() => (f ? fixtureBooks(doc, f) : { props: false, fancy: false }), [doc, f]);
-  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && unlinkedBatters(doc, f).length > 0) : k === "fancy" ? books.fancy || (!!f && f.status !== "Completed") : true)), [books, doc, f]);
+  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && unlinkedBatters(doc, f).length > 0) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : true)), [books, doc, f, saved]);
   const [tabAsked, setTab] = useState<string | undefined>(tabParam);
   useEffect(() => { setTab(tabParam); }, [id, tabParam]);
   const tab = tabs.some(([k]) => k === tabAsked) ? tabAsked! : tabs[0][0];
@@ -206,7 +208,10 @@ export default function FixturePage() {
                   )}
                 </>
               ) : tab === "fancy" ? (
-                <View style={[styles.pad, { paddingTop: 0 }]}><MatchFancy key={`${f.id}`} fx={f} teams={known} fmt={fmt} doc={doc} mode="list" /></View>
+                <>
+                  <View style={[styles.pad, { paddingTop: 0 }]}><MatchFancy key={`${f.id}`} fx={f} teams={known} fmt={fmt} doc={doc} mode="list" /></View>
+                  {liveRows(doc.data, f).length ? null : <SavedInplay key={`saved-${f.id}`} doc={saved} sides={[f.a, f.b]} />}
+                </>
               ) : tab === "toss" ? (
                 <Toss key={f.id} fx={f} doc={doc} />
               ) : tab === "oddeven" ? (

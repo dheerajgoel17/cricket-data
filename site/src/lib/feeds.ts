@@ -43,11 +43,22 @@ export async function loadRail(): Promise<any | null> {
   try { const r = await fetch(`${CONFIG}/home_rail.json`, { cache: "no-cache", signal: ctl.signal }); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(t); }
 }
 
-/** One match's permanent archive file (every line the books priced for it, never deleted), by fixture id; null if there is none. */
-export async function loadArchive(id: string): Promise<any | null> {
+const INPLAY = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/inplay";
+
+/** One match's saved in-play lines with their grades (kept and graded by the pipeline), by fixture id; null if there are none. */
+export async function loadSavedInplay(id: string): Promise<any | null> {
+  return matchFile(INPLAY, id);
+}
+
+async function matchFile(base: string, id: string): Promise<any | null> {
   if (!isFixtureId(id)) return null;
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
-  try { const r = await fetch(`${ARCHIVE}/${id.slice(0, 7)}/${id}.json`, { signal: ctl.signal }); const d = r.ok ? await r.json() : null; return d?.id === id ? d : null; } catch { return null; } finally { clearTimeout(t); }
+  try { const r = await fetch(`${base}/${id.slice(0, 7)}/${id}.json`, { signal: ctl.signal }); const d = r.ok ? await r.json() : null; return d?.id === id ? d : null; } catch { return null; } finally { clearTimeout(t); }
+}
+
+/** One match's permanent archive file (every line the books priced for it, never deleted), by fixture id; null if there is none. */
+export async function loadArchive(id: string): Promise<any | null> {
+  return matchFile(ARCHIVE, id);
 }
 
 export async function loadProps(): Promise<{ snap: any | null; live: boolean }> {

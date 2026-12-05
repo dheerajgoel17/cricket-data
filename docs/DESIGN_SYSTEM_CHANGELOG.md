@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-05 — In-play results on a match
+- **Path:** `site/src/components/app/saved-inplay.tsx`, `mobile/src/ui/saved-inplay.tsx`; `CompactFancyItem` / `OverviewRow`
+- **Change:** No new variant. A row with `outcome` shows the existing `StatusLabel` (hit / void / muted) where the bars would be, and no edge.
+- **Callers:** The Match Fancy tab of a fixture with no live lines, web and app.
+
 ### 2026-12-05 — Suspended in-play lines
 
 `InPlayBadge` (web and app) takes `held`: the existing `StatusLabel` session tone reading "Suspended", on prop, fancy and live market rows whose line no book offers right now. No new tone or surface.
