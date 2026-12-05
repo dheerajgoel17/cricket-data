@@ -1,119 +1,24 @@
 {
-  "held_dropped": [
+  "held": [
     {
-      "first_held_at": "2026-12-05T08:06:04.242417+00:00",
-      "id": "x:2129124690690220186",
+      "first_held_at": "2026-12-05T16:31:59.629323+00:00",
+      "id": "x:2124502087539302717",
       "image": "",
       "kwargs": {
         "parent_id": "",
-        "posted_at": "2026-12-05T08:04:18Z",
+        "posted_at": "2026-11-22T13:55:43Z",
         "source": "twitter",
-        "url": "https://x.com/iamenaam/status/2129124690690220186"
+        "url": "https://x.com/TradeCric/status/2124502087539302717"
       },
-      "last_try_at": "2026-12-05T08:19:34.041790+00:00",
-      "photo_url": "",
-      "text": "PERTH GIRLS 164 UNDERS\n\nHALF STAKE\n\nBoth captains saying it looks a tacky pitch.\n\nHope it is.\n\nAnyways can only do YES when Kemp is batting so till then its a NO From my side\n\n#WBBLFINAL",
-      "tipster_key": "x_iamenaam",
-      "tries": 4,
-      "why": "rules read entry, the models read chatter"
-    },
-    {
-      "first_held_at": "2026-12-05T08:43:11.388314+00:00",
-      "id": "x:2129133361373520226",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-05T08:38:45Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2129133361373520226"
-      },
-      "last_try_at": "2026-12-05T08:56:43.213481+00:00",
-      "photo_url": "",
-      "text": "PS W 20 Over Runs\n\n153 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro\n\n#WBBL_Final",
+      "last_try_at": "2026-12-05T16:31:59.629323+00:00",
+      "photo_url": "https://pbs.twimg.com/media/HXu_YnGb0AArfYJ.jpg?name=orig",
+      "text": "You Beauty \ud83e\udd8b\ud83d\udc9a\n\nOne of the best days for TC Family as a whole community \ud83e\udec2\n\nPersonally this is the best day for me \u2728\ufe0f\n\nPAK A 50 Over Runs 305 Yes \u2705\ufe0f Available at https://FairWin247.pro #INDAvPAKA Got to back this value line. 4 overs 46 runs and no wickets lost. Still only 305 na you got to back that",
       "tipster_key": "tc_edge",
-      "tries": 4,
-      "why": "rules read entry, the models read chatter (one reader; the other is resting)"
-    },
-    {
-      "first_held_at": "2026-12-05T08:52:35.946951+00:00",
-      "id": "tg:enaamthecricketanalyst:10345",
-      "image": "",
-      "kwargs": {
-        "avatar": "",
-        "parent_id": "",
-        "posted_at": "2026-12-05T08:50:02+00:00",
-        "source": "telegram",
-        "url": "https://t.me/enaamthecricketanalyst/10345"
-      },
-      "last_try_at": "2026-12-05T09:05:29.977986+00:00",
-      "photo_url": "",
-      "text": "So effectively 161 YES\nHALF STAKE is the BET",
-      "tipster_key": "x_iamenaam",
-      "tries": 4,
-      "why": "rules read entry, the models read chatter"
-    },
-    {
-      "first_held_at": "2026-12-05T09:15:31.330000+00:00",
-      "id": "x:2129142262848516343",
-      "image": "",
-      "kwargs": {
-        "avatar": "",
-        "parent_id": "",
-        "posted_at": "2026-12-05T09:14:15+00:00",
-        "source": "telegram",
-        "url": "https://t.me/enaamthecricketanalyst/10346"
-      },
-      "last_try_at": "2026-12-05T09:31:40.798686+00:00",
-      "photo_url": "",
-      "text": "PERTH 120 UNDERS\nHALF STAKE\n\nCan't see them getting 50 for the last 4 wkts here!!",
-      "tipster_key": "x_iamenaam",
-      "tries": 4,
-      "why": "rules read entry, the models read chatter (one reader; the other is resting)"
-    },
-    {
-      "first_held_at": "2026-12-05T10:56:05.111090+00:00",
-      "id": "tg:-1004410773188:1068",
-      "image": "",
-      "kwargs": {
-        "avatar": "https://fgqcuvtpguuoxgwcgqyw.supabase.co/storage/v1/object/public/avatars/tipsters/x_the_cricket_edge.jpg",
-        "parent_id": "tg:-1004410773188:1065",
-        "posted_at": "2026-12-05T10:56:12+00:00",
-        "source": "telegram",
-        "url": ""
-      },
-      "last_try_at": "2026-12-05T11:08:31.496186+00:00",
-      "photo_url": "",
-      "text": "TOOK EXIT AT 23P",
-      "tipster_key": "x_the_cricket_edge",
-      "tries": 4,
-      "why": "the models close a different entry than the reply points at"
-    },
-    {
-      "first_held_at": "2026-12-05T15:22:01.647047+00:00",
-      "id": "x:2129234489134170455",
-      "image": "",
-      "kwargs": {
-        "avatar": "",
-        "parent_id": "",
-        "posted_at": "2026-12-05T15:20:44+00:00",
-        "source": "telegram",
-        "url": "https://t.me/enaamthecricketanalyst/10352"
-      },
-      "last_try_at": "2026-12-05T15:36:28.208936+00:00",
-      "photo_url": "",
-      "text": "ABU DHABI 176 YES\nHALF STAKE",
-      "tipster_key": "x_iamenaam",
-      "tries": 4,
-      "why": "rules read entry, the models read chatter"
+      "tries": 1,
+      "why": "the models disagree"
     }
   ],
   "shared_x": {
-    "tg:enaamthecricketanalyst:10314": "x:2128814103020163154",
-    "tg:enaamthecricketanalyst:10316": "x:2128822996332925003",
-    "tg:enaamthecricketanalyst:10318": "x:2128828437523792005",
-    "tg:enaamthecricketanalyst:10329": "x:2128901291665764491",
-    "tg:enaamthecricketanalyst:10336": "x:2129084793174577194",
-    "tg:enaamthecricketanalyst:10343": "x:2129124690690220186",
     "tg:enaamthecricketanalyst:10344": "x:2129135943466807390",
     "tg:enaamthecricketanalyst:10346": "x:2129142262848516343",
     "tg:enaamthecricketanalyst:10352": "x:2129234489134170455"
@@ -124,14 +29,14 @@
     "-1004459104170": 563,
     "Rockingbets0105": 2779,
     "ValueBets_28": 4182,
-    "enaamthecricketanalyst": 10360
+    "enaamthecricketanalyst": 10363
   },
   "x": {
     "CricketRahul7": 2129138060139077971,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
     "TradeCric": 2129133361373520226,
-    "iamenaam": 2129247068787187740,
-    "kad75263": 2128098162082787725
+    "iamenaam": 2129250244806496515,
+    "kad75263": 2128083735841321035
   }
 }
