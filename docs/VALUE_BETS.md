@@ -166,3 +166,17 @@ One scoring for every book: **1 per run, 20 per wicket, 10 per catch, 25 per stu
 
 ## First-class lines
 The pipeline prices any multi-day match as one kind. Before publishing, `booklines.label_first_class` files the lines of a match the schedule calls `FC` under `FC`, so they reach that fixture and never join Test numbers. Both formats scope player lines by innings and are carried across days (`MULTI_DAY`). Archive files written earlier keep their old label.
+
+## Saved in-play lines
+
+The minute job's snapshot holds a suspended or pulled market's last quotes for up to 20 hours. Once an hour `python -m value_bets.inplay_archive` files those lines under their match, in
+`value_bets/inplay/YYYY-MM/<fixture id>.json`: one record per book and market, with its first saved quote (`opened`) and its latest. Nothing is removed, and these records never enter
+`book_lines.json` or `value_bets/archive` (those are pre-match only).
+
+When the match's scorecard is in the data, a record gains `result` and `verdict` (`over`, `under`, `push`, or the winning label of a yes/no or odd/even pick) or `void`. Graded: batter runs
+and "to score N", a team's runs in one over (and odd/even), first-N-overs runs, runs at a fall of wicket and innings totals. Left ungraded: single balls, dismissal method, combinations, a
+multi-day market that does not say which innings, a batter line of a multi-day match, and any match the data cannot identify as exactly one. A batter named in the side who never batted is
+void; a batter who is not found is left alone.
+
+`value_bets/inplay/summary.json` counts, by kind of market, side and price band, how often that price came in (pushes and voids left out). It is internal and starts from the first hourly
+read of each market, not its opening price; every price change stays in the in-play log.
