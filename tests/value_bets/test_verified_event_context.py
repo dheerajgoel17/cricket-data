@@ -171,3 +171,18 @@ def test_stafford_initial_is_scoped_to_verified_wbbl_playoffs():
     assert lookup("2026-12-03", scope=teams[1]) is None
     assert lookup("2026-12-03", gender="male") is None
     assert lookup("2026-11-29") is None
+
+
+def test_england_lions_squad_alias_is_scoped_to_verified_reserve_fixtures():
+    resolver = PlayerResolver({})
+    teams = ["England A", "South Africa A"]
+    def lookup(name, date, fixture=teams, scope=None):
+        return resolve_priced_player(resolver, resolver, name, [scope] if scope else fixture,
+                                     match_date=date, fixture_teams=fixture, scope_team=scope, gender="male")
+
+    for date in ("2026-12-01", "2026-12-04"):
+        assert lookup("Asa Tribe", date)["player_id"] == "86f84b37"
+        assert lookup("Asa Mark Tribe", date)["team"] == "England A"
+        assert lookup("Asa Tribe", date, scope="South Africa A") is None
+        assert lookup("Asa Tribe", date, fixture=["England", "South Africa"]) is None
+    assert lookup("Asa Tribe", "2026-12-06") is None
