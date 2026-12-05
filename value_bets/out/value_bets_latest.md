@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-05 16:00 IST
+# Cricket value bets - 2026-12-05 16:32 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 2119 prices
+- **moviodds_bet365**: ok, 2155 prices
 - **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 466 prices
+- **smarkets**: ok, 452 prices
 - **feedk**: ok, 94 prices, 2 events
-- **feedl**: ok, 564 prices, 24 events
+- **feedl**: ok, 570 prices, 24 events
 - **feedf**: ok, 310 prices, 6 events
 - **feede**: ok, 306 prices, 18 events
-- **feedj**: ok, 539 prices, 10 events
-- **feedh**: ok, 1524 prices, 68 events
-- **feedi**: ok, 1845 prices, 43 events
+- **feedj**: ok, 515 prices, 9 events
+- **feedh**: ok, 1524 prices, 71 events
+- **feedi**: ok, 1797 prices, 44 events
 
-Matches starting in next 168h: **34**, markets priced: **377**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **33**, markets priced: **375**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,6 +35,6 @@ Matches starting in next 168h: **34**, markets priced: **377**, value bets: **7*
 - **South Africa vs Bangladesh / Bowler Total Match Wickets / Mustafizur Rahman over 1.5** - why: Model 39% vs market 29% for over 1.5 wkts; form 1.4 wkts/spell recency-weighted ODI (n_eff 23.1; last 5: 4, 1, 1, 0, 0), bowls in 94% of games, 7.8 overs/spell; vs South Africa: 7 spells avg 1.1. Notes: 1 market source(s) for fair price; model 0.386 vs market 0.291; assumes bet void if player doesn't bat/bowl - check book rules; price via unofficial Book A mirror - confirm on Book A before betting
 - **South Africa vs Bangladesh / Batsman to Score a Fifty in the Match / Towhid Hridoy 50+ no** - why: Model 79% vs market 72% for 50+ runs; form 32.6 runs/inn recency-weighted ODI (n_eff 25.1; last 5: 4, 68, 0, 13, 0), bats in 92% of games played; vs South Africa: 2 inns avg 36.0. Notes: 4 market source(s) for fair price; model 0.791 vs market 0.720; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); price via unofficial Book A mirror - confirm on Book A before betting
 
-Unmatched team names (add to mappings/teams.csv): Assam U23 (male), Central (male), Delhi U23 (male), Eldoret Tigers (male), England (male), Garden Route Badgers (W) (female), Grey Town (male), Greytown Cc (male), Haryana U23 (male), Himachal Pradesh U23 (male), Howick (male), Howick Cc (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Maharashtra U23 (male), Masibemunye (male), Masibemunye Cc (male), McC (male), Meghalaya U23 (male), Meru Thunders (male), Mumbai U23 (male), OCA Strikers (W) (female), Peshawar Blues (male), Pondicherry U23 (male), Railways U23 (male), Sialkot Blues (male), Sohar Smashers (W) (female), Standard Cc (male), Tamil Nadu U23 (male), Titans (W) (female), Tripura U23 (male), UKZN (male), Ukzn Cc (male), Uttarakhand U23 (male), Western Province (W) (female), Young Natalians (male), Young Natalians Cc (male)
+Unmatched team names (add to mappings/teams.csv): Central (male), Delhi U23 (male), Eldoret Tigers (male), Garden Route Badgers (W) (female), Grey Town (male), Greytown Cc (male), Haryana U23 (male), Himachal Pradesh U23 (male), Howick (male), Howick Cc (male), Jammu And Kashmir U23 (male), Maharashtra U23 (male), Masibemunye (male), Masibemunye Cc (male), McC (male), Meghalaya U23 (male), Meru Thunders (male), Mumbai U23 (male), Peshawar Blues (male), Pondicherry U23 (male), Railways U23 (male), Sialkot Blues (male), Standard Cc (male), Tamil Nadu U23 (male), Titans (W) (female), Tripura U23 (male), UKZN (male), Ukzn Cc (male), Uttarakhand U23 (male), Western Province (W) (female), Young Natalians (male), Young Natalians Cc (male)
 
-Runtime 178.7s. Snapshot: `odds_20261205T103037Z.jsonl.gz`
+Runtime 211.1s. Snapshot: `odds_20261205T110211Z.jsonl.gz`
