@@ -318,3 +318,24 @@ def test_tazmin_brits_stays_separate_from_tiaan_brits_on_lions_roster():
     })
     assert resolver.resolve("Tazmin Brits", ["Lions", "Dolphins"])["player_id"] == "06659caa"
     assert resolver.resolve("Tiaan Brits", ["Lions", "Dolphins"])["player_id"] == "bc041ce9"
+
+
+def test_source_health_names_the_books_and_carries_last_ok():
+    """The source-status page needs each source's published book names and since when a failing one last priced."""
+    from value_bets.pipeline import source_health
+
+    names = {"feedg_f": "BookG Fancy", "feedf_p": "BookF Premium", "feedf_f": "BookF Fancy", "moviodds_bet365": "bet365"}
+    prev = {"feedg": {"status": "ok", "last_ok_utc": "2026-12-04T10:00:00Z"}, "feedf": {"status": "error", "last_ok_utc": "2026-12-03T00:00:00Z"}}
+    status = {
+        "feedg": {"status": "error", "reason": "HTTPError: HTTP Error 402"},
+        "feedf": {"status": "ok", "rows": 5},
+        "moviodds_bet365": {"status": "ok", "rows": 9},
+        "smarkets": {"status": "ok", "rows": 3},
+        "feedh": {"status": "skipped", "reason": "not set"},
+    }
+    out = source_health(status, prev, names, "2026-12-04T15:00:00Z")
+    assert out["feedg"] == {"status": "error", "reason": "HTTPError: HTTP Error 402", "books": ["BookG Fancy"], "last_ok_utc": "2026-12-04T10:00:00Z"}
+    assert out["feedf"]["books"] == ["BookF Fancy", "BookF Premium"] and out["feedf"]["last_ok_utc"] == "2026-12-04T15:00:00Z"
+    assert out["moviodds_bet365"]["books"] == ["bet365"]
+    assert "books" not in out["smarkets"] and out["smarkets"]["last_ok_utc"] == "2026-12-04T15:00:00Z"
+    assert "last_ok_utc" not in out["feedh"] and status["feedg"] == {"status": "error", "reason": "HTTPError: HTTP Error 402"}  # input untouched

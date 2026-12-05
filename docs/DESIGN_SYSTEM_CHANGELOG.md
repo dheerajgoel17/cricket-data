@@ -38,6 +38,11 @@ A match's Props tab (web and app) lists an in-play runs line whose batter has no
 - **Change:** Existing Match Fancy rows and market drill-ins include named single-over runs and runs at a numbered wicket.
 - **Callers:** Match Fancy on web and app, and the catalogue’s In play line stage.
 
+### 2026-12-04 — In-play row book line
+- **Path:** `site/src/components/app/live-markets.tsx` (`liveBookLine`, `LiveMarketRow`), `mobile/src/ui/live-market-row.tsx` (`liveBookLine`, `LiveMarketRow`)
+- **Change:** An in-play session row shows the book's own market name and the book it came from on its second line (`South Africa 50 Over Runs · bet365`), under the session title. Uses the existing row subtitle; no new variant.
+- **Callers:** Match Fancy live rows on web and app; design-system "In play line — liveRows" stage.
+
 ### 2026-12-04 — Match Fancy live session row
 - **Path:** `site/src/components/app/fancy-lines.tsx` (`CompactFancyItem`), `mobile/src/ui/fancy-row.tsx` (`OverviewRow`), `live-markets.tsx` / `mobile/src/ui/live-market-row.tsx`
 - **Change:** A fancy row title can wrap to two lines. An in-play session row is titled by the session (`6 overs`) and opens that market.

@@ -265,6 +265,22 @@ def pull_odds(stamp):
     return status, rows, raws
 
 
+def source_health(status: dict, prev: dict, names: dict[str, str], stamp: str) -> dict:
+    """Each source's status for the internal source-status page (``/admin/sources``): the book names it is published under (``books``, public already in ``book_lines.json``) and
+    ``last_ok_utc`` (this run's time when it priced, else carried over from the previous file, so a failing source says since when)."""
+    out = {}
+    for key, st in status.items():
+        s = dict(st)
+        books = sorted({n for k, n in names.items() if k == key or k.startswith(key + "_")})
+        if books:
+            s["books"] = books
+        ok = stamp if st.get("status") == "ok" else (prev.get(key) or {}).get("last_ok_utc")
+        if ok:
+            s["last_ok_utc"] = ok
+        out[key] = s
+    return out
+
+
 PERFORMANCE = re.compile(r"player performance|performance points|fantasy", re.I)
 
 
@@ -961,10 +977,14 @@ def run():
             events_out.append({"event": c["key"], "start_ist": ist(c["start"]), "format": c["fmt"],
                                "format_source": c["fmt_src"], "teams_matched": c["canon_teams"],
                                "sources": sorted({m[0] for m in c["members"]})})
+    try:  # the previous file says when each source last priced; it being unreadable only drops "since when"
+        prev_sources = json.loads((config.OUT / "value_bets_latest.json").read_text()).get("sources") or {}
+    except Exception:
+        prev_sources = {}
     result = {
         "generated_at_utc": stamp, "generated_at_ist": ist(now), "runtime_secs": round(time.time() - t0, 1),
         "data": {**data_status, "history_last_match": str(H.last_date.date()), "commit": history.repo_commit()[:10]},
-        "sources": src_status, "snapshot": snap, "settings": {k: config.get(k) for k in config.DEFAULTS},
+        "sources": source_health(src_status, prev_sources, booklines.public_names(), stamp), "snapshot": snap, "settings": {k: config.get(k) for k in config.DEFAULTS},
         "stats": stats, "events_in_window": sorted(events_out, key=lambda e: e["start_ist"]),
         "value_bets": values, "suspect_not_alerted": suspect, "unmatched_teams": unmatched_teams, "unmatched_players_in_window": unmatched_players[:200], "unmatched_players_detail": unmatched_detail,
         "model_backtest": _prop_backtest_summary(), "log": LOG,
