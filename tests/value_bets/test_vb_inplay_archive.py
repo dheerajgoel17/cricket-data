@@ -43,6 +43,16 @@ def test_records_only_grow_and_keep_the_first_quote(tmp_path):
     assert (kept["line"], kept["opened"]["line"], kept["opened"]["at"]) == (7.5, 6.5, "2026-12-05T05:00:00Z")
 
 
+def test_other_names_of_a_match_share_its_file(tmp_path):
+    other = snapshot([over_line()])
+    other["matches"][0] |= {"home": "Northland", "away": "DP World Southland Strikers"}
+    assert ia.save(tmp_path, other, SCHEDULE) == ia.save(tmp_path / "plain", snapshot([over_line()]), SCHEDULE)  # the scheduled match
+    unlisted = {"home": "Eastton", "away": "Westby", "kickoff": "2026-12-05T04:10:00Z", "lines": [over_line()]}
+    [first] = ia.save(tmp_path, {"asOf": "2026-12-05T05:00:00Z", "matches": [unlisted]}, [])
+    again = {**unlisted, "away": "Westby Wanderers", "lines": [over_line(7.5)]}
+    assert ia.save(tmp_path, {"asOf": "2026-12-05T06:00:00Z", "matches": [again]}, []) == [first]
+
+
 def test_session_over_fall_and_odd_even_values():
     match = {"team_a": "Northland", "team_b": "Southland", "result": "win",
              "players": [{"player": "A Bat", "runs": "31", "balls": "20"}, {"player": "B Sat", "runs": "", "balls": "0"}]}

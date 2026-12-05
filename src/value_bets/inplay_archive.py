@@ -24,7 +24,7 @@ from pathlib import Path
 from cricket_data.registry import pending_provisional
 from cricket_data.store import Store
 from cricket_site.parse import MULTI_DAY_FMTS
-from cricket_site.sides import match_gender, same_pair
+from cricket_site.sides import find_scheduled, match_gender, same_pair
 
 from . import archive, config
 from .tips_settle import _fancy_value, _player, _scorecard
@@ -82,24 +82,40 @@ def _pair(a: str, b: str) -> frozenset:
     return frozenset((archive.team_key(a), archive.team_key(b)))
 
 
-def find_fixture(match: dict, schedule: list[dict], seen: datetime) -> dict:
-    """The schedule's match for a snapshot match (same two sides, started within 14 h, 6 days for a multi-day one), else the snapshot's own names and start."""
+def find_fixture(match: dict, schedule: list[dict], seen: datetime, kept: list[dict] = ()) -> dict:
+    """The fixture a snapshot match is filed under: the schedule's, else a match already saved (``kept``, so two books' names for an unlisted match share a file), else its own names
+    and start. Same two sides first (started within 14 h, 6 days for a multi-day one), then ``find_scheduled``'s other-names check."""
     start = parse_ts(match.get("kickoff")) or seen
-    pair = _pair(match.get("home"), match.get("away"))
-    best = None
-    for f in schedule:
-        at = parse_ts(f.get("start_utc"))
-        if not at or not same_pair(pair, _pair(f.get("team_a"), f.get("team_b"))):
+    a, b = match.get("home") or "", match.get("away") or ""
+    gender = match_gender(a, b, match.get("league"))
+    for rows in (schedule, kept):
+        best, loose = None, []
+        for f in rows:
+            at = parse_ts(f.get("start_utc"))
+            if not at:
+                continue
+            gap = (start - at).total_seconds()
+            days = f.get("format") in MULTI_DAY and 0 <= gap <= 6 * 86400
+            if same_pair(_pair(a, b), _pair(f.get("team_a"), f.get("team_b"))) and (abs(gap) <= 14 * 3600 or days):
+                if best is None or abs(gap) < best[0]:
+                    best = (abs(gap), f)
+            female = match_gender(f.get("team_a"), f.get("team_b"), f.get("series"), f.get("gender")) == "female"
+            loose.append((f, f.get("team_a"), f.get("team_b"), start.timestamp() if days else at.timestamp(), female))
+        f = best[1] if best else find_scheduled(a, b, start.timestamp(), gender == "female", loose, match.get("league"))
+        if f:
+            return {"start": f["start_utc"], "a": f["team_a"], "b": f["team_b"], "fmt": f.get("format", ""), "gender": f.get("gender", "")}
+    return {"start": start.strftime("%Y-%m-%dT%H:%MZ"), "a": a, "b": b, "fmt": "", "gender": gender}
+
+
+def saved_matches(root: Path, seen: datetime) -> list[dict]:
+    """The matches already filed that a snapshot could still belong to, in the schedule's shape."""
+    out = []
+    for path in sorted(root.glob("*/*.json")):
+        if path.stem[:10] < (seen - timedelta(days=7)).strftime("%Y-%m-%d"):
             continue
-        gap = (start - at).total_seconds()
-        if abs(gap) <= 14 * 3600 or (f.get("format") in MULTI_DAY and 0 <= gap <= 6 * 86400):
-            if best is None or abs(gap) < best[0]:
-                best = (abs(gap), f)
-    if best:
-        f = best[1]
-        return {"start": f["start_utc"], "a": f["team_a"], "b": f["team_b"], "fmt": f.get("format", ""), "gender": f.get("gender", "")}
-    return {"start": start.strftime("%Y-%m-%dT%H:%MZ"), "a": match.get("home") or "", "b": match.get("away") or "", "fmt": "",
-            "gender": match_gender(match.get("home"), match.get("away"), match.get("league"))}
+        d = _load(path)
+        out.append({"start_utc": d["start"], "team_a": d["a"], "team_b": d["b"], "format": d.get("fmt", ""), "gender": d.get("gender", ""), "series": d.get("league", "")})
+    return out
 
 
 def _load(path: Path) -> dict | None:
@@ -122,7 +138,7 @@ def save(root: Path, body: dict, schedule: list[dict]) -> list[str]:
     for match in body.get("matches") or []:
         if not (match.get("home") and match.get("away") and match.get("lines")):
             continue
-        fx = find_fixture(match, schedule, seen)
+        fx = find_fixture(match, schedule, seen, saved_matches(root, seen))
         fid = archive.fixture_id(fx["start"], fx["a"], fx["b"])
         path = root / fx["start"][:7] / f"{fid}.json"
         doc = _load(path) or {"id": fid, **fx, "league": match.get("league") or "", "lines": []}
