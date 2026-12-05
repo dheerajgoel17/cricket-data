@@ -469,3 +469,17 @@ test("a market that names one side goes on that side's chip", () => {
   assert.equal(liveOnScope("Pakistan U19 5th wkt Caught Out", sides, null, null), false);
   assert.equal(liveOnScope("Huzaifa Ahsan Boundaries", sides, null, null), true);
 });
+
+import { unlinkedBatters } from "@cricket/engine/inplay-lines.js";
+
+test("a batter in play whom no player of ours matches is listed for the Props tab, once per name and line", () => {
+  const doc = { lines: [], fancy: [] };
+  const inplay = { matches: [{ home: "Pakistan U19", away: "England U19", lines: [
+    { kind: "player_runs", player: "Huzaifa Ahsan", line: 98.5, over: 1.82, under: 1.82, book: "BookA" },
+    { kind: "player_runs", player: "Huzaifa Ahsan", line: 98.5, over: 1.85, under: 1.85, book: "BookB" },
+    { kind: "ou", market: "Pakistan U19 45 Over Runs", line: 290.5, over: 2, book: "BookC" },
+  ] }] };
+  const fixture = { a: "Pakistan U19", b: "England U19", start: "2026-12-05T04:00Z", fmt: "ODI" };
+  const out = liveMerge(doc, inplay, () => null, [fixture]);
+  assert.deepEqual(unlinkedBatters(out, fixture).map((m) => [m.market, m.player, m.line]), [["Huzaifa Ahsan innings runs", "Huzaifa Ahsan", 98.5]]);
+});

@@ -46,6 +46,8 @@ import { MatchChip } from "./fixture-card";
 import { ActiveChip } from "./chip";
 import { ScreenerFilters } from "./screener-filters";
 import { PropStar } from "./star";
+import { LiveMarketRow } from "./live-markets";
+import { unlinkedBatters } from "@cricket/engine/inplay-lines.js";
 import { PlayerName } from "./player-name";
 import { BatterSpot, InPlayBadge, LineMove } from "./live-spot";
 import { PlayerAvatar } from "./portrait";
@@ -202,7 +204,7 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
   const otherDay = useMemo(() => (teams ? 0 : otherHotCount(doc.data?.lines || [], day)), [doc.data, teams, day]); // other days' lines, only counted: the day switch stays when this day has none
   // while the bookmaker file is still loading the query is idle (not "loading"): treat that as loading too, so the empty message never flashes
   const scoring = (rows.isFetching && !rows.isPlaceholderData) || (liveExtra.isFetching && !liveExtra.isPlaceholderData);
-  return { ...rows, data, isLoading: !data.length && (rows.isLoading || (canSeed && seed.isPending) || (!rows.isError && !doc.data)), scoring, otherDay };
+  return { ...rows, data, isLoading: !data.length && (rows.isLoading || (canSeed && seed.isPending) || (!rows.isError && !doc.data)), scoring, otherDay, doc: doc.data };
 }
 
 const Spark = ({ r }: { r: Row }) => <MiniBars last={r.last} line={r.line} max={r.max} />;
@@ -493,7 +495,7 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
   const update = useCallback((patch: Partial<Screener>) => { const next = { ...sc, ...patch }; if (urlState) setParams(screenerParams(next), { replace: true }); else setLocal(next); }, [sc, urlState, setParams]);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { day, stat, win, bars, team } = sc;
-  const { data: all, isLoading, scoring, otherDay } = useHotRows(archive, teams, Number(day), sc.inns);
+  const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns);
   const onThis = (r: Row) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: teams![0], b: teams![1], start, fmt }); // this match: the same two sides, a Test on any of its days, not the series' next game
   const live = useLiveDoc();
   const { rail } = useRail();
@@ -560,7 +562,9 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
   const active = activeFilters(sc, { day: (d) => hotDayLabels().find(([k]) => k === d)?.[1] ?? d, match: (id) => choices.matches.find((m) => m.id === id)?.label ?? id });
   const calm = useReducedMotion();
   const priced = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : true)), [data, teams, start]);
-  if (!isLoading && !scoring && !priced.length && !otherDay) return onFixture ? <EmptyState icon={<ChartBarIcon />} title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
+  // a batter in play whom no player of ours matches (a debutant) still has a priced line: listed on the match's own page, unscored
+  const unlinked = onFixture && (stat === "all" || stat === "runs") ? unlinkedBatters(bookDoc, { a: teams![0], b: teams![1] }) : [];
+  if (!isLoading && !scoring && !priced.length && !otherDay && !unlinked.length) return onFixture ? <EmptyState icon={<ChartBarIcon />} title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
   const waiting = isLoading || (scoring && !rows.length); // rows are still coming in and none of those so far is in this window: not "no rows" yet
   return (
     <section aria-label="Player props" className="flex flex-col gap-stack">
@@ -607,9 +611,14 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
         </div>
       )}
       <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={update} choices={choices} />
+      {unlinked.length > 0 && (
+        <div className="flex flex-col">
+          {unlinked.map((m: any) => <LiveMarketRow key={`${m.player}-${m.line}`} m={m} sides={teams} />)}
+        </div>
+      )}
       <AnimatedHeight>
         <motion.div key={`${day}-${waiting ? "wait" : "rows"}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
-        {waiting ? <RowsSkeleton /> : !rows.length ? (
+        {waiting ? <RowsSkeleton /> : !rows.length && unlinked.length ? null : !rows.length ? (
           <div className="px-inset py-stack">
             <EmptyState
               icon={<ChartBarIcon />}

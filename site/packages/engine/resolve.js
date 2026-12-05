@@ -110,7 +110,8 @@ export class Resolver {
     for (const k of this.fuzzyKeys) {
       if (k === sur) continue;
       // short fragments ("sha") match prefixes (Sharma, Shah) instead of one-edit neighbours only
-      if (k.startsWith(sur) || (sur.startsWith(k) && k.length >= 4)) {
+      // ... but never by dropping a whole word: "huzaifa ahsan" is not a long spelling of "huzaifa" (that filed Huzaifa Ahsan's line under Mohammad Huzaifa)
+      if (k.startsWith(sur) || (sur.startsWith(k) && k.length >= 4 && sur[k.length] !== " ")) {
         for (const i of this.bySurname.get(k)) out.push([i, Math.min(1.2, Math.abs(k.length - sur.length) * 0.2)]);
         continue;
       }
