@@ -1,24 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-05T09:15:31.330000+00:00",
-      "id": "x:2129142262848516343",
-      "image": "",
-      "kwargs": {
-        "avatar": "",
-        "parent_id": "",
-        "posted_at": "2026-12-05T09:14:15+00:00",
-        "source": "telegram",
-        "url": "https://t.me/enaamthecricketanalyst/10346"
-      },
-      "last_try_at": "2026-12-05T09:20:59.681764+00:00",
-      "photo_url": "",
-      "text": "PERTH 120 UNDERS\nHALF STAKE\n\nCan't see them getting 50 for the last 4 wkts here!!",
-      "tipster_key": "x_iamenaam",
-      "tries": 2,
-      "why": "rules read entry, the models read chatter (one reader; the other is resting)"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-05T08:06:04.242417+00:00",
@@ -71,6 +51,24 @@
       "tipster_key": "x_iamenaam",
       "tries": 4,
       "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-05T09:15:31.330000+00:00",
+      "id": "x:2129142262848516343",
+      "image": "",
+      "kwargs": {
+        "avatar": "",
+        "parent_id": "",
+        "posted_at": "2026-12-05T09:14:15+00:00",
+        "source": "telegram",
+        "url": "https://t.me/enaamthecricketanalyst/10346"
+      },
+      "last_try_at": "2026-12-05T09:31:40.798686+00:00",
+      "photo_url": "",
+      "text": "PERTH 120 UNDERS\nHALF STAKE\n\nCan't see them getting 50 for the last 4 wkts here!!",
+      "tipster_key": "x_iamenaam",
+      "tries": 4,
+      "why": "rules read entry, the models read chatter (one reader; the other is resting)"
     }
   ],
   "shared_x": {
