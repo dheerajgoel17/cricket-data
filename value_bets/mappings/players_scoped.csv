@@ -1,6 +1,7 @@
 # Checked fixture player overrides. Default team scope requires an explicit team market; fixture scope also allows an unscoped market.
 # verified_name is identity-only fallback for a player absent from batting and bowling history.
-raw_name,player_id,team,date,opponent,note,market_scope,verified_name
+# gender must match the fixture when supplied; a blank value preserves legacy scopes.
+raw_name,player_id,team,date,opponent,note,market_scope,verified_name,gender
 Imran,16fb6e35,Gulf Giants,2026-11-28,Dubai Capitals,2026 league squad and matching team market,fixture,
 Imran,16fb6e35,Gulf Giants,2026-11-29,Desert Vipers,2026 league squad and matching team market,fixture,
 Imran,16fb6e35,Gulf Giants,2026-12-01,Sharjah Warriorz,2026 league squad and matching team market,fixture,
@@ -36,3 +37,1066 @@ Tim Saulez,58eb267c,Dolphins,2026-11-08,Titans,Official Dolphins roster and Febr
 Tim Saulez,58eb267c,Dolphins,2026-11-19,Western Province,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez
 Tim Saulez,58eb267c,Dolphins,2026-11-26,Warriors,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez
 Tim Saulez,58eb267c,Dolphins,2026-12-03,Rocks,Official Dolphins roster and February 2026 first-class debut scorecard,fixture,Tim Saulez
+Sophie Ecclestone,cdb82f1c,Adelaide Strikers Women,2026-10-31,Melbourne Stars Women,Dated scorecard confirms player and side,fixture,Sophie Ecclestone,female
+Lauren Smith,9c515112,Hobart Hurricanes Women,2026-11-01,Sydney Sixers Women,Dated scorecard confirms player and side,fixture,Lauren Smith,female
+Lauren Smith,9c515112,Hobart Hurricanes Women,2026-11-04,Melbourne Renegades Women,Dated scorecard confirms player and side,fixture,Lauren Smith,female
+Sophie Ecclestone,cdb82f1c,Adelaide Strikers Women,2026-11-05,Brisbane Heat Women,Dated scorecard confirms player and side,fixture,Sophie Ecclestone,female
+Sophie Ecclestone,cdb82f1c,Adelaide Strikers Women,2026-11-07,Melbourne Renegades Women,Dated scorecard confirms player and side,fixture,Sophie Ecclestone,female
+Lauren Smith,9c515112,Hobart Hurricanes Women,2026-11-07,Brisbane Heat Women,Dated scorecard confirms player and side,fixture,Lauren Smith,female
+Sophie Ecclestone,cdb82f1c,Adelaide Strikers Women,2026-11-10,Hobart Hurricanes Women,Dated scorecard confirms player and side,fixture,Sophie Ecclestone,female
+Lauren Smith,9c515112,Hobart Hurricanes Women,2026-11-10,Adelaide Strikers Women,Dated scorecard confirms player and side,fixture,Lauren Smith,female
+Kia McCartney,771b44ed,Ireland Women,2026-11-12,Sri Lanka Women,Dated scorecard confirms player and side,fixture,Kia McCartney,female
+Hollan Doriga,5aa874da,Papua New Guinea Women,2026-11-12,Scotland Women,Dated scorecard confirms player and side,fixture,Hollan Doriga,female
+Malki Madara,ecbcfef6,Sri Lanka Women,2026-11-12,Ireland Women,Dated scorecard confirms player and side,fixture,Malki Madara,female
+Beloved Biza,8a522c6c,Zimbabwe Women,2026-11-13,Bangladesh,Dated scorecard confirms player and side,fixture,Beloved Biza,female
+Christine Mutasa,1ba50005,Zimbabwe Women,2026-11-13,Bangladesh,Dated scorecard confirms player and side,fixture,Christine Mutasa,female
+Nyasha Gwanzura,9c2e3040,Zimbabwe Women,2026-11-13,Bangladesh,Dated scorecard confirms player and side,fixture,Nyasha Gwanzura,female
+Tendai Makusha,df15677b,Zimbabwe Women,2026-11-13,Bangladesh,Dated scorecard confirms player and side,fixture,Tendai Makusha,female
+Lauren Smith,9c515112,Hobart Hurricanes Women,2026-11-14,Brisbane Heat Women,Dated scorecard confirms player and side,fixture,Lauren Smith,female
+Linsey Smith,340202b0,Hobart Hurricanes Women,2026-11-14,Brisbane Heat Women,Dated scorecard confirms player and side,fixture,Linsey Smith,female
+Hollan Doriga,5aa874da,Papua New Guinea Women,2026-11-15,Sri Lanka Women,Dated scorecard confirms player and side,fixture,Hollan Doriga,female
+Beloved Biza,8a522c6c,Zimbabwe Women,2026-11-15,Thailand,Dated scorecard confirms player and side,fixture,Beloved Biza,female
+Georgina Dempsey,940feccc,Ireland Women,2026-11-16,Papua New Guinea Women,Dated scorecard confirms player and side,fixture,Georgina Dempsey,female
+Kia Mccartney,771b44ed,Ireland Women,2026-11-16,Papua New Guinea Women,Dated scorecard confirms player and side,fixture,Kia McCartney,female
+Hollan Doriga,5aa874da,Papua New Guinea Women,2026-11-16,Ireland Women,Dated scorecard confirms player and side,fixture,Hollan Doriga,female
+Beloved Biza,8a522c6c,Zimbabwe Women,2026-11-16,Pakistan,Dated scorecard confirms player and side,fixture,Beloved Biza,female
+Christine Mutasa,1ba50005,Zimbabwe Women,2026-11-16,Pakistan,Dated scorecard confirms player and side,fixture,Christine Mutasa,female
+Nyasha Gwanzura,9c2e3040,Zimbabwe Women,2026-11-16,Pakistan,Dated scorecard confirms player and side,fixture,Nyasha Gwanzura,female
+Olinder Chare,d9fb6ede,Zimbabwe Women,2026-11-16,Pakistan,Dated scorecard confirms player and side,fixture,Olinder Chare,female
+Anesu Mushangwe,db873292,Adelaide Strikers Women,2026-11-17,Sydney Sixers Women,Dated scorecard confirms player and side,fixture,Anesu Mushangwe,female
+Georgina Dempsey,940feccc,Ireland Women,2026-11-18,Scotland Women,Dated scorecard confirms player and side,fixture,Georgina Dempsey,female
+Beloved Biza,8a522c6c,Zimbabwe Women,2026-11-18,Netherlands,Dated scorecard confirms player and side,fixture,Beloved Biza,female
+Christine Mutasa,1ba50005,Zimbabwe Women,2026-11-18,Netherlands,Dated scorecard confirms player and side,fixture,Christine Mutasa,female
+Nyasha Gwanzura,9c2e3040,Zimbabwe Women,2026-11-18,Netherlands,Dated scorecard confirms player and side,fixture,Nyasha Gwanzura,female
+Olinder Chare,d9fb6ede,Zimbabwe Women,2026-11-18,Netherlands,Dated scorecard confirms player and side,fixture,Olinder Chare,female
+Tendai Makusha,df15677b,Zimbabwe Women,2026-11-18,Netherlands,Dated scorecard confirms player and side,fixture,Tendai Makusha,female
+Lauren Smith,9c515112,Hobart Hurricanes Women,2026-11-19,Perth Scorchers Women,Dated scorecard confirms player and side,fixture,Lauren Smith,female
+Linsey Smith,340202b0,Hobart Hurricanes Women,2026-11-19,Perth Scorchers Women,Dated scorecard confirms player and side,fixture,Linsey Smith,female
+Anesu Mushangwe,db873292,Adelaide Strikers Women,2026-11-20,Melbourne Renegades Women,Dated scorecard confirms player and side,fixture,Anesu Mushangwe,female
+Georgina Dempsey,940feccc,Ireland Women,2026-11-20,Pakistan,Dated scorecard confirms player and side,fixture,Georgina Dempsey,female
+Kia McCartney,771b44ed,Ireland Women,2026-11-20,Pakistan,Dated scorecard confirms player and side,fixture,Kia McCartney,female
+Lauren Smith,9c515112,Hobart Hurricanes Women,2026-11-21,Sydney Thunder Women,Dated scorecard confirms player and side,fixture,Lauren Smith,female
+Linsey Smith,340202b0,Hobart Hurricanes Women,2026-11-21,Sydney Thunder Women,Dated scorecard confirms distinct teammate,fixture,Linsey Smith,female
+Anesu Mushangwe,db873292,Adelaide Strikers Women,2026-11-22,Brisbane Heat Women,Dated scorecard confirms player and side,fixture,Anesu Mushangwe,female
+Georgina Dempsey,940feccc,Ireland Women,2026-11-22,Zimbabwe Women,Dated scorecard confirms player and side,fixture,Georgina Dempsey,female
+Kia McCartney,771b44ed,Ireland Women,2026-11-22,Zimbabwe Women,Dated scorecard confirms player and side,fixture,Kia McCartney,female
+Beloved Biza,8a522c6c,Zimbabwe Women,2026-11-22,Ireland Women,Dated scorecard confirms player and side,fixture,Beloved Biza,female
+Christine Mutasa,1ba50005,Zimbabwe Women,2026-11-22,Ireland Women,Dated scorecard confirms player and side,fixture,Christine Mutasa,female
+Michelle Mavunga,bb411d1e,Zimbabwe Women,2026-11-22,Ireland Women,Dated scorecard confirms player and side,fixture,Michelle Mavunga,female
+Nyasha Gwanzura,9c2e3040,Zimbabwe Women,2026-11-22,Ireland Women,Dated scorecard confirms player and side,fixture,Nyasha Gwanzura,female
+Olinder Chare,d9fb6ede,Zimbabwe Women,2026-11-22,Ireland Women,Dated scorecard confirms player and side,fixture,Olinder Chare,female
+Tendai Makusha,df15677b,Zimbabwe Women,2026-11-22,Ireland Women,Dated scorecard confirms player and side,fixture,Tendai Makusha,female
+Georgina Dempsey,940feccc,Ireland Women,2026-11-23,Netherlands,Dated scorecard confirms player and side,fixture,Georgina Dempsey,female
+Kia McCartney,771b44ed,Ireland Women,2026-11-23,Netherlands,Dated scorecard confirms player and side,fixture,Kia McCartney,female
+Malki Madara,ecbcfef6,Sri Lanka Women,2026-11-23,Pakistan,Dated scorecard confirms player and side,fixture,Malki Madara,female
+Beloved Biza,8a522c6c,Zimbabwe Women,2026-11-23,Scotland Women,Dated scorecard confirms player and side,fixture,Beloved Biza,female
+Christine Mutasa,1ba50005,Zimbabwe Women,2026-11-23,Scotland Women,Dated scorecard confirms player and side,fixture,Christine Mutasa,female
+Nyasha Gwanzura,9c2e3040,Zimbabwe Women,2026-11-23,Scotland Women,Dated scorecard confirms player and side,fixture,Nyasha Gwanzura,female
+Olinder Chare,d9fb6ede,Zimbabwe Women,2026-11-23,Scotland Women,Dated scorecard confirms player and side,fixture,Olinder Chare,female
+Tendai Makusha,df15677b,Zimbabwe Women,2026-11-23,Scotland Women,Dated scorecard confirms player and side,fixture,Tendai Makusha,female
+Georgina Dempsey,940feccc,Ireland Women,2026-11-25,Sri Lanka Women,Dated scorecard confirms player and side,fixture,Georgina Dempsey,female
+Kia McCartney,771b44ed,Ireland Women,2026-11-25,Sri Lanka Women,Dated scorecard confirms player and side,fixture,Kia McCartney,female
+Anesu Mushangwe,db873292,Adelaide Strikers Women,2026-11-26,Sydney Thunder Women,Dated scorecard confirms player and side,fixture,Anesu Mushangwe,female
+Lauren Smith,9c515112,Hobart Hurricanes Women,2026-11-27,Perth Scorchers Women,Dated scorecard confirms player and side,fixture,Lauren Smith,female
+Linsey Smith,340202b0,Hobart Hurricanes Women,2026-11-27,Perth Scorchers Women,Dated scorecard confirms player and side,fixture,Linsey Smith,female
+Anesu Mushangwe,db873292,Adelaide Strikers Women,2026-11-29,Hobart Hurricanes Women,Dated scorecard confirms player and side,fixture,Anesu Mushangwe,female
+Lauren Smith,9c515112,Hobart Hurricanes Women,2026-11-29,Adelaide Strikers Women,Dated scorecard confirms player and side,fixture,Lauren Smith,female
+Linsey Smith,340202b0,Hobart Hurricanes Women,2026-11-29,Adelaide Strikers Women,Dated scorecard confirms player and side,fixture,Linsey Smith,female
+Agha Salman,89c16049,Pakistan,2026-10-31,Sri Lanka,Dated scorecard confirms player and side,fixture,Agha Salman,male
+Agha Salman,89c16049,Pakistan,2026-11-09,Sri Lanka,Dated scorecard confirms player and side,fixture,Agha Salman,male
+Lahiru Kumara,4751caa3,Sri Lanka,2026-11-09,Pakistan,Dated scorecard confirms player and side,fixture,CBRLS Kumara,male
+Rahul Yadav,bd958de6,Janakpur Bolts,2026-11-13,Chitwan Rhinos,Dated scorecard confirms player and side,fixture,Rahul Yadav,male
+Charith Asalanka,732c038e,Biratnagar Kings,2026-11-14,Lumbini Lions,Dated scorecard confirms player and side,fixture,KIC Asalanka,male
+Nikhil Muraleedharan,8e3c0673,Kerala,2026-11-16,Maharashtra,Dated scorecard confirms player and side,fixture,Nikhil M,male
+Bhuvneshwar Kumar,2e81a32d,Uttar Pradesh,2026-11-16,Karnataka,Dated scorecard confirms player and side,fixture,B Kumar,male
+Agha Salman,89c16049,Pakistan,2026-11-17,Sri Lanka,Dated scorecard confirms player and side,fixture,Agha Salman,male
+Lahiru Kumara,4751caa3,Sri Lanka,2026-11-17,Pakistan,Dated scorecard confirms player and side,fixture,CBRLS Kumara,male
+Dushmantha Chameera,327b58d3,Dubai Capitals,2026-11-22,Abu Dhabi Knight Riders,Dated scorecard confirms player and side,fixture,PVD Chameera,male
+ZubairAli khan,4be6369e,Railways,2026-11-22,Saurashtra,Dated scorecard confirms player and side,fixture,Zubair Ali,male
+Aftab Alam,c0b6f47b,United Arab Emirates,2026-11-22,Nepal,Dated scorecard confirms player and side,fixture,Aftab Alam,male
+Bhuvneshwar Kumar,2e81a32d,Uttar Pradesh,2026-11-22,Jharkhand,Dated scorecard confirms player and side,fixture,B Kumar,male
+PWA Mulder,c96f6ac5,South Africa,2026-11-23,Bangladesh,Dated scorecard confirms player and side,fixture,PWA Mulder,male
+Aftab Alam,c0b6f47b,United Arab Emirates,2026-11-24,India A,Dated scorecard confirms player and side,fixture,Aftab Alam Shah,male
+Dushmantha Chameera,327b58d3,Dubai Capitals,2026-11-25,Desert Vipers,Dated scorecard confirms player and side,fixture,PVD Chameera,male
+Dushmantha Chameera,327b58d3,Dubai Capitals,2026-11-27,Sharjah Warriorz,Dated scorecard confirms player and side,fixture,PVD Chameera,male
+Dushmantha Chameera,327b58d3,Dubai Capitals,2026-11-28,Gulf Giants,Dated scorecard confirms player and side,fixture,PVD Chameera,male
+Dushmantha Chameera,327b58d3,Dubai Capitals,2026-12-02,MI Emirates,Dated scorecard confirms player and side,fixture,PVD Chameera,male
+F Sana,ea9c54de,Perth Scorchers Women,2026-11-21,Sydney Sixers Women,Cricket Australia WBBL12 published squad https://www.cricket.com.au/news/4434038,fixture,Fatima Sana,female
+F Sana,ea9c54de,Perth Scorchers Women,2026-11-27,Hobart Hurricanes Women,Cricket Australia WBBL12 published squad https://www.cricket.com.au/news/4434038,fixture,Fatima Sana,female
+F Sana,ea9c54de,Perth Scorchers Women,2026-11-29,Brisbane Heat Women,Cricket Australia WBBL12 published squad https://www.cricket.com.au/news/4434038,fixture,Fatima Sana,female
+F Sana,ea9c54de,Perth Scorchers Women,2026-12-05,Sydney Sixers Women,Cricket Australia WBBL12 published squad https://www.cricket.com.au/news/4434038,fixture,Fatima Sana,female
+A Mushangwe,db873292,Adelaide Strikers Women,2026-11-22,Brisbane Heat Women,Cricket Australia WBBL12 match report https://www.cricket.com.au/news/4612607,fixture,Anesu Mushangwe,female
+A Mushangwe,db873292,Adelaide Strikers Women,2026-11-26,Sydney Thunder Women,Cricket Australia WBBL12 published squad https://www.cricket.com.au/news/4434038,fixture,Anesu Mushangwe,female
+A Mushangwe,db873292,Adelaide Strikers Women,2026-11-29,Hobart Hurricanes Women,Cricket Australia WBBL12 published squad https://www.cricket.com.au/news/4434038,fixture,Anesu Mushangwe,female
+A Capsey,910dd54e,Sydney Sixers Women,2026-11-26,Melbourne Stars Women,Cricket Australia WBBL12 match report https://www.cricket.com.au/news/4614907,fixture,Alice Capsey,female
+Anesu Catherine Mushangwe,db873292,Adelaide Strikers Women,2026-10-31,Melbourne Stars Women,WBBL12 dated playing XI; Base match 1543947,fixture,Anesu Mushangwe,female
+Annabel Sutherland,65d9b6b6,Melbourne Stars Women,2026-10-31,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543947,fixture,Annabel Sutherland,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-10-31,Melbourne Stars Women,WBBL12 dated playing XI; Base match 1543947,fixture,Tahlia McGrath,female
+Lauren Bell,38b4583c,Sydney Thunder Women,2026-11-01,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543949,fixture,Lauren Bell,female
+Nadine de Klerk,ea544967,Sydney Thunder Women,2026-11-01,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543949,fixture,Nadine de Klerk,female
+Phoebe Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-01,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543949,fixture,Phoebe Litchfield,female
+Chamari Athapaththu,ac56b5a7,Hobart Hurricanes Women,2026-11-01,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543950,fixture,Chamari Athapaththu,female
+Annabel Sutherland,65d9b6b6,Melbourne Stars Women,2026-11-02,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543951,fixture,Annabel Sutherland,female
+Chamari Athapaththu,ac56b5a7,Hobart Hurricanes Women,2026-11-04,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543952,fixture,Chamari Athapaththu,female
+Megan Schutt,17608a6f,Adelaide Strikers Women,2026-11-05,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543953,fixture,Megan Schutt,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-11-05,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543953,fixture,Tahlia McGrath,female
+Lauren Bell,38b4583c,Sydney Thunder Women,2026-11-05,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543954,fixture,Lauren Bell,female
+Nadine de Klerk,ea544967,Sydney Thunder Women,2026-11-05,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543954,fixture,Nadine de Klerk,female
+Phoebe Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-05,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543954,fixture,Phoebe Litchfield,female
+Annabel Sutherland,65d9b6b6,Melbourne Stars Women,2026-11-06,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543955,fixture,Annabel Sutherland,female
+Anesu Catherine Mushangwe,db873292,Adelaide Strikers Women,2026-11-07,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543956,fixture,Anesu Mushangwe,female
+Megan Schutt,17608a6f,Adelaide Strikers Women,2026-11-07,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543956,fixture,Megan Schutt,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-11-07,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543956,fixture,Tahlia McGrath,female
+Chamari Athapaththu,ac56b5a7,Hobart Hurricanes Women,2026-11-07,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543957,fixture,Chamari Athapaththu,female
+Annabel Sutherland,65d9b6b6,Melbourne Stars Women,2026-11-08,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543959,fixture,Annabel Sutherland,female
+Lauren Bell,38b4583c,Sydney Thunder Women,2026-11-08,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543958,fixture,Lauren Bell,female
+Nadine de Klerk,ea544967,Sydney Thunder Women,2026-11-08,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543958,fixture,Nadine de Klerk,female
+Phoebe Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-08,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543958,fixture,Phoebe Litchfield,female
+Chamari Athapaththu,ac56b5a7,Hobart Hurricanes Women,2026-11-10,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543960,fixture,Chamari Athapaththu,female
+Megan Schutt,17608a6f,Adelaide Strikers Women,2026-11-10,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543960,fixture,Megan Schutt,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-11-10,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543960,fixture,Tahlia McGrath,female
+Lauren Bell,38b4583c,Sydney Thunder Women,2026-11-11,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543961,fixture,Lauren Bell,female
+Nadine de Klerk,ea544967,Sydney Thunder Women,2026-11-11,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543961,fixture,Nadine de Klerk,female
+Phoebe Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-11,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543961,fixture,Phoebe Litchfield,female
+Annabel Sutherland,65d9b6b6,Melbourne Stars Women,2026-11-12,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543962,fixture,Annabel Sutherland,female
+Anesu Catherine Mushangwe,db873292,Adelaide Strikers Women,2026-11-14,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543965,fixture,Anesu Mushangwe,female
+Megan Schutt,17608a6f,Adelaide Strikers Women,2026-11-14,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543965,fixture,Megan Schutt,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-11-14,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543965,fixture,Tahlia McGrath,female
+Lauren Bell,38b4583c,Sydney Thunder Women,2026-11-16,Melbourne Stars Women,WBBL12 dated playing XI; Base match 1543967,fixture,Lauren Bell,female
+Nadine de Klerk,ea544967,Sydney Thunder Women,2026-11-16,Melbourne Stars Women,WBBL12 dated playing XI; Base match 1543967,fixture,Nadine de Klerk,female
+Phoebe Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-16,Melbourne Stars Women,WBBL12 dated playing XI; Base match 1543967,fixture,Phoebe Litchfield,female
+Anesu Catherine Mushangwe,db873292,Adelaide Strikers Women,2026-11-17,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543968,fixture,Anesu Mushangwe,female
+Megan Schutt,17608a6f,Adelaide Strikers Women,2026-11-17,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543968,fixture,Megan Schutt,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-11-17,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543968,fixture,Tahlia McGrath,female
+Lauren Bell,38b4583c,Sydney Thunder Women,2026-11-19,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543970,fixture,Lauren Bell,female
+Nadine de Klerk,ea544967,Sydney Thunder Women,2026-11-19,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543970,fixture,Nadine de Klerk,female
+Phoebe Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-19,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543970,fixture,Phoebe Litchfield,female
+Anesu Catherine Mushangwe,db873292,Adelaide Strikers Women,2026-11-20,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543971,fixture,Anesu Mushangwe,female
+Megan Schutt,17608a6f,Adelaide Strikers Women,2026-11-20,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543971,fixture,Megan Schutt,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-11-20,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543971,fixture,Tahlia McGrath,female
+Lauren Bell,38b4583c,Sydney Thunder Women,2026-11-21,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543972,fixture,Lauren Bell,female
+Learoyd,1757bedf,Sydney Thunder Women,2026-11-21,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543972,fixture,Anika Learoyd,female
+Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-21,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543972,fixture,Phoebe Litchfield,female
+Nadine de Klerk,ea544967,Sydney Thunder Women,2026-11-21,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543972,fixture,Nadine de Klerk,female
+Phoebe Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-21,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543972,fixture,Phoebe Litchfield,female
+Trenaman,877dd709,Hobart Hurricanes Women,2026-11-21,Sydney Thunder Women,WBBL12 dated playing XI; Base match 1543972,fixture,Rachel Trenaman,female
+Voll,5c30d455,Sydney Thunder Women,2026-11-21,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543972,fixture,Georgia Voll,female
+Devine,de69af96,Perth Scorchers Women,2026-11-21,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543973,fixture,Sophie Devine,female
+Anesu Catherine Mushangwe,db873292,Adelaide Strikers Women,2026-11-22,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543974,fixture,Anesu Mushangwe,female
+Knott,d7ff1adc,Brisbane Heat Women,2026-11-22,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543974,fixture,Charli Knott,female
+Megan Schutt,17608a6f,Adelaide Strikers Women,2026-11-22,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543974,fixture,Megan Schutt,female
+Redmayne,324b9eee,Brisbane Heat Women,2026-11-22,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543974,fixture,Georgia Redmayne,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-11-22,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543974,fixture,Tahlia McGrath,female
+Wolvaardt,e60f81c9,Adelaide Strikers Women,2026-11-22,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543974,fixture,Laura Wolvaardt,female
+Knott,d7ff1adc,Brisbane Heat Women,2026-11-25,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543976,fixture,Charli Knott,female
+Redmayne,324b9eee,Brisbane Heat Women,2026-11-25,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543976,fixture,Georgia Redmayne,female
+Anesu Catherine Mushangwe,db873292,Adelaide Strikers Women,2026-11-26,Sydney Thunder Women,WBBL12 dated playing XI; Base match 1543977,fixture,Anesu Mushangwe,female
+Lauren Bell,38b4583c,Sydney Thunder Women,2026-11-26,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543977,fixture,Lauren Bell,female
+Learoyd,1757bedf,Sydney Thunder Women,2026-11-26,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543977,fixture,Anika Learoyd,female
+Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-26,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543977,fixture,Phoebe Litchfield,female
+Megan Schutt,17608a6f,Adelaide Strikers Women,2026-11-26,Sydney Thunder Women,WBBL12 dated playing XI; Base match 1543977,fixture,Megan Schutt,female
+Nadine de Klerk,ea544967,Sydney Thunder Women,2026-11-26,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543977,fixture,Nadine de Klerk,female
+Phoebe Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-26,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543977,fixture,Phoebe Litchfield,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-11-26,Sydney Thunder Women,WBBL12 dated playing XI; Base match 1543977,fixture,Tahlia McGrath,female
+Wolvaardt,e60f81c9,Adelaide Strikers Women,2026-11-26,Sydney Thunder Women,WBBL12 dated playing XI; Base match 1543977,fixture,Laura Wolvaardt,female
+Stalenberg,609c519e,Melbourne Stars Women,2026-11-26,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543978,fixture,Naomi Stalenberg,female
+Devine,de69af96,Perth Scorchers Women,2026-11-27,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543979,fixture,Sophie Devine,female
+Trenaman,877dd709,Hobart Hurricanes Women,2026-11-27,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543979,fixture,Rachel Trenaman,female
+Molineux,99e23670,Melbourne Renegades Women,2026-11-28,Melbourne Stars Women,WBBL12 dated playing XI; Base match 1543980,fixture,Sophie Molineux,female
+Stalenberg,609c519e,Melbourne Stars Women,2026-11-28,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543980,fixture,Naomi Stalenberg,female
+Learoyd,1757bedf,Sydney Thunder Women,2026-11-28,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543981,fixture,Anika Learoyd,female
+Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-28,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543981,fixture,Phoebe Litchfield,female
+Nadine de Klerk,ea544967,Sydney Thunder Women,2026-11-28,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543981,fixture,Nadine de Klerk,female
+Phoebe Litchfield,4e6ef14f,Sydney Thunder Women,2026-11-28,Sydney Sixers Women,WBBL12 dated playing XI; Base match 1543981,fixture,Phoebe Litchfield,female
+Anesu Catherine Mushangwe,db873292,Adelaide Strikers Women,2026-11-29,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543983,fixture,Anesu Mushangwe,female
+Megan Schutt,17608a6f,Adelaide Strikers Women,2026-11-29,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543983,fixture,Megan Schutt,female
+Tahlia McGrath,ca5acfa4,Adelaide Strikers Women,2026-11-29,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543983,fixture,Tahlia McGrath,female
+Trenaman,877dd709,Hobart Hurricanes Women,2026-11-29,Adelaide Strikers Women,WBBL12 dated playing XI; Base match 1543983,fixture,Rachel Trenaman,female
+Wolvaardt,e60f81c9,Adelaide Strikers Women,2026-11-29,Hobart Hurricanes Women,WBBL12 dated playing XI; Base match 1543983,fixture,Laura Wolvaardt,female
+Devine,de69af96,Perth Scorchers Women,2026-11-29,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543982,fixture,Sophie Devine,female
+Knott,d7ff1adc,Brisbane Heat Women,2026-11-29,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543982,fixture,Charli Knott,female
+Mackeon,59ff3c57,Perth Scorchers Women,2026-11-29,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543982,fixture,Ines McKeon,female
+Redmayne,324b9eee,Brisbane Heat Women,2026-11-29,Perth Scorchers Women,WBBL12 dated playing XI; Base match 1543982,fixture,Georgia Redmayne,female
+Knott,d7ff1adc,Brisbane Heat Women,2026-12-01,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543984,fixture,Charli Knott,female
+Molineux,99e23670,Melbourne Renegades Women,2026-12-01,Brisbane Heat Women,WBBL12 dated playing XI; Base match 1543984,fixture,Sophie Molineux,female
+Redmayne,324b9eee,Brisbane Heat Women,2026-12-01,Melbourne Renegades Women,WBBL12 dated playing XI; Base match 1543984,fixture,Georgia Redmayne,female
+Devine,de69af96,Perth Scorchers Women,2026-12-03,Brisbane Heat Women,WBBL12 dated Challenger appearance; Cricket Australia 4618160,fixture,Sophie Devine,female
+Knott,d7ff1adc,Brisbane Heat Women,2026-12-03,Perth Scorchers Women,WBBL12 dated Challenger appearance; Cricket Australia 4618160,fixture,Charli Knott,female
+Mackeon,59ff3c57,Perth Scorchers Women,2026-12-03,Brisbane Heat Women,WBBL12 dated Challenger appearance; Cricket Australia 4618160,fixture,Ines McKeon,female
+Redmayne,324b9eee,Brisbane Heat Women,2026-12-03,Perth Scorchers Women,WBBL12 dated Challenger appearance; Cricket Australia 4618160,fixture,Georgia Redmayne,female
+A Athanaze,58c2fac4,Gulf Giants,2026-11-22,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+A Athanaze,58c2fac4,Gulf Giants,2026-11-24,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+A Athanaze,58c2fac4,Gulf Giants,2026-11-28,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+A Athanaze,58c2fac4,Gulf Giants,2026-11-29,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+A Athanaze,58c2fac4,Gulf Giants,2026-12-01,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+A Athanaze,58c2fac4,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+A Athanaze,58c2fac4,Gulf Giants,2026-12-05,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+Alick Athanaze,58c2fac4,Gulf Giants,2026-11-22,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+Alick Athanaze,58c2fac4,Gulf Giants,2026-11-24,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+Alick Athanaze,58c2fac4,Gulf Giants,2026-11-28,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+Alick Athanaze,58c2fac4,Gulf Giants,2026-11-29,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+Alick Athanaze,58c2fac4,Gulf Giants,2026-12-01,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+Alick Athanaze,58c2fac4,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+Alick Athanaze,58c2fac4,Gulf Giants,2026-12-05,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Alick Athanaze,male
+Azmatullah,8f6dd463,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Azmatullah Omarzai,male
+Curtis Campher,478a63e7,Gulf Giants,2026-11-22,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Curtis Campher,male
+Curtis Campher,478a63e7,Gulf Giants,2026-11-24,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Curtis Campher,male
+Curtis Campher,478a63e7,Gulf Giants,2026-11-28,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Curtis Campher,male
+Curtis Campher,478a63e7,Gulf Giants,2026-11-29,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Curtis Campher,male
+Curtis Campher,478a63e7,Gulf Giants,2026-12-01,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Curtis Campher,male
+Curtis Campher,478a63e7,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Curtis Campher,male
+Curtis Campher,478a63e7,Gulf Giants,2026-12-05,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Curtis Campher,male
+G Dockrell,99cddc5e,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,George Dockrell,male
+G Dockrell,99cddc5e,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,George Dockrell,male
+G Dockrell,99cddc5e,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,George Dockrell,male
+G Dockrell,99cddc5e,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,George Dockrell,male
+G Dockrell,99cddc5e,Sharjah Warriorz,2026-12-01,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,George Dockrell,male
+G Dockrell,99cddc5e,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,George Dockrell,male
+Hetmyer,48a1d7b7,Desert Vipers,2026-11-21,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Shimron Hetmyer,male
+Hetmyer,48a1d7b7,Desert Vipers,2026-11-23,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Shimron Hetmyer,male
+Hetmyer,48a1d7b7,Desert Vipers,2026-12-04,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Shimron Hetmyer,male
+I Mir,16fb6e35,Gulf Giants,2026-11-22,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+I Mir,16fb6e35,Gulf Giants,2026-11-24,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+I Mir,16fb6e35,Gulf Giants,2026-11-28,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+I Mir,16fb6e35,Gulf Giants,2026-11-29,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+I Mir,16fb6e35,Gulf Giants,2026-12-01,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+I Mir,16fb6e35,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+I Mir,16fb6e35,Gulf Giants,2026-12-05,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+Imran Mir,16fb6e35,Gulf Giants,2026-11-22,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+Imran Mir,16fb6e35,Gulf Giants,2026-11-24,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+Imran Mir,16fb6e35,Gulf Giants,2026-11-28,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+Imran Mir,16fb6e35,Gulf Giants,2026-11-29,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+Imran Mir,16fb6e35,Gulf Giants,2026-12-01,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+Imran Mir,16fb6e35,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+Imran Mir,16fb6e35,Gulf Giants,2026-12-05,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Imran Mir,male
+Klaasen,235c2bb6,Gulf Giants,2026-11-22,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Heinrich Klaasen,male
+Klaasen,235c2bb6,Gulf Giants,2026-11-24,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Heinrich Klaasen,male
+Klaasen,235c2bb6,Gulf Giants,2026-11-28,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Heinrich Klaasen,male
+Klaasen,235c2bb6,Gulf Giants,2026-11-29,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Heinrich Klaasen,male
+Klaasen,235c2bb6,Gulf Giants,2026-12-01,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Heinrich Klaasen,male
+Kusal Janith Perera,f21043a5,MI Emirates,2026-11-21,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Janith Perera,f21043a5,MI Emirates,2026-11-24,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Janith Perera,f21043a5,MI Emirates,2026-11-26,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Janith Perera,f21043a5,MI Emirates,2026-11-28,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Janith Perera,f21043a5,MI Emirates,2026-11-30,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Janith Perera,f21043a5,MI Emirates,2026-12-02,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Perera,f21043a5,MI Emirates,2026-11-21,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Perera,f21043a5,MI Emirates,2026-11-24,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Perera,f21043a5,MI Emirates,2026-11-26,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Perera,f21043a5,MI Emirates,2026-11-28,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Perera,f21043a5,MI Emirates,2026-11-30,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+Kusal Perera,f21043a5,MI Emirates,2026-12-02,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kusal Perera,male
+M Bhavsar,b25a3800,Gulf Giants,2026-11-22,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Meet Bhavsar,male
+M Bhavsar,b25a3800,Gulf Giants,2026-11-24,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Meet Bhavsar,male
+M Bhavsar,b25a3800,Gulf Giants,2026-11-28,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Meet Bhavsar,male
+M Bhavsar,b25a3800,Gulf Giants,2026-11-29,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Meet Bhavsar,male
+M Bhavsar,b25a3800,Gulf Giants,2026-12-01,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Meet Bhavsar,male
+M Bhavsar,b25a3800,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Meet Bhavsar,male
+M Bhavsar,b25a3800,Gulf Giants,2026-12-05,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Meet Bhavsar,male
+M Waseem,6f02fe2a,MI Emirates,2026-11-21,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Muhammad Waseem,male
+M Waseem,6f02fe2a,MI Emirates,2026-11-24,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Muhammad Waseem,male
+M Waseem,6f02fe2a,MI Emirates,2026-11-26,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Muhammad Waseem,male
+M Waseem,6f02fe2a,MI Emirates,2026-11-28,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Muhammad Waseem,male
+M Waseem,6f02fe2a,MI Emirates,2026-11-30,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Muhammad Waseem,male
+M Waseem,6f02fe2a,MI Emirates,2026-12-02,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Muhammad Waseem,male
+M ur Rahman,7d92277a,Desert Vipers,2026-11-25,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Mujeeb Ur Rahman,male
+Mayers,73c18486,MI Emirates,2026-11-21,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Kyle Mayers,male
+"Mc Mullen,Brandon",436c763a,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Brandon McMullen,male
+McMullen,436c763a,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Brandon McMullen,male
+McMullen,436c763a,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Brandon McMullen,male
+McMullen,436c763a,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Brandon McMullen,male
+McMullen,436c763a,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Brandon McMullen,male
+Moeen,bb351c23,Abu Dhabi Knight Riders,2026-11-26,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Moeen Ali,male
+Moeen,bb351c23,Abu Dhabi Knight Riders,2026-12-05,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Moeen Ali,male
+Mohammad Saqib,9d6644a0,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; confirmed Saudi Arabian associate https://www.ilt20.ae/news/dp-world-ilt20-season-5-wildcard-signings-russell-tom-curran-billings-hosein-pollard-seifert,fixture,Muhammad Saqib,male
+Mohammad Saqib,9d6644a0,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; confirmed Saudi Arabian associate https://www.ilt20.ae/news/dp-world-ilt20-season-5-wildcard-signings-russell-tom-curran-billings-hosein-pollard-seifert,fixture,Muhammad Saqib,male
+Mohammad Saqib,9d6644a0,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; confirmed Saudi Arabian associate https://www.ilt20.ae/news/dp-world-ilt20-season-5-wildcard-signings-russell-tom-curran-billings-hosein-pollard-seifert,fixture,Muhammad Saqib,male
+Mohammad Saqib,9d6644a0,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; confirmed Saudi Arabian associate https://www.ilt20.ae/news/dp-world-ilt20-season-5-wildcard-signings-russell-tom-curran-billings-hosein-pollard-seifert,fixture,Muhammad Saqib,male
+Mohammad Saqib,9d6644a0,Sharjah Warriorz,2026-12-01,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; confirmed Saudi Arabian associate https://www.ilt20.ae/news/dp-world-ilt20-season-5-wildcard-signings-russell-tom-curran-billings-hosein-pollard-seifert,fixture,Muhammad Saqib,male
+Mohammad Saqib,9d6644a0,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; confirmed Saudi Arabian associate https://www.ilt20.ae/news/dp-world-ilt20-season-5-wildcard-signings-russell-tom-curran-billings-hosein-pollard-seifert,fixture,Muhammad Saqib,male
+N Aziz,59a87a69,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+N Aziz,59a87a69,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+N Aziz,59a87a69,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+N Aziz,59a87a69,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+N Aziz,59a87a69,Sharjah Warriorz,2026-12-01,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+N Aziz,59a87a69,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+Nabeel Aziz,59a87a69,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+Nabeel Aziz,59a87a69,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+Nabeel Aziz,59a87a69,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+Nabeel Aziz,59a87a69,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+Nabeel Aziz,59a87a69,Sharjah Warriorz,2026-12-01,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+Nabeel Aziz,59a87a69,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight ; the source CDD,fixture,Nabeel Aziz,male
+Philip Salt,3d284ca3,Dubai Capitals,2026-11-27,Sharjah Warriorz,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Phil Salt,male
+Philip Salt,3d284ca3,Dubai Capitals,2026-11-28,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Phil Salt,male
+Rutherford,d014d5ac,MI Emirates,2026-11-21,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Sherfane Rutherford,male
+S Ranjane,6c7a68d0,Gulf Giants,2026-11-24,MI Emirates,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Shubham Ranjane,male
+S Ranjane,6c7a68d0,Gulf Giants,2026-11-28,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Shubham Ranjane,male
+S Ranjane,6c7a68d0,Gulf Giants,2026-11-29,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Shubham Ranjane,male
+S Ranjane,6c7a68d0,Gulf Giants,2026-12-03,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Shubham Ranjane,male
+S Ranjane,6c7a68d0,Gulf Giants,2026-12-05,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Shubham Ranjane,male
+Seifert,4663bd23,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Tim Seifert,male
+Seifert,4663bd23,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Tim Seifert,male
+Seifert,4663bd23,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Tim Seifert,male
+Seifert,4663bd23,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Tim Seifert,male
+Seifert,4663bd23,Sharjah Warriorz,2026-12-01,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Tim Seifert,male
+Seifert,4663bd23,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Tim Seifert,male
+Tom Banton,25f7b7d6,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Tom Banton,male
+Vince,a15618fe,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,James Vince,male
+Vince,a15618fe,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,James Vince,male
+Vince,a15618fe,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,James Vince,male
+Vince,a15618fe,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,James Vince,male
+"van Beek,Logan",782fb776,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Logan van Beek,male
+"van Beek,Logan",782fb776,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Logan van Beek,male
+"van Beek,Logan",782fb776,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Logan van Beek,male
+"van Beek,Logan",782fb776,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Logan van Beek,male
+"van Beek,Logan",782fb776,Sharjah Warriorz,2026-12-01,Gulf Giants,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Logan van Beek,male
+"van Beek,Logan",782fb776,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and schedule https://www.ilt20.ae/news/ilt20-season-5-squads-at-a-glance-season-opens-tonight,fixture,Logan van Beek,male
+Arushi Goel,a9cdaa02,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Arushi Goel,female
+Bharti Fulmali,bd8689b0,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Bharti Fulmali,female
+Bharati Fulmali,bd8689b0,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Bharti Fulmali,female
+Deepti Sharma,201fef33,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Deepti Sharma,female
+Happy Kumari,e2cfa962,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Happy Kumari,female
+Minnu Mani,8d1ade08,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Minnu Mani,female
+Nuzhat Parween,e87e87ee,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Nuzhat Parween,female
+Nuzhat Masih Parween,e87e87ee,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Nuzhat Parween,female
+Pooja Vastrakar,8026ea72,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Pooja Vastrakar,female
+Pratika Rawal,45a13dcf,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Pratika Rawal,female
+Pratika Pradeep Rawal,45a13dcf,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Pratika Rawal,female
+Prema Rawat,34b8cd68,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Prema Rawat,female
+Renuka Singh,7298db76,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Renuka Singh,female
+Shipra Ramdular Giri,98d5ebb7,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Shipra Giri,female
+Vaishnavi Sharma,86e80bff,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Vaishnavi Sharma,female
+Vaishnavi Narendra Sharma,86e80bff,Central Zone Women,2026-11-28,West Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Vaishnavi Sharma,female
+Anuja Patil,7c1ba524,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Anuja Patil,female
+Arundhati Reddy,eadc8924,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Arundhati Reddy,female
+Humaira Yusufamir Kazi,16954a36,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Humaira Kazi,female
+Jemimah Rodrigues,cb08b611,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Jemimah Rodrigues,female
+Jemimah Ivan Rodrigues,cb08b611,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Jemimah Rodrigues,female
+Poonam Khemnar Nanasaheb,53707c8c,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Poonam Khemnar,female
+Poonam Nanasaheb Khemnar,53707c8c,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Poonam Khemnar,female
+Radha Yadav,6c3aef71,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Radha Yadav,female
+Saima Zakirhussain Thakor,7d794fa6,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Saima Thakor,female
+Sayali Satghare,3708b522,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Sayali Satghare,female
+Sayali Ganesh Satghare,3708b522,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Sayali Satghare,female
+Smriti Mandhana,5d2eda89,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Smriti Mandhana,female
+Tejal Hasabnis,9728fe6c,West Zone Women,2026-11-28,Central Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799,fixture,Tejal Hasabnis,female
+Jintimani Kalita,4c3bbf03,East Zone Women,2026-11-28,South Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Jintimani Kalita,female
+Jintimoni Kalita,4c3bbf03,East Zone Women,2026-11-28,South Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Jintimani Kalita,female
+Richa Ghosh,721e0199,East Zone Women,2026-11-28,South Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Richa Ghosh,female
+Titas Ranadeep Sadhu,25ca0573,East Zone Women,2026-11-28,South Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Titas Sadhu,female
+Uma Chetry,8f8f94fd,East Zone Women,2026-11-28,South Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Uma Chetry,female
+Dayalan Hemalatha,1d6ff329,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Dayalan Hemalatha,female
+Gunalan Kamalini,2a5ed897,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Gunalan Kamalini,female
+Monica Patel,d1f0f514,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Monica Patel,female
+Monica Chhelaram Patel,d1f0f514,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Monica Patel,female
+Nallapureddy Shree Charani,583ce32c,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Nallapureddy Shree Charani,female
+Niki Prasad,f903aec2,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Niki Prasad,female
+Nikki Siribhagwan Prasad,f903aec2,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Niki Prasad,female
+Shabnam Md Shakil,2803bd53,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Shabnam Md Shakil,female
+Shabnam,2803bd53,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Shabnam Md Shakil,female
+Shikha Pandey,5463cb7a,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Shikha Pandey,female
+Satheesh Shubha,6f9170c6,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Satheesh Shubha,female
+Shreyanka Patil,33946d69,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Shreyanka Patil,female
+Shreyanka Rajesh Patil,33946d69,South Zone Women,2026-11-28,East Zone Women,28 Nov 2026 fixture roster; not XI evidence: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807,fixture,Shreyanka Patil,female
+Aman Rao,d25e7bb5,Hyderabad U23,2026-12-05,Saurashtra U23,HCA squad for first three official fixtures and BCCI match 38 https://hycricket.in/teams.html,fixture,Aman Rao,male
+Harvansh Pangalia,75a16532,Saurashtra U23,2026-12-05,Hyderabad U23,BCCI record 86472 names this Saurashtra U23 player in tournament https://cricinsights.in/players/records/bcci/86472,fixture,Harvansh Pangalia,male
+HS Pangalia,75a16532,Saurashtra U23,2026-12-05,Hyderabad U23,BCCI record 86472 names this Saurashtra U23 player in tournament https://cricinsights.in/players/records/bcci/86472,fixture,Harvansh Pangalia,male
+Rodney Mupfudza,00ff2970,Mashonaland Eagles,2026-11-17,Mountaineers,Dated scorecard confirms player and side,fixture,Rodney Mupfudza,male
+Ryan Kamwemba,6aeab0dd,Mashonaland Eagles,2026-11-17,Mountaineers,Dated scorecard confirms player and side,fixture,Ryan Kamwemba,male
+Tinashe Kamunhukamwe,97cdc32d,Mashonaland Eagles,2026-11-17,Mountaineers,Dated scorecard confirms player and side,fixture,Tinashe Kamunhukamwe,male
+Tinashe Stephen Kamunhukamwe,97cdc32d,Mashonaland Eagles,2026-11-17,Mountaineers,Dated scorecard confirms player and side,fixture,Tinashe Kamunhukamwe,male
+Alistair Frost,a7750ab4,Mountaineers,2026-11-17,Mashonaland Eagles,Dated scorecard confirms player and side,fixture,Alistair Frost,male
+Joylord Gumbie,c8d74c21,Mountaineers,2026-11-17,Mashonaland Eagles,Dated scorecard confirms player and side,fixture,Joylord Gumbie,male
+Tshepang Dithole,876bec53,Titans,2026-11-19,Warriors,Dated scorecard confirms player and side,fixture,Tshepang Dithole,male
+"Ali Aqil,Ahsan",fb7fd63b,Mid West Rhinos,2026-11-24,Mashonaland Eagles,Dated scorecard confirms player and side,fixture,Ahsan Ali Aqil,male
+Aliakbar Hamid,4815fac0,Matabeleland Tuskers,2026-11-26,Southern Rocks,Dated scorecard confirms player and side,fixture,Ali Akbar Hamid,male
+Paul James,c689ac1b,North West,2026-11-26,Lions,Dated scorecard confirms player and side,fixture,Paul James,male
+Tshepang Dithole,876bec53,Titans,2026-11-26,Western Province,Dated scorecard confirms player and side,fixture,Tshepang Dithole,male
+Armaan Manack,8b5dc8e4,Lions,2026-12-03,Titans,Dated scorecard confirms player and side,fixture,Armaan Manack,male
+Tshepang Dithole,876bec53,Titans,2026-12-03,Lions,Dated scorecard confirms player and side,fixture,Tshepang Dithole,male
+JJ Basson,97b78009,Lions,2026-11-01,Titans,Checked squad identity only; no XI claimed,team,Jacob Basson,male
+Neil Timmers,235e4ed9,Lions,2026-11-01,Titans,Checked squad identity only; no XI claimed,team,Neil Timmers,male
+Brandon Mavuta,dadb9703,MID West Rhinos,2026-11-01,Mountaineers,Checked squad identity only; no XI claimed,team,Brandon Mavuta,male
+Kevin Kasuza,8f93efd3,Mountaineers,2026-11-01,MID West Rhinos,Checked squad identity only; no XI claimed,team,Kevin Kasuza,male
+JJ Basson,97b78009,Lions,2026-11-07,Western Province,Checked squad identity only; no XI claimed,team,Jacob Basson,male
+Neil Timmers,235e4ed9,Lions,2026-11-07,Western Province,Checked squad identity only; no XI claimed,team,Neil Timmers,male
+JJ Basson,97b78009,Lions,2026-11-11,Rocks,Checked squad identity only; no XI claimed,team,Jacob Basson,male
+Neil Timmers,235e4ed9,Lions,2026-11-11,Rocks,Checked squad identity only; no XI claimed,team,Neil Timmers,male
+JJ Basson,97b78009,Lions,2026-11-14,Western Province,Checked squad identity only; no XI claimed,team,Jacob Basson,male
+Neil Timmers,235e4ed9,Lions,2026-11-14,Western Province,Checked squad identity only; no XI claimed,team,Neil Timmers,male
+Faraz Akram,38214163,Eagles,2026-11-15,Mountaineers,Checked squad identity only; no XI claimed,team,Faraz Akram,male
+Wallace Mubaiwa,2343b4bf,Eagles,2026-11-15,Mountaineers,Checked squad identity only; no XI claimed,team,Wallace Mubayiwa,male
+Faraz Akram,38214163,Mashonaland Eagles,2026-11-15,Mountaineers,Checked squad identity only; no XI claimed,team,Faraz Akram,male
+Wallace Mubaiwa,2343b4bf,Mashonaland Eagles,2026-11-15,Mountaineers,Checked squad identity only; no XI claimed,team,Wallace Mubayiwa,male
+Brandon Mavuta,dadb9703,Mid West Rhinos,2026-11-15,Southern Rocks,Checked squad identity only; no XI claimed,team,Brandon Mavuta,male
+Kevin Kasuza,8f93efd3,Mountaineers,2026-11-15,Eagles,Checked squad identity only; no XI claimed,team,Kevin Kasuza,male
+Kevin Kasuza,8f93efd3,Mountaineers,2026-11-15,Mashonaland Eagles,Checked squad identity only; no XI claimed,team,Kevin Kasuza,male
+Roy Kaia,e3dd0d8e,Southern Rocks,2026-11-15,Mid West Rhinos,Checked squad identity only; no XI claimed,team,Roy Kaia,male
+JJ Basson,97b78009,Lions,2026-11-19,North West,Checked squad identity only; no XI claimed,team,Jacob Basson,male
+Neil Timmers,235e4ed9,Lions,2026-11-19,North West,Checked squad identity only; no XI claimed,team,Neil Timmers,male
+Faraz Akram,38214163,Mashonaland Eagles,2026-11-24,Mid West Rhinos,Checked squad identity only; no XI claimed,team,Faraz Akram,male
+Wallace Mubaiwa,2343b4bf,Mashonaland Eagles,2026-11-24,Mid West Rhinos,Checked squad identity only; no XI claimed,team,Wallace Mubayiwa,male
+Brandon Mavuta,dadb9703,Mid West Rhinos,2026-11-24,Mashonaland Eagles,Checked squad identity only; no XI claimed,team,Brandon Mavuta,male
+JJ Basson,97b78009,Lions,2026-11-26,North West,Checked squad identity only; no XI claimed,team,Jacob Basson,male
+Neil Timmers,235e4ed9,Lions,2026-11-26,North West,Checked squad identity only; no XI claimed,team,Neil Timmers,male
+Brian Mudzinganyama,15e2985c,Matabeleland Tuskers,2026-11-26,Southern Rocks,Checked squad identity only; no XI claimed,team,Brian Mudzinganyama,male
+Milton Shumba,6766ca00,Matabeleland Tuskers,2026-11-26,Southern Rocks,Checked squad identity only; no XI claimed,team,Milton Shumba,male
+Lleyton Troskie,981b0398,North West,2026-11-26,Lions,Checked squad identity only; no XI claimed,team,Lleyton Troskie,male
+Roy Kaia,e3dd0d8e,Southern Rocks,2026-11-26,Matabeleland Tuskers,Checked squad identity only; no XI claimed,team,Roy Kaia,male
+Neil Timmers,235e4ed9,Lions,2026-12-03,Titans,Checked squad identity only; no XI claimed,team,Neil Timmers,male
+Brian Mudzinganyama,15e2985c,Matabeleland Tuskers,2026-12-05,Mid West Rhinos,Checked squad identity only; no XI claimed,team,Brian Mudzinganyama,male
+Milton Shumba,6766ca00,Matabeleland Tuskers,2026-12-05,Mid West Rhinos,Checked squad identity only; no XI claimed,team,Milton Shumba,male
+Brandon Mavuta,dadb9703,Mid West Rhinos,2026-12-05,Matabeleland Tuskers,Checked squad identity only; no XI claimed,team,Brandon Mavuta,male
+Anushka Sharma,9b3b9987,Central Zone Women,2026-11-28,West Zone Women,Dated fixture roster https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; public identity crosswalk https://www.cricket.com.au/players/CA%3A20983/anushka-sharma,fixture,Anushka Sharma,female
+Anushka Brijmohan Sharma,9b3b9987,Central Zone Women,2026-11-28,West Zone Women,Dated fixture roster https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; public identity crosswalk https://www.cricket.com.au/players/CA%3A20983/anushka-sharma,fixture,Anushka Sharma,female
+Sushree Pradhan,d83c5b99,East Zone Women,2026-11-28,South Zone Women,Dated fixture roster https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; public identity crosswalk https://odishacricket.in/Home/DynamicContent?MenuID=88,fixture,Sushree Dibyadarshini Pradhan,female
+Sanika Chalke,b957b937,West Zone Women,2026-11-28,Central Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/241226/central-zone-women-vs-west-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; official profile: https://www.icc-cricket.com/rankings/83638/saanika-chalke ; alias evidence: ICC page uses both spellings; https://cricketresolved.com/senior-womens-inter-zonal-t20-trophy-2026-schedule-squads-broadcast/,fixture,Saanika Chalke,female
+Neha Chavda,91808558,West Zone Women,2026-11-28,Central Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/241226/central-zone-women-vs-west-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; official profile: https://www.bcci.tv/players/a6fe8346-b2f9-42b3-931b-e7d2a65fc0c4/neha-chavda/biography ; alias evidence: https://sports.ndtv.com/cricket/players/117913-neha-chavda-playerprofile,fixture,Neha Chavda,female
+Neha Harsukh Chavda,91808558,West Zone Women,2026-11-28,Central Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/241226/central-zone-women-vs-west-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; official profile: https://www.bcci.tv/players/a6fe8346-b2f9-42b3-931b-e7d2a65fc0c4/neha-chavda/biography ; alias evidence: https://sports.ndtv.com/cricket/players/117913-neha-chavda-playerprofile,fixture,Neha Chavda,female
+Umeshwari Jethva,0eaac75e,West Zone Women,2026-11-28,Central Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/241226/central-zone-women-vs-west-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; official profile: https://www.bcci.tv/players/3998cd89-8d24-4914-90ad-7237bb442c65/umeshwari-jethva/biography,fixture,Umeshwari Jethva,female
+Charlie Solanki,52a5322c,West Zone Women,2026-11-28,Central Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/241226/central-zone-women-vs-west-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; official profile: https://www.bcci.tv/players/d32ef9b2-4643-4225-b5ce-717c7327317c/charlie-solanki/biography,fixture,Charlie Solanki,female
+Simran Sunilbhai Patel,c2cecc65,West Zone Women,2026-11-28,Central Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/241226/central-zone-women-vs-west-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; official profile: https://www.bcci.tv/players/0434572c-a6be-49da-a79e-16e665cdce97/simran-patel/biography ; alias evidence: https://sports.ndtv.com/cricket/players/117980-simran-patel-playerprofile,fixture,Simran Patel,female
+Sangeeta Kumawat,4877e7f1,Central Zone Women,2026-11-28,West Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/241226/central-zone-women-vs-west-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; official profile: https://www.bcci.tv/players/12470ef8-ab7e-47ae-9c2e-2b818799061c/sangeeta-kumawat/biography ; alias evidence: https://www.cricketarchive.com/Archive/Players/1349/1349652/1349652.html,fixture,Sangeeta Kumawat,female
+Sangeeta Premchand Kumawat,4877e7f1,Central Zone Women,2026-11-28,West Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/241226/central-zone-women-vs-west-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; official profile: https://www.bcci.tv/players/12470ef8-ab7e-47ae-9c2e-2b818799061c/sangeeta-kumawat/biography ; alias evidence: https://www.cricketarchive.com/Archive/Players/1349/1349652/1349652.html,fixture,Sangeeta Kumawat,female
+Varnika Choudhary,e96051ce,Central Zone Women,2026-11-28,West Zone Women,"Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/241226/central-zone-women-vs-west-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/czw-wzw-live-cricket-scorecard-272799 ; official profile: https://www.bcci.tv/players/032c3bcb-5d83-44c0-b0ca-938f6fa264e4/varnika-singh/biography ; alias evidence: Same U19 B, birthplace and father as Varnika Rajpal Singh: https://sports.ndtv.com/cricket/players/118001-varnika-singh-playerprofile ; https://www.amarujala.com/uttar-pradesh/saharanpur/varnika-choudhary-given-command-of-up-under-23-womens-t-20-team-saharanpur-news-c-30-1-sha1004-163882-2025-11-29 ; https://navbharattimes.indiatimes.com/good-news/cricketer-varnika-chaudhary-from-village-lanes-to-cricket-ground-saharanpur-girl-smashes-all-odds/articleshow/95182077.cms",fixture,Varnika Singh,female
+Aishwarya Singh,a69f861c,East Zone Women,2026-11-28,South Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/3ec64107-9137-4b1f-a62f-5dbff084975b/aishwarya-singh/biography ; alias evidence: https://sports.ndtv.com/cricket/players/117997-aishwarya-singh-playerprofile,fixture,Aishwarya Singh,female
+Aishwarya S Singh,a69f861c,East Zone Women,2026-11-28,South Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/3ec64107-9137-4b1f-a62f-5dbff084975b/aishwarya-singh/biography ; alias evidence: https://sports.ndtv.com/cricket/players/117997-aishwarya-singh-playerprofile,fixture,Aishwarya Singh,female
+Mouchaity Debnath,b41f1042,East Zone Women,2026-11-28,South Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/fb91b8d7-d8d8-498e-a2fe-3e5821c1fcd4/mouchaity-debnath/news,fixture,Mouchaity Debnath,female
+Payel Vakharia,3e3019dd,East Zone Women,2026-11-28,South Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/dd958233-b2a0-4a0e-837e-04ad9c67fb59/payal-vakharia/biography ; alias evidence: Bengal association spelling https://www.cricketassociationofbengal.com/news2.php,fixture,Payal Vakharia,female
+Shanti Kumari,6d89d937,East Zone Women,2026-11-28,South Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/6cd6d09c-3683-418f-af3c-8102907d4838/shanti-kumari ; alias evidence: BCCI alternate https://www.bcci.tv/news/article/squads-for-women-s-challenger-series-2017-18-announced,fixture,Shanti Kumari,female
+Shannti Kumari,6d89d937,East Zone Women,2026-11-28,South Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/6cd6d09c-3683-418f-af3c-8102907d4838/shanti-kumari ; alias evidence: BCCI alternate https://www.bcci.tv/news/article/squads-for-women-s-challenger-series-2017-18-announced,fixture,Shanti Kumari,female
+Tanmayee Behera,f4d23793,East Zone Women,2026-11-28,South Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/ed12e8d8-579b-4a32-b755-8cc99bc29c18/tanmayee-behera/news,fixture,Tanmayee Behera,female
+Niya Nazneen,880e8d20,South Zone Women,2026-11-28,East Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/b098d33e-91c9-48b4-b6b1-fc2910a2809a/niya-nazneen/biography,fixture,Niya Nazneen,female
+Pranavi Chandra,26bdb600,South Zone Women,2026-11-28,East Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/d34e99da-8c12-4313-9af9-d613f0349b6d/pranavi-chandra/biography ; alias evidence: https://sports.ndtv.com/cricket/players/117967-pranavi-chandra-playerprofile,fixture,Pranavi Chandra,female
+Pranavi Chandra Srinivas Velagapudi,26bdb600,South Zone Women,2026-11-28,East Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/d34e99da-8c12-4313-9af9-d613f0349b6d/pranavi-chandra/biography ; alias evidence: https://sports.ndtv.com/cricket/players/117967-pranavi-chandra-playerprofile,fixture,Pranavi Chandra,female
+Ranga Lakshmi,17dc8dd5,South Zone Women,2026-11-28,East Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/65dd5940-90f0-450c-9dd6-8a160124b059/ranga-lakshmi/biography ; alias evidence: https://andhracricket.org/ACAstateMatches/2024-25/SWT20/AndhraVsOdisha_squad.php,fixture,Ranga Lakshmi,female
+Parasa Ranga Lakshmi,17dc8dd5,South Zone Women,2026-11-28,East Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/65dd5940-90f0-450c-9dd6-8a160124b059/ranga-lakshmi/biography ; alias evidence: https://andhracricket.org/ACAstateMatches/2024-25/SWT20/AndhraVsOdisha_squad.php,fixture,Ranga Lakshmi,female
+Shreya Parab,8e2df739,South Zone Women,2026-11-28,East Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/5cf4c25b-157b-4ddf-b94f-48cd7e6698e0/shreya-parab/news,fixture,Shreya Parab,female
+Vanka Pratap Pooja,9afe37c4,South Zone Women,2026-11-28,East Zone Women,Identity only; no innings implied. Fixture: https://www.bcci.tv/matches/cda10035-8734-47c9-b15d-a25994feaa72/east-zone-women-vs-south-zone-women/squads ; dated roster: https://www.indiatoday.in/live-score/cricket/east-zone-women-south-zone-women-live-cricket-scorecard-272807 ; official profile: https://www.bcci.tv/players/8c04ce28-6708-4098-8f74-239b72055e9c/vanka-pooja/biography ; alias evidence: https://cricketarchive.com/Archive/Players/1539/1539171/1539171.html ; https://www.deccanchronicle.com/southern-states/telangana/vanka-roma-disqualified-by-hca-ombudsman-1859048,fixture,Vanka Pooja,female
+Lahiru Udara,07b6c3c1,Sri Lanka,2026-11-17,Pakistan,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Lahiru Udara,male
+Kamindu Mendis,08548b13,Sri Lanka,2026-11-17,Pakistan,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Kamindu Mendis,male
+Pasindu Sooriyabandara,cc17536f,Sri Lanka,2026-11-17,Pakistan,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Pasindu Sooriyabandara,male
+Mohammad Tayyab Arif,9e20b5e6,Pakistan,2026-11-17,Sri Lanka,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Mohammad Tayyab Arif,male
+Milan Rathnayake,afe830a2,Sri Lanka,2026-11-17,Pakistan,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Milan Rathnayake,male
+Razaullah,91b35a29,Pakistan,2026-11-17,Sri Lanka,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Razaullah,male
+Razaullah,91b35a29,Pakistan,2026-11-18,Sri Lanka,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Razaullah,male
+Kusal Mendis,5d1e7582,Sri Lanka,2026-11-17,Pakistan,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Kusal Mendis,male
+Sonal Dinusha,4bbfddd5,Sri Lanka,2026-11-17,Pakistan,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Sonal Dinusha,male
+Agha Salman,89c16049,Pakistan,2026-11-18,Sri Lanka,"Official PCB XI, Rawalpindi second Test https://www.pcb.com.pk/sri-lanka-tour-of-pakistan-t20is-tests-202627/match/36986.html",fixture,Agha Salman,male
+Sinalo Gobeni,de6b0c94,Western Province,2026-11-07,Lions,Dated scorecard confirms player and side,fixture,Sinalo Gobeni,male
+Sinalo Gobeni,de6b0c94,Western Province,2026-11-10,Garden Route Badgers,Dated scorecard confirms player and side,fixture,Sinalo Gobeni,male
+Sinalo Gobeni,de6b0c94,Western Province,2026-11-14,Lions,Dated scorecard confirms player and side,fixture,Sinalo Gobeni,male
+Sinalo Gobeni,de6b0c94,Western Province,2026-11-19,Dolphins,Dated scorecard confirms player and side,fixture,Sinalo Gobeni,male
+Sinalo Gobeni,de6b0c94,Western Province,2026-11-26,Titans,Dated scorecard confirms player and side,fixture,Sinalo Gobeni,male
+Bella James,57bdbc16,Otago,2026-11-28,Central Districts,Active XI https://archive.nzc.nz/Scorecards/1459/1459482.html; NZC profile https://archive.nzc.nz/Players/1760/1760421/1760421.html,fixture,Bella James,female
+Matthew Buchanan Rowe,dac46e22,Canterbury,2026-11-07,Central Stags,Active XI https://archive.nzc.nz/Scorecards/1459/1459383.html; NZC profile https://archive.nzc.nz/Players/2628/2628565/2628565.html,fixture,Matthew Buchanan Rowe,male
+Kristian Clarke,1e1a8922,Northern Districts,2026-11-26,Central Stags,Active XI https://archive.nzc.nz/Scorecards/1460/1460409.html; NZC profile https://archive.nzc.nz/Players/2026/2026165/2026165.html,fixture,Kristian Clarke,male
+Sam James Cassidy,e42b0c76,Central Stags,2026-11-07,Canterbury,Active XI https://archive.nzc.nz/Scorecards/1459/1459383.html; NZC profile https://archive.nzc.nz/Players/2333/2333907/2333907.html,fixture,Sam Cassidy,male
+Bella James,57bdbc16,Otago,2026-11-27,Central Districts,Active XI https://archive.nzc.nz/Scorecards/1459/1459479.html; NZC profile https://archive.nzc.nz/Players/1760/1760421/1760421.html,fixture,Bella James,female
+Sam James Cassidy,e42b0c76,Central Stags,2026-11-11,Wellington Firebirds,Active XI https://archive.nzc.nz/Scorecards/1459/1459388.html; NZC profile https://archive.nzc.nz/Players/2333/2333907/2333907.html,fixture,Sam Cassidy,male
+Sam James Cassidy,e42b0c76,Central Stags,2026-10-31,Otago Volts,Active XI https://archive.nzc.nz/Scorecards/1459/1459378.html; NZC profile https://archive.nzc.nz/Players/2333/2333907/2333907.html,fixture,Sam Cassidy,male
+Sam James Cassidy,e42b0c76,Central Stags,2026-11-03,Auckland Aces,Active XI https://archive.nzc.nz/Scorecards/1459/1459380.html; NZC profile https://archive.nzc.nz/Players/2333/2333907/2333907.html,fixture,Sam Cassidy,male
+Yaz Kareem,352a440c,Central Districts,2026-11-28,Otago,Active XI https://archive.nzc.nz/Scorecards/1459/1459482.html; NZC profile https://archive.nzc.nz/Players/1744/1744040/1744040.html,fixture,Yaz Kareem,female
+Kusal Mendis,5d1e7582,Sri Lanka,2026-10-31,Pakistan,Dated Cricsheet match 1550719 (2026-10-31) playing roster; exact Register alias ,fixture,Kusal Mendis,male
+David Warner,dcce6f09,Kathmandu Gurkhas,2026-11-05,Biratnagar Kings,Dated Cricsheet match 1558596 (2026-11-05) playing roster; exact Register alias ,fixture,David Warner,male
+David Warner,dcce6f09,Kathmandu Gurkhas,2026-11-09,Chitwan Rhinos,Dated Cricsheet match 1558601 (2026-11-09) playing roster; exact Register alias ,fixture,David Warner,male
+Sahil Patel,0b74c729,Kathmandu Gurkhas,2026-11-09,Chitwan Rhinos,Dated Cricsheet match 1558601 (2026-11-09) playing roster; exact Register alias ,fixture,Sahil Patel,male
+Kusal Mendis,5d1e7582,Sri Lanka,2026-11-09,Pakistan,Dated Cricsheet match 1550711 (2026-11-09) playing roster; exact Register alias ,fixture,Kusal Mendis,male
+Ganesh Gautam,55dff250,Kathmandu Gurkhas,2026-11-13,Sudurpaschim Royals,Dated Cricsheet match 1558605 (2026-11-13) playing roster; registered label ,fixture,Ganesh Gautam,male
+Jahandad Khan,22d73540,Kathmandu Gurkhas,2026-11-13,Sudurpaschim Royals,Dated Cricsheet match 1558605 (2026-11-13) playing roster; registered label ,fixture,Jahandad Khan,male
+Sahil Patel,0b74c729,Kathmandu Gurkhas,2026-11-13,Sudurpaschim Royals,Dated Cricsheet match 1558605 (2026-11-13) playing roster; exact Register alias ,fixture,Sahil Patel,male
+Santosh Yadav,ef342bdb,Kathmandu Gurkhas,2026-11-13,Sudurpaschim Royals,Dated Cricsheet match 1558605 (2026-11-13) playing roster; registered label ,fixture,Santosh Yadav,male
+Ganesh Gautam,55dff250,Kathmandu Gurkhas,2026-11-15,Pokhara Avengers,Dated Cricsheet match 1558609 (2026-11-15) playing roster; registered label ,fixture,Ganesh Gautam,male
+Jahandad Khan,22d73540,Kathmandu Gurkhas,2026-11-15,Pokhara Avengers,Dated Cricsheet match 1558609 (2026-11-15) playing roster; registered label ,fixture,Jahandad Khan,male
+Santosh Yadav,ef342bdb,Kathmandu Gurkhas,2026-11-15,Pokhara Avengers,Dated Cricsheet match 1558609 (2026-11-15) playing roster; registered label ,fixture,Santosh Yadav,male
+Jahandad Khan,22d73540,Kathmandu Gurkhas,2026-11-18,Chitwan Rhinos,Dated Cricsheet match 1558611 (2026-11-18) playing roster; registered label ,fixture,Jahandad Khan,male
+Sahil Patel,0b74c729,Kathmandu Gurkhas,2026-11-18,Chitwan Rhinos,Dated Cricsheet match 1558611 (2026-11-18) playing roster; exact Register alias ,fixture,Sahil Patel,male
+Sam Heazlett,e00a9155,Kathmandu Gurkhas,2026-11-18,Chitwan Rhinos,Dated Cricsheet match 1558611 (2026-11-18) playing roster; exact Register alias ,fixture,Sam Heazlett,male
+Santosh Yadav,ef342bdb,Kathmandu Gurkhas,2026-11-18,Chitwan Rhinos,Dated Cricsheet match 1558611 (2026-11-18) playing roster; registered label ,fixture,Santosh Yadav,male
+Kusal Mendis,5d1e7582,Sharjah Warriorz,2026-12-01,Gulf Giants,Dated Cricsheet match 1557456 (2026-12-01) playing roster; exact Register alias ,fixture,Kusal Mendis,male
+Aadil Ansari,70ced7f2,Kathmandu Gurkhas,2026-11-13,Sudurpaschim Royals,the source 2026 squad identity 7SJ; dated fixture 14HL,team,Mohammad Aadil Alam,male
+Aadil Ansari,70ced7f2,Kathmandu Gurkhas,2026-11-15,Pokhara Avengers,the source 2026 squad identity 7SJ; dated fixture 14HP,team,Mohammad Aadil Alam,male
+Abinash Bohara,64fb6b15,Sudurpaschim Royals,2026-11-13,Kathmandu Gurkhas,the source 2026 squad identity Z6; dated fixture 14HL,team,Abinash Bohara,male
+Mohammad Aadil Alam,70ced7f2,Kathmandu Gurkhas,2026-11-18,Chitwan Rhinos,the source 2026 squad identity 7SJ; dated fixture 14HR,team,Mohammad Aadil Alam,male
+Munasinghe Arachchige Dushan Ishara,58431ca0,Kathmandu Gurkhas,2026-11-15,Pokhara Avengers,the source 2026 squad identity 907; dated fixture 14HP,team,Dushan Hemantha,male
+Sahan Arachchige,c05f9d20,Kathmandu Gurkhas,2026-11-13,Sudurpaschim Royals,the source 2026 squad identity 4XN; dated fixture 14HL,team,Sahan Arachchige,male
+Sahan Arachchige,c05f9d20,Kathmandu Gurkhas,2026-11-15,Pokhara Avengers,the source 2026 squad identity 4XN; dated fixture 14HP,team,Sahan Arachchige,male
+Sahan Arachchige,c05f9d20,Kathmandu Gurkhas,2026-11-18,Chitwan Rhinos,the source 2026 squad identity 4XN; dated fixture 14HR,team,Sahan Arachchige,male
+Saif Zaib,ab01e323,Sudurpaschim Royals,2026-11-13,Kathmandu Gurkhas,the source 2026 squad identity 3IP; dated fixture 14HL,team,Saif Zaib,male
+Saif Zaib,ab01e323,Sudurpaschim Royals,2026-11-19,Chitwan Rhinos,the source 2026 squad identity 3IP; dated fixture 14HS,team,Saif Zaib,male
+Saif Zaib,ab01e323,Sudurpaschim Royals,2026-11-21,Lumbini Lions,the source 2026 squad identity 3IP; dated fixture 14HT,team,Saif Zaib,male
+Sam Heazlett,e00a9155,Kathmandu Gurkhas,2026-11-15,Pokhara Avengers,the source 2026 squad identity 1ZM; dated fixture 14HP,team,Sam Heazlett,male
+Sherfane Rutherford,d014d5ac,Sudurpaschim Royals,2026-11-13,Kathmandu Gurkhas,the source 2026 squad identity EH; dated fixture 14HL,team,Sherfane Rutherford,male
+Sonu Devkota,61787367,Kathmandu Gurkhas,2026-11-13,Sudurpaschim Royals,the source 2026 squad identity 72R; dated fixture 14HL,team,Sonu Devkota,male
+Sonu Devkota,61787367,Kathmandu Gurkhas,2026-11-15,Pokhara Avengers,the source 2026 squad identity 72R; dated fixture 14HP,team,Sonu Devkota,male
+William Bosisto,04ef663a,Kathmandu Gurkhas,2026-11-13,Sudurpaschim Royals,the source 2026 squad identity 20N; dated fixture 14HL,team,William Bosisto,male
+William Bosisto,04ef663a,Kathmandu Gurkhas,2026-11-15,Pokhara Avengers,the source 2026 squad identity 20N; dated fixture 14HP,team,William Bosisto,male
+William Bosisto,04ef663a,Kathmandu Gurkhas,2026-11-18,Chitwan Rhinos,the source 2026 squad identity 20N; dated fixture 14HR,team,William Bosisto,male
+Faraz Akram,38214163,Mashonaland Eagles,2026-11-01,Matabeleland Tuskers,Exact Pro50 scorecard confirms played and team,fixture,Faraz Akram,male
+Tony Munyonga,fbcfa528,Mashonaland Eagles,2026-11-01,Matabeleland Tuskers,Exact Pro50 scorecard confirms played and team,fixture,Tony Munyonga,male
+Brian Mudzinganyama,15e2985c,Matabeleland Tuskers,2026-11-01,Mashonaland Eagles,Exact Pro50 scorecard confirms played and team,fixture,Brian Mudzinganyama,male
+Milton Shumba,6766ca00,Matabeleland Tuskers,2026-11-01,Mashonaland Eagles,Exact Pro50 scorecard confirms played and team,fixture,Milton Shumba,male
+Alistair Frost,a7750ab4,Mountaineers,2026-11-01,Mid West Rhinos,Exact Pro50 scorecard confirms played and team,fixture,Alistair Frost,male
+Joylord Gumbie,c8d74c21,Mountaineers,2026-11-01,Mid West Rhinos,Exact Pro50 scorecard confirms played and team,fixture,Joylord Gumbie,male
+Tendai Chatara,5bbabe59,Mountaineers,2026-11-01,Mid West Rhinos,Exact Pro50 scorecard confirms played and team,fixture,Tendai Chatara,male
+Timycen Maruma,f55c526f,Mountaineers,2026-11-01,Mid West Rhinos,Exact Pro50 scorecard confirms played and team,fixture,Timycen Maruma,male
+Victor Nyauchi,1bd16445,Mountaineers,2026-11-01,Mid West Rhinos,Exact Pro50 scorecard confirms played and team,fixture,Victor Nyauchi,male
+Tony Munyonga,fbcfa528,Mashonaland Eagles,2026-11-15,Mountaineers,Exact Pro50 scorecard confirms played and team,fixture,Tony Munyonga,male
+Alistair Frost,a7750ab4,Mountaineers,2026-11-15,Mashonaland Eagles,Exact Pro50 scorecard confirms played and team,fixture,Alistair Frost,male
+Joylord Gumbie,c8d74c21,Mountaineers,2026-11-15,Mashonaland Eagles,Exact Pro50 scorecard confirms played and team,fixture,Joylord Gumbie,male
+Tendai Chatara,5bbabe59,Mountaineers,2026-11-15,Mashonaland Eagles,Exact Pro50 scorecard confirms played and team,fixture,Tendai Chatara,male
+Timycen Maruma,f55c526f,Mountaineers,2026-11-15,Mashonaland Eagles,Exact Pro50 scorecard confirms played and team,fixture,Timycen Maruma,male
+Maggie Clark,a88f29bd,Adelaide Strikers Women,2026-10-31,Melbourne Stars Women,Dated squad identity only; no playing XI claim: ,fixture,Maggie Clark,female
+Anesu Catherine Mushangwe,db873292,Adelaide Strikers Women,2026-11-05,Brisbane Heat Women,Dated squad identity only; no playing XI claim: ,fixture,Anesu Mushangwe,female
+Maggie Clark,a88f29bd,Adelaide Strikers Women,2026-11-05,Brisbane Heat Women,Dated squad identity only; no playing XI claim: ,fixture,Maggie Clark,female
+Gus Atkinson,add6bd03,England,2026-11-13,Australia,Dated squad identity only; no playing XI claim: ECB named ODI squad; match preview ,fixture,Gus Atkinson,male
+Gus Atkinson,add6bd03,England,2026-11-15,Australia,Dated XI identity verified: Confirmed XI ,fixture,Gus Atkinson,male
+Tia Davidge,37436bac,Melbourne Stars Women,2026-11-16,Sydney Thunder Women,Dated squad identity only; no playing XI claim: ,fixture,Tia Davidge,female
+Grace Lyons,41f8dd0e,Sydney Sixers Women,2026-11-17,Adelaide Strikers Women,Dated squad identity only; no playing XI claim: Season-long club replacement  and named dated match squad ,fixture,Grace Lyons,female
+Maggie Clark,a88f29bd,Adelaide Strikers Women,2026-11-17,Sydney Sixers Women,Dated squad identity only; no playing XI claim:; preceding unchanged squad confirmed by dated match roster ,fixture,Maggie Clark,female
+Gus Atkinson,add6bd03,England,2026-11-18,Australia,Dated squad identity only; no playing XI claim: ,fixture,Gus Atkinson,male
+Maggie Clark,a88f29bd,Adelaide Strikers Women,2026-11-20,Melbourne Renegades Women,Dated squad identity only; no playing XI claim: ,fixture,Maggie Clark,female
+Grace Lyons,41f8dd0e,Sydney Sixers Women,2026-11-21,Perth Scorchers Women,Dated squad identity only; no playing XI claim: ,fixture,Grace Lyons,female
+Lucy Wilson,6507a0e1,Melbourne Renegades Women,2026-11-22,Melbourne Stars Women,Dated squad identity only; no playing XI claim: Official season roster; dated squad ,fixture,Lucy Wilson,female
+Maggie Clark,a88f29bd,Adelaide Strikers Women,2026-11-22,Brisbane Heat Women,Dated squad identity only; no playing XI claim: Club signing; dated announced squad ,fixture,Maggie Clark,female
+Tia Davidge,37436bac,Melbourne Stars Women,2026-11-22,Melbourne Renegades Women,Dated squad identity only; no playing XI claim: ,fixture,Tia Davidge,female
+Lucy Wilson,6507a0e1,Melbourne Renegades Women,2026-11-25,Brisbane Heat Women,Dated squad identity only; no playing XI claim: Official season roster; dated squad ,fixture,Lucy Wilson,female
+Grace Lyons,41f8dd0e,Sydney Sixers Women,2026-11-26,Melbourne Stars Women,Dated squad identity only; no playing XI claim: ,fixture,Grace Lyons,female
+Maggie Clark,a88f29bd,Adelaide Strikers Women,2026-11-26,Sydney Thunder Women,Dated squad identity only; no playing XI claim: ,fixture,Maggie Clark,female
+Tia Davidge,37436bac,Melbourne Stars Women,2026-11-26,Sydney Sixers Women,Dated squad identity only; no playing XI claim: ,fixture,Tia Davidge,female
+Grace Lyons,41f8dd0e,Sydney Sixers Women,2026-11-28,Sydney Thunder Women,Dated squad identity only; no playing XI claim: Official club names her in unchanged final squad; confirmed in dated Nov 28 squad ,fixture,Grace Lyons,female
+Lucy Wilson,6507a0e1,Melbourne Renegades Women,2026-11-28,Melbourne Stars Women,Dated squad identity only; no playing XI claim: Official season roster; dated squad ,fixture,Lucy Wilson,female
+Maggie Clark,a88f29bd,Adelaide Strikers Women,2026-11-29,Hobart Hurricanes Women,Dated squad identity only; no playing XI claim: Club signing; dated 13-player squad ,fixture,Maggie Clark,female
+Lucy Wilson,6507a0e1,Melbourne Renegades Women,2026-12-01,Brisbane Heat Women,Dated squad identity only; no playing XI claim: Official season roster; dated squad ,fixture,Lucy Wilson,female
+Devine,de69af96,Perth Scorchers Women,2026-12-05,Sydney Sixers Women,Dated squad identity only; no playing XI claim: ,fixture,Sophie Devine,female
+Grace Lyons,41f8dd0e,Sydney Sixers Women,2026-12-05,Perth Scorchers Women,Dated squad identity only; no playing XI claim: ,fixture,Grace Lyons,female
+Mackeon,59ff3c57,Perth Scorchers Women,2026-12-05,Sydney Sixers Women,Dated squad identity only; no playing XI claim: ,fixture,Ines McKeon,female
+A Esterhuysen,d12f9a43,Perth Scorchers,2026-12-12,Melbourne Renegades,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Albert Esterhuysen,male
+Aht Donald,72918338,Perth Scorchers,2026-12-12,Melbourne Renegades,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Aneurin Donald,male
+Albert Esterhuysen,d12f9a43,Perth Scorchers,2026-12-12,Melbourne Renegades,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Albert Esterhuysen,male
+Aneurin Donald,72918338,Perth Scorchers,2026-12-12,Melbourne Renegades,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Aneurin Donald,male
+BA Manenti,ab21795b,Melbourne Renegades,2026-12-12,Perth Scorchers,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Ben Manenti,male
+C Harrison,f655d740,Perth Scorchers,2026-12-12,Melbourne Renegades,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Calvin Harrison,male
+CA Lynn,45eda7c8,Melbourne Renegades,2026-12-12,Perth Scorchers,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Chris Lynn,male
+Calvin Harrison,f655d740,Perth Scorchers,2026-12-12,Melbourne Renegades,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Calvin Harrison,male
+Chris Lynn,45eda7c8,Melbourne Renegades,2026-12-12,Perth Scorchers,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Chris Lynn,male
+JM Bairstow,abb83e27,Melbourne Renegades,2026-12-12,Perth Scorchers,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Jonny Bairstow,male
+Jonny Bairstow,abb83e27,Melbourne Renegades,2026-12-12,Perth Scorchers,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Jonny Bairstow,male
+M Hennig,7a19c125,Melbourne Renegades,2026-12-12,Perth Scorchers,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Matt Hennig,male
+MG Bracewell,e38bce7a,Melbourne Renegades,2026-12-12,Perth Scorchers,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Michael Bracewell,male
+Matt Henning,7a19c125,Melbourne Renegades,2026-12-12,Perth Scorchers,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Matt Hennig,male
+Michael Bracewell,e38bce7a,Melbourne Renegades,2026-12-12,Perth Scorchers,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Michael Bracewell,male
+W Malajczuk,2d695f1c,Perth Scorchers,2026-12-12,Melbourne Renegades,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Will Malajczuk,male
+Will Malajczuk,2d695f1c,Perth Scorchers,2026-12-12,Melbourne Renegades,"Season roster identity only, not a final match squad or XI: Official fixture  and official season team ",fixture,Will Malajczuk,male
+Olivia Gain,67913804,Canterbury,2026-11-28,Wellington,Active XI; NZC profile ,fixture,Olivia Gain,female
+Kristian Clarke,1e1a8922,Northern Districts,2026-11-18,Auckland Aces,Active XI; NZC profile ,fixture,Kristian Clarke,male
+Olivia Gain,67913804,Canterbury,2026-11-27,Wellington,Active XI; NZC profile ,fixture,Olivia Gain,female
+Matthew Buchanan Rowe,dac46e22,Canterbury,2026-11-03,Otago Volts,Active XI; NZC profile ,fixture,Matthew Buchanan Rowe,male
+Samuel Morgan,6533ef33,Wellington Firebirds,2026-11-03,Northern Districts,Active XI; NZC profile ,fixture,Sam Morgan,male
+Samuel Morgan,6533ef33,Wellington Firebirds,2026-11-07,Auckland Aces,Active XI; NZC profile ,fixture,Sam Morgan,male
+Matthew Buchanan Rowe,dac46e22,Canterbury,2026-11-11,Northern Districts,Active XI; NZC profile ,fixture,Matthew Buchanan Rowe,male
+Bella James,57bdbc16,Otago,2026-11-13,Canterbury,Active XI; NZC profile ,fixture,Bella James,female
+Bella James,57bdbc16,Otago,2026-11-14,Canterbury,Active XI; NZC profile ,fixture,Bella James,female
+Yasmeen Kareem,352a440c,Central Districts,2026-11-28,Otago,Active XI; NZC profile; exact team spelling ,fixture,Yaz Kareem,female
+Ella Drumm,f50e8812,Auckland,2026-11-27,Northern Districts,Identity only; no innings implied. Active XI; NZC profile ,fixture,Ella Drumm,female
+Saffron Wilson,5d96f441,Otago,2026-11-28,Central Districts,Identity only; no innings implied. Active XI; NZC profile ,fixture,Saffron Wilson,female
+Hannah Ryan,687706c2,Canterbury,2026-11-28,Wellington,Identity only; no innings implied. Active XI; NZC profile ,fixture,Hannah Ryan,female
+Saffron Wilson,5d96f441,Otago,2026-11-27,Central Districts,Identity only; no innings implied. Active XI; NZC profile ,fixture,Saffron Wilson,female
+Ella Drumm,f50e8812,Auckland,2026-11-28,Northern Districts,Identity only; no innings implied. Active XI; NZC profile ,fixture,Ella Drumm,female
+Jaskaran Sandhu,c6eecee7,Auckland Aces,2026-11-07,Wellington Firebirds,Identity only; no innings implied. Active XI; NZC profile ,fixture,Jaskaran Sandhu,male
+Harriet Cuttance,2db5685b,Otago,2026-11-28,Central Districts,Identity only; no innings implied. Active XI; NZC profile; both spellings ,fixture,Harriett Cuttance,female
+Sophie Court,7bc386fa,Northern Districts,2026-11-28,Auckland,Identity only; no innings implied. Active XI; NZC profile ,fixture,Sophie Court,female
+Anvi Verma,ca4cfadb,Wellington,2026-11-28,Canterbury,Identity only; no innings implied. Active XI; NZC profile ,fixture,Anvi Verma,female
+Isy Parry,ff5fb853,Wellington,2026-11-28,Canterbury,Identity only; no innings implied. Active XI; NZC profile ,fixture,Isy Parry,female
+Samantha Borcoski,257ce3d5,Canterbury,2026-11-28,Wellington,Identity only; no innings implied. Active XI; NZC profile ,fixture,Sammy Borcoski,female
+Jaskaran Sandhu,c6eecee7,Auckland Aces,2026-11-03,Central Stags,Identity only; no innings implied. Active XI; NZC profile ,fixture,Jaskaran Sandhu,male
+Jaskaran Sandhu,c6eecee7,Auckland Aces,2026-11-11,Otago Volts,Identity only; no innings implied. Active XI; NZC profile ,fixture,Jaskaran Sandhu,male
+Ciara Elizabeth Hartland,28fe7dd6,Canterbury,2026-11-28,Wellington,Identity only; no innings implied. Active XI; NZC profile ,fixture,Ciara Hartland,female
+Ella GC Drumm,f50e8812,Auckland,2026-11-27,Northern Districts,Identity only; no innings implied. Active XI; NZC profile ,fixture,Ella Drumm,female
+Ella GC Drumm,f50e8812,Auckland,2026-11-28,Northern Districts,Identity only; no innings implied. Active XI; NZC profile ,fixture,Ella Drumm,female
+Kat Thomas,cb2af330,Auckland,2026-11-28,Northern Districts,Identity only; no innings implied. Active XI; NZC profile ,fixture,Kat Thomas,female
+Neha Ramanathan,84392601,Wellington,2026-11-28,Canterbury,Identity only; no innings implied. Active XI; NZC profile ,fixture,Neha Ramanathan,female
+Jaskaran Sandhu,c6eecee7,Auckland Aces,2026-10-30,Northern Districts,Identity only; no innings implied. Active XI; NZC profile ,fixture,Jaskaran Sandhu,male
+Saffron Wilson,5d96f441,Otago,2026-11-13,Canterbury,Identity only; no innings implied. Active XI; NZC profile ,fixture,Saffron Wilson,female
+Ella GC Drumm,f50e8812,Auckland,2026-11-14,Wellington,Identity only; no innings implied. Active XI; NZC profile ,fixture,Ella Drumm,female
+Saffron Wilson,5d96f441,Otago,2026-11-14,Canterbury,Identity only; no innings implied. Active XI; NZC profile ,fixture,Saffron Wilson,female
+Harleen Deol,3664712e,North Zone Women,2026-11-26,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Harleen Deol,female
+Uma Chetry,8f8f94fd,East Zone Women,2026-11-26,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Uma Chetry,female
+Aishwarya Singh,a69f861c,East Zone Women,2026-11-26,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Aishwarya Singh,female
+Mouchaity Debnath,b41f1042,East Zone Women,2026-11-26,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Mouchaity Debnath,female
+Priya Punia,8d887a02,North Zone Women,2026-11-26,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Priya Punia,female
+Shafali Verma,d8f59089,North Zone Women,2026-11-26,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Shafali Verma,female
+Shweta Sehrawat,0e9d4094,North Zone Women,2026-11-26,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Shweta Sehrawat,female
+Tanusree Sarkar,9040c4b1,East Zone Women,2026-11-26,North Zone Women,"Dated women’s fixture squad, not XI proof:;; BCCI embedded playerId 80298:",fixture,Tanusree Sarkar,female
+Aishwarya S Singh,a69f861c,East Zone Women,2026-11-26,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Aishwarya Singh,female
+Shefali Verma,d8f59089,North Zone Women,2026-11-26,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Shafali Verma,female
+Shweta Sanjay Sehrawat,0e9d4094,North Zone Women,2026-11-26,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Shweta Sehrawat,female
+Tanusree Makhanlal Sarkar,9040c4b1,East Zone Women,2026-11-26,North Zone Women,"Dated women’s fixture squad, not XI proof:;; BCCI embedded playerId 80298:",fixture,Tanusree Sarkar,female
+Deepti Sharma,201fef33,Central Zone Women,2026-11-26,North East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Deepti Sharma,female
+Varnika Choudhary,e96051ce,Central Zone Women,2026-11-26,North East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Varnika Singh,female
+Debasmita Debabrata Dutta,ff68179c,North East Zone Women,2026-11-26,Central Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Debasmita Dutta,female
+Pratika Rawal,45a13dcf,Central Zone Women,2026-11-26,North East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Pratika Rawal,female
+- Sentilemla,3ba01819,North East Zone Women,2026-11-26,Central Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Sentilemla Imsong,female
+Pratika Pradeep Rawal,45a13dcf,Central Zone Women,2026-11-26,North East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Pratika Rawal,female
+Sentilemla Imsong,3ba01819,North East Zone Women,2026-11-26,Central Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Sentilemla Imsong,female
+Dayalan Hemalatha,1d6ff329,South Zone Women,2026-11-26,West Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Dayalan Hemalatha,female
+Gunalan Kamalini,2a5ed897,South Zone Women,2026-11-26,West Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Gunalan Kamalini,female
+Sanika Chalke,b957b937,West Zone Women,2026-11-26,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Saanika Chalke,female
+Satheesh Shubha,6f9170c6,South Zone Women,2026-11-26,West Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Satheesh Shubha,female
+Smriti Mandhana,5d2eda89,West Zone Women,2026-11-26,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Smriti Mandhana,female
+Jemimah Ivan Rodrigues,cb08b611,West Zone Women,2026-11-26,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Jemimah Rodrigues,female
+Jemimah Rodrigues,cb08b611,West Zone Women,2026-11-26,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Jemimah Rodrigues,female
+Debasmita Debabrata Dutta,ff68179c,North East Zone Women,2026-11-28,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Debasmita Dutta,female
+Tanisha Singh,d4c7b46e,North Zone Women,2026-11-28,North East Zone Women,"Dated women’s fixture squad, not XI proof:;; BCCI embedded playerId 80285:;; separate Tanisha Ohlan playerId 87654: ",fixture,Tanisha Singh,female
+Sentilemla Imsong,3ba01819,North East Zone Women,2026-11-28,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Sentilemla Imsong,female
+Shafali Verma,d8f59089,North Zone Women,2026-11-28,North East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Shafali Verma,female
+- Sentilemla,3ba01819,North East Zone Women,2026-11-28,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Sentilemla Imsong,female
+Shefali Verma,d8f59089,North Zone Women,2026-11-28,North East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Shafali Verma,female
+Harleen Deol,3664712e,North Zone Women,2026-11-30,West Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Harleen Deol,female
+Smriti Mandhana,5d2eda89,West Zone Women,2026-11-30,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Smriti Mandhana,female
+Tanisha Singh,d4c7b46e,North Zone Women,2026-11-30,West Zone Women,"Dated women’s fixture squad, not XI proof:;; BCCI embedded playerId 80285:;; separate Tanisha Ohlan playerId 87654: ",fixture,Tanisha Singh,female
+Tejal Hasabnis,9728fe6c,West Zone Women,2026-11-30,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Tejal Hasabnis,female
+Jemimah Ivan Rodrigues,cb08b611,West Zone Women,2026-11-30,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Jemimah Rodrigues,female
+Shafali Verma,d8f59089,North Zone Women,2026-11-30,West Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Shafali Verma,female
+Jemimah Rodrigues,cb08b611,West Zone Women,2026-11-30,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Jemimah Rodrigues,female
+Shefali Verma,d8f59089,North Zone Women,2026-11-30,West Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Shafali Verma,female
+Dayalan Hemalatha,1d6ff329,South Zone Women,2026-11-30,Central Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Dayalan Hemalatha,female
+Deepti Sharma,201fef33,Central Zone Women,2026-11-30,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Deepti Sharma,female
+Pratika Rawal,45a13dcf,Central Zone Women,2026-11-30,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Pratika Rawal,female
+Satheesh Shubha,6f9170c6,South Zone Women,2026-11-30,Central Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Satheesh Shubha,female
+Nuzhat Masih Parween,e87e87ee,Central Zone Women,2026-11-30,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Nuzhat Parween,female
+Parasa Ranga Lakshmi,17dc8dd5,South Zone Women,2026-11-30,Central Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Ranga Lakshmi,female
+Pratika Pradeep Rawal,45a13dcf,Central Zone Women,2026-11-30,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Pratika Rawal,female
+Nuzhat Parween,e87e87ee,Central Zone Women,2026-11-30,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Nuzhat Parween,female
+Ranga Lakshmi,17dc8dd5,South Zone Women,2026-11-30,Central Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Ranga Lakshmi,female
+Dayalan Hemalatha,1d6ff329,South Zone Women,2026-12-02,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Dayalan Hemalatha,female
+Priya Punia,8d887a02,North Zone Women,2026-12-02,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Priya Punia,female
+Satheesh Shubha,6f9170c6,South Zone Women,2026-12-02,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Satheesh Shubha,female
+Vanshika Lila,a177ffad,North Zone Women,2026-12-02,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Vanshika Lila,female
+Kanika Ahuja,58593620,North Zone Women,2026-12-02,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Kanika Ahuja,female
+Pranavi Chandra,26bdb600,South Zone Women,2026-12-02,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Pranavi Chandra,female
+Kanika S Ahuja,58593620,North Zone Women,2026-12-02,South Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Kanika Ahuja,female
+Pranavi Chandra Srinivas Velagapudi,26bdb600,South Zone Women,2026-12-02,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Pranavi Chandra,female
+Disha Deepak Kasat,fc0155d9,Central Zone Women,2026-12-02,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Disha Kasat,female
+Disha Kasat,fc0155d9,Central Zone Women,2026-12-02,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Disha Kasat,female
+Nuzhat Masih Parween,e87e87ee,Central Zone Women,2026-12-02,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Nuzhat Parween,female
+Nuzhat Parween,e87e87ee,Central Zone Women,2026-12-02,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Nuzhat Parween,female
+Raghvi Anand Singh Bist,19826516,Central Zone Women,2026-12-02,East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Raghvi Bist,female
+Tanmayee Behera,f4d23793,East Zone Women,2026-12-02,Central Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Tanmayee Behera,female
+Tanusree Makhanlal Sarkar,9040c4b1,East Zone Women,2026-12-02,Central Zone Women,"Dated women’s fixture squad, not XI proof:;; BCCI embedded playerId 80298:",fixture,Tanusree Sarkar,female
+Tanusree Sarkar,9040c4b1,East Zone Women,2026-12-02,Central Zone Women,"Dated women’s fixture squad, not XI proof:;; BCCI embedded playerId 80298:",fixture,Tanusree Sarkar,female
+Uma Chetry,8f8f94fd,East Zone Women,2026-12-02,Central Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Uma Chetry,female
+Debasmita Debabrata Dutta,ff68179c,North East Zone Women,2026-12-02,West Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Debasmita Dutta,female
+Humaira Yusufamir Kazi,16954a36,West Zone Women,2026-12-02,North East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Humaira Kazi,female
+Sanika Chalke,b957b937,West Zone Women,2026-12-02,North East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Saanika Chalke,female
+Tejal Hasabnis,9728fe6c,West Zone Women,2026-12-02,North East Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Tejal Hasabnis,female
+Gautami Naik,52183095,West Zone Women,2026-12-04,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Gautami Naik,female
+Humaira Yusufamir Kazi,16954a36,West Zone Women,2026-12-04,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Humaira Kazi,female
+Priya Punia,8d887a02,North Zone Women,2026-12-04,West Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Priya Punia,female
+Tejal Hasabnis,9728fe6c,West Zone Women,2026-12-04,North Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Tejal Hasabnis,female
+Vanshika Lila,a177ffad,North Zone Women,2026-12-04,West Zone Women,"Dated women’s fixture squad, not XI proof:",fixture,Vanshika Lila,female
+Aayushi Thakre,1d15b092,Vidarbha Women,2026-11-16,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Aayushi Thakre,female
+Satheesh Shubha,6f9170c6,Karnataka Women,2026-11-16,Vidarbha Women,"Dated women’s fixture squad, not XI proof:",fixture,Satheesh Shubha,female
+Shraddha Nabira,ec114727,Vidarbha Women,2026-11-16,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Shraddha Nabira,female
+Vrinda Dinesh,3a015a5f,Karnataka Women,2026-11-16,Vidarbha Women,"Dated women’s fixture squad, not XI proof:",fixture,Vrinda Dinesh,female
+Disha Kasat,fc0155d9,Vidarbha Women,2026-11-16,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Disha Kasat,female
+Niki Prasad,f903aec2,Karnataka Women,2026-11-16,Vidarbha Women,"Dated women’s fixture squad, not XI proof:",fixture,Niki Prasad,female
+Disha Deepak Kasat,fc0155d9,Vidarbha Women,2026-11-16,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Disha Kasat,female
+Nikki Siribhagwan Prasad,f903aec2,Karnataka Women,2026-11-16,Vidarbha Women,"Dated women’s fixture squad, not XI proof:",fixture,Niki Prasad,female
+Damini Bankar,b4107195,Maharashtra Women,2026-11-16,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Damini Bankar,female
+Gautami Naik,52183095,Maharashtra Women,2026-11-16,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Gautami Naik,female
+Minnu Mani,8d1ade08,Railways Women,2026-11-16,Maharashtra Women,"Dated women’s fixture squad, not XI proof:",fixture,Minnu Mani,female
+Shipra Ramdular Giri,98d5ebb7,Railways Women,2026-11-16,Maharashtra Women,"Dated women’s fixture squad, not XI proof:",fixture,Shipra Giri,female
+Tejal Hasabnis,9728fe6c,Maharashtra Women,2026-11-16,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Tejal Hasabnis,female
+Pratika Rawal,45a13dcf,Railways Women,2026-11-16,Maharashtra Women,"Dated women’s fixture squad, not XI proof:",fixture,Pratika Rawal,female
+Pratika Pradeep Rawal,45a13dcf,Railways Women,2026-11-16,Maharashtra Women,"Dated women’s fixture squad, not XI proof:",fixture,Pratika Rawal,female
+Amrita Joseph,0e06b0b5,Baroda Women,2026-11-16,Delhi Women,"Dated women’s fixture squad, not XI proof:",fixture,Amrita Joseph,female
+Atoshi Banerjee,79771b49,Baroda Women,2026-11-16,Delhi Women,"Dated women’s fixture squad, not XI proof:",fixture,Atoshi Banerjee,female
+Deeksha Sharma,f1a1b658,Delhi Women,2026-11-16,Baroda Women,"Dated women’s fixture squad, not XI proof:",fixture,Deeksha Sharma,female
+Nidhi Dhrmuniya,9b4f11be,Baroda Women,2026-11-16,Delhi Women,"Dated women’s fixture squad, not XI proof:",fixture,Nidhi Dhamuniya,female
+Priya Punia,8d887a02,Delhi Women,2026-11-16,Baroda Women,"Dated women’s fixture squad, not XI proof:",fixture,Priya Punia,female
+Humaira Yusufamir Kazi,16954a36,Mumbai Women,2026-11-16,Andhra Women,"Dated women’s fixture squad, not XI proof:",fixture,Humaira Kazi,female
+Kandregula Devika,f7de2416,Andhra Women,2026-11-16,Mumbai Women,"Dated women’s fixture squad, not XI proof:",fixture,Devika Kandregula,female
+Sanika Chalke,b957b937,Mumbai Women,2026-11-16,Andhra Women,"Dated women’s fixture squad, not XI proof:",fixture,Saanika Chalke,female
+Jemimah Ivan Rodrigues,cb08b611,Mumbai Women,2026-11-16,Andhra Women,"Dated women’s fixture squad, not XI proof:",fixture,Jemimah Rodrigues,female
+Parasa Ranga Lakshmi,17dc8dd5,Andhra Women,2026-11-16,Mumbai Women,"Dated women’s fixture squad, not XI proof:",fixture,Ranga Lakshmi,female
+Ranga Lakshmi,17dc8dd5,Andhra Women,2026-11-16,Mumbai Women,"Dated women’s fixture squad, not XI proof:",fixture,Ranga Lakshmi,female
+Jemimah Rodrigues,cb08b611,Mumbai Women,2026-11-16,Andhra Women,"Dated women’s fixture squad, not XI proof:",fixture,Jemimah Rodrigues,female
+Akhila Pavani,04edcc06,Andhra Women,2026-11-18,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Akhila Pavani,female
+Neeragattu Anusha,f7196626,Andhra Women,2026-11-18,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Neeragattu Anusha,female
+Parasa Ranga Lakshmi,17dc8dd5,Andhra Women,2026-11-18,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Ranga Lakshmi,female
+Pratika Rawal,45a13dcf,Railways Women,2026-11-18,Andhra Women,"Dated women’s fixture squad, not XI proof: ",fixture,Pratika Rawal,female
+Riya Chaudhari,f2f4cbed,Railways Women,2026-11-18,Andhra Women,"Dated women’s fixture squad, not XI proof:",fixture,Riya Chaudhari,female
+Shipra Ramdular Giri,98d5ebb7,Railways Women,2026-11-18,Andhra Women,"Dated women’s fixture squad, not XI proof: ",fixture,Shipra Giri,female
+Pratika Pradeep Rawal,45a13dcf,Railways Women,2026-11-18,Andhra Women,"Dated women’s fixture squad, not XI proof: ",fixture,Pratika Rawal,female
+Ranga Lakshmi,17dc8dd5,Andhra Women,2026-11-18,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Ranga Lakshmi,female
+Riya Surendra Chaudhari,f2f4cbed,Railways Women,2026-11-18,Andhra Women,"Dated women’s fixture squad, not XI proof:",fixture,Riya Chaudhari,female
+Vasavi Akhila Pavani,04edcc06,Andhra Women,2026-11-18,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Akhila Pavani,female
+Niki Prasad,f903aec2,Karnataka Women,2026-11-18,Delhi Women,"Dated women’s fixture squad, not XI proof: ",fixture,Niki Prasad,female
+Satheesh Shubha,6f9170c6,Karnataka Women,2026-11-18,Delhi Women,"Dated women’s fixture squad, not XI proof: ",fixture,Satheesh Shubha,female
+Tanisha Singh,d4c7b46e,Delhi Women,2026-11-18,Karnataka Women,"Dated women’s fixture squad, not XI proof:; BCCI embedded playerId 80285:;; separate Tanisha Ohlan playerId 87654: ",fixture,Tanisha Singh,female
+Vanshika Lila,a177ffad,Delhi Women,2026-11-18,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Vanshika Lila,female
+Vrinda Dinesh,3a015a5f,Karnataka Women,2026-11-18,Delhi Women,"Dated women’s fixture squad, not XI proof: ",fixture,Vrinda Dinesh,female
+Nikki Siribhagwan Prasad,f903aec2,Karnataka Women,2026-11-18,Delhi Women,"Dated women’s fixture squad, not XI proof: ",fixture,Niki Prasad,female
+Gautami Naik,52183095,Maharashtra Women,2026-11-18,Mumbai Women,"Dated women’s fixture squad, not XI proof: ",fixture,Gautami Naik,female
+Humaira Yusufamir Kazi,16954a36,Mumbai Women,2026-11-18,Maharashtra Women,"Dated women’s fixture squad, not XI proof: ",fixture,Humaira Kazi,female
+Jemimah Ivan Rodrigues,cb08b611,Mumbai Women,2026-11-18,Maharashtra Women,"Dated women’s fixture squad, not XI proof: ",fixture,Jemimah Rodrigues,female
+Sanika Chalke,b957b937,Mumbai Women,2026-11-18,Maharashtra Women,"Dated women’s fixture squad, not XI proof:",fixture,Saanika Chalke,female
+Smriti Mandhana,5d2eda89,Maharashtra Women,2026-11-18,Mumbai Women,"Dated women’s fixture squad, not XI proof: ",fixture,Smriti Mandhana,female
+Tejal Hasabnis,9728fe6c,Maharashtra Women,2026-11-18,Mumbai Women,"Dated women’s fixture squad, not XI proof: ",fixture,Tejal Hasabnis,female
+Aayushi Thakre,1d15b092,Vidarbha Women,2026-11-18,Baroda Women,"Dated women’s fixture squad, not XI proof:",fixture,Aayushi Thakre,female
+Amrita Joseph,0e06b0b5,Baroda Women,2026-11-18,Vidarbha Women,"Dated women’s fixture squad, not XI proof:",fixture,Amrita Joseph,female
+Atoshi Banerjee,79771b49,Baroda Women,2026-11-18,Vidarbha Women,"Dated women’s fixture squad, not XI proof:",fixture,Atoshi Banerjee,female
+Shraddha Nabira,ec114727,Vidarbha Women,2026-11-18,Baroda Women,"Dated women’s fixture squad, not XI proof:",fixture,Shraddha Nabira,female
+Disha Kasat,fc0155d9,Vidarbha Women,2026-11-18,Baroda Women,"Dated women’s fixture squad, not XI proof:",fixture,Disha Kasat,female
+Disha Deepak Kasat,fc0155d9,Vidarbha Women,2026-11-18,Baroda Women,"Dated women’s fixture squad, not XI proof:",fixture,Disha Kasat,female
+Satheesh Shubha,6f9170c6,Karnataka Women,2026-11-20,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Satheesh Shubha,female
+Shipra Ramdular Giri,98d5ebb7,Railways Women,2026-11-20,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Shipra Giri,female
+Vrinda Dinesh,3a015a5f,Karnataka Women,2026-11-20,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Vrinda Dinesh,female
+Niki Prasad,f903aec2,Karnataka Women,2026-11-20,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Niki Prasad,female
+Nikki Siribhagwan Prasad,f903aec2,Karnataka Women,2026-11-20,Railways Women,"Dated women’s fixture squad, not XI proof:",fixture,Niki Prasad,female
+Pratika Pradeep Rawal,45a13dcf,Railways Women,2026-11-20,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Pratika Rawal,female
+Pratika Rawal,45a13dcf,Railways Women,2026-11-20,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Pratika Rawal,female
+Riya Chaudhari,f2f4cbed,Railways Women,2026-11-20,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Riya Chaudhari,female
+Riya Surendra Chaudhari,f2f4cbed,Railways Women,2026-11-20,Karnataka Women,"Dated women’s fixture squad, not XI proof:",fixture,Riya Chaudhari,female
+Adhitya Shetty,94759472,United Tigers,2026-11-15,Yas Lions,"Abu Dhabi T10 2026 IBX; explicit book side and season squad, not XI proof",team,Adithya Shetty,male
+Adhitya Shetty,94759472,United Tigers,2026-11-16,Arabian Aces,"Abu Dhabi T10 2026 IBX; explicit book side and season squad, not XI proof",team,Adithya Shetty,male
+Adhitya Shetty,94759472,United Tigers,2026-11-18,UAE Bulls,"Abu Dhabi T10 2026 IBX; explicit book side and season squad, not XI proof",team,Adithya Shetty,male
+Adhitya Shetty,94759472,United Tigers,2026-11-19,Emirates Eagles,"Abu Dhabi T10 2026 IBX; explicit book side and season squad, not XI proof",team,Adithya Shetty,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-08,United Tigers,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-10,Emirates Eagles,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-11,Royal Desert Champions,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-13,Arabian Aces,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-14,Yas Lions,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-15,Emirates Eagles,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-17,Royal Desert Champions,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-18,United Tigers,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-19,Arabian Aces,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Bradley Currie,2ecd844a,UAE Bulls,2026-11-20,Arabian Aces,"Abu Dhabi T10 2026 8OG; explicit book side and season squad, not XI proof",team,Bradley James Currie,male
+Dunith Nethmika Wellalage,736123bb,Arabian Aces,2026-11-08,Royal Desert Champions,"Abu Dhabi T10 2026 7XP; explicit book side and season squad, not XI proof",team,Dunith Wellalage,male
+Dunith Nethmika Wellalage,736123bb,Arabian Aces,2026-11-09,Emirates Eagles,"Abu Dhabi T10 2026 7XP; explicit book side and season squad, not XI proof",team,Dunith Wellalage,male
+Dunith Nethmika Wellalage,736123bb,Arabian Aces,2026-11-11,Yas Lions,"Abu Dhabi T10 2026 7XP; explicit book side and season squad, not XI proof",team,Dunith Wellalage,male
+Dunith Nethmika Wellalage,736123bb,Arabian Aces,2026-11-13,UAE Bulls,"Abu Dhabi T10 2026 7XP; explicit book side and season squad, not XI proof",team,Dunith Wellalage,male
+Dunith Nethmika Wellalage,736123bb,Arabian Aces,2026-11-14,Emirates Eagles,"Abu Dhabi T10 2026 7XP; explicit book side and season squad, not XI proof",team,Dunith Wellalage,male
+Dunith Nethmika Wellalage,736123bb,Arabian Aces,2026-11-15,Royal Desert Champions,"Abu Dhabi T10 2026 7XP; explicit book side and season squad, not XI proof",team,Dunith Wellalage,male
+Dunith Nethmika Wellalage,736123bb,Arabian Aces,2026-11-16,United Tigers,"Abu Dhabi T10 2026 7XP; explicit book side and season squad, not XI proof",team,Dunith Wellalage,male
+Dunith Nethmika Wellalage,736123bb,Arabian Aces,2026-11-19,UAE Bulls,"Abu Dhabi T10 2026 7XP; explicit book side and season squad, not XI proof",team,Dunith Wellalage,male
+Dunith Nethmika Wellalage,736123bb,Arabian Aces,2026-11-20,UAE Bulls,"Abu Dhabi T10 2026 7XP; explicit book side and season squad, not XI proof",team,Dunith Wellalage,male
+Kamil Pooran,d83c2dbe,Yas Lions,2026-11-08,Emirates Eagles,"Abu Dhabi T10 2026 FP5; explicit book side and season squad, not XI proof",team,Kamil Pooran,male
+Kamil Pooran,d83c2dbe,Yas Lions,2026-11-11,Arabian Aces,"Abu Dhabi T10 2026 FP5; explicit book side and season squad, not XI proof",team,Kamil Pooran,male
+Kamil Pooran,d83c2dbe,Yas Lions,2026-11-13,Royal Desert Champions,"Abu Dhabi T10 2026 FP5; explicit book side and season squad, not XI proof",team,Kamil Pooran,male
+Kamil Pooran,d83c2dbe,Yas Lions,2026-11-14,UAE Bulls,"Abu Dhabi T10 2026 FP5; explicit book side and season squad, not XI proof",team,Kamil Pooran,male
+Kamil Pooran,d83c2dbe,Yas Lions,2026-11-15,United Tigers,"Abu Dhabi T10 2026 FP5; explicit book side and season squad, not XI proof",team,Kamil Pooran,male
+Kamil Pooran,d83c2dbe,Yas Lions,2026-11-18,Emirates Eagles,"Abu Dhabi T10 2026 FP5; explicit book side and season squad, not XI proof",team,Kamil Pooran,male
+Kamil Pooran,d83c2dbe,Yas Lions,2026-11-19,Royal Desert Champions,"Abu Dhabi T10 2026 FP5; explicit book side and season squad, not XI proof",team,Kamil Pooran,male
+Mahedi Hasan,9dad0f2e,United Tigers,2026-11-15,Yas Lions,"Abu Dhabi T10 2026 LZ; explicit book side and season squad, not XI proof",team,Mahedi Hasan,male
+Mahedi Hasan,9dad0f2e,United Tigers,2026-11-16,Arabian Aces,"Abu Dhabi T10 2026 LZ; explicit book side and season squad, not XI proof",team,Mahedi Hasan,male
+Mahedi Hasan,9dad0f2e,United Tigers,2026-11-18,UAE Bulls,"Abu Dhabi T10 2026 LZ; explicit book side and season squad, not XI proof",team,Mahedi Hasan,male
+Mahedi Hasan,9dad0f2e,United Tigers,2026-11-19,Emirates Eagles,"Abu Dhabi T10 2026 LZ; explicit book side and season squad, not XI proof",team,Mahedi Hasan,male
+Muhammad Abbas Afridi,2cec2a92,United Tigers,2026-11-15,Yas Lions,Abu Dhabi T10 2026 18X; dated scorecard and current roster,fixture,Abbas Afridi,male
+Muhammad Abbas Afridi,2cec2a92,United Tigers,2026-11-16,Arabian Aces,Abu Dhabi T10 2026 18X; dated scorecard and current roster,fixture,Abbas Afridi,male
+Muhammad Abbas Afridi,2cec2a92,United Tigers,2026-11-18,UAE Bulls,Abu Dhabi T10 2026 18X; dated scorecard and current roster,fixture,Abbas Afridi,male
+Muhammad Abbas Afridi,2cec2a92,United Tigers,2026-11-19,Emirates Eagles,Abu Dhabi T10 2026 18X; dated scorecard and current roster,fixture,Abbas Afridi,male
+Noor Ahmad,efc04be7,Emirates Eagles,2026-11-08,Yas Lions,"Abu Dhabi T10 2026 174; explicit book side and season squad, not XI proof",team,Noor Ahmad,male
+Noor Ahmad,efc04be7,Emirates Eagles,2026-11-09,Arabian Aces,"Abu Dhabi T10 2026 174; explicit book side and season squad, not XI proof",team,Noor Ahmad,male
+Noor Ahmad,efc04be7,Emirates Eagles,2026-11-10,UAE Bulls,"Abu Dhabi T10 2026 174; explicit book side and season squad, not XI proof",team,Noor Ahmad,male
+Noor Ahmad,efc04be7,Emirates Eagles,2026-11-14,Arabian Aces,"Abu Dhabi T10 2026 174; explicit book side and season squad, not XI proof",team,Noor Ahmad,male
+Noor Ahmad,efc04be7,Emirates Eagles,2026-11-15,UAE Bulls,"Abu Dhabi T10 2026 174; explicit book side and season squad, not XI proof",team,Noor Ahmad,male
+Noor Ahmad,efc04be7,Emirates Eagles,2026-11-16,Royal Desert Champions,"Abu Dhabi T10 2026 174; explicit book side and season squad, not XI proof",team,Noor Ahmad,male
+Noor Ahmad,efc04be7,Emirates Eagles,2026-11-18,Yas Lions,"Abu Dhabi T10 2026 174; explicit book side and season squad, not XI proof",team,Noor Ahmad,male
+Noor Ahmad,efc04be7,Emirates Eagles,2026-11-19,United Tigers,"Abu Dhabi T10 2026 174; explicit book side and season squad, not XI proof",team,Noor Ahmad,male
+Obed McCoy,529eb9e0,Yas Lions,2026-11-08,Emirates Eagles,"Abu Dhabi T10 2026 NR; explicit book side and season squad, not XI proof",team,Obed McCoy,male
+Obed McCoy,529eb9e0,Yas Lions,2026-11-11,Arabian Aces,"Abu Dhabi T10 2026 NR; explicit book side and season squad, not XI proof",team,Obed McCoy,male
+Obed McCoy,529eb9e0,Yas Lions,2026-11-13,Royal Desert Champions,"Abu Dhabi T10 2026 NR; explicit book side and season squad, not XI proof",team,Obed McCoy,male
+Obed McCoy,529eb9e0,Yas Lions,2026-11-14,UAE Bulls,"Abu Dhabi T10 2026 NR; explicit book side and season squad, not XI proof",team,Obed McCoy,male
+Obed McCoy,529eb9e0,Yas Lions,2026-11-15,United Tigers,"Abu Dhabi T10 2026 NR; explicit book side and season squad, not XI proof",team,Obed McCoy,male
+Obed McCoy,529eb9e0,Yas Lions,2026-11-18,Emirates Eagles,"Abu Dhabi T10 2026 NR; explicit book side and season squad, not XI proof",team,Obed McCoy,male
+Obed McCoy,529eb9e0,Yas Lions,2026-11-19,Royal Desert Champions,"Abu Dhabi T10 2026 NR; explicit book side and season squad, not XI proof",team,Obed McCoy,male
+Paul van Meekeren,4557dc54,United Tigers,2026-11-15,Yas Lions,"Abu Dhabi T10 2026 L2; explicit book side and season squad, not XI proof",team,Paul van Meekeren,male
+Paul van Meekeren,4557dc54,United Tigers,2026-11-16,Arabian Aces,"Abu Dhabi T10 2026 L2; explicit book side and season squad, not XI proof",team,Paul van Meekeren,male
+Paul van Meekeren,4557dc54,United Tigers,2026-11-18,UAE Bulls,"Abu Dhabi T10 2026 L2; explicit book side and season squad, not XI proof",team,Paul van Meekeren,male
+Paul van Meekeren,4557dc54,United Tigers,2026-11-19,Emirates Eagles,"Abu Dhabi T10 2026 L2; explicit book side and season squad, not XI proof",team,Paul van Meekeren,male
+Rahman Sohan Habibur,cee2fbd8,United Tigers,2026-11-15,Yas Lions,"Abu Dhabi T10 2026 DF2; explicit book side and season squad, not XI proof",team,Habibur Rahman Sohan,male
+Rahman Sohan Habibur,cee2fbd8,United Tigers,2026-11-16,Arabian Aces,"Abu Dhabi T10 2026 DF2; explicit book side and season squad, not XI proof",team,Habibur Rahman Sohan,male
+Rahman Sohan Habibur,cee2fbd8,United Tigers,2026-11-18,UAE Bulls,"Abu Dhabi T10 2026 DF2; explicit book side and season squad, not XI proof",team,Habibur Rahman Sohan,male
+Rahman Sohan Habibur,cee2fbd8,United Tigers,2026-11-19,Emirates Eagles,"Abu Dhabi T10 2026 DF2; explicit book side and season squad, not XI proof",team,Habibur Rahman Sohan,male
+Srikar Bharat,44a89551,Emirates Eagles,2026-11-08,Yas Lions,Abu Dhabi T10 2026 BX; dated scorecard and current roster,fixture,KS Bharat,male
+Srikar Bharat,44a89551,Emirates Eagles,2026-11-09,Arabian Aces,Abu Dhabi T10 2026 BX; dated scorecard and current roster,fixture,KS Bharat,male
+Srikar Bharat,44a89551,Emirates Eagles,2026-11-10,UAE Bulls,Abu Dhabi T10 2026 BX; dated scorecard and current roster,fixture,KS Bharat,male
+Srikar Bharat,44a89551,Emirates Eagles,2026-11-14,Arabian Aces,Abu Dhabi T10 2026 BX; dated scorecard and current roster,fixture,KS Bharat,male
+Srikar Bharat,44a89551,Emirates Eagles,2026-11-15,UAE Bulls,"Abu Dhabi T10 2026 BX; explicit book side and season squad, not XI proof",team,KS Bharat,male
+Srikar Bharat,44a89551,Emirates Eagles,2026-11-16,Royal Desert Champions,"Abu Dhabi T10 2026 BX; explicit book side and season squad, not XI proof",team,KS Bharat,male
+Srikar Bharat,44a89551,Emirates Eagles,2026-11-18,Yas Lions,"Abu Dhabi T10 2026 BX; explicit book side and season squad, not XI proof",team,KS Bharat,male
+Srikar Bharat,44a89551,Emirates Eagles,2026-11-19,United Tigers,"Abu Dhabi T10 2026 BX; explicit book side and season squad, not XI proof",team,KS Bharat,male
+Sufyan Moqim,4277234d,United Tigers,2026-11-15,Yas Lions,"Abu Dhabi T10 2026 AZ8; explicit book side and season squad, not XI proof",team,Sufyan Moqim,male
+Sufyan Moqim,4277234d,United Tigers,2026-11-16,Arabian Aces,"Abu Dhabi T10 2026 AZ8; explicit book side and season squad, not XI proof",team,Sufyan Moqim,male
+Sufyan Moqim,4277234d,United Tigers,2026-11-18,UAE Bulls,"Abu Dhabi T10 2026 AZ8; explicit book side and season squad, not XI proof",team,Sufyan Moqim,male
+Sufyan Moqim,4277234d,United Tigers,2026-11-19,Emirates Eagles,"Abu Dhabi T10 2026 AZ8; explicit book side and season squad, not XI proof",team,Sufyan Moqim,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-08,United Tigers,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-10,Emirates Eagles,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-11,Royal Desert Champions,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-13,Arabian Aces,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-14,Yas Lions,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-15,Emirates Eagles,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-17,Royal Desert Champions,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-18,United Tigers,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-19,Arabian Aces,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Uddish Suri,8698b919,UAE Bulls,2026-11-20,Arabian Aces,"Abu Dhabi T10 2026 D7S; explicit book side and season squad, not XI proof",team,Uddish Suri,male
+Vritiya Aravind,cddafe26,Arabian Aces,2026-11-08,Royal Desert Champions,"Abu Dhabi T10 2026 16Q; explicit book side and season squad, not XI proof",team,Vriitya Aravind,male
+Vritiya Aravind,cddafe26,Arabian Aces,2026-11-09,Emirates Eagles,"Abu Dhabi T10 2026 16Q; explicit book side and season squad, not XI proof",team,Vriitya Aravind,male
+Vritiya Aravind,cddafe26,Arabian Aces,2026-11-11,Yas Lions,"Abu Dhabi T10 2026 16Q; explicit book side and season squad, not XI proof",team,Vriitya Aravind,male
+Vritiya Aravind,cddafe26,Arabian Aces,2026-11-13,UAE Bulls,"Abu Dhabi T10 2026 16Q; explicit book side and season squad, not XI proof",team,Vriitya Aravind,male
+Vritiya Aravind,cddafe26,Arabian Aces,2026-11-14,Emirates Eagles,"Abu Dhabi T10 2026 16Q; explicit book side and season squad, not XI proof",team,Vriitya Aravind,male
+Vritiya Aravind,cddafe26,Arabian Aces,2026-11-15,Royal Desert Champions,"Abu Dhabi T10 2026 16Q; explicit book side and season squad, not XI proof",team,Vriitya Aravind,male
+Vritiya Aravind,cddafe26,Arabian Aces,2026-11-16,United Tigers,"Abu Dhabi T10 2026 16Q; explicit book side and season squad, not XI proof",team,Vriitya Aravind,male
+Vritiya Aravind,cddafe26,Arabian Aces,2026-11-19,UAE Bulls,"Abu Dhabi T10 2026 16Q; explicit book side and season squad, not XI proof",team,Vriitya Aravind,male
+Vritiya Aravind,cddafe26,Arabian Aces,2026-11-20,UAE Bulls,"Abu Dhabi T10 2026 16Q; explicit book side and season squad, not XI proof",team,Vriitya Aravind,male
+Yasin Ishak Patel,ecdd8d60,United Tigers,2026-11-15,Yas Lions,"Abu Dhabi T10 2026 98Z; explicit book side and season squad, not XI proof",team,Yasin Patel,male
+Yasin Ishak Patel,ecdd8d60,United Tigers,2026-11-16,Arabian Aces,"Abu Dhabi T10 2026 98Z; explicit book side and season squad, not XI proof",team,Yasin Patel,male
+Yasin Ishak Patel,ecdd8d60,United Tigers,2026-11-18,UAE Bulls,"Abu Dhabi T10 2026 98Z; explicit book side and season squad, not XI proof",team,Yasin Patel,male
+Yasin Ishak Patel,ecdd8d60,United Tigers,2026-11-19,Emirates Eagles,"Abu Dhabi T10 2026 98Z; explicit book side and season squad, not XI proof",team,Yasin Patel,male
+Jack Lees,84378dcc,Tuskers,2026-11-22,Limpopo Impalas,Exact scorecard; the source 15C; existing,fixture,Jack Lees,male
+Liam Peters,f96a2fae,Limpopo Impalas,2026-11-22,Tuskers,Exact scorecard; the source 74B; existing,fixture,Liam Peters,male
+Ludwig Kaestner,8850225c,Tuskers,2026-11-22,Limpopo Impalas,Exact scorecard; the source 755; existing,fixture,Ludwig Kaestner,male
+Ximus du Plooy,b5ce1bb7,Limpopo Impalas,2026-11-22,Tuskers,Exact scorecard; the source 9KV; existing,fixture,Ximus du Plooy,male
+Chad Laycock,e233531c,Tuskers,2026-11-22,Limpopo Impalas,Exact scorecard; the source HVD; existing,fixture,Chad Laycock,male
+Daelen Fynn,f0995d01,Tuskers,2026-11-22,Limpopo Impalas,Exact scorecard; the source LX5; identity-only seed needed,fixture,Daelen Fynn,male
+Hlompo Modimokwane,5cd8dcf5,Limpopo Impalas,2026-11-22,Tuskers,Exact scorecard; the source 8IF; existing,fixture,Irvin Modimokoane,male
+Kyle Adrian Landsberg,21439af0,Limpopo Impalas,2026-11-22,Tuskers,Exact scorecard; the source HYL; existing,fixture,Kyle Adrian Landsberg,male
+Liyema Waqu,1f81a18d,Tuskers,2026-11-22,Limpopo Impalas,Exact scorecard; the source 8IM; existing,fixture,Liyema Waqu,male
+Rowan Rajah,d7e8e598,Tuskers,2026-11-22,Limpopo Impalas,Exact scorecard; the source QJD; existing,fixture,Rowan Rajah,male
+Thabiso Ndlela,1cdd8b2c,Tuskers,2026-11-22,Limpopo Impalas,Exact scorecard; the source M62; existing,fixture,Thabiso Ndlela,male
+Ziyaad Abrahams,6de027dc,Tuskers,2026-11-22,Limpopo Impalas,Exact scorecard; the source 5XZ; existing,fixture,Ziyaad Abrahams,male
+Banele Cele,1c58e0c7,Garden Route Badgers,2026-11-22,Eastern Cape Iinyathi,Exact scorecard; the source FN0; existing,fixture,Banele Cele,male
+Enathi Khitshini,65954644,Garden Route Badgers,2026-11-22,Eastern Cape Iinyathi,Exact scorecard; the source KKE; identity-only seed needed,fixture,Enathi Kitshini,male
+Leo Sadler,d26cb55c,Garden Route Badgers,2026-11-22,Eastern Cape Iinyathi,Exact scorecard; the source KWP; existing,fixture,Leo Sadler,male
+Liam Alder,64e9e7da,Garden Route Badgers,2026-11-22,Eastern Cape Iinyathi,Exact scorecard; the source 76G; existing,fixture,Liam Alder,male
+Sintu Majeza,26405784,Garden Route Badgers,2026-11-22,Eastern Cape Iinyathi,Exact scorecard; the source 73L; identity-only seed needed,fixture,Sintu Majiza,male
+Riley Miller,f0ee2ee2,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,Exact scorecard; the source PE8; existing,fixture,Riley Miller,male
+Takudzwa Nyamugure,954f4855,Mountaineers,2026-11-17,Mashonaland Eagles,Exact scorecard; the source QPH; identity-only seed needed,fixture,Takudzwa Nyamugure,male
+Ronak Patel,301c19a6,Mountaineers,2026-11-17,Mashonaland Eagles,Exact scorecard; the source DAY; identity-only seed needed,fixture,Ronak Patel,male
+Marshall Takodza,640adf33,Mashonaland Eagles,2026-11-17,Mountaineers,Exact scorecard; the source HX1; identity-only seed needed,fixture,Marshal Takodza,male
+Tinotenda Marshal Takodza,640adf33,Mashonaland Eagles,2026-11-17,Mountaineers,Exact scorecard; the source HX1; identity-only seed needed,fixture,Marshal Takodza,male
+Takudzwa Nyamugure,954f4855,Mountaineers,2026-11-01,Mid West Rhinos,Exact scorecard; the source QPH; identity-only seed needed,fixture,Takudzwa Nyamugure,male
+Ronak Patel,301c19a6,Mountaineers,2026-11-01,Mid West Rhinos,Exact scorecard; the source DAY; identity-only seed needed,fixture,Ronak Patel,male
+Anesu Henty Kamuriwo,44353391,Mountaineers,2026-11-01,Mid West Rhinos,Exact scorecard; the source DB3; identity-only seed needed,fixture,Anesu Kamuriwo,male
+Takudzwa Nyamugure,954f4855,Mountaineers,2026-11-15,Mashonaland Eagles,Exact scorecard; the source QPH; identity-only seed needed,fixture,Takudzwa Nyamugure,male
+Ronak Patel,301c19a6,Mountaineers,2026-11-15,Mashonaland Eagles,Exact scorecard; the source DAY; identity-only seed needed,fixture,Ronak Patel,male
+Marshall Takodza,640adf33,Mashonaland Eagles,2026-11-15,Mountaineers,Exact scorecard; the source HX1; identity-only seed needed,fixture,Marshal Takodza,male
+Marshall Takodza,640adf33,Mashonaland Eagles,2026-11-01,Matabeleland Tuskers,Exact scorecard; the source HX1; identity-only seed needed,fixture,Marshal Takodza,male
+Fariha Islam Trisha,7b51bfa4,Bangladesh,2026-11-12,Pakistan,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557545,fixture,Fariha Trisna,female
+Georgina Dempsey,940feccc,Ireland Women,2026-11-12,Sri Lanka Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557543,fixture,Georgina Dempsey,female
+Sobhana Mostari,94de63bf,Bangladesh,2026-11-12,Pakistan,ICC Emerging Nations Trophy dated playing XI; Base match 1557545,fixture,Sobhana Mostary,female
+Zara Craig,b187afe5,Ireland Women,2026-11-12,Sri Lanka Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557543,fixture,Zara Craig,female
+Chipo Mugeri,99c86133,Zimbabwe Women,2026-11-13,Bangladesh,ICC Emerging Nations Trophy dated playing XI; Base match 1557550,fixture,Chipo Mugeri-Tiripano,female
+Esha Rohit,fdc6b34d,United Arab Emirates,2026-11-13,Ireland Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557548,fixture,Esha Oza,female
+Fariha Islam Trisha,7b51bfa4,Bangladesh,2026-11-13,Zimbabwe Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557550,fixture,Fariha Trisna,female
+Gabriella Fontenla,581eec7e,Scotland Women,2026-11-13,Sri Lanka Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557547,fixture,Gabriella Fontenla,female
+Georgina Dempsey,940feccc,Ireland Women,2026-11-13,United Arab Emirates,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557548,fixture,Georgina Dempsey,female
+Isabella Watson,7c880440,Scotland Women,2026-11-13,Sri Lanka Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557547,fixture,Isabella Watson,female
+Kia McCartney,771b44ed,Ireland Women,2026-11-13,United Arab Emirates,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557548,fixture,Kia McCartney,female
+Malki Madara,ecbcfef6,Sri Lanka Women,2026-11-13,Scotland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557547,fixture,Malki Madara,female
+Mitchel Mavunga,bb411d1e,Zimbabwe Women,2026-11-13,Bangladesh,ICC Emerging Nations Trophy dated playing XI; Base match 1557550,fixture,Michelle Mavunga,female
+Nayma Shaikh,23ef9b32,Scotland Women,2026-11-13,Sri Lanka Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557547,fixture,Nayma Sheikh,female
+Olinda Chare,d9fb6ede,Zimbabwe Women,2026-11-13,Bangladesh,ICC Emerging Nations Trophy dated playing XI; Base match 1557550,fixture,Olinder Chare,female
+Sobhana Mostari,94de63bf,Bangladesh,2026-11-13,Zimbabwe Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557550,fixture,Sobhana Mostary,female
+Uttara Iyer,a268414e,United Arab Emirates,2026-11-13,Ireland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557548,fixture,Uttara Iyer,female
+Zara Craig,b187afe5,Ireland Women,2026-11-13,United Arab Emirates,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557548,fixture,Zara Craig,female
+Chipo Mugeri,99c86133,Zimbabwe Women,2026-11-15,Thailand,ICC Emerging Nations Trophy dated playing XI; Base match 1557551,fixture,Chipo Mugeri-Tiripano,female
+Esha Rohit,fdc6b34d,United Arab Emirates,2026-11-15,Scotland Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557553,fixture,Esha Oza,female
+Chipo Mugeri,99c86133,Zimbabwe Women,2026-11-16,Pakistan,ICC Emerging Nations Trophy dated playing XI; Base match 1557556,fixture,Chipo Mugeri-Tiripano,female
+Esha Rohit,fdc6b34d,United Arab Emirates,2026-11-16,Sri Lanka Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557558,fixture,Esha Oza,female
+Fariha Islam Trisha,7b51bfa4,Bangladesh,2026-11-16,Netherlands,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557555,fixture,Fariha Trisna,female
+Malki Madara,ecbcfef6,Sri Lanka Women,2026-11-16,United Arab Emirates,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557558,fixture,Malki Madara,female
+Mitchel Mavunga,bb411d1e,Zimbabwe Women,2026-11-16,Pakistan,ICC Emerging Nations Trophy dated playing XI; Base match 1557556,fixture,Michelle Mavunga,female
+Nimasha Meepage,420d4d31,Sri Lanka Women,2026-11-16,United Arab Emirates,ICC Emerging Nations Trophy dated playing XI; Base match 1557558,fixture,Nimasha Meepage,female
+Olinda Chare,d9fb6ede,Zimbabwe Women,2026-11-16,Pakistan,ICC Emerging Nations Trophy dated playing XI; Base match 1557556,fixture,Olinder Chare,female
+Sobhana Mostari,94de63bf,Bangladesh,2026-11-16,Netherlands,ICC Emerging Nations Trophy dated playing XI; Base match 1557555,fixture,Sobhana Mostary,female
+Tendai Makusha,df15677b,Zimbabwe Women,2026-11-16,Pakistan,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557556,fixture,Tendai Makusha,female
+Uttara Iyer,a268414e,United Arab Emirates,2026-11-16,Sri Lanka Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557558,fixture,Uttara Iyer,female
+Zara Craig,b187afe5,Ireland Women,2026-11-16,Papua New Guinea Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557557,fixture,Zara Craig,female
+Chipo Mugeri,99c86133,Zimbabwe Women,2026-11-18,Netherlands,ICC Emerging Nations Trophy dated playing XI; Base match 1557561,fixture,Chipo Mugeri-Tiripano,female
+Esha Rohit,fdc6b34d,United Arab Emirates,2026-11-18,Papua New Guinea Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557559,fixture,Esha Oza,female
+Gabriella Fontenla,581eec7e,Scotland Women,2026-11-18,Ireland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557560,fixture,Gabriella Fontenla,female
+Isabella Watson,7c880440,Scotland Women,2026-11-18,Ireland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557560,fixture,Isabella Watson,female
+Kia McCartney,771b44ed,Ireland Women,2026-11-18,Scotland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557560,fixture,Kia McCartney,female
+Michelle Mavunga,bb411d1e,Zimbabwe Women,2026-11-18,Netherlands,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557561,fixture,Michelle Mavunga,female
+Mitchel Mavunga,bb411d1e,Zimbabwe Women,2026-11-18,Netherlands,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557561,fixture,Michelle Mavunga,female
+Nayma Sheikh,23ef9b32,Scotland Women,2026-11-18,Ireland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557560,fixture,Nayma Sheikh,female
+Zara Craig,b187afe5,Ireland Women,2026-11-18,Scotland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557560,fixture,Zara Craig,female
+Beloved Biza,8a522c6c,Zimbabwe Women,2026-11-20,Sri Lanka Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557564,fixture,Beloved Biza,female
+Christine Mutasa,1ba50005,Zimbabwe Women,2026-11-20,Sri Lanka Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557564,fixture,Christine Mutasa,female
+Gabriella Fontenla,581eec7e,Scotland Women,2026-11-20,Netherlands,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557563,fixture,Gabriella Fontenla,female
+Malki Madara,ecbcfef6,Sri Lanka Women,2026-11-20,Zimbabwe Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557564,fixture,Malki Madara,female
+Michelle Mavunga,bb411d1e,Zimbabwe Women,2026-11-20,Sri Lanka Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557564,fixture,Michelle Mavunga,female
+Nayma Sheikh,23ef9b32,Scotland Women,2026-11-20,Netherlands,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557563,fixture,Nayma Sheikh,female
+Nyasha Gwanzura,9c2e3040,Zimbabwe Women,2026-11-20,Sri Lanka Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557564,fixture,Nyasha Gwanzura,female
+Olinder Chare,d9fb6ede,Zimbabwe Women,2026-11-20,Sri Lanka Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557564,fixture,Olinder Chare,female
+Tendai Makusha,df15677b,Zimbabwe Women,2026-11-20,Sri Lanka Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557564,fixture,Tendai Makusha,female
+Zara Craig,b187afe5,Ireland Women,2026-11-20,Pakistan,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557565,fixture,Zara Craig,female
+Gabriella Fontenla,581eec7e,Scotland Women,2026-11-22,Pakistan,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557567,fixture,Gabriella Fontenla,female
+Malki Madara,ecbcfef6,Sri Lanka Women,2026-11-22,Netherlands,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557566,fixture,Malki Madara,female
+Mitchel Mavunga,bb411d1e,Zimbabwe Women,2026-11-22,Ireland Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557568,fixture,Michelle Mavunga,female
+Nayma Sheikh,23ef9b32,Scotland Women,2026-11-22,Pakistan,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557567,fixture,Nayma Sheikh,female
+Nimasha Meepage,420d4d31,Sri Lanka Women,2026-11-22,Netherlands,ICC Emerging Nations Trophy dated playing XI; Base match 1557566,fixture,Nimasha Meepage,female
+Omaima Sohail,821d7d46,Pakistan,2026-11-22,Scotland Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557567,fixture,Umaima Sohail,female
+Zara Craig,b187afe5,Ireland Women,2026-11-22,Zimbabwe Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557568,fixture,Zara Craig,female
+Chipo Mugeri,99c86133,Zimbabwe Women,2026-11-23,Scotland Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557570,fixture,Chipo Mugeri-Tiripano,female
+Gabriella Fontenla,581eec7e,Scotland Women,2026-11-23,Zimbabwe Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557570,fixture,Gabriella Fontenla,female
+Isabella Watson,7c880440,Scotland Women,2026-11-23,Zimbabwe Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557570,fixture,Isabella Watson,female
+Michelle Mavunga,bb411d1e,Zimbabwe Women,2026-11-23,Scotland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557570,fixture,Michelle Mavunga,female
+Mitchel Mavunga,bb411d1e,Zimbabwe Women,2026-11-23,Scotland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557570,fixture,Michelle Mavunga,female
+Nayma Shaikh,23ef9b32,Scotland Women,2026-11-23,Zimbabwe Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557570,fixture,Nayma Sheikh,female
+Nayma Sheikh,23ef9b32,Scotland Women,2026-11-23,Zimbabwe Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557570,fixture,Nayma Sheikh,female
+Nimasha Madushani,420d4d31,Sri Lanka Women,2026-11-23,Pakistan,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557569,fixture,Nimasha Meepage,female
+Nimasha Meepage,420d4d31,Sri Lanka Women,2026-11-23,Pakistan,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557569,fixture,Nimasha Meepage,female
+Olinda Chare,d9fb6ede,Zimbabwe Women,2026-11-23,Scotland Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557570,fixture,Olinder Chare,female
+Omaima Sohail,821d7d46,Pakistan,2026-11-23,Sri Lanka Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557569,fixture,Umaima Sohail,female
+Zara Craig,b187afe5,Ireland Women,2026-11-23,Netherlands,ICC Emerging Nations Trophy dated playing XI; Base match 1557571,fixture,Zara Craig,female
+Malki Madara,ecbcfef6,Sri Lanka Women,2026-11-25,Ireland Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557572,fixture,Malki Madara,female
+Nimasha Madushani,420d4d31,Sri Lanka Women,2026-11-25,Ireland Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557572,fixture,Nimasha Meepage,female
+Nimasha Meepage,420d4d31,Sri Lanka Women,2026-11-25,Ireland Women,ICC Emerging Nations Trophy dated playing XI; Base match 1557572,fixture,Nimasha Meepage,female
+Zara Craig,b187afe5,Ireland Women,2026-11-25,Sri Lanka Women,Official ICC Emerging Nations Trophy squad identity only; fixture verified in Base 1557572,fixture,Zara Craig,female
+Cam Paul,c945df30,New Zealand A,2026-11-06,India A,Active XI ,fixture,Cam Paul,male
+Sai Sudharsan,d5130a30,India A,2026-11-06,New Zealand A,Active XI ,fixture,Sai Sudharsan,male
+Jasprit Bumrah,462411b3,India A,2026-11-06,New Zealand A,Active XI ,fixture,Jasprit Bumrah,male
+Ravindra Jadeja,fe93fd9d,India A,2026-11-06,New Zealand A,Active XI ,fixture,Ravindra Jadeja,male
+Prasidh Krishna,85e0cf10,India A,2026-11-06,New Zealand A,Active XI ,fixture,Prasidh Krishna,male
+Sai Sudharsan,d5130a30,India A,2026-10-30,New Zealand A,Active XI ,fixture,Sai Sudharsan,male
+Kristian Clarke,1e1a8922,New Zealand,2026-11-13,India,Active XI; NZC profile ,fixture,Kristian Clarke,male
+Kristian Clarke,1e1a8922,New Zealand,2026-11-15,India,Active XI; NZC profile ,fixture,Kristian Clarke,male
+Max Chu,ef9f75f8,New Zealand A,2026-11-06,India A,Active XI ,fixture,Max Chu,male
+Max O Dowd,b699df47,Auckland Aces,2026-11-27,Canterbury,"Active XI; UTC from selection start, not archive filename; NZC profile ",fixture,Max O Dowd,male
+Ethan Holman,dd6c8219,Canterbury,2026-11-07,Central Stags,Identity only; no innings implied. Active XI; NZC profile ,fixture,Ethan Holman,male
+Flynn Morey,20c519eb,Northern Districts,2026-11-11,Canterbury,Identity only; no innings implied. Active XI; NZC profile ,fixture,Flynn Morey,male
+Sai Sudharsan,d5130a30,India,2026-11-19,New Zealand,Dated squad or scorecard:,fixture,Sai Sudharsan,male
+Sai Sudharsan,d5130a30,India,2026-11-27,New Zealand,Dated squad or scorecard:,fixture,Sai Sudharsan,male
+Kodimela Himateja,7bdcc4d2,Hyderabad,2026-11-20,Goa,Dated squad or scorecard:,fixture,Kodimela Himateja,male
+Kodimela Himateja,7bdcc4d2,Hyderabad,2026-11-22,Uttarakhand,Dated squad or scorecard:,fixture,Kodimela Himateja,male
+Andre Siddarth,2a3be47a,Tamil Nadu,2026-11-24,Delhi,Dated squad or scorecard: ,fixture,C Andre Siddarth,male
+Kodimela Himateja,7bdcc4d2,Hyderabad,2026-11-26,Odisha,Dated squad or scorecard:,fixture,Kodimela Himateja,male
+Andre Siddarth,2a3be47a,Tamil Nadu,2026-11-26,Saurashtra,Dated squad or scorecard: ,fixture,C Andre Siddarth,male
+Biju Narayanan,c4782a9f,Kerala,2026-11-30,Vidarbha,Dated squad or scorecard:,fixture,Biju Narayanan,male
+Vignesh Puthur,1e030637,Kerala,2026-11-30,Vidarbha,Dated squad or scorecard:,fixture,Vignesh Puthur,male
+Sai Sudharsan,d5130a30,India,2026-11-26,New Zealand,Dated squad or scorecard:,fixture,Sai Sudharsan,male
+Aryan Nitesh Chavda,2eb733e4,Baroda,2026-11-02,Uttar Pradesh,Dated squad or scorecard:,fixture,Aryan Chavda,male
+Lakshit Toksiya,71f4808c,Baroda,2026-11-02,Uttar Pradesh,Dated squad or scorecard:,fixture,Lakshit Toksiya,male
+Manan Solanki,60bbfd9d,Baroda,2026-11-02,Uttar Pradesh,Dated squad or scorecard:,fixture,Manan Solanki,male
+Adithya Ashok,321be7e3,New Zealand A,2026-11-06,India A,Dated squad or scorecard:,fixture,Adithya Ashok,male
+Nithish Reddy,aad0c365,India A,2026-11-06,New Zealand A,Dated squad or scorecard:,fixture,Nitish Kumar Reddy,male
+Nasir Lone Muzaffar,38b43687,Jammu & Kashmir,2026-11-16,Tamil Nadu,Dated squad or scorecard: ,fixture,Lone Nasir Muzaffar,male
+Akash Pougajendy,37185bd8,Puducherry,2026-11-16,Tripura,Dated squad or scorecard:,fixture,Pugazhendi Akash,male
+Bhanu Anand,73b87e4e,Puducherry,2026-11-16,Tripura,Dated squad or scorecard:,fixture,Bhanu Anand,male
+Bikramkumar Das,601398c4,Tripura,2026-11-16,Puducherry,Dated squad or scorecard:,fixture,Bikramkumar Das,male
+Mandeep Singh,c3a96caf,Tripura,2026-11-16,Puducherry,Dated squad or scorecard:,fixture,Mandeep Singh,male
+Ragavan Ramamoorthy,81dd1b12,Puducherry,2026-11-16,Tripura,Dated squad or scorecard:,fixture,Ragavan Ramamoorthy,male
+Sridam Tapan Paul,b01f02cc,Tripura,2026-11-16,Puducherry,Dated squad or scorecard:,fixture,Sridam Paul,male
+Akash Pougajendy,37185bd8,Puducherry,2026-11-20,Himachal Pradesh,Dated squad or scorecard:,fixture,Pugazhendi Akash,male
+Ayush Jamwal,fcd1dd35,Himachal Pradesh,2026-11-20,Puducherry,Dated squad or scorecard:,fixture,Ayush Jamwal,male
+Bhanu Anand,73b87e4e,Puducherry,2026-11-20,Himachal Pradesh,Dated squad or scorecard:,fixture,Bhanu Anand,male
+Innesh Mahajan,f00bafba,Himachal Pradesh,2026-11-20,Puducherry,Dated squad or scorecard:,fixture,Innesh Mahajan,male
+Parameeswaran Sivaraman,fdb68cc0,Puducherry,2026-11-20,Himachal Pradesh,Dated squad or scorecard:,fixture,Parameeswaran Sivaraman,male
+Pukhraj Mann,4a9a8c3d,Himachal Pradesh,2026-11-20,Puducherry,Dated squad or scorecard:,fixture,Pukhraj Mann,male
+Ragavan Ramamoorthy,81dd1b12,Puducherry,2026-11-20,Himachal Pradesh,Dated squad or scorecard:,fixture,Ragavan Ramamoorthy,male
+Mandadi Abhirath Reddy,6412d3de,Hyderabad,2026-11-20,Goa,Dated squad or scorecard:,fixture,Abhirath Reddy,male
+Andre Siddarth,2a3be47a,Tamil Nadu,2026-11-22,Bihar,Dated squad or scorecard: ,fixture,C Andre Siddarth,male
+Mandadi Abhirath Reddy,6412d3de,Hyderabad,2026-11-24,Gujarat,Dated squad or scorecard:,fixture,Abhirath Reddy,male
+Devang D Karamta,a04ea7a3,Saurashtra,2026-11-26,Tamil Nadu,Dated squad or scorecard:,fixture,Devang Karamta,male
+Ahammed Suharaji Imran,6b41a0ba,Kerala,2026-11-30,Vidarbha,Dated squad or scorecard:,fixture,Ahammed Imran,male
+Govind Dev Pai,ab3d7496,Kerala,2026-11-30,Vidarbha,Dated squad or scorecard:,fixture,Govind Dev Pai,male
+Divyaansh Saxena,1172e563,Mumbai,2026-11-30,Andhra,Dated squad or scorecard:;; BCCI embedded playerId 70445:; ICC media guide: ,fixture,Divyaansh Saxena,male
+Khan Musheer,d621b427,Mumbai,2026-11-30,Andhra,Dated squad or scorecard:,fixture,Musheer Khan,male
+Satyanarayana Raju,c27b5a0e,Andhra,2026-11-30,Mumbai,Dated squad or scorecard:,fixture,Satyanarayana Raju,male
+Suved Parkar,50668744,Mumbai,2026-11-30,Andhra,Dated squad or scorecard:,fixture,Suved Parkar,male
+Sylvester Dsouza,f0dd23a9,Mumbai,2026-11-30,Andhra,Dated squad or scorecard:,fixture,Sylvester D'Souza,male
+T Bharath,a27d3838,Andhra,2026-11-30,Mumbai,Dated squad or scorecard:,fixture,Thanneeru Bharath,male
+Max Chu,ef9f75f8,New Zealand A,2026-10-30,India A,Dated squad or scorecard:,fixture,Max Chu,male
+Akshay More,8aa9c5a7,Baroda,2026-11-02,Uttar Pradesh,Dated squad or scorecard:,fixture,Akshay More,male
+Priyanshu Moliya,a7a1d2ac,Baroda,2026-11-02,Uttar Pradesh,Dated squad or scorecard:,fixture,Priyanshu Moliya,male
+Kodimela Himateja,7bdcc4d2,Hyderabad,2026-11-16,Chhattisgarh,Dated squad or scorecard:,fixture,Kodimela Himateja,male
+Mandadi Abhirath Reddy,6412d3de,Hyderabad,2026-11-16,Chhattisgarh,Dated squad or scorecard:,fixture,Abhirath Reddy,male
+Andre Siddarth,2a3be47a,Tamil Nadu,2026-11-16,Jammu & Kashmir,Dated squad or scorecard: ,fixture,C Andre Siddarth,male
+Aman Hakim Khan,378daa89,Puducherry,2026-11-16,Tripura,Dated squad or scorecard:,fixture,Aman Hakim Khan,male
+Lakshay Thareja,f38fcf70,Tripura,2026-11-16,Puducherry,Dated squad or scorecard:,fixture,Lakshay Thareja,male
+K Himateja,7bdcc4d2,Hyderabad,2026-11-20,Goa,Dated squad or scorecard:,fixture,Kodimela Himateja,male
+Mandadi Abhirath Reddy,6412d3de,Hyderabad,2026-11-22,Uttarakhand,Dated squad or scorecard:,fixture,Abhirath Reddy,male
+K Himateja,7bdcc4d2,Hyderabad,2026-11-24,Gujarat,Dated squad or scorecard:,fixture,Kodimela Himateja,male
+Mandadi Abhirath Reddy,6412d3de,Hyderabad,2026-11-26,Odisha,Dated squad or scorecard:,fixture,Abhirath Reddy,male
+DevangD Karamta,a04ea7a3,Saurashtra,2026-11-26,Tamil Nadu,Dated squad or scorecard:,fixture,Devang Karamta,male
+S Sudharsan,d5130a30,India,2026-11-27,New Zealand,Dated squad or scorecard:,fixture,Sai Sudharsan,male
+KarthikB Nair,3dc70ddd,Kerala,2026-11-30,Vidarbha,Dated squad or scorecard:,fixture,Karthik B Nair,male
+Krishna Devan,61ebbe34,Kerala,2026-11-30,Vidarbha,Dated squad or scorecard:,fixture,Krishna Devan,male
+K Himateja,7bdcc4d2,Hyderabad,2026-11-02,Chhattisgarh,Dated squad or scorecard:,fixture,Kodimela Himateja,male
+Mandadi Abhirath Reddy,6412d3de,Hyderabad,2026-11-02,Chhattisgarh,Dated squad or scorecard:,fixture,Abhirath Reddy,male
+Sai Sudharsan,d5130a30,India,2026-11-18,New Zealand,Dated squad or scorecard:,fixture,Sai Sudharsan,male
+Kodimela Himateja,7bdcc4d2,Hyderabad,2026-11-24,Gujarat,Dated squad or scorecard:,fixture,Kodimela Himateja,male
+S Sudharsan,d5130a30,India,2026-11-26,New Zealand,Dated squad or scorecard:,fixture,Sai Sudharsan,male
+Devang Devendrabhai Karamta,a04ea7a3,Saurashtra,2026-11-26,Tamil Nadu,Dated squad or scorecard:,fixture,Devang Karamta,male
+B.Munish Varma,f18ddb5a,Andhra,2026-11-30,Mumbai,Dated squad or scorecard:,fixture,Munish Varma,male
+Bhupathiraju Munish Verma,f18ddb5a,Andhra,2026-11-30,Mumbai,Dated squad or scorecard:,fixture,Munish Varma,male
+Narasimha Raju,d32b772a,Andhra,2026-11-30,Mumbai,Dated squad or scorecard:,fixture,K S Narasimha Raju,male
+Revanth Reddy,0e694d74,Andhra,2026-11-30,Mumbai,Dated squad or scorecard:,fixture,K Revanth Reddy,male
+Venkata Sasikanth,bf6e03ea,Andhra,2026-11-30,Mumbai,Dated squad or scorecard:,fixture,K V Sasikanth,male
+Mark Adair,fc55ec67,Ireland A,2026-11-05,Zimbabwe A,Cricket Ireland archive 1464064 dated XI,fixture,Mark Adair,male
+Jake Egan,a863ba68,Ireland A,2026-11-05,Zimbabwe A,Cricket Ireland archive 1464064 and player profile 2666533,fixture,Jake Egan,male
+Mike Frost,96d56d32,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 and player profile 2341737,fixture,Michael Frost,male
+Shelton Mazvitorera,2c5d40bc,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 and local Zimbabwe A existing exact name,fixture,Shelton Mazvitorera,male
+Roy Kaia,e3dd0d8e,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 dated XI,fixture,Roy Kaia,male
+Matthew Campbell,05ab602f,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 and the source C1I distinct from Jonathan Campbell,fixture,Matthew Campbell,male
+Alexandra Candler,3937fa94,Dolphins Women,2026-11-21,Western Province Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro50",fixture,Alexandra Candler,female
+Jemma Botha,eae9fe8a,Western Province Women,2026-11-21,Dolphins Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro50",fixture,Jemma Botha,female
+Lara Goodall,0bb32e98,Western Province Women,2026-11-21,Dolphins Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro50",fixture,Lara Goodall,female
+Yasmeen Khan,ade5c0c0,Dolphins Women,2026-11-21,Western Province Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro50",fixture,Yasmeen Khan,female
+Faye Tunnicliffe,41f534cd,Western Province Women,2026-11-21,Dolphins Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro50",fixture,Faye Tunnicliffe,female
+Robyn Searle,f92ae29a,Dolphins Women,2026-11-21,Western Province Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro50",fixture,Robyn Searle,female
+Alexandra Candler,3937fa94,Dolphins Women,2026-11-22,Western Province Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro20",fixture,Alexandra Candler,female
+Jemma Botha,eae9fe8a,Western Province Women,2026-11-22,Dolphins Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro20",fixture,Jemma Botha,female
+Lara Goodall,0bb32e98,Western Province Women,2026-11-22,Dolphins Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro20",fixture,Lara Goodall,female
+Yasmeen Khan,ade5c0c0,Dolphins Women,2026-11-22,Western Province Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro20",fixture,Yasmeen Khan,female
+Faye Tunnicliffe,41f534cd,Western Province Women,2026-11-22,Dolphins Women,"CSA November 2026 dated scorecard; Dolphins at Newlands, Pro20",fixture,Faye Tunnicliffe,female
+Fareed Ahmad,67b7bad4,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Malik,67b7bad4,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+F Malik,67b7bad4,Sharjah Warriorz,2026-11-22,Gulf Giants,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Ahmad,67b7bad4,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Malik,67b7bad4,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+F Malik,67b7bad4,Sharjah Warriorz,2026-11-23,Desert Vipers,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Ahmad,67b7bad4,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Malik,67b7bad4,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+F Malik,67b7bad4,Sharjah Warriorz,2026-11-27,Dubai Capitals,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Ahmad,67b7bad4,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Malik,67b7bad4,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+F Malik,67b7bad4,Sharjah Warriorz,2026-11-29,Abu Dhabi Knight Riders,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Ahmad,67b7bad4,Sharjah Warriorz,2026-12-01,Gulf Giants,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Malik,67b7bad4,Sharjah Warriorz,2026-12-01,Gulf Giants,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+F Malik,67b7bad4,Sharjah Warriorz,2026-12-01,Gulf Giants,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Ahmad,67b7bad4,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Fareed Malik,67b7bad4,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+F Malik,67b7bad4,Sharjah Warriorz,2026-12-04,Desert Vipers,Official ILT20 Season 5 squad and one Cricbuzz profile 9848; explicit book side only,team,Fareed Ahmad Malik,male
+Clive Madande,3560a786,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 dated XI,fixture,Clive Madande,male
+Dion Myers,d96165b5,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 dated XI,fixture,Dion Myers,male
+Johnathan Campbell,0e63259d,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 dated XI,fixture,Johnathan Campbell,male
+Takudzwanashe Kaitano,df7ed601,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 dated XI,fixture,Takudzwanashe Kaitano,male
+Tanunurwa Makoni,40d37b33,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 dated XI,fixture,Tanunurwa Makoni,male
+Tinotenda Tinashe  Maphosa,5feead83,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 dated XI,fixture,Tinotenda Maposa,male
+Trevor Gwandu,d1d83db3,Zimbabwe A,2026-11-05,Ireland A,Cricket Ireland archive 1464064 dated XI,fixture,Trevor Gwandu,male
+Atwell Mokgoloboto,cc83ca3d,Limpopo Impalas,2026-11-22,Tuskers,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Atwell Mokgoloboto,male
+Don Radebe,59e3fa1d,Limpopo Impalas,2026-11-22,Tuskers,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Don Radebe,male
+Ernest Kemm,0c803f4a,Limpopo Impalas,2026-11-22,Tuskers,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Ernest Kemm,male
+Marcello Piedt,b6657cbe,Limpopo Impalas,2026-11-22,Tuskers,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Marcello Piedt,male
+Shelton Ngobeni,06a3484f,Limpopo Impalas,2026-11-22,Tuskers,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Shelton Ngobeni,male
+Thomas Mayes,9aedf23b,Limpopo Impalas,2026-11-22,Tuskers,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Thomas Mayes,male
+Tylor Trenoweth,4442cd4d,Limpopo Impalas,2026-11-22,Tuskers,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Tylor Trenoweth,male
+Cameron Shekleton,efdee934,Tuskers,2026-11-22,Limpopo Impalas,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Cameron Shekleton,male
+Malcolm Nofal,ac762575,Tuskers,2026-11-22,Limpopo Impalas,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Malcolm Nofal,male
+Michael Erlank,704af8eb,Tuskers,2026-11-22,Limpopo Impalas,"November 22 exact fixture and squad, preserve existing Base identity",fixture,Michael Erlank,male
+Alindile Mhletywa,a7c6ee8a,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,November 22 exact fixture; preserve Base identity across Border alias,fixture,Alindile Mhletywa,male
+Christiaan du Toit,a6f427e7,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,November 22 exact fixture; preserve Base identity across Border alias,fixture,Christiaan du Toit,male
+Jason Niemand,5d759725,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,November 22 exact fixture; preserve Base identity across Border alias,fixture,Jason Niemand,male
+Jerome Bossr,9cd0994f,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,November 22 exact fixture; preserve Base identity across Border alias,fixture,Jerome Bossr,male
+Kgaudisa Molefe,f51c1a3b,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,November 22 exact fixture; preserve Base identity across Border alias,team,Kgaudisa Molefe,male
+Micheal Copeland,9943b637,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,November 22 exact fixture; preserve Base identity across Border alias,fixture,Michael Copeland,male
+Mncedisi Malika,7ba38f9f,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,November 22 exact fixture; preserve Base identity across Border alias,fixture,Mncedisi Malika,male
+Nathan Roux,6744364f,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,November 22 exact fixture; preserve Base identity across Border alias,fixture,Nathan Roux,male
+Sithembile Langa,46b9eda8,Eastern Cape Iinyathi,2026-11-22,Garden Route Badgers,November 22 exact fixture; preserve Base identity across Border alias,fixture,Sithembile Langa,male
+Ekant Sen,8a0ae9da,Himachal Pradesh,2026-11-20,Puducherry,Existing stable EC Sen ID; exact dated XI,fixture,Ekant Sen,male
+Mohammad Faiq,4f77a235,Lahore Region Whites,2026-11-16,Peshawar Region Blue,PCB scorecard https://www.pcb.com.pk/match_detail.php?match_id=36984; Lahore batter and dated source scorecard 1535,fixture,Mohammad Faiq,male

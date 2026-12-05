@@ -405,7 +405,9 @@ def check_duplicate_fixtures(fixtures: list[dict]) -> Check:
     sched = [(f, f.get("a"), f.get("b"), _ts(f.get("start")), f.get("gender") == "female") for f in fixtures if f.get("source") != "books" and f.get("fmt") not in ("Test", "FC") and _ts(f.get("start")) is not None]
     for f in fixtures:
         t = _ts(f.get("start"))
-        if f.get("source") == "books" and f.get("fmt") not in ("Test", "FC") and t is not None and (g := find_scheduled(f.get("a"), f.get("b"), t, f.get("gender") == "female", sched)):
+        if f.get("source") == "books" and f.get("fmt") not in ("Test", "FC") and t is not None and (
+            g := find_scheduled(f.get("a"), f.get("b"), t, f.get("gender") == "female", sched, warn_untagged_youth=True)
+        ):
             c.problems.append(f"{_name(f)} (from the books) is the scheduled {_name(g)}: same start, sides alike")
     return c
 

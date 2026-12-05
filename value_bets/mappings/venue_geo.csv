@@ -1,7 +1,9 @@
 venue_key,query,country,lat,lon
 7he sevens stadium dubai,Dubai,AE,25.0772,55.3093
+abbottabad cricket stadium abbottabad,"Abbottabad Cricket Stadium, Abbottabad",PK,34.1543,73.2622
 abhimanyu cricket academy dehradun,Dehradun,IN,30.3244,78.0339
-aca stadium barsapara,Barsapara,,,
+aca stadium barsapara,"Barsapara Cricket Stadium, Guwahati",IN,26.1451,91.7365
+aca stadium guwahati,"Barsapara Cricket Stadium, Guwahati",IN,26.1451,91.7365
 aca stadium mangalagiri,Mangalagiri,IN,16.4308,80.5682
 achimota senior secondary school a field accra,Accra,GH,5.5560,-0.1969
 achimota senior secondary school b field accra,Accra,GH,5.5560,-0.1969
@@ -21,7 +23,9 @@ alur cricket stadium iii,Alur,IN,8.1931,77.3643
 amini park port moresby,Port Moresby,PG,-9.4772,147.1509
 ampleforth college ampleforth,Ampleforth,GB,54.1996,-1.1069
 army ground panagoda,Panagoda,LK,6.9671,81.1447
-arnos vale ground kingstown st vincent,Arnos Vale,TT,11.2086,-60.7567
+arnos vale ground kingstown st vincent,"Arnos Vale Playing Field, Kingstown",VC,13.1419,-61.2118
+arnos vale playing field kingstown,"Arnos Vale Playing Field, Kingstown",VC,13.1419,-61.2118
+arnos vale stadium kingstown st vincent,"Arnos Vale Playing Field, Kingstown",VC,13.1419,-61.2118
 arun jaitley stadium,Delhi,IN,28.6519,77.2315
 arun jaitley stadium delhi,Delhi,IN,28.6519,77.2315
 arundel castle cricket club ground,Arundel,GB,50.8542,-0.5539
@@ -31,7 +35,8 @@ ballpark ground graz,Graz,AT,47.0673,15.4420
 banks field vinor,Vinor,CZ,50.1463,14.5825
 bankstown oval sydney,Sydney,AU,-33.8678,151.2073
 barabati stadium cuttack,Cuttack,IN,20.4650,85.8793
-barsapara cricket stadium guwahati,Guwahati,IN,26.1844,91.7458
+barsapara cricket stadium guwahati,"Barsapara Cricket Stadium, Guwahati",IN,26.1451,91.7365
+barsapara stadium guwahati assam,"Barsapara Cricket Stadium, Guwahati",IN,26.1451,91.7365
 basin reserve,Wellington,NZ,-41.2866,174.7756
 basin reserve wellington,Wellington,NZ,-41.2866,174.7756
 bay oval,Mount Maunganui,NZ,-37.6417,176.1861
@@ -64,6 +69,7 @@ buffalo park kugumpo city,KuGumpo City,,,
 bulawayo athletic club,Bulawayo Athletic Club,,,
 burgher recreation club ground colombo,Colombo,LK,6.9355,79.8487
 cambusdoon new ground ayr,Ayr,,,
+capannelle cricket ground rome,"Capannelle Hippodrome complex, Rome",IT,41.8233,12.5687
 carrara oval,Carrara,AU,-28.0215,153.3664
 casey fields no 4 melbourne,Melbourne,AU,-37.8140,144.9633
 castle avenue dublin,Dublin,IE,53.3331,-6.2489
@@ -93,10 +99,13 @@ county ground derby,Derby,GB,52.9228,-1.4766
 county ground hove,Hove,GB,50.8309,-0.1672
 county ground new road worcester,Worcester,GB,52.1893,-2.2200
 county ground northampton,Northampton,GB,52.2500,-0.8833
+cricket academy dubai,"ICC Academy complex, Dubai",AE,25.0367,55.2278
 cricket central sydney,Sydney,AU,-33.8678,151.2073
+daly college ground indore,"Daly College campus, Indore",IN,22.7030,75.8920
 daren sammy national cricket stadium gros islet st lucia,St Lucia,,,
 de zoysa stadium moratuwa,Moratuwa,LK,6.7730,79.8816
 desert springs cricket ground almeria,Almeria,ES,36.8381,-2.4597
+diamond cricket ground islamabad,"Diamond Cricket Ground, Islamabad",PK,33.6992,73.0416
 diamond oval kimberley,Kimberley,ZA,-28.7323,24.7623
 docklands stadium,Melbourne,AU,-37.8140,144.9633
 docklands stadium melbourne,Melbourne,AU,-37.8140,144.9633
@@ -105,7 +114,9 @@ dr dy patil sports academy navi mumbai,Navi Mumbai,IN,19.0368,73.0158
 dr y s rajasekhara reddy aca vdca cricket stadium visakhapatnam,Visakhapatnam,IN,17.6801,83.2016
 dreux sport cricket club,Dreux,FR,48.7365,1.3657
 drummoyne oval sydney,Sydney,AU,-33.8678,151.2073
-dubai international cricket stadium,Dubai,AE,25.0772,55.3093
+dubai international cricket stadium,"Dubai International Cricket Stadium, Dubai",AE,25.0467,55.2190
+dubai international cricket stadium dubai,"Dubai International Cricket Stadium, Dubai",AE,25.0467,55.2190
+dubai international stadium dubai,"Dubai International Cricket Stadium, Dubai",AE,25.0467,55.2190
 eastern oval ballarat,Ballarat,AU,-37.5662,143.8496
 eden gardens,Kolkata,IN,22.5626,88.3630
 eden gardens kolkata,Kolkata,IN,22.5626,88.3630
@@ -177,7 +188,7 @@ holkar stadium,Holkar Stadium,,,
 hong kong cricket club,Hong Kong,HK,22.2783,114.1747
 hurlingham club ground buenos aires,Buenos Aires,AR,-34.6131,-58.3772
 ic gurunanak college ground,IC-Gurunanak College Ground,,,
-icc academy dubai,Dubai,AE,25.0772,55.3093
+icc academy dubai,"ICC Academy complex, Dubai",AE,25.0367,55.2278
 icc academy ground no 2 dubai,Dubai,AE,25.0772,55.3093
 independence park port vila,Port Vila,VU,-17.7365,168.3137
 indian association ground singapore,Singapore,SG,1.2897,103.8501
@@ -185,6 +196,8 @@ integrated polytechnic regional centre,Integrated Polytechnic Regional Centre,,,
 international sports stadium coffs harbour,Coffs Harbour,AU,-30.2963,153.1135
 invermay park launceston,Launceston,AU,-41.4388,147.1347
 iqbal stadium faisalabad,Faisalabad,PK,31.4155,73.0897
+is bindra cricket stadium pca mohali,"Punjab Cricket Association IS Bindra Stadium, Sector 63, Mohali",IN,30.6909,76.7375
+is bindra stadium mohali,"Punjab Cricket Association IS Bindra Stadium, Sector 63, Mohali",IN,30.6909,76.7375
 ishoj cricket club vejledalen,Vejledalen,,,
 jadavpur university campus,Jadavpur,IN,22.4879,88.3787
 jadavpur university campus 2nd ground kolkata,Kolkata,IN,22.5626,88.3630
@@ -196,7 +209,10 @@ jsca international stadium complex ranchi,Ranchi,IN,23.3432,85.3094
 jubilee park ringwood melbourne,Melbourne,AU,-37.8140,144.9633
 junction oval melbourne,Melbourne,AU,-37.8140,144.9633
 kaizuka cricket ground,Kaizuka,JP,34.4500,135.3500
-karen rolton oval adelaide,Adelaide,AU,-34.9287,138.5986
+karen rolton oval adelaide,"Karen Rolton Oval, Adelaide",AU,-34.9225,138.5852
+karen rolton oval adelaide south australia,"Karen Rolton Oval, Adelaide",AU,-34.9225,138.5852
+karwan cricket ground ajman,"Karwan Sports Club complex, Ajman",AE,25.4031,55.5579
+karwan sports club cricket ground ajman,"Karwan Sports Club complex, Ajman",AE,25.4031,55.5579
 kennington oval london,London,GB,51.5085,-0.1257
 kensington oval,Barbados,BB,13.1646,-59.5521
 kensington oval bridgetown barbados,Barbados,BB,13.1645,-59.5517
@@ -217,6 +233,7 @@ korogi sports park,Nisshin,JP,35.1368,137.0524
 korogi sports park nisshin,Nisshin,JP,35.1368,137.0524
 kotambi stadium vadodara,Vadodara,IN,22.2994,73.2081
 kowloon cricket club,Kowloon,HK,22.3167,114.1833
+krl cricket ground rawalpindi,"Shoaib Akhtar Cricket Stadium (KRL), Rawalpindi",PK,33.6190,73.1056
 ksca cricket ground alur,Alur,IN,8.1931,77.3643
 kyambogo cricket ground kampala,Kampala,UG,0.3163,32.5822
 la manga club bottom ground,La Manga Club Bottom Ground,,,
@@ -237,8 +254,9 @@ lugogo cricket oval kampala,Kampala,UG,0.3163,32.5822
 m chinnaswamy stadium bangalore,Bangalore,PK,24.8717,67.0839
 m chinnaswamy stadium bengaluru,Bengaluru,IN,12.9719,77.5937
 ma chidambaram stadium chepauk chennai,Chennai,IN,13.0878,80.2785
-maharaja yadavindra singh international cricket stadium mullanpur,rejected: geocoder hit outside venue city,,,
-maharaja yadavindra singh international cricket stadium new chandigarh,rejected: geocoder hit outside venue city,,,
+maharaja yadavindra singh international cricket stadium mullanpur,"Maharaja Yadavindra Singh International Cricket Stadium, Mullanpur",IN,30.7795,76.7223
+maharaja yadavindra singh international cricket stadium mullanpur new chandigarh,"Maharaja Yadavindra Singh International Cricket Stadium, Mullanpur",IN,30.7795,76.7223
+maharaja yadavindra singh international cricket stadium new chandigarh,"Maharaja Yadavindra Singh International Cricket Stadium, Mullanpur",IN,30.7795,76.7223
 maharashtra cricket association stadium,Pune,IN,18.5196,73.8554
 maharashtra cricket association stadium pune,Pune,IN,18.5196,73.8554
 mahinda rajapaksa international cricket stadium sooriyawewa hambantota,Hambantota,LK,6.1241,81.1185
@@ -274,11 +292,19 @@ motibaug cricket ground,Motibaug Cricket Ground,,,
 mulpani cricket ground,Mulpani Cricket Ground,,,
 multan cricket stadium,Multan,PK,30.1968,71.4782
 n du stadium noumea new caledonia,New Caledonia,,,
+nagaland cricket association stadium,"Nagaland Cricket Association Stadium, Sovima",IN,25.8477,93.7552
+nagaland cricket association stadium sovima,"Nagaland Cricket Association Stadium, Sovima",IN,25.8477,93.7552
+nagaland cricket stadium sovima,"Nagaland Cricket Association Stadium, Sovima",IN,25.8477,93.7552
 namibia cricket ground windhoek,Windhoek,NA,-22.5594,17.0832
 narendra modi stadium,Ahmedabad,IN,23.0258,72.5873
 narendra modi stadium ahmedabad,Ahmedabad,IN,23.0258,72.5873
-narendra modi stadium ground a motera,Motera,IN,21.4077,81.0400
+narendra modi stadium ground a ahmedabad,"Narendra Modi Stadium Ground A, Ahmedabad; pitch coordinates unverified",IN,,
+narendra modi stadium ground a motera,"Narendra Modi Stadium Ground A, Ahmedabad; pitch coordinates unverified",IN,,
+narendra modi stadium ground a motera ahmedabad,"Narendra Modi Stadium Ground A, Ahmedabad; pitch coordinates unverified",IN,,
+narendra modi stadium ground b,"Narendra Modi Stadium Ground B, Ahmedabad; pitch coordinates unverified",IN,,
+narendra modi stadium ground b ahmedabad,"Narendra Modi Stadium Ground B, Ahmedabad; pitch coordinates unverified",IN,,
 nassau county international cricket stadium new york,New York,GB,53.0790,-0.1401
+national cricket ground islamabad,"National Cricket Ground, F-7/3, Islamabad",PK,33.7242,73.0590
 national cricket stadium st george s grenada,Grenada,GD,12.1167,-61.6667
 national sports academy sofia,Sofia,BG,42.6975,23.3241
 national stadium,National Stadium,,,
@@ -295,7 +321,8 @@ nigeria cricket federation oval 2 abuja,Abuja,NG,9.0579,7.4951
 niranjan shah stadium rajkot,Rajkot,IN,22.2916,70.7932
 nondescripts cricket club ground colombo,Colombo,LK,6.9355,79.8487
 north marine road ground scarborough,Scarborough,GB,54.2797,-0.4044
-north sydney oval sydney,Sydney,AU,-33.8678,151.2073
+north sydney oval,"North Sydney Oval, North Sydney",AU,-33.8319,151.2093
+north sydney oval sydney,"North Sydney Oval, North Sydney",AU,-33.8319,151.2093
 nuriootpa centennial park,Nuriootpa Centennial Park,AU,-34.4686,139.0034
 oak hill cricket club,Oak Hill Cricket Club,,,
 oakland coliseum oakland,Oakland,US,37.8044,-122.2708
@@ -316,10 +343,11 @@ prairie view cricket complex,Prairie View,US,30.0933,-95.9877
 providence stadium guyana,Guyana,GY,5.0000,-59.0000
 pukekura park,New Plymouth,NZ,-39.0667,174.0833
 pukekura park new plymouth,New Plymouth,NZ,-39.0667,174.0833
-punjab cricket association is bindra stadium mohali chandigarh,Chandigarh,IN,30.7363,76.7884
+punjab cricket association is bindra stadium mohali,"Punjab Cricket Association IS Bindra Stadium, Sector 63, Mohali",IN,30.6909,76.7375
+punjab cricket association is bindra stadium mohali chandigarh,"Punjab Cricket Association IS Bindra Stadium, Sector 63, Mohali",IN,30.6909,76.7375
 queen s park chesterfield,Chesterfield,GB,53.2500,-1.4167
 queen s park oval port of spain trinidad,Trinidad,TT,10.4611,-61.2570
-queens sports club bulawayo,Bulawayo,ZW,-20.1500,28.5833
+queens sports club bulawayo,Bulawayo,ZW,-20.1451,28.5889
 r premadasa stadium colombo,Colombo,LK,6.9355,79.8487
 racecourse ground derby,Derby,GB,52.9228,-1.4766
 radlett cricket club radlett,Radlett,GB,51.6859,-0.3187
@@ -332,7 +360,9 @@ reliance cricket stadium,Reliance Cricket Stadium,,,
 repton school ground,Repton School Ground,,,
 riverside ground chester le street,Chester-le-Street,GB,54.8586,-1.5741
 riverway stadium townsville,Townsville,AU,-19.2664,146.8057
-roma cricket ground,Roma,IT,44.9936,11.1064
+roma capannelle cricket ground rome,"Capannelle Hippodrome complex, Rome",IT,41.8233,12.5687
+roma cricket ground,Unqualified ground; use confirmed Rome venue key,IT,,
+roma cricket ground rome,"Capannelle Hippodrome complex, Rome",IT,41.8233,12.5687
 rookwood sale,Sale,MA,34.0531,-6.7985
 roseworth terrace gosforth,Gosforth,GB,55.0000,-1.6167
 royal brunswick ground hove brighton,Brighton,GB,50.8284,-0.1395
@@ -358,15 +388,21 @@ seddon park hamilton,Hamilton,NZ,-37.7833,175.2833
 sedgars park potchefstroom,Potchefstroom,ZA,-26.7167,27.1000
 selangor turf club kuala lumpur,Kuala Lumpur,MY,3.1412,101.6865
 senwes park potchefstroom,Potchefstroom,ZA,-26.7167,27.1000
+seven districts ground ajman,"Seven Districts Sports Club, Ajman",AE,25.4008,55.5594
+seven districts sports club ajman,"Seven Districts Sports Club, Ajman",AE,25.4008,55.5594
 shaheed veer narayan singh international stadium raipur,Raipur,IN,21.2333,81.6333
 shahid kamruzzaman stadium rajshahi,Rajshahi,BD,24.3740,88.6011
 sharad pawar cricket academy bkc,rejected: geocoder hit outside venue city,,,
-sharjah cricket stadium,Sharjah,AE,25.3342,55.4122
-sheikh zayed stadium,Abu Dhabi,AE,24.4512,54.3970
-sheikh zayed stadium abu dhabi,Abu Dhabi,AE,24.4512,54.3970
+sharjah cricket stadium,"Sharjah Cricket Stadium, Sharjah",AE,25.3309,55.4209
+sharjah cricket stadium sharjah,"Sharjah Cricket Stadium, Sharjah",AE,25.3309,55.4209
+sheikh zayed cricket stadium abu dhabi,"Sheikh Zayed Cricket Stadium, Abu Dhabi",AE,24.3966,54.5408
+sheikh zayed stadium,"Sheikh Zayed Cricket Stadium, Abu Dhabi",AE,24.3966,54.5408
+sheikh zayed stadium abu dhabi,"Sheikh Zayed Cricket Stadium, Abu Dhabi",AE,24.3966,54.5408
 sher e bangla national cricket stadium,Sher e,BD,23.7400,90.3900
 shere bangla national stadium,Mirpur,PK,28.0214,69.5491
 shere bangla national stadium mirpur,Mirpur,PK,28.0214,69.5491
+shoaib akhtar cricket stadium krl rawalpindi,"Shoaib Akhtar Cricket Stadium (KRL), Rawalpindi",PK,33.6190,73.1056
+shoaib akhtar cricket stadium rawalpindi,"Shoaib Akhtar Cricket Stadium (KRL), Rawalpindi",PK,33.6190,73.1056
 shrimant madhavrao scindia cricket stadium gwalior,Gwalior,IN,26.2298,78.1734
 sikh union club ground nairobi,Nairobi,KE,-1.2833,36.8167
 simar cricket ground rome,Rome,IT,41.8919,12.5113
@@ -416,8 +452,10 @@ taunton vale sports club ground taunton,Taunton,US,41.9001,-71.0898
 tca oval blantyre,Blantyre,MW,-15.7850,35.0085
 ted summerton reserve moe,Moe,AU,-38.1783,146.2610
 terdthai cricket ground bangkok,Bangkok,TH,13.7540,100.5014
-the cooper associates county ground taunton,Taunton,GB,51.0149,-3.1029
+the cooper associates county ground taunton,"Cooper Associates County Ground, Taunton",GB,51.0189,-3.1007
+the county ground taunton,"Cooper Associates County Ground, Taunton",GB,51.0189,-3.1007
 the cricket field sedbergh school,Sedbergh School,,,
+the daly college indore,"Daly College campus, Indore",IN,22.7030,75.8920
 the gnoll neath,Neath,GB,51.6632,-3.8044
 the green comber,Comber,GB,54.5494,-5.7438
 the hills milverton,Milverton,GB,51.0233,-3.2522
@@ -433,7 +471,8 @@ three ws oval cave hill barbados,Barbados,BB,13.1645,-59.5517
 thurstan college ground colombo,Colombo,LK,6.9355,79.8487
 tikkurila cricket ground,Tikkurila Cricket Ground,,,
 titwood glasgow,Glasgow,GB,55.8651,-4.2576
-tolerance oval abu dhabi,Abu Dhabi,AE,24.4512,54.3970
+tolerance oval,"Tolerance Oval, Abu Dhabi",AE,24.3970,54.5385
+tolerance oval abu dhabi,"Tolerance Oval, Abu Dhabi",AE,24.3970,54.5385
 tony ireland stadium townsville,Townsville,AU,-19.2664,146.8057
 trafalgar road ground southport,Southport,US,42.5847,-87.8212
 trent bridge,Nottingham,GB,52.9536,-1.1505
@@ -447,7 +486,8 @@ united cricket club ground windhoek,Windhoek,NA,-22.5594,17.0832
 university of dar es salaam ground,University of Dar-es-Salaam Ground,,,
 university of dar es salaam ground 1,University of Dar-es-Salaam Ground 1,,,
 university of dar es salaam ground 2,University of Dar-es-Salaam Ground 2,,,
-university of doha for science and technology,University of Doha for Science and Technology,,,
+university of doha for science and technology,University of Doha for Science and Technology Cricket Ground,QA,25.3607,51.4813
+university of doha for science and technology doha,University of Doha for Science and Technology Cricket Ground,QA,25.3607,51.4813
 university of lagos cricket oval,University of Lagos Cricket Oval,,,
 university of tasmania stadium launceston,Launceston,AU,-41.4388,147.1347
 university oval,University Oval,,,
@@ -457,7 +497,9 @@ uplands college white river,White River,US,43.5680,-100.7454
 vanuatu cricket ground,Vanuatu Cricket Ground,,,
 vanuatu cricket ground oval 2,Vanuatu Cricket Ground (Oval 2),,,
 vassil levski national sports academy sofia,Sofia,BG,42.6975,23.3241
+vca stadium civil lines nagpur,"Vidarbha Cricket Association Ground, Civil Lines, Nagpur",IN,21.1572,79.0765
 velden cricket ground latschach,Latschach,AT,46.5561,13.9289
+vidarbha cricket association ground civil lines nagpur,"Vidarbha Cricket Association Ground, Civil Lines, Nagpur",IN,21.1572,79.0765
 vidarbha cricket association stadium jamtha nagpur,Nagpur,IN,21.1463,79.0849
 vra ground amstelveen,Amstelveen,NL,52.3008,4.8639
 waca perth,Perth,AU,-31.9522,115.8614
@@ -484,5 +526,6 @@ york cricket club,York,GB,53.9576,-1.0827
 ysd ukm cricket oval bangi,Bangi,MY,2.9000,101.7833
 zahur ahmed chowdhury stadium,Chattogram,BD,22.3384,91.8317
 zahur ahmed chowdhury stadium chattogram,Chattogram,BD,22.3384,91.8317
-zayed cricket stadium abu dhabi,Abu Dhabi,AE,24.4512,54.3970
+zayed cricket stadium abu dhabi,"Sheikh Zayed Cricket Stadium, Abu Dhabi",AE,24.3966,54.5408
 zhejiang university of technology cricket field,Zhejiang University of Technology Cricket Field,,,
+kwekwe sports club kwekwe,Kwekwe,ZW,-18.9405,29.8212

@@ -29,6 +29,7 @@ import urllib.parse
 from collections import Counter
 
 from cricket_data.hosts import host
+from cricket_site.sides import side_key
 
 from .. import config
 from .. import fancy as fancy_mod
@@ -270,9 +271,10 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
     common = dict(source=src, source_type="bookmaker", event_id=str(ev.get("id")), match=f"{home} vs {away}", team_a=home, team_b=away,
                   gender_hint=female, competition=competition, start_utc=start, in_play=False, fetched_at=fetched_at, fmt=fmt)
     rows, fancy, catalogue, left = [], [], [], Counter()
+    pending_fours = []
     hint = [None]  # the innings the market in hand names (its period or either end of its name)
 
-    def add_ou(name, player, team, mapped, mt=None, fancy_key=None, scope="match", inn=None, ms_scope=None):
+    def add_ou(name, player, team, mapped, mt=None, fancy_key=None, scope="match", inn=None, ms_scope=None, require_scope=False):
         got = _ou(m)
         if not got:
             left[name] += 1
@@ -292,7 +294,8 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
         for side, price in (("over", ov), ("under", un)):
             rows.append(row(**{k: v for k, v in common.items() if k != "fmt"}, market_type=mt, market_raw=name, group_key=gk,
                             selection=f"{player} {side} {line}" if player else name, player=player, team=team, line=line, side=side,
-                            back=price, inn=inn, ms_scope=ms_scope, inn_hint=hint[0]))
+                            back=price, inn=inn, ms_scope=ms_scope, inn_hint=hint[0],
+                            **({"require_scope": True, "scope_hint_fmt": fmt} if require_scope else {})))
 
     for m in ev.get("markets") or []:
         raw_name = (m.get("description") or "").strip()
@@ -359,7 +362,12 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
             add_ou(name, None, None, "match_sixes", fancy_key="match_sixes")
             continue
         if (mm := TEAM_FOURS.match(name)):
-            add_ou(name, None, mm["team"], "team_total_fours", fancy_key="team_total_fours", scope="team")
+            subject = mm["team"].strip()
+            sides = [x for x in (home, away) if side_key(subject) == side_key(x)]
+            if len(sides) == 1:
+                add_ou(name, None, sides[0], "team_total_fours", fancy_key="team_total_fours", scope="team")
+            else:
+                pending_fours.append((m, name, subject, hint[0]))
             continue
         if (mm := TEAM_SIXES.match(name)):
             add_ou(name, None, mm["team"], "team_total_sixes", fancy_key="team_total_sixes", scope="team")
@@ -437,6 +445,25 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
             else:
                 left[name] += 1
                 catalogue.append(_cat(common, name, None, None, None, None, None, None))
+    # Some player totals use the same title as team totals. Require an independent
+    # player listing in this event. Do not infer a person from a comma or promote
+    # an unknown label into a team. Processing after the main pass is order-independent.
+    player_names = {}
+    for entry in catalogue:
+        label = entry["player"]
+        mapped = entry["mapped"] or ""
+        if label and mapped.startswith(("batter_", "bowler_", "player_", "top_batter_", "top_bowler_")):
+            player_names.setdefault(" ".join(label.casefold().split()), set()).add(label)
+    for m, name, subject, innings in pending_fours:
+        hint[0] = innings
+        flipped = flip(subject)
+        candidates = player_names.get(" ".join(flipped.casefold().split()), set())
+        if len(candidates) != 1 or COMBO.search(subject):
+            add_ou(name, None, None, None)
+        elif multi and not hint[0]:
+            add_ou(name, flipped, None, None)  # keep the quote but never assume a multi-day innings
+        else:
+            add_ou(name, flipped, None, "batter_fours", mt="batter_fours", require_scope=True)
     return rows, fancy, catalogue, left
 
 

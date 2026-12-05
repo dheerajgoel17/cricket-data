@@ -144,7 +144,7 @@ d25e7bb5,G7C,Aman Rao of Hyderabad is the Indian batter (the source lists Hydera
 9a75ac07,MC6,Kawalpreet Singh of Jammu and Kashmir is the all-rounder born 2002 (the source lists Jammu and Kashmir); the other one plays for Hampton Falcons
 f6303fc6,65G,Abdul Malik of Afghanistan is the Afghan all-rounder born in Baghlan (the source lists Afghanistan); the other is Pakistani/Emirati
 f0f0f668,G2D,Smit Patel of Gujarat is Smit Sanjay Patel born 2000 (the source lists Gujarat); the other Smit Patels are the USA wicket-keeper, a Czech Republic bowler and a Halar Heroes bowler
-0b74c729,4UH,Smit Patel of Kathmandu Gorkhas (Nepal Premier League 2026) is the USA wicket-keeper born in Ahmedabad in 1993, signed by Kathmandu in October 2026
+f93b43dd,4UH,Smit Patel is the USA wicketkeeper (Cricsheet Register and source profile); Sahil Patel of Nepal is a separate player on the same NPL club
 # link_suggest 2026-11-26: source page confirmed by the national side
 7673c908,QD,"AC Kerr is AC Kerr (played for sydney sixers; source page QD: new zealander, born Wellington, New Zealand)"
 b05e45e4,1GF,"AE Jones is AE Jones (played for melbourne stars; played for sydney sixers; source page 1GF: english, born Sutton Coldfield, West)"
@@ -358,6 +358,31 @@ a316d663,AM,GC Viljoen is Hardus Viljoen on the source (distinct from Hanu Viljo
 29bcd46c,CFU,RS Pillay is Romashan Pillay on the source (Dolphins)
 e5dcfd22,NQV,Semal Pillay is the Dolphins all-rounder
 2cb25835,DCO,Ntando Zuma transferred from Tuskers to Dolphins for the 2026-27 season
+c07a1f41,1YX,Verified dated scorecard: NM Odhiambo = Nelson Odhiambo (2013-03-13; /cricket-live-score/can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y/match-scorecard)
+7fa6bd8e,1Q1,Verified dated scorecard: RR Patel = Rakep Patel (2013-03-13; /cricket-live-score/can-vs-ken-9th-match-world-cricket-league-championship-2012-13-match-updates-A1Y/match-scorecard)
+753b5a2d,1Q5,Verified dated scorecard: NN Odhiambo = Nehemiah Odhiambo (2013-06-30; /cricket-live-score/ken-vs-sco-10th-match-world-cricket-league-championship-2012-13-match-updates-A1Z/match-scorecard)
+b40ee8a8,1SU,Verified dated scorecard: PC de Silva = Chaturanga de Silva (2014-03-03; /cricket-live-score/afg-vs-sl-7th-match-asia-cup-2014-match-updates-3CD/match-scorecard)
+bdadf7da,DA,Verified dated scorecard: JL Denly = Joe Denly (2017-05-19; /cricket-live-score/kt-vs-leic-16th-match-county-championship-division-two-2017-match-updates-K32/match-scorecard)
+eaa76d3c,20P,Verified dated scorecard: C Green = Cameron Green (2022-11-04; /cricket-live-score/afg-vs-aus-38th-match-t20-world-cup-2022-match-updates-CWR/match-scorecard)
+dabbd0ae,1VX,Verified dated scorecard: B Fernando = Binura Fernando (2024-02-17; /cricket-live-score/afg-vs-sl-1st-t20-afghanistan-tour-of-sri-lanka-2024-match-updates-NSD/match-scorecard)
+9ff77e41,7GR,Verified dated scorecard: P Nitesh Reddy = P Nitish Reddy (2024-12-05; /cricket-live-score/hyd-vs-miz-121st-match-syed-mushtaq-ali-trophy-2024-match-updates-R4T/match-scorecard)
+0816fb1e,36L,Verified dated scorecard: SL Bates = Samantha Bates (2026-10-12; /cricket-live-score/mls-w-vs-syt-w-4th-match-t20-spring-challenge-2026-match-updates-13E5/match-scorecard)
+9c515112,38N,Verified dated scorecard: LG Smith = Lauren Smith (2026-10-29; /cricket-live-score/hbh-w-vs-mls-w-2nd-t20-womens-big-bash-league-2026-match-updates-12X5/match-scorecard)
+340202b0,W4,Verified dated scorecard: LCN Smith = Linsey Smith (2026-11-14; /cricket-live-score/bh-w-vs-hbh-w-21st-t20-womens-big-bash-league-2026-match-updates-12XO/match-scorecard)
+f986ca1a,4B,Verified dated scorecard: HV Patel = Harshal Patel (2026-11-22; /cricket-live-score/guj-vs-vid-65th-match-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZT/match-scorecard)
+732f711b,5GN,Verified dated scorecard: MJ Hay = Mitchell Hay (2026-11-28; /cricket-live-score/auck-vs-cant-6th-first-class-plunket-shield-2026-27-match-updates-159E/match-scorecard)
+de6b0c94,74Z,Verified Western Province player on five dated source cards (2026-11-19; /cricket-live-score/dol-vs-wp-10th-first-class-csa-4-day-series-division-1-2026-27-match-updates-1572/match-scorecard)
+e00a9155,1ZM,Dated Nepal Premier League playing roster matches Cricsheet and the source: Sam Heazlett
+04ef663a,20N,Dated Nepal Premier League playing roster matches Cricsheet and the source: William Bosisto
+dcce6f09,4O,Dated Nepal Premier League playing roster matches Cricsheet and the source: David Warner
+c05f9d20,4XN,Dated Nepal Premier League playing roster matches Cricsheet and the source: Sahan Arachchige
+61787367,72R,Dated Nepal Premier League playing roster matches Cricsheet and the source: Sonu Devkota
+ef342bdb,72V,Dated Nepal Premier League playing roster matches Cricsheet and the source: Santosh Yadav
+70ced7f2,7SJ,Dated Nepal Premier League playing roster matches Cricsheet and the source: Mohammad Aadil Alam
+58431ca0,907,Dated Nepal Premier League playing roster matches Cricsheet and the source: Dushan Hemantha
+22d73540,CQD,Dated Nepal Premier League playing roster matches Cricsheet and the source: Jahandad Khan
+0b74c729,I1L,Dated Nepal Premier League playing roster matches Cricsheet and the source: Sahil Patel
+55dff250,QNQ,Dated Nepal Premier League playing roster matches Cricsheet and the source: Ganesh Gautam
 # link_suggest 2026-12-04: source page confirmed by the national side
 48ad3373,M2,"BM Tickner is Blair Tickner (played for central districts; played for central stags; source page M2: new zealander, born Napier, Hawke's Bay)"
 # link_suggest 2026-12-04: source page confirmed by the national side

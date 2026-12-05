@@ -268,3 +268,39 @@ def test_link_players_refuses_duplicate_player_id_in_same_match(tmp_path):
     assert st["unmatched"] == 1
     assert "duplicate_id" in (tmp_path / "provisional_unmatched.csv").read_text(encoding="utf-8")
 
+
+
+def test_checked_source_key_precedes_name_claim_without_replacing_existing_id(tmp_path):
+    store = Store(tmp_path)
+    _canon(store)
+    match = _prov(store, names=("Harry Brook", "H Brown", "J Root"))
+    doc = json.loads(match.read_text())
+    doc["players"][1]["source_player_id"] = "ABC"
+    doc["players"][2].update(player_id="a343262c", source_player_id="ABC")
+    match.write_text(json.dumps(doc))
+    mappings = tmp_path / "mappings"
+    mappings.mkdir()
+    (mappings / "player_identity.csv").write_text("# checked data\nplayer_id,source_id,note\n4ae1755b,ABC,checked\n")
+    stats = link_players(store)
+    assert stats["linked"] == 1 and stats["already"] == 1
+    assert [r["player_id"] for r in json.loads(match.read_text())["players"]] == ["", "4ae1755b", "a343262c"]
+    report = (tmp_path / "provisional_unmatched.csv").read_text()
+    assert "Harry Brook,duplicate_id,4ae1755b" in report
+    assert link_players(store)["files_changed"] == 0
+
+
+def test_multi_owner_and_superseded_source_keys_fall_back_to_names(tmp_path):
+    store = Store(tmp_path)
+    _canon(store)
+    match = _prov(store, names=("H Brown", "B James", "Joe Root"))
+    doc = json.loads(match.read_text())
+    for row, key in zip(doc["players"], ["ABC", "PQR", "DEF"], strict=True):
+        row["source_player_id"] = key
+    match.write_text(json.dumps(doc))
+    mappings = tmp_path / "mappings"
+    mappings.mkdir()
+    (mappings / "player_identity.csv").write_text(
+        "player_id,source_id,note\n4ae1755b,ABC,old\na343262c,ABC,photo-only\n"
+        "4ae1755b,PQR,old\n4ae1755b,XYZ,replacement\n")
+    assert link_players(store)["linked"] == 1
+    assert [row["player_id"] for row in json.loads(match.read_text())["players"]] == ["", "", "a343262c"]

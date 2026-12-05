@@ -225,3 +225,14 @@ def test_refresh_innings_stops_starting_matches_when_its_time_is_up(tmp_path):
     ticks = iter([0, 1, 2, 100, 200, 300])  # started at 0, the second match is still inside the 10 s budget, the third is not
     res = refresh_innings(Store(tmp_path), _Pages(html), "u/", limit=10, max_seconds=10, clock=lambda: next(ticks))
     assert res == {"saved": 2, "failed": 0, "left": 1}
+
+
+def test_source_player_key_round_trips_only_in_provisional_json(tmp_path):
+    store = Store(tmp_path)
+    rec = prov()
+    rec.players[0].source_player_id = "A1B"
+    path = write_provisional(store, rec)
+    stored = load_provisional(store)[0][1].players[0]
+    assert json.loads(path.read_text())["players"][0]["source_player_id"] == stored.source_player_id == "A1B"
+    assert stored.player_id == ""
+    assert "source_player_id" not in stored.row()

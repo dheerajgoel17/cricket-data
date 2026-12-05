@@ -59,7 +59,8 @@ def write_provisional(store: Store, rec: MatchRecord) -> Path:
             return path
         if old.get("status") in (MatchStatus.CRICSHEET_MISSING.value, MatchStatus.CRICSHEET_WITHHELD.value):
             rec.status = old["status"]
-    doc = {**rec.row(), "players": [p.row() for p in rec.players]}
+    doc = {**rec.row(), "players": [{**p.row(), **({"source_player_id": p.source_player_id} if p.source_player_id else {})}
+                                   for p in rec.players]}
     if rec.innings:
         doc["innings"] = rec.innings
     path.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")

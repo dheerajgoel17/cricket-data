@@ -2,6 +2,7 @@
 
 Scrapers such as Source A give full names ("Harry Brook"); Base uses initials ("HC Brook") and an 8-hex
 registry id. `link_players` fills `player_id` in provisional files from, in order:
+  0. an unambiguous hand-checked source player key from player_identity.csv;
   1. data/mappings/player_aliases.csv (raw_name, team, player_id), team may be blank;
   2. an exact name match within the team's canonical roster;
   3. same surname + compatible first name/initials, accepted only when exactly one roster player fits;
@@ -85,6 +86,24 @@ def load_aliases(store: Store) -> dict[tuple[str, str], str]:
                 if r.get("raw_name") and r.get("player_id"):
                     out[(_key(r["raw_name"]), _team(r.get("team", "")))] = r["player_id"].strip()
     return out
+
+
+def _checked_source_players(store: Store) -> dict[str, str]:
+    """Use only single-owner manual source keys; repeated keys can be photo-only site links."""
+    path = store.root / "mappings" / "player_identity.csv"
+    if not path.exists():
+        return {}
+    pairs: dict[str, set[str]] = defaultdict(set)
+    owners: dict[str, str] = {}
+    with path.open(encoding="utf-8", newline="") as fh:
+        rows = csv.DictReader(line for line in fh if line.strip() and not line.lstrip().startswith("#"))
+        for r in rows:
+            pid, sid = ((r.get(k) or "").strip() for k in ("player_id", "source_id"))
+            if re.fullmatch(r"[0-9a-f]{8}", pid) and sid:
+                pairs[sid].add(pid)
+                owners[pid] = sid
+    return {sid: pid for sid, ids in pairs.items() if len(ids) == 1
+            for pid in ids if owners[pid] == sid}
 
 
 def build_rosters(store: Store, years: int = 6) -> dict[str, dict[str, tuple[str, str, int]]]:
@@ -209,6 +228,7 @@ def new_to_base(raw: str, team: str, rosters, everyone: dict[str, set[str]], gen
 def link_players(store: Store, today: date | None = None) -> dict[str, int]:
     """Fill player_id in every provisional JSON file; write data/provisional_unmatched.csv."""
     rosters, aliases = build_rosters(store), load_aliases(store)
+    source_players = _checked_source_players(store)
     by_name: dict[tuple[str, str], set[str]] = defaultdict(set)  # (gender, full name) -> Base ids, for a side Base has no roster of
     for (_, g), ros in rosters.items():
         for pid, (n, _, _) in ros.items():
@@ -223,21 +243,24 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
         doc = json.loads(path.read_text(encoding="utf-8"))
         stats["files"] += 1
         changed = False
-        pid_counts = Counter(pl["player_id"] for pl in doc.get("players", []) if pl.get("player_id"))
-        for pl in doc.get("players", []):
+        players = doc.get("players", [])
+        pid_counts = Counter(pl["player_id"] for pl in players if pl.get("player_id"))
+        # A name-only guess must not claim an id first when the source identifies someone else in this match.
+        for pl in sorted(players, key=lambda pl: pl.get("source_player_id", "") not in source_players):
             stats["rows"] += 1
+            checked = source_players.get(pl.get("source_player_id", ""), "")
             if pl.get("player_id"):
                 # An id minted before Base (or a hand-checked alias) knew the player is replaced once the alias exists, so a scrape that raced a mapping fix heals itself.
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
                 old_pid = pl["player_id"]
-                alias = aliases.get((_key(pl.get("player", "")), _team(pl.get("team", "")))) or aliases.get((_key(pl.get("player", "")), ""))
+                alias = checked or aliases.get((_key(pl.get("player", "")), _team(pl.get("team", "")))) or aliases.get((_key(pl.get("player", "")), ""))
                 if alias and alias != old_pid and old_pid == minted_id(pl.get("player", ""), g) and pid_counts[alias] == 0:
                     pl["player_id"], changed = alias, True
                     pid_counts[old_pid] -= 1
                     pid_counts[alias] += 1
                     stats["linked"] += 1
                     continue
-                if old_pid == minted_id(pl.get("player", ""), g):  # Base has since listed him for this side: his Base id replaces the minted one
+                if not checked and old_pid == minted_id(pl.get("player", ""), g):  # Base has since listed him for this side: his Base id replaces the minted one
                     found, reason, _ = resolve(pl.get("player", ""), pl.get("team", ""), rosters, aliases, doc.get("gender", ""))
                     if found and reason in ("exact", "surname_initial") and pid_counts[found] == 0:
                         pl["player_id"], changed = found, True
@@ -247,8 +270,8 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
                         continue
                 stats["already"] += 1
                 continue
-            pid, reason, cands = resolve(pl.get("player", ""), pl.get("team", ""), rosters, aliases,
-                                         doc.get("gender", ""))
+            pid, reason, cands = ((checked, "source_key", "") if checked else
+                                  resolve(pl.get("player", ""), pl.get("team", ""), rosters, aliases, doc.get("gender", "")))
             minted_now = False
             if not pid and reason == "team_not_in_cricsheet" and _key(pl.get("player", "")):
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))

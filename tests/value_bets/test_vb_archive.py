@@ -118,7 +118,9 @@ def test_a_file_that_cannot_be_read_is_left_as_it_is(tmp_path):
 
 
 def test_fancy_lines_join_their_match_even_when_the_feeds_disagree_on_the_start_and_the_names():
-    b = book([line()], [fancy(start_utc="2026-10-27T08:00:00Z", home="New Zealand (W)", away="India Women", match="New Zealand Women vs India Women")])
+    b = book([line(match="New Zealand (Wom) vs India (Wom)")],
+             [fancy(start_utc="2026-10-27T08:00:00Z", home="New Zealand (W)", away="India Women", match="New Zealand Women vs India Women")],
+             events=False)
     g = group(b)
     assert len(g) == 1 and len(g[0]["fancy"]) == 1 and len(g[0]["lines"]) == 1
     assert len(group(book([line()], [fancy(start_utc="2026-10-27T22:00:00Z")]))) == 2  # a different day's match between the same sides is its own file
