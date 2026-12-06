@@ -49,6 +49,7 @@ import { SavedInplay } from "@/ui/saved-inplay";
 import { TeamBadge } from "@/ui/team-badge";
 import { INNINGS_BALLS } from "@site/lib/scorecard-names";
 import { MatchHeader, MatchInfoRow } from "@/ui/match-header";
+import { MarketPanel } from "@/ui/market-panel";
 import { enter, Working } from "@/ui/motion";
 import { MatchHeaderSkeleton } from "@/ui/skeletons";
 import { PageHeader, RoundButton } from "@/ui/page-header";
@@ -160,13 +161,14 @@ export default function FixturePage() {
                     order={[f.a, f.b]}
                     limitBalls={INNINGS_BALLS[f.fmt || ""]}
                     header={<MatchHeader bare item={item} onGround={store && fixtureHasGround(store, f?.venue) ? () => push(groundPath(f.id)) : undefined} />}
-                    info={<MatchInfoRow item={item} />}
+                    info={<><MatchInfoRow item={item} /><MarketPanel fx={f} match={item.live} /></>}
                   />
                 </View>
               ) : (
                 <Animated.View entering={enter(0)} style={styles.scoreShell}>
                   <MatchHeader bare item={item} onGround={store && fixtureHasGround(store, f?.venue) ? () => push(groundPath(f.id)) : undefined} />
                   <MatchInfoRow item={item} />
+                  <MarketPanel fx={f} match={item.live} />
                   {bodyReady ? <MatchAccordions match={item.live} teams={known} limitBalls={INNINGS_BALLS[f.fmt || ""]} /> : null}
                 </Animated.View>
               )}

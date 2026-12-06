@@ -927,3 +927,8 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 
 - **Components:** Web PropLines, the mobile PropRow, and the row density catalogue.
 - **Change:** Fixture Props uses its existing row layout for live Balls Faced, Boundaries and Caught quotes and for saved player lines. Player identity supplies the portrait and team flag. The same layout shows quoted decimal prices when history is unavailable.
+
+### 2026-12-06 · App: match odds, session and run-line graphs
+
+- **Components:** app `MarketPanel` (`mobile/src/ui/market-panel.tsx`): the odds strip, the match-odds step graph (side switch) and the session / run-line graph (line chips).
+- **Change:** The fixture page in the app now shows the same logged prices as the site's market panel, drawn natively (SVG step lines, a finger scrubs any moment with a haptic tick, a reveal on the UI thread). Data and series logic are shared with the site (`market-series.js`); the drawing is the app's own.
