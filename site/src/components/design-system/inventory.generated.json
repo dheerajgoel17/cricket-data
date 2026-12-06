@@ -1950,9 +1950,11 @@
     "exports": [
       "MarketPanel",
       "MoveChart",
+      "OddsGraph",
       "OddsStrip"
     ],
     "dependencies": [
+      "site/src/components/app/pill-group.tsx",
       "site/src/components/app/pill-tabs.tsx"
     ]
   },
