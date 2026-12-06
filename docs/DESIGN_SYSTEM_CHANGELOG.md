@@ -976,3 +976,7 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 ### 2026-12-06 · Filter spacing and nesting (app)
 
 `FilterSheet` sections sit in one body with an even `stack` gap (was tight, uneven against the head and footer). `Accordion` takes `nested`: indented under a hairline rule with a callout title and a 44 pt head, used for the player page's filter groups inside the Filters accordion.
+
+### 2026-12-06 · Stacked sheets (app)
+
+A `Sheet` opened from inside another sheet (the line wheel over the Custom line filters) now tells the sheet under it to recede: it scales to 94% from its top edge and dims to 55%, so a strip stays visible above the new sheet, and the new sheet wears no scrim of its own (no doubled dim). Closing it brings the lower sheet back. Done once in `ui/sheet.tsx` through a context that crosses the native Modal; no caller changes.

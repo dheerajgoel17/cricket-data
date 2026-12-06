@@ -2,10 +2,10 @@ import { Ionicons } from "@expo/vector-icons";
 import { Button } from "@/ui/button";
 import { RoundButton, ROUND } from "@/ui/round-button";
 import { Text } from "@/ui/text";
-import type { ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { shouldCloseSheet } from "@/ui/sheet-rule";
 import { color, icon, radius, space, t, tint } from "@/ui/tokens";
@@ -16,9 +16,15 @@ import { color, icon, radius, space, t, tint } from "@/ui/tokens";
  */
 const DRAG_ZONE_FULL = 14, CLOSE_CLEARANCE = 72;
 
-/** The dimmed backdrop behind a sheet; pressing it closes the sheet. */
-export function SheetBackdrop({ onClose, label = "Close" }: { onClose: () => void; label?: string }) {
-  return <Pressable style={styles.backdrop} onPress={onClose} accessibilityRole="button" accessibilityLabel={label} />;
+/**
+ * Sheet stacking: a sheet opened from inside another sheet's content tells the sheet under it (through this context, which crosses the native Modal) to recede — it scales back and
+ * dims — and wears no scrim of its own, so the dim is not doubled. Closing it brings the sheet under back. Look after the rnui catalogue's stacked sheets.
+ */
+const SheetUnder = createContext<{ push: () => void; pop: () => void } | null>(null);
+
+/** The dimmed backdrop behind a sheet; pressing it closes the sheet. `clear` keeps the press target without the scrim (a sheet stacked on another). */
+export function SheetBackdrop({ onClose, label = "Close", clear }: { onClose: () => void; label?: string; clear?: boolean }) {
+  return <Pressable style={[styles.backdrop, clear && styles.backdropClear]} onPress={onClose} accessibilityRole="button" accessibilityLabel={label} />;
 }
 
 /** The small bar at the top of a sheet that says it can be dragged away. */
@@ -33,6 +39,14 @@ export function Grabber({ style }: { style?: StyleProp<ViewStyle> }) {
 export function Sheet({ visible, onClose, label = "Close", full, style, children }: { visible: boolean; onClose: () => void; label?: string; full?: boolean; style?: StyleProp<ViewStyle>; children: ReactNode }) {
   const insets = useSafeAreaInsets();
   const drag = useSharedValue(0);
+  const parent = useContext(SheetUnder);
+  const under = useSharedValue(0);
+  const me = useMemo(() => ({ push: () => under.set(withSpring(1, { damping: 22, stiffness: 220 })), pop: () => under.set(withSpring(0, { damping: 22, stiffness: 220 })) }), [under]);
+  useEffect(() => {
+    if (!visible || !parent) return;
+    parent.push();
+    return parent.pop;
+  }, [visible, parent]);
   const pan = Gesture.Pan()
     .activeOffsetY(8)
     .failOffsetX([-24, 24])
@@ -41,14 +55,17 @@ export function Sheet({ visible, onClose, label = "Close", full, style, children
       if (shouldCloseSheet(e.translationY, e.velocityY)) runOnJS(onClose)();
       drag.set(withTiming(0, { duration: 180 }));
     });
-  const lift = useAnimatedStyle(() => ({ transform: [{ translateY: drag.get() }] }));
+  const lift = useAnimatedStyle(() => ({
+    opacity: interpolate(under.get(), [0, 1], [1, 0.55]),
+    transform: [{ translateY: drag.get() }, { scale: interpolate(under.get(), [0, 1], [1, 0.94]) }],
+  }));
   return (
     <Modal visible={visible} animationType="slide" transparent statusBarTranslucent navigationBarTranslucent onRequestClose={onClose}>
       <GestureHandlerRootView style={StyleSheet.absoluteFill}>
-        <SheetBackdrop onClose={onClose} label={label} />
-        <Animated.View style={[styles.panel, full ? styles.full : styles.bottom, { paddingBottom: Math.max(insets.bottom, space.stack) }, style, lift]} accessibilityViewIsModal>
+        <SheetBackdrop onClose={onClose} label={label} clear={!!parent} />
+        <Animated.View style={[styles.panel, styles.origin, full ? styles.full : styles.bottom, { paddingBottom: Math.max(insets.bottom, space.stack) }, style, lift]} accessibilityViewIsModal>
           {full ? null : <Grabber />}
-          {children}
+          <SheetUnder.Provider value={me}>{children}</SheetUnder.Provider>
           <GestureDetector gesture={pan}><View collapsable={false} style={full ? styles.dragZoneFull : styles.dragZone} /></GestureDetector>
         </Animated.View>
       </GestureHandlerRootView>
@@ -106,6 +123,8 @@ const styles = StyleSheet.create({
   filterLabel: { ...t.bodyLabel, color: color.foreground },
   filterFoot: { flexDirection: "row", gap: space.snug, marginTop: space.snug },
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: color.scrim },
+  backdropClear: { backgroundColor: "transparent" },
+  origin: { transformOrigin: "50% 0%" },
   grabber: { alignSelf: "center", width: 56, height: 4, borderRadius: 2, backgroundColor: tint.white(0.3), marginVertical: space.snug },
   panel: { position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: color.card, borderCurve: "continuous", borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, borderTopWidth: StyleSheet.hairlineWidth, borderColor: color["control-ring"], paddingHorizontal: space.gutter, paddingTop: space.snug, gap: space.snug },
   dragZone: { position: "absolute", top: 0, left: 0, right: 0, height: 32 },
