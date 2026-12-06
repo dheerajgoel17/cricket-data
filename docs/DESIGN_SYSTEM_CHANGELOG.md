@@ -933,3 +933,12 @@ The strip's portraits (`PlayerPortrait`) have no circle or background and stand 
 ### 2026-12-06 · Match odds graph: side switch
 
 `MarketPanel`'s match-odds graph gets the existing `PillGroup` chips (side A, side B, Both) above `MoveChart`, which is now drawn like the Tips units curve (`PnlCurve`: no axes, dashed range lines, left-to-right reveal, figures as text): a side shows its back and lay, Both shows the two sides' back. No new component or variant; a footnote says the other side is worked out from the favourite's pair.
+
+### 2026-12-06 · Team page: Squad
+
+A team opens on its squad, as the reference app does when you tap a team, instead of the player-grid table: All / Bat / Bowl / AR chips with counts, then the team's regulars of the format (its last ten fixtures, most appearances first) with the role from the profiles table. One definition for both: `engine/squad.js` (`squadPlayers`, `squadRows`, `squadCounts`, `filterSquad`, tested in `site/tests/squad.test.mjs`); the site's `Squad` (`components/app/squad.tsx`) and the app's `SquadList` (`ui/squad-list.tsx`) are twins. The format chips list only the formats the team has played and are left out when there is one; the section tabs come before them on both platforms, the hero's sub line says "Men's cricket · N matches", and on the app the bar's title fades in once the hero has scrolled away (`useHeaderTitleFx`, shared with the player page) so the name is never doubled. The grid's own table (`GridTable`) is unchanged where it is still used (fixture, trends).
+
+### 2026-12-06 · Player props row fixes (app)
+
+`PropRow` shows "Perf pts" for the long "Player performance" stat so the result mark stays on the price line (`rowStatLabel`, `lib/stat-label.ts`). The scored rows are de-duplicated by line identity (`dedupeRows`, `lib/dedupe-rows.ts`): a repeated line shared a list key and left a blank cell under the first row. `GridTable` columns now stretch to the card when a team has few fixtures.
+

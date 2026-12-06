@@ -136,7 +136,8 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Line ladder (priced) | Player sticky table + `LadderRow` | Book-priced player lines |
 | Research ladder | `LadderTable` | Unpriced research tab |
 | Game log list | bleed `ul` + `min-h-row` | Player game history |
-| Heat grid | `GridTable` in `Card` | Fixture / team grid widget (not full-bleed) |
+| Heat grid | `GridTable` in `Card` | Fixture grid widget (not full-bleed); the team page uses the squad list instead |
+| Squad list | `SquadList` (app) / `Squad` (site) | Team page: role chips with counts (All / Bat / Bowl / AR) over player rows (avatar, name, role); logic in `engine/squad.js` |
 | List / competition row | list rows on Competitions / Saved | Directory navigation |
 | Scorecard | live board scorecard | Fixture live / final card |
 | Charts | `chart.tsx` bars | Player + ResultView histograms |
@@ -275,7 +276,7 @@ Full `App.tsx` route checklist:
 | `/leagues`, `/league/:id` | Aligned | Boards + markets |
 | `/props`, `/fancy` | Aligned | Screener lists |
 | `/player/:id` | Aligned | Bleed tables + EmptyState |
-| `/teams`, `/team/:id` | Aligned | Directory bleed; detail uses EntityHero, sticky format pills, section tabs, GridTable and the shared FixtureCard |
+| `/teams`, `/team/:id` | Aligned | Directory bleed; detail uses EntityHero, section tabs (Squad / Markets / Top batter), format chips only when the team has more than one format, and the squad list |
 | `/venue/:id` | Aligned | Ground |
 | `/competitions` | Aligned | Shared directory search, result rows and EmptyState |
 | `/pair` | Aligned | ResultView host (not Ask); EmptyState idle; GOVERNED |

@@ -2,6 +2,7 @@ import { color, tint, duration } from "@/ui/tokens";
 import type { ComponentRef, ReactNode, RefObject } from "react";
 import { View, type StyleProp, type ViewStyle } from "react-native";
 import {
+  interpolate,
   interpolateColor,
   useAnimatedScrollHandler,
   useAnimatedStyle,
@@ -50,6 +51,11 @@ export function useChromeScrim(y: SharedValue<number>, threshold: SharedValue<nu
       backgroundColor: interpolateColor(y.value, [t * 0.35, t], [CLEAR, SOLID]),
     };
   });
+}
+
+/** A header title (and subtitle) that fades in as the hero name below scrolls away, so the name is never doubled at the top of a page (player, team). */
+export function useHeaderTitleFx(y: SharedValue<number>) {
+  return useAnimatedStyle(() => ({ opacity: interpolate(y.value, [40, 120], [0, 1], "clamp") }));
 }
 
 /**

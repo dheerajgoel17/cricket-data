@@ -22,7 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { profileParts } from "@/lib/profile";
 import { profilesQuery } from "@/lib/queries";
 import { Accordion } from "@/ui/accordion";
-import { BlurBar, BlurTargetView, useChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
+import { BlurBar, BlurTargetView, useChromeScrim, useCollapseOnScroll, useHeaderTitleFx } from "@/ui/blur-bar";
 import { BookTable } from "@/ui/book-table";
 import { ChartBars } from "@/ui/charts";
 import { CountUp } from "@/ui/count-up";
@@ -88,8 +88,8 @@ export default function PlayerPage() {
   const portraitFx = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [0, 240], [1, 0.15], "clamp"), transform: [{ translateY: y.value * 0.35 }, { scale: 1 + Math.max(-y.value, 0) / 520 }] }));
   const nameFx = useAnimatedStyle(() => ({ transform: [{ translateY: y.value * 0.12 }] }));
   // sticky title fades in as the hero name scrolls away — avoids a doubled name at the top of the page
-  const headerTitleFx = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [40, 120], [0, 1], "clamp") }));
-  const headerSubFx = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [40, 120], [0, 1], "clamp") }));
+  const headerTitleFx = useHeaderTitleFx(y);
+  const headerSubFx = headerTitleFx;
   // solid elevated once the hero band (incl. under-sticky overlap) has scrolled past
   const scrimThreshold = useSharedValue(136);
   const barScrim = useChromeScrim(y, scrimThreshold);

@@ -107,12 +107,12 @@ export function GridTable({ g, teamIdx, line }: { g: Grid; teamIdx: number; line
           );
         })}
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flex: 1 }}>
-        <View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
+        <View style={{ flexGrow: 1 }}>
           <View style={[styles.cell, { height: 52, flexDirection: "row" }]}>
             {g.fx.map((m) => {
               const opp = M.a[m] === teamIdx ? M.b[m] : M.a[m];
-              return <View key={m} style={{ width: CELL_W, alignItems: "center", justifyContent: "center", gap: 2 }}><TeamBadge name={store.teamName(opp, true)} size={20} /><Text style={styles.date}>{shortDate(M.d[m])}</Text></View>;
+              return <View key={m} style={{ minWidth: CELL_W, flexGrow: 1, alignItems: "center", justifyContent: "center", gap: 2 }}><TeamBadge name={store.teamName(opp, true)} size={20} /><Text style={styles.date}>{shortDate(M.d[m])}</Text></View>;
             })}
           </View>
           {g.body.map(({ p, map, xi }) => (
@@ -121,7 +121,7 @@ export function GridTable({ g, teamIdx, line }: { g: Grid; teamIdx: number; line
                 const x = map.get(m);
                 const [bg, fg] = x ? HEAT[heatStep(x[g.def.key], line)] : ["transparent", color["muted-foreground"]];
                 return (
-                  <View key={m} style={{ width: CELL_W, alignItems: "center", ...(!x && xi?.has(m) && store.M.xq?.[m] !== 0 ? { backgroundColor: tint.hex(color.secondary, 0.6) } : null) }}>
+                  <View key={m} style={{ minWidth: CELL_W, flexGrow: 1, alignItems: "center", ...(!x && xi?.has(m) && store.M.xq?.[m] !== 0 ? { backgroundColor: tint.hex(color.secondary, 0.6) } : null) }}>
                     {x ? <View style={[styles.value, { backgroundColor: bg }]}><Text style={[styles.valueText, { color: fg }]}>{x[g.def.key]}</Text></View>
                       : xi?.has(m) && store.M.xq?.[m] !== 0 ? <StatusLabel tone="void" surface="outline" /> : <Text style={styles.dash}>–</Text>}
                   </View>

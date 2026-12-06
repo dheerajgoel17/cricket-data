@@ -10,7 +10,6 @@ import { MATCH_MARKETS, marketReport, selectMatches, venueIndices } from "@crick
 import { STATS } from "@cricket/engine/rules.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useData } from "@/lib/data";
-import { collectGrid } from "@/lib/grid";
 import { num, odds, pc } from "@/lib/format";
 import { setTitle } from "@/lib/title";
 import { useHeaderFlush } from "@/lib/header-slot";
@@ -20,7 +19,7 @@ import { EntityHero } from "@/components/app/entity-hero";
 import { HeroWash, sideAccent } from "@/components/app/hero-wash";
 import { PillTabs } from "@/components/app/pill-tabs";
 import { PillGroup } from "@/components/app/pill-group";
-import { GridTable } from "@/components/app/grid";
+import { Squad } from "@/components/app/squad";
 import { LeagueBadge, TeamBadge } from "@/components/app/badges";
 import { StarButton } from "@/components/app/star";
 import { Crumbs, DataTable, Muted, OddsText, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
@@ -117,6 +116,8 @@ export function LeaguePage() {
   );
 }
 
+const matchCount = (n: number) => `${n} ${n === 1 ? "match" : "matches"}`;
+
 export function MarketPage({ kind }: { kind: "team" | "venue" }) {
   const { store } = useData();
   const { id } = useParams();
@@ -137,14 +138,12 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
   const defaultFormat = teamFormats.reduce((best, f) => f.count > best.count ? f : best, { name: "T20", count: 0 }).name;
   const offeredFormats = teamFormats.length ? teamFormats.map(({ name }) => name) : FORMATS;
   const fmtName = offeredFormats.includes(q.fmt) ? q.fmt : defaultFormat;
-  const tab = (isTeam ? ["grid", "markets", "top"] : ["markets", "top"]).includes(q.tab) ? q.tab : isTeam ? "grid" : "markets";
+  const tab = (isTeam ? ["squad", "markets", "top"] : ["markets", "top"]).includes(q.tab) ? q.tab : isTeam ? "squad" : "markets";
   const plan = { kind: "match_market", market: q.market || null, line: q.line ? Number(q.line) : null, side: "over",
     filters: { format: fmtName, opposition: q.opp || null, venue_type: q.vt || null, since: q.since || null, until: q.until || null, last_n: q.last ? Number(q.last) : null, gender: isTeam && valid ? (store.genderOfTeam(idx) ? "female" : "male") : null } };
   const hints = isTeam ? { teamIdx: idx } : { venueIdx: idx };
   const res = useRunPlan(plan, hints, valid && tab === "markets");
   const top = useRunPlan({ ...plan, kind: "top_batter", market: null }, hints, valid && tab === "top");
-  const gstat = (STATS as any)[q.gstat] ? q.gstat : "sixes", gline = q.gline !== undefined && q.gline !== "" ? Number(q.gline) : 0.5;
-  const grid = useQuery({ queryKey: ["team-grid", idx, fmtName, gstat], enabled: isTeam && valid && tab === "grid", queryFn: () => collectGrid(store, idx, fmtName, gstat) });
   const { data: fixtures } = useFixtures();
   const ground = useMemo(() => {
     if (isTeam || idx < 0 || idx >= store.venues.length) return null;
@@ -173,13 +172,13 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
       <Field label="To"><Input name="until" type="date" defaultValue={q.until} /></Field>
       <Field label="Last N"><Input name="last" type="number" min="1" defaultValue={q.last} className="w-20" /></Field>
     </LiveForm>);
-  const tabs: [string, string][] = isTeam ? [["grid", "Player grid"], ["markets", "Markets"], ["top", "Top batter"]] : [["markets", "Markets"], ["top", "Top batter"]];
+  const tabs: [string, string][] = isTeam ? [["squad", "Squad"], ["markets", "Markets"], ["top", "Top batter"]] : [["markets", "Markets"], ["top", "Top batter"]];
   return (
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], [isTeam ? "Teams" : "Venues", `/teams?tab=${isTeam ? "teams" : "venues"}`], [label]]} />
       {isTeam ? (
         <HeroWash page accent={sideAccent(store.teams[idx].n)} className="-mx-gutter px-gutter">
-          <EntityHero badge={<TeamBadge name={store.teams[idx].n} size="xl" />} name={label} sub={store.teams[idx].g ? "Women's cricket" : "Men's cricket"}
+          <EntityHero badge={<TeamBadge name={store.teams[idx].n} size="xl" />} name={label} sub={`${store.teams[idx].g ? "Women's cricket" : "Men's cricket"}${teamFormats.length ? ` · ${matchCount(teamFormats.reduce((n, f) => n + f.count, 0))}` : ""}`}
             save={<StarButton kind="team" idx={idx} />} />
         </HeroWash>
       ) : (
@@ -187,16 +186,13 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
       )}
       <datalist id="dl-teams">{[...new Set<string>(store.teams.map((t: any) => t.n))].map((n) => <option key={n} value={n} />)}</datalist>
       <PillTabs layoutId="mk-tab" scrollable tabs={tabs} value={tab} onChange={(t) => setQ({ tab: t })}>
-        {isTeam && (
+        {isTeam && offeredFormats.length > 1 && (
           <div className="-mx-gutter px-gutter">
             <PillGroup chips layoutId="team-format" label="Format" value={fmtName} onChange={(next) => setQ({ fmt: next })}
               items={offeredFormats.map((f: string) => [f, f])} />
           </div>
         )}
-        {isTeam && <TabsContent value="grid" className="flex flex-col gap-stack">
-          <LiveForm onValues={(v) => setQ({ gstat: v.gstat, gline: v.gline })}><Field label="Stat"><NativeSelect name="gstat" options={Object.entries(STATS).map(([k, v]: any) => [k, v.label])} defaultValue={gstat} /></Field><Field label="Line"><Input name="gline" type="number" step="0.5" defaultValue={gline} className="w-24" /></Field></LiveForm>
-          {grid.data ? <><GridTable g={grid.data} teamIdx={idx} line={gline} /><Muted>{(STATS as any)[gstat].label} over {gline} across this team's last {grid.data.fx.length} {fmtName} fixtures. A dash means the player was not in the XI. VOID means the player was in the XI but did not {(STATS as any)[gstat].side === "bat" ? "bat" : "bowl"}.</Muted></> : grid.isError ? <EmptyState title="Could not load the player grid" body="Try another format or reload the page." /> : <ListSkeleton rows={4} />}
-        </TabsContent>}
+        {isTeam && <TabsContent value="squad" className="flex flex-col gap-stack"><Squad teamIdx={idx} fmt={fmtName} /></TabsContent>}
         <TabsContent value="markets" className="flex flex-col gap-stack">{form}{isTeam && <Muted>Team markets use matches where the team batted first.</Muted>}{res.data ? <ResultView r={res.data} /> : <ListSkeleton rows={4} />}</TabsContent>
         <TabsContent value="top" className="flex flex-col gap-stack">
           {top.data ? (isTeam ? <TeamBattingLeaders result={top.data} format={fmtName} /> : <ResultView r={top.data} />)

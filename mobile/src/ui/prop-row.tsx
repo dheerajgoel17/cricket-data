@@ -12,6 +12,7 @@ import { STATS } from "@cricket/engine/rules.js";
 import { odds } from "@site/lib/format";
 import type { Quote, Row } from "@/lib/hot";
 import { openPlayer } from "@/lib/nav";
+import { rowStatLabel } from "@/lib/stat-label";
 import { MiniBars } from "@/ui/mini-bars";
 import { PlayerAvatar } from "@/ui/player-avatar";
 import { ResultStamp, sideStamp } from "@/ui/result-stamp";
@@ -25,7 +26,7 @@ import { color, control, figure, font, space, type, t, d, w } from "@/ui/tokens"
  * Not in XI / Score unavailable replace MiniBars. Match Live stays on fixtures; In play line = in-play line/odds.
  */
 function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soFar: Standing | null; out: boolean; bars?: boolean }) {
-  const label = (STATS as any)[r.stat]?.label as string;
+  const label = rowStatLabel(r.stat, (STATS as any)[r.stat]?.label);
   const inPlay = !out && r.quotes.some((q: Quote) => q.live);
   const under = r.side === "under";
   const sideLetter = under ? "U" : "O";
