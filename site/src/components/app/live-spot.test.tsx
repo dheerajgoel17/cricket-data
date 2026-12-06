@@ -94,9 +94,9 @@ describe("live rows", () => {
     render(<><InPlayBadge /><LiveMarketRow m={{ kind: "ou", market: "Runs at Fall of 3rd Wicket", line: 81.5, over: 1.9, under: 1.8, book: "BookK" }} /><LiveMarketRow m={{ kind: "pick", market: "To Score Most Runs", outcomes: [{ label: "A", price: 2.5 }, { label: "B", price: 3, sub: "Pakistan" }] }} /></>);
     // CompactFancyItem + In play line; no book logo; scored rows fill Edge/L10 via scoreLiveOuRow at the Match Fancy call site
     expect(screen.getAllByText("In play line").length).toBe(3);
-    expect(screen.getByText("Runs at Fall of 3rd Wicket")).toBeInTheDocument();
+    expect(screen.getByText("Runs at fall of 3rd wicket")).toBeInTheDocument();
     expect(screen.getByText("81.5")).toBeInTheDocument();
-    expect(screen.getAllByText("Edge")).toHaveLength(2);
+    expect(screen.queryAllByText("Edge")).toHaveLength(0); // nothing is scored here: no empty Edge or chart placeholder
     expect(document.querySelector("[data-book]")).toBeNull();
     expect(screen.getByText("1.80")).toBeInTheDocument();
     expect(screen.getByText(/B \(Pakistan\)/)).toBeInTheDocument();
@@ -105,9 +105,9 @@ describe("live rows", () => {
   it("names the session as the title, the book's own market name under it, and the row opens that market", () => {
     const onOpen = vi.fn();
     render(<LiveMarketRow m={{ kind: "ou", market: "England Lions 6 Over Runs", line: 45.5, over: 1.83, under: 1.91, book: "bet365" }} sides={["South Africa A", "England A"]} teams={[["South Africa A", 1], ["England A", 0]]} onOpen={onOpen} />);
-    expect(screen.getByText("6 overs")).toBeInTheDocument();
+    expect(screen.getByText(/· 6 overs$/)).toBeInTheDocument();
     expect(screen.getByText("England Lions 6 Over Runs · bet365")).toBeInTheDocument();
-    screen.getByRole("button", { name: "Open 6 overs" }).click();
+    screen.getByRole("button", { name: /Open .*6 overs$/ }).click();
     expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ key: "overs_6", scope: 0, line: 45.5, team: "England A" }));
   });
 

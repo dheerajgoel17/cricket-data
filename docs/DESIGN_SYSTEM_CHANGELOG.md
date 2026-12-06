@@ -932,3 +932,8 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 
 - **Components:** app `MarketPanel` (`mobile/src/ui/market-panel.tsx`): the odds strip, the match-odds step graph (side switch) and the session / run-line graph (line chips).
 - **Change:** The fixture page in the app now shows the same logged prices as the site's market panel, drawn natively (SVG step lines, a finger scrubs any moment with a haptic tick, a reveal on the UI thread). Data and series logic are shared with the site (`market-series.js`); the drawing is the app's own.
+
+### 2026-12-06 · Live fancy rows without a score: one title style, no empty placeholders
+
+- **Components:** web `CompactFancyItem` / `LiveMarketRow`, app `OverviewRow` / `LiveMarketRow`.
+- **Change:** A live market that cannot be scored reads like the scored rows ("AND · Over 2 · Odd / Even", the book's capitals and the side's repeated name dropped), shows no empty "Edge –" or dashed chart, and lists a pick's prices in a fixed order (Odd before Even, else shortest first, three at most then "+N").

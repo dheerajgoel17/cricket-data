@@ -87,7 +87,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
             </View>
           ) : null}
         </View>
-        {toss || r.outcome || mark?.state === "void" ? <View style={styles.edge} /> : (
+        {toss || r.outcome || r.bare || mark?.state === "void" ? <View style={styles.edge} /> : (
           <View style={styles.edge}>
             <Text style={styles.edgeLabel} numberOfLines={1} maxFontSizeMultiplier={1}>Edge</Text>
             <Text style={[styles.edgeValue, { color: edgeColor }]}>{r.edge == null ? "–" : `${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(0)}`}</Text>
@@ -99,6 +99,8 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
           <View style={styles.statusSlot}><StatusLabel tone={r.outcome.tone} surface="outline">{r.outcome.text}</StatusLabel></View>
         ) : mark?.state === "void" ? (
           <View style={styles.statusSlot}><StatusLabel tone="void" surface="outline" /></View>
+        ) : r.bare ? (
+          <View style={styles.statusSlot} />
         ) : (
           <MiniBars last={r.last} line={r.line} width={72} />
         )}

@@ -81,6 +81,37 @@ export const shownLive = (l) => {
   return l.kind === "ou" ? Number.isFinite(l.line) : l.kind === "pick" && !!l.outcomes?.length;
 };
 
+const escRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const OVER_NO = /(?:\b(\d+(?:st|nd|rd|th))\s+over\b|\bover\s+(\d+)\b)/i;
+const ODD_EVEN = /\bodd\s*(?:\/|or)\s*even\b/i;
+/**
+ * The title of a live market the page cannot score, in one house style (the scored rows read "AND · Over 1 runs"): the side's name is dropped (its badge and the "AND ·" prefix say it), the book's
+ * capitals and separators are tidied ("Andhra Runs In Over 2 odd or even" -> "Over 2 · Odd / Even", "2nd Over, Andhra - Total Runs Odd/Even" -> "2nd over · Odd / Even", "Andhra Top Runscorer" -> "Top runscorer").
+ * `sides` are the fixture's names; `team` the side the market was matched to (its spelling in the book may differ, so the book's own word is removed too when it leads or trails the name).
+ */
+export function liveMarketTitle(market, sides = [], team = null) {
+  let s = String(market || "").trim();
+  if (ODD_EVEN.test(s)) {
+    const o = OVER_NO.exec(s);
+    if (o) return `${o[1] ? `${o[1]} over` : `Over ${o[2]}`} · Odd / Even`;
+  }
+  for (const t of [...sides, team].filter(Boolean).sort((a, b) => b.length - a.length)) s = s.replace(new RegExp(`\\b${escRe(t)}\\b`, "ig"), " ");
+  s = s.replace(/\s*[,\-–:]\s*/g, " ").replace(/\s+/g, " ").trim();
+  if (!s) return String(market || "").trim();
+  const words = s.split(" ").map((w, i) => (i === 0 || /[A-Z]{2,}|\d/.test(w) ? w : w.toLowerCase()));
+  return words.join(" ").replace(/^./, (c) => c.toUpperCase());
+}
+
+/** The prices of a pick market in one line: "Odd" before "Even", else the shortest price first; at most three, then "+N". Names start with a capital. */
+export function liveOutcomesLine(outcomes = [], max = 3) {
+  const cap = (x) => String(x || "").replace(/^./, (c) => c.toUpperCase());
+  const list = outcomes.filter((o) => o?.price > 1).map((o) => ({ ...o, label: cap(o.label) }));
+  const oddEven = list.length === 2 && list.every((o) => /^(odd|even)$/i.test(o.label));
+  list.sort((a, b) => (oddEven ? (/^odd$/i.test(a.label) ? -1 : 1) : a.price - b.price));
+  const shown = list.slice(0, max).map((o) => `${o.label}${o.sub ? ` (${o.sub})` : ""} ${o.price}`);
+  return shown.join(" · ") + (list.length > max ? ` · +${list.length - max}` : "");
+}
+
 /** The one fixture side a market's name mentions ("Pakistan U19 5th wkt Pship Boundaries"); null when it names none, or both. */
 export function liveMarketSide(market, sides = []) {
   const s = String(market || "").toLowerCase();
