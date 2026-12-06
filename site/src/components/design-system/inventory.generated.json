@@ -118,6 +118,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/animated-splash.tsx",
+      "mobile/src/ui/back-history-menu.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/sign-in-sheet.tsx",
       "mobile/src/ui/toast.tsx",
@@ -448,6 +449,17 @@
     "dependencies": [
       "mobile/src/ui/round-button.tsx",
       "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/back-history-menu.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "BackHistoryHost"
+    ],
+    "dependencies": [
+      "mobile/src/ui/tab-popover.tsx"
     ]
   },
   {
