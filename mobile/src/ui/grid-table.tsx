@@ -64,7 +64,7 @@ export function GridFilters({ stat, line, games, hit, onStat, onLine, onGames, o
         onClear={() => { setDraftLine(DEFAULT_LINE); setDraftGames(DEFAULT_GAMES); setDraftHit(DEFAULT_HIT); }}
       >
         <FilterSection label="Custom line">
-          <LineStepper value={draftLine} label="O" min={0} onStep={(d) => setDraftLine(Math.max(0, Math.round((draftLine + d) * 2) / 2))} />
+          <LineStepper value={draftLine} label="O" min={0} onSet={setDraftLine} onStep={(d) => setDraftLine(Math.max(0, Math.round((draftLine + d) * 2) / 2))} />
         </FilterSection>
         <FilterSection label="Hit-rate window">
           <ChoiceRow>{GAMES.map((n) => <ChoiceChip key={n} label={`L${n}`} on={draftGames === n} onPress={() => setDraftGames(n)} />)}</ChoiceRow>

@@ -306,7 +306,7 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
             </View>
             <ChartBars entries={entries} line={line} side="over" height={200} />
             <View style={styles.stepRow}>
-              <LineStepper value={line} label="O/U" min={0} onStep={(d) => setMl(d < 0 ? Math.max(0, Math.round((line - stepOf(key)) * 2) / 2) : Math.round((line + stepOf(key)) * 2) / 2)} />
+              <LineStepper value={line} label="O/U" min={0} step={stepOf(key)} onSet={setMl} onStep={(d) => setMl(d < 0 ? Math.max(0, Math.round((line - stepOf(key)) * 2) / 2) : Math.round((line + stepOf(key)) * 2) / 2)} />
               {bookMain && bookMain.line !== line ? (
                 <Button variant="secondary" size="sm" icon={bookMain.books[0] ? <BookBadge source={bookMain.books[0].source} /> : undefined} label={`main ${bookMain.line}`} onPress={() => setMl(bookMain.line)} />
               ) : null}

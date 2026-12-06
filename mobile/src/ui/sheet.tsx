@@ -73,6 +73,20 @@ export function FilterSheet({ visible, onClose, onClear, onApply, children }: {
   );
 }
 
+/** A short pick-one sheet (a line wheel, a list): the Filters sheet's head (title, round close), the content, one full-width action. Same panel, padding and drag-to-close as every sheet. */
+export function PickerSheet({ visible, onClose, title, action, onAction, children }: { visible: boolean; onClose: () => void; title: string; action: string; onAction: () => void; children: ReactNode }) {
+  return (
+    <Sheet visible={visible} onClose={onClose} label={`Close ${title.toLowerCase()}`}>
+      <View style={styles.filterHead}>
+        <Text style={styles.filterTitle}>{title}</Text>
+        <RoundButton label="Close" onPress={onClose}><Ionicons name="close" size={icon.md} color={color.foreground} /></RoundButton>
+      </View>
+      {children}
+      <View style={styles.filterFoot}><Button flex={1} label={action} onPress={onAction} /></View>
+    </Sheet>
+  );
+}
+
 export function FilterSection({ label, children }: { label: string; children: ReactNode }) {
   return <View style={styles.filterSection}><Text style={styles.filterLabel}>{label}</Text>{children}</View>;
 }
