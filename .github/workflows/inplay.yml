@@ -68,6 +68,7 @@ jobs:
             site/scripts/inplay-snapshot.mjs
             site/scripts/inplay-log.mjs
             site/scripts/inplay-storage.mjs
+            site/scripts/market-log.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
