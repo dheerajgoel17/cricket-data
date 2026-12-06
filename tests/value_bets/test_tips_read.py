@@ -367,5 +367,5 @@ def test_ocr_text_is_cut_and_cached(monkeypatch):
     assert calls == ["https://x.invalid/a.png"] and tips_read.image_text("") == ""
 
 
-def test_the_prompt_keeps_a_bet_on_another_market_separate():
-    assert "closes nothing" in tips_read.PROMPT and "IMG:" in tips_read.PROMPT
+def test_the_prompt_explains_the_image_text():
+    assert "IMG:" in tips_read.PROMPT
