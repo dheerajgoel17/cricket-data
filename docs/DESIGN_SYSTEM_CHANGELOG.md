@@ -914,3 +914,7 @@ The strip's portraits (`PlayerPortrait`) have no circle or background and stand 
 ### 2026-12-06 · Match odds graph: side switch
 
 `MarketPanel`'s match-odds graph gets the existing `PillGroup` chips (side A, side B, Both) above `MoveChart`, which is now drawn like the Tips units curve (`PnlCurve`: no axes, dashed range lines, left-to-right reveal, figures as text): a side shows its back and lay, Both shows the two sides' back. No new component or variant; a footnote says the other side is worked out from the favourite's pair.
+
+### 2026-12-06 · Match odds graph: back only
+
+The match-odds graph shows back odds only (side A, side B or Both), the current back as one big figure above a single side, a legend only where two lines need telling apart. The lay lines, the range / time row and the footnote are gone. `MoveChart` shows its legend only for two or more series.

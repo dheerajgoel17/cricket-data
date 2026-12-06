@@ -32,10 +32,10 @@ describe("market panel", () => {
   it("switches the match odds between each side and both: the other side's back is worked out from the lay", () => {
     const teams = [{ name: "Italy", abbr: "ITA" }, { name: "Namibia", abbr: "NAM" }];
     render(<OddsGraph teams={teams} fallback={["Italy", "Namibia"]} points={[{ t: 1, back: 1.48, lay: 1.5, fav: "ITA" }, { t: 2, back: 1.2, lay: 1.25, fav: "ITA" }]} />);
-    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, ITA back and lay: ITA back 1.48 to 1.20, ITA lay 1.50 to 1.25");
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, ITA back: ITA 1.48 to 1.20");
     fireEvent.click(screen.getByRole("radio", { name: "NAM" }));
-    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, NAM back and lay: NAM back 3.00 to 5.00, NAM lay 3.08 to 6.00");
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, NAM back: NAM 3.00 to 5.00");
     fireEvent.click(screen.getByRole("radio", { name: "Both" }));
-    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, both sides back: ITA back 1.48 to 1.20, NAM back 3.00 to 5.00");
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, both sides back: ITA 1.48 to 1.20, NAM 3.00 to 5.00");
   });
 });
