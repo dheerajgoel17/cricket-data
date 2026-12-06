@@ -37,6 +37,7 @@ env:
   FEEDL_NAME: ${{ secrets.FEEDL_NAME }}
   FEEDL_SOURCE: ${{ secrets.FEEDL_SOURCE }}
   INPLAY_LOG: ${{ vars.INPLAY_LOG }}
+  MARKET_LOG: ${{ vars.MARKET_LOG }}
   SITE_URL: ${{ vars.SITE_URL }}
   DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
 

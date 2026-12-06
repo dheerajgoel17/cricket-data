@@ -16,7 +16,6 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -33,7 +32,9 @@ OVER_WORDS, UNDER_WORDS = {"over", "yes", "o"}, {"under", "not", "no", "u"}
 CLOSING = {"exit", "green_up"}  # one action for settlement: the position is closed
 ACTIONABLE = {"entry", "exit", "green_up", "profit_shift"}
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-GAPS = {"cloudflare": 1.0, "groq": 6.5, "gemini": 4.5}  # Groq: about 9 posts a minute keeps it inside its 8,000 tokens a minute  # seconds between calls to one reader, inside each free tier's per-minute limit
+OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
+OPENROUTER_MODELS = ("google/gemma-4-31b-it:free", "openrouter/free")  # the first free model, then the router that picks any free one that is up
+GAPS = {"cloudflare": 1.0, "groq": 6.5, "gemini": 4.5, "openrouter": 3.5}  # Groq: about 9 posts a minute keeps it inside its 8,000 tokens a minute  # seconds between calls to one reader, inside each free tier's per-minute limit
 SCHEMA = {"name": "tip_reading", "strict": True, "schema": {"type": "object", "additionalProperties": False, "required": ["intent", "closes", "side", "plays", "note"],
           "properties": {"intent": {"type": "string", "enum": list(INTENTS)}, "closes": {"type": "string"}, "side": {"type": "string"}, "note": {"type": "string"},
                          "plays": {"type": "array", "items": {"type": "object", "additionalProperties": False,
@@ -53,7 +54,9 @@ def readers() -> list[dict[str, str]]:
         have["groq"] = {"name": "groq", "endpoint": GROQ_ENDPOINT, "token": os.environ["GROQ_API_KEY"].strip(), "model": os.getenv("TIPS_READ_GROQ_MODEL") or GROQ_MODEL}
     if os.getenv("GEMINI_API_KEY", "").strip():
         have["gemini"] = {"name": "gemini", "endpoint": "", "token": os.environ["GEMINI_API_KEY"].strip(), "model": os.getenv("TIPS_READ_GEMINI_MODEL") or "gemini-3.5-flash-lite"}
-    order = [n.strip() for n in (os.getenv("TIPS_AI_READERS") or "cloudflare,groq,gemini").split(",")]
+    if os.getenv("OPENROUTER_API_KEY", "").strip():  # the last resort: asked only when the readers before it gave nothing
+        have["openrouter"] = {"name": "openrouter", "endpoint": OPENROUTER_ENDPOINT, "token": os.environ["OPENROUTER_API_KEY"].strip(), "model": os.getenv("TIPS_READ_OPENROUTER_MODEL") or OPENROUTER_MODELS[0]}
+    order = [n.strip() for n in (os.getenv("TIPS_AI_READERS") or "cloudflare,groq,gemini,openrouter").split(",")]
     return [have[n] for n in order if n in have]
 
 
@@ -79,7 +82,7 @@ _LOCK = threading.Lock()
 
 
 def enabled() -> bool:
-    return os.getenv("TIPS_AI_READ") == "1" and len(readers()) >= 2
+    return os.getenv("TIPS_AI_READ") == "1" and len(readers()) >= 1
 
 
 def rules_intent(text: str, pick: dict | None = None) -> str:
@@ -97,9 +100,9 @@ def verdict(rules: str, a: dict | None, b: dict | None, parent_id: str = "") -> 
     if not a and not b:
         return "unverified", "no model answered"
     note = ""
-    if not a or not b:  # one provider is resting or out of allowance: rely on the other; the post still needs the rules and that reader to agree
+    if not a or not b:  # the first reader's answer was clear (or the other is resting): the post still needs the rules and that reader to agree
         a = b = a or b
-        note = " (one reader; the other is resting)"
+        note = " (one reader)"
     ia, ib = a["intent"], b["intent"]
     norm = lambda i: "close" if i in CLOSING else i  # noqa: E731
     if norm(ia) != norm(ib) or (ia in CLOSING and a.get("closes") != b.get("closes")):
@@ -223,6 +226,14 @@ def _trip(name: str) -> None:
     _STATE.setdefault("tripped", []).append(name)
 
 
+def _shape(exc: Exception) -> str:
+    """For a malformed answer (no HTTP error): where it broke and the exception's short text, plain characters only."""
+    if isinstance(exc, urllib.error.URLError):
+        return ""
+    text = re.sub(r"[^A-Za-z0-9 _.,:;'()\[\]-]", "", str(exc))[:80].strip()
+    return f" (line {exc.__traceback__.tb_lineno if exc.__traceback__ else 0}: {text})"
+
+
 def _reason(exc: Exception) -> str:
     """The provider's short error code, else its message (plain characters, 80 at most), so a refusal says why."""
     try:
@@ -255,7 +266,12 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
         url, headers = reader["endpoint"], {"Authorization": f"Bearer {reader['token']}", "Content-Type": "application/json", "User-Agent": "cricket-tips-reader/1.0"}
         body = {"model": reader["model"], "temperature": 0, "max_completion_tokens": 200,
                 "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": prompt}]}
-        if name == "groq":
+        if name == "openrouter":
+            body["response_format"] = {"type": "json_object"}
+            body["max_completion_tokens"] = 800  # the free models write longer notes: 200 cut the JSON off mid-string
+            if reader["model"] == OPENROUTER_MODELS[0]:
+                body["models"] = list(OPENROUTER_MODELS)  # OpenRouter's own fallback when the first free model is busy
+        elif name == "groq":
             body["response_format"] = {"type": "json_object"}
             if reader["model"] == GROQ_MODEL:
                 body.update(reasoning_effort="none", reasoning_format="hidden")
@@ -277,7 +293,8 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
             return _clean(json.loads(content), ids, sides)
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
             _STATE["errors"] += 1
-            _STATE["last_error"] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}{_reason(exc)}"  # never the key or the post
+            _STATE.setdefault("errors_by", {})[name] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}"
+            _STATE["last_error"] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}{_reason(exc) or _shape(exc)}"  # never the key or the post
             code = getattr(exc, "code", 0)
             if code in (400, 401, 403, 404):  # the key or the request is wrong: asking again cannot help
                 return None
@@ -296,21 +313,34 @@ def _entry(entry_id: str, pick: dict, text: str) -> dict:
     return {"id": entry_id, "team": pick.get("team") or pick.get("player_name") or "", "action": pick.get("action") or "", "post": " ".join(text.split())[:80]}
 
 
-def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None) -> tuple[dict | None, dict | None]:
-    """Two readings: the first two readers in parallel; a reader that gives nothing is replaced by the next one."""
+def clear(reading: dict | None, rules: str, text: str) -> bool:
+    """Is one reader's answer enough on its own? It answered, it agrees with the rules on what the post is, and an entry's plays all check out against the post."""
+    if not reading:
+        return False
+    norm = lambda i: "close" if i in CLOSING else i  # noqa: E731
+    if norm(reading["intent"]) != norm(rules):
+        return reading["intent"] == "entry" and bool(agreed_plays(reading, None, text))  # the rules missed a play the model found in the post's own words
+    return reading["intent"] != "entry" or bool(agreed_plays(reading, None, text)) or not plays_enabled()
+
+
+def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None, rules: str = "") -> tuple[dict | None, dict | None]:
+    """The first reader (Cloudflare) alone when its answer is clear; only when it is not (no answer, or it contradicts the rules or its own plays do not check out)
+    the next reader is asked as well, and the two are then compared. A reader that gives nothing is skipped."""
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
     photo = _photo(photo_url) if photo_url else None
-    pool_of = readers()
+    pool_of = list(readers())  # a copy: the eval hands out one shared list
     ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures)  # noqa: E731
-    if len(pool_of) == 1:  # only the eval gets here (production needs two readers): one answer, read as "one reader"
-        return ask(pool_of[0]), None
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        got = list(pool.map(ask, pool_of[:2]))
-    spare = pool_of[2:]
-    for i, g in enumerate(got):
-        while g is None and spare:
-            g = got[i] = ask(spare.pop(0))
-    return got[0], got[1]
+    first = None
+    while pool_of and first is None:
+        first = ask(pool_of.pop(0))
+        if first is not None:
+            break
+    if first is None or clear(first, rules, text):
+        return first, None
+    second = None
+    while pool_of and second is None:
+        second = ask(pool_of.pop(0))
+    return first, second
 
 
 def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "", fixtures: list[dict] | None = None,
@@ -323,8 +353,8 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
         seen_posts, open_entries = context(tipster_key)
         _STATE["history"].setdefault(tipster_key, [])[:0] = seen_posts
         _STATE["entries"].setdefault(tipster_key, [])[:0] = open_entries
-    a, b = read(text, tipster_key, photo_url, fixtures)
     rules = rules_intent(text, (rows[0].get("pick") if rows else None) or None)
+    a, b = read(text, tipster_key, photo_url, fixtures, rules)
     state, why = verdict(rules, a, b, parent_id)
     intents = {m["intent"] for m in (a, b) if m}
     picks = agreed_plays(a, b, text) if plays_enabled() and rebuild and intents == {"entry"} and not tips_parse.is_recap_post(text) else []  # a recap is never turned into a play
@@ -405,6 +435,7 @@ def _evaluate() -> int:
     for scenario in json.loads(GOLDEN.read_text(encoding="utf-8"))["scenarios"]:
         _STATE["history"], _STATE["entries"] = {}, {}
         for case in scenario["posts"]:
+            _STATE["errors_by"] = {}
             a, b = read(case["text"], scenario["name"], fixtures=scenario.get("fixtures"))
             rules = rules_intent(case["text"])
             state, why = verdict(rules, a, b, case.get("parent", ""))
@@ -416,7 +447,7 @@ def _evaluate() -> int:
                 if got != sorted(tuple(x) for x in case["plays"]):
                     print(f"     plays: want {case['plays']} got {got}")
             wrong += not ok
-            print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and (m['intent'] + (':' + m['closes'] if m['closes'] else '')) for m in (a, b)]} entries={[e['id'] for e in _STATE['entries'].get(scenario['name'], [])]} -> {state} ({why}){' ' + _STATE.get('last_error', '') if state == 'unverified' else ''}")
+            print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and (m['intent'] + (':' + m['closes'] if m['closes'] else '')) for m in (a, b)]} entries={[e['id'] for e in _STATE['entries'].get(scenario['name'], [])]} -> {state} ({why}){' ' + '; '.join(_STATE.get('errors_by', {}).values()) if state == 'unverified' else ''}")
             _STATE["history"].setdefault(scenario["name"], []).append(case["text"])
             if state == "accept" and a and a["intent"] in CLOSING and a.get("closes"):
                 _STATE["entries"][scenario["name"]] = [e for e in _STATE["entries"].get(scenario["name"], []) if e["id"] != a["closes"]]

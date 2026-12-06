@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { holdLines, mergeMatches, parseInplayFeed, stampFirst } from "../packages/engine/inplay-lines.js";
 import { historyStorage } from "./inplay-storage.mjs";
 import { createLogger, dbHeaders } from "./inplay-log.mjs";
+import { createMarketLogger } from "./market-log.mjs";
 
 const UA = "Mozilla/5.0 (compatible; cricket-props-hub/0.2; +https://github.com/dheerajgoel17/cricket-data)";
 // Supabase refuses a secret key from anything that looks like a browser ("Forbidden use of secret API key in browser"), so its calls carry a plain server agent (DB_UA), not the feed read's Mozilla one.
@@ -87,13 +88,16 @@ export const loadFirsts = async (opts) => (await loadPrev(opts)).firsts;
  * `firsts` is what the last run remembered of where each live batter's / side's line first stood (`stampFirst`): every round stamps it on the lines (`first`) and keeps it in the row, so a line that opened in play, with no pre-match line, still has its first value however far it has moved.
  * Returns what it did: { reads, saved, failed, matches } (the last count of started matches), plus { logged, unchanged } with a log.
  */
-export async function run({ read, save, record = null, sleep = sleepMs, rounds = ROUNDS, gapMs = GAP_MS, now = () => new Date(), log = console.log, firsts: firsts0 = {}, prev = null }) {
+export async function run({ read, save, record = null, marks = null, sleep = sleepMs, rounds = ROUNDS, gapMs = GAP_MS, now = () => new Date(), log = console.log, firsts: firsts0 = {}, prev = null }) {
   const out = { reads: 0, saved: 0, failed: 0, matches: 0, ...(record ? { logged: 0, unchanged: 0 } : {}) };
-  let logging = Promise.resolve(), firsts = firsts0, last = prev || { matches: [], asOf: null };
+  let logging = Promise.resolve(), marking = Promise.resolve(), firsts = firsts0, last = prev || { matches: [], asOf: null };
+  // The source's own prices are logged on their own: a round the books fail (or find nothing in) still reads them, and a failure in them never touches the round.
+  const markRound = (at) => marks(at).then(() => {}, (e) => log(`::warning::market log failed: ${String(e.message || e).slice(0, 120)}`));
   const logRound = (matches, at) => record(matches, at).then((r) => { out.logged += r.rows; out.unchanged += r.unchanged; }, (e) => log(`::warning::in-play log failed: ${String(e.message || e).slice(0, 120)}`));
   for (let i = 0; i < rounds; i++) {
     if (i > 0) await Promise.all([sleep(gapMs), logging]);
     else await logging;
+    if (marks) marking = Promise.all([marking, markRound(now().toISOString())]);
     out.reads++;
     try {
       const matches = await read(), at = now().toISOString(), stamped = stampFirst(matches, firsts, Date.parse(at));
@@ -111,7 +115,7 @@ export async function run({ read, save, record = null, sleep = sleepMs, rounds =
       log(`::warning::in-play round ${i + 1} failed: ${String(e.message || e).slice(0, 120)}`);
     }
   }
-  await logging;
+  await Promise.all([logging, marking]);
   return out;
 }
 
@@ -127,8 +131,9 @@ async function main() {
   // Enable the file archive with INPLAY_LOG=storage after applying the bucket migration.
   const storage = process.env.INPLAY_LOG === "storage" ? historyStorage({ base, key }) : null;
   const record = storage || process.env.INPLAY_LOG === "1" ? createLogger({ base, key, load: storage?.load, append: storage?.append, siteUrl: String(process.env.SITE_URL || ""), wrapKey: String(process.env.DATA_WRAP_KEY || "").trim() }) : null;
+  const marks = process.env.MARKET_LOG === "1" && process.env.SITE_URL ? createMarketLogger({ base, key, siteUrl: String(process.env.SITE_URL), wrapKey: String(process.env.DATA_WRAP_KEY || "").trim() }).bind(null) : null;
   const prev = await loadPrev({ base, key });
-  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), record, firsts: prev.firsts, prev });
+  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), record, marks, firsts: prev.firsts, prev });
   console.log(JSON.stringify(out));
 }
 

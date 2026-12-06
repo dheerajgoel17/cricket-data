@@ -67,20 +67,38 @@ def test_vet_drops_a_held_post_and_reports_it(monkeypatch):
     assert tips_read.vet(rows, "SA A LAID AT 1.52\n2 STAKES", "t", "tg:c:2") == rows
 
 
-def test_a_model_that_gives_nothing_is_replaced_by_the_next_in_the_list(monkeypatch):
-    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": n} for n in "abc"])
+def test_the_first_reader_alone_when_its_answer_is_clear_and_the_next_only_when_not(monkeypatch):
+    shared = [{"name": n} for n in "abc"]
+    monkeypatch.setattr(tips_read, "readers", lambda: shared)  # one shared list, as the eval hands out: reading must not use it up
     tips_read._STATE.update({"history": {}, "entries": {}})
-    answers = {"a": {"intent": "exit", "closes": None, "note": ""}, "b": None, "c": {"intent": "exit", "closes": None, "note": ""}}
+    exit_ = {"intent": "exit", "closes": None, "plays": [], "note": ""}
+    answers = {"a": exit_, "b": exit_, "c": exit_}
     asked = []
     monkeypatch.setattr(tips_read, "_ask", lambda reader, *args: asked.append(reader["name"]) or answers[reader["name"]])
-    got = tips_read.read("EXITED AT 1.37 SA A", "t")
-    assert [g["intent"] for g in got] == ["exit", "exit"] and sorted(asked) == ["a", "b", "c"]
+    assert tips_read.read("EXITED AT 1.37 SA A", "t", rules="exit") == (exit_, None) and asked == ["a"]  # clear: Cloudflare alone, nobody else is asked
+    asked.clear()
+    chatter = {"intent": "chatter", "closes": None, "plays": [], "note": ""}
+    answers["a"] = chatter  # contradicts the rules: the second reader is asked and the two are compared
+    assert tips_read.read("EXITED AT 1.37 SA A", "t", rules="exit") == (chatter, exit_) and asked == ["a", "b"]
+    asked.clear()
+    answers.update(a=None, b=None)  # the first two give nothing: the next one that answers is used, as the only reader
+    assert tips_read.read("EXITED AT 1.37 SA A", "t", rules="exit") == (exit_, None) and asked == ["a", "b", "c"]
+    assert len(shared) == 3
     answers["c"] = None
-    assert tips_read.read("EXITED AT 1.37 SA A", "t")[1] is None  # still none: the rules decide, counted as unverified
+    assert tips_read.read("EXITED AT 1.37 SA A", "t", rules="exit") == (None, None)  # nobody answered: the rules decide, counted as unverified
+
+
+def test_an_entry_is_clear_only_when_its_plays_check_out_against_the_post():
+    play = {"market": "team_total_runs", "subject": "BAN", "stat": "", "side_word": "Yes", "line_text": "66", "price_text": "", "action": "back", "number": "", "quote": "BAN 66 Yes"}
+    entry = {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""}
+    assert tips_read.clear(entry, "entry", "Loss\n\nBAN 66 Yes")
+    assert not tips_read.clear({**entry, "plays": [{**play, "line_text": "67"}]}, "entry", "Loss\n\nBAN 66 Yes")  # a number that is not in the post
+    assert not tips_read.clear(None, "entry", "x")
+    assert tips_read.clear({**entry, "plays": [play]}, "chatter", "Loss\n\nBAN 66 Yes")  # the rules missed the play: the model's checked plays stand
 
 
 def test_readers_follow_the_keys_that_are_set(monkeypatch):
-    for k in ("GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
+    for k in ("OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
         monkeypatch.delenv(k, raising=False)
     assert tips_read.readers() == []
     monkeypatch.setenv("GROQ_API_KEY", "g")
@@ -90,6 +108,8 @@ def test_readers_follow_the_keys_that_are_set(monkeypatch):
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
     assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "gemini"]
+    monkeypatch.setenv("OPENROUTER_API_KEY", "o")
+    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "gemini", "openrouter"]  # the last resort goes last
     monkeypatch.setenv("TIPS_AI_READERS", "gemini,cloudflare")
     assert [r["name"] for r in tips_read.readers()] == ["gemini", "cloudflare"]
     monkeypatch.setenv("TIPS_AI_READ", "1")
@@ -139,7 +159,7 @@ def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypat
     monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
     tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "seeded": set()})
     seen = {}
-    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None: seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
+    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="": seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
     loads = []
 
     def context(key):

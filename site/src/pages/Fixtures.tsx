@@ -41,6 +41,7 @@ import { TeamBadge, usePreloadTeams } from "@/components/app/badges";
 import { NO_SCORE } from "@/components/app/fixture-card";
 import { LineScore, MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { LiveBoard, ScorecardAccordion, ScorecardBody, hasCard } from "@/components/app/live-board";
+import { MarketPanel } from "@/components/app/market-panel";
 import { INNINGS_BALLS } from "@/lib/scorecard-names";
 import { RecentForm, recentForms } from "@/components/app/recent-form";
 import { FixtureGroundPanel, FixtureVenue, fixtureHasGround } from "@/components/app/fixture-ground";
@@ -123,6 +124,7 @@ function MatchHeader({ f, match, live }: { f: any; match: any; live: boolean }) 
         <LineScore sides={[{ name: f.a, ix: f.a_ix, score: scores[0], batting: !!batNow && batNow === teamKey(f.a), bowling: !!batNow && batNow !== teamKey(f.a) }, { name: f.b, ix: f.b_ix, score: scores[1], batting: !!batNow && batNow === teamKey(f.b), bowling: !!batNow && batNow !== teamKey(f.b) }]} />
         <div className="overflow-hidden border-t border-hairline bg-card">
           <MatchInfoRow badge={badge} livePulse={livePulse} session={!!session} series={f.series || `${f.fmt || "T20"} · ${f.gender === "female" ? "Women" : "Men"}`} meta={f.series ? <>{f.fmt || "T20"} · {f.gender === "female" ? "Women" : "Men"}</> : null} />
+          <MarketPanel fx={f} match={match} />
           {hasCard(match) && <div className="border-t border-hairline"><ScorecardAccordion key={f.id} match={match} teams={knownSides} inPlay={on} limitBalls={INNINGS_BALLS[f.fmt || ""]} /></div>}
         </div>
       </div>

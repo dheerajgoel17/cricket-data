@@ -156,6 +156,7 @@ jobs:
           TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && '1' || '' }}
           GEMINI_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.GEMINI_API_KEY || '' }}
           GROQ_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.GROQ_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.OPENROUTER_API_KEY || '' }}
           TIPS_AI_RECOVER: ${{ vars.TIPS_AI_RECOVER == '1' && '1' || '' }}
           TIPS_CLOUDFLARE_API_BASE: ${{ (vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && vars.TIPS_CLOUDFLARE_API_BASE || '' }}
           CLOUDFLARE_ACCOUNT_ID: ${{ (vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
