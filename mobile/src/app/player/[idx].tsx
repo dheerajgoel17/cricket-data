@@ -270,7 +270,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
         <ChartBars entries={shown} line={line} side={side} height={240} onSelect={(e, st) => onGame(e, st, `${label} ${side} ${line}`, c.auxLabel)} />
         <View style={styles.controls}>
           <Segmented<"over" | "under"> items={[["over", "O"], ["under", "U"]]} value={side} onChange={setSide} label="Side" width={112} />
-          <LineStepper value={line} label="O/U" onStep={step} />
+          <LineStepper value={line} label="O/U" onSet={setLine} onStep={step} />
           <PropStar idx={idx} stat={stat} line={line} fmt={fmtIndex(fmt)} />
           {book?.main && Math.abs(book.main.line - line) >= 0.01 ? (
             <Press scale={1} onPress={() => { void Haptics.selectionAsync(); setLine(book.main.line); }} accessibilityRole="button" accessibilityLabel={`Use main line ${book.main.line}`} style={({ pressed }) => [styles.mainChip, pressed && state.pressed]}>

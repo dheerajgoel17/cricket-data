@@ -1,12 +1,18 @@
+import { useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import * as Haptics from "expo-haptics";
 import { Minus, Plus } from "@/ui/icons";
-import { color, control, radius, type, font, tint, d, icon } from "@/ui/tokens";
+import { lineOptions } from "@/lib/line-options";
+import { PickerSheet } from "@/ui/sheet";
+import { Wheel } from "@/ui/wheel";
+import { color, control, radius, tint, d, icon } from "@/ui/tokens";
 
 /** The site's line stepper: one rounded capsule, minus at the left, the line in the middle ("O 19.5"), plus at the right. The same control on every page that has a line. */
-export function LineStepper({ value, onStep, label, min = 0.5 }: { value: number; onStep: (delta: number) => void; label: string; min?: number }) {
+export function LineStepper({ value, onStep, onSet, label, min = 0.5, step: unit = 0.5 }: { value: number; onStep: (delta: number) => void; /** With it, a tap on the line opens a wheel to pick any line (the stepper's own steps stay). */ onSet?: (line: number) => void; label: string; min?: number; step?: number }) {
+  const [open, setOpen] = useState(false), [pick, setPick] = useState(0);
+  const options = useMemo(() => lineOptions(value, { min, step: unit }), [value, min, unit]);
   const step = (d: number) => { void Haptics.selectionAsync(); onStep(d); };
   const low = value <= min;
   return (
@@ -14,10 +20,19 @@ export function LineStepper({ value, onStep, label, min = 0.5 }: { value: number
       <Press accessibilityRole="button" accessibilityLabel="Lower the line" disabled={low} hitSlop={6} onPress={() => step(-0.5)} style={({ pressed }) => [styles.btn, pressed && styles.pressed]}>
         <Minus size={icon.md} color={low ? tint.hex(color["muted-foreground"], 0.4) : color["muted-foreground"]} />
       </Press>
-      <Text style={styles.value} accessibilityLiveRegion="polite">{label} {value}</Text>
+      {onSet ? (
+        <Press accessibilityRole="button" accessibilityLabel={`${label} ${value}, pick a line`} hitSlop={6} onPress={() => { setPick(Math.max(0, options.indexOf(value))); setOpen(true); }}>
+          <Text style={styles.value} accessibilityLiveRegion="polite">{label} {value}</Text>
+        </Press>
+      ) : <Text style={styles.value} accessibilityLiveRegion="polite">{label} {value}</Text>}
       <Press accessibilityRole="button" accessibilityLabel="Raise the line" hitSlop={6} onPress={() => step(0.5)} style={({ pressed }) => [styles.btn, pressed && styles.pressed]}>
         <Plus size={icon.md} color={color["muted-foreground"]} />
       </Press>
+      {onSet ? (
+        <PickerSheet visible={open} onClose={() => setOpen(false)} title="Pick a line" action="Set line" onAction={() => { onSet(options[pick]); setOpen(false); }}>
+          <Wheel items={options.map((v) => (unit % 1 ? v.toFixed(1) : String(v)))} index={pick} onChange={setPick} label="Line" />
+        </PickerSheet>
+      ) : null}
     </View>
   );
 }

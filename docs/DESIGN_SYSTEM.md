@@ -189,6 +189,7 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Segmented control | `Segmented` (JS twin; the thumb is system glass on iOS 26) | **Native-exclusive** |
 | Toast | `ToastHost` (`mobile/src/ui/toast.tsx`) + `showToast` (`mobile/src/lib/toast-store.ts`): one transient message above the dock, on the card surface, polite live region | **Native-exclusive** (the site has no twin) |
 | Glass surface | `Glass` / `GlassFill` / `useGlass` (`mobile/src/ui/glass.tsx`): iOS 26 system glass, solid `control-fill` + `control-ring` elsewhere | **Native-exclusive** (the site has no twin) |
+| Line wheel | `LineStepper` `onSet` → `PickerSheet` + `Wheel` (`ui/sheet.tsx`, `ui/wheel.tsx`, `lib/line-options.ts`) | Tap the line to pick any line on a snapping wheel (tick on every row); the sheet is the Filters sheet's head, padding and one full-width action. **Native-exclusive** |
 | Live strip | `LiveStrip` (`mobile/src/ui/live-strip.tsx`, model `lib/live-strip.ts`) | Pill above the dock with the live match and both scores, one tap opens it; glass on iOS 26, card surface elsewhere; absent when nothing is in play. **Native-exclusive** |
 | Tab bar | Floating `TabBar` (`mobile/src/components/tab-bar.tsx`); its surface is system Liquid Glass on iOS 26 (`ui/glass.tsx`), solid tint elsewhere; a sliding lens (clear glass on iOS 26, primary tint elsewhere) marks the active tab | **Native-exclusive** (web preview uses the same floating bar, solid) |
 | Long lists | FlashList | **Native-exclusive** |

@@ -950,3 +950,7 @@ A team opens on its squad, as the reference app does when you tap a team, instea
 ### 2026-12-06 · Live strip (app)
 
 `LiveStrip` sits above the dock on every tab while a scheduled match is in play: both scores, `+N` for other live matches, a tap opens the match. Model `liveStrip()` (tested) picks the first live match the schedule lists. Glass on iOS 26, `card` surface elsewhere.
+
+### 2026-12-06 · Line wheel and PickerSheet (app)
+
+`LineStepper` takes `onSet`: a tap on the line opens `PickerSheet` (title, round close, content, one full-width action; same panel and drag-to-close as `FilterSheet`) with a snapping `Wheel` of lines (`lineOptions`, tested; market step 0.5 or 5). Wheel shape after the rnui catalogue's picker wheel (Enzo Manuel Mangano); built without Skia.
