@@ -1511,6 +1511,18 @@
     ]
   },
   {
+    "path": "mobile/src/ui/steddy-line.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "SteddyLine"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/steddy-line.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/swipe-save-row.tsx",
     "platform": "native",
     "route": false,
