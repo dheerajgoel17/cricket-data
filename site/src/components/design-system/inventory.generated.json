@@ -368,6 +368,7 @@
     ],
     "dependencies": [
       "mobile/src/components/tab-dock-scroll.tsx",
+      "mobile/src/ui/glass.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
@@ -651,6 +652,17 @@
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/tick.tsx"
     ]
+  },
+  {
+    "path": "mobile/src/ui/glass.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "GLASS",
+      "Glass",
+      "GlassFill"
+    ],
+    "dependencies": []
   },
   {
     "path": "mobile/src/ui/grid-table.tsx",
@@ -1138,6 +1150,7 @@
       "RoundButton"
     ],
     "dependencies": [
+      "mobile/src/ui/glass.tsx",
       "mobile/src/ui/press.tsx"
     ]
   },
