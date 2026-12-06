@@ -6,13 +6,13 @@ import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTimin
 import * as Haptics from "expo-haptics";
 import { cap, color, font, radius, tint, type, duration, d } from "@/ui/tokens";
 import { CHIP_SLOP } from "@/ui/platform";
-import { RateRing } from "@/ui/progress-ring";
-import { rateLabel } from "@/ui/ring-math";
 
 export interface WindowItem { n: number; label: string; p: number | null }
 
+const band = (p: number | null) => (p == null ? color["muted-foreground"] : p >= 0.6 ? color.primary : p >= 0.4 ? color.amber : color.miss);
+
 /**
- * Look-back windows as a quiet hairline band (web Player "Games" row twin): label over the hit rate as a tick ring (`RateRing`, same numbers and band colours as before), chosen cell lifted with secondary wash — no card track, no filter button beside.
+ * Look-back windows as a quiet hairline band (web Player "Games" row twin): label over hit rate, chosen cell lifted with secondary wash — no card track, no filter button beside.
  */
 const CLEAR = tint.hex(color.secondary, 0);
 
@@ -29,10 +29,10 @@ function Cell({ w, on, onPress }: { w: WindowItem; on: boolean; onPress: () => v
   useEffect(() => { p.value = withTiming(on ? 1 : 0, { duration: duration.base }); }, [on, p]);
   const fill = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(p.value, [0, 1], [CLEAR, color.secondary]) }));
   return (
-    <Press onPress={onPress} hitSlop={CHIP_SLOP} accessibilityRole="tab" accessibilityLabel={`${w.label} ${rateLabel(w.p)}`} accessibilityState={{ selected: on }} style={styles.hit}>
+    <Press onPress={onPress} hitSlop={CHIP_SLOP} accessibilityRole="tab" accessibilityState={{ selected: on }} style={styles.hit}>
       <Animated.View style={[styles.cell, fill]}>
         <Text style={styles.label}>{w.label}</Text>
-        <RateRing p={w.p} />
+        <Text style={[styles.value, { color: band(w.p) }]}>{w.p == null ? "–" : `${Math.round(w.p * 100)}%`}</Text>
       </Animated.View>
     </Press>
   );
@@ -47,6 +47,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   hit: { flex: 1, minWidth: 52 },
-  cell: { alignItems: "center", justifyContent: "center", borderRadius: radius.chip, paddingVertical: 6, paddingHorizontal: 4, gap: 4 },
+  cell: { alignItems: "center", justifyContent: "center", borderRadius: radius.chip, paddingVertical: 6, paddingHorizontal: 4 },
   label: { ...type.caption, color: color["muted-foreground"], ...cap },
+  value: { ...d.callout },
 });

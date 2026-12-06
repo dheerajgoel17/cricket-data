@@ -1276,20 +1276,6 @@
     "dependencies": []
   },
   {
-    "path": "mobile/src/ui/progress-ring.tsx",
-    "platform": "native",
-    "route": false,
-    "exports": [
-      "BAND",
-      "ProgressRing",
-      "RateRing"
-    ],
-    "dependencies": [
-      "mobile/src/ui/count-up.tsx",
-      "mobile/src/ui/text.tsx"
-    ]
-  },
-  {
     "path": "mobile/src/ui/prop-row.tsx",
     "platform": "native",
     "route": false,
@@ -1742,8 +1728,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/press.tsx",
-      "mobile/src/ui/text.tsx",
-      "mobile/src/ui/progress-ring.tsx"
+      "mobile/src/ui/text.tsx"
     ]
   },
   {
