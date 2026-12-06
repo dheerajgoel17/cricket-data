@@ -101,7 +101,7 @@ function PlayerProps() {
         renderItem={({ item, index }: { item: any; index: number }) => <PropRow r={item} i={index} soFar={soFarOf(item)} out={outOf(item)} bars={sc.bars} />}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          isLoading || (scoring && !shown.length) ? <Working label="Scoring the day's lines…" rows={5} />
+          isLoading || (scoring && !shown.length) ? <Working label="Scoring the day's lines…" rows={5} caption />
             : error ? <View style={styles.emptyPad}><ErrorState title="Could not score the lines" body="Something went wrong scoring today's lines." onRetry={() => void refetch()} /></View>
             : (
               <View style={styles.emptyPad}>
@@ -112,7 +112,7 @@ function PlayerProps() {
               </View>
             )
         }
-        ListFooterComponent={scoring && shown.length ? <Working label="Scoring more lines…" rows={2} /> : null}
+        ListFooterComponent={scoring && shown.length ? <Working label="Scoring more lines…" rows={2} caption /> : null}
         contentContainerStyle={{ paddingBottom: inset.bottom + 24 }}
         showsVerticalScrollIndicator={false}
         drawDistance={Platform.OS === "android" ? 280 : 480}

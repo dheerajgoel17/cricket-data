@@ -195,16 +195,16 @@ export default function FixturePage() {
                     </HScroll>
                   ) : null}
                   {isLoading && !shown.length ? (
-                    <Working label="Scoring this match's lines…" rows={4} />
+                    <Working label="Scoring this match's lines…" rows={4} caption />
                   ) : error && !here.length ? (
                     <View style={styles.pad}><EmptyState title="Could not score lines" body="Go back and try again." /></View>
                   ) : shown.length ? (
                     <View>
                       {shown.map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} />)}
-                      {scoring ? <Working label="Scoring more lines…" /> : null}
+                      {scoring ? <Working label="Scoring more lines…" caption /> : null}
                     </View>
                   ) : scoring ? (
-                    <Working label="Scoring this match's lines…" />
+                    <Working label="Scoring this match's lines…" caption />
                   ) : (
                     <View style={styles.pad}><EmptyState title={active.length || stat !== "all" ? "No props match these filters" : here.length ? "Not enough history" : "No props yet"} body={active.length || stat !== "all" ? "Change a filter to see more props." : here.length ? "Try a different hit-rate window." : "No player props are priced for this match yet."} /></View>
                   )}
@@ -221,7 +221,7 @@ export default function FixturePage() {
               ) : (
                 <View style={[styles.pad, { paddingTop: 0 }]}>
                   <GridFilters stat={gStat} line={gLine} games={games} hit={hit} onStat={setGStat} onLine={setGLine} onGames={setGames} onHit={setHit} />
-                  {grids.data ? <TrendList grids={grids.data} line={gLine} minHit={hit} stat={gStat} /> : !matchesReady || grids.isLoading ? <Working label="Reading the players' games…" shape="list" /> : <EmptyState compact title="No trends" body="Could not load player games for this match." />}
+                  {grids.data ? <TrendList grids={grids.data} line={gLine} minHit={hit} stat={gStat} /> : !matchesReady || grids.isLoading ? <Working label="Reading the players' games…" shape="list" caption /> : <EmptyState compact title="No trends" body="Could not load player games for this match." />}
                 </View>
               )}
             </>

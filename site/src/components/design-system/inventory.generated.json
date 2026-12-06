@@ -1126,6 +1126,7 @@
       "Working"
     ],
     "dependencies": [
+      "mobile/src/ui/shimmer-text.tsx",
       "mobile/src/ui/skeletons.tsx"
     ]
   },
@@ -1345,6 +1346,17 @@
     "dependencies": [
       "mobile/src/ui/button.tsx",
       "mobile/src/ui/round-button.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/shimmer-text.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "ShimmerText"
+    ],
+    "dependencies": [
       "mobile/src/ui/text.tsx"
     ]
   },

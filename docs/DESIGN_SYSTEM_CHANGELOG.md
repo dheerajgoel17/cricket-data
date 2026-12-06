@@ -1051,3 +1051,9 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `ProgressRing` / `RateRing` (`mobile/src/ui/progress-ring.tsx`, maths in `ring-math.ts`, tested), used by `WindowPills`.
 - **Change:** The L5 / L10 / L20 / ALL cells on the player page show each hit rate as a ring of ticks that light up clockwise, with the percentage counting up inside, instead of a bare number. Same numbers, same bands and colours (green from 60%, amber from 40%, red below); `rateBand` is now the one place those thresholds live for the cells. Adapted from Hewad Mubariz's "Circular Progress Bar" (credit comment in the file; no licence upstream, credited): the tick ring is his, one animated path, tokens, timing and reduced motion are ours. The existing `Gauge` / `OutcomeDonut` already cover arcs and splits, so they stay. Native-exclusive; the site keeps its number.
+
+### 2026-12-06 · App: shimmering caption for working states
+
+- **Components:** app `ShimmerText` (`mobile/src/ui/shimmer-text.tsx`, maths in `shimmer-band.ts`, tested); `Working` gets a `caption` prop (`mobile/src/ui/motion.tsx`).
+- **Change:** The long waits that say what is happening (Props "Scoring the day's lines…" / "Scoring more lines…", Home hot lines, the fixture's scoring and "Reading the players' games…", Fancy "Scoring the fancy lines…") now show that label above the skeleton with light sweeping across the letters. UI-thread transform only (no shader, no mask, no blur); a plain muted caption with reduce motion on. `Skeleton` and the page skeletons are unchanged. Adapted from Blazej Kustra's "AI Shimmer" (credit comment in the file).
+- **Callers:** `Working caption` in `app/(tabs)/props`, `app/(tabs)/fancy`, `app/fixture/[id]/index`, `ui/hot-home`. Web has no twin.
