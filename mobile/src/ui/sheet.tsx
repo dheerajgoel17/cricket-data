@@ -10,8 +10,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { shouldCloseSheet } from "@/ui/sheet-rule";
 import { color, icon, radius, space, t, tint, type } from "@/ui/tokens";
 
-/** Height of the invisible drag zone along the top edge of the panel (the grabber's place); the content below keeps its own scrolling. */
-const DRAG_ZONE = 32;
+/**
+ * The invisible drag zone along the top edge of the panel (the grabber's place). It is only as tall as the panel's top padding, so it never covers a control; a full-height sheet starts with its
+ * header straight away, so there it is a thin strip that stops short of the close button on the right. The content below keeps its own scrolling and taps.
+ */
+const DRAG_ZONE_FULL = 14, CLOSE_CLEARANCE = 72;
 
 /** The dimmed backdrop behind a sheet; pressing it closes the sheet. */
 export function SheetBackdrop({ onClose, label = "Close" }: { onClose: () => void; label?: string }) {
@@ -45,7 +48,7 @@ export function Sheet({ visible, onClose, label = "Close", full, style, children
         <SheetBackdrop onClose={onClose} label={label} />
         <Animated.View style={[styles.panel, full ? styles.full : styles.bottom, { paddingBottom: Math.max(insets.bottom, space.stack) }, style, lift]} accessibilityViewIsModal>
           {children}
-          <GestureDetector gesture={pan}><View style={styles.dragZone} /></GestureDetector>
+          <GestureDetector gesture={pan}><View collapsable={false} style={full ? styles.dragZoneFull : styles.dragZone} /></GestureDetector>
         </Animated.View>
       </GestureHandlerRootView>
     </Modal>
@@ -83,7 +86,8 @@ const styles = StyleSheet.create({
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: color.scrim },
   grabber: { alignSelf: "center", width: 40, height: 5, borderRadius: 3, backgroundColor: tint.white(0.25), marginBottom: space.stack },
   panel: { position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: color.background, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, paddingHorizontal: space.gutter, paddingTop: space.stack, gap: space.snug },
-  dragZone: { position: "absolute", top: 0, left: 0, right: 0, height: DRAG_ZONE },
+  dragZone: { position: "absolute", top: 0, left: 0, right: 0, height: space.stack },
+  dragZoneFull: { position: "absolute", top: 0, left: 0, right: CLOSE_CLEARANCE, height: DRAG_ZONE_FULL },
   bottom: {},
   full: { top: 48, paddingHorizontal: 0, paddingTop: 0, gap: 0 },
 });
