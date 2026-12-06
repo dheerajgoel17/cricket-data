@@ -390,7 +390,8 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
                   columns={["Line", "Over", "Fair", "Under", "Fair"]}
                   flex={[0.9, 1.5, 1, 1.5, 1]}
                   highlight={ladder.findIndex((l) => Math.abs(l.line - line) < 0.01)}
-                  rows={ladder.map((l) => [`${l.line}`, <HitCell key="o" p={l.pOver} />, odds(l.fairOver), <HitCell key="u" p={l.pUnder} />, odds(l.fairUnder)])} />
+                  rows={ladder.map((l) => [`${l.line}`, <HitCell key="o" p={l.pOver} />, odds(l.fairOver), <HitCell key="u" p={l.pUnder} />, odds(l.fairUnder)])}
+                  sortValues={ladder.map((l) => [l.line, l.pOver, l.fairOver, l.pUnder, l.fairUnder])} />
               );
             })()}
           </Animated.View>
@@ -400,7 +401,8 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
             <Text style={styles.h3}>When {label.toLowerCase()} {res.plan?.side || "over"} {c?.line ?? res.line} hits</Text>
             <Text style={styles.noteText}>{res.corr.n} of {res.corr.of} {res.sample.unit}: how often his other props also clear in those games.</Text>
             <DataTable bleed columns={["Prop", "Normal", "When it hits", "Lift"]} flex={[2.3, 1, 1.2, 1.1]}
-              rows={res.corr.rows.map((x: any) => [`${x.label} over ${x.line}`, pc(x.base), pc(x.cond), <Pill key="l" text={`${x.lift >= 0 ? "+" : ""}${Math.round(x.lift * 100)}`} tone={x.lift >= 0.1 ? "up" : x.lift <= -0.1 ? "down" : "none"} width={48} />])} />
+              rows={res.corr.rows.map((x: any) => [`${x.label} over ${x.line}`, pc(x.base), pc(x.cond), <Pill key="l" text={`${x.lift >= 0 ? "+" : ""}${Math.round(x.lift * 100)}`} tone={x.lift >= 0.1 ? "up" : x.lift <= -0.1 ? "down" : "none"} width={48} />])}
+              sortValues={res.corr.rows.map((x: any) => [x.label, x.base, x.cond, x.lift])} />
           </Animated.View>
         ) : null}
         {tabValue === "logs" ? (
@@ -434,7 +436,8 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
                   <View style={{ paddingBottom: space.snug }}>
                     <StackBars rows={rows.filter((x) => x.pOver != null).slice(0, 8).map((x) => ({ label: x.label, over: x.pOver }))} />
                     <DataTable bleed columns={[title, "n", "Med", "Mean", "Over", "Fair"]} flex={[2.1, 0.7, 0.9, 1, 1.5, 1]}
-                      rows={rows.map((x) => [x.label, String(x.n), num(x.median), num(x.mean), <HitCell key="p" p={x.pOver} />, odds(x.fairOver)])} />
+                      rows={rows.map((x) => [x.label, String(x.n), num(x.median), num(x.mean), <HitCell key="p" p={x.pOver} />, odds(x.fairOver)])}
+                      sortValues={rows.map((x) => [x.label, x.n, x.median, x.mean, x.pOver, x.fairOver])} />
                   </View>
                 </Accordion>
               );

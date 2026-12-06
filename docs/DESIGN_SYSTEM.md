@@ -130,7 +130,7 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Card directory | `CardGrid` | Fancy list — 1 → 2 (`md`) → 3 (`xl`) |
 | Chips / filters | `Chip`, `PillGroup`, `PillTabs`, `ScreenerFilters` | Format, scope, section tabs, screener; `PillTabs` = documented twin of `PillGroup` (taller control) |
 | Active filter chip | screener / ground filter dismissibles | Clearable “on” filters |
-| Dense stats table | `DataTable` (`bleed`, `TABLE_HEAD`) | Player Splits / When it hits / Research; ResultView |
+| Dense stats table | `DataTable` (`bleed`, `TABLE_HEAD`; `sortValues` = tap-to-sort headers with a turning arrow, `onRowPress`; pure maths `ui/table-sort.ts`) | Player Lines / Splits / When it hits / Research; ResultView |
 | Book quotes table | `BookTable` / odds rows | Next-match / priced books; app twin `mobile/src/ui/book-table.tsx` |
 | Side book (face price) | `SideBook` + `pricedFromBooks` (`line-ladder.tsx`) | Player / Fancy face Over·Under; app twin `mobile/src/ui/side-book.tsx` |
 | Look-back windows | Player L5…ALL row | App `WindowPills` hairline band (same job) |

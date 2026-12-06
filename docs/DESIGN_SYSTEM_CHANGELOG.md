@@ -1110,3 +1110,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - App: account button in every tab header (`AppHeader`): signed out opens the sign-in sheet, signed in opens `AccountSheet`. There was no way to sign in from the tabs.
 - **Components:** app `ChartBars` (`mobile/src/ui/charts.tsx`), `MoveChart` (`mobile/src/ui/market-panel.tsx`), new `smooth-line.ts` (tested).
 - **Change:** Player game-log bars are slim (max 18 px) rounded columns with the value above each, faint rails and the O/U line as a solid amber rule with its number on a pill; default height 176 (player page 188); scrub unchanged (Candillon, MIT). The fixture page movement chart is now a smooth monotone line with gradient fill and a snapped, ringed-dot scrub instead of the step line; points are only logged prices. Group-stack, Steddy and Miles charts reviewed; Steddy and Miles ideas were already credited, no new third-party code.
+
+### 2026-12-06 · App: sortable DataTable headers
+
+- **Components:** app `DataTable` (`mobile/src/ui/data-table.tsx`); pure maths in `table-sort.ts` (tested).
+- **Change:** optional `sortValues` makes headers tappable (high-to-low, low-to-high, off) with a small arrow that fades in and turns on the UI thread; `onRowPress` makes rows press targets; cells use tabular figures. With no column chosen rows keep the order given (in-play first, rule 9a). Mounted on the player Lines, Splits and When-it-hits tables. Own code: the rnui catalogue has no table category and its closest entry (Expandable List, Hewad Mubariz) has an unknown licence, so nothing was copied. A sticky header is not possible inside the page scroll, so it stays out; `GridTable` already pins its names and header while the fixtures scroll.
