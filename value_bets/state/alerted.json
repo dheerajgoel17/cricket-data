@@ -38,5 +38,10 @@
   "edge": 0.164,
   "start_utc": "2026-12-07T11:30:00Z",
   "alerted_at": "2026-12-06T15:33:31.339988+00:00"
+ },
+ "male|Gulf Giants|MI Emirates|2026-12-07|batter_sixes||David Miller under 0.5|0.5|under": {
+  "edge": 0.0807,
+  "start_utc": "2026-12-07T14:30:00Z",
+  "alerted_at": "2026-12-06T17:33:22.922092+00:00"
  }
 }

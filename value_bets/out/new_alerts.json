@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-06 22:05 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-06 23:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Gulf Giants|MI Emirates|2026-12-07",
+   "match": "MI Emirates vs Gulf Giants",
+   "start_utc": "2026-12-07T14:30:00Z",
+   "start_ist": "2026-12-07 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_sixes",
+   "market": "G9181 batter_sixes",
+   "team_scope": "",
+   "selection": "David Miller under 0.5",
+   "player_matched_as": "David Miller",
+   "player_id": "d67d5f00",
+   "player_team": "Gulf Giants",
+   "stat": "sixes",
+   "inn": 0,
+   "line": 0.5,
+   "side": "under",
+   "best_odds": 2.75,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 2.75,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0779,
+   "implied_prob": 0.3636,
+   "fair_odds": 2.545,
+   "fair_prob": 0.393,
+   "model_prob": 0.4609,
+   "market_prob": 0.3373,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0807,
+   "edge_pct": 8.07,
+   "kelly_quarter_stake_pct": 1.15,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 46% vs market 34% for under 0.5 sixes; form 1.2 sixes/inn recency-weighted T20 (n_eff 89.0; last 5: 0, 0, 0, 1, 1), bats in 90% of games played; at Zayed Cricket Stadium, Abu Dhabi: 1 inns avg 0.0; context adj: venue environment +23%; weather: high humidity 86%",
+   "notes": "2 market source(s) for fair price; model 0.461 vs market 0.337; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 89.0,
+    "expected": 1.49,
+    "nb_alpha": 1.536,
+    "p_bats_or_bowls": 0.9,
+    "venue_matched": "zayed cricket stadium",
+    "context_terms": [
+     "env_sixes",
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 86,
+    "cloud_pct": 3,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "5c75e91f0e19bca3",
+   "alert_key": "male|Gulf Giants|MI Emirates|2026-12-07|batter_sixes||David Miller under 0.5|0.5|under",
+   "alerted_at_ist": "2026-12-06 23:03 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
