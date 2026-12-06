@@ -12,6 +12,7 @@ export function panelSize(count: number, maxWidth: number) {
 
 /** Width / height / radius at progress `p` (0 closed, 1 open); the radius eases from a full circle to `openRadius`. */
 export function blend(p: number, open: { width: number; height: number }, openRadius: number) {
+  "worklet"; // called inside an animated style on the UI thread
   const k = Math.min(1, Math.max(0, p));
   return { width: FAB_SIZE + (open.width - FAB_SIZE) * k, height: FAB_SIZE + (open.height - FAB_SIZE) * k, radius: FAB_SIZE / 2 + (openRadius - FAB_SIZE / 2) * k };
 }

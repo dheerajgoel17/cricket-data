@@ -35,7 +35,9 @@ export function sparkField(w: number, h: number, cell = 2.4, density = 0.85, lay
 }
 
 /** Drift of a layer at loop progress `p` (0..1): two sines with 1 or 2 whole cycles per loop and a per-layer phase, so p = 0 and p = 1 are the same picture. */
-export function layerDrift(p: number, layer: number, amp = 2.2): { x: number; y: number } {
+export function layerDrift(p: number, layer: number): { x: number; y: number } {
+  "worklet"; // runs in an animated style on the UI thread; the amplitude is read here (a default parameter is not carried into a worklet)
+  const amp = 2.2;
   const tau = Math.PI * 2;
   return { x: Math.sin(tau * (1 + (layer % 2)) * p + layer * 2.1) * amp, y: Math.sin(tau * (1 + ((layer + 1) % 2)) * p + layer * 1.3) * amp };
 }
@@ -48,4 +50,7 @@ export function burstOffset(b: number, centre: { x: number; y: number }, tap: { 
 }
 
 /** Cover opacity while it is blown away: full at 0, gone a little before 1 so the text is never half under dots. */
-export const coverOpacity = (b: number): number => Math.max(0, Math.min(1, 1 - b * 1.15));
+export const coverOpacity = (b: number): number => {
+  "worklet"; // runs in an animated style on the UI thread
+  return Math.max(0, Math.min(1, 1 - b * 1.15));
+};
