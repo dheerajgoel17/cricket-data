@@ -8,6 +8,7 @@ import type { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTabDock } from "@/components/tab-dock-scroll";
 import { TABS } from "@/lib/tabs";
+import { GlassFill, useGlass } from "@/ui/glass";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { easeInOut } from "@/ui/curves";
@@ -39,6 +40,12 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
       x: expandedLeft * (1 - shape),
       width: expandedWidth + (TAB_BAR_HEIGHT - expandedWidth) * shape,
     };
+  });
+  // Same morph for the iOS 26 glass pill: the glass view takes the shape (radius is fixed, only the box changes), the opacity of the tabs on top is separate so no glass parent fades.
+  const glass = useGlass();
+  const glassBox = useAnimatedStyle(() => {
+    const shape = reduceMotion ? Number(compact) : progress.get();
+    return { left: expandedLeft * (1 - shape), width: expandedWidth + (TAB_BAR_HEIGHT - expandedWidth) * shape };
   });
   const expandedStyle = useAnimatedStyle(() => ({
     opacity: Math.max(0, 1 - progress.get() * 2),
@@ -78,9 +85,15 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
   return (
     <View pointerEvents="box-none" style={[styles.dock, { bottom, left, right }]}>
       <View pointerEvents="none" aria-hidden style={StyleSheet.absoluteFill}>
-        <Svg width="100%" height={TAB_BAR_HEIGHT}>
-          <AnimatedRect animatedProps={surfaceProps} height={TAB_BAR_HEIGHT} rx={TAB_BAR_HEIGHT / 2} fill={DOCK_FILL} />
-        </Svg>
+        {glass ? (
+          <Animated.View style={[styles.glassBox, glassBox]}>
+            <GlassFill radius={TAB_BAR_HEIGHT / 2} />
+          </Animated.View>
+        ) : (
+          <Svg width="100%" height={TAB_BAR_HEIGHT}>
+            <AnimatedRect animatedProps={surfaceProps} height={TAB_BAR_HEIGHT} rx={TAB_BAR_HEIGHT / 2} fill={DOCK_FILL} />
+          </Svg>
+        )}
       </View>
       <GestureDetector gesture={swipe.enabled(!compact)} touchAction="pan-y">
         <Animated.View accessibilityRole="tablist" pointerEvents={compact ? "none" : "auto"}
@@ -124,6 +137,7 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
 
 const styles = StyleSheet.create({
   dock: { position: "absolute", zIndex: 10, alignItems: "center" },
+  glassBox: { position: "absolute", top: 0, height: TAB_BAR_HEIGHT },
   bar: { flexDirection: "row", justifyContent: "center", maxWidth: "100%" },
   compact: { position: "absolute", left: 0, bottom: 0 },
   compactButton: { width: TAB_BAR_HEIGHT, height: TAB_BAR_HEIGHT, alignItems: "center", justifyContent: "center" },

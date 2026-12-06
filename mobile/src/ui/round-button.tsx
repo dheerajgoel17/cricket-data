@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { StyleSheet } from "react-native";
 import * as Haptics from "expo-haptics";
+import { GlassFill, useGlass } from "@/ui/glass";
 import { Press } from "@/ui/press";
 import { hitSlopFor } from "@/ui/platform";
 import { color, state } from "@/ui/tokens";
@@ -10,13 +11,18 @@ export const ROUND = 40;
 
 /** The app's one round icon button (back, search, account, share, close, save): a quiet filled circle with a hairline ring and its icon. Never restyle a `Press` into a circle by hand. */
 export function RoundButton({ label, onPress, children, active }: { label: string; onPress: () => void; children: ReactNode; active?: boolean }) {
+  const glass = useGlass();
   return (
-    <Press accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: !!active }} hitSlop={hitSlopFor(ROUND)} onPress={() => { void Haptics.selectionAsync(); onPress(); }} style={({ pressed }) => [styles.round, pressed && state.pressed]}>
+    <Press accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: !!active }} hitSlop={hitSlopFor(ROUND)} onPress={() => { void Haptics.selectionAsync(); onPress(); }} style={({ pressed }) => [styles.round, glass ? styles.roundGlass : styles.roundSolid, pressed && state.pressed]}>
+      <GlassFill radius={ROUND / 2} />
       {children}
     </Press>
   );
 }
 
 const styles = StyleSheet.create({
-  round: { width: ROUND, height: ROUND, borderRadius: ROUND / 2, backgroundColor: color["control-fill"], borderWidth: StyleSheet.hairlineWidth, borderColor: color["control-ring"], alignItems: "center", justifyContent: "center" },
+  round: { width: ROUND, height: ROUND, borderRadius: ROUND / 2, alignItems: "center", justifyContent: "center" },
+  // On iOS 26 the system glass is the fill and the ring; elsewhere the quiet fill and hairline ring.
+  roundSolid: { backgroundColor: color["control-fill"], borderWidth: StyleSheet.hairlineWidth, borderColor: color["control-ring"] },
+  roundGlass: { overflow: "hidden" },
 });

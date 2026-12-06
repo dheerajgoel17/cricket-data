@@ -186,9 +186,10 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Game log list | `Bleed` + press rows | Twin of web list |
 | Skeletons | `ui/skeletons` + Reanimated | Twin |
 | Segmented control | `Segmented` (JS twin; no system glass Picker) | **Native-exclusive** |
-| Tab bar | Floating `TabBar` (`mobile/src/components/tab-bar.tsx`) | **Native-exclusive** (web preview uses the same floating bar) |
+| Glass surface | `Glass` / `GlassFill` / `useGlass` (`mobile/src/ui/glass.tsx`): iOS 26 system glass, solid `control-fill` + `control-ring` elsewhere | **Native-exclusive** (the site has no twin) |
+| Tab bar | Floating `TabBar` (`mobile/src/components/tab-bar.tsx`); its surface is system Liquid Glass on iOS 26 (`ui/glass.tsx`), solid tint elsewhere | **Native-exclusive** (web preview uses the same floating bar, solid) |
 | Long lists | FlashList | **Native-exclusive** |
-| Sticky chrome | `BlurBar merge` + `useChromeScrim` (clear → solid elevated; no liquid glass) | **Native-exclusive** — universal, not player-only |
+| Sticky chrome | `BlurBar merge` + `useChromeScrim` (clear → solid elevated; no glass on content chrome) | **Native-exclusive** — universal, not player-only |
 | Page header | `PageHeader` | Native chrome (unfilled; sits on `PageAtmosphere`) |
 | Page atmosphere | `ui/page-atmosphere` | Elevated canvas on stack pages + `EntityHeroWash` in scroll hero (web `HeroWash` twin) |
 | Accordion | `ui/accordion` | Twin of filters/splits |

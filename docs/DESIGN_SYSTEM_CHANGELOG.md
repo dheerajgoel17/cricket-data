@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-06 — Glass surface (iOS 26) for the dock and round buttons
+- **Path:** `mobile/src/ui/glass.tsx` (new), `mobile/src/components/tab-bar.tsx`, `mobile/src/ui/round-button.tsx`, `mobile/package.json` (`expo-glass-effect`).
+- **Change:** `Glass`, `GlassFill` and `useGlass` draw the system's Liquid Glass on iOS 26 through `expo-glass-effect` (the OS compositor, no JS or GPU cost of ours). The floating dock surface morphs as a glass pill and `RoundButton` takes a glass fill. Android, iOS before 26, a build without the native module and the Reduce Transparency setting keep the existing solid tinted surface. The module is required in a `try`, so an over-the-air update cannot crash an older binary. A test fails if any other file imports `expo-glass-effect`.
+- **Callers:** every screen's tab dock and every `RoundButton` (back, search, account, share, close, save). No catalogue variant added; the web has no twin.
+
 ### 2026-12-06 — MarketPanel (OddsStrip, MoveChart)
 - **Path:** `site/src/components/app/market-panel.tsx`
 - **Change:** New fixture-page section below the scoreboard: `OddsStrip` (the favourite's back / lay and the session / run line with their overs, as the source writes them) and two separate `MoveChart` step graphs, match odds and line movement (a `PillTabs` row picks the session or run line by its overs). Data: `/api/market` over the append-only `market_log`. Catalogue entry "MarketPanel".
@@ -910,3 +915,7 @@ The strip's portraits (`PlayerPortrait`) have no circle or background and stand 
 ### 2026-12-01 · Tip card: lay titles, exits as their own entry
 
 `TipCard` (web and app, one wording in `engine/tip-label.js`): a lay is titled by what it bets on ("SA A to lose", not "SA A to win"; "No draw" for a draw lay). An exit or green-up the tipster posts is its own slip in the feed, same card, no new variant: title "Exit · <the pick it closed>" (or "Green-up · …"), Type "Exit", the closed size and the exit price, the tipster's own words, and a "Closed the position" strip with the units it locked in. The pick it closed keeps its Won / Lost result and adds how it was closed in the strip ("Lost · exited at 1.37"). Exit entries have status `exit`: they are never counted in the record or the units curve (the closed pick already carries the result). Shown when no status filter is on.
+
+### 2026-12-06 · Match odds graph: side switch
+
+`MarketPanel`'s match-odds graph gets the existing `PillGroup` chips (side A, side B, Both) above `MoveChart`, which is now drawn like the Tips units curve (`PnlCurve`: no axes, dashed range lines, left-to-right reveal, figures as text): a side shows its back and lay, Both shows the two sides' back. No new component or variant; a footnote says the other side is worked out from the favourite's pair.
