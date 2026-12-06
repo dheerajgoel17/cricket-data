@@ -1016,3 +1016,7 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `FixtureCard` (new opt-in `holo` prop) with the new `HoloTilt` wrapper (`mobile/src/ui/holo-tilt-card.tsx`, maths in `holo-tilt.ts`).
 - **Change:** On the Fixtures In play tab the first live card can be held (about 0.2 s) and dragged: it leans a few degrees toward the finger and a soft diagonal sheen slides across it, then both spring back on release. The long-press gate keeps the rail's horizontal swipe, the page scroll and the tap that opens the match as they were; the release of a hold does not open the match. Other cards are unchanged. Skipped when reduced motion is on. Adapted from Enzo Manuel Mangano's "Threads Holo Ticket" (credit comment in the file), with a gradient band instead of Skia and no device sensors. Native-exclusive.
+### 2026-12-06 · App: drag-to-adjust line strip
+
+- **Components:** app `LineWheel` (`mobile/src/ui/line-strip.tsx`, maths in `line-wheel.ts`), mounted inside `LineStepper` whenever it has `onSet`.
+- **Change:** Under the line stepper capsule a ticked strip can be dragged or flung to nudge the line; it snaps to the real lines (same list as the tap-to-pick wheel), ticks at each, and follows the minus / plus buttons. Adapted from Maxim Kachurin's "Adjustment Wheel" (credit comment in the file). Native-exclusive; the site keeps its buttons.

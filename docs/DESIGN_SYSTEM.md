@@ -210,7 +210,11 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | List reflow | `ui/motion` (`Reflow`) | Short lists whose order or membership changes (Saved, market overview): rows glide, a removed row fades. Web twin: `ReflowGroup` / `ReflowItem`. Not for virtualized lists |
 | Round icon button | `ui/round-button` (`RoundButton`) | Native chrome: back, search, account, share, close; web twin is the header icon button |
 | Swipe to save | `ui/swipe-save-row` (`SwipeSave`; pure thresholds in `ui/swipe-save`) | **Native-exclusive**: wraps the one `PropRow` (Props tab, fixture Props, Hot); Gesture Handler `ReanimatedSwipeable`, left swipe reveals Save, release past 55% saves via `addSaved` and snaps back with a haptic. Adapted from Hewad Mubariz's "Swipeable Rows" (credit comment in the file). Web has the star |
+<<<<<<< HEAD
 | Holo tilt | `ui/holo-tilt-card` (`HoloTilt`; pure maths in `ui/holo-tilt`) | **Native-exclusive**, opt-in via `FixtureCard holo`: only the first card of the In play rail. Hold ~220 ms then drag: the card leans up to 7° (perspective + rotateX/rotateY) and a diagonal `expo-linear-gradient` sheen slides across, springing flat with `spring.settle` on release. The pan activates only after the hold, so the rail still scrolls and a tap still opens the match. Off with reduced motion. Adapted from Enzo Manuel Mangano's "Threads Holo Ticket" (credit comment in the file); no Skia, blur or sensors |
+=======
+| Drag line strip | `LineStepper` `onSet` → `ui/line-strip` (`LineWheel`; pure maths in `ui/line-wheel`, lines from `lib/line-options`) | **Native-exclusive**: a ticked strip under the stepper capsule; drag or fling to nudge the line, it snaps to the real lines with a haptic tick at each, long mark every second step; the minus / plus buttons and the tap-to-pick wheel keep working and move the strip. Marks bunch up and fade towards the edges (vanilla `Animated`, native driver, no Skia, no blur). Adapted from Maxim Kachurin's "Adjustment Wheel" (credit comment in the file). Web has the buttons |
+>>>>>>> 8ac9503b7 (App: drag-to-adjust line strip inside the line stepper)
 
 Screens declare which app-DS pieces they use; never import DOM/shadcn into Expo.
 
