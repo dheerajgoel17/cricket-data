@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-06 — Units curve: drag to read (app)
+- **Path:** `mobile/src/ui/tip-card.tsx` (`PnlCurve`), `mobile/src/lib/curve.ts` (new, tested).
+- **Change:** the Tips units curve follows a finger: a dot snaps to the nearest settled tip and a label reads the running units there (the same label look as the form chart's scrub tip, a light tick as the point changes, UI thread only). Same curve, colours, dashed zero line and size at rest. Vertical scrolling still wins.
+- **Callers:** `TipsHero`. The web twin keeps its static curve.
+
 ### 2026-12-06 — Toast (app)
 - **Path:** `mobile/src/ui/toast.tsx` (new), `mobile/src/lib/toast-store.ts` (new, tested), `mobile/src/app/_layout.tsx`, `mobile/src/ui/star.tsx`.
 - **Change:** one transient message for the app: `showToast("Saved")` from anywhere, drawn by `ToastHost` mounted once in the root layout. It sits above the dock on `surface.card`, uses the tokens' space, type and motion durations, is a polite live region, shows one message at a time (newest wins) and clears after 2.2 s. First callers: the player / team / line stars ("Saved", "Removed").
