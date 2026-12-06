@@ -619,7 +619,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MarketPanel"
-          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay, the session and run line with their overs, as the source writes them) and two separate step graphs (MoveChart): match odds (OddsGraph: a side A / side B / Both switch, the other side worked out from the favourite's pair) and line movement. A price holds until the next change; nothing is smoothed or invented."
+          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay, the session and run line with their overs, as the source writes them) and two separate step graphs (MoveChart): match odds (OddsGraph: a side A / side B / Both switch of back odds, the other side worked out from the favourite's lay) and line movement. A price holds until the next change; nothing is smoothed or invented."
           source="components/app/market-panel.tsx"
           canvasClassName="items-stretch bg-background"
         >

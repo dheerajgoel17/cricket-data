@@ -12,7 +12,6 @@ type Pt = { t: number; y: number };
 export type MoveSeries = { id: string; label: string; tone: "back" | "lay" | "low" | "high"; points: Pt[] };
 
 const TONE: Record<MoveSeries["tone"], string> = { back: "text-primary", lay: "text-miss", low: "text-primary", high: "text-amber" };
-const clock = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
 /** Where a step line is drawn: the price holds until the next change, so it is a horizontal run then a vertical jump, and it runs on to `end` (now, or the last read). */
 export function stepPath(points: Pt[], x: (t: number) => number, y: (v: number) => number, end: number) {
@@ -48,10 +47,9 @@ export function MoveChart({ series, decimals = 2, label }: { series: MoveSeries[
           </g>
         ))}
       </motion.svg>
-      <div className="flex justify-between text-caption text-muted-foreground tabular-nums"><span>{clock(t0)} · {fmt(lo0)}–{fmt(hi0)}</span><span>{clock(t1)}</span></div>
-      <figcaption className="flex flex-wrap items-center gap-x-snug gap-y-hair text-footnote text-muted-foreground">
+      {series.length > 1 ? <figcaption className="flex flex-wrap items-center gap-x-snug gap-y-hair text-footnote text-muted-foreground">
         {series.map((s) => <span key={s.id} className="inline-flex items-center gap-tight"><span aria-hidden className={cn("h-0.5 w-3 rounded-full bg-current", TONE[s.tone])} />{s.label} <span className={cn("num-cond font-emphasis", TONE[s.tone])}>{fmt(s.points.at(-1)!.y)}</span></span>)}
-      </figcaption>
+      </figcaption> : null}
     </figure>
   );
 }
@@ -79,32 +77,26 @@ export function OddsStrip({ markets, className }: { markets: any; className?: st
 }
 
 /**
- * The match odds as a step graph with a switch: each side's own back and lay, or both sides' back. The source gives one side's pair (the favourite's); the other side's figures are worked out from it
- * (lay of one is back of the other turned over, `sideSeries`), and the note under the graph says so. When the favourite cannot be told from the two sides the graph is the favourite's pair, as read.
+ * The match odds as a step graph of back odds with a switch: side A, side B or both. The source gives one side's pair (the favourite's); the other side's back is worked out from the favourite's lay
+ * (turned over, `sideSeries`). When the favourite cannot be told from the two sides the graph is the favourite's back, as read.
  */
 export function OddsGraph({ points, teams, fallback }: { points: any[]; teams: any[]; fallback: [string, string] }) {
   const sides = useMemo(() => sideSeries(points, teams), [points, teams]);
   const names: [string, string] = [teams[0]?.abbr || teams[0]?.name || fallback[0], teams[1]?.abbr || teams[1]?.name || fallback[1]];
   const [pick, setPick] = useState("");
-  if (!sides) {
-    return <MoveChart label="Match odds movement" series={[{ id: "back", label: "Back", tone: "back", points: points.map((p) => ({ t: p.t, y: p.back })) }, { id: "lay", label: "Lay", tone: "lay", points: points.map((p) => ({ t: p.t, y: p.lay })) }]} />;
-  }
+  if (!sides) return <MoveChart label="Match odds movement" series={[{ id: "back", label: "Back", tone: "back", points: points.map((p) => ({ t: p.t, y: p.back })) }]} />;
   const tabs: [string, string][] = [["a", names[0]], ["b", names[1]], ["both", "Both"]];
   const lastFav = [...points].reverse().map((p) => p.fav).find(Boolean);
   const home = favIndexOf(lastFav, teams) === 1 ? "b" : "a";
   const view = tabs.some(([id]) => id === pick) ? pick : home;
-  const side = (k: "a" | "b", i: number): MoveSeries[] => [
-    { id: `${k}-back`, label: `${names[i]} back`, tone: "back", points: sides[k].map((p: any) => ({ t: p.t, y: p.back })) },
-    { id: `${k}-lay`, label: `${names[i]} lay`, tone: "lay", points: sides[k].map((p: any) => ({ t: p.t, y: p.lay })) },
-  ];
-  const series: MoveSeries[] = view === "both"
-    ? [{ id: "a-back", label: `${names[0]} back`, tone: "back", points: sides.a.map((p: any) => ({ t: p.t, y: p.back })) }, { id: "b-back", label: `${names[1]} back`, tone: "high", points: sides.b.map((p: any) => ({ t: p.t, y: p.back })) }]
-    : side(view as "a" | "b", view === "a" ? 0 : 1);
+  const back = (k: "a" | "b", i: number, tone: MoveSeries["tone"]): MoveSeries => ({ id: `${k}-back`, label: names[i], tone, points: sides[k].map((p: any) => ({ t: p.t, y: p.back })) });
+  const series: MoveSeries[] = view === "both" ? [back("a", 0, "back"), back("b", 1, "high")] : [view === "a" ? back("a", 0, "back") : back("b", 1, "back")];
+  const now = view === "both" ? null : series[0].points.at(-1)!.y;
   return (
     <div className="flex flex-col gap-snug">
       <PillGroup chips label="Side" items={tabs} value={view} onChange={setPick} layoutId="market-odds-side" />
-      <MoveChart series={series} label={`Match odds movement, ${view === "both" ? "both sides back" : `${names[view === "a" ? 0 : 1]} back and lay`}`} />
-      <p className="text-footnote text-muted-foreground">The source prices one side; the other side is worked out from it (its back is the first side's lay turned over, its lay the first side's back).</p>
+      {now != null ? <p className="num-cond text-display font-emphasis text-primary">{now.toFixed(2)}</p> : null}
+      <MoveChart series={series} label={`Match odds movement, ${view === "both" ? "both sides back" : `${series[0].label} back`}`} />
     </div>
   );
 }
