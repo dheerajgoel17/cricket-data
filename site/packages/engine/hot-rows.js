@@ -2,6 +2,7 @@
 // phone's scoring loop (mobile/src/lib/hot.ts), by the build-time script that publishes the result (site/scripts/hot-rows.mjs, docs/PROJECT_GUIDE.md 5.11) and by the phone again to read
 // that file back (`seedRow`). Plain ESM, no DOM. Every number is the engine's (`runPlan`, `windowRate`); nothing here is a model.
 import { bookLinesFor, bookName, bookQuotes, keepMsFor, lineScope, sameFixture } from "./lines.js";
+import { teamKey } from "./live.js";
 import { venueStem } from "./markets.js";
 import { resolvePlayerLabel } from "./player-label.js";
 import { runPlan } from "./plan.js";
@@ -12,7 +13,7 @@ export const norm = (n) => String(n || "").toLowerCase().replace(/\(w\)|women'?s
 /** One chip per match: a Test's day-by-day book starts share a chip; a limited-overs line groups by UTC date so two books a few minutes apart are one fixture, not two kick-offs. */
 export function matchChipId(match, start, fmt) {
   const [a, b] = String(match).split(/\s+vs\s+/i);
-  const pair = [norm(a), norm(b)].sort().join("|");
+  const pair = [teamKey(a), teamKey(b)].sort().join("|");
   const day = String(start || "").slice(0, 10);
   return fmt === "Test" || fmt === "FC" ? `${pair}|${fmt}` : `${pair}|${day}`;
 }
@@ -85,7 +86,7 @@ export function booksOf(l, byChip, now) {
 /** The opponent of the line's team in "A vs B". */
 export function opponentOf(match, team) {
   const [a, c] = String(match).split(/\s+vs\s+/i);
-  return norm(team) === norm(a) ? c : a;
+  return teamKey(team) === teamKey(a) ? c : a;
 }
 
 /** What the history says about a line: window rates, the last ten bars and, once the match itself is in the data, its result. `entries` are the player's games from the plan's chart. */

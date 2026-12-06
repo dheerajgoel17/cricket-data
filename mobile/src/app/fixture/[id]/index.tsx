@@ -80,7 +80,7 @@ export default function FixturePage() {
   const [tabAsked, setTab] = useState<string | undefined>(tabParam);
   useEffect(() => { setTab(tabParam); }, [id, tabParam]);
   const tab = tabs.some(([k]) => k === tabAsked) ? tabAsked! : tabs[0][0];
-  const scope = useMemo(() => (f && tab === "props" ? { teams: [f.a, f.b] as [string, string], archive: archived } : undefined), [f, tab, archived]);
+  const scope = useMemo(() => (f && tab === "props" ? { teams: [f.a, f.b] as [string, string], start: f.start, fmt: f.fmt, archive: archived } : undefined), [f, tab, archived]);
   const [filters, setFilters] = useState<Screener>(DEFAULTS);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [draft, setDraft] = useState({ win: DEFAULTS.win, sort: DEFAULTS.sort, team: DEFAULTS.team });

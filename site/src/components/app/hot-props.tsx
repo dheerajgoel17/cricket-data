@@ -71,7 +71,7 @@ type HistorySeed = { v: number; build: string; generated_at_utc: string; rows: R
  * year's, vs today's opponent, and the model's edge on the better side (`modelSide`, `engine/props-view.js`): the hit rate of the window shown pulled toward the market's no-vig chance, for the over and for the under.
  * Only those lines are scored (each costs a player file), the files come several at a time, and the rows are in `data` as they finish (`scoring` says more are coming).
  */
-export function useHotRows(archive?: any, teams?: [string, string], day = 0, inns: "all" | "first" | "second" = "all", phase?: HomePhase, live?: any, preferSeeds = false) {
+export function useHotRows(archive?: any, teams?: [string, string], day = 0, inns: "all" | "first" | "second" = "all", phase?: HomePhase, live?: any, preferSeeds = false, fixture?: { start?: string; fmt?: string }) {
   const { store, rz, matchesReady, names, loadHistory } = useData();
   const qc = useQueryClient();
   const lines = useLinesLive();
@@ -86,7 +86,9 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
   const doc = { data: archive ?? lines.data }; // `archive`: the book doc with an archived match added, for that match's own page
   const seedDoc = canSeed && seed.data?.v === 1 && seed.data.build === store.meta.built_at ? seed.data : null;
   const today = new Date().toDateString();
-  const scope = JSON.stringify([today, inns, teams ?? day, !!archive, phase]);
+  const { start, fmt } = fixture ?? {};
+  const hotScope = useMemo(() => teams ? { teams, archive: !!archive, start, fmt } : { day }, [archive, day, fmt, start, teams]);
+  const scope = JSON.stringify([today, inns, hotScope, phase]);
   const scopedLines = useMemo(() => {
     const all = doc.data?.lines || [];
     return phase ? all.filter((l: any) => lineHomePhase({ start: l.start_utc, fmt: l.fmt, match: l.match }, live) === phase) : all;
@@ -97,7 +99,7 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
   // Do not put fixtures.isLoading in the key: flipping true→false used to open a new cache entry and flash HomePropsSkeleton on remount.
   const key = [...scopeKey, doc.data?.generated_at_utc, archive ? doc.data?.lines?.length : null, canSeed ? seed.data?.generated_at_utc : null, phaseKey, preferSeeds];
   // a match nobody priced before the start loads its (empty) archive too: its in-play lines are in that doc and are shown all the same
-  const liveLines = useMemo(() => hotLines(scopedLines.filter(isLiveLine), teams ? { teams, archive: !!archive } : { day }, Date.now()), [archive, scopedLines, teams, day]);
+  const liveLines = useMemo(() => hotLines(scopedLines.filter(isLiveLine), hotScope, Date.now()), [hotScope, scopedLines]);
   const liveKey = useMemo(() => liveThresholdKey(liveLines), [liveLines]);
   const rows = useQuery({
     queryKey: key,
@@ -108,7 +110,7 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
     queryFn: async (): Promise<Row[]> => {
       const now = Date.now();
       // an archived match is read whatever its age: only that match's lines, none of the day filters
-      const todays = { lines: hotLines(prematchLines(scopedLines), teams ? { teams, archive: !!archive } : { day }, now) };
+      const todays = { lines: hotLines(prematchLines(scopedLines), hotScope, now) };
       // one row per player, stat and match: a series has several matches between the same sides, each priced on its own. A live line is a row of its own beside the pre-match one: that stays (it is the bet we settle) and the live line is added once it is passed
       const isLive = (l: any) => !!l.books?.some((x: any) => x.live);
       const keys = new Map<string, any>();
@@ -501,7 +503,7 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
   const update = useCallback((patch: Partial<Screener>) => { const next = { ...sc, ...patch }; if (urlState) setParams(screenerParams(next), { replace: true }); else setLocal(next); }, [sc, urlState, setParams]);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { day, stat, win, bars, team } = sc;
-  const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns);
+  const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns, undefined, undefined, false, { start, fmt });
   const onThis = (r: Row) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: teams![0], b: teams![1], start, fmt }); // this match: the same two sides, a Test on any of its days, not the series' next game
   const live = useLiveDoc();
   const { rail } = useRail();
