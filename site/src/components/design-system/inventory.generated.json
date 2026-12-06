@@ -569,7 +569,7 @@
       "CapsuleTabs"
     ],
     "dependencies": [
-      "mobile/src/ui/h-scroll.tsx",
+      "mobile/src/ui/tab-strip.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
@@ -603,7 +603,7 @@
       "FilterButton"
     ],
     "dependencies": [
-      "mobile/src/ui/h-scroll.tsx",
+      "mobile/src/ui/tab-strip.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
@@ -940,7 +940,8 @@
     ],
     "dependencies": [
       "mobile/src/ui/press.tsx",
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/chips.tsx"
     ]
   },
   {
@@ -1591,6 +1592,18 @@
       "mobile/src/ui/glass.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/tab-strip.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "StripItem",
+      "TabStrip"
+    ],
+    "dependencies": [
+      "mobile/src/ui/h-scroll.tsx"
     ]
   },
   {

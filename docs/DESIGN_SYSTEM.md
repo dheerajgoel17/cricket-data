@@ -89,7 +89,9 @@ Same tokens, same jobs; the idiom of the platform decides the feel. Values live 
 | Interaction | Web | App |
 | --- | --- | --- |
 | Chip / tab switch | `PillGroup` `layoutId` spring glide | `Chips` colour fade 150 ms; `LineTabs` underline spring glide (twin) |
-| Segmented | thumb glide | `Segmented` thumb timing 220 ms |
+| Segmented | thumb spring + drag | `Segmented` thumb springs (`spring.settle`), can be dragged and snaps on release; label brightness follows the thumb (maths in `ui/tab-strip-math`) |
+| Chip / capsule strips | sliding pill + auto-centre | `TabStrip` (`ui/tab-strip.tsx`): one accent pill springs between `Chips` / `CapsuleTabs`, the row scrolls to centre the chosen one |
+| Page sections | swipe | player page: horizontal swipe on the content moves between Lines / Game log / Splits (`workletSwipeTarget`) |
 | Number change | `AnimatedNumber` / `Tick` 450 ms flash | `Tick` roll + 450 ms wash, `CountUp` |
 | Press | `:active` scale | `Press` |
 | Entrance | `motion` fade-up | `Rise` / `enter` (first rows only), `Appear` over skeletons |
@@ -187,7 +189,7 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Dense DataTable | `ui/data-table` (`bleed`, head = `type.footnote` + `cap`) | **Native twin** (flex rows, not HTML table) |
 | Game log list | `Bleed` + press rows | Twin of web list |
 | Skeletons | `ui/skeletons` + Reanimated | Twin |
-| Segmented control | `Segmented` (JS twin; the thumb is system glass on iOS 26) | **Native-exclusive** |
+| Segmented control | `Segmented` (JS twin; the thumb is system glass on iOS 26; draggable, spring thumb, idea from Enzo Manuel Mangano's Custom Segmented Control, credit in file) | **Native-exclusive** |
 | Toast | `ToastHost` (`mobile/src/ui/toast.tsx`) + `showToast` (`mobile/src/lib/toast-store.ts`): one transient message above the dock, on the card surface, polite live region | **Native-exclusive** (the site has no twin) |
 | Glass surface | `Glass` / `GlassFill` / `useGlass` (`mobile/src/ui/glass.tsx`): iOS 26 system glass, solid `control-fill` + `control-ring` elsewhere | **Native-exclusive** (the site has no twin) |
 | Line wheel | `LineStepper` `onSet` → `PickerSheet` + `Wheel` (`ui/sheet.tsx`, `ui/wheel.tsx`, `lib/line-options.ts`) | Tap the line to pick any line on a snapping wheel (tick on every row); the sheet is the Filters sheet's head, padding and one full-width action. **Native-exclusive** |

@@ -4,9 +4,11 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef, type MutableRe
 import { Share, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
-import Animated, { interpolate, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import { router, useLocalSearchParams } from "expo-router";
+import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics";
+import { workletSwipeTarget } from "@/ui/tab-strip-math";
+import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SCOPE_LABEL } from "@cricket/engine/lines.js";
 import { lineNotIn, lineStanding, liveForFixture } from "@cricket/engine/live.js";
@@ -218,6 +220,12 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
   ];
   const tabValue = tabItems.some(([k]) => k === tab) ? tab : tabItems[0][0];
 
+  // swipe the sections: a horizontal drag or fling on the content moves to the next / previous one (vertical scrolling keeps priority)
+  const tabIndex = Math.max(0, tabItems.findIndex(([k]) => k === tabValue));
+  const swipeTo = (i: number) => { const k = tabItems[i]?.[0]; if (k && k !== tabValue) { void Haptics.selectionAsync(); setTab(k); } };
+  const nTabs = tabItems.length;
+  const swipe = Gesture.Pan().activeOffsetX([-24, 24]).failOffsetY([-14, 14]).onEnd((e) => { runOnJS(swipeTo)(workletSwipeTarget(tabIndex, nTabs, e.translationX, e.velocityX, 60, 600)); });
+
   const [ha, hb] = String(next?.match || "").split(/\s+vs\s+/i);
   const liveMatch = next ? liveForFixture(s.live.data, { a: next.team || ha, b: next.opp || hb, start: next.start, fmt }) : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
@@ -378,6 +386,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
         </Accordion>
       </View>
 
+      <GestureDetector gesture={swipe}>
       <View style={[styles.pad, { gap: space.stack }]}>
         <Segmented<string> items={tabItems} value={tabValue} onChange={setTab} label="Sections" />
         {tabValue === "lines" ? (
@@ -445,6 +454,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
           </Animated.View>
         ) : null}
       </View>
+      </GestureDetector>
     </View>
   );
 }

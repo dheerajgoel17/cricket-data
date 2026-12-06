@@ -1,9 +1,9 @@
 import { type ReactNode } from "react";
 import { useChoice } from "@/lib/use-choice";
-import { HScroll } from "@/ui/h-scroll";
+import { StripItem, TabStrip } from "@/ui/tab-strip";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { Press } from "@/ui/press";
-import Animated, { useReducedMotion } from "react-native-reanimated";
+import { useReducedMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -11,16 +11,18 @@ import { AnimatedText, Text } from "@/ui/text";
 import { color, control, radius, space, type, font, tint, duration, t, d, state, icon } from "@/ui/tokens";
 import { CHIP_SLOP } from "@/ui/platform";
 
-/** The site's series chips: one row that scrolls sideways, the chosen one filled with the accent colour (the fill fades between chips); each carries how many matches it holds. */
+/** The site's series chips: one row that scrolls sideways, the chosen one filled with the accent colour (one pill springs between chips and the row scrolls to centre the chosen one, `ui/tab-strip.tsx`); each carries how many matches it holds. */
 export function Chips({ items, value: valueProp, onChange: onChangeProp, flush, sub }: { items: [id: string, label: string, count?: number | string, muted?: boolean][]; value: string; onChange: (id: string) => void; flush?: boolean; /** The second level (the site's `PillGroup chips`): small outlined chips, the chosen one outlined in the accent; under a parent row of filled chips. */ sub?: boolean }) {
   const [value, onChange] = useChoice(valueProp, onChangeProp);
   const calm = useReducedMotion();
   return (
-    <HScroll contentContainerStyle={flush ? styles.flushRow : styles.row} accessibilityRole="tablist">
-      {items.map(([id, label, count, muted]) => (
-        <Chip key={id} sub={sub} calm={calm} label={label} count={count} muted={muted} on={id === value} onPress={() => { if (id !== value) { void Haptics.selectionAsync(); onChange(id); } }} />
+    <TabStrip active={value} pill={!sub} contentStyle={flush ? styles.flushRow : styles.row}>
+      {(onTab) => items.map(([id, label, count, muted]) => (
+        <StripItem key={id} id={id} onTab={onTab}>
+          <Chip sub={sub} calm={calm} label={label} count={count} muted={muted} on={id === value} onPress={() => { if (id !== value) { void Haptics.selectionAsync(); onChange(id); } }} />
+        </StripItem>
       ))}
-    </HScroll>
+    </TabStrip>
   );
 }
 
@@ -41,10 +43,10 @@ function Chip({ label, count, on, muted, onPress, calm, sub }: { sub?: boolean; 
   }
   return (
     <Press hitSlop={CHIP_SLOP} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={onPress}>
-      <Animated.View style={[styles.chip, { backgroundColor: on ? color.primary : color.card }, !calm && chipFillTransition, muted && !on && state.dim]}>
+      <View style={[styles.chip, !on && styles.chipOff, muted && !on && state.dim]}>
         <AnimatedText style={[styles.label, { color: ink }, !calm && chipTextTransition]}>{label}</AnimatedText>
         {count != null ? <AnimatedText style={[styles.count, { color: on ? ink : color["muted-foreground"] }, !calm && chipTextTransition]}>{count}</AnimatedText> : null}
-      </Animated.View>
+      </View>
     </Press>
   );
 }
@@ -106,6 +108,7 @@ const styles = StyleSheet.create({
   chipFade: { position: "absolute", right: 0, top: 0, bottom: 0, width: 24 },
   flushRow: { gap: space.tight },
   row: { gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.snug },
+  chipOff: { backgroundColor: color.card },
   chip: { height: control, paddingHorizontal: space.stack, borderRadius: radius.chip, flexDirection: "row", alignItems: "center", gap: space.tight },
   subChip: { height: 32, paddingHorizontal: space.snug, borderRadius: radius.chip, flexDirection: "row", alignItems: "center", gap: space.tight, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
   subChipOn: { borderColor: color.primary, backgroundColor: color.card },

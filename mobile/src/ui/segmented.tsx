@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { elevation } from "@/ui/platform";
 import { useChoice } from "@/lib/use-choice";
 import { Pressable, StyleSheet, View } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, type SharedValue } from "react-native-reanimated";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics";
-import { Text } from "@/ui/text";
-import { color, font, type, tint, duration, w } from "@/ui/tokens";
-import { easeOutCubic } from "@/ui/curves";
+import { AnimatedText } from "@/ui/text";
+import { color, type, tint, spring, w } from "@/ui/tokens";
+import { workletEmphasis, workletSegmentAt, workletThumbAt } from "@/ui/tab-strip-math";
 import { GlassFill, useGlass } from "@/ui/glass";
 
 export interface SegmentedProps<T extends string> {
@@ -21,8 +22,9 @@ export interface SegmentedProps<T extends string> {
 }
 
 /**
- * A segmented control drawn like iOS's: a dark track, a raised thumb that slides to the chosen segment on the UI thread.
- * Same control on iOS, Android and the browser preview; on iOS 26 the thumb is system glass.
+ * A segmented control drawn like iOS's: a dark track, a raised thumb that springs to the chosen segment on the UI thread. The thumb can also be dragged (it follows the finger, then
+ * snaps to the nearest segment on release), and each label's emphasis follows the thumb as it passes. Same control on iOS, Android and the browser preview; on iOS 26 the thumb is system glass.
+ * The sliding thumb with drag is the idea of Enzo Manuel Mangano's Custom Segmented Control (animate-with-reanimated via rnui.dev; no licence file upstream, code is ours).
  */
 export function Segmented<T extends string>({ items, value: valueProp, onChange: onChangeProp, label, width, height = 36 }: SegmentedProps<T>) {
   const [value, onChange] = useChoice(valueProp, onChangeProp);
@@ -31,22 +33,38 @@ export function Segmented<T extends string>({ items, value: valueProp, onChange:
   const x = useSharedValue(index);
   const calm = useReducedMotion();
   const glass = useGlass();
-  useEffect(() => { x.value = calm ? index : withTiming(index, { duration: duration.base, easing: easeOutCubic }); }, [index, x, calm]);
-  const seg = w ? (w - 4) / items.length : 0;
+  const n = items.length;
+  useEffect(() => { x.value = calm ? index : withSpring(index, spring.settle); }, [index, x, calm]);
+  const seg = w ? (w - 4) / n : 0;
   const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: x.value * seg }] }));
+  const pick = (i: number) => { const id = items[i]?.[0]; if (id !== undefined && id !== value) { void Haptics.selectionAsync(); onChange(id); } };
+  const width_ = w;
+  const drag = Gesture.Pan()
+    .activeOffsetX([-8, 8])
+    .onUpdate((e) => { x.value = workletThumbAt(e.x, width_, n, 2); })
+    .onEnd((e) => {
+      const i = workletSegmentAt(e.x, width_, n, 2);
+      x.value = withSpring(i, spring.settle);
+      runOnJS(pick)(i);
+    });
   return (
-    <View style={[styles.track, { width: width ?? "100%", height }]} onLayout={(e) => setW(e.nativeEvent.layout.width)} accessibilityRole="tablist" accessibilityLabel={label}>
-      {seg ? <Animated.View pointerEvents="none" style={[styles.thumb, glass ? styles.thumbGlass : styles.thumbSolid, { width: seg }, thumb]}><GlassFill radius={999} interactive /></Animated.View> : null}
-      {items.map(([id, text]) => {
-        const on = id === value;
-        return (
-          <Pressable key={id} onPress={() => { if (!on) { void Haptics.selectionAsync(); onChange(id); } }} accessibilityRole="tab" accessibilityState={{ selected: on }} style={styles.hit}>
-            <Text style={[styles.text, on && styles.textOn]} numberOfLines={1}>{text}</Text>
+    <GestureDetector gesture={drag}>
+      <View style={[styles.track, { width: width ?? "100%", height }]} onLayout={(e) => setW(e.nativeEvent.layout.width)} accessibilityRole="tablist" accessibilityLabel={label}>
+        {seg ? <Animated.View pointerEvents="none" style={[styles.thumb, glass ? styles.thumbGlass : styles.thumbSolid, { width: seg }, thumb]}><GlassFill radius={999} interactive /></Animated.View> : null}
+        {items.map(([id, text], i) => (
+          <Pressable key={id} onPress={() => pick(i)} accessibilityRole="tab" accessibilityState={{ selected: id === value }} style={styles.hit}>
+            <Label text={text} on={id === value} at={i} x={x} />
           </Pressable>
-        );
-      })}
-    </View>
+        ))}
+      </View>
+    </GestureDetector>
   );
+}
+
+/** A segment's label: the weight switches with the choice, the brightness follows the thumb's position on the UI thread. */
+function Label({ text, on, at, x }: { text: string; on: boolean; at: number; x: SharedValue<number> }) {
+  const ink = useAnimatedStyle(() => ({ opacity: 0.62 + 0.38 * workletEmphasis(x.value, at) }));
+  return <AnimatedText style={[styles.text, on && styles.textOn, ink]} numberOfLines={1}>{text}</AnimatedText>;
 }
 
 const styles = StyleSheet.create({
