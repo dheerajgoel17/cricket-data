@@ -370,6 +370,7 @@
     "dependencies": [
       "mobile/src/components/tab-dock-scroll.tsx",
       "mobile/src/ui/glass.tsx",
+      "mobile/src/ui/live-strip.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
@@ -899,6 +900,20 @@
       "TeamSpot"
     ],
     "dependencies": [
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/live-strip.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "LiveStrip"
+    ],
+    "dependencies": [
+      "mobile/src/ui/glass.tsx",
+      "mobile/src/ui/motion.tsx",
+      "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
   },
