@@ -159,7 +159,7 @@ def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypat
     monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
     tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "seeded": set()})
     seen = {}
-    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="": seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
+    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="", img="": seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
     loads = []
 
     def context(key):
@@ -340,3 +340,32 @@ def test_the_poll_log_line_says_which_readers_answered_and_what_fell_back(monkey
     finally:
         tips_read._STATE.clear()
         tips_read._STATE.update(saved)
+
+
+def test_the_image_goes_to_the_models_as_ocr_text_not_as_a_picture(monkeypatch):
+    shared = [{"name": "a"}]
+    monkeypatch.setattr(tips_read, "readers", lambda: shared)
+    tips_read._STATE.update({"history": {}, "entries": {}})
+    seen = {}
+    monkeypatch.setattr(tips_read, "_photo", lambda url: {"inline_data": {}})
+    monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="": seen.update(photo=photo, img=img) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
+    tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "12:41 5G Over 243.5 1.90")
+    assert seen == {"photo": None, "img": "12:41 5G Over 243.5 1.90"}  # text stands in for the picture
+    tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "")
+    assert seen["photo"] == {"inline_data": {}}  # OCR found nothing: the picture still goes to a reader that can see it
+
+
+def test_ocr_text_is_cut_and_cached(monkeypatch):
+    from value_bets import tips_ocr
+
+    tips_read._IMG_CACHE.clear()
+    calls = []
+    monkeypatch.setattr(tips_ocr, "ocr_public_photo", lambda url, **kw: calls.append(url) or "word  " * 500)
+    out = tips_read.image_text("https://x.invalid/a.png")
+    assert len(out) == tips_read.IMG_CHARS and "  " not in out
+    tips_read.image_text("https://x.invalid/a.png")
+    assert calls == ["https://x.invalid/a.png"] and tips_read.image_text("") == ""
+
+
+def test_the_prompt_keeps_a_bet_on_another_market_separate():
+    assert "closes nothing" in tips_read.PROMPT and "IMG:" in tips_read.PROMPT

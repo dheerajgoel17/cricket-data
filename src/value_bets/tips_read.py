@@ -66,12 +66,16 @@ PROMPT = (
     "Given the earlier posts and his open entries, answer ONLY JSON: "
     '{"intent": "entry|exit|green_up|profit_shift|chatter", "closes": id of the open entry it closes or null, "side": team from today\'s list or "", "plays": [...], "note": short reason}. '
     "entry = a new bet; exit = closes an earlier entry on the same side; green_up = closes by taking the opposite side; profit_shift = a new risk-free bet staked with booked profit; "
+    "A bet on a DIFFERENT market or team than an open entry (a hedge, a second thought, \"not confident now so also ...\") is a new entry of its own and closes nothing: both bets stand and are graded separately. "
+    "Only words that close THAT entry (exit, cover, cash out, green up, book it) on the same market make it an exit or green_up. "
     "chatter = commentary, a plan, a result recap, a promotion, or saying he is NOT closing. Do not output prices, lines or stakes. "
     "For an entry, list every separate bet in the post under plays; for anything else plays is []. Each play copies WORDS FROM THE POST exactly, never your own numbers: "
     'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat, match_winner, or for a whole-match line match_total_sixes, match_total_fours, match_total_boundaries, match_total_runs, match_total_overs, match_total_dismissals, match_total_pship_balls for the highest partnership in balls), subject (the team or player as written; "" for a whole-match line), '
     'stat (runs, balls, fours, sixes, wickets, catches; for player_stat), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
+    "A line starting IMG: is the text OCR read from the image attached to the post; it can hold unrelated screen text (a phone's status bar, other markets). Use only the part that matches what the post's own words say (the market, the stake); "
+    "the post's words decide the market and the stake, the IMG text can supply the line and the price. "
     'When today\'s matches are listed and the post is about a team (by any nickname or short form), put in "side" that team exactly as the list spells it; otherwise "".'
 )
 BREAKER_SECONDS = 600  # a reader that is refused (limit reached, outage) is not asked again for 10 minutes
@@ -209,6 +213,21 @@ def _photo(url: str) -> dict | None:
     return {"inline_data": {"mime_type": mime, "data": base64.b64encode(data).decode()}} if 0 < len(data) <= 4_000_000 and mime.startswith("image/") else None
 
 
+IMG_CHARS = 700
+_IMG_CACHE: dict[str, str] = {}
+
+
+def image_text(url: str) -> str:
+    """The image's words by OCR (free, local), whitespace collapsed and cut to IMG_CHARS, so a post's image costs a few tokens as text instead of being attached. Cached per URL; "" when there is none."""
+    if not url:
+        return ""
+    if url not in _IMG_CACHE:
+        from . import tips_ocr
+
+        _IMG_CACHE[url] = " ".join(tips_ocr.ocr_public_photo(url, psm=6).split())[:IMG_CHARS]
+    return _IMG_CACHE[url]
+
+
 def _breaker_open(name: str) -> bool:
     try:
         return time.time() < float(json.loads(BREAKER_FILE.read_text(encoding="utf-8")).get(name) or 0)
@@ -247,7 +266,7 @@ def _reason(exc: Exception) -> str:
     return f" ({text})" if text else ""
 
 
-def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[dict], photo: dict | None, fixtures: list[dict] | None = None) -> dict | None:
+def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[dict], photo: dict | None, fixtures: list[dict] | None = None, img: str = "") -> dict | None:
     name, ids = reader["name"], {e["id"] for e in entries}
     if not _STATE.get("eval") and (_STATE.get("spent", 0.0) >= BUDGET_SECONDS or _breaker_open(name)):
         _STATE["skipped"] = _STATE.get("skipped", 0) + 1
@@ -255,7 +274,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
     started = time.time()
     sides = {s for f in fixtures or [] for s in (f["a"], f["b"])}
     listing = "\n\nToday's matches: " + "; ".join(f"{f['a']} v {f['b']}" for f in fixtures or []) if fixtures else ""
-    prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps(entries) + listing + "\n\nPOST:\n" + text
+    prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps(entries) + listing + "\n\nPOST:\n" + text + (f"\n\nIMG: {img}" if img else "")
     if name == "gemini":
         url = GEMINI_ENDPOINT.format(model=reader["model"])
         headers = {"Content-Type": "application/json", "x-goog-api-key": reader["token"]}
@@ -323,19 +342,20 @@ def clear(reading: dict | None, rules: str, text: str) -> bool:
     return reading["intent"] != "entry" or bool(agreed_plays(reading, None, text)) or not plays_enabled()
 
 
-def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None, rules: str = "") -> tuple[dict | None, dict | None]:
+def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None, rules: str = "", img: str = "") -> tuple[dict | None, dict | None]:
     """The first reader (Cloudflare) alone when its answer is clear; only when it is not (no answer, or it contradicts the rules or its own plays do not check out)
     the next reader is asked as well, and the two are then compared. A reader that gives nothing is skipped."""
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
-    photo = _photo(photo_url) if photo_url else None
+    photo = _photo(photo_url) if photo_url and not img else None  # the OCR text stands in for the image; the picture itself goes only to a reader that can see it, and only when OCR found nothing
+    checked = f"{text}\n{img}" if img else text
     pool_of = list(readers())  # a copy: the eval hands out one shared list
-    ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures)  # noqa: E731
+    ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures, img)  # noqa: E731
     first = None
     while pool_of and first is None:
         first = ask(pool_of.pop(0))
         if first is not None:
             break
-    if first is None or clear(first, rules, text):
+    if first is None or clear(first, rules, checked):
         return first, None
     second = None
     while pool_of and second is None:
@@ -354,10 +374,12 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
         _STATE["history"].setdefault(tipster_key, [])[:0] = seen_posts
         _STATE["entries"].setdefault(tipster_key, [])[:0] = open_entries
     rules = rules_intent(text, (rows[0].get("pick") if rows else None) or None)
-    a, b = read(text, tipster_key, photo_url, fixtures, rules)
+    img = image_text(photo_url)
+    a, b = read(text, tipster_key, photo_url, fixtures, rules, img)
+    checked = f"{text}\n{img}" if img else text  # a play may quote the post or its image
     state, why = verdict(rules, a, b, parent_id)
     intents = {m["intent"] for m in (a, b) if m}
-    picks = agreed_plays(a, b, text) if plays_enabled() and rebuild and intents == {"entry"} and not tips_parse.is_recap_post(text) else []  # a recap is never turned into a play
+    picks = agreed_plays(a, b, checked) if plays_enabled() and rebuild and intents == {"entry"} and not tips_parse.is_recap_post(text) else []  # a recap is never turned into a play
     if picks:  # the models read the post first: their plays (each checked against the words of the post) replace the parser's; the parser is the backup when they cannot
         state, why = "accept", "the models read the plays"
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
