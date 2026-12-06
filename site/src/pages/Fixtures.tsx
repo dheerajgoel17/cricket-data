@@ -24,7 +24,7 @@ import { formatCountdown, useNow } from "@/lib/clock";
 import { setTitle } from "@/lib/title";
 import { HeaderActions, useHeaderFlush } from "@/lib/header-slot";
 import { fixtureBooks } from "@cricket/engine/lines.js";
-import { unlinkedBatters } from "@cricket/engine/inplay-lines.js";
+import { livePropRows, savedRows } from "@cricket/engine/inplay-lines.js";
 import { SavedInplay, useSavedInplay } from "@/components/app/saved-inplay";
 import { LineMovesStrip } from "@/components/app/line-moves";
 import { fixtureState, useFixtureBooks, useFixtures, usePricedFixtures } from "@/hooks/useEngine";
@@ -147,12 +147,13 @@ export function FixturePage() {
   const { match } = useLiveMatch(fx);
   const books = fixtureBooks(doc, fx);
   const saved = useSavedInplay(fx?.id);
+  const final = !!fx && fixtureState(fx, match?.status) === "final";
   const fmt = FORMATS.includes(q.fmt) ? q.fmt : fx ? fmtOf(fx) : "T20";
   const stat = (STATS as any)[q.stat] ? q.stat : "sixes";
   const line = q.line !== undefined && q.line !== "" ? Number(q.line) : 0.5;
   const games = [5, 10, 15, 20, 30].includes(Number(q.n)) ? Number(q.n) : 10;
   const hasForm = !!fx && recentForms(store, [[fx.a, fx.a_ix], [fx.b, fx.b_ix]], fmt).some((f) => f.games.length);
-  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && unlinkedBatters(doc, fx).length > 0) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "form" ? hasForm : k === "ground" ? fixtureHasGround(store, fx?.venue) : true));
+  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && (livePropRows(doc, fx).length > 0 || (final && savedRows(saved, [fx.a, fx.b], "props").length > 0))) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "form" ? hasForm : k === "ground" ? fixtureHasGround(store, fx?.venue) : true));
   const wanted = q.tab === "markets" ? "fancy" : q.tab; // old links used ?tab=markets
   const tab = tabs.some(([k]) => k === wanted) ? wanted : tabs[0][0];
   const hit = HITS.some(([v]) => String(v) === q.hit) ? q.hit : "0.6";
@@ -228,6 +229,7 @@ export function FixturePage() {
               {grids.data ? <TrendCards grids={grids.data} line={line} minHit={Number(hit)} stat={stat} /> : <RowsSkeleton />}
             </>)}
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}
+          {tab === "props" && final && <SavedInplay doc={saved} sides={[fx.a, fx.b]} scope="props" />}
           {tab === "fancy" && <SavedInplay doc={saved} sides={[fx.a, fx.b]} book={doc} />}
               </motion.div>
             </AnimatePresence>

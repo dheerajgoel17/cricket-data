@@ -145,11 +145,10 @@ const inplayDoc = () => ({ matches: parseInplayFeed({ matches: [
   { home: "Pakistan", away: "Sri Lanka", in_play: true, quotes: [q("Babar Innings Runs", "Over", "40.5", 1.9)] }, // never priced before the start: left out
 ] }) });
 
-test("live lines only join the tables when that market was not priced before the start; pre-match markets stay pre-match only", () => {
+test("live player runs join the pre-match rows, while an already priced team total keeps its pre-match quote", () => {
   const out = liveMerge(prematch(), inplayDoc(), resolveRahim);
   const rahim = out.lines.filter((l) => l.pid === "p-rahim" && l.stat === "runs");
-  // he already had runs pre-match: no live innings-runs rows; his "50+" rung was not priced, so that live milestone still shows
-  assert.deepEqual(rahim.map((l) => [l.line, l.books[0].over, l.books[0].under, l.books[0].live, l.books.length, l.books[0].source]), [[25.5, 1.8, 1.9, undefined, 2, "bet365"], [49.5, 2.1, null, true, 1, "bet365"]]);
+  assert.deepEqual(rahim.map((l) => [l.line, l.books[0].over, l.books[0].under, l.books[0].live, l.books.length, l.books[0].source]), [[25.5, 1.8, 1.9, undefined, 2, "bet365"], [33.5, 1.833, 1.833, true, 1, "bet365"], [43.5, 2.6, 1.45, true, 1, "bet365"], [49.5, 2.1, null, true, 1, "bet365"]]);
   assert.equal(rahim[0].match, "Bangladesh vs West Indies");
   assert.equal(rahim[0].start_utc, "2026-11-05T03:00:00Z");
   assert.equal(rahim[0].fmt, "Test");
@@ -161,14 +160,14 @@ test("live lines only join the tables when that market was not priced before the
   assert.equal(out.fancy.find((f) => f.team === "West Indies").line, 300.5);
 });
 
-test("a batter who cannot be linked and the runs over a stretch of overs go to the live rows, as do dismissal and other picks; an unpriced match is left out", () => {
+test("unlinked batters and session runs stay visible, and full dismissal markets are hidden", () => {
   const out = liveMerge(prematch(), inplayDoc(), resolveRahim);
   assert.equal(out.live.length, 1);
   assert.deepEqual([out.live[0].home, out.live[0].away, out.live[0].fmt], ["Bangladesh", "West Indies", "Test"]);
   const names = out.live[0].markets.map((x) => x.market);
   assert.ok(names.includes("Litton Das innings runs")); // not linked: shown as a row of its own
   assert.ok(names.includes("Runs in First 20 Overs"));
-  assert.ok(names.includes("Method of Dismissal 6-Way")); // nothing to judge it by, still listed
+  assert.ok(!names.includes("Method of Dismissal 6-Way"));
   assert.ok(!names.includes("M Rahim Milestones")); // the milestone is in his props
   assert.equal(out.live[0].markets.find((x) => x.market === "Litton Das innings runs").line, 20.5);
   assert.ok(!out.live.some((m) => m.home === "Pakistan"));
@@ -181,7 +180,7 @@ test("with nothing live the data is returned as it is", () => {
   assert.equal(liveMerge(null, inplayDoc(), resolveRahim), null);
   // the resolver knows nobody: a batter the books priced before the start is still linked through those earlier lines (the same spelling), so nothing is half-linked
   const out = liveMerge(prematch(), inplayDoc(), () => null);
-  assert.deepEqual(out.lines.filter((l) => l.stat === "runs" && l.pid === "p-rahim").map((l) => l.books[0].live), [undefined, true]); // pre-match 25.5 stays; live O/U skipped; 50+ rung was not priced so it shows
+  assert.deepEqual(out.lines.filter((l) => l.stat === "runs" && l.pid === "p-rahim").map((l) => l.books[0].live), [undefined, true, true, true]);
   // a batter with no earlier line and no link goes to the live rows
   assert.ok(out.live[0].markets.some((x) => x.market === "Litton Das innings runs" && x.line === 20.5));
 });
@@ -190,7 +189,7 @@ import { liveRows } from "@cricket/engine/inplay-lines.js";
 
 test("a fixture's other live markets, either way round, and none for another match", () => {
   const out = liveMerge(prematch(), inplayDoc(), resolveRahim);
-  assert.deepEqual(liveRows(out, { a: "West Indies", b: "Bangladesh" }).map((x) => x.market), ["Litton Das innings runs", "Towhid Hridoy innings runs", "Runs in First 20 Overs", "Method of Dismissal 6-Way"]);
+  assert.deepEqual(liveRows(out, { a: "West Indies", b: "Bangladesh" }).map((x) => x.market), ["Runs in First 20 Overs"]);
   assert.deepEqual(liveRows(out, { a: "India", b: "Australia" }), []);
   assert.deepEqual(liveRows(prematch(), { a: "West Indies", b: "Bangladesh" }), []);
   assert.deepEqual(liveRows(out, {}), []);
@@ -249,7 +248,7 @@ test("a live line records where it first stood when there was no pre-match marke
 test("the merged data says which live player lines it holds and the minute, so a cache keyed on the file's timestamp is not reused", () => {
   const at = (iso) => ({ asOf: iso, matches: inplayDoc().matches });
   const a = liveMerge(prematch(), at("2026-11-09T09:30:10.000Z"), resolveRahim), b = liveMerge(prematch(), at("2026-11-09T09:30:50.000Z"), resolveRahim), c = liveMerge(prematch(), at("2026-11-09T09:31:05.000Z"), resolveRahim);
-  assert.equal(a.live_sig, "p-rahim|runs|0|49.5@" + Math.floor(Date.parse("2026-11-09T09:30:00Z") / 60000)); // only the unpriced 50+ milestone
+  assert.equal(a.live_sig, "p-rahim|runs|0|33.5,p-rahim|runs|0|43.5,p-rahim|runs|0|49.5@" + Math.floor(Date.parse("2026-11-09T09:30:00Z") / 60000));
   assert.equal(a.live_sig, b.live_sig); // the same minute: one scoring
   assert.notEqual(a.live_sig, c.live_sig); // the next minute: scored again
   assert.equal(liveMerge(prematch(), { asOf: "2026-11-09T09:30:00Z", matches: [] }, resolveRahim).live_sig, undefined); // nothing live: the plain data
@@ -326,10 +325,10 @@ test("a linked batter's milestone is a live line in his props (replacing the ear
   // 50 was priced pre-match: no live 49.5; 100 was not: live 99.5 shows; pre-match 25.5 / 49.5 stay
   assert.deepEqual(rahim.map((l) => [l.line, l.books[0].over, l.books[0].under, l.books[0].live]).sort((a, b) => a[0] - b[0]), [[25.5, 1.8, 1.9, undefined], [49.5, 3, null, undefined], [99.5, 5, null, true]]);
   assert.equal(out.lines.filter((l) => l.pid !== "p-rahim" && l.pid !== "p-other").length, 0); // the unlinked batter has no row
-  assert.deepEqual(liveRows(out, { a: "Bangladesh", b: "West Indies" }).map((x) => x.market), ["To Score a Century", "Method of Dismissal"]); // the one with an unlinked batter, and the dismissal; the linked 50+ is only in props
+  assert.deepEqual(liveRows(out, { a: "Bangladesh", b: "West Indies" }).map((x) => x.market), ["To Score a Century"]);
 });
 
-test("a Test's live batter line is his side's current innings: only an innings with no pre-match runs gets a live row", () => {
+test("a Test's live batter line follows his side's current innings alongside pre-match rows", () => {
   const doc = prematch();
   const base = { player: "Mushfiqur Rahim", team: "Bangladesh", fmt: "Test", stat: "runs", match: "Bangladesh vs West Indies", competition: "2nd Test", start_utc: "2026-11-05T03:00:00Z", pid: "p-rahim" };
   doc.lines = doc.lines.filter((l) => l.pid !== "p-rahim"); // start from his lines only
@@ -342,27 +341,26 @@ test("a Test's live batter line is his side's current innings: only an innings w
     { kind: "pick", market: "M Rahim To Score 100+ Runs", outcomes: [{ label: "Yes", price: 3 }] },
   ] }] };
   const first = liveMerge(doc, inplay, resolveRahim, [], () => 1).lines.filter((l) => l.pid === "p-rahim");
-  // 1st innings was priced: no live O/U; 100+ was not: live milestone shows
-  assert.deepEqual(first.map((l) => [l.line, l.inn || 0, !!l.books[0].live]).sort((a, b) => a[0] - b[0]), [[31.5, 1, false], [69.5, 0, false], [99.5, 1, true]]);
+  assert.deepEqual(first.map((l) => [l.line, l.inn || 0, !!l.books[0].live]).sort((a, b) => a[0] - b[0]), [[31.5, 1, false], [69.5, 0, false], [95.5, 1, true], [99.5, 1, true]]);
   const second = liveMerge(doc, inplay, resolveRahim, [], () => 2).lines.filter((l) => l.pid === "p-rahim");
   assert.deepEqual(second.map((l) => [l.line, l.inn || 0, !!l.books[0].live]).sort((a, b) => a[0] - b[0] || (a[1] || 0) - (b[1] || 0)), [[31.5, 1, false], [69.5, 0, false], [95.5, 2, true], [99.5, 2, true]]); // 2nd innings had no pre-match runs
   assert.equal(second.find((l) => l.line === 95.5).books[0].opened, undefined);
-  const plain = liveMerge(doc, inplay, resolveRahim).lines.filter((l) => l.pid === "p-rahim"); // no innOf: scope 0 has the match total, so no live O/U
-  assert.ok(!plain.some((l) => l.line === 95.5));
+  const plain = liveMerge(doc, inplay, resolveRahim).lines.filter((l) => l.pid === "p-rahim");
+  assert.ok(plain.some((l) => l.line === 95.5 && !l.inn && l.books[0].live));
   assert.ok(plain.some((l) => l.line === 99.5 && !l.inn && l.books[0].live));
 });
 
-test("a batter with pre-match runs keeps those rows only; with no pre-match runs in that scope the live line shows at once", () => {
+test("live player runs show alongside pre-match lines whatever the current score", () => {
   const doc = prematch();
   const base = { player: "Mushfiqur Rahim", team: "Bangladesh", fmt: "Test", stat: "runs", match: "Bangladesh vs West Indies", competition: "2nd Test", start_utc: "2026-11-05T03:00:00Z", pid: "p-rahim", inn: 1 };
   doc.lines = doc.lines.filter((l) => l.pid !== "p-rahim");
   doc.lines.push({ ...base, line: 31.5, books: [{ source: "bet365", kind: "bookmaker", over: 1.85, under: 1.85 }] }, { ...base, line: 41.5, books: [{ source: "bet365", kind: "bookmaker", over: 2.4, under: 1.5 }] });
   const inplay = { matches: [{ home: "Bangladesh", away: "West Indies", lines: [{ kind: "player_runs", player: "M Rahim", line: 95.5, over: 1.83, under: 1.83 }] }] };
   const runs = (r) => liveMerge(doc, inplay, resolveRahim, [], () => 1, () => r).lines.filter((l) => l.pid === "p-rahim").map((l) => [l.line, !!l.books[0].live]).sort((a, b) => a[0] - b[0]);
-  assert.deepEqual(runs(20), [[31.5, false], [41.5, false]]); // pre-match market exists: never add the live line, whatever the score
-  assert.deepEqual(runs(95), [[31.5, false], [41.5, false]]);
-  assert.deepEqual(runs(null), [[31.5, false], [41.5, false]]);
-  assert.deepEqual(liveMerge(doc, inplay, resolveRahim, [], () => 1).lines.filter((l) => l.pid === "p-rahim").map((l) => l.line), [31.5, 41.5]); // no scorer: still pre-match only
+  assert.deepEqual(runs(20), [[31.5, false], [41.5, false], [95.5, true]]);
+  assert.deepEqual(runs(95), [[31.5, false], [41.5, false], [95.5, true]]);
+  assert.deepEqual(runs(null), [[31.5, false], [41.5, false], [95.5, true]]);
+  assert.deepEqual(liveMerge(doc, inplay, resolveRahim, [], () => 1).lines.filter((l) => l.pid === "p-rahim").map((l) => l.line), [31.5, 41.5, 95.5]);
   const second = liveMerge(doc, inplay, resolveRahim, [], () => 2, () => 3).lines.filter((l) => l.pid === "p-rahim").map((l) => [l.line, l.inn, !!l.books[0].live]); // 2nd innings: nothing pre-match in that scope
   assert.deepEqual(second.sort((a, b) => a[0] - b[0] || (a[1] || 0) - (b[1] || 0)), [[31.5, 1, false], [41.5, 1, false], [95.5, 2, true]]);
 });
@@ -387,7 +385,7 @@ test("the same rule for a side's innings total and a batter's milestone: show li
   assert.deepEqual(ml(at(0, 50)), [[49.5, false], [99.5, true]]); // past 49.5 still does not add a live 49.5
 });
 
-test("a batter or side with no pre-match line gets its first live line as where it opened; a pre-match market keeps the live line off the table", () => {
+test("live player runs and new team totals retain their first live threshold", () => {
   const doc = prematch();
   doc.lines = doc.lines.filter((l) => l.pid !== "p-rahim");
   const feed = (line, over = 1.85, under = 1.85) => [{ home: "Bangladesh", away: "West Indies", lines: [
@@ -405,9 +403,8 @@ test("a batter or side with no pre-match line gets its first live line as where 
   assert.equal(live.line, 33.5);
   assert.equal(live.books[0].opened, 24.5); // no pre-match line: opened is the first live line
   assert.equal(out.fancy.find((f) => f.key === "team_total_runs" && f.live && f.inn === 2).opened, 98);
-  // pre-match runs market exists: no live batter row at all
   const withPre = prematch();
-  assert.equal(liveMerge(withPre, { matches: s.matches }, resolveRahim, [], () => 0, () => 99).lines.find((l) => l.pid === "p-rahim" && l.books[0].live), undefined);
+  assert.equal(liveMerge(withPre, { matches: s.matches }, resolveRahim, [], () => 0, () => 99).lines.find((l) => l.pid === "p-rahim" && l.books[0].live)?.books[0].opened, 24.5);
 });
 
 test("the first line is the one nearest evens when several are listed at once, a row that is not a batter's or side's innings is left alone, and a line not listed for a while is forgotten", () => {
@@ -446,11 +443,11 @@ test("named single-over and fall-of-wicket runs stay on the correct team and inn
 import { liveMarketSide, shownLive } from "@cricket/engine/inplay-lines.js";
 import { liveOnScope } from "@cricket/engine/fancy-edge.js";
 
-test("every other in-play market is listed; match winner and single balls are not", () => {
+test("generic markets stay visible except match winners, single balls and non-binary dismissals", () => {
   const ou = (market) => ({ kind: "ou", market, line: 5.5, over: 1.9, under: 1.8 });
-  for (const m of ["Pakistan U19 5th wkt Pship Boundaries", "Huzaifa Ahsan Boundaries", "Pakistan U19 5th wkt Caught Out", "1st Over, Pakistan U19 - Wicket"]) assert.equal(shownLive(ou(m)), true, m);
-  for (const m of ["Match Winner", "Run 34.3 Ball", "Next Ball", "Over 12 Delivery 3"]) assert.equal(shownLive(ou(m)), false, m);
-  assert.equal(shownLive({ kind: "pick", market: "Method of Dismissal", outcomes: [{ label: "Caught", price: 2 }] }), true);
+  for (const m of ["Pakistan U19 5th wkt Pship Boundaries", "Huzaifa Ahsan Boundaries", "1st Over, Pakistan U19 - Wicket"]) assert.equal(shownLive(ou(m)), true, m);
+  for (const m of ["Match Winner", "Run 34.3 Ball", "Next Ball", "Over 12 Delivery 3", "Pakistan U19 5th wkt Caught Out"]) assert.equal(shownLive(ou(m)), false, m);
+  assert.equal(shownLive({ kind: "pick", market: "Method of Dismissal", outcomes: [{ label: "Caught", price: 2 }] }), false);
   assert.equal(shownLive({ kind: "pick", market: "Method of Dismissal", outcomes: [] }), false);
 });
 
@@ -470,7 +467,7 @@ test("a market that names one side goes on that side's chip", () => {
   assert.equal(liveOnScope("Huzaifa Ahsan Boundaries", sides, null, null), true);
 });
 
-import { unlinkedBatters } from "@cricket/engine/inplay-lines.js";
+import { livePropRows, savedRows } from "@cricket/engine/inplay-lines.js";
 
 test("a batter in play whom no player of ours matches is listed for the Props tab, once per name and line", () => {
   const doc = { lines: [], fancy: [] };
@@ -481,7 +478,7 @@ test("a batter in play whom no player of ours matches is listed for the Props ta
   ] }] };
   const fixture = { a: "Pakistan U19", b: "England U19", start: "2026-12-05T04:00Z", fmt: "ODI" };
   const out = liveMerge(doc, inplay, () => null, [fixture]);
-  assert.deepEqual(unlinkedBatters(out, fixture).map((m) => [m.market, m.player, m.line]), [["Huzaifa Ahsan innings runs", "Huzaifa Ahsan", 98.5]]);
+  assert.deepEqual(livePropRows(out, fixture).map((m) => [m.market, m.player, m.line]), [["Huzaifa Ahsan innings runs", "Huzaifa Ahsan", 98.5]]);
 });
 
 import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
@@ -510,4 +507,38 @@ test("a scraped line stays, marked held, while books have it suspended, and give
   const doc = liveMerge({ lines: [], fancy: [] }, { matches: rain }, () => ({ pid: "p1", name: "Hasnain Abbas Dar", team: "Pakistan U19" }), [{ a: "Pakistan U19", b: "England U19", start: t0, fmt: "ODI" }]);
   assert.equal(isHeld(doc.lines[0].books), true);
   assert.equal(doc.live[0].markets[0].held, true);
+});
+
+test("player balls and boundaries go to Props while team markets and quoted binary catches stay on their own scope", () => {
+  const fixture = { a: "South Africa A", b: "England A", start: "2026-12-06T08:00Z", fmt: "ODI" };
+  const ou = (market, line, over, under) => ({ kind: "ou", market, line, over, under, book: "BookA" });
+  const pick = (market, prices) => ({ kind: "pick", market, outcomes: prices.map(([label, price]) => ({ label, price })) });
+  const lines = [
+    ou("M Litheko Balls", 74.5, 1.9, null),
+    ou("C Esterhuizen Boundaries", 10.5, 2, null),
+    ou("C Esterhuizen Boundaries", 9.5, null, 2),
+    ou("South Africa A 1st wkt Pship Boundaries", 4.5, 1.9, 1.9),
+    ou("England A 2nd wkt Caught Out", 0.5, 1.4, 2.667),
+    pick("Modiri Litheko Dismissal Method", [["Fielder Catch", 1.8], ["Keeper Catch", 6], ["Bowled", 4.5]]),
+    pick("South Africa A 1st Dismissal Method 6-Way", [["Caught", 1.4], ["Bowled", 4.5], ["LBW", 6]]),
+    pick("South Africa A 1st Dismissal Method 2-Way", [["Caught", 1.4], ["Not Caught", 2.667]]),
+  ];
+  const merged = liveMerge({ lines: [], fancy: [] }, { matches: [{ home: fixture.a, away: fixture.b, lines }] }, null, [fixture]);
+  assert.deepEqual(livePropRows(merged, fixture).map((l) => [l.player, l.stat, l.line, l.over, l.under]), [
+    ["M Litheko", "balls", 74.5, 1.9, null],
+    ["C Esterhuizen", "boundaries", 10.5, 2, null],
+    ["C Esterhuizen", "boundaries", 9.5, null, 2],
+  ]);
+  assert.deepEqual(livePropRows(merged, fixture, "balls").map((l) => l.line), [74.5]);
+  assert.deepEqual(livePropRows(merged, { ...fixture, start: "2026-12-07T08:00Z" }), []);
+  const fancy = liveRows(merged, fixture);
+  assert.deepEqual(fancy.map((l) => l.market), ["South Africa A 1st wkt Pship Boundaries", "England A 2nd Wicket Caught", "South Africa A 1st Wicket Caught"]);
+  for (const row of fancy.slice(1)) {
+    assert.deepEqual(row.outcomes, [{ label: "Yes", price: 1.4 }, { label: "No", price: 2.667 }]);
+  }
+  const sides = [fixture.a, fixture.b];
+  assert.equal(savedRows({ lines }, sides, "props").length, 3);
+  assert.equal(savedRows({ lines }, sides, "fancy").length, 3);
+  assert.equal(savedRows({ lines }, sides, "fancy").filter((r) => /Caught$/.test(r.label)).length, 2);
+  assert.ok(savedRows({ lines }).every((r) => !/Dismissal Method/i.test(r.label)));
 });

@@ -953,3 +953,6 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 ### 2026-12-06 · Live strip (app)
 
 `LiveStrip` sits above the dock on every tab while a scheduled match is in play: both scores, `+N` for other live matches, a tap opens the match. Model `liveStrip()` (tested) picks the first live match the schedule lists. Glass on iOS 26, `card` surface elsewhere.
+### 2026-12-06 · Match odds graph: Tips card shape and touch reading
+
+`MoveChart` is now the Tips units card (`TipsHero` / `PnlCurve` shape): rounded `ring-hairline` card, caption, the figure big above a full-width curve, and for two lines the Tips stat row (label caps over a metric figure). Touch or hover reads any moment (cursor, a dot on each line, the figures and the time of that moment; the latest when not touching). The side switch and the session / run line picker are `PillGroup` chips inside the card. The section headings and the favourite-changed note are gone.
