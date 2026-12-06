@@ -627,7 +627,7 @@ export function DesignSystemPage() {
             <OddsStrip markets={{ fav: { abbr: "NAM" }, match: { back: 1.48, lay: 1.5 }, session: { a: "52", b: "53" }, session_overs: "6", lambi: { a: "341", b: "343" }, lambi_overs: "50" }} />
             <div className="grid gap-snug border-t border-hairline px-gutter py-snug sm:grid-cols-2">
               <OddsGraph teams={[{ name: "Italy", abbr: "ITA" }, { name: "Namibia", abbr: "NAM" }]} fallback={["Italy", "Namibia"]} points={[{ t: 0, back: 1.52, lay: 1.54, fav: "NAM" }, { t: 6e5, back: 1.5, lay: 1.52, fav: "NAM" }, { t: 12e5, back: 1.46, lay: 1.48, fav: "NAM" }, { t: 18e5, back: 1.48, lay: 1.5, fav: "NAM" }]} />
-              <MoveChart label="Session movement" decimals={0} series={[
+              <MoveChart label="Session movement" title="Session 6 ov" decimals={0} series={[
                 { id: "low", label: "Lay", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
                 { id: "high", label: "Back", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
               ]} />

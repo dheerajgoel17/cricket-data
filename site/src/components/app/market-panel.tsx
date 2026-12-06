@@ -1,12 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState } from "react";
+import { useMemo, useState, type PointerEvent, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "motion/react";
 import { marketQuery } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { favIndex as favIndexOf, sideSeries } from "@cricket/engine/market-series.js";
 import { PillGroup } from "./pill-group";
-import { PillTabs } from "./pill-tabs";
 
 type Pt = { t: number; y: number };
 export type MoveSeries = { id: string; label: string; tone: "back" | "lay" | "low" | "high"; points: Pt[] };
@@ -21,12 +20,18 @@ export function stepPath(points: Pt[], x: (t: number) => number, y: (v: number) 
   return `${d}H${x(Math.max(end, points[points.length - 1].t)).toFixed(1)}`;
 }
 
+/** The price at time `t`: a step holds until the next change, so it is the last point at or before `t` (the first when `t` is before it). */
+export const valueAt = (points: Pt[], t: number) => (points.filter((p) => p.t <= t).at(-1) ?? points[0]).y;
+const clock = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+
 /**
- * A step graph of one or more series against time (match odds, a session or run line), drawn like the Tips page's units curve: no axes, a dashed line at each end of the range, a line that reveals left to right, the figures
- * in text above and below (never inside the stretched drawing). No smoothing and no invented point: a change is a point.
+ * A step graph of one or more series against time (match odds, a session or run line) in the Tips units card: caption, the figure big above the curve, the curve (no axes, dashed lines at the top and bottom of
+ * the range, reveals left to right), and for two lines a Tips-style stat row. Touch or hover reads any moment: a cursor, a dot on each line, the figures and the time of that moment (the latest when not touching).
+ * No smoothing and no invented point: a change is a point.
  */
-export function MoveChart({ series, decimals = 2, label }: { series: MoveSeries[]; decimals?: number; label: string }) {
+export function MoveChart({ series, decimals = 2, label, title, controls }: { series: MoveSeries[]; decimals?: number; label: string; title?: string; controls?: ReactNode }) {
   const calm = useReducedMotion();
+  const [at, setAt] = useState<number | null>(null);
   const all = series.flatMap((s) => s.points);
   if (!all.length) return null;
   const t0 = Math.min(...all.map((p) => p.t)), t1 = Math.max(...all.map((p) => p.t));
@@ -36,20 +41,49 @@ export function MoveChart({ series, decimals = 2, label }: { series: MoveSeries[
   const y = (v: number) => 36 - ((v - lo0) / span) * 32;
   const fmt = (v: number) => v.toFixed(decimals);
   const summary = series.map((s) => `${s.label} ${fmt(s.points[0].y)} to ${fmt(s.points.at(-1)!.y)}`).join(", ");
+  const when = at ?? t1, shown = (s: MoveSeries) => (at == null ? s.points.at(-1)!.y : valueAt(s.points, at));
+  const read = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (r.width) setAt(t0 + Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (t1 - t0));
+  };
   return (
-    <figure className="flex flex-col gap-tight" aria-label={label}>
-      <motion.svg key={`${all.length}:${t1}:${series.map((s) => s.id).join()}`} viewBox="0 0 100 40" preserveAspectRatio="none" className="h-28 w-full" role="img" aria-label={`${label}: ${summary}`}
-        initial={calm ? false : { clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-        {[lo0, hi0].map((v, i) => <line key={i} x1="0" x2="100" y1={y(v)} y2={y(v)} stroke="currentColor" strokeOpacity="0.3" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />)}
-        {series.map((s) => (
-          <g key={s.id} className={TONE[s.tone]}>
-            <path d={stepPath(s.points, x, y, t1)} fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-          </g>
-        ))}
-      </motion.svg>
-      {series.length > 1 ? <figcaption className="flex flex-wrap items-center gap-x-snug gap-y-hair text-footnote text-muted-foreground">
-        {series.map((s) => <span key={s.id} className="inline-flex items-center gap-tight"><span aria-hidden className={cn("h-0.5 w-3 rounded-full bg-current", TONE[s.tone])} />{s.label} <span className={cn("num-cond font-emphasis", TONE[s.tone])}>{fmt(s.points.at(-1)!.y)}</span></span>)}
-      </figcaption> : null}
+    <figure className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline" aria-label={label}>
+      {controls ? <div className="pt-inset">{controls}</div> : null}
+      <header className="flex flex-col gap-hair px-inset pt-inset">
+        <div className="flex items-baseline justify-between gap-snug">
+          <p className="label-cap truncate text-caption font-copy text-muted-foreground">{title}</p>
+          <p className="shrink-0 text-caption tabular-nums text-muted-foreground">{at == null ? `Now · ${clock(t1)}` : clock(when)}</p>
+        </div>
+        {series.length === 1 ? <p className={cn("num-cond text-display font-emphasis", TONE[series[0].tone])}>{fmt(shown(series[0]))}</p> : null}
+      </header>
+      <div className="relative mx-inset mt-snug touch-pan-y select-none" onPointerMove={read} onPointerDown={read} onPointerLeave={() => setAt(null)} onPointerUp={(e) => e.pointerType !== "mouse" && setAt(null)} onPointerCancel={() => setAt(null)}>
+        <motion.svg key={`${all.length}:${t1}:${series.map((s) => s.id).join()}`} viewBox="0 0 100 40" preserveAspectRatio="none" className="h-24 w-full" role="img" aria-label={`${label}: ${summary}`}
+          initial={calm ? false : { clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
+          {[lo0, hi0].map((v, i) => <line key={i} x1="0" x2="100" y1={y(v)} y2={y(v)} stroke="currentColor" strokeOpacity="0.3" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />)}
+          {series.map((s) => (
+            <g key={s.id} className={TONE[s.tone]}>
+              <path d={stepPath(s.points, x, y, t1)} fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            </g>
+          ))}
+        </motion.svg>
+        {at != null ? (
+          <div aria-hidden className="pointer-events-none absolute inset-y-0" style={{ left: `${x(at)}%` }}>
+            <span className="absolute inset-y-0 -ml-px w-px bg-foreground/40" />
+            {series.map((s) => <span key={s.id} className={cn("absolute -ml-1 -mt-1 size-2 rounded-full bg-current", TONE[s.tone])} style={{ top: `${(y(valueAt(s.points, at)) / 40) * 100}%` }} />)}
+          </div>
+        ) : null}
+      </div>
+      <div className="h-2" aria-hidden />
+      {series.length > 1 ? (
+        <dl className="grid divide-x divide-hairline border-t border-hairline py-snug" style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}>
+          {series.map((s) => (
+            <div key={s.id} className="flex min-w-0 flex-col gap-hair px-inset">
+              <dt className="label-cap truncate text-caption font-copy text-muted-foreground">{s.label}</dt>
+              <dd className={cn("num-cond text-metric font-emphasis", TONE[s.tone])}>{fmt(shown(s))}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
     </figure>
   );
 }
@@ -84,20 +118,16 @@ export function OddsGraph({ points, teams, fallback }: { points: any[]; teams: a
   const sides = useMemo(() => sideSeries(points, teams), [points, teams]);
   const names: [string, string] = [teams[0]?.abbr || teams[0]?.name || fallback[0], teams[1]?.abbr || teams[1]?.name || fallback[1]];
   const [pick, setPick] = useState("");
-  if (!sides) return <MoveChart label="Match odds movement" series={[{ id: "back", label: "Back", tone: "back", points: points.map((p) => ({ t: p.t, y: p.back })) }]} />;
+  if (!sides) return <MoveChart title="Back odds" label="Match odds movement" series={[{ id: "back", label: "Back", tone: "back", points: points.map((p) => ({ t: p.t, y: p.back })) }]} />;
   const tabs: [string, string][] = [["a", names[0]], ["b", names[1]], ["both", "Both"]];
   const lastFav = [...points].reverse().map((p) => p.fav).find(Boolean);
   const home = favIndexOf(lastFav, teams) === 1 ? "b" : "a";
   const view = tabs.some(([id]) => id === pick) ? pick : home;
   const back = (k: "a" | "b", i: number, tone: MoveSeries["tone"]): MoveSeries => ({ id: `${k}-back`, label: names[i], tone, points: sides[k].map((p: any) => ({ t: p.t, y: p.back })) });
   const series: MoveSeries[] = view === "both" ? [back("a", 0, "back"), back("b", 1, "high")] : [view === "a" ? back("a", 0, "back") : back("b", 1, "back")];
-  const now = view === "both" ? null : series[0].points.at(-1)!.y;
   return (
-    <div className="flex flex-col gap-snug">
-      <PillGroup chips label="Side" items={tabs} value={view} onChange={setPick} layoutId="market-odds-side" />
-      {now != null ? <p className="num-cond text-display font-emphasis text-primary">{now.toFixed(2)}</p> : null}
-      <MoveChart series={series} label={`Match odds movement, ${view === "both" ? "both sides back" : `${series[0].label} back`}`} />
-    </div>
+    <MoveChart series={series} title={view === "both" ? "Back odds" : `${series[0].label} · back odds`} label={`Match odds movement, ${view === "both" ? "both sides back" : `${series[0].label} back`}`}
+      controls={<PillGroup chips className="px-inset" label="Side" items={tabs} value={view} onChange={setPick} layoutId="market-odds-side" />} />
   );
 }
 
@@ -123,21 +153,14 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   const hasOdds = (data?.match || []).length > 0;
   const now = match?.markets || null;
   if (!hasOdds && !lines.length && !now) return null;
-  const favs = [...new Set((data?.match || []).map((p: any) => p.fav).filter(Boolean))] as string[];
   return (
     <section aria-label="Match odds and line movement" className="flex flex-col border-t border-hairline bg-card">
       <OddsStrip markets={now} />
-      {hasOdds ? (
-        <div className="flex flex-col gap-snug border-t border-hairline px-gutter py-snug">
-          <div className="flex items-baseline justify-between gap-snug"><h3 className="label-cap text-callout font-emphasis">Match odds</h3><span className="text-footnote text-muted-foreground">{favs.length > 1 ? `Favourite changed: ${favs.join(" → ")}` : favs[0] || ""}</span></div>
-          <OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} />
-        </div>
-      ) : null}
+      {hasOdds ? <div className="border-t border-hairline px-gutter py-snug"><OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} /></div> : null}
       {chosen ? (
-        <div className="flex flex-col gap-snug border-t border-hairline px-gutter py-snug">
-          <h3 className="label-cap text-callout font-emphasis">Line movement</h3>
-          {lines.length > 1 ? <PillTabs tabs={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} layoutId="market-lines" scrollable /> : <span className="text-footnote text-muted-foreground">{chosen.name}</span>}
-          <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} label={`${chosen.name} movement`} />
+        <div className="border-t border-hairline px-gutter py-snug">
+          <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
+            controls={lines.length > 1 ? <PillGroup chips className="px-inset" label="Line" items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} layoutId="market-lines" /> : undefined} />
         </div>
       ) : null}
     </section>

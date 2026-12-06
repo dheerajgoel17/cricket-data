@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MoveChart, OddsGraph, OddsStrip, stepPath } from "./market-panel";
+import { MoveChart, OddsGraph, OddsStrip, stepPath, valueAt } from "./market-panel";
 
 Element.prototype.scrollTo = () => {}; // jsdom has none; the chip row scrolls its active chip into view
 
@@ -37,5 +37,19 @@ describe("market panel", () => {
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, NAM back: NAM 3.00 to 5.00");
     fireEvent.click(screen.getByRole("radio", { name: "Both" }));
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, both sides back: ITA 1.48 to 1.20, NAM 3.00 to 5.00");
+  });
+  it("reads the price at any moment: a step holds until the next change", () => {
+    const pts = [{ t: 0, y: 1.5 }, { t: 10, y: 1.4 }, { t: 20, y: 1.45 }];
+    expect([valueAt(pts, -5), valueAt(pts, 0), valueAt(pts, 9), valueAt(pts, 10), valueAt(pts, 99)]).toEqual([1.5, 1.5, 1.5, 1.4, 1.45]);
+  });
+  it("shows the latest as the big figure and the touched moment's price while pointing", () => {
+    const { container } = render(<MoveChart title="NAM · back odds" label="x" series={[{ id: "b", label: "NAM", tone: "back", points: [{ t: 0, y: 1.5 }, { t: 100, y: 1.4 }] }]} />);
+    expect(screen.getByText("1.40")).toBeTruthy();
+    const area = container.querySelector(".touch-pan-y") as HTMLElement;
+    area.getBoundingClientRect = () => ({ left: 0, width: 100, top: 0, height: 10, right: 100, bottom: 10, x: 0, y: 0, toJSON: () => ({}) });
+    fireEvent.pointerMove(area, { clientX: 20 });
+    expect(screen.getByText("1.50")).toBeTruthy();
+    fireEvent.pointerLeave(area);
+    expect(screen.getByText("1.40")).toBeTruthy();
   });
 });
