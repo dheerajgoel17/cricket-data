@@ -293,6 +293,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
             return _clean(json.loads(content), ids, sides)
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
             _STATE["errors"] += 1
+            _STATE.setdefault("errors_by", {})[name] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}"
             _STATE["last_error"] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}{_reason(exc) or _shape(exc)}"  # never the key or the post
             code = getattr(exc, "code", 0)
             if code in (400, 401, 403, 404):  # the key or the request is wrong: asking again cannot help
@@ -434,6 +435,7 @@ def _evaluate() -> int:
     for scenario in json.loads(GOLDEN.read_text(encoding="utf-8"))["scenarios"]:
         _STATE["history"], _STATE["entries"] = {}, {}
         for case in scenario["posts"]:
+            _STATE["errors_by"] = {}
             a, b = read(case["text"], scenario["name"], fixtures=scenario.get("fixtures"))
             rules = rules_intent(case["text"])
             state, why = verdict(rules, a, b, case.get("parent", ""))
@@ -445,7 +447,7 @@ def _evaluate() -> int:
                 if got != sorted(tuple(x) for x in case["plays"]):
                     print(f"     plays: want {case['plays']} got {got}")
             wrong += not ok
-            print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and (m['intent'] + (':' + m['closes'] if m['closes'] else '')) for m in (a, b)]} entries={[e['id'] for e in _STATE['entries'].get(scenario['name'], [])]} -> {state} ({why}){' ' + _STATE.get('last_error', '') if state == 'unverified' else ''}")
+            print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and (m['intent'] + (':' + m['closes'] if m['closes'] else '')) for m in (a, b)]} entries={[e['id'] for e in _STATE['entries'].get(scenario['name'], [])]} -> {state} ({why}){' ' + '; '.join(_STATE.get('errors_by', {}).values()) if state == 'unverified' else ''}")
             _STATE["history"].setdefault(scenario["name"], []).append(case["text"])
             if state == "accept" and a and a["intent"] in CLOSING and a.get("closes"):
                 _STATE["entries"][scenario["name"]] = [e for e in _STATE["entries"].get(scenario["name"], []) if e["id"] != a["closes"]]
