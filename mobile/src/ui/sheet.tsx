@@ -4,8 +4,14 @@ import { RoundButton } from "@/ui/round-button";
 import { Text } from "@/ui/text";
 import type { ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
+import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { shouldCloseSheet } from "@/ui/sheet-rule";
 import { color, icon, radius, space, t, tint, type } from "@/ui/tokens";
+
+/** Height of the invisible drag zone along the top edge of the panel (the grabber's place); the content below keeps its own scrolling. */
+const DRAG_ZONE = 32;
 
 /** The dimmed backdrop behind a sheet; pressing it closes the sheet. */
 export function SheetBackdrop({ onClose, label = "Close" }: { onClose: () => void; label?: string }) {
@@ -23,12 +29,25 @@ export function Grabber({ style }: { style?: StyleProp<ViewStyle> }) {
  */
 export function Sheet({ visible, onClose, label = "Close", full, style, children }: { visible: boolean; onClose: () => void; label?: string; full?: boolean; style?: StyleProp<ViewStyle>; children: ReactNode }) {
   const insets = useSafeAreaInsets();
+  const drag = useSharedValue(0);
+  const pan = Gesture.Pan()
+    .activeOffsetY(8)
+    .failOffsetX([-24, 24])
+    .onUpdate((e) => { drag.set(Math.max(0, e.translationY)); })
+    .onEnd((e) => {
+      if (shouldCloseSheet(e.translationY, e.velocityY)) runOnJS(onClose)();
+      drag.set(withTiming(0, { duration: 180 }));
+    });
+  const lift = useAnimatedStyle(() => ({ transform: [{ translateY: drag.get() }] }));
   return (
     <Modal visible={visible} animationType="slide" transparent statusBarTranslucent navigationBarTranslucent onRequestClose={onClose}>
-      <SheetBackdrop onClose={onClose} label={label} />
-      <View style={[styles.panel, full ? styles.full : styles.bottom, { paddingBottom: Math.max(insets.bottom, space.stack) }, style]} accessibilityViewIsModal>
-        {children}
-      </View>
+      <GestureHandlerRootView style={StyleSheet.absoluteFill}>
+        <SheetBackdrop onClose={onClose} label={label} />
+        <Animated.View style={[styles.panel, full ? styles.full : styles.bottom, { paddingBottom: Math.max(insets.bottom, space.stack) }, style, lift]} accessibilityViewIsModal>
+          {children}
+          <GestureDetector gesture={pan}><View style={styles.dragZone} /></GestureDetector>
+        </Animated.View>
+      </GestureHandlerRootView>
     </Modal>
   );
 }
@@ -64,6 +83,7 @@ const styles = StyleSheet.create({
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: color.scrim },
   grabber: { alignSelf: "center", width: 40, height: 5, borderRadius: 3, backgroundColor: tint.white(0.25), marginBottom: space.stack },
   panel: { position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: color.background, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, paddingHorizontal: space.gutter, paddingTop: space.stack, gap: space.snug },
+  dragZone: { position: "absolute", top: 0, left: 0, right: 0, height: DRAG_ZONE },
   bottom: {},
   full: { top: 48, paddingHorizontal: 0, paddingTop: 0, gap: 0 },
 });

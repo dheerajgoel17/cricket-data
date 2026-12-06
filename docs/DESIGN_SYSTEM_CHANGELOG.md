@@ -15,6 +15,10 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-06 — Sheet: drag down to close (app)
+- **Path:** `mobile/src/ui/sheet.tsx`, `mobile/src/ui/sheet-rule.ts` (new, pure rule + test).
+- **Change:** the one `Sheet` follows a downward drag on an invisible 32 pt zone along its top edge and closes on a pull past 96 pt or a quick downward flick, otherwise it springs back. No visual change: same panel, radius, backdrop and slide-in; the content below the zone keeps its own scrolling. Every sheet (filters, More, pickers, sign-in) gets it with no caller change.
+
 ### 2026-12-06 — Glass surface (iOS 26) for the dock and round buttons
 - **Path:** `mobile/src/ui/glass.tsx` (new), `mobile/src/components/tab-bar.tsx`, `mobile/src/ui/round-button.tsx`, `mobile/package.json` (`expo-glass-effect`).
 - **Change:** `Glass`, `GlassFill` and `useGlass` draw the system's Liquid Glass on iOS 26 through `expo-glass-effect` (the OS compositor, no JS or GPU cost of ours). The floating dock surface morphs as a glass pill and `RoundButton` takes a glass fill. Android, iOS before 26, a build without the native module and the Reduce Transparency setting keep the existing solid tinted surface. The module is required in a `try`, so an over-the-air update cannot crash an older binary. A test fails if any other file imports `expo-glass-effect`.
