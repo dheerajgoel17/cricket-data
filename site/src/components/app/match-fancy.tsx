@@ -39,7 +39,7 @@ import { AnimatedHeight } from "./animated-height";
 import { AnimatedNumber } from "./animated-number";
 import { PlayerBadge, TeamBadge } from "./badges";
 import { TeamSpot } from "./live-spot";
-import { LiveMarketRow } from "./live-markets";
+import { liveFancyRow } from "./live-markets";
 import { inPlayFirst, liveRows } from "@cricket/engine/inplay-lines.js";
 import { ValueBars } from "./mini-bars";
 import { FancyLines } from "./fancy-lines";
@@ -219,6 +219,8 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     () => liveScored.filter(({ m, r }) => liveOnScope(m.market, [fx.a, fx.b], scope < 0 ? null : team?.[0] ?? null, r?.team)).sort((x, y) => Number(!!y.r) - Number(!!x.r)),
     [liveScored, scope, team, fx.a, fx.b],
   );
+  // one table: the in-play-only markets first, then the scored rows (in-play ones leading), then the pre-match rows; the column header sits once above all of them
+  const tableRows = useMemo(() => shownLive.map(({ m, r }, i) => liveFancyRow(m, r, [fx.a, fx.b], teams, isMultiDay(fx.fmt), i)).concat(listRows), [shownLive, listRows, teams, fx.a, fx.b, fx.fmt]);
   /** Keep the meter on `at` when that line is still priced after a scope/market switch; else fall back to the bookie main. */
   const lineOn = (fmId: string, sc: number, at: number) => {
     const { key: k, inn: i } = parseFm(fmId);
@@ -349,20 +351,12 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
           {mode === "list" && (listRows.length > 0 || shownLive.length > 0) && (
             <section className="flex flex-col gap-snug" aria-label="Bookmaker lines">
               {/* in-play lines first (docs/SITE.md, "In-play lines first"): the in-play-only markets, then the scored rows with in-play ones leading, then the pre-match rows */}
-              {shownLive.length ? (
-                <ul className="-mx-gutter">
-                  {shownLive.map(({ m, r }, i) => (
-                    <li key={`live-${i}-${m.market}`} className="border-t border-hairline first:border-t-0">
-                      <LiveMarketRow m={m} scored={r} sides={[fx.a, fx.b]} teams={teams} test={isMultiDay(fx.fmt)} onOpen={(row) => open(row)} />
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
               <FancyLines
-                rows={listRows}
+                rows={tableRows}
                 density="auto"
                 onOpen={(r) => open(r)}
                 standingOf={(r) => r.standing}
+                subOf={(r) => r.sub}
                 afterRow={(r) => <TeamSpot r={r} fx={fx} teams={teams} className="px-gutter pb-snug lg:px-0 lg:pb-0" />}
               />
             </section>)}

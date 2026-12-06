@@ -937,3 +937,8 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 
 - **Components:** web `CompactFancyItem` / `LiveMarketRow`, app `OverviewRow` / `LiveMarketRow`.
 - **Change:** A live market that cannot be scored reads like the scored rows ("AND · Over 2 · Odd / Even", the book's capitals and the side's repeated name dropped), shows no empty "Edge –" or dashed chart, and lists a pick's prices in a fixed order (Odd before Even, else shortest first, three at most then "+N").
+
+### 2026-12-06 · Match Fancy: live markets in the one table
+
+- **Components:** web `FancyLines` (dense table), `LiveMarketRow` / `liveFancyRow`.
+- **Change:** On the web page the in-play markets are rows of the same table as the scored lines, under one column header (they used to be a separate list above a second header). In-play-only markets lead, then scored rows with in-play ones first, then pre-match. The dense table now shows the line under the title (book's name and book, or a pick's prices) and leaves the score columns empty on rows that have no score.

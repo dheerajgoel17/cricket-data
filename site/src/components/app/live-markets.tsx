@@ -50,35 +50,23 @@ function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = 
   };
 }
 
+function pickRow(m: any, sides: string[] = []) {
+  const team = liveMarketSide(m.market, sides);
+  return { label: titled(liveMarketTitle(m.market, sides, team), team), bare: true, team, live: true, held: !!m.held, pick: true, line: 0, over: null, under: null, side: "over", edge: null, last: [] };
+}
+
 /**
- * Match Fancy `liveRows`: CompactFancyItem with `live` (In play line).
- * Prefer `scored` from `scoreLiveOuRow` (Edge + L10 from the overs tape). Unscored fallback has no book logo.
- * `onOpen` opens that session's market page.
+ * A live market as a row of Match Fancy's one table: the scored row (Edge + L10 from the overs tape) when there is one, else a bare row (title, book line, no empty score cells).
+ * `sub` is the line under the title (the book's own name and book, or a pick's prices); a row that cannot open a market page is `static`.
  */
+export function liveFancyRow(m: any, scored: any | null | undefined, sides: string[] = [], teams?: [string, number][], test = false, i = 0) {
+  const base = scored || (m.kind === "ou" ? ouRow(m, sides, teams, test) : pickRow(m, sides));
+  const sub = m.kind === "ou" ? liveBookLine(m) : liveOutcomesLine(m.outcomes);
+  return { ...base, sub, id: `live:${i}:${m.market}:${m.line ?? ""}`, static: !base.key };
+}
+
+/** One live market as its own row (outside the table): the same row `liveFancyRow` gives the table. */
 export function LiveMarketRow({ m, scored, sides, teams, test, onOpen }: { m: any; scored?: any | null; sides?: string[]; teams?: [string, number][]; test?: boolean; onOpen?: (r: any) => void }) {
-  const sub = liveBookLine(m);
-  if (scored) return <CompactFancyItem r={scored} sub={sub} onOpen={onOpen && scored.key ? () => onOpen(scored) : undefined} />;
-  if (m.kind === "ou") {
-    const row = ouRow(m, sides, teams, !!test);
-    return <CompactFancyItem r={row} sub={sub} onOpen={onOpen && row.key ? () => onOpen(row) : undefined} />;
-  }
-  return (
-    <CompactFancyItem
-      r={{
-        label: titled(liveMarketTitle(m.market, sides || [], liveMarketSide(m.market, sides || [])), liveMarketSide(m.market, sides || [])),
-        bare: true,
-        team: liveMarketSide(m.market, sides || []),
-        live: true,
-        held: !!m.held,
-        pick: true,
-        line: 0,
-        over: null,
-        under: null,
-        side: "over",
-        edge: null,
-        last: [],
-      }}
-      sub={liveOutcomesLine(m.outcomes)}
-    />
-  );
+  const row = liveFancyRow(m, scored, sides, teams, !!test);
+  return <CompactFancyItem r={row} sub={row.sub} onOpen={onOpen && row.key ? () => onOpen(row) : undefined} />;
 }
