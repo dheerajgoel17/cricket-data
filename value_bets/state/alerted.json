@@ -1,9 +1,4 @@
 {
- "male|Desert Vipers|Dubai Capitals|2026-12-06|batter_milestone||MB Azam 50+ no|49.5|under": {
-  "edge": 0.0565,
-  "start_utc": "2026-12-06T14:30:00Z",
-  "alerted_at": "2026-12-04T20:34:20.225143+00:00"
- },
  "male|Bangladesh|South Africa|2026-12-07|batter_milestone||Dewald Brevis 50+ no|49.5|under": {
   "edge": 0.0992,
   "start_utc": "2026-12-07T11:30:00Z",
@@ -38,10 +33,5 @@
   "edge": 0.0991,
   "start_utc": "2026-12-07T11:30:00Z",
   "alerted_at": "2026-12-06T10:32:50.078029+00:00"
- },
- "male|Desert Vipers|Dubai Capitals|2026-12-06|batter_fours||J Clarke over 1.5|1.5|over": {
-  "edge": 0.0742,
-  "start_utc": "2026-12-06T14:30:00Z",
-  "alerted_at": "2026-12-06T12:33:02.884659+00:00"
  }
 }
