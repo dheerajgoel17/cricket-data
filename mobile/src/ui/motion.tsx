@@ -3,6 +3,7 @@ import { useState } from "react";
 import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition, ReduceMotion, useReducedMotion } from "react-native-reanimated";
 import { color, duration, space, spring } from "@/ui/tokens";
 import { ShimmerText } from "@/ui/shimmer-text";
+import { DotsLoader } from "@/ui/loader";
 import { renderSkeleton, type SkeletonShape } from "@/ui/skeletons";
 
 export { CardSkeleton, RowsSkeleton, Skeleton, SkeletonGroup } from "@/ui/skeletons";
@@ -58,7 +59,7 @@ export function Working({ label, fill, rows = 3, shape = "rows", caption }: { la
   const n = fill && shape === "rows" ? Math.max(rows, 5) : rows;
   return (
     <View style={[styles.working, fill && styles.workingFill]} accessibilityRole="progressbar" accessibilityLabel={label} testID={`working-${shape}`}>
-      {caption ? <View style={styles.caption}><ShimmerText>{label}</ShimmerText></View> : null}
+      {caption ? <View style={styles.caption}><ShimmerText>{label}</ShimmerText><DotsLoader dot={4} /></View> : null}
       {renderSkeleton(shape, n)}
     </View>
   );
@@ -66,7 +67,7 @@ export function Working({ label, fill, rows = 3, shape = "rows", caption }: { la
 
 const styles = StyleSheet.create({
   working: { alignSelf: "stretch", paddingVertical: space.stack },
-  caption: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
+  caption: { paddingHorizontal: space.gutter, paddingBottom: space.snug, flexDirection: "row", alignItems: "center", gap: space.tight },
   workingFill: { flex: 1, minHeight: 280 },
 });
 

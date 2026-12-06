@@ -94,7 +94,7 @@ Same tokens, same jobs; the idiom of the platform decides the feel. Values live 
 | Press | `:active` scale | `Press` |
 | Entrance | `motion` fade-up | `Rise` / `enter` (first rows only), `Appear` over skeletons |
 | Live | pulsing dot | `LiveDot` (`ui/live-pulse`; ring schedule in `ui/live-pulse-rings`): two staggered rings spread from the dot and fade, CSS animation on the UI thread, dot alone with reduced motion. Adapted from Solarin Johnson's "Online Pulse" (no licence file; used on the owner's decision, credit comment in the file). Used by `StatusLabel` (fixture card, match header) and the live strip |
-| Loading | skeleton pulse | `Skeleton` opacity pulse |
+| Loading | skeleton pulse | `Skeleton` opacity pulse; small inline loaders `Spinner` (turning arc: `Button busy`) and `DotsLoader` (dots fading in turn: beside the `Working` caption) in `ui/loader` (maths in `ui/loader-math`), CSS animations on the UI thread, flat colours, still with reduced motion. Adapted from Ritesh's reacticx "Spinner Arc" and "Pulsing Loader" (MIT, credit comment in the file). There is no `ActivityIndicator` in the app and none may be added |
 | Reduce motion | `useReducedMotion` | `useReducedMotion` / `ReduceMotion.System` everywhere |
 
 **Decision rule**

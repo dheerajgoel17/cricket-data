@@ -543,7 +543,8 @@
     ],
     "dependencies": [
       "mobile/src/ui/press.tsx",
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/loader.tsx"
     ]
   },
   {
@@ -1035,6 +1036,16 @@
     ]
   },
   {
+    "path": "mobile/src/ui/loader.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "DotsLoader",
+      "Spinner"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "mobile/src/ui/mark-rows.tsx",
     "platform": "native",
     "route": false,
@@ -1163,6 +1174,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/shimmer-text.tsx",
+      "mobile/src/ui/loader.tsx",
       "mobile/src/ui/skeletons.tsx"
     ]
   },
