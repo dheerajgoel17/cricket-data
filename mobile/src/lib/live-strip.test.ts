@@ -1,4 +1,4 @@
-import { liveStrip } from "@/lib/live-strip";
+import { liveStrip, liveStripList } from "@/lib/live-strip";
 
 const fixture = (id: string, a: string, b: string) => ({ id, a, b, fmt: "ODI", start: "2026-12-06T04:00:00Z" });
 const feed = (a: string, b: string, ra?: number) => ({ status: "live", fmt: "ODI", teams: [{ name: a, runs: ra, wkts: 3, display: ra != null ? `${ra}/3` : "" }, { name: b, display: "" }] });
@@ -25,5 +25,19 @@ describe("live strip", () => {
       { fixture: fixture("m2", "Italy", "Namibia"), live: feed("Italy", "Namibia", 5) },
     ] as any;
     expect(liveStrip(items)!.id).toBe("m2");
+  });
+});
+
+describe("live strip list", () => {
+  it("lists every match in play in rail order and nothing else", () => {
+    const items = [
+      { fixture: fixture("m0", "Peru", "Chile"), live: { ...feed("Peru", "Chile"), status: "final" } },
+      { fixture: fixture("m1", "Nepal", "Uganda"), live: feed("Nepal", "Uganda", 209) },
+      { fixture: fixture("m2", "Italy", "Namibia"), live: feed("Italy", "Namibia", 90) },
+    ] as any;
+    const l = liveStripList(items);
+    expect(l.map((m) => m.id)).toEqual(["m1", "m2"]);
+    expect(l[1].sides[0]).toEqual({ name: "Italy", score: "90/3" });
+    expect(liveStripList([])).toEqual([]);
   });
 });

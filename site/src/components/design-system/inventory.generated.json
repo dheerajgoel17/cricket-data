@@ -1031,10 +1031,7 @@
       "LiveStrip"
     ],
     "dependencies": [
-      "mobile/src/ui/glass.tsx",
-      "mobile/src/ui/live-pulse.tsx",
-      "mobile/src/ui/press.tsx",
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/mini-player.tsx"
     ]
   },
   {
@@ -1134,6 +1131,20 @@
       "MiniBars"
     ],
     "dependencies": []
+  },
+  {
+    "path": "mobile/src/ui/mini-player.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "MiniPlayer"
+    ],
+    "dependencies": [
+      "mobile/src/ui/glass.tsx",
+      "mobile/src/ui/motion.tsx",
+      "mobile/src/ui/press.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/motion.tsx",

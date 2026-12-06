@@ -1,38 +1,16 @@
 import { useMemo } from "react";
-import { StyleSheet, View } from "react-native";
-import { liveStrip } from "@/lib/live-strip";
+import { liveStripList } from "@/lib/live-strip";
 import { fixturePath, push } from "@/lib/nav";
 import { useRail } from "@/lib/use-rail";
-import { Glass } from "@/ui/glass";
-import { LiveDot } from "@/ui/live-pulse";
-import { Press } from "@/ui/press";
-import { Text } from "@/ui/text";
-import { color, space, t, TAB_BAR_HEIGHT } from "@/ui/tokens";
+import { MiniPlayer } from "@/ui/mini-player";
 
-const H = 40;
-
-/** The live match strip above the dock: the match in play, both scores, a tap opens it. Glass on iOS 26, the solid control surface elsewhere. Shows nothing when no match is in play. */
+/**
+ * The live match strip above the dock: the first match in play with both scores (`+N` for the others); a tap expands it into a panel of every match in play (`MiniPlayer`),
+ * a row opens that match, a drag down or a tap outside folds it back. Glass on iOS 26, the solid control surface elsewhere. Shows nothing when no match is in play.
+ */
 export function LiveStrip({ bottom }: { bottom: number }) {
   const { items } = useRail();
-  const s = useMemo(() => liveStrip(items), [items]);
-  if (!s) return null;
-  const label = s.sides.map((x) => `${x.name} ${x.score}`.trim()).join(", ");
-  return (
-    <View pointerEvents="box-none" style={[styles.wrap, { bottom: bottom + TAB_BAR_HEIGHT + space.snug }]}>
-      <Press accessibilityRole="button" accessibilityLabel={`Live: ${label}. Open match`} onPress={() => push(fixturePath(s.id))}>
-        <Glass radius={H / 2} style={styles.pill} fallback={{ backgroundColor: color.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color["control-ring"] }}>
-          <LiveDot />
-          <Text numberOfLines={1} style={styles.text}>{s.sides.map((x) => `${x.name.slice(0, 3).toUpperCase()} ${x.score}`.trim()).join("  ·  ")}</Text>
-          {s.more ? <Text style={styles.more}>+{s.more}</Text> : null}
-        </Glass>
-      </Press>
-    </View>
-  );
+  const matches = useMemo(() => liveStripList(items), [items]);
+  if (!matches.length) return null;
+  return <MiniPlayer matches={matches} bottom={bottom} onOpen={(id) => push(fixturePath(id))} />;
 }
-
-const styles = StyleSheet.create({
-  wrap: { position: "absolute", left: 0, right: 0, alignItems: "center", zIndex: 9 },
-  pill: { height: H, flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter },
-  text: { ...t.captionLabel, color: color.foreground },
-  more: { ...t.captionLabel, color: color["muted-foreground"] },
-});
