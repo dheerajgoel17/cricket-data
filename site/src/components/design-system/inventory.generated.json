@@ -1150,6 +1150,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/status-label.tsx",
+      "mobile/src/ui/swipe-save-row.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/mini-bars.tsx",
@@ -1352,6 +1353,17 @@
     "dependencies": [
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/motion.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/swipe-save-row.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "SwipeSave"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx"
     ]
   },
   {

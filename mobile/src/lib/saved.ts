@@ -28,6 +28,14 @@ async function fetchKeys(userId: string): Promise<string[]> {
   return (data || []).map((r) => r.key as string);
 }
 
+/** Adds one key to the account watchlist (same table and upsert `toggle` uses); false when it could not be written. Lets a list row save a line without mounting `useSaved` (one fetch of the whole list) per row. */
+export async function addSaved(userId: string, key: string): Promise<boolean> {
+  const sb = getSupabase();
+  if (!sb) return false;
+  const { error } = await sb.from("saved_items").upsert({ user_id: userId, key }, { onConflict: "user_id,key" });
+  return !error;
+}
+
 async function mergeLocalOnce(userId: string) {
   const flag = `${MERGED}:${userId}`;
   if (storage.get(flag, false)) return;
@@ -70,8 +78,8 @@ export function useSaved() {
     const r = toggleKey(list, key);
     setList(r.list);
     if (r.on) {
-      void sb.from("saved_items").upsert({ user_id: uid, key }, { onConflict: "user_id,key" }).then(({ error }) => {
-        if (error) setList((cur) => cur.filter((k) => k !== key));
+      void addSaved(uid, key).then((ok) => {
+        if (!ok) setList((cur) => cur.filter((k) => k !== key));
       });
     } else {
       void sb.from("saved_items").delete().eq("user_id", uid).eq("key", key).then(({ error }) => {

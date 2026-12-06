@@ -1007,3 +1007,7 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `Toast` (`mobile/src/ui/toast.tsx`, `ToastProvider` + `toast()`), queue logic in `mobile/src/lib/toast-queue.ts`.
 - **Change:** The app has one toast: a solid card above the tab bar, newest in front with older ones scaled behind it, swipe sideways to dismiss, auto-dismiss after 2.5 s, the same message shown once rather than stacked. Adapted from Enzo Manuel Mangano's Toast (credited in the file). First use: saving or removing a prop line shows "Saved" / "Removed". Native-exclusive; the site keeps its own feedback.
+### 2026-12-06 · App: swipe a prop row to save
+
+- **Components:** app `PropRow` with the new `SwipeSave` wrapper (`mobile/src/ui/swipe-save-row.tsx`, thresholds in `swipe-save.ts`).
+- **Change:** Swiping a priced prop row left reveals a Save action; letting go past 55% of its width adds the line to the watchlist (same table and key as the player page star, through `addSaved`), ticks, and snaps back. Logged out it opens sign-in. Row taps and list scrolling are unchanged; Yes/No rows and Not in XI rows do not swipe. Adapted from Hewad Mubariz's "Swipeable Rows" (rnui.dev) with a credit comment.

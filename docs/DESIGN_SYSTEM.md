@@ -209,6 +209,7 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Choice latency | `lib/use-choice` (`useChoice`) | Every chip, tab and segmented control highlights in the tap's own frame and runs the real change as a transition |
 | List reflow | `ui/motion` (`Reflow`) | Short lists whose order or membership changes (Saved, market overview): rows glide, a removed row fades. Web twin: `ReflowGroup` / `ReflowItem`. Not for virtualized lists |
 | Round icon button | `ui/round-button` (`RoundButton`) | Native chrome: back, search, account, share, close; web twin is the header icon button |
+| Swipe to save | `ui/swipe-save-row` (`SwipeSave`; pure thresholds in `ui/swipe-save`) | **Native-exclusive**: wraps the one `PropRow` (Props tab, fixture Props, Hot); Gesture Handler `ReanimatedSwipeable`, left swipe reveals Save, release past 55% saves via `addSaved` and snaps back with a haptic. Adapted from Hewad Mubariz's "Swipeable Rows" (credit comment in the file). Web has the star |
 
 Screens declare which app-DS pieces they use; never import DOM/shadcn into Expo.
 
