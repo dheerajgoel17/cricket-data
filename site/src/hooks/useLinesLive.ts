@@ -12,9 +12,9 @@ import { inplayQuery, linesQuery } from "@/lib/queries";
 const playerLookups = new WeakMap<object, Map<string, ResolvedPlayer | null>>();
 
 /**
- * The book lines the tables read, with in-play lines folded in only when that market was not priced before the start (`liveMerge`).
- * Pre-match markets keep their rows; their in-play prices stay in the snapshot / log. `/api/inplay` is asked (~15 s) only while a match is on.
- * `data.live` holds the other live markets shown on Match Fancy. Same shape as `useQuery(linesQuery)`.
+ * The book lines the tables read, with live player runs alongside the frozen pre-match rows (`liveMerge`).
+ * `/api/inplay` is asked (~15 s) only while a match is on.
+ * `data.live` holds the unscored Props and Match Fancy markets. Same shape as `useQuery(linesQuery)`.
  */
 export function useLinesLive() {
   const lines = useQuery(linesQuery);

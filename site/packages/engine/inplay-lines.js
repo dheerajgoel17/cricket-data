@@ -4,7 +4,7 @@
 //   "<team> 1st Inns Runs"         team_runs: Over / Under a line on that side's innings total (1st .. 4th)
 //   any other Over / Under line    ou: the market's own name ("Runs in First 20 Overs", "Runs at Fall of 3rd Wicket", "Wickets Lost for 100 Runs", the next over's runs ...)
 //   everything else                pick: the market's name and its outcomes with their prices (top batter, method of dismissal, milestones, match winner, ...)
-// A price is decimal, back only, exactly as listed. The first two kinds feed the existing player and fancy tables (`liveMerge`), as does a batter's milestone ("to score 50"). Every other market is a live row in Match Fancy (`shownLive`);
+// A price is decimal, back only, exactly as listed. Props takes live player markets. Match Fancy takes the other displayed markets;
 // the ones our overs tape can judge (`keepLiveOu`: runs over a stretch of overs, in one over, at the fall of a numbered wicket) are also scored and open a market page.
 import { isMultiDay } from "./util.js";
 import { namesMatch, teamKey } from "./live.js";
@@ -39,10 +39,43 @@ const NOT_OVER_TOTAL = /boundar|\bfours?\b|\bsix(?:es)?\b|\bwkts?\b|p(?:artner)?
 /** One ball: it is over before a snapshot a minute old reaches the page. */
 const ONE_BALL = /\bdeliver(?:y|ies)\b|\b(?:\d+(?:st|nd|rd|th)|next)\s+ball\b|\bball\s+\d|\b\d+\.\d\s+ball\b/i;
 
+const BATTER_TOTAL = /^(.+?)\s+(balls(?: faced)?|boundaries)$/i;
+const NON_BATTER = /\b(?:total|team|match|innings?|overs?|wickets?|wkts?|p(?:artner)?ship|first|next|only|combined|most)\b|[0-9/]/i;
+const DISMISSAL_METHOD = /\b(?:dismissal[ -]method|method of dismissal)\b/i;
+const WICKET_CAUGHT = /^(.+?\s+\d+(?:st|nd|rd|th))\s+(?:wkt|wicket)\s+caught out$/i;
+const EXPLICIT_CAUGHT = /^(.+?)\s+(?:to be |will be )?caught(?: out)?$/i;
+
+function propName(market, sides) {
+  const batter = market.kind === "ou" ? BATTER_TOTAL.exec(market.market) : market.kind === "pick" ? EXPLICIT_CAUGHT.exec(market.market) : null;
+  const name = batter?.[1].trim();
+  return name && !NON_BATTER.test(name) && !sides.some((side) => sameTeam(side, name)) ? name : null;
+}
+
+/** Display genuine binary quotes for a caught dismissal, including a single wicket's 0.5 line. */
+function displayMarket(l) {
+  const name = String(l?.market || "").trim();
+  const method = DISMISSAL_METHOD.exec(name), wicket = l.kind === "ou" && WICKET_CAUGHT.exec(name);
+  const caught = l.kind === "pick" && EXPLICIT_CAUGHT.exec(name);
+  if (!method && !wicket && !caught) return l;
+  let yes, no;
+  if (wicket && l.line === 0.5) {
+    yes = l.over; no = l.under;
+  } else if (l.kind === "pick" && l.outcomes?.every((o) => /^(caught|not caught|yes|no)$/i.test(o.label?.trim()))) {
+    yes = l.outcomes.find((o) => /^(caught|yes)$/i.test(o.label.trim()))?.price;
+    no = l.outcomes.find((o) => /^(not caught|no)$/i.test(o.label.trim()))?.price;
+    if (method && !(yes > 1 && no > 1)) return null;
+  }
+  const outcomes = [{ label: "Yes", price: yes }, { label: "No", price: no }].filter((o) => o.price > 1);
+  if (!outcomes.length) return null;
+  const subject = wicket?.[1] || caught?.[1] || name.slice(0, method.index).trim();
+  const title = /\d(?:st|nd|rd|th)$/i.test(subject) ? subject + " Wicket" : subject;
+  return { ...l, kind: "pick", market: [title, "Caught"].filter(Boolean).join(" "), outcomes };
+}
+
 /** An in-play over / under or pick market the page lists: all of them but match winner and single balls. Which of them can also be scored is `parseLiveOu`. */
 export const shownLive = (l) => {
   const name = String(l?.market || "").trim();
-  if (!name || SKIP_MARKET.test(name) || ONE_BALL.test(name)) return false;
+  if (!name || SKIP_MARKET.test(name) || ONE_BALL.test(name) || !displayMarket(l)) return false;
   return l.kind === "ou" ? Number.isFinite(l.line) : l.kind === "pick" && !!l.outcomes?.length;
 };
 
@@ -223,8 +256,8 @@ function openedOf(entries) {
 }
 
 /**
- * The lines data (`{ lines, fancy }`, what the tables read) with live lines folded in **only when that market was not priced before the start** (a debutant, a 2nd innings nobody listed, a milestone rung with no pre-match line). If the books already offered the market pre-match, the live price stays off the tables (still collected by the snapshot / in-play log for internal tracking); the pre-match row is what the UI shows and settles:
- * - a batter's innings-runs line with no pre-match runs line in that scope becomes a `lines` entry (`live: true`, `opened` from `first` via `stampFirst`);
+ * The lines data (`{ lines, fancy }`, what the tables read) with live player runs folded in alongside pre-match runs. Pre-match team totals and milestone rungs retain their existing quotes:
+ * - a batter's innings-runs line becomes a `lines` entry (`live: true`, `opened` from `first` via `stampFirst`);
  * - a side's innings-total with no pre-match `team_total_runs` for that side and innings becomes a `fancy` entry (`live: true`);
  * - a milestone at a rung with no pre-match line at that rung becomes a props row; a rung that was priced stays pre-match only;
  * - every other line (over / under or pick, `shownLive`), and a batter who cannot be linked, goes to `live`: `[{ home, away, start_utc, fmt, markets }]`, shown as live rows.
@@ -265,20 +298,19 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
       const hit = known.find((x) => namesMatch(x.book_name || x.player, name) || namesMatch(x.player, name));
       return hit ? { pid: hit.pid, name: hit.player, team: hit.team } : (resolve ? resolve(name, sides) : null);
     };
+    const sides = [refHome, refAway];
     for (const l of m.lines || []) {
       if (l.kind === "player_runs") {
         const who = link(l.player, [refHome, refAway]);
         if (who?.pid) {
           const inn = innsOf(who.team);
-          const pre = lines.filter((x) => pairOf(x) === pair && x.stat === "runs" && x.pid === who.pid && lineScope(x) === inn && !x.books?.every((b) => b.live));
-          if (pre.length) continue; // market was priced before the start: keep the pre-match row; live price is for internal tracking only
           const opened = l.first != null ? { line: l.first } : null;
           const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: l.over, under: l.under, live: true, ...heldOf(l), ...(opened ? { opened: opened.line } : {}) }, at = addLines.find((x) => x.pid === who.pid && x.line === l.line && lineScope(x) === inn);
           if (at) at.books.push(quote); // the same line from another book: one entry with both
           else addLines.push({ pid: who.pid, player: who.name || l.player, book_name: l.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: l.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
           continue;
         }
-        markets.push({ kind: "ou", market: `${l.player} innings runs`, player: l.player, line: l.line, over: l.over, under: l.under, book: l.book || FEED_BOOK, ...heldOf(l) });
+        markets.push({ kind: "ou", market: `${l.player} innings runs`, player: l.player, stat: "runs", line: l.line, over: l.over, under: l.under, book: l.book || FEED_BOOK, ...heldOf(l) });
       } else if (l.kind === "team_runs") {
         const team = [refHome, refAway].find((t) => sameTeam(t, l.team)) || l.team;
         const pre = fancy.filter((x) => pairOf(x) === pair && x.key === "team_total_runs" && teamKey(x.team) === teamKey(team) && (x.inn || 1) === l.inn && !x.live);
@@ -298,7 +330,12 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
           else addLines.push({ pid: who.pid, player: who.name || ms.player, book_name: ms.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: ms.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
         }
         if (unlinked && shownLive(l)) markets.push({ ...l, book: l.book || FEED_BOOK });
-      } else if (shownLive(l)) markets.push({ ...l, book: l.book || FEED_BOOK });
+      } else if (shownLive(l)) {
+        const market = displayMarket(l);
+        const name = propName(market, sides);
+        const stat = market.kind === "pick" ? "caught" : /\bballs(?: faced)?$/i.test(market.market) ? "balls" : "boundaries";
+        markets.push({ ...market, book: l.book || FEED_BOOK, ...(name ? { player: link(name, sides)?.name || name, stat } : {}) });
+      }
     }
     // the match's "1st innings score" is the same bet as the side's 1st-innings total while only one side has a 1st-innings line (the one batting): it takes the live line too
     const firstSides = new Set(addFancy.filter((f) => f.inn === 1).map((f) => teamKey(f.team)));
@@ -316,10 +353,13 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
   return { ...doc, lines, fancy, live, live_sig: sig };
 }
 
-/** The in-play batter lines of a fixture whose name is linked to no player of ours (no history to score them by): the Props tab lists them as they are priced, one per name and line. */
-export function unlinkedBatters(doc, fixture) {
+/** Player markets displayed as quoted when they have no scored Props row. */
+export function livePropRows(doc, fixture, stat = "all") {
   const seen = new Set();
-  return liveRows(doc, fixture).filter((m) => m.player && !seen.has(`${m.player}|${m.line}`) && !!seen.add(`${m.player}|${m.line}`));
+  return fixtureMarkets(doc, fixture).filter((m) => {
+    const key = [m.player, m.stat, m.line, m.stat === "runs" ? "" : m.book].join("|");
+    return m.player && (stat === "all" || stat === m.stat) && !seen.has(key) && !!seen.add(key);
+  });
 }
 
 /** The row-table rule: a row whose line is in-play (`live`) comes before every pre-match row; the order inside each group is kept. Never reorders by anything else. */
@@ -331,8 +371,12 @@ export function inPlayFirst(rows) {
 
 /** The other live markets (over / under lines and picks) of a fixture, from `liveMerge`'s `doc.live`: the list for the two sides, either way round; [] when there are none. */
 export function liveRows(doc, fixture) {
+  return fixtureMarkets(doc, fixture).filter((m) => !m.player);
+}
+
+function fixtureMarkets(doc, fixture) {
   if (!fixture?.a || !fixture?.b) return [];
-  const same = (m) => (sameTeam(m.home, fixture.a) && sameTeam(m.away, fixture.b)) || (sameTeam(m.home, fixture.b) && sameTeam(m.away, fixture.a));
+  const same = (m) => near(fixture.start, m.start_utc) && ((sameTeam(m.home, fixture.a) && sameTeam(m.away, fixture.b)) || (sameTeam(m.home, fixture.b) && sameTeam(m.away, fixture.a)));
   return (doc?.live || []).find(same)?.markets || [];
 }
 
@@ -344,15 +388,19 @@ const price2 = (n) => Number(n).toFixed(2);
  * A match's saved in-play file (`value_bets/inplay`, written and graded by the pipeline) as result rows: one per market and line, the books that quoted it joined. The verdict is the file's;
  * nothing is graded here. Graded rows first, then by name with numbers in order ("Over 2" before "Over 10").
  */
-export function savedRows(doc, sides = []) {
+export function savedRows(doc, sides = [], scope = "all") {
   const rows = new Map();
   for (const l of doc?.lines || []) {
+    const market = displayMarket(l);
+    if (!market) continue;
+    const player = l.kind === "player_runs" || !!propName(market, sides);
+    if ((scope === "props" && !player) || (scope === "fancy" && player)) continue;
     const key = [l.kind, flat(l.player), flat(l.team), l.inn || 0, flat(l.market), l.line ?? ""].join("|");
     let row = rows.get(key);
-    if (!row) rows.set(key, (row = { key, label: savedLabel(l), team: l.team || liveMarketSide(l.market || "", sides), line: l.line ?? null, result: null, verdict: null, void: false, quotes: [] }));
+    if (!row) rows.set(key, (row = { key, label: savedLabel(market), team: l.team || liveMarketSide(l.market || "", sides), line: l.line ?? null, result: null, verdict: null, void: false, quotes: [] }));
     if (l.verdict != null) { row.verdict = l.verdict; row.result = l.result; }
     if (l.void) row.void = true;
-    const prices = l.kind === "pick" || l.outcomes ? (l.outcomes || []).map((o) => `${o.label} ${price2(o.price)}`) : [l.over > 1 ? `O ${price2(l.over)}` : "", l.under > 1 ? `U ${price2(l.under)}` : ""];
+    const prices = market.kind === "pick" || market.outcomes ? (market.outcomes || []).map((o) => `${o.label} ${price2(o.price)}`) : [l.over > 1 ? `O ${price2(l.over)}` : "", l.under > 1 ? `U ${price2(l.under)}` : ""];
     row.quotes.push([...prices.filter(Boolean), l.book].filter(Boolean).join(" "));
   }
   const graded = (r) => (r.verdict != null || r.void ? 0 : 1);

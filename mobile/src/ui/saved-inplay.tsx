@@ -10,9 +10,9 @@ import { color, space, type } from "@/ui/tokens";
 const SHOWN = 20;
 
 /** The match's kept in-play lines and how each came out (the site's `SavedInplay`). Nothing while the file has none. */
-export function SavedInplay({ doc, sides, book }: { doc: any; sides: string[]; book?: any }) {
+export function SavedInplay({ doc, sides, book, scope = "fancy" }: { doc: any; sides: string[]; book?: any; scope?: "props" | "fancy" }) {
   const [all, setAll] = useState(false);
-  const rows: any[] = savedRows(doc, sides);
+  const rows: any[] = savedRows(doc, sides, scope);
   // `book` is the book doc the tables read: while the match has live lines those are the list
   if (!rows.length || (book && liveRows(book, { a: sides[0], b: sides[1] }).length)) return null;
   return (
