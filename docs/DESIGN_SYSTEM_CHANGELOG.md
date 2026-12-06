@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-06 — Toast (app)
+- **Path:** `mobile/src/ui/toast.tsx` (new), `mobile/src/lib/toast-store.ts` (new, tested), `mobile/src/app/_layout.tsx`, `mobile/src/ui/star.tsx`.
+- **Change:** one transient message for the app: `showToast("Saved")` from anywhere, drawn by `ToastHost` mounted once in the root layout. It sits above the dock on `surface.card`, uses the tokens' space, type and motion durations, is a polite live region, shows one message at a time (newest wins) and clears after 2.2 s. First callers: the player / team / line stars ("Saved", "Removed").
+- **Callers:** `StarButton`, `PropStar`. No catalogue variant; the web has no twin.
+
 ### 2026-12-06 — Sheet: drag down to close (app)
 - **Path:** `mobile/src/ui/sheet.tsx`, `mobile/src/ui/sheet-rule.ts` (new, pure rule + test).
 - **Change:** the one `Sheet` follows a downward drag on an invisible 32 pt zone along its top edge and closes on a pull past 96 pt or a quick downward flick, otherwise it springs back. No visual change: same panel, radius, backdrop and slide-in; the content below the zone keeps its own scrolling. Every sheet (filters, More, pickers, sign-in) gets it with no caller change.

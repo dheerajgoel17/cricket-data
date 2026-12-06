@@ -7,6 +7,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { BarlowCondensed_300Light, BarlowCondensed_500Medium, BarlowCondensed_700Bold } from "@expo-google-fonts/barlow-condensed";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ToastHost } from "@/ui/toast";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider } from "@/lib/auth";
@@ -94,6 +95,7 @@ export default function RootLayout() {
             </Stack>
             </Profiler>
             <SignInSheet />
+            <ToastHost />
           </ThemeProvider>
         </AuthProvider>
       </QueryClientProvider>
