@@ -84,6 +84,7 @@
       "mobile/src/ui/info-button.tsx",
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/prop-row.tsx",
+      "mobile/src/ui/round-button.tsx",
       "mobile/src/components/tab-dock-scroll.tsx"
     ]
   },
@@ -285,6 +286,25 @@
       "mobile/src/ui/page-atmosphere.tsx",
       "mobile/src/ui/tab-fade.tsx",
       "mobile/src/ui/window-pills.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/app/saved.tsx",
+    "platform": "native",
+    "route": true,
+    "exports": [
+      "Saved"
+    ],
+    "dependencies": [
+      "mobile/src/ui/button.tsx",
+      "mobile/src/ui/empty-state.tsx",
+      "mobile/src/ui/motion.tsx",
+      "mobile/src/ui/page-atmosphere.tsx",
+      "mobile/src/ui/page-header.tsx",
+      "mobile/src/ui/player-avatar.tsx",
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/toast.tsx",
+      "mobile/src/ui/wallet-stack.tsx"
     ]
   },
   {
@@ -1511,6 +1531,17 @@
       "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/segmented.tsx",
       "mobile/src/ui/team-badge.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/wallet-stack.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "WalletStack"
+    ],
+    "dependencies": [
+      "mobile/src/ui/press.tsx"
     ]
   },
   {

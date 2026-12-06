@@ -24,7 +24,10 @@ import { InfoButton } from "@/ui/info-button";
 import { useScreenInsets } from "@/ui/insets";
 import { Working } from "@/ui/motion";
 import { PropRow } from "@/ui/prop-row";
-import { color, space } from "@/ui/tokens";
+import { color, icon, space } from "@/ui/tokens";
+import { Ionicons } from "@expo/vector-icons";
+import { RoundButton } from "@/ui/round-button";
+import { push } from "@/lib/nav";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
 
 const NEED: Record<string, number> = { l5: 3, l10: 5, season: 5, h2h: 3, ven: 3 };
@@ -88,7 +91,7 @@ function PlayerProps() {
   );
   return (
     <View style={[styles.root, { paddingTop: inset.top }]}>
-      <AppHeader title="Player props" info={<InfoButton topic="player-props" />} />
+      <AppHeader title="Player props" info={<InfoButton topic="player-props" />} action={<RoundButton label="Saved lines" onPress={() => push("/saved")}><Ionicons name="star-outline" size={icon.md} color={color.foreground} /></RoundButton>} />
       <FlashList
         onScroll={onDockScroll}
         scrollEventThrottle={16}
