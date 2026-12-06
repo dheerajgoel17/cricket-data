@@ -4,7 +4,7 @@ import { liveStrip } from "@/lib/live-strip";
 import { fixturePath, push } from "@/lib/nav";
 import { useRail } from "@/lib/use-rail";
 import { Glass } from "@/ui/glass";
-import { LiveDot } from "@/ui/motion";
+import { LiveDot } from "@/ui/live-pulse";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { color, space, t, TAB_BAR_HEIGHT } from "@/ui/tokens";

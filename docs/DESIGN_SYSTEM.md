@@ -93,7 +93,7 @@ Same tokens, same jobs; the idiom of the platform decides the feel. Values live 
 | Number change | `AnimatedNumber` / `Tick` 450 ms flash | `Tick` roll + 450 ms wash, `CountUp` |
 | Press | `:active` scale | `Press` |
 | Entrance | `motion` fade-up | `Rise` / `enter` (first rows only), `Appear` over skeletons |
-| Live | pulsing dot | `LiveDot` halo (CSS animation, UI thread) |
+| Live | pulsing dot | `LiveDot` (`ui/live-pulse`; ring schedule in `ui/live-pulse-rings`): two staggered rings spread from the dot and fade, CSS animation on the UI thread, dot alone with reduced motion. Adapted from Solarin Johnson's "Online Pulse" (no licence file; used on the owner's decision, credit comment in the file). Used by `StatusLabel` (fixture card, match header) and the live strip |
 | Loading | skeleton pulse | `Skeleton` opacity pulse |
 | Reduce motion | `useReducedMotion` | `useReducedMotion` / `ReduceMotion.System` everywhere |
 

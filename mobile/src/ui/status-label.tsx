@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text } from "@/ui/text";
-import { LiveDot } from "@/ui/motion";
+import { LiveDot } from "@/ui/live-pulse";
 import { cap, color, space, tint, w } from "@/ui/tokens";
 
 export type StatusTone = "live" | "inPlay" | "session" | "pending" | "void" | "hit" | "miss" | "muted";

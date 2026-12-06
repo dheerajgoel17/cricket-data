@@ -1,7 +1,7 @@
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { useState } from "react";
 import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition, ReduceMotion, useReducedMotion } from "react-native-reanimated";
-import { color, duration, space, spring } from "@/ui/tokens";
+import { duration, space, spring } from "@/ui/tokens";
 import { renderSkeleton, type SkeletonShape } from "@/ui/skeletons";
 
 export { CardSkeleton, RowsSkeleton, Skeleton, SkeletonGroup } from "@/ui/skeletons";
@@ -48,21 +48,6 @@ export function Appear({ style, children }: { style?: StyleProp<ViewStyle>; chil
 }
 const APPEAR = FadeIn.duration(180).reduceMotion(ReduceMotion.System);
 
-const HALO = { animationName: { from: { opacity: 0.55, transform: [{ scale: 1 }] }, to: { opacity: 0, transform: [{ scale: 2.8 }] } }, animationDuration: "1600ms", animationTimingFunction: "ease-out", animationIterationCount: "infinite" } as const;
-
-/**
- * The LIVE mark: a steady red dot with a ring that keeps spreading out from it and fading (a broadcast "on air" light). One CSS animation on transform and opacity, on the UI
- * thread; with reduce motion on, the dot alone.
- */
-export function LiveDot({ solid }: { solid?: boolean }) {
-  const calm = useReducedMotion();
-  return (
-    <View style={styles.dotBox}>
-      {calm ? null : <Animated.View style={[styles.dot, styles.halo, solid && styles.dotSolid, HALO] as never} />}
-      <View style={[styles.dot, solid && styles.dotSolid]} />
-    </View>
-  );
-}
 /**
  * What a section shows while it loads: a page-shaped skeleton (never a spinner).
  * `shape` picks the layout (prop rows by default); `label` is for screen readers.
@@ -78,10 +63,6 @@ export function Working({ label, fill, rows = 3, shape = "rows" }: { label: stri
 }
 
 const styles = StyleSheet.create({
-  dotBox: { width: 6, height: 6 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: color.miss },
-  dotSolid: { backgroundColor: color.foreground },
-  halo: { position: "absolute", left: 0, top: 0 },
   working: { alignSelf: "stretch", paddingVertical: space.stack },
   workingFill: { flex: 1, minHeight: 280 },
 });
