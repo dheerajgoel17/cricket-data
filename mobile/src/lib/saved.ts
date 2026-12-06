@@ -89,7 +89,16 @@ export function useSaved() {
     return r.on;
   }, [list, requireSignIn, uid]);
 
-  return { list, has: (k: string) => list.includes(k), toggle };
+  /** Removes every saved line; the list comes back if the delete fails. */
+  const clearAll = useCallback(() => {
+    const sb = getSupabase();
+    if (!uid || !sb) return;
+    const was = list;
+    setList(NONE);
+    void sb.from("saved_items").delete().eq("user_id", uid).in("key", was).then(({ error }) => { if (error) setList(was); });
+  }, [list, uid]);
+
+  return { list, has: (k: string) => list.includes(k), toggle, clearAll };
 }
 
 export function useCombos() {

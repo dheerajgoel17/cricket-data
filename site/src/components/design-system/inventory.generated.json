@@ -308,6 +308,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/button.tsx",
+      "mobile/src/ui/expandable-fab.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/page-atmosphere.tsx",
@@ -653,6 +654,17 @@
     "dependencies": [
       "mobile/src/ui/button.tsx",
       "mobile/src/ui/icon-badge.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/expandable-fab.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "ExpandableFab"
+    ],
+    "dependencies": [
       "mobile/src/ui/text.tsx"
     ]
   },

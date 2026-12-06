@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo } from "react";
-import { StyleSheet, View } from "react-native";
+import { Share, StyleSheet, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { FORMATS } from "@cricket/engine/util.js";
 import { propStatLabel } from "@cricket/engine/props-view.js";
@@ -11,6 +11,8 @@ import { parsePropKey, useSaved } from "@/lib/saved";
 import { rowStatLabel } from "@/lib/stat-label";
 import { useStore } from "@/lib/use-store";
 import { Button } from "@/ui/button";
+import { ExpandableFab } from "@/ui/expandable-fab";
+import { shareText } from "@/ui/expandable-fab-layout";
 import { EmptyState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
 import { Working } from "@/ui/motion";
@@ -23,13 +25,16 @@ import { color, d, space, t } from "@/ui/tokens";
 import { WalletStack } from "@/ui/wallet-stack";
 import { CARD_HEIGHT, PEEK } from "@/ui/wallet-layout";
 
+/** Room under the card stack so the round button never sits on the last card. */
+const FAB_ROOM = 64;
+
 type Line = { id: string; key: string; idx: number; stat: string; line: number; fmt: string };
 
 /** The watchlist's priced lines as a Wallet-style stack (`WalletStack`): the player and stat show on the strip, a tap opens the card to its actions. */
 export default function Saved() {
   const inset = useScreenInsets(false);
   const { user, openSignIn } = useAuth();
-  const { list, toggle } = useSaved();
+  const { list, toggle, clearAll } = useSaved();
   const stats = useStore();
   const store: any = stats.data?.store;
   const lines = useMemo<Line[]>(() => list.flatMap((key) => {
@@ -44,7 +49,7 @@ export default function Saved() {
   ) : (
     <WalletStack
       data={lines}
-      inset={{ top: space.snug, bottom: inset.bottom + space.stack }}
+      inset={{ top: space.snug, bottom: inset.bottom + space.stack + FAB_ROOM }}
       renderCard={(l) => (
         <View style={styles.face}>
           <View style={styles.strip}>
@@ -74,6 +79,12 @@ export default function Saved() {
     <PageAtmosphere style={{ paddingTop: inset.top }}>
       <PageHeader title="Saved lines" />
       <View style={styles.body}>{body}</View>
+      {user && store && lines.length ? (
+        <ExpandableFab bottom={inset.bottom + space.stack} label="List actions" actions={[
+          { key: "share", label: "Share list", icon: "share-outline", onPress: () => { void Share.share({ message: shareText(lines.map((l) => ({ name: playerLabel(store, null, l.idx), stat: rowStatLabel(l.stat, propStatLabel(l.stat)), line: l.line }))) }); } },
+          { key: "clear", label: "Clear all", icon: "trash-outline", destructive: true, onPress: () => { clearAll(); toast("Cleared"); void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); } },
+        ]} />
+      ) : null}
     </PageAtmosphere>
   );
 }
