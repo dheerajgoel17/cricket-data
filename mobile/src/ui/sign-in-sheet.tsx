@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/ui/button";
 import { Grabber, SheetBackdrop } from "@/ui/sheet";
-import { KeyboardAvoidingView, Modal, Platform, StyleSheet, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Modal, StyleSheet, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@/lib/auth";
@@ -48,7 +48,7 @@ export function SignInSheet() {
     <Modal visible={signInOpen} animationType="slide" transparent statusBarTranslucent navigationBarTranslucent onRequestClose={closeSignIn}>
       <View style={styles.root}>
         <SheetBackdrop onClose={closeSignIn} />
-        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.sheetWrap} pointerEvents="box-none">
+        <KeyboardAvoidingView behavior="padding" style={styles.sheetWrap} pointerEvents="box-none">
           <View style={[styles.card, { paddingBottom: Math.max(insets.bottom, space.stack) }]} accessibilityViewIsModal>
             <Grabber style={styles.grabber} />
             <Press accessibilityRole="button" accessibilityLabel="Close" onPress={closeSignIn} style={styles.close} hitSlop={10}>
