@@ -945,3 +945,7 @@ A team opens on its squad, as the reference app does when you tap a team, instea
 ### 2026-12-06 · Match odds graph: back only
 
 The match-odds graph shows back odds only (side A, side B or Both), the current back as one big figure above a single side, a legend only where two lines need telling apart. The lay lines, the range / time row and the footnote are gone. `MoveChart` shows its legend only for two or more series.
+
+### 2026-12-06 · Active-tab lens and glass segmented thumb (app)
+
+`TabBar` gets a sliding capsule behind the chosen tab (spring `settle`; clear system glass on iOS 26, a primary tint at 14% elsewhere). The `Segmented` thumb is system glass on iOS 26 and the solid thumb elsewhere. No layout change.

@@ -7,6 +7,7 @@ import * as Haptics from "expo-haptics";
 import { Text } from "@/ui/text";
 import { color, font, type, tint, duration, w } from "@/ui/tokens";
 import { easeOutCubic } from "@/ui/curves";
+import { GlassFill, useGlass } from "@/ui/glass";
 
 export interface SegmentedProps<T extends string> {
   items: [id: T, label: string][];
@@ -21,7 +22,7 @@ export interface SegmentedProps<T extends string> {
 
 /**
  * A segmented control drawn like iOS's: a dark track, a raised thumb that slides to the chosen segment on the UI thread.
- * Same control on iOS, Android and the browser preview (no system glass Picker).
+ * Same control on iOS, Android and the browser preview; on iOS 26 the thumb is system glass.
  */
 export function Segmented<T extends string>({ items, value: valueProp, onChange: onChangeProp, label, width, height = 36 }: SegmentedProps<T>) {
   const [value, onChange] = useChoice(valueProp, onChangeProp);
@@ -29,12 +30,13 @@ export function Segmented<T extends string>({ items, value: valueProp, onChange:
   const index = Math.max(0, items.findIndex(([id]) => id === value));
   const x = useSharedValue(index);
   const calm = useReducedMotion();
+  const glass = useGlass();
   useEffect(() => { x.value = calm ? index : withTiming(index, { duration: duration.base, easing: easeOutCubic }); }, [index, x, calm]);
   const seg = w ? (w - 4) / items.length : 0;
   const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: x.value * seg }] }));
   return (
     <View style={[styles.track, { width: width ?? "100%", height }]} onLayout={(e) => setW(e.nativeEvent.layout.width)} accessibilityRole="tablist" accessibilityLabel={label}>
-      {seg ? <Animated.View pointerEvents="none" style={[styles.thumb, { width: seg }, thumb]} /> : null}
+      {seg ? <Animated.View pointerEvents="none" style={[styles.thumb, glass ? styles.thumbGlass : styles.thumbSolid, { width: seg }, thumb]}><GlassFill radius={999} interactive /></Animated.View> : null}
       {items.map(([id, text]) => {
         const on = id === value;
         return (
@@ -49,7 +51,9 @@ export function Segmented<T extends string>({ items, value: valueProp, onChange:
 
 const styles = StyleSheet.create({
   track: { flexDirection: "row", backgroundColor: color["segment-track"], borderRadius: 999, padding: 2, borderWidth: StyleSheet.hairlineWidth, borderColor: tint.white(0.16) },
-  thumb: { position: "absolute", top: 2, bottom: 2, left: 2, borderRadius: 999, backgroundColor: color["segment-thumb"], ...elevation.thumb },
+  thumb: { position: "absolute", top: 2, bottom: 2, left: 2, borderRadius: 999 },
+  thumbSolid: { backgroundColor: color["segment-thumb"], ...elevation.thumb },
+  thumbGlass: { overflow: "hidden" }, // iOS 26: the system glass is the thumb
   hit: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
   text: { ...type.callout, ...w.copy, color: color.foreground },
   textOn: { ...w.label },

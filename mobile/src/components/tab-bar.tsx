@@ -1,6 +1,6 @@
 import { useEffect, type ComponentProps } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
-import Animated, { ReduceMotion, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { ReduceMotion, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import Svg, { Rect } from "react-native-svg";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics";
@@ -13,11 +13,12 @@ import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { easeInOut } from "@/ui/curves";
 import { TAB_DOCK_MARGIN } from "@/ui/insets";
-import { color, duration, icon, TAB_BAR_HEIGHT, t, tint } from "@/ui/tokens";
+import { color, duration, icon, spring, TAB_BAR_HEIGHT, t, tint } from "@/ui/tokens";
 
 type Props = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
+const LENS_H = TAB_BAR_HEIGHT - 8;
 const DOCK_FILL = tint.hex(color.card, 0.94);
 
 export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
@@ -53,6 +54,12 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
   const compactStyle = useAnimatedStyle(() => ({
     opacity: Math.max(0, progress.get() * 2 - 1),
   }));
+  // The active-tab lens: a capsule behind the chosen tab that slides to the next one (iOS 26: a clear glass lens; elsewhere a tinted Material-style indicator).
+  const lensX = useSharedValue(state.index * tabWidth);
+  useEffect(() => {
+    lensX.set(reduceMotion ? state.index * tabWidth : withSpring(state.index * tabWidth, spring.settle));
+  }, [state.index, tabWidth, reduceMotion, lensX]);
+  const lensStyle = useAnimatedStyle(() => ({ transform: [{ translateX: lensX.get() }] }));
   useEffect(() => {
     progress.set(withTiming(compact ? 1 : 0, {
       duration: reduceMotion ? duration.instant : duration.base,
@@ -99,6 +106,9 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
         <Animated.View accessibilityRole="tablist" pointerEvents={compact ? "none" : "auto"}
           accessibilityElementsHidden={compact} aria-hidden={compact} importantForAccessibility={compact ? "no-hide-descendants" : "auto"}
           style={[styles.bar, expandedStyle]}>
+          <Animated.View pointerEvents="none" style={[styles.lens, { width: tabWidth }, lensStyle]}>
+            <View style={[styles.lensFill, glass ? null : styles.lensSolid]}>{glass ? <GlassFill radius={LENS_H / 2} clear /> : null}</View>
+          </Animated.View>
           {state.routes.map((route, i) => {
             const t = TABS.find((x) => x.name === route.name);
             if (!t) return null;
@@ -139,6 +149,9 @@ const styles = StyleSheet.create({
   dock: { position: "absolute", zIndex: 10, alignItems: "center" },
   glassBox: { position: "absolute", top: 0, height: TAB_BAR_HEIGHT },
   bar: { flexDirection: "row", justifyContent: "center", maxWidth: "100%" },
+  lens: { position: "absolute", top: 4, left: 0, height: LENS_H, paddingHorizontal: 4 },
+  lensFill: { flex: 1, borderRadius: LENS_H / 2, overflow: "hidden" },
+  lensSolid: { backgroundColor: tint.hex(color.primary, 0.14) },
   compact: { position: "absolute", left: 0, bottom: 0 },
   compactButton: { width: TAB_BAR_HEIGHT, height: TAB_BAR_HEIGHT, alignItems: "center", justifyContent: "center" },
   tab: { height: TAB_BAR_HEIGHT, alignItems: "center", justifyContent: "center", gap: 2 },
