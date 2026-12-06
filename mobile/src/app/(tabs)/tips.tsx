@@ -139,4 +139,4 @@ const styles = StyleSheet.create({
   dayLabel: { ...cap, color: color["muted-foreground"], paddingHorizontal: space.gutter, paddingTop: space.stack, paddingBottom: space.snug },
 });
 
-export default lazyTab(Tips);
+export default lazyTab(Tips, undefined, "card");

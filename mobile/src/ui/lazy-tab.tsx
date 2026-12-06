@@ -4,6 +4,8 @@ import { useNavigation, useRoute } from "expo-router";
 import { AppHeader } from "@/ui/brand";
 import { useScreenInsets } from "@/ui/insets";
 import { color } from "@/ui/tokens";
+import { Working } from "@/ui/motion";
+import type { SkeletonShape } from "@/ui/skeletons";
 
 /** Is this screen the tab navigator's chosen tab? A page pushed over the tabs does not change it (the tab under it is still the chosen one, and is what a back swipe uncovers). */
 function useTabChosen(): boolean {
@@ -42,18 +44,19 @@ export function keptTab(Screen: ComponentType): ComponentType {
  * the tab bar answers at once; the screen itself is rendered as a transition, which React does in small slices and can interrupt, so a list of fifty rows being built never holds a
  * touch, a scroll or the next tap.
  */
-export function lazyTab(Screen: ComponentType, title?: string): ComponentType {
+export function lazyTab(Screen: ComponentType, title?: string, shape: SkeletonShape = "rows"): ComponentType {
   return function LazyTab() {
     const chosen = useTabChosen();
     const [shown, setShown] = useState(false);
     useEffect(() => { if (chosen && !shown) startTransition(() => setShown(true)); }, [chosen, shown]);
-    return shown ? <Frozen><Screen /></Frozen> : <TabShell title={title} />;
+    return shown ? <Frozen><Screen /></Frozen> : <TabShell title={title} shape={shape} />;
   };
 }
 
-function TabShell({ title }: { title?: string }) {
+/** The first frame of a tab: its header and the page-shaped skeleton of what is coming (never a blank page). */
+function TabShell({ title, shape }: { title?: string; shape: SkeletonShape }) {
   const inset = useScreenInsets();
-  return <View style={[styles.root, { paddingTop: inset.top }]}>{title ? <AppHeader title={title} /> : null}</View>;
+  return <View style={[styles.root, { paddingTop: inset.top }]}>{title ? <AppHeader title={title} /> : null}<Working label={title ? `Loading ${title}…` : "Loading…"} shape={shape} fill /></View>;
 }
 
 const styles = StyleSheet.create({ root: { flex: 1, backgroundColor: color.background } });

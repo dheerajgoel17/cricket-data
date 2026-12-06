@@ -141,4 +141,4 @@ const styles = StyleSheet.create({
   emptyPad: { paddingVertical: space.stack, paddingHorizontal: space.gutter },
 });
 
-export default lazyTab(PlayerProps, "Player props");
+export default lazyTab(PlayerProps, "Player props", "rows");

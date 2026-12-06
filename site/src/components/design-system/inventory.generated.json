@@ -903,7 +903,9 @@
     "route": false,
     "exports": [],
     "dependencies": [
-      "mobile/src/ui/brand.tsx"
+      "mobile/src/ui/brand.tsx",
+      "mobile/src/ui/motion.tsx",
+      "mobile/src/ui/skeletons.tsx"
     ]
   },
   {

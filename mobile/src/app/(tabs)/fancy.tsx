@@ -171,4 +171,4 @@ const styles = StyleSheet.create({
   link: { ...t.footnoteLabel, color: color.primary },
 });
 
-export default lazyTab(Fancy, "Fancy");
+export default lazyTab(Fancy, "Fancy", "fancy");
