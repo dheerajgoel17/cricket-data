@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-06T14:34:24Z",
+ "generated_at_utc": "2026-12-06T15:35:05Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -119,6 +119,29 @@
    "chance": 0.373,
    "edge": 0.3427,
    "edge_pct": 34.3,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-07-gulf-giants-v-mi-emirates|highest_over||0|under",
+   "fixture_id": "2026-12-07-gulf-giants-v-mi-emirates",
+   "match": "Gulf Giants vs MI Emirates",
+   "format": "T20",
+   "series": "International League T20 2026",
+   "start_utc": "2026-12-07T14:30:00Z",
+   "start_ist": "2026-12-07 20:00 IST",
+   "key": "highest_over",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 21.5,
+   "best_odds": 1.727,
+   "best_source": "bet365",
+   "hits": 29,
+   "played": 36,
+   "window": 20,
+   "chance": 0.7471,
+   "edge": 0.2902,
+   "edge_pct": 29,
    "bat_first": false
   },
   {

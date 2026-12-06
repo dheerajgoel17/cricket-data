@@ -33,5 +33,10 @@
   "edge": 0.0991,
   "start_utc": "2026-12-07T11:30:00Z",
   "alerted_at": "2026-12-06T10:32:50.078029+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|batter_fours||Dewald Brevis under 1.5|1.5|under": {
+  "edge": 0.164,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-06T15:33:31.339988+00:00"
  }
 }
