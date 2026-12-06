@@ -395,3 +395,8 @@ def test_plain_run_line_is_a_team_total():
     assert (got["team"], got["market"], got["side"], got["line"]) == ("South Africa", "team_total_runs", "over", 299.5)
     got = parse_tip_text("Bangladesh over 193.5\n\nCover this bet and exit it")
     assert (got["team"], got["market"]) == ("Bangladesh", "team_total_runs")
+
+
+def test_forus_is_fours():
+    pick = parse_tip_text("Total forus under 25.5\n\nILT20 2026\n\nGulf giants vs mi emirates")
+    assert (pick["market"], pick["side"], pick["line"]) == ("match_total_fours", "under", 25.5)

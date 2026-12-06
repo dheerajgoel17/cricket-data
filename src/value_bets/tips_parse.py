@@ -371,6 +371,7 @@ def match_sides(text: str) -> dict[str, str]:
 def parse_tip_text(text: str) -> dict[str, Any] | None:
     if is_conditional_entry(text):
         return None
+    text = re.sub(r"\bforus\b", "fours", text or "", flags=re.I)  # a channel's usual typo ("Total forus under 25.5")
     raw = re.sub(r"\s+", " ", (text or "").strip())
     raw = re.sub(r"^[^A-Za-z0-9]+", "", raw)  # leading marker emoji (✴️ 🌟 •) would defeat the anchored patterns
     raw = _FILLER.sub("", raw)  # "Same bet Total fours under 54.5": the bet is what follows
