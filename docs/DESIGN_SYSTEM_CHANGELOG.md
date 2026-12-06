@@ -918,3 +918,7 @@ The strip's portraits (`PlayerPortrait`) have no circle or background and stand 
 ### 2026-12-06 · Match odds graph: back only
 
 The match-odds graph shows back odds only (side A, side B or Both), the current back as one big figure above a single side, a legend only where two lines need telling apart. The lay lines, the range / time row and the footnote are gone. `MoveChart` shows its legend only for two or more series.
+
+### 2026-12-06 · Match odds graph: Tips card shape and touch reading
+
+`MoveChart` is now the Tips units card (`TipsHero` / `PnlCurve` shape): rounded `ring-hairline` card, caption, the figure big above a full-width curve, and for two lines the Tips stat row (label caps over a metric figure). Touch or hover reads any moment (cursor, a dot on each line, the figures and the time of that moment; the latest when not touching). The side switch and the session / run line picker are `PillGroup` chips inside the card. The section headings and the favourite-changed note are gone.
