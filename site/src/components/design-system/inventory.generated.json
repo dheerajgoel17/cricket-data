@@ -918,18 +918,8 @@
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/icons.tsx",
       "mobile/src/ui/sheet.tsx",
-      "mobile/src/ui/wheel.tsx",
-      "mobile/src/ui/line-strip.tsx"
+      "mobile/src/ui/wheel.tsx"
     ]
-  },
-  {
-    "path": "mobile/src/ui/line-strip.tsx",
-    "platform": "native",
-    "route": false,
-    "exports": [
-      "LineWheel"
-    ],
-    "dependencies": []
   },
   {
     "path": "mobile/src/ui/line-tabs.tsx",
