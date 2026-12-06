@@ -51,6 +51,8 @@ function propName(market, sides) {
   return name && !NON_BATTER.test(name) && !sides.some((side) => sameTeam(side, name)) ? name : null;
 }
 
+const batterStat = (market) => market.kind === "pick" ? "caught" : /\bballs(?: faced)?$/i.test(market.market) ? "balls" : "boundaries";
+
 /** Display genuine binary quotes for a caught dismissal, including a single wicket's 0.5 line. */
 function displayMarket(l) {
   const name = String(l?.market || "").trim();
@@ -293,24 +295,31 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
     const label = ref.match || `${refHome} vs ${refAway}`, markets = [], addLines = [], addFancy = [];
     // a batter the books priced before the start is linked through those lines (the same book spells him the same way: "M Taha"); anyone else through `resolve`
     const innsOf = (team) => (isMultiDay(ref.fmt) && innOf ? innOf(team || "", [refHome, refAway]) || 0 : 0);
-    const known = lines.filter((x) => pairOf(x) === pair && x.pid);
-    const link = (name, sides) => {
-      const hit = known.find((x) => namesMatch(x.book_name || x.player, name) || namesMatch(x.player, name));
-      return hit ? { pid: hit.pid, name: hit.player, team: hit.team } : (resolve ? resolve(name, sides) : null);
-    };
     const sides = [refHome, refAway];
+    const known = lines.filter((x) => x.pid && samePair(x, m));
+    const link = (name) => {
+      const exact = known.filter((x) => [x.book_name, x.player].some((n) => flat(n) === flat(name)));
+      const hits = exact.length ? exact : known.filter((x) => namesMatch(x.book_name || x.player, name) || namesMatch(x.player, name));
+      const hit = hits[0];
+      return hit && hits.every((x) => x.pid === hit.pid)
+        ? { pid: hit.pid, name: hit.player, team: hit.team }
+        : resolve?.(name, sides) || null;
+    };
+    const putProp = (l, player, stat) => {
+      const who = link(player);
+      const inn = innsOf(who?.team);
+      if (!who?.pid || stat === "caught") {
+        markets.push({ ...l, player: who?.name || player, book_name: player, pid: who?.pid, team: who?.team, stat, inn, book: l.book || FEED_BOOK });
+        return;
+      }
+      const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: l.over, under: l.under, live: true, ...heldOf(l), ...(l.first != null ? { opened: l.first } : {}) };
+      const at = addLines.find((x) => x.pid === who.pid && x.stat === stat && x.line === l.line && lineScope(x) === inn);
+      if (at) at.books.push(quote);
+      else addLines.push({ ...info, pid: who.pid, player: who.name || player, book_name: player, team: who.team || "", stat, ...(inn ? { inn } : {}), line: l.line, match: label, books: [quote] });
+    };
     for (const l of m.lines || []) {
       if (l.kind === "player_runs") {
-        const who = link(l.player, [refHome, refAway]);
-        if (who?.pid) {
-          const inn = innsOf(who.team);
-          const opened = l.first != null ? { line: l.first } : null;
-          const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: l.over, under: l.under, live: true, ...heldOf(l), ...(opened ? { opened: opened.line } : {}) }, at = addLines.find((x) => x.pid === who.pid && x.line === l.line && lineScope(x) === inn);
-          if (at) at.books.push(quote); // the same line from another book: one entry with both
-          else addLines.push({ pid: who.pid, player: who.name || l.player, book_name: l.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: l.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
-          continue;
-        }
-        markets.push({ kind: "ou", market: `${l.player} innings runs`, player: l.player, stat: "runs", line: l.line, over: l.over, under: l.under, book: l.book || FEED_BOOK, ...heldOf(l) });
+        putProp({ ...l, kind: "ou", market: l.player + " innings runs" }, l.player, "runs");
       } else if (l.kind === "team_runs") {
         const team = [refHome, refAway].find((t) => sameTeam(t, l.team)) || l.team;
         const pre = fancy.filter((x) => pairOf(x) === pair && x.key === "team_total_runs" && teamKey(x.team) === teamKey(team) && (x.inn || 1) === l.inn && !x.live);
@@ -321,11 +330,11 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
         // a batter's milestone is a props row only when that rung was not priced before the start; a batter who cannot be linked keeps the market as it is listed
         let unlinked = false;
         for (const ms of milestoneRows(l)) {
-          const who = link(ms.player, [refHome, refAway]);
+          const who = link(ms.player);
           if (!who?.pid) { unlinked = true; continue; }
           const inn = innsOf(who.team);
           if (lines.some((x) => pairOf(x) === pair && x.stat === "runs" && x.pid === who.pid && lineScope(x) === inn && x.line === ms.line && !x.books?.every((b) => b.live))) continue;
-          const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: ms.over, under: ms.under, live: true, ...heldOf(l) }, at = addLines.find((x) => x.pid === who.pid && x.line === ms.line && lineScope(x) === inn);
+          const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: ms.over, under: ms.under, live: true, ...heldOf(l) }, at = addLines.find((x) => x.pid === who.pid && x.stat === "runs" && x.line === ms.line && lineScope(x) === inn);
           if (at) at.books.push(quote);
           else addLines.push({ pid: who.pid, player: who.name || ms.player, book_name: ms.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: ms.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
         }
@@ -333,8 +342,8 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
       } else if (shownLive(l)) {
         const market = displayMarket(l);
         const name = propName(market, sides);
-        const stat = market.kind === "pick" ? "caught" : /\bballs(?: faced)?$/i.test(market.market) ? "balls" : "boundaries";
-        markets.push({ ...market, book: l.book || FEED_BOOK, ...(name ? { player: link(name, sides)?.name || name, stat } : {}) });
+        if (name) putProp(market, name, batterStat(market));
+        else markets.push({ ...market, book: l.book || FEED_BOOK });
       }
     }
     // the match's "1st innings score" is the same bet as the side's 1st-innings total while only one side has a 1st-innings line (the one batting): it takes the live line too
@@ -378,6 +387,16 @@ function fixtureMarkets(doc, fixture) {
   if (!fixture?.a || !fixture?.b) return [];
   const same = (m) => near(fixture.start, m.start_utc) && ((sameTeam(m.home, fixture.a) && sameTeam(m.away, fixture.b)) || (sameTeam(m.home, fixture.b) && sameTeam(m.away, fixture.a)));
   return (doc?.live || []).find(same)?.markets || [];
+}
+
+/** Saved player quotes use the same row mapping as the snapshot. Keep each recorded threshold and its grade. */
+export function savedPropMarkets(doc, sides) {
+  return (doc?.lines || []).flatMap((l) => {
+    if (l.kind === "player_runs" && l.player) return [{ ...l, stat: "runs" }];
+    const market = displayMarket(l);
+    const player = market && propName(market, sides);
+    return player ? [{ ...market, player, stat: batterStat(market) }] : [];
+  });
 }
 
 const savedLabel = (l) => l.market || (l.kind === "player_runs" ? `${l.player} runs` : `${l.team} ${ordinal(l.inn)}innings runs`.trim());

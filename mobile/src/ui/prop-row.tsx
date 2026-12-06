@@ -8,10 +8,10 @@ import { StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { scopeTag } from "@cricket/engine/lines.js";
-import { STATS } from "@cricket/engine/rules.js";
+import { propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
 import { odds } from "@site/lib/format";
 import type { Quote, Row } from "@/lib/hot";
-import { openPlayer } from "@/lib/nav";
+import { openPlayer, push } from "@/lib/nav";
 import { MiniBars } from "@/ui/mini-bars";
 import { PlayerAvatar } from "@/ui/player-avatar";
 import { ResultStamp, sideStamp } from "@/ui/result-stamp";
@@ -25,11 +25,14 @@ import { color, control, figure, font, space, type, t, d, w } from "@/ui/tokens"
  * Not in XI / Score unavailable replace MiniBars. Match Live stays on fixtures; In play line = in-play line/odds.
  */
 function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soFar: Standing | null; out: boolean; bars?: boolean }) {
-  const label = (STATS as any)[r.stat]?.label as string;
+  const label = propStatLabel(r.stat);
+  const binary = r.stat === "caught";
   const inPlay = !out && r.quotes.some((q: Quote) => q.live);
   const under = r.side === "under";
-  const sideLetter = under ? "U" : "O";
+  const sideLetter = propSideLabel(r.stat, under);
   const price = under ? r.under : r.over;
+  const quote = binary ? [r.over > 1 && "Yes " + odds(r.over), r.under > 1 && "No " + odds(r.under)].filter(Boolean).join(" · ") : "";
+  const open = r.idx >= 0 ? () => binary ? push("/player/" + r.idx) : openPlayer(r) : undefined;
   const scope = (scopeTag as any)(r.fmt, r.inn) as string;
   const edgeColor = out || r.edge == null ? color["muted-foreground"] : r.edge > 0 ? color.primary : color.miss;
   const stamp = !out ? sideStamp(r.side, soFar?.verdict ?? null) : null;
@@ -38,27 +41,26 @@ function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soF
     <View style={i > 0 ? styles.sep : undefined}>
       <Press
         scale={1}
-        onPress={() => openPlayer(r)}
-        accessibilityRole="link"
-        accessibilityLabel={`${r.name}, ${sideLetter} ${r.line} ${label}${price > 1 ? `, ${odds(price)}` : ""}${r.edge != null ? `, edge ${(r.edge * 100).toFixed(0)}` : ""}`}
+        onPress={open}
+        accessibilityRole={open ? "link" : undefined}
+        accessibilityLabel={`${r.name}, ${binary ? label + " " + quote : sideLetter + " " + r.line + " " + label}${!binary && price > 1 ? `, ${odds(price)}` : ""}${r.edge != null ? `, edge ${(r.edge * 100).toFixed(0)}` : ""}`}
         style={({ pressed }) => [styles.row, pressed && styles.pressed]}
       >
         <PlayerAvatar pid={r.pid} team={r.team} test={isMultiDay(r.fmt)} size={control} name={r.name} />
         <View style={styles.main}>
           <View style={styles.titleRow}>
             <Text style={styles.name} numberOfLines={1}>{r.name}</Text>
-            <TeamBadge name={r.team} size={18} />
+            {r.team ? <TeamBadge name={r.team} size={18} /> : null}
             {inPlay ? <InPlayBadge held={isHeld(r.quotes)} /> : null}
           </View>
           {!out ? (
             <View style={styles.priceRow}>
               <Text style={styles.priceLine} numberOfLines={1}>
-                <Text style={{ color: under ? color.miss : color.primary }}>{sideLetter}</Text>
-                {" "}
-                <Text>{r.line}</Text>
-                {" "}
-                <Text>{label}{scope ? ` · ${scope}` : ""}</Text>
-                {price > 1 ? <Text style={styles.odds}> {odds(price)}</Text> : null}
+                {binary ? <>{label}{scope ? " · " + scope : ""}<Text style={styles.odds}> {quote}</Text></> : <>
+                  <Text style={{ color: under ? color.miss : color.primary }}>{sideLetter}</Text>
+                  {" "}{r.line}{" "}{label}{scope ? " · " + scope : ""}
+                  {price > 1 ? <Text style={styles.odds}> {odds(price)}</Text> : null}
+                </>}
               </Text>
               {stamp ? <ResultStamp kind={stamp} /> : null}
             </View>
@@ -74,8 +76,10 @@ function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soF
         ) : <View style={styles.edge} />}
         {out ? (
           <View style={styles.statusSlot}><StatusLabel tone="muted" surface="outline">Not in XI</StatusLabel></View>
+        ) : soFar?.state === "void" ? (
+          <View style={styles.statusSlot}><StatusLabel tone="muted" surface="outline">Void</StatusLabel></View>
         ) : scoreGap ? (
-          <View style={styles.statusSlot}><Text style={styles.statusMark}>Score unavailable</Text></View>
+          <View style={styles.statusSlot}><Text style={styles.statusMark}>{r.last.length ? "Score unavailable" : "History unavailable"}</Text></View>
         ) : bars ? (
           <MiniBars last={r.last} line={r.line} max={r.max} width={72} />
         ) : (

@@ -1552,3 +1552,9 @@ test("single-over standing counts extras and waits for a confirmed complete over
   assert.equal(fancyStanding({ ...match, innings }, row), null);
   assert.equal(fancyStanding({ ...match, status: "final" }, row), null);
 });
+
+test("player boundaries count fours and sixes while keeping an unknown component unknown", () => {
+  assert.equal(liveStat({ fours: 4, sixes: 2 }, "boundaries"), 6);
+  assert.equal(liveStat({ fours: 0, sixes: 0 }, "boundaries"), 0);
+  assert.equal(liveStat({ fours: 4, sixes: null }, "boundaries"), null);
+});

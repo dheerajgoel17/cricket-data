@@ -1,20 +1,24 @@
 // What a prop row and the Home teaser say and which rows they list: one copy for the web site and the app (they used to keep their own). Plain ESM, no DOM.
+import { STATS } from "./rules.js";
 import { sideEdge } from "./stats.js";
 
 /**
  * The model's projection for a row: the edge of the over and of the under, each priced at the best any book offers for that side against the market's own no-vig chance for it, and the
  * better of the two. `rate` is the player's record over the window shown (`{hits, played}`, hits = games that cleared the line, so the under's record is the rest: pushes are not told apart
- * and a line at a whole number counts them as unders). With no edge on either side (under 10 games, no market chance, no price) the row has none and stays on the over.
+ * and a line at a whole number counts them as unders). With no edge on either side (under 10 games, no market chance, no price) the row shows a quoted side.
  * @returns {{edge: number | null, side: "over" | "under"}}
  */
 export function modelSide(rate, prior, over, under) {
   const { hits, played } = rate;
   const o = sideEdge(hits, played, prior, over);
   const u = sideEdge(played - hits, played, prior == null ? null : 1 - prior, under);
-  if (o == null && u == null) return { edge: null, side: "over" };
+  if (o == null && u == null) return { edge: null, side: !(over > 1) && under > 1 ? "under" : "over" };
   const useUnder = u != null && (o == null || u > o);
   return { edge: useUnder ? u : o, side: useUnder ? "under" : "over" };
 }
+
+export const propStatLabel = (stat) => stat === "caught" ? "Caught" : STATS[stat]?.label || stat;
+export const propSideLabel = (stat, under) => stat === "caught" ? (under ? "No" : "Yes") : under ? "U" : "O";
 
 /** The hit rate on the side the model leans to: an under ranks by how often the line was NOT cleared. */
 export const sideRate = (p, side) => (p == null ? null : side === "under" ? 1 - p : p);

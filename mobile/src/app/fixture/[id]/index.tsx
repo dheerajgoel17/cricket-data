@@ -8,10 +8,10 @@ import Animated, { useSharedValue } from "react-native-reanimated";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
-import { liveForFixture, scorecardRank } from "@cricket/engine/live.js";
+import { liveForFixture, scorecardRank, teamKey } from "@cricket/engine/live.js";
 import { fixtureBooks, sameFixture } from "@cricket/engine/lines.js";
-import { STATS } from "@cricket/engine/rules.js";
-import { modelSide } from "@cricket/engine/props-view.js";
+import { propQuoteRows, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { modelSide, propStatLabel } from "@cricket/engine/props-view.js";
 import { DEFAULTS, SORT_LABEL, WIN_LABEL, activeFilters, clearFilter, enoughHistory, narrow, options, order, type Screener, type Sort, type Win } from "@site/lib/screener";
 import { FORMATS } from "@cricket/engine/util.js";
 import { collectGrid } from "@site/lib/grid";
@@ -20,8 +20,8 @@ import { shortVenue } from "@site/lib/format";
 import { fixtureHasGround } from "@site/lib/ground";
 import { shareFixtureUrl } from "@site/lib/share";
 import { SITE_URL } from "@/lib/config";
+import type { Row } from "@/lib/hot";
 import { dayLabel, localTime, seriesName } from "@/lib/format";
-import { MAX_ROWS } from "@/lib/hot";
 import { fancyMarketPath, goBack, groundPath, push } from "@/lib/nav";
 import { linesQuery, liveQuery } from "@/lib/queries";
 import { useFixtureBooks, useSavedInplay } from "@/lib/archive";
@@ -43,8 +43,8 @@ import { GridFilters, TrendList } from "@/ui/grid-table";
 import { useScreenInsets } from "@/ui/insets";
 import { MatchAccordions, ScorecardCard } from "@/ui/live-board";
 import { MatchFancy } from "@/ui/match-fancy";
-import { LiveMarketRow } from "@/ui/live-market-row";
-import { livePropRows, savedRows } from "@cricket/engine/inplay-lines.js";
+import { resolveBookPlayer } from "@site/lib/book-player";
+import { livePropRows, savedPropMarkets, savedRows } from "@cricket/engine/inplay-lines.js";
 import { SavedInplay } from "@/ui/saved-inplay";
 import { TeamBadge } from "@/ui/team-badge";
 import { INNINGS_BALLS } from "@site/lib/scorecard-names";
@@ -85,8 +85,17 @@ export default function FixturePage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [draft, setDraft] = useState({ win: DEFAULTS.win, sort: DEFAULTS.sort, team: DEFAULTS.team });
   const { rows, isLoading, scoring, error, soFarOf, outOf, matchOf } = useHotView(scope, undefined, archived ? doc : undefined, filters.inns === "all" ? undefined : filters.inns);
+  const stats = useStore();
+  const store: any = stats.data?.store;
+  const rz = stats.data?.rz;
+  const quoted = useMemo<Row[]>(() => {
+    if (!f) return [];
+    const resolve = store && rz ? (name: string, sides: string[]) => resolveBookPlayer(name, sides, rz, store, (side) => store.teams.findIndex((t: any) => teamKey(t.n) === teamKey(side))) : null;
+    const markets = final ? savedPropMarkets(saved, [f.a, f.b]) : [...livePropRows(doc, f), ...unindexedLiveProps(doc, f, store)];
+    return propQuoteRows(markets, f, store, resolve);
+  }, [doc, f, final, rz, saved, store]);
   // this match: the same two sides, a Test on any of its days, not the series' next game
-  const here = useMemo(() => (f ? rows.filter((r) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: f.a, b: f.b, start: f.start, fmt: f.fmt })) : []), [rows, f]);
+  const here = useMemo(() => (f ? withPropQuotes(rows.filter((r) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: f.a, b: f.b, start: f.start, fmt: f.fmt })), quoted) : []), [rows, f, quoted]);
   const statKeys = useMemo(() => [...new Set(here.map((r) => r.stat))], [here]);
   const stat = statKeys.includes(filters.stat) ? filters.stat : "all";
   const propTeams = useMemo(() => options(here, "team", scope?.teams), [here, scope]);
@@ -98,14 +107,9 @@ export default function FixturePage() {
       .map((r) => ({ ...r, ...modelSide(r[win], r.prior, r.over, r.under), live: matchOf(r)?.status === "live", out: outOf(r) }));
     // players in scorecard order (crease, bowler now, batting order, bowling order) while the match is on
     const place = scorecardRank(item?.live);
-    return order(narrow(scored, filters, scope?.teams), filters, place ? (r: any) => place(r.name) : null).slice(0, MAX_ROWS);
+    return order(narrow(scored, filters, scope?.teams), filters, place ? (r: any) => place(r.name) : null);
   }, [here, stat, filters, matchOf, outOf, item?.live, scope]);
 
-  // Player markets without a scored row use the book’s quotes.
-  const quoted = useMemo(() => (f ? livePropRows(doc, f, stat) : []), [doc, f, stat]);
-
-  const stats = useStore();
-  const store: any = stats.data?.store;
   const matchesReady = stats.matchesReady;
   const [gStat, setGStat] = useState("sixes"), [gLine, setGLine] = useState(0.5), [games, setGames] = useState(10), [hit, setHit] = useState(0.6);
   const fmt = f && FORMATS.includes(f.fmt) ? f.fmt : "T20";
@@ -175,7 +179,7 @@ export default function FixturePage() {
                 <>
                   <View style={filterBar.row}>
                     <ChipsEdge>
-                      <CapsuleTabs flush label="Stat" items={[["all", "All props"], ...statKeys.map((k) => [k, (STATS as any)[k]?.label ?? k] as [string, string])]} value={stat} onChange={(stat) => setFilters((s) => ({ ...s, stat }))} />
+                      <CapsuleTabs flush label="Stat" items={[["all", "All props"], ...statKeys.map((k) => [k, propStatLabel(k)] as [string, string])]} value={stat} onChange={(stat) => setFilters((s) => ({ ...s, stat }))} />
                     </ChipsEdge>
                     <FilterButton label={WIN_LABEL[filters.win]} count={active.length} onPress={() => {
                       setDraft({ win: filters.win, sort: filters.sort, team: filters.team });
@@ -188,26 +192,20 @@ export default function FixturePage() {
                       <Press accessibilityRole="button" onPress={() => setFilters((s) => ({ ...s, win: DEFAULTS.win, sort: DEFAULTS.sort, team: DEFAULTS.team }))}><Text style={filterBar.clear}>Clear all</Text></Press>
                     </HScroll>
                   ) : null}
-                  {quoted.length ? (
-                    <View>
-                      {quoted.map((m: any, i: number) => <LiveMarketRow key={[m.player, m.stat, m.market, m.line, m.book].join("|")} m={m} sides={[f.a, f.b]} separated={i > 0} />)}
-                    </View>
-                  ) : null}
-                  {isLoading ? (
+                  {isLoading && !shown.length ? (
                     <Working label="Scoring this match's lines…" rows={4} />
                   ) : error && !here.length ? (
                     <View style={styles.pad}><EmptyState title="Could not score lines" body="Go back and try again." /></View>
                   ) : shown.length ? (
                     <View>
-                      {shown.map((r, i) => <PropRow key={`${r.idx}${r.stat}${r.start}${r.inn}${r.quotes?.some((q: any) => q.live) ? "L" : ""}`} r={r} i={i} soFar={soFarOf(r)} out={r.out} />)}
+                      {shown.map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} />)}
                       {scoring ? <Working label="Scoring more lines…" /> : null}
                     </View>
                   ) : scoring ? (
                     <Working label="Scoring this match's lines…" />
-                  ) : quoted.length ? null : (
+                  ) : (
                     <View style={styles.pad}><EmptyState title={active.length || stat !== "all" ? "No props match these filters" : here.length ? "Not enough history" : "No props yet"} body={active.length || stat !== "all" ? "Change a filter to see more props." : here.length ? "Try a different hit-rate window." : "No player props are priced for this match yet."} /></View>
                   )}
-                  {final ? <SavedInplay key={f.id} doc={saved} sides={[f.a, f.b]} scope="props" /> : null}
                 </>
               ) : tab === "fancy" ? (
                 <>

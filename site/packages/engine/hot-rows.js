@@ -1,7 +1,7 @@
 // Hot props rows: one priced line scored against the player's history (hit rate over the last 5 / 10 games, this year, against the opponent, at the ground). One definition, used by the
 // phone's scoring loop (mobile/src/lib/hot.ts), by the build-time script that publishes the result (site/scripts/hot-rows.mjs, docs/PROJECT_GUIDE.md 5.11) and by the phone again to read
 // that file back (`seedRow`). Plain ESM, no DOM. Every number is the engine's (`runPlan`, `windowRate`); nothing here is a model.
-import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture } from "./lines.js";
+import { bookLinesFor, bookName, bookQuotes, keepMsFor, lineScope, sameFixture } from "./lines.js";
 import { venueStem } from "./markets.js";
 import { resolvePlayerLabel } from "./player-label.js";
 import { runPlan } from "./plan.js";
@@ -22,11 +22,23 @@ export const isLiveLine = (l) => !!l.books?.some((x) => x.live);
 /** Every in-play quote of a row is one no book offers right now (`holdLines`): the row is marked Suspended. */
 export const isHeld = (quotes) => { const live = (quotes || []).filter((q) => q.live); return live.length > 0 && live.every((q) => q.held); };
 
-/** One row per player, stat, match, innings scope and kind of line (pre-match or live): the key a scored row is kept under. */
-export const lineKey = (l) => `${l.pid}|${l.stat}|${l.fmt}|${matchChipId(l.match, l.start_utc, l.fmt)}|${lineScope(l)}|${isLiveLine(l) ? "live" : ""}`;
+// Live totals can quote an over and an under on different thresholds. Keep each threshold with its own prices.
+const separateLiveThreshold = (stat, live) => live && (stat === "balls" || stat === "boundaries");
 
-/** Same identity as `lineKey`, from a scored row (`start` not `start_utc`; live from its quotes). */
-export const rowLineKey = (r) => `${r.pid}|${r.stat}|${r.fmt}|${matchChipId(r.match, r.start, r.fmt)}|${r.inn || 0}|${r.quotes?.some((q) => q.live) ? "live" : ""}`;
+/** One row per player, stat, match, innings scope and kind of line (pre-match or live): the key a scored row is kept under. */
+export const lineKey = (l) => {
+  const live = isLiveLine(l);
+  return lineKeyOf(l, l.start_utc, live, lineScope(l));
+};
+
+/** Same identity as the book line, recovered from a scored row. */
+export const rowLineKey = (r) => lineKeyOf(r, r.start, r.quotes?.some((q) => q.live), r.inn || 0);
+
+function lineKeyOf(row, start, live, inn) {
+  const key = [row.pid, row.stat, row.fmt, matchChipId(row.match, start, row.fmt), inn, live ? "live" : ""];
+  if (separateLiveThreshold(row.stat, live)) key.push(row.line);
+  return key.join("|");
+}
 
 /** Pre-match book lines only (history scoring for these is stable across the ~15 s in-play poll). */
 export const prematchLines = (lines) => (lines || []).filter((l) => !isLiveLine(l));
@@ -65,7 +77,9 @@ export function groupByChip(lines) {
 /** The books' view of one line (`bookLinesFor`), from only the lines of its own match and kind. Null when no book has it. */
 export function booksOf(l, byChip, now) {
   const chip = matchChipId(l.match, l.start_utc, l.fmt);
-  return bookLinesFor({ lines: (byChip.get(chip) ?? []).filter((x) => isLiveLine(x) === isLiveLine(l)) }, l.pid, l.stat, l.fmt, now, keepMsFor(l.fmt), lineScope(l));
+  const live = isLiveLine(l);
+  const split = separateLiveThreshold(l.stat, live);
+  return bookLinesFor({ lines: (byChip.get(chip) ?? []).filter((x) => isLiveLine(x) === live && (!split || x.line === l.line)) }, l.pid, l.stat, l.fmt, now, keepMsFor(l.fmt), lineScope(l));
 }
 
 /** The opponent of the line's team in "A vs B". */
@@ -93,6 +107,59 @@ export const HISTORY_FIELDS = ["idx", "name", "line", "prior", "opp", "venue", "
 /** The venue of a line's fixture, from the schedule. */
 export const venueOf = (b, l, fixtures) => String((fixtures || []).find((f) => sameFixture({ match: b.match, start_utc: b.start_utc, fmt: l.fmt }, f))?.venue || "");
 
+/**
+ * Markets with a price but no scored row use the same Props row structure and identity.
+ * @param {any[]} markets
+ * @param {any} fixture
+ * @param {any} store
+ * @param {((name: string, sides: string[]) => any) | null} [resolve]
+ */
+export function propQuoteRows(markets, fixture, store, resolve = null) {
+  const { a, b, start, fmt, venue = "", series = "" } = fixture;
+  const match = a + " vs " + b, rows = new Map();
+  for (const m of markets) {
+    const originalIdx = store?.P?.id?.indexOf(m.pid) ?? -1;
+    const who = originalIdx < 0 ? resolve?.(m.player, [a, b]) : null;
+    const pid = who?.pid || m.pid || "";
+    const idx = who ? store?.P?.id?.indexOf(pid) ?? -1 : originalIdx;
+    const name = resolvePlayerLabel(idx < 0 ? m.player : store.playerName(idx), { bookName: m.player });
+    const team = m.team || who?.team || "", line = m.stat === "caught" ? 0.5 : m.line;
+    if (!Number.isFinite(line)) continue;
+    const over = m.stat === "caught" ? m.outcomes?.find((o) => o.label === "Yes")?.price : m.over;
+    const under = m.stat === "caught" ? m.outcomes?.find((o) => o.label === "No")?.price : m.under;
+    const key = [pid || name, m.stat, m.inn || 0, line].join("|");
+    const r = rows.get(key) || { ...historyOf({ entries: [], line, opp: "", venue: "", startUtc: start, year: "" }), gender: fixture.gender === "female" ? 1 : 0, comp: series, day: 0, idx, pid, inn: m.inn || 0, name, bookName: m.book_name || m.player, team, opp: team ? opponentOf(match, team) : "", stat: m.stat, line, fmt, match, start, over: 0, under: 0, quotes: [], prior: null, edge: null, venue };
+    r.over = Math.max(r.over, over || 0);
+    r.under = Math.max(r.under, under || 0);
+    r.quotes.push({ source: m.book, name: bookName(m.book), line, over: over ?? null, under: under ?? null, best: false, live: true, held: m.held });
+    if (m.verdict != null && Number.isFinite(m.result)) r.stored = m.result;
+    if (m.void) r.voided = true;
+    rows.set(key, r);
+  }
+  return [...rows.values()];
+}
+
+/** A book identity may arrive in the lines file before the corresponding player index ships. */
+export function unindexedLiveProps(doc, fixture, store) {
+  if (!store?.P?.id) return [];
+  return (doc?.lines || []).flatMap((l) => {
+    if (!isLiveLine(l) || !sameFixture(l, fixture) || store.P.id.includes(l.pid)) return [];
+    return l.books.flatMap((q) => q.live ? [{ ...l, ...q, book: q.source }] : []);
+  });
+}
+
+/**
+ * Saved quotes own their fixture's matching in-play thresholds. Keep other current and pre-match rows.
+ * @template {{pid?: string, name?: string, stat: string, line: number, inn?: number, quotes?: {live?: boolean}[]}} T
+ * @param {T[]} rows
+ * @param {T[]} quotes
+ */
+export function withPropQuotes(rows, quotes) {
+  const key = (r) => [r.pid || r.name, r.stat, r.line, r.inn].join("|");
+  const covered = new Set(quotes.map(key));
+  return rows.filter((r) => !r.quotes?.some((q) => q.live) || !covered.has(key(r))).concat(quotes);
+}
+
 /** The row: the line's own fields (book names, quotes, prices) and a history. `day` is the viewer's, so it is not here. `names` is the optional source full-name map (names.json). */
 export function rowOf({ store, l, b, idx, hist, venue, opp, names }) {
   const main = b.main;
@@ -117,7 +184,7 @@ export async function scoreLine({ store, rz, l, byChip, fixtures, now, year, inn
   const main = b.main, inn = lineScope(l);
   const r = await runPlan(store, rz, { kind: "player_prop", stat: l.stat, line: main.line, side: "over", filters: { format: l.fmt, team_innings: inn || null, innings }, split_by: [] }, { playerIdx: idx });
   const entries = r?.ok ? r.chart?.entries || [] : [];
-  if (!entries.length) return null;
+  if (!entries.length && !isLiveLine(l)) return null;
   const opp = opponentOf(b.match, l.team), venue = venueOf(b, l, fixtures);
   return rowOf({ store, l, b, idx, venue, opp, names, hist: historyOf({ entries, line: main.line, opp, venue, startUtc: b.start_utc, year }) });
 }

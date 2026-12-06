@@ -922,3 +922,8 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 ### 2026-12-06 · Match odds graph: Tips card shape and touch reading
 
 `MoveChart` is now the Tips units card (`TipsHero` / `PnlCurve` shape): rounded `ring-hairline` card, caption, the figure big above a full-width curve, and for two lines the Tips stat row (label caps over a metric figure). Touch or hover reads any moment (cursor, a dot on each line, the figures and the time of that moment; the latest when not touching). The side switch and the session / run line picker are `PillGroup` chips inside the card. The section headings and the favourite-changed note are gone.
+
+### 2026-12-06 · Player props for live batting markets
+
+- **Components:** Web PropLines, the mobile PropRow, and the row density catalogue.
+- **Change:** Fixture Props uses its existing row layout for live Balls Faced, Boundaries and Caught quotes and for saved player lines. Player identity supplies the portrait and team flag. The same layout shows quoted decimal prices when history is unavailable.
