@@ -226,6 +226,14 @@ def _trip(name: str) -> None:
     _STATE.setdefault("tripped", []).append(name)
 
 
+def _shape(exc: Exception) -> str:
+    """For a malformed answer (no HTTP error): where it broke and the exception's short text, plain characters only."""
+    if isinstance(exc, urllib.error.URLError):
+        return ""
+    text = re.sub(r"[^A-Za-z0-9 _.,:;'()\[\]-]", "", str(exc))[:80].strip()
+    return f" (line {exc.__traceback__.tb_lineno if exc.__traceback__ else 0}: {text})"
+
+
 def _reason(exc: Exception) -> str:
     """The provider's short error code, else its message (plain characters, 80 at most), so a refusal says why."""
     try:
@@ -284,7 +292,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
             return _clean(json.loads(content), ids, sides)
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
             _STATE["errors"] += 1
-            _STATE["last_error"] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}{_reason(exc)}"  # never the key or the post
+            _STATE["last_error"] = f"{name}: {type(exc).__name__}{' ' + str(exc.code) if hasattr(exc, 'code') else ''}{_reason(exc) or _shape(exc)}"  # never the key or the post
             code = getattr(exc, "code", 0)
             if code in (400, 401, 403, 404):  # the key or the request is wrong: asking again cannot help
                 return None
