@@ -367,6 +367,7 @@
       "mobile/src/ui/glass.tsx",
       "mobile/src/ui/live-strip.tsx",
       "mobile/src/ui/press.tsx",
+      "mobile/src/ui/tab-popover.tsx",
       "mobile/src/ui/text.tsx"
     ]
   },
@@ -1330,6 +1331,19 @@
       "TabFade"
     ],
     "dependencies": []
+  },
+  {
+    "path": "mobile/src/ui/tab-popover.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "TabPopover"
+    ],
+    "dependencies": [
+      "mobile/src/ui/glass.tsx",
+      "mobile/src/ui/press.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/team-badge.tsx",

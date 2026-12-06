@@ -984,3 +984,6 @@ A `Sheet` opened from inside another sheet (the line wheel over the Custom line 
 ### 2026-12-06 · Bottom sheet and stacking follow the author's code (app)
 
 `Sheet` now runs the "Scrollable bottom sheet" mechanics of Enzo Manuel Mangano (github.com/enzomanuelmangano/demos): own spring open and close, fading backdrop and content, a drag that only goes down, 75 pt grabber. Stacking follows his "Stacked bottom sheet": the sheet under steps back 5% on a spring and lifts to leave a 35 pt strip above the new sheet; the new sheet has no extra scrim. The `full` option (Props filters, removed) is gone. Both are credited in `ui/sheet.tsx`.
+### 2026-12-06 · Tab quick actions (app)
+
+Long-press a bottom tab for quick actions (`TabPopover`, model `lib/quick-actions.ts`, tested): Fixtures jumps to In play / Pre-match, Player props to Today; other tabs have none. The panel motion (fade, settle from 0.97, tap-away layer) is adapted from Ritesh's Motion Bottom Tabs Popovers (rit3zh/expo-motion-tabs); no blur, no card morph, `spring.settle` from the tokens.

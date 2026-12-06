@@ -1,7 +1,8 @@
 import { mark } from "@/lib/perf";
 import { lazyTab } from "@/ui/lazy-tab";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { subscribeQuick, takeQuick, type QuickIntent } from "@/lib/quick-actions";
 import { Platform, StyleSheet, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useQueryClient } from "@tanstack/react-query";
@@ -34,6 +35,13 @@ function PlayerProps() {
   mark("render:PlayerProps");
   const inset = useScreenInsets();
   const [sc, setSc] = useState<Screener>({ ...DEFAULTS });
+  // a long-press quick action on the Player props tab (components/tab-bar.tsx) picks the day, as a tap on the date strip would
+  useEffect(() => {
+    const apply = (i: QuickIntent) => { if (i.kind === "day") setSc((s) => ({ ...s, day: i.day, match: "all" })); };
+    const first = takeQuick("props");
+    if (first) apply(first);
+    return subscribeQuick("props", apply);
+  }, []);
   const dateCells = useMemo(() => hotDayCells(), []);
   const { rows: raw, isLoading, scoring, error, otherDay, soFarOf, outOf, matchOf, refetch } = useHotViewWithRefetch(Number(sc.day), sc.inns === "all" ? undefined : sc.inns);
   // a score tick gives `outOf` a new identity every 3 s while a match is on; rows keep their identity unless their own `live` / `out` changed, so the memos below and each PropRow stay put

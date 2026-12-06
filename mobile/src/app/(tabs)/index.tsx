@@ -4,6 +4,7 @@ import { FlatList, Platform, StyleSheet, useWindowDimensions, View } from "react
 import { layoutWidth } from "@/lib/fit";
 import type { HomePhase } from "@site/lib/home-phase";
 import { EMPTY_PHASE, phaseView, type RailItem } from "@/lib/rail";
+import { subscribeQuick, takeQuick, type QuickIntent } from "@/lib/quick-actions";
 import { useLater } from "@/lib/use-later";
 import { useNow } from "@/lib/use-now";
 import { useRail } from "@/lib/use-rail";
@@ -36,6 +37,13 @@ function Fixtures() {
   const inset = useScreenInsets();
   const width = layoutWidth(useWindowDimensions().width, Platform.OS);
   const [asked, setAsked] = useState<HomePhase>();
+  // a long-press quick action on the Fixtures tab (components/tab-bar.tsx) picks the phase, as a tap on the phase bar would
+  useEffect(() => {
+    const apply = (i: QuickIntent) => { if (i.kind === "phase") setAsked(i.phase); };
+    const first = takeQuick("index");
+    if (first) apply(first);
+    return subscribeQuick("index", apply);
+  }, []);
   const [railH, setRailH] = useState(0);
   // the rail paints first; the props block (the tape, the chips, the rows) mounts after it as a transition, in slices
   const propsReady = useLater(ready);
