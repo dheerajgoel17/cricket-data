@@ -108,6 +108,10 @@ def _fixture_vs(text: str, raw: str):
         line = re.sub(r"^[^A-Za-z0-9]+", "", re.sub(_SITE, " ", line)).strip()
         if line and (header := _VS.fullmatch(line)):
             return header
+    for line in (text or "").splitlines():  # chatter above the fixture ("This is still very much on" / "SS W v MS W ...") stays out of the first side
+        line = re.sub(r"^[^A-Za-z0-9]+", "", re.sub(_SITE, " ", line)).strip()
+        if line and (found := _VS.search(line)):
+            return found
     return _VS.search(re.sub(_SITE, " ", raw))
 _WINNER = re.compile(
     r"^(?P<sel>draw|(?!(?:will|i|we|you|may|might|should|would)\b)[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)\s+(?P<act>backed|back|laid|lay)(?:\s+(?:again|more))?\s*"
@@ -396,6 +400,11 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
 
     lines = [re.sub(r"^[^A-Za-z0-9]+", "", line.strip()) for line in text.splitlines() if line.strip()]
     first = lines[0] if lines else raw
+
+    def on_lines(rx: re.Pattern[str]):
+        """The anchored pattern on the line that carries the pick: a line of chatter above it ("Loss", "You Beauty") is not part of the side's name."""
+        return next((m for ln in lines if (m := rx.match(_FILLER.sub("", " ".join(ln.split()))))), None) or rx.match(raw)
+
     selection = lines[1] if len(lines) > 1 and _PREMATCH.match(first) else first
     pick: dict[str, Any] | None = None
     pp = _ANNOUNCED_PP.match(selection) or next((match for ln in lines if (match := _PERFORMANCE.match(ln))), None)
@@ -415,13 +424,13 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     if not pick and first_side:  # "First innings total under 293.5"
         pick = {"kind": "fancy", "team": "", "market": "first_innings_runs_premium" if re.search(r"\bpremium\b", raw, re.I) else "first_innings_runs", "inn": 0,
                 "side": first_side["side"].lower(), "line": float(first_side["line"]), **stake_bits, **match_bits}
-    team_stat = _TEAM_STAT_LINE.match(raw)
+    team_stat = on_lines(_TEAM_STAT_LINE)
     if not pick and team_stat and not re.match(r"(?:total|match|team)\b", team_stat["team"], re.I) and float(team_stat["line"]) >= (3.5 if team_stat["stat"].lower().startswith("six") else 5):
         # "West Indies a fours under 22.5": a line no single player reaches is a team line
         stat = "sixes" if team_stat["stat"].lower().startswith("six") else "fours"
         pick = {"kind": "fancy", "team": _clean(team_stat["team"]), "market": f"team_total_{stat}", "inn": 0, "side": team_stat["side"].lower(),
                 "line": float(team_stat["line"]), **stake_bits, **match_bits}
-    runline = _RUNLINE.match(raw)
+    runline = on_lines(_RUNLINE)
     if not pick and runline:
         first_innings = runline["market"].lower() == "first innings total"
         team = _clean(runline["team"] or "")
@@ -442,7 +451,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "prop", "player_name": _clean(pp["name"]), "stat": "points", "side": "over" if side in ("over", "yes") else "under",
                 "line": _half(side, float(pp["line"])), **stake_bits, **match_bits}
     body = re.sub(r"^.{1,80}?#pre[ -]?match\s+(?:#pick\d+\s+)?", "", raw, flags=re.I) if _VS.search(raw.split("#", 1)[0]) else ""
-    labelled = _TEAM_MARKET.match(raw) or (_TEAM_MARKET.match(body) if body else None)  # "PAK v SL #PreMatch SL 1st Inns 10 Over Runs Over 28.5"
+    labelled = on_lines(_TEAM_MARKET) or (_TEAM_MARKET.match(body) if body else None)  # "PAK v SL #PreMatch SL 1st Inns 10 Over Runs Over 28.5"
     if not pick and labelled:
         overs = int(labelled["overs"] or 0)
         stat = (labelled["stat"] or "runs").lower()
@@ -451,12 +460,12 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 "market": (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if re.search(r"\bvalid only if\b[^()]*\bbats?\s+first\b", raw, re.I) else ""),
                 "inn": int(labelled["inn"] or labelled["inn2"] or 0), "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(labelled["line"] or labelled["exchange_line"])), **stake_bits, **match_bits}
-    fow = _FOW.match(raw)
+    fow = on_lines(_FOW)
     if not pick and fow:  # "ENG Fall of 4 wicket Runs 115 Not": the side's score when its nth wicket falls
         side = (fow["side"] or fow["xside"]).lower()
         pick = {"kind": "fancy", "team": _clean(fow["team"]), "market": f"fow_{int(fow['n'])}", "inn": 0, "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(fow["line"] or fow["xline"])), **stake_bits, **match_bits}
-    scored = _TO_SCORE.match(raw)
+    scored = on_lines(_TO_SCORE)
     if not pick and scored:
         side = scored["side"].lower()
         pick = {"kind": "fancy", "team": _clean(scored["team"]), "market": f"overs_{int(scored['overs'])}",
@@ -506,7 +515,8 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         name = _clean(prop.group(1))
         if side and name and not _FANCY_NAME.search(name):
             if not has_stat and line >= 50:
-                pick = {"kind": "fancy", "side": side, "line": line, "team": name, "market": name, **stake_bits, **match_bits}
+                name = re.sub(r"\s+to\s+score$", "", name, flags=re.I)  # "South Africa To Score Over 299.5": the side is South Africa
+                pick = {"kind": "fancy", "side": side, "line": line, "team": name, "market": "team_total_runs", "inn": 0, **stake_bits, **match_bits}
             else:
                 stat = _STAT_MAP.get((prop.group(4) or "runs").lower(), "runs")
                 pick = {"kind": "prop", "side": side, "line": line, "player_name": name, "stat": stat, **stake_bits, **match_bits}

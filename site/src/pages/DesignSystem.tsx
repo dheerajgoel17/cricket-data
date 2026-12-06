@@ -25,6 +25,7 @@ import { Field, LiveForm, NativeSelect } from "@/components/app/forms";
 import { HeroWash, sideAccent } from "@/components/app/hero-wash";
 import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
+import { MoveChart, OddsStrip } from "@/components/app/market-panel";
 import { Note } from "@/components/app/note";
 import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
@@ -173,6 +174,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("DetailSplit + StickyPanel"), label: "DetailSplit" },
     { id: slugify("CardGrid"), label: "CardGrid" },
     { id: slugify("MatchScoreboard"), label: "MatchScoreboard" },
+    { id: slugify("MarketPanel"), label: "MarketPanel" },
     { id: slugify("TeamBadge sizes"), label: "Badges" },
     { id: slugify("BookTable"), label: "BookTable" },
     { id: slugify("LadderRow"), label: "LadderRow" },
@@ -613,6 +615,26 @@ export function DesignSystemPage() {
               />}
             />
             <MatchInfoRow badge="LIVE" livePulse series="ICC T20 World Cup" meta={<>T20 · Men</>} className="border-t border-hairline" />
+          </div>
+        </PreviewFrame>
+        <PreviewFrame
+          title="MarketPanel"
+          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay, the session and run line with their overs, as the source writes them) and two separate step graphs (MoveChart): match odds and line movement. A price holds until the next change; nothing is smoothed or invented."
+          source="components/app/market-panel.tsx"
+          canvasClassName="items-stretch bg-background"
+        >
+          <div className="w-full min-w-0 overflow-hidden rounded-lg border border-hairline bg-card">
+            <OddsStrip markets={{ fav: { abbr: "NAM" }, match: { back: 1.48, lay: 1.5 }, session: { a: "52", b: "53" }, session_overs: "6", lambi: { a: "341", b: "343" }, lambi_overs: "50" }} />
+            <div className="grid gap-snug border-t border-hairline px-gutter py-snug sm:grid-cols-2">
+              <MoveChart label="Match odds movement" series={[
+                { id: "back", label: "Back", tone: "back", points: [{ t: 0, y: 1.52 }, { t: 6e5, y: 1.5 }, { t: 12e5, y: 1.46 }, { t: 18e5, y: 1.48 }] },
+                { id: "lay", label: "Lay", tone: "lay", points: [{ t: 0, y: 1.54 }, { t: 6e5, y: 1.52 }, { t: 12e5, y: 1.48 }, { t: 18e5, y: 1.5 }] },
+              ]} />
+              <MoveChart label="Session movement" decimals={0} series={[
+                { id: "low", label: "Lower figure", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
+                { id: "high", label: "Higher figure", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
+              ]} />
+            </div>
           </div>
         </PreviewFrame>
         <PreviewFrame title="TeamBadge sizes" description="xs/sm/md initials use text-caption; lg/xl use callout/title. Flag for tight rows." source="components/app/badges.tsx">

@@ -14,14 +14,6 @@
       "x_handle": "TradeCric"
     },
     {
-      "tipster_key": "x_the_cricket_edge",
-      "name": "The Cricket Edge",
-      "tg_kind": "private",
-      "tg_channel": "-1004410773188",
-      "x_handle": "TheCricEdge0",
-      "avatar": "https://pbs.twimg.com/profile_images/2111781996196446208/kLspLsOe_400x400.jpg"
-    },
-    {
       "tipster_key": "valuebets_28",
       "name": "Value Bets",
       "tg_kind": "public",

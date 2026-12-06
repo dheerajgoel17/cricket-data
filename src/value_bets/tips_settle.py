@@ -313,7 +313,7 @@ def _archive_gender(arc: dict) -> bool:
     return any(_WOMEN.search(n) for n in archive._sides({"match": arc["match"]}))
 
 
-def _player(match: dict, name: str, pid: str) -> dict | None:
+def _player(match: dict, name: str, pid: str, surname_only: bool = True) -> dict | None:
     rows = match.get("players") or []
     named = [p for p in rows if name and ledger._name_key(p.get("player", "")) == ledger._name_key(name)]
     hits = [p for p in rows if pid and p.get("player_id") == pid] or named
@@ -329,6 +329,8 @@ def _player(match: dict, name: str, pid: str) -> dict | None:
         hits = [p for p in rows if same_initial(p) and (p.get("player") or "").split()[-1].lower() == surname]
         if not hits and len(surname) >= 5:  # one letter off ("CURRUN" for "Curran"), accepted only when that is a single player with that first initial
             hits = [p for p in rows if same_initial(p) and _one_letter_off(surname, (p.get("player") or "").split()[-1].lower())]
+        if not hits and surname_only and len(words) == 1 and len(surname) >= 4:  # "Pretorius" for "LG Pretorius": the surname alone, when one player in the match has it
+            hits = [p for p in rows if (p.get("player") or "").split()[-1:] and (p.get("player") or "").split()[-1].lower() == surname]
     return hits[0] if len(hits) == 1 else None
 
 

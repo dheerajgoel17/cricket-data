@@ -1944,6 +1944,19 @@
     "dependencies": []
   },
   {
+    "path": "site/src/components/app/market-panel.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "MarketPanel",
+      "MoveChart",
+      "OddsStrip"
+    ],
+    "dependencies": [
+      "site/src/components/app/pill-tabs.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/match-fancy.tsx",
     "platform": "web",
     "route": false,
@@ -2927,6 +2940,7 @@
       "site/src/components/app/hero-wash.tsx",
       "site/src/components/app/line-ladder.tsx",
       "site/src/components/app/match-scoreboard.tsx",
+      "site/src/components/app/market-panel.tsx",
       "site/src/components/app/note.tsx",
       "site/src/components/app/android-app-banner.tsx",
       "site/src/components/app/status-label.tsx",
@@ -2972,6 +2986,7 @@
       "site/src/components/app/fixture-card.tsx",
       "site/src/components/app/match-scoreboard.tsx",
       "site/src/components/app/live-board.tsx",
+      "site/src/components/app/market-panel.tsx",
       "site/src/components/app/recent-form.tsx",
       "site/src/components/app/fixture-ground.tsx",
       "site/src/components/app/animated-height.tsx",

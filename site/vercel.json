@@ -25,6 +25,9 @@
     "api/geo.js": {
       "maxDuration": 5
     },
+    "api/market.js": {
+      "maxDuration": 15
+    },
     "api/inplay.js": {
       "maxDuration": 15
     },

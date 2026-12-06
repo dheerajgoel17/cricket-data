@@ -16,7 +16,6 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -79,7 +78,7 @@ _LOCK = threading.Lock()
 
 
 def enabled() -> bool:
-    return os.getenv("TIPS_AI_READ") == "1" and len(readers()) >= 2
+    return os.getenv("TIPS_AI_READ") == "1" and len(readers()) >= 1
 
 
 def rules_intent(text: str, pick: dict | None = None) -> str:
@@ -97,9 +96,9 @@ def verdict(rules: str, a: dict | None, b: dict | None, parent_id: str = "") -> 
     if not a and not b:
         return "unverified", "no model answered"
     note = ""
-    if not a or not b:  # one provider is resting or out of allowance: rely on the other; the post still needs the rules and that reader to agree
+    if not a or not b:  # the first reader's answer was clear (or the other is resting): the post still needs the rules and that reader to agree
         a = b = a or b
-        note = " (one reader; the other is resting)"
+        note = " (one reader)"
     ia, ib = a["intent"], b["intent"]
     norm = lambda i: "close" if i in CLOSING else i  # noqa: E731
     if norm(ia) != norm(ib) or (ia in CLOSING and a.get("closes") != b.get("closes")):
@@ -296,21 +295,34 @@ def _entry(entry_id: str, pick: dict, text: str) -> dict:
     return {"id": entry_id, "team": pick.get("team") or pick.get("player_name") or "", "action": pick.get("action") or "", "post": " ".join(text.split())[:80]}
 
 
-def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None) -> tuple[dict | None, dict | None]:
-    """Two readings: the first two readers in parallel; a reader that gives nothing is replaced by the next one."""
+def clear(reading: dict | None, rules: str, text: str) -> bool:
+    """Is one reader's answer enough on its own? It answered, it agrees with the rules on what the post is, and an entry's plays all check out against the post."""
+    if not reading:
+        return False
+    norm = lambda i: "close" if i in CLOSING else i  # noqa: E731
+    if norm(reading["intent"]) != norm(rules):
+        return reading["intent"] == "entry" and bool(agreed_plays(reading, None, text))  # the rules missed a play the model found in the post's own words
+    return reading["intent"] != "entry" or bool(agreed_plays(reading, None, text)) or not plays_enabled()
+
+
+def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None, rules: str = "") -> tuple[dict | None, dict | None]:
+    """The first reader (Cloudflare) alone when its answer is clear; only when it is not (no answer, or it contradicts the rules or its own plays do not check out)
+    the next reader is asked as well, and the two are then compared. A reader that gives nothing is skipped."""
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
     photo = _photo(photo_url) if photo_url else None
     pool_of = readers()
     ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures)  # noqa: E731
-    if len(pool_of) == 1:  # only the eval gets here (production needs two readers): one answer, read as "one reader"
-        return ask(pool_of[0]), None
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        got = list(pool.map(ask, pool_of[:2]))
-    spare = pool_of[2:]
-    for i, g in enumerate(got):
-        while g is None and spare:
-            g = got[i] = ask(spare.pop(0))
-    return got[0], got[1]
+    first = None
+    while pool_of and first is None:
+        first = ask(pool_of.pop(0))
+        if first is not None:
+            break
+    if first is None or clear(first, rules, text):
+        return first, None
+    second = None
+    while pool_of and second is None:
+        second = ask(pool_of.pop(0))
+    return first, second
 
 
 def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "", fixtures: list[dict] | None = None,
@@ -323,8 +335,8 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
         seen_posts, open_entries = context(tipster_key)
         _STATE["history"].setdefault(tipster_key, [])[:0] = seen_posts
         _STATE["entries"].setdefault(tipster_key, [])[:0] = open_entries
-    a, b = read(text, tipster_key, photo_url, fixtures)
     rules = rules_intent(text, (rows[0].get("pick") if rows else None) or None)
+    a, b = read(text, tipster_key, photo_url, fixtures, rules)
     state, why = verdict(rules, a, b, parent_id)
     intents = {m["intent"] for m in (a, b) if m}
     picks = agreed_plays(a, b, text) if plays_enabled() and rebuild and intents == {"entry"} and not tips_parse.is_recap_post(text) else []  # a recap is never turned into a play

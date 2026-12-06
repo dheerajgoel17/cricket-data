@@ -601,6 +601,28 @@ export function parseMatchPage(html) {
   return parseMatchRecord(stateAt(pageState(html), "/v3/getSV3"));
 }
 
+/**
+ * The prices the match page carries next to the score, kept as the source writes them ("48" "50" = back 1.48, lay 1.50 on the side `rt`).
+ * `rate` / `rate2` are the back and lay of ONE side (the favourite, named by `rt`); the other side's price is not given and is never worked out here.
+ * `session` / `lambi` (+ `*2`, and the overs they are for) are one session line and one innings run line, "--" when none is offered. Null when there is nothing.
+ * A price counts as a decimal only when it is a 1-99 point price (1.01 to 1.99): anything else stays raw.
+ */
+export function parseMarkets(sv) {
+  if (!sv || typeof sv !== "object") return null;
+  const raw = (x) => { const t = String(x ?? "").trim(); return t && !/^-+$/.test(t) ? t : ""; };
+  const points = (x) => { const n = Number(x); return Number.isInteger(n) && n > 0 && n < 100 ? Math.round((1 + n / 100) * 100) / 100 : null; };
+  const pair = (a, b) => (raw(a) || raw(b) ? { a: raw(a), b: raw(b) } : null);
+  const back = raw(sv.rate), lay = raw(sv.rate2);
+  const priced = Number(back) > 0 && Number(lay) > 0;
+  const out = {
+    fav: priced ? { key: raw(sv.rtKey), abbr: raw(sv.rtShort), name: raw(sv.rt) } : null,
+    match: priced ? { back_raw: back, lay_raw: lay, back: points(back), lay: points(lay) } : null,
+    session: pair(sv.session, sv.session2), session_overs: raw(sv.session_overs),
+    lambi: pair(sv.lambi, sv.lambi2), lambi_overs: raw(sv.lambi_overs),
+  };
+  return out.match || out.session || out.lambi ? out : null;
+}
+
 /** The match page's own record, however it was brought up to date (score-feed.js). */
 export function parseMatchRecord(sv) {
   if (!sv || typeof sv !== "object") return null;
@@ -667,6 +689,7 @@ export function parseMatchRecord(sv) {
     rrr,
     thisOver,
     overs,
+    markets: parseMarkets(sv),
   };
 }
 
@@ -948,6 +971,7 @@ export function buildMatch(row, live, card, prior = null) {
     rrr: live?.rrr ?? null,
     thisOver: live?.thisOver || [],
     overs,
+    markets: live?.markets ?? null,
   };
 }
 

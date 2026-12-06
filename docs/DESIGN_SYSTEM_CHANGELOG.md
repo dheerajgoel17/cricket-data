@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-06 — MarketPanel (OddsStrip, MoveChart)
+- **Path:** `site/src/components/app/market-panel.tsx`
+- **Change:** New fixture-page section below the scoreboard: `OddsStrip` (the favourite's back / lay and the session / run line with their overs, as the source writes them) and two separate `MoveChart` step graphs, match odds and line movement (a `PillTabs` row picks the session or run line by its overs). Data: `/api/market` over the append-only `market_log`. Catalogue entry "MarketPanel".
+- **Callers:** fixture page (`Fixtures.tsx`). The app (Expo) does not show it yet.
+
 ### 2026-12-05 — In-play results on a match
 - **Path:** `site/src/components/app/saved-inplay.tsx`, `mobile/src/ui/saved-inplay.tsx`; `CompactFancyItem` / `OverviewRow`
 - **Change:** No new variant. A row with `outcome` shows the existing `StatusLabel` (hit / void / muted) where the bars would be, and no edge.

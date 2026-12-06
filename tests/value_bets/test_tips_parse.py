@@ -378,3 +378,20 @@ def test_fixture_header_line_is_read_alone_and_a_session_line_can_lead():
     assert (got["team"], got["market"], got["side"], got["line"], got["match_a"], got["match_b"]) == ("AUS", "overs_6", "over", 59.5, "AUS", "ENG")
     assert parse_tip_text("6 Over 44 YES\n\nHALF STAKE\n\nhttp://zircon7.com") is None  # no team named: nothing to grade it on
     assert parse_tip_text("6 over runs 45 yes") is None  # "runs" is not a team
+
+
+def test_chatter_above_the_pick_is_not_part_of_the_side():
+    """A line of chatter over the pick ("Loss", "Things gone Mayhem") used to become the team, so the play never linked to its match."""
+    got = parse_tip_text("Loss\n\nBAN 10 Over Runs 66 Yes ✅️\n\nAvailable at https://example.com")
+    assert (got["team"], got["market"], got["line"]) == ("BAN", "overs_10", 65.5)
+    got = parse_tip_text("Things gone Mayhem\n\nApologies\n\nENG Fall of 4 wicket Runs 115 Not")
+    assert (got["team"], got["market"]) == ("ENG", "fow_4")
+    got = parse_tip_text("This is still very much on\n\nSS W v MS W #PreMatch Total Match Impact Overs 13 Yes")
+    assert (got["match_a"], got["match_b"]) == ("SS W", "MS W")
+
+
+def test_plain_run_line_is_a_team_total():
+    got = parse_tip_text("South Africa To Score Over 299.5 @ Evens")
+    assert (got["team"], got["market"], got["side"], got["line"]) == ("South Africa", "team_total_runs", "over", 299.5)
+    got = parse_tip_text("Bangladesh over 193.5\n\nCover this bet and exit it")
+    assert (got["team"], got["market"]) == ("Bangladesh", "team_total_runs")
