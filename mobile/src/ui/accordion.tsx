@@ -1,11 +1,17 @@
+/**
+ * Credit: the open/close motion is adapted from William Candillon's Accordion (github.com/wcandillon/can-it-be-done-in-react-native, reanimated-2/src/Accordion, MIT, via rnui.dev):
+ * a single progress value that springs open and eases shut, a measured content height scaled by it, and a chevron turned by it on the UI thread.
+ * Ours: the header, badge / value / nested / flush variants, controlled mode, haptics, reduce motion, the `spring.settle` token and the pure maths in `accordion-motion.ts`.
+ */
 import { useEffect, useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import { bodyHeight, bodyOpacity, chevronDeg } from "@/ui/accordion-motion";
 import * as Haptics from "expo-haptics";
 import { ChevronRight } from "@/ui/icons";
-import { color, space, type, duration, state } from "@/ui/tokens";
+import { color, space, type, duration, spring, state } from "@/ui/tokens";
 import { easeOutCubic } from "@/ui/curves";
 
 /**
@@ -23,9 +29,10 @@ export function Accordion({ title, value, right, defaultOpen = false, open, onTo
   const isOpen = open ?? own;
   const [h, setH] = useState(0);
   const p = useSharedValue(isOpen ? 1 : 0);
-  useEffect(() => { p.value = withTiming(isOpen ? 1 : 0, { duration: duration.base, easing: easeOutCubic }); }, [isOpen, p]);
-  const body = useAnimatedStyle(() => ({ height: interpolate(p.value, [0, 1], [0, h]), opacity: p.value }));
-  const chevron = useAnimatedStyle(() => ({ transform: [{ rotate: `${interpolate(p.value, [0, 1], [0, 90])}deg` }] }));
+  const calm = useReducedMotion();
+  useEffect(() => { p.value = calm ? (isOpen ? 1 : 0) : isOpen ? withSpring(1, spring.settle) : withTiming(0, { duration: duration.base, easing: easeOutCubic }); }, [isOpen, calm, p]);
+  const body = useAnimatedStyle(() => ({ height: bodyHeight(p.value, h), opacity: bodyOpacity(p.value) }));
+  const chevron = useAnimatedStyle(() => ({ transform: [{ rotate: `${chevronDeg(p.value)}deg` }] }));
   const toggle = () => { void Haptics.selectionAsync(); const next = !isOpen; if (onToggle) onToggle(next); else setOwn(next); };
   return (
     <View style={flush ? styles.itemFlush : nested ? styles.itemNested : styles.item}>

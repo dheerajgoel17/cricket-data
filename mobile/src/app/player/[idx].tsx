@@ -338,7 +338,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
               )}
             </View>
           ) : null}
-          {next ? <View style={styles.bookBand}><MatchupRates inline next={next} entries={entries} line={line} side={side} /></View> : null}
+          {next ? <Accordion flush title="Matchup history" defaultOpen={false}><View style={styles.bookBand}><MatchupRates inline next={next} entries={entries} line={line} side={side} /></View></Accordion> : null}
         </View>
       </View>
 

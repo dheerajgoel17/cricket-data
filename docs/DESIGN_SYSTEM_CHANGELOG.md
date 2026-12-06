@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-06 — App Accordion: spring reveal (adapted from Candillon's Accordion)
+- **Path:** `mobile/src/ui/accordion.tsx`, `mobile/src/ui/accordion-motion.ts` (+ test)
+- **Change:** the body springs open (`spring.settle`) and eases shut from one progress value; the measured height is scaled by it (clamped, so an overshoot never leaves a gap), the content fades in over the first half, the chevron turns with the spring, and reduce motion snaps. Credit comment in the file: the single-progress spring/timing reveal is William Candillon's (wcandillon/can-it-be-done-in-react-native, MIT, via rnui.dev); headers, variants, controlled mode and haptics are ours. The player page's "Matchup history" block now sits in a flush Accordion, closed, so the first screen is shorter; content unchanged.
+- **Callers:** every app `Accordion` (player Filters / splits, fixture Scorecard). The site's accordion is unchanged.
+
 ### 2026-12-06 — App ChartBars crosshair scrub (adapted from Candillon's Coinbase Pro chart)
 - **Path:** `mobile/src/ui/charts.tsx`, `mobile/src/ui/chart-scrub.ts` (+ test)
 - **Change:** Dragging across the player's history chart now draws a dashed vertical cursor snapped to the bar under the finger and a dashed horizontal cursor that follows the finger with its axis value, beside the existing readout chip, dimming and haptic tick. The bars and the over/under line are unchanged. Pure maths (nearest bar, bar centre, tip clamp, finger y to value, readout text) is in `chart-scrub.ts`. Adapted from William Candillon's Coinbase Pro chart (`wcandillon/can-it-be-done-in-react-native`, MIT, `reanimated-2/src/Coinbase`); credit comment in both files.
