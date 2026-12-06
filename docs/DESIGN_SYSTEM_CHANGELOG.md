@@ -1100,3 +1100,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `SwipeSave` (`mobile/src/ui/swipe-save-row.tsx`, maths `iconScale` / `POP_SCALE` in `swipe-save.ts`, tested).
 - **Change:** The Save icon now grows from nothing as the row is pulled and gives one small pop (with the existing tick) when the release would save. Adapted from Hewad Mubariz's "Micro Swipe Actions" (rnui.dev; no licence file upstream, credit comment in the file): the icon-scales-with-the-swipe idea only. His dots, three actions, rotating image and hand-rolled pan are not used. Not added to the Saved page: its Wallet stack cards overlap and already have a Remove button. "Sticky Header" (same author) was reviewed and skipped: it is a collapsing search header with no section labels, and the app already has `header-title-motion`, the sticky chips on Props and the sticky bars. Native-exclusive.
+
+### 2026-12-06 · App: Spoiler (tap-to-reveal cover)
+
+- **Components:** app `Spoiler` (`mobile/src/ui/spoiler.tsx`); pure maths in `spoiler-math.ts` (tested).
+- **Change:** New central cover that hides any children under drifting sparks until tapped (the cloud blows away from the finger, optional `autoHide`). Adapted from Blazej Kustra's "Telegram Spoiler" (rnui.dev; MIT, credit comment in the files): his cloud is a native shader that needs a module the app does not ship, so it is rebuilt with Reanimated + SVG (three static dot layers, three animated nodes). Not mounted on any screen: the app has no hidden-by-default content and Tips lists every tip openly, so mounting it there would invent product behaviour.

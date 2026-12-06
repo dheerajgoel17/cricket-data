@@ -1470,6 +1470,17 @@
     "dependencies": []
   },
   {
+    "path": "mobile/src/ui/spoiler.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "Spoiler"
+    ],
+    "dependencies": [
+      "mobile/src/ui/press.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/squad-list.tsx",
     "platform": "native",
     "route": false,
