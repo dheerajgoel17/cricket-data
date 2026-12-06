@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-06 06:38 IST
+# Cricket value bets - 2026-12-06 07:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -14,7 +14,7 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedh**: ok, 1380 prices, 88 events
 - **feedi**: ok, 1481 prices, 63 events
 
-Matches starting in next 168h: **52**, markets priced: **366**, value bets: **6** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **51**, markets priced: **366**, value bets: **6** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,4 +35,4 @@ Matches starting in next 168h: **52**, markets priced: **366**, value bets: **6*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central (male), Central Super Girls (female), Eastern Lioness (W) (female), Garden Route Badgers (W) (female), Garden Route Badgers (female), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Jammu And Kashmir U23 (male), Jharkhand (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Masibemunye (male), Mumbai U23 (male), Northern Queens (W) (female), Odisha U23 (male), Peshawar Blues (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Sialkot Blues (male), South Western Districts (Women) (female), Southern Jaguars (W) (female), Standard (male), Tamil Nadu U23 (male), Titans (W) (female), Titans (Women) (female), Titans (female), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male)
 
-Runtime 172.7s. Snapshot: `odds_20261206T010844Z.jsonl.gz`
+Runtime 197.3s. Snapshot: `odds_20261206T013033Z.jsonl.gz`
