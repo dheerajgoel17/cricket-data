@@ -124,6 +124,15 @@
     ]
   },
   {
+    "path": "mobile/src/app/auth/callback.tsx",
+    "platform": "native",
+    "route": true,
+    "exports": [
+      "AuthCallback"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "mobile/src/app/competitions.tsx",
     "platform": "native",
     "route": true,
