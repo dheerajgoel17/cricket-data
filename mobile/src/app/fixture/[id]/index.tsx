@@ -74,8 +74,9 @@ export default function FixturePage() {
   const { fx: f, doc, archived, isLoading: fxLoading } = useFixtureBooks(id);
   const item: RailItem | null = f ? { fixture: f, state: fixtureState(f, liveForFixture(live.data, f)?.status, now), live: liveMatchFor(live.data, doc, f), noProps: false } : null;
   const saved = useSavedInplay(f?.id ?? id);
+  const final = item?.state === "final";
   const books = useMemo(() => (f ? fixtureBooks(doc, f) : { props: false, fancy: false }), [doc, f]);
-  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && (livePropRows(doc, f).length > 0 || (f.status === "Completed" && savedRows(saved, [f.a, f.b], "props").length > 0))) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : true)), [books, doc, f, saved]);
+  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && (livePropRows(doc, f).length > 0 || (final && savedRows(saved, [f.a, f.b], "props").length > 0))) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : true)), [books, doc, f, final, saved]);
   const [tabAsked, setTab] = useState<string | undefined>(tabParam);
   useEffect(() => { setTab(tabParam); }, [id, tabParam]);
   const tab = tabs.some(([k]) => k === tabAsked) ? tabAsked! : tabs[0][0];
@@ -206,7 +207,7 @@ export default function FixturePage() {
                   ) : quoted.length ? null : (
                     <View style={styles.pad}><EmptyState title={active.length || stat !== "all" ? "No props match these filters" : here.length ? "Not enough history" : "No props yet"} body={active.length || stat !== "all" ? "Change a filter to see more props." : here.length ? "Try a different hit-rate window." : "No player props are priced for this match yet."} /></View>
                   )}
-                  {f.status === "Completed" ? <SavedInplay key={f.id} doc={saved} sides={[f.a, f.b]} scope="props" /> : null}
+                  {final ? <SavedInplay key={f.id} doc={saved} sides={[f.a, f.b]} scope="props" /> : null}
                 </>
               ) : tab === "fancy" ? (
                 <>
