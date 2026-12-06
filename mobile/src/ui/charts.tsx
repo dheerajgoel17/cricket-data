@@ -6,21 +6,26 @@
  * Theirs: the gesture-to-crosshair idea, the snap formula and the finger-y-to-value mapping (now in chart-scrub.ts).
  * Ours: bars instead of candles, the O/U line, tokens, the dim-the-others effect, the readout chip, haptics, gesture
  * handler 3 and Reanimated 4 APIs.
+ *
+ * Bar morph credit: a bar that changes height glides to its new value on a critically damped spring (the settle preset), as in the
+ * Miles bar chart by Enzo Manuel Mangano (Reactiive), enzomanuelmangano/demos, custom licence (see its LICENSE.md), rnui.dev. Theirs:
+ * the spring-to-the-new-value idea (`withSpring` on the bar's progress). Ours: the bar's flat tones, hit/miss colours, grow-in, scrub dimming.
+ * Chart Counter (Thomino, rnui.dev; no licence file) was reviewed and not used: it is a JS-state number tween, and `CountUp` already does that on the UI thread.
  */
 import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { runOnJS, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming, type SharedValue } from "react-native-reanimated";
+import Animated, { runOnJS, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
 import Svg, { Circle, Defs, Line, Pattern, Rect } from "react-native-svg";
 import { CountUp, ReText } from "@/ui/count-up";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { barState } from "@cricket/engine/windows.js";
 import { abbr, shortDate as shortDateRaw } from "@site/lib/format";
-import { color, font, space, type, fs, tint, duration, w } from "@/ui/tokens";
+import { color, font, space, type, fs, tint, duration, spring, w } from "@/ui/tokens";
 import { easeOutCubic } from "@/ui/curves";
-import { barCenter, clampTipX, formatReadout, scrubIndex, valueAtY } from "@/ui/chart-scrub";
+import { barCenter, barPct, clampTipX, formatReadout, scrubIndex, valueAtY } from "@/ui/chart-scrub";
 
 /** "06/09" as "6/9": the labels under the bars are short enough to show whole, as in the reference app. */
 const shortDate = (d: string) => String(shortDateRaw(d)).replace(/\b0(\d)/g, "$1");
@@ -145,7 +150,7 @@ export function ChartBars({ entries, line, side, height = 240, onSelect }: { ent
                   const s = barState(e, line, side) as string;
                   return (
                     <Press key={`${e.m}-${i}`} scale={1} onPress={() => onSelect?.(e, s)} accessibilityRole="button" accessibilityLabel={`${e.date} v ${e.opp}: ${e.value ?? "did not play"}`} style={[styles.slot, col]}>
-                      {e.value == null ? <HatchStub i={i} active={active} /> : <Bar i={i} active={active} pct={Math.max((Math.min(e.value, top) / top) * 100, 1.5)} tone={s === "miss" ? "miss" : s === "push" ? "push" : "hit"} text={s === "miss" ? color.foreground : color.background} value={e.value} />}
+                      {e.value == null ? <HatchStub i={i} active={active} /> : <Bar i={i} active={active} pct={barPct(e.value, top)} tone={s === "miss" ? "miss" : s === "push" ? "push" : "hit"} text={s === "miss" ? color.foreground : color.background} value={e.value} />}
                     </Press>
                   );
                 })}
@@ -176,9 +181,11 @@ function Bar({ i, pct, tone, text, value, active }: { i: number; pct: number; to
   const g = useSharedValue(0);
   const calm = useReducedMotion();
   useEffect(() => { g.value = calm ? 1 : withDelay(Math.min(i * 14, 420), withTiming(1, { duration: duration.slow, easing: easeOutCubic })); }, [g, i, calm]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scaleY: g.value }], opacity: active.value < 0 || active.value === i ? 1 : 0.38 }));
+  const h = useSharedValue(pct); // the height share: springs to a new value when the line or the data changes
+  useEffect(() => { h.value = calm ? pct : withSpring(pct, spring.settle); }, [h, pct, calm]);
+  const style = useAnimatedStyle(() => ({ height: `${h.value}%`, transform: [{ scaleY: g.value }], opacity: active.value < 0 || active.value === i ? 1 : 0.38 }));
   return (
-    <Animated.View style={[styles.bar, { height: `${pct}%`, backgroundColor: TONE[tone] }, style, { transformOrigin: "bottom" } as any]}>
+    <Animated.View style={[styles.bar, { backgroundColor: TONE[tone] }, style, { transformOrigin: "bottom" } as any]}>
       <Text style={[styles.barText, { color: text }]} numberOfLines={1}>{value}</Text>
     </Animated.View>
   );

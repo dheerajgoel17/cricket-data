@@ -1083,3 +1083,7 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `SteddyLine` (`mobile/src/ui/steddy-line.tsx`, maths in `steddy-line.ts`, tested). Not mounted on a page yet: no app screen draws a series as a line (the player page keeps `ChartBars` and its scrub crosshair).
 - **Change:** A line that springs to a new series and axis (`spring.settle`) instead of jumping, with rounded corners and an optional dashed reference line. Adapted from Enzo Manuel Mangano's "Steddy Graph Interaction" (credit comment in the file); his Skia drawing is replaced by react-native-svg. His repo's licence is custom (apps allowed, redistribution not): flagged for the licence review. Web has no twin.
+### 2026-12-06 · Bars spring to a new height (app)
+
+- **Components:** app `ChartBars` `Bar` (`mobile/src/ui/charts.tsx`); pure `barPct` in `chart-scrub.ts` (tested).
+- **Change:** A game-log bar whose height changes (a new line, new data) glides to it on the `settle` spring instead of jumping. Adapted from Enzo Manuel Mangano's "Miles Bar Chart" (rnui.dev; custom licence in the repo, the lead reviews it at the end, credit comment in the file): the spring-to-the-new-value idea only. The scrub crosshair, grouped bars and rings are untouched. Thomino's "Chart Counter" was reviewed and skipped: a JS-state number tween with no licence, and `CountUp` already does it on the UI thread.

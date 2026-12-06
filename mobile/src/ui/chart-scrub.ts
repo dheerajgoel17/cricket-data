@@ -3,7 +3,7 @@
  * (wcandillon/can-it-be-done-in-react-native, MIT, reanimated-2/src/Coinbase): his `x - (x % STEP) + STEP / 2` snap to a
  * column centre, his `clamp(y, 0, SIZE)` and `scaleYInvert` (finger y back to a value). Ours: the gap between bars,
  * nearest-bar lookup with an end clamp, the tip placement and the readout text. Worklets read no outer constants and
- * take no default parameters (the constants are passed in).
+ * take no default parameters (the constants are passed in). `barPct` backs the springy height change adapted from Enzo Manuel Mangano's Miles bar chart (see charts.tsx).
  */
 
 /** The bar under (or nearest) a finger at `x`, in `0..n-1`. */
@@ -44,4 +44,11 @@ export function formatScrubValue(v: number): string {
 /** The readout over the cursor: "42 · 6/9 IND"; a game he did not play reads "DNP". */
 export function formatReadout(value: number | null | undefined, date: string, who?: string | null): string {
   return `${value == null ? "DNP" : formatScrubValue(value)} · ${date}${who ? ` ${who}` : ""}`;
+}
+
+/** A bar's height as a share of the plot (`0..100`): a value above the axis fills it, a zero still shows a sliver (1.5%) so the bar can be seen and pressed. */
+export function barPct(value: number, top: number): number {
+  "worklet";
+  if (top <= 0) return 1.5;
+  return Math.max((Math.min(value, top) / top) * 100, 1.5);
 }

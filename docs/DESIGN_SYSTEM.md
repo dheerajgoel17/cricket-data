@@ -140,7 +140,7 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Squad list | `SquadList` (app) / `Squad` (site) | Team page: role chips with counts (All / Bat / Bowl / AR) over player rows (avatar, name, role); logic in `engine/squad.js` |
 | List / competition row | list rows on Competitions / Saved | Directory navigation |
 | Scorecard | live board scorecard | Fixture live / final card |
-| Charts | `chart.tsx` bars; app `charts.tsx` adds a scrub crosshair (dashed vertical cursor snapped to the bar, dashed horizontal cursor with value, readout chip; maths in `chart-scrub.ts`, adapted from Candillon's Coinbase Pro chart, MIT) | Player + ResultView histograms |
+| Charts | `chart.tsx` bars; app `charts.tsx` adds a scrub crosshair (dashed vertical cursor snapped to the bar, dashed horizontal cursor with value, readout chip; maths in `chart-scrub.ts`, adapted from Candillon's Coinbase Pro chart, MIT; bars glide to a new height on the settle spring, adapted from Enzo Manuel Mangano's Miles bar chart, custom licence) | Player + ResultView histograms |
 | Contact mailto | `Contact` Card + mailto CTA | Support surface |
 | Legal doc | `Legal` pages | Privacy / terms / disclaimer |
 | Cards / panels | `Card`, `Panel`, `FixtureCard` | Match surfaces, reference blocks — **not** around bleed stats tables |

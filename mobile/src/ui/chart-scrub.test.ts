@@ -1,4 +1,4 @@
-import { barCenter, clampTipX, formatReadout, formatScrubValue, scrubIndex, valueAtY } from "./chart-scrub";
+import { barCenter, barPct, clampTipX, formatReadout, formatScrubValue, scrubIndex, valueAtY } from "./chart-scrub";
 
 // 5 bars, gap 4, plot 100 wide: each bar is (100 - 16) / 5 = 16.8, pitch 20.8
 describe("scrubIndex", () => {
@@ -51,5 +51,16 @@ describe("readout", () => {
     expect(formatReadout(42, "6/9", "IND")).toBe("42 · 6/9 IND");
     expect(formatReadout(null, "6/9")).toBe("DNP · 6/9");
     expect(formatReadout(0, "6/9", "")).toBe("0 · 6/9");
+  });
+});
+
+describe("barPct", () => {
+  it("is the share of the axis, capped at the top", () => {
+    expect(barPct(5, 10)).toBe(50);
+    expect(barPct(12, 10)).toBe(100);
+  });
+  it("keeps a sliver for zero and survives a flat axis", () => {
+    expect(barPct(0, 10)).toBe(1.5);
+    expect(barPct(3, 0)).toBe(1.5);
   });
 });
