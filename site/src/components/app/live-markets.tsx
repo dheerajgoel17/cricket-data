@@ -1,9 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { liveOuFace } from "@cricket/engine/fancy-edge.js";
-import { liveMarketSide } from "@cricket/engine/inplay-lines.js";
+import { liveMarketSide, liveMarketTitle, liveOutcomesLine } from "@cricket/engine/inplay-lines.js";
 import { teamKey } from "@cricket/engine/live.js";
 import { bookName } from "@cricket/engine/lines.js";
+import { abbr } from "@/lib/format";
 import { CompactFancyItem } from "./fancy-lines";
+
+/** "AND · Over 1 runs": the side first, as the scored rows read; no prefix on a match-level market. */
+const titled = (title: string, team?: string | null) => (team ? `${abbr(team)} · ${title}` : title);
 
 /** The book's own name for the live market and the book it came from ("South Africa 50 Over Runs · bet365"), so the line can be checked against the book. */
 export const liveBookLine = (m: any) => (m?.kind === "ou" && m.market ? [m.market, m.book ? bookName(m.book) : ""].filter(Boolean).join(" · ") : undefined);
@@ -26,7 +30,8 @@ function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = 
   const side = leanSide(m.over, m.under);
   const named = face?.team || liveMarketSide(m.market, sides);
   return {
-    label: face?.label || m.market,
+    label: titled(face?.label || liveMarketTitle(m.market, sides, named), named),
+    bare: true,
     team: named,
     key: face?.key,
     inn: face?.inn || 0,
@@ -60,7 +65,8 @@ export function LiveMarketRow({ m, scored, sides, teams, test, onOpen }: { m: an
   return (
     <CompactFancyItem
       r={{
-        label: m.market,
+        label: titled(liveMarketTitle(m.market, sides || [], liveMarketSide(m.market, sides || [])), liveMarketSide(m.market, sides || [])),
+        bare: true,
         team: liveMarketSide(m.market, sides || []),
         live: true,
         held: !!m.held,
@@ -72,7 +78,7 @@ export function LiveMarketRow({ m, scored, sides, teams, test, onOpen }: { m: an
         edge: null,
         last: [],
       }}
-      sub={(m.outcomes || []).map((o: any) => `${o.label}${o.sub ? ` (${o.sub})` : ""} ${o.price}`).join(" · ")}
+      sub={liveOutcomesLine(m.outcomes)}
     />
   );
 }

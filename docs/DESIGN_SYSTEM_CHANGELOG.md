@@ -1024,3 +1024,7 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `WalletStack` (`mobile/src/ui/wallet-stack.tsx`), layout maths in `mobile/src/ui/wallet-layout.ts` (tested); new page `mobile/src/app/saved.tsx`, opened from a star button in the Player props header.
 - **Change:** The app now has a Saved lines page: the watchlist's priced lines pile up as overlapping cards with the player, format and stat showing on each strip. Tap a card and it slides to the top and opens to Open player / Remove, the cards above fade behind it and the ones below drop away; tap it again or drag it down to put it back. Empty and logged-out states use `EmptyState`; one card shows whole. Adapted from Maxim Kachurin's Apple Wallet screen (react-native-production-lab, rnui.dev; no licence file, used on the owner's decision, credit comment in the file): the choreography is his, the shared component, tokens, `spring.settle` and Android-first styling are ours. Native-exclusive; the site keeps its Saved list.
+### 2026-12-06 · Live fancy rows without a score: one title style, no empty placeholders
+
+- **Components:** web `CompactFancyItem` / `LiveMarketRow`, app `OverviewRow` / `LiveMarketRow`.
+- **Change:** A live market that cannot be scored reads like the scored rows ("AND · Over 2 · Odd / Even", the book's capitals and the side's repeated name dropped), shows no empty "Edge –" or dashed chart, and lists a pick's prices in a fixed order (Odd before Even, else shortest first, three at most then "+N").
