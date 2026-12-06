@@ -1066,3 +1066,7 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** web `FancyLines` (dense table), `LiveMarketRow` / `liveFancyRow`.
 - **Change:** On the web page the in-play markets are rows of the same table as the scored lines, under one column header (they used to be a separate list above a second header). In-play-only markets lead, then scored rows with in-play ones first, then pre-match. The dense table now shows the line under the title (book's name and book, or a pick's prices) and leaves the score columns empty on rows that have no score.
+### 2026-12-06 · App: grouped / stacked split bars on the player page
+
+- **Components:** app `StackBars` (`mobile/src/ui/stack-bars.tsx`), layout maths in `mobile/src/ui/stack-bars-layout.ts` (tested); mounted in the Splits tab of `app/player/[idx].tsx`.
+- **Change:** Each split section opens with a small Over / Under chart of its rows (the same `pOver` the table shows; under is the rest). A Group / Stack switch moves one set of bars between a pair of bars per row and one stacked bar per row. Adapted from Konstantinos Efkarpidis's "Group Stack Charts" (rnui.dev; no licence file, used on the owner's decision, credit comment in the file): the one-progress-value morph is his, the data, tokens, `Segmented` switch and reduced-motion path are ours. Native-exclusive; the site keeps its tables.

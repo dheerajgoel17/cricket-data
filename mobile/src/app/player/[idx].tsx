@@ -21,6 +21,7 @@ import { useLater } from "@/lib/use-later";
 import { useQuery } from "@tanstack/react-query";
 import { profileParts } from "@/lib/profile";
 import { profilesQuery } from "@/lib/queries";
+import { StackBars } from "@/ui/stack-bars";
 import { Accordion } from "@/ui/accordion";
 import { BlurBar, BlurTargetView, useChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
 import { BookTable } from "@/ui/book-table";
@@ -431,6 +432,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
               return (
                 <Accordion key={kind} title={`Split by ${title}`} badge={rows.length} defaultOpen={kind === "opposition" || kind === "venue_type"}>
                   <View style={{ paddingBottom: space.snug }}>
+                    <StackBars rows={rows.filter((x) => x.pOver != null).slice(0, 8).map((x) => ({ label: x.label, over: x.pOver }))} />
                     <DataTable bleed columns={[title, "n", "Med", "Mean", "Over", "Fair"]} flex={[2.1, 0.7, 0.9, 1, 1.5, 1]}
                       rows={rows.map((x) => [x.label, String(x.n), num(x.median), num(x.mean), <HitCell key="p" p={x.pOver} />, odds(x.fairOver)])} />
                   </View>

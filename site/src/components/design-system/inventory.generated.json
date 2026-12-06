@@ -271,6 +271,7 @@
     "dependencies": [
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
+      "mobile/src/ui/stack-bars.tsx",
       "mobile/src/ui/accordion.tsx",
       "mobile/src/ui/blur-bar.tsx",
       "mobile/src/ui/book-table.tsx",
@@ -1445,6 +1446,18 @@
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/press.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/stack-bars.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "StackBars"
+    ],
+    "dependencies": [
+      "mobile/src/ui/segmented.tsx",
       "mobile/src/ui/text.tsx"
     ]
   },
