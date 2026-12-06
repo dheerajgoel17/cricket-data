@@ -942,3 +942,6 @@ A team opens on its squad, as the reference app does when you tap a team, instea
 
 `PropRow` shows "Perf pts" for the long "Player performance" stat so the result mark stays on the price line (`rowStatLabel`, `lib/stat-label.ts`). The scored rows are de-duplicated by line identity (`dedupeRows`, `lib/dedupe-rows.ts`): a repeated line shared a list key and left a blank cell under the first row. `GridTable` columns now stretch to the card when a team has few fixtures.
 
+### 2026-12-06 · Match odds graph: back only
+
+The match-odds graph shows back odds only (side A, side B or Both), the current back as one big figure above a single side, a legend only where two lines need telling apart. The lay lines, the range / time row and the footnote are gone. `MoveChart` shows its legend only for two or more series.

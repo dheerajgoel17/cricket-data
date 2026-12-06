@@ -25,7 +25,7 @@ import { Field, LiveForm, NativeSelect } from "@/components/app/forms";
 import { HeroWash, sideAccent } from "@/components/app/hero-wash";
 import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
-import { MoveChart, OddsStrip } from "@/components/app/market-panel";
+import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
 import { Note } from "@/components/app/note";
 import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
@@ -619,17 +619,14 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MarketPanel"
-          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay, the session and run line with their overs, as the source writes them) and two separate step graphs (MoveChart): match odds and line movement. A price holds until the next change; nothing is smoothed or invented."
+          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay, the session and run line with their overs, as the source writes them) and two separate step graphs (MoveChart): match odds (OddsGraph: a side A / side B / Both switch of back odds, the other side worked out from the favourite's lay) and line movement. A price holds until the next change; nothing is smoothed or invented."
           source="components/app/market-panel.tsx"
           canvasClassName="items-stretch bg-background"
         >
           <div className="w-full min-w-0 overflow-hidden rounded-lg border border-hairline bg-card">
             <OddsStrip markets={{ fav: { abbr: "NAM" }, match: { back: 1.48, lay: 1.5 }, session: { a: "52", b: "53" }, session_overs: "6", lambi: { a: "341", b: "343" }, lambi_overs: "50" }} />
             <div className="grid gap-snug border-t border-hairline px-gutter py-snug sm:grid-cols-2">
-              <MoveChart label="Match odds movement" series={[
-                { id: "back", label: "Back", tone: "back", points: [{ t: 0, y: 1.52 }, { t: 6e5, y: 1.5 }, { t: 12e5, y: 1.46 }, { t: 18e5, y: 1.48 }] },
-                { id: "lay", label: "Lay", tone: "lay", points: [{ t: 0, y: 1.54 }, { t: 6e5, y: 1.52 }, { t: 12e5, y: 1.48 }, { t: 18e5, y: 1.5 }] },
-              ]} />
+              <OddsGraph teams={[{ name: "Italy", abbr: "ITA" }, { name: "Namibia", abbr: "NAM" }]} fallback={["Italy", "Namibia"]} points={[{ t: 0, back: 1.52, lay: 1.54, fav: "NAM" }, { t: 6e5, back: 1.5, lay: 1.52, fav: "NAM" }, { t: 12e5, back: 1.46, lay: 1.48, fav: "NAM" }, { t: 18e5, back: 1.48, lay: 1.5, fav: "NAM" }]} />
               <MoveChart label="Session movement" decimals={0} series={[
                 { id: "low", label: "Lay", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
                 { id: "high", label: "Back", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
