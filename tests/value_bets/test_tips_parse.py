@@ -395,3 +395,21 @@ def test_plain_run_line_is_a_team_total():
     assert (got["team"], got["market"], got["side"], got["line"]) == ("South Africa", "team_total_runs", "over", 299.5)
     got = parse_tip_text("Bangladesh over 193.5\n\nCover this bet and exit it")
     assert (got["team"], got["market"]) == ("Bangladesh", "team_total_runs")
+
+
+def test_forus_is_fours():
+    pick = parse_tip_text("Total forus under 25.5\n\nILT20 2026\n\nGulf giants vs mi emirates")
+    assert (pick["market"], pick["side"], pick["line"]) == ("match_total_fours", "under", 25.5)
+
+
+def test_stake_words_set_the_units_and_a_number_wins():
+    base = "ENG 10 Over Runs under 59.5"
+    units = lambda t: parse_tip_text(t)["units"]  # noqa: E731
+    assert units(base) == 1.0  # nothing said: one unit
+    assert units(base + "\n\nSmall stake") == 0.5
+    assert units(base + "\n\nvery small bet") == 0.2
+    assert units(base + "\n\nBig stake") == 2.0
+    assert units(base + "\n\nDouble limit") == 2.0
+    assert units(base + "\n\nBIG") == 2.0
+    assert units(base + "\n\nBig stake 3 units") == 3.0  # an amount in the post wins over the word
+    assert units(base + "\n\nBig Bash hype") == 1.0  # not a stake word

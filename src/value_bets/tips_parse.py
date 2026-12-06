@@ -297,6 +297,12 @@ _AMOUNT = re.compile(
 )
 
 
+_STAKE_WORDS = {"very small": 0.2, "tiny": 0.2, "small": 0.5, "big": 2.0, "double": 2.0, "heavy": 2.0}
+_STAKE_WORD = re.compile(
+    r"(?:\b(?P<w>very\s+small|tiny|small|big|double|heavy)\s+(?:stakes?|bets?|plays?|limit|units?|one|position|entry)\b"
+    r"|\s(?P<w2>very\s+small|small|big|double)\s*[!.]*\s*$)", re.I)  # the text is one line by now: the word may close it
+
+
 def _extract_units(raw: str) -> float:
     patterns = [
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b", re.I),
@@ -325,6 +331,8 @@ def _extract_units(raw: str) -> float:
             return round(value, 4)
     if re.search(r"\bhalf\s+stakes?\b", raw, re.I):
         return 0.5
+    if m := _STAKE_WORD.search(raw):  # no number anywhere: "small" is half a unit, "very small" a fifth, "big" or "double" two (never a word like "Big Bash")
+        return _STAKE_WORDS[re.sub(r"\s+", " ", (m["w"] or m["w2"]).lower())]
     word_u = re.search(r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:full\s+)?(?:units?|u|points?|stakes?)\b", raw, re.I)
     if word_u and word_u.group(1).lower() in _WORD_NUM:
         return float(_WORD_NUM[word_u.group(1).lower()])
@@ -371,6 +379,7 @@ def match_sides(text: str) -> dict[str, str]:
 def parse_tip_text(text: str) -> dict[str, Any] | None:
     if is_conditional_entry(text):
         return None
+    text = re.sub(r"\bforus\b", "fours", text or "", flags=re.I)  # a channel's usual typo ("Total forus under 25.5")
     raw = re.sub(r"\s+", " ", (text or "").strip())
     raw = re.sub(r"^[^A-Za-z0-9]+", "", raw)  # leading marker emoji (✴️ 🌟 •) would defeat the anchored patterns
     raw = _FILLER.sub("", raw)  # "Same bet Total fours under 54.5": the bet is what follows
