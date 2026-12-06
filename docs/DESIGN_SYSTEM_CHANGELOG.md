@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-06 — App ChartBars crosshair scrub (adapted from Candillon's Coinbase Pro chart)
+- **Path:** `mobile/src/ui/charts.tsx`, `mobile/src/ui/chart-scrub.ts` (+ test)
+- **Change:** Dragging across the player's history chart now draws a dashed vertical cursor snapped to the bar under the finger and a dashed horizontal cursor that follows the finger with its axis value, beside the existing readout chip, dimming and haptic tick. The bars and the over/under line are unchanged. Pure maths (nearest bar, bar centre, tip clamp, finger y to value, readout text) is in `chart-scrub.ts`. Adapted from William Candillon's Coinbase Pro chart (`wcandillon/can-it-be-done-in-react-native`, MIT, `reanimated-2/src/Coinbase`); credit comment in both files.
+- **Callers:** app player page (`player/[idx].tsx`). The site's `ChartBars` is unchanged.
+
 ### 2026-12-06 — Units curve: drag to read (app)
 - **Path:** `mobile/src/ui/tip-card.tsx` (`PnlCurve`), `mobile/src/lib/curve.ts` (new, tested).
 - **Change:** the Tips units curve follows a finger: a dot snaps to the nearest settled tip and a label reads the running units there (the same label look as the form chart's scrub tip, a light tick as the point changes, UI thread only). Same curve, colours, dashed zero line and size at rest. Vertical scrolling still wins.

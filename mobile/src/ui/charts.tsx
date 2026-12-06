@@ -1,4 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/*
+ * Scrubbing credit: the crosshair (a dashed vertical line snapped to the bar's centre, a dashed horizontal line that follows
+ * the finger with its value label, both fading in and out on the UI thread) is adapted from William Candillon's Coinbase Pro
+ * chart, wcandillon/can-it-be-done-in-react-native (MIT), reanimated-2/src/Coinbase (Chart, Label, Line, CoinbasePro).
+ * Theirs: the gesture-to-crosshair idea, the snap formula and the finger-y-to-value mapping (now in chart-scrub.ts).
+ * Ours: bars instead of candles, the O/U line, tokens, the dim-the-others effect, the readout chip, haptics, gesture
+ * handler 3 and Reanimated 4 APIs.
+ */
 import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import * as Haptics from "expo-haptics";
@@ -12,6 +20,7 @@ import { barState } from "@cricket/engine/windows.js";
 import { abbr, shortDate as shortDateRaw } from "@site/lib/format";
 import { color, font, space, type, fs, tint, duration, w } from "@/ui/tokens";
 import { easeOutCubic } from "@/ui/curves";
+import { barCenter, clampTipX, formatReadout, scrubIndex, valueAtY } from "@/ui/chart-scrub";
 
 /** "06/09" as "6/9": the labels under the bars are short enough to show whole, as in the reference app. */
 const shortDate = (d: string) => String(shortDateRaw(d)).replace(/\b0(\d)/g, "$1");
@@ -98,22 +107,30 @@ export function ChartBars({ entries, line, side, height = 240, onSelect }: { ent
   const tip = useSharedValue("");
   const tipX = useSharedValue(0);
   const tipShow = useSharedValue(0);
+  const curX = useSharedValue(0); // the snapped vertical cursor
+  const curY = useSharedValue(0); // the horizontal cursor follows the finger
+  const yText = useSharedValue("");
   const n = entries.length;
-  const labels = entries.map((e) => `${e.value ?? "DNP"} · ${shortDate(e.date)}${e.tag ? ` ${e.tag}` : e.opp ? ` ${abbr(e.opp)}` : ""}`);
+  const labels = entries.map((e) => formatReadout(e.value, shortDate(e.date), e.tag ?? (e.opp ? abbr(e.opp) : null)));
   const tick = () => { void Haptics.selectionAsync(); };
   const scrub = Gesture.Pan()
     .enabled(!wide && plotW > 0)
     .activeOffsetX([-6, 6])
     .failOffsetY([-14, 14])
-    .onStart((e) => { tipShow.value = withTiming(1, { duration: duration.fast }); void e; })
+    .onStart(() => { tipShow.value = withTiming(1, { duration: duration.fast }); })
     .onUpdate((e) => {
-      const bw = (plotW - GAP * (n - 1)) / n;
-      const i = Math.max(0, Math.min(n - 1, Math.floor((e.x + GAP / 2) / (bw + GAP))));
+      const i = scrubIndex(e.x, plotW, n, GAP);
+      const cx = barCenter(i, plotW, n, GAP);
       if (i !== active.value) { active.value = i; tip.value = labels[i]; runOnJS(tick)(); }
-      tipX.value = Math.max(0, Math.min(plotW - TIP_W, i * (bw + GAP) + bw / 2 - TIP_W / 2));
+      curX.value = cx;
+      curY.value = Math.max(0, Math.min(height, e.y));
+      yText.value = String(valueAtY(e.y, height, top));
+      tipX.value = clampTipX(cx, plotW, TIP_W);
     })
     .onFinalize(() => { active.value = -1; tipShow.value = withTiming(0, { duration: duration.base }); });
   const tipStyle = useAnimatedStyle(() => ({ opacity: tipShow.value, transform: [{ translateX: tipX.value }, { translateY: -6 * (1 - tipShow.value) }] }));
+  const vStyle = useAnimatedStyle(() => ({ opacity: tipShow.value, transform: [{ translateX: curX.value }] }));
+  const hStyle = useAnimatedStyle(() => ({ opacity: tipShow.value, transform: [{ translateY: curY.value }] }));
 
   return (
     <View style={styles.chart} accessibilityRole="image" accessibilityLabel={`Form chart, line ${line}`}>
@@ -133,6 +150,11 @@ export function ChartBars({ entries, line, side, height = 240, onSelect }: { ent
                   );
                 })}
               </View>
+              <Animated.View pointerEvents="none" style={[styles.curV, vStyle]}><Svg width={2} height="100%"><Line x1={1} y1={0} x2={1} y2="100%" stroke={tint.white(0.5)} strokeWidth={1} strokeDasharray="4 4" /></Svg></Animated.View>
+              <Animated.View pointerEvents="none" style={[styles.curH, hStyle]}>
+                <Svg width="100%" height={2}><Line x1={0} y1={1} x2="100%" y2={1} stroke={tint.white(0.35)} strokeWidth={1} strokeDasharray="4 4" /></Svg>
+                <View style={styles.curHTag}><ReText text={yText} style={styles.curHText} /></View>
+              </Animated.View>
               <Animated.View pointerEvents="none" style={[styles.tip, tipStyle]}><ReText text={tip} style={styles.tipText} /></Animated.View>
             </View>
           </GestureDetector>
@@ -184,6 +206,10 @@ const styles = StyleSheet.create({
   center: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center" },
   centerText: { fontSize: fs.body, lineHeight: 18, ...w.data, color: color.foreground, fontVariant: ["tabular-nums"], textAlign: "center" },
   tip: { position: "absolute", top: -4, left: 0, width: TIP_W, alignItems: "center", backgroundColor: tint.hex(color.popover, 0.96), borderRadius: 10, paddingVertical: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: tint.white(0.18), zIndex: 5 },
+  curV: { position: "absolute", top: 0, bottom: 0, left: -1, width: 2, zIndex: 3 },
+  curH: { position: "absolute", left: 0, right: 0, top: -1, height: 2, zIndex: 3 },
+  curHTag: { position: "absolute", right: 0, bottom: 3, backgroundColor: tint.hex(color.popover, 0.96), borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 },
+  curHText: { fontSize: fs.caption, ...w.data, color: color["muted-foreground"], fontVariant: ["tabular-nums"] },
   tipText: { fontSize: fs.callout, ...w.data, color: color.foreground, textAlign: "center", width: "100%" },
   slot: { height: "100%", justifyContent: "flex-end" },
   stub: { height: 22, width: "100%" },
