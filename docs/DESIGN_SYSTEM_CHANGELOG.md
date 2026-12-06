@@ -980,3 +980,7 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 ### 2026-12-06 · Stacked sheets (app)
 
 A `Sheet` opened from inside another sheet (the line wheel over the Custom line filters) now tells the sheet under it to recede: it scales to 94% from its top edge and dims to 55%, so a strip stays visible above the new sheet, and the new sheet wears no scrim of its own (no doubled dim). Closing it brings the lower sheet back. Done once in `ui/sheet.tsx` through a context that crosses the native Modal; no caller changes.
+
+### 2026-12-06 · Bottom sheet and stacking follow the author's code (app)
+
+`Sheet` now runs the "Scrollable bottom sheet" mechanics of Enzo Manuel Mangano (github.com/enzomanuelmangano/demos): own spring open and close, fading backdrop and content, a drag that only goes down, 75 pt grabber. Stacking follows his "Stacked bottom sheet": the sheet under steps back 5% on a spring and lifts to leave a 35 pt strip above the new sheet; the new sheet has no extra scrim. The `full` option (Props filters, removed) is gone. Both are credited in `ui/sheet.tsx`.

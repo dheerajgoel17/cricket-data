@@ -2,25 +2,21 @@ import { Ionicons } from "@expo/vector-icons";
 import { Button } from "@/ui/button";
 import { RoundButton, ROUND } from "@/ui/round-button";
 import { Text } from "@/ui/text";
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
-import { Modal, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Modal, Pressable, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
-import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { shouldCloseSheet } from "@/ui/sheet-rule";
 import { color, icon, radius, space, spring, t, tint } from "@/ui/tokens";
 
 /**
- * The invisible drag zone along the top edge of the panel (the grabber's place). It is only as tall as the panel's top padding, so it never covers a control; a full-height sheet starts with its
- * header straight away, so there it is a thin strip that stops short of the close button on the right. The content below keeps its own scrolling and taps.
+ * Sheet stacking, after the "Stacked bottom sheet" of Enzo Manuel Mangano (github.com/enzomanuelmangano/demos, animations/stacked-bottom-sheet): a sheet opened from inside another
+ * sheet's content (the context crosses the native Modal) tells the one under it its height; that one steps back 5% on a spring and lifts so a 35-point strip of it stays visible above
+ * the new sheet (his `bottomHeight`: biggest height - own height + 35), and only the top sheet takes the drag. Closing the top one brings the one under back.
  */
-const DRAG_ZONE_FULL = 14, CLOSE_CLEARANCE = 72;
-
-/**
- * Sheet stacking: a sheet opened from inside another sheet's content tells the sheet under it (through this context, which crosses the native Modal) to recede — it scales back and
- * dims — and wears no scrim of its own, so the dim is not doubled. Closing it brings the sheet under back. Look after the rnui catalogue's stacked sheets.
- */
-const SheetUnder = createContext<{ push: () => void; pop: () => void } | null>(null);
+const SheetUnder = createContext<{ push: (height: number) => void; pop: () => void } | null>(null);
+const STACK_STEP = 0.05, STACK_PEEK = 35;
 
 /** The dimmed backdrop behind a sheet; pressing it closes the sheet. `clear` keeps the press target without the scrim (a sheet stacked on another). */
 export function SheetBackdrop({ onClose, label = "Close", clear }: { onClose: () => void; label?: string; clear?: boolean }) {
@@ -33,40 +29,70 @@ export function Grabber({ style }: { style?: StyleProp<ViewStyle> }) {
 }
 
 /**
- * The app's one bottom sheet (filters, More, any pick-from-a-list panel): a slide-up modal with the shared backdrop, the sheet radius and the home indicator's room at the bottom.
- * `full` takes the height under the status bar (the screener); `style` overrides the panel (a tinted surface, a different inset). Never build a `Modal` + backdrop by hand.
+ * The app's one bottom sheet (filters, pick-from-a-list panels): a transparent modal whose panel and backdrop we animate ourselves, so it opens and closes on the shared settle spring
+ * with the scrim fading and the content fading in behind it, and a pull down closes it (`shouldCloseSheet`). A sheet opened inside another one stacks (see `SheetUnder`).
+ * Adapted from the "Scrollable bottom sheet" of the rnui catalogue, code by Enzo Manuel Mangano (github.com/enzomanuelmangano/demos, animations/scrollable-bottom-sheet): the spring
+ * `scrollTo`, the fading backdrop and content, the drag that only goes down, the rounded continuous corners and the grabber are his; our modal, safe area, tokens and close rule.
+ * `style` overrides the panel (a tinted surface, a different inset). Never build a `Modal` + backdrop by hand.
  */
-export function Sheet({ visible, onClose, label = "Close", full, style, children }: { visible: boolean; onClose: () => void; label?: string; full?: boolean; style?: StyleProp<ViewStyle>; children: ReactNode }) {
+export function Sheet({ visible, onClose, label = "Close", style, children }: { visible: boolean; onClose: () => void; label?: string; style?: StyleProp<ViewStyle>; children: ReactNode }) {
   const insets = useSafeAreaInsets();
-  const drag = useSharedValue(0);
+  const { height: screen } = useWindowDimensions();
   const parent = useContext(SheetUnder);
+  const [mounted, setMounted] = useState(visible);
+  const [size, setSize] = useState(0);
+  const y = useSharedValue(screen);
+  const drag = useSharedValue(0);
+  const active = useSharedValue(false);
+  const own = useSharedValue(0);
+  const childH = useSharedValue(0);
   const under = useSharedValue(0);
-  const me = useMemo(() => ({ push: () => under.set(withSpring(1, spring.settle)), pop: () => under.set(withSpring(0, spring.settle)) }), [under]);
+  const me = useMemo(() => ({
+    push: (h: number) => { childH.set(h); under.set(withSpring(1, spring.settle)); },
+    pop: () => under.set(withSpring(0, spring.settle)),
+  }), [childH, under]);
   useEffect(() => {
-    if (!visible || !parent) return;
-    parent.push();
+    if (visible) {
+      setMounted(true);
+      drag.set(0);
+      active.set(true);
+      y.set(withSpring(0, spring.settle));
+    } else {
+      active.set(false);
+      y.set(withSpring(screen, spring.settle, (done) => { if (done) runOnJS(setMounted)(false); }));
+    }
+  }, [visible, screen, y, drag, active]);
+  useEffect(() => {
+    if (!visible || !parent || !size) return;
+    parent.push(size);
     return parent.pop;
-  }, [visible, parent]);
+  }, [visible, parent, size]);
   const pan = Gesture.Pan()
     .activeOffsetY(8)
     .failOffsetX([-24, 24])
     .onUpdate((e) => { drag.set(Math.max(0, e.translationY)); })
     .onEnd((e) => {
       if (shouldCloseSheet(e.translationY, e.velocityY)) runOnJS(onClose)();
-      drag.set(withTiming(0, { duration: 180 }));
+      else drag.set(withSpring(0, spring.settle));
     });
-  const lift = useAnimatedStyle(() => ({
-    opacity: interpolate(under.get(), [0, 1], [1, 0.55]),
-    transform: [{ translateY: drag.get() }, { scale: interpolate(under.get(), [0, 1], [1, 0.94]) }],
-  }));
+  const lift = useAnimatedStyle(() => {
+    const u = under.get();
+    const peek = u * (Math.max(childH.get() - own.get(), 0) + STACK_PEEK);
+    return { transform: [{ translateY: y.get() + drag.get() - peek }, { scale: 1 - STACK_STEP * u }] };
+  });
+  const fade = useAnimatedStyle(() => ({ opacity: withTiming(active.get() ? 1 : 0, { duration: 150 }) }));
+  const scrim = useAnimatedStyle(() => ({ opacity: withTiming(active.get() ? 1 : 0) }));
   return (
-    <Modal visible={visible} animationType="slide" transparent statusBarTranslucent navigationBarTranslucent onRequestClose={onClose}>
+    <Modal visible={mounted} animationType="none" transparent statusBarTranslucent navigationBarTranslucent onRequestClose={onClose}>
       <GestureHandlerRootView style={StyleSheet.absoluteFill}>
-        <SheetBackdrop onClose={onClose} label={label} clear={!!parent} />
-        <Animated.View style={[styles.panel, styles.origin, full ? styles.full : styles.bottom, { paddingBottom: Math.max(insets.bottom, space.stack) }, style, lift]} accessibilityViewIsModal>
-          {full ? null : <Grabber />}
-          <SheetUnder.Provider value={me}>{children}</SheetUnder.Provider>
-          <GestureDetector gesture={pan}><View collapsable={false} style={full ? styles.dragZoneFull : styles.dragZone} /></GestureDetector>
+        <Animated.View style={[StyleSheet.absoluteFill, scrim]}><SheetBackdrop onClose={onClose} label={label} clear={!!parent} /></Animated.View>
+        <Animated.View
+          style={[styles.panel, { paddingBottom: Math.max(insets.bottom, space.stack) }, style, lift]}
+          onLayout={(e) => { own.set(e.nativeEvent.layout.height); setSize(Math.round(e.nativeEvent.layout.height)); }}
+          accessibilityViewIsModal>
+          <Grabber />
+          <SheetUnder.Provider value={me}><Animated.View style={[styles.fill, fade]}>{children}</Animated.View></SheetUnder.Provider>
+          <GestureDetector gesture={pan}><View collapsable={false} style={styles.dragZone} /></GestureDetector>
         </Animated.View>
       </GestureHandlerRootView>
     </Modal>
@@ -124,11 +150,8 @@ const styles = StyleSheet.create({
   filterFoot: { flexDirection: "row", gap: space.snug, marginTop: space.snug },
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: color.scrim },
   backdropClear: { backgroundColor: "transparent" },
-  origin: { transformOrigin: "50% 0%" },
-  grabber: { alignSelf: "center", width: 56, height: 4, borderRadius: 2, backgroundColor: tint.white(0.3), marginVertical: space.snug },
+  grabber: { alignSelf: "center", width: 75, height: 4, borderRadius: 2, backgroundColor: tint.white(0.3), marginVertical: space.snug },
   panel: { position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: color.card, borderCurve: "continuous", borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, borderTopWidth: StyleSheet.hairlineWidth, borderColor: color["control-ring"], paddingHorizontal: space.gutter, paddingTop: space.snug, gap: space.snug },
   dragZone: { position: "absolute", top: 0, left: 0, right: 0, height: 32 },
-  dragZoneFull: { position: "absolute", top: 0, left: 0, right: CLOSE_CLEARANCE, height: DRAG_ZONE_FULL },
-  bottom: {},
-  full: { top: 48, paddingHorizontal: 0, paddingTop: 0, gap: 0 },
+  fill: { gap: space.snug },
 });
