@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-06 16:00 IST
+# Cricket value bets - 2026-12-06 20:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1379 prices
-- **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 312 prices
-- **feedk**: ok, 150 prices, 3 events
-- **feedl**: ok, 454 prices, 16 events
-- **feedf**: ok, 186 prices, 5 events
-- **feede**: ok, 132 prices, 10 events
-- **feedj**: ok, 378 prices, 6 events
-- **feedh**: ok, 972 prices, 45 events
-- **feedi**: ok, 1494 prices, 42 events
+- **moviodds_bet365**: ok, 1162 prices
+- **smarkets**: ok, 257 prices
+- **feedg**: ok, 0 prices, 1 events
+- **feedk**: ok, 118 prices, 2 events
+- **feedl**: ok, 355 prices, 14 events
+- **feede**: ok, 86 prices, 8 events
+- **feedf**: ok, 102 prices, 5 events
+- **feedj**: ok, 249 prices, 4 events
+- **feedh**: ok, 799 prices, 50 events
+- **feedi**: ok, 1422 prices, 44 events
 
-Matches starting in next 168h: **32**, markets priced: **247**, value bets: **5** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **33**, markets priced: **207**, value bets: **5** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -34,6 +34,6 @@ Matches starting in next 168h: **32**, markets priced: **247**, value bets: **5*
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-07 17:00 IST South Africa vs Bangladesh / Bowler Milestones / Mustafizur Rahman 3+ yes @ 10.00 (moviodds_bet365): edge 30.4%, model 0.1637, market 0.1031
 
-Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central (male), Garden Route Badgers (W) (female), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Jammu And Kashmir U23 (male), Jharkhand (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Mumbai U23 (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Tamil Nadu U23 (male), Titans (W) (female), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female)
+Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central (male), Central Super Girls (female), Delhi U23 (male), Eastern Lioness (W) (female), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Mumbai U23 (male), Northern Queens (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Southern Jaguars (W) (female), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male)
 
-Runtime 133.5s. Snapshot: `odds_20261206T103038Z.jsonl.gz`
+Runtime 153.8s. Snapshot: `odds_20261206T143044Z.jsonl.gz`

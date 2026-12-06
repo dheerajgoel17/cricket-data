@@ -172,3 +172,16 @@ describe("toss rows: cut-off text", () => {
     expect(container.querySelector("button")).toBeNull();
   });
 });
+
+describe("live markets share the one table", () => {
+  it("lists a bare live row and a scored row under one column header, the bare row without score cells", () => {
+    const bare: any = { id: "live:0:x", label: "AND · Over 2 · Odd / Even", team: "Bangladesh", live: true, pick: true, bare: true, static: true, sub: "Odd 1.83 · Even 1.83", line: 0, over: null, under: null, edge: null, last: [] };
+    render(<MemoryRouter><FancyLines rows={[bare, row]} density="dense" onOpen={() => {}} subOf={(r) => r.sub} /></MemoryRouter>);
+    expect(screen.getAllByRole("table")).toHaveLength(1);
+    expect(screen.getAllByText("Lines")).toHaveLength(1);
+    expect(screen.getByText("Odd 1.83 · Even 1.83")).toBeInTheDocument();
+    expect(screen.getAllByRole("row")).toHaveLength(3); // header + the two rows
+    expect(screen.queryAllByText("–")).toHaveLength(0);
+  });
+});
+

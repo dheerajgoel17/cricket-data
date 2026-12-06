@@ -1061,3 +1061,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `ExpandableFab` (`mobile/src/ui/expandable-fab.tsx`, sizing in `expandable-fab-layout.ts`, tested); mounted on `mobile/src/app/saved.tsx` only; `useSaved` gains `clearAll`.
 - **Change:** When there are saved lines, a round button sits bottom-right above the safe area. Tap it and it grows into a small card with Share list (system share sheet, one line per saved line) and Clear all (removes every saved line, restored if the delete fails); tap outside or an action to fold it back. Adapted from Hewad Mubariz's "Expandable FAB" (credit comment in the file; no upstream licence file): the grow-into-a-menu motion is his, Ionicons, `spring.settle`, tokens and the actions are ours. Native-exclusive; the site keeps its Saved list.
+
+### 2026-12-06 · Match Fancy: live markets in the one table
+
+- **Components:** web `FancyLines` (dense table), `LiveMarketRow` / `liveFancyRow`.
+- **Change:** On the web page the in-play markets are rows of the same table as the scored lines, under one column header (they used to be a separate list above a second header). In-play-only markets lead, then scored rows with in-play ones first, then pre-match. The dense table now shows the line under the title (book's name and book, or a pick's prices) and leaves the score columns empty on rows that have no score.

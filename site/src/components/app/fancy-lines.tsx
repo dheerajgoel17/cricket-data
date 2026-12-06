@@ -191,10 +191,11 @@ const TD_START = "py-snug pl-gutter pr-snug";
 const TD_MID = "px-snug py-snug";
 const TD_END = "py-snug pl-snug pr-gutter";
 
-function DenseFancyTable({ rows, onOpen, standingOf, afterRow }: {
+function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow }: {
   rows: any[];
   onOpen: (r: any) => void;
   standingOf?: (r: any) => Standing | null | undefined;
+  subOf?: (r: any) => string | undefined;
   afterRow?: (r: any) => ReactNode;
 }) {
   return (
@@ -227,7 +228,8 @@ function DenseFancyTable({ rows, onOpen, standingOf, afterRow }: {
                         <span className="min-w-0 truncate">{r.label}</span>
                         {r.live ? <InPlayBadge held={r.held} /> : r.moved ? <LineMove from={r.moved.from} line={r.moved.to} /> : null}
                       </span>
-                      {isToss(r) ? <TossMeta r={r} /> : !voided ? <FancyLineMeta r={r} standing={mark} /> : null}
+                      {subOf?.(r) ? <span className="truncate text-footnote text-muted-foreground">{subOf(r)}</span> : null}
+                      {isToss(r) ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
                       {afterRow?.(r)}
                     </span>
                   </span>
@@ -239,18 +241,18 @@ function DenseFancyTable({ rows, onOpen, standingOf, afterRow }: {
                     <MiniBarsSlot>
                       <StatusLabel tone="void" surface="outline" />
                     </MiniBarsSlot>
-                  ) : (
+                  ) : r.bare ? null : (
                     <MiniBars last={r.last || []} line={r.line} max={r.max} />
                   )}
                 </td>
                 <td className={cn(TD_MID, "font-condensed text-title font-emphasis tabular-nums")}>
-                  {r.over != null && r.over > 1 ? <Tick quiet value={r.over}>{odds(r.over)}</Tick> : "–"}
+                  {r.pick ? null : r.over != null && r.over > 1 ? <Tick quiet value={r.over}>{odds(r.over)}</Tick> : "–"}
                   {r.under != null && r.under > 1 ? <span className="ml-snug text-callout font-label text-muted-foreground">U {odds(r.under)}</span> : null}
                 </td>
-                <td className={TD_MID}><FancyHitRate r={r} /></td>
-                <td className={TD_MID}><FancyGround r={r} /></td>
+                <td className={TD_MID}>{r.bare ? null : <FancyHitRate r={r} />}</td>
+                <td className={TD_MID}>{r.bare ? null : <FancyGround r={r} />}</td>
                 <td className={cn(TD_END, "text-right font-condensed text-title font-emphasis tabular-nums", edgeTone)}>
-                  {isToss(r) ? null : r.edge == null ? "–" : (
+                  {isToss(r) || r.bare ? null : r.edge == null ? "–" : (
                     <>
                       <span>{`${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}`}</span>
                       <span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span>
@@ -297,7 +299,7 @@ export function FancyLines({
       ) : null}
       {showDense ? (
         <div className={cn(density === "auto" ? "hidden lg:block" : undefined, !bleed && density !== "auto" && "overflow-x-auto")}>
-          <DenseFancyTable rows={rows} onOpen={onOpen} standingOf={standingOf} afterRow={afterRow} />
+          <DenseFancyTable rows={rows} onOpen={onOpen} standingOf={standingOf} subOf={subOf} afterRow={afterRow} />
         </div>
       ) : null}
     </>
