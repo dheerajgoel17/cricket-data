@@ -98,7 +98,7 @@ function Fixtures() {
                       if (h > railH) setRailH((prev) => Math.max(prev, h));
                     }}
                   >
-                    <RailCard item={item} />
+                    <RailCard item={item} holo={phase === "live" && index === 0} />
                   </View>
                 </Rise>
               )}
@@ -125,10 +125,10 @@ function Fixtures() {
 }
 
 /** One rail card with its own clock. Memoized on its item: the rail re-renders its cells when the band's height is measured and on every poll, and a card whose match did not move stays as it is. */
-const RailCard = memo(function RailCard({ item }: { item: RailItem }) {
+const RailCard = memo(function RailCard({ item, holo }: { item: RailItem; holo: boolean }) {
   const stumps = /stumps|close of (?:play|day)|end of (?:the )?day/i.test(String(item.live?.summary || item.live?.session || ""));
   const now = useNow(stumps ? 1000 : 30_000);
-  return <FixtureCard item={item} now={now} />;
+  return <FixtureCard item={item} now={now} holo={holo} />;
 });
 
 export default keptTab(Fixtures);

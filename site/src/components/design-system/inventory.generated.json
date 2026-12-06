@@ -644,6 +644,7 @@
       "LiveScore"
     ],
     "dependencies": [
+      "mobile/src/ui/holo-tilt-card.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/icons.tsx",
@@ -739,6 +740,15 @@
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/round-button.tsx"
     ]
+  },
+  {
+    "path": "mobile/src/ui/holo-tilt-card.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "HoloTilt"
+    ],
+    "dependencies": []
   },
   {
     "path": "mobile/src/ui/hot-home.tsx",

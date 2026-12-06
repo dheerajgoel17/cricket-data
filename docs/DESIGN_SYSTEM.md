@@ -210,6 +210,7 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | List reflow | `ui/motion` (`Reflow`) | Short lists whose order or membership changes (Saved, market overview): rows glide, a removed row fades. Web twin: `ReflowGroup` / `ReflowItem`. Not for virtualized lists |
 | Round icon button | `ui/round-button` (`RoundButton`) | Native chrome: back, search, account, share, close; web twin is the header icon button |
 | Swipe to save | `ui/swipe-save-row` (`SwipeSave`; pure thresholds in `ui/swipe-save`) | **Native-exclusive**: wraps the one `PropRow` (Props tab, fixture Props, Hot); Gesture Handler `ReanimatedSwipeable`, left swipe reveals Save, release past 55% saves via `addSaved` and snaps back with a haptic. Adapted from Hewad Mubariz's "Swipeable Rows" (credit comment in the file). Web has the star |
+| Holo tilt | `ui/holo-tilt-card` (`HoloTilt`; pure maths in `ui/holo-tilt`) | **Native-exclusive**, opt-in via `FixtureCard holo`: only the first card of the In play rail. Hold ~220 ms then drag: the card leans up to 7° (perspective + rotateX/rotateY) and a diagonal `expo-linear-gradient` sheen slides across, springing flat with `spring.settle` on release. The pan activates only after the hold, so the rail still scrolls and a tap still opens the match. Off with reduced motion. Adapted from Enzo Manuel Mangano's "Threads Holo Ticket" (credit comment in the file); no Skia, blur or sensors |
 
 Screens declare which app-DS pieces they use; never import DOM/shadcn into Expo.
 

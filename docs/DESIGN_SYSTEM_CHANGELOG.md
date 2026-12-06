@@ -1011,3 +1011,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `PropRow` with the new `SwipeSave` wrapper (`mobile/src/ui/swipe-save-row.tsx`, thresholds in `swipe-save.ts`).
 - **Change:** Swiping a priced prop row left reveals a Save action; letting go past 55% of its width adds the line to the watchlist (same table and key as the player page star, through `addSaved`), ticks, and snaps back. Logged out it opens sign-in. Row taps and list scrolling are unchanged; Yes/No rows and Not in XI rows do not swipe. Adapted from Hewad Mubariz's "Swipeable Rows" (rnui.dev) with a credit comment.
+
+### 2026-12-06 · App: holographic tilt on the featured live card
+
+- **Components:** app `FixtureCard` (new opt-in `holo` prop) with the new `HoloTilt` wrapper (`mobile/src/ui/holo-tilt-card.tsx`, maths in `holo-tilt.ts`).
+- **Change:** On the Fixtures In play tab the first live card can be held (about 0.2 s) and dragged: it leans a few degrees toward the finger and a soft diagonal sheen slides across it, then both spring back on release. The long-press gate keeps the rail's horizontal swipe, the page scroll and the tap that opens the match as they were; the release of a hold does not open the match. Other cards are unchanged. Skipped when reduced motion is on. Adapted from Enzo Manuel Mangano's "Threads Holo Ticket" (credit comment in the file), with a gradient band instead of Skia and no device sensors. Native-exclusive.
