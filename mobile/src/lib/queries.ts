@@ -117,3 +117,11 @@ export function watchAppState(): () => void {
   const sub = AppState.addEventListener("change", (s) => focusManager.setFocused(s === "active"));
   return () => sub.remove();
 }
+
+/** One match's logged source prices ({ match[], session[], lambi[] }); null when the route is down or the match has none. Polled while the match is on. */
+export const marketQuery = (a: string, b: string, start: string, live: boolean) =>
+  queryOptions({
+    queryKey: ["market", a, b, start],
+    queryFn: async (): Promise<any | null> => { try { return await getJson(`/api/market?${new URLSearchParams({ a, b, start })}`); } catch { return null; } },
+    enabled: !!a && !!b && !!start, refetchInterval: live ? LIVE_TTL_MS : false, staleTime: live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false,
+  });
