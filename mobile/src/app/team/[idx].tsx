@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text } from "@/ui/text";
-import Animated, { useSharedValue } from "react-native-reanimated";
+import Animated from "react-native-reanimated";
 import { useLocalSearchParams } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -21,12 +21,12 @@ import { LineTabs } from "@/ui/line-tabs";
 import { StarButton } from "@/ui/star";
 import { TeamBadge } from "@/ui/team-badge";
 import { EntityHeroWash, PageAtmosphere, useEntityAccent } from "@/ui/page-atmosphere";
-import { useChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
-import { color, font, space, type, rhythm, t } from "@/ui/tokens";
+import { ChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
+import { color, font, space, type, rhythm, t, HEADER_HEIGHT } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 
 const MARKETS: [string, string][] = [["", "All markets"], ["match_sixes", "Sixes"], ["match_fours", "Fours"], ["match_runs", "Runs"], ["match_30s", "30s"], ["match_50s", "50s"], ["highest_over", "Highest runs in an over"], ["max_conceded", "Most conceded"], ["top_score", "Top score"]];
-const HEADER_H = 56;
+const HEADER_H = HEADER_HEIGHT;
 
 /** A team: its players' last fixtures in a format against a line (the site's team page, Player grid tab). */
 export default function Team() {
@@ -60,8 +60,6 @@ export default function Team() {
   const accent = useEntityAccent(known ? store.teams[i].n : null);
   const chromePad = inset.top + HEADER_H;
   const { onScroll, y } = useCollapseOnScroll();
-  const scrimThreshold = useSharedValue(HEADER_H + 40);
-  const barScrim = useChromeScrim(y, scrimThreshold);
   const titleFx = useHeaderTitleFx(y), subFx = useHeaderSubFx(y); // the hero names the team; the bar names it once the hero has scrolled away
 
   return (
@@ -80,7 +78,6 @@ export default function Team() {
           <EntityHeroWash
             accent={accent}
             style={[styles.heroBand, { marginTop: -chromePad, paddingTop: chromePad + space.stack }]}
-            onLayout={(e) => { scrimThreshold.value = Math.max(48, e.nativeEvent.layout.height - 40); }}
           >
             <View style={styles.hero}>
               <TeamBadge name={store.teams[i].n} size={56} />
@@ -135,7 +132,7 @@ export default function Team() {
         </Animated.ScrollView>
       )}
       <View style={[styles.chrome, { paddingTop: inset.top }]}>
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, barScrim]} />
+        <ChromeScrim y={y} />
         <PageHeader title={name} titleStyle={titleFx} subtitleStyle={subFx} subtitle={known ? (store.teams[i].g ? "Women's cricket" : "Men's cricket") : undefined} right={known ? <StarButton idx={i} kind="team" /> : undefined} />
       </View>
       <TabFade withTabBar={false} />

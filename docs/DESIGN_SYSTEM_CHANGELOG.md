@@ -1120,3 +1120,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 ### 2026-12-06 · App: no blank first frame on a tab, busy sign-in buttons
 - **Components:** app `lazyTab(Screen, title, shape)` (`mobile/src/ui/lazy-tab.tsx`); `SignInSheet` buttons.
 - **Change:** A tab's first frame (before its screen mounts, e.g. Leagues on first open) was a bare header on an empty page; it now shows the tab's own page-shaped shimmer skeleton (`Working`, shapes: Leagues `league`, Fancy `fancy`, Props `rows`, Tips `card`). The sign-in sheet's Google and email buttons use `Button busy` (the turning arc) instead of only dimming. Pull-to-refresh stays the liquid drop (`ui/liquid-refresh.tsx`) on every list; the app still has no `ActivityIndicator`. No new third-party code. Native-exclusive.
+### 2026-12-06 · App: opaque sticky header, one height token
+
+- **Components:** app `ChromeScrim` (replaces `useChromeScrim`, `mobile/src/ui/blur-bar.tsx`), `chromeProgress` (`header-title-motion.ts`, tested), `PageHeader`, team page.
+- **Change:** Fixes the collapsed player header showing the rings and text through it: the bar was fading to a 97% colour over the whole hero height. It is now clear at rest and fully opaque after 36 pt of scroll (before the title starts to appear), with a hairline fading in on the same UI-thread progress; no blur on any platform. `PageHeader` and the team page use `HEADER_HEIGHT` instead of a literal 56. Back-history hold, account button and search expansion untouched. Ritesh's "Animated Header ScrollView" (rnui.dev) was the only collapsing-header entry; its source is not readable and its licence unknown, so only the idea is used.
+

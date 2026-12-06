@@ -28,3 +28,14 @@ export function titleMotion(y: number) {
     sub: { opacity: q, transform: [{ translateY: (1 - q) * RISE }, { scale: 0.75 + 0.25 * q }] },
   };
 }
+
+/**
+ * The sticky bar's own surface: clear at rest (the hero wash shows), fully opaque after CHROME_RANGE points of scroll, with a hairline fading in on the same progress.
+ * Short on purpose: content passes under the bar from the first point scrolled, so a long fade left the bar see-through (rings and text showing behind the title).
+ * Idea (a bar that goes solid as the large title shrinks) after Ritesh's "Animated Header ScrollView" (rnui.dev; source not readable, licence unknown), so only the idea, the code is ours.
+ */
+export const CHROME_RANGE = 36;
+export function chromeProgress(y: number) {
+  "worklet";
+  return clamp01(y / CHROME_RANGE);
+}

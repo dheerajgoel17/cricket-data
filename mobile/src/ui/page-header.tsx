@@ -7,7 +7,7 @@ import { usePathname } from "expo-router";
 import { backEntries, setMenu, setTitle } from "@/lib/back-history";
 import { goBack } from "@/lib/nav";
 import { ChevronLeft } from "@/ui/icons";
-import { font, color, space, type, t, icon } from "@/ui/tokens";
+import { font, color, space, type, t, icon, HEADER_HEIGHT } from "@/ui/tokens";
 
 /**
  * The bar over a page one level down (a match, a player), as in the reference app: a round back button, the name and what it is centred, and round buttons at the right
@@ -47,7 +47,7 @@ export function PageHeader({ title, subtitle, right, buttons = 1, titleStyle, su
 export { RoundButton } from "@/ui/round-button";
 
 const styles = StyleSheet.create({
-  bar: { height: 56, flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter },
+  bar: { height: HEADER_HEIGHT, flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter },
   mid: { flex: 1, alignItems: "center", gap: 1 },
   title: { ...t.bodyStrong, color: color.foreground },
   subtitle: { ...type.footnote, color: color["muted-foreground"] },

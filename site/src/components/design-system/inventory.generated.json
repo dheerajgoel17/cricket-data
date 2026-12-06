@@ -503,7 +503,8 @@
     "route": false,
     "exports": [
       "BlurBar",
-      "BlurTargetView"
+      "BlurTargetView",
+      "ChromeScrim"
     ],
     "dependencies": []
   },

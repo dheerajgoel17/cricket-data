@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Share, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
-import Animated, { useSharedValue } from "react-native-reanimated";
+import Animated from "react-native-reanimated";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
@@ -30,7 +30,7 @@ import { useHotView } from "@/lib/use-hot";
 import { useNow } from "@/lib/use-now";
 import { useLater } from "@/lib/use-later";
 import { useStore } from "@/lib/use-store";
-import { BlurBar, BlurTargetView, useChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
+import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
 import { PageAtmosphere } from "@/ui/page-atmosphere";
 import { CapsuleTabs } from "@/ui/capsule";
 import { ActiveChip, ChoiceChip, ChoiceRow, Chips, FilterButton, ChipsEdge, filterBar } from "@/ui/chips";
@@ -126,8 +126,6 @@ export default function FixturePage() {
   const target = useRef<ComponentRef<typeof View>>(null);
   const [barH, setBarH] = useState(0);
   const { onScroll, y } = useCollapseOnScroll();
-  const scrimThreshold = useSharedValue(56);
-  const barScrim = useChromeScrim(y, scrimThreshold);
   const share = () => {
     if (!f) return;
     const url = shareFixtureUrl(SITE_URL, f.id);
@@ -234,10 +232,9 @@ export default function FixturePage() {
         onLayout={(e) => {
           const h = Math.round(e.nativeEvent.layout.height);
           setBarH((prev) => Math.max(prev, h));
-          scrimThreshold.value = Math.max(48, h);
         }}
       >
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, barScrim]} />
+        <ChromeScrim y={y} />
         <BlurBar merge blurTarget={target} style={{ paddingTop: inset.top }}>
           <PageHeader title={f ? `${f.a} v ${f.b}` : "Match"} subtitle={f ? seriesName(f) : undefined} right={f ? <RoundButton label="Share" onPress={share}><Ionicons name="share-outline" size={icon.md} color={color.foreground} /></RoundButton> : undefined} />
         </BlurBar>

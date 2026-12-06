@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef, type MutableRe
 import { Share, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
-import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
+import Animated, { interpolate, runOnJS, useAnimatedStyle } from "react-native-reanimated";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics";
 import { workletSwipeTarget } from "@/ui/tab-strip-math";
@@ -25,7 +25,7 @@ import { profileParts } from "@/lib/profile";
 import { profilesQuery } from "@/lib/queries";
 import { StackBars } from "@/ui/stack-bars";
 import { Accordion } from "@/ui/accordion";
-import { BlurBar, BlurTargetView, useChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
+import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
 import { BookTable } from "@/ui/book-table";
 import { ChartBars } from "@/ui/charts";
 import { CountUp } from "@/ui/count-up";
@@ -94,9 +94,6 @@ export default function PlayerPage() {
   // sticky title fades in as the hero name scrolls away — avoids a doubled name at the top of the page
   const headerTitleFx = useHeaderTitleFx(y);
   const headerSubFx = useHeaderSubFx(y);
-  // solid elevated once the hero band (incl. under-sticky overlap) has scrolled past
-  const scrimThreshold = useSharedValue(136);
-  const barScrim = useChromeScrim(y, scrimThreshold);
 
   const res = s.res.data;
   // Hero paints first; plan body mounts as a transition once the index is known.
@@ -127,7 +124,6 @@ export default function PlayerPage() {
               <EntityHeroWash
                 accent={accent}
                 style={{ marginTop: -chromePad, paddingTop: chromePad }}
-                onLayout={(e) => { scrimThreshold.value = Math.max(48, e.nativeEvent.layout.height - 64); }}
               >
                 <View style={[styles.hero, styles.pad]}>
                   <Animated.View style={[styles.heroLeft, nameFx]}>
@@ -154,7 +150,7 @@ export default function PlayerPage() {
       </BlurTargetView>
 
       <View style={styles.bar} onLayout={(e) => setBarH(Math.round(e.nativeEvent.layout.height))}>
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, barScrim]} />
+        <ChromeScrim y={y} />
         {/* merge = clear at rest; scrim goes solid when hero has scrolled past */}
         <BlurBar merge blurTarget={target} style={{ paddingTop: inset.top }}>
           <PageHeader title={s.name || "Player"} subtitle={s.side || undefined} titleStyle={headerTitleFx} subtitleStyle={headerSubFx} buttons={2} right={s.indexed ? (

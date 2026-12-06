@@ -23,3 +23,17 @@ describe("header title motion", () => {
     expect(m.sub.opacity).toBeLessThan(m.title.opacity);
   });
 });
+
+import { CHROME_RANGE, chromeProgress } from "./header-title-motion";
+describe("chrome progress", () => {
+  it("is clear at rest, opaque after the range, linear between", () => {
+    expect(chromeProgress(-50)).toBe(0);
+    expect(chromeProgress(0)).toBe(0);
+    expect(chromeProgress(CHROME_RANGE / 2)).toBe(0.5);
+    expect(chromeProgress(CHROME_RANGE)).toBe(1);
+    expect(chromeProgress(900)).toBe(1);
+  });
+  it("is opaque before the title starts to show", () => {
+    expect(CHROME_RANGE).toBeLessThanOrEqual(40);
+  });
+});
