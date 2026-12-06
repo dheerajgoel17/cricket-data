@@ -74,8 +74,7 @@ PROMPT = (
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
     "A line starting IMG: is the text OCR read from the image attached to the post; it can hold unrelated screen text (a phone's status bar, other markets). Use only the part that matches what the post's own words say (the market, the stake); "
     "the post's words decide the market and the stake, the IMG text can supply the line and the price. "
-    "When the post itself places a NEW bet on a DIFFERENT market or team than an open entry (a hedge, a second thought), it is an entry of its own and closes nothing: both bets stand and are graded separately. "
-    "Only words that close THAT entry (exit, cover, cash out, green up, book it) on the same market make it an exit or green_up. A recap of an old bet stays chatter. "
+    "A new bet on a different market or team than an open entry (a hedge) closes nothing; only exit, cover, cash out or green up words on the same entry close it. "
     'When today\'s matches are listed and the post is about a team (by any nickname or short form), put in "side" that team exactly as the list spells it; otherwise "".'
 )
 BREAKER_SECONDS = 600  # a reader that is refused (limit reached, outage) is not asked again for 10 minutes
