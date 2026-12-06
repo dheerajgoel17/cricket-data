@@ -268,6 +268,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
                 "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": prompt}]}
         if name == "openrouter":
             body["response_format"] = {"type": "json_object"}
+            body["max_completion_tokens"] = 800  # the free models write longer notes: 200 cut the JSON off mid-string
             if reader["model"] == OPENROUTER_MODELS[0]:
                 body["models"] = list(OPENROUTER_MODELS)  # OpenRouter's own fallback when the first free model is busy
         elif name == "groq":
