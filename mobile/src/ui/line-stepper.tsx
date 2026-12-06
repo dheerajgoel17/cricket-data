@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, type LayoutChangeEvent } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import * as Haptics from "expo-haptics";
@@ -13,6 +13,8 @@ import { color, control, radius, tint, d, icon } from "@/ui/tokens";
 /** The site's line stepper: one rounded capsule, minus at the left, the line in the middle ("O 19.5"), plus at the right. The same control on every page that has a line. */
 export function LineStepper({ value, onStep, onSet, label, min = 0.5, step: unit = 0.5 }: { value: number; onStep: (delta: number) => void; /** With it, a tap on the line opens a wheel to pick any line (the stepper's own steps stay). */ onSet?: (line: number) => void; label: string; min?: number; step?: number }) {
   const [open, setOpen] = useState(false), [pick, setPick] = useState(0);
+  // the strip scrolls an unbounded list, so it must not size the control: it takes the capsule's own width
+  const [w, setW] = useState(0);
   const options = useMemo(() => lineOptions(value, { min, step: unit }), [value, min, unit]);
   // The drag strip keeps one list while the finger moves it (re-centred only when the line leaves it), so its index never shifts under the thumb.
   const [centre, setCentre] = useState(value);
@@ -21,8 +23,8 @@ export function LineStepper({ value, onStep, onSet, label, min = 0.5, step: unit
   const step = (d: number) => { void Haptics.selectionAsync(); onStep(d); };
   const low = value <= min;
   return (
-    <View style={styles.wrap}>
-    <View style={styles.pill}>
+    <View style={[styles.wrap, w ? { width: w } : null]}>
+    <View style={styles.pill} onLayout={(e: LayoutChangeEvent) => setW(Math.round(e.nativeEvent.layout.width))}>
       <Press accessibilityRole="button" accessibilityLabel="Lower the line" disabled={low} hitSlop={6} onPress={() => step(-0.5)} style={({ pressed }) => [styles.btn, pressed && styles.pressed]}>
         <Minus size={icon.md} color={low ? tint.hex(color["muted-foreground"], 0.4) : color["muted-foreground"]} />
       </Press>
@@ -40,7 +42,7 @@ export function LineStepper({ value, onStep, onSet, label, min = 0.5, step: unit
         </PickerSheet>
       ) : null}
     </View>
-    {onSet ? <LineWheel options={strip} value={value} step={unit} onSelect={onSet} label={`${label} line, drag to adjust`} /> : null}
+    {onSet && w ? <View style={{ width: w, overflow: "hidden" }}><LineWheel options={strip} value={value} step={unit} onSelect={onSet} label={`${label} line, drag to adjust`} /></View> : null}
     </View>
   );
 }
