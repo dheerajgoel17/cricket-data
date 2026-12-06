@@ -1,9 +1,8 @@
+import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
-import { useQuery } from "@tanstack/react-query";
-import { fixturesQuery, linesQuery } from "@/lib/queries";
 import { liveStrip } from "@/lib/live-strip";
 import { fixturePath, push } from "@/lib/nav";
-import { useLive } from "@/lib/use-live";
+import { useRail } from "@/lib/use-rail";
 import { Glass } from "@/ui/glass";
 import { LiveDot } from "@/ui/motion";
 import { Press } from "@/ui/press";
@@ -14,8 +13,8 @@ const H = 40;
 
 /** The live match strip above the dock: the match in play, both scores, a tap opens it. Glass on iOS 26, the solid control surface elsewhere. Shows nothing when no match is in play. */
 export function LiveStrip({ bottom }: { bottom: number }) {
-  const live = useLive(), fx = useQuery(fixturesQuery), lines = useQuery(linesQuery);
-  const s = liveStrip(live.data, fx.data, lines.data);
+  const { items } = useRail();
+  const s = useMemo(() => liveStrip(items), [items]);
   if (!s) return null;
   const label = s.sides.map((x) => `${x.name} ${x.score}`.trim()).join(", ");
   return (
