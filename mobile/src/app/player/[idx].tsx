@@ -134,7 +134,7 @@ export default function PlayerPage() {
                     </View>
                     {profile ? <Text style={styles.profile} numberOfLines={2}>{profile}</Text> : null}
                   </Animated.View>
-                  {s.pid ? <Animated.View style={portraitFx}><PlayerPortrait pid={s.pid} team={s.side || params.team} test={isMultiDay(s.fmt)} width={112} /></Animated.View> : null}
+                  {s.pid ? <Animated.View style={portraitFx}><PlayerPortrait pid={s.pid} team={s.side || params.team} test={isMultiDay(s.fmt)} width={112} fade /></Animated.View> : null}
                 </View>
               </EntityHeroWash>
               {loading ? (

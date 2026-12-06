@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
 import { useQuery } from "@tanstack/react-query";
 import { faceUrls, shirtUrls } from "@/lib/photo-urls";
 import { photosQuery } from "@/lib/queries";
@@ -93,7 +94,8 @@ const styles = StyleSheet.create({
 });
 
 /** The player standing in his team's shirt, laid out as the source lays out its own pictures (the site's `PlayerPortrait`): not cropped to a circle; the height follows the width. */
-export function PlayerPortrait({ pid, team, test, width = 144 }: { pid: string; team?: string; test?: boolean; width?: number }) {
+/** `fade` melts the bottom of the picture into the page (a gradient to the background colour), so a portrait that stands on the edge of a card does not end in a hard cut. */
+export function PlayerPortrait({ pid, team, test, width = 144, fade }: { pid: string; team?: string; test?: boolean; width?: number; fade?: boolean }) {
   const { faces, shirts, loaded } = useUrls(pid, team, test);
   const [face, setFace] = useState(0), [shirt, setShirt] = useState(0);
   const h = width * (shirts[shirt] ? WITH_SHIRT : FACE);
@@ -124,6 +126,7 @@ export function PlayerPortrait({ pid, team, test, width = 144 }: { pid: string; 
           onError={() => setShirt((n) => n + 1)}
         />
       ) : null}
+      {fade ? <LinearGradient pointerEvents="none" colors={["transparent", color.background]} locations={[0, 1]} style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.4 }} /> : null}
     </View>
   );
 }

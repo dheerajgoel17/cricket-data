@@ -43,3 +43,12 @@ export function workletSwipeTarget(index: number, n: number, dx: number, vx: num
   const dir = (Math.abs(vx) > speed ? vx : dx) < 0 ? 1 : -1;
   return Math.max(0, Math.min(n - 1, index + dir));
 }
+
+/** Opacity (0..1) of the soft fade on each end of a scrolling strip: it grows over `ramp` px as the strip leaves that end, and is gone while that end is in view (or the strip does not scroll). */
+export function edgeFade(offset: number, view: number, content: number) {
+  "worklet";
+  const max = content - view;
+  if (view <= 0 || max <= 1) return { left: 0, right: 0 };
+  const r = 24;
+  return { left: Math.min(1, Math.max(0, offset / r)), right: Math.min(1, Math.max(0, (max - offset) / r)) };
+}
