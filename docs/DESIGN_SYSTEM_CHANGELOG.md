@@ -972,3 +972,7 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 
 - **Components:** Web PropLines, the mobile PropRow, and the row density catalogue.
 - **Change:** Fixture Props uses its existing row layout for live Balls Faced, Boundaries and Caught quotes and for saved player lines. Player identity supplies the portrait and team flag. The same layout shows quoted decimal prices when history is unavailable.
+
+### 2026-12-06 · Filter spacing and nesting (app)
+
+`FilterSheet` sections sit in one body with an even `stack` gap (was tight, uneven against the head and footer). `Accordion` takes `nested`: indented under a hairline rule with a callout title and a 44 pt head, used for the player page's filter groups inside the Filters accordion.

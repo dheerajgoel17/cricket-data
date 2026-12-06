@@ -345,14 +345,14 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
 
       <View style={styles.pad}>
         <Accordion title="Filters" badge={active.length || undefined} value={active.length ? `${active.length} on` : "All matches"} open={filtersOpen} onToggle={setFiltersOpen}>
-          <View style={{ paddingBottom: space.snug, gap: space.snug }}>
+          <View style={{ paddingBottom: space.snug }}>
             {next && (next.opp || next.known) ? <NextFilters next={next} filters={filters} onChange={onFilters} /> : null}
             {FILTER_GROUPS.map((g) => {
               const options = optionsFor(g.key);
               const chosen = options.find(([v]) => v === (filters[g.key] ?? ""));
               return (
-                <Accordion key={g.key} title={g.label} value={chosen && chosen[0] ? chosen[1] : "any"} open={openGroup === g.key} onToggle={(o) => setOpenGroup(o ? g.key : null)}>
-                  <ChoiceRow>
+                <Accordion nested key={g.key} title={g.label} value={chosen && chosen[0] ? chosen[1] : "any"} open={openGroup === g.key} onToggle={(o) => setOpenGroup(o ? g.key : null)}>
+                  <ChoiceRow style={{ paddingBottom: space.snug }}>
                     {options.map(([v, text]) => {
                       const on = (filters[g.key] ?? "") === v;
                       return (

@@ -62,7 +62,7 @@ export function FilterSheet({ visible, onClose, onClear, onApply, children }: {
   return (
     <Sheet visible={visible} onClose={onClose} label="Close filters">
       <SheetHead title="Filters" onClose={onClose} />
-      {children}
+      <View style={styles.filterBody}>{children}</View>
       <View style={styles.filterFoot}>
         <Button variant="secondary" flex={1} label="Clear" onPress={onClear} />
         <Button flex={2} label="Apply" onPress={onApply} />
@@ -101,9 +101,10 @@ const styles = StyleSheet.create({
   filterHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   headSide: { width: ROUND },
   filterTitle: { ...t.bodyLabel, color: color.foreground, textAlign: "center", flex: 1 },
-  filterSection: { gap: space.tight },
+  filterBody: { gap: space.stack, paddingTop: space.snug },
+  filterSection: { gap: space.snug },
   filterLabel: { ...t.bodyLabel, color: color.foreground },
-  filterFoot: { flexDirection: "row", gap: space.snug, marginTop: space.tight },
+  filterFoot: { flexDirection: "row", gap: space.snug, marginTop: space.snug },
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: color.scrim },
   grabber: { alignSelf: "center", width: 56, height: 4, borderRadius: 2, backgroundColor: tint.white(0.3), marginVertical: space.snug },
   panel: { position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: color.card, borderCurve: "continuous", borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, borderTopWidth: StyleSheet.hairlineWidth, borderColor: color["control-ring"], paddingHorizontal: space.gutter, paddingTop: space.snug, gap: space.snug },
