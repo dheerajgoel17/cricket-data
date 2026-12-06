@@ -1033,3 +1033,7 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** web `CompactFancyItem` / `LiveMarketRow`, app `OverviewRow` / `LiveMarketRow`.
 - **Change:** A live market that cannot be scored reads like the scored rows ("AND · Over 2 · Odd / Even", the book's capitals and the side's repeated name dropped), shows no empty "Edge –" or dashed chart, and lists a pick's prices in a fixed order (Odd before Even, else shortest first, three at most then "+N").
+### 2026-12-06 · App: fluid fixture rail
+
+- **Components:** app `FluidItem` / `useFluidScroll` (`mobile/src/ui/fluid-rail.tsx`), maths in `mobile/src/ui/fluid-carousel.ts` (tested); mounted on the Fixtures tab rail (`app/(tabs)/index.tsx`).
+- **Change:** Scrolling the card rail now eases the neighbours of the focused card (smaller, fainter, drifting slightly toward it) from the scroll position on the UI thread. The card, the holo tilt, the snap and the ordering are unchanged. Adapted from William Candillon's "Fluid" carousel (MIT, credit comment in the file). Native-exclusive.

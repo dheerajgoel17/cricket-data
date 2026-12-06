@@ -1,6 +1,7 @@
 import { memo, Profiler, useEffect, useMemo, useState } from "react";
 import { mark, onRender } from "@/lib/perf";
-import { FlatList, Platform, StyleSheet, useWindowDimensions, View } from "react-native";
+import Animated from "react-native-reanimated";
+import { Platform, StyleSheet, useWindowDimensions, View } from "react-native";
 import { layoutWidth } from "@/lib/fit";
 import type { HomePhase } from "@site/lib/home-phase";
 import { EMPTY_PHASE, phaseView, type RailItem } from "@/lib/rail";
@@ -11,6 +12,7 @@ import { useRail } from "@/lib/use-rail";
 import { AppHeader } from "@/ui/brand";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { FixtureCard } from "@/ui/fixture-card";
+import { FluidItem, useFluidScroll } from "@/ui/fluid-rail";
 import { LiquidScroll } from "@/ui/liquid-refresh";
 import { HotHome, HotHomeSkeleton } from "@/ui/hot-home";
 import { useScreenInsets } from "@/ui/insets";
@@ -31,6 +33,7 @@ const RAIL_MIN_H = 168;
 function Fixtures() {
   const onDockScroll = useTabDockScroll();
   mark("render:Fixtures");
+  const fluid = useFluidScroll();
   const { ready: railReady, settled, liveKnown, items, error, refetch } = useRail();
   const ready = railReady && settled; // wait for the live feed: which phase opens depends on what is in play
   const pull = () => { void refetch(); };
@@ -80,8 +83,10 @@ function Fixtures() {
           ) : shown.length === 0 ? (
             <View style={styles.emptyPad}><EmptyState title={EMPTY_PHASE[phase].title} body={EMPTY_PHASE[phase].body} /></View>
           ) : (
-            <FlatList<RailItem>
+            <Animated.FlatList<RailItem>
               key={phase}
+              onScroll={fluid.onScroll}
+              scrollEventThrottle={16}
               horizontal
               data={shown}
               keyExtractor={(i) => `${i.fixture.id}${i.fixture.a}${i.fixture.b}`}
@@ -91,6 +96,7 @@ function Fixtures() {
                   on={Date.now() - born < 900}
                   style={{ width: cardW, minHeight: railH || undefined, alignSelf: "flex-start" }}
                 >
+                  <FluidItem x={fluid.x} index={index} step={cardW + gap}>
                   <View
                     style={styles.cell}
                     onLayout={(e) => {
@@ -100,6 +106,7 @@ function Fixtures() {
                   >
                     <RailCard item={item} holo={phase === "live" && index === 0} />
                   </View>
+                  </FluidItem>
                 </Rise>
               )}
               ItemSeparatorComponent={() => <View style={{ width: gap }} />}

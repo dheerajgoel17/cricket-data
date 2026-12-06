@@ -40,6 +40,7 @@
       "mobile/src/ui/brand.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/fixture-card.tsx",
+      "mobile/src/ui/fluid-rail.tsx",
       "mobile/src/ui/liquid-refresh.tsx",
       "mobile/src/ui/hot-home.tsx",
       "mobile/src/ui/lazy-tab.tsx",
@@ -682,6 +683,15 @@
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/tick.tsx"
     ]
+  },
+  {
+    "path": "mobile/src/ui/fluid-rail.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "FluidItem"
+    ],
+    "dependencies": []
   },
   {
     "path": "mobile/src/ui/glass.tsx",
