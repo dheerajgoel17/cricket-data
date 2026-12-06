@@ -8,7 +8,7 @@ import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-g
 import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { shouldCloseSheet } from "@/ui/sheet-rule";
-import { color, icon, radius, space, t, tint } from "@/ui/tokens";
+import { color, icon, radius, space, spring, t, tint } from "@/ui/tokens";
 
 /**
  * The invisible drag zone along the top edge of the panel (the grabber's place). It is only as tall as the panel's top padding, so it never covers a control; a full-height sheet starts with its
@@ -41,7 +41,7 @@ export function Sheet({ visible, onClose, label = "Close", full, style, children
   const drag = useSharedValue(0);
   const parent = useContext(SheetUnder);
   const under = useSharedValue(0);
-  const me = useMemo(() => ({ push: () => under.set(withSpring(1, { damping: 22, stiffness: 220 })), pop: () => under.set(withSpring(0, { damping: 22, stiffness: 220 })) }), [under]);
+  const me = useMemo(() => ({ push: () => under.set(withSpring(1, spring.settle)), pop: () => under.set(withSpring(0, spring.settle)) }), [under]);
   useEffect(() => {
     if (!visible || !parent) return;
     parent.push();
