@@ -41,12 +41,3 @@ describe("swipe between tabs", () => {
     expect(workletSwipeTarget(0, 3, 200, 900, 60, 600)).toBe(0);
   });
 });
-
-import { edgeFade } from "@/ui/tab-strip-math";
-describe("edgeFade", () => {
-  it("shows only the right fade at the start", () => expect(edgeFade(0, 300, 600)).toEqual({ left: 0, right: 1 }));
-  it("shows both in the middle", () => expect(edgeFade(100, 300, 600)).toEqual({ left: 1, right: 1 }));
-  it("shows only the left fade at the end", () => expect(edgeFade(300, 300, 600)).toEqual({ left: 1, right: 0 }));
-  it("is off when the strip does not scroll", () => expect(edgeFade(0, 300, 300)).toEqual({ left: 0, right: 0 }));
-  it("ramps in over 24px", () => expect(edgeFade(12, 300, 600).left).toBe(0.5));
-});

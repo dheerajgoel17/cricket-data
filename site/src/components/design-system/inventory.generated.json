@@ -1082,6 +1082,15 @@
     ]
   },
   {
+    "path": "mobile/src/ui/masked.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "Masked"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "mobile/src/ui/match-chip.tsx",
     "platform": "native",
     "route": false,
@@ -1267,7 +1276,9 @@
       "PlayerFace",
       "PlayerPortrait"
     ],
-    "dependencies": []
+    "dependencies": [
+      "mobile/src/ui/masked.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/press.tsx",
@@ -1465,17 +1476,6 @@
     "dependencies": []
   },
   {
-    "path": "mobile/src/ui/spoiler.tsx",
-    "platform": "native",
-    "route": false,
-    "exports": [
-      "Spoiler"
-    ],
-    "dependencies": [
-      "mobile/src/ui/press.tsx"
-    ]
-  },
-  {
     "path": "mobile/src/ui/squad-list.tsx",
     "platform": "native",
     "route": false,
@@ -1529,18 +1529,6 @@
     ]
   },
   {
-    "path": "mobile/src/ui/steddy-line.tsx",
-    "platform": "native",
-    "route": false,
-    "exports": [
-      "SteddyLine"
-    ],
-    "dependencies": [
-      "mobile/src/ui/text.tsx",
-      "mobile/src/ui/steddy-line.tsx"
-    ]
-  },
-  {
     "path": "mobile/src/ui/swipe-save-row.tsx",
     "platform": "native",
     "route": false,
@@ -1582,6 +1570,7 @@
       "TabStrip"
     ],
     "dependencies": [
+      "mobile/src/ui/masked.tsx",
       "mobile/src/ui/h-scroll.tsx"
     ]
   },

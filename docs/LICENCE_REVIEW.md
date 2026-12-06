@@ -32,4 +32,4 @@ His LICENSE allows using and modifying components in apps but forbids redistribu
 2. **Rewrite from the idea** (clean-room: describe the behaviour, write our own code), keep the credit as inspiration only.
 3. **Remove** the component.
 
-Recommended: MIT group stays; ask the no-licence authors (one message each) and rewrite the ones that do not answer before merge; rewrite or remove the Enzo group, since a public repo breaks his terms. The two components not mounted anywhere yet (Steddy graph, spoiler) are the cheapest to drop.
+Owner decision (2026-12-06): the no-licence authors stay in use with credit (see `docs/CREDITS.md`); the unmounted Steddy graph and the spoiler were dropped. Still open: the Enzo Mangano group (custom licence, public repo).
