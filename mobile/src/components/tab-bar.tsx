@@ -1,4 +1,4 @@
-import { useEffect, type ComponentProps } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, { ReduceMotion, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import Svg, { Rect } from "react-native-svg";
@@ -7,10 +7,12 @@ import * as Haptics from "expo-haptics";
 import type { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTabDock } from "@/components/tab-dock-scroll";
+import { quickActions, requestQuick } from "@/lib/quick-actions";
 import { TABS } from "@/lib/tabs";
 import { GlassFill, useGlass } from "@/ui/glass";
 import { LiveStrip } from "@/ui/live-strip";
 import { Press } from "@/ui/press";
+import { TabPopover } from "@/ui/tab-popover";
 import { Text } from "@/ui/text";
 import { easeInOut } from "@/ui/curves";
 import { TAB_DOCK_MARGIN } from "@/ui/insets";
@@ -69,6 +71,16 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
     }));
   }, [compact, progress, reduceMotion]);
 
+  // long-press a tab: its quick actions rise out of the dock (ui/tab-popover.tsx); picking one opens that tab and tells its screen what to show
+  const [quick, setQuick] = useState<number | null>(null);
+  const quickTab = quick == null ? undefined : state.routes[quick];
+  function openQuick(index: number) {
+    const name = state.routes[index]?.name;
+    if (!name || !quickActions(name).length) return;
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    setQuick(index);
+  }
+
   function select(index: number) {
     const route = state.routes[index];
     if (!route) return;
@@ -93,6 +105,10 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
   return (
     <>
     <LiveStrip bottom={bottom} />
+    {quick != null && quickTab ? (
+      <TabPopover actions={quickActions(quickTab.name)} anchorX={left + expandedLeft + (quick + 0.5) * tabWidth} bottom={bottom}
+        onPick={(a) => { select(quick); requestQuick(quickTab.name, a.intent); }} onClose={() => setQuick(null)} />
+    ) : null}
     <View pointerEvents="box-none" style={[styles.dock, { bottom, left, right }]}>
       <View pointerEvents="none" aria-hidden style={StyleSheet.absoluteFill}>
         {glass ? (
@@ -126,6 +142,8 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
                 accessibilityState={{ selected: on }}
                 tabIndex={compact ? -1 : 0}
                 onPress={() => select(i)}
+                onLongPress={() => openQuick(i)}
+                delayLongPress={350}
                 style={[styles.tab, { width: tabWidth }]}>
                 <Ionicons name={on ? t.on : t.icon} size={icon.lg} color={tint} />
                 <Text style={[styles.label, { color: tint }]} numberOfLines={1}>{t.label}</Text>

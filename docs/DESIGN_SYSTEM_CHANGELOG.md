@@ -954,3 +954,7 @@ A team opens on its squad, as the reference app does when you tap a team, instea
 ### 2026-12-06 · Line wheel and PickerSheet (app)
 
 `LineStepper` takes `onSet`: a tap on the line opens `PickerSheet` (title, round close, content, one full-width action; same panel and drag-to-close as `FilterSheet`) with a snapping `Wheel` of lines (`lineOptions`, tested; market step 0.5 or 5). Wheel shape after the rnui catalogue's picker wheel (Enzo Manuel Mangano); built without Skia.
+
+### 2026-12-06 · Tab quick actions (app)
+
+Long-press a bottom tab for quick actions (`TabPopover`, model `lib/quick-actions.ts`, tested): Fixtures jumps to In play / Pre-match, Player props to Today; other tabs have none. The panel motion (fade, settle from 0.97, tap-away layer) is adapted from Ritesh's Motion Bottom Tabs Popovers (rit3zh/expo-motion-tabs); no blur, no card morph, `spring.settle` from the tokens.

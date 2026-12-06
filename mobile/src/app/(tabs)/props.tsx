@@ -1,7 +1,8 @@
 import { mark } from "@/lib/perf";
 import { lazyTab } from "@/ui/lazy-tab";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { subscribeQuick, takeQuick, type QuickIntent } from "@/lib/quick-actions";
 import { Platform, StyleSheet, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useQueryClient } from "@tanstack/react-query";
@@ -43,6 +44,13 @@ function PlayerProps() {
   const inset = useScreenInsets();
   const [sc, setSc] = useState<Screener>({ ...DEFAULTS });
   const [filtersOpen, setFiltersOpen] = useState(false);
+  // a long-press quick action on the Player props tab (components/tab-bar.tsx) picks the day, as a tap on the date strip would
+  useEffect(() => {
+    const apply = (i: QuickIntent) => { if (i.kind === "day") setSc((s) => ({ ...s, day: i.day, match: "all" })); };
+    const first = takeQuick("props");
+    if (first) apply(first);
+    return subscribeQuick("props", apply);
+  }, []);
   const dateCells = useMemo(() => hotDayCells(), []);
   const days = useMemo(() => (hotDayLabels() as [string, string][]).map(([id, label]) => [id, label] as [string, string]), []);
   const { rows: raw, isLoading, scoring, error, otherDay, soFarOf, outOf, matchOf, refetch } = useHotViewWithRefetch(Number(sc.day), sc.inns === "all" ? undefined : sc.inns);
