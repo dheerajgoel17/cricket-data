@@ -801,7 +801,9 @@
     "dependencies": [
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
-      "mobile/src/ui/icons.tsx"
+      "mobile/src/ui/icons.tsx",
+      "mobile/src/ui/sheet.tsx",
+      "mobile/src/ui/wheel.tsx"
     ]
   },
   {
@@ -1230,6 +1232,7 @@
       "FilterSection",
       "FilterSheet",
       "Grabber",
+      "PickerSheet",
       "Sheet",
       "SheetBackdrop"
     ],
@@ -1461,6 +1464,18 @@
       "WebFrame"
     ],
     "dependencies": []
+  },
+  {
+    "path": "mobile/src/ui/wheel.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "WHEEL",
+      "Wheel"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/window-pills.tsx",
