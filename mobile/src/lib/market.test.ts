@@ -1,0 +1,35 @@
+import { lineSeries, oddsViews, pair, stepPath, timeAt, valueAt } from "./market";
+
+const x = (t: number) => t, y = (v: number) => v;
+
+describe("market graphs", () => {
+  it("draws a step: hold, then jump, then run on to the end", () => {
+    expect(stepPath([{ t: 0, y: 2 }, { t: 10, y: 3 }], x, y, 20)).toBe("M0.0 2.0H10.0V3.0H20.0");
+    expect(stepPath([], x, y, 5)).toBe("");
+  });
+  it("reads the price at a moment as the last change at or before it", () => {
+    const p = [{ t: 0, y: 2 }, { t: 10, y: 3 }];
+    expect([valueAt(p, -5), valueAt(p, 9), valueAt(p, 10), valueAt(p, 99)]).toEqual([2, 2, 3, 3]);
+    expect(timeAt(0.5, 0, 100)).toBe(50);
+    expect(timeAt(2, 0, 100)).toBe(100);
+  });
+  it("shows a session pair lay first", () => {
+    expect(pair({ a: "54", b: "52" })).toBe("52 – 54");
+    expect(pair(null)).toBe("");
+  });
+  it("splits a line into its lower (lay) and higher (back) figure", () => {
+    const [lay, back] = lineSeries({ points: [{ t: 1, a: 54, b: 52 }, { t: 2, a: 55, b: null }] });
+    expect(lay.points.map((p) => p.y)).toEqual([52, 55]);
+    expect(back.points.map((p) => p.y)).toEqual([54, 55]);
+  });
+  it("works the other side's back out of the favourite's lay and follows the favourite", () => {
+    const teams = [{ abbr: "SA-A", name: "South Africa A" }, { abbr: "ENG-A", name: "England A" }];
+    const o = oddsViews([{ t: 1, back: 1.5, lay: 1.6, fav: "SA-A" }], teams, ["SA", "EN"]);
+    expect(o.switchable).toBe(true);
+    expect(o.views.a[0].points[0].y).toBe(1.5);
+    expect(o.views.b[0].points[0].y).toBe(2.67); // 1.6 / 0.6
+    expect(o.home).toBe("a");
+    const none = oddsViews([{ t: 1, back: 1.5, lay: 1.6, fav: "" }], teams, ["SA", "EN"]);
+    expect(none.switchable).toBe(false);
+  });
+});

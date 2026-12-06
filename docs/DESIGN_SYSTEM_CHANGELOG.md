@@ -993,3 +993,7 @@ The bar title on player and team pages now rises, scales (0.9 → 1) and fades i
 ### 2026-12-06 · Header search grows into a field (app)
 
 The round search button in `AppHeader` grows leftwards into a field with a Cancel label; the title and action fade, the keyboard opens, one `withTiming` progress drives it (`ui/header-search.tsx`, geometry tested in `search-expand.ts`). Submitting opens the existing Search screen with the text (`/search?q=`); results are unchanged. Animation shape after the rnui catalogue's iOS Search Bar (Konstantinos Efkarpidis, MIT).
+### 2026-12-06 · App: match odds, session and run-line graphs
+
+- **Components:** app `MarketPanel` (`mobile/src/ui/market-panel.tsx`): the odds strip, the match-odds step graph (side switch) and the session / run-line graph (line chips).
+- **Change:** The fixture page in the app now shows the same logged prices as the site's market panel, drawn natively (SVG step lines, a finger scrubs any moment with a haptic tick, a reveal on the UI thread). Data and series logic are shared with the site (`market-series.js`); the drawing is the app's own.

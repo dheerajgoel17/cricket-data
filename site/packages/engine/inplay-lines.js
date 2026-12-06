@@ -411,7 +411,7 @@ export function savedRows(doc, sides = [], scope = "all") {
   const rows = new Map();
   for (const l of doc?.lines || []) {
     const market = displayMarket(l);
-    if (!market) continue;
+    if (!market || ONE_BALL.test(String(l.market || ""))) continue; // ball-by-ball lines are not offered
     const player = l.kind === "player_runs" || !!propName(market, sides);
     if ((scope === "props" && !player) || (scope === "fancy" && player)) continue;
     const key = [l.kind, flat(l.player), flat(l.team), l.inn || 0, flat(l.market), l.line ?? ""].join("|");

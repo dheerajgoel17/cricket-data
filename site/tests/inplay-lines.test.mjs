@@ -561,3 +561,19 @@ test("linked balls faced and boundaries join the normal Props lines using this f
   assert.deepEqual(livePropRows(doc, fixture), []);
   assert.deepEqual(liveRows(doc, fixture).map((m) => m.market), ["South Africa A 1st wkt Pship Boundaries"]);
 });
+
+test("saved rows drop ball-by-ball lines; team-named markets scope to that side, unnamed ones to the match", async () => {
+  const { liveOnScope } = await import("@cricket/engine/fancy-edge.js");
+  const sides = ["South Africa A", "England A"];
+  const doc = { lines: [
+    { kind: "ou", market: "South Africa A Over 1 Delivery 4 Runs", line: 0.5, over: 1.9, under: 1.9, book: "B" },
+    { kind: "ou", market: "Total Runs - South Africa A, Over 1, Delivery 2", line: 0.5, over: 1.9, under: 1.9, book: "B" },
+    { kind: "pick", market: "South Africa A Runs In Over 10 odd or even", outcomes: [{ label: "Odd", price: 1.9 }, { label: "Even", price: 1.9 }], book: "B" },
+    { kind: "pick", market: "1st Over Total Runs Odd/Even", outcomes: [{ label: "Odd", price: 1.9 }, { label: "Even", price: 1.9 }], book: "B" },
+  ] };
+  assert.deepEqual(savedRows(doc, sides, "fancy").map((r) => r.label).sort(), ["1st Over Total Runs Odd/Even", "South Africa A Runs In Over 10 odd or even"]);
+  assert.equal(liveOnScope("South Africa A Runs In Over 10 odd or even", sides, "South Africa A", null), true);
+  assert.equal(liveOnScope("South Africa A Runs In Over 10 odd or even", sides, null, null), false);
+  assert.equal(liveOnScope("1st Over Total Runs Odd/Even", sides, null, null), true);
+  assert.equal(liveOnScope("South Africa A 1st Wicket Caught", sides, "South Africa A", null), true);
+});
