@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-06 — App TabBar: strip ↔ icon scale morph (adapted from Ritesh's Expandable Bottom Tabs)
+- **Path:** `mobile/src/components/tab-bar.tsx`, `mobile/src/ui/tab-morph.ts` (+ test)
+- **Change:** when the dock folds into its icon (and back) the tab strip now shrinks to 0.55 and the icon grows from 0.5, both anchored at the left edge, with the existing half-and-half crossfade, so the strip reads as collapsing into the icon. The bar's shape, position, tab count, swipe-to-switch, haptics, lens and the long-press quick-action popover are unchanged. Credit comment in both files: the strip/icon scale-and-crossfade idea is Ritesh's (rit3zh/expandable-bottom-tabs, via rnui.dev; the repo's LICENSE file is an unedited template, so treated as no clear licence); his blur pulse, native tab strip and accessory segments are not used. The existing bar already matched the rest of the motion (surface morph, sliding lens).
+- **Callers:** app `TabBar` only (Android and iOS). The site's `IosTabBar` is unchanged.
+
 ### 2026-12-06 — App Accordion: spring reveal (adapted from Candillon's Accordion)
 - **Path:** `mobile/src/ui/accordion.tsx`, `mobile/src/ui/accordion-motion.ts` (+ test)
 - **Change:** the body springs open (`spring.settle`) and eases shut from one progress value; the measured height is scaled by it (clamped, so an overshoot never leaves a gap), the content fades in over the first half, the chevron turns with the spring, and reduce motion snaps. Credit comment in the file: the single-progress spring/timing reveal is William Candillon's (wcandillon/can-it-be-done-in-react-native, MIT, via rnui.dev); headers, variants, controlled mode and haptics are ours. The player page's "Matchup history" block now sits in a flush Accordion, closed, so the first screen is shorter; content unchanged.

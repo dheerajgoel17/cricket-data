@@ -1,3 +1,5 @@
+/* Strip <-> icon morph (scale + crossfade, anchored left) adapted from Ritesh's Expandable Bottom Tabs (rit3zh/expandable-bottom-tabs, via rnui.dev; no licence file upstream).
+   His is a native tab strip with a blur pulse and extra accessory segments; here only the scale/crossfade idea (ui/tab-morph.ts) is used on our docked bar. Surface morph, lens, swipe, haptics and the quick-action popover are ours. */
 import { useEffect, useState, type ComponentProps } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, { ReduceMotion, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
@@ -15,6 +17,7 @@ import { Press } from "@/ui/press";
 import { TabPopover } from "@/ui/tab-popover";
 import { Text } from "@/ui/text";
 import { easeInOut } from "@/ui/curves";
+import { iconLayer, stripLayer } from "@/ui/tab-morph";
 import { TAB_DOCK_MARGIN } from "@/ui/insets";
 import { color, duration, icon, spring, TAB_BAR_HEIGHT, t, tint } from "@/ui/tokens";
 
@@ -51,12 +54,14 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
     const shape = reduceMotion ? Number(compact) : progress.get();
     return { left: expandedLeft * (1 - shape), width: expandedWidth + (TAB_BAR_HEIGHT - expandedWidth) * shape };
   });
-  const expandedStyle = useAnimatedStyle(() => ({
-    opacity: Math.max(0, 1 - progress.get() * 2),
-  }));
-  const compactStyle = useAnimatedStyle(() => ({
-    opacity: Math.max(0, progress.get() * 2 - 1),
-  }));
+  const expandedStyle = useAnimatedStyle(() => {
+    const { opacity, scale } = stripLayer(reduceMotion ? Number(compact) : progress.get());
+    return { opacity, transform: [{ scale }] };
+  });
+  const compactStyle = useAnimatedStyle(() => {
+    const { opacity, scale } = iconLayer(reduceMotion ? Number(compact) : progress.get());
+    return { opacity, transform: [{ scale }] };
+  });
   // The active-tab lens: a capsule behind the chosen tab that slides to the next one (iOS 26: a clear glass lens; elsewhere a tinted Material-style indicator).
   const lensX = useSharedValue(state.index * tabWidth);
   useEffect(() => {
@@ -170,11 +175,11 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
 const styles = StyleSheet.create({
   dock: { position: "absolute", zIndex: 10, alignItems: "center" },
   glassBox: { position: "absolute", top: 0, height: TAB_BAR_HEIGHT },
-  bar: { flexDirection: "row", justifyContent: "center", maxWidth: "100%" },
+  bar: { flexDirection: "row", justifyContent: "center", maxWidth: "100%", transformOrigin: "left center" },
   lens: { position: "absolute", top: 4, left: 0, height: LENS_H, paddingHorizontal: 4 },
   lensFill: { flex: 1, borderRadius: LENS_H / 2, overflow: "hidden" },
   lensSolid: { backgroundColor: tint.hex(color.primary, 0.14) },
-  compact: { position: "absolute", left: 0, bottom: 0 },
+  compact: { position: "absolute", left: 0, bottom: 0, transformOrigin: "left center" },
   compactButton: { width: TAB_BAR_HEIGHT, height: TAB_BAR_HEIGHT, alignItems: "center", justifyContent: "center" },
   tab: { height: TAB_BAR_HEIGHT, alignItems: "center", justifyContent: "center", gap: 2 },
   label: { ...t.captionLabel, maxWidth: "100%" },
