@@ -1,4 +1,5 @@
 import { color, tint, duration } from "@/ui/tokens";
+import { titleMotion } from "@/ui/header-title-motion";
 import type { ComponentRef, ReactNode, RefObject } from "react";
 import { View, type StyleProp, type ViewStyle } from "react-native";
 import {
@@ -53,9 +54,14 @@ export function useChromeScrim(y: SharedValue<number>, threshold: SharedValue<nu
   });
 }
 
-/** A header title (and subtitle) that fades in as the hero name below scrolls away, so the name is never doubled at the top of a page (player, team). */
+/** A header title that rises, scales up and fades in as the hero name below scrolls away, so the name is never doubled at the top of a page (player, team). Numbers: `header-title-motion.ts`. */
 export function useHeaderTitleFx(y: SharedValue<number>) {
-  return useAnimatedStyle(() => ({ opacity: interpolate(y.value, [40, 120], [0, 1], "clamp") }));
+  return useAnimatedStyle(() => titleMotion(y.value).title);
+}
+
+/** The subtitle under that title: the same window, smaller and trailing it. */
+export function useHeaderSubFx(y: SharedValue<number>) {
+  return useAnimatedStyle(() => titleMotion(y.value).sub);
 }
 
 /**

@@ -1,0 +1,29 @@
+/**
+ * Bar title motion tied to scroll offset: as the hero name below scrolls away, the bar's title rises into place while it scales up and fades in
+ * (the subtitle scales from smaller and trails it). Pure math, worklet-safe, tested in header-title-motion.test.ts.
+ *
+ * Adapted from arunabhverma/expo-header-animation (Arunabh Verma, components/animated-header-title.tsx; the repo has no licence file, used on the
+ * project owner's decision). THEIRS: the idea and the numbers, title scale 0.9 → 1, subtitle scale 0.75 → 1, both driven by one clamped scroll progress.
+ * OURS: the progress window (our hero name leaves between TITLE_START and TITLE_END points), the rise in points (theirs sits in a native header),
+ * the fade-in from 0 (our hero already shows the name, so the bar must not double it), the subtitle trailing the title, and no iOS/Android branch.
+ */
+export const TITLE_START = 40;
+export const TITLE_END = 120;
+const RISE = 10; // points the title travels up into place
+const clamp01 = (n: number) => { "worklet"; return n < 0 ? 0 : n > 1 ? 1 : n; };
+
+/** 0 at rest, 1 once the hero name is gone. */
+export function titleProgress(y: number, start = TITLE_START, end = TITLE_END) {
+  "worklet";
+  return clamp01((y - start) / (end - start));
+}
+
+export function titleMotion(y: number) {
+  "worklet";
+  const p = titleProgress(y);
+  const q = clamp01((p - 0.25) / 0.75); // the subtitle starts a quarter of the way later
+  return {
+    title: { opacity: p, transform: [{ translateY: (1 - p) * RISE }, { scale: 0.9 + 0.1 * p }] },
+    sub: { opacity: q, transform: [{ translateY: (1 - q) * RISE }, { scale: 0.75 + 0.25 * q }] },
+  };
+}

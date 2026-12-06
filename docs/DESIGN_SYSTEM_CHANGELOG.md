@@ -987,3 +987,6 @@ A `Sheet` opened from inside another sheet (the line wheel over the Custom line 
 ### 2026-12-06 · Tab quick actions (app)
 
 Long-press a bottom tab for quick actions (`TabPopover`, model `lib/quick-actions.ts`, tested): Fixtures jumps to In play / Pre-match, Player props to Today; other tabs have none. The panel motion (fade, settle from 0.97, tap-away layer) is adapted from Ritesh's Motion Bottom Tabs Popovers (rit3zh/expo-motion-tabs); no blur, no card morph, `spring.settle` from the tokens.
+### 2026-12-06 · Page header title motion (app)
+
+The bar title on player and team pages now rises, scales (0.9 → 1) and fades in with scroll offset instead of a plain fade; the subtitle trails it (0.75 → 1). Pure math in `ui/header-title-motion.ts` (tested); hooks `useHeaderTitleFx` / `useHeaderSubFx`. Adapted from Arunabh Verma's expo-header-animation (title/subtitle scale numbers); the scrim, collapse and page structure are unchanged.

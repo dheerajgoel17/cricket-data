@@ -197,6 +197,7 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Long lists | FlashList | **Native-exclusive** |
 | Sticky chrome | `BlurBar merge` + `useChromeScrim` (clear → solid elevated; no glass on content chrome) | **Native-exclusive** — universal, not player-only |
 | Page header | `PageHeader` | Native chrome (unfilled; sits on `PageAtmosphere`) |
+| Page header title motion | `useHeaderTitleFx` / `useHeaderSubFx` (`header-title-motion.ts`) | Bar title rises, scales 0.9 → 1 and fades in as the hero name scrolls away (y 40–120); subtitle trails (after arunabhverma/expo-header-animation) |
 | Page atmosphere | `ui/page-atmosphere` | Elevated canvas on stack pages + `EntityHeroWash` in scroll hero (web `HeroWash` twin) |
 | Accordion | `ui/accordion` | Twin of filters/splits |
 | Bottom sheet | `ui/sheet` (`Sheet`, `SheetBackdrop`, `Grabber`, `FilterSheet`, `FilterSection`) | **Native-exclusive**: the one sheet shell (filters), drag-down to close via `sheet-rule.ts`; never a hand-built `Modal` |
