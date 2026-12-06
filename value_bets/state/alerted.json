@@ -1,9 +1,4 @@
 {
- "male|MI Emirates|Sharjah Warriorz|2026-12-06|batter_milestone||James Vince 50+ yes|49.5|over": {
-  "edge": 0.0864,
-  "start_utc": "2026-12-06T10:00:00Z",
-  "alerted_at": "2026-12-04T19:24:49.411847+00:00"
- },
  "male|Desert Vipers|Dubai Capitals|2026-12-06|batter_milestone||MB Azam 50+ no|49.5|under": {
   "edge": 0.0565,
   "start_utc": "2026-12-06T14:30:00Z",
@@ -38,5 +33,10 @@
   "edge": 0.0911,
   "start_utc": "2026-12-07T11:30:00Z",
   "alerted_at": "2026-12-05T12:34:10.034550+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|batter_fours||Najmul Hossain Shanto under 2.5|2.5|under": {
+  "edge": 0.0991,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-06T10:32:50.078029+00:00"
  }
 }
