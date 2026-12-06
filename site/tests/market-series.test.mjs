@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shapeSeries, thin } from "@cricket/engine/market-series.js";
+import { shapeSeries, sideSeries, favIndex, thin } from "@cricket/engine/market-series.js";
 import handler, { queryFor } from "../api/market.js";
 
 const row = (at, o = {}) => ({ at, fav_abbr: "NAM", fav_name: "Namibia", back: null, lay: null, session_a: null, session_b: null, session_overs: null, lambi_a: null, lambi_b: null, lambi_overs: null, runs: 10, wkts: 0, overs: 2.1, cur_inn: 1, ...o });
@@ -66,4 +66,28 @@ test("the route serves the series, an empty one when the database is not set, an
     await handler({ method: "GET", query: { a: "Italy", b: "Namibia", start: "2026-12-06T07:00:00Z" } }, down);
     assert.equal(down.code, 502);
   } finally { globalThis.fetch = real; process.env = saved; }
+});
+
+const teams = [{ name: "Italy", abbr: "ITA" }, { name: "Namibia", abbr: "NAM" }];
+
+test("the favourite label is told to a side by abbr or name, and only when it is clear", () => {
+  assert.deepEqual([favIndex("NAM", teams), favIndex("italy", teams), favIndex("Namibia", teams), favIndex("", teams)], [1, 0, 1, -1]);
+  assert.equal(favIndex("IN", [{ name: "India", abbr: "IND" }, { name: "Indonesia", abbr: "INA" }]), -1, "a prefix that fits both sides is not a match");
+  assert.equal(favIndex("IND", [{ name: "India", abbr: "IND" }, { name: "Indonesia", abbr: "INA" }]), 0);
+});
+
+test("the other side's back is the favourite's lay turned over, and its lay is the favourite's back turned over", () => {
+  // fav back 1.48 / lay 1.50 -> other back 1.50 / 0.50 = 3.00, other lay 1.48 / 0.48 = 3.0833 -> 3.08
+  const s = sideSeries([{ t: 1, back: 1.48, lay: 1.5, fav: "NAM" }, { t: 2, back: 1.2, lay: 1.25, fav: "NAM" }], teams);
+  assert.deepEqual(s.b, [{ t: 1, back: 1.48, lay: 1.5 }, { t: 2, back: 1.2, lay: 1.25 }]);
+  assert.deepEqual(s.a, [{ t: 1, back: 3, lay: 3.08 }, { t: 2, back: 5, lay: 6 }]);
+});
+
+test("a favourite that changes sides is followed, and an unclear favourite gives nothing", () => {
+  const s = sideSeries([{ t: 1, back: 1.9, lay: 1.92, fav: "ITA" }, { t: 2, back: 1.8, lay: 1.82, fav: "NAM" }], teams);
+  assert.deepEqual([s.a.length, s.b.length], [2, 2]);
+  assert.deepEqual(s.a[0], { t: 1, back: 1.9, lay: 1.92 });
+  assert.deepEqual(s.b[1], { t: 2, back: 1.8, lay: 1.82 });
+  assert.equal(sideSeries([{ t: 1, back: 1.9, lay: 1.92, fav: "???" }], teams), null);
+  assert.equal(sideSeries([], teams), null);
 });

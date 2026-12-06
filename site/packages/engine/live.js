@@ -603,7 +603,7 @@ export function parseMatchPage(html) {
 
 /**
  * The prices the match page carries next to the score, kept as the source writes them ("48" "50" = back 1.48, lay 1.50 on the side `rt`).
- * `rate` / `rate2` are the back and lay of ONE side (the favourite, named by `rt`); the other side's price is not given and is never worked out here.
+ * `rate` / `rate2` are the back and lay of ONE side (the favourite, named by `rt`); the other side's price is not given; it is worked out for the graph only, in `sideSeries` (market-series.js), never stored.
  * `session` / `lambi` (+ `*2`, and the overs they are for) are one session line and one innings run line, "--" when none is offered. Null when there is nothing.
  * A price counts as a decimal only when it is a 1-99 point price (1.01 to 1.99): anything else stays raw.
  */

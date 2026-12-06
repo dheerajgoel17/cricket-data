@@ -1,6 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MoveChart, OddsStrip, stepPath } from "./market-panel";
+import { MoveChart, OddsGraph, OddsStrip, stepPath } from "./market-panel";
+
+Element.prototype.scrollTo = () => {}; // jsdom has none; the chip row scrolls its active chip into view
 
 describe("market panel", () => {
   it("draws a price as a step: it holds until the next change, then runs on to the last read", () => {
@@ -26,5 +28,14 @@ describe("market panel", () => {
   it("is nothing without prices", () => {
     const { container } = render(<OddsStrip markets={null} />);
     expect(container.innerHTML).toBe("");
+  });
+  it("switches the match odds between each side and both: the other side's back is worked out from the lay", () => {
+    const teams = [{ name: "Italy", abbr: "ITA" }, { name: "Namibia", abbr: "NAM" }];
+    render(<OddsGraph teams={teams} fallback={["Italy", "Namibia"]} points={[{ t: 1, back: 1.48, lay: 1.5, fav: "ITA" }, { t: 2, back: 1.2, lay: 1.25, fav: "ITA" }]} />);
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, ITA back: ITA 1.48 to 1.20");
+    fireEvent.click(screen.getByRole("radio", { name: "NAM" }));
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, NAM back: NAM 3.00 to 5.00");
+    fireEvent.click(screen.getByRole("radio", { name: "Both" }));
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, both sides back: ITA 1.48 to 1.20, NAM 3.00 to 5.00");
   });
 });

@@ -1367,6 +1367,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx",
+      "mobile/src/ui/count-up.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/press.tsx",
@@ -1975,9 +1976,11 @@
     "exports": [
       "MarketPanel",
       "MoveChart",
+      "OddsGraph",
       "OddsStrip"
     ],
     "dependencies": [
+      "site/src/components/app/pill-group.tsx",
       "site/src/components/app/pill-tabs.tsx"
     ]
   },
