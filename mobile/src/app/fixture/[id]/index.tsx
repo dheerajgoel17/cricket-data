@@ -44,7 +44,7 @@ import { useScreenInsets } from "@/ui/insets";
 import { MatchAccordions, ScorecardCard } from "@/ui/live-board";
 import { MatchFancy } from "@/ui/match-fancy";
 import { LiveMarketRow } from "@/ui/live-market-row";
-import { unlinkedBatters } from "@cricket/engine/inplay-lines.js";
+import { livePropRows, savedRows } from "@cricket/engine/inplay-lines.js";
 import { SavedInplay } from "@/ui/saved-inplay";
 import { TeamBadge } from "@/ui/team-badge";
 import { INNINGS_BALLS } from "@site/lib/scorecard-names";
@@ -75,7 +75,7 @@ export default function FixturePage() {
   const item: RailItem | null = f ? { fixture: f, state: fixtureState(f, liveForFixture(live.data, f)?.status, now), live: liveMatchFor(live.data, doc, f), noProps: false } : null;
   const saved = useSavedInplay(f?.id ?? id);
   const books = useMemo(() => (f ? fixtureBooks(doc, f) : { props: false, fancy: false }), [doc, f]);
-  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && unlinkedBatters(doc, f).length > 0) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : true)), [books, doc, f, saved]);
+  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && (livePropRows(doc, f).length > 0 || (f.status === "Completed" && savedRows(saved, [f.a, f.b], "props").length > 0))) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : true)), [books, doc, f, saved]);
   const [tabAsked, setTab] = useState<string | undefined>(tabParam);
   useEffect(() => { setTab(tabParam); }, [id, tabParam]);
   const tab = tabs.some(([k]) => k === tabAsked) ? tabAsked! : tabs[0][0];
@@ -100,8 +100,8 @@ export default function FixturePage() {
     return order(narrow(scored, filters, scope?.teams), filters, place ? (r: any) => place(r.name) : null).slice(0, MAX_ROWS);
   }, [here, stat, filters, matchOf, outOf, item?.live, scope]);
 
-  // a batter in play whom no player of ours matches (a debutant) still has a priced line: listed, unscored (`doc` is this match's book doc, live lines merged in)
-  const unlinked = useMemo(() => (f && (stat === "all" || stat === "runs") ? unlinkedBatters(doc, f) : []), [doc, f, stat]);
+  // Player markets without a scored row use the book’s quotes.
+  const quoted = useMemo(() => (f ? livePropRows(doc, f, stat) : []), [doc, f, stat]);
 
   const stats = useStore();
   const store: any = stats.data?.store;
@@ -187,9 +187,9 @@ export default function FixturePage() {
                       <Press accessibilityRole="button" onPress={() => setFilters((s) => ({ ...s, win: DEFAULTS.win, sort: DEFAULTS.sort, team: DEFAULTS.team }))}><Text style={filterBar.clear}>Clear all</Text></Press>
                     </HScroll>
                   ) : null}
-                  {unlinked.length ? (
+                  {quoted.length ? (
                     <View>
-                      {unlinked.map((m: any, i: number) => <LiveMarketRow key={`${m.player}-${m.line}`} m={m} sides={[f.a, f.b]} separated={i > 0} />)}
+                      {quoted.map((m: any, i: number) => <LiveMarketRow key={[m.player, m.stat, m.market, m.line, m.book].join("|")} m={m} sides={[f.a, f.b]} separated={i > 0} />)}
                     </View>
                   ) : null}
                   {isLoading ? (
@@ -203,9 +203,10 @@ export default function FixturePage() {
                     </View>
                   ) : scoring ? (
                     <Working label="Scoring this match's lines…" />
-                  ) : unlinked.length ? null : (
+                  ) : quoted.length ? null : (
                     <View style={styles.pad}><EmptyState title={active.length || stat !== "all" ? "No props match these filters" : here.length ? "Not enough history" : "No props yet"} body={active.length || stat !== "all" ? "Change a filter to see more props." : here.length ? "Try a different hit-rate window." : "No player props are priced for this match yet."} /></View>
                   )}
+                  {f.status === "Completed" ? <SavedInplay key={f.id} doc={saved} sides={[f.a, f.b]} scope="props" /> : null}
                 </>
               ) : tab === "fancy" ? (
                 <>
