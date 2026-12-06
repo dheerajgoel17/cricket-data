@@ -1,4 +1,4 @@
-import { SAVE_THRESHOLD, SAVE_W, canSwipeSave, iconShift, pastThreshold, reveal } from "@/ui/swipe-save";
+import { SAVE_THRESHOLD, SAVE_W, canSwipeSave, iconScale, iconShift, pastThreshold, reveal } from "@/ui/swipe-save";
 
 describe("swipe-save", () => {
   test("reveal follows a left swipe and clamps", () => {
@@ -19,6 +19,14 @@ describe("swipe-save", () => {
     expect(iconShift(0)).toBe(SAVE_W / 3);
     expect(iconShift(-SAVE_W)).toBe(0);
     expect(iconShift(-SAVE_W / 2)).toBe(SAVE_W / 6);
+  });
+
+  test("the icon grows with the swipe and is full size at the threshold", () => {
+    expect(iconScale(0)).toBe(0);
+    expect(iconScale(12)).toBe(0);
+    expect(iconScale(-SAVE_THRESHOLD / 2)).toBeCloseTo(0.5);
+    expect(iconScale(-SAVE_THRESHOLD)).toBe(1);
+    expect(iconScale(-SAVE_W * 2)).toBe(1);
   });
 
   test("a row without a player cannot be saved", () => {

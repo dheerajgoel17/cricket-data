@@ -28,5 +28,19 @@ export function iconShift(translation: number): number {
   return (1 - reveal(translation)) * (SAVE_W / 3);
 }
 
+/**
+ * Micro-interaction from Hewad Mubariz's "Micro Swipe Actions": the action icon is not there at rest and grows
+ * as the swipe opens (his 0 -> 30 px over the first 90 px), then pops once when the release would save.
+ * Scale 0..1 for a swipe translation; reaches 1 at the threshold so the pop starts from full size.
+ */
+export function iconScale(translation: number): number {
+  "worklet";
+  const d = Math.max(0, -translation) / SAVE_THRESHOLD;
+  return d > 1 ? 1 : d;
+}
+
+/** Peak of the pop when the swipe crosses the threshold (settles back to 1). */
+export const POP_SCALE = 1.25;
+
 /** Only a row with a player behind it (idx >= 0) can be saved; the key needs it. */
 export const canSwipeSave = (idx: number): boolean => idx >= 0;

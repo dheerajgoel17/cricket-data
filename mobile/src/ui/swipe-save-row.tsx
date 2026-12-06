@@ -1,23 +1,29 @@
 import { useRef, type ReactNode } from "react";
 import { StyleSheet } from "react-native";
-import Animated, { runOnJS, useAnimatedReaction, useAnimatedStyle, type SharedValue } from "react-native-reanimated";
+import Animated, { runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withSpring, type SharedValue } from "react-native-reanimated";
 import ReanimatedSwipeable, { type SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
 import * as Haptics from "expo-haptics";
 import { Ionicons } from "@expo/vector-icons";
 import { Text } from "@/ui/text";
-import { SAVE_THRESHOLD, SAVE_W, iconShift, pastThreshold, reveal } from "@/ui/swipe-save";
+import { POP_SCALE, SAVE_THRESHOLD, SAVE_W, iconScale, iconShift, pastThreshold, reveal } from "@/ui/swipe-save";
+import { bounce } from "@/ui/curves";
 import { color, icon, spring, t } from "@/ui/tokens";
 
 /**
  * Swipe a row left to reveal Save; letting go past the threshold saves, ticks and snaps back.
  * Adapted from "Swipeable Rows" by Hewad Mubariz (https://github.com/hewad-mubariz/reactnative-50-days, swipeable-rows; shown on rnui.dev), used with the author's credit:
  * the sliding action icon and the swipe-past-the-edge feel are his; the gesture itself is Gesture Handler's `ReanimatedSwipeable` (his version hand-rolled a PanGestureHandler),
- * and the colours, spring and haptics are ours (tokens, `spring.settle`). Thresholds and parallax live in `swipe-save.ts`.
+ * and the colours, spring and haptics are ours. The icon growing in with the swipe and the small pop at the threshold are from his "Micro Swipe Actions" (https://github.com/hewad-mubariz/reactnative-50-days, micro-swipe-actions; rnui.dev), whose icons scale 0 -> full as the card slides; his dots, three actions and rotating image are not used. No licence file upstream, credited here (tokens, `spring.settle`). Thresholds and parallax live in `swipe-save.ts`.
  */
 function SaveAction({ translation }: { translation: SharedValue<number> }) {
   const tick = () => void Haptics.selectionAsync();
-  useAnimatedReaction(() => pastThreshold(translation.value), (now, prev) => { if (prev !== null && now !== prev) runOnJS(tick)(); });
-  const body = useAnimatedStyle(() => ({ opacity: reveal(translation.value), transform: [{ translateX: iconShift(translation.value) }] }));
+  const pop = useSharedValue(1);
+  useAnimatedReaction(() => pastThreshold(translation.value), (now, prev) => {
+    if (prev === null || now === prev) return;
+    runOnJS(tick)();
+    if (now) pop.value = withSequence(withSpring(POP_SCALE, bounce.in), withSpring(1, bounce.settle));
+  });
+  const body = useAnimatedStyle(() => ({ opacity: reveal(translation.value), transform: [{ translateX: iconShift(translation.value) }, { scale: iconScale(translation.value) * pop.value }] }));
   return (
     <Animated.View style={styles.action} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Animated.View style={[styles.body, body]}>
