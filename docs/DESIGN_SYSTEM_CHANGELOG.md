@@ -954,3 +954,7 @@ A team opens on its squad, as the reference app does when you tap a team, instea
 ### 2026-12-06 · Line wheel and PickerSheet (app)
 
 `LineStepper` takes `onSet`: a tap on the line opens `PickerSheet` (title, round close, content, one full-width action; same panel and drag-to-close as `FilterSheet`) with a snapping `Wheel` of lines (`lineOptions`, tested; market step 0.5 or 5). Wheel shape after the rnui catalogue's picker wheel (Enzo Manuel Mangano); built without Skia.
+
+### 2026-12-06 · Header search grows into a field (app)
+
+The round search button in `AppHeader` grows leftwards into a field with a Cancel label; the title and action fade, the keyboard opens, one `withTiming` progress drives it (`ui/header-search.tsx`, geometry tested in `search-expand.ts`). Submitting opens the existing Search screen with the text (`/search?q=`); results are unchanged. Animation shape after the rnui catalogue's iOS Search Bar (Konstantinos Efkarpidis, MIT).

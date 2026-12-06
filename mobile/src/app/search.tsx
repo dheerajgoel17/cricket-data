@@ -4,7 +4,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { Keyboard, ScrollView, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text, TextInput } from "@/ui/text";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
 import { norm } from "@cricket/engine/util.js";
@@ -33,7 +33,8 @@ export default function Search() {
   const inset = useScreenInsets(false);
   const stats = useStore(), fx = useQuery(fixturesQuery);
   const { recents } = useRecents();
-  const [text, setText] = useState("");
+  const { q } = useLocalSearchParams<{ q?: string }>();
+  const [text, setText] = useState(q ?? "");
   const query = useDeferredValue(text);
   const store: any = stats.data?.store, rz: any = stats.data?.rz, names = stats.data?.names;
   const label = (i: number) => playerLabel(store, names, i);
