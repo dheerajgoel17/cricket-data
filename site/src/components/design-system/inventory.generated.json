@@ -429,6 +429,19 @@
     ]
   },
   {
+    "path": "mobile/src/ui/account-sheet.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "AccountSheet"
+    ],
+    "dependencies": [
+      "mobile/src/ui/button.tsx",
+      "mobile/src/ui/sheet.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/animated-splash.tsx",
     "platform": "native",
     "route": false,
@@ -530,6 +543,7 @@
     "dependencies": [
       "mobile/src/ui/round-button.tsx",
       "mobile/src/ui/header-search.tsx",
+      "mobile/src/ui/account-sheet.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]

@@ -3,6 +3,8 @@ import { useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { HeaderSearch } from "@/ui/header-search";
+import { AccountSheet } from "@/ui/account-sheet";
+import { useAuth } from "@/lib/auth";
 import { easeOutExpo } from "@/ui/curves";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
@@ -35,6 +37,8 @@ export function BrandMark({ size = 36 }: { size?: number }) {
 export function AppHeader({ title, info, action }: { title?: string; info?: ReactNode; action?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [bar, setBar] = useState(0);
+  const [menu, setMenu] = useState(false);
+  const { user, openSignIn } = useAuth();
   const progress = useSharedValue(0);
   const lead = useAnimatedStyle(() => ({ opacity: 1 - progress.value }));
   const grow = () => { setOpen(true); progress.value = withTiming(1, { duration: duration.base, easing: easeOutExpo }); };
@@ -52,10 +56,16 @@ export function AppHeader({ title, info, action }: { title?: string; info?: Reac
         {action}
       </Animated.View>
       <Animated.View style={lead} pointerEvents={open ? "none" : "auto"}>
+        <RoundButton label={user ? "Account" : "Sign in"} active={!!user} onPress={() => (user ? setMenu(true) : openSignIn())}>
+          <Ionicons name={user ? "person" : "person-outline"} size={icon.md} color={user ? color.primary : color.foreground} />
+        </RoundButton>
+      </Animated.View>
+      <Animated.View style={lead} pointerEvents={open ? "none" : "auto"}>
         <RoundButton label="Search" onPress={grow}>
           <Ionicons name="search-outline" size={icon.md} color={color.foreground} />
         </RoundButton>
       </Animated.View>
+      <AccountSheet visible={menu} onClose={() => setMenu(false)} />
       {open ? <HeaderSearch progress={progress} bar={bar} onClosed={() => setOpen(false)} /> : null}
     </View>
   );
