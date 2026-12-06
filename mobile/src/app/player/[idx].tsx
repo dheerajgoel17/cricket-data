@@ -277,7 +277,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
       {!book ? <View style={styles.pad}><Unpriced label={label} /></View> : null}
 
       <View style={[styles.pad, { gap: space.snug }]}>
-        <ChartBars entries={shown} line={line} side={side} height={240} onSelect={(e, st) => onGame(e, st, `${label} ${side} ${line}`, c.auxLabel)} />
+        <ChartBars entries={shown} line={line} side={side} height={188} onSelect={(e, st) => onGame(e, st, `${label} ${side} ${line}`, c.auxLabel)} />
         <View style={styles.controls}>
           <Segmented<"over" | "under"> items={[["over", "O"], ["under", "U"]]} value={side} onChange={setSide} label="Side" width={112} />
           <LineStepper value={line} label="O/U" onSet={setLine} onStep={step} />

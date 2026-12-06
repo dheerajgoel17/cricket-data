@@ -5,23 +5,26 @@ import * as Haptics from "expo-haptics";
 import { useQuery } from "@tanstack/react-query";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedProps, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
-import Svg, { ClipPath, Defs, Line, Path, Rect, Circle } from "react-native-svg";
+import Svg, { ClipPath, Defs, Line, LinearGradient, Path, Rect, Circle, Stop } from "react-native-svg";
 import { Text } from "@/ui/text";
 import { Segmented } from "@/ui/segmented";
 import { Chips } from "@/ui/chips";
 import { easeOutCubic } from "@/ui/curves";
 import { marketQuery } from "@/lib/queries";
-import { lineSeries, oddsViews, pair, stepPath, timeAt, valueAt, type Series, type Tone } from "@/lib/market";
+import { lineSeries, oddsViews, pair, timeAt, type Series, type Tone } from "@/lib/market";
+import { areaPath, heldAt, monotonePath, snapTime, unionTimes } from "@/ui/smooth-line";
 import { cap, color, d, dStrong, figure, fs, metric, space, surface, tint, duration } from "@/ui/tokens";
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 const TONE: Record<Tone, string> = { back: color.primary, lay: color.miss, low: color.primary, high: color.amber };
-const H = 96, PAD = 6;
+const H = 120, TOP = 8, BOTTOM = 4;
 const clock = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
 
 /**
- * A step graph of one or two series against time, drawn for the phone: the figure big above the curve, dashed rails at the top and bottom of the range, the curve revealed left to right, and a finger
- * held on it reads any moment (a cursor, a dot on each line, the figures and the time; a tick as it passes each change). No smoothing and no invented point: a change is a point.
+ * A smooth line graph of one or two series against time, drawn for the phone: the figure big above the curve, a gradient fill under it, faint rails at the top and bottom of the range,
+ * the curve revealed left to right, and a finger held on it reads a logged moment (the cursor snaps to the nearest change, a dot on each line, the figures and the time; a tick as it passes each change).
+ * Every point is a price the source showed (held until its next change); the curve between them is a monotone cubic that never overshoots (`smooth-line.ts`).
+ * The finger-to-moment snap follows William Candillon's Coinbase Pro chart (wcandillon/can-it-be-done-in-react-native, MIT, see charts.tsx); the gradient-under-the-line look is common to the Coinbase and Steddy graphs.
  */
 function MoveChart({ series, decimals = 2, title, label, controls }: { series: Series[]; decimals?: number; title: string; label: string; controls?: React.ReactNode }) {
   const calm = useReducedMotion();
@@ -30,23 +33,23 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
   const reveal = useSharedValue(calm ? 1 : 0);
   const all = series.flatMap((s) => s.points);
   const t0 = Math.min(...all.map((p) => p.t)), t1 = Math.max(...all.map((p) => p.t));
+  const times = useMemo(() => unionTimes(series.map((s) => s.points)), [series]);
   const sig = `${all.length}:${t1}:${series.map((s) => s.id).join()}`;
   useEffect(() => { reveal.value = calm ? 1 : 0; if (!calm) reveal.value = withTiming(1, { duration: duration.slow, easing: easeOutCubic }); }, [sig, calm, reveal]);
   const clip = useAnimatedProps(() => ({ width: w * reveal.value }));
   if (!all.length) return null;
   const lo = Math.min(...all.map((p) => p.y)), hi = Math.max(...all.map((p) => p.y));
   const span = hi - lo || Math.max(Math.abs(hi) * 0.04, 0.02);
-  const x = (t: number) => (t1 === t0 ? 0 : ((t - t0) / (t1 - t0)) * w);
-  const y = (v: number) => H - PAD - ((v - lo) / span) * (H - PAD * 2);
+  const x = (t: number) => (t1 === t0 ? w : ((t - t0) / (t1 - t0)) * w);
+  const y = (v: number) => TOP + (1 - (v - lo) / span) * (H - TOP - BOTTOM);
   const fmt = (v: number) => v.toFixed(decimals);
   const when = at ?? t1;
-  const shown = (s: Series) => (at == null ? s.points.at(-1)!.y : valueAt(s.points, at));
+  const shown = (s: Series) => (at == null ? s.points.at(-1)!.y : heldAt(s.points, at));
   const tick = () => { void Haptics.selectionAsync(); };
   const read = (px: number, first = false) => {
-    const t = timeAt(w ? px / w : 1, t0, t1);
+    const t = snapTime(times, timeAt(w ? px / w : 1, t0, t1));
     setAt((prev) => {
-      const moved = series.some((s) => valueAt(s.points, t) !== valueAt(s.points, prev ?? t1));
-      if (moved && !first) tick();
+      if (prev !== t && !first) tick();
       return t;
     });
   };
@@ -55,6 +58,13 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
     .onUpdate((e) => { runOnJS(read)(e.x); })
     .onFinalize(() => { runOnJS(setAt)(null); });
   const summary = series.map((s) => `${s.label} ${fmt(s.points[0].y)} to ${fmt(s.points.at(-1)!.y)}`).join(", ");
+  // every series on the same logged times (held values), so each curve passes through the dot the finger reads
+  const paths = w > 0 ? series.map((s) => {
+    const ts = times.length === 1 ? [times[0]] : times;
+    const xs = ts.map(x), ys = ts.map((t) => y(heldAt(s.points, t)));
+    const line = monotonePath(xs, ys);
+    return { id: s.id, tone: s.tone, line, area: areaPath(line, xs[0], xs[xs.length - 1], H - BOTTOM) };
+  }) : [];
   return (
     <View style={styles.card} accessibilityRole="image" accessibilityLabel={`${label}: ${summary}`}>
       {controls ? <View style={styles.controls}>{controls}</View> : null}
@@ -67,12 +77,21 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
         <View style={styles.plot} onLayout={(e) => setW(Math.round(e.nativeEvent.layout.width))}>
           {w > 0 ? (
             <Svg width={w} height={H}>
-              <Defs><ClipPath id="reveal"><AnimatedRect x={0} y={0} height={H} animatedProps={clip} /></ClipPath></Defs>
-              {[lo, hi].map((v, i) => <Line key={i} x1={0} x2={w} y1={y(v)} y2={y(v)} stroke={tint.white(0.3)} strokeWidth={1} strokeDasharray="3 3" />)}
-              {series.map((s) => <Path key={s.id} d={stepPath(s.points, x, y, t1)} fill="none" stroke={TONE[s.tone]} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" clipPath="url(#reveal)" />)}
+              <Defs>
+                <ClipPath id="reveal"><AnimatedRect x={0} y={0} height={H} animatedProps={clip} /></ClipPath>
+                {series.map((s) => (
+                  <LinearGradient key={s.id} id={`fill-${s.id}`} x1="0" y1="0" x2="0" y2="1">
+                    <Stop offset="0" stopColor={TONE[s.tone]} stopOpacity={series.length > 1 ? 0.16 : 0.28} />
+                    <Stop offset="1" stopColor={TONE[s.tone]} stopOpacity={0} />
+                  </LinearGradient>
+                ))}
+              </Defs>
+              {[lo, hi].map((v, i) => <Line key={i} x1={0} x2={w} y1={y(v)} y2={y(v)} stroke={tint.white(0.12)} strokeWidth={StyleSheet.hairlineWidth} />)}
+              {paths.map((p) => <Path key={`a${p.id}`} d={p.area} fill={`url(#fill-${p.id})`} clipPath="url(#reveal)" />)}
+              {paths.map((p) => <Path key={p.id} d={p.line} fill="none" stroke={TONE[p.tone]} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" clipPath="url(#reveal)" />)}
               {at != null ? <>
-                <Line x1={x(at)} x2={x(at)} y1={0} y2={H} stroke={tint.white(0.4)} strokeWidth={1} />
-                {series.map((s) => <Circle key={s.id} cx={x(at)} cy={y(valueAt(s.points, at))} r={4} fill={TONE[s.tone]} />)}
+                <Line x1={x(at)} x2={x(at)} y1={0} y2={H} stroke={tint.white(0.4)} strokeWidth={1} strokeDasharray="3 3" />
+                {series.map((s) => <Circle key={s.id} cx={x(at)} cy={y(heldAt(s.points, at))} r={5} fill={color.background} stroke={TONE[s.tone]} strokeWidth={2} />)}
               </> : null}
             </Svg>
           ) : null}

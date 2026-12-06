@@ -1108,3 +1108,5 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 ## 2026-12-06
 - App: account button in every tab header (`AppHeader`): signed out opens the sign-in sheet, signed in opens `AccountSheet`. There was no way to sign in from the tabs.
+- **Components:** app `ChartBars` (`mobile/src/ui/charts.tsx`), `MoveChart` (`mobile/src/ui/market-panel.tsx`), new `smooth-line.ts` (tested).
+- **Change:** Player game-log bars are slim (max 18 px) rounded columns with the value above each, faint rails and the O/U line as a solid amber rule with its number on a pill; default height 176 (player page 188); scrub unchanged (Candillon, MIT). The fixture page movement chart is now a smooth monotone line with gradient fill and a snapped, ringed-dot scrub instead of the step line; points are only logged prices. Group-stack, Steddy and Miles charts reviewed; Steddy and Miles ideas were already credited, no new third-party code.
