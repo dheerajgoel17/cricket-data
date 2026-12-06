@@ -70,7 +70,7 @@ export function ActiveChip({ label, onClear }: { label: string; onClear: () => v
   );
 }
 
-/** Sheet / accordion choice chip (on = the accent fill, as the site's `Chip`). */
+/** Sheet / accordion choice chip (on = the accent fill, as the site's `Chip`; off = `secondary`, which reads on the sheet's `card` surface). Same height, minimum width and padding everywhere. */
 export function ChoiceChip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
   return (
     <Press scale={1} hitSlop={CHIP_SLOP} onPress={onPress} accessibilityRole="button" style={[styles.choice, on && styles.choiceOn]}>
@@ -80,8 +80,8 @@ export function ChoiceChip({ label, on, onPress }: { label: string; on: boolean;
 }
 
 /** Row of ChoiceChips with wrap. */
-export function ChoiceRow({ children }: { children: ReactNode }) {
-  return <View style={styles.choiceRow}>{children}</View>;
+export function ChoiceRow({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  return <View style={[styles.choiceRow, style]}>{children}</View>;
 }
 
 /** The chips beside a Filters button: they scroll sideways and dissolve into the button (a 24 px fade at the right edge) instead of being cut off hard. */
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   count: { ...d.footnote },
   active: { height: control, flexDirection: "row", alignItems: "center", gap: space.hair, paddingLeft: space.snug, paddingRight: space.tight, borderRadius: radius.chip, backgroundColor: tint.primary(0.15) },
   activeTxt: { ...type.callout, color: color.primary },
-  choice: { height: control, paddingHorizontal: space.snug, borderRadius: radius.chip, backgroundColor: color.card, alignItems: "center", justifyContent: "center" },
+  choice: { height: control, minWidth: 56, paddingHorizontal: space.stack, borderRadius: radius.chip, borderCurve: "continuous", backgroundColor: color.secondary, alignItems: "center", justifyContent: "center" },
   choiceOn: { backgroundColor: color.primary },
   choiceTxt: { ...type.callout, color: color.foreground },
   choiceTxtOn: { color: color["primary-foreground"] },

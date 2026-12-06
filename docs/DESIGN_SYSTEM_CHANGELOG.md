@@ -964,3 +964,7 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 ### 2026-12-06 · Bottom sheet lock (app)
 
 `Sheet` now wears the `card` surface with continuous top corners, a hairline ring and a visible grabber; new `SheetHead` (centred title, round close) is the one head for `FilterSheet`, `PickerSheet` and the screener's full-screen sheet. Shape after the rnui catalogue's scrollable bottom sheet (Enzo Manuel Mangano).
+
+### 2026-12-06 · Sheet chips, no Filters sheet on Props (app)
+
+`ChoiceChip` off-state is `secondary` (it vanished on the sheet's `card` surface) with one minimum width and padding; `ChoiceRow` takes a `style`. The app's Player props tab drops the Filters button, the active-filter row and the full-screen Filters sheet (`ui/screener-filters.tsx` removed): day strip, match chips and prop-type chips narrow the list, and a player or fixture page carries the detail. The site keeps its `ScreenerFilters`.

@@ -78,16 +78,12 @@
       "mobile/src/ui/brand.tsx",
       "mobile/src/ui/date-strip.tsx",
       "mobile/src/ui/chips.tsx",
-      "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/liquid-refresh.tsx",
       "mobile/src/ui/match-chip.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/info-button.tsx",
       "mobile/src/ui/motion.tsx",
-      "mobile/src/ui/press.tsx",
       "mobile/src/ui/prop-row.tsx",
-      "mobile/src/ui/screener-filters.tsx",
-      "mobile/src/ui/text.tsx",
       "mobile/src/components/tab-dock-scroll.tsx"
     ]
   },
@@ -1182,22 +1178,6 @@
     "dependencies": [
       "mobile/src/ui/button.tsx",
       "mobile/src/ui/fancy-row.tsx",
-      "mobile/src/ui/text.tsx"
-    ]
-  },
-  {
-    "path": "mobile/src/ui/screener-filters.tsx",
-    "platform": "native",
-    "route": false,
-    "exports": [
-      "ScreenerFilters"
-    ],
-    "dependencies": [
-      "mobile/src/ui/button.tsx",
-      "mobile/src/ui/chips.tsx",
-      "mobile/src/ui/sheet.tsx",
-      "mobile/src/ui/accordion.tsx",
-      "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
   },
