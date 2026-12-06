@@ -16,7 +16,7 @@ import * as Haptics from "expo-haptics";
 import type { LiveStripMatch } from "@/lib/live-strip";
 import { GlassFill, useGlass } from "@/ui/glass";
 import { dragProgress, HEAD_H, lerp, panelHeight, panelWidth, PILL_H, ROW_H, staysOpen, visibleRows } from "@/ui/mini-player-math";
-import { LiveDot } from "@/ui/motion";
+import { LiveDot } from "@/ui/live-pulse";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { color, dStrong, icon, radius, space, spring, t, TAB_BAR_HEIGHT } from "@/ui/tokens";

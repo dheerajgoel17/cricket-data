@@ -1141,7 +1141,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/glass.tsx",
-      "mobile/src/ui/motion.tsx",
+      "mobile/src/ui/live-pulse.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
