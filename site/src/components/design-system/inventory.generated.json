@@ -115,10 +115,10 @@
       "RootLayout"
     ],
     "dependencies": [
-      "mobile/src/ui/toast.tsx",
       "mobile/src/ui/animated-splash.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/sign-in-sheet.tsx",
+      "mobile/src/ui/toast.tsx",
       "mobile/src/ui/web-frame.tsx"
     ]
   },
@@ -1338,6 +1338,7 @@
       "StarButton"
     ],
     "dependencies": [
+      "mobile/src/ui/toast.tsx",
       "mobile/src/ui/press.tsx"
     ]
   },
@@ -1437,7 +1438,7 @@
     "platform": "native",
     "route": false,
     "exports": [
-      "ToastHost"
+      "ToastProvider"
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx"

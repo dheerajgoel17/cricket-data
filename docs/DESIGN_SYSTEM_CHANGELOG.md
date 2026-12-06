@@ -1002,3 +1002,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `MarketPanel` (`mobile/src/ui/market-panel.tsx`): the odds strip, the match-odds step graph (side switch) and the session / run-line graph (line chips).
 - **Change:** The fixture page in the app now shows the same logged prices as the site's market panel, drawn natively (SVG step lines, a finger scrubs any moment with a haptic tick, a reveal on the UI thread). Data and series logic are shared with the site (`market-series.js`); the drawing is the app's own.
+
+### 2026-12-06 · App: central toast
+
+- **Components:** app `Toast` (`mobile/src/ui/toast.tsx`, `ToastProvider` + `toast()`), queue logic in `mobile/src/lib/toast-queue.ts`.
+- **Change:** The app has one toast: a solid card above the tab bar, newest in front with older ones scaled behind it, swipe sideways to dismiss, auto-dismiss after 2.5 s, the same message shown once rather than stacked. Adapted from Enzo Manuel Mangano's Toast (credited in the file). First use: saving or removing a prop line shows "Saved" / "Removed". Native-exclusive; the site keeps its own feedback.

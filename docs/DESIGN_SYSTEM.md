@@ -201,6 +201,7 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Page atmosphere | `ui/page-atmosphere` | Elevated canvas on stack pages + `EntityHeroWash` in scroll hero (web `HeroWash` twin) |
 | Accordion | `ui/accordion` | Twin of filters/splits |
 | Bottom sheet | `ui/sheet` (`Sheet`, `SheetBackdrop`, `Grabber`, `FilterSheet`, `FilterSection`) | **Native-exclusive**: the one sheet shell (filters), drag-down to close via `sheet-rule.ts`; never a hand-built `Modal` |
+| Toast | `ui/toast` (`ToastProvider` mounted once in the root layout, `toast("Saved")` / `useToast()`); queue, dedupe and timing in `lib/toast-queue.ts` | **Native-exclusive**: one solid card above the tab bar, newest in front, swipe to dismiss, `spring.settle`; adapted from Enzo Manuel Mangano's Toast (credit in the file). Used for saving / removing a line; never a hand-built banner or `Modal` |
 | Button | `ui/button` (`Button`: primary / secondary, md at the platform touch height, sm at the control height) | Web twin: `components/ui/button.tsx`; never style a `Press` into a button |
 | Search box | `ui/search-field` (`SearchField`) | One box for Search and Competitions |
 | Header search | `ui/header-search` (`HeaderSearch`, geometry in `search-expand.ts`) | **Native-exclusive**: the header's round search button grows into a field with Cancel, the title fades, the keyboard opens; submit opens `/search?q=` (results stay on the Search screen). Shape after Konstantinos Efkarpidis' iOS Search Bar (MIT) |

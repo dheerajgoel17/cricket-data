@@ -5,7 +5,7 @@ import * as Haptics from "expo-haptics";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@/lib/auth";
 import { propKey, useSaved } from "@/lib/saved";
-import { showToast } from "@/lib/toast-store";
+import { toast } from "@/ui/toast";
 import { Press } from "@/ui/press";
 import { color, control, duration, state } from "@/ui/tokens";
 import { bounce } from "@/ui/curves";
@@ -35,7 +35,7 @@ export function StarButton({ idx, kind = "player", size = 40 }: { idx: number; k
       onPress={() => {
         if (!user) { openSignIn(); return; }
         const now = toggle(key);
-        showToast(now ? "Saved" : "Removed");
+        toast(now ? "Saved" : "Removed");
         void (now ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success) : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
       }}
       style={({ pressed }) => [styles.round, { width: size, height: size, borderRadius: size / 2 }, pressed && state.pressed]}>
@@ -55,7 +55,7 @@ export function PropStar({ idx, stat, line, fmt }: { idx: number; stat: string; 
       onPress={() => {
         if (!user) { openSignIn(); return; }
         const now = toggle(key);
-        showToast(now ? "Saved" : "Removed");
+        toast(now ? "Saved" : "Removed");
         void (now ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success) : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
       }}
       style={({ pressed }) => [styles.prop, pressed && state.pressed]}>

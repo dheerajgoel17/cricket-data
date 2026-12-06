@@ -7,7 +7,6 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { BarlowCondensed_300Light, BarlowCondensed_500Medium, BarlowCondensed_700Bold } from "@expo-google-fonts/barlow-condensed";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ToastHost } from "@/ui/toast";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider } from "@/lib/auth";
@@ -19,6 +18,7 @@ import { logError } from "@/lib/error-log";
 import { AnimatedSplash } from "@/ui/animated-splash";
 import { ErrorState } from "@/ui/empty-state";
 import { SignInSheet } from "@/ui/sign-in-sheet";
+import { ToastProvider } from "@/ui/toast";
 import { WebFrame } from "@/ui/web-frame";
 import { color, font, space } from "@/ui/tokens";
 
@@ -80,6 +80,7 @@ export default function RootLayout() {
       <QueryClientProvider client={client}>
         <AuthProvider>
           <ThemeProvider value={theme}>
+            <ToastProvider>
             <StatusBar style="light" />
             <Profiler id="stack" onRender={onRender}>
             <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.background }, animation: Platform.OS === "android" ? "ios_from_right" : "default" }}>
@@ -95,7 +96,7 @@ export default function RootLayout() {
             </Stack>
             </Profiler>
             <SignInSheet />
-            <ToastHost />
+            </ToastProvider>
           </ThemeProvider>
         </AuthProvider>
       </QueryClientProvider>
