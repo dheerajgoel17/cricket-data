@@ -9,6 +9,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTabDock } from "@/components/tab-dock-scroll";
 import { TABS } from "@/lib/tabs";
 import { GlassFill, useGlass } from "@/ui/glass";
+import { LiveStrip } from "@/ui/live-strip";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { easeInOut } from "@/ui/curves";
@@ -90,6 +91,8 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
 
   const bottom = Math.max(TAB_DOCK_MARGIN, insets.bottom);
   return (
+    <>
+    <LiveStrip bottom={bottom} />
     <View pointerEvents="box-none" style={[styles.dock, { bottom, left, right }]}>
       <View pointerEvents="none" aria-hidden style={StyleSheet.absoluteFill}>
         {glass ? (
@@ -142,6 +145,7 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
         </Animated.View>
       )}
     </View>
+    </>
   );
 }
 

@@ -189,6 +189,7 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Segmented control | `Segmented` (JS twin; the thumb is system glass on iOS 26) | **Native-exclusive** |
 | Toast | `ToastHost` (`mobile/src/ui/toast.tsx`) + `showToast` (`mobile/src/lib/toast-store.ts`): one transient message above the dock, on the card surface, polite live region | **Native-exclusive** (the site has no twin) |
 | Glass surface | `Glass` / `GlassFill` / `useGlass` (`mobile/src/ui/glass.tsx`): iOS 26 system glass, solid `control-fill` + `control-ring` elsewhere | **Native-exclusive** (the site has no twin) |
+| Live strip | `LiveStrip` (`mobile/src/ui/live-strip.tsx`, model `lib/live-strip.ts`) | Pill above the dock with the live match and both scores, one tap opens it; glass on iOS 26, card surface elsewhere; absent when nothing is in play. **Native-exclusive** |
 | Tab bar | Floating `TabBar` (`mobile/src/components/tab-bar.tsx`); its surface is system Liquid Glass on iOS 26 (`ui/glass.tsx`), solid tint elsewhere; a sliding lens (clear glass on iOS 26, primary tint elsewhere) marks the active tab | **Native-exclusive** (web preview uses the same floating bar, solid) |
 | Long lists | FlashList | **Native-exclusive** |
 | Sticky chrome | `BlurBar merge` + `useChromeScrim` (clear → solid elevated; no glass on content chrome) | **Native-exclusive** — universal, not player-only |

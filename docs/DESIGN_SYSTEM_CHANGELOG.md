@@ -946,3 +946,7 @@ A team opens on its squad, as the reference app does when you tap a team, instea
 ### 2026-12-06 · Active-tab lens and glass segmented thumb (app)
 
 `TabBar` gets a sliding capsule behind the chosen tab (spring `settle`; clear system glass on iOS 26, a primary tint at 14% elsewhere). The `Segmented` thumb is system glass on iOS 26 and the solid thumb elsewhere. No layout change.
+
+### 2026-12-06 · Live strip (app)
+
+`LiveStrip` sits above the dock on every tab while a scheduled match is in play: both scores, `+N` for other live matches, a tap opens the match. Model `liveStrip()` (tested) picks the first live match the schedule lists. Glass on iOS 26, `card` surface elsewhere.
