@@ -542,3 +542,22 @@ test("player balls and boundaries go to Props while team markets and quoted bina
   assert.equal(savedRows({ lines }, sides, "fancy").filter((r) => /Caught$/.test(r.label)).length, 2);
   assert.ok(savedRows({ lines }).every((r) => !/Dismissal Method/i.test(r.label)));
 });
+
+test("linked balls faced and boundaries join the normal Props lines using this fixture's identity", () => {
+  const fixture = { a: "South Africa A", b: "England A", start: "2026-12-06T08:00Z", fmt: "ODI" };
+  const base = { match: "South Africa A vs England A", team: fixture.a, fmt: fixture.fmt, stat: "runs", player: "Connor Esterhuizen", book_name: "C Esterhuizen", books: [] };
+  const earlier = { ...base, pid: "other", start_utc: "2026-12-04T08:00Z" };
+  const current = { ...base, pid: "correct", start_utc: fixture.start };
+  const match = { home: fixture.a, away: fixture.b, kickoff: fixture.start, lines: [
+    { kind: "ou", market: "C Esterhuizen Balls", line: 66.5, over: 1.9 },
+    { kind: "ou", market: "C Esterhuizen Boundaries", line: 10.5, over: 2 },
+    { kind: "ou", market: "C Esterhuizen Boundaries", line: 9.5, under: 2 },
+    { kind: "ou", market: "South Africa A 1st wkt Pship Boundaries", line: 4.5, over: 1.9 },
+  ] };
+  const doc = liveMerge({ lines: [earlier, current] }, { matches: [match] }, null, [fixture]);
+  assert.deepEqual(doc.lines.slice(2).map((l) => [l.pid, l.stat, l.line, l.fmt]), [
+    ["correct", "balls", 66.5, "ODI"], ["correct", "boundaries", 10.5, "ODI"], ["correct", "boundaries", 9.5, "ODI"],
+  ]);
+  assert.deepEqual(livePropRows(doc, fixture), []);
+  assert.deepEqual(liveRows(doc, fixture).map((m) => m.market), ["South Africa A 1st wkt Pship Boundaries"]);
+});

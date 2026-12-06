@@ -18,9 +18,9 @@ export function savedItem(r: any) {
 }
 
 /** The match's kept in-play lines and how each came out. Nothing while the file has none. */
-export function SavedInplay({ doc, sides, book, scope = "fancy" }: { doc: any; sides: string[]; book?: any; scope?: "props" | "fancy" }) {
+export function SavedInplay({ doc, sides, book }: { doc: any; sides: string[]; book?: any }) {
   const [all, setAll] = useState(false);
-  const rows: any[] = savedRows(doc, sides, scope);
+  const rows: any[] = savedRows(doc, sides, "fancy");
   // `book` is the book doc the tables read: while the match has live lines those are the list
   if (!rows.length || (book && liveRows(book, { a: sides[0], b: sides[1] }).length)) return null;
   return (

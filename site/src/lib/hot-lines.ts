@@ -1,11 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Which book lines the Hot props score, and in what order the player files they need are fetched. Pure, so it is tested without the page.
 
-import { keepMsFor } from "@cricket/engine/lines.js";
+import { keepMsFor, sameFixture } from "@cricket/engine/lines.js";
 
 import { matchChipId, norm } from "@cricket/engine/hot-rows.js";
 export { matchChipId, norm };
-export const sameMatch = (match: string, [a, b]: [string, string]) => { const [x, y] = String(match).split(/\s+vs\s+/i); const s = new Set([norm(x), norm(y)]); return s.has(norm(a)) && s.has(norm(b)); };
 
 /** How many local days of priced lines Hot props lists (today = 0). */
 export const HOT_DAYS = 10;
@@ -63,7 +62,7 @@ export function otherHotCount(lines: any[], day: number, now = Date.now()): numb
 
 export type HotScope =
   | { day: number }                                            // the home: the lines of one local day
-  | { teams: [string, string]; archive: boolean };            // a fixture page: the lines of that pair of sides (an archived match whatever its age)
+  | { teams: [string, string]; archive: boolean; start?: string; fmt?: string };            // a fixture page: the lines of that pair of sides (an archived match whatever its age)
 
 /**
  * The priced lines to score. The home scores one day's lines at a time (today by default, another of the next `HOT_DAYS` when asked): every other day's lines would be scored and then thrown
@@ -71,7 +70,10 @@ export type HotScope =
  */
 export function hotLines(lines: any[], scope: HotScope, now = Date.now()): any[] {
   const priced = (l: any) => l.start_utc && l.books?.length;
-  if ("teams" in scope) return lines.filter((l) => priced(l) && sameMatch(l.match, scope.teams) && (scope.archive || Date.parse(l.start_utc) > now - keepMsFor(l.fmt)));
+  if ("teams" in scope) {
+    const fixture = { a: scope.teams[0], b: scope.teams[1], start: scope.start, fmt: scope.fmt };
+    return lines.filter((l) => priced(l) && sameFixture(l, fixture) && (scope.archive || Date.parse(l.start_utc) > now - keepMsFor(l.fmt)));
+  }
   return lines.filter((l) => priced(l) && hotDay(l.start_utc, l.fmt, now) === scope.day);
 }
 

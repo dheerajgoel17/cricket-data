@@ -9,7 +9,7 @@ vi.mock("@/lib/books", () => ({ bookLogo: () => undefined }));
 vi.mock("./live-spot", async (orig) => ({ ...(await orig<typeof import("./live-spot")>()), BatterSpot: () => <span>Similar in-play lines</span> })); // its history line needs the data provider; not what is tested here
 vi.mock("./badges", () => ({
   PlayerBadge: () => <span>pic</span>,
-  PlayerPhoto: () => <span>face</span>,
+  PlayerPhoto: ({ idx }: { idx: number }) => <span data-player-photo={idx}>face</span>,
   TeamFlag: () => null,
   TeamBadge: () => null,
 }));
@@ -156,6 +156,23 @@ describe("PropLines", () => {
     expect(screen.getByText("U")).toBeInTheDocument();
     expect(screen.getByText("1.95")).toBeInTheDocument();
     expect(screen.queryByText(/^O$/)).toBeNull();
+  });
+
+  it("renders linked totals and binary catch quotes through the same player identity at both densities", async () => {
+    const live = { ...row, stat: "boundaries", line: 9.5, over: 0, under: 2, side: "under" as const, edge: null,
+      quotes: bookQuotes([{ line: 9.5, books: [{ source: "Book", under: 2, live: true }] }]) };
+    const caught = { ...live, stat: "caught", line: 0.5, over: 1.8, last: [] };
+    const { container } = render(<MemoryRouter><PropLines rows={[live, caught]} soFarOf={() => null} outOf={() => false} /></MemoryRouter>);
+    expect(container.querySelectorAll('[data-player-photo="1"]')).toHaveLength(4);
+    expect(screen.getAllByText("In play line")).toHaveLength(4);
+    expect(screen.getByText("U 2.00")).toBeInTheDocument();
+    expect(screen.getByText("Yes 1.80 · No 2.00")).toBeInTheDocument();
+    expect(screen.getByText("Yes 1.80")).toBeInTheDocument();
+    expect(screen.getByText("No 2.00")).toBeInTheDocument();
+    expect(screen.queryByText("0.5")).toBeNull();
+    expect(screen.getByText("History unavailable", { selector: "li *" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "AM Tribe" }).map((a) => a.getAttribute("href"))).toContain("/player/1?stat=boundaries&line=9.5&fmt=1&start=2026-10-30T12%3A00%3A00Z");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Add to watchlist" })).toBeInTheDocument());
   });
 
   it("dense Lines has no multi-book / split-line strip (that lives on the dedicated page)", () => {

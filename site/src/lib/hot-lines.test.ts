@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HOME_TOP, HOT_DAYS, byShard, dayOffset, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder, matchChipId, mixHomeRows, norm, otherHotCount, pool, prioritizeHotGroups, sameMatch } from "./hot-lines";
+import { HOME_TOP, HOT_DAYS, byShard, dayOffset, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder, matchChipId, mixHomeRows, norm, otherHotCount, pool, prioritizeHotGroups } from "./hot-lines";
 
 // local clock times, so the tests hold in any time zone
 const at = (d: number, h: number, m = 0) => new Date(2026, 9, d, h, m).getTime();
@@ -218,6 +218,16 @@ describe("mixHomeRows", () => {
 describe("a trailing W on a side", () => {
   it("is the same side as Women and (W)", () => {
     expect(norm("Melbourne Renegades W")).toBe(norm("Melbourne Renegades Women"));
-    expect(sameMatch("Melbourne Renegades W vs Sydney Thunder W", ["Melbourne Renegades Women", "Sydney Thunder Women"])).toBe(true);
+    const line = { match: "Melbourne Renegades W vs Sydney Thunder W", start_utc: "2026-12-06T08:00Z", books: [{}] };
+    expect(hotLines([line], { teams: ["Melbourne Renegades Women", "Sydney Thunder Women"], archive: true })).toEqual([line]);
   });
+});
+
+it("scores the fixture when the book uses a side alias, without crossing dates or formats", () => {
+  const line = { match: "South Africa A vs England Lions", start_utc: "2026-12-06T08:00Z", fmt: "ODI", books: [{}] };
+  const wrongFormat = { ...line, fmt: "FC" };
+  const earlier = { ...line, start_utc: "2026-12-04T08:00Z" };
+  const scope = { teams: ["South Africa A", "England A"] as [string, string], archive: true, start: line.start_utc, fmt: line.fmt };
+  expect(hotLines([wrongFormat, earlier, line], scope)).toEqual([line]);
+  expect(matchChipId(line.match, line.start_utc, line.fmt)).toBe(matchChipId("South Africa A vs England A", line.start_utc, line.fmt));
 });

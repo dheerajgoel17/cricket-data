@@ -62,20 +62,21 @@ export const scopeTag = (fmt, inn) => (!isMultiDay(fmt) ? "" : SCOPE_TAG[inn || 
 export function bookQuotes(lines) {
   const far = (q) => Math.abs((overProb(q.over, q.under) ?? 0.5) - 0.5);
   const mine = new Map(), unders = new Map();
+  const liveOf = (b) => b.live ? { live: true, ...(b.held ? { held: true } : {}), ...(b.opened != null ? { opened: b.opened } : {}) } : {};
   for (const l of lines || []) for (const b of l.books || []) {
     if (!(b.over > 1)) {
       // an exchange's No sits on its own line (under L - 0.5 where its Yes is over L' - 0.5): the friendliest under (the highest line) is shown beside the over
-      if (b.under > 1 && !(unders.get(b.source)?.line >= l.line)) unders.set(b.source, { line: l.line, price: b.under });
+      if (b.under > 1 && !(unders.get(b.source)?.line >= l.line)) unders.set(b.source, { line: l.line, price: b.under, ...liveOf(b) });
       continue;
     }
-    const q = { source: b.source, name: bookName(b.source), line: l.line, over: b.over, under: b.under > 1 ? b.under : null, ...(b.live ? { live: true, ...(b.held ? { held: true } : {}), ...(b.opened != null ? { opened: b.opened } : {}) } : {}), ...(b.moved ? { moved: b.moved } : {}) };
+    const q = { source: b.source, name: bookName(b.source), line: l.line, over: b.over, under: b.under > 1 ? b.under : null, ...liveOf(b), ...(b.moved ? { moved: b.moved } : {}) };
     const cur = mine.get(b.source);
     if (!cur || far(q) < far(cur) - 1e-9 || (Math.abs(far(q) - far(cur)) <= 1e-9 && q.line < cur.line)) mine.set(b.source, q);
   }
   for (const [source, u] of unders) {
     const q = mine.get(source);
     if (q && q.under == null) q.underAt = u;
-    else if (!q) mine.set(source, { source, name: bookName(source), line: u.line, over: null, under: u.price, underOnly: true });
+    else if (!q) mine.set(source, { source, name: bookName(source), line: u.line, over: null, under: u.price, underOnly: true, ...(u.live ? { live: true, ...(u.held ? { held: true } : {}) } : {}) });
   }
   const out = [...mine.values()].sort((a, b) => (a.over == null) - (b.over == null) || a.line - b.line || (b.over ?? 0) - (a.over ?? 0) || a.name.localeCompare(b.name)); // under-only quotes last
   return out.map((q) => ({ ...q, best: out.length > 1 && q.over != null && q.line === out[0].line && q.over === out[0].over }));

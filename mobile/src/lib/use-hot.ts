@@ -30,7 +30,7 @@ export function useHotRows(scope?: HotScope, doc?: any, innings?: "first" | "sec
   const seed = seedQ.data?.rows ?? null;
   const lines = { data: doc ?? linesQ.data };
   const qc = useQueryClient();
-  const what = !scope ? "none" : "day" in scope ? scope.day : scope.teams.join("|");
+  const what = !scope ? "none" : "day" in scope ? scope.day : [...scope.teams, scope.start, scope.fmt].join("|");
   const stamp = new Date().toDateString();
   const generated = lines.data?.generated_at_utc ?? "";
   const liveLines = useMemo(() => !scope ? [] : hotLines((lines.data?.lines || []).filter(isLiveLine), scope, Date.now()), [scope, lines.data]);

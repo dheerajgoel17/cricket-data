@@ -121,7 +121,7 @@ export function order<T extends FilterRow>(rows: T[], s: Screener, rank?: ((r: T
   // a live match's rows: rows whose line is in-play first, then the players in scorecard order (crease, bowler now, batting order, bowling order); the chosen sort orders the rest (docs/SITE.md, "In-play lines first")
   const at = (r: T) => (rank ? rank(r) ?? Infinity : Infinity);
   const inLine = (r: T) => Number(!!(r as any).quotes?.some((q: any) => q.live)); // the line itself is in-play
-  return [...rows].sort((a, b) => Number(!!a.out) - Number(!!b.out) || inLine(b) - inLine(a) || (at(a) === at(b) ? 0 : at(a) < at(b) ? -1 : 1) || by[s.sort](a, b));
+  return [...rows].sort((a, b) => inLine(b) - inLine(a) || (at(a) === at(b) ? 0 : at(a) < at(b) ? -1 : 1) || Number(!!a.out) - Number(!!b.out) || by[s.sort](a, b));
 }
 
 /** The values a filter can take in these rows (so the filter view lists real choices only), most common first. */
