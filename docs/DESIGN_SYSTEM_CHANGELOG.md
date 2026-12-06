@@ -954,3 +954,7 @@ A team opens on its squad, as the reference app does when you tap a team, instea
 ### 2026-12-06 · Line wheel and PickerSheet (app)
 
 `LineStepper` takes `onSet`: a tap on the line opens `PickerSheet` (title, round close, content, one full-width action; same panel and drag-to-close as `FilterSheet`) with a snapping `Wheel` of lines (`lineOptions`, tested; market step 0.5 or 5). Wheel shape after the rnui catalogue's picker wheel (Enzo Manuel Mangano); built without Skia.
+
+### 2026-12-06 · Page header title motion (app)
+
+The bar title on player and team pages now rises, scales (0.9 → 1) and fades in with scroll offset instead of a plain fade; the subtitle trails it (0.75 → 1). Pure math in `ui/header-title-motion.ts` (tested); hooks `useHeaderTitleFx` / `useHeaderSubFx`. Adapted from Arunabh Verma's expo-header-animation (title/subtitle scale numbers); the scrim, collapse and page structure are unchanged.

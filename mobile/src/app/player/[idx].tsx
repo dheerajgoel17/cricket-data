@@ -22,7 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { profileParts } from "@/lib/profile";
 import { profilesQuery } from "@/lib/queries";
 import { Accordion } from "@/ui/accordion";
-import { BlurBar, BlurTargetView, useChromeScrim, useCollapseOnScroll, useHeaderTitleFx } from "@/ui/blur-bar";
+import { BlurBar, BlurTargetView, useChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
 import { BookTable } from "@/ui/book-table";
 import { ChartBars } from "@/ui/charts";
 import { CountUp } from "@/ui/count-up";
@@ -89,7 +89,7 @@ export default function PlayerPage() {
   const nameFx = useAnimatedStyle(() => ({ transform: [{ translateY: y.value * 0.12 }] }));
   // sticky title fades in as the hero name scrolls away — avoids a doubled name at the top of the page
   const headerTitleFx = useHeaderTitleFx(y);
-  const headerSubFx = headerTitleFx;
+  const headerSubFx = useHeaderSubFx(y);
   // solid elevated once the hero band (incl. under-sticky overlap) has scrolled past
   const scrimThreshold = useSharedValue(136);
   const barScrim = useChromeScrim(y, scrimThreshold);

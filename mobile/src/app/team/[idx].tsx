@@ -21,7 +21,7 @@ import { LineTabs } from "@/ui/line-tabs";
 import { StarButton } from "@/ui/star";
 import { TeamBadge } from "@/ui/team-badge";
 import { EntityHeroWash, PageAtmosphere, useEntityAccent } from "@/ui/page-atmosphere";
-import { useChromeScrim, useCollapseOnScroll, useHeaderTitleFx } from "@/ui/blur-bar";
+import { useChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
 import { color, font, space, type, rhythm, t } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 
@@ -62,7 +62,7 @@ export default function Team() {
   const { onScroll, y } = useCollapseOnScroll();
   const scrimThreshold = useSharedValue(HEADER_H + 40);
   const barScrim = useChromeScrim(y, scrimThreshold);
-  const titleFx = useHeaderTitleFx(y); // the hero names the team; the bar names it once the hero has scrolled away
+  const titleFx = useHeaderTitleFx(y), subFx = useHeaderSubFx(y); // the hero names the team; the bar names it once the hero has scrolled away
 
   return (
     <PageAtmosphere>
@@ -136,7 +136,7 @@ export default function Team() {
       )}
       <View style={[styles.chrome, { paddingTop: inset.top }]}>
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, barScrim]} />
-        <PageHeader title={name} titleStyle={titleFx} subtitleStyle={titleFx} subtitle={known ? (store.teams[i].g ? "Women's cricket" : "Men's cricket") : undefined} right={known ? <StarButton idx={i} kind="team" /> : undefined} />
+        <PageHeader title={name} titleStyle={titleFx} subtitleStyle={subFx} subtitle={known ? (store.teams[i].g ? "Women's cricket" : "Men's cricket") : undefined} right={known ? <StarButton idx={i} kind="team" /> : undefined} />
       </View>
       <TabFade withTabBar={false} />
     </PageAtmosphere>
