@@ -1054,7 +1054,7 @@ export function liveBlurb(match) {
   return "";
 }
 
-const BAT_STATS = new Set(["runs", "balls", "fours", "sixes"]);
+const BAT_STATS = new Set(["runs", "balls", "fours", "sixes", "boundaries"]);
 const BOWL_STATS = new Set(["wickets", "runs_conceded", "balls_bowled"]);
 
 const nameSet = (x) => [].concat(x || []).map(norm).filter(Boolean);
@@ -1242,6 +1242,7 @@ export function liveStat(player, stat) {
     if (r == null && w == null && !ct && !st) return null;
     return (r || 0) + 20 * (w || 0) + 10 * (ct || 0) + 25 * (st || 0);
   }
+  if (stat === "boundaries") return Number.isFinite(player.fours) && Number.isFinite(player.sixes) ? player.fours + player.sixes : null;
   const k = STAT_FIELD[stat];
   if (!k || player[k] == null) return null;
   return player[k];

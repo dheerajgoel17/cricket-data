@@ -8,13 +8,13 @@ import { ChartBarIcon, ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/rea
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
-import { LIVE_TTL_MS, liveForFixture, lineNotIn, lineStanding, scorecardRank } from "@cricket/engine/live.js";
-import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, scoreLine, seedRow } from "@cricket/engine/hot-rows.js";
+import { LIVE_TTL_MS, liveForFixture, lineNotIn, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
+import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { Tick } from "./tick";
 import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture, scopeTag } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
 import { STATS } from "@cricket/engine/rules.js";
-import { edgeTag, modelSide } from "@cricket/engine/props-view.js";
+import { edgeTag, modelSide, propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { venueStem } from "@cricket/engine/markets.js";
@@ -46,8 +46,8 @@ import { MatchChip } from "./fixture-card";
 import { ActiveChip } from "./chip";
 import { ScreenerFilters } from "./screener-filters";
 import { PropStar } from "./star";
-import { LiveMarketRow } from "./live-markets";
-import { livePropRows } from "@cricket/engine/inplay-lines.js";
+import { resolveBookPlayer } from "@/lib/book-player";
+import { livePropRows, savedPropMarkets } from "@cricket/engine/inplay-lines.js";
 import { PlayerName } from "./player-name";
 import { BatterSpot, InPlayBadge, LineMove } from "./live-spot";
 import { PlayerAvatar } from "./portrait";
@@ -63,7 +63,7 @@ const pctClass = (p: number | null) => (p == null ? "text-muted-foreground" : p 
 
 /** One book's own line and over price for the row's player and stat (`bookQuotes`); `best` marks the friendliest one when 2+ books quote. */
 type Quote = { source: string; name: string; line: number; over: number | null; under: number | null; best: boolean; live?: boolean; opened?: number; underAt?: { line: number; price: number }; underOnly?: boolean; moved?: { from: number; to: number; at: string; n: number } };
-interface Row { gender: number | null; comp: string; day: number; idx: number; pid: string; inn: number; name: string; bookName: string; settled?: number | null; stored?: number | null; team: string; opp: string; stat: string; line: number; fmt: string; match: string; start: string; over: number; under: number; quotes: Quote[]; prior: number | null; l5: any; l10: any; season: any; h2h: any; ven: any; venue: string; edge: number | null; side?: "over" | "under"; last: { v: number | null; s: string }[]; max: number }
+interface Row { gender: number | null; comp: string; day: number; idx: number; pid: string; inn: number; name: string; bookName: string; settled?: number | null; stored?: number | null; voided?: boolean; team: string; opp: string; stat: string; line: number; fmt: string; match: string; start: string; over: number; under: number; quotes: Quote[]; prior: number | null; l5: any; l10: any; season: any; h2h: any; ven: any; venue: string; edge: number | null; side?: "over" | "under"; last: { v: number | null; s: string }[]; max: number }
 type HistorySeed = { v: number; build: string; generated_at_utc: string; rows: Record<string, any> };
 
 /**
@@ -71,7 +71,7 @@ type HistorySeed = { v: number; build: string; generated_at_utc: string; rows: R
  * year's, vs today's opponent, and the model's edge on the better side (`modelSide`, `engine/props-view.js`): the hit rate of the window shown pulled toward the market's no-vig chance, for the over and for the under.
  * Only those lines are scored (each costs a player file), the files come several at a time, and the rows are in `data` as they finish (`scoring` says more are coming).
  */
-export function useHotRows(archive?: any, teams?: [string, string], day = 0, inns: "all" | "first" | "second" = "all", phase?: HomePhase, live?: any, preferSeeds = false) {
+export function useHotRows(archive?: any, teams?: [string, string], day = 0, inns: "all" | "first" | "second" = "all", phase?: HomePhase, live?: any, preferSeeds = false, fixture?: { start?: string; fmt?: string }) {
   const { store, rz, matchesReady, names, loadHistory } = useData();
   const qc = useQueryClient();
   const lines = useLinesLive();
@@ -86,7 +86,9 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
   const doc = { data: archive ?? lines.data }; // `archive`: the book doc with an archived match added, for that match's own page
   const seedDoc = canSeed && seed.data?.v === 1 && seed.data.build === store.meta.built_at ? seed.data : null;
   const today = new Date().toDateString();
-  const scope = JSON.stringify([today, inns, teams ?? day, !!archive, phase]);
+  const { start, fmt } = fixture ?? {};
+  const hotScope = useMemo(() => teams ? { teams, archive: !!archive, start, fmt } : { day }, [archive, day, fmt, start, teams]);
+  const scope = JSON.stringify([today, inns, hotScope, phase]);
   const scopedLines = useMemo(() => {
     const all = doc.data?.lines || [];
     return phase ? all.filter((l: any) => lineHomePhase({ start: l.start_utc, fmt: l.fmt, match: l.match }, live) === phase) : all;
@@ -97,7 +99,7 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
   // Do not put fixtures.isLoading in the key: flipping true→false used to open a new cache entry and flash HomePropsSkeleton on remount.
   const key = [...scopeKey, doc.data?.generated_at_utc, archive ? doc.data?.lines?.length : null, canSeed ? seed.data?.generated_at_utc : null, phaseKey, preferSeeds];
   // a match nobody priced before the start loads its (empty) archive too: its in-play lines are in that doc and are shown all the same
-  const liveLines = useMemo(() => hotLines(scopedLines.filter(isLiveLine), teams ? { teams, archive: !!archive } : { day }, Date.now()), [archive, scopedLines, teams, day]);
+  const liveLines = useMemo(() => hotLines(scopedLines.filter(isLiveLine), hotScope, Date.now()), [hotScope, scopedLines]);
   const liveKey = useMemo(() => liveThresholdKey(liveLines), [liveLines]);
   const rows = useQuery({
     queryKey: key,
@@ -108,7 +110,7 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
     queryFn: async (): Promise<Row[]> => {
       const now = Date.now();
       // an archived match is read whatever its age: only that match's lines, none of the day filters
-      const todays = { lines: hotLines(prematchLines(scopedLines), teams ? { teams, archive: !!archive } : { day }, now) };
+      const todays = { lines: hotLines(prematchLines(scopedLines), hotScope, now) };
       // one row per player, stat and match: a series has several matches between the same sides, each priced on its own. A live line is a row of its own beside the pre-match one: that stays (it is the bet we settle) and the live line is added once it is passed
       const isLive = (l: any) => !!l.books?.some((x: any) => x.live);
       const keys = new Map<string, any>();
@@ -273,9 +275,9 @@ export function PropProgress({ r, soFar, out }: { r: Row; soFar: SoFar | null; o
   return quote && (!soFar || soFar.state === "live") ? <BatterSpot r={r} /> : null;
 }
 
-const propHref = (r: Row) => propLineHref(r);
+const propHref = (r: Row) => r.stat === "caught" ? "/player/" + r.idx : propLineHref(r);
 
-const rowKey = (r: Row) => `${r.idx}${r.stat}${r.fmt}${r.start}${r.inn}${r.quotes.some((q: Quote) => q.live) ? "L" : ""}`;
+const rowKey = (r: Row) => [r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q) => q.live))].join("|");
 
 /** Shared: avatar · name · flag · In play line (when line/odds are in-play). Match Live stays on fixtures; Not in XI / void covers non-playing. */
 export function PropLineIdentity({ r, out, linkClass, onNameClick }: { r: Row; out: boolean; linkClass?: string; onNameClick?: (e: MouseEvent) => void }) {
@@ -283,8 +285,8 @@ export function PropLineIdentity({ r, out, linkClass, onNameClick }: { r: Row; o
   const moved = out ? undefined : r.quotes.find((q: Quote) => q.moved && q.line === r.line)?.moved;
   return (
     <span className="flex min-w-0 items-center gap-tight text-body font-emphasis leading-snug">
-      <Link to={propHref(r)} className={cn("truncate", linkClass)} onClick={onNameClick}><PlayerName idx={r.idx} fallback={r.name} /></Link>
-      <TeamFlag name={r.team} />
+      {r.idx >= 0 ? <Link to={propHref(r)} className={cn("truncate", linkClass)} onClick={onNameClick}><PlayerName idx={r.idx} fallback={r.name} /></Link> : <span className="truncate">{r.name}</span>}
+      {r.team && <TeamFlag name={r.team} />}
       {inPlay ? <InPlayBadge held={isHeld(r.quotes)} /> : null}
       {!inPlay && moved ? <LineMove from={moved.from} line={r.line} /> : null}
     </span>
@@ -296,16 +298,21 @@ export function PropBarsSlot({ r, soFar, out }: { r: Row; soFar: SoFar | null; o
   if (out) {
     return <MiniBarsSlot><StatusLabel tone="muted" surface="outline">Not in XI</StatusLabel></MiniBarsSlot>;
   }
+  if (soFar?.state === "void") return <MiniBarsSlot><StatusLabel tone="muted" surface="outline">Void</StatusLabel></MiniBarsSlot>;
   const inPlay = r.quotes.some((q: Quote) => q.live);
-  if (inPlay && (soFar == null || (soFar.v == null && soFar.state !== "void"))) {
+  if (inPlay && !r.last.length && !soFar) {
+    return <MiniBarsSlot className="text-caption text-muted-foreground">History unavailable</MiniBarsSlot>;
+  }
+  if (inPlay && (soFar == null || soFar.v == null)) {
     return <MiniBarsSlot className="label-cap text-caption font-label text-muted-foreground">Score unavailable</MiniBarsSlot>;
   }
   return <Spark r={r} />;
 }
 
 /** Shared line copy — one line, market title truncates (O/U · line · label · lean price). */
-export function PropLineMeta({ r, soFar, out }: { r: Row; soFar: SoFar | null; out: boolean; density?: "compact" | "dense" }) {
-  const label = (STATS as any)[r.stat]?.label as string;
+export function PropLineMeta({ r, soFar, out, density }: { r: Row; soFar: SoFar | null; out: boolean; density?: "compact" | "dense" }) {
+  const label = propStatLabel(r.stat);
+  const binary = r.stat === "caught";
   const scope = scopeTag(r.fmt, r.inn);
   const under = r.side === "under";
   const stamp = !out ? sideStamp(r.side, soFar?.verdict ?? null) : null;
@@ -320,10 +327,11 @@ export function PropLineMeta({ r, soFar, out }: { r: Row; soFar: SoFar | null; o
   const price = under ? r.under : r.over;
   return (
     <span className="flex min-w-0 items-center gap-x-tight text-callout font-sans font-label leading-snug text-foreground">
-      <span className={cn("shrink-0", under ? "text-miss" : "text-primary")}>{under ? "U" : "O"}</span>
-      <span className="shrink-0 tabular-nums">{r.line}</span>
+      {!binary && <span className={cn("shrink-0", under ? "text-miss" : "text-primary")}>{propSideLabel(r.stat, under)}</span>}
+      {!binary && <span className="shrink-0 tabular-nums">{r.line}</span>}
       <span className="min-w-0 truncate">{label}{scope ? ` · ${scope}` : ""}</span>
-      {price > 1 ? <span className="shrink-0 font-condensed tabular-nums text-muted-foreground">{odds(price)}</span> : null}
+      {binary ? (density !== "dense" && <span className="shrink-0 font-condensed tabular-nums text-muted-foreground">{[r.over > 1 && "Yes " + odds(r.over), r.under > 1 && "No " + odds(r.under)].filter(Boolean).join(" · ")}</span>)
+        : price > 1 ? <span className="shrink-0 font-condensed tabular-nums text-muted-foreground">{odds(price)}</span> : null}
       {stamp ? <ResultStamp kind={stamp} /> : null}
     </span>
   );
@@ -411,24 +419,24 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf }: { rows: Row[
             const ground = shortVenue(r.venue);
             const edgeTone = out || r.edge == null ? "text-muted-foreground" : r.edge > 0 ? "text-primary" : "text-miss";
             return (
-              <tr key={rowKey(r)} className="cursor-pointer border-b border-hairline last:border-b-0 hover:bg-surface-hover" onClick={() => nav(to)}>
+              <tr key={rowKey(r)} className={cn("border-b border-hairline last:border-b-0", r.idx >= 0 && "cursor-pointer hover:bg-surface-hover")} onClick={r.idx >= 0 ? () => nav(to) : undefined}>
                 <td className={TD_START}>
                   <span className="flex min-w-0 items-start gap-snug">
                     <PlayerAvatar idx={r.idx} team={r.team} test={isMultiDay(r.fmt)} className="size-control shrink-0" />
                     <span className="grid min-w-0 flex-1 gap-hair">
                       <PropLineIdentity r={r} out={out} linkClass="hover:underline focus-visible:underline" onNameClick={(e) => e.stopPropagation()} />
-                      <PropLineMeta r={r} soFar={soFar} out={out} />
+                      <PropLineMeta r={r} soFar={soFar} out={out} density="dense" />
                       <PropProgress r={r} soFar={soFar} out={out} />
                     </span>
                   </span>
                 </td>
                 {bars ? <td className={TD_MID}><PropBarsSlot r={r} soFar={soFar} out={out} /></td> : null}
-                <td className={cn(TD_MID, "font-condensed text-title font-label tabular-nums")}>{out ? "–" : <><Tick quiet value={r.over}>{odds(r.over)}</Tick>{r.under > 1 && <span className="ml-snug text-callout font-label text-muted-foreground">U {odds(r.under)}</span>}</>}</td>
+                <td className={cn(TD_MID, "font-condensed text-title font-label tabular-nums")}>{out ? "–" : <>{r.over > 1 && <Tick quiet value={r.over}>{r.stat === "caught" ? "Yes " : ""}{odds(r.over)}</Tick>}{r.under > 1 && <span className={cn("text-callout font-label text-muted-foreground", r.over > 1 && "ml-snug")}>{propSideLabel(r.stat, true)} {odds(r.under)}</span>}</>}</td>
                 <td className={TD_MID}><RateCell p={r.season.p} n={r.season.played} /></td>
                 <td className={TD_MID}><RateCell p={r.h2h.p} n={r.h2h.played} /></td>
                 <td className={TD_MID} title={r.venue}><span className="grid min-w-0 gap-hair"><RateCell p={r.ven.p} n={r.ven.played} />{ground ? <span className="truncate text-caption text-muted-foreground">{ground}</span> : null}</span></td>
                 <td className={cn(TD_MID, "text-right font-condensed text-title font-label tabular-nums", edgeTone)}>{out || r.edge == null ? "–" : <><span>{`${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}`}</span><span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span></>}</td>
-                <td className={cn(TD_END, "w-10 pl-tight")}><PropStar idx={r.idx} stat={r.stat} line={r.line} fmt={fmtIndex(r.fmt)} /></td>
+                <td className={cn(TD_END, "w-10 pl-tight")}>{r.idx >= 0 && r.stat !== "caught" ? <PropStar idx={r.idx} stat={r.stat} line={r.line} fmt={fmtIndex(r.fmt)} /> : null}</td>
               </tr>
             );
           })}
@@ -485,7 +493,7 @@ export function PropTable(props: { rows: Row[]; win: Win; onWin: (w: Win) => voi
 }
 
 /** "Hot player props" for the selected day's matches (today by default, any of the next 10 days from Filters), in the props.cash lines-table style: stat tabs, then one ranked row per bookmaker line. */
-export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams?: [string, string]; start?: string; fmt?: string; archive?: any; phase?: HomePhase; syncUrl?: boolean } = {}) {
+export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: { teams?: [string, string]; start?: string; fmt?: string; archive?: any; saved?: any; phase?: HomePhase; syncUrl?: boolean } = {}) {
   // The screener's filters: in the URL on the Props page (a link or a refresh restores the view, and going to a player and back keeps it), plain state elsewhere (home, a fixture's own page).
   const [params, setParams] = useSearchParams();
   const [local, setLocal] = useState<Screener>(DEFAULTS);
@@ -495,7 +503,7 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
   const update = useCallback((patch: Partial<Screener>) => { const next = { ...sc, ...patch }; if (urlState) setParams(screenerParams(next), { replace: true }); else setLocal(next); }, [sc, urlState, setParams]);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { day, stat, win, bars, team } = sc;
-  const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns);
+  const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns, undefined, undefined, false, { start, fmt });
   const onThis = (r: Row) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: teams![0], b: teams![1], start, fmt }); // this match: the same two sides, a Test on any of its days, not the series' next game
   const live = useLiveDoc();
   const { rail } = useRail();
@@ -508,12 +516,20 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
     const [a, b] = String(r.match).split(/\s+vs\s+/i);
     return liveForFixture(live.data, { a, b, start: r.start, fmt: r.fmt })?.status === "live";
   }), [all, live.data, onFixture, phase]);
-  const { identity } = useData();
+  const { identity, store, rz } = useData();
+  const quoted: Row[] = useMemo(() => {
+    if (!teams) return [];
+    const f = { a: teams[0], b: teams[1], start, fmt };
+    const resolve = (name: string, sides: string[]) => resolveBookPlayer(name, sides, rz, store, (side) => store.teams.findIndex((t: any) => teamKey(t.n) === teamKey(side)));
+    const markets = saved ? savedPropMarkets(saved, teams) : [...livePropRows(bookDoc, f), ...unindexedLiveProps(bookDoc, f, store)];
+    return propQuoteRows(markets, f, store, resolve);
+  }, [bookDoc, fmt, rz, saved, start, store, teams]);
+  const allRows = useMemo(() => withPropQuotes(data, quoted), [data, quoted]);
   // Where a priced line stands is settled on the server (`lines` on each live match, /api/live) and an old match's results are stored in its archive file: `lineStanding`
   // shows those first and reads the card itself only as the fallback.
   const matchOf = (r: Row) => { const [a, b] = String(r.match).split(/\s+vs\s+/i); return liveForFixture(live.data, { a, b, start: r.start, fmt: r.fmt }); };
   const asLine = (r: Row) => ({ pid: r.pid, player: r.name, book_name: r.bookName, team: r.team, stat: r.stat, line: r.line, inn: r.inn });
-  const soFarOf = (r: Row): SoFar | null => lineStanding(matchOf(r), asLine(r), identity, { stored: r.stored, settled: r.settled });
+  const soFarOf = (r: Row): SoFar | null => r.voided ? { v: 0, state: "void", verdict: null } : lineStanding(matchOf(r), asLine(r), identity, { stored: r.stored, settled: r.settled });
 
   const matchKey = sc.match;
   const matchChips = useMemo(() => {
@@ -532,28 +548,29 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
   const tabs = useMemo(() => {
     // the prop types with the most lines come first (runs, wickets, sixes...), ties in the order the engine lists them
     const count = new Map<string, number>();
-    for (const r of data || []) count.set(r.stat, (count.get(r.stat) || 0) + 1);
-    const order = Object.keys(STATS);
-    const have = [...count.keys()].filter((k) => (STATS as any)[k]).sort((x, y) => count.get(y)! - count.get(x)! || order.indexOf(x) - order.indexOf(y));
-    return [["all", "All props"], ...have.map((k) => [k, (STATS as any)[k].label])] as [string, string][];
-  }, [data]);
+    for (const r of allRows) count.set(r.stat, (count.get(r.stat) || 0) + 1);
+    const order = [...Object.keys(STATS), "caught"];
+    const have = [...count.keys()].sort((x, y) => count.get(y)! - count.get(x)! || order.indexOf(x) - order.indexOf(y));
+    return [["all", "All props"], ...have.map((k) => [k, propStatLabel(k)])] as [string, string][];
+  }, [allRows]);
   const need = WINS.find(([k]) => k === win)![2];
   // the edge is worked out from the window shown, so it moves with it; rows of a match in play come first (`hotOrder`), so they follow the live feed
-  const scored = useMemo(() => (data || []).map((r) => {
+  const scored = useMemo(() => allRows.map((r) => {
     const match = matchOf(r);
     const out = lineNotIn(match, asLine(r), identity);
     return { ...r, ...modelSide(r[win], r.prior, r.over, r.under), out, live: match?.status === "live" };
   })
     .filter((r) => (teams ? onThis(r) : r.day === Number(day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)) && (stat === "all" || r.stat === stat) && enoughHistory(r, win, need)),
-  [data, stat, win, need, day, teams, start, fmt, live.data, identity, pick]); // eslint-disable-line react-hooks/exhaustive-deps
+  [allRows, stat, win, need, day, teams, start, fmt, live.data, identity, pick]); // eslint-disable-line react-hooks/exhaustive-deps
   // a match page lists its live match's players in scorecard order (crease, bowler now, batting order, bowling order)
   const rows = useMemo(() => {
     const ranks = new Map<any, ((n: string) => number | null) | null>();
     const rank = teams ? (r: any) => { const m = matchOf(r); if (!m) return null; if (!ranks.has(m)) ranks.set(m, scorecardRank(m)); return ranks.get(m)?.(r.name) ?? null; } : null;
-    return order(narrow(scored, sc, teams), sc, rank).slice(0, MAX_ROWS);
-  }, [scored, sc]); // eslint-disable-line react-hooks/exhaustive-deps
+    const ordered = order(narrow(scored, sc, teams), sc, rank);
+    return onFixture ? ordered : ordered.slice(0, MAX_ROWS);
+  }, [scored, sc, onFixture]); // eslint-disable-line react-hooks/exhaustive-deps
   // what the filter view may offer: the values the day's rows really have
-  const dayRows = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : r.day === Number(day))), [data, teams, day, start]); // eslint-disable-line react-hooks/exhaustive-deps
+  const dayRows = useMemo(() => allRows.filter((r) => (teams ? onThis(r) : r.day === Number(day))), [allRows, teams, day, start]); // eslint-disable-line react-hooks/exhaustive-deps
   const choices = useMemo(() => ({
     saveAndShare: urlState,
     days: teams ? [] : hotDayLabels(), matches: teams ? [] : matchChips.map((c) => ({ id: c.id, label: `${abbr(c.a)} v ${abbr(c.b)}` })),
@@ -562,10 +579,8 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
   const active = activeFilters(sc, { day: (d) => hotDayLabels().find(([k]) => k === d)?.[1] ?? d, match: (id) => choices.matches.find((m) => m.id === id)?.label ?? id });
   const calm = useReducedMotion();
   const priced = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : true)), [data, teams, start]);
-  // Player markets without a scored row use the book’s quotes on the fixture.
-  const quoted = onFixture ? livePropRows(bookDoc, { a: teams![0], b: teams![1], start }, stat) : [];
   if (!isLoading && !scoring && !priced.length && !otherDay && !quoted.length) return onFixture ? <EmptyState icon={<ChartBarIcon />} title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
-  const waiting = isLoading || (scoring && !rows.length); // rows are still coming in and none of those so far is in this window: not "no rows" yet
+  const waiting = !rows.length && (isLoading || scoring); // rows are still coming in and none of those so far is in this window: not "no rows" yet
   return (
     <section aria-label="Player props" className="flex flex-col gap-stack">
       {urlState && isLoading && <DateStripSkeleton flush />}
@@ -611,14 +626,9 @@ export function HotProps({ teams, start, fmt, archive, phase, syncUrl }: { teams
         </div>
       )}
       <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={update} choices={choices} />
-      {quoted.length > 0 && (
-        <div className="flex flex-col">
-          {quoted.map((m: any) => <LiveMarketRow key={[m.player, m.stat, m.market, m.line, m.book].join("|")} m={m} sides={teams} />)}
-        </div>
-      )}
       <AnimatedHeight>
         <motion.div key={`${day}-${waiting ? "wait" : "rows"}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
-        {waiting ? <RowsSkeleton /> : !rows.length && quoted.length ? null : !rows.length ? (
+        {waiting ? <RowsSkeleton /> : !rows.length ? (
           <div className="px-inset py-stack">
             <EmptyState
               icon={<ChartBarIcon />}

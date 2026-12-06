@@ -968,3 +968,7 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 ### 2026-12-06 · Sheet chips, no Filters sheet on Props (app)
 
 `ChoiceChip` off-state is `secondary` (it vanished on the sheet's `card` surface) with one minimum width and padding; `ChoiceRow` takes a `style`. The app's Player props tab drops the Filters button, the active-filter row and the full-screen Filters sheet (`ui/screener-filters.tsx` removed): day strip, match chips and prop-type chips narrow the list, and a player or fixture page carries the detail. The site keeps its `ScreenerFilters`.
+### 2026-12-06 · Player props for live batting markets
+
+- **Components:** Web PropLines, the mobile PropRow, and the row density catalogue.
+- **Change:** Fixture Props uses its existing row layout for live Balls Faced, Boundaries and Caught quotes and for saved player lines. Player identity supplies the portrait and team flag. The same layout shows quoted decimal prices when history is unavailable.

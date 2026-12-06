@@ -204,7 +204,6 @@
       "mobile/src/ui/grid-table.tsx",
       "mobile/src/ui/live-board.tsx",
       "mobile/src/ui/match-fancy.tsx",
-      "mobile/src/ui/live-market-row.tsx",
       "mobile/src/ui/saved-inplay.tsx",
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/match-header.tsx",
@@ -1885,7 +1884,6 @@
       "site/src/components/app/chip.tsx",
       "site/src/components/app/screener-filters.tsx",
       "site/src/components/app/star.tsx",
-      "site/src/components/app/live-markets.tsx",
       "site/src/components/app/player-name.tsx",
       "site/src/components/app/live-spot.tsx",
       "site/src/components/app/portrait.tsx"

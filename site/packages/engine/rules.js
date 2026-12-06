@@ -12,6 +12,7 @@ export const RULES = [
 export const STATS = {
   runs: { label: "Runs", side: "bat", key: "r", step: 1 },
   balls: { label: "Balls faced", side: "bat", key: "b", step: 1 },
+  boundaries: { label: "Boundaries", side: "bat", key: "bd", step: 1 },
   fours: { label: "Fours", side: "bat", key: "f", step: 1 },
   sixes: { label: "Sixes", side: "bat", key: "s", step: 1 },
   wickets: { label: "Wickets", side: "bowl", key: "w", step: 1 },

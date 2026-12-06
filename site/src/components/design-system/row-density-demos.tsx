@@ -3,6 +3,9 @@
  * compact below lg, dense from lg) — never the page route.
  */
 import { ChartBarIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
+import { PropRow } from "@/components/app/hot-props";
+import { propQuoteRows } from "@cricket/engine/hot-rows.js";
+import { useDataMaybe } from "@/lib/data";
 import { MiniBars } from "@/components/app/mini-bars";
 import { LiveMarketRow } from "@/components/app/live-markets";
 import { InPlayBadge } from "@/components/app/live-spot";
@@ -75,6 +78,17 @@ function CompactPropDemo({ inPlay = false, stamp }: { inPlay?: boolean; stamp?: 
       </div>
     </li>
   );
+}
+
+/** A live batter total through the product row and its normal identity. */
+function LivePlayerTotalDemo() {
+  const data = useDataMaybe();
+  const [r] = propQuoteRows(
+    [{ pid: "3e808d3b", player: "V Kohli", team: "India", stat: "balls", line: LINE, over: PRICE, book: "Book" }],
+    { a: "India", b: "Australia", fmt: "ODI", start: "2026-12-06T08:00Z" },
+    data?.store,
+  );
+  return <PropRow r={r} soFar={null} out={false} />;
 }
 
 function ScanFancyRow({ inPlay = false, stamp }: { inPlay?: boolean; stamp?: "Hit" | "Miss" }) {
@@ -268,7 +282,7 @@ export function RowDensityDemos() {
           <div className="grid w-full max-w-[375px] gap-tight">
             <span className="label-cap text-caption text-muted-foreground">Player prop</span>
             <PhoneShell>
-              <CompactPropDemo inPlay stamp="Hit" />
+              <LivePlayerTotalDemo />
               <CompactPropDemo stamp="Miss" />
             </PhoneShell>
           </div>

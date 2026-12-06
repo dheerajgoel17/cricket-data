@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { booksOf, groupByChip, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, patchHotQuotes, prematchLines, rowLineKey, scoreLine, seedRow } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, rowLineKey, scoreLine, seedRow, unindexedLiveProps } from "@cricket/engine/hot-rows.js";
 import { buildDoc, wantedLines } from "../scripts/hot-rows.mjs";
 import { fixtureDir, loadFixture } from "./helpers.mjs";
+import { modelSide } from "@cricket/engine/props-view.js";
 import { Store } from "@cricket/engine/store.js";
 import { collectOverview, fancyInputs } from "@cricket/engine/fancy-edge.js";
 
@@ -116,4 +117,32 @@ test("a compact home sample reproduces scores after the odds change", async () =
   const full = collectOverview({ store, doc, fxInfo, ...fancyInputs(store, f) });
   assert.ok(full.length, "fixture has a priced overview");
   assert.deepEqual(collectOverview({ store: compact, doc, fxInfo, ms: card.ms, ground: card.ground, teams: [[f.a, f.a_ix], [f.b, f.b_ix]] }), full);
+});
+
+test("live batter totals retain both distinct thresholds, including a suspended under-only quote", async () => {
+  const { store, rz } = await loadFixture();
+  const upper = line({ stat: "boundaries", line: 10.5, books: [{ source: "Book", over: 2, under: null, live: true }] });
+  const lower = line({ stat: "boundaries", line: 9.5, books: [{ source: "Book", over: null, under: 2, live: true, held: true }] });
+  const lines = [upper, lower], byChip = groupByChip(lines);
+  const rows = await Promise.all(lines.map((l) => scoreLine({ store, rz, l, byChip, fixtures: [FIXTURE], now: NOW, year: "2026" })));
+  assert.deepEqual(rows.map((r) => [r.pid, r.line, r.over, r.under, r.quotes[0].live, !!r.quotes[0].held]), [
+    [KOHLI, 10.5, 2, 0, true, false], [KOHLI, 9.5, 0, 2, true, true],
+  ]);
+  assert.equal(modelSide(rows[1].l10, rows[1].prior, rows[1].over, rows[1].under).side, "under");
+  assert.deepEqual(patchHotQuotes(rows, [upper, { ...lower, books: [{ ...lower.books[0], under: 1.91 }] }], NOW).map((r) => r.under), [0, 1.91]);
+  assert.ok(rows.every((r) => r.last.some(({ v }) => v != null)), "history uses actual boundary counts");
+});
+
+test("quoted-only players use player identities and saved grades with missing history", async () => {
+  const { store } = await loadFixture();
+  const [known, unknown] = propQuoteRows([
+    { player: "V Kohli", stat: "caught", outcomes: [{ label: "Yes", price: 1.8 }, { label: "No", price: 2 }], book: "Book" },
+    { player: "Unknown Player", stat: "balls", line: 24.5, over: 1.9, result: 28, verdict: "over", book: "Book" },
+  ], FIXTURE, store, (name) => name === "V Kohli" ? { pid: KOHLI, team: "Alpha" } : null);
+  assert.equal(known.idx, store.P.id.indexOf(KOHLI));
+  assert.deepEqual([known.team, known.over, known.under, known.l10.played], ["Alpha", 1.8, 2, 0]);
+  assert.deepEqual([unknown.idx, unknown.name, unknown.stored, unknown.quotes[0].live], [-1, "Unknown Player", 28, true]);
+  const [firstQuote] = unindexedLiveProps({ lines: [line({ pid: "missing", player: "New Player", books: [{ source: "Book", under: 1.9, live: true }] })] }, FIXTURE, store);
+  const [pending] = propQuoteRows([firstQuote], FIXTURE, store);
+  assert.deepEqual([pending.idx, pending.name, pending.under, pending.quotes[0].live], [-1, "New Player", 1.9, true]);
 });
