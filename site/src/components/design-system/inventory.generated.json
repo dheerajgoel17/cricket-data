@@ -1203,7 +1203,8 @@
       "Segmented"
     ],
     "dependencies": [
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/glass.tsx"
     ]
   },
   {
