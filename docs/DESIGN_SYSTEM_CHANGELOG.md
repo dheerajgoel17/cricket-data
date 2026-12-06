@@ -942,3 +942,7 @@ A team opens on its squad, as the reference app does when you tap a team, instea
 
 `PropRow` shows "Perf pts" for the long "Player performance" stat so the result mark stays on the price line (`rowStatLabel`, `lib/stat-label.ts`). The scored rows are de-duplicated by line identity (`dedupeRows`, `lib/dedupe-rows.ts`): a repeated line shared a list key and left a blank cell under the first row. `GridTable` columns now stretch to the card when a team has few fixtures.
 
+
+### 2026-12-06 · Active-tab lens and glass segmented thumb (app)
+
+`TabBar` gets a sliding capsule behind the chosen tab (spring `settle`; clear system glass on iOS 26, a primary tint at 14% elsewhere). The `Segmented` thumb is system glass on iOS 26 and the solid thumb elsewhere. No layout change.
