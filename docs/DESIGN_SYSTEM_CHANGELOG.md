@@ -910,3 +910,7 @@ The strip's portraits (`PlayerPortrait`) have no circle or background and stand 
 ### 2026-12-01 · Tip card: lay titles, exits as their own entry
 
 `TipCard` (web and app, one wording in `engine/tip-label.js`): a lay is titled by what it bets on ("SA A to lose", not "SA A to win"; "No draw" for a draw lay). An exit or green-up the tipster posts is its own slip in the feed, same card, no new variant: title "Exit · <the pick it closed>" (or "Green-up · …"), Type "Exit", the closed size and the exit price, the tipster's own words, and a "Closed the position" strip with the units it locked in. The pick it closed keeps its Won / Lost result and adds how it was closed in the strip ("Lost · exited at 1.37"). Exit entries have status `exit`: they are never counted in the record or the units curve (the closed pick already carries the result). Shown when no status filter is on.
+
+### 2026-12-06 · Match odds graph: side switch
+
+`MarketPanel`'s match-odds graph gets the existing `PillGroup` chips (side A, side B, Both) above `MoveChart`, which is now drawn like the Tips units curve (`PnlCurve`: no axes, dashed range lines, left-to-right reveal, figures as text): a side shows its back and lay, Both shows the two sides' back. No new component or variant; a footnote says the other side is worked out from the favourite's pair.

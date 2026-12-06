@@ -43,3 +43,39 @@ export function shapeSeries(rows) {
     lambi: groups(list, "lambi_a", "lambi_b", "lambi_overs"),
   };
 }
+
+const r2 = (x) => Math.round(x * 100) / 100;
+const lc = (x) => String(x ?? "").trim().toLowerCase();
+
+/** Which side (0 or 1) a favourite label names: its abbr or name, any case; an exact match first, else a prefix that fits one side only ("nam" for Namibia). -1 when unsure. */
+export function favIndex(fav, teams) {
+  const f = lc(fav), keys = (teams || []).slice(0, 2).map((t) => [lc(t?.abbr), lc(t?.name)].filter(Boolean));
+  if (!f || keys.length !== 2) return -1;
+  const exact = keys.map((k) => k.includes(f));
+  if (exact[0] !== exact[1]) return exact[0] ? 0 : 1;
+  if (exact[0]) return -1;
+  const near = keys.map((k) => k.some((x) => x.startsWith(f) || f.startsWith(x)));
+  return near[0] !== near[1] ? (near[0] ? 0 : 1) : -1;
+}
+
+/**
+ * The match odds as each side's own back and lay. The source gives one side's pair (the favourite's); the other side follows from the exchange identity: laying a side at L is
+ * backing the other at L / (L - 1), and backing a side at B is laying the other at B / (B - 1) (no commission, no margin; two-way market). `points` are `match` points (`fav` is
+ * the label the source used at that time, so a favourite that changes sides is followed). Null when the favourite cannot be told from the two sides.
+ * `{ a: [{ t, back, lay }], b: [...] }`, the favourite's figures as read, the other's worked out (rounded to 2 places).
+ */
+export function sideSeries(points, teams) {
+  let cur = -1;
+  for (const p of points || []) if ((cur = favIndex(p.fav, teams)) >= 0) break;
+  if (cur < 0) return null;
+  const a = [], b = [];
+  for (const p of points) {
+    const i = favIndex(p.fav, teams);
+    if (i >= 0) cur = i;
+    if (!(p.back > 1 && p.lay > 1)) continue;
+    const fav = { t: p.t, back: p.back, lay: p.lay }, other = { t: p.t, back: r2(p.lay / (p.lay - 1)), lay: r2(p.back / (p.back - 1)) };
+    (cur === 0 ? a : b).push(fav);
+    (cur === 0 ? b : a).push(other);
+  }
+  return { a, b };
+}
