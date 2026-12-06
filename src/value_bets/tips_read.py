@@ -328,7 +328,7 @@ def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] 
     the next reader is asked as well, and the two are then compared. A reader that gives nothing is skipped."""
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
     photo = _photo(photo_url) if photo_url else None
-    pool_of = readers()
+    pool_of = list(readers())  # a copy: the eval hands out one shared list
     ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures)  # noqa: E731
     first = None
     while pool_of and first is None:

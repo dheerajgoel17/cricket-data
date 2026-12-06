@@ -68,7 +68,8 @@ def test_vet_drops_a_held_post_and_reports_it(monkeypatch):
 
 
 def test_the_first_reader_alone_when_its_answer_is_clear_and_the_next_only_when_not(monkeypatch):
-    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": n} for n in "abc"])
+    shared = [{"name": n} for n in "abc"]
+    monkeypatch.setattr(tips_read, "readers", lambda: shared)  # one shared list, as the eval hands out: reading must not use it up
     tips_read._STATE.update({"history": {}, "entries": {}})
     exit_ = {"intent": "exit", "closes": None, "plays": [], "note": ""}
     answers = {"a": exit_, "b": exit_, "c": exit_}
@@ -82,6 +83,7 @@ def test_the_first_reader_alone_when_its_answer_is_clear_and_the_next_only_when_
     asked.clear()
     answers.update(a=None, b=None)  # the first two give nothing: the next one that answers is used, as the only reader
     assert tips_read.read("EXITED AT 1.37 SA A", "t", rules="exit") == (exit_, None) and asked == ["a", "b", "c"]
+    assert len(shared) == 3
     answers["c"] = None
     assert tips_read.read("EXITED AT 1.37 SA A", "t", rules="exit") == (None, None)  # nobody answered: the rules decide, counted as unverified
 
