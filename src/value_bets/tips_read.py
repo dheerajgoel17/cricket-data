@@ -66,8 +66,6 @@ PROMPT = (
     "Given the earlier posts and his open entries, answer ONLY JSON: "
     '{"intent": "entry|exit|green_up|profit_shift|chatter", "closes": id of the open entry it closes or null, "side": team from today\'s list or "", "plays": [...], "note": short reason}. '
     "entry = a new bet; exit = closes an earlier entry on the same side; green_up = closes by taking the opposite side; profit_shift = a new risk-free bet staked with booked profit; "
-    "A bet on a DIFFERENT market or team than an open entry (a hedge, a second thought, \"not confident now so also ...\") is a new entry of its own and closes nothing: both bets stand and are graded separately. "
-    "Only words that close THAT entry (exit, cover, cash out, green up, book it) on the same market make it an exit or green_up. "
     "chatter = commentary, a plan, a result recap, a promotion, or saying he is NOT closing. Do not output prices, lines or stakes. "
     "For an entry, list every separate bet in the post under plays; for anything else plays is []. Each play copies WORDS FROM THE POST exactly, never your own numbers: "
     'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat, match_winner, or for a whole-match line match_total_sixes, match_total_fours, match_total_boundaries, match_total_runs, match_total_overs, match_total_dismissals, match_total_pship_balls for the highest partnership in balls), subject (the team or player as written; "" for a whole-match line), '
@@ -76,6 +74,8 @@ PROMPT = (
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
     "A line starting IMG: is the text OCR read from the image attached to the post; it can hold unrelated screen text (a phone's status bar, other markets). Use only the part that matches what the post's own words say (the market, the stake); "
     "the post's words decide the market and the stake, the IMG text can supply the line and the price. "
+    "When the post itself places a NEW bet on a DIFFERENT market or team than an open entry (a hedge, a second thought), it is an entry of its own and closes nothing: both bets stand and are graded separately. "
+    "Only words that close THAT entry (exit, cover, cash out, green up, book it) on the same market make it an exit or green_up. A recap of an old bet stays chatter. "
     'When today\'s matches are listed and the post is about a team (by any nickname or short form), put in "side" that team exactly as the list spells it; otherwise "".'
 )
 BREAKER_SECONDS = 600  # a reader that is refused (limit reached, outage) is not asked again for 10 minutes
