@@ -139,7 +139,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
         {toss && !sub && tossSub(r) ? <TruncTip text={tossSub(r)} className="text-footnote text-muted-foreground" /> : sub ? <span className="truncate text-footnote text-muted-foreground">{sub}</span> : null}
         {toss ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
       </span>
-      {voided || toss || r.outcome ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
+      {voided || toss || r.outcome || r.bare ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
       {toss ? (
         r.form?.length ? <FormChips compact results={r.form.slice(-5)} /> : <MiniBarsSlot><span className="text-caption text-muted-foreground">–</span></MiniBarsSlot>
       ) : r.outcome ? (
@@ -150,6 +150,8 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
         <MiniBarsSlot>
           <StatusLabel tone="void" surface="outline" />
         </MiniBarsSlot>
+      ) : r.bare ? (
+        <MiniBarsSlot />
       ) : (
         <MiniBars last={r.last || []} line={r.line} max={r.max} />
       )}
