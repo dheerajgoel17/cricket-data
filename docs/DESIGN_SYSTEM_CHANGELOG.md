@@ -1037,3 +1037,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - **Components:** app `FluidItem` / `useFluidScroll` (`mobile/src/ui/fluid-rail.tsx`), maths in `mobile/src/ui/fluid-carousel.ts` (tested); mounted on the Fixtures tab rail (`app/(tabs)/index.tsx`).
 - **Change:** Scrolling the card rail now eases the neighbours of the focused card (smaller, fainter, drifting slightly toward it) from the scroll position on the UI thread. The card, the holo tilt, the snap and the ordering are unchanged. Adapted from William Candillon's "Fluid" carousel (MIT, credit comment in the file). Native-exclusive.
+
+### 2026-12-06 · App: animated toolbar on the player header
+
+- **Components:** app `AnimatedToolbar` (`mobile/src/ui/animated-toolbar.tsx`, maths in `toolbar-slots.ts`, tested); `RoundButton` gains an optional `haptic` flag; `star.tsx` exports `Star` and `useSaveToggle` (the logic `StarButton` already had).
+- **Change:** The player page's two header actions, save and share, are now one toolbar. Taps are unchanged. Hold about 0.2 s and slide along it: the button under the finger grows leftwards into a labelled pill, ticks as the finger changes button, and lifting the finger on it runs its action. No new actions; the header title motion is untouched. Skipped when reduced motion is on. Adapted from Aashu Dubey's "Animated Toolbar" (`Aashu-Dubey/react-native-animation-samples`, MIT; credit comment in the file): the hold-and-scrub opening, 1.2 / 0.8 scales and title fade are his; the row layout, shared `RoundButton`, tokens and springs are ours. Native-exclusive.

@@ -10,10 +10,10 @@ import { color, state } from "@/ui/tokens";
 export const ROUND = 40;
 
 /** The app's one round icon button (back, search, account, share, close, save): a quiet filled circle with a hairline ring and its icon. Never restyle a `Press` into a circle by hand. */
-export function RoundButton({ label, onPress, children, active }: { label: string; onPress: () => void; children: ReactNode; active?: boolean }) {
+export function RoundButton({ label, onPress, children, active, haptic = true }: { label: string; onPress: () => void; children: ReactNode; active?: boolean; haptic?: boolean }) {
   const glass = useGlass();
   return (
-    <Press accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: !!active }} hitSlop={hitSlopFor(ROUND)} onPress={() => { void Haptics.selectionAsync(); onPress(); }} style={({ pressed }) => [styles.round, glass ? styles.roundGlass : styles.roundSolid, pressed && state.pressed]}>
+    <Press accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: !!active }} hitSlop={hitSlopFor(ROUND)} onPress={() => { if (haptic) void Haptics.selectionAsync(); onPress(); }} style={({ pressed }) => [styles.round, glass ? styles.roundGlass : styles.roundSolid, pressed && state.pressed]}>
       <GlassFill radius={ROUND / 2} />
       {children}
     </Press>

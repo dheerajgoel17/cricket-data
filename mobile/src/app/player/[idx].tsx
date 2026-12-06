@@ -43,7 +43,8 @@ import { PlayerPortrait } from "@/ui/player-avatar";
 import { Segmented } from "@/ui/segmented";
 import { pricedFromBooks, SideBook } from "@/ui/side-book";
 import { pushRecentPlayer } from "@/lib/saved";
-import { PropStar, StarButton } from "@/ui/star";
+import { AnimatedToolbar } from "@/ui/animated-toolbar";
+import { PropStar, Star, useSaveToggle } from "@/ui/star";
 import { TeamBadge } from "@/ui/team-badge";
 import { EntityHeroWash, PageAtmosphere, useEntityAccent } from "@/ui/page-atmosphere";
 import { color, control, font, radius, rhythm, space, type, fs, tint, t, d, dStrong, w, state, icon } from "@/ui/tokens";
@@ -154,10 +155,7 @@ export default function PlayerPage() {
         {/* merge = clear at rest; scrim goes solid when hero has scrolled past */}
         <BlurBar merge blurTarget={target} style={{ paddingTop: inset.top }}>
           <PageHeader title={s.name || "Player"} subtitle={s.side || undefined} titleStyle={headerTitleFx} subtitleStyle={headerSubFx} buttons={2} right={s.indexed ? (
-            <>
-              <StarButton idx={idx} />
-              <RoundButton label="Share" onPress={share}><Ionicons name="share-outline" size={icon.md} color={color.foreground} /></RoundButton>
-            </>
+            <PlayerActions idx={idx} onShare={share} />
           ) : undefined} />
           {s.fmts.length > 1 ? <LineTabs<string> label="Format" items={s.fmts.map(([i, f]) => [String(i), f] as [string, string])} value={String(s.fmtVal)} onChange={(v) => { setFmt(Number(v)); setLineQ(undefined); setScope(undefined); }} /> : null}
           <CapsuleTabs label="Stat" items={STAT_OPTIONS.map(([k, l]) => [k, l, !pricedSet.has(k)] as [string, string, boolean])} value={s.stat} onChange={(k) => { setStat(k); setLineQ(undefined); }} />
@@ -170,6 +168,17 @@ export default function PlayerPage() {
       </View>
       <TabFade withTabBar={false} />
     </PageAtmosphere>
+  );
+}
+
+/** The header's two actions (save, share) as one animated toolbar: tap as before, or hold and slide to open a button into its labelled pill. */
+function PlayerActions({ idx, onShare }: { idx: number; onShare: () => void }) {
+  const { on, press } = useSaveToggle(idx);
+  return (
+    <AnimatedToolbar items={[
+      { key: "save", label: on ? "Saved" : "Save", icon: <Star on={on} size={19} />, onPress: press, active: on, haptic: false },
+      { key: "share", label: "Share", icon: <Ionicons name="share-outline" size={icon.md} color={color.foreground} />, onPress: onShare },
+    ]} />
   );
 }
 
