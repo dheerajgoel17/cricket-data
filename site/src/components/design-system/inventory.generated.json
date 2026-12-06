@@ -1234,7 +1234,8 @@
       "Grabber",
       "PickerSheet",
       "Sheet",
-      "SheetBackdrop"
+      "SheetBackdrop",
+      "SheetHead"
     ],
     "dependencies": [
       "mobile/src/ui/button.tsx",

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Button } from "@/ui/button";
 import { ChoiceChip } from "@/ui/chips";
-import { Sheet } from "@/ui/sheet";
+import { Sheet, SheetHead } from "@/ui/sheet";
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Switch, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -43,12 +43,7 @@ export function ScreenerFilters({ open, onOpenChange, state, onApply, choices }:
 
   return (
     <Sheet visible={open} onClose={() => onOpenChange(false)} full>
-        <View style={styles.head}>
-          <Text style={styles.title}>Filters{active ? ` · ${active}` : ""}</Text>
-          <Press accessibilityRole="button" accessibilityLabel="Close filters" onPress={() => onOpenChange(false)} style={styles.round}>
-            <Ionicons name="close" size={icon.md} color={color.foreground} />
-          </Press>
-        </View>
+        <SheetHead title={`Filters${active ? ` · ${active}` : ""}`} onClose={() => onOpenChange(false)} style={styles.head} />
         <ScrollView style={styles.body} contentContainerStyle={{ paddingBottom: space.stack }} showsVerticalScrollIndicator={false}>
           <Accordion title="Day" value={draft.day !== DEFAULTS.day ? dayName(draft.day) : undefined} defaultOpen>
             <View style={styles.wrap}>{choices.days.map(([id, label]) => chip(draft.day === id, label, () => set({ day: id })))}</View>
@@ -131,7 +126,7 @@ export function ScreenerFilters({ open, onOpenChange, state, onApply, choices }:
 export { clearFilter };
 
 const styles = StyleSheet.create({
-  head: { height: 56, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.gutter, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.hairline },
+  head: { height: 56, paddingHorizontal: space.gutter, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.hairline },
   title: { ...type.heading, color: color.foreground },
   round: { width: control, height: control, borderRadius: control / 2, backgroundColor: color.secondary, alignItems: "center", justifyContent: "center" },
   body: { flex: 1, paddingHorizontal: space.gutter },

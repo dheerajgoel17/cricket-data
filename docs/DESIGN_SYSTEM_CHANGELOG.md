@@ -960,3 +960,7 @@ The match-odds graph shows back odds only (side A, side B or Both), the current 
 ### 2026-12-06 · Line wheel and PickerSheet (app)
 
 `LineStepper` takes `onSet`: a tap on the line opens `PickerSheet` (title, round close, content, one full-width action; same panel and drag-to-close as `FilterSheet`) with a snapping `Wheel` of lines (`lineOptions`, tested; market step 0.5 or 5). Wheel shape after the rnui catalogue's picker wheel (Enzo Manuel Mangano); built without Skia.
+
+### 2026-12-06 · Bottom sheet lock (app)
+
+`Sheet` now wears the `card` surface with continuous top corners, a hairline ring and a visible grabber; new `SheetHead` (centred title, round close) is the one head for `FilterSheet`, `PickerSheet` and the screener's full-screen sheet. Shape after the rnui catalogue's scrollable bottom sheet (Enzo Manuel Mangano).

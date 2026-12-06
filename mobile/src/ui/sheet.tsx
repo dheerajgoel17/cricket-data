@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Button } from "@/ui/button";
-import { RoundButton } from "@/ui/round-button";
+import { RoundButton, ROUND } from "@/ui/round-button";
 import { Text } from "@/ui/text";
 import type { ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
@@ -8,7 +8,7 @@ import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-g
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { shouldCloseSheet } from "@/ui/sheet-rule";
-import { color, icon, radius, space, t, tint, type } from "@/ui/tokens";
+import { color, icon, radius, space, t, tint } from "@/ui/tokens";
 
 /**
  * The invisible drag zone along the top edge of the panel (the grabber's place). It is only as tall as the panel's top padding, so it never covers a control; a full-height sheet starts with its
@@ -47,6 +47,7 @@ export function Sheet({ visible, onClose, label = "Close", full, style, children
       <GestureHandlerRootView style={StyleSheet.absoluteFill}>
         <SheetBackdrop onClose={onClose} label={label} />
         <Animated.View style={[styles.panel, full ? styles.full : styles.bottom, { paddingBottom: Math.max(insets.bottom, space.stack) }, style, lift]} accessibilityViewIsModal>
+          {full ? null : <Grabber />}
           {children}
           <GestureDetector gesture={pan}><View collapsable={false} style={full ? styles.dragZoneFull : styles.dragZone} /></GestureDetector>
         </Animated.View>
@@ -60,10 +61,7 @@ export function FilterSheet({ visible, onClose, onClear, onApply, children }: {
 }) {
   return (
     <Sheet visible={visible} onClose={onClose} label="Close filters">
-      <View style={styles.filterHead}>
-        <Text style={styles.filterTitle}>Filters</Text>
-        <RoundButton label="Close" onPress={onClose}><Ionicons name="close" size={icon.md} color={color.foreground} /></RoundButton>
-      </View>
+      <SheetHead title="Filters" onClose={onClose} />
       {children}
       <View style={styles.filterFoot}>
         <Button variant="secondary" flex={1} label="Clear" onPress={onClear} />
@@ -73,14 +71,22 @@ export function FilterSheet({ visible, onClose, onClear, onApply, children }: {
   );
 }
 
+/** The one sheet head: centred title, round close button on the right (a spacer of the same width on the left keeps the title centred). Every sheet uses it; never build a head by hand. */
+export function SheetHead({ title, onClose, style }: { title: string; onClose: () => void; style?: StyleProp<ViewStyle> }) {
+  return (
+    <View style={[styles.filterHead, style]}>
+      <View style={styles.headSide} />
+      <Text style={styles.filterTitle} numberOfLines={1}>{title}</Text>
+      <RoundButton label="Close" onPress={onClose}><Ionicons name="close" size={icon.md} color={color.foreground} /></RoundButton>
+    </View>
+  );
+}
+
 /** A short pick-one sheet (a line wheel, a list): the Filters sheet's head (title, round close), the content, one full-width action. Same panel, padding and drag-to-close as every sheet. */
 export function PickerSheet({ visible, onClose, title, action, onAction, children }: { visible: boolean; onClose: () => void; title: string; action: string; onAction: () => void; children: ReactNode }) {
   return (
     <Sheet visible={visible} onClose={onClose} label={`Close ${title.toLowerCase()}`}>
-      <View style={styles.filterHead}>
-        <Text style={styles.filterTitle}>{title}</Text>
-        <RoundButton label="Close" onPress={onClose}><Ionicons name="close" size={icon.md} color={color.foreground} /></RoundButton>
-      </View>
+      <SheetHead title={title} onClose={onClose} />
       {children}
       <View style={styles.filterFoot}><Button flex={1} label={action} onPress={onAction} /></View>
     </Sheet>
@@ -93,14 +99,15 @@ export function FilterSection({ label, children }: { label: string; children: Re
 
 const styles = StyleSheet.create({
   filterHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  filterTitle: { ...type.heading, color: color.foreground },
+  headSide: { width: ROUND },
+  filterTitle: { ...t.bodyLabel, color: color.foreground, textAlign: "center", flex: 1 },
   filterSection: { gap: space.tight },
   filterLabel: { ...t.bodyLabel, color: color.foreground },
   filterFoot: { flexDirection: "row", gap: space.snug, marginTop: space.tight },
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: color.scrim },
-  grabber: { alignSelf: "center", width: 40, height: 5, borderRadius: 3, backgroundColor: tint.white(0.25), marginBottom: space.stack },
-  panel: { position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: color.background, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, paddingHorizontal: space.gutter, paddingTop: space.stack, gap: space.snug },
-  dragZone: { position: "absolute", top: 0, left: 0, right: 0, height: space.stack },
+  grabber: { alignSelf: "center", width: 56, height: 4, borderRadius: 2, backgroundColor: tint.white(0.3), marginVertical: space.snug },
+  panel: { position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: color.card, borderCurve: "continuous", borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, borderTopWidth: StyleSheet.hairlineWidth, borderColor: color["control-ring"], paddingHorizontal: space.gutter, paddingTop: space.snug, gap: space.snug },
+  dragZone: { position: "absolute", top: 0, left: 0, right: 0, height: 32 },
   dragZoneFull: { position: "absolute", top: 0, left: 0, right: CLOSE_CLEARANCE, height: DRAG_ZONE_FULL },
   bottom: {},
   full: { top: 48, paddingHorizontal: 0, paddingTop: 0, gap: 0 },
