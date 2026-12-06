@@ -471,6 +471,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/round-button.tsx",
+      "mobile/src/ui/header-search.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
@@ -723,6 +724,20 @@
       "HScroll"
     ],
     "dependencies": []
+  },
+  {
+    "path": "mobile/src/ui/header-search.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "HeaderSearch"
+    ],
+    "dependencies": [
+      "mobile/src/ui/search-field.tsx",
+      "mobile/src/ui/press.tsx",
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/round-button.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/hot-home.tsx",

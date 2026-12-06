@@ -1,14 +1,16 @@
 import { RoundButton } from "@/ui/round-button";
-import { push } from "@/lib/nav";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { HeaderSearch } from "@/ui/header-search";
+import { easeOutExpo } from "@/ui/curves";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { Ionicons } from "@expo/vector-icons";
 import Svg, { Circle, Defs, G, LinearGradient, Rect, Stop } from "react-native-svg";
-import { color, HEADER_HEIGHT, space, type, fs, icon } from "@/ui/tokens";
+import { color, duration, HEADER_HEIGHT, space, type, fs, icon } from "@/ui/tokens";
 
 /** The Fancy.cash mark: a rounded dark tile with a green F whose top arm ends in a ball (same drawing as the site's `BrandMark`). */
 export function BrandMark({ size = 36 }: { size?: number }) {
@@ -31,26 +33,35 @@ export function BrandMark({ size = 36 }: { size?: number }) {
  * button), so its page starts straight on its content. A hairline underneath.
  */
 export function AppHeader({ title, info, action }: { title?: string; info?: ReactNode; action?: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const [bar, setBar] = useState(0);
+  const progress = useSharedValue(0);
+  const lead = useAnimatedStyle(() => ({ opacity: 1 - progress.value }));
+  const grow = () => { setOpen(true); progress.value = withTiming(1, { duration: duration.base, easing: easeOutExpo }); };
   return (
-    <View style={styles.bar}>
-      {title ? (
-        <View style={styles.titleRow}><Text style={styles.heading} numberOfLines={1}>{title}</Text>{info}</View>
-      ) : (
-        <>
-          <BrandMark />
-          <Text style={styles.word}>Fancy.cash</Text>
-        </>
-      )}
-      {action}
-      <RoundButton label="Search" onPress={() => push("/search")}>
+    <View style={styles.bar} onLayout={(e) => setBar(e.nativeEvent.layout.width)}>
+      <Animated.View style={[styles.lead, lead]}>
+        {title ? (
+          <View style={styles.titleRow}><Text style={styles.heading} numberOfLines={1}>{title}</Text>{info}</View>
+        ) : (
+          <>
+            <BrandMark />
+            <Text style={styles.word}>Fancy.cash</Text>
+          </>
+        )}
+        {action}
+      </Animated.View>
+      <RoundButton label="Search" onPress={grow}>
         <Ionicons name="search-outline" size={icon.md} color={color.foreground} />
       </RoundButton>
+      {open ? <HeaderSearch progress={progress} bar={bar} onClosed={() => setOpen(false)} /> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   bar: { height: HEADER_HEIGHT, flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.hairline },
+  lead: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.snug },
   titleRow: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.snug },
   heading: { ...type.display, fontSize: fs.display, lineHeight: 34, color: color.foreground, flexShrink: 1 },
   word: { ...type.title, color: color.foreground, flex: 1 },
