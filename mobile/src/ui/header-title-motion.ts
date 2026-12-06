@@ -13,9 +13,10 @@ const RISE = 10; // points the title travels up into place
 const clamp01 = (n: number) => { "worklet"; return n < 0 ? 0 : n > 1 ? 1 : n; };
 
 /** 0 at rest, 1 once the hero name is gone. */
-export function titleProgress(y: number, start = TITLE_START, end = TITLE_END) {
+export function titleProgress(y: number) {
   "worklet";
-  return clamp01((y - start) / (end - start));
+  // the window is read in the body, not as default parameters: a worklet's closure does not carry defaults, so they would be undefined on the UI thread
+  return clamp01((y - TITLE_START) / (TITLE_END - TITLE_START));
 }
 
 export function titleMotion(y: number) {

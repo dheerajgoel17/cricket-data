@@ -51,9 +51,11 @@ export function AppHeader({ title, info, action }: { title?: string; info?: Reac
         )}
         {action}
       </Animated.View>
-      <RoundButton label="Search" onPress={grow}>
-        <Ionicons name="search-outline" size={icon.md} color={color.foreground} />
-      </RoundButton>
+      <Animated.View style={lead} pointerEvents={open ? "none" : "auto"}>
+        <RoundButton label="Search" onPress={grow}>
+          <Ionicons name="search-outline" size={icon.md} color={color.foreground} />
+        </RoundButton>
+      </Animated.View>
       {open ? <HeaderSearch progress={progress} bar={bar} onClosed={() => setOpen(false)} /> : null}
     </View>
   );
