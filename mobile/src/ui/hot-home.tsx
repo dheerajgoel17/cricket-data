@@ -27,7 +27,7 @@ export function HotHome({ phase }: { phase: HomePhase }) {
     <View style={styles.wrap}>
       <View style={styles.pad}><Text style={styles.headTitle}>Props</Text></View>
       {loading && !block ? (
-        <Working label="Scoring today's lines…" rows={4} />
+        <Working label="Scoring today's lines…" rows={4} caption />
       ) : error && !block ? (
         <View style={styles.pad}><EmptyState title="Could not score today's lines" body="Pull to retry." /></View>
       ) : block ? (
@@ -38,10 +38,10 @@ export function HotHome({ phase }: { phase: HomePhase }) {
               ? <PropRow key={item.key} r={item.r} i={i} soFar={soFarOf(item.r)} out={outOf(item.r)} />
               : <OverviewRow key={item.key} separated={i > 0} r={item.r} onOpen={() => push(openFancy(item))} />)}
           </View>
-          {scoring ? <Working label="Scoring more lines…" /> : null}
+          {scoring ? <Working label="Scoring more lines…" caption /> : null}
         </View>
       ) : scoring ? (
-        <Working label="Scoring today's lines…" />
+        <Working label="Scoring today's lines…" caption />
       ) : (
         <View style={styles.pad}><EmptyState title={EMPTY_PHASE[phase].title} body={EMPTY_PHASE[phase].body} /></View>
       )}

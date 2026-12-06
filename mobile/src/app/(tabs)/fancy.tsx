@@ -73,7 +73,7 @@ function Fancy() {
         contentContainerStyle={{ paddingHorizontal: space.gutter, paddingBottom: inset.bottom + 24 }}
         ListEmptyComponent={
           !ready
-            ? (error ? <View style={styles.emptyPad}><ErrorState title="Could not score fancy lines" body="Something went wrong scoring the fancy lines." onRetry={refetch} /></View> : <Working label="Scoring the fancy lines…" shape="fancy" />)
+            ? (error ? <View style={styles.emptyPad}><ErrorState title="Could not score fancy lines" body="Something went wrong scoring the fancy lines." onRetry={refetch} /></View> : <Working label="Scoring the fancy lines…" shape="fancy" caption />)
             : !scored.length
               ? <View style={styles.emptyPad}><EmptyState title="No fancy lines yet" body="They open a day or two before a match, once there are past matches to score them on." /></View>
               : <View style={styles.emptyPad}><EmptyState title={day === "0" ? "No fancy lines today" : "No fancy lines for this day"} body={otherDay ? "Lines are priced on other days — pick another chip above." : "Lines usually land a day or two before the toss."} /></View>
@@ -171,4 +171,4 @@ const styles = StyleSheet.create({
   link: { ...t.footnoteLabel, color: color.primary },
 });
 
-export default lazyTab(Fancy, "Fancy");
+export default lazyTab(Fancy, "Fancy", "fancy");

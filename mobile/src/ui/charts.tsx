@@ -1,17 +1,33 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/*
+ * Scrubbing credit: the crosshair (a dashed vertical line snapped to the bar's centre, a dashed horizontal line that follows
+ * the finger with its value label, both fading in and out on the UI thread) is adapted from William Candillon's Coinbase Pro
+ * chart, wcandillon/can-it-be-done-in-react-native (MIT), reanimated-2/src/Coinbase (Chart, Label, Line, CoinbasePro).
+ * Theirs: the gesture-to-crosshair idea, the snap formula and the finger-y-to-value mapping (now in chart-scrub.ts).
+ * Ours: bars instead of candles, the O/U line, tokens, the dim-the-others effect, the readout chip, haptics, gesture
+ * handler 3 and Reanimated 4 APIs.
+ *
+ * Reworked 2026-12-06: slimmer bars, values above them, O/U pill. The group-stack and Steddy charts were reviewed for look only (no code taken).
+ *
+ * Bar morph credit: a bar that changes height glides to its new value on a critically damped spring (the settle preset), as in the
+ * Miles bar chart by Enzo Manuel Mangano (Reactiive), enzomanuelmangano/demos, custom licence (see its LICENSE.md), rnui.dev. Theirs:
+ * the spring-to-the-new-value idea (`withSpring` on the bar's progress). Ours: the bar's flat tones, hit/miss colours, grow-in, scrub dimming.
+ * Chart Counter (Thomino, rnui.dev; no licence file) was reviewed and not used: it is a JS-state number tween, and `CountUp` already does that on the UI thread.
+ */
 import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { runOnJS, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming, type SharedValue } from "react-native-reanimated";
+import Animated, { runOnJS, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
 import Svg, { Circle, Defs, Line, Pattern, Rect } from "react-native-svg";
 import { CountUp, ReText } from "@/ui/count-up";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { barState } from "@cricket/engine/windows.js";
 import { abbr, shortDate as shortDateRaw } from "@site/lib/format";
-import { color, font, space, type, fs, tint, duration, w } from "@/ui/tokens";
+import { color, font, space, type, fs, tint, duration, spring, w } from "@/ui/tokens";
 import { easeOutCubic } from "@/ui/curves";
+import { barCenter, barPct, clampTipX, formatReadout, scrubIndex, valueAtY } from "@/ui/chart-scrub";
 
 /** "06/09" as "6/9": the labels under the bars are short enough to show whole, as in the reference app. */
 const shortDate = (d: string) => String(shortDateRaw(d)).replace(/\b0(\d)/g, "$1");
@@ -75,15 +91,16 @@ export function OutcomeDonut({ slices, center, caption }: { slices: Slice[]; cen
   );
 }
 
-const COL = 30; // a bar's width when the chart scrolls sideways (more than 20 games)
+const COL = 26; // a column's width when the chart scrolls sideways (more than 20 games)
 const GAP = 4, TIP_W = 112;
+const BAR_MAX = 18, LABEL = 16, GRID = [0.5, 1]; // the slimmest-looking bar, the room above the plot for the value over the tallest bar, and where the faint rails sit (share of the axis)
 
 /**
- * Bar chart of a player's last games against a line (the site's `ChartBars`): no left y-axis ticks (web dropped them —
+ * Bar chart of a player's last games against a line (the site's `ChartBars`): slim rounded columns with the value above each, faint rails, the line a solid amber rule with its number on a pill; no left y-axis ticks (web dropped them —
  * they stole width and sat on the oldest bar). The line carries its own value; each bar its number; each column its
  * date and opponent. Bars grow from the floor on the UI thread; DNP is a hatched stub. Drag to scrub; >20 games scroll.
  */
-export function ChartBars({ entries, line, side, height = 240, onSelect }: { entries: any[]; line: number; side: string; height?: number; onSelect?: (e: any, state: string) => void }) {
+export function ChartBars({ entries, line, side, height = 176, onSelect }: { entries: any[]; line: number; side: string; height?: number; onSelect?: (e: any, state: string) => void }) {
   const vals = entries.filter((e) => e.value != null).map((e) => e.value as number);
   const top = Math.max(2, Math.ceil(Math.max(line + 0.5, ...vals, 1)));
   const wide = entries.length > 20;
@@ -98,22 +115,30 @@ export function ChartBars({ entries, line, side, height = 240, onSelect }: { ent
   const tip = useSharedValue("");
   const tipX = useSharedValue(0);
   const tipShow = useSharedValue(0);
+  const curX = useSharedValue(0); // the snapped vertical cursor
+  const curY = useSharedValue(0); // the horizontal cursor follows the finger
+  const yText = useSharedValue("");
   const n = entries.length;
-  const labels = entries.map((e) => `${e.value ?? "DNP"} · ${shortDate(e.date)}${e.tag ? ` ${e.tag}` : e.opp ? ` ${abbr(e.opp)}` : ""}`);
+  const labels = entries.map((e) => formatReadout(e.value, shortDate(e.date), e.tag ?? (e.opp ? abbr(e.opp) : null)));
   const tick = () => { void Haptics.selectionAsync(); };
   const scrub = Gesture.Pan()
     .enabled(!wide && plotW > 0)
     .activeOffsetX([-6, 6])
     .failOffsetY([-14, 14])
-    .onStart((e) => { tipShow.value = withTiming(1, { duration: duration.fast }); void e; })
+    .onStart(() => { tipShow.value = withTiming(1, { duration: duration.fast }); })
     .onUpdate((e) => {
-      const bw = (plotW - GAP * (n - 1)) / n;
-      const i = Math.max(0, Math.min(n - 1, Math.floor((e.x + GAP / 2) / (bw + GAP))));
+      const i = scrubIndex(e.x, plotW, n, GAP);
+      const cx = barCenter(i, plotW, n, GAP);
       if (i !== active.value) { active.value = i; tip.value = labels[i]; runOnJS(tick)(); }
-      tipX.value = Math.max(0, Math.min(plotW - TIP_W, i * (bw + GAP) + bw / 2 - TIP_W / 2));
+      curX.value = cx;
+      curY.value = Math.max(LABEL, Math.min(height, e.y));
+      yText.value = String(valueAtY(e.y - LABEL, height - LABEL, top));
+      tipX.value = clampTipX(cx, plotW, TIP_W);
     })
     .onFinalize(() => { active.value = -1; tipShow.value = withTiming(0, { duration: duration.base }); });
   const tipStyle = useAnimatedStyle(() => ({ opacity: tipShow.value, transform: [{ translateX: tipX.value }, { translateY: -6 * (1 - tipShow.value) }] }));
+  const vStyle = useAnimatedStyle(() => ({ opacity: tipShow.value, transform: [{ translateX: curX.value }] }));
+  const hStyle = useAnimatedStyle(() => ({ opacity: tipShow.value, transform: [{ translateY: curY.value }] }));
 
   return (
     <View style={styles.chart} accessibilityRole="image" accessibilityLabel={`Form chart, line ${line}`}>
@@ -121,18 +146,29 @@ export function ChartBars({ entries, line, side, height = 240, onSelect }: { ent
         <View style={{ flex: wide ? undefined : 1, width: wide ? entries.length * (COL + GAP) : undefined }}>
           <GestureDetector gesture={scrub}>
             <View style={{ height }} onLayout={(e) => setPlotW(Math.round(e.nativeEvent.layout.width))}>
-              {/* Dashed O/U line only — no y-axis ticks and no floating line number (app; web keeps a right-side value). */}
-              <View pointerEvents="none" style={[styles.line, { bottom: `${(Math.min(line, top) / top) * 100}%` }]} />
-              <View style={styles.bars}>
-                {entries.map((e, i) => {
-                  const s = barState(e, line, side) as string;
-                  return (
-                    <Press key={`${e.m}-${i}`} scale={1} onPress={() => onSelect?.(e, s)} accessibilityRole="button" accessibilityLabel={`${e.date} v ${e.opp}: ${e.value ?? "did not play"}`} style={[styles.slot, col]}>
-                      {e.value == null ? <HatchStub i={i} active={active} /> : <Bar i={i} active={active} pct={Math.max((Math.min(e.value, top) / top) * 100, 1.5)} tone={s === "miss" ? "miss" : s === "push" ? "push" : "hit"} text={s === "miss" ? color.foreground : color.background} value={e.value} />}
-                    </Press>
-                  );
-                })}
+              <View style={styles.plotArea}>
+                {GRID.map((g) => <View key={g} pointerEvents="none" style={[styles.grid, { bottom: `${g * 100}%` }]} />)}
+                <View style={styles.bars}>
+                  {entries.map((e, i) => {
+                    const s = barState(e, line, side) as string;
+                    return (
+                      <Press key={`${e.m}-${i}`} scale={1} onPress={() => onSelect?.(e, s)} accessibilityRole="button" accessibilityLabel={`${e.date} v ${e.opp}: ${e.value ?? "did not play"}`} style={[styles.slot, col]}>
+                        {e.value == null ? <HatchStub i={i} active={active} /> : <Bar i={i} active={active} pct={barPct(e.value, top)} tone={s === "miss" ? "miss" : s === "push" ? "push" : "hit"} value={e.value} />}
+                      </Press>
+                    );
+                  })}
+                </View>
+                {/* the O/U line: a solid amber rule across the plot with its number on a pill at the right edge */}
+                <View pointerEvents="none" style={[styles.line, { bottom: `${(Math.min(line, top) / top) * 100}%` }]}>
+                  <View style={styles.rule} />
+                  <View style={styles.linePill}><Text style={styles.linePillText}>{line}</Text></View>
+                </View>
               </View>
+              <Animated.View pointerEvents="none" style={[styles.curV, vStyle]}><Svg width={2} height="100%"><Line x1={1} y1={0} x2={1} y2="100%" stroke={tint.white(0.5)} strokeWidth={1} strokeDasharray="4 4" /></Svg></Animated.View>
+              <Animated.View pointerEvents="none" style={[styles.curH, hStyle]}>
+                <Svg width="100%" height={2}><Line x1={0} y1={1} x2="100%" y2={1} stroke={tint.white(0.35)} strokeWidth={1} strokeDasharray="4 4" /></Svg>
+                <View style={styles.curHTag}><ReText text={yText} style={styles.curHText} /></View>
+              </Animated.View>
               <Animated.View pointerEvents="none" style={[styles.tip, tipStyle]}><ReText text={tip} style={styles.tipText} /></Animated.View>
             </View>
           </GestureDetector>
@@ -149,15 +185,20 @@ export function ChartBars({ entries, line, side, height = 240, onSelect }: { ent
   );
 }
 
-/** One bar: a flat solid that grows from the floor (staggered), with its value inside; dims while a finger is on another bar. */
-function Bar({ i, pct, tone, text, value, active }: { i: number; pct: number; tone: "hit" | "miss" | "push"; text: string; value: number; active: SharedValue<number> }) {
+/** One bar: a slim flat column (rounded top) that grows from the floor (staggered) with its value above it; dims while a finger is on another bar. */
+function Bar({ i, pct, tone, value, active }: { i: number; pct: number; tone: "hit" | "miss" | "push"; value: number; active: SharedValue<number> }) {
   const g = useSharedValue(0);
   const calm = useReducedMotion();
   useEffect(() => { g.value = calm ? 1 : withDelay(Math.min(i * 14, 420), withTiming(1, { duration: duration.slow, easing: easeOutCubic })); }, [g, i, calm]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scaleY: g.value }], opacity: active.value < 0 || active.value === i ? 1 : 0.38 }));
+  const h = useSharedValue(pct); // the height share: springs to a new value when the line or the data changes
+  useEffect(() => { h.value = calm ? pct : withSpring(pct, spring.settle); }, [h, pct, calm]);
+  const style = useAnimatedStyle(() => ({ height: `${h.value}%`, opacity: active.value < 0 || active.value === i ? 1 : 0.38 }));
+  const fill = useAnimatedStyle(() => ({ transform: [{ scaleY: g.value }] }));
+  const label = useAnimatedStyle(() => ({ opacity: g.value }));
   return (
-    <Animated.View style={[styles.bar, { height: `${pct}%`, backgroundColor: TONE[tone] }, style, { transformOrigin: "bottom" } as any]}>
-      <Text style={[styles.barText, { color: text }]} numberOfLines={1}>{value}</Text>
+    <Animated.View style={[styles.bar, style]}>
+      <Animated.View style={[styles.barFill, { backgroundColor: TONE[tone] }, fill, { transformOrigin: "bottom" } as any]} />
+      <Animated.View style={[styles.barLabel, label]} pointerEvents="none"><Text style={[styles.barText, { color: tone === "miss" ? color.miss : color["muted-foreground"] }]} numberOfLines={1}>{value}</Text></Animated.View>
     </Animated.View>
   );
 }
@@ -169,7 +210,7 @@ function HatchStub({ i, active }: { i: number; active: SharedValue<number> }) {
     <Animated.View style={[styles.stub, style]}>
       <Svg width="100%" height="100%">
         <Defs><Pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><Line x1="0" y1="0" x2="0" y2="6" stroke={tint.white(0.32)} strokeWidth="2" /></Pattern></Defs>
-        <Rect width="100%" height="100%" rx="3" fill={tint.hex(color.dnp, 0.18)} /><Rect width="100%" height="100%" rx="3" fill="url(#hatch)" />
+        <Rect width="100%" height="100%" rx="4" fill={tint.hex(color.dnp, 0.18)} /><Rect width="100%" height="100%" rx="4" fill="url(#hatch)" />
       </Svg>
     </Animated.View>
   );
@@ -179,17 +220,28 @@ const styles = StyleSheet.create({
   gauge: { alignItems: "center", gap: space.hair },
   caption: { ...type.caption, color: color["muted-foreground"] },
   chart: { width: "100%" },
-  line: { position: "absolute", left: 0, right: 0, zIndex: 2, borderTopWidth: StyleSheet.hairlineWidth, borderStyle: "dashed", borderColor: tint.white(0.35) },
+  plotArea: { position: "absolute", left: 0, right: 0, top: LABEL, bottom: 0 },
+  grid: { position: "absolute", left: 0, right: 0, height: StyleSheet.hairlineWidth, backgroundColor: tint.white(0.08) },
+  line: { position: "absolute", left: 0, right: 0, height: 0, zIndex: 2, justifyContent: "center" },
+  rule: { position: "absolute", left: 0, right: 0, height: 1.5, top: -0.75, backgroundColor: tint.hex(color.amber, 0.85) },
+  linePill: { position: "absolute", right: 0, top: -9, height: 18, minWidth: 28, paddingHorizontal: 6, borderRadius: 9, backgroundColor: color.amber, alignItems: "center", justifyContent: "center" },
+  linePillText: { fontSize: fs.caption, lineHeight: 13, ...w.dataStrong, color: color.background, fontVariant: ["tabular-nums"] },
   bars: { ...StyleSheet.absoluteFill, flexDirection: "row", alignItems: "flex-end", gap: GAP },
   center: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center" },
   centerText: { fontSize: fs.body, lineHeight: 18, ...w.data, color: color.foreground, fontVariant: ["tabular-nums"], textAlign: "center" },
   tip: { position: "absolute", top: -4, left: 0, width: TIP_W, alignItems: "center", backgroundColor: tint.hex(color.popover, 0.96), borderRadius: 10, paddingVertical: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: tint.white(0.18), zIndex: 5 },
+  curV: { position: "absolute", top: 0, bottom: 0, left: -1, width: 2, zIndex: 3 },
+  curH: { position: "absolute", left: 0, right: 0, top: -1, height: 2, zIndex: 3 },
+  curHTag: { position: "absolute", right: 0, bottom: 3, backgroundColor: tint.hex(color.popover, 0.96), borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 },
+  curHText: { fontSize: fs.caption, ...w.data, color: color["muted-foreground"], fontVariant: ["tabular-nums"] },
   tipText: { fontSize: fs.callout, ...w.data, color: color.foreground, textAlign: "center", width: "100%" },
   slot: { height: "100%", justifyContent: "flex-end" },
-  stub: { height: 22, width: "100%" },
-  bar: { width: "100%", justifyContent: "flex-end", alignItems: "center", paddingBottom: 4, overflow: "hidden" },
-  barText: { fontSize: fs.callout, width: "100%", textAlign: "center", ...w.data, fontVariant: ["tabular-nums"] },
+  stub: { height: 18, width: "100%", maxWidth: BAR_MAX, alignSelf: "center" },
+  bar: { width: "100%", maxWidth: BAR_MAX, alignSelf: "center" },
+  barFill: { ...StyleSheet.absoluteFill, borderTopLeftRadius: 4, borderTopRightRadius: 4, borderBottomLeftRadius: 1, borderBottomRightRadius: 1 },
+  barLabel: { position: "absolute", bottom: "100%", left: -8, right: -8, paddingBottom: 2, alignItems: "center" },
+  barText: { fontSize: fs.caption, lineHeight: 13, textAlign: "center", ...w.dataStrong, fontVariant: ["tabular-nums"] },
   xRow: { flexDirection: "row", gap: 4, paddingTop: 6 },
   x: { alignItems: "center" },
-  xText: { width: 44, textAlign: "center", fontSize: fs.caption, lineHeight: 13, ...w.label, color: color["muted-foreground"] },
+  xText: { width: 40, textAlign: "center", fontSize: fs.caption, lineHeight: 13, ...w.label, color: color["muted-foreground"] },
 });

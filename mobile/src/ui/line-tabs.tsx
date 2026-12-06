@@ -4,7 +4,8 @@ import { StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { Press } from "@/ui/press";
-import { Text } from "@/ui/text";
+import { AnimatedText, Text } from "@/ui/text";
+import { chipTextTransition } from "@/ui/chips";
 import { color, font, space, type, spring, t } from "@/ui/tokens";
 
 /** The underline's glide: a spring with a little life in it, settled in about a third of a second. */
@@ -12,7 +13,7 @@ const GLIDE = spring.settle;
 
 /**
  * Underline tabs on a hairline (the site's `Tabs variant="line"`: Home's In play / Pre-match / Completed, a player's formats): text tabs as wide as their labels, the chosen one in
- * the accent colour, and one underline that glides to it on a spring (UI thread; its first placement, and reduce motion, are instant). A tab may carry a quieter count. `right` sits
+ * the accent colour (it cross-fades), and one underline that glides to it on a spring (UI thread; its first placement, and reduce motion, are instant). A tab may carry a quieter count. `right` sits
  * at the end of the row (Filters). Wrap is transparent so a parent canvas / `BlurBar` accent wash shows through (opaque `color.background` punched a hole in player atmosphere).
  */
 export function LineTabs<T extends string>({ items, value: valueProp, onChange: onChangeProp, label, right, flush }: { items: [id: T, label: string, count?: number | string][]; value: T; onChange: (id: T) => void; label: string; right?: ReactNode; /** No hairline under the row (it sits inside another bar that has one). */ flush?: boolean }) {
@@ -45,9 +46,9 @@ export function LineTabs<T extends string>({ items, value: valueProp, onChange: 
               onLayout={(e) => { const { x: bx, width: bw } = e.nativeEvent.layout; setBoxes((b) => (b[id]?.x === bx && b[id]?.w === bw ? b : { ...b, [id]: { x: bx, w: bw } })); }}
               style={styles.tab}
             >
-              <Text style={[styles.label, on && styles.labelOn]} numberOfLines={1}>
+              <AnimatedText style={[styles.label, on && styles.labelOn, !calm && chipTextTransition]} numberOfLines={1}>
                 {text}{count != null ? <Text style={styles.count}> {count}</Text> : null}
-              </Text>
+              </AnimatedText>
             </Press>
           );
         })}
@@ -65,7 +66,7 @@ const styles = StyleSheet.create({
   tab: { alignItems: "center", paddingTop: space.stack },
   label: { ...t.calloutLabel, color: color["muted-foreground"], paddingBottom: space.stack },
   labelOn: { color: color.primary },
-  count: { ...t.captionLabel, opacity: 0.7 },
+  count: { ...t.captionLabel, opacity: 0.7, fontVariant: ["tabular-nums"] },
   // absolute and childless, so animating its width re-lays-out nothing else
   glide: { position: "absolute", left: 0, bottom: 0, height: 2, borderRadius: 1, backgroundColor: color.primary },
   right: { marginLeft: "auto", alignSelf: "center" },

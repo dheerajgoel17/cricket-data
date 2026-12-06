@@ -16,8 +16,10 @@ import { mark, onRender, PROFILE } from "@/lib/perf";
 import { fixturesQuery, hotRowsQuery, linesQuery, liveQuery, photosQuery, watchAppState } from "@/lib/queries";
 import { logError } from "@/lib/error-log";
 import { AnimatedSplash } from "@/ui/animated-splash";
+import { BackHistoryHost } from "@/ui/back-history-menu";
 import { ErrorState } from "@/ui/empty-state";
 import { SignInSheet } from "@/ui/sign-in-sheet";
+import { ToastProvider } from "@/ui/toast";
 import { WebFrame } from "@/ui/web-frame";
 import { color, font, space } from "@/ui/tokens";
 
@@ -79,6 +81,7 @@ export default function RootLayout() {
       <QueryClientProvider client={client}>
         <AuthProvider>
           <ThemeProvider value={theme}>
+            <ToastProvider>
             <StatusBar style="light" />
             <Profiler id="stack" onRender={onRender}>
             <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.background }, animation: Platform.OS === "android" ? "ios_from_right" : "default" }}>
@@ -88,12 +91,15 @@ export default function RootLayout() {
               <Stack.Screen name="search" options={{ animation: "fade" }} />
               <Stack.Screen name="team/[idx]" />
               <Stack.Screen name="competitions" />
+              <Stack.Screen name="saved" />
               <Stack.Screen name="league/[id]" />
               <Stack.Screen name="venue/[idx]" />
               <Stack.Screen name="info/[topic]" options={{ presentation: "formSheet", sheetAllowedDetents: [0.5, 0.85], sheetInitialDetentIndex: 0, sheetGrabberVisible: true, sheetCornerRadius: 24 }} />
             </Stack>
             </Profiler>
+            <BackHistoryHost />
             <SignInSheet />
+            </ToastProvider>
           </ThemeProvider>
         </AuthProvider>
       </QueryClientProvider>

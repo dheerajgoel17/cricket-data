@@ -40,6 +40,7 @@
       "mobile/src/ui/brand.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/fixture-card.tsx",
+      "mobile/src/ui/fluid-rail.tsx",
       "mobile/src/ui/liquid-refresh.tsx",
       "mobile/src/ui/hot-home.tsx",
       "mobile/src/ui/lazy-tab.tsx",
@@ -78,16 +79,13 @@
       "mobile/src/ui/brand.tsx",
       "mobile/src/ui/date-strip.tsx",
       "mobile/src/ui/chips.tsx",
-      "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/liquid-refresh.tsx",
       "mobile/src/ui/match-chip.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/info-button.tsx",
       "mobile/src/ui/motion.tsx",
-      "mobile/src/ui/press.tsx",
       "mobile/src/ui/prop-row.tsx",
-      "mobile/src/ui/screener-filters.tsx",
-      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/round-button.tsx",
       "mobile/src/components/tab-dock-scroll.tsx"
     ]
   },
@@ -120,10 +118,21 @@
     ],
     "dependencies": [
       "mobile/src/ui/animated-splash.tsx",
+      "mobile/src/ui/back-history-menu.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/sign-in-sheet.tsx",
+      "mobile/src/ui/toast.tsx",
       "mobile/src/ui/web-frame.tsx"
     ]
+  },
+  {
+    "path": "mobile/src/app/auth/callback.tsx",
+    "platform": "native",
+    "route": true,
+    "exports": [
+      "AuthCallback"
+    ],
+    "dependencies": []
   },
   {
     "path": "mobile/src/app/competitions.tsx",
@@ -263,6 +272,7 @@
     "dependencies": [
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
+      "mobile/src/ui/stack-bars.tsx",
       "mobile/src/ui/accordion.tsx",
       "mobile/src/ui/blur-bar.tsx",
       "mobile/src/ui/book-table.tsx",
@@ -283,11 +293,32 @@
       "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/segmented.tsx",
       "mobile/src/ui/side-book.tsx",
+      "mobile/src/ui/animated-toolbar.tsx",
       "mobile/src/ui/star.tsx",
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/page-atmosphere.tsx",
       "mobile/src/ui/tab-fade.tsx",
       "mobile/src/ui/window-pills.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/app/saved.tsx",
+    "platform": "native",
+    "route": true,
+    "exports": [
+      "Saved"
+    ],
+    "dependencies": [
+      "mobile/src/ui/button.tsx",
+      "mobile/src/ui/expandable-fab.tsx",
+      "mobile/src/ui/empty-state.tsx",
+      "mobile/src/ui/motion.tsx",
+      "mobile/src/ui/page-atmosphere.tsx",
+      "mobile/src/ui/page-header.tsx",
+      "mobile/src/ui/player-avatar.tsx",
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/toast.tsx",
+      "mobile/src/ui/wallet-stack.tsx"
     ]
   },
   {
@@ -322,7 +353,7 @@
       "mobile/src/ui/data-table.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/empty-state.tsx",
-      "mobile/src/ui/grid-table.tsx",
+      "mobile/src/ui/squad-list.tsx",
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/page-header.tsx",
       "mobile/src/ui/line-tabs.tsx",
@@ -368,7 +399,10 @@
     ],
     "dependencies": [
       "mobile/src/components/tab-dock-scroll.tsx",
+      "mobile/src/ui/glass.tsx",
+      "mobile/src/ui/live-strip.tsx",
       "mobile/src/ui/press.tsx",
+      "mobile/src/ui/tab-popover.tsx",
       "mobile/src/ui/text.tsx"
     ]
   },
@@ -395,6 +429,19 @@
     ]
   },
   {
+    "path": "mobile/src/ui/account-sheet.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "AccountSheet"
+    ],
+    "dependencies": [
+      "mobile/src/ui/button.tsx",
+      "mobile/src/ui/sheet.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/animated-splash.tsx",
     "platform": "native",
     "route": false,
@@ -403,6 +450,29 @@
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/animated-toolbar.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "AnimatedToolbar"
+    ],
+    "dependencies": [
+      "mobile/src/ui/round-button.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/back-history-menu.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "BackHistoryHost"
+    ],
+    "dependencies": [
+      "mobile/src/ui/tab-popover.tsx"
     ]
   },
   {
@@ -433,7 +503,8 @@
     "route": false,
     "exports": [
       "BlurBar",
-      "BlurTargetView"
+      "BlurTargetView",
+      "ChromeScrim"
     ],
     "dependencies": []
   },
@@ -472,6 +543,8 @@
     ],
     "dependencies": [
       "mobile/src/ui/round-button.tsx",
+      "mobile/src/ui/header-search.tsx",
+      "mobile/src/ui/account-sheet.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
@@ -485,7 +558,8 @@
     ],
     "dependencies": [
       "mobile/src/ui/press.tsx",
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/loader.tsx"
     ]
   },
   {
@@ -496,7 +570,7 @@
       "CapsuleTabs"
     ],
     "dependencies": [
-      "mobile/src/ui/h-scroll.tsx",
+      "mobile/src/ui/tab-strip.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
@@ -530,7 +604,7 @@
       "FilterButton"
     ],
     "dependencies": [
-      "mobile/src/ui/h-scroll.tsx",
+      "mobile/src/ui/tab-strip.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
@@ -581,6 +655,7 @@
       "TABLE"
     ],
     "dependencies": [
+      "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
   },
@@ -609,6 +684,17 @@
     "dependencies": [
       "mobile/src/ui/button.tsx",
       "mobile/src/ui/icon-badge.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/expandable-fab.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "ExpandableFab"
+    ],
+    "dependencies": [
       "mobile/src/ui/text.tsx"
     ]
   },
@@ -643,6 +729,7 @@
       "LiveScore"
     ],
     "dependencies": [
+      "mobile/src/ui/holo-tilt-card.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/icons.tsx",
@@ -651,6 +738,26 @@
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/tick.tsx"
     ]
+  },
+  {
+    "path": "mobile/src/ui/fluid-rail.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "FluidItem"
+    ],
+    "dependencies": []
+  },
+  {
+    "path": "mobile/src/ui/glass.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "GLASS",
+      "Glass",
+      "GlassFill"
+    ],
+    "dependencies": []
   },
   {
     "path": "mobile/src/ui/grid-table.tsx",
@@ -715,6 +822,29 @@
     "dependencies": []
   },
   {
+    "path": "mobile/src/ui/header-search.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "HeaderSearch"
+    ],
+    "dependencies": [
+      "mobile/src/ui/search-field.tsx",
+      "mobile/src/ui/press.tsx",
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/round-button.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/holo-tilt-card.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "HoloTilt"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "mobile/src/ui/hot-home.tsx",
     "platform": "native",
     "route": false,
@@ -774,7 +904,9 @@
     "route": false,
     "exports": [],
     "dependencies": [
-      "mobile/src/ui/brand.tsx"
+      "mobile/src/ui/brand.tsx",
+      "mobile/src/ui/motion.tsx",
+      "mobile/src/ui/skeletons.tsx"
     ]
   },
   {
@@ -787,7 +919,9 @@
     "dependencies": [
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
-      "mobile/src/ui/icons.tsx"
+      "mobile/src/ui/icons.tsx",
+      "mobile/src/ui/sheet.tsx",
+      "mobile/src/ui/wheel.tsx"
     ]
   },
   {
@@ -799,7 +933,8 @@
     ],
     "dependencies": [
       "mobile/src/ui/press.tsx",
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/chips.tsx"
     ]
   },
   {
@@ -878,6 +1013,15 @@
     ]
   },
   {
+    "path": "mobile/src/ui/live-pulse.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "LiveDot"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "mobile/src/ui/live-spot.tsx",
     "platform": "native",
     "route": false,
@@ -888,6 +1032,27 @@
     "dependencies": [
       "mobile/src/ui/text.tsx"
     ]
+  },
+  {
+    "path": "mobile/src/ui/live-strip.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "LiveStrip"
+    ],
+    "dependencies": [
+      "mobile/src/ui/mini-player.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/loader.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "DotsLoader",
+      "Spinner"
+    ],
+    "dependencies": []
   },
   {
     "path": "mobile/src/ui/mark-rows.tsx",
@@ -915,6 +1080,15 @@
       "mobile/src/ui/segmented.tsx",
       "mobile/src/ui/chips.tsx"
     ]
+  },
+  {
+    "path": "mobile/src/ui/masked.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "Masked"
+    ],
+    "dependencies": []
   },
   {
     "path": "mobile/src/ui/match-chip.tsx",
@@ -988,13 +1162,26 @@
     "dependencies": []
   },
   {
+    "path": "mobile/src/ui/mini-player.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "MiniPlayer"
+    ],
+    "dependencies": [
+      "mobile/src/ui/glass.tsx",
+      "mobile/src/ui/live-pulse.tsx",
+      "mobile/src/ui/press.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/motion.tsx",
     "platform": "native",
     "route": false,
     "exports": [
       "Appear",
       "CardSkeleton",
-      "LiveDot",
       "Pulse",
       "Reflow",
       "Rise",
@@ -1004,6 +1191,8 @@
       "Working"
     ],
     "dependencies": [
+      "mobile/src/ui/shimmer-text.tsx",
+      "mobile/src/ui/loader.tsx",
       "mobile/src/ui/skeletons.tsx"
     ]
   },
@@ -1087,7 +1276,9 @@
       "PlayerFace",
       "PlayerPortrait"
     ],
-    "dependencies": []
+    "dependencies": [
+      "mobile/src/ui/masked.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/press.tsx",
@@ -1108,6 +1299,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/status-label.tsx",
+      "mobile/src/ui/swipe-save-row.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/mini-bars.tsx",
@@ -1152,6 +1344,7 @@
       "RoundButton"
     ],
     "dependencies": [
+      "mobile/src/ui/glass.tsx",
       "mobile/src/ui/press.tsx"
     ]
   },
@@ -1165,22 +1358,6 @@
     "dependencies": [
       "mobile/src/ui/button.tsx",
       "mobile/src/ui/fancy-row.tsx",
-      "mobile/src/ui/text.tsx"
-    ]
-  },
-  {
-    "path": "mobile/src/ui/screener-filters.tsx",
-    "platform": "native",
-    "route": false,
-    "exports": [
-      "ScreenerFilters"
-    ],
-    "dependencies": [
-      "mobile/src/ui/button.tsx",
-      "mobile/src/ui/chips.tsx",
-      "mobile/src/ui/sheet.tsx",
-      "mobile/src/ui/accordion.tsx",
-      "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx"
     ]
   },
@@ -1203,7 +1380,8 @@
       "Segmented"
     ],
     "dependencies": [
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/glass.tsx"
     ]
   },
   {
@@ -1214,12 +1392,25 @@
       "FilterSection",
       "FilterSheet",
       "Grabber",
+      "PickerSheet",
       "Sheet",
-      "SheetBackdrop"
+      "SheetBackdrop",
+      "SheetHead"
     ],
     "dependencies": [
       "mobile/src/ui/button.tsx",
       "mobile/src/ui/round-button.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/shimmer-text.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "ShimmerText"
+    ],
+    "dependencies": [
       "mobile/src/ui/text.tsx"
     ]
   },
@@ -1285,14 +1476,43 @@
     "dependencies": []
   },
   {
+    "path": "mobile/src/ui/squad-list.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "SquadList"
+    ],
+    "dependencies": [
+      "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/empty-state.tsx",
+      "mobile/src/ui/player-avatar.tsx",
+      "mobile/src/ui/press.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/stack-bars.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "StackBars"
+    ],
+    "dependencies": [
+      "mobile/src/ui/segmented.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/star.tsx",
     "platform": "native",
     "route": false,
     "exports": [
       "PropStar",
+      "Star",
       "StarButton"
     ],
     "dependencies": [
+      "mobile/src/ui/toast.tsx",
       "mobile/src/ui/press.tsx"
     ]
   },
@@ -1305,7 +1525,18 @@
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx",
-      "mobile/src/ui/motion.tsx"
+      "mobile/src/ui/live-pulse.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/swipe-save-row.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "SwipeSave"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx"
     ]
   },
   {
@@ -1316,6 +1547,32 @@
       "TabFade"
     ],
     "dependencies": []
+  },
+  {
+    "path": "mobile/src/ui/tab-popover.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "TabPopover"
+    ],
+    "dependencies": [
+      "mobile/src/ui/glass.tsx",
+      "mobile/src/ui/press.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/tab-strip.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "StripItem",
+      "TabStrip"
+    ],
+    "dependencies": [
+      "mobile/src/ui/masked.tsx",
+      "mobile/src/ui/h-scroll.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/team-badge.tsx",
@@ -1367,10 +1624,22 @@
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx",
+      "mobile/src/ui/count-up.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/source-mark.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/toast.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "ToastProvider"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx"
     ]
   },
   {
@@ -1411,6 +1680,17 @@
     ]
   },
   {
+    "path": "mobile/src/ui/wallet-stack.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "WalletStack"
+    ],
+    "dependencies": [
+      "mobile/src/ui/press.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/web-frame.tsx",
     "platform": "native",
     "route": false,
@@ -1418,6 +1698,18 @@
       "WebFrame"
     ],
     "dependencies": []
+  },
+  {
+    "path": "mobile/src/ui/wheel.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "WHEEL",
+      "Wheel"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/window-pills.tsx",
@@ -2318,6 +2610,21 @@
     "dependencies": []
   },
   {
+    "path": "site/src/components/app/squad.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "Squad"
+    ],
+    "dependencies": [
+      "site/src/components/ui/item.tsx",
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/badges.tsx",
+      "site/src/components/app/player-name.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/star.tsx",
     "platform": "web",
     "route": false,
@@ -3091,7 +3398,7 @@
       "site/src/components/app/hero-wash.tsx",
       "site/src/components/app/pill-tabs.tsx",
       "site/src/components/app/pill-group.tsx",
-      "site/src/components/app/grid.tsx",
+      "site/src/components/app/squad.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/star.tsx",
       "site/src/components/app/page.tsx",

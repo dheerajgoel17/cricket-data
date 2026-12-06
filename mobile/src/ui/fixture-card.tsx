@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useRef } from "react";
 import { mark } from "@/lib/perf";
 import { StyleSheet, View } from "react-native";
+import { HoloTilt } from "@/ui/holo-tilt-card";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { scoreLabel } from "@cricket/engine/live.js";
@@ -31,13 +33,14 @@ export function LiveScore({ s, dim, pending, live }: { s: any | null; dim?: bool
   );
 }
 
-/** The site's match card: state and format, venue; the two sides with crests and scores (or the start time); the status line, the series, and Props. */
-export function FixtureCard({ item, now, link = true }: { item: RailItem; now: number; link?: boolean }) {
+/** The site's match card (`holo` is opt-in, for the one featured live card: hold and drag to tilt it, `ui/holo-tilt-card`): state and format, venue; the two sides with crests and scores (or the start time); the status line, the series, and Props. */
+export function FixtureCard({ item, now, link = true, holo = false }: { item: RailItem; now: number; link?: boolean; holo?: boolean }) {
   mark("first-fixture-card");
+  const held = useRef(false); // set while a hold-to-tilt is in progress, so the release does not also open the match
   const f = item.fixture, m = cardModel(item, now);
   const place = city(f.venue);
-  return (
-    <Press disabled={!link || !f.id} onPress={() => openFixture(f)} accessibilityRole="link" accessibilityLabel={`${f.a} v ${f.b}`} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
+  const card = (
+    <Press disabled={!link || !f.id} onPress={() => { if (!held.current) openFixture(f); }} accessibilityRole="link" accessibilityLabel={`${f.a} v ${f.b}`} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
       <View style={styles.meta}>
         {m.session ? (
           <StatusLabel tone="session" surface="plain">{m.session}</StatusLabel>
@@ -75,6 +78,7 @@ export function FixtureCard({ item, now, link = true }: { item: RailItem; now: n
       </View>
     </Press>
   );
+  return holo ? <HoloTilt armed={held}>{card}</HoloTilt> : card;
 }
 
 const styles = StyleSheet.create({

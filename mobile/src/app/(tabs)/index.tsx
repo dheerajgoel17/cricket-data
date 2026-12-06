@@ -1,15 +1,18 @@
 import { memo, Profiler, useEffect, useMemo, useState } from "react";
 import { mark, onRender } from "@/lib/perf";
-import { FlatList, Platform, StyleSheet, useWindowDimensions, View } from "react-native";
+import Animated from "react-native-reanimated";
+import { Platform, StyleSheet, useWindowDimensions, View } from "react-native";
 import { layoutWidth } from "@/lib/fit";
 import type { HomePhase } from "@site/lib/home-phase";
 import { EMPTY_PHASE, phaseView, type RailItem } from "@/lib/rail";
+import { subscribeQuick, takeQuick, type QuickIntent } from "@/lib/quick-actions";
 import { useLater } from "@/lib/use-later";
 import { useNow } from "@/lib/use-now";
 import { useRail } from "@/lib/use-rail";
 import { AppHeader } from "@/ui/brand";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { FixtureCard } from "@/ui/fixture-card";
+import { FluidItem, useFluidScroll } from "@/ui/fluid-rail";
 import { LiquidScroll } from "@/ui/liquid-refresh";
 import { HotHome, HotHomeSkeleton } from "@/ui/hot-home";
 import { useScreenInsets } from "@/ui/insets";
@@ -30,12 +33,20 @@ const RAIL_MIN_H = 168;
 function Fixtures() {
   const onDockScroll = useTabDockScroll();
   mark("render:Fixtures");
+  const fluid = useFluidScroll();
   const { ready: railReady, settled, liveKnown, items, error, refetch } = useRail();
   const ready = railReady && settled; // wait for the live feed: which phase opens depends on what is in play
   const pull = () => { void refetch(); };
   const inset = useScreenInsets();
   const width = layoutWidth(useWindowDimensions().width, Platform.OS);
   const [asked, setAsked] = useState<HomePhase>();
+  // a long-press quick action on the Fixtures tab (components/tab-bar.tsx) picks the phase, as a tap on the phase bar would
+  useEffect(() => {
+    const apply = (i: QuickIntent) => { if (i.kind === "phase") setAsked(i.phase); };
+    const first = takeQuick("index");
+    if (first) apply(first);
+    return subscribeQuick("index", apply);
+  }, []);
   const [railH, setRailH] = useState(0);
   // the rail paints first; the props block (the tape, the chips, the rows) mounts after it as a transition, in slices
   const propsReady = useLater(ready);
@@ -72,8 +83,10 @@ function Fixtures() {
           ) : shown.length === 0 ? (
             <View style={styles.emptyPad}><EmptyState title={EMPTY_PHASE[phase].title} body={EMPTY_PHASE[phase].body} /></View>
           ) : (
-            <FlatList<RailItem>
+            <Animated.FlatList<RailItem>
               key={phase}
+              onScroll={fluid.onScroll}
+              scrollEventThrottle={16}
               horizontal
               data={shown}
               keyExtractor={(i) => `${i.fixture.id}${i.fixture.a}${i.fixture.b}`}
@@ -83,6 +96,7 @@ function Fixtures() {
                   on={Date.now() - born < 900}
                   style={{ width: cardW, minHeight: railH || undefined, alignSelf: "flex-start" }}
                 >
+                  <FluidItem x={fluid.x} index={index} step={cardW + gap}>
                   <View
                     style={styles.cell}
                     onLayout={(e) => {
@@ -90,8 +104,9 @@ function Fixtures() {
                       if (h > railH) setRailH((prev) => Math.max(prev, h));
                     }}
                   >
-                    <RailCard item={item} />
+                    <RailCard item={item} holo={phase === "live" && index === 0} />
                   </View>
+                  </FluidItem>
                 </Rise>
               )}
               ItemSeparatorComponent={() => <View style={{ width: gap }} />}
@@ -117,10 +132,10 @@ function Fixtures() {
 }
 
 /** One rail card with its own clock. Memoized on its item: the rail re-renders its cells when the band's height is measured and on every poll, and a card whose match did not move stays as it is. */
-const RailCard = memo(function RailCard({ item }: { item: RailItem }) {
+const RailCard = memo(function RailCard({ item, holo }: { item: RailItem; holo: boolean }) {
   const stumps = /stumps|close of (?:play|day)|end of (?:the )?day/i.test(String(item.live?.summary || item.live?.session || ""));
   const now = useNow(stumps ? 1000 : 30_000);
-  return <FixtureCard item={item} now={now} />;
+  return <FixtureCard item={item} now={now} holo={holo} />;
 });
 
 export default keptTab(Fixtures);

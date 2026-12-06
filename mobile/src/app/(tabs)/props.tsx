@@ -1,23 +1,21 @@
 import { mark } from "@/lib/perf";
 import { lazyTab } from "@/ui/lazy-tab";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { subscribeQuick, takeQuick, type QuickIntent } from "@/lib/quick-actions";
 import { Platform, StyleSheet, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useQueryClient } from "@tanstack/react-query";
-import { Ionicons } from "@expo/vector-icons";
-import { hotDayCells, hotDayLabels, matchChipId } from "@site/lib/hot-lines";
-import { abbr } from "@site/lib/format";
+import { hotDayCells, matchChipId } from "@site/lib/hot-lines";
 import {
-  DEFAULTS, WIN_LABEL, activeFilters, clearFilter, enoughHistory, narrow, options, order, type Screener,
+  DEFAULTS, enoughHistory, narrow, order, type Screener,
 } from "@site/lib/screener";
 import { MAX_ROWS } from "@/lib/hot";
 import { useHotView } from "@/lib/use-hot";
 import { AppHeader } from "@/ui/brand";
 import { STATS } from "@cricket/engine/rules.js";
 import { DateStrip } from "@/ui/date-strip";
-import { Chips, ActiveChip, FilterButton, ChipsEdge, filterBar } from "@/ui/chips";
-import { HScroll } from "@/ui/h-scroll";
+import { Chips } from "@/ui/chips";
 import { makeStabilizer } from "@/lib/stable-rows";
 import { useLiquidList } from "@/ui/liquid-refresh";
 import { MatchChips } from "@/ui/match-chip";
@@ -25,26 +23,29 @@ import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { InfoButton } from "@/ui/info-button";
 import { useScreenInsets } from "@/ui/insets";
 import { Working } from "@/ui/motion";
-import { Press } from "@/ui/press";
 import { PropRow } from "@/ui/prop-row";
-import { ScreenerFilters } from "@/ui/screener-filters";
-import { Text } from "@/ui/text";
-import { color, control, font, radius, space, tint, type, t } from "@/ui/tokens";
+import { color, icon, space } from "@/ui/tokens";
+import { Ionicons } from "@expo/vector-icons";
+import { RoundButton } from "@/ui/round-button";
+import { push } from "@/lib/nav";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
-import { hitSlopFor } from "@/ui/platform";
 
-const WINS = Object.entries(WIN_LABEL) as [string, string][];
 const NEED: Record<string, number> = { l5: 3, l10: 5, season: 5, h2h: 3, ven: 3 };
 
-/** Player props: day's lines with screener filters (site Props / ScreenerFilters). */
+/** Player props: the day's lines, narrowed by the day strip, match chips and prop-type chips (no filter sheet: a player or fixture page carries the detail). */
 function PlayerProps() {
   const onDockScroll = useTabDockScroll();
   mark("render:PlayerProps");
   const inset = useScreenInsets();
   const [sc, setSc] = useState<Screener>({ ...DEFAULTS });
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  // a long-press quick action on the Player props tab (components/tab-bar.tsx) picks the day, as a tap on the date strip would
+  useEffect(() => {
+    const apply = (i: QuickIntent) => { if (i.kind === "day") setSc((s) => ({ ...s, day: i.day, match: "all" })); };
+    const first = takeQuick("props");
+    if (first) apply(first);
+    return subscribeQuick("props", apply);
+  }, []);
   const dateCells = useMemo(() => hotDayCells(), []);
-  const days = useMemo(() => (hotDayLabels() as [string, string][]).map(([id, label]) => [id, label] as [string, string]), []);
   const { rows: raw, isLoading, scoring, error, otherDay, soFarOf, outOf, matchOf, refetch } = useHotViewWithRefetch(Number(sc.day), sc.inns === "all" ? undefined : sc.inns);
   // a score tick gives `outOf` a new identity every 3 s while a match is on; rows keep their identity unless their own `live` / `out` changed, so the memos below and each PropRow stay put
   const stabilize = useMemo(() => makeStabilizer<any, { live: boolean; out: boolean }>(), []);
@@ -79,38 +80,18 @@ function PlayerProps() {
     .filter((r) => r.day === Number(sc.day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)
       && (sc.stat === "all" || r.stat === sc.stat) && enoughHistory(r, sc.win, NEED[sc.win] ?? 5)), [dayRows, sc.day, sc.stat, sc.win, pick]);
   const shown = useMemo(() => order(narrow(scored as any, { ...sc, match: pick }), { ...sc, match: pick }).slice(0, MAX_ROWS), [scored, sc, pick]);
-  const choices = useMemo(() => ({
-    days, matches: matchChips.map((c) => ({ id: c.id, label: `${abbr(c.a)} v ${abbr(c.b)}` })),
-    teams: options(dayRows as any, "team"), formats: options(dayRows as any, "fmt"), comps: options(dayRows as any, "comp"),
-    winLabel: Object.fromEntries(WINS),
-  }), [days, matchChips, dayRows]);
-  const active = useMemo(() => activeFilters({ ...sc, match: pick }, {
-    day: (d) => days.find(([k]) => k === d)?.[1] ?? d,
-    match: (id) => choices.matches.find((m) => m.id === id)?.label ?? id,
-  }), [sc, pick, days, choices.matches]);
   const Scroller = useLiquidList(refetch);
   // Filters scroll with the list (ListHeader) — pinning the full chip stack outside FlashList eats the phone viewport.
   const header = (
     <View>
       <DateStrip cells={dateCells} value={sc.day} onChange={(day) => setSc((s) => ({ ...s, day, match: "all" }))} />
       {matchChips.length ? <MatchChips all items={matchChips} tags={matchTags} value={pick} onChange={(match) => setSc((s) => ({ ...s, match }))} /> : null}
-      <View style={filterBar.row}>
-        <ChipsEdge><Chips flush items={statTabs} value={statTabs.some(([k]) => k === sc.stat) ? sc.stat : "all"} onChange={(stat) => setSc((s) => ({ ...s, stat }))} /></ChipsEdge>
-        <FilterButton count={active.length} onPress={() => setFiltersOpen(true)} />
-      </View>
-      {active.length ? (
-        <HScroll contentContainerStyle={filterBar.active} accessibilityLabel="Active filters">
-          {active.map((f) => (
-            <ActiveChip key={f.key} label={`${f.label} ${f.value}`} onClear={() => setSc((s) => clearFilter(s, f.key))} />
-          ))}
-          <Press accessibilityRole="button" onPress={() => setSc({ ...DEFAULTS })}><Text style={filterBar.clear}>Clear all</Text></Press>
-        </HScroll>
-      ) : null}
+      <Chips items={statTabs} value={statTabs.some(([k]) => k === sc.stat) ? sc.stat : "all"} onChange={(stat) => setSc((s) => ({ ...s, stat }))} />
     </View>
   );
   return (
     <View style={[styles.root, { paddingTop: inset.top }]}>
-      <AppHeader title="Player props" info={<InfoButton topic="player-props" />} />
+      <AppHeader title="Player props" info={<InfoButton topic="player-props" />} action={<RoundButton label="Saved lines" onPress={() => push("/saved")}><Ionicons name="star-outline" size={icon.md} color={color.foreground} /></RoundButton>} />
       <FlashList
         onScroll={onDockScroll}
         scrollEventThrottle={16}
@@ -120,21 +101,18 @@ function PlayerProps() {
         renderItem={({ item, index }: { item: any; index: number }) => <PropRow r={item} i={index} soFar={soFarOf(item)} out={outOf(item)} bars={sc.bars} />}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          isLoading || (scoring && !shown.length) ? <Working label="Scoring the day's lines…" rows={5} />
+          isLoading || (scoring && !shown.length) ? <Working label="Scoring the day's lines…" rows={5} caption />
             : error ? <View style={styles.emptyPad}><ErrorState title="Could not score the lines" body="Something went wrong scoring today's lines." onRetry={() => void refetch()} /></View>
             : (
               <View style={styles.emptyPad}>
                 <EmptyState
-                  title={active.length ? "No props match these filters" : sc.day === "0" ? "No props priced today" : "No props for this day"}
-                  body={active.length
-                    ? "Clear a filter to see the rest of the day's lines."
-                    : otherDay ? `${otherDay} lines are priced on other days — pick another chip above.` : "Lines usually land a few hours before the toss."}
-                  action={active.length ? <Press accessibilityRole="button" accessibilityLabel="Clear filters" hitSlop={hitSlopFor(80, 20)} onPress={() => setSc({ ...DEFAULTS })}><Text style={styles.link}>Clear filters</Text></Press> : undefined}
+                  title={sc.day === "0" ? "No props priced today" : "No props for this day"}
+                  body={otherDay ? `${otherDay} lines are priced on other days — pick another chip above.` : "Lines usually land a few hours before the toss."}
                 />
               </View>
             )
         }
-        ListFooterComponent={scoring && shown.length ? <Working label="Scoring more lines…" rows={2} /> : null}
+        ListFooterComponent={scoring && shown.length ? <Working label="Scoring more lines…" rows={2} caption /> : null}
         contentContainerStyle={{ paddingBottom: inset.bottom + 24 }}
         showsVerticalScrollIndicator={false}
         drawDistance={Platform.OS === "android" ? 280 : 480}
@@ -142,7 +120,6 @@ function PlayerProps() {
         maintainVisibleContentPosition={{ disabled: true }}
         renderScrollComponent={Scroller}
       />
-      <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={{ ...sc, match: pick }} onApply={setSc} choices={choices} />
     </View>
   );
 }
@@ -162,7 +139,6 @@ function useHotViewWithRefetch(day: number, innings?: "first" | "second") {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: color.background },
   emptyPad: { paddingVertical: space.stack, paddingHorizontal: space.gutter },
-  link: { ...t.calloutLabel, color: color.primary },
 });
 
-export default lazyTab(PlayerProps, "Player props");
+export default lazyTab(PlayerProps, "Player props", "rows");

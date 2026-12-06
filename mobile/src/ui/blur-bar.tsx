@@ -1,8 +1,8 @@
-import { color, tint, duration } from "@/ui/tokens";
+import { color, duration } from "@/ui/tokens";
+import { chromeProgress, titleMotion } from "@/ui/header-title-motion";
 import type { ComponentRef, ReactNode, RefObject } from "react";
-import { View, type StyleProp, type ViewStyle } from "react-native";
-import {
-  interpolateColor,
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import Animated, {
   useAnimatedScrollHandler,
   useAnimatedStyle,
   useSharedValue,
@@ -14,11 +14,11 @@ import {
 export const BlurTargetView = View;
 export type BlurTarget = RefObject<ComponentRef<typeof View> | null>;
 
-const SOLID = color["chrome-solid"], CLEAR = tint.hex(color.background, 0);
+const SOLID = color.background; // fully opaque: `chrome-solid` is 97% and let the content show through
 
 /**
  * Sticky page chrome. With `merge` (or legacy `accent`): clear at rest so the elevated canvas / hero wash shows through —
- * pair with `useChromeScrim` so the bar goes solid elevated once content scrolls under it. Without merge: solid elevated tint
+ * pair with `ChromeScrim` so the bar goes solid elevated once content scrolls under it. Without merge: solid elevated tint
  * on every platform (no blur / liquid glass).
  */
 export function BlurBar({
@@ -32,7 +32,7 @@ export function BlurBar({
   blurTarget?: BlurTarget | null;
   /** @deprecated Prefer `merge` — any truthy value still clears the bar for entity pages. */
   accent?: string | null;
-  /** Clear chrome at rest; caller fades in solid elevated via `useChromeScrim`. */
+  /** Clear chrome at rest; caller fades in the opaque bar with `ChromeScrim`. */
   merge?: boolean;
 }) {
   if (merge || accent) return <View style={style}>{children}</View>;
@@ -40,16 +40,28 @@ export function BlurBar({
 }
 
 /**
- * Solid elevated scrim for sticky merge chrome. Worklet-safe (`interpolateColor` — never call `tint.hex` here).
- * `threshold` is usually measured hero height (player) or bar height (fixture); opaque once `y` reaches it.
+ * The sticky bar's surface behind `BlurBar merge`: place it first inside the absolutely positioned bar. Opaque once `y` passes `CHROME_RANGE` (UI thread, one progress value),
+ * with a hairline along the bottom fading in on the same progress. No blur on any platform.
  */
-export function useChromeScrim(y: SharedValue<number>, threshold: SharedValue<number>) {
-  return useAnimatedStyle(() => {
-    const t = Math.max(48, threshold.value);
-    return {
-      backgroundColor: interpolateColor(y.value, [t * 0.35, t], [CLEAR, SOLID]),
-    };
-  });
+export function ChromeScrim({ y }: { y: SharedValue<number> }) {
+  const fill = useAnimatedStyle(() => ({ opacity: chromeProgress(y.value) }));
+  return (
+    <>
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: SOLID }, fill]} />
+      <Animated.View pointerEvents="none" style={[styles.line, fill]} />
+    </>
+  );
+}
+const styles = StyleSheet.create({ line: { position: "absolute", left: 0, right: 0, bottom: 0, height: StyleSheet.hairlineWidth, backgroundColor: color.hairline } });
+
+/** A header title that rises, scales up and fades in as the hero name below scrolls away, so the name is never doubled at the top of a page (player, team). Numbers: `header-title-motion.ts`. */
+export function useHeaderTitleFx(y: SharedValue<number>) {
+  return useAnimatedStyle(() => titleMotion(y.value).title);
+}
+
+/** The subtitle under that title: the same window, smaller and trailing it. */
+export function useHeaderSubFx(y: SharedValue<number>) {
+  return useAnimatedStyle(() => titleMotion(y.value).sub);
 }
 
 /**

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/ui/button";
 import { Grabber, SheetBackdrop } from "@/ui/sheet";
-import { KeyboardAvoidingView, Modal, Platform, StyleSheet, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Modal, StyleSheet, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@/lib/auth";
@@ -18,7 +18,7 @@ export function SignInSheet() {
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"email" | "google" | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [googleOn, setGoogleOn] = useState(false);
 
@@ -31,16 +31,16 @@ export function SignInSheet() {
 
   const submit = async () => {
     if (!email.trim() || password.length < 6) { setErr("Use a valid email and a password of at least 6 characters."); return; }
-    setBusy(true); setErr(null);
+    setBusy("email"); setErr(null);
     const r = mode === "in" ? await signInWithPassword(email, password) : await signUp(email, password);
-    setBusy(false);
+    setBusy(null);
     if (r.error) setErr(r.error);
   };
 
   const google = async () => {
-    setBusy(true); setErr(null);
+    setBusy("google"); setErr(null);
     const r = await signInWithGoogle();
-    setBusy(false);
+    setBusy(null);
     if (r.error) setErr(r.error);
   };
 
@@ -48,7 +48,7 @@ export function SignInSheet() {
     <Modal visible={signInOpen} animationType="slide" transparent statusBarTranslucent navigationBarTranslucent onRequestClose={closeSignIn}>
       <View style={styles.root}>
         <SheetBackdrop onClose={closeSignIn} />
-        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.sheetWrap} pointerEvents="box-none">
+        <KeyboardAvoidingView behavior="padding" style={styles.sheetWrap} pointerEvents="box-none">
           <View style={[styles.card, { paddingBottom: Math.max(insets.bottom, space.stack) }]} accessibilityViewIsModal>
             <Grabber style={styles.grabber} />
             <Press accessibilityRole="button" accessibilityLabel="Close" onPress={closeSignIn} style={styles.close} hitSlop={10}>
@@ -67,7 +67,7 @@ export function SignInSheet() {
               <View style={styles.body}>
                 {googleOn ? (
                   <>
-                    <Button variant="secondary" disabled={busy} icon={<Ionicons name="logo-google" size={icon.md} color={color.foreground} />} label="Continue with Google" onPress={google} />
+                    <Button variant="secondary" disabled={busy === "email"} busy={busy === "google"} icon={<Ionicons name="logo-google" size={icon.md} color={color.foreground} />} label="Continue with Google" onPress={google} />
                     <View style={styles.orRow} accessibilityElementsHidden>
                       <View style={styles.rule} />
                       <Text style={styles.or}>or</Text>
@@ -100,7 +100,7 @@ export function SignInSheet() {
                 />
                 {err ? <Text style={styles.err}>{err}</Text> : null}
 
-                <Button disabled={busy} label={mode === "in" ? "Sign in with email" : "Create account"} onPress={submit} style={styles.submitGap} />
+                <Button disabled={busy === "google"} busy={busy === "email"} label={mode === "in" ? "Sign in with email" : "Create account"} onPress={submit} style={styles.submitGap} />
 
                 <Press accessibilityRole="button" accessibilityLabel={mode === "in" ? "Create an account" : "Sign in instead"} onPress={() => { setMode((m) => (m === "in" ? "up" : "in")); setErr(null); }} style={styles.switchRow}>
                   <Text style={styles.switchMuted}>

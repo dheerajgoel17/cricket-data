@@ -15,6 +15,44 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-06 — App TabBar: strip ↔ icon scale morph (adapted from Ritesh's Expandable Bottom Tabs)
+- **Path:** `mobile/src/components/tab-bar.tsx`, `mobile/src/ui/tab-morph.ts` (+ test)
+- **Change:** when the dock folds into its icon (and back) the tab strip now shrinks to 0.55 and the icon grows from 0.5, both anchored at the left edge, with the existing half-and-half crossfade, so the strip reads as collapsing into the icon. The bar's shape, position, tab count, swipe-to-switch, haptics, lens and the long-press quick-action popover are unchanged. Credit comment in both files: the strip/icon scale-and-crossfade idea is Ritesh's (rit3zh/expandable-bottom-tabs, via rnui.dev; the repo's LICENSE file is an unedited template, so treated as no clear licence); his blur pulse, native tab strip and accessory segments are not used. The existing bar already matched the rest of the motion (surface morph, sliding lens).
+- **Callers:** app `TabBar` only (Android and iOS). The site's `IosTabBar` is unchanged.
+
+### 2026-12-06 — App Accordion: spring reveal (adapted from Candillon's Accordion)
+- **Path:** `mobile/src/ui/accordion.tsx`, `mobile/src/ui/accordion-motion.ts` (+ test)
+- **Change:** the body springs open (`spring.settle`) and eases shut from one progress value; the measured height is scaled by it (clamped, so an overshoot never leaves a gap), the content fades in over the first half, the chevron turns with the spring, and reduce motion snaps. Credit comment in the file: the single-progress spring/timing reveal is William Candillon's (wcandillon/can-it-be-done-in-react-native, MIT, via rnui.dev); headers, variants, controlled mode and haptics are ours. The player page's "Matchup history" block now sits in a flush Accordion, closed, so the first screen is shorter; content unchanged.
+- **Callers:** every app `Accordion` (player Filters / splits, fixture Scorecard). The site's accordion is unchanged.
+
+### 2026-12-06 · App: live strip expands into a panel of live matches
+
+- **Components:** app `MiniPlayer` (`mobile/src/ui/mini-player.tsx`), maths in `mobile/src/ui/mini-player-math.ts` (tested); `LiveStrip` now renders it; model `liveStripList` in `mobile/src/lib/live-strip.ts` (`liveStrip` unchanged).
+- **Change:** Tapping the live pill morphs it (one shared progress value: width, height, corner radius, cross-fade) into a compact panel listing every match in play with both scores; a row opens the fixture, a drag down (follows the finger, snaps at 0.8 or on a fast fling) or a tap outside folds it back. Data source, hide rules and in-play-first order are unchanged; the panel sits above the docked tab bar. Adapted from Enzo Manuel Mangano's Expandable Mini Player (github.com/enzomanuelmangano/demos, `.legacy`, credit comment in the file; custom licence, to be reviewed): the morph and gesture pair are his, the panel content, tokens, `spring.settle`, glass/card surface and reduced motion are ours. Native-exclusive.
+### 2026-12-06 — App ChartBars crosshair scrub (adapted from Candillon's Coinbase Pro chart)
+- **Path:** `mobile/src/ui/charts.tsx`, `mobile/src/ui/chart-scrub.ts` (+ test)
+- **Change:** Dragging across the player's history chart now draws a dashed vertical cursor snapped to the bar under the finger and a dashed horizontal cursor that follows the finger with its axis value, beside the existing readout chip, dimming and haptic tick. The bars and the over/under line are unchanged. Pure maths (nearest bar, bar centre, tip clamp, finger y to value, readout text) is in `chart-scrub.ts`. Adapted from William Candillon's Coinbase Pro chart (`wcandillon/can-it-be-done-in-react-native`, MIT, `reanimated-2/src/Coinbase`); credit comment in both files.
+- **Callers:** app player page (`player/[idx].tsx`). The site's `ChartBars` is unchanged.
+
+### 2026-12-06 — Units curve: drag to read (app)
+- **Path:** `mobile/src/ui/tip-card.tsx` (`PnlCurve`), `mobile/src/lib/curve.ts` (new, tested).
+- **Change:** the Tips units curve follows a finger: a dot snaps to the nearest settled tip and a label reads the running units there (the same label look as the form chart's scrub tip, a light tick as the point changes, UI thread only). Same curve, colours, dashed zero line and size at rest. Vertical scrolling still wins.
+- **Callers:** `TipsHero`. The web twin keeps its static curve.
+
+### 2026-12-06 — Toast (app)
+- **Path:** `mobile/src/ui/toast.tsx` (new), `mobile/src/lib/toast-store.ts` (new, tested), `mobile/src/app/_layout.tsx`, `mobile/src/ui/star.tsx`.
+- **Change:** one transient message for the app: `showToast("Saved")` from anywhere, drawn by `ToastHost` mounted once in the root layout. It sits above the dock on `surface.card`, uses the tokens' space, type and motion durations, is a polite live region, shows one message at a time (newest wins) and clears after 2.2 s. First callers: the player / team / line stars ("Saved", "Removed").
+- **Callers:** `StarButton`, `PropStar`. No catalogue variant; the web has no twin.
+
+### 2026-12-06 — Sheet: drag down to close (app)
+- **Path:** `mobile/src/ui/sheet.tsx`, `mobile/src/ui/sheet-rule.ts` (new, pure rule + test).
+- **Change:** the one `Sheet` follows a downward drag on an invisible 32 pt zone along its top edge and closes on a pull past 96 pt or a quick downward flick, otherwise it springs back. No visual change: same panel, radius, backdrop and slide-in; the content below the zone keeps its own scrolling. Every sheet (filters, More, pickers, sign-in) gets it with no caller change.
+
+### 2026-12-06 — Glass surface (iOS 26) for the dock and round buttons
+- **Path:** `mobile/src/ui/glass.tsx` (new), `mobile/src/components/tab-bar.tsx`, `mobile/src/ui/round-button.tsx`, `mobile/package.json` (`expo-glass-effect`).
+- **Change:** `Glass`, `GlassFill` and `useGlass` draw the system's Liquid Glass on iOS 26 through `expo-glass-effect` (the OS compositor, no JS or GPU cost of ours). The floating dock surface morphs as a glass pill and `RoundButton` takes a glass fill. Android, iOS before 26, a build without the native module and the Reduce Transparency setting keep the existing solid tinted surface. The module is required in a `try`, so an over-the-air update cannot crash an older binary. A test fails if any other file imports `expo-glass-effect`.
+- **Callers:** every screen's tab dock and every `RoundButton` (back, search, account, share, close, save). No catalogue variant added; the web has no twin.
+
 ### 2026-12-06 — MarketPanel (OddsStrip, MoveChart)
 - **Path:** `site/src/components/app/market-panel.tsx`
 - **Change:** New fixture-page section below the scoreboard: `OddsStrip` (the favourite's back / lay and the session / run line with their overs, as the source writes them) and two separate `MoveChart` step graphs, match odds and line movement (a `PillTabs` row picks the session or run line by its overs). Data: `/api/market` over the append-only `market_log`. Catalogue entry "MarketPanel".
@@ -915,30 +953,177 @@ The strip's portraits (`PlayerPortrait`) have no circle or background and stand 
 
 `MarketPanel`'s match-odds graph gets the existing `PillGroup` chips (side A, side B, Both) above `MoveChart`, which is now drawn like the Tips units curve (`PnlCurve`: no axes, dashed range lines, left-to-right reveal, figures as text): a side shows its back and lay, Both shows the two sides' back. No new component or variant; a footnote says the other side is worked out from the favourite's pair.
 
+### 2026-12-06 · Team page: Squad
+
+A team opens on its squad, as the reference app does when you tap a team, instead of the player-grid table: All / Bat / Bowl / AR chips with counts, then the team's regulars of the format (its last ten fixtures, most appearances first) with the role from the profiles table. One definition for both: `engine/squad.js` (`squadPlayers`, `squadRows`, `squadCounts`, `filterSquad`, tested in `site/tests/squad.test.mjs`); the site's `Squad` (`components/app/squad.tsx`) and the app's `SquadList` (`ui/squad-list.tsx`) are twins. The format chips list only the formats the team has played and are left out when there is one; the section tabs come before them on both platforms, the hero's sub line says "Men's cricket · N matches", and on the app the bar's title fades in once the hero has scrolled away (`useHeaderTitleFx`, shared with the player page) so the name is never doubled. The grid's own table (`GridTable`) is unchanged where it is still used (fixture, trends).
+
+### 2026-12-06 · Player props row fixes (app)
+
+`PropRow` shows "Perf pts" for the long "Player performance" stat so the result mark stays on the price line (`rowStatLabel`, `lib/stat-label.ts`). The scored rows are de-duplicated by line identity (`dedupeRows`, `lib/dedupe-rows.ts`): a repeated line shared a list key and left a blank cell under the first row. `GridTable` columns now stretch to the card when a team has few fixtures.
+
 ### 2026-12-06 · Match odds graph: back only
 
 The match-odds graph shows back odds only (side A, side B or Both), the current back as one big figure above a single side, a legend only where two lines need telling apart. The lay lines, the range / time row and the footnote are gone. `MoveChart` shows its legend only for two or more series.
 
+### 2026-12-06 · Active-tab lens and glass segmented thumb (app)
+
+`TabBar` gets a sliding capsule behind the chosen tab (spring `settle`; clear system glass on iOS 26, a primary tint at 14% elsewhere). The `Segmented` thumb is system glass on iOS 26 and the solid thumb elsewhere. No layout change.
+
+### 2026-12-06 · Live strip (app)
+
+`LiveStrip` sits above the dock on every tab while a scheduled match is in play: both scores, `+N` for other live matches, a tap opens the match. Model `liveStrip()` (tested) picks the first live match the schedule lists. Glass on iOS 26, `card` surface elsewhere.
 ### 2026-12-06 · Match odds graph: Tips card shape and touch reading
 
 `MoveChart` is now the Tips units card (`TipsHero` / `PnlCurve` shape): rounded `ring-hairline` card, caption, the figure big above a full-width curve, and for two lines the Tips stat row (label caps over a metric figure). Touch or hover reads any moment (cursor, a dot on each line, the figures and the time of that moment; the latest when not touching). The side switch and the session / run line picker are `PillGroup` chips inside the card. The section headings and the favourite-changed note are gone.
 
+### 2026-12-06 · Line wheel and PickerSheet (app)
+
+`LineStepper` takes `onSet`: a tap on the line opens `PickerSheet` (title, round close, content, one full-width action; same panel and drag-to-close as `FilterSheet`) with a snapping `Wheel` of lines (`lineOptions`, tested; market step 0.5 or 5). Wheel shape after the rnui catalogue's picker wheel (Enzo Manuel Mangano); built without Skia.
+
+### 2026-12-06 · Bottom sheet lock (app)
+
+`Sheet` now wears the `card` surface with continuous top corners, a hairline ring and a visible grabber; new `SheetHead` (centred title, round close) is the one head for `FilterSheet`, `PickerSheet` and the screener's full-screen sheet. Shape after the rnui catalogue's scrollable bottom sheet (Enzo Manuel Mangano).
+
+### 2026-12-06 · Sheet chips, no Filters sheet on Props (app)
+
+`ChoiceChip` off-state is `secondary` (it vanished on the sheet's `card` surface) with one minimum width and padding; `ChoiceRow` takes a `style`. The app's Player props tab drops the Filters button, the active-filter row and the full-screen Filters sheet (`ui/screener-filters.tsx` removed): day strip, match chips and prop-type chips narrow the list, and a player or fixture page carries the detail. The site keeps its `ScreenerFilters`.
 ### 2026-12-06 · Player props for live batting markets
 
 - **Components:** Web PropLines, the mobile PropRow, and the row density catalogue.
 - **Change:** Fixture Props uses its existing row layout for live Balls Faced, Boundaries and Caught quotes and for saved player lines. Player identity supplies the portrait and team flag. The same layout shows quoted decimal prices when history is unavailable.
 
+### 2026-12-06 · Filter spacing and nesting (app)
+
+`FilterSheet` sections sit in one body with an even `stack` gap (was tight, uneven against the head and footer). `Accordion` takes `nested`: indented under a hairline rule with a callout title and a 44 pt head, used for the player page's filter groups inside the Filters accordion.
+
+### 2026-12-06 · Stacked sheets (app)
+
+A `Sheet` opened from inside another sheet (the line wheel over the Custom line filters) now tells the sheet under it to recede: it scales to 94% from its top edge and dims to 55%, so a strip stays visible above the new sheet, and the new sheet wears no scrim of its own (no doubled dim). Closing it brings the lower sheet back. Done once in `ui/sheet.tsx` through a context that crosses the native Modal; no caller changes.
+
+### 2026-12-06 · Bottom sheet and stacking follow the author's code (app)
+
+`Sheet` now runs the "Scrollable bottom sheet" mechanics of Enzo Manuel Mangano (github.com/enzomanuelmangano/demos): own spring open and close, fading backdrop and content, a drag that only goes down, 75 pt grabber. Stacking follows his "Stacked bottom sheet": the sheet under steps back 5% on a spring and lifts to leave a 35 pt strip above the new sheet; the new sheet has no extra scrim. The `full` option (Props filters, removed) is gone. Both are credited in `ui/sheet.tsx`.
+### 2026-12-06 · Tab quick actions (app)
+
+Long-press a bottom tab for quick actions (`TabPopover`, model `lib/quick-actions.ts`, tested): Fixtures jumps to In play / Pre-match, Player props to Today; other tabs have none. The panel motion (fade, settle from 0.97, tap-away layer) is adapted from Ritesh's Motion Bottom Tabs Popovers (rit3zh/expo-motion-tabs); no blur, no card morph, `spring.settle` from the tokens.
+### 2026-12-06 · Page header title motion (app)
+
+The bar title on player and team pages now rises, scales (0.9 → 1) and fades in with scroll offset instead of a plain fade; the subtitle trails it (0.75 → 1). Pure math in `ui/header-title-motion.ts` (tested); hooks `useHeaderTitleFx` / `useHeaderSubFx`. Adapted from Arunabh Verma's expo-header-animation (title/subtitle scale numbers); the scrim, collapse and page structure are unchanged.
+### 2026-12-06 · Header search grows into a field (app)
+
+The round search button in `AppHeader` grows leftwards into a field with a Cancel label; the title and action fade, the keyboard opens, one `withTiming` progress drives it (`ui/header-search.tsx`, geometry tested in `search-expand.ts`). Submitting opens the existing Search screen with the text (`/search?q=`); results are unchanged. Animation shape after the rnui catalogue's iOS Search Bar (Konstantinos Efkarpidis, MIT).
 ### 2026-12-06 · App: match odds, session and run-line graphs
 
 - **Components:** app `MarketPanel` (`mobile/src/ui/market-panel.tsx`): the odds strip, the match-odds step graph (side switch) and the session / run-line graph (line chips).
 - **Change:** The fixture page in the app now shows the same logged prices as the site's market panel, drawn natively (SVG step lines, a finger scrubs any moment with a haptic tick, a reveal on the UI thread). Data and series logic are shared with the site (`market-series.js`); the drawing is the app's own.
 
+### 2026-12-06 · App: central toast
+
+- **Components:** app `Toast` (`mobile/src/ui/toast.tsx`, `ToastProvider` + `toast()`), queue logic in `mobile/src/lib/toast-queue.ts`.
+- **Change:** The app has one toast: a solid card above the tab bar, newest in front with older ones scaled behind it, swipe sideways to dismiss, auto-dismiss after 2.5 s, the same message shown once rather than stacked. Adapted from Enzo Manuel Mangano's Toast (credited in the file). First use: saving or removing a prop line shows "Saved" / "Removed". Native-exclusive; the site keeps its own feedback.
+### 2026-12-06 · App: swipe a prop row to save
+
+- **Components:** app `PropRow` with the new `SwipeSave` wrapper (`mobile/src/ui/swipe-save-row.tsx`, thresholds in `swipe-save.ts`).
+- **Change:** Swiping a priced prop row left reveals a Save action; letting go past 55% of its width adds the line to the watchlist (same table and key as the player page star, through `addSaved`), ticks, and snaps back. Logged out it opens sign-in. Row taps and list scrolling are unchanged; Yes/No rows and Not in XI rows do not swipe. Adapted from Hewad Mubariz's "Swipeable Rows" (rnui.dev) with a credit comment.
+
+### 2026-12-06 · App: holographic tilt on the featured live card
+
+- **Components:** app `FixtureCard` (new opt-in `holo` prop) with the new `HoloTilt` wrapper (`mobile/src/ui/holo-tilt-card.tsx`, maths in `holo-tilt.ts`).
+- **Change:** On the Fixtures In play tab the first live card can be held (about 0.2 s) and dragged: it leans a few degrees toward the finger and a soft diagonal sheen slides across it, then both spring back on release. The long-press gate keeps the rail's horizontal swipe, the page scroll and the tap that opens the match as they were; the release of a hold does not open the match. Other cards are unchanged. Skipped when reduced motion is on. Adapted from Enzo Manuel Mangano's "Threads Holo Ticket" (credit comment in the file), with a gradient band instead of Skia and no device sensors. Native-exclusive.
+### 2026-12-06 · App: drag-to-adjust line strip
+
+- **Components:** app `LineWheel` (`mobile/src/ui/line-strip.tsx`, maths in `line-wheel.ts`), mounted inside `LineStepper` whenever it has `onSet`.
+- **Change:** Under the line stepper capsule a ticked strip can be dragged or flung to nudge the line; it snaps to the real lines (same list as the tap-to-pick wheel), ticks at each, and follows the minus / plus buttons. Adapted from Maxim Kachurin's "Adjustment Wheel" (credit comment in the file). Native-exclusive; the site keeps its buttons.
+### 2026-12-06 · App: Saved lines as a Wallet-style card stack
+
+- **Components:** app `WalletStack` (`mobile/src/ui/wallet-stack.tsx`), layout maths in `mobile/src/ui/wallet-layout.ts` (tested); new page `mobile/src/app/saved.tsx`, opened from a star button in the Player props header.
+- **Change:** The app now has a Saved lines page: the watchlist's priced lines pile up as overlapping cards with the player, format and stat showing on each strip. Tap a card and it slides to the top and opens to Open player / Remove, the cards above fade behind it and the ones below drop away; tap it again or drag it down to put it back. Empty and logged-out states use `EmptyState`; one card shows whole. Adapted from Maxim Kachurin's Apple Wallet screen (react-native-production-lab, rnui.dev; no licence file, used on the owner's decision, credit comment in the file): the choreography is his, the shared component, tokens, `spring.settle` and Android-first styling are ours. Native-exclusive; the site keeps its Saved list.
 ### 2026-12-06 · Live fancy rows without a score: one title style, no empty placeholders
 
 - **Components:** web `CompactFancyItem` / `LiveMarketRow`, app `OverviewRow` / `LiveMarketRow`.
 - **Change:** A live market that cannot be scored reads like the scored rows ("AND · Over 2 · Odd / Even", the book's capitals and the side's repeated name dropped), shows no empty "Edge –" or dashed chart, and lists a pick's prices in a fixed order (Odd before Even, else shortest first, three at most then "+N").
+### 2026-12-06 · App: fluid fixture rail
+
+- **Components:** app `FluidItem` / `useFluidScroll` (`mobile/src/ui/fluid-rail.tsx`), maths in `mobile/src/ui/fluid-carousel.ts` (tested); mounted on the Fixtures tab rail (`app/(tabs)/index.tsx`).
+- **Change:** Scrolling the card rail now eases the neighbours of the focused card (smaller, fainter, drifting slightly toward it) from the scroll position on the UI thread. The card, the holo tilt, the snap and the ordering are unchanged. Adapted from William Candillon's "Fluid" carousel (MIT, credit comment in the file). Native-exclusive.
+
+### 2026-12-06 · App: animated toolbar on the player header
+
+- **Components:** app `AnimatedToolbar` (`mobile/src/ui/animated-toolbar.tsx`, maths in `toolbar-slots.ts`, tested); `RoundButton` gains an optional `haptic` flag; `star.tsx` exports `Star` and `useSaveToggle` (the logic `StarButton` already had).
+- **Change:** The player page's two header actions, save and share, are now one toolbar. Taps are unchanged. Hold about 0.2 s and slide along it: the button under the finger grows leftwards into a labelled pill, ticks as the finger changes button, and lifting the finger on it runs its action. No new actions; the header title motion is untouched. Skipped when reduced motion is on. Adapted from Aashu Dubey's "Animated Toolbar" (`Aashu-Dubey/react-native-animation-samples`, MIT; credit comment in the file): the hold-and-scrub opening, 1.2 / 0.8 scales and title fade are his; the row layout, shared `RoundButton`, tokens and springs are ours. Native-exclusive.
+
+### 2026-12-06 · App: LIVE dot with staggered rings (Online Pulse)
+
+- **Components:** app `LiveDot` moved from `ui/motion` to `mobile/src/ui/live-pulse.tsx`, ring schedule in `mobile/src/ui/live-pulse-rings.ts` (tested); used by `StatusLabel` (fixture card, match header) and the live strip.
+- **Change:** The red LIVE dot now sends out two rings, one step behind each other, that spread and fade, instead of a single halo. Same meaning, same place. Adapted from Solarin Johnson's "Online Pulse" (rnui.dev; repository has no licence file, used on the owner's decision, credit comment in the file): the staggered-ring motion is his; Reanimated CSS animations on the UI thread, flat rings (no gradient or shadow), our tokens and Android-first cost are ours. Still dot-only with reduce motion on. No web change.
+### 2026-12-06 · App: tick-ring hit rates
+
+- **Components:** app `ProgressRing` / `RateRing` (`mobile/src/ui/progress-ring.tsx`, maths in `ring-math.ts`, tested), used by `WindowPills`.
+- **Change:** The L5 / L10 / L20 / ALL cells on the player page show each hit rate as a ring of ticks that light up clockwise, with the percentage counting up inside, instead of a bare number. Same numbers, same bands and colours (green from 60%, amber from 40%, red below); `rateBand` is now the one place those thresholds live for the cells. Adapted from Hewad Mubariz's "Circular Progress Bar" (credit comment in the file; no licence upstream, credited): the tick ring is his, one animated path, tokens, timing and reduced motion are ours. The existing `Gauge` / `OutcomeDonut` already cover arcs and splits, so they stay. Native-exclusive; the site keeps its number.
+
+### 2026-12-06 · App: shimmering caption for working states
+
+- **Components:** app `ShimmerText` (`mobile/src/ui/shimmer-text.tsx`, maths in `shimmer-band.ts`, tested); `Working` gets a `caption` prop (`mobile/src/ui/motion.tsx`).
+- **Change:** The long waits that say what is happening (Props "Scoring the day's lines…" / "Scoring more lines…", Home hot lines, the fixture's scoring and "Reading the players' games…", Fancy "Scoring the fancy lines…") now show that label above the skeleton with light sweeping across the letters. UI-thread transform only (no shader, no mask, no blur); a plain muted caption with reduce motion on. `Skeleton` and the page skeletons are unchanged. Adapted from Blazej Kustra's "AI Shimmer" (credit comment in the file).
+- **Callers:** `Working caption` in `app/(tabs)/props`, `app/(tabs)/fancy`, `app/fixture/[id]/index`, `ui/hot-home`. Web has no twin.
+### 2026-12-06 · App: expandable action button on Saved lines
+
+- **Components:** app `ExpandableFab` (`mobile/src/ui/expandable-fab.tsx`, sizing in `expandable-fab-layout.ts`, tested); mounted on `mobile/src/app/saved.tsx` only; `useSaved` gains `clearAll`.
+- **Change:** When there are saved lines, a round button sits bottom-right above the safe area. Tap it and it grows into a small card with Share list (system share sheet, one line per saved line) and Clear all (removes every saved line, restored if the delete fails); tap outside or an action to fold it back. Adapted from Hewad Mubariz's "Expandable FAB" (credit comment in the file; no upstream licence file): the grow-into-a-menu motion is his, Ionicons, `spring.settle`, tokens and the actions are ours. Native-exclusive; the site keeps its Saved list.
 
 ### 2026-12-06 · Match Fancy: live markets in the one table
 
 - **Components:** web `FancyLines` (dense table), `LiveMarketRow` / `liveFancyRow`.
 - **Change:** On the web page the in-play markets are rows of the same table as the scored lines, under one column header (they used to be a separate list above a second header). In-play-only markets lead, then scored rows with in-play ones first, then pre-match. The dense table now shows the line under the title (book's name and book, or a pick's prices) and leaves the score columns empty on rows that have no score.
+### 2026-12-06 · App: grouped / stacked split bars on the player page
+
+- **Components:** app `StackBars` (`mobile/src/ui/stack-bars.tsx`), layout maths in `mobile/src/ui/stack-bars-layout.ts` (tested); mounted in the Splits tab of `app/player/[idx].tsx`.
+- **Change:** Each split section opens with a small Over / Under chart of its rows (the same `pOver` the table shows; under is the rest). A Group / Stack switch moves one set of bars between a pair of bars per row and one stacked bar per row. Adapted from Konstantinos Efkarpidis's "Group Stack Charts" (rnui.dev; no licence file, used on the owner's decision, credit comment in the file): the one-progress-value morph is his, the data, tokens, `Segmented` switch and reduced-motion path are ours. Native-exclusive; the site keeps its tables.
+### 2026-12-06 · Back history menu (app)
+
+- **Components:** app `BackHistoryHost` (`mobile/src/ui/back-history-menu.tsx`), registry `mobile/src/lib/back-history.ts` (tested); `RoundButton` gains an optional `onLongPress` / `hint`; `PageHeader` registers its title and opens the menu; `TabPopover` can now hang under a point (`top`) and takes any `{ id, label, icon }` rows.
+- **Change:** Holding the round back button on a page one level down lists the pages behind it in a small popover (the same panel as the tab quick actions); picking one goes back that many pages with `router.dismiss(n)`. A tap on Back is unchanged, and with no page behind it a hold does nothing. The trail is bounded to 8 pages, a bottom-tab switch starts it afresh, and titles are the ones the pages give `PageHeader` (a tab or kind-of-page name until then). Trail logic adapted from Solarin Johnson's "Custom back-history menu" (Solarin-Johnson/my-app, rnui.dev; no licence file upstream, credit comment in the files); the panel is Ritesh's popover as already adapted, no blur, `spring.settle` from the tokens. Native-exclusive.
+
+### 2026-12-06 · App: smooth animated line (Steddy line)
+
+- **Components:** app `SteddyLine` (`mobile/src/ui/steddy-line.tsx`, maths in `steddy-line.ts`, tested). Not mounted on a page yet: no app screen draws a series as a line (the player page keeps `ChartBars` and its scrub crosshair).
+- **Change:** A line that springs to a new series and axis (`spring.settle`) instead of jumping, with rounded corners and an optional dashed reference line. Adapted from Enzo Manuel Mangano's "Steddy Graph Interaction" (credit comment in the file); his Skia drawing is replaced by react-native-svg. His repo's licence is custom (apps allowed, redistribution not): flagged for the licence review. Web has no twin.
+### 2026-12-06 · Bars spring to a new height (app)
+
+- **Components:** app `ChartBars` `Bar` (`mobile/src/ui/charts.tsx`); pure `barPct` in `chart-scrub.ts` (tested).
+- **Change:** A game-log bar whose height changes (a new line, new data) glides to it on the `settle` spring instead of jumping. Adapted from Enzo Manuel Mangano's "Miles Bar Chart" (rnui.dev; custom licence in the repo, the lead reviews it at the end, credit comment in the file): the spring-to-the-new-value idea only. The scrub crosshair, grouped bars and rings are untouched. Thomino's "Chart Counter" was reviewed and skipped: a JS-state number tween with no licence, and `CountUp` already does it on the UI thread.
+### 2026-12-06 · App: small loaders (Spinner, DotsLoader)
+
+- **Components:** app `Spinner` and `DotsLoader` (`mobile/src/ui/loader.tsx`, maths in `loader-math.ts`, tested); `Button` gains `busy`; `Working` with a caption shows `DotsLoader` after the caption.
+- **Change:** A busy `Button` swaps its icon for a small turning arc and ignores presses (width and colour unchanged). The "Scoring more lines…" style captions get three dots fading in turn beside the shimmering text. Adapted from Ritesh's reacticx "Spinner Arc" and "Pulsing Loader" (rnui.dev; MIT, https://github.com/rit3zh/reacticx, credit comment in the file): the arc-on-a-ring and the staggered fade are his; his loops start during render / per-dot timers with an SVG gradient, ours are Reanimated CSS animations, flat token colours, still with reduce motion. The page skeletons and the breathing group are unchanged; the app has no `ActivityIndicator` (checked), so nothing was replaced. Native-exclusive.
+### 2026-12-06 · App: swipe-to-save icon grows and pops (Micro Swipe Actions)
+
+- **Components:** app `SwipeSave` (`mobile/src/ui/swipe-save-row.tsx`, maths `iconScale` / `POP_SCALE` in `swipe-save.ts`, tested).
+- **Change:** The Save icon now grows from nothing as the row is pulled and gives one small pop (with the existing tick) when the release would save. Adapted from Hewad Mubariz's "Micro Swipe Actions" (rnui.dev; no licence file upstream, credit comment in the file): the icon-scales-with-the-swipe idea only. His dots, three actions, rotating image and hand-rolled pan are not used. Not added to the Saved page: its Wallet stack cards overlap and already have a Remove button. "Sticky Header" (same author) was reviewed and skipped: it is a collapsing search header with no section labels, and the app already has `header-title-motion`, the sticky chips on Props and the sticky bars. Native-exclusive.
+
+### 2026-12-06 · App: Spoiler (tap-to-reveal cover)
+
+- **Components:** app `Spoiler` (`mobile/src/ui/spoiler.tsx`); pure maths in `spoiler-math.ts` (tested).
+- **Change:** New central cover that hides any children under drifting sparks until tapped (the cloud blows away from the finger, optional `autoHide`). Adapted from Blazej Kustra's "Telegram Spoiler" (rnui.dev; MIT, credit comment in the files): his cloud is a native shader that needs a module the app does not ship, so it is rebuilt with Reanimated + SVG (three static dot layers, three animated nodes). Not mounted on any screen: the app has no hidden-by-default content and Tips lists every tip openly, so mounting it there would invent product behaviour.
+
+## 2026-12-06
+- App: account button in every tab header (`AppHeader`): signed out opens the sign-in sheet, signed in opens `AccountSheet`. There was no way to sign in from the tabs.
+- **Components:** app `ChartBars` (`mobile/src/ui/charts.tsx`), `MoveChart` (`mobile/src/ui/market-panel.tsx`), new `smooth-line.ts` (tested).
+- **Change:** Player game-log bars are slim (max 18 px) rounded columns with the value above each, faint rails and the O/U line as a solid amber rule with its number on a pill; default height 176 (player page 188); scrub unchanged (Candillon, MIT). The fixture page movement chart is now a smooth monotone line with gradient fill and a snapped, ringed-dot scrub instead of the step line; points are only logged prices. Group-stack, Steddy and Miles charts reviewed; Steddy and Miles ideas were already credited, no new third-party code.
+
+### 2026-12-06 · App: sortable DataTable headers
+
+- **Components:** app `DataTable` (`mobile/src/ui/data-table.tsx`); pure maths in `table-sort.ts` (tested).
+- **Change:** optional `sortValues` makes headers tappable (high-to-low, low-to-high, off) with a small arrow that fades in and turns on the UI thread; `onRowPress` makes rows press targets; cells use tabular figures. With no column chosen rows keep the order given (in-play first, rule 9a). Mounted on the player Lines, Splits and When-it-hits tables. Own code: the rnui catalogue has no table category and its closest entry (Expandable List, Hewad Mubariz) has an unknown licence, so nothing was copied. A sticky header is not possible inside the page scroll, so it stays out; `GridTable` already pins its names and header while the fixtures scroll.
+- App tabs rework: `Segmented` thumb now springs and can be dragged (snaps on release, labels follow the thumb); `Chips` and `CapsuleTabs` share the new `TabStrip` (`ui/tab-strip.tsx`): one accent pill springs between chips and the row auto-centres the chosen chip; `LineTabs` label colour cross-fades, counts use tabular figures; the player page sections swipe left / right. Pure maths in `ui/tab-strip-math.ts` (tested). Ideas from Enzo Manuel Mangano's Custom Segmented Control and Fluid Tab Interaction (rnui.dev; no licence file upstream, so ideas only, code is ours). Bottom tab bar unchanged.
+
+### 2026-12-06 · App: no blank first frame on a tab, busy sign-in buttons
+- **Components:** app `lazyTab(Screen, title, shape)` (`mobile/src/ui/lazy-tab.tsx`); `SignInSheet` buttons.
+- **Change:** A tab's first frame (before its screen mounts, e.g. Leagues on first open) was a bare header on an empty page; it now shows the tab's own page-shaped shimmer skeleton (`Working`, shapes: Leagues `league`, Fancy `fancy`, Props `rows`, Tips `card`). The sign-in sheet's Google and email buttons use `Button busy` (the turning arc) instead of only dimming. Pull-to-refresh stays the liquid drop (`ui/liquid-refresh.tsx`) on every list; the app still has no `ActivityIndicator`. No new third-party code. Native-exclusive.
+### 2026-12-06 · App: opaque sticky header, one height token
+
+- **Components:** app `ChromeScrim` (replaces `useChromeScrim`, `mobile/src/ui/blur-bar.tsx`), `chromeProgress` (`header-title-motion.ts`, tested), `PageHeader`, team page.
+- **Change:** Fixes the collapsed player header showing the rings and text through it: the bar was fading to a 97% colour over the whole hero height. It is now clear at rest and fully opaque after 36 pt of scroll (before the title starts to appear), with a hairline fading in on the same UI-thread progress; no blur on any platform. `PageHeader` and the team page use `HEADER_HEIGHT` instead of a literal 56. Back-history hold, account button and search expansion untouched. Ritesh's "Animated Header ScrollView" (rnui.dev) was the only collapsing-header entry; its source is not readable and its licence unknown, so only the idea is used.
+
+- App: soft fade at the ends of scrolling tab / chip strips (`TabStrip`, only on a side that has more to scroll); `PlayerPortrait fade` melts the portrait bottom into the page.
+- App: removed the unmounted Steddy line and Spoiler components (a custom-licence repo and an unused cover); nothing referenced them.

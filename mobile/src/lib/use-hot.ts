@@ -3,6 +3,7 @@ import { useCallback, useMemo } from "react";
 import { Platform } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { LIVE_TTL_MS, lineNotIn, lineStanding, liveForFixture } from "@cricket/engine/live.js";
+import { dedupeRows } from "@/lib/dedupe-rows";
 import { isLiveLine, liveThresholdKey, patchHotQuotes, prematchLines } from "@cricket/engine/hot-rows.js";
 import { hotLines, hotOrder, otherHotCount, type HotScope } from "@site/lib/hot-lines";
 import { lineHomePhase, type HomePhase } from "@site/lib/home-phase";
@@ -128,7 +129,7 @@ export function useHotView(scope?: HotScope, phase?: HomePhase, doc?: any, innin
   const day = scope && "day" in scope ? scope.day : -1;
   const rows = useMemo(
     () => timed(`hotView rows day=${day}`, () => {
-      const list = (hot.data || [] as Row[])
+      const list = dedupeRows(hot.data || [] as Row[])
         .map((r: Row) => withModelSide(r))
         .filter((r: Row) => (day < 0 || r.day === day) && (!phase || lineHomePhase(r, live.data) === phase));
       // one liveForFixture per row, not once per sort compare

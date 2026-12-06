@@ -4,9 +4,11 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef, type MutableRe
 import { Share, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
-import Animated, { interpolate, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import { router, useLocalSearchParams } from "expo-router";
+import Animated, { interpolate, runOnJS, useAnimatedStyle } from "react-native-reanimated";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics";
+import { workletSwipeTarget } from "@/ui/tab-strip-math";
+import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SCOPE_LABEL } from "@cricket/engine/lines.js";
 import { lineNotIn, lineStanding, liveForFixture } from "@cricket/engine/live.js";
@@ -21,8 +23,9 @@ import { useLater } from "@/lib/use-later";
 import { useQuery } from "@tanstack/react-query";
 import { profileParts } from "@/lib/profile";
 import { profilesQuery } from "@/lib/queries";
+import { StackBars } from "@/ui/stack-bars";
 import { Accordion } from "@/ui/accordion";
-import { BlurBar, BlurTargetView, useChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
+import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
 import { BookTable } from "@/ui/book-table";
 import { ChartBars } from "@/ui/charts";
 import { CountUp } from "@/ui/count-up";
@@ -43,7 +46,8 @@ import { PlayerPortrait } from "@/ui/player-avatar";
 import { Segmented } from "@/ui/segmented";
 import { pricedFromBooks, SideBook } from "@/ui/side-book";
 import { pushRecentPlayer } from "@/lib/saved";
-import { PropStar, StarButton } from "@/ui/star";
+import { AnimatedToolbar } from "@/ui/animated-toolbar";
+import { PropStar, Star, useSaveToggle } from "@/ui/star";
 import { TeamBadge } from "@/ui/team-badge";
 import { EntityHeroWash, PageAtmosphere, useEntityAccent } from "@/ui/page-atmosphere";
 import { color, control, font, radius, rhythm, space, type, fs, tint, t, d, dStrong, w, state, icon } from "@/ui/tokens";
@@ -88,11 +92,8 @@ export default function PlayerPage() {
   const portraitFx = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [0, 240], [1, 0.15], "clamp"), transform: [{ translateY: y.value * 0.35 }, { scale: 1 + Math.max(-y.value, 0) / 520 }] }));
   const nameFx = useAnimatedStyle(() => ({ transform: [{ translateY: y.value * 0.12 }] }));
   // sticky title fades in as the hero name scrolls away — avoids a doubled name at the top of the page
-  const headerTitleFx = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [40, 120], [0, 1], "clamp") }));
-  const headerSubFx = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [40, 120], [0, 1], "clamp") }));
-  // solid elevated once the hero band (incl. under-sticky overlap) has scrolled past
-  const scrimThreshold = useSharedValue(136);
-  const barScrim = useChromeScrim(y, scrimThreshold);
+  const headerTitleFx = useHeaderTitleFx(y);
+  const headerSubFx = useHeaderSubFx(y);
 
   const res = s.res.data;
   // Hero paints first; plan body mounts as a transition once the index is known.
@@ -123,7 +124,6 @@ export default function PlayerPage() {
               <EntityHeroWash
                 accent={accent}
                 style={{ marginTop: -chromePad, paddingTop: chromePad }}
-                onLayout={(e) => { scrimThreshold.value = Math.max(48, e.nativeEvent.layout.height - 64); }}
               >
                 <View style={[styles.hero, styles.pad]}>
                   <Animated.View style={[styles.heroLeft, nameFx]}>
@@ -134,7 +134,7 @@ export default function PlayerPage() {
                     </View>
                     {profile ? <Text style={styles.profile} numberOfLines={2}>{profile}</Text> : null}
                   </Animated.View>
-                  {s.pid ? <Animated.View style={portraitFx}><PlayerPortrait pid={s.pid} team={s.side || params.team} test={isMultiDay(s.fmt)} width={112} /></Animated.View> : null}
+                  {s.pid ? <Animated.View style={portraitFx}><PlayerPortrait pid={s.pid} team={s.side || params.team} test={isMultiDay(s.fmt)} width={112} fade /></Animated.View> : null}
                 </View>
               </EntityHeroWash>
               {loading ? (
@@ -150,14 +150,11 @@ export default function PlayerPage() {
       </BlurTargetView>
 
       <View style={styles.bar} onLayout={(e) => setBarH(Math.round(e.nativeEvent.layout.height))}>
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, barScrim]} />
+        <ChromeScrim y={y} />
         {/* merge = clear at rest; scrim goes solid when hero has scrolled past */}
         <BlurBar merge blurTarget={target} style={{ paddingTop: inset.top }}>
           <PageHeader title={s.name || "Player"} subtitle={s.side || undefined} titleStyle={headerTitleFx} subtitleStyle={headerSubFx} buttons={2} right={s.indexed ? (
-            <>
-              <StarButton idx={idx} />
-              <RoundButton label="Share" onPress={share}><Ionicons name="share-outline" size={icon.md} color={color.foreground} /></RoundButton>
-            </>
+            <PlayerActions idx={idx} onShare={share} />
           ) : undefined} />
           {s.fmts.length > 1 ? <LineTabs<string> label="Format" items={s.fmts.map(([i, f]) => [String(i), f] as [string, string])} value={String(s.fmtVal)} onChange={(v) => { setFmt(Number(v)); setLineQ(undefined); setScope(undefined); }} /> : null}
           <CapsuleTabs label="Stat" items={STAT_OPTIONS.map(([k, l]) => [k, l, !pricedSet.has(k)] as [string, string, boolean])} value={s.stat} onChange={(k) => { setStat(k); setLineQ(undefined); }} />
@@ -170,6 +167,17 @@ export default function PlayerPage() {
       </View>
       <TabFade withTabBar={false} />
     </PageAtmosphere>
+  );
+}
+
+/** The header's two actions (save, share) as one animated toolbar: tap as before, or hold and slide to open a button into its labelled pill. */
+function PlayerActions({ idx, onShare }: { idx: number; onShare: () => void }) {
+  const { on, press } = useSaveToggle(idx);
+  return (
+    <AnimatedToolbar items={[
+      { key: "save", label: on ? "Saved" : "Save", icon: <Star on={on} size={19} />, onPress: press, active: on, haptic: false },
+      { key: "share", label: "Share", icon: <Ionicons name="share-outline" size={icon.md} color={color.foreground} />, onPress: onShare },
+    ]} />
   );
 }
 
@@ -207,6 +215,12 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
     ...(res.corr ? [["corr", "When it hits"] as [string, string]] : []),
   ];
   const tabValue = tabItems.some(([k]) => k === tab) ? tab : tabItems[0][0];
+
+  // swipe the sections: a horizontal drag or fling on the content moves to the next / previous one (vertical scrolling keeps priority)
+  const tabIndex = Math.max(0, tabItems.findIndex(([k]) => k === tabValue));
+  const swipeTo = (i: number) => { const k = tabItems[i]?.[0]; if (k && k !== tabValue) { void Haptics.selectionAsync(); setTab(k); } };
+  const nTabs = tabItems.length;
+  const swipe = Gesture.Pan().activeOffsetX([-24, 24]).failOffsetY([-14, 14]).onEnd((e) => { runOnJS(swipeTo)(workletSwipeTarget(tabIndex, nTabs, e.translationX, e.velocityX, 60, 600)); });
 
   const [ha, hb] = String(next?.match || "").split(/\s+vs\s+/i);
   const liveMatch = next ? liveForFixture(s.live.data, { a: next.team || ha, b: next.opp || hb, start: next.start, fmt }) : null;
@@ -267,10 +281,10 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
       {!book ? <View style={styles.pad}><Unpriced label={label} /></View> : null}
 
       <View style={[styles.pad, { gap: space.snug }]}>
-        <ChartBars entries={shown} line={line} side={side} height={240} onSelect={(e, st) => onGame(e, st, `${label} ${side} ${line}`, c.auxLabel)} />
+        <ChartBars entries={shown} line={line} side={side} height={188} onSelect={(e, st) => onGame(e, st, `${label} ${side} ${line}`, c.auxLabel)} />
         <View style={styles.controls}>
           <Segmented<"over" | "under"> items={[["over", "O"], ["under", "U"]]} value={side} onChange={setSide} label="Side" width={112} />
-          <LineStepper value={line} label="O/U" onStep={step} />
+          <LineStepper value={line} label="O/U" onSet={setLine} onStep={step} />
           <PropStar idx={idx} stat={stat} line={line} fmt={fmtIndex(fmt)} />
           {book?.main && Math.abs(book.main.line - line) >= 0.01 ? (
             <Press scale={1} onPress={() => { void Haptics.selectionAsync(); setLine(book.main.line); }} accessibilityRole="button" accessibilityLabel={`Use main line ${book.main.line}`} style={({ pressed }) => [styles.mainChip, pressed && state.pressed]}>
@@ -338,21 +352,21 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
               )}
             </View>
           ) : null}
-          {next ? <View style={styles.bookBand}><MatchupRates inline next={next} entries={entries} line={line} side={side} /></View> : null}
+          {next ? <Accordion flush title="Matchup history" defaultOpen={false}><View style={styles.bookBand}><MatchupRates inline next={next} entries={entries} line={line} side={side} /></View></Accordion> : null}
         </View>
       </View>
 
 
       <View style={styles.pad}>
         <Accordion title="Filters" badge={active.length || undefined} value={active.length ? `${active.length} on` : "All matches"} open={filtersOpen} onToggle={setFiltersOpen}>
-          <View style={{ paddingBottom: space.snug, gap: space.snug }}>
+          <View style={{ paddingBottom: space.snug }}>
             {next && (next.opp || next.known) ? <NextFilters next={next} filters={filters} onChange={onFilters} /> : null}
             {FILTER_GROUPS.map((g) => {
               const options = optionsFor(g.key);
               const chosen = options.find(([v]) => v === (filters[g.key] ?? ""));
               return (
-                <Accordion key={g.key} title={g.label} value={chosen && chosen[0] ? chosen[1] : "any"} open={openGroup === g.key} onToggle={(o) => setOpenGroup(o ? g.key : null)}>
-                  <ChoiceRow>
+                <Accordion nested key={g.key} title={g.label} value={chosen && chosen[0] ? chosen[1] : "any"} open={openGroup === g.key} onToggle={(o) => setOpenGroup(o ? g.key : null)}>
+                  <ChoiceRow style={{ paddingBottom: space.snug }}>
                     {options.map(([v, text]) => {
                       const on = (filters[g.key] ?? "") === v;
                       return (
@@ -368,6 +382,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
         </Accordion>
       </View>
 
+      <GestureDetector gesture={swipe}>
       <View style={[styles.pad, { gap: space.stack }]}>
         <Segmented<string> items={tabItems} value={tabValue} onChange={setTab} label="Sections" />
         {tabValue === "lines" ? (
@@ -380,7 +395,8 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
                   columns={["Line", "Over", "Fair", "Under", "Fair"]}
                   flex={[0.9, 1.5, 1, 1.5, 1]}
                   highlight={ladder.findIndex((l) => Math.abs(l.line - line) < 0.01)}
-                  rows={ladder.map((l) => [`${l.line}`, <HitCell key="o" p={l.pOver} />, odds(l.fairOver), <HitCell key="u" p={l.pUnder} />, odds(l.fairUnder)])} />
+                  rows={ladder.map((l) => [`${l.line}`, <HitCell key="o" p={l.pOver} />, odds(l.fairOver), <HitCell key="u" p={l.pUnder} />, odds(l.fairUnder)])}
+                  sortValues={ladder.map((l) => [l.line, l.pOver, l.fairOver, l.pUnder, l.fairUnder])} />
               );
             })()}
           </Animated.View>
@@ -390,7 +406,8 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
             <Text style={styles.h3}>When {label.toLowerCase()} {res.plan?.side || "over"} {c?.line ?? res.line} hits</Text>
             <Text style={styles.noteText}>{res.corr.n} of {res.corr.of} {res.sample.unit}: how often his other props also clear in those games.</Text>
             <DataTable bleed columns={["Prop", "Normal", "When it hits", "Lift"]} flex={[2.3, 1, 1.2, 1.1]}
-              rows={res.corr.rows.map((x: any) => [`${x.label} over ${x.line}`, pc(x.base), pc(x.cond), <Pill key="l" text={`${x.lift >= 0 ? "+" : ""}${Math.round(x.lift * 100)}`} tone={x.lift >= 0.1 ? "up" : x.lift <= -0.1 ? "down" : "none"} width={48} />])} />
+              rows={res.corr.rows.map((x: any) => [`${x.label} over ${x.line}`, pc(x.base), pc(x.cond), <Pill key="l" text={`${x.lift >= 0 ? "+" : ""}${Math.round(x.lift * 100)}`} tone={x.lift >= 0.1 ? "up" : x.lift <= -0.1 ? "down" : "none"} width={48} />])}
+              sortValues={res.corr.rows.map((x: any) => [x.label, x.base, x.cond, x.lift])} />
           </Animated.View>
         ) : null}
         {tabValue === "logs" ? (
@@ -422,8 +439,10 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
               return (
                 <Accordion key={kind} title={`Split by ${title}`} badge={rows.length} defaultOpen={kind === "opposition" || kind === "venue_type"}>
                   <View style={{ paddingBottom: space.snug }}>
+                    <StackBars rows={rows.filter((x) => x.pOver != null).slice(0, 8).map((x) => ({ label: x.label, over: x.pOver }))} />
                     <DataTable bleed columns={[title, "n", "Med", "Mean", "Over", "Fair"]} flex={[2.1, 0.7, 0.9, 1, 1.5, 1]}
-                      rows={rows.map((x) => [x.label, String(x.n), num(x.median), num(x.mean), <HitCell key="p" p={x.pOver} />, odds(x.fairOver)])} />
+                      rows={rows.map((x) => [x.label, String(x.n), num(x.median), num(x.mean), <HitCell key="p" p={x.pOver} />, odds(x.fairOver)])}
+                      sortValues={rows.map((x) => [x.label, x.n, x.median, x.mean, x.pOver, x.fairOver])} />
                   </View>
                 </Accordion>
               );
@@ -431,6 +450,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
           </Animated.View>
         ) : null}
       </View>
+      </GestureDetector>
     </View>
   );
 }

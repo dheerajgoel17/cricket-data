@@ -2,20 +2,18 @@
 import { useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text } from "@/ui/text";
-import Animated, { useSharedValue } from "react-native-reanimated";
+import Animated from "react-native-reanimated";
 import { useLocalSearchParams } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { FORMATS } from "@cricket/engine/util.js";
-import { STATS } from "@cricket/engine/rules.js";
 import { runPlan } from "@cricket/engine/plan.js";
 import { odds, pc } from "@site/lib/format";
-import { collectGrid } from "@site/lib/grid";
 import { useStore } from "@/lib/use-store";
 import { useLater } from "@/lib/use-later";
 import { DataTable, Pill } from "@/ui/data-table";
-import { Chips } from "@/ui/chips";
+import { Chips, ChipsEdge, filterBar } from "@/ui/chips";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
-import { GridFilters, GridTable } from "@/ui/grid-table";
+import { SquadList } from "@/ui/squad-list";
 import { useScreenInsets } from "@/ui/insets";
 import { Working } from "@/ui/motion";
 import { PageHeader } from "@/ui/page-header";
@@ -23,12 +21,12 @@ import { LineTabs } from "@/ui/line-tabs";
 import { StarButton } from "@/ui/star";
 import { TeamBadge } from "@/ui/team-badge";
 import { EntityHeroWash, PageAtmosphere, useEntityAccent } from "@/ui/page-atmosphere";
-import { useChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
-import { color, font, space, type, rhythm, t } from "@/ui/tokens";
+import { ChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
+import { color, font, space, type, rhythm, t, HEADER_HEIGHT } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 
 const MARKETS: [string, string][] = [["", "All markets"], ["match_sixes", "Sixes"], ["match_fours", "Fours"], ["match_runs", "Runs"], ["match_30s", "30s"], ["match_50s", "50s"], ["highest_over", "Highest runs in an over"], ["max_conceded", "Most conceded"], ["top_score", "Top score"]];
-const HEADER_H = 56;
+const HEADER_H = HEADER_HEIGHT;
 
 /** A team: its players' last fixtures in a format against a line (the site's team page, Player grid tab). */
 export default function Team() {
@@ -41,29 +39,28 @@ export default function Team() {
   const known = !!store && Number.isInteger(i) && i >= 0 && i < store.teams.length;
   const bodyReady = useLater(known && matchesReady); // header + skeleton paint first; the grid and format scan mount as a transition
   const valid = known && matchesReady && bodyReady;
-  // the format it has played most (needs matches.json)
-  const main = useMemo(() => {
-    if (!valid || !store.M) return "T20";
+  // the formats it has played (needs matches.json), and the one it has played most: only these are offered, as on the site
+  const played = useMemo(() => {
     const c = FORMATS.map(() => 0);
-    for (let m = 0; m < store.n; m++) if (store.M.a[m] === i || store.M.b[m] === i) c[store.M.f[m]]++;
-    return FORMATS[c.indexOf(Math.max(...c))] ?? "T20";
+    if (valid && store.M) for (let m = 0; m < store.n; m++) if (store.M.a[m] === i || store.M.b[m] === i) c[store.M.f[m]]++;
+    return c;
   }, [store, i, valid]);
+  const total = played.reduce((a: number, b: number) => a + b, 0);
+  const offered = useMemo(() => FORMATS.filter((_f: string, k: number) => played[k] > 0), [played]);
+  const main = played.some((n: number) => n > 0) ? FORMATS[played.indexOf(Math.max(...played))] : "T20";
   const [fmtAsked, setFmt] = useState<string>();
-  const fmt = fmtAsked ?? main;
-  const [stat, setStat] = useState("sixes"), [line, setLine] = useState(0.5), [games, setGames] = useState(10);
-  const [tab, setTab] = useState("grid"), [market, setMarket] = useState("");
+  const fmt = fmtAsked && (!offered.length || offered.includes(fmtAsked)) ? fmtAsked : main;
+  const [tab, setTab] = useState("squad"), [market, setMarket] = useState("");
   const rz: any = stats.data?.rz;
   // the team's match markets and top batter, run by the engine over this team's matches in the format (team markets use the side batting first)
   const plan = useMemo(() => ({ kind: "match_market", market: market || null, line: null, side: "over", filters: { format: fmt, gender: known ? (store.genderOfTeam(i) ? "female" : "male") : null } }), [market, fmt, known, store, i]);
   const mk = useQuery({ queryKey: ["team-plan", i, fmt, market, "m"], enabled: valid && tab === "markets", queryFn: (): Promise<any> => (runPlan as any)(store, rz, plan, { teamIdx: i }) });
   const top = useQuery({ queryKey: ["team-plan", i, fmt, "top"], enabled: valid && tab === "top", queryFn: (): Promise<any> => (runPlan as any)(store, rz, { ...plan, kind: "top_batter", market: null }, { teamIdx: i }) });
-  const grid = useQuery({ queryKey: ["team-grid", i, fmt, stat, games], enabled: valid, queryFn: () => collectGrid(store, i, fmt, stat, games) });
   const name = known ? store.teamName(i) : "Team";
   const accent = useEntityAccent(known ? store.teams[i].n : null);
   const chromePad = inset.top + HEADER_H;
   const { onScroll, y } = useCollapseOnScroll();
-  const scrimThreshold = useSharedValue(HEADER_H + 40);
-  const barScrim = useChromeScrim(y, scrimThreshold);
+  const titleFx = useHeaderTitleFx(y), subFx = useHeaderSubFx(y); // the hero names the team; the bar names it once the hero has scrolled away
 
   return (
     <PageAtmosphere>
@@ -81,24 +78,22 @@ export default function Team() {
           <EntityHeroWash
             accent={accent}
             style={[styles.heroBand, { marginTop: -chromePad, paddingTop: chromePad + space.stack }]}
-            onLayout={(e) => { scrimThreshold.value = Math.max(48, e.nativeEvent.layout.height - 40); }}
           >
-            <View style={styles.hero}><TeamBadge name={store.teams[i].n} size={56} /><Text style={styles.name}>{name}</Text></View>
+            <View style={styles.hero}>
+              <TeamBadge name={store.teams[i].n} size={56} />
+              <View style={styles.heroText}>
+                <Text style={styles.name} numberOfLines={2}>{name}</Text>
+                <Text style={styles.sub}>{store.teams[i].g ? "Women's cricket" : "Men's cricket"}{played.some((n: number) => n > 0) ? ` · ${total} ${total === 1 ? "match" : "matches"}` : ""}</Text>
+              </View>
+            </View>
           </EntityHeroWash>
-          <View style={styles.bleedRow}><Chips items={FORMATS.map((f: string) => [f, f] as [string, string])} value={fmt} onChange={setFmt} /></View>
-          <View style={styles.bleedRow}><LineTabs items={[["grid", "Player grid"], ["markets", "Markets"], ["top", "Top batter"]]} value={tab} onChange={setTab} label="Sections" /></View>
-          {tab === "grid" ? (
-            <>
-              <GridFilters stat={stat} line={line} games={games} onStat={setStat} onLine={setLine} onGames={setGames} />
-              {grid.isLoading && !grid.data ? <Working label="Reading the players' games…" shape="grid" /> : !grid.data ? (
-                <ErrorState compact title="Could not load grid" onRetry={() => void grid.refetch()} />
-              ) : (
-                <View style={{ gap: space.snug }}>
-                  <GridTable g={grid.data} teamIdx={i} line={line} />
-                  <Text style={styles.note}>{(STATS as any)[stat].label} over {line} across this team's last {grid.data.fx.length} {fmt} fixtures. A dash: not in the XI. VOID: in the XI, did not {(STATS as any)[stat].side === "bat" ? "bat" : "bowl"}, so the bet is void.</Text>
-                </View>
-              )}
-            </>
+          {/* Section tabs and the format bar sit flush (one chrome block, as on Player props); the page gap is only between that block and what it filters. */}
+          <View style={styles.bleedRow}>
+            <LineTabs items={[["squad", "Squad"], ["markets", "Markets"], ["top", "Top batter"]]} value={tab} onChange={setTab} label="Sections" />
+            {offered.length > 1 ? <View style={filterBar.row}><ChipsEdge><Chips flush items={(offered.length ? offered : FORMATS).map((f: string) => [f, f] as [string, string])} value={fmt} onChange={setFmt} /></ChipsEdge></View> : null}
+          </View>
+          {tab === "squad" ? (
+            <SquadList teamIdx={i} fmt={fmt} />
           ) : tab === "markets" ? (
             <>
               <View style={styles.bleed}><Chips items={MARKETS} value={market} onChange={setMarket} /></View>
@@ -137,8 +132,8 @@ export default function Team() {
         </Animated.ScrollView>
       )}
       <View style={[styles.chrome, { paddingTop: inset.top }]}>
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, barScrim]} />
-        <PageHeader title={name} subtitle={known ? (store.teams[i].g ? "Women's cricket" : "Men's cricket") : undefined} right={known ? <StarButton idx={i} kind="team" /> : undefined} />
+        <ChromeScrim y={y} />
+        <PageHeader title={name} titleStyle={titleFx} subtitleStyle={subFx} subtitle={known ? (store.teams[i].g ? "Women's cricket" : "Men's cricket") : undefined} right={known ? <StarButton idx={i} kind="team" /> : undefined} />
       </View>
       <TabFade withTabBar={false} />
     </PageAtmosphere>
@@ -147,10 +142,12 @@ export default function Team() {
 
 const styles = StyleSheet.create({
   body: { gap: rhythm.between, paddingHorizontal: rhythm.inline },
-  heroBand: { marginHorizontal: -space.gutter, paddingHorizontal: space.gutter, paddingBottom: space.stack },
+  heroBand: { marginHorizontal: -space.gutter, paddingHorizontal: space.gutter, paddingBottom: space.snug },
   hero: { flexDirection: "row", alignItems: "center", gap: space.stack },
   bleedRow: { marginHorizontal: -rhythm.inline },
-  name: { ...type.display, color: color.foreground, flex: 1 },
+  heroText: { flex: 1, gap: space.hair },
+  name: { ...type.display, color: color.foreground },
+  sub: { ...type.footnote, color: color["muted-foreground"] },
   bleed: { marginHorizontal: -space.gutter },
   headline: { ...type.body, color: color.foreground },
   tableTitle: { ...t.bodyLabel, color: color.foreground },

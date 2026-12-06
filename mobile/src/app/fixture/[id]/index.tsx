@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Share, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
-import Animated, { useSharedValue } from "react-native-reanimated";
+import Animated from "react-native-reanimated";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
@@ -30,7 +30,7 @@ import { useHotView } from "@/lib/use-hot";
 import { useNow } from "@/lib/use-now";
 import { useLater } from "@/lib/use-later";
 import { useStore } from "@/lib/use-store";
-import { BlurBar, BlurTargetView, useChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
+import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
 import { PageAtmosphere } from "@/ui/page-atmosphere";
 import { CapsuleTabs } from "@/ui/capsule";
 import { ActiveChip, ChoiceChip, ChoiceRow, Chips, FilterButton, ChipsEdge, filterBar } from "@/ui/chips";
@@ -126,8 +126,6 @@ export default function FixturePage() {
   const target = useRef<ComponentRef<typeof View>>(null);
   const [barH, setBarH] = useState(0);
   const { onScroll, y } = useCollapseOnScroll();
-  const scrimThreshold = useSharedValue(56);
-  const barScrim = useChromeScrim(y, scrimThreshold);
   const share = () => {
     if (!f) return;
     const url = shareFixtureUrl(SITE_URL, f.id);
@@ -195,16 +193,16 @@ export default function FixturePage() {
                     </HScroll>
                   ) : null}
                   {isLoading && !shown.length ? (
-                    <Working label="Scoring this match's lines…" rows={4} />
+                    <Working label="Scoring this match's lines…" rows={4} caption />
                   ) : error && !here.length ? (
                     <View style={styles.pad}><EmptyState title="Could not score lines" body="Go back and try again." /></View>
                   ) : shown.length ? (
                     <View>
                       {shown.map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} />)}
-                      {scoring ? <Working label="Scoring more lines…" /> : null}
+                      {scoring ? <Working label="Scoring more lines…" caption /> : null}
                     </View>
                   ) : scoring ? (
-                    <Working label="Scoring this match's lines…" />
+                    <Working label="Scoring this match's lines…" caption />
                   ) : (
                     <View style={styles.pad}><EmptyState title={active.length || stat !== "all" ? "No props match these filters" : here.length ? "Not enough history" : "No props yet"} body={active.length || stat !== "all" ? "Change a filter to see more props." : here.length ? "Try a different hit-rate window." : "No player props are priced for this match yet."} /></View>
                   )}
@@ -221,7 +219,7 @@ export default function FixturePage() {
               ) : (
                 <View style={[styles.pad, { paddingTop: 0 }]}>
                   <GridFilters stat={gStat} line={gLine} games={games} hit={hit} onStat={setGStat} onLine={setGLine} onGames={setGames} onHit={setHit} />
-                  {grids.data ? <TrendList grids={grids.data} line={gLine} minHit={hit} stat={gStat} /> : !matchesReady || grids.isLoading ? <Working label="Reading the players' games…" shape="list" /> : <EmptyState compact title="No trends" body="Could not load player games for this match." />}
+                  {grids.data ? <TrendList grids={grids.data} line={gLine} minHit={hit} stat={gStat} /> : !matchesReady || grids.isLoading ? <Working label="Reading the players' games…" shape="list" caption /> : <EmptyState compact title="No trends" body="Could not load player games for this match." />}
                 </View>
               )}
             </>
@@ -234,10 +232,9 @@ export default function FixturePage() {
         onLayout={(e) => {
           const h = Math.round(e.nativeEvent.layout.height);
           setBarH((prev) => Math.max(prev, h));
-          scrimThreshold.value = Math.max(48, h);
         }}
       >
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, barScrim]} />
+        <ChromeScrim y={y} />
         <BlurBar merge blurTarget={target} style={{ paddingTop: inset.top }}>
           <PageHeader title={f ? `${f.a} v ${f.b}` : "Match"} subtitle={f ? seriesName(f) : undefined} right={f ? <RoundButton label="Share" onPress={share}><Ionicons name="share-outline" size={icon.md} color={color.foreground} /></RoundButton> : undefined} />
         </BlurBar>

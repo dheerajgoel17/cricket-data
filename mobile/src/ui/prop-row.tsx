@@ -1,10 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { isHeld } from "@cricket/engine/hot-rows.js";
-import { isMultiDay } from "@cricket/engine/util.js";
 import { StatusLabel } from "@/ui/status-label";
 import { memo } from "react";
 import type * as React from "react";
 import { StyleSheet, View } from "react-native";
+import * as Haptics from "expo-haptics";
+import { useAuth } from "@/lib/auth";
+import { addSaved, propKey } from "@/lib/saved";
+import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
+import { SwipeSave } from "@/ui/swipe-save-row";
+import { canSwipeSave } from "@/ui/swipe-save";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { scopeTag } from "@cricket/engine/lines.js";
@@ -12,6 +17,7 @@ import { propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
 import { odds } from "@site/lib/format";
 import type { Quote, Row } from "@/lib/hot";
 import { openPlayer, push } from "@/lib/nav";
+import { rowStatLabel } from "@/lib/stat-label";
 import { MiniBars } from "@/ui/mini-bars";
 import { PlayerAvatar } from "@/ui/player-avatar";
 import { ResultStamp, sideStamp } from "@/ui/result-stamp";
@@ -25,7 +31,7 @@ import { color, control, figure, font, space, type, t, d, w } from "@/ui/tokens"
  * Not in XI / Score unavailable replace MiniBars. Match Live stays on fixtures; In play line = in-play line/odds.
  */
 function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soFar: Standing | null; out: boolean; bars?: boolean }) {
-  const label = propStatLabel(r.stat);
+  const label = rowStatLabel(r.stat, propStatLabel(r.stat));
   const binary = r.stat === "caught";
   const inPlay = !out && r.quotes.some((q: Quote) => q.live);
   const under = r.side === "under";
@@ -36,9 +42,15 @@ function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soF
   const scope = (scopeTag as any)(r.fmt, r.inn) as string;
   const edgeColor = out || r.edge == null ? color["muted-foreground"] : r.edge > 0 ? color.primary : color.miss;
   const stamp = !out ? sideStamp(r.side, soFar?.verdict ?? null) : null;
+  const { user, openSignIn } = useAuth();
+  const save = () => {
+    if (!user) { openSignIn(); return; }
+    void addSaved(user.id, propKey(r.idx, r.stat, r.line, fmtIndex(r.fmt))).then((ok) => Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error));
+  };
   const scoreGap = !out && inPlay && (soFar == null || (soFar.v == null && soFar.state !== "void"));
   return (
     <View style={i > 0 ? styles.sep : undefined}>
+      <SwipeSave enabled={canSwipeSave(r.idx) && !binary && !out} onSave={save}>
       <Press
         scale={1}
         onPress={open}
@@ -86,6 +98,7 @@ function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soF
           <View />
         )}
       </Press>
+      </SwipeSave>
     </View>
   );
 }

@@ -1,8 +1,13 @@
-import type { ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import * as Haptics from "expo-haptics";
+import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
+import { arrowDeg, nextSort, sortableCols, sortedOrder, type SortDir, type SortState, type SortValue } from "@/ui/table-sort";
+import { easeOutCubic } from "@/ui/curves";
 import { Ionicons } from "@expo/vector-icons";
-import { cap, color, font, space, type, t, surface, tint, fs, radius, d, dStrong, w, icon } from "@/ui/tokens";
+import { cap, color, font, space, type, t, surface, tint, fs, radius, d, dStrong, w, icon, duration, state } from "@/ui/tokens";
 
 /** Stats tables / game logs boxed in the page margin with a hairline on all four sides (mirrors web `TABLE_BLEED`). */
 export const TABLE_BLEED = {
@@ -11,23 +16,57 @@ export const TABLE_BLEED = {
   paddingHorizontal: space.snug,
 } as const;
 
-/** A table that fits the width it is given: a header row of small caps, hairlines between rows, the first column left and the numbers right. `flex` weighs the columns (the first one wide by default). `bleed` boxes it (`TABLE_BLEED`). */
-export function DataTable({ columns, rows, flex, highlight, bleed }: { columns: string[]; rows: ReactNode[][]; flex?: number[]; highlight?: number; bleed?: boolean }) {
+/** A header cell. Sortable ones are a press target with a small arrow that fades in and turns (0° = high-to-low) on the UI thread; the others are plain text. */
+function Head({ label, first, flex, dir, onPress }: { label: string; first: boolean; flex: number; dir?: SortDir; onPress?: () => void }) {
+  const calm = useReducedMotion();
+  const on = useSharedValue(dir ? 1 : 0), deg = useSharedValue(arrowDeg(dir));
+  useEffect(() => {
+    on.value = calm ? (dir ? 1 : 0) : withTiming(dir ? 1 : 0, { duration: duration.fast, easing: easeOutCubic });
+    if (dir) deg.value = calm ? arrowDeg(dir) : withTiming(arrowDeg(dir), { duration: duration.base, easing: easeOutCubic });
+  }, [dir, calm, on, deg]);
+  const arrow = useAnimatedStyle(() => ({ opacity: on.value, transform: [{ rotate: `${deg.value}deg` }] }));
+  const text = <Text style={[styles.head, dir && styles.headOn]} numberOfLines={1}>{label}</Text>;
+  const align = first ? "flex-start" : "flex-end";
+  if (!onPress) return <View style={{ flex, alignItems: align }}>{text}</View>;
+  return (
+    <Press scale={1} onPress={onPress} accessibilityRole="button" accessibilityLabel={`Sort by ${label}`} accessibilityState={{ selected: !!dir }}
+      hitSlop={{ top: 8, bottom: 8 }} style={[styles.headPress, { flex, justifyContent: align }]}>
+      {first ? null : <Animated.Text style={[styles.arrow, arrow]}>▾</Animated.Text>}
+      {text}
+      {first ? <Animated.Text style={[styles.arrow, arrow]}>▾</Animated.Text> : null}
+    </Press>
+  );
+}
+
+/**
+ * A table that fits the width it is given: a header row of small caps, hairlines between rows, the first column left and the numbers right (tabular figures). `flex` weighs the columns (the first one wide by default). `bleed` boxes it (`TABLE_BLEED`).
+ * `sortValues` (one value per row and column, same shape as `rows`) turns on sortable headers: tap cycles high-to-low, low-to-high, off (`table-sort.ts`); with none chosen the rows keep the order they come in, so in-play lines stay first. `highlight` is an index into `rows` and follows its row. `onRowPress` makes rows press targets.
+ */
+export function DataTable({ columns, rows, flex, highlight, bleed, sortValues, onRowPress }: { columns: string[]; rows: ReactNode[][]; flex?: number[]; highlight?: number; bleed?: boolean; sortValues?: SortValue[][]; onRowPress?: (row: number) => void }) {
   const f = (i: number) => flex?.[i] ?? (i === 0 ? 2 : 1);
+  const [sort, setSort] = useState<SortState>(null);
+  const can = useMemo(() => (sortValues ? sortableCols(sortValues, columns.length) : null), [sortValues, columns.length]);
+  const order = useMemo(() => (sortValues ? sortedOrder(sortValues, sort) : rows.map((_, i) => i)), [sortValues, sort, rows]);
   return (
     <View style={bleed ? TABLE_BLEED : undefined}>
       <View style={styles.row}>
-        {columns.map((c, i) => <Text key={`${i}${c}`} style={[styles.head, { flex: f(i), textAlign: i === 0 ? "left" : "right" }]} numberOfLines={1}>{c}</Text>)}
+        {columns.map((c, i) => (
+          <Head key={`${i}${c}`} label={c} first={i === 0} flex={f(i)} dir={sort?.col === i ? sort.dir : undefined}
+            onPress={can?.[i] ? () => { void Haptics.selectionAsync(); setSort(nextSort(sort, i)); } : undefined} />
+        ))}
       </View>
-      {rows.map((r, ri) => (
-        <View key={ri} style={[styles.row, styles.sep, ri === highlight && styles.on]}>
-          {r.map((cell, i) => (
-            <View key={i} style={{ flex: f(i), alignItems: i === 0 ? "flex-start" : "flex-end" }}>
-              {typeof cell === "string" || typeof cell === "number" ? <Text style={[styles.cell, i === 0 && styles.first]} numberOfLines={i === 0 ? 2 : 1}>{cell}</Text> : cell}
-            </View>
-          ))}
-        </View>
-      ))}
+      {order.map((ri, n) => {
+        const r = rows[ri];
+        const body = r.map((cell, i) => (
+          <View key={i} style={{ flex: f(i), alignItems: i === 0 ? "flex-start" : "flex-end" }}>
+            {typeof cell === "string" || typeof cell === "number" ? <Text style={[styles.cell, i === 0 && styles.first]} numberOfLines={i === 0 ? 2 : 1}>{cell}</Text> : cell}
+          </View>
+        ));
+        const box = [styles.row, n > 0 && styles.sep, ri === highlight && styles.on];
+        return onRowPress
+          ? <Press key={ri} scale={1} onPress={() => onRowPress(ri)} accessibilityRole="button" style={({ pressed }) => [box, pressed && state.pressed]}>{body}</Press>
+          : <View key={ri} style={box}>{body}</View>;
+      })}
     </View>
   );
 }
@@ -78,7 +117,10 @@ const styles = StyleSheet.create({
   sep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
   /** Web `TABLE_HEAD` twin: footnote + label-cap (not caption / BOARD_HEAD). */
   head: { ...type.footnote, color: color["muted-foreground"], ...cap },
-  cell: { ...d.callout, fontSize: fs.body, color: color.foreground },
+  headOn: { color: color.foreground },
+  headPress: { flexDirection: "row", alignItems: "center", gap: 2, minHeight: 44 },
+  arrow: { ...type.footnote, color: color.foreground, lineHeight: 14 },
+  cell: { ...d.callout, fontSize: fs.body, color: color.foreground, fontVariant: ["tabular-nums"] },
   first: { ...w.copy, fontSize: fs.callout, lineHeight: 18 },
   note: { ...surface.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline, padding: space.snug, gap: space.tight },
   noteHead: { flexDirection: "row", alignItems: "center", gap: space.snug },

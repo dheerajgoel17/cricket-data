@@ -97,4 +97,4 @@ const styles = StyleSheet.create({
   leagueName: { ...type.title, color: color.foreground, flex: 1 },
 });
 
-export default lazyTab(Leagues, "Leagues");
+export default lazyTab(Leagues, "Leagues", "league");

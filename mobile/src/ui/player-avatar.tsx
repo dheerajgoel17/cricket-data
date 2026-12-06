@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
+import { Masked } from "@/ui/masked";
+import { LinearGradient } from "expo-linear-gradient";
 import { useQuery } from "@tanstack/react-query";
 import { faceUrls, shirtUrls } from "@/lib/photo-urls";
 import { photosQuery } from "@/lib/queries";
-import { color, duration } from "@/ui/tokens";
+import { color, duration, tint } from "@/ui/tokens";
 
 /** A picture that arrives after its circle fades in instead of popping (the circle is already there, so nothing shifts). */
 const AVATAR_FADE = { duration: duration.fast, effect: "cross-dissolve" as const };
@@ -93,11 +95,12 @@ const styles = StyleSheet.create({
 });
 
 /** The player standing in his team's shirt, laid out as the source lays out its own pictures (the site's `PlayerPortrait`): not cropped to a circle; the height follows the width. */
-export function PlayerPortrait({ pid, team, test, width = 144 }: { pid: string; team?: string; test?: boolean; width?: number }) {
+/** `fade` masks the bottom of the picture to transparent (a `MaskedView`, so it dissolves into whatever is behind, a page wash included), so a portrait that stands on the edge of a card does not end in a hard cut. */
+export function PlayerPortrait({ pid, team, test, width = 144, fade }: { pid: string; team?: string; test?: boolean; width?: number; fade?: boolean }) {
   const { faces, shirts, loaded } = useUrls(pid, team, test);
   const [face, setFace] = useState(0), [shirt, setShirt] = useState(0);
   const h = width * (shirts[shirt] ? WITH_SHIRT : FACE);
-  return (
+  const body = (
     <View style={{ width, height: h }}>
       {loaded && !faces[face] ? <Helmet width={width} height={width * FACE} /> : null}
       {faces[face] ? (
@@ -125,5 +128,11 @@ export function PlayerPortrait({ pid, team, test, width = 144 }: { pid: string; 
         />
       ) : null}
     </View>
+  );
+  if (!fade) return body;
+  return (
+    <Masked style={{ width, height: h }} maskElement={<LinearGradient colors={[tint.black(1), tint.black(1), tint.black(0)]} locations={[0, 0.62, 1]} style={{ width, height: h }} />}>
+      {body}
+    </Masked>
   );
 }
