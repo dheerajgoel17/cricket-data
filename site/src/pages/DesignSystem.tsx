@@ -631,8 +631,8 @@ export function DesignSystemPage() {
                 { id: "lay", label: "Lay", tone: "lay", points: [{ t: 0, y: 1.54 }, { t: 6e5, y: 1.52 }, { t: 12e5, y: 1.48 }, { t: 18e5, y: 1.5 }] },
               ]} />
               <MoveChart label="Session movement" decimals={0} series={[
-                { id: "low", label: "Lower figure", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
-                { id: "high", label: "Higher figure", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
+                { id: "low", label: "Lay", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
+                { id: "high", label: "Back", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
               ]} />
             </div>
           </div>

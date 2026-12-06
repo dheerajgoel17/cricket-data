@@ -32,7 +32,9 @@ OVER_WORDS, UNDER_WORDS = {"over", "yes", "o"}, {"under", "not", "no", "u"}
 CLOSING = {"exit", "green_up"}  # one action for settlement: the position is closed
 ACTIONABLE = {"entry", "exit", "green_up", "profit_shift"}
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-GAPS = {"cloudflare": 1.0, "groq": 6.5, "gemini": 4.5}  # Groq: about 9 posts a minute keeps it inside its 8,000 tokens a minute  # seconds between calls to one reader, inside each free tier's per-minute limit
+OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
+OPENROUTER_MODELS = ("google/gemma-4-31b-it:free", "openrouter/free")  # the first free model, then the router that picks any free one that is up
+GAPS = {"cloudflare": 1.0, "groq": 6.5, "gemini": 4.5, "openrouter": 3.5}  # Groq: about 9 posts a minute keeps it inside its 8,000 tokens a minute  # seconds between calls to one reader, inside each free tier's per-minute limit
 SCHEMA = {"name": "tip_reading", "strict": True, "schema": {"type": "object", "additionalProperties": False, "required": ["intent", "closes", "side", "plays", "note"],
           "properties": {"intent": {"type": "string", "enum": list(INTENTS)}, "closes": {"type": "string"}, "side": {"type": "string"}, "note": {"type": "string"},
                          "plays": {"type": "array", "items": {"type": "object", "additionalProperties": False,
@@ -52,7 +54,9 @@ def readers() -> list[dict[str, str]]:
         have["groq"] = {"name": "groq", "endpoint": GROQ_ENDPOINT, "token": os.environ["GROQ_API_KEY"].strip(), "model": os.getenv("TIPS_READ_GROQ_MODEL") or GROQ_MODEL}
     if os.getenv("GEMINI_API_KEY", "").strip():
         have["gemini"] = {"name": "gemini", "endpoint": "", "token": os.environ["GEMINI_API_KEY"].strip(), "model": os.getenv("TIPS_READ_GEMINI_MODEL") or "gemini-3.5-flash-lite"}
-    order = [n.strip() for n in (os.getenv("TIPS_AI_READERS") or "cloudflare,groq,gemini").split(",")]
+    if os.getenv("OPENROUTER_API_KEY", "").strip():  # the last resort: asked only when the readers before it gave nothing
+        have["openrouter"] = {"name": "openrouter", "endpoint": OPENROUTER_ENDPOINT, "token": os.environ["OPENROUTER_API_KEY"].strip(), "model": os.getenv("TIPS_READ_OPENROUTER_MODEL") or OPENROUTER_MODELS[0]}
+    order = [n.strip() for n in (os.getenv("TIPS_AI_READERS") or "cloudflare,groq,gemini,openrouter").split(",")]
     return [have[n] for n in order if n in have]
 
 
@@ -254,7 +258,11 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
         url, headers = reader["endpoint"], {"Authorization": f"Bearer {reader['token']}", "Content-Type": "application/json", "User-Agent": "cricket-tips-reader/1.0"}
         body = {"model": reader["model"], "temperature": 0, "max_completion_tokens": 200,
                 "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": prompt}]}
-        if name == "groq":
+        if name == "openrouter":
+            body["response_format"] = {"type": "json_object"}
+            if reader["model"] == OPENROUTER_MODELS[0]:
+                body["models"] = list(OPENROUTER_MODELS)  # OpenRouter's own fallback when the first free model is busy
+        elif name == "groq":
             body["response_format"] = {"type": "json_object"}
             if reader["model"] == GROQ_MODEL:
                 body.update(reasoning_effort="none", reasoning_format="hidden")

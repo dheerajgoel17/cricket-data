@@ -58,7 +58,8 @@ export function MoveChart({ series, decimals = 2, label }: { series: MoveSeries[
   );
 }
 
-const pair = (p?: { a?: string; b?: string } | null) => (p && (p.a || p.b) ? [p.a, p.b].filter(Boolean).join(" – ") : "");
+/** A session / run line is two figures: the lower is the lay (no), the higher the back (yes). Shown lay first, then back; equal figures keep that order. */
+const pair = (p?: { a?: string; b?: string } | null) => (p && (p.a || p.b) ? [p.a, p.b].filter(Boolean).sort((x, y) => (parseFloat(x as string) || 0) - (parseFloat(y as string) || 0)).join(" – ") : "");
 
 /** What is on offer now, as the source writes it: the favourite's back and lay, and the session / run line with the overs it is for. Raw figures; nothing is worked out. */
 export function OddsStrip({ markets, className }: { markets: any; className?: string }) {
@@ -81,7 +82,7 @@ export function OddsStrip({ markets, className }: { markets: any; className?: st
 
 const group = (g: any, tone: [MoveSeries["tone"], MoveSeries["tone"]]): MoveSeries[] => {
   const low = g.points.map((p: any) => ({ t: p.t, y: Math.min(...[p.a, p.b].filter((v) => v != null)) })), high = g.points.map((p: any) => ({ t: p.t, y: Math.max(...[p.a, p.b].filter((v) => v != null)) }));
-  return [{ id: "low", label: "Lower figure", tone: tone[0], points: low }, { id: "high", label: "Higher figure", tone: tone[1], points: high }];
+  return [{ id: "low", label: "Lay", tone: tone[0], points: low }, { id: "high", label: "Back", tone: tone[1], points: high }];
 };
 
 /**

@@ -96,7 +96,7 @@ def test_an_entry_is_clear_only_when_its_plays_check_out_against_the_post():
 
 
 def test_readers_follow_the_keys_that_are_set(monkeypatch):
-    for k in ("GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
+    for k in ("OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
         monkeypatch.delenv(k, raising=False)
     assert tips_read.readers() == []
     monkeypatch.setenv("GROQ_API_KEY", "g")
@@ -106,6 +106,8 @@ def test_readers_follow_the_keys_that_are_set(monkeypatch):
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
     assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "gemini"]
+    monkeypatch.setenv("OPENROUTER_API_KEY", "o")
+    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "gemini", "openrouter"]  # the last resort goes last
     monkeypatch.setenv("TIPS_AI_READERS", "gemini,cloudflare")
     assert [r["name"] for r in tips_read.readers()] == ["gemini", "cloudflare"]
     monkeypatch.setenv("TIPS_AI_READ", "1")

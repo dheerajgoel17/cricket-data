@@ -650,3 +650,16 @@ def test_surname_alone_finds_the_one_player_with_it():
     assert tips_settle._player(match, "Ngidi", "") is None
     twin = {"players": [{"player": "A Khan", "runs": "1"}, {"player": "B Khan", "runs": "2"}]}
     assert tips_settle._player(twin, "Khan", "") is None  # two players with the surname: never a guess
+
+
+def test_prop_on_a_player_in_neither_xi_is_void():
+    """Both XIs listed and nobody has the name: the player did not play, so the book voids it. A misspelt name of a player who did play must not void."""
+    xi = [{"player": f"A{i} Smith{i}", "player_id": f"p{i}", "runs": "10", "balls": "9"} for i in range(22)] + [{"player": "K Rabada", "player_id": "r", "runs": "7", "balls": "6"}]
+    match = {**MATCH, "players": xi}
+    tip = {**TIP, "kind": "prop", "player_name": "Ngidi", "stat": "runs", "match_a": "North Stars", "match_b": "South", "text": "Ngidi over 1.5 runs"}
+    got = tips_settle.settle_one(tip, [], [match])
+    assert (got["status"], got["pnl_u"]) == ("void", 0)
+    near = {**tip, "player_name": "Rabda"}
+    assert (tips_settle.settle_one(near, [], [match]) or {}).get("status") != "void"
+    short = {**MATCH, "players": xi[:5]}
+    assert tips_settle.settle_one(tip, [], [short]) is None  # squads not listed: unknown, not void

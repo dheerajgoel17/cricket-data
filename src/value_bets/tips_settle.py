@@ -334,6 +334,17 @@ def _player(match: dict, name: str, pid: str, surname_only: bool = True) -> dict
     return hits[0] if len(hits) == 1 else None
 
 
+def _not_in_squads(match: dict, name: str, pid: str) -> bool:
+    """True only when both XIs are listed (20+ players) and nobody in them has this id or this surname, so a spelling slip never voids a played player."""
+    rows = match.get("players") or []
+    if len(rows) < 20 or not name:
+        return False
+    if pid and any(p.get("player_id") == pid for p in rows):
+        return False
+    surname = name.split()[-1].lower()
+    return not any((p.get("player") or "").split()[-1:] and (_s := (p.get("player") or "").split()[-1].lower()) and (_s == surname or _one_letter_off(surname, _s)) for p in rows)
+
+
 def _one_letter_off(a: str, b: str) -> bool:
     """Same word but for one substituted, missing or extra letter; both at least five letters so short names never blur together."""
     if a == b or min(len(a), len(b)) < 5 or abs(len(a) - len(b)) > 1:
@@ -792,6 +803,9 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 if prop_stat == "points" and p.get("points") not in (None, ""):
                     value = int(p["points"])
                 resolved = {"player_id": p.get("player_id") or None, "player_name": p["player"], "stat": prop_stat}
+            elif not p and match.get("result") in ("win", "tie", "draw") and not int(tip.get("inn") or 0) and _not_in_squads(match, player, pid):
+                voided = True  # named by the tipster but in neither side's XI: the book voids a player who did not play
+                resolved = {"player_id": None, "player_name": player, "stat": tip.get("stat") or "runs"}
             if value is None and not voided and arc:
                 player_id, value = _archive_player({**tip, "player_name": player, **resolved}, arc)
                 if player_id:
