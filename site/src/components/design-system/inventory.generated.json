@@ -119,6 +119,7 @@
       "RootLayout"
     ],
     "dependencies": [
+      "mobile/src/ui/toast.tsx",
       "mobile/src/ui/animated-splash.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/sign-in-sheet.tsx",
@@ -1370,6 +1371,17 @@
       "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/source-mark.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/toast.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "ToastHost"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx"
     ]
   },
   {
