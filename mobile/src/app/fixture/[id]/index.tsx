@@ -10,7 +10,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
 import { liveForFixture, scorecardRank, teamKey } from "@cricket/engine/live.js";
 import { fixtureBooks, sameFixture } from "@cricket/engine/lines.js";
-import { propQuoteRows, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { propQuoteRows, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { modelSide, propStatLabel } from "@cricket/engine/props-view.js";
 import { DEFAULTS, SORT_LABEL, WIN_LABEL, activeFilters, clearFilter, enoughHistory, narrow, options, order, type Screener, type Sort, type Win } from "@site/lib/screener";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -44,7 +44,7 @@ import { useScreenInsets } from "@/ui/insets";
 import { MatchAccordions, ScorecardCard } from "@/ui/live-board";
 import { MatchFancy } from "@/ui/match-fancy";
 import { resolveBookPlayer } from "@site/lib/book-player";
-import { livePropRows, savedPropMarkets, savedRows } from "@cricket/engine/inplay-lines.js";
+import { savedPropMarkets, savedRows } from "@cricket/engine/inplay-lines.js";
 import { SavedInplay } from "@/ui/saved-inplay";
 import { TeamBadge } from "@/ui/team-badge";
 import { INNINGS_BALLS } from "@site/lib/scorecard-names";
@@ -77,7 +77,7 @@ export default function FixturePage() {
   const saved = useSavedInplay(f?.id ?? id);
   const final = item?.state === "final";
   const books = useMemo(() => (f ? fixtureBooks(doc, f) : { props: false, fancy: false }), [doc, f]);
-  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && (livePropRows(doc, f).length > 0 || (final && savedRows(saved, [f.a, f.b], "props").length > 0))) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : true)), [books, doc, f, final, saved]);
+  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && (final && savedRows(saved, [f.a, f.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : true)), [books, doc, f, final, saved]);
   const [tabAsked, setTab] = useState<string | undefined>(tabParam);
   useEffect(() => { setTab(tabParam); }, [id, tabParam]);
   const tab = tabs.some(([k]) => k === tabAsked) ? tabAsked! : tabs[0][0];
@@ -92,7 +92,7 @@ export default function FixturePage() {
   const quoted = useMemo<Row[]>(() => {
     if (!f) return [];
     const resolve = store && rz ? (name: string, sides: string[]) => resolveBookPlayer(name, sides, rz, store, (side) => store.teams.findIndex((t: any) => teamKey(t.n) === teamKey(side))) : null;
-    const markets = final ? savedPropMarkets(saved, [f.a, f.b]) : [...livePropRows(doc, f), ...unindexedLiveProps(doc, f, store)];
+    const markets = final ? savedPropMarkets(saved, [f.a, f.b]) : []; // a live market we hold no history for is not listed
     return propQuoteRows(markets, f, store, resolve);
   }, [doc, f, final, rz, saved, store]);
   // this match: the same two sides, a Test on any of its days, not the series' next game

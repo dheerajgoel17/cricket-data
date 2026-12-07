@@ -9,7 +9,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
 import { LIVE_TTL_MS, liveForFixture, lineNotIn, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
-import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { Tick } from "./tick";
 import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture, scopeTag } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
@@ -47,7 +47,7 @@ import { ActiveChip } from "./chip";
 import { ScreenerFilters } from "./screener-filters";
 import { PropStar } from "./star";
 import { resolveBookPlayer } from "@/lib/book-player";
-import { livePropRows, savedPropMarkets } from "@cricket/engine/inplay-lines.js";
+import { savedPropMarkets } from "@cricket/engine/inplay-lines.js";
 import { PlayerName } from "./player-name";
 import { BatterSpot, InPlayBadge, LineMove } from "./live-spot";
 import { PlayerAvatar } from "./portrait";
@@ -521,7 +521,7 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
     if (!teams) return [];
     const f = { a: teams[0], b: teams[1], start, fmt };
     const resolve = (name: string, sides: string[]) => resolveBookPlayer(name, sides, rz, store, (side) => store.teams.findIndex((t: any) => teamKey(t.n) === teamKey(side)));
-    const markets = saved ? savedPropMarkets(saved, teams) : [...livePropRows(bookDoc, f), ...unindexedLiveProps(bookDoc, f, store)];
+    const markets = saved ? savedPropMarkets(saved, teams) : []; // a live market we hold no history for is not listed
     return propQuoteRows(markets, f, store, resolve);
   }, [bookDoc, fmt, rz, saved, start, store, teams]);
   const allRows = useMemo(() => withPropQuotes(data, quoted), [data, quoted]);

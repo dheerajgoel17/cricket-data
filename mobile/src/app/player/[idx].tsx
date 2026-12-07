@@ -1,5 +1,6 @@
 import { LineTrail } from "@/ui/market-panel";
 import { useLinesLive } from "@/lib/use-lines-live";
+import { InPlayBadge } from "@/ui/live-bits";
 import { push } from "@/lib/nav";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useMemo, useRef, useState, type ComponentRef, type MutableRefObject } from "react";
@@ -227,6 +228,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
   // the match the graph is of: the one his line is in play on (a batter nobody priced before the start has no other), else the one on the page
   const inPlay = (useLinesLive().data?.lines || []).find((l: any) => l.pid === pid && l.stat === stat && l.fmt === fmt && l.books?.some((b: any) => b.live));
   const [ha, hb] = String(next?.match || "").split(/\s+vs\s+/i);
+  const quotedLive = !!book?.lines.some((l: any) => l.books.some((b: any) => b.live));
   const [la, lb] = String(inPlay?.match || "").split(/\s+vs\s+/i);
   const liveMatch = next ? liveForFixture(s.live.data, { a: next.team || ha, b: next.opp || hb, start: next.start, fmt }) : null;
   const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc!, live: true } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
@@ -280,7 +282,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
           <Metric compact k={book ? "Line" : "Research line"}>{`${sideLetter} ${line}`}</Metric>
           <Metric compact k="Hit rate"><View style={styles.countRow}>{arrow(cur.p == null ? null : cur.p >= 0.5)}{cur.p == null ? <Text style={styles.metricNum}>–</Text> : <CountUp value={Math.round(cur.p * 100)} suffix="%" style={styles.metricNum} />}</View></Metric>
           <Metric compact k="Fair price">{cur.p ? <CountUp value={1 / cur.p} digits={2} style={styles.metricNum} /> : "–"}</Metric>
-          <Metric compact text k="Prop">{book ? label : <View style={{ gap: 2 }}><Text style={styles.metricTextSm}>{label}</Text><Text style={styles.notListed}>Not listed</Text></View>}</Metric>
+          <Metric compact text k="Prop">{book ? (quotedLive && inPlay ? <View style={{ gap: 2, alignItems: "flex-start" }}><Text style={styles.metricTextSm}>{label}</Text><InPlayBadge held={inPlay.books!.every((b: any) => !b.live || b.held)} /></View> : label) : <View style={{ gap: 2 }}><Text style={styles.metricTextSm}>{label}</Text><Text style={styles.notListed}>Not listed</Text></View>}</Metric>
         </View>
       </Animated.View>
 
@@ -353,7 +355,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
                 </>
               ) : (
                 <Press scale={1} onPress={() => { void Haptics.selectionAsync(); setLine(book!.main.line); }} accessibilityRole="button" style={styles.wrongLine}>
-                  <Text style={styles.sub}>The books price {book!.main.line}, not {line}. <Text style={styles.link}>Use {book!.main.line}</Text></Text>
+                  <Text style={styles.sub}>{quotedLive ? "The line has moved to" : "The books price"} {book!.main.line}, not {line}. <Text style={styles.link}>Use {book!.main.line}</Text></Text>
                 </Press>
               )}
             </View>

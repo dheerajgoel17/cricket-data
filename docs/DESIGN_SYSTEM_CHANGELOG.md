@@ -1131,3 +1131,7 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 ### 2026-12-07 · In-play rows match pre-match; line-history graph
 - **Components:** web `liveFancyRow` / `LineTrail` (`market-panel.tsx`); app `LiveMarketRow` / `LineTrail` (`ui/market-panel.tsx`).
 - **Change:** In-play fancy rows drop the book-name line and read like pre-match rows, one row per market. `LineTrail` reuses `MoveChart` for a market's line since it first appeared.
+
+### 2026-12-07 · Only markets with history; live price on the player page
+- **Components:** web `liveFancyRow`, `Player`; app `LiveMarketRow`, `player/[idx]`.
+- **Change:** No new variant. In-play rows with no history are not listed; an over's odd / even row shows its record. The player page shows the in-play line with the existing In play line badge.

@@ -490,6 +490,26 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
   return { ...doc, lines, fancy, live, live_sig: sig };
 }
 
+/**
+ * The lines a player page reads: the pre-match file plus his in-play lines (`merged`, from `liveMerge`) for a stat, innings and match no pre-match line covers. A link that opened an in-play
+ * line (`asked`: its stat and line, one no pre-match line stands at and nearer the in-play one) reads that in place of the pre-match lines there. Returns `pre` itself when nothing is added.
+ */
+export function playerLines(pre, merged, pid, asked = {}) {
+  if (!pre?.lines || !merged || merged === pre) return pre;
+  const add = [], drop = new Set();
+  for (const l of merged.lines || []) {
+    if (l.pid !== pid || !l.books?.some((b) => b.live)) continue;
+    const there = pre.lines.filter((p) => p.pid === pid && p.stat === l.stat && lineScope(p) === lineScope(l) && samePair(p, { home: l.home, away: l.away, kickoff: l.start_utc }));
+    if (there.length) {
+      const want = asked.stat === l.stat ? asked.line : null;
+      if (!Number.isFinite(want) || there.some((p) => p.line === want) || there.some((p) => Math.abs(p.line - want) < Math.abs(l.line - want))) continue;
+      for (const p of there) drop.add(p);
+    }
+    add.push(l);
+  }
+  return add.length ? { ...pre, lines: [...pre.lines.filter((p) => !drop.has(p)), ...add] } : pre;
+}
+
 /** Player markets displayed as quoted when they have no scored Props row. */
 export function livePropRows(doc, fixture, stat = "all") {
   const seen = new Set();

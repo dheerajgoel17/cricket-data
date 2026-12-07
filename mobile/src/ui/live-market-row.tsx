@@ -52,6 +52,10 @@ function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = 
  * Laid out as a pre-match row (no line under the title). `onOpen` opens that session's market page; a market with no page opens its line history (`onGraph`).
  */
 export function LiveMarketRow({ m, scored, sides, teams, test, onOpen, onGraph, separated }: { onGraph?: () => void; m: any; scored?: any | null; sides?: string[]; teams?: [string, number][]; test?: boolean; onOpen?: (r: any) => void; separated?: boolean }) {
+  if (scored?.parity) {
+    const side = liveMarketSide(m.market, sides || []);
+    return <OverviewRow separated={separated} r={{ ...scored, label: titled(liveMarketTitle(m.market, sides || [], side), side) }} sub={scored.sub} />;
+  }
   if (scored) return <OverviewRow separated={separated} r={scored} onOpen={onOpen && scored.key ? () => onOpen(scored) : onGraph} />;
   if (m.kind === "ou") {
     const row = ouRow(m, sides, teams, !!test);

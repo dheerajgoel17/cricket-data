@@ -271,6 +271,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/market-panel.tsx",
+      "mobile/src/ui/live-bits.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/stack-bars.tsx",
@@ -3442,6 +3443,7 @@
     "dependencies": [
       "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/market-panel.tsx",
+      "site/src/components/app/live-spot.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/input.tsx",
