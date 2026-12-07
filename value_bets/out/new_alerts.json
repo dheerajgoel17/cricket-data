@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-07 06:07 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-07 07:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Dubai Capitals|Sharjah Warriorz|2026-12-08",
+   "match": "Dubai Capitals vs Sharjah Warriorz",
+   "start_utc": "2026-12-08T14:30:00Z",
+   "start_ist": "2026-12-08 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - James Vince",
+   "team_scope": "",
+   "selection": "James Vince 50+ yes",
+   "player_matched_as": "JM Vince",
+   "player_id": "a15618fe",
+   "player_team": "Sharjah Warriorz",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "over",
+   "best_odds": 4.9,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 4.9,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0736,
+   "implied_prob": 0.2041,
+   "fair_odds": 4.568,
+   "fair_prob": 0.2189,
+   "model_prob": 0.211,
+   "market_prob": 0.2253,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0726,
+   "edge_pct": 7.26,
+   "kelly_quarter_stake_pct": 0.47,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 21% vs market 23% for 50+ runs; form 30.2 runs/inn recency-weighted T20 (n_eff 102.2; last 5: 9, 1, 25, 19, 23), bats in 98% of games played; at Dubai International Cricket Stadium, Dubai: 31 inns avg 28.0; vs Dubai Capitals: 9 inns avg 44.1; context adj: team H2H context +2%; weather: high humidity 75%",
+   "notes": "2 market source(s) for fair price; model 0.211 vs market 0.225; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 102.2,
+    "expected": 31.85,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.978,
+    "venue_matched": "dubai international cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 75,
+    "cloud_pct": 59,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "b12d97d92309e3e1",
+   "alert_key": "male|Dubai Capitals|Sharjah Warriorz|2026-12-08|batter_milestone||James Vince 50+ yes|49.5|over",
+   "alerted_at_ist": "2026-12-07 07:03 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
