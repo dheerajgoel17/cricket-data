@@ -247,9 +247,10 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
                 (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=pick.get("line_text") or text,
                                  announced_pick={k: v for k, v in pick.items() if k != "line_text"}, **kwargs))]
 
+    day = any(str((r.get("pick") or {}).get("market") or "").startswith("day_") for r in rows)  # the models have no day-total market: the parser's play stands
     before = len(tips_read._STATE.get("held") or [])
     out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
-                        photo_url, fixtures, _recent_context, rebuild)
+                        photo_url, fixtures, _recent_context, None if day else rebuild)
     held = tips_read._STATE.get("held") or []
     if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
         _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,

@@ -136,7 +136,14 @@ def parse_balls(events: list[dict], key: str = "", scorecard=None) -> list[Ball]
             slot = (e["type"], e["inning"], e.get("delivery") if e["type"] == "b" else e.get("o"), e.get("o"))
             if slot not in latest or e["id"] > latest[slot]["id"]:
                 latest[slot] = e  # a corrected re-entry carries the same delivery number and a newer id
-    deliveries = sorted((e for e in latest.values() if e["type"] == "b"), key=lambda e: (e["inning"], e["id"]))
+    legal: dict[tuple, dict] = {}  # an over has one legal ball per number, so a second one is the scorer's correction under a new delivery number
+    extras: list[dict] = []
+    for e in sorted((e for e in latest.values() if e["type"] == "b"), key=lambda e: e["id"]):
+        if decode(str(e.get("b", "")))[3] and e.get("o"):
+            legal[e["inning"], e["o"]] = e
+        else:
+            extras.append(e)
+    deliveries = sorted([*legal.values(), *extras], key=lambda e: (e["inning"], e["id"]))
     cards = {(e["inning"], e.get("o")): e for e in latest.values() if e["type"] == "w"}
     codes = _final_codes(events, deliveries)
 

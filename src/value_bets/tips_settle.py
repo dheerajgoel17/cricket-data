@@ -687,6 +687,38 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
     return score
 
 
+_DAY_MARKET = re.compile(r"day_([1-5])_runs")
+DAY_BALLS = 432  # 80% of a Test day's 90 overs: a shorter day is a reduced one
+
+
+def settle_day(tip: dict, days: dict[str, list[dict]], matches: list[dict] = ()) -> dict[str, Any] | None:
+    """A Test day total from the days table (data/days/). The line passed is settled; short of it, a day under 80% of its overs is void unless
+    the match was won that day. The post may come up to four days before the first ball, or during the match."""
+    day = _DAY_MARKET.fullmatch(str(tip.get("market") or ""))
+    posted = parse_ts(tip.get("posted_at"))
+    names = (tip.get("match_a"), tip.get("match_b"))
+    if not day or not posted or not all(names) or tip.get("line") is None:
+        return None
+    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n, n))) for n in names)
+    near = {(posted + timedelta(days=n)).date().isoformat() for n in range(-5, 5)}
+    hits = [rows for rows in days.values() if rows[0]["date"] in near
+            and same_pair(keys, frozenset(archive.team_key(rows[0][k]) for k in ("team_a", "team_b")))]
+    if len(hits) != 1:
+        return None
+    whole = {int(r["day"]): r for r in hits[0] if not r.get("session")}
+    row = whole.get(int(day[1]))
+    if not row:
+        return None
+    value, a, b = int(row["runs"]), row["team_a"], row["team_b"]
+    won = any(m.get("result") == "win" and m["date"] == row["date"] and same_pair(keys, frozenset(archive.team_key(m[k]) for k in ("team_a", "team_b"))) for m in matches)
+    last_day_of_win = won and int(day[1]) == max(whole)
+    voided = value <= tip["line"] and int(row["balls"]) < DAY_BALLS and not last_day_of_win
+    status = "void" if voided else ledger.side_outcome(tip["side"], ledger.line_verdict(value, tip["line"]))
+    return {"match_key": f"{a} vs {b}", "match_a": a, "match_b": b, "status": status, "result_value": value,
+            "pnl_u": tip_pnl_u(status, tip.get("odds"), action=tip.get("action") or "back", units=tip.get("units") or 1),
+            "settled_at": now_utc().isoformat()}
+
+
 def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None, cashout: bool = False) -> dict[str, Any] | None:
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
@@ -893,6 +925,7 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
         m.setdefault("players", players[m["match_id"]])
     base = zipfile.ZipFile(base_zip) if base_zip else None
     scores = {}
+    day_totals = store.days_by_match()
 
     def scorecard(m):
         mid = m["match_id"]
@@ -902,7 +935,8 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
 
     try:
         for tip in open_tips:
-            patch = (settle_parlay(tip, index, matches, scorecard=scorecard) if tip.get("kind") == "parlay"
+            patch = (settle_day(tip, day_totals, matches) if _DAY_MARKET.fullmatch(str(tip.get("market") or ""))
+                     else settle_parlay(tip, index, matches, scorecard=scorecard) if tip.get("kind") == "parlay"
                      else settle_one(tip, index, matches, scorecard=scorecard, cashout=tip["id"] in cashouts))
             if patch:
                 yield tip["id"], patch

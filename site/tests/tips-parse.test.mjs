@@ -269,3 +269,8 @@ test("performance lines read as points beneath a fixture header and a done-and-d
   assert.equal(parseTipText("N H SHANTO PLAYER PERFORMANCE OVER 25.5").stat, "points");
   assert.equal(parseTipText(`DONE & DUSTED 🎯\n\n${text}`).intent, "result_update");
 });
+
+test("a Test day total is read from the market line and the quote under it", () => {
+  const pick = parseTipText("AUS v NZ 1st Test #PreMatch\n\nTotal 1st Day Runs\n\n295 Runs Not 🔻");
+  assert.deepEqual([pick.market, pick.side, pick.line, pick.odds, pick.match_a, pick.match_b], ["day_1_runs", "under", 294.5, 2, "AUS", "NZ"]);
+});

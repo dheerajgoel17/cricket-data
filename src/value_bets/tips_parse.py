@@ -4,6 +4,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .fancy import day_runs_key
+
 _STAT_MAP = {
     "run": "runs", "runs": "runs",
     "wicket": "wickets", "wickets": "wickets", "wkt": "wickets", "wkts": "wickets",
@@ -376,6 +378,18 @@ def match_sides(text: str) -> dict[str, str]:
     return bits
 
 
+_DAY_QUOTE = re.compile(r"(?P<line>\d{2,3}(?:\.\d+)?)\s*(?:runs?\s+)?(?P<side>yes|not|no|over|under)\b[^A-Za-z0-9]*", re.I)
+
+
+def day_total(lines: list[str]) -> tuple[str, float, str] | None:
+    """A Test's day total: the market on one line ("Total 1st Day Runs"), the quote on the next ("295 Runs Not"). Sessions are not read: their numbering is approximate."""
+    for head, quote in zip(lines, lines[1:], strict=False):
+        key = day_runs_key(head)
+        if key and "_s" not in key and (m := _DAY_QUOTE.fullmatch(quote)):
+            return key, float(m["line"]), m["side"].lower()
+    return None
+
+
 def parse_tip_text(text: str) -> dict[str, Any] | None:
     if is_conditional_entry(text):
         return None
@@ -416,10 +430,14 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
 
     selection = lines[1] if len(lines) > 1 and _PREMATCH.match(first) else first
     pick: dict[str, Any] | None = None
+    if day := day_total(lines):
+        key, number, word = day
+        pick = {"kind": "fancy", "team": "", "market": key, "inn": 0, "side": "over" if word in ("yes", "over") else "under",
+                "line": _half(word, number), **stake_bits, "odds": _extract_odds(raw) or (2.0 if word in ("yes", "no", "not") else 1.85), **match_bits}
     pp = _ANNOUNCED_PP.match(selection) or next((match for ln in lines if (match := _PERFORMANCE.match(ln))), None)
     high = _ANNOUNCED_HIGH_OVER.match(selection)
     runs = _STAKED_RUNLINE.fullmatch(first) if re.search(r"\bstakes?\b", raw, re.I) else None
-    if quote := pp or high or runs:
+    if not pick and (quote := pp or high or runs):
         side = quote["side"].lower()
         pick = {"kind": "prop" if pp else "fancy", "side": "over" if side in ("yes", "over", "overs") else "under",
                 "line": _half(side, float(quote["line"])), **stake_bits, **match_bits}

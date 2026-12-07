@@ -182,6 +182,19 @@ export function classifyTipIntent(raw, pick) {
  * @param {string} text
  * @returns {null | object}
  */
+const DAY_HEAD = /^(?:total\s+)?(?:day\s*([1-5])|([1-5])(?:st|nd|rd|th)\s+day|(first|second|third|fourth|fifth)\s+day)\s*(?:total\s+)?(?:match\s+)?runs?$/i;
+const DAY_WORDS = ["first", "second", "third", "fourth", "fifth"];
+
+/** A Test's day total: the market on one line ("Total 1st Day Runs"), the quote on the next ("295 Runs Not"). Mirrors tips_parse.day_total. */
+function dayTotal(lines) {
+  for (let i = 0; i + 1 < lines.length; i++) {
+    const h = DAY_HEAD.exec(lines[i]);
+    const q = h && /^(\d{2,3}(?:\.\d+)?)\s*(?:runs?\s+)?(yes|not|no|over|under)\b[^A-Za-z0-9]*$/i.exec(lines[i + 1]);
+    if (q) return { market: `day_${h[1] || h[2] || DAY_WORDS.indexOf(h[3].toLowerCase()) + 1}_runs`, line: Number(q[1]), side: q[2].toLowerCase() };
+  }
+  return null;
+}
+
 export function parseTipText(text) {
   if (CONDITIONAL_ENTRY.test(String(text || ""))) return null;
   const raw = String(text || "").replace(/\s+/g, " ").trim().replace(/^[^A-Za-z0-9]+/, ""); // marker emoji would defeat anchored patterns
@@ -216,8 +229,13 @@ export function parseTipText(text) {
   const high = /^highest\s+runs?\s+in\s+an\s+over\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups;
   const runs = /\bstakes?\b/i.test(raw)
     ? /^(?<team>[A-Za-z][A-Za-z .'-]{1,30})\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|overs?|unders?)\s*[!✅]*$/i.exec(first)?.groups : null;
+  const day = dayTotal(lines);
+  if (day) {
+    pick = { kind: "fancy", team: "", market: day.market, inn: 0, side: ["yes", "over"].includes(day.side) ? "over" : "under",
+      line: half(day.side, day.line), ...stakeBits, ...(["yes", "no", "not"].includes(day.side) && !/@|\bodds\b/i.test(raw) ? { odds: 2 } : {}), ...matchBits };
+  }
   const quote = pp || high || runs;
-  if (quote) {
+  if (!pick && quote) {
     pick = { kind: pp ? "prop" : "fancy", side: ["yes", "over", "overs"].includes(quote.side.toLowerCase()) ? "over" : "under",
       line: half(quote.side, Number(quote.line)), ...stakeBits, ...matchBits,
       ...(pp ? { player_name: cleanName(pp.player), stat: "points" }

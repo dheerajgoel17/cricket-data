@@ -356,7 +356,8 @@ def pending_provisional(store: Store) -> list[dict]:
         for r in store.read("matches", m):
             canon.add(_fixture_key(r["date"], r["team_a"], r["team_b"]))
     out, seen = [], set()
-    for d in docs:
+    taped = store.balls_match_ids()  # a fixture saved under two page names: keep the one whose ball-by-ball is stored
+    for d in sorted(docs, key=lambda d: d.get("match_id") not in taped):
         try:
             x = date.fromisoformat(d.get("date", ""))
         except ValueError:
