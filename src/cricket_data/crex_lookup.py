@@ -120,7 +120,7 @@ _COMPETITION_FAMILY = (
     ("multi", r"ranji|duleep|irani|county|sheffield|plunket|four-day|4[- ]day|first-class|championship-division|"
               r"quaid|logan-cup|shield"),
     ("50", r"vijay-hazare|deodhar|one-day|ford-trophy|royal-london|metro-bank|marsh|jlt|list-a|"
-           r"50-over|dolphins-?cup|cwc|world-cup-league"),
+           r"50-over|pro-?50|(?:^|-)d50(?:-|$)|dolphins-?cup|cwc|world-cup-league"),
     ("t20", r"t20|t-20|20-20|syed-mushtaq|big-bash|premier-league|super-smash|blast|hundred|league-t20|"
             r"super-league|csa|sa20|ilt20|mlc|cpl|bpl"),
 )
