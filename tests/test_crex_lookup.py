@@ -14,7 +14,6 @@ from cricket_data.backfill import (
     enumerate_youth_history,
     process_backfill_batch,
 )
-from cricket_data.crex_balls import backfill_targets
 from cricket_data.crex_browser import RenderedPage, extract_links
 from cricket_data.crex_lookup import (
     candidates_for,
@@ -211,18 +210,6 @@ def test_candidates_filter_by_gender_format_and_teams(index):
     cs = candidates_for(T("2024-01-14", "Afghanistan", "India", "T20I"), index)
     assert [c.crex_id for c in cs] == ["LR4"]  # not the women's / U19 matches on the same day
     assert candidates_for(T("2024-01-14", "Afghanistan", "India", "Test"), index) == []
-
-
-def test_test_backfill_finds_the_page_for_a_base_test_without_days(index, tmp_path):
-    store = Store(tmp_path)
-    store.upsert([MatchRecord(match_id="base-1", date="2026-10-09", match_type="Test", team_type="international",
-                              gender="male", team_a="Afghanistan", team_b="Bangladesh")])
-    slug = PAGES["afg_ban_only_test_2026"]
-    out = backfill_targets(store, "2026-10-01", "2026-10-31", index, set())
-    assert [(m, d, u.rsplit("/", 1)[-1], force) for m, d, u, force in out] == [(f"crex-{slug}", "2026-10-09", slug, True)]
-    assert backfill_targets(store, "2026-10-01", "2026-10-31", index, {f"crex-{slug}"}) == []
-    store.upsert_days("base-1", "2026-10-09", [{"day": "1", "session": "", "runs": "0", "wickets": "0", "balls": "0"}])
-    assert backfill_targets(store, "2026-10-01", "2026-10-31", index, set()) == []
 
 
 def test_find_match_found_renders_only_candidates(index):
@@ -606,3 +593,34 @@ def test_a_gap_task_takes_its_names_from_the_page_and_keeps_its_key(index, tmp_p
     q.add_task(task)
     stats = process_backfill_batch(q, index, FakeBrowser(), store, verbose=False, sleep=lambda s: None)
     assert stats["succeeded"] == 1 and q.done[0]["key"] == "2025-12-18-HAR-JHKD"
+
+
+def test_a_page_that_is_not_finished_is_left_for_later_not_parked(index, tmp_path, monkeypatch):
+    import cricket_data.backfill as bf
+    from cricket_data.crex_lookup import LookupResult
+    monkeypatch.setattr(bf, "_lookup", lambda *a, **k: LookupResult("not_found", reason="match status is 'Live', not finished"))
+    q = BackfillQueue(batch_size=5, delay_between_requests=0)
+    q.add_task(T("2026-12-06", "England U19", "Pakistan U19", "ODI", crex_url="/cricket-live-score/x"))
+    stats = process_backfill_batch(q, index, FakeBrowser(), Store(tmp_path), verbose=False, sleep=lambda s: None)
+    assert stats["deferred"] == 1 and not q.not_found and not q.pending and not q.in_progress
+    path = tmp_path / "q.json"
+    q.not_found.append({"key": "k1", "reason": "page is 'Upcoming', not finished", "checked": []})
+    q.not_found.append({"key": "k2", "reason": "teams differ", "checked": []})
+    q.save(path)
+    assert [d["key"] for d in BackfillQueue.load(path).not_found] == ["k2"]  # an old not-finished miss is looked at again
+
+
+def test_recent_sitemap_stamps_wait_six_hours_and_a_deferred_page_waits_twelve():
+    from datetime import datetime, timezone
+
+    from cricket_data.backfill import _too_recent
+    idx = _slugs_index(("eng-u19-vs-pak-u19-2nd-odi-pakistan-u19-tour-of-england-2026-match-updates-AA3", "2026-12-05"))
+    (e,) = idx.matches  # stamped 2026-12-05 10:00 IST = 04:30 UTC
+    assert _too_recent(e, datetime(2026, 12, 5, 9, 0, tzinfo=timezone.utc))  # 4.5 h later
+    assert not _too_recent(e, datetime(2026, 12, 5, 11, 0, tzinfo=timezone.utc))  # 6.5 h later
+    q = BackfillQueue()
+    t = T("2026-12-05", "England U19", "Pakistan U19", "ODI")
+    q.deferred[t.key()] = datetime.now().isoformat(timespec="seconds")
+    assert not q.add_task(t)  # looked at a moment ago: not queued again yet
+    q.deferred[t.key()] = "2020-01-01T00:00:00"
+    assert q.add_task(t)

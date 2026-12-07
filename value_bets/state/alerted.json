@@ -38,5 +38,65 @@
   "edge": 0.164,
   "start_utc": "2026-12-07T11:30:00Z",
   "alerted_at": "2026-12-06T15:33:31.339988+00:00"
+ },
+ "male|Gulf Giants|MI Emirates|2026-12-07|batter_sixes||David Miller under 0.5|0.5|under": {
+  "edge": 0.1376,
+  "start_utc": "2026-12-07T14:30:00Z",
+  "alerted_at": "2026-12-06T18:09:00.605564+00:00"
+ },
+ "male|Gulf Giants|MI Emirates|2026-12-07|bowler_wickets||Rashid Khan under 1.5|1.5|under": {
+  "edge": 0.09,
+  "start_utc": "2026-12-07T14:30:00Z",
+  "alerted_at": "2026-12-06T18:09:00.605564+00:00"
+ },
+ "male|Gulf Giants|MI Emirates|2026-12-07|batter_fours||Nicholas Pooran under 1.5|1.5|under": {
+  "edge": 0.0893,
+  "start_utc": "2026-12-07T14:30:00Z",
+  "alerted_at": "2026-12-06T19:33:28.899039+00:00"
+ },
+ "male|Gulf Giants|MI Emirates|2026-12-07|batter_fours||MDKJ Perera under 1.5|1.5|under": {
+  "edge": 0.0548,
+  "start_utc": "2026-12-07T14:30:00Z",
+  "alerted_at": "2026-12-06T19:33:28.899039+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|bowler_wickets||Keshav Maharaj under 1.5|1.5|under": {
+  "edge": 0.1605,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-07T00:33:36.391204+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|bowler_wickets||Bjorn Fortuin under 1.5|1.5|under": {
+  "edge": 0.0897,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-07T00:33:36.391204+00:00"
+ },
+ "male|Gulf Giants|MI Emirates|2026-12-07|batter_sixes||DA Miller under 0.5|0.5|under": {
+  "edge": 0.1251,
+  "start_utc": "2026-12-07T14:30:00Z",
+  "alerted_at": "2026-12-07T00:33:36.391204+00:00"
+ },
+ "male|Gulf Giants|MI Emirates|2026-12-07|batter_fours||DA Miller under 1.5|1.5|under": {
+  "edge": 0.0664,
+  "start_utc": "2026-12-07T14:30:00Z",
+  "alerted_at": "2026-12-07T00:33:36.391204+00:00"
+ },
+ "male|Dubai Capitals|Sharjah Warriorz|2026-12-08|batter_milestone||James Vince 50+ yes|49.5|over": {
+  "edge": 0.0726,
+  "start_utc": "2026-12-08T14:30:00Z",
+  "alerted_at": "2026-12-07T01:33:21.144545+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|batter_sixes||Towhid Hridoy under 0.5|0.5|under": {
+  "edge": 0.1165,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-07T02:33:33.968124+00:00"
+ },
+ "male|Dubai Capitals|Sharjah Warriorz|2026-12-08|batter_sixes||Sediqullah Atal under 0.5|0.5|under": {
+  "edge": 0.1101,
+  "start_utc": "2026-12-08T14:30:00Z",
+  "alerted_at": "2026-12-07T03:32:59.792357+00:00"
+ },
+ "male|Dubai Capitals|Sharjah Warriorz|2026-12-08|batter_fours||Sediqullah Atal under 1.5|1.5|under": {
+  "edge": 0.0888,
+  "start_utc": "2026-12-08T14:30:00Z",
+  "alerted_at": "2026-12-07T03:32:59.792357+00:00"
  }
 }
