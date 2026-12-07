@@ -14,6 +14,10 @@ sitemaps and render ordinary match pages in headless Chromium, with delays and b
 | `cricsheet_missing` | the source (topped up every run) | domestic T20 / List A / FC matches keep their own type, never relabelled T20I/ODI |
 | `cricsheet_withheld` | Source A's match sitemap: every finished men's `afg` match | opponents/dates/URLs all come from the sitemap, nothing hard-coded |
 
+| `cricsheet_missing` (youth) | Source A's match sitemap: every finished match of each under-19 national side that has a fixture in `data/fixtures/upcoming.csv` (both sides must be under-19 national sides; `enumerate_youth_history`) | Base carries no men's youth cricket and the recent-match scraper only reaches back a few days, so a side such as England U19 had one match and the Match Fancy tab said "Not enough history". Already-saved slugs are skipped; a sitemap `lastmod` that disagrees with the page is a `not_found`, never a guess |
+
+| `cricsheet_missing` (gaps) | every finished sitemap match since 2015 that no stored match covers (`enumerate_gaps`: same day ±1, both side codes plausible for stored names; A sides, leagues Base does not carry) | the slug only has codes, so the task has placeholder names (`names_from_page`) and the page's own names stand in; date, format, gender and finished status are still confirmed. Sitemap entries stamped with a date years after their season (the refresh day) are skipped |
+
 The Afghanistan Premier League has no entry in Source A's sitemaps (Source A lists the *Shpageeza Cricket
 League* and *Kabul Premier League*, which are different tournaments), so nothing is queued for it.
 `WITHHELD_COMPETITION_PATTERN` in `backfill.py` picks it up automatically if Source A ever adds it.

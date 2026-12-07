@@ -3,7 +3,8 @@
 Two kinds of task live in one persistent queue (``data/state/backfill_queue.json``):
 
 * ``cricsheet_missing``: every match on $BASE_DATA_URL/missing/;
-* ``cricsheet_withheld``: Afghanistan men's matches, enumerated from Source A's own sitemap.
+* ``cricsheet_withheld``: Afghanistan men's matches, enumerated from Source A's own sitemap;
+* ``cricsheet_missing`` too: the history of every youth side (``enumerate_youth_history``).
 
 Each run takes a small batch, looks every task up with ``crex_lookup.find_match`` (strict date /
 team / format confirmation on the rendered page) and saves what it finds. The outcome of a task is
@@ -21,8 +22,8 @@ import json
 import re
 import time
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
-from datetime import date, datetime
+from dataclasses import asdict, dataclass, field, replace
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Literal
 
@@ -30,12 +31,13 @@ from .crex_lookup import (
     NATIONS,
     LookupResult,
     code_is,
+    code_plausible,
     confirm,
     fetch_record,
     find_match,
     parse_match_page,
 )
-from .crex_sitemap import CREXSitemapIndex, MatchEntry
+from .crex_sitemap import CREXSitemapIndex, MatchEntry, season_years
 from .hosts import rel
 from .permanent_matches import MissingMatch, fetch_cricsheet_missing_matches
 
@@ -59,6 +61,7 @@ class BackfillTask:
     last_error: str | None = None
     crex_url: str | None = None  # known Source A page (Afghanistan tasks come from the sitemap)
     rejected_ids: list[str] = field(default_factory=list)  # candidate pages already ruled out
+    names_from_page: bool = False  # the sitemap slug only has codes: the page's own team names stand in for the task's
 
     def key(self) -> str:
         return f"{self.date}-{self.team_a}-{self.team_b}"
@@ -284,6 +287,123 @@ def enumerate_afghanistan_matches(queue: BackfillQueue, index: CREXSitemapIndex,
     return stats
 
 
+# ---- youth side history ----------------------------------------------------------------------------
+_YOUTH_NAME = re.compile(r"^(?P<nation>.+?)\s+U(?P<age>\d{2})(?P<w>[\s-]*Women)?$", re.I)
+_NATION_CODE = {name.lower(): code for code, name in NATIONS.items()}
+_YOUTH_CODE = re.compile(r"^(?P<base>[a-z]+?)(?P<w>w)?u(?P<age>\d{2})$")
+
+
+def youth_side(name: str) -> tuple[str, int, bool] | None:
+    """(nation code, age band, women) for a national youth side's name ("England U19", "India U23", "India U19-Women"); None for any other side."""
+    m = _YOUTH_NAME.match((name or "").strip())
+    code = _NATION_CODE.get(m.group("nation").lower()) if m else None
+    return (code, int(m.group("age")), bool(m.group("w"))) if m and code else None
+
+
+def _youth_code(code: str) -> tuple[str, int, bool] | None:
+    """(nation code, age band, women) for a slug code of a youth side ("eng-u19", "canu19", "engwu19", "ind-u23")."""
+    parts = code.split("-")  # the slug split can leave the match label on ("indwu19-1st")
+    while len(parts) > 1 and re.fullmatch(r"\d+(?:st|nd|rd|th)|qtr|only|place|\d+", parts[-1]):
+        parts.pop()
+    m = _YOUTH_CODE.match("".join(parts))
+    if not m or m.group("base") not in NATIONS:
+        return None
+    return m.group("base"), int(m.group("age")), bool(m.group("w"))
+
+
+def enumerate_youth_history(queue: BackfillQueue, index: CREXSitemapIndex, today: date | None = None,
+                            have: set[str] | None = None) -> dict[str, int]:
+    """Queue every finished youth match (U16 / U17 / U19 / U23 ..., men's and women's) that Source A's match sitemap lists.
+
+    Base carries no youth cricket and the recent-match scraper only reaches back a few days, so a youth side with a fixture coming up
+    had a handful of matches (one tour, one tournament) and the Match Fancy tab said "Not enough history". Both sides must be national
+    youth sides of the same age band (a youth side against a senior or club team is skipped); the page is re-confirmed when the task
+    is processed; ``have`` is the slugs already saved, which are not fetched again. Saved as permanent matches: Base never publishes
+    them, and if it ever does, Base wins.
+    """
+    today = today or date.today()
+    index.load()
+    stats = {"seen": 0, "queued": 0, "skipped_unplayed": 0}
+    for e in index.matches:
+        a, b = (_youth_code(c) for c in e.codes)
+        if not a or not b or a[1:] != b[1:]:
+            continue
+        stats["seen"] += 1
+        d = e.start_date
+        if d is None or d >= today:
+            stats["skipped_unplayed"] += 1
+            continue
+        if have and e.match_id in have:
+            continue
+        women = a[2]
+        names = [f"{NATIONS[c]} U{age}{' Women' if women else ''}" for c, age, _ in (a, b)]
+        match_type = {"T20": "T20", "ODI": "ODI", "Test": "Test"}.get(e.format_hint or "", "")
+        task = BackfillTask(date=d.isoformat(), team_a=names[0], team_b=names[1], match_type=match_type,
+                            gender="female" if women else "male", category="cricsheet_missing", crex_url=rel(e.url))
+        stats["queued"] += int(queue.add_task(task))
+    return stats
+
+
+# ---- every other sitemap match we do not have --------------------------------------------------------
+def _stored_fixtures(store) -> dict[str, list[tuple[str, str]]]:
+    """date -> [(team_a, team_b)] of every match already in the store (Base and scraped), for the coverage check."""
+    out: dict[str, list[tuple[str, str]]] = {}
+    for month in store.months("matches"):
+        for r in store.read("matches", month):
+            out.setdefault(r["date"], []).append((r["team_a"], r["team_b"]))
+    return out
+
+
+def _covered(entry: MatchEntry, d: date, stored: dict[str, list[tuple[str, str]]]) -> bool:
+    """Is a match of these two sides on (or a day either side of) ``d`` already stored? Deliberately loose (code_plausible only ranks)."""
+    ca, cb = entry.codes
+    for off in (-1, 0, 1):
+        for ta, tb in stored.get((d + timedelta(days=off)).isoformat(), ()):
+            if (code_plausible(ca, ta) and code_plausible(cb, tb)) or (code_plausible(ca, tb) and code_plausible(cb, ta)):
+                return True
+    return False
+
+
+def _code_name(code: str) -> str:
+    base = re.sub(r"(?:-(?:\d+(?:st|nd|rd|th)|qtr|only|place|\d+))+$", "", code)
+    return NATIONS.get(base) or base.upper()
+
+
+def enumerate_gaps(queue: BackfillQueue, index: CREXSitemapIndex, store, today: date | None = None,
+                   have: set[str] | None = None, since: date | None = None) -> dict[str, int]:
+    """Queue every finished sitemap match no stored match covers (A sides, leagues Base does not carry, anything else).
+
+    The slug only has side codes, so the task carries placeholder names and the page's own names replace them when it is
+    rendered (``names_from_page``); date, format, gender and finished status are still confirmed. Sitemap entries whose codes
+    cannot be told apart from a stored match on that date are treated as covered, so this under-queues rather than re-fetches.
+    """
+    today = today or date.today()
+    index.load()
+    stored = _stored_fixtures(store)
+    stats = {"seen": 0, "covered": 0, "queued": 0, "bad_date": 0}
+    for e in index.matches:
+        d = e.start_date
+        if d is None or d >= today or (since and d < since) or (have and e.match_id in have):
+            continue
+        years = season_years(e.series_name or e.match_id)
+        if years and d.year > years[1] + 1:  # the sitemap stamps some old matches with the day it was refreshed: a date the page will not agree with
+            stats["bad_date"] += 1
+            continue
+        if _afg_side(e) or all(_youth_code(c) for c in e.codes):
+            continue  # queued by their own enumerations, under their own names
+        stats["seen"] += 1
+        if _covered(e, d, stored):
+            stats["covered"] += 1
+            continue
+        a, b = e.codes
+        match_type = {"T20": "T20", "ODI": "ODI", "Test": "Test"}.get(e.format_hint or "", "")
+        task = BackfillTask(date=d.isoformat(), team_a=_code_name(a), team_b=_code_name(b), match_type=match_type,
+                            gender="female" if e.is_women else "male", category="cricsheet_missing",
+                            crex_url=rel(e.url), names_from_page=True)
+        stats["queued"] += int(queue.add_task(task))
+    return stats
+
+
 def initialize_backfill_queue(queue_path: Path, verbose: bool = True) -> BackfillQueue:
     """Load the queue and top it up from Base's missing list (adds only new matches)."""
     queue = BackfillQueue.load(queue_path)
@@ -311,7 +431,8 @@ def _lookup(task: BackfillTask, index: CREXSitemapIndex, browser) -> LookupResul
         except Exception as exc:
             return LookupResult("inconclusive", reason=str(exc)[:300])
         facts = parse_match_page(page.html, page.text, page.title, entry.url) if page.status < 400 else None
-        verdict = confirm(task, entry, facts)
+        checked = replace(task, team_a=facts.team_a, team_b=facts.team_b) if task.names_from_page and facts is not None else task
+        verdict = confirm(checked, entry, facts)  # (the task itself keeps its key)
         if verdict.ok:
             return LookupResult("found", entry, facts)
         return LookupResult("not_found", checked=[entry.crex_id], reason="; ".join(verdict.reasons))
