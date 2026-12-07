@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-08 02:00 IST
+# Cricket value bets - 2026-12-08 03:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -6,15 +6,15 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **moviodds_bet365**: ok, 43 prices
 - **feedg**: ok, 0 prices, 0 events
 - **smarkets**: ok, 482 prices
-- **feedl**: ok, 604 prices, 19 events
 - **feedk**: ok, 138 prices, 4 events
+- **feedl**: ok, 620 prices, 20 events
 - **feedf**: ok, 104 prices, 5 events
-- **feede**: ok, 446 prices, 15 events
+- **feede**: ok, 488 prices, 16 events
 - **feedj**: ok, 300 prices, 4 events
-- **feedh**: ok, 1422 prices, 86 events
-- **feedi**: ok, 1775 prices, 47 events
+- **feedh**: ok, 1422 prices, 87 events
+- **feedi**: ok, 1926 prices, 48 events
 
-Matches starting in next 168h: **40**, markets priced: **330**, value bets: **4** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **40**, markets priced: **331**, value bets: **4** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -31,4 +31,4 @@ Matches starting in next 168h: **40**, markets priced: **330**, value bets: **4*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Northern Strikers (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand (male), Vidarbha U23 (male)
 
-Runtime 227.5s. Snapshot: `odds_20261207T203035Z.jsonl.gz`
+Runtime 240.7s. Snapshot: `odds_20261207T213042Z.jsonl.gz`
