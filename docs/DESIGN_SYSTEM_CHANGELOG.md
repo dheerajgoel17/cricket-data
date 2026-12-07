@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-07 — LinePlot (app): line and fill showed nothing on Android
+- **Path:** `mobile/src/ui/line-plot.tsx`
+- **Change:** the left-to-right reveal widens a View instead of animating an SVG clip path, which stayed at zero width on Android.
+- **Callers:** match odds / session / run-line graphs, in-play line graphs, Tips units curve.
+
 ### 2026-12-07 · One line chart (LinePlot)
 
 - **Components:** new `LinePlot` (web `components/app/line-plot.tsx`, app `ui/line-plot.tsx`); maths moved to engine `smooth-line.js`. `MoveChart` and `PnlCurve` (both platforms) now draw with it.

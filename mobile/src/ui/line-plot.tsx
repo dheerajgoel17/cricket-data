@@ -2,13 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { runOnJS, useAnimatedProps, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
-import Svg, { Circle, ClipPath, Defs, Line, LinearGradient, Path, Rect, Stop } from "react-native-svg";
+import Animated, { runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Svg, { Circle, Defs, Line, LinearGradient, Path, Stop } from "react-native-svg";
 import { areaPath, heldAt, monotonePath, snapTime, unionTimes } from "@cricket/engine/smooth-line.js";
 import { easeOutCubic } from "@/ui/curves";
 import { color, duration, tint } from "@/ui/tokens";
 
-const AnimatedRect = Animated.createAnimatedComponent(Rect);
 const H = 120, TOP = 8, BOTTOM = 4;
 
 export type PlotSeries = { id: string; color: string; points: { t: number; y: number }[] };
@@ -28,7 +27,8 @@ export function LinePlot({ series, rails, at, onAt, label }: { series: PlotSerie
   const times = useMemo(() => unionTimes(series.map((s) => s.points)), [series]);
   const sig = `${all.length}:${t1}:${series.map((s) => `${s.id}=${s.points.at(-1)?.y}`).join()}`;
   useEffect(() => { reveal.value = calm ? 1 : 0; if (!calm) reveal.value = withTiming(1, { duration: duration.slow, easing: easeOutCubic }); }, [sig, calm, reveal]);
-  const clip = useAnimatedProps(() => ({ width: w * reveal.value }));
+  // a View that widens, not an SVG clip path: an animated ClipPath stayed shut on Android and hid the line and its fill
+  const wipe = useAnimatedStyle(() => ({ width: w * reveal.value }));
   if (!all.length) return null;
   const ys = [...all.map((p) => p.y), ...rails];
   const lo = Math.min(...ys), hi = Math.max(...ys);
@@ -53,28 +53,29 @@ export function LinePlot({ series, rails, at, onAt, label }: { series: PlotSerie
     <GestureDetector gesture={scrub}>
       <View style={styles.plot} onLayout={(e) => setW(Math.round(e.nativeEvent.layout.width))} accessible accessibilityRole="image" accessibilityLabel={label}>
         {w > 0 ? (
-          <Svg width={w} height={H}>
-            <Defs>
-              <ClipPath id="reveal"><AnimatedRect x={0} y={0} height={H} animatedProps={clip} /></ClipPath>
-              {series.map((s) => (
-                <LinearGradient key={s.id} id={`fill-${s.id}`} x1="0" y1="0" x2="0" y2="1">
-                  <Stop offset="0" stopColor={s.color} stopOpacity={series.length > 1 ? 0.16 : 0.28} />
-                  <Stop offset="1" stopColor={s.color} stopOpacity={0} />
-                </LinearGradient>
-              ))}
-            </Defs>
-            {rails.map((v, i) => <Line key={i} x1={0} x2={w} y1={y(v)} y2={y(v)} stroke={tint.white(0.12)} strokeWidth={StyleSheet.hairlineWidth} />)}
-            {paths.map((p) => <Path key={`a${p.id}`} d={p.area} fill={`url(#fill-${p.id})`} clipPath="url(#reveal)" />)}
-            {paths.map((p) => <Path key={p.id} d={p.line} fill="none" stroke={p.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" clipPath="url(#reveal)" />)}
-            {at != null ? <>
-              <Line x1={x(at)} x2={x(at)} y1={0} y2={H} stroke={tint.white(0.4)} strokeWidth={1} strokeDasharray="3 3" />
-              {series.map((s) => <Circle key={s.id} cx={x(at)} cy={y(heldAt(s.points, at))} r={5} fill={color.background} stroke={s.color} strokeWidth={2} />)}
-            </> : null}
-          </Svg>
+          <Animated.View style={[styles.wipe, wipe]}>
+            <Svg width={w} height={H}>
+              <Defs>
+                {series.map((s) => (
+                  <LinearGradient key={s.id} id={`fill-${s.id}`} x1="0" y1="0" x2="0" y2="1">
+                    <Stop offset="0" stopColor={s.color} stopOpacity={series.length > 1 ? 0.16 : 0.28} />
+                    <Stop offset="1" stopColor={s.color} stopOpacity={0} />
+                  </LinearGradient>
+                ))}
+              </Defs>
+              {rails.map((v, i) => <Line key={i} x1={0} x2={w} y1={y(v)} y2={y(v)} stroke={tint.white(0.12)} strokeWidth={StyleSheet.hairlineWidth} />)}
+              {paths.map((p) => <Path key={`a${p.id}`} d={p.area} fill={`url(#fill-${p.id})`} />)}
+              {paths.map((p) => <Path key={p.id} d={p.line} fill="none" stroke={p.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />)}
+              {at != null ? <>
+                <Line x1={x(at)} x2={x(at)} y1={0} y2={H} stroke={tint.white(0.4)} strokeWidth={1} strokeDasharray="3 3" />
+                {series.map((s) => <Circle key={s.id} cx={x(at)} cy={y(heldAt(s.points, at))} r={5} fill={color.background} stroke={s.color} strokeWidth={2} />)}
+              </> : null}
+            </Svg>
+          </Animated.View>
         ) : null}
       </View>
     </GestureDetector>
   );
 }
 
-const styles = StyleSheet.create({ plot: { height: H } });
+const styles = StyleSheet.create({ plot: { height: H }, wipe: { height: H, overflow: "hidden" } });
