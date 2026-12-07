@@ -1,5 +1,5 @@
 {
-  "held": [
+  "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
       "id": "x:2129960491447709850",
@@ -10,11 +10,11 @@
         "source": "twitter",
         "url": "https://x.com/TradeCric/status/2129960491447709850"
       },
-      "last_try_at": "2026-12-07T15:37:39.213028+00:00",
+      "last_try_at": "2026-12-07T15:41:58.005064+00:00",
       "photo_url": "",
       "text": "MI Emirates Total Sixes\n\nOver 4.5\n\n#ILT20",
       "tipster_key": "tc_edge",
-      "tries": 3,
+      "tries": 4,
       "why": "rules read entry, the models read chatter"
     }
   ],
