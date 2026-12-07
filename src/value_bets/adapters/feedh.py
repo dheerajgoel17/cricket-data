@@ -352,6 +352,9 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
         if MATCH_RUNS.match(name):
             add_ou(name, None, None, "match_runs", fancy_key="match_runs")
             continue
+        if dkey := fancy_mod.day_runs_key(name):  # a Test's day or session total, both innings
+            add_ou(name, None, None, dkey, fancy_key=dkey)
+            continue
         if (mm := TEAM_TOTAL.match(name)):
             add_ou(name, None, mm["team"], "team_total_runs", fancy_key="team_total_runs", scope="team")
             continue

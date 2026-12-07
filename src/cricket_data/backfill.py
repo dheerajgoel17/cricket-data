@@ -23,7 +23,7 @@ import re
 import time
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field, replace
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -43,8 +43,23 @@ from .permanent_matches import MissingMatch, fetch_cricsheet_missing_matches
 
 Category = Literal["cricsheet_missing", "cricsheet_withheld"]
 
-# The sitemap stamps upcoming and live matches with its refresh day: nothing dated this recently is enumerated (the recent-match scraper owns those days).
-RECENT = timedelta(days=2)
+# The sitemap stamps upcoming and live matches with the time it was refreshed: nothing stamped this recently is enumerated
+# (the recent-match scraper owns those hours), and a page that turned out not to be finished waits this long before it is tried again.
+RECENT = timedelta(hours=6)
+DEFER_FOR = timedelta(hours=12)
+
+
+def _too_recent(entry: MatchEntry, now: datetime | None = None) -> bool:
+    """Is the sitemap's own stamp for this match under ``RECENT`` old (or in the future)?"""
+    if not entry.lastmod:
+        return False
+    try:
+        stamp = datetime.fromisoformat(entry.lastmod)
+    except ValueError:
+        return False
+    if stamp.tzinfo is None:
+        return False
+    return (now or datetime.now(timezone.utc)) - stamp < RECENT
 
 # Competition slugs Source A would use for the Afghanistan Premier League (none exist in its sitemap today).
 WITHHELD_COMPETITION_PATTERN = re.compile(r"afghanistan-premier-league")
@@ -85,6 +100,7 @@ class BackfillQueue:
     not_found: list[dict] = field(default_factory=list)  # {key, reason, checked, checked_at}
     already_in_cricsheet: list[dict] = field(default_factory=list)
     afghanistan_enumerated_at: str | None = None
+    deferred: dict[str, str] = field(default_factory=dict)  # task key -> when its page was found not finished; not queued again for DEFER_FOR
     max_retries: int = 3
     batch_size: int = 5
     delay_between_requests: float = 5.0
@@ -107,6 +123,7 @@ class BackfillQueue:
             not_found=[d for d in data.get("not_found", []) if isinstance(d, dict) and "not finished" not in str(d.get("reason", ""))],
             already_in_cricsheet=data.get("already_in_cricsheet", []),
             afghanistan_enumerated_at=data.get("afghanistan_enumerated_at"),
+            deferred=dict(data.get("deferred", {})),
             max_retries=data.get("max_retries", 3),
             batch_size=data.get("batch_size", 5),
             delay_between_requests=data.get("delay_between_requests", 5.0),
@@ -125,6 +142,7 @@ class BackfillQueue:
             "not_found": self.not_found,
             "already_in_cricsheet": self.already_in_cricsheet,
             "afghanistan_enumerated_at": self.afghanistan_enumerated_at,
+            "deferred": {k: v for k, v in self.deferred.items() if self._waiting(k)},
             "max_retries": self.max_retries,
             "batch_size": self.batch_size,
             "delay_between_requests": self.delay_between_requests,
@@ -169,8 +187,15 @@ class BackfillQueue:
         self._sort()
         return added
 
+    def _waiting(self, key: str) -> bool:
+        at = self.deferred.get(key)
+        try:
+            return bool(at) and datetime.now() - datetime.fromisoformat(at) < DEFER_FOR
+        except ValueError:
+            return False
+
     def add_task(self, task: BackfillTask) -> bool:
-        if task.key() in self.known_keys():
+        if task.key() in self.known_keys() or self._waiting(task.key()):
             return False
         self.pending.append(task)
         self._sort()
@@ -274,7 +299,7 @@ def enumerate_afghanistan_matches(queue: BackfillQueue, index: CREXSitemapIndex,
             continue
         stats["seen"] += 1
         d = e.start_date
-        if d is None or d >= today - RECENT:
+        if d is None or d >= today or _too_recent(e):
             stats["skipped_unplayed"] += 1
             continue
         opp = _nation_name(side[1])
@@ -334,7 +359,7 @@ def enumerate_youth_history(queue: BackfillQueue, index: CREXSitemapIndex, today
             continue
         stats["seen"] += 1
         d = e.start_date
-        if d is None or d >= today - RECENT:
+        if d is None or d >= today or _too_recent(e):
             stats["skipped_unplayed"] += 1
             continue
         if have and e.match_id in have:
@@ -387,7 +412,7 @@ def enumerate_gaps(queue: BackfillQueue, index: CREXSitemapIndex, store, today: 
     stats = {"seen": 0, "covered": 0, "queued": 0, "bad_date": 0}
     for e in index.matches:
         d = e.start_date
-        if d is None or d >= today - RECENT or (since and d < since) or (have and e.match_id in have):
+        if d is None or d >= today or _too_recent(e) or (since and d < since) or (have and e.match_id in have):
             continue
         years = season_years(e.series_name or e.match_id)
         if years and d.year > years[1] + 1:  # the sitemap stamps some old matches with the day it was refreshed: a date the page will not agree with
@@ -511,7 +536,8 @@ def process_backfill_batch(
             if verbose:
                 print(f"  {label}: SAVED {line}")
         elif result.status == "not_found" and "not finished" in result.reason:
-            queue._release(task)  # upcoming or live: not a miss; the sitemap stamps those with its refresh day, so they come back once dated properly
+            queue._release(task)
+            queue.deferred[task.key()] = datetime.now().isoformat(timespec="seconds")  # upcoming or live: not a miss; the sitemap stamps those with its refresh day, so they come back once dated properly
             stats["deferred"] = stats.get("deferred", 0) + 1
             if verbose:
                 print(f"  {label}: not finished yet, left for later")

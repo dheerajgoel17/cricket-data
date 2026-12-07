@@ -64,6 +64,44 @@ def is_toss_name(name: str | None) -> bool:
     return bool(TOSS_NAME.match(n)) and not TOSS_COMBO.search(re.sub(r"\(.*?\)", "", n))
 
 
+# Day-scoped run markets on a multi-day match ("1st Day Runs", "Day 2 Total Runs", "Total 3rd Day Runs"): the whole
+# day's play, both innings. The day is part of the key (``day_2_runs``) rather than a new field, so the archive, the
+# line key and the engine read it like any other market; the day's runs come from the days table (data/days/, written
+# by the ball scrape), and a match the table has no day for is scored on nothing, never guessed. A day's session
+# ("Day 3 - 1st Session") is the same idea one level down: that session's runs, ``day_3_s1_runs``.
+DAY_KEY = re.compile(r"^day_([1-5])_(?:s([1-3])_)?runs$")
+_DAY_WORD = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5}
+_DAY_TOKEN = (r"(?:day\s*(?P<dnum>[1-5])|(?P<dord>[1-5])(?:st|nd|rd|th)\s+day|"
+              r"(?P<dword>first|second|third|fourth|fifth)\s+day)")
+_SESS_TOKEN = (r"(?:session\s*(?P<snum>[1-3])|(?P<sord>[1-3])(?:st|nd|rd|th)\s+session|"
+               r"(?P<sword>first|second|third)\s+session)")
+_TAIL = r"(?:[\s:-]+(?:total\s+)?(?:match\s+)?runs?)?$"
+_DAY_RUNS = re.compile(rf"^(?:total\s+)?{_DAY_TOKEN}\s*(?:total\s+)?(?:match\s+)?runs?$", re.I)
+_SESSION_DAY = re.compile(rf"^(?:total\s+)?{_DAY_TOKEN}[\s:-]+{_SESS_TOKEN}{_TAIL}", re.I)
+_SESSION_DAY_REV = re.compile(rf"^(?:total\s+)?{_SESS_TOKEN}[\s:-]+{_DAY_TOKEN}{_TAIL}", re.I)
+
+
+def day_runs_key(name: str | None) -> str | None:
+    """``day_2_runs`` (or ``day_3_s1_runs`` for a session) for a book's day run market, else None.
+
+    A session is the whole day's play only when the book names a session. A side's day runs (a team label), a day's
+    wickets / fours / sixes and a "when will the Test finish" quote are other markets, so none match.
+    """
+    n = re.sub(r"\s+", " ", (name or "").strip())
+    n = re.sub(r"\s+Adv$", "", n, flags=re.I)
+    n = re.sub(r"\s*\([^()]*\)$", "", n).strip()
+    m = _SESSION_DAY.match(n) or _SESSION_DAY_REV.match(n)
+    if m:
+        day = int(m["dnum"] or m["dord"] or _DAY_WORD[m["dword"].lower()])
+        sess = int(m["snum"] or m["sord"] or _DAY_WORD[m["sword"].lower()])
+        return f"day_{day}_s{sess}_runs"
+    m = _DAY_RUNS.match(n)
+    if not m:
+        return None
+    day = int(m["dnum"] or m["dord"] or _DAY_WORD[m["dword"].lower()])
+    return f"day_{day}_runs"
+
+
 def _side_key(n: str | None) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (n or "").lower()).strip()
 

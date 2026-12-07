@@ -25,6 +25,7 @@ import urllib.parse
 from collections import Counter
 
 from .. import config
+from ..fancy import day_runs_key
 from ..util import http_json, iso, parse_ts
 from .base import Pace, gender_hint, row
 from .feedf import RULES, abbreviates, live_session, session
@@ -246,6 +247,8 @@ def parse_event(catalogue: list[dict], odds: dict[str, dict[str, str]], ev: dict
                     key, team, rules, extra = f"overs_{n}", hit[0], "fancy_side", {"bat_first": True}
         elif FIRST_OVER.match(name):
             key = "first_over"
+        elif (dkey := day_runs_key(name)):  # a Test's day or session total, both innings (before the player-run rule reads "First Day" as a name)
+            key, rules = dkey, "fancy_total"
         elif (mm := TEAM_FIRST.match(name)):
             hit = [t for t in teams if abbreviates(mm["abbr"], t)]
             if len(hit) == 1:

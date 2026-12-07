@@ -47,6 +47,26 @@ def test_build_outputs_and_meta(tmp_path):
     assert hosts[M["h"][m0]] == "Beta"
 
 
+def test_day_rows_are_written_for_the_match_and_survive_a_published_id(tmp_path):
+    from cricket_data.store import Store
+
+    z, data, out, exp = _out(tmp_path)
+    (data / "days").mkdir(parents=True)
+    rows = [{"match_id": "t20_00", "date": "2025-04-05", "team_a": "Alpha", "team_b": "Beta", "session": "",
+             "day": "1", "runs": "295", "wickets": "9", "balls": "431"},
+            {"match_id": "t20_00", "date": "2025-04-05", "team_a": "Alpha", "team_b": "Beta", "session": "1",
+             "day": "1", "runs": "150", "wickets": "3", "balls": "200"}]
+    assert Store(data).upsert_days("t20_00", "2025-04-05", rows) is True
+    B.build(z, data, out, None, workers=1)
+    M, _ = _load(out)
+    byid = {M["id"][m]: m for m in range(len(M["id"]))}
+    assert M["dd"][byid["t20_00"]] == [[1, 295, 9, 431, 0], [1, 150, 3, 200, 1]]  # the whole day first, then its session
+    # a match Base later publishes keeps its days: the fixture (date ± one day, two sides) finds them without the old id
+    by_id, by_pair = B._days_index({"crex-x": rows})
+    assert B._match_days({"id": "base-1", "date": "2025-04-06", "teams": ["Beta", "Alpha"]}, by_id, by_pair) == [[1, 295, 9, 431, 0], [1, 150, 3, 200, 1]]
+    assert B._match_days({"id": "base-2", "date": "2025-04-05", "teams": ["Beta", "Gamma"]}, by_id, by_pair) == []
+
+
 def test_player_shards_hold_rows_and_partnerships(tmp_path):
     z, data, out, exp = _out(tmp_path)
     B.build(z, data, out, None, workers=1)

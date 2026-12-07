@@ -608,3 +608,19 @@ def test_a_page_that_is_not_finished_is_left_for_later_not_parked(index, tmp_pat
     q.not_found.append({"key": "k2", "reason": "teams differ", "checked": []})
     q.save(path)
     assert [d["key"] for d in BackfillQueue.load(path).not_found] == ["k2"]  # an old not-finished miss is looked at again
+
+
+def test_recent_sitemap_stamps_wait_six_hours_and_a_deferred_page_waits_twelve():
+    from datetime import datetime, timezone
+
+    from cricket_data.backfill import _too_recent
+    idx = _slugs_index(("eng-u19-vs-pak-u19-2nd-odi-pakistan-u19-tour-of-england-2026-match-updates-AA3", "2026-12-05"))
+    (e,) = idx.matches  # stamped 2026-12-05 10:00 IST = 04:30 UTC
+    assert _too_recent(e, datetime(2026, 12, 5, 9, 0, tzinfo=timezone.utc))  # 4.5 h later
+    assert not _too_recent(e, datetime(2026, 12, 5, 11, 0, tzinfo=timezone.utc))  # 6.5 h later
+    q = BackfillQueue()
+    t = T("2026-12-05", "England U19", "Pakistan U19", "ODI")
+    q.deferred[t.key()] = datetime.now().isoformat(timespec="seconds")
+    assert not q.add_task(t)  # looked at a moment ago: not queued again yet
+    q.deferred[t.key()] = "2020-01-01T00:00:00"
+    assert q.add_task(t)

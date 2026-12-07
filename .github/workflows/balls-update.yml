@@ -14,6 +14,9 @@ on:
       days:
         description: "Look back this many days for provisional matches"
         default: "3"
+      tests:
+        description: "Backfill days/sessions for Base Tests dated START or START..END (instead of recent matches)"
+        default: ""
 
 # Hosts are deployment configuration (repository secrets, masked in logs), never code. See docs/OPERATIONS.md.
 env:
@@ -50,12 +53,17 @@ jobs:
         env:
           LIMIT: ${{ inputs.limit || '12' }}
           DAYS: ${{ inputs.days || '3' }}
-        run: cricket-data crex-balls --prune --provisional-days "$DAYS" --limit "$LIMIT" 2>&1 | tee balls_output.log
+          TESTS: ${{ inputs.tests || '' }}
+        run: |
+          ARGS=(--prune --limit "$LIMIT")
+          if [ -n "$TESTS" ]; then ARGS+=(--tests "$TESTS"); else ARGS+=(--provisional-days "$DAYS"); fi
+          cricket-data crex-balls "${ARGS[@]}" 2>&1 | tee balls_output.log
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/balls
+          [ -d data/days ] && git add data/days || true
           if git diff --cached --quiet; then echo "Nothing new."; else
             N=$(git diff --cached --name-only | wc -l)
             git commit -m "data: Source A ball-by-ball ($N files, $(date -u +%F))"

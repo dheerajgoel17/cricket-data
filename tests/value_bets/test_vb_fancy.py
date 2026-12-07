@@ -1,5 +1,7 @@
+import pytest
+
 from value_bets import fancy
-from value_bets.fancy import _fmt, match_fancy
+from value_bets.fancy import _fmt, day_runs_key, match_fancy
 
 
 def q(group, **kw):
@@ -62,3 +64,30 @@ def test_toss_fancy_needs_both_sides_and_keeps_the_books_prices():
     assert fancy.toss_fancy("Wellington", "Canterbury", [("Canterbury", 1.92)], **kw) == []  # one side is not a market
     assert fancy.toss_fancy("Wellington", "Canterbury", [("Canterbury", 1.92), ("Otago", 1.9)], **kw) == []
     assert fancy.toss_fancy("Wellington", "Canterbury", [("Canterbury", 1.0), ("Wellington", 1.9)], **kw) == []
+
+
+@pytest.mark.parametrize("name,key", [
+    ("Day 1 Runs", "day_1_runs"),
+    ("Total 1st Day Runs", "day_1_runs"),
+    ("1st Day Total Runs", "day_1_runs"),
+    ("Total 2nd Day Runs Adv", "day_2_runs"),
+    ("Day 3 Runs (Match)", "day_3_runs"),
+    ("Fourth Day Runs", "day_4_runs"),
+    ("Total Fifth Day Runs", "day_5_runs"),
+    ("Day 1 - 1st Session", "day_1_s1_runs"),
+    ("Day 3 - 2nd Session Runs", "day_3_s2_runs"),
+    ("Total 2nd Day 3rd Session", "day_2_s3_runs"),
+    ("1st Session Day 4", "day_4_s1_runs"),
+    ("Third Session - Fifth Day Runs", "day_5_s3_runs"),
+    ("Day 5 Session 2 (Match)", "day_5_s2_runs"),
+])
+def test_day_run_markets_name_every_day_and_session(name, key):
+    assert day_runs_key(name) == key
+
+
+@pytest.mark.parametrize("name", [
+    "When Will Test Finish", "Test Match End", "Day 1 Wickets", "Total 1st Day Fours",
+    "1st Day Total Runs Bangladesh", "Runs Day 1", "First Day", "Day 6 Runs", "Day 4 - 4th Session",
+])
+def test_a_day_market_that_is_not_a_day_or_session_run_total_is_left_alone(name):
+    assert day_runs_key(name) is None

@@ -77,6 +77,20 @@ def test_session_rows_read_back_and_lay_rates_as_the_exchange_does_hand_computed
     assert sess and all(f["bat_first"] and f["rules"] == "void_any_ball" for f in sess)
 
 
+def test_a_test_day_and_session_run_market_is_a_match_fancy_line():
+    ev = {"id": "1", "home": "Australia", "away": "New Zealand",
+          "common": {"match": "Australia vs New Zealand", "start_utc": STAMP, "fmt": "MULTI"}}
+    cat = [{"name": "Total 1st Day Runs", "market_id": "d1", "fancy_type": "RUN"},
+           {"name": "Day 2 Total Runs", "market_id": "d2", "fancy_type": "RUN"},
+           {"name": "Day 3 - 1st Session", "market_id": "d3", "fancy_type": "RUN"}]
+    quote = {"status": "1", "active_rate": "1", "back_price": "320", "back_rate": "100", "lay_price": "320", "lay_rate": "100"}
+    rows, fx, left = feedg.parse_event(cat, {k: dict(quote) for k in ("d1", "d2", "d3")}, ev)
+    assert rows == []
+    by = {(f["key"], f["scope"], f["line"]): (f["over"], f["under"]) for f in fx}
+    assert by[("day_1_runs", "match", 319.5)] == (2.0, 2.0) and by[("day_2_runs", "match", 319.5)] == (2.0, 2.0)
+    assert by[("day_3_s1_runs", "match", 319.5)] == (2.0, 2.0) and not left
+
+
 def test_odd_even_and_per_batter_boundaries_are_left_out():
     _, (rows, fx, left) = parsed()
     assert {"6 Over Odd Even Run Bhav MR W Adv", "T Wilson Boundaries Adv"} <= set(left)

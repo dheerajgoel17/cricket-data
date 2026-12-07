@@ -7,8 +7,12 @@ import { shrunkProb, sideEdge } from "./stats.js";
 import { FORMATS, isMultiDay } from "./util.js";
 import { teamKey } from "./live.js";
 
+/** A multi-day match's day rows: the whole day, then each of its sessions (the books quote both). */
+const DAY_KEYS = [1, 2, 3, 4, 5].flatMap((n) => [[`day_${n}_runs`, `Day ${n} runs`],
+  ...[1, 2, 3].map((s) => [`day_${n}_s${s}_runs`, `Day ${n} · ${["1st", "2nd", "3rd"][s - 1]} session`])]);
+
 /** [market key, short label] of the whole-match and team-total markets the Match Fancy tab shows, in its order (a key a book prices that is not here is not scored). */
-export const MATCH_KEYS = [["match_runs", "Total runs"], ["first_innings_runs", "1st innings"], ["first_over", "1st over"], ["overs_5", "5 overs"], ["overs_6", "6 overs"], ["overs_10", "10 overs"], ["overs_15", "15 overs"],
+export const MATCH_KEYS = [["match_runs", "Total runs"], ["first_innings_runs", "1st innings"], ...DAY_KEYS, ["first_over", "1st over"], ["overs_5", "5 overs"], ["overs_6", "6 overs"], ["overs_10", "10 overs"], ["overs_15", "15 overs"],
   ["match_sixes", "Sixes"], ["match_fours", "Fours"], ["match_boundaries", "Boundaries"], ["match_wickets", "Wickets"], ["match_50s", "50s"], ["match_30s", "30s"],
   ["match_extras", "Extras"], ["match_runouts", "Run outs"], ["match_ducks", "Ducks"], ["highest_over", "Highest runs in an over"], ["max_wickets", "Most wickets"], ["top_score", "Top score"], ["top_batter", "Top batter"]];
 const BF_KEYS = new Set(["team_total_runs", "overs_1", "overs_5", "overs_6", "overs_10", "overs_15", "team_total_sixes", "team_total_fours"]);
