@@ -33,6 +33,21 @@ test("the history gets a point only when the line moves, and not for a held quot
   assert.deepEqual(trailPoints({ markets }, { id: marketId(match(1).lines[0], SIDES) }), [{ t: 100000, y: 32.5 }, { t: 102000, y: 33.5 }]);
 });
 
+test("a move keeps the book's price and the score then", () => {
+  const match = { home: SIDES[0], away: SIDES[1], lines: [ou("England U19 10 Over Runs", 32.5, 1.85, 1.95, "A")] };
+  const live = { matches: [{ status: "live", teams: [{ name: SIDES[0] }, { name: SIDES[1], batting: true }], innings: [{ n: 1, team: SIDES[1], runs: 45, wkts: 2, overs: 6.3 }] }] };
+  const { markets } = stepTrail({}, match, 100000, live);
+  const [m] = Object.values(markets);
+  assert.deepEqual(m.points, [[100, 32.5, 1.85, 1.95, "45/2 (6.3)", "A"]]);
+  assert.deepEqual([m.kind, m.market], ["ou", "England U19 10 Over Runs"]);
+});
+
+test("two spellings of a batter are one history", () => {
+  const player = (name, line, book) => ({ kind: "player_runs", player: name, line, over: 1.9, under: 1.9, book });
+  const { markets } = stepTrail({}, { home: SIDES[0], away: SIDES[1], lines: [player("Farhan Yousaf", 59.5, "A"), player("F Yousaf", 59.5, "B")] }, 100000);
+  assert.deepEqual(Object.keys(markets), ["player|runs|farhan yousaf"]);
+});
+
 test("the writer saves moved matches only and stamps the chosen line", async () => {
   const saved = [], trail = createTrailer({ load: async () => [], save: async (rows) => saved.push(structuredClone(rows)) });
   const matches = [{ home: SIDES[0], away: SIDES[1], kickoff: "2026-12-07T04:00:00Z", lines: [ou("England U19 10 Over Runs", 32.5, 1.9, 1.9, "A")] }];

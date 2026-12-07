@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { liveRows, savedRows } from "@cricket/engine/inplay-lines.js";
+import { SubLines } from "@/ui/book-table";
 import { Button } from "@/ui/button";
 import { OverviewRow } from "@/ui/fancy-row";
 import { Text } from "@/ui/text";
@@ -20,12 +21,14 @@ export function SavedInplay({ doc, sides, book }: { doc: any; sides: string[]; b
       <Text style={styles.heading} accessibilityRole="header">In-play results</Text>
       <View>
         {(all ? rows : rows.slice(0, SHOWN)).map((r, i) => (
+          <View key={r.key}>
           <OverviewRow
-            key={r.key}
             separated={i > 0}
             sub={r.sub}
             r={{ label: r.label, team: r.team, pick: true, line: r.line ?? 0, edge: null, last: [], outcome: { text: r.outcome, tone: r.state === "graded" ? "hit" : r.state === "void" ? "void" : "muted" } }}
           />
+          <SubLines lines={r.subLines} />
+          </View>
         ))}
       </View>
       {rows.length > SHOWN ? <View style={styles.more}><Button variant="secondary" size="sm" label={all ? "Show fewer" : `Show all ${rows.length}`} onPress={() => setAll(!all)} /></View> : null}

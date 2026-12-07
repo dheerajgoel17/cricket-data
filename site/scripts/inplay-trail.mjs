@@ -1,4 +1,4 @@
-// Keeps the history of each in-play line (engine/inplay-trail.js) in the Supabase table inplay_trail, one row per match, written only when a line moves. Nothing is ever deleted.
+// Keeps the history of each in-play line (engine/inplay-trail.js) in the Supabase table inplay_trail, one row per match, written only when a line moves. Nothing is ever deleted. The hourly job files the moves with the match's saved lines (value_bets/inplay_archive.py).
 import { stepTrail, trailPair } from "../packages/engine/inplay-trail.js";
 import { dbHeaders } from "./inplay-log.mjs";
 
@@ -17,7 +17,7 @@ export function trailStore({ base, key, fetchImpl = fetch }) {
 }
 
 /** `(matches, at)` -> the matches with each market's chosen line stamped, after the moved ones are saved. A match's history is read once per run. */
-export function createTrailer(store) {
+export function createTrailer(store, scores = null) {
   const rows = [], loaded = new Set();
   const same = (r, m, pair) => r.pair === pair && (!r.kickoff || !m.kickoff || Math.abs(Date.parse(r.kickoff) - Date.parse(m.kickoff)) <= NEAR_MS);
   return async (matches, at) => {
@@ -27,13 +27,16 @@ export function createTrailer(store) {
       for (const p of need) loaded.add(p);
     }
     const moved = new Set();
+    // the scores are asked for only in a round where a line moved
+    const steps = matches.map((m) => stepTrail(rows.find((r) => same(r, m, trailPair(m.home, m.away)))?.body?.markets || {}, m, Date.parse(at)));
+    const liveDoc = scores && steps.some((s) => s.changed) ? await scores().catch(() => null) : null;
     const out = matches.map((m) => {
       const pair = trailPair(m.home, m.away);
       let row = rows.find((r) => same(r, m, pair));
-      const step = stepTrail(row?.body?.markets || {}, m, Date.parse(at));
+      const step = stepTrail(row?.body?.markets || {}, m, Date.parse(at), liveDoc);
       if (step.changed) {
         if (!row) rows.push(row = { match_key: `${pair}@${m.kickoff || at}`, pair, kickoff: m.kickoff || null });
-        row.body = { markets: step.markets };
+        row.body = { home: m.home, away: m.away, markets: step.markets };
         row.updated_at = at;
         moved.add(row);
       }

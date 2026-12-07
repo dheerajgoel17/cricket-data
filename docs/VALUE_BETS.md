@@ -171,13 +171,17 @@ The pipeline prices any multi-day match as one kind. Before publishing, `booklin
 ## Saved in-play lines
 
 The minute job's snapshot holds a suspended or pulled market's last quotes for up to 20 hours. Once an hour `python -m value_bets.inplay_archive` files those lines under their match, in
-`value_bets/inplay/YYYY-MM/<fixture id>.json`: one record per book and market, with its first saved quote (`opened`) and its latest. Nothing is removed, and these records never enter
+`value_bets/inplay/YYYY-MM/<fixture id>.json`: one record per book and market, with its first saved quote (`opened`) and its latest. A book that lists several lines on a market at once is saved at the one priced nearest evens. Nothing is removed, and these records never enter
 `book_lines.json` or `value_bets/archive` (those are pre-match only). A match a book names differently is filed under the schedule's match (`find_scheduled`), or under the file an unlisted match already has.
+
+A line moves with the score. The same job files every line a market stood at under `moves` (one entry per market, whoever quoted it), from the history the minute job keeps (`inplay_trail`):
+the time, the line, one book's price and the score then. Each of those is graded on its own, and the first is the line the market opened at; the pages show and judge that one and list the rest under it.
+A market without tracked moves (matches from before 2026-12-07) is graded at its latest number and at `opened`, the first hourly read.
 
 When the match's scorecard is in the data, a record gains `result` and `verdict` (`over`, `under`, `push`, or the winning label of a yes/no or odd/even pick) or `void`. Graded: batter runs
 and "to score N", a team's runs in one over (and odd/even), first-N-overs runs, runs at a fall of wicket and innings totals. Left ungraded: single balls, dismissal method, combinations, a
 multi-day market that does not say which innings, a batter line of a multi-day match, and any match the data cannot identify as exactly one. A batter named in the side who never batted is
 void; a batter who is not found is left alone.
 
-`value_bets/inplay/summary.json` counts, by kind of market, side and price band, how often that price came in (pushes and voids left out). It is internal and starts from the first hourly
-read of each market, not its opening price; every price change stays in the in-play log.
+`value_bets/inplay/summary.json` counts, by kind of market, side and price band, how often that price came in (pushes and voids left out). It is internal and counts each market at the line it opened at, once however often it moved;
+every price change stays in the in-play log.

@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-07 — SubLines (every line an in-play market moved through)
+- **Path:** `site/src/components/app/book-table.tsx`; app twin `mobile/src/ui/book-table.tsx`
+- **Change:** a "N lines" toggle in the `BookTable` pattern, opening time, score, line, over, under and result per line. Existing tokens only.
+- **Callers:** finished match: in-play result rows (`SavedInplay`) and batter rows on Props (compact and dense on web, `PropRow` in the app). Nothing for a line that never moved.
+
 ### 2026-12-07 — App: UpcomingLeague (schedule-only tournaments)
 - **Path:** `mobile/src/ui/upcoming-league.tsx`; `site/packages/engine/tournament.js` (`upcomingEvents`), `mobile/src/lib/league.ts` (`upcomingLeagues`)
 - **Change:** a competition the schedule names but the match data has no event for is now a league chip (Live / Soon, up to 60 days ahead, after the featured live and due leagues) and opens a card of its scheduled fixtures instead of a season's stats; `/league/<seriesKey>` resolves it, and search lists it. Composed from the existing `ListRow`, `LeagueBadge` and token roles; no new colours or type roles.
