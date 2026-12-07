@@ -54,6 +54,18 @@ def _ingest_zip(store: Store, zip_path: Path) -> dict[str, int]:
     return store.upsert(iter_zip(zip_path))
 
 
+def _enumerate_sitemap(store: Store, queue, index) -> dict[str, dict[str, int]]:
+    """Queue the youth matches and every other finished sitemap match (since 2015) that nothing stored covers and is not saved yet."""
+    from datetime import date
+
+    from .backfill import enumerate_gaps, enumerate_youth_history
+
+    prov = store.root / "provisional"
+    have = {p.stem.removeprefix("crex-") for p in prov.glob("crex-*.json")} if prov.exists() else set()
+    return {"youth": enumerate_youth_history(queue, index, have=have),
+            "gaps": enumerate_gaps(queue, index, store, have=have, since=date(2015, 1, 1))}
+
+
 def _run_backfill(a: argparse.Namespace, store: Store, browser) -> None:
     """One backfill batch: top up the queue, look matches up on Source A, save what is confirmed."""
     import json as json_mod
@@ -67,6 +79,10 @@ def _run_backfill(a: argparse.Namespace, store: Store, browser) -> None:
     index.load()
     afg = enumerate_afghanistan_matches(queue, index)
     print(f"afghanistan: {afg['seen']} men's matches in Source A sitemap, {afg['queued']} newly queued")
+    found = _enumerate_sitemap(store, queue, index)
+    youth, gaps = found["youth"], found["gaps"]
+    print(f"youth history: {youth['seen']} matches in Source A sitemap, {youth['queued']} newly queued")
+    print(f"gaps: {gaps['seen']} sitemap matches checked, {gaps['covered']} already stored, {gaps['queued']} newly queued")
     queue.batch_size = a.backfill_batch_size
     if a.backfill_priority:
         n = queue.prioritize(a.backfill_priority.split(","))
@@ -79,7 +95,7 @@ def _run_backfill(a: argparse.Namespace, store: Store, browser) -> None:
     out = store.root / "state" / "last_backfill.json"
     out.write_text(json_mod.dumps({
         "ran_at": datetime.now().isoformat(timespec="seconds"), "batch": {k: v for k, v in stats.items()},
-        "afghanistan_enumeration": afg, "queue": qs}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        "afghanistan_enumeration": afg, "youth_enumeration": youth, "gap_enumeration": gaps, "queue": qs}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def cmd_update(a: argparse.Namespace) -> int:
