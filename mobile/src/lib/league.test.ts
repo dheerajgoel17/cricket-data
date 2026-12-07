@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Store } from "@cricket/engine/store.js";
-import { MIN_MATCHES, competitions, leagueData } from "@/lib/league";
+import { MIN_MATCHES, competitions, leagueData, leaguePicks, upcomingLeagues } from "@/lib/league";
 
 // Twenty T20s between Alpha (team 0) and Beta (team 1) in event 1 ("Test League"); Alpha wins the first twelve, Beta the other eight. A second event has too few matches to be listed.
 function synthetic() {
@@ -20,6 +20,27 @@ describe("competitions", () => {
     const store = synthetic();
     expect(MIN_MATCHES).toBe(8);
     expect(competitions(store)).toEqual([[1, 20]]); // event 2 has two matches: left out
+  });
+});
+
+describe("upcomingLeagues", () => {
+  test("finds scheduled series the data has no event for, and never repeats a league it has", () => {
+    const store = synthetic();
+    const fixtures = [
+      { id: "a", series: "Test League 2026", gender: "male", start: "2026-12-07T09:00Z", fmt: "T20", status: "Upcoming" }, // event 1 in the data
+      { id: "b", series: "New Cup 2026", gender: "male", start: "2026-12-07T09:00Z", fmt: "T20", status: "Upcoming" },
+    ];
+    const out = upcomingLeagues(store, fixtures, Date.parse("2026-12-01T00:00:00Z"));
+    expect(out.map((x) => [x.name, x.key, x.tag, x.fixtures.map((f) => f.id)])).toEqual([["New Cup 2026", "new cup", "soon", ["b"]]]);
+  });
+});
+
+describe("leaguePicks", () => {
+  test("keeps the featured order and puts schedule-only tournaments before the finished leagues", () => {
+    const featured = [{ e: 1, name: "A", tag: "live" as const }, { e: 2, name: "B", tag: "soon" as const }, { e: 3, name: "C", tag: "live" as const }, { e: 4, name: "D", tag: "" as const }];
+    const upcoming = [{ key: "new cup", name: "New Cup", start: "2026-12-10", tag: "soon" as const, fixtures: [] }];
+    expect(leaguePicks(featured, upcoming).map((x) => x.name)).toEqual(["A", "B", "C", "New Cup", "D"]);
+    expect(leaguePicks(featured.slice(0, 3), upcoming).map((x) => x.name)).toEqual(["A", "B", "C", "New Cup"]);
   });
 });
 

@@ -14,6 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { featuredEvents } from "@cricket/engine/tournament.js";
 import { DEFAULT_RAIL } from "@site/lib/priority";
 import { fixturesQuery } from "@/lib/queries";
+import { leaguePicks, upcomingLeagues } from "@/lib/league";
 import { useStore } from "@/lib/use-store";
 import { AppHeader } from "@/ui/brand";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
@@ -22,6 +23,7 @@ import { ChevronRight } from "@/ui/icons";
 import { Working } from "@/ui/motion";
 import { LeagueBadge } from "@/ui/team-badge";
 import { TournamentStats } from "@/ui/tournament-stats";
+import { UpcomingLeague } from "@/ui/upcoming-league";
 import { cap, color, font, radius, space, type, fs, rhythm, t, w, icon } from "@/ui/tokens";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
 import { hitSlopFor } from "@/ui/platform";
@@ -29,7 +31,8 @@ import { hitSlopFor } from "@/ui/platform";
 /** Listed first, in this order, when they are live or due to start: Big Bash on top (the women's season live, the men's due). */
 const PIN_FIRST = ["big bash"];
 
-/** Leagues: pick one (live ones and those about to start first, Big Bash on top), then its season's leaders, lists and trends. Any other league is under "All competitions". */
+/** Leagues: pick one (live ones and those about to start first, Big Bash on top), then its season's leaders, lists and trends; a tournament only the
+ * schedule has yet shows its fixtures instead. Any other league is under "All competitions". */
 function Leagues() {
   const onDockScroll = useTabDockScroll();
   mark("render:Leagues");
@@ -37,10 +40,13 @@ function Leagues() {
   const stats = useStore(), fx = useQuery(fixturesQuery);
   const store: any = stats.data?.store;
   const matchesReady = stats.matchesReady;
-  const [picked, setPicked] = useState<number>();
+  const [picked, setPicked] = useState<string>();
   const [season, setSeason] = useState("");
   const featured = useMemo(() => (store && matchesReady ? (featuredEvents(store, { big: DEFAULT_RAIL.bigEvent, pin: PIN_FIRST, fixtures: fx.data || [] }) as { e: number; name: string; tag: "live" | "soon" | "" }[]) : []), [store, matchesReady, fx.data]);
-  const e = picked ?? featured[0]?.e;
+  const upcoming = useMemo(() => (store && matchesReady ? upcomingLeagues(store, fx.data || []) : []), [store, matchesReady, fx.data]);
+  const picks = useMemo(() => leaguePicks(featured, upcoming), [featured, upcoming]);
+  const selected = picked && picks.some((x) => x.key === picked) ? picked : picks[0]?.key;
+  const pick = picks.find((x) => x.key === selected);
 
   return (
     <View style={[styles.root, { paddingTop: inset.top }]}>
@@ -50,13 +56,13 @@ function Leagues() {
         </Press>
       } />
       <LiquidScroll onScroll={onDockScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: inset.bottom + 24 }} onRefresh={() => Promise.all([stats.refetch(), fx.refetch()])}>
-        {stats.isError && !matchesReady ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : !store || !matchesReady ? <Working label="Loading leagues…" fill shape="league" /> : e == null ? <View style={styles.emptyPad}><EmptyState title="No leagues to show yet" body="Live and upcoming competitions appear here once the schedule and data are in." /></View> : (
+        {stats.isError && !matchesReady ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : !store || !matchesReady ? <Working label="Loading leagues…" fill shape="league" /> : !pick ? <View style={styles.emptyPad}><EmptyState title="No leagues to show yet" body="Live and upcoming competitions appear here once the schedule and data are in." /></View> : (
           <>
             <HScroll contentContainerStyle={styles.chips}>
-              {(featured.some((x) => x.e === e) ? featured : [{ e, name: store.events[e], tag: "" as const }, ...featured]).map((x) => {
-                const on = x.e === e;
+              {picks.map((x) => {
+                const on = x.key === selected;
                 return (
-                  <Press key={x.e} onPress={() => { if (!on) { void Haptics.selectionAsync(); setPicked(x.e); setSeason(""); } }} accessibilityRole="tab" accessibilityState={{ selected: on }} style={[styles.chip, on && styles.chipOn]}>
+                  <Press key={x.key} onPress={() => { if (!on) { void Haptics.selectionAsync(); setPicked(x.key); setSeason(""); } }} accessibilityRole="tab" accessibilityState={{ selected: on }} style={[styles.chip, on && styles.chipOn]}>
                     <LeagueBadge name={x.name} size={24} />
                     <Text style={[styles.chipText, on && { color: color["primary-foreground"] }]} numberOfLines={1}>{x.name}</Text>
                     {x.tag ? <View style={[styles.tag, { backgroundColor: x.tag === "live" ? (on ? color["primary-foreground"] : color.primary) : color.amber }]}><Text style={[styles.tagText, on && x.tag === "live" && { color: color.primary }]}>{x.tag === "live" ? "Live" : "Soon"}</Text></View> : null}
@@ -66,13 +72,15 @@ function Leagues() {
             </HScroll>
             <View style={styles.body}>
               <View style={styles.leagueHead}>
-                <LeagueBadge name={store.events[e]} size={40} />
-                <Text style={styles.leagueName} numberOfLines={1}>{store.events[e]}</Text>
-                <Press onPress={() => push(`/league/${e}`)} accessibilityRole="button" hitSlop={hitSlopFor(80, 20)} style={styles.all}>
-                  <Text style={styles.allText}>More</Text><ChevronRight color={color["muted-foreground"]} size={icon.sm} />
-                </Press>
+                <LeagueBadge name={pick.name} size={40} />
+                <Text style={styles.leagueName} numberOfLines={1}>{pick.name}</Text>
+                {pick.e != null ? (
+                  <Press onPress={() => push(`/league/${pick.e}`)} accessibilityRole="button" hitSlop={hitSlopFor(80, 20)} style={styles.all}>
+                    <Text style={styles.allText}>More</Text><ChevronRight color={color["muted-foreground"]} size={icon.sm} />
+                  </Press>
+                ) : null}
               </View>
-              <TournamentStats eventIdx={e} season={season} onSeason={setSeason} />
+              {pick.e != null ? <TournamentStats eventIdx={pick.e} season={season} onSeason={setSeason} /> : pick.upcoming ? <UpcomingLeague league={pick.upcoming} /> : null}
             </View>
           </>
         )}

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Store } from "@cricket/engine/store.js";
-import { MIN_BALLS, boards, editionRows, editionSummary, editionsOf, featuredEvents, oversText, seriesKey, trendSeries } from "@cricket/engine/tournament.js";
+import { MIN_BALLS, boards, editionRows, editionSummary, editionsOf, featuredEvents, oversText, seriesKey, trendSeries, upcomingEvents } from "@cricket/engine/tournament.js";
 
 // A tiny league with numbers worked out by hand. Event 0 has a men's T20 season in March 2025 (matches 0, 2, 4), a women's match on 2 March (1) and a second men's
 // block in September (5), 175 days after the first, so it is its own edition. Match 3 belongs to event 1.
@@ -267,12 +267,45 @@ test("the schedule says what is on: a fixture within three days makes a competit
   assert.equal(featured(events, { fixtures: [{ series: "Women's Big Bash League", gender: "female", start: "2026-11-20T00:00Z", status: "Live" }] })[0].tag, "live", "a Live status counts at any distance");
 });
 
+test("upcoming competitions: the schedule's series the data has no event for, nearest first, one entry each", () => {
+  const store = { events: ["", "Big Bash League"] };
+  const now = Date.parse("2026-11-01T00:00:00Z");
+  const fx = [
+    { id: "a", series: "Big Bash League 2026-27", gender: "male", start: "2026-11-05T09:00Z", fmt: "T20", status: "Upcoming" }, // the data knows it
+    { id: "b", series: "Nepal Premier League 2026", gender: "male", start: "2026-11-20T09:00Z", fmt: "T20", status: "Upcoming" },
+    { id: "c", series: "Nepal Premier League 2026", gender: "male", start: "2026-11-22T09:00Z", fmt: "T20", status: "Upcoming" },
+    { id: "d", series: "Women's Big Bash League 2026-27", gender: "female", start: "2026-11-03T09:00Z", fmt: "T20", status: "Live" },
+    { id: "e", series: "Finished Cup 2026", gender: "male", start: "2026-11-01T09:00Z", fmt: "T20", status: "Completed" },
+    { id: "f", series: "Old Cup 2026", gender: "male", start: "2026-10-01T09:00Z", fmt: "T20", status: "Upcoming" },
+    { id: "g", series: "Stale Cup 2026", gender: "male", start: "2026-10-01T09:00Z", fmt: "T20", status: "Started" },
+  ];
+  const out = upcomingEvents(store, fx, { now });
+  assert.deepEqual(out.map((x) => [x.name, x.key, x.tag, x.fixtures.map((f) => f.id)]), [
+    ["Women's Big Bash League 2026-27", "women big bash", "live", ["d"]],
+    ["Nepal Premier League 2026", "nepal premier", "soon", ["b", "c"]],
+  ]);
+  assert.equal(out[1].start, "2026-11-20T09:00Z");
+});
+
+test("upcoming competitions: only the schedule's Live says live, and nothing further than SOON_DAYS ahead is listed", () => {
+  const now = Date.parse("2026-11-10T00:00:00Z");
+  const one = (series, start, status) => ({ series, gender: "male", start, status });
+  const out = upcomingEvents({ events: [] }, [
+    one("Started Cup", "2026-11-05T09:00Z", "Started"),
+    one("Between Cup", "2026-11-08T09:00Z", "Started"), one("Between Cup", "2026-11-12T09:00Z", "Upcoming"),
+    one("Far Tour", "2027-03-18T09:00Z", "Upcoming"),
+  ], { now });
+  assert.deepEqual(out.map((x) => [x.name, x.tag]), [["Between Cup", "soon"], ["Started Cup", ""]]);
+});
+
 test("series names meet the data's event names: seasons, men's and women's, and the usual short forms", () => {
   assert.equal(seriesKey("Women's Big Bash League 2026-27"), seriesKey("Women's Big Bash League"));
   assert.equal(seriesKey("Big Bash League 2026-27", true), seriesKey("Women's Big Bash League"), "a women's fixture of a series that does not say so");
   assert.notEqual(seriesKey("Big Bash League 2026-27"), seriesKey("Women's Big Bash League"));
   assert.equal(seriesKey("WBBL 2026"), seriesKey("Women's Big Bash League"));
   assert.equal(seriesKey("IPL 2026"), seriesKey("Indian Premier League"));
+  assert.equal(seriesKey("WC Qualifier Playoff 2026"), seriesKey("ICC Cricket World Cup Qualifier Play-off"));
+  assert.notEqual(seriesKey("ICC Men's Cricket World Cup League 2"), seriesKey("ICC Cricket World Cup"), "only a season is dropped, not every number");
   assert.equal(seriesKey("Syed Mushtaq Ali Trophy 2026-27"), seriesKey("Syed Mushtaq Ali Trophy"));
   assert.equal(seriesKey("Big Bash League Women 2026"), seriesKey("Women's Big Bash League"), "women first, wherever it is written");
   assert.notEqual(seriesKey("India tour of England, 2026"), seriesKey("England tour of India, 2026"), "the order of the other words counts");

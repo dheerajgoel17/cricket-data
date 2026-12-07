@@ -229,6 +229,7 @@ def league_key(name: str) -> str:
     the source's `womens-big-bash-league` meet while the men's league and the women's one do not. The words keep their order."""
     f = re.sub(r"\s+", " ", _YEAR.sub(" ", fold((name or "").replace("&", " and ")))).strip()
     f = LEAGUE_ALIASES.get(f, f)
+    f = re.sub(r"\bplay ?offs?\b", "playoff", re.sub(r"\bcricket world cup\b", "world cup", re.sub(r"\bc?wc\b", "world cup", f)))
     toks = list(dict.fromkeys("women" if t == "womens" else "t20" if t in ("twenty20", "t20i") else t for t in f.split() if t not in _LEAGUE_STOP))
     if "women" in toks:  # "Big Bash League Women" and "Women's Big Bash League" are one league; the order of the other words stays ("India tour of England" is not "England tour of India")
         toks.remove("women")
