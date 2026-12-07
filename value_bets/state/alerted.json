@@ -38,5 +38,10 @@
   "edge": 0.1258,
   "start_utc": "2026-12-08T14:30:00Z",
   "alerted_at": "2026-12-07T16:34:00.079135+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_milestone||Shreyas Iyer 50+ no|49.5|under": {
+  "edge": 0.0947,
+  "start_utc": "2026-12-13T08:00:00Z",
+  "alerted_at": "2026-12-07T17:33:35.949317+00:00"
  }
 }
