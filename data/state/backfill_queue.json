@@ -1,5 +1,5 @@
 {
- "afghanistan_enumerated_at": "2026-12-07T05:53:34",
+ "afghanistan_enumerated_at": "2026-12-07T06:15:58",
  "already_in_cricsheet": [
   {
    "canonical_id": "1290881",
@@ -298,7 +298,7 @@
    "key": "2003-05-18-West Indies-Australia"
   }
  ],
- "batch_size": 60,
+ "batch_size": 95,
  "deferred": {
   "2026-12-06-ADKR-DC": "2026-12-07T05:44:17",
   "2026-12-06-ADKR-DV": "2026-12-07T05:43:55",
@@ -322,6 +322,7 @@
   "2026-12-06-DV-GG": "2026-12-07T05:44:08",
   "2026-12-06-ENG-A-SA-A": "2026-12-07T05:44:30",
   "2026-12-06-ET-PT": "2026-12-07T05:48:44",
+  "2026-12-06-England U19-Pakistan U19": "2026-12-07T06:34:44",
   "2026-12-06-GG-MIE": "2026-12-07T05:43:26",
   "2026-12-06-HW-MT": "2026-12-07T05:48:51",
   "2026-12-06-HW-PT": "2026-12-07T05:48:30",
@@ -350,6 +351,7 @@
   "2026-12-06-Namibia-Nepal": "2026-12-07T05:47:39",
   "2026-12-06-Namibia-United Arab Emirates": "2026-12-07T05:47:55",
   "2026-12-06-Nepal-United Arab Emirates": "2026-12-07T05:46:13",
+  "2026-12-06-Pakistan U19-West Indies U19": "2026-12-07T06:34:51",
   "2026-12-06-QLD-SACA": "2026-12-07T05:45:52",
   "2026-12-06-QLD-TAS": "2026-12-07T05:45:07",
   "2026-12-06-QLD-WACA": "2026-12-07T05:44:45",
@@ -4040,6 +4042,558 @@
    "key": "2026-11-20-GOA-HYD",
    "match_id": "crex-goa-vs-hyd-49th-match-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZD",
    "saved_at": "2026-12-07T06:05:44"
+  },
+  {
+   "crex_url": "/cricket-live-score/nep-u19-vs-pak-u19-12th-match-u19-asia-cup-2026-match-updates-14TA",
+   "key": "2026-11-10-Nepal U19-Pakistan U19",
+   "match_id": "crex-nep-u19-vs-pak-u19-12th-match-u19-asia-cup-2026-match-updates-14TA",
+   "saved_at": "2026-12-07T06:16:40"
+  },
+  {
+   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-8th-match-u19-asia-cup-2026-match-updates-14T6",
+   "key": "2026-11-08-India U19-Pakistan U19",
+   "match_id": "crex-ind-u19-vs-pak-u19-8th-match-u19-asia-cup-2026-match-updates-14T6",
+   "saved_at": "2026-12-07T06:16:51"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-uae-u19-3rd-match-u19-asia-cup-2026-match-updates-14T1",
+   "key": "2026-11-06-Pakistan U19-United Arab Emirates U19",
+   "match_id": "crex-pak-u19-vs-uae-u19-3rd-match-u19-asia-cup-2026-match-updates-14T1",
+   "saved_at": "2026-12-07T06:17:03"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-4th-odi-pakistan-u19-tour-of-england-2026-match-updates-12AG",
+   "key": "2026-09-16-England U19-Pakistan U19",
+   "match_id": "crex-eng-u19-vs-pak-u19-4th-odi-pakistan-u19-tour-of-england-2026-match-updates-12AG",
+   "saved_at": "2026-12-07T06:17:15"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-3rd-odi-pakistan-u19-tour-of-england-2026-match-updates-12AF",
+   "key": "2026-09-14-England U19-Pakistan U19",
+   "match_id": "crex-eng-u19-vs-pak-u19-3rd-odi-pakistan-u19-tour-of-england-2026-match-updates-12AF",
+   "saved_at": "2026-12-07T06:17:27"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-2nd-odi-pakistan-u19-tour-of-england-2026-match-updates-12AE",
+   "key": "2026-09-12-England U19-Pakistan U19",
+   "match_id": "crex-eng-u19-vs-pak-u19-2nd-odi-pakistan-u19-tour-of-england-2026-match-updates-12AE",
+   "saved_at": "2026-12-07T06:17:39"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-1st-odi-pakistan-u19-tour-of-england-2026-match-updates-12AD",
+   "key": "2026-09-09-England U19-Pakistan U19",
+   "match_id": "crex-eng-u19-vs-pak-u19-1st-odi-pakistan-u19-tour-of-england-2026-match-updates-12AD",
+   "saved_at": "2026-12-07T06:17:49"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-only-test-pakistan-u19-tour-of-england-2026-match-updates-12AC",
+   "key": "2026-09-02-England U19-Pakistan U19",
+   "match_id": "crex-eng-u19-vs-pak-u19-only-test-pakistan-u19-tour-of-england-2026-match-updates-12AC",
+   "saved_at": "2026-12-07T06:18:01"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-2nd-test-south-africa-u19-tour-of-england-2026-match-updates-12TO",
+   "key": "2026-07-17-England U19-South Africa U19",
+   "match_id": "crex-eng-u19-vs-sa-u19-2nd-test-south-africa-u19-tour-of-england-2026-match-updates-12TO",
+   "saved_at": "2026-12-07T06:18:13"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-1st-test-south-africa-u19-tour-of-england-2026-match-updates-12TN",
+   "key": "2026-07-10-England U19-South Africa U19",
+   "match_id": "crex-eng-u19-vs-sa-u19-1st-test-south-africa-u19-tour-of-england-2026-match-updates-12TN",
+   "saved_at": "2026-12-07T06:18:24"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-3rd-odi-south-africa-u19-tour-of-england-2026-match-updates-12TM",
+   "key": "2026-07-06-England U19-South Africa U19",
+   "match_id": "crex-eng-u19-vs-sa-u19-3rd-odi-south-africa-u19-tour-of-england-2026-match-updates-12TM",
+   "saved_at": "2026-12-07T06:18:36"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-2nd-odi-south-africa-u19-tour-of-england-2026-match-updates-12TL",
+   "key": "2026-07-03-England U19-South Africa U19",
+   "match_id": "crex-eng-u19-vs-sa-u19-2nd-odi-south-africa-u19-tour-of-england-2026-match-updates-12TL",
+   "saved_at": "2026-12-07T06:18:48"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-1st-odi-south-africa-u19-tour-of-england-2026-match-updates-12TK",
+   "key": "2026-06-30-England U19-South Africa U19",
+   "match_id": "crex-eng-u19-vs-sa-u19-1st-odi-south-africa-u19-tour-of-england-2026-match-updates-12TK",
+   "saved_at": "2026-12-07T06:19:00"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-final-u19-world-cup-2026-match-updates-Z71",
+   "key": "2026-02-06-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-final-u19-world-cup-2026-match-updates-Z71",
+   "saved_at": "2026-12-07T06:19:12"
+  },
+  {
+   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-1st-semi-final-u19-world-cup-2026-match-updates-Z6Z",
+   "key": "2026-02-03-Australia U19-England U19",
+   "match_id": "crex-aus-u19-vs-eng-u19-1st-semi-final-u19-world-cup-2026-match-updates-Z6Z",
+   "saved_at": "2026-12-07T06:19:24"
+  },
+  {
+   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-38th-match-u19-world-cup-2026-match-updates-Z6Y",
+   "key": "2026-02-01-India U19-Pakistan U19",
+   "match_id": "crex-ind-u19-vs-pak-u19-38th-match-u19-world-cup-2026-match-updates-Z6Y",
+   "saved_at": "2026-12-07T06:19:35"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-nz-u19-36th-match-u19-world-cup-2026-match-updates-Z6W",
+   "key": "2026-01-30-England U19-New Zealand U19",
+   "match_id": "crex-eng-u19-vs-nz-u19-36th-match-u19-world-cup-2026-match-updates-Z6W",
+   "saved_at": "2026-12-07T06:19:47"
+  },
+  {
+   "crex_url": "/cricket-live-score/nz-u19-vs-pak-u19-32nd-match-u19-world-cup-2026-match-updates-Z6S",
+   "key": "2026-01-27-New Zealand U19-Pakistan U19",
+   "match_id": "crex-nz-u19-vs-pak-u19-32nd-match-u19-world-cup-2026-match-updates-Z6S",
+   "saved_at": "2026-12-07T06:19:59"
+  },
+  {
+   "crex_url": "/cricket-live-score/ban-u19-vs-eng-u19-29th-match-u19-world-cup-2026-match-updates-Z6P",
+   "key": "2026-01-26-Bangladesh U19-England U19",
+   "match_id": "crex-ban-u19-vs-eng-u19-29th-match-u19-world-cup-2026-match-updates-Z6P",
+   "saved_at": "2026-12-07T06:20:10"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-19th-match-u19-world-cup-2026-match-updates-YIN",
+   "key": "2026-01-22-Pakistan U19-Zimbabwe U19",
+   "match_id": "crex-pak-u19-vs-zim-u19-19th-match-u19-world-cup-2026-match-updates-YIN",
+   "saved_at": "2026-12-07T06:20:22"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-sco-u19-17th-match-u19-world-cup-2026-match-updates-YIL",
+   "key": "2026-01-21-England U19-Scotland U19",
+   "match_id": "crex-eng-u19-vs-sco-u19-17th-match-u19-world-cup-2026-match-updates-YIL",
+   "saved_at": "2026-12-07T06:20:34"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-sco-u19-12th-match-u19-world-cup-2026-match-updates-YIG",
+   "key": "2026-01-19-Pakistan U19-Scotland U19",
+   "match_id": "crex-pak-u19-vs-sco-u19-12th-match-u19-world-cup-2026-match-updates-YIG",
+   "saved_at": "2026-12-07T06:20:46"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-4th-match-u19-world-cup-2026-match-updates-YI8",
+   "key": "2026-01-16-England U19-Pakistan U19",
+   "match_id": "crex-eng-u19-vs-pak-u19-4th-match-u19-world-cup-2026-match-updates-YI8",
+   "saved_at": "2026-12-07T06:20:59"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-10th-match-u19-world-cup-warm-up-2026-match-updates-Z9V",
+   "key": "2026-01-12-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-10th-match-u19-world-cup-warm-up-2026-match-updates-Z9V",
+   "saved_at": "2026-12-07T06:21:16"
+  },
+  {
+   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-2nd-match-u19-world-cup-warm-up-2026-match-updates-Z9N",
+   "key": "2026-01-10-Bangladesh U19-Pakistan U19",
+   "match_id": "crex-ban-u19-vs-pak-u19-2nd-match-u19-world-cup-warm-up-2026-match-updates-Z9N",
+   "saved_at": "2026-12-07T06:21:28"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-nz-u19-1st-match-u19-world-cup-warm-up-2026-match-updates-Z9M",
+   "key": "2026-01-09-England U19-New Zealand U19",
+   "match_id": "crex-eng-u19-vs-nz-u19-1st-match-u19-world-cup-warm-up-2026-match-updates-Z9M",
+   "saved_at": "2026-12-07T06:21:39"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-final-zimbabwe-u19-tri-series-2025-26-match-updates-Z17",
+   "key": "2026-01-06-Pakistan U19-Zimbabwe U19",
+   "match_id": "crex-pak-u19-vs-zim-u19-final-zimbabwe-u19-tri-series-2025-26-match-updates-Z17",
+   "saved_at": "2026-12-07T06:21:51"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-6th-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z16",
+   "key": "2026-01-04-Pakistan U19-Zimbabwe U19",
+   "match_id": "crex-pak-u19-vs-zim-u19-6th-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z16",
+   "saved_at": "2026-12-07T06:22:03"
+  },
+  {
+   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-5th-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z15",
+   "key": "2026-01-02-Afghanistan U19-Pakistan U19",
+   "match_id": "crex-afg-u19-vs-pak-u19-5th-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z15",
+   "saved_at": "2026-12-07T06:22:14"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-3rd-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z13",
+   "key": "2025-12-29-Pakistan U19-Zimbabwe U19",
+   "match_id": "crex-pak-u19-vs-zim-u19-3rd-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z13",
+   "saved_at": "2026-12-07T06:22:26"
+  },
+  {
+   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-2nd-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z12",
+   "key": "2025-12-27-Afghanistan U19-Pakistan U19",
+   "match_id": "crex-afg-u19-vs-pak-u19-2nd-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z12",
+   "saved_at": "2026-12-07T06:22:37"
+  },
+  {
+   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-final-u19-asia-cup-2025-match-updates-YB3",
+   "key": "2025-12-21-India U19-Pakistan U19",
+   "match_id": "crex-ind-u19-vs-pak-u19-final-u19-asia-cup-2025-match-updates-YB3",
+   "saved_at": "2026-12-07T06:22:50"
+  },
+  {
+   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-2nd-semi-final-u19-asia-cup-2025-match-updates-YB2",
+   "key": "2025-12-19-Bangladesh U19-Pakistan U19",
+   "match_id": "crex-ban-u19-vs-pak-u19-2nd-semi-final-u19-asia-cup-2025-match-updates-YB2",
+   "saved_at": "2026-12-07T06:23:01"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-uae-u19-9th-match-u19-asia-cup-2025-match-updates-YAX",
+   "key": "2025-12-16-Pakistan U19-United Arab Emirates U19",
+   "match_id": "crex-pak-u19-vs-uae-u19-9th-match-u19-asia-cup-2025-match-updates-YAX",
+   "saved_at": "2026-12-07T06:23:12"
+  },
+  {
+   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-5th-match-u19-asia-cup-2025-match-updates-YAT",
+   "key": "2025-12-14-India U19-Pakistan U19",
+   "match_id": "crex-ind-u19-vs-pak-u19-5th-match-u19-asia-cup-2025-match-updates-YAT",
+   "saved_at": "2026-12-07T06:23:23"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-7th-odi-england-under-19-tour-of-west-indies-2025-match-updates-XP7",
+   "key": "2025-12-01-England U19-West Indies U19",
+   "match_id": "crex-eng-u19-vs-wi-u19-7th-odi-england-under-19-tour-of-west-indies-2025-match-updates-XP7",
+   "saved_at": "2026-12-07T06:23:35"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-5th-odi-england-under-19-tour-of-west-indies-2025-match-updates-XP5",
+   "key": "2025-11-26-England U19-West Indies U19",
+   "match_id": "crex-eng-u19-vs-wi-u19-5th-odi-england-under-19-tour-of-west-indies-2025-match-updates-XP5",
+   "saved_at": "2026-12-07T06:23:46"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-2nd-odi-england-under-19-tour-of-west-indies-2025-match-updates-XP2",
+   "key": "2025-11-19-England U19-West Indies U19",
+   "match_id": "crex-eng-u19-vs-wi-u19-2nd-odi-england-under-19-tour-of-west-indies-2025-match-updates-XP2",
+   "saved_at": "2026-12-07T06:23:58"
+  },
+  {
+   "crex_url": "/cricket-live-score/ban-u19-vs-eng-u19-4th-odi-bangladesh-u19-tour-of-england-2025-match-updates-WU2",
+   "key": "2025-09-12-Bangladesh U19-England U19",
+   "match_id": "crex-ban-u19-vs-eng-u19-4th-odi-bangladesh-u19-tour-of-england-2025-match-updates-WU2",
+   "saved_at": "2026-12-07T06:24:09"
+  },
+  {
+   "crex_url": "/cricket-live-score/ban-u19-vs-eng-u19-3rd-odi-bangladesh-u19-tour-of-england-2025-match-updates-WU1",
+   "key": "2025-09-10-Bangladesh U19-England U19",
+   "match_id": "crex-ban-u19-vs-eng-u19-3rd-odi-bangladesh-u19-tour-of-england-2025-match-updates-WU1",
+   "saved_at": "2026-12-07T06:24:22"
+  },
+  {
+   "crex_url": "/cricket-live-score/ban-u19-vs-eng-u19-1st-odi-bangladesh-u19-tour-of-england-2025-match-updates-WTZ",
+   "key": "2025-09-05-Bangladesh U19-England U19",
+   "match_id": "crex-ban-u19-vs-eng-u19-1st-odi-bangladesh-u19-tour-of-england-2025-match-updates-WTZ",
+   "saved_at": "2026-12-07T06:24:33"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-2nd-test-india-under-19-tour-of-england-2025-match-updates-VJ0",
+   "key": "2025-07-20-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-2nd-test-india-under-19-tour-of-england-2025-match-updates-VJ0",
+   "saved_at": "2026-12-07T06:24:44"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-1st-test-india-under-19-tour-of-england-2025-match-updates-VIZ",
+   "key": "2025-07-12-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-1st-test-india-under-19-tour-of-england-2025-match-updates-VIZ",
+   "saved_at": "2026-12-07T06:24:56"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-5th-odi-india-under-19-tour-of-england-2025-match-updates-V81",
+   "key": "2025-07-07-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-5th-odi-india-under-19-tour-of-england-2025-match-updates-V81",
+   "saved_at": "2026-12-07T06:25:08"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-4th-odi-india-under-19-tour-of-england-2025-match-updates-V80",
+   "key": "2025-07-05-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-4th-odi-india-under-19-tour-of-england-2025-match-updates-V80",
+   "saved_at": "2026-12-07T06:25:20"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-3rd-odi-india-under-19-tour-of-england-2025-match-updates-V7Z",
+   "key": "2025-07-02-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-3rd-odi-india-under-19-tour-of-england-2025-match-updates-V7Z",
+   "saved_at": "2026-12-07T06:25:32"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-2nd-odi-india-under-19-tour-of-england-2025-match-updates-V7Y",
+   "key": "2025-06-30-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-2nd-odi-india-under-19-tour-of-england-2025-match-updates-V7Y",
+   "saved_at": "2026-12-07T06:25:43"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-1st-odi-india-under-19-tour-of-england-2025-match-updates-V7X",
+   "key": "2025-06-27-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-1st-odi-india-under-19-tour-of-england-2025-match-updates-V7X",
+   "saved_at": "2026-12-07T06:25:55"
+  },
+  {
+   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-1st-semi-final-u19-asia-cup-2024-match-updates-RXX",
+   "key": "2024-12-06-Bangladesh U19-Pakistan U19",
+   "match_id": "crex-ban-u19-vs-pak-u19-1st-semi-final-u19-asia-cup-2024-match-updates-RXX",
+   "saved_at": "2026-12-07T06:26:08"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-uae-u19-7th-match-u19-asia-cup-2024-match-updates-RXR",
+   "key": "2024-12-02-Pakistan U19-United Arab Emirates U19",
+   "match_id": "crex-pak-u19-vs-uae-u19-7th-match-u19-asia-cup-2024-match-updates-RXR",
+   "saved_at": "2026-12-07T06:26:19"
+  },
+  {
+   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-3rd-match-u19-asia-cup-2024-match-updates-RXN",
+   "key": "2024-11-30-India U19-Pakistan U19",
+   "match_id": "crex-ind-u19-vs-pak-u19-3rd-match-u19-asia-cup-2024-match-updates-RXN",
+   "saved_at": "2026-12-07T06:26:32"
+  },
+  {
+   "crex_url": "/cricket-live-score/aus-u19-vs-pak-u19-2nd-semi-final-u19-world-cup-2024-match-updates-O9B",
+   "key": "2024-02-08-Australia U19-Pakistan U19",
+   "match_id": "crex-aus-u19-vs-pak-u19-2nd-semi-final-u19-world-cup-2024-match-updates-O9B",
+   "saved_at": "2026-12-07T06:26:43"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-zim-u19-38th-match-u19-world-cup-2024-match-updates-O99",
+   "key": "2024-02-03-England U19-Zimbabwe U19",
+   "match_id": "crex-eng-u19-vs-zim-u19-38th-match-u19-world-cup-2024-match-updates-O99",
+   "saved_at": "2026-12-07T06:26:55"
+  },
+  {
+   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-36th-match-u19-world-cup-2024-match-updates-O97",
+   "key": "2024-02-03-Bangladesh U19-Pakistan U19",
+   "match_id": "crex-ban-u19-vs-pak-u19-36th-match-u19-world-cup-2024-match-updates-O97",
+   "saved_at": "2026-12-07T06:27:07"
+  },
+  {
+   "crex_url": "/cricket-live-score/ire-u19-vs-pak-u19-27th-match-u19-world-cup-2024-match-updates-O8Y",
+   "key": "2024-01-30-Ireland U19-Pakistan U19",
+   "match_id": "crex-ire-u19-vs-pak-u19-27th-match-u19-world-cup-2024-match-updates-O8Y",
+   "saved_at": "2026-12-07T06:27:19"
+  },
+  {
+   "crex_url": "/cricket-live-score/nz-u19-vs-pak-u19-22nd-match-u19-world-cup-2024-match-updates-N2K",
+   "key": "2024-01-27-New Zealand U19-Pakistan U19",
+   "match_id": "crex-nz-u19-vs-pak-u19-22nd-match-u19-world-cup-2024-match-updates-N2K",
+   "saved_at": "2026-12-07T06:27:31"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-18th-match-u19-world-cup-2024-match-updates-N2G",
+   "key": "2024-01-26-England U19-West Indies U19",
+   "match_id": "crex-eng-u19-vs-wi-u19-18th-match-u19-world-cup-2024-match-updates-N2G",
+   "saved_at": "2026-12-07T06:27:43"
+  },
+  {
+   "crex_url": "/cricket-live-score/nep-u19-vs-pak-u19-14th-match-u19-world-cup-2024-match-updates-N2C",
+   "key": "2024-01-24-Nepal U19-Pakistan U19",
+   "match_id": "crex-nep-u19-vs-pak-u19-14th-match-u19-world-cup-2024-match-updates-N2C",
+   "saved_at": "2026-12-07T06:27:55"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-10th-match-u19-world-cup-2024-match-updates-N28",
+   "key": "2024-01-23-England U19-South Africa U19",
+   "match_id": "crex-eng-u19-vs-sa-u19-10th-match-u19-world-cup-2024-match-updates-N28",
+   "saved_at": "2026-12-07T06:28:06"
+  },
+  {
+   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-5th-match-u19-world-cup-2024-match-updates-N23",
+   "key": "2024-01-20-Afghanistan U19-Pakistan U19",
+   "match_id": "crex-afg-u19-vs-pak-u19-5th-match-u19-world-cup-2024-match-updates-N23",
+   "saved_at": "2026-12-07T06:28:18"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-uae-u19-1st-semi-final-u19-asia-cup-2023-match-updates-NBQ",
+   "key": "2023-12-15-Pakistan U19-United Arab Emirates U19",
+   "match_id": "crex-pak-u19-vs-uae-u19-1st-semi-final-u19-asia-cup-2023-match-updates-NBQ",
+   "saved_at": "2026-12-07T06:28:29"
+  },
+  {
+   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-9th-match-u19-asia-cup-2023-match-updates-N3C",
+   "key": "2023-12-12-Afghanistan U19-Pakistan U19",
+   "match_id": "crex-afg-u19-vs-pak-u19-9th-match-u19-asia-cup-2023-match-updates-N3C",
+   "saved_at": "2026-12-07T06:28:42"
+  },
+  {
+   "crex_url": "/cricket-live-score/nep-u19-vs-pak-u19-2nd-match-u19-asia-cup-2023-match-updates-N35",
+   "key": "2023-12-08-Nepal U19-Pakistan U19",
+   "match_id": "crex-nep-u19-vs-pak-u19-2nd-match-u19-asia-cup-2023-match-updates-N35",
+   "saved_at": "2026-12-07T06:28:53"
+  },
+  {
+   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-1st-test-australia-u19-tour-of-england-2023-match-updates-I77",
+   "key": "2023-09-08-Australia U19-England U19",
+   "match_id": "crex-aus-u19-vs-eng-u19-1st-test-australia-u19-tour-of-england-2023-match-updates-I77",
+   "saved_at": "2026-12-07T06:29:07"
+  },
+  {
+   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-1st-odi-australia-u19-tour-of-england-2023-match-updates-I72",
+   "key": "2023-08-26-Australia U19-England U19",
+   "match_id": "crex-aus-u19-vs-eng-u19-1st-odi-australia-u19-tour-of-england-2023-match-updates-I72",
+   "saved_at": "2026-12-07T06:29:19"
+  },
+  {
+   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-3rd-odi-england-u19-tour-of-australia-2023-match-updates-IOC",
+   "key": "2023-02-17-Australia U19-England U19",
+   "match_id": "crex-aus-u19-vs-eng-u19-3rd-odi-england-u19-tour-of-australia-2023-match-updates-IOC",
+   "saved_at": "2026-12-07T06:29:31"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-final-u19-world-cup-2022-match-updates-CYL",
+   "key": "2022-02-05-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-final-u19-world-cup-2022-match-updates-CYL",
+   "saved_at": "2026-12-07T06:29:43"
+  },
+  {
+   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-loser-slqf2-vs-loser-slqf3rd-match-u19-world-cup-2022-match-updates-CY9",
+   "key": "2022-01-31-Bangladesh U19-Pakistan U19",
+   "match_id": "crex-ban-u19-vs-pak-u19-loser-slqf2-vs-loser-slqf3rd-match-u19-world-cup-2022-match-updates-CY9",
+   "saved_at": "2026-12-07T06:29:55"
+  },
+  {
+   "crex_url": "/cricket-live-score/aus-u19-vs-pak-u19-super-league-quarter-final-3rd-match-u19-world-cup-2022-match-updates-CXR",
+   "key": "2022-01-28-Australia U19-Pakistan U19",
+   "match_id": "crex-aus-u19-vs-pak-u19-super-league-quarter-final-3rd-match-u19-world-cup-2022-match-updates-CXR",
+   "saved_at": "2026-12-07T06:30:06"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-super-league-quarter-final-1st-match-u19-world-cup-2022-match-updates-CXP",
+   "key": "2022-01-26-England U19-South Africa U19",
+   "match_id": "crex-eng-u19-vs-sa-u19-super-league-quarter-final-1st-match-u19-world-cup-2022-match-updates-CXP",
+   "saved_at": "2026-12-07T06:30:18"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-png-u19-23rd-match-u19-world-cup-2022-match-updates-C0W",
+   "key": "2022-01-22-Pakistan U19-Papua New Guinea U19",
+   "match_id": "crex-pak-u19-vs-png-u19-23rd-match-u19-world-cup-2022-match-updates-C0W",
+   "saved_at": "2026-12-07T06:30:30"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-uae-u19-16th-match-u19-world-cup-2022-match-updates-C0O",
+   "key": "2022-01-20-England U19-United Arab Emirates U19",
+   "match_id": "crex-eng-u19-vs-uae-u19-16th-match-u19-world-cup-2022-match-updates-C0O",
+   "saved_at": "2026-12-07T06:30:42"
+  },
+  {
+   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-18th-match-u19-world-cup-2022-match-updates-C0Q",
+   "key": "2022-01-20-Afghanistan U19-Pakistan U19",
+   "match_id": "crex-afg-u19-vs-pak-u19-18th-match-u19-world-cup-2022-match-updates-C0Q",
+   "saved_at": "2026-12-07T06:30:54"
+  },
+  {
+   "crex_url": "/cricket-live-score/canu19-vs-eng-u19-11th-match-u19-world-cup-2022-match-updates-C0J",
+   "key": "2022-01-18-Canada U19-England U19",
+   "match_id": "crex-canu19-vs-eng-u19-11th-match-u19-world-cup-2022-match-updates-C0J",
+   "saved_at": "2026-12-07T06:31:06"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-10th-match-u19-world-cup-2022-match-updates-CTJ",
+   "key": "2022-01-17-Pakistan U19-Zimbabwe U19",
+   "match_id": "crex-pak-u19-vs-zim-u19-10th-match-u19-world-cup-2022-match-updates-CTJ",
+   "saved_at": "2026-12-07T06:31:18"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-sl-u19-1st-semi-final-u19-asia-cup-2021-22-match-updates-CGX",
+   "key": "2021-12-30-Pakistan U19-Sri Lanka U19",
+   "match_id": "crex-pak-u19-vs-sl-u19-1st-semi-final-u19-asia-cup-2021-22-match-updates-CGX",
+   "saved_at": "2026-12-07T06:31:29"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-6th-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANY",
+   "key": "2021-09-17-England U19-West Indies U19",
+   "match_id": "crex-eng-u19-vs-wi-u19-6th-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANY",
+   "saved_at": "2026-12-07T06:31:41"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-5th-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANX",
+   "key": "2021-09-14-England U19-West Indies U19",
+   "match_id": "crex-eng-u19-vs-wi-u19-5th-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANX",
+   "saved_at": "2026-12-07T06:31:52"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-2nd-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANU",
+   "key": "2021-09-06-England U19-West Indies U19",
+   "match_id": "crex-eng-u19-vs-wi-u19-2nd-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANU",
+   "saved_at": "2026-12-07T06:32:05"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-1st-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANT",
+   "key": "2021-09-04-England U19-West Indies U19",
+   "match_id": "crex-eng-u19-vs-wi-u19-1st-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANT",
+   "saved_at": "2026-12-07T06:32:16"
+  },
+  {
+   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-super-league-quarter-final-4-u19-world-cup-2020-match-updates-EOU",
+   "key": "2020-01-31-Afghanistan U19-Pakistan U19",
+   "match_id": "crex-afg-u19-vs-pak-u19-super-league-quarter-final-4-u19-world-cup-2020-match-updates-EOU",
+   "saved_at": "2026-12-07T06:32:27"
+  },
+  {
+   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-16th-match-u19-world-cup-2020-match-updates-EO9",
+   "key": "2020-01-23-Australia U19-England U19",
+   "match_id": "crex-aus-u19-vs-eng-u19-16th-match-u19-world-cup-2020-match-updates-EO9",
+   "saved_at": "2026-12-07T06:32:39"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-nz-u19-44th-match-u19-world-cup-2018-match-updates-SQM",
+   "key": "2018-01-30-England U19-New Zealand U19",
+   "match_id": "crex-eng-u19-vs-nz-u19-44th-match-u19-world-cup-2018-match-updates-SQM",
+   "saved_at": "2026-12-07T06:32:51"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-sa-u19-30th-match-u19-world-cup-2018-match-updates-SQ8",
+   "key": "2018-01-24-Pakistan U19-South Africa U19",
+   "match_id": "crex-pak-u19-vs-sa-u19-30th-match-u19-world-cup-2018-match-updates-SQ8",
+   "saved_at": "2026-12-07T06:33:03"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-nam-u19-39th-match-u19-world-cup-2016-match-updates-SSP",
+   "key": "2016-02-10-England U19-Namibia U19",
+   "match_id": "crex-eng-u19-vs-nam-u19-39th-match-u19-world-cup-2016-match-updates-SSP",
+   "saved_at": "2026-12-07T06:33:16"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-7th-match-u19-world-cup-2016-match-updates-SQX",
+   "key": "2016-01-29-England U19-West Indies U19",
+   "match_id": "crex-eng-u19-vs-wi-u19-7th-match-u19-world-cup-2016-match-updates-SQX",
+   "saved_at": "2026-12-07T06:33:28"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-sa-u19-final-u19-world-cup-2014-match-updates-U3H",
+   "key": "2014-03-01-Pakistan U19-South Africa U19",
+   "match_id": "crex-pak-u19-vs-sa-u19-final-u19-world-cup-2014-match-updates-U3H",
+   "saved_at": "2026-12-07T06:33:39"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-26th-match-u19-world-cup-2014-match-updates-U2V",
+   "key": "2014-02-22-England U19-India U19",
+   "match_id": "crex-eng-u19-vs-ind-u19-26th-match-u19-world-cup-2014-match-updates-U2V",
+   "saved_at": "2026-12-07T06:33:52"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-u19-vs-nz-u19-18th-match-u19-world-cup-2014-match-updates-U2N",
+   "key": "2014-02-18-England U19-New Zealand U19",
+   "match_id": "crex-eng-u19-vs-nz-u19-18th-match-u19-world-cup-2014-match-updates-U2N",
+   "saved_at": "2026-12-07T06:34:03"
+  },
+  {
+   "crex_url": "/cricket-live-score/pak-u19-vs-png-u19-16th-match-u19-world-cup-2014-match-updates-U2L",
+   "key": "2014-02-17-Pakistan U19-Papua New Guinea U19",
+   "match_id": "crex-pak-u19-vs-png-u19-16th-match-u19-world-cup-2014-match-updates-U2L",
+   "saved_at": "2026-12-07T06:34:15"
+  },
+  {
+   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-7th-match-u19-world-cup-2014-match-updates-U2C",
+   "key": "2014-02-15-India U19-Pakistan U19",
+   "match_id": "crex-ind-u19-vs-pak-u19-7th-match-u19-world-cup-2014-match-updates-U2C",
+   "saved_at": "2026-12-07T06:34:27"
+  },
+  {
+   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-3rd-qtr-final-u19-world-cup-2012-match-updates-14E3",
+   "key": "2012-08-20-India U19-Pakistan U19",
+   "match_id": "crex-ind-u19-vs-pak-u19-3rd-qtr-final-u19-world-cup-2012-match-updates-14E3",
+   "saved_at": "2026-12-07T06:34:38"
   }
  ],
  "failed": [],
@@ -19688,6 +20242,14 @@
    "checked_at": "2026-12-07T05:09:06",
    "key": "2026-12-06-IND-A-Nepal",
    "reason": "page did not render a match (no event schema)"
+  },
+  {
+   "checked": [
+    "Z9W"
+   ],
+   "checked_at": "2026-12-07T06:21:05",
+   "key": "2026-01-13-Pakistan U19-United States of America U19",
+   "reason": "teams 'Pakistan U19 v USA U19' != 'Pakistan U19 v United States of America U19'"
   }
  ],
  "pending": [
@@ -20534,20 +21096,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nep-u19-vs-pak-u19-12th-match-u19-asia-cup-2026-match-updates-14TA",
-   "date": "2026-11-10",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Nepal U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ind-u19-vs-uae-u19-11th-match-u19-asia-cup-2026-match-updates-14T9",
    "date": "2026-11-10",
    "gender": "male",
@@ -20782,20 +21330,6 @@
    "rejected_ids": [],
    "team_a": "ISLR",
    "team_b": "LAHW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-8th-match-u19-asia-cup-2026-match-updates-14T6",
-   "date": "2026-11-08",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -21090,20 +21624,6 @@
    "rejected_ids": [],
    "team_a": "DHA",
    "team_b": "KHU"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-uae-u19-3rd-match-u19-asia-cup-2026-match-updates-14T1",
-   "date": "2026-11-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "United Arab Emirates U19"
   },
   {
    "attempts": 0,
@@ -26960,20 +27480,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-4th-odi-pakistan-u19-tour-of-england-2026-match-updates-12AG",
-   "date": "2026-09-16",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ker-vs-oma-1st-match-oman-invitational-triangular-2026-match-updates-145U",
    "date": "2026-09-16",
    "gender": "male",
@@ -27012,20 +27518,6 @@
    "rejected_ids": [],
    "team_a": "BRL",
    "team_b": "MDX"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-3rd-odi-pakistan-u19-tour-of-england-2026-match-updates-12AF",
-   "date": "2026-09-14",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -27138,20 +27630,6 @@
    "rejected_ids": [],
    "team_a": "GLM-W",
    "team_b": "KT-W"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-2nd-odi-pakistan-u19-tour-of-england-2026-match-updates-12AE",
-   "date": "2026-09-12",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -27432,20 +27910,6 @@
    "rejected_ids": [],
    "team_a": "AMR",
    "team_b": "JAL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-1st-odi-pakistan-u19-tour-of-england-2026-match-updates-12AD",
-   "date": "2026-09-09",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -28118,20 +28582,6 @@
    "rejected_ids": [],
    "team_a": "FAZ",
    "team_b": "MOH"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-only-test-pakistan-u19-tour-of-england-2026-match-updates-12AC",
-   "date": "2026-09-02",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "Test",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -32014,20 +32464,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-2nd-test-south-africa-u19-tour-of-england-2026-match-updates-12TO",
-   "date": "2026-07-17",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "Test",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "South Africa U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/pakwu19-vs-sawu19-2nd-t20-south-africa-women-u19-tour-of-pakistan-2026-match-updates-12SW",
    "date": "2026-07-17",
    "gender": "female",
@@ -32420,20 +32856,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-1st-test-south-africa-u19-tour-of-england-2026-match-updates-12TN",
-   "date": "2026-07-10",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "Test",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "South Africa U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/nam-vs-vid-5th-match-vidarbha-cricket-association-tour-of-namibia-2026-match-updates-12WN",
    "date": "2026-07-10",
    "gender": "male",
@@ -32626,20 +33048,6 @@
    "rejected_ids": [],
    "team_a": "KAK",
    "team_b": "OAW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-3rd-odi-south-africa-u19-tour-of-england-2026-match-updates-12TM",
-   "date": "2026-07-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "South Africa U19"
   },
   {
    "attempts": 0,
@@ -32938,20 +33346,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-2nd-odi-south-africa-u19-tour-of-england-2026-match-updates-12TL",
-   "date": "2026-07-03",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "South Africa U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/nor-w-vs-sus-w-31st-match-t20-blast-women-league-2-2026-match-updates-ZS8",
    "date": "2026-07-03",
    "gender": "female",
@@ -33172,20 +33566,6 @@
    "rejected_ids": [],
    "team_a": "India U19 Women",
    "team_b": "Sri Lanka U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-1st-odi-south-africa-u19-tour-of-england-2026-match-updates-12TK",
-   "date": "2026-06-30",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "South Africa U19"
   },
   {
    "attempts": 0,
@@ -43144,20 +43524,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-final-u19-world-cup-2026-match-updates-Z71",
-   "date": "2026-02-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/act-w-vs-tas-w-30th-list-a-womens-national-cricket-league-2025-26-match-updates-W5I",
    "date": "2026-02-06",
    "gender": "female",
@@ -43620,20 +43986,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-1st-semi-final-u19-world-cup-2026-match-updates-Z6Z",
-   "date": "2026-02-03",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Australia U19",
-   "team_b": "England U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/abd-vs-emb-32nd-match-emirates-d10-league-2026-match-updates-ZD3",
    "date": "2026-02-03",
    "gender": "male",
@@ -43914,20 +44266,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-38th-match-u19-world-cup-2026-match-updates-Z6Y",
-   "date": "2026-02-01",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/dcw-vs-upw-20th-match-womens-premier-league-2026-match-updates-YDS",
    "date": "2026-02-01",
    "gender": "female",
@@ -44092,20 +44430,6 @@
    "rejected_ids": [],
    "team_a": "EMR",
    "team_b": "SHA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-nz-u19-36th-match-u19-world-cup-2026-match-updates-Z6W",
-   "date": "2026-01-30",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "New Zealand U19"
   },
   {
    "attempts": 0,
@@ -44684,20 +45008,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nz-u19-vs-pak-u19-32nd-match-u19-world-cup-2026-match-updates-Z6S",
-   "date": "2026-01-27",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "New Zealand U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ind-u19-vs-zim-u19-31st-match-u19-world-cup-2026-match-updates-Z6R",
    "date": "2026-01-27",
    "gender": "male",
@@ -44834,20 +45144,6 @@
    "rejected_ids": [],
    "team_a": "Scotland U19",
    "team_b": "United States of America U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ban-u19-vs-eng-u19-29th-match-u19-world-cup-2026-match-updates-Z6P",
-   "date": "2026-01-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19",
-   "team_b": "England U19"
   },
   {
    "attempts": 0,
@@ -45128,20 +45424,6 @@
    "rejected_ids": [],
    "team_a": "South Africa U19",
    "team_b": "West Indies U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-19th-match-u19-world-cup-2026-match-updates-YIN",
-   "date": "2026-01-22",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "Zimbabwe U19"
   },
   {
    "attempts": 0,
@@ -45468,20 +45750,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-sco-u19-17th-match-u19-world-cup-2026-match-updates-YIL",
-   "date": "2026-01-21",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Scotland U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/cmw-vs-osw-25th-match-womens-super-smash-2025-26-match-updates-WCI",
    "date": "2026-01-21",
    "gender": "female",
@@ -45604,20 +45872,6 @@
    "rejected_ids": [],
    "team_a": "AUS-U19",
    "team_b": "JAP-U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-sco-u19-12th-match-u19-world-cup-2026-match-updates-YIG",
-   "date": "2026-01-19",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "Scotland U19"
   },
   {
    "attempts": 0,
@@ -45786,20 +46040,6 @@
    "rejected_ids": [],
    "team_a": "MIW",
    "team_b": "UPW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-4th-match-u19-world-cup-2026-match-updates-YI8",
-   "date": "2026-01-16",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -46056,20 +46296,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-usa-u19-11th-match-u19-world-cup-warm-up-2026-match-updates-Z9W",
-   "date": "2026-01-13",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "United States of America U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ban-u19-vs-sco-u19-12th-match-u19-world-cup-warm-up-2026-match-updates-Z9X",
    "date": "2026-01-13",
    "gender": "male",
@@ -46192,20 +46418,6 @@
    "rejected_ids": [],
    "team_a": "New Zealand U19",
    "team_b": "Zimbabwe U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-10th-match-u19-world-cup-warm-up-2026-match-updates-Z9V",
-   "date": "2026-01-12",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
   },
   {
    "attempts": 0,
@@ -46364,20 +46576,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-2nd-match-u19-world-cup-warm-up-2026-match-updates-Z9N",
-   "date": "2026-01-10",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ind-u19-vs-sco-u19-3rd-match-u19-world-cup-warm-up-2026-match-updates-Z9O",
    "date": "2026-01-10",
    "gender": "male",
@@ -46472,20 +46670,6 @@
    "rejected_ids": [],
    "team_a": "GGW",
    "team_b": "UPW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-nz-u19-1st-match-u19-world-cup-warm-up-2026-match-updates-Z9M",
-   "date": "2026-01-09",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "New Zealand U19"
   },
   {
    "attempts": 0,
@@ -46854,20 +47038,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-final-zimbabwe-u19-tri-series-2025-26-match-updates-Z17",
-   "date": "2026-01-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "Zimbabwe U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/brd-vs-jk-94th-match-vijay-hazare-trophy-elite-2025-26-match-updates-XWO",
    "date": "2026-01-06",
    "gender": "male",
@@ -47158,20 +47328,6 @@
    "rejected_ids": [],
    "team_a": "India U19",
    "team_b": "South Africa U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-6th-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z16",
-   "date": "2026-01-04",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "Zimbabwe U19"
   },
   {
    "attempts": 0,
@@ -47508,20 +47664,6 @@
    "rejected_ids": [],
    "team_a": "MAH",
    "team_b": "MUM"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-5th-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z15",
-   "date": "2026-01-02",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Afghanistan U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -47946,20 +48088,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-3rd-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z13",
-   "date": "2025-12-29",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "Zimbabwe U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/brd-vs-up-47th-match-vijay-hazare-trophy-elite-2025-26-match-updates-WPC",
    "date": "2025-12-29",
    "gender": "male",
@@ -48278,20 +48406,6 @@
    "rejected_ids": [],
    "team_a": "CMW",
    "team_b": "OSW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-2nd-match-zimbabwe-u19-tri-series-2025-26-match-updates-Z12",
-   "date": "2025-12-27",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Afghanistan U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -48912,34 +49026,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-final-u19-asia-cup-2025-match-updates-YB3",
-   "date": "2025-12-21",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-2nd-semi-final-u19-asia-cup-2025-match-updates-YB2",
-   "date": "2025-12-19",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ind-u19-vs-sl-u19-1st-semi-final-u19-asia-cup-2025-match-updates-YB1",
    "date": "2025-12-19",
    "gender": "male",
@@ -48968,20 +49054,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-uae-u19-9th-match-u19-asia-cup-2025-match-updates-YAX",
-   "date": "2025-12-16",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "United Arab Emirates U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ban-u19-vs-nep-u19-8th-match-u19-asia-cup-2025-match-updates-YAW",
    "date": "2025-12-15",
    "gender": "male",
@@ -49006,20 +49078,6 @@
    "rejected_ids": [],
    "team_a": "Afghanistan U19",
    "team_b": "Sri Lanka U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-5th-match-u19-asia-cup-2025-match-updates-YAT",
-   "date": "2025-12-14",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -49174,20 +49232,6 @@
    "rejected_ids": [],
    "team_a": "VIC",
    "team_b": "WACA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-7th-odi-england-under-19-tour-of-west-indies-2025-match-updates-XP7",
-   "date": "2025-12-01",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "West Indies U19"
   },
   {
    "attempts": 0,
@@ -49496,20 +49540,6 @@
    "rejected_ids": [],
    "team_a": "LEI",
    "team_b": "TNT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-5th-odi-england-under-19-tour-of-west-indies-2025-match-updates-XP5",
-   "date": "2025-11-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "West Indies U19"
   },
   {
    "attempts": 0,
@@ -49986,20 +50016,6 @@
    "rejected_ids": [],
    "team_a": "CNQ-W",
    "team_b": "STRK-W"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-2nd-odi-england-under-19-tour-of-west-indies-2025-match-updates-XP2",
-   "date": "2025-11-19",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "West Indies U19"
   },
   {
    "attempts": 0,
@@ -54624,20 +54640,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ban-u19-vs-eng-u19-4th-odi-bangladesh-u19-tour-of-england-2025-match-updates-WU2",
-   "date": "2025-09-12",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19",
-   "team_b": "England U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/cdk-vs-pkb-2nd-semi-final-chandigarh-premier-t20-league-2025-match-updates-WFP",
    "date": "2025-09-12",
    "gender": "male",
@@ -54718,20 +54720,6 @@
    "rejected_ids": [],
    "team_a": "CST",
    "team_b": "PKB"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ban-u19-vs-eng-u19-3rd-odi-bangladesh-u19-tour-of-england-2025-match-updates-WU1",
-   "date": "2025-09-10",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19",
-   "team_b": "England U19"
   },
   {
    "attempts": 0,
@@ -54956,20 +54944,6 @@
    "rejected_ids": [],
    "team_a": "CDK",
    "team_b": "PKB"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ban-u19-vs-eng-u19-1st-odi-bangladesh-u19-tour-of-england-2025-match-updates-WTZ",
-   "date": "2025-09-05",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19",
-   "team_b": "England U19"
   },
   {
    "attempts": 0,
@@ -58474,20 +58448,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-2nd-test-india-under-19-tour-of-england-2025-match-updates-VJ0",
-   "date": "2025-07-20",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "Test",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/cbs-vs-gcf-15th-match-max-60-2025-match-updates-VP6",
    "date": "2025-07-20",
    "gender": "male",
@@ -58964,20 +58924,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-1st-test-india-under-19-tour-of-england-2025-match-updates-VIZ",
-   "date": "2025-07-12",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "Test",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/warks-vs-wor-98th-match-t20-blast-2025-match-updates-UWL",
    "date": "2025-07-11",
    "gender": "male",
@@ -59058,20 +59004,6 @@
    "rejected_ids": [],
    "team_a": "AUS-A",
    "team_b": "SL-A"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-5th-odi-india-under-19-tour-of-england-2025-match-updates-V81",
-   "date": "2025-07-07",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
   },
   {
    "attempts": 0,
@@ -59188,20 +59120,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-4th-odi-india-under-19-tour-of-england-2025-match-updates-V80",
-   "date": "2025-07-05",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/hs-vs-pal-11th-match-afghanistan-national-t20-2025-match-updates-VA8",
    "date": "2025-07-05",
    "gender": "male",
@@ -59286,20 +59204,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-3rd-odi-india-under-19-tour-of-england-2025-match-updates-V7Z",
-   "date": "2025-07-02",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/bmb-vs-iyh-16th-match-st-lucia-t10-blast-2025-match-updates-V8Y",
    "date": "2025-07-02",
    "gender": "male",
@@ -59380,20 +59284,6 @@
    "rejected_ids": [],
    "team_a": "HS",
    "team_b": "PAL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-2nd-odi-india-under-19-tour-of-england-2025-match-updates-V7Y",
-   "date": "2025-06-30",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
   },
   {
    "attempts": 0,
@@ -59506,20 +59396,6 @@
    "rejected_ids": [],
    "team_a": "MDS",
    "team_b": "PAL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-1st-odi-india-under-19-tour-of-england-2025-match-updates-V7X",
-   "date": "2025-06-27",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
   },
   {
    "attempts": 0,
@@ -75246,20 +75122,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-1st-semi-final-u19-asia-cup-2024-match-updates-RXX",
-   "date": "2024-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ind-u19-vs-sl-u19-2nd-semi-final-u19-asia-cup-2024-match-updates-RY0",
    "date": "2024-12-06",
    "gender": "male",
@@ -75400,20 +75262,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-uae-u19-7th-match-u19-asia-cup-2024-match-updates-RXR",
-   "date": "2024-12-02",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "United Arab Emirates U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/lahw-vs-prb-2nd-qtr-final-quaid-e-azam-trophy-2024-25-match-updates-S7F",
    "date": "2024-12-02",
    "gender": "male",
@@ -75522,20 +75370,6 @@
    "rejected_ids": [],
    "team_a": "HYD",
    "team_b": "PUN"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-3rd-match-u19-asia-cup-2024-match-updates-RXN",
-   "date": "2024-11-30",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -86768,20 +86602,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/aus-u19-vs-pak-u19-2nd-semi-final-u19-world-cup-2024-match-updates-O9B",
-   "date": "2024-02-08",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Australia U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/rnc-vs-ysg-38th-match-oman-d10-league-2024-match-updates-OBV",
    "date": "2024-02-08",
    "gender": "male",
@@ -87044,34 +86864,6 @@
    "rejected_ids": [],
    "team_a": "KG",
    "team_b": "MT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-zim-u19-38th-match-u19-world-cup-2024-match-updates-O99",
-   "date": "2024-02-03",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Zimbabwe U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-36th-match-u19-world-cup-2024-match-updates-O97",
-   "date": "2024-02-03",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -87594,20 +87386,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ire-u19-vs-pak-u19-27th-match-u19-world-cup-2024-match-updates-O8Y",
-   "date": "2024-01-30",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Ireland U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ind-u19-vs-nz-u19-25th-match-u19-world-cup-2024-match-updates-O8W",
    "date": "2024-01-30",
    "gender": "male",
@@ -87762,20 +87540,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nz-u19-vs-pak-u19-22nd-match-u19-world-cup-2024-match-updates-N2K",
-   "date": "2024-01-27",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "New Zealand U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/nam-u19-vs-zim-u19-20th-match-u19-world-cup-2024-match-updates-N2I",
    "date": "2024-01-27",
    "gender": "male",
@@ -87842,20 +87606,6 @@
    "rejected_ids": [],
    "team_a": "BL",
    "team_b": "HB"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-18th-match-u19-world-cup-2024-match-updates-N2G",
-   "date": "2024-01-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "West Indies U19"
   },
   {
    "attempts": 0,
@@ -88028,20 +87778,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nep-u19-vs-pak-u19-14th-match-u19-world-cup-2024-match-updates-N2C",
-   "date": "2024-01-24",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Nepal U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/sco-u19-vs-wi-u19-13th-match-u19-world-cup-2024-match-updates-N2B",
    "date": "2024-01-24",
    "gender": "male",
@@ -88052,20 +87788,6 @@
    "rejected_ids": [],
    "team_a": "Scotland U19",
    "team_b": "West Indies U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-10th-match-u19-world-cup-2024-match-updates-N28",
-   "date": "2024-01-23",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "South Africa U19"
   },
   {
    "attempts": 0,
@@ -88164,20 +87886,6 @@
    "rejected_ids": [],
    "team_a": "NSW-W",
    "team_b": "WA-W"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-5th-match-u19-world-cup-2024-match-updates-N23",
-   "date": "2024-01-20",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Afghanistan U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -89904,20 +89612,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-uae-u19-1st-semi-final-u19-asia-cup-2023-match-updates-NBQ",
-   "date": "2023-12-15",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "United Arab Emirates U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/kcc-vs-sv-d-2nd-qtr-final-sharjah-hundred-2023-match-updates-NJX",
    "date": "2023-12-15",
    "gender": "male",
@@ -90040,20 +89734,6 @@
    "rejected_ids": [],
    "team_a": "India U19",
    "team_b": "Nepal U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-9th-match-u19-asia-cup-2023-match-updates-N3C",
-   "date": "2023-12-12",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Afghanistan U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -90334,20 +90014,6 @@
    "rejected_ids": [],
    "team_a": "BEN",
    "team_b": "GUJ"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nep-u19-vs-pak-u19-2nd-match-u19-asia-cup-2023-match-updates-N35",
-   "date": "2023-12-08",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Nepal U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -96316,20 +95982,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-1st-test-australia-u19-tour-of-england-2023-match-updates-I77",
-   "date": "2023-09-08",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "Test",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Australia U19",
-   "team_b": "England U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/kan-vs-mer-18th-match-uttar-pradesh-t20-league-2023-match-updates-LZL",
    "date": "2023-09-08",
    "gender": "male",
@@ -96788,20 +96440,6 @@
    "rejected_ids": [],
    "team_a": "HAM",
    "team_b": "WOR"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-1st-odi-australia-u19-tour-of-england-2023-match-updates-I72",
-   "date": "2023-08-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Australia U19",
-   "team_b": "England U19"
   },
   {
    "attempts": 0,
@@ -99924,20 +99562,6 @@
    "rejected_ids": [],
    "team_a": "ACT-W",
    "team_b": "VIC-W"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-3rd-odi-england-u19-tour-of-australia-2023-match-updates-IOC",
-   "date": "2023-02-17",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Australia U19",
-   "team_b": "England U19"
   },
   {
    "attempts": 0,
@@ -111590,20 +111214,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-final-u19-world-cup-2022-match-updates-CYL",
-   "date": "2022-02-05",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/afg-u19-vs-aus-u19-3rd4th-playoff-u19-world-cup-2022-match-updates-CYK",
    "date": "2022-02-04",
    "gender": "male",
@@ -111670,20 +111280,6 @@
    "rejected_ids": [],
    "team_a": "West Indies U19",
    "team_b": "Zimbabwe U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ban-u19-vs-pak-u19-loser-slqf2-vs-loser-slqf3rd-match-u19-world-cup-2022-match-updates-CY9",
-   "date": "2022-01-31",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -111772,20 +111368,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/aus-u19-vs-pak-u19-super-league-quarter-final-3rd-match-u19-world-cup-2022-match-updates-CXR",
-   "date": "2022-01-28",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Australia U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/uae-u19-vs-wi-u19-plate-semi-final-1st-match-u19-world-cup-2022-match-updates-CXS",
    "date": "2022-01-28",
    "gender": "male",
@@ -111838,20 +111420,6 @@
    "rejected_ids": [],
    "team_a": "IND-M",
    "team_b": "WG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-sa-u19-super-league-quarter-final-1st-match-u19-world-cup-2022-match-updates-CXP",
-   "date": "2022-01-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "South Africa U19"
   },
   {
    "attempts": 0,
@@ -111982,20 +111550,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-png-u19-23rd-match-u19-world-cup-2022-match-updates-C0W",
-   "date": "2022-01-22",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "Papua New Guinea U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ind-m-vs-wg-3rd-match-legends-league-cricket-2022-match-updates-CV2",
    "date": "2022-01-22",
    "gender": "male",
@@ -112094,34 +111648,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-uae-u19-16th-match-u19-world-cup-2022-match-updates-C0O",
-   "date": "2022-01-20",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "United Arab Emirates U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-18th-match-u19-world-cup-2022-match-updates-C0Q",
-   "date": "2022-01-20",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Afghanistan U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ahw-vs-wbw-26th-match-womens-super-smash-2021-22-match-updates-C7X",
    "date": "2022-01-20",
    "gender": "female",
@@ -112178,20 +111704,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/canu19-vs-eng-u19-11th-match-u19-world-cup-2022-match-updates-C0J",
-   "date": "2022-01-18",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Canada U19",
-   "team_b": "England U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/sa-u19-vs-uga-u19-12th-match-u19-world-cup-2022-match-updates-C0K",
    "date": "2022-01-18",
    "gender": "male",
@@ -112202,20 +111714,6 @@
    "rejected_ids": [],
    "team_a": "South Africa U19",
    "team_b": "Uganda U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-zim-u19-10th-match-u19-world-cup-2022-match-updates-CTJ",
-   "date": "2022-01-17",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "Zimbabwe U19"
   },
   {
    "attempts": 0,
@@ -112524,20 +112022,6 @@
    "rejected_ids": [],
    "team_a": "MAT",
    "team_b": "YSG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-sl-u19-1st-semi-final-u19-asia-cup-2021-22-match-updates-CGX",
-   "date": "2021-12-30",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "Sri Lanka U19"
   },
   {
    "attempts": 0,
@@ -114446,34 +113930,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-6th-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANY",
-   "date": "2021-09-17",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "West Indies U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-5th-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANX",
-   "date": "2021-09-14",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "West Indies U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/brl-vs-glm-110th-match-county-championship-2021-match-updates-AQO",
    "date": "2021-09-12",
    "gender": "male",
@@ -114484,34 +113940,6 @@
    "rejected_ids": [],
    "team_a": "BRL",
    "team_b": "GLM"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-2nd-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANU",
-   "date": "2021-09-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "West Indies U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-1st-odi-west-indies-under-19s-tour-of-england-2021-match-updates-ANT",
-   "date": "2021-09-04",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "West Indies U19"
   },
   {
    "attempts": 0,
@@ -118464,20 +117892,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/afg-u19-vs-pak-u19-super-league-quarter-final-4-u19-world-cup-2020-match-updates-EOU",
-   "date": "2020-01-31",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Afghanistan U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/lio-vs-tit-1st-match-momentum-one-day-cup-2020-match-updates-8F3",
    "date": "2020-01-31",
    "gender": "male",
@@ -118684,20 +118098,6 @@
    "rejected_ids": [],
    "team_a": "India U19",
    "team_b": "New Zealand U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/aus-u19-vs-eng-u19-16th-match-u19-world-cup-2020-match-updates-EO9",
-   "date": "2020-01-23",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Australia U19",
-   "team_b": "England U19"
   },
   {
    "attempts": 0,
@@ -122972,20 +122372,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-nz-u19-44th-match-u19-world-cup-2018-match-updates-SQM",
-   "date": "2018-01-30",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "New Zealand U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/tit-vs-war-1st-semi-final-momentum-one-day-cup-2017-18-match-updates-5YI",
    "date": "2018-01-30",
    "gender": "male",
@@ -123122,20 +122508,6 @@
    "rejected_ids": [],
    "team_a": "Kenya U19",
    "team_b": "Namibia U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-sa-u19-30th-match-u19-world-cup-2018-match-updates-SQ8",
-   "date": "2018-01-24",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "South Africa U19"
   },
   {
    "attempts": 0,
@@ -125170,20 +124542,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-nam-u19-39th-match-u19-world-cup-2016-match-updates-SSP",
-   "date": "2016-02-10",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Namibia U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/dol-vs-war-25th-match-momentum-one-day-cup-2015-16-match-updates-60B",
    "date": "2016-02-10",
    "gender": "male",
@@ -125348,20 +124706,6 @@
    "rejected_ids": [],
    "team_a": "Namibia U19",
    "team_b": "Scotland U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-wi-u19-7th-match-u19-world-cup-2016-match-updates-SQX",
-   "date": "2016-01-29",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "West Indies U19"
   },
   {
    "attempts": 0,
@@ -126010,20 +125354,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-sa-u19-final-u19-world-cup-2014-match-updates-U3H",
-   "date": "2014-03-01",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "South Africa U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ban-u19-vs-nz-u19-43rd-match-u19-world-cup-2014-match-updates-U3C",
    "date": "2014-02-27",
    "gender": "male",
@@ -126150,20 +125480,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-ind-u19-26th-match-u19-world-cup-2014-match-updates-U2V",
-   "date": "2014-02-22",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "India U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ban-u19-vs-canu19-28th-match-u19-world-cup-2014-match-updates-U2X",
    "date": "2014-02-22",
    "gender": "male",
@@ -126206,20 +125522,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-nz-u19-18th-match-u19-world-cup-2014-match-updates-U2N",
-   "date": "2014-02-18",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "New Zealand U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/canu19-vs-wi-u19-17th-match-u19-world-cup-2014-match-updates-U2M",
    "date": "2014-02-18",
    "gender": "male",
@@ -126244,20 +125546,6 @@
    "rejected_ids": [],
    "team_a": "Afghanistan U19",
    "team_b": "Australia U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-png-u19-16th-match-u19-world-cup-2014-match-updates-U2L",
-   "date": "2014-02-17",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "Papua New Guinea U19"
   },
   {
    "attempts": 0,
@@ -126314,20 +125602,6 @@
    "rejected_ids": [],
    "team_a": "New Zealand U19",
    "team_b": "United Arab Emirates U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-7th-match-u19-world-cup-2014-match-updates-U2C",
-   "date": "2014-02-15",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -126468,20 +125742,6 @@
    "rejected_ids": [],
    "team_a": "New Zealand U19",
    "team_b": "West Indies U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ind-u19-vs-pak-u19-3rd-qtr-final-u19-world-cup-2012-match-updates-14E3",
-   "date": "2012-08-20",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19",
-   "team_b": "Pakistan U19"
   },
   {
    "attempts": 0,
@@ -132940,20 +132200,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-2nd-youth-odi-england-u19-tour-of-pakistan-2026-match-updates-158F",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19",
-   "team_b": "Pakistan U19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/nepwu19-vs-uaewu19-3rd-youth-t20-womens-u19-asia-cup-2026-match-updates-15ES",
    "date": "2026-12-06",
    "gender": "female",
@@ -133104,20 +132350,6 @@
    "rejected_ids": [],
    "team_a": "India U19 Women",
    "team_b": "West Indies U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pak-u19-vs-wi-u19-37th-youth-odi-u19-world-cup-2010-match-updates-154Y",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19",
-   "team_b": "West Indies U19"
   },
   {
    "attempts": 0,
