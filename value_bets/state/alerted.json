@@ -58,5 +58,25 @@
   "edge": 0.0548,
   "start_utc": "2026-12-07T14:30:00Z",
   "alerted_at": "2026-12-06T19:33:28.899039+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|bowler_wickets||Keshav Maharaj under 1.5|1.5|under": {
+  "edge": 0.1605,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-07T00:33:36.391204+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|bowler_wickets||Bjorn Fortuin under 1.5|1.5|under": {
+  "edge": 0.0897,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-07T00:33:36.391204+00:00"
+ },
+ "male|Gulf Giants|MI Emirates|2026-12-07|batter_sixes||DA Miller under 0.5|0.5|under": {
+  "edge": 0.1251,
+  "start_utc": "2026-12-07T14:30:00Z",
+  "alerted_at": "2026-12-07T00:33:36.391204+00:00"
+ },
+ "male|Gulf Giants|MI Emirates|2026-12-07|batter_fours||DA Miller under 1.5|1.5|under": {
+  "edge": 0.0664,
+  "start_utc": "2026-12-07T14:30:00Z",
+  "alerted_at": "2026-12-07T00:33:36.391204+00:00"
  }
 }
