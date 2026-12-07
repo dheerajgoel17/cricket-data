@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-07 15:51 IST
+# Cricket value bets - 2026-12-07 16:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 1765 prices
-- **smarkets**: ok, 224 prices
 - **feedg**: ok, 0 prices, 0 events
+- **smarkets**: ok, 224 prices
 - **feedl**: ok, 663 prices, 13 events
 - **feedk**: ok, 150 prices, 3 events
 - **feede**: ok, 180 prices, 8 events
-- **feedf**: ok, 296 prices, 5 events
-- **feedj**: ok, 467 prices, 6 events
-- **feedh**: ok, 697 prices, 25 events
-- **feedi**: ok, 1478 prices, 22 events
+- **feedf**: ok, 288 prices, 5 events
+- **feedj**: ok, 439 prices, 4 events
+- **feedh**: ok, 697 prices, 24 events
+- **feedi**: ok, 1478 prices, 23 events
 
-Matches starting in next 168h: **19**, markets priced: **274**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **19**, markets priced: **272**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,4 +37,4 @@ Matches starting in next 168h: **19**, markets priced: **274**, value bets: **7*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Chandigarh U23 (male), Gujarat U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand (male), Jharkhand U23 (male), Kerala U23 (male), Meghalaya U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Tamil Nadu U23 (male), Uttar Pradesh U23 (male)
 
-Runtime 135.6s. Snapshot: `odds_20261207T102111Z.jsonl.gz`
+Runtime 133.5s. Snapshot: `odds_20261207T103036Z.jsonl.gz`
