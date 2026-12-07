@@ -4,6 +4,7 @@ import adsAdmin from "../api/ads-admin.js";
 import geo from "../api/geo.js";
 import inplay from "../api/inplay.js";
 import market from "../api/market.js";
+import trail from "../api/trail.js";
 import { liveHandler } from "../api/live.js";
 import { unwrapJson } from "../api/load-data.js";
 import state from "../api/state.js";
@@ -20,6 +21,7 @@ const routes = new Map([
   ["/api/geo", geo],
   ["/api/ads-admin", adsAdmin],
   ["/api/market", market], // ?a=&b=&start=; the match's logged prices as chart series (edge-cached 15 s by its own header)
+  ["/api/trail", trail], // ?a=&b=&start=; where each in-play line of a match has stood since it first appeared
   ["/api/tips", tips], // query filters (?tipster=&status=); not DO-cached
   ["/api/tips-ingest", tipsIngest],
   ["/api/x-feed", xFeed], // the poller reads X timelines through here (token-gated)

@@ -1,3 +1,4 @@
+import { LineTrail } from "@/ui/market-panel";
 import { push } from "@/lib/nav";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useMemo, useRef, useState, type ComponentRef, type MutableRefObject } from "react";
@@ -352,6 +353,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
               )}
             </View>
           ) : null}
+          {next?.start ? <LineTrail a={next.team || ha} b={next.opp || hb} start={next.start} live={liveMatch?.status === "live"} pick={{ player: name, stat }} style={styles.bookBand} /> : null}
           {next ? <Accordion flush title="Matchup history" defaultOpen={false}><View style={styles.bookBand}><MatchupRates inline next={next} entries={entries} line={line} side={side} /></View></Accordion> : null}
         </View>
       </View>

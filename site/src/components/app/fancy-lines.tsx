@@ -134,12 +134,17 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
       <span className="grid min-w-0 gap-hair">
         <span className="flex min-w-0 flex-wrap items-center gap-x-tight gap-y-hair">
           <span className="line-clamp-2 min-w-0 text-body font-emphasis leading-snug">{r.label}</span>
-          {r.live ? <span className="shrink-0"><InPlayBadge held={r.held} /></span> : r.moved ? <span className="shrink-0"><LineMove from={r.moved.from} line={r.moved.to} /></span> : null}
+          {!r.live && r.moved ? <span className="shrink-0"><LineMove from={r.moved.from} line={r.moved.to} /></span> : null}
         </span>
         {toss && !sub && tossSub(r) ? <TruncTip text={tossSub(r)} className="text-footnote text-muted-foreground" /> : sub ? <span className="truncate text-footnote text-muted-foreground">{sub}</span> : null}
-        {toss ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
+        {r.live ? (
+          <span className="flex min-w-0 items-center gap-tight">
+            {!voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
+            <span className="shrink-0"><InPlayBadge held={r.held} /></span>
+          </span>
+        ) : toss ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
       </span>
-      {voided || toss || r.outcome || r.bare ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
+      {voided || toss || r.outcome ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
       {toss ? (
         r.form?.length ? <FormChips compact results={r.form.slice(-5)} /> : <MiniBarsSlot><span className="text-caption text-muted-foreground">–</span></MiniBarsSlot>
       ) : r.outcome ? (
@@ -151,7 +156,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
           <StatusLabel tone="void" surface="outline" />
         </MiniBarsSlot>
       ) : r.bare ? (
-        <MiniBarsSlot />
+        <MiniBarsSlot><span className="text-caption text-muted-foreground">–</span></MiniBarsSlot>
       ) : (
         <MiniBars last={r.last || []} line={r.line} max={r.max} />
       )}

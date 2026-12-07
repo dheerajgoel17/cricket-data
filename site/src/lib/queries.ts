@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { queryOptions, type QueryClient } from "@tanstack/react-query";
 import { LIVE_SCORE_TTL_MS, LIVE_TTL_MS, liveScorePollMs } from "@cricket/engine/live.js";
-import { loadInplay, loadLines, loadLive, loadMarket, loadRail, loadState } from "@/lib/feeds";
+import { loadInplay, loadLines, loadLive, loadMarket, loadRail, loadState, loadTrail } from "@/lib/feeds";
 import { readLive } from "@/lib/live-cache";
 
 /** Keep shared feeds after leaving a route so Back does not rebuild from empty (default gc ~5 min). */
@@ -15,6 +15,10 @@ export const liveQuery = queryOptions({ queryKey: ["live-scores"], queryFn: load
 
 /** Polls /api/inplay every ~15 s (the function caches the same interval). Used only while a priced match is on, see `useInplayLines`. */
 export const inplayQuery = queryOptions({ queryKey: ["inplay-lines"], queryFn: () => loadInplay(), refetchInterval: LIVE_TTL_MS, staleTime: LIVE_TTL_MS, gcTime: FEED_GC_MS, retry: false });
+
+/** A match's in-play line histories, re-read every ~15 s while it is on. */
+export const trailQuery = (a: string, b: string, start: string, live: boolean) =>
+  queryOptions({ queryKey: ["trail", a, b, start], queryFn: () => loadTrail(a, b, start), enabled: !!a && !!b && !!start, refetchInterval: live ? LIVE_TTL_MS : false, staleTime: live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false });
 
 /** A match's logged source prices, re-read every ~15 s while it is on (a finished match's history does not change). */
 export const marketQuery = (a: string, b: string, start: string, live: boolean) =>

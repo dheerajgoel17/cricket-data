@@ -270,6 +270,7 @@
       "PlayerPage"
     ],
     "dependencies": [
+      "mobile/src/ui/market-panel.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/stack-bars.tsx",
@@ -1072,6 +1073,7 @@
     "platform": "native",
     "route": false,
     "exports": [
+      "LineTrail",
       "MarketPanel",
       "OddsStrip"
     ],
@@ -1128,6 +1130,7 @@
       "mobile/src/ui/fancy-row.tsx",
       "mobile/src/ui/live-market-row.tsx",
       "mobile/src/ui/live-spot.tsx",
+      "mobile/src/ui/market-panel.tsx",
       "mobile/src/ui/line-stepper.tsx",
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/player-avatar.tsx",
@@ -2253,6 +2256,7 @@
     "platform": "web",
     "route": false,
     "exports": [
+      "LineTrail",
       "MarketPanel",
       "MoveChart",
       "OddsGraph",
@@ -2293,6 +2297,7 @@
       "site/src/components/app/badges.tsx",
       "site/src/components/app/live-spot.tsx",
       "site/src/components/app/live-markets.tsx",
+      "site/src/components/app/market-panel.tsx",
       "site/src/components/app/mini-bars.tsx",
       "site/src/components/app/fancy-lines.tsx",
       "site/src/components/app/page.tsx",
@@ -3436,6 +3441,7 @@
     ],
     "dependencies": [
       "site/src/components/app/filter-sheet.tsx",
+      "site/src/components/app/market-panel.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/input.tsx",

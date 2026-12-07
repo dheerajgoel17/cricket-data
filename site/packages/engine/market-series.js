@@ -11,18 +11,18 @@ export function thin(list, max = MAX) {
   return out;
 }
 
-/** A session / run line group per overs, in order: `{ overs, points: [{ t, a, b }] }` (a, b the two numbers the source shows). */
+/** A session / run line group per innings and overs, in order: `{ inn, overs, points: [{ t, a, b }] }` (a, b the two numbers the source shows; 0 is "not on offer", never a price). */
 function groups(rows, a, b, overs) {
   const by = new Map();
   for (const r of rows) {
-    const x = num(r[a]), y = num(r[b]);
+    const x = num(r[a]) || null, y = num(r[b]) || null;
     if (x == null && y == null) continue;
-    const key = String(r[overs] || "");
-    if (!by.has(key)) by.set(key, []);
-    const list = by.get(key), last = list.at(-1);
+    const inn = num(r.cur_inn) || 1, o = String(r[overs] || ""), key = `${inn}|${o}`;
+    if (!by.has(key)) by.set(key, { inn, overs: o, points: [] });
+    const list = by.get(key).points, last = list.at(-1);
     if (!last || last.a !== x || last.b !== y) list.push({ t: Date.parse(r.at), a: x, b: y, runs: num(r.runs), wkts: num(r.wkts), over: num(r.overs), inn: num(r.cur_inn) });
   }
-  return [...by].map(([o, points]) => ({ overs: o, points: thin(points) })).sort((p, q) => (Number(p.overs) || 0) - (Number(q.overs) || 0));
+  return [...by.values()].map((g) => ({ ...g, points: thin(g.points) })).sort((p, q) => p.inn - q.inn || (Number(p.overs) || 0) - (Number(q.overs) || 0));
 }
 
 export function shapeSeries(rows) {

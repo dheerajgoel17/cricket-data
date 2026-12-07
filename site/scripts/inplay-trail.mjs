@@ -1,0 +1,45 @@
+// Keeps the history of each in-play line (engine/inplay-trail.js) in the Supabase table inplay_trail, one row per match, written only when a line moves. Nothing is ever deleted.
+import { stepTrail, trailPair } from "../packages/engine/inplay-trail.js";
+import { dbHeaders } from "./inplay-log.mjs";
+
+const NEAR_MS = 3 * 3600e3, RECENT_MS = 7 * 864e5;
+
+export function trailStore({ base, key, fetchImpl = fetch }) {
+  const call = async (path, init = {}) => {
+    const r = await fetchImpl(`${base}/rest/v1/${path}`, { ...init, headers: { ...dbHeaders(key), ...init.headers }, signal: AbortSignal.timeout(10_000) });
+    if (!r.ok) throw new Error(`line history HTTP ${r.status}`);
+    return r;
+  };
+  return {
+    load: async (pairs, since) => (await call(`inplay_trail?select=match_key,pair,kickoff,updated_at,body&pair=in.(${encodeURIComponent(pairs.map((p) => `"${p}"`).join(","))})&updated_at=gte.${encodeURIComponent(since)}`)).json(),
+    save: (rows) => call("inplay_trail?on_conflict=match_key", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rows) }),
+  };
+}
+
+/** `(matches, at)` -> the matches with each market's chosen line stamped, after the moved ones are saved. A match's history is read once per run. */
+export function createTrailer(store) {
+  const rows = [], loaded = new Set();
+  const same = (r, m, pair) => r.pair === pair && (!r.kickoff || !m.kickoff || Math.abs(Date.parse(r.kickoff) - Date.parse(m.kickoff)) <= NEAR_MS);
+  return async (matches, at) => {
+    const need = [...new Set(matches.map((m) => trailPair(m.home, m.away)))].filter((p) => !loaded.has(p));
+    if (need.length) {
+      rows.push(...await store.load(need, new Date(Date.parse(at) - RECENT_MS).toISOString()));
+      for (const p of need) loaded.add(p);
+    }
+    const moved = new Set();
+    const out = matches.map((m) => {
+      const pair = trailPair(m.home, m.away);
+      let row = rows.find((r) => same(r, m, pair));
+      const step = stepTrail(row?.body?.markets || {}, m, Date.parse(at));
+      if (step.changed) {
+        if (!row) rows.push(row = { match_key: `${pair}@${m.kickoff || at}`, pair, kickoff: m.kickoff || null });
+        row.body = { markets: step.markets };
+        row.updated_at = at;
+        moved.add(row);
+      }
+      return { ...m, lines: step.lines };
+    });
+    if (moved.size) await store.save([...moved]);
+    return out;
+  };
+}

@@ -1,5 +1,6 @@
 import { FilterSheet } from "@/components/app/filter-sheet";
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { LineTrail } from "@/components/app/market-panel";
 import { FilterButton } from "@/components/app/chip";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -548,6 +549,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                 )}
               </div>
             )}
+            {next?.start ? <LineTrail a={next.team || ha} b={next.opp || hb} start={next.start} live={liveMatch?.status === "live"} pick={{ player: name, stat }} className="px-gutter py-snug empty:hidden" /> : null}
             {next ? <div className="border-t border-hairline"><MatchupRates inline {...{ next, entries, line, side }} /></div> : null}
           </div>
         </section>

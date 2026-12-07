@@ -288,6 +288,101 @@ function openedOf(entries) {
   return best ? { line: best.line, over: best.over, under: best.under } : null;
 }
 
+/** A "side total" whose side is a stretch of overs ("<team> Overs 0-45") is a session, not the innings total. */
+const normalLine = (l) => (l.kind === "team_runs" && /\bovers?\b/i.test(l.team || "") ? { ...l, kind: "ou", team: undefined, inn: undefined, market: `${l.team} Runs ${l.inn === 2 ? "2nd" : "1st"} innings` } : l);
+
+/** A session's identity from its parts: the market key (`overs_6`, `fall_runs_2`), the side and, only for a second turn, the innings. */
+export const sessionId = (key, team, inn) => `session|${key}|${core(team)}|${inn === 2 ? 2 : 0}`;
+/** A side's innings total. */
+export const totalId = (team, inn) => `total|${core(team)}|${inn || 1}`;
+
+/**
+ * Which market a snapshot line is, whatever its line, price, book or the book's wording ("Runs at Fall of 2nd Wicket" and "Runs At Fall Of Wicket 2" are one):
+ * a line that moves by a run is the same market. `sides` are the match's two names.
+ */
+export function marketId(l, sides = []) {
+  if (l.kind === "player_runs") return `player|runs|${flat(l.player)}`;
+  if (l.kind === "team_runs") return totalId(l.team, l.inn);
+  if (l.kind === "pick") return `pick|${flat(l.market)}`;
+  const batter = propName(l, sides);
+  if (batter) return `player|${batterStat(l)}|${flat(batter)}`;
+  const s = parseLiveOu(l.market, sides);
+  // "Only 6th Wkt Boundaries" is another book's "6th wkt Pship Boundaries"
+  return s && (s.team || !liveMarketSide(l.market, sides)) ? sessionId(s.key, s.team, s.inn) : `ou|${flat(l.market).replace(/\bonly (\d+(?:st|nd|rd|th)) (?:wkt|wicket) boundaries\b/, "$1 wkt pship boundaries")}`;
+}
+
+/** How much closer to evens another line must be before the one a market already stands at is left for it (two books a run apart would otherwise swap it every read). */
+const KEEP_EVENS = 0.08;
+/**
+ * The one line a market stands at, of everything quoted on it: offered quotes before held ones (else the last held), then the line priced nearest evens, then (an exchange's Yes and No
+ * are two one-sided numbers) the Over one, then the one more books quote.
+ * `prev`, the line it stood at, is kept while it is still quoted and nearly as close to evens.
+ */
+export function mainLine(quotes, prev = null) {
+  const open = quotes.filter((q) => !q.held);
+  const last = open.length ? null : quotes.map((q) => q.heldAt || "").sort().at(-1);
+  const lines = new Map();
+  for (const q of open.length ? open : quotes.filter((x) => (x.heldAt || "") === last)) {
+    const p = overProb(q.over, q.under), far = p == null ? 1 : Math.abs(p - 0.5), at = lines.get(q.line) || { line: q.line, far: 1, n: 0, over: false };
+    lines.set(q.line, { line: q.line, far: Math.min(at.far, far), n: at.n + 1, over: at.over || q.over > 1 });
+  }
+  const best = [...lines.values()].sort((a, b) => a.far - b.far || Number(b.over) - Number(a.over) || b.n - a.n || a.line - b.line)[0];
+  const was = lines.get(prev);
+  return was && was.far <= best.far + KEEP_EVENS ? was.line : best?.line ?? null;
+}
+
+/**
+ * A match's snapshot lines with each market once: only the quotes at the line it stands at (the writer's `main` stamp when there is one, else `mainLine`), plus, for a side or session
+ * with no Under there, the Under a run away (an exchange's No), which keeps its own number (`underLine`). A session or other over / under market becomes one entry with the best
+ * price per side and its books in `books`; batter and side-total quotes stay one per book (they are joined later).
+ * A pick listed by several books is taken from the fullest offered one; milestone picks are left as they are.
+ */
+export function collapseLines(lines, sides = []) {
+  const markets = new Map();
+  for (const raw of lines || []) {
+    const l = normalLine(raw), id = marketId(l, sides);
+    if (!markets.has(id)) markets.set(id, []);
+    markets.get(id).push(l);
+  }
+  return [...markets].flatMap(([id, group]) => {
+    if (group[0].kind === "pick") {
+      if (milestoneRows(group[0]).length) return group;
+      return [[...group].sort((a, b) => Number(!!a.held) - Number(!!b.held) || (b.outcomes?.length || 0) - (a.outcomes?.length || 0))[0]];
+    }
+    const stamped = group.find((l) => l.main && !l.held);
+    const at = stamped ? stamped.line : mainLine(group);
+    let here = group.filter((l) => l.line === at);
+    if (here.some((l) => !l.held)) here = here.filter((l) => !l.held);
+    if (!here.length || id.startsWith("player|")) return here;
+    if (!here.some((l) => l.under > 1)) {
+      const near = group.filter((l) => !(l.over > 1) && l.under > 1 && !!l.held === !!here[0].held && Math.abs(l.line - at) <= 1).sort((a, b) => Math.abs(a.line - at) - Math.abs(b.line - at))[0];
+      if (near) here = here.concat(group.filter((l) => l.line === near.line && !(l.over > 1) && !!l.held === !!near.held));
+    }
+    if (here[0].kind !== "ou") return here;
+    const top = (side) => here.reduce((best, l) => (l[side] > (best?.[side] ?? 0) ? l : best), null);
+    const over = top("over"), under = top("under"), face = over || under || here[0];
+    return [{ ...face, line: at, over: over?.over ?? null, under: under?.under ?? null, ...(under && under.line !== at ? { underLine: under.line } : {}), books: here.map((l) => ({ source: l.book || FEED_BOOK, line: l.line, over: l.over ?? null, under: l.under ?? null })) }];
+  });
+}
+
+/** One row per batter, stat and innings: of the lines quoted on it only the one it stands at is kept. A milestone rung ("50+") is its own market and stays. */
+function onePerBatter(rows) {
+  const markets = new Map();
+  for (const r of rows) {
+    if (r.books.every((b) => b.milestone)) continue;
+    const k = `${r.pid}|${r.stat}|${lineScope(r)}`;
+    if (!markets.has(k)) markets.set(k, []);
+    markets.get(k).push(r);
+  }
+  const drop = new Set();
+  for (const group of markets.values()) {
+    const quotes = group.flatMap((r) => r.books.map((b) => ({ ...b, line: r.line })));
+    const at = quotes.find((q) => q.main && !q.held)?.line ?? mainLine(quotes);
+    for (const r of group) if (r.line !== at) drop.add(r);
+  }
+  return rows.filter((r) => !drop.has(r)).map((r) => ({ ...r, books: r.books.map(({ main: _m, milestone: _s, ...b }) => b) }));
+}
+
 /**
  * The lines data (`{ lines, fancy }`, what the tables read) with live player runs folded in alongside pre-match runs. Pre-match team totals and milestone rungs retain their existing quotes:
  * - a batter's innings-runs line becomes a `lines` entry (`live: true`, `opened` from `first` via `stampFirst`);
@@ -343,12 +438,12 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
         markets.push({ ...l, player: who?.name || player, book_name: player, pid: who?.pid, team: who?.team, stat, inn, book: l.book || FEED_BOOK });
         return;
       }
-      const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: l.over, under: l.under, live: true, ...heldOf(l), ...(l.first != null ? { opened: l.first } : {}) };
+      const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: l.over, under: l.under, live: true, ...heldOf(l), ...(l.main ? { main: true } : {}), ...(l.first != null ? { opened: l.first } : {}) };
       const at = addLines.find((x) => x.pid === who.pid && x.stat === stat && x.line === l.line && lineScope(x) === inn);
       if (at) at.books.push(quote);
       else addLines.push({ ...info, pid: who.pid, player: who.name || player, book_name: player, team: who.team || "", stat, ...(inn ? { inn } : {}), line: l.line, match: label, books: [quote] });
     };
-    for (const l of m.lines || []) {
+    for (const l of collapseLines(m.lines, sides)) {
       if (l.kind === "player_runs") {
         putProp({ ...l, kind: "ou", market: l.player + " innings runs" }, l.player, "runs");
       } else if (l.kind === "team_runs") {
@@ -365,7 +460,7 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
           if (!who?.pid) { unlinked = true; continue; }
           const inn = innsOf(who.team);
           if (lines.some((x) => pairOf(x) === pair && x.stat === "runs" && x.pid === who.pid && lineScope(x) === inn && x.line === ms.line && !x.books?.every((b) => b.live))) continue;
-          const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: ms.over, under: ms.under, live: true, ...heldOf(l) }, at = addLines.find((x) => x.pid === who.pid && x.stat === "runs" && x.line === ms.line && lineScope(x) === inn);
+          const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: ms.over, under: ms.under, live: true, milestone: true, ...heldOf(l) }, at = addLines.find((x) => x.pid === who.pid && x.stat === "runs" && x.line === ms.line && lineScope(x) === inn);
           if (at) at.books.push(quote);
           else addLines.push({ pid: who.pid, player: who.name || ms.player, book_name: ms.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: ms.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
         }
@@ -384,7 +479,7 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
       const was = openedOf(fancy.filter((x) => pairOf(x) === pair && x.key === "first_innings_runs"));
       for (const f of addFancy.filter((x) => x.inn === 1)) addFancy.push({ ...f, key: "first_innings_runs", scope: "match", team: null, inn: undefined, ...(was ? { opened: was.line } : {}) });
     }
-    lines = lines.concat(addLines);
+    lines = lines.concat(onePerBatter(addLines));
     fancy = fancy.concat(addFancy);
     if (markets.length) live.push({ ...info, markets });
   }

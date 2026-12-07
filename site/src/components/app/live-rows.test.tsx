@@ -9,10 +9,11 @@ vi.mock("./badges", () => ({ PlayerBadge: () => <span>pic</span>, PlayerPhoto: (
 const row = { key: "team_total_runs", label: "Bangladesh 1st innings runs", team: "Bangladesh", line: 250.5, over: 1.9, under: 1.8, edge: 0.04, side: "over", books: [{ source: "bet365" }], live: true, opened: 240.5, last: [], max: 0 };
 
 describe("a live Match Fancy row", () => {
-  it("carries the In play line mark beside its name; no Opened at (in-play-only rows have no pre-match line)", () => {
+  it("carries the In play line mark with its price, under the name; no Opened at (in-play-only rows have no pre-match line)", () => {
     render(<MemoryRouter><OverviewRow r={row} onOpen={() => undefined} /></MemoryRouter>);
     const title = screen.getByText("Bangladesh 1st innings runs");
-    expect(within(title.parentElement as HTMLElement).getByText("In play line")).toBeInTheDocument(); // the same line as the name
+    expect(within(title.parentElement as HTMLElement).queryByText("In play line")).toBeNull(); // the name has its line to itself
+    expect(within(title.parentElement?.parentElement as HTMLElement).getByText("In play line")).toBeInTheDocument();
     expect(screen.getAllByText("In play line")).toHaveLength(1);
     expect(screen.queryByText(/Opened at/)).toBeNull();
     expect(screen.getByText("Edge")).toBeInTheDocument();

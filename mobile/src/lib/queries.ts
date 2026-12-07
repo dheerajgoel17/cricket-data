@@ -71,6 +71,13 @@ export const inplayQuery = queryOptions({
   refetchInterval: LIVE_TTL_MS, staleTime: LIVE_TTL_MS, gcTime: FEED_GC_MS, retry: false,
 });
 
+/** Where each in-play line of a match has stood since it first appeared (/api/trail), re-read while it is on. */
+export const trailQuery = (a: string, b: string, start: string, live: boolean) => queryOptions({
+  queryKey: ["trail", a, b, start],
+  queryFn: async (): Promise<any | null> => { try { return await getJson(`/api/trail?${new URLSearchParams({ a, b, start })}`); } catch { return null; } },
+  enabled: !!a && !!b && !!start, refetchInterval: live ? LIVE_TTL_MS : false, staleTime: live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false,
+});
+
 /** Tipster feed from /api/tips (Telegram / X pollers → ingest → settle). */
 export const tipsQuery = (q: { tipster?: string; status?: string; source?: string; from?: string; to?: string } = {}) => queryOptions({
   queryKey: ["tips", q.tipster || "", q.status || "", q.source || "", q.from || ""],
