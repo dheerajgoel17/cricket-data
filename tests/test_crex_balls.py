@@ -330,3 +330,30 @@ def test_a_side_with_a_fixture_gets_the_tape_of_its_last_matches(tmp_path):
     h, r = [("a",), ("b",), ("c",)], [("c",), ("d",), ("e",), ("f",)]
     assert share_slots(h, r, 4) == [("a",), ("b",), ("d",), ("e",)]
     assert share_slots(h, [], 4) == h and share_slots([], r, 2) == r[:2]
+
+
+def test_a_run_stops_at_its_time_budget_and_says_how_far_it_got(tmp_path):
+    from cricket_data.crex_balls import collect
+    from cricket_data.store import Store
+
+    class NoFeed:
+        def render(self, *a, **k):
+            raise RuntimeError("down")
+
+    ticks = iter([0, 0, 61, 61])
+    res = collect(NoFeed(), Store(tmp_path), [("crex-a", "2026-01-01", "/a"), ("crex-b", "2026-01-02", "/b")],
+                  verbose=False, max_minutes=1, clock=lambda: next(ticks))
+    assert res["attempted"] == 1 and res["failed"] == 1
+
+
+def test_named_sides_get_their_history_without_a_fixture(tmp_path):
+    import json
+    from datetime import datetime
+
+    from cricket_data.crex_balls import fixture_history_targets
+    from cricket_data.store import Store
+    (tmp_path / "provisional").mkdir()
+    (tmp_path / "provisional" / "crex-m1.json").write_text(json.dumps(
+        {"match_id": "crex-m1", "date": "2022-01-01", "team_a": "England U19", "team_b": "X", "match_type": "ODI", "players": [1]}))
+    got = fixture_history_targets(Store(tmp_path), "/s/", set(), datetime(2026, 12, 7), sides=["England U19"])
+    assert got == [("crex-m1", "2022-01-01", "/s/m1")]

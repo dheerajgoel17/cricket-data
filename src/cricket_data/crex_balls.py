@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from dataclasses import asdict, dataclass, fields
 
 from .days import day_rows, teams_of
@@ -415,16 +416,24 @@ def backfill_targets(store, start: str, end: str, index, skip: set[str], limit: 
     return out
 
 
-def collect(browser, store, targets: list[tuple], min_balls: int = 60, verbose: bool = True) -> dict:
+def collect(browser, store, targets: list[tuple], min_balls: int = 60, verbose: bool = True, max_minutes: float = 0,
+            clock=time.monotonic) -> dict:
     """Scrape and store ball-by-ball for ``targets`` = [(match_id, date, url[, store_days])], one match at a time.
 
     A match is stored only if the parse reconciles with the scorecard (no hard issues); otherwise it is
     reported and skipped, so wrong numbers never reach the dataset. Returns counts plus the problems.
+
+    ``max_minutes`` stops new matches being started, so a run ends in time to commit what it has (a job killed by its time limit keeps nothing);
+    ``attempted`` says how many targets were started.
     """
     from .crex_scorecard import parse_scorecard
 
-    out = {"saved": 0, "healed": 0, "no_feed": 0, "rejected": 0, "failed": 0, "warnings": 0, "problems": []}
+    out = {"saved": 0, "healed": 0, "no_feed": 0, "rejected": 0, "failed": 0, "warnings": 0, "attempted": 0, "problems": []}
+    started = clock()
     for target in targets:
+        if max_minutes and clock() - started >= max_minutes * 60:
+            break
+        out["attempted"] += 1
         match_id, date, url = target[:3]
         force_days = bool(target[3]) if len(target) > 3 else False  # a Test backfill: its only day still gets a row
         try:
@@ -432,6 +441,8 @@ def collect(browser, store, targets: list[tuple], min_balls: int = 60, verbose: 
             if sum(1 for e in events if e.get("type") == "b") < min_balls:
                 out["no_feed"] += 1
                 out["problems"].append(f"{match_id}: Source A has no ball-by-ball feed for this match")
+                if verbose:
+                    print(f"balls: {match_id}: no feed")
                 continue
             page = browser.render(url + "/match-scorecard", marker="getSC4")
             sc = parse_scorecard(page.html) if page.status < 400 else None
@@ -456,6 +467,8 @@ def collect(browser, store, targets: list[tuple], min_balls: int = 60, verbose: 
         if hard:
             out["rejected"] += 1
             out["problems"].append(f"{match_id}: {len(hard)} hard mismatch(es), e.g. {hard[0]}")
+            if verbose:
+                print(f"balls: {match_id}: rejected, {len(hard)} mismatch(es), e.g. {hard[0]}")
             continue
         out["warnings"] += len(issues)
         store.upsert_balls(match_id, date, rows_for(match_id, date, balls))
@@ -478,7 +491,8 @@ assert tuple(f.name for f in fields(Ball)) == BALL_FIELDS
 _FORMAT_TYPES = {"T20": ("T20", "IT20"), "ODI": ("ODI", "ODM"), "Test": ("Test",), "FC": ("MDM",)}
 
 
-def fixture_history_targets(store, base: str, have: set[str], now, per_side: int = 10, ahead_days: int = 3) -> list[tuple[str, str, str]]:
+def fixture_history_targets(store, base: str, have: set[str], now, per_side: int = 10, ahead_days: int = 3,
+                            sides: list[str] | None = None) -> list[tuple[str, str, str]]:
     """Scraped matches without deliveries among the last ``per_side`` of every side that plays from today to ``ahead_days`` days on, same format,
     the side that plays soonest first.
 
@@ -489,12 +503,17 @@ def fixture_history_targets(store, base: str, have: set[str], now, per_side: int
     from datetime import timedelta
 
     path = store.root / "fixtures" / "upcoming.csv"
-    if not path.exists():
+    if not sides and not path.exists():
         return []
     first, last = now.strftime("%Y-%m-%d"), (now + timedelta(days=ahead_days)).strftime("%Y-%m-%d")
     wanted: dict[tuple[str, str], str] = {}  # (side, format) -> its first start
-    with path.open(encoding="utf-8", newline="") as fh:
-        for r in csv.DictReader(fh):
+    rows: list[dict] = []
+    if sides:  # named by hand: every format, whatever the schedule says
+        wanted = {(n.strip().casefold(), fmt): "" for n in sides if n.strip() for fmt in _FORMAT_TYPES}
+    else:
+        with path.open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        for r in rows:
             if first <= r.get("start_utc", "")[:10] <= last and r.get("format") in _FORMAT_TYPES:
                 for k in ("team_a", "team_b"):
                     if r.get(k):

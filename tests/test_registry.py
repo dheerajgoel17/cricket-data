@@ -304,3 +304,20 @@ def test_multi_owner_and_superseded_source_keys_fall_back_to_names(tmp_path):
         "4ae1755b,PQR,old\n4ae1755b,XYZ,replacement\n")
     assert link_players(store)["linked"] == 1
     assert [row["player_id"] for row in json.loads(match.read_text())["players"]] == ["", "", "a343262c"]
+
+
+def test_a_checked_name_keeps_its_id_on_a_new_youth_or_a_side(tmp_path):
+    import json
+
+    from cricket_data.registry import aliases_by_name, link_players, minted_id
+    (tmp_path / "mappings").mkdir()
+    (tmp_path / "provisional").mkdir()
+    (tmp_path / "mappings" / "player_aliases.csv").write_text(
+        "raw_name,team,player_id\nJames Rew,England A,521595e7\nJo Smith,England A,11111111\nJo Smith,India A,22222222\n")
+    assert aliases_by_name(Store(tmp_path)) == {("male", "james rew"): "521595e7"}  # two ids for one name: no guess
+    p = tmp_path / "provisional" / "crex-m.json"
+    p.write_text(json.dumps({"match_id": "crex-m", "date": "2022-01-01", "gender": "male", "players": [
+        {"player": "James Rew", "team": "England U19"}, {"player": "Jo Smith", "team": "England U19"}]}))
+    link_players(Store(tmp_path))
+    got = {x["player"]: x["player_id"] for x in json.loads(p.read_text())["players"]}
+    assert got == {"James Rew": "521595e7", "Jo Smith": minted_id("Jo Smith")}

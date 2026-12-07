@@ -256,7 +256,11 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
                 targets.append((d["match_id"], d["date"], base + d["match_id"][len("crex-"):]))
     tried_path = store.root / "balls" / TRIED
     tried = json_mod.loads(tried_path.read_text(encoding="utf-8")) if tried_path.exists() else {}
-    if a.provisional_days:
+    if a.sides:
+        now = datetime.utcnow()
+        history = fixture_history_targets(store, base, set() if a.force else store.balls_match_ids(), now, sides=a.sides.split(","))
+        targets = [t for t in history if tries_due(t[0], tried, now)][: a.limit or None]
+    elif a.provisional_days:
         now = datetime.utcnow()
         history = fixture_history_targets(store, base, set() if a.force else store.balls_match_ids(), now)
         # failing matches wait their turn; the rest are newest first
@@ -284,11 +288,11 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         return 2
     print(f"crex-balls: {len(targets)} match(es) to scrape")
     with CREXBrowser(min_interval=a.min_interval) as browser:
-        res = collect(browser, store, targets)
-    if a.provisional_days or a.tests:  # a Test backfill that failed should also wait its turn, not retry every run
+        res = collect(browser, store, targets, max_minutes=a.max_minutes)
+    if a.provisional_days or a.tests or a.sides:  # a Test backfill that failed should also wait its turn, not retry every run
         tried_path.parent.mkdir(parents=True, exist_ok=True)
         live_ids = {m for m in tried} | {t[0] for t in targets}
-        kept = record_tries(tried, targets, store.balls_match_ids(), datetime.utcnow())
+        kept = record_tries(tried, targets[: res["attempted"]], store.balls_match_ids(), datetime.utcnow())
         tried_path.write_text(json_mod.dumps({k: v for k, v in kept.items() if k in live_ids}, sort_keys=True, indent=0), encoding="utf-8")
     print(f"crex-balls: {res['saved']} saved ({res['healed']} healed), {res['no_feed']} without a feed, {res['rejected']} rejected, "
           f"{res['failed']} failed, {res['warnings']} bowler warning(s)")
@@ -532,6 +536,8 @@ def main(argv: list[str] | None = None) -> int:
     cb.add_argument("--force", action="store_true", help="re-scrape matches that already have deliveries")
     cb.add_argument("--tests", default="",
                     help="backfill day/session rows for Base multi-day matches (Test / first-class) dated START or START..END (e.g. 2026-10-01..2026-12-31), finding each Source A page in its sitemap")
+    cb.add_argument("--sides", default="", help="only the last 10 matches per format of these sides (comma-separated names)")
+    cb.add_argument("--max-minutes", type=float, default=0, help="stop starting new matches after this long (0 = no limit)")
     cb.set_defaults(fn=cmd_crex_balls)
 
     ri = sub.add_parser("refresh-innings", help="store each saved scraped match's stated innings totals (runs / wickets / balls) a few per run")
