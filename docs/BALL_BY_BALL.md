@@ -59,3 +59,7 @@ A Test's day market ("Total 1st Day Runs") is the runs scored on one day of play
 * Tests / first innings, follow-ons, retired and substitute batters need more sample matches before they are trusted.
 * A `--workers` option for backfilling many matches, once the per-match cost (about 1.5 minutes) is acceptable to Source A.
 * Showing which matches on the site came from Source A deliveries rather than Base.
+
+## History of sides with a fixture
+
+Every run also fetches the tape of the last 10 same-format matches of each side playing in the next 3 days (`fixture_history_targets`), with half the run's slots, so over, session and fall-of-wicket markets have a sample for backfilled sides too.

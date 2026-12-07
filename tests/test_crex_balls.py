@@ -309,3 +309,24 @@ def test_store_days_replace_and_group_by_match(tmp_path):
     assert list(store.days_by_match()) == ["crex-x"]
     assert [(r["day"], r["session"], r["runs"]) for r in store.days_by_match()["crex-x"]] == [
         ("1", "", "10"), ("1", "1", "10"), ("2", "", "7"), ("2", "1", "7")]
+
+
+def test_a_side_with_a_fixture_gets_the_tape_of_its_last_matches(tmp_path):
+    import json
+    from datetime import datetime
+
+    from cricket_data.crex_balls import fixture_history_targets, share_slots
+    from cricket_data.store import Store
+    (tmp_path / "fixtures").mkdir()
+    (tmp_path / "provisional").mkdir()
+    (tmp_path / "fixtures" / "upcoming.csv").write_text(
+        "start_utc,format,team_a,team_b\n2026-12-08T04:00Z,ODI,Pakistan U19,England U19\n2026-12-30T04:00Z,ODI,India,Nepal\n")
+    for i, (a, mt, players) in enumerate([("England U19", "ODI", [1]), ("England U19", "ODI", [1]), ("England U19", "ODI", []),
+                                         ("England U19", "T20", [1]), ("India", "ODI", [1])]):
+        (tmp_path / "provisional" / f"crex-m{i}.json").write_text(json.dumps(
+            {"match_id": f"crex-m{i}", "date": f"2026-0{i + 1}-01", "team_a": a, "team_b": "X", "match_type": mt, "players": players}))
+    got = fixture_history_targets(Store(tmp_path), "/s/", {"crex-m0"}, datetime(2026, 12, 7))
+    assert got == [("crex-m1", "2026-02-01", "/s/m1")]  # m0 has its tape, m2 no scorecard, m3 another format, India plays too late
+    h, r = [("a",), ("b",), ("c",)], [("c",), ("d",), ("e",), ("f",)]
+    assert share_slots(h, r, 4) == [("a",), ("b",), ("d",), ("e",)]
+    assert share_slots(h, [], 4) == h and share_slots([], r, 2) == r[:2]

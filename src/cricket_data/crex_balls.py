@@ -475,6 +475,58 @@ def collect(browser, store, targets: list[tuple], min_balls: int = 60, verbose: 
 assert tuple(f.name for f in fields(Ball)) == BALL_FIELDS
 
 
+_FORMAT_TYPES = {"T20": ("T20", "IT20"), "ODI": ("ODI", "ODM"), "Test": ("Test",), "FC": ("MDM",)}
+
+
+def fixture_history_targets(store, base: str, have: set[str], now, per_side: int = 10, ahead_days: int = 3) -> list[tuple[str, str, str]]:
+    """Scraped matches without deliveries among the last ``per_side`` of every side that plays from today to ``ahead_days`` days on, same format,
+    the side that plays soonest first.
+
+    Over, session and fall-of-wicket markets read the ball-by-ball tape; the recent-days scrape never reaches a side's older matches,
+    so a side whose history was backfilled had totals but no tape and those markets showed nothing.
+    """
+    import csv
+    from datetime import timedelta
+
+    path = store.root / "fixtures" / "upcoming.csv"
+    if not path.exists():
+        return []
+    first, last = now.strftime("%Y-%m-%d"), (now + timedelta(days=ahead_days)).strftime("%Y-%m-%d")
+    wanted: dict[tuple[str, str], str] = {}  # (side, format) -> its first start
+    with path.open(encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if first <= r.get("start_utc", "")[:10] <= last and r.get("format") in _FORMAT_TYPES:
+                for k in ("team_a", "team_b"):
+                    if r.get(k):
+                        key = (r[k].casefold(), r["format"])
+                        wanted[key] = min(wanted.get(key, r["start_utc"]), r["start_utc"])
+    seen: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    for f in (store.root / "provisional").glob("crex-*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if not d.get("players"):
+            continue  # abandoned or no scorecard: there is no tape to fetch
+        for team in (d.get("team_a", ""), d.get("team_b", "")):
+            for fmt, types in _FORMAT_TYPES.items():
+                if d.get("match_type") in types and (team.casefold(), fmt) in wanted:
+                    seen.setdefault((team.casefold(), fmt), []).append((d.get("date", ""), d["match_id"]))
+    out: dict[str, tuple[str, str, str]] = {}
+    for key in sorted(seen, key=lambda k: wanted[k]):  # the side that plays soonest first
+        for day, mid in sorted(seen[key], reverse=True)[:per_side]:
+            if mid not in have:
+                out.setdefault(mid, (mid, day, base + mid[len("crex-"):]))
+    return list(out.values())
+
+
+def share_slots(history: list, recent: list, limit: int) -> list:
+    """Half a run's slots go to upcoming sides' history, the rest to recent matches; either takes what the other leaves."""
+    ids = {t[0] for t in history}
+    recent = [t for t in recent if t[0] not in ids]
+    if not limit:
+        return history + recent
+    n = min(len(history), max((limit + 1) // 2, limit - len(recent)))
+    return history[:n] + recent[: limit - n]
+
+
 TRIED = "_tried.json"  # data/balls/_tried.json: {match_id: [attempts, last attempt ISO time]}, so matches that keep failing stop taking every slot of a run
 
 
