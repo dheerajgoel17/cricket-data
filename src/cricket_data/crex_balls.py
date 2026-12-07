@@ -15,12 +15,15 @@ the whole parse against the scorecard, and ``collect`` stores a match only when 
 """
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import asdict, dataclass, fields
 
+from .days import day_rows, teams_of
+
 BALL_FIELDS = ("match_key", "innings", "seq", "over", "ball", "legal", "batting_team", "striker", "non_striker",
                "bowler", "bat_runs", "extra_type", "extra_runs", "total", "wicket", "dismissed", "dismissal",
-               "score", "text", "team_name", "striker_name", "non_striker_name", "bowler_name", "dismissed_name")
+               "score", "text", "team_name", "striker_name", "non_striker_name", "bowler_name", "dismissed_name", "at")
 BALL_COLUMNS = ("match_id", "date") + BALL_FIELDS
 FEED_PART = "/getBallFeeds"  # the version in the path (v1/v2/v3) differs from match to match
 
@@ -55,6 +58,7 @@ class Ball:
     non_striker_name: str = ""
     bowler_name: str = ""
     dismissed_name: str = ""
+    at: int = 0  # Source A event id: epoch milliseconds, the delivery's timestamp (day splits in days.py)
 
     def row(self) -> dict:
         return asdict(self)
@@ -174,6 +178,7 @@ def parse_balls(events: list[dict], key: str = "", scorecard=None) -> list[Ball]
                     nxt = queue[inn].pop(0)
                     if nxt not in p:
                         p.append(nxt)
+        stamp = e.get("id")
         out.append(Ball(match_key=key or e.get("mfkey", ""), innings=inn + 1, seq=seq[inn], over=over, ball=lo,
                         legal=int(legal), batting_team=e.get("bat_team_fkey", ""), striker=striker,
                         non_striker=non, bowler=e.get("bf", ""), bat_runs=bat, extra_type=ex_type,
@@ -182,7 +187,8 @@ def parse_balls(events: list[dict], key: str = "", scorecard=None) -> list[Ball]
                         text=_plain(e.get("c2") or e.get("c1") or e.get("c") or "")[:200],
                         team_name=teams.get(e.get("bat_team_fkey", ""), ""), striker_name=names.get(striker, ""),
                         non_striker_name=names.get(non, ""), bowler_name=names.get(e.get("bf", ""), ""),
-                        dismissed_name=names.get(dismissed, "")))
+                        dismissed_name=names.get(dismissed, ""),
+                        at=int(stamp) if str(stamp).isdigit() else 0))
     return out
 
 
@@ -347,8 +353,70 @@ def fetch_events(browser, url: str) -> list[dict]:
     return feed_events(page.html, bodies)
 
 
-def collect(browser, store, targets: list[tuple[str, str, str]], min_balls: int = 60, verbose: bool = True) -> dict:
-    """Scrape and store ball-by-ball for ``targets`` = [(match_id, date, url)], one match at a time.
+def _stored_meta(store, match_id: str) -> dict:
+    """The provisional file's own fields (sides, format) for a match being scraped; {} when it is gone."""
+    p = store.root / "provisional" / f"{match_id}.json"
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+
+
+def backfill_targets(store, start: str, end: str, index, skip: set[str], limit: int = 0) -> list[tuple[str, str, str, bool]]:
+    """Source A pages for Base multi-day matches in ``[start, end]`` whose days are not stored yet.
+
+    The page comes from Source A's sitemap, matched by date and side codes (``crex_lookup.candidates_for``). A wrong
+    pick is harmless: its days are stored under its own id, so the builder's fixture join never attaches them to the
+    Base match; it only costs a scrape. The 4th element makes ``collect`` store the day and session rows even when
+    the tape holds a single day. ``skip`` holds source ids already tried or already scraped.
+    """
+    from datetime import date as _date
+    from datetime import timedelta
+    from types import SimpleNamespace
+
+    from .crex_lookup import candidates_for
+
+    def pair(d: str, a: str, b: str):
+        def norm(s: str) -> str:
+            return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+        x, y = norm(a), norm(b)
+        return (d, frozenset((x, y))) if x and y else None
+
+    have = store.days_by_match()
+    # a backfilled Test's days are stored under its scraped id: skip the Base match whose fixture they already cover
+    have_pairs = {k for rows in have.values() for r in rows
+                  if (k := pair(r.get("date", ""), r.get("team_a", ""), r.get("team_b", "")))}
+    out: list[tuple[str, str, str, bool]] = []
+    for r in store.iter_all("matches"):
+        if r.get("match_type") not in ("Test", "FC", "MDM") or not (start <= r.get("date", "") <= end):
+            continue
+        if r["match_id"] in have:
+            continue
+        try:
+            day = _date.fromisoformat(r["date"])
+            nearby = {pair((day + timedelta(days=off)).isoformat(), r.get("team_a", ""), r.get("team_b", "")) for off in (-1, 0, 1)}
+        except (KeyError, ValueError):
+            nearby = set()
+        if have_pairs & nearby:
+            continue
+        task = SimpleNamespace(date=r["date"], match_type=r["match_type"], gender=r.get("gender", ""),
+                               team_a=r.get("team_a", ""), team_b=r.get("team_b", ""))
+        for entry in candidates_for(task, index):
+            match_id = f"crex-{entry.match_id}"
+            if match_id in skip:
+                continue
+            out.append((match_id, r["date"], entry.url, True))
+            break
+        if limit and len(out) >= limit:
+            break
+    return out
+
+
+def collect(browser, store, targets: list[tuple], min_balls: int = 60, verbose: bool = True) -> dict:
+    """Scrape and store ball-by-ball for ``targets`` = [(match_id, date, url[, store_days])], one match at a time.
 
     A match is stored only if the parse reconciles with the scorecard (no hard issues); otherwise it is
     reported and skipped, so wrong numbers never reach the dataset. Returns counts plus the problems.
@@ -356,7 +424,9 @@ def collect(browser, store, targets: list[tuple[str, str, str]], min_balls: int 
     from .crex_scorecard import parse_scorecard
 
     out = {"saved": 0, "healed": 0, "no_feed": 0, "rejected": 0, "failed": 0, "warnings": 0, "problems": []}
-    for match_id, date, url in targets:
+    for target in targets:
+        match_id, date, url = target[:3]
+        force_days = bool(target[3]) if len(target) > 3 else False  # a Test backfill: its only day still gets a row
         try:
             events = fetch_events(browser, url)
             if sum(1 for e in events if e.get("type") == "b") < min_balls:
@@ -389,6 +459,13 @@ def collect(browser, store, targets: list[tuple[str, str, str]], min_balls: int 
             continue
         out["warnings"] += len(issues)
         store.upsert_balls(match_id, date, rows_for(match_id, date, balls))
+        meta = _stored_meta(store, match_id)
+        rows = day_rows(balls, match_id, date, *teams_of(balls, (meta.get("team_a", ""), meta.get("team_b", ""))))
+        if rows and (len({r["day"] for r in rows}) > 1 or force_days or meta.get("match_type") in ("Test", "FC", "MDM")):
+            # None = the tape predates timestamps and cannot be split; [] = no deliveries; one day of a
+            # limited-overs match is its match total, already in the innings rows, so it is not stored twice
+            store.upsert_days(match_id, date, rows)
+            out["days"] = out.get("days", 0) + len(rows)
         out["saved"] += 1
         if verbose:
             print(f"balls: {match_id}: {len(balls)} deliveries" + (f" ({len(issues)} warning(s))" if issues else ""))
@@ -401,24 +478,28 @@ assert tuple(f.name for f in fields(Ball)) == BALL_FIELDS
 TRIED = "_tried.json"  # data/balls/_tried.json: {match_id: [attempts, last attempt ISO time]}, so matches that keep failing stop taking every slot of a run
 
 
+def tries_due(mid: str, tried: dict, now, retry_after_hours: int = 12, free_tries: int = 2) -> bool:
+    """Is a match that failed before due for another try? (The first `free_tries` attempts need no wait.)"""
+    from datetime import datetime, timedelta
+
+    n, last = tried.get(mid, [0, ""])
+    return n < free_tries or not last or now - datetime.fromisoformat(last) >= timedelta(hours=retry_after_hours)
+
+
 def pick_targets(cands: list[tuple[str, str, str]], tried: dict, now, limit: int = 0, retry_after_hours: int = 12, free_tries: int = 2) -> list[tuple[str, str, str]]:
     """Candidates to scrape this run: a match that failed `free_tries` times waits `retry_after_hours` before the next try; newest dates first, so a failing
     pile never starves an older match that has not been tried (the run used to take the first `limit` by file name, and the same failing ones took them all)."""
-    from datetime import datetime, timedelta
-
-    def due(mid: str) -> bool:
-        n, last = tried.get(mid, [0, ""])
-        return n < free_tries or not last or now - datetime.fromisoformat(last) >= timedelta(hours=retry_after_hours)
-
     # untried first, then fewest attempts; within the same attempts the newest date first
-    due_c = sorted((c for c in cands if due(c[0])), key=lambda c: (tried.get(c[0], [0])[0], -int(c[1].replace("-", "") or 0)))
+    due_c = sorted((c for c in cands if tries_due(c[0], tried, now, retry_after_hours, free_tries)),
+                   key=lambda c: (tried.get(c[0], [0])[0], -int(c[1].replace("-", "") or 0)))
     return due_c[:limit] if limit else due_c
 
 
 def record_tries(tried: dict, targets: list[tuple[str, str, str]], saved_ids: set[str], now) -> dict:
     """A scraped match that saved nothing counts one more attempt; a saved one is forgotten."""
     out = dict(tried)
-    for mid, _, _ in targets:
+    for t in targets:
+        mid = t[0]
         if mid in saved_ids:
             out.pop(mid, None)
         else:

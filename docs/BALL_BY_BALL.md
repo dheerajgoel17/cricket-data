@@ -7,6 +7,7 @@ python -m playwright install --with-deps chromium     # once
 cricket-data crex-balls --provisional-days 4 --limit 12                    # newest provisional matches without deliveries
 cricket-data crex-balls --url <crex match page> --date 2026-10-13          # one match
 cricket-data crex-balls --provisional-days 30 --force                      # re-scrape and replace
+cricket-data crex-balls --tests 2026-10-01..2026-12-31 --limit 4           # backfill past Tests' days, pages found in the sitemap
 ```
 
 ## How it works
@@ -36,8 +37,23 @@ Source A's scorers cover most men's leagues and internationals and the women's i
 | bat_runs, extra_type, extra_runs, total | `extra_type` is `wd`, `nb`, `lb`, `b` or `pen`; `total = bat_runs + extra_runs` (a no-ball is 1 extra plus the bat runs) |
 | wicket, dismissed, dismissal | `dismissal`: caught, bowled, lbw, stumped, run out, caught and bowled, hit wicket |
 | score, text | Source A's running score stamp (may lag a ball) and the start of the commentary |
+| at | the Source A event id as epoch milliseconds: the delivery's timestamp. A day split is read from it (`days.py`); an older row has `""` and cannot be split |
 
 Rules to remember when this feeds markets: wides do not count as balls faced, no-balls do; byes/leg-byes are not the bowler's runs; run-out runs count to the batter.
+
+## Per-day and per-session totals: `data/days/YYYY-MM.csv.gz`
+A Test's day market ("Total 1st Day Runs") is the runs scored on one day of play, both innings together; a day's session market ("Day 3 - 1st Session") is that session's runs. The scorecard has no day, but every delivery above carries `at`, so `cricket_data.days.day_rows` cuts the tape at the overnight gaps (more than 8 hours between deliveries) and again inside each day at lunch, tea and long breaks (more than 15 minutes; drinks and the ten-minute innings change stay inside a session) and sums each period's runs, wickets and legal balls. Every scrape derives both in the same `crex-balls` run that stores the deliveries — there is no separate command. A long rain break reads as a new session, so a rain-hit day's later session numbers are approximate. A day with no deliveries cannot appear in the tape and is not invented; a match stored before `at` existed yields no split rather than a guess. The rows are kept when the deliveries are pruned once Base publishes the match, and the site build joins them to the match by id, or by fixture (date ± one day, both sides) when Base has given it a new id.
+
+| Column | Meaning |
+|---|---|
+| match_id, date | the match the deliveries belong to (the same ids as `data/balls`) |
+| team_a, team_b | the two sides, so a published match keeps the rows after its scraped id is dropped |
+| day | 1-based day of play |
+| session | 1-based session of that day; empty on the row for the whole day |
+| runs, wickets, balls | that period's total (bat runs plus extras), wickets that fell, legal deliveries bowled, both innings together |
+
+## Backfilling a past Test
+`cricket-data crex-balls --tests START..END` reads Base's multi-day matches (`Test`, `FC`, `MDM`) in the range that have no `data/days` rows, finds each one's page in Source A's match sitemap by date and side codes, and scrapes it exactly like a live match (scorecard-verified). The rows are stored under the scraped `crex-…` id, and the site build attaches them to the Base match by fixture, so no Base id is needed. A match scraped in one continuous tape gets its days and sessions; a tape with a single day still gets a row because a backfill asks for it. The usual reasons a match is skipped apply: no ball feed, a scorecard it cannot reconcile with, or no sitemap candidate within a day of the date. The sitemap covers roughly the last few years, so older Tests may simply have no page to backfill from.
 
 ## Not done yet
 * Tests / first innings, follow-ons, retired and substitute batters need more sample matches before they are trusted.

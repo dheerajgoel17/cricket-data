@@ -128,6 +128,23 @@ def test_team_abbreviations_match_one_side_only():
     assert feedf.person("Duckett", "Ben") == "Ben Duckett"
 
 
+def test_a_test_day_and_session_run_market_is_a_match_line_not_a_player_called_day():
+    data = [{"categoryDetails": {"catName": "Fancy Market"}, "markets": [
+        {"marketId": "1", "marketType": "Total 2nd Day Runs", "status": "OPEN", "runners": [
+            {"backOdds": 100, "layOdds": 100, "backRuns": 300, "layRuns": 298}]},
+        {"marketId": "2", "marketType": "First Day Runs", "status": "OPEN", "runners": [
+            {"backOdds": 100, "layOdds": 100, "backRuns": 320, "layRuns": 320}]},
+        {"marketId": "3", "marketType": "Day 3 - 1st Session", "status": "OPEN", "runners": [
+            {"backOdds": 100, "layOdds": 100, "backRuns": 90, "layRuns": 88}]},
+    ]}]
+    rows, fx, left = feedf.parse_fancy(data, england_sri_lanka(), STAMP)
+    assert rows == []
+    by = {(f["key"], f["scope"], f["line"]): (f["over"], f["under"]) for f in fx}
+    assert by[("day_2_runs", "match", 299.5)] == (2.0, None) and by[("day_2_runs", "match", 297.5)] == (None, 2.0)
+    assert by[("day_1_runs", "match", 319.5)] == (2.0, 2.0)  # the book quoted Yes and No on the same line
+    assert by[("day_3_s1_runs", "match", 89.5)][0] == 2.0 and by[("day_3_s1_runs", "match", 87.5)][1] == 2.0  # a day's session is its own match line
+
+
 def test_not_configured_is_skipped_and_the_book_is_published_under_its_configured_name(env, monkeypatch):
     assert feedf.published() == {"feedf_p": "Test Book Premium", "feedf_f": "Test Book Fancy"}  # one book, two feeds, two names
     assert booklines.public({"a": "feedf_p", "b": "feedf_f"}) == {"a": "Test Book Premium", "b": "Test Book Fancy"}

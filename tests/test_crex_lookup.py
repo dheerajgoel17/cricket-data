@@ -10,8 +10,11 @@ from cricket_data.backfill import (
     BackfillQueue,
     BackfillTask,
     enumerate_afghanistan_matches,
+    enumerate_gaps,
+    enumerate_youth_history,
     process_backfill_batch,
 )
+from cricket_data.crex_balls import backfill_targets
 from cricket_data.crex_browser import RenderedPage, extract_links
 from cricket_data.crex_lookup import (
     candidates_for,
@@ -24,6 +27,8 @@ from cricket_data.crex_lookup import (
     record_from_facts,
 )
 from cricket_data.crex_sitemap import CREXSitemapIndex, season_years
+from cricket_data.hosts import rel
+from cricket_data.models import MatchRecord
 from cricket_data.store import Store
 
 FIX = Path(__file__).parent / "fixtures" / "crex"
@@ -206,6 +211,18 @@ def test_candidates_filter_by_gender_format_and_teams(index):
     cs = candidates_for(T("2024-01-14", "Afghanistan", "India", "T20I"), index)
     assert [c.crex_id for c in cs] == ["LR4"]  # not the women's / U19 matches on the same day
     assert candidates_for(T("2024-01-14", "Afghanistan", "India", "Test"), index) == []
+
+
+def test_test_backfill_finds_the_page_for_a_base_test_without_days(index, tmp_path):
+    store = Store(tmp_path)
+    store.upsert([MatchRecord(match_id="base-1", date="2026-10-09", match_type="Test", team_type="international",
+                              gender="male", team_a="Afghanistan", team_b="Bangladesh")])
+    slug = PAGES["afg_ban_only_test_2026"]
+    out = backfill_targets(store, "2026-10-01", "2026-10-31", index, set())
+    assert [(m, d, u.rsplit("/", 1)[-1], force) for m, d, u, force in out] == [(f"crex-{slug}", "2026-10-09", slug, True)]
+    assert backfill_targets(store, "2026-10-01", "2026-10-31", index, {f"crex-{slug}"}) == []
+    store.upsert_days("base-1", "2026-10-09", [{"day": "1", "session": "", "runs": "0", "wickets": "0", "balls": "0"}])
+    assert backfill_targets(store, "2026-10-01", "2026-10-31", index, set()) == []
 
 
 def test_find_match_found_renders_only_candidates(index):
@@ -514,3 +531,78 @@ def test_entry_family_recognizes_four_day_csa_as_multi():
     slug = "dol-vs-war-15th-first-class-csa-4-day-series-division-1-2026-27-match-updates-1580"
     assert entry_family(MatchEntry(url="https://src.test/cricket-live-score/" + slug, match_id=slug, lastmod="2026-11-26")) == "multi"
 
+
+
+# ---- youth side history ----------------------------------------------------------------------------------
+def _slugs_index(*pairs):
+    urls = "".join(f"<url><loc>https://src.test/cricket-live-score/{s}</loc><lastmod>{d}T10:00:00+05:30</lastmod></url>" for s, d in pairs)
+    idx = CREXSitemapIndex()
+    idx.load_from_xml(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',
+                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>')
+    return idx
+
+
+def test_youth_history_queues_every_finished_youth_match():
+    idx = _slugs_index(
+        ("ban-u19-vs-eng-u19-1st-odi-bangladesh-u19-tour-of-england-2025-match-updates-WTZ", "2025-09-05"),
+        ("canu19-vs-eng-u19-11th-match-u19-world-cup-2022-match-updates-C0J", "2022-01-18"),
+        ("eng-u19-vs-pak-u19-2nd-odi-pakistan-u19-tour-of-england-2026-match-updates-12AE", "2026-09-12"),
+        ("eng-u19-vs-pak-u19-2nd-youth-odi-england-u19-tour-of-pakistan-2026-match-updates-158F", "2026-12-07"),
+        ("ind-u19-vs-nep-u19-4th-youth-odi-u19-asia-cup-2026-match-updates-14T3", "2026-11-06"),
+        ("ind-u23-vs-pak-u23-2nd-t20-u23-emerging-2026-match-updates-14T9", "2026-11-07"),
+        ("ind-u19-vs-pak-u23-1st-odi-mixed-2026-match-updates-14TA", "2026-11-08"),  # different age bands: skipped
+        ("eng-vs-pak-1st-odi-pakistan-tour-of-england-2026-match-updates-12B1", "2026-09-20"),  # seniors
+    )
+    q = BackfillQueue()
+    stats = enumerate_youth_history(q, idx, today=date(2026, 12, 7))
+    assert {t.key() for t in q.pending} == {
+        "2025-09-05-Bangladesh U19-England U19", "2022-01-18-Canada U19-England U19", "2026-09-12-England U19-Pakistan U19",
+        "2026-11-06-India U19-Nepal U19", "2026-11-07-India U23-Pakistan U23"}
+    assert stats["skipped_unplayed"] == 1  # the 7 Dec match is today's, not history
+    t = next(t for t in q.pending if t.date == "2025-09-05")
+    assert (t.category, t.gender, t.match_type) == ("cricsheet_missing", "male", "ODI") and t.crex_url
+    assert enumerate_youth_history(q, idx, today=date(2026, 12, 7))["queued"] == 0  # idempotent
+    have = {"ban-u19-vs-eng-u19-1st-odi-bangladesh-u19-tour-of-england-2025-match-updates-WTZ"}
+    q2 = BackfillQueue()
+    enumerate_youth_history(q2, idx, today=date(2026, 12, 7), have=have)
+    assert "2025-09-05-Bangladesh U19-England U19" not in {t.key() for t in q2.pending}
+
+
+def test_youth_history_women_sides():
+    idx = _slugs_index(("engwu19-vs-indwu19-1st-youth-t20-england-women-u19-tour-of-india-2026-match-updates-122Q", "2026-11-26"))
+    q = BackfillQueue()
+    enumerate_youth_history(q, idx, today=date(2026, 12, 7))
+    (t,) = q.pending
+    assert (t.team_a, t.team_b, t.gender, t.match_type) == ("England U19 Women", "India U19 Women", "female", "T20")
+
+
+# ---- sitemap matches nothing stored covers -------------------------------------------------------------------
+def test_gaps_queue_only_what_no_stored_match_covers(tmp_path):
+    store = Store(tmp_path)
+    store.upsert([MatchRecord(match_id="b1", date="2025-12-18", team_a="Jharkhand", team_b="Haryana", match_type="T20",
+                              team_type="club", gender="male", status="canonical")])
+    idx = _slugs_index(
+        ("jhkd-vs-har-final-syed-mushtaq-ali-trophy-2025-match-updates-AA1", "2025-12-18"),   # stored (Base has it)
+        ("eng-a-vs-ind-a-1st-odi-india-a-tour-of-england-2026-match-updates-AA2", "2026-06-10"),  # a side Base does not carry
+        ("eng-u19-vs-pak-u19-2nd-odi-pakistan-u19-tour-of-england-2026-match-updates-AA3", "2026-09-12"),  # youth: its own pass
+        ("afg-vs-ind-1st-t20-afghanistan-tour-of-india-2024-match-updates-AA4", "2024-01-11"),  # Afghanistan: its own pass
+        ("zzz-vs-yyy-1st-t20-old-league-2019-match-updates-AA5", "2019-01-01"),  # before the cut-off
+        ("eng-a-vs-ind-a-2nd-odi-india-a-tour-of-england-2026-match-updates-AA6", "2026-12-09"),  # not played yet
+    )
+    q = BackfillQueue()
+    stats = enumerate_gaps(q, idx, store, today=date(2026, 12, 7), since=date(2022, 1, 1))
+    (t,) = q.pending
+    assert (t.date, t.names_from_page, t.match_type, t.gender) == ("2026-06-10", True, "ODI", "male")
+    assert t.crex_url and stats == {"seen": 2, "covered": 1, "queued": 1, "bad_date": 0}
+    assert enumerate_gaps(q, idx, store, today=date(2026, 12, 7), since=date(2022, 1, 1))["queued"] == 0
+
+
+def test_a_gap_task_takes_its_names_from_the_page_and_keeps_its_key(index, tmp_path):
+    store = Store(tmp_path)
+    entry = index.by_slug(PAGES["har_jhkd_final_smat_2025"])
+    q = BackfillQueue(batch_size=5, delay_between_requests=0)
+    task = BackfillTask(date="2025-12-18", team_a="HAR", team_b="JHKD", match_type="T20", gender="male",
+                        category="cricsheet_missing", crex_url=rel(entry.url), names_from_page=True)
+    q.add_task(task)
+    stats = process_backfill_batch(q, index, FakeBrowser(), store, verbose=False, sleep=lambda s: None)
+    assert stats["succeeded"] == 1 and q.done[0]["key"] == "2025-12-18-HAR-JHKD"

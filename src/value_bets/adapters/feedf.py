@@ -26,6 +26,7 @@ import urllib.error
 from collections import Counter
 
 from .. import config
+from ..fancy import day_runs_key
 from ..util import http_json, iso, parse_ts
 from .base import Pace, gender_hint, multi_day, row
 
@@ -331,6 +332,8 @@ def parse_fancy(data: list[dict], ev: dict, fetched_at: str) -> tuple[list[dict]
                     continue
                 n = int(mm["n"])
                 key, team, rules = ("team_total_runs", teams[0], "fancy_side") if n >= 20 else (f"overs_{n}", teams[0], "fancy_side")
+            elif (dkey := day_runs_key(clean)):  # a Test's day or session total, both innings; not a player called "Day 1"
+                key, team, rules = dkey, None, "fancy_total"
             elif (mm := FANCY_PLAYER.match(clean)) and not NOT_A_PLAYER.search(mm["p"]):
                 player = mm["p"].strip()
                 for side, v in (("over", ov), ("under", un)):

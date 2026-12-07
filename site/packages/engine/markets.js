@@ -68,6 +68,44 @@ export const baseKey = (key) => (isBf(key) ? String(key).slice(0, -BF_SUFFIX.len
 export const oversN = (key) => { const k = baseKey(key); return k === "first_over" ? 1 : +(OVERS_KEY.exec(k) || [])[1] || 0; };
 export const oversLabel = (n) => (n === 1 ? "1st over" : `${n} overs`);
 
+/** Day-scoped run keys (`day_2_runs`, or `day_3_s1_runs` for a session): a multi-day match's runs on that day /
+ * session, both innings. The day (and session) is in the key rather than a field, so the archive, the line key and
+ * the books' rows need no new scope. */
+export const DAY_KEY = /^day_([1-5])_(?:s([1-3])_)?runs$/;
+export const dayN = (key) => +(DAY_KEY.exec(key == null ? "" : String(key)) || [])[1] || 0;
+export const sessionOf = (key) => +(DAY_KEY.exec(key == null ? "" : String(key)) || [])[2] || 0;
+export const dayLabel = (n) => `Day ${n} runs`;
+export const sessionLabel = (n, s) => `Day ${n} · ${["1st", "2nd", "3rd"][s - 1]} session`;
+
+/**
+ * Per-match runs on day `n`, off `dd` (matches.json: `[[day, runs, wickets, balls, session], ...]`; both innings of
+ * that day together, session 0 the whole day). A match with no row for that day is left out — never read as zero.
+ */
+export function dayValues(store, ms, n) {
+  const DD = store.M.dd || [];
+  return ms.flatMap((m) => {
+    const rows = (DD[m] || []).filter((r) => r[0] === n && !(r[4] || 0));
+    return rows.length ? [rows.reduce((t, r) => t + (r[1] || 0), 0)] : [];
+  });
+}
+
+/** Per-match runs in session `s` of day `n`; a match without that session row is left out, never read as zero. */
+export function sessionValues(store, ms, n, s) {
+  const DD = store.M.dd || [];
+  return ms.flatMap((m) => {
+    const rows = (DD[m] || []).filter((r) => r[0] === n && (r[4] || 0) === s);
+    return rows.length ? [rows.reduce((t, r) => t + (r[1] || 0), 0)] : [];
+  });
+}
+
+/** Same shape as `marketReport`, for a day- or session-scoped market. */
+export function dayReport(store, ms, n, line = null, s = 0) {
+  const values = s ? sessionValues(store, ms, n, s) : dayValues(store, ms, n);
+  const sum_ = summarize(values, line);
+  const lines = n === 1 && !s ? ladderAround(sum_.median, 10) : suggestLines(values, 1, 5);
+  return { key: s ? `day_${n}_s${s}_runs` : `day_${n}_runs`, label: s ? sessionLabel(n, s) : dayLabel(n), n: values.length, summary: sum_, ladder: lines.map((l) => summarize(values, l)), values };
+}
+
 export function inningsRunsMarket(key) {
   const m = /^(over_runs|fall_runs)_(\d+)$/.exec(key || "");
   if (!m) return null;
@@ -197,6 +235,7 @@ export function venueStem(v) {
 }
 
 export function marketReport(store, ms, key, line = null) {
+  if (dayN(key)) return dayReport(store, ms, dayN(key), line, sessionOf(key));
   const n = oversN(key);
   if (n && !ALL_MARKETS[key]) {
     const values = ms.map((m) => oversScore(store.M.ov?.[m]?.[0], store.M.inn[m]?.[0], n)).filter((v) => v != null);

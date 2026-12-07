@@ -486,3 +486,15 @@ def test_toss_winner_is_a_fancy_pair_and_the_combos_are_not():
     assert [(x["key"], x["team"], x["over"]) for x in fx] == [("toss_winner", "New Zealand", 1.92), ("toss_winner", "India", 1.88)]
     assert {c["mapped"] for c in cat if c["name"] == "Who Will Win The Toss?"} == {"toss_winner"}
     assert {c["mapped"] for c in cat if "and the match" in c["name"]} == {None}
+
+
+def test_every_day_and_session_run_market_is_a_match_fancy_line_not_a_batter():
+    mk = [ou("Total 1st Day Runs", 320.5, 1.9, 1.9, 40),
+          ou("Day 2 Total Runs", 300.5, 1.85, 1.95, 41),
+          ou("Day 1 - 1st Session", 90.5, 1.9, 1.9, 42)]
+    _, fx, cat, _ = feedh.parse_event(event(mk), "feedh_d", STAMP)
+    assert [(x["key"], x["scope"], x["team"], x["line"]) for x in fx] == [
+        ("day_1_runs", "match", None, 320.5), ("day_2_runs", "match", None, 300.5), ("day_1_s1_runs", "match", None, 90.5)]
+    mapped = {c["name"]: c["mapped"] for c in cat}
+    assert mapped["Total 1st Day Runs"] == "day_1_runs" and mapped["Day 2 Total Runs"] == "day_2_runs"
+    assert mapped["Day 1 - 1st Session"] == "day_1_s1_runs"

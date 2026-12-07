@@ -4,7 +4,7 @@ import { loadFixture, sum } from "./helpers.mjs";
 import { runPlan } from "@cricket/engine/plan.js";
 import { playerReport } from "@cricket/engine/props.js";
 import { teamForm } from "@cricket/engine/form.js";
-import { MATCH_MARKETS, marketReport, oversScore, selectMatches, teamOversReport, teamTotalReport, topBatters } from "@cricket/engine/markets.js";
+import { MATCH_MARKETS, dayReport, dayValues, marketReport, oversScore, selectMatches, teamOversReport, teamTotalReport, topBatters } from "@cricket/engine/markets.js";
 
 const BROOK_F6 = [0, 2, 1, 0, 0, 3, 1, 0, 2, 0];
 
@@ -211,4 +211,31 @@ test("Match Fancy includes a withheld T20 that qualified, not women's matches, a
   const sample = [...new Set([...zimMen, ...afgMen])].sort((a, b) => a - b);
   assert.deepEqual(marketReport(store, sample, "match_fours").values, [12, 18]);
   assert.equal(store.M.d[sample[sample.length - 1]], "2026-10-27");
+});
+
+test("a day market is that day's runs, both innings, and a match with no row for the day is not a zero", async () => {
+  const { store } = await loadFixture();
+  store.M.dd = [[[1, 280, 6, 400, 0], [2, 310, 8, 420, 0]], [[1, 350, 10, 480, 0]], []];
+  assert.deepEqual(dayValues(store, [0, 1, 2], 1), [280, 350]);
+  assert.deepEqual(dayValues(store, [0, 1, 2], 2), [310]);  // match 1 has no day 3, match 2 no day 2: left out, never 0
+  const r = dayReport(store, [0, 1], 2);
+  assert.equal(r.key, "day_2_runs");
+  assert.equal(r.label, "Day 2 runs");
+  assert.equal(r.n, 1);
+  assert.deepEqual(r.values, [310]);
+  assert.equal(marketReport(store, [0, 1], "day_3_runs").n, 0);
+  assert.equal(marketReport(store, [0, 1], "day_1_runs").n, 2);
+});
+
+test("a session market is that session's runs and never the whole day's", async () => {
+  const { store } = await loadFixture();
+  store.M.dd = [[[1, 280, 6, 400, 0], [1, 95, 2, 150, 1], [1, 110, 1, 160, 2], [1, 75, 3, 90, 3], [2, 310, 8, 420, 0], [2, 120, 4, 160, 1]],
+    [[1, 350, 10, 480, 0], [1, 130, 5, 180, 1]]];
+  const first = marketReport(store, [0, 1], "day_1_s1_runs");
+  assert.equal(first.key, "day_1_s1_runs");
+  assert.equal(first.label, "Day 1 · 1st session");
+  assert.deepEqual(first.values, [95, 130]);          // the day row is not summed in
+  assert.deepEqual(marketReport(store, [0, 1], "day_1_s2_runs").values, [110]);
+  assert.deepEqual(dayValues(store, [0, 1], 1), [280, 350]);  // whole day = its own row only
+  assert.equal(marketReport(store, [0, 1], "day_3_s1_runs").n, 0);
 });

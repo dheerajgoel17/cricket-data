@@ -78,6 +78,8 @@ class Store:
 
     def prune_balls(self, keep: set[str]) -> int:
         """Drop deliveries of every match not in ``keep`` (matches Base has since published); returns rows removed."""
+        from .crex_balls import BALL_COLUMNS
+
         removed = 0
         for month in self.months("balls"):
             rows = self.read("balls", month)
@@ -85,8 +87,8 @@ class Store:
             if len(kept) == len(rows):
                 continue
             removed += len(rows) - len(kept)
-            if kept:
-                self._write("balls", month, kept, list(rows[0].keys()),
+            if kept:  # a row written before a column existed has no key for it: fill it, never drop the row
+                self._write("balls", month, [{k: r.get(k, "") for k in BALL_COLUMNS} for r in kept], list(BALL_COLUMNS),
                             key=lambda r: (r["match_id"], int(r["innings"]), int(r["seq"])))
             else:
                 self.path("balls", month).unlink()
@@ -94,6 +96,24 @@ class Store:
 
     def balls_match_ids(self) -> set[str]:
         return {r["match_id"] for m in self.months("balls") for r in self.read("balls", m)}
+
+    def upsert_days(self, match_id: str, date: str, rows: list[dict]) -> bool:
+        """Replace every stored day of ``match_id`` (deriving again never duplicates). True if the file changed."""
+        from .days import DAY_COLUMNS
+
+        month = month_of(date)
+        keep = [r for r in self.read("days", month) if r["match_id"] != match_id]
+        merged = keep + [{k: str({**r, "match_id": match_id, "date": date}.get(k, "")) for k in DAY_COLUMNS} for r in rows]
+        return self._write("days", month, merged, list(DAY_COLUMNS),
+                           key=lambda r: (r["match_id"], int(r["day"]), int(r["session"] or 0)))
+
+    def days_by_match(self) -> dict[str, list[dict[str, str]]]:
+        """Every stored day row, grouped by match id."""
+        out: dict[str, list[dict[str, str]]] = defaultdict(list)
+        for month in self.months("days"):
+            for r in self.read("days", month):
+                out[r["match_id"]].append(r)
+        return out
 
     def upsert(self, records: Iterable[MatchRecord]) -> dict[str, int]:
         """Insert or replace matches (and their players). Returns counts."""

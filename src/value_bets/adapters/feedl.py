@@ -253,6 +253,8 @@ def parse_markets(markets: list[dict], common: dict) -> tuple[list[dict], list[d
                 key = "overs_1"
             elif name == "1st Over Total Runs" or mtype == "1stOverTotalRuns":
                 key = "overs_1"
+            elif dkey := fancy_mod.day_runs_key(name):  # a Test's day or session total, both innings
+                key = dkey
             cat.append(_cat(common, name, None, team, line, ov, un, key))
             if key:
                 add_fancy(key, team, line, ov, un)

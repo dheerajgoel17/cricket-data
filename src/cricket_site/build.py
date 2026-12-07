@@ -430,8 +430,45 @@ def base_event(name: str, gender: int, table: dict[tuple[str, int], str | None])
     return table.get((league_key(name), gender)) or name if name else name
 
 
-def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = None) -> dict:
+def load_days(data_dir: Path) -> dict[str, list[dict]]:
+    """``{match id: [day row, ...]}`` from ``data/days/`` (the per-day totals derived from deliveries)."""
+    from cricket_data.store import Store
+
+    return Store(data_dir).days_by_match()
+
+
+def _days_index(days: dict[str, list[dict]]) -> tuple[dict[str, list[list[int]]], dict[tuple[str, frozenset[str]], list[list[int]]]]:
+    """(by match id, by (date, sides)): a match Base later publishes has a new id, so its rows are also found by fixture."""
+    by_id: dict[str, list[list[int]]] = {}
+    by_pair: dict[tuple[str, frozenset[str]], list[list[int]]] = {}
+    for mid, rows in days.items():
+        vals = [[int(r["day"]), int(r["runs"]), int(r["wickets"]), int(r["balls"]), int(r.get("session") or 0)]
+                for r in sorted(rows, key=lambda r: (int(r["day"]), int(r.get("session") or 0)))]
+        by_id[mid] = vals
+        a, b = _norm_team(rows[0].get("team_a", "")), _norm_team(rows[0].get("team_b", ""))
+        if a and b:
+            by_pair[(rows[0].get("date", ""), frozenset((a, b)))] = vals
+    return by_id, by_pair
+
+
+def _match_days(m: dict, by_id: dict, by_pair: dict):
+    """A match's ``[[day, runs, wickets, balls, session], ...]`` (session 0 is the whole day); a published match joins its rows by fixture (date ± one day)."""
+    if v := by_id.get(m["id"]):
+        return v
+    key = frozenset(_norm_team(t) for t in m.get("teams") or [])
+    try:
+        start = date.fromisoformat(m["date"])
+    except (TypeError, ValueError):
+        return []
+    for delta in (0, -1, 1):
+        if v := by_pair.get(((start + timedelta(days=delta)).isoformat(), key)):
+            return v
+    return []
+
+
+def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = None, days: dict[str, list[dict]] | None = None) -> dict:
     ms = sorted(canonical + provisional, key=lambda m: (m["date"], m["id"]))
+    days_by_id, days_by_pair = _days_index(days or {})
     # team / venue / event / player tables
     tkeys, vkeys, ekeys = set(), set(), set()
     canon_name = {(_norm_team(t), m["gender"]): t for m in canonical for t in m["teams"]}
@@ -503,7 +540,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         except ValueError:
             return 0
 
-    inn_col, ov_col, fow_col = [], [], []
+    inn_col, ov_col, fow_col, dd_col = [], [], [], []
     nstat = len(INN_STATS)
     for m in ms:
         g = m["gender"]
@@ -513,6 +550,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         ov = m.get("ov")
         ov_col.append(ov if ov is not None else [[] for _ in m["inn"]])
         fow_col.append(m.get("fow") or [])
+        dd_col.append(_match_days(m, days_by_id, days_by_pair))
         for r in m["bat"]:
             pid = r[0]
             try:
@@ -552,7 +590,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
                 _push(shards[shard_of(pid)]["xi"], XI_KEYS, (pix[pid], mi))
         for pid, nm in m.get("aliases", []):
             aliases[pid].add(nm)
-    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
+    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
             "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "aliases": aliases, "team_ix": team_ix}
 
 
@@ -796,6 +834,7 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     cols["inn"] = A["inn"]
     cols["ov"] = A["ov"]
     cols["fow"] = A["fow"]
+    cols["dd"] = A.get("dd") or [[] for _ in A["ms"]]
     (out / "matches.json").write_text(dump(cols), encoding="utf-8")
     ps = A["pstat"]
     pcols = {"id": A["pids"], "nm": [names.get(p, p) for p in A["pids"]],
@@ -1089,7 +1128,7 @@ def build(zpath: Path, data_dir: Path, out: Path, vb_dir: Path | None = None, wo
     ident, review, cover = link_identity(cx, names, vb_dir, data_dir, stock)
     pdoc = profiles.build_json(profiles.load(data_dir), ident["s"])  # role / batting hand / bowling style per player, from data/profiles (fetched by cricket_site.profiles)
     prov, pstat = load_provisional(data_dir, canonical, cx["names"])
-    A = assemble(canonical, prov, _load_geo(geo_path))
+    A = assemble(canonical, prov, _load_geo(geo_path), load_days(data_dir))
     names = {**{p: v["name"] for p, v in scraped.items()}, **names}  # a player only scraped matches know (Base has not named him) shows the scorecard's name, never his eight-hex id
     newest = max((m["date"] for m in canonical), default="")
     newest_prov = max((m["date"] for m in prov), default="")

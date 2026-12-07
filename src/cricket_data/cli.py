@@ -54,6 +54,18 @@ def _ingest_zip(store: Store, zip_path: Path) -> dict[str, int]:
     return store.upsert(iter_zip(zip_path))
 
 
+def _enumerate_sitemap(store: Store, queue, index) -> dict[str, dict[str, int]]:
+    """Queue the youth matches and every other finished sitemap match (since 2015) that nothing stored covers and is not saved yet."""
+    from datetime import date
+
+    from .backfill import enumerate_gaps, enumerate_youth_history
+
+    prov = store.root / "provisional"
+    have = {p.stem.removeprefix("crex-") for p in prov.glob("crex-*.json")} if prov.exists() else set()
+    return {"youth": enumerate_youth_history(queue, index, have=have),
+            "gaps": enumerate_gaps(queue, index, store, have=have, since=date(2015, 1, 1))}
+
+
 def _run_backfill(a: argparse.Namespace, store: Store, browser) -> None:
     """One backfill batch: top up the queue, look matches up on Source A, save what is confirmed."""
     import json as json_mod
@@ -67,6 +79,10 @@ def _run_backfill(a: argparse.Namespace, store: Store, browser) -> None:
     index.load()
     afg = enumerate_afghanistan_matches(queue, index)
     print(f"afghanistan: {afg['seen']} men's matches in Source A sitemap, {afg['queued']} newly queued")
+    found = _enumerate_sitemap(store, queue, index)
+    youth, gaps = found["youth"], found["gaps"]
+    print(f"youth history: {youth['seen']} matches in Source A sitemap, {youth['queued']} newly queued")
+    print(f"gaps: {gaps['seen']} sitemap matches checked, {gaps['covered']} already stored, {gaps['queued']} newly queued")
     queue.batch_size = a.backfill_batch_size
     if a.backfill_priority:
         n = queue.prioritize(a.backfill_priority.split(","))
@@ -79,7 +95,7 @@ def _run_backfill(a: argparse.Namespace, store: Store, browser) -> None:
     out = store.root / "state" / "last_backfill.json"
     out.write_text(json_mod.dumps({
         "ran_at": datetime.now().isoformat(timespec="seconds"), "batch": {k: v for k, v in stats.items()},
-        "afghanistan_enumeration": afg, "queue": qs}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        "afghanistan_enumeration": afg, "youth_enumeration": youth, "gap_enumeration": gaps, "queue": qs}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def cmd_update(a: argparse.Namespace) -> int:
@@ -211,7 +227,7 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
     """Ball-by-ball for Source A matches into data/balls/ (only matches that reconcile with the scorecard)."""
     import json as json_mod
 
-    from .crex_balls import TRIED, collect, pick_targets, record_tries
+    from .crex_balls import TRIED, backfill_targets, collect, pick_targets, record_tries, tries_due
     from .crex_browser import CREXBrowser
 
     store = Store(a.data_dir)
@@ -219,7 +235,7 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         live = {json_mod.loads(f.read_text(encoding="utf-8"))["match_id"] for f in (store.root / "provisional").glob("crex-*.json")}
         print(f"crex-balls: pruned {store.prune_balls(live)} delivery row(s) of matches Base now has")
     base = f"{host('LIVE_SOURCE_BASE')}/cricket-live-score/"
-    targets: list[tuple[str, str, str]] = []
+    targets: list[tuple] = []
     for u in a.url:
         targets.append((f"crex-{u.rstrip('/').rsplit('/', 1)[-1]}", a.date or "", u))
     if a.provisional_days:
@@ -235,13 +251,29 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         targets = pick_targets(targets, tried, datetime.utcnow(), a.limit)  # failing matches wait their turn; the rest are newest first
     elif a.limit:
         targets = targets[: a.limit]
-    if any(not d for _, d, _ in targets):
+    if a.tests:
+        from .crex_sitemap import CREXSitemapIndex
+
+        start, _, end = a.tests.partition("..")
+        try:
+            date.fromisoformat(start)
+            date.fromisoformat(end or start)
+        except ValueError:
+            print("crex-balls: --tests wants YYYY-MM-DD or YYYY-MM-DD..YYYY-MM-DD", file=sys.stderr)
+            return 2
+        index = CREXSitemapIndex(cache_path=Path(".cache") / "crex_index.json")
+        now = datetime.utcnow()
+        skip = store.balls_match_ids() | {mid for mid in tried if not tries_due(mid, tried, now)}
+        extra = backfill_targets(store, start, end or start, index, skip, a.limit)
+        print(f"crex-balls: {len(extra)} multi-day match(es) in {start}..{end or start} matched to a Source A page")
+        targets += extra
+    if any(not t[1] for t in targets):
         print("crex-balls: --url needs --date YYYY-MM-DD (the month file the deliveries go into)", file=sys.stderr)
         return 2
     print(f"crex-balls: {len(targets)} match(es) to scrape")
     with CREXBrowser(min_interval=a.min_interval) as browser:
         res = collect(browser, store, targets)
-    if a.provisional_days:
+    if a.provisional_days or a.tests:  # a Test backfill that failed should also wait its turn, not retry every run
         tried_path.parent.mkdir(parents=True, exist_ok=True)
         live_ids = {m for m in tried} | {t[0] for t in targets}
         kept = record_tries(tried, targets, store.balls_match_ids(), datetime.utcnow())
@@ -486,6 +518,8 @@ def main(argv: list[str] | None = None) -> int:
     cb.add_argument("--prune", action="store_true",
                     help="first delete deliveries of matches whose provisional file is gone (Base has published them)")
     cb.add_argument("--force", action="store_true", help="re-scrape matches that already have deliveries")
+    cb.add_argument("--tests", default="",
+                    help="backfill day/session rows for Base multi-day matches (Test / first-class) dated START or START..END (e.g. 2026-10-01..2026-12-31), finding each Source A page in its sitemap")
     cb.set_defaults(fn=cmd_crex_balls)
 
     ri = sub.add_parser("refresh-innings", help="store each saved scraped match's stated innings totals (runs / wickets / balls) a few per run")

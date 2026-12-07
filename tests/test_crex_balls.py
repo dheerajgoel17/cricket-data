@@ -194,6 +194,17 @@ def test_prune_balls_keeps_only_live_matches_and_removes_empty_files(tmp_path):
     assert len(store.read("balls", "2026-10")) == 7
 
 
+def test_prune_balls_fills_a_column_added_after_the_row_was_written(tmp_path):
+    store = Store(tmp_path)
+    old = [c for c in crex_balls.BALL_COLUMNS if c != "at"]
+    rows = [{c: ("crex-a" if c == "match_id" and i == 0 else "crex-b" if c == "match_id" else
+                  "2026-10-13" if c == "date" else "1" if c in ("innings", "seq") else "") for c in old} for i in range(2)]
+    store._write("balls", "2026-10", rows, old, lambda r: (r["match_id"], r["innings"], r["seq"]))
+    assert store.prune_balls({"crex-a"}) == 1
+    got = store.read("balls", "2026-10")
+    assert set(got[0]) == set(crex_balls.BALL_COLUMNS) and got[0]["at"] == ""
+
+
 def swapped(balls, pick):
     """Credit one ball to the other batter at the crease, as Source A's feed sometimes does."""
     b = pick(balls)
@@ -251,3 +262,50 @@ def test_pick_targets_does_not_let_failing_matches_starve_an_older_one():
     assert [c[0] for c in crex_balls.pick_targets(cands, tried, now, 2)] == ["crex-a-eng", "crex-y-fail"]  # z waits (failed twice, 2 h ago); y is due again after 12 h
     after = crex_balls.record_tries(tried, cands, {"crex-a-eng"}, now)
     assert "crex-a-eng" not in after and after["crex-z-fail"][0] == 3
+
+
+def ball(at, innings=1, seq=1, total=0, wicket=0, legal=1):
+    return crex_balls.Ball(match_key="K", innings=innings, seq=seq, over=0, ball=1, legal=legal,
+                           total=total, wicket=wicket, at=at)
+
+
+def test_day_rows_split_at_the_overnight_gap_and_add_both_innings():
+    from cricket_data.days import day_rows
+
+    h = 60 * 60 * 1000
+    balls = [ball(1_000, total=4), ball(1_000 + h, total=6, wicket=1),
+             ball(1_000 + 20 * h, innings=2, total=2), ball(1_000 + 21 * h, innings=2, total=3, legal=0)]
+    rows = day_rows(balls, "crex-x", "2026-12-09", "Australia", "New Zealand")
+    whole = [(r["day"], r["runs"], r["wickets"], r["balls"]) for r in rows if not r["session"]]
+    assert whole == [("1", "10", "1", "2"), ("2", "5", "0", "1")]
+    assert {(r["team_a"], r["team_b"]) for r in rows} == {("Australia", "New Zealand")}
+
+
+def test_a_day_is_split_into_its_sessions_at_lunch_and_tea():
+    from cricket_data.days import day_rows
+
+    minute = 60 * 1000
+    balls = [ball(1_000, total=4), ball(1_000 + 10 * minute, total=6),
+             ball(1_000 + 45 * minute, total=5), ball(1_000 + 55 * minute, total=1)]  # the 10-minute innings change stays in session 1
+    rows = day_rows(balls, "crex-x", "2026-12-09")
+    assert [(r["day"], r["session"], r["runs"]) for r in rows] == [
+        ("1", "", "16"), ("1", "1", "10"), ("1", "2", "6")]
+
+
+def test_day_rows_refuse_to_guess_without_a_timestamp():
+    from cricket_data.days import day_rows
+
+    assert day_rows([ball(0, total=4)], "crex-x", "2026-12-09") is None
+    assert day_rows([], "crex-x", "2026-12-09") == []
+
+
+def test_store_days_replace_and_group_by_match(tmp_path):
+    from cricket_data.days import day_rows
+
+    store = Store(tmp_path)
+    rows = day_rows([ball(1_000, total=10), ball(1_000 + 20 * 60 * 60 * 1000, total=7)], "crex-x", "2026-12-09")
+    assert store.upsert_days("crex-x", "2026-12-09", rows) is True
+    assert store.upsert_days("crex-x", "2026-12-09", rows) is False  # byte-identical: no git diff
+    assert list(store.days_by_match()) == ["crex-x"]
+    assert [(r["day"], r["session"], r["runs"]) for r in store.days_by_match()["crex-x"]] == [
+        ("1", "", "10"), ("1", "1", "10"), ("2", "", "7"), ("2", "1", "7")]
