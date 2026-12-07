@@ -624,3 +624,12 @@ def test_recent_sitemap_stamps_wait_six_hours_and_a_deferred_page_waits_twelve()
     assert not q.add_task(t)  # looked at a moment ago: not queued again yet
     q.deferred[t.key()] = "2020-01-01T00:00:00"
     assert q.add_task(t)
+
+
+def test_the_last_week_goes_to_the_back_of_the_queue():
+    from datetime import timedelta
+    q = BackfillQueue()
+    fresh = (date.today() - timedelta(days=1)).isoformat()
+    for d in ("2025-01-01", fresh, "2026-03-01"):
+        q.add_task(T(d, "A", "B", "T20"))
+    assert [t.date for t in q.pending] == ["2026-03-01", "2025-01-01", fresh]

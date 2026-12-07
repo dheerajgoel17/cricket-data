@@ -130,6 +130,7 @@ class BackfillQueue:
         )
         q._drop_unsourced_withheld()
         q._dedupe()
+        q._sort()  # a saved queue keeps the order of the day it was written
         return q
 
     def save(self, path: Path) -> None:
@@ -202,7 +203,11 @@ class BackfillQueue:
         return True
 
     def _sort(self) -> None:
-        self.pending.sort(key=lambda t: t.date, reverse=True)  # newest first
+        """Newest first, but the last week goes to the back: the recent-match scraper covers those days, and the sitemap stamps unplayed
+        matches with them, which took whole batches."""
+        last_week = (date.today() - timedelta(days=7)).isoformat()
+        self.pending.sort(key=lambda t: t.date, reverse=True)
+        self.pending.sort(key=lambda t: t.date >= last_week)
 
     def prioritize(self, prefixes: list[str]) -> int:
         """Move pending tasks whose key starts with any prefix to the front (manual runs)."""
