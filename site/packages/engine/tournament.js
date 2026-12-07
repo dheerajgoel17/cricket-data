@@ -308,12 +308,15 @@ export const LIVE_DAYS = 10;
 /** A competition is "soon" when last season's start date, a year on, falls within this many days ahead (a season due to start). */
 export const SOON_DAYS = 60;
 const DAY = 864e5, dayMs = (d) => Date.parse(`${d}T00:00:00Z`), padded = (s) => ` ${norm(s)} `;
-const STOP = new Set(["the", "s", "men", "mens", "league", "t20", "twenty20", "odi"]);
+const STOP = new Set(["the", "s", "men", "mens", "icc", "league", "t20", "twenty20", "odi"]);
+const SEASON = /\b(?:19|20)\d{2}(?: \d{2,4})?\b/g; // "2026", "2026 27"; any other number is part of the name (World Cup League 2)
+/** One spelling for the forms the sources mix: "WC" / "Cricket World Cup" and "Play-off" / "Playoffs". */
+const spelled = (name) => norm(name).replace(SEASON, " ").replace(/\bc?wc\b/g, "world cup").replace(/\bcricket world cup\b/g, "world cup").replace(/\bplay ?offs?\b/g, "playoff");
 const ALIAS = { bbl: "big bash", wbbl: "women big bash", wpl: "women premier", ipl: "indian premier", psl: "pakistan super", cpl: "caribbean premier", lpl: "lanka premier", bpl: "bangladesh premier", ilt20: "international" };
 
 /** A competition's name reduced to the words that tell it apart, so the schedule's "Women's Big Bash League 2026-27" and the data's "Women's Big Bash League" meet. `female` adds "women" for a women's fixture whose series name does not say it. Same rule as `league_key` in `src/cricket_site/crex_assets.py`. */
 export function seriesKey(name, female = false) {
-  const t = [...new Set(norm(name).split(" ").flatMap((w) => (ALIAS[w] ? ALIAS[w].split(" ") : [w])).map((w) => (w === "womens" ? "women" : w)).filter((w) => w && !/^\d+$/.test(w) && !STOP.has(w)))];
+  const t = [...new Set(spelled(name).split(" ").flatMap((w) => (ALIAS[w] ? ALIAS[w].split(" ") : [w])).map((w) => (w === "womens" ? "women" : w)).filter((w) => w && !STOP.has(w)))];
   const k = t.filter((w) => w !== "women"); // the words keep their order ("India tour of England" is not "England tour of India"); "women" goes first
   return [...(female || t.includes("women") ? ["women"] : []), ...k].join(" ");
 }
@@ -365,4 +368,40 @@ export function featuredEvents(store, { now = Date.now(), big = [], pin = [], mi
   }
   out.sort((x, y) => x.group - y.group || (x.group === 0 ? x.pin - y.pin || x.lv - y.lv : 0) || y.size - x.size || (x.last < y.last ? 1 : x.last > y.last ? -1 : 0) || x.e - y.e);
   return out.slice(0, limit).map(({ e, name, tag, big: b, size, last }) => ({ e, name, tag, big: b, size, last }));
+}
+
+const TAG_ORDER = { live: 0, soon: 1, "": 2 };
+
+/**
+ * The competitions the schedule names but the match data has no event for yet (a season due to start, or one that has just begun before the
+ * data catches up): the fixture series whose `seriesKey` meets no event in the store, one entry per series. `key` is that series key (it is what
+ * a league link carries), `name` the schedule's own series name (with the season), `fixtures` its scheduled matches, soonest first. Only a fixture
+ * the schedule marks Live makes the series "live" (never the clock); else a fixture still ahead makes it "soon", else the tag is "". Completed
+ * fixtures, those more than SOON_DAYS ahead, and those that started more than a week ago are left out (one still marked Live stays). Fixtures of a
+ * series the data already has are not repeated here.
+ * @param {any} store
+ * @param {any[]} fixtures
+ * @param {{ now?: number }} [opts]
+ */
+export function upcomingEvents(store, fixtures = [], { now = Date.now() } = {}) {
+  const known = new Set();
+  for (const name of store?.events || []) { const k = name && seriesKey(name); if (k) known.add(k); }
+  const startOf = (s) => Date.parse(String(s).length > 10 ? String(s) : `${s}T12:00:00Z`);
+  const groups = new Map();
+  for (const f of fixtures) {
+    if (!f?.series || !f?.start || f.status === "Completed") continue;
+    const key = seriesKey(f.series, f.gender === "female");
+    if (!key || known.has(key)) continue;
+    const at = startOf(f.start);
+    if (!Number.isFinite(at)) continue;
+    if (f.status !== "Live" && (at < now - 7 * DAY || at > now + SOON_DAYS * DAY)) continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ f, at });
+  }
+  return [...groups.entries()].map(([key, list]) => {
+    list.sort((a, b) => a.at - b.at);
+    const tag = list.some(({ f }) => f.status === "Live") ? "live" : list.some(({ at }) => at > now) ? "soon" : "";
+    return { key, name: list[0].f.series, start: list[0].f.start, tag, at: list[0].at, fixtures: list.map((x) => x.f) };
+  }).sort((a, b) => TAG_ORDER[a.tag] - TAG_ORDER[b.tag] || a.at - b.at || a.name.localeCompare(b.name))
+    .map(({ at, ...x }) => x);
 }

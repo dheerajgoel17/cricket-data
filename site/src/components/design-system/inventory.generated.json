@@ -66,6 +66,7 @@
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/tournament-stats.tsx",
+      "mobile/src/ui/upcoming-league.tsx",
       "mobile/src/components/tab-dock-scroll.tsx"
     ]
   },
@@ -259,6 +260,7 @@
       "mobile/src/ui/line-tabs.tsx",
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/tournament-stats.tsx",
+      "mobile/src/ui/upcoming-league.tsx",
       "mobile/src/ui/tab-fade.tsx"
     ]
   },
@@ -1690,6 +1692,19 @@
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/segmented.tsx",
+      "mobile/src/ui/team-badge.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/upcoming-league.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "UpcomingLeague"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/list.tsx",
       "mobile/src/ui/team-badge.tsx"
     ]
   },

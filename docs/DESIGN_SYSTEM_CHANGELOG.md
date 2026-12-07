@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-07 — App: UpcomingLeague (schedule-only tournaments)
+- **Path:** `mobile/src/ui/upcoming-league.tsx`; `site/packages/engine/tournament.js` (`upcomingEvents`), `mobile/src/lib/league.ts` (`upcomingLeagues`)
+- **Change:** a competition the schedule names but the match data has no event for is now a league chip (Live / Soon, up to 60 days ahead, after the featured live and due leagues) and opens a card of its scheduled fixtures instead of a season's stats; `/league/<seriesKey>` resolves it, and search lists it. Composed from the existing `ListRow`, `LeagueBadge` and token roles; no new colours or type roles.
+- **Callers:** Leagues tab, league detail, search.
+
 ### 2026-12-07 — LinePlot (app): line and fill showed nothing on Android
 - **Path:** `mobile/src/ui/line-plot.tsx`
 - **Change:** the left-to-right reveal widens a View instead of animating an SVG clip path, which stayed at zero width on Android.

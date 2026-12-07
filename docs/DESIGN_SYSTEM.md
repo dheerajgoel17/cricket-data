@@ -336,14 +336,14 @@ Full `App.tsx` route checklist:
 | --- | --- |
 | Home | FlashList / snap cards, EmptyState, skeletons, native tabs |
 | Props / Fancy tabs | FlashList, EmptyState, prop / fancy row chrome |
-| Leagues | EmptyState, league selector and tournament boards |
+| Leagues | EmptyState, league selector, tournament boards; schedule-only tournament shows its fixtures |
 | Search | EmptyState |
 | Competitions | EmptyState on search miss |
 | Player | EmptyState unknown/error/filter miss; Segmented; DataTable `bleed`; `Bleed` game log; ChoiceChip filters; PageHeader |
 | Fixture | EmptyState gone / FC / no props / grid miss; Match header; Segmented |
 | Fancy market drill-in | PageHeader only (no extra crumb); MatchFancy; EmptyState if gone |
 | Team | EmptyState unknown / market errors; DataTable `bleed`; GridFilters |
-| League | EmptyState unknown; TournamentStats; DataTable `bleed` |
+| League | EmptyState unknown; TournamentStats (or the schedule's fixtures when the data has no event yet); DataTable `bleed` |
 | Ground / Venue | EmptyState; DataTable `bleed` |
 | Info sheet | EmptyState when topic missing |
 | Next match (on player) | DataTable `bleed` books; ChoiceChip NextFilters |

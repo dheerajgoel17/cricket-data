@@ -2,8 +2,30 @@
 // A competition's page, as the site's LeaguePage works it out (site/src/pages/Markets.tsx, a React page): its matches, the format most of them were played in, its seasons, the sides'
 // records, the summary markets and the latest results. Pure over the store.
 import { MATCH_MARKETS, marketReport, selectMatches } from "@cricket/engine/markets.js";
+import { upcomingEvents } from "@cricket/engine/tournament.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { num } from "@site/lib/format";
+import { seriesName } from "@/lib/format";
+
+/** A tournament only the schedule has: a series the match data has no event for yet (see the engine's `upcomingEvents`). */
+export type UpcomingEvent = { key: string; name: string; start: string; tag: "live" | "soon" | ""; fixtures: any[] };
+
+/** One chip of the Leagues tab: an event in the data (`e`) or a schedule-only tournament (`upcoming`). */
+export type LeaguePick = { key: string; e?: number; name: string; tag: "live" | "soon" | ""; upcoming?: UpcomingEvent };
+
+/** The chips: the featured leagues in their own order, the schedule-only ones after the last that is live or due and before the finished ones. */
+export function leaguePicks(featured: { e: number; name: string; tag: "live" | "soon" | "" }[], upcoming: UpcomingEvent[]): LeaguePick[] {
+  const picks: LeaguePick[] = featured.map((x) => ({ key: `e:${x.e}`, e: x.e, name: x.name, tag: x.tag }));
+  const done = picks.findIndex((x) => !x.tag);
+  picks.splice(done < 0 ? picks.length : done, 0, ...upcoming.map((x) => ({ key: `u:${x.key}`, name: x.name, tag: x.tag, upcoming: x })));
+  return picks;
+}
+
+/** The schedule's competitions the data has no event for yet, live / nearest first. Needs only `store.events` (not the match rows). */
+export function upcomingLeagues(store: any, fixtures: any[], now = Date.now()): UpcomingEvent[] {
+  return (upcomingEvents(store, fixtures, { now }) as UpcomingEvent[])
+    .map((x) => ({ ...x, name: seriesName(x.fixtures[0] ?? { series: x.name }) }));
+}
 
 /** Competitions with at least this many matches are listed. */
 export const MIN_MATCHES = 8;

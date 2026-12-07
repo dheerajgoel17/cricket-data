@@ -49,10 +49,10 @@ export default function Search() {
       matches: games as any[],
       teams: team ? [team] : [],
       players: rz.players(t, {}, 6) as any[],
-      leagues: leaguesOf(rz, t),
+      leagues: leaguesOf(rz, store, fx.data, t),
       grounds: (rz.venues?.(t, 4) ?? []) as { idx: number; name: string }[],
     };
-  }, [query, rz, fx.data]);
+  }, [query, rz, fx.data, store]);
   const seen = useMemo(() => (store ? recents.filter((k) => k.startsWith("player:")).map((k) => Number(k.split(":")[1])).filter((i) => i >= 0 && i < store.P.id.length).slice(0, 5) : []), [recents, store]);
 
   const open = (path: string) => { Keyboard.dismiss(); push(path); };
@@ -63,7 +63,7 @@ export default function Search() {
   return (
     <PageAtmosphere style={{ paddingTop: inset.top }}>
       <View style={styles.bar}>
-        <SearchField style={styles.fieldFlex} value={text} onChangeText={setText} autoFocus placeholder="Search players, teams, matches, grounds" label="Search" />
+        <SearchField style={styles.fieldFlex} value={text} onChangeText={setText} autoFocus placeholder="Search players, teams, matches, leagues, grounds" label="Search" />
         <Press accessibilityRole="button" accessibilityLabel="Cancel search" onPress={goBack} hitSlop={hitSlopFor(52, 20)}><Text style={styles.cancel}>Cancel</Text></Press>
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={[styles.body, { paddingBottom: inset.bottom + 24 }]}>
@@ -106,7 +106,7 @@ export default function Search() {
             ) : null}
             {found.leagues.length ? (
               <Section title="Leagues">
-                {found.leagues.map((e, n) => <ListRow key={e} first={n === 0} left={<LeagueBadge name={store.events[e]} size={40} />} title={store.events[e]} onPress={() => open(`/league/${e}`)} />)}
+                {found.leagues.map((l, n) => <ListRow key={l.e != null ? `e${l.e}` : `k${l.key}`} first={n === 0} left={<LeagueBadge name={l.name} size={40} />} title={l.name} sub={l.e == null ? "Upcoming tournament" : undefined} onPress={() => open(l.e != null ? `/league/${l.e}` : `/league/${encodeURIComponent(l.key ?? "")}`)} />)}
               </Section>
             ) : null}
           </>
