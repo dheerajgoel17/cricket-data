@@ -642,3 +642,9 @@ def test_a_pro50_or_d50_match_is_one_day_even_when_washed_out():
                        ("mat-vs-mf-4th-match-oman-d20-league-2026-match-updates-AA3", "2026-11-28"))
     fam = {e.match_id.split("-")[0]: entry_family(e) for e in idx.matches}
     assert (fam["mt"], fam["ajt"]) == ("50", "50") and fam["mat"] != "50"
+
+
+def test_the_usa_youth_side_matches_its_long_name():
+    from cricket_data.crex_lookup import names_match
+    assert names_match("United States of America U19", "USA U19") and names_match("UAE U19", "United Arab Emirates U19")
+    assert not names_match("USA U19", "UAE U19")

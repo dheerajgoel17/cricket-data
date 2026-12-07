@@ -120,7 +120,9 @@ class BackfillQueue:
             # ...and not_found keys written by the old lookup were never verified: drop them so the
             # missing list re-queues those matches for a real lookup
             # a page that was not finished (upcoming / live) says nothing about the match: it is looked at again, not parked
-            not_found=[d for d in data.get("not_found", []) if isinstance(d, dict) and "not finished" not in str(d.get("reason", ""))],
+            not_found=[d for d in data.get("not_found", []) if isinstance(d, dict) and "not finished" not in str(d.get("reason", ""))
+                       and not str(d.get("reason", "")).startswith("teams 'USA U19 ")  # rejected before "USA U19" was read as the long name
+                       and " v USA U19' != " not in str(d.get("reason", ""))],
             already_in_cricsheet=data.get("already_in_cricsheet", []),
             afghanistan_enumerated_at=data.get("afghanistan_enumerated_at"),
             deferred=dict(data.get("deferred", {})),

@@ -52,11 +52,18 @@ def name_tokens(name: str) -> set[str]:
     return {t for t in norm_name(name).split() if t not in _STOP}
 
 
+def _short_nation(name: str) -> str:
+    """"united states of america u19" and "usa u19" are one side: the long spellings inside a longer name."""
+    return re.sub(r"\bunited states(?: of america)?\b", "usa", re.sub(r"\bunited arab emirates\b", "uae", name))
+
+
 def names_match(task_name: str, crex_name: str) -> bool:
     """Same team? Exact, token-subset ('Haryana' in 'Haryana Cricket Team'), or a known alias."""
     a, b = norm_name(task_name), norm_name(crex_name)
     if not a or not b:
         return False
+    if _short_nation(a) == _short_nation(b):
+        return True
     if a == b:
         return True
     ta, tb = name_tokens(task_name), name_tokens(crex_name)
