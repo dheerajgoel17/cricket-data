@@ -373,7 +373,10 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
                 pending_fours.append((m, name, subject, hint[0]))
             continue
         if (mm := TEAM_SIXES.match(name)):
-            add_ou(name, None, mm["team"], "team_total_sixes", fancy_key="team_total_sixes", scope="team")
+            if "," in mm["team"]:  # "Last, First" is a batter, never a side: kept in the catalogue only
+                add_ou(name, None, None, None)
+            else:
+                add_ou(name, None, mm["team"], "team_total_sixes", fancy_key="team_total_sixes", scope="team")
             continue
         if TOP_SCORE.match(name):
             add_ou(name, None, None, "top_score", fancy_key="top_score")

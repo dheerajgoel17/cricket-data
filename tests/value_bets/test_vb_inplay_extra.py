@@ -38,9 +38,9 @@ def test_feed_k_reads_team_totals_other_over_unders_and_picks_and_leaves_the_mat
     t1 = by[("team_runs", "Pakistan")]
     assert (t1["inn"], t1["line"], t1["over"], t1["under"], t1["book"]) == (1, 420.5, 1.84, 1.8, "BookK")
     assert (by[("team_runs", "Sri Lanka")]["inn"], by[("team_runs", "Sri Lanka")]["line"]) == (2, 250.5)
-    assert by[("ou", "Total Runs - Pakistan, Innings 1, Overs 1-45")]["line"] == 189.5
+    assert by[("ou", "Pakistan First 45 Overs Runs 1st Innings")]["line"] == 189.5
     # a suspended side leaves the line with one price, not a made-up one
-    fall = by[("ou", "Total Runs - Pakistan, Innings 1, at Fall of Wicket 4")]
+    fall = by[("ou", "Pakistan Runs at Fall of Wicket 4 1st Innings")]
     assert (fall["over"], fall["under"]) == (1.9, None)
     pl = by[("player_runs", "Saud Shakeel")]
     assert (pl["line"], pl["over"], pl["under"]) == (31.5, 1.85, 1.85)
@@ -48,6 +48,15 @@ def test_feed_k_reads_team_totals_other_over_unders_and_picks_and_leaves_the_mat
     assert nxt["outcomes"] == [{"label": "Saud Shakeel", "price": 3.0}, {"label": "Babar Azam", "price": 4.5}]
     yn = by[("pick", "Wicket - Pakistan, Innings 1, Over 42")]
     assert yn["outcomes"] == [{"label": "Yes", "price": 11.0}, {"label": "No", "price": 1.05}]
+
+
+def test_feed_k_sessions_and_side_totals_take_the_shared_names():
+    labels = ["Total Runs - Home Team", "Total Runs - Away Team, Over 7", "Total Runs - Home Team, Over 1, Delivery 2", "Total Runs - Home Team, Overs 1-12",
+              "Total Runs - Away Team at Fall of Wicket 3", "Total Runs - Home Team, Innings 2, Over 42"]
+    offers = [{"criterion": {"englishLabel": label}, "outcomes": [{"englishLabel": s, "line": 12500, "odds": 1900, "status": "OPEN"} for s in ("Over", "Under")]} for label in labels]
+    got = [(x["kind"], x.get("team") or x.get("market")) for x in ix.k_lines({"homeName": "North", "awayName": "South"}, offers, "BookK")]
+    assert got == [("team_runs", "North"), ("ou", "South Runs in Over 7"), ("ou", "North Over 1 Delivery 2 Runs"), ("ou", "North First 12 Overs Runs"),
+                   ("ou", "South Runs at Fall of Wicket 3"), ("ou", "North Runs in Over 42 2nd Innings")]
 
 
 def e_out(name, dec, status="A"):
