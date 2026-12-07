@@ -56,9 +56,9 @@ function pickRow(m: any, sides: string[] = []) {
  * Only a pick has a line under its title (its prices). `trail` is the market's line history; a row with neither a market page nor a line is `static`.
  */
 export function liveFancyRow(m: any, scored: any | null | undefined, sides: string[] = [], teams?: [string, number][], test = false) {
-  const base = scored || (m.kind === "ou" ? ouRow(m, sides, teams, test) : pickRow(m, sides));
+  const base = scored?.parity ? { ...pickRow(m, sides), ...scored, bare: false } : scored || (m.kind === "ou" ? ouRow(m, sides, teams, test) : pickRow(m, sides));
   const trail: string = marketId(m, sides);
-  return { ...base, sub: m.kind === "ou" ? undefined : liveOutcomesLine(m.outcomes), id: `live:${trail}`, trail, static: !base.key && m.kind !== "ou" };
+  return { ...base, sub: m.kind === "ou" ? undefined : scored?.sub ?? liveOutcomesLine(m.outcomes), id: `live:${trail}`, trail, static: !base.key && m.kind !== "ou" };
 }
 
 /** One live market as its own row (outside the table): the same row `liveFancyRow` gives the table. */

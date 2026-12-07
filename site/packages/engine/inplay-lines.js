@@ -83,6 +83,7 @@ export const shownLive = (l) => {
 
 const escRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const OVER_NO = /(?:\b(\d+(?:st|nd|rd|th))\s+over\b|\bover\s+(\d+)\b)/i;
+const PLAYER_STAT = / · (?:Fours|Sixes|Wickets)$/;
 const ODD_EVEN = /\bodd\s*(?:\/|or)\s*even\b/i;
 /**
  * The title of a live market the page cannot score, in one house style (the scored rows read "AND · Over 1 runs"): the side's name is dropped (its badge and the "AND ·" prefix say it), the book's
@@ -91,6 +92,7 @@ const ODD_EVEN = /\bodd\s*(?:\/|or)\s*even\b/i;
  */
 export function liveMarketTitle(market, sides = [], team = null) {
   let s = String(market || "").trim();
+  if (PLAYER_STAT.test(s)) return s; // a player's own count, already worded: his name keeps its capitals
   if (ODD_EVEN.test(s)) {
     const o = OVER_NO.exec(s);
     if (o) return `${o[1] ? `${o[1]} over` : `Over ${o[2]}`} · Odd / Even`;
@@ -486,6 +488,26 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
   // what a cache keyed on the lines file's own timestamp must also see: which live player lines there are, and the minute they were read (a row is scored again at most once a minute while a match is on)
   const sig = lines.filter((l) => l.books?.some((b) => b.live)).map((l) => `${l.pid}|${l.stat}|${lineScope(l)}|${l.line}${l.books.every((b) => !b.live || b.held) ? "|held" : ""}`).sort().join(",") + `@${Math.floor((Date.parse(inplay?.asOf) || 0) / 60000)}`;
   return { ...doc, lines, fancy, live, live_sig: sig };
+}
+
+/**
+ * The lines a player page reads: the pre-match file plus his in-play lines (`merged`, from `liveMerge`) for a stat, innings and match no pre-match line covers. A link that opened an in-play
+ * line (`asked`: its stat and line, one no pre-match line stands at and nearer the in-play one) reads that in place of the pre-match lines there. Returns `pre` itself when nothing is added.
+ */
+export function playerLines(pre, merged, pid, asked = {}) {
+  if (!pre?.lines || !merged || merged === pre) return pre;
+  const add = [], drop = new Set();
+  for (const l of merged.lines || []) {
+    if (l.pid !== pid || !l.books?.some((b) => b.live)) continue;
+    const there = pre.lines.filter((p) => p.pid === pid && p.stat === l.stat && lineScope(p) === lineScope(l) && samePair(p, { home: l.home, away: l.away, kickoff: l.start_utc }));
+    if (there.length) {
+      const want = asked.stat === l.stat ? asked.line : null;
+      if (!Number.isFinite(want) || there.some((p) => p.line === want) || there.some((p) => Math.abs(p.line - want) < Math.abs(l.line - want))) continue;
+      for (const p of there) drop.add(p);
+    }
+    add.push(l);
+  }
+  return add.length ? { ...pre, lines: [...pre.lines.filter((p) => !drop.has(p)), ...add] } : pre;
 }
 
 /** Player markets displayed as quoted when they have no scored Props row. */

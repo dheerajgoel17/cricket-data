@@ -45,6 +45,7 @@ PLAYER_OU_G = {
     9182: "batter_fours",
     3555: "bowler_wickets",
 }
+LIVE_PLAYER_STAT = {"batter_sixes": "Sixes", "batter_fours": "Fours", "bowler_wickets": "Wickets"}  # a live row reads "<player> · Fours"
 MILESTONE_G = {2316: "batter_milestone"}  # P is N in "to score N"; T-low = yes, T-high = no
 TOP_G = {
     1006: "top_batter_match",
@@ -601,7 +602,7 @@ def live_game_lines(value: dict, book: str) -> list[dict]:
                 if mt == "batter_runs":
                     out.append(_live_ou("player_runs", line, {"over": ov, "under": un}, book, player=player))
                 else:
-                    out.append(_live_ou("ou", line, {"over": ov, "under": un}, book, market=f"{mt} {player}"))
+                    out.append(_live_ou("ou", line, {"over": ov, "under": un}, book, market=f"{player} · {LIVE_PLAYER_STAT[mt]}"))
             continue
         if g in FANCY_G:
             for player, line, ov, un in _ou_pairs(outs):

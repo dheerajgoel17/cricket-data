@@ -148,7 +148,7 @@ def test_wickets_over_is_higher_selection_id_and_live_agrees():
     assert by == {"over": 5.0, "under": 1.167}
     assert fx == []
     live = feedi.live_game_lines(game(outcomes), "BookX")
-    wk = [x for x in live if x["market"].startswith("bowler_wickets")]
+    wk = [x for x in live if x["market"] == "Ella Wilson · Wickets"]
     assert wk[0]["over"] == 5.0 and wk[0]["under"] == 1.167
 
 

@@ -115,6 +115,28 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
   return withLabel(r, () => inningsRunsMarket(k)?.label ?? oversLabel(parsed.n), !!teamName, test);
 }
 
+const PARITY = /\bodd\s*(?:\/|or)\s*even\b/i, PARITY_OVER = /(?:\b(\d+)(?:st|nd|rd|th)\s+over\b|\bover\s+(\d+)\b)/i;
+/** One over's odd / even market against the side's last matches (the over tape): how often that over's runs were odd. History only, so no edge. Null when the market is not one, names no side, or there is no history. */
+export function scoreLiveParityRow({ store, m, sides, teams, fmt, gender, lastN = WINDOW }) {
+  if (!store || m?.kind !== "pick" || !PARITY.test(m.market || "")) return null;
+  const at = PARITY_OVER.exec(m.market), team = liveMarketSide(m.market, sides);
+  const entry = (teams || []).find(([name]) => team && teamKey(name) === teamKey(team));
+  if (!at || !entry) return null;
+  const ms = fancySample(store, { fmt, gender, teams, scope: entry[1], lastN });
+  if (!ms.length) return null;
+  const values = (scoreMarket(store, ms, entry[1], `over_runs_${Number(at[1] || at[2])}`, 0.5).values || []).filter(Number.isFinite);
+  if (!values.length) return null;
+  const odd = values.filter((v) => v % 2 === 1).length;
+  const price = (label) => (m.outcomes || []).find((o) => String(o.label).toLowerCase() === label)?.price ?? "–";
+  return {
+    parity: true, pick: true, team: entry[0], live: true, held: !!m.held, line: 0, side: "over", edge: null, at: null, hits: odd, played: values.length,
+    last: values.slice(-10).map((v) => ({ v, s: v % 2 === 1 ? "hit" : "miss" })), sub: `Odd ${odd} of ${values.length} · ${price("odd")} / ${price("even")}`, // short enough for a phone: odd price, then even
+  };
+}
+
+/** A live market's history row, or null when we hold no history for it: Match Fancy lists only the former. */
+export const scoreLiveRow = (args) => scoreLiveOuRow(args) ?? scoreLiveParityRow(args);
+
 /** `marketRow` for each of `keys` (market keys; "top_batter" is a list, not a line), the best edge first. `inn` 1 or 2 is that side's own innings, scored only on that turn, never mixed into the match total. */
 export function overviewRows({ store, doc, fxInfo, ms, scope, teamName, keys, ground, inn = 0, live = null }) {
   if (!ms.length || !doc) return [];

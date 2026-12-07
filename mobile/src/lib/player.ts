@@ -14,6 +14,8 @@ import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { barState, windowRates } from "@cricket/engine/windows.js";
 import { fixturesQuery, linesQuery, liveQuery } from "@/lib/queries";
+import { useLinesLive } from "@/lib/use-lines-live";
+import { playerLines } from "@cricket/engine/inplay-lines.js";
 import { useStore } from "@/lib/use-store";
 import { fixtureStart } from "@/lib/rail";
 
@@ -34,7 +36,9 @@ export function usePlayerScreen(idx: number, q: PlayerQuery) {
   const pid: string = indexed ? store.P.id[idx] : "";
   const fm: number = indexed ? store.P.fm[idx] : 0;
   const fmts = useMemo(() => FORMATS.map((f: string, i: number) => [i, f] as [number, string]).filter(([i]) => (fm >> i) & 1), [fm]);
-  const doc = lines.data;
+  // while he has a line in play the page reads it too, as the tables do (`playerLines`)
+  const merged = useLinesLive();
+  const doc: any = useMemo(() => playerLines(lines.data, merged.data, pid, { stat: q.stat, line: q.line }), [lines.data, merged.data, pid, q.stat, q.line]);
   const bookName = (doc?.lines || []).find((l: any) => l.pid === pid && l.book_name)?.book_name as string | undefined;
   // Same order as the site: book spelling → names.json → raw (never leave a hex id on screen when either exists).
   const catalogName = stats.data?.names?.[pid];

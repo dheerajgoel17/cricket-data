@@ -185,7 +185,7 @@ export async function scoreLine({ store, rz, l, byChip, fixtures, now, year, inn
   const main = b.main, inn = lineScope(l);
   const r = await runPlan(store, rz, { kind: "player_prop", stat: l.stat, line: main.line, side: "over", filters: { format: l.fmt, team_innings: inn || null, innings }, split_by: [] }, { playerIdx: idx });
   const entries = r?.ok ? r.chart?.entries || [] : [];
-  if (!entries.length && !isLiveLine(l)) return null;
+  if (!entries.length) return null; // no history, no row, in play or not
   const opp = opponentOf(b.match, l.team), venue = venueOf(b, l, fixtures);
   return rowOf({ store, l, b, idx, venue, opp, names, hist: historyOf({ entries, line: main.line, opp, venue, startUtc: b.start_utc, year }) });
 }

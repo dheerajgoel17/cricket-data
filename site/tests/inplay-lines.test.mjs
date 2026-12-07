@@ -582,9 +582,47 @@ test("live market titles share one house style and picks read in a fixed order",
   const sides = ["Baroda", "Andhra"];
   assert.equal(liveMarketTitle("Andhra Runs In Over 2 odd or even", sides, "Andhra"), "Over 2 · Odd / Even");
   assert.equal(liveMarketTitle("2nd Over, Andhra - Total Runs Odd/Even", sides, "Andhra"), "2nd over · Odd / Even");
+  assert.equal(liveMarketTitle("Saud Shakeel · Fours", sides), "Saud Shakeel · Fours"); // a player's name keeps its capitals
   assert.equal(liveMarketTitle("Andhra Total Runs", sides, "Andhra"), "Total runs");
   assert.equal(liveMarketTitle("Andhra Top Runscorer", sides, "Andhra"), "Top runscorer");
   assert.equal(liveMarketTitle("To Score Most Runs", sides), "To score most runs");
   assert.equal(liveOutcomesLine([{ label: "even", price: 1.83 }, { label: "odd", price: 1.83 }]), "Odd 1.83 · Even 1.83");
   assert.equal(liveOutcomesLine([{ label: "A", price: 34 }, { label: "B", price: 4.5 }, { label: "C", price: 9 }, { label: "D", price: 2.87 }]), "D 2.87 · B 4.5 · C 9 · +1");
+});
+
+test("a player page reads the in-play line where no pre-match line is, and where the link opened it", async () => {
+  const { playerLines } = await import("@cricket/engine/inplay-lines.js");
+  const at = "2026-12-06T04:00:00Z", of = (line, extra = {}) => ({ pid: "p1", stat: "runs", line, match: "North vs South", start_utc: at, books: [{ source: "A", over: 1.9, under: 1.9 }], ...extra });
+  const live = (line) => of(line, { home: "North", away: "South", books: [{ source: "B", over: 1.85, under: 1.85, live: true }] });
+  const none = { lines: [] }, pre = { lines: [of(40.5)] };
+  assert.deepEqual(playerLines(none, { lines: [live(63.5)] }, "p1").lines.map((l) => l.line), [63.5]);
+  assert.equal(playerLines(pre, { lines: [of(40.5), live(63.5)] }, "p1"), pre); // priced before the start: unchanged
+  assert.equal(playerLines(pre, { lines: [live(63.5)] }, "p1", { stat: "runs", line: 40.5 }), pre);
+  assert.deepEqual(playerLines(pre, { lines: [live(63.5)] }, "p1", { stat: "runs", line: 62.5 }).lines.map((l) => l.line), [63.5]); // the in-play row's link, after the line moved by one
+  assert.equal(playerLines(pre, { lines: [live(63.5)] }, "p2"), pre);
+  assert.equal(playerLines(pre, pre, "p1"), pre);
+});
+
+test("a line that moved (21.5 to 22.5) leaves nothing suspended behind; only a market no book offers is held", async () => {
+  const { holdLines, collapseLines } = await import("@cricket/engine/inplay-lines.js");
+  const at = "2026-12-07T09:00:00Z", now = Date.parse(at) + 15_000, sides = ["North", "South"];
+  const match = (lines) => [{ home: "North", away: "South", kickoff: at, lines }];
+  for (const of of [
+    (line) => ({ kind: "player_runs", player: "A Batter", line, over: 1.85, under: 1.85 }),
+    (line) => ({ kind: "ou", market: "North 6 Overs Runs", line, over: 1.85, under: 1.85 }),
+    (line) => ({ kind: "team_runs", team: "North", inn: 1, line, over: 1.85, under: 1.85 }),
+  ]) {
+    const [moved] = holdLines(match([of(21.5)]), match([of(22.5)]), at, now);
+    assert.deepEqual(collapseLines(moved.lines, sides).map((l) => [l.line, !!l.held]), [[22.5, false]]);
+    const [pulled] = holdLines(match([of(22.5)]), match([]), at, now);
+    assert.deepEqual(collapseLines(pulled.lines, sides).map((l) => [l.line, !!l.held]), [[22.5, true]]);
+  }
+});
+
+test("a live market is listed only when we hold history for it", async () => {
+  const { scoreLiveRow } = await import("@cricket/engine/fancy-edge.js");
+  const pick = (market) => ({ kind: "pick", market, outcomes: [{ label: "Odd", price: 1.85 }, { label: "Even", price: 1.85 }] });
+  for (const market of ["North 4th wicket caught", "Top runscorer", "5th Over, North - Total Runs Odd/Even"]) {
+    assert.equal(scoreLiveRow({ store: null, m: pick(market), sides: ["North", "South"], teams: [["North", 0], ["South", 1]], fmt: 0, gender: 0 }), null);
+  }
 });

@@ -1,6 +1,9 @@
 import { FilterSheet } from "@/components/app/filter-sheet";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { LineTrail } from "@/components/app/market-panel";
+import { useLinesLive } from "@/hooks/useLinesLive";
+import { InPlayBadge } from "@/components/app/live-spot";
+import { playerLines } from "@cricket/engine/inplay-lines.js";
 import { FilterButton } from "@/components/app/chip";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -152,14 +155,18 @@ function PlayerScreen({ idx }: { idx: number }) {
   useEffect(() => { pushRecentPlayer(idx); }, [idx]);
 
   const lines = useQuery(linesQuery);
+  const merged = useLinesLive();
   const pid = store.P.id[idx];
+  // while he has a line in play the page reads it too, as the tables do (`playerLines`)
+  const askedLine = q.line !== undefined && q.line !== "" ? Number(q.line) : undefined;
+  const doc: any = useMemo(() => playerLines(lines.data, merged.data, pid, { stat: q.stat, line: askedLine }), [lines.data, merged.data, pid, q.stat, askedLine]);
   // Data sometimes stores only an eight-hex id: book spelling → names.json → id (same helper as props rows / PlayerName).
-  const bookName = (lines.data?.lines || []).find((l: any) => l.pid === pid && l.book_name)?.book_name as string | undefined;
+  const bookName = (doc?.lines || []).find((l: any) => l.pid === pid && l.book_name)?.book_name as string | undefined;
   const resolved = resolvePlayerLabel(rawName, { bookName, catalogName: names?.[pid] });
   // Cold deep-link: lines may still be loading — don't put the hex id in the title/crumbs while book_name can still arrive.
   const name = isHexPlayerId(resolved) && lines.isLoading ? "Player" : resolved;
   setTitle(`${name}: stats, hit rates and form`);
-  const pricedIn = lines.data ? fmtIndex(bookFormatFor(lines.data, pid, askedStat, undefined, TEST_KEEP_MS) ?? "") : -1; // a link with no format opens where a book has a line out
+  const pricedIn = doc ? fmtIndex(bookFormatFor(doc, pid, askedStat, undefined, TEST_KEEP_MS) ?? "") : -1; // a link with no format opens where a book has a line out
   const fmtVal = Number(q.fmt ?? (fmts.some(([i]) => i === pricedIn) ? pricedIn : fmts.length ? fmts[0][0] : 0));
   const keep = keepMsFor(FORMATS[fmtVal]);
   // a fixture / Hot props link carries ?line= and often ?start= so a player priced on two games of this format (NZ ODI and a List A) opens on that match, not the sooner club one
@@ -169,7 +176,7 @@ function PlayerScreen({ idx }: { idx: number }) {
     line: Number.isFinite(preferLine as number) ? preferLine : undefined,
     stat: askedStat || undefined,
   }), [q.start, preferLine, askedStat]);
-  const pricedStats = lines.data ? bookStatsFor(lines.data, pid, FORMATS[fmtVal], undefined, keep, prefer) : [];
+  const pricedStats = doc ? bookStatsFor(doc, pid, FORMATS[fmtVal], undefined, keep, prefer) : [];
   const pricedSet = new Set(pricedStats);
   // Every prop category stays on the rail. Listed ones read at full weight; the rest are muted and open the same chart with no book line.
   const statItems: [string, ReactNode][] = STAT_OPTIONS.map(([k, label]) => [k, pricedSet.has(k) ? label : <span className="opacity-70">{label}</span>]);
@@ -178,10 +185,10 @@ function PlayerScreen({ idx }: { idx: number }) {
   // 2nd. `?scope=` is 0, 1 or 2; with none, the page opens on the combined view when the books price it, else on the first scope they do price. The switch is always shown for a
   // Test batting stat (T20 and ODI have one innings a player), so a scope no book prices still charts that innings. The sheet's "batted first / chasing" filter is another thing.
   const testBat = isMultiDay(fmtVal) && (STATS as any)[stat]?.side === "bat";
-  const priced: number[] = lines.data && testBat ? bookScopesFor(lines.data, pid, stat, FORMATS[fmtVal], undefined, keep, prefer) : [];
+  const priced: number[] = doc && testBat ? bookScopesFor(doc, pid, stat, FORMATS[fmtVal], undefined, keep, prefer) : [];
   const asked = q.scope === undefined || q.scope === "" ? null : Number(q.scope);
   const scope = !testBat ? 0 : asked != null && [0, 1, 2].includes(asked) ? asked : priced.length && !priced.includes(0) ? priced[0] : 0;
-  const book = lines.data ? bookLinesFor(lines.data, pid, stat, FORMATS[fmtVal], undefined, keep, scope, prefer) : null;
+  const book = doc ? bookLinesFor(doc, pid, stat, FORMATS[fmtVal], undefined, keep, scope, prefer) : null;
   const bookDefault = !!book && (q.line === undefined || q.line === "");
   // once a match is chosen, keep its kick-off in the URL so changing the prop category does not flip the kit to the other game
   useEffect(() => {
@@ -197,7 +204,7 @@ function PlayerScreen({ idx }: { idx: number }) {
   };
   const res = useRunPlan(plan, { playerIdx: idx }, !lines.isLoading);
   const lastGame = res.data?.ok ? res.data.chart?.entries?.at(-1) : undefined;
-  const nextMatch = useNextMatch(lines.data, pid, idx, FORMATS[fmtVal], team, lastGame, prefer);
+  const nextMatch = useNextMatch(doc, pid, idx, FORMATS[fmtVal], team, lastGame, prefer);
   // kit, crest and hero label follow the match side (India vs NZ → India; IPL → Sunrisers); profile team only when there is no match
   const side = matchSide(nextMatch?.team, team);
   const sideIx = teamIndexByName(store.teams, side, store.P.tm[idx]);
@@ -421,7 +428,12 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
     { key: "push", n: mix.push, color: "var(--amber)" }, { key: "out", n: mix.out, color: "var(--dnp)" },
   ].filter((s) => s.n > 0);
 
+  // the match the graph is of: the one his line is in play on (a batter nobody priced before the start has no other), else the one on the page
+  const inPlay = (useLinesLive().data?.lines || []).find((l: any) => l.pid === pid && l.stat === stat && l.fmt === fmt && l.books?.some((b: any) => b.live));
   const [ha, hb] = String(next?.match || "").split(/\s+vs\s+/i);
+  const quotedLive = !!book?.lines.some((l: any) => l.books.some((b: any) => b.live));
+  const [la, lb] = String(inPlay?.match || "").split(/\s+vs\s+/i);
+  const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc, live: true } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
   const liveMatch = next ? liveForFixture(live.data, { a: next.team || ha, b: next.opp || hb, start: next.start, fmt }) : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
   const lastE = entries[entries.length - 1];
@@ -459,7 +471,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
               <Metric k={book ? "Line" : "Research line"} v={`${side === "over" ? "O" : "U"} ${line}`} />
               <Metric k="Hit rate" v={<Arrow up={cur.p == null ? null : cur.p >= 0.5}>{cur.p == null ? "–" : `${Math.round(cur.p * 100)}%`}</Arrow>} />
               <Metric k="Fair price" v={cur.p ? odds(1 / cur.p) : "–"} />
-              <Metric text k="Prop" v={book ? res.statLabel : <span className="grid gap-hair"><span>{res.statLabel}</span><span className="text-callout font-label text-muted-foreground">Not listed</span></span>} />
+              <Metric text k="Prop" v={book ? (quotedLive && inPlay ? <span className="grid justify-items-start gap-hair"><span>{res.statLabel}</span><InPlayBadge held={inPlay.books.every((b: any) => !b.live || b.held)} /></span> : res.statLabel) : <span className="grid gap-hair"><span>{res.statLabel}</span><span className="text-callout font-label text-muted-foreground">Not listed</span></span>} />
             </div>
             <div className="hidden shrink-0 rounded-2xl border border-hairline bg-card px-snug py-snug sm:block">
               {mixSlices.length >= 3
@@ -545,11 +557,11 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                     ) : null}
                   </>
                 ) : (
-                  <p className="px-snug py-snug text-callout text-muted-foreground">The books price {book.main.line}, not {line}. <Button variant="link" className="h-auto p-0 text-callout" onClick={() => pickLine(book.main.line)}>Use {book.main.line}</Button></p>
+                  <p className="px-snug py-snug text-callout text-muted-foreground">{quotedLive ? "The line has moved to" : "The books price"} {book.main.line}, not {line}. <Button variant="link" className="h-auto p-0 text-callout" onClick={() => pickLine(book.main.line)}>Use {book.main.line}</Button></p>
                 )}
               </div>
             )}
-            {next?.start ? <LineTrail a={next.team || ha} b={next.opp || hb} start={next.start} live={liveMatch?.status === "live"} pick={{ player: name, stat }} className="px-gutter py-snug empty:hidden" /> : null}
+            {trail ? <LineTrail a={trail.a} b={trail.b} start={trail.start} live={trail.live ?? liveMatch?.status === "live"} pick={{ player: name, stat }} className="px-gutter py-snug empty:hidden" /> : null}
             {next ? <div className="border-t border-hairline"><MatchupRates inline {...{ next, entries, line, side }} /></div> : null}
           </div>
         </section>
