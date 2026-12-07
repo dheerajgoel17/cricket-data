@@ -633,3 +633,12 @@ def test_the_last_week_goes_to_the_back_of_the_queue():
     for d in ("2025-01-01", fresh, "2026-03-01"):
         q.add_task(T(d, "A", "B", "T20"))
     assert [t.date for t in q.pending] == ["2026-03-01", "2025-01-01", fresh]
+
+
+def test_a_pro50_or_d50_match_is_one_day_even_when_washed_out():
+    from cricket_data.crex_lookup import entry_family
+    idx = _slugs_index(("mt-vs-sr-20th-match-pro50-championship-2026-match-updates-AA1", "2026-11-28"),
+                       ("ajt-vs-sha-6th-match-emirates-d50-tournament-2024-25-match-updates-AA2", "2025-04-17"),
+                       ("mat-vs-mf-4th-match-oman-d20-league-2026-match-updates-AA3", "2026-11-28"))
+    fam = {e.match_id.split("-")[0]: entry_family(e) for e in idx.matches}
+    assert (fam["mt"], fam["ajt"]) == ("50", "50") and fam["mat"] != "50"
