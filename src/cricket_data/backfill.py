@@ -43,6 +43,9 @@ from .permanent_matches import MissingMatch, fetch_cricsheet_missing_matches
 
 Category = Literal["cricsheet_missing", "cricsheet_withheld"]
 
+# The sitemap stamps upcoming and live matches with its refresh day: nothing dated this recently is enumerated (the recent-match scraper owns those days).
+RECENT = timedelta(days=2)
+
 # Competition slugs Source A would use for the Afghanistan Premier League (none exist in its sitemap today).
 WITHHELD_COMPETITION_PATTERN = re.compile(r"afghanistan-premier-league")
 
@@ -100,7 +103,8 @@ class BackfillQueue:
             done=[d if isinstance(d, dict) else {"key": d} for d in data.get("done", [])],
             # ...and not_found keys written by the old lookup were never verified: drop them so the
             # missing list re-queues those matches for a real lookup
-            not_found=[d for d in data.get("not_found", []) if isinstance(d, dict)],
+            # a page that was not finished (upcoming / live) says nothing about the match: it is looked at again, not parked
+            not_found=[d for d in data.get("not_found", []) if isinstance(d, dict) and "not finished" not in str(d.get("reason", ""))],
             already_in_cricsheet=data.get("already_in_cricsheet", []),
             afghanistan_enumerated_at=data.get("afghanistan_enumerated_at"),
             max_retries=data.get("max_retries", 3),
@@ -270,7 +274,7 @@ def enumerate_afghanistan_matches(queue: BackfillQueue, index: CREXSitemapIndex,
             continue
         stats["seen"] += 1
         d = e.start_date
-        if d is None or d >= today:
+        if d is None or d >= today - RECENT:
             stats["skipped_unplayed"] += 1
             continue
         opp = _nation_name(side[1])
@@ -330,7 +334,7 @@ def enumerate_youth_history(queue: BackfillQueue, index: CREXSitemapIndex, today
             continue
         stats["seen"] += 1
         d = e.start_date
-        if d is None or d >= today:
+        if d is None or d >= today - RECENT:
             stats["skipped_unplayed"] += 1
             continue
         if have and e.match_id in have:
@@ -383,7 +387,7 @@ def enumerate_gaps(queue: BackfillQueue, index: CREXSitemapIndex, store, today: 
     stats = {"seen": 0, "covered": 0, "queued": 0, "bad_date": 0}
     for e in index.matches:
         d = e.start_date
-        if d is None or d >= today or (since and d < since) or (have and e.match_id in have):
+        if d is None or d >= today - RECENT or (since and d < since) or (have and e.match_id in have):
             continue
         years = season_years(e.series_name or e.match_id)
         if years and d.year > years[1] + 1:  # the sitemap stamps some old matches with the day it was refreshed: a date the page will not agree with
@@ -506,6 +510,11 @@ def process_backfill_batch(
                                    "category": task.category, "url": rel(result.entry.url)})
             if verbose:
                 print(f"  {label}: SAVED {line}")
+        elif result.status == "not_found" and "not finished" in result.reason:
+            queue._release(task)  # upcoming or live: not a miss; the sitemap stamps those with its refresh day, so they come back once dated properly
+            stats["deferred"] = stats.get("deferred", 0) + 1
+            if verbose:
+                print(f"  {label}: not finished yet, left for later")
         elif result.status == "not_found":
             queue.mark_not_found(task, result.reason, result.checked)
             stats["not_found"] += 1

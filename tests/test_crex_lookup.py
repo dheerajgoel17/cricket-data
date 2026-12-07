@@ -593,3 +593,18 @@ def test_a_gap_task_takes_its_names_from_the_page_and_keeps_its_key(index, tmp_p
     q.add_task(task)
     stats = process_backfill_batch(q, index, FakeBrowser(), store, verbose=False, sleep=lambda s: None)
     assert stats["succeeded"] == 1 and q.done[0]["key"] == "2025-12-18-HAR-JHKD"
+
+
+def test_a_page_that_is_not_finished_is_left_for_later_not_parked(index, tmp_path, monkeypatch):
+    import cricket_data.backfill as bf
+    from cricket_data.crex_lookup import LookupResult
+    monkeypatch.setattr(bf, "_lookup", lambda *a, **k: LookupResult("not_found", reason="match status is 'Live', not finished"))
+    q = BackfillQueue(batch_size=5, delay_between_requests=0)
+    q.add_task(T("2026-12-06", "England U19", "Pakistan U19", "ODI", crex_url="/cricket-live-score/x"))
+    stats = process_backfill_batch(q, index, FakeBrowser(), Store(tmp_path), verbose=False, sleep=lambda s: None)
+    assert stats["deferred"] == 1 and not q.not_found and not q.pending and not q.in_progress
+    path = tmp_path / "q.json"
+    q.not_found.append({"key": "k1", "reason": "page is 'Upcoming', not finished", "checked": []})
+    q.not_found.append({"key": "k2", "reason": "teams differ", "checked": []})
+    q.save(path)
+    assert [d["key"] for d in BackfillQueue.load(path).not_found] == ["k2"]  # an old not-finished miss is looked at again
