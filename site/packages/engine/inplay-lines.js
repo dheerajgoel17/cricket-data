@@ -541,13 +541,47 @@ function fixtureMarkets(doc, fixture) {
   return (doc?.live || []).find(same)?.markets || [];
 }
 
-/** Saved player quotes use the same row mapping as the snapshot. Keep each recorded threshold and its grade. */
+/**
+ * A saved record as the bet it opened as: its first quote (`opened`) with that number's own grade (the pipeline's; the record's when the line never moved). A line moves with the score, so the
+ * latest number says little about the bet. Until the pipeline has graded the opening number, it has no result.
+ */
+function atOpening(record) {
+  const { opened, line, over, under, outcomes, result, verdict, void: voided, at, ...who } = record;
+  if (!opened) return record;
+  const g = opened.line === line ? record : opened;
+  return {
+    ...who,
+    ...Object.fromEntries(["line", "over", "under", "outcomes", "at"].filter((k) => opened[k] !== undefined).map((k) => [k, opened[k]])),
+    ...(g.verdict != null ? { result: g.result, verdict: g.verdict } : {}),
+    ...(g.void ? { void: true } : {}),
+  };
+}
+
+const outcomeText = (x) => (x.void ? "VOID" : x.verdict == null ? "No result" : `${x.result} · ${x.verdict === "over" ? "Over" : x.verdict === "under" ? "Under" : x.verdict === "push" ? "Push" : x.verdict}`);
+
+/**
+ * A saved file's quotes, each market at the number it opened at. A market whose moves were tracked (`moves`) is one quote, its first line, carrying every line it then moved through
+ * (`subLines`, each with the time, score, price and its own result); the rest are the books' first saved quotes (`atOpening`).
+ */
+function openings(doc, sides) {
+  const tracked = new Map();
+  for (const { points, ...who } of Object.values(doc?.moves || {})) {
+    if (!points?.length) continue;
+    const { score: _score, ...first } = points[0];
+    const subLines = points.map((p) => ({ ...p, outcome: outcomeText(p), state: p.void ? "void" : p.verdict == null ? "open" : p.verdict === "push" ? "push" : "graded" }));
+    tracked.set(marketId(normalLine({ ...who, line: first.line }), sides), { ...who, ...first, subLines });
+  }
+  const rest = (doc?.lines || []).filter((l) => !tracked.has(marketId(normalLine(l), sides))).map(atOpening);
+  return [...tracked.values(), ...rest];
+}
+
+/** Saved player quotes use the same row mapping as the snapshot, each at the number it opened at. */
 export function savedPropMarkets(doc, sides) {
-  return (doc?.lines || []).flatMap((l) => {
+  return openings(doc, sides).flatMap((l) => {
     if (l.kind === "player_runs" && l.player) return [{ ...l, stat: "runs" }];
     const market = displayMarket(l);
     const player = market && propName(market, sides);
-    return player ? [{ ...market, player, stat: batterStat(market) }] : [];
+    return player ? [{ ...market, player, stat: batterStat(market), ...(l.subLines ? { subLines: l.subLines } : {}) }] : [];
   });
 }
 
@@ -556,26 +590,27 @@ const ordinal = (n) => (n === 2 ? "2nd " : n === 1 ? "1st " : "");
 const price2 = (n) => Number(n).toFixed(2);
 
 /**
- * A match's saved in-play file (`value_bets/inplay`, written and graded by the pipeline) as result rows: one per market (`marketId`), at the number last read (`at`), the books that quoted
- * that number joined. The verdict is the file's for that number; nothing is graded here. Graded rows first, then by name with numbers in order ("Over 2" before "Over 10").
+ * A match's saved in-play file (`value_bets/inplay`, written and graded by the pipeline) as result rows: one per market (`marketId`), at the number it opened at (`atOpening`), the books that
+ * opened there joined. The verdict is the file's for that number; nothing is graded here. Graded rows first, then by name with numbers in order ("Over 2" before "Over 10").
  */
 export function savedRows(doc, sides = [], scope = "all") {
   const rows = new Map();
-  for (const l of doc?.lines || []) {
+  for (const l of openings(doc, sides)) {
     const market = displayMarket(l);
     if (!market || ONE_BALL.test(String(l.market || ""))) continue; // ball-by-ball lines are not offered
     const player = l.kind === "player_runs" || !!propName(market, sides);
     if ((scope === "props" && !player) || (scope === "fancy" && player)) continue;
     const key = `${marketId(market, sides)}|${l.inn || 0}`, at = String(l.at || ""), line = l.line ?? null;
     let row = rows.get(key);
-    // another number of the same market takes the row when read later, or read with it and it is the Over one (an exchange's Yes and No are a run apart)
-    const takes = !!row && line !== row.line && (at > row.seen || (at === row.seen && l.over > 1 && !row.hasOver));
+    // another number of the same market takes the row when it opened earlier, or with it and it is the Over one (an exchange's Yes and No are a run apart)
+    const takes = !!row && line !== row.line && (at < row.seen || (at === row.seen && l.over > 1 && !row.hasOver));
     if (row && line !== row.line && !takes) continue;
     if (!row || takes) rows.set(key, (row = { key, label: savedLabel(market), team: l.team || liveMarketSide(l.market || "", sides), line, seen: at, result: null, verdict: null, void: false, quotes: [] }));
-    if (at > row.seen) row.seen = at;
+    if (at < row.seen) row.seen = at;
     if (l.over > 1) row.hasOver = true;
     if (l.verdict != null) { row.verdict = l.verdict; row.result = l.result; }
     if (l.void) row.void = true;
+    if (l.subLines?.length > 1) row.subLines = l.subLines;
     const prices = market.kind === "pick" || market.outcomes ? (market.outcomes || []).map((o) => `${o.label} ${price2(o.price)}`) : [l.over > 1 ? `O ${price2(l.over)}` : "", l.under > 1 ? `U ${price2(l.under)}` : ""];
     row.quotes.push([...prices.filter(Boolean), l.book].filter(Boolean).join(" "));
   }
@@ -584,7 +619,7 @@ export function savedRows(doc, sides = [], scope = "all") {
     .map(({ seen: _seen, hasOver: _over, ...r }) => ({
       ...r,
       state: r.void ? "void" : r.verdict == null ? "open" : r.verdict === "push" ? "push" : "graded",
-      outcome: r.void ? "VOID" : r.verdict == null ? "No result" : `${r.result} · ${r.verdict === "over" ? "Over" : r.verdict === "under" ? "Under" : r.verdict === "push" ? "Push" : r.verdict}`,
+      outcome: outcomeText(r),
       sub: [r.line != null ? `Line ${r.line}` : "", r.quotes[0], r.quotes.length > 1 ? `+${r.quotes.length - 1}` : ""].filter(Boolean).join(" · "),
     }))
     .sort((x, y) => graded(x) - graded(y) || x.label.localeCompare(y.label, undefined, { numeric: true }) || (x.line ?? 0) - (y.line ?? 0));

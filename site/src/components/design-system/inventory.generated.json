@@ -528,7 +528,8 @@
     "platform": "native",
     "route": false,
     "exports": [
-      "BookTable"
+      "BookTable",
+      "SubLines"
     ],
     "dependencies": [
       "mobile/src/ui/press.tsx",
@@ -1315,6 +1316,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/status-label.tsx",
+      "mobile/src/ui/book-table.tsx",
       "mobile/src/ui/swipe-save-row.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
@@ -1372,6 +1374,7 @@
       "SavedInplay"
     ],
     "dependencies": [
+      "mobile/src/ui/book-table.tsx",
       "mobile/src/ui/button.tsx",
       "mobile/src/ui/fancy-row.tsx",
       "mobile/src/ui/text.tsx"
@@ -1834,7 +1837,8 @@
     "platform": "web",
     "route": false,
     "exports": [
-      "BookTable"
+      "BookTable",
+      "SubLines"
     ],
     "dependencies": [
       "site/src/components/app/book-badge.tsx"
@@ -2570,6 +2574,7 @@
     ],
     "dependencies": [
       "site/src/components/ui/button.tsx",
+      "site/src/components/app/book-table.tsx",
       "site/src/components/app/fancy-lines.tsx"
     ]
   },
