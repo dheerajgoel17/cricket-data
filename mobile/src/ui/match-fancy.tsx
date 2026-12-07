@@ -15,7 +15,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fancyByLine, fancyFor, fancyHeadline } from "@cricket/engine/lines.js";
-import { BAT_FIRST_TAG, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, buildOverview, fancyFm, fancySample, firstInnsMs, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveOuRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
+import { askedSessionChip, BAT_FIRST_TAG, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, buildOverview, fancyFm, fancySample, firstInnsMs, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveOuRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
 import { fancyStanding } from "@cricket/engine/live.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { fancyShareText } from "@cricket/engine/share-text.js";
@@ -79,9 +79,10 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
   const fxSides = { a: fx.a, b: fx.b, fmt: fx.fmt };
   const liveChips = (teamName: string | null) => liveSessionChips(doc, fxSides, teamName) as [string, string][];
   const hasLive = (teamName: string | null) => (liveRows as (d: any, f: any) => any[])(doc, { a: fx.a, b: fx.b }).some((m: any) => liveOnScope(m.market, [fx.a, fx.b], teamName, null));
-  const teamScopes = teams.map(([name, i]) => [String(i), name, anyBooked(TEAM_KEYS as [string, string][], name) || liveChips(name).length > 0 || (mode === "list" && hasLive(name))] as const).filter(([, , on]) => on);
+  const asked = (mode === "detail" ? askedSessionChip(fmId, isMultiDay(fx.fmt)) : null) as [string, string] | null;
+  const teamScopes = teams.map(([name, i]) => [String(i), name, anyBooked(TEAM_KEYS as [string, string][], name) || liveChips(name).length > 0 || (mode === "list" && hasLive(name)) || (!!asked && String(i) === sc)] as const).filter(([, , on]) => on);
   // "Match" is offered when the whole match has something of its own, or no side does: a match whose only lines are a side's opens on that side, not on an empty view
-  const matchOn = anyBooked(MATCH_KEYS as [string, string][], null) || liveChips(null).length > 0 || (mode === "list" && hasLive(null));
+  const matchOn = anyBooked(MATCH_KEYS as [string, string][], null) || liveChips(null).length > 0 || (mode === "list" && hasLive(null)) || (!!asked && sc === "-1");
   const scopes = [...(matchOn || !teamScopes.length ? [["-1", "Match", true] as const] : []), ...teamScopes];
   const scope = scopes.some(([v]) => v === sc) ? Number(sc) : scopes.length ? Number(scopes[0][0]) : -1;
   const team = teams.find(([, i]) => i === scope);
@@ -92,6 +93,7 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
   const keyList = (() => {
     const base = keysFor(scope);
     for (const chip of liveChips(scope < 0 ? null : team?.[0] ?? null)) if (!base.some(([k]) => k === chip[0])) base.push(chip);
+    if (asked && String(scope) === sc && !base.some(([k]) => k === asked[0])) base.push(asked);
     return base;
   })();
   const fm = keyList.some(([k]) => k === fmId) ? fmId : peerFancyFm(fmId, keyList) || keyList[0]?.[0] || "";
