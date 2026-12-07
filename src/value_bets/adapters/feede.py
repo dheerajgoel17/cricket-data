@@ -93,6 +93,14 @@ def _sides(market: dict, names: dict[str, str]) -> dict[str, float] | None:
     return out or None
 
 
+STRETCH = re.compile(r"\bovers?\b|\bdeliver", re.I)  # "<side> Overs 0-10" or "<side> Over 3 Delivery 2" is not that side's innings total
+
+
+def is_batter(subject: str, template: str, teams: tuple) -> bool:
+    """Whether a "<subject> - Over/Under N Runs" market is a batter's runs: the book also files batters under a side's innings template, where only the two sides' own names are not one."""
+    return template == "Batsman Runs" or template.endswith("Team Innings Runs") and not any(t and subject.casefold().startswith(t.casefold()) for t in teams)
+
+
 def split_name(name: str) -> tuple[str | None, str | None]:
     a, _, b = name.partition(" v ")
     return (a.strip(), b.strip()) if b else (None, None)
@@ -124,7 +132,10 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
             else:
                 left[name] += 1
             continue
-        if multi and (mm := TEAM_RUNS.match(name)) and m.get("templateMarketName", "").endswith("Team Innings Runs"):
+        batter = RUNS.match(name)
+        if batter and not is_batter(batter["p"], m.get("templateMarketName", ""), (home, away)):
+            batter = None
+        if multi and not batter and (mm := TEAM_RUNS.match(name)) and not STRETCH.search(mm["team"]) and m.get("templateMarketName", "").endswith("Team Innings Runs"):
             px = _sides(m, {"over": "over", "under": "under"})
             if px and len(px) == 2:
                 fancy.append({"match": common["match"], "home": home, "away": away, "start_utc": start, "key": "team_total_runs", "scope": "team",
@@ -133,8 +144,7 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
             else:
                 left[name] += 1
             continue
-        mm = RUNS.match(name)
-        if mm and m.get("templateMarketName") == "Batsman Runs" and (mm["inn"] is None and not multi or mm["inn"] is not None and test):  # a Test line names its innings; a limited-overs one does not
+        if (mm := batter) and (mm["inn"] is None and not multi or mm["inn"] is not None and test):  # a Test line names its innings; a limited-overs one does not
             px, line = _sides(m, {"over": "over", "under": "under"}), float(mm["line"])
             if not px or len(px) != 2:
                 left[name] += 1

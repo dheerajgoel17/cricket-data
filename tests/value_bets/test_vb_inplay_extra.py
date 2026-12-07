@@ -79,6 +79,16 @@ def test_feed_e_reads_team_innings_player_runs_other_over_unders_and_picks_and_l
     assert by[("player_runs", "Some Player")]["line"] == 18.5
 
 
+def test_feed_e_batters_filed_under_a_side_template_are_batters_and_stretches_are_not_side_totals():
+    ou = [e_out("Over", 1.9), e_out("Under", 1.9)]
+    ev = {"name": "Auckland v Wellington", "children": [e_market(name, "Home Team Innings Runs", ou) for name in (
+        "Cam Fletcher - Over/Under 24.5 Runs 1st innings", "Max O Dowd - Over/Under 53.5 Runs", "Auckland Aces Over/Under 288.5 Runs 1st innings",
+        "Auckland Aces - Over/Under 250.5 Runs 2nd innings", "Auckland Aces Overs 0-10 Over/Under 37.5 Runs 1st innings", "Auckland Aces Over 1 Delivery 6 Over/Under 0.5 Runs")]}
+    got = [(x["kind"], x.get("player") or x.get("team") or x.get("market"), x["line"]) for x in ix.e_lines(ev, "BookE")]
+    assert got == [("player_runs", "Cam Fletcher", 24.5), ("player_runs", "Max O Dowd", 53.5), ("team_runs", "Auckland Aces", 288.5),
+                   ("team_runs", "Auckland Aces", 250.5), ("ou", "Auckland Aces Overs 0-10 Runs 1st innings", 37.5), ("ou", "Auckland Aces Over 1 Delivery 6 Runs", 0.5)]
+
+
 def test_all_matches_counts_each_source_and_a_failing_one_costs_only_itself(monkeypatch):
     monkeypatch.setattr(ix, "k_matches", lambda now, wanted=None: (_ for _ in ()).throw(RuntimeError("down")))
     monkeypatch.setattr(ix, "e_matches", lambda now, wanted=None: [{"home": "A", "away": "B", "league": "", "kickoff": None, "lines": [{"kind": "pick"}]}])

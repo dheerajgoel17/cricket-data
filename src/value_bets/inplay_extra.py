@@ -222,10 +222,10 @@ def e_lines(ev: dict, book: str) -> list[dict]:
         tpl = m.get("templateMarketName") or ""
         if px and E_LINE.search(name):
             pm, tm = E_PLAYER.match(name), E_TEAM_TOTAL.match(name)
-            if pm and tpl == "Batsman Runs":
+            if pm and feede.is_batter(pm["p"], tpl, feede.split_name(ev.get("name") or "")):
                 out.append(_ou("player_runs", float(pm["line"]), px, book, player=pm["p"]))
-            elif tm and tpl.endswith("Team Innings Runs"):
-                out.append(_ou("team_runs", float(tm["line"]), px, book, team=tm["team"], inn=INNINGS.get(tm["inn"] or "", 1)))
+            elif tm and tpl.endswith("Team Innings Runs") and not feede.STRETCH.search(tm["team"]):
+                out.append(_ou("team_runs", float(tm["line"]), px, book, team=tm["team"].removesuffix(" -"), inn=INNINGS.get(tm["inn"] or "", 1)))
             else:
                 ln = float(E_LINE.search(name)["line"])
                 out.append(_ou("ou", ln, px, book, market=E_LINE.sub("", name).strip()))

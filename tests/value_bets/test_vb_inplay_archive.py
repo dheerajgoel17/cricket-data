@@ -109,3 +109,22 @@ def test_graded_from_the_data_and_summarised(tmp_path, monkeypatch):
     assert ia.save(root, snapshot([over_line(14.5)], "2026-12-05T09:00:00Z"), SCHEDULE) == []  # a graded record never changes
     cells = ia.summarise(root)["over_runs"]
     assert cells["over"]["1.8-2.0"] == {"n": 1, "hit": 1} and cells["under"]["1.8-2.0"] == {"n": 1, "hit": 0}
+
+
+def test_lines_kept_as_side_totals_that_are_not_are_refiled(tmp_path):
+    wrong = {"book": "b1", "kind": "team_runs", "team": "A Bat -", "inn": 1, "line": 24.5, "over": 1.8, "under": 1.9}
+    stretch = {**wrong, "team": "Northland Overs 0-10", "line": 37.5}
+    path = tmp_path / "2026-12" / "x.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps({"id": "x", "lines": [
+        {**wrong, "at": "2026-12-05T05:00:00Z", "opened": {"line": 24.5, "at": "2026-12-05T05:00:00Z"}},
+        {"book": "b1", "kind": "player_runs", "player": "A Bat", "line": 30.5, "over": 1.8, "under": 1.9, "at": "2026-12-05T06:00:00Z", "opened": {"line": 30.5, "at": "2026-12-05T06:00:00Z"}},
+        {**stretch, "at": "2026-12-05T05:00:00Z", "opened": {"line": 37.5, "at": "2026-12-05T05:00:00Z"}}]}))
+    assert ia.repair(tmp_path) == 1 and ia.repair(tmp_path) == 0
+    got = {x["kind"]: x for x in json.loads(path.read_text())["lines"]}
+    assert set(got) == {"player_runs", "ou"}  # one record for the batter: the latest quote, the first opening
+    assert (got["player_runs"]["player"], got["player_runs"]["line"], got["player_runs"]["opened"]["line"]) == ("A Bat", 30.5, 24.5)
+    assert got["ou"]["market"] == "Northland Overs 0-10 Runs 1st innings" and ia.parse_market(got["ou"])["stat"] == "session"
+    ia.save(tmp_path / "live", snapshot([wrong]), SCHEDULE)
+    [saved] = (tmp_path / "live").glob("2026-12/*.json")
+    assert [(x["kind"], x["player"]) for x in json.loads(saved.read_text())["lines"]] == [("player_runs", "A Bat")]
