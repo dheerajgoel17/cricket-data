@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-07 17:00 IST
+# Cricket value bets - 2026-12-07 18:05 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 1918 prices
+- **moviodds_bet365**: ok, 1612 prices
 - **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 262 prices
-- **feedl**: ok, 573 prices, 14 events
+- **smarkets**: ok, 339 prices
 - **feedk**: ok, 126 prices, 3 events
+- **feedl**: ok, 573 prices, 17 events
 - **feede**: ok, 118 prices, 7 events
 - **feedf**: ok, 194 prices, 6 events
 - **feedj**: ok, 341 prices, 4 events
-- **feedh**: ok, 629 prices, 29 events
-- **feedi**: ok, 1785 prices, 25 events
+- **feedh**: ok, 774 prices, 47 events
+- **feedi**: ok, 1935 prices, 32 events
 
-Matches starting in next 168h: **23**, markets priced: **288**, value bets: **4** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **30**, markets priced: **320**, value bets: **4** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -29,6 +29,6 @@ Matches starting in next 168h: **23**, markets priced: **288**, value bets: **4*
 - **India vs Sri Lanka / G3555 bowler_wickets / Maheesh Theekshana over 1.5** - why: Model 36% vs market 28% for over 1.5 wkts; form 1.3 wkts/spell recency-weighted ODI (n_eff 16.6; last 5: 1, 2, 1, 1, 0), bowls in 92% of games, 8.4 overs/spell; venue unknown/unmatched (venue terms neutral); vs India: 3 spells avg 1.0. Notes: 1 market source(s) for fair price; model 0.364 vs market 0.277; assumes bet void if player doesn't bat/bowl - check book rules
 - **India vs Sri Lanka / G9182 batter_fours / Virat Kohli under 3.5** - why: Model 57% vs market 44% for under 3.5 fours; form 4.5 fours/inn recency-weighted ODI (n_eff 27.0; last 5: 0, 0, 1, 13, 0), bats in 96% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 15 inns avg 5.7. Notes: 1 market source(s) for fair price; model 0.571 vs market 0.443; assumes bet void if player doesn't bat/bowl - check book rules
 
-Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Gujarat U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand (male), Jharkhand U23 (male), Kerala U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Tamil Nadu U23 (male), Uttar Pradesh U23 (male), Uttarakhand (male), Vidarbha U23 (male)
+Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Bengal U23 (male), Gujarat U23 (male), Haryana U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand (male), Vidarbha U23 (male)
 
-Runtime 153.9s. Snapshot: `odds_20261207T113041Z.jsonl.gz`
+Runtime 170.8s. Snapshot: `odds_20261207T123504Z.jsonl.gz`
