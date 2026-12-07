@@ -25,7 +25,7 @@ from .tips_audit import MODEL as CF_MODEL
 
 INTENTS = ("entry", "exit", "green_up", "profit_shift", "chatter")
 MATCH_MARKETS = ("match_total_runs", "match_total_boundaries", "match_total_fours", "match_total_sixes", "match_total_six_hitters", "match_total_dismissals", "match_total_overs",
-                 "match_total_impact_overs", "match_total_highest_over", "match_total_bowler_runs", "match_total_bowler_dots", "match_total_pship_balls", "day_runs")  # the whole match, no team
+                 "match_total_impact_overs", "match_total_highest_over", "match_total_bowler_runs", "match_total_bowler_dots", "match_total_pship_balls")  # the whole match, no team
 PLAY_MARKETS = ("team_total_runs", "team_total_fours", "team_total_sixes", "fall_of_wicket", "session_runs", "player_stat", "match_winner", *MATCH_MARKETS)
 PLAY_STATS = ("runs", "balls", "fours", "sixes", "wickets", "catches")
 OVER_WORDS, UNDER_WORDS = {"over", "yes", "o"}, {"under", "not", "no", "u"}
@@ -68,9 +68,9 @@ PROMPT = (
     "entry = a new bet; exit = closes an earlier entry on the same side; green_up = closes by taking the opposite side; profit_shift = a new risk-free bet staked with booked profit; "
     "chatter = commentary, a plan, a result recap, a promotion, or saying he is NOT closing. Do not output prices, lines or stakes. "
     "For an entry, list every separate bet in the post under plays; for anything else plays is []. Each play copies WORDS FROM THE POST exactly, never your own numbers: "
-    'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat, match_winner, or for a whole-match line match_total_sixes, match_total_fours, match_total_boundaries, match_total_runs, match_total_overs, match_total_dismissals, match_total_pship_balls for the highest partnership in balls, or day_runs for the runs of one day of a Test, both sides), subject (the team or player as written; "" for a whole-match line), '
+    'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat, match_winner, or for a whole-match line match_total_sixes, match_total_fours, match_total_boundaries, match_total_runs, match_total_overs, match_total_dismissals, match_total_pship_balls for the highest partnership in balls), subject (the team or player as written; "" for a whole-match line), '
     'stat (runs, balls, fours, sixes, wickets, catches; for player_stat), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
-    'action (back or lay), number (the wicket number for fall_of_wicket, the overs for session_runs or the day for day_runs, else ""), quote (the words of the post that make this bet). '
+    'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
     "A line starting IMG: is the text OCR read from the image attached to the post; it can hold unrelated screen text (a phone's status bar, other markets). Use only the part that matches what the post's own words say (the market, the stake); "
     "the post's words decide the market and the stake, the IMG text can supply the line and the price. "
@@ -165,9 +165,6 @@ def play_pick(play: dict, text: str) -> dict | None:
         return {**pick, "kind": "prop", "player_name": subject, "stat": stat} if stat in PLAY_STATS else None
     if market == "fall_of_wicket":
         return {**pick, "kind": "fancy", "team": subject, "market": f"fow_{number}"} if number.isdigit() and 1 <= int(number) <= 10 and _in_text(number, text) else None
-    if market == "day_runs":  # the day must be the one the post names
-        named = {k for ln in text.splitlines() if (k := tips_parse.day_runs_key(ln.strip(" \t✅🔻•")))}
-        return {**pick, "kind": "fancy", "team": "", "market": f"day_{number}_runs"} if f"day_{number}_runs" in named else None
     if market == "session_runs":
         return {**pick, "kind": "fancy", "team": subject, "market": f"overs_{number}"} if number.isdigit() and 1 <= int(number) <= 50 and _in_text(number, text) else None
     return {**pick, "kind": "fancy", "team": subject, "market": market}
