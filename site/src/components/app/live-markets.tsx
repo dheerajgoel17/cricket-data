@@ -1,16 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { liveOuFace } from "@cricket/engine/fancy-edge.js";
-import { liveMarketSide, liveMarketTitle, liveOutcomesLine } from "@cricket/engine/inplay-lines.js";
+import { liveMarketSide, liveMarketTitle, liveOutcomesLine, marketId } from "@cricket/engine/inplay-lines.js";
 import { teamKey } from "@cricket/engine/live.js";
-import { bookName } from "@cricket/engine/lines.js";
 import { abbr } from "@/lib/format";
 import { CompactFancyItem } from "./fancy-lines";
 
 /** "AND · Over 1 runs": the side first, as the scored rows read; no prefix on a match-level market. */
 const titled = (title: string, team?: string | null) => (team ? `${abbr(team)} · ${title}` : title);
-
-/** The book's own name for the live market and the book it came from ("South Africa 50 Over Runs · bet365"), so the line can be checked against the book. */
-export const liveBookLine = (m: any) => (m?.kind === "ou" && m.market ? [m.market, m.book ? bookName(m.book) : ""].filter(Boolean).join(" · ") : undefined);
 
 /** Lean the shorter decimal (nearer evens); Over when tied — unscored fallback only. */
 function leanSide(over: number, under: number) {
@@ -41,7 +37,7 @@ function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = 
     held: !!m.held,
     line: m.line,
     overLine: m.line,
-    underLine: m.line,
+    underLine: m.underLine ?? m.line,
     over: m.over,
     under: m.under,
     side,
@@ -56,17 +52,17 @@ function pickRow(m: any, sides: string[] = []) {
 }
 
 /**
- * A live market as a row of Match Fancy's one table: the scored row (Edge + L10 from the overs tape) when there is one, else a bare row (title, book line, no empty score cells).
- * `sub` is the line under the title (the book's own name and book, or a pick's prices); a row that cannot open a market page is `static`.
+ * A live market as a row of Match Fancy's one table, laid out as a pre-match row: the scored row (Edge + L10 from the overs tape) when there is one, else a bare row (title and price).
+ * Only a pick has a line under its title (its prices). `trail` is the market's line history; a row with neither a market page nor a line is `static`.
  */
-export function liveFancyRow(m: any, scored: any | null | undefined, sides: string[] = [], teams?: [string, number][], test = false, i = 0) {
+export function liveFancyRow(m: any, scored: any | null | undefined, sides: string[] = [], teams?: [string, number][], test = false) {
   const base = scored || (m.kind === "ou" ? ouRow(m, sides, teams, test) : pickRow(m, sides));
-  const sub = m.kind === "ou" ? liveBookLine(m) : liveOutcomesLine(m.outcomes);
-  return { ...base, sub, id: `live:${i}:${m.market}:${m.line ?? ""}`, static: !base.key };
+  const trail: string = marketId(m, sides);
+  return { ...base, sub: m.kind === "ou" ? undefined : liveOutcomesLine(m.outcomes), id: `live:${trail}`, trail, static: !base.key && m.kind !== "ou" };
 }
 
 /** One live market as its own row (outside the table): the same row `liveFancyRow` gives the table. */
 export function LiveMarketRow({ m, scored, sides, teams, test, onOpen }: { m: any; scored?: any | null; sides?: string[]; teams?: [string, number][]; test?: boolean; onOpen?: (r: any) => void }) {
   const row = liveFancyRow(m, scored, sides, teams, !!test);
-  return <CompactFancyItem r={row} sub={row.sub} onOpen={onOpen && row.key ? () => onOpen(row) : undefined} />;
+  return <CompactFancyItem r={row} sub={row.sub} onOpen={onOpen && !row.static ? () => onOpen(row) : undefined} />;
 }

@@ -40,7 +40,8 @@ import { AnimatedNumber } from "./animated-number";
 import { PlayerBadge, TeamBadge } from "./badges";
 import { TeamSpot } from "./live-spot";
 import { liveFancyRow } from "./live-markets";
-import { inPlayFirst, liveRows } from "@cricket/engine/inplay-lines.js";
+import { inPlayFirst, liveRows, sessionId, totalId } from "@cricket/engine/inplay-lines.js";
+import { LineTrail } from "./market-panel";
 import { ValueBars } from "./mini-bars";
 import { FancyLines } from "./fancy-lines";
 import { Crumbs } from "./page";
@@ -104,6 +105,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const lines = useLinesLive();
   const doc = { data: given ?? lines.data, isLoading: lines.isLoading }; // the fixture page passes the book doc with the archive added when the live file has let the match go
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [graph, setGraph] = useState(""); // the in-play row with no market page whose line history is open
   useHeaderFlush(mode === "detail");
   const fxInfo = useMemo(() => ({ a: fx.a, b: fx.b, fmt: fx.fmt, startMs: fixtureStart(fx).getTime() }), [fx]);
   const booked = (k: string, teamName: string | null, inn = 0) => k !== "top_batter" && fancyLines(doc.data, fxInfo, k, teamName, inn).length > 0;
@@ -220,7 +222,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     [liveScored, scope, team, fx.a, fx.b],
   );
   // one table: the in-play-only markets first, then the scored rows (in-play ones leading), then the pre-match rows; the column header sits once above all of them
-  const tableRows = useMemo(() => shownLive.map(({ m, r }, i) => liveFancyRow(m, r, [fx.a, fx.b], teams, isMultiDay(fx.fmt), i)).concat(listRows), [shownLive, listRows, teams, fx.a, fx.b, fx.fmt]);
+  const tableRows = useMemo(() => shownLive.map(({ m, r }) => liveFancyRow(m, r, [fx.a, fx.b], teams, isMultiDay(fx.fmt))).concat(listRows), [shownLive, listRows, teams, fx.a, fx.b, fx.fmt]);
   /** Keep the meter on `at` when that line is still priced after a scope/market switch; else fall back to the bookie main. */
   const lineOn = (fmId: string, sc: number, at: number) => {
     const { key: k, inn: i } = parseFm(fmId);
@@ -278,6 +280,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     return src ? <BookBadge key={src} source={src} /> : null;
   };
   const fancyListPath = `/fixture/${fx.id}?tab=fancy`;
+  const trailAt = { a: fx.a, b: fx.b, start: fx.start || "", live: liveMatch?.status === "live" };
   const matchPath = `/fixture/${fx.id}`;
   return (
     <div className="flex min-w-0 flex-col gap-snug" {...(mode === "detail" ? { "data-flush": true } : {})}>
@@ -354,15 +357,19 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
               <FancyLines
                 rows={tableRows}
                 density="auto"
-                onOpen={(r) => open(r)}
+                onOpen={(r) => (r.trail && !r.key ? setGraph((g) => (g === r.id ? "" : r.id)) : open(r))}
                 standingOf={(r) => r.standing}
                 subOf={(r) => r.sub}
-                afterRow={(r) => <TeamSpot r={r} fx={fx} teams={teams} className="px-gutter pb-snug lg:px-0 lg:pb-0" />}
+                afterRow={(r) => <>
+                  <TeamSpot r={r} fx={fx} teams={teams} className="px-gutter pb-snug lg:px-0 lg:pb-0" />
+                  {graph === r.id ? <LineTrail {...trailAt} pick={{ id: r.trail }} title={r.label} className="px-gutter pb-snug" /> : null}
+                </>}
               />
             </section>)}
 
           {mode === "detail" && (
             <div className="flex min-w-0 flex-col gap-snug">
+              {key && key !== "top_batter" ? <LineTrail {...trailAt} pick={{ id: key === "team_total_runs" ? totalId(team?.[0] ?? "", inn) : sessionId(key, team?.[0] ?? "", inn) }} /> : null}
               <AnimatedHeight>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={`${scope}-${fm}-${win}`} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.25, ease: EASE }} className="flex min-w-0 flex-col gap-snug">

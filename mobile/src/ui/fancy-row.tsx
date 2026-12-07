@@ -67,27 +67,27 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
         <View style={styles.left}>
           <View style={styles.titleRow}>
             <Text style={styles.label} numberOfLines={2}>{r.label}</Text>
-            {r.live ? <InPlayBadge held={r.held} /> : null}
           </View>
           {subText ? <Text style={styles.sub} numberOfLines={toss ? 2 : 1}>{subText}</Text> : null}
           {toss ? (
             <View style={styles.priceRow}>
               <Text style={styles.priceLine} numberOfLines={1}>{odds(r.over)}<Text style={styles.odds}>{` ${r.default ? "Default price" : bookName(r.overBook)}`}</Text></Text>
             </View>
-          ) : mark?.state !== "void" && !r.pick ? (
+          ) : (mark?.state !== "void" && !r.pick) || r.live ? (
             <View style={styles.priceRow}>
-              <Text style={styles.priceLine} numberOfLines={1}>
+              {mark?.state !== "void" && !r.pick ? <Text style={styles.priceLine} numberOfLines={1}>
                 <Text style={{ color: under ? color.miss : color.primary }}>{lean}</Text>
                 {" "}
                 <Text>{leanLine}</Text>
                 {typeof r.innScope === "string" && r.innScope ? <Text> {r.innScope}</Text> : null}
                 {price > 1 ? <Text style={styles.odds}> {odds(price)}</Text> : null}
-              </Text>
+              </Text> : null}
+              {r.live ? <InPlayBadge held={r.held} /> : null}
               {stamp ? <ResultStamp kind={stamp} /> : null}
             </View>
           ) : null}
         </View>
-        {toss || r.outcome || r.bare || mark?.state === "void" ? <View style={styles.edge} /> : (
+        {toss || r.outcome || mark?.state === "void" ? <View style={styles.edge} /> : (
           <View style={styles.edge}>
             <Text style={styles.edgeLabel} numberOfLines={1} maxFontSizeMultiplier={1}>Edge</Text>
             <Text style={[styles.edgeValue, { color: edgeColor }]}>{r.edge == null ? "–" : `${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(0)}`}</Text>
@@ -100,7 +100,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
         ) : mark?.state === "void" ? (
           <View style={styles.statusSlot}><StatusLabel tone="void" surface="outline" /></View>
         ) : r.bare ? (
-          <View style={styles.statusSlot} />
+          <View style={styles.statusSlot}><Text style={styles.sub}>–</Text></View>
         ) : (
           <MiniBars last={r.last} line={r.line} width={72} />
         )}
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   main: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug },
   icon: { width: control, height: control, borderRadius: control / 2, alignItems: "center", justifyContent: "center", backgroundColor: color.secondary },
   left: { flex: 1, minWidth: 0, gap: space.hair },
-  // the name keeps its width and the tag ("In play line") drops to the next line when they do not fit, so the market is never cut to "25 o..."
+  // the name has the first line to itself; the "In play line" tag sits with the price, so in-play and pre-match rows are the same height
   titleRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.tight, rowGap: 2 },
   label: { ...t.bodyStrong, color: color.foreground, maxWidth: "100%", flexShrink: 1 },
   sub: { ...type.footnote, color: color["muted-foreground"] },

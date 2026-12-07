@@ -148,7 +148,7 @@ const inplayDoc = () => ({ matches: parseInplayFeed({ matches: [
 test("live player runs join the pre-match rows, while an already priced team total keeps its pre-match quote", () => {
   const out = liveMerge(prematch(), inplayDoc(), resolveRahim);
   const rahim = out.lines.filter((l) => l.pid === "p-rahim" && l.stat === "runs");
-  assert.deepEqual(rahim.map((l) => [l.line, l.books[0].over, l.books[0].under, l.books[0].live, l.books.length, l.books[0].source]), [[25.5, 1.8, 1.9, undefined, 2, "bet365"], [33.5, 1.833, 1.833, true, 1, "bet365"], [43.5, 2.6, 1.45, true, 1, "bet365"], [49.5, 2.1, null, true, 1, "bet365"]]);
+  assert.deepEqual(rahim.map((l) => [l.line, l.books[0].over, l.books[0].under, l.books[0].live, l.books.length, l.books[0].source]), [[25.5, 1.8, 1.9, undefined, 2, "bet365"], [33.5, 1.833, 1.833, true, 1, "bet365"], [49.5, 2.1, null, true, 1, "bet365"]]);
   assert.equal(rahim[0].match, "Bangladesh vs West Indies");
   assert.equal(rahim[0].start_utc, "2026-11-05T03:00:00Z");
   assert.equal(rahim[0].fmt, "Test");
@@ -180,7 +180,7 @@ test("with nothing live the data is returned as it is", () => {
   assert.equal(liveMerge(null, inplayDoc(), resolveRahim), null);
   // the resolver knows nobody: a batter the books priced before the start is still linked through those earlier lines (the same spelling), so nothing is half-linked
   const out = liveMerge(prematch(), inplayDoc(), () => null);
-  assert.deepEqual(out.lines.filter((l) => l.stat === "runs" && l.pid === "p-rahim").map((l) => l.books[0].live), [undefined, true, true, true]);
+  assert.deepEqual(out.lines.filter((l) => l.stat === "runs" && l.pid === "p-rahim").map((l) => l.books[0].live), [undefined, true, true]);
   // a batter with no earlier line and no link goes to the live rows
   assert.ok(out.live[0].markets.some((x) => x.market === "Litton Das innings runs" && x.line === 20.5));
 });
@@ -195,7 +195,7 @@ test("a fixture's other live markets, either way round, and none for another mat
   assert.deepEqual(liveRows(out, {}), []);
 });
 
-test("two books' lines for the same batter and line are one entry with both quotes, and each side's innings line is a row per book", () => {
+test("two books' lines for the same batter and line are one entry with both quotes, and a side total quoted at two lines is one market", () => {
   const doc = prematch();
   doc.lines = doc.lines.filter((l) => l.pid !== "p-rahim"); // no pre-match runs: live lines may show
   doc.fancy = doc.fancy.filter((f) => !(f.team === "Bangladesh" && f.key === "team_total_runs")); // no pre-match BD total
@@ -209,7 +209,7 @@ test("two books' lines for the same batter and line are one entry with both quot
   const r = out.lines.filter((l) => l.pid === "p-rahim" && l.stat === "runs" && l.books.some((b) => b.live));
   assert.equal(r.length, 1);
   assert.deepEqual(r[0].books.map((b) => b.source), ["bet365", "BookK"]);
-  assert.deepEqual(out.fancy.filter((f) => f.team === "Bangladesh" && f.live).map((f) => [f.source, f.line]), [["bet365", 250.5], ["BookE", 255.5]]);
+  assert.deepEqual(out.fancy.filter((f) => f.team === "Bangladesh" && f.live).map((f) => [f.source, f.line]), [["bet365", 250.5]]);
 });
 
 test("the match's 1st innings score takes the live line too while only one side has a 1st-innings line, and every live market names its book", () => {
@@ -248,7 +248,7 @@ test("a live line records where it first stood when there was no pre-match marke
 test("the merged data says which live player lines it holds and the minute, so a cache keyed on the file's timestamp is not reused", () => {
   const at = (iso) => ({ asOf: iso, matches: inplayDoc().matches });
   const a = liveMerge(prematch(), at("2026-11-09T09:30:10.000Z"), resolveRahim), b = liveMerge(prematch(), at("2026-11-09T09:30:50.000Z"), resolveRahim), c = liveMerge(prematch(), at("2026-11-09T09:31:05.000Z"), resolveRahim);
-  assert.equal(a.live_sig, "p-rahim|runs|0|33.5,p-rahim|runs|0|43.5,p-rahim|runs|0|49.5@" + Math.floor(Date.parse("2026-11-09T09:30:00Z") / 60000));
+  assert.equal(a.live_sig, "p-rahim|runs|0|33.5,p-rahim|runs|0|49.5@" + Math.floor(Date.parse("2026-11-09T09:30:00Z") / 60000));
   assert.equal(a.live_sig, b.live_sig); // the same minute: one scoring
   assert.notEqual(a.live_sig, c.live_sig); // the next minute: scored again
   assert.equal(liveMerge(prematch(), { asOf: "2026-11-09T09:30:00Z", matches: [] }, resolveRahim).live_sig, undefined); // nothing live: the plain data
@@ -527,7 +527,6 @@ test("player balls and boundaries go to Props while team markets and quoted bina
   assert.deepEqual(livePropRows(merged, fixture).map((l) => [l.player, l.stat, l.line, l.over, l.under]), [
     ["M Litheko", "balls", 74.5, 1.9, null],
     ["C Esterhuizen", "boundaries", 10.5, 2, null],
-    ["C Esterhuizen", "boundaries", 9.5, null, 2],
   ]);
   assert.deepEqual(livePropRows(merged, fixture, "balls").map((l) => l.line), [74.5]);
   assert.deepEqual(livePropRows(merged, { ...fixture, start: "2026-12-07T08:00Z" }), []);
@@ -556,7 +555,7 @@ test("linked balls faced and boundaries join the normal Props lines using this f
   ] };
   const doc = liveMerge({ lines: [earlier, current] }, { matches: [match] }, null, [fixture]);
   assert.deepEqual(doc.lines.slice(2).map((l) => [l.pid, l.stat, l.line, l.fmt]), [
-    ["correct", "balls", 66.5, "ODI"], ["correct", "boundaries", 10.5, "ODI"], ["correct", "boundaries", 9.5, "ODI"],
+    ["correct", "balls", 66.5, "ODI"], ["correct", "boundaries", 10.5, "ODI"],
   ]);
   assert.deepEqual(livePropRows(doc, fixture), []);
   assert.deepEqual(liveRows(doc, fixture).map((m) => m.market), ["South Africa A 1st wkt Pship Boundaries"]);

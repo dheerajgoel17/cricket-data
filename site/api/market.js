@@ -6,7 +6,7 @@ import { shapeSeries } from "@cricket/engine/market-series.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
 
 const UA = "cricket-props-hub-market/0.1 (server)";
-const FETCH_MS = 6000, WINDOW_MS = 12 * 3600e3, LIMIT = 6000;
+const FETCH_MS = 6000, WINDOW_MS = 12 * 3600e3, PAGE = 1000, PAGES = 12;
 const COLS = "at,fav_abbr,fav_name,back,lay,session_a,session_b,session_overs,lambi_a,lambi_b,lambi_overs,runs,wkts,overs,cur_inn";
 
 export const emptySeries = (extra = {}) => ({ asOf: null, fav: null, match: [], session: [], lambi: [], ...extra });
@@ -16,16 +16,23 @@ export function queryFor({ a, b, start }) {
   const t = Date.parse(start), pair = pairOf(a, b);
   if (!Number.isFinite(t) || !pair || pair.split("|").length !== 2) return null;
   const lo = new Date(t - WINDOW_MS).toISOString(), hi = new Date(t + WINDOW_MS).toISOString();
-  return `market_log?select=${COLS}&pair=eq.${encodeURIComponent(pair)}&kickoff=gte.${encodeURIComponent(lo)}&kickoff=lte.${encodeURIComponent(hi)}&order=at.asc&limit=${LIMIT}`;
+  return `market_log?select=${COLS}&pair=eq.${encodeURIComponent(pair)}&kickoff=gte.${encodeURIComponent(lo)}&kickoff=lte.${encodeURIComponent(hi)}&order=at.asc&limit=${PAGE}`;
 }
 
 async function readRows(query) {
   const base = String(process.env.SUPABASE_URL || "").replace(/\/+$/, ""), key = String(process.env.SUPABASE_ANON_KEY || "").trim();
   if (!base || !key) return [];
-  const r = await fetch(`${base}/rest/v1/${query}`, { headers: { apikey: key, Accept: "application/json", "User-Agent": UA }, signal: AbortSignal.timeout(FETCH_MS) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const rows = await r.json();
-  return Array.isArray(rows) ? rows : [];
+  // the database answers at most a page at a time, oldest first: read on, so a long match is charted from its first price to its latest
+  const all = [];
+  for (let page = 0; page < PAGES; page++) {
+    const r = await fetch(`${base}/rest/v1/${query}&offset=${page * PAGE}`, { headers: { apikey: key, Accept: "application/json", "User-Agent": UA }, signal: AbortSignal.timeout(FETCH_MS) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const rows = await r.json();
+    if (!Array.isArray(rows)) break;
+    all.push(...rows);
+    if (rows.length < PAGE) break;
+  }
+  return all;
 }
 
 const send = (res, status, body) => res.status(status).json(wireSync(body, process.env.DATA_WRAP_KEY));

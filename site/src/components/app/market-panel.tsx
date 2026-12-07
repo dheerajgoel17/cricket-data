@@ -2,7 +2,8 @@
 import { useMemo, useState, type PointerEvent, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "motion/react";
-import { marketQuery } from "@/lib/queries";
+import { marketQuery, trailQuery } from "@/lib/queries";
+import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
 import { favIndex as favIndexOf, sideSeries } from "@cricket/engine/market-series.js";
 import { PillGroup } from "./pill-group";
@@ -136,6 +137,18 @@ const group = (g: any, tone: [MoveSeries["tone"], MoveSeries["tone"]]): MoveSeri
   return [{ id: "low", label: "Lay", tone: tone[0], points: low }, { id: "high", label: "Back", tone: tone[1], points: high }];
 };
 
+export type TrailPick = { id?: string; player?: string; stat?: string };
+
+/** One in-play market's line since it first appeared (`/api/trail`), held up to now while the match is on. Nothing when it has no history. */
+export function LineTrail({ a, b, start, live, pick, title = "In-play line", className }: { a: string; b: string; start: string; live: boolean; pick: TrailPick; title?: string; className?: string }) {
+  const q = useQuery(trailQuery(a, b, start, live));
+  const points: Pt[] = trailPoints(q.data, pick);
+  if (!points.length) return null;
+  const last = points[points.length - 1];
+  const held = live && q.dataUpdatedAt > last.t ? [...points, { t: q.dataUpdatedAt, y: last.y }] : points;
+  return <div className={className}><MoveChart series={[{ id: "line", label: "Line", tone: "back", points: held }]} decimals={1} title={title} label={`${title} movement`} /></div>;
+}
+
 /**
  * Below the scoreboard on the fixture page: what is on offer now and two separate graphs, match odds and line movement (each session / run line by its overs). The prices are the live source's own,
  * logged when they change (`market_log`); a read at a time shows what was on offer then. Nothing when the match has no logged prices.
@@ -147,7 +160,10 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   const live = match?.status === "live";
   const q = useQuery(marketQuery(a, b, start, live));
   const data = q.data;
-  const lines = useMemo(() => [...(data?.session || []).map((g: any) => ({ id: `s${g.overs}`, name: `Session ${g.overs} ov`, g })), ...(data?.lambi || []).map((g: any) => ({ id: `l${g.overs}`, name: `Run line ${g.overs} ov`, g }))], [data]);
+  const lines = useMemo(() => {
+    const named = (list: any[], id: string, name: string) => (list || []).map((g: any) => ({ id: `${id}${g.inn}-${g.overs}`, name: `${name} ${g.overs} ov${g.inn > 1 ? ` · inn ${g.inn}` : ""}`, g }));
+    return [...named(data?.session, "s", "Session"), ...named(data?.lambi, "l", "Run line")];
+  }, [data]);
   const [pick, setPick] = useState("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;

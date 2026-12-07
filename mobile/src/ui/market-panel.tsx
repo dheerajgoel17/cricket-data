@@ -10,7 +10,8 @@ import { Text } from "@/ui/text";
 import { Segmented } from "@/ui/segmented";
 import { Chips } from "@/ui/chips";
 import { easeOutCubic } from "@/ui/curves";
-import { marketQuery } from "@/lib/queries";
+import { marketQuery, trailQuery } from "@/lib/queries";
+import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { lineSeries, oddsViews, pair, timeAt, type Series, type Tone } from "@/lib/market";
 import { areaPath, heldAt, monotonePath, snapTime, unionTimes } from "@/ui/smooth-line";
 import { cap, color, d, dStrong, figure, fs, metric, space, surface, tint, duration } from "@/ui/tokens";
@@ -136,6 +137,20 @@ function OddsGraph({ points, teams, fallback }: { points: any[]; teams: any[]; f
   );
 }
 
+export type TrailPick = { id?: string; player?: string; stat?: string };
+
+/** One in-play market's line since it first appeared (`/api/trail`), held up to now while the match is on. Nothing when it has no history. */
+export function LineTrail({ a, b, start, live, pick, title = "In-play line", style }: { a: string; b: string; start: string; live: boolean; pick: TrailPick; title?: string; style?: object }) {
+  const q = useQuery(trailQuery(a, b, start, live));
+  const series = useMemo<Series[]>(() => {
+    const points: Series["points"] = trailPoints(q.data, pick);
+    const last = points[points.length - 1];
+    if (!last) return [];
+    return [{ id: "line", label: "Line", tone: "back", points: live && q.dataUpdatedAt > last.t ? [...points, { t: q.dataUpdatedAt, y: last.y }] : points }];
+  }, [q.data, q.dataUpdatedAt, live, pick.id, pick.player, pick.stat]); // eslint-disable-line react-hooks/exhaustive-deps
+  return series.length ? <View style={style}><MoveChart series={series} decimals={1} title={title} label={`${title} movement`} /></View> : null;
+}
+
 /**
  * Under the scoreboard on the fixture page: what is on offer now, then match odds and each session / run line as step graphs (the source's own prices, logged when they change).
  * Nothing when the match has no logged prices.
@@ -146,7 +161,10 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   const start = match?.start || fx?.start || "";
   const q = useQuery(marketQuery(a, b, start, match?.status === "live"));
   const data = q.data;
-  const lines = useMemo(() => [...(data?.session || []).map((g: any) => ({ id: `s${g.overs}`, name: `Session ${g.overs} ov`, g })), ...(data?.lambi || []).map((g: any) => ({ id: `l${g.overs}`, name: `Run line ${g.overs} ov`, g }))], [data]);
+  const lines = useMemo(() => {
+    const named = (list: any[], id: string, name: string) => (list || []).map((g: any) => ({ id: `${id}${g.inn}-${g.overs}`, name: `${name} ${g.overs} ov${g.inn > 1 ? ` · inn ${g.inn}` : ""}`, g }));
+    return [...named(data?.session, "s", "Session"), ...named(data?.lambi, "l", "Run line")];
+  }, [data]);
   const [pick, setPick] = useState("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;

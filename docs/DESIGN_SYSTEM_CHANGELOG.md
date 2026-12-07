@@ -1127,3 +1127,7 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 - App: soft fade at the ends of scrolling tab / chip strips (`TabStrip`, only on a side that has more to scroll); `PlayerPortrait fade` melts the portrait bottom into the page.
 - App: removed the unmounted Steddy line and Spoiler components (a custom-licence repo and an unused cover); nothing referenced them.
+
+### 2026-12-07 · In-play rows match pre-match; line-history graph
+- **Components:** web `liveFancyRow` / `LineTrail` (`market-panel.tsx`); app `LiveMarketRow` / `LineTrail` (`ui/market-panel.tsx`).
+- **Change:** In-play fancy rows drop the book-name line and read like pre-match rows, one row per market. `LineTrail` reuses `MoveChart` for a market's line since it first appeared.

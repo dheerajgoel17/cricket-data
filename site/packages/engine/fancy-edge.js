@@ -92,23 +92,25 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
   const k = parsed.key, inn = parsed.inn, line = m.line;
   const books = [{ source: m.book || "live", over: m.over, under: m.under, live: true }];
   const run = (ln) => scoreMarket(store, ms, scope, k, ln, inn);
-  const so = m.over > 1 ? run(line).summary : null, su = m.under > 1 ? run(line).summary : null, base = so ?? su;
+  const under = m.underLine ?? line;
+  const so = m.over > 1 ? run(line).summary : null, su = m.under > 1 ? run(under).summary : null, base = so ?? su;
   if (!base || !base.n) return null;
   const po = m.over > 1 ? lineProb(books) : null, pu = m.under > 1 && lineProb(books) != null ? 1 - lineProb(books) : null;
   const eo = m.over > 1 && so ? sideEdge(so.over, so.over + so.under, po, m.over) : null;
   const eu = m.under > 1 && su ? sideEdge(su.under, su.over + su.under, pu, m.under) : null;
   const side = (eu ?? -9) > (eo ?? -9) ? "under" : "over";
-  const rep = run(line);
-  const gs = ground && ground.length >= GROUND_MIN ? scoreMarket(store, ground, scope, k, line, inn).summary : null;
+  const at_ = side === "under" ? under : line;
+  const rep = run(at_);
+  const gs = ground && ground.length >= GROUND_MIN ? scoreMarket(store, ground, scope, k, at_, inn).summary : null;
   const at = gs && gs.n >= GROUND_MIN ? { n: gs.n, over: gs.over, under: gs.under, side: gs.under > gs.over ? "under" : "over" } : null;
   const mine = side === "over" ? so : su, hits = mine ? (side === "over" ? mine.over : mine.under) : 0, played = mine ? mine.over + mine.under : 0;
   const teamName = teamEntry ? teamEntry[0] : parsed.team;
   const r = {
-    key: k, inn, scope, team: teamName, batFirst: false, line, overLine: line, underLine: line,
+    key: k, inn, scope, team: teamName, batFirst: false, line: at_, overLine: line, underLine: under,
     over: m.over > 1 ? m.over : null, under: m.under > 1 ? m.under : null, books, overBook: m.book, underBook: m.book,
     live: true, held: !!m.held, opened: null, side, edge: side === "over" ? eo : eu, hits, played,
     chance: shrunkProb(hits, played, side === "over" ? po : pu),
-    at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > line ? "hit" : v < line ? "miss" : "push" })),
+    at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > at_ ? "hit" : v < at_ ? "miss" : "push" })),
   };
   return withLabel(r, () => inningsRunsMarket(k)?.label ?? oversLabel(parsed.n), !!teamName, test);
 }
@@ -215,7 +217,7 @@ export function liveOuQuotes(doc, fixture, key, team, inn = 0) {
     if (!face || face.key !== key || (face.inn || 0) !== (inn || 0)) return [];
     if (team) { if (!face.team || teamKey(face.team) !== teamKey(team)) return []; }
     else if (face.team) return [];
-    return [{ line: m.line, over: m.over > 1 ? m.over : null, under: m.under > 1 ? m.under : null, source: m.book || "live", live: true }];
+    return (m.books || [{ source: m.book || "live", over: m.over, under: m.under }]).map((b) => ({ line: b.line ?? m.line, over: b.over > 1 ? b.over : null, under: b.under > 1 ? b.under : null, source: b.source, live: true }));
   });
 }
 

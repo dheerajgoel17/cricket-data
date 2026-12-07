@@ -35,7 +35,8 @@ import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { BookList, OverviewRow } from "@/ui/fancy-row";
 import { LiveMarketRow } from "@/ui/live-market-row";
 import { TeamSpot } from "@/ui/live-spot";
-import { inPlayFirst, liveRows } from "@cricket/engine/inplay-lines.js";
+import { inPlayFirst, liveMarketTitle, liveRows, marketId, sessionId, totalId } from "@cricket/engine/inplay-lines.js";
+import { LineTrail } from "@/ui/market-panel";
 import { LineStepper } from "@/ui/line-stepper";
 import { Working } from "@/ui/motion";
 import { PlayerAvatar } from "@/ui/player-avatar";
@@ -65,6 +66,7 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
   const insets = useSafeAreaInsets();
   const [sc, setSc] = useState(start?.sc ?? "-1"), [fmId, setFmId] = useState(start?.fm ?? ""), [win, setWin] = useState(WINDOWS.includes(Number(start?.mw)) ? Number(start?.mw) : 10), [here, setHere] = useState(start?.mv === "1"), [ml, setMl] = useState<number | undefined>(start?.ml != null && start.ml !== "" && Number.isFinite(Number(start.ml)) ? Number(start.ml) : undefined);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [graph, setGraph] = useState(""); // the in-play market with no page whose line history is open
   const [draftWin, setDraftWin] = useState(win), [draftHere, setDraftHere] = useState(here);
   const fxInfo = useMemo(() => fxInfoOf(fx), [fx]);
   const fmtIdx = FORMATS.indexOf(fmt);
@@ -204,6 +206,7 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
     choose({ fm: id });
   };
   const activeN = (win !== 10 ? 1 : 0) + (here ? 1 : 0);
+  const trailAt = { a: fx.a, b: fx.b, start: fx.start || "", live: liveMatch?.status === "live" };
 
   // how this market has gone at the ground, set against the sample on screen
   const ground = useMemo(() => {
@@ -276,9 +279,15 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
       {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
         <View style={styles.bleed}>
           {/* the in-play lines come first (docs/SITE.md, "In-play lines first"): scored in-play rows, then the in-play-only markets, then the pre-match rows */}
-          {shownLive.map(({ m, r }, i) => (
-            <LiveMarketRow key={`live-${i}-${m.market}`} m={m} scored={r} sides={[fx.a, fx.b]} teams={teams} test={isMultiDay(fx.fmt)} onOpen={openRow} separated={i > 0} />
-          ))}
+          {shownLive.map(({ m, r }, i) => {
+            const id: string = marketId(m, [fx.a, fx.b]);
+            return (
+              <View key={`live-${id}`}>
+                <LiveMarketRow m={m} scored={r} sides={[fx.a, fx.b]} teams={teams} test={isMultiDay(fx.fmt)} onOpen={openRow} onGraph={m.kind === "ou" ? () => setGraph((g) => (g === id ? "" : id)) : undefined} separated={i > 0} />
+                {graph === id ? <LineTrail {...trailAt} pick={{ id }} title={liveMarketTitle(m.market, [fx.a, fx.b])} style={styles.graph} /> : null}
+              </View>
+            );
+          })}
           {listRows.map((r: any, i: number) => (
             <Reflow key={r.id || fancyFm(r.key, r.inn || 0)}>
               <OverviewRow separated={i > 0 || shownLive.length > 0} r={r} onOpen={() => openMarket(fancyFm(r.key, r.inn || 0))} extra={r.live && r.key === "team_total_runs" ? <TeamSpot r={r} fx={fx} teams={teams} /> : undefined} />
@@ -289,6 +298,7 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
 
       {mode === "detail" ? <View style={{ gap: space.snug }}>
         {keyList.length > 1 ? <View style={styles.bleed}><Chips items={keyList} value={fm} onChange={(v) => choose({ fm: v })} /></View> : null}
+        {key && key !== "top_batter" ? <LineTrail {...trailAt} pick={{ id: key === "team_total_runs" ? totalId(team?.[0] ?? "", inn) : sessionId(key, team?.[0] ?? "", inn) }} /> : null}
         {key === "top_batter" ? <TopBatters ms={ms} scope={scope} teamName={team?.[0]} /> : rep?.n ? (
           <View style={{ gap: space.stack }}>
             <View style={styles.titleRow}>
@@ -428,6 +438,7 @@ function TopBatters({ ms, scope, teamName }: { ms: number[]; scope: number; team
 
 const styles = StyleSheet.create({
   root: { gap: rhythm.between },
+  graph: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
   h3: { ...t.bodyLabel, color: color.foreground },
   note: { ...type.footnote, color: color["muted-foreground"] },
   bleed: { marginHorizontal: -space.gutter },
