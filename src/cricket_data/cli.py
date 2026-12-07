@@ -227,7 +227,16 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
     """Ball-by-ball for Source A matches into data/balls/ (only matches that reconcile with the scorecard)."""
     import json as json_mod
 
-    from .crex_balls import TRIED, backfill_targets, collect, pick_targets, record_tries, tries_due
+    from .crex_balls import (
+        TRIED,
+        backfill_targets,
+        collect,
+        fixture_history_targets,
+        pick_targets,
+        record_tries,
+        share_slots,
+        tries_due,
+    )
     from .crex_browser import CREXBrowser
 
     store = Store(a.data_dir)
@@ -248,7 +257,10 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
     tried_path = store.root / "balls" / TRIED
     tried = json_mod.loads(tried_path.read_text(encoding="utf-8")) if tried_path.exists() else {}
     if a.provisional_days:
-        targets = pick_targets(targets, tried, datetime.utcnow(), a.limit)  # failing matches wait their turn; the rest are newest first
+        now = datetime.utcnow()
+        history = fixture_history_targets(store, base, set() if a.force else store.balls_match_ids(), now)
+        # failing matches wait their turn; the rest are newest first
+        targets = share_slots([t for t in history if tries_due(t[0], tried, now)], pick_targets(targets, tried, now), a.limit)
     elif a.limit:
         targets = targets[: a.limit]
     if a.tests:
