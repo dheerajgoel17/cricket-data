@@ -83,6 +83,7 @@ export const shownLive = (l) => {
 
 const escRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const OVER_NO = /(?:\b(\d+(?:st|nd|rd|th))\s+over\b|\bover\s+(\d+)\b)/i;
+const PLAYER_STAT = / · (?:Fours|Sixes|Wickets)$/;
 const ODD_EVEN = /\bodd\s*(?:\/|or)\s*even\b/i;
 /**
  * The title of a live market the page cannot score, in one house style (the scored rows read "AND · Over 1 runs"): the side's name is dropped (its badge and the "AND ·" prefix say it), the book's
@@ -91,6 +92,7 @@ const ODD_EVEN = /\bodd\s*(?:\/|or)\s*even\b/i;
  */
 export function liveMarketTitle(market, sides = [], team = null) {
   let s = String(market || "").trim();
+  if (PLAYER_STAT.test(s)) return s; // a player's own count, already worded: his name keeps its capitals
   if (ODD_EVEN.test(s)) {
     const o = OVER_NO.exec(s);
     if (o) return `${o[1] ? `${o[1]} over` : `Over ${o[2]}`} · Odd / Even`;

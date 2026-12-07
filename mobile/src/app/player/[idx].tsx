@@ -1,4 +1,5 @@
 import { LineTrail } from "@/ui/market-panel";
+import { useLinesLive } from "@/lib/use-lines-live";
 import { push } from "@/lib/nav";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useMemo, useRef, useState, type ComponentRef, type MutableRefObject } from "react";
@@ -223,8 +224,12 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
   const nTabs = tabItems.length;
   const swipe = Gesture.Pan().activeOffsetX([-24, 24]).failOffsetY([-14, 14]).onEnd((e) => { runOnJS(swipeTo)(workletSwipeTarget(tabIndex, nTabs, e.translationX, e.velocityX, 60, 600)); });
 
+  // the match the graph is of: the one his line is in play on (a batter nobody priced before the start has no other), else the one on the page
+  const inPlay = (useLinesLive().data?.lines || []).find((l: any) => l.pid === pid && l.stat === stat && l.fmt === fmt && l.books?.some((b: any) => b.live));
   const [ha, hb] = String(next?.match || "").split(/\s+vs\s+/i);
+  const [la, lb] = String(inPlay?.match || "").split(/\s+vs\s+/i);
   const liveMatch = next ? liveForFixture(s.live.data, { a: next.team || ha, b: next.opp || hb, start: next.start, fmt }) : null;
+  const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc!, live: true } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
   const lastE = entries[entries.length - 1];
   const settled = lastE && next && abbr(lastE.opp) === abbr(next.opp) && Math.abs(Date.parse(String(lastE.date)) - Date.parse(String(next.start).slice(0, 10))) <= 86400e3 ? lastE.value : undefined;
@@ -353,7 +358,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
               )}
             </View>
           ) : null}
-          {next?.start ? <LineTrail a={next.team || ha} b={next.opp || hb} start={next.start} live={liveMatch?.status === "live"} pick={{ player: name, stat }} style={styles.bookBand} /> : null}
+          {trail ? <LineTrail a={trail.a} b={trail.b} start={trail.start} live={trail.live ?? liveMatch?.status === "live"} pick={{ player: name, stat }} style={styles.bookBand} /> : null}
           {next ? <Accordion flush title="Matchup history" defaultOpen={false}><View style={styles.bookBand}><MatchupRates inline next={next} entries={entries} line={line} side={side} /></View></Accordion> : null}
         </View>
       </View>

@@ -1,6 +1,7 @@
 import { FilterSheet } from "@/components/app/filter-sheet";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { LineTrail } from "@/components/app/market-panel";
+import { useLinesLive } from "@/hooks/useLinesLive";
 import { FilterButton } from "@/components/app/chip";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -421,7 +422,11 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
     { key: "push", n: mix.push, color: "var(--amber)" }, { key: "out", n: mix.out, color: "var(--dnp)" },
   ].filter((s) => s.n > 0);
 
+  // the match the graph is of: the one his line is in play on (a batter nobody priced before the start has no other), else the one on the page
+  const inPlay = (useLinesLive().data?.lines || []).find((l: any) => l.pid === pid && l.stat === stat && l.fmt === fmt && l.books?.some((b: any) => b.live));
   const [ha, hb] = String(next?.match || "").split(/\s+vs\s+/i);
+  const [la, lb] = String(inPlay?.match || "").split(/\s+vs\s+/i);
+  const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc, live: true } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
   const liveMatch = next ? liveForFixture(live.data, { a: next.team || ha, b: next.opp || hb, start: next.start, fmt }) : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
   const lastE = entries[entries.length - 1];
@@ -549,7 +554,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                 )}
               </div>
             )}
-            {next?.start ? <LineTrail a={next.team || ha} b={next.opp || hb} start={next.start} live={liveMatch?.status === "live"} pick={{ player: name, stat }} className="px-gutter py-snug empty:hidden" /> : null}
+            {trail ? <LineTrail a={trail.a} b={trail.b} start={trail.start} live={trail.live ?? liveMatch?.status === "live"} pick={{ player: name, stat }} className="px-gutter py-snug empty:hidden" /> : null}
             {next ? <div className="border-t border-hairline"><MatchupRates inline {...{ next, entries, line, side }} /></div> : null}
           </div>
         </section>

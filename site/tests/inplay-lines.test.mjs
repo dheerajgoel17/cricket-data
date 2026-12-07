@@ -582,6 +582,7 @@ test("live market titles share one house style and picks read in a fixed order",
   const sides = ["Baroda", "Andhra"];
   assert.equal(liveMarketTitle("Andhra Runs In Over 2 odd or even", sides, "Andhra"), "Over 2 · Odd / Even");
   assert.equal(liveMarketTitle("2nd Over, Andhra - Total Runs Odd/Even", sides, "Andhra"), "2nd over · Odd / Even");
+  assert.equal(liveMarketTitle("Saud Shakeel · Fours", sides), "Saud Shakeel · Fours"); // a player's name keeps its capitals
   assert.equal(liveMarketTitle("Andhra Total Runs", sides, "Andhra"), "Total runs");
   assert.equal(liveMarketTitle("Andhra Top Runscorer", sides, "Andhra"), "Top runscorer");
   assert.equal(liveMarketTitle("To Score Most Runs", sides), "To score most runs");
