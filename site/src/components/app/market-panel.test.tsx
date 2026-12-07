@@ -1,14 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MoveChart, OddsGraph, OddsStrip, stepPath, valueAt } from "./market-panel";
+import { MoveChart, OddsGraph, OddsStrip } from "./market-panel";
 
 Element.prototype.scrollTo = () => {}; // jsdom has none; the chip row scrolls its active chip into view
 
 describe("market panel", () => {
-  it("draws a price as a step: it holds until the next change, then runs on to the last read", () => {
-    const d = stepPath([{ t: 0, y: 1.5 }, { t: 10, y: 1.4 }], (t) => t, (v) => v * 10, 20);
-    expect(d).toBe("M0.0 15.0H10.0V14.0H20.0");
-  });
   it("says what each line did in words for a screen reader, and stays empty without points", () => {
     render(<MoveChart label="Match odds movement" series={[{ id: "back", label: "Back", tone: "back", points: [{ t: 1, y: 1.48 }, { t: 2, y: 1.44 }] }]} />);
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement: Back 1.48 to 1.44");
@@ -37,10 +33,6 @@ describe("market panel", () => {
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, NAM back: NAM 3.00 to 5.00");
     fireEvent.click(screen.getByRole("radio", { name: "Both" }));
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, both sides back: ITA 1.48 to 1.20, NAM 3.00 to 5.00");
-  });
-  it("reads the price at any moment: a step holds until the next change", () => {
-    const pts = [{ t: 0, y: 1.5 }, { t: 10, y: 1.4 }, { t: 20, y: 1.45 }];
-    expect([valueAt(pts, -5), valueAt(pts, 0), valueAt(pts, 9), valueAt(pts, 10), valueAt(pts, 99)]).toEqual([1.5, 1.5, 1.5, 1.4, 1.45]);
   });
   it("shows the latest as the big figure and the touched moment's price while pointing", () => {
     const { container } = render(<MoveChart title="NAM · back odds" label="x" series={[{ id: "b", label: "NAM", tone: "back", points: [{ t: 0, y: 1.5 }, { t: 100, y: 1.4 }] }]} />);

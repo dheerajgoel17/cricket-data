@@ -1,4 +1,4 @@
-import { areaPath, heldAt, monotonePath, snapTime, unionTimes } from "@/ui/smooth-line";
+import { areaPath, heldAt, monotonePath, snapTime, unionTimes } from "@cricket/engine/smooth-line.js";
 
 describe("smooth-line", () => {
   test("unionTimes merges and sorts", () => {

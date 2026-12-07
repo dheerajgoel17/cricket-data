@@ -4,12 +4,9 @@ import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
 import { Text } from "@/ui/text";
 import { Ionicons } from "@expo/vector-icons";
-import { color, control, d, dStrong, duration, icon, metric, radius, space, surface, t, tint, cap } from "@/ui/tokens";
-import Svg, { Line, Polyline } from "react-native-svg";
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
-import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import { ReText } from "@/ui/count-up";
-import { pointX, pointY, scrubIndex } from "@/lib/curve";
+import { color, control, d, dStrong, icon, metric, radius, space, surface, t, tint, cap } from "@/ui/tokens";
+import Svg, { Line } from "react-native-svg";
+import { LinePlot } from "@/ui/line-plot";
 import { Chips } from "@/ui/chips";
 import { HScroll } from "@/ui/h-scroll";
 import { CHIP_SLOP } from "@/ui/platform";
@@ -203,66 +200,29 @@ export function TipsterPills({ rows, value, onChange }: { rows: TipsterAgg[]; va
   );
 }
 
-const DOT = 10, CURVE_H = 64, CURVE_PAD = 4, TIP_W = 76;
-
-/**
- * The units curve with a dashed zero line (twin of the site's `PnlCurve`); needs two settled tips. Drag a finger along it: a dot follows the nearest settled tip and a label reads the
- * running units there (UI thread, no React render per frame; a light tick as the point changes).
- */
-export function PnlCurve({ series }: { series: number[] }) {
-  const [w, setW] = useState(0);
-  const pts = useMemo(() => [0, ...series], [series]);
-  const n = pts.length;
-  const lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
+/** The units curve with a zero rail on the one line chart (`LinePlot`), twin of the site's `PnlCurve`; needs two settled tips. `at` is the settled tip read (0 = before the first). */
+export function PnlCurve({ series, at, onAt }: { series: number[]; at: number | null; onAt: (i: number | null) => void }) {
   const end = series[series.length - 1] ?? 0;
-  const tone = end >= 0 ? color.primary : color.miss;
-  const y = (v: number) => 36 - ((v - lo) / span) * 32;
-  const labels = useMemo(() => pts.map(units), [pts]);
-  const show = useSharedValue(0), dotX = useSharedValue(0), dotY = useSharedValue(0), tipX = useSharedValue(0), idx = useSharedValue(-1), text = useSharedValue("");
-  const tick = () => { void Haptics.selectionAsync(); };
-  const scrub = Gesture.Pan()
-    .enabled(w > 0 && n > 2)
-    .activeOffsetX([-6, 6])
-    .failOffsetY([-14, 14])
-    .onStart(() => { show.set(withTiming(1, { duration: duration.fast })); })
-    .onUpdate((e) => {
-      const i = scrubIndex(e.x, w, n);
-      if (i !== idx.get()) { idx.set(i); text.set(labels[i]); runOnJS(tick)(); }
-      const px = pointX(i, w, n);
-      dotX.set(px);
-      dotY.set(pointY(pts[i], lo, hi, CURVE_H, CURVE_PAD));
-      tipX.set(Math.max(0, Math.min(w - TIP_W, px - TIP_W / 2)));
-    })
-    .onFinalize(() => { idx.set(-1); show.set(withTiming(0, { duration: duration.base })); });
-  const dotStyle = useAnimatedStyle(() => ({ opacity: show.get(), transform: [{ translateX: dotX.get() - DOT / 2 }, { translateY: dotY.get() - DOT / 2 }] }));
-  const tipStyle = useAnimatedStyle(() => ({ opacity: show.get(), transform: [{ translateX: tipX.get() }] }));
+  const plot = useMemo(() => [{ id: "units", color: end >= 0 ? color.primary : color.miss, points: [0, ...series].map((y, t) => ({ t, y })) }], [series, end]);
   if (series.length < 2) return null;
-  return (
-    <GestureDetector gesture={scrub}>
-      <View style={styles.curve} onLayout={(e) => setW(Math.round(e.nativeEvent.layout.width))} accessible accessibilityRole="image" accessibilityLabel={`Units over the last ${series.length} settled tips, now ${units(end)}`}>
-        <Svg width="100%" height={CURVE_H} viewBox="0 0 100 40" preserveAspectRatio="none">
-          <Line x1="0" x2="100" y1={y(0)} y2={y(0)} stroke={color["muted-foreground"]} strokeOpacity={0.4} strokeDasharray="2 2" strokeWidth={1} vectorEffect="non-scaling-stroke" />
-          <Polyline fill="none" stroke={tone} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={pts.map((v, i) => `${(i / (pts.length - 1)) * 100},${y(v)}`).join(" ")} />
-        </Svg>
-        <Animated.View pointerEvents="none" style={[styles.dot, { backgroundColor: tone }, dotStyle]} />
-        <Animated.View pointerEvents="none" style={[styles.curveTip, tipStyle]}><ReText text={text} style={styles.curveTipText} /></Animated.View>
-      </View>
-    </GestureDetector>
-  );
+  return <LinePlot series={plot} rails={[0]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, now ${units(end)}`} />;
 }
 
 /** The head of the Tips tab (twin of the site's `TipsHero`): month sub chips, whose record it is, units as the one big figure, the curve, then Settled / W–L / Hit rate. */
 export function TipsHero({ name, sum, series, periods, period, onPeriod }: { name: string; sum: ReturnType<typeof summarize>; series: number[]; periods?: [string, string][]; period?: string; onPeriod?: (v: string) => void }) {
   const cells: [string, string][] = [["Settled", String(sum.settled)], ["W–L", `${sum.won}–${sum.lost}`], ["Hit rate", sum.hit != null ? `${Math.round(sum.hit * 100)}%` : "–"]];
+  const [at, setAt] = useState<number | null>(null);
+  const read = at != null && at <= series.length ? at : null;
+  const figure = read == null ? sum.pnl : read === 0 ? 0 : series[read - 1];
   return (
     <View style={styles.hero} accessibilityLabel={`${name} record`}>
       {periods && periods.length > 0 && onPeriod ? <View style={styles.heroChips}><Chips sub flush items={periods} value={period || "all"} onChange={onPeriod} /></View> : null}
       <View style={styles.heroHead}>
         <Text style={styles.cap} numberOfLines={1}>{name} · units</Text>
-        <Text style={[styles.heroUnits, { color: pnlColor(sum.pnl) }]} accessibilityRole="header">{units(sum.pnl)}</Text>
-        <Text style={styles.when}>Flat stakes{series.length > 1 ? ` · last ${series.length} settled` : ""}</Text>
+        <Text style={[styles.heroUnits, { color: pnlColor(figure) }]} accessibilityRole="header">{units(figure)}</Text>
+        <Text style={styles.when}>{read != null ? `After ${read} of ${series.length} settled` : `Flat stakes${series.length > 1 ? ` · last ${series.length} settled` : ""}`}</Text>
       </View>
-      {series.length > 1 ? <View style={styles.heroCurve}><PnlCurve series={series} /></View> : null}
+      {series.length > 1 ? <View style={styles.heroCurve}><PnlCurve series={series} at={read} onAt={setAt} /></View> : null}
       <View style={styles.cells}>
         {cells.map(([k, v], i) => (
           <View key={k} style={[styles.cell, i > 0 && styles.cellDivider]}>
@@ -276,10 +236,6 @@ export function TipsHero({ name, sum, series, periods, period, onPeriod }: { nam
 }
 
 const styles = StyleSheet.create({
-  curve: { height: CURVE_H },
-  dot: { position: "absolute", left: 0, top: 0, width: DOT, height: DOT, borderRadius: DOT / 2, borderWidth: 2, borderColor: color.background },
-  curveTip: { position: "absolute", left: 0, top: -space.tight, width: TIP_W, alignItems: "center", paddingVertical: 2, borderRadius: radius.control, backgroundColor: tint.hex(color.popover, 0.96), borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
-  curveTipText: { ...dStrong.footnote, color: color.foreground, textAlign: "center", width: "100%" },
   slip: { ...surface.card, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
   head: { flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.inset, paddingTop: space.inset },
   who: { flex: 1, minWidth: 0 },

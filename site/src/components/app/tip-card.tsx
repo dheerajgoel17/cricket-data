@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
@@ -8,6 +8,7 @@ import { SourceMark } from "@/components/app/source-mark";
 import { Badge } from "@/components/ui/badge";
 import { AnimatedNumber } from "./animated-number";
 import { PillGroup } from "./pill-group";
+import { LinePlot } from "./line-plot";
 import { ResultStamp } from "./result-stamp";
 import { cn } from "@/lib/utils";
 
@@ -216,27 +217,20 @@ export function pnlSeries(tips: TipRow[]): number[] {
   return tips.filter((t) => SETTLED.includes(t.status) && t.pnl_u != null).reverse().map((t) => (run += Number(t.pnl_u)));
 }
 
-/** Units curve of the settled tips shown: a line from the first tip to the latest total, with a dashed zero line. Needs two settled tips. */
-export function PnlCurve({ series, className }: { series: number[]; className?: string }) {
-  const calm = useReducedMotion();
+/** Units curve of the settled tips shown, with a zero rail, on the one line chart (`LinePlot`). Needs two settled tips. `at` is the settled tip read (0 = before the first). */
+export function PnlCurve({ series, at = null, onAt = () => {}, className }: { series: number[]; at?: number | null; onAt?: (i: number | null) => void; className?: string }) {
   if (series.length < 2) return null;
-  const pts = [0, ...series];
-  const lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
-  const x = (i: number) => (i / (pts.length - 1)) * 100;
-  const y = (v: number) => 36 - ((v - lo) / span) * 32;
   const end = series[series.length - 1];
-  const tone = end >= 0 ? "var(--primary)" : "var(--miss)";
-  return (
-    <motion.svg key={pts.length + ":" + end} viewBox="0 0 100 40" preserveAspectRatio="none" className={cn("h-16 w-full", className)} role="img" initial={calm ? false : { clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} aria-label={`Units over the last ${series.length} settled tips, now ${units(end)}`}>
-      <line x1="0" x2="100" y1={y(0)} y2={y(0)} stroke="currentColor" strokeOpacity="0.3" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
-      <polyline fill="none" stroke={tone} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={pts.map((v, i) => `${x(i)},${y(v)}`).join(" ")} />
-    </motion.svg>
-  );
+  return <LinePlot className={className} series={[{ id: "units", className: end >= 0 ? "text-primary" : "text-miss", points: [0, ...series].map((y, t) => ({ t, y })) }]}
+    rails={[0]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, now ${units(end)}`} />;
 }
 
 /** The head of the Tips page: whose record this is, the units as the one big figure, the curve under it, then Settled / W–L / Hit rate. */
 export function TipsHero({ name, sum, series, periods, period, onPeriod }: { name: string; sum: ReturnType<typeof summarize>; series: number[]; periods?: [string, string][]; period?: string; onPeriod?: (v: string) => void }) {
-  const tone = sum.pnl > 0 ? "text-primary" : sum.pnl < 0 ? "text-miss" : "";
+  const [at, setAt] = useState<number | null>(null);
+  const read = at != null && at <= series.length ? at : null;
+  const figure = read == null ? sum.pnl : read === 0 ? 0 : series[read - 1];
+  const tone = figure > 0 ? "text-primary" : figure < 0 ? "text-miss" : "";
   const cells: [string, ReactNode][] = [
     ["Settled", <AnimatedNumber key="s" value={sum.settled} format={(n) => String(Math.round(n))} />],
     ["W–L", <span key="wl"><AnimatedNumber value={sum.won} format={(n) => String(Math.round(n))} />–<AnimatedNumber value={sum.lost} format={(n) => String(Math.round(n))} /></span>],
@@ -253,10 +247,11 @@ export function TipsHero({ name, sum, series, periods, period, onPeriod }: { nam
       ) : null}
       <header className="flex flex-col gap-hair px-inset pt-inset">
         <p className="label-cap truncate text-caption font-copy text-muted-foreground">{name} · units</p>
-        <AnimatedNumber className={cn("num-cond text-display font-emphasis", tone)} value={sum.pnl} format={units} />
-        <p className="text-footnote text-muted-foreground">Flat stakes{series.length > 1 ? ` · last ${series.length} settled` : ""}</p>
+        {read == null ? <AnimatedNumber className={cn("num-cond text-display font-emphasis", tone)} value={sum.pnl} format={units} />
+          : <span className={cn("num-cond text-display font-emphasis", tone)}>{units(figure)}</span>}
+        <p className="text-footnote text-muted-foreground">{read != null ? `After ${read} of ${series.length} settled` : `Flat stakes${series.length > 1 ? ` · last ${series.length} settled` : ""}`}</p>
       </header>
-      {series.length > 1 ? <PnlCurve series={series} className="px-inset pt-snug" /> : null}
+      {series.length > 1 ? <PnlCurve series={series} at={read} onAt={setAt} className="px-inset pt-snug" /> : null}
       <dl className="mt-snug grid grid-cols-3 divide-x divide-hairline border-t border-hairline py-snug">
         {cells.map(([k, v]) => (
           <div key={k} className="flex min-w-0 flex-col gap-hair px-inset">
