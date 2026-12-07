@@ -83,5 +83,10 @@
   "edge": 0.0726,
   "start_utc": "2026-12-08T14:30:00Z",
   "alerted_at": "2026-12-07T01:33:21.144545+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-07|batter_sixes||Towhid Hridoy under 0.5|0.5|under": {
+  "edge": 0.1165,
+  "start_utc": "2026-12-07T11:30:00Z",
+  "alerted_at": "2026-12-07T02:33:33.968124+00:00"
  }
 }
