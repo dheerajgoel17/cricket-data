@@ -53,5 +53,15 @@
   "edge": 0.0508,
   "start_utc": "2026-12-13T08:30:00Z",
   "alerted_at": "2026-12-07T11:33:14.149259+00:00"
+ },
+ "female|Pakistan|West Indies|2026-12-08|batter_runs||Hayley Matthews under 28.5|28.5|under": {
+  "edge": 0.0512,
+  "start_utc": "2026-12-08T22:30:00Z",
+  "alerted_at": "2026-12-07T13:33:57.748359+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_sixes||Rohit Gurunath Sharma under 0.5|0.5|under": {
+  "edge": 0.0917,
+  "start_utc": "2026-12-13T08:30:00Z",
+  "alerted_at": "2026-12-07T13:33:57.748359+00:00"
  }
 }
