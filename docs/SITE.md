@@ -206,8 +206,8 @@ Where the lines come from: `/api/inplay` (~15 s, asked only while a match is on)
 
 ### In-play results
 
-A fixture's kept in-play lines (`value_bets/inplay/<month>/<id>.json`, docs/VALUE_BETS.md "Saved in-play lines") are listed under Match Fancy, web and app, once the match has no live lines: one row per market and
-line with the books that quoted it and the file's result ("11 · Over", VOID, or "No result"). Graded rows come first. The grade is the pipeline's (`savedRows` only formats it). A match with no pre-match lines still opens
+A fixture's kept in-play lines (`value_bets/inplay/<month>/<id>.json`, docs/VALUE_BETS.md "Saved in-play lines") are listed under Match Fancy, web and app, once the match has no live lines: one row per market,
+at the number last read, with the books that quoted that number and the file's result for it (a batter's saved lines on Props follow the same rule; the file keeps every record) ("11 · Over", VOID, or "No result"). Graded rows come first. The grade is the pipeline's (`savedRows` only formats it). A match with no pre-match lines still opens
 from its link through this file.
 
 ## UI structure: reuse first

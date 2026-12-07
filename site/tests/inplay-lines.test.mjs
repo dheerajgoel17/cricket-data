@@ -536,7 +536,8 @@ test("player balls and boundaries go to Props while team markets and quoted bina
     assert.deepEqual(row.outcomes, [{ label: "Yes", price: 1.4 }, { label: "No", price: 2.667 }]);
   }
   const sides = [fixture.a, fixture.b];
-  assert.equal(savedRows({ lines }, sides, "props").length, 3);
+  // the exchange's Yes 10.5 and No 9.5 are one market, as in play
+  assert.deepEqual(savedRows({ lines }, sides, "props").map((r) => r.line), [10.5, 74.5]); // C Esterhuizen, M Litheko
   assert.equal(savedRows({ lines }, sides, "fancy").length, 3);
   assert.equal(savedRows({ lines }, sides, "fancy").filter((r) => /Caught$/.test(r.label)).length, 2);
   assert.ok(savedRows({ lines }).every((r) => !/Dismissal Method/i.test(r.label)));
