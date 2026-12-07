@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-07T22:35:47Z",
+ "generated_at_utc": "2026-12-07T23:35:13Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -93,9 +93,9 @@
    "hits": 17,
    "played": 20,
    "window": 20,
-   "chance": 0.7315,
-   "edge": 0.368,
-   "edge_pct": 36.8,
+   "chance": 0.7324,
+   "edge": 0.3696,
+   "edge_pct": 37,
    "bat_first": false
   },
   {
@@ -113,12 +113,12 @@
    "line": 0.5,
    "best_odds": 2.14,
    "best_source": "Dafabet",
-   "hits": 24,
-   "played": 39,
+   "hits": 25,
+   "played": 40,
    "window": 20,
-   "chance": 0.578,
-   "edge": 0.237,
-   "edge_pct": 23.7,
+   "chance": 0.5865,
+   "edge": 0.2551,
+   "edge_pct": 25.5,
    "bat_first": false
   },
   {
