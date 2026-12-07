@@ -85,6 +85,12 @@ def test_live_markets_take_the_names_the_engine_reads():
     assert feedl.live_lines(markets, "Test Book", teams)[1]["kind"] == "ou"
 
 
+def test_an_over_written_without_its_ordinal_is_that_over_not_a_side_total():
+    markets = [mkt("1st Innings, 61 Over, Lions - Total Runs", "x", [("Over ", 1.8, 3.5), ("Under ", 1.9, 3.5)], base=3.5)]
+    [got] = feedl.live_lines(markets, "Test Book", ("Lions", "Dolphins"))
+    assert (got["kind"], got["market"]) == ("ou", "Lions Runs in Over 61 1st Innings")
+
+
 def test_live_listing_reads_the_books_integer_live_flag(monkeypatch):
     for k, v in (("FEEDL_WS", "wss://swarm.feedl.invalid/"), ("FEEDL_SITE", "1"), ("FEEDL_NAME", "SwarmDemo")):
         monkeypatch.setenv(k, v)

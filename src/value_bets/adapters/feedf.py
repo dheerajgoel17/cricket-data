@@ -40,6 +40,7 @@ TZ_HEADER = "Asia/Calcutta"
 TOTAL = re.compile(r"^1st innings - (?P<last>[^,]+), (?P<first>.+?) total$")
 TO_SCORE = re.compile(r"^1st innings - (?P<last>[^,]+), (?P<first>.+?) to score (?P<n>\d+)$")
 PERFORMANCE = re.compile(r"^(?P<name>.+?) total player performance$")  # "Brook, Harry" or, for some players, "Samantha Bates"
+PLAYER_HITS = re.compile(r"^1st innings - (?P<last>[^,]+), (?P<first>.+?) total (?P<what>fours|sixes)$")  # read before TEAM_TOTAL: a batter, not a side
 TEAM_TOTAL = re.compile(r"^1st innings - (?P<team>.+?) total (?P<what>fours|sixes)$")
 MATCH_TOTAL = {"Total fours": "match_fours", "Total sixes": "match_sixes"}
 TEAM_KEY = {"fours": "team_total_fours", "sixes": "team_total_sixes"}
@@ -95,6 +96,7 @@ def session(yes_line, yes_rate, no_line, no_rate) -> tuple[tuple[float, float] |
 LIVE_OVERS = re.compile(r"^(\d+) Over Runs? (.+)$", re.I)
 LIVE_SINGLE_OVER = re.compile(r"^(?:Only (\d+)|(\d+)(?:st|nd|rd|th)) Over Runs? (.+)$", re.I)
 LIVE_FALL = re.compile(r"^(?:Fall Of )?(\d+)(?:st|nd|rd|th) Wkt(?: Runs?)? (.+)$", re.I)
+LIVE_INNINGS = re.compile(r"^(?P<team>.+?) (?P<inn>1st|2nd) Inn(?:ings?)? Runs?$", re.I)
 LIVE_PLAYER = re.compile(r"^([A-Za-z][A-Za-z.' -]*?) Runs?$", re.I)
 ONE_BALL = re.compile(r"\b(?:deliver(?:y|ies)|(?:\d+(?:st|nd|rd|th)|next) ball|ball \d+|\d+\.\d+ ball|lucky|digit)\b", re.I)  # over before the snapshot reaches the page; "lucky number" and "last digit" are draws, not cricket
 
@@ -152,7 +154,11 @@ def live_session(name, sides, book, over, under):
         kind, detail = "player_runs", {"player": player[1]}
     elif name:
         team = ""
-        kind, detail = "ou", {"market": side_market(name, sides)}
+        market = side_market(name, sides)
+        if (match := LIVE_INNINGS.match(market)) and match["team"] in sides:  # a side's innings total, not a session
+            kind, detail = "team_runs", {"team": match["team"], "inn": int(match["inn"][0])}
+        else:
+            kind, detail = "ou", {"market": market}
     else:
         return []
     if kind == "ou" and team is None:  # a run session whose side cannot be told is not guessed
@@ -258,6 +264,15 @@ def parse_premium(markets: list[dict], ev: dict, fetched_at: str) -> tuple[list[
             for side, price in p[1].items():
                 rows.append(row(**common, market_type="batter_runs", market_raw=name, group_key=f"{gk}:{line}", selection=f"{player} {side} {line}", player=player,
                                 line=line, side=side, back=price, inn_hint=1))  # the name says "1st innings": the pipeline uses it when the match turns out to be multi-day
+        elif (mm := PLAYER_HITS.match(name)):
+            p = _pair(m)
+            if not p:
+                left[name] += 1
+                continue
+            player, line = person(mm["last"], mm["first"]), p[0]
+            for side, price in p[1].items():
+                rows.append(row(**common, market_type=f"batter_{mm['what']}", market_raw=name, group_key=f"{gk}:{line}", selection=f"{player} {side} {line}", player=player,
+                                line=line, side=side, back=price, inn_hint=1))
         elif (mm := PERFORMANCE.match(name)):
             p = _pair(m)
             if not p:

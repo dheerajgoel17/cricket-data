@@ -242,13 +242,13 @@ def parse_markets(markets: list[dict], common: dict) -> tuple[list[dict], list[d
                 key = "match_fours"
             elif mtype in ("TotalMatchSixes",) or name == "Total Sixes":
                 key = "match_sixes"
-            elif mtype in ("Team1TotalMatchFours", "Team2TotalMatchFours") or re.search(r" Total Fours$", name):
+            elif mtype in ("Team1TotalMatchFours", "Team2TotalMatchFours") or re.search(r" Total Fours$", name) and name.startswith((home, away)):
                 team = home if "Team1" in mtype or name.startswith(home) else away
                 key = "team_total_fours"
-            elif mtype in ("Team1TotalMatchSixes", "Team2TotalMatchSixes") or re.search(r" Total Sixes$", name):
+            elif mtype in ("Team1TotalMatchSixes", "Team2TotalMatchSixes") or re.search(r" Total Sixes$", name) and name.startswith((home, away)):
                 team = home if "Team1" in mtype or name.startswith(home) else away
                 key = "team_total_sixes"
-            elif mtype in ("Team11stOverTotalRuns", "Team21stOverTotalRuns") or re.search(r" 1st Over Total Runs$", name):
+            elif mtype in ("Team11stOverTotalRuns", "Team21stOverTotalRuns") or re.search(r" 1st Over Total Runs$", name) and name.startswith((home, away)):
                 team = home if "Team1" in mtype or name.startswith(home) else away
                 key = "overs_1"
             elif name == "1st Over Total Runs" or mtype == "1stOverTotalRuns":
@@ -308,7 +308,7 @@ class Swarm:
 
 LIVE_BATTER = re.compile(r"^(?P<p>.+?) Total Runs 2[- ]Way$", re.I)
 LIVE_SIDE_TOTAL = re.compile(r"^(?P<team>.+?) Total Runs$", re.I)
-LIVE_OVER = re.compile(r"^(?:(?P<inn>1st|2nd) Innings, )?(?P<n>\d+)(?:st|nd|rd|th) Over, (?P<team>.+?) - Total Runs$|^(?P<team2>.+?) (?P<n2>\d+)(?:st|nd|rd|th) Over Total Runs$", re.I)
+LIVE_OVER = re.compile(r"^(?:(?P<inn>1st|2nd) Innings, )?(?P<n>\d+)(?:st|nd|rd|th)? Over, (?P<team>.+?) - Total Runs$|^(?P<team2>.+?) (?P<n2>\d+)(?:st|nd|rd|th) Over Total Runs$", re.I)
 
 
 def _live_ou(name: str, line: float, prices: dict, book: str, teams: tuple, limited: bool) -> dict:

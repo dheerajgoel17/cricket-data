@@ -28,6 +28,7 @@ from cricket_site.parse import MULTI_DAY_FMTS
 from cricket_site.sides import find_scheduled, match_gender, same_pair
 
 from . import archive, config
+from .adapters.feede import STRETCH
 from .tips_settle import _fancy_value, _player, _scorecard
 from .util import parse_ts
 
@@ -73,6 +74,47 @@ def line_key(line: dict) -> str:
     """One record per book and market: the line value and prices are what it says, not what it is. A book that quotes each side at its own line keeps two records."""
     sides = "" if (line.get("over") is None) == (line.get("under") is None) else "over" if line.get("under") is None else "under"
     return "|".join([*(str(line.get(k) or "").strip().lower() for k in ("book", "kind", "player", "team", "inn", "market")), sides])
+
+
+def normal_line(line: dict) -> dict:
+    """A line filed as a side total that is not one, as what it is (the engine's ``normalLine``): "<batter> -" is his runs, "<side> Overs 0-10" or a single delivery is its own market."""
+    if line.get("kind") != "team_runs":
+        return line
+    team, rest = str(line.get("team") or ""), {k: v for k, v in line.items() if k not in ("kind", "team", "inn")}
+    if team.endswith(" -"):
+        return {**rest, "kind": "player_runs", "player": team[:-2].strip()}
+    if STRETCH.search(team):
+        return {**rest, "kind": "ou", "market": f"{team} Runs {'2nd' if line.get('inn') == 2 else '1st'} innings"}
+    return line
+
+
+def merge_records(records: list[dict]) -> dict[str, dict]:
+    """``{line_key: record}``; two records of one market keep the graded or latest quote and the earliest ``opened``."""
+    out: dict[str, dict] = {}
+    for record in map(normal_line, records):
+        key = line_key(record)
+        if other := out.get(key):
+            first = min((x["opened"] for x in (other, record) if x.get("opened")), key=lambda q: str(q.get("at")), default=None)
+            record = max(other, record, key=lambda x: ("verdict" in x or bool(x.get("void")), str(x.get("at"))))
+            record = {**record, "opened": first} if first else record
+        out[key] = record
+    return out
+
+
+def repair(root: Path) -> int:
+    """Refile saved records that were kept as side totals. Returns how many files changed."""
+    changed = 0
+    for path in sorted(root.glob("*/*.json")):
+        doc = _load(path)
+        moves = doc.get("moves") or {}
+        if any(normal_line(x) is not x for x in [*doc["lines"], *moves.values()]):
+            have = merge_records(doc["lines"])
+            out = {**doc, "lines": [have[k] for k in sorted(have)]}
+            if moves:
+                out["moves"] = {k: normal_line(v) for k, v in moves.items()}
+            _write(path, out)
+            changed += 1
+    return changed
 
 
 def _quote(line: dict) -> dict:
@@ -151,10 +193,10 @@ def save(root: Path, body: dict, schedule: list[dict]) -> list[str]:
         fid = archive.fixture_id(fx["start"], fx["a"], fx["b"])
         path = root / fx["start"][:7] / f"{fid}.json"
         doc = _load(path) or {"id": fid, **fx, "league": match.get("league") or "", "lines": []}
-        have = {line_key(x): x for x in doc["lines"]}
+        have = merge_records(doc["lines"])
         changed = False
         listed = defaultdict(list)
-        for line in match["lines"]:
+        for line in map(normal_line, match["lines"]):
             listed[line_key(line)].append(line)
         for line in map(_main, listed.values()):
             at = line.get("heldAt") if line.get("held") else body["asOf"]
@@ -188,7 +230,7 @@ def file_moves(root: Path, trails: list[dict], schedule: list[dict]) -> int:
             continue
         new = 0
         for key, market in (body.get("markets") or {}).items():
-            kept = doc.get("moves", {}).get(key) or {**{k: market[k] for k in ("kind", "player", "team", "inn", "market") if market.get(k) not in (None, "")}, "points": []}
+            kept = normal_line(doc.get("moves", {}).get(key) or {**{k: market[k] for k in ("kind", "player", "team", "inn", "market") if market.get(k) not in (None, "")}, "points": []})
             have = {p["at"] for p in kept["points"]}
             for point in market.get("points") or []:
                 t, line, over, under, score, book = [*point, None, None, None, None][:6]
@@ -402,6 +444,7 @@ def main(argv: list[str] | None = None) -> int:
     root, data = Path(args.root), Path(args.data)
     body = json.loads(Path(args.snapshot).read_text()) if args.snapshot else read_snapshot()
     schedule = read_schedule(data / "fixtures" / "upcoming.csv")
+    repair(root)
     saved = save(root, body, schedule) if body else []
     now = datetime.now(timezone.utc)
     moves = file_moves(root, [] if args.snapshot else read_trails(now), schedule)

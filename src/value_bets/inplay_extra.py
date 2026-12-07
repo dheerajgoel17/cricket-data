@@ -32,6 +32,7 @@ SKIP_MARKET = re.compile(r"^(match odds|match winner|draw no bet|double chance|t
 OVER_UNDER = re.compile(r"^(?P<side>over|under)\s*(?P<line>\d+(?:\.\d+)?)?$", re.I)
 K_TEAM_TOTAL = re.compile(r"^Total Runs - (?P<side>Home|Away) Team, Innings (?P<inn>\d)$")
 K_SIDE = re.compile(r"\b(Home|Away) Team\b")
+K_RUNS = re.compile(r"^Total Runs - (?P<side>Home|Away) Team(?:, Innings (?P<inn>[12]))?(?:,? (?P<what>Over \d+(?:, Delivery \d+)?|Overs 1-\d+|at Fall of Wicket \d+))?$")
 E_TEAM_TOTAL = re.compile(r"^(?P<team>.+?) Over/Under (?P<line>\d+(?:\.\d+)?) Runs(?: (?P<inn>1st|2nd|3rd|4th) innings)?$")
 E_PLAYER = re.compile(r"^(?P<p>.+?) - Over/Under (?P<line>\d+(?:\.\d+)?) Runs(?: (?P<inn>1st|2nd) innings)?$")
 E_LINE = re.compile(r"\s*\bOver/Under (?P<line>\d+(?:\.\d+)?)\b")
@@ -127,6 +128,19 @@ def _pick(market: str, outcomes: list[tuple[str, float]], book: str) -> dict | N
 
 
 # ----------------------------------------------------------------------------------------------------------------------------------- Feed K
+def _k_session(m: re.Match, team: str) -> str:
+    """A session in the words the engine and the grader read: one over, one ball, the first N overs or the runs at a wicket."""
+    what, inn = m["what"], f" {'1st' if m['inn'] == '1' else '2nd'} Innings" if m["inn"] else ""
+    nums = re.findall(r"\d+", what)
+    if what.startswith("Overs"):
+        name = f"First {nums[1]} Overs Runs"
+    elif what.startswith("at Fall"):
+        name = f"Runs at Fall of Wicket {nums[0]}"
+    else:
+        name = f"Over {nums[0]} Delivery {nums[1]} Runs" if len(nums) == 2 else f"Runs in Over {nums[0]}"
+    return f"{team} {name}{inn}"
+
+
 def k_lines(ev: dict, offers: list[dict], book: str) -> list[dict]:
     """The in-play lines of one started Feed K event from its bet offers."""
     home, away = ev.get("homeName") or "", ev.get("awayName") or ""
@@ -153,12 +167,18 @@ def k_lines(ev: dict, offers: list[dict], book: str) -> list[dict]:
             line = ln
             sides[m["side"].lower()] = p
         if sides and line is not None:
-            tt = K_TEAM_TOTAL.match(label)
+            tt, runs = K_TEAM_TOTAL.match(label), K_RUNS.match(label)
             player = next((o.get("participant") for o, _ in outs if o.get("participant")), None)
             if tt:
                 out.append(_ou("team_runs", line, sides, book, team=home if tt["side"] == "Home" else away, inn=int(tt["inn"])))
             elif player and "total runs" in label.lower():
                 out.append(_ou("player_runs", line, sides, book, player=player))
+            elif runs and not player:
+                team = home if runs["side"] == "Home" else away
+                if runs["what"]:
+                    out.append(_ou("ou", line, sides, book, market=_k_session(runs, team)))
+                else:  # no innings named: a limited-overs side total (a Test's carries ", Innings N")
+                    out.append(_ou("team_runs", line, sides, book, team=team, inn=1))
             else:
                 name = K_SIDE.sub(lambda m: home if m.group(1) == "Home" else away, label)
                 out.append(_ou("ou", line, sides, book, market=f"{name} - {player}" if player else name))
@@ -222,10 +242,10 @@ def e_lines(ev: dict, book: str) -> list[dict]:
         tpl = m.get("templateMarketName") or ""
         if px and E_LINE.search(name):
             pm, tm = E_PLAYER.match(name), E_TEAM_TOTAL.match(name)
-            if pm and tpl == "Batsman Runs":
+            if pm and feede.is_batter(pm["p"], tpl, feede.split_name(ev.get("name") or "")):
                 out.append(_ou("player_runs", float(pm["line"]), px, book, player=pm["p"]))
-            elif tm and tpl.endswith("Team Innings Runs"):
-                out.append(_ou("team_runs", float(tm["line"]), px, book, team=tm["team"], inn=INNINGS.get(tm["inn"] or "", 1)))
+            elif tm and tpl.endswith("Team Innings Runs") and not feede.STRETCH.search(tm["team"]):
+                out.append(_ou("team_runs", float(tm["line"]), px, book, team=tm["team"].removesuffix(" -"), inn=INNINGS.get(tm["inn"] or "", 1)))
             else:
                 ln = float(E_LINE.search(name)["line"])
                 out.append(_ou("ou", ln, px, book, market=E_LINE.sub("", name).strip()))

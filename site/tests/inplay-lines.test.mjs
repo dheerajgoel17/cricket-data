@@ -628,6 +628,18 @@ test("a live market is listed only when we hold history for it", async () => {
   }
 });
 
+test("a batter held as a side total is read back as his runs, not kept beside the corrected line", async () => {
+  const { holdLines, collapseLines } = await import("@cricket/engine/inplay-lines.js");
+  const at = "2026-12-07T09:00:00Z", now = Date.parse(at) + 15_000;
+  const match = (lines) => [{ home: "North", away: "South", kickoff: at, lines }];
+  const wrong = { kind: "team_runs", team: "A Batter -", inn: 1, line: 24.5, over: 1.85, under: 1.85, book: "BookA" };
+  const [pulled] = holdLines(match([wrong]), match([]), at, now);
+  assert.deepEqual(pulled.lines.map((l) => [l.kind, l.player, l.team, !!l.held]), [["player_runs", "A Batter", undefined, true]]);
+  const [offered] = holdLines(match([wrong]), match([{ kind: "player_runs", player: "A Batter", line: 25.5, over: 1.85, under: 1.85, book: "BookA" }]), at, now);
+  assert.deepEqual(offered.lines.map((l) => [l.kind, l.line]), [["player_runs", 25.5]]);
+  assert.equal(collapseLines([wrong], ["North", "South"])[0].kind, "player_runs");
+});
+
 import { savedPropMarkets } from "@cricket/engine/inplay-lines.js";
 
 test("a saved line that moved with the score is judged at the number it opened at, with that number's grade", () => {

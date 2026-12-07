@@ -262,3 +262,13 @@ def test_live_session_keeps_other_markets_under_their_own_names():
     assert names("Huzaifa Ahsan Boundaries") == ["Huzaifa Ahsan Boundaries"]
     for left_out in ("Match Odds", "1st Inning 30 Over Last Digit", "Next Ball Run", "Lucky Number"):
         assert names(left_out) == [], left_out
+
+
+def test_a_premium_batters_fours_are_his_and_a_live_innings_total_is_a_side_total():
+    ou = [{"name": "over 2.5", "odd": 1.9, "active": True}, {"name": "under 2.5", "odd": 1.8, "active": True}]
+    mk = {"marketName": "1st innings - Brits, Tiaan total fours", "marketStatus": "Active", "marketId": 5, "uofOutComeOdds": ou}
+    rows, fancy, _ = feedf.parse_premium([mk], {"id": 1, "home": "Titans", "away": "Lions", "common": {}}, "2026-12-07T00:00:00Z")
+    assert [(r["player"], r["market_type"], r["side"], r["inn_hint"]) for r in rows] == [("Tiaan Brits", "batter_fours", "over", 1), ("Tiaan Brits", "batter_fours", "under", 1)] and fancy == []
+    for name in ("1st Innings Run DOL", "Dolphins 1st Inning Runs"):
+        got = feedf.live_session(name, ("Dolphins", "Lions"), "B", (256.5, 2.0), (254.5, 2.0))
+        assert [(x["kind"], x["team"], x["inn"], x["line"]) for x in got] == [("team_runs", "Dolphins", 1, 256.5), ("team_runs", "Dolphins", 1, 254.5)], name

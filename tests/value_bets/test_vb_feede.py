@@ -166,3 +166,13 @@ def test_an_unusable_team_innings_total_is_left_out():
     ev["children"][3]["market"]["children"][1]["outcome"]["outcomeStatusCode"] = "S"
     _, fx, left = feede.parse_event(ev, "feede_a", STAMP)
     assert [x["team"] for x in fx] == ["West Indies"] and left["Bangladesh Over/Under 363.5 Runs 1st innings"] == 1
+
+
+def test_a_batter_filed_under_a_side_template_is_a_player_line_and_a_stretch_is_not_a_side_total():
+    ev = innings_event()
+    ou = lambda line: [(f"Over - ({line})", 1.83), (f"Under - ({line})", 1.83)]  # noqa: E731
+    ev["children"] = [market(name, "Home Team Innings Runs", ou(line)) for name, line in (
+        ("Mominul Haque - Over/Under 44.5 Runs 1st innings", 44.5), ("Bangladesh Overs 0-10 Over/Under 21.5 Runs 1st innings", 21.5),
+        ("Bangladesh Over 1 Delivery 6 Over/Under 0.5 Runs 1st innings", 0.5))]
+    rows, fx, _ = feede.parse_event(ev, "feede_a", STAMP)
+    assert [(r["player"], r["side"], r["line"], r["inn"]) for r in rows] == [("Mominul Haque", "over", 44.5, 1), ("Mominul Haque", "under", 44.5, 1)] and fx == []

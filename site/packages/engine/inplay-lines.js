@@ -290,8 +290,12 @@ function openedOf(entries) {
   return best ? { line: best.line, over: best.over, under: best.under } : null;
 }
 
-/** A "side total" whose side is a stretch of overs ("<team> Overs 0-45") is a session, not the innings total. */
-const normalLine = (l) => (l.kind === "team_runs" && /\bovers?\b/i.test(l.team || "") ? { ...l, kind: "ou", team: undefined, inn: undefined, market: `${l.team} Runs ${l.inn === 2 ? "2nd" : "1st"} innings` } : l);
+/** A "side total" whose side ends in a dash is a batter's runs; one whose side is a stretch of overs ("<team> Overs 0-45") is a session. Lines saved that way are still read back. */
+const normalLine = (l) => {
+  if (l.kind !== "team_runs") return l;
+  if (/\s-$/.test(l.team || "")) return { ...l, kind: "player_runs", player: l.team.slice(0, -2).trim(), team: undefined, inn: undefined };
+  return /\bovers?\b/i.test(l.team || "") ? { ...l, kind: "ou", team: undefined, inn: undefined, market: `${l.team} Runs ${l.inn === 2 ? "2nd" : "1st"} innings` } : l;
+};
 
 /** A session's identity from its parts: the market key (`overs_6`, `fall_runs_2`), the side and, only for a second turn, the innings. */
 export const sessionId = (key, team, inn) => `session|${key}|${core(team)}|${inn === 2 ? 2 : 0}`;
@@ -665,7 +669,7 @@ export function holdLines(prev, next, prevAt, nowMs = Date.now()) {
   const offered = out.map((m) => new Set(m.lines.map(keyOf)));
   for (const m of prev || []) {
     const i = out.findIndex((x) => samePair(x, m, x.kickoff));
-    const kept = (m.lines || []).filter((l) => !(i >= 0 && offered[i]?.has(keyOf(l)))).map((l) => (l.held ? l : { ...l, held: true, heldAt: prevAt }))
+    const kept = (m.lines || []).map(normalLine).filter((l) => !(i >= 0 && offered[i]?.has(keyOf(l)))).map((l) => (l.held ? l : { ...l, held: true, heldAt: prevAt }))
       .filter((l) => nowMs - Date.parse(l.heldAt) <= HOLD_MS);
     if (!kept.length) continue;
     if (i >= 0) out[i].lines.push(...kept);
