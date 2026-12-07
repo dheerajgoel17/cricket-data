@@ -619,7 +619,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MarketPanel"
-          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay, the session and run line with their overs, as the source writes them) and two separate step graphs (MoveChart): match odds (OddsGraph: a side A / side B / Both switch of back odds, the other side worked out from the favourite's lay) and line movement. A price holds until the next change; nothing is smoothed or invented."
+          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay, the session and run line with their overs, as the source writes them) and two separate line graphs (MoveChart, drawn by LinePlot): match odds (OddsGraph: a side A / side B / Both switch of back odds, the other side worked out from the favourite's lay) and line movement. A price holds until the next change; nothing is smoothed or invented."
           source="components/app/market-panel.tsx"
           canvasClassName="items-stretch bg-background"
         >
@@ -699,7 +699,7 @@ export function DesignSystemPage() {
             <TipCard tip={{ id: "sample-add", source: "telegram", tipster_key: "sample_tg", tipster_name: "Sample TG", posted_at: "2026-11-29T11:00:00Z", kind: "fancy", side: "over", line: 0.5, market: "match_draw", odds: 8.6, action: "back", units: 1, status: "position_entry", match_key: "IND vs AUS" }} />
           </div>
         </PreviewFrame>
-        <PreviewFrame title="PnlCurve" description="Cumulative units across the settled tips shown, dashed zero line; green when up, red when down." source="components/app/tip-card.tsx">
+        <PreviewFrame title="PnlCurve" description="Cumulative units across the settled tips shown, zero rail; green when up, red when down. Drawn by LinePlot (components/app/line-plot.tsx), the one line chart: smooth line, gradient fill, ringed dot on touch." source="components/app/tip-card.tsx">
           <div className="w-full max-w-lg px-gutter"><PnlCurve series={[1, 0, 2.5, 2, 4, 3.2, 5.1]} /></div>
         </PreviewFrame>
         <PreviewFrame title="TipsHero" description="Head of the Tips page: whose record it is, units as the one big figure, the curve, then Settled / W–L / Hit rate. Tipsters are chosen with PillGroup chips whose labels are TipsterLabel." source="components/app/tip-card.tsx" canvasClassName="items-stretch bg-background">

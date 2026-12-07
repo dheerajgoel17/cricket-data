@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState, type PointerEvent, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { motion, useReducedMotion } from "motion/react";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
 import { favIndex as favIndexOf, sideSeries } from "@cricket/engine/market-series.js";
+import { heldAt } from "@cricket/engine/smooth-line.js";
+import { LinePlot } from "./line-plot";
 import { PillGroup } from "./pill-group";
 
 type Pt = { t: number; y: number };
@@ -13,67 +14,28 @@ export type MoveSeries = { id: string; label: string; tone: "back" | "lay" | "lo
 
 const TONE: Record<MoveSeries["tone"], string> = { back: "text-primary", lay: "text-miss", low: "text-primary", high: "text-amber" };
 
-/** Where a step line is drawn: the price holds until the next change, so it is a horizontal run then a vertical jump, and it runs on to `end` (now, or the last read). */
-export function stepPath(points: Pt[], x: (t: number) => number, y: (v: number) => number, end: number) {
-  if (!points.length) return "";
-  let d = `M${x(points[0].t).toFixed(1)} ${y(points[0].y).toFixed(1)}`;
-  for (let i = 1; i < points.length; i++) d += `H${x(points[i].t).toFixed(1)}V${y(points[i].y).toFixed(1)}`;
-  return `${d}H${x(Math.max(end, points[points.length - 1].t)).toFixed(1)}`;
-}
-
-/** The price at time `t`: a step holds until the next change, so it is the last point at or before `t` (the first when `t` is before it). */
-export const valueAt = (points: Pt[], t: number) => (points.filter((p) => p.t <= t).at(-1) ?? points[0]).y;
 const clock = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
 
-/**
- * A step graph of one or more series against time (match odds, a session or run line) in the Tips units card: caption, the figure big above the curve, the curve (no axes, dashed lines at the top and bottom of
- * the range, reveals left to right), and for two lines a Tips-style stat row. Touch or hover reads any moment: a cursor, a dot on each line, the figures and the time of that moment (the latest when not touching).
- * No smoothing and no invented point: a change is a point.
- */
+/** Odds and line movement in the Tips units card: caption, the figure big above the one line chart (`LinePlot`), the time of the moment read, and for two lines a stat row. */
 export function MoveChart({ series, decimals = 2, label, title, controls }: { series: MoveSeries[]; decimals?: number; label: string; title?: string; controls?: ReactNode }) {
-  const calm = useReducedMotion();
   const [at, setAt] = useState<number | null>(null);
   const all = series.flatMap((s) => s.points);
   if (!all.length) return null;
-  const t0 = Math.min(...all.map((p) => p.t)), t1 = Math.max(...all.map((p) => p.t));
-  const lo0 = Math.min(...all.map((p) => p.y)), hi0 = Math.max(...all.map((p) => p.y));
-  const span = hi0 - lo0 || Math.max(Math.abs(hi0) * 0.04, 0.02);
-  const x = (t: number) => (t1 === t0 ? 0 : ((t - t0) / (t1 - t0)) * 100);
-  const y = (v: number) => 36 - ((v - lo0) / span) * 32;
+  const lo = Math.min(...all.map((p) => p.y)), hi = Math.max(...all.map((p) => p.y)), t1 = Math.max(...all.map((p) => p.t));
   const fmt = (v: number) => v.toFixed(decimals);
   const summary = series.map((s) => `${s.label} ${fmt(s.points[0].y)} to ${fmt(s.points.at(-1)!.y)}`).join(", ");
-  const when = at ?? t1, shown = (s: MoveSeries) => (at == null ? s.points.at(-1)!.y : valueAt(s.points, at));
-  const read = (e: PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    if (r.width) setAt(t0 + Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (t1 - t0));
-  };
+  const shown = (s: MoveSeries) => (at == null ? s.points.at(-1)!.y : heldAt(s.points, at));
   return (
     <figure className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline" aria-label={label}>
       {controls ? <div className="pt-inset">{controls}</div> : null}
       <header className="flex flex-col gap-hair px-inset pt-inset">
         <div className="flex items-baseline justify-between gap-snug">
           <p className="label-cap truncate text-caption font-copy text-muted-foreground">{title}</p>
-          <p className="shrink-0 text-caption tabular-nums text-muted-foreground">{at == null ? `Now · ${clock(t1)}` : clock(when)}</p>
+          <p className="shrink-0 text-caption tabular-nums text-muted-foreground">{at == null ? `Now · ${clock(t1)}` : clock(at)}</p>
         </div>
         {series.length === 1 ? <p className={cn("num-cond text-display font-emphasis", TONE[series[0].tone])}>{fmt(shown(series[0]))}</p> : null}
       </header>
-      <div className="relative mx-inset mt-snug touch-pan-y select-none" onPointerMove={read} onPointerDown={read} onPointerLeave={() => setAt(null)} onPointerUp={(e) => e.pointerType !== "mouse" && setAt(null)} onPointerCancel={() => setAt(null)}>
-        <motion.svg key={`${all.length}:${t1}:${series.map((s) => s.id).join()}`} viewBox="0 0 100 40" preserveAspectRatio="none" className="h-24 w-full" role="img" aria-label={`${label}: ${summary}`}
-          initial={calm ? false : { clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-          {[lo0, hi0].map((v, i) => <line key={i} x1="0" x2="100" y1={y(v)} y2={y(v)} stroke="currentColor" strokeOpacity="0.3" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />)}
-          {series.map((s) => (
-            <g key={s.id} className={TONE[s.tone]}>
-              <path d={stepPath(s.points, x, y, t1)} fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-            </g>
-          ))}
-        </motion.svg>
-        {at != null ? (
-          <div aria-hidden className="pointer-events-none absolute inset-y-0" style={{ left: `${x(at)}%` }}>
-            <span className="absolute inset-y-0 -ml-px w-px bg-foreground/40" />
-            {series.map((s) => <span key={s.id} className={cn("absolute -ml-1 -mt-1 size-2 rounded-full bg-current", TONE[s.tone])} style={{ top: `${(y(valueAt(s.points, at)) / 40) * 100}%` }} />)}
-          </div>
-        ) : null}
-      </div>
+      <LinePlot className="mx-inset mt-snug" series={series.map((s) => ({ id: s.id, className: TONE[s.tone], points: s.points }))} rails={[lo, hi]} at={at} onAt={setAt} label={`${label}: ${summary}`} />
       <div className="h-2" aria-hidden />
       {series.length > 1 ? (
         <dl className="grid divide-x divide-hairline border-t border-hairline py-snug" style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}>

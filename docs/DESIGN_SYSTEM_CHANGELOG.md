@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-07 · One line chart (LinePlot)
+
+- **Components:** new `LinePlot` (web `components/app/line-plot.tsx`, app `ui/line-plot.tsx`); maths moved to engine `smooth-line.js`. `MoveChart` and `PnlCurve` (both platforms) now draw with it.
+- **Change:** Fixture movement graphs and the Tips units curve look and behave the same: smooth line, gradient fill, 120 high, faint rails, ringed dot on touch. The web graphs are no longer steps. On Tips the big figure reads the touched tip (the app's floating label is gone). App `lib/curve.ts` removed.
+
 ### 2026-12-06 — App TabBar: strip ↔ icon scale morph (adapted from Ritesh's Expandable Bottom Tabs)
 - **Path:** `mobile/src/components/tab-bar.tsx`, `mobile/src/ui/tab-morph.ts` (+ test)
 - **Change:** when the dock folds into its icon (and back) the tab strip now shrinks to 0.55 and the icon grows from 0.5, both anchored at the left edge, with the existing half-and-half crossfade, so the strip reads as collapsing into the icon. The bar's shape, position, tab count, swipe-to-switch, haptics, lens and the long-press quick-action popover are unchanged. Credit comment in both files: the strip/icon scale-and-crossfade idea is Ritesh's (rit3zh/expandable-bottom-tabs, via rnui.dev; the repo's LICENSE file is an unedited template, so treated as no clear licence); his blur pulse, native tab strip and accessory segments are not used. The existing bar already matched the rest of the motion (surface morph, sliding lens).

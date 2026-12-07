@@ -5,7 +5,7 @@ import { join } from "path";
  * Pure helpers that a gesture calls on the UI thread must be worklets: a plain function there makes Reanimated throw "Tried to synchronously call a Remote Function" and crashes the app
  * (the sheet's drag-to-close did, on a phone). Every exported function of these files carries the directive.
  */
-const FILES = ["src/lib/curve.ts", "src/ui/sheet-rule.ts"];
+const FILES = ["src/ui/sheet-rule.ts"];
 
 describe("UI-thread helpers are worklets", () => {
   for (const f of FILES) {

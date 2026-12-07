@@ -912,6 +912,15 @@
     ]
   },
   {
+    "path": "mobile/src/ui/line-plot.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "LinePlot"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "mobile/src/ui/line-stepper.tsx",
     "platform": "native",
     "route": false,
@@ -1081,7 +1090,8 @@
     "dependencies": [
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/segmented.tsx",
-      "mobile/src/ui/chips.tsx"
+      "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/line-plot.tsx"
     ]
   },
   {
@@ -1628,7 +1638,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx",
-      "mobile/src/ui/count-up.tsx",
+      "mobile/src/ui/line-plot.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/press.tsx",
@@ -2174,6 +2184,15 @@
     ]
   },
   {
+    "path": "site/src/components/app/line-plot.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "LinePlot"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "site/src/components/app/line-stepper.tsx",
     "platform": "web",
     "route": false,
@@ -2264,6 +2283,7 @@
       "OddsStrip"
     ],
     "dependencies": [
+      "site/src/components/app/line-plot.tsx",
       "site/src/components/app/pill-group.tsx"
     ]
   },
@@ -2688,6 +2708,7 @@
       "site/src/components/ui/badge.tsx",
       "site/src/components/app/animated-number.tsx",
       "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/line-plot.tsx",
       "site/src/components/app/result-stamp.tsx"
     ]
   },
