@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-07T08:33:54Z",
+ "generated_at_utc": "2026-12-07T09:44:22Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -157,14 +157,14 @@
    "inn": 0,
    "side": "under",
    "line": 14.5,
-   "best_odds": 1.9,
-   "best_source": "FairWin247 Premium",
+   "best_odds": 1.91,
+   "best_source": "Ladbrokes",
    "hits": 27,
    "played": 37,
    "window": 20,
-   "chance": 0.6789,
-   "edge": 0.29,
-   "edge_pct": 29,
+   "chance": 0.6786,
+   "edge": 0.2962,
+   "edge_pct": 29.6,
    "bat_first": false
   },
   {
