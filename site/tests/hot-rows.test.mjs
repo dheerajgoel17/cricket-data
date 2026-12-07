@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { booksOf, groupByChip, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, rowLineKey, scoreLine, seedRow, unindexedLiveProps } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, rowLineKey, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { buildDoc, wantedLines } from "../scripts/hot-rows.mjs";
 import { fixtureDir, loadFixture } from "./helpers.mjs";
 import { modelSide } from "@cricket/engine/props-view.js";
@@ -145,4 +145,13 @@ test("quoted-only players use player identities and saved grades with missing hi
   const [firstQuote] = unindexedLiveProps({ lines: [line({ pid: "missing", player: "New Player", books: [{ source: "Book", under: 1.9, live: true }] })] }, FIXTURE, store);
   const [pending] = propQuoteRows([firstQuote], FIXTURE, store);
   assert.deepEqual([pending.idx, pending.name, pending.under, pending.quotes[0].live], [-1, "New Player", 1.9, true]);
+});
+
+test("a batter's saved quotes are one row: the number last read, and it replaces the snapshot's row at another number", () => {
+  const q = (book, line, at) => ({ player: "A Batter", stat: "runs", book, line, at, over: 1.84, under: 1.84 });
+  const rows = propQuoteRows([q("early", 28.5, "2026-12-07T03:34:00Z"), q("late", 92.5, "2026-12-07T05:12:00Z")], { a: "A", b: "B", start: "2026-12-07T03:15:00Z", fmt: "ODI" }, null);
+  assert.deepEqual(rows.map((r) => [r.line, r.quotes.map((x) => x.source)]), [[92.5, ["late"]]]);
+  const live = { name: rows[0].name, stat: "runs", line: 90.5, inn: 0, quotes: [{ live: true }] };
+  const before = { name: rows[0].name, stat: "runs", line: 22.5, inn: 0, quotes: [{}] };
+  assert.deepEqual(withPropQuotes([live, before], rows).map((r) => r.line), [22.5, 92.5]);
 });

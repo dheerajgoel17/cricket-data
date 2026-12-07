@@ -110,6 +110,7 @@ export const venueOf = (b, l, fixtures) => String((fixtures || []).find((f) => s
 
 /**
  * Markets with a price but no scored row use the same Props row structure and identity.
+ * One row per batter, stat and innings, as in play: of the numbers saved on it, the one last read (`at`), with every book that quoted that number. The saved file keeps them all.
  * @param {any[]} markets
  * @param {any} fixture
  * @param {any} store
@@ -128,8 +129,9 @@ export function propQuoteRows(markets, fixture, store, resolve = null) {
     if (!Number.isFinite(line)) continue;
     const over = m.stat === "caught" ? m.outcomes?.find((o) => o.label === "Yes")?.price : m.over;
     const under = m.stat === "caught" ? m.outcomes?.find((o) => o.label === "No")?.price : m.under;
-    const key = [pid || name, m.stat, m.inn || 0, line].join("|");
-    const r = rows.get(key) || { ...historyOf({ entries: [], line, opp: "", venue: "", startUtc: start, year: "" }), gender: fixture.gender === "female" ? 1 : 0, comp: series, day: 0, idx, pid, inn: m.inn || 0, name, bookName: m.book_name || m.player, team, opp: team ? opponentOf(match, team) : "", stat: m.stat, line, fmt, match, start, over: 0, under: 0, quotes: [], prior: null, edge: null, venue };
+    const key = [pid || name.toLowerCase(), m.stat, m.inn || 0, line].join("|");
+    const r = rows.get(key) || { seenAt: "", ...historyOf({ entries: [], line, opp: "", venue: "", startUtc: start, year: "" }), gender: fixture.gender === "female" ? 1 : 0, comp: series, day: 0, idx, pid, inn: m.inn || 0, name, bookName: m.book_name || m.player, team, opp: team ? opponentOf(match, team) : "", stat: m.stat, line, fmt, match, start, over: 0, under: 0, quotes: [], prior: null, edge: null, venue };
+    if (String(m.at || "") > r.seenAt) r.seenAt = String(m.at);
     r.over = Math.max(r.over, over || 0);
     r.under = Math.max(r.under, under || 0);
     r.quotes.push({ source: m.book, name: bookName(m.book), line, over: over ?? null, under: under ?? null, best: false, live: true, held: m.held });
@@ -137,7 +139,14 @@ export function propQuoteRows(markets, fixture, store, resolve = null) {
     if (m.void) r.voided = true;
     rows.set(key, r);
   }
-  return [...rows.values()];
+  const stands = new Map();
+  for (const r of rows.values()) {
+    const key = [r.pid || r.name.toLowerCase(), r.stat, r.inn].join("|"), was = stands.get(key);
+    // read together (an exchange's Yes and No are a run apart): the Over number, then the one more books had
+    const rank = (x) => [x.seenAt, x.over > 1 ? 1 : 0, String(x.quotes.length).padStart(3, "0")].join("|");
+    if (!was || rank(r) > rank(was)) stands.set(key, r);
+  }
+  return [...stands.values()].map(({ seenAt: _at, ...r }) => r);
 }
 
 /** A book identity may arrive in the lines file before the corresponding player index ships. */
@@ -150,13 +159,13 @@ export function unindexedLiveProps(doc, fixture, store) {
 }
 
 /**
- * Saved quotes own their fixture's matching in-play thresholds. Keep other current and pre-match rows.
+ * Saved quotes own their fixture's matching in-play markets, whatever number a snapshot row stands at. Keep other current and pre-match rows.
  * @template {{pid?: string, name?: string, stat: string, line: number, inn?: number, quotes?: {live?: boolean}[]}} T
  * @param {T[]} rows
  * @param {T[]} quotes
  */
 export function withPropQuotes(rows, quotes) {
-  const key = (r) => [r.pid || r.name, r.stat, r.line, r.inn].join("|");
+  const key = (r) => [r.pid || String(r.name).toLowerCase(), r.stat, r.inn || 0].join("|");
   const covered = new Set(quotes.map(key));
   return rows.filter((r) => !r.quotes?.some((q) => q.live) || !covered.has(key(r))).concat(quotes);
 }

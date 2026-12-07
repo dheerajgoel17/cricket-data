@@ -552,8 +552,8 @@ const ordinal = (n) => (n === 2 ? "2nd " : n === 1 ? "1st " : "");
 const price2 = (n) => Number(n).toFixed(2);
 
 /**
- * A match's saved in-play file (`value_bets/inplay`, written and graded by the pipeline) as result rows: one per market and line, the books that quoted it joined. The verdict is the file's;
- * nothing is graded here. Graded rows first, then by name with numbers in order ("Over 2" before "Over 10").
+ * A match's saved in-play file (`value_bets/inplay`, written and graded by the pipeline) as result rows: one per market (`marketId`), at the number last read (`at`), the books that quoted
+ * that number joined. The verdict is the file's for that number; nothing is graded here. Graded rows first, then by name with numbers in order ("Over 2" before "Over 10").
  */
 export function savedRows(doc, sides = [], scope = "all") {
   const rows = new Map();
@@ -562,9 +562,14 @@ export function savedRows(doc, sides = [], scope = "all") {
     if (!market || ONE_BALL.test(String(l.market || ""))) continue; // ball-by-ball lines are not offered
     const player = l.kind === "player_runs" || !!propName(market, sides);
     if ((scope === "props" && !player) || (scope === "fancy" && player)) continue;
-    const key = [l.kind, flat(l.player), flat(l.team), l.inn || 0, flat(l.market), l.line ?? ""].join("|");
+    const key = `${marketId(market, sides)}|${l.inn || 0}`, at = String(l.at || ""), line = l.line ?? null;
     let row = rows.get(key);
-    if (!row) rows.set(key, (row = { key, label: savedLabel(market), team: l.team || liveMarketSide(l.market || "", sides), line: l.line ?? null, result: null, verdict: null, void: false, quotes: [] }));
+    // another number of the same market takes the row when read later, or read with it and it is the Over one (an exchange's Yes and No are a run apart)
+    const takes = !!row && line !== row.line && (at > row.seen || (at === row.seen && l.over > 1 && !row.hasOver));
+    if (row && line !== row.line && !takes) continue;
+    if (!row || takes) rows.set(key, (row = { key, label: savedLabel(market), team: l.team || liveMarketSide(l.market || "", sides), line, seen: at, result: null, verdict: null, void: false, quotes: [] }));
+    if (at > row.seen) row.seen = at;
+    if (l.over > 1) row.hasOver = true;
     if (l.verdict != null) { row.verdict = l.verdict; row.result = l.result; }
     if (l.void) row.void = true;
     const prices = market.kind === "pick" || market.outcomes ? (market.outcomes || []).map((o) => `${o.label} ${price2(o.price)}`) : [l.over > 1 ? `O ${price2(l.over)}` : "", l.under > 1 ? `U ${price2(l.under)}` : ""];
@@ -572,7 +577,7 @@ export function savedRows(doc, sides = [], scope = "all") {
   }
   const graded = (r) => (r.verdict != null || r.void ? 0 : 1);
   return [...rows.values()]
-    .map((r) => ({
+    .map(({ seen: _seen, hasOver: _over, ...r }) => ({
       ...r,
       state: r.void ? "void" : r.verdict == null ? "open" : r.verdict === "push" ? "push" : "graded",
       outcome: r.void ? "VOID" : r.verdict == null ? "No result" : `${r.result} · ${r.verdict === "over" ? "Over" : r.verdict === "under" ? "Under" : r.verdict === "push" ? "Push" : r.verdict}`,
