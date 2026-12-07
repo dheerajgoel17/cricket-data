@@ -141,6 +141,14 @@ export const parseFm = (fm) => {
   return { key, inn: inn === 1 || inn === 2 ? inn : 0 };
 };
 
+/** The over session a market link asks for, as a `[fm, label]` chip (else null). Its in-play line goes once the session closes, and the page must
+ * stay on that market's history instead of moving the link's line onto another market. */
+export function askedSessionChip(fm, test = false) {
+  const { key, inn } = parseFm(String(fm || ""));
+  const n = oversN(key);
+  return n ? [String(fm), [innTag(inn, test, key), oversLabel(n)].filter(Boolean).join(" · ")] : null;
+}
+
 /** Match ↔ team keys that are the same prop (Fours, Sixes, 1st over…). Shared overs keys map to themselves. Used so switching Match / NZ / IND keeps the market selected. */
 export const MARKET_PEER = {
   match_runs: "team_total_runs", team_total_runs: "match_runs",

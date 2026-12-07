@@ -265,3 +265,11 @@ test("single-over and fall-of-wicket history require a recorded checkpoint in th
     { line: 6.5, over: 1.9, under: 1.9, source: "Book E", live: true },
   ]);
 });
+
+test("a link to an over session keeps its market after the in-play line closes", async () => {
+  const { askedSessionChip } = await import("../packages/engine/fancy-edge.js");
+  assert.deepEqual(askedSessionChip("overs_45"), ["overs_45", "45 overs"]);
+  assert.equal(askedSessionChip("overs_10:1")[0], "overs_10:1");
+  assert.equal(askedSessionChip("first_innings_runs"), null);
+  assert.equal(askedSessionChip(""), null);
+});
