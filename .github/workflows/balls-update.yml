@@ -14,12 +14,16 @@ on:
       days:
         description: "Look back this many days for provisional matches"
         default: "3"
+      sides:
+        description: "Only the last 10 matches per format of these sides, comma-separated (instead of recent matches)"
+        default: ""
       tests:
         description: "Backfill days/sessions for Base Tests dated START or START..END (instead of recent matches)"
         default: ""
 
 # Hosts are deployment configuration (repository secrets, masked in logs), never code. See docs/OPERATIONS.md.
 env:
+  PYTHONUNBUFFERED: "1"  # each match's line shows as it happens, also in a run that is cut off
   LIVE_SOURCE_BASE: ${{ secrets.LIVE_SOURCE_BASE }}
   LIVE_SITEMAP_DIR: ${{ secrets.LIVE_SITEMAP_DIR }}
   IMG_CDN_BASE: ${{ secrets.IMG_CDN_BASE }}
@@ -54,8 +58,10 @@ jobs:
           LIMIT: ${{ inputs.limit || '12' }}
           DAYS: ${{ inputs.days || '3' }}
           TESTS: ${{ inputs.tests || '' }}
+          SIDES: ${{ inputs.sides || '' }}
         run: |
-          ARGS=(--prune --limit "$LIMIT")
+          ARGS=(--prune --limit "$LIMIT" --max-minutes 30)
+          if [ -n "$SIDES" ]; then ARGS+=(--sides "$SIDES"); fi
           if [ -n "$TESTS" ]; then ARGS+=(--tests "$TESTS"); else ARGS+=(--provisional-days "$DAYS"); fi
           cricket-data crex-balls "${ARGS[@]}" 2>&1 | tee balls_output.log
       - name: Commit changes

@@ -3,7 +3,8 @@
 Scrapers such as Source A give full names ("Harry Brook"); Base uses initials ("HC Brook") and an 8-hex
 registry id. `link_players` fills `player_id` in provisional files from, in order:
   0. an unambiguous hand-checked source player key from player_identity.csv;
-  1. data/mappings/player_aliases.csv (raw_name, team, player_id), team may be blank;
+  1. data/mappings/player_aliases.csv (raw_name, team, player_id), team may be blank (and a name all its aliases give to one player
+     stands in for a minted id on any other team);
   2. an exact name match within the team's canonical roster;
   3. same surname + compatible first name/initials, accepted only when exactly one roster player fits;
   4. a team Base has no roster for at all (Afghanistan, many associates): the one Base player with exactly this full name on any team, else
@@ -86,6 +87,21 @@ def load_aliases(store: Store) -> dict[tuple[str, str], str]:
                 if r.get("raw_name") and r.get("player_id"):
                     out[(_key(r["raw_name"]), _team(r.get("team", "")))] = r["player_id"].strip()
     return out
+
+
+def aliases_by_name(store: Store) -> dict[tuple[str, str], str]:
+    """(gender, name) -> id, for a name every hand-checked alias of that gender gives to one player.
+
+    Only a stand-in for a minted id (itself keyed by name and gender alone): a youth, A or domestic side Base has no roster of
+    would otherwise give a checked player a second id on each new team name."""
+    p = store.root / "mappings" / "player_aliases.csv"
+    ids: dict[tuple[str, str], set[str]] = defaultdict(set)
+    if p.exists():
+        with p.open(encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r.get("raw_name") and r.get("player_id") and r.get("team"):
+                    ids[(_gender("", r["team"]), _key(r["raw_name"]))].add(r["player_id"].strip())
+    return {k: next(iter(v)) for k, v in ids.items() if len(v) == 1}
 
 
 def _checked_source_players(store: Store) -> dict[str, str]:
@@ -229,6 +245,7 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
     """Fill player_id in every provisional JSON file; write data/provisional_unmatched.csv."""
     rosters, aliases = build_rosters(store), load_aliases(store)
     source_players = _checked_source_players(store)
+    named = aliases_by_name(store)
     by_name: dict[tuple[str, str], set[str]] = defaultdict(set)  # (gender, full name) -> Base ids, for a side Base has no roster of
     for (_, g), ros in rosters.items():
         for pid, (n, _, _) in ros.items():
@@ -254,6 +271,7 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
                 old_pid = pl["player_id"]
                 alias = checked or aliases.get((_key(pl.get("player", "")), _team(pl.get("team", "")))) or aliases.get((_key(pl.get("player", "")), ""))
+                alias = alias or named.get((g, _key(pl.get("player", ""))))
                 if alias and alias != old_pid and old_pid == minted_id(pl.get("player", ""), g) and pid_counts[alias] == 0:
                     pl["player_id"], changed = alias, True
                     pid_counts[old_pid] -= 1
@@ -286,6 +304,8 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
                 if new_to_base(pl.get("player", ""), pl.get("team", ""), rosters, everyone, g) and (m := minted_id(pl["player"], g)) not in base_ids:
                     pid, minted_now = m, True
+            if minted_now and (known := named.get((_gender(doc.get("gender", ""), pl.get("team", "")), _key(pl["player"])))):
+                pid, minted_now = known, False
             if pid and pid_counts[pid] > 0:
                 cands = pid
                 pid, reason, minted_now = "", "duplicate_id", False
