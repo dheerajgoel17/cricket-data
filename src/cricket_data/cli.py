@@ -252,7 +252,8 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         have = set() if a.force else store.balls_match_ids()
         for f in sorted((store.root / "provisional").glob("crex-*.json"), reverse=True):
             d = json_mod.loads(f.read_text(encoding="utf-8"))
-            if d.get("date", "") >= since and d["match_id"] not in have:
+            long_since = (date.today() - timedelta(days=a.provisional_days + 5)).isoformat()  # dated by its first day, up to five days before it ends
+            if d.get("date", "") >= (long_since if d.get("match_type") in ("Test", "FC", "MDM") else since) and d["match_id"] not in have:
                 targets.append((d["match_id"], d["date"], base + d["match_id"][len("crex-"):]))
     tried_path = store.root / "balls" / TRIED
     tried = json_mod.loads(tried_path.read_text(encoding="utf-8")) if tried_path.exists() else {}

@@ -1,0 +1,44 @@
+from cricket_site.parse import qualifies
+from value_bets import tips_parse
+from value_bets.tips_settle import settle_day
+
+POST = "AUS v NZ 1st Test #PreMatch\n\nTotal 1st Day Runs\n\n295 Runs Not 🔻\n\nAvailable at the book"
+
+
+def tip(**extra):
+    return {"posted_at": "2026-12-06T18:23:00+00:00", "market": "day_1_runs", "match_a": "AUS", "match_b": "NZ",
+            "side": "under", "line": 294.5, "odds": 2.0, "units": 1, **extra}
+
+
+def days(runs, balls, date="2026-12-09"):
+    return {"m": [{"date": date, "team_a": "Australia", "team_b": "New Zealand", "day": "1", "session": "", "runs": str(runs), "balls": str(balls)}]}
+
+
+def test_day_total_post_is_read():
+    pick = tips_parse.parse_tip_text(POST)
+    assert (pick["market"], pick["side"], pick["line"], pick["odds"], pick["match_a"], pick["match_b"]) == ("day_1_runs", "under", 294.5, 2.0, "AUS", "NZ")
+
+
+def test_full_day_is_graded_and_a_post_may_come_days_early():
+    assert settle_day(tip(), days(280, 540))["status"] == "won"
+    out = settle_day(tip(), days(301, 540))
+    assert (out["status"], out["result_value"], out["pnl_u"]) == ("lost", 301, -1)
+
+
+def test_reduced_day_is_void_unless_the_line_was_passed():
+    assert settle_day(tip(), days(120, 300))["status"] == "void"
+    assert settle_day(tip(), days(296, 300))["status"] == "lost"
+
+
+def test_unknown_match_or_day_stays_open():
+    assert settle_day(tip(), {}) is None
+    assert settle_day(tip(), days(280, 540, "2026-12-20")) is None
+    assert settle_day(tip(market="day_2_runs"), days(280, 540)) is None
+
+
+def test_a_chase_that_lost_with_a_batter_unable_to_bat_does_not_void_the_match():
+    """South Africa 357 in 50 overs, Bangladesh nine down in 39.4 (238 balls, under the 240 the 80% rule asks)."""
+    match = {"fmt": 1, "overs": 50, "bpo": 6, "res": 0, "dls": 0, "full": 1, "winner": "South Africa",
+             "innings": [{"team": "South Africa", "balls": 300, "wkts": 8}, {"team": "Bangladesh", "balls": 238, "wkts": 9}]}
+    assert qualifies(match) == 1
+    assert qualifies({**match, "dls": 1}) == 0

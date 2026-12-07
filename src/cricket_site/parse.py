@@ -85,7 +85,7 @@ def parse_match(mid: str, doc: dict) -> dict | None:
         "event": (info.get("event") or {}).get("name", "") if isinstance(info.get("event"), dict) else str(info.get("event") or ""),
         "venue": info.get("venue", "") or "", "city": info.get("city", "") or "",
         "teams": list(info["teams"]), "winner": winner, "res": res, "overs": sched_overs, "bpo": bpo,
-        "days": len(dates), "dls": dls, "toss_winner": toss.get("winner", ""), "toss_decision": toss.get("decision", ""),
+        "days": len(dates), "dls": dls, "full": int(bool(docs_innings)), "toss_winner": toss.get("winner", ""), "toss_decision": toss.get("decision", ""),
         "pom": list(info.get("player_of_match") or []),
     }
     innings, bat, bowl, fld, parts = [], [], [], [], []
@@ -268,11 +268,15 @@ def _market_aggregates(m: dict) -> None:
 
 
 def _ended_naturally(m: dict, k: int) -> bool:
-    """True when innings `k` ended on its own: all out, or (second innings) the target reached in a match no weather adjustment decided. Such an innings is complete however few balls it took."""
+    """True when innings `k` ended on its own: all out (nine down counts when a full match file shows a win without a weather adjustment: a batter could not bat), or (second innings) the target reached in such a match. Such an innings is complete however few balls it took."""
     i = m["innings"][k]
     if (i.get("wkts") or 0) >= 10:
         return True
-    return k == 1 and m.get("res") == 0 and not m.get("dls") and bool(i.get("team")) and i.get("team") == m.get("winner")
+    if m.get("res") != 0 or m.get("dls"):
+        return False
+    if m.get("full") and (i.get("wkts") or 0) == 9:  # a batter unable to bat: the full file says no weather cut the match, so nine down short of the overs is all out
+        return True
+    return k == 1 and bool(i.get("team")) and i.get("team") == m.get("winner")
 
 
 def qualifies(m: dict) -> int:

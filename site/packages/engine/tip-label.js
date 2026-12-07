@@ -38,6 +38,8 @@ export function tipTitle(t) {
   if (market === "match_winner") return `${t.team || "Team"} to ${lay ? "lose" : "win"}`;
   if (market === "match_draw") return lay ? "No draw" : "Draw";
   if (MATCH[market]) return `${MATCH[market]} ${end}`;
+  const day = /^day_([1-5])_runs$/.exec(market);
+  if (day) return `Day ${day[1]} runs ${end}`;
   const team = t.team || "Team";
   const inn = INNINGS[t.inn] ? `${INNINGS[t.inn]} ` : "";
   if (TEAM_STAT[market]) return upper(`${team} ${inn}${TEAM_STAT[market]} ${end}`);

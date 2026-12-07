@@ -357,3 +357,12 @@ def test_named_sides_get_their_history_without_a_fixture(tmp_path):
         {"match_id": "crex-m1", "date": "2022-01-01", "team_a": "England U19", "team_b": "X", "match_type": "ODI", "players": [1]}))
     got = fixture_history_targets(Store(tmp_path), "/s/", set(), datetime(2026, 12, 7), sides=["England U19"])
     assert got == [("crex-m1", "2022-01-01", "/s/m1")]
+
+
+def test_a_correction_under_a_new_delivery_number_replaces_the_first_entry():
+    """46.6 entered as a single, then nine seconds later as a leg bye: one ball, not two. A wide keeps its place beside the legal ball."""
+    def ev(i, delivery, code, over="46.6"):
+        return {"id": i, "type": "b", "inning": 0, "delivery": delivery, "o": over, "on": 46, "b": code, "pf": "A", "bf": "B"}
+
+    balls = parse_balls([ev(1, 281, "wd"), ev(2, 282, "1"), ev(3, 283, "1lb")])
+    assert [(b.bat_runs, b.extra_type, b.legal) for b in balls] == [(0, "wd", 0), (0, "lb", 1)]
