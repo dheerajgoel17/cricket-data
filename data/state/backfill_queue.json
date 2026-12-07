@@ -1,5 +1,5 @@
 {
- "afghanistan_enumerated_at": "2026-12-07T05:03:40",
+ "afghanistan_enumerated_at": "2026-12-07T05:28:31",
  "already_in_cricsheet": [
   {
    "canonical_id": "1290881",
@@ -299,6 +299,67 @@
   }
  ],
  "batch_size": 60,
+ "deferred": {
+  "2026-12-06-ADKR-DC": "2026-12-07T05:31:48",
+  "2026-12-06-ADKR-DV": "2026-12-07T05:31:26",
+  "2026-12-06-ADKR-SW": "2026-12-07T05:30:54",
+  "2026-12-06-ANDR-MP": "2026-12-07T05:29:37",
+  "2026-12-06-BHU-THAI": "2026-12-07T05:30:05",
+  "2026-12-06-BRN-NEP-A": "2026-12-07T05:30:13",
+  "2026-12-06-Canada-Italy": "2026-12-07T05:29:52",
+  "2026-12-06-Canada-JSY": "2026-12-07T05:35:16",
+  "2026-12-06-Canada-Namibia": "2026-12-07T05:34:14",
+  "2026-12-06-Canada-Nepal": "2026-12-07T05:34:37",
+  "2026-12-06-Canada-Uganda": "2026-12-07T05:36:02",
+  "2026-12-06-DBS-DUR": "2026-12-07T05:29:31",
+  "2026-12-06-DBS-MDX": "2026-12-07T05:29:23",
+  "2026-12-06-DC-MIE": "2026-12-07T05:31:32",
+  "2026-12-06-DC-SW": "2026-12-07T05:30:47",
+  "2026-12-06-DR-ET": "2026-12-07T05:36:08",
+  "2026-12-06-DR-LG": "2026-12-07T05:36:22",
+  "2026-12-06-DR-NL": "2026-12-07T05:36:43",
+  "2026-12-06-DV-GG": "2026-12-07T05:31:40",
+  "2026-12-06-ENG-A-SA-A": "2026-12-07T05:32:02",
+  "2026-12-06-ET-PT": "2026-12-07T05:36:29",
+  "2026-12-06-GG-MIE": "2026-12-07T05:30:41",
+  "2026-12-06-HW-MT": "2026-12-07T05:36:35",
+  "2026-12-06-HW-PT": "2026-12-07T05:36:15",
+  "2026-12-06-IAI-MAT": "2026-12-07T05:30:20",
+  "2026-12-06-Italy-JSY": "2026-12-07T05:35:45",
+  "2026-12-06-Italy-Kuwait": "2026-12-07T05:35:09",
+  "2026-12-06-Italy-Uganda": "2026-12-07T05:34:53",
+  "2026-12-06-Italy-United Arab Emirates": "2026-12-07T05:34:30",
+  "2026-12-06-JSY-Kuwait": "2026-12-07T05:33:41",
+  "2026-12-06-JSY-Namibia": "2026-12-07T05:34:45",
+  "2026-12-06-JSY-Nepal": "2026-12-07T05:34:07",
+  "2026-12-06-JSY-Uganda": "2026-12-07T05:33:49",
+  "2026-12-06-Kuwait-Namibia": "2026-12-07T05:29:59",
+  "2026-12-06-Kuwait-Nepal": "2026-12-07T05:35:54",
+  "2026-12-06-Kuwait-Uganda": "2026-12-07T05:34:22",
+  "2026-12-06-Kuwait-United Arab Emirates": "2026-12-07T05:35:01",
+  "2026-12-06-LANCS-LEIC": "2026-12-07T05:29:08",
+  "2026-12-06-LEIC-YOR": "2026-12-07T05:29:16",
+  "2026-12-06-LG-PT": "2026-12-07T05:36:50",
+  "2026-12-06-MAT-MUT": "2026-12-07T05:30:28",
+  "2026-12-06-MT-NL": "2026-12-07T05:29:44",
+  "2026-12-06-MUT-ROS": "2026-12-07T05:30:34",
+  "2026-12-06-NSW-QLD": "2026-12-07T05:33:11",
+  "2026-12-06-NSW-SACA": "2026-12-07T05:32:26",
+  "2026-12-06-NSW-VIC": "2026-12-07T05:32:35",
+  "2026-12-06-Namibia-Nepal": "2026-12-07T05:35:23",
+  "2026-12-06-Namibia-United Arab Emirates": "2026-12-07T05:35:38",
+  "2026-12-06-Nepal-United Arab Emirates": "2026-12-07T05:33:58",
+  "2026-12-06-QLD-SACA": "2026-12-07T05:33:35",
+  "2026-12-06-QLD-TAS": "2026-12-07T05:32:45",
+  "2026-12-06-QLD-WACA": "2026-12-07T05:32:18",
+  "2026-12-06-SACA-TAS": "2026-12-07T05:33:03",
+  "2026-12-06-SACA-WACA": "2026-12-07T05:32:56",
+  "2026-12-06-TAS-VIC": "2026-12-07T05:32:10",
+  "2026-12-06-TAS-WACA": "2026-12-07T05:33:26",
+  "2026-12-06-TBC-TBC": "2026-12-07T05:31:56",
+  "2026-12-06-United Arab Emirates-Uganda": "2026-12-07T05:35:31",
+  "2026-12-06-VIC-WACA": "2026-12-07T05:33:19"
+ },
  "delay_between_requests": 5.0,
  "done": [
   {
@@ -3625,46 +3686,6 @@
  "max_retries": 3,
  "not_found": [
   {
-   "checked": [
-    "13TH"
-   ],
-   "checked_at": "2026-10-10T09:57:32",
-   "key": "2026-10-09-Afghanistan-Bangladesh",
-   "reason": "match status is 'Live', not finished"
-  },
-  {
-   "checked": [
-    "13TJ"
-   ],
-   "checked_at": "2026-10-10T09:57:40",
-   "key": "2026-10-09-Afghanistan-Zimbabwe",
-   "reason": "date 2026-10-19 != 2026-10-09; sitemap date 2026-10-09 != page date 2026-10-19; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-10-10T09:57:47",
-   "key": "2026-10-09-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-10-09; sitemap date 2026-10-09 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-10-10T09:57:55",
-   "key": "2026-10-09-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-10-09; sitemap date 2026-10-09 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-10-10T09:58:03",
-   "key": "2026-10-09-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-10-09; sitemap date 2026-10-09 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
    "checked": [],
    "checked_at": "2026-10-10T09:58:20",
    "key": "2026-09-25-Warriors-North West",
@@ -3684,54 +3705,6 @@
   },
   {
    "checked": [
-    "13TJ"
-   ],
-   "checked_at": "2026-10-12T11:00:24",
-   "key": "2026-10-11-Afghanistan-Zimbabwe",
-   "reason": "date 2026-10-19 != 2026-10-11; sitemap date 2026-10-11 != page date 2026-10-19; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "13TK"
-   ],
-   "checked_at": "2026-10-12T11:00:31",
-   "key": "2026-10-11-Afghanistan-Bangladesh",
-   "reason": "date 2026-10-21 != 2026-10-11; sitemap date 2026-10-11 != page date 2026-10-21; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-10-12T11:00:39",
-   "key": "2026-10-11-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-10-11; sitemap date 2026-10-11 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-10-12T11:00:47",
-   "key": "2026-10-11-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-10-11; sitemap date 2026-10-11 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-10-12T11:00:54",
-   "key": "2026-10-11-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-10-11; sitemap date 2026-10-11 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "13TH"
-   ],
-   "checked_at": "2026-10-12T11:01:01",
-   "key": "2026-10-10-Afghanistan-Bangladesh",
-   "reason": "sitemap date 2026-10-10 != page date 2026-10-09; match status is 'Live', not finished"
-  },
-  {
-   "checked": [
     "XDV",
     "X1P"
    ],
@@ -3746,54 +3719,6 @@
    "checked_at": "2026-10-14T08:50:17",
    "key": "2026-10-12-Afghanistan-Bangladesh",
    "reason": "date 2026-10-09 != 2026-10-12; sitemap date 2026-10-12 != page date 2026-10-09"
-  },
-  {
-   "checked": [
-    "13TJ"
-   ],
-   "checked_at": "2026-10-15T08:25:28",
-   "key": "2026-10-14-Afghanistan-Zimbabwe",
-   "reason": "date 2026-10-19 != 2026-10-14; sitemap date 2026-10-14 != page date 2026-10-19; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "13TK"
-   ],
-   "checked_at": "2026-10-15T08:25:35",
-   "key": "2026-10-14-Afghanistan-Bangladesh",
-   "reason": "date 2026-10-21 != 2026-10-14; sitemap date 2026-10-14 != page date 2026-10-21; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "UDK"
-   ],
-   "checked_at": "2026-10-15T08:25:42",
-   "key": "2026-10-14-Afghanistan-Sri Lanka",
-   "reason": "date 2014-10-03 != 2026-10-14; sitemap date 2026-10-14 != page date 2014-10-03; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-10-15T08:25:49",
-   "key": "2026-10-14-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-10-14; sitemap date 2026-10-14 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-10-15T08:25:57",
-   "key": "2026-10-14-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-10-14; sitemap date 2026-10-14 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-10-15T08:26:05",
-   "key": "2026-10-14-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-10-14; sitemap date 2026-10-14 != page date 2027-10-18; match status is 'Upcoming', not finished"
   },
   {
    "checked": [
@@ -3944,62 +3869,6 @@
    "checked_at": "2026-10-17T07:59:12",
    "key": "2025-01-17-Sinhalese Sports Club-Colombo Cricket Club",
    "reason": "no CREX match within a day of 2025-01-17 with plausible teams (sitemap covers 1949-12-24..2026-10-14)"
-  },
-  {
-   "checked": [
-    "13TK"
-   ],
-   "checked_at": "2026-10-18T08:08:27",
-   "key": "2026-10-17-Afghanistan-Bangladesh",
-   "reason": "date 2026-10-21 != 2026-10-17; sitemap date 2026-10-17 != page date 2026-10-21; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "13TJ"
-   ],
-   "checked_at": "2026-10-18T08:08:34",
-   "key": "2026-10-17-Afghanistan-Zimbabwe",
-   "reason": "date 2026-10-19 != 2026-10-17; sitemap date 2026-10-17 != page date 2026-10-19; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-10-18T08:08:42",
-   "key": "2026-10-17-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-10-17; sitemap date 2026-10-17 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-10-18T08:08:50",
-   "key": "2026-10-17-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-10-17; sitemap date 2026-10-17 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-10-18T08:08:58",
-   "key": "2026-10-17-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-10-17; sitemap date 2026-10-17 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14UP"
-   ],
-   "checked_at": "2026-10-18T08:09:06",
-   "key": "2026-10-17-Afghanistan-South Africa",
-   "reason": "date 2026-10-30 != 2026-10-17; sitemap date 2026-10-17 != page date 2026-10-30; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14UR"
-   ],
-   "checked_at": "2026-10-18T08:09:13",
-   "key": "2026-10-17-Afghanistan-Oman",
-   "reason": "date 2026-10-31 != 2026-10-17; sitemap date 2026-10-17 != page date 2026-10-31; match status is 'Upcoming', not finished"
   },
   {
    "checked": [],
@@ -4442,54 +4311,6 @@
    "reason": "sitemap date 2026-10-20 != page date 2026-10-19"
   },
   {
-   "checked": [
-    "13TK"
-   ],
-   "checked_at": "2026-10-21T08:40:41",
-   "key": "2026-10-20-Afghanistan-Bangladesh",
-   "reason": "sitemap date 2026-10-20 != page date 2026-10-21; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-10-21T08:40:50",
-   "key": "2026-10-20-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-10-20; sitemap date 2026-10-20 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-10-21T08:41:00",
-   "key": "2026-10-20-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-10-20; sitemap date 2026-10-20 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-10-21T08:41:10",
-   "key": "2026-10-20-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-10-20; sitemap date 2026-10-20 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14UP"
-   ],
-   "checked_at": "2026-10-21T08:41:18",
-   "key": "2026-10-20-Afghanistan-South Africa",
-   "reason": "date 2026-10-30 != 2026-10-20; sitemap date 2026-10-20 != page date 2026-10-30; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14UR"
-   ],
-   "checked_at": "2026-10-21T08:41:25",
-   "key": "2026-10-20-Afghanistan-Oman",
-   "reason": "date 2026-10-31 != 2026-10-20; sitemap date 2026-10-20 != page date 2026-10-31; match status is 'Upcoming', not finished"
-  },
-  {
    "checked": [],
    "checked_at": "2026-10-21T08:41:30",
    "key": "2024-11-25-Chandigarh-Vidarbha",
@@ -4881,54 +4702,6 @@
    "checked_at": "2026-10-24T08:14:03",
    "key": "2026-10-23-Afghanistan-Bangladesh",
    "reason": "date 2026-10-21 != 2026-10-23; sitemap date 2026-10-23 != page date 2026-10-21"
-  },
-  {
-   "checked": [
-    "13TM"
-   ],
-   "checked_at": "2026-10-24T08:14:10",
-   "key": "2026-10-23-Afghanistan-Zimbabwe",
-   "reason": "date 2026-10-27 != 2026-10-23; sitemap date 2026-10-23 != page date 2026-10-27; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-10-24T08:14:19",
-   "key": "2026-10-23-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-10-23; sitemap date 2026-10-23 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-10-24T08:14:26",
-   "key": "2026-10-23-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-10-23; sitemap date 2026-10-23 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-10-24T08:14:33",
-   "key": "2026-10-23-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-10-23; sitemap date 2026-10-23 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14UP"
-   ],
-   "checked_at": "2026-10-24T08:14:41",
-   "key": "2026-10-23-Afghanistan-South Africa",
-   "reason": "date 2026-10-30 != 2026-10-23; sitemap date 2026-10-23 != page date 2026-10-30; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14UR"
-   ],
-   "checked_at": "2026-10-24T08:14:48",
-   "key": "2026-10-23-Afghanistan-Oman",
-   "reason": "date 2026-10-31 != 2026-10-23; sitemap date 2026-10-23 != page date 2026-10-31; match status is 'Upcoming', not finished"
   },
   {
    "checked": [
@@ -5829,46 +5602,6 @@
    "reason": "sitemap date 2026-10-26 != page date 2026-10-27"
   },
   {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-10-28T09:48:32",
-   "key": "2026-10-26-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-10-26; sitemap date 2026-10-26 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-10-28T09:48:40",
-   "key": "2026-10-26-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-10-26; sitemap date 2026-10-26 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-10-28T09:48:48",
-   "key": "2026-10-26-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-10-26; sitemap date 2026-10-26 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14UP"
-   ],
-   "checked_at": "2026-10-28T09:48:55",
-   "key": "2026-10-26-Afghanistan-South Africa",
-   "reason": "date 2026-10-30 != 2026-10-26; sitemap date 2026-10-26 != page date 2026-10-30; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14UR"
-   ],
-   "checked_at": "2026-10-28T09:49:02",
-   "key": "2026-10-26-Afghanistan-Oman",
-   "reason": "date 2026-10-31 != 2026-10-26; sitemap date 2026-10-26 != page date 2026-10-31; match status is 'Upcoming', not finished"
-  },
-  {
    "checked": [],
    "checked_at": "2026-10-28T09:49:20",
    "key": "2022-10-16-Sikkim-Chhattisgarh",
@@ -6624,43 +6357,11 @@
   },
   {
    "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-10-30T10:10:34",
-   "key": "2026-10-29-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-10-29; sitemap date 2026-10-29 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-10-30T10:10:41",
-   "key": "2026-10-29-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-10-29; sitemap date 2026-10-29 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-10-30T10:10:49",
-   "key": "2026-10-29-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-10-29; sitemap date 2026-10-29 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
     "14UP"
    ],
    "checked_at": "2026-10-30T10:10:56",
    "key": "2026-10-29-Afghanistan-South Africa",
    "reason": "sitemap date 2026-10-29 != page date 2026-10-30"
-  },
-  {
-   "checked": [
-    "14UR"
-   ],
-   "checked_at": "2026-10-30T10:11:03",
-   "key": "2026-10-29-Afghanistan-Oman",
-   "reason": "date 2026-10-31 != 2026-10-29; sitemap date 2026-10-29 != page date 2026-10-31; match status is 'Upcoming', not finished"
   },
   {
    "checked": [],
@@ -9680,38 +9381,6 @@
    "checked_at": "2026-10-31T10:07:29",
    "key": "2017-02-25-Victoria-Western Australia",
    "reason": "no Source A match within a day of 2017-02-25 with plausible teams (sitemap covers 1952-12-12..2026-10-29)"
-  },
-  {
-   "checked": [
-    "13TO"
-   ],
-   "checked_at": "2026-11-01T10:35:48",
-   "key": "2026-10-31-Afghanistan-Zimbabwe",
-   "reason": "sitemap date 2026-10-31 != page date 2026-11-01; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-11-01T10:35:56",
-   "key": "2026-10-31-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-10-31; sitemap date 2026-10-31 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-11-01T10:36:03",
-   "key": "2026-10-31-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-10-31; sitemap date 2026-10-31 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-11-01T10:36:11",
-   "key": "2026-10-31-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-10-31; sitemap date 2026-10-31 != page date 2027-10-18; match status is 'Upcoming', not finished"
   },
   {
    "checked": [],
@@ -13476,38 +13145,6 @@
    "reason": "afg-vs-sco-1st-t20-afghanistan-v-scotland-t20is-at-sharjah-2013-match-updates-3SR is no longer in the Source A sitemap"
   },
   {
-   "checked": [
-    "13TP"
-   ],
-   "checked_at": "2026-11-04T11:04:16",
-   "key": "2026-11-03-Afghanistan-Zimbabwe",
-   "reason": "date 2026-11-05 != 2026-11-03; sitemap date 2026-11-03 != page date 2026-11-05; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-11-04T11:04:24",
-   "key": "2026-11-03-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-11-03; sitemap date 2026-11-03 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-11-04T11:04:31",
-   "key": "2026-11-03-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-11-03; sitemap date 2026-11-03 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-11-04T11:04:38",
-   "key": "2026-11-03-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-11-03; sitemap date 2026-11-03 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
    "checked": [],
    "checked_at": "2026-11-04T11:04:43",
    "key": "2013-03-02-Knights-Lions",
@@ -16314,38 +15951,6 @@
    "checked_at": "2026-11-06T11:27:51",
    "key": "2008-08-08-Netherlands-Bermuda",
    "reason": "no Source A match within a day of 2008-08-08 with plausible teams (sitemap covers 1955-01-15..2026-11-06)"
-  },
-  {
-   "checked": [
-    "13TQ"
-   ],
-   "checked_at": "2026-11-12T11:26:05",
-   "key": "2026-11-11-Afghanistan-Zimbabwe",
-   "reason": "date 2026-11-13 != 2026-11-11; sitemap date 2026-11-11 != page date 2026-11-13; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-11-12T11:26:13",
-   "key": "2026-11-11-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-11-11; sitemap date 2026-11-11 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-11-12T11:26:21",
-   "key": "2026-11-11-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-11-11; sitemap date 2026-11-11 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-11-12T11:26:29",
-   "key": "2026-11-11-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-11-11; sitemap date 2026-11-11 != page date 2027-10-18; match status is 'Upcoming', not finished"
   },
   {
    "checked": [],
@@ -19693,475 +19298,11 @@
   },
   {
    "checked": [
-    "13TQ"
-   ],
-   "checked_at": "2026-11-15T11:07:58",
-   "key": "2026-11-14-Afghanistan-Zimbabwe",
-   "reason": "sitemap date 2026-11-14 != page date 2026-11-13; match status is 'Live', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-11-15T11:08:05",
-   "key": "2026-11-14-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-11-14; sitemap date 2026-11-14 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-11-15T11:08:13",
-   "key": "2026-11-14-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-11-14; sitemap date 2026-11-14 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-11-15T11:08:20",
-   "key": "2026-11-14-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-11-14; sitemap date 2026-11-14 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "13TQ"
-   ],
-   "checked_at": "2026-11-17T12:00:34",
-   "key": "2026-11-15-Afghanistan-Zimbabwe",
-   "reason": "date 2026-11-13 != 2026-11-15; sitemap date 2026-11-15 != page date 2026-11-13; match status is 'Live', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-11-18T11:52:13",
-   "key": "2026-11-17-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-11-17; sitemap date 2026-11-17 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PA"
-   ],
-   "checked_at": "2026-11-18T11:52:21",
-   "key": "2026-11-17-Afghanistan-Zimbabwe",
-   "reason": "date 2027-10-11 != 2026-11-17; sitemap date 2026-11-17 != page date 2027-10-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-11-18T11:52:29",
-   "key": "2026-11-17-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-11-17; sitemap date 2026-11-17 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-11-18T11:52:36",
-   "key": "2026-11-17-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-11-17; sitemap date 2026-11-17 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-11-20T11:50:06",
-   "key": "2026-11-19-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-11-19; sitemap date 2026-11-19 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PA"
-   ],
-   "checked_at": "2026-11-20T11:50:14",
-   "key": "2026-11-19-Afghanistan-Zimbabwe",
-   "reason": "date 2027-10-11 != 2026-11-19; sitemap date 2026-11-19 != page date 2027-10-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-11-20T11:50:21",
-   "key": "2026-11-19-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-11-19; sitemap date 2026-11-19 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-11-20T11:50:29",
-   "key": "2026-11-19-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-11-19; sitemap date 2026-11-19 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-11-23T13:08:17",
-   "key": "2026-11-22-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-11-22; sitemap date 2026-11-22 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PA"
-   ],
-   "checked_at": "2026-11-23T13:08:24",
-   "key": "2026-11-22-Afghanistan-Zimbabwe",
-   "reason": "date 2027-10-11 != 2026-11-22; sitemap date 2026-11-22 != page date 2027-10-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-11-23T13:08:32",
-   "key": "2026-11-22-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-11-22; sitemap date 2026-11-22 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-11-23T13:08:40",
-   "key": "2026-11-22-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-11-22; sitemap date 2026-11-22 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-11-26T12:46:31",
-   "key": "2026-11-25-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-11-25; sitemap date 2026-11-25 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PA"
-   ],
-   "checked_at": "2026-11-26T12:46:39",
-   "key": "2026-11-25-Afghanistan-Zimbabwe",
-   "reason": "date 2027-10-11 != 2026-11-25; sitemap date 2026-11-25 != page date 2027-10-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-11-26T12:46:46",
-   "key": "2026-11-25-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-11-25; sitemap date 2026-11-25 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-11-26T12:46:54",
-   "key": "2026-11-25-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-11-25; sitemap date 2026-11-25 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
     "14RD"
    ],
    "checked_at": "2026-11-26T12:47:12",
    "key": "2026-11-07-Kathmandu Gorkhas-Lumbini Lions",
    "reason": "rendered 1 candidate page(s) for 2026-11-07; none confirmed"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-11-29T12:06:23",
-   "key": "2026-11-28-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-11-28; sitemap date 2026-11-28 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PA"
-   ],
-   "checked_at": "2026-11-29T12:06:30",
-   "key": "2026-11-28-Afghanistan-Zimbabwe",
-   "reason": "date 2027-10-11 != 2026-11-28; sitemap date 2026-11-28 != page date 2027-10-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-11-29T12:06:38",
-   "key": "2026-11-28-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-11-28; sitemap date 2026-11-28 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-11-29T12:06:45",
-   "key": "2026-11-28-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-11-28; sitemap date 2026-11-28 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-12-01T21:30:41",
-   "key": "2026-11-30-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-11-30; sitemap date 2026-11-30 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PA"
-   ],
-   "checked_at": "2026-12-01T21:30:48",
-   "key": "2026-11-30-Afghanistan-Zimbabwe",
-   "reason": "date 2027-10-11 != 2026-11-30; sitemap date 2026-11-30 != page date 2027-10-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-12-01T21:30:55",
-   "key": "2026-11-30-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-11-30; sitemap date 2026-11-30 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-12-01T21:31:02",
-   "key": "2026-11-30-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-11-30; sitemap date 2026-11-30 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-12-04T04:30:49",
-   "key": "2026-12-03-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-12-03; sitemap date 2026-12-03 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PA"
-   ],
-   "checked_at": "2026-12-04T04:30:56",
-   "key": "2026-12-03-Afghanistan-Zimbabwe",
-   "reason": "date 2027-10-11 != 2026-12-03; sitemap date 2026-12-03 != page date 2027-10-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-12-04T04:31:04",
-   "key": "2026-12-03-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-12-03; sitemap date 2026-12-03 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-12-04T04:31:11",
-   "key": "2026-12-03-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-12-03; sitemap date 2026-12-03 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14P4"
-   ],
-   "checked_at": "2026-12-07T05:04:21",
-   "key": "2026-12-06-Afghanistan-Pakistan",
-   "reason": "date 2027-10-08 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-10-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PA"
-   ],
-   "checked_at": "2026-12-07T05:04:29",
-   "key": "2026-12-06-Afghanistan-Zimbabwe",
-   "reason": "date 2027-10-11 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-10-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PF"
-   ],
-   "checked_at": "2026-12-07T05:04:36",
-   "key": "2026-12-06-Afghanistan-India",
-   "reason": "date 2027-10-14 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-10-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14PM"
-   ],
-   "checked_at": "2026-12-07T05:04:44",
-   "key": "2026-12-06-Afghanistan-Australia",
-   "reason": "date 2027-10-18 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-10-18; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "158F"
-   ],
-   "checked_at": "2026-12-07T05:04:51",
-   "key": "2026-12-06-England U19-Pakistan U19",
-   "reason": "sitemap date 2026-12-06 != page date 2026-12-07; match status is 'Live', not finished"
-  },
-  {
-   "checked": [
-    "15ES"
-   ],
-   "checked_at": "2026-12-07T05:04:59",
-   "key": "2026-12-06-Nepal U19 Women-United Arab Emirates U19 Women",
-   "reason": "date 2026-12-12 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-12; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "15ET"
-   ],
-   "checked_at": "2026-12-07T05:05:07",
-   "key": "2026-12-06-Bangladesh U19 Women-Sri Lanka U19 Women",
-   "reason": "date 2026-12-12 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-12; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "15EV"
-   ],
-   "checked_at": "2026-12-07T05:05:14",
-   "key": "2026-12-06-India U19 Women-Pakistan U19 Women",
-   "reason": "date 2026-12-13 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-13; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "15EW"
-   ],
-   "checked_at": "2026-12-07T05:05:22",
-   "key": "2026-12-06-Sri Lanka U19 Women-United Arab Emirates U19 Women",
-   "reason": "date 2026-12-14 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "15EX"
-   ],
-   "checked_at": "2026-12-07T05:05:29",
-   "key": "2026-12-06-Bangladesh U19 Women-Nepal U19 Women",
-   "reason": "date 2026-12-14 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "15F0"
-   ],
-   "checked_at": "2026-12-07T05:05:36",
-   "key": "2026-12-06-Bangladesh U19 Women-United Arab Emirates U19 Women",
-   "reason": "date 2026-12-16 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-16; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "15F1"
-   ],
-   "checked_at": "2026-12-07T05:05:44",
-   "key": "2026-12-06-Nepal U19 Women-Sri Lanka U19 Women",
-   "reason": "date 2026-12-16 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-16; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14XQ"
-   ],
-   "checked_at": "2026-12-07T05:05:52",
-   "key": "2026-12-06-New Zealand U19 Women-Pakistan U19 Women",
-   "reason": "date 2027-01-24 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-01-24; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14XY"
-   ],
-   "checked_at": "2026-12-07T05:06:00",
-   "key": "2026-12-06-New Zealand U19 Women-South Africa U19 Women",
-   "reason": "date 2027-01-26 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-01-26; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14XI"
-   ],
-   "checked_at": "2026-12-07T05:06:08",
-   "key": "2026-12-06-Pakistan U19 Women-South Africa U19 Women",
-   "reason": "date 2027-01-22 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-01-22; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14XJ"
-   ],
-   "checked_at": "2026-12-07T05:06:15",
-   "key": "2026-12-06-India U19 Women-West Indies U19 Women",
-   "reason": "date 2027-01-22 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-01-22; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "154Y"
-   ],
-   "checked_at": "2026-12-07T05:06:23",
-   "key": "2026-12-06-Pakistan U19-West Indies U19",
-   "reason": "date 2010-01-25 != 2026-12-06; sitemap date 2026-12-06 != page date 2010-01-25; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "U34"
-   ],
-   "checked_at": "2026-12-07T05:06:31",
-   "key": "2026-12-06-India U19-Sri Lanka U19",
-   "reason": "date 2014-02-24 != 2026-12-06; sitemap date 2026-12-06 != page date 2014-02-24; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14ON"
-   ],
-   "checked_at": "2026-12-07T05:06:39",
-   "key": "2026-12-06-South Africa U19-United States of America U19",
-   "reason": "date 2010-01-18 != 2026-12-06; sitemap date 2026-12-06 != page date 2010-01-18; teams 'USA U19 v South Africa U19' != 'South Africa U19 v United States of America U19'; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14OS"
-   ],
-   "checked_at": "2026-12-07T05:06:48",
-   "key": "2026-12-06-Australia U19-South Africa U19",
-   "reason": "date 2010-01-20 != 2026-12-06; sitemap date 2026-12-06 != page date 2010-01-20; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14VK"
-   ],
-   "checked_at": "2026-12-07T05:06:56",
-   "key": "2026-12-06-South Africa U19-Sri Lanka U19",
-   "reason": "date 2010-01-24 != 2026-12-06; sitemap date 2026-12-06 != page date 2010-01-24; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "154X"
-   ],
-   "checked_at": "2026-12-07T05:07:04",
-   "key": "2026-12-06-New Zealand U19-South Africa U19",
-   "reason": "date 2010-01-25 != 2026-12-06; sitemap date 2026-12-06 != page date 2010-01-25; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14XN"
-   ],
-   "checked_at": "2026-12-07T05:07:12",
-   "key": "2026-12-06-England U19 Women-Sri Lanka U19 Women",
-   "reason": "date 2027-01-23 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-01-23; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14XP"
-   ],
-   "checked_at": "2026-12-07T05:07:20",
-   "key": "2026-12-06-India U19 Women-Nepal U19 Women",
-   "reason": "date 2027-01-24 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-01-24; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14XX"
-   ],
-   "checked_at": "2026-12-07T05:07:29",
-   "key": "2026-12-06-Nepal U19 Women-West Indies U19 Women",
-   "reason": "date 2027-01-26 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-01-26; match status is 'Upcoming', not finished"
   },
   {
    "checked": [
@@ -20181,86 +19322,6 @@
   },
   {
    "checked": [
-    "11AQ"
-   ],
-   "checked_at": "2026-12-07T05:07:50",
-   "key": "2026-12-06-India-Sri Lanka",
-   "reason": "date 2026-12-13 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-13; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "10MD"
-   ],
-   "checked_at": "2026-12-07T05:07:57",
-   "key": "2026-12-06-Bangladesh-South Africa",
-   "reason": "sitemap date 2026-12-06 != page date 2026-12-07; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "1227"
-   ],
-   "checked_at": "2026-12-07T05:08:04",
-   "key": "2026-12-06-ENGW-A-INDW-A",
-   "reason": "date 2026-12-08 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-08; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "1538"
-   ],
-   "checked_at": "2026-12-07T05:08:12",
-   "key": "2026-12-06-FATA-KARB",
-   "reason": "match status is 'Live', not finished"
-  },
-  {
-   "checked": [
-    "1539"
-   ],
-   "checked_at": "2026-12-07T05:08:19",
-   "key": "2026-12-06-MUL-SRB",
-   "reason": "match status is 'Live', not finished"
-  },
-  {
-   "checked": [
-    "14AJ"
-   ],
-   "checked_at": "2026-12-07T05:08:27",
-   "key": "2026-12-06-GRB-NCH",
-   "reason": "date 2026-12-13 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-13; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "14AK"
-   ],
-   "checked_at": "2026-12-07T05:08:35",
-   "key": "2026-12-06-RNO-TUS",
-   "reason": "date 2026-12-13 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-13; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "13RZ"
-   ],
-   "checked_at": "2026-12-07T05:08:42",
-   "key": "2026-12-06-AUCK-WEL",
-   "reason": "sitemap date 2026-12-06 != page date 2026-12-07; match status is 'Live', not finished"
-  },
-  {
-   "checked": [
-    "13S0"
-   ],
-   "checked_at": "2026-12-07T05:08:49",
-   "key": "2026-12-06-CANT-NB",
-   "reason": "sitemap date 2026-12-06 != page date 2026-12-07; match status is 'Live', not finished"
-  },
-  {
-   "checked": [
-    "117Y"
-   ],
-   "checked_at": "2026-12-07T05:08:57",
-   "key": "2026-12-06-Australia-New Zealand",
-   "reason": "date 2026-12-09 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-09; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
     "131N"
    ],
    "checked_at": "2026-12-07T05:09:06",
@@ -20269,1022 +19330,14 @@
   },
   {
    "checked": [
-    "146A"
+    "14SF"
    ],
-   "checked_at": "2026-12-07T05:09:13",
-   "key": "2026-12-06-IND-W-SA-W",
-   "reason": "date 2026-12-09 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-09; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "1582"
-   ],
-   "checked_at": "2026-12-07T05:09:21",
-   "key": "2026-12-06-PAK-W-WI-W",
-   "reason": "date 2026-12-09 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-09; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "12K5"
-   ],
-   "checked_at": "2026-12-07T05:09:28",
-   "key": "2026-12-06-BAN-W-NZ-W",
-   "reason": "date 2026-12-10 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-10; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "15EQ"
-   ],
-   "checked_at": "2026-12-07T05:09:36",
-   "key": "2026-12-06-PAKWU19-THAI-U19W",
-   "reason": "date 2026-12-11 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "15ER"
-   ],
-   "checked_at": "2026-12-07T05:09:46",
-   "key": "2026-12-06-INA-U19W-INDWU19",
-   "reason": "date 2026-12-11 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-11; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "12ZV"
-   ],
-   "checked_at": "2026-12-07T05:09:53",
-   "key": "2026-12-06-MLR-PRS",
-   "reason": "date 2026-12-12 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-12; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "1302"
-   ],
-   "checked_at": "2026-12-07T05:10:00",
-   "key": "2026-12-06-BRH-SYS",
-   "reason": "date 2026-12-15 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-15; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "1303"
-   ],
-   "checked_at": "2026-12-07T05:10:08",
-   "key": "2026-12-06-ADS-SYT",
-   "reason": "date 2026-12-16 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-16; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "141F"
-   ],
-   "checked_at": "2026-12-07T05:10:15",
-   "key": "2026-12-06-BRD-VID",
-   "reason": "date 2026-12-14 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "141G"
-   ],
-   "checked_at": "2026-12-07T05:10:23",
-   "key": "2026-12-06-BEN-UP",
-   "reason": "date 2026-12-14 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "141H"
-   ],
-   "checked_at": "2026-12-07T05:10:31",
-   "key": "2026-12-06-ODSA-PDC",
-   "reason": "date 2026-12-14 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "13XI"
-   ],
-   "checked_at": "2026-12-07T05:10:38",
-   "key": "2026-12-06-MIZ-SIKM",
-   "reason": "date 2026-12-14 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "13XJ"
-   ],
-   "checked_at": "2026-12-07T05:10:47",
-   "key": "2026-12-06-MGLY-NAGL",
-   "reason": "date 2026-12-14 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "13XK"
-   ],
-   "checked_at": "2026-12-07T05:10:54",
-   "key": "2026-12-06-AP-MNP",
-   "reason": "date 2026-12-14 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-14; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "157V"
-   ],
-   "checked_at": "2026-12-07T05:11:02",
-   "key": "2026-12-06-AUS-W-SL-W",
-   "reason": "date 2026-12-15 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-15; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "10MH"
-   ],
-   "checked_at": "2026-12-07T05:11:10",
-   "key": "2026-12-06-England-South Africa",
-   "reason": "date 2026-12-17 != 2026-12-06; sitemap date 2026-12-06 != page date 2026-12-17; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "139R"
-   ],
-   "checked_at": "2026-12-07T05:11:18",
-   "key": "2026-12-06-England-Pakistan",
-   "reason": "date 2027-05-15 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-05-15; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "11AW"
-   ],
-   "checked_at": "2026-12-07T05:11:26",
-   "key": "2026-12-06-India-Zimbabwe",
-   "reason": "date 2027-01-03 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-01-03; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "155A"
-   ],
-   "checked_at": "2026-12-07T05:11:33",
-   "key": "2026-12-06-Canada-United Arab Emirates",
-   "reason": "sitemap date 2026-12-06 != page date 2026-12-07; match status is 'Live', not finished"
-  },
-  {
-   "checked": [
-    "14X6"
-   ],
-   "checked_at": "2026-12-07T05:11:40",
-   "key": "2026-12-06-ENG-W-SL-W",
-   "reason": "date 2027-02-01 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-02-01; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "159H"
-   ],
-   "checked_at": "2026-12-07T05:11:48",
-   "key": "2026-12-06-HAM-Norway",
-   "reason": "date 2027-05-21 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-05-21; match status is 'Upcoming', not finished"
-  },
-  {
-   "checked": [
-    "159Z"
-   ],
-   "checked_at": "2026-12-07T05:11:56",
-   "key": "2026-12-06-GLM-Norway",
-   "reason": "date 2027-05-28 != 2026-12-06; sitemap date 2026-12-06 != page date 2027-05-28; match status is 'Upcoming', not finished"
+   "checked_at": "2026-12-07T05:31:15",
+   "key": "2026-12-06-DC-GG",
+   "reason": "page did not render a match (no event schema)"
   }
  ],
  "pending": [
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/lancs-vs-leic-5th-t20-t20-blast-2027-match-updates-159J",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "LANCS",
-   "team_b": "LEIC"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/leic-vs-yor-13th-t20-t20-blast-2027-match-updates-159R",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "LEIC",
-   "team_b": "YOR"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dbs-vs-mdx-2nd-t20-t20-blast-2027-match-updates-159G",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DBS",
-   "team_b": "MDX"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dbs-vs-dur-10th-t20-t20-blast-2027-match-updates-159O",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DBS",
-   "team_b": "DUR"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/andr-vs-mp-13th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141R",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ANDR",
-   "team_b": "MP"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mt-vs-nl-10th-match-super-90-league-2026-match-updates-15DR",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MT",
-   "team_b": "NL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/can-vs-ita-9th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-155B",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Canada",
-   "team_b": "Italy"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kuw-vs-nam-12th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156A",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Kuwait",
-   "team_b": "Namibia"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/bhu-vs-thai-6th-t20i-gelephu-mens-t20i-series-2026-match-updates-15FQ",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BHU",
-   "team_b": "THAI"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/brn-vs-nep-a-7th-t20i-gelephu-mens-t20i-series-2026-match-updates-15FR",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BRN",
-   "team_b": "NEP-A"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/iai-vs-mat-12th-t20-oman-d20-league-2026-match-updates-158T",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "IAI",
-   "team_b": "MAT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mat-vs-mut-13th-t20-oman-d20-league-2026-match-updates-158U",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MAT",
-   "team_b": "MUT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mut-vs-ros-11th-t20-oman-d20-league-2026-match-updates-158S",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MUT",
-   "team_b": "ROS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/gg-vs-mie-22nd-t20-international-league-t20-2026-match-updates-14SC",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "GG",
-   "team_b": "MIE"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dc-vs-sw-23rd-t20-international-league-t20-2026-match-updates-14SD",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DC",
-   "team_b": "SW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/adkr-vs-sw-24th-t20-international-league-t20-2026-match-updates-14SE",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ADKR",
-   "team_b": "SW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dc-vs-gg-25th-t20-international-league-t20-2026-match-updates-14SF",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DC",
-   "team_b": "GG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/adkr-vs-dv-27th-t20-international-league-t20-2026-match-updates-14SH",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ADKR",
-   "team_b": "DV"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dc-vs-mie-28th-t20-international-league-t20-2026-match-updates-14SI",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DC",
-   "team_b": "MIE"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dv-vs-gg-29th-t20-international-league-t20-2026-match-updates-14SJ",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DV",
-   "team_b": "GG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/adkr-vs-dc-30th-t20-international-league-t20-2026-match-updates-14SK",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ADKR",
-   "team_b": "DC"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/tbc-vs-tbc-qualifier-1st-t20-international-league-t20-2026-match-updates-14SL",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "TBC",
-   "team_b": "TBC"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-a-vs-sa-a-1st-multi-day-england-a-tour-of-south-africa-2026-match-updates-128O",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ENG-A",
-   "team_b": "SA-A"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/tas-vs-vic-19th-first-class-sheffield-shield-2026-27-match-updates-134C",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "TAS",
-   "team_b": "VIC"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/qld-vs-waca-20th-first-class-sheffield-shield-2026-27-match-updates-134D",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "QLD",
-   "team_b": "WACA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nsw-vs-saca-21st-first-class-sheffield-shield-2026-27-match-updates-134E",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "NSW",
-   "team_b": "SACA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nsw-vs-vic-22nd-first-class-sheffield-shield-2026-27-match-updates-134F",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "NSW",
-   "team_b": "VIC"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/qld-vs-tas-23rd-first-class-sheffield-shield-2026-27-match-updates-134G",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "QLD",
-   "team_b": "TAS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/saca-vs-waca-24th-first-class-sheffield-shield-2026-27-match-updates-134H",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "SACA",
-   "team_b": "WACA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/saca-vs-tas-25th-first-class-sheffield-shield-2026-27-match-updates-134I",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "SACA",
-   "team_b": "TAS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nsw-vs-qld-26th-first-class-sheffield-shield-2026-27-match-updates-134J",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "NSW",
-   "team_b": "QLD"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/vic-vs-waca-27th-first-class-sheffield-shield-2026-27-match-updates-134K",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "VIC",
-   "team_b": "WACA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/tas-vs-waca-28th-first-class-sheffield-shield-2026-27-match-updates-134L",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "TAS",
-   "team_b": "WACA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/qld-vs-saca-30th-first-class-sheffield-shield-2026-27-match-updates-134N",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "QLD",
-   "team_b": "SACA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/jsy-vs-kuw-7th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-1559",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "JSY",
-   "team_b": "Kuwait"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/jsy-vs-ugn-10th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-155C",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "JSY",
-   "team_b": "Uganda"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nep-vs-uae-11th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-1569",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Nepal",
-   "team_b": "United Arab Emirates"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/jsy-vs-nep-13th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156B",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "JSY",
-   "team_b": "Nepal"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/can-vs-nam-14th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156C",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Canada",
-   "team_b": "Namibia"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kuw-vs-ugn-15th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156D",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Kuwait",
-   "team_b": "Uganda"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ita-vs-uae-16th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156E",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Italy",
-   "team_b": "United Arab Emirates"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/can-vs-nep-17th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156F",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Canada",
-   "team_b": "Nepal"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/jsy-vs-nam-18th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156G",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "JSY",
-   "team_b": "Namibia"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ita-vs-ugn-19th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156H",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Italy",
-   "team_b": "Uganda"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kuw-vs-uae-20th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156I",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Kuwait",
-   "team_b": "United Arab Emirates"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ita-vs-kuw-21st-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156J",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Italy",
-   "team_b": "Kuwait"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/can-vs-jsy-22nd-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156K",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Canada",
-   "team_b": "JSY"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nam-vs-nep-23rd-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156L",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Namibia",
-   "team_b": "Nepal"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/uae-vs-ugn-24th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156M",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "United Arab Emirates",
-   "team_b": "Uganda"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nam-vs-uae-25th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156N",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Namibia",
-   "team_b": "United Arab Emirates"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ita-vs-jsy-26th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156O",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Italy",
-   "team_b": "JSY"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kuw-vs-nep-27th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156P",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Kuwait",
-   "team_b": "Nepal"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/can-vs-ugn-28th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156Q",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "Canada",
-   "team_b": "Uganda"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dr-vs-et-8th-match-super-90-league-2026-match-updates-15DP",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DR",
-   "team_b": "ET"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/hw-vs-pt-9th-match-super-90-league-2026-match-updates-15DQ",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "HW",
-   "team_b": "PT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dr-vs-lg-11th-match-super-90-league-2026-match-updates-15DS",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DR",
-   "team_b": "LG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/et-vs-pt-12th-match-super-90-league-2026-match-updates-15DT",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ET",
-   "team_b": "PT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/hw-vs-mt-13th-match-super-90-league-2026-match-updates-15DU",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "HW",
-   "team_b": "MT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dr-vs-nl-14th-match-super-90-league-2026-match-updates-15DV",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DR",
-   "team_b": "NL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/lg-vs-pt-15th-match-super-90-league-2026-match-updates-15DW",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "LG",
-   "team_b": "PT"
-  },
   {
    "attempts": 0,
    "category": "cricsheet_missing",
@@ -27629,6 +25682,804 @@
   },
   {
    "attempts": 0,
+   "category": "cricsheet_withheld",
+   "crex_url": "/cricket-live-score/afg-vs-pak-2nd-odi-world-cup-2027-match-updates-14P4",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Afghanistan",
+   "team_b": "Pakistan"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_withheld",
+   "crex_url": "/cricket-live-score/afg-vs-zim-8th-odi-world-cup-2027-match-updates-14PA",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Afghanistan",
+   "team_b": "Zimbabwe"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_withheld",
+   "crex_url": "/cricket-live-score/afg-vs-ind-13th-odi-world-cup-2027-match-updates-14PF",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Afghanistan",
+   "team_b": "India"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_withheld",
+   "crex_url": "/cricket-live-score/afg-vs-aus-20th-odi-world-cup-2027-match-updates-14PM",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Afghanistan",
+   "team_b": "Australia"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/eng-u19-vs-pak-u19-2nd-youth-odi-england-u19-tour-of-pakistan-2026-match-updates-158F",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "England U19",
+   "team_b": "Pakistan U19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/nepwu19-vs-uaewu19-3rd-youth-t20-womens-u19-asia-cup-2026-match-updates-15ES",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Nepal U19 Women",
+   "team_b": "United Arab Emirates U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/banwu19-vs-slwu19-4th-youth-t20-womens-u19-asia-cup-2026-match-updates-15ET",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Bangladesh U19 Women",
+   "team_b": "Sri Lanka U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/indwu19-vs-pakwu19-6th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EV",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "India U19 Women",
+   "team_b": "Pakistan U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/slwu19-vs-uaewu19-7th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EW",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Sri Lanka U19 Women",
+   "team_b": "United Arab Emirates U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/banwu19-vs-nepwu19-8th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EX",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Bangladesh U19 Women",
+   "team_b": "Nepal U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/banwu19-vs-uaewu19-11th-youth-t20-womens-u19-asia-cup-2026-match-updates-15F0",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Bangladesh U19 Women",
+   "team_b": "United Arab Emirates U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/nepwu19-vs-slwu19-12th-youth-t20-womens-u19-asia-cup-2026-match-updates-15F1",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Nepal U19 Women",
+   "team_b": "Sri Lanka U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/nzwu19-vs-pakwu19-15th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XQ",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "New Zealand U19 Women",
+   "team_b": "Pakistan U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/nzwu19-vs-sawu19-23rd-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XY",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "New Zealand U19 Women",
+   "team_b": "South Africa U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/pakwu19-vs-sawu19-7th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XI",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Pakistan U19 Women",
+   "team_b": "South Africa U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/indwu19-vs-wiwu19-8th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XJ",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "India U19 Women",
+   "team_b": "West Indies U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/pak-u19-vs-wi-u19-37th-youth-odi-u19-world-cup-2010-match-updates-154Y",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Pakistan U19",
+   "team_b": "West Indies U19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ind-u19-vs-sl-u19-35th-match-u19-world-cup-2014-match-updates-U34",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "India U19",
+   "team_b": "Sri Lanka U19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/sa-u19-vs-usa-u19-16th-youth-odi-u19-world-cup-2010-match-updates-14ON",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "South Africa U19",
+   "team_b": "United States of America U19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/aus-u19-vs-sa-u19-21st-youth-odi-u19-world-cup-2010-match-updates-14OS",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Australia U19",
+   "team_b": "South Africa U19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/sa-u19-vs-sl-u19-32nd-youth-odi-u19-world-cup-2010-match-updates-14VK",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "South Africa U19",
+   "team_b": "Sri Lanka U19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/nz-u19-vs-sa-u19-36th-youth-odi-u19-world-cup-2010-match-updates-154X",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "New Zealand U19",
+   "team_b": "South Africa U19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/engwu19-vs-slwu19-12th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XN",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "England U19 Women",
+   "team_b": "Sri Lanka U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/indwu19-vs-nepwu19-14th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XP",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "India U19 Women",
+   "team_b": "Nepal U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/nepwu19-vs-wiwu19-22nd-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XX",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Nepal U19 Women",
+   "team_b": "West Indies U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ind-vs-sl-1st-odi-sri-lanka-tour-of-india-2026-match-updates-11AQ",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "India",
+   "team_b": "Sri Lanka"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ban-vs-sa-3rd-odi-bangladesh-tour-of-south-africa-2026-match-updates-10MD",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "Bangladesh",
+   "team_b": "South Africa"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/engw-a-vs-indw-a-1st-one-day-england-a-women-tour-of-india-2026-match-updates-1227",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "ENGW-A",
+   "team_b": "INDW-A"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/fata-vs-karb-25th-first-class-quaid-e-azam-trophy-gold-2026-match-updates-1538",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "FATA",
+   "team_b": "KARB"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mul-vs-srb-26th-first-class-quaid-e-azam-trophy-gold-2026-match-updates-1539",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MUL",
+   "team_b": "SRB"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/grb-vs-nch-10th-list-a-csa-provincial-one-day-challenge-division-two-2026-27-match-updates-14AJ",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "GRB",
+   "team_b": "NCH"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/rno-vs-tus-11th-list-a-csa-provincial-one-day-challenge-division-two-2026-27-match-updates-14AK",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "RNO",
+   "team_b": "TUS"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/auck-vs-wel-7th-first-class-plunket-shield-2026-27-match-updates-13RZ",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AUCK",
+   "team_b": "WEL"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/cant-vs-nb-8th-first-class-plunket-shield-2026-27-match-updates-13S0",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "CANT",
+   "team_b": "NB"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/aus-vs-nz-1st-test-new-zealand-tour-of-australia-2026-27-match-updates-117Y",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "Test",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "Australia",
+   "team_b": "New Zealand"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ind-w-vs-sa-w-only-india-women-tour-of-south-africa-2026-match-updates-146A",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "IND-W",
+   "team_b": "SA-W"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/pak-w-vs-wi-w-1st-t20i-pakistan-women-tour-of-west-indies-2026-match-updates-1582",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "PAK-W",
+   "team_b": "WI-W"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ban-w-vs-nz-w-1st-t20i-bangladesh-women-tour-of-new-zealand-2026-match-updates-12K5",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "BAN-W",
+   "team_b": "NZ-W"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/pakwu19-vs-thai-u19w-1st-youth-t20-womens-u19-asia-cup-2026-match-updates-15EQ",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "PAKWU19",
+   "team_b": "THAI-U19W"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ina-u19w-vs-indwu19-2nd-youth-t20-womens-u19-asia-cup-2026-match-updates-15ER",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "INA-U19W",
+   "team_b": "INDWU19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mlr-vs-prs-1st-t20-big-bash-league-2026-27-match-updates-12ZV",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MLR",
+   "team_b": "PRS"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/brh-vs-sys-2nd-t20-big-bash-league-2026-27-match-updates-1302",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "BRH",
+   "team_b": "SYS"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ads-vs-syt-3rd-t20-big-bash-league-2026-27-match-updates-1303",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "ADS",
+   "team_b": "SYT"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/brd-vs-vid-1st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141F",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "BRD",
+   "team_b": "VID"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ben-vs-up-2nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141G",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "BEN",
+   "team_b": "UP"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/odsa-vs-pdc-3rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141H",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "ODSA",
+   "team_b": "PDC"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/miz-vs-sikm-1st-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XI",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MIZ",
+   "team_b": "SIKM"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mgly-vs-nagl-2nd-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XJ",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MGLY",
+   "team_b": "NAGL"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ap-vs-mnp-3rd-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XK",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AP",
+   "team_b": "MNP"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/aus-w-vs-sl-w-1st-odi-australia-women-tour-of-sri-lanka-2026-match-updates-157V",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AUS-W",
+   "team_b": "SL-W"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/eng-vs-sa-1st-test-england-tour-of-south-africa-2026-27-match-updates-10MH",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "Test",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "England",
+   "team_b": "South Africa"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/eng-vs-pak-1st-odi-pakistan-tour-of-england-2027-match-updates-139R",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "England",
+   "team_b": "Pakistan"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ind-vs-zim-1st-odi-zimbabwe-tour-of-india-2027-match-updates-11AW",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "India",
+   "team_b": "Zimbabwe"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/can-vs-uae-8th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-155A",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "Canada",
+   "team_b": "United Arab Emirates"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/eng-w-vs-sl-w-1st-t20i-england-women-tour-of-sri-lanka-2027-match-updates-14X6",
+   "date": "2026-12-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "ENG-W",
+   "team_b": "SL-W"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ham-vs-nor-3rd-t20-t20-blast-2027-match-updates-159H",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "HAM",
+   "team_b": "Norway"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/glm-vs-nor-21st-t20-t20-blast-2027-match-updates-159Z",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "GLM",
+   "team_b": "Norway"
+  },
+  {
+   "attempts": 0,
    "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/saca-vs-vic-25th-f-class-sheffield-shield-2024-25-match-updates-QIV",
    "date": "2026-12-05",
@@ -32025,6 +30876,20 @@
   },
   {
    "attempts": 0,
+   "category": "cricsheet_withheld",
+   "crex_url": "/cricket-live-score/afg-vs-zim-final-odi-tri-nation-series-in-uae-2026-match-updates-13TL",
+   "date": "2026-10-23",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Afghanistan",
+   "team_b": "Zimbabwe"
+  },
+  {
+   "attempts": 0,
    "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/rno-vs-sa-e-47th-match-csa-pro-t20-cup-2026-match-updates-14JJ",
    "date": "2026-10-22",
@@ -33296,6 +32161,20 @@
    "rejected_ids": [],
    "team_a": "MYS",
    "team_b": "RAN"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_withheld",
+   "crex_url": "/cricket-live-score/afg-vs-ban-only-test-afghanistan-vs-bangladesh-in-uae-2026-match-updates-13TH",
+   "date": "2026-10-09",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "Test",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Afghanistan",
+   "team_b": "Bangladesh"
   },
   {
    "attempts": 0,
