@@ -30,9 +30,8 @@ MAX_LINES = 120     # lines kept per match
 BUDGET_SECS = 40.0  # one source's read stops after this long so the minute's run still ends in time
 SKIP_MARKET = re.compile(r"^(match odds|match winner|draw no bet|double chance|team to lead|2-way match|to win the match|match betting)", re.I)
 OVER_UNDER = re.compile(r"^(?P<side>over|under)\s*(?P<line>\d+(?:\.\d+)?)?$", re.I)
-K_TEAM_TOTAL = re.compile(r"^Total Runs - (?P<side>Home|Away) Team, Innings (?P<inn>\d)$")
 K_SIDE = re.compile(r"\b(Home|Away) Team\b")
-K_RUNS = re.compile(r"^Total Runs - (?P<side>Home|Away) Team(?:, Innings (?P<inn>[12]))?(?:,? (?P<what>Over \d+(?:, Delivery \d+)?|Overs 1-\d+|at Fall of Wicket \d+))?$")
+K_RUNS = re.compile(r"^Total Runs - (?P<team>[^,]+?)(?:, Innings (?P<inn>\d))?(?:,? (?P<what>Over \d+(?:, Delivery \d+)?|Overs 1-\d+|at Fall of Wicket \d+))?$")
 E_TEAM_TOTAL = re.compile(r"^(?P<team>.+?) Over/Under (?P<line>\d+(?:\.\d+)?) Runs(?: (?P<inn>1st|2nd|3rd|4th) innings)?$")
 E_PLAYER = re.compile(r"^(?P<p>.+?) - Over/Under (?P<line>\d+(?:\.\d+)?) Runs(?: (?P<inn>1st|2nd) innings)?$")
 E_LINE = re.compile(r"\s*\bOver/Under (?P<line>\d+(?:\.\d+)?)\b")
@@ -128,7 +127,7 @@ def _pick(market: str, outcomes: list[tuple[str, float]], book: str) -> dict | N
 
 
 # ----------------------------------------------------------------------------------------------------------------------------------- Feed K
-def _k_session(m: re.Match, team: str) -> str:
+def _k_session(m: re.Match) -> str:
     """A session in the words the engine and the grader read: one over, one ball, the first N overs or the runs at a wicket."""
     what, inn = m["what"], f" {'1st' if m['inn'] == '1' else '2nd'} Innings" if m["inn"] else ""
     nums = re.findall(r"\d+", what)
@@ -138,7 +137,7 @@ def _k_session(m: re.Match, team: str) -> str:
         name = f"Runs at Fall of Wicket {nums[0]}"
     else:
         name = f"Over {nums[0]} Delivery {nums[1]} Runs" if len(nums) == 2 else f"Runs in Over {nums[0]}"
-    return f"{team} {name}{inn}"
+    return f"{m['team']} {name}{inn}"
 
 
 def k_lines(ev: dict, offers: list[dict], book: str) -> list[dict]:
@@ -167,18 +166,16 @@ def k_lines(ev: dict, offers: list[dict], book: str) -> list[dict]:
             line = ln
             sides[m["side"].lower()] = p
         if sides and line is not None:
-            tt, runs = K_TEAM_TOTAL.match(label), K_RUNS.match(label)
+            # a label names the side as "Home Team" / "Away Team" or by its own name
+            runs = K_RUNS.match(K_SIDE.sub(lambda m: home if m.group(1) == "Home" else away, label))
             player = next((o.get("participant") for o, _ in outs if o.get("participant")), None)
-            if tt:
-                out.append(_ou("team_runs", line, sides, book, team=home if tt["side"] == "Home" else away, inn=int(tt["inn"])))
-            elif player and "total runs" in label.lower():
+            if player and "total runs" in label.lower():
                 out.append(_ou("player_runs", line, sides, book, player=player))
-            elif runs and not player:
-                team = home if runs["side"] == "Home" else away
+            elif runs and not player and runs["team"] in (home, away):
                 if runs["what"]:
-                    out.append(_ou("ou", line, sides, book, market=_k_session(runs, team)))
+                    out.append(_ou("ou", line, sides, book, market=_k_session(runs)))
                 else:  # no innings named: a limited-overs side total (a Test's carries ", Innings N")
-                    out.append(_ou("team_runs", line, sides, book, team=team, inn=1))
+                    out.append(_ou("team_runs", line, sides, book, team=runs["team"], inn=int(runs["inn"] or 1)))
             else:
                 name = K_SIDE.sub(lambda m: home if m.group(1) == "Home" else away, label)
                 out.append(_ou("ou", line, sides, book, market=f"{name} - {player}" if player else name))
