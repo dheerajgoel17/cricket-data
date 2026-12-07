@@ -257,6 +257,12 @@ def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, playe
             hits = hits if len(hits) == 1 else []
         if hits:
             return hits
+    if tip.get("match_a") and tip.get("match_b") and not tip.get("start_utc") and (posted := parse_ts(tip.get("posted_at"))):
+        for n in (2, 3):  # a post that names both sides can come days early: the first later day with exactly that one match
+            later = {**tip, "posted_at": (posted + timedelta(days=n)).isoformat()}
+            hits = _one_each(_matches_by(later, matches, index, team, player, pid, False))
+            if hits:
+                return hits if len(hits) == 1 else []
     return []
 
 
@@ -791,7 +797,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 value = int(match["result"] == "win" and archive.team_key(match.get("winner")) == archive.team_key(side))
             resolved = {"kind": "fancy", "team": side or "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": wmarket}
     arc = None
-    if value is None and not wmarket and len(hits) == 1 and scorecard and hits[0][0].get("result") in ("win", "tie", "draw"):
+    if value is None and not wmarket and len(hits) == 1 and scorecard and hits[0][0].get("result") in ("win", "tie", "draw", "no result"):
         match, side, arc = hits[0]
         score = scorecard(match)
         if mtotal and mtotal[1] == "pship_balls":  # settles the moment a stand reaches the line; a shorter one needs the whole tape
@@ -816,6 +822,9 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                     inn = 1
             day = (parse_ts(tip.get("posted_at")).date() - date.fromisoformat(match["date"])).days if parse_ts(tip.get("posted_at")) else 0
             value, voided = _fancy_value(score, side, stat, inn, overs, bat_first, max(day, 0), tip["line"])
+            if overs and value is None and match.get("result") == "no result" and any(
+                    i["team"] == side and i["balls"] < overs * score["bpo"] and i["wkts"] < 10 for i in score["innings"]):
+                voided = True  # play stopped for good before the session's overs were bowled
             resolved = {"kind": "fancy", "team": side, "inn": inn, "player_id": None, "player_name": "", "stat": "",
                         "market": tip["market"] if stat.startswith("fow") else (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if bat_first else "")}
     elif not hits and tip.get("kind") == "prop":
@@ -909,6 +918,7 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
     selections = [{**leg, "posted_at": tip["posted_at"]} for tip in open_tips
                   for leg in (tip.get("legs") if tip.get("kind") == "parlay" else [tip]) or []]
     days = set().union(*(_match_days(tip) | _match_days(tip, ahead=True) | _test_days(tip) for tip in selections))
+    days |= {(posted + timedelta(days=n)).date().isoformat() for tip in selections if (posted := parse_ts(tip.get("posted_at"))) for n in (2, 3)}
     months = {d[:7] for d in days}
     matches = [m for m in pending_provisional(store) if m["date"] in days]
     players = defaultdict(list)
