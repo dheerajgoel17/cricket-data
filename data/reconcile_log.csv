@@ -248,3 +248,5 @@ checked_on,provisional_id,canonical_id,date,status,winner_ok,players_compared,pl
 2026-12-06,crex-nsw-vs-waca-16th-first-class-sheffield-shield-2026-27-match-updates-1349,1544879,2026-12-03,provisional,true,0,0,landed_deleted
 2026-12-06,crex-qld-vs-vic-17th-first-class-sheffield-shield-2026-27-match-updates-134A,1544880,2026-12-03,provisional,true,0,0,landed_deleted
 2026-12-06,crex-saca-vs-tas-18th-first-class-sheffield-shield-2026-27-match-updates-134B,1544881,2026-12-03,provisional,true,0,0,landed_deleted
+2026-12-07,crex-saca-vs-vic-15th-match-sheffield-shield-2026-27-match-updates-1348,1544878,2026-11-24,cricsheet_missing,true,0,0,replaced_by_cricsheet
+2026-12-07,crex-tas-vs-waca-14th-match-sheffield-shield-2026-27-match-updates-1347,1544877,2026-11-23,cricsheet_missing,true,0,0,replaced_by_cricsheet
