@@ -28,6 +28,9 @@
     "api/market.js": {
       "maxDuration": 15
     },
+    "api/trail.js": {
+      "maxDuration": 15
+    },
     "api/inplay.js": {
       "maxDuration": 15
     },
