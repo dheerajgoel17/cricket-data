@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { holdLines, mergeMatches, parseInplayFeed, stampFirst } from "../packages/engine/inplay-lines.js";
 import { historyStorage } from "./inplay-storage.mjs";
-import { createLogger, dbHeaders } from "./inplay-log.mjs";
+import { createLogger, dbHeaders, readScores } from "./inplay-log.mjs";
 import { createMarketLogger } from "./market-log.mjs";
 import { createTrailer, trailStore } from "./inplay-trail.mjs";
 
@@ -135,8 +135,10 @@ async function main() {
   const storage = process.env.INPLAY_LOG === "storage" ? historyStorage({ base, key }) : null;
   const record = storage || process.env.INPLAY_LOG === "1" ? createLogger({ base, key, load: storage?.load, append: storage?.append, siteUrl: String(process.env.SITE_URL || ""), wrapKey: String(process.env.DATA_WRAP_KEY || "").trim() }) : null;
   const marks = process.env.MARKET_LOG === "1" && process.env.SITE_URL ? createMarketLogger({ base, key, siteUrl: String(process.env.SITE_URL), wrapKey: String(process.env.DATA_WRAP_KEY || "").trim() }).bind(null) : null;
+  const siteUrl = String(process.env.SITE_URL || "");
+  const scores = siteUrl ? () => readScores({ siteUrl, wrapKey: String(process.env.DATA_WRAP_KEY || "").trim() }) : null;
   const prev = await loadPrev({ base, key });
-  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), trail: createTrailer(trailStore({ base, key })), record, marks, firsts: prev.firsts, prev });
+  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), trail: createTrailer(trailStore({ base, key }), scores), record, marks, firsts: prev.firsts, prev });
   console.log(JSON.stringify(out));
 }
 

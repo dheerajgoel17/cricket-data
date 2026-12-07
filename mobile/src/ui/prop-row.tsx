@@ -7,6 +7,7 @@ import { StyleSheet, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useAuth } from "@/lib/auth";
 import { addSaved, propKey } from "@/lib/saved";
+import { SubLines } from "@/ui/book-table";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { SwipeSave } from "@/ui/swipe-save-row";
 import { canSwipeSave } from "@/ui/swipe-save";
@@ -99,6 +100,7 @@ function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soF
         )}
       </Press>
       </SwipeSave>
+      <SubLines lines={r.subLines} />
     </View>
   );
 }

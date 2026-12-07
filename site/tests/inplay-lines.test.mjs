@@ -627,3 +627,30 @@ test("a live market is listed only when we hold history for it", async () => {
     assert.equal(scoreLiveRow({ store: null, m: pick(market), sides: ["North", "South"], teams: [["North", 0], ["South", 1]], fmt: 0, gender: 0 }), null);
   }
 });
+
+import { savedPropMarkets } from "@cricket/engine/inplay-lines.js";
+
+test("a saved line that moved with the score is judged at the number it opened at, with that number's grade", () => {
+  // opened 28.5, chased the innings to 92.5; he made 41: over the opening line, under the last one
+  const record = { book: "BookA", kind: "player_runs", player: "A Batter", line: 92.5, over: 1.84, under: 1.84, at: "2026-12-07T05:12:00Z", result: 41, verdict: "under", opened: { line: 28.5, over: 1.9, under: 1.8, at: "2026-12-07T03:34:00Z", result: 41, verdict: "over" } };
+  const [row] = savedRows({ lines: [record] }, ["A", "B"]);
+  assert.deepEqual([row.line, row.outcome], [28.5, "41 · Over"]);
+  assert.deepEqual(savedPropMarkets({ lines: [record] }, ["A", "B"]).map((l) => [l.line, l.over, l.verdict, l.result]), [[28.5, 1.9, "over", 41]]);
+  // the opening number not graded yet: no result, never the last number's
+  const { result: _r, verdict: _v, ...opened } = record.opened;
+  assert.equal(savedRows({ lines: [{ ...record, opened }] }, ["A", "B"])[0].outcome, "No result");
+});
+
+test("a tracked market is one saved row at its first line, with every line it moved through", () => {
+  const record = { book: "A", kind: "player_runs", player: "A Khan", line: 57.5, over: 2.1, under: 1.65, opened: { line: 57.5, over: 2.1, under: 1.65, at: "2026-12-07T06:00:00Z" } };
+  const doc = { lines: [record], moves: { "player|runs|a khan": { kind: "player_runs", player: "A Khan", points: [
+    { at: "2026-12-07T05:00:00Z", line: 22.5, over: 1.85, under: 1.85, score: "0 (0)", book: "A", result: 41, verdict: "over" },
+    { at: "2026-12-07T05:20:00Z", line: 52.5, over: 1.9, under: 1.8, score: "30 (21)", book: "A", result: 41, verdict: "under" },
+  ] } } };
+  const [row, extra] = savedRows(doc, ["Pakistan", "England"], "props");
+  assert.equal(extra, undefined);
+  assert.deepEqual([row.line, row.outcome], [22.5, "41 · Over"]);
+  assert.deepEqual(row.subLines.map((s) => [s.line, s.score, s.outcome]), [[22.5, "0 (0)", "41 · Over"], [52.5, "30 (21)", "41 · Under"]]);
+  const [quote] = savedPropMarkets(doc, ["Pakistan", "England"]);
+  assert.deepEqual([quote.line, quote.over, quote.book, quote.subLines.length], [22.5, 1.85, "A", 2]);
+});

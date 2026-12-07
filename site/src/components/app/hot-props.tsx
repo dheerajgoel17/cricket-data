@@ -35,7 +35,7 @@ import { useLinesLive } from "@/hooks/useLinesLive";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { BookBadge } from "./book-badge";
-import { BookTable } from "./book-table";
+import { BookTable, SubLines, type SubLine } from "./book-table";
 import { TeamFlag } from "./badges";
 import { motion, useReducedMotion } from "motion/react";
 import { DateStrip } from "@/components/app/date-strip";
@@ -63,7 +63,7 @@ const pctClass = (p: number | null) => (p == null ? "text-muted-foreground" : p 
 
 /** One book's own line and over price for the row's player and stat (`bookQuotes`); `best` marks the friendliest one when 2+ books quote. */
 type Quote = { source: string; name: string; line: number; over: number | null; under: number | null; best: boolean; live?: boolean; opened?: number; underAt?: { line: number; price: number }; underOnly?: boolean; moved?: { from: number; to: number; at: string; n: number } };
-interface Row { gender: number | null; comp: string; day: number; idx: number; pid: string; inn: number; name: string; bookName: string; settled?: number | null; stored?: number | null; voided?: boolean; team: string; opp: string; stat: string; line: number; fmt: string; match: string; start: string; over: number; under: number; quotes: Quote[]; prior: number | null; l5: any; l10: any; season: any; h2h: any; ven: any; venue: string; edge: number | null; side?: "over" | "under"; last: { v: number | null; s: string }[]; max: number }
+interface Row { subLines?: SubLine[]; gender: number | null; comp: string; day: number; idx: number; pid: string; inn: number; name: string; bookName: string; settled?: number | null; stored?: number | null; voided?: boolean; team: string; opp: string; stat: string; line: number; fmt: string; match: string; start: string; over: number; under: number; quotes: Quote[]; prior: number | null; l5: any; l10: any; season: any; h2h: any; ven: any; venue: string; edge: number | null; side?: "over" | "under"; last: { v: number | null; s: string }[]; max: number }
 type HistorySeed = { v: number; build: string; generated_at_utc: string; rows: Record<string, any> };
 
 /**
@@ -380,6 +380,7 @@ function CompactPropItem({ r, soFar, out }: { r: Row; soFar: SoFar | null; out: 
         {out ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
         <PropBarsSlot r={r} soFar={soFar} out={out} />
       </div>
+      <SubLines lines={r.subLines} className="relative z-10 px-gutter pb-snug" />
     </li>
   );
 }
@@ -427,6 +428,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf }: { rows: Row[
                       <PropLineIdentity r={r} out={out} linkClass="hover:underline focus-visible:underline" onNameClick={(e) => e.stopPropagation()} />
                       <PropLineMeta r={r} soFar={soFar} out={out} density="dense" />
                       <PropProgress r={r} soFar={soFar} out={out} />
+                      <SubLines lines={r.subLines} />
                     </span>
                   </span>
                 </td>

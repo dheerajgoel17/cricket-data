@@ -147,11 +147,11 @@ test("quoted-only players use player identities and saved grades with missing hi
   assert.deepEqual([pending.idx, pending.name, pending.under, pending.quotes[0].live], [-1, "New Player", 1.9, true]);
 });
 
-test("a batter's saved quotes are one row: the number last read, and it replaces the snapshot's row at another number", () => {
+test("a batter's saved quotes are one row: the number it opened at, and it replaces the snapshot's row at another number", () => {
   const q = (book, line, at) => ({ player: "A Batter", stat: "runs", book, line, at, over: 1.84, under: 1.84 });
   const rows = propQuoteRows([q("early", 28.5, "2026-12-07T03:34:00Z"), q("late", 92.5, "2026-12-07T05:12:00Z")], { a: "A", b: "B", start: "2026-12-07T03:15:00Z", fmt: "ODI" }, null);
-  assert.deepEqual(rows.map((r) => [r.line, r.quotes.map((x) => x.source)]), [[92.5, ["late"]]]);
+  assert.deepEqual(rows.map((r) => [r.line, r.quotes.map((x) => x.source)]), [[28.5, ["early"]]]);
   const live = { name: rows[0].name, stat: "runs", line: 90.5, inn: 0, quotes: [{ live: true }] };
   const before = { name: rows[0].name, stat: "runs", line: 22.5, inn: 0, quotes: [{}] };
-  assert.deepEqual(withPropQuotes([live, before], rows).map((r) => r.line), [22.5, 92.5]);
+  assert.deepEqual(withPropQuotes([live, before], rows).map((r) => r.line), [22.5, 28.5]);
 });

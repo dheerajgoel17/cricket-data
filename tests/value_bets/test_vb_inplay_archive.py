@@ -109,3 +109,66 @@ def test_graded_from_the_data_and_summarised(tmp_path, monkeypatch):
     assert ia.save(root, snapshot([over_line(14.5)], "2026-12-05T09:00:00Z"), SCHEDULE) == []  # a graded record never changes
     cells = ia.summarise(root)["over_runs"]
     assert cells["over"]["1.8-2.0"] == {"n": 1, "hit": 1} and cells["under"]["1.8-2.0"] == {"n": 1, "hit": 0}
+
+
+def test_a_moved_line_is_graded_at_its_opening_number_too(tmp_path, monkeypatch):
+    root = tmp_path / "inplay"
+    ia.save(root, snapshot([over_line(10.5, 1.9, 1.85)]), SCHEDULE)
+    ia.save(root, snapshot([over_line(14.5, 1.7, 2.1)], "2026-12-05T05:30:00Z"), SCHEDULE)
+    match = {"match_id": "m1", "date": "2026-12-05", "team_a": "Northland", "team_b": "Southland", "gender": "male", "result": "win", "players": []}
+
+    class Empty:
+        def __init__(self, root):
+            pass
+
+        def read(self, kind, month):
+            return []
+
+    monkeypatch.setattr(ia, "Store", Empty)
+    monkeypatch.setattr(ia, "pending_provisional", lambda store: [match])
+    monkeypatch.setattr(ia, "_scorecard", lambda m, balls, base: {"fmt": 0, "bpo": 6, "innings": [{"team": "Northland", "runs": 15, "wkts": 0, "balls": 12, "ov": [4, 15]}]})
+    now = datetime(2026, 12, 6, tzinfo=timezone.utc)
+    assert ia.grade(root, tmp_path, None, now) == 2  # 11 runs: under the latest 14.5, over the opening 10.5
+    path = next(root.glob("*/*.json"))
+    record = json.loads(path.read_text())["lines"][0]
+    assert (record["verdict"], record["opened"]["verdict"]) == ("under", "over")
+    cells = ia.summarise(root)["over_runs"]
+    assert cells["over"]["1.8-2.0"] == {"n": 1, "hit": 1}  # the opening price, judged at the opening number
+    # a file graded before this: only the opening number is still to do
+    doc = json.loads(path.read_text())
+    del doc["lines"][0]["opened"]["verdict"], doc["lines"][0]["opened"]["result"]
+    path.write_text(json.dumps(doc))
+    assert ia.grade(root, tmp_path, None, now) == 1
+
+
+def test_a_ladder_is_saved_at_the_line_priced_nearest_evens(tmp_path):
+    ia.save(tmp_path, snapshot([over_line(6.5, 1.5, 2.5), over_line(7.5, 1.85, 1.95), over_line(8.5, 2.6, 1.45)]), SCHEDULE)
+    [record] = json.loads(next(tmp_path.glob("*/*.json")).read_text())["lines"]
+    assert (record["line"], record["opened"]["line"]) == (7.5, 7.5)
+
+
+def test_every_line_a_market_moved_through_is_filed_and_graded(tmp_path, monkeypatch):
+    root = tmp_path / "inplay"
+    ia.save(root, snapshot([over_line(14.5, 1.9, 1.85)]), SCHEDULE)
+    t = int(datetime(2026, 12, 5, 4, 20, tzinfo=timezone.utc).timestamp())
+    market = {"kind": "ou", "market": "Northland Runs in Over 2", "points": [[t, 10.5, 1.9, 1.85, "4/0 (1)", "b1"], [t + 60, 14.5, 1.7, 2.1, None, "b1"]]}
+    trails = [{"kickoff": "2026-12-05T04:10:00Z", "updated_at": "2026-12-05T04:21:00Z", "body": {"home": "Northland", "away": "Southland", "markets": {"m": market}}}]
+    assert ia.file_moves(root, trails, SCHEDULE) == 2
+    assert ia.file_moves(root, trails, SCHEDULE) == 0  # only added once
+    match = {"match_id": "m1", "date": "2026-12-05", "team_a": "Northland", "team_b": "Southland", "gender": "male", "result": "win", "players": []}
+
+    class Empty:
+        def __init__(self, root):
+            pass
+
+        def read(self, kind, month):
+            return []
+
+    monkeypatch.setattr(ia, "Store", Empty)
+    monkeypatch.setattr(ia, "pending_provisional", lambda store: [match])
+    monkeypatch.setattr(ia, "_scorecard", lambda m, balls, base: {"fmt": 0, "bpo": 6, "innings": [{"team": "Northland", "runs": 15, "wkts": 0, "balls": 12, "ov": [4, 15]}]})
+    assert ia.grade(root, tmp_path, None, datetime(2026, 12, 6, tzinfo=timezone.utc)) == 3  # the saved record and both lines
+    points = json.loads(next(root.glob("*/*.json")).read_text())["moves"]["m"]["points"]
+    assert [(p["line"], p.get("score"), p["verdict"]) for p in points] == [(10.5, "4/0 (1)", "over"), (14.5, None, "under")]
+    cells = ia.summarise(root)["over_runs"]  # one market, counted once, at the line it opened at
+    assert cells["over"] == {"1.8-2.0": {"n": 1, "hit": 1}}

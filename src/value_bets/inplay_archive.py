@@ -5,8 +5,9 @@ line under its match: one record per book and market (batter or side, innings an
 record gets ``result`` and ``verdict`` (over / under / push) or ``void``, by the same scorecard readers that settle tips. A market whose scope or value cannot be read for certain stays
 ungraded. Nothing here is a pre-match line: ``value_bets/archive`` and ``book_lines.json`` are never touched.
 
-``summary.json`` beside the files counts, by kind of market and price band, how often the side at that price came in. It is built from the first quote saved here, which is the first hourly
-read of a market and not its opening price; every change of price stays in the in-play log.
+``moves`` holds every line a market stood at, from the history the minute job keeps (``file_moves``), each graded on its own; the first is the line it opened at.
+
+``summary.json`` beside the files counts, by kind of market and price band, how often the side at that price came in, each market at the line it opened at.
 """
 from __future__ import annotations
 
@@ -78,6 +79,14 @@ def _quote(line: dict) -> dict:
     return {k: line[k] for k in ("line", "over", "under", "outcomes") if line.get(k) is not None}
 
 
+def _main(lines: list[dict]) -> dict:
+    """Of the several lines a book lists on one market at once, the one it stands at: offered before held, then priced nearest evens (``mainLine`` in the engine), never just the last listed."""
+    def far(x: dict) -> float:
+        over, under = x.get("over") or 0, x.get("under") or 0
+        return abs(under / (over + under) - 0.5) if over > 1 and under > 1 else 1.0
+    return min(lines, key=lambda x: (bool(x.get("held")), far(x), x.get("line") or 0))
+
+
 def _pair(a: str, b: str) -> frozenset:
     return frozenset((archive.team_key(a), archive.team_key(b)))
 
@@ -144,7 +153,10 @@ def save(root: Path, body: dict, schedule: list[dict]) -> list[str]:
         doc = _load(path) or {"id": fid, **fx, "league": match.get("league") or "", "lines": []}
         have = {line_key(x): x for x in doc["lines"]}
         changed = False
+        listed = defaultdict(list)
         for line in match["lines"]:
+            listed[line_key(line)].append(line)
+        for line in map(_main, listed.values()):
             at = line.get("heldAt") if line.get("held") else body["asOf"]
             old = have.get(line_key(line))
             if old and ("verdict" in old or old.get("void") or _quote(old) == _quote(line)):
@@ -157,6 +169,40 @@ def save(root: Path, body: dict, schedule: list[dict]) -> list[str]:
             _write(path, doc)
             written.append(fid)
     return written
+
+
+def file_moves(root: Path, trails: list[dict], schedule: list[dict]) -> int:
+    """File each market's line moves (the ``inplay_trail`` rows the minute job writes) with its match: ``moves: {market id: {..., points}}``, a point per line the market stood at, with
+    the price and score then. The first point is the line it opened at. Points are only added. Returns how many were."""
+    added = 0
+    for row in trails:
+        body = row.get("body") or {}
+        seen = parse_ts(row.get("updated_at"))
+        if not (seen and body.get("home") and body.get("away")):
+            continue
+        match = {"home": body["home"], "away": body["away"], "kickoff": row.get("kickoff")}
+        fx = find_fixture(match, schedule, seen, saved_matches(root, seen))
+        path = root / fx["start"][:7] / f"{archive.fixture_id(fx['start'], fx['a'], fx['b'])}.json"
+        doc = _load(path)
+        if not doc:  # no line of it saved yet: the next run files them
+            continue
+        new = 0
+        for key, market in (body.get("markets") or {}).items():
+            kept = doc.get("moves", {}).get(key) or {**{k: market[k] for k in ("kind", "player", "team", "inn", "market") if market.get(k) not in (None, "")}, "points": []}
+            have = {p["at"] for p in kept["points"]}
+            for point in market.get("points") or []:
+                t, line, over, under, score, book = [*point, None, None, None, None][:6]
+                at = datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                if at not in have:
+                    kept["points"].append({k: v for k, v in (("at", at), ("line", line), ("over", over), ("under", under), ("score", score), ("book", book)) if v is not None})
+                    new += 1
+            if kept.get("kind"):  # a history from before the market was described cannot be graded or shown
+                kept["points"].sort(key=lambda p: p["at"])
+                doc.setdefault("moves", {})[key] = kept
+        if new:
+            _write(path, doc)
+            added += new
+    return added
 
 
 def value_of(spec: dict, match: dict, card: dict, line: float | None, multi: bool) -> tuple[float | None, bool]:
@@ -207,13 +253,28 @@ def verdict_of(record: dict, value: float) -> dict | None:
     return {"result": value, "verdict": "over" if value > line else "under" if value < line else "push"}
 
 
+def bets_of(record: dict) -> list[dict]:
+    """The numbers of a record that are graded: its latest, and the one it opened at when the line has moved since. A line moves with the score, so the opening one is the bet to judge."""
+    opened = record.get("opened") or {}
+    return [record, opened] if opened.get("line") != record.get("line") else [record]
+
+
+def _ungraded(bets: list[dict]) -> list[dict]:
+    return [b for b in bets if "verdict" not in b and not b.get("void")]
+
+
+def _markets(doc: dict) -> list[tuple[dict, list[dict]]]:
+    """Every market of a match file with the numbers to grade: each saved record's, and each line a market moved through."""
+    return [(x, bets_of(x)) for x in doc["lines"]] + [(m, m["points"]) for m in (doc.get("moves") or {}).values()]
+
+
 def grade(root: Path, data_root: Path, base_zip: Path | None, now: datetime) -> int:
-    """Grade the ungraded records of matches that have started, from the scorecards in the data. Returns how many records were graded."""
+    """Grade the ungraded numbers of matches that have started, from the scorecards in the data. Returns how many were graded."""
     docs = []
     for path in sorted(root.glob("*/*.json")):
         doc = _load(path)
         start = parse_ts(doc.get("start"))
-        if start and start < now and now - start < timedelta(days=21) and any("verdict" not in x and not x.get("void") and parse_market(x) for x in doc["lines"]):
+        if start and start < now and now - start < timedelta(days=21) and any(_ungraded(bets) and parse_market(x) for x, bets in _markets(doc)):
             docs.append((path, doc, start))
     if not docs:
         return 0
@@ -242,16 +303,17 @@ def grade(root: Path, data_root: Path, base_zip: Path | None, now: datetime) -> 
             if not card:
                 continue
             changed = False
-            for record in doc["lines"]:
+            for record, bets in _markets(doc):
                 spec = parse_market(record)
-                if not spec or "verdict" in record or record.get("void"):
+                if not spec:
                     continue
-                value, void = value_of(spec, match, card, record.get("line"), multi or card["fmt"] in MULTI_DAY_FMTS)
-                out = {"void": True} if void else verdict_of(record, value) if value is not None else None
-                if out:
-                    record.update(out)
-                    graded += 1
-                    changed = True
+                for bet in _ungraded(bets):
+                    value, void = value_of(spec, match, card, bet.get("line"), multi or card["fmt"] in MULTI_DAY_FMTS)
+                    out = {"void": True} if void else verdict_of({**record, "line": bet.get("line")}, value) if value is not None else None
+                    if out:
+                        bet.update(out)
+                        graded += 1
+                        changed = True
             if changed:
                 _write(path, doc)
     finally:
@@ -263,21 +325,37 @@ def grade(root: Path, data_root: Path, base_zip: Path | None, now: datetime) -> 
 BANDS = ((1.0, 1.5), (1.5, 1.8), (1.8, 2.0), (2.0, 2.5), (2.5, 4.0), (4.0, 1000.0))
 
 
+def _same_market(spec: dict) -> tuple:
+    name = spec["player"].lower().split()
+    return spec["stat"], archive.team_key(spec["team"]), (name[0][0], name[-1]) if name else (), spec["n"], spec["inn"]  # books spell a batter "F Yousaf" or "Farhan Yousaf"
+
+
 def summarise(root: Path) -> dict:
-    """``{market: {side: {band: {n, hit}}}}`` over every graded record, by its first saved price; a push counts for neither."""
+    """``{market: {side: {band: {n, hit}}}}``, each market at the line and price it opened at; a push counts for neither. A market with tracked moves counts once, by its first point,
+    however often it moved and whoever quoted it; one without counts each book's first saved quote."""
     out: dict = {}
     for path in sorted(root.glob("*/*.json")):
-        for record in _load(path)["lines"]:
+        doc = _load(path)
+        bets, tracked = [], set()
+        for market in (doc.get("moves") or {}).values():
+            spec = parse_market(market)
+            if spec:
+                tracked.add(_same_market(spec))
+                bets.append((spec, market, market["points"][0], market["points"][0].get("verdict")))
+        for record in doc["lines"]:
             spec = parse_market(record)
-            if not spec or record.get("verdict") in (None, "push"):
+            if not spec or _same_market(spec) in tracked:
                 continue
             first = record.get("opened") or record
-            if record.get("kind") == "pick":
-                sides = [(str(o.get("label")).lower(), o.get("price"), o.get("label") == record["verdict"]) for o in first.get("outcomes") or []]
+            moved = first.get("line") != record.get("line")
+            bets.append((spec, record, first, (first if moved else record).get("verdict")))  # a moved line's opening number has its own grade
+        for spec, market, first, verdict in bets:
+            if verdict in (None, "push"):
+                continue
+            if market.get("kind") == "pick":
+                sides = [(str(o.get("label")).lower(), o.get("price"), o.get("label") == verdict) for o in first.get("outcomes") or []]
             else:
-                if first.get("line") != record.get("line"):  # the verdict is of the latest line; a moved line's first price is another bet
-                    first = record
-                sides = [(side, first.get(side), record["verdict"] == side) for side in ("over", "under")]
+                sides = [(side, first.get(side), verdict == side) for side in ("over", "under")]
             for side, price, hit in sides:
                 band = next((f"{lo}-{hi}" for lo, hi in BANDS if isinstance(price, (int, float)) and lo < price <= hi), None)
                 if band:
@@ -287,16 +365,24 @@ def summarise(root: Path) -> dict:
     return out
 
 
-def read_snapshot() -> dict | None:
+def _rows(query: str) -> list[dict] | None:
     base, key = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
     if not base or not key:
         return None
     headers = {"apikey": key, "accept": "application/json", "user-agent": "cricket-props-hub-inplay/1"}
     if key.count(".") == 2:  # a legacy service-role JWT also goes in Authorization
         headers["authorization"] = f"Bearer {key}"
-    with urllib.request.urlopen(urllib.request.Request(f"{base}/rest/v1/inplay_lines?select=body&id=eq.1", headers=headers), timeout=30) as r:
-        rows = json.load(r)
+    with urllib.request.urlopen(urllib.request.Request(f"{base}/rest/v1/{query}", headers=headers), timeout=30) as r:
+        return json.load(r)
+
+
+def read_snapshot() -> dict | None:
+    rows = _rows("inplay_lines?select=body&id=eq.1")
     return rows[0]["body"] if rows else None
+
+
+def read_trails(now: datetime) -> list[dict]:
+    return _rows(f"inplay_trail?select=kickoff,updated_at,body&updated_at=gte.{(now - timedelta(days=7)):%Y-%m-%dT%H:%M:%SZ}") or []
 
 
 def read_schedule(path: Path) -> list[dict]:
@@ -317,11 +403,13 @@ def main(argv: list[str] | None = None) -> int:
     body = json.loads(Path(args.snapshot).read_text()) if args.snapshot else read_snapshot()
     schedule = read_schedule(data / "fixtures" / "upcoming.csv")
     saved = save(root, body, schedule) if body else []
+    now = datetime.now(timezone.utc)
+    moves = file_moves(root, [] if args.snapshot else read_trails(now), schedule)
     base = Path(args.base) if args.base and Path(args.base).is_file() else None
-    graded = grade(root, data, base, datetime.now(timezone.utc))
+    graded = grade(root, data, base, now)
     if root.is_dir():
         _write(root / "summary.json", summarise(root))
-    print(json.dumps({"saved": len(saved), "graded": graded}))
+    print(json.dumps({"saved": len(saved), "moves": moves, "graded": graded}))
     return 0
 
 

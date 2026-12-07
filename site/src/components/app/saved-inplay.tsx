@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { liveRows, savedRows } from "@cricket/engine/inplay-lines.js";
 import { Button } from "@/components/ui/button";
 import { loadSavedInplay } from "@/lib/feeds";
+import { SubLines } from "./book-table";
 import { CompactFancyItem } from "./fancy-lines";
 
 const SHOWN = 20;
@@ -30,6 +31,7 @@ export function SavedInplay({ doc, sides, book }: { doc: any; sides: string[]; b
         {(all ? rows : rows.slice(0, SHOWN)).map((r) => (
           <li key={r.key} className="border-t border-hairline first:border-t-0">
             <CompactFancyItem r={savedItem(r)} sub={r.sub} />
+            <SubLines lines={r.subLines} className="px-gutter pb-snug" />
           </li>
         ))}
       </ul>

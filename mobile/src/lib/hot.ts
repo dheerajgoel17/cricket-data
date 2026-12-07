@@ -15,6 +15,7 @@ const PUBLISH_MS = Platform.OS === "android" ? 1000 : 600;
 
 export type Quote = { source: string; name: string; line: number; over: number | null; under: number | null; best: boolean; underAt?: { line: number; price: number }; underOnly?: boolean; live?: boolean; opened?: number };
 export interface Row {
+  subLines?: { at: string; line: number; over?: number | null; under?: number | null; score?: string | null; outcome: string; state: string }[];
   comp: string; day: number; idx: number; pid: string; inn: number; name: string; bookName: string; settled?: number | null; stored?: number | null; voided?: boolean; team: string; opp: string; stat: string;
   line: number; fmt: string; match: string; start: string; over: number; under: number; quotes: Quote[]; prior: number | null; l5: any; l10: any; season: any; h2h: any; ven: any; venue: string;
   edge: number | null; side?: "over" | "under"; last: { v: number | null; s: string }[]; max: number;
