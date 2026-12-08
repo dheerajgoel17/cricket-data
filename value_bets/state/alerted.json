@@ -53,5 +53,10 @@
   "edge": 0.0556,
   "start_utc": "2026-12-13T08:00:00Z",
   "alerted_at": "2026-12-08T02:34:41.732409+00:00"
+ },
+ "male|Melbourne Renegades|Perth Scorchers|2026-12-12|batter_sixes||Jonny Bairstow under 0.5|0.5|under": {
+  "edge": 0.0917,
+  "start_utc": "2026-12-12T09:10:00Z",
+  "alerted_at": "2026-12-08T07:34:10.839648+00:00"
  }
 }
