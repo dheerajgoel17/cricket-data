@@ -1,13 +1,13 @@
-# Cricket value bets - 2026-12-09 04:00 IST
+# Cricket value bets - 2026-12-09 04:08 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 53 prices
+- **moviodds_bet365**: ok, 51 prices
 - **smarkets**: ok, 373 prices
 - **feedg**: ok, 8 prices, 1 events
 - **feedk**: ok, 254 prices, 5 events
-- **feedl**: ok, 752 prices, 30 events
+- **feedl**: ok, 752 prices, 31 events
 - **feedf**: ok, 60 prices, 4 events
 - **feede**: ok, 560 prices, 22 events
 - **feedj**: ok, 627 prices, 11 events
@@ -41,4 +41,4 @@ Matches starting in next 168h: **54**, markets priced: **481**, value bets: **9*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Danube Titans (W) (female), Delhi U23 (male), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mountaineers (male), Northern Strikers (male), Oca Strikers (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Sohar Smashers (W) (female), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand (male), Vidarbha U23 (male), Wadi Kabir Royals (W) (female), Western Province (female)
 
-Runtime 255.0s. Snapshot: `odds_20261208T223042Z.jsonl.gz`
+Runtime 209.6s. Snapshot: `odds_20261208T223851Z.jsonl.gz`
