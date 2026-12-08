@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fail if the tree contains things that should never be in a public repo.
 
-Generic checks only (private keys, cloud/API tokens, absolute home paths, .env files), plus data-source hosts: those live in
+Generic checks only (private keys, cloud/API tokens, absolute home paths, .env files,
+.wrangler/ caches), plus data-source hosts: those live in
 environment variables, never in the tree. Hosts are compared by hash so this file does not list them.
 Run locally or in CI:  python scripts/check_public_safe.py
 """
@@ -65,6 +66,9 @@ def candidates():
 def main() -> int:
     bad = []
     for p in candidates():
+        if ".wrangler" in p.parts[:-1]:
+            bad.append(f"{p}: local Wrangler cache must not be committed")
+            continue
         if not p.is_file() or SKIP_DIRS & set(p.parts) or p.name in SKIP_FILES:
             continue
         if p.name == ".env" or p.name.startswith(".env."):

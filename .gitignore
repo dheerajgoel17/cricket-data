@@ -23,6 +23,8 @@ value_bets/logs/
 site/public/data
 site/node_modules/
 .vercel
+# local Wrangler cache (holds the account id and name)
+.wrangler/
 site/public/sitemap.xml
 site/public/robots.txt
 mobile/node_modules
