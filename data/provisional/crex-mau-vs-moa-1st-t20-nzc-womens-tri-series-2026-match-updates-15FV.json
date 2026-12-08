@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-08",
   "date": "2026-12-04",
   "event": "NZC Women's Tri-Series",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B2L",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7KA",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7Y8",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "24",
       "runs_conceded": "14",
       "sixes": "1",
+      "source_player_id": "7LZ",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "2"
@@ -111,6 +116,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7K6",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "84C",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7LH",
       "stumpings": "1",
       "team": "Moana",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "7",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "7K8",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "1",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "7LJ",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "2",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "B7T",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "2",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "7Z0",
       "stumpings": "0",
       "team": "Moana",
       "wickets": "2"
@@ -244,6 +256,7 @@
       "runs": "6",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "7M6",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "3"
@@ -263,6 +276,7 @@
       "runs": "24",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "13X",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "7LV",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "6WZ",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "4",
       "sixes": "0",
+      "source_player_id": "7M1",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "2"
@@ -339,6 +356,7 @@
       "runs": "7",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "B2O",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "10",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "T1",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "1"
@@ -377,6 +396,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7LO",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1HN",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7L6",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B23",
       "stumpings": "0",
       "team": "Maunga",
       "wickets": "0"

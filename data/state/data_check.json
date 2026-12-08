@@ -1,7 +1,7 @@
 {
- "checked": 0,
- "date": "2026-12-09",
- "failed": 0,
+ "checked": 58,
+ "date": "2026-12-08",
+ "failed": 2,
  "mixed_ids": {
   "0f60513c": [
    "5TS",
@@ -80,8 +80,51 @@
    "FFF"
   ]
  },
- "never_checked": 1127,
- "score_mismatches": [],
+ "never_checked": 1073,
+ "score_mismatches": [
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-dr-vs-hw-3rd-match-super-90-league-2026-match-updates-15DK",
+   "player": "Brad Evans",
+   "source": 33,
+   "stored": 32
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-dr-vs-hw-3rd-match-super-90-league-2026-match-updates-15DK",
+   "player": "Phil Mustard",
+   "source": 45,
+   "stored": 44
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-mau-vs-moa-1st-t20-nzc-womens-tri-series-2026-match-updates-15FV",
+   "player": "Georgia Plimmer",
+   "source": 9,
+   "stored": 1
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-mau-vs-moa-1st-t20-nzc-womens-tri-series-2026-match-updates-15FV",
+   "player": "Georgia Plimmer",
+   "source": 5,
+   "stored": 0
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-mau-vs-moa-1st-t20-nzc-womens-tri-series-2026-match-updates-15FV",
+   "player": "Prue Catton",
+   "source": 1,
+   "stored": 9
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-mau-vs-moa-1st-t20-nzc-womens-tri-series-2026-match-updates-15FV",
+   "player": "Prue Catton",
+   "source": 0,
+   "stored": 5
+  }
+ ],
  "split_players": {
   "10S": [
    "33b3d2df",
@@ -99,6 +142,14 @@
    "68c56d09",
    "b24ba56c"
   ],
+  "13X": [
+   "31db8af2",
+   "9af58032"
+  ],
+  "14U": [
+   "20afc7e7",
+   "c0d59d9c"
+  ],
   "15C": [
    "51d1d312",
    "84378dcc"
@@ -111,6 +162,10 @@
    "27a2d364",
    "57590dbb"
   ],
+  "1C0": [
+   "18fac429",
+   "ab73a652"
+  ],
   "1C7": [
    "85dcb721",
    "ba40ac51"
@@ -118,6 +173,10 @@
   "1DQ": [
    "35f173a0",
    "5a6b47e1"
+  ],
+  "1DR": [
+   "8477222f",
+   "b0eaaac6"
   ],
   "1EN": [
    "172dff15",
@@ -127,6 +186,10 @@
    "39181592",
    "c51add25"
   ],
+  "1FF": [
+   "7ec9711d",
+   "90e5e1a5"
+  ],
   "1FO": [
    "0ba03cec",
    "af3666ce"
@@ -134,6 +197,14 @@
   "1GX": [
    "2a4273e8",
    "a3c9ef5f"
+  ],
+  "1HN": [
+   "865eae1f",
+   "b46873e8"
+  ],
+  "1HY": [
+   "529f2514",
+   "f0a0204e"
   ],
   "1TB": [
    "b8704508",
@@ -159,22 +230,47 @@
    "1c914163",
    "30829ea2"
   ],
+  "36G": [
+   "877dd709",
+   "95e9f56d"
+  ],
+  "36M": [
+   "aae30f7b",
+   "ca5acfa4"
+  ],
   "36N": [
    "50b558d2",
    "7a60a6ee"
   ],
+  "37D": [
+   "7fe6b59f",
+   "c218e4e7"
+  ],
   "37Q": [
+   "1f4a8a2a",
    "cb4cd678",
    "e9c93423"
+  ],
+  "389": [
+   "138279db",
+   "9a56c670"
   ],
   "38E": [
    "2ec16191",
    "af8c3a85"
   ],
+  "3C8": [
+   "2bfc7199",
+   "cef9efe2"
+  ],
   "3EH": [
    "32100b2d",
    "62dbc47d",
    "b4a5fb74"
+  ],
+  "3EV": [
+   "5471b94a",
+   "b0e8d610"
   ],
   "3EX": [
    "c35a0b8a",
@@ -184,14 +280,30 @@
    "1786a21b",
    "a5369a38"
   ],
+  "3LB": [
+   "36453b99",
+   "7d0f7966"
+  ],
   "4B": [
    "8254ea06",
    "f986ca1a"
+  ],
+  "4WA": [
+   "13ff9228",
+   "dfb51f40"
+  ],
+  "4WL": [
+   "b8be2d86",
+   "c3d27d76"
   ],
   "4WP": [
    "1757bedf",
    "7ad7f01f",
    "dd0c9893"
+  ],
+  "5I3": [
+   "d1852f95",
+   "ebb74564"
   ],
   "5P9": [
    "872b03f7",
@@ -273,6 +385,10 @@
    "0f9a8084",
    "7693851c"
   ],
+  "7L6": [
+   "91fee3d0",
+   "e4a71d18"
+  ],
   "7NM": [
    "1d8ac803",
    "84212ffb"
@@ -345,8 +461,17 @@
    "9854b2e4",
    "cb932841"
   ],
+  "B2O": [
+   "88d2951f",
+   "c8b0b64c"
+  ],
+  "B3S": [
+   "2b011de7",
+   "99dc3877"
+  ],
   "B3U": [
    "2ee75a05",
+   "803af9e0",
    "cdb003e9"
   ],
   "B54": [
@@ -381,6 +506,10 @@
    "60aa2db3",
    "bc30689d"
   ],
+  "CJK": [
+   "071ce010",
+   "ee81f5ba"
+  ],
   "COV": [
    "a0b76243",
    "de9869fa"
@@ -392,6 +521,10 @@
   "CWF": [
    "a012f201",
    "ec25fa58"
+  ],
+  "CY": [
+   "800d2d97",
+   "a66ba8eb"
   ],
   "D79": [
    "66c59019",
@@ -444,6 +577,10 @@
   "G63": [
    "708dfdd2",
    "e79bfa14"
+  ],
+  "GBF": [
+   "2a5ed897",
+   "88d08f84"
   ],
   "GFA": [
    "4821d826",
@@ -545,6 +682,10 @@
    "318a4039",
    "84615760"
   ],
+  "TN": [
+   "ce516ebc",
+   "ef70a34b"
+  ],
   "VO": [
    "5c80930c",
    "d5eb8b84"
@@ -552,6 +693,10 @@
   "Y4": [
    "275dff85",
    "4a9c34c4"
+  ],
+  "YL": [
+   "592fe07e",
+   "9550470d"
   ]
  }
 }

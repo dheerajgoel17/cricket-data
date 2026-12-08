@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-08",
   "date": "2026-11-29",
   "event": "Womens Big Bash League",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6F8",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9Q7",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "93",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "PK",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "51",
       "runs_conceded": "35",
       "sixes": "2",
+      "source_player_id": "36M",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "3"
@@ -111,6 +116,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3LB",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "32L",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "SM",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "2"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "B3T",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "788",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "RT",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "W8",
       "stumpings": "0",
       "team": "Adelaide Strikers Women",
       "wickets": "1"
@@ -264,6 +276,7 @@
       "runs": "12",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "SB",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "1"
@@ -283,6 +296,7 @@
       "runs": "9",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "1MC",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -302,6 +316,7 @@
       "runs": "15",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "3C8",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "1"
@@ -321,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "BEB",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -360,6 +376,7 @@
       "runs": "98",
       "runs_conceded": "0",
       "sixes": "7",
+      "source_player_id": "PB",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -379,6 +396,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4WK",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -398,6 +416,7 @@
       "runs": "38",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "36G",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -417,6 +436,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1HN",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -436,6 +456,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "VL",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"

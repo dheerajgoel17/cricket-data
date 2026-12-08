@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-08",
   "date": "2026-11-28",
   "event": "Plunket Shield",
   "gender": "male",
@@ -47,6 +48,7 @@
       "runs": "30",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "14C",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "0"
@@ -66,6 +68,7 @@
       "runs": "32",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G1U",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "0"
@@ -85,6 +88,7 @@
       "runs": "25",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "4WD",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "0"
@@ -104,6 +108,7 @@
       "runs": "1",
       "runs_conceded": "2",
       "sixes": "0",
+      "source_player_id": "ARH",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "0"
@@ -123,6 +128,7 @@
       "runs": "119",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "4WA",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "0"
@@ -162,6 +168,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "FEF",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "1"
@@ -181,6 +188,7 @@
       "runs": "30",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "4WG",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "5"
@@ -200,6 +208,7 @@
       "runs": "55",
       "runs_conceded": "75",
       "sixes": "1",
+      "source_player_id": "4X6",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "4"
@@ -219,6 +228,7 @@
       "runs": "0",
       "runs_conceded": "51",
       "sixes": "0",
+      "source_player_id": "150",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "5"
@@ -238,6 +248,7 @@
       "runs": "0",
       "runs_conceded": "52",
       "sixes": "0",
+      "source_player_id": "DH2",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "1"
@@ -257,6 +268,7 @@
       "runs": "27",
       "runs_conceded": "59",
       "sixes": "0",
+      "source_player_id": "14N",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "5"
@@ -276,6 +288,7 @@
       "runs": "2",
       "runs_conceded": "61",
       "sixes": "0",
+      "source_player_id": "FUS",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "2"
@@ -295,6 +308,7 @@
       "runs": "37",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "5EU",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "1"
@@ -314,6 +328,7 @@
       "runs": "27",
       "runs_conceded": "108",
       "sixes": "0",
+      "source_player_id": "G1S",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "3"
@@ -333,6 +348,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4Y6",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -352,6 +368,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4WV",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -371,6 +388,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D7H",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -390,6 +408,7 @@
       "runs": "85",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CZY",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -409,6 +428,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MM",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -428,6 +448,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4WF",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -447,6 +468,7 @@
       "runs": "0",
       "runs_conceded": "60",
       "sixes": "0",
+      "source_player_id": "4X5",
       "stumpings": "0",
       "team": "Canterbury",
       "wickets": "5"

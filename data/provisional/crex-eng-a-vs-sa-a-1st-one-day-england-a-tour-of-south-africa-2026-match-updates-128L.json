@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-08",
   "date": "2026-12-01",
   "event": "England A tour of South Africa",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "47",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "CMI",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5M7",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1G6",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1G5",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "42",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "8NA",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "62",
       "runs_conceded": "41",
       "sixes": "3",
+      "source_player_id": "128",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "1"
@@ -149,6 +156,7 @@
       "runs": "65",
       "runs_conceded": "37",
       "sixes": "4",
+      "source_player_id": "2OT",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "14",
       "runs_conceded": "36",
       "sixes": "1",
+      "source_player_id": "1FF",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "3"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "71",
       "sixes": "0",
+      "source_player_id": "73R",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "KKC",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "56",
       "sixes": "0",
+      "source_player_id": "1FS",
       "stumpings": "0",
       "team": "South Africa A",
       "wickets": "4"
@@ -244,6 +256,7 @@
       "runs": "27",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "1I9",
       "stumpings": "0",
       "team": "England A",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "1",
       "runs_conceded": "49",
       "sixes": "0",
+      "source_player_id": "6R7",
       "stumpings": "0",
       "team": "England A",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "34",
       "runs_conceded": "46",
       "sixes": "1",
+      "source_player_id": "1IF",
       "stumpings": "0",
       "team": "England A",
       "wickets": "2"
@@ -301,6 +316,7 @@
       "runs": "14",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "1HY",
       "stumpings": "0",
       "team": "England A",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "9",
       "runs_conceded": "53",
       "sixes": "0",
+      "source_player_id": "C20",
       "stumpings": "0",
       "team": "England A",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "72",
       "runs_conceded": "39",
       "sixes": "4",
+      "source_player_id": "4HB",
       "stumpings": "0",
       "team": "England A",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "19M",
       "stumpings": "0",
       "team": "England A",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "71",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "KC4",
       "stumpings": "0",
       "team": "England A",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "I2",
       "stumpings": "0",
       "team": "England A",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6TQ",
       "stumpings": "0",
       "team": "England A",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CDM",
       "stumpings": "0",
       "team": "England A",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "14U",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

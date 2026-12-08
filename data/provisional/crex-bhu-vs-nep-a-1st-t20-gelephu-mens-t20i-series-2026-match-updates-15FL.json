@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-08",
   "date": "2026-12-04",
   "event": "Gelephu Men's T20I Series",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "84",
       "runs_conceded": "0",
       "sixes": "7",
+      "source_player_id": "D13",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "D0Z",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "3",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "72V",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "4"
@@ -92,6 +96,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "730",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "20",
       "runs_conceded": "12",
       "sixes": "1",
+      "source_player_id": "FVB",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "1"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FUC",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G6J",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "D11",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "72S",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "FUG",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "FV5",
       "stumpings": "0",
       "team": "Nepal A",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "7",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "MCQ",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "8",
       "runs_conceded": "35",
       "sixes": "1",
+      "source_player_id": "FOD",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "6",
       "runs_conceded": "52",
       "sixes": "1",
+      "source_player_id": "FO6",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "1",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "FOB",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "15",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "FO7",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "2"
@@ -339,6 +356,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FO9",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FO4",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FOH",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MCN",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FOE",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "MCP",
       "stumpings": "0",
       "team": "Bhutan",
       "wickets": "0"

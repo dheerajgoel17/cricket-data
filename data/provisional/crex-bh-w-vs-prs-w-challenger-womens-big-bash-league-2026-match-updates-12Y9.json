@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-08",
   "date": "2026-12-03",
   "event": "Womens Big Bash League",
   "gender": "female",
@@ -47,6 +48,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "BM1",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "0"
@@ -66,6 +68,7 @@
       "runs": "100",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "PV",
       "stumpings": "1",
       "team": "Perth Scorchers Women",
       "wickets": "0"
@@ -85,6 +88,7 @@
       "runs": "57",
       "runs_conceded": "47",
       "sixes": "2",
+      "source_player_id": "PG",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "2"
@@ -104,6 +108,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8SD",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "0"
@@ -123,6 +128,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "36C",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "0"
@@ -142,6 +148,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "32O",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "0"
@@ -161,6 +168,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "B1Z",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "4"
@@ -180,6 +188,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "38G",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "1"
@@ -199,6 +208,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "35X",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "0"
@@ -218,6 +228,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "FGA",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "0"
@@ -237,6 +248,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "3EX",
       "stumpings": "0",
       "team": "Perth Scorchers Women",
       "wickets": "1"
@@ -256,6 +268,7 @@
       "runs": "8",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "37H",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
       "wickets": "1"
@@ -275,6 +288,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "FE3",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
       "wickets": "0"
@@ -294,6 +308,7 @@
       "runs": "48",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "9Q4",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
       "wickets": "3"
@@ -313,6 +328,7 @@
       "runs": "20",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "B3U",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
       "wickets": "0"
@@ -332,6 +348,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "142",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
       "wickets": "0"
@@ -351,6 +368,7 @@
       "runs": "12",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "6B2",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
       "wickets": "0"
@@ -370,6 +388,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "K1C",
       "split_from": "034e7939",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
@@ -390,6 +409,7 @@
       "runs": "56",
       "runs_conceded": "12",
       "sixes": "3",
+      "source_player_id": "37F",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
       "wickets": "0"
@@ -409,6 +429,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "37X",
       "stumpings": "1",
       "team": "Brisbane Heat Women",
       "wickets": "0"
@@ -428,6 +449,7 @@
       "runs": "60",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "375",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
       "wickets": "0"
@@ -447,6 +469,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FG9",
       "stumpings": "0",
       "team": "Brisbane Heat Women",
       "wickets": "0"
