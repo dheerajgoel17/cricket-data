@@ -30,6 +30,13 @@ export const GROUND_MIN = 3;
 /** What to announce (an alert is stricter than the site's list, which shows every edge from ten played games): at least `MIN_EDGE` and at most `MAX_EDGE` (an edge that large nearly always means a stale line or rules the history was not scored on), from `MIN_GAMES` played, `PER_MATCH` at most. */
 export const ALERT = { MIN_EDGE: 0.15, MAX_EDGE: 0.6, MIN_GAMES: 15, PER_MATCH: 3 };
 
+/** The side a row shows: the better edge; with no edge at all (under ten games) the side the history went more often, never "over" by default. */
+const pickSide = (eo, eu, so, su) => {
+  if (eo != null || eu != null) return (eu ?? -9) > (eo ?? -9) ? "under" : "over";
+  const rate = (s, sd) => (s && s.over + s.under ? s[sd] / (s.over + s.under) : 0);
+  return rate(su, "under") > rate(so, "over") ? "under" : "over";
+};
+
 /** A market scored over matches `ms` at `line`: `scope` -1 is the whole match, a team index that side's total (a session of overs, or one innings with `inn`). */
 export function scoreMarket(store, ms, scope, k, line, inn = 0) {
   const n = oversN(k), b = baseKey(k);
@@ -61,7 +68,7 @@ export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, gro
   const po = lo ? lineProb(lo.books) : null, pu = lu && lineProb(lu.books) != null ? 1 - lineProb(lu.books) : null;
   const eo = lo && so ? sideEdge(so.over, so.over + so.under, po, lo.over) : null;
   const eu = lu && su ? sideEdge(su.under, su.over + su.under, pu, lu.under) : null;
-  const side = (eu ?? -9) > (eo ?? -9) ? "under" : "over";
+  const side = pickSide(eo, eu, so, su);
   // one face book per side: first book that matches the best price (same line + same odds → any one; the rest sit in books for +N)
   const src = (l, sd) => (l && l[sd] != null ? l.books.find((x) => x[sd] === l[sd])?.source : undefined);
   const shownBooks = [...new Map([...(lo?.books ?? []), ...(lu?.books ?? [])].map((x) => [x.source, x])).values()];
@@ -98,7 +105,7 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
   const po = m.over > 1 ? lineProb(books) : null, pu = m.under > 1 && lineProb(books) != null ? 1 - lineProb(books) : null;
   const eo = m.over > 1 && so ? sideEdge(so.over, so.over + so.under, po, m.over) : null;
   const eu = m.under > 1 && su ? sideEdge(su.under, su.over + su.under, pu, m.under) : null;
-  const side = (eu ?? -9) > (eo ?? -9) ? "under" : "over";
+  const side = pickSide(eo, eu, so, su);
   const at_ = side === "under" ? under : line;
   const rep = run(at_);
   const gs = ground && ground.length >= GROUND_MIN ? scoreMarket(store, ground, scope, k, at_, inn).summary : null;
