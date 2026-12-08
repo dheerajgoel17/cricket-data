@@ -6,8 +6,8 @@ import { shapeSeries } from "@cricket/engine/market-series.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
 
 const UA = "cricket-props-hub-market/0.1 (server)";
-const FETCH_MS = 6000, WINDOW_MS = 12 * 3600e3, PAGE = 1000, PAGES = 12;
-const COLS = "at,fav_abbr,fav_name,back,lay,session_a,session_b,session_overs,lambi_a,lambi_b,lambi_overs,runs,wkts,overs,cur_inn";
+const FETCH_MS = 6000, WINDOW_MS = 12 * 3600e3, PAGE = 1000, PAGES = 20, KEPT = 24;
+const COLS = "at,home,away,fav_abbr,fav_name,back,lay,session_a,session_b,session_overs,lambi_a,lambi_b,lambi_overs,runs,wkts,overs,cur_inn";
 
 export const emptySeries = (extra = {}) => ({ asOf: null, fav: null, match: [], session: [], lambi: [], ...extra });
 
@@ -19,20 +19,28 @@ export function queryFor({ a, b, start }) {
   return `market_log?select=${COLS}&pair=eq.${encodeURIComponent(pair)}&kickoff=gte.${encodeURIComponent(lo)}&kickoff=lte.${encodeURIComponent(hi)}&order=at.asc&limit=${PAGE}`;
 }
 
+// The log only grows, so what an instance has already read it keeps and asks only for what is newer: a busy match page is not the whole match again every few seconds.
+const seen = new Map();
+
 async function readRows(query) {
   const base = String(process.env.SUPABASE_URL || "").replace(/\/+$/, ""), key = String(process.env.SUPABASE_ANON_KEY || "").trim();
   if (!base || !key) return [];
   // the database answers at most a page at a time, oldest first: read on, so a long match is charted from its first price to its latest
-  const all = [];
+  const id = `${base}/${query}`, kept = seen.get(id) || [], since = kept.at(-1)?.at;
+  const all = [], more = since ? `&at=gt.${encodeURIComponent(since)}` : "";
   for (let page = 0; page < PAGES; page++) {
-    const r = await fetch(`${base}/rest/v1/${query}&offset=${page * PAGE}`, { headers: { apikey: key, Accept: "application/json", "User-Agent": UA }, signal: AbortSignal.timeout(FETCH_MS) });
+    const r = await fetch(`${base}/rest/v1/${query}${more}&offset=${page * PAGE}`, { headers: { apikey: key, Accept: "application/json", "User-Agent": UA }, signal: AbortSignal.timeout(FETCH_MS) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const rows = await r.json();
     if (!Array.isArray(rows)) break;
     all.push(...rows);
     if (rows.length < PAGE) break;
   }
-  return all;
+  const out = all.length ? [...kept, ...all] : kept;
+  seen.delete(id);
+  seen.set(id, out);
+  if (seen.size > KEPT) seen.delete(seen.keys().next().value);
+  return out;
 }
 
 const send = (res, status, body) => res.status(status).json(wireSync(body, process.env.DATA_WRAP_KEY));

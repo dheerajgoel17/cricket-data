@@ -8,6 +8,7 @@ export const JOBS = [
   { file: "balls-update.yml", cron: "47 */2 * * *" },
   { file: "tips-poll.yml", cron: "*/5 * * * *" }, // tipster poll + settle (every five minutes, so a new play is on the site within minutes)
   { file: "score-log.yml", cron: "17,47 * * * *" }, // the score log: a run lasts while matches are live, so a slot while one runs is skipped
+  { file: "market-log.yml", cron: "*/5 * * * *" }, // the source's prices: a run lasts while any match has them, so a slot while one runs is skipped
   { file: "inplay.yml", cron: "* * * * *" }, // the in-play snapshot: a one-minute run, so every minute is a slot (a run still going counts as "running" and the next minute starts it)
 ];
 

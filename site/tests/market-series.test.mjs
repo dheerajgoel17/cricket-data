@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { shapeSeries, sideSeries, favIndex, thin, withNow } from "@cricket/engine/market-series.js";
 import handler, { queryFor } from "../api/market.js";
 
-const row = (at, o = {}) => ({ at, fav_abbr: "NAM", fav_name: "Namibia", back: null, lay: null, session_a: null, session_b: null, session_overs: null, lambi_a: null, lambi_b: null, lambi_overs: null, runs: 10, wkts: 0, overs: 2.1, cur_inn: 1, ...o });
+const row = (at, o = {}) => ({ at, home: "Italy", away: "Namibia", fav_abbr: "NAM", fav_name: "Namibia", back: null, lay: null, session_a: null, session_b: null, session_overs: null, lambi_a: null, lambi_b: null, lambi_overs: null, runs: 10, wkts: 0, overs: 2.1, cur_inn: 1, ...o });
 
 test("match odds are a point per change, oldest first, and a repeat adds nothing", () => {
   const s = shapeSeries([row("2026-12-06T09:02:00Z", { back: 1.46, lay: 1.48 }), row("2026-12-06T09:00:00Z", { back: 1.48, lay: 1.5 }), row("2026-12-06T09:03:00Z", { back: 1.46, lay: 1.48 })]);
@@ -96,7 +96,8 @@ test("a favourite that changes sides is followed, and an unclear favourite gives
 const named = [{ name: "South Africa" }, { name: "Bangladesh" }];
 
 test("a short label never hands one side's price to the other", () => {
-  const s = shapeSeries([row("2026-12-07T12:00:00Z", { fav_abbr: "BAN", fav_name: "Bangladesh", back: 1.9, lay: 1.92 }), row("2026-12-07T18:01:00Z", { fav_abbr: "SA", fav_name: "South Africa", back: 1.53, lay: 1.54 })]);
+  const sa = { home: "South Africa", away: "Bangladesh" };
+  const s = shapeSeries([row("2026-12-07T12:00:00Z", { ...sa, fav_abbr: "BAN", fav_name: "Bangladesh", back: 1.9, lay: 1.92 }), row("2026-12-07T18:01:00Z", { ...sa, fav_abbr: "SA", fav_name: "South Africa", back: 1.53, lay: 1.54 })]);
   const both = sideSeries(s.match, named);
   assert.deepEqual(both.a.at(-1), { t: Date.parse("2026-12-07T18:01:00Z"), back: 1.53, lay: 1.54 });
   assert.deepEqual(both.b.at(-1), { t: Date.parse("2026-12-07T18:01:00Z"), back: 2.85, lay: 2.89 });
@@ -114,11 +115,19 @@ test("the session on now leads, the ones to come follow, and a finished one goes
 });
 
 test("a live match's own prices end the graphs, and a newly offered session leads", () => {
-  const data = shapeSeries([row("2026-12-07T18:00:00Z", { fav_name: "South Africa", back: 1.62, lay: 1.63, session_a: "150", session_b: "151", session_overs: "30", cur_inn: 2, overs: 28 })]);
+  const data = shapeSeries([row("2026-12-07T18:00:00Z", { home: "South Africa", away: "Bangladesh", fav_name: "South Africa", back: 1.62, lay: 1.63, session_a: "150", session_b: "151", session_overs: "30", cur_inn: 2, overs: 28 })]);
   const match = { status: "live", teams: named, innings: [{ n: 2, runs: 150, wkts: 4, overs: 32 }], markets: { fav: { abbr: "SA", name: "South Africa" }, match: { back: 1.6, lay: 1.61 }, session: { a: "165", b: "166" }, session_overs: "35" } };
   const out = withNow(data, match, Date.parse("2026-12-07T18:02:00Z"));
   assert.deepEqual([out.match.at(-1).back, out.match.at(-1).t], [1.6, Date.parse("2026-12-07T18:02:00Z")]);
   assert.deepEqual(order(out), ["2:35", "2:30"]);
   assert.equal(withNow(data, { ...match, status: "final" }, 0), data);
   assert.deepEqual(withNow(data, { ...match, markets: { ...match.markets, session: { a: "0", b: "0" } } }, 0).session[0].points.length, 1, "0 is not on offer");
+});
+
+test("a short form that could be either side is never guessed", () => {
+  const pair = [{ name: "Samoa" }, { name: "South Africa" }];
+  assert.equal(favIndex("SA", pair), -1);
+  assert.equal(favIndex("South Africa", pair), 1);
+  assert.equal(favIndex("UAE", [{ name: "United Arab Emirates" }, { name: "Canada" }]), 0);
+  assert.equal(favIndex("Boland", [{ name: "Rocks" }, { name: "Dolphins" }]), 0, "an alias of the same side");
 });

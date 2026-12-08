@@ -1558,3 +1558,10 @@ test("player boundaries count fours and sixes while keeping an unknown component
   assert.equal(liveStat({ fours: 0, sixes: 0 }, "boundaries"), 0);
   assert.equal(liveStat({ fours: 4, sixes: null }, "boundaries"), null);
 });
+
+test("the favourite is named as the published match names that side, whatever the record calls it", () => {
+  const row = { teams: [{ name: "Dolphins", abbr: "Dolphins" }, { name: "Boland Rocks", abbr: "Boland Rocks" }], fmt: "T20", status: "live" };
+  const place = (sv) => buildMatch(row, parseMatchPage(pageHtml({ [LIVE]: { team1_f_n: "Paarl Side", team2_f_n: "Dolphins", team1short: "PRL", team2short: "DOL", status: 1, score1: "10-0", over1: "1.0", rate: "48", rate2: "50", ...sv } })), null).markets.fav.name;
+  assert.equal(place({ rt: "Dolphins", rtShort: "DOL" }), "Dolphins");
+  assert.equal(place({ rt: "Paarl Side", rtShort: "PRL" }), "Boland Rocks", "the side left once the other is matched");
+});

@@ -12,7 +12,7 @@ const TOKEN = "tok-abc-123456";
 const env = { GITHUB_DISPATCH_TOKEN: TOKEN, GITHUB_REPO: "own/repo" };
 const job = (file) => JOBS.find((j) => j.file === file);
 // the four data workflows the older tests are about; tips-poll and the in-play snapshot have their own slot tests
-const DATA_JOBS = JOBS.filter((j) => !["inplay.yml", "tips-poll.yml", "score-log.yml"].includes(j.file));
+const DATA_JOBS = JOBS.filter((j) => !["inplay.yml", "tips-poll.yml", "score-log.yml", "market-log.yml"].includes(j.file));
 const FILES = DATA_JOBS.map((j) => j.file);
 
 beforeEach(() => { mock.method(console, "error", () => {}); mock.method(console, "log", () => {}); });
@@ -371,9 +371,9 @@ test("in-play: dispatched when nothing ran this minute, left alone while its las
   assert.equal(gh.posts().length, 2);
 });
 
-test("the default Worker lists all seven jobs, tips-poll and the in-play snapshot among them", async () => {
+test("the default Worker lists all eight jobs, tips-poll and the in-play snapshot among them", async () => {
   const gh = fakeGithub(), res = await createScheduler({ fetchImpl: gh.fetchImpl }).tick(env, T);
-  assert.deepEqual(res.counts, { dispatched: 7, skipped: 0, failed: 0 });
+  assert.deepEqual(res.counts, { dispatched: 8, skipped: 0, failed: 0 });
   assert.ok(gh.posts().some((c) => c.file === "inplay.yml"));
   assert.ok(gh.posts().some((c) => c.file === "tips-poll.yml"));
 });

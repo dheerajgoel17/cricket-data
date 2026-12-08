@@ -2,8 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseMarkets } from "@cricket/engine/live.js";
 import { marketRows, planMarkets } from "@cricket/engine/market-log.js";
-import { createMarketLogger } from "../scripts/market-log.mjs";
-import { run } from "../scripts/inplay-snapshot.mjs";
+import { createMarketLogger, watch } from "../scripts/market-log.mjs";
 
 const AT = "2026-12-06T09:00:15.000Z";
 // a live ODI as the page's record gives it: the favourite NAM at 48 / 50, no session, no run line
@@ -71,12 +70,10 @@ test("the writer reads the live body once, writes changes, skips what an earlier
   assert.ok(logs.every((l) => l.startsWith("::warning::market log")) && logs.length === 2);
 });
 
-test("the prices are logged on their own: books with nothing on, or a failing book read, do not stop them and their failure does not fail the round", async () => {
-  const marked = [], logs = [];
-  const out = await run({ read: async () => [], save: async () => {}, marks: async (at) => { marked.push(at); }, sleep: async () => {}, log: (l) => logs.push(l), rounds: 3 });
-  assert.equal(marked.length, 1, "nothing in the books ends the run after one round, and the prices were still read in it");
-  assert.equal(out.failed, 0);
-  const bad = await run({ read: async () => { throw new Error("books down"); }, save: async () => {}, marks: async () => { throw new Error("source down"); }, sleep: async () => {}, log: (l) => logs.push(l), rounds: 2 });
-  assert.equal(bad.failed, 2);
-  assert.ok(logs.some((l) => l.includes("market log failed")));
+test("upcoming prices are saved too, and the loop ends after the quiet time", async () => {
+  assert.equal(marketRows(live(parseMarkets(SV), { status: "upcoming", innings: [] }), AT).length, 1);
+  let t = 0;
+  const seen = [1, 1, 0, 0, 0, 0];
+  const out = await watch({ record: async () => { const n = seen.shift() ?? 0; return { rows: n, unchanged: 0, skipped: 0 }; }, forMs: 3600e3, everyMs: 10e3, idleMs: 30e3, now: () => t, sleep: async (ms) => { t += ms; } });
+  assert.deepEqual(out, { reads: 4, rows: 2 });
 });

@@ -14,7 +14,10 @@ export function marketMatchKey(m, at) {
 
 /** What identifies the offer: a repeated read of the same prices writes nothing. */
 export function marketSig(mk) {
-  return JSON.stringify([mk.match, mk.fav?.key || mk.fav?.abbr || "", mk.session, mk.session_overs, mk.lambi, mk.lambi_overs]);
+  const text = JSON.stringify([mk.match, mk.fav?.key || mk.fav?.abbr || "", mk.session, mk.session_overs, mk.lambi, mk.lambi_overs]);
+  let h = 0x811c9dc5, g = 0;
+  for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0; g = (Math.imul(g, 31) + text.charCodeAt(i)) >>> 0; }
+  return `${h.toString(36)}.${g.toString(36)}`; // short: the table keeps every row for good
 }
 
 /** The innings in progress (the last one with a score): `{ n, team, runs, wkts, overs }` or null. */
@@ -24,14 +27,14 @@ function currentInnings(m) {
 }
 
 /**
- * The rows for one round: every live match in the `/api/live` body that carries prices, with its score state. `asOf` is the body's own time.
+ * The rows for one round: every upcoming or live match in the `/api/live` body that carries prices, with its score state. `asOf` is the body's own time.
  * Each row keeps the source's raw strings and the decimal only where the source's notation makes it unambiguous.
  */
 export function marketRows(liveDoc, at) {
   const out = [];
   for (const m of liveDoc?.matches || []) {
     const mk = m.markets;
-    if (m.status !== "live" || !mk || !m.teams || m.teams.length !== 2) continue;
+    if (m.status === "final" || !mk || !m.teams || m.teams.length !== 2) continue;
     const cur = currentInnings(m), bat = m.teams.find((t) => t.batting);
     out.push({
       at, source_at: liveDoc.asOf || liveDoc.as_of || null,

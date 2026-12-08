@@ -1,7 +1,10 @@
 // The market_log rows of one match as the fixture page's two graphs read them: the favourite's match odds (back / lay) and each session / run line (by its overs).
 // Pure (the route api/market.js reads the rows and serves this). Never smooths or invents a point: a change is a point, a repeat was never stored.
+import { favIndex, favSide } from "./live.js";
+
+export { favIndex };
 const num = (x) => { const n = Number(x); return Number.isFinite(n) && String(x ?? "").trim() !== "" ? n : null; };
-const MAX = 240;
+const MAX = 900;
 
 /** At most `max` points, the first and last always kept (the newest price is the one the page shows). */
 export function thin(list, max = MAX) {
@@ -44,8 +47,9 @@ export function shapeSeries(rows) {
   for (const r of list) {
     const back = num(r.back), lay = num(r.lay);
     if (back == null || lay == null) continue;
-    // the full name first: a short label ("SA") cannot be told from the sides' names, which is all the live match carries
-    const last = match.at(-1), fav = r.fav_name || r.fav_abbr || "";
+    // the favourite is served as the row's own side name: a short label ("SA") cannot be told from the sides' names, which is all the live match carries
+    const sides = [{ name: r.home }, { name: r.away }], side = favSide({ name: r.fav_name, abbr: r.fav_abbr }, sides);
+    const last = match.at(-1), fav = side >= 0 ? sides[side].name : r.fav_name || r.fav_abbr || "";
     if (!last || last.back !== back || last.lay !== lay || last.fav !== fav) match.push({ t: Date.parse(r.at), back, lay, fav, runs: num(r.runs), wkts: num(r.wkts), over: num(r.overs), inn: num(r.cur_inn) });
   }
   const latest = list.at(-1) || null;
@@ -61,11 +65,11 @@ export function shapeSeries(rows) {
 
 /**
  * The logged series brought up to the live match's own prices (the ones the odds strip shows) at time `t`. The log is read every couple of minutes, the live body every few
- * seconds: without this the graph's end trails the strip. Returns `data` unchanged unless the match is live and has prices; nothing here is stored.
+ * seconds: without this the graph's end trails the strip. Returns `data` unchanged for a finished match or one without prices; nothing here is stored.
  */
 export function withNow(data, match, t) {
   const mk = match?.markets;
-  if (match?.status !== "live" || !mk) return data;
+  if (!mk || match.status === "final") return data;
   const cur = (match.innings || []).filter((i) => i.runs != null).at(-1);
   const base = data || { asOf: null, fav: null, match: [], session: [], lambi: [] };
   const at = (points) => Math.max(t || 0, points.at(-1)?.t || 0);
@@ -90,20 +94,6 @@ export function withNow(data, match, t) {
 }
 
 const r2 = (x) => Math.round(x * 100) / 100;
-const lc = (x) => String(x ?? "").trim().toLowerCase();
-
-/** Which side (0 or 1) a favourite label names: its abbr or name, any case; an exact match first, else a prefix that fits one side only ("nam" for Namibia). -1 when unsure. */
-export function favIndex(fav, teams) {
-  const f = lc(fav), keys = (teams || []).slice(0, 2).map((t) => [lc(t?.abbr), lc(t?.name)].filter(Boolean));
-  if (!f || keys.length !== 2) return -1;
-  const exact = keys.map((k) => k.includes(f));
-  if (exact[0] !== exact[1]) return exact[0] ? 0 : 1;
-  if (exact[0]) return -1;
-  const near = keys.map((k) => k.some((x) => x.startsWith(f) || f.startsWith(x)));
-  if (near[0] !== near[1]) return near[0] ? 0 : 1;
-  const initials = keys.map((k) => k.some((x) => x.split(/\s+/).length > 1 && x.split(/\s+/).map((w) => w[0]).join("") === f));
-  return initials[0] !== initials[1] ? (initials[0] ? 0 : 1) : -1;
-}
 
 /**
  * The match odds as each side's own back and lay. The source gives one side's pair (the favourite's); the other side follows from the exchange identity: laying a side at L is
