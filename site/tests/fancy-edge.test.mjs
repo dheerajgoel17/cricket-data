@@ -81,6 +81,10 @@ test("the other side wins when the history is over; a market the books do not li
   const few = marketRow({ store, doc: doc(row("team_total_sixes", 7.5, 1.9, { team: "Alpha", over: 1.9 })), fxInfo, ms: ms.slice(-9), scope: 0, teamName: "Alpha", key: "team_total_sixes", ground });
   assert.equal(few.played, 9);
   assert.equal(few.edge, null);
+  // with no edge the row shows the side the history went, not "over" by default
+  const lean = (line) => marketRow({ store, doc: doc(row("team_total_runs", line, 1.9, { team: "Alpha", over: 1.9 })), fxInfo, ms: ms.slice(-9), scope: 0, teamName: "Alpha", key: "team_total_runs", ground });
+  assert.deepEqual([lean(900.5).side, lean(900.5).edge, lean(900.5).hits], ["under", null, 9]);
+  assert.deepEqual([lean(0.5).side, lean(0.5).hits], ["over", 9]);
 });
 
 test("a line that voids when the side bowls first is scored on the matches it batted first only", () => {
