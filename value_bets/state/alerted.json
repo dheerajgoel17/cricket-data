@@ -58,5 +58,10 @@
   "edge": 0.0639,
   "start_utc": "2026-12-10T16:00:00Z",
   "alerted_at": "2026-12-08T13:34:10.364145+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Sharjah Warriorz|2026-12-09|batter_milestone||Colin Munro 50+ yes|49.5|over": {
+  "edge": 0.0991,
+  "start_utc": "2026-12-09T14:30:00Z",
+  "alerted_at": "2026-12-08T19:34:59.480471+00:00"
  }
 }

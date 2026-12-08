@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-09 00:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-09 01:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Abu Dhabi Knight Riders|Sharjah Warriorz|2026-12-09",
+   "match": "Sharjah Warriorz vs Abu Dhabi Knight Riders",
+   "start_utc": "2026-12-09T14:30:00Z",
+   "start_ist": "2026-12-09 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Colin Munro",
+   "team_scope": "",
+   "selection": "Colin Munro 50+ yes",
+   "player_matched_as": "C Munro",
+   "player_id": "af2c687b",
+   "player_team": "Abu Dhabi Knight Riders",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "over",
+   "best_odds": 5.0,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 5.0,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0696,
+   "implied_prob": 0.2,
+   "fair_odds": 4.549,
+   "fair_prob": 0.2198,
+   "model_prob": 0.2149,
+   "market_prob": 0.2238,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0991,
+   "edge_pct": 9.91,
+   "kelly_quarter_stake_pct": 0.62,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 21% vs market 22% for 50+ runs; form 28.4 runs/inn recency-weighted T20 (n_eff 71.4; last 5: 0, 0, 2, 80, 20), bats in 99% of games played; at Sharjah Cricket Stadium, Sharjah: 6 inns avg 8.5; vs Sharjah Warriorz: 1 inns avg 80.0; context adj: team H2H context +9%; weather: cloud cover 92%",
+   "notes": "2 market source(s) for fair price; model 0.215 vs market 0.224; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 71.4,
+    "expected": 32.06,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.987,
+    "venue_matched": "sharjah cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 55,
+    "cloud_pct": 92,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "ab2572dbf58bf7e6",
+   "alert_key": "male|Abu Dhabi Knight Riders|Sharjah Warriorz|2026-12-09|batter_milestone||Colin Munro 50+ yes|49.5|over",
+   "alerted_at_ist": "2026-12-09 01:04 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
