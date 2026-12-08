@@ -6,6 +6,8 @@ Two kinds of task live in one persistent queue (``data/state/backfill_queue.json
 * ``cricsheet_withheld``: Afghanistan men's matches, enumerated from Source A's own sitemap;
 * ``cricsheet_missing`` too: the history of every youth side (``enumerate_youth_history``).
 
+Sides that play soon and have little history stored are taken first (``prioritize_upcoming``).
+
 Each run takes a small batch, looks every task up with ``crex_lookup.find_match`` (strict date /
 team / format confirmation on the rendered page) and saves what it finds. The outcome of a task is
 always one of:
@@ -438,6 +440,77 @@ def enumerate_gaps(queue: BackfillQueue, index: CREXSitemapIndex, store, today: 
                             crex_url=rel(e.url), names_from_page=True)
         stats["queued"] += int(queue.add_task(task))
     return stats
+
+
+# ---- sides with a fixture coming up first ----------------------------------------------------------
+THIN = 10      # a side with fewer stored matches than this in the fixture's format gets its history fetched first
+PER_SIDE = 10  # newest pending matches moved up for each side of such a fixture
+_FORMAT = {"IT20": "T20", "ODM": "ODI", "MDM": "FC"}
+_SLUG_FORMAT = (("T20", r"t20i?|20-20"), ("ODI", r"odi|one-day"), ("Test", r"test"), ("FC", r"first-class|[34]-?day"))
+
+
+def _side(name: str) -> str:
+    return re.sub(r"[\s-]*(?:\(w\)|women)$", "", name.strip(), flags=re.I).lower()
+
+
+def _side_codes(url: str) -> list[str]:
+    slug = url.rsplit("/", 1)[-1]
+    return [re.sub(r"(?:-(?:\d+(?:st|nd|rd|th)|qtr|only|place|\d+))+$", "", c) for c in MatchEntry(url=url, match_id=slug).codes]
+
+
+def _other_format(url: str, fmt: str) -> bool:
+    """Does the slug name a format other than ``fmt``? (A slug naming none may be any format.)"""
+    said = next((f for f, p in _SLUG_FORMAT if re.search(rf"(?:^|-)(?:{p})(?:-|$)", url)), None)
+    return bool(fmt and said and said != fmt)
+
+
+def _history_counts(store) -> dict[tuple[str, str, str], int]:
+    """(side, gender, format) -> matches stored, Base and scraped; format "" counts them all."""
+    rows = list(store.iter_all("matches"))
+    rows += [json.loads(p.read_text(encoding="utf-8")) for p in sorted((store.root / "provisional").glob("*.json"))]
+    out: dict[tuple[str, str, str], int] = {}
+    for r in rows:
+        fmt = _FORMAT.get(r.get("match_type", ""), r.get("match_type", ""))
+        for name in (r.get("team_a", ""), r.get("team_b", "")):
+            for f in {fmt, ""}:
+                key = (_side(name), r.get("gender", ""), f)
+                out[key] = out.get(key, 0) + 1
+    return out
+
+
+def prioritize_upcoming(queue: BackfillQueue, fixtures: list[dict], store, today: date | None = None) -> int:
+    """Move to the front the history of sides that play soon and have little of it stored.
+
+    The queue is thousands long and a run takes a few dozen, so newest-first left an A side, a new league or a touring side with
+    "Not enough history" on match day although its matches were queued. For every unfinished fixture in the next two weeks (soonest
+    first) where either side has under ``THIN`` matches in that format, both sides' newest ``PER_SIDE`` pending matches go first,
+    the fixture's format before the others. Sides are told apart by the slug codes, which carry women / A / youth tags.
+    """
+    today = today or date.today()
+    first, last = (today - timedelta(days=4)).isoformat(), (today + timedelta(days=14)).isoformat()
+    have = _history_counts(store)
+    by_code: dict[str, list[BackfillTask]] = {}
+    for t in queue.pending:
+        for code in _side_codes(t.crex_url) if t.crex_url else ():
+            by_code.setdefault(code, []).append(t)
+    front: list[BackfillTask] = []
+    taken: set[str] = set()
+    for f in sorted(fixtures, key=lambda r: r["start_utc"]):
+        if f["status"] == "Completed" or not first <= f["start_utc"][:10] <= last:
+            continue
+        if min(have.get((_side(f[s]), f["gender"], f["format"]), 0) for s in ("team_a", "team_b")) >= THIN:
+            continue
+        for code in _side_codes(f["url"]):
+            if code in ("", "tbc"):
+                continue
+            newest = sorted(by_code.get(code, []), key=lambda t: t.date, reverse=True)
+            newest.sort(key=lambda t: _other_format(t.crex_url, f["format"]))
+            for t in newest[:PER_SIDE]:
+                if t.key() not in taken:
+                    taken.add(t.key())
+                    front.append(t)
+    queue.pending = front + [t for t in queue.pending if t.key() not in taken]
+    return len(front)
 
 
 def initialize_backfill_queue(queue_path: Path, verbose: bool = True) -> BackfillQueue:
