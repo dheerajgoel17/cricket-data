@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-08 10:00 IST
+# Cricket value bets - 2026-12-08 11:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -9,12 +9,12 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedk**: ok, 138 prices, 4 events
 - **feedl**: ok, 620 prices, 22 events
 - **feedf**: ok, 120 prices, 4 events
-- **feede**: ok, 476 prices, 15 events
 - **feedj**: ok, 272 prices, 3 events
+- **feede**: ok, 476 prices, 15 events
 - **feedh**: ok, 1410 prices, 83 events
-- **feedi**: ok, 1905 prices, 48 events
+- **feedi**: ok, 1886 prices, 48 events
 
-Matches starting in next 168h: **36**, markets priced: **323**, value bets: **4** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **35**, markets priced: **319**, value bets: **4** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -31,4 +31,4 @@ Matches starting in next 168h: **36**, markets priced: **323**, value bets: **4*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand (male), Vidarbha U23 (male)
 
-Runtime 168.7s. Snapshot: `odds_20261208T043038Z.jsonl.gz`
+Runtime 210.3s. Snapshot: `odds_20261208T053036Z.jsonl.gz`
