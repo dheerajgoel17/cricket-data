@@ -193,7 +193,7 @@ A hard failure prints the matches at fault in the summary (`::error` lines too).
 |---|---|---|---|
 | `ci.yml` | push to main, PRs | ruff, pytest (py3.10 + 3.12), public-safety check, `site-js` node tests | none |
 | `daily-update.yml` | 05:30 UTC | Base delta + reconcile + link-players + freshness check; commits `data/`; opens `data-stale` / `update-failed` issues | none |
-| `scraper-update.yml` | every 30 min (+03:17 backfill) | Source A scrape of newly finished matches into `data/provisional/` | optional API keys |
+| `scraper-update.yml` | every 30 min (+03:17 backfill) | Source A scrape of newly finished matches into `data/provisional/`. The daily backfill takes first the history of sides that play within two weeks and have under 10 stored matches in that format (`backfill.prioritize_upcoming`) | optional API keys |
 | `balls-update.yml` | every 2 h | Source A ball-by-ball for recent matches Base lacks (`data/balls/`), prune the ones it now has | none |
 | `inplay.yml` | every minute while a match is on (started by the Worker; fallback GitHub cron) | reads the live books once a minute and replaces the one Supabase row `inplay_lines` (read by `api/inplay.js`, never the pre-match files or the archive); with `INPLAY_LOG=1` also appends changed lines to the log table `inplay_log` (5.10) | secret `SUPABASE_SERVICE_KEY`, `DATA_WRAP_KEY`; var `SUPABASE_URL`, `SITE_URL`, `INPLAY_LOG` (opt-in) |
 | `weekly-heal.yml` | Sun 06:15 | full re-sync / healing | none |

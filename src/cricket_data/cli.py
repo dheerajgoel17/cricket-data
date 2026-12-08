@@ -70,7 +70,12 @@ def _run_backfill(a: argparse.Namespace, store: Store, browser) -> None:
     """One backfill batch: top up the queue, look matches up on Source A, save what is confirmed."""
     import json as json_mod
 
-    from .backfill import enumerate_afghanistan_matches, initialize_backfill_queue, process_backfill_batch
+    from .backfill import (
+        enumerate_afghanistan_matches,
+        initialize_backfill_queue,
+        prioritize_upcoming,
+        process_backfill_batch,
+    )
     from .crex_sitemap import CREXSitemapIndex
 
     queue_path = store.root / "state" / "backfill_queue.json"
@@ -84,6 +89,11 @@ def _run_backfill(a: argparse.Namespace, store: Store, browser) -> None:
     print(f"youth history: {youth['seen']} matches in Source A sitemap, {youth['queued']} newly queued")
     print(f"gaps: {gaps['seen']} sitemap matches checked, {gaps['covered']} already stored, {gaps['queued']} newly queued")
     queue.batch_size = a.backfill_batch_size
+    upcoming = store.root / "fixtures" / "upcoming.csv"
+    if upcoming.exists():
+        with upcoming.open(encoding="utf-8", newline="") as fh:
+            n = prioritize_upcoming(queue, list(csv.DictReader(fh)), store)
+        print(f"backfill: {n} task(s) for sides playing soon moved to the front of the queue")
     if a.backfill_priority:
         n = queue.prioritize(a.backfill_priority.split(","))
         print(f"backfill: {n} task(s) moved to the front of the queue")
