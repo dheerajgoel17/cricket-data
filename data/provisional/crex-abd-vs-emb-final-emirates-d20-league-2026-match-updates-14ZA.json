@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-05",
   "event": "Emirates D20 League",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QJ6",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QDE",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "A7R",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "36",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "GDG",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "CQP",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "39",
       "runs_conceded": "33",
       "sixes": "2",
+      "source_player_id": "8KW",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "13",
       "runs_conceded": "27",
       "sixes": "1",
+      "source_player_id": "NUD",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "3"
@@ -168,6 +176,7 @@
       "runs": "11",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "QD2",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GW3",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "AP9",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "3"
@@ -244,6 +255,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "CDD",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "3"
@@ -263,6 +275,7 @@
       "runs": "0",
       "runs_conceded": "51",
       "sixes": "0",
+      "source_player_id": "G2J",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -282,6 +295,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "QCH",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "1"
@@ -301,6 +315,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "AAB",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -320,6 +335,7 @@
       "runs": "7",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "QLJ",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "2"
@@ -339,6 +355,7 @@
       "runs": "30",
       "runs_conceded": "16",
       "sixes": "1",
+      "source_player_id": "QK2",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -358,6 +375,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "LZ8",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -377,6 +395,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "J6G",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -396,6 +415,7 @@
       "runs": "61",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "D33",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -409,12 +429,13 @@
       "match_id": "crex-abd-vs-emb-final-emirates-d20-league-2026-match-updates-14ZA",
       "opponent": "Abu Dhabi",
       "player": "Ethan Carl D'Souza",
-      "player_id": "b54f7622",
+      "player_id": "31ca7a9c",
       "points": "34",
       "run_outs": "0",
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8VQ",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -434,6 +455,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MWK",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -447,12 +469,14 @@
       "match_id": "crex-abd-vs-emb-final-emirates-d20-league-2026-match-updates-14ZA",
       "opponent": "",
       "player": "Nadeera Ishan",
-      "player_id": "752f7486",
+      "player_id": "8628c84b",
       "points": "10",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QK8",
+      "split_from": "752f7486",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2025-12-06",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CM",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "13",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "5OQ",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "84",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "177",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "72",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "4P5",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "25",
       "runs_conceded": "23",
       "sixes": "1",
+      "source_player_id": "DG",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "1"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D9S",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "62T",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "5X3",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "51",
       "sixes": "0",
+      "source_player_id": "16Y",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "2"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "DGV",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MB3",
       "stumpings": "0",
       "team": "Jharkhand",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "11",
       "runs_conceded": "32",
       "sixes": "1",
+      "source_player_id": "8WR",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "6PW",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "DS",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "1"
@@ -295,12 +310,14 @@
       "match_id": "crex-jhkd-vs-tn-82nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL2",
       "opponent": "Jharkhand",
       "player": "Ramsingh Sonu Yadav",
-      "player_id": "33ffc3dd",
+      "player_id": "8dd786e7",
       "points": "21",
       "run_outs": "0",
       "runs": "1",
       "runs_conceded": "49",
       "sixes": "0",
+      "source_player_id": "5IT",
+      "split_from": "33ffc3dd",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -320,6 +337,7 @@
       "runs": "10",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "284",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -339,6 +357,7 @@
       "runs": "5",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "BQ1",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -358,6 +377,7 @@
       "runs": "8",
       "runs_conceded": "7",
       "sixes": "1",
+      "source_player_id": "6MY",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "1"
@@ -377,6 +397,7 @@
       "runs": "64",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6M2",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6LU",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8CP",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "E6",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -447,12 +471,14 @@
       "match_id": "crex-jhkd-vs-tn-82nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WL2",
       "opponent": "",
       "player": "Pankaj Kumar",
-      "player_id": "d1f63ad5",
+      "player_id": "91cad1d0",
       "points": "0",
       "run_outs": "1",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8C9",
+      "split_from": "d1f63ad5",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

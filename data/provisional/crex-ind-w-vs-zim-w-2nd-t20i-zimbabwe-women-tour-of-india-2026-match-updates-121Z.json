@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-10-18",
   "event": "Zimbabwe Women tour of India",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8P3",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "7",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "DFI",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "1"
@@ -73,6 +76,7 @@
       "runs": "34",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "U8",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "W2",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "WK",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "6CC",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "UB",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "4",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "8P2",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5YF",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -225,6 +235,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "FHU",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -244,6 +255,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "GCW",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "1"
@@ -263,6 +275,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "M90",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "1"
@@ -282,6 +295,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "PM",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "1"
@@ -301,6 +315,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "VW",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"
@@ -320,6 +335,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "GCY",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "1"
@@ -339,6 +355,7 @@
       "runs": "55",
       "runs_conceded": "7",
       "sixes": "4",
+      "source_player_id": "13Z",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"
@@ -358,6 +375,7 @@
       "runs": "0",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "GBD",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "2"
@@ -377,6 +395,7 @@
       "runs": "47",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "P5",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"
@@ -396,6 +415,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KAG",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"
@@ -415,6 +435,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "PN",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"
@@ -434,6 +455,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "141",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"

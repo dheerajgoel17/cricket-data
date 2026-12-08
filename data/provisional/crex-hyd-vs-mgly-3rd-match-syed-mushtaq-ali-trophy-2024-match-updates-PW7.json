@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2024-11-23",
   "event": "Syed Mushtaq Ali Trophy",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "E0",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5N9",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "151",
       "runs_conceded": "0",
       "sixes": "10",
+      "source_player_id": "15Q",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "30",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5JK",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5JU",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "1"
@@ -124,12 +130,14 @@
       "match_id": "crex-hyd-vs-mgly-3rd-match-syed-mushtaq-ali-trophy-2024-match-updates-PW7",
       "opponent": "Meghalaya",
       "player": "Prateek Reddy",
-      "player_id": "9ff77e41",
+      "player_id": "b63b6112",
       "points": "35",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5KA",
+      "split_from": "9ff77e41",
       "stumpings": "1",
       "team": "Hyderabad",
       "wickets": "0"
@@ -149,6 +157,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "5K0",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "1"
@@ -168,6 +177,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "5KE",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "3"
@@ -187,6 +197,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "AX",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -200,12 +211,14 @@
       "match_id": "crex-hyd-vs-mgly-3rd-match-syed-mushtaq-ali-trophy-2024-match-updates-PW7",
       "opponent": "Meghalaya",
       "player": "Aniketh Reddy",
-      "player_id": "22850fa3",
+      "player_id": "1ecc37c0",
       "points": "80",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "CTB",
+      "split_from": "22850fa3",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "4"
@@ -225,6 +238,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "FGX",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "1"
@@ -244,6 +258,7 @@
       "runs": "2",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "5TS",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "1"
@@ -263,6 +278,7 @@
       "runs": "5",
       "runs_conceded": "56",
       "sixes": "0",
+      "source_player_id": "5TT",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "2"
@@ -282,6 +298,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "5VG",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -301,6 +318,7 @@
       "runs": "6",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "7E4",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -320,6 +338,7 @@
       "runs": "16",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "BZQ",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -339,6 +358,7 @@
       "runs": "3",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "7EN",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "1"
@@ -358,6 +378,7 @@
       "runs": "6",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "9ZZ",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -377,6 +398,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FOU",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -396,6 +418,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5TW",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -415,6 +438,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FFJ",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -434,6 +458,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5TU",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2015-12-17",
   "event": "Big Bash League",
   "gender": "male",
@@ -29,6 +30,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5F",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -48,6 +50,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5M",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -67,6 +70,7 @@
       "runs": "80",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "I",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -86,6 +90,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "68",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -105,6 +110,7 @@
       "runs": "30",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "8U",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -124,6 +130,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4U",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -143,6 +150,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1MP",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -162,6 +170,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1SA",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -181,6 +190,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5O",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -200,6 +210,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9H",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -219,6 +230,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1D3",
       "stumpings": "0",
       "team": "Sydney Thunder",
       "wickets": "0"
@@ -238,6 +250,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "1SN",
       "stumpings": "0",
       "team": "",
       "wickets": "0"
@@ -257,6 +270,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "G",
       "stumpings": "0",
       "team": "",
       "wickets": "1"
@@ -270,12 +284,14 @@
       "match_id": "crex-sys-vs-syt-1st-match-big-bash-league-2015-16-match-updates-3GE",
       "opponent": "",
       "player": "Johan Botha",
-      "player_id": "01dc3ec0",
+      "player_id": "99623f42",
       "points": "0",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "65",
+      "split_from": "01dc3ec0",
       "stumpings": "0",
       "team": "",
       "wickets": "0"
@@ -295,6 +311,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "9F",
       "stumpings": "0",
       "team": "",
       "wickets": "1"
@@ -308,12 +325,13 @@
       "match_id": "crex-sys-vs-syt-1st-match-big-bash-league-2015-16-match-updates-3GE",
       "opponent": "",
       "player": "Nathan Lyon",
-      "player_id": "",
+      "player_id": "96a6a7ad",
       "points": "40",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "HK",
       "stumpings": "0",
       "team": "",
       "wickets": "1"
@@ -333,6 +351,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "1YO",
       "stumpings": "0",
       "team": "",
       "wickets": "1"

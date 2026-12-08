@@ -135,6 +135,12 @@ jobs:
         continue-on-error: true
         run: cricket-data refresh-innings --limit 20 --max-minutes 8
 
+      - name: Check saved matches against the source (once a day, 60 scorecards)
+        if: github.event.schedule != '17 3 * * *' && (github.event.inputs.backfill_batch_size || '0') == '0'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python -m cricket_data.verify_players --limit 60 --daily --no-link
+
       - name: Size guard
         run: |
           du -sh .git data

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-10-26",
   "event": "Ranji Trophy Elite",
   "gender": "male",
@@ -15,12 +16,14 @@
       "match_id": "crex-rlys-vs-tn-39th-first-class-ranji-trophy-elite-2026-27-match-updates-147D",
       "opponent": "Tamil Nadu",
       "player": "Sahab Yuvraj Singh",
-      "player_id": "30829ea2",
+      "player_id": "01774934",
       "points": "56",
       "run_outs": "0",
       "runs": "46",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "D00",
+      "split_from": "30829ea2",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "0"
@@ -40,6 +43,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5KO",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "0"
@@ -59,6 +63,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QGO",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "0"
@@ -78,6 +83,7 @@
       "runs": "8",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "7DR",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "0"
@@ -97,6 +103,7 @@
       "runs": "7",
       "runs_conceded": "87",
       "sixes": "0",
+      "source_player_id": "CRE",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "6"
@@ -116,6 +123,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "61H",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "0"
@@ -135,6 +143,7 @@
       "runs": "40",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G35",
       "stumpings": "1",
       "team": "Railways",
       "wickets": "0"
@@ -154,6 +163,7 @@
       "runs": "85",
       "runs_conceded": "11",
       "sixes": "4",
+      "source_player_id": "CB8",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "0"
@@ -173,6 +183,7 @@
       "runs": "29",
       "runs_conceded": "98",
       "sixes": "0",
+      "source_player_id": "DTM",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "8"
@@ -192,6 +203,7 @@
       "runs": "11",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "C95",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "0"
@@ -211,6 +223,7 @@
       "runs": "9",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "5K9",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "1"
@@ -230,6 +243,7 @@
       "runs": "0",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "6PW",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "2"
@@ -243,12 +257,14 @@
       "match_id": "crex-rlys-vs-tn-39th-first-class-ranji-trophy-elite-2026-27-match-updates-147D",
       "opponent": "Railways",
       "player": "Ramsingh Sonu Yadav",
-      "player_id": "33ffc3dd",
+      "player_id": "8dd786e7",
       "points": "62",
       "run_outs": "0",
       "runs": "2",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "5IT",
+      "split_from": "33ffc3dd",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "3"
@@ -268,6 +284,7 @@
       "runs": "14",
       "runs_conceded": "92",
       "sixes": "0",
+      "source_player_id": "284",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "7"
@@ -287,6 +304,7 @@
       "runs": "7",
       "runs_conceded": "53",
       "sixes": "1",
+      "source_player_id": "6MX",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "3"
@@ -306,6 +324,7 @@
       "runs": "26",
       "runs_conceded": "41",
       "sixes": "1",
+      "source_player_id": "LZW",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "5"
@@ -325,6 +344,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6PX",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -344,6 +364,7 @@
       "runs": "42",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "E6",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -363,6 +384,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5IC",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -382,6 +404,7 @@
       "runs": "82",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5I7",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -401,6 +424,7 @@
       "runs": "64",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "E7G",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -420,6 +444,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "K6U",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"

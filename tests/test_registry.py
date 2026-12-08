@@ -321,3 +321,43 @@ def test_a_checked_name_keeps_its_id_on_a_new_youth_or_a_side(tmp_path):
     link_players(Store(tmp_path))
     got = {x["player"]: x["player_id"] for x in json.loads(p.read_text())["players"]}
     assert got == {"James Rew": "521595e7", "Jo Smith": minted_id("Jo Smith")}
+
+
+def test_a_name_guess_never_puts_two_people_under_one_id(tmp_path):
+    """Surname plus first initial is not a person: a scorecard from long before the Base player's debut, or a second given name, gets its own id,
+    and a row already linked that way is moved to it."""
+    store = Store(tmp_path)
+    _canon(store, players=(("AB Sharma", "9b3b9987"),))
+    old = _prov(store, date="2006-08-24", mid="crex-old", names=("Amita Sharma",))
+    new = [_prov(store, date=f"2026-10-0{i}", mid=f"crex-new{i}", names=("Anushka Sharma",)) for i in (2, 3)]
+    other = _prov(store, date="2026-10-05", mid="crex-other", names=("Arpita Sharma",))
+    doc = json.loads(old.read_text())
+    doc["players"][0]["player_id"] = "9b3b9987"  # what the earlier linker stored
+    old.write_text(json.dumps(doc))
+    st = link_players(store)
+
+    def pid(p):
+        return json.loads(p.read_text())["players"][0]["player_id"]
+
+    assert st["split"] == 1
+    assert [pid(p) for p in new] == ["9b3b9987", "9b3b9987"]
+    assert pid(old) == minted_id("Amita Sharma") and pid(other) == minted_id("Arpita Sharma")
+    again = link_players(store)
+    assert again["split"] == again["linked"] == 0 and pid(old) == minted_id("Amita Sharma")
+
+
+def test_the_sources_own_player_key_decides_over_the_name(tmp_path):
+    store = Store(tmp_path)
+    _canon(store, players=(("AB Sharma", "9b3b9987"),))
+    paths = []
+    for i, (name, sid) in enumerate((("Anushka Sharma", "KAG"), ("Anushka Sharma", "KAG"), ("Anu Sharma", "KAG"), ("Anushka Sharma", "ZZZ")), 1):
+        p = _prov(store, date=f"2026-10-0{i}", mid=f"crex-k{i}", names=(name,))
+        d = json.loads(p.read_text())
+        d["players"][0]["source_player_id"] = sid
+        if sid == "ZZZ":
+            d["players"][0]["team"] = "Pakistan"  # a namesake on a side Base never listed this player for
+        p.write_text(json.dumps(d))
+        paths.append(p)
+    link_players(store)
+    ids = [json.loads(p.read_text())["players"][0]["player_id"] for p in paths]
+    assert ids[:3] == ["9b3b9987"] * 3 and ids[3] != "9b3b9987"

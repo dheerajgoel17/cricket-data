@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-02",
   "event": "Ranji Trophy Elite",
   "gender": "male",
@@ -41,6 +42,7 @@
       "runs": "166",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "OR7",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -60,6 +62,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "60N",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -79,6 +82,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AXP",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -98,6 +102,7 @@
       "runs": "51",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "173",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -117,6 +122,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "60L",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -136,6 +142,7 @@
       "runs": "0",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "D0P",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -155,6 +162,7 @@
       "runs": "71",
       "runs_conceded": "17",
       "sixes": "1",
+      "source_player_id": "OJS",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -174,6 +182,7 @@
       "runs": "75",
       "runs_conceded": "69",
       "sixes": "1",
+      "source_player_id": "139",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -193,6 +202,7 @@
       "runs": "15",
       "runs_conceded": "116",
       "sixes": "0",
+      "source_player_id": "A0H",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "6"
@@ -212,6 +222,7 @@
       "runs": "18",
       "runs_conceded": "59",
       "sixes": "2",
+      "source_player_id": "EO",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -231,6 +242,7 @@
       "runs": "1",
       "runs_conceded": "153",
       "sixes": "0",
+      "source_player_id": "1U",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "3"
@@ -250,6 +262,7 @@
       "runs": "10",
       "runs_conceded": "59",
       "sixes": "1",
+      "source_player_id": "66U",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "1"
@@ -269,6 +282,7 @@
       "runs": "40",
       "runs_conceded": "53",
       "sixes": "1",
+      "source_player_id": "DH",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "1"
@@ -288,6 +302,7 @@
       "runs": "9",
       "runs_conceded": "131",
       "sixes": "0",
+      "source_player_id": "LCS",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "5"
@@ -307,6 +322,7 @@
       "runs": "1",
       "runs_conceded": "94",
       "sixes": "0",
+      "source_player_id": "7OG",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "2"
@@ -326,6 +342,7 @@
       "runs": "10",
       "runs_conceded": "78",
       "sixes": "0",
+      "source_player_id": "8DI",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "4"
@@ -345,6 +362,7 @@
       "runs": "14",
       "runs_conceded": "95",
       "sixes": "0",
+      "source_player_id": "C9N",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "3"
@@ -364,6 +382,7 @@
       "runs": "23",
       "runs_conceded": "3",
       "sixes": "0",
+      "source_player_id": "DR",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -377,12 +396,13 @@
       "match_id": "crex-brd-vs-up-59th-first-class-ranji-trophy-elite-2026-27-match-updates-147X",
       "opponent": "Baroda",
       "player": "Adarsh Singh",
-      "player_id": "0a509d6b",
+      "player_id": "fe04825d",
       "points": "162",
       "run_outs": "0",
       "runs": "162",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "AY5",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -402,6 +422,7 @@
       "runs": "137",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5M4",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -421,6 +442,7 @@
       "runs": "67",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5M3",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -440,6 +462,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7JF",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2025-12-08",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "GQ9",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "46",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "26U",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "48",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "7JM",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "M8D",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "16",
       "runs_conceded": "32",
       "sixes": "1",
+      "source_player_id": "M8E",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "2"
@@ -130,6 +136,7 @@
       "runs": "13",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "5QD",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "2"
@@ -149,6 +156,7 @@
       "runs": "1",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "MB7",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "4",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "MCL",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "5",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "8C5",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "2"
@@ -200,12 +210,14 @@
       "match_id": "crex-ben-vs-har-102nd-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLL",
       "opponent": "Bengal",
       "player": "Arpit Rana",
-      "player_id": "3cc3f44d",
+      "player_id": "343c44a0",
       "points": "0",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "DFO",
+      "split_from": "3cc3f44d",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -225,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G2B",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -244,6 +257,7 @@
       "runs": "5",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "2K",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "4"
@@ -263,6 +277,7 @@
       "runs": "5",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "5KW",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "2"
@@ -282,6 +297,7 @@
       "runs": "1",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "DT",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "1"
@@ -301,6 +317,7 @@
       "runs": "3",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "1D8",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "0"
@@ -320,6 +337,7 @@
       "runs": "44",
       "runs_conceded": "17",
       "sixes": "1",
+      "source_player_id": "5KX",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "0"
@@ -339,6 +357,7 @@
       "runs": "6",
       "runs_conceded": "14",
       "sixes": "1",
+      "source_player_id": "7DD",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "0"
@@ -358,6 +377,7 @@
       "runs": "5",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "64S",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "2"
@@ -377,6 +397,7 @@
       "runs": "47",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "87L",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5KI",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "E34",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "64P",
       "stumpings": "0",
       "team": "Bengal",
       "wickets": "0"
@@ -453,6 +477,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ALO",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

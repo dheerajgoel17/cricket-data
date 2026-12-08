@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2025-12-02",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7PE",
       "stumpings": "0",
       "team": "Services",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "0",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "5P4",
       "stumpings": "0",
       "team": "Services",
       "wickets": "1"
@@ -73,6 +76,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "64A",
       "stumpings": "0",
       "team": "Services",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "36",
       "runs_conceded": "18",
       "sixes": "2",
+      "source_player_id": "CS7",
       "stumpings": "0",
       "team": "Services",
       "wickets": "1"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5O0",
       "stumpings": "0",
       "team": "Services",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "5V9",
       "stumpings": "0",
       "team": "Services",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "11",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "5LL",
       "stumpings": "0",
       "team": "Services",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "2",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "FFZ",
       "stumpings": "0",
       "team": "Services",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "11",
       "runs_conceded": "32",
       "sixes": "1",
+      "source_player_id": "B2I",
       "stumpings": "0",
       "team": "Services",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "5NR",
       "stumpings": "0",
       "team": "Services",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "5OG",
       "stumpings": "0",
       "team": "Services",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "8C5",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "GT4",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "2"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "5QD",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "B5N",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "M8E",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "1",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "7JM",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "21",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "G2B",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "1"
@@ -377,6 +396,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "GQ9",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "78",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "26U",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M8D",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "MB7",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"

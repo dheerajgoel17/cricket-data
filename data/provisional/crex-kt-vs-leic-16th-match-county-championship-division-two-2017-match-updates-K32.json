@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2017-05-19",
   "event": "County Championship Division Two",
   "gender": "male",
@@ -21,6 +22,7 @@
       "runs": "88",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3GG",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "0"
@@ -40,6 +42,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1JE",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "1"
@@ -59,6 +62,7 @@
       "runs": "93",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "10X",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "0"
@@ -78,6 +82,7 @@
       "runs": "39",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "1J1",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "1"
@@ -97,6 +102,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3H3",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "0"
@@ -116,6 +122,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3GA",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "0"
@@ -135,6 +142,7 @@
       "runs": "46",
       "runs_conceded": "98",
       "sixes": "0",
+      "source_player_id": "3GC",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "2"
@@ -154,6 +162,7 @@
       "runs": "2",
       "runs_conceded": "102",
       "sixes": "0",
+      "source_player_id": "1JF",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "1"
@@ -173,6 +182,7 @@
       "runs": "66",
       "runs_conceded": "49",
       "sixes": "3",
+      "source_player_id": "5O",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "0"
@@ -192,6 +202,7 @@
       "runs": "23",
       "runs_conceded": "108",
       "sixes": "0",
+      "source_player_id": "1JD",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "4"
@@ -211,6 +222,7 @@
       "runs": "14",
       "runs_conceded": "59",
       "sixes": "0",
+      "source_player_id": "1JA",
       "stumpings": "0",
       "team": "Leicestershire",
       "wickets": "0"
@@ -230,6 +242,7 @@
       "runs": "56",
       "runs_conceded": "122",
       "sixes": "3",
+      "source_player_id": "2Y4",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "2"
@@ -249,6 +262,7 @@
       "runs": "100",
       "runs_conceded": "57",
       "sixes": "1",
+      "source_player_id": "1TT",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "2"
@@ -268,6 +282,7 @@
       "runs": "34",
       "runs_conceded": "98",
       "sixes": "0",
+      "source_player_id": "1B4",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "1"
@@ -287,6 +302,7 @@
       "runs": "24",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "3HV",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "1"
@@ -306,6 +322,7 @@
       "runs": "0",
       "runs_conceded": "112",
       "sixes": "0",
+      "source_player_id": "3KY",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "4"
@@ -325,6 +342,7 @@
       "runs": "55",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "1PU",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "1"
@@ -364,6 +382,7 @@
       "runs": "35",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1IK",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "0"
@@ -383,6 +402,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1IU",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "0"
@@ -402,6 +422,7 @@
       "runs": "40",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1HQ",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "0"
@@ -421,6 +442,7 @@
       "runs": "60",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "3KU",
       "stumpings": "0",
       "team": "Kent",
       "wickets": "0"
@@ -434,12 +456,14 @@
       "match_id": "crex-kt-vs-leic-16th-match-county-championship-division-two-2017-match-updates-K32",
       "opponent": "",
       "player": "Mitchell Claydon",
-      "player_id": "eade4650",
+      "player_id": "aac0eb7f",
       "points": "20",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3JX",
+      "split_from": "eade4650",
       "stumpings": "0",
       "team": "",
       "wickets": "0"
@@ -459,6 +483,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1IM",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

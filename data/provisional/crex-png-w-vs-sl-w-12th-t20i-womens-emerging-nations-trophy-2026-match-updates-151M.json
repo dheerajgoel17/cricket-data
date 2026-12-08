@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-15",
   "event": "Women's Emerging Nations Trophy",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "8W6",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "20",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "QZ",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "32",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "7GF",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "14",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "T6",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "1"
@@ -105,12 +110,13 @@
       "match_id": "crex-png-w-vs-sl-w-12th-t20i-womens-emerging-nations-trophy-2026-match-updates-151M",
       "opponent": "Papua New Guinea Women",
       "player": "Harshitha Madavi Samarawickrama",
-      "player_id": "",
+      "player_id": "85021bcd",
       "points": "18",
       "run_outs": "1",
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "UH",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "13",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "1GQ",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "1"
@@ -149,6 +156,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8W7",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "SS",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "H8M",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "1GX",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "2"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "MHU",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "25",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "UP",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "9",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "9LL",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "2",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "VD",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "10C",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "5",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "LLE",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "DNU",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "15",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "WF",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "3"
@@ -377,6 +396,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9K3",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "U4",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "WL",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DNW",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"

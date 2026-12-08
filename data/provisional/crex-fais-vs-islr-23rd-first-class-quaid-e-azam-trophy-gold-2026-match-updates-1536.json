@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-12-01",
   "event": "Quaid e Azam Trophy Gold",
   "gender": "male",
@@ -47,6 +48,7 @@
       "runs": "61",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HJZ",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "0"
@@ -66,6 +68,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "33P",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "0"
@@ -85,6 +88,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B1J",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "0"
@@ -104,6 +108,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B1H",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "0"
@@ -123,6 +128,7 @@
       "runs": "30",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "796",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "0"
@@ -142,6 +148,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B06",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "0"
@@ -161,6 +168,7 @@
       "runs": "51",
       "runs_conceded": "22",
       "sixes": "3",
+      "source_player_id": "CWU",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "1"
@@ -180,6 +188,7 @@
       "runs": "13",
       "runs_conceded": "69",
       "sixes": "1",
+      "source_player_id": "QQH",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "5"
@@ -199,6 +208,7 @@
       "runs": "24",
       "runs_conceded": "91",
       "sixes": "2",
+      "source_player_id": "18O",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "5"
@@ -218,6 +228,7 @@
       "runs": "6",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "QSD",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "1"
@@ -237,6 +248,7 @@
       "runs": "5",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "13N",
       "stumpings": "0",
       "team": "Islamabad Region",
       "wickets": "1"
@@ -256,6 +268,7 @@
       "runs": "2",
       "runs_conceded": "83",
       "sixes": "0",
+      "source_player_id": "9KS",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "8"
@@ -275,6 +288,7 @@
       "runs": "43",
       "runs_conceded": "68",
       "sixes": "2",
+      "source_player_id": "CPQ",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "7"
@@ -294,6 +308,7 @@
       "runs": "13",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "1CW",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "4"
@@ -313,6 +328,7 @@
       "runs": "4",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "7MU",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "1"
@@ -332,6 +348,7 @@
       "runs": "25",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "CUJ",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "0"
@@ -351,6 +368,7 @@
       "runs": "38",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B1U",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "0"
@@ -370,6 +388,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QHW",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "0"
@@ -389,6 +408,7 @@
       "runs": "36",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FPN",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "0"
@@ -408,6 +428,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7MX",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "0"
@@ -427,6 +448,7 @@
       "runs": "74",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "3YP",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "0"
@@ -446,6 +468,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7MO",
       "stumpings": "0",
       "team": "Faisalabad Region",
       "wickets": "0"
@@ -459,12 +482,14 @@
       "match_id": "crex-fais-vs-islr-23rd-first-class-quaid-e-azam-trophy-gold-2026-match-updates-1536",
       "opponent": "",
       "player": "Hammad Khan",
-      "player_id": "f088b960",
+      "player_id": "7668ea2f",
       "points": "10",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D0I",
+      "split_from": "f088b960",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

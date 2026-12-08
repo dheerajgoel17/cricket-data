@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2008-10-14",
   "event": "New Zealand in Bangladesh",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "3",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "61",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "1"
@@ -54,6 +56,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5J",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "73",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1QB",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "103",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "67",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "K",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "0"
@@ -124,12 +130,14 @@
       "match_id": "crex-ban-vs-nz-3rd-odi-new-zealand-in-bangladesh-2008-match-updates-BP9",
       "opponent": "Bangladesh",
       "player": "Jacob Oram",
-      "player_id": "972f217b",
+      "player_id": "86ba205f",
       "points": "43",
       "run_outs": "0",
       "runs": "3",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "7X",
+      "split_from": "972f217b",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "2"
@@ -149,6 +157,7 @@
       "runs": "5",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "29W",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "0"
@@ -168,6 +177,7 @@
       "runs": "19",
       "runs_conceded": "39",
       "sixes": "1",
+      "source_player_id": "6O",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "0"
@@ -187,6 +197,7 @@
       "runs": "18",
       "runs_conceded": "24",
       "sixes": "1",
+      "source_player_id": "1OC",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "2"
@@ -206,6 +217,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "7Z",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "1"
@@ -219,12 +231,14 @@
       "match_id": "crex-ban-vs-nz-3rd-odi-new-zealand-in-bangladesh-2008-match-updates-BP9",
       "opponent": "Bangladesh",
       "player": "Jeetan Patel",
-      "player_id": "fbd4f01f",
+      "player_id": "22f33239",
       "points": "40",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "1OQ",
+      "split_from": "fbd4f01f",
       "stumpings": "0",
       "team": "New Zealand",
       "wickets": "2"
@@ -244,6 +258,7 @@
       "runs": "9",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "NE",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "2"
@@ -263,6 +278,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "26C",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "1"
@@ -282,6 +298,7 @@
       "runs": "27",
       "runs_conceded": "52",
       "sixes": "1",
+      "source_player_id": "GP",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "1"
@@ -301,6 +318,7 @@
       "runs": "1",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "5I",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "2"
@@ -320,6 +338,7 @@
       "runs": "46",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "1NK",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "1"
@@ -339,6 +358,7 @@
       "runs": "12",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "15M",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -358,6 +378,7 @@
       "runs": "35",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7V",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -377,6 +398,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1JQ",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -396,6 +418,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G6",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -415,6 +438,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1O1",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -434,6 +458,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "F8",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"

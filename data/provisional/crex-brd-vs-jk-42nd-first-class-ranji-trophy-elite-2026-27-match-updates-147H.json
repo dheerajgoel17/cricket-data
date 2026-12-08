@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-10-26",
   "event": "Ranji Trophy Elite",
   "gender": "male",
@@ -21,6 +22,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "OR7",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -40,6 +42,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "60N",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -59,6 +62,7 @@
       "runs": "321",
       "runs_conceded": "14",
       "sixes": "1",
+      "source_player_id": "AXP",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -78,6 +82,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "173",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -97,6 +102,7 @@
       "runs": "45",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AV",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -116,6 +122,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "60L",
       "stumpings": "1",
       "team": "Baroda",
       "wickets": "0"
@@ -135,6 +142,7 @@
       "runs": "20",
       "runs_conceded": "74",
       "sixes": "0",
+      "source_player_id": "139",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "5"
@@ -154,6 +162,7 @@
       "runs": "102",
       "runs_conceded": "219",
       "sixes": "2",
+      "source_player_id": "A0H",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "5"
@@ -173,6 +182,7 @@
       "runs": "11",
       "runs_conceded": "86",
       "sixes": "0",
+      "source_player_id": "D0P",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -192,6 +202,7 @@
       "runs": "47",
       "runs_conceded": "59",
       "sixes": "1",
+      "source_player_id": "EO",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -211,6 +222,7 @@
       "runs": "2",
       "runs_conceded": "142",
       "sixes": "0",
+      "source_player_id": "1U",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "4"
@@ -230,6 +242,7 @@
       "runs": "2",
       "runs_conceded": "89",
       "sixes": "0",
+      "source_player_id": "A1H",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "1"
@@ -249,6 +262,7 @@
       "runs": "97",
       "runs_conceded": "160",
       "sixes": "0",
+      "source_player_id": "8DS",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "4"
@@ -262,12 +276,14 @@
       "match_id": "crex-brd-vs-jk-42nd-first-class-ranji-trophy-elite-2026-27-match-updates-147H",
       "opponent": "Baroda",
       "player": "Rohit Sharma",
-      "player_id": "38c3881d",
+      "player_id": "fbac8ccd",
       "points": "39",
       "run_outs": "0",
       "runs": "19",
       "runs_conceded": "70",
       "sixes": "1",
+      "source_player_id": "60H",
+      "split_from": "38c3881d",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "1"
@@ -287,6 +303,7 @@
       "runs": "101",
       "runs_conceded": "74",
       "sixes": "7",
+      "source_player_id": "5JO",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "2"
@@ -306,6 +323,7 @@
       "runs": "1",
       "runs_conceded": "185",
       "sixes": "0",
+      "source_player_id": "CZZ",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "2"
@@ -325,6 +343,7 @@
       "runs": "145",
       "runs_conceded": "23",
       "sixes": "7",
+      "source_player_id": "4P7",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -344,6 +363,7 @@
       "runs": "23",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "MC6",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -363,6 +383,7 @@
       "runs": "141",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "5IK",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -382,6 +403,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5IA",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -401,6 +423,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "20",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -420,6 +443,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "MJC",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-10-29",
   "event": "Nepal Premier League",
   "gender": "male",
@@ -29,12 +30,13 @@
       "match_id": "crex-jkb-vs-kmg-5th-t20-nepal-premier-league-2026-match-updates-14EW",
       "opponent": "Janakpur Bolts",
       "player": "Smit Patel",
-      "player_id": "",
+      "player_id": "f93b43dd",
       "points": "23",
       "run_outs": "1",
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4UH",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -74,6 +76,7 @@
       "runs": "9",
       "runs_conceded": "25",
       "sixes": "1",
+      "source_player_id": "6ZE",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -93,6 +96,7 @@
       "runs": "17",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "6Z2",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -112,6 +116,7 @@
       "runs": "33",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "4O3",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -131,6 +136,7 @@
       "runs": "10",
       "runs_conceded": "4",
       "sixes": "0",
+      "source_player_id": "6YV",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -150,6 +156,7 @@
       "runs": "8",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "YT",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -209,6 +216,7 @@
       "runs": "9",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "7KP",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -228,6 +236,7 @@
       "runs": "4",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "69O",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -247,6 +256,7 @@
       "runs": "58",
       "runs_conceded": "23",
       "sixes": "3",
+      "source_player_id": "B8",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "1"
@@ -266,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "QKX",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "4"
@@ -285,6 +296,7 @@
       "runs": "40",
       "runs_conceded": "11",
       "sixes": "3",
+      "source_player_id": "13U",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "2"
@@ -304,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "9Y",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "1"
@@ -323,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "124",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "1"
@@ -342,6 +356,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FUA",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "0"
@@ -361,6 +376,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FV4",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "0"
@@ -380,6 +396,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YR",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "0"
@@ -399,6 +416,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FD",
       "stumpings": "1",
       "team": "Janakpur Bolts",
       "wickets": "0"
@@ -418,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QJG",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "0"
@@ -437,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6Z4",
       "stumpings": "0",
       "team": "Janakpur Bolts",
       "wickets": "0"
@@ -450,12 +470,13 @@
       "match_id": "crex-jkb-vs-kmg-5th-t20-nepal-premier-league-2026-match-updates-14EW",
       "opponent": "",
       "player": "Santosh Yadav",
-      "player_id": "271f83cd",
+      "player_id": "ef342bdb",
       "points": "0",
       "run_outs": "1",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "72V",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

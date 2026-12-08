@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-10-11",
   "event": "Australia A tour of India",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "49",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "7AR",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EN",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EI",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "ES",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5S3",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "5",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "7JM",
       "stumpings": "0",
       "team": "India A",
       "wickets": "2"
@@ -149,6 +156,7 @@
       "runs": "66",
       "runs_conceded": "27",
       "sixes": "2",
+      "source_player_id": "A23",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "40",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "CCQ",
       "stumpings": "0",
       "team": "India A",
       "wickets": "1"
@@ -181,12 +190,13 @@
       "match_id": "crex-aus-a-vs-ind-a-3rd-one-day-australia-a-tour-of-india-2026-match-updates-124J",
       "opponent": "Australia A",
       "player": "Anukul Roy",
-      "player_id": "87fb26f9",
+      "player_id": "e4cdf230",
       "points": "43",
       "run_outs": "0",
       "runs": "13",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "DG",
       "stumpings": "0",
       "team": "India A",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "1",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "5UZ",
       "stumpings": "0",
       "team": "India A",
       "wickets": "2"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "56",
       "sixes": "0",
+      "source_player_id": "6PW",
       "stumpings": "0",
       "team": "India A",
       "wickets": "3"
@@ -244,6 +256,7 @@
       "runs": "1",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "C7Q",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "5",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "1YH",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "3"
@@ -282,6 +296,7 @@
       "runs": "7",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "200",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "3"
@@ -301,6 +316,7 @@
       "runs": "6",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "156",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "26",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "14Z",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "2"
@@ -333,12 +350,13 @@
       "match_id": "crex-aus-a-vs-ind-a-3rd-one-day-australia-a-tour-of-india-2026-match-updates-124J",
       "opponent": "India A",
       "player": "Tanveer Sangha",
-      "player_id": "260b39fa",
+      "player_id": "52c952d9",
       "points": "4",
       "run_outs": "0",
       "runs": "4",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "14R",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "20",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "5FA",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "1"
@@ -377,6 +396,7 @@
       "runs": "29",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "D9R",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "0"
@@ -390,12 +410,13 @@
       "match_id": "crex-aus-a-vs-ind-a-3rd-one-day-australia-a-tour-of-india-2026-match-updates-124J",
       "opponent": "India A",
       "player": "Josh Philippe",
-      "player_id": "4dbc521e",
+      "player_id": "39086549",
       "points": "56",
       "run_outs": "0",
       "runs": "56",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "1D7",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "0"
@@ -409,12 +430,13 @@
       "match_id": "crex-aus-a-vs-ind-a-3rd-one-day-australia-a-tour-of-india-2026-match-updates-124J",
       "opponent": "India A",
       "player": "Lachlan Shaw",
-      "player_id": "3f7eea8d",
+      "player_id": "b34e4b15",
       "points": "41",
       "run_outs": "0",
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "85R",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "0"
@@ -428,12 +450,13 @@
       "match_id": "crex-aus-a-vs-ind-a-3rd-one-day-australia-a-tour-of-india-2026-match-updates-124J",
       "opponent": "India A",
       "player": "Nathan McSweeney",
-      "player_id": "e731d430",
+      "player_id": "e94d2d50",
       "points": "69",
       "run_outs": "0",
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5FQ",
       "stumpings": "0",
       "team": "Australia A",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "177",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

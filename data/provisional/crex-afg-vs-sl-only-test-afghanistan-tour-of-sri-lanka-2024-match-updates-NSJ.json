@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2024-02-02",
   "event": "Afghanistan tour of Sri Lanka",
   "gender": "male",
@@ -21,6 +22,7 @@
       "runs": "114",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "10Q",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -40,6 +42,7 @@
       "runs": "78",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -59,6 +62,7 @@
       "runs": "145",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "IM",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -78,6 +82,7 @@
       "runs": "35",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "4EK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -97,6 +102,7 @@
       "runs": "41",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "701",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -116,6 +122,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YG",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -135,6 +142,7 @@
       "runs": "22",
       "runs_conceded": "106",
       "sixes": "1",
+      "source_player_id": "12A",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -154,6 +162,7 @@
       "runs": "4",
       "runs_conceded": "102",
       "sixes": "0",
+      "source_player_id": "4G0",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -173,6 +182,7 @@
       "runs": "12",
       "runs_conceded": "81",
       "sixes": "1",
+      "source_player_id": "4FS",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -192,6 +202,7 @@
       "runs": "4",
       "runs_conceded": "113",
       "sixes": "0",
+      "source_player_id": "7SI",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "4"
@@ -211,6 +222,7 @@
       "runs": "2",
       "runs_conceded": "57",
       "sixes": "0",
+      "source_player_id": "4GA",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -230,6 +242,7 @@
       "runs": "0",
       "runs_conceded": "87",
       "sixes": "0",
+      "source_player_id": "1JR",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "6"
@@ -249,6 +262,7 @@
       "runs": "0",
       "runs_conceded": "88",
       "sixes": "0",
+      "source_player_id": "GL",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "4"
@@ -268,6 +282,7 @@
       "runs": "16",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "6UQ",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -287,6 +302,7 @@
       "runs": "2",
       "runs_conceded": "174",
       "sixes": "0",
+      "source_player_id": "NX",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "8"
@@ -306,6 +322,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "FM",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -325,6 +342,7 @@
       "runs": "59",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4XU",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -344,6 +362,7 @@
       "runs": "109",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "EZ",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -363,6 +382,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "F5",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -382,6 +402,7 @@
       "runs": "141",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "5Y",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -401,6 +422,7 @@
       "runs": "107",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6B",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -420,6 +442,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "MZ",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -439,6 +462,7 @@
       "runs": "0",
       "runs_conceded": "59",
       "sixes": "0",
+      "source_player_id": "J0",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "2"

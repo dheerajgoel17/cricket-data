@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2019-04-28",
   "event": "CSA T20 Challenge",
   "gender": "male",
@@ -21,6 +22,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1F8",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -40,6 +42,7 @@
       "runs": "4",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "1G2",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -59,6 +62,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1FX",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -78,6 +82,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1FO",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -97,6 +102,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1E2",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -116,6 +122,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1FM",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -135,6 +142,7 @@
       "runs": "39",
       "runs_conceded": "19",
       "sixes": "1",
+      "source_player_id": "7W",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "1"
@@ -154,6 +162,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "2OR",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "1"
@@ -173,6 +182,7 @@
       "runs": "21",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "1FU",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "2"
@@ -186,12 +196,14 @@
       "match_id": "crex-kng-vs-war-28th-match-csa-t20-challenge-2019-match-updates-8XQ",
       "opponent": "Warriors",
       "player": "Luvuyo Adam",
-      "player_id": "f277f531",
+      "player_id": "bb3d1906",
       "points": "20",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "5ZV",
+      "split_from": "f277f531",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "1"
@@ -211,6 +223,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "1G0",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "1"
@@ -230,6 +243,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "LM",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -249,6 +263,7 @@
       "runs": "6",
       "runs_conceded": "10",
       "sixes": "1",
+      "source_player_id": "1DB",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "4"
@@ -268,6 +283,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "1DL",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "1"
@@ -287,6 +303,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "5HQ",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "2"
@@ -306,6 +323,7 @@
       "runs": "12",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "MO",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -325,6 +343,7 @@
       "runs": "3",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "5HJ",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -344,6 +363,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1DQ",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -363,6 +383,7 @@
       "runs": "40",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "KD",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -382,6 +403,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YO",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -401,6 +423,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1EO",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -420,6 +443,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1EQ",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"

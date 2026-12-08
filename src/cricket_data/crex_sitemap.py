@@ -130,14 +130,16 @@ class MatchEntry:
 
     @property
     def format_hint(self) -> str | None:
-        """'T20', 'ODI', 'Test' when the slug says so (T20 here means any 20-over format)."""
+        """'T20', 'ODI', 'Test', 'FC' when the slug says so (T20 here means any 20-over format)."""
         s = self.match_id
         if re.search(r"(?:^|-)(t20i?|20-20)(?:-|$)", s):
             return "T20"
-        if re.search(r"(?:^|-)odi(?:-|$)", s):
+        if re.search(r"(?:^|-)(?:odi|one-day)(?:-(?!cup|trophy)|$)", s):
             return "ODI"
         if re.search(r"(?:^|-)test(?:-|$)", s):
             return "Test"
+        if re.search(r"(?:^|-)(?:first-class|multi-day|[34]-day)(?:-|$)", s):
+            return "FC"
         return None
 
     def to_json(self) -> list:

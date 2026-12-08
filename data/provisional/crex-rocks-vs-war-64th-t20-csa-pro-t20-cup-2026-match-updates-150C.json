@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-05",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
@@ -47,6 +48,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73I",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -66,6 +68,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "882",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -85,6 +88,7 @@
       "runs": "3",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "5M6",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "1"
@@ -104,6 +108,7 @@
       "runs": "50",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "DM1",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -123,6 +128,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73P",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -142,6 +148,7 @@
       "runs": "26",
       "runs_conceded": "6",
       "sixes": "2",
+      "source_player_id": "2OV",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "1"
@@ -161,6 +168,7 @@
       "runs": "1",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "2PF",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -180,6 +188,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "1EY",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "2"
@@ -193,12 +202,13 @@
       "match_id": "crex-rocks-vs-war-64th-t20-csa-pro-t20-cup-2026-match-updates-150C",
       "opponent": "Warriors",
       "player": "Lizaad Williams",
-      "player_id": "e1767372",
+      "player_id": "a1d95bd8",
       "points": "80",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "2ON",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "4"
@@ -218,6 +228,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "5XX",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -237,6 +248,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "1G9",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -256,6 +268,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "1FA",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -275,6 +288,7 @@
       "runs": "3",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "BN",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "2"
@@ -294,6 +308,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "DO6",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "1"
@@ -313,6 +328,7 @@
       "runs": "25",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "128",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "1"
@@ -332,6 +348,7 @@
       "runs": "5",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "5HJ",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "1"
@@ -351,6 +368,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8II",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -370,6 +388,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1F5",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -389,6 +408,7 @@
       "runs": "40",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5ZT",
       "stumpings": "1",
       "team": "Warriors",
       "wickets": "0"
@@ -408,6 +428,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CRD",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -427,6 +448,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1F8",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -446,6 +468,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5HV",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -465,6 +488,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8MQ",
       "stumpings": "0",
       "team": "",
       "wickets": "0"
@@ -484,6 +508,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EUI",
       "stumpings": "0",
       "team": "",
       "wickets": "0"
