@@ -59,8 +59,6 @@ import { abbr } from "@site/lib/format";
 import { color, font, radius, space, type, rhythm, t, icon } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 
-const NEED = { l5: 3, l10: 5, season: 5, h2h: 3, ven: 3 };
-
 /** A match, as on the site's phone page: the match flat on the page (state, sides, kick-off with a live countdown or the score, the pair at the crease, ball by ball, the scorecard), then the page's sections as chips (Props / Match Fancy / Grid / Custom line) with the open one's stat chips and rows under them. */
 export default function FixturePage() {
   const { id, tab: tabParam, fm: fmParam, sc: scParam, mw: mwParam, mv: mvParam } = useLocalSearchParams<{ id: string; tab?: string; fm?: string; sc?: string; mw?: string; mv?: string }>();
@@ -104,7 +102,7 @@ export default function FixturePage() {
   const shown = useMemo(() => {
     const { win } = filters;
     const scored = here
-      .filter((r) => (stat === "all" || r.stat === stat) && enoughHistory(r, win, NEED[win]))
+      .filter((r) => (stat === "all" || r.stat === stat) && enoughHistory(r, win))
       .map((r) => ({ ...r, ...modelSide(r[win], r.prior, r.over, r.under), live: matchOf(r)?.status === "live", out: outOf(r) }));
     // players in scorecard order (crease, bowler now, batting order, bowling order) while the match is on
     const place = scorecardRank(item?.live);

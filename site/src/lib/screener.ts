@@ -105,10 +105,13 @@ export function narrow<T extends FilterRow>(rows: T[], s: Screener, sides?: read
   });
 }
 
-/** Does a row have the games it needs in the window shown? A thin history hides a pre-match prop (too little to count), never one a book is pricing in play: every supported live prop is shown, with whatever history there is. */
-export function enoughHistory(r: { quotes?: { live?: boolean }[] } & Record<string, any>, win: string, need: number): boolean { // eslint-disable-line @typescript-eslint/no-explicit-any
-  return (r[win]?.played ?? 0) >= need || (r.quotes || []).some((q) => q.live);
+/** Is there any history to show in the window? Every row with data is listed, however thin; only one with nothing to count is left out, and never one a book is pricing in play. */
+export function enoughHistory(r: { quotes?: { live?: boolean }[] } & Record<string, any>, win: string): boolean { // eslint-disable-line @typescript-eslint/no-explicit-any
+  return (r[win]?.played ?? 0) > 0 || (r.quotes || []).some((q) => q.live);
 }
+
+/** Games a window needs to be ranked on its hit rate: a thinner row is listed after the others, so 1 of 1 never leads. */
+const RANK_NEED: Record<Win, number> = { season: 6, h2h: 2, ven: 2, l5: 5, l10: 6 };
 
 /** Order rows: a match in play first (as the home rail does), then by the chosen sort, ties by the others. */
 export function order<T extends FilterRow>(rows: T[], s: Screener, rank?: ((r: T) => number | null) | null): T[] {
@@ -121,7 +124,8 @@ export function order<T extends FilterRow>(rows: T[], s: Screener, rank?: ((r: T
   // a live match's rows: rows whose line is in-play first, then the players in scorecard order (crease, bowler now, batting order, bowling order); the chosen sort orders the rest (docs/SITE.md, "In-play lines first")
   const at = (r: T) => (rank ? rank(r) ?? Infinity : Infinity);
   const inLine = (r: T) => Number(!!(r as any).quotes?.some((q: any) => q.live)); // the line itself is in-play
-  return [...rows].sort((a, b) => inLine(b) - inLine(a) || (at(a) === at(b) ? 0 : at(a) < at(b) ? -1 : 1) || Number(!!a.out) - Number(!!b.out) || by[s.sort](a, b));
+  const thin = (r: T) => Number(((r as any)[s.win]?.played ?? 0) < RANK_NEED[s.win]);
+  return [...rows].sort((a, b) => inLine(b) - inLine(a) || (at(a) === at(b) ? 0 : at(a) < at(b) ? -1 : 1) || Number(!!a.out) - Number(!!b.out) || Number(!!b.live) - Number(!!a.live) || thin(a) - thin(b) || by[s.sort](a, b));
 }
 
 /** The values a filter can take in these rows (so the filter view lists real choices only), most common first. */

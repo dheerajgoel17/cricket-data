@@ -86,11 +86,18 @@ describe("narrowing and ordering rows", () => {
 });
 
 describe("enoughHistory", () => {
-  it("hides a pre-match prop with too few games in the window, but never one a book is pricing in play", () => {
-    const thin = { l10: hit(1, 1), quotes: [{ live: false }] };
-    expect(enoughHistory(thin, "l10", 6)).toBe(false);
-    expect(enoughHistory({ ...thin, quotes: [{ live: false }, { live: true }] }, "l10", 6)).toBe(true); // a debutant with a live line is shown, with the one game he has
-    expect(enoughHistory({ l10: hit(0.5, 8), quotes: [] }, "l10", 6)).toBe(true);
-    expect(enoughHistory({ quotes: [] }, "l10", 6)).toBe(false); // no window at all
+  it("lists a prop with any game in the window; one with none only while a book prices it in play", () => {
+    expect(enoughHistory({ l10: hit(1, 1), quotes: [{ live: false }] }, "l10")).toBe(true);
+    expect(enoughHistory({ l10: hit(null, 0), quotes: [{ live: false }] }, "l10")).toBe(false);
+    expect(enoughHistory({ l10: hit(null, 0), quotes: [{ live: true }] }, "l10")).toBe(true);
+    expect(enoughHistory({ quotes: [] }, "l10")).toBe(false); // no window at all
+  });
+});
+
+describe("order with thin history", () => {
+  it("ranks a row with too few games after the others, whatever its hit rate", () => {
+    const thin = row({ team: "thin", l10: hit(1, 2) });
+    const full = row({ team: "full", l10: hit(0.5, 8) });
+    expect(order([thin, full], DEFAULTS).map((r) => r.team)).toEqual(["full", "thin"]);
   });
 });

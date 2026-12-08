@@ -30,8 +30,6 @@ import { RoundButton } from "@/ui/round-button";
 import { push } from "@/lib/nav";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
 
-const NEED: Record<string, number> = { l5: 3, l10: 5, season: 5, h2h: 3, ven: 3 };
-
 /** Player props: the day's lines, narrowed by the day strip, match chips and prop-type chips (no filter sheet: a player or fixture page carries the detail). */
 function PlayerProps() {
   const onDockScroll = useTabDockScroll();
@@ -78,7 +76,7 @@ function PlayerProps() {
   const pick = matchChips.some((c) => c.id === sc.match) ? sc.match : "all";
   const scored = useMemo(() => dayRows
     .filter((r) => r.day === Number(sc.day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)
-      && (sc.stat === "all" || r.stat === sc.stat) && enoughHistory(r, sc.win, NEED[sc.win] ?? 5)), [dayRows, sc.day, sc.stat, sc.win, pick]);
+      && (sc.stat === "all" || r.stat === sc.stat) && enoughHistory(r, sc.win)), [dayRows, sc.day, sc.stat, sc.win, pick]);
   const shown = useMemo(() => order(narrow(scored as any, { ...sc, match: pick }), { ...sc, match: pick }).slice(0, MAX_ROWS), [scored, sc, pick]);
   const Scroller = useLiquidList(refetch);
   // Filters scroll with the list (ListHeader) — pinning the full chip stack outside FlashList eats the phone viewport.
