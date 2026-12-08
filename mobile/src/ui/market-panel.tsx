@@ -9,6 +9,7 @@ import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { lineSeries, oddsViews, pair, type Series, type Tone } from "@/lib/market";
 import { heldAt } from "@cricket/engine/smooth-line.js";
+import { withNow } from "@cricket/engine/market-series.js";
 import { LinePlot } from "@/ui/line-plot";
 import { cap, color, d, dStrong, figure, fs, metric, space, surface } from "@/ui/tokens";
 
@@ -96,7 +97,7 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   const [a, b] = names.length === 2 ? names : [fx?.a || "", fx?.b || ""];
   const start = match?.start || fx?.start || "";
   const q = useQuery(marketQuery(a, b, start, match?.status === "live"));
-  const data = q.data;
+  const data = useMemo(() => withNow(q.data, match, q.dataUpdatedAt), [q.data, q.dataUpdatedAt, match]);
   const lines = useMemo(() => {
     const named = (list: any[], id: string, name: string) => (list || []).map((g: any) => ({ id: `${id}${g.inn}-${g.overs}`, name: `${name} ${g.overs} ov${g.inn > 1 ? ` · inn ${g.inn}` : ""}`, g }));
     return [...named(data?.session, "s", "Session"), ...named(data?.lambi, "l", "Run line")];

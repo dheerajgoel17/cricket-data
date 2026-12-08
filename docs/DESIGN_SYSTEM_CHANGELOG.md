@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-08 — MarketPanel: right side, live end, live session first
+- **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, `site/packages/engine/market-series.js`
+- **Change:** no new look or variant. Odds graph no longer swaps sides on short labels; graphs end on the live price; line chips ordered on now, to come, finished.
+- **Callers:** fixture page (site and app).
+
 ### 2026-12-07 — SubLines (every line an in-play market moved through)
 - **Path:** `site/src/components/app/book-table.tsx`; app twin `mobile/src/ui/book-table.tsx`
 - **Change:** a "N lines" toggle in the `BookTable` pattern, opening time, score, line, over, under and result per line. Existing tokens only.

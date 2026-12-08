@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shapeSeries, sideSeries, favIndex, thin } from "@cricket/engine/market-series.js";
+import { shapeSeries, sideSeries, favIndex, thin, withNow } from "@cricket/engine/market-series.js";
 import handler, { queryFor } from "../api/market.js";
 
 const row = (at, o = {}) => ({ at, fav_abbr: "NAM", fav_name: "Namibia", back: null, lay: null, session_a: null, session_b: null, session_overs: null, lambi_a: null, lambi_b: null, lambi_overs: null, runs: 10, wkts: 0, overs: 2.1, cur_inn: 1, ...o });
@@ -90,4 +90,35 @@ test("a favourite that changes sides is followed, and an unclear favourite gives
   assert.deepEqual(s.b[1], { t: 2, back: 1.8, lay: 1.82 });
   assert.equal(sideSeries([{ t: 1, back: 1.9, lay: 1.92, fav: "???" }], teams), null);
   assert.equal(sideSeries([], teams), null);
+});
+
+// the live match carries names only, and the source labels South Africa "SA": the graph once drew its price as Bangladesh's
+const named = [{ name: "South Africa" }, { name: "Bangladesh" }];
+
+test("a short label never hands one side's price to the other", () => {
+  const s = shapeSeries([row("2026-12-07T12:00:00Z", { fav_abbr: "BAN", fav_name: "Bangladesh", back: 1.9, lay: 1.92 }), row("2026-12-07T18:01:00Z", { fav_abbr: "SA", fav_name: "South Africa", back: 1.53, lay: 1.54 })]);
+  const both = sideSeries(s.match, named);
+  assert.deepEqual(both.a.at(-1), { t: Date.parse("2026-12-07T18:01:00Z"), back: 1.53, lay: 1.54 });
+  assert.deepEqual(both.b.at(-1), { t: Date.parse("2026-12-07T18:01:00Z"), back: 2.85, lay: 2.89 });
+  assert.equal(favIndex("SA", named), 0);
+  assert.equal(sideSeries([{ t: 1, back: 1.9, lay: 1.92, fav: "BAN" }, { t: 2, back: 1.5, lay: 1.52, fav: "???" }], named).b.length, 1, "an unreadable label is left out");
+});
+
+const sessions = (inn, ...overs) => overs.map((o) => row(`2026-12-07T1${inn}:${String(o).padStart(2, "0")}:00Z`, { session_a: "50", session_b: "51", session_overs: String(o), cur_inn: inn, overs: o - 4 }));
+const order = (s) => s.session.map((g) => `${g.inn}:${g.overs}`);
+
+test("the session on now leads, the ones to come follow, and a finished one goes last", () => {
+  const first = [...sessions(1, 10, 15, 20)];
+  assert.deepEqual(order(shapeSeries([...first, row("2026-12-07T11:30:00Z", { cur_inn: 1, overs: 10 })])), ["1:15", "1:20", "1:10"]);
+  assert.deepEqual(order(shapeSeries([...first, ...sessions(2, 10, 15), row("2026-12-07T12:30:00Z", { cur_inn: 2, overs: 10.2 })])), ["2:15", "1:10", "1:15", "1:20", "2:10"]);
+});
+
+test("a live match's own prices end the graphs, and a newly offered session leads", () => {
+  const data = shapeSeries([row("2026-12-07T18:00:00Z", { fav_name: "South Africa", back: 1.62, lay: 1.63, session_a: "150", session_b: "151", session_overs: "30", cur_inn: 2, overs: 28 })]);
+  const match = { status: "live", teams: named, innings: [{ n: 2, runs: 150, wkts: 4, overs: 32 }], markets: { fav: { abbr: "SA", name: "South Africa" }, match: { back: 1.6, lay: 1.61 }, session: { a: "165", b: "166" }, session_overs: "35" } };
+  const out = withNow(data, match, Date.parse("2026-12-07T18:02:00Z"));
+  assert.deepEqual([out.match.at(-1).back, out.match.at(-1).t], [1.6, Date.parse("2026-12-07T18:02:00Z")]);
+  assert.deepEqual(order(out), ["2:35", "2:30"]);
+  assert.equal(withNow(data, { ...match, status: "final" }, 0), data);
+  assert.deepEqual(withNow(data, { ...match, markets: { ...match.markets, session: { a: "0", b: "0" } } }, 0).session[0].points.length, 1, "0 is not on offer");
 });
