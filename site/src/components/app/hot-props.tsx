@@ -55,7 +55,7 @@ import { DEFAULTS, activeFilters, clearFilter, enoughHistory, narrow, options, o
 
 const MAX_ROWS = 30;
 type Win = "season" | "h2h" | "ven" | "l5" | "l10";
-const WINS: [Win, string, number][] = [["season", String(new Date().getFullYear()), 6], ["h2h", "H2H", 2], ["ven", "Venue", 2], ["l5", "L5", 5], ["l10", "L10", 6]]; // [key, label, games needed to rank]
+const WINS: [Win, string][] = [["season", String(new Date().getFullYear())], ["h2h", "H2H"], ["ven", "Venue"], ["l5", "L5"], ["l10", "L10"]];
 const SHARDS_AT_ONCE = 8; // after the first file, player files fetched at a time: several at once (they are latency-bound)
 const PUBLISH_MS = 300; // rows already scored are shown at most this often while the rest are still coming
 const pct = (p: number | null) => (p == null ? "–" : `${Math.round(p * 100)}%`);
@@ -555,15 +555,14 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
     const have = [...count.keys()].sort((x, y) => count.get(y)! - count.get(x)! || order.indexOf(x) - order.indexOf(y));
     return [["all", "All props"], ...have.map((k) => [k, propStatLabel(k)])] as [string, string][];
   }, [allRows]);
-  const need = WINS.find(([k]) => k === win)![2];
   // the edge is worked out from the window shown, so it moves with it; rows of a match in play come first (`hotOrder`), so they follow the live feed
   const scored = useMemo(() => allRows.map((r) => {
     const match = matchOf(r);
     const out = lineNotIn(match, asLine(r), identity);
     return { ...r, ...modelSide(r[win], r.prior, r.over, r.under), out, live: match?.status === "live" };
   })
-    .filter((r) => (teams ? onThis(r) : r.day === Number(day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)) && (stat === "all" || r.stat === stat) && enoughHistory(r, win, need)),
-  [allRows, stat, win, need, day, teams, start, fmt, live.data, identity, pick]); // eslint-disable-line react-hooks/exhaustive-deps
+    .filter((r) => (teams ? onThis(r) : r.day === Number(day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)) && (stat === "all" || r.stat === stat) && enoughHistory(r, win)),
+  [allRows, stat, win, day, teams, start, fmt, live.data, identity, pick]); // eslint-disable-line react-hooks/exhaustive-deps
   // a match page lists its live match's players in scorecard order (crease, bowler now, batting order, bowling order)
   const rows = useMemo(() => {
     const ranks = new Map<any, ((n: string) => number | null) | null>();
