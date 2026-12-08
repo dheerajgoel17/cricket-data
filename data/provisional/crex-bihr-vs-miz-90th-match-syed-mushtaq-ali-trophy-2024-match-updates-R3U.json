@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2024-12-01",
   "event": "Syed Mushtaq Ali Trophy",
   "gender": "male",
@@ -29,12 +30,14 @@
       "match_id": "crex-bihr-vs-miz-90th-match-syed-mushtaq-ali-trophy-2024-match-updates-R3U",
       "opponent": "Mizoram",
       "player": "Ankit Singh",
-      "player_id": "078a8b99",
+      "player_id": "4fd78bb9",
       "points": "22",
       "run_outs": "0",
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G6T",
+      "split_from": "078a8b99",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "0"
@@ -54,6 +57,7 @@
       "runs": "120",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "5S1",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "0"
@@ -73,6 +77,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FGJ",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "0"
@@ -92,6 +97,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "7E3",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "0"
@@ -111,6 +117,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FYJ",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "0"
@@ -130,6 +137,7 @@
       "runs": "0",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "ARM",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "2"
@@ -149,6 +157,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "CSB",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "1"
@@ -168,6 +177,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "A44",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "0"
@@ -187,6 +197,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "5RZ",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "2"
@@ -206,6 +217,7 @@
       "runs": "0",
       "runs_conceded": "2",
       "sixes": "0",
+      "source_player_id": "5RT",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "1"
@@ -225,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "7I",
       "stumpings": "0",
       "team": "Bihar",
       "wickets": "4"
@@ -244,6 +257,7 @@
       "runs": "14",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "5LL",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "0"
@@ -263,6 +277,7 @@
       "runs": "18",
       "runs_conceded": "31",
       "sixes": "1",
+      "source_player_id": "C6",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "0"
@@ -282,6 +297,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "G26",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "0"
@@ -301,6 +317,7 @@
       "runs": "6",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "G29",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "1"
@@ -320,6 +337,7 @@
       "runs": "2",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "5RG",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "1"
@@ -339,6 +357,7 @@
       "runs": "6",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "7E8",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "0"
@@ -358,6 +377,7 @@
       "runs": "5",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "9ZP",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "0"
@@ -377,6 +397,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9ZO",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CS4",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5RE",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "668",
       "stumpings": "0",
       "team": "Mizoram",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2025-11-26",
   "event": "Syed Mushtaq Ali Trophy Plate",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "115",
       "runs_conceded": "0",
       "sixes": "6",
+      "source_player_id": "7E5",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "63",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "FOU",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "7PJ",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "6",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "5TW",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M87",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "1",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "9ZZ",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "1"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M29",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "7E4",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "7EN",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "1"
@@ -200,12 +210,14 @@
       "match_id": "crex-mgly-vs-sikm-2nd-match-syed-mushtaq-ali-trophy-plate-2025-match-updates-WIV",
       "opponent": "Sikkim",
       "player": "Agreas Sangma",
-      "player_id": "57c81c1f",
+      "player_id": "ec7d1417",
       "points": "0",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "M88",
+      "split_from": "57c81c1f",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -225,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "M54",
       "stumpings": "0",
       "team": "Meghalaya",
       "wickets": "0"
@@ -244,6 +257,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "5T3",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -263,6 +277,7 @@
       "runs": "66",
       "runs_conceded": "37",
       "sixes": "3",
+      "source_player_id": "653",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "1"
@@ -282,6 +297,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "CVQ",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -301,6 +317,7 @@
       "runs": "12",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "5PZ",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -320,6 +337,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "5W5",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "4"
@@ -339,6 +357,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "8D2",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -358,6 +377,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "5SX",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -377,6 +397,7 @@
       "runs": "36",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "LZT",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EHV",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "35",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "G23",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5SK",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"

@@ -140,7 +140,7 @@ def entry_family(entry: MatchEntry) -> str | None:
         return "t20"
     if h == "ODI":
         return "50"
-    if h == "Test":
+    if h in ("Test", "FC"):
         return "multi"
     s = entry.match_id
     if re.search(r"(?:^|-)t10(?:-|$)", s):
@@ -408,6 +408,11 @@ def cricsheet_match_type(match_type: str, fam: str, international: bool) -> str:
     return mt
 
 
+def second_string(team: str) -> bool:
+    """An A, under-19 or under-23 side: a nation's code, but not its Test team."""
+    return bool(re.search(r"(?:\sA|\bU-?19|\bU-?23|\bUnder[- ]?(?:19|23))(?:\s+Women)?$", team or ""))
+
+
 def stated_innings(scorecard, teams: tuple[str, str]) -> list[dict]:
     """Each innings' stated runs / wickets / balls under the match page's own team names (the player rows alone miss extras and run-outs)."""
     def canon(n: str) -> str:
@@ -435,8 +440,11 @@ def record_from_facts(entry: MatchEntry, facts: PageFacts, match_date: str, matc
         for pl in players:  # use the match page's team names everywhere ('United States' vs 'United States of America')
             pl.team, pl.opponent = canon.get(pl.team, pl.team), canon.get(pl.opponent, pl.opponent)
         innings = stated_innings(scorecard, (facts.team_a, facts.team_b))
+    mt = cricsheet_match_type(match_type, fam, intl)
+    if mt == "Test" and (entry.format_hint == "FC" or any(second_string(t) for t in (facts.team_a, facts.team_b))):
+        mt = "MDM"  # an A or under-19 side's multi-day match is not a Test
     return MatchRecord(
-        match_id=match_id, date=match_date, match_type=cricsheet_match_type(match_type, fam, intl),
+        match_id=match_id, date=match_date, match_type=mt,
         team_type="international" if intl else "club",
         gender="female" if entry.is_women else "male",
         event=event, venue=facts.venue, team_a=facts.team_a, team_b=facts.team_b,

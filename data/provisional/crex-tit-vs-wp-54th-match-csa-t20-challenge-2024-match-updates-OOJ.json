@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2024-04-21",
   "event": "CSA T20 Challenge",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5HA",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1EJ",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "14A",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "48",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "1G7",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "5",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "126",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "76A",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "3",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "9PO",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "14",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "733",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "1",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "1EQ",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "6",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "BN",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "DO6",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "1"
@@ -238,12 +250,14 @@
       "match_id": "crex-tit-vs-wp-54th-match-csa-t20-challenge-2024-match-updates-OOJ",
       "opponent": "Western Province",
       "player": "David Wiese",
-      "player_id": "9c9f8dbc",
+      "player_id": "3d3197ac",
       "points": "10",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "97",
+      "split_from": "9c9f8dbc",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -263,6 +277,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "DD",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "1"
@@ -282,6 +297,7 @@
       "runs": "5",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "1EP",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -301,6 +317,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "KU",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "3"
@@ -320,6 +337,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "D6",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "1"
@@ -339,6 +357,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "1EN",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "3"
@@ -358,6 +377,7 @@
       "runs": "52",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "CFT",
       "stumpings": "1",
       "team": "Titans",
       "wickets": "0"
@@ -377,6 +397,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5H5",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "15C",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1F5",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5M6",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"

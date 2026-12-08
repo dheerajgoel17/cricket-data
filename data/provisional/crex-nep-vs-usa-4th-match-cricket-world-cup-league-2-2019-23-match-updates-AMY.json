@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2021-09-17",
   "event": "Cricket World Cup League 2",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "36",
       "runs_conceded": "14",
       "sixes": "1",
+      "source_player_id": "69M",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "69P",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "Z4",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4G6",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YU",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -124,12 +130,14 @@
       "match_id": "crex-nep-vs-usa-4th-match-cricket-world-cup-league-2-2019-23-match-updates-AMY",
       "opponent": "United States",
       "player": "Duplicate Gulsan Jha",
-      "player_id": "9811e35e",
+      "player_id": "7870ef1f",
       "points": "28",
       "run_outs": "0",
       "runs": "28",
       "runs_conceded": "31",
       "sixes": "1",
+      "source_player_id": "6W8",
+      "split_from": "9811e35e",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -149,6 +157,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "122",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -168,6 +177,7 @@
       "runs": "2",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "Z3",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -187,6 +197,7 @@
       "runs": "12",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "YT",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "2"
@@ -206,6 +217,7 @@
       "runs": "11",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "CN",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "2"
@@ -225,6 +237,7 @@
       "runs": "2",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "121",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -244,6 +257,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "6XH",
       "stumpings": "0",
       "team": "United States",
       "wickets": "3"
@@ -263,6 +277,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "6WT",
       "stumpings": "0",
       "team": "United States",
       "wickets": "4"
@@ -282,6 +297,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "6WU",
       "stumpings": "0",
       "team": "United States",
       "wickets": "1"
@@ -301,6 +317,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "6WV",
       "stumpings": "0",
       "team": "United States",
       "wickets": "1"
@@ -320,6 +337,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "6WO",
       "stumpings": "0",
       "team": "United States",
       "wickets": "1"
@@ -339,6 +357,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "6WW",
       "stumpings": "0",
       "team": "United States",
       "wickets": "0"
@@ -358,6 +377,7 @@
       "runs": "0",
       "runs_conceded": "1",
       "sixes": "0",
+      "source_player_id": "70S",
       "stumpings": "0",
       "team": "United States",
       "wickets": "0"
@@ -377,6 +397,7 @@
       "runs": "92",
       "runs_conceded": "12",
       "sixes": "3",
+      "source_player_id": "2M3",
       "stumpings": "0",
       "team": "United States",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6WK",
       "stumpings": "0",
       "team": "United States",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "38",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6WQ",
       "stumpings": "0",
       "team": "United States",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "36",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "6WR",
       "stumpings": "0",
       "team": "United States",
       "wickets": "0"
@@ -453,6 +477,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6WN",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

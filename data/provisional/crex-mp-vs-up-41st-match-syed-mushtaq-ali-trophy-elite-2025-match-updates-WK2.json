@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2025-11-30",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "DSD",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "2",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "DRL",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "1"
@@ -73,6 +76,7 @@
       "runs": "49",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AUO",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5S3",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "5S8",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "39",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "DSE",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "63H",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "3"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "DS9",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "DTG",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "3"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "5S6",
       "stumpings": "0",
       "team": "Madhya Pradesh",
       "wickets": "2"
@@ -244,6 +256,7 @@
       "runs": "1",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "36",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "1"
@@ -257,12 +270,14 @@
       "match_id": "crex-mp-vs-up-41st-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK2",
       "opponent": "Madhya Pradesh",
       "player": "Sunil Kumar",
-      "player_id": "2e81a32d",
+      "player_id": "0503a5c7",
       "points": "20",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "CDV",
+      "split_from": "2e81a32d",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "1"
@@ -282,6 +297,7 @@
       "runs": "3",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "C9N",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "1"
@@ -301,6 +317,7 @@
       "runs": "10",
       "runs_conceded": "30",
       "sixes": "1",
+      "source_player_id": "DH",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "1"
@@ -320,6 +337,7 @@
       "runs": "13",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "CCQ",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "2"
@@ -339,6 +357,7 @@
       "runs": "21",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "8DI",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -358,6 +377,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5M3",
       "stumpings": "1",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -377,6 +397,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5LJ",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "135",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "65",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "DR",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7JF",
       "stumpings": "0",
       "team": "Uttar Pradesh",
       "wickets": "0"
@@ -453,6 +477,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5S5",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

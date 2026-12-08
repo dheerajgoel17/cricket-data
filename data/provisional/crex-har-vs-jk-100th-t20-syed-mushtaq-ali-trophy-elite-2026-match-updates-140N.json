@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-26",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5IK",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5IA",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MC6",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "64T",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "77",
       "runs_conceded": "16",
       "sixes": "6",
+      "source_player_id": "4P7",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "MJC",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "8",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "CPW",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "5",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "CZZ",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "4"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "57",
       "sixes": "0",
+      "source_player_id": "5JO",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "1",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "K80",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "2"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "A1H",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "3",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "5QD",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "1",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "GT4",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "31",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "2"
@@ -301,6 +316,7 @@
       "runs": "10",
       "runs_conceded": "10",
       "sixes": "1",
+      "source_player_id": "KBV",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "3"
@@ -320,6 +336,7 @@
       "runs": "20",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "7JM",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "20",
       "runs_conceded": "35",
       "sixes": "2",
+      "source_player_id": "BK",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "M8E",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "38",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "M8D",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "M8F",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "35",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "26U",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "G2B",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GUF",
       "stumpings": "0",
       "team": "",
       "wickets": "0"
@@ -472,6 +496,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8DS",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

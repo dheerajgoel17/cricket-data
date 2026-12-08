@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2025-12-02",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -29,12 +30,14 @@
       "match_id": "crex-brd-vs-pun-54th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK9",
       "opponent": "Baroda",
       "player": "Prabhsimran Singh",
-      "player_id": "9418198b",
+      "player_id": "1788d3b6",
       "points": "16",
       "run_outs": "0",
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EN",
+      "split_from": "9418198b",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -54,6 +57,7 @@
       "runs": "50",
       "runs_conceded": "19",
       "sixes": "4",
+      "source_player_id": "1DH",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -73,6 +77,7 @@
       "runs": "69",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "CI",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -92,6 +97,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "AXL",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -111,6 +117,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7D4",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -130,6 +137,7 @@
       "runs": "1",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "5JX",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "1"
@@ -149,6 +157,7 @@
       "runs": "16",
       "runs_conceded": "44",
       "sixes": "1",
+      "source_player_id": "5KC",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -168,6 +177,7 @@
       "runs": "2",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "ER",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -187,6 +197,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EA",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -206,6 +217,7 @@
       "runs": "0",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "7O3",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -225,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "7D1",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "1"
@@ -244,6 +257,7 @@
       "runs": "77",
       "runs_conceded": "52",
       "sixes": "4",
+      "source_player_id": "C3",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -263,6 +277,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "EO",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -282,6 +297,7 @@
       "runs": "0",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "D0P",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "3"
@@ -301,6 +317,7 @@
       "runs": "0",
       "runs_conceded": "49",
       "sixes": "0",
+      "source_player_id": "139",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -320,6 +337,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "CW",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -339,6 +357,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "5KN",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -358,6 +377,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5KQ",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -377,6 +397,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "173",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "47",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "60N",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -409,12 +431,14 @@
       "match_id": "crex-brd-vs-pun-54th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK9",
       "opponent": "Punjab",
       "player": "Jitesh Sharma",
-      "player_id": "0ebaa16a",
+      "player_id": "a66ba8eb",
       "points": "26",
       "run_outs": "0",
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CY",
+      "split_from": "0ebaa16a",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -434,6 +458,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5U1",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"

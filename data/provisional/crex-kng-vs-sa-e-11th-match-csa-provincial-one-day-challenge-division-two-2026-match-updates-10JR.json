@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-03-01",
   "event": "CSA Provincial One-Day Challenge Division Two",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HV0",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KKB",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "36",
       "runs_conceded": "5",
       "sixes": "2",
+      "source_player_id": "DA6",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HV1",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "9PR",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "2"
@@ -130,6 +136,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HVQ",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HWG",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "5",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "M39",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "20",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "HV4",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "KKA",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "KK6",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "2"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KK8",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DCP",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M0Q",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "8LL",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "2"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "14U",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "3"
@@ -339,6 +356,7 @@
       "runs": "1",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "1F1",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "3"
@@ -358,6 +376,7 @@
       "runs": "7",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "125",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "2"
@@ -377,6 +396,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2P2",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "2",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "1FC",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KD",
       "stumpings": "1",
       "team": "Knights",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HVT",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "NA2",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -472,6 +496,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CRF",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -491,6 +516,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5HM",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -510,6 +536,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1DL",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -529,6 +556,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1G3",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-18",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "49",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "E0",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G7C",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "41",
       "runs_conceded": "9",
       "sixes": "1",
+      "source_player_id": "FGY",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "1"
@@ -86,12 +90,14 @@
       "match_id": "crex-hyd-vs-vid-37th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YY",
       "opponent": "Vidarbha",
       "player": "Abhirath Reddy",
-      "player_id": "22850fa3",
+      "player_id": "87167ba6",
       "points": "28",
       "run_outs": "0",
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ALM",
+      "split_from": "22850fa3",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -111,6 +117,7 @@
       "runs": "14",
       "runs_conceded": "19",
       "sixes": "2",
+      "source_player_id": "MNB",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -130,6 +137,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5JK",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -149,6 +157,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "A46",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -168,6 +177,7 @@
       "runs": "4",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "5KE",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "1"
@@ -187,6 +197,7 @@
       "runs": "0",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "BM",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "1"
@@ -206,6 +217,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "5WT",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "2"
@@ -225,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "5K5",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "2"
@@ -244,6 +257,7 @@
       "runs": "2",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "5UT",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "1"
@@ -257,12 +271,13 @@
       "match_id": "crex-hyd-vs-vid-37th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YY",
       "opponent": "Hyderabad",
       "player": "Saurabh Dubey",
-      "player_id": "6b2ff18f",
+      "player_id": "11061889",
       "points": "40",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "62M",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "2"
@@ -282,6 +297,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "G0V",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -301,6 +317,7 @@
       "runs": "15",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "K05",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "1"
@@ -320,6 +337,7 @@
       "runs": "27",
       "runs_conceded": "21",
       "sixes": "2",
+      "source_player_id": "D1A",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "2"
@@ -339,6 +357,7 @@
       "runs": "22",
       "runs_conceded": "23",
       "sixes": "3",
+      "source_player_id": "K0T",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "1"
@@ -358,6 +377,7 @@
       "runs": "82",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "5UR",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -377,6 +397,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "FGK",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "230",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "OSO",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "650",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"

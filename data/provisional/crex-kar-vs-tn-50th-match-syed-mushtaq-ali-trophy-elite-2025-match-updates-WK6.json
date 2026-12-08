@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2025-12-02",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "53",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "24Z",
       "stumpings": "2",
       "team": "Karnataka",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4C",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "102",
       "runs_conceded": "0",
       "sixes": "6",
+      "source_player_id": "EI",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7K",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "46",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "96H",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "D1",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "3"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "BJ",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "3"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "15X",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "2"
@@ -181,12 +190,14 @@
       "match_id": "crex-kar-vs-tn-50th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK6",
       "opponent": "Tamil Nadu",
       "player": "Vyshak Vijaykumar",
-      "player_id": "54e52590",
+      "player_id": "5a142ce3",
       "points": "40",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "24M",
+      "split_from": "54e52590",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "2"
@@ -206,6 +217,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "8E4",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -225,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "171",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -244,6 +257,7 @@
       "runs": "0",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "6PW",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -257,12 +271,14 @@
       "match_id": "crex-kar-vs-tn-50th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK6",
       "opponent": "Karnataka",
       "player": "Ramsingh Sonu Yadav",
-      "player_id": "33ffc3dd",
+      "player_id": "8dd786e7",
       "points": "43",
       "run_outs": "0",
       "runs": "3",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "5IT",
+      "split_from": "33ffc3dd",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "2"
@@ -282,6 +298,7 @@
       "runs": "16",
       "runs_conceded": "24",
       "sixes": "2",
+      "source_player_id": "6MY",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -301,6 +318,7 @@
       "runs": "0",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "EK",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -320,6 +338,7 @@
       "runs": "1",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "DS",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "1"
@@ -339,6 +358,7 @@
       "runs": "2",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "3VF",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -358,6 +378,7 @@
       "runs": "2",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "284",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -371,12 +392,13 @@
       "match_id": "crex-kar-vs-tn-50th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK6",
       "opponent": "Karnataka",
       "player": "Amith Sathvik",
-      "player_id": "",
+      "player_id": "7a545b5c",
       "points": "25",
       "run_outs": "0",
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6Q4",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -396,6 +418,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6LU",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -415,6 +438,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6M2",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -434,6 +458,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "E6",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -447,12 +472,14 @@
       "match_id": "crex-kar-vs-tn-50th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WK6",
       "opponent": "",
       "player": "Manvanth Kumar",
-      "player_id": "d1f63ad5",
+      "player_id": "4f254b81",
       "points": "20",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "C33",
+      "split_from": "d1f63ad5",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

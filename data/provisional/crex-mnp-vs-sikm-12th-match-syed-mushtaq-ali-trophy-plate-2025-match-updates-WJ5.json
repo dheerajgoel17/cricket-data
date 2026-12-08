@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2025-12-02",
   "event": "Syed Mushtaq Ali Trophy Plate",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "61S",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7B0",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "5",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "AN3",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "1"
@@ -92,6 +96,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5UO",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "61P",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "MB6",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "1",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "5XC",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "A1B",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "14",
       "runs_conceded": "33",
       "sixes": "1",
+      "source_player_id": "614",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "1",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "M8C",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "5VI",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "5T3",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "79",
       "runs_conceded": "19",
       "sixes": "2",
+      "source_player_id": "653",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "2"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "5PZ",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "8D2",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "3"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "5W5",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "5SX",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "LZT",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EHV",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "32",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5SK",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G23",
       "stumpings": "0",
       "team": "Sikkim",
       "wickets": "0"
@@ -453,6 +475,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CS9",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-04",
   "event": "The Ford Trophy",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D7H",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "106",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "4Y6",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "72",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "4WF",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "58",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "CZY",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "36",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "D79",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "54",
       "runs_conceded": "31",
       "sixes": "3",
+      "source_player_id": "5EU",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "11",
       "runs_conceded": "32",
       "sixes": "1",
+      "source_player_id": "M4X",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "2",
       "runs_conceded": "49",
       "sixes": "0",
+      "source_player_id": "147",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "3"
@@ -187,6 +196,7 @@
       "runs": "2",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "DH2",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "2"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "59",
       "sixes": "0",
+      "source_player_id": "FUS",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "3"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "67",
       "sixes": "0",
+      "source_player_id": "QKZ",
       "stumpings": "0",
       "team": "Auckland",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "65",
       "sixes": "0",
+      "source_player_id": "4W0",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "9",
       "runs_conceded": "69",
       "sixes": "0",
+      "source_player_id": "5EP",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "88",
       "runs_conceded": "60",
       "sixes": "3",
+      "source_player_id": "5EX",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "2"
@@ -301,6 +316,7 @@
       "runs": "8",
       "runs_conceded": "61",
       "sixes": "0",
+      "source_player_id": "IS",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "9",
       "runs_conceded": "72",
       "sixes": "0",
+      "source_player_id": "BHJ",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "2"
@@ -339,6 +356,7 @@
       "runs": "6",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "B7P",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4VV",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M7X",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GI6",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "101",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "MF",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4VU",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M77",
       "stumpings": "0",
       "team": "",
       "wickets": "0"
@@ -472,6 +496,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8FQ",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

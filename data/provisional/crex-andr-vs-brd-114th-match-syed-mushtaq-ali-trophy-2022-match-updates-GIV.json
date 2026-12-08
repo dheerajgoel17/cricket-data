@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2022-10-22",
   "event": "Syed Mushtaq Ali Trophy",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "60O",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "35",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "60L",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5KQ",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "42",
       "runs_conceded": "16",
       "sixes": "1",
+      "source_player_id": "5KN",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "2"
@@ -111,6 +116,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "2Q",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5U1",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5MA",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "139",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "60M",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "A0H",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "1N",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "A0F",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "5WN",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "5NV",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "9",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "5O1",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "5NT",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "4",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "7XM",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "12",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "AD",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "EU",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "1"
@@ -396,6 +416,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "25O",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5N8",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "BX",
       "stumpings": "1",
       "team": "Andhra",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "37",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AU",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -472,6 +496,7 @@
       "runs": "42",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "603",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -485,12 +510,14 @@
       "match_id": "crex-andr-vs-brd-114th-match-syed-mushtaq-ali-trophy-2022-match-updates-GIV",
       "opponent": "",
       "player": "Shoaib Md Khan",
-      "player_id": "f088b960",
+      "player_id": "90645a5c",
       "points": "0",
       "run_outs": "1",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5NQ",
+      "split_from": "f088b960",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

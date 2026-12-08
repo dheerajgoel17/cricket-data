@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-28",
   "event": "Womens Big Bash League",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "UD",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "58",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "P6",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "70",
       "runs_conceded": "23",
       "sixes": "5",
+      "source_player_id": "QH",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "3"
@@ -111,6 +115,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6DO",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "0"
@@ -130,6 +135,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "144",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "0"
@@ -149,6 +155,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "36H",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "0"
@@ -168,6 +175,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3EY",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "0"
@@ -187,6 +195,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "Y4",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "1"
@@ -206,6 +215,7 @@
       "runs": "0",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "FGE",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "1"
@@ -225,6 +235,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B8B",
       "stumpings": "0",
       "team": "Sydney Sixers Women",
       "wickets": "0"
@@ -264,6 +275,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "38E",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -283,6 +295,7 @@
       "runs": "1",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "36N",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -302,6 +315,7 @@
       "runs": "2",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "A26",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -321,6 +335,7 @@
       "runs": "8",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "1GY",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "2"
@@ -340,6 +355,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "374",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -359,6 +375,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3EQ",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -378,6 +395,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4WP",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -397,6 +415,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "PI",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -416,6 +435,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "36Z",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -435,6 +455,7 @@
       "runs": "58",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "3EH",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"

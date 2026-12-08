@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2005-03-30",
   "event": "Women's World Cup",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "708",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "8B7",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -67,12 +70,14 @@
       "match_id": "crex-aus-w-vs-sl-w-17th-match-womens-world-cup-2005-match-updates-D9L",
       "opponent": "Australia Women",
       "player": "Hiruka Fernando",
-      "player_id": "5838cb64",
+      "player_id": "2e3351ac",
       "points": "7",
       "run_outs": "0",
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "891",
+      "split_from": "5838cb64",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -92,6 +97,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "88Z",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -111,6 +117,7 @@
       "runs": "14",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "QN",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "1"
@@ -130,6 +137,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "89M",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -149,6 +157,7 @@
       "runs": "2",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "67A",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -168,6 +177,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "892",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -181,12 +191,14 @@
       "match_id": "crex-aus-w-vs-sl-w-17th-match-womens-world-cup-2005-match-updates-D9L",
       "opponent": "Australia Women",
       "player": "Dedunu Silva",
-      "player_id": "27735054",
+      "player_id": "e9a8210d",
       "points": "5",
       "run_outs": "0",
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "895",
+      "split_from": "27735054",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -206,6 +218,7 @@
       "runs": "4",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "8B8",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -225,6 +238,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8B9",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -244,6 +258,7 @@
       "runs": "0",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "88W",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "2"
@@ -263,6 +278,7 @@
       "runs": "0",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "88X",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "1"
@@ -276,12 +292,14 @@
       "match_id": "crex-aus-w-vs-sl-w-17th-match-womens-world-cup-2005-match-updates-D9L",
       "opponent": "Sri Lanka Women",
       "player": "Julie Hayes",
-      "player_id": "d7c6b0fb",
+      "player_id": "e969697a",
       "points": "50",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "6TD",
+      "split_from": "d7c6b0fb",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "2"
@@ -301,6 +319,7 @@
       "runs": "1",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "38U",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "1"
@@ -320,6 +339,7 @@
       "runs": "0",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "36E",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "1"
@@ -339,6 +359,7 @@
       "runs": "0",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "32K",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "3"
@@ -358,6 +379,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "88T",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"
@@ -377,6 +399,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "88S",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"
@@ -396,6 +419,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "88U",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"
@@ -415,6 +439,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "88V",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"
@@ -434,6 +459,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8F8",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"

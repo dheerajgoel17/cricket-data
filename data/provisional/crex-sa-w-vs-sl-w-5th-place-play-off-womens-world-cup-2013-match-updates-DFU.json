@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2013-02-15",
   "event": "Women's World Cup",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "TY",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QK",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "52",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "PE",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "894",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "44",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "QN",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "4"
@@ -130,6 +136,7 @@
       "runs": "43",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "U0",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "1"
@@ -143,12 +150,14 @@
       "match_id": "crex-sa-w-vs-sl-w-5th-place-play-off-womens-world-cup-2013-match-updates-DFU",
       "opponent": "South Africa Women",
       "player": "Sripali Weerakkody",
-      "player_id": "1b3718d2",
+      "player_id": "67129583",
       "points": "55",
       "run_outs": "0",
       "runs": "15",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "QW",
+      "split_from": "1b3718d2",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "2"
@@ -168,6 +177,7 @@
       "runs": "17",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "Y6",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "2"
@@ -187,6 +197,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "RE",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -200,12 +211,14 @@
       "match_id": "crex-sa-w-vs-sl-w-5th-place-play-off-womens-world-cup-2013-match-updates-DFU",
       "opponent": "South Africa Women",
       "player": "Dilani Manodara",
-      "player_id": "ecbcfef6",
+      "player_id": "57f148cb",
       "points": "20",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QC",
+      "split_from": "ecbcfef6",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -225,6 +238,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "89M",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -244,6 +258,7 @@
       "runs": "19",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "10P",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "1"
@@ -263,6 +278,7 @@
       "runs": "9",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "1H0",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "2"
@@ -282,6 +298,7 @@
       "runs": "2",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "6XC",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "1"
@@ -301,6 +318,7 @@
       "runs": "10",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "6YA",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -320,6 +338,7 @@
       "runs": "0",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "67R",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "2"
@@ -339,6 +358,7 @@
       "runs": "26",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "PH",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "1"
@@ -358,6 +378,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "Q0",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -377,6 +398,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "PR",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -396,6 +418,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "89S",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -415,6 +438,7 @@
       "runs": "54",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "89X",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -434,6 +458,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "Q6",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"

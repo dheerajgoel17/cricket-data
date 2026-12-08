@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2003-04-13",
   "event": "Bangladesh India South Africa in Bangladesh",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2EX",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -48,12 +50,13 @@
       "match_id": "crex-ind-vs-sa-2nd-odi-bangladesh-india-south-africa-in-bangladesh-2003-match-updates-CNL",
       "opponent": "South Africa",
       "player": "Yuvraj Singh",
-      "player_id": "0a509d6b",
+      "player_id": "1c914163",
       "points": "21",
       "run_outs": "0",
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "33",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "95",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "4D",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "75",
       "runs_conceded": "30",
       "sixes": "2",
+      "source_player_id": "3K",
       "stumpings": "0",
       "team": "India",
       "wickets": "2"
@@ -111,6 +116,7 @@
       "runs": "37",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "17",
       "stumpings": "0",
       "team": "India",
       "wickets": "3"
@@ -130,6 +136,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2A",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "S",
       "stumpings": "0",
       "team": "India",
       "wickets": "1"
@@ -162,12 +170,14 @@
       "match_id": "crex-ind-vs-sa-2nd-odi-bangladesh-india-south-africa-in-bangladesh-2003-match-updates-CNL",
       "opponent": "South Africa",
       "player": "Zaheer Khan",
-      "player_id": "f088b960",
+      "player_id": "c09a2b4f",
       "points": "0",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "4J",
+      "split_from": "f088b960",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -181,12 +191,14 @@
       "match_id": "crex-ind-vs-sa-2nd-odi-bangladesh-india-south-africa-in-bangladesh-2003-match-updates-CNL",
       "opponent": "South Africa",
       "player": "Harbhajan Singh",
-      "player_id": "0a509d6b",
+      "player_id": "928b18e0",
       "points": "50",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "2T",
+      "split_from": "0a509d6b",
       "stumpings": "0",
       "team": "India",
       "wickets": "2"
@@ -206,6 +218,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "19",
       "stumpings": "0",
       "team": "India",
       "wickets": "2"
@@ -225,6 +238,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "16",
       "stumpings": "1",
       "team": "India",
       "wickets": "0"
@@ -244,6 +258,7 @@
       "runs": "1",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "60",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -263,6 +278,7 @@
       "runs": "2",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "20J",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -282,6 +298,7 @@
       "runs": "12",
       "runs_conceded": "56",
       "sixes": "0",
+      "source_player_id": "5V",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -301,6 +318,7 @@
       "runs": "7",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "2IW",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "2"
@@ -320,6 +338,7 @@
       "runs": "5",
       "runs_conceded": "51",
       "sixes": "0",
+      "source_player_id": "20M",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "1"
@@ -339,6 +358,7 @@
       "runs": "0",
       "runs_conceded": "77",
       "sixes": "0",
+      "source_player_id": "7ZM",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -358,6 +378,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "254",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -377,6 +398,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2D7",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -396,6 +418,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1LQ",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -415,6 +438,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5T",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -434,6 +458,7 @@
       "runs": "48",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1MK",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-22",
   "event": "Women's Emerging Nations Trophy",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "98E",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "0",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "DW7",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "TT",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "6SR",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "C3K",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "VK",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "14",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "7HY",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GD1",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DW6",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "1",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "WP",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "6T4",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "1GX",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "H8L",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "SS",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "MHU",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "2"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "T6",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "2"
@@ -339,6 +356,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8W6",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7GF",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -371,12 +390,13 @@
       "match_id": "crex-ned-w-vs-sl-w-24th-t20i-womens-emerging-nations-trophy-2026-match-updates-151Y",
       "opponent": "Netherlands Women",
       "player": "Harshitha Madavi Samarawickrama",
-      "player_id": "",
+      "player_id": "85021bcd",
       "points": "31",
       "run_outs": "1",
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "UH",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QZ",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1GQ",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8W7",
       "stumpings": "0",
       "team": "Sri Lanka Women",
       "wickets": "0"

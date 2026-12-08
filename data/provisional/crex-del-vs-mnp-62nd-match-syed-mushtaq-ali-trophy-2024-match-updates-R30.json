@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2024-11-29",
   "event": "Syed Mushtaq Ali Trophy",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "65B",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "61P",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -67,12 +70,14 @@
       "match_id": "crex-del-vs-mnp-62nd-match-syed-mushtaq-ali-trophy-2024-match-updates-R30",
       "opponent": "Delhi",
       "player": "Sougrakpam Singh",
-      "player_id": "c681b315",
+      "player_id": "4a339aa1",
       "points": "7",
       "run_outs": "0",
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G4J",
+      "split_from": "c681b315",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -92,6 +97,7 @@
       "runs": "1",
       "runs_conceded": "4",
       "sixes": "0",
+      "source_player_id": "61S",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "1"
@@ -111,6 +117,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "AN3",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "1"
@@ -130,6 +137,7 @@
       "runs": "2",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "A1B",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -149,6 +157,7 @@
       "runs": "23",
       "runs_conceded": "20",
       "sixes": "1",
+      "source_player_id": "5UL",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "1"
@@ -168,6 +177,7 @@
       "runs": "32",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "5UD",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -187,6 +197,7 @@
       "runs": "14",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "614",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "0"
@@ -206,6 +217,7 @@
       "runs": "9",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "5UK",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "1"
@@ -225,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "5VI",
       "stumpings": "0",
       "team": "Manipur",
       "wickets": "2"
@@ -244,6 +257,7 @@
       "runs": "0",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "EZ1",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "1"
@@ -263,6 +277,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "DHA",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "0"
@@ -282,6 +297,7 @@
       "runs": "4",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "5JT",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "2"
@@ -301,6 +317,7 @@
       "runs": "0",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "EOS",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "2"
@@ -320,6 +337,7 @@
       "runs": "18",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "7AS",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "0"
@@ -339,6 +357,7 @@
       "runs": "13",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "5P9",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "1"
@@ -352,12 +371,14 @@
       "match_id": "crex-del-vs-mnp-62nd-match-syed-mushtaq-ali-trophy-2024-match-updates-R30",
       "opponent": "Manipur",
       "player": "Aryan Rana",
-      "player_id": "fb2d1dda",
+      "player_id": "5b338d85",
       "points": "13",
       "run_outs": "0",
       "runs": "13",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "ENM",
+      "split_from": "fb2d1dda",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "0"
@@ -377,6 +398,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "EL",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "0"
@@ -396,6 +418,7 @@
       "runs": "4",
       "runs_conceded": "2",
       "sixes": "0",
+      "source_player_id": "7AR",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "1"
@@ -415,6 +438,7 @@
       "runs": "59",
       "runs_conceded": "5",
       "sixes": "1",
+      "source_player_id": "7JE",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "0"
@@ -434,6 +458,7 @@
       "runs": "4",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "1DA",
       "stumpings": "0",
       "team": "Delhi",
       "wickets": "0"

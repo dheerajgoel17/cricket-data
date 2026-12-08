@@ -317,7 +317,7 @@ def enumerate_afghanistan_matches(queue: BackfillQueue, index: CREXSitemapIndex,
             continue
         # the slug names the format ("1st-t20", "3rd-odi", "only-test"); when it does not, leave it
         # blank so the lookup does not guess (and then reject the right page for a guessed format)
-        match_type = {"T20": "T20I", "ODI": "ODI", "Test": "Test"}.get(e.format_hint or "", "")
+        match_type = {"T20": "T20I", "ODI": "ODI", "Test": "Test", "FC": "MDM"}.get(e.format_hint or "", "")
         task = BackfillTask(date=d.isoformat(), team_a="Afghanistan", team_b=opp, match_type=match_type,
                             gender="male", category="cricsheet_withheld", crex_url=rel(e.url))
         stats["queued"] += int(queue.add_task(task))
@@ -375,7 +375,7 @@ def enumerate_youth_history(queue: BackfillQueue, index: CREXSitemapIndex, today
             continue
         women = a[2]
         names = [f"{NATIONS[c]} U{age}{' Women' if women else ''}" for c, age, _ in (a, b)]
-        match_type = {"T20": "T20", "ODI": "ODI", "Test": "Test"}.get(e.format_hint or "", "")
+        match_type = {"T20": "T20", "ODI": "ODI", "Test": "Test", "FC": "MDM"}.get(e.format_hint or "", "")
         task = BackfillTask(date=d.isoformat(), team_a=names[0], team_b=names[1], match_type=match_type,
                             gender="female" if women else "male", category="cricsheet_missing", crex_url=rel(e.url))
         stats["queued"] += int(queue.add_task(task))
@@ -434,7 +434,7 @@ def enumerate_gaps(queue: BackfillQueue, index: CREXSitemapIndex, store, today: 
             stats["covered"] += 1
             continue
         a, b = e.codes
-        match_type = {"T20": "T20", "ODI": "ODI", "Test": "Test"}.get(e.format_hint or "", "")
+        match_type = {"T20": "T20", "ODI": "ODI", "Test": "Test", "FC": "MDM"}.get(e.format_hint or "", "")
         task = BackfillTask(date=d.isoformat(), team_a=_code_name(a), team_b=_code_name(b), match_type=match_type,
                             gender="female" if e.is_women else "male", category="cricsheet_missing",
                             crex_url=rel(e.url), names_from_page=True)

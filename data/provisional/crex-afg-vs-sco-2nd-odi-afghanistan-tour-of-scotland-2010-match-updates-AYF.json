@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2010-08-17",
   "event": "Afghanistan tour of Scotland",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MJ",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GM",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "I6",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "6",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "1SQ",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HL",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6NZ",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8S",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "46",
       "runs_conceded": "41",
       "sixes": "1",
+      "source_player_id": "JI",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "7",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "1SP",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "1",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "102",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "L9",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "1RQ",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "6O0",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "2"
@@ -282,6 +296,7 @@
       "runs": "11",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "1RS",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "5"
@@ -295,12 +310,14 @@
       "match_id": "crex-afg-vs-sco-2nd-odi-afghanistan-tour-of-scotland-2010-match-updates-AYF",
       "opponent": "Afghanistan",
       "player": "Ross Lyons",
-      "player_id": "8b261d84",
+      "player_id": "6b74c982",
       "points": "20",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "78O",
+      "split_from": "8b261d84",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "1"
@@ -320,6 +337,7 @@
       "runs": "33",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "1RX",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "0"
@@ -339,6 +357,7 @@
       "runs": "0",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "1RU",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "1"
@@ -358,6 +377,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "226",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "0"
@@ -377,6 +397,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1RR",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1RZ",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1ZA",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7BD",
       "stumpings": "0",
       "team": "Scotland",
       "wickets": "0"

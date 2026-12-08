@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-10-18",
   "event": "Ranji Trophy Elite",
   "gender": "male",
@@ -21,6 +22,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "96N",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -40,6 +42,7 @@
       "runs": "42",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4C",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -53,12 +56,14 @@
       "match_id": "crex-kar-vs-saur-32nd-first-class-ranji-trophy-elite-2026-27-match-updates-1477",
       "opponent": "Saurashtra",
       "player": "Vyshak Vijaykumar",
-      "player_id": "54e52590",
+      "player_id": "5a142ce3",
       "points": "42",
       "run_outs": "0",
       "runs": "2",
       "runs_conceded": "93",
       "sixes": "0",
+      "source_player_id": "24M",
+      "split_from": "54e52590",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "2"
@@ -78,6 +83,7 @@
       "runs": "138",
       "runs_conceded": "5",
       "sixes": "1",
+      "source_player_id": "96S",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -97,6 +103,7 @@
       "runs": "79",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "7K",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -116,6 +123,7 @@
       "runs": "7",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "7J7",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -135,6 +143,7 @@
       "runs": "73",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "27I",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -154,6 +163,7 @@
       "runs": "4",
       "runs_conceded": "97",
       "sixes": "0",
+      "source_player_id": "BJ",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "2"
@@ -173,6 +183,7 @@
       "runs": "166",
       "runs_conceded": "86",
       "sixes": "8",
+      "source_player_id": "C33",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "1"
@@ -192,6 +203,7 @@
       "runs": "14",
       "runs_conceded": "92",
       "sixes": "0",
+      "source_player_id": "946",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "2"
@@ -211,6 +223,7 @@
       "runs": "1",
       "runs_conceded": "68",
       "sixes": "0",
+      "source_player_id": "8E4",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "4"
@@ -230,6 +243,7 @@
       "runs": "11",
       "runs_conceded": "61",
       "sixes": "0",
+      "source_player_id": "2C",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "3"
@@ -249,6 +263,7 @@
       "runs": "1",
       "runs_conceded": "116",
       "sixes": "0",
+      "source_player_id": "5MX",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "3"
@@ -268,6 +283,7 @@
       "runs": "6",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "C5R",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "1"
@@ -287,6 +303,7 @@
       "runs": "64",
       "runs_conceded": "57",
       "sixes": "2",
+      "source_player_id": "70",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "0"
@@ -306,6 +323,7 @@
       "runs": "28",
       "runs_conceded": "169",
       "sixes": "0",
+      "source_player_id": "5MM",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "8"
@@ -325,6 +343,7 @@
       "runs": "20",
       "runs_conceded": "51",
       "sixes": "0",
+      "source_player_id": "5MG",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "0"
@@ -344,6 +363,7 @@
       "runs": "79",
       "runs_conceded": "62",
       "sixes": "0",
+      "source_player_id": "C68",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "2"
@@ -363,6 +383,7 @@
       "runs": "71",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "C5X",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "0"
@@ -382,6 +403,7 @@
       "runs": "87",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5MR",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "0"
@@ -401,6 +423,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7DZ",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "0"
@@ -420,6 +443,7 @@
       "runs": "65",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5MD",
       "stumpings": "0",
       "team": "Saurashtra",
       "wickets": "0"
@@ -433,12 +457,14 @@
       "match_id": "crex-kar-vs-saur-32nd-first-class-ranji-trophy-elite-2026-27-match-updates-1477",
       "opponent": "",
       "player": "Vishvaraj Jadeja",
-      "player_id": "fe93fd9d",
+      "player_id": "65c22049",
       "points": "10",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5MW",
+      "split_from": "fe93fd9d",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

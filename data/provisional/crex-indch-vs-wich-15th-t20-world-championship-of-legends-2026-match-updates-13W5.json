@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-10-13",
   "event": "World Championship of Legends",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1E",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "3H",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2Q",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "42",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "33",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2M",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "34",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "9V",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "7",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "22",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "28",
       "runs_conceded": "21",
       "sixes": "1",
+      "source_player_id": "2T",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "2",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "2R",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "2"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "A3",
       "stumpings": "0",
       "team": "India Champions",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "4",
       "sixes": "0",
+      "source_player_id": "8P",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "LB",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "16",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "103",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "LJ",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "2"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "3",
       "sixes": "0",
+      "source_player_id": "N",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "1",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "BT",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "0",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "OI",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "1"
@@ -377,6 +396,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6H",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8R",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "60",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "ML",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "10O",
       "stumpings": "0",
       "team": "West Indies Champions",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "86",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

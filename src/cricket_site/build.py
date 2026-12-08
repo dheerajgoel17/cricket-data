@@ -150,9 +150,11 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
         if fmt is None:
             continue
         event = (d.get("event") or "").lower()
+        if re.search(r"super[- ]?90", f"{event} {d['match_id']}"):
+            continue  # 90-ball cricket is no format the site has: left out rather than counted as T20
         if "hundred" in event:
             fmt = 3  # The Hundred is its own format: never feed it into T20
-        elif "t10" in event:
+        elif "t10" in event or "-t10-" in d["match_id"]:
             fmt = 4
         elif "60 over" in event or "60-over" in event:
             fmt = 5

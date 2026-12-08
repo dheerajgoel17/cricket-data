@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2024-11-23",
   "event": "Syed Mushtaq Ali Trophy",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "78",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "5I7",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6M2",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "50",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "E6",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "31",
       "runs_conceded": "18",
       "sixes": "2",
+      "source_player_id": "3VF",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "38",
       "runs_conceded": "19",
       "sixes": "3",
+      "source_player_id": "9Q",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "2"
@@ -130,6 +136,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "8WQ",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -143,12 +150,14 @@
       "match_id": "crex-tn-vs-tri-10th-match-syed-mushtaq-ali-trophy-2024-match-updates-PW6",
       "opponent": "Tripura",
       "player": "Ramsingh Sonu Yadav",
-      "player_id": "33ffc3dd",
+      "player_id": "8dd786e7",
       "points": "11",
       "run_outs": "0",
       "runs": "1",
       "runs_conceded": "3",
       "sixes": "0",
+      "source_player_id": "5IT",
+      "split_from": "33ffc3dd",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "0"
@@ -168,6 +177,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "284",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "2"
@@ -187,6 +197,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "6PW",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "2"
@@ -206,6 +217,7 @@
       "runs": "0",
       "runs_conceded": "49",
       "sixes": "0",
+      "source_player_id": "EK",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "2"
@@ -225,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "9Z",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "1"
@@ -244,6 +257,7 @@
       "runs": "37",
       "runs_conceded": "34",
       "sixes": "2",
+      "source_player_id": "5I8",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "2"
@@ -257,12 +271,14 @@
       "match_id": "crex-tn-vs-tri-10th-match-syed-mushtaq-ali-trophy-2024-match-updates-PW6",
       "opponent": "Tamil Nadu",
       "player": "Abhijit Sarkar",
-      "player_id": "92cadfe2",
+      "player_id": "2a6b5520",
       "points": "22",
       "run_outs": "0",
       "runs": "2",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "5JA",
+      "split_from": "92cadfe2",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "1"
@@ -282,6 +298,7 @@
       "runs": "8",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "5W9",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -301,6 +318,7 @@
       "runs": "2",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "5IE",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "2"
@@ -320,6 +338,7 @@
       "runs": "5",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "5JM",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -333,12 +352,14 @@
       "match_id": "crex-tn-vs-tri-10th-match-syed-mushtaq-ali-trophy-2024-match-updates-PW6",
       "opponent": "Tamil Nadu",
       "player": "Mandeep Singh",
-      "player_id": "7ca04294",
+      "player_id": "54ad6146",
       "points": "19",
       "run_outs": "0",
       "runs": "9",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "1Y",
+      "split_from": "7ca04294",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -358,6 +379,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "63P",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -371,12 +393,14 @@
       "match_id": "crex-tn-vs-tri-10th-match-syed-mushtaq-ali-trophy-2024-match-updates-PW6",
       "opponent": "Tamil Nadu",
       "player": "Sridam Paul",
-      "player_id": "35b67232",
+      "player_id": "828cc817",
       "points": "45",
       "run_outs": "0",
       "runs": "45",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "A13",
+      "split_from": "35b67232",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -396,6 +420,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FLX",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -415,6 +440,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "24C",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -434,6 +460,7 @@
       "runs": "38",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5IU",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"

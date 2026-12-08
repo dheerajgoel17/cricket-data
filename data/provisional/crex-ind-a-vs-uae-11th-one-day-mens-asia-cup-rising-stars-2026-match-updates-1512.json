@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-24",
   "event": "Men's Asia Cup Rising Stars",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7TK",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "16L",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "130",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "39",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "APN",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8VQ",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D2O",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "36",
       "runs_conceded": "59",
       "sixes": "1",
+      "source_player_id": "3DW",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "71",
       "sixes": "0",
+      "source_player_id": "G2J",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "7",
       "runs_conceded": "52",
       "sixes": "0",
+      "source_player_id": "7R8",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "1"
@@ -200,12 +210,14 @@
       "match_id": "crex-ind-a-vs-uae-11th-one-day-mens-asia-cup-rising-stars-2026-match-updates-1512",
       "opponent": "India A",
       "player": "Uddish Suri",
-      "player_id": "a76d4082",
+      "player_id": "cc829ab1",
       "points": "1",
       "run_outs": "0",
       "runs": "1",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "D7S",
+      "split_from": "a76d4082",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -225,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "8VZ",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -244,6 +257,7 @@
       "runs": "0",
       "runs_conceded": "63",
       "sixes": "0",
+      "source_player_id": "8OH",
       "stumpings": "0",
       "team": "India A",
       "wickets": "1"
@@ -263,6 +277,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "5SH",
       "stumpings": "0",
       "team": "India A",
       "wickets": "4"
@@ -282,6 +297,7 @@
       "runs": "0",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "A23",
       "stumpings": "0",
       "team": "India A",
       "wickets": "1"
@@ -301,6 +317,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "62Y",
       "stumpings": "0",
       "team": "India A",
       "wickets": "1"
@@ -320,6 +337,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "15Q",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -339,6 +357,7 @@
       "runs": "27",
       "runs_conceded": "22",
       "sixes": "2",
+      "source_player_id": "DR",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -358,6 +377,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "1D8",
       "stumpings": "0",
       "team": "India A",
       "wickets": "1"
@@ -377,6 +397,7 @@
       "runs": "204",
       "runs_conceded": "0",
       "sixes": "28",
+      "source_player_id": "DBT",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -396,6 +417,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1DH",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -415,6 +437,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EN",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -434,6 +457,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "177",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
