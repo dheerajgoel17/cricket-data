@@ -1,4 +1,4 @@
-// The market_log rows of one match as the fixture page's two graphs read them: the favourite's match odds (back / lay) and each session / run line (by its overs).
+// The saved price rows of one match as the fixture page's two graphs read them: the favourite's match odds (back / lay) and each session / run line (by its overs).
 // Pure (the route api/market.js reads the rows and serves this). Never smooths or invents a point: a change is a point, a repeat was never stored.
 import { favIndex, favSide } from "./live.js";
 

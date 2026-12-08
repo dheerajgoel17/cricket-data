@@ -113,7 +113,7 @@ export function LineTrail({ a, b, start, live, pick, title = "In-play line", cla
 
 /**
  * Below the scoreboard on the fixture page: what is on offer now and two separate graphs, match odds and line movement (each session / run line by its overs). The prices are the live source's own,
- * logged when they change (`market_log`); a read at a time shows what was on offer then. Nothing when the match has no logged prices.
+ * saved when they change (cloudflare/market-store.js); a read at a time shows what was on offer then. Nothing when the match has no logged prices.
  */
 export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   const sides = (match?.teams || []).map((t: any) => t.name).filter(Boolean);

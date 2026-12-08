@@ -1,10 +1,6 @@
-// The source's own prices (match back/lay, one session line, one innings run line) as an append-only change log, so a tip posted at a time can be
-// read against what was on offer at that time (never a later price). Pure: the writer is site/scripts/market-log.mjs, the table market_log
-// (supabase/migrations/20261206b_market_log.sql). Data only: settlement, the archive and the site never read it.
+// The source's own prices (match back/lay, one session line, one innings run line) as a change log, so the fixture graphs are kept and a price can be read as it was at a
+// time (never a later one). Pure: the writer is the site Worker's store (site/cloudflare/market-store.js).
 import { pairOf } from "./inplay-log.js";
-
-const HOURS_3 = 3 * 3600e3;
-const low = (x) => String(x ?? "").trim().toLowerCase();
 
 /** The match's key: the two sides, sorted, and its kickoff ("india|australia@2026-12-06T09:30:00.000Z"); a match with no start is keyed by the day it was seen. */
 export function marketMatchKey(m, at) {
@@ -56,5 +52,3 @@ export function planMarkets(last, rows) {
   const fresh = rows.filter((r) => last.get(r.match_key) !== r.ctx.sig);
   return { rows: fresh, unchanged: rows.length - fresh.length, commit: (n) => fresh.slice(0, n).forEach((r) => last.set(r.match_key, r.ctx.sig)) };
 }
-
-export { HOURS_3, low };

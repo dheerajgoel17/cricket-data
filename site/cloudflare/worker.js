@@ -3,7 +3,7 @@ import gate from "../api/gate.js";
 import adsAdmin from "../api/ads-admin.js";
 import geo from "../api/geo.js";
 import inplay from "../api/inplay.js";
-import market from "../api/market.js";
+import { marketHandler } from "../api/market.js";
 import trail from "../api/trail.js";
 import { liveHandler } from "../api/live.js";
 import { unwrapJson } from "../api/load-data.js";
@@ -14,13 +14,13 @@ import xFeed from "../api/x-feed.js";
 import middleware, { CRAWLER, crawlerSharePath } from "../middleware.js";
 import { media } from "./cards.js";
 export { Cards } from "./cards.js";
+export { MarketStore } from "./market-store.js";
 
 const ttl = new Map([["/api/live", LIVE_SCORE_TTL_MS / 1000], ["/api/inplay", 15], ["/api/state", 10]]);
 const routes = new Map([
   ["/api/gate", gate],
   ["/api/geo", geo],
   ["/api/ads-admin", adsAdmin],
-  ["/api/market", market], // ?a=&b=&start=; the match's logged prices as chart series (edge-cached 15 s by its own header)
   ["/api/trail", trail], // ?a=&b=&start=; where each in-play line of a match has stood since it first appeared
   ["/api/tips", tips], // query filters (?tipster=&status=); not DO-cached
   ["/api/tips-ingest", tipsIngest],
@@ -131,6 +131,15 @@ async function snapshot(path, request, env, ctx) {
   return out;
 }
 
+const marketStore = (env, query = "") => env.MARKETS.getByName("log").fetch(`https://markets.invalid/${query}`);
+// the recorder keeps itself going; live traffic starts it after a first deploy (and would restart it), at most once in ten minutes per isolate
+let woken = 0;
+function wake(env, ctx) {
+  if (!env.MARKETS || Date.now() - woken < 600e3) return;
+  woken = Date.now();
+  ctx.waitUntil(marketStore(env).catch(() => {}));
+}
+
 const NO_STORE = { "Cache-Control": "no-store" };
 
 // `not_found_handling` is "none", so only a path with no static file reaches the Worker (existing assets are served, uncounted, by the assets layer).
@@ -200,6 +209,9 @@ export default {
     const denied = await middleware(request);
     if (denied) return denied;
     if (path.startsWith("/api/")) {
+      if (path === "/api/live") wake(env, ctx);
+      // ?a=&b=&start=; the match's saved prices as chart series (cached 15 s by its own header)
+      if (path === "/api/market") return runHandler(marketHandler(async (q) => (await marketStore(env, `?${new URLSearchParams(q)}`)).json()), request);
       if (ttl.has(path)) return snapshot(path, request, env, ctx);
       const handler = routes.get(path);
       return handler ? runHandler(handler, request) : Response.json({ error: "Not found" }, { status: 404 });
