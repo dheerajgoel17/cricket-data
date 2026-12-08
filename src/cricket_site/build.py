@@ -28,7 +28,7 @@ from .crex_assets import display_name as ca_display_name
 from .crex_assets import league_key
 from .crex_doc import balls_doc
 from .parse import FORMAT_NAMES, FORMATS, INN_STATS, KINDS, pack_inn, parse_match, qualifies, squad_quality
-from .sides import SAME_SIDE, find_scheduled, same_pair, youth_sides
+from .sides import SAME_SIDE, find_scheduled, one_team, same_pair, youth_sides
 
 NSHARD = 64
 SCHEMA = 1
@@ -128,7 +128,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
         runs = sum(r[5] for r in m["bat"]) if m["bat"] else None
         for dd in (-1, 0, 1):
             d = (date.fromisoformat(m["date"]) + timedelta(days=dd)).isoformat()
-            seen.setdefault((d, frozenset(_norm_team(t) for t in m["teams"]), m["gender"]), []).append(runs if dd else -1)
+            seen.setdefault((d, frozenset(_norm_team(one_team(t)) for t in m["teams"]), m["gender"]), []).append(runs if dd else -1)
     out, stat = [], {"files": 0, "matches": 0, "rows": 0, "rows_unlinked": 0, "unlinked_names": [], "with_deliveries": 0}
     deliveries: dict[str, list[dict]] = {}  # Source A ball-by-ball (data/balls), keyed by match id
     for month in store.months("balls"):
@@ -137,7 +137,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
     for d in pending_provisional(store):
         stat["files"] += 1
         g = gen.get(d.get("gender", ""), 0)
-        key = (d.get("date", ""), frozenset((_norm_team(d["team_a"]), _norm_team(d["team_b"]))), g)
+        key = (d.get("date", ""), frozenset((_norm_team(one_team(d["team_a"])), _norm_team(one_team(d["team_b"])))), g)
         if not d.get("date"):
             continue
         if key in seen:
@@ -445,7 +445,7 @@ def _days_index(days: dict[str, list[dict]]) -> tuple[dict[str, list[list[int]]]
         vals = [[int(r["day"]), int(r["runs"]), int(r["wickets"]), int(r["balls"]), int(r.get("session") or 0)]
                 for r in sorted(rows, key=lambda r: (int(r["day"]), int(r.get("session") or 0)))]
         by_id[mid] = vals
-        a, b = _norm_team(rows[0].get("team_a", "")), _norm_team(rows[0].get("team_b", ""))
+        a, b = (_norm_team(one_team(rows[0].get(k, ""))) for k in ("team_a", "team_b"))
         if a and b:
             by_pair[(rows[0].get("date", ""), frozenset((a, b)))] = vals
     return by_id, by_pair
@@ -455,7 +455,7 @@ def _match_days(m: dict, by_id: dict, by_pair: dict):
     """A match's ``[[day, runs, wickets, balls, session], ...]`` (session 0 is the whole day); a published match joins its rows by fixture (date ± one day)."""
     if v := by_id.get(m["id"]):
         return v
-    key = frozenset(_norm_team(t) for t in m.get("teams") or [])
+    key = frozenset(_norm_team(one_team(t)) for t in m.get("teams") or [])
     try:
         start = date.fromisoformat(m["date"])
     except (TypeError, ValueError):
@@ -466,9 +466,22 @@ def _match_days(m: dict, by_id: dict, by_pair: dict):
     return []
 
 
+def _one_team_names(m: dict) -> None:
+    """File a match's sides under one name each (``one_team``), everywhere the record names a team."""
+    m["teams"] = [one_team(t) for t in m["teams"]]
+    for k in ("winner", "toss_winner", "first"):
+        if m.get(k):
+            m[k] = one_team(m[k])
+    m["inn"] = [[one_team(i[0]), one_team(i[1]), *i[2:]] for i in m["inn"]]
+    for k in ("bat", "bowl", "fld"):
+        m[k] = [(r[0], r[1], one_team(r[2]), one_team(r[3]), *r[4:]) for r in m.get(k, [])]
+
+
 def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = None, days: dict[str, list[dict]] | None = None) -> dict:
     ms = sorted(canonical + provisional, key=lambda m: (m["date"], m["id"]))
     days_by_id, days_by_pair = _days_index(days or {})
+    for m in ms:
+        _one_team_names(m)
     # team / venue / event / player tables
     tkeys, vkeys, ekeys = set(), set(), set()
     canon_name = {(_norm_team(t), m["gender"]): t for m in canonical for t in m["teams"]}
@@ -1061,7 +1074,7 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
         seen.add(key)
         g = 1 if r["gender"] == "female" else 0
         for side in ("a", "b"):
-            n = canon.get((_norm_team(r[side]), g))
+            n = canon.get((_norm_team(one_team(r[side])), g))
             r[side + "_ix"] = team_ix.get((n, g), -1) if n else -1
         r["id"] = f"{r['start'][:10]}-{_slug(r['a'])}-v-{_slug(r['b'])}"
         out.append(r)

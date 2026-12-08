@@ -11,6 +11,23 @@ import re
 WOMEN = re.compile(r"\(\s*(?:w|wom|women)\s*\)|\bwomen(?:['’]?s)?\b|\bladies\b|\bwom$|(?<=\s)w$", re.I)
 _WOMEN_COMP = re.compile(r"\b(?:wbbl|female|hallyburton[-\s]+johnstone[-\s]+shield)\b", re.I)
 
+# One team stored under two names (a nickname in one competition, a rename, a spelling): its history is filed under the second.
+# Exact stored names, each checked against its competitions. SAME_SIDE below is looser (it also needs the opponent and the start to agree)
+# and must not be used here: the "Tuskers" of the South African cups are not Matabeleland's.
+ONE_TEAM = {
+    "Auckland Aces": "Auckland", "Wellington Firebirds": "Wellington", "Otago Volts": "Otago", "Northern Districts": "Northern Brave",
+    "Central Districts": "Central Stags", "Rocks": "Boland", "North West": "North West Dragons", "Keralam": "Kerala",
+    "Himachal": "Himachal Pradesh", "Hyderabad (India)": "Hyderabad", "Jammu & Kashmir": "Jammu and Kashmir", "UAE": "United Arab Emirates",
+    "Royal Challengers Bangalore": "Royal Challengers Bengaluru", "Kings XI Punjab": "Punjab Kings", "Delhi Daredevils": "Delhi Capitals",
+    "Rising Pune Supergiants": "Rising Pune Supergiant", "Manchester Originals": "Manchester Super Giants",
+}
+
+
+def one_team(name: str) -> str:
+    """The name a team's history is filed under; any other name is returned as it is."""
+    return ONE_TEAM.get(re.sub(r"\s+Women$", "", (name or "").strip()), name)
+
+
 SAME_SIDE = {"aucklandaces": "auckland", "canterburykings": "canterbury", "wellingtonfirebirds": "wellington", "otagovolts": "otago", "northerndistricts": "northernbrave", "boland": "rocks", "bolandrocks": "rocks", "flexbrandsknights": "knights",
              "southwesterndistricts": "gardenroutebadgers", "easterns": "easternstorm", "centraldistricts": "centralstags", "central": "centralstags", "eagles": "mashonalandeagles",
              "tuskers": "matabelelandtuskers", "uae": "unitedarabemirates", "uaeu19": "unitedarabemiratesu19", "englandlions": "englanda",

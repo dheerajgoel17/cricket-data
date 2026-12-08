@@ -810,3 +810,17 @@ def test_checked_profile_missing_from_sitemap_is_linked_and_gets_a_photo(tmp_pat
     assert not review
     assert cx["index"]["players"] == [["S2", "current name", None], ["S1", "checked player", "p1"]]
     assert B.faces(cx, {"p1"}, set()) == {"p1": "c:S1"}
+
+
+def test_a_team_stored_under_two_names_is_one_side(tmp_path, monkeypatch):
+    from cricket_site import sides
+
+    monkeypatch.setitem(sides.ONE_TEAM, "Alpha Aces", "Alpha")
+    z, data, out, _ = _out(tmp_path)
+    for d in (_prov_game("2025-08-01", 7, team_a="Alpha Aces"), _prov_game("2024-05-31", 10 + 20 + 30 + 3, team_a="Alpha Aces")):  # the second is Base's 2024-06-01 game
+        (data / "provisional" / f"{d['match_id']}.json").write_text(json.dumps(d))
+    meta = B.build(z, data, out, None, workers=1)
+    assert meta["provisional_matches"] == 1
+    _, IX = _load(out)
+    assert "Alpha Aces" not in json.dumps(IX["teams"])
+    assert sides.one_team("Alpha Aces Women") == "Alpha" and sides.one_team("Tuskers") == "Tuskers"
