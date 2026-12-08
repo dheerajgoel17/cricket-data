@@ -63,5 +63,10 @@
   "edge": 0.0991,
   "start_utc": "2026-12-09T14:30:00Z",
   "alerted_at": "2026-12-08T19:34:59.480471+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Sharjah Warriorz|2026-12-09|bowler_wickets||Logan van Beek over 1.5|1.5|over": {
+  "edge": 0.0828,
+  "start_utc": "2026-12-09T14:30:00Z",
+  "alerted_at": "2026-12-08T20:35:25.412304+00:00"
  }
 }
