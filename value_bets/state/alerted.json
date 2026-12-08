@@ -43,5 +43,15 @@
   "edge": 0.0947,
   "start_utc": "2026-12-13T08:00:00Z",
   "alerted_at": "2026-12-07T17:33:35.949317+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_milestone||P Rathnayake 50+ yes|49.5|over": {
+  "edge": 0.0963,
+  "start_utc": "2026-12-13T08:00:00Z",
+  "alerted_at": "2026-12-08T02:34:41.732409+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_milestone||Virat Kohli 50+ no|49.5|under": {
+  "edge": 0.0556,
+  "start_utc": "2026-12-13T08:00:00Z",
+  "alerted_at": "2026-12-08T02:34:41.732409+00:00"
  }
 }
