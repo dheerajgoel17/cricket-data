@@ -216,6 +216,7 @@ def _cmd_update(a: argparse.Namespace, browser) -> int:
             report.add_failure(ScraperFailure(
                 source="crex-backfill", error_type=type(exc).__name__, error_message=str(exc),
                 timestamp=datetime.now().isoformat()))
+        print(f"link-players after backfill: {link_players(store)}")  # the saved matches' players, in this run, not the next one
 
     # Complete and save report
     report.completed_at = datetime.now().isoformat()
