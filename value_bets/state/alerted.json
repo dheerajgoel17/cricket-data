@@ -1,19 +1,4 @@
 {
- "male|Dubai Capitals|Sharjah Warriorz|2026-12-08|batter_milestone||James Vince 50+ yes|49.5|over": {
-  "edge": 0.0726,
-  "start_utc": "2026-12-08T14:30:00Z",
-  "alerted_at": "2026-12-07T01:33:21.144545+00:00"
- },
- "male|Dubai Capitals|Sharjah Warriorz|2026-12-08|batter_sixes||Sediqullah Atal under 0.5|0.5|under": {
-  "edge": 0.1101,
-  "start_utc": "2026-12-08T14:30:00Z",
-  "alerted_at": "2026-12-07T03:32:59.792357+00:00"
- },
- "male|Dubai Capitals|Sharjah Warriorz|2026-12-08|batter_fours||Sediqullah Atal under 1.5|1.5|under": {
-  "edge": 0.0888,
-  "start_utc": "2026-12-08T14:30:00Z",
-  "alerted_at": "2026-12-07T03:32:59.792357+00:00"
- },
  "male|India|Sri Lanka|2026-12-13|bowler_wickets||Maheesh Theekshana over 1.5|1.5|over": {
   "edge": 0.074,
   "start_utc": "2026-12-13T08:30:00Z",
@@ -33,11 +18,6 @@
   "edge": 0.0917,
   "start_utc": "2026-12-13T08:30:00Z",
   "alerted_at": "2026-12-07T13:33:57.748359+00:00"
- },
- "male|Dubai Capitals|Sharjah Warriorz|2026-12-08|batter_sixes||Tom Banton under 0.5|0.5|under": {
-  "edge": 0.1258,
-  "start_utc": "2026-12-08T14:30:00Z",
-  "alerted_at": "2026-12-07T16:34:00.079135+00:00"
  },
  "male|India|Sri Lanka|2026-12-13|batter_milestone||Shreyas Iyer 50+ no|49.5|under": {
   "edge": 0.0947,
