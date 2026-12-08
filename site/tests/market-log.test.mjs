@@ -2,8 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseMarkets } from "@cricket/engine/live.js";
 import { marketRows, planMarkets } from "@cricket/engine/market-log.js";
-import { createMarketLogger } from "../scripts/market-log.mjs";
-import { run } from "../scripts/inplay-snapshot.mjs";
+import { BUSY_MS, MarketStore, QUIET_MS } from "../cloudflare/market-store.js";
 
 const AT = "2026-12-06T09:00:15.000Z";
 // a live ODI as the page's record gives it: the favourite NAM at 48 / 50, no session, no run line
@@ -55,28 +54,26 @@ test("a repeated read writes nothing, a move writes one row", () => {
   assert.equal(moved.rows[0].back, 1.47);
 });
 
-test("the writer reads the live body once, writes changes, skips what an earlier run wrote, and a failure is a warning", async () => {
-  const logs = [], written = [];
-  const body = live(parseMarkets(SV));
-  const fetchImpl = async () => ({ ok: true, json: async () => body });
-  const mk = (over = {}) => createMarketLogger({ base: "https://db.test", key: "k", siteUrl: "https://site.test", fetchImpl, log: (l) => logs.push(l), load: async () => null, append: async ({ rows }) => (written.push(...rows), rows.length), ...over });
-  const record = mk();
-  assert.equal((await record(AT)).rows, 1);
-  assert.equal((await record(AT)).rows, 0);
-  assert.equal(written.length, 1);
-  const prior = marketRows(body, AT)[0].ctx.sig;
-  assert.equal((await mk({ load: async () => prior })(AT)).rows, 0, "a new run does not repeat the last run's row");
-  assert.deepEqual(await mk({ load: async () => { throw new Error("db down"); } })(AT), { rows: 0, unchanged: 0, skipped: 1 });
-  assert.equal((await mk({ fetchImpl: async () => ({ ok: false, status: 503, text: async () => "" }) })(AT)).rows, 0);
-  assert.ok(logs.every((l) => l.startsWith("::warning::market log")) && logs.length === 2);
+test("upcoming prices are saved too, a finished match's are not", () => {
+  assert.equal(marketRows(live(parseMarkets(SV), { status: "upcoming", innings: [] }), AT).length, 1);
+  assert.equal(marketRows(live(parseMarkets(SV), { status: "final" }), AT).length, 0);
 });
 
-test("the prices are logged on their own: books with nothing on, or a failing book read, do not stop them and their failure does not fail the round", async () => {
-  const marked = [], logs = [];
-  const out = await run({ read: async () => [], save: async () => {}, marks: async (at) => { marked.push(at); }, sleep: async () => {}, log: (l) => logs.push(l), rounds: 3 });
-  assert.equal(marked.length, 1, "nothing in the books ends the run after one round, and the prices were still read in it");
-  assert.equal(out.failed, 0);
-  const bad = await run({ read: async () => { throw new Error("books down"); }, save: async () => {}, marks: async () => { throw new Error("source down"); }, sleep: async () => {}, log: (l) => logs.push(l), rounds: 2 });
-  assert.equal(bad.failed, 2);
-  assert.ok(logs.some((l) => l.includes("market log failed")));
+const sqlite = await import("node:sqlite").catch(() => null);
+
+test("the Worker's store saves only changes, answers the match whichever way round, and keeps its alarm going", { skip: !sqlite }, async () => {
+  const db = new sqlite.DatabaseSync(":memory:");
+  let alarm = null, body = live(parseMarkets(SV));
+  const ctx = { storage: { sql: { exec: (q, ...p) => { const rows = db.prepare(q).all(...p); return { toArray: () => rows }; } }, getAlarm: async () => alarm, setAlarm: async (t) => { alarm = t; } } };
+  const store = new MarketStore(ctx, { SNAPSHOTS: { getByName: () => ({ fetch: async () => Response.json(body) }) } });
+  assert.equal(await store.record(Date.parse(AT)), BUSY_MS);
+  await store.record(Date.parse(AT) + 10e3);
+  body = live(parseMarkets({ ...SV, rate: "47", rate2: "49" }));
+  await store.record(Date.parse(AT) + 20e3);
+  const rows = await (await store.fetch(new Request("https://x.invalid/?a=Namibia&b=Italy&start=2026-12-06T07:00:00Z"))).json();
+  assert.deepEqual(rows.map((r) => [r.back, r.lay, r.fav_name, r.home]), [[1.48, 1.5, "Namibia", "Italy"], [1.47, 1.49, "Namibia", "Italy"]]);
+  assert.ok(alarm, "a request starts the alarm");
+  body = { matches: [] };
+  await store.alarm();
+  assert.ok(alarm - Date.now() > QUIET_MS - 5e3, "nothing priced: the next read is a minute off");
 });

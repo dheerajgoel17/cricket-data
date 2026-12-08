@@ -1,10 +1,6 @@
-// The source's own prices (match back/lay, one session line, one innings run line) as an append-only change log, so a tip posted at a time can be
-// read against what was on offer at that time (never a later price). Pure: the writer is site/scripts/market-log.mjs, the table market_log
-// (supabase/migrations/20261206b_market_log.sql). Data only: settlement, the archive and the site never read it.
+// The source's own prices (match back/lay, one session line, one innings run line) as a change log, so the fixture graphs are kept and a price can be read as it was at a
+// time (never a later one). Pure: the writer is the site Worker's store (site/cloudflare/market-store.js).
 import { pairOf } from "./inplay-log.js";
-
-const HOURS_3 = 3 * 3600e3;
-const low = (x) => String(x ?? "").trim().toLowerCase();
 
 /** The match's key: the two sides, sorted, and its kickoff ("india|australia@2026-12-06T09:30:00.000Z"); a match with no start is keyed by the day it was seen. */
 export function marketMatchKey(m, at) {
@@ -14,7 +10,10 @@ export function marketMatchKey(m, at) {
 
 /** What identifies the offer: a repeated read of the same prices writes nothing. */
 export function marketSig(mk) {
-  return JSON.stringify([mk.match, mk.fav?.key || mk.fav?.abbr || "", mk.session, mk.session_overs, mk.lambi, mk.lambi_overs]);
+  const text = JSON.stringify([mk.match, mk.fav?.key || mk.fav?.abbr || "", mk.session, mk.session_overs, mk.lambi, mk.lambi_overs]);
+  let h = 0x811c9dc5, g = 0;
+  for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0; g = (Math.imul(g, 31) + text.charCodeAt(i)) >>> 0; }
+  return `${h.toString(36)}.${g.toString(36)}`; // short: the table keeps every row for good
 }
 
 /** The innings in progress (the last one with a score): `{ n, team, runs, wkts, overs }` or null. */
@@ -24,14 +23,14 @@ function currentInnings(m) {
 }
 
 /**
- * The rows for one round: every live match in the `/api/live` body that carries prices, with its score state. `asOf` is the body's own time.
+ * The rows for one round: every upcoming or live match in the `/api/live` body that carries prices, with its score state. `asOf` is the body's own time.
  * Each row keeps the source's raw strings and the decimal only where the source's notation makes it unambiguous.
  */
 export function marketRows(liveDoc, at) {
   const out = [];
   for (const m of liveDoc?.matches || []) {
     const mk = m.markets;
-    if (m.status !== "live" || !mk || !m.teams || m.teams.length !== 2) continue;
+    if (m.status === "final" || !mk || !m.teams || m.teams.length !== 2) continue;
     const cur = currentInnings(m), bat = m.teams.find((t) => t.batting);
     out.push({
       at, source_at: liveDoc.asOf || liveDoc.as_of || null,
@@ -53,5 +52,3 @@ export function planMarkets(last, rows) {
   const fresh = rows.filter((r) => last.get(r.match_key) !== r.ctx.sig);
   return { rows: fresh, unchanged: rows.length - fresh.length, commit: (n) => fresh.slice(0, n).forEach((r) => last.set(r.match_key, r.ctx.sig)) };
 }
-
-export { HOURS_3, low };

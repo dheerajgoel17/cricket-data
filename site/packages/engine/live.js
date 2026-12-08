@@ -135,6 +135,45 @@ export function teamKey(n) {
   return key;
 }
 
+/**
+ * Which side (0 or 1) a label names, from the two sides' names and short forms. Exact first (any case), then the same team key (aliases, "Women"), then a short form: a
+ * prefix of the name or its initials. A step that fits both sides, or short forms that point at different sides, give -1: never a guess.
+ */
+export function favIndex(fav, teams) {
+  const f = String(fav ?? "").trim().toLowerCase(), pair = (teams || []).slice(0, 2);
+  const keys = pair.map((t) => [t?.abbr, t?.name].map((x) => String(x ?? "").trim().toLowerCase()).filter(Boolean));
+  if (!f || keys.length !== 2) return -1;
+  const one = (hit) => (hit[0] !== hit[1] ? (hit[0] ? 0 : 1) : -1);
+  for (const test of [(k) => k.includes(f), (k) => k.some((x) => teamKey(x) === teamKey(f))]) {
+    const hit = keys.map(test);
+    if (hit[0] || hit[1]) return one(hit);
+  }
+  const initials = (x) => x.split(/[\s-]+/).map((w) => w[0]).join("");
+  return one(keys.map((k) => k.some((x) => x.startsWith(f) || f.startsWith(x) || (/[\s-]/.test(x) && initials(x) === f))));
+}
+
+/** The side the favourite `{ name, abbr }` is: by its name, else by its short form. */
+export const favSide = (fav, teams) => {
+  const i = favIndex(fav?.name, teams);
+  return i >= 0 ? i : favIndex(fav?.abbr, teams);
+};
+
+/**
+ * The favourite named exactly as the published match names that side, so nothing downstream matches labels. The price and the record's own two teams come from one record,
+ * so the side is found there first, then carried to the published team (the schedule may spell it otherwise: if only the other side matches, it is the one left).
+ */
+function placeFav(markets, record, teams, same) {
+  if (!markets?.fav) return markets ?? null;
+  let side = -1;
+  const i = favSide(markets.fav, record);
+  if (i >= 0) {
+    const mine = teams.findIndex((t) => same(record[i], t)), other = teams.findIndex((t) => same(record[1 - i], t));
+    side = mine >= 0 ? mine : other >= 0 ? 1 - other : -1;
+  }
+  if (side < 0) side = favSide(markets.fav, teams);
+  return side < 0 ? markets : { ...markets, fav: { ...markets.fav, name: teams[side].name } };
+}
+
 /** "HC Brook" / "Harry Brook" / "harry brook" — last name plus first initial. Ambiguous surnames stay unmatched. */
 export function namesMatch(a, b) {
   const ta = norm(a).split(" ").filter(Boolean), tb = norm(b).split(" ").filter(Boolean);
@@ -971,7 +1010,7 @@ export function buildMatch(row, live, card, prior = null) {
     rrr: live?.rrr ?? null,
     thisOver: live?.thisOver || [],
     overs,
-    markets: live?.markets ?? null,
+    markets: placeFav(live?.markets, live?.teams, lined, same),
   };
 }
 
