@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-09 — MarketPanel OddsStrip: Test 3-way board
+- **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, `site/packages/engine/live.js` (`parseMarkets` → `match3`)
+- **Change:** when the live source prices home / Draw / away (`match3`), OddsStrip shows three columns (abbr + back + lay) instead of the favourite pair only. 2-way strip unchanged. Catalogue stage adds a Test demo under MarketPanel.
+- **Callers:** fixture page MarketPanel (site and app); DesignSystem MarketPanel stage.
+
 ### 2026-12-08 — MarketPanel: right side, live end, live session first
 - **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, `site/packages/engine/market-series.js`
 - **Change:** no new look or variant. Odds graph no longer swaps sides on short labels; graphs end on the live price; line chips ordered on now, to come, finished.

@@ -39,17 +39,18 @@ function dataVersion(): Plugin {
   };
 }
 
-/** Dev only: serves /api/* with the same handlers Vercel runs, unless SITE_URL is set (then every route but ads-admin and tips comes from production, so local and production show the same data). */
-function devApi(localLive: boolean): Plugin {
+/** Dev only: serves /api/* with the same handlers Vercel runs, unless SITE_URL is set (then every route but ads-admin and tips comes from production, so local and production show the same data). `LIVE_LOCAL=1` keeps SITE_URL for /data and gate, but runs live / inplay here (to try a live-parser change before deploy; gate stays on production so wrapped /data still opens). */
+function devApi(opts: { allLocal: boolean; liveLocal: boolean }): Plugin {
   return {
     name: "dev-api",
     configResolved(config) { for (const [k, v] of Object.entries(loadEnv(config.mode, config.root, ""))) process.env[k] ??= v; }, // site/.env.local feeds the handlers' process.env
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const name = /^\/api\/([a-z][a-z0-9-]*)$/.exec((req.url || "").split("?")[0] || "")?.[1];
-        const load = name === "live" && localLive ? () => import("./api/live.js")
-          : name === "inplay" && localLive ? () => import("./api/inplay.js")
-          : name === "gate" && localLive ? () => import("./api/gate.js")
+        const liveHere = opts.allLocal || opts.liveLocal;
+        const load = name === "live" && liveHere ? () => import("./api/live.js")
+          : name === "inplay" && liveHere ? () => import("./api/inplay.js")
+          : name === "gate" && opts.allLocal ? () => import("./api/gate.js")
           : name === "ads-admin" ? () => import("./api/ads-admin.js")
           : name === "tips" && process.env.SUPABASE_SERVICE_KEY ? () => import("./api/tips.js") // same database as production, read only; lets a feed change show before it is deployed
           : null;
@@ -71,10 +72,15 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, import.meta.dirname, "");
   const site = String(env.SITE_URL || process.env.SITE_URL || "").replace(/\/$/, "");
   const useProd = !!site && mode !== "test";
-  if (useProd) console.info(`[vite] ${site} for /data and every /api route except ads-admin and tips (those run here)`);
-  const proxy = useProd ? { "/data": prodProxy(site), [env.SUPABASE_SERVICE_KEY ? "^/api/(?!ads-admin|tips)" : "^/api/(?!ads-admin)"]: prodProxy(site) } : undefined;
+  const liveLocal = String(env.LIVE_LOCAL || process.env.LIVE_LOCAL || "") === "1";
+  if (useProd && liveLocal) console.info(`[vite] ${site} for /data and gate; live/inplay run here (LIVE_LOCAL=1)`);
+  else if (useProd) console.info(`[vite] ${site} for /data and every /api route except ads-admin and tips (those run here)`);
+  const apiSkip = liveLocal
+    ? (env.SUPABASE_SERVICE_KEY ? "^/api/(?!ads-admin|tips|live|inplay)" : "^/api/(?!ads-admin|live|inplay)")
+    : (env.SUPABASE_SERVICE_KEY ? "^/api/(?!ads-admin|tips)" : "^/api/(?!ads-admin)");
+  const proxy = useProd ? { "/data": prodProxy(site), [apiSkip]: prodProxy(site) } : undefined;
   return {
-    plugins: [react(), tailwindcss(), dataVersion(), devApi(!useProd)],
+    plugins: [react(), tailwindcss(), dataVersion(), devApi({ allLocal: !useProd, liveLocal: useProd && liveLocal })],
     resolve: { alias: [{ find: "@", replacement: path.resolve(import.meta.dirname, "src") }, { find: /^cn$/, replacement: path.resolve(import.meta.dirname, "src/lib/utils.ts") }] },
     // `photos.js` reads `process.env.VITE_IMG_CDN` (not `import.meta.env`) so Metro can bundle the same file for the app.
     define: { "process.env.VITE_IMG_CDN": JSON.stringify(env.VITE_IMG_CDN || "") },
