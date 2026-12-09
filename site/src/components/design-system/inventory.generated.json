@@ -1094,6 +1094,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx",
+      "mobile/src/ui/badge.tsx",
       "mobile/src/ui/segmented.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/line-plot.tsx"
@@ -2304,6 +2305,7 @@
       "OddsStrip"
     ],
     "dependencies": [
+      "site/src/components/ui/badge.tsx",
       "site/src/components/app/line-plot.tsx",
       "site/src/components/app/pill-group.tsx"
     ]
