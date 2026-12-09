@@ -55,18 +55,28 @@ export function MoveChart({ series, decimals = 2, label, title, controls }: { se
 /** A session / run line is two figures: the lower is the lay (no), the higher the back (yes). Shown lay first, then back; equal figures keep that order. */
 const pair = (p?: { a?: string; b?: string } | null) => (p && (p.a || p.b) ? [p.a, p.b].filter(Boolean).sort((x, y) => (parseFloat(x as string) || 0) - (parseFloat(y as string) || 0)).join(" – ") : "");
 
-/** What is on offer now, as the source writes it: the favourite's back and lay, and the session / run line with the overs it is for. Raw figures; nothing is worked out. */
+/** What is on offer now, as the source writes it: the favourite's back and lay (2-way), or home / Draw / away back and lay (`match3`, Test/FC), plus the session / run line with the overs it is for. Raw figures; nothing is worked out. */
 export function OddsStrip({ markets, className }: { markets: any; className?: string }) {
   if (!markets) return null;
+  const m3 = Array.isArray(markets.match3) && markets.match3.length === 3 ? markets.match3 : null;
   const m = markets.match, session = pair(markets.session), lambi = pair(markets.lambi);
   const cell = (k: string, v: string) => (
     <div className="flex min-w-0 flex-col items-start gap-hair"><span className="label-cap text-caption text-muted-foreground">{k}</span><span className="font-condensed text-title font-emphasis leading-none tabular-nums">{v}</span></div>
   );
+  const odds = (v: number | null | undefined, raw: string | undefined) => (v != null ? fmtOdds(v) : raw || "–");
   return (
     <div className={cn("flex flex-wrap items-end gap-x-stack gap-y-snug px-gutter py-snug", className)} aria-label="Match odds and lines on offer">
-      {m ? <>
-        {cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, m.back != null ? fmtOdds(m.back) : m.back_raw)}
-        {cell("Lay", m.lay != null ? fmtOdds(m.lay) : m.lay_raw)}
+      {m3 ? m3.map((r: any) => (
+        <div key={r.id} className="flex min-w-0 flex-col items-start gap-hair">
+          <span className="label-cap text-caption text-muted-foreground">{r.abbr || r.name}</span>
+          <div className="flex items-baseline gap-snug">
+            <span className="font-condensed text-title font-emphasis leading-none tabular-nums text-primary">{odds(r.back, r.back_raw)}</span>
+            <span className="font-condensed text-title font-emphasis leading-none tabular-nums text-miss">{odds(r.lay, r.lay_raw)}</span>
+          </div>
+        </div>
+      )) : m ? <>
+        {cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, odds(m.back, m.back_raw))}
+        {cell("Lay", odds(m.lay, m.lay_raw))}
       </> : null}
       {session ? cell(`Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`, session) : null}
       {lambi ? cell(`Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`, lambi) : null}

@@ -49,13 +49,24 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
   );
 }
 
-/** What is on offer now, as the source writes it: the favourite's back and lay, and the session / run line with the overs it is for. Raw figures. */
+/** What is on offer now, as the source writes it: the favourite's back and lay (2-way), or home / Draw / away back and lay (`match3`, Test/FC), plus the session / run line with the overs it is for. Raw figures. */
 export function OddsStrip({ markets }: { markets: any }) {
   if (!markets) return null;
+  const m3 = Array.isArray(markets.match3) && markets.match3.length === 3 ? markets.match3 : null;
   const m = markets.match, session = pair(markets.session), lambi = pair(markets.lambi);
+  const odds = (v: number | null | undefined, raw: string | undefined) => (v != null ? fmtOdds(v) : raw || "–");
   const cell = (k: string, v: string) => <View key={k} style={styles.cell}><Text style={styles.cap}>{k}</Text><Text style={styles.cellFig}>{v}</Text></View>;
+  const three = (r: any) => (
+    <View key={r.id} style={styles.cell}>
+      <Text style={styles.cap}>{r.abbr || r.name}</Text>
+      <View style={styles.pair}>
+        <Text style={[styles.cellFig, { color: color.primary }]}>{odds(r.back, r.back_raw)}</Text>
+        <Text style={[styles.cellFig, { color: color.miss }]}>{odds(r.lay, r.lay_raw)}</Text>
+      </View>
+    </View>
+  );
   const cells = [
-    ...(m ? [cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, m.back != null ? fmtOdds(m.back) : m.back_raw), cell("Lay", m.lay != null ? fmtOdds(m.lay) : m.lay_raw)] : []),
+    ...(m3 ? m3.map(three) : m ? [cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, odds(m.back, m.back_raw)), cell("Lay", odds(m.lay, m.lay_raw))] : []),
     ...(session ? [cell(`Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`, session)] : []),
     ...(lambi ? [cell(`Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`, lambi)] : []),
   ];
@@ -122,6 +133,7 @@ const styles = StyleSheet.create({
   panel: { gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
   strip: { flexDirection: "row", flexWrap: "wrap", alignItems: "flex-end", columnGap: space.stack, rowGap: space.snug, paddingVertical: space.snug },
   cell: { gap: 2 },
+  pair: { flexDirection: "row", alignItems: "baseline", gap: space.snug },
   cellFig: { ...figure, color: color.foreground },
   card: { ...surface.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline, overflow: "hidden", paddingTop: space.gutter },
   controls: { paddingHorizontal: space.gutter, paddingBottom: space.snug },

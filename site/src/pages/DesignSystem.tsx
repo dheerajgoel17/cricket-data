@@ -619,7 +619,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MarketPanel"
-          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay, the session and run line with their overs, as the source writes them) and two separate line graphs (MoveChart, drawn by LinePlot): match odds (OddsGraph: a side A / side B / Both switch of back odds, the other side worked out from the favourite's lay) and line movement. A price holds until the next change; nothing is smoothed or invented."
+          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay on a 2-way board, or home / Draw / away back and lay on a Test; plus the session and run line with their overs, as the source writes them) and two separate line graphs (MoveChart, drawn by LinePlot): match odds (OddsGraph: a side A / side B / Both switch of back odds, the other side worked out from the favourite's lay; a Test stays on the current favourite alone) and line movement. A price holds until the next change; nothing is smoothed or invented."
           source="components/app/market-panel.tsx"
           canvasClassName="items-stretch bg-background"
         >
@@ -631,6 +631,19 @@ export function DesignSystemPage() {
                 { id: "low", label: "Lay", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
                 { id: "high", label: "Back", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
               ]} />
+            </div>
+            <div className="border-t border-hairline">
+              <p className="label-cap px-gutter pt-snug text-caption text-muted-foreground">Test · 3-way</p>
+              <OddsStrip markets={{
+                fav: { abbr: "SA-W" },
+                match: { back: 20, lay: 21 },
+                match3: [
+                  { id: "home", abbr: "SA-W", name: "South Africa Women", back: 20, lay: 21 },
+                  { id: "draw", abbr: "DRAW", name: "Draw", back: 2.62, lay: 2.64 },
+                  { id: "away", abbr: "IND-W", name: "India Women", back: 1.74, lay: 1.75 },
+                ],
+                session: { a: "0", b: "0" }, session_overs: "65",
+              }} />
             </div>
           </div>
         </PreviewFrame>

@@ -643,26 +643,49 @@ export function parseMatchPage(html) {
 /** The source's price in points ("48" is 1.48, "10.5" is 1.105: it also quotes half points) as a decimal price, 3 places; null when it is not a price. */
 export const pricePoints = (x) => { const t = String(x ?? "").trim(), n = Number(t); return t && Number.isFinite(n) && n > 0 && n < 100 ? Math.round((1 + n / 100) * 1000) / 1000 : null; };
 
+/** A figure already written as decimal odds (Test 3-way board: "20", "1.74"); null when it is not a price above 1. */
+export const priceDecimal = (x) => { const t = String(x ?? "").trim(), n = Number(t); return t && Number.isFinite(n) && n > 1 ? Math.round(n * 1000) / 1000 : null; };
+
 /**
  * The prices the match page carries next to the score, kept as the source writes them ("48" "50" = back 1.48, lay 1.50 on the side `rt`).
  * `rate` / `rate2` are the back and lay of ONE side (the favourite, named by `rt`); the other side's price is not given; it is worked out for the graph only, in `sideSeries` (market-series.js), never stored.
+ * A multi-day (Test/FC) board also carries the other side (`rT` / `rT2` on `rt2`) and the draw (`rD` / `rD2`) as decimal odds — not points. Those become `match3` (home / Draw / away, team1 then Draw then team2).
  * `session` / `lambi` (+ `*2`, and the overs they are for) are one session line and one innings run line, "--" when none is offered. Null when there is nothing.
- * A price counts as a decimal when it is 0-100 points (half points too: 1.105); anything else stays raw.
+ * A 2-way price counts as a decimal when it is 0-100 points (half points too: 1.105); anything else stays raw. A 3-way board's figures are decimal odds as written.
  */
 export function parseMarkets(sv) {
   if (!sv || typeof sv !== "object") return null;
   const raw = (x) => { const t = String(x ?? "").trim(); return t && !/^-+$/.test(t) ? t : ""; };
-  const points = pricePoints;
   const pair = (a, b) => (raw(a) || raw(b) ? { a: raw(a), b: raw(b) } : null);
+  const runner = (back, lay, meta, toPrice) => {
+    const b = raw(back), l = raw(lay);
+    if (!(Number(b) > 0 && Number(l) > 0)) return null;
+    return { ...meta, back_raw: b, lay_raw: l, back: toPrice(b), lay: toPrice(l) };
+  };
+  const match3 = (() => {
+    const draw = runner(sv.rD, sv.rD2, { id: "draw", key: "", abbr: "DRAW", name: "Draw" }, priceDecimal);
+    const fav = runner(sv.rate, sv.rate2, { key: raw(sv.rtKey), abbr: raw(sv.rtShort), name: raw(sv.rt) }, priceDecimal);
+    const other = runner(sv.rT, sv.rT2, { key: raw(sv.rt2Key), abbr: raw(sv.rt2short), name: raw(sv.rt2) }, priceDecimal);
+    if (!draw || !fav || !other) return null;
+    const t1 = raw(sv.t1f) || raw(sv.team1Fkey), favIsHome = t1 ? fav.key === t1 : other.key !== (raw(sv.t2f) || raw(sv.team2Fkey));
+    const home = favIsHome ? fav : other, away = favIsHome ? other : fav;
+    return [
+      { id: "home", key: home.key, abbr: home.abbr, name: home.name, back_raw: home.back_raw, lay_raw: home.lay_raw, back: home.back, lay: home.lay },
+      { id: "draw", key: "", abbr: "DRAW", name: "Draw", back_raw: draw.back_raw, lay_raw: draw.lay_raw, back: draw.back, lay: draw.lay },
+      { id: "away", key: away.key, abbr: away.abbr, name: away.name, back_raw: away.back_raw, lay_raw: away.lay_raw, back: away.back, lay: away.lay },
+    ];
+  })();
   const back = raw(sv.rate), lay = raw(sv.rate2);
   const priced = Number(back) > 0 && Number(lay) > 0;
+  const toPrice = match3 ? priceDecimal : pricePoints;
   const out = {
     fav: priced ? { key: raw(sv.rtKey), abbr: raw(sv.rtShort), name: raw(sv.rt) } : null,
-    match: priced ? { back_raw: back, lay_raw: lay, back: points(back), lay: points(lay) } : null,
+    match: priced ? { back_raw: back, lay_raw: lay, back: toPrice(back), lay: toPrice(lay) } : null,
+    match3,
     session: pair(sv.session, sv.session2), session_overs: raw(sv.session_overs),
     lambi: pair(sv.lambi, sv.lambi2), lambi_overs: raw(sv.lambi_overs),
   };
-  return out.match || out.session || out.lambi ? out : null;
+  return out.match || out.match3 || out.session || out.lambi ? out : null;
 }
 
 /** The match page's own record, however it was brought up to date (score-feed.js). */

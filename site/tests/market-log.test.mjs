@@ -12,10 +12,35 @@ test("the favourite's price is kept raw and as a decimal only for a 1-99 point p
   const m = parseMarkets(SV);
   assert.deepEqual(m.match, { back_raw: "48", lay_raw: "50", back: 1.48, lay: 1.5 });
   assert.deepEqual(m.fav, { key: "19", abbr: "NAM", name: "Namibia" });
+  assert.equal(m.match3, null);
   assert.equal(m.session, null);
   assert.equal(m.lambi, null);
   assert.equal(parseMarkets({ ...SV, rate: "105", rate2: "107" }).match.back, null, "a notation we do not know stays raw, never guessed");
   assert.equal(parseMarkets({ ...SV, rate: "105", rate2: "107" }).match.back_raw, "105");
+});
+
+// a live Test as the page's record gives it: decimal odds on all three runners (not points), fav = team1
+const SV3 = {
+  rate: "20", rate2: "21", rt: "South Africa Women", rtShort: "SA-W", rtKey: "17",
+  rT: "1.74", rT2: "1.75", rt2: "India Women", rt2short: "IND-W", rt2Key: "16",
+  rD: "2.62", rD2: "2.64", t1f: "17", t2f: "16",
+  session: "--", session2: "--", session_overs: "--", lambi: "--", lambi2: "--", lambi_overs: "--",
+};
+
+test("a Test board keeps home / Draw / away as decimal odds (never points)", () => {
+  const m = parseMarkets(SV3);
+  assert.deepEqual(m.match, { back_raw: "20", lay_raw: "21", back: 20, lay: 21 }, "fav pair stays decimal on a 3-way board");
+  assert.deepEqual(m.fav, { key: "17", abbr: "SA-W", name: "South Africa Women" });
+  assert.equal(m.match3.length, 3);
+  assert.deepEqual(m.match3.map((r) => [r.id, r.abbr, r.back, r.lay]), [
+    ["home", "SA-W", 20, 21],
+    ["draw", "DRAW", 2.62, 2.64],
+    ["away", "IND-W", 1.74, 1.75],
+  ]);
+  // favourite is team2: still team1 · Draw · team2
+  const flipped = parseMarkets({ ...SV3, rate: "1.74", rate2: "1.75", rt: "India Women", rtShort: "IND-W", rtKey: "16", rT: "20", rT2: "21", rt2: "South Africa Women", rt2short: "SA-W", rt2Key: "17" });
+  assert.deepEqual(flipped.match3.map((r) => [r.id, r.abbr, r.back]), [["home", "SA-W", 20], ["draw", "DRAW", 2.62], ["away", "IND-W", 1.74]]);
+  assert.equal(parseMarkets({ ...SV3, rD: "--", rD2: "--" }).match3, null, "no draw pair: not a 3-way board");
 });
 
 test("no price, a closed market and a bare record give nothing; a session or run line is read as a pair with its overs", () => {
