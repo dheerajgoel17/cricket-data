@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useState, type ReactNode } from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { Text } from "@/ui/text";
 import { Badge } from "@/ui/badge";
@@ -80,9 +80,9 @@ function PricePair({ back, lay }: { back: string; lay: string }) {
   );
 }
 
-function MarketCol({ label, children, wide, rule }: { label: string; children: React.ReactNode; wide?: boolean; /** Left hairline between equal columns (web divide-x twin). */ rule?: boolean }) {
+function MarketCol({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) {
   return (
-    <View style={[styles.market, wide && styles.marketWide, rule && styles.marketRule]}>
+    <View style={[styles.market, wide && styles.marketWide]}>
       <Text style={styles.marketLabel} numberOfLines={1}>{label}</Text>
       {children}
     </View>
@@ -91,7 +91,7 @@ function MarketCol({ label, children, wide, rule }: { label: string; children: R
 
 /**
  * Native odds board under the scoreboard (job twin of web OddsStrip — not a layout copy).
- * Full-width equal columns (3-way or fav + lines); session / run line on a second row when present. Tall Back/Lay cells for finger targets.
+ * Horizontal scroll when home/Draw/away or fav+lines need more than one thumb-width; tall Back/Lay cells for finger targets.
  */
 export function OddsStrip({ markets }: { markets: any }) {
   if (!markets) return null;
@@ -105,41 +105,48 @@ export function OddsStrip({ markets }: { markets: any }) {
       </View>
     )
     : <PricePair back={offer.back} lay={offer.lay} />);
-  const extraCols: { key: string; label: string; body: React.ReactNode }[] = [];
-  if (session) extraCols.push({ key: "session", label: `Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`, body: offerBody(session) });
-  if (lambi) extraCols.push({ key: "lambi", label: `Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`, body: offerBody(lambi) });
-  if (!m3 && !m && !extraCols.length) return null;
+  const cols: React.ReactNode[] = [];
   if (m3) {
-    return (
-      <View style={styles.boardStack} accessibilityLabel="Match odds and lines on offer">
-        <View style={styles.board}>
-          {m3.map((r: any, i: number) => (
-            <MarketCol key={r.id} label={r.abbr || r.name} rule={i > 0}>
-              <PricePair back={odds(r.back, r.back_raw)} lay={odds(r.lay, r.lay_raw)} />
-            </MarketCol>
-          ))}
-        </View>
-        {extraCols.length ? (
-          <View style={[styles.board, styles.boardExtras]}>
-            {extraCols.map((c, i) => <MarketCol key={c.key} label={c.label} rule={i > 0}>{c.body}</MarketCol>)}
-          </View>
-        ) : null}
-      </View>
+    for (const r of m3) {
+      cols.push(
+        <MarketCol key={r.id} label={r.abbr || r.name}>
+          <PricePair back={odds(r.back, r.back_raw)} lay={odds(r.lay, r.lay_raw)} />
+        </MarketCol>,
+      );
+    }
+  } else if (m) {
+    cols.push(
+      <MarketCol key="fav" label={markets.fav?.abbr || markets.fav?.name || "Fav"} wide>
+        <PricePair back={odds(m.back, m.back_raw)} lay={odds(m.lay, m.lay_raw)} />
+      </MarketCol>,
     );
   }
+  if (session) {
+    cols.push(
+      <MarketCol key="session" label={`Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`}>
+        {offerBody(session)}
+      </MarketCol>,
+    );
+  }
+  if (lambi) {
+    cols.push(
+      <MarketCol key="lambi" label={`Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`}>
+        {offerBody(lambi)}
+      </MarketCol>,
+    );
+  }
+  if (!cols.length) return null;
   return (
-    <View style={styles.boardStack} accessibilityLabel="Match odds and lines on offer">
-      <View style={styles.board}>
-        {m ? (
-          <MarketCol key="fav" label={markets.fav?.abbr || markets.fav?.name || "Fav"} wide>
-            <PricePair back={odds(m.back, m.back_raw)} lay={odds(m.lay, m.lay_raw)} />
-          </MarketCol>
-        ) : null}
-        {extraCols.map((c, i) => (
-          <MarketCol key={c.key} label={c.label} rule={!!m || i > 0}>{c.body}</MarketCol>
-        ))}
-      </View>
-    </View>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      bounces={Platform.OS === "ios"}
+      overScrollMode="never"
+      contentContainerStyle={styles.board}
+      accessibilityLabel="Match odds and lines on offer"
+    >
+      {cols}
+    </ScrollView>
   );
 }
 
@@ -232,12 +239,9 @@ const TILE_MIN = Platform.select({ ios: 52, android: 48, default: 48 })!;
 const styles = StyleSheet.create({
   panel: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
   graphRule: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
-  boardStack: { gap: 0 },
-  board: { flexDirection: "row", alignItems: "stretch", width: "100%", paddingHorizontal: space.gutter, paddingVertical: space.tight },
-  boardExtras: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
-  market: { flex: 1, minWidth: 0, gap: space.tight, paddingHorizontal: space.snug },
-  marketWide: { flex: 1.2 },
-  marketRule: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: color.hairline },
+  board: { flexDirection: "row", alignItems: "stretch", gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.tight },
+  market: { width: 118, gap: space.tight },
+  marketWide: { width: 132 },
   marketLabel: { ...cap, color: color["muted-foreground"], textAlign: "center" },
   pair: { flexDirection: "row", gap: space.hair },
   price: {

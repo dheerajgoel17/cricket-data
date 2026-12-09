@@ -69,18 +69,16 @@ function Half({ name, score, colour, mirror, live, pending, yet, role }: { name:
   );
 }
 
-/**
- * Match status only (LIVE / Stumps / Final …) — top of the fixture header above the colour band.
- * Series · format · gender stay in `PageHeader` subtitle; do not repeat them here.
- */
+/** Series · format on the left, the match status on the right (LIVE red caption with the on-air dot, session amber, Final / Started muted): top of the fixture header, above the colour band. */
 export function MatchInfoRow({ item }: { item: RailItem }) {
   const now = useNow(1000);
-  const m = cardModel(item, now);
+  const f = item.fixture, m = cardModel(item, now);
   const livePulse = m.live && !m.session;
   const badge = m.session || (m.live ? "LIVE" : m.final ? "Final" : m.delayed ? "Delayed" : m.started ? "Started" : "Upcoming");
   const tone = livePulse ? "live" as const : m.session ? "session" as const : "muted" as const;
   return (
     <View style={styles.infoRow} accessibilityRole="header">
+      <Text style={styles.infoText} numberOfLines={1}><Text style={styles.infoSeries}>{seriesName(f)}</Text> · {f.fmt || "T20"} · {f.gender === "female" ? "Women" : "Men"}</Text>
       <StatusLabel tone={tone} surface="soft">{badge}</StatusLabel>
     </View>
   );
@@ -183,7 +181,9 @@ const styles = StyleSheet.create({
   yet: { ...type.callout, ...w.label, color: tint.white(0.75) },
   rr: { ...type.footnote, ...w.label, color: tint.white(0.7), fontVariant: ["tabular-nums"], minHeight: 16 },
   pending: { width: 64, height: 28, borderRadius: radius.sm, backgroundColor: tint.white(0.15) },
-  infoRow: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug, backgroundColor: color.background, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.hairline },
+  infoRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug, backgroundColor: color.background, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.hairline },
+  infoText: { ...type.footnote, color: color["muted-foreground"], flexShrink: 1 },
+  infoSeries: { ...type.footnote, ...w.label, color: tint.white(0.8) },
   whenRow: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: space.snug },
   whenDay: { ...type.callout, color: color["muted-foreground"] },
   clock: { ...numLg, fontSize: fs.figure, letterSpacing: -0.44, lineHeight: 26, color: color.foreground },

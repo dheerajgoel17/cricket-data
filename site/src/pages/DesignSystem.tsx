@@ -667,7 +667,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MatchScoreboard"
-          description="Fixture header: MatchInfoRow status only on canvas (LIVE / session — series · format stay in page chrome) · split halves (cropped crest, score, run rate; bat mark) · live strip below (bowler O-R-W + ongoing over | batters). Desktop shows large (64 px) player photos in the team kit with the name above the score, with the shared helmet fallback."
+          description="Fixture header: MatchInfoRow on top on canvas background (series · format, LIVE / session status) · split halves (cropped crest, score, run rate; bat mark) · live strip below (bowler O-R-W + ongoing over | batters). Desktop shows large (64 px) player photos in the team kit with the name above the score, with the shared helmet fallback."
           source="components/app/match-scoreboard.tsx · live-board.tsx"
           canvasClassName="items-stretch bg-background"
         >
@@ -676,7 +676,7 @@ export function DesignSystemPage() {
               a={{ name: "India", ix: -1, score: { display: "210/5", runs: 210, wkts: 5, overs: 20 } }}
               b={{ name: "Australia", ix: -1, score: { display: "48/2", runs: 48, wkts: 2, overs: 5.4 } }}
               live
-              info={<MatchInfoRow badge="LIVE" livePulse />}
+              info={<MatchInfoRow badge="LIVE" livePulse series="ICC T20 World Cup" meta={<>T20 · Men</>} />}
               strip={<LiveBoard
                 order={["India", "Australia"]}
                 match={{

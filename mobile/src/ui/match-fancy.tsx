@@ -258,8 +258,9 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
     <View style={mode === "detail" ? styles.root : undefined}>
       {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
         <View style={[filterBar.row, styles.bleed]}>
-          <Segmented fit label="Line phase" items={phaseItems} value={linePhase} onChange={(v) => setLinePhaseAsked(v as LinePhase)} height={32} />
-          <View style={filterBar.chips} />
+          <View style={filterBar.chips}>
+            <Segmented label="Line phase" items={phaseItems} value={linePhase} onChange={(v) => setLinePhaseAsked(v as LinePhase)} height={32} />
+          </View>
           <FilterButton label={`L${win}`} count={activeN} onPress={() => setFiltersOpen(true)} />
         </View>
       ) : (

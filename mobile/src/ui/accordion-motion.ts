@@ -7,5 +7,5 @@ export const clamp01 = (p: number) => { "worklet"; return p < 0 ? 0 : p > 1 ? 1 
 export const bodyHeight = (progress: number, measured: number) => { "worklet"; return measured * clamp01(progress); };
 /** Body opacity: the content fades in over the first half of the opening so it is never seen squeezed. */
 export const bodyOpacity = (progress: number) => { "worklet"; return clamp01(progress * 2); };
-/** Chevron angle in degrees: 90° (down) when shut, −90° (up) when open — same turn as `TurnChevron`. Springs may overshoot. */
-export const chevronDeg = (progress: number) => { "worklet"; return 90 - progress * 180; };
+/** Chevron angle in degrees (it springs, so it may overshoot slightly, which is the point). */
+export const chevronDeg = (progress: number, to = 90) => { "worklet"; return progress * to; };
