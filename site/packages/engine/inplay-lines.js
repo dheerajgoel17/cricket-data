@@ -257,7 +257,7 @@ export function parseInplayFeed(doc) {
 }
 
 const splitMatch = (s) => String(s || "").split(/\s+vs\.?\s+/i);
-const heldOf = (l) => (l.held ? { held: true } : {});
+const heldOf = (l) => (l.held ? { held: true, ...(l.heldAt ? { heldAt: l.heldAt } : {}) } : {});
 const flat = (v) => String(v || "").toLowerCase().replace(/\s+/g, " ").trim();
 const pairOf = (a, b) => [teamKey(a), teamKey(b)].filter(Boolean).sort().join("|");
 const matchPair = (e) => (e.home ? pairOf(e.home, e.away) : pairOf(...splitMatch(e.match)));
@@ -390,9 +390,9 @@ function onePerBatter(rows) {
 }
 
 /**
- * The lines data (`{ lines, fancy }`, what the tables read) with live player runs folded in alongside pre-match runs. Pre-match team totals and milestone rungs retain their existing quotes:
+ * The lines data (`{ lines, fancy }`, what the tables read) with live player runs and team totals folded in alongside pre-match rows (two rows when both exist; tables then split Pre-match / In-play):
  * - a batter's innings-runs line becomes a `lines` entry (`live: true`, `opened` from `first` via `stampFirst`);
- * - a side's innings-total with no pre-match `team_total_runs` for that side and innings becomes a `fancy` entry (`live: true`);
+ * - a side's innings-total becomes a `fancy` entry (`live: true`) beside any pre-match `team_total_runs` for that side and innings;
  * - a milestone at a rung with no pre-match line at that rung becomes a props row; a rung that was priced stays pre-match only;
  * - every other line (over / under or pick, `shownLive`), and a batter who cannot be linked, goes to `live`: `[{ home, away, start_utc, fmt, markets }]`, shown as live rows.
  * `resolve(name, [home, away])` links a book's player name to `{ pid, name, team }` (or null). A Test's "Innings Runs" is the batter's current innings: `innOf(team, [home, away])` is 1 or 2. `soFarOf` / `teamRunsOf` are kept for callers but no longer gate what is shown. A match the books never priced before it started takes its fixture from `fixtures`. Returns `doc` itself when there is nothing live.
@@ -454,8 +454,6 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
         putProp({ ...l, kind: "ou", market: l.player + " innings runs" }, l.player, "runs");
       } else if (l.kind === "team_runs") {
         const team = [refHome, refAway].find((t) => sameTeam(t, l.team)) || l.team;
-        const pre = fancy.filter((x) => pairOf(x) === pair && x.key === "team_total_runs" && teamKey(x.team) === teamKey(team) && (x.inn || 1) === l.inn && !x.live);
-        if (pre.length) continue; // side total was priced before the start: pre-match row only
         const opened = l.first != null ? { line: l.first } : null;
         addFancy.push({ match: label, home: refHome, away: refAway, start_utc: ref.start_utc, fmt: ref.fmt, competition: ref.competition, key: "team_total_runs", scope: "team", team, inn: l.inn, line: l.line, over: l.over, under: l.under, source: l.book || FEED_BOOK, kind: "bookmaker", live: true, ...heldOf(l), ...(opened ? { opened: opened.line } : {}) });
       } else if (l.kind === "pick" && milestoneRows(l).length) {
@@ -528,6 +526,78 @@ export function inPlayFirst(rows) {
   const live = [], rest = [];
   for (const r of rows || []) (r?.live ? live : rest).push(r);
   return live.concat(rest);
+}
+
+/** How long a held (Suspended) live row stays on the In-play tab before tables drop it. Snapshot `HOLD_MS` is longer for archive/trail only. */
+export const UI_HOLD_MS = 10 * 60e3;
+
+const heldAgeMs = (heldAt, now) => {
+  const t = Date.parse(heldAt);
+  return Number.isFinite(t) ? now - t : 0;
+};
+
+export const propLiveBooks = (l) => (l?.books || []).filter((b) => b.live);
+export const propIsLive = (l) => propLiveBooks(l).length > 0;
+export const propIsHeld = (l) => { const live = propLiveBooks(l); return live.length > 0 && live.every((b) => b.held); };
+/** Opening live line (`stampFirst` / book `opened`); null when unknown. */
+export const propOpened = (l) => { const o = propLiveBooks(l).find((b) => b.opened != null)?.opened; return Number.isFinite(o) ? o : null; };
+export const propHeldAt = (l) => propLiveBooks(l).map((b) => b.heldAt).filter(Boolean).sort().at(-1) || null;
+
+export const samePropMarket = (a, b) => !!(a?.pid && a.pid === b?.pid && a.stat === b.stat && lineScope(a) === lineScope(b) && matchPair(a) === matchPair(b));
+/** Live prop that also has a frozen pre-match row for the same batter/stat/innings/match. */
+export const isDualLiveProp = (lines, liveLine) => (lines || []).some((p) => samePropMarket(p, liveLine) && !propIsLive(p));
+
+export const sameFancyMarket = (a, b) => !!(a?.key && a.key === b?.key && (a.inn || 0) === (b.inn || 0) && teamKey(a.team || "") === teamKey(b.team || "") && matchPair(a) === matchPair(b));
+export const isDualLiveFancy = (fancy, liveRow) => (fancy || []).some((f) => !f.live && sameFancyMarket(f, liveRow));
+
+/**
+ * Whether a live row stays on the In-play tab.
+ * Dual (pre-match exists): drop on out/final/void, or held ≥ UI_HOLD_MS.
+ * Solo (live-only): keep through out/final so the table can grade vs opened; drop only when still open and held ≥ UI_HOLD_MS.
+ */
+export function keepLiveRow({ dual, state, held, heldAt, now = Date.now() }) {
+  const aged = held ? heldAgeMs(heldAt, now) : null;
+  if (dual) {
+    if (state === "out" || state === "final" || state === "void") return false;
+    if (held && aged != null && aged >= UI_HOLD_MS) return false;
+    return true;
+  }
+  if (state === "void") return false;
+  if (held && (state === "live" || state == null) && aged != null && aged >= UI_HOLD_MS) return false;
+  return true;
+}
+
+/**
+ * Tables' view of a merged lines doc: drop live prop/fancy rows that fail `keepLiveRow`. Pre-match rows unchanged.
+ * `propState(line)` / `fancyState(row)` return `{ state }` from standing (or null).
+ */
+export function filterLiveForTables(doc, propState = null, fancyState = null, now = Date.now()) {
+  if (!doc) return doc;
+  const lines = (doc.lines || []).filter((l) => {
+    if (!propIsLive(l)) return true;
+    const st = propState?.(l);
+    return keepLiveRow({ dual: isDualLiveProp(doc.lines, l), state: st?.state ?? null, held: propIsHeld(l), heldAt: propHeldAt(l), now });
+  });
+  const fancy = (doc.fancy || []).filter((f) => {
+    if (!f.live) return true;
+    const st = fancyState?.(f);
+    return keepLiveRow({ dual: isDualLiveFancy(doc.fancy, f), state: st?.state ?? null, held: !!f.held, heldAt: f.heldAt || null, now });
+  });
+  return lines === doc.lines && fancy === doc.fancy ? doc : { ...doc, lines, fancy };
+}
+
+/** Split scored prop rows into pre-match vs in-play (after filterLiveForTables). */
+export function partitionPropRows(rows) {
+  const inplay = [], pre = [];
+  for (const r of rows || []) (r.quotes?.some((q) => q.live) ? inplay : pre).push(r);
+  return { inplay, pre };
+}
+
+/** Split fancy overview rows the same way (`r.live`). */
+export function partitionFancyRows(rows) {
+  const inplay = [], pre = [];
+  for (const r of rows || []) (r.live ? inplay : pre).push(r);
+  return { inplay, pre };
 }
 
 /** The other live markets (over / under lines and picks) of a fixture, from `liveMerge`'s `doc.live`: the list for the two sides, either way round; [] when there are none. */

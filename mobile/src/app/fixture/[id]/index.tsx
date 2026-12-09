@@ -56,6 +56,8 @@ import { PageHeader, RoundButton } from "@/ui/page-header";
 import { FilterSection, FilterSheet } from "@/ui/sheet";
 import { PropRow } from "@/ui/prop-row";
 import { abbr } from "@site/lib/format";
+import { LINE_PHASES, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
+import { partitionPropRows } from "@cricket/engine/inplay-lines.js";
 import { color, font, radius, space, type, rhythm, t, icon } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 
@@ -99,7 +101,7 @@ export default function FixturePage() {
   const stat = statKeys.includes(filters.stat) ? filters.stat : "all";
   const propTeams = useMemo(() => options(here, "team", scope?.teams), [here, scope]);
   const active = activeFilters(filters);
-  const shown = useMemo(() => {
+  const ordered = useMemo(() => {
     const { win } = filters;
     const scored = here
       .filter((r) => (stat === "all" || r.stat === stat) && enoughHistory(r, win))
@@ -108,6 +110,12 @@ export default function FixturePage() {
     const place = scorecardRank(item?.live);
     return order(narrow(scored, filters, scope?.teams), filters, place ? (r: any) => place(r.name) : null);
   }, [here, stat, filters, matchOf, outOf, item?.live, scope]);
+  const propParts = useMemo(() => partitionPropRows(ordered), [ordered]);
+  const hasInplayProps = propParts.inplay.length > 0;
+  const [linePhase, setLinePhase] = useState<LinePhase>("inplay");
+  const propPhase = pickLinePhase(hasInplayProps, linePhase);
+  const shown = propPhase === "inplay" ? propParts.inplay : propParts.pre;
+  const phaseItems = (hasInplayProps ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
 
   const matchesReady = stats.matchesReady;
   const [gStat, setGStat] = useState("sixes"), [gLine, setGLine] = useState(0.5), [games, setGames] = useState(10), [hit, setHit] = useState(0.6);
@@ -157,13 +165,14 @@ export default function FixturePage() {
                     order={[f.a, f.b]}
                     limitBalls={INNINGS_BALLS[f.fmt || ""]}
                     header={<MatchHeader bare item={item} onGround={store && fixtureHasGround(store, f?.venue) ? () => push(groundPath(f.id)) : undefined} />}
-                    info={<><MatchInfoRow item={item} /><MarketPanel fx={f} match={item.live} /></>}
+                    info={<MatchInfoRow item={item} />}
+                    markets={<MarketPanel fx={f} match={item.live} />}
                   />
                 </View>
               ) : (
                 <Animated.View entering={enter(0)} style={styles.scoreShell}>
-                  <MatchHeader bare item={item} onGround={store && fixtureHasGround(store, f?.venue) ? () => push(groundPath(f.id)) : undefined} />
                   <MatchInfoRow item={item} />
+                  <MatchHeader bare item={item} onGround={store && fixtureHasGround(store, f?.venue) ? () => push(groundPath(f.id)) : undefined} />
                   <MarketPanel fx={f} match={item.live} />
                   {bodyReady ? <MatchAccordions match={item.live} teams={known} limitBalls={INNINGS_BALLS[f.fmt || ""]} /> : null}
                 </Animated.View>
@@ -190,19 +199,20 @@ export default function FixturePage() {
                       <Press accessibilityRole="button" onPress={() => setFilters((s) => ({ ...s, win: DEFAULTS.win, sort: DEFAULTS.sort, team: DEFAULTS.team }))}><Text style={filterBar.clear}>Clear all</Text></Press>
                     </HScroll>
                   ) : null}
-                  {isLoading && !shown.length ? (
+                  {ordered.length ? <Chips sub items={phaseItems} value={propPhase} onChange={(v) => setLinePhase(v as LinePhase)} /> : null}
+                  {isLoading && !ordered.length ? (
                     <Working label="Scoring this match's lines…" rows={4} caption />
                   ) : error && !here.length ? (
                     <View style={styles.pad}><EmptyState title="Could not score lines" body="Go back and try again." /></View>
                   ) : shown.length ? (
                     <View>
-                      {shown.map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} />)}
+                      {shown.map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} linePhase={propPhase} />)}
                       {scoring ? <Working label="Scoring more lines…" caption /> : null}
                     </View>
                   ) : scoring ? (
                     <Working label="Scoring this match's lines…" caption />
                   ) : (
-                    <View style={styles.pad}><EmptyState title={active.length || stat !== "all" ? "No props match these filters" : here.length ? "Not enough history" : "No props yet"} body={active.length || stat !== "all" ? "Change a filter to see more props." : here.length ? "Try a different hit-rate window." : "No player props are priced for this match yet."} /></View>
+                    <View style={styles.pad}><EmptyState title={propPhase === "inplay" ? "No in-play lines" : active.length || stat !== "all" ? "No props match these filters" : here.length ? "Not enough history" : "No props yet"} body={propPhase === "inplay" ? "Switch to Pre-match for frozen lines, or wait for live prices." : active.length || stat !== "all" ? "Change a filter to see more props." : here.length ? "Try a different hit-rate window." : "No player props are priced for this match yet."} /></View>
                   )}
                 </>
               ) : tab === "fancy" ? (

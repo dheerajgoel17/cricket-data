@@ -16,11 +16,12 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fancyByLine, fancyFor, fancyHeadline } from "@cricket/engine/lines.js";
 import { askedSessionChip, BAT_FIRST_TAG, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, buildOverview, fancyFm, fancySample, firstInnsMs, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
-import { fancyStanding } from "@cricket/engine/live.js";
+import { displayStanding, fancyStanding } from "@cricket/engine/live.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { fancyShareText } from "@cricket/engine/share-text.js";
 import { FORMATS, isMultiDay } from "@cricket/engine/util.js";
 import { abbr, odds, pc } from "@site/lib/format";
+import { LINE_PHASES, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
 import { shareFixtureUrl } from "@site/lib/share";
 import { SITE_URL } from "@/lib/config";
 import { fxInfoOf } from "@/lib/fancy";
@@ -35,7 +36,7 @@ import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { BookList, OverviewRow } from "@/ui/fancy-row";
 import { LiveMarketRow } from "@/ui/live-market-row";
 import { TeamSpot } from "@/ui/live-spot";
-import { inPlayFirst, liveMarketTitle, liveRows, marketId, sessionId, totalId } from "@cricket/engine/inplay-lines.js";
+import { isDualLiveFancy, liveMarketTitle, liveRows, marketId, partitionFancyRows, sessionId, totalId } from "@cricket/engine/inplay-lines.js";
 import { LineTrail } from "@/ui/market-panel";
 import { LineStepper } from "@/ui/line-stepper";
 import { Working } from "@/ui/motion";
@@ -68,6 +69,7 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [graph, setGraph] = useState(""); // the in-play market with no page whose line history is open
   const [draftWin, setDraftWin] = useState(win), [draftHere, setDraftHere] = useState(here);
+  const [linePhaseAsked, setLinePhaseAsked] = useState<LinePhase>("inplay");
   const fxInfo = useMemo(() => fxInfoOf(fx), [fx]);
   const fmtIdx = FORMATS.indexOf(fmt);
   const gender = fx.gender === "female" ? 1 : 0;
@@ -130,11 +132,17 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
     if (!hist) return [] as any[];
     const ground = venueIdx.length ? hereMatches(10) : undefined;
     const inns = scope < 0 ? [0] : (FANCY_INNS as number[]);
+    const fancyDoc = doc?.fancy || [];
     return inns.flatMap((n) => (buildOverview as any)({ store, doc, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : TEAM_KEYS, label: marketLabel, ground, inn: n }))
-      .map((r: any) => ({ ...r, venue: fx.venue, standing: fancyStanding(liveMatch, r) }))
+      .map((r: any) => {
+        const dual = !!r.live && isDualLiveFancy(fancyDoc, r);
+        const settleLine = r.live && !dual && r.opened != null ? r.opened : r.line;
+        const raw = fancyStanding(liveMatch, { ...r, line: settleLine }) as Standing | null;
+        return { ...r, venue: fx.venue, standing: displayStanding(raw, !!r.live, { dual }) };
+      })
       .sort((x: any, y: any) => (y.edge ?? -9) - (x.edge ?? -9));
   }, [doc, ms, fxInfo, team, scope, hist, store, liveMatch, venueIdx, fx.venue]); // eslint-disable-line react-hooks/exhaustive-deps
-  const listRows = useMemo(() => inPlayFirst(overview), [overview]); // the toss has its own tab (ui/toss.tsx)
+  const listRows = overview; // phase tabs split live vs pre; toss has its own tab (ui/toss.tsx)
 
   const liveList = useMemo(() => (mode === "list" ? (liveRows as (d: any, f: any) => any[])(doc, { a: fx.a, b: fx.b }) : []), [doc, fx.a, fx.b, mode]);
   // same Edge + L10 as scored fancy: overs tape vs the live OU line
@@ -152,6 +160,12 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
     () => liveScored.filter(({ m, r }) => liveOnScope(m.market, [fx.a, fx.b], scope < 0 ? null : team?.[0] ?? null, r?.team)),
     [liveScored, scope, team, fx.a, fx.b],
   );
+  const fancyParts = useMemo(() => partitionFancyRows(listRows), [listRows]);
+  const hasInplay = shownLive.length > 0 || fancyParts.inplay.length > 0;
+  const linePhase = pickLinePhase(hasInplay, linePhaseAsked);
+  const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
+  const phaseLive = linePhase === "inplay" ? shownLive : [];
+  const phaseList = linePhase === "inplay" ? fancyParts.inplay : fancyParts.pre;
 
   const book = useMemo(() => (fancyByLine(bookedNow) as { line: number; over: number | null; under: number | null; books: { over: number | null; under: number | null; source: string }[] }[]), [bookedNow]);
   const base = useMemo(() => (!hist || !key || key === "top_batter" ? null : run(key)), [hist, store, scoredMs, key, scope, inn]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -254,6 +268,9 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
           <Press onPress={() => { setWin(10); setHere(false); setMl(undefined); }} accessibilityRole="button"><Text style={filterBar.clear}>Clear all</Text></Press>
         </HScroll>
       ) : null}
+      {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
+        <Chips sub items={phaseItems} value={linePhase} onChange={(v) => setLinePhaseAsked(v as LinePhase)} />
+      ) : null}
       <FilterSheet
         visible={filtersOpen}
         onClose={() => setFiltersOpen(false)}
@@ -279,23 +296,26 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
         <EmptyState title="No bookmaker lines" body="No priced fancy markets for this scope yet." />
       ) : null}
       {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
+        !phaseLive.length && !phaseList.length ? (
+          <EmptyState title={linePhase === "inplay" ? "No in-play lines" : "No pre-match lines"} body={linePhase === "inplay" ? "Switch to Pre-match for frozen lines, or wait for live prices." : "Switch to In-play for live quotes."} />
+        ) : (
         <View style={styles.bleed}>
-          {/* the in-play lines come first (docs/SITE.md, "In-play lines first"): scored in-play rows, then the in-play-only markets, then the pre-match rows */}
-          {shownLive.map(({ m, r }, i) => {
+          {phaseLive.map(({ m, r }, i) => {
             const id: string = marketId(m, [fx.a, fx.b]);
             return (
               <View key={`live-${id}`}>
-                <LiveMarketRow m={m} scored={r} sides={[fx.a, fx.b]} teams={teams} test={isMultiDay(fx.fmt)} onOpen={openRow} onGraph={m.kind === "ou" ? () => setGraph((g) => (g === id ? "" : id)) : undefined} separated={i > 0} />
+                <LiveMarketRow m={m} scored={r} sides={[fx.a, fx.b]} teams={teams} test={isMultiDay(fx.fmt)} linePhase={linePhase} onOpen={openRow} onGraph={m.kind === "ou" ? () => setGraph((g) => (g === id ? "" : id)) : undefined} separated={i > 0} />
                 {graph === id ? <LineTrail {...trailAt} pick={{ id }} title={liveMarketTitle(m.market, [fx.a, fx.b])} style={styles.graph} /> : null}
               </View>
             );
           })}
-          {listRows.map((r: any, i: number) => (
+          {phaseList.map((r: any, i: number) => (
             <Reflow key={r.id || fancyFm(r.key, r.inn || 0)}>
-              <OverviewRow separated={i > 0 || shownLive.length > 0} r={r} onOpen={() => openMarket(fancyFm(r.key, r.inn || 0))} extra={r.live && r.key === "team_total_runs" ? <TeamSpot r={r} fx={fx} teams={teams} /> : undefined} />
+              <OverviewRow separated={i > 0 || phaseLive.length > 0} r={r} linePhase={linePhase} onOpen={() => openMarket(fancyFm(r.key, r.inn || 0))} extra={r.live && r.key === "team_total_runs" ? <TeamSpot r={r} fx={fx} teams={teams} /> : undefined} />
             </Reflow>
           ))}
         </View>
+        )
       ) : null}
 
       {mode === "detail" ? <View style={{ gap: space.snug }}>

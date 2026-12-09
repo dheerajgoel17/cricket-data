@@ -15,6 +15,26 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-09 — Pre-match / In-play line phase tabs
+- **Path:** `site/src/lib/line-phase.ts`; `hot-props.tsx` / `match-fancy.tsx` / `fancy-lines.tsx`; mobile fixture Props, Match Fancy, `prop-row` / `fancy-row`; engine `keepLiveRow` / `filterLiveForTables` / `displayStanding`; DesignSystem PillGroup — sub
+- **Change:** Fixture Props + Match Fancy (and home when a match chip is selected) split Pre-match vs In-play with existing PillGroup/Chips sub. In-play tab hides In play line badge (Suspended stays). Dual live is price-only; live-only grades vs `opened`. Tables drop dual on out/final or held ≥ 10 m (`UI_HOLD_MS`).
+- **Callers:** fixture Props / Match Fancy web+app; `/props` when a match chip is on; Home all-match list filters to one phase.
+
+### 2026-12-09 — MatchInfoRow: top of fixture header (above colour band)
+- **Path:** `site/src/components/app/match-scoreboard.tsx` (`info` slot), `site/src/pages/Fixtures.tsx`, `mobile/src/ui/live-board.tsx` (`ScorecardCard`), `mobile/src/ui/match-header.tsx`, DesignSystem catalogue
+- **Change:** Series · format · status row sits at the top of the header, above the colour score band, on canvas `background` (not card) so it reads apart from the band / live strip; OddsStrip stays below the strip.
+- **Callers:** fixture header (site + app).
+
+### 2026-12-09 — MarketPanel: odds graphs in accordion (scorecard twin)
+- **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`
+- **Change:** OddsStrip stays open; match-odds and session/run-line graphs sit behind “Odds movement” / “Hide odds movement” (same Accordion pattern as Full scorecard).
+- **Callers:** fixture MarketPanel (site and app).
+
+### 2026-12-09 — MoveChart: edge-to-edge plot (no inset card)
+- **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`
+- **Change:** fixture movement graphs drop the rounded ring card; `LinePlot` is full bleed of the MarketPanel section; title/chips stay gutter-padded.
+- **Callers:** fixture MarketPanel OddsGraph / session graphs (site and app).
+
 ### 2026-12-09 — App OddsStrip: native board (not a web layout copy)
 - **Path:** `mobile/src/ui/market-panel.tsx`
 - **Change:** app OddsStrip is a horizontal-scroll native board — fixed-width market columns, thumb-tall Back/Lay cells (`tint` + `radius.sm`, Platform min heights), pending Badge for Suspended. Same job as web; not a flex/grid port.

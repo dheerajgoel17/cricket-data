@@ -1565,3 +1565,13 @@ test("the favourite is named as the published match names that side, whatever th
   assert.equal(place({ rt: "Dolphins", rtShort: "DOL" }), "Dolphins");
   assert.equal(place({ rt: "Paarl Side", rtShort: "PRL" }), "Boland Rocks", "the side left once the other is matched");
 });
+
+import { displayStanding } from "@cricket/engine/live.js";
+
+test("displayStanding: dual live strips Cleared/Missed; solo keeps verdict", () => {
+  const cleared = { v: 40, state: "out", verdict: "cleared" };
+  assert.deepEqual(displayStanding(cleared, true, { dual: true }), { v: 40, state: "out", verdict: null });
+  assert.deepEqual(displayStanding(cleared, true, { dual: false }), cleared);
+  assert.deepEqual(displayStanding(cleared, false, { dual: true }), cleared);
+  assert.equal(displayStanding(null, true, { dual: true }), null);
+});

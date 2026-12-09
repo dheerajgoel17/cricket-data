@@ -25,16 +25,19 @@ import { ResultStamp, sideStamp } from "@/ui/result-stamp";
 import { TeamBadge } from "@/ui/team-badge";
 import { InPlayBadge } from "@/ui/live-bits";
 import type { Standing } from "@/ui/tick";
+import type { LinePhase } from "@site/lib/line-phase";
 import { color, control, figure, font, space, type, t, d, w } from "@/ui/tokens";
 
 /**
  * Compact PropLines twin (native has no dense table): avatar · name · O/U sideLetter + price · Edge · MiniBars.
- * Not in XI / Score unavailable replace MiniBars. Match Live stays on fixtures; In play line = in-play line/odds.
+ * Not in XI / Score unavailable replace MiniBars. Match Live stays on fixtures; In play line = in-play line/odds (hidden on In-play tab except Suspended).
  */
-function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soFar: Standing | null; out: boolean; bars?: boolean }) {
+function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: number; soFar: Standing | null; out: boolean; bars?: boolean; linePhase?: LinePhase }) {
   const label = rowStatLabel(r.stat, propStatLabel(r.stat));
   const binary = r.stat === "caught";
   const inPlay = !out && r.quotes.some((q: Quote) => q.live);
+  const held = isHeld(r.quotes);
+  const showInPlayBadge = inPlay && (linePhase === "inplay" ? held : linePhase !== "pre");
   const under = r.side === "under";
   const sideLetter = propSideLabel(r.stat, under);
   const price = under ? r.under : r.over;
@@ -64,7 +67,7 @@ function PropRowView({ r, i, soFar, out, bars = true }: { r: Row; i: number; soF
           <View style={styles.titleRow}>
             <Text style={styles.name} numberOfLines={1}>{r.name}</Text>
             {r.team ? <TeamBadge name={r.team} size={18} /> : null}
-            {inPlay ? <InPlayBadge held={isHeld(r.quotes)} /> : null}
+            {showInPlayBadge ? <InPlayBadge held={held} /> : null}
           </View>
           {!out ? (
             <View style={styles.priceRow}>
@@ -151,4 +154,4 @@ const styles = StyleSheet.create({
 
 type PropRowProps = Parameters<typeof PropRowView>[0];
 /** Re-rendered only when its row, place, or the live standing on it changed. */
-export const PropRow = memo(PropRowView, (a: PropRowProps, b: PropRowProps) => a.r === b.r && a.i === b.i && a.out === b.out && a.bars === b.bars && JSON.stringify(a.soFar) === JSON.stringify(b.soFar));
+export const PropRow = memo(PropRowView, (a: PropRowProps, b: PropRowProps) => a.r === b.r && a.i === b.i && a.out === b.out && a.bars === b.bars && a.linePhase === b.linePhase && JSON.stringify(a.soFar) === JSON.stringify(b.soFar));

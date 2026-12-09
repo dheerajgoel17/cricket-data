@@ -69,7 +69,7 @@ function Half({ name, score, colour, mirror, live, pending, yet, role }: { name:
   );
 }
 
-/** Series · format on the left, the match status on the right (LIVE red caption with the on-air dot, session amber, Final / Started muted): the first row of the card under the live strip. */
+/** Series · format on the left, the match status on the right (LIVE red caption with the on-air dot, session amber, Final / Started muted): top of the fixture header, above the colour band. */
 export function MatchInfoRow({ item }: { item: RailItem }) {
   const now = useNow(1000);
   const f = item.fixture, m = cardModel(item, now);
@@ -86,7 +86,7 @@ export function MatchInfoRow({ item }: { item: RailItem }) {
 
 /**
  * Fixture header (site MatchScoreboard): the split band flush at the top, then the not-yet-live details (start, countdown, status, ground).
- * `bare`: inside the fixture flush `scoreShell` — the band is full bleed and the series line is `MatchInfoRow` under the strip; Fancy detail keeps the series line on top and a rounded band.
+ * `bare`: inside the fixture flush `scoreShell` — the band is full bleed; `MatchInfoRow` sits above it at the top of the shell. Fancy detail keeps the series line on top and a rounded band.
  */
 export function MatchHeader({ item, onShare, onGround, bare }: { item: RailItem; onShare?: () => void; onGround?: () => void; bare?: boolean }) {
   const now = useNow(1000);
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   yet: { ...type.callout, ...w.label, color: tint.white(0.75) },
   rr: { ...type.footnote, ...w.label, color: tint.white(0.7), fontVariant: ["tabular-nums"], minHeight: 16 },
   pending: { width: 64, height: 28, borderRadius: radius.sm, backgroundColor: tint.white(0.15) },
-  infoRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug },
+  infoRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug, backgroundColor: color.background, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.hairline },
   infoText: { ...type.footnote, color: color["muted-foreground"], flexShrink: 1 },
   infoSeries: { ...type.footnote, ...w.label, color: tint.white(0.8) },
   whenRow: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: space.snug },

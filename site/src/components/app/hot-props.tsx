@@ -8,8 +8,10 @@ import { ChartBarIcon, ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/rea
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
-import { LIVE_TTL_MS, liveForFixture, lineNotIn, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
+import { LIVE_TTL_MS, displayStanding, liveForFixture, lineNotIn, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
 import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { isDualLiveProp, partitionPropRows, propOpened, savedPropMarkets } from "@cricket/engine/inplay-lines.js";
+import { LINE_PHASES, pickLinePhase, type LinePhase } from "@/lib/line-phase";
 import { Tick } from "./tick";
 import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture, scopeTag } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
@@ -47,7 +49,6 @@ import { ActiveChip } from "./chip";
 import { ScreenerFilters } from "./screener-filters";
 import { PropStar } from "./star";
 import { resolveBookPlayer } from "@/lib/book-player";
-import { savedPropMarkets } from "@cricket/engine/inplay-lines.js";
 import { PlayerName } from "./player-name";
 import { BatterSpot, InPlayBadge, LineMove } from "./live-spot";
 import { PlayerAvatar } from "./portrait";
@@ -279,15 +280,17 @@ const propHref = (r: Row) => r.stat === "caught" ? "/player/" + r.idx : propLine
 
 const rowKey = (r: Row) => [r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q) => q.live))].join("|");
 
-/** Shared: avatar · name · flag · In play line (when line/odds are in-play). Match Live stays on fixtures; Not in XI / void covers non-playing. */
-export function PropLineIdentity({ r, out, linkClass, onNameClick }: { r: Row; out: boolean; linkClass?: string; onNameClick?: (e: MouseEvent) => void }) {
+/** Shared: avatar · name · flag · In play / Suspended. On the In-play phase tab, only Suspended (the tab covers “in play”). */
+export function PropLineIdentity({ r, out, linkClass, onNameClick, linePhase }: { r: Row; out: boolean; linkClass?: string; onNameClick?: (e: MouseEvent) => void; linePhase?: LinePhase }) {
   const inPlay = !out && r.quotes.some((q: Quote) => q.live);
+  const held = isHeld(r.quotes);
   const moved = out ? undefined : r.quotes.find((q: Quote) => q.moved && q.line === r.line)?.moved;
+  const badge = inPlay && (linePhase === "inplay" ? held : true) ? <InPlayBadge held={held} /> : null;
   return (
     <span className="flex min-w-0 items-center gap-tight text-body font-emphasis leading-snug">
       {r.idx >= 0 ? <Link to={propHref(r)} className={cn("truncate", linkClass)} onClick={onNameClick}><PlayerName idx={r.idx} fallback={r.name} /></Link> : <span className="truncate">{r.name}</span>}
       {r.team && <TeamFlag name={r.team} />}
-      {inPlay ? <InPlayBadge held={isHeld(r.quotes)} /> : null}
+      {badge}
       {!inPlay && moved ? <LineMove from={moved.from} line={r.line} /> : null}
     </span>
   );
@@ -309,7 +312,7 @@ export function PropBarsSlot({ r, soFar, out }: { r: Row; soFar: SoFar | null; o
   return <Spark r={r} />;
 }
 
-/** Shared line copy — one line, market title truncates (O/U · line · label · lean price). */
+/** Shared line copy — one line, market title truncates (O/U · line · label · lean price). Hit/Miss from soFar (already displayStanding'd). */
 export function PropLineMeta({ r, soFar, out, density }: { r: Row; soFar: SoFar | null; out: boolean; density?: "compact" | "dense" }) {
   const label = propStatLabel(r.stat);
   const binary = r.stat === "caught";
@@ -368,13 +371,13 @@ const TD_MID = "px-snug py-snug";
 const TD_END = "py-snug pl-snug pr-gutter";
 const TH_LINES = "pl-[calc(var(--gutter)+var(--control)+var(--spacing-snug))] pr-snug";
 
-function CompactPropItem({ r, soFar, out }: { r: Row; soFar: SoFar | null; out: boolean }) {
+function CompactPropItem({ r, soFar, out, linePhase }: { r: Row; soFar: SoFar | null; out: boolean; linePhase?: LinePhase }) {
   return (
     <li className="relative border-t border-hairline first:border-t-0">
       <div className={cn(SCAN_ROW_GRID, "text-left")}>
         <PlayerAvatar idx={r.idx} team={r.team} test={isMultiDay(r.fmt)} className="size-control" />
         <span className="grid min-w-0 gap-hair">
-          <PropLineIdentity r={r} out={out} linkClass="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring" />
+          <PropLineIdentity r={r} out={out} linePhase={linePhase} linkClass="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring" />
           <PropLineMeta r={r} soFar={soFar} out={out} />
         </span>
         {out ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
@@ -385,17 +388,17 @@ function CompactPropItem({ r, soFar, out }: { r: Row; soFar: SoFar | null; out: 
   );
 }
 
-function CompactPropList({ rows, soFarOf, outOf }: { rows: Row[]; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean }) {
+function CompactPropList({ rows, soFarOf, outOf, linePhase }: { rows: Row[]; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean; linePhase?: LinePhase }) {
   return (
     <ul className="-mx-gutter">
       {rows.map((r) => (
-        <CompactPropItem key={rowKey(r)} r={r} soFar={soFarOf(r)} out={outOf(r)} />
+        <CompactPropItem key={rowKey(r)} r={r} soFar={soFarOf(r)} out={outOf(r)} linePhase={linePhase} />
       ))}
     </ul>
   );
 }
 
-function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf }: { rows: Row[]; win: Win; onWin: (w: Win) => void; bars: boolean; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean }) {
+function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: { rows: Row[]; win: Win; onWin: (w: Win) => void; bars: boolean; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean; linePhase?: LinePhase }) {
   const nav = useNavigate();
   const year = WINS[0][1];
   return (
@@ -425,7 +428,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf }: { rows: Row[
                   <span className="flex min-w-0 items-start gap-snug">
                     <PlayerAvatar idx={r.idx} team={r.team} test={isMultiDay(r.fmt)} className="size-control shrink-0" />
                     <span className="grid min-w-0 flex-1 gap-hair">
-                      <PropLineIdentity r={r} out={out} linkClass="hover:underline focus-visible:underline" onNameClick={(e) => e.stopPropagation()} />
+                      <PropLineIdentity r={r} out={out} linePhase={linePhase} linkClass="hover:underline focus-visible:underline" onNameClick={(e) => e.stopPropagation()} />
                       <PropLineMeta r={r} soFar={soFar} out={out} density="dense" />
                       <PropProgress r={r} soFar={soFar} out={out} />
                       <SubLines lines={r.subLines} />
@@ -455,7 +458,7 @@ export type PropLinesDensity = "auto" | "compact" | "dense";
  * Density is viewport-driven (`auto`); pages must not hardcode compact/dense by route.
  */
 export function PropLines({
-  rows, win = "l10", onWin, bars = true, soFarOf, outOf, density = "auto",
+  rows, win = "l10", onWin, bars = true, soFarOf, outOf, density = "auto", linePhase,
 }: {
   rows: Row[];
   win?: Win;
@@ -464,6 +467,7 @@ export function PropLines({
   soFarOf: (r: Row) => SoFar | null;
   outOf: (r: Row) => boolean;
   density?: PropLinesDensity;
+  linePhase?: LinePhase;
 }) {
   const showCompact = density === "auto" || density === "compact";
   const showDense = density === "auto" || density === "dense";
@@ -472,12 +476,12 @@ export function PropLines({
     <>
       {showCompact ? (
         <div className={density === "auto" ? "lg:hidden" : undefined}>
-          <CompactPropList rows={rows} soFarOf={soFarOf} outOf={outOf} />
+          <CompactPropList rows={rows} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} />
         </div>
       ) : null}
       {showDense ? (
         <div className={density === "auto" ? "hidden lg:block" : undefined}>
-          <DensePropTable rows={rows} win={win} onWin={winChange} bars={bars} soFarOf={soFarOf} outOf={outOf} />
+          <DensePropTable rows={rows} win={win} onWin={winChange} bars={bars} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} />
         </div>
       ) : null}
     </>
@@ -485,8 +489,8 @@ export function PropLines({
 }
 
 /** @deprecated Prefer `PropLines` with `density="compact"`. Single `<li>` for mixed lists (Home). */
-export function PropRow({ r, win: _win = "l10", wl: _wl, soFar, out, hideMatch: _hideMatch }: { r: Row; win?: Win; wl?: string; soFar: SoFar | null; out: boolean; hideMatch?: boolean }) {
-  return <CompactPropItem r={r} soFar={soFar} out={out} />;
+export function PropRow({ r, win: _win = "l10", wl: _wl, soFar, out, hideMatch: _hideMatch, linePhase }: { r: Row; win?: Win; wl?: string; soFar: SoFar | null; out: boolean; hideMatch?: boolean; linePhase?: LinePhase }) {
+  return <CompactPropItem r={r} soFar={soFar} out={out} linePhase={linePhase} />;
 }
 
 /** @deprecated Prefer `PropLines` with `density="dense"` or `auto`. */
@@ -502,7 +506,15 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
   const urlState = !!syncUrl && !teams;
   const paramText = params.toString();
   const sc = useMemo(() => (urlState ? parseScreener(new URLSearchParams(paramText)) : local), [urlState, paramText, local]);
-  const update = useCallback((patch: Partial<Screener>) => { const next = { ...sc, ...patch }; if (urlState) setParams(screenerParams(next), { replace: true }); else setLocal(next); }, [sc, urlState, setParams]);
+  const update = useCallback((patch: Partial<Screener>) => {
+    const next = { ...sc, ...patch };
+    if (urlState) {
+      const sp = screenerParams(next);
+      const phase = params.get("phase");
+      if (phase) sp.set("phase", phase);
+      setParams(sp, { replace: true });
+    } else setLocal(next);
+  }, [sc, urlState, setParams, params]);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { day, stat, win, bars, team } = sc;
   const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns, undefined, undefined, false, { start, fmt });
@@ -530,8 +542,17 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
   // Where a priced line stands is settled on the server (`lines` on each live match, /api/live) and an old match's results are stored in its archive file: `lineStanding`
   // shows those first and reads the card itself only as the fallback.
   const matchOf = (r: Row) => { const [a, b] = String(r.match).split(/\s+vs\s+/i); return liveForFixture(live.data, { a, b, start: r.start, fmt: r.fmt }); };
-  const asLine = (r: Row) => ({ pid: r.pid, player: r.name, book_name: r.bookName, team: r.team, stat: r.stat, line: r.line, inn: r.inn });
-  const soFarOf = (r: Row): SoFar | null => r.voided ? { v: 0, state: "void", verdict: null } : lineStanding(matchOf(r), asLine(r), identity, { stored: r.stored, settled: r.settled });
+  const asLine = (r: Row, line = r.line) => ({ pid: r.pid, player: r.name, book_name: r.bookName, team: r.team, stat: r.stat, line, inn: r.inn });
+  const soFarOf = (r: Row): SoFar | null => {
+    if (r.voided) return { v: 0, state: "void", verdict: null };
+    const live = r.quotes.some((q) => q.live);
+    const [a, b] = String(r.match).split(/\s+vs\s+/i);
+    const dual = live && (r.quotes.some((q) => !q.live) || isDualLiveProp(bookDoc?.lines || [], { pid: r.pid, stat: r.stat, inn: r.inn, match: r.match, home: a, away: b, start_utc: r.start }));
+    const opened = propOpened({ books: r.quotes });
+    const settleLine = live && !dual && opened != null ? opened : r.line;
+    const st = lineStanding(matchOf(r), asLine(r, settleLine), identity, { stored: r.stored, settled: r.settled });
+    return displayStanding(st, live, { dual: !!dual }) as SoFar | null;
+  };
 
   const matchKey = sc.match;
   const matchChips = useMemo(() => {
@@ -564,12 +585,22 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
     .filter((r) => (teams ? onThis(r) : r.day === Number(day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)) && (stat === "all" || r.stat === stat) && enoughHistory(r, win)),
   [allRows, stat, win, day, teams, start, fmt, live.data, identity, pick]); // eslint-disable-line react-hooks/exhaustive-deps
   // a match page lists its live match's players in scorecard order (crease, bowler now, batting order, bowling order)
-  const rows = useMemo(() => {
+  const ordered = useMemo(() => {
     const ranks = new Map<any, ((n: string) => number | null) | null>();
     const rank = teams ? (r: any) => { const m = matchOf(r); if (!m) return null; if (!ranks.has(m)) ranks.set(m, scorecardRank(m)); return ranks.get(m)?.(r.name) ?? null; } : null;
-    const ordered = order(narrow(scored, sc, teams), sc, rank);
-    return onFixture ? ordered : ordered.slice(0, MAX_ROWS);
+    const list = order(narrow(scored, sc, teams), sc, rank);
+    return onFixture ? list : list.slice(0, MAX_ROWS);
   }, [scored, sc, onFixture]); // eslint-disable-line react-hooks/exhaustive-deps
+  const parts = useMemo(() => partitionPropRows(ordered), [ordered]);
+  const showPhase = onFixture || pick !== "all";
+  const hasInplay = parts.inplay.length > 0;
+  const linePhase = pickLinePhase(hasInplay && showPhase, showPhase ? params.get("phase") : "pre");
+  const setLinePhase = (p: LinePhase) => {
+    const next = new URLSearchParams(params);
+    next.set("phase", p);
+    setParams(next, { replace: true });
+  };
+  const rows = showPhase ? (linePhase === "inplay" ? parts.inplay : parts.pre) : (hasInplay ? parts.inplay : parts.pre);
   // what the filter view may offer: the values the day's rows really have
   const dayRows = useMemo(() => allRows.filter((r) => (teams ? onThis(r) : r.day === Number(day))), [allRows, teams, day, start]); // eslint-disable-line react-hooks/exhaustive-deps
   const choices = useMemo(() => ({
@@ -581,7 +612,8 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
   const calm = useReducedMotion();
   const priced = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : true)), [data, teams, start]);
   if (!isLoading && !scoring && !priced.length && !otherDay && !quoted.length) return onFixture ? <EmptyState icon={<ChartBarIcon />} title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
-  const waiting = !rows.length && (isLoading || scoring); // rows are still coming in and none of those so far is in this window: not "no rows" yet
+  const waiting = !ordered.length && (isLoading || scoring); // rows are still coming in and none of those so far is in this window: not "no rows" yet
+  const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   return (
     <section aria-label="Player props" className="flex flex-col gap-stack">
       {urlState && isLoading && <DateStripSkeleton flush />}
@@ -599,6 +631,17 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
           items={[["all", "All"], ...matchChips.map((f) => [f.id, <MatchChip key={f.id} f={f} />] as [string, ReactNode])]}
         />
       )}
+      {showPhase ? (
+        <PillGroup
+          sub
+          layoutId="hot-line-phase"
+          label="Line phase"
+          value={linePhase}
+          onChange={(v) => setLinePhase(v as LinePhase)}
+          className="-mx-gutter px-gutter"
+          items={phaseItems}
+        />
+      ) : null}
       {urlState ? (
         <StickyFilterBand className="-mt-snug">
           <div className="flex min-w-0 items-center gap-snug px-gutter py-snug">
@@ -628,13 +671,13 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
       )}
       <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={update} choices={choices} />
       <AnimatedHeight>
-        <motion.div key={`${day}-${waiting ? "wait" : "rows"}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
+        <motion.div key={`${day}-${linePhase}-${waiting ? "wait" : "rows"}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
         {waiting ? <RowsSkeleton /> : !rows.length ? (
           <div className="px-inset py-stack">
             <EmptyState
               icon={<ChartBarIcon />}
-              title={phase ? EMPTY_PHASE[phase].title : active.length ? "No props match these filters" : "No rows in this window"}
-              body={phase ? EMPTY_PHASE[phase].body : active.length ? "Clear a filter to see the rest of the day's lines." : "Open Filters to widen the day, match or sample window."}
+              title={phase ? EMPTY_PHASE[phase].title : linePhase === "inplay" ? "No in-play lines" : active.length ? "No props match these filters" : "No rows in this window"}
+              body={phase ? EMPTY_PHASE[phase].body : linePhase === "inplay" ? "Switch to Pre-match for frozen lines, or wait for live prices." : active.length ? "Clear a filter to see the rest of the day's lines." : "Open Filters to widen the day, match or sample window."}
               action={active.length ? <button type="button" className="text-callout font-label text-primary underline-offset-2 hover:underline" onClick={() => update({ ...DEFAULTS, stat: sc.stat })}>Clear filters</button> : undefined}
             />
           </div>
@@ -644,6 +687,7 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
             win={win}
             onWin={(w) => update({ win: w })}
             bars={bars}
+            linePhase={showPhase ? linePhase : undefined}
             soFarOf={soFarOf}
             outOf={(r) => lineNotIn(matchOf(r), asLine(r), identity)}
           />

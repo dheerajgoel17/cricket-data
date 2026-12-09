@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { isMultiDay } from "@cricket/engine/util.js";
-import { liveBoard, namesMatch, teamKey } from "@cricket/engine/live.js";
-import { liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
+import { fancyStanding, lineStanding, liveBoard, liveForFixture, namesMatch, teamKey } from "@cricket/engine/live.js";
+import { filterLiveForTables, liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
 import { resolveBookPlayer } from "@site/lib/book-player";
 
 const links = new WeakMap<object, { day: string; names: Map<string, any> }>();
@@ -38,7 +38,20 @@ export function mergeLiveLines(lines: any, inplay: any, live: any, fixtures: any
     const own = (liveOf(sides)?.innings || []).filter((i: any) => i.runs != null && sameTeam(i.team, team)).sort((a: any, b: any) => a.n - b.n);
     return (isMultiDay(fmt) ? own[inn - 1] : own[0])?.runs ?? null;
   };
-  return liveMerge(lines, inplay, resolve, fixtures || [], innOf, soFarOf, teamRunsOf);
+  const merged = liveMerge(lines, inplay, resolve, fixtures || [], innOf, soFarOf, teamRunsOf);
+  const idn = { sourceOf: () => null, bookNames: () => [], isLinked: () => false, pidOf: () => null, size: 0 } as any;
+  const propState = (l: any) => {
+    const [a, b] = String(l.match || "").split(/\s+vs\s+/i);
+    const m = liveForFixture(live, { a: l.home || a, b: l.away || b, start: l.start_utc, fmt: l.fmt });
+    const st = lineStanding(m, { pid: l.pid, player: l.player, book_name: l.book_name, team: l.team, stat: l.stat, line: l.line, inn: l.inn } as any, idn);
+    return st ? { state: st.state } : null;
+  };
+  const fancyState = (f: any) => {
+    const m = liveForFixture(live, { a: f.home, b: f.away, start: f.start_utc, fmt: f.fmt });
+    const st = fancyStanding(m, f);
+    return st ? { state: st.state } : null;
+  };
+  return filterLiveForTables(merged, propState as any, fancyState as any);
 }
 
 /** The day's name links for a resolver: a book's spelling of a batter, with the two sides, to the player it is (or null). Started again each day. */

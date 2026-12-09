@@ -54,7 +54,7 @@ export function LinePlot({ series, rails, at, onAt, label, className }: { series
           })}
         </motion.svg>
         {marks.map((r, i) => r.label != null && r.label !== "" ? (
-          <div key={i} aria-hidden className="pointer-events-none absolute inset-x-0 flex justify-between px-hair" style={{ top: `${(y(r.v) / 40) * 100}%`, transform: "translateY(-50%)" }}>
+          <div key={i} aria-hidden className="pointer-events-none absolute inset-x-0 flex justify-between px-gutter" style={{ top: `${(y(r.v) / 40) * 100}%`, transform: "translateY(-50%)" }}>
             <span className="label-cap text-caption tabular-nums text-muted-foreground">{r.label}</span>
             <span className="label-cap text-caption tabular-nums text-muted-foreground">{r.label}</span>
           </div>

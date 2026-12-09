@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { fancyStanding } from "@cricket/engine/live.js";
+import { displayStanding, fancyStanding } from "@cricket/engine/live.js";
 import { StandingMark, Tick, type Standing } from "./tick";
 import { fancyByLine, fancyFor, fancyHeadline } from "@cricket/engine/lines.js";
 import { BookBadge } from "./book-badge";
@@ -31,6 +31,7 @@ import { useData } from "@/lib/data";
 import { useLinesLive } from "@/hooks/useLinesLive";
 import { HeaderActions, useHeaderFlush } from "@/lib/header-slot";
 import { abbr, fixtureStart, num, odds, pc, shortVenue } from "@/lib/format";
+import { LINE_PHASES, pickLinePhase, type LinePhase } from "@/lib/line-phase";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
 import { ActiveChip } from "./chip";
@@ -40,7 +41,7 @@ import { AnimatedNumber } from "./animated-number";
 import { PlayerBadge, TeamBadge } from "./badges";
 import { TeamSpot } from "./live-spot";
 import { liveFancyRow } from "./live-markets";
-import { inPlayFirst, liveRows, sessionId, totalId } from "@cricket/engine/inplay-lines.js";
+import { isDualLiveFancy, liveRows, partitionFancyRows, sessionId, totalId } from "@cricket/engine/inplay-lines.js";
 import { LineTrail } from "./market-panel";
 import { ValueBars } from "./mini-bars";
 import { FancyLines } from "./fancy-lines";
@@ -187,12 +188,18 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const overview = useMemo(() => {
     const ground = venueIdx.length ? hereMatches(10) : undefined;
     const inns = scope < 0 ? [0] : FANCY_INNS;
+    const fancyDoc = doc.data?.fancy || [];
     return inns.flatMap((n) => buildOverview({ store, doc: doc.data, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : TEAM_KEYS, label: marketLabel, ground, inn: n }))
-      .map((r: any) => ({ ...r, venue: fx.venue, standing: fancyStanding(liveMatch, r) }))
+      .map((r: any) => {
+        const dual = !!r.live && isDualLiveFancy(fancyDoc, r);
+        const settleLine = r.live && !dual && r.opened != null ? r.opened : r.line;
+        const raw = fancyStanding(liveMatch, { ...r, line: settleLine }) as Standing | null;
+        return { ...r, venue: fx.venue, standing: displayStanding(raw, !!r.live, { dual }) };
+      })
       .sort((x: any, y: any) => (y.edge ?? -9) - (x.edge ?? -9));
   }, [doc.data, ms, fxInfo, team, scope, store, liveMatch, venueIdx, fx.venue]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const listRows = useMemo(() => inPlayFirst(overview), [overview]); // the toss has its own tab (pages/Toss.tsx)
+  const listRows = overview; // phase tabs split live vs pre; toss has its own tab (pages/Toss.tsx)
   const book = useMemo(() => byLine(bookedNow), [bookedNow]);
   const base: any = useMemo(() => (!key || key === "top_batter" ? null : run(key)), [store, scoredMs, key, scope, inn]); // eslint-disable-line react-hooks/exhaustive-deps
   const bookMain = useMemo(() => mainBookLine(book), [book]);
@@ -223,8 +230,14 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     () => liveScored.filter(({ m, r }) => liveOnScope(m.market, [fx.a, fx.b], scope < 0 ? null : team?.[0] ?? null, r?.team)),
     [liveScored, scope, team, fx.a, fx.b],
   );
-  // one table: the in-play-only markets first, then the scored rows (in-play ones leading), then the pre-match rows; the column header sits once above all of them
+  // live-only markets + scored fancy; Pre-match / In-play tabs split the list
   const tableRows = useMemo(() => shownLive.map(({ m, r }) => liveFancyRow(m, r, [fx.a, fx.b], teams, isMultiDay(fx.fmt))).concat(listRows), [shownLive, listRows, teams, fx.a, fx.b, fx.fmt]);
+  const parts = useMemo(() => partitionFancyRows(tableRows), [tableRows]);
+  const hasInplay = parts.inplay.length > 0;
+  const linePhase = pickLinePhase(hasInplay, q.phase);
+  const setLinePhase = (p: LinePhase) => setQ({ phase: p });
+  const phaseRows = linePhase === "inplay" ? parts.inplay : parts.pre;
+  const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   /** Keep the meter on `at` when that line is still priced after a scope/market switch; else fall back to the bookie main. */
   const lineOn = (fmId: string, sc: number, at: number) => {
     const { key: k, inn: i } = parseFm(fmId);
@@ -344,6 +357,17 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
               <button type="button" onClick={() => set({ mw: "", mv: "" })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
             </ScrollRow>
           )}
+          {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
+            <PillGroup
+              sub
+              layoutId="fancy-line-phase"
+              label="Line phase"
+              value={linePhase}
+              onChange={(v) => setLinePhase(v as LinePhase)}
+              className="-mx-gutter px-gutter"
+              items={phaseItems}
+            />
+          ) : null}
         </div>
       )}
       <FancyFilters open={filtersOpen} onOpenChange={setFiltersOpen} win={win} here={here} venueName={venueName} hasVenue={venueIdx.length > 0}
@@ -355,18 +379,25 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
             <EmptyState title="No bookmaker lines" body="No priced fancy markets for this scope yet." />)}
           {mode === "list" && (listRows.length > 0 || shownLive.length > 0) && (
             <section className="flex flex-col gap-snug" aria-label="Bookmaker lines">
-              {/* in-play lines first (docs/SITE.md, "In-play lines first"): the in-play-only markets, then the scored rows with in-play ones leading, then the pre-match rows */}
-              <FancyLines
-                rows={tableRows}
-                density="auto"
-                onOpen={(r) => (r.trail && !r.key ? setGraph((g) => (g === r.id ? "" : r.id)) : open(r))}
-                standingOf={(r) => r.standing}
-                subOf={(r) => r.sub}
-                afterRow={(r) => <>
-                  <TeamSpot r={r} fx={fx} teams={teams} className="px-gutter pb-snug lg:px-0 lg:pb-0" />
-                  {graph === r.id ? <LineTrail {...trailAt} pick={{ id: r.trail }} title={r.label} className="px-gutter pb-snug" /> : null}
-                </>}
-              />
+              {!phaseRows.length ? (
+                <EmptyState
+                  title={linePhase === "inplay" ? "No in-play lines" : "No pre-match lines"}
+                  body={linePhase === "inplay" ? "Switch to Pre-match for frozen lines, or wait for live prices." : "Switch to In-play for live quotes."}
+                />
+              ) : (
+                <FancyLines
+                  rows={phaseRows}
+                  density="auto"
+                  linePhase={linePhase}
+                  onOpen={(r) => (r.trail && !r.key ? setGraph((g) => (g === r.id ? "" : r.id)) : open(r))}
+                  standingOf={(r) => r.standing}
+                  subOf={(r) => r.sub}
+                  afterRow={(r) => <>
+                    <TeamSpot r={r} fx={fx} teams={teams} className="px-gutter pb-snug lg:px-0 lg:pb-0" />
+                    {graph === r.id ? <LineTrail {...trailAt} pick={{ id: r.trail }} title={r.label} className="px-gutter pb-snug" /> : null}
+                  </>}
+                />
+              )}
             </section>)}
 
           {mode === "detail" && (

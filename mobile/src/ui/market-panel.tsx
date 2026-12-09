@@ -4,6 +4,7 @@ import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { Text } from "@/ui/text";
 import { Badge } from "@/ui/badge";
+import { Accordion } from "@/ui/accordion";
 import { Segmented } from "@/ui/segmented";
 import { Chips } from "@/ui/chips";
 import { marketQuery, trailQuery } from "@/lib/queries";
@@ -12,7 +13,7 @@ import { lineSeries, oddsViews, type Series, type Tone } from "@/lib/market";
 import { heldAt } from "@cricket/engine/smooth-line.js";
 import { fmtOdds, sessionShown, withNow } from "@cricket/engine/market-series.js";
 import { LinePlot } from "@/ui/line-plot";
-import { cap, color, d, dStrong, figure, fs, metric, radius, space, surface, tint } from "@/ui/tokens";
+import { cap, color, d, dStrong, figure, fs, metric, radius, space, tint } from "@/ui/tokens";
 
 const TONE: Record<Tone, string> = { back: color.primary, lay: color.miss, low: color.primary, high: color.amber };
 const clock = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
@@ -32,7 +33,7 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
     ? [{ v: lo, label: fmt(lo) }]
     : [{ v: hi, label: fmt(hi) }, { v: mean, label: fmt(mean) }, { v: lo, label: fmt(lo) }];
   return (
-    <View style={styles.card}>
+    <View style={styles.chart}>
       {controls ? <View style={styles.controls}>{controls}</View> : null}
       <View style={styles.head}>
         <Text style={styles.cap} numberOfLines={1}>{title}</Text>
@@ -177,7 +178,7 @@ export function LineTrail({ a, b, start, live, pick, title = "In-play line", sty
 }
 
 /**
- * Under the scoreboard on the fixture page: what is on offer now, then match odds and each session / run line as line graphs (the source's own prices, logged when they change).
+ * Under the scoreboard: OddsStrip always on, then match-odds and session/run-line graphs behind a flush accordion (same job as Full scorecard).
  * Nothing when the match has no logged prices.
  */
 export function MarketPanel({ fx, match }: { fx: any; match: any }) {
@@ -191,17 +192,27 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
     return [...named(data?.session, "s", "Session"), ...named(data?.lambi, "l", "Run line")];
   }, [data]);
   const [pick, setPick] = useState("");
+  const [open, setOpen] = useState(false);
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;
   const now = sessionShown(match?.markets || null, q.data?.session); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
   const fallback = useMemo<[string, string]>(() => [a, b], [a, b]);
-  if (!hasOdds && !lines.length && !now) return null;
+  const graphs = hasOdds || !!chosen;
+  if (!graphs && !now) return null;
   return (
     <View style={styles.panel} accessibilityLabel="Match odds and line movement">
       <OddsStrip markets={now} />
-      {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={fallback} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /> : null}
-      {chosen ? <MoveChart series={lineSeries(chosen.g)} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
-        controls={lines.length > 1 ? <Chips sub items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} /> : undefined} /> : null}
+      {graphs ? (
+        <Accordion flush title={open ? "Hide odds movement" : "Odds movement"} open={open} onToggle={setOpen}>
+          {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={fallback} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /> : null}
+          {chosen ? (
+            <View style={hasOdds ? styles.graphRule : undefined}>
+              <MoveChart series={lineSeries(chosen.g)} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
+                controls={lines.length > 1 ? <Chips sub items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} /> : undefined} />
+            </View>
+          ) : null}
+        </Accordion>
+      ) : null}
     </View>
   );
 }
@@ -209,8 +220,9 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
 const TILE_MIN = Platform.select({ ios: 52, android: 48, default: 48 })!;
 
 const styles = StyleSheet.create({
-  panel: { gap: space.snug, paddingVertical: space.snug, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
-  board: { flexDirection: "row", alignItems: "stretch", gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.hair },
+  panel: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
+  graphRule: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
+  board: { flexDirection: "row", alignItems: "stretch", gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.snug },
   market: { width: 118, gap: space.tight },
   marketWide: { width: 132 },
   marketLabel: { ...cap, color: color["muted-foreground"], textAlign: "center" },
@@ -237,13 +249,13 @@ const styles = StyleSheet.create({
     backgroundColor: tint.amber(0.12),
     paddingHorizontal: space.snug,
   },
-  card: { ...surface.card, marginHorizontal: space.gutter, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline, overflow: "hidden", paddingTop: space.gutter },
+  chart: { overflow: "hidden", paddingTop: space.snug },
   controls: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
   head: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: space.snug, paddingHorizontal: space.gutter },
   cap: { ...cap, color: color["muted-foreground"] },
   time: { ...cap, color: color["muted-foreground"] },
   big: { ...dStrong, fontSize: fs.display, paddingHorizontal: space.gutter },
-  plot: { marginHorizontal: space.gutter, marginTop: space.snug },
+  plot: { marginTop: space.snug },
   stats: { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, paddingVertical: space.snug },
   stat: { flex: 1, gap: 2, paddingHorizontal: space.gutter },
   statRule: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: color.hairline },

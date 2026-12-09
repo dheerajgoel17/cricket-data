@@ -3,8 +3,8 @@ import { isMultiDay } from "@cricket/engine/util.js";
 import { resolveBookPlayer, type ResolvedPlayer } from "@/lib/book-player";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { liveBoard, namesMatch, teamKey } from "@cricket/engine/live.js";
-import { liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
+import { fancyStanding, lineStanding, liveBoard, liveForFixture, namesMatch, teamKey } from "@cricket/engine/live.js";
+import { filterLiveForTables, liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
 import { useLiveDoc } from "@/hooks/useLive";
 import { useData } from "@/lib/data";
 import { inplayQuery, linesQuery } from "@/lib/queries";
@@ -18,7 +18,7 @@ const playerLookups = new WeakMap<object, Map<string, ResolvedPlayer | null>>();
  */
 export function useLinesLive() {
   const lines = useQuery(linesQuery);
-  const { store, rz } = useData();
+  const { store, rz, identity } = useData();
   const live = useLiveDoc();
   const fixtures = useQuery({ queryKey: ["fixtures"], queryFn: () => store.loadFixtures() as Promise<any[]> }); // the same cache entry as `useFixtures`
   const on = useMemo(() => (live.data?.matches || []).some((m: any) => m.status === "live"), [live.data]);
@@ -54,7 +54,20 @@ export function useLinesLive() {
       const own = (liveOf(sides)?.innings || []).filter((i: any) => i.runs != null && sameTeam(i.team, team)).sort((a: any, b: any) => a.n - b.n);
       return (isMultiDay(fmt) ? own[inn - 1] : own[0])?.runs ?? null;
     };
-    return liveMerge(lines.data, inplay.data, resolve, fixtures.data || [], innOf, soFarOf, teamRunsOf);
-  }, [on, inplay.data, lines.data, store, rz, fixtures.data, live.data]);
+    const merged = liveMerge(lines.data, inplay.data, resolve, fixtures.data || [], innOf, soFarOf, teamRunsOf);
+    const idn = identity || { sourceOf: () => null, bookNames: () => [], isLinked: () => false };
+    const propState = (l: any) => {
+      const [a, b] = String(l.match || "").split(/\s+vs\s+/i);
+      const m = liveForFixture(live.data, { a: l.home || a, b: l.away || b, start: l.start_utc, fmt: l.fmt });
+      const st = lineStanding(m, { pid: l.pid, player: l.player, book_name: l.book_name, team: l.team, stat: l.stat, line: l.line, inn: l.inn } as any, idn);
+      return st ? { state: st.state } : null;
+    };
+    const fancyState = (f: any) => {
+      const m = liveForFixture(live.data, { a: f.home, b: f.away, start: f.start_utc, fmt: f.fmt });
+      const st = fancyStanding(m, f);
+      return st ? { state: st.state } : null;
+    };
+    return filterLiveForTables(merged, propState as any, fancyState as any);
+  }, [on, inplay.data, lines.data, store, rz, fixtures.data, live.data, identity]);
   return { ...lines, data };
 }

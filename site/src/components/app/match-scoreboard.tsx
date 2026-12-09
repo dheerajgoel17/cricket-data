@@ -113,14 +113,14 @@ export function LineScore({ sides }: { sides: BoardSide[] }) {
 }
 
 /**
- * Fixture-page scoreboard (split-header composition, product tokens): two halves (crest cropped off the outer edge, abbr / score /
- * run rate inward; the batting half carries the bat mark) · optional ticker and live strip below. The band sits flush at the top;
- * series · format and the match status are `MatchInfoRow`, a row of the card under the strip.
+ * Fixture-page scoreboard (split-header composition, product tokens): MatchInfoRow on top · two halves (crest cropped off the outer edge, abbr / score /
+ * run rate inward; the batting half carries the bat mark) · optional ticker and live strip below.
  */
 export function MatchScoreboard({
   a,
   b,
   ticker,
+  info,
   strip,
   live = false,
   pending = false,
@@ -129,6 +129,8 @@ export function MatchScoreboard({
   a: BoardSide;
   b: BoardSide;
   ticker?: ReactNode;
+  /** Series · status row — first row of the header, above the colour band. */
+  info?: ReactNode;
   strip?: ReactNode;
   live?: boolean;
   pending?: boolean;
@@ -137,6 +139,7 @@ export function MatchScoreboard({
   const colours = teamColors(a.name, b.name);
   return (
     <div className={cn("flex min-w-0 flex-col", className)}>
+      {info}
       <div className="grid grid-cols-2">
         <SideBlock side={a} colour={colours[0]} live={live} pending={pending} yet={!a.score?.display && !!b.score?.display} />
         <SideBlock side={b} colour={colours[1]} mirror live={live} pending={pending} yet={!b.score?.display && !!a.score?.display} />
@@ -151,11 +154,11 @@ export function MatchScoreboard({
   );
 }
 
-/** Series · format on the left, the match status (LIVE with its on-air dot, session break, Final …) on the right: the first row of the card under the scoreboard. */
+/** Series · format on the left, the match status (LIVE with its on-air dot, session break, Final …) on the right: top row of the fixture header, above the colour band. Canvas `background` (not card) so the meta strip reads apart from the band and live strip. */
 export function MatchInfoRow({ badge, livePulse, session, series, meta, className }: { badge: string; livePulse?: boolean; session?: boolean; series?: ReactNode; meta?: ReactNode; className?: string }) {
   const tone = livePulse ? "live" : session ? "session" : "muted";
   return (
-    <div className={cn("flex min-w-0 items-center justify-between gap-snug px-gutter py-snug text-footnote text-muted-foreground", className)}>
+    <div className={cn("flex min-w-0 items-center justify-between gap-snug border-b border-hairline bg-background px-gutter py-snug text-footnote text-muted-foreground", className)}>
       <span className="min-w-0 truncate">
         {series ? <span className="font-label text-foreground/80">{series}</span> : null}
         {series && meta ? " · " : null}

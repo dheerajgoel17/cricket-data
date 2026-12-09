@@ -2,7 +2,8 @@
 import { useCallback, useMemo } from "react";
 import { Platform } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { LIVE_TTL_MS, lineNotIn, lineStanding, liveForFixture } from "@cricket/engine/live.js";
+import { LIVE_TTL_MS, displayStanding, lineNotIn, lineStanding, liveForFixture } from "@cricket/engine/live.js";
+import { isDualLiveProp, propOpened } from "@cricket/engine/inplay-lines.js";
 import { dedupeRows } from "@/lib/dedupe-rows";
 import { isLiveLine, liveThresholdKey, patchHotQuotes, prematchLines } from "@cricket/engine/hot-rows.js";
 import { hotLines, hotOrder, otherHotCount, type HotScope } from "@site/lib/hot-lines";
@@ -123,8 +124,18 @@ export function useHotView(scope?: HotScope, phase?: HomePhase, doc?: any, innin
       return matches.get(key);
     };
   }, [live.data]);
-  const asLine = (r: Row) => ({ pid: r.pid, player: r.name, book_name: r.bookName, team: r.team, stat: r.stat, line: r.line, inn: r.inn });
-  const soFarOf = useCallback((r: Row) => lineStanding(matchOf(r), asLine(r), identity, { stored: r.stored, settled: r.settled }), [matchOf, identity]);
+  const linesDoc = useLinesLive().data;
+  const asLine = (r: Row, line = r.line) => ({ pid: r.pid, player: r.name, book_name: r.bookName, team: r.team, stat: r.stat, line, inn: r.inn });
+  const soFarOf = useCallback((r: Row) => {
+    if (r.voided) return { v: 0, state: "void", verdict: null };
+    const live = r.quotes.some((q: any) => q.live);
+    const [a, b] = String(r.match).split(/\s+vs\s+/i);
+    const dual = live && (r.quotes.some((q: any) => !q.live) || isDualLiveProp(linesDoc?.lines || [], { pid: r.pid, stat: r.stat, inn: r.inn, match: r.match, home: a, away: b, start_utc: r.start }));
+    const opened = propOpened({ books: r.quotes });
+    const settleLine = live && !dual && opened != null ? opened : r.line;
+    const st = lineStanding(matchOf(r), asLine(r, settleLine), identity, { stored: r.stored, settled: r.settled });
+    return displayStanding(st, live, { dual: !!dual });
+  }, [matchOf, identity, linesDoc]);
   const outOf = useCallback((r: Row) => lineNotIn(matchOf(r), asLine(r), identity), [matchOf, identity]);
   const day = scope && "day" in scope ? scope.day : -1;
   const rows = useMemo(

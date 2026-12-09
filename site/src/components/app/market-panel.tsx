@@ -1,12 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { ChartBarIcon } from "@heroicons/react/24/outline";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
 import { favIndex as favIndexOf, favRun, fmtOdds, selectionRun, sessionShown, sideSeries, withNow } from "@cricket/engine/market-series.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 import { heldAt } from "@cricket/engine/smooth-line.js";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { LinePlot } from "./line-plot";
 import { PillGroup } from "./pill-group";
@@ -18,7 +20,7 @@ const TONE: Record<MoveSeries["tone"], string> = { back: "text-primary", lay: "t
 
 const clock = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
 
-/** Odds and line movement in the Tips units card: caption, the figure big above the one line chart (`LinePlot`), the time of the moment read, and for two lines a stat row. */
+/** Odds and line movement: caption and figure above an edge-to-edge `LinePlot` (full bleed of the MarketPanel section, not an inset card). For two lines a stat row. */
 export function MoveChart({ series, decimals = 2, label, title, controls }: { series: MoveSeries[]; decimals?: number; label: string; title?: string; controls?: ReactNode }) {
   const [at, setAt] = useState<number | null>(null);
   const all = series.flatMap((s) => s.points);
@@ -32,21 +34,21 @@ export function MoveChart({ series, decimals = 2, label, title, controls }: { se
     ? [{ v: lo, label: fmt(lo) }]
     : [{ v: hi, label: fmt(hi) }, { v: mean, label: fmt(mean) }, { v: lo, label: fmt(lo) }];
   return (
-    <figure className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline" aria-label={label}>
-      {controls ? <div className="pt-inset">{controls}</div> : null}
-      <header className="flex flex-col gap-hair px-inset pt-inset">
+    <figure className="flex flex-col" aria-label={label}>
+      {controls ? <div className="px-gutter pt-snug">{controls}</div> : null}
+      <header className="flex flex-col gap-hair px-gutter pt-snug">
         <div className="flex items-baseline justify-between gap-snug">
           <p className="label-cap truncate text-caption font-copy text-muted-foreground">{title}</p>
           <p className="shrink-0 text-caption tabular-nums text-muted-foreground">{at == null ? `Now · ${clock(t1)}` : clock(at)}</p>
         </div>
         {series.length === 1 ? <p className={cn("num-cond text-display font-emphasis", TONE[series[0].tone])}>{fmt(shown(series[0]))}</p> : null}
       </header>
-      <LinePlot className="mx-inset mt-snug" series={series.map((s) => ({ id: s.id, className: TONE[s.tone], points: s.points }))} rails={rails} at={at} onAt={setAt} label={`${label}: ${summary}`} />
+      <LinePlot className="mt-snug w-full" series={series.map((s) => ({ id: s.id, className: TONE[s.tone], points: s.points }))} rails={rails} at={at} onAt={setAt} label={`${label}: ${summary}`} />
       <div className="h-2" aria-hidden />
       {series.length > 1 ? (
         <dl className="grid divide-x divide-hairline border-t border-hairline py-snug" style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}>
           {series.map((s) => (
-            <div key={s.id} className="flex min-w-0 flex-col gap-hair px-inset">
+            <div key={s.id} className="flex min-w-0 flex-col gap-hair px-gutter">
               <dt className="label-cap truncate text-caption font-copy text-muted-foreground">{s.label}</dt>
               <dd className={cn("num-cond text-metric font-emphasis", TONE[s.tone])}>{fmt(shown(s))}</dd>
             </div>
@@ -160,7 +162,7 @@ export function OddsGraph({ points, teams, fallback, fmt, match3 }: { points: an
     return (
       <MoveChart title={`${label} · back odds`} label={`Match odds movement, ${label} back`}
         series={[{ id: "back", label, tone: "back", points: pts.length ? pts : [{ t: tNow, y: live?.back ?? 0 }] }]}
-        controls={<PillGroup chips className="px-inset" label="Selection" items={tabs} value={view} onChange={setPick} layoutId="market-odds-3way" />} />
+        controls={<PillGroup chips label="Selection" items={tabs} value={view} onChange={setPick} layoutId="market-odds-3way" />} />
     );
   }
   if (!sides && isMultiDay(fmt)) {
@@ -176,7 +178,7 @@ export function OddsGraph({ points, teams, fallback, fmt, match3 }: { points: an
   const series: MoveSeries[] = view === "both" ? [back("a", 0, "back"), back("b", 1, "high")] : [view === "a" ? back("a", 0, "back") : back("b", 1, "back")];
   return (
     <MoveChart series={series} title={view === "both" ? "Back odds" : `${series[0].label} · back odds`} label={`Match odds movement, ${view === "both" ? "both sides back" : `${series[0].label} back`}`}
-      controls={<PillGroup chips className="px-inset" label="Side" items={tabs} value={view} onChange={setPick} layoutId="market-odds-side" />} />
+      controls={<PillGroup chips label="Side" items={tabs} value={view} onChange={setPick} layoutId="market-odds-side" />} />
   );
 }
 
@@ -198,8 +200,8 @@ export function LineTrail({ a, b, start, live, pick, title = "In-play line", cla
 }
 
 /**
- * Below the scoreboard on the fixture page: what is on offer now and two separate graphs, match odds and line movement (each session / run line by its overs). The prices are the live source's own,
- * saved when they change (cloudflare/market-store.js); a read at a time shows what was on offer then. Nothing when the match has no logged prices.
+ * Below the scoreboard on the fixture page: what is on offer now (OddsStrip), then match-odds and session/run-line graphs behind an accordion like Full scorecard.
+ * Prices are the live source's own, saved when they change; nothing when the match has no logged prices.
  */
 export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   const sides = (match?.teams || []).map((t: any) => t.name).filter(Boolean);
@@ -213,19 +215,35 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
     return [...named(data?.session, "s", "Session"), ...named(data?.lambi, "l", "Run line")];
   }, [data]);
   const [pick, setPick] = useState("");
+  const [section, setSection] = useState("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;
   const now = sessionShown(match?.markets || null, q.data?.session); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
-  if (!hasOdds && !lines.length && !now) return null;
+  const graphs = hasOdds || !!chosen;
+  if (!graphs && !now) return null;
   return (
     <section aria-label="Match odds and line movement" className="flex flex-col border-t border-hairline bg-card">
       <OddsStrip markets={now} />
-      {hasOdds ? <div className="border-t border-hairline px-gutter py-snug"><OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /></div> : null}
-      {chosen ? (
-        <div className="border-t border-hairline px-gutter py-snug">
-          <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
-            controls={lines.length > 1 ? <PillGroup chips className="px-inset" label="Line" items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} layoutId="market-lines" /> : undefined} />
-        </div>
+      {graphs ? (
+        <Accordion type="single" collapsible value={section} onValueChange={setSection} className="min-w-0 border-t border-hairline">
+          <AccordionItem value="movement" className="border-0">
+            <AccordionTrigger className="min-h-control gap-snug rounded-none bg-background/60 px-gutter py-tight text-callout hover:bg-surface-hover hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
+              <span className="flex min-w-0 items-center gap-snug">
+                <ChartBarIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+                {section ? "Hide odds movement" : "Odds movement"}
+              </span>
+            </AccordionTrigger>
+            <AccordionContent className="flex flex-col gap-0 border-t border-hairline py-0">
+              {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /> : null}
+              {chosen ? (
+                <div className={cn(hasOdds && "border-t border-hairline")}>
+                  <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
+                    controls={lines.length > 1 ? <PillGroup chips label="Line" items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} layoutId="market-lines" /> : undefined} />
+                </div>
+              ) : null}
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
       ) : null}
     </section>
   );

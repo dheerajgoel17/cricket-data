@@ -29,6 +29,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { RoundButton } from "@/ui/round-button";
 import { push } from "@/lib/nav";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
+import { LINE_PHASES, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
+import { partitionPropRows } from "@cricket/engine/inplay-lines.js";
 
 /** Player props: the day's lines, narrowed by the day strip, match chips and prop-type chips (no filter sheet: a player or fixture page carries the detail). */
 function PlayerProps() {
@@ -74,16 +76,24 @@ function PlayerProps() {
     return [["all", "All props"], ...have.map((k) => [k, (STATS as any)[k].label])] as [string, string][];
   }, [dayRows]);
   const pick = matchChips.some((c) => c.id === sc.match) ? sc.match : "all";
+  const [linePhaseAsked, setLinePhaseAsked] = useState<LinePhase>("inplay");
   const scored = useMemo(() => dayRows
     .filter((r) => r.day === Number(sc.day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)
       && (sc.stat === "all" || r.stat === sc.stat) && enoughHistory(r, sc.win)), [dayRows, sc.day, sc.stat, sc.win, pick]);
-  const shown = useMemo(() => order(narrow(scored as any, { ...sc, match: pick }), { ...sc, match: pick }).slice(0, MAX_ROWS), [scored, sc, pick]);
+  const ordered = useMemo(() => order(narrow(scored as any, { ...sc, match: pick }), { ...sc, match: pick }).slice(0, MAX_ROWS), [scored, sc, pick]);
+  const parts = useMemo(() => partitionPropRows(ordered), [ordered]);
+  const showPhase = pick !== "all";
+  const hasInplay = parts.inplay.length > 0;
+  const linePhase = pickLinePhase(hasInplay && showPhase, showPhase ? linePhaseAsked : "pre");
+  const shown = showPhase ? (linePhase === "inplay" ? parts.inplay : parts.pre) : (hasInplay ? parts.inplay : parts.pre);
+  const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   const Scroller = useLiquidList(refetch);
   // Filters scroll with the list (ListHeader) — pinning the full chip stack outside FlashList eats the phone viewport.
   const header = (
     <View>
       <DateStrip cells={dateCells} value={sc.day} onChange={(day) => setSc((s) => ({ ...s, day, match: "all" }))} />
       {matchChips.length ? <MatchChips all items={matchChips} tags={matchTags} value={pick} onChange={(match) => setSc((s) => ({ ...s, match }))} /> : null}
+      {showPhase ? <Chips sub items={phaseItems} value={linePhase} onChange={(v) => setLinePhaseAsked(v as LinePhase)} /> : null}
       <Chips items={statTabs} value={statTabs.some(([k]) => k === sc.stat) ? sc.stat : "all"} onChange={(stat) => setSc((s) => ({ ...s, stat }))} />
     </View>
   );
@@ -96,16 +106,16 @@ function PlayerProps() {
         data={isLoading ? [] : (shown as any[])}
         extraData={soFarOf}
         keyExtractor={(r: any) => `${r.idx}${r.stat}${r.start}${r.inn}`}
-        renderItem={({ item, index }: { item: any; index: number }) => <PropRow r={item} i={index} soFar={soFarOf(item)} out={outOf(item)} bars={sc.bars} />}
+        renderItem={({ item, index }: { item: any; index: number }) => <PropRow r={item} i={index} soFar={soFarOf(item)} out={outOf(item)} bars={sc.bars} linePhase={showPhase ? linePhase : undefined} />}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          isLoading || (scoring && !shown.length) ? <Working label="Scoring the day's lines…" rows={5} caption />
+          isLoading || (scoring && !ordered.length) ? <Working label="Scoring the day's lines…" rows={5} caption />
             : error ? <View style={styles.emptyPad}><ErrorState title="Could not score the lines" body="Something went wrong scoring today's lines." onRetry={() => void refetch()} /></View>
             : (
               <View style={styles.emptyPad}>
                 <EmptyState
-                  title={sc.day === "0" ? "No props priced today" : "No props for this day"}
-                  body={otherDay ? `${otherDay} lines are priced on other days — pick another chip above.` : "Lines usually land a few hours before the toss."}
+                  title={showPhase && linePhase === "inplay" ? "No in-play lines" : sc.day === "0" ? "No props priced today" : "No props for this day"}
+                  body={showPhase && linePhase === "inplay" ? "Switch to Pre-match for frozen lines, or wait for live prices." : otherDay ? `${otherDay} lines are priced on other days — pick another chip above.` : "Lines usually land a few hours before the toss."}
                 />
               </View>
             )

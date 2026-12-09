@@ -1355,6 +1355,21 @@ export function lineVerdict(value, line, state = "live") {
 }
 
 /**
+ * Standing shown on a table row.
+ * Dual live (pre-match also exists): strip Cleared/Missed — the live row is price-only; pre-match settles.
+ * Solo live (no pre-match): keep verdict (caller must compute it against `opened`, not the walked line).
+ * @param {{ v: number | null, state: string, verdict: "cleared" | "missed" | "push" | null } | null | undefined} standing
+ * @param {boolean} live
+ * @param {{ dual?: boolean }} [opts] `dual` defaults true when live (strip); pass `{ dual: false }` for live-only grading
+ */
+export function displayStanding(standing, live, opts = {}) {
+  if (!standing || !live) return standing ?? null;
+  const dual = opts.dual !== false;
+  if (!dual || standing.verdict == null) return standing;
+  return { ...standing, verdict: null };
+}
+
+/**
  * Has this card innings actually started? The source often pre-lists the next side's XI (yet-to-bat / xi, no batters, null totals) while the current innings is still on;
  * that stub must not count as "begun" or a first-innings line settles Missed while the batter is still at the crease.
  */
@@ -1441,7 +1456,7 @@ const settledEntry = (match, l) => (match?.lines || []).find((x) => x.pid === l.
  * What the page shows for a priced line, `{v, state, verdict}` or null. In order: the server's settled entry on the live match (`match.lines`); the result stored in the
  * match's archive file (`stored`); the browser's own reading of the card, kept for a live body from before the server settled lines and for a player it could not place;
  * and the player's game as the data records it (`settled`).
- * @param {{pid: string, player: string, book_name?: string, team?: string, stat: string, line: number}} l
+ * @param {{pid: string, player: string, book_name?: string, team?: string, stat: string, line: number, inn?: number}} l
  * @param {{stored?: number | null, settled?: number | null}} [known] `stored`: the archive file's result for him; `settled`: his game as the data records it
  */
 export function lineStanding(match, l, idn = NO_IDENTITY, known = {}) {

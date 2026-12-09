@@ -337,16 +337,24 @@ function ExpandedScorecard(props: ScorecardBodyProps) {
 }
 
 /** Header + Hotstar live strip + Full scorecard in place (site ScorecardCard). Lives inside fixture `scoreShell`. */
-export function ScorecardCard({ match, teams, header, info, order, limitBalls }: { match: any; teams?: Side[]; header: ReactNode; /** The series · format · status row, the first row under the strip. */ info?: ReactNode; /** [left, right] team names of the band, for the strip. */ order?: [string, string]; limitBalls?: number | null }) {
+export function ScorecardCard({ match, teams, header, info, markets, order, limitBalls }: {
+  match: any; teams?: Side[]; header: ReactNode;
+  /** Series · format · status — top of the header, above the colour band (site MatchInfoRow). */
+  info?: ReactNode;
+  /** Odds strip / MarketPanel — under the live strip, above Full scorecard. */
+  markets?: ReactNode;
+  /** [left, right] team names of the band, for the strip. */ order?: [string, string]; limitBalls?: number | null;
+}) {
   const [open, setOpen] = useState(false);
   const full = cardInns(match).length > 0;
   const board = liveBoard(match);
   const strip = !!board && (!!board.batters.length || !!board.bowler || !!board.overs.length);
   return (
     <View style={styles.cardBox} accessibilityLabel="Scorecard">
+      {info}
       {header}
       {strip ? <LiveBoard match={match} teams={teams} order={order} flat /> : null}
-      {info}
+      {markets}
       {full ? (
         <>
           <Press scale={1} onPress={() => setOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.fullRow}>

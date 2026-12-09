@@ -11,6 +11,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeftIcon,
   BookmarkIcon,
+  ChartBarIcon,
   InformationCircleIcon,
   MagnifyingGlassIcon,
   StarIcon,
@@ -39,6 +40,7 @@ import { PillGroup } from "@/components/app/pill-group";
 import { PillTabs } from "@/components/app/pill-tabs";
 import { DateStripSkeleton, RowsSkeleton } from "@/components/app/skeletons";
 import { PnlCurve, TipCard, TipsHero, TipsterLabel } from "@/components/app/tip-card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -223,6 +225,77 @@ const COMPONENT_CARDS: readonly { id: string; title: string; detail: string; pre
   { id: "icons", title: "Icons", detail: "Heroicons in product jobs", preview: <StarIcon className="size-5" aria-hidden /> },
 ];
 
+/** Catalogue stage: OddsStrip open; graphs behind Odds movement accordion (fixture MarketPanel twin). */
+function MarketPanelStage() {
+  const [section, setSection] = useState("movement");
+  const [testSection, setTestSection] = useState("");
+  return (
+    <div className="w-full min-w-0 overflow-hidden rounded-lg border border-hairline bg-card">
+      <OddsStrip markets={{ fav: { abbr: "NAM" }, match: { back: 1.48, lay: 1.5 }, session: { a: "52", b: "53" }, session_overs: "6", lambi: { a: "341", b: "343" }, lambi_overs: "50" }} />
+      <Accordion type="single" collapsible value={section} onValueChange={setSection} className="min-w-0 border-t border-hairline">
+        <AccordionItem value="movement" className="border-0">
+          <AccordionTrigger className="min-h-control gap-snug rounded-none bg-background/60 px-gutter py-tight text-callout hover:bg-surface-hover hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
+            <span className="flex min-w-0 items-center gap-snug">
+              <ChartBarIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+              {section ? "Hide odds movement" : "Odds movement"}
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="flex flex-col gap-0 border-t border-hairline py-0">
+            <OddsGraph teams={[{ name: "Italy", abbr: "ITA" }, { name: "Namibia", abbr: "NAM" }]} fallback={["Italy", "Namibia"]} points={[{ t: 0, back: 1.52, lay: 1.54, fav: "NAM" }, { t: 6e5, back: 1.5, lay: 1.52, fav: "NAM" }, { t: 12e5, back: 1.46, lay: 1.48, fav: "NAM" }, { t: 18e5, back: 1.48, lay: 1.5, fav: "NAM" }]} />
+            <div className="border-t border-hairline">
+              <MoveChart label="Session movement" title="Session 6 ov" decimals={0} series={[
+                { id: "low", label: "Lay", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
+                { id: "high", label: "Back", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
+              ]} />
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <div className="border-t border-hairline">
+        <p className="label-cap px-gutter pt-snug text-caption text-muted-foreground">Test · 3-way</p>
+        <OddsStrip markets={{
+          fav: { abbr: "SA-W" },
+          match: { back: 20, lay: 21 },
+          match3: [
+            { id: "home", abbr: "SA-W", name: "South Africa Women", back: 20, lay: 21 },
+            { id: "draw", abbr: "DRAW", name: "Draw", back: 2.62, lay: 2.64 },
+            { id: "away", abbr: "IND-W", name: "India Women", back: 1.74, lay: 1.75 },
+          ],
+          session: { a: "0", b: "0" }, session_overs: "65",
+        }} />
+        <Accordion type="single" collapsible value={testSection} onValueChange={setTestSection} className="min-w-0 border-t border-hairline">
+          <AccordionItem value="movement" className="border-0">
+            <AccordionTrigger className="min-h-control gap-snug rounded-none bg-background/60 px-gutter py-tight text-callout hover:bg-surface-hover hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
+              <span className="flex min-w-0 items-center gap-snug">
+                <ChartBarIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+                {testSection ? "Hide odds movement" : "Odds movement"}
+              </span>
+            </AccordionTrigger>
+            <AccordionContent className="flex flex-col gap-0 border-t border-hairline py-0">
+              <OddsGraph
+                fmt="Test"
+                match3={[
+                  { id: "home", abbr: "SA-W", name: "South Africa Women", back: 20, lay: 21 },
+                  { id: "draw", abbr: "DRAW", name: "Draw", back: 2.62, lay: 2.64 },
+                  { id: "away", abbr: "IND-W", name: "India Women", back: 1.74, lay: 1.75 },
+                ]}
+                teams={[{ name: "South Africa Women", abbr: "SA-W" }, { name: "India Women", abbr: "IND-W" }]}
+                fallback={["South Africa Women", "India Women"]}
+                points={[
+                  { t: 0, back: 2.6, lay: 2.62, fav: "Draw" },
+                  { t: 6e5, back: 1.8, lay: 1.82, fav: "IND-W" },
+                  { t: 12e5, back: 18, lay: 19, fav: "SA-W" },
+                  { t: 18e5, back: 20, lay: 21, fav: "SA-W" },
+                ]}
+              />
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+    </div>
+  );
+}
+
 function TypeRow({ role, sample, className }: { role: string; sample: string; className: string }) {
   return (
     <div className="grid gap-tight border-b border-hairline py-stack last:border-0 sm:grid-cols-[7rem_1fr] sm:items-baseline">
@@ -266,7 +339,7 @@ export function DesignSystemPage() {
   const [previewWindow, setPreviewWindow] = useState(10);
   const [pill, setPill] = useState("t20");
   const [seg, setSeg] = useState("over");
-  const [sub, setSub] = useState("live");
+  const [sub, setSub] = useState("inplay");
   const [day, setDay] = useState("0");
   const [tab, setTab] = useState("log");
   const [chipOn, setChipOn] = useState(true);
@@ -447,9 +520,9 @@ export function DesignSystemPage() {
         <PreviewFrame title="PillGroup — segmented" description="Raised thumb in a track (Over / Under).">
           <PillGroup segmented layoutId="ds-seg" label="Side" value={seg} onChange={setSeg} items={[["over", "Over"], ["under", "Under"]]} />
         </PreviewFrame>
-        <PreviewFrame title="PillGroup — sub" description="Quiet underline row. Put hairline on the parent." canvasClassName="items-end bg-background">
+        <PreviewFrame title="PillGroup — sub" description="Quiet underline row. Put hairline on the parent. Fixture Props / Match Fancy use this for Pre-match | In-play (`linePhase`); on the In-play tab the In play line badge is hidden (Suspended still shows)." canvasClassName="items-end bg-background">
           <div className="w-full border-b border-hairline">
-            <PillGroup sub layoutId="ds-sub" label="Phase" value={sub} onChange={setSub} items={[["live", "In play"], ["pre", "Pre-match"], ["done", "Completed"]]} />
+            <PillGroup sub layoutId="ds-sub" label="Line phase" value={sub} onChange={setSub} items={[["inplay", "In-play"], ["pre", "Pre-match"]]} />
           </div>
         </PreviewFrame>
         <PreviewFrame title="StatusLabel — marks" description="The one status recipe: tone = meaning, surface = how it is drawn. Every LIVE / In play line / session / VOID / Not in XI / Hit / Miss mark is this component." source="components/app/status-label.tsx" canvasClassName="items-stretch">
@@ -592,7 +665,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MatchScoreboard"
-          description="Fixture header: split halves (cropped crest, score, run rate; bat mark) · live strip · info row (series · format, LIVE caption with the on-air dot) with the scorecard bar (bowler O-R-W + ongoing over | batters). Desktop shows large (64 px) player photos in the team kit with the name above the score, with the shared helmet fallback."
+          description="Fixture header: MatchInfoRow on top on canvas background (series · format, LIVE / session status) · split halves (cropped crest, score, run rate; bat mark) · live strip below (bowler O-R-W + ongoing over | batters). Desktop shows large (64 px) player photos in the team kit with the name above the score, with the shared helmet fallback."
           source="components/app/match-scoreboard.tsx · live-board.tsx"
           canvasClassName="items-stretch bg-background"
         >
@@ -601,6 +674,7 @@ export function DesignSystemPage() {
               a={{ name: "India", ix: -1, score: { display: "210/5", runs: 210, wkts: 5, overs: 20 } }}
               b={{ name: "Australia", ix: -1, score: { display: "48/2", runs: 48, wkts: 2, overs: 5.4 } }}
               live
+              info={<MatchInfoRow badge="LIVE" livePulse series="ICC T20 World Cup" meta={<>T20 · Men</>} />}
               strip={<LiveBoard
                 order={["India", "Australia"]}
                 match={{
@@ -614,56 +688,15 @@ export function DesignSystemPage() {
                 }}
               />}
             />
-            <MatchInfoRow badge="LIVE" livePulse series="ICC T20 World Cup" meta={<>T20 · Men</>} className="border-t border-hairline" />
           </div>
         </PreviewFrame>
         <PreviewFrame
           title="MarketPanel"
-          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: on a 2-way match one row — favourite Back/Lay tiles beside session and run-line columns; on a Test three equal home / Draw / away Back/Lay columns, with session and run line below) and two separate line graphs (MoveChart, drawn by LinePlot with left/right rail captions for high, mean and low): match odds (OddsGraph: side A / side B / Both on a 2-way board; home / Draw / away pills on a Test with match3) and line movement. A price holds until the next change; nothing is smoothed or invented."
+          description="Fixture page, below the scoreboard: OddsStrip always on (2-way fav Back/Lay + session/run line, or Test three-column board); match-odds and session graphs behind an Odds movement accordion (Full scorecard twin). Graphs are edge-to-edge MoveChart / LinePlot with high/mean/low rail captions. A price holds until the next change; nothing is smoothed or invented."
           source="components/app/market-panel.tsx"
           canvasClassName="items-stretch bg-background"
         >
-          <div className="w-full min-w-0 overflow-hidden rounded-lg border border-hairline bg-card">
-            <OddsStrip markets={{ fav: { abbr: "NAM" }, match: { back: 1.48, lay: 1.5 }, session: { a: "52", b: "53" }, session_overs: "6", lambi: { a: "341", b: "343" }, lambi_overs: "50" }} />
-            <div className="grid gap-snug border-t border-hairline px-gutter py-snug sm:grid-cols-2">
-              <OddsGraph teams={[{ name: "Italy", abbr: "ITA" }, { name: "Namibia", abbr: "NAM" }]} fallback={["Italy", "Namibia"]} points={[{ t: 0, back: 1.52, lay: 1.54, fav: "NAM" }, { t: 6e5, back: 1.5, lay: 1.52, fav: "NAM" }, { t: 12e5, back: 1.46, lay: 1.48, fav: "NAM" }, { t: 18e5, back: 1.48, lay: 1.5, fav: "NAM" }]} />
-              <MoveChart label="Session movement" title="Session 6 ov" decimals={0} series={[
-                { id: "low", label: "Lay", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
-                { id: "high", label: "Back", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
-              ]} />
-            </div>
-            <div className="border-t border-hairline">
-              <p className="label-cap px-gutter pt-snug text-caption text-muted-foreground">Test · 3-way</p>
-              <OddsStrip markets={{
-                fav: { abbr: "SA-W" },
-                match: { back: 20, lay: 21 },
-                match3: [
-                  { id: "home", abbr: "SA-W", name: "South Africa Women", back: 20, lay: 21 },
-                  { id: "draw", abbr: "DRAW", name: "Draw", back: 2.62, lay: 2.64 },
-                  { id: "away", abbr: "IND-W", name: "India Women", back: 1.74, lay: 1.75 },
-                ],
-                session: { a: "0", b: "0" }, session_overs: "65",
-              }} />
-              <div className="border-t border-hairline px-gutter py-snug">
-                <OddsGraph
-                  fmt="Test"
-                  match3={[
-                    { id: "home", abbr: "SA-W", name: "South Africa Women", back: 20, lay: 21 },
-                    { id: "draw", abbr: "DRAW", name: "Draw", back: 2.62, lay: 2.64 },
-                    { id: "away", abbr: "IND-W", name: "India Women", back: 1.74, lay: 1.75 },
-                  ]}
-                  teams={[{ name: "South Africa Women", abbr: "SA-W" }, { name: "India Women", abbr: "IND-W" }]}
-                  fallback={["South Africa Women", "India Women"]}
-                  points={[
-                    { t: 0, back: 2.6, lay: 2.62, fav: "Draw" },
-                    { t: 6e5, back: 1.8, lay: 1.82, fav: "IND-W" },
-                    { t: 12e5, back: 18, lay: 19, fav: "SA-W" },
-                    { t: 18e5, back: 20, lay: 21, fav: "SA-W" },
-                  ]}
-                />
-              </div>
-            </div>
-          </div>
+          <MarketPanelStage />
         </PreviewFrame>
         <PreviewFrame title="TeamBadge sizes" description="xs/sm/md initials use text-caption; lg/xl use callout/title. Flag for tight rows." source="components/app/badges.tsx">
           <div className="flex flex-wrap items-end gap-stack">

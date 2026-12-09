@@ -47,7 +47,7 @@ export const tossSub = (r: any) => [r.vsOpp ? `vs ${r.vsOpp.opp} ${wonOf(r.vsOpp
  * Scan list row (site OverviewRow / PropLines-compact twin): crest · label · one priced side · Edge · MiniBars.
  * `inset`: pad with card inset (Fancy MatchCard) instead of page gutter (full-bleed lists).
  */
-export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, separated = true }: { r: any; onOpen?: () => void; active?: boolean; standing?: Standing | null; sub?: string; extra?: ReactNode; inset?: boolean; separated?: boolean }) {
+export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, separated = true, linePhase }: { r: any; onOpen?: () => void; active?: boolean; standing?: Standing | null; sub?: string; extra?: ReactNode; inset?: boolean; separated?: boolean; linePhase?: "inplay" | "pre" }) {
   const under = r.side === "under";
   const lean = under ? "U" : "O";
   const leanLine = under && r.underLine != null ? r.underLine : r.overLine != null ? r.overLine : r.line;
@@ -58,6 +58,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
   const padX = inset ? space.inset : space.gutter;
   const toss = r.kind === "toss";
   const subText = sub ?? (toss ? tossSub(r) : undefined);
+  const showInPlayBadge = !!r.live && (linePhase === "inplay" ? !!r.held : linePhase !== "pre");
   return (
     <View style={[separated && styles.row, active && styles.active]}>
       <Press onPress={onOpen} disabled={!onOpen || !!r.static} accessibilityRole="button" accessibilityLabel={`Open ${r.label}`} style={[styles.main, { paddingHorizontal: padX }]}>
@@ -82,7 +83,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
                 {typeof r.innScope === "string" && r.innScope ? <Text> {r.innScope}</Text> : null}
                 {price > 1 ? <Text style={styles.odds}> {odds(price)}</Text> : null}
               </Text> : null}
-              {r.live ? <InPlayBadge held={r.held} /> : null}
+              {showInPlayBadge ? <InPlayBadge held={r.held} /> : null}
               {stamp ? <ResultStamp kind={stamp} /> : null}
             </View>
           ) : null}

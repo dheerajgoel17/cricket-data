@@ -145,7 +145,7 @@ const inplayDoc = () => ({ matches: parseInplayFeed({ matches: [
   { home: "Pakistan", away: "Sri Lanka", in_play: true, quotes: [q("Babar Innings Runs", "Over", "40.5", 1.9)] }, // never priced before the start: left out
 ] }) });
 
-test("live player runs join the pre-match rows, while an already priced team total keeps its pre-match quote", () => {
+test("live player runs join the pre-match rows; dual team totals keep pre-match and add the live quote", () => {
   const out = liveMerge(prematch(), inplayDoc(), resolveRahim);
   const rahim = out.lines.filter((l) => l.pid === "p-rahim" && l.stat === "runs");
   assert.deepEqual(rahim.map((l) => [l.line, l.books[0].over, l.books[0].under, l.books[0].live, l.books.length, l.books[0].source]), [[25.5, 1.8, 1.9, undefined, 2, "bet365"], [33.5, 1.833, 1.833, true, 1, "bet365"], [49.5, 2.1, null, true, 1, "bet365"]]);
@@ -155,7 +155,11 @@ test("live player runs join the pre-match rows, while an already priced team tot
   assert.equal(out.lines.filter((l) => l.stat === "fours").length, 1); // other stats untouched
   assert.equal(out.lines.filter((l) => l.pid === "p-other").length, 1); // other matches untouched
   const bd = out.fancy.filter((f) => f.team === "Bangladesh");
-  assert.deepEqual(bd.map((f) => [f.key, f.inn, f.line, f.over, f.under, f.live, f.source]), [["team_total_runs", 1, 200.5, 1.9, 1.9, undefined, "bet365"]]); // pre-match total only; live 250.5 stays off the table
+  // dual: frozen pre-match + live walked line (In-play tab is price-only; Pre-match settles)
+  assert.deepEqual(bd.map((f) => [f.key, f.inn, f.line, f.over, f.under, f.live, f.source]), [
+    ["team_total_runs", 1, 200.5, 1.9, 1.9, undefined, "bet365"],
+    ["team_total_runs", 1, 250.5, 1.95, 1.8, true, "bet365"],
+  ]);
   assert.equal(out.fancy.filter((f) => f.team === "West Indies").length, 1); // the other side's line stays
   assert.equal(out.fancy.find((f) => f.team === "West Indies").line, 300.5);
 });
@@ -365,7 +369,7 @@ test("live player runs show alongside pre-match lines whatever the current score
   assert.deepEqual(second.sort((a, b) => a[0] - b[0] || (a[1] || 0) - (b[1] || 0)), [[31.5, 1, false], [41.5, 1, false], [95.5, 2, true]]);
 });
 
-test("the same rule for a side's innings total and a batter's milestone: show live only when that market was not priced before the start", () => {
+test("team totals dual with pre-match; milestones stay pre-match-only when that rung was priced", () => {
   const doc = prematch(); // Bangladesh 1st innings 200.5 (fancy), West Indies 300.5
   const base = { player: "Mushfiqur Rahim", team: "Bangladesh", fmt: "Test", stat: "runs", match: "Bangladesh vs West Indies", competition: "2nd Test", start_utc: "2026-11-05T03:00:00Z", pid: "p-rahim", inn: 1 };
   doc.lines = doc.lines.filter((l) => l.pid !== "p-rahim");
@@ -378,9 +382,9 @@ test("the same rule for a side's innings total and a batter's milestone: show li
   const at = (team, runs) => liveMerge(doc, inplay, resolveRahim, [], () => 1, () => runs, () => team);
   const bd = (out) => out.fancy.filter((f) => f.team === "Bangladesh").map((f) => [f.line, !!f.live]);
   const ml = (out) => out.lines.filter((l) => l.pid === "p-rahim").map((l) => [l.line, !!l.books[0].live]).sort((a, b) => a[0] - b[0]);
-  assert.deepEqual(bd(at(150, 30)), [[200.5, false]]); // pre-match total exists: no live row whatever the score
-  assert.deepEqual(bd(at(250, 30)), [[200.5, false]]);
-  assert.deepEqual(bd(liveMerge(doc, inplay, resolveRahim, [], () => 1, () => 30)), [[200.5, false]]);
+  assert.deepEqual(bd(at(150, 30)), [[200.5, false], [250.5, true]]); // dual: pre-match + live
+  assert.deepEqual(bd(at(250, 30)), [[200.5, false], [250.5, true]]);
+  assert.deepEqual(bd(liveMerge(doc, inplay, resolveRahim, [], () => 1, () => 30)), [[200.5, false], [250.5, true]]);
   assert.deepEqual(ml(at(0, 30)), [[49.5, false], [99.5, true]]); // 50 was priced: stay; 100 was not: show live
   assert.deepEqual(ml(at(0, 50)), [[49.5, false], [99.5, true]]); // past 49.5 still does not add a live 49.5
 });
@@ -665,4 +669,65 @@ test("a tracked market is one saved row at its first line, with every line it mo
   assert.deepEqual(row.subLines.map((s) => [s.line, s.score, s.outcome]), [[22.5, "0 (0)", "41 · Over"], [52.5, "30 (21)", "41 · Under"]]);
   const [quote] = savedPropMarkets(doc, ["Pakistan", "England"]);
   assert.deepEqual([quote.line, quote.over, quote.book, quote.subLines.length], [22.5, 1.85, "A", 2]);
+});
+
+import {
+  UI_HOLD_MS, keepLiveRow, filterLiveForTables, isDualLiveProp, isDualLiveFancy,
+  partitionPropRows, partitionFancyRows, propOpened,
+} from "@cricket/engine/inplay-lines.js";
+
+test("keepLiveRow: dual drops on out/final/void or held ≥ 10m; solo keeps through settlement", () => {
+  const now = Date.parse("2026-12-09T12:00:00Z");
+  const heldAt = new Date(now - 5 * 60e3).toISOString();
+  const heldOld = new Date(now - UI_HOLD_MS - 1).toISOString();
+  assert.equal(keepLiveRow({ dual: true, state: "live", held: false, heldAt: null, now }), true);
+  assert.equal(keepLiveRow({ dual: true, state: "out", held: false, heldAt: null, now }), false);
+  assert.equal(keepLiveRow({ dual: true, state: "final", held: false, heldAt: null, now }), false);
+  assert.equal(keepLiveRow({ dual: true, state: "live", held: true, heldAt, now }), true);
+  assert.equal(keepLiveRow({ dual: true, state: "live", held: true, heldAt: heldOld, now }), false);
+  assert.equal(keepLiveRow({ dual: false, state: "out", held: false, heldAt: null, now }), true);
+  assert.equal(keepLiveRow({ dual: false, state: "final", held: false, heldAt: null, now }), true);
+  assert.equal(keepLiveRow({ dual: false, state: "void", held: false, heldAt: null, now }), false);
+  assert.equal(keepLiveRow({ dual: false, state: "live", held: true, heldAt: heldOld, now }), false);
+  assert.equal(keepLiveRow({ dual: false, state: "out", held: true, heldAt: heldOld, now }), true);
+});
+
+test("filterLiveForTables drops dual live on out and keeps solo live through out", () => {
+  const now = Date.parse("2026-12-09T12:00:00Z");
+  const pre = { pid: "p1", player: "A", team: "T", stat: "runs", line: 30.5, inn: 0, match: "A vs B", home: "A", away: "B", start_utc: "2026-12-09T10:00:00Z", books: [{ source: "b", over: 1.9, under: 1.8 }] };
+  const dualLive = { ...pre, line: 42.5, books: [{ source: "b", over: 1.9, under: 1.8, live: true, opened: 30.5 }] };
+  const solo = { pid: "p2", player: "C", team: "T", stat: "runs", line: 25.5, inn: 0, match: "A vs B", home: "A", away: "B", start_utc: "2026-12-09T10:00:00Z", books: [{ source: "b", over: 2.0, under: 1.7, live: true, opened: 18.5 }] };
+  const doc = { lines: [pre, dualLive, solo], fancy: [] };
+  assert.equal(isDualLiveProp(doc.lines, dualLive), true);
+  assert.equal(isDualLiveProp(doc.lines, solo), false);
+  const out = filterLiveForTables(doc, (l) => ({ state: l.pid === "p1" || l.pid === "p2" ? "out" : "live" }), null, now);
+  assert.ok(out.lines.some((l) => l.pid === "p1" && !l.books.some((b) => b.live))); // pre-match kept
+  assert.ok(!out.lines.some((l) => l.pid === "p1" && l.books.some((b) => b.live))); // dual live dropped
+  assert.ok(out.lines.some((l) => l.pid === "p2")); // solo kept for grade vs opened
+});
+
+test("filterLiveForTables drops dual fancy held past UI_HOLD_MS", () => {
+  const now = Date.parse("2026-12-09T12:00:00Z");
+  const heldAt = new Date(now - UI_HOLD_MS - 1000).toISOString();
+  const pre = { key: "team_total_runs", team: "A", inn: 1, line: 160.5, over: 1.9, under: 1.8, home: "A", away: "B", start_utc: "2026-12-09T10:00:00Z" };
+  const live = { ...pre, line: 180.5, live: true, held: true, heldAt, opened: 160.5 };
+  const doc = { lines: [], fancy: [pre, live] };
+  assert.equal(isDualLiveFancy(doc.fancy, live), true);
+  const out = filterLiveForTables(doc, null, () => ({ state: "live" }), now);
+  assert.equal(out.fancy.filter((f) => f.live).length, 0);
+  assert.equal(out.fancy.filter((f) => !f.live).length, 1);
+});
+
+test("partitionPropRows / partitionFancyRows split by live", () => {
+  assert.deepEqual(partitionPropRows([
+    { quotes: [{ live: true }] },
+    { quotes: [{ live: false }] },
+    { quotes: [{ live: true }, { live: false }] },
+  ]).inplay.length, 2);
+  assert.deepEqual(partitionFancyRows([{ live: true }, { live: false }, {}]).pre.length, 2);
+});
+
+test("propOpened reads the live book's opened stamp", () => {
+  assert.equal(propOpened({ books: [{ live: true, opened: 22.5 }, { live: true, opened: 30.5 }] }), 22.5);
+  assert.equal(propOpened({ books: [{ over: 1.9 }] }), null);
 });

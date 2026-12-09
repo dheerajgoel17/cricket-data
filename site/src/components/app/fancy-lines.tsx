@@ -13,9 +13,18 @@ import { ResultStamp, sideStamp } from "./result-stamp";
 import { Tick, type Standing } from "./tick";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { odds } from "@/lib/format";
+import type { LinePhase } from "@/lib/line-phase";
 import { cn } from "@/lib/utils";
 
 export type FancyLinesDensity = "auto" | "compact" | "dense";
+
+/** On the In-play tab hide the In play line label; Suspended still shows while held. */
+function fancyInPlayBadge(r: any, linePhase?: LinePhase) {
+  if (!r.live) return null;
+  if (linePhase === "inplay" && !r.held) return null;
+  if (linePhase === "pre") return null;
+  return <InPlayBadge held={r.held} />;
+}
 
 const rowKey = (r: any) => r.id || `${r.scope}:${r.key}:${r.inn || 0}${r.live ? ":live" : ""}`;
 
@@ -119,12 +128,13 @@ export function FancyGround({ r }: { r: any }) {
 }
 
 /** Compact scan item (shared grid with PropLines compact). VOID replaces MiniBars (same as Not in XI on props). `inset`: nested in a padded card — drop row gutter so padding is not doubled. `onOpen` opens the market; a live session passes it when the page can show that session. */
-export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
-  r: any; onOpen?: () => void; active?: boolean; sub?: string; standing?: Standing | null; inset?: boolean;
+export function CompactFancyItem({ r, onOpen, active, sub, standing, inset, linePhase }: {
+  r: any; onOpen?: () => void; active?: boolean; sub?: string; standing?: Standing | null; inset?: boolean; linePhase?: LinePhase;
 }) {
   const mark = standing ?? r.standing;
   const toss = isToss(r);
   const voided = !toss && mark?.state === "void";
+  const badge = fancyInPlayBadge(r, linePhase);
   const className = cn(SCAN_ROW_GRID, inset && "px-0", "text-left", onOpen && "transition-colors active:bg-card", active && "bg-card");
   const body = (
     <>
@@ -140,7 +150,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
         {r.live ? (
           <span className="flex min-w-0 items-center gap-tight">
             {!voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
-            <span className="shrink-0"><InPlayBadge held={r.held} /></span>
+            {badge ? <span className="shrink-0">{badge}</span> : null}
           </span>
         ) : toss ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
       </span>
@@ -168,7 +178,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset }: {
   return <div className={className}>{body}</div>;
 }
 
-function CompactFancyList({ rows, onOpen, standingOf, activeOf, subOf, afterRow, bleed = true, inset }: {
+function CompactFancyList({ rows, onOpen, standingOf, activeOf, subOf, afterRow, bleed = true, inset, linePhase }: {
   rows: any[];
   onOpen: (r: any) => void;
   standingOf?: (r: any) => Standing | null | undefined;
@@ -177,13 +187,14 @@ function CompactFancyList({ rows, onOpen, standingOf, activeOf, subOf, afterRow,
   afterRow?: (r: any) => ReactNode;
   bleed?: boolean;
   inset?: boolean;
+  linePhase?: LinePhase;
 }) {
   const flush = inset ?? !bleed;
   return (
     <ul className={bleed ? "-mx-gutter" : undefined}>
       {rows.map((r) => (
         <li key={rowKey(r)} className="border-t border-hairline first:border-t-0">
-          <CompactFancyItem r={r} onOpen={r.static ? undefined : () => onOpen(r)} active={activeOf?.(r)} sub={subOf?.(r)} standing={standingOf?.(r) ?? r.standing} inset={flush} />
+          <CompactFancyItem r={r} onOpen={r.static ? undefined : () => onOpen(r)} active={activeOf?.(r)} sub={subOf?.(r)} standing={standingOf?.(r) ?? r.standing} inset={flush} linePhase={linePhase} />
           {afterRow?.(r)}
         </li>
       ))}
@@ -196,12 +207,13 @@ const TD_START = "py-snug pl-gutter pr-snug";
 const TD_MID = "px-snug py-snug";
 const TD_END = "py-snug pl-snug pr-gutter";
 
-function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow }: {
+function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow, linePhase }: {
   rows: any[];
   onOpen: (r: any) => void;
   standingOf?: (r: any) => Standing | null | undefined;
   subOf?: (r: any) => string | undefined;
   afterRow?: (r: any) => ReactNode;
+  linePhase?: LinePhase;
 }) {
   return (
     <div className="-mx-gutter overflow-x-auto">
@@ -221,6 +233,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow }: {
             const mark = standingOf?.(r) ?? r.standing;
             const voided = mark?.state === "void";
             const edgeTone = r.edge == null ? "text-muted-foreground" : r.edge > 0 ? "text-primary" : "text-miss";
+            const badge = fancyInPlayBadge(r, linePhase);
             return (
               <tr key={rowKey(r)} className={cn("border-b border-hairline last:border-b-0", !r.static && "cursor-pointer hover:bg-surface-hover")} onClick={r.static ? undefined : () => onOpen(r)}>
                 <td className={TD_START}>
@@ -231,7 +244,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow }: {
                     <span className="grid min-w-0 flex-1 gap-hair">
                       <span className="flex min-w-0 items-center gap-tight text-body font-emphasis leading-snug">
                         <span className="min-w-0 truncate">{r.label}</span>
-                        {r.live ? <InPlayBadge held={r.held} /> : r.moved ? <LineMove from={r.moved.from} line={r.moved.to} /> : null}
+                        {badge || (!r.live && r.moved ? <LineMove from={r.moved.from} line={r.moved.to} /> : null)}
                       </span>
                       {subOf?.(r) ? <span className="truncate text-footnote text-muted-foreground">{subOf(r)}</span> : null}
                       {isToss(r) ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
@@ -278,7 +291,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow }: {
  * `/fancy` CardGrid stays compact (dense needs a full page). Phone sections bleed the hairlines; `md` panels pass `inset`.
  */
 export function FancyLines({
-  rows, onOpen, standingOf, activeOf, subOf, afterRow, density = "auto", bleed = true, inset,
+  rows, onOpen, standingOf, activeOf, subOf, afterRow, density = "auto", bleed = true, inset, linePhase,
 }: {
   rows: any[];
   onOpen: (r: any) => void;
@@ -291,6 +304,8 @@ export function FancyLines({
   bleed?: boolean;
   /** Drop row `px-gutter` (padded card). Defaults to `!bleed`. Phone full-bleed sections use `bleed={false} inset={false}` so hairlines meet the edge while copy keeps the gutter. */
   inset?: boolean;
+  /** When set to `inplay`, hide In play line (Suspended still shows). */
+  linePhase?: LinePhase;
 }) {
   if (!rows.length) return null;
   const showCompact = density === "auto" || density === "compact";
@@ -299,12 +314,12 @@ export function FancyLines({
     <>
       {showCompact ? (
         <div className={density === "auto" ? "lg:hidden" : undefined}>
-          <CompactFancyList rows={rows} onOpen={onOpen} standingOf={standingOf} activeOf={activeOf} subOf={subOf} afterRow={afterRow} bleed={bleed} inset={inset} />
+          <CompactFancyList rows={rows} onOpen={onOpen} standingOf={standingOf} activeOf={activeOf} subOf={subOf} afterRow={afterRow} bleed={bleed} inset={inset} linePhase={linePhase} />
         </div>
       ) : null}
       {showDense ? (
         <div className={cn(density === "auto" ? "hidden lg:block" : undefined, !bleed && density !== "auto" && "overflow-x-auto")}>
-          <DenseFancyTable rows={rows} onOpen={onOpen} standingOf={standingOf} subOf={subOf} afterRow={afterRow} />
+          <DenseFancyTable rows={rows} onOpen={onOpen} standingOf={standingOf} subOf={subOf} afterRow={afterRow} linePhase={linePhase} />
         </div>
       ) : null}
     </>
