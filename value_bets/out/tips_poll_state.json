@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-09T08:50:08.881721+00:00",
-      "id": "x:2130585114354516134",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-09T08:47:30Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2130585114354516134"
-      },
-      "last_try_at": "2026-12-09T08:54:30.010040+00:00",
-      "photo_url": "",
-      "text": "Draw Laid @ 2.32\n\n#SAWvINDW",
-      "tipster_key": "tc_edge",
-      "tries": 2,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -101,6 +82,23 @@
       "photo_url": "https://pbs.twimg.com/media/HZFWrXQb0AAI3fA.jpg?name=orig",
       "text": "Wolvaardt To Score Over 53.5 @ 1.90 \ud83c\udfcf\n\nPredict On \ud83d\udc47\ud83c\udffb\n\n\ud83c\udf10 https://zirconexch.com\n\n\ud83c\udf10 https://zircon247.com\n\n\ud83c\udf10 https://zircon7.com\n\n#SAvIND #SAWvINDW",
       "tipster_key": "x_cricketrahul7",
+      "tries": 4,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-09T08:50:08.881721+00:00",
+      "id": "x:2130585114354516134",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-09T08:47:30Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2130585114354516134"
+      },
+      "last_try_at": "2026-12-09T09:03:17.282383+00:00",
+      "photo_url": "",
+      "text": "Draw Laid @ 2.32\n\n#SAWvINDW",
+      "tipster_key": "tc_edge",
       "tries": 4,
       "why": "rules read entry, the models read chatter"
     }
