@@ -69,7 +69,7 @@ describe("Fixture scorecard", () => {
     expect(screen.getAllByRole("table")).toHaveLength(2);
   });
 
-  it("marks the next ball while the over has balls left, and not once it is complete", () => {
+  it("marks the next ball while the over has balls left, and not once it is complete or the innings is over", () => {
     const base = { ...match, teams: [{ name: "Pakistan", batting: true }], players: [
       { name: "Saud Shakeel", team: "Pakistan", runs: 57, balls: 112, strike: true },
       { name: "Asitha Fernando", team: "Sri Lanka", wickets: 2, conceded: 64, ballsBowled: 92, current: true },
@@ -79,6 +79,12 @@ describe("Fixture scorecard", () => {
     // a wide does not use up a delivery: 5 legal + a wide still waits for the sixth
     rerender(<MemoryRouter><LiveBoard match={{ ...base, overs: [{ n: 1, balls: ["1", "0", "4", "2", "0", "wd"] }] }} /></MemoryRouter>);
     expect(screen.getByRole("img", { name: "Next ball" })).toBeInTheDocument();
+    // drinks is a short pause — still await the next ball
+    rerender(<MemoryRouter><LiveBoard match={{ ...base, session: "Drinks", summary: "Drinks", overs: [{ n: 1, balls: ["1", "0", "4"] }] }} /></MemoryRouter>);
+    expect(screen.getByRole("img", { name: "Next ball" })).toBeInTheDocument();
+    // innings break / all out: no pulsing slot
+    rerender(<MemoryRouter><LiveBoard match={{ ...base, session: "Innings break", summary: "Innings break", overs: [{ n: 1, balls: ["1", "0", "4", "2", "W"] }] }} /></MemoryRouter>);
+    expect(screen.queryByRole("img", { name: "Next ball" })).toBeNull();
     rerender(<MemoryRouter><LiveBoard match={{ ...base, overs: [{ n: 1, balls: ["1", "0", "4", "2", "0", "6"] }] }} /></MemoryRouter>);
     expect(screen.queryByRole("img", { name: "Next ball" })).toBeNull();
   });

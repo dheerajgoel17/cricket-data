@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ballKind, ballsToOvers, dropOutOfOrderBalls, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
   matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseFixtureCsv, parseMatchPage, parseOvers, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
 } from "@cricket/engine/live.js";
 import { identityIndex } from "@cricket/engine/identity.js";
@@ -411,6 +411,20 @@ test("formatBall normalises extras; ongoingOverBalls is the over in progress", (
     ["0", "WD", "2"],
     "falls back to the last over group",
   );
+});
+
+test("expectsNextBall: innings break / all out hide the slot; drinks and lunch still await", () => {
+  const mid = { overs: [{ n: 17, balls: ["0", "0", "1", "2", "W"] }], teams: [{ name: "SA-W", batting: true, wkts: 5 }], players: [
+    { name: "O Siyo", team: "SA-W", runs: 14, balls: 31, strike: true },
+    { name: "D Sharma", team: "IND-W", wickets: 2, conceded: 46, ballsBowled: 105, current: true },
+  ] };
+  assert.equal(expectsNextBall(mid), true);
+  assert.equal(expectsNextBall({ ...mid, session: "Drinks", summary: "Drinks" }), true, "drinks still awaits the next ball");
+  assert.equal(expectsNextBall({ ...mid, session: "Lunch", summary: "Lunch" }), true, "lunch still awaits");
+  assert.equal(expectsNextBall({ ...mid, session: "Innings break", summary: "Innings break" }), false);
+  assert.equal(expectsNextBall({ ...mid, summary: "South Africa Women all out 241" }), false);
+  assert.equal(expectsNextBall({ ...mid, teams: [{ name: "SA-W", batting: true, wkts: 10 }] }), false);
+  assert.equal(expectsNextBall({ ...mid, overs: [{ n: 17, balls: ["0", "1", "2", "0", "4", "6"] }] }), false, "over complete");
 });
 
 test("parseOvers reads Over N labels; ensureOverNumbers fills gaps from batting overs", () => {

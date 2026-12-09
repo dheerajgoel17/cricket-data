@@ -3,7 +3,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type R
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import { TableCellsIcon } from "@heroicons/react/24/outline";
-import { ballKind, ballsToOvers, legalBalls, liveBoard, liveCard, namesMatch, teamKey, ongoingOverBalls, oversToBalls } from "@cricket/engine/live.js";
+import { ballKind, ballsToOvers, expectsNextBall, liveBoard, liveCard, namesMatch, teamKey, ongoingOverBalls, oversToBalls } from "@cricket/engine/live.js";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BatIcon } from "@/components/app/cricket-icons";
 import { PillGroup } from "@/components/app/pill-group";
@@ -103,14 +103,13 @@ export function Ball({ b, small }: { b: string; small?: boolean }) {
 }
 
 /**
- * The over in progress: a ball that arrives pops in, and while the over has balls left a dashed slot pulses after the
- * last one — "the next result is coming". Balls on screen at mount do not animate; reduced motion keeps the slot, still.
+ * The over in progress: a ball that arrives pops in, and while another delivery is due a dashed slot pulses after the
+ * last one — "the next result is coming". Hidden on innings break / all out / declared (`expectsNextBall`); drinks and other short pauses still show it. Balls on screen at mount do not animate; reduced motion keeps the slot, still.
  */
-function OverBalls({ balls }: { balls: string[] }) {
+function OverBalls({ balls, awaiting }: { balls: string[]; awaiting: boolean }) {
   const calm = useReducedMotion();
   const seen = useRef(balls.length);
   useEffect(() => { seen.current = balls.length; }, [balls.length]);
-  const legal = legalBalls(balls);
   return (
     <div className="flex flex-wrap items-center gap-hair" role="group" aria-label={`This over: ${balls.map((b) => ballKind(b).spoken).filter(Boolean).join(", ")}`}>
       {balls.map((b, i) => (
@@ -118,7 +117,7 @@ function OverBalls({ balls }: { balls: string[] }) {
           <Ball b={b} small />
         </motion.span>
       ))}
-      {legal < 6 ? (
+      {awaiting ? (
         <span role="img" aria-label="Next ball" className="relative grid size-5 shrink-0 place-items-center">
           <span aria-hidden className="absolute inset-0 animate-ping rounded-full border border-muted-foreground/50 motion-reduce:animate-none" />
           <span aria-hidden className="size-5 animate-pulse rounded-full border border-dashed border-muted-foreground/70 motion-reduce:animate-none" />
@@ -378,7 +377,7 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
   const batTeam = batters[0]?.team;
   // batters under the batting side, bowler under the fielding side; unknown → bowler left (the old layout)
   const batLeft = !!(batTeam && order && teamKey(batTeam) === teamKey(order[0]));
-  const tape = balls.length ? <OverBalls balls={balls} /> : !!board.overs.length ? <Overs overs={board.overs} /> : null;
+  const tape = balls.length ? <OverBalls balls={balls} awaiting={expectsNextBall(match, balls)} /> : !!board.overs.length ? <Overs overs={board.overs} /> : null;
   // desktop: the portrait stands on the strip's bottom edge, the text sits mid-height, the over's balls go to the bowler's right
   const bowl = bw ? (
     <div className="grid min-w-0 gap-snug lg:flex lg:items-end lg:gap-inset">
