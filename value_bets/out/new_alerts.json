@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-09 19:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-09 21:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Bangladesh|South Africa|2026-12-10",
+   "match": "South Africa vs Bangladesh",
+   "start_utc": "2026-12-10T16:00:00Z",
+   "start_ist": "2026-12-10 21:30 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_sixes",
+   "market": "G9181 batter_sixes",
+   "team_scope": "",
+   "selection": "Tristan Stubbs under 0.5",
+   "player_matched_as": "Tristan Stubbs",
+   "player_id": "85b3fab2",
+   "player_team": "South Africa",
+   "stat": "sixes",
+   "inn": 0,
+   "line": 0.5,
+   "side": "under",
+   "best_odds": 2.3,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 2.3,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0713,
+   "implied_prob": 0.4348,
+   "fair_odds": 2.099,
+   "fair_prob": 0.4763,
+   "model_prob": 0.5421,
+   "market_prob": 0.4225,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0955,
+   "edge_pct": 9.55,
+   "kelly_quarter_stake_pct": 1.84,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 54% vs market 42% for under 0.5 sixes; form 1.1 sixes/inn recency-weighted T20 (n_eff 77.5; last 5: 2, 0, 1, 5, 1), bats in 89% of games played; vs Bangladesh: 2 inns avg 0.0; context adj: venue environment -8%; weather: rain chance up to 76%",
+   "notes": "2 market source(s) for fair price; model 0.542 vs market 0.422; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 76% rain chance, 2.5 mm forecast during the match - shortened match or void props possible",
+   "model_detail": {
+    "n_eff": 77.5,
+    "expected": 1.02,
+    "nb_alpha": 1.536,
+    "p_bats_or_bowls": 0.891,
+    "venue_matched": "diamond oval",
+    "context_terms": [
+     "env_sixes",
+     "p_bat"
+    ]
+   },
+   "rain_risk": true,
+   "weather": {
+    "rain_prob_max_pct": 76,
+    "rain_mm_in_window": 2.5,
+    "humidity_pct": 68,
+    "cloud_pct": 46,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "d966c7b1d658e3ba",
+   "alert_key": "male|Bangladesh|South Africa|2026-12-10|batter_sixes||Tristan Stubbs under 0.5|0.5|under",
+   "alerted_at_ist": "2026-12-09 21:03 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
