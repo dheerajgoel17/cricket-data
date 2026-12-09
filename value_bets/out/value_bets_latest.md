@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-09 23:00 IST
+# Cricket value bets - 2026-12-10 00:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 29 prices
+- **moviodds_bet365**: ok, 27 prices
 - **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 472 prices
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
+- **smarkets**: ok, 476 prices
 - **feedl**: ok, 629 prices, 20 events
 - **feedk**: ok, 172 prices, 7 events
 - **feedf**: ok, 230 prices, 5 events
 - **feede**: ok, 426 prices, 15 events
 - **feedj**: ok, 652 prices, 9 events
-- **feedi**: ok, 1771 prices, 50 events
+- **feedi**: ok, 1786 prices, 45 events
 
-Matches starting in next 168h: **41**, markets priced: **297**, value bets: **10** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **43**, markets priced: **297**, value bets: **10** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -43,4 +43,4 @@ Matches starting in next 168h: **41**, markets priced: **297**, value bets: **10
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Bengal U23 (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Indonesia  (W) (female), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Nepal (W) (female), Oca Strikers (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Tamil Nadu U23 (male), Thailand (W) (female), Tripura U23 (male), United Arab Emirates (W) (female), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male), Wadi Kabir Royals (W) (female), Western Province (W) (female), Western Province (female)
 
-Runtime 194.4s. Snapshot: `odds_20261209T173045Z.jsonl.gz`
+Runtime 210.6s. Snapshot: `odds_20261209T183037Z.jsonl.gz`
