@@ -1,4 +1,23 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-09T08:28:52.396058+00:00",
+      "id": "x:2130579415730135099",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-09T08:24:51Z",
+        "source": "twitter",
+        "url": "https://x.com/CricketRahul7/status/2130579415730135099"
+      },
+      "last_try_at": "2026-12-09T08:33:07.554915+00:00",
+      "photo_url": "https://pbs.twimg.com/media/HZFWrXQb0AAI3fA.jpg?name=orig",
+      "text": "Wolvaardt To Score Over 53.5 @ 1.90 \ud83c\udfcf\n\nPredict On \ud83d\udc47\ud83c\udffb\n\n\ud83c\udf10 https://zirconexch.com\n\n\ud83c\udf10 https://zircon247.com\n\n\ud83c\udf10 https://zircon7.com\n\n#SAvIND #SAWvINDW",
+      "tipster_key": "x_cricketrahul7",
+      "tries": 2,
+      "why": "the models disagree"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -83,11 +102,11 @@
     "enaamthecricketanalyst": 10383
   },
   "x": {
-    "CricketRahul7": 2130163648203223183,
+    "CricketRahul7": 2130579415730135099,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
     "TradeCric": 2130568508362932388,
-    "iamenaam": 2130362022244319451,
+    "iamenaam": 2130581463666143555,
     "kad75263": 2128098162082787725
   }
 }
