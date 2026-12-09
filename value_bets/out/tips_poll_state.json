@@ -1,4 +1,24 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-09T02:48:59.487097+00:00",
+      "id": "tg:-1004459104170:571",
+      "image": "",
+      "kwargs": {
+        "avatar": "https://fgqcuvtpguuoxgwcgqyw.supabase.co/storage/v1/object/public/avatars/tipsters/tc_edge.jpg",
+        "parent_id": "tg:-1004459104170:570",
+        "posted_at": "2026-12-09T02:49:09+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-09T02:53:15.077215+00:00",
+      "photo_url": "",
+      "text": "Exited @ 4.2",
+      "tipster_key": "tc_edge",
+      "tries": 2,
+      "why": "the models close a different entry than the reply points at (one reader)"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -44,7 +64,7 @@
   "tg": {
     "-1002046338074": 4266,
     "-1004410773188": 1071,
-    "-1004459104170": 570,
+    "-1004459104170": 571,
     "Rockingbets0105": 2781,
     "ValueBets_28": 4182,
     "enaamthecricketanalyst": 10382
@@ -53,7 +73,7 @@
     "CricketRahul7": 2130163648203223183,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2130483877089362324,
+    "TradeCric": 2130494847652139386,
     "iamenaam": 2130362022244319451,
     "kad75263": 2128098162082787725
   }
