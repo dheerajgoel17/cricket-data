@@ -1,4 +1,23 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-09T08:50:08.881721+00:00",
+      "id": "x:2130585114354516134",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-09T08:47:30Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2130585114354516134"
+      },
+      "last_try_at": "2026-12-09T08:54:30.010040+00:00",
+      "photo_url": "",
+      "text": "Draw Laid @ 2.32\n\n#SAWvINDW",
+      "tipster_key": "tc_edge",
+      "tries": 2,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -94,7 +113,7 @@
   "tg": {
     "-1002046338074": 4266,
     "-1004410773188": 1071,
-    "-1004459104170": 573,
+    "-1004459104170": 575,
     "Rockingbets0105": 2782,
     "ValueBets_28": 4182,
     "enaamthecricketanalyst": 10383
@@ -103,7 +122,7 @@
     "CricketRahul7": 2130579415730135099,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2130568508362932388,
+    "TradeCric": 2130585114354516134,
     "iamenaam": 2130581463666143555,
     "kad75263": 2128098162082787725
   }
