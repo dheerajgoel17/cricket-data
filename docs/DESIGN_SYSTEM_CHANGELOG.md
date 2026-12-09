@@ -15,11 +15,6 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
-### 2026-12-09 — Fixture chrome polish (Segmented fit, Accordion chevron, OddsStrip full width, MatchInfoRow status)
-- **Path:** `mobile/src/ui/segmented.tsx` (`fit`), `accordion-motion.ts` / `accordion.tsx`, `market-panel.tsx` OddsStrip, `match-header.tsx` MatchInfoRow; site `match-scoreboard.tsx` / Fixtures / DesignSystem
-- **Change:** Phase Segmented hugs labels with equal segment widths (thumb aligned). Accordion chevron down/up. OddsStrip is full-width equal columns (3-way + optional extras row), not fixed-width scroll. MatchInfoRow is status-only.
-- **Callers:** fixture Props / Match Fancy / MarketPanel (app); fixture header (web + app).
-
 ### 2026-12-09 — MarketPanel: Beta badge on Price & runs movement
 - **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, DesignSystem MarketPanel stage
 - **Change:** Web: secondary `Badge` “Beta” beside the Price & runs movement label. App: native `Accordion` flush + `badge="Beta"` (haptics/spring chevron — not a web Pressable/icon port); phase rows use `filterBar` + `Segmented` (Props + Match Fancy).

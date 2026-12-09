@@ -16,11 +16,9 @@ export interface SegmentedProps<T extends string> {
   onChange: (id: T) => void;
   /** What it picks, for screen readers. */
   label: string;
-  /** Width in points; the full width of the parent when left out (unless `fit`). */
+  /** Width in points; the full width of the parent when left out. */
   width?: number;
   height?: number;
-  /** Hug the labels (site PillGroup segmented `w-fit`) instead of stretching to the parent — use beside Filters. */
-  fit?: boolean;
 }
 
 /**
@@ -28,7 +26,7 @@ export interface SegmentedProps<T extends string> {
  * snaps to the nearest segment on release), and each label's emphasis follows the thumb as it passes. Same control on iOS, Android and the browser preview; on iOS 26 the thumb is system glass.
  * The sliding thumb with drag is the idea of Enzo Manuel Mangano's Custom Segmented Control (animate-with-reanimated via rnui.dev; no licence file upstream, code is ours).
  */
-export function Segmented<T extends string>({ items, value: valueProp, onChange: onChangeProp, label, width, height = 36, fit }: SegmentedProps<T>) {
+export function Segmented<T extends string>({ items, value: valueProp, onChange: onChangeProp, label, width, height = 36 }: SegmentedProps<T>) {
   const [value, onChange] = useChoice(valueProp, onChangeProp);
   const [w, setW] = useState(0);
   const index = Math.max(0, items.findIndex(([id]) => id === value));
@@ -49,17 +47,12 @@ export function Segmented<T extends string>({ items, value: valueProp, onChange:
       x.value = withSpring(i, spring.settle);
       runOnJS(pick)(i);
     });
-  // fit: equal segment widths so the thumb lines up (labels like In-play / Pre-match differ in length).
-  const fitW = fit && width == null ? n * 84 + 4 : undefined;
-  const trackSize = fit
-    ? ({ alignSelf: "flex-start" as const, height, width: width ?? fitW })
-    : ({ width: width ?? ("100%" as const), height });
   return (
     <GestureDetector gesture={drag}>
-      <View style={[styles.track, trackSize]} onLayout={(e) => setW(e.nativeEvent.layout.width)} accessibilityRole="tablist" accessibilityLabel={label}>
+      <View style={[styles.track, { width: width ?? "100%", height }]} onLayout={(e) => setW(e.nativeEvent.layout.width)} accessibilityRole="tablist" accessibilityLabel={label}>
         {seg ? <Animated.View pointerEvents="none" style={[styles.thumb, glass ? styles.thumbGlass : styles.thumbSolid, { width: seg }, thumb]}><GlassFill radius={999} interactive /></Animated.View> : null}
         {items.map(([id, text], i) => (
-          <Pressable key={id} onPress={() => pick(i)} accessibilityRole="tab" accessibilityState={{ selected: id === value }} style={fit ? styles.hitFit : styles.hit}>
+          <Pressable key={id} onPress={() => pick(i)} accessibilityRole="tab" accessibilityState={{ selected: id === value }} style={styles.hit}>
             <Label text={text} on={id === value} at={i} x={x} />
           </Pressable>
         ))}
@@ -80,7 +73,6 @@ const styles = StyleSheet.create({
   thumbSolid: { backgroundColor: color["segment-thumb"], ...elevation.thumb },
   thumbGlass: { overflow: "hidden" }, // iOS 26: the system glass is the thumb
   hit: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
-  hitFit: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 10 },
   text: { ...type.callout, ...w.copy, color: color.foreground },
   textOn: { ...w.label },
 });

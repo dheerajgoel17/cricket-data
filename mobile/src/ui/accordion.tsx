@@ -32,7 +32,6 @@ export function Accordion({ title, value, right, defaultOpen = false, open, onTo
   const calm = useReducedMotion();
   useEffect(() => { p.value = calm ? (isOpen ? 1 : 0) : isOpen ? withSpring(1, spring.settle) : withTiming(0, { duration: duration.base, easing: easeOutCubic }); }, [isOpen, calm, p]);
   const body = useAnimatedStyle(() => ({ height: bodyHeight(p.value, h), opacity: bodyOpacity(p.value) }));
-  // ChevronRight at 90° = down (shut); −90° = up (open) — not a right-pointing disclosure.
   const chevron = useAnimatedStyle(() => ({ transform: [{ rotate: `${chevronDeg(p.value)}deg` }] }));
   const toggle = () => { void Haptics.selectionAsync(); const next = !isOpen; if (onToggle) onToggle(next); else setOwn(next); };
   return (

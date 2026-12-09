@@ -32,6 +32,7 @@ import { useLater } from "@/lib/use-later";
 import { useStore } from "@/lib/use-store";
 import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
 import { PageAtmosphere } from "@/ui/page-atmosphere";
+import { CapsuleTabs } from "@/ui/capsule";
 import { ActiveChip, ChoiceChip, ChoiceRow, Chips, FilterButton, ChipsEdge, filterBar } from "@/ui/chips";
 import { LineTabs } from "@/ui/line-tabs";
 import { Segmented } from "@/ui/segmented";
@@ -187,8 +188,9 @@ export default function FixturePage() {
                 <>
                   {ordered.length ? (
                     <View style={filterBar.row}>
-                      <Segmented fit label="Line phase" items={phaseItems as [string, string][]} value={propPhase} onChange={(v) => setLinePhase(v as LinePhase)} height={32} />
-                      <View style={filterBar.chips} />
+                      <View style={filterBar.chips}>
+                        <Segmented label="Line phase" items={phaseItems as [string, string][]} value={propPhase} onChange={(v) => setLinePhase(v as LinePhase)} height={32} />
+                      </View>
                       <FilterButton label={WIN_LABEL[filters.win]} count={active.length} onPress={() => {
                         setDraft({ win: filters.win, sort: filters.sort, team: filters.team });
                         setFiltersOpen(true);
@@ -197,7 +199,7 @@ export default function FixturePage() {
                   ) : null}
                   <View style={filterBar.row}>
                     <ChipsEdge>
-                      <Chips flush sub items={[["all", "All props"], ...statKeys.map((k) => [k, propStatLabel(k)] as [string, string])]} value={stat} onChange={(stat) => setFilters((s) => ({ ...s, stat }))} />
+                      <CapsuleTabs flush label="Stat" items={[["all", "All props"], ...statKeys.map((k) => [k, propStatLabel(k)] as [string, string])]} value={stat} onChange={(stat) => setFilters((s) => ({ ...s, stat }))} />
                     </ChipsEdge>
                     {!ordered.length ? (
                       <FilterButton label={WIN_LABEL[filters.win]} count={active.length} onPress={() => {

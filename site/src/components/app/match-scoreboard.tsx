@@ -154,22 +154,16 @@ export function MatchScoreboard({
   );
 }
 
-/**
- * Match status (LIVE / Stumps / Final …) on the fixture header above the colour band.
- * Series · format live in the page chrome / sticky title — optional `series`/`meta` only for catalogue demos.
- */
+/** Series · format on the left, the match status (LIVE with its on-air dot, session break, Final …) on the right: top row of the fixture header, above the colour band. Canvas `background` (not card) so the meta strip reads apart from the band and live strip. */
 export function MatchInfoRow({ badge, livePulse, session, series, meta, className }: { badge: string; livePulse?: boolean; session?: boolean; series?: ReactNode; meta?: ReactNode; className?: string }) {
   const tone = livePulse ? "live" : session ? "session" : "muted";
-  const left = series || meta;
   return (
-    <div className={cn("flex min-w-0 items-center gap-snug border-b border-hairline bg-background px-gutter py-tight text-footnote text-muted-foreground", left ? "justify-between" : "justify-end", className)}>
-      {left ? (
-        <span className="min-w-0 truncate">
-          {series ? <span className="font-label text-foreground/80">{series}</span> : null}
-          {series && meta ? " · " : null}
-          {meta}
-        </span>
-      ) : null}
+    <div className={cn("flex min-w-0 items-center justify-between gap-snug border-b border-hairline bg-background px-gutter py-tight text-footnote text-muted-foreground", className)}>
+      <span className="min-w-0 truncate">
+        {series ? <span className="font-label text-foreground/80">{series}</span> : null}
+        {series && meta ? " · " : null}
+        {meta}
+      </span>
       <StatusLabel tone={tone} surface="soft">{badge}</StatusLabel>
     </div>
   );
