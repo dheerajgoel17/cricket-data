@@ -138,7 +138,7 @@ function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: bool
           a={{ name: f.a, ix: f.a_ix, score: scores[0], batting: !!batNow && batNow === teamKey(f.a), bowling: !!batNow && batNow !== teamKey(f.a) }}
           b={{ name: f.b, ix: f.b_ix, score: scores[1], batting: !!batNow && batNow === teamKey(f.b), bowling: !!batNow && batNow !== teamKey(f.b) }}
           ticker={ticker}
-          info={<MatchInfoRow badge={badge} livePulse={livePulse} session={!!session} series={f.series || `${f.fmt || "T20"} · ${f.gender === "female" ? "Women" : "Men"}`} meta={f.series ? <>{f.fmt || "T20"} · {f.gender === "female" ? "Women" : "Men"}</> : null} />}
+          info={<MatchInfoRow badge={badge} livePulse={livePulse} session={!!session} />}
           strip={on ? <LiveBoard match={match} teams={knownSides} order={[f.a, f.b]} /> : null}
           live={on && !session}
           pending={on && !match}
