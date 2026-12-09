@@ -63,5 +63,10 @@
   "edge": 0.0828,
   "start_utc": "2026-12-09T14:30:00Z",
   "alerted_at": "2026-12-08T20:35:25.412304+00:00"
+ },
+ "male|Kuwait|Namibia|2026-12-10|batter_milestone||Meet Bhavsar 50+ yes|49.5|over": {
+  "edge": 0.0718,
+  "start_utc": "2026-12-10T03:15:00Z",
+  "alerted_at": "2026-12-09T06:33:26.291284+00:00"
  }
 }
