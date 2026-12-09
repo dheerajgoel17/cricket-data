@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-09T07:42:02.783782+00:00",
-      "id": "tg:-1004459104170:573",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-09T07:41:47+00:00",
-        "source": "telegram",
-        "url": ""
-      },
-      "last_try_at": "2026-12-09T07:46:36.145689+00:00",
-      "photo_url": "",
-      "text": "ENG U19 10 Over Runs\n\n48 Yes \u2705\ufe0f\n\nAvailable at FairWin247.pro \n\n#PAKU19vENGU19",
-      "tipster_key": "tc_edge",
-      "tries": 2,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -69,6 +50,23 @@
       "tipster_key": "tc_edge",
       "tries": 4,
       "why": "the models close a different entry than the reply points at (one reader)"
+    },
+    {
+      "first_held_at": "2026-12-09T07:42:02.783782+00:00",
+      "id": "tg:-1004459104170:573",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-09T07:41:47+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-09T07:55:33.063633+00:00",
+      "photo_url": "",
+      "text": "ENG U19 10 Over Runs\n\n48 Yes \u2705\ufe0f\n\nAvailable at FairWin247.pro \n\n#PAKU19vENGU19",
+      "tipster_key": "tc_edge",
+      "tries": 4,
+      "why": "rules read entry, the models read chatter"
     }
   ],
   "shared_x": {
