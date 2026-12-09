@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-27",
   "event": "Plunket Shield",
   "gender": "male",
@@ -47,6 +48,7 @@
       "runs": "30",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "G1W",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -66,6 +68,7 @@
       "runs": "88",
       "runs_conceded": "70",
       "sixes": "1",
+      "source_player_id": "7KL",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -85,6 +88,7 @@
       "runs": "59",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "BGU",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -104,6 +108,7 @@
       "runs": "163",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7KM",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -123,6 +128,7 @@
       "runs": "23",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "CTG",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "1"
@@ -142,6 +148,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7IS",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -161,6 +168,7 @@
       "runs": "20",
       "runs_conceded": "61",
       "sixes": "0",
+      "source_player_id": "5FY",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "5"
@@ -180,6 +188,7 @@
       "runs": "30",
       "runs_conceded": "98",
       "sixes": "0",
+      "source_player_id": "MIM",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "3"
@@ -199,6 +208,7 @@
       "runs": "15",
       "runs_conceded": "88",
       "sixes": "0",
+      "source_player_id": "5F3",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "5"
@@ -218,6 +228,7 @@
       "runs": "26",
       "runs_conceded": "99",
       "sixes": "1",
+      "source_player_id": "5EZ",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "3"
@@ -237,6 +248,7 @@
       "runs": "25",
       "runs_conceded": "144",
       "sixes": "0",
+      "source_player_id": "4X7",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "6"
@@ -256,6 +268,7 @@
       "runs": "0",
       "runs_conceded": "145",
       "sixes": "0",
+      "source_player_id": "M4V",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "4"
@@ -275,6 +288,7 @@
       "runs": "12",
       "runs_conceded": "99",
       "sixes": "0",
+      "source_player_id": "674",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "6"
@@ -294,6 +308,7 @@
       "runs": "0",
       "runs_conceded": "70",
       "sixes": "0",
+      "source_player_id": "FQP",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "1"
@@ -313,6 +328,7 @@
       "runs": "65",
       "runs_conceded": "103",
       "sixes": "0",
+      "source_player_id": "5GE",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "3"
@@ -332,6 +348,7 @@
       "runs": "50",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "5F4",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -351,6 +368,7 @@
       "runs": "244",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "A3Y",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -370,6 +388,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4Y2",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -389,6 +408,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "A3Z",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -408,6 +428,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "D77",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -427,6 +448,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4X3",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -446,6 +468,7 @@
       "runs": "0",
       "runs_conceded": "81",
       "sixes": "0",
+      "source_player_id": "D7G",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "3"

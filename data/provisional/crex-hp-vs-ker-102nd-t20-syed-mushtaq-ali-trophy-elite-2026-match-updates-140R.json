@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-26",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "101",
       "runs_conceded": "0",
       "sixes": "6",
+      "source_player_id": "5TL",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "35",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5TG",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "72",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "2WK",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5TH",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "24",
       "runs_conceded": "21",
       "sixes": "3",
+      "source_player_id": "7XL",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "1"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "EG2",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "1"
@@ -187,6 +195,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "7E0",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -206,6 +215,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "5TN",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "1"
@@ -225,6 +235,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "E7",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "1"
@@ -244,6 +255,7 @@
       "runs": "0",
       "runs_conceded": "62",
       "sixes": "0",
+      "source_player_id": "MJ7",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -263,6 +275,7 @@
       "runs": "30",
       "runs_conceded": "44",
       "sixes": "2",
+      "source_player_id": "BZ7",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "1"
@@ -282,6 +295,7 @@
       "runs": "0",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "QR9",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -301,6 +315,7 @@
       "runs": "0",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "5IY",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "1"
@@ -320,6 +335,7 @@
       "runs": "4",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "5LK",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -339,6 +355,7 @@
       "runs": "29",
       "runs_conceded": "33",
       "sixes": "3",
+      "source_player_id": "G0W",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "2"
@@ -358,6 +375,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QQ8",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -377,6 +395,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "5LT",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -396,6 +415,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "A24",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -415,6 +435,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7D4",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -434,6 +455,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "QGL",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -453,6 +475,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M86",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

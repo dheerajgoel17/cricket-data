@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-27",
   "event": "Plunket Shield",
   "gender": "male",
@@ -47,6 +48,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AL2",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -66,6 +68,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M7X",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -85,6 +88,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4VV",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -104,6 +108,7 @@
       "runs": "84",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "MF",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -123,6 +128,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4VU",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "0"
@@ -142,6 +148,7 @@
       "runs": "14",
       "runs_conceded": "73",
       "sixes": "0",
+      "source_player_id": "5EX",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "2"
@@ -161,6 +168,7 @@
       "runs": "41",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "4Y3",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "5"
@@ -180,6 +188,7 @@
       "runs": "46",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "5EP",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "2"
@@ -199,6 +208,7 @@
       "runs": "0",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "IS",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "1"
@@ -218,6 +228,7 @@
       "runs": "13",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "M77",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "2"
@@ -237,6 +248,7 @@
       "runs": "6",
       "runs_conceded": "97",
       "sixes": "0",
+      "source_player_id": "4W0",
       "stumpings": "0",
       "team": "Central Stags",
       "wickets": "3"
@@ -256,6 +268,7 @@
       "runs": "34",
       "runs_conceded": "61",
       "sixes": "0",
+      "source_player_id": "149",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "7"
@@ -275,6 +288,7 @@
       "runs": "0",
       "runs_conceded": "69",
       "sixes": "0",
+      "source_player_id": "MX",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "8"
@@ -294,6 +308,7 @@
       "runs": "40",
       "runs_conceded": "61",
       "sixes": "0",
+      "source_player_id": "4VM",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "2"
@@ -313,6 +328,7 @@
       "runs": "34",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "DI9",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "3"
@@ -332,6 +348,7 @@
       "runs": "2",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "8VM",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -351,6 +368,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4VI",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -370,6 +388,7 @@
       "runs": "80",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CTF",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -389,6 +408,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4VH",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -408,6 +428,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "3QQ",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -427,6 +448,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4WX",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -446,6 +468,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "14F",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -465,6 +488,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MAH",
       "stumpings": "0",
       "team": "",
       "wickets": "0"
@@ -484,6 +508,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B7P",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

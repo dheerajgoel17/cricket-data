@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-26",
   "event": "CSA 4-Day Series Division 1",
   "gender": "male",
@@ -47,6 +48,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "A7Q",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -66,6 +68,7 @@
       "runs": "3",
       "runs_conceded": "2",
       "sixes": "0",
+      "source_player_id": "767",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -85,6 +88,7 @@
       "runs": "35",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "1F5",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "3"
@@ -104,6 +108,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "CRD",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -123,6 +128,7 @@
       "runs": "80",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5XV",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -142,6 +148,7 @@
       "runs": "74",
       "runs_conceded": "26",
       "sixes": "1",
+      "source_player_id": "1F8",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -161,6 +168,7 @@
       "runs": "39",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "5HV",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -180,6 +188,7 @@
       "runs": "111",
       "runs_conceded": "121",
       "sixes": "4",
+      "source_player_id": "5HJ",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "7"
@@ -199,6 +208,7 @@
       "runs": "31",
       "runs_conceded": "51",
       "sixes": "0",
+      "source_player_id": "82L",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "3"
@@ -218,6 +228,7 @@
       "runs": "16",
       "runs_conceded": "90",
       "sixes": "0",
+      "source_player_id": "BN",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "3"
@@ -237,6 +248,7 @@
       "runs": "0",
       "runs_conceded": "60",
       "sixes": "0",
+      "source_player_id": "1G8",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "1"
@@ -256,6 +268,7 @@
       "runs": "35",
       "runs_conceded": "118",
       "sixes": "0",
+      "source_player_id": "1FT",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "9"
@@ -275,6 +288,7 @@
       "runs": "1",
       "runs_conceded": "64",
       "sixes": "0",
+      "source_player_id": "M7U",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "3"
@@ -294,6 +308,7 @@
       "runs": "71",
       "runs_conceded": "94",
       "sixes": "0",
+      "source_player_id": "COV",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "4"
@@ -313,6 +328,7 @@
       "runs": "17",
       "runs_conceded": "59",
       "sixes": "0",
+      "source_player_id": "HV4",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "2"
@@ -332,6 +348,7 @@
       "runs": "60",
       "runs_conceded": "62",
       "sixes": "0",
+      "source_player_id": "CFU",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "2"
@@ -351,6 +368,7 @@
       "runs": "62",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "NQV",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -370,6 +388,7 @@
       "runs": "47",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "735",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -389,6 +408,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DCO",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -427,6 +447,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M32",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -446,6 +467,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1F2",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-09",
   "date": "2026-11-26",
   "event": "Pro50 Championship",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DMV",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QRU",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "717",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8R4",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8R0",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DAX",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "30",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "C1B",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "36",
       "runs_conceded": "28",
       "sixes": "3",
+      "source_player_id": "DB4",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "1",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "QRV",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "3",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "DMY",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "C1I",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "8TN",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "2"
@@ -263,6 +276,7 @@
       "runs": "17",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "6I1",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "4"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "FB8",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "2"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "1TB",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "10J",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "10",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "HX7",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "HD",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HXE",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "67",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "8L",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HX8",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DB9",
       "stumpings": "0",
       "team": "Matabeleland Tuskers",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "1OL",
       "stumpings": "0",
       "team": "Southern Rocks",
       "wickets": "2"
