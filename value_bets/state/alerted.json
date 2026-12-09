@@ -73,5 +73,15 @@
   "edge": 0.0543,
   "start_utc": "2026-12-10T14:30:00Z",
   "alerted_at": "2026-12-09T16:34:01.216610+00:00"
+ },
+ "female|Pakistan Women|West Indies Women|2026-12-10|batter_runs||Sidra Ameen under 15.5|15.5|under": {
+  "edge": 0.0611,
+  "start_utc": "2026-12-10T22:30:00Z",
+  "alerted_at": "2026-12-09T22:34:07.786612+00:00"
+ },
+ "female|Pakistan Women|West Indies Women|2026-12-10|batter_runs||Gull Feroza under 15.5|15.5|under": {
+  "edge": 0.0572,
+  "start_utc": "2026-12-10T22:30:00Z",
+  "alerted_at": "2026-12-09T22:34:07.786612+00:00"
  }
 }
