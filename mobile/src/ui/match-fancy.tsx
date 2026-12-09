@@ -31,6 +31,7 @@ import { liveMatchFor } from "@/lib/rail";
 import { BookBadge } from "@/ui/book-badge";
 import { ChartBars } from "@/ui/charts";
 import { ActiveChip, ChoiceChip, ChoiceRow, Chips, FilterButton, ChipsEdge, filterBar } from "@/ui/chips";
+import { Segmented } from "@/ui/segmented";
 import { Bleed } from "@/ui/bleed";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { BookList, OverviewRow } from "@/ui/fancy-row";
@@ -255,21 +256,32 @@ export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: 
 
   return (
     <View style={mode === "detail" ? styles.root : undefined}>
-      <View style={[filterBar.row, styles.bleed]}>
-        {scopes.length > 1 ? (
+      {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
+        <View style={[filterBar.row, styles.bleed]}>
+          <View style={filterBar.chips}>
+            <Segmented label="Line phase" items={phaseItems} value={linePhase} onChange={(v) => setLinePhaseAsked(v as LinePhase)} height={32} />
+          </View>
+          <FilterButton label={`L${win}`} count={activeN} onPress={() => setFiltersOpen(true)} />
+        </View>
+      ) : (
+        <View style={[filterBar.row, styles.bleed]}>
+          {scopes.length > 1 ? (
+            <ChipsEdge><Chips flush items={scopes.map(([v, label]) => [v, v === "-1" ? "Match" : abbr(label)] as [string, string])} value={String(scope)} onChange={(v) => choose({ sc: v })} /></ChipsEdge>
+          ) : <View style={filterBar.chips} />}
+          <FilterButton label={`L${win}`} count={activeN} onPress={() => setFiltersOpen(true)} />
+        </View>
+      )}
+      {mode === "list" && (listRows.length > 0 || shownLive.length > 0) && scopes.length > 1 ? (
+        <View style={[filterBar.row, styles.bleed]}>
           <ChipsEdge><Chips flush items={scopes.map(([v, label]) => [v, v === "-1" ? "Match" : abbr(label)] as [string, string])} value={String(scope)} onChange={(v) => choose({ sc: v })} /></ChipsEdge>
-        ) : <View style={filterBar.chips} />}
-        <FilterButton label={`L${win}`} count={activeN} onPress={() => setFiltersOpen(true)} />
-      </View>
+        </View>
+      ) : null}
       {activeN > 0 ? (
         <HScroll style={styles.bleed} contentContainerStyle={filterBar.active} accessibilityLabel="Active filters">
           {win !== 10 ? <ActiveChip label={`Window L${win}`} onClear={() => { setWin(10); setMl(undefined); }} /> : null}
           {here ? <ActiveChip label={`At ${venueName}`} onClear={() => { setHere(false); setMl(undefined); }} /> : null}
           <Press onPress={() => { setWin(10); setHere(false); setMl(undefined); }} accessibilityRole="button"><Text style={filterBar.clear}>Clear all</Text></Press>
         </HScroll>
-      ) : null}
-      {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
-        <Chips sub items={phaseItems} value={linePhase} onChange={(v) => setLinePhaseAsked(v as LinePhase)} />
       ) : null}
       <FilterSheet
         visible={filtersOpen}

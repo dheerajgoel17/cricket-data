@@ -34,6 +34,8 @@ import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll } from "@/ui/
 import { PageAtmosphere } from "@/ui/page-atmosphere";
 import { CapsuleTabs } from "@/ui/capsule";
 import { ActiveChip, ChoiceChip, ChoiceRow, Chips, FilterButton, ChipsEdge, filterBar } from "@/ui/chips";
+import { LineTabs } from "@/ui/line-tabs";
+import { Segmented } from "@/ui/segmented";
 import { HScroll } from "@/ui/h-scroll";
 import { EmptyState } from "@/ui/empty-state";
 import { InfoButton } from "@/ui/info-button";
@@ -166,7 +168,7 @@ export default function FixturePage() {
                     limitBalls={INNINGS_BALLS[f.fmt || ""]}
                     header={<MatchHeader bare item={item} onGround={store && fixtureHasGround(store, f?.venue) ? () => push(groundPath(f.id)) : undefined} />}
                     info={<MatchInfoRow item={item} />}
-                    markets={<MarketPanel fx={f} match={item.live} />}
+                    markets={(scorecard) => <MarketPanel fx={f} match={item.live} scorecard={scorecard} />}
                   />
                 </View>
               ) : (
@@ -178,20 +180,33 @@ export default function FixturePage() {
                 </Animated.View>
               )}
               {!bodyReady ? <Working label="Loading…" rows={4} /> : null}
-              {/* CapsuleTabs scroll with content — sticky under BlurBar hides the band on native. */}
+              {/* Underline section tabs (site PillGroup sub twin). */}
               {bodyReady ? (
-                <View style={styles.sections}><CapsuleTabs label="Sections" items={tabs} value={tab} onChange={setTab} /></View>
+                <View style={styles.sections}><LineTabs label="Sections" items={tabs as [string, string][]} value={tab} onChange={setTab} /></View>
               ) : null}
               {!bodyReady ? null : tab === "props" ? (
                 <>
+                  {ordered.length ? (
+                    <View style={filterBar.row}>
+                      <View style={filterBar.chips}>
+                        <Segmented label="Line phase" items={phaseItems as [string, string][]} value={propPhase} onChange={(v) => setLinePhase(v as LinePhase)} height={32} />
+                      </View>
+                      <FilterButton label={WIN_LABEL[filters.win]} count={active.length} onPress={() => {
+                        setDraft({ win: filters.win, sort: filters.sort, team: filters.team });
+                        setFiltersOpen(true);
+                      }} />
+                    </View>
+                  ) : null}
                   <View style={filterBar.row}>
                     <ChipsEdge>
                       <CapsuleTabs flush label="Stat" items={[["all", "All props"], ...statKeys.map((k) => [k, propStatLabel(k)] as [string, string])]} value={stat} onChange={(stat) => setFilters((s) => ({ ...s, stat }))} />
                     </ChipsEdge>
-                    <FilterButton label={WIN_LABEL[filters.win]} count={active.length} onPress={() => {
-                      setDraft({ win: filters.win, sort: filters.sort, team: filters.team });
-                      setFiltersOpen(true);
-                    }} />
+                    {!ordered.length ? (
+                      <FilterButton label={WIN_LABEL[filters.win]} count={active.length} onPress={() => {
+                        setDraft({ win: filters.win, sort: filters.sort, team: filters.team });
+                        setFiltersOpen(true);
+                      }} />
+                    ) : null}
                   </View>
                   {active.length ? (
                     <HScroll contentContainerStyle={filterBar.active} accessibilityLabel="Active filters">
@@ -199,7 +214,6 @@ export default function FixturePage() {
                       <Press accessibilityRole="button" onPress={() => setFilters((s) => ({ ...s, win: DEFAULTS.win, sort: DEFAULTS.sort, team: DEFAULTS.team }))}><Text style={filterBar.clear}>Clear all</Text></Press>
                     </HScroll>
                   ) : null}
-                  {ordered.length ? <Chips sub items={phaseItems} value={propPhase} onChange={(v) => setLinePhase(v as LinePhase)} /> : null}
                   {isLoading && !ordered.length ? (
                     <Working label="Scoring this match's lines…" rows={4} caption />
                   ) : error && !here.length ? (
@@ -283,7 +297,7 @@ const styles = StyleSheet.create({
   },
   pad: { paddingHorizontal: space.gutter, paddingTop: space.snug },
   bleed: { marginHorizontal: -space.gutter },
-  sections: { paddingTop: rhythm.top },
+  sections: { paddingTop: space.tight },
   titleRow: { flexDirection: "row", alignItems: "center", gap: space.tight, paddingTop: space.group, paddingBottom: space.snug },
   title: { ...type.heading, color: color.foreground },
   empty: { ...type.callout, color: color["muted-foreground"] },

@@ -341,28 +341,31 @@ export function ScorecardCard({ match, teams, header, info, markets, order, limi
   match: any; teams?: Side[]; header: ReactNode;
   /** Series · format · status — top of the header, above the colour band (site MatchInfoRow). */
   info?: ReactNode;
-  /** Odds strip / MarketPanel — under the live strip, above Full scorecard. */
-  markets?: ReactNode;
+  /** MarketPanel (or render prop) — under the live strip; pass scorecard body into MarketPanel for stacked Accordion expanders. */
+  markets?: ReactNode | ((scorecard: ReactNode | null) => ReactNode);
   /** [left, right] team names of the band, for the strip. */ order?: [string, string]; limitBalls?: number | null;
 }) {
   const [open, setOpen] = useState(false);
   const full = cardInns(match).length > 0;
   const board = liveBoard(match);
   const strip = !!board && (!!board.batters.length || !!board.bowler || !!board.overs.length);
+  const scorecard = full ? <ExpandedScorecard match={match} teams={teams} limitBalls={limitBalls} /> : null;
+  const paired = typeof markets === "function";
+  const marketsNode = paired ? markets(scorecard) : markets;
   return (
     <View style={styles.cardBox} accessibilityLabel="Scorecard">
       {info}
       {header}
       {strip ? <LiveBoard match={match} teams={teams} order={order} flat /> : null}
-      {markets}
-      {full ? (
+      {marketsNode}
+      {!paired && full ? (
         <>
           <Press scale={1} onPress={() => setOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.fullRow}>
             <Ionicons name="grid-outline" size={icon.md} color={color["muted-foreground"]} />
             <Text style={styles.fullText}>{open ? "Hide scorecard" : "Full scorecard"}</Text>
             <Ionicons name={open ? "chevron-up" : "chevron-down"} size={icon.sm} color={color["muted-foreground"]} />
           </Press>
-          {open && <ExpandedScorecard match={match} teams={teams} limitBalls={limitBalls} />}
+          {open && scorecard}
         </>
       ) : null}
     </View>

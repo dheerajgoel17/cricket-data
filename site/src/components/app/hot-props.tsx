@@ -614,8 +614,21 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
   if (!isLoading && !scoring && !priced.length && !otherDay && !quoted.length) return onFixture ? <EmptyState icon={<ChartBarIcon />} title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
   const waiting = !ordered.length && (isLoading || scoring); // rows are still coming in and none of those so far is in this window: not "no rows" yet
   const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
+  const filterBtn = <FilterButton count={active.length} onClick={() => setFiltersOpen(true)} />;
+  const chipsRow = (
+    <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter py-tight">
+      <PillGroup chips layoutId="hot-stat" label="Prop type" resetValue={teams ? "all" : undefined} value={stat} onChange={(v) => update({ stat: v })} items={tabs} className="min-w-0 flex-1" />
+      {!showPhase ? filterBtn : null}
+    </div>
+  );
+  const activeRow = active.length > 0 ? (
+    <ScrollRow className="-mx-gutter flex items-center gap-snug px-gutter pb-tight" aria-label="Active filters">
+      {active.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => update(clearFilter(sc, f.key))} />)}
+      <button type="button" onClick={() => update({ ...DEFAULTS, stat: sc.stat })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
+    </ScrollRow>
+  ) : null;
   return (
-    <section aria-label="Player props" className="flex flex-col gap-stack">
+    <section aria-label="Player props" className="flex flex-col gap-tight">
       {urlState && isLoading && <DateStripSkeleton flush />}
       {urlState && !isLoading && (
         <DateStrip layoutId="hot-day" label="Day" value={day} onChange={(v) => update({ day: v, match: "all" })} cells={hotDayCells()} flush />
@@ -626,47 +639,34 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
           label="Matches"
           value={pick}
           onChange={(v) => update({ match: v })}
-          className="w-auto max-w-full"
+          className="w-auto max-w-full px-gutter"
           itemClassName="h-auto min-h-control whitespace-normal px-snug py-tight"
           items={[["all", "All"], ...matchChips.map((f) => [f.id, <MatchChip key={f.id} f={f} />] as [string, ReactNode])]}
         />
       )}
       {showPhase ? (
-        <PillGroup
-          sub
-          layoutId="hot-line-phase"
-          label="Line phase"
-          value={linePhase}
-          onChange={(v) => setLinePhase(v as LinePhase)}
-          className="-mx-gutter px-gutter"
-          items={phaseItems}
-        />
+        <div className="-mx-gutter flex min-w-0 items-center gap-snug border-b border-hairline px-gutter py-tight">
+          <PillGroup
+            segmented
+            layoutId="hot-line-phase"
+            label="Line phase"
+            value={linePhase}
+            onChange={(v) => setLinePhase(v as LinePhase)}
+            className="min-w-0"
+            items={phaseItems}
+          />
+          <span className="ml-auto shrink-0">{filterBtn}</span>
+        </div>
       ) : null}
       {urlState ? (
-        <StickyFilterBand className="-mt-snug">
-          <div className="flex min-w-0 items-center gap-snug px-gutter py-snug">
-            <PillGroup chips layoutId="hot-stat" label="Prop type" resetValue={teams ? "all" : undefined} value={stat} onChange={(v) => update({ stat: v })} items={tabs} className="min-w-0 flex-1" />
-            <FilterButton count={active.length} onClick={() => setFiltersOpen(true)} />
-          </div>
-          {active.length > 0 && (
-            <ScrollRow className="flex items-center gap-snug px-gutter py-snug" aria-label="Active filters">
-              {active.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => update(clearFilter(sc, f.key))} />)}
-              <button type="button" onClick={() => update({ ...DEFAULTS, stat: sc.stat })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
-            </ScrollRow>
-          )}
+        <StickyFilterBand>
+          {chipsRow}
+          {activeRow}
         </StickyFilterBand>
       ) : (
         <div className="flex flex-col">
-          <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter py-snug">
-            <PillGroup chips layoutId="hot-stat" label="Prop type" resetValue={teams ? "all" : undefined} value={stat} onChange={(v) => update({ stat: v })} items={tabs} className="min-w-0 flex-1" />
-            <FilterButton count={active.length} onClick={() => setFiltersOpen(true)} />
-          </div>
-          {active.length > 0 && (
-            <ScrollRow className="-mx-gutter flex items-center gap-snug px-gutter" aria-label="Active filters">
-              {active.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => update(clearFilter(sc, f.key))} />)}
-              <button type="button" onClick={() => update({ ...DEFAULTS, stat: sc.stat })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
-            </ScrollRow>
-          )}
+          {chipsRow}
+          {activeRow}
         </div>
       )}
       <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={update} choices={choices} />

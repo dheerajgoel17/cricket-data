@@ -341,33 +341,40 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
           )}
         </StickyFilterBand>
       ) : (
-        <div className="flex flex-col gap-snug">
-          {/* second level under the underlined section tabs: small outlined chips and the one filter button */}
-          <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter">
-            {scopes.length > 1 ? (
+        <div className="flex flex-col gap-tight">
+          {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
+            <div className="-mx-gutter flex min-w-0 items-center gap-snug border-b border-hairline px-gutter py-tight">
+              <PillGroup
+                segmented
+                layoutId="fancy-line-phase"
+                label="Line phase"
+                value={linePhase}
+                onChange={(v) => setLinePhase(v as LinePhase)}
+                className="min-w-0"
+                items={phaseItems}
+              />
+              <span className="ml-auto shrink-0">
+                <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />
+              </span>
+            </div>
+          ) : (
+            <div className="-mx-gutter flex min-w-0 items-center justify-end gap-snug px-gutter py-tight">
+              <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />
+            </div>
+          )}
+          {scopes.length > 1 ? (
+            <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter py-tight">
               <PillGroup chips layoutId="fancy-scope" label="Scope" resetValue="-1" value={String(scope)} onChange={setScope}
                 className="min-w-0 flex-1"
                 items={scopes.map(([v, label]) => [v, v === "-1" ? "Match" : <span key={v} className="flex items-center gap-tight"><TeamBadge name={label} size="xs" />{abbr(label)}</span>] as [string, React.ReactNode])} />
-            ) : <span className="min-w-0 flex-1" />}
-            <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />
-          </div>
+            </div>
+          ) : null}
           {activeFilters.length > 0 && (
-            <ScrollRow className="-mx-gutter flex items-center gap-snug px-gutter" aria-label="Active filters">
+            <ScrollRow className="-mx-gutter flex items-center gap-snug px-gutter pb-tight" aria-label="Active filters">
               {activeFilters.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => set(f.key === "mw" ? { mw: "" } : { mv: "" })} />)}
               <button type="button" onClick={() => set({ mw: "", mv: "" })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
             </ScrollRow>
           )}
-          {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
-            <PillGroup
-              sub
-              layoutId="fancy-line-phase"
-              label="Line phase"
-              value={linePhase}
-              onChange={(v) => setLinePhase(v as LinePhase)}
-              className="-mx-gutter px-gutter"
-              items={phaseItems}
-            />
-          ) : null}
         </div>
       )}
       <FancyFilters open={filtersOpen} onOpenChange={setFiltersOpen} win={win} here={here} venueName={venueName} hasVenue={venueIdx.length > 0}

@@ -1,14 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChartBarIcon } from "@heroicons/react/24/outline";
+import { ChartBarIcon, ChevronDownIcon, TableCellsIcon } from "@heroicons/react/24/outline";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
 import { favIndex as favIndexOf, favRun, fmtOdds, selectionRun, sessionShown, sideSeries, withNow } from "@cricket/engine/market-series.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 import { heldAt } from "@cricket/engine/smooth-line.js";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { LinePlot } from "./line-plot";
 import { PillGroup } from "./pill-group";
@@ -105,7 +104,7 @@ export function OddsStrip({ markets, className }: { markets: any; className?: st
   if (!m3 && !m && !extras.length) return null;
   if (m3) {
     return (
-      <div className={cn("flex flex-col gap-snug px-gutter py-snug", className)} aria-label="Match odds and lines on offer">
+      <div className={cn("flex flex-col gap-tight px-gutter py-tight", className)} aria-label="Match odds and lines on offer">
         <div className="grid grid-cols-3 divide-x divide-hairline" role="list">
           {m3.map((r: any) => (
             <div key={r.id} className="flex min-w-0 flex-col items-center gap-tight px-snug first:pl-0 last:pr-0" role="listitem">
@@ -114,12 +113,12 @@ export function OddsStrip({ markets, className }: { markets: any; className?: st
             </div>
           ))}
         </div>
-        {extras.length ? <div className="flex divide-x divide-hairline border-t border-hairline pt-snug" role="list">{extras}</div> : null}
+        {extras.length ? <div className="flex divide-x divide-hairline border-t border-hairline pt-tight" role="list">{extras}</div> : null}
       </div>
     );
   }
   return (
-    <div className={cn("flex flex-col gap-snug px-gutter py-snug", className)} aria-label="Match odds and lines on offer">
+    <div className={cn("flex flex-col gap-tight px-gutter py-tight", className)} aria-label="Match odds and lines on offer">
       <div className="flex divide-x divide-hairline" role="list">
         {m ? (
           <div className="flex min-w-0 flex-[1.2] flex-col items-center gap-tight px-snug first:pl-0" role="listitem">
@@ -199,11 +198,13 @@ export function LineTrail({ a, b, start, live, pick, title = "In-play line", cla
   return <div className={className}><MoveChart series={[{ id: "line", label: "Line", tone: "back", points: held }]} decimals={1} title={title} label={`${title} movement`} /></div>;
 }
 
+const expandBtn = "flex min-h-control min-w-0 flex-1 items-center justify-between gap-tight bg-background/60 px-gutter py-tight text-left text-callout outline-none hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+
 /**
- * Below the scoreboard on the fixture page: what is on offer now (OddsStrip), then match-odds and session/run-line graphs behind an accordion like Full scorecard.
- * Prices are the live source's own, saved when they change; nothing when the match has no logged prices.
+ * Below the scoreboard: OddsStrip always on; Price & runs movement and Full scorecard stacked (one open at a time).
+ * Prices are the live source's own; nothing when there are no prices and no scorecard.
  */
-export function MarketPanel({ fx, match }: { fx: any; match: any }) {
+export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; /** Expanded Full scorecard body (site ScorecardBody). */ scorecard?: ReactNode }) {
   const sides = (match?.teams || []).map((t: any) => t.name).filter(Boolean);
   const [a, b] = sides.length === 2 ? sides : [fx?.a || "", fx?.b || ""];
   const start = match?.start || fx?.start || "";
@@ -215,35 +216,57 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
     return [...named(data?.session, "s", "Session"), ...named(data?.lambi, "l", "Run line")];
   }, [data]);
   const [pick, setPick] = useState("");
-  const [section, setSection] = useState("");
+  const [open, setOpen] = useState<"" | "movement" | "scorecard">("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;
   const now = sessionShown(match?.markets || null, q.data?.session); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
   const graphs = hasOdds || !!chosen;
-  if (!graphs && !now) return null;
+  const hasCard = !!scorecard;
+  if (!graphs && !now && !hasCard) return null;
+  const toggle = (id: "movement" | "scorecard") => setOpen((cur) => (cur === id ? "" : id));
   return (
     <section aria-label="Match odds and line movement" className="flex flex-col border-t border-hairline bg-card">
       <OddsStrip markets={now} />
-      {graphs ? (
-        <Accordion type="single" collapsible value={section} onValueChange={setSection} className="min-w-0 border-t border-hairline">
-          <AccordionItem value="movement" className="border-0">
-            <AccordionTrigger className="min-h-control gap-snug rounded-none bg-background/60 px-gutter py-tight text-callout hover:bg-surface-hover hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
-              <span className="flex min-w-0 items-center gap-snug">
-                <ChartBarIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-                {section ? "Hide odds movement" : "Odds movement"}
-              </span>
-            </AccordionTrigger>
-            <AccordionContent className="flex flex-col gap-0 border-t border-hairline py-0">
-              {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /> : null}
-              {chosen ? (
-                <div className={cn(hasOdds && "border-t border-hairline")}>
-                  <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
-                    controls={lines.length > 1 ? <PillGroup chips label="Line" items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} layoutId="market-lines" /> : undefined} />
+      {graphs || hasCard ? (
+        <div className="flex min-w-0 flex-col border-t border-hairline">
+          {graphs ? (
+            <>
+              <button type="button" aria-expanded={open === "movement"} onClick={() => toggle("movement")} className={cn(expandBtn, "w-full")}>
+                <span className="flex min-w-0 items-center gap-tight">
+                  <ChartBarIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                  <span className="truncate">{open === "movement" ? "Hide price & runs movement" : "Price & runs movement"}</span>
+                  <Badge variant="secondary">Beta</Badge>
+                </span>
+                <ChevronDownIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open === "movement" && "rotate-180")} aria-hidden />
+              </button>
+              {open === "movement" ? (
+                <div className="flex flex-col gap-0 border-t border-hairline">
+                  {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /> : null}
+                  {chosen ? (
+                    <div className={cn(hasOdds && "border-t border-hairline")}>
+                      <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
+                        controls={lines.length > 1 ? <PillGroup chips label="Line" items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} layoutId="market-lines" /> : undefined} />
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+            </>
+          ) : null}
+          {hasCard ? (
+            <>
+              <button type="button" aria-expanded={open === "scorecard"} onClick={() => toggle("scorecard")} className={cn(expandBtn, "w-full", graphs && "border-t border-hairline")}>
+                <span className="flex min-w-0 items-center gap-tight">
+                  <TableCellsIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                  <span className="truncate">{open === "scorecard" ? "Hide scorecard" : "Full scorecard"}</span>
+                </span>
+                <ChevronDownIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open === "scorecard" && "rotate-180")} aria-hidden />
+              </button>
+              {open === "scorecard" && scorecard ? (
+                <div className="border-t border-hairline px-gutter">{scorecard}</div>
+              ) : null}
+            </>
+          ) : null}
+        </div>
       ) : null}
     </section>
   );
