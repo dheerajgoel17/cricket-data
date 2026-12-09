@@ -921,7 +921,9 @@
     "exports": [
       "LinePlot"
     ],
-    "dependencies": []
+    "dependencies": [
+      "mobile/src/ui/text.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/line-stepper.tsx",

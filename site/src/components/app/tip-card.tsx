@@ -222,7 +222,7 @@ export function PnlCurve({ series, at = null, onAt = () => {}, className }: { se
   if (series.length < 2) return null;
   const end = series[series.length - 1];
   return <LinePlot className={className} series={[{ id: "units", className: end >= 0 ? "text-primary" : "text-miss", points: [0, ...series].map((y, t) => ({ t, y })) }]}
-    rails={[0]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, now ${units(end)}`} />;
+    rails={[{ v: 0, label: "0" }]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, now ${units(end)}`} />;
 }
 
 /** The head of the Tips page: whose record this is, the units as the one big figure, the curve under it, then Settled / W–L / Hit rate. */

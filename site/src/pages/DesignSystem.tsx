@@ -619,7 +619,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MarketPanel"
-          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: the favourite's back and lay on a 2-way board, or home / Draw / away back and lay on a Test; plus the session and run line with their overs, as the source writes them) and two separate line graphs (MoveChart, drawn by LinePlot): match odds (OddsGraph: a side A / side B / Both switch of back odds, the other side worked out from the favourite's lay; a Test stays on the current favourite alone) and line movement. A price holds until the next change; nothing is smoothed or invented."
+          description="Fixture page, below the scoreboard: what is on offer now (OddsStrip: on a 2-way match one row — favourite Back/Lay tiles beside session and run-line columns; on a Test three equal home / Draw / away Back/Lay columns, with session and run line below) and two separate line graphs (MoveChart, drawn by LinePlot with left/right rail captions for high, mean and low): match odds (OddsGraph: side A / side B / Both on a 2-way board; home / Draw / away pills on a Test with match3) and line movement. A price holds until the next change; nothing is smoothed or invented."
           source="components/app/market-panel.tsx"
           canvasClassName="items-stretch bg-background"
         >
@@ -644,6 +644,24 @@ export function DesignSystemPage() {
                 ],
                 session: { a: "0", b: "0" }, session_overs: "65",
               }} />
+              <div className="border-t border-hairline px-gutter py-snug">
+                <OddsGraph
+                  fmt="Test"
+                  match3={[
+                    { id: "home", abbr: "SA-W", name: "South Africa Women", back: 20, lay: 21 },
+                    { id: "draw", abbr: "DRAW", name: "Draw", back: 2.62, lay: 2.64 },
+                    { id: "away", abbr: "IND-W", name: "India Women", back: 1.74, lay: 1.75 },
+                  ]}
+                  teams={[{ name: "South Africa Women", abbr: "SA-W" }, { name: "India Women", abbr: "IND-W" }]}
+                  fallback={["South Africa Women", "India Women"]}
+                  points={[
+                    { t: 0, back: 2.6, lay: 2.62, fav: "Draw" },
+                    { t: 6e5, back: 1.8, lay: 1.82, fav: "IND-W" },
+                    { t: 12e5, back: 18, lay: 19, fav: "SA-W" },
+                    { t: 18e5, back: 20, lay: 21, fav: "SA-W" },
+                  ]}
+                />
+              </div>
             </div>
           </div>
         </PreviewFrame>
@@ -712,7 +730,7 @@ export function DesignSystemPage() {
             <TipCard tip={{ id: "sample-add", source: "telegram", tipster_key: "sample_tg", tipster_name: "Sample TG", posted_at: "2026-11-29T11:00:00Z", kind: "fancy", side: "over", line: 0.5, market: "match_draw", odds: 8.6, action: "back", units: 1, status: "position_entry", match_key: "IND vs AUS" }} />
           </div>
         </PreviewFrame>
-        <PreviewFrame title="PnlCurve" description="Cumulative units across the settled tips shown, zero rail; green when up, red when down. Drawn by LinePlot (components/app/line-plot.tsx), the one line chart: smooth line, gradient fill, ringed dot on touch." source="components/app/tip-card.tsx">
+        <PreviewFrame title="PnlCurve" description="Cumulative units across the settled tips shown, zero rail with left/right captions; green when up, red when down. Drawn by LinePlot (components/app/line-plot.tsx), the one line chart: smooth line, gradient fill, labeled rails, ringed dot on touch." source="components/app/tip-card.tsx">
           <div className="w-full max-w-lg px-gutter"><PnlCurve series={[1, 0, 2.5, 2, 4, 3.2, 5.1]} /></div>
         </PreviewFrame>
         <PreviewFrame title="TipsHero" description="Head of the Tips page: whose record it is, units as the one big figure, the curve, then Settled / W–L / Hit rate. Tipsters are chosen with PillGroup chips whose labels are TipsterLabel." source="components/app/tip-card.tsx" canvasClassName="items-stretch bg-background">

@@ -3,7 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { Text } from "@/ui/text";
 import { color, space, tint, type } from "@/ui/tokens";
 
-export type BadgeVariant = "default" | "secondary" | "destructive" | "outline" | "miss";
+export type BadgeVariant = "default" | "secondary" | "destructive" | "outline" | "hit" | "pending" | "miss";
 
 /** Twin of the site's shadcn `Badge` (components/ui/badge.tsx): same variants, a full-round chip with a small label. */
 const LOOK: Record<BadgeVariant, { bg: string; fg: string; border?: string }> = {
@@ -11,6 +11,8 @@ const LOOK: Record<BadgeVariant, { bg: string; fg: string; border?: string }> = 
   secondary: { bg: color.secondary, fg: color["secondary-foreground"] },
   destructive: { bg: color.destructive, fg: color.foreground },
   outline: { bg: "transparent", fg: color.foreground, border: color.border },
+  hit: { bg: tint.primary(0.15), fg: color.primary },
+  pending: { bg: tint.amber(0.15), fg: color.amber },
   miss: { bg: tint.miss(0.15), fg: color.miss },
 };
 

@@ -1,17 +1,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { Text } from "@/ui/text";
+import { Badge } from "@/ui/badge";
 import { Segmented } from "@/ui/segmented";
 import { Chips } from "@/ui/chips";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
-import { lineSeries, oddsViews, pair, type Series, type Tone } from "@/lib/market";
+import { lineSeries, oddsViews, type Series, type Tone } from "@/lib/market";
 import { heldAt } from "@cricket/engine/smooth-line.js";
 import { fmtOdds, sessionShown, withNow } from "@cricket/engine/market-series.js";
 import { LinePlot } from "@/ui/line-plot";
-import { cap, color, d, dStrong, figure, fs, metric, space, surface } from "@/ui/tokens";
+import { cap, color, d, dStrong, figure, fs, metric, radius, space, surface, tint } from "@/ui/tokens";
 
 const TONE: Record<Tone, string> = { back: color.primary, lay: color.miss, low: color.primary, high: color.amber };
 const clock = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
@@ -23,9 +24,13 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
   const all = series.flatMap((s) => s.points);
   if (!all.length) return null;
   const lo = Math.min(...all.map((p) => p.y)), hi = Math.max(...all.map((p) => p.y)), t1 = Math.max(...all.map((p) => p.t));
+  const mean = all.reduce((s, p) => s + p.y, 0) / all.length;
   const fmt = (v: number) => v.toFixed(decimals);
   const shown = (s: Series) => (at == null ? s.points.at(-1)!.y : heldAt(s.points, at));
   const summary = series.map((s) => `${s.label} ${fmt(s.points[0].y)} to ${fmt(s.points.at(-1)!.y)}`).join(", ");
+  const rails = lo === hi
+    ? [{ v: lo, label: fmt(lo) }]
+    : [{ v: hi, label: fmt(hi) }, { v: mean, label: fmt(mean) }, { v: lo, label: fmt(lo) }];
   return (
     <View style={styles.card}>
       {controls ? <View style={styles.controls}>{controls}</View> : null}
@@ -34,7 +39,7 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
         <Text style={styles.time}>{at == null ? `Now · ${clock(t1)}` : clock(at)}</Text>
       </View>
       {series.length === 1 ? <Text style={[styles.big, { color: TONE[series[0].tone] }]}>{fmt(shown(series[0]))}</Text> : null}
-      <View style={styles.plot}><LinePlot series={plot} rails={[lo, hi]} at={at} onAt={setAt} label={`${label}: ${summary}`} /></View>
+      <View style={styles.plot}><LinePlot series={plot} rails={rails} at={at} onAt={setAt} label={`${label}: ${summary}`} /></View>
       {series.length > 1 ? (
         <View style={styles.stats}>
           {series.map((s, i) => (
@@ -49,38 +54,110 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
   );
 }
 
-/** What is on offer now, as the source writes it: the favourite's back and lay (2-way), or home / Draw / away back and lay (`match3`, Test/FC), plus the session / run line with the overs it is for. Raw figures. */
-export function OddsStrip({ markets }: { markets: any }) {
-  if (!markets) return null;
-  const m3 = Array.isArray(markets.match3) && markets.match3.length === 3 ? markets.match3 : null;
-  const m = markets.match, session = pair(markets.session), lambi = pair(markets.lambi);
-  const odds = (v: number | null | undefined, raw: string | undefined) => (v != null ? fmtOdds(v) : raw || "–");
-  const cell = (k: string, v: string) => <View key={k} style={styles.cell}><Text style={styles.cap}>{k}</Text><Text style={styles.cellFig}>{v}</Text></View>;
-  const three = (r: any) => (
-    <View key={r.id} style={styles.cell}>
-      <Text style={styles.cap}>{r.abbr || r.name}</Text>
-      <View style={styles.pair}>
-        <Text style={[styles.cellFig, { color: color.primary }]}>{odds(r.back, r.back_raw)}</Text>
-        <Text style={[styles.cellFig, { color: color.miss }]}>{odds(r.lay, r.lay_raw)}</Text>
+/** A session / run line: priced as lower = lay (no), higher = back (yes); both ≤ 0 is suspended (still on the board until `sessionShown` ages it off). */
+type LineOffer = { suspended: true } | { suspended?: false; back: string; lay: string };
+const linePair = (p?: { a?: string; b?: string } | null): LineOffer | null => {
+  if (!p || !(p.a || p.b)) return null;
+  if (![p.a, p.b].some((v) => Number(v) > 0)) return { suspended: true };
+  const figs = [p.a, p.b].filter(Boolean).sort((x, y) => (parseFloat(x as string) || 0) - (parseFloat(y as string) || 0)) as string[];
+  return { back: figs[figs.length - 1], lay: figs[0] };
+};
+
+/** Native price cell: tall thumb target, Back green / Lay red wash — not a web CSS grid port. */
+function PricePair({ back, lay }: { back: string; lay: string }) {
+  return (
+    <View style={styles.pair}>
+      <View style={[styles.price, styles.priceBack]}>
+        <Text style={styles.priceCap}>Back</Text>
+        <Text style={[styles.priceFig, { color: color.primary }]} numberOfLines={1}>{back}</Text>
+      </View>
+      <View style={[styles.price, styles.priceLay]}>
+        <Text style={styles.priceCap}>Lay</Text>
+        <Text style={[styles.priceFig, { color: color.miss }]} numberOfLines={1}>{lay}</Text>
       </View>
     </View>
   );
-  const cells = [
-    ...(m3 ? m3.map(three) : m ? [cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, odds(m.back, m.back_raw)), cell("Lay", odds(m.lay, m.lay_raw))] : []),
-    ...(session ? [cell(`Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`, session)] : []),
-    ...(lambi ? [cell(`Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`, lambi)] : []),
-  ];
-  return cells.length ? <View style={styles.strip} accessibilityLabel="Match odds and lines on offer">{cells}</View> : null;
 }
 
-function OddsGraph({ points, teams, fallback, fmt }: { points: any[]; teams: any[]; fallback: [string, string]; fmt?: string }) {
-  const o = useMemo(() => oddsViews(points, teams, fallback, fmt), [points, teams, fallback, fmt]);
+function MarketCol({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) {
+  return (
+    <View style={[styles.market, wide && styles.marketWide]}>
+      <Text style={styles.marketLabel} numberOfLines={1}>{label}</Text>
+      {children}
+    </View>
+  );
+}
+
+/**
+ * Native odds board under the scoreboard (job twin of web OddsStrip — not a layout copy).
+ * Horizontal scroll when home/Draw/away or fav+lines need more than one thumb-width; tall Back/Lay cells for finger targets.
+ */
+export function OddsStrip({ markets }: { markets: any }) {
+  if (!markets) return null;
+  const m3 = Array.isArray(markets.match3) && markets.match3.length === 3 ? markets.match3 : null;
+  const m = markets.match, session = linePair(markets.session), lambi = linePair(markets.lambi);
+  const odds = (v: number | null | undefined, raw: string | undefined) => (v != null ? fmtOdds(v) : raw || "–");
+  const offerBody = (offer: LineOffer) => (offer.suspended
+    ? (
+      <View style={styles.susp} accessibilityLabel="Suspended">
+        <Badge variant="pending">Suspended</Badge>
+      </View>
+    )
+    : <PricePair back={offer.back} lay={offer.lay} />);
+  const cols: React.ReactNode[] = [];
+  if (m3) {
+    for (const r of m3) {
+      cols.push(
+        <MarketCol key={r.id} label={r.abbr || r.name}>
+          <PricePair back={odds(r.back, r.back_raw)} lay={odds(r.lay, r.lay_raw)} />
+        </MarketCol>,
+      );
+    }
+  } else if (m) {
+    cols.push(
+      <MarketCol key="fav" label={markets.fav?.abbr || markets.fav?.name || "Fav"} wide>
+        <PricePair back={odds(m.back, m.back_raw)} lay={odds(m.lay, m.lay_raw)} />
+      </MarketCol>,
+    );
+  }
+  if (session) {
+    cols.push(
+      <MarketCol key="session" label={`Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`}>
+        {offerBody(session)}
+      </MarketCol>,
+    );
+  }
+  if (lambi) {
+    cols.push(
+      <MarketCol key="lambi" label={`Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`}>
+        {offerBody(lambi)}
+      </MarketCol>,
+    );
+  }
+  if (!cols.length) return null;
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      bounces={Platform.OS === "ios"}
+      overScrollMode="never"
+      contentContainerStyle={styles.board}
+      accessibilityLabel="Match odds and lines on offer"
+    >
+      {cols}
+    </ScrollView>
+  );
+}
+
+function OddsGraph({ points, teams, fallback, fmt, match3 }: { points: any[]; teams: any[]; fallback: [string, string]; fmt?: string; match3?: any[] | null }) {
+  const o = useMemo(() => oddsViews(points, teams, fallback, fmt, match3), [points, teams, fallback, fmt, match3]);
   const [pick, setPick] = useState("");
   const view = o.views[pick] ? pick : o.home;
   const series = o.views[view];
-  const items: [string, string][] = [["a", o.names[0]], ["b", o.names[1]], ["both", "Both"]];
+  const items: [string, string][] = (o as any).tabs || [["a", o.names[0]], ["b", o.names[1]], ["both", "Both"]];
+  const title = o.title || (view === "both" || !o.switchable ? "Back odds" : `${series[0].label} · back odds`);
   return (
-    <MoveChart series={series} title={o.title || (view === "both" || !o.switchable ? "Back odds" : `${series[0].label} · back odds`)} label={view === "both" ? "Match odds movement, both sides back" : "Match odds movement"}
+    <MoveChart series={series} title={title} label={view === "both" ? "Match odds movement, both sides back" : "Match odds movement"}
       controls={o.switchable ? <Segmented label="Side" items={items} value={view} onChange={setPick} height={32} /> : undefined} />
   );
 }
@@ -122,28 +199,53 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   return (
     <View style={styles.panel} accessibilityLabel="Match odds and line movement">
       <OddsStrip markets={now} />
-      {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={fallback} fmt={fx?.fmt || match?.fmt} /> : null}
+      {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={fallback} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /> : null}
       {chosen ? <MoveChart series={lineSeries(chosen.g)} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
         controls={lines.length > 1 ? <Chips sub items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} /> : undefined} /> : null}
     </View>
   );
 }
 
+const TILE_MIN = Platform.select({ ios: 52, android: 48, default: 48 })!;
+
 const styles = StyleSheet.create({
-  panel: { gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
-  strip: { flexDirection: "row", flexWrap: "wrap", alignItems: "flex-end", columnGap: space.stack, rowGap: space.snug, paddingVertical: space.snug },
-  cell: { gap: 2 },
-  pair: { flexDirection: "row", alignItems: "baseline", gap: space.snug },
-  cellFig: { ...figure, color: color.foreground },
-  card: { ...surface.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline, overflow: "hidden", paddingTop: space.gutter },
+  panel: { gap: space.snug, paddingVertical: space.snug, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
+  board: { flexDirection: "row", alignItems: "stretch", gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.hair },
+  market: { width: 118, gap: space.tight },
+  marketWide: { width: 132 },
+  marketLabel: { ...cap, color: color["muted-foreground"], textAlign: "center" },
+  pair: { flexDirection: "row", gap: space.hair },
+  price: {
+    flex: 1,
+    minHeight: TILE_MIN,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 2,
+    borderRadius: radius.sm,
+    paddingHorizontal: space.hair,
+    paddingVertical: space.tight,
+  },
+  priceBack: { backgroundColor: tint.primary(0.12) },
+  priceLay: { backgroundColor: tint.miss(0.12) },
+  priceCap: { ...cap, color: color["muted-foreground"] },
+  priceFig: { ...figure, fontSize: fs.metric },
+  susp: {
+    minHeight: TILE_MIN,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: radius.sm,
+    backgroundColor: tint.amber(0.12),
+    paddingHorizontal: space.snug,
+  },
+  card: { ...surface.card, marginHorizontal: space.gutter, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline, overflow: "hidden", paddingTop: space.gutter },
   controls: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
   head: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: space.snug, paddingHorizontal: space.gutter },
   cap: { ...cap, color: color["muted-foreground"] },
-  time: { ...d.caption, color: color["muted-foreground"] },
-  big: { ...dStrong.title, fontSize: fs.display, lineHeight: fs.display + 4, paddingHorizontal: space.gutter },
+  time: { ...cap, color: color["muted-foreground"] },
+  big: { ...dStrong, fontSize: fs.display, paddingHorizontal: space.gutter },
   plot: { marginHorizontal: space.gutter, marginTop: space.snug },
-  stats: { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, marginTop: space.snug, paddingVertical: space.snug },
+  stats: { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, paddingVertical: space.snug },
   stat: { flex: 1, gap: 2, paddingHorizontal: space.gutter },
   statRule: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: color.hairline },
-  metric,
+  metric: { ...metric, ...d },
 });

@@ -13,13 +13,21 @@ describe("market panel", () => {
   });
   it("shows the favourite's back and lay and the session and run line with their overs, as written", () => {
     render(<OddsStrip markets={{ fav: { abbr: "NAM" }, match: { back: 1.48, lay: 1.5, back_raw: "48", lay_raw: "50" }, session: { a: "52", b: "53" }, session_overs: "6", lambi: { a: "341", b: "343" }, lambi_overs: "50" }} />);
-    expect(screen.getByText("NAM back")).toBeTruthy();
+    expect(screen.getByText("NAM")).toBeTruthy();
     expect(screen.getByText("1.48")).toBeTruthy();
     expect(screen.getByText("1.50")).toBeTruthy();
     expect(screen.getByText("Session · 6 ov")).toBeTruthy();
-    expect(screen.getByText("52 – 53")).toBeTruthy();
+    expect(screen.getByText("52")).toBeTruthy();
+    expect(screen.getByText("53")).toBeTruthy();
     expect(screen.getByText("Run line · 50 ov")).toBeTruthy();
-    expect(screen.getByText("341 – 343")).toBeTruthy();
+    expect(screen.getByText("341")).toBeTruthy();
+    expect(screen.getByText("343")).toBeTruthy();
+  });
+  it("says Suspended when a session or run line is 0 / 0", () => {
+    render(<OddsStrip markets={{ fav: { abbr: "SW" }, match: { back: 1.5, lay: 1.51 }, session: { a: "0", b: "0" }, session_overs: "15", lambi: { a: "0", b: "0" }, lambi_overs: "20" }} />);
+    expect(screen.getAllByText("Suspended")).toHaveLength(2);
+    expect(screen.getByText("Session · 15 ov")).toBeTruthy();
+    expect(screen.getByText("Run line · 20 ov")).toBeTruthy();
   });
   it("is nothing without prices", () => {
     const { container } = render(<OddsStrip markets={null} />);
@@ -42,12 +50,13 @@ describe("market panel", () => {
   });
   it("shows the latest as the big figure and the touched moment's price while pointing", () => {
     const { container } = render(<MoveChart title="NAM · back odds" label="x" series={[{ id: "b", label: "NAM", tone: "back", points: [{ t: 0, y: 1.5 }, { t: 100, y: 1.4 }] }]} />);
-    expect(screen.getByText("1.40")).toBeTruthy();
+    const big = () => container.querySelector(".text-display") as HTMLElement;
+    expect(big().textContent).toBe("1.40");
     const area = container.querySelector(".touch-pan-y") as HTMLElement;
     area.getBoundingClientRect = () => ({ left: 0, width: 100, top: 0, height: 10, right: 100, bottom: 10, x: 0, y: 0, toJSON: () => ({}) });
     fireEvent.pointerMove(area, { clientX: 20 });
-    expect(screen.getByText("1.50")).toBeTruthy();
+    expect(big().textContent).toBe("1.50");
     fireEvent.pointerLeave(area);
-    expect(screen.getByText("1.40")).toBeTruthy();
+    expect(big().textContent).toBe("1.40");
   });
 });
