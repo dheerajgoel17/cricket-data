@@ -209,6 +209,8 @@
       "mobile/src/ui/page-atmosphere.tsx",
       "mobile/src/ui/capsule.tsx",
       "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/line-tabs.tsx",
+      "mobile/src/ui/segmented.tsx",
       "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/info-button.tsx",
@@ -1143,6 +1145,7 @@
       "mobile/src/ui/book-badge.tsx",
       "mobile/src/ui/charts.tsx",
       "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/segmented.tsx",
       "mobile/src/ui/bleed.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/fancy-row.tsx",
@@ -2306,7 +2309,6 @@
       "OddsStrip"
     ],
     "dependencies": [
-      "site/src/components/ui/accordion.tsx",
       "site/src/components/ui/badge.tsx",
       "site/src/components/app/line-plot.tsx",
       "site/src/components/app/pill-group.tsx"
@@ -2357,6 +2359,7 @@
     "platform": "web",
     "route": false,
     "exports": [
+      "CompactMatchStrip",
       "LineScore",
       "MatchInfoRow",
       "MatchScoreboard"
