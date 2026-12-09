@@ -1,6 +1,6 @@
 // The saved price rows of one match as the fixture page's two graphs read them: the favourite's match odds (back / lay) and each session / run line (by its overs).
 // Pure (the route api/market.js reads the rows and serves this). Never smooths or invents a point: a change is a point, a repeat was never stored.
-import { favIndex, favSide } from "./live.js";
+import { favIndex, favSide, pricePoints } from "./live.js";
 import { isMultiDay } from "./util.js";
 
 export { favIndex };
@@ -46,7 +46,7 @@ export function shapeSeries(rows) {
   const list = [...(rows || [])].filter((r) => Date.parse(r.at)).sort((p, q) => Date.parse(p.at) - Date.parse(q.at));
   const match = [];
   for (const r of list) {
-    const back = num(r.back), lay = num(r.lay);
+    const back = num(r.back) ?? pricePoints(r.back_raw), lay = num(r.lay) ?? pricePoints(r.lay_raw);
     if (back == null || lay == null) continue;
     // the favourite is served as the row's own side name: a short label ("SA") cannot be told from the sides' names, which is all the live match carries
     const sides = [{ name: r.home }, { name: r.away }], side = favSide({ name: r.fav_name, abbr: r.fav_abbr }, sides);
@@ -137,3 +137,6 @@ export function favRun(points, teams) {
   });
   return { name, points: priced.slice(from).map((p) => ({ t: p.t, back: p.back })) };
 }
+
+/** A decimal price as shown: two places, three when the source quoted a half point (1.105). */
+export const fmtOdds = (v) => { const s = Number(v).toFixed(3); return s.endsWith("0") ? Number(v).toFixed(2) : s; };

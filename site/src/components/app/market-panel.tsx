@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
-import { favIndex as favIndexOf, favRun, sideSeries, withNow } from "@cricket/engine/market-series.js";
+import { favIndex as favIndexOf, favRun, fmtOdds, sideSeries, withNow } from "@cricket/engine/market-series.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 import { heldAt } from "@cricket/engine/smooth-line.js";
 import { LinePlot } from "./line-plot";
@@ -65,8 +65,8 @@ export function OddsStrip({ markets, className }: { markets: any; className?: st
   return (
     <div className={cn("flex flex-wrap items-end gap-x-stack gap-y-snug px-gutter py-snug", className)} aria-label="Match odds and lines on offer">
       {m ? <>
-        {cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, m.back != null ? m.back.toFixed(2) : m.back_raw)}
-        {cell("Lay", m.lay != null ? m.lay.toFixed(2) : m.lay_raw)}
+        {cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, m.back != null ? fmtOdds(m.back) : m.back_raw)}
+        {cell("Lay", m.lay != null ? fmtOdds(m.lay) : m.lay_raw)}
       </> : null}
       {session ? cell(`Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`, session) : null}
       {lambi ? cell(`Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`, lambi) : null}
