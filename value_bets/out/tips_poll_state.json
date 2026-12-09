@@ -1,24 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-09T02:05:48.745855+00:00",
-      "id": "tg:-1004459104170:570",
-      "image": "",
-      "kwargs": {
-        "avatar": "https://fgqcuvtpguuoxgwcgqyw.supabase.co/storage/v1/object/public/avatars/tipsters/tc_edge.jpg",
-        "parent_id": "",
-        "posted_at": "2026-12-09T02:05:36+00:00",
-        "source": "telegram",
-        "url": ""
-      },
-      "last_try_at": "2026-12-09T02:14:41.625637+00:00",
-      "photo_url": "",
-      "text": "NZ Backed @ 4.3\n\nTake your predictions at FairWin247.pro \n\n#AUSvNZ",
-      "tipster_key": "tc_edge",
-      "tries": 3,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -33,6 +13,24 @@
       "last_try_at": "2026-12-07T15:41:58.005064+00:00",
       "photo_url": "",
       "text": "MI Emirates Total Sixes\n\nOver 4.5\n\n#ILT20",
+      "tipster_key": "tc_edge",
+      "tries": 4,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-09T02:05:48.745855+00:00",
+      "id": "tg:-1004459104170:570",
+      "image": "",
+      "kwargs": {
+        "avatar": "https://fgqcuvtpguuoxgwcgqyw.supabase.co/storage/v1/object/public/avatars/tipsters/tc_edge.jpg",
+        "parent_id": "",
+        "posted_at": "2026-12-09T02:05:36+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-09T02:19:15.252287+00:00",
+      "photo_url": "",
+      "text": "NZ Backed @ 4.3\n\nTake your predictions at FairWin247.pro \n\n#AUSvNZ",
       "tipster_key": "tc_edge",
       "tries": 4,
       "why": "rules read entry, the models read chatter"
