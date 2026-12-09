@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-09 13:20 IST
+# Cricket value bets - 2026-12-09 14:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 36 prices
+- **moviodds_bet365**: ok, 31 prices
 - **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 490 prices
-- **feedk**: ok, 186 prices, 4 events
-- **feedl**: ok, 732 prices, 21 events
+- **smarkets**: ok, 505 prices
+- **feedk**: ok, 150 prices, 3 events
+- **feedl**: ok, 732 prices, 19 events
 - **feedf**: ok, 256 prices, 5 events
-- **feede**: ok, 430 prices, 18 events
+- **feede**: ok, 430 prices, 14 events
 - **feedj**: ok, 697 prices, 10 events
-- **feedh**: ok, 1499 prices, 76 events
-- **feedi**: ok, 1920 prices, 41 events
+- **feedh**: ok, 1499 prices, 73 events
+- **feedi**: ok, 1932 prices, 39 events
 
-Matches starting in next 168h: **41**, markets priced: **390**, value bets: **10** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **35**, markets priced: **411**, value bets: **10** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -43,4 +43,4 @@ Matches starting in next 168h: **41**, markets priced: **390**, value bets: **10
 
 Unmatched team names (add to mappings/teams.csv): Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Danube Titans (W) (female), Delhi U23 (male), Goa U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Indonesia  (W) (female), Jharkhand U23 (male), Karnataka U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Nepal (W) (female), Oca Strikers (W) (female), Odisha U23 (male), Saurashtra U23 (male), Sohar Smashers (W) (female), Southern Hitters (male), Thailand (W) (female), Tripura U23 (male), United Arab Emirates (W) (female), Uttar Pradesh U23 (male), Uttarakhand (male), Vidarbha U23 (male), Wadi Kabir Royals (W) (female), Western Province (W) (female), Western Province (female)
 
-Runtime 230.8s. Snapshot: `odds_20261209T075014Z.jsonl.gz`
+Runtime 182.9s. Snapshot: `odds_20261209T083044Z.jsonl.gz`
