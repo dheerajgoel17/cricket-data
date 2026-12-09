@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shapeSeries, sideSeries, favIndex, thin, withNow } from "@cricket/engine/market-series.js";
+import { shapeSeries, sideSeries, favIndex, favRun, selectionRun, thin, withNow } from "@cricket/engine/market-series.js";
 import handler, { queryFor } from "../api/market.js";
 
 const row = (at, o = {}) => ({ at, home: "Italy", away: "Namibia", fav_abbr: "NAM", fav_name: "Namibia", back: null, lay: null, session_a: null, session_b: null, session_overs: null, lambi_a: null, lambi_b: null, lambi_overs: null, runs: 10, wkts: 0, overs: 2.1, cur_inn: 1, ...o });
@@ -94,6 +94,35 @@ test("a favourite that changes sides is followed, and an unclear favourite gives
 
 // the live match carries names only, and the source labels South Africa "SA": the graph once drew its price as Bangladesh's
 const named = [{ name: "South Africa" }, { name: "Bangladesh" }];
+
+test("a Test board never works out the other side", () => {
+  assert.equal(sideSeries([{ t: 1, back: 1.8, lay: 1.82, fav: "NAM" }], teams, "Test"), null);
+  assert.equal(sideSeries([{ t: 1, back: 1.8, lay: 1.82, fav: "NAM" }], teams, "FC"), null);
+});
+
+test("favRun keeps only the current favourite's stretch", () => {
+  const run = favRun([
+    { t: 1, back: 2.5, fav: "ITA" },
+    { t: 2, back: 1.9, fav: "NAM" },
+    { t: 3, back: 1.8, fav: "NAM" },
+  ], teams);
+  assert.equal(run.name, "NAM");
+  assert.deepEqual(run.points.map((p) => [p.t, p.back]), [[2, 1.9], [3, 1.8]]);
+});
+
+test("selectionRun returns only stretches when that selection was the favourite", () => {
+  const pts = [
+    { t: 1, back: 2.6, fav: "Draw" },
+    { t: 2, back: 1.8, fav: "NAM" },
+    { t: 3, back: 18, fav: "ITA" },
+    { t: 4, back: 20, fav: "ITA" },
+    { t: 5, back: 1.75, fav: "NAM" },
+  ];
+  assert.deepEqual(selectionRun(pts, teams, 0).map((p) => [p.t, p.back]), [[3, 18], [4, 20]]);
+  assert.deepEqual(selectionRun(pts, teams, 1).map((p) => [p.t, p.back]), [[2, 1.8], [5, 1.75]]);
+  assert.deepEqual(selectionRun(pts, teams, "draw").map((p) => [p.t, p.back]), [[1, 2.6]]);
+  assert.deepEqual(selectionRun([{ t: 1, back: 1.5, fav: "???" }], teams, 0), []);
+});
 
 test("a short label never hands one side's price to the other", () => {
   const sa = { home: "South Africa", away: "Bangladesh" };

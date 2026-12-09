@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { favIndex, favRun, sideSeries } from "@cricket/engine/market-series.js";
+import { favIndex, favRun, selectionRun, sideSeries } from "@cricket/engine/market-series.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 
 export type Pt = { t: number; y: number };
@@ -33,10 +33,28 @@ export function lineSeries(g: { points: any[] }, tone: [Tone, Tone] = ["low", "h
   ];
 }
 
-/** The match-odds views: side a, side b or both, from the favourite's back (the other side worked out by `sideSeries`). Null when the favourite cannot be told from the sides: then one series, the favourite's back as read. A match that can be drawn (`fmt` Test / FC) is never two-way: the current favourite alone, under their name. */
-export function oddsViews(points: any[], teams: any[], fallback: [string, string], fmt?: string) {
+/** The match-odds views: side a, side b or both, from the favourite's back (the other side worked out by `sideSeries`). Null when the favourite cannot be told from the sides: then one series, the favourite's back as read. A match that can be drawn (`fmt` Test / FC) is never two-way: with `match3`, home / Draw / away via `selectionRun`; otherwise the current favourite alone. */
+export function oddsViews(points: any[], teams: any[], fallback: [string, string], fmt?: string, match3?: any[] | null) {
   const sides = sideSeries(points, teams, fmt);
   const names: [string, string] = [teams[0]?.abbr || teams[0]?.name || fallback[0], teams[1]?.abbr || teams[1]?.name || fallback[1]];
+  const three = Array.isArray(match3) && match3.length === 3 ? match3 : null;
+  if (!sides && isMultiDay(fmt) && three) {
+    const labels = [three[0].abbr || names[0], three[1].abbr || "DRAW", three[2].abbr || names[1]];
+    const lastFav = [...points].reverse().map((p) => p.fav).find(Boolean);
+    const home = /^draw$/i.test(String(lastFav || "").trim()) ? "draw" : favIndex(lastFav, teams) === 1 ? "away" : "home";
+    const tNow = Math.max(Date.now(), ...(points || []).map((p: any) => p.t || 0));
+    const viewOf = (id: "home" | "draw" | "away", sel: 0 | 1 | "draw", i: number): Series[] => {
+      const run = selectionRun(points, teams, sel);
+      const live = three[i]?.back;
+      const pts = run.map((p: { t: number; back: number }) => ({ t: p.t, y: p.back }));
+      if (live != null && (pts.length === 0 || pts.at(-1)!.y !== live)) pts.push({ t: tNow, y: live });
+      return [{ id: "back", label: labels[i], tone: "back", points: pts.length ? pts : [{ t: tNow, y: live ?? 0 }] }];
+    };
+    return {
+      names, home, title: "", switchable: true, tabs: [["home", labels[0]], ["draw", labels[1]], ["away", labels[2]]] as [string, string][],
+      views: { home: viewOf("home", 0, 0), draw: viewOf("draw", "draw", 1), away: viewOf("away", 1, 2) } as Record<string, Series[]>,
+    };
+  }
   if (!sides && isMultiDay(fmt)) {
     const run = favRun(points, teams), who = run.name || "Favourite";
     return { names, home: "a", title: `${who} · back odds`, switchable: false, views: { a: [{ id: "back", label: who, tone: "back" as Tone, points: run.points.map((p: any) => ({ t: p.t, y: p.back })) }] } as Record<string, Series[]> };

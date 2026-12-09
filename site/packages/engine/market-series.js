@@ -138,6 +138,17 @@ export function favRun(points, teams) {
   return { name, points: priced.slice(from).map((p) => ({ t: p.t, back: p.back })) };
 }
 
+const isDrawFav = (label) => /^draw$/i.test(String(label || "").trim());
+
+/**
+ * A Test / FC board's back series for one selection from the log: only the stretches when that selection was the priced favourite
+ * (`sel`: `0` home, `1` away, or `"draw"`). Nothing is worked out from the other two. Empty when that selection was never the favourite in `points`.
+ */
+export function selectionRun(points, teams, sel) {
+  const hit = (label) => (sel === "draw" ? isDrawFav(label) : favIndex(label, teams) === sel);
+  return (points || []).filter((p) => p.back > 1 && p.fav && hit(p.fav)).map((p) => ({ t: p.t, back: p.back }));
+}
+
 /** A decimal price as shown: two places, three when the source quoted a half point (1.105). */
 export const fmtOdds = (v) => { const s = Number(v).toFixed(3); return s.endsWith("0") ? Number(v).toFixed(2) : s; };
 

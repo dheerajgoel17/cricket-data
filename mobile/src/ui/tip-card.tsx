@@ -205,7 +205,7 @@ export function PnlCurve({ series, at, onAt }: { series: number[]; at: number | 
   const end = series[series.length - 1] ?? 0;
   const plot = useMemo(() => [{ id: "units", color: end >= 0 ? color.primary : color.miss, points: [0, ...series].map((y, t) => ({ t, y })) }], [series, end]);
   if (series.length < 2) return null;
-  return <LinePlot series={plot} rails={[0]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, now ${units(end)}`} />;
+  return <LinePlot series={plot} rails={[{ v: 0, label: "0" }]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, now ${units(end)}`} />;
 }
 
 /** The head of the Tips tab (twin of the site's `TipsHero`): month sub chips, whose record it is, units as the one big figure, the curve, then Settled / W–L / Hit rate. */

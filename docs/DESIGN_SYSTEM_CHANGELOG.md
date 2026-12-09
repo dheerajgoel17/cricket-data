@@ -15,6 +15,36 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-09 — App OddsStrip: native board (not a web layout copy)
+- **Path:** `mobile/src/ui/market-panel.tsx`
+- **Change:** app OddsStrip is a horizontal-scroll native board — fixed-width market columns, thumb-tall Back/Lay cells (`tint` + `radius.sm`, Platform min heights), pending Badge for Suspended. Same job as web; not a flex/grid port.
+- **Callers:** fixture MarketPanel (app).
+
+### 2026-12-09 — OddsStrip: Suspended on 0 / 0 session or run line
+- **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`; app `Badge` gains `pending` / `hit`
+- **Change:** when session or run line is 0 / 0, a single amber wash panel (same width as Back/Lay) holds the pending `Badge` “Suspended”; still hidden after the idle window via `sessionShown`.
+- **Callers:** fixture MarketPanel OddsStrip.
+
+### 2026-12-09 — OddsStrip session / run line Back/Lay tiles
+- **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`
+- **Change:** session and run-line columns use the same Back/Lay tiles as match odds (higher = back, lower = lay), not a plain “a – b” figure.
+- **Callers:** fixture MarketPanel OddsStrip (2-way and Test extras).
+
+### 2026-12-09 — LinePlot rail captions + 2-way OddsStrip one row
+- **Path:** `site/src/components/app/line-plot.tsx`, `mobile/src/ui/line-plot.tsx`, `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, Tips `PnlCurve` callers
+- **Change:** `LinePlot` rails accept optional labels drawn left and right. `MoveChart` passes high / mean / low; Tips zero rail shows `0`. 2-way OddsStrip is one divided row (fav Back/Lay + session + run line); 3-way unchanged.
+- **Callers:** fixture MarketPanel graphs and strip; Tips units curve; DesignSystem MarketPanel / PnlCurve.
+
+### 2026-12-09 — MarketPanel OddsStrip: 2-way board matches Test tiles
+- **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`
+- **Change:** 2-way OddsStrip uses the same Back/Lay tile columns as Test (fav tiles + session / run-line columns in one divided row), not the old cramped label/value wrap.
+- **Callers:** fixture page MarketPanel (site and app); DesignSystem MarketPanel stage.
+
+### 2026-12-09 — MarketPanel: Test strip redesign + graph selection switch
+- **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, `mobile/src/lib/market.ts`, `site/packages/engine/market-series.js` (`selectionRun`)
+- **Change:** Test/FC OddsStrip is three equal columns with Back/Lay tiles (not a cramped flex of bare figures). OddsGraph on a `match3` board gets home / Draw / away pills (`selectionRun`: only logged stretches for that selection). App twin matches. Catalogue shows the 3-way strip and the selection switch.
+- **Callers:** fixture page MarketPanel (site and app); DesignSystem MarketPanel stage.
+
 ### 2026-12-09 — MarketPanel OddsStrip: Test 3-way board
 - **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, `site/packages/engine/live.js` (`parseMarkets` → `match3`)
 - **Change:** when the live source prices home / Draw / away (`match3`), OddsStrip shows three columns (abbr + back + lay) instead of the favourite pair only. 2-way strip unchanged. Catalogue stage adds a Test demo under MarketPanel.

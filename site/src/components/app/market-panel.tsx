@@ -4,9 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
-import { favIndex as favIndexOf, favRun, fmtOdds, sessionShown, sideSeries, withNow } from "@cricket/engine/market-series.js";
+import { favIndex as favIndexOf, favRun, fmtOdds, selectionRun, sessionShown, sideSeries, withNow } from "@cricket/engine/market-series.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 import { heldAt } from "@cricket/engine/smooth-line.js";
+import { Badge } from "@/components/ui/badge";
 import { LinePlot } from "./line-plot";
 import { PillGroup } from "./pill-group";
 
@@ -23,9 +24,13 @@ export function MoveChart({ series, decimals = 2, label, title, controls }: { se
   const all = series.flatMap((s) => s.points);
   if (!all.length) return null;
   const lo = Math.min(...all.map((p) => p.y)), hi = Math.max(...all.map((p) => p.y)), t1 = Math.max(...all.map((p) => p.t));
+  const mean = all.reduce((s, p) => s + p.y, 0) / all.length;
   const fmt = (v: number) => v.toFixed(decimals);
   const summary = series.map((s) => `${s.label} ${fmt(s.points[0].y)} to ${fmt(s.points.at(-1)!.y)}`).join(", ");
   const shown = (s: MoveSeries) => (at == null ? s.points.at(-1)!.y : heldAt(s.points, at));
+  const rails = lo === hi
+    ? [{ v: lo, label: fmt(lo) }]
+    : [{ v: hi, label: fmt(hi) }, { v: mean, label: fmt(mean) }, { v: lo, label: fmt(lo) }];
   return (
     <figure className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline" aria-label={label}>
       {controls ? <div className="pt-inset">{controls}</div> : null}
@@ -36,7 +41,7 @@ export function MoveChart({ series, decimals = 2, label, title, controls }: { se
         </div>
         {series.length === 1 ? <p className={cn("num-cond text-display font-emphasis", TONE[series[0].tone])}>{fmt(shown(series[0]))}</p> : null}
       </header>
-      <LinePlot className="mx-inset mt-snug" series={series.map((s) => ({ id: s.id, className: TONE[s.tone], points: s.points }))} rails={[lo, hi]} at={at} onAt={setAt} label={`${label}: ${summary}`} />
+      <LinePlot className="mx-inset mt-snug" series={series.map((s) => ({ id: s.id, className: TONE[s.tone], points: s.points }))} rails={rails} at={at} onAt={setAt} label={`${label}: ${summary}`} />
       <div className="h-2" aria-hidden />
       {series.length > 1 ? (
         <dl className="grid divide-x divide-hairline border-t border-hairline py-snug" style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}>
@@ -52,47 +57,112 @@ export function MoveChart({ series, decimals = 2, label, title, controls }: { se
   );
 }
 
-/** A session / run line is two figures: the lower is the lay (no), the higher the back (yes). Shown lay first, then back; equal figures keep that order. */
-const pair = (p?: { a?: string; b?: string } | null) => (p && (p.a || p.b) ? [p.a, p.b].filter(Boolean).sort((x, y) => (parseFloat(x as string) || 0) - (parseFloat(y as string) || 0)).join(" – ") : "");
+/** A session / run line: priced as lower = lay (no), higher = back (yes); both ≤ 0 is suspended (still on the board until `sessionShown` ages it off). */
+type LineOffer = { suspended: true } | { suspended?: false; back: string; lay: string };
+const linePair = (p?: { a?: string; b?: string } | null): LineOffer | null => {
+  if (!p || !(p.a || p.b)) return null;
+  if (![p.a, p.b].some((v) => Number(v) > 0)) return { suspended: true };
+  const figs = [p.a, p.b].filter(Boolean).sort((x, y) => (parseFloat(x as string) || 0) - (parseFloat(y as string) || 0)) as string[];
+  return { back: figs[figs.length - 1], lay: figs[0] };
+};
 
 /** What is on offer now, as the source writes it: the favourite's back and lay (2-way), or home / Draw / away back and lay (`match3`, Test/FC), plus the session / run line with the overs it is for. Raw figures; nothing is worked out. */
 export function OddsStrip({ markets, className }: { markets: any; className?: string }) {
   if (!markets) return null;
   const m3 = Array.isArray(markets.match3) && markets.match3.length === 3 ? markets.match3 : null;
-  const m = markets.match, session = pair(markets.session), lambi = pair(markets.lambi);
-  const cell = (k: string, v: string) => (
-    <div className="flex min-w-0 flex-col items-start gap-hair"><span className="label-cap text-caption text-muted-foreground">{k}</span><span className="font-condensed text-title font-emphasis leading-none tabular-nums">{v}</span></div>
-  );
+  const m = markets.match, session = linePair(markets.session), lambi = linePair(markets.lambi);
   const odds = (v: number | null | undefined, raw: string | undefined) => (v != null ? fmtOdds(v) : raw || "–");
-  return (
-    <div className={cn("flex flex-wrap items-end gap-x-stack gap-y-snug px-gutter py-snug", className)} aria-label="Match odds and lines on offer">
-      {m3 ? m3.map((r: any) => (
-        <div key={r.id} className="flex min-w-0 flex-col items-start gap-hair">
-          <span className="label-cap text-caption text-muted-foreground">{r.abbr || r.name}</span>
-          <div className="flex items-baseline gap-snug">
-            <span className="font-condensed text-title font-emphasis leading-none tabular-nums text-primary">{odds(r.back, r.back_raw)}</span>
-            <span className="font-condensed text-title font-emphasis leading-none tabular-nums text-miss">{odds(r.lay, r.lay_raw)}</span>
-          </div>
+  const blTiles = (back: string, lay: string) => (
+    <div className="grid w-full grid-cols-2 gap-hair">
+      <div className="flex min-w-0 flex-col items-center gap-hair rounded-sm bg-primary/10 px-hair py-tight">
+        <span className="label-cap text-caption text-muted-foreground">Back</span>
+        <span className="font-condensed text-title font-emphasis leading-none tabular-nums text-primary">{back}</span>
+      </div>
+      <div className="flex min-w-0 flex-col items-center gap-hair rounded-sm bg-miss/10 px-hair py-tight">
+        <span className="label-cap text-caption text-muted-foreground">Lay</span>
+        <span className="font-condensed text-title font-emphasis leading-none tabular-nums text-miss">{lay}</span>
+      </div>
+    </div>
+  );
+  /** Same footprint as Back/Lay tiles: one amber wash with the pending status badge. */
+  const suspendedPanel = (
+    <div className="flex w-full items-center justify-center rounded-sm bg-amber/10 px-hair py-3" aria-label="Suspended">
+      <Badge variant="pending">Suspended</Badge>
+    </div>
+  );
+  const lineCol = (k: string, offer: LineOffer) => (
+    <div key={k} className="flex min-w-0 flex-1 flex-col items-center gap-tight px-snug" role="listitem">
+      <span className="label-cap text-caption text-muted-foreground">{k}</span>
+      {offer.suspended ? suspendedPanel : blTiles(offer.back, offer.lay)}
+    </div>
+  );
+  const extras = [
+    ...(session ? [lineCol(`Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`, session)] : []),
+    ...(lambi ? [lineCol(`Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`, lambi)] : []),
+  ];
+  if (!m3 && !m && !extras.length) return null;
+  if (m3) {
+    return (
+      <div className={cn("flex flex-col gap-snug px-gutter py-snug", className)} aria-label="Match odds and lines on offer">
+        <div className="grid grid-cols-3 divide-x divide-hairline" role="list">
+          {m3.map((r: any) => (
+            <div key={r.id} className="flex min-w-0 flex-col items-center gap-tight px-snug first:pl-0 last:pr-0" role="listitem">
+              <span className="label-cap text-caption text-muted-foreground">{r.abbr || r.name}</span>
+              {blTiles(odds(r.back, r.back_raw), odds(r.lay, r.lay_raw))}
+            </div>
+          ))}
         </div>
-      )) : m ? <>
-        {cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, odds(m.back, m.back_raw))}
-        {cell("Lay", odds(m.lay, m.lay_raw))}
-      </> : null}
-      {session ? cell(`Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`, session) : null}
-      {lambi ? cell(`Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`, lambi) : null}
+        {extras.length ? <div className="flex divide-x divide-hairline border-t border-hairline pt-snug" role="list">{extras}</div> : null}
+      </div>
+    );
+  }
+  return (
+    <div className={cn("flex flex-col gap-snug px-gutter py-snug", className)} aria-label="Match odds and lines on offer">
+      <div className="flex divide-x divide-hairline" role="list">
+        {m ? (
+          <div className="flex min-w-0 flex-[1.2] flex-col items-center gap-tight px-snug first:pl-0" role="listitem">
+            <span className="label-cap text-caption text-muted-foreground">{markets.fav?.abbr || markets.fav?.name || "Fav"}</span>
+            {blTiles(odds(m.back, m.back_raw), odds(m.lay, m.lay_raw))}
+          </div>
+        ) : null}
+        {extras}
+      </div>
     </div>
   );
 }
 
 /**
  * The match odds as a step graph of back odds with a switch: side A, side B or both. The source gives one side's pair (the favourite's); the other side's back is worked out from the favourite's lay
- * (turned over, `sideSeries`). When the favourite cannot be told from the two sides the graph is the favourite's back, as read. A Test or first-class match can be drawn, so
- * no other price follows from the favourite's: it shows the current favourite alone (`favRun`).
+ * (turned over, `sideSeries`). When the favourite cannot be told from the two sides the graph is the favourite's back as read. A Test or first-class match can be drawn, so
+ * nothing is worked out there: with a live `match3` board the switch is home / Draw / away (`selectionRun` — only stretches when that selection was the logged favourite); otherwise the current favourite alone (`favRun`).
  */
-export function OddsGraph({ points, teams, fallback, fmt }: { points: any[]; teams: any[]; fallback: [string, string]; fmt?: string }) {
+export function OddsGraph({ points, teams, fallback, fmt, match3 }: { points: any[]; teams: any[]; fallback: [string, string]; fmt?: string; match3?: any[] | null }) {
   const sides = useMemo(() => sideSeries(points, teams, fmt), [points, teams, fmt]);
   const names: [string, string] = [teams[0]?.abbr || teams[0]?.name || fallback[0], teams[1]?.abbr || teams[1]?.name || fallback[1]];
   const [pick, setPick] = useState("");
+  const three = Array.isArray(match3) && match3.length === 3 ? match3 : null;
+  if (!sides && isMultiDay(fmt) && three) {
+    const tabs: [string, string][] = [
+      ["home", three[0].abbr || names[0]],
+      ["draw", three[1].abbr || "DRAW"],
+      ["away", three[2].abbr || names[1]],
+    ];
+    const lastFav = [...points].reverse().map((p) => p.fav).find(Boolean);
+    const favTab = /^draw$/i.test(String(lastFav || "").trim()) ? "draw" : favIndexOf(lastFav, teams) === 1 ? "away" : "home";
+    const view = tabs.some(([id]) => id === pick) ? pick : favTab;
+    const sel = view === "draw" ? "draw" as const : view === "away" ? 1 : 0;
+    const run = selectionRun(points, teams, sel);
+    const live = three.find((r: any) => r.id === view) || three[0];
+    const tNow = Math.max(Date.now(), run.at(-1)?.t || 0);
+    const pts = [...run.map((p: { t: number; back: number }) => ({ t: p.t, y: p.back }))];
+    if (live?.back != null && (pts.length === 0 || pts.at(-1)!.y !== live.back)) pts.push({ t: tNow, y: live.back });
+    const label = tabs.find(([id]) => id === view)?.[1] || "Favourite";
+    return (
+      <MoveChart title={`${label} · back odds`} label={`Match odds movement, ${label} back`}
+        series={[{ id: "back", label, tone: "back", points: pts.length ? pts : [{ t: tNow, y: live?.back ?? 0 }] }]}
+        controls={<PillGroup chips className="px-inset" label="Selection" items={tabs} value={view} onChange={setPick} layoutId="market-odds-3way" />} />
+    );
+  }
   if (!sides && isMultiDay(fmt)) {
     const run = favRun(points, teams), who = run.name || "Favourite";
     return <MoveChart title={`${who} · back odds`} label={`Match odds movement, ${who} back`} series={[{ id: "back", label: who, tone: "back", points: run.points.map((p: any) => ({ t: p.t, y: p.back })) }]} />;
@@ -150,7 +220,7 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   return (
     <section aria-label="Match odds and line movement" className="flex flex-col border-t border-hairline bg-card">
       <OddsStrip markets={now} />
-      {hasOdds ? <div className="border-t border-hairline px-gutter py-snug"><OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} fmt={fx?.fmt || match?.fmt} /></div> : null}
+      {hasOdds ? <div className="border-t border-hairline px-gutter py-snug"><OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /></div> : null}
       {chosen ? (
         <div className="border-t border-hairline px-gutter py-snug">
           <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
