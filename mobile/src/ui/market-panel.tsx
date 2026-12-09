@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { Text } from "@/ui/text";
@@ -178,10 +178,10 @@ export function LineTrail({ a, b, start, live, pick, title = "In-play line", sty
 }
 
 /**
- * Under the scoreboard: OddsStrip always on, then match-odds and session/run-line graphs behind a flush accordion (same job as Full scorecard).
- * Nothing when the match has no logged prices.
+ * Under the scoreboard: OddsStrip always on; Price & runs movement and Full scorecard as native Accordion flush sections
+ * (haptics + spring chevron — job twin of site MarketPanel, not a web button/icon port). One open at a time.
  */
-export function MarketPanel({ fx, match }: { fx: any; match: any }) {
+export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; scorecard?: ReactNode }) {
   const names = (match?.teams || []).map((t: any) => t.name).filter(Boolean);
   const [a, b] = names.length === 2 ? names : [fx?.a || "", fx?.b || ""];
   const start = match?.start || fx?.start || "";
@@ -192,18 +192,25 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
     return [...named(data?.session, "s", "Session"), ...named(data?.lambi, "l", "Run line")];
   }, [data]);
   const [pick, setPick] = useState("");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<"" | "movement" | "scorecard">("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;
   const now = sessionShown(match?.markets || null, q.data?.session); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
   const fallback = useMemo<[string, string]>(() => [a, b], [a, b]);
   const graphs = hasOdds || !!chosen;
-  if (!graphs && !now) return null;
+  const hasCard = !!scorecard;
+  if (!graphs && !now && !hasCard) return null;
   return (
     <View style={styles.panel} accessibilityLabel="Match odds and line movement">
       <OddsStrip markets={now} />
       {graphs ? (
-        <Accordion flush title={open ? "Hide odds movement" : "Odds movement"} open={open} onToggle={setOpen}>
+        <Accordion
+          flush
+          badge="Beta"
+          title={open === "movement" ? "Hide price & runs movement" : "Price & runs movement"}
+          open={open === "movement"}
+          onToggle={(next) => setOpen(next ? "movement" : "")}
+        >
           {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={fallback} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /> : null}
           {chosen ? (
             <View style={hasOdds ? styles.graphRule : undefined}>
@@ -211,6 +218,16 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
                 controls={lines.length > 1 ? <Chips sub items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} /> : undefined} />
             </View>
           ) : null}
+        </Accordion>
+      ) : null}
+      {hasCard ? (
+        <Accordion
+          flush
+          title={open === "scorecard" ? "Hide scorecard" : "Full scorecard"}
+          open={open === "scorecard"}
+          onToggle={(next) => setOpen(next ? "scorecard" : "")}
+        >
+          {scorecard}
         </Accordion>
       ) : null}
     </View>
@@ -222,7 +239,7 @@ const TILE_MIN = Platform.select({ ios: 52, android: 48, default: 48 })!;
 const styles = StyleSheet.create({
   panel: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
   graphRule: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
-  board: { flexDirection: "row", alignItems: "stretch", gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.snug },
+  board: { flexDirection: "row", alignItems: "stretch", gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.tight },
   market: { width: 118, gap: space.tight },
   marketWide: { width: 132 },
   marketLabel: { ...cap, color: color["muted-foreground"], textAlign: "center" },

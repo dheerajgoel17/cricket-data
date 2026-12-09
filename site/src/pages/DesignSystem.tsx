@@ -225,7 +225,7 @@ const COMPONENT_CARDS: readonly { id: string; title: string; detail: string; pre
   { id: "icons", title: "Icons", detail: "Heroicons in product jobs", preview: <StarIcon className="size-5" aria-hidden /> },
 ];
 
-/** Catalogue stage: OddsStrip open; graphs behind Odds movement accordion (fixture MarketPanel twin). */
+/** Catalogue stage: OddsStrip open; graphs behind Price & runs movement accordion (fixture MarketPanel twin). */
 function MarketPanelStage() {
   const [section, setSection] = useState("movement");
   const [testSection, setTestSection] = useState("");
@@ -237,7 +237,8 @@ function MarketPanelStage() {
           <AccordionTrigger className="min-h-control gap-snug rounded-none bg-background/60 px-gutter py-tight text-callout hover:bg-surface-hover hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
             <span className="flex min-w-0 items-center gap-snug">
               <ChartBarIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-              {section ? "Hide odds movement" : "Odds movement"}
+              {section ? "Hide price & runs movement" : "Price & runs movement"}
+              <Badge variant="secondary">Beta</Badge>
             </span>
           </AccordionTrigger>
           <AccordionContent className="flex flex-col gap-0 border-t border-hairline py-0">
@@ -268,7 +269,8 @@ function MarketPanelStage() {
             <AccordionTrigger className="min-h-control gap-snug rounded-none bg-background/60 px-gutter py-tight text-callout hover:bg-surface-hover hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
               <span className="flex min-w-0 items-center gap-snug">
                 <ChartBarIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-                {testSection ? "Hide odds movement" : "Odds movement"}
+                {testSection ? "Hide price & runs movement" : "Price & runs movement"}
+                <Badge variant="secondary">Beta</Badge>
               </span>
             </AccordionTrigger>
             <AccordionContent className="flex flex-col gap-0 border-t border-hairline py-0">
@@ -692,7 +694,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MarketPanel"
-          description="Fixture page, below the scoreboard: OddsStrip always on (2-way fav Back/Lay + session/run line, or Test three-column board); match-odds and session graphs behind an Odds movement accordion (Full scorecard twin). Graphs are edge-to-edge MoveChart / LinePlot with high/mean/low rail captions. A price holds until the next change; nothing is smoothed or invented."
+          description="Fixture page, below the scoreboard: OddsStrip always on; Price & runs movement (Beta badge) then Full scorecard stacked (one open at a time). Graphs are edge-to-edge MoveChart / LinePlot with high/mean/low rail captions. A price holds until the next change; nothing is smoothed or invented."
           source="components/app/market-panel.tsx"
           canvasClassName="items-stretch bg-background"
         >

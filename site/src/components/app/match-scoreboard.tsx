@@ -51,7 +51,7 @@ function SideBlock({ side, colour, mirror, live, pending, yet }: { side: BoardSi
         <TeamBadge name={side.name} size="xl" className="size-16 opacity-90 sm:size-24" eager />
       </span>
       {/* three fixed rows (code · score · run rate) so both halves line up whatever is shown; the ball mark hangs outside the score */}
-      <span className={cn("relative grid min-w-0 gap-hair px-inset py-tight", mirror ? "justify-items-start text-left" : "justify-items-end text-right")}>
+      <span className={cn("relative grid min-w-0 gap-hair px-snug py-tight sm:px-inset", mirror ? "justify-items-start text-left" : "justify-items-end text-right")}>
         <span className="label-cap text-callout font-emphasis leading-4 text-white">
           {abbr(side.name)}
           {side.score?.overs != null ? <span className="ml-tight text-footnote font-label normal-case text-white/70">{side.score.overs} ov</span> : null}
@@ -71,7 +71,7 @@ function SideBlock({ side, colour, mirror, live, pending, yet }: { side: BoardSi
     </>
   );
   const style = { backgroundColor: `color-mix(in srgb, ${colour} 55%, #101014)` }; // muted into the page so two team colours never fight
-  const half = cn("relative flex min-h-[4.5rem] min-w-0 items-center overflow-hidden text-white sm:min-h-24", mirror ? "justify-start" : "justify-end");
+  const half = cn("relative flex min-h-14 min-w-0 items-center overflow-hidden text-white sm:min-h-24", mirror ? "justify-start" : "justify-end");
   if (side.ix >= 0) return <Link to={`/team/${side.ix}`} style={style} className={cn(half, "active:opacity-80")} aria-label={side.name}>{body}</Link>;
   return <div style={style} className={half}>{body}</div>;
 }
@@ -158,11 +158,33 @@ export function MatchScoreboard({
 export function MatchInfoRow({ badge, livePulse, session, series, meta, className }: { badge: string; livePulse?: boolean; session?: boolean; series?: ReactNode; meta?: ReactNode; className?: string }) {
   const tone = livePulse ? "live" : session ? "session" : "muted";
   return (
-    <div className={cn("flex min-w-0 items-center justify-between gap-snug border-b border-hairline bg-background px-gutter py-snug text-footnote text-muted-foreground", className)}>
+    <div className={cn("flex min-w-0 items-center justify-between gap-snug border-b border-hairline bg-background px-gutter py-tight text-footnote text-muted-foreground", className)}>
       <span className="min-w-0 truncate">
         {series ? <span className="font-label text-foreground/80">{series}</span> : null}
         {series && meta ? " · " : null}
         {meta}
+      </span>
+      <StatusLabel tone={tone} surface="soft">{badge}</StatusLabel>
+    </div>
+  );
+}
+
+/** Compact sticky score after the detailed board scrolls away — abbr + score · status. */
+export function CompactMatchStrip({
+  a, b, aScore, bScore, badge, livePulse, session, className,
+}: {
+  a: string; b: string; aScore?: string | null; bScore?: string | null;
+  badge: string; livePulse?: boolean; session?: boolean; className?: string;
+}) {
+  const tone = livePulse ? "live" : session ? "session" : "muted";
+  return (
+    <div className={cn("flex min-w-0 items-center justify-between gap-snug border-b border-hairline px-gutter py-tight text-footnote", className)} aria-label="Match score">
+      <span className="min-w-0 truncate font-label text-foreground">
+        <span className="font-emphasis">{abbr(a)}</span>{" "}
+        <span className="font-condensed tabular-nums">{aScore || "—"}</span>
+        <span className="text-muted-foreground"> · </span>
+        <span className="font-emphasis">{abbr(b)}</span>{" "}
+        <span className="font-condensed tabular-nums">{bScore || "—"}</span>
       </span>
       <StatusLabel tone={tone} surface="soft">{badge}</StatusLabel>
     </div>

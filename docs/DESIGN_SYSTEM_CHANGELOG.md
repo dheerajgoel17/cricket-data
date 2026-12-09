@@ -15,10 +15,20 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-09 — MarketPanel: Beta badge on Price & runs movement
+- **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, DesignSystem MarketPanel stage
+- **Change:** Web: secondary `Badge` “Beta” beside the Price & runs movement label. App: native `Accordion` flush + `badge="Beta"` (haptics/spring chevron — not a web Pressable/icon port); phase rows use `filterBar` + `Segmented` (Props + Match Fancy).
+- **Callers:** fixture MarketPanel expanders; fixture Props / Match Fancy phase chrome.
+
 ### 2026-12-09 — Pre-match / In-play line phase tabs
 - **Path:** `site/src/lib/line-phase.ts`; `hot-props.tsx` / `match-fancy.tsx` / `fancy-lines.tsx`; mobile fixture Props, Match Fancy, `prop-row` / `fancy-row`; engine `keepLiveRow` / `filterLiveForTables` / `displayStanding`; DesignSystem PillGroup — sub
 - **Change:** Fixture Props + Match Fancy (and home when a match chip is selected) split Pre-match vs In-play with existing PillGroup/Chips sub. In-play tab hides In play line badge (Suspended stays). Dual live is price-only; live-only grades vs `opened`. Tables drop dual on out/final or held ≥ 10 m (`UI_HOLD_MS`).
 - **Callers:** fixture Props / Match Fancy web+app; `/props` when a match chip is on; Home all-match list filters to one phase.
+
+### 2026-12-09 — Fixture page: denser nav, side-by-side expanders, sticky mini score
+- **Path:** `site/src/pages/Fixtures.tsx`, `hot-props.tsx`, `match-fancy.tsx`, `market-panel.tsx`, `match-scoreboard.tsx` (`CompactMatchStrip`); app twins `mobile/src/app/fixture/[id]/index.tsx`, `market-panel.tsx`, `live-board.tsx`
+- **Change:** Section tabs are underline (`PillGroup sub` / `LineTabs`); In-play/Pre-match is segmented with Filters pinned right; prop chips stay on their own row; ~tight gaps; Price & runs movement and Full scorecard stacked; compact sticky score after the board scrolls away; tighter header paddings.
+- **Callers:** fixture page (site + app).
 
 ### 2026-12-09 — OverBalls: no next-ball pulse on innings break / all out
 - **Path:** `site/packages/engine/live.js` (`expectsNextBall`), `site/src/components/app/live-board.tsx`, `mobile/src/ui/live-board.tsx`
@@ -32,7 +42,7 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ### 2026-12-09 — MarketPanel: odds graphs in accordion (scorecard twin)
 - **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`
-- **Change:** OddsStrip stays open; match-odds and session/run-line graphs sit behind “Odds movement” / “Hide odds movement” (same Accordion pattern as Full scorecard).
+- **Change:** OddsStrip stays open; match-odds and session/run-line graphs sit behind “Price & runs movement” / “Hide price & runs movement” (same Accordion pattern as Full scorecard).
 - **Callers:** fixture MarketPanel (site and app).
 
 ### 2026-12-09 — MoveChart: edge-to-edge plot (no inset card)

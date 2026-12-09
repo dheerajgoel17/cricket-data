@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpOnSquareIcon, ChevronLeftIcon } from "@heroicons/react/24/outline";
@@ -17,7 +17,7 @@ import { STATS } from "@cricket/engine/rules.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useData } from "@/lib/data";
 import { collectGrid } from "@/lib/grid";
-import { liveBlurb, liveBoard, liveCard, nextTestDayLine, sessionBadge, sessionLabel, teamKey, teamScore } from "@cricket/engine/live.js";
+import { liveBlurb, liveBoard, liveCard, nextTestDayLine, sessionBadge, sessionLabel, teamKey, teamScore, scoreLabel } from "@cricket/engine/live.js";
 import { playState } from "@/lib/play-state";
 import { dayKey, dayLabel, fixtureStart, fixtureWhen, localTime } from "@/lib/format";
 import { formatCountdown, useNow } from "@/lib/clock";
@@ -39,8 +39,8 @@ import { OddEven } from "@/pages/OddEven";
 import { Toss } from "@/pages/Toss";
 import { TeamBadge, usePreloadTeams } from "@/components/app/badges";
 import { NO_SCORE } from "@/components/app/fixture-card";
-import { LineScore, MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
-import { LiveBoard, ScorecardAccordion, ScorecardBody, hasCard } from "@/components/app/live-board";
+import { CompactMatchStrip, LineScore, MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
+import { LiveBoard, ScorecardBody, hasCard } from "@/components/app/live-board";
 import { MarketPanel } from "@/components/app/market-panel";
 import { INNINGS_BALLS } from "@/lib/scorecard-names";
 import { RecentForm, recentForms } from "@/components/app/recent-form";
@@ -57,10 +57,13 @@ const fmtOf = (f: any) => (FORMATS.includes(f?.fmt) ? f.fmt : "T20");
 
 const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["ground", "Ground"], ["form", "Form"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]];
 
+type PinScore = { a: string; b: string; aScore: string | null; bScore: string | null; badge: string; livePulse: boolean; session: boolean };
+
 /** One match header for scheduled, live and completed fixtures. */
-function MatchHeader({ f, match, live }: { f: any; match: any; live: boolean }) {
+function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: boolean; onPin?: (pin: PinScore | null) => void }) {
   useHeaderFlush(true);
   const nav = useNavigate();
+  const boardRef = useRef<HTMLDivElement>(null);
   const when = fixtureStart(f), timed = f.start.length > 10;
   const now = useNow(1000);
   const { state } = playState(f, match, now);
@@ -95,6 +98,24 @@ function MatchHeader({ f, match, live }: { f: any; match: any; live: boolean }) 
       {f.venue && <FixtureVenue venue={f.venue} fixtureId={f.id} />}
     </>
   ) : null;
+  const yetA = !scores[0]?.display && !!scores[1]?.display;
+  const yetB = !scores[1]?.display && !!scores[0]?.display;
+  useEffect(() => {
+    if (!onPin) return;
+    const el = boardRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) onPin(null);
+      else onPin({
+        a: f.a, b: f.b,
+        aScore: yetA ? "Yet to bat" : (scores[0]?.display ? scoreLabel(scores[0]) : "—"),
+        bScore: yetB ? "Yet to bat" : (scores[1]?.display ? scoreLabel(scores[1]) : "—"),
+        badge, livePulse, session: !!session,
+      });
+    }, { root: null, threshold: 0, rootMargin: "-56px 0px 0px 0px" }); // header-h (3.5rem) — IO only accepts px/%
+    io.observe(el);
+    return () => { io.disconnect(); onPin(null); };
+  }, [onPin, f.a, f.b, badge, livePulse, session, scores, yetA, yetB]);
   const actions = (
     <HeaderActions>
       <div className="ml-auto flex shrink-0 items-center gap-snug">
@@ -109,10 +130,10 @@ function MatchHeader({ f, match, live }: { f: any; match: any; live: boolean }) 
   );
   // data-flush zeros Shell pt (phone scoreboard under the bar). Desktop Back needs lg:pt-stack (Player / Fancy crumbs pattern).
   return (
-    <section data-flush aria-label="Match overview" className="flex flex-col gap-snug lg:pt-stack">
+    <section data-flush aria-label="Match overview" className="flex flex-col gap-tight lg:gap-snug lg:pt-stack">
       {backBtn}
       {actions}
-      <div className="-mx-gutter flex min-w-0 flex-col">
+      <div ref={boardRef} className="-mx-gutter flex min-w-0 flex-col">
         <MatchScoreboard
           a={{ name: f.a, ix: f.a_ix, score: scores[0], batting: !!batNow && batNow === teamKey(f.a), bowling: !!batNow && batNow !== teamKey(f.a) }}
           b={{ name: f.b, ix: f.b_ix, score: scores[1], batting: !!batNow && batNow === teamKey(f.b), bowling: !!batNow && batNow !== teamKey(f.b) }}
@@ -124,8 +145,11 @@ function MatchHeader({ f, match, live }: { f: any; match: any; live: boolean }) 
         />
         <LineScore sides={[{ name: f.a, ix: f.a_ix, score: scores[0], batting: !!batNow && batNow === teamKey(f.a), bowling: !!batNow && batNow !== teamKey(f.a) }, { name: f.b, ix: f.b_ix, score: scores[1], batting: !!batNow && batNow === teamKey(f.b), bowling: !!batNow && batNow !== teamKey(f.b) }]} />
         <div className="overflow-hidden bg-card">
-          <MarketPanel fx={f} match={match} />
-          {hasCard(match) && <div className="border-t border-hairline"><ScorecardAccordion key={f.id} match={match} teams={knownSides} inPlay={on} limitBalls={INNINGS_BALLS[f.fmt || ""]} /></div>}
+          <MarketPanel
+            fx={f}
+            match={match}
+            scorecard={hasCard(match) ? <ScorecardBody match={match} teams={knownSides} limitBalls={INNINGS_BALLS[f.fmt || ""]} /> : null}
+          />
         </div>
       </div>
     </section>
@@ -161,6 +185,7 @@ export function FixturePage() {
   const known = teams.filter(([, i]) => i >= 0);
   const grids = useQuery({ queryKey: ["fx-grids", id, fmt, stat, games], enabled: !!fx, queryFn: async () => Promise.all(known.map(async ([name, i]) => ({ name, team: i, g: await collectGrid(store, i, fmt, stat, games) }))) });
   const bodyRef = useRef<HTMLDivElement>(null);
+  const [pin, setPin] = useState<PinScore | null>(null);
   const reduceMotion = useReducedMotion();
   // old links opened a market with ?tab=fancy&fm=… and scrolled the chart into view; send them to the market page instead
   useEffect(() => {
@@ -203,21 +228,24 @@ export function FixturePage() {
   if (groundDetail) {
     return <FixtureGroundPanel venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />;
   }
-  // gap-stack (between), not gap-section: header already has its own edge hairline — one fixture composition.
+  // Tight stack: header → sticky chrome → body. Compact sticky score appears once the detailed board scrolls away.
   return (
-    <div className="flex flex-col gap-stack">
+    <div className="flex flex-col gap-tight">
       <h1 className="sr-only">{fx.a} v {fx.b}</h1>
-      <MatchHeader f={fx} match={match} live={live} />
+      <MatchHeader f={fx} match={match} live={live} onPin={setPin} />
       {!ready ? <div className="flex flex-col gap-stack"><Skeleton className="h-control w-72 rounded-full" /><RowsSkeleton /></div> : (
-        <div className="flex min-w-0 flex-col gap-stack">
+        <div className="flex min-w-0 flex-col gap-tight">
           <LineMovesStrip doc={doc} fx={fx} className="px-0" />
           <StickyFilterBand>
-            <PillGroup className="px-gutter" layoutId="fx-tab" label="Sections" value={tab} onChange={switchTab} items={tabs} />
+            {pin ? <CompactMatchStrip a={pin.a} b={pin.b} aScore={pin.aScore} bScore={pin.bScore} badge={pin.badge} livePulse={pin.livePulse} session={pin.session} /> : null}
+            <div className="border-b border-hairline">
+              <PillGroup sub className="px-gutter" itemClassName="py-tight" layoutId="fx-tab" label="Sections" value={tab} onChange={switchTab} items={tabs} />
+            </div>
           </StickyFilterBand>
-          <div ref={bodyRef} className="-mt-snug scroll-mt-32">
+          <div ref={bodyRef} className="scroll-mt-32">
           <AnimatedHeight>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex min-w-0 flex-col gap-stack">
+              <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex min-w-0 flex-col gap-tight">
           {tab === "props" && <HotProps teams={[fx.a, fx.b]} start={fx.start} fmt={fx.fmt} archive={archived ? doc : undefined} saved={final ? saved : null} />}
           {tab === "ground" && <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />}
           {tab === "form" && <RecentForm teams={known} fmt={fmt} />}

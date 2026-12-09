@@ -416,8 +416,8 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
   );
   return (
     <section aria-label="Live scoreboard" className="grid grid-cols-2 overflow-hidden bg-card">
-      <div className={cn("grid min-w-0 content-start gap-snug border-r border-hairline py-inset pl-gutter pr-inset lg:pb-0", batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bat : bowl}</div>
-      <div className={cn("grid min-w-0 content-start gap-snug py-inset pl-inset pr-gutter lg:pb-0", !batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bowl : bat}</div>
+      <div className={cn("grid min-w-0 content-start gap-tight border-r border-hairline py-snug pl-gutter pr-inset lg:gap-snug lg:pb-0 lg:pt-inset", batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bat : bowl}</div>
+      <div className={cn("grid min-w-0 content-start gap-tight py-snug pl-inset pr-gutter lg:gap-snug lg:pb-0 lg:pt-inset", !batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bowl : bat}</div>
     </section>
   );
 }
