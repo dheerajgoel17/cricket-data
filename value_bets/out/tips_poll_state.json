@@ -22,7 +22,6 @@
       "id": "tg:-1004459104170:570",
       "image": "",
       "kwargs": {
-        "avatar": "https://fgqcuvtpguuoxgwcgqyw.supabase.co/storage/v1/object/public/avatars/tipsters/tc_edge.jpg",
         "parent_id": "",
         "posted_at": "2026-12-09T02:05:36+00:00",
         "source": "telegram",
@@ -40,7 +39,6 @@
       "id": "tg:-1004459104170:571",
       "image": "",
       "kwargs": {
-        "avatar": "https://fgqcuvtpguuoxgwcgqyw.supabase.co/storage/v1/object/public/avatars/tipsters/tc_edge.jpg",
         "parent_id": "tg:-1004459104170:570",
         "posted_at": "2026-12-09T02:49:09+00:00",
         "source": "telegram",

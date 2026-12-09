@@ -39,6 +39,10 @@ def load_state(path: Path) -> dict[str, Any]:
 
 
 def save_state(path: Path, state: dict[str, Any]) -> None:
+    """The file is committed to a public repo: a held post's picture link names a hosted service, so it is never written (a retry takes the tipster's own)."""
+    for key in ("held", "held_dropped"):
+        if state.get(key):
+            state = {**state, key: [{**h, "kwargs": {k: v for k, v in (h.get("kwargs") or {}).items() if k != "avatar"}} for h in state[key]]}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
