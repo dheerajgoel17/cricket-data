@@ -70,8 +70,12 @@ PROMPT = (
     "chatter = commentary, a plan, a result recap, a promotion, or saying he is NOT closing. Do not output prices, lines or stakes. "
     "For an entry, list every separate bet in the post under plays; for anything else plays is []. Each play copies WORDS FROM THE POST exactly, never your own numbers: "
     'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat, match_winner, or for a whole-match line match_total_sixes, match_total_fours, match_total_boundaries, match_total_runs, match_total_overs, match_total_dismissals, match_total_pship_balls for the highest partnership in balls), subject (the team or player as written; "" for a whole-match line), '
-    'stat (runs, balls, fours, sixes, wickets, catches; for player_stat), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
+    'stat (runs, balls, fours, sixes, wickets, catches, points; for player_stat; a line that says "player performance" or "PP" is points, never runs), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
+    "A plain pick is an entry even when it is short and has a promotion line, a website or a #TEAMvTEAM tag under it: 'NZ Backed @ 4.3', 'Draw Laid @ 2.32 #SAWvINDW' (back or lay of a team or the draw, no plays for a draw), "
+    "'MI Emirates Total Sixes Over 4.5 #ILT20', 'Holder player performance 30 yes', 'Total Match Wkt 13.5 YES at 2.16' (match_total_dismissals, no team). Judge chatter only when the post has no bet in it or it is a recap of a result. "
+    "'Exited @ 4.2' or 'Green @ 4.2' with a price closes the entry it replies to, or the entry quoted below it ('NZ Backed @ 4.3'): set closes to that entry, and when the post is a reply, to the entry it replies to. "
+    "A franchise name (MI Emirates, Desert Vipers) is a team on its own: write it as the post does, never as a country that shares a word. "
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
     "A line starting IMG: is the text OCR read from the image attached to the post; it can hold unrelated screen text (a phone's status bar, other markets). Use only the part that matches what the post's own words say (the market, the stake); "
     "the post's words decide the market and the stake, the IMG text can supply the line and the price. "

@@ -245,7 +245,7 @@
       "posts": [
         {
           "id": "r1",
-          "text": "Bangladesh Over 233.5 @ Evens \ud83c\udfcf\n\nAlso Hridoy To Score Over 27.5 @ 1.90\n\n#SAvAUS",
+          "text": "Bangladesh Over 233.5 @ Evens 🏏\n\nAlso Hridoy To Score Over 27.5 @ 1.90\n\n#SAvAUS",
           "want": "entry",
           "rules": "entry",
           "plays": [
@@ -274,7 +274,7 @@
         },
         {
           "id": "r2",
-          "text": "Winner From Adelaide \ud83d\ude0d\u2705\ud83c\udfc6\n\n#WBBL\n\nAdelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90 \ud83c\udfcf Predict On",
+          "text": "Winner From Adelaide 😍✅🏆\n\n#WBBL\n\nAdelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90 🏏 Predict On",
           "want": "chatter",
           "rules": "chatter",
           "plays": [],
@@ -321,7 +321,7 @@
       "posts": [
         {
           "id": "v1",
-          "text": "\ud83c\udde6\ud83c\uddfa Australia vs England | 2 PM\n\nTotal Sixes 18 Not 1.5 Units / 15,000\n\n\u2022Bet available at: http://zircon7.com (Premium Section)\n\n\u2022 A very high line for this ground. Despite both teams having plenty of big hitters, I believe this should be around 15-16.",
+          "text": "🇦🇺 Australia vs England | 2 PM\n\nTotal Sixes 18 Not 1.5 Units / 15,000\n\n•Bet available at: http://zircon7.com (Premium Section)\n\n• A very high line for this ground. Despite both teams having plenty of big hitters, I believe this should be around 15-16.",
           "want": "entry",
           "rules": "entry",
           "plays": [
@@ -345,7 +345,7 @@
         },
         {
           "id": "v2",
-          "text": "\ud83c\udde6\ud83c\uddfa Australia vs England | 2 PM\n\nHighest Partnership Balls in the Match 47 Not 1.25 Unit / 12,500\n\n\u2022Bet available at: http://zircon247.com (Exchange)\n\n\u2022 Don't see this happening again unless someone comes up with an absolute out-of-the-world innings.",
+          "text": "🇦🇺 Australia vs England | 2 PM\n\nHighest Partnership Balls in the Match 47 Not 1.25 Unit / 12,500\n\n•Bet available at: http://zircon247.com (Exchange)\n\n• Don't see this happening again unless someone comes up with an absolute out-of-the-world innings.",
           "want": "entry",
           "rules": "chatter",
           "plays": [
@@ -363,6 +363,126 @@
             {
               "intent": "entry",
               "plays": []
+            }
+          ],
+          "state": "hold",
+          "parser_misses": true
+        }
+      ]
+    },
+    {
+      "name": "tc-edge-and-enaam-2026-12-09",
+      "posts": [
+        {
+          "id": "d1",
+          "text": "NZ Backed @ 4.3\n\nTake your predictions at example.test \n\n#AUSvNZ",
+          "want": "entry",
+          "rules": "entry",
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "d2",
+          "text": "Exited @ 4.2",
+          "want": "exit",
+          "rules": "exit",
+          "parent": "d1",
+          "models": [
+            {
+              "intent": "exit",
+              "closes": "d1"
+            },
+            {
+              "intent": "exit",
+              "closes": "d1"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "d3",
+          "text": "Draw Laid @ 2.32\n\n#SAWvINDW",
+          "want": "entry",
+          "rules": "entry",
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "d4",
+          "text": "MI Emirates Total Sixes\n\nOver 4.5\n\n#ILT20",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "team_total_sixes",
+              "over",
+              4.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "d5",
+          "text": "Holder player performance 30 yes",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "player_stat",
+              "over",
+              29.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "d6",
+          "text": "Total Match Wkt 13.5 YES at 2.16",
+          "want": "entry",
+          "rules": "chatter",
+          "plays": [
+            [
+              "match_total_dismissals",
+              "over",
+              13.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
             }
           ],
           "state": "hold",
