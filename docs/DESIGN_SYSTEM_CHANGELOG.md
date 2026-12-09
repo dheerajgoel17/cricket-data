@@ -20,6 +20,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Change:** Fixture Props + Match Fancy (and home when a match chip is selected) split Pre-match vs In-play with existing PillGroup/Chips sub. In-play tab hides In play line badge (Suspended stays). Dual live is price-only; live-only grades vs `opened`. Tables drop dual on out/final or held ≥ 10 m (`UI_HOLD_MS`).
 - **Callers:** fixture Props / Match Fancy web+app; `/props` when a match chip is on; Home all-match list filters to one phase.
 
+### 2026-12-09 — OverBalls: no next-ball pulse on innings break / all out
+- **Path:** `site/packages/engine/live.js` (`expectsNextBall`), `site/src/components/app/live-board.tsx`, `mobile/src/ui/live-board.tsx`
+- **Change:** Dashed “next ball” slot hides when the innings is over (innings break, all out, declared, 10 down, or no batter left). Short pauses (drinks / lunch / tea / rain / stumps) still show it.
+- **Callers:** LiveBoard over tape (site + app).
+
 ### 2026-12-09 — MatchInfoRow: top of fixture header (above colour band)
 - **Path:** `site/src/components/app/match-scoreboard.tsx` (`info` slot), `site/src/pages/Fixtures.tsx`, `mobile/src/ui/live-board.tsx` (`ScorecardCard`), `mobile/src/ui/match-header.tsx`, DesignSystem catalogue
 - **Change:** Series · format · status row sits at the top of the header, above the colour score band, on canvas `background` (not card) so it reads apart from the band / live strip; OddsStrip stays below the strip.

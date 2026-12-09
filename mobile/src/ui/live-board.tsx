@@ -4,7 +4,7 @@ import { StyleSheet, View } from "react-native";
 import Animated, { ReduceMotion, useReducedMotion, ZoomIn } from "react-native-reanimated";
 import { useQuery } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
-import { ballKind, ballsToOvers, legalBalls, liveBoard, liveCard, namesMatch, ongoingOverBalls, oversToBalls, teamKey } from "@cricket/engine/live.js";
+import { ballKind, ballsToOvers, expectsNextBall, liveBoard, liveCard, namesMatch, ongoingOverBalls, oversToBalls, teamKey } from "@cricket/engine/live.js";
 import { resolveBookPlayer } from "@site/lib/book-player";
 import { abbr } from "@site/lib/format";
 import { INNINGS_BALLS, shortDismissal, shortName } from "@site/lib/scorecard-names";
@@ -99,20 +99,20 @@ const PING = { animationName: { from: { opacity: 0.5, transform: [{ scale: 1 }] 
 const POP = ZoomIn.duration(180).reduceMotion(ReduceMotion.System);
 
 /**
- * The over in progress (twin of the site's `OverBalls`): a ball that arrives pops in, and while the over has balls left a dashed slot pulses after the last one — "the next result is
- * coming". Balls on screen at mount do not animate; reduce motion keeps the slot, still. Transform and opacity only, on the UI thread.
+ * The over in progress (twin of the site's `OverBalls`): a ball that arrives pops in, and while another delivery is due a dashed slot pulses — "the next result is coming".
+ * Hidden on innings break / all out / declared (`expectsNextBall`); drinks and other short pauses still show it. Balls on screen at mount do not animate; reduce motion keeps the slot, still.
  */
-function OverBalls({ balls }: { balls: string[] }) {
+function OverBalls({ balls, awaiting }: { balls: string[]; awaiting: boolean }) {
   const calm = useReducedMotion();
   const seen = useRef(balls.length);
   useEffect(() => { seen.current = balls.length; }, [balls.length]);
   const spoken = balls.map((b) => ballKind(b).spoken).filter(Boolean).join(", ");
   return (
-    <View style={styles.balls} accessible accessibilityLabel={`This over: ${spoken}${legalBalls(balls) < 6 ? ". Next ball to come" : ""}`}>
+    <View style={styles.balls} accessible accessibilityLabel={`This over: ${spoken}${awaiting ? ". Next ball to come" : ""}`}>
       {balls.map((b: string, i: number) => (
         <Animated.View key={i} entering={calm || i < seen.current ? undefined : POP}><Ball b={b} /></Animated.View>
       ))}
-      {legalBalls(balls) < 6 ? (
+      {awaiting ? (
         <View style={styles.next} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           {calm ? null : <Animated.View style={[styles.nextRing, PING] as never} />}
           <Animated.View style={[styles.nextSlot, calm ? null : PULSE] as never} />
@@ -145,7 +145,7 @@ export function LiveBoard({ match, teams, order, flat }: { match: any; teams?: S
       ) : (
         <Text style={styles.muted}>—</Text>
       )}
-      {balls.length ? <OverBalls balls={balls} /> : null}
+      {balls.length ? <OverBalls balls={balls} awaiting={expectsNextBall(match, balls)} /> : null}
     </>
   );
   const bat = batters.length ? batters.map((p: any) => (

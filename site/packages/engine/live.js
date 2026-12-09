@@ -529,6 +529,24 @@ export function ongoingOverBalls(matchOrBoard) {
   return [];
 }
 
+/**
+ * Whether the live strip should pulse a "next ball" slot after the current over's chips.
+ * False once the over has 6 legal deliveries, on an innings break, when the batting side is all out or has declared,
+ * or when nobody is left at the crease after a wicket. Short pauses (drinks / lunch / tea / rain / stumps) still await the next ball.
+ */
+export function expectsNextBall(match, balls) {
+  const list = balls ?? ongoingOverBalls(match);
+  if (!list.length || legalBalls(list) >= 6) return false;
+  const blurb = liveBlurb(match) || match?.summary || match?.session || "";
+  if (sessionLabel(blurb) === "Innings break") return false;
+  if (/\ball[\s-]?out\b|\bdeclar/i.test(String(blurb))) return false;
+  const bat = (match?.teams || []).find((t) => t.batting);
+  if (bat != null && Number(bat.wkts) >= 10) return false;
+  const board = liveBoard(match);
+  if (board && !board.batters.length && board.lastWicket) return false;
+  return true;
+}
+
 /** Over number from Source A's `over: "Over 17"` (or a numeric `n`). */
 export function overNum(o) {
   if (o == null) return null;
