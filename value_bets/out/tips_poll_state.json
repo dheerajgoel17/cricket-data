@@ -1,4 +1,23 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-09T07:42:02.783782+00:00",
+      "id": "tg:-1004459104170:573",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-09T07:41:47+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-09T07:46:36.145689+00:00",
+      "photo_url": "",
+      "text": "ENG U19 10 Over Runs\n\n48 Yes \u2705\ufe0f\n\nAvailable at FairWin247.pro \n\n#PAKU19vENGU19",
+      "tipster_key": "tc_edge",
+      "tries": 2,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -60,7 +79,7 @@
   "tg": {
     "-1002046338074": 4266,
     "-1004410773188": 1071,
-    "-1004459104170": 572,
+    "-1004459104170": 573,
     "Rockingbets0105": 2782,
     "ValueBets_28": 4182,
     "enaamthecricketanalyst": 10382
@@ -69,7 +88,7 @@
     "CricketRahul7": 2130163648203223183,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2130494847652139386,
+    "TradeCric": 2130568508362932388,
     "iamenaam": 2130362022244319451,
     "kad75263": 2128098162082787725
   }
