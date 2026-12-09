@@ -42,3 +42,29 @@ def test_a_chase_that_lost_with_a_batter_unable_to_bat_does_not_void_the_match()
              "innings": [{"team": "South Africa", "balls": 300, "wkts": 8}, {"team": "Bangladesh", "balls": 238, "wkts": 9}]}
     assert qualifies(match) == 1
     assert qualifies({**match, "dls": 1}) == 0
+
+
+def live_body(summary="Stumps - Day 1", session="Stumps", innings=({"runs": 280, "overs": 87.3},), start="2026-12-09T02:20:00Z", status="live"):
+    return {"matches": [{"id": "1", "fmt": "Test", "status": status, "start": start, "summary": summary, "session": session,
+                         "teams": [{"name": "Australia"}, {"name": "New Zealand"}], "innings": list(innings)}]}
+
+
+def test_day_one_total_is_graded_at_stumps_from_the_live_card():
+    from value_bets.tips_settle import settle_live_day
+
+    out = settle_live_day(tip(), live_body())
+    assert (out["status"], out["result_value"], out["match_key"]) == ("won", 280, "Australia vs New Zealand")
+    assert settle_live_day(tip(), live_body(innings=({"runs": 301, "overs": 90.0},)))["status"] == "lost"
+    two = ({"runs": 150, "overs": 40.0}, {"runs": 100, "overs": 35.0})  # both sides batted on day 1
+    assert settle_live_day(tip(), live_body(innings=two))["result_value"] == 250
+
+
+def test_live_day_one_total_waits_for_stumps_and_voids_a_short_day():
+    from value_bets.tips_settle import settle_live_day
+
+    assert settle_live_day(tip(), live_body(summary="Live", session="")) is None  # play is on: the day is not over
+    assert settle_live_day(tip(), live_body(summary="Stumps - Day 2")) is None  # day 2: the card holds two days
+    assert settle_live_day(tip(market="day_2_runs"), live_body()) is None
+    assert settle_live_day(tip(), live_body(innings=({"runs": 120, "overs": 50.0},)))["status"] == "void"  # 300 balls, a reduced day
+    assert settle_live_day(tip(), live_body(innings=({"runs": 296, "overs": 50.0},)))["status"] == "lost"  # the line was passed anyway
+    assert settle_live_day(tip(), live_body(start="2026-12-20T02:20:00Z")) is None

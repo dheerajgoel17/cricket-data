@@ -304,6 +304,19 @@ def _say_hold(kind: str, hold: dict) -> None:
     print(f"HELD POST {kind} {hold['tipster_key']} {hold['id']} (read {hold.get('tries', 1)}x): {hold.get('why') or '-'} :: {str(hold['text'])[:100]!r}", file=sys.stderr)
 
 
+_LAST_RESORT = ("rules read entry, the models read chatter", "the models close a different entry than the reply points at")
+
+
+def _last_resort(tipster: dict, hold: dict) -> list[dict]:
+    """A post the readers kept holding for one of two reasons, the rules reading a clean entry that the models call chatter, or an exit whose reply link the models
+    dispute, is still the tipster's play: after the retries the rules' own reading is used (its numbers come from the post, never from a model). Any other disagreement stays dropped."""
+    if not str(hold.get("why") or "").startswith(_LAST_RESORT):
+        return []
+    kwargs = hold.get("kwargs") or {}
+    rows = _read_rows(tipster, ext_id=hold["id"], text=hold["text"], image=hold.get("image") or "", **kwargs)
+    return _board_odds(rows, hold["text"], hold.get("photo_url") or "")
+
+
 def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[list[dict], list[dict], list[dict]]:
     """Ask the readers again about each held post that is due. -> (rows now accepted, posts still waiting, posts given up on)."""
     by_key = {str(t.get("tipster_key") or t.get("key") or ""): t for t in tipsters}
@@ -315,8 +328,12 @@ def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[
         first = tips_tg_public._parse_dt(str(hold.get("first_held_at") or ""))
         last = tips_tg_public._parse_dt(str(hold.get("last_try_at") or ""))
         if not tipster or (first and (now - first).total_seconds() > HOLD_MAX_AGE_S):
-            dropped.append(hold)
-            _say_hold("DROPPED", hold)
+            if tipster and (rows := _last_resort(tipster, hold)):
+                released.extend(rows)
+                _say_hold("RELEASED (rules, models still disagree)", hold)
+            else:
+                dropped.append(hold)
+                _say_hold("DROPPED", hold)
         elif last and (now - last).total_seconds() < HOLD_GAP_S:
             waiting.append(hold)
         else:
@@ -330,8 +347,12 @@ def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[
             elif again:
                 hold = {**hold, "why": again["why"], "tries": int(hold.get("tries") or 1) + 1, "last_try_at": now.isoformat()}
                 if hold["tries"] >= HOLD_TRIES:
-                    dropped.append(hold)
-                    _say_hold("DROPPED", hold)
+                    if rows := _last_resort(tipster, hold):
+                        released.extend(rows)
+                        _say_hold("RELEASED (rules, models still disagree)", hold)
+                    else:
+                        dropped.append(hold)
+                        _say_hold("DROPPED", hold)
                 else:
                     waiting.append(hold)
     return released, waiting, dropped
