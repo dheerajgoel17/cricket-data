@@ -274,3 +274,11 @@ test("a Test day total is read from the market line and the quote under it", () 
   const pick = parseTipText("AUS v NZ 1st Test #PreMatch\n\nTotal 1st Day Runs\n\n295 Runs Not 🔻");
   assert.deepEqual([pick.market, pick.side, pick.line, pick.odds, pick.match_a, pick.match_b], ["day_1_runs", "under", 294.5, 2, "AUS", "NZ"]);
 });
+
+test("a performance line with the number before the side is a points pick", () => {
+  const pick = parseTipText("Holder player performance 30 yes");
+  assert.equal(pick.stat, "points");
+  assert.equal(pick.player_name, "Holder");
+  assert.equal(pick.side, "over");
+  assert.equal(pick.line, 29.5);
+});

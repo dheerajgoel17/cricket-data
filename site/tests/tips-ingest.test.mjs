@@ -57,6 +57,35 @@ test("a priced full cash-out closes only the linked earlier pick", async () => {
   }
 });
 
+test("an exit that quotes the entry it closes (no reply link) closes that entry", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const calls = [];
+  const entry = { id: "x:1", kind: "fancy", market: "match_winner", team: "NZ", player_name: "", stat: "", side: "over", line: 0.5, odds: 4.3, action: "back", units: 1,
+    text: "NZ Backed @ 4.3", posted_at: "2026-12-09T02:05:13Z" };
+  global.fetch = async (url, options = {}) => {
+    calls.push({ url, ...options });
+    if (options.method === "PATCH") return { ok: true, json: async () => [{ id: "x:1" }] };
+    if (options.method === "POST") return { ok: true };
+    return { ok: true, json: async () => [entry] };
+  };
+  try {
+    const update = { id: "x:2", parent_id: "", source: "twitter", tipster_key: "tc", posted_at: "2026-12-09T02:48:49Z",
+      text: "Exited @ 4.2\n\nNZ Backed @ 4.3 Take your predictions at https://example.test #AUSvNZ" };
+    const other = { ...update, id: "x:3", text: "Exited @ 4.2\n\nIND Backed @ 1.5" };
+    const result = await ingestTips([update], db);
+    assert.deepEqual(result.accepted, ["x:2"]);
+    const patch = calls.find((c) => c.method === "PATCH");
+    assert.equal(new URL(patch.url).searchParams.get("id"), "eq.x:1");
+    assert.deepEqual(JSON.parse(patch.body), { status: "won", pnl_u: 0.0238, result_value: null, settled_at: update.posted_at });
+    calls.length = 0;
+    const none = await ingestTips([other], db);  // a quote that matches no open entry stays an unresolved update
+    assert.deepEqual(none.accepted, []);
+  } finally {
+    global.fetch = original;
+  }
+});
+
 test("tipster upserts keep uniform keys when only some tipsters have an avatar", async () => {
   const db = { base: "https://example.invalid", key: "k" };
   const original = global.fetch;

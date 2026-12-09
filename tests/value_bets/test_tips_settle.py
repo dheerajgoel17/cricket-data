@@ -663,3 +663,14 @@ def test_prop_on_a_player_in_neither_xi_is_void():
     assert (tips_settle.settle_one(near, [], [match]) or {}).get("status") != "void"
     short = {**MATCH, "players": xi[:5]}
     assert tips_settle.settle_one(tip, [], [short]) is None  # squads not listed: unknown, not void
+
+
+def test_a_franchise_sharing_a_word_with_a_country_is_not_that_country():
+    from value_bets.tips_settle import _team_match
+
+    sides = ("Canada", "United Arab Emirates")
+    assert _team_match("MI Emirates Total", sides, False) is None  # MI Emirates (ILT20) is not the national side
+    assert _team_match("MI Emirates", sides, False) is None
+    assert _team_match("UAE", sides, False) == "United Arab Emirates"
+    assert _team_match("United Arab Emirates", sides, False) == "United Arab Emirates"
+    assert _team_match("South Africa Women", ("South Africa Women", "India Women"), True) == "South Africa Women"

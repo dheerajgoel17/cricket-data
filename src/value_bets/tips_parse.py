@@ -80,6 +80,10 @@ _PERFORMANCE = re.compile(
     r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+"
     r"(?P<side>yes|not|no|over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
 )
+_PERFORMANCE_LINE_FIRST = re.compile(  # "Holder player performance 30 yes": the line before the side
+    r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+"
+    r"(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
+)
 _ANNOUNCED_HIGH_OVER = re.compile(
     r"^highest\s+runs?\s+in\s+an\s+over\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
 )
@@ -434,7 +438,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         key, number, word = day
         pick = {"kind": "fancy", "team": "", "market": key, "inn": 0, "side": "over" if word in ("yes", "over") else "under",
                 "line": _half(word, number), **stake_bits, "odds": _extract_odds(raw) or (2.0 if word in ("yes", "no", "not") else 1.85), **match_bits}
-    pp = _ANNOUNCED_PP.match(selection) or next((match for ln in lines if (match := _PERFORMANCE.match(ln))), None)
+    pp = _ANNOUNCED_PP.match(selection) or next((match for ln in lines if (match := _PERFORMANCE.match(ln) or _PERFORMANCE_LINE_FIRST.match(ln))), None)
     high = _ANNOUNCED_HIGH_OVER.match(selection)
     runs = _STAKED_RUNLINE.fullmatch(first) if re.search(r"\bstakes?\b", raw, re.I) else None
     if not pick and (quote := pp or high or runs):

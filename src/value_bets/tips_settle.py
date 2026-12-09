@@ -165,6 +165,20 @@ _SPELLED = {"pondicherry": "Puducherry", "banglamong": "Bangladesh", "banglamong
             "kerla": "Kerala", "vidharbha": "Vidarbha"}  # spellings tipsters keep using
 
 
+_NATIONAL_KEYS = {archive.team_key(n) for n in _NATIONAL.values()}
+_NAME_FILLER = {"women", "womens", "team", "total", "side", "boys", "lads", "guys", "u19", "a"}
+
+
+def _fits_national(name: str, side: str) -> bool:
+    """A franchise that shares one word with a country ("MI Emirates" / "United Arab Emirates") is not that country: against a national side every word of a
+    multi-word name must be a word of the side. A single word or a code keeps the looser rules."""
+    if archive.team_key(_WOMEN.sub("", side).strip()) not in _NATIONAL_KEYS:
+        return True
+    words = [w for w in re.findall(r"[a-z]+", name.lower()) if w not in _NAME_FILLER]
+    have = set(re.findall(r"[a-z]+", side.lower()))
+    return len(words) < 2 or all(w in have for w in words)
+
+
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
@@ -184,7 +198,7 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     key = archive.team_key(name)
     exact = [s for s in sides if archive.team_key(s) == key]
     hits = exact or [
-        s for s in sides if alike(name, s) or (
+        s for s in sides if (alike(name, s) and _fits_national(name, s)) or (
             re.fullmatch(r"[A-Z]{2}", name)
             and "".join(word[0] for word in re.findall(r"[A-Za-z]+", _WOMEN.sub("", s))).upper() == name
         ) or _code_hit(name, s, female, prefix)

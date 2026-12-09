@@ -413,3 +413,8 @@ def test_stake_words_set_the_units_and_a_number_wins():
     assert units(base + "\n\nBIG") == 2.0
     assert units(base + "\n\nBig stake 3 units") == 3.0  # an amount in the post wins over the word
     assert units(base + "\n\nBig Bash hype") == 1.0  # not a stake word
+
+
+def test_performance_line_with_the_number_before_the_side_is_a_points_pick():
+    pick = parse_tip_text("Holder player performance 30 yes")
+    assert (pick["kind"], pick["stat"], pick["player_name"], pick["side"], pick["line"]) == ("prop", "points", "Holder", "over", 29.5)
