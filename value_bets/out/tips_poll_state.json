@@ -11,28 +11,11 @@
         "source": "telegram",
         "url": ""
       },
-      "last_try_at": "2026-12-09T02:05:48.745855+00:00",
+      "last_try_at": "2026-12-09T02:14:41.625637+00:00",
       "photo_url": "",
       "text": "NZ Backed @ 4.3\n\nTake your predictions at FairWin247.pro \n\n#AUSvNZ",
       "tipster_key": "tc_edge",
-      "tries": 1,
-      "why": "rules read entry, the models read chatter"
-    },
-    {
-      "first_held_at": "2026-12-09T02:07:16.154197+00:00",
-      "id": "x:2130483877089362324",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-09T02:05:13Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2130483877089362324"
-      },
-      "last_try_at": "2026-12-09T02:07:16.154197+00:00",
-      "photo_url": "https://pbs.twimg.com/media/HZD_xj0bMAABh3E.jpg?name=orig",
-      "text": "NZ Backed @ 4.3\n\nTake your predictions at https://FairWin247.pro\n\n#AUSvNZ",
-      "tipster_key": "tc_edge",
-      "tries": 1,
+      "tries": 3,
       "why": "rules read entry, the models read chatter"
     }
   ],
