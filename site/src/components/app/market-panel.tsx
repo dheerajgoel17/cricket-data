@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
-import { favIndex as favIndexOf, favRun, fmtOdds, sideSeries, withNow } from "@cricket/engine/market-series.js";
+import { favIndex as favIndexOf, favRun, fmtOdds, sessionShown, sideSeries, withNow } from "@cricket/engine/market-series.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 import { heldAt } from "@cricket/engine/smooth-line.js";
 import { LinePlot } from "./line-plot";
@@ -135,7 +135,7 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   const [pick, setPick] = useState("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;
-  const now = match?.markets || null;
+  const now = sessionShown(match?.markets || null, q.data?.session); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
   if (!hasOdds && !lines.length && !now) return null;
   return (
     <section aria-label="Match odds and line movement" className="flex flex-col border-t border-hairline bg-card">

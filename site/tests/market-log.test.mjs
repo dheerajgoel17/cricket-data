@@ -86,3 +86,15 @@ test("a half-point price (10.5 = 1.105) is a decimal, and the graph keeps a logg
   assert.deepEqual([s.match[0].back, s.match[0].lay], [1.105, 1.12]);
   assert.deepEqual([fmtOdds(1.1), fmtOdds(1.105)], ["1.10", "1.105"]);
 });
+
+test("a session line suspended for over ten minutes is hidden, and shows again when it is priced", async () => {
+  const { sessionShown } = await import("@cricket/engine/market-series.js");
+  const T = Date.parse(AT), min = 60e3;
+  const mk = (a, b) => ({ match: null, session: { a, b }, session_overs: "65", lambi: null });
+  const groups = [{ inn: 1, overs: "65", points: [{ t: T - 40 * min, a: 175, b: 175 }] }];
+  assert.equal(sessionShown(mk("0", "0"), groups, T).session, null, "off for 40 minutes: hidden");
+  assert.deepEqual(sessionShown(mk("0", "0"), groups, T - 35 * min).session, { a: "0", b: "0" }, "off for 5 minutes: still shown");
+  assert.deepEqual(sessionShown(mk("176", "177"), groups, T).session, { a: "176", b: "177" }, "priced again: shown at once");
+  assert.equal(sessionShown(mk("0", "0"), [], T).session, null, "never priced here: hidden");
+  assert.equal(sessionShown(null, groups, T), null);
+});
