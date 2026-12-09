@@ -267,3 +267,36 @@ def test_explain_says_what_the_poller_made_of_each_post(monkeypatch):
     assert bet["id"] == "x:1" and bet["rules"] == bet["sent"] and "overs_10" in bet["sent"][0] and "60.5" in bet["sent"][0] and not bet["held"]
     assert chatter["rules"] == ["none: no bet in it"] and chatter["sent"] == []
     assert recap["rules"][0].startswith("none: recap")
+
+
+def test_a_clean_entry_the_models_keep_calling_chatter_is_released_on_the_rules_after_the_retries(monkeypatch, capsys):
+    from value_bets import tips_poll, tips_read
+
+    monkeypatch.setitem(tips_read._STATE, "held", [])
+    monkeypatch.setattr(tips_poll, "HOLD_GAP_S", 0)
+    monkeypatch.setattr(tips_poll, "HOLD_TRIES", 3)
+    why = {"text": "rules read entry, the models read chatter"}
+
+    def vet(rows, text, key, ext_id, *args, **kwargs):
+        tips_read._STATE["held"].append({"id": ext_id, "why": why["text"]})
+        return []
+
+    monkeypatch.setattr(tips_read, "vet", vet)
+    post = dict(ext_id="tg:-100:574", text="Draw Laid @ 2.32\n\n#SAWvINDW", source="telegram", posted_at="2026-12-09T08:47:39+00:00", url="")
+    assert tips_poll._announced_rows(_TC, **post) == []
+    state: dict = {}
+    tips: list = []
+    for _ in range(3):
+        tips, state = tips_poll.collect([_TC], state)
+    row, = tips  # the last read gives up on the models and sends what the rules read
+    assert row["id"] == "tg:-100:574" and row["pick"]["market"] == "match_draw" and row["pick"]["action"] == "lay" and row["pick"]["odds"] == 2.32
+    assert "held" not in state and "held_dropped" not in state
+    assert "RELEASED (rules, models still disagree)" in capsys.readouterr().err
+
+
+def test_a_post_held_for_any_other_reason_is_still_dropped(monkeypatch):
+    from value_bets import tips_poll
+
+    hold = {"id": "x:1", "tipster_key": "tc_edge", "text": "Draw Laid @ 2.32\n\n#SAWvINDW", "why": "the models disagree", "kwargs": {"source": "telegram", "posted_at": "2026-12-09T08:47:39+00:00"}}
+    assert tips_poll._last_resort(_TC, hold) == []
+    assert tips_poll._last_resort(_TC, {**hold, "why": "rules read entry, the models read chatter"})

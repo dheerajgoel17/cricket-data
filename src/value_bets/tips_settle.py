@@ -1035,8 +1035,55 @@ def settle_live(tip: dict, live: list[dict], index: list[dict]) -> dict[str, Any
             "settled_at": now_utc().isoformat()}
 
 
+def _balls(overs) -> int | None:
+    """Overs as the source writes them (87.3 is 87 overs and 3 balls) in balls."""
+    try:
+        whole, _, part = f"{float(overs):.1f}".partition(".")
+        return int(whole) * 6 + int(part)
+    except (TypeError, ValueError):
+        return None
+
+
+def settle_live_day(tip: dict, body: dict) -> dict[str, Any] | None:
+    """The first-day total of a Test, graded at stumps of day 1 from the live scorecard, hours before the ball-by-ball history lands in data/days/. Only the
+    window between the day-1 stumps and the next ball is read (the innings runs are then exactly the day's runs); later days wait for the history."""
+    day = _DAY_MARKET.fullmatch(str(tip.get("market") or ""))
+    posted = parse_ts(tip.get("posted_at"))
+    names = (tip.get("match_a"), tip.get("match_b"))
+    if not day or day[1] != "1" or not posted or not all(names) or tip.get("line") is None or tip.get("side") not in ("over", "under"):
+        return None
+    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n, n))) for n in names)
+    hits = []
+    for m in (body or {}).get("matches") or []:
+        start, teams = parse_ts(m.get("start")), [t.get("name") for t in m.get("teams") or []]
+        if m.get("fmt") != "Test" or m.get("status") != "live" or len(teams) != 2 or not start or abs((start - posted).days) > 5:
+            continue
+        if same_pair(keys, frozenset(archive.team_key(t) for t in teams)):
+            hits.append(m)
+    if len(hits) != 1:
+        return None
+    m = hits[0]
+    at_day = re.search(r"\bday\s*(\d+)\b", str(m.get("summary") or ""), re.I)
+    if str(m.get("session") or "") != "Stumps" or not at_day or at_day[1] != "1":
+        return None
+    innings = [i for i in m.get("innings") or [] if i.get("runs") is not None]
+    balls = [_balls(i.get("overs")) for i in innings]
+    if not innings or None in balls:
+        return None
+    value, a, b = sum(int(i["runs"]) for i in innings), m["teams"][0]["name"], m["teams"][1]["name"]
+    voided = value <= tip["line"] and sum(balls) < DAY_BALLS
+    status = "void" if voided else ledger.side_outcome(tip["side"], ledger.line_verdict(value, tip["line"]))
+    return {"match_key": f"{a} vs {b}", "match_a": a, "match_b": b, "status": status, "result_value": value,
+            "pnl_u": tip_pnl_u(status, tip.get("odds"), action=tip.get("action") or "back", units=tip.get("units") or 1),
+            "settled_at": now_utc().isoformat()}
+
+
 def live_patches(open_tips: list[dict], body: dict, archive_root: Path):
+    for tip in open_tips:
+        if _DAY_MARKET.fullmatch(str(tip.get("market") or "")) and (patch := settle_live_day(tip, body)):
+            yield tip["id"], patch
     live = _live_matches(body)
+    open_tips = [t for t in open_tips if not _DAY_MARKET.fullmatch(str(t.get("market") or ""))]
     if not live or not open_tips:
         return
     index = ledger._archive_index(archive_root)
