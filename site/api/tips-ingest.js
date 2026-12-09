@@ -48,6 +48,23 @@ function cashoutRow({ id, source, tipster_key, posted_at, text, url, odds }, par
   return { id, source, tipster_key, posted_at, text, url, odds, parent_id, status: "unsettled" };
 }
 
+/** An exit posted as a quote has no reply link ("Exited @ 4.2" above the quoted "NZ Backed @ 4.3"): the tipster's own earlier entry that the quoted lines read as, or "". */
+async function quotedParent(db, update) {
+  const fold = (name) => String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const quoted = update.text.split("\n").slice(1).map((line) => parseTipText(line.trim().replace(/\s+take your predictions\b.*$/i, ""))).find((pick) => pick?.intent === "tip" && pick.odds);
+  if (!quoted || !Number.isFinite(Date.parse(update.posted_at))) return "";
+  const since = new Date(Date.parse(update.posted_at) - 4 * 86400000).toISOString();
+  const query = new URLSearchParams({ tipster_key: `eq.${update.tipster_key}`, source: `eq.${update.source}`, kind: "in.(prop,fancy)", parent_id: "is.null",
+    posted_at: `lt.${new Date(update.posted_at).toISOString()}`, status: "in.(open,unsettled)", order: "posted_at.desc", limit: "30",
+    select: "id,market,team,player_name,stat,side,line,odds,action,posted_at" });
+  query.append("posted_at", `gte.${since}`);
+  const r = await fetch(`${db.base}/rest/v1/tips?${query}`, { headers: { apikey: db.key, Authorization: `Bearer ${db.key}` } });
+  if (!r.ok) throw new Error(`read quoted entry HTTP ${r.status}`);
+  const rows = (await r.json()).filter((row) => row.market === (quoted.market || "") && row.side === quoted.side && row.line === quoted.line && row.odds === quoted.odds
+    && (row.action || "back") === (quoted.action || "back") && fold(row.team) === fold(quoted.team) && fold(row.player_name) === fold(quoted.player_name));
+  return rows[0]?.id || "";
+}
+
 async function closeTip(db, update) {
   const { id, parent_id, source, tipster_key, posted_at, odds } = update;
   const shared = source === "telegram" && /^tg:[^:]+:\d+$/.test(id || "") && /^x:\d{15,22}$/.test(parent_id || "");
@@ -198,6 +215,7 @@ export async function ingestTips(items, db = sb()) {
   }
   const unresolved = [];
   for (const update of cashouts.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
+    if (!update.parent_id && update.odds != null) update.parent_id = await quotedParent(db, update);
     if (update.odds != null && await closeTip(db, update)) accepted.push(update.id);
     else {
       unresolved.push(cashoutRow(update));

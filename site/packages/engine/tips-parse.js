@@ -224,8 +224,9 @@ export function parseTipText(text) {
   const first = lines[0] || raw;
   const selection = lines.length > 1 && /^pre[ -]?match\s+(?:bets?|beta)\s+for\b/i.test(first) ? lines[1] : first;
   const performance = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+(?<side>yes|not|no|over|under)\s+(?<line>\d+(?:\.\d+)?)\b/i;
+  const performanceLineFirst = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i;
   const pp = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups
-    ?? lines.map((line) => performance.exec(line)).find(Boolean)?.groups;
+    ?? lines.map((line) => performance.exec(line) ?? performanceLineFirst.exec(line)).find(Boolean)?.groups;
   const high = /^highest\s+runs?\s+in\s+an\s+over\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups;
   const runs = /\bstakes?\b/i.test(raw)
     ? /^(?<team>[A-Za-z][A-Za-z .'-]{1,30})\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|overs?|unders?)\s*[!✅]*$/i.exec(first)?.groups : null;

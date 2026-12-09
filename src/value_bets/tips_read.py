@@ -27,7 +27,8 @@ INTENTS = ("entry", "exit", "green_up", "profit_shift", "chatter")
 MATCH_MARKETS = ("match_total_runs", "match_total_boundaries", "match_total_fours", "match_total_sixes", "match_total_six_hitters", "match_total_dismissals", "match_total_overs",
                  "match_total_impact_overs", "match_total_highest_over", "match_total_bowler_runs", "match_total_bowler_dots", "match_total_pship_balls")  # the whole match, no team
 PLAY_MARKETS = ("team_total_runs", "team_total_fours", "team_total_sixes", "fall_of_wicket", "session_runs", "player_stat", "match_winner", *MATCH_MARKETS)
-PLAY_STATS = ("runs", "balls", "fours", "sixes", "wickets", "catches")
+PLAY_STATS = ("runs", "balls", "fours", "sixes", "wickets", "catches", "points")
+_PERFORMANCE_WORDS = re.compile(r"\b(?:player\s+performance|performance\s+points?|PP)\b", re.I)
 OVER_WORDS, UNDER_WORDS = {"over", "yes", "o"}, {"under", "not", "no", "u"}
 CLOSING = {"exit", "green_up"}  # one action for settlement: the position is closed
 ACTIONABLE = {"entry", "exit", "green_up", "profit_shift"}
@@ -162,6 +163,8 @@ def play_pick(play: dict, text: str) -> dict | None:
     number = str(play.get("number") or "").strip()
     if market == "player_stat":
         stat = str(play.get("stat") or "").strip().lower()
+        if _PERFORMANCE_WORDS.search(quote if quote and quote in text else text):
+            stat = "points"  # "Holder player performance 30 yes" is the performance-points line (a run 1, a wicket 20, a catch 10, a stumping 25), never his runs
         return {**pick, "kind": "prop", "player_name": subject, "stat": stat} if stat in PLAY_STATS else None
     if market == "fall_of_wicket":
         return {**pick, "kind": "fancy", "team": subject, "market": f"fow_{number}"} if number.isdigit() and 1 <= int(number) <= 10 and _in_text(number, text) else None

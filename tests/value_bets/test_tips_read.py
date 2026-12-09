@@ -369,3 +369,11 @@ def test_ocr_text_is_cut_and_cached(monkeypatch):
 
 def test_the_prompt_explains_the_image_text():
     assert "IMG:" in tips_read.PROMPT
+
+
+def test_a_performance_line_is_points_even_when_the_model_says_runs():
+    text = "Holder player performance 30 yes"
+    play = {"market": "player_stat", "subject": "Holder", "stat": "runs", "side_word": "yes", "line_text": "30", "quote": text}
+    pick = tips_read.play_pick(play, text)
+    assert pick["stat"] == "points" and pick["line"] == 29.5
+    assert tips_read.play_pick(play, "Holder runs 30 yes")["stat"] == "runs"  # a plain runs line stays runs
