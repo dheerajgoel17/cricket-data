@@ -31,5 +31,9 @@ describe("market graphs", () => {
     expect(o.home).toBe("a");
     const none = oddsViews([{ t: 1, back: 1.5, lay: 1.6, fav: "" }], teams, ["SA", "EN"]);
     expect(none.switchable).toBe(false);
+    // first-class can be drawn: no other side from the lay, and the draw itself can be the favourite
+    const fc = oddsViews([{ t: 1, back: 1.5, lay: 1.6, fav: "SA-A" }, { t: 2, back: 2.1, lay: 2.2, fav: "Draw" }, { t: 3, back: 1.9, lay: 2, fav: "" }], teams, ["SA", "EN"], "FC");
+    expect([fc.switchable, fc.title, fc.views.b]).toEqual([false, "Draw · back odds", undefined]);
+    expect(fc.views.a[0].points.map((p) => p.y)).toEqual([2.1, 1.9]);
   });
 });

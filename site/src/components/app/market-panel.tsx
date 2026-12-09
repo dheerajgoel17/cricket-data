@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
-import { favIndex as favIndexOf, sideSeries, withNow } from "@cricket/engine/market-series.js";
+import { favIndex as favIndexOf, favRun, sideSeries, withNow } from "@cricket/engine/market-series.js";
+import { isMultiDay } from "@cricket/engine/util.js";
 import { heldAt } from "@cricket/engine/smooth-line.js";
 import { LinePlot } from "./line-plot";
 import { PillGroup } from "./pill-group";
@@ -75,12 +76,17 @@ export function OddsStrip({ markets, className }: { markets: any; className?: st
 
 /**
  * The match odds as a step graph of back odds with a switch: side A, side B or both. The source gives one side's pair (the favourite's); the other side's back is worked out from the favourite's lay
- * (turned over, `sideSeries`). When the favourite cannot be told from the two sides the graph is the favourite's back, as read.
+ * (turned over, `sideSeries`). When the favourite cannot be told from the two sides the graph is the favourite's back, as read. A Test or first-class match can be drawn, so
+ * no other price follows from the favourite's: it shows the current favourite alone (`favRun`).
  */
-export function OddsGraph({ points, teams, fallback }: { points: any[]; teams: any[]; fallback: [string, string] }) {
-  const sides = useMemo(() => sideSeries(points, teams), [points, teams]);
+export function OddsGraph({ points, teams, fallback, fmt }: { points: any[]; teams: any[]; fallback: [string, string]; fmt?: string }) {
+  const sides = useMemo(() => sideSeries(points, teams, fmt), [points, teams, fmt]);
   const names: [string, string] = [teams[0]?.abbr || teams[0]?.name || fallback[0], teams[1]?.abbr || teams[1]?.name || fallback[1]];
   const [pick, setPick] = useState("");
+  if (!sides && isMultiDay(fmt)) {
+    const run = favRun(points, teams), who = run.name || "Favourite";
+    return <MoveChart title={`${who} · back odds`} label={`Match odds movement, ${who} back`} series={[{ id: "back", label: who, tone: "back", points: run.points.map((p: any) => ({ t: p.t, y: p.back })) }]} />;
+  }
   if (!sides) return <MoveChart title="Back odds" label="Match odds movement" series={[{ id: "back", label: "Back", tone: "back", points: points.map((p) => ({ t: p.t, y: p.back })) }]} />;
   const tabs: [string, string][] = [["a", names[0]], ["b", names[1]], ["both", "Both"]];
   const lastFav = [...points].reverse().map((p) => p.fav).find(Boolean);
@@ -134,7 +140,7 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   return (
     <section aria-label="Match odds and line movement" className="flex flex-col border-t border-hairline bg-card">
       <OddsStrip markets={now} />
-      {hasOdds ? <div className="border-t border-hairline px-gutter py-snug"><OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} /></div> : null}
+      {hasOdds ? <div className="border-t border-hairline px-gutter py-snug"><OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} fmt={fx?.fmt || match?.fmt} /></div> : null}
       {chosen ? (
         <div className="border-t border-hairline px-gutter py-snug">
           <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
