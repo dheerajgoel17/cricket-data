@@ -207,7 +207,6 @@
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/blur-bar.tsx",
       "mobile/src/ui/page-atmosphere.tsx",
-      "mobile/src/ui/capsule.tsx",
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/line-tabs.tsx",
       "mobile/src/ui/segmented.tsx",

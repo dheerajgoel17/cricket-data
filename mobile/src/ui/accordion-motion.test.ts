@@ -8,5 +8,10 @@ describe("accordion motion maths", () => {
     expect(bodyHeight(1.12, 200)).toBe(200);
   });
   it("fades in over the first half", () => { expect(bodyOpacity(0.25)).toBe(0.5); expect(bodyOpacity(0.5)).toBe(1); expect(bodyOpacity(0.9)).toBe(1); });
-  it("chevron turns to 90° and may overshoot with the spring", () => { expect(chevronDeg(1)).toBe(90); expect(chevronDeg(0.5)).toBe(45); expect(chevronDeg(1.1)).toBeCloseTo(99); });
+  it("chevron points down when shut and up when open (may overshoot with the spring)", () => {
+    expect(chevronDeg(0)).toBe(90);
+    expect(chevronDeg(1)).toBe(-90);
+    expect(chevronDeg(0.5)).toBe(0);
+    expect(chevronDeg(1.1)).toBeCloseTo(-108);
+  });
 });
