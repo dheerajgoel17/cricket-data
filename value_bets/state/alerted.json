@@ -63,5 +63,15 @@
   "edge": 0.0955,
   "start_utc": "2026-12-10T16:00:00Z",
   "alerted_at": "2026-12-09T15:33:40.333510+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-10|batter_runs||Amelia Kerr under 23.5|23.5|under": {
+  "edge": 0.0612,
+  "start_utc": "2026-12-10T03:00:00Z",
+  "alerted_at": "2026-12-09T16:34:01.216610+00:00"
+ },
+ "male|Dubai Capitals|Gulf Giants|2026-12-10|batter_runs||Sediqullah Atal under 18.5|18.5|under": {
+  "edge": 0.0543,
+  "start_utc": "2026-12-10T14:30:00Z",
+  "alerted_at": "2026-12-09T16:34:01.216610+00:00"
  }
 }
