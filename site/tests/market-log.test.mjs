@@ -77,3 +77,12 @@ test("the Worker's store saves only changes, answers the match whichever way rou
   await store.alarm();
   assert.ok(alarm - Date.now() > QUIET_MS - 5e3, "nothing priced: the next read is a minute off");
 });
+
+test("a half-point price (10.5 = 1.105) is a decimal, and the graph keeps a logged row that has only the raw figure", async () => {
+  const m = parseMarkets({ ...SV, rate: "10.5", rate2: "12" }).match;
+  assert.deepEqual([m.back, m.lay], [1.105, 1.12]);
+  const { shapeSeries, fmtOdds } = await import("@cricket/engine/market-series.js");
+  const s = shapeSeries([{ at: AT, back: null, lay: null, back_raw: "10.5", lay_raw: "12", fav_abbr: "SAW" }]);
+  assert.deepEqual([s.match[0].back, s.match[0].lay], [1.105, 1.12]);
+  assert.deepEqual([fmtOdds(1.1), fmtOdds(1.105)], ["1.10", "1.105"]);
+});

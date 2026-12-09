@@ -9,7 +9,7 @@ import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { lineSeries, oddsViews, pair, type Series, type Tone } from "@/lib/market";
 import { heldAt } from "@cricket/engine/smooth-line.js";
-import { withNow } from "@cricket/engine/market-series.js";
+import { fmtOdds, withNow } from "@cricket/engine/market-series.js";
 import { LinePlot } from "@/ui/line-plot";
 import { cap, color, d, dStrong, figure, fs, metric, space, surface } from "@/ui/tokens";
 
@@ -55,7 +55,7 @@ export function OddsStrip({ markets }: { markets: any }) {
   const m = markets.match, session = pair(markets.session), lambi = pair(markets.lambi);
   const cell = (k: string, v: string) => <View key={k} style={styles.cell}><Text style={styles.cap}>{k}</Text><Text style={styles.cellFig}>{v}</Text></View>;
   const cells = [
-    ...(m ? [cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, m.back != null ? m.back.toFixed(2) : m.back_raw), cell("Lay", m.lay != null ? m.lay.toFixed(2) : m.lay_raw)] : []),
+    ...(m ? [cell(`${markets.fav?.abbr || markets.fav?.name || "Fav"} back`, m.back != null ? fmtOdds(m.back) : m.back_raw), cell("Lay", m.lay != null ? fmtOdds(m.lay) : m.lay_raw)] : []),
     ...(session ? [cell(`Session${markets.session_overs ? ` · ${markets.session_overs} ov` : ""}`, session)] : []),
     ...(lambi ? [cell(`Run line${markets.lambi_overs ? ` · ${markets.lambi_overs} ov` : ""}`, lambi)] : []),
   ];

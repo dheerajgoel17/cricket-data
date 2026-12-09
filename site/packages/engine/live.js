@@ -640,16 +640,19 @@ export function parseMatchPage(html) {
   return parseMatchRecord(stateAt(pageState(html), "/v3/getSV3"));
 }
 
+/** The source's price in points ("48" is 1.48, "10.5" is 1.105: it also quotes half points) as a decimal price, 3 places; null when it is not a price. */
+export const pricePoints = (x) => { const t = String(x ?? "").trim(), n = Number(t); return t && Number.isFinite(n) && n > 0 && n < 100 ? Math.round((1 + n / 100) * 1000) / 1000 : null; };
+
 /**
  * The prices the match page carries next to the score, kept as the source writes them ("48" "50" = back 1.48, lay 1.50 on the side `rt`).
  * `rate` / `rate2` are the back and lay of ONE side (the favourite, named by `rt`); the other side's price is not given; it is worked out for the graph only, in `sideSeries` (market-series.js), never stored.
  * `session` / `lambi` (+ `*2`, and the overs they are for) are one session line and one innings run line, "--" when none is offered. Null when there is nothing.
- * A price counts as a decimal only when it is a 1-99 point price (1.01 to 1.99): anything else stays raw.
+ * A price counts as a decimal when it is 0-100 points (half points too: 1.105); anything else stays raw.
  */
 export function parseMarkets(sv) {
   if (!sv || typeof sv !== "object") return null;
   const raw = (x) => { const t = String(x ?? "").trim(); return t && !/^-+$/.test(t) ? t : ""; };
-  const points = (x) => { const n = Number(x); return Number.isInteger(n) && n > 0 && n < 100 ? Math.round((1 + n / 100) * 100) / 100 : null; };
+  const points = pricePoints;
   const pair = (a, b) => (raw(a) || raw(b) ? { a: raw(a), b: raw(b) } : null);
   const back = raw(sv.rate), lay = raw(sv.rate2);
   const priced = Number(back) > 0 && Number(lay) > 0;
