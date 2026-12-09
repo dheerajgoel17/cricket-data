@@ -34,6 +34,12 @@ describe("market panel", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Both" }));
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, both sides back: ITA 1.48 to 1.20, NAM 3.00 to 5.00");
   });
+  it("never works a second side out for a match that can be drawn: the current favourite alone", () => {
+    const teams = [{ name: "Australia", abbr: "AUS" }, { name: "New Zealand", abbr: "NZ" }];
+    render(<OddsGraph fmt="Test" teams={teams} fallback={["Australia", "New Zealand"]} points={[{ t: 1, back: 2.4, lay: 2.5, fav: "NZ" }, { t: 2, back: 1.8, lay: 1.82, fav: "AUS" }, { t: 3, back: 1.75, lay: 1.76, fav: "AUS" }]} />);
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, AUS back: AUS 1.80 to 1.75");
+    expect(screen.queryByRole("radio")).toBeNull();
+  });
   it("shows the latest as the big figure and the touched moment's price while pointing", () => {
     const { container } = render(<MoveChart title="NAM · back odds" label="x" series={[{ id: "b", label: "NAM", tone: "back", points: [{ t: 0, y: 1.5 }, { t: 100, y: 1.4 }] }]} />);
     expect(screen.getByText("1.40")).toBeTruthy();

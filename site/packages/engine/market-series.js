@@ -1,6 +1,7 @@
 // The saved price rows of one match as the fixture page's two graphs read them: the favourite's match odds (back / lay) and each session / run line (by its overs).
 // Pure (the route api/market.js reads the rows and serves this). Never smooths or invents a point: a change is a point, a repeat was never stored.
 import { favIndex, favSide } from "./live.js";
+import { isMultiDay } from "./util.js";
 
 export { favIndex };
 const num = (x) => { const n = Number(x); return Number.isFinite(n) && String(x ?? "").trim() !== "" ? n : null; };
@@ -97,11 +98,13 @@ const r2 = (x) => Math.round(x * 100) / 100;
 
 /**
  * The match odds as each side's own back and lay. The source gives one side's pair (the favourite's); the other side follows from the exchange identity: laying a side at L is
- * backing the other at L / (L - 1), and backing a side at B is laying the other at B / (B - 1) (no commission, no margin; two-way market). `points` are `match` points (`fav` is
+ * backing the other at L / (L - 1), and backing a side at B is laying the other at B / (B - 1) (no commission, no margin; two-way market). A Test or first-class match (`fmt`) can be drawn, so it is not two-way: laying the favourite
+ * is the other side OR the draw, no side's price follows, and this is null (`favRun` is what to show). `points` are `match` points (`fav` is
  * the label the source used at that time, so a favourite that changes sides is followed; a point whose label names neither side is left out, never given to the last one). Null when the favourite cannot be told from the two sides.
  * `{ a: [{ t, back, lay }], b: [...] }`, the favourite's figures as read, the other's worked out (rounded to 2 places).
  */
-export function sideSeries(points, teams) {
+export function sideSeries(points, teams, fmt) {
+  if (isMultiDay(fmt)) return null;
   let cur = -1;
   for (const p of points || []) if ((cur = favIndex(p.fav, teams)) >= 0) break;
   if (cur < 0) return null;
@@ -116,4 +119,21 @@ export function sideSeries(points, teams) {
     (cur === 0 ? b : a).push(other);
   }
   return { a, b };
+}
+
+/**
+ * The current favourite's own back since they became favourite, as read: `{ name, points: [{ t, back }] }` (`name` the source's label, "" if it never gave one). Nothing is worked out, so it
+ * holds for a match that can be drawn (where the draw itself can be the favourite). Earlier favourites are left out rather than joined into one line.
+ */
+export function favRun(points, teams) {
+  const priced = (points || []).filter((p) => p.back > 1);
+  const who = (label) => { const i = favIndex(label, teams); return i >= 0 ? i : String(label).trim().toLowerCase(); };
+  const name = [...priced].reverse().find((p) => p.fav)?.fav || "";
+  let from = 0, held = "";
+  priced.forEach((p, n) => {
+    if (!p.fav) return;
+    if (name && who(p.fav) === who(name) && held !== who(name)) from = n;
+    held = who(p.fav);
+  });
+  return { name, points: priced.slice(from).map((p) => ({ t: p.t, back: p.back })) };
 }

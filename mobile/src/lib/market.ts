@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { favIndex, sideSeries } from "@cricket/engine/market-series.js";
+import { favIndex, favRun, sideSeries } from "@cricket/engine/market-series.js";
+import { isMultiDay } from "@cricket/engine/util.js";
 
 export type Pt = { t: number; y: number };
 export type Tone = "back" | "lay" | "low" | "high";
@@ -32,10 +33,14 @@ export function lineSeries(g: { points: any[] }, tone: [Tone, Tone] = ["low", "h
   ];
 }
 
-/** The match-odds views: side a, side b or both, from the favourite's back (the other side worked out by `sideSeries`). Null when the favourite cannot be told from the sides: then one series, the favourite's back as read. */
-export function oddsViews(points: any[], teams: any[], fallback: [string, string]) {
-  const sides = sideSeries(points, teams);
+/** The match-odds views: side a, side b or both, from the favourite's back (the other side worked out by `sideSeries`). Null when the favourite cannot be told from the sides: then one series, the favourite's back as read. A match that can be drawn (`fmt` Test / FC) is never two-way: the current favourite alone, under their name. */
+export function oddsViews(points: any[], teams: any[], fallback: [string, string], fmt?: string) {
+  const sides = sideSeries(points, teams, fmt);
   const names: [string, string] = [teams[0]?.abbr || teams[0]?.name || fallback[0], teams[1]?.abbr || teams[1]?.name || fallback[1]];
+  if (!sides && isMultiDay(fmt)) {
+    const run = favRun(points, teams), who = run.name || "Favourite";
+    return { names, home: "a", title: `${who} · back odds`, switchable: false, views: { a: [{ id: "back", label: who, tone: "back" as Tone, points: run.points.map((p: any) => ({ t: p.t, y: p.back })) }] } as Record<string, Series[]> };
+  }
   if (!sides) return { names, home: "a", views: { a: [{ id: "back", label: "Back", tone: "back" as Tone, points: points.map((p) => ({ t: p.t, y: p.back })) }] } as Record<string, Series[]>, switchable: false };
   const back = (k: "a" | "b", i: number, tone: Tone): Series => ({ id: `${k}-back`, label: names[i], tone, points: sides[k].map((p: any) => ({ t: p.t, y: p.back })) });
   const lastFav = [...points].reverse().map((p) => p.fav).find(Boolean);

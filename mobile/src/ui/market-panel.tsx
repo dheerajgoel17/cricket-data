@@ -62,14 +62,14 @@ export function OddsStrip({ markets }: { markets: any }) {
   return cells.length ? <View style={styles.strip} accessibilityLabel="Match odds and lines on offer">{cells}</View> : null;
 }
 
-function OddsGraph({ points, teams, fallback }: { points: any[]; teams: any[]; fallback: [string, string] }) {
-  const o = useMemo(() => oddsViews(points, teams, fallback), [points, teams, fallback]);
+function OddsGraph({ points, teams, fallback, fmt }: { points: any[]; teams: any[]; fallback: [string, string]; fmt?: string }) {
+  const o = useMemo(() => oddsViews(points, teams, fallback, fmt), [points, teams, fallback, fmt]);
   const [pick, setPick] = useState("");
   const view = o.views[pick] ? pick : o.home;
   const series = o.views[view];
   const items: [string, string][] = [["a", o.names[0]], ["b", o.names[1]], ["both", "Both"]];
   return (
-    <MoveChart series={series} title={view === "both" || !o.switchable ? "Back odds" : `${series[0].label} · back odds`} label={view === "both" ? "Match odds movement, both sides back" : "Match odds movement"}
+    <MoveChart series={series} title={o.title || (view === "both" || !o.switchable ? "Back odds" : `${series[0].label} · back odds`)} label={view === "both" ? "Match odds movement, both sides back" : "Match odds movement"}
       controls={o.switchable ? <Segmented label="Side" items={items} value={view} onChange={setPick} height={32} /> : undefined} />
   );
 }
@@ -111,7 +111,7 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   return (
     <View style={styles.panel} accessibilityLabel="Match odds and line movement">
       <OddsStrip markets={now} />
-      {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={fallback} /> : null}
+      {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={fallback} fmt={fx?.fmt || match?.fmt} /> : null}
       {chosen ? <MoveChart series={lineSeries(chosen.g)} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
         controls={lines.length > 1 ? <Chips sub items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} /> : undefined} /> : null}
     </View>
