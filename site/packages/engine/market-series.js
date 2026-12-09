@@ -140,3 +140,17 @@ export function favRun(points, teams) {
 
 /** A decimal price as shown: two places, three when the source quoted a half point (1.105). */
 export const fmtOdds = (v) => { const s = Number(v).toFixed(3); return s.endsWith("0") ? Number(v).toFixed(2) : s; };
+
+export const SUSPENDED_HIDE_MS = 10 * 60e3;
+
+/**
+ * The strip's markets with a suspended session line taken off. A session line of 0 / 0 is "not on offer": it stays while it may come back, and is hidden once it has been off
+ * for `idleMs` (the time its last priced point was logged, `groups` from `shapeSeries`; never priced here counts as long ago). Any priced figure shows it again at once.
+ */
+export function sessionShown(markets, groups, now = Date.now(), idleMs = SUSPENDED_HIDE_MS) {
+  const s = markets?.session;
+  if (!s || [s.a, s.b].some((v) => Number(v) > 0)) return markets;
+  const g = (groups || []).filter((x) => String(x.overs) === String(markets.session_overs)).at(-1);
+  const last = g?.points?.at(-1)?.t ?? 0;
+  return now - last > idleMs ? { ...markets, session: null, session_overs: "" } : markets;
+}

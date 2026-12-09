@@ -9,7 +9,7 @@ import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { lineSeries, oddsViews, pair, type Series, type Tone } from "@/lib/market";
 import { heldAt } from "@cricket/engine/smooth-line.js";
-import { fmtOdds, withNow } from "@cricket/engine/market-series.js";
+import { fmtOdds, sessionShown, withNow } from "@cricket/engine/market-series.js";
 import { LinePlot } from "@/ui/line-plot";
 import { cap, color, d, dStrong, figure, fs, metric, space, surface } from "@/ui/tokens";
 
@@ -105,7 +105,7 @@ export function MarketPanel({ fx, match }: { fx: any; match: any }) {
   const [pick, setPick] = useState("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;
-  const now = match?.markets || null;
+  const now = sessionShown(match?.markets || null, q.data?.session); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
   const fallback = useMemo<[string, string]>(() => [a, b], [a, b]);
   if (!hasOdds && !lines.length && !now) return null;
   return (
