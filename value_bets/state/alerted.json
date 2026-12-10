@@ -48,5 +48,10 @@
   "edge": 0.0509,
   "start_utc": "2026-12-13T08:00:00Z",
   "alerted_at": "2026-12-10T00:34:23.583470+00:00"
+ },
+ "female|Pakistan|West Indies|2026-12-10|batter_runs||Gull Feroza under 15.5|15.5|under": {
+  "edge": 0.0569,
+  "start_utc": "2026-12-10T22:30:00Z",
+  "alerted_at": "2026-12-10T21:33:56.997829+00:00"
  }
 }
