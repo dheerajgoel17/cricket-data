@@ -43,5 +43,10 @@
   "edge": 0.0944,
   "start_utc": "2026-12-12T16:00:00Z",
   "alerted_at": "2026-12-10T22:34:33.875445+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-12|batter_runs||Georgia Plimmer under 22.5|22.5|under": {
+  "edge": 0.0971,
+  "start_utc": "2026-12-12T00:00:00Z",
+  "alerted_at": "2026-12-10T23:34:16.973772+00:00"
  }
 }
