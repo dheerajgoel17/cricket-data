@@ -83,5 +83,10 @@
   "edge": 0.0572,
   "start_utc": "2026-12-10T22:30:00Z",
   "alerted_at": "2026-12-09T22:34:07.786612+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_milestone||Shubman Gill 50+ no|49.5|under": {
+  "edge": 0.0509,
+  "start_utc": "2026-12-13T08:00:00Z",
+  "alerted_at": "2026-12-10T00:34:23.583470+00:00"
  }
 }

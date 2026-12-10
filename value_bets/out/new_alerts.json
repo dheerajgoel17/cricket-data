@@ -1,4 +1,66 @@
 {
- "generated_at_ist": "2026-12-10 05:08 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-10 06:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|India|Sri Lanka|2026-12-13",
+   "match": "India vs Sri Lanka",
+   "start_utc": "2026-12-13T08:00:00Z",
+   "start_ist": "2026-12-13 13:30 IST",
+   "format": "ODI",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Shubman Gill",
+   "team_scope": "",
+   "selection": "Shubman Gill 50+ no",
+   "player_matched_as": "Shubman Gill",
+   "player_id": "b4b99816",
+   "player_team": "India",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.71,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.71,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0702,
+   "implied_prob": 0.5848,
+   "fair_odds": 1.627,
+   "fair_prob": 0.6146,
+   "model_prob": 0.6684,
+   "market_prob": 0.5705,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0509,
+   "edge_pct": 5.09,
+   "kelly_quarter_stake_pct": 1.79,
+   "n_sources": 4,
+   "confidence": "medium",
+   "why": "Model 67% vs market 57% for 50+ runs; form 57.4 runs/inn recency-weighted ODI (n_eff 24.6; last 5: 0, 37, 1, 223, 110), bats in 95% of games played; at Arun Jaitley Stadium, Delhi: 1 inns avg 49.0; vs Sri Lanka: 9 inns avg 44.7",
+   "notes": "4 market source(s) for fair price; model 0.668 vs market 0.571; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 24.6,
+    "expected": 49.63,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.947,
+    "venue_matched": "arun jaitley stadium",
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": null,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": null,
+    "cloud_pct": null,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "daf05e18b11b3a59",
+   "alert_key": "male|India|Sri Lanka|2026-12-13|batter_milestone||Shubman Gill 50+ no|49.5|under",
+   "alerted_at_ist": "2026-12-10 06:04 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
