@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-10T09:35:19Z",
+ "generated_at_utc": "2026-12-10T10:35:08Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -116,9 +116,9 @@
    "hits": 16,
    "played": 20,
    "window": 20,
-   "chance": 0.7049,
-   "edge": 0.3041,
-   "edge_pct": 30.4,
+   "chance": 0.7053,
+   "edge": 0.3049,
+   "edge_pct": 30.5,
    "bat_first": false
   },
   {
@@ -280,29 +280,6 @@
    "chance": 0.6703,
    "edge": 0.2132,
    "edge_pct": 21.3,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-10-dubai-capitals-v-gulf-giants|match_extras||0|under",
-   "fixture_id": "2026-12-10-dubai-capitals-v-gulf-giants",
-   "match": "Dubai Capitals vs Gulf Giants",
-   "format": "T20",
-   "series": "International League T20 2026",
-   "start_utc": "2026-12-10T14:30:00Z",
-   "start_ist": "2026-12-10 20:00 IST",
-   "key": "match_extras",
-   "team": null,
-   "inn": 0,
-   "side": "under",
-   "line": 17.5,
-   "best_odds": 1.82,
-   "best_source": "bc.game",
-   "hits": 26,
-   "played": 37,
-   "window": 20,
-   "chance": 0.6596,
-   "edge": 0.2004,
-   "edge_pct": 20,
    "bat_first": false
   },
   {
