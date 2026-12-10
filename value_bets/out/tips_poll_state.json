@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-10T06:21:20.702734+00:00",
-      "id": "x:2130909579446046769",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-10T06:16:48Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2130909579446046769"
-      },
-      "last_try_at": "2026-12-10T06:29:56.355070+00:00",
-      "photo_url": "",
-      "text": "Void\n\nBAN W 20 Over Runs 148 Yes \u2705\ufe0f Available at https://FairWin247.pro",
-      "tipster_key": "tc_edge",
-      "tries": 3,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
