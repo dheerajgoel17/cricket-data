@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-10T18:34:58Z",
+ "generated_at_utc": "2026-12-10T19:35:53Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -119,29 +119,6 @@
    "chance": 0.712,
    "edge": 0.246,
    "edge_pct": 24.6,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-10-west-indies-women-v-pakistan-women|match_fours||0|under",
-   "fixture_id": "2026-12-10-west-indies-women-v-pakistan-women",
-   "match": "West Indies Women vs Pakistan Women",
-   "format": "T20",
-   "series": "Pakistan Women tour of West Indies 2026",
-   "start_utc": "2026-12-10T22:30:00Z",
-   "start_ist": "2026-12-11 04:00 IST",
-   "key": "match_fours",
-   "team": null,
-   "inn": 0,
-   "side": "under",
-   "line": 28.5,
-   "best_odds": 2,
-   "best_source": "FairWin247 Fancy",
-   "hits": 25,
-   "played": 39,
-   "window": 20,
-   "chance": 0.6122,
-   "edge": 0.2245,
-   "edge_pct": 22.4,
    "bat_first": false
   },
   {
