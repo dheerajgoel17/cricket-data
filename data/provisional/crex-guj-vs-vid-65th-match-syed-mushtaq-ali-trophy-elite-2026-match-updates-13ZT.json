@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-10",
   "date": "2026-11-22",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "41",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "B6V",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "35",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5NI",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7BB",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5SI",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "KBW",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7BK",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "6",
       "runs_conceded": "19",
       "sixes": "1",
+      "source_player_id": "8EX",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -188,6 +196,7 @@
       "runs": "2",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "5NB",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -207,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "16E",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "1"
@@ -226,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "5NZ",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "2"
@@ -245,6 +256,7 @@
       "runs": "1",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "5UT",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -264,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "62M",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -283,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "5UP",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "2"
@@ -302,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "D1A",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "2"
@@ -321,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "G0V",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "3"
@@ -340,6 +356,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5UR",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -359,6 +376,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "FGK",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -378,6 +396,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "650",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -397,6 +416,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "230",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -416,6 +436,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "K0T",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"
@@ -435,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "OSO",
       "stumpings": "0",
       "team": "Vidarbha",
       "wickets": "0"

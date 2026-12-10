@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-10",
   "date": "2026-11-22",
   "event": "Women's Emerging Nations Trophy",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B59",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "21",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "2Y5",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "53",
       "runs_conceded": "26",
       "sixes": "1",
+      "source_player_id": "TU",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "TV",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GJ1",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "7",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "WG",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -168,6 +175,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "VP",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -187,6 +195,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "VC",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -206,6 +215,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "VR",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "1"
@@ -225,6 +235,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DOY",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -244,6 +255,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "DEB",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "0"
@@ -263,6 +275,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "8UT",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "2"
@@ -282,6 +295,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "DDW",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "1"
@@ -301,6 +315,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "S5",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "1"
@@ -320,6 +335,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "8TV",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "0"
@@ -339,6 +355,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "1GW",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "1"
@@ -358,6 +375,7 @@
       "runs": "54",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8TW",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "0"
@@ -377,6 +395,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AVL",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "0"
@@ -396,6 +415,7 @@
       "runs": "59",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "SN",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "0"
@@ -415,6 +435,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "R8",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "0"
@@ -434,6 +455,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AVE",
       "stumpings": "0",
       "team": "Pakistan Women",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-10",
   "date": "2026-11-23",
   "event": "Women's Emerging Nations Trophy",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B59",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "2Y5",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "1"
@@ -73,6 +76,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "TV",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "69",
       "runs_conceded": "16",
       "sixes": "2",
+      "source_player_id": "TU",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "2"
@@ -111,6 +116,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GJ1",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "9",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "WG",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "PY1",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "VP",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "4"
@@ -187,6 +196,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DOY",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "4",
       "sixes": "0",
+      "source_player_id": "VC",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "2"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "VR",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "3",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "WA",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "4",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "DG7",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "4"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "FHU",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "B48",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "7",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "6CC",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "5",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "108",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8P3",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "UB",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "U8",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DFI",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "WK",
       "stumpings": "0",
       "team": "Zimbabwe Women",
       "wickets": "0"

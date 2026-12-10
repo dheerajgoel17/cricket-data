@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-10",
   "date": "2026-11-24",
   "event": "Men's Asia Cup Rising Stars",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "9MH",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "13",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "7MY",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "1"
@@ -73,6 +76,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "17L",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4NA",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CMY",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9LW",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "6C7",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "2"
@@ -168,6 +176,7 @@
       "runs": "64",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "18U",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5ZZ",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "AZ8",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "3"
@@ -225,6 +236,7 @@
       "runs": "4",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "ZP",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "3"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "6Z2",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "5"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "6ZA",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "1",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "FUZ",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "2"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "CN",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "1",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "69M",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "11",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "8PE",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "0",
       "runs_conceded": "4",
       "sixes": "0",
+      "source_player_id": "YV",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "41",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "FV4",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "72L",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "11B",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "72Y",
       "stumpings": "0",
       "team": "Nepal",
       "wickets": "0"

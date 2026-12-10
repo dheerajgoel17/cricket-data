@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-10",
   "date": "2026-11-22",
   "event": "Italia T10 League",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "BLU",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "4",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "1C0",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "2"
@@ -73,6 +76,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QQB",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "12",
       "runs_conceded": "23",
       "sixes": "1",
+      "source_player_id": "1HR",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "AKJ",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "498",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "2"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ICN",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ICJ",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "HH",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "10",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "4IM",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "C0E",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6TX",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CGG",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "3FG",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "QQC",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "C0F",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1DR",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "L0M",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -472,6 +496,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EJR",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -491,6 +516,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KY6",
       "stumpings": "0",
       "team": "Rome Gladiators",
       "wickets": "0"
@@ -510,6 +536,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "39H",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "1"
@@ -529,6 +556,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EBI",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

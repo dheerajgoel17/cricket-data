@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-10",
   "date": "2026-11-22",
   "event": "Ireland A tour of Zimbabwe",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "69X",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "116",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "6A5",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "45",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "8VJ",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "18N",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "33",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "10S",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "1"
@@ -130,6 +136,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "C3J",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "17",
       "runs_conceded": "68",
       "sixes": "1",
+      "source_player_id": "D7O",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "3"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "6K8",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "6C4",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "2"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "ESD",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "71P",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "2"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "LE",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KBD",
       "stumpings": "0",
       "team": "Ireland A",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "29",
       "runs_conceded": "36",
       "sixes": "1",
+      "source_player_id": "84W",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "2",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "4WJ",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "3",
       "runs_conceded": "71",
       "sixes": "0",
+      "source_player_id": "HY6",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "3",
       "runs_conceded": "57",
       "sixes": "0",
+      "source_player_id": "C18",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "2"
@@ -358,6 +376,7 @@
       "runs": "14",
       "runs_conceded": "52",
       "sixes": "1",
+      "source_player_id": "KPK",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "3"
@@ -377,6 +396,7 @@
       "runs": "100",
       "runs_conceded": "37",
       "sixes": "1",
+      "source_player_id": "17X",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "41",
       "runs_conceded": "9",
       "sixes": "1",
+      "source_player_id": "1YB",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8R3",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "854",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "0"
@@ -453,6 +476,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6I2",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "0"
@@ -472,6 +496,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "858",
       "stumpings": "0",
       "team": "Zimbabwe A",
       "wickets": "0"

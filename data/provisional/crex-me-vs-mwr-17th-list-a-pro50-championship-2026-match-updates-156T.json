@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-10",
   "date": "2026-11-22",
   "event": "Pro50 Championship",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "O8",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "19K",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DMX",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "111",
       "runs_conceded": "17",
       "sixes": "1",
+      "source_player_id": "E73",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "1"
@@ -111,6 +116,7 @@
       "runs": "51",
       "runs_conceded": "25",
       "sixes": "1",
+      "source_player_id": "18S",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DB0",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QPG",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "13",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "GPH",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "14",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "DMW",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "HX2",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "2",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "DF4",
       "stumpings": "0",
       "team": "Mashonaland Eagles",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "8UD",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "21",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "QR2",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "QR1",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "5"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "KK",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "20",
       "runs_conceded": "52",
       "sixes": "1",
+      "source_player_id": "N8",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "HWM",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "2"
@@ -358,6 +376,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3G1",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HWN",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CTC",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "C0Q",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MR",
       "stumpings": "0",
       "team": "Mid West Rhinos",
       "wickets": "0"

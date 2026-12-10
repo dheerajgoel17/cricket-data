@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-10",
   "date": "2026-11-23",
   "event": "Men's Asia Cup Rising Stars",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "OS",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "NT7",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "O2",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "IBP",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "OG",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ON",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "90G",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "3",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "NK",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "90Y",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "90L",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "2"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "11O",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "7SI",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "93C",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "4"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "D5F",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "4",
       "sixes": "0",
+      "source_player_id": "D0X",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "3"
@@ -320,6 +336,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "178",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8W1",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4EG",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "50",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "2YI",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "163",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7SB",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4FO",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"

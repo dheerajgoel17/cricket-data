@@ -1,7 +1,7 @@
 {
- "checked": 50,
- "date": "2026-12-09",
- "failed": 10,
+ "checked": 46,
+ "date": "2026-12-10",
+ "failed": 14,
  "mixed_ids": {
   "0f60513c": [
    "5TS",
@@ -80,7 +80,7 @@
    "FFF"
   ]
  },
- "never_checked": 1028,
+ "never_checked": 996,
  "score_mismatches": [
   {
    "field": "runs_conceded",
@@ -123,6 +123,90 @@
    "player": "Prue Catton",
    "source": 0,
    "stored": 5
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Kudakwashe Macheka",
+   "source": 57,
+   "stored": 58
+  },
+  {
+   "field": "balls_bowled",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Munashe Chipara",
+   "source": 46,
+   "stored": 42
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Munashe Chipara",
+   "source": 40,
+   "stored": 36
+  },
+  {
+   "field": "wickets",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Munashe Chipara",
+   "source": 2,
+   "stored": 1
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Ryan Burl",
+   "source": 87,
+   "stored": 88
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Sheldon Mugari",
+   "source": 3,
+   "stored": 0
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Sheldon Mugari",
+   "source": 4,
+   "stored": 0
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Tapiwa Mufudza",
+   "source": 2,
+   "stored": 0
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Tapiwa Mufudza",
+   "source": 2,
+   "stored": 0
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Tendai Chisoro",
+   "source": 2,
+   "stored": 1
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Villan Changa",
+   "source": 111,
+   "stored": 110
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-me-vs-mwr-18th-list-a-pro50-championship-2026-match-updates-156U",
+   "player": "Villan Changa",
+   "source": 103,
+   "stored": 104
   }
  ],
  "split_players": {
@@ -745,6 +829,10 @@
   "VO": [
    "5c80930c",
    "d5eb8b84"
+  ],
+  "VP": [
+   "00823a96",
+   "2b7cb97c"
   ],
   "Y4": [
    "275dff85",
