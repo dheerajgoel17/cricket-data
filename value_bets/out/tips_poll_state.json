@@ -1,4 +1,23 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-10T08:22:57.035136+00:00",
+      "id": "tg:-1004459104170:588",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-10T08:22:40+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-10T08:22:57.035136+00:00",
+      "photo_url": "",
+      "text": "IND W 1st Inns Runs\n\n371 Not \ud83d\udd3b\n\nAvailable at FairWin247.pro \n\n#SAWvINDW\n\nWill look to Lay another line around 400",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "the models disagree"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -111,7 +130,7 @@
   "tg": {
     "-1002046338074": 4266,
     "-1004410773188": 1071,
-    "-1004459104170": 587,
+    "-1004459104170": 588,
     "Rockingbets0105": 2787,
     "ValueBets_28": 4182,
     "enaamthecricketanalyst": 10383
