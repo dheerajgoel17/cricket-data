@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-10T16:35:26Z",
+ "generated_at_utc": "2026-12-10T17:35:21Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -122,6 +122,29 @@
    "bat_first": false
   },
   {
+   "alert_id": "2026-12-10-west-indies-women-v-pakistan-women|match_fours||0|under",
+   "fixture_id": "2026-12-10-west-indies-women-v-pakistan-women",
+   "match": "West Indies Women vs Pakistan Women",
+   "format": "T20",
+   "series": "Pakistan Women tour of West Indies 2026",
+   "start_utc": "2026-12-10T22:30:00Z",
+   "start_ist": "2026-12-11 04:00 IST",
+   "key": "match_fours",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 28.5,
+   "best_odds": 2,
+   "best_source": "FairWin247 Fancy",
+   "hits": 25,
+   "played": 39,
+   "window": 20,
+   "chance": 0.6122,
+   "edge": 0.2245,
+   "edge_pct": 22.4,
+   "bat_first": false
+  },
+  {
    "alert_id": "2026-12-12-namibia-v-canada|overs_1|Namibia|0|under",
    "fixture_id": "2026-12-12-namibia-v-canada",
    "match": "Namibia vs Canada",
@@ -211,29 +234,6 @@
    "chance": 0.6137,
    "edge": 0.1722,
    "edge_pct": 17.2,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-10-west-indies-women-v-pakistan-women|match_fours||0|under",
-   "fixture_id": "2026-12-10-west-indies-women-v-pakistan-women",
-   "match": "West Indies Women vs Pakistan Women",
-   "format": "T20",
-   "series": "Pakistan Women tour of West Indies 2026",
-   "start_utc": "2026-12-10T22:30:00Z",
-   "start_ist": "2026-12-11 04:00 IST",
-   "key": "match_fours",
-   "team": null,
-   "inn": 0,
-   "side": "under",
-   "line": 28.5,
-   "best_odds": 1.9,
-   "best_source": "FairWin247 Premium",
-   "hits": 25,
-   "played": 39,
-   "window": 20,
-   "chance": 0.6122,
-   "edge": 0.1633,
-   "edge_pct": 16.3,
    "bat_first": false
   }
  ]
