@@ -1,4 +1,23 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-10T05:19:19.870673+00:00",
+      "id": "x:2130894728174637541",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-10T05:17:47Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2130894728174637541"
+      },
+      "last_try_at": "2026-12-10T05:23:30.034123+00:00",
+      "photo_url": "https://pbs.twimg.com/media/HZJ1dN4a0AEYiXR.jpg?name=orig",
+      "text": "BAN W 20 Over Runs\n\n148 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro",
+      "tipster_key": "tc_edge",
+      "tries": 2,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -111,7 +130,7 @@
   "tg": {
     "-1002046338074": 4266,
     "-1004410773188": 1071,
-    "-1004459104170": 585,
+    "-1004459104170": 586,
     "Rockingbets0105": 2787,
     "ValueBets_28": 4182,
     "enaamthecricketanalyst": 10383
@@ -120,7 +139,7 @@
     "CricketRahul7": 2130891365148229925,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2130644657646567796,
+    "TradeCric": 2130894728174637541,
     "iamenaam": 2130722667246543053,
     "kad75263": 2128098162082787725
   }
