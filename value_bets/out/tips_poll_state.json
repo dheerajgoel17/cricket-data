@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-10T05:46:55.363667+00:00",
-      "id": "x:2130901581532991703",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-10T05:45:01Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2130901581532991703"
-      },
-      "last_try_at": "2026-12-10T05:55:08.189096+00:00",
-      "photo_url": "",
-      "text": "Straight loss\n\nExpected them to Score around 85 in 10 overs and then it could have been run a ball\n\nPoor call\n\nBAN W 20 Over Runs 148 Yes \u2705\ufe0f Available at https://FairWin247.pro",
-      "tipster_key": "tc_edge",
-      "tries": 3,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
