@@ -1,110 +1,110 @@
 {
- "generated_at_utc": "2026-12-10T05:30:44Z",
- "generated_at_ist": "2026-12-10 11:00 IST",
- "runtime_secs": 232.3,
+ "generated_at_utc": "2026-12-10T06:30:41Z",
+ "generated_at_ist": "2026-12-10 12:00 IST",
+ "runtime_secs": 185.6,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-10",
-  "commit": "54e0cbab00"
+  "commit": "c822ad186d"
  },
  "sources": {
+  "moviodds_bet365": {
+   "status": "ok",
+   "rows": 25,
+   "secs": 0.1,
+   "books": [
+    "bet365"
+   ],
+   "last_ok_utc": "2026-12-10T06:30:41Z"
+  },
+  "smarkets": {
+   "status": "ok",
+   "rows": 459,
+   "secs": 1.8,
+   "last_ok_utc": "2026-12-10T06:30:41Z"
+  },
   "feedg": {
    "status": "ok",
    "rows": 0,
-   "secs": 1.0,
+   "secs": 2.1,
    "events": 0,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-10T05:30:44Z"
-  },
-  "moviodds_bet365": {
-   "status": "ok",
-   "rows": 25,
-   "secs": 1.1,
-   "books": [
-    "bet365"
-   ],
-   "last_ok_utc": "2026-12-10T05:30:44Z"
+   "last_ok_utc": "2026-12-10T06:30:41Z"
   },
   "feedh": {
    "status": "error",
    "reason": "HTTPError: HTTP Error 301: Moved Permanently",
-   "secs": 1.9,
+   "secs": 2.1,
    "books": [
     "Dafabet"
    ],
    "last_ok_utc": "2026-12-09T13:30:42Z"
   },
-  "smarkets": {
-   "status": "ok",
-   "rows": 482,
-   "secs": 2.4,
-   "last_ok_utc": "2026-12-10T05:30:44Z"
-  },
   "feedl": {
    "status": "ok",
-   "rows": 811,
-   "secs": 11.1,
+   "rows": 817,
+   "secs": 10.1,
    "events": 19,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-10T05:30:44Z"
+   "last_ok_utc": "2026-12-10T06:30:41Z"
   },
   "feedk": {
    "status": "ok",
    "rows": 190,
-   "secs": 16.3,
+   "secs": 15.5,
    "events": 6,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-10T05:30:44Z"
-  },
-  "feedf": {
-   "status": "ok",
-   "rows": 246,
-   "secs": 34.6,
-   "events": 6,
-   "books": [
-    "FairWin247 Fancy",
-    "FairWin247 Premium"
-   ],
-   "last_ok_utc": "2026-12-10T05:30:44Z"
+   "last_ok_utc": "2026-12-10T06:30:41Z"
   },
   "feede": {
    "status": "ok",
    "rows": 354,
-   "secs": 37.3,
+   "secs": 35.3,
    "events": 14,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-10T05:30:44Z"
+   "last_ok_utc": "2026-12-10T06:30:41Z"
+  },
+  "feedf": {
+   "status": "ok",
+   "rows": 326,
+   "secs": 38.5,
+   "events": 7,
+   "books": [
+    "FairWin247 Fancy",
+    "FairWin247 Premium"
+   ],
+   "last_ok_utc": "2026-12-10T06:30:41Z"
   },
   "feedj": {
    "status": "ok",
    "rows": 676,
-   "secs": 48.5,
+   "secs": 51.4,
    "events": 8,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2026-12-10T05:30:44Z"
+   "last_ok_utc": "2026-12-10T06:30:41Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 1854,
-   "secs": 144.0,
+   "rows": 1881,
+   "secs": 137.1,
    "events": 44,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-10T05:30:44Z"
+   "last_ok_utc": "2026-12-10T06:30:41Z"
   }
  },
- "snapshot": "odds_20261210T053044Z.jsonl.gz",
+ "snapshot": "odds_20261210T063041Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -187,18 +187,18 @@
  },
  "stats": {
   "events_in_window": 40,
-  "rows_in_window": 4315,
-  "selections_with_model": 1920,
-  "selections_with_market_fair": 2194,
-  "markets_in_window": 321,
+  "rows_in_window": 4384,
+  "selections_with_model": 1931,
+  "selections_with_market_fair": 2204,
+  "markets_in_window": 322,
   "value_bets": 9,
   "dropped_by_filter": {
+   "odds_range": 172,
    "model_only_no_market": 116,
-   "odds_range": 167,
-   "model_market_gap": 1004,
+   "model_market_gap": 1028,
    "liquidity": 2,
    "model_disagrees": 10,
-   "small_sample": 12,
+   "small_sample": 11,
    "policy_max_odds": 4,
    "loose_name_match": 1,
    "rarely_selected": 1,
@@ -206,39 +206,15 @@
    "market_disabled": 1
   },
   "suspect_edges": 0,
-  "innings_milestones_unmodelled": 16,
+  "innings_milestones_unmodelled": 56,
   "model_vs_market": {
    "top_batter_team": {
     "n_prices": 355,
     "mean_model_p": 0.089,
     "mean_market_p": 0.07,
-    "mean_logit_diff_model_minus_market": 0.409,
-    "mean_abs_logit_diff": 0.596,
-    "corr": 0.838
-   },
-   "batter_milestone": {
-    "n_prices": 669,
-    "mean_model_p": 0.472,
-    "mean_market_p": 0.48,
-    "mean_logit_diff_model_minus_market": -0.056,
-    "mean_abs_logit_diff": 0.509,
-    "corr": 0.989
-   },
-   "top_bowler_match": {
-    "n_prices": 584,
-    "mean_model_p": 0.033,
-    "mean_market_p": 0.034,
-    "mean_logit_diff_model_minus_market": -0.104,
-    "mean_abs_logit_diff": 2.385,
-    "corr": 0.005
-   },
-   "top_batter_match": {
-    "n_prices": 703,
-    "mean_model_p": 0.013,
-    "mean_market_p": 0.025,
-    "mean_logit_diff_model_minus_market": -0.238,
-    "mean_abs_logit_diff": 1.056,
-    "corr": 0.743
+    "mean_logit_diff_model_minus_market": 0.411,
+    "mean_abs_logit_diff": 0.6,
+    "corr": 0.837
    },
    "top_bowler_team": {
     "n_prices": 199,
@@ -247,6 +223,30 @@
     "mean_logit_diff_model_minus_market": -0.106,
     "mean_abs_logit_diff": 0.382,
     "corr": 0.697
+   },
+   "batter_milestone": {
+    "n_prices": 681,
+    "mean_model_p": 0.472,
+    "mean_market_p": 0.48,
+    "mean_logit_diff_model_minus_market": -0.055,
+    "mean_abs_logit_diff": 0.515,
+    "corr": 0.989
+   },
+   "top_bowler_match": {
+    "n_prices": 586,
+    "mean_model_p": 0.033,
+    "mean_market_p": 0.034,
+    "mean_logit_diff_model_minus_market": -0.11,
+    "mean_abs_logit_diff": 2.376,
+    "corr": 0.012
+   },
+   "top_batter_match": {
+    "n_prices": 723,
+    "mean_model_p": 0.013,
+    "mean_market_p": 0.024,
+    "mean_logit_diff_model_minus_market": -0.235,
+    "mean_abs_logit_diff": 1.073,
+    "corr": 0.743
    },
    "batter_runs": {
     "n_prices": 566,
@@ -284,19 +284,6 @@
  },
  "events_in_window": [
   {
-   "event": "male|Mustafa Fragrance Strikers|Yalla Shabab Giants|2026-12-10",
-   "start_ist": "2026-12-10 11:30 IST",
-   "format": "T20",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Mustafa Fragrance Strikers",
-    "Yalla Shabab Giants"
-   ],
-   "sources": [
-    "smarkets"
-   ]
-  },
-  {
    "event": "male|himachal pradesh u23|madhya pradesh u23|2026-12-10",
    "start_ist": "2026-12-10 12:40 IST",
    "format": "T20",
@@ -326,6 +313,7 @@
     "Warriors"
    ],
    "sources": [
+    "feedf_p",
     "feedj_d"
    ]
   },
@@ -554,6 +542,16 @@
    ]
   },
   {
+   "event": "male|haryana u23|kerala u23|2026-12-11",
+   "start_ist": "2026-12-11 13:30 IST",
+   "format": "T20",
+   "format_source": "name",
+   "teams_matched": null,
+   "sources": [
+    "smarkets"
+   ]
+  },
+  {
    "event": "male|bengal u23|jammu and kashmir u23|2026-12-11",
    "start_ist": "2026-12-11 13:30 IST",
    "format": "T20",
@@ -585,16 +583,6 @@
   },
   {
    "event": "male|railways u23|vidarbha u23|2026-12-11",
-   "start_ist": "2026-12-11 13:30 IST",
-   "format": "T20",
-   "format_source": "name",
-   "teams_matched": null,
-   "sources": [
-    "smarkets"
-   ]
-  },
-  {
-   "event": "male|haryana u23|kerala u23|2026-12-11",
    "start_ist": "2026-12-11 13:30 IST",
    "format": "T20",
    "format_source": "name",
@@ -856,7 +844,7 @@
    "kelly_quarter_stake_pct": 1.51,
    "n_sources": 4,
    "confidence": "medium",
-   "why": "Model 62% vs market 50% for under 18.5 runs; form 18.3 runs/inn recency-weighted T20 (n_eff 29.8; last 5: 2, 4, 20, 17, 2), bats in 98% of games played; at Dubai International Cricket Stadium, Dubai: 10 inns avg 20.0; vs Gulf Giants: 2 inns avg 22.0; context adj: team H2H context -3%; weather: cloud cover 78%",
+   "why": "Model 62% vs market 50% for under 18.5 runs; form 18.3 runs/inn recency-weighted T20 (n_eff 29.8; last 5: 2, 4, 20, 17, 2), bats in 98% of games played; at Dubai International Cricket Stadium, Dubai: 10 inns avg 20.0; vs Gulf Giants: 2 inns avg 22.0; context adj: team H2H context -3%; weather: cloud cover 73%",
    "notes": "4 market source(s) for fair price; model 0.622 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
    "model_detail": {
     "n_eff": 29.8,
@@ -873,8 +861,8 @@
    "weather": {
     "rain_prob_max_pct": 0,
     "rain_mm_in_window": 0.0,
-    "humidity_pct": 62,
-    "cloud_pct": 78,
+    "humidity_pct": 61,
+    "cloud_pct": 73,
     "source": "Open-Meteo forecast"
    }
   },
@@ -1347,10 +1335,8 @@
   "Gujarat U23 (male)",
   "Haryana U23 (male)",
   "Himachal Pradesh U23 (male)",
-  "Hyderabad (male)",
   "Indonesia  (W) (female)",
   "Jammu And Kashmir U23 (male)",
-  "Jharkhand U23 (male)",
   "Karnataka U23 (male)",
   "Kerala U23 (male)",
   "Madhya Pradesh U23 (male)",
@@ -1385,6 +1371,7 @@
   "Aidan O Connor",
   "Aidan O\u2019Connor",
   "Alick Athanaze",
+  "Armaan Manack",
   "Arnav Bansal",
   "Aroob Shah,Syeda",
   "Arun Selvaraj",
@@ -1500,6 +1487,23 @@
     "start": "2026-12-10T14:30:00Z"
    }
   ],
+  "Muneeba Ali Siddiqi": [
+   {
+    "match": "West Indies (W) vs Pakistan (W)",
+    "competition": "t20i-series-west-indies-vs-pakistan-women",
+    "start": "2026-12-10T22:30:00Z"
+   },
+   {
+    "match": "West Indies vs Pakistan",
+    "competition": "Women's T20 Internationals",
+    "start": "2026-12-10T22:30:00Z"
+   },
+   {
+    "match": "West Indies W vs Pakistan W",
+    "competition": "Womens International Twenty20 Matches",
+    "start": "2026-12-10T22:30:00Z"
+   }
+  ],
   "Benjamin Manenti": [
    {
     "match": "Melbourne Renegades vs Perth Scorchers",
@@ -1514,14 +1518,14 @@
     "start": "2026-12-12T09:10:00Z"
    }
   ],
-  "Bevon Jacobs": [
+  "Callum Vidler": [
    {
     "match": "Brisbane Heat vs Sydney Sixers",
     "competition": "big-bash-league",
     "start": "2026-12-15T08:15:00Z"
    }
   ],
-  "Callum Vidler": [
+  "Bevon Jacobs": [
    {
     "match": "Brisbane Heat vs Sydney Sixers",
     "competition": "big-bash-league",
@@ -1559,49 +1563,21 @@
     "start": "2026-12-11T14:30:00Z"
    }
   ],
-  "Aidan O Connor": [
+  "Kusal Perera": [
    {
-    "match": "Sydney Thunder vs Adelaide Strikers",
-    "competition": "big-bash-league",
-    "start": "2026-12-16T08:15:00Z"
-   }
-  ],
-  "Harry Hoekstra": [
-   {
-    "match": "Sydney Thunder vs Adelaide Strikers",
-    "competition": "big-bash-league",
-    "start": "2026-12-16T08:15:00Z"
-   }
-  ],
-  "Hugo Burdon": [
-   {
-    "match": "Sydney Thunder vs Adelaide Strikers",
-    "competition": "big-bash-league",
-    "start": "2026-12-16T08:15:00Z"
-   }
-  ],
-  "Trent Boult": [
-   {
-    "match": "Sydney Thunder vs Adelaide Strikers",
-    "competition": "big-bash-league",
-    "start": "2026-12-16T08:15:00Z"
-   }
-  ],
-  "Muneeba Ali Siddiqi": [
-   {
-    "match": "West Indies (W) vs Pakistan (W)",
-    "competition": "t20i-series-west-indies-vs-pakistan-women",
-    "start": "2026-12-10T22:30:00Z"
+    "match": "Sharjah Warriors vs Mi Emirates",
+    "competition": "international-league-t20",
+    "start": "2026-12-11T14:30:00Z"
    },
    {
-    "match": "West Indies W vs Pakistan W",
-    "competition": "Womens International Twenty20 Matches",
-    "start": "2026-12-10T22:30:00Z"
+    "match": "Sharjah Warriorz vs MI Emirates",
+    "competition": "ILT20",
+    "start": "2026-12-11T14:30:00Z"
    },
    {
-    "match": "West Indies vs Pakistan",
-    "competition": "Women's T20 Internationals",
-    "start": "2026-12-10T22:30:00Z"
+    "match": "Sharjah Warriors vs MI Emirates",
+    "competition": "International League T20",
+    "start": "2026-12-11T14:30:00Z"
    }
   ],
   "Kamindu Mendis": [
@@ -1667,21 +1643,32 @@
     "start": "2026-12-16T08:15:00Z"
    }
   ],
-  "Kusal Perera": [
+  "Aidan O Connor": [
    {
-    "match": "Sharjah Warriors vs Mi Emirates",
-    "competition": "international-league-t20",
-    "start": "2026-12-11T14:30:00Z"
-   },
+    "match": "Sydney Thunder vs Adelaide Strikers",
+    "competition": "big-bash-league",
+    "start": "2026-12-16T08:15:00Z"
+   }
+  ],
+  "Harry Hoekstra": [
    {
-    "match": "Sharjah Warriorz vs MI Emirates",
-    "competition": "ILT20",
-    "start": "2026-12-11T14:30:00Z"
-   },
+    "match": "Sydney Thunder vs Adelaide Strikers",
+    "competition": "big-bash-league",
+    "start": "2026-12-16T08:15:00Z"
+   }
+  ],
+  "Hugo Burdon": [
    {
-    "match": "Sharjah Warriors vs MI Emirates",
-    "competition": "International League T20",
-    "start": "2026-12-11T14:30:00Z"
+    "match": "Sydney Thunder vs Adelaide Strikers",
+    "competition": "big-bash-league",
+    "start": "2026-12-16T08:15:00Z"
+   }
+  ],
+  "Trent Boult": [
+   {
+    "match": "Sydney Thunder vs Adelaide Strikers",
+    "competition": "big-bash-league",
+    "start": "2026-12-16T08:15:00Z"
    }
   ],
   "C Wasley": [
@@ -1691,13 +1678,6 @@
     "start": "2026-12-12T09:10:00Z"
    }
   ],
-  "A Athanaze": [
-   {
-    "match": "Dubai Capitals vs Gulf Giants",
-    "competition": "",
-    "start": "2026-12-10T14:00:00Z"
-   }
-  ],
   "I Khan": [
    {
     "match": "Dubai Capitals vs Gulf Giants",
@@ -1705,14 +1685,21 @@
     "start": "2026-12-10T14:00:00Z"
    }
   ],
-  "van Beek,Logan": [
+  "A Athanaze": [
+   {
+    "match": "Dubai Capitals vs Gulf Giants",
+    "competition": "",
+    "start": "2026-12-10T14:00:00Z"
+   }
+  ],
+  "PaulIan Walter": [
    {
     "match": "Sharjah vs MI Emirates",
     "competition": "",
     "start": "2026-12-11T14:30:00Z"
    }
   ],
-  "PaulIan Walter": [
+  "van Beek,Logan": [
    {
     "match": "Sharjah vs MI Emirates",
     "competition": "",
@@ -1726,13 +1713,6 @@
     "start": "2026-12-11T14:30:00Z"
    }
   ],
-  "M Waseem": [
-   {
-    "match": "Sharjah vs MI Emirates",
-    "competition": "",
-    "start": "2026-12-11T14:30:00Z"
-   }
-  ],
   "S Ashraf": [
    {
     "match": "Sharjah vs MI Emirates",
@@ -1740,35 +1720,14 @@
     "start": "2026-12-11T14:30:00Z"
    }
   ],
+  "A Naseer": [
+   {
+    "match": "Sharjah vs MI Emirates",
+    "competition": "",
+    "start": "2026-12-11T14:30:00Z"
+   }
+  ],
   "A Selvaraj": [
-   {
-    "match": "Sharjah vs MI Emirates",
-    "competition": "",
-    "start": "2026-12-11T14:30:00Z"
-   }
-  ],
-  "F Malik": [
-   {
-    "match": "Sharjah vs MI Emirates",
-    "competition": "",
-    "start": "2026-12-11T14:30:00Z"
-   }
-  ],
-  "R Gleeson": [
-   {
-    "match": "Sharjah vs MI Emirates",
-    "competition": "",
-    "start": "2026-12-11T14:30:00Z"
-   }
-  ],
-  "J Rew": [
-   {
-    "match": "Sharjah vs MI Emirates",
-    "competition": "",
-    "start": "2026-12-11T14:30:00Z"
-   }
-  ],
-  "MJ Siddique": [
    {
     "match": "Sharjah vs MI Emirates",
     "competition": "",
@@ -1789,7 +1748,28 @@
     "start": "2026-12-11T14:30:00Z"
    }
   ],
-  "A Naseer": [
+  "M Waseem": [
+   {
+    "match": "Sharjah vs MI Emirates",
+    "competition": "",
+    "start": "2026-12-11T14:30:00Z"
+   }
+  ],
+  "R Gleeson": [
+   {
+    "match": "Sharjah vs MI Emirates",
+    "competition": "",
+    "start": "2026-12-11T14:30:00Z"
+   }
+  ],
+  "F Malik": [
+   {
+    "match": "Sharjah vs MI Emirates",
+    "competition": "",
+    "start": "2026-12-11T14:30:00Z"
+   }
+  ],
+  "J Rew": [
    {
     "match": "Sharjah vs MI Emirates",
     "competition": "",
@@ -1797,6 +1777,13 @@
    }
   ],
   "M Nabi": [
+   {
+    "match": "Sharjah vs MI Emirates",
+    "competition": "",
+    "start": "2026-12-11T14:30:00Z"
+   }
+  ],
+  "MJ Siddique": [
    {
     "match": "Sharjah vs MI Emirates",
     "competition": "",
@@ -1824,6 +1811,13 @@
     "start": "2026-12-12T14:30:00Z"
    }
   ],
+  "T Robinson": [
+   {
+    "match": "Brisbane Heat vs Sydney Sixers",
+    "competition": "",
+    "start": "2026-12-15T08:15:00Z"
+   }
+  ],
   "J Scott": [
    {
     "match": "Brisbane Heat vs Sydney Sixers",
@@ -1838,11 +1832,11 @@
     "start": "2026-12-15T08:15:00Z"
    }
   ],
-  "T Robinson": [
+  "H Rauf": [
    {
-    "match": "Brisbane Heat vs Sydney Sixers",
+    "match": "Sydney Thunder vs Adelaide Strikers",
     "competition": "",
-    "start": "2026-12-15T08:15:00Z"
+    "start": "2026-12-16T08:15:00Z"
    }
   ],
   "L Bangs": [
@@ -1859,38 +1853,10 @@
     "start": "2026-12-16T08:15:00Z"
    }
   ],
-  "H Rauf": [
-   {
-    "match": "Sydney Thunder vs Adelaide Strikers",
-    "competition": "",
-    "start": "2026-12-16T08:15:00Z"
-   }
-  ],
   "Aroob Shah,Syeda": [
    {
     "match": "West Indies (Wom) vs Pakistan (Wom)",
     "competition": "",
-    "start": "2026-12-10T22:30:00Z"
-   }
-  ],
-  "H Matthews": [
-   {
-    "match": "West Indies W vs Pakistan W",
-    "competition": "Womens International Twenty20 Matches",
-    "start": "2026-12-10T22:30:00Z"
-   }
-  ],
-  "S Zulfiqar": [
-   {
-    "match": "West Indies W vs Pakistan W",
-    "competition": "Womens International Twenty20 Matches",
-    "start": "2026-12-10T22:30:00Z"
-   }
-  ],
-  "S Shamas": [
-   {
-    "match": "West Indies W vs Pakistan W",
-    "competition": "Womens International Twenty20 Matches",
     "start": "2026-12-10T22:30:00Z"
    }
   ],
@@ -1948,6 +1914,34 @@
     "match": "Western Province vs Warriors",
     "competition": "Women's CSA Pro50",
     "start": "2026-12-12T08:00:00Z"
+   }
+  ],
+  "Armaan Manack": [
+   {
+    "match": "Lions vs Warriors",
+    "competition": "CSA Four-Day Series Division One 2026-27",
+    "start": "2026-12-10T08:00:00Z"
+   }
+  ],
+  "H Matthews": [
+   {
+    "match": "West Indies W vs Pakistan W",
+    "competition": "Womens International Twenty20 Matches",
+    "start": "2026-12-10T22:30:00Z"
+   }
+  ],
+  "S Zulfiqar": [
+   {
+    "match": "West Indies W vs Pakistan W",
+    "competition": "Womens International Twenty20 Matches",
+    "start": "2026-12-10T22:30:00Z"
+   }
+  ],
+  "S Shamas": [
+   {
+    "match": "West Indies W vs Pakistan W",
+    "competition": "Womens International Twenty20 Matches",
+    "start": "2026-12-10T22:30:00Z"
    }
   ],
   "Jayden Seales": [
@@ -2228,32 +2222,33 @@
   }
  },
  "log": [
-  "[11:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[11:01 IST] history: 24665 matches, last 2026-12-10, players 446844",
-  "[11:03 IST] source feedg: {'status': 'ok', 'rows': 0, 'secs': 1.0, 'events': 0}",
-  "[11:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 25, 'secs': 1.1}",
-  "[11:03 IST] source feedh: {'status': 'error', 'reason': 'HTTPError: HTTP Error 301: Moved Permanently', 'secs': 1.9}",
-  "[11:03 IST] source smarkets: {'status': 'ok', 'rows': 482, 'secs': 2.4}",
-  "[11:03 IST] source feedl: {'status': 'ok', 'rows': 811, 'secs': 11.1, 'events': 19}",
-  "[11:03 IST] source feedk: {'status': 'ok', 'rows': 190, 'secs': 16.3, 'events': 6}",
-  "[11:03 IST] source feedf: {'status': 'ok', 'rows': 246, 'secs': 34.6, 'events': 6}",
-  "[11:03 IST] source feede: {'status': 'ok', 'rows': 354, 'secs': 37.3, 'events': 14}",
-  "[11:03 IST] source feedj: {'status': 'ok', 'rows': 676, 'secs': 48.5, 'events': 8}",
-  "[11:03 IST] source feedi: {'status': 'ok', 'rows': 1854, 'secs': 144.0, 'events': 44}",
-  "[11:03 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[11:03 IST] 138 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[11:03 IST] 16 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[11:03 IST] name map: Sharjah Warriors vs MI Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
-  "[11:03 IST] name map: Sharjah Warriors vs Mi Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
-  "[11:03 IST] name map: Sharjah vs MI Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
-  "[11:03 IST] name map: Royal Oman Stallions vs Muscat Thunderers -> Royal Oman Stallions vs Muscat Thunders (2026-12-10T10:00:00Z)",
-  "[11:03 IST] name map: Sharjah Warriors vs MI Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
-  "[11:03 IST] name map: Sharjah Warriors vs Mi Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
-  "[11:03 IST] held back 13 player and 12 fancy lines first priced after their match started (not pre-match prices)",
-  "[11:03 IST] book lines: 386 player lines from 6 source(s)",
-  "[11:03 IST] 122 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[11:04 IST] weather: forecasts for 10 events, 0 failed",
-  "[11:04 IST] prop model: 871 prop selections modelled, 119 milestone ladder prices anchored to O/U",
-  "[11:04 IST] ledger upsert model: {'upserted': 9, 'skipped_settled': 0}"
+  "[12:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[12:01 IST] history: 24665 matches, last 2026-12-10, players 446844",
+  "[12:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 25, 'secs': 0.1}",
+  "[12:03 IST] source smarkets: {'status': 'ok', 'rows': 459, 'secs': 1.8}",
+  "[12:03 IST] source feedg: {'status': 'ok', 'rows': 0, 'secs': 2.1, 'events': 0}",
+  "[12:03 IST] source feedh: {'status': 'error', 'reason': 'HTTPError: HTTP Error 301: Moved Permanently', 'secs': 2.1}",
+  "[12:03 IST] source feedl: {'status': 'ok', 'rows': 817, 'secs': 10.1, 'events': 19}",
+  "[12:03 IST] source feedk: {'status': 'ok', 'rows': 190, 'secs': 15.5, 'events': 6}",
+  "[12:03 IST] source feede: {'status': 'ok', 'rows': 354, 'secs': 35.3, 'events': 14}",
+  "[12:03 IST] source feedf: {'status': 'ok', 'rows': 326, 'secs': 38.5, 'events': 7}",
+  "[12:03 IST] source feedj: {'status': 'ok', 'rows': 676, 'secs': 51.4, 'events': 8}",
+  "[12:03 IST] source feedi: {'status': 'ok', 'rows': 1881, 'secs': 137.1, 'events': 44}",
+  "[12:03 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[12:03 IST] 218 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[12:03 IST] 56 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[12:03 IST] name map: Sharjah Warriors vs MI Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
+  "[12:03 IST] name map: Sharjah Warriors vs Mi Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
+  "[12:03 IST] name map: Sharjah Warriors vs Mi Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
+  "[12:03 IST] name map: Sharjah vs MI Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
+  "[12:03 IST] name map: Royal Oman Stallions vs Muscat Thunderers -> Royal Oman Stallions vs Muscat Thunders (2026-12-10T10:00:00Z)",
+  "[12:03 IST] name map: Sharjah Warriors vs MI Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
+  "[12:03 IST] name map: Sharjah Warriors vs Mi Emirates -> Sharjah Warriorz vs MI Emirates (2026-12-11T14:30:00Z)",
+  "[12:03 IST] held back 22 player and 12 fancy lines first priced after their match started (not pre-match prices)",
+  "[12:03 IST] book lines: 393 player lines from 6 source(s)",
+  "[12:03 IST] 162 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[12:03 IST] weather: forecasts for 10 events, 0 failed",
+  "[12:03 IST] prop model: 873 prop selections modelled, 119 milestone ladder prices anchored to O/U",
+  "[12:03 IST] ledger upsert model: {'upserted': 9, 'skipped_settled': 0}"
  ]
 }
