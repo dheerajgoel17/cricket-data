@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-10 20:00 IST
+# Cricket value bets - 2026-12-10 20:15 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -6,15 +6,15 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **moviodds_bet365**: ok, 27 prices
 - **feedg**: ok, 0 prices, 0 events
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
-- **smarkets**: ok, 547 prices
+- **smarkets**: ok, 527 prices
 - **feedl**: ok, 774 prices, 20 events
 - **feedk**: ok, 160 prices, 5 events
 - **feedf**: ok, 200 prices, 6 events
 - **feede**: ok, 550 prices, 15 events
-- **feedj**: ok, 648 prices, 8 events
-- **feedi**: ok, 2044 prices, 46 events
+- **feedj**: ok, 572 prices, 8 events
+- **feedi**: ok, 2086 prices, 46 events
 
-Matches starting in next 168h: **42**, markets priced: **382**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **42**, markets priced: **380**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,4 +37,4 @@ Matches starting in next 168h: **42**, markets priced: **382**, value bets: **7*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Bengal U23 (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Danube Titans (W) (female), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Hyderabad (male), Indonesia  (W) (female), Jammu And Kashmir U23 (male), Karnataka U23 (male), Kerala U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Nepal (W) (female), Oca Strikers (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Tamil Nadu U23 (male), Thailand (W) (female), Tripura U23 (male), United Arab Emirates (W) (female), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female), Western Province (female)
 
-Runtime 188.1s. Snapshot: `odds_20261210T143040Z.jsonl.gz`
+Runtime 242.2s. Snapshot: `odds_20261210T144518Z.jsonl.gz`
