@@ -30,8 +30,21 @@ export function ToolsPage() {
   return (
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], ["Tools"]]} />
-      <PageTitle>Free cricket stats tools</PageTitle>
-      <DirectoryList label="Tools" rows={TOOLS.map(([r, t, d, b]) => ({ key: r, to: `/${r}`, title: t, sub: d, end: b ? <Badge variant="hit">{b}</Badge> : undefined }))} />
+      <PageTitle sub="Cricket stats and data, completely free: no login, no paywall, no betting.">Free cricket stats tools</PageTitle>
+      <div className="flex flex-wrap gap-hair">{["100% free", "No registration", "Ball-by-ball data"].map((x) => <Badge key={x} variant="secondary" className="rounded-full px-snug py-tight font-copy">{x}</Badge>)}</div>
+      <div className="grid gap-stack [grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]">
+        {TOOLS.map(([r, t, d, b], i) => (
+          <motion.div key={r} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} whileHover={{ y: -3 }}>
+            <Link to={`/${r}`}>
+              <Card className="h-full gap-hair px-inset py-stack shadow-none transition-colors hover:bg-surface-raised">
+                {b ? <Badge variant="hit" className="w-fit">{b}</Badge> : null}
+                <h3 className="text-title font-label">{t}</h3>
+                <Muted>{d}</Muted>
+                <OddsText>Open →</OddsText>
+              </Card>
+            </Link>
+          </motion.div>))}
+      </div>
     </div>
   );
 }
