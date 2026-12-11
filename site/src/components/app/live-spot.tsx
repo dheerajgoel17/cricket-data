@@ -36,9 +36,9 @@ export function LineMove({ from, line, className }: { from?: number | null; line
   if (from == null || line == null || from === line) return null;
   const up = line > from;
   return (
-    <span className={cn("inline-flex shrink-0 items-center gap-hair rounded-full bg-amber/20 px-snug py-hair text-footnote font-label tabular-nums text-amber", className)} title={`Line moved from ${from} to ${line}`} aria-label={`Line moved ${up ? "up" : "down"} from ${from} to ${line}`}>
+    <span className={cn("inline-flex shrink-0 items-center gap-hair text-footnote font-label tabular-nums text-amber", className)} title={`Line moved from ${from} to ${line}`} aria-label={`Line moved ${up ? "up" : "down"} from ${from} to ${line}`}>
       <svg viewBox="0 0 12 12" className={cn("size-3", !up && "rotate-180")} aria-hidden><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      was {from}
+      <span className="max-sm:sr-only">was </span>{from}
     </span>
   );
 }
