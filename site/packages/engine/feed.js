@@ -131,7 +131,9 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const wanted = cardFetchList(rows, now());
       const liveCards = wanted.filter((m) => m.status === "live" && (!unpriced.has(m) || ageOf(m) >= OTHER_LIVE_TTL_MS));
       // the rest: a finished match once in ten minutes; an upcoming one within SHEET_AHEAD_MS (named squad / form / H2H) once in two; never-read first, then oldest-read
-      const due = wanted.filter((m) => m.status !== "live" && ageOf(m) >= (m.status === "final" ? FINAL_TTL_MS : UPCOMING_TTL_MS) && (m.status === "final" || Date.parse(m.start) - now() < SHEET_AHEAD_MS))
+      // an upcoming match whose two playing XIs are both announced is not read again until it is live: nothing left to wait for (squad -> XI is the one change that mattered)
+      const xiKnown = (m) => { const xi = cache.get(m.url)?.pages?.details?.xi; return m.status === "upcoming" && Array.isArray(xi) && xi.length >= 2 && xi.every((s) => s?.players?.length >= 11); };
+      const due = wanted.filter((m) => m.status !== "live" && !xiKnown(m) && ageOf(m) >= (m.status === "final" ? FINAL_TTL_MS : UPCOMING_TTL_MS) && (m.status === "final" || Date.parse(m.start) - now() < SHEET_AHEAD_MS))
         .sort((a, b) => (a.status === b.status ? 0 : a.status === "final" ? -1 : 1) || ageOf(b) - ageOf(a));
       const rest = due.slice(0, Math.max(0, readBudget - liveCards.length));
       // Live cards are the score on the rail: the response waits for them, but not past liveWaitMs. A finished or upcoming card is included when it arrives inside the budget.

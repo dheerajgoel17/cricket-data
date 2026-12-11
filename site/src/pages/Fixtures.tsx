@@ -55,7 +55,7 @@ const STAT_OPTIONS: [string, string][] = Object.entries(STATS).map(([k, v]: any)
 const HITS: [number, string][] = [[0.5, "50%+"], [0.6, "60%+"], [0.7, "70%+"], [0.8, "80%+"]];
 const fmtOf = (f: any) => (FORMATS.includes(f?.fmt) ? f.fmt : "T20");
 
-const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["preview", "Preview"], ["ground", "Ground"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]];
+const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["preview", "Preview"], ["ground", "Ground"], ["toss", "Toss"], ["oddeven", "Odd / Even"]];
 
 type PinScore = { a: string; b: string; aScore: string | null; bScore: string | null; badge: string; livePulse: boolean; session: boolean };
 
@@ -173,9 +173,6 @@ export function FixturePage() {
   const saved = useSavedInplay(fx?.id);
   const final = !!fx && fixtureState(fx, match?.status) === "final";
   const fmt = FORMATS.includes(q.fmt) ? q.fmt : fx ? fmtOf(fx) : "T20";
-  const stat = (STATS as any)[q.stat] ? q.stat : "sixes";
-  const line = q.line !== undefined && q.line !== "" ? Number(q.line) : 0.5;
-  const games = [5, 10, 15, 20, 30].includes(Number(q.n)) ? Number(q.n) : 10;
   const teams: [string, number][] = fx ? [[fx.a, fx.a_ix], [fx.b, fx.b_ix]] : [];
   const known = teams.filter(([, i]) => i >= 0);
   const hasGround = fixtureHasGround(store, fx?.venue);
@@ -183,8 +180,6 @@ export function FixturePage() {
   // old links: ?tab=markets → fancy; ?tab=form → preview (form lives on Preview now)
   const wanted = q.tab === "markets" ? "fancy" : q.tab === "form" ? "preview" : q.tab;
   const tab = tabs.some(([k]) => k === wanted) ? wanted : tabs[0][0];
-  const hit = HITS.some(([v]) => String(v) === q.hit) ? q.hit : "0.6";
-  const grids = useQuery({ queryKey: ["fx-grids", id, fmt, stat, games], enabled: !!fx, queryFn: async () => Promise.all(known.map(async ([name, i]) => ({ name, team: i, g: await collectGrid(store, i, fmt, stat, games) }))) });
   const bodyRef = useRef<HTMLDivElement>(null);
   const [pin, setPin] = useState<PinScore | null>(null);
   const reduceMotion = useReducedMotion();
@@ -252,11 +247,6 @@ export function FixturePage() {
           {tab === "ground" && <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />}
           {tab === "toss" && <Toss fx={fx} doc={doc.data} q={q} setQ={setQ} />}
           {tab === "oddeven" && <OddEven embedded fx={fx} q={q} setQ={setQ} />}
-          {tab === "trends" && (
-            <>
-              <GridFilterBar stat={stat} line={line} games={games} hit={hit} items={STAT_OPTIONS} setQ={setQ} />
-              {grids.data ? <TrendCards grids={grids.data} line={line} minHit={Number(hit)} stat={stat} /> : <RowsSkeleton />}
-            </>)}
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}
           {tab === "fancy" && <SavedInplay doc={saved} sides={[fx.a, fx.b]} book={doc} />}
               </motion.div>
