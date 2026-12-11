@@ -5,7 +5,7 @@
  */
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowTopRightOnSquareIcon, CalendarDaysIcon, PlayCircleIcon, TvIcon } from "@heroicons/react/24/outline";
+import { ArrowTopRightOnSquareIcon, CalendarDaysIcon, TvIcon } from "@heroicons/react/24/outline";
 import { FORMATS } from "@cricket/engine/util.js";
 import { namesMatch, teamKey } from "@cricket/engine/live.js";
 import { matchSquads } from "@cricket/engine/preview.js";
@@ -237,23 +237,6 @@ export function MatchPreview({
             </div>
           )}
         </div>
-      )}
-
-      {!!channels.length && (
-        <a
-          href={channels[0].url}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          onClick={() => track("preview_broadcaster_click", { broadcaster: channels[0].id, card: "watch" })}
-          className="flex min-w-0 items-center gap-snug rounded-xl bg-card px-inset py-stack ring-1 ring-inset ring-hairline outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <PlayCircleIcon className="size-9 shrink-0 text-primary" aria-hidden />
-          <span className="min-w-0 flex-1">
-            <span className="block text-body font-semibold">Watch live</span>
-            <span className="block truncate text-footnote text-muted-foreground">on {channels.map((c) => c.name).join(", ")}</span>
-          </span>
-          <ArrowTopRightOnSquareIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-        </a>
       )}
 
       {forms.some((f) => f.results.length || f.games.length) && (
