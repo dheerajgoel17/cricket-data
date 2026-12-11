@@ -11,7 +11,7 @@ import { EmptyState } from "./empty-state";
 
 export const PageTitle = ({ children, sub }: { children: ReactNode; sub?: ReactNode }) => (
   <header className="flex flex-col gap-tight">
-    <h1 className="text-display font-emphasis tracking-tight">{children}</h1>
+    <h1 className="large-title">{children}</h1>
     {sub ? <p className="text-callout text-muted-foreground">{sub}</p> : null}
   </header>
 );
@@ -203,13 +203,13 @@ export function Section({ title, count, aside, children, label, className }: { t
 }
 
 
-/** Directory rows (teams, venues, players): edge-to-edge list with iOS-style separators inset to the text (they start after the crest / face), crest / face, name, one quiet line, count and chevron. One list shape for every "pick one" page. */
+/** Directory rows (teams, venues, players): inset grouped card (iOS Settings style) with separators inset to the text (they start after the crest / face), crest / face, name, one quiet line, count and chevron. One list shape for every "pick one" page. */
 export function DirectoryList({ rows, label }: { rows: { key: string | number; to: string; media?: ReactNode; title: string; sub?: ReactNode; end?: ReactNode }[]; label: string }) {
   return (
-    <ul aria-label={label} className="animate-in fade-in-0 duration-200 motion-reduce:animate-none -mx-gutter border-y border-hairline lg:mx-0 lg:overflow-hidden lg:rounded-2xl lg:border">
+    <ul aria-label={label} className="animate-in fade-in-0 duration-200 motion-reduce:animate-none overflow-hidden rounded-2xl bg-card">
       {rows.map((r) => (
-        <li key={r.key} className={cn("relative before:absolute before:right-0 before:top-0 before:h-px before:bg-hairline first:before:hidden", r.media ? "before:left-[calc(var(--gutter)+3.75rem)] lg:before:left-[calc(var(--spacing-snug)+3.75rem)]" : "before:left-gutter lg:before:left-snug")}>
-          <Item asChild size="sm" className="min-h-row rounded-none border-0 px-gutter py-snug transition-colors hover:bg-accent/40 active:bg-accent lg:px-snug">
+        <li key={r.key} className={cn("relative before:absolute before:right-0 before:top-0 before:h-px before:bg-hairline first:before:hidden", r.media ? "before:left-[calc(var(--gutter)+3.75rem)]" : "before:left-gutter")}>
+          <Item asChild size="sm" className="min-h-row rounded-none border-0 px-gutter py-snug transition-colors hover:bg-accent/40 active:bg-accent">
             <Link to={r.to}>
               {r.media ? <ItemMedia>{r.media}</ItemMedia> : null}
               <ItemContent className="min-w-0 gap-hair">

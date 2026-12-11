@@ -8,7 +8,7 @@ export function Chip({ on, onClick, children, className, ...rest }: { on?: boole
   return (
     <button type="button" aria-pressed={on} onClick={onClick} {...rest}
       className={cn("inline-flex h-control shrink-0 items-center gap-tight whitespace-nowrap rounded-[var(--chip-radius)] px-snug text-callout font-label outline-none transition-[transform,colors] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97]",
-        on ? "bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-surface-raised", className)}>
+        on ? "bg-action text-action-foreground" : "bg-card text-foreground hover:bg-surface-raised", className)}>
       {children}
     </button>
   );
@@ -20,7 +20,7 @@ export function FilterButton({ label = "Filters", count = 0, onClick }: { label?
     <Button type="button" variant="secondary" size="sm" aria-label={`Filters${count ? `, ${count} active` : ""}`} onClick={onClick}
       className="relative h-control shrink-0 rounded-[var(--chip-radius)] bg-card px-snug text-callout shadow-none">
       <AdjustmentsHorizontalIcon className="size-4" />{label}
-      {count > 0 && <span className="absolute -right-hair -top-hair grid min-w-4 place-items-center rounded-full bg-primary px-hair text-caption font-emphasis text-primary-foreground ring-2 ring-background">{count}</span>}
+      {count > 0 && <span className="absolute -right-hair -top-hair grid min-w-4 place-items-center rounded-full bg-action px-hair text-caption font-emphasis text-action-foreground ring-2 ring-background">{count}</span>}
     </Button>
   );
 }

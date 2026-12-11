@@ -134,7 +134,7 @@ function Lists({ ed, result }: { ed: any; result: any }) {
         </div>
       )}
       {groups.length > 1 && (
-        <div className="-mx-gutter border-b border-hairline px-gutter">
+        <div>
           <PillGroup sub layoutId={`stats-${id}`} label="Stats" value={group.id} onChange={(v) => { track("stats_group", { group: v }); setTab(v); }}
             items={groups.map((g: any) => [g.id, g.label] as [string, string])} />
         </div>)}

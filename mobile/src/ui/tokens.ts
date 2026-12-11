@@ -11,7 +11,7 @@ export const color = tokens.color;
  * Barlow Condensed for numbers and 11 pt uppercase labels (scoreboard figures). One family
  * name per weight — React Native has no variable-weight lookup. Loaded in `app/_layout.tsx`.
  */
-const satoshi = { 300: "Satoshi-Light", 400: "Satoshi-Regular", 500: "Satoshi-Medium", 700: "Satoshi-Bold", 900: "Satoshi-Black" } as const;
+const satoshi = { 300: "Satoshi-Light", 400: "Satoshi-Regular", 500: "Satoshi-Medium", 600: "Satoshi-SemiBold", 700: "Satoshi-Bold", 900: "Satoshi-Black" } as const;
 const W = tokens.weight;
 
 export const font = {
@@ -155,7 +155,7 @@ export const t = {
   bodyLabel: tx("body", font.medium), calloutLabel: tx("callout", font.medium), footnoteLabel: tx("footnote", font.medium), captionLabel: tx("caption", font.medium),
   bodyStrong: tx("body", font.bold), calloutStrong: tx("callout", font.bold), footnoteStrong: tx("footnote", font.bold), captionStrong: tx("caption", font.bold),
 } as const;
-/** Weight only, for a span inside text that already has its size (copy 400, label 500, strong 700; data = Barlow at 500, dataStrong at 700). */
+/** Weight only, for a span inside text that already has its size (copy 400, label 500, strong 600; data = Barlow at 500, dataStrong at 700). */
 export const w = { copy: { fontFamily: font.regular }, label: { fontFamily: font.medium }, strong: { fontFamily: font.bold }, data: { fontFamily: font.dataLight }, dataStrong: { fontFamily: font.data } } as const;
 /** Figures at the label weight (500). */
 export const d = { caption: dx("caption", font.dataLight), footnote: dx("footnote", font.dataLight), callout: dx("callout", font.dataLight), body: dx("body", font.dataLight), title: dx("title", font.dataLight) } as const;

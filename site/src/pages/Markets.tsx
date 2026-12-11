@@ -16,7 +16,7 @@ import { useHeaderFlush } from "@/lib/header-slot";
 import { useFixtures, useRunPlan } from "@/hooks/useEngine";
 import { DirectorySearch, Field, HOME_AWAY, LiveForm, NativeSelect, useQ } from "@/components/app/forms";
 import { EntityHero } from "@/components/app/entity-hero";
-import { HeroWash, sideAccent } from "@/components/app/hero-wash";
+import { HeroWash } from "@/components/app/hero-wash";
 import { PillTabs } from "@/components/app/pill-tabs";
 import { PillGroup } from "@/components/app/pill-group";
 import { Squad } from "@/components/app/squad";
@@ -170,7 +170,7 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], [isTeam ? "Teams" : "Venues", `/teams?tab=${isTeam ? "teams" : "venues"}`], [label]]} />
       {isTeam ? (
-        <HeroWash page accent={sideAccent(store.teams[idx].n)} className="-mx-gutter px-gutter">
+        <HeroWash page side={store.teams[idx].n} className="-mx-gutter px-gutter">
           <EntityHero badge={<TeamBadge name={store.teams[idx].n} size="xl" />} name={label} sub={`${store.teams[idx].g ? "Women's cricket" : "Men's cricket"}${teamFormats.length ? ` · ${matchCount(teamFormats.reduce((n, f) => n + f.count, 0))}` : ""}`}
             save={<StarButton kind="team" idx={idx} />} />
         </HeroWash>

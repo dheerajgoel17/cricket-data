@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
   matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
 } from "@cricket/engine/live.js";
 
@@ -1697,4 +1697,16 @@ test("displayStanding: dual live strips Cleared/Missed; solo keeps verdict", () 
   assert.deepEqual(displayStanding(cleared, true, { dual: false }), cleared);
   assert.deepEqual(displayStanding(cleared, false, { dual: true }), cleared);
   assert.equal(displayStanding(null, true, { dual: true }), null);
+});
+
+test("relinkByName finds the match by its name when the source links it by a newer id", () => {
+  const base = "https://src.example/cricket-live-score/nwd-vs-wp-20th-first-class-csa-4-day-series-division-1-2026-27-match-updates";
+  const home = `<a href="/cricket-live-score/nwd-vs-wp-20th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15MN"><div>card</div></a>`;
+  assert.equal(relinkByName(`${base}-15CI`, home, ""), `${base}-15MN`);
+  assert.equal(relinkByName(`${base}-15MN`, home), `${base}-15MN`, "already the id the source uses");
+  assert.equal(relinkByName(`${base}-15CI`, "<a href=\"/cricket-live-score/other-match-1AAA\">x</a>"), `${base}-15CI`, "not linked: unchanged");
+  const two = `${home}<a href="/cricket-live-score/nwd-vs-wp-20th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15ZZ">y</a>`;
+  assert.equal(relinkByName(`${base}-15CI`, two), `${base}-15CI`, "two ids for one name: refuse");
+  assert.equal(relinkByName("", home), "");
+  assert.equal(relinkByName(`${base}-15CI/`, home), `${base}-15MN`, "a trailing slash is not part of the name");
 });

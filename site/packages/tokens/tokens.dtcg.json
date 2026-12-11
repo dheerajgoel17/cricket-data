@@ -183,6 +183,30 @@
     "text-soft": {
       "$type": "color",
       "$value": "rgba(255, 255, 255, 0.7)"
+    },
+    "action": {
+      "$type": "color",
+      "$value": "#27da8e"
+    },
+    "action-foreground": {
+      "$type": "color",
+      "$value": "#0f0f0f"
+    },
+    "material": {
+      "$type": "color",
+      "$value": "rgba(44, 44, 46, 0.72)"
+    },
+    "material-border": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.08)"
+    },
+    "fill-field": {
+      "$type": "color",
+      "$value": "rgba(118, 118, 128, 0.24)"
+    },
+    "switch-off": {
+      "$type": "color",
+      "$value": "rgba(120, 120, 128, 0.32)"
     }
   },
   "space": {
@@ -318,7 +342,7 @@
     },
     "weight-emphasis": {
       "$type": "fontWeight",
-      "$value": 700
+      "$value": 600
     },
     "weight-brand": {
       "$type": "fontWeight",

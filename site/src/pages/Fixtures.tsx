@@ -234,8 +234,8 @@ export function FixturePage() {
           <LineMovesStrip doc={doc} fx={fx} className="px-0" />
           <StickyFilterBand>
             {pin ? <CompactMatchStrip a={pin.a} b={pin.b} aScore={pin.aScore} bScore={pin.bScore} badge={pin.badge} livePulse={pin.livePulse} session={pin.session} /> : null}
-            <div className="border-b border-hairline">
-              <PillGroup sub className="px-gutter" itemClassName="py-tight" layoutId="fx-tab" label="Sections" value={tab} onChange={switchTab} items={tabs} />
+            <div className="px-gutter py-snug">
+              <PillGroup sub layoutId="fx-tab" label="Sections" value={tab} onChange={switchTab} items={tabs} />
             </div>
           </StickyFilterBand>
           <div ref={bodyRef} className="scroll-mt-32">

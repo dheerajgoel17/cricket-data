@@ -49,6 +49,12 @@
   --ink-soft: rgba(15, 15, 15, 0.65);
   --skeleton: rgba(255, 255, 255, 0.12);
   --text-soft: rgba(255, 255, 255, 0.7);
+  --action: #27da8e;
+  --action-foreground: #0f0f0f;
+  --material: rgba(44, 44, 46, 0.72);
+  --material-border: rgba(255, 255, 255, 0.08);
+  --fill-field: rgba(118, 118, 128, 0.24);
+  --switch-off: rgba(120, 120, 128, 0.32);
   --chart-hit: var(--hit);
   --chart-miss: var(--miss);
   --chart-push: var(--amber);
@@ -77,7 +83,7 @@
   --weight-editorial: 300;
   --weight-copy: 400;
   --weight-label: 500;
-  --weight-emphasis: 700;
+  --weight-emphasis: 600;
   --weight-brand: 900;
   --fs-display: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem);
   --fs-display-lh: 1.1;

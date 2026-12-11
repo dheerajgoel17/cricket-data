@@ -34,6 +34,8 @@ import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
 import { hotDayCells } from "@/lib/hot-lines";
 import { Ball, LiveBoard } from "@/components/app/live-board";
@@ -172,6 +174,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
   ],
   data: [
     { id: slugify("PageTitle + Crumbs"), label: "PageTitle" },
+    { id: slugify("iOS controls"), label: "iOS controls" },
     { id: slugify("StatTile + Panel"), label: "StatTile" },
     { id: slugify("ChartBars"), label: "ChartBars" },
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
@@ -600,6 +603,18 @@ export function DesignSystemPage() {
           <div className="grid w-full gap-snug">
             <Crumbs items={[["Examples"], ["Example"]]} />
             <PageTitle sub="Supporting line in callout muted.">Example page title</PageTitle>
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="iOS controls" description="Large Title, filled / tinted / plain buttons (44 pt, press scale), segmented control, filled field, switch, material layer." source="components/ui/*" canvasClassName="items-stretch bg-background">
+          <div className="grid w-full gap-stack">
+            <h2 className="large-title">Large Title</h2>
+            <div className="flex flex-wrap items-center gap-snug">
+              <Button>Filled</Button><Button variant="outline">Tinted</Button><Button variant="secondary">Gray</Button><Button variant="ghost">Plain</Button><Button variant="destructive">Destructive</Button>
+            </div>
+            <Tabs defaultValue="a"><TabsList className="w-full"><TabsTrigger value="a">In play</TabsTrigger><TabsTrigger value="b">Pre-match</TabsTrigger><TabsTrigger value="c">Completed</TabsTrigger></TabsList></Tabs>
+            <Input placeholder="Filled field" aria-label="Filled field" />
+            <div className="flex items-center gap-snug"><Switch defaultChecked aria-label="On" /><Switch aria-label="Off" /></div>
+            <div className="material rounded-2xl p-stack text-callout">Material: blurred layer for menus, alerts, sheets, dock and toasts.</div>
           </div>
         </PreviewFrame>
         <PreviewFrame title="StatTile + Panel" description="Glance figures and titled reference blocks." canvasClassName="items-stretch">

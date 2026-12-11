@@ -182,7 +182,7 @@ export function TeamsPage() {
   return (
     <div className="flex flex-col gap-stack">
       <PageTitle>Teams &amp; venues</PageTitle>
-      <div className="-mx-gutter border-b border-hairline px-gutter"><PillGroup sub layoutId="tv-tab" label="Directory" value={tab} onChange={(k) => setQ({ tab: k })} items={[["teams", "Teams"], ["venues", "Venues"]]} /></div>
+      <div><PillGroup sub layoutId="tv-tab" label="Directory" value={tab} onChange={(k) => setQ({ tab: k })} items={[["teams", "Teams"], ["venues", "Venues"]]} /></div>
       <DirectorySearch label={`Search ${tab}`} value={text} onChange={(value) => { setText(value); setQ({ q: value }); }} />
       {rows.length ? <DirectoryList label={tab === "teams" ? "Teams" : "Venues"} rows={rows.map(([n, i, c]) => ({
         key: i, to: `/${tab === "teams" ? "team" : "venue"}/${i}`, title: n, end: c,

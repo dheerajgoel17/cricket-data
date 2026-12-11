@@ -16,7 +16,7 @@ export function PillTabs({ tabs, value, onChange, layoutId, scrollable, classNam
         <TabsList className={cn("h-auto w-full justify-start gap-stack rounded-none bg-transparent p-0", scrollable ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex-wrap", listClassName)}>
           {tabs.map(([id, label]) => (
             <TabsTrigger key={id} value={id} className="relative h-auto flex-none rounded-none border-0 bg-transparent px-0 py-snug text-callout font-label text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none">
-              {value === id && <motion.span layoutId={layoutId} aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-primary" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
+              {value === id && <motion.span layoutId={layoutId} aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-action" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
               <span className="relative">{label}</span>
             </TabsTrigger>
           ))}

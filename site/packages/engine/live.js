@@ -391,6 +391,21 @@ export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
   return out;
 }
 
+/**
+ * A match whose id in our schedule is not the id the source links it by now: the source re-issues an id (".../x-v-y-match-updates-15CI" in our file, "...-15MN" on its home
+ * page), and the old page is a 404, so the match showed "yet to bat" all day. The page is found by its name: the same path without the id, in the source's own pages.
+ * Unchanged when no page links it, when it is linked by the same id, or when the name is linked by more than one id (unsure: refuse).
+ */
+export function relinkByName(url, ...pages) {
+  const m = /^(.*\/)([^/?#]+)-([A-Za-z0-9]+)$/.exec(String(url || "").replace(/\/+$/, ""));
+  if (!m) return url;
+  const [, dir, slug, id] = m;
+  const found = new Set();
+  const re = new RegExp(`/${slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-([A-Za-z0-9]+)(?=["'/?#\\s<])`, "g");
+  for (const page of pages) for (const hit of String(page || "").matchAll(re)) found.add(hit[1]);
+  return found.size === 1 && !found.has(id) ? `${dir}${slug}-${[...found][0]}` : url;
+}
+
 export function pricedLive(matches, books) {
   if (!books?.length) return [];
   return (matches || []).filter((m) => {

@@ -11,6 +11,7 @@ import { prefetchFeeds } from "@/lib/queries";
 import { DESIGN_SYSTEM_HOST, PRODUCT_ORIGIN } from "@/lib/design-host";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { RowsSkeleton } from "@/components/app/skeletons";
 import { SignInSheet } from "@/components/app/sign-in-sheet";
 import { reloadOnce } from "@/components/app/error-boundary";
 import { Analytics } from "@vercel/analytics/react";
@@ -44,14 +45,7 @@ window.addEventListener("vite:preloadError", (e) => { e.preventDefault(); report
 window.addEventListener("error", (e) => reportError("script", e.error ?? e.message));
 window.addEventListener("unhandledrejection", (e) => reportError("promise", e.reason)); // a script of an older deploy is gone: the new deploy has the page, so reload once
 
-const designFallback = (
-  <div role="status" className="flex min-h-svh flex-col gap-stack p-gutter">
-    <div className="h-header animate-pulse rounded-lg bg-muted" />
-    <div className="h-40 animate-pulse rounded-2xl bg-muted" />
-    <div className="h-24 animate-pulse rounded-xl bg-muted" />
-    <span className="sr-only">Loading design system…</span>
-  </div>
-);
+const designFallback = <div role="status" aria-label="Loading design system" className="min-h-svh p-gutter"><RowsSkeleton rows={8} /></div>;
 
 void loadBookManifest(); // the books and their logos are published data (public/books/books.json): a new book needs no release
 
