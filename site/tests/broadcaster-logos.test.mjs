@@ -90,6 +90,9 @@ test("resolve: the brand-asset CDN is the last resort, needs a client id and a t
   assert.equal((await resolveBroadcaster(fan, ctx)).status, "unresolved"); // no client id: skipped
   const opaque = new Uint8Array(64); opaque.set([0x89, 0x50, 0x4e, 0x47]); opaque[25] = 2;
   assert.equal((await resolveBroadcaster(fan, { ...ctx, brandfetchId: "abc 1", get: async (x) => (x === u ? img("image/png", opaque) : { ok: false, headers: { get: () => null }, text: async () => "" }) })).status, "unresolved");
+  const us = brandfetchUrl("fancode.com", "abc 1", "svg"); // opaque PNG, transparent SVG of the same logo: the SVG is taken
+  const rs = await resolveBroadcaster(fan, { ...ctx, brandfetchId: "abc 1", get: async (x) => (x === u ? img("image/png", opaque) : x === us ? img("image/svg+xml", new TextEncoder().encode("<svg/>")) : { ok: false, headers: { get: () => null }, text: async () => "" }) });
+  assert.deepEqual([rs.status, rs.logo_url], ["resolved", us]);
   const f = async (x) => (x === logoApiUrl("fancode.com") ? img("image/svg+xml", new TextEncoder().encode("<svg/>")) : x === u ? img("image/png", png6()) : { ok: false, headers: { get: () => null } });
   assert.equal((await resolveBroadcaster(fan, { ...ctx, brandfetchId: "abc 1", get: f })).logo_source, "logoapi"); // earlier sources win
 });

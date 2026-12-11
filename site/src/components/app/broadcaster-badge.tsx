@@ -3,6 +3,8 @@ import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type Entry = { id: string; name: string; url: string; logo?: string }; // `logo` is a verified external URL from the resolver
+/** Logos from these hosts are the light-on-dark variants; everything else is a normal (often dark or opaque) logo and sits on a white plate so it shows on the dark theme. */
+const DARK_VARIANT = /^https:\/\/(cdn\.brandfetch\.io|logoapi\.sh)\//;
 const broken = new Set<string>(); // logo files that failed to load: every other badge for that channel goes straight to the name
 
 /** Where to watch: the broadcaster's logo (a verified external URL, never a file in the repo) linking to its own page, else a neutral name chip (the `BookBadge` fallback). The name is always what a screen reader gets. Region filtering is the caller's (`broadcastersFor`). */
@@ -21,7 +23,7 @@ export function BroadcasterBadge({ b, className }: { b: Entry; className?: strin
       {failed ? (
         <span data-broadcaster={b.id} className="truncate rounded-full bg-hairline px-tight text-footnote font-label leading-snug text-foreground/80">{b.name}</span>
       ) : (
-        <img data-broadcaster={b.id} src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => { broken.add(src); setFailed(true); }} className="h-5 w-auto max-w-24 object-contain" />
+        <img data-broadcaster={b.id} src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => { broken.add(src); setFailed(true); }} className={cn("h-5 w-auto max-w-24 object-contain", !DARK_VARIANT.test(src) && "box-content rounded-sm bg-white px-1 py-0.5")} />
       )}
     </a>
   );
