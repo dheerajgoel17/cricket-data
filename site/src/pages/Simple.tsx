@@ -6,12 +6,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { ChevronRightIcon } from "@heroicons/react/24/outline";
+import { ChevronRightIcon, MapPinIcon } from "@heroicons/react/24/outline";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { RULES } from "@cricket/engine/rules.js";
 import { useData } from "@/lib/data";
 import { localWhen, num, odds, pc, tzName } from "@/lib/format";
-import { Crumbs, DataTable, Muted, OddsText, PageTitle, StatTile } from "@/components/app/page";
+import { Crumbs, DataTable, DirectoryList, Muted, OddsText, PageTitle, StatTile } from "@/components/app/page";
 import { EmptyState } from "@/components/app/empty-state";
 import { DirectorySearch, Field, NativeSelect } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
@@ -30,21 +30,8 @@ export function ToolsPage() {
   return (
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], ["Tools"]]} />
-      <PageTitle sub="Cricket stats and data, completely free: no login, no paywall, no betting.">Free cricket stats tools</PageTitle>
-      <div className="flex flex-wrap gap-hair">{["100% free", "No registration", "Ball-by-ball data"].map((x) => <Badge key={x} variant="secondary" className="rounded-full px-snug py-tight font-copy">{x}</Badge>)}</div>
-      <div className="grid gap-stack [grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]">
-        {TOOLS.map(([r, t, d, b], i) => (
-          <motion.div key={r} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} whileHover={{ y: -3 }}>
-            <Link to={`/${r}`}>
-              <Card className="h-full gap-hair px-inset py-stack shadow-none transition-colors hover:bg-surface-raised">
-                {b ? <Badge variant="hit" className="w-fit">{b}</Badge> : null}
-                <h3 className="text-title font-label">{t}</h3>
-                <Muted>{d}</Muted>
-                <OddsText>Open →</OddsText>
-              </Card>
-            </Link>
-          </motion.div>))}
-      </div>
+      <PageTitle>Free cricket stats tools</PageTitle>
+      <DirectoryList label="Tools" rows={TOOLS.map(([r, t, d, b]) => ({ key: r, to: `/${r}`, title: t, sub: d, end: b ? <Badge variant="hit">{b}</Badge> : undefined }))} />
     </div>
   );
 }
@@ -185,22 +172,11 @@ export function PlayersPage() {
       <DirectorySearch label="Search players" value={text} onChange={change} />
       {t.length < 2 ? <EmptyState compact title="Type at least two letters" body="Search finds players by name (typos ok)." />
         : !rows.length ? <EmptyState compact title={`No player matches “${t}”`} body="Try another spelling." /> : (
-          <ul className="overflow-hidden rounded-2xl bg-card ring-1 ring-hairline">
-            {rows.map((p: any) => (
-              <li key={p.idx} className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+var(--control)+var(--spacing-snug))] after:right-0 after:h-px after:bg-hairline last:after:hidden">
-                <Item asChild size="sm" className="min-h-row rounded-none border-0 px-gutter py-snug transition-colors active:bg-accent">
-                  <Link to={`/player/${p.idx}`}>
-                    <ItemMedia><PlayerBadge idx={p.idx} size="md" className="size-control" /></ItemMedia>
-                    <ItemContent className="min-w-0 gap-hair">
-                      <ItemTitle className="max-w-full text-body font-label leading-snug"><span className="truncate">{p.name}</span></ItemTitle>
-                      <ItemDescription className="truncate text-callout text-muted-foreground">{store.teamName(p.team)} · {FORMATS.filter((_: string, i: number) => (store.P.fm[p.idx] >> i) & 1).join(" ")}{p.last ? ` · last ${p.last}` : ""}</ItemDescription>
-                    </ItemContent>
-                    <ItemActions className="gap-tight text-footnote tabular-nums text-muted-foreground">{store.P.n[p.idx]} inns<ChevronRightIcon className="size-4" aria-hidden /></ItemActions>
-                  </Link>
-                </Item>
-              </li>
-            ))}
-          </ul>)}
+          <DirectoryList label="Players" rows={rows.map((p: any) => ({
+            key: p.idx, to: `/player/${p.idx}`, media: <PlayerBadge idx={p.idx} size="md" className="size-control" />, title: p.name,
+            sub: `${store.teamName(p.team)} · ${FORMATS.filter((_: string, i: number) => (store.P.fm[p.idx] >> i) & 1).join(" ")}${p.last ? ` · last ${p.last}` : ""}`,
+            end: `${store.P.n[p.idx]} inns`,
+          }))} />)}
     </div>
   );
 }
@@ -224,7 +200,10 @@ export function TeamsPage() {
       <PageTitle>Teams &amp; venues</PageTitle>
       <div className="-mx-gutter border-b border-hairline px-gutter"><PillGroup sub layoutId="tv-tab" label="Directory" value={tab} onChange={(k) => setQ({ tab: k })} items={[["teams", "Teams"], ["venues", "Venues"]]} /></div>
       <DirectorySearch label={`Search ${tab}`} value={text} onChange={(value) => { setText(value); setQ({ q: value }); }} />
-      {rows.length ? <DataTable bleed columns={[tab === "teams" ? "Team" : "Venue", "Matches"]} rows={rows.map(([n, i, c]) => [<Link key={i} className="text-primary" to={`/${tab === "teams" ? "team" : "venue"}/${i}`}>{n}</Link>, c])} /> :
+      {rows.length ? <DirectoryList label={tab === "teams" ? "Teams" : "Venues"} rows={rows.map(([n, i, c]) => ({
+        key: i, to: `/${tab === "teams" ? "team" : "venue"}/${i}`, title: n, end: c,
+        media: tab === "teams" ? <TeamBadge name={n} size="md" /> : <MapPinIcon className="size-5 text-muted-foreground" aria-hidden />,
+      }))} /> :
         <EmptyState compact title={`No ${tab} found`} body="Try a different search." />}
     </div>
   );

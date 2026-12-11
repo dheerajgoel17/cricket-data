@@ -44,7 +44,7 @@ export function ResultView({ r, source }: { r: any; source?: string }) {
     <div className="grid gap-stack">
       <header className="flex flex-col gap-hair border-b border-hairline pb-snug">
         {source ? <Badge variant="secondary" className="w-fit">{source}</Badge> : null}
-        <h2 className="text-title font-emphasis leading-snug">{r.headline}</h2>
+        <h2 className="text-body font-label leading-snug">{r.headline}</h2>
         <Muted>Sample size: {r.sample.n} {r.sample.unit}.</Muted>
         <Chips list={r.filters} />
       </header>
@@ -52,7 +52,7 @@ export function ResultView({ r, source }: { r: any; source?: string }) {
       {r.kind === "partnership" && <Partnership r={r} />}
       {r.kind === "match_market" && r.tables.filter((t: any) => t.n).map((t: any) => (
         <div key={t.label} className="flex flex-col gap-snug">
-          <h3 className="text-body font-label">{t.label}</h3>
+          <h3 className="label-cap text-footnote text-muted-foreground">{t.label}</h3>
           <Muted>{`n=${t.n} · median ${num(t.summary.median)} · mean ${num(t.summary.mean)} · range ${num(t.summary.min)}–${num(t.summary.max)}`}</Muted>
           {t.summary.line != null && <p className="text-body">Over {t.summary.line}: {pc(t.summary.pOver)} (fair <OddsText>{odds(t.summary.fairOver)}</OddsText>) · Under: {pc(t.summary.pUnder)} (fair <OddsText>{odds(t.summary.fairUnder)}</OddsText>)</p>}
           <LadderTable bleed ladder={t.ladder} />
@@ -95,7 +95,7 @@ function PlayerProp({ r }: { r: any }) {
         <DataTable bleed columns={["Date", "Opponent", "Venue", r.statLabel, r.chart?.auxLabel || "", "No."]}
           rows={logs.map((e: any) => [e.date, e.opp, e.venueName || "", e.value == null ? <StatusLabel tone={e.void ? "void" : "muted"} surface="outline">{e.void ? "VOID: in XI, did not bat/bowl" : e.unknown ? "N/A: XI not recorded" : "DNP"}</StatusLabel> : e.value, e.aux ?? "–", e.pos ?? "–"])} />
       </div>
-      <h2 className="text-title font-emphasis">Hit rate at every line</h2>
+      <h2 className="label-cap text-footnote text-muted-foreground">Hit rate at every line</h2>
       <LadderTable bleed ladder={r.ladder} />
       <SplitTables splits={r.splits} />
     </>

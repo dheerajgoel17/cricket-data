@@ -42,6 +42,6 @@ describe("DataTable (stats tables)", () => {
     expect(result).toContain("bleed");
     expect(result).toContain("LadderTable bleed");
     expect(src("pages/Markets.tsx")).toMatch(/DataTable bleed/);
-    expect(src("pages/Simple.tsx")).toMatch(/DataTable bleed/);
+    expect(src("pages/Simple.tsx")).toMatch(/DirectoryList/);
   });
 });
