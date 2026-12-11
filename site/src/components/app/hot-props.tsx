@@ -374,7 +374,7 @@ const TH_LINES = "pl-[calc(var(--gutter)+var(--control)+var(--spacing-snug))] pr
 
 function CompactPropItem({ r, soFar, out, linePhase }: { r: Row; soFar: SoFar | null; out: boolean; linePhase?: LinePhase }) {
   return (
-    <li className="relative border-t border-hairline first:border-t-0">
+    <li className="relative before:absolute before:top-0 before:right-0 before:left-[calc(var(--gutter)+var(--control)+var(--spacing-snug))] before:h-px before:bg-hairline first:before:hidden">
       <div className={cn(SCAN_ROW_GRID, "text-left")}>
         <PlayerAvatar idx={r.idx} team={r.team} test={isMultiDay(r.fmt)} className="size-control" />
         <span className="grid min-w-0 gap-hair">

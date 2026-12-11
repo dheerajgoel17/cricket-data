@@ -1341,3 +1341,18 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Change:** the band always carries a bottom border (hairline once solid, transparent over a hero wash so nothing shifts), so the chip and Filters rows of Props, Player, Match Fancy, Ground and Tips end in one line above the rows, as in the table references.
 - **Callers:** Props, Player, Match Fancy detail, Ground, Tips.
 
+### 2026-12-11 — Player header and stat tiles
+- **Path:** `site/src/pages/Player.tsx`
+- **Change:** the player header drops its large vertical gaps (`pt-snug`, team badge row `pt-snug`), so the portrait and name sit closer to the stat card; the "Prop" tile spans two columns so the five tiles fill two rows with no empty cell on phones.
+- **Callers:** /player/:id.
+
+### 2026-12-11 — iOS-style inset separators on DirectoryList
+- **Path:** `site/src/components/app/page.tsx` (`DirectoryList`)
+- **Change:** row separators start at the text (after the crest / face), not at the screen edge, as in iOS lists; rows without media start at the gutter. Principle taken from Apple list conventions after inspecting the music-player reference; the rest of that reference needs a browser extension to show data, so nothing else was copied.
+- **Callers:** Teams, Venues, Players, Competitions.
+
+### 2026-12-11 — Inset separators on Props rows
+- **Path:** `site/src/components/app/hot-props.tsx` (`CompactPropItem`)
+- **Change:** the hairline between prop rows starts at the name (after the face), like an iOS list, instead of at the screen edge. Same rule as `DirectoryList`.
+- **Callers:** Props screener, Home rail (phone), fixture Props tab, Hot props.
+
