@@ -1,4 +1,40 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-11T13:10:11.834350+00:00",
+      "id": "x:2131370771964661803",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-11T12:49:25Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2131370771964661803"
+      },
+      "last_try_at": "2026-12-11T13:10:11.834350+00:00",
+      "photo_url": "",
+      "text": "SA v BAN 2nd T20I\n\n#PreMatch\n\nTotal Match Fours\n\n30 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-11T13:10:11.834350+00:00",
+      "id": "x:2131371713548242963",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-11T12:53:10Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2131371713548242963"
+      },
+      "last_try_at": "2026-12-11T13:10:11.834350+00:00",
+      "photo_url": "",
+      "text": "SW v MIE ILT20\n\n#PreMatch\n\nTotal Match Sixes\n\n16 Yes \u2705\ufe0f (2.5 Units only)\n\nAvailable at https://FairWin247.pro",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -120,8 +156,8 @@
     "CricketRahul7": 2130895956908654649,
     "Cricket___07": 2128721261127991649,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2131194540421997041,
-    "iamenaam": 2131352705708830746,
+    "TradeCric": 2131371713548242963,
+    "iamenaam": 2131371529825128696,
     "kad75263": 2128098162082787725
   }
 }
