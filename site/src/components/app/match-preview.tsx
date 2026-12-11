@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { TeamBadge, PlayerFace } from "./badges";
 import { FormChips, FormGames } from "./recent-form";
+import { formatKickoff, formatTemp, formatWind } from "@cricket/engine/units.js";
 import { broadcastersFor } from "@cricket/engine/broadcasters.js";
 import { useCountry } from "@/lib/useCountry";
 import { useBroadcasterLogos } from "@/lib/useBroadcasterLogos";
@@ -209,15 +210,12 @@ export function MatchPreview({
     const extra = logoRows.map((r) => ({ id: r.id, name: r.name, aliases: [], regions: r.regions || [], url: r.site_url || "" }));
     return broadcastersFor(match?.broadcast, country, extra).map((b: any) => ({ ...b, logo: logo.get(b.id), url: b.url || logoRows.find((r) => r.id === b.id)?.site_url || "" })).filter((b: any) => /^https:\/\//.test(b.url));
   }, [match?.broadcast, country, logoRows]);
-  const weather = match?.weather?.summary && match?.weather?.temp
-    ? `${match.weather.temp} · ${match.weather.summary}`
-    : match?.weather?.summary || match?.weather?.temp || "";
-
-  const when = useMemo(() => {
-    const t = fx?.start ? new Date(fx.start) : null;
-    if (!t || Number.isNaN(+t)) return "";
-    return new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(t);
-  }, [fx?.start]);
+  const weather = [
+    match?.weather?.temp ? formatTemp(match.weather.temp, country) : "",
+    match?.weather?.summary,
+    match?.weather?.wind ? `${formatWind(match.weather.wind, country)} wind` : "",
+  ].filter(Boolean).join(" · ");
+  const when = useMemo(() => formatKickoff(fx?.start), [fx?.start]);
 
   return (
     <div className="flex min-w-0 flex-col gap-section" aria-label="Match preview">
