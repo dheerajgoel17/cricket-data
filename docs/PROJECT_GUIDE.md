@@ -252,7 +252,7 @@ See [EDGE_CASES.md](EDGE_CASES.md) for the full table of settlement edge cases (
 * **Only history is published.** The prices, books and quotes are the phone's own `book_lines.json` (fresher than the build), so a row is `rowOf({ line, books, history })`. `seedRow` uses a record only when its `line` is the one the books lead with now and, with the store loaded, when `idx` is still that player; otherwise the line is scored on the phone. Never store prices in the file.
 * **Build-bound.** `idx` is a position in the build's player list, so the app reads the file only when `build` equals `meta.json`'s `built_at` (`hotRowsQuery`).
 * **Same for everyone.** Nothing here depends on the viewer: `day` (the viewer's local day) is added by the reader, and live (in-play) lines are never in the file (the phone merges them from `/api/inplay`).
-* **One definition.** A change to what a row holds is a change to `hot-rows.js` (the site's own hook `useHotRows` has its own loop and does not read the file yet).
+* **One definition.** A change to what a row holds is a change to `hot-rows.js`. The site's `useHotRows` reads the file too: lines the file has no record of (it skipped them: no scorable history) are not scored on the page, except the 12 soonest-starting ones it has never seen and any line it knows whose main line has moved; otherwise a cold Props page loaded about 30 player files (several MB) to score lines that came back empty.
 
 ## 10. Roadmap ideas (not built)
 Umpire/match-referee stats (Base officials) · competition standings (per-tournament points rules) · minutes-style and traits panels on player pages · server-side rendering for SEO ·

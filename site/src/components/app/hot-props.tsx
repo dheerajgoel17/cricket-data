@@ -59,6 +59,7 @@ const MAX_ROWS = 30;
 type Win = "season" | "h2h" | "ven" | "l5" | "l10";
 const WINS: [Win, string][] = [["season", String(new Date().getFullYear())], ["h2h", "H2H"], ["ven", "Venue"], ["l5", "L5"], ["l10", "L10"]];
 const SHARDS_AT_ONCE = 8; // after the first file, player files fetched at a time: several at once (they are latency-bound)
+const FRESH_SCORED = 12; // with the published history: lines it has no record of that are still scored on the page (the soonest to start)
 const PUBLISH_MS = 300; // rows already scored are shown at most this often while the rest are still coming
 const pct = (p: number | null) => (p == null ? "–" : `${Math.round(p * 100)}%`);
 const pctClass = (p: number | null) => (p == null ? "text-muted-foreground" : p >= 0.7 ? "text-primary" : p <= 0.4 ? "text-miss" : "text-foreground");
@@ -165,6 +166,13 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
         if (!r) { todo.push(l); continue; }
         const fixture = (fixtures.data || []).find((f: any) => sameFixture({ match: r.match, start_utc: r.start, fmt: l.fmt }, f));
         out.push({ ...r, day: hotDay(r.start, l.fmt, now), gender: fixture?.gender === "female" ? 1 : fixture?.gender === "male" ? 0 : null } as Row);
+      }
+      // With the published history the lines it skipped (no scorable history when it was built: new players, thin samples) are not scored again here: that would load most player files (several MB) to find nothing. Only a line it knows whose main line has moved, and the few soonest lines it has never seen (priced since the build), are scored on the page.
+      if (history) {
+        const known = todo.filter((l) => history[lineKey(l)]);
+        const fresh = todo.filter((l) => !history[lineKey(l)]).sort((x, y) => String(x.start_utc).localeCompare(String(y.start_utc))).slice(0, FRESH_SCORED);
+        todo.length = 0;
+        todo.push(...known, ...fresh);
       }
       if (!todo.length || (preferSeeds && seedDoc)) return out;
       publish();

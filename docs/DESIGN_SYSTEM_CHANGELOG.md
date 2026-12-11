@@ -1356,3 +1356,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Change:** the hairline between prop rows starts at the name (after the face), like an iOS list, instead of at the screen edge. Same rule as `DirectoryList`.
 - **Callers:** Props screener, Home rail (phone), fixture Props tab, Hot props.
 
+### 2026-12-11 — Loading: published history no longer triggers a player-file scan
+- **Path:** `site/src/components/app/hot-props.tsx` (`useHotRows`)
+- **Change:** when `hot-rows.json` is for the current build, only lines it knows with a moved main line and the 12 soonest lines it has never seen are scored on the page; the lines it skipped no longer load ~30 player files (~7 MB) on a cold Props or Home. Rows from the file still show first.
+- **Callers:** Props, Home rail, fixture Props tab.
+
