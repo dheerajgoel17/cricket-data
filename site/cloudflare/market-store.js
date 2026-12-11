@@ -6,8 +6,8 @@ import { unwrapJson } from "../api/load-data.js";
 
 export const BUSY_MS = 10e3, QUIET_MS = 60e3;
 const WINDOW_MS = 12 * 3600e3;
-// what a point keeps: the columns the series are shaped from (the two sides are stored once per match)
-const FIELDS = ["fav_abbr", "fav_name", "back", "lay", "session_a", "session_b", "session_overs", "lambi_a", "lambi_b", "lambi_overs", "runs", "wkts", "overs", "cur_inn"];
+// Append fields only: old packed arrays have no match3 tail and remain readable unchanged.
+const FIELDS = ["fav_abbr", "fav_name", "back", "lay", "session_a", "session_b", "session_overs", "lambi_a", "lambi_b", "lambi_overs", "runs", "wkts", "overs", "cur_inn", "match3"];
 
 export class MarketStore {
   constructor(ctx, env) {

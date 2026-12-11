@@ -36,4 +36,16 @@ describe("market graphs", () => {
     expect([fc.switchable, fc.title, fc.views.b]).toEqual([false, "Draw · back odds", undefined]);
     expect(fc.views.a[0].points.map((p) => p.y)).toEqual([2.1, 1.9]);
   });
+  it("selects stored draw movement on a finished fixture without a current board", () => {
+    const board = (back: number) => [
+      { id: "home", name: "South Africa", back: 1.8, lay: 1.9 },
+      { id: "draw", name: "Draw", back, lay: back + .05 },
+      { id: "away", name: "England", back: 6, lay: 6.2 },
+    ];
+    const points = [2.62, 2.73].map((price, t) => ({ t, back: 1.8, lay: 1.9, fav: "South Africa", match3: board(price) }));
+    const view = oddsViews(points, [], ["South Africa", "England"], "Test");
+    expect(view.switchable).toBe(true);
+    expect(view.views.draw[0].points).toEqual([{ t: 0, y: 2.62 }, { t: 1, y: 2.73 }]);
+  });
+
 });

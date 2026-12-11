@@ -42,16 +42,38 @@ export function liveFirst(list, now) {
   return [...sorted.filter(open), ...sorted.filter((g) => !open(g))];
 }
 
+const selectionIds = ["home", "draw", "away"];
+function threeWay(board) {
+  if (!Array.isArray(board) || board.length !== selectionIds.length) return null;
+  const lanes = selectionIds.map((id) => board.find((lane) => lane?.id === id));
+  return lanes.every((lane) => lane && num(lane.back) > 1 && num(lane.lay) > 1) ? lanes : null;
+}
+
+/** Use current labels when available, otherwise the last recorded board, including for a finished match. */
+export function selectionBoard(points, liveBoard) {
+  const live = threeWay(liveBoard);
+  if (live) return live;
+  for (let i = (points?.length || 0) - 1; i >= 0; i--) {
+    const saved = threeWay(points[i].match3);
+    if (saved) return saved;
+  }
+  return null;
+}
+
 export function shapeSeries(rows) {
   const list = [...(rows || [])].filter((r) => Date.parse(r.at)).sort((p, q) => Date.parse(p.at) - Date.parse(q.at));
   const match = [];
   for (const r of list) {
     const back = num(r.back) ?? pricePoints(r.back_raw), lay = num(r.lay) ?? pricePoints(r.lay_raw);
-    if (back == null || lay == null) continue;
+    const match3 = threeWay(r.match3);
+    if ((back == null || lay == null) && !match3) continue;
     // the favourite is served as the row's own side name: a short label ("SA") cannot be told from the sides' names, which is all the live match carries
     const sides = [{ name: r.home }, { name: r.away }], side = favSide({ name: r.fav_name, abbr: r.fav_abbr }, sides);
     const last = match.at(-1), fav = side >= 0 ? sides[side].name : r.fav_name || r.fav_abbr || "";
-    if (!last || last.back !== back || last.lay !== lay || last.fav !== fav) match.push({ t: Date.parse(r.at), back, lay, fav, runs: num(r.runs), wkts: num(r.wkts), over: num(r.overs), inn: num(r.cur_inn) });
+    const change3 = match3 && (!last?.match3 || match3.some((lane, i) => lane.back !== last.match3[i].back || lane.lay !== last.match3[i].lay));
+    if (!last || last.back !== back || last.lay !== lay || last.fav !== fav || change3) {
+      match.push({ t: Date.parse(r.at), back, lay, fav, ...(match3 ? { match3 } : {}), runs: num(r.runs), wkts: num(r.wkts), over: num(r.overs), inn: num(r.cur_inn) });
+    }
   }
   const latest = list.at(-1) || null;
   const now = latest && num(latest.cur_inn) ? { inn: num(latest.cur_inn), over: num(latest.overs) } : null;
@@ -76,7 +98,8 @@ export function withNow(data, match, t) {
   const at = (points) => Math.max(t || 0, points.at(-1)?.t || 0);
   const state = { runs: cur?.runs ?? null, wkts: cur?.wkts ?? null, over: cur?.overs ?? null, inn: cur?.n ?? null };
   const odds = base.match || [], m = mk.match;
-  const priced = m?.back != null && m?.lay != null;
+  const match3 = threeWay(mk.match3);
+  const priced = (m?.back != null && m?.lay != null) || !!match3;
   const now = cur?.n ? { inn: cur.n, over: Number(cur.overs) || 0 } : null;
   const line = (list, offer, overs) => {
     const x = num(offer?.a) || null, y = num(offer?.b) || null;
@@ -88,7 +111,7 @@ export function withNow(data, match, t) {
   };
   return {
     ...base,
-    match: priced ? [...odds, { t: at(odds), back: m.back, lay: m.lay, fav: mk.fav?.name || mk.fav?.abbr || "", ...state }] : odds,
+    match: priced ? [...odds, { t: at(odds), back: m?.back ?? null, lay: m?.lay ?? null, fav: mk.fav?.name || mk.fav?.abbr || "", ...(match3 ? { match3 } : {}), ...state }] : odds,
     session: line(base.session, mk.session, mk.session_overs),
     lambi: line(base.lambi, mk.lambi, mk.lambi_overs),
   };
@@ -141,12 +164,18 @@ export function favRun(points, teams) {
 const isDrawFav = (label) => /^draw$/i.test(String(label || "").trim());
 
 /**
- * A Test / FC board's back series for one selection from the log: only the stretches when that selection was the priced favourite
- * (`sel`: `0` home, `1` away, or `"draw"`). Nothing is worked out from the other two. Empty when that selection was never the favourite in `points`.
+ * A Test / FC selection uses its own quoted back price. Legacy rows carry only the favourite;
+ * use that price only if its label is this selection. Never infer a missing price.
  */
 export function selectionRun(points, teams, sel) {
   const hit = (label) => (sel === "draw" ? isDrawFav(label) : favIndex(label, teams) === sel);
-  return (points || []).filter((p) => p.back > 1 && p.fav && hit(p.fav)).map((p) => ({ t: p.t, back: p.back }));
+  const id = sel === "draw" ? "draw" : sel === 0 ? "home" : "away", out = [];
+  for (const p of points || []) {
+    const board = threeWay(p.match3);
+    const back = board ? num(board.find((lane) => lane.id === id)?.back) : p.fav && hit(p.fav) ? p.back : null;
+    if (back > 1 && out.at(-1)?.back !== back) out.push({ t: p.t, back });
+  }
+  return out;
 }
 
 /** A decimal price as shown: two places, three when the source quoted a half point (1.105). */
