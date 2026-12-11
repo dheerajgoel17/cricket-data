@@ -2147,6 +2147,7 @@
       "site/src/components/app/home-mix-table.tsx",
       "site/src/components/app/hot-props.tsx",
       "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/page.tsx",
       "site/src/components/app/skeletons.tsx"
     ]
   },

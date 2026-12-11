@@ -17,6 +17,7 @@ import { OverviewRow } from "./fancy-lines";
 import { HomeMixDenseTable } from "./home-mix-table";
 import { PropRow, useHotRows } from "./hot-props";
 import { PillGroup } from "./pill-group";
+import { Section } from "./page";
 import { HOME_TOP, mixHomeRows } from "@/lib/hot-lines";
 import { fancyRowPath } from "@/lib/fancy-path";
 import { lineHomePhase, phaseOf, type HomePhase } from "@/lib/home-phase";
@@ -91,8 +92,7 @@ export function HotHome({ phase }: { phase?: HomePhase } = {}) {
 
   const loading = !blocks.length && (isLoading || tomorrow.isLoading || today.scoring || tomorrow.scoring || !ready);
   return (
-    <section aria-label="Props" className="flex flex-col gap-stack">
-      <h2 className="label-cap text-footnote text-muted-foreground">Props</h2>
+    <Section title="Props" count={blocks.reduce((n, b) => n + b.items.length, 0)} label="Props" className="gap-stack">
       {loading ? <HomePropsSkeleton /> : blocks.length ? (
         <div className="flex flex-col gap-stack">
           <PillGroup
@@ -134,6 +134,6 @@ export function HotHome({ phase }: { phase?: HomePhase } = {}) {
           body={phase ? EMPTY_PHASE[phase].body : "Player props and fancy for today's fixtures show up here once the books list them."}
         />
       )}
-    </section>
+    </Section>
   );
 }

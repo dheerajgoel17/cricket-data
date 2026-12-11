@@ -1330,3 +1330,9 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/pages/Simple.tsx`, `Legal.tsx`, `Markets.tsx`, `AdminAds.tsx`, `AdminSources.tsx`, `components/app/fixture-ground.tsx`, `hot-props.tsx`
 - **Change:** calculator inputs, legal prose and the venue "About" text are no longer wrapped in cards; the rules accordion is an edge-to-edge hairline block on phones (rounded outline from `lg`). Text loaders ("Loading…", "…") are skeletons. Props table sort buttons get the shared focus ring. Reduced motion was already global (`MotionConfig reducedMotion="user"` plus the CSS rule), so no per-component change.
 - **Callers:** Odds, Glossary, Rules and data, Legal pages, ground page, admin pages, Props table.
+
+### 2026-12-11 — Marked references: flat KPI band, counted section heading, unboxed loader
+- **Path:** `site/src/components/app/page.tsx` (`StatStrip`, `Section`), `hot-home.tsx`, `tournament-stats.tsx`
+- **Change:** `StatStrip` is a flat band between hairlines, edge to edge on phones (rounded outline from `lg`), like the KPI row of an analytics dashboard; no card behind it. `Section` takes an optional `count` shown beside the small-caps title (Home "Props 12"). The Leagues "Reading player files" loader is a bare line and bar, not a boxed card.
+- **Callers:** Leagues season facts, Home Props rail, Leagues loading state.
+
