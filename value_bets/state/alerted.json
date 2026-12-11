@@ -58,5 +58,10 @@
   "edge": 0.0573,
   "start_utc": "2026-12-12T22:30:00Z",
   "alerted_at": "2026-12-11T03:33:46.211766+00:00"
+ },
+ "male|Melbourne Renegades|Perth Scorchers|2026-12-12|batter_milestone||Chris Lynn 50+ yes|49.5|over": {
+  "edge": 0.0672,
+  "start_utc": "2026-12-12T09:10:00Z",
+  "alerted_at": "2026-12-11T13:34:40.388623+00:00"
  }
 }
