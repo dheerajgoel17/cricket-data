@@ -261,6 +261,7 @@ def track_moves(book: dict, prev: dict | None, now: dt.datetime) -> list[dict]:
     return public({"moves": sorted((m for m in moves.values() if keep(m)), key=lambda m: (m.get("start_utc") or "", m.get("match") or "", m.get("at") or ""))})["moves"]
 
 
+RESTAMP_WINDOW = dt.timedelta(days=7)  # the next open match of a pair a book kept under an earlier start
 SCHEDULE_START_DELTA = dt.timedelta(hours=12)  # books and the schedule often disagree on a start by hours (the join the pipeline's fixture match uses)
 
 
@@ -313,6 +314,60 @@ def schedule_active(fixtures: list[dict] | None):
         key, female = frozenset((side_key(a), side_key(b))), gender == "female"
         return any(same_pair(key, k) and female == w and abs(st - s) <= SCHEDULE_START_DELTA for k, s, w in open_)
     return active
+
+
+def restamp_finished(book: dict, fixtures: list[dict], now: dt.datetime) -> list[dict]:
+    """A series priced under its first match's start: rows of the pull that sit on a ``Completed`` fixture are the next open match of the same sides, restamped to it.
+
+    Some books list a bilateral series as one event with the series' first start, so the lines for the 3rd T20I (alternate-day matches, 8 / 10 / 13 Dec) arrive stamped with the 1st's start.
+    A book stops pricing a match at the first ball, so a current-pull row whose match the source calls ``Completed`` cannot be that match's: it is the earliest open fixture of the same
+    pair (same women's marker, later start, within ``RESTAMP_DAYS``). Anything uncertain (no open fixture, a multi-day format, a pair that is not exactly one scheduled match) is left alone;
+    the previous file is never touched (closing lines of a match that just finished stay on it). Changed in place; returns one entry per restamped match for the log."""
+    cands = []
+    for f in fixtures:
+        st = parse_ts(f.get("start_utc"))
+        if st and f.get("format") not in ("Test", "FC") and f.get("team_a") and f.get("team_b"):
+            gender = match_gender(f["team_a"], f["team_b"], f.get("series"), f.get("gender"))
+            xa, xb = scoped_sides(f["team_a"], f["team_b"], f.get("series"), gender)
+            cands.append((f, frozenset((side_key(xa), side_key(xb))), st, gender == "female"))
+    if not cands:
+        return []
+    done: dict[tuple, str | None] = {}
+    out: list[dict] = []
+
+    def sides_of(x: dict) -> tuple[str, str]:
+        p = re.split(r"\s+vs\s+", str(x.get("match") or ""), maxsplit=1, flags=re.I)
+        return (p[0].strip(), p[1].strip()) if len(p) == 2 else ("", "")
+
+    def fix(x: dict) -> None:
+        a, b = sides_of(x)
+        st = parse_ts(x.get("start_utc"))
+        if not (a and b and st) or x.get("fmt") in MULTI_DAY or st > now:
+            return
+        comp = x.get("competition")
+        gender = match_gender(a, b, comp, x.get("gender"))
+        key = (a, b, x.get("start_utc"), comp, gender)
+        if key not in done:
+            done[key] = None
+            xa, xb = scoped_sides(*youth_sides(a, b, comp), comp, gender)
+            pair, female = frozenset((side_key(xa), side_key(xb))), gender == "female"
+            same = [(f, s) for f, k, s, w in cands if w == female and same_pair(pair, k)]
+            on = [f for f, s in same if abs(s - st) <= SCHEDULE_START_DELTA]
+            if len(on) == 1 and on[0].get("status") == "Completed":
+                later = sorted(((s, i, f) for i, (f, s) in enumerate(same) if f.get("status") != "Completed" and st < s <= st + RESTAMP_WINDOW), key=lambda t: t[0])
+                if later:
+                    new = later[0][0].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    done[key] = new
+                    out.append({"match": x.get("match"), "from": x.get("start_utc"), "to": new})
+        if done[key]:
+            x["start_utc"] = done[key]
+
+    for rows in (book.values() if isinstance(book, dict) else []):
+        if isinstance(rows, list):
+            for x in rows:
+                if isinstance(x, dict):
+                    fix(x)
+    return out
 
 
 def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list | None = None, active=None) -> dict:
