@@ -5,7 +5,7 @@
  */
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowTopRightOnSquareIcon, CalendarDaysIcon, TvIcon } from "@heroicons/react/24/outline";
+import { ArrowTopRightOnSquareIcon, CalendarDaysIcon, CloudIcon, SunIcon, TvIcon } from "@heroicons/react/24/outline";
 import { FORMATS } from "@cricket/engine/util.js";
 import { namesMatch, teamKey } from "@cricket/engine/live.js";
 import { matchSquads } from "@cricket/engine/preview.js";
@@ -210,22 +210,25 @@ export function MatchPreview({
     const extra = logoRows.map((r) => ({ id: r.id, name: r.name, aliases: [], regions: r.regions || [], url: r.site_url || "" }));
     return broadcastersFor(match?.broadcast, country, extra).map((b: any) => ({ ...b, logo: logo.get(b.id), url: b.url || logoRows.find((r) => r.id === b.id)?.site_url || "" })).filter((b: any) => /^https:\/\//.test(b.url));
   }, [match?.broadcast, country, logoRows]);
-  const weather = [
-    match?.weather?.temp ? formatTemp(match.weather.temp, country) : "",
-    match?.weather?.summary,
-    match?.weather?.wind ? `${formatWind(match.weather.wind, country)} wind` : "",
-  ].filter(Boolean).join(" · ");
+  const w = match?.weather;
+  const temp = w?.temp ? formatTemp(w.temp, country) : "";
+  const WeatherIcon = /rain|shower|storm|drizzle/i.test(w?.summary || "") ? CloudIcon : /cloud|overcast|fog|mist/i.test(w?.summary || "") ? CloudIcon : SunIcon;
+  const weatherTip = [w?.summary, w?.wind ? `${formatWind(w.wind, country)} wind` : "", w?.rain ? `${w.rain} rain` : ""].filter(Boolean).join(" · ");
   const when = useMemo(() => formatKickoff(fx?.start), [fx?.start]);
 
   return (
     <div className="flex min-w-0 flex-col gap-section" aria-label="Match preview">
-      {(!!when || !!channels.length || !!weather) && (
+      {(!!when || !!channels.length || !!temp) && (
         <div className="-mx-gutter flex flex-col divide-y divide-hairline border-y border-hairline text-callout lg:mx-0" aria-label="Match info">
           {when && (
             <div className="flex items-center gap-snug px-gutter py-snug lg:px-0">
               <CalendarDaysIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
               <span className="min-w-0 flex-1">{when}</span>
-              {weather && <span className="shrink-0 text-footnote text-muted-foreground">{weather}</span>}
+              {temp && (
+                <span className="inline-flex shrink-0 items-center gap-hair text-callout tabular-nums text-muted-foreground" title={weatherTip} aria-label={`Weather ${temp}${weatherTip ? `, ${weatherTip}` : ""}`}>
+                  <WeatherIcon className="size-4" aria-hidden />{temp}
+                </span>
+              )}
             </div>
           )}
           {!!channels.length && (

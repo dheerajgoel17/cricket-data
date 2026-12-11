@@ -1268,5 +1268,5 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 ### 2026-12-11 — MatchPreview: local units and 12-hour time
 - **Path:** `site/src/components/app/match-preview.tsx`, `site/packages/engine/units.js`
-- **Change:** kick-off shows on a 12-hour clock in the viewer's time zone; weather temperature is °F (and wind mph) for countries that use them (US and a few others), °C and km/h elsewhere, by the viewer's country.
+- **Change:** kick-off shows on a 12-hour clock in the viewer's time zone; weather is an icon and temperature only (summary, wind and rain in the tooltip), °F (and wind mph) for countries that use them (US and a few others), °C and km/h elsewhere, by the viewer's country.
 - **Callers:** Preview info row only.
