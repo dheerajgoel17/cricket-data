@@ -21,34 +21,6 @@ import { useQ } from "@/components/app/forms";
 import { setTitle } from "@/lib/title";
 void localWhen; void num; void tzName; void TeamBadge;
 
-const TOOLS: [string, string, string, string][] = [["trends", "Player trends", "Players whose recent games clear a line, for any upcoming match.", "Popular"],
-  ["odds", "Price & probability calculator", "Decimal prices, implied probability, margin removal, EV and Kelly stake.", "New"], ["players", "Player stats", "Hit rates over any line with DNP-aware form charts.", ""],
-  ["teams", "Team & venue stats", "Match totals, fancy markets and player grids.", ""], ["pair", "Partnerships", "Who gets out first for any pair of batters.", ""],
-  ["competitions", "Competitions", "Markets, teams and results for every league and series.", ""], ["glossary", "Cricket stats explained", "What every market and rule means.", ""]];
-export function ToolsPage() {
-  setTitle("Free cricket stats tools");
-  return (
-    <div className="flex flex-col gap-stack">
-      <Crumbs items={[["Home", "/"], ["Tools"]]} />
-      <PageTitle sub="Cricket stats and data, completely free: no login, no paywall, no betting.">Free cricket stats tools</PageTitle>
-      <div className="flex flex-wrap gap-hair">{["100% free", "No registration", "Ball-by-ball data"].map((x) => <Badge key={x} variant="secondary" className="rounded-full px-snug py-tight font-copy">{x}</Badge>)}</div>
-      <div className="grid gap-stack [grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]">
-        {TOOLS.map(([r, t, d, b], i) => (
-          <motion.div key={r} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }} whileHover={{ y: -3 }}>
-            <Link to={`/${r}`}>
-              <Card className="h-full gap-hair px-inset py-stack shadow-none transition-colors hover:bg-surface-raised">
-                {b ? <Badge variant="hit" className="w-fit">{b}</Badge> : null}
-                <h3 className="text-title font-label">{t}</h3>
-                <Muted>{d}</Muted>
-                <OddsText>Open →</OddsText>
-              </Card>
-            </Link>
-          </motion.div>))}
-      </div>
-    </div>
-  );
-}
-
 export function OddsPage() {
   setTitle("Price calculator");
   const [v, setV] = useState({ dec: "1.90", opp: "1.90", p: "55", bank: "1000" });
@@ -58,7 +30,7 @@ export function OddsPage() {
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) => setV({ ...v, [k]: e.target.value });
   return (
     <div className="flex flex-col gap-stack">
-      <Crumbs items={[["Home", "/"], ["Tools", "/tools"], ["Price calculator"]]} />
+      <Crumbs items={[["Home", "/"], ["Price calculator"]]} />
       <PageTitle sub="A stats calculator: turn a decimal price into a probability and strip the two-way margin. It does not place a bet.">Price &amp; probability calculator</PageTitle>
       <Card className="flex-row flex-wrap items-end gap-stack p-inset shadow-none">
         <Field label="Decimal price (this side)"><Input type="number" step="0.01" min="1.01" value={v.dec} onChange={set("dec")} className="w-36" /></Field>
@@ -113,7 +85,7 @@ export function GlossaryPage() {
   const list = GLOSS.filter((g) => (c === "All" || g[2] === c) && (l === "All" || g[1] === l) && (!t || (g[0] + g[3]).toLowerCase().includes(t.toLowerCase())));
   return (
     <div className="flex flex-col gap-stack">
-      <Crumbs items={[["Home", "/"], ["Tools", "/tools"], ["Cricket stats explained"]]} />
+      <Crumbs items={[["Home", "/"], ["Cricket stats explained"]]} />
       <PageTitle sub="Every market, rule and number on this site, in plain words.">Cricket stats explained</PageTitle>
       <Card className="flex-row flex-wrap items-center gap-stack p-inset shadow-none">
         <DirectorySearch label="Search stats and rules" value={t} onChange={setT} className="min-w-52 flex-1" />

@@ -29,7 +29,7 @@ const LeaguesPage = page(() => import("@/pages/Leagues"), "LeaguesPage");
 const TipsPage = page(() => import("@/pages/Tips"), "TipsPage");
 const CompetitionsPage = page(() => import("@/pages/Markets"), "CompetitionsPage"), LeaguePage = page(() => import("@/pages/Markets"), "LeaguePage");
 const PropsPage = page(() => import("@/pages/Lists"), "PropsPage"), FancyPage = page(() => import("@/pages/Lists"), "FancyPage"), PairPage = page(() => import("@/pages/Tools"), "PairPage");
-const ToolsPage = page(() => import("@/pages/Simple"), "ToolsPage"), OddsPage = page(() => import("@/pages/Simple"), "OddsPage"), GlossaryPage = page(() => import("@/pages/Simple"), "GlossaryPage");
+const OddsPage = page(() => import("@/pages/Simple"), "OddsPage"), GlossaryPage = page(() => import("@/pages/Simple"), "GlossaryPage");
 const AboutPage = page(() => import("@/pages/Simple"), "AboutPage"), PlayersPage = page(() => import("@/pages/Simple"), "PlayersPage"), TeamsPage = page(() => import("@/pages/Simple"), "TeamsPage");
 const AuthCallbackPage = page(() => import("@/pages/AuthCallback"), "AuthCallbackPage");
 const PrivacyPage = page(() => import("@/pages/Legal"), "PrivacyPage"), TermsPage = page(() => import("@/pages/Legal"), "TermsPage"), DisclaimerPage = page(() => import("@/pages/Legal"), "DisclaimerPage");
@@ -89,7 +89,7 @@ export function App() {
             <Route path="leagues" element={<LeaguesPage />} /><Route path="stats" element={<Navigate to="/leagues" replace />} />
             <Route path="competitions" element={<CompetitionsPage />} />
             <Route path="league/:id" element={<LeaguePage />} />
-            <Route path="tools" element={<ToolsPage />} /><Route path="features" element={<Navigate to="/tools" replace />} />
+            <Route path="tools" element={<Navigate to="/" replace />} /><Route path="features" element={<Navigate to="/" replace />} />
             <Route path="odds" element={<OddsPage />} />
             <Route path="glossary" element={<GlossaryPage />} />
             <Route path="saved" element={<Navigate to="/" replace />} />
