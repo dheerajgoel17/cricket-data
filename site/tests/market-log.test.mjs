@@ -123,3 +123,35 @@ test("a session line suspended for over ten minutes is hidden, and shows again w
   assert.equal(sessionShown(mk("0", "0"), [], T).session, null, "never priced here: hidden");
   assert.equal(sessionShown(null, groups, T), null);
 });
+
+test("a draw-only price move survives SQLite and the graph API, alongside an old packed point", { skip: !sqlite }, async () => {
+  const { marketHandler } = await import("../api/market.js");
+  const { selectionRun } = await import("@cricket/engine/market-series.js");
+  const db = new sqlite.DatabaseSync(":memory:");
+  const ctx = { storage: { sql: { exec: (q, ...p) => { const rows = db.prepare(q).all(...p); return { toArray: () => rows }; } } } };
+  const store = new MarketStore(ctx, {});
+  const t = Date.parse(AT), kickoff = "2026-12-06T07:00:00Z";
+  const sides = ["South Africa Women", "India Women"];
+  const doc = (draw) => live(parseMarkets({ ...SV3, rD: draw }), { fmt: "Test", teams: sides.map((name) => ({ name })) });
+  // A deployment must still be able to read the original 14-field layout (old storage had only the favourite).
+  const sample = marketRows(doc("2.62"), AT)[0];
+  db.prepare("insert into matches (id, key, pair, kickoff, home, away, sig) values (?, ?, ?, ?, ?, ?, ?)").run(1, sample.match_key, sample.pair, Date.parse(kickoff), ...sides, "old-sig");
+  db.prepare("insert into points (match, at, v) values (?, ?, ?)").run(1, t - 10000, JSON.stringify(["SA-W", sides[0], 20, 21, null, null, null, null, null, null, 10, 0, 2.1, 1]));
+  for (const [i, price] of ["2.62", "2.73", "2.73"].entries()) store.save(marketRows(doc(price), new Date(t + i * 10000).toISOString()));
+  const rows = store.read(...sides, kickoff);
+  assert.equal(rows.length, 3, "old, initial three-way board, and draw-only change; no repeat");
+  assert.equal(rows[0].match3, undefined);
+  assert.deepEqual(rows.slice(1).map((r) => r.match3.map((p) => p.back)), [[20, 2.62, 1.74], [20, 2.73, 1.74]]);
+  const prior = process.env.DATA_WRAP_KEY, priorBase = process.env.SUPABASE_URL;
+  try {
+    delete process.env.DATA_WRAP_KEY; delete process.env.SUPABASE_URL;
+    const response = { setHeader() {}, status(code) { this.code = code; return this; }, json(body) { this.body = body; } };
+    await marketHandler(({ a, b, start }) => store.read(a, b, start))({ method: "GET", query: { a: sides[1], b: sides[0], start: kickoff } }, response);
+    assert.equal(response.code, 200);
+    assert.deepEqual(selectionRun(response.body.match, sides.map((name) => ({ name })), "draw"), [{ t, back: 2.62 }, { t: t + 10000, back: 2.73 }]);
+  } finally {
+    if (prior === undefined) delete process.env.DATA_WRAP_KEY; else process.env.DATA_WRAP_KEY = prior;
+    if (priorBase === undefined) delete process.env.SUPABASE_URL; else process.env.SUPABASE_URL = priorBase;
+    db.close();
+  }
+});

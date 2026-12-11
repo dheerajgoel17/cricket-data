@@ -48,6 +48,14 @@ describe("market panel", () => {
     expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, AUS back: AUS 1.80 to 1.75");
     expect(screen.queryByRole("radio")).toBeNull();
   });
+  it("shows recorded draw movement on a finished fixture without a current odds board", () => {
+    const teams = [{ name: "Australia", abbr: "AUS" }, { name: "New Zealand", abbr: "NZ" }];
+    const board = (back: number) => [{ id: "home", ...teams[0], back: 1.8, lay: 1.9 }, { id: "draw", name: "Draw", abbr: "DRAW", back, lay: back + .05 }, { id: "away", ...teams[1], back: 6, lay: 6.2 }];
+    render(<OddsGraph fmt="Test" teams={[]} fallback={["Australia", "New Zealand"]}
+      points={[{ t: 1, back: 1.8, lay: 1.9, fav: "Australia", match3: board(2.62) }, { t: 2, back: 1.8, lay: 1.9, fav: "Australia", match3: board(2.73) }]} />);
+    fireEvent.click(screen.getByRole("radio", { name: "DRAW" }));
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("Match odds movement, DRAW back: DRAW 2.62 to 2.73");
+  });
   it("shows the latest as the big figure and the touched moment's price while pointing", () => {
     const { container } = render(<MoveChart title="NAM · back odds" label="x" series={[{ id: "b", label: "NAM", tone: "back", points: [{ t: 0, y: 1.5 }, { t: 100, y: 1.4 }] }]} />);
     const big = () => container.querySelector(".text-display") as HTMLElement;

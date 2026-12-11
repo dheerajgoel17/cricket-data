@@ -5,7 +5,7 @@ import { ChartBarIcon, ChevronDownIcon, TableCellsIcon } from "@heroicons/react/
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
-import { favIndex as favIndexOf, favRun, fmtOdds, selectionRun, sessionShown, sideSeries, withNow } from "@cricket/engine/market-series.js";
+import { favIndex as favIndexOf, favRun, fmtOdds, selectionBoard, selectionRun, sessionShown, sideSeries, withNow } from "@cricket/engine/market-series.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 import { heldAt } from "@cricket/engine/smooth-line.js";
 import { Badge } from "@/components/ui/badge";
@@ -135,32 +135,34 @@ export function OddsStrip({ markets, className }: { markets: any; className?: st
 /**
  * The match odds as a step graph of back odds with a switch: side A, side B or both. The source gives one side's pair (the favourite's); the other side's back is worked out from the favourite's lay
  * (turned over, `sideSeries`). When the favourite cannot be told from the two sides the graph is the favourite's back as read. A Test or first-class match can be drawn, so
- * nothing is worked out there: with a live `match3` board the switch is home / Draw / away (`selectionRun` — only stretches when that selection was the logged favourite); otherwise the current favourite alone (`favRun`).
+ * nothing is worked out there: the home / Draw / away controls use the quoted price for each lane when a live or saved board exists.
  */
 export function OddsGraph({ points, teams, fallback, fmt, match3 }: { points: any[]; teams: any[]; fallback: [string, string]; fmt?: string; match3?: any[] | null }) {
-  const sides = useMemo(() => sideSeries(points, teams, fmt), [points, teams, fmt]);
+  const three = useMemo(() => selectionBoard(points, match3), [points, match3]);
+  const sides = useMemo(() => three ? null : sideSeries(points, teams, fmt), [points, teams, fmt, three]);
   const names: [string, string] = [teams[0]?.abbr || teams[0]?.name || fallback[0], teams[1]?.abbr || teams[1]?.name || fallback[1]];
   const [pick, setPick] = useState("");
-  const three = Array.isArray(match3) && match3.length === 3 ? match3 : null;
-  if (!sides && isMultiDay(fmt) && three) {
+  if (three) {
     const tabs: [string, string][] = [
       ["home", three[0].abbr || names[0]],
       ["draw", three[1].abbr || "DRAW"],
       ["away", three[2].abbr || names[1]],
     ];
+    const boardTeams = [three[0], three[2]];
+    const selectionTeams = boardTeams.every((team) => team.name || team.abbr) ? boardTeams : teams;
     const lastFav = [...points].reverse().map((p) => p.fav).find(Boolean);
-    const favTab = /^draw$/i.test(String(lastFav || "").trim()) ? "draw" : favIndexOf(lastFav, teams) === 1 ? "away" : "home";
+    const favTab = /^draw$/i.test(String(lastFav || "").trim()) ? "draw" : favIndexOf(lastFav, selectionTeams) === 1 ? "away" : "home";
     const view = tabs.some(([id]) => id === pick) ? pick : favTab;
     const sel = view === "draw" ? "draw" as const : view === "away" ? 1 : 0;
-    const run = selectionRun(points, teams, sel);
-    const live = three.find((r: any) => r.id === view) || three[0];
+    const run = selectionRun(points, selectionTeams, sel);
+    const live = match3?.find((r: any) => r.id === view);
     const tNow = Math.max(Date.now(), run.at(-1)?.t || 0);
     const pts = [...run.map((p: { t: number; back: number }) => ({ t: p.t, y: p.back }))];
     if (live?.back != null && (pts.length === 0 || pts.at(-1)!.y !== live.back)) pts.push({ t: tNow, y: live.back });
     const label = tabs.find(([id]) => id === view)?.[1] || "Favourite";
     return (
       <MoveChart title={`${label} · back odds`} label={`Match odds movement, ${label} back`}
-        series={[{ id: "back", label, tone: "back", points: pts.length ? pts : [{ t: tNow, y: live?.back ?? 0 }] }]}
+        series={[{ id: "back", label, tone: "back", points: pts }]}
         controls={<PillGroup chips label="Selection" items={tabs} value={view} onChange={setPick} layoutId="market-odds-3way" />} />
     );
   }
