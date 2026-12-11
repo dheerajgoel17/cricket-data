@@ -46,11 +46,11 @@ export async function run({ base, key, get = fetch, now = Date.now(), names = nu
   for (const b of BROADCASTERS) if (!rows.has(b.id)) seed.push({ id: b.id, name: b.name, regions: b.regions, site_url: b.url });
   for (const n of names ?? (await sheetNames())) {
     const id = broadcasterId(n);
-    if (id && !rows.has(id) && !findBroadcaster(n) && !seed.some((s) => s.id === id)) seed.push({ id, name: n, regions: [] });
+    if (id && !rows.has(id) && !findBroadcaster(n) && !seed.some((s) => s.id === id)) seed.push({ id, name: n, regions: [], site_url: null });
   }
   if (seed.length) {
     const r = await rest("broadcaster_logos?on_conflict=id", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify(seed) });
-    if (!r.ok) throw new Error(`seed failed ${r.status}`);
+    if (!r.ok) throw new Error(`seed failed ${r.status} ${(await r.text()).slice(0, 200)}`); // every row of one batch must carry the same keys
     for (const s of seed) rows.set(s.id, { ...s, status: "pending", attempts: 0, next_retry_at: new Date(now).toISOString() });
   }
   const iso = new Date(now).toISOString();
