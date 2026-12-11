@@ -1,0 +1,42 @@
+name: Broadcaster logos
+
+# Finds a verified external logo URL for each broadcaster (open channel list, tv-logos through its CDN, the free logo CDN, the broadcaster's own site icon, then the brand-asset CDN as a last resort)
+# and stores it in the Supabase table broadcaster_logos. New channel names on the match sheets are added automatically; unresolved ones are retried with backoff.
+# No logo file is saved in the repository. Presentation only.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+env:
+  LIVE_SOURCE_BASE: ${{ secrets.LIVE_SOURCE_BASE }}
+  SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+  SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  BRANDFETCH_CLIENT_ID: ${{ vars.BRANDFETCH_CLIENT_ID }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: broadcaster-logos
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            site/package.json
+            site/packages/engine
+            site/api
+            site/scripts
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Resolve
+        run: cd site && node scripts/resolve-broadcaster-logos.mjs

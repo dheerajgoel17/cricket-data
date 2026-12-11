@@ -50,7 +50,7 @@ export function FormGames({ games, store, className }: { games: any[]; store: an
   return (
     <ul className={className}>
       {[...games].reverse().map((g) => (
-        <li key={g.m} className="flex items-center gap-snug border-t border-hairline px-inset py-snug">
+        <li key={g.m} className="flex items-center gap-snug border-t border-hairline px-gutter py-snug lg:px-0">
           <span className={cn("grid size-7 shrink-0 place-items-center rounded-md text-footnote font-emphasis", CHIP[g.result])}>{g.result}</span>
           <div className="min-w-0 flex-1">
             <div className="truncate text-callout font-label">vs <Link to={`/team/${g.opp}`} className="hover:underline">{store.teamName(g.opp)}</Link></div>

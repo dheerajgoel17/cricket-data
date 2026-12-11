@@ -13,7 +13,8 @@ export const OTHER_LIVE_TTL_MS = 20e3; // a live match nobody priced is shown to
 const STALE_LIVE_MS = 5 * 60e3; // a live card that could not be read this round is shown from the last good read for up to this long, marked `stale`
 const LIVE_BOOK_START_MS = 90 * 60e3;
 /** Page reads are paced so a day with 25 live and 30+ upcoming neither floods the source nor passes a runtime's subrequest limit. Every match is still read: live ones each round, the rest oldest-read first. */
-export const READ_BUDGET = 60; // matches read per snapshot (up to 3 page fetches each); live ones always, the others fill what is left and roll to the next roundexport const PAGE_KEEP_MS = 15e3; // with the polled record read first, a live match's two pages are read again this often
+export const READ_BUDGET = 60; // matches read per snapshot (up to 3 page fetches each); live ones always, the others fill what is left and roll to the next round
+export const PAGE_KEEP_MS = 15e3; // with the polled record read first, a live match's two pages are read again this often
 export const POLL_BUDGET = 12; // live matches read from the polled record per snapshot, priced ones first; a match costs up to four fetches that round, and a runtime limits them
 export const POOL = 8; // page reads in flight at once
 export const PAGE_MS = 3000; // one page read; a slower one counts as failed and the last good read is kept

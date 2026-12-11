@@ -3,7 +3,7 @@
  * Fixture Preview (Crex-style prep): venue/meta, team form + last games, source H2H,
  * tabbed squads with faces, press cards with thumbnails. No tipster analysis.
  */
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -13,9 +13,15 @@ import { teamForm } from "@cricket/engine/form.js";
 import { useData } from "@/lib/data";
 import { shortDate } from "@/lib/format";
 import { track } from "@/lib/analytics";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { TeamBadge, PlayerFace } from "./badges";
 import { FormChips, FormGames } from "./recent-form";
+import { broadcastersFor } from "@cricket/engine/broadcasters.js";
+import { useCountry } from "@/lib/useCountry";
+import { useBroadcasterLogos } from "@/lib/useBroadcasterLogos";
+import { BroadcasterBadge } from "./broadcaster-badge";
 import { PillGroup } from "./pill-group";
 import { RowsSkeleton } from "./skeletons";
 import { EmptyState } from "./empty-state";
@@ -63,21 +69,24 @@ function SheetH2h({ rows, aName, bName }: { rows: any[]; aName: string; bName: s
   const a = rows.find((r) => r.key === teamKey(aName) || teamKey(r.team) === teamKey(aName));
   const b = rows.find((r) => r.key === teamKey(bName) || teamKey(r.team) === teamKey(bName));
   if (!a && !b) return null;
-  const aw = a?.wins ?? 0, bw = b?.wins ?? 0;
+  const aw = a?.wins ?? 0, bw = b?.wins ?? 0, tot = aw + bw;
   return (
-    <div className="flex items-center justify-center gap-stack rounded-xl bg-card px-inset py-stack ring-1 ring-inset ring-hairline" aria-label="Head to head">
-      <div className="flex min-w-0 flex-1 flex-col items-end gap-tight text-right">
+    <div className="flex flex-col gap-snug" aria-label="Head to head">
+      <div className="flex items-center gap-snug">
         <TeamBadge name={aName} size="sm" />
-        <span className="truncate text-callout font-medium">{aName}</span>
-      </div>
-      <div className="shrink-0 text-center">
-        <div className="font-condensed text-title tabular-nums text-foreground">{aw} – {bw}</div>
-        <div className="text-footnote text-muted-foreground">Last meetings</div>
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-tight">
+        <span className="min-w-0 flex-1 truncate text-callout font-label">{aName}</span>
+        <span className="num-cond text-metric tabular-nums">{aw}</span>
+        <span className="text-footnote text-muted-foreground">–</span>
+        <span className="num-cond text-metric tabular-nums">{bw}</span>
+        <span className="min-w-0 flex-1 truncate text-right text-callout font-label">{bName}</span>
         <TeamBadge name={bName} size="sm" />
-        <span className="truncate text-callout font-medium">{bName}</span>
       </div>
+      {tot > 0 && (
+        <div className="flex h-1.5 gap-hair overflow-hidden rounded-full bg-muted" role="img" aria-label={`${aName} ${aw} wins, ${bName} ${bw} wins`}>
+          <span className="bg-primary" style={{ width: `${(aw / tot) * 100}%` }} />
+          <span className="bg-muted-foreground/60" style={{ width: `${(bw / tot) * 100}%` }} />
+        </div>
+      )}
     </div>
   );
 }
@@ -92,23 +101,36 @@ function SquadList({ live, store }: { live?: any; store: any }) {
   }
   return (
     <>
-      <ol className="divide-y divide-hairline rounded-xl bg-card ring-1 ring-inset ring-hairline">
+      <ol className="-mx-gutter lg:mx-0">
         {rows.map((p: any, i: number) => {
           const idx = findPlayerIdx(store, p.name);
           return (
-            <li key={`${p.id || p.name}-${i}`} className="flex min-w-0 items-center gap-snug px-inset py-snug">
-              <span className="w-5 shrink-0 text-footnote tabular-nums text-muted-foreground">{i + 1}</span>
-              <PlayerFace idx={idx} size="sm" />
-              <span className="min-w-0 flex-1 truncate text-body font-medium">{p.name || "–"}</span>
-              {p.role && <span className="shrink-0 text-footnote text-muted-foreground">{ROLE_LABEL[p.role] || p.role}</span>}
+            <li key={`${p.id || p.name}-${i}`} className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+3.5rem)] after:right-0 after:h-px after:bg-hairline last:after:hidden">
+              <Item size="sm" className="rounded-none border-0 px-gutter py-snug lg:px-0">
+                <ItemMedia><PlayerFace idx={idx} size="md" /></ItemMedia>
+                <ItemContent className="min-w-0 gap-hair">
+                  <ItemTitle className="max-w-full"><span className="truncate">{p.name || "–"}</span></ItemTitle>
+                  {p.role ? <ItemDescription className="truncate text-footnote">{ROLE_LABEL[p.role] || p.role}</ItemDescription> : null}
+                </ItemContent>
+              </Item>
             </li>
           );
         })}
       </ol>
-      {named && (
-        <p className="text-footnote text-muted-foreground">Announced match squad — not the final XI until confirmed. Does not dim props.</p>
-      )}
+      {named && <Muted className="text-footnote">Announced match squad, not the final XI until confirmed. Does not dim props.</Muted>}
     </>
+  );
+}
+
+function Section({ title, aside, children, label }: { title: string; aside?: ReactNode; children: ReactNode; label?: string }) {
+  return (
+    <section className="flex min-w-0 flex-col gap-snug" aria-label={label || title}>
+      <div className="flex min-w-0 items-center gap-snug">
+        <h2 className="label-cap min-w-0 flex-1 text-footnote text-muted-foreground">{title}</h2>
+        {aside}
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -180,70 +202,65 @@ export function MatchPreview({
     ? "Confirmed XI"
     : squadCount ? `Squad · ${squadCount}` : "Not listed yet";
 
-  const metaBits = [
-    fx?.venue,
-    match?.broadcast,
-    match?.weather?.summary && match?.weather?.temp
-      ? `${match.weather.temp} · ${match.weather.summary}`
-      : match?.weather?.summary || match?.weather?.temp || "",
-  ].filter(Boolean);
+  const country = useCountry();
+  const logoRows = useBroadcasterLogos();
+  const channels: any[] = useMemo(() => {
+    const logo = new Map(logoRows.map((r) => [r.id, r.logo_url]));
+    const extra = logoRows.map((r) => ({ id: r.id, name: r.name, aliases: [], regions: r.regions || [], url: r.site_url || "" }));
+    return broadcastersFor(match?.broadcast, country, extra).map((b: any) => ({ ...b, logo: logo.get(b.id), url: b.url || logoRows.find((r) => r.id === b.id)?.site_url || "" })).filter((b: any) => /^https:\/\//.test(b.url));
+  }, [match?.broadcast, country, logoRows]);
+  const weather = match?.weather?.summary && match?.weather?.temp
+    ? `${match.weather.temp} · ${match.weather.summary}`
+    : match?.weather?.summary || match?.weather?.temp || "";
 
   return (
     <div className="flex min-w-0 flex-col gap-section" aria-label="Match preview">
-      {!!metaBits.length && (
-        <p className="text-footnote text-muted-foreground">{metaBits.join(" · ")}</p>
+      {(!!channels.length || !!weather) && (
+        <div className="flex min-w-0 flex-wrap items-center gap-snug text-footnote text-muted-foreground">
+          {!!channels.length && <span className="label-cap">Watch</span>}
+          {channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}
+          {weather && <span className="ml-auto">{weather}</span>}
+        </div>
       )}
 
       {forms.some((f) => f.results.length || f.games.length) && (
-        <section className="flex flex-col gap-snug">
-          <h2 className="text-body font-semibold">Team form</h2>
-          <div className="flex flex-col gap-stack lg:grid lg:grid-cols-2 lg:gap-gutter">
+        <Section title="Team form">
+          <Accordion type="multiple" className="-mx-gutter border-y border-hairline lg:mx-0">
             {forms.map(({ name, idx, results, games }) => (
-              <div key={idx} className="min-w-0">
-                <div className="flex items-center gap-snug rounded-xl bg-card px-inset py-snug ring-1 ring-inset ring-hairline">
-                  <TeamBadge name={name} size="sm" />
-                  <span className="min-w-0 flex-1 truncate text-callout font-medium">{name}</span>
-                  {results.length ? <FormChips results={results} /> : <span className="text-callout text-muted-foreground">No {fmt} results</span>}
-                </div>
-                {!!games.length && (
-                  <FormGames games={games} store={store} className="mt-snug overflow-hidden rounded-xl bg-card ring-1 ring-inset ring-hairline" />
-                )}
-              </div>
+              <AccordionItem key={idx} value={String(idx)} className="border-hairline">
+                <AccordionTrigger disabled={!games.length} className="min-h-row gap-snug rounded-none px-gutter py-snug hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:px-0 [&>svg]:motion-reduce:transition-none">
+                  <span className="flex min-w-0 flex-1 items-center gap-snug">
+                    <TeamBadge name={name} size="sm" />
+                    <span className="min-w-0 flex-1 truncate text-callout font-label">{name}</span>
+                    {results.length ? <FormChips compact results={results} /> : <span className="text-callout text-muted-foreground">No {fmt} results</span>}
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-0">
+                  <FormGames games={games} store={store} />
+                </AccordionContent>
+              </AccordionItem>
             ))}
-          </div>
-        </section>
+          </Accordion>
+        </Section>
       )}
 
       {known.length === 2 && !!sheetH2h.length && (
-        <section className="flex flex-col gap-snug">
-          <h2 className="text-body font-semibold">Head to head</h2>
+        <Section title="Head to head">
           <SheetH2h rows={sheetH2h} aName={known[0][0]} bName={known[1][0]} />
-        </section>
+        </Section>
       )}
 
       {known.length > 0 && (
-        <section className="flex flex-col gap-snug">
-          <div className="flex min-w-0 items-center gap-snug">
-            <h2 className="min-w-0 flex-1 text-body font-semibold">Squads</h2>
-            <Badge variant="outline" className="shrink-0 px-snug py-hair text-caption font-medium">{squadBadge}</Badge>
-          </div>
+        <Section title="Squads" aside={<Badge variant="outline" className="shrink-0 text-caption">{squadBadge}</Badge>}>
           {known.length > 1 && (
-            <PillGroup
-              chips
-              layoutId="fx-preview-squad"
-              label="Squad side"
-              value={activeSquadName}
-              onChange={setSquadSide}
-              items={known.map(([name]) => [name, name] as [string, string])}
-            />
+            <PillGroup chips layoutId="fx-preview-squad" label="Squad side" value={activeSquadName} onChange={setSquadSide} items={known.map(([name]) => [name, name] as [string, string])} />
           )}
           <SquadList live={activeSquad} store={store} />
-        </section>
+        </Section>
       )}
 
-      <section className="flex flex-col gap-snug" aria-label="Press">
-        <h2 className="text-body font-semibold">Press</h2>
-        <p className="text-footnote text-muted-foreground">Headlines and soft tags — not verified availability.</p>
+      <Section title="Press">
+        <Muted className="text-footnote">Headlines and soft tags, not verified availability.</Muted>
         {news.isLoading ? <RowsSkeleton /> : offline ? (
           <EmptyState compact title="News search is off" body="Set NEWS_SEARCH_URL and/or NEWS_RSS_URL on the server." />
         ) : !allItems.length ? (
@@ -251,52 +268,33 @@ export function MatchPreview({
         ) : (
           <>
             {kindTabs.length > 1 && (
-              <PillGroup
-                chips
-                layoutId="fx-preview-press"
-                label="Press kind"
-                value={kindTabs.some(([k]) => k === pressKind) ? pressKind : "all"}
-                onChange={setPressKind}
-                items={kindTabs}
-              />
+              <PillGroup chips layoutId="fx-preview-press" label="Press kind" value={kindTabs.some(([k]) => k === pressKind) ? pressKind : "all"} onChange={setPressKind} items={kindTabs} />
             )}
-            <ul className="flex flex-col gap-snug">
+            <ul className="-mx-gutter lg:mx-0">
               {pressItems.map((it: any) => (
-                <li key={it.url}>
-                  <a
-                    href={it.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => track("preview_news_click", { kind: it.kind || "", softTag: it.softTag || "" })}
-                    className="flex min-w-0 items-stretch gap-snug overflow-hidden rounded-xl bg-card ring-1 ring-inset ring-hairline outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {it.image ? (
-                      <img
-                        src={it.image}
-                        alt=""
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className="h-20 w-24 shrink-0 object-cover bg-muted"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
-                      />
-                    ) : null}
-                    <div className="flex min-w-0 flex-1 items-start gap-snug px-inset py-snug">
-                      <div className="min-w-0 flex-1">
-                        <div className="text-callout font-medium text-foreground">{it.title}</div>
-                        {it.published && <div className="text-footnote text-muted-foreground">{newsWhen(it.published)}</div>}
-                      </div>
-                      {it.softTag && SOFT[it.softTag] && (
-                        <Badge variant="outline" className="shrink-0 px-snug py-hair text-caption font-medium text-amber border-amber/40">{SOFT[it.softTag]}</Badge>
-                      )}
-                      <ArrowTopRightOnSquareIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
-                    </div>
-                  </a>
+                <li key={it.url} className="relative after:absolute after:bottom-0 after:left-gutter after:right-0 after:h-px after:bg-hairline last:after:hidden lg:after:left-0">
+                  <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-card lg:px-0">
+                    <a href={it.url} target="_blank" rel="noopener noreferrer" onClick={() => track("preview_news_click", { kind: it.kind || "", softTag: it.softTag || "" })}>
+                      <ItemContent className="min-w-0 gap-hair">
+                        <ItemTitle className="line-clamp-2 max-w-full">{it.title}</ItemTitle>
+                        <ItemDescription className="flex items-center gap-tight text-footnote">
+                          {it.published && <span>{newsWhen(it.published)}</span>}
+                          {it.softTag && SOFT[it.softTag] && <Badge variant="outline" className="text-caption text-amber border-amber/40">{SOFT[it.softTag]}</Badge>}
+                        </ItemDescription>
+                      </ItemContent>
+                      {it.image ? (
+                        <ItemMedia variant="image" className="size-14 shrink-0 rounded-md">
+                          <img src={it.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="size-full object-cover" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
+                        </ItemMedia>
+                      ) : <ArrowTopRightOnSquareIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />}
+                    </a>
+                  </Item>
                 </li>
               ))}
             </ul>
           </>
         )}
-      </section>
+      </Section>
     </div>
   );
 }

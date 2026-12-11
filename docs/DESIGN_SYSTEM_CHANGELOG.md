@@ -15,6 +15,16 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-11 — BroadcasterBadge; Preview drops the ground
+- **Path:** `site/src/components/app/broadcaster-badge.tsx`, `match-preview.tsx`, `site/packages/engine/broadcasters.js` + `broadcaster-logos.js`, `site/api/broadcaster-logos.js`, DesignSystem MatchPreview stage
+- **Change:** New `BroadcasterBadge`: the broadcaster's logo (a verified external URL, never a file in the repo) linking to its own page, else a name chip (the `BookBadge` fallback). Which ones render: `broadcastersFor` (source channel text -> known rights-holders available in the viewer's country from `/api/geo`; unknown country shows all known, unknown channel names are dropped). The logo URLs live in the Supabase table `broadcaster_logos`, filled by the `Broadcaster logos` workflow (open channel list, tv-logos via its CDN, free logo CDN, the site's own icon, then the brand-asset CDN by domain as a last resort when `BRANDFETCH_CLIENT_ID` is set; name AND country must agree; PNGs must be transparent) and read through `/api/broadcaster-logos`. Preview's meta line is "Watch" + badges + weather; the venue is gone (the Ground tab has it).
+- **Callers:** fixture Preview.
+
+### 2026-12-11 — MatchPreview: align to site standards
+- **Path:** `site/src/components/app/match-preview.tsx`, `recent-form.tsx` (`FormGames` keeps gutter padding), DesignSystem MatchPreview stage
+- **Change:** Dropped the stacked bordered cards. Sections use `label-cap` heads over edge-bleed hairline rows (`-mx-gutter lg:mx-0`); form reuses the Form-tab team head + `FormGames`; H2H is a plain row with a win bar; squads and press use `Item` rows (`PlayerFace` md, `font-label` names) like `Squad`.
+- **Callers:** fixture Preview; `/design-system` MatchPreview stage.
+
 ### 2026-12-11 — MatchPreview: Crex prep + Form tab removed
 - **Path:** `site/src/components/app/match-preview.tsx`, `site/pages/Fixtures.tsx`, `site/packages/engine/match-news.js`, DesignSystem MatchPreview stage
 - **Change:** Preview is Crex-style prep: meta → form chips + last-game rows → H2H scoreboard → PillGroup squad tabs with `PlayerFace` → press cards with thumbnails (`image` from RSS/CSE/DOC). Fixture **Form** tab removed (`?tab=form` → preview). News parsers expose `safeImageUrl` / `rssItemImage`.
