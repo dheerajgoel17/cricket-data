@@ -41,7 +41,7 @@ export function LiveForm({ onValues, children, className, delay = 350 }: { onVal
   const fire = useCallback(() => { if (ref.current) { const fd = new FormData(ref.current); onValues(Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v)]))); } }, [onValues]);
   useEffect(() => () => clearTimeout(t.current), []);
   return (
-    <form ref={ref} className={cn("flex flex-wrap items-end gap-stack rounded-lg border border-hairline bg-card p-inset", className)} onSubmit={(e: FormEvent) => { e.preventDefault(); fire(); }}
+    <form ref={ref} className={cn("grid grid-cols-2 items-end gap-snug sm:flex sm:flex-wrap sm:gap-stack [&_input]:w-full [&_select]:w-full sm:[&_input]:w-auto sm:[&_select]:w-auto", className)} onSubmit={(e: FormEvent) => { e.preventDefault(); fire(); }}
       onChange={(e) => { const el = e.target as HTMLElement; if (el.matches("select, input[type=checkbox], input[type=date]")) fire(); }}
       onInput={(e) => { const el = e.target as HTMLElement; if (el.matches("input[type=number], input[type=search], input[type=text]")) { clearTimeout(t.current); t.current = setTimeout(fire, delay); } }}>
       {children}

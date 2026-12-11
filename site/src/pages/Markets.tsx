@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useState } from "react";
+import { FilterButton } from "@/components/app/chip";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
@@ -22,7 +23,7 @@ import { PillGroup } from "@/components/app/pill-group";
 import { Squad } from "@/components/app/squad";
 import { LeagueBadge, TeamBadge } from "@/components/app/badges";
 import { StarButton } from "@/components/app/star";
-import { Crumbs, DataTable, Muted, OddsText, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
+import { Crumbs, DataTable, Section, Muted, OddsText, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
 import { PlayerName } from "@/components/app/player-name";
 import { EmptyState } from "@/components/app/empty-state";
 import { ResultView } from "@/components/app/result";
@@ -125,6 +126,7 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
   const isTeam = kind === "team";
   useHeaderFlush(isTeam);
   const [q, setQ] = useQ();
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const label = isTeam ? store.teamName(idx) : store.venueName(idx);
   const valid = Number.isInteger(idx) && idx >= 0 && idx < (isTeam ? store.teams.length : store.venues.length);
   const teamFormats = useMemo(() => {
@@ -161,16 +163,17 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
   if (!valid) {
     return <EmptyState title={`Unknown ${kind}`} body={`That ${kind} is not in the data.`} />;
   }
+  const activeFilters = ["opp", "vt", "market", "line", "since", "until", "last"].filter((k) => q[k]).length;
   const form = (
-    <LiveForm onValues={(v) => setQ({ ...v })}>
+    <LiveForm className={filtersOpen ? undefined : "hidden"} onValues={(v) => setQ({ ...v })}>
       {!isTeam && <Field label="Format"><NativeSelect name="fmt" options={FORMATS.map((f: string) => [f, f])} defaultValue={fmtName} /></Field>}
-      {isTeam && <Field label="Opposition"><Input name="opp" list="dl-teams" defaultValue={q.opp} className="w-40" /></Field>}
+      {isTeam && <Field label="Opposition"><Input name="opp" list="dl-teams" defaultValue={q.opp} /></Field>}
       {isTeam && <Field label="Home/away"><NativeSelect name="vt" options={HOME_AWAY} defaultValue={q.vt} /></Field>}
       <Field label="Market"><NativeSelect name="market" options={MARKETS} defaultValue={q.market} /></Field>
-      <Field label="Line"><Input name="line" type="number" step="0.5" defaultValue={q.line} className="w-24" /></Field>
+      <Field label="Line"><Input name="line" type="number" step="0.5" defaultValue={q.line} /></Field>
       <Field label="From"><Input name="since" type="date" defaultValue={q.since} /></Field>
       <Field label="To"><Input name="until" type="date" defaultValue={q.until} /></Field>
-      <Field label="Last N"><Input name="last" type="number" min="1" defaultValue={q.last} className="w-20" /></Field>
+      <Field label="Last N"><Input name="last" type="number" min="1" defaultValue={q.last} /></Field>
     </LiveForm>);
   const tabs: [string, string][] = isTeam ? [["squad", "Squad"], ["markets", "Markets"], ["top", "Top batter"]] : [["markets", "Markets"], ["top", "Top batter"]];
   return (
@@ -193,17 +196,16 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
           </div>
         )}
         {isTeam && <TabsContent value="squad" className="flex flex-col gap-stack"><Squad teamIdx={idx} fmt={fmtName} /></TabsContent>}
-        <TabsContent value="markets" className="flex flex-col gap-stack">{form}{isTeam && <Muted>Team markets use matches where the team batted first.</Muted>}{res.data ? <ResultView r={res.data} /> : <ListSkeleton rows={4} />}</TabsContent>
+        <TabsContent value="markets" className="flex flex-col gap-stack"><div className="flex justify-end"><FilterButton label={filtersOpen ? "Hide" : "Filters"} count={activeFilters} onClick={() => setFiltersOpen((o) => !o)} /></div>{form}{res.data ? <ResultView r={res.data} /> : <ListSkeleton rows={4} />}</TabsContent>
         <TabsContent value="top" className="flex flex-col gap-stack">
           {top.data ? (isTeam ? <TeamBattingLeaders result={top.data} format={fmtName} /> : <ResultView r={top.data} />)
             : top.isError ? <EmptyState title="Could not load batting leaders" body="Try another format or reload the page." /> : <ListSkeleton rows={4} />}
         </TabsContent>
       </PillTabs>
       {nextFx && (
-        <section className="flex flex-col gap-snug" aria-labelledby="market-next-match">
-          <h2 id="market-next-match" className="text-title font-emphasis">Next match</h2>
+        <Section title="Next match">
           <div className="w-full max-w-(--fixture-card)"><FixtureCard f={nextFx} /></div>
-        </section>
+        </Section>
       )}
       {!isTeam && <Card className="gap-hair px-inset py-stack shadow-none">
         <h3 className="text-title font-label">About {label}</h3>

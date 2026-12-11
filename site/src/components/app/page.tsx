@@ -1,6 +1,7 @@
 import { Fragment, type HTMLAttributes, type ReactNode } from "react";
 import { usePageWashColor, useScrolled } from "@/lib/header-slot";
 import { Link } from "react-router-dom";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -198,5 +199,28 @@ export function Section({ title, aside, children, label, className }: { title: R
       </div>
       {children}
     </section>
+  );
+}
+
+
+/** Directory rows (teams, venues, players): edge-to-edge hairline list, crest / face, name, one quiet line, count and chevron. One list shape for every "pick one" page. */
+export function DirectoryList({ rows, label }: { rows: { key: string | number; to: string; media?: ReactNode; title: string; sub?: ReactNode; end?: ReactNode }[]; label: string }) {
+  return (
+    <ul aria-label={label} className="-mx-gutter border-y border-hairline lg:mx-0 lg:overflow-hidden lg:rounded-2xl lg:border">
+      {rows.map((r) => (
+        <li key={r.key} className="border-t border-hairline first:border-t-0">
+          <Item asChild size="sm" className="min-h-row rounded-none border-0 px-gutter py-snug transition-colors hover:bg-accent/40 active:bg-accent lg:px-snug">
+            <Link to={r.to}>
+              {r.media ? <ItemMedia>{r.media}</ItemMedia> : null}
+              <ItemContent className="min-w-0 gap-hair">
+                <ItemTitle className="max-w-full text-body font-label leading-snug"><span className="truncate">{r.title}</span></ItemTitle>
+                {r.sub ? <ItemDescription className="truncate text-callout text-muted-foreground">{r.sub}</ItemDescription> : null}
+              </ItemContent>
+              <ItemActions className="gap-tight text-footnote tabular-nums text-muted-foreground">{r.end}<ChevronRightIcon className="size-4" aria-hidden /></ItemActions>
+            </Link>
+          </Item>
+        </li>
+      ))}
+    </ul>
   );
 }
