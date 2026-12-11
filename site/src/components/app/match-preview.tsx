@@ -244,7 +244,7 @@ export function MatchPreview({
           href={channels[0].url}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          onClick={() => track("preview_broadcaster_click", { broadcaster: channels[0].id, card: true })}
+          onClick={() => track("preview_broadcaster_click", { broadcaster: channels[0].id, card: "watch" })}
           className="flex min-w-0 items-center gap-snug rounded-xl bg-card px-inset py-stack ring-1 ring-inset ring-hairline outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
         >
           <PlayCircleIcon className="size-9 shrink-0 text-primary" aria-hidden />
