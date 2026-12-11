@@ -79,7 +79,7 @@ export function pickFromTvLogos(entry, paths = []) {
 export const logoApiUrl = (domain) => `${LOGOAPI}dark/${domain}.svg?fallback=404`;
 
 /** 5. The brand-asset CDN's logo API by domain: dark-theme PNG (alpha checked), 404 instead of a placeholder. `clientId` is the public key the CDN asks for (env BRANDFETCH_CLIENT_ID, never in a tracked file). */
-export const brandfetchUrl = (domain, clientId) => `${BRANDFETCH}${domain}/w/400/theme/dark/fallback/404/logo.png?c=${encodeURIComponent(clientId)}`;
+export const brandfetchUrl = (domain, clientId, ext = "png") => `${BRANDFETCH}${domain}/w/400/theme/dark/fallback/404/logo.${ext}?c=${encodeURIComponent(clientId)}`;
 
 /** 4. The best icon a page names: SVG first, then the largest apple-touch / sized icon. `html` is the page, `base` its URL. */
 export function iconFromHtml(html, base) {
@@ -142,7 +142,9 @@ export async function resolveBroadcaster(entry, ctx) {
       hit = icon ? await okTransparent({ url: icon, source: "favicon", country: null }) : null;
     } catch { /* unreachable site: no icon */ }
   }
-  if (!hit && dom && ctx.brandfetchId) hit = await okTransparent({ url: brandfetchUrl(dom, ctx.brandfetchId), source: "brandfetch", country: null });
+  if (!hit && dom && ctx.brandfetchId) for (const ext of ["png", "svg"]) { // an opaque PNG is refused; the vector of the same logo is transparent
+    hit = hit || await okTransparent({ url: brandfetchUrl(dom, ctx.brandfetchId, ext), source: "brandfetch", country: null });
+  }
   return hit
     ? { status: "resolved", logo_url: hit.url, logo_source: hit.source, logo_country: hit.country || null, ...(hit.site && !entry.url ? { site_url: hit.site } : {}) }
     : { status: "unresolved" };

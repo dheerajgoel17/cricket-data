@@ -18,7 +18,7 @@ import { media } from "./cards.js";
 export { Cards } from "./cards.js";
 export { MarketStore } from "./market-store.js";
 
-const ttl = new Map([["/api/live", LIVE_SCORE_TTL_MS / 1000], ["/api/inplay", 15], ["/api/state", 10], ["/api/match-news", 60]]);
+const ttl = new Map([["/api/live", LIVE_SCORE_TTL_MS / 1000], ["/api/inplay", 15], ["/api/state", 10]]); // only feeds with one shared snapshot per path; match-news takes query strings and runs as a plain route
 const routes = new Map([
   ["/api/gate", gate],
   ["/api/geo", geo],
