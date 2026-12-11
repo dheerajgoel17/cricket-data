@@ -705,7 +705,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame title="MatchPreview" description="Fixture prep as bleed rows under label-cap section heads: form (FormChips + FormGames), H2H bar, squad Items with faces, press Items with thumbnails. Form tab removed. Soft tags are press only, never settlement." source="components/app/match-preview.tsx" canvasClassName="items-stretch bg-background">
           <div className="flex w-full max-w-lg flex-col gap-section px-gutter py-snug">
-            <div className="flex items-center gap-snug text-footnote text-muted-foreground"><span className="label-cap">Watch</span><BroadcasterBadge b={{ id: "sky-sports", name: "Sky Sports", url: "https://www.skysports.com/cricket" }} /><span className="ml-auto">24° · Clear</span></div>
+            <div className="flex items-center gap-snug text-footnote text-muted-foreground"><BroadcasterBadge b={{ id: "sky-sports", name: "Sky Sports", url: "https://www.skysports.com/cricket" }} /><span className="ml-auto">24° · Clear</span></div>
             <div className="flex flex-col gap-snug">
               <h2 className="label-cap text-footnote text-muted-foreground">Team form</h2>
               <div className="flex items-center gap-snug">

@@ -29,7 +29,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { ActiveChip, Chip } from "@/components/app/chip";
 import { FixtureCard } from "@/components/app/fixture-card";
 import { PlayerBadge, TeamBadge } from "@/components/app/badges";
-import { DetailSplit, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
+import { DetailSplit, Section, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
 import { EmptyState } from "@/components/app/empty-state";
 import { PillGroup } from "@/components/app/pill-group";
 import { cn } from "@/lib/utils";
@@ -89,7 +89,7 @@ const num1 = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(1)
 /** One cell in the 2x2 Facts grid (tournament Stats / Player Metric). */
 function Fact({ k, v }: { k: string; v: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-hair px-snug py-snug">
+    <div className="flex min-w-0 flex-col gap-hair px-gutter py-snug first:pl-gutter lg:px-snug">
       <dt className="label-cap truncate text-muted-foreground">{k}</dt>
       <dd className="font-condensed text-metric font-label tabular-nums">{v}</dd>
     </div>
@@ -147,31 +147,29 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
     </span>
   )]);
   return (
-    <section className="flex flex-col gap-snug" aria-label="Ground stats">
-      <div className="flex items-baseline justify-between gap-snug">
-        <div className="flex min-w-0 items-center gap-tight">
-          <h2 className="text-title font-emphasis tracking-tight">Ground stats</h2>
-          <Popover>
-            <PopoverTrigger asChild>
-              <button type="button" aria-label="About ground stats" className="grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
-                <InformationCircleIcon className="size-4" />
-              </button>
-            </PopoverTrigger>
-            <PopoverContent side="bottom" align="start" className="max-w-64 text-callout text-muted-foreground">{statsTip(s)}</PopoverContent>
-          </Popover>
-        </div>
-        <span className="shrink-0 text-callout tabular-nums text-muted-foreground">{s.counted} · {fmtName} · void excluded</span>
-      </div>
+    <Section
+      label="Ground stats"
+      title={<span className="inline-flex items-center gap-tight">Ground stats
+        <Popover>
+          <PopoverTrigger asChild>
+            <button type="button" aria-label="About ground stats" className="grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+              <InformationCircleIcon className="size-4" />
+            </button>
+          </PopoverTrigger>
+          <PopoverContent side="bottom" align="start" className="max-w-64 text-callout normal-case tracking-normal text-muted-foreground">{statsTip(s)}</PopoverContent>
+        </Popover></span>}
+      aside={<span className="shrink-0 text-footnote tabular-nums normal-case text-muted-foreground">{s.counted} {fmtName}</span>}
+    >
       {/* One bordered block (no gap between 2x2 and rows) — same continuous hairline stack as Fancy lists. */}
-      <div className="overflow-hidden border border-hairline">
-        <dl className="grid grid-cols-2 divide-x divide-y divide-hairline">
+      <div className="-mx-gutter overflow-hidden border-y border-hairline lg:mx-0">
+        <dl className="grid grid-cols-2 divide-x divide-hairline">
           {primary.map(([k, v]) => (
             <Fact key={k} k={k} v={v} />
           ))}
         </dl>
         <dl className="border-t border-hairline">
           {secondary.map(([k, v]) => (
-            <div key={k} className="flex items-center justify-between gap-snug border-t border-hairline px-snug py-snug first:border-t-0">
+            <div key={k} className="flex items-center justify-between gap-snug border-t border-hairline px-gutter py-snug lg:px-snug">
               <dt className="label-cap shrink-0 text-muted-foreground">{k}</dt>
               <dd className="min-w-0 text-right font-condensed text-metric font-label tabular-nums">{v}</dd>
             </div>
@@ -179,7 +177,7 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
         </dl>
       </div>
       {s.counted < 10 ? <p className="text-footnote text-amber" role="status">Small sample ({s.counted} matches): treat these with caution.</p> : null}
-    </section>
+    </Section>
   );
 }
 
@@ -212,11 +210,7 @@ function GroundMatches({ list, pageSize, preferUpcoming }: { list: any[]; pageSi
     </span>,
   ]);
   return (
-    <section className="flex flex-col gap-stack">
-      <div className="flex items-baseline justify-between gap-snug">
-        <h2 className="text-title font-emphasis tracking-tight">Matches</h2>
-        <span className="font-condensed text-callout font-label tabular-nums text-muted-foreground">{list.length}</span>
-      </div>
+    <Section title="Matches" aside={<span className="text-footnote tabular-nums text-muted-foreground">{list.length}</span>}>
       {!list.length ? (
         <EmptyState compact title="No matches" body="Nothing at this ground for the filters you picked." />
       ) : (
@@ -255,7 +249,7 @@ function GroundMatches({ list, pageSize, preferUpcoming }: { list: any[]; pageSi
           )}
         </>
       )}
-    </section>
+    </Section>
   );
 }
 
@@ -355,11 +349,7 @@ function GroundMarkets({ store, venueIndexes, fmt, gender }: { store: any; venue
   const atLine = activeLine == null ? null : (ladder.find((l: any) => l.line === activeLine) || null);
 
   return (
-    <section className="flex flex-col gap-snug">
-      <div className="flex items-baseline justify-between gap-snug">
-        <h2 className="text-title font-emphasis tracking-tight">Markets</h2>
-        <span className="text-callout tabular-nums text-muted-foreground">{ms.length} matches</span>
-      </div>
+    <Section title="Markets" aside={<span className="text-footnote tabular-nums text-muted-foreground">{ms.length} matches</span>}>
       <div className="flex flex-nowrap items-center gap-tight overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="toolbar" aria-label="Market">
         {MARKET_CHIPS.map(([k, label]) => (
           <Chip key={k} on={market === k} onClick={() => { setMarket(k); setLine(null); }}>{label}</Chip>
@@ -467,7 +457,7 @@ function GroundMarkets({ store, venueIndexes, fmt, gender }: { store: any; venue
       ) : (
         <EmptyState compact title="No sample" body={`Not enough ${fmtName} matches for this market.`} />
       )}
-    </section>
+    </Section>
   );
 }
 
@@ -538,18 +528,14 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
   return (
     <div className="flex flex-col gap-stack">
       {embedded ? (
-        <div className="flex flex-col gap-snug">
-          <div className="flex items-center gap-snug">
-            <MapPinIcon className="size-5 shrink-0 text-primary" aria-hidden />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-body font-label">{ground}</p>
-              {city ? <p className="truncate text-footnote text-muted-foreground">{city}</p> : null}
-            </div>
-            {fixtureId ? <Link to={`/fixture/${fixtureId}/ground`} className="inline-flex shrink-0 items-center gap-hair text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Full page<ChevronRightIcon className="size-4" aria-hidden /></Link> : null}
-          </div>
-          {metrics}
-          {tour}
-        </div>
+        fixtureId ? (
+          <Link to={`/fixture/${fixtureId}/ground`} className="-mx-gutter flex items-center gap-snug border-y border-hairline px-gutter py-snug outline-none transition-colors hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring active:bg-accent lg:mx-0 lg:px-0" aria-label={`${ground} ground page`}>
+            <MapPinIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+            <span className="min-w-0 flex-1 truncate text-callout font-label">{ground}{city ? <span className="font-copy text-muted-foreground"> · {city}</span> : null}</span>
+            {wx ? <span className="inline-flex shrink-0 items-center gap-hair text-callout tabular-nums text-muted-foreground"><CloudIcon className="size-4" aria-hidden />{wx.temp}°{local ? ` · ${local}` : ""}</span> : null}
+            <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+          </Link>
+        ) : null
       ) : (
       <motion.section
         initial={reduce ? false : { opacity: 0, y: 10 }}
@@ -601,7 +587,7 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
       {primary >= 0 ? <GroundMarkets store={store} venueIndexes={venueIndices} fmt={activeFmt} gender={gender} /> : null}
       <GroundMatches
         key={`${activeFmt}|${gender}`}
-        list={shown}
+        list={embedded && fixtureId ? shown.filter((f: any) => f.id !== fixtureId) : shown}
         pageSize={embedded ? MATCH_PAGE_EMBED : MATCH_PAGE_FULL}
         preferUpcoming={!!embedded || !!fixtureId}
       />

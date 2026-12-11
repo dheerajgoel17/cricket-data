@@ -1295,3 +1295,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/broadcaster-badge.tsx`
 - **Change:** broadcasters are the name as a plain text link to its page (no logo image, no plate, no chip); third-party logo hosts kept failing or rendering badly. The logo resolver and table stay but are no longer read by the page.
 - **Callers:** Preview info row, design-system stage.
+
+### 2026-12-11 — Section (shared tab-page heading); Crumbs phones-hidden; Preview info row; Ground page
+- **Path:** `site/src/components/app/page.tsx`, `match-preview.tsx`, `fixture-ground.tsx`, `site/src/pages/Fixtures.tsx`
+- **Change:** `Section` is the one heading of the fixture tabs (small-caps title, optional aside), used by Preview, Ground stats, Markets and Matches (replacing the private Preview copy and the large `text-title` headings on Ground). Ground stats and the info row run edge to edge on phones (`-mx-gutter`, hairline top and bottom) like the Match Fancy lists. The embedded Ground tab is one linked row (ground, city, weather, local time) instead of a hero strip, three metrics and a tour chip; the current fixture is dropped from its match list. Preview: one "Where to watch" row (TV icon, text links, weather) with no date row (the match header has it) and no helper texts; the squad becomes "Playing XI" once confirmed. `Crumbs` shows from `lg` up (phones have the header Back) and its last crumb is plain text. The "Custom line" tab is gone from the fixture page (the Player trends tool keeps it).
+- **Callers:** fixture Preview / Ground tabs, `/venue/:id`, every page with `Crumbs`.

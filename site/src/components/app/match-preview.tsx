@@ -5,7 +5,7 @@
  */
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowTopRightOnSquareIcon, CalendarDaysIcon, CloudIcon, SunIcon, TvIcon } from "@heroicons/react/24/outline";
+import { ArrowTopRightOnSquareIcon, CloudIcon, SunIcon, TvIcon } from "@heroicons/react/24/outline";
 import { FORMATS } from "@cricket/engine/util.js";
 import { namesMatch, teamKey } from "@cricket/engine/live.js";
 import { matchSquads } from "@cricket/engine/preview.js";
@@ -19,7 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { TeamBadge, PlayerFace } from "./badges";
 import { FormChips, FormGames } from "./recent-form";
-import { formatKickoff, formatTemp, formatWind } from "@cricket/engine/units.js";
+import { formatTemp, formatWind } from "@cricket/engine/units.js";
 import { useLogoColor } from "@/lib/useLogoColor";
 import { teamLogos } from "@/lib/assets";
 import { colorDistance } from "@cricket/engine/logo-color.js";
@@ -28,6 +28,7 @@ import { broadcastersFor } from "@cricket/engine/broadcasters.js";
 import { useCountry } from "@/lib/useCountry";
 import { useBroadcasterLogos } from "@/lib/useBroadcasterLogos";
 import { BroadcasterBadge } from "./broadcaster-badge";
+import { Section } from "./page";
 import { PillGroup } from "./pill-group";
 import { RowsSkeleton } from "./skeletons";
 import { EmptyState } from "./empty-state";
@@ -141,20 +142,7 @@ function SquadList({ live, store }: { live?: any; store: any }) {
           );
         })}
       </ol>
-      {named && <Muted className="text-footnote">Announced match squad, not the final XI until confirmed. Does not dim props.</Muted>}
     </>
-  );
-}
-
-function Section({ title, aside, children, label }: { title: string; aside?: ReactNode; children: ReactNode; label?: string }) {
-  return (
-    <section className="flex min-w-0 flex-col gap-snug" aria-label={label || title}>
-      <div className="flex min-w-0 items-center gap-snug">
-        <h2 className="label-cap min-w-0 flex-1 text-footnote text-muted-foreground">{title}</h2>
-        {aside}
-      </div>
-      {children}
-    </section>
   );
 }
 
@@ -237,28 +225,17 @@ export function MatchPreview({
   const temp = w?.temp ? formatTemp(w.temp, country) : "";
   const WeatherIcon = /rain|shower|storm|drizzle/i.test(w?.summary || "") ? CloudIcon : /cloud|overcast|fog|mist/i.test(w?.summary || "") ? CloudIcon : SunIcon;
   const weatherTip = [w?.summary, w?.wind ? `${formatWind(w.wind, country)} wind` : "", w?.rain ? `${w.rain} rain` : ""].filter(Boolean).join(" · ");
-  const when = useMemo(() => formatKickoff(fx?.start), [fx?.start]);
 
   return (
     <div className="flex min-w-0 flex-col gap-section" aria-label="Match preview">
-      {(!!when || !!channels.length || !!temp) && (
-        <div className="-mx-gutter flex flex-col divide-y divide-hairline border-y border-hairline text-callout lg:mx-0" aria-label="Match info">
-          {when && (
-            <div className="flex items-center gap-snug px-gutter py-snug lg:px-0">
-              <CalendarDaysIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-              <span className="min-w-0 flex-1">{when}</span>
-              {temp && (
-                <span className="inline-flex shrink-0 items-center gap-hair text-callout tabular-nums text-muted-foreground" title={weatherTip} aria-label={`Weather ${temp}${weatherTip ? `, ${weatherTip}` : ""}`}>
-                  <WeatherIcon className="size-4" aria-hidden />{temp}
-                </span>
-              )}
-            </div>
-          )}
-          {!!channels.length && (
-            <div className="flex min-w-0 flex-wrap items-center gap-x-gutter gap-y-hair px-gutter py-snug lg:px-0">
-              <TvIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-              {channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}
-            </div>
+      {(!!channels.length || !!temp) && (
+        <div className="-mx-gutter flex min-w-0 items-center gap-snug border-y border-hairline px-gutter py-snug lg:mx-0 lg:px-0" aria-label="Where to watch">
+          <TvIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+          <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-gutter">{channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}</span>
+          {temp && (
+            <span className="inline-flex shrink-0 items-center gap-hair text-callout tabular-nums text-muted-foreground" title={weatherTip} aria-label={`Weather ${temp}${weatherTip ? `, ${weatherTip}` : ""}`}>
+              <WeatherIcon className="size-4" aria-hidden />{temp}
+            </span>
           )}
         </div>
       )}
@@ -291,7 +268,7 @@ export function MatchPreview({
       )}
 
       {known.length > 0 && (
-        <Section title="Squads" aside={<Badge variant="outline" className="shrink-0 text-caption">{squadBadge}</Badge>}>
+        <Section title={squadKind === "confirmed" ? "Playing XI" : "Squad"}>
           {known.length > 1 && (
             <PillGroup chips layoutId="fx-preview-squad" label="Squad side" value={activeSquadName} onChange={setSquadSide} items={known.map(([name]) => [name, name] as [string, string])} />
           )}
@@ -300,7 +277,6 @@ export function MatchPreview({
       )}
 
       <Section title="Press">
-        <Muted className="text-footnote">Headlines and soft tags, not verified availability.</Muted>
         {news.isLoading ? <RowsSkeleton /> : offline ? (
           <EmptyState compact title="News search is off" body="Set NEWS_SEARCH_URL and/or NEWS_RSS_URL on the server." />
         ) : !allItems.length ? (

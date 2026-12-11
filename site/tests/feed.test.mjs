@@ -215,6 +215,33 @@ test("upcoming matches inside the match-sheet window are read once in two minute
   assert.equal(finals(), heldAt, "a finished match is held for ten minutes: no read in these rounds");
 });
 
+test("an upcoming match is read every two minutes until both playing XIs are on its sheet, then not again", async () => {
+  const day = busyDay({ live: 0, upcoming: 1, final: 0, start: "2026-11-05T02:00:00Z" });
+  const D = "https://src.test/api/v3/getIV4?key=X", MAP = "https://src.test/mapping/getHomeMapDatamatchinfo";
+  const ids = (p, n) => Array.from({ length: n }, (_, i) => `${p}${i}`);
+  const pack = (xs) => xs.map((x) => `${x}..1.1.0.0.0.0.1`).join("-");
+  const names = [...ids("A", 11), ...ids("B", 11)].map((k) => ({ f_key: k, n: `P ${k}` }));
+  let xi = "";
+  const details = () => pageHtml({ [D]: { t: "4L-4N", tb: "", tp: xi }, [MAP]: { p: names, t: [{ f_key: "4L", n: "Home 100" }, { f_key: "4N", n: "Away 100" }] } });
+  const feed = day.mk({ getHtml: async (url) => {
+    day.calls.push(url);
+    if (/\/match-details$/.test(url)) return details();
+    if (url.endsWith("/") || url.endsWith("/schedule")) return pageHtml({ [FIXTURE]: [{ team1: "Home 100", team2: "Away 100", t1SName: "H", t2SName: "A", t: Date.parse("2026-11-05T03:20:00Z"), fo: "T20", mf: "M100", link: "/match/m100", status: 0, statusText: "Upcoming" }] });
+    return pageHtml({ [LIVE]: { team1_f_n: "Home 100", team2_f_n: "Away 100", status: 0 } });
+  } });
+  const reads = () => day.calls.filter((u) => u.endsWith("/match/m100")).length;
+  await feed.snapshot();
+  assert.equal(reads(), 1);
+  xi = `${pack(ids("A", 11))}/${pack(ids("B", 11))}`;
+  day.advance(2 * 60e3 + 1000);
+  const withXi = await feed.snapshot();
+  assert.equal(reads(), 2, "read again: the XIs were still unknown");
+  assert.equal(withXi.matches.find((m) => m.id === "M100")?.squads?.[0]?.kind ?? "confirmed", "confirmed");
+  day.advance(10 * 60e3);
+  await feed.snapshot();
+  assert.equal(reads(), 2, "both XIs known: nothing left to wait for, no more reads while it is upcoming");
+});
+
 test("a live page that is slow or fails keeps its last good read, marked stale, and the response still goes out", async () => {
   const row = (i) => ({ team1: `Home ${i}`, team2: `Away ${i}`, t1SName: `H${i}`, t2SName: `A${i}`, t: Date.parse("2026-11-05T02:00:00Z"), fo: "T20", mf: `M${i}`, link: `/match/m${i}`, s1: "50-1", o1: "6.0", status: 1, winningTeam: -1, w: -1, statusText: "Live" });
   const rows = [0, 1, 2].map(row);

@@ -21,12 +21,12 @@ export const Muted = ({ children, className }: { children: ReactNode; className?
 
 export function Crumbs({ items }: { items: [string, string?][] }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-hair text-callout text-muted-foreground">
+    <nav aria-label="Breadcrumb" className="hidden flex-wrap items-center gap-hair text-callout text-muted-foreground lg:flex">
       {items.map(([label, to], i) => (
         <Fragment key={label + i}>
           {i > 0 && <ChevronRightIcon className="size-3.5 opacity-50" aria-hidden />}
           {i === items.length - 1 || !to ? (
-            <span className="rounded-full bg-secondary px-snug py-tight font-label text-foreground">{label}</span>
+            <span className="font-label text-foreground" aria-current="page">{label}</span>
           ) : (
             <Link to={to} className="hover:text-foreground">{label}</Link>
           )}
@@ -186,3 +186,17 @@ export function DataTable({
 export const EmptyNote = ({ children, title }: { children: ReactNode; title?: string }) => (
   <EmptyState compact title={title || children} body={title ? children : undefined} />
 );
+
+
+/** A tab-page section: one small-caps heading (optional aside on the right) over its content. The one heading style of the fixture tabs (Preview, Ground, Toss). */
+export function Section({ title, aside, children, label, className }: { title: ReactNode; aside?: ReactNode; children: ReactNode; label?: string; className?: string }) {
+  return (
+    <section className={cn("flex min-w-0 flex-col gap-snug", className)} aria-label={label || (typeof title === "string" ? title : undefined)}>
+      <div className="flex min-w-0 items-center gap-snug">
+        <h2 className="label-cap min-w-0 flex-1 text-footnote text-muted-foreground">{title}</h2>
+        {aside}
+      </div>
+      {children}
+    </section>
+  );
+}
