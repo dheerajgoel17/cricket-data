@@ -12,6 +12,7 @@ import { matchSquads } from "@cricket/engine/preview.js";
 import { teamForm } from "@cricket/engine/form.js";
 import { useData } from "@/lib/data";
 import { shortDate } from "@/lib/format";
+import { Link } from "react-router-dom";
 import { track } from "@/lib/analytics";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -117,6 +118,17 @@ function SquadList({ live, store }: { live?: any; store: any }) {
           const idx = findPlayerIdx(store, p.name);
           return (
             <li key={`${p.id || p.name}-${i}`} className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+3.5rem)] after:right-0 after:h-px after:bg-hairline last:after:hidden">
+              {idx != null ? (
+              <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-card lg:px-0">
+                <Link to={`/player/${idx}`} aria-label={`${p.name} player page`}>
+                <ItemMedia><PlayerFace idx={idx} size="md" /></ItemMedia>
+                <ItemContent className="min-w-0 gap-hair">
+                  <ItemTitle className="max-w-full"><span className="truncate">{p.name || "–"}</span></ItemTitle>
+                  {p.role ? <ItemDescription className="truncate text-footnote">{ROLE_LABEL[p.role] || p.role}</ItemDescription> : null}
+                </ItemContent>
+                </Link>
+              </Item>
+              ) : (
               <Item size="sm" className="rounded-none border-0 px-gutter py-snug lg:px-0">
                 <ItemMedia><PlayerFace idx={idx} size="md" /></ItemMedia>
                 <ItemContent className="min-w-0 gap-hair">
@@ -124,6 +136,7 @@ function SquadList({ live, store }: { live?: any; store: any }) {
                   {p.role ? <ItemDescription className="truncate text-footnote">{ROLE_LABEL[p.role] || p.role}</ItemDescription> : null}
                 </ItemContent>
               </Item>
+              )}
             </li>
           );
         })}
