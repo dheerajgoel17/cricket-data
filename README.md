@@ -1,17 +1,20 @@
 # Fancy.cash
 
-**Live cricket scores, player and ground stats, and a downloadable match dataset.**
+**Cricket prop research and match analytics.**
 
 [Open Fancy.cash](https://fancy.cash) · [Download for Android](https://github.com/dheerajgoel17/cricket-data/releases/latest) · [Documentation](#documentation)
 
 ## Introduction
 
-Follow a match live, then look back at how a player, team or ground has performed in similar games. This repository contains the website, Android app, dataset and tools that power Fancy.cash.
+Fancy.cash brings cricket player props, team and match markets, and live match coverage together. Compare listed runs, wickets and other lines with historical hit rates, filter by venue, opposition or batting position, and follow the action ball by ball where live coverage is available.
+
+This repository contains the website, mobile app, downloadable match dataset and tools behind Fancy.cash.
 
 ## About the project
 
 - **Matches:** Follow scores, playing XIs and ball-by-ball updates.
-- **Players and markets:** Compare listed lines and odds with historical hit rates for player, team and match markets, where data is available.
+- **Player analysis:** Explore batting and bowling form, match logs and hit-rate splits by format, venue and opposition.
+- **Team and match markets:** Research innings totals, powerplays and boundaries alongside the listed lines. Explore batting partnerships by opposition or venue.
 - **Teams, leagues and grounds:** Explore recent results, season leaders and venue scoring patterns. Filter ground history by format and competition category.
 
 ## Cricket dataset
