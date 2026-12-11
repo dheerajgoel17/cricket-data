@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-12 02:00 IST
+# Cricket value bets - 2026-12-12 03:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -11,10 +11,10 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedk**: ok, 224 prices, 8 events
 - **feede**: ok, 636 prices, 18 events
 - **feedf**: ok, 358 prices, 10 events
-- **feedj**: ok, 954 prices, 15 events
-- **feedi**: ok, 2214 prices, 45 events
+- **feedj**: ok, 830 prices, 11 events
+- **feedi**: ok, 2185 prices, 45 events
 
-Matches starting in next 168h: **47**, markets priced: **463**, value bets: **9** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **44**, markets priced: **464**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -44,4 +44,4 @@ Matches starting in next 168h: **47**, markets priced: **463**, value bets: **9*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Nepal (W) (female), Nepal U19 (Women) (female), Northern Strikers (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), United Arab Emirates (W) (female), United Arab Emirates U19 (Women) (female), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female), Western Province (female)
 
-Runtime 264.3s. Snapshot: `odds_20261211T203043Z.jsonl.gz`
+Runtime 208.8s. Snapshot: `odds_20261211T213041Z.jsonl.gz`
