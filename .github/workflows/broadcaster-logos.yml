@@ -29,14 +29,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            site/package.json
-            site/packages/engine
-            site/api
-            site/scripts
-          sparse-checkout-cone-mode: false
+          sparse-checkout: site
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install
+        run: cd site && npm ci --ignore-scripts
       - name: Resolve
         run: cd site && node scripts/resolve-broadcaster-logos.mjs

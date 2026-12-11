@@ -2,8 +2,8 @@
 // Each run: 1 adds the registry's broadcasters and any new channel name the live match sheets carry (as 'pending'), 2 resolves the rows that are due
 // (new ones, and unresolved ones whose backoff has passed), 3 re-checks resolved URLs not verified for 30 days (a dead one goes back to pending).
 // Sources, in order and with their country guard, are in packages/engine/broadcaster-logos.js. Needs SUPABASE_URL and SUPABASE_SERVICE_KEY (never printed); LIVE_SOURCE_BASE is optional (new names), BRANDFETCH_CLIENT_ID is optional (the last-resort logo source is skipped without it).
-import { BROADCASTERS, broadcasterId, channelNames, findBroadcaster } from "@cricket/engine/broadcasters.js";
-import { REVERIFY_MS, nextRetry, resolveBroadcaster, validateImage } from "@cricket/engine/broadcaster-logos.js";
+import { BROADCASTERS, broadcasterId, channelNames, findBroadcaster } from "../packages/engine/broadcasters.js";
+import { REVERIFY_MS, nextRetry, resolveBroadcaster, validateImage } from "../packages/engine/broadcaster-logos.js";
 
 const LIMIT = 25, PAUSE_MS = 400;
 const UA = "cricket-props-hub-logos/0.1 (+resolver)";
