@@ -63,5 +63,15 @@
   "edge": 0.0672,
   "start_utc": "2026-12-12T09:10:00Z",
   "alerted_at": "2026-12-11T13:34:40.388623+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-12|batter_runs||Georgia Ellen Plimmer under 19.5|19.5|under": {
+  "edge": 0.0681,
+  "start_utc": "2026-12-12T00:00:00Z",
+  "alerted_at": "2026-12-11T14:27:32.054874+00:00"
+ },
+ "male|Bangladesh|South Africa|2026-12-12|batter_sixes||Tristan Stubbs under 0.5|0.5|under": {
+  "edge": 0.1074,
+  "start_utc": "2026-12-12T16:00:00Z",
+  "alerted_at": "2026-12-11T14:27:32.054874+00:00"
  }
 }
