@@ -57,6 +57,18 @@ set RAPIDAPI_CRICKET_KEY=your-key-here
 cricket-data update --enable-scraper
 ```
 
+## Match Preview news (optional keys)
+
+Tournament squad lists and availability prose are **not** on Source A match pages. Preview uses free news/search:
+
+| Env | Key needed? | Notes |
+|---|---|---|
+| `NEWS_SEARCH_URL` | No | DOC artlist JSON search base (host in env only). Primary path for `/api/match-news`. |
+| `NEWS_RSS_URL` | No | Any cricket RSS URL. |
+| `SEARCH_API_KEY` + `SEARCH_CX` + `SEARCH_API_URL` | Yes (free tier) | Optional programmable search (~100/day typical). Not required. |
+
+Do not use NewsAPI.org free tier in production (their terms disallow it). Paid search APIs are out of scope. Soft tags on headlines are not verified availability.
+
 ## Without API Keys
 
 The scraper will work without keys but with limitations:
@@ -64,8 +76,9 @@ The scraper will work without keys but with limitations:
 - **Source D**: Skipped (requires key)
 - **Source E Cricket**: Skipped (requires key)
 - **Source B HTML**: Blocked (robots.txt)
-- **Source A pages** (the schedule page, match page, `/match-scorecard`; used by `/api/live`): no key; unofficial; ~15 s cache on the site. Not a licence to republish commercially. `$LIVE_SOURCE_BASE` robots Allow; we do not call `/api/*`. Source B's cricket JSON is not used (its match cards trailed its own header).
+- **Source A pages** (the schedule page, match page, `/match-scorecard`; used by `/api/live`): no key; unofficial; ~15 s cache on the site. Not a licence to republish commercially. `$LIVE_SOURCE_BASE` robots Allow; we do not call `/api/*`. Source B's cricket JSON is not used (its match cards trailed its own header). Match-details getIV4 (`tb`/`tp`) = match named squad / XI when listed — **not** tournament availability.
 - **Source C**: Blocked (robots.txt)
+- **Match Preview news**: empty until `NEWS_SEARCH_URL` / `NEWS_RSS_URL` (or optional search key) are set
 
 With just Source A (no keys needed), you get some matches.  
 With Source D key (free), you get reliable match data.

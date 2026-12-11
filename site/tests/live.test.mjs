@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
-  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseFixtureCsv, parseMatchPage, parseOvers, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
+  ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
 } from "@cricket/engine/live.js";
 import { identityIndex } from "@cricket/engine/identity.js";
 
@@ -231,14 +231,15 @@ test("parseSchedule: toss delay / rain delay / toss-complete are live before the
   assert.equal(built.session, "Toss delay");
 });
 
-test("wantsCard: live rows, and priced rows about to start; not tomorrow's, not finished ones", () => {
+test("wantsCard: live rows, and priced rows within 6 h of the start; not tomorrow's, not finished ones", () => {
   const now = Date.parse("2026-10-27T07:00:00Z");
   const row = (status, start) => ({ status, start });
   assert.equal(wantsCard(row("live", "2026-10-27T05:00:00Z"), now), true);
   assert.equal(wantsCard(row("upcoming", "2026-10-27T07:10:00Z"), now), true); // schedule page is ~5 min behind
-  assert.equal(wantsCard(row("upcoming", "2026-10-27T08:20:00Z"), now), true); // 80 min out: the XIs are up by the toss
+  assert.equal(wantsCard(row("upcoming", "2026-10-27T08:20:00Z"), now), true); // 80 min out
+  assert.equal(wantsCard(row("upcoming", "2026-10-27T12:00:00Z"), now), true); // 5 h out: announced XIs often land before the toss
   assert.equal(wantsCard(row("upcoming", "2026-10-27T06:30:00Z"), now), true);
-  assert.equal(wantsCard(row("upcoming", "2026-10-27T09:00:00Z"), now), false);
+  assert.equal(wantsCard(row("upcoming", "2026-10-27T14:00:00Z"), now), false); // 7 h out: outside CARD_AHEAD_MS
   assert.equal(wantsCard(row("upcoming", "2026-10-26T07:00:00Z"), now), false); // long gone, never scored
   assert.equal(wantsCard(row("final", "2026-10-27T05:00:00Z"), now), true, "a finished match keeps its scorecard for 24 hours");
   assert.equal(wantsCard(row("final", "2026-10-25T05:00:00Z"), now), false);
@@ -458,6 +459,78 @@ test("cardPageUrl appends /match-scorecard", () => {
   assert.equal(cardPageUrl("https://src.test/x/match-scorecard"), "https://src.test/x/match-scorecard");
 });
 
+test("detailsPageUrl appends /match-details", () => {
+  assert.equal(detailsPageUrl("https://src.test/cricket-live-score/mlr-vs-prs-12ZV"), "https://src.test/cricket-live-score/mlr-vs-prs-12ZV/match-details");
+  assert.equal(detailsPageUrl("https://src.test/x/match-details"), "https://src.test/x/match-details");
+});
+
+const DETAILS = "https://src.test/api/v3/getIV4?key=12ZV";
+const DETAILS_MAP = "https://src.test/mapping/getHomeMapDatamatchinfo";
+
+test("parseDetailsPage: named squad from tb, playing XI from tp, both sides split on /", () => {
+  const html = pageHtml({
+    [DETAILS]: {
+      t: "4L-4N",
+      tb: "AZ3.42.1.1.0.0.0.0.1-15G.54.1.1.0.0.0.0.1/62.83.1.1.0.0.0.0.1-XZ.141.3.1.0.0.0.0.3",
+      tp: "/",
+    },
+    [DETAILS_MAP]: {
+      p: [{ f_key: "AZ3", n: "Josh Brown" }, { f_key: "15G", n: "Jake Fraser-McGurk" }, { f_key: "62", n: "Mitchell Marsh" }, { f_key: "XZ", n: "Ashton Turner" }],
+      t: [{ f_key: "4L", n: "Melbourne Renegades" }, { f_key: "4N", n: "Perth Scorchers" }],
+    },
+  });
+  const d = parseDetailsPage(html);
+  assert.equal(d.named.length, 2);
+  assert.equal(d.named[0].kind, "named");
+  assert.equal(d.named[0].team, "Melbourne Renegades");
+  assert.deepEqual(d.named[0].players.map((p) => p.name), ["Josh Brown", "Jake Fraser-McGurk"]);
+  assert.equal(d.named[0].players[0].role, "bat");
+  assert.equal(d.named[1].team, "Perth Scorchers");
+  assert.equal(d.named[1].players[1].role, "ar");
+  assert.deepEqual(d.xi, []);
+  const withXi = parseDetailsPage(pageHtml({
+    [DETAILS]: { t: "4L-4N", tb: "", tp: "AZ3..1.1.0.0.0.0.1-15G..1.1.0.0.0.0.1/62..1.1.0.0.0.0.1" },
+    [DETAILS_MAP]: {
+      p: [{ f_key: "AZ3", n: "Josh Brown" }, { f_key: "15G", n: "Jake Fraser-McGurk" }, { f_key: "62", n: "Mitchell Marsh" }],
+      t: [{ f_key: "4L", n: "Melbourne Renegades" }, { f_key: "4N", n: "Perth Scorchers" }],
+    },
+  }));
+  assert.equal(withXi.xi.length, 2);
+  assert.equal(withXi.xi[0].kind, "confirmed");
+  assert.equal(withXi.xi[0].players.length, 2);
+  assert.deepEqual(parsePackedSide("AZ3.42.1.1", { AZ3: "Josh Brown" }), [{ id: "AZ3", name: "Josh Brown", role: "bat" }]);
+});
+
+test("mergeMatchSquads: confirmed XI beats named; named fills a side the card lacks", () => {
+  const named = [{ team: "Melbourne Renegades", key: "melbournerenegades", players: [{ id: "1", name: "A" }], complete: false, kind: "named" },
+    { team: "Perth Scorchers", key: "perthscorchers", players: [{ id: "2", name: "B" }], complete: false, kind: "named" }];
+  const xi = [{ team: "Melbourne Renegades", key: "melbournerenegades", players: [{ id: "1", name: "A" }, { id: "3", name: "C" }], complete: false, kind: "confirmed" }];
+  const merged = mergeMatchSquads([], { named, xi });
+  assert.equal(merged.find((s) => s.key === "melbournerenegades").kind, "confirmed");
+  assert.equal(merged.find((s) => s.key === "melbournerenegades").players.length, 2);
+  assert.equal(merged.find((s) => s.key === "perthscorchers").kind, "named");
+  const fromCard = mergeMatchSquads(
+    [{ team: "Sri Lanka", key: "srilanka", players: [{ id: "P0", name: "Kusal Mendis" }], complete: true, kind: "confirmed" }],
+    { named, xi: [] },
+  );
+  assert.equal(fromCard.find((s) => s.key === "srilanka").kind, "confirmed");
+  assert.ok(fromCard.some((s) => s.kind === "named"));
+});
+
+test("buildMatch attaches named squads from match-details when the card has none", () => {
+  const details = parseDetailsPage(pageHtml({
+    [DETAILS]: { t: "U-T", tb: "P0..1.1.0/P1..2.1.0", tp: "/" },
+    [DETAILS_MAP]: {
+      p: [{ f_key: "P0", n: "Babar Azam" }, { f_key: "P1", n: "Kusal Mendis" }],
+      t: [{ f_key: "U", n: "Pakistan" }, { f_key: "T", n: "Sri Lanka" }],
+    },
+  }));
+  const m = buildMatch({ id: "x", status: "upcoming", start: "", teams: [{ name: "Pakistan", abbr: "PAK" }, { name: "Sri Lanka", abbr: "SL" }] }, null, null, null, details);
+  assert.equal(m.squads.length, 2);
+  assert.equal(m.squads[0].kind, "named");
+  assert.equal(m.squads[0].players[0].name, "Babar Azam");
+  assert.equal(m.squads[1].players[0].role, "bowl");
+});
 test("parseCardPage batting, extras, FOW, yet-to-bat, bowling (hand-computed)", () => {
   const html = pageHtml({
     [CARD]: [{
@@ -916,6 +989,13 @@ test("before the first ball the card is the batting XI, all yet to bat, and the 
   const card = xiCard(XI);
   assert.deepEqual(card.card.map((i) => [i.team, i.batters.length, i.yetToBat.length]), [["Sri Lanka", 0, 11]]);
   assert.equal(hasCard(xiMatch(XI)), false, "no batting or bowling yet, so no scorecard to show");
+  const sq = matchSquads(xiMatch(XI));
+  assert.equal(sq.length, 1);
+  assert.equal(sq[0].team, "Sri Lanka");
+  assert.equal(sq[0].complete, true);
+  assert.equal(sq[0].kind, "confirmed");
+  assert.deepEqual(sq[0].players.map((p) => p.name), XI);
+  assert.equal(xiMatch(XI).squads?.[0]?.players.length, 11, "buildMatch carries squads for the Preview tab");
 });
 
 test("a player is called out of the XI only when his side's eleven are all listed and he is not one of them", () => {

@@ -44,6 +44,7 @@ import { LiveBoard, ScorecardBody, hasCard } from "@/components/app/live-board";
 import { MarketPanel } from "@/components/app/market-panel";
 import { INNINGS_BALLS } from "@/lib/scorecard-names";
 import { RecentForm, recentForms } from "@/components/app/recent-form";
+import { MatchPreview } from "@/components/app/match-preview";
 import { FixtureGroundPanel, FixtureVenue, fixtureHasGround } from "@/components/app/fixture-ground";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ListSkeleton, MatchHeaderSkeleton, RowsSkeleton } from "@/components/app/skeletons";
@@ -55,7 +56,7 @@ const STAT_OPTIONS: [string, string][] = Object.entries(STATS).map(([k, v]: any)
 const HITS: [number, string][] = [[0.5, "50%+"], [0.6, "60%+"], [0.7, "70%+"], [0.8, "80%+"]];
 const fmtOf = (f: any) => (FORMATS.includes(f?.fmt) ? f.fmt : "T20");
 
-const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["ground", "Ground"], ["form", "Form"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]];
+const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["preview", "Preview"], ["ground", "Ground"], ["form", "Form"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]];
 
 type PinScore = { a: string; b: string; aScore: string | null; bScore: string | null; badge: string; livePulse: boolean; session: boolean };
 
@@ -177,12 +178,13 @@ export function FixturePage() {
   const line = q.line !== undefined && q.line !== "" ? Number(q.line) : 0.5;
   const games = [5, 10, 15, 20, 30].includes(Number(q.n)) ? Number(q.n) : 10;
   const hasForm = !!fx && recentForms(store, [[fx.a, fx.a_ix], [fx.b, fx.b_ix]], fmt).some((f) => f.games.length);
-  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && (final && savedRows(saved, [fx.a, fx.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "form" ? hasForm : k === "ground" ? fixtureHasGround(store, fx?.venue) : true));
+  const teams: [string, number][] = fx ? [[fx.a, fx.a_ix], [fx.b, fx.b_ix]] : [];
+  const known = teams.filter(([, i]) => i >= 0);
+  const hasGround = fixtureHasGround(store, fx?.venue);
+  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && (final && savedRows(saved, [fx.a, fx.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "form" ? hasForm : k === "ground" ? hasGround : k === "preview" ? known.length > 0 : true));
   const wanted = q.tab === "markets" ? "fancy" : q.tab; // old links used ?tab=markets
   const tab = tabs.some(([k]) => k === wanted) ? wanted : tabs[0][0];
   const hit = HITS.some(([v]) => String(v) === q.hit) ? q.hit : "0.6";
-  const teams: [string, number][] = fx ? [[fx.a, fx.a_ix], [fx.b, fx.b_ix]] : [];
-  const known = teams.filter(([, i]) => i >= 0);
   const grids = useQuery({ queryKey: ["fx-grids", id, fmt, stat, games], enabled: !!fx, queryFn: async () => Promise.all(known.map(async ([name, i]) => ({ name, team: i, g: await collectGrid(store, i, fmt, stat, games) }))) });
   const bodyRef = useRef<HTMLDivElement>(null);
   const [pin, setPin] = useState<PinScore | null>(null);
@@ -247,6 +249,7 @@ export function FixturePage() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex min-w-0 flex-col gap-tight">
           {tab === "props" && <HotProps teams={[fx.a, fx.b]} start={fx.start} fmt={fx.fmt} archive={archived ? doc : undefined} saved={final ? saved : null} />}
+          {tab === "preview" && <MatchPreview fx={fx} teams={known} fmt={fmt} match={match} hasProps={!!books.props} hasFancy={!!books.fancy} hasGround={hasGround} onTab={switchTab} />}
           {tab === "ground" && <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />}
           {tab === "form" && <RecentForm teams={known} fmt={fmt} />}
           {tab === "toss" && <Toss fx={fx} doc={doc.data} q={q} setQ={setQ} />}

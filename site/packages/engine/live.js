@@ -256,12 +256,15 @@ export function liveCard(match) {
   return inn.batters.length || inn.bowlers.length ? [inn] : [];
 }
 
-/** Rows worth the two page fetches: live ones, plus priced ones within 90 minutes of the start (XIs are out by the toss; Source A's schedule page is cached ~5 min, so a match can be on but still unscored there). */
+/** How far ahead of kick-off we fetch the scorecard for an upcoming priced match: announced XIs often land hours before the toss; the card still only lists a side once Source A puts it on getSC4. */
+export const CARD_AHEAD_MS = 6 * 60 * 60e3;
+
+/** Rows worth the two page fetches: live ones, plus priced ones within CARD_AHEAD_MS of the start (Source A's schedule page is cached ~5 min, so a match can be on but still unscored there). */
 export function wantsCard(match, now = Date.now()) {
   if (match?.status === "live") return true;
   const t = match?.start ? Date.parse(match.start) : NaN;
   if (match?.status === "final") return Number.isFinite(t) && now - t < keepMsFor(match.fmt); // a finished match keeps its scorecard: the props on it are decided by those numbers
-  return match?.status === "upcoming" && Number.isFinite(t) && t - now < 90 * 60e3 && now - t < BOOK_WINDOW_MS;
+  return match?.status === "upcoming" && Number.isFinite(t) && t - now < CARD_AHEAD_MS && now - t < BOOK_WINDOW_MS;
 }
 
 /**
@@ -783,6 +786,86 @@ export function cardPageUrl(url) {
   return /match-scorecard/i.test(u) ? u : `${u}/match-scorecard`;
 }
 
+/** Source A match-details page (`getIV4`: named squad `tb`, playing XI `tp`). Same HTML/robots path style as the scorecard. */
+export function detailsPageUrl(url) {
+  const u = String(url || "").replace(/\/+$/, "");
+  if (!u) return "";
+  return /match-details/i.test(u) ? u : `${u}/match-details`;
+}
+
+const ROLE_OF = { 1: "bat", 2: "bowl", 3: "ar" };
+
+/**
+ * Packed player list from getIV4 (`tb` / `tp`): `id.pts.role....-id2.../otherSide...`. Sides split on `/`; players on `-`.
+ * Returns `[{id, name, role}]` using `names` (source id → name). Empty string / lone `/` → [].
+ */
+export function parsePackedSide(pack, names = {}) {
+  const out = [];
+  for (const row of String(pack || "").split("-")) {
+    if (!row) continue;
+    const bits = row.split(".");
+    const id = bits[0];
+    if (!id) continue;
+    const role = ROLE_OF[bits[2]] || null;
+    out.push({ id, name: names[id] || id, role });
+  }
+  return out;
+}
+
+/**
+ * Match-details page: named squads (`tb`) and playing XI (`tp`) for both sides, plus the id→name map from the page.
+ * Team order follows getIV4 `t` (`t1f-t2f`) matched to the mapping's team names. `kind`: `confirmed` for `tp`, `named` for `tb`.
+ * getIV4 is keyed with `?key=…`, so we match the path by substring, not `stateAt` endsWith.
+ */
+export function parseDetailsPage(html) {
+  const state = pageState(html);
+  if (!state) return null;
+  const ivDoc = Object.entries(state).find(([k]) => /\/v3\/getIV4/i.test(k))?.[1];
+  if (!ivDoc || typeof ivDoc !== "object") return null;
+  const names = {}, teams = {};
+  for (const v of Object.values(state)) {
+    if (!v || typeof v !== "object") continue;
+    for (const p of Array.isArray(v.p) ? v.p : []) if (p?.f_key && p.n) names[p.f_key] = p.n;
+    for (const t of Array.isArray(v.t) ? v.t : []) if (t?.f_key && t.n) teams[t.f_key] = t.n;
+  }
+  const teamKeys = String(ivDoc.t || "").split("-").filter(Boolean);
+  const teamName = (i) => teams[teamKeys[i]] || teamKeys[i] || "";
+  const packSides = (raw, kind) => {
+    const s = String(raw || "").trim();
+    if (!s || s === "/") return [];
+    const [a = "", b = ""] = s.split("/");
+    const out = [];
+    const push = (pack, i) => {
+      const players = parsePackedSide(pack, names);
+      if (!players.length) return;
+      const team = teamName(i) || (i === 0 ? "A" : "B");
+      out.push({ team, key: teamKey(team), players, complete: kind === "confirmed" ? players.length >= 11 : players.length >= 11, kind });
+    };
+    push(a, 0);
+    push(b, 1);
+    return out;
+  };
+  return { xi: packSides(ivDoc.tp, "confirmed"), named: packSides(ivDoc.tb, "named"), names, teamKeys };
+}
+
+/**
+ * Prefer confirmed XI (card or details `tp`); else the named squad from details `tb`. One entry per side.
+ */
+export function mergeMatchSquads(cardSquads, details) {
+  const by = new Map();
+  for (const s of cardSquads || []) if (s?.key) by.set(s.key, { ...s, kind: s.kind || "confirmed" });
+  for (const s of details?.xi || []) {
+    if (!s?.key) continue;
+    const cur = by.get(s.key);
+    if (!cur || (s.players?.length || 0) >= (cur.players?.length || 0)) by.set(s.key, s);
+  }
+  for (const s of details?.named || []) {
+    if (!s?.key || by.has(s.key)) continue; // confirmed already wins
+    by.set(s.key, s);
+  }
+  return [...by.values()];
+}
+
 const OUT_HOW = { 1: "bowled", 2: "caught", 3: "caught and bowled", 4: "run out", 5: "lbw", 8: "stumped" };
 
 function howOut(code, bowler, fielders) {
@@ -1001,8 +1084,9 @@ function carriedInnings(prior, live) {
  * One live row from the three Source A pages. `row` is the schedule entry (id, URL, format, start; scores up to ~5 min old), `live` the match page
  * (fresh scores, current pair, partnership, run rates), `card` the scorecard (every innings). Either page may be null: the row then keeps what it has.
  * `prior` is the previous published row for this match: its over tape is merged in, because each match-page poll only carries a recent window of deliveries.
+ * `details` is the match-details parse (`parseDetailsPage`): named squads and playing XI when the card has not listed them yet.
  */
-export function buildMatch(row, live, card, prior = null) {
+export function buildMatch(row, live, card, prior = null, details = null) {
   const same = (a, b) => teamKey(a.name) === teamKey(b.name) || (!!a.abbr && teamKey(a.abbr) === teamKey(b.abbr));
   const teams = (row.teams || []).map((t) => {
     const o = (live?.teams || []).find((x) => same(x, t));
@@ -1040,7 +1124,7 @@ export function buildMatch(row, live, card, prior = null) {
   const badge = over ? "" : sessionLabel(summary) || (status === "live" && multiDay && (live?.status === "final" || row.status === "final" || /close of play/i.test(summary)) ? "Stumps" : "");
   const freshOvers = live?.overs || [];
   const overs = oversTapeReset(prior, lined) ? freshOvers : mergeOversTape(prior?.overs, freshOvers);
-  return {
+  const built = {
     ...row,
     status,
     summary,
@@ -1056,6 +1140,9 @@ export function buildMatch(row, live, card, prior = null) {
     overs,
     markets: placeFav(live?.markets, live?.teams, lined, same),
   };
+  // Card XI first (also drives Not in XI via playingXI); details `tp` fills a side the card lacks; `tb` is the named squad until then.
+  built.squads = mergeMatchSquads(matchSquads(built), details);
+  return built;
 }
 
 export function liveForFixture(doc, fixture) {
@@ -1652,6 +1739,30 @@ export function playingXI(match) {
     const list = inn.xi?.length ? inn.xi : [...(inn.batters || []).map((p) => ({ id: p.id, name: p.name })), ...(inn.yetToBat || []).map((n) => ({ id: "", name: n }))];
     const k = teamKey(inn.team);
     if (list.length && (!out.has(k) || list.length > out.get(k).names.length)) out.set(k, { names: list.map((x) => x.name), ids: new Set(list.map((x) => x.id).filter(Boolean)), complete: list.length >= 11 });
+  }
+  return out;
+}
+
+/**
+ * Confirmed XIs from the live card for the Preview tab (and anything else that wants the list as rows). A side listed as eleven yet-to-bat
+ * before the first ball is included; a side that has not appeared on the card is absent — the source only gives that XI through an app API we do not call.
+ * Returns `[{ team, key, players: [{id,name}], complete, kind: "confirmed" }]`.
+ */
+export function matchSquads(match) {
+  const out = [];
+  for (const [k, xi] of playingXI(match) || []) {
+    const inn = (match?.card || []).find((x) => teamKey(x.team) === k);
+    const team = inn?.team
+      || (match?.teams || []).find((t) => teamKey(t.name) === k || teamKey(t.abbr) === k)?.name
+      || k;
+    const fromCard = (inn?.xi || []).map((p) => ({ id: p.id || "", name: typeof p === "string" ? p : (p.name || "") })).filter((p) => p.name);
+    const fromNames = (xi.names || []).map((name) => ({ id: "", name })).filter((p) => p.name);
+    out.push({
+      team, key: k,
+      players: fromCard.length ? fromCard : fromNames,
+      complete: !!xi.complete,
+      kind: "confirmed",
+    });
   }
   return out;
 }

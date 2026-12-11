@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-11 — MatchPreview: raw prep + news links
+- **Path:** `site/src/components/app/match-preview.tsx`, `site/packages/engine/match-news.js`, `site/api/match-news.js`
+- **Change:** Preview is raw match sheet (named squad / confirmed XI from live) plus free news/search link strips (availability / squad / preview) with soft tags; dropped last-N XI frequency as the hero “availability” story. H2H / form remain numbers only.
+- **Callers:** fixture Preview tab (`Fixtures.tsx`). Needs `NEWS_SEARCH_URL` / `NEWS_RSS_URL` (optional SEARCH_*) on the Worker.
+
 ### 2026-12-09 — MarketPanel: Beta badge on Price & runs movement
 - **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, DesignSystem MarketPanel stage
 - **Change:** Web: secondary `Badge` “Beta” beside the Price & runs movement label. App: native `Accordion` flush + `badge="Beta"` (haptics/spring chevron — not a web Pressable/icon port); phase rows use `filterBar` + `Segmented` (Props + Match Fancy).
