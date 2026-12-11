@@ -1,6 +1,7 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, CARD_AHEAD_MS, cardFetchList, cardPageUrl, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+
 import { shownLive } from "./inplay-lines.js";
 import { cardFromRows, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
 
@@ -87,7 +88,12 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         ]);
         return { t: now(), live, card, details };
       };
-      const parseGot = (read, live, card) => ({ live, card, details: parseDetailsPage(read.details) });
+      // getIV4 (squads / form / H2H) is on the match page and on match-details — use either.
+      const parseGot = (read, live, card) => ({
+        live,
+        card,
+        details: parseDetailsPage(read.details) || parseDetailsPage(read.live) || null,
+      });
       // A live match with a polled record: that is read every round and laid over the pages, which are read again every PAGE_KEEP_MS, or at once when
       // the record or its scorecard rows cannot be used (another innings, a new name, a failed read). Whatever they cannot cover is a fresh page's.
       const readLive = async (m) => {
@@ -123,8 +129,8 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const ageOf = (m) => (cache.has(m.url) ? now() - cache.get(m.url).t : Infinity);
       const wanted = cardFetchList(rows, now());
       const liveCards = wanted.filter((m) => m.status === "live" && (!unpriced.has(m) || ageOf(m) >= OTHER_LIVE_TTL_MS));
-      // the rest: a finished match once in ten minutes; an upcoming one within CARD_AHEAD_MS (named squad / XI) once in two; never-read first, then oldest-read
-      const due = wanted.filter((m) => m.status !== "live" && ageOf(m) >= (m.status === "final" ? FINAL_TTL_MS : UPCOMING_TTL_MS) && (m.status === "final" || Date.parse(m.start) - now() < CARD_AHEAD_MS))
+      // the rest: a finished match once in ten minutes; an upcoming one within SHEET_AHEAD_MS (named squad / form / H2H) once in two; never-read first, then oldest-read
+      const due = wanted.filter((m) => m.status !== "live" && ageOf(m) >= (m.status === "final" ? FINAL_TTL_MS : UPCOMING_TTL_MS) && (m.status === "final" || Date.parse(m.start) - now() < SHEET_AHEAD_MS))
         .sort((a, b) => (a.status === b.status ? 0 : a.status === "final" ? -1 : 1) || ageOf(b) - ageOf(a));
       const rest = due.slice(0, Math.max(0, readBudget - liveCards.length));
       // Live cards are the score on the rail: the response waits for them, but not past liveWaitMs. A finished or upcoming card is included when it arrives inside the budget.

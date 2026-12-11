@@ -4,6 +4,7 @@
 const AVAIL_RE = /\b(injur(?:y|ed)|ruled\s+out|sidelined|doubt(?:ful)?|rested|unavailable|miss(?:es|ing)?|out\s+for|quad|hamstring|fitness|returns?|available|fit\s+again|surgery|strain)\b/i;
 const SQUAD_RE = /\b(squad|playing\s*xi|team\s*sheet|line[- ]?up|named|contracted|signings?|ins?\s*and\s*outs?|overseas|marquee)\b/i;
 const PREVIEW_RE = /\b(preview|team\s*news|how\s+to\s+watch|match\s+centre|all\s+you\s+need)\b/i;
+const SERIES_HINT = /\b(bbl|big\s+bash|ipl|wbbl|hundred|sa20|psl|cpl|ilt20|bpl)\b/i;
 
 /** Soft tag from headline/snippet text. Null when nothing matches the whitelist. */
 export function softTag(text) {
@@ -27,22 +28,56 @@ export function newsKind(text) {
   return "preview";
 }
 
-function norm(s) {
+export function norm(s) {
   return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-/** True when blob mentions a side (full name or a distinctive token ≥4 chars). */
+/** Short club nickname (last word) for search queries — e.g. Perth Scorchers → Scorchers. */
+export function shortLabel(side) {
+  const toks = String(side || "").trim().split(/\s+/).filter(Boolean);
+  return toks[toks.length - 1] || String(side || "").trim();
+}
+
+/**
+ * True when blob mentions a side: full name, club nickname (last word, e.g. Scorchers),
+ * or every token when the name is short (Brisbane Heat). Do not match city-only (Perth/Sydney) —
+ * that pulled unrelated Test headlines into BBL Preview.
+ */
 export function mentionsSide(blob, side) {
   const b = norm(blob), sideN = norm(side);
   if (!b || !sideN) return false;
   if (b.includes(sideN)) return true;
-  const toks = sideN.split(" ").filter((w) => w.length >= 4);
-  return toks.length > 0 && toks.every((w) => b.includes(w));
+  const toks = sideN.split(" ").filter(Boolean);
+  if (!toks.length) return false;
+  const nick = toks[toks.length - 1];
+  if (toks.length >= 2 && nick.length >= 5 && b.includes(nick)) return true; // Scorchers, Renegades, Sixers…
+  if (toks.length >= 2 && toks.every((w) => w.length >= 4 && b.includes(w))) return true; // Brisbane Heat
+  if (toks.length === 1 && nick.length >= 5 && b.includes(nick)) return true;
+  return false;
+}
+
+/** League mention must actually appear in the headline (not every cricket RSS item). */
+export function mentionsSeries(blob, series) {
+  const b = norm(blob), s = norm(series);
+  if (!b || !s) return false;
+  if (b.includes(s)) return true;
+  if (s.includes("bash") || /\bbbl\b/.test(s)) return b.includes("big bash") || /\bbbl\b/.test(b);
+  if (s.includes("ipl")) return /\bipl\b/.test(b);
+  if (s.includes("hundred")) return /\bthe hundred\b/.test(b) || /\bhundred\b/.test(b);
+  return SERIES_HINT.test(s) && SERIES_HINT.test(b) && (SQUAD_RE.test(blob) || AVAIL_RE.test(blob) || PREVIEW_RE.test(blob));
+}
+
+/** Keep https (or upgrade http) image URLs only — decorative for Preview cards, never settlement. */
+export function safeImageUrl(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^https:\/\//i.test(s)) return s;
+  if (/^http:\/\//i.test(s)) return `https://${s.slice(7)}`;
+  return "";
 }
 
 /**
- * Keep items that mention side A or B (or series when both sides miss). Caps and dedupes by URL.
- * `items`: { title, url, published?, snippet? }[].
+ * Keep items that mention side A or B, or (league + squad/availability/preview keywords). Caps and dedupes by URL.
  */
 export function filterFixtureNews(items, { a, b, series, limit = 24 } = {}) {
   const out = [], seen = new Set();
@@ -51,61 +86,90 @@ export function filterFixtureNews(items, { a, b, series, limit = 24 } = {}) {
     const url = String(raw.url || "").trim();
     if (!title || !url || seen.has(url)) continue;
     const blob = `${title} ${raw.snippet || ""}`;
-    const hit = mentionsSide(blob, a) || mentionsSide(blob, b) || (series && mentionsSide(blob, series));
-    if (!hit) continue;
+    const sideHit = mentionsSide(blob, a) || mentionsSide(blob, b);
+    const seriesHit = mentionsSeries(blob, series) && (sideHit || SQUAD_RE.test(blob) || AVAIL_RE.test(blob) || PREVIEW_RE.test(blob) || /\bsquad|preview|injury|team news\b/i.test(blob));
+    if (!sideHit && !seriesHit) continue;
     seen.add(url);
-    const text = blob;
+    const image = safeImageUrl(raw.image);
     out.push({
       title,
       url,
       published: raw.published || null,
       snippet: raw.snippet ? String(raw.snippet).slice(0, 280) : "",
-      softTag: softTag(text),
-      kind: newsKind(text),
+      softTag: softTag(blob),
+      kind: newsKind(blob),
+      ...(image ? { image } : {}),
     });
     if (out.length >= limit) break;
   }
   return out;
 }
 
-/** Queries for a fixture (caller fills the search API). */
+/** Compact queries (few DOC hits — that API is ~1 req / 5 s). */
 export function newsQueries(a, b, series = "") {
-  const sides = [a, b].map((x) => String(x || "").trim()).filter(Boolean);
+  const sa = shortLabel(a), sb = shortLabel(b);
+  const sides = [sa, sb].filter(Boolean);
+  const league = /bash|bbl/i.test(series) ? "BBL" : (shortLabel(series) || "cricket");
   const q = [];
-  for (const t of sides) {
-    q.push(`${t} squad`);
-    q.push(`${t} injury OR availability OR out`);
-  }
-  if (sides.length === 2) q.push(`${sides[0]} vs ${sides[1]} preview`);
-  if (series) q.push(`${series} squad`);
+  if (sides.length) q.push(`(${sides.join(" OR ")}) ${league}`);
+  if (sides.length) q.push(`(${sides.join(" OR ")}) ${league} (squad OR injury OR preview OR out OR available)`);
+  if (!q.length && series) q.push(`${series} squad`);
   return q;
 }
 
 /** DOC artlist JSON → raw items. Tolerates missing fields. */
 export function parseSearchArtlist(doc) {
-  const rows = doc?.articles || doc?.Articles || [];
+  if (!doc || typeof doc !== "object") return [];
+  const rows = doc.articles || doc.Articles || [];
   if (!Array.isArray(rows)) return [];
-  return rows.map((r) => ({
-    title: r.title || r.Title || "",
-    url: r.url || r.URL || r.seendateurl || "",
-    published: r.seendate || r.SeenDate || r.date || null,
-    snippet: r.domain || r.source || "",
-  })).filter((x) => x.title && x.url);
+  return rows.map((r) => {
+    const image = safeImageUrl(r.socialimage || r.socialImage || r.image || r.Image || "");
+    return {
+      title: r.title || r.Title || "",
+      url: r.url || r.URL || r.seendateurl || "",
+      published: r.seendate || r.SeenDate || r.date || null,
+      snippet: r.domain || r.source || "",
+      ...(image ? { image } : {}),
+    };
+  }).filter((x) => x.title && x.url);
 }
 
 /** Google-style CSE / web search JSON → raw items. */
 export function parseWebSearch(doc) {
   const rows = doc?.items || doc?.results || [];
   if (!Array.isArray(rows)) return [];
-  return rows.map((r) => ({
-    title: r.title || "",
-    url: r.link || r.url || "",
-    published: r.pagemap?.metatags?.[0]?.["article:published_time"] || null,
-    snippet: r.snippet || r.description || "",
-  })).filter((x) => x.title && x.url);
+  return rows.map((r) => {
+    const meta = r.pagemap?.metatags?.[0] || {};
+    const image = safeImageUrl(
+      r.pagemap?.cse_image?.[0]?.src
+      || meta["og:image"]
+      || meta.og_image
+      || "",
+    );
+    return {
+      title: r.title || "",
+      url: r.link || r.url || "",
+      published: meta["article:published_time"] || null,
+      snippet: r.snippet || r.description || "",
+      ...(image ? { image } : {}),
+    };
+  }).filter((x) => x.title && x.url);
 }
 
-/** Minimal RSS 2.0 item extract (title, link, pubDate, description). */
+/** First usable image URL from an RSS item chunk (media:*, enclosure, img in description). */
+export function rssItemImage(chunk) {
+  const c = String(chunk || "");
+  const media = c.match(/<(?:media:content|media:thumbnail)\b[^>]*\burl=["']([^"']+)["']/i);
+  if (media) { const u = safeImageUrl(media[1]); if (u) return u; }
+  const enc = c.match(/<enclosure\b[^>]*\btype=["']image\/[^"']*["'][^>]*\burl=["']([^"']+)["']/i)
+    || c.match(/<enclosure\b[^>]*\burl=["']([^"']+)["'][^>]*\btype=["']image\/[^"']*["']/i);
+  if (enc) { const u = safeImageUrl(enc[1]); if (u) return u; }
+  const img = c.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i);
+  if (img) { const u = safeImageUrl(img[1]); if (u) return u; }
+  return "";
+}
+
+/** Minimal RSS 2.0 item extract (title, link, pubDate, description, image when present). */
 export function parseRss(xml) {
   const text = String(xml || "");
   const items = [];
@@ -118,7 +182,16 @@ export function parseRss(xml) {
     };
     const title = tag("title"), url = tag("link") || tag("guid");
     if (!title || !url) continue;
-    items.push({ title, url, published: tag("pubDate") || null, snippet: tag("description").slice(0, 280) });
+    const image = rssItemImage(chunk);
+    const descRaw = (chunk.match(/<description[^>]*><!\[CDATA\[([\s\S]*?)\]\]><\/description>|<description[^>]*>([\s\S]*?)<\/description>/i) || []);
+    const descHtml = String(descRaw[1] ?? descRaw[2] ?? "");
+    items.push({
+      title,
+      url,
+      published: tag("pubDate") || null,
+      snippet: tag("description").slice(0, 280) || descHtml.replace(/<[^>]+>/g, "").trim().slice(0, 280),
+      ...(image ? { image } : {}),
+    });
   }
   return items;
 }

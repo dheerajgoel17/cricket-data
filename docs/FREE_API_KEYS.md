@@ -63,8 +63,9 @@ Tournament squad lists and availability prose are **not** on Source A match page
 
 | Env | Key needed? | Notes |
 |---|---|---|
-| `NEWS_SEARCH_URL` | No | DOC artlist JSON search base (host in env only). Primary path for `/api/match-news`. |
-| `NEWS_RSS_URL` | No | Any cricket RSS URL. |
+| `NEWS_RSS_SEARCH_URL` | No | RSS search template with `{q}` (e.g. Google News RSS). Preferred for Preview. |
+| `NEWS_SEARCH_URL` | No | DOC artlist JSON search base (host in env only). Backup; rate-limited ~1/5 s. |
+| `NEWS_RSS_URL` | No | One or more static cricket RSS URLs (comma-separated). |
 | `SEARCH_API_KEY` + `SEARCH_CX` + `SEARCH_API_URL` | Yes (free tier) | Optional programmable search (~100/day typical). Not required. |
 
 Do not use NewsAPI.org free tier in production (their terms disallow it). Paid search APIs are out of scope. Soft tags on headlines are not verified availability.

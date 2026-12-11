@@ -17,7 +17,8 @@ import {
   StarIcon,
 } from "@heroicons/react/24/outline";
 import tokens from "@cricket/tokens/tokens.json";
-import { LeagueBadge, TeamBadge, TeamFlag } from "@/components/app/badges";
+import { LeagueBadge, PlayerFace, TeamBadge, TeamFlag } from "@/components/app/badges";
+import { FormChips } from "@/components/app/recent-form";
 import { BookTable } from "@/components/app/book-table";
 import { ActiveChip, Chip } from "@/components/app/chip";
 import { EmptyState } from "@/components/app/empty-state";
@@ -177,6 +178,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("CardGrid"), label: "CardGrid" },
     { id: slugify("MatchScoreboard"), label: "MatchScoreboard" },
     { id: slugify("MarketPanel"), label: "MarketPanel" },
+    { id: slugify("MatchPreview"), label: "MatchPreview" },
     { id: slugify("TeamBadge sizes"), label: "Badges" },
     { id: slugify("BookTable"), label: "BookTable" },
     { id: slugify("LadderRow"), label: "LadderRow" },
@@ -699,6 +701,33 @@ export function DesignSystemPage() {
           canvasClassName="items-stretch bg-background"
         >
           <MarketPanelStage />
+        </PreviewFrame>
+        <PreviewFrame title="MatchPreview" description="Crex-style fixture prep: form chips, H2H score, tabbed squads with faces, press cards with thumbnails. Form tab removed — lives here. Soft tags are press only, never settlement." source="components/app/match-preview.tsx" canvasClassName="items-stretch bg-background">
+          <div className="flex w-full max-w-lg flex-col gap-stack px-gutter py-snug">
+            <div className="flex items-center gap-snug rounded-xl bg-card px-inset py-snug ring-1 ring-inset ring-hairline">
+              <TeamBadge name="Melbourne Renegades" size="sm" />
+              <span className="min-w-0 flex-1 truncate text-callout font-medium">Melbourne Renegades</span>
+              <FormChips results={["L", "L", "L", "L", "W"]} />
+            </div>
+            <div className="flex items-center justify-center gap-stack rounded-xl bg-card px-inset py-stack ring-1 ring-inset ring-hairline">
+              <span className="text-callout font-medium">MLR</span>
+              <span className="font-condensed text-title tabular-nums">3 – 7</span>
+              <span className="text-callout font-medium">PRS</span>
+            </div>
+            <div className="flex items-center gap-snug rounded-xl bg-card px-inset py-snug ring-1 ring-inset ring-hairline">
+              <span className="w-5 text-footnote tabular-nums text-muted-foreground">1</span>
+              <PlayerFace idx={null} size="sm" />
+              <span className="min-w-0 flex-1 truncate text-body font-medium">Josh Brown</span>
+              <span className="text-footnote text-muted-foreground">Batter</span>
+            </div>
+            <div className="flex overflow-hidden rounded-xl bg-card ring-1 ring-inset ring-hairline">
+              <div className="h-16 w-20 shrink-0 bg-muted" aria-hidden />
+              <div className="min-w-0 flex-1 px-inset py-snug">
+                <div className="text-callout font-medium">Scorchers squad named for opener</div>
+                <div className="text-footnote text-muted-foreground">Press card · image when feed provides one</div>
+              </div>
+            </div>
+          </div>
         </PreviewFrame>
         <PreviewFrame title="TeamBadge sizes" description="xs/sm/md initials use text-caption; lg/xl use callout/title. Flag for tight rows." source="components/app/badges.tsx">
           <div className="flex flex-wrap items-end gap-stack">

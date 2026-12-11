@@ -256,15 +256,21 @@ export function liveCard(match) {
   return inn.batters.length || inn.bowlers.length ? [inn] : [];
 }
 
-/** How far ahead of kick-off we fetch the scorecard for an upcoming priced match: announced XIs often land hours before the toss; the card still only lists a side once Source A puts it on getSC4. */
+/** How far ahead of kick-off we still treat a priced match as “near” for scorecard cadence notes (XIs often land hours before the toss). */
 export const CARD_AHEAD_MS = 6 * 60 * 60e3;
 
-/** Rows worth the two page fetches: live ones, plus priced ones within CARD_AHEAD_MS of the start (Source A's schedule page is cached ~5 min, so a match can be on but still unscored there). */
+/**
+ * How far ahead we fetch match + match-details pages for Preview: named squad (`tb`), form (`tf`), H2H (`hth`)
+ * often appear weeks before the toss (same payload the source’s Match Updates page shows). Scorecard stays empty until closer.
+ */
+export const SHEET_AHEAD_MS = 21 * 24 * 60 * 60e3;
+
+/** Rows worth the page fetches: live ones, finished in the keep window, plus priced upcoming within SHEET_AHEAD_MS. */
 export function wantsCard(match, now = Date.now()) {
   if (match?.status === "live") return true;
   const t = match?.start ? Date.parse(match.start) : NaN;
   if (match?.status === "final") return Number.isFinite(t) && now - t < keepMsFor(match.fmt); // a finished match keeps its scorecard: the props on it are decided by those numbers
-  return match?.status === "upcoming" && Number.isFinite(t) && t - now < CARD_AHEAD_MS && now - t < BOOK_WINDOW_MS;
+  return match?.status === "upcoming" && Number.isFinite(t) && t - now < SHEET_AHEAD_MS && now - t < BOOK_WINDOW_MS;
 }
 
 /**
@@ -813,9 +819,43 @@ export function parsePackedSide(pack, names = {}) {
 }
 
 /**
- * Match-details page: named squads (`tb`) and playing XI (`tp`) for both sides, plus the id→name map from the page.
- * Team order follows getIV4 `t` (`t1f-t2f`) matched to the mapping's team names. `kind`: `confirmed` for `tp`, `named` for `tb`.
- * getIV4 is keyed with `?key=…`, so we match the path by substring, not `stateAt` endsWith.
+ * Source form string `tf` (e.g. `W1L4-W1L3W1`): runs of W/L + count per side, newest first in the string.
+ * Returns oldest→newest (e.g. `["L","L","L","L","W"]`) so FormChips can underline the latest on the right.
+ */
+export function parseIvForm(tf) {
+  const raw = String(tf || "").trim();
+  if (!raw) return [];
+  return raw.split("-").map((side) => {
+    const runs = [];
+    for (const m of String(side).matchAll(/([WL])(\d+)/gi)) {
+      const letter = m[1].toUpperCase(), n = Math.min(10, Number(m[2]) || 0);
+      for (let i = 0; i < n; i++) runs.push(letter);
+    }
+    return runs.reverse();
+  });
+}
+
+/**
+ * Source H2H `hth` (e.g. `4L:3-4N:7`) with team keys from `t` (`4L-4N`).
+ * Returns `[{ key, team, wins }]`.
+ */
+export function parseIvH2h(hth, teamKeys = [], teams = {}) {
+  const out = [];
+  for (const part of String(hth || "").split("-")) {
+    const m = part.match(/^([^:]+):(\d+)$/);
+    if (!m) continue;
+    const key = m[1];
+    out.push({ key, team: teams[key] || key, wins: Number(m[2]) || 0 });
+  }
+  if (!out.length && teamKeys.length) {
+    for (const key of teamKeys) out.push({ key, team: teams[key] || key, wins: 0 });
+  }
+  return out;
+}
+
+/**
+ * Match page or match-details: getIV4 named squads (`tb`), playing XI (`tp`), form (`tf`), H2H (`hth`), broadcast (`b`).
+ * Team order follows getIV4 `t` matched to the mapping's team names. getIV4 is keyed with `?key=…`.
  */
 export function parseDetailsPage(html) {
   const state = pageState(html);
@@ -839,13 +879,39 @@ export function parseDetailsPage(html) {
       const players = parsePackedSide(pack, names);
       if (!players.length) return;
       const team = teamName(i) || (i === 0 ? "A" : "B");
-      out.push({ team, key: teamKey(team), players, complete: kind === "confirmed" ? players.length >= 11 : players.length >= 11, kind });
+      out.push({ team, key: teamKey(team), players, complete: players.length >= 11, kind });
     };
     push(a, 0);
     push(b, 1);
     return out;
   };
-  return { xi: packSides(ivDoc.tp, "confirmed"), named: packSides(ivDoc.tb, "named"), names, teamKeys };
+  const formRuns = parseIvForm(ivDoc.tf);
+  const form = teamKeys.map((k, i) => ({
+    key: teamKey(teams[k] || k),
+    team: teams[k] || k,
+    results: formRuns[i] || [],
+  }));
+  const h2h = parseIvH2h(ivDoc.hth, teamKeys, teams).map((r) => ({
+    ...r,
+    key: teamKey(r.team),
+  }));
+  const weather = ivDoc.wU && typeof ivDoc.wU === "object" ? {
+    temp: ivDoc.wU.crT || "",
+    summary: ivDoc.wU.wC || "",
+    wind: ivDoc.wU.wS || "",
+    rain: ivDoc.wU.rP || "",
+  } : null;
+  return {
+    xi: packSides(ivDoc.tp, "confirmed"),
+    named: packSides(ivDoc.tb, "named"),
+    names,
+    teamKeys,
+    form,
+    h2h,
+    broadcast: String(ivDoc.b || "").trim() || "",
+    series: String(ivDoc.vsp?.t || "").trim() || "",
+    weather,
+  };
 }
 
 /**
@@ -1142,6 +1208,12 @@ export function buildMatch(row, live, card, prior = null, details = null) {
   };
   // Card XI first (also drives Not in XI via playingXI); details `tp` fills a side the card lacks; `tb` is the named squad until then.
   built.squads = mergeMatchSquads(matchSquads(built), details);
+  // Match-sheet extras from getIV4 (same payload the source's Match Updates page uses for form / H2H / broadcast).
+  if (details?.form?.length) built.sheetForm = details.form;
+  if (details?.h2h?.length) built.sheetH2h = details.h2h;
+  if (details?.broadcast) built.broadcast = details.broadcast;
+  if (details?.weather) built.weather = details.weather;
+  if (details?.series && !built.series) built.series = details.series;
   return built;
 }
 

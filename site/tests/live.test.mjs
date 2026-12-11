@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
-  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
+  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
 } from "@cricket/engine/live.js";
+
 import { identityIndex } from "@cricket/engine/identity.js";
 
 function pageHtml(payload) {
@@ -231,15 +232,17 @@ test("parseSchedule: toss delay / rain delay / toss-complete are live before the
   assert.equal(built.session, "Toss delay");
 });
 
-test("wantsCard: live rows, and priced rows within 6 h of the start; not tomorrow's, not finished ones", () => {
+test("wantsCard: live rows, priced upcoming within SHEET_AHEAD (21 d) for squads/form; not finished ones outside keep", () => {
   const now = Date.parse("2026-10-27T07:00:00Z");
   const row = (status, start) => ({ status, start });
   assert.equal(wantsCard(row("live", "2026-10-27T05:00:00Z"), now), true);
   assert.equal(wantsCard(row("upcoming", "2026-10-27T07:10:00Z"), now), true); // schedule page is ~5 min behind
   assert.equal(wantsCard(row("upcoming", "2026-10-27T08:20:00Z"), now), true); // 80 min out
-  assert.equal(wantsCard(row("upcoming", "2026-10-27T12:00:00Z"), now), true); // 5 h out: announced XIs often land before the toss
+  assert.equal(wantsCard(row("upcoming", "2026-10-27T12:00:00Z"), now), true); // 5 h out
   assert.equal(wantsCard(row("upcoming", "2026-10-27T06:30:00Z"), now), true);
-  assert.equal(wantsCard(row("upcoming", "2026-10-27T14:00:00Z"), now), false); // 7 h out: outside CARD_AHEAD_MS
+  assert.equal(wantsCard(row("upcoming", "2026-10-27T14:00:00Z"), now), true); // 7 h out: still inside SHEET_AHEAD for named squad
+  assert.equal(wantsCard(row("upcoming", "2026-11-10T07:00:00Z"), now), true); // ~14 d out
+  assert.equal(wantsCard(row("upcoming", "2026-11-20T07:00:00Z"), now), false); // ~24 d out: outside SHEET_AHEAD_MS
   assert.equal(wantsCard(row("upcoming", "2026-10-26T07:00:00Z"), now), false); // long gone, never scored
   assert.equal(wantsCard(row("final", "2026-10-27T05:00:00Z"), now), true, "a finished match keeps its scorecard for 24 hours");
   assert.equal(wantsCard(row("final", "2026-10-25T05:00:00Z"), now), false);
@@ -467,12 +470,30 @@ test("detailsPageUrl appends /match-details", () => {
 const DETAILS = "https://src.test/api/v3/getIV4?key=12ZV";
 const DETAILS_MAP = "https://src.test/mapping/getHomeMapDatamatchinfo";
 
+test("parseIvForm / parseIvH2h: source tf and hth (MLR W1L4 → LLLLW)", () => {
+  assert.deepEqual(parseIvForm("W1L4-W1L3W1"), [
+    ["L", "L", "L", "L", "W"],
+    ["W", "L", "L", "L", "W"],
+  ]);
+  assert.deepEqual(parseIvForm(""), []);
+  const h2h = parseIvH2h("4L:3-4N:7", ["4L", "4N"], { "4L": "Melbourne Renegades", "4N": "Perth Scorchers" });
+  assert.deepEqual(h2h, [
+    { key: "4L", team: "Melbourne Renegades", wins: 3 },
+    { key: "4N", team: "Perth Scorchers", wins: 7 },
+  ]);
+});
+
 test("parseDetailsPage: named squad from tb, playing XI from tp, both sides split on /", () => {
   const html = pageHtml({
     [DETAILS]: {
       t: "4L-4N",
       tb: "AZ3.42.1.1.0.0.0.0.1-15G.54.1.1.0.0.0.0.1/62.83.1.1.0.0.0.0.1-XZ.141.3.1.0.0.0.0.3",
       tp: "/",
+      tf: "W1L4-W1L3W1",
+      hth: "4L:3-4N:7",
+      b: "Star Sports",
+      wU: { crT: "28°C", wC: "Clear", wS: "10 km/h", rP: "10%" },
+      vsp: { t: "Big Bash League" },
     },
     [DETAILS_MAP]: {
       p: [{ f_key: "AZ3", n: "Josh Brown" }, { f_key: "15G", n: "Jake Fraser-McGurk" }, { f_key: "62", n: "Mitchell Marsh" }, { f_key: "XZ", n: "Ashton Turner" }],
@@ -488,6 +509,11 @@ test("parseDetailsPage: named squad from tb, playing XI from tp, both sides spli
   assert.equal(d.named[1].team, "Perth Scorchers");
   assert.equal(d.named[1].players[1].role, "ar");
   assert.deepEqual(d.xi, []);
+  assert.deepEqual(d.form[0].results, ["L", "L", "L", "L", "W"]);
+  assert.equal(d.h2h[1].wins, 7);
+  assert.equal(d.broadcast, "Star Sports");
+  assert.equal(d.weather.temp, "28°C");
+  assert.equal(d.series, "Big Bash League");
   const withXi = parseDetailsPage(pageHtml({
     [DETAILS]: { t: "4L-4N", tb: "", tp: "AZ3..1.1.0.0.0.0.1-15G..1.1.0.0.0.0.1/62..1.1.0.0.0.0.1" },
     [DETAILS_MAP]: {
@@ -519,7 +545,7 @@ test("mergeMatchSquads: confirmed XI beats named; named fills a side the card la
 
 test("buildMatch attaches named squads from match-details when the card has none", () => {
   const details = parseDetailsPage(pageHtml({
-    [DETAILS]: { t: "U-T", tb: "P0..1.1.0/P1..2.1.0", tp: "/" },
+    [DETAILS]: { t: "U-T", tb: "P0..1.1.0/P1..2.1.0", tp: "/", tf: "W2-L1W1", hth: "U:5-T:2", b: "Network" },
     [DETAILS_MAP]: {
       p: [{ f_key: "P0", n: "Babar Azam" }, { f_key: "P1", n: "Kusal Mendis" }],
       t: [{ f_key: "U", n: "Pakistan" }, { f_key: "T", n: "Sri Lanka" }],
@@ -530,6 +556,9 @@ test("buildMatch attaches named squads from match-details when the card has none
   assert.equal(m.squads[0].kind, "named");
   assert.equal(m.squads[0].players[0].name, "Babar Azam");
   assert.equal(m.squads[1].players[0].role, "bowl");
+  assert.deepEqual(m.sheetForm[0].results, ["W", "W"]);
+  assert.equal(m.sheetH2h[0].wins, 5);
+  assert.equal(m.broadcast, "Network");
 });
 test("parseCardPage batting, extras, FOW, yet-to-bat, bowling (hand-computed)", () => {
   const html = pageHtml({

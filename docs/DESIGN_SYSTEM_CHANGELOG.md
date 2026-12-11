@@ -15,6 +15,16 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-11 — MatchPreview: Crex prep + Form tab removed
+- **Path:** `site/src/components/app/match-preview.tsx`, `site/pages/Fixtures.tsx`, `site/packages/engine/match-news.js`, DesignSystem MatchPreview stage
+- **Change:** Preview is Crex-style prep: meta → form chips + last-game rows → H2H scoreboard → PillGroup squad tabs with `PlayerFace` → press cards with thumbnails (`image` from RSS/CSE/DOC). Fixture **Form** tab removed (`?tab=form` → preview). News parsers expose `safeImageUrl` / `rssItemImage`.
+- **Callers:** fixture Preview; `/design-system` MatchPreview stage; FormHeadline/FormChips still used elsewhere.
+
+### 2026-12-11 — MatchPreview: source form / H2H + squads
+- **Path:** `site/src/components/app/match-preview.tsx`, `site/packages/engine/live.js` (`parseIvForm`, `parseIvH2h`, `sheetForm` / `sheetH2h`, `SHEET_AHEAD_MS`)
+- **Change:** Preview shows source team form chips and H2H win counts from getIV4 (`tf` / `hth`), full named squads with Batter/Bowler/All Rounder labels, broadcast/weather when present, then news availability strips and our dataset meetings. Form prefers `match.sheetForm` over store form. Page fetches for upcoming priced matches extend to 21 days (`SHEET_AHEAD_MS`) so named squads appear like the source Match Updates page.
+- **Callers:** fixture Preview tab (`Fixtures.tsx`). Local: `LIVE_LOCAL=1` + `LIVE_SOURCE_BASE` so `/api/live` carries squads before deploy.
+
 ### 2026-12-11 — MatchPreview: raw prep + news links
 - **Path:** `site/src/components/app/match-preview.tsx`, `site/packages/engine/match-news.js`, `site/api/match-news.js`
 - **Change:** Preview is raw match sheet (named squad / confirmed XI from live) plus free news/search link strips (availability / squad / preview) with soft tags; dropped last-N XI frequency as the hero “availability” story. H2H / form remain numbers only.
