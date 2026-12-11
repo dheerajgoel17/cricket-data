@@ -1285,3 +1285,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/match-preview.tsx`
 - **Change:** a squad row whose player is in our data is a link to `/player/:idx` (the same Item row, rendered as a link); unmatched names stay plain rows.
 - **Callers:** Preview Squads only.
+
+### 2026-12-11 — BroadcasterBadge: every logo on a white plate, light-theme artwork
+- **Path:** `site/src/components/app/broadcaster-badge.tsx`, `site/packages/engine/broadcaster-logos.js`
+- **Change:** all broadcaster logos sit on a white plate; the resolver now asks for the light-theme (dark-on-light, full wordmark) artwork, and stored dark-theme URLs are rewritten to it at render. Fixes the dark JioHotstar mark vanishing and FanCode showing only its square icon.
+- **Callers:** Preview "Watch" row, design-system stage.

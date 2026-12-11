@@ -82,7 +82,7 @@ test("resolve: falls through the sources in order and says where it came from", 
 test("resolve: the brand-asset CDN is the last resort, needs a client id and a transparent PNG", async () => {
   const fan = { name: "FanCode", regions: ["IN"], url: "https://fancode.com/" };
   const u = brandfetchUrl("fancode.com", "abc 1");
-  assert.equal(u, "https://cdn.brandfetch.io/fancode.com/w/400/theme/dark/fallback/404/logo.png?c=abc%201");
+  assert.equal(u, "https://cdn.brandfetch.io/fancode.com/w/400/theme/light/fallback/404/logo.png?c=abc%201");
   const get = async (x) => (x === u ? img("image/png", png6()) : { ok: false, headers: { get: () => null }, text: async () => "" });
   const ctx = { iptv: { channels: [], logos: [] }, tvPaths: [], get };
   const r = await resolveBroadcaster(fan, { ...ctx, brandfetchId: "abc 1" });
