@@ -25,3 +25,4 @@ Phases 1 and 3 shipped (PR 547). Phase 2 (boxed groups to hairline blocks, text 
 
 Reference pass (marked): flat KPI bands (analytics dashboards), a count beside the section label (property-manager "Waiting on you 3"), loaders without a box. Sticky chip bands now end in a hairline. Review at 390 / 820 / 1280 done (Home, Props, Player, fixture header, Tips, Leagues); Player header spacing fixed. Kept on purpose: the Props day strip, match chips and prop chips (live status on the match chips is primary navigation; Filters already holds the same match choice), and the Tips record card (a self-contained unit).
 
+Apple pass: separators inset to the text on DirectoryList and Props rows (iOS list convention). Already iOS-like and kept: floating tab bar, translucent sticky bands, segmented controls, press scale, 44 px targets.

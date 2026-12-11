@@ -1351,3 +1351,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Change:** row separators start at the text (after the crest / face), not at the screen edge, as in iOS lists; rows without media start at the gutter. Principle taken from Apple list conventions after inspecting the music-player reference; the rest of that reference needs a browser extension to show data, so nothing else was copied.
 - **Callers:** Teams, Venues, Players, Competitions.
 
+### 2026-12-11 — Inset separators on Props rows
+- **Path:** `site/src/components/app/hot-props.tsx` (`CompactPropItem`)
+- **Change:** the hairline between prop rows starts at the name (after the face), like an iOS list, instead of at the screen edge. Same rule as `DirectoryList`.
+- **Callers:** Props screener, Home rail (phone), fixture Props tab, Hot props.
+
