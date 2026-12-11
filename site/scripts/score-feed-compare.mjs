@@ -1,5 +1,5 @@
 // Reads each live match every round, from the polled score record, from the match page we scrape and (with SITE_URL) from our own /api/live,
-// and records which showed a new score first and where the decoding disagrees. Changes nothing the site shows. score-log.yml runs it with --store
+// and records which showed a new score first and where the decoding disagrees. Changes nothing the site shows. The manual score-log.yml diagnostic runs it with --store
 // (SUPABASE_URL, SUPABASE_SERVICE_KEY) so there is a log to look back at; --idle ends a run after that many minutes with nothing live.
 //   LIVE_SOURCE_BASE=… LIVE_FEED_BASE=… node scripts/score-feed-compare.mjs [--minutes 10] [--every 4] [--matches 3] [--fmt T20] [--out log.jsonl] [--store] [--idle 15]
 // LIVE_FEED_BASE is where the records are, as the site's own LIVE_FEED_BASE.

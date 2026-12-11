@@ -86,28 +86,32 @@ export const loadFirsts = async (opts) => (await loadPrev(opts)).firsts;
  * `rounds` reads `gapMs` apart. A round with nothing in play is written (so the row says "nothing on" and is fresh) and ends the run; a failed round is logged and the next one tries again.
  * `record(matches, at)`, when given, appends the round to the log after the row is saved; it runs while the next gap is slept, and a failure in it is a warning, never a failed round.
  * `firsts` is what the last run remembered of where each live batter's / side's line first stood (`stampFirst`): every round stamps it on the lines (`first`) and keeps it in the row, so a line that opened in play, with no pre-match line, still has its first value however far it has moved.
+ * `loadScores` is called lazily once per successful round read and shared by the line trail and archive. A failed call is not memoized.
  * Returns what it did: { reads, saved, failed, matches } (the last count of started matches), plus { logged, unchanged } with a log.
  */
-export async function run({ read, save, trail = null, record = null, sleep = sleepMs, rounds = ROUNDS, gapMs = GAP_MS, now = () => new Date(), log = console.log, firsts: firsts0 = {}, prev = null }) {
+export async function run({ read, save, trail = null, record = null, loadScores = null, sleep = sleepMs, rounds = ROUNDS, gapMs = GAP_MS, now = () => new Date(), log = console.log, firsts: firsts0 = {}, prev = null }) {
   const out = { reads: 0, saved: 0, failed: 0, matches: 0, ...(record ? { logged: 0, unchanged: 0 } : {}) };
   let logging = Promise.resolve(), firsts = firsts0, last = prev || { matches: [], asOf: null };
-  const logRound = (matches, at) => record(matches, at).then((r) => { out.logged += r.rows; out.unchanged += r.unchanged; }, (e) => log(`::warning::in-play log failed: ${String(e.message || e).slice(0, 120)}`));
+  const logRound = (matches, at, roundScores) => record(matches, at, roundScores).then((r) => { out.logged += r.rows; out.unchanged += r.unchanged; }, (e) => log(`::warning::in-play log failed: ${String(e.message || e).slice(0, 120)}`));
   for (let i = 0; i < rounds; i++) {
     if (i > 0) await Promise.all([sleep(gapMs), logging]);
     else await logging;
     out.reads++;
     try {
       const matches = await read(), at = now().toISOString(), stamped = stampFirst(matches, firsts, Date.parse(at));
+      // One successful score read represents this round, not the next round or another match time.
+      let scoreRead = null;
+      const roundScores = loadScores ? () => (scoreRead ||= Promise.resolve().then(loadScores).catch((e) => { scoreRead = null; throw e; })) : null;
       // what the books have suspended or pulled since the last snapshot stays, marked held (the log below records only what is offered)
       const held = holdLines(last.matches, stamped.matches, last.asOf || at, Date.parse(at));
       // each market's line is chosen here and its moves kept, so the row and its graph agree; a failure only misses a point
-      const kept = trail ? await trail(held, at).catch((e) => { log(`::warning::line history failed: ${String(e.message || e).slice(0, 120)}`); return held; }) : held;
+      const kept = trail ? await trail(held, at, roundScores).catch((e) => { log(`::warning::line history failed: ${String(e.message || e).slice(0, 120)}`); return held; }) : held;
       await save({ asOf: at, source: "inplay", matches: kept, firsts: stamped.firsts });
       last = { matches: kept, asOf: at };
       firsts = stamped.firsts;
       out.saved++;
       out.matches = matches.length;
-      if (record && matches.length) logging = logRound(matches, at);
+      if (record && matches.length) logging = logRound(matches, at, roundScores);
       if (!matches.length) break; // nothing on: no point reading again this minute
     } catch (e) {
       out.failed++;
@@ -133,7 +137,7 @@ async function main() {
   const siteUrl = String(process.env.SITE_URL || "");
   const scores = siteUrl ? () => readScores({ siteUrl, wrapKey: String(process.env.DATA_WRAP_KEY || "").trim() }) : null;
   const prev = await loadPrev({ base, key });
-  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), trail: createTrailer(trailStore({ base, key }), scores), record, firsts: prev.firsts, prev });
+  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), trail: createTrailer(trailStore({ base, key })), record, loadScores: scores, firsts: prev.firsts, prev });
   console.log(JSON.stringify(out));
 }
 

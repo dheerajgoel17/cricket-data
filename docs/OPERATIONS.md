@@ -88,7 +88,7 @@ The Supabase table `market_log` (migration `20261206b_market_log.sql`) holds wha
 ## Live scores: polled record first, page fallback
 With `LIVE_FEED_BASE` set (GitHub secret, passed to the Cloudflare Worker by `site.yml`; the address the source's own pages poll, up to the endpoint name), `/api/live` reads a live match's record and scorecard rows from there on every snapshot (up to 12 matches, priced first; `POLL_BUDGET`) and lays them over the match and scorecard pages, which are then read every 15 s. The page is shown as it is whenever the record cannot be laid over it: its decoding does not match the page's own words, another innings or batting side, behind the page, a player with no name, or a failed read (`engine/score-feed.js`, every format). `reads.polled` in the `/api/live` body counts the matches served from the record. **To switch it off:** delete the secret and rerun the Site workflow (a secret already on the Worker has to be removed with `wrangler secret delete LIVE_FEED_BASE`). The address is an undocumented endpoint: expect it to change without notice.
 
-**Score log.** `score-log.yml` runs the compare script while matches are live and keeps, in the private `inplay-history` bucket under `scores/<day>/`, when the record, the page and our own `/api/live` first showed each score, every gap between them, failed reads and decoding mismatches. To look back: Actions → Score log → Run workflow with `report_days` (default 7), or `node scripts/score-log-report.mjs --days 7`. Positive seconds mean the record was first.
+**Score log (manual diagnostic).** Nothing on the site reads this log. There is no schedule. In Actions → Score log → Run workflow, set `report_days` (for example, 7) to read previously collected logs, or select `compare_live` to record a new 25-minute comparison during play. Logs stay in the private `inplay-history` bucket under `scores/<day>/`. Positive seconds mean the source record was first.
 
 To measure by hand: `cd site && LIVE_SOURCE_BASE=... LIVE_FEED_BASE=... node scripts/score-feed-compare.mjs --minutes 25 --out /path/outside/the/repo.jsonl`.
 
@@ -311,9 +311,10 @@ In a three-way market, a single price on another selection cannot close an entry
 | `balls-update.yml` | minute 47 of every second hour (00, 02, ... 22) |
 | `tips-poll.yml` | every five minutes |
 | `inplay.yml` | every minute (a run takes about a minute, so the next one starts when it finishes) |
-| `score-log.yml` | :17 and :47 (a run lasts while matches are live) |
 
 For each job it reads the workflow's latest runs (`GET /repos/<repo>/actions/workflows/<file>/runs?branch=main&per_page=5`; pull-request dry runs are ignored, they commit nothing) and **skips** when a run was created since the slot began (GitHub's own cron firing late never doubles a run) or when one is queued or in progress (a run still "running" after 2 hours is stuck and does not block). Otherwise it starts the workflow: `POST .../dispatches` with `{"ref":"main"}` and the token as `Authorization: Bearer`. A slot that is handled costs no further calls; a failed call is retried after 5 minutes; one job failing never stops the others, and the cron handler never throws (it logs and counts). A late run still gets its slot: if the previous run is still going when a slot starts, the dispatch follows as soon as it has finished.
+
+The score-feed speed comparison is manual-only. Deploy the updated scheduler Worker to remove dispatches from an older Worker. In the meantime, dispatches without an explicit diagnostic input skip the workflow's runner.
 
 Left alone: the daily 03:17 scraper backfill and the weekly value-bets refit (they stay on GitHub's cron; a dispatch is a plain 30-minute or hourly run). The workflows' own `schedule:` crons stay as the fallback; if both fire in one slot the second is just another run in the workflow's `concurrency` group (GitHub keeps only one *pending* run per group, so a newer pending run replaces an older one; `scraper-update.yml` and `balls-update.yml` share a group). A dispatched `scraper-update.yml` run does not run the sitemap health check (new input `health_check`, off by default; the daily run still does).
 
