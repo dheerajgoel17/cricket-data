@@ -1,6 +1,6 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
 
 import { shownLive } from "./inplay-lines.js";
 import { cardFromRows, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
@@ -74,6 +74,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const others = sourceLive.filter((m) => !listed.includes(m)).map((m) => (m.fmt === "Test" && mineById.get(m.id)?.format === "FC" ? { ...m, fmt: "FC" } : m))
         .filter((m) => !gaps.some((g) => g.id === m.id));
       const scheduled = scheduledLive([...listed, ...gaps, ...others, ...available], mine, base(), now());
+      for (const m of [...gaps, ...scheduled]) m.url = relinkByName(m.url, homeHtml, schedule); // the source may link the match by a newer id than our schedule has
       for (const m of scheduled) if (cache.get(m.url)?.pages.live?.status === "final") m.status = "final"; // our Live row is behind: its page is not asked again every round
       const unpriced = new Set([...others, ...scheduled]);
       const rows = [...listed, ...gaps, ...unpriced];

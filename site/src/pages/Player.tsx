@@ -49,7 +49,7 @@ import { MatchupRates, NextFilters, NextMatch, UnpricedNote } from "@/components
 import { Field, HOME_AWAY, NativeSelect } from "@/components/app/forms";
 import { TeamBadge } from "@/components/app/badges";
 import { ChartBars } from "@/components/app/chart";
-import { HeroWash, sideAccent } from "@/components/app/hero-wash";
+import { HeroWash } from "@/components/app/hero-wash";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { PillGroup } from "@/components/app/pill-group";
 import { PropStar, StarButton } from "@/components/app/star";
@@ -126,14 +126,14 @@ function PlayerHeader({ idx, name, team, teamIx, test, fmts }: { idx: number; na
   return (
     <section className="flex items-end justify-between gap-snug">
       <div className="grid min-w-0 flex-1 content-start gap-tight pt-snug">
-        <h1 className="text-display font-emphasis leading-tight tracking-tight"><PlayerName idx={idx} always fallback={name} /></h1>
+        <h1 className="large-title"><PlayerName idx={idx} always fallback={name} /></h1>
         <p className="text-body leading-snug text-muted-foreground"><span className="block truncate">{team}</span>{profile && <span className="block">{profile}</span>}</p>
         <div className="flex items-center gap-snug pt-snug">
           <Link to={`/team/${teamIx}`} aria-label={`${team} page`} className="grid min-h-(--touch) place-items-center active:opacity-70"><TeamBadge name={team} size="xl" /></Link>
           <StarButton kind="player" idx={idx} className="size-(--touch)" />
         </div>
       </div>
-      <PlayerPortrait idx={idx} team={team} test={test} className="w-36 self-end lg:w-44" />
+      <PlayerPortrait idx={idx} team={team} test={test} className="w-36 self-end lg:w-28" />
     </section>
   );
 }
@@ -258,17 +258,17 @@ function PlayerScreen({ idx }: { idx: number }) {
       </div>
       {/* Sticky chrome stays solid elevated when stuck (shell flush). Wash is hero-bound only — scrolls away with identity (app EntityHeroWash twin). */}
       <StickyFilterBand>
-        {fmts.length > 1 && (
-          <div className="border-b border-hairline px-gutter pt-snug">
-            <PillGroup sub layoutId="pl-fmt" label="Format" value={String(fmtVal)} onChange={(v) => navigateWith({ fmt: v, line: "", scope: "", start: "" })}
-              items={fmts.map(([i, f]) => [String(i), f])} />
-          </div>
-        )}
         <div className="flex flex-col gap-snug px-gutter py-snug">
-          {testBat && (
-            <PillGroup layoutId="pl-scope" label="Innings" value={String(scope)} onChange={(v) => navigateWith({ scope: v, line: "" })}
-              items={[0, 1, 2].map((n) => [String(n), SCOPE_LABEL[n]] as [string, string])} />
-          )}
+          <div className="flex min-w-0 flex-col gap-snug md:flex-row md:items-center">
+            {fmts.length > 1 && (
+              <PillGroup sub layoutId="pl-fmt" label="Format" value={String(fmtVal)} onChange={(v) => navigateWith({ fmt: v, line: "", scope: "", start: "" })}
+                items={fmts.map(([i, f]) => [String(i), f])} />
+            )}
+            {testBat && (
+              <PillGroup className="md:w-auto" layoutId="pl-scope" label="Innings" value={String(scope)} onChange={(v) => navigateWith({ scope: v, line: "" })}
+                items={[0, 1, 2].map((n) => [String(n), SCOPE_LABEL[n]] as [string, string])} />
+            )}
+          </div>
           <div className="flex min-w-0 items-center gap-snug">
             <PillGroup chips className="min-w-0 flex-1" layoutId="pl-stat" label="Prop" value={stat} onChange={(k) => { track("player_stat", { stat: k, offered: pricedSet.has(k) ? 1 : 0 }); navigateWith({ stat: k, line: "", side: q.side }); }} items={statItems} />
             <FilterButton count={activeFilters.length} onClick={() => {
@@ -287,7 +287,7 @@ function PlayerScreen({ idx }: { idx: number }) {
           </div>
         )}
       </StickyFilterBand>
-      <HeroWash page accent={sideAccent(side)} className="-mx-gutter px-gutter">
+      <HeroWash page side={side} className="-mx-gutter px-gutter">
         <PlayerHeader {...{ idx, name, fmts }} team={side} teamIx={sideIx} test={isMultiDay(fmtVal)} />
       </HeroWash>
       {loading ? <PlayerSkeleton />
@@ -463,7 +463,8 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
           </div>
         </>
       ) : (
-      <DetailSplit className={!ladder ? "lg:grid-cols-1" : undefined}>
+      <>
+        {/* Match Fancy shape: the chart runs the full width; the split (what the line means | the Lines rail) sits under it. */}
         <section className="flex min-w-0 flex-col gap-stack">
           {next ? <NextMatch {...{ next, line, side, book: next.priced ? book : null, statLabel: res.statLabel, fmt, standing, out }} /> : null}
           <div className={cn("flex items-center justify-between gap-stack pb-snug", CARD)}>
@@ -482,6 +483,9 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
           </div>
           {!book ? <UnpricedNote statLabel={res.statLabel} /> : null}
           <ChartBars entries={shown} line={line} side={side} height={phone ? 240 : 340} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
+        </section>
+        <DetailSplit className={!ladder ? "lg:grid-cols-1" : undefined}>
+        <section className="flex min-w-0 flex-col gap-stack">
           {/* Fancy shape: centred O/U stepper; side + star beside; booked lines live in the ladder (no Alt lines chip). */}
           <div className="flex flex-wrap items-center justify-center gap-snug lg:justify-start">
             <PillGroup segmented layoutId="pl-side" label="Side" value={side} onChange={(v) => { setSide(v); keep({ line, side: v }); }} items={[["over", "O"], ["under", "U"]]} />
@@ -596,10 +600,11 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
           </StickyPanel>
         )}
       </DetailSplit>
+      </>
       )}
 
       <div ref={tabRef} className="flex scroll-mt-[calc(var(--header-h)+var(--control)+var(--space-tight)*2)] flex-col gap-stack">
-        <div className="-mx-gutter border-b border-hairline px-gutter"><PillGroup sub layoutId="pl-tab" label="Sections" value={tabItems.some(([k]) => k === tab) ? tab : tabItems[0][0]} onChange={switchTab} items={tabItems} /></div>
+        <div><PillGroup sub layoutId="pl-tab" label="Sections" value={tabItems.some(([k]) => k === tab) ? tab : tabItems[0][0]} onChange={switchTab} items={tabItems} /></div>
         <AnimatedHeight>
           <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER, ease: EASE }} className="flex flex-col gap-stack">
             {tab === "lines" && !book && <LadderTable bleed ladder={res.ladder} />}

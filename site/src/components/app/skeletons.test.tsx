@@ -3,7 +3,8 @@ import { resolve } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SKELETON_BY_SHAPE, type SkeletonShape } from "./skeletons";
-import { SKELETON_ROUTES, SKELETON_SHAPES } from "@/lib/skeleton-routes";
+import { SKELETON_ROUTES, SKELETON_SHAPES, routeShape } from "@/lib/skeleton-routes";
+import { PageSkeleton } from "./skeletons";
 
 const root = resolve(__dirname, "../../..");
 
@@ -60,3 +61,19 @@ function shapeToken(shape: SkeletonShape): string {
   };
   return map[shape];
 }
+
+describe("one skeleton per page, whatever layer is loading", () => {
+  it.each([
+    ["/", "home"], ["/player/1132", "player"], ["/fixture/2026-12-09-a-v-b/fancy", "match"], ["/team/22", "list"], ["/teams", "list"],
+    ["/venue/7", "ground"], ["/leagues", "league"], ["/league/3", "league"], ["/props", "rows"], ["/fancy", "rows"], ["/tips/", "rows"], ["", "home"],
+  ])("%s loads as %s", (path, shape) => { expect(routeShape(path)).toBe(shape); });
+
+  it("PageSkeleton takes the shape of the address, so the cold start, the page chunk and the history gate agree", () => {
+    for (const [path, mark] of [["/player/1", "player"], ["/leagues", "league"], ["/props", "rows"], ["/", "rail"]] as const) {
+      window.history.pushState({}, "", path);
+      const { container, unmount } = render(<PageSkeleton />);
+      expect(container.querySelector(`[data-skeleton="${mark}"]`), path).toBeTruthy();
+      unmount();
+    }
+  });
+});

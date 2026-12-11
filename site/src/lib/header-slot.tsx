@@ -31,10 +31,14 @@ export function HeaderActions({ children }: { children: ReactNode }) {
  * Use on every tab except Fixtures / Home (those keep the wordmark). Search + account stay via Header for top-level owned bars.
  */
 export function TabTitle({ children }: { children: ReactNode }) {
+  const past = useScrolled(44);
   return (
-    <HeaderActions>
-      <h1 className="min-w-0 flex-1 truncate text-title font-emphasis tracking-tight">{children}</h1>
-    </HeaderActions>
+    <>
+      <HeaderActions>
+        <p aria-hidden className={`min-w-0 flex-1 truncate text-title font-emphasis tracking-tight transition-opacity duration-200 lg:opacity-100 ${past ? "opacity-100" : "opacity-0"}`}>{children}</p>
+      </HeaderActions>
+      <h1 className="large-title lg:sr-only">{children}</h1>
+    </>
   );
 }
 

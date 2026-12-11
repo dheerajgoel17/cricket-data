@@ -50,7 +50,7 @@ function AccountControl() {
         <UserCircleIcon className="size-5 text-primary" />
       </button>
       {open && (
-        <div className="absolute right-0 top-[calc(100%+var(--spacing-tight))] z-50 min-w-48 overflow-hidden rounded-xl bg-card py-tight ring-1 ring-hairline" role="menu">
+        <div className="absolute right-0 top-[calc(100%+var(--spacing-tight))] z-50 min-w-48 overflow-hidden rounded-2xl material py-tight shadow-xl" role="menu">
           <p className="truncate px-inset py-tight text-footnote text-muted-foreground" title={label}>{label}</p>
           <button type="button" role="menuitem" className="block w-full px-inset py-snug text-left text-callout hover:bg-muted" onClick={() => { setOpen(false); void signOut(); }}>Sign out</button>
         </div>
@@ -71,7 +71,7 @@ export function Header() {
   // Top-level tabs (Fancy / Props) that own the bar keep search + account — only drill-ins (fixture, player) replace the whole phone chrome.
   const keepTools = !own || isTopLevel(pathname);
   return (
-    <header className={cn("sticky top-0 z-50 h-header text-foreground transition-colors duration-200", wash && !scrolled ? "bg-transparent ring-0" : slot?.flush ? "bg-card" : "bg-background ring-1 ring-hairline")}>
+    <header className={cn("sticky top-0 z-50 h-header text-foreground transition-[background-color,box-shadow] duration-200", wash ? (scrolled ? "chrome-bar shadow-[0_0.5px_0_var(--hairline)]" : "bg-transparent") : slot?.flush ? "bg-card" : scrolled ? "chrome-bar shadow-[0_0.5px_0_var(--hairline)]" : "bg-background")} style={{ paddingTop: "env(safe-area-inset-top)", height: "calc(var(--header-h) + env(safe-area-inset-top))" }}>
       <div className="mx-auto flex h-full items-center gap-snug px-gutter">
         <SidebarTrigger className="-ml-2 hidden text-foreground hover:bg-muted hover:text-foreground lg:inline-flex" aria-label="Toggle sidebar" />
         {down && <button type="button" aria-label="Back" onClick={back} className="-ml-2 grid size-(--touch) shrink-0 place-items-center rounded-full text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring active:bg-muted lg:hidden"><ChevronLeftIcon className="size-6" /></button>}

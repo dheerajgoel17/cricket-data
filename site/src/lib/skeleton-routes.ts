@@ -28,6 +28,20 @@ export const SKELETON_ROUTES: readonly SkeletonRoute[] = [
   { id: "leagues", page: "Leagues · tournament stats", shape: "league", file: "components/app/tournament-stats.tsx" },
 ] as const;
 
+/** What a route's content looks like while it loads (`RouteSkeleton`). One map for every layer that can be loading, so they agree. */
+export type RouteShape = "home" | "player" | "match" | "list" | "ground" | "league" | "rows";
+
+export function routeShape(pathname: string): RouteShape {
+  const p = String(pathname || "/").replace(/\/+$/, "") || "/";
+  if (p === "/") return "home";
+  if (p.startsWith("/player/")) return "player";
+  if (p.startsWith("/fixture/")) return "match";
+  if (/^\/venue\/[^/]+$/.test(p)) return "ground";
+  if (/^\/team\/[^/]+$/.test(p) || p === "/teams" || p === "/players" || p === "/pair" || p === "/odds" || p === "/glossary") return "list";
+  if (p === "/leagues" || p === "/competitions" || p.startsWith("/league/")) return "league";
+  return "rows"; // props, fancy, tips, and anything else
+}
+
 export const SKELETON_SHAPES: readonly SkeletonShape[] = [
   "home-props", "rows", "grid", "list", "match", "scorecard", "tape", "fancy", "rail", "app", "player", "ground", "league",
 ];

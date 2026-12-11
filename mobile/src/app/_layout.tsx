@@ -53,7 +53,7 @@ export default function RootLayout() {
     [font.light]: require("../../assets/fonts/Satoshi-Light.ttf"),
     [font.regular]: require("../../assets/fonts/Satoshi-Regular.ttf"),
     [font.medium]: require("../../assets/fonts/Satoshi-Medium.ttf"),
-    [font.bold]: require("../../assets/fonts/Satoshi-Bold.ttf"),
+    [font.bold]: require("../../assets/fonts/Satoshi-SemiBold.ttf"),
     [font.dataDefault]: BarlowCondensed_300Light,
     [font.data]: BarlowCondensed_700Bold,
     [font.dataLight]: BarlowCondensed_500Medium,

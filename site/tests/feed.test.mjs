@@ -374,3 +374,28 @@ test("every match in play is published: priced first, then unpriced ones, and a 
   assert.equal(body.matches[1].teams[0].runs, 379);
   assert.ok(body.matches.every((m) => !("url" in m)));
 });
+
+test("a first-class match whose id our schedule has stale is read from the page the source links it by now", async () => {
+  const csv = "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+    + `${START},FC1,Shield,FC,male,Victoria,Queensland,V,Live,/match/vic-v-qld-shield-match-updates-OLD1,\n`;
+  const fcPage = pageHtml({ [LIVE]: { team1_f_n: "Victoria", team2_f_n: "Queensland", status: 1, score1: "379-8", over1: "100.0" } });
+  const asked = [];
+  const feed = createFeed({
+    base: () => "https://src.test",
+    getJson: async () => ({}),
+    getText: async () => csv,
+    loadIdentity: async () => NO_IDENTITY,
+    getHtml: async (url) => {
+      asked.push(url);
+      if (url.includes("-NEW1")) return fcPage;
+      if (url.includes("-OLD1")) return ""; // the old page is a 404: nothing comes back
+      return url === "https://src.test/" ? `${schedule}<a href="/match/vic-v-qld-shield-match-updates-NEW1">card</a>` : schedule;
+    },
+    cardBudgetMs: Infinity,
+    now: () => Date.parse(START) + 3600e3,
+  });
+  const body = await feed.snapshot();
+  const fc = body.matches.find((m) => m.id === "FC1");
+  assert.equal(fc?.teams[0].runs, 379, "the score comes from the newer page");
+  assert.ok(asked.some((u) => u.includes("-NEW1")) && !asked.some((u) => u.includes("-OLD1")), "the old page is not asked");
+});

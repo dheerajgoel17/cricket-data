@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
+import { routeShape } from "@/lib/skeleton-routes";
 
 // Skeletons shaped like the real content (same row heights, radii and grids), so the page does not jump when data arrives.
 
@@ -183,11 +184,34 @@ export function HomePropsSkeleton() {
 }
 
 /** Content fallback inside the mounted shell. */
-export function PageSkeleton() {
-  return <div role="status" aria-label="Loading page"><RowsSkeleton rows={3} /></div>;
+/**
+ * The one loading state of a page, whatever is loading it: the lazy page chunk, the match history, the cold start. It is picked from the address (`routeShape`), so a page
+ * shows one skeleton in the shape of its content from the first paint to its data, never a home-shaped one and then a list-shaped one and then its own.
+ */
+export function RouteSkeleton() {
+  switch (routeShape(typeof location === "undefined" ? "/" : location.pathname)) {
+    case "home":
+      return (
+        <div className="flex flex-col gap-section">
+          <RailSkeleton />
+          <section className="flex flex-col gap-stack"><h2 className="label-cap text-footnote text-muted-foreground">Props</h2><HomePropsSkeleton /></section>
+        </div>
+      );
+    case "player": return <PlayerSkeleton />;
+    case "match": return <><MatchHeaderSkeleton /><div className="pt-stack"><RowsSkeleton rows={5} /></div></>;
+    case "list": return <ListSkeleton rows={6} />;
+    case "ground": return <GroundSkeleton />;
+    case "league": return <LeagueSkeleton />;
+    default: return <RowsSkeleton rows={6} />;
+  }
 }
 
-/** Cold start, before the application shell can mount. */
+/** Inside the mounted shell. */
+export function PageSkeleton() {
+  return <div role="status" aria-label="Loading page"><RouteSkeleton /></div>;
+}
+
+/** Cold start, before the application shell can mount: the shell's own bars, then the same route-shaped content the page shows next (`RouteSkeleton`). */
 export function AppSkeleton() {
   return (
     <div data-skeleton="app" role="status" aria-label="Loading" className="min-h-screen">
@@ -202,10 +226,7 @@ export function AppSkeleton() {
             {[0, 1, 2].map((i) => <Skeleton key={i} className="h-3 w-16" />)}
             <Skeleton className="ml-auto h-3 w-5" />
           </div>
-          <div className="flex flex-col gap-section pt-stack">
-            <RailSkeleton />
-            <section className="flex flex-col gap-stack"><h2 className="label-cap text-footnote text-muted-foreground">Props</h2><HomePropsSkeleton /></section>
-          </div>
+          <div className="pt-stack"><RouteSkeleton /></div>
         </div>
       </div>
       <div aria-hidden className="fixed inset-x-0 bottom-0 flex h-[calc(var(--tabbar-h)+env(safe-area-inset-bottom))] items-center justify-around border-t border-hairline bg-background lg:hidden">
