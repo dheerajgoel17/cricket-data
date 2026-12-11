@@ -88,3 +88,15 @@ test("buildMatchNews merges, filters, groups byKind", () => {
   assert.equal(body.byKind.availability.length, 1);
   assert.equal(body.byKind.preview.length, 0);
 });
+
+test("newsLocale: edition follows the league, then the sides, default India", async () => {
+  const { newsLocale } = await import("@cricket/engine/match-news.js");
+  assert.equal(newsLocale("Perth Scorchers", "Melbourne Renegades", "Big Bash League").gl, "AU");
+  assert.equal(newsLocale("Mumbai Indians", "Chennai Super Kings", "Indian Premier League").ceid, "IN:en");
+  assert.equal(newsLocale("Oval Invincibles", "London Spirit", "The Hundred").hl, "en-GB");
+  assert.equal(newsLocale("Karachi Kings", "Lahore Qalandars", "Pakistan Super League").gl, "PK");
+  assert.equal(newsLocale("Durban's Super Giants", "Paarl Royals", "SA20").gl, "ZA");
+  assert.equal(newsLocale("Sri Lanka", "Zimbabwe", "").gl, "IN");
+  assert.equal(newsLocale("Wellington", "Auckland", "Super Smash").gl, "NZ");
+  assert.equal(newsLocale("Foo", "Bar", "").gl, "IN");
+});
