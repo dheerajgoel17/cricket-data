@@ -1275,3 +1275,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/match-preview.tsx`
 - **Change:** the win bar's two halves use each side's team colour (`teamColors`, same pair logic as the scoreboard) instead of primary / grey.
 - **Callers:** Preview only.
+
+### 2026-12-11 — MatchPreview: H2H bar colours read from the crests
+- **Path:** `site/src/components/app/match-preview.tsx`, `site/src/lib/useLogoColor.ts`, `site/packages/engine/logo-color.js`
+- **Change:** each half of the head-to-head bar takes the most common vivid colour of that team's crest (one cached 32 px canvas read), lifted if too dark for the dark theme; falls back to the known club colour, and to neutral if the two crests are near-identical.
+- **Callers:** Preview only.

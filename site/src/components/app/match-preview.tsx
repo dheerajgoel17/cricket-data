@@ -19,6 +19,9 @@ import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/comp
 import { TeamBadge, PlayerFace } from "./badges";
 import { FormChips, FormGames } from "./recent-form";
 import { formatKickoff, formatTemp, formatWind } from "@cricket/engine/units.js";
+import { useLogoColor } from "@/lib/useLogoColor";
+import { teamLogos } from "@/lib/assets";
+import { colorDistance } from "@cricket/engine/logo-color.js";
 import { teamColor, teamColors } from "@/lib/team-colors";
 import { broadcastersFor } from "@cricket/engine/broadcasters.js";
 import { useCountry } from "@/lib/useCountry";
@@ -71,8 +74,12 @@ function SheetH2h({ rows, aName, bName }: { rows: any[]; aName: string; bName: s
   const a = rows.find((r) => r.key === teamKey(aName) || teamKey(r.team) === teamKey(aName));
   const b = rows.find((r) => r.key === teamKey(bName) || teamKey(r.team) === teamKey(bName));
   if (!a && !b) return null;
-  // each side keeps its own colour (teamColors would swap a close hue, e.g. red vs orange, for slate); only an identical pair falls back
-  const colours = teamColor(aName) === teamColor(bName) ? teamColors(aName, bName) : [teamColor(aName), teamColor(bName)];
+  // each side takes its crest colour (read from the logo), else its known club colour
+  const { photos } = useData();
+  const la = useLogoColor(teamLogos(photos, aName)[0] ?? undefined), lb = useLogoColor(teamLogos(photos, bName)[0] ?? undefined);
+  const base = teamColor(aName) === teamColor(bName) ? teamColors(aName, bName) : [teamColor(aName), teamColor(bName)];
+  let colours = [la || base[0], lb || base[1]];
+  if (colorDistance(colours[0], colours[1]) < 70) colours = [colours[0], "#6b7280"]; // two near-identical crests: the second goes neutral so the split still reads
   const aw = a?.wins ?? 0, bw = b?.wins ?? 0, tot = aw + bw;
   return (
     <div className="flex flex-col gap-snug" aria-label="Head to head">
