@@ -23,5 +23,5 @@ Measured on the code (site/src/pages + components/app), not guessed. Each phase 
 ## Status
 Phases 1 and 3 shipped (PR 547). Phase 2 (boxed groups to hairline blocks, text loaders to skeletons) and phase 4 (focus ring, reduced-motion audit: global `MotionConfig` + CSS already covers every motion use, bundle unchanged) shipped with this change.
 
-Reference pass (marked): flat KPI bands (analytics dashboards), a count beside the section label (property-manager "Waiting on you 3"), loaders without a box. Sticky chip bands now end in a hairline. Still open: Props chrome is four stacked control rows (date strip, match chips, market chips + Filters) against the single search-plus-Filters row of the table references; Tips still has three chip rows around its record card.
+Reference pass (marked): flat KPI bands (analytics dashboards), a count beside the section label (property-manager "Waiting on you 3"), loaders without a box. Sticky chip bands now end in a hairline. Review at 390 / 820 / 1280 done (Home, Props, Player, fixture header, Tips, Leagues); Player header spacing fixed. Kept on purpose: the Props day strip, match chips and prop chips (live status on the match chips is primary navigation; Filters already holds the same match choice), and the Tips record card (a self-contained unit).
 
