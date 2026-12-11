@@ -83,5 +83,15 @@
   "edge": 0.0639,
   "start_utc": "2026-12-12T22:30:00Z",
   "alerted_at": "2026-12-11T18:33:47.169801+00:00"
+ },
+ "female|Pakistan|West Indies|2026-12-12|batter_runs||Realeanna Grimmond under 16.5|16.5|under": {
+  "edge": 0.0693,
+  "start_utc": "2026-12-12T22:30:00Z",
+  "alerted_at": "2026-12-11T22:34:55.247135+00:00"
+ },
+ "female|Pakistan|West Indies|2026-12-12|batter_runs||Gull Feroza under 15.5|15.5|under": {
+  "edge": 0.0556,
+  "start_utc": "2026-12-12T22:30:00Z",
+  "alerted_at": "2026-12-11T22:34:55.247135+00:00"
  }
 }
