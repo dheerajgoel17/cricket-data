@@ -58,7 +58,7 @@ export async function insertRows({ base, key, rows, fetchImpl = fetch }) {
 export function createLogger({ base, key, siteUrl = "", wrapKey = "", fetchImpl = fetch, now = () => Date.now(), log = console.log, load = loadLatest, append = insertRows }) {
   const state = createState();
   const warn = (what, e) => log(`::warning::in-play log: ${what}: ${String(e?.message || e).slice(0, 140)}`);
-  return async function record(matches, at) {
+  return async function record(matches, at, roundScores = null) {
     const out = { rows: 0, unchanged: 0, skipped: 0 };
     if (!matches.length) return out;
     const need = pairsToLoad(state, matches);
@@ -66,7 +66,10 @@ export function createLogger({ base, key, siteUrl = "", wrapKey = "", fetchImpl 
       try { ingest(state, need, await load({ base, key, pairs: need, since: new Date(now() - LOOKBACK_MS).toISOString(), fetchImpl })); } catch (e) { warn("read-back failed, nothing logged for these matches this round", e); }
     }
     let liveDoc = null;
-    if (siteUrl) { try { liveDoc = await readScores({ siteUrl, wrapKey, fetchImpl }); } catch (e) { warn("live scores unavailable, rows carry no score", e); } }
+    if (roundScores || siteUrl) {
+      try { liveDoc = await (roundScores ? roundScores() : readScores({ siteUrl, wrapKey, fetchImpl })); }
+      catch (e) { warn("live scores unavailable, rows carry no score", e); }
+    }
     const plan = planRound(state, matches, liveDoc, at);
     out.unchanged = plan.unchanged;
     out.skipped = plan.skipped;

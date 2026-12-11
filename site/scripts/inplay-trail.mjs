@@ -20,7 +20,7 @@ export function trailStore({ base, key, fetchImpl = fetch }) {
 export function createTrailer(store, scores = null) {
   const rows = [], loaded = new Set();
   const same = (r, m, pair) => r.pair === pair && (!r.kickoff || !m.kickoff || Math.abs(Date.parse(r.kickoff) - Date.parse(m.kickoff)) <= NEAR_MS);
-  return async (matches, at) => {
+  return async (matches, at, roundScores = null) => {
     const need = [...new Set(matches.map((m) => trailPair(m.home, m.away)))].filter((p) => !loaded.has(p));
     if (need.length) {
       rows.push(...await store.load(need, new Date(Date.parse(at) - RECENT_MS).toISOString()));
@@ -29,7 +29,8 @@ export function createTrailer(store, scores = null) {
     const moved = new Set();
     // the scores are asked for only in a round where a line moved
     const steps = matches.map((m) => stepTrail(rows.find((r) => same(r, m, trailPair(m.home, m.away)))?.body?.markets || {}, m, Date.parse(at)));
-    const liveDoc = scores && steps.some((s) => s.changed) ? await scores().catch(() => null) : null;
+    const scoreSource = roundScores || scores;
+    const liveDoc = scoreSource && steps.some((s) => s.changed) ? await scoreSource().catch(() => null) : null;
     const out = matches.map((m) => {
       const pair = trailPair(m.home, m.away);
       let row = rows.find((r) => same(r, m, pair));

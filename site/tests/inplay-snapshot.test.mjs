@@ -122,3 +122,40 @@ test("the last run's first lines are read back from the row, and nothing readabl
   assert.deepEqual(await loadFirsts({ base: "https://db.invalid", key: "svc", fetchImpl: async () => new Response(null, { status: 500 }) }), {});
   assert.deepEqual(await loadFirsts({ base: "https://db.invalid", key: "svc", fetchImpl: async () => { throw new Error("down"); } }), {});
 });
+
+test("line history and archive share the successful score read, but a new round gets a fresh one", async () => {
+  const m = { home: "India", away: "Australia", kickoff: "2026-12-11T10:00:00Z", lines: [] };
+  const seen = [];
+  let calls = 0;
+  const opts = {
+    read: async () => [m], save: async () => {}, rounds: 2, sleep: async () => {},
+    loadScores: async () => ({ asOf: ++calls, matches: [] }),
+    trail: async (matches, _at, getScore) => { seen.push(await getScore()); return matches; },
+    record: async (_matches, _at, getScore) => { seen.push(await getScore()); return { rows: 1, unchanged: 0 }; },
+  };
+  const out = await run(opts);
+  assert.equal(calls, 2);
+  assert.equal(out.logged, 2);
+  assert.strictEqual(seen[0], seen[1]);
+  assert.strictEqual(seen[2], seen[3]);
+  assert.notStrictEqual(seen[0], seen[2]);
+});
+
+test("a failed trail score read can be retried by the archive without dropping the snapshot", async () => {
+  const m = { home: "India", away: "Australia", kickoff: "2026-12-11T10:00:00Z", lines: [] };
+  let calls = 0;
+  const saved = [];
+  const out = await run({
+    read: async () => [m], save: async (x) => saved.push(x), rounds: 1, log: () => {},
+    loadScores: async () => { if (++calls === 1) throw new Error("source unavailable"); return { matches: [] }; },
+    trail: async (matches, _at, getScore) => { await assert.rejects(getScore(), /source unavailable/); return matches; },
+    record: async (_matches, _at, getScore) => {
+      assert.deepEqual(await getScore(), { matches: [] });
+      return { rows: 1, unchanged: 0 };
+    },
+  });
+  assert.equal(calls, 2);
+  assert.equal(saved.length, 1);
+  assert.equal(out.logged, 1);
+  assert.equal(out.failed, 0);
+});
