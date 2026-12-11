@@ -272,7 +272,7 @@ export function TrendsPage() {
   const grids = useQuery({ queryKey: ["trend-grids", sel?.id, fmt, stat, n], enabled: !!sel, queryFn: async () => Promise.all([[sel.a, sel.a_ix], [sel.b, sel.b_ix]].map(async ([name, i]: any) => ({ name, team: i, g: await collectGrid(store, i, fmt, stat, n) }))) });
   return (
     <div className="flex flex-col gap-stack">
-      <Crumbs items={[["Home", "/"], ["Tools", "/tools"], ["Player trends"]]} />
+      <Crumbs items={[["Home", "/"], ["Player trends"]]} />
       <PageTitle sub="Strongest recent hit-rate streaks for the players in an upcoming match.">Player trends</PageTitle>
       {sel && <>
         <div className="flex flex-wrap gap-snug">

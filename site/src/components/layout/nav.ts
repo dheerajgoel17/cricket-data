@@ -12,7 +12,7 @@ export const MAIN_NAV: NavItem[] = [
   { to: "/leagues", label: "Leagues", icon: TrophyIcon, match: (p) => p.startsWith("/league") || p.startsWith("/competitions") },
 ];
 /** Pages that are a top-level destination: no back button in the phone header. Everything else (a player, a team, a match) is one level down. */
-export const isTopLevel = (p: string) => TAB_NAV.some((t) => t.match(p) && (t.to === "/" ? p === "/" : p === t.to)) || ["/players", "/teams", "/competitions", "/tools", "/trends", "/about", "/search"].includes(p) || p.startsWith("/docs/");
+export const isTopLevel = (p: string) => TAB_NAV.some((t) => t.match(p) && (t.to === "/" ? p === "/" : p === t.to)) || ["/players", "/teams", "/competitions", "/trends", "/about", "/search"].includes(p) || p.startsWith("/docs/");
 export const TAB_NAV: NavItem[] = [...MAIN_NAV];
 /** Typed URLs only (not in the chrome, sitemap or search index): `/privacy-policy`, `/terms-of-use`, `/docs`. */
 export const LEGAL_NAV: [string, string][] = [["Privacy", "/privacy-policy"], ["Terms", "/terms-of-use"], ["Docs", "/docs"]];

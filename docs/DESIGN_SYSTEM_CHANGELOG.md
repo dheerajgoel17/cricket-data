@@ -1310,3 +1310,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/pages/Markets.tsx`, `site/src/components/app/live-spot.tsx`
 - **Change:** the competitions list uses `DirectoryList` (same as Teams, Venues, Players). `LineMove` is amber text with the arrow and the old line, no filled pill, and the word "was" is kept for screen readers only on phones, so a moved line no longer squeezes the player name on Props rows.
 - **Callers:** /competitions, every Props / Match Fancy / Home row with a moved line.
+
+### 2026-12-11 — Tools page removed
+- **Path:** `site/src/pages/Simple.tsx`, `site/src/App.tsx`
+- **Change:** the /tools index page is gone (`/tools` and `/features` redirect to Home); its crumbs, sitemap and footer-nav entries are dropped. The tools it listed keep their own routes.
+- **Callers:** none left.

@@ -24,7 +24,6 @@ export const SKELETON_ROUTES: readonly SkeletonRoute[] = [
   { id: "fixture/ground", page: "Fixture · Ground", shape: "ground", file: "components/app/fixture-ground.tsx" },
   { id: "player", page: "Player page", shape: "player", file: "pages/Player.tsx" },
   { id: "markets/team", page: "Team / ground markets", shape: "list", file: "pages/Markets.tsx" },
-  { id: "tools", page: "Tools (pair stands)", shape: "list", file: "pages/Tools.tsx" },
   { id: "scorecard", page: "Scorecard route", shape: "scorecard", file: "components/app/skeletons.tsx" },
   { id: "leagues", page: "Leagues · tournament stats", shape: "league", file: "components/app/tournament-stats.tsx" },
 ] as const;
