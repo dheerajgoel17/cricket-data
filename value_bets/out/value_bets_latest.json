@@ -1,11 +1,11 @@
 {
- "generated_at_utc": "2026-12-11T14:39:18Z",
- "generated_at_ist": "2026-12-11 20:09 IST",
- "runtime_secs": 188.7,
+ "generated_at_utc": "2026-12-11T15:30:44Z",
+ "generated_at_ist": "2026-12-11 21:00 IST",
+ "runtime_secs": 225.5,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-11",
-  "commit": "ab887dc6f6"
+  "commit": "7290f5a14f"
  },
  "sources": {
   "moviodds_bet365": {
@@ -15,7 +15,7 @@
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-11T14:39:18Z"
+   "last_ok_utc": "2026-12-11T15:30:44Z"
   },
   "feedg": {
    "status": "ok",
@@ -25,18 +25,18 @@
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-11T14:39:18Z"
+   "last_ok_utc": "2026-12-11T15:30:44Z"
   },
   "smarkets": {
    "status": "ok",
-   "rows": 553,
-   "secs": 1.9,
-   "last_ok_utc": "2026-12-11T14:39:18Z"
+   "rows": 552,
+   "secs": 2.1,
+   "last_ok_utc": "2026-12-11T15:30:44Z"
   },
   "feedh": {
    "status": "error",
    "reason": "HTTPError: HTTP Error 301: Moved Permanently",
-   "secs": 2.5,
+   "secs": 3.1,
    "books": [
     "Dafabet"
    ],
@@ -45,66 +45,66 @@
   "feedl": {
    "status": "ok",
    "rows": 679,
-   "secs": 10.4,
+   "secs": 11.9,
    "events": 20,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-11T14:39:18Z"
+   "last_ok_utc": "2026-12-11T15:30:44Z"
   },
   "feedk": {
    "status": "ok",
    "rows": 224,
-   "secs": 18.0,
+   "secs": 19.0,
    "events": 7,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-11T14:39:18Z"
+   "last_ok_utc": "2026-12-11T15:30:44Z"
+  },
+  "feede": {
+   "status": "ok",
+   "rows": 526,
+   "secs": 36.2,
+   "events": 14,
+   "books": [
+    "Ladbrokes"
+   ],
+   "last_ok_utc": "2026-12-11T15:30:44Z"
   },
   "feedf": {
    "status": "ok",
    "rows": 326,
-   "secs": 35.5,
+   "secs": 36.7,
    "events": 7,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-11T14:39:18Z"
-  },
-  "feede": {
-   "status": "ok",
-   "rows": 526,
-   "secs": 36.6,
-   "events": 14,
-   "books": [
-    "Ladbrokes"
-   ],
-   "last_ok_utc": "2026-12-11T14:39:18Z"
+   "last_ok_utc": "2026-12-11T15:30:44Z"
   },
   "feedj": {
    "status": "ok",
-   "rows": 930,
-   "secs": 72.5,
-   "events": 13,
+   "rows": 902,
+   "secs": 74.0,
+   "events": 12,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2026-12-11T14:39:18Z"
+   "last_ok_utc": "2026-12-11T15:30:44Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 1914,
-   "secs": 136.6,
+   "rows": 1885,
+   "secs": 138.2,
    "events": 47,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-11T14:39:18Z"
+   "last_ok_utc": "2026-12-11T15:30:44Z"
   }
  },
- "snapshot": "odds_20261211T143918Z.jsonl.gz",
+ "snapshot": "odds_20261211T153044Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -186,114 +186,104 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 40,
-  "rows_in_window": 5122,
-  "selections_with_model": 2455,
-  "selections_with_market_fair": 2626,
-  "markets_in_window": 405,
-  "value_bets": 8,
+  "events_in_window": 39,
+  "rows_in_window": 5087,
+  "selections_with_model": 2282,
+  "selections_with_market_fair": 2634,
+  "markets_in_window": 387,
+  "value_bets": 10,
   "dropped_by_filter": {
-   "odds_range": 139,
-   "model_market_gap": 1230,
-   "model_only_no_market": 158,
-   "rarely_selected": 3,
+   "odds_range": 138,
+   "model_market_gap": 1156,
+   "model_only_no_market": 154,
    "liquidity": 1,
    "policy_max_odds": 11,
-   "model_disagrees": 6,
+   "model_disagrees": 8,
+   "suspect_edge": 2,
+   "rarely_selected": 1,
    "small_sample": 11,
-   "loose_name_match": 6,
-   "suspect_edge": 1,
-   "market_disabled": 3,
+   "loose_name_match": 4,
+   "market_disabled": 2,
    "policy_min_edge": 5
   },
-  "suspect_edges": 1,
+  "suspect_edges": 2,
   "innings_milestones_unmodelled": 4,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 416,
-    "mean_model_p": 0.088,
-    "mean_market_p": 0.07,
-    "mean_logit_diff_model_minus_market": 0.444,
-    "mean_abs_logit_diff": 0.594,
-    "corr": 0.858
+    "n_prices": 394,
+    "mean_model_p": 0.087,
+    "mean_market_p": 0.069,
+    "mean_logit_diff_model_minus_market": 0.437,
+    "mean_abs_logit_diff": 0.597,
+    "corr": 0.853
    },
    "batter_milestone": {
-    "n_prices": 1077,
-    "mean_model_p": 0.485,
-    "mean_market_p": 0.489,
-    "mean_logit_diff_model_minus_market": -0.03,
-    "mean_abs_logit_diff": 0.654,
+    "n_prices": 993,
+    "mean_model_p": 0.488,
+    "mean_market_p": 0.491,
+    "mean_logit_diff_model_minus_market": -0.021,
+    "mean_abs_logit_diff": 0.636,
     "corr": 0.988
    },
    "top_batter_match": {
-    "n_prices": 673,
+    "n_prices": 562,
     "mean_model_p": 0.017,
-    "mean_market_p": 0.03,
-    "mean_logit_diff_model_minus_market": -0.189,
-    "mean_abs_logit_diff": 1.015,
-    "corr": 0.781
+    "mean_market_p": 0.031,
+    "mean_logit_diff_model_minus_market": -0.208,
+    "mean_abs_logit_diff": 1.063,
+    "corr": 0.799
    },
    "top_bowler_match": {
-    "n_prices": 559,
-    "mean_model_p": 0.037,
-    "mean_market_p": 0.038,
-    "mean_logit_diff_model_minus_market": 0.032,
-    "mean_abs_logit_diff": 2.291,
-    "corr": -0.028
+    "n_prices": 563,
+    "mean_model_p": 0.034,
+    "mean_market_p": 0.036,
+    "mean_logit_diff_model_minus_market": -0.029,
+    "mean_abs_logit_diff": 2.265,
+    "corr": -0.004
    },
    "top_bowler_team": {
-    "n_prices": 290,
-    "mean_model_p": 0.113,
-    "mean_market_p": 0.112,
-    "mean_logit_diff_model_minus_market": -0.067,
+    "n_prices": 275,
+    "mean_model_p": 0.112,
+    "mean_market_p": 0.111,
+    "mean_logit_diff_model_minus_market": -0.06,
     "mean_abs_logit_diff": 0.396,
-    "corr": 0.675
+    "corr": 0.667
    },
    "batter_runs": {
-    "n_prices": 790,
+    "n_prices": 724,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.321,
-    "corr": 0.268
+    "mean_abs_logit_diff": 0.305,
+    "corr": 0.259
    },
    "batter_sixes": {
-    "n_prices": 148,
+    "n_prices": 128,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
-    "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.283,
-    "corr": 0.537
+    "mean_logit_diff_model_minus_market": 0.0,
+    "mean_abs_logit_diff": 0.26,
+    "corr": 0.615
    },
    "batter_fours": {
-    "n_prices": 148,
+    "n_prices": 128,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.316,
-    "corr": 0.401
+    "mean_abs_logit_diff": 0.303,
+    "corr": 0.378
    },
    "bowler_wickets": {
-    "n_prices": 88,
+    "n_prices": 80,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.38,
-    "corr": 0.898
+    "mean_abs_logit_diff": 0.367,
+    "corr": 0.904
    }
   }
  },
  "events_in_window": [
-  {
-   "event": "female|danube titans|oca strikers|2026-12-11",
-   "start_ist": "2026-12-11 20:30 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": null,
-   "sources": [
-    "smarkets"
-   ]
-  },
   {
    "event": "female|Northern Districts|Wellington|2026-12-11",
    "start_ist": "2026-12-12 03:00 IST",
@@ -332,7 +322,6 @@
    ],
    "sources": [
     "feedi_d",
-    "feedj_d",
     "smarkets"
    ]
   },
@@ -546,13 +535,13 @@
    ]
   },
   {
-   "event": "male|Bangladesh|South Africa|2026-12-12",
+   "event": "male|Bangladesh|South Africa XI|2026-12-12",
    "start_ist": "2026-12-12 21:30 IST",
    "format": "T20",
    "format_source": "fixtures",
    "teams_matched": [
     "Bangladesh",
-    "South Africa"
+    "South Africa XI"
    ],
    "sources": [
     "feede_lb",
@@ -805,13 +794,13 @@
    ]
   },
   {
-   "event": "male|England|South Africa|2026-12-17",
+   "event": "male|England|South Africa XI|2026-12-17",
    "start_ist": "2026-12-17 13:30 IST",
    "format": "MULTI",
    "format_source": "fixtures",
    "teams_matched": [
     "England",
-    "South Africa"
+    "South Africa XI"
    ],
    "sources": [
     "feedi_d",
@@ -868,8 +857,8 @@
    "kelly_quarter_stake_pct": 2.0,
    "n_sources": 2,
    "confidence": "medium",
-   "why": "Model 68% vs market 54% for under 22.5 runs; form 19.2 runs/inn recency-weighted T20 (n_eff 34.6; last 5: 33, 2, 6, 85, 17), bats in 93% of games played; at Saxton Oval, Nelson: 1 inns avg 33.0; vs Bangladesh: 3 inns avg 12.7; weather: rain chance up to 69%",
-   "notes": "2 market source(s) for fair price; model 0.684 vs market 0.536; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 69% rain chance, 0.0 mm forecast during the match - shortened match or void props possible",
+   "why": "Model 68% vs market 54% for under 22.5 runs; form 19.2 runs/inn recency-weighted T20 (n_eff 34.6; last 5: 33, 2, 6, 85, 17), bats in 93% of games played; at Saxton Oval, Nelson: 1 inns avg 33.0; vs Bangladesh: 3 inns avg 12.7; weather: rain chance up to 61%",
+   "notes": "2 market source(s) for fair price; model 0.684 vs market 0.536; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 61% rain chance, 0.0 mm forecast during the match - shortened match or void props possible",
    "model_detail": {
     "n_eff": 34.6,
     "expected": 19.92,
@@ -883,7 +872,7 @@
    },
    "rain_risk": true,
    "weather": {
-    "rain_prob_max_pct": 69,
+    "rain_prob_max_pct": 61,
     "rain_mm_in_window": 0.0,
     "humidity_pct": 44,
     "cloud_pct": 37,
@@ -925,8 +914,8 @@
    "kelly_quarter_stake_pct": 1.89,
    "n_sources": 2,
    "confidence": "medium",
-   "why": "Model 64% vs market 50% for under 19.5 runs; form 19.2 runs/inn recency-weighted T20 (n_eff 34.6; last 5: 33, 2, 6, 85, 17), bats in 93% of games played; at Saxton Oval, Nelson: 1 inns avg 33.0; vs Bangladesh: 3 inns avg 12.7; weather: rain chance up to 69%",
-   "notes": "2 market source(s) for fair price; model 0.638 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 69% rain chance, 0.0 mm forecast during the match - shortened match or void props possible",
+   "why": "Model 64% vs market 50% for under 19.5 runs; form 19.2 runs/inn recency-weighted T20 (n_eff 34.6; last 5: 33, 2, 6, 85, 17), bats in 93% of games played; at Saxton Oval, Nelson: 1 inns avg 33.0; vs Bangladesh: 3 inns avg 12.7; weather: rain chance up to 61%",
+   "notes": "2 market source(s) for fair price; model 0.638 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 61% rain chance, 0.0 mm forecast during the match - shortened match or void props possible",
    "model_detail": {
     "n_eff": 34.6,
     "expected": 19.92,
@@ -940,7 +929,7 @@
    },
    "rain_risk": true,
    "weather": {
-    "rain_prob_max_pct": 69,
+    "rain_prob_max_pct": 61,
     "rain_mm_in_window": 0.0,
     "humidity_pct": 44,
     "cloud_pct": 37,
@@ -1005,63 +994,6 @@
    }
   },
   {
-   "event_key": "male|Bangladesh|South Africa|2026-12-12",
-   "match": "South Africa vs Bangladesh",
-   "start_utc": "2026-12-12T16:00:00Z",
-   "start_ist": "2026-12-12 21:30 IST",
-   "format": "T20",
-   "gender": "male",
-   "market_type": "batter_sixes",
-   "market": "G9181 batter_sixes",
-   "team_scope": "",
-   "selection": "Tristan Stubbs under 0.5",
-   "player_matched_as": "Tristan Stubbs",
-   "player_id": "85b3fab2",
-   "player_team": "South Africa",
-   "stat": "sixes",
-   "inn": 0,
-   "line": 0.5,
-   "side": "under",
-   "best_odds": 2.3,
-   "best_source": "feedi_d",
-   "effective_odds_after_commission": 2.3,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0713,
-   "implied_prob": 0.4348,
-   "fair_odds": 2.077,
-   "fair_prob": 0.4815,
-   "model_prob": 0.5536,
-   "market_prob": 0.4225,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.1074,
-   "edge_pct": 10.74,
-   "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 2,
-   "confidence": "medium",
-   "why": "Model 55% vs market 42% for under 0.5 sixes; form 1.1 sixes/inn recency-weighted T20 (n_eff 78.3; last 5: 1, 2, 0, 1, 5), bats in 89% of games played; at Willowmoore Park, Benoni : 1 inns avg 5.0; vs Bangladesh: 3 inns avg 0.3; context adj: venue environment -13%; weather: rain chance up to 69%",
-   "notes": "2 market source(s) for fair price; model 0.554 vs market 0.422; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 69% rain chance, 0.3 mm forecast during the match - shortened match or void props possible",
-   "model_detail": {
-    "n_eff": 78.3,
-    "expected": 0.96,
-    "nb_alpha": 1.536,
-    "p_bats_or_bowls": 0.892,
-    "venue_matched": "willowmoore park",
-    "context_terms": [
-     "env_sixes",
-     "p_bat"
-    ]
-   },
-   "rain_risk": true,
-   "weather": {
-    "rain_prob_max_pct": 69,
-    "rain_mm_in_window": 0.3,
-    "humidity_pct": 67,
-    "cloud_pct": 44,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
    "event_key": "female|Pakistan Women|West Indies Women|2026-12-12",
    "match": "West Indies W vs Pakistan W",
    "start_utc": "2026-12-12T22:30:00Z",
@@ -1096,8 +1028,8 @@
    "kelly_quarter_stake_pct": 1.75,
    "n_sources": 1,
    "confidence": "low",
-   "why": "Model 63% vs market 50% for under 16.5 runs; form 19.7 runs/inn recency-weighted T20 (n_eff 12.3; last 5: 35, 26, 0, 15, 0), bats in 88% of games played; at Windsor Park, Roseau, Dominica: 1 inns avg 35.0; weather: rain chance up to 91%, high humidity 96%",
-   "notes": "1 market source(s) for fair price; model 0.632 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 91% rain chance, 3.1 mm forecast during the match - shortened match or void props possible",
+   "why": "Model 63% vs market 50% for under 16.5 runs; form 19.7 runs/inn recency-weighted T20 (n_eff 12.3; last 5: 35, 26, 0, 15, 0), bats in 88% of games played; at Windsor Park, Roseau, Dominica: 1 inns avg 35.0; weather: rain chance up to 88%, high humidity 96%",
+   "notes": "1 market source(s) for fair price; model 0.632 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 88% rain chance, 3.1 mm forecast during the match - shortened match or void props possible",
    "model_detail": {
     "n_eff": 12.3,
     "expected": 17.18,
@@ -1111,7 +1043,7 @@
    },
    "rain_risk": true,
    "weather": {
-    "rain_prob_max_pct": 91,
+    "rain_prob_max_pct": 88,
     "rain_mm_in_window": 3.1,
     "humidity_pct": 96,
     "cloud_pct": 43,
@@ -1153,8 +1085,8 @@
    "kelly_quarter_stake_pct": 1.59,
    "n_sources": 1,
    "confidence": "low",
-   "why": "Model 63% vs market 50% for under 15.5 runs; form 15.8 runs/inn recency-weighted T20 (n_eff 25.0; last 5: 0, 54, 23, 31, 0), bats in 88% of games played; weather: rain chance up to 91%, high humidity 96%",
-   "notes": "1 market source(s) for fair price; model 0.625 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 91% rain chance, 3.1 mm forecast during the match - shortened match or void props possible",
+   "why": "Model 63% vs market 50% for under 15.5 runs; form 15.8 runs/inn recency-weighted T20 (n_eff 25.0; last 5: 0, 54, 23, 31, 0), bats in 88% of games played; weather: rain chance up to 88%, high humidity 96%",
+   "notes": "1 market source(s) for fair price; model 0.625 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 88% rain chance, 3.1 mm forecast during the match - shortened match or void props possible",
    "model_detail": {
     "n_eff": 25.0,
     "expected": 16.48,
@@ -1168,7 +1100,7 @@
    },
    "rain_risk": true,
    "weather": {
-    "rain_prob_max_pct": 91,
+    "rain_prob_max_pct": 88,
     "rain_mm_in_window": 3.1,
     "humidity_pct": 96,
     "cloud_pct": 43,
@@ -1200,18 +1132,18 @@
    "back_liquidity": null,
    "overround": 0.0804,
    "implied_prob": 0.274,
-   "fair_odds": 3.39,
-   "fair_prob": 0.295,
+   "fair_odds": 3.358,
+   "fair_prob": 0.2978,
    "model_prob": 0.2981,
-   "market_prob": 0.2925,
+   "market_prob": 0.2975,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0767,
-   "edge_pct": 7.67,
-   "kelly_quarter_stake_pct": 0.72,
+   "edge": 0.0869,
+   "edge_pct": 8.69,
+   "kelly_quarter_stake_pct": 0.82,
    "n_sources": 5,
    "confidence": "medium",
-   "why": "Model 30% vs market 29% for 50+ runs; form 57.8 runs/inn recency-weighted ODI (n_eff 19.4; last 5: 77, 118, 23, 130, 79), bats in 91% of games played; venue unknown/unmatched (venue terms neutral); weather: high humidity 75%",
-   "notes": "5 market source(s) for fair price; model 0.298 vs market 0.292; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "why": "Model 30% vs market 30% for 50+ runs; form 57.8 runs/inn recency-weighted ODI (n_eff 19.4; last 5: 77, 118, 23, 130, 79), bats in 91% of games played; venue unknown/unmatched (venue terms neutral); weather: high humidity 75%",
+   "notes": "5 market source(s) for fair price; model 0.298 vs market 0.298; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
    "model_detail": {
     "n_eff": 19.4,
     "expected": 46.02,
@@ -1224,7 +1156,7 @@
    },
    "rain_risk": false,
    "weather": {
-    "rain_prob_max_pct": 2,
+    "rain_prob_max_pct": 0,
     "rain_mm_in_window": 0.0,
     "humidity_pct": 75,
     "cloud_pct": 6,
@@ -1239,7 +1171,7 @@
    "format": "ODI",
    "gender": "male",
    "market_type": "batter_milestone",
-   "market": "Shreyas Iyer To Score 50",
+   "market": "To score 50 - Shreyas Iyer",
    "team_scope": "",
    "selection": "Shreyas Iyer 50+ no",
    "player_matched_as": "Shreyas Iyer",
@@ -1250,24 +1182,24 @@
    "line": 49.5,
    "side": "under",
    "best_odds": 1.5,
-   "best_source": "feede_lb",
+   "best_source": "feedi_d",
    "effective_odds_after_commission": 1.5,
    "lay_odds": null,
    "back_liquidity": null,
-   "overround": 0.0667,
+   "overround": 0.0699,
    "implied_prob": 0.6667,
-   "fair_odds": 1.396,
-   "fair_prob": 0.7161,
+   "fair_odds": 1.407,
+   "fair_prob": 0.7109,
    "model_prob": 0.7827,
-   "market_prob": 0.6617,
+   "market_prob": 0.6522,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0742,
-   "edge_pct": 7.42,
+   "edge": 0.0664,
+   "edge_pct": 6.64,
    "kelly_quarter_stake_pct": 2.0,
    "n_sources": 5,
    "confidence": "medium",
-   "why": "Model 78% vs market 66% for 50+ runs; form 33.9 runs/inn recency-weighted ODI (n_eff 23.2; last 5: 22, 0, 30, 15, 0), bats in 93% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 10 inns avg 37.6; weather: high humidity 75%",
-   "notes": "5 market source(s) for fair price; model 0.783 vs market 0.662; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "why": "Model 78% vs market 65% for 50+ runs; form 33.9 runs/inn recency-weighted ODI (n_eff 23.2; last 5: 22, 0, 30, 15, 0), bats in 93% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 10 inns avg 37.6; weather: high humidity 75%",
+   "notes": "5 market source(s) for fair price; model 0.783 vs market 0.652; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
    "model_detail": {
     "n_eff": 23.2,
     "expected": 33.98,
@@ -1280,7 +1212,175 @@
    },
    "rain_risk": false,
    "weather": {
-    "rain_prob_max_pct": 2,
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 75,
+    "cloud_pct": 6,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "male|India|Sri Lanka|2026-12-13",
+   "match": "India vs Sri Lanka",
+   "start_utc": "2026-12-13T08:00:00Z",
+   "start_ist": "2026-12-13 13:30 IST",
+   "format": "ODI",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Shubman Gill",
+   "team_scope": "",
+   "selection": "Shubman Gill 50+ no",
+   "player_matched_as": "Shubman Gill",
+   "player_id": "b4b99816",
+   "player_team": "India",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.71,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.71,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0702,
+   "implied_prob": 0.5848,
+   "fair_odds": 1.621,
+   "fair_prob": 0.6168,
+   "model_prob": 0.6685,
+   "market_prob": 0.5745,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0547,
+   "edge_pct": 5.47,
+   "kelly_quarter_stake_pct": 1.93,
+   "n_sources": 4,
+   "confidence": "medium",
+   "why": "Model 67% vs market 57% for 50+ runs; form 57.4 runs/inn recency-weighted ODI (n_eff 24.6; last 5: 0, 37, 1, 223, 110), bats in 95% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 9 inns avg 44.7; weather: high humidity 75%",
+   "notes": "4 market source(s) for fair price; model 0.668 vs market 0.575; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 24.6,
+    "expected": 49.62,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.947,
+    "venue_matched": null,
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 75,
+    "cloud_pct": 6,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "male|India|Sri Lanka|2026-12-13",
+   "match": "India vs Sri Lanka",
+   "start_utc": "2026-12-13T08:00:00Z",
+   "start_ist": "2026-12-13 13:30 IST",
+   "format": "ODI",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "Virat Kohli To Score 50",
+   "team_scope": "",
+   "selection": "Virat Kohli 50+ no",
+   "player_matched_as": "Virat Kohli",
+   "player_id": "ba607b88",
+   "player_team": "India",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.67,
+   "best_source": "feede_lb",
+   "effective_odds_after_commission": 1.67,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.075,
+   "implied_prob": 0.5988,
+   "fair_odds": 1.59,
+   "fair_prob": 0.6289,
+   "model_prob": 0.6866,
+   "market_prob": 0.5817,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0502,
+   "edge_pct": 5.02,
+   "kelly_quarter_stake_pct": 1.87,
+   "n_sources": 5,
+   "confidence": "medium",
+   "why": "Model 69% vs market 58% for 50+ runs; form 49.1 runs/inn recency-weighted ODI (n_eff 26.9; last 5: 5, 0, 7, 74, 0), bats in 96% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 15 inns avg 53.1; weather: high humidity 75%",
+   "notes": "5 market source(s) for fair price; model 0.687 vs market 0.582; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 26.9,
+    "expected": 46.12,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.957,
+    "venue_matched": null,
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 75,
+    "cloud_pct": 6,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "male|India|Sri Lanka|2026-12-13",
+   "match": "India vs Sri Lanka",
+   "start_utc": "2026-12-13T08:30:00Z",
+   "start_ist": "2026-12-13 14:00 IST",
+   "format": "ODI",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "G9182 batter_fours",
+   "team_scope": "",
+   "selection": "Shreyas Iyer under 2.5",
+   "player_matched_as": "Shreyas Iyer",
+   "player_id": "85ec8e33",
+   "player_team": "India",
+   "stat": "fours",
+   "inn": 0,
+   "line": 2.5,
+   "side": "under",
+   "best_odds": 2.1,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 2.1,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0761,
+   "implied_prob": 0.4762,
+   "fair_odds": 1.974,
+   "fair_prob": 0.5066,
+   "model_prob": 0.5849,
+   "market_prob": 0.4425,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0638,
+   "edge_pct": 6.38,
+   "kelly_quarter_stake_pct": 1.45,
+   "n_sources": 1,
+   "confidence": "low",
+   "why": "Model 58% vs market 44% for under 2.5 fours; form 2.9 fours/inn recency-weighted ODI (n_eff 23.2; last 5: 3, 0, 4, 1, 0), bats in 93% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 10 inns avg 3.8; weather: high humidity 75%",
+   "notes": "1 market source(s) for fair price; model 0.585 vs market 0.443; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 23.2,
+    "expected": 2.97,
+    "nb_alpha": 1.037,
+    "p_bats_or_bowls": 0.925,
+    "venue_matched": null,
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
     "rain_mm_in_window": 0.0,
     "humidity_pct": 75,
     "cloud_pct": 6,
@@ -1289,6 +1389,21 @@
   }
  ],
  "suspect_not_alerted": [
+  {
+   "match": "South Africa vs Bangladesh",
+   "start_ist": "2026-12-12 21:30 IST",
+   "market_type": "top_batter_match",
+   "market": "G2808",
+   "selection": "Tanzid Hasan",
+   "odds": 15.0,
+   "source": "feedi_d",
+   "fair_prob": 0.1185,
+   "model_prob": null,
+   "market_prob": 0.1185,
+   "edge_pct": 77.7,
+   "fair_basis": "market consensus only (no model)",
+   "market_fair_from": null
+  },
   {
    "match": "New Zealand W vs Bangladesh W",
    "start_ist": "2026-12-12 05:30 IST",
@@ -1353,26 +1468,43 @@
   "Abigale Gerken",
   "Aidan O Connor",
   "Aidan O\u2019Connor",
+  "Aiden Markram",
   "Al Maseera Jahangir",
   "Ali Shah,Awais",
+  "Anrich Nortje",
   "Aroob Shah,Syeda",
   "Ashley Barnard",
+  "BC Fortuin",
   "Ben McKinney",
   "Ben Stokes",
   "Benjamin Manenti",
   "Bevon Jacobs",
+  "Bjorn Carl Fortuin",
+  "Bjorn Fortuin",
+  "C Esterhuizen",
   "C Vidler",
   "C Wasley",
   "Callum Vidler",
   "Cate Pedersen",
   "Chris-Mari Bezuidenhout",
+  "Connor Esterhuizen",
+  "Corbin Bosch",
   "Corey Wasley",
+  "D Brevis",
+  "D Ferreira",
+  "Dane Paterson",
+  "David Bedingham",
   "Delmari Tucker",
+  "Dewald Brevis",
+  "Donovan Ferreira",
+  "E Bosch",
+  "Eathan Bosch",
   "Ella Drumm",
   "Emma McLeod",
   "Faye Tunnicliffe",
   "Fergus O'Neill",
   "Fergus ONeill",
+  "G Coetzee",
   "Georgia Atkinson",
   "H Burdon",
   "H Rauf",
@@ -1385,6 +1517,7 @@
   "Isy Parry",
   "J Bairstow",
   "J Ferdous",
+  "J Hermann",
   "J Scott",
   "JJ Basson",
   "Jana Nell",
@@ -1392,44 +1525,70 @@
   "Jemma Botha",
   "Jonathan Bairstow",
   "Juma Miyagi",
+  "K Maphaka",
+  "Kagiso Rabada",
   "Kamindu Mendis",
   "Kate Anderson",
+  "Keshav Maharaj",
   "Kusal Mendis",
+  "Kwena Maphaka",
   "L Bangs",
   "Lachlan Bangs",
+  "Lhuan-dre Pretorius",
   "Liam Patterson-White",
   "Lokesh Rahul",
+  "Lungi Ngidi",
+  "Marco Jansen",
   "Mark Chapman",
   "Matt Hennig",
+  "Matthew Breetzke",
   "Mieke de de Ridder",
   "Mitchell Perry",
   "Muhammad Aqif Farooq",
   "Muhammad Farooq",
   "Muneeba Ali Siddiqi",
+  "N Mokoena",
+  "N Peter",
   "Nangeyalia Khan",
+  "Nqaba Peter",
+  "Nqabayomzi Peter",
+  "Nqobani Mokoena",
   "Olivia Gain",
+  "P Subrayen",
   "Palesa Mapoo",
+  "Ryan Rickelton",
+  "S Qeshile",
   "Sabitri Dhami",
   "Saffron Wilson",
   "Sarvesh Patil",
   "Sidra Amin",
+  "Simon Harmer",
+  "Sinethemba Qeshile",
   "Sobhana Mostari",
   "Sonal Dinusha",
   "Sylvester Dsouza",
   "T Robinson",
+  "T Stubbs",
+  "Temba Bavuma",
+  "Tiaan van Vuuren",
   "Tim Robinson",
   "Tim Seifert",
   "Tom Straker",
+  "Tony de Zorzi",
   "Trent Boult",
   "Trisana Bishwokarma",
+  "Tristan Stubbs",
   "U Patel",
   "Waduwalage Duleepa Akash Senaratne",
   "Wanindu Hasaranga",
   "Warren Campbell",
+  "Wiaan Mulder",
   "Yasmeen Kareem",
   "Yaz Kareem",
   "Zain Naqvi",
-  "van Breda,Scott"
+  "Zubayr Hamza",
+  "van Breda,Scott",
+  "van Vuuren,Tiaan"
  ],
  "unmatched_players_detail": {
   "Benjamin Manenti": [
@@ -1481,6 +1640,90 @@
     "start": "2026-12-13T03:15:00Z"
    }
   ],
+  "Matthew Breetzke": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Nqabayomzi Peter": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Nqobani Mokoena": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Sinethemba Qeshile": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Tiaan van Vuuren": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Tristan Stubbs": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Kwena Maphaka": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Bjorn Fortuin": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Connor Esterhuizen": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Dewald Brevis": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Donovan Ferreira": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Eathan Bosch": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "t20-series-south-africa-vs-bangladesh",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
   "JJ Basson": [
    {
     "match": "South Africa vs Bangladesh",
@@ -1495,13 +1738,13 @@
     "start": "2026-12-12T22:30:00Z"
    },
    {
-    "match": "West Indies W vs Pakistan W",
-    "competition": "Womens International Twenty20 Matches",
+    "match": "West Indies vs Pakistan",
+    "competition": "Women's T20 Internationals",
     "start": "2026-12-12T22:30:00Z"
    },
    {
-    "match": "West Indies vs Pakistan",
-    "competition": "Women's T20 Internationals",
+    "match": "West Indies W vs Pakistan W",
+    "competition": "Womens International Twenty20 Matches",
     "start": "2026-12-12T22:30:00Z"
    }
   ],
@@ -1638,6 +1881,111 @@
     "start": "2026-12-12T09:10:00Z"
    }
   ],
+  "P Subrayen": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "BC Fortuin": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "G Coetzee": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "T Stubbs": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "N Mokoena": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "D Ferreira": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "N Peter": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "K Maphaka": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "J Hermann": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "C Esterhuizen": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "D Brevis": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "van Vuuren,Tiaan": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "E Bosch": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "S Qeshile": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "I Ahmed": [
+   {
+    "match": "Desert Vipers vs Abu Dhabi Knight Riders",
+    "competition": "",
+    "start": "2026-12-12T14:30:00Z"
+   }
+  ],
   "Nangeyalia Khan": [
    {
     "match": "Desert Vipers vs Abu Dhabi Knight Riders",
@@ -1650,25 +1998,6 @@
     "match": "Desert Vipers vs Abu Dhabi Knight Riders",
     "competition": "",
     "start": "2026-12-12T14:30:00Z"
-   }
-  ],
-  "I Ahmed": [
-   {
-    "match": "Desert Vipers vs Abu Dhabi Knight Riders",
-    "competition": "",
-    "start": "2026-12-12T14:30:00Z"
-   }
-  ],
-  "T Robinson": [
-   {
-    "match": "Brisbane Heat vs Sydney Sixers",
-    "competition": "",
-    "start": "2026-12-15T08:15:00Z"
-   },
-   {
-    "match": "Hobart Hurricanes vs Brisbane Heat",
-    "competition": "",
-    "start": "2026-12-17T08:15:00Z"
    }
   ],
   "J Scott": [
@@ -1690,14 +2019,26 @@
     "start": "2026-12-17T08:15:00Z"
    }
   ],
-  "L Bangs": [
+  "T Robinson": [
+   {
+    "match": "Brisbane Heat vs Sydney Sixers",
+    "competition": "",
+    "start": "2026-12-15T08:15:00Z"
+   },
+   {
+    "match": "Hobart Hurricanes vs Brisbane Heat",
+    "competition": "",
+    "start": "2026-12-17T08:15:00Z"
+   }
+  ],
+  "H Rauf": [
    {
     "match": "Sydney Thunder vs Adelaide Strikers",
     "competition": "",
     "start": "2026-12-16T08:15:00Z"
    }
   ],
-  "H Rauf": [
+  "L Bangs": [
    {
     "match": "Sydney Thunder vs Adelaide Strikers",
     "competition": "",
@@ -1737,27 +2078,6 @@
     "match": "United Arab Emirates vs Italy",
     "competition": "",
     "start": "2026-12-13T03:15:00Z"
-   }
-  ],
-  "J Ferdous": [
-   {
-    "match": "New Zealand W vs Bangladesh W",
-    "competition": "Womens International Twenty20 Matches",
-    "start": "2026-12-12T00:00:00Z"
-   }
-  ],
-  "A Donald": [
-   {
-    "match": "Melbourne Renegades vs Perth Scorchers",
-    "competition": "Twenty20 Big Bash",
-    "start": "2026-12-12T09:10:00Z"
-   }
-  ],
-  "J Bairstow": [
-   {
-    "match": "Melbourne Renegades vs Perth Scorchers",
-    "competition": "Twenty20 Big Bash",
-    "start": "2026-12-12T09:10:00Z"
    }
   ],
   "Jana Nell": [
@@ -1816,6 +2136,27 @@
     "start": "2026-12-12T08:00:00Z"
    }
   ],
+  "J Ferdous": [
+   {
+    "match": "New Zealand W vs Bangladesh W",
+    "competition": "Womens International Twenty20 Matches",
+    "start": "2026-12-12T00:00:00Z"
+   }
+  ],
+  "A Donald": [
+   {
+    "match": "Melbourne Renegades vs Perth Scorchers",
+    "competition": "Twenty20 Big Bash",
+    "start": "2026-12-12T09:10:00Z"
+   }
+  ],
+  "J Bairstow": [
+   {
+    "match": "Melbourne Renegades vs Perth Scorchers",
+    "competition": "Twenty20 Big Bash",
+    "start": "2026-12-12T09:10:00Z"
+   }
+  ],
   "Isy Parry": [
    {
     "match": "Northern Brave vs Wellington Blaze",
@@ -1824,30 +2165,6 @@
    },
    {
     "match": "Northern Districts (Women) vs Wellington Blaze (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-12-11T21:30:00Z"
-   }
-  ],
-  "Ella Drumm": [
-   {
-    "match": "Otago Sparks vs Auckland Hearts",
-    "competition": "One Day Competition, Women",
-    "start": "2026-12-11T21:30:00Z"
-   },
-   {
-    "match": "Otago Sparks (Women) vs Auckland Hearts (Women)",
-    "competition": "Hallyburton Johnstone Shield. Women",
-    "start": "2026-12-11T21:30:00Z"
-   }
-  ],
-  "Saffron Wilson": [
-   {
-    "match": "Otago Sparks vs Auckland Hearts",
-    "competition": "One Day Competition, Women",
-    "start": "2026-12-11T21:30:00Z"
-   },
-   {
-    "match": "Otago Sparks (Women) vs Auckland Hearts (Women)",
     "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-12-11T21:30:00Z"
    }
@@ -1971,6 +2288,32 @@
     "start": "2026-12-12T14:30:00Z"
    }
   ],
+  "Nqaba Peter": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "T20 Internationals Associates",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Bjorn Carl Fortuin": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "T20 Internationals Associates",
+    "start": "2026-12-12T16:00:00Z"
+   }
+  ],
+  "Lhuan-dre Pretorius": [
+   {
+    "match": "South Africa vs Bangladesh",
+    "competition": "T20 Internationals Associates",
+    "start": "2026-12-12T16:00:00Z"
+   },
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
   "Sidra Amin": [
    {
     "match": "West Indies vs Pakistan",
@@ -1997,6 +2340,111 @@
     "match": "Sydney Thunder vs Adelaide Strikers",
     "competition": "Big Bash League",
     "start": "2026-12-16T08:15:00Z"
+   }
+  ],
+  "Marco Jansen": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Wiaan Mulder": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "David Bedingham": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Anrich Nortje": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Tony de Zorzi": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Zubayr Hamza": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Aiden Markram": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Lungi Ngidi": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Dane Paterson": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Keshav Maharaj": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Temba Bavuma": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Simon Harmer": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Kagiso Rabada": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Ryan Rickelton": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
+   }
+  ],
+  "Corbin Bosch": [
+   {
+    "match": "South Africa vs England",
+    "competition": "South Africa vs England",
+    "start": "2026-12-17T08:00:00Z"
    }
   ],
   "Liam Patterson-White": [
@@ -2045,33 +2493,47 @@
    {
     "match": "United Arab Emirates U19 (Women) vs Nepal U19 (Women)",
     "competition": "Asia Cup U19. Women",
-    "start": "2026-12-12T04:30:00Z"
+    "start": "2026-12-12T05:00:00Z"
    }
   ],
   "Sabitri Dhami": [
    {
     "match": "United Arab Emirates U19 (Women) vs Nepal U19 (Women)",
     "competition": "Asia Cup U19. Women",
-    "start": "2026-12-12T04:30:00Z"
+    "start": "2026-12-12T05:00:00Z"
    }
   ],
   "Trisana Bishwokarma": [
    {
     "match": "United Arab Emirates U19 (Women) vs Nepal U19 (Women)",
     "competition": "Asia Cup U19. Women",
-    "start": "2026-12-12T04:30:00Z"
+    "start": "2026-12-12T05:00:00Z"
    }
   ],
   "Janani Thirukkumaran": [
    {
     "match": "United Arab Emirates U19 (Women) vs Nepal U19 (Women)",
     "competition": "Asia Cup U19. Women",
-    "start": "2026-12-12T04:30:00Z"
+    "start": "2026-12-12T05:00:00Z"
    }
   ],
   "Yaz Kareem": [
    {
     "match": "Central Hinds (Women) vs Canterbury Magicians (Women)",
+    "competition": "Hallyburton Johnstone Shield. Women",
+    "start": "2026-12-11T21:30:00Z"
+   }
+  ],
+  "Saffron Wilson": [
+   {
+    "match": "Otago Sparks (Women) vs Auckland Hearts (Women)",
+    "competition": "Hallyburton Johnstone Shield. Women",
+    "start": "2026-12-11T21:30:00Z"
+   }
+  ],
+  "Ella Drumm": [
+   {
+    "match": "Otago Sparks (Women) vs Auckland Hearts (Women)",
     "competition": "Hallyburton Johnstone Shield. Women",
     "start": "2026-12-11T21:30:00Z"
    }
@@ -2200,27 +2662,27 @@
   }
  },
  "log": [
-  "[20:09 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[20:09 IST] history: 24685 matches, last 2026-12-11, players 447264",
-  "[20:11 IST] source moviodds_bet365: {'status': 'ok', 'rows': 33, 'secs': 0.2}",
-  "[20:11 IST] source feedg: {'status': 'ok', 'rows': 0, 'secs': 1.4, 'events': 0}",
-  "[20:11 IST] source smarkets: {'status': 'ok', 'rows': 553, 'secs': 1.9}",
-  "[20:11 IST] source feedh: {'status': 'error', 'reason': 'HTTPError: HTTP Error 301: Moved Permanently', 'secs': 2.5}",
-  "[20:11 IST] source feedl: {'status': 'ok', 'rows': 679, 'secs': 10.4, 'events': 20}",
-  "[20:11 IST] source feedk: {'status': 'ok', 'rows': 224, 'secs': 18.0, 'events': 7}",
-  "[20:11 IST] source feedf: {'status': 'ok', 'rows': 326, 'secs': 35.5, 'events': 7}",
-  "[20:11 IST] source feede: {'status': 'ok', 'rows': 526, 'secs': 36.6, 'events': 14}",
-  "[20:11 IST] source feedj: {'status': 'ok', 'rows': 930, 'secs': 72.5, 'events': 13}",
-  "[20:11 IST] source feedi: {'status': 'ok', 'rows': 1914, 'secs': 136.6, 'events': 47}",
-  "[20:12 IST] prop model: trained through 2026-10-14, 12 stat/format models",
-  "[20:12 IST] 38 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[20:12 IST] 4 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[20:12 IST] name map: Muscat Thunderers vs Majees Titans -> Muscat Thunders vs Majees Titans (2026-12-12T06:00:00Z)",
-  "[20:12 IST] held back 9 player and 6 fancy lines first priced after their match started (not pre-match prices)",
-  "[20:12 IST] book lines: 450 player lines from 6 source(s)",
-  "[20:12 IST] 34 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[20:12 IST] weather: forecasts for 11 events, 0 failed",
-  "[20:12 IST] prop model: 1155 prop selections modelled, 99 milestone ladder prices anchored to O/U",
-  "[20:12 IST] ledger upsert model: {'upserted': 8, 'skipped_settled': 0}"
+  "[21:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[21:01 IST] history: 24687 matches, last 2026-12-11, players 447314",
+  "[21:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 33, 'secs': 0.2}",
+  "[21:03 IST] source feedg: {'status': 'ok', 'rows': 0, 'secs': 1.4, 'events': 0}",
+  "[21:03 IST] source smarkets: {'status': 'ok', 'rows': 552, 'secs': 2.1}",
+  "[21:03 IST] source feedh: {'status': 'error', 'reason': 'HTTPError: HTTP Error 301: Moved Permanently', 'secs': 3.1}",
+  "[21:03 IST] source feedl: {'status': 'ok', 'rows': 679, 'secs': 11.9, 'events': 20}",
+  "[21:03 IST] source feedk: {'status': 'ok', 'rows': 224, 'secs': 19.0, 'events': 7}",
+  "[21:03 IST] source feede: {'status': 'ok', 'rows': 526, 'secs': 36.2, 'events': 14}",
+  "[21:03 IST] source feedf: {'status': 'ok', 'rows': 326, 'secs': 36.7, 'events': 7}",
+  "[21:03 IST] source feedj: {'status': 'ok', 'rows': 902, 'secs': 74.0, 'events': 12}",
+  "[21:03 IST] source feedi: {'status': 'ok', 'rows': 1885, 'secs': 138.2, 'events': 47}",
+  "[21:03 IST] prop model: trained through 2026-10-14, 12 stat/format models",
+  "[21:03 IST] 12 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[21:03 IST] 4 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[21:03 IST] name map: Muscat Thunderers vs Majees Titans -> Muscat Thunders vs Majees Titans (2026-12-12T06:00:00Z)",
+  "[21:03 IST] held back 18 player and 6 fancy lines first priced after their match started (not pre-match prices)",
+  "[21:03 IST] book lines: 389 player lines from 6 source(s)",
+  "[21:03 IST] 8 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[21:04 IST] weather: forecasts for 11 events, 0 failed",
+  "[21:04 IST] prop model: 1059 prop selections modelled, 79 milestone ladder prices anchored to O/U",
+  "[21:04 IST] ledger upsert model: {'upserted': 10, 'skipped_settled': 0}"
  ]
 }

@@ -73,5 +73,10 @@
   "edge": 0.1074,
   "start_utc": "2026-12-12T16:00:00Z",
   "alerted_at": "2026-12-11T14:27:32.054874+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_fours||Shreyas Iyer under 2.5|2.5|under": {
+  "edge": 0.0638,
+  "start_utc": "2026-12-13T08:30:00Z",
+  "alerted_at": "2026-12-11T15:34:28.010626+00:00"
  }
 }
