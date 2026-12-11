@@ -78,5 +78,10 @@
   "edge": 0.0638,
   "start_utc": "2026-12-13T08:30:00Z",
   "alerted_at": "2026-12-11T15:34:28.010626+00:00"
+ },
+ "female|Pakistan Women|West Indies Women|2026-12-12|batter_runs||Sadaf Shamas under 13.5|13.5|under": {
+  "edge": 0.0639,
+  "start_utc": "2026-12-12T22:30:00Z",
+  "alerted_at": "2026-12-11T18:33:47.169801+00:00"
  }
 }
