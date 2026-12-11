@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { LEGAL_NAV } from "@/components/layout/nav";
 import { setTitle } from "@/lib/title";
 import { Crumbs, Muted, PageTitle } from "@/components/app/page";
-import { Card } from "@/components/ui/card";
 
 const UPDATED = "31 October 2026";
 
@@ -27,7 +26,7 @@ function LegalDoc({ title, sub, path, crumbs, children }: { title: string; sub: 
       <Crumbs items={[["Home", "/"], [crumbs]]} />
       <PageTitle sub={sub}>{title}</PageTitle>
       <p className="text-footnote text-muted-foreground">Last updated {UPDATED}.</p>
-      <Card className="flex flex-col gap-stack px-inset py-stack shadow-none text-callout text-muted-foreground [&_h2]:text-body [&_h2]:font-label [&_h2]:text-foreground [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-tight">{children}</Card>
+      <div className="flex flex-col gap-stack text-callout text-muted-foreground [&_h2]:text-body [&_h2]:font-label [&_h2]:text-foreground [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-tight">{children}</div>
       <LegalNav current={path} />
       <Muted>Fancy.cash is a free cricket stats and data site. It does not offer, promote or encourage gambling.</Muted>
     </div>

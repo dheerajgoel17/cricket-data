@@ -5,7 +5,6 @@ import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { TabsContent } from "@/components/ui/tabs";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { MATCH_MARKETS, marketReport, selectMatches, venueIndices } from "@cricket/engine/markets.js";
 import { STATS } from "@cricket/engine/rules.js";
@@ -198,10 +197,10 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
           <div className="w-full max-w-(--fixture-card)"><FixtureCard f={nextFx} /></div>
         </Section>
       )}
-      {!isTeam && <Card className="gap-hair px-inset py-stack shadow-none">
+      {!isTeam && <div className="flex flex-col gap-hair">
         <h3 className="text-body font-label">About {label}</h3>
         <Muted>{`${label} ground stats: ${ground?.total || 0} matches in the data${ground?.by.length ? ` (${ground.by.join(", ")})` : ""}. Match markets (runs, sixes, fours, 30s, 50s, highest over, top batter) use ${fmtName} only, never mixed with another format. Every figure is computed from ball-by-ball data and shown with its sample size.`}</Muted>
-      </Card>}
+      </div>}
       <Link to="/teams" className="sr-only">Teams</Link>
     </div>
   );

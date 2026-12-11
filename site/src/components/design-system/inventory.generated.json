@@ -2015,6 +2015,7 @@
     ],
     "dependencies": [
       "site/src/components/app/chip.tsx",
+      "site/src/components/ui/skeleton.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/popover.tsx",
       "site/src/components/app/chip.tsx",
@@ -3293,6 +3294,8 @@
       "AdminAdsPage"
     ],
     "dependencies": [
+      "site/src/components/ui/skeleton.tsx",
+      "site/src/components/app/skeletons.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/input.tsx",
       "site/src/components/app/empty-state.tsx"
@@ -3318,6 +3321,7 @@
       "AdminSourcesPage"
     ],
     "dependencies": [
+      "site/src/components/app/skeletons.tsx",
       "site/src/components/ui/badge.tsx",
       "site/src/components/app/empty-state.tsx"
     ]
@@ -3448,8 +3452,7 @@
       "TermsPage"
     ],
     "dependencies": [
-      "site/src/components/app/page.tsx",
-      "site/src/components/ui/card.tsx"
+      "site/src/components/app/page.tsx"
     ]
   },
   {
@@ -3485,7 +3488,6 @@
     "dependencies": [
       "site/src/components/app/chip.tsx",
       "site/src/components/ui/tabs.tsx",
-      "site/src/components/ui/card.tsx",
       "site/src/components/ui/input.tsx",
       "site/src/components/app/forms.tsx",
       "site/src/components/app/entity-hero.tsx",
@@ -3574,7 +3576,6 @@
     "dependencies": [
       "site/src/components/ui/accordion.tsx",
       "site/src/components/ui/badge.tsx",
-      "site/src/components/ui/card.tsx",
       "site/src/components/ui/input.tsx",
       "site/src/components/ui/item.tsx",
       "site/src/components/app/page.tsx",

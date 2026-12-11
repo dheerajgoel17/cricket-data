@@ -1325,3 +1325,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `docs/DESIGN_PLAN.md`, `site/src/lib/motion.ts`, headings and radii across `site/src/pages` and `components/app`
 - **Change:** headings are page (display), section (small-caps) or item (body, label weight): admin pages, Leagues header, Props section headings, Top batters, Latest stands and the Panel title moved onto them. Radii `lg` / `xl` retired on surfaces (inputs `md`, cards `2xl`). Partnerships form unboxed like `LiveForm`. Motion: `lib/motion.ts` holds the one ease and the two durations (fast 0.15 s, enter 0.25 s); the ad hoc 0.2–0.35 s durations and two near-identical eases now use them.
 - **Callers:** all of the above.
+
+### 2026-12-11 — Phase 2 and 4: unboxed groups, skeleton loaders, focus ring
+- **Path:** `site/src/pages/Simple.tsx`, `Legal.tsx`, `Markets.tsx`, `AdminAds.tsx`, `AdminSources.tsx`, `components/app/fixture-ground.tsx`, `hot-props.tsx`
+- **Change:** calculator inputs, legal prose and the venue "About" text are no longer wrapped in cards; the rules accordion is an edge-to-edge hairline block on phones (rounded outline from `lg`). Text loaders ("Loading…", "…") are skeletons. Props table sort buttons get the shared focus ring. Reduced motion was already global (`MotionConfig reducedMotion="user"` plus the CSS rule), so no per-component change.
+- **Callers:** Odds, Glossary, Rules and data, Legal pages, ground page, admin pages, Props table.

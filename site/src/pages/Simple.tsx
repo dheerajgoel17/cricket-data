@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ChevronRightIcon, MapPinIcon } from "@heroicons/react/24/outline";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
@@ -32,12 +31,12 @@ export function OddsPage() {
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], ["Price calculator"]]} />
       <PageTitle sub="A stats calculator: turn a decimal price into a probability and strip the two-way margin. It does not place a bet.">Price &amp; probability calculator</PageTitle>
-      <Card className="flex-row flex-wrap items-end gap-stack p-inset shadow-none">
+      <div className="flex flex-wrap items-end gap-stack">
         <Field label="Decimal price (this side)"><Input type="number" step="0.01" min="1.01" value={v.dec} onChange={set("dec")} className="w-36" /></Field>
         <Field label="Decimal price (other side)"><Input type="number" step="0.01" min="1.01" value={v.opp} onChange={set("opp")} className="w-36" /></Field>
         <Field label="Your probability %"><Input type="number" step="0.1" min="0" max="100" value={v.p} onChange={set("p")} className="w-36" /></Field>
         <Field label="Bankroll"><Input type="number" step="1" min="0" value={v.bank} onChange={set("bank")} className="w-36" /></Field>
-      </Card>
+      </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-stack">
         <StatTile k="Implied probability" v={imp ? pc(imp) : "–"} s="1 ÷ decimal price" />
         <StatTile k="Margin (overround)" v={over ? `${((over - 1) * 100).toFixed(1)}%` : "–"} s="both sides of the market" />
@@ -87,13 +86,13 @@ export function GlossaryPage() {
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], ["Cricket stats explained"]]} />
       <PageTitle sub="Every market, rule and number on this site, in plain words.">Cricket stats explained</PageTitle>
-      <Card className="flex-row flex-wrap items-center gap-stack p-inset shadow-none">
+      <div className="flex flex-wrap items-center gap-stack">
         <DirectorySearch label="Search stats and rules" value={t} onChange={setT} className="min-w-52 flex-1" />
         <NativeSelect name="c" options={cats.map((x) => [x, x])} defaultValue={c} onChange={(e) => setC(e.target.value)} />
         <NativeSelect name="l" options={levels.map((x) => [x, x])} defaultValue={l} onChange={(e) => setL(e.target.value)} />
-      </Card>
+      </div>
       {list.length ? (
-        <Card className="px-inset shadow-none">
+        <div className="-mx-gutter border-y border-hairline px-gutter lg:mx-0 lg:rounded-2xl lg:border lg:px-inset">
           <Accordion type="single" collapsible>
             {list.map(([title, lv, cat, d]) => (
               <AccordionItem key={title} value={title}>
@@ -107,7 +106,7 @@ export function GlossaryPage() {
               </AccordionItem>
             ))}
           </Accordion>
-        </Card>
+        </div>
       ) : (
         <EmptyState title="Nothing matches" body="Try another search or clear the filters." />
       )}
@@ -132,12 +131,12 @@ export function AboutPage() {
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], ["Rules & data"]]} />
       <PageTitle>Rules, definitions and data</PageTitle>
-      <Card className="px-inset shadow-none"><Accordion type="single" collapsible defaultValue="rules">
+      <div className="-mx-gutter border-y border-hairline px-gutter lg:mx-0 lg:rounded-2xl lg:border lg:px-inset"><Accordion type="single" collapsible defaultValue="rules">
         <AccordionItem value="rules"><AccordionTrigger><span className="flex items-center gap-snug">Settlement rules applied <Badge variant="secondary">{RULES.length}</Badge></span></AccordionTrigger><AccordionContent>{list(RULES)}</AccordionContent></AccordionItem>
         <AccordionItem value="defs"><AccordionTrigger><span className="flex items-center gap-snug">Definitions <Badge variant="secondary">{DEFS.length}</Badge></span></AccordionTrigger><AccordionContent>{list(DEFS)}</AccordionContent></AccordionItem>
         <AccordionItem value="fresh"><AccordionTrigger>Data freshness</AccordionTrigger><AccordionContent><p className="text-callout text-muted-foreground">Ball-by-ball data through <b>{f.newestBase}</b>{f.provisionalIncluded ? <> · includes <b>{f.provisionalMatches}</b> provisional matches up to <b>{f.newestProvisional || "?"}</b></> : " · no provisional matches included"}.</p></AccordionContent></AccordionItem>
         <AccordionItem value="credits"><AccordionTrigger>Credits and how to use the site</AccordionTrigger><AccordionContent><p className="text-callout text-muted-foreground">We count page views and which buttons are used; analytics load without a consent prompt (ads cookies stay off; no account, no personal data sold). A short-lived site cookie is used only to load the data files; it is not a tracking cookie and is not prompted. Free cricket stats and data. Photos: Wikimedia Commons (free licences, where available). Data: open ball-by-ball data plus provisional scorecards. Decimal prices are market data shown next to history; fair price is 1 ÷ historical hit rate with no margin. Fancy.cash does not offer, promote or encourage gambling. Book names and logos are trademarks of their owners, shown only to say where a listed price comes from.</p></AccordionContent></AccordionItem>
-      </Accordion></Card>
+      </Accordion></div>
       <Muted>See also: <Link className="text-primary" to="/glossary">Cricket stats explained</Link>.</Muted>
     </div>
   );

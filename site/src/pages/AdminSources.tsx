@@ -1,3 +1,4 @@
+import { ListSkeleton } from "@/components/app/skeletons";
 import { useQuery } from "@tanstack/react-query";
 import { loadSourceStatus } from "@/lib/feeds";
 import { agoLabel, sourceRows, type SourceState } from "@/lib/sources-status";
@@ -26,7 +27,7 @@ export function AdminSourcesPage() {
           The books the hourly odds job reads, from its last run{q.data?.generated_at_utc ? ` (${agoLabel(q.data.generated_at_utc)})` : ""}. In-play readers are not listed here.
         </p>
       </header>
-      {q.isLoading && <p className="text-callout text-muted-foreground">Loading…</p>}
+      {q.isLoading && <ListSkeleton rows={3} />}
       {!q.isLoading && !rows.length && <EmptyState title="No status yet" body="The odds job's last run could not be read." />}
       {rows.length > 0 && (
         <>

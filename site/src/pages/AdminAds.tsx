@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { Skeleton } from "@/components/ui/skeleton";
+import { ListSkeleton } from "@/components/app/skeletons";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -64,7 +66,7 @@ export function AdminAdsPage() {
       </div>
     );
   }
-  if (adminQ.isLoading) return <p className="text-callout text-muted-foreground">Checking access…</p>;
+  if (adminQ.isLoading) return <ListSkeleton rows={2} />;
   if (!adminQ.data) {
     return (
       <div className="flex flex-col gap-group">
@@ -253,7 +255,7 @@ function AdminsPanel({ rows, loading, selfId, onChange }: { rows: { user_id: str
         <Button type="button" disabled={busy || !email.includes("@")} className="w-fit rounded-full" onClick={() => void add()}>{busy ? "Adding…" : "Add"}</Button>
       </section>
       <ul className="divide-y divide-hairline overflow-hidden rounded-2xl bg-card ring-1 ring-hairline">
-        {loading && <li className="px-inset py-snug text-callout text-muted-foreground">Loading…</li>}
+        {loading && <li className="px-inset py-snug"><Skeleton className="h-5 w-40" /></li>}
         {rows.map((r) => (
           <li key={r.user_id} className="flex items-center gap-snug px-inset py-snug">
             <span className="min-w-0 flex-1 truncate text-body">{r.email}{r.user_id === selfId ? " (you)" : ""}</span>

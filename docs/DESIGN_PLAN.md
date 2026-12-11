@@ -19,3 +19,6 @@ Measured on the code (site/src/pages + components/app), not guessed. Each phase 
 2. **Page migration.** Every page on the shared wrappers: Leagues, Player, Fixture header, Home rail headings, Tips, Markets, result views. Remaining boxed groups to hairline lists.
 3. **Loading and motion.** Replace text loaders with skeletons; one motion token pair (150 / 250 ms, one ease) in a shared constant; remove ad hoc durations.
 4. **Performance and QA.** Bundle sizes before / after, no layout shift on skeleton to content, phone / tablet / desktop pass, accessibility pass (focus rings, 44 px targets, reduced motion).
+
+## Status
+Phases 1 and 3 shipped (PR 547). Phase 2 (boxed groups to hairline blocks, text loaders to skeletons) and phase 4 (focus ring, reduced-motion audit: global `MotionConfig` + CSS already covers every motion use, bundle unchanged) shipped with this change.
