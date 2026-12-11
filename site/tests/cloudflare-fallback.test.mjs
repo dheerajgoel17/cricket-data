@@ -137,3 +137,25 @@ test("a feed answered from the edge cache never carries a long browser lifetime"
     else process.env.DATA_WRAP_KEY = prior;
   }
 });
+
+test("a feed is answered by the Worker itself when its Durable Object cannot answer (free-tier allowance spent), not by a 1101", async () => {
+  const prior = process.env.DATA_WRAP_KEY;
+  process.env.DATA_WRAP_KEY = "test-only";
+  let asked = 0;
+  const env = { DATA_WRAP_KEY: "test-only", SNAPSHOTS: { getByName: () => ({ fetch: () => { asked++; throw new Error("Exceeded allowed duration in Durable Objects free tier."); } }) } };
+  const browser = { "user-agent": "Mozilla/5.0 Chrome/120.0", "sec-fetch-site": "same-origin" };
+  const get = (path) => worker.fetch(new Request("https://fallback.example" + path, { headers: browser }), env, { waitUntil: (p) => p });
+  try {
+    const first = await get("/api/inplay");
+    assert.equal(first.status, 200);
+    assert.match(first.headers.get("content-type") || "", /json/);
+    const body = await first.text();
+    const again = await get("/api/inplay");
+    assert.equal(again.status, 200);
+    assert.equal(await again.text(), body, "the second reader inside the lifetime gets the same prepared response");
+    assert.equal(asked, 2, "the object is still tried first on every read");
+  } finally {
+    if (prior === undefined) delete process.env.DATA_WRAP_KEY;
+    else process.env.DATA_WRAP_KEY = prior;
+  }
+});
