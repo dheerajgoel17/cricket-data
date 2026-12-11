@@ -27,4 +27,4 @@ Reference pass (marked): flat KPI bands (analytics dashboards), a count beside t
 
 Apple pass: separators inset to the text on DirectoryList and Props rows (iOS list convention). Already iOS-like and kept: floating tab bar, translucent sticky bands, segmented controls, press scale, 44 px targets.
 
-Loading pass: measured a cold /props at 9.6 MB over 145 requests, ~7 MB of it player files scored for lines the published history had skipped (fixed). Still open: Leagues reads every player file (64) to build a season's leaderboards; it needs a per-edition aggregate from the data builder (a Python change), so it is a phase of its own. The desktop sidebar already tints only the icon of the active item; the phone tab bar tints icon and label, as iOS does.
+Loading pass: measured a cold /props at 9.6 MB over 145 requests, ~7 MB of it player files scored for lines the published history had skipped (fixed). Leagues now reads one competition file (`ev/E.json`) instead of every player file. The desktop sidebar already tints only the icon of the active item; the phone tab bar tints icon and label, as iOS does.
