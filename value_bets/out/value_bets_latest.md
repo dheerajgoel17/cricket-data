@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-11 22:00 IST
+# Cricket value bets - 2026-12-11 23:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 33 prices
+- **moviodds_bet365**: ok, 37 prices
 - **feedg**: ok, 0 prices, 0 events
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
-- **smarkets**: ok, 552 prices
-- **feedl**: ok, 679 prices, 20 events
+- **smarkets**: ok, 502 prices
+- **feedl**: ok, 704 prices, 22 events
 - **feedk**: ok, 224 prices, 8 events
-- **feede**: ok, 526 prices, 14 events
+- **feede**: ok, 586 prices, 17 events
 - **feedf**: ok, 358 prices, 9 events
-- **feedj**: ok, 902 prices, 12 events
-- **feedi**: ok, 1920 prices, 47 events
+- **feedj**: ok, 762 prices, 11 events
+- **feedi**: ok, 1947 prices, 46 events
 
-Matches starting in next 168h: **41**, markets priced: **406**, value bets: **9** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **44**, markets priced: **427**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,8 +40,8 @@ Matches starting in next 168h: **41**, markets priced: **406**, value bets: **9*
 - **India vs Sri Lanka / G9182 batter_fours / Shreyas Iyer under 2.5** - why: Model 58% vs market 44% for under 2.5 fours; form 2.9 fours/inn recency-weighted ODI (n_eff 23.2; last 5: 3, 0, 4, 1, 0), bats in 93% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 10 inns avg 3.8; weather: high humidity 75%. Notes: 1 market source(s) for fair price; model 0.585 vs market 0.443; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-12 05:30 IST New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes @ 9.25 (feedf_p): edge 44.0%, model 0.1205, market 0.1846
+- 12-12 05:30 IST New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes @ 9.25 (feedf_p): edge 39.5%, model 0.1205, market 0.1756
 
-Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Hinds (W) (female), Central Hinds (Women) (female), Central Hinds (female), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Danube Titans (W) (female), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Jammu And Kashmir U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Nepal (W) (female), Nepal U19 (Women) (female), Northern Strikers (male), Oca Strikers (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), United Arab Emirates (W) (female), United Arab Emirates U19 (Women) (female), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female), Western Province (female)
+Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Hinds (W) (female), Central Hinds (Women) (female), Central Hinds (female), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Danube Titans (W) (female), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Nepal (W) (female), Nepal U19 (Women) (female), Northern Strikers (male), Oca Strikers (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), United Arab Emirates (W) (female), United Arab Emirates U19 (Women) (female), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male)
 
-Runtime 246.0s. Snapshot: `odds_20261211T163041Z.jsonl.gz`
+Runtime 195.3s. Snapshot: `odds_20261211T173039Z.jsonl.gz`
