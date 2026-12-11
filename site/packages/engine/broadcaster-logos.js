@@ -79,7 +79,7 @@ export function pickFromTvLogos(entry, paths = []) {
 export const logoApiUrl = (domain) => `${LOGOAPI}dark/${domain}.svg?fallback=404`;
 
 /** 5. The brand-asset CDN's logo API by domain: dark-theme PNG (alpha checked), 404 instead of a placeholder. `clientId` is the public key the CDN asks for (env BRANDFETCH_CLIENT_ID, never in a tracked file). */
-export const brandfetchUrl = (domain, clientId, ext = "png") => `${BRANDFETCH}${domain}/w/400/theme/dark/fallback/404/logo.${ext}?c=${encodeURIComponent(clientId)}`;
+export const brandfetchUrl = (domain, clientId, ext = "png") => `${BRANDFETCH}${domain}/w/400/theme/light/fallback/404/logo.${ext}?c=${encodeURIComponent(clientId)}`;
 
 /** 4. The best icon a page names: SVG first, then the largest apple-touch / sized icon. `html` is the page, `base` its URL. */
 export function iconFromHtml(html, base) {
