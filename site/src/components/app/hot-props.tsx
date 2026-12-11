@@ -359,7 +359,7 @@ function ColHead({ id, label, win, onWin, align, className }: { id?: Win; label:
   if (!id) return <th className={cls}>{label}</th>;
   return (
     <th className={cls}>
-      <button type="button" className="inline-flex items-center gap-hair" onClick={() => onWin(id)}>
+      <button type="button" className="inline-flex items-center gap-hair rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => onWin(id)}>
         {label}{active ? <ChevronDownIcon className="size-3" aria-hidden /> : <ChevronUpDownIcon className="size-3 opacity-40" aria-hidden />}
       </button>
     </th>

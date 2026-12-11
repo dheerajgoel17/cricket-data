@@ -24,6 +24,7 @@ import {
 } from "@/lib/ground";
 import { setTitle } from "@/lib/title";
 import { fetchVenueWx, groundClock } from "@/lib/venue-wx";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ActiveChip, Chip } from "@/components/app/chip";
@@ -505,7 +506,7 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
         <div className="px-snug">
           <Metric
             k="Weather"
-            v={wxQ.isLoading ? "…" : wx ? (
+            v={wxQ.isLoading ? <Skeleton className="h-6 w-12" /> : wx ? (
               <span className="inline-flex items-baseline gap-hair">
                 <CloudIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                 <span>{wx.temp}°</span>
@@ -513,7 +514,7 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
             ) : "—"}
           />
         </div>
-        <div className="px-snug last:pr-0"><Metric k="Local" v={wxQ.isLoading ? "…" : (local || "—")} /></div>
+        <div className="px-snug last:pr-0"><Metric k="Local" v={wxQ.isLoading ? <Skeleton className="h-6 w-12" /> : (local || "—")} /></div>
       </div>
       {wx ? (
         <p className="text-callout text-muted-foreground">{wx.label} · ground local time{wx.city && wx.city !== city ? ` · ${wx.city}` : ""}</p>
