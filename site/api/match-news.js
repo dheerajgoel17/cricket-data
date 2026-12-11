@@ -1,7 +1,6 @@
 // GET /api/match-news?a=&b=&series= → { asOf, items, byKind } for Match Preview.
 // Free discovery only: NEWS_SEARCH_URL (DOC artlist), optional NEWS_RSS_URL, optional SEARCH_API_KEY + SEARCH_CX + SEARCH_API_URL.
 // Cached ~15 min (empty / rate-limited caches shorter). Never used for settlement.
-import { Agent, fetch as undiciFetch } from "undici";
 import { buildMatchNews, newsLocale, newsQueries, parseRss, parseSearchArtlist, parseWebSearch } from "@cricket/engine/match-news.js";
 
 const UA = "Mozilla/5.0 (compatible; cricket-props-hub/0.2; +https://github.com/dheerajgoel17/cricket-data)";
@@ -9,8 +8,8 @@ const CACHE_MS = 15 * 60e3;
 const EMPTY_CACHE_MS = 45e3; // do not lock empty after a rate-limit miss
 const GAP_MS = 6000; // DOC search: one request / ~5 s
 const MAX_QUERIES = 2;
-// DOC search is often slow to connect; undici's default ~10 s connect timeout was emptying Preview.
-const dispatcher = new Agent({ connect: { timeout: 45_000 }, headersTimeout: 60_000, bodyTimeout: 60_000, keepAliveTimeout: 10_000 });
+// DOC search is often slow to connect: a long timeout. The global fetch (the Worker has no undici dispatcher; it was emptying Preview there).
+const FETCH_TIMEOUT_MS = 45_000;
 
 const cache = new Map(); // key -> { t, body, ttl }
 let lastSearchAt = 0;
@@ -30,8 +29,8 @@ async function throttle() {
 }
 
 async function fetchBody(url) {
-  const r = await undiciFetch(url, {
-    dispatcher,
+  const r = await fetch(url, {
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     headers: {
       "user-agent": UA,
       accept: "application/rss+xml, application/xml, text/xml, application/json, text/plain, */*",

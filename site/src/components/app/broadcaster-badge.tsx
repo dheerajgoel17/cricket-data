@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 type Entry = { id: string; name: string; url: string; logo?: string }; // `logo` is a verified external URL from the resolver
 /** Every logo sits on a white plate (brand artwork is drawn for light backgrounds). Rows stored before the resolver asked for the light-theme artwork are rewritten to it, which is the full wordmark rather than the square dark-theme icon. */
-const lightArt = (u: string) => u.replace("/theme/dark/", "/theme/light/").replace("https://logoapi.sh/dark/", "https://logoapi.sh/");
+const lightArt = (u: string) => u.replace("/theme/dark/fallback/404/", "/theme/light/").replace("https://logoapi.sh/dark/", "https://logoapi.sh/");
 const broken = new Set<string>(); // logo files that failed to load: every other badge for that channel goes straight to the name
 
 /** Where to watch: the broadcaster's logo (a verified external URL, never a file in the repo) linking to its own page, else a neutral name chip (the `BookBadge` fallback). The name is always what a screen reader gets. Region filtering is the caller's (`broadcastersFor`). */
