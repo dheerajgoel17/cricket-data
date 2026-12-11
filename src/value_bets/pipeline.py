@@ -570,8 +570,6 @@ def run():
     renamed = booklines.map_to_schedule([book, *([prev_book] if prev_book else [])], fixtures)  # a book's other name for a scheduled match is that match (one fixture, never a stop-gap beside it)
     for m in renamed:
         log(f"name map: {m['book']} -> {m['schedule']} ({m['start_utc']})")
-    for m in booklines.restamp_finished(book, fixtures, now):
-        log(f"restamp: {m['match']} {m['from']} -> {m['to']} (the stamped match is over; these are the next open match's lines)")
     for doc in (book, prev_book):
         booklines.label_first_class(doc, fixtures)
     book, held = booklines.hold_started(book, prev_book, now)  # the file is pre-match prices: a started match takes no line the file did not already have (a Test is re-listed between days with prices that know the score)
