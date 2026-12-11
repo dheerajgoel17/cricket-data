@@ -255,7 +255,7 @@ export function MatchPreview({
             </div>
           )}
           {!!channels.length && (
-            <div className="flex min-w-0 flex-wrap items-center gap-snug px-gutter py-snug lg:px-0">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-gutter gap-y-hair px-gutter py-snug lg:px-0">
               <TvIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
               {channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}
             </div>

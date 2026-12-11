@@ -1290,3 +1290,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/broadcaster-badge.tsx`, `site/packages/engine/broadcaster-logos.js`
 - **Change:** all broadcaster logos sit on a white plate; the resolver now asks for the light-theme (dark-on-light, full wordmark) artwork, and stored dark-theme URLs are rewritten to it at render. Fixes the dark JioHotstar mark vanishing and FanCode showing only its square icon.
 - **Callers:** Preview "Watch" row, design-system stage.
+
+### 2026-12-11 — BroadcasterBadge: plain text link, no logo
+- **Path:** `site/src/components/app/broadcaster-badge.tsx`
+- **Change:** broadcasters are the name as a plain text link to its page (no logo image, no plate, no chip); third-party logo hosts kept failing or rendering badly. The logo resolver and table stay but are no longer read by the page.
+- **Callers:** Preview info row, design-system stage.
