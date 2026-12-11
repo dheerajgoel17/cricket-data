@@ -39,7 +39,7 @@ export function AdminCardPage() {
   return (
     <div className="flex flex-col gap-section">
       <header>
-        <h1 className="text-title font-emphasis tracking-tight">Card maker</h1>
+        <h1 className="text-display font-emphasis tracking-tight">Card maker</h1>
         <p className="text-footnote text-muted-foreground">Paste a player prop link (/player/…?stat=&line=) or a Match Fancy link (/fixture/…/fancy?fm=). The type is read from the link.</p>
       </header>
       <div className="flex flex-col gap-snug sm:flex-row sm:items-center">

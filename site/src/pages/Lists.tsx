@@ -24,6 +24,7 @@ import { TeamBadge } from "@/components/app/badges";
 import { StatusLabel } from "@/components/app/status-label";
 import { DateStripSkeleton, RowsSkeleton } from "@/components/app/skeletons";
 import { CardGrid } from "@/components/app/page";
+import { EASE, T_ENTER } from "@/lib/motion";
 
 const seriesName = (f: any) => (f.series ? (f.series.includes(" ") ? f.series : pretty(f.series.replace(/-\d{4}$/, ""))) : `${f.gender === "female" ? "Women's" : "Men's"} cricket`);
 const hasTime = (f: any) => f.start.length > 10;
@@ -140,7 +141,7 @@ function FancyCard({ f, ms, rows, i }: { f: any; ms: number[]; rows: any[]; i: n
   const place = city(f.venue);
   const to = (fm?: string, sc?: number) => (fm ? fancyMarketPath(f.id, { fm, sc: sc != null && sc >= 0 ? sc : null }) : `/fixture/${f.id}?tab=fancy`);
   return (
-    <motion.div className="h-full" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 6) * 0.04, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div className="h-full" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 6) * 0.04, duration: T_ENTER, ease: EASE }}>
       <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline transition-colors hover:bg-surface-raised">
         {/* Parent: match chrome — raised wash on the card (phone + desktop). */}
         <Link to={to()} className="flex flex-col gap-snug bg-surface-raised px-inset py-inset outline-none focus-visible:ring-2 focus-visible:ring-ring">

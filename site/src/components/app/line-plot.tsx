@@ -2,6 +2,7 @@ import { useId, type PointerEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { areaPath, heldAt, monotonePath, snapTime, unionTimes } from "@cricket/engine/smooth-line.js";
 import { cn } from "@/lib/utils";
+import { EASE } from "@/lib/motion";
 
 export type PlotSeries = { id: string; className: string; points: { t: number; y: number }[] };
 /** A horizontal rail: bare number (line only) or `{ v, label }` for left/right captions. */
@@ -35,7 +36,7 @@ export function LinePlot({ series, rails, at, onAt, label, className }: { series
     <div className={className}>
       <div className="relative touch-pan-y select-none" onPointerMove={read} onPointerDown={read} onPointerLeave={() => onAt(null)} onPointerUp={(e) => e.pointerType !== "mouse" && onAt(null)} onPointerCancel={() => onAt(null)}>
         <motion.svg key={`${all.length}:${t1}:${series.map((s) => `${s.id}=${s.points.at(-1)?.y}`).join()}`} viewBox="0 0 100 40" preserveAspectRatio="none" className="block h-30 w-full" role="img" aria-label={label}
-          initial={calm ? false : { clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
+          initial={calm ? false : { clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ duration: 0.7, ease: EASE }}>
           {marks.map((r, i) => <line key={i} x1="0" x2="100" y1={y(r.v)} y2={y(r.v)} stroke="currentColor" strokeOpacity="0.12" vectorEffect="non-scaling-stroke" />)}
           {series.map((s) => {
             // held values on the shared times; a lone point is drawn across the whole width

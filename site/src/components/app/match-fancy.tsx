@@ -49,6 +49,7 @@ import { Crumbs } from "./page";
 import { EmptyState } from "./empty-state";
 import { PillGroup } from "./pill-group";
 import { FancySkeleton } from "./skeletons";
+import { EASE, T_ENTER } from "@/lib/motion";
 
 export { FancyLines, OverviewRow } from "./fancy-lines";
 
@@ -60,7 +61,6 @@ export const parseFm = parseFmRaw as (fm: string) => { key: string; inn: number 
 const WINDOWS = [5, 10, 20, 30];
 const HERE_MIN = 3;
 const DIFFERS = 0.3; // how far (as a share of matches) the ground's hit rate must sit from the teams' form to be called out
-const EASE = [0.22, 1, 0.36, 1] as const;
 // the engine is plain JS: give its results the loose shape this view reads
 const scoreMarket = score as (store: any, ms: number[], scope: number, k: string, line?: number | null, inn?: number) => any;
 const firstInnsMs = firstInns as (store: any, ms: number[], scope: number) => number[];
@@ -412,7 +412,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
               {key && key !== "top_batter" ? <LineTrail {...trailAt} pick={{ id: key === "team_total_runs" ? totalId(team?.[0] ?? "", inn) : sessionId(key, team?.[0] ?? "", inn) }} /> : null}
               <AnimatedHeight>
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={`${scope}-${fm}-${win}`} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.25, ease: EASE }} className="flex min-w-0 flex-col gap-snug">
+                <motion.div key={`${scope}-${fm}-${win}`} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: T_ENTER, ease: EASE }} className="flex min-w-0 flex-col gap-snug">
                   {key === "top_batter" ? <TopBatters ms={ms} scope={scope} teamName={team?.[0]} /> : rep?.n ? (
                     <DetailSplit>
                       <section className="flex min-w-0 flex-col gap-snug">
@@ -478,7 +478,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
                                 <div key={side} className="flex min-w-0 flex-col gap-tight px-snug py-snug">
                                   <div className="label-cap text-caption text-muted-foreground">{side} {line}</div>
                                   <AnimatedNumber className={cn("text-title font-emphasis tabular-nums", side === "over" ? "text-primary" : "text-foreground")} value={p} format={pct1} />
-                                  <div className="h-1.5 overflow-hidden rounded-full bg-hairline"><motion.div className={cn("h-full w-full origin-left rounded-full", side === "over" ? "bg-primary" : "bg-foreground/70")} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: p ?? 0 }} transition={{ duration: 0.3, ease: EASE }} /></div>
+                                  <div className="h-1.5 overflow-hidden rounded-full bg-hairline"><motion.div className={cn("h-full w-full origin-left rounded-full", side === "over" ? "bg-primary" : "bg-foreground/70")} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: p ?? 0 }} transition={{ duration: T_ENTER, ease: EASE }} /></div>
                                   <div className="text-footnote text-muted-foreground">{hit} of {rep.n} · fair {odds(fair)}</div>
                                 </div>);
                             })}
@@ -573,8 +573,8 @@ function TopBatters({ ms, scope, teamName }: { ms: number[]; scope: number; team
       <div className="flex flex-col gap-hair px-inset py-snug"><h2 className="text-body font-emphasis">Top batter</h2><span className="text-footnote text-muted-foreground">{scope < 0 ? `highest score in the match, last ${t.n} matches` : `${teamName} batting first, last ${t.n} matches`}</span></div>
       <ul>
         {t.rows.map((r: any, i: number) => (
-          <motion.li key={r.player} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.03, duration: 0.3, ease: EASE }} className="relative border-t border-hairline">
-            <motion.span aria-hidden className="absolute inset-y-0 left-0 origin-left bg-primary/10" style={{ width: `${(r.pSole / max) * 100}%` }} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.03, ease: EASE }} />
+          <motion.li key={r.player} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.03, duration: T_ENTER, ease: EASE }} className="relative border-t border-hairline">
+            <motion.span aria-hidden className="absolute inset-y-0 left-0 origin-left bg-primary/10" style={{ width: `${(r.pSole / max) * 100}%` }} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: T_ENTER, delay: Math.min(i, 8) * 0.03, ease: EASE }} />
             <Item asChild size="sm" className="relative rounded-none border-0 px-inset py-snug transition-colors active:bg-accent">
               <Link to={`/player/${r.player}`}>
                 <ItemMedia><PlayerBadge idx={r.player} size="sm" /></ItemMedia>

@@ -53,6 +53,7 @@ import { PlayerName } from "./player-name";
 import { BatterSpot, InPlayBadge, LineMove } from "./live-spot";
 import { PlayerAvatar } from "./portrait";
 import { DEFAULTS, activeFilters, clearFilter, enoughHistory, narrow, options, order, parseScreener, screenerParams, type Screener } from "@/lib/screener";
+import { T_ENTER } from "@/lib/motion";
 
 const MAX_ROWS = 30;
 type Win = "season" | "h2h" | "ven" | "l5" | "l10";
@@ -671,7 +672,7 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
       )}
       <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={update} choices={choices} />
       <AnimatedHeight>
-        <motion.div key={`${day}-${linePhase}-${waiting ? "wait" : "rows"}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
+        <motion.div key={`${day}-${linePhase}-${waiting ? "wait" : "rows"}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER, ease: "easeOut" }}>
         {waiting ? <RowsSkeleton /> : !rows.length ? (
           <div className="px-inset py-stack">
             <EmptyState

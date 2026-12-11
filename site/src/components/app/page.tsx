@@ -41,7 +41,7 @@ export function Crumbs({ items }: { items: [string, string?][] }) {
 export function Panel({ title, children, className, flat }: { title?: ReactNode; children: ReactNode; className?: string; flat?: boolean }) {
   return (
     <Card className={cn("gap-0 overflow-hidden py-0 shadow-none", className)}>
-      {title ? <h3 className="border-b border-hairline px-inset py-snug text-title font-label">{title}</h3> : null}
+      {title ? <h3 className="border-b border-hairline px-inset py-snug text-body font-label">{title}</h3> : null}
       <div className={flat ? "p-0" : "p-inset"}>{children}</div>
     </Card>
   );

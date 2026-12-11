@@ -127,7 +127,7 @@ function Partnership({ r }: { r: any }) {
       ) : null}
       {r.last.length ? (
         <div className="flex flex-col gap-snug">
-          <h2 className="text-title font-emphasis">Latest stands</h2>
+          <h2 className="label-cap text-footnote text-muted-foreground">Latest stands</h2>
           <DataTable bleed columns={["Date", "Opponent", "Venue", "Runs", "Balls", "Wicket", "First out"]} rows={r.last.map((x: any) => [x.date, x.opp, x.venue, x.runs, x.balls, x.wicket, x.out])} />
         </div>
       ) : null}

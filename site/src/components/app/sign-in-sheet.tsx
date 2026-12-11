@@ -77,7 +77,7 @@ export function SignInSheet() {
 
           <div className="flex flex-col gap-stack px-group pb-group">
             {!configured ? (
-              <p className="rounded-xl bg-secondary px-inset py-snug text-left text-callout text-muted-foreground">
+              <p className="rounded-2xl bg-secondary px-inset py-snug text-left text-callout text-muted-foreground">
                 Sign-in is currently unavailable. You can still browse fixtures and stats.
               </p>
             ) : (
@@ -113,7 +113,7 @@ export function SignInSheet() {
                       placeholder="you@email.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="h-11 rounded-xl border-hairline bg-background px-inset"
+                      className="h-11 rounded-md border-hairline bg-background px-inset"
                       required
                     />
                   </div>
@@ -127,7 +127,7 @@ export function SignInSheet() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       minLength={6}
-                      className="h-11 rounded-xl border-hairline bg-background px-inset"
+                      className="h-11 rounded-md border-hairline bg-background px-inset"
                       required
                     />
                   </div>

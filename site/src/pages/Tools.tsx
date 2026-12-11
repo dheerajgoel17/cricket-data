@@ -37,7 +37,7 @@ export function PairPage() {
       <PageTitle sub="For any pair: who is dismissed first, stand sizes, split by format, opposition and venue. Needs ball-by-ball data, so only matches in the base data count.">Partnerships</PageTitle>
       <datalist id="dl-teams">{[...new Set<string>(store.teams.map((t: any) => t.n))].map((n) => <option key={n} value={n} />)}</datalist>
       <datalist id="dl-venues">{store.venues.map((n: string) => <option key={n} value={n} />)}</datalist>
-      <form className="flex flex-wrap items-end gap-stack rounded-lg border border-hairline bg-card p-inset" onSubmit={(e) => { e.preventDefault(); go("pair", { a, b, fmt, open: open ? "1" : "", opp, venue: ven, vt }); }}>
+      <form className="grid grid-cols-2 items-end gap-snug sm:flex sm:flex-wrap sm:gap-stack [&_input]:w-full [&_select]:w-full sm:[&_input]:w-auto sm:[&_select]:w-auto" onSubmit={(e) => { e.preventDefault(); go("pair", { a, b, fmt, open: open ? "1" : "", opp, venue: ven, vt }); }}>
         <Field label="Batter 1"><PlayerPicker placeholder="Batter 1 (e.g. Duckett)" initial={a} onPick={setA} /></Field>
         <Field label="Batter 2"><PlayerPicker placeholder="Batter 2 (e.g. Banton)" initial={b} onPick={setB} /></Field>
         <Field label="Format"><NativeSelect name="fmt" options={[["", "auto"], ...FORMATS.map((f: string) => [f, f] as [string, string])]} defaultValue={fmt} onChange={(e) => setFmt(e.target.value)} /></Field>

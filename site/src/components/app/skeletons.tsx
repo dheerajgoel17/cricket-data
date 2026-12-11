@@ -150,7 +150,7 @@ export function FancySkeleton() {
         <Skeleton className="h-5 w-40" />
         <div className="flex items-end gap-group"><Skeleton className="h-10 w-20" /><Skeleton className="h-6 w-16" /><Skeleton className="h-6 w-24" /></div>
         <Skeleton className="h-28 w-full" />
-        <div className="grid grid-cols-2 gap-snug"><Skeleton className="h-24 rounded-xl" /><Skeleton className="h-24 rounded-xl" /></div>
+        <div className="grid grid-cols-2 gap-snug"><Skeleton className="h-24 rounded-2xl" /><Skeleton className="h-24 rounded-2xl" /></div>
       </div>
     </div>
   );
@@ -192,11 +192,11 @@ export function AppSkeleton() {
   return (
     <div data-skeleton="app" role="status" aria-label="Loading" className="min-h-screen">
       <div aria-hidden className="flex h-(--header-h) items-center gap-snug border-b border-hairline px-gutter">
-        <Skeleton className="size-control rounded-lg" /><Skeleton className="h-5 w-24" />
+        <Skeleton className="size-control rounded-md" /><Skeleton className="h-5 w-24" />
         <Skeleton className="ml-auto size-control rounded-full" /><Skeleton className="size-control rounded-full" />
       </div>
       <div aria-hidden className="flex">
-        <div className="hidden w-64 shrink-0 flex-col gap-snug p-snug lg:flex">{[0, 1, 2, 3].map((n) => <Skeleton key={n} className="h-control rounded-xl" />)}</div>
+        <div className="hidden w-64 shrink-0 flex-col gap-snug p-snug lg:flex">{[0, 1, 2, 3].map((n) => <Skeleton key={n} className="h-control rounded-2xl" />)}</div>
         <div className="mx-auto flex w-full min-w-0 max-w-(--content-max) flex-col px-gutter pb-section">
           <div className="-mx-gutter flex h-12 items-center gap-stack border-b border-hairline px-gutter">
             {[0, 1, 2].map((i) => <Skeleton key={i} className="h-3 w-16" />)}
@@ -204,7 +204,7 @@ export function AppSkeleton() {
           </div>
           <div className="flex flex-col gap-section pt-stack">
             <RailSkeleton />
-            <section className="flex flex-col gap-stack"><h2 className="text-title font-emphasis tracking-tight">Props</h2><HomePropsSkeleton /></section>
+            <section className="flex flex-col gap-stack"><h2 className="label-cap text-footnote text-muted-foreground">Props</h2><HomePropsSkeleton /></section>
           </div>
         </div>
       </div>
@@ -226,7 +226,7 @@ export function PlayerSkeleton() {
         </div>
         <Skeleton className="h-[240px] w-full lg:h-[340px]" />
         <Skeleton className="h-control w-full max-w-xs rounded-full" />
-        <div className="grid grid-cols-2 gap-snug"><Skeleton className="h-16 rounded-xl" /><Skeleton className="h-16 rounded-xl" /></div>
+        <div className="grid grid-cols-2 gap-snug"><Skeleton className="h-16 rounded-2xl" /><Skeleton className="h-16 rounded-2xl" /></div>
       </div>
       <div className="flex flex-col gap-snug border border-hairline p-snug">
         <Skeleton className="h-5 w-24" />

@@ -11,6 +11,7 @@ import { PillGroup } from "./pill-group";
 import { LinePlot } from "./line-plot";
 import { ResultStamp } from "./result-stamp";
 import { cn } from "@/lib/utils";
+import { EASE, T_ENTER } from "@/lib/motion";
 
 export type TipRow = {
   id: string;
@@ -193,7 +194,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
   ) : <div onClick={onOpen}>{body}</div>;
   // Only the first screenful rises in (a short stagger); a slip further down just appears, so a long feed costs no animation work.
   if (calm || index == null || index > 7) return inner;
-  return <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.03, duration: 0.28, ease: [0.23, 1, 0.32, 1] }}>{inner}</motion.div>;
+  return <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.03, duration: T_ENTER, ease: EASE }}>{inner}</motion.div>;
 }
 
 /** Chip label for the tipster rail (`PillGroup` chips): the face and the name. */
@@ -235,7 +236,7 @@ export function TipsHero({ name, sum, series, periods, period, onPeriod }: { nam
   const calm = useReducedMotion();
   return (
     <motion.section aria-label="Record" className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline"
-      initial={calm ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}>
+      initial={calm ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER, ease: EASE }}>
       {periods && periods.length > 0 && onPeriod ? (
         <div className="pt-inset">
           <PillGroup chips className="px-inset" layoutId="tips-period" label="Period" value={period || "all"} onChange={onPeriod} items={periods} />

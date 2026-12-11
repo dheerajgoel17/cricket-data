@@ -56,7 +56,7 @@ export function LeaguesPage() {
       </section>
       <section className="flex flex-col gap-stack">
         <header className="flex items-center justify-between gap-snug">
-          <h2 className="flex min-w-0 items-center gap-snug text-title font-emphasis"><LeagueBadge name={store.events[e]} size="md" /><span className="truncate">{store.events[e]}</span></h2>
+          <h2 className="flex min-w-0 items-center gap-snug text-display font-emphasis tracking-tight"><LeagueBadge name={store.events[e]} size="md" /><span className="truncate">{store.events[e]}</span></h2>
           <Link to={`/league/${e}`} className={more}>More<ArrowRightIcon className="size-3.5" aria-hidden /></Link>
         </header>
         <TournamentStats eventIdx={e} season={q.season} onSeason={(k) => setQ({ season: k })} />

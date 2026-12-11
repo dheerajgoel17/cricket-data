@@ -15,6 +15,7 @@ import { useNow } from "@/lib/clock";
 import { TeamAvatar, TeamBadge, usePreloadTeams } from "./badges";
 import { StatusLabel } from "./status-label";
 import { Tick } from "./tick";
+import { EASE, T_ENTER } from "@/lib/motion";
 
 const seriesName = (f: any) => (f.series ? (f.series.includes(" ") ? f.series : pretty(f.series.replace(/-\d{4}$/, ""))) : `${f.gender === "female" ? "Women's" : "Men's"} cricket`);
 const hasTime = (f: any) => f.start.length > 10;
@@ -71,7 +72,7 @@ export function FixtureCard({ f, i = 0 }: { f: any; i?: number }) {
   const cta = f.noProps ? (final ? "Match" : "No props live yet") : "Props";
   return (
     <motion.div className="h-full" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: Math.min(i, 6) * 0.04, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+      transition={{ delay: Math.min(i, 6) * 0.04, duration: T_ENTER, ease: EASE }}>
     <Link to={f.id ? `/fixture/${f.id}` : f.a_ix >= 0 ? `/team/${f.a_ix}` : "/teams"} className="group block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
       <Card className="h-full gap-0 rounded-2xl border-0 bg-card py-0 shadow-none ring-1 ring-hairline transition-colors group-hover:bg-surface-raised">
         <div className="flex h-full flex-col gap-snug p-inset">
@@ -143,7 +144,7 @@ export function FixtureRail({ fx }: { fx: any[] }) {
   usePreloadTeams(fx.slice(0, 8).flatMap((f) => [f.a, f.b]));
   if (!fx.length) return null;
   return (
-    <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} aria-label="Matches">
+    <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER }} aria-label="Matches">
       <div
         role="list"
         aria-label="Match cards"

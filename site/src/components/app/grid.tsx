@@ -15,6 +15,7 @@ import { PlayerName } from "./player-name";
 import { Muted } from "./page";
 import { EmptyState } from "./empty-state";
 import { MiniBars } from "./mini-bars";
+import { T_ENTER } from "@/lib/motion";
 
 /** Players down, the team's last fixtures across. A cell is the stat value; colour is a heat step from how far it sits from the line. */
 export function GridTable({ g, teamIdx, line }: { g: Grid; teamIdx: number; line: number }) {
@@ -62,7 +63,7 @@ export function TrendCards({ grids, line, minHit, stat }: { grids: { g: Grid; te
   return (
     <ul className="-mx-4 sm:mx-0">
       {list.map((i, n) => (
-        <motion.li key={`${i.p}-${i.team}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(n, 6) * 0.025, duration: 0.3 }}
+        <motion.li key={`${i.p}-${i.team}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(n, 6) * 0.025, duration: T_ENTER }}
           className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+3.5rem)] after:right-0 after:h-px after:bg-hairline last:after:hidden">
           <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-card">
             <Link to={`/player/${i.p}`}>

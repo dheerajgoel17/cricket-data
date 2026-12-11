@@ -395,3 +395,9 @@ The catalogue boots independently on `design.fancy.cash` and uses a light docume
 **Navigation:** topic tree in `SidebarGroup`s; Foundations / Components / Patterns / Resources via `NAV_LINKS`. Components lands on `/docs/components`.
 
 **Motion page:** `/docs/motion` — live curve demos + PillGroup spring (500 / 38); reduced motion zeroes duration.
+
+
+## Motion and headings (see docs/DESIGN_PLAN.md)
+- Motion: import `EASE`, `T_FAST` (0.15 s), `T_ENTER` (0.25 s) from `site/src/lib/motion.ts`; never write a new duration or curve in a component; gate on reduced motion.
+- Headings: page = `PageTitle` / `EntityHero` (display); section = `Section` (small-caps); item = body size, label weight. No other heading classes.
+- Radii: `rounded-full` chips and avatars, `rounded-2xl` cards, `rounded-md` inputs, `--chip-radius` filter chips. `rounded-lg` / `rounded-xl` are retired.

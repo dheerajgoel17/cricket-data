@@ -66,6 +66,7 @@ import { OutcomeDonut } from "@/components/app/viz";
 import { Tick, TrendArrow } from "@/components/app/tick";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ActiveChip } from "@/components/app/chip";
+import { EASE, T_ENTER } from "@/lib/motion";
 
 const CLEAR_HISTORY = { opp: "", venue: "", vt: "", inn: "", pos: "", since: "", until: "", last: "", comp: "", lvl: "" };
 
@@ -495,7 +496,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
               const on = cur.n === w.n;
               return (
                 <button key={w.n} type="button" role="radio" aria-checked={on} onClick={() => setWin(w.n)}
-                  className={cn("grid min-w-[3.25rem] flex-1 justify-items-center gap-hair rounded-lg px-tight py-tight outline-none focus-visible:ring-2 focus-visible:ring-ring", on ? "bg-secondary" : "hover:bg-secondary/50")}>
+                  className={cn("grid min-w-[3.25rem] flex-1 justify-items-center gap-hair rounded-md px-tight py-tight outline-none focus-visible:ring-2 focus-visible:ring-ring", on ? "bg-secondary" : "hover:bg-secondary/50")}>
                   <span className="label-cap text-caption text-muted-foreground">{w.label}</span>
                   <b className={cn("font-condensed text-callout font-emphasis tabular-nums", bandText[band(w.p) as keyof typeof bandText])}>{w.p == null ? "–" : `${Math.round(w.p * 100)}%`}</b>
                 </button>
@@ -600,7 +601,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
       <div ref={tabRef} className="flex scroll-mt-[calc(var(--header-h)+var(--control)+var(--space-tight)*2)] flex-col gap-stack">
         <div className="-mx-gutter border-b border-hairline px-gutter"><PillGroup sub layoutId="pl-tab" label="Sections" value={tabItems.some(([k]) => k === tab) ? tab : tabItems[0][0]} onChange={switchTab} items={tabItems} /></div>
         <AnimatedHeight>
-          <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }} className="flex flex-col gap-stack">
+          <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER, ease: EASE }} className="flex flex-col gap-stack">
             {tab === "lines" && !book && <LadderTable bleed ladder={res.ladder} />}
             {tab === "corr" && res.corr && (
               <div className="flex flex-col gap-snug">
@@ -619,7 +620,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                         <button type="button" onClick={() => setGame({ e, s })} className="flex min-h-row w-full items-center gap-snug px-snug py-snug text-left transition-colors active:bg-accent">
                           <TeamBadge name={e.opp} size="sm" />
                           <span className="grid min-w-0 flex-1 gap-hair"><span className="truncate text-body font-label">{e.opp}</span><span className="truncate text-footnote text-muted-foreground">{e.date}{e.venueName ? ` · ${e.venueName}` : ""}</span></span>
-                          <span className={cn("min-w-14 rounded-lg px-snug py-tight text-center text-callout font-emphasis tabular-nums", s === "hit" ? "bg-primary/20 text-primary" : s === "miss" ? "bg-miss/20 text-miss" : s === "push" ? "bg-amber/20 text-amber" : "bg-secondary")}>{e.value == null ? (s === "void" ? "VOID" : s === "na" ? "N/A" : "DNP") : e.value}</span>
+                          <span className={cn("min-w-14 rounded-md px-snug py-tight text-center text-callout font-emphasis tabular-nums", s === "hit" ? "bg-primary/20 text-primary" : s === "miss" ? "bg-miss/20 text-miss" : s === "push" ? "bg-amber/20 text-amber" : "bg-secondary")}>{e.value == null ? (s === "void" ? "VOID" : s === "na" ? "N/A" : "DNP") : e.value}</span>
                         </button>
                       </li>
                     );

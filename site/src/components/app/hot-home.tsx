@@ -92,7 +92,7 @@ export function HotHome({ phase }: { phase?: HomePhase } = {}) {
   const loading = !blocks.length && (isLoading || tomorrow.isLoading || today.scoring || tomorrow.scoring || !ready);
   return (
     <section aria-label="Props" className="flex flex-col gap-stack">
-      <h2 className="text-title font-emphasis tracking-tight">Props</h2>
+      <h2 className="label-cap text-footnote text-muted-foreground">Props</h2>
       {loading ? <HomePropsSkeleton /> : blocks.length ? (
         <div className="flex flex-col gap-stack">
           <PillGroup
