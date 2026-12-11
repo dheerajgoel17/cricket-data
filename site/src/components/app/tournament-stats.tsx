@@ -67,9 +67,9 @@ export function TournamentStats({ eventIdx, season, onSeason }: { eventIdx: numb
     <div className="flex flex-col gap-stack">
       <div className="flex items-center gap-snug">
         {eds.length > 1 && <SeasonSelect eds={eds} value={ed.key} onChange={(k) => { track("stats_season", { season: k }); onSeason(k); }} />}
-        <Badge variant="secondary" className="h-control px-snug text-callout font-copy">{ed.fmt}</Badge>
-        <Badge variant="secondary" className="h-control min-w-0 px-snug text-callout font-copy"><span className="truncate">{range(ed.from, ed.to)}</span></Badge>
-        <Info label="About these stats" className="ml-auto">
+        <Badge variant="secondary" className="h-control shrink-0 px-snug text-callout font-copy">{ed.fmt}</Badge>
+        <Badge variant="secondary" className="h-control min-w-0 flex-1 justify-start px-snug text-callout font-copy"><span className="truncate">{range(ed.from, ed.to)}</span></Badge>
+        <Info label="About these stats">
           <p>{ed.fmt} matches only, never mixed with another format.</p>
           <p>Super overs are ignored. Retired hurt is not an out.</p>
           <p>Averages and rates need a minimum number of balls, shown on each list.</p>

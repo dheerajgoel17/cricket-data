@@ -127,7 +127,7 @@ export function TipStatus({ status }: { status: string }) {
 }
 
 /**
- * One tipster tip as a bet slip: who and when, the pick with the tipster's own words, a perforated tear line (notched at both edges), then the slip lines — Type (Back / Lay) / Stake / Odds / Result —
+ * One tipster tip as a bet slip: who and when, the pick with the tipster's own words, a hairline, then the slip lines — Type (Back / Lay) / Stake / Odds / Result —
  * and a status strip at the foot (Open amber, Won / Lost with the units green / red, Push / Void neutral). `index` staggers the first slips in.
  */
 export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => void; index?: number }) {
@@ -168,11 +168,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
       </div>
       {title ? (
         <>
-          <div aria-hidden className="relative border-t border-dashed border-hairline">
-            <span className="absolute -left-2 -top-2 size-4 rounded-full bg-background ring-1 ring-hairline" />
-            <span className="absolute -right-2 -top-2 size-4 rounded-full bg-background ring-1 ring-hairline" />
-          </div>
-          <dl className="grid grid-cols-4 gap-snug px-inset py-snug">
+          <dl className="grid grid-cols-4 gap-snug border-t border-hairline px-inset py-snug">
             {lines.map(([k, v]) => (
               <div key={k} className="flex min-w-0 flex-col gap-hair">
                 <dt className="label-cap text-caption font-copy text-muted-foreground">{k}</dt>
@@ -183,7 +179,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
         </>
       ) : null}
       {strip ? (
-        <div className={cn("flex items-center justify-between border-t border-dashed border-hairline px-inset py-snug text-footnote font-emphasis", strip.tone)}>
+        <div className={cn("flex items-center justify-between border-t border-hairline px-inset py-snug text-footnote font-emphasis", strip.tone)}>
           <span className="flex items-center gap-hair">{strip.stamp ? <ResultStamp kind={strip.stamp as "Hit" | "Miss"} className="size-3" /> : null}{strip.label}</span>
           {pnl != null && (settled || closing) ? <span className="num-cond text-callout">{units(pnl)}</span> : null}
         </div>

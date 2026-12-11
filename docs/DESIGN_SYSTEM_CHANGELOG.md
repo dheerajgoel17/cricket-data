@@ -1315,3 +1315,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/pages/Simple.tsx`, `site/src/App.tsx`
 - **Change:** the /tools index page is gone (`/tools` and `/features` redirect to Home); its crumbs, sitemap and footer-nav entries are dropped. The tools it listed keep their own routes.
 - **Callers:** none left.
+
+### 2026-12-11 — Polish: tip slips, chip fade, league facts row, directory fade-in
+- **Path:** `site/src/components/app/tip-card.tsx`, `pill-group.tsx`, `tournament-stats.tsx`, `page.tsx`
+- **Change:** the tip slip loses its punched notches and dashed lines (plain hairlines). Outlined chip rows (`PillGroup chips`) fade out at the right edge so a cut-off chip reads as scrollable, not clipped under the Filters button. The league facts row no longer overflows (the date range takes the free width and truncates; format badge and info button keep theirs). `DirectoryList` fades in (200 ms, off under reduced motion).
+- **Callers:** Tips, every chip row (Player, Ground, Props), Leagues, directory pages.
