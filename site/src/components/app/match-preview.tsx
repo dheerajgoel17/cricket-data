@@ -79,7 +79,7 @@ function SheetH2h({ rows, aName, bName }: { rows: any[]; aName: string; bName: s
   const la = useLogoColor(teamLogos(photos, aName)[0] ?? undefined), lb = useLogoColor(teamLogos(photos, bName)[0] ?? undefined);
   const base = teamColor(aName) === teamColor(bName) ? teamColors(aName, bName) : [teamColor(aName), teamColor(bName)];
   let colours = [la || base[0], lb || base[1]];
-  if (colorDistance(colours[0], colours[1]) < 70) colours = [colours[0], "#6b7280"]; // two near-identical crests: the second goes neutral so the split still reads
+  if (colorDistance(colours[0], colours[1]) < 70) colours = base; // two near-identical crest colours: fall back to the known club colours so the split still reads
   const aw = a?.wins ?? 0, bw = b?.wins ?? 0, tot = aw + bw;
   return (
     <div className="flex flex-col gap-snug" aria-label="Head to head">
