@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-11 19:54 IST
+# Cricket value bets - 2026-12-11 20:02 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 33 prices
-- **smarkets**: ok, 532 prices
+- **feedg**: ok, 0 prices, 0 events
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
-- **feedg**: ok, 8 prices, 1 events
+- **smarkets**: ok, 553 prices
 - **feedl**: ok, 679 prices, 20 events
-- **feedk**: ok, 256 prices, 8 events
+- **feedk**: ok, 224 prices, 7 events
 - **feedf**: ok, 326 prices, 7 events
-- **feede**: ok, 550 prices, 15 events
-- **feedj**: ok, 930 prices, 14 events
-- **feedi**: ok, 1915 prices, 44 events
+- **feede**: ok, 526 prices, 14 events
+- **feedj**: ok, 930 prices, 13 events
+- **feedi**: ok, 1916 prices, 47 events
 
-Matches starting in next 168h: **42**, markets priced: **413**, value bets: **9** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **40**, markets priced: **405**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -44,4 +44,4 @@ Matches starting in next 168h: **42**, markets priced: **413**, value bets: **9*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Hinds (W) (female), Central Hinds (Women) (female), Central Hinds (female), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Danube Titans (W) (female), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Jammu And Kashmir U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Nepal (W) (female), Nepal U19 (Women) (female), Northern Strikers (male), Oca Strikers (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), United Arab Emirates (W) (female), United Arab Emirates U19 (Women) (female), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female), Western Province (female)
 
-Runtime 191.2s. Snapshot: `odds_20261211T142422Z.jsonl.gz`
+Runtime 174.4s. Snapshot: `odds_20261211T143238Z.jsonl.gz`
