@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-11",
   "date": "2026-11-21",
   "event": "Men's Asia Cup Rising Stars",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "75",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "6UP",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D1N",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "64",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4XU",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6UY",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "27",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "179",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "1"
@@ -130,6 +136,7 @@
       "runs": "52",
       "runs_conceded": "32",
       "sixes": "2",
+      "source_player_id": "7NM",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "1",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "7XV",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "2"
@@ -168,6 +176,7 @@
       "runs": "4",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "MDR",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "5G5",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "3",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "D1W",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "1",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "LBB",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "3"
@@ -244,6 +256,7 @@
       "runs": "3",
       "runs_conceded": "82",
       "sixes": "0",
+      "source_player_id": "90L",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "1",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "NK",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "2"
@@ -282,6 +296,7 @@
       "runs": "15",
       "runs_conceded": "49",
       "sixes": "0",
+      "source_player_id": "90G",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "29",
       "runs_conceded": "61",
       "sixes": "2",
+      "source_player_id": "ON",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "3"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "11O",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "75",
       "runs_conceded": "9",
       "sixes": "3",
+      "source_player_id": "OS",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "90I",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "86",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "O2",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "OG",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "NT7",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "IBP",
       "stumpings": "0",
       "team": "Hong Kong",
       "wickets": "0"

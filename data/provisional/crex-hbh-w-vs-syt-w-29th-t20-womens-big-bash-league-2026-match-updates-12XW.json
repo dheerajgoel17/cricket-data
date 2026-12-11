@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-11",
   "date": "2026-11-21",
   "event": "Womens Big Bash League",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "9",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "4WO",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "3EQ",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4WP",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "PI",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "36",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "1GY",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3EH",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "36Z",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "38E",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "374",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "6FG",
       "stumpings": "0",
       "team": "Sydney Thunder Women",
       "wickets": "0"
@@ -245,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "1MC",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -264,6 +276,7 @@
       "runs": "26",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "SB",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -283,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "VL",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -302,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "364",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "1"
@@ -341,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "3C8",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -380,6 +396,7 @@
       "runs": "42",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "PB",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -399,6 +416,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B7Q",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -418,6 +436,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "36G",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"
@@ -437,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1HN",
       "stumpings": "0",
       "team": "Hobart Hurricanes Women",
       "wickets": "0"

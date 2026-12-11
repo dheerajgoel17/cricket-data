@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-11",
   "date": "2026-11-21",
   "event": "Italia T10 League",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "50",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "C0D",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "CDM",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1E6",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "C1Z",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "0"
@@ -130,6 +135,7 @@
       "runs": "34",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "H0",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "1"
@@ -149,6 +155,7 @@
       "runs": "1",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "LH",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "0"
@@ -168,6 +175,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QQD",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "0"
@@ -187,6 +195,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "3IA",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "0"
@@ -206,6 +215,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "9R4",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "0"
@@ -225,6 +235,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "IEJ",
       "stumpings": "0",
       "team": "Napoli Knights",
       "wickets": "0"
@@ -244,6 +255,7 @@
       "runs": "1",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "46J",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "2"
@@ -263,6 +275,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "1HR",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "2"
@@ -282,6 +295,7 @@
       "runs": "65",
       "runs_conceded": "13",
       "sixes": "8",
+      "source_player_id": "EBI",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "2"
@@ -301,6 +315,7 @@
       "runs": "13",
       "runs_conceded": "30",
       "sixes": "1",
+      "source_player_id": "1C0",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -320,6 +335,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "498",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -339,6 +355,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "BLU",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -358,6 +375,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AKJ",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -377,6 +395,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QQB",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -396,6 +415,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "39H",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -415,6 +435,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ICN",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
@@ -434,6 +455,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ICJ",
       "stumpings": "0",
       "team": "Brescia Lions",
       "wickets": "0"
