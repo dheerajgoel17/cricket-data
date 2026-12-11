@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-11T07:35:36Z",
+ "generated_at_utc": "2026-12-11T07:50:58Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -257,6 +257,29 @@
    "chance": 0.5848,
    "edge": 0.2282,
    "edge_pct": 22.8,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-12-new-zealand-women-v-bangladesh-women|match_30s||0|under",
+   "fixture_id": "2026-12-12-new-zealand-women-v-bangladesh-women",
+   "match": "New Zealand Women vs Bangladesh Women",
+   "format": "T20",
+   "series": "Bangladesh Women tour of New Zealand 2026",
+   "start_utc": "2026-12-12T00:00:00Z",
+   "start_ist": "2026-12-12 05:30 IST",
+   "key": "match_30s",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 2.5,
+   "best_odds": 1.714,
+   "best_source": "ReddyBook Fancy",
+   "hits": 29,
+   "played": 39,
+   "window": 20,
+   "chance": 0.6991,
+   "edge": 0.1983,
+   "edge_pct": 19.8,
    "bat_first": false
   },
   {

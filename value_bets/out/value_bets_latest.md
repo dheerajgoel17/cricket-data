@@ -1,18 +1,18 @@
-# Cricket value bets - 2026-12-11 13:00 IST
+# Cricket value bets - 2026-12-11 13:15 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 31 prices
-- **smarkets**: ok, 552 prices
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
-- **feedg**: ok, 0 prices, 1 events
-- **feedl**: ok, 782 prices, 20 events
+- **smarkets**: ok, 552 prices
+- **feedg**: ok, 8 prices, 1 events
 - **feedk**: ok, 100 prices, 4 events
+- **moviodds_bet365**: ok, 31 prices
+- **feedl**: ok, 782 prices, 20 events
 - **feede**: ok, 578 prices, 16 events
 - **feedf**: ok, 382 prices, 10 events
 - **feedj**: ok, 1011 prices, 15 events
-- **feedi**: ok, 2251 prices, 42 events
+- **feedi**: ok, 2245 prices, 42 events
 
 Matches starting in next 168h: **34**, markets priced: **469**, value bets: **6** (new alerts: 0). Min edge 5%.
 
@@ -38,4 +38,4 @@ Matches starting in next 168h: **34**, markets priced: **469**, value bets: **6*
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Bengal U23 (male), Central Hinds (W) (female), Central Hinds (Women) (female), Central Hinds (female), Chhattisgarh U23 (male), Danube Titans (W) (female), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Hyderabad (male), Indonesia  (W) (female), Jammu And Kashmir U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Nepal (W) (female), Nepal U19 (Women) (female), Oca Strikers (W) (female), Odisha U23 (male), Railways U23 (male), Tamil Nadu U23 (male), Thailand (W) (female), Tripura U23 (male), United Arab Emirates (W) (female), United Arab Emirates U19 (Women) (female), Vidarbha U23 (male), Western Province (W) (female), Western Province (Women) (female), Western Province (female)
 
-Runtime 221.4s. Snapshot: `odds_20261211T073040Z.jsonl.gz`
+Runtime 246.4s. Snapshot: `odds_20261211T074523Z.jsonl.gz`
