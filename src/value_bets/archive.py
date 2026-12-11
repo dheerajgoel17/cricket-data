@@ -340,11 +340,13 @@ def heal_book(book: dict, root: Path, now: dt.datetime, ended: list | None = Non
     """
     from .booklines import (
         carry_started,  # late: archive is imported by the pipeline before booklines finishes loading
+        label_first_class,
     )
 
     prev = _prev_from_archive(book, root, scheduled_wanted(schedule, now))
     if not any(prev.get(k) for k in ("events", "lines", "fancy")):
         return book
+    label_first_class(prev, schedule)  # archive rows once filed under "Test" for a limited-overs match must not keep it for six days
     return carry_started(book, prev, now, ended, active)
 
 
