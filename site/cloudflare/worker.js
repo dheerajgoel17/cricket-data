@@ -77,40 +77,56 @@ async function runHandler(handler, request) {
   return Response.json(body, { status, headers });
 }
 
+const feedHandlers = (env) => new Map([
+  ["/api/inplay", inplay],
+  ["/api/state", state],
+  ["/api/live", liveHandler(async () => {
+    const response = await env.ASSETS.fetch(new Request("https://assets.invalid/data/identity.json"));
+    return response.ok ? unwrapJson(await response.json(), env.DATA_WRAP_KEY) : null;
+  })],
+]);
+
+/** One prepared response per feed held in `slot` ({ cache, pending }): readers inside its lifetime share it, readers during a run wait for that run. */
+async function sharedSnapshot(slot, handler, path, request) {
+  if (!slot.cache || Date.now() >= slot.cache.expires) {
+    slot.pending ||= (async () => {
+      const response = await runHandler(handler, request);
+      return {
+        body: await response.text(),
+        status: response.status,
+        headers: [...response.headers],
+        expires: Date.now() + (response.ok ? ttl.get(path) * 1000 : 1000),
+      };
+    })().finally(() => { slot.pending = null; });
+    slot.cache = await slot.pending;
+  }
+  const { body, status, headers } = slot.cache;
+  return new Response(body, { status, headers });
+}
+
 // One object per feed shares a prepared response across visitors and edge locations.
 export class Snapshots {
   constructor(_ctx, env) {
     this.cache = null;
     this.pending = null;
-    this.handlers = new Map([
-      ["/api/inplay", inplay],
-      ["/api/state", state],
-      ["/api/live", liveHandler(async () => {
-        const response = await env.ASSETS.fetch(new Request("https://assets.invalid/data/identity.json"));
-        return response.ok ? unwrapJson(await response.json(), env.DATA_WRAP_KEY) : null;
-      })],
-    ]);
+    this.handlers = feedHandlers(env);
   }
 
   async fetch(request) {
     const path = new URL(request.url).pathname;
     const handler = this.handlers.get(path);
     if (!handler || request.method !== "GET") return new Response(null, { status: 405 });
-    if (!this.cache || Date.now() >= this.cache.expires) {
-      this.pending ||= (async () => {
-        const response = await runHandler(handler, request);
-        return {
-          body: await response.text(),
-          status: response.status,
-          headers: [...response.headers],
-          expires: Date.now() + (response.ok ? ttl.get(path) * 1000 : 1000),
-        };
-      })().finally(() => { this.pending = null; });
-      this.cache = await this.pending;
-    }
-    const { body, status, headers } = this.cache;
-    return new Response(body, { status, headers });
+    return sharedSnapshot(this, handler, path, request);
   }
+}
+
+// When a Durable Object cannot answer (the free tier's daily allowance is spent, it is being replaced, the edge cannot reach it) the Worker runs the feed itself,
+// one prepared response per feed in this isolate with the same lifetime, instead of a Cloudflare 1101 for every reader of the scores.
+const local = { handlers: null, slots: new Map() };
+function runHere(path, request, env) {
+  local.handlers ||= feedHandlers(env);
+  if (!local.slots.has(path)) local.slots.set(path, { cache: null, pending: null });
+  return sharedSnapshot(local.slots.get(path), local.handlers.get(path), path, request);
 }
 
 async function snapshot(path, request, env, ctx) {
@@ -126,7 +142,9 @@ async function snapshot(path, request, env, ctx) {
     headers.delete("Last-Modified");
     return new Response(cached.body, { status: cached.status, headers });
   }
-  const response = await env.SNAPSHOTS.getByName(path).fetch(url.href);
+  let response;
+  try { response = await env.SNAPSHOTS.getByName(path).fetch(url.href); }
+  catch { response = await runHere(path, new Request(url.href), env); }
   if (!response.ok || !cache || response.headers.get("Cache-Control") === "no-store") return response;
   const headers = new Headers(response.headers);
   headers.set("Cache-Control", `public, max-age=${ttl.get(path)}`);
@@ -141,7 +159,7 @@ let woken = 0;
 function wake(env, ctx) {
   if (!env.MARKETS || Date.now() - woken < 600e3) return;
   woken = Date.now();
-  ctx.waitUntil(marketStore(env).catch(() => {}));
+  ctx.waitUntil(Promise.resolve().then(() => marketStore(env)).catch(() => {}));
 }
 
 const NO_STORE = { "Cache-Control": "no-store" };
