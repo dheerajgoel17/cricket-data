@@ -2,7 +2,7 @@
 // Free discovery only: NEWS_SEARCH_URL (DOC artlist), optional NEWS_RSS_URL, optional SEARCH_API_KEY + SEARCH_CX + SEARCH_API_URL.
 // Cached ~15 min (empty / rate-limited caches shorter). Never used for settlement.
 import { Agent, fetch as undiciFetch } from "undici";
-import { buildMatchNews, newsQueries, parseRss, parseSearchArtlist, parseWebSearch } from "@cricket/engine/match-news.js";
+import { buildMatchNews, newsLocale, newsQueries, parseRss, parseSearchArtlist, parseWebSearch } from "@cricket/engine/match-news.js";
 
 const UA = "Mozilla/5.0 (compatible; cricket-props-hub/0.2; +https://github.com/dheerajgoel17/cricket-data)";
 const CACHE_MS = 15 * 60e3;
@@ -145,13 +145,13 @@ async function pullRss() {
   return lists.flat();
 }
 
-/** Optional RSS search template with `{q}` (e.g. Google News RSS). Free, no key — better than DOC artlist when that API is rate-limited. */
-async function pullRssSearch(queries) {
+/** Optional RSS search template with `{q}` (and `{hl}` `{gl}` `{ceid}`, the edition for the fixture's league or sides) (e.g. Google News RSS). Free, no key — better than DOC artlist when that API is rate-limited. */
+async function pullRssSearch(queries, loc) {
   const tmpl = String(process.env.NEWS_RSS_SEARCH_URL || "").trim();
   if (!tmpl || !tmpl.includes("{q}")) return [];
   const lists = [];
   for (const q of queries.slice(0, 2)) {
-    const url = tmpl.replaceAll("{q}", encodeURIComponent(q));
+    const url = tmpl.replaceAll("{q}", encodeURIComponent(q)).replaceAll("{hl}", loc.hl).replaceAll("{gl}", loc.gl).replaceAll("{ceid}", encodeURIComponent(loc.ceid).replace("%3A", ":"));
     try {
       const { ok, text } = await fetchBody(url);
       lists.push(ok ? parseRss(text) : []);
@@ -183,7 +183,7 @@ export async function loadMatchNews(query = {}) {
 
   const queries = newsQueries(a, b, series || "Big Bash");
   // RSS search first (fast, free); static RSS; DOC artlist last (slow + rate-limited)
-  const rssSearchLists = await pullRssSearch(queries);
+  const rssSearchLists = await pullRssSearch(queries, newsLocale(a, b, series));
   const rss = await pullRss();
   const cseLists = await pullCse(queries);
   let searchLists = [], rateLimited = false;

@@ -117,6 +117,23 @@ export function newsQueries(a, b, series = "") {
   return q;
 }
 
+const LOCALES = {
+  AU: { hl: "en-AU", gl: "AU", ceid: "AU:en" }, IN: { hl: "en-IN", gl: "IN", ceid: "IN:en" }, GB: { hl: "en-GB", gl: "GB", ceid: "GB:en" },
+  PK: { hl: "en-PK", gl: "PK", ceid: "PK:en" }, ZA: { hl: "en-ZA", gl: "ZA", ceid: "ZA:en" }, NZ: { hl: "en-NZ", gl: "NZ", ceid: "NZ:en" },
+  BD: { hl: "en-BD", gl: "BD", ceid: "BD:en" }, US: { hl: "en-US", gl: "US", ceid: "US:en" },
+};
+// competition first (a franchise league is local news), then the sides (a national team's home press); Sri Lanka has no edition of its own, so it reads the Indian one
+const SERIES_REGION = [
+  [/big bash|bbl|wbbl|sheffield|marsh|australia/i, "AU"], [/ipl|wpl|ranji|vijay|syed mushtaq|india/i, "IN"], [/the hundred|blast|county|royal london|england/i, "GB"],
+  [/psl|pakistan|champions cup/i, "PK"], [/sa20|csa|south africa|proteas/i, "ZA"], [/super smash|plunket|ford trophy|new zealand|black caps/i, "NZ"],
+  [/bpl|bangladesh/i, "BD"], [/lpl|sri lanka|lanka/i, "IN"], [/cpl|caribbean|west indies|mlc|major league cricket/i, "US"],
+];
+/** Google-News-style edition for a fixture: `{hl, gl, ceid}` for the template's `{hl}` `{gl}` `{ceid}` placeholders. Default is the Indian edition. */
+export function newsLocale(a, b, series = "") {
+  for (const blob of [series, `${a} ${b}`]) for (const [re, c] of SERIES_REGION) if (re.test(blob || "")) return LOCALES[c];
+  return LOCALES.IN;
+}
+
 /** DOC artlist JSON → raw items. Tolerates missing fields. */
 export function parseSearchArtlist(doc) {
   if (!doc || typeof doc !== "object") return [];

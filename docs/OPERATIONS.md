@@ -220,7 +220,7 @@ Fixture **Preview** needs web/news search for tournament squads and availability
 
 | Variable | Required? | What it is |
 |---|---|---|
-| `NEWS_RSS_SEARCH_URL` | Preferred | RSS search URL template with `{q}` (e.g. a Google News RSS search). Free, no key; best for BBL squad/preview hits. |
+| `NEWS_RSS_SEARCH_URL` | Preferred | RSS search URL template with `{q}`, and optionally `{hl}` `{gl}` `{ceid}` (the edition is picked per fixture from its league, then its sides; default India, `newsLocale` in `engine/match-news.js`) — e.g. a Google News RSS search. Free, no key; best for BBL squad/preview hits. |
 | `NEWS_SEARCH_URL` | Optional backup | Base URL of a free DOC **artlist** JSON news search (no key). Throttled ~1 req / 5 s; skipped when RSS search already returned enough. |
 | `NEWS_RSS_URL` | Optional | One or more static cricket RSS URLs (comma-separated); filtered to side / league names. |
 | `SEARCH_API_KEY`, `SEARCH_CX`, `SEARCH_API_URL` | Optional | Free-tier programmable web search (key + cx + endpoint). |
