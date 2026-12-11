@@ -1852,6 +1852,15 @@
     ]
   },
   {
+    "path": "site/src/components/app/broadcaster-badge.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "BroadcasterBadge"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "site/src/components/app/chart.tsx",
     "platform": "web",
     "route": false,
@@ -2355,6 +2364,26 @@
     ]
   },
   {
+    "path": "site/src/components/app/match-preview.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "MatchPreview"
+    ],
+    "dependencies": [
+      "site/src/components/ui/accordion.tsx",
+      "site/src/components/ui/badge.tsx",
+      "site/src/components/ui/item.tsx",
+      "site/src/components/app/badges.tsx",
+      "site/src/components/app/recent-form.tsx",
+      "site/src/components/app/broadcaster-badge.tsx",
+      "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/skeletons.tsx",
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/page.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/match-scoreboard.tsx",
     "platform": "web",
     "route": false,
@@ -2528,6 +2557,7 @@
     "route": false,
     "exports": [
       "FormChips",
+      "FormGames",
       "FormHeadline",
       "RecentForm"
     ],
@@ -3309,6 +3339,8 @@
     "dependencies": [
       "site/src/components/app/live-spot.tsx",
       "site/src/components/app/badges.tsx",
+      "site/src/components/app/broadcaster-badge.tsx",
+      "site/src/components/app/recent-form.tsx",
       "site/src/components/app/book-table.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/app/empty-state.tsx",
@@ -3365,7 +3397,7 @@
       "site/src/components/app/match-scoreboard.tsx",
       "site/src/components/app/live-board.tsx",
       "site/src/components/app/market-panel.tsx",
-      "site/src/components/app/recent-form.tsx",
+      "site/src/components/app/match-preview.tsx",
       "site/src/components/app/fixture-ground.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/skeletons.tsx",

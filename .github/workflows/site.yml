@@ -146,10 +146,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/profiles
-          if git diff --cached --quiet; then echo "No new profiles."; else
-            git commit -m "data: player profiles $(date -u +%F)"
-            git pull --rebase -q && git push
-          fi
+          if git diff --cached --quiet; then echo "No new profiles."; exit 0; fi
+          git commit -m "data: player profiles $(date -u +%F)"
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs -q; then
+              git push -q && exit 0
+            elif git rebase --abort; then
+              echo "::error::Concurrent edits conflict with data/profiles; run again"
+              exit 1
+            fi
+            sleep $((i * 10))
+          done
+          echo "::error::push failed after retries"; exit 1
       - name: Keep our own copy of Source A images and id maps (Supabase Storage + Postgres; never from a pull request, which must not write to production)
         if: github.event_name != 'pull_request'
         continue-on-error: true

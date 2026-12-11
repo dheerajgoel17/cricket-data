@@ -1,19 +1,19 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, cardFetchList, cardPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+
 import { shownLive } from "./inplay-lines.js";
 import { cardFromRows, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
 
 export const BOOKS_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/book_lines.json";
 export const SCHEDULE_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/data/fixtures/upcoming.csv"; // our own schedule: the match pages of games the source's schedule no longer list
 const FINAL_TTL_MS = 10 * 60e3; // a finished match does not change: its pages are read once in ten minutes, not every 15 seconds
-const UPCOMING_TTL_MS = 2 * 60e3; // an upcoming match's card (XIs, toss) changes slowly: read once in two minutes
-const UPCOMING_LEAD_MS = 30 * 60e3; // ... and only from half an hour before the start
+const UPCOMING_TTL_MS = 2 * 60e3; // an upcoming match's card (XIs, named squad) changes slowly: read once in two minutes
 export const OTHER_LIVE_TTL_MS = 20e3; // a live match nobody priced is shown too, but read less often than a priced one
 const STALE_LIVE_MS = 5 * 60e3; // a live card that could not be read this round is shown from the last good read for up to this long, marked `stale`
 const LIVE_BOOK_START_MS = 90 * 60e3;
 /** Page reads are paced so a day with 25 live and 30+ upcoming neither floods the source nor passes a runtime's subrequest limit. Every match is still read: live ones each round, the rest oldest-read first. */
-export const READ_BUDGET = 60; // matches read per snapshot (2 page fetches each); live ones always, the others fill what is left and roll to the next round
+export const READ_BUDGET = 60; // matches read per snapshot (up to 3 page fetches each); live ones always, the others fill what is left and roll to the next round
 export const PAGE_KEEP_MS = 15e3; // with the polled record read first, a live match's two pages are read again this often
 export const POLL_BUDGET = 12; // live matches read from the polled record per snapshot, priced ones first; a match costs up to four fetches that round, and a runtime limits them
 export const POOL = 8; // page reads in flight at once
@@ -80,11 +80,21 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const pages = new Map(), fresh = new Set(), fast = new Set(), polls = new Set();
       const timed = (p) => { let id; return Promise.race([p, new Promise((_, rej) => { id = setTimeout(() => rej(new Error("timeout")), pageMs); })]).finally(() => clearTimeout(id)); };
       let timedOut = 0;
-      // One match's two pages. A read that gives nothing (slow, failed) leaves the last good read in the cache; a late one still lands there for the next snapshot.
+      // One match's pages (match + scorecard + match-details for named squad / playing XI). A read that gives nothing leaves the last good read in the cache.
       const readPages = async (m) => {
-        const [live, card] = await Promise.all([timed(getHtml(m.url)).catch(() => ""), timed(getHtml(cardPageUrl(m.url))).catch(() => "")]);
-        return { t: now(), live, card };
+        const [live, card, details] = await Promise.all([
+          timed(getHtml(m.url)).catch(() => ""),
+          timed(getHtml(cardPageUrl(m.url))).catch(() => ""),
+          timed(getHtml(detailsPageUrl(m.url))).catch(() => ""),
+        ]);
+        return { t: now(), live, card, details };
       };
+      // getIV4 (squads / form / H2H) is on the match page and on match-details — use either.
+      const parseGot = (read, live, card) => ({
+        live,
+        card,
+        details: parseDetailsPage(read.details) || parseDetailsPage(read.live) || null,
+      });
       // A live match with a polled record: that is read every round and laid over the pages, which are read again every PAGE_KEEP_MS, or at once when
       // the record or its scorecard rows cannot be used (another innings, a new name, a failed read). Whatever they cannot cover is a fresh page's.
       const readLive = async (m) => {
@@ -97,16 +107,16 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         const lay = (pages) => overlayRecord(pageRecord(pages.live), record, pageNames(pages.live, pages.card));
         let pages = read, sv = lay(pages), card = cardFromRows(rows, pages.card);
         if (kept && (!sv || !card)) { pages = await readPages(m); sv = lay(pages); card = cardFromRows(rows, pages.card); } // whatever falls back is shown from a fresh page
-        if (pages.live || pages.card) html.set(m.url, pages);
+        if (pages.live || pages.card || pages.details) html.set(m.url, pages);
         else if (held) pages = held;
         if (sv) fast.add(m);
-        return { live: sv ? parseMatchRecord(sv) : parseMatchPage(pages.live), card: card || parseCardPage(pages.card) };
+        return parseGot(pages, sv ? parseMatchRecord(sv) : parseMatchPage(pages.live), card || parseCardPage(pages.card));
       };
       const loadCard = async (m) => {
         let got = await readLive(m);
         if (!got) {
           const read = await readPages(m);
-          got = { live: parseMatchPage(read.live), card: parseCardPage(read.card) };
+          got = parseGot(read, parseMatchPage(read.live), parseCardPage(read.card));
         }
         if (!got.live && !got.card) return void timedOut++;
         cache.set(m.url, { t: now(), pages: got });
@@ -120,8 +130,8 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const ageOf = (m) => (cache.has(m.url) ? now() - cache.get(m.url).t : Infinity);
       const wanted = cardFetchList(rows, now());
       const liveCards = wanted.filter((m) => m.status === "live" && (!unpriced.has(m) || ageOf(m) >= OTHER_LIVE_TTL_MS));
-      // the rest: a finished match once in ten minutes, an upcoming one from 30 minutes before the start once in two; never-read first, then oldest-read, within what the budget leaves
-      const due = wanted.filter((m) => m.status !== "live" && ageOf(m) >= (m.status === "final" ? FINAL_TTL_MS : UPCOMING_TTL_MS) && (m.status === "final" || Date.parse(m.start) - now() < UPCOMING_LEAD_MS))
+      // the rest: a finished match once in ten minutes; an upcoming one within SHEET_AHEAD_MS (named squad / form / H2H) once in two; never-read first, then oldest-read
+      const due = wanted.filter((m) => m.status !== "live" && ageOf(m) >= (m.status === "final" ? FINAL_TTL_MS : UPCOMING_TTL_MS) && (m.status === "final" || Date.parse(m.start) - now() < SHEET_AHEAD_MS))
         .sort((a, b) => (a.status === b.status ? 0 : a.status === "final" ? -1 : 1) || ageOf(b) - ageOf(a));
       const rest = due.slice(0, Math.max(0, readBudget - liveCards.length));
       // Live cards are the score on the rail: the response waits for them, but not past liveWaitMs. A finished or upcoming card is included when it arrives inside the budget.
@@ -148,7 +158,8 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const shown = rows.filter((m) => (gaps.includes(m) ? keepGapRow(m, pages.get(m)?.live) : !scheduled.includes(m) || proven(m)));
       const matches = shown.map((m) => {
         const prior = priorById.get(String(m.id));
-        const { url, ...pub } = pages.has(m) ? buildMatch(m, pages.get(m).live, pages.get(m).card, prior) : m;
+        const got = pages.get(m);
+        const { url, ...pub } = got ? buildMatch(m, got.live, got.card, prior, got.details) : m;
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
         if (stale.has(m)) pub.stale = true;
         return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching

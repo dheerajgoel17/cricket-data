@@ -17,7 +17,9 @@ import {
   StarIcon,
 } from "@heroicons/react/24/outline";
 import tokens from "@cricket/tokens/tokens.json";
-import { LeagueBadge, TeamBadge, TeamFlag } from "@/components/app/badges";
+import { LeagueBadge, PlayerFace, TeamBadge, TeamFlag } from "@/components/app/badges";
+import { BroadcasterBadge } from "@/components/app/broadcaster-badge";
+import { FormChips } from "@/components/app/recent-form";
 import { BookTable } from "@/components/app/book-table";
 import { ActiveChip, Chip } from "@/components/app/chip";
 import { EmptyState } from "@/components/app/empty-state";
@@ -177,6 +179,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("CardGrid"), label: "CardGrid" },
     { id: slugify("MatchScoreboard"), label: "MatchScoreboard" },
     { id: slugify("MarketPanel"), label: "MarketPanel" },
+    { id: slugify("MatchPreview"), label: "MatchPreview" },
     { id: slugify("TeamBadge sizes"), label: "Badges" },
     { id: slugify("BookTable"), label: "BookTable" },
     { id: slugify("LadderRow"), label: "LadderRow" },
@@ -699,6 +702,37 @@ export function DesignSystemPage() {
           canvasClassName="items-stretch bg-background"
         >
           <MarketPanelStage />
+        </PreviewFrame>
+        <PreviewFrame title="MatchPreview" description="Fixture prep as bleed rows under label-cap section heads: form (FormChips + FormGames), H2H bar, squad Items with faces, press Items with thumbnails. Form tab removed. Soft tags are press only, never settlement." source="components/app/match-preview.tsx" canvasClassName="items-stretch bg-background">
+          <div className="flex w-full max-w-lg flex-col gap-section px-gutter py-snug">
+            <div className="flex items-center gap-snug text-footnote text-muted-foreground"><span className="label-cap">Watch</span><BroadcasterBadge b={{ id: "sky-sports", name: "Sky Sports", url: "https://www.skysports.com/cricket" }} /><span className="ml-auto">24° · Clear</span></div>
+            <div className="flex flex-col gap-snug">
+              <h2 className="label-cap text-footnote text-muted-foreground">Team form</h2>
+              <div className="flex items-center gap-snug">
+                <TeamBadge name="Melbourne Renegades" size="sm" />
+                <span className="min-w-0 flex-1 truncate text-callout font-label">Melbourne Renegades</span>
+                <FormChips results={["L", "L", "L", "L", "W"]} />
+              </div>
+            </div>
+            <div className="flex flex-col gap-snug">
+              <h2 className="label-cap text-footnote text-muted-foreground">Head to head</h2>
+              <div className="flex items-center gap-snug">
+                <span className="min-w-0 flex-1 truncate text-callout font-label">Renegades</span>
+                <span className="num-cond text-metric tabular-nums">3</span>
+                <span className="text-footnote text-muted-foreground">–</span>
+                <span className="num-cond text-metric tabular-nums">7</span>
+                <span className="min-w-0 flex-1 truncate text-right text-callout font-label">Scorchers</span>
+              </div>
+              <div className="flex h-1.5 gap-hair overflow-hidden rounded-full bg-muted"><span className="w-[30%] bg-primary" /><span className="flex-1 bg-muted-foreground/60" /></div>
+            </div>
+            <div className="flex flex-col gap-snug">
+              <h2 className="label-cap text-footnote text-muted-foreground">Squads</h2>
+              <div className="flex items-center gap-snug">
+                <PlayerFace idx={null} size="md" />
+                <div className="min-w-0 flex-1"><div className="text-body font-label">Josh Brown</div><div className="text-footnote text-muted-foreground">Batter</div></div>
+              </div>
+            </div>
+          </div>
         </PreviewFrame>
         <PreviewFrame title="TeamBadge sizes" description="xs/sm/md initials use text-caption; lg/xl use callout/title. Flag for tight rows." source="components/app/badges.tsx">
           <div className="flex flex-wrap items-end gap-stack">

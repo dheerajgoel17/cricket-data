@@ -1,4 +1,4 @@
-/* A heading over hairline rows of tap-for-detail marks: the layout of the Odd / Even and Toss tabs (and the Form tab's team heads). Rows run edge to edge on a phone, copy keeps the gutter. */
+/* A heading over hairline rows of tap-for-detail marks: the layout of the Odd / Even and Toss tabs. Rows run edge to edge on a phone, copy keeps the gutter. */
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 

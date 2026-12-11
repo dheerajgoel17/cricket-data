@@ -11,12 +11,14 @@ import state from "../api/state.js";
 import tips from "../api/tips.js";
 import tipsIngest from "../api/tips-ingest.js";
 import xFeed from "../api/x-feed.js";
+import matchNews from "../api/match-news.js";
+import broadcasterLogos from "../api/broadcaster-logos.js";
 import middleware, { CRAWLER, crawlerSharePath } from "../middleware.js";
 import { media } from "./cards.js";
 export { Cards } from "./cards.js";
 export { MarketStore } from "./market-store.js";
 
-const ttl = new Map([["/api/live", LIVE_SCORE_TTL_MS / 1000], ["/api/inplay", 15], ["/api/state", 10]]);
+const ttl = new Map([["/api/live", LIVE_SCORE_TTL_MS / 1000], ["/api/inplay", 15], ["/api/state", 10], ["/api/match-news", 60]]);
 const routes = new Map([
   ["/api/gate", gate],
   ["/api/geo", geo],
@@ -25,6 +27,8 @@ const routes = new Map([
   ["/api/tips", tips], // query filters (?tipster=&status=); not DO-cached
   ["/api/tips-ingest", tipsIngest],
   ["/api/x-feed", xFeed], // the poller reads X timelines through here (token-gated)
+  ["/api/broadcaster-logos", broadcasterLogos], // Preview: stored logo URLs (an hour)
+  ["/api/match-news", matchNews], // Preview: free news/search links for squad / availability (not DO-cached long)
 ]);
 const POST_BODY = new Set([adsAdmin, tipsIngest]);
 const POST_MAX = new Map([[adsAdmin, 8192], [tipsIngest, 512_000]]);

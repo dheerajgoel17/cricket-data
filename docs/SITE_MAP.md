@@ -7,7 +7,7 @@ odds are served from their own backend (bookmaker logos, plus a "Sportsbook Odds
 | StatsHub page | What it is | Our page | Notes |
 |---|---|---|---|
 | `/` Fixtures | date tabs with counts, league strip, competition cards, side rail | `/` (landing hero + fixtures + side rail) | cards group by series; filter pills by format/gender |
-| `/fixture/<slug>/<id>` | match page: player x last-fixtures grid, next-match countdown | `/fixture/<date-teams>` | **Player grid** for both teams, **Trends**, **Team markets**, countdown |
+| `/fixture/<slug>/<id>` | match page: player x last-fixtures grid, next-match countdown | `/fixture/<date-teams>` | **Preview** (form + H2H + tabbed squads + press thumbs), Props, Match Fancy, Ground, Toss, Odd/Even, Custom line, countdown |
 | `/player/<slug>/<id>` | hero, next match, Game logs / Table / Charts, stat tabs, line + games steppers, hit rate, odds, traits, season table | `/player/<idx>` | Charts tab (line/games steppers, L5-L50, DNP, balls line), Game logs, Table & splits, correlated props. No minutes, traits radar or season table yet |
 | `/team/<slug>/<id>` | hero, next match, overview list/grid, charts, results table | `/team/<idx>` | Player grid, Markets, Top batter, next-match card, About text |
 | `/league/<slug>/<id>` | competition page (standings, stats) | `/leagues` (picker) and `/league/<event idx>` | **Stats** (top run-scorer, wicket-taker, lists for batting, bowling and overall, season by season), Markets, Teams (W/L), Results. Standings need points rules per tournament: not built |

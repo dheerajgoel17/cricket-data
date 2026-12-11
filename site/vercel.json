@@ -61,6 +61,12 @@
     },
     "api/tips-ingest.js": {
       "maxDuration": 20
+    },
+    "api/match-news.js": {
+      "maxDuration": 25
+    },
+    "api/broadcaster-logos.js": {
+      "maxDuration": 10
     }
   },
   "headers": [

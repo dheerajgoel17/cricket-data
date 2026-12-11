@@ -190,7 +190,7 @@ test("a busy day: every live card is read, the rest are paced inside the budget 
   const feed = mk({ readBudget: 40 });
   const body = await feed.snapshot();
   const reads = calls.filter((u) => u.includes("/match/m"));
-  assert.ok(reads.length <= 40 * 2, `at most 2 page reads per match within the budget, got ${reads.length}`);
+  assert.ok(reads.length <= 40 * 3, `at most 3 page reads per match (match, scorecard, details) within the budget, got ${reads.length}`);
   assert.equal(body.matches.filter((m) => m.status === "live").length, 25, "all 25 live");
   assert.equal(body.reads.live, 25);
   assert.ok(body.reads.skipped >= 0);
@@ -198,22 +198,20 @@ test("a busy day: every live card is read, the rest are paced inside the budget 
   assert.equal(new Set(reads).size, reads.length, "no page is read twice in one round");
 });
 
-test("upcoming matches are read from 30 minutes before the start, and once in two minutes; finished ones once in ten", async () => {
+test("upcoming matches inside the match-sheet window are read once in two minutes; finished ones once in ten", async () => {
   const day = busyDay({ live: 2, upcoming: 3, final: 2, start: "2026-11-05T02:00:00Z" }); // upcoming start 03:20: 80 minutes off
   const feed = day.mk();
   await feed.snapshot();
-  assert.equal(day.calls.filter((u) => u.endsWith("/match/m100")).length, 0, "80 minutes before the start: not read");
-  day.advance(60 * 60e3); // 03:00, 20 minutes before
-  await feed.snapshot();
-  assert.equal(day.calls.filter((u) => u.endsWith("/match/m100")).length, 1, "inside 30 minutes: read");
+  const m100 = () => day.calls.filter((u) => u.endsWith("/match/m100")).length;
+  assert.equal(m100(), 1, "80 minutes before the start: read already (named squad, form and H2H are on the sheet well ahead)");
   day.advance(20_000);
   await feed.snapshot();
-  assert.equal(day.calls.filter((u) => u.endsWith("/match/m100")).length, 1, "not again within two minutes");
+  assert.equal(m100(), 1, "not again within two minutes");
   const finals = () => day.calls.filter((u) => u.endsWith("/match/m200")).length;
   const heldAt = finals();
   day.advance(2 * 60e3);
   await feed.snapshot();
-  assert.equal(day.calls.filter((u) => u.endsWith("/match/m100")).length, 2, "again after two minutes");
+  assert.equal(m100(), 2, "again after two minutes");
   assert.equal(finals(), heldAt, "a finished match is held for ten minutes: no read in these rounds");
 });
 

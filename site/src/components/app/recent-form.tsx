@@ -45,9 +45,10 @@ export function FormHeadline({ teams, fmt }: { teams: [string, number][]; fmt: s
   );
 }
 
-function FormGames({ games, store }: { games: any[]; store: any }) {
+/** Last games newest-first (result chip · vs · date · scores). Used by Preview (and leftover RecentForm). */
+export function FormGames({ games, store, className }: { games: any[]; store: any; className?: string }) {
   return (
-    <ul>
+    <ul className={className}>
       {[...games].reverse().map((g) => (
         <li key={g.m} className="flex items-center gap-snug border-t border-hairline px-gutter py-snug lg:px-0">
           <span className={cn("grid size-7 shrink-0 place-items-center rounded-md text-footnote font-emphasis", CHIP[g.result])}>{g.result}</span>

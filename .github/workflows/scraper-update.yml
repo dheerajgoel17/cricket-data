@@ -151,11 +151,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          if git diff --cached --quiet; then echo "Nothing new."; else
-            N=$(git diff --cached --name-only | wc -l)
-            git commit -m "data: update match data ($N files, $(date -u +%F))"
-            git pull --rebase -X theirs -q && git push
-          fi
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          N=$(git diff --cached --name-only | wc -l)
+          git commit -m "data: update match data ($N files, $(date -u +%F))"
+          # value-bets / balls / site also push to main; one pull&&push loses the race
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs -q; then
+              git push -q && exit 0
+            elif git rebase --abort; then
+              echo "::error::Concurrent edits conflict with data/; run again"
+              exit 1
+            fi
+            sleep $((i * 10))
+          done
+          echo "::error::push failed after retries"; exit 1
       - name: Upload scraper report
         if: always()
         uses: actions/upload-artifact@v4

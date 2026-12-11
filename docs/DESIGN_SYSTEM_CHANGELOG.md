@@ -15,6 +15,31 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-11 — BroadcasterBadge; Preview drops the ground
+- **Path:** `site/src/components/app/broadcaster-badge.tsx`, `match-preview.tsx`, `site/packages/engine/broadcasters.js` + `broadcaster-logos.js`, `site/api/broadcaster-logos.js`, DesignSystem MatchPreview stage
+- **Change:** New `BroadcasterBadge`: the broadcaster's logo (a verified external URL, never a file in the repo) linking to its own page, else a name chip (the `BookBadge` fallback). Which ones render: `broadcastersFor` (source channel text -> known rights-holders available in the viewer's country from `/api/geo`; unknown country shows all known, unknown channel names are dropped). The logo URLs live in the Supabase table `broadcaster_logos`, filled by the `Broadcaster logos` workflow (open channel list, tv-logos via its CDN, free logo CDN, the site's own icon, then the brand-asset CDN by domain as a last resort when `BRANDFETCH_CLIENT_ID` is set; name AND country must agree; PNGs must be transparent) and read through `/api/broadcaster-logos`. Preview's meta line is "Watch" + badges + weather; the venue is gone (the Ground tab has it).
+- **Callers:** fixture Preview.
+
+### 2026-12-11 — MatchPreview: align to site standards
+- **Path:** `site/src/components/app/match-preview.tsx`, `recent-form.tsx` (`FormGames` keeps gutter padding), DesignSystem MatchPreview stage
+- **Change:** Dropped the stacked bordered cards. Sections use `label-cap` heads over edge-bleed hairline rows (`-mx-gutter lg:mx-0`); form reuses the Form-tab team head + `FormGames`; H2H is a plain row with a win bar; squads and press use `Item` rows (`PlayerFace` md, `font-label` names) like `Squad`.
+- **Callers:** fixture Preview; `/design-system` MatchPreview stage.
+
+### 2026-12-11 — MatchPreview: Crex prep + Form tab removed
+- **Path:** `site/src/components/app/match-preview.tsx`, `site/pages/Fixtures.tsx`, `site/packages/engine/match-news.js`, DesignSystem MatchPreview stage
+- **Change:** Preview is Crex-style prep: meta → form chips + last-game rows → H2H scoreboard → PillGroup squad tabs with `PlayerFace` → press cards with thumbnails (`image` from RSS/CSE/DOC). Fixture **Form** tab removed (`?tab=form` → preview). News parsers expose `safeImageUrl` / `rssItemImage`.
+- **Callers:** fixture Preview; `/design-system` MatchPreview stage; FormHeadline/FormChips still used elsewhere.
+
+### 2026-12-11 — MatchPreview: source form / H2H + squads
+- **Path:** `site/src/components/app/match-preview.tsx`, `site/packages/engine/live.js` (`parseIvForm`, `parseIvH2h`, `sheetForm` / `sheetH2h`, `SHEET_AHEAD_MS`)
+- **Change:** Preview shows source team form chips and H2H win counts from getIV4 (`tf` / `hth`), full named squads with Batter/Bowler/All Rounder labels, broadcast/weather when present, then news availability strips and our dataset meetings. Form prefers `match.sheetForm` over store form. Page fetches for upcoming priced matches extend to 21 days (`SHEET_AHEAD_MS`) so named squads appear like the source Match Updates page.
+- **Callers:** fixture Preview tab (`Fixtures.tsx`). Local: `LIVE_LOCAL=1` + `LIVE_SOURCE_BASE` so `/api/live` carries squads before deploy.
+
+### 2026-12-11 — MatchPreview: raw prep + news links
+- **Path:** `site/src/components/app/match-preview.tsx`, `site/packages/engine/match-news.js`, `site/api/match-news.js`
+- **Change:** Preview is raw match sheet (named squad / confirmed XI from live) plus free news/search link strips (availability / squad / preview) with soft tags; dropped last-N XI frequency as the hero “availability” story. H2H / form remain numbers only.
+- **Callers:** fixture Preview tab (`Fixtures.tsx`). Needs `NEWS_SEARCH_URL` / `NEWS_RSS_URL` (optional SEARCH_*) on the Worker.
+
 ### 2026-12-09 — MarketPanel: Beta badge on Price & runs movement
 - **Path:** `site/src/components/app/market-panel.tsx`, `mobile/src/ui/market-panel.tsx`, DesignSystem MarketPanel stage
 - **Change:** Web: secondary `Badge` “Beta” beside the Price & runs movement label. App: native `Accordion` flush + `badge="Beta"` (haptics/spring chevron — not a web Pressable/icon port); phase rows use `filterBar` + `Segmented` (Props + Match Fancy).

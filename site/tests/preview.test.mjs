@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { loadFixture } from "./helpers.mjs";
+import { availabilityTag, headToHead, parseSquadPage, xiFrequency } from "@cricket/engine/preview.js";
+import { pageState, stateAt } from "@cricket/engine/live.js";
+
+test("availabilityTag: regular / rotation / rare / missed_last from XI counts only", () => {
+  assert.equal(availabilityTag(10, 10, true, true), "regular");
+  assert.equal(availabilityTag(9, 10, true, true), "regular");
+  assert.equal(availabilityTag(5, 10, true, true), "rotation");
+  assert.equal(availabilityTag(2, 10, false, true), "rare");
+  assert.equal(availabilityTag(6, 10, false, true), "missed_last");
+  assert.equal(availabilityTag(6, 10, false, false), "rotation", "unreliable newest XI: do not claim missed_last");
+});
+
+test("xiFrequency: Alpha regulars appear in every T20 XI of the fixture", async () => {
+  const { store, idx } = await loadFixture();
+  const alpha = store.teams.findIndex((t) => t.n === "Alpha");
+  const { games, players } = await xiFrequency(store, alpha, 0, 10);
+  assert.equal(games.length, 10);
+  const brook = players.find((p) => p.p === idx("HC Brook"));
+  assert.ok(brook, "Brook is named for Alpha");
+  assert.equal(brook.inXi, 10);
+  assert.equal(brook.tag, "regular");
+  assert.ok(players.every((p) => p.inXi > 0));
+  assert.ok(players.every((p, i) => i === 0 || players[i - 1].inXi >= p.inXi), "sorted by XI count");
+});
+
+test("headToHead: Alpha v Beta in T20, oldest first, never mixes formats", async () => {
+  const { store } = await loadFixture();
+  const alpha = store.teams.findIndex((t) => t.n === "Alpha");
+  const beta = store.teams.findIndex((t) => t.n === "Beta");
+  const h2h = headToHead(store, alpha, beta, 0, 5);
+  assert.equal(h2h.length, 5);
+  assert.deepEqual(h2h.map((x) => x.resultA), ["W", "W", "W", "W", "W"]);
+  assert.deepEqual(h2h.map((x) => x.date), [...h2h.map((x) => x.date)].sort());
+  assert.equal(headToHead(store, alpha, beta, 3, 5).length, 0, "no Hundred meetings");
+});
+
+test("parseSquadPage: copies named squads from page state, invents nothing", () => {
+  const payload = {
+    "https://src.test/team/getSquad": [
+      { team: "Hobart Hurricanes", players: [{ f_key: "1", n: "A" }, { f_key: "2", n: "B" }] },
+      { teamName: "Melbourne Stars", p: [{ id: "3", name: "C" }] },
+    ],
+  };
+  const html = `<script id="app-root-state">${JSON.stringify(payload).replace(/"/g, "&q;")}</script>`;
+  const sq = parseSquadPage(html, pageState, stateAt);
+  assert.equal(sq.length, 2);
+  assert.equal(sq[0].team, "Hobart Hurricanes");
+  assert.deepEqual(sq[0].players.map((p) => p.name), ["A", "B"]);
+  assert.equal(sq[0].kind, "named");
+  assert.equal(sq[1].team, "Melbourne Stars");
+  assert.deepEqual(parseSquadPage("<html></html>", pageState, stateAt), []);
+});

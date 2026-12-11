@@ -39,7 +39,7 @@ function dataVersion(): Plugin {
   };
 }
 
-/** Dev only: serves /api/* with the same handlers Vercel runs, unless SITE_URL is set (then every route but ads-admin and tips comes from production, so local and production show the same data). `LIVE_LOCAL=1` keeps SITE_URL for /data and gate, but runs live / inplay here (to try a live-parser change before deploy; gate stays on production so wrapped /data still opens). */
+/** Dev only: serves /api/* with the same handlers Vercel runs, unless SITE_URL is set (then every route but ads-admin, tips and match-news comes from production, so local and production show the same data). `LIVE_LOCAL=1` keeps SITE_URL for /data and gate, but runs live / inplay here (to try a live-parser change before deploy; gate stays on production so wrapped /data still opens). */
 function devApi(opts: { allLocal: boolean; liveLocal: boolean }): Plugin {
   return {
     name: "dev-api",
@@ -53,6 +53,7 @@ function devApi(opts: { allLocal: boolean; liveLocal: boolean }): Plugin {
           : name === "gate" && opts.allLocal ? () => import("./api/gate.js")
           : name === "ads-admin" ? () => import("./api/ads-admin.js")
           : name === "tips" && process.env.SUPABASE_SERVICE_KEY ? () => import("./api/tips.js") // same database as production, read only; lets a feed change show before it is deployed
+          : name === "match-news" ? () => import("./api/match-news.js") // Preview discovery; always local so NEWS_* env is used before deploy
           : null;
         if (!load) return next();
         const { default: handler } = await load();
@@ -74,10 +75,10 @@ export default defineConfig(({ mode }) => {
   const useProd = !!site && mode !== "test";
   const liveLocal = String(env.LIVE_LOCAL || process.env.LIVE_LOCAL || "") === "1";
   if (useProd && liveLocal) console.info(`[vite] ${site} for /data and gate; live/inplay run here (LIVE_LOCAL=1)`);
-  else if (useProd) console.info(`[vite] ${site} for /data and every /api route except ads-admin and tips (those run here)`);
+  else if (useProd) console.info(`[vite] ${site} for /data and every /api route except ads-admin, tips and match-news (those run here)`);
   const apiSkip = liveLocal
-    ? (env.SUPABASE_SERVICE_KEY ? "^/api/(?!ads-admin|tips|live|inplay)" : "^/api/(?!ads-admin|live|inplay)")
-    : (env.SUPABASE_SERVICE_KEY ? "^/api/(?!ads-admin|tips)" : "^/api/(?!ads-admin)");
+    ? (env.SUPABASE_SERVICE_KEY ? "^/api/(?!ads-admin|tips|match-news|live|inplay)" : "^/api/(?!ads-admin|match-news|live|inplay)")
+    : (env.SUPABASE_SERVICE_KEY ? "^/api/(?!ads-admin|tips|match-news)" : "^/api/(?!ads-admin|match-news)");
   const proxy = useProd ? { "/data": prodProxy(site), [apiSkip]: prodProxy(site) } : undefined;
   return {
     plugins: [react(), tailwindcss(), dataVersion(), devApi({ allLocal: !useProd, liveLocal: useProd && liveLocal })],
