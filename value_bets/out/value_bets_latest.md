@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-11 10:00 IST
+# Cricket value bets - 2026-12-11 11:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 33 prices
-- **feedg**: ok, 0 prices, 0 events
 - **smarkets**: ok, 518 prices
+- **feedg**: ok, 0 prices, 0 events
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
 - **feedk**: ok, 100 prices, 4 events
 - **feedl**: ok, 755 prices, 21 events
 - **feede**: ok, 578 prices, 16 events
-- **feedf**: ok, 290 prices, 13 events
+- **feedf**: ok, 380 prices, 13 events
 - **feedj**: ok, 789 prices, 11 events
-- **feedi**: ok, 1967 prices, 55 events
+- **feedi**: ok, 2056 prices, 49 events
 
-Matches starting in next 168h: **39**, markets priced: **407**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **39**, markets priced: **438**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,6 +35,9 @@ Matches starting in next 168h: **39**, markets priced: **407**, value bets: **7*
 - **India vs Sri Lanka / P Rathnayake (Sri Lanka) to Score a Fifty in the Match / P Rathnayake 50+ yes** - why: Model 30% vs market 29% for 50+ runs; form 57.8 runs/inn recency-weighted ODI (n_eff 19.4; last 5: 77, 118, 23, 130, 79), bats in 91% of games played; venue unknown/unmatched (venue terms neutral); weather: high humidity 76%. Notes: 4 market source(s) for fair price; model 0.298 vs market 0.285; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **India vs Sri Lanka / Virat Kohli To Score 50 / Virat Kohli 50+ no** - why: Model 69% vs market 59% for 50+ runs; form 49.1 runs/inn recency-weighted ODI (n_eff 26.9; last 5: 5, 0, 7, 74, 0), bats in 96% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 15 inns avg 53.1; weather: high humidity 76%. Notes: 4 market source(s) for fair price; model 0.687 vs market 0.594; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
-Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Bengal U23 (male), Central Hinds (W) (female), Central Hinds (Women) (female), Central Hinds (female), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Danube Titans (W) (female), Delhi U23 (male), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Indonesia  (W) (female), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Nepal (W) (female), Oca Strikers (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Tamil Nadu U23 (male), Thailand (W) (female), Tripura U23 (male), United Arab Emirates (W) (female), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male)
+### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
+- 12-12 05:30 IST New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes @ 9.25 (feedf_p): edge 44.0%, model 0.1205, market 0.1846
 
-Runtime 200.1s. Snapshot: `odds_20261211T043044Z.jsonl.gz`
+Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Bengal U23 (male), Central Hinds (W) (female), Central Hinds (Women) (female), Central Hinds (female), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Danube Titans (W) (female), Delhi U23 (male), Goa U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Indonesia  (W) (female), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Nepal (W) (female), Nepal U19 (Women) (female), Oca Strikers (W) (female), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Tamil Nadu U23 (male), Thailand (W) (female), Tripura U23 (male), United Arab Emirates (W) (female), United Arab Emirates U19 (Women) (female), Uttar Pradesh U23 (male)
+
+Runtime 183.7s. Snapshot: `odds_20261211T053051Z.jsonl.gz`
