@@ -5,7 +5,7 @@
  */
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
+import { ArrowTopRightOnSquareIcon, CalendarDaysIcon, PlayCircleIcon, TvIcon } from "@heroicons/react/24/outline";
 import { FORMATS } from "@cricket/engine/util.js";
 import { namesMatch, teamKey } from "@cricket/engine/live.js";
 import { matchSquads } from "@cricket/engine/preview.js";
@@ -213,14 +213,47 @@ export function MatchPreview({
     ? `${match.weather.temp} · ${match.weather.summary}`
     : match?.weather?.summary || match?.weather?.temp || "";
 
+  const when = useMemo(() => {
+    const t = fx?.start ? new Date(fx.start) : null;
+    if (!t || Number.isNaN(+t)) return "";
+    return new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(t);
+  }, [fx?.start]);
+
   return (
     <div className="flex min-w-0 flex-col gap-section" aria-label="Match preview">
-      {(!!channels.length || !!weather) && (
-        <div className="flex min-w-0 flex-wrap items-center gap-snug text-footnote text-muted-foreground">
-          {!!channels.length && <span className="label-cap">Watch</span>}
-          {channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}
-          {weather && <span className="ml-auto">{weather}</span>}
+      {(!!when || !!channels.length || !!weather) && (
+        <div className="-mx-gutter flex flex-col divide-y divide-hairline border-y border-hairline text-callout lg:mx-0" aria-label="Match info">
+          {when && (
+            <div className="flex items-center gap-snug px-gutter py-snug lg:px-0">
+              <CalendarDaysIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+              <span className="min-w-0 flex-1">{when}</span>
+              {weather && <span className="shrink-0 text-footnote text-muted-foreground">{weather}</span>}
+            </div>
+          )}
+          {!!channels.length && (
+            <div className="flex min-w-0 flex-wrap items-center gap-snug px-gutter py-snug lg:px-0">
+              <TvIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+              {channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}
+            </div>
+          )}
         </div>
+      )}
+
+      {!!channels.length && (
+        <a
+          href={channels[0].url}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          onClick={() => track("preview_broadcaster_click", { broadcaster: channels[0].id, card: true })}
+          className="flex min-w-0 items-center gap-snug rounded-xl bg-card px-inset py-stack ring-1 ring-inset ring-hairline outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <PlayCircleIcon className="size-9 shrink-0 text-primary" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block text-body font-semibold">Watch live</span>
+            <span className="block truncate text-footnote text-muted-foreground">on {channels.map((c) => c.name).join(", ")}</span>
+          </span>
+          <ArrowTopRightOnSquareIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+        </a>
       )}
 
       {forms.some((f) => f.results.length || f.games.length) && (

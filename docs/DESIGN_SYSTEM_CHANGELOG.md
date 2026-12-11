@@ -1260,3 +1260,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/broadcaster-badge.tsx`
 - **Change:** logos that are not the light-on-dark variant (anything but the brand-asset and logo-API dark URLs) render on a small white plate so dark or opaque logos stay visible on the dark theme.
 - **Callers:** Preview "Watch" row; design-system catalogue stage uses the same component.
+
+### 2026-12-11 — MatchPreview: info rows + Watch live card
+- **Path:** `site/src/components/app/match-preview.tsx`
+- **Change:** top of Preview is two edge-bleed icon rows (date and time with weather; broadcaster logos) and a "Watch live on …" card linking to the first region-matched channel, like the source's Info screen. Venue stays on the Ground tab.
+- **Callers:** fixture Preview tab only.
