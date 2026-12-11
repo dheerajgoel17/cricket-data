@@ -55,12 +55,12 @@ export const StatTile = ({ k, v, s }: { k: string; v: ReactNode; s?: ReactNode }
   </Card>
 );
 
-/** One card of divided figures (small-caps key over a condensed number): League season facts, the Tips record. `tone` colours a figure up / down. */
+/** One flat band of divided figures (small-caps key over a condensed number), edge to edge between hairlines like the KPI row of an analytics dashboard, no card: League season facts. `tone` colours a figure up / down. */
 export function StatStrip({ cells, className }: { cells: [string, ReactNode, ("up" | "down")?][]; className?: string }) {
   return (
-    <dl className={cn("grid divide-x divide-hairline rounded-2xl bg-card py-snug ring-1 ring-hairline", className)} style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))` }}>
+    <dl className={cn("-mx-gutter grid divide-x divide-hairline border-y border-hairline py-snug lg:mx-0 lg:rounded-2xl lg:border", className)} style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))` }}>
       {cells.map(([k, v, tone]) => (
-        <div key={k} className="flex min-w-0 flex-col gap-hair px-snug">
+        <div key={k} className="flex min-w-0 flex-col gap-hair px-snug first:pl-gutter last:pr-gutter lg:first:pl-snug lg:last:pr-snug">
           <dt className="label-cap truncate text-caption font-copy text-muted-foreground">{k}</dt>
           <dd className={cn("num-cond truncate text-metric font-emphasis", tone === "up" && "text-primary", tone === "down" && "text-miss")}>{v}</dd>
         </div>
@@ -81,7 +81,7 @@ export function StickyFilterBand({ children, className }: { children: ReactNode;
   const wash = usePageWashColor(), scrolled = useScrolled();
   const clear = !!wash && !scrolled; // over a page wash the band is clear until it sticks
   return (
-    <div className={cn("sticky top-header z-30 -mx-gutter transition-colors duration-200", clear ? "bg-transparent" : "bg-background/85 backdrop-blur-xl backdrop-saturate-150", className)}>
+    <div className={cn("sticky top-header z-30 -mx-gutter transition-colors duration-200", "border-b", clear ? "border-transparent bg-transparent" : "border-hairline bg-background/85 backdrop-blur-xl backdrop-saturate-150", className)}>
       {children}
     </div>
   );
@@ -190,11 +190,11 @@ export const EmptyNote = ({ children, title }: { children: ReactNode; title?: st
 
 
 /** A tab-page section: one small-caps heading (optional aside on the right) over its content. The one heading style of the fixture tabs (Preview, Ground, Toss). */
-export function Section({ title, aside, children, label, className }: { title: ReactNode; aside?: ReactNode; children: ReactNode; label?: string; className?: string }) {
+export function Section({ title, count, aside, children, label, className }: { title: ReactNode; count?: number; aside?: ReactNode; children: ReactNode; label?: string; className?: string }) {
   return (
     <section className={cn("flex min-w-0 flex-col gap-snug", className)} aria-label={label || (typeof title === "string" ? title : undefined)}>
       <div className="flex min-w-0 items-center gap-snug">
-        <h2 className="label-cap min-w-0 flex-1 text-footnote text-muted-foreground">{title}</h2>
+        <h2 className="label-cap min-w-0 flex-1 text-footnote text-muted-foreground">{title}{count ? <span className="num-cond ml-tight text-foreground/70">{count}</span> : null}</h2>
         {aside}
       </div>
       {children}

@@ -110,7 +110,7 @@ function Facts({ s }: { s: any }) {
 function Loading({ done, total }: { done: number; total: number }) {
   return (
     <div className="flex flex-col gap-stack">
-      <div role="status" className={cn(CARD, "flex flex-col gap-snug p-inset")}>
+      <div role="status" className="flex flex-col gap-snug">
         <div className="flex items-baseline justify-between gap-snug text-callout"><span>Reading player files</span><span className="num-cond text-muted-foreground">{done} / {total}</span></div>
         <div role="progressbar" aria-label="Player files read" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} className="h-1 overflow-hidden rounded-full bg-hairline">
           <div className="h-full rounded-full bg-primary transition-[width] duration-200" style={{ width: `${total ? (100 * done) / total : 0}%` }} />
