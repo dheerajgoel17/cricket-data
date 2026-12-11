@@ -356,7 +356,21 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
     now = now_dt.strftime("%Y-%m-%dT%H:%MZ")
     with path.open(encoding="utf-8", newline="") as fh:
         held = list(csv.DictReader(fh))
-    old = [r for r in held if r["start_utc"] > max(horizon, now)]
+    # The board independently lists these rounds. Absence from the CREX page
+    # does not cancel the game. Prefer a matching new score or schedule row.
+    from cricket_site.sides import find_scheduled
+
+    candidates = [(f, f["team_a"], f["team_b"], datetime.fromisoformat(f["start_utc"].replace("Z", "+00:00")).timestamp(),
+                   f.get("gender") == "female") for f in fresh if f.get("start_utc")]
+    old = []
+    for r in held:
+        if r["match_id"].startswith("nzc-hbj-20261212-"):
+            start = datetime.fromisoformat(r["start_utc"].replace("Z", "+00:00"))
+            if (start.timestamp() + 86400 > now_dt.timestamp()
+                    and not find_scheduled(r["team_a"], r["team_b"], start.timestamp(), True, candidates, r["series"])):
+                old.append({**r, "status": "Started" if r["start_utc"] <= now else "Upcoming"})
+        elif r["start_utc"] > max(horizon, now):
+            old.append(r)
     seen = {(r["start_utc"][:10], frozenset((r["team_a"], r["team_b"]))) for r in fresh}
     key = lambda r: (r["start_utc"][:10], frozenset((r["team_a"], r["team_b"])))  # noqa: E731
     keep = [r for r in old if key(r) not in seen]
@@ -364,6 +378,8 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
     # the end). A Test/FC stays 6 days; without a result line it is still being played (stumps), so it stays Live.
     done = []
     for r in held:
+        if r["match_id"].startswith("nzc-hbj-20261212-"):
+            continue
         days = 6 if r.get("format") in ("Test", "FC") else 3
         since = (now_dt - timedelta(days=days)).strftime("%Y-%m-%dT%H:%MZ")
         if not (since < r["start_utc"] <= now) or key(r) in seen:

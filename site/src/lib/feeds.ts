@@ -64,7 +64,35 @@ async function matchFile(base: string, id: string): Promise<any | null> {
 
 /** One match's permanent archive file (every line the books priced for it, never deleted), by fixture id; null if there is none. */
 export async function loadArchive(id: string): Promise<any | null> {
-  return matchFile(ARCHIVE, id);
+  const entry = await matchFile(ARCHIVE, id);
+  if (!entry) return null;
+  const canonicalId = entry.fixture?.id;
+  const canonical = canonicalId && canonicalId !== id ? await matchFile(ARCHIVE, canonicalId) : entry;
+  if (!canonical?.archive_sources?.length) return canonical ?? entry;
+  const sources = await Promise.all(canonical.archive_sources.map((key: string) =>
+    key === id ? entry : matchFile(ARCHIVE, key)));
+  const fx = canonical.fixture;
+  // Only use archive siblings explicitly linked in both directions. Each source
+  // keeps its original prices, market rows, and labels on disk.
+  const siblings = sources.filter((s) => s?.fixture?.id === canonical.id);
+  const lines = [], fancy = [];
+  const lineKeys = new Set<string>(), fancyKeys = new Set<string>();
+  for (const member of [canonical, ...siblings]) {
+    for (const row of member.lines ?? []) {
+      const key = JSON.stringify([row.pid, row.stat, row.inn ?? 0, row.line]);
+      if (!lineKeys.has(key)) lines.push(row);
+      lineKeys.add(key);
+    }
+    for (const row of member.fancy ?? []) {
+      const [a, b] = String(row.match ?? "").split(/\s+vs\s+/i);
+      // Each verified round-five source lists the official home side first.
+      const team = row.team === a ? fx.a : row.team === b ? fx.b : row.team;
+      const key = JSON.stringify([row.key, row.scope, team, row.inn ?? 0, row.line, row.source, row.kind, row.bat_first, row.over, row.under]);
+      if (!fancyKeys.has(key)) fancy.push({ ...row, match: fx.a + " vs " + fx.b, home: fx.a, away: fx.b, team });
+      fancyKeys.add(key);
+    }
+  }
+  return { ...canonical, lines, fancy };
 }
 
 export async function loadProps(): Promise<{ snap: any | null; live: boolean }> {

@@ -113,6 +113,11 @@ _HBJ = "Hallyburton Johnstone Shield 2026/27"
 # NZC scorecards wa12608/wa12613 and wa12616/wa12621 are four
 # distinct matches, not two multi-day listings. Starts below are UTC.
 _NZ_HBJ_DATED = {
+    # NZC, "Maiden centuries, bags among HBJ highlights", round five at 10:30 NZDT.
+    ("2026-12-11T21:30:00Z", frozenset({"central hinds", "canterbury magicians"})),
+    ("2026-12-11T21:30:00Z", frozenset({"northern brave", "wellington blaze"})),
+    ("2026-12-11T21:30:00Z", frozenset({"northern districts", "wellington blaze"})),
+    ("2026-12-11T21:30:00Z", frozenset({"otago sparks", "auckland hearts"})),
     ("2026-11-13T21:30:00Z", frozenset({"central hinds", "northern districts"})),
     ("2026-11-14T21:30:00Z", frozenset({"central hinds", "northern districts"})),
     ("2026-11-27T21:00:00Z", frozenset({"central hinds", "otago sparks"})),
@@ -296,6 +301,7 @@ _HBJ_OTAGO = frozenset({"otago", "otagosparks"})
 _HBJ_WELLINGTON = frozenset({"wellington", "wellingtonblaze"})
 _HBJ_CANTERBURY = frozenset({"canterbury", "canterburymagicians"})
 _HBJ_PAIRS = (
+    (_HBJ_CENTRAL, _HBJ_CANTERBURY), (_HBJ_NORTHERN, _HBJ_WELLINGTON), (_HBJ_OTAGO, _HBJ_AUCKLAND),
     (_HBJ_AUCKLAND, _HBJ_NORTHERN), (_HBJ_CENTRAL, _HBJ_OTAGO), (_HBJ_CENTRAL, _HBJ_NORTHERN),
     (_HBJ_AUCKLAND, _HBJ_WELLINGTON), (_HBJ_CANTERBURY, _HBJ_OTAGO), (_HBJ_WELLINGTON, _HBJ_CANTERBURY),
 )
