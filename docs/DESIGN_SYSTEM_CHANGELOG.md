@@ -1280,3 +1280,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/match-preview.tsx`, `site/src/lib/useLogoColor.ts`, `site/packages/engine/logo-color.js`
 - **Change:** each half of the head-to-head bar takes the most common vivid colour of that team's crest (one cached 32 px canvas read), lifted if too dark for the dark theme; falls back to the known club colour, and to neutral if the two crests are near-identical.
 - **Callers:** Preview only.
+
+### 2026-12-11 — MatchPreview: squad rows open the player page
+- **Path:** `site/src/components/app/match-preview.tsx`
+- **Change:** a squad row whose player is in our data is a link to `/player/:idx` (the same Item row, rendered as a link); unmatched names stay plain rows.
+- **Callers:** Preview Squads only.
