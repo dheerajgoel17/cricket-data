@@ -7,6 +7,7 @@ Everything here is stdlib-only. Output (all JSON, columnar, deterministic):
   index.json     players / teams / venues / events tables
   matches.json   one column per field, one entry per match (+ per-innings market aggregates)
   p/NN.json      player shards: batting rows, bowling spells, partnerships keyed by the lower player index
+  ev/E.json      the batting, bowling and fielding rows of one named competition (E = its index in `index.events`), same columns as the player files; read only by the Leagues stats so a season needs one file, not every player file. `index.ev` lists the E that exist
   pp/NN.json     batting progression (runs after 10 / 20 / 30 / 50 / 75 / 100 / 150 balls faced), same shard number, read only by the live rows of the tables
   fixtures.json  upcoming fixtures
 """
@@ -557,9 +558,13 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
 
     inn_col, ov_col, fow_col, dd_col = [], [], [], []
     nstat = len(INN_STATS)
+    unnamed = event_ix.get("")
+    evshards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list)})
     for m in ms:
         g = m["gender"]
         mi, (a, b) = m["_ix"], m["_tix"]
+        eix = event_ix[m["event"] or ""]
+        EV = None if eix == unnamed else evshards[eix]
         T = _team_lookup(team_ix, g)
         inn_col.append([[T(i[0]), *i[2:2 + nstat]] + [pix[p] for p in i[2 + nstat] if p in pix] for i in m["inn"]])
         ov = m.get("ov")
@@ -574,7 +579,10 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
                 continue
             touch(pid, m, team)
             S = shards[shard_of(pid)]["bat"]
-            _push(S, BAT_KEYS, (pix[pid], mi, r[1], team, opp, r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11]))
+            brow = (pix[pid], mi, r[1], team, opp, r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11])
+            _push(S, BAT_KEYS, brow)
+            if EV:
+                _push(EV["bat"], BAT_KEYS, brow)
             pr = r[12] if len(r) > 12 else None
             if pr and pr[0] is not None:  # scraped totals carry no deliveries, so no progression
                 _push(shards[shard_of(pid)]["pr"], PROG_KEYS, (pix[pid], mi, r[1], r[6], r[5], *pr))
@@ -586,14 +594,20 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
                 continue
             touch(pid, m, team)
             S = shards[shard_of(pid)]["bowl"]
-            _push(S, BOWL_KEYS, (pix[pid], mi, r[1], team, opp, r[4], r[5], r[6]))
+            wrow = (pix[pid], mi, r[1], team, opp, r[4], r[5], r[6])
+            _push(S, BOWL_KEYS, wrow)
+            if EV:
+                _push(EV["bowl"], BOWL_KEYS, wrow)
         for r in m.get("fld", []):
             if r[0] in pix and r[2] and r[3]:  # a fielder who neither batted nor bowled has no player entry (his credits are left out), and a row must name both sides
                 try:
                     teams_ = (T(r[2]), T(r[3]))
                 except KeyError:  # a side the match table does not hold: skip the row, never sink the build
                     continue
-                _push(shards[shard_of(r[0])]["fld"], FLD_KEYS, (pix[r[0]], mi, r[1], *teams_, r[4], r[5]))
+                frow = (pix[r[0]], mi, r[1], *teams_, r[4], r[5])
+                _push(shards[shard_of(r[0])]["fld"], FLD_KEYS, frow)
+                if EV:
+                    _push(EV["fld"], FLD_KEYS, frow)
         for r in m["parts"]:
             a_, b_ = pix.get(r[0]), pix.get(r[1])
             if a_ is None or b_ is None:
@@ -606,7 +620,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         for pid, nm in m.get("aliases", []):
             aliases[pid].add(nm)
     return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
-            "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "aliases": aliases, "team_ix": team_ix}
+            "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "evshards": evshards, "aliases": aliases, "team_ix": team_ix}
 
 
 def player_names(zpath: Path | None) -> dict[str, str]:
@@ -844,6 +858,9 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     (out / "pp").mkdir(exist_ok=True)
     for f in (out / "pp").glob("*.json"):
         f.unlink()
+    (out / "ev").mkdir(exist_ok=True)
+    for f in (out / "ev").glob("*.json"):
+        f.unlink()
     dump = lambda o: json.dumps(o, separators=(",", ":"), ensure_ascii=False)  # noqa: E731
     cols = dict(A["cols"])
     cols["inn"] = A["inn"]
@@ -861,8 +878,10 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
              "teams": [{"n": t, "g": g} for t, g in A["teams"]], "venues": A["venues"], "events": A["events"],
              "hosts": A["hosts"],
 
-             "kinds": KINDS, "formats": FORMAT_NAMES, "nshard": NSHARD, "pp": 1}
+             "kinds": KINDS, "formats": FORMAT_NAMES, "nshard": NSHARD, "pp": 1, "ev": sorted(A.get("evshards", {}))}
     (out / "index.json").write_text(dump(index), encoding="utf-8")
+    for e, d in sorted(A.get("evshards", {}).items()):
+        (out / "ev" / f"{e}.json").write_text(dump({k: dict(v) for k, v in d.items()}), encoding="utf-8")
     for s, d in sorted(A["shards"].items()):
         (out / "p" / f"{s:02d}.json").write_text(dump({k: dict(v) for k, v in d.items() if k != "pr"}), encoding="utf-8")
         if d["pr"]:

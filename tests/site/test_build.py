@@ -89,6 +89,24 @@ def test_player_shards_hold_rows_and_partnerships(tmp_path):
     assert len(rows) == 15  # one opening stand in each of 10 T20s, 4 ODIs and the short T20
 
 
+def test_competition_files_hold_exactly_the_rows_of_the_player_files_for_their_matches(tmp_path):
+    z, data, out, exp = _out(tmp_path)
+    B.build(z, data, out, None, workers=1)
+    M, IX = _load(out)
+    assert IX["ev"] and all(IX["events"][e] for e in IX["ev"])  # every named competition has a file, the unnamed group none
+    for e in IX["ev"]:
+        ev = json.loads((out / "ev" / f"{e}.json").read_text())
+        for kind in ("bat", "bowl", "fld"):
+            want = []
+            for s in range(IX["nshard"]):
+                sh = out / "p" / f"{s:02d}.json"
+                d = json.loads(sh.read_text()).get(kind) if sh.exists() else None
+                want += [tuple(d[c][k] for c in sorted(d)) for k in range(len(d["p"])) if M["e"][d["m"][k]] == e] if d else []
+            d = ev.get(kind, {})
+            got = [tuple(d[c][k] for c in sorted(d)) for k in range(len(d.get("p", [])))]
+            assert sorted(got) == sorted(want), (e, kind)
+
+
 def test_progression_shard_has_one_row_per_innings_of_ten_balls_and_agrees_with_the_batting_rows(tmp_path):
     z, data, out, exp = _out(tmp_path)
     B.build(z, data, out, None, workers=1)
