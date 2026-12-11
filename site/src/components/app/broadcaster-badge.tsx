@@ -10,7 +10,8 @@ const broken = new Set<string>(); // logo files that failed to load: every other
 /** Where to watch: the broadcaster's logo (a verified external URL, never a file in the repo) linking to its own page, else a neutral name chip (the `BookBadge` fallback). The name is always what a screen reader gets. Region filtering is the caller's (`broadcastersFor`). */
 export function BroadcasterBadge({ b, className }: { b: Entry; className?: string }) {
   const src = b.logo || "";
-  const [failed, setFailed] = useState(() => !src || broken.has(src));
+  const [bad, setBad] = useState(""); // the src that failed to load; a logo that arrives later (the list loads after first paint) gets its own try
+  const failed = !src || broken.has(src) || bad === src;
   return (
     <a
       href={b.url}
@@ -23,7 +24,7 @@ export function BroadcasterBadge({ b, className }: { b: Entry; className?: strin
       {failed ? (
         <span data-broadcaster={b.id} className="truncate rounded-full bg-hairline px-tight text-footnote font-label leading-snug text-foreground/80">{b.name}</span>
       ) : (
-        <img data-broadcaster={b.id} src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => { broken.add(src); setFailed(true); }} className={cn("h-5 w-auto max-w-24 object-contain", !DARK_VARIANT.test(src) && "box-content rounded-sm bg-white px-1 py-0.5")} />
+        <img data-broadcaster={b.id} src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => { broken.add(src); setBad(src); }} className={cn("h-5 w-auto max-w-24 object-contain", !DARK_VARIANT.test(src) && "box-content rounded-sm bg-white px-1 py-0.5")} />
       )}
     </a>
   );

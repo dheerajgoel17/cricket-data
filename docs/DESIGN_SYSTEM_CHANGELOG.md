@@ -1260,3 +1260,23 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/broadcaster-badge.tsx`
 - **Change:** logos that are not the light-on-dark variant (anything but the brand-asset and logo-API dark URLs) render on a small white plate so dark or opaque logos stay visible on the dark theme.
 - **Callers:** Preview "Watch" row; design-system catalogue stage uses the same component.
+
+### 2026-12-11 — MatchPreview: info rows
+- **Path:** `site/src/components/app/match-preview.tsx`
+- **Change:** top of Preview is two edge-bleed icon rows (date and time with weather; broadcaster logos), like the source's Info screen. Venue stays on the Ground tab.
+- **Callers:** fixture Preview tab only.
+
+### 2026-12-11 — MatchPreview: local units and 12-hour time
+- **Path:** `site/src/components/app/match-preview.tsx`, `site/packages/engine/units.js`
+- **Change:** kick-off shows on a 12-hour clock in the viewer's time zone; weather is an icon and temperature only (summary, wind and rain in the tooltip), °F (and wind mph) for countries that use them (US and a few others), °C and km/h elsewhere, by the viewer's country.
+- **Callers:** Preview info row only.
+
+### 2026-12-11 — MatchPreview: head-to-head bar in team colours
+- **Path:** `site/src/components/app/match-preview.tsx`
+- **Change:** the win bar's two halves use each side's team colour (`teamColors`, same pair logic as the scoreboard) instead of primary / grey.
+- **Callers:** Preview only.
+
+### 2026-12-11 — MatchPreview: H2H bar colours read from the crests
+- **Path:** `site/src/components/app/match-preview.tsx`, `site/src/lib/useLogoColor.ts`, `site/packages/engine/logo-color.js`
+- **Change:** each half of the head-to-head bar takes the most common vivid colour of that team's crest (one cached 32 px canvas read), lifted if too dark for the dark theme; falls back to the known club colour, and to neutral if the two crests are near-identical.
+- **Callers:** Preview only.
