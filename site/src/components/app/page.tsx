@@ -206,7 +206,7 @@ export function Section({ title, aside, children, label, className }: { title: R
 /** Directory rows (teams, venues, players): edge-to-edge hairline list, crest / face, name, one quiet line, count and chevron. One list shape for every "pick one" page. */
 export function DirectoryList({ rows, label }: { rows: { key: string | number; to: string; media?: ReactNode; title: string; sub?: ReactNode; end?: ReactNode }[]; label: string }) {
   return (
-    <ul aria-label={label} className="-mx-gutter border-y border-hairline lg:mx-0 lg:overflow-hidden lg:rounded-2xl lg:border">
+    <ul aria-label={label} className="animate-in fade-in-0 duration-200 motion-reduce:animate-none -mx-gutter border-y border-hairline lg:mx-0 lg:overflow-hidden lg:rounded-2xl lg:border">
       {rows.map((r) => (
         <li key={r.key} className="border-t border-hairline first:border-t-0">
           <Item asChild size="sm" className="min-h-row rounded-none border-0 px-gutter py-snug transition-colors hover:bg-accent/40 active:bg-accent lg:px-snug">

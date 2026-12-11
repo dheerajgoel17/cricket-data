@@ -41,7 +41,7 @@ export function PillGroup({ items, value, onChange, layoutId, label, className, 
     <ToggleGroup ref={ref} type="single" value={value} onValueChange={(v) => { if (v) onChange(v); else if (resetValue != null && value !== resetValue) onChange(resetValue); }} variant="outline" spacing={segmented ? 0 : 2} aria-label={label}
       className={cn("justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         segmented ? "h-control w-fit max-w-full rounded-[var(--chip-radius)] bg-card p-0.5"
-          : chips ? "h-auto w-full gap-tight bg-transparent"
+          : chips ? "h-auto w-full gap-tight bg-transparent [mask-image:linear-gradient(to_right,#000_calc(100%-20px),transparent)]"
           : sub ? "h-auto w-full gap-stack bg-transparent"
             : "h-auto w-full gap-tight bg-transparent",
         className)}>
