@@ -23,7 +23,7 @@ import { PillGroup } from "@/components/app/pill-group";
 import { Squad } from "@/components/app/squad";
 import { LeagueBadge, TeamBadge } from "@/components/app/badges";
 import { StarButton } from "@/components/app/star";
-import { Crumbs, DataTable, Section, Muted, OddsText, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
+import { Crumbs, DataTable, DirectoryList, Section, Muted, OddsText, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
 import { PlayerName } from "@/components/app/player-name";
 import { EmptyState } from "@/components/app/empty-state";
 import { ResultView } from "@/components/app/result";
@@ -65,16 +65,7 @@ export function CompetitionsPage() {
       <Crumbs items={[["Home", "/"], ["Competitions"]]} />
       <PageTitle>Competitions</PageTitle>
       <DirectorySearch label="Search competitions" value={text} onChange={(value) => { setText(value); setQ({ q: value }); }} />
-      {rows.length ? <Panel flat>
-        {rows.map(([e, c]) => (
-          <Link key={e} to={`/league/${e}`} className="flex min-h-row items-center gap-snug border-b border-hairline px-inset py-snug last:border-b-0 hover:bg-accent">
-            <LeagueBadge name={store.events[e]} size="md" />
-            <span className="flex-1 text-body font-label">{store.events[e]}</span>
-            <span className="text-callout text-muted-foreground">{c} matches</span>
-            <ArrowRightIcon className="size-4 text-muted-foreground" />
-          </Link>
-        ))}
-      </Panel> : <EmptyState compact title="No competitions found" body="Try a different search." />}
+      {rows.length ? <DirectoryList label="Competitions" rows={rows.map(([e, c]) => ({ key: e, to: `/league/${e}`, media: <LeagueBadge name={store.events[e]} size="md" />, title: store.events[e], end: `${c} matches` }))} /> : <EmptyState compact title="No competitions found" body="Try a different search." />}
     </div>
   );
 }

@@ -1305,3 +1305,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/page.tsx`, `forms.tsx`, `result.tsx`, `site/src/pages/Simple.tsx`, `Markets.tsx`, `Toss.tsx`
 - **Change:** `DirectoryList` is the one "pick one" list (edge-to-edge hairline rows, crest / face / pin, name, quiet line, count, chevron) for Teams, Venues and Players, replacing a bordered table of green links, a rounded card list and marketing cards with badge chips. `LiveForm` is a borderless two-column grid on phones with full-width fields; team and ground Markets show it behind the shared `FilterButton` (count of active filters). `ResultView` headings use body size / the small-caps section style instead of title size. Toss drops the invented default 1.95 price row and the "toss winner" tag. Team page "Next match" uses `Section`.
 - **Callers:** /teams, /players, /team/:id, ground Markets, Toss, Ask results.
+
+### 2026-12-11 — Competitions on DirectoryList; LineMove without a pill
+- **Path:** `site/src/pages/Markets.tsx`, `site/src/components/app/live-spot.tsx`
+- **Change:** the competitions list uses `DirectoryList` (same as Teams, Venues, Players). `LineMove` is amber text with the arrow and the old line, no filled pill, and the word "was" is kept for screen readers only on phones, so a moved line no longer squeezes the player name on Props rows.
+- **Callers:** /competitions, every Props / Match Fancy / Home row with a moved line.
