@@ -1255,3 +1255,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 ### 2026-12-07 · Only markets with history; live price on the player page
 - **Components:** web `liveFancyRow`, `Player`; app `LiveMarketRow`, `player/[idx]`.
 - **Change:** No new variant. In-play rows with no history are not listed; an over's odd / even row shows its record. The player page shows the in-play line with the existing In play line badge.
+
+### 2026-12-11 — BroadcasterBadge: white plate for non-dark-variant logos
+- **Path:** `site/src/components/app/broadcaster-badge.tsx`
+- **Change:** logos that are not the light-on-dark variant (anything but the brand-asset and logo-API dark URLs) render on a small white plate so dark or opaque logos stay visible on the dark theme.
+- **Callers:** Preview "Watch" row; design-system catalogue stage uses the same component.
