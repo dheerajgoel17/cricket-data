@@ -81,7 +81,7 @@ export function StickyFilterBand({ children, className }: { children: ReactNode;
   const wash = usePageWashColor(), scrolled = useScrolled();
   const clear = !!wash && !scrolled; // over a page wash the band is clear until it sticks
   return (
-    <div className={cn("sticky top-header z-30 -mx-gutter transition-colors duration-200", clear ? "bg-transparent" : "bg-background/85 backdrop-blur-xl backdrop-saturate-150", className)}>
+    <div className={cn("sticky top-header z-30 -mx-gutter transition-colors duration-200", "border-b", clear ? "border-transparent bg-transparent" : "border-hairline bg-background/85 backdrop-blur-xl backdrop-saturate-150", className)}>
       {children}
     </div>
   );

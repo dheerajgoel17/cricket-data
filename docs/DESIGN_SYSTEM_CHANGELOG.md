@@ -1336,3 +1336,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Change:** `StatStrip` is a flat band between hairlines, edge to edge on phones (rounded outline from `lg`), like the KPI row of an analytics dashboard; no card behind it. `Section` takes an optional `count` shown beside the small-caps title (Home "Props 12"). The Leagues "Reading player files" loader is a bare line and bar, not a boxed card.
 - **Callers:** Leagues season facts, Home Props rail, Leagues loading state.
 
+### 2026-12-11 — Sticky filter band ends in a hairline
+- **Path:** `site/src/components/app/page.tsx` (`StickyFilterBand`)
+- **Change:** the band always carries a bottom border (hairline once solid, transparent over a hero wash so nothing shifts), so the chip and Filters rows of Props, Player, Match Fancy, Ground and Tips end in one line above the rows, as in the table references.
+- **Callers:** Props, Player, Match Fancy detail, Ground, Tips.
+
