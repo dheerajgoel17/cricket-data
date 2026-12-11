@@ -79,7 +79,7 @@ async function readShard(store, n) {
 }
 
 /**
- * Every batting innings, bowling spell and fielding credit of the matches `ms`, oldest first. A player lives in one shard, so this reads all of them (`concurrency` at a time);
+ * Every batting innings, bowling spell and fielding credit of the matches `ms`, oldest first. When the build has the competition's own file (`ev/E.json`) that one file is read; otherwise a player lives in one shard, so this reads all of them (`concurrency` at a time);
  * `onProgress(done, total)` is called as each lands.
  * @param {any} store
  * @param {number[]} ms
@@ -89,20 +89,28 @@ export async function editionRows(store, ms, { onProgress, concurrency = 8 } = {
   const want = new Uint8Array(store.n);
   for (const m of ms) want[m] = 1;
   const bat = [], bowl = [], fld = [];
+  const ord = (x, y) => x.m - y.m || x.i - y.i || x.p - y.p; // shards land in any order: sort so ties and "latest team" never depend on it
+  const sorted = () => ({ bat: bat.sort(ord), bowl: bowl.sort(ord), fld: fld.sort(ord) });
   const take = (d) => {
     const b = d.bat || {}, w = d.bowl || {}, f = d.fld || {};
     for (let k = 0; k < (b.p?.length || 0); k++) if (want[b.m[k]]) bat.push({ p: b.p[k], m: b.m[k], i: b.i[k], t: b.t[k], q: b.q[k], r: b.r[k], b: b.b[k], f: b.f[k], s: b.s[k], k: b.k[k] });
     for (let k = 0; k < (w.p?.length || 0); k++) if (want[w.m[k]]) bowl.push({ p: w.p[k], m: w.m[k], i: w.i[k], t: w.t[k], q: w.q[k], w: w.w[k], c: w.c[k], n: w.n[k] });
     for (let k = 0; k < (f.p?.length || 0); k++) if (want[f.m[k]]) fld.push({ p: f.p[k], m: f.m[k], i: f.i[k], t: f.t[k], q: f.q[k], ct: f.ct[k], st: f.st[k] });
   };
+  // One competition file instead of every player file, when the build has it and the matches are one competition's.
+  const evs = new Set(ms.map((m) => store.M.e?.[m]));
+  if (evs.size === 1) {
+    let d = null;
+    try { d = await store.eventFile([...evs][0]); } catch { /* the player files below read the same rows */ }
+    if (d) { take(d); onProgress?.(1, 1); return sorted(); }
+  }
   const todo = Array.from({ length: store.nshard }, (_, s) => s);
   let done = 0;
   const worker = async () => {
     for (let s = todo.shift(); s !== undefined; s = todo.shift()) { take(await readShard(store, s)); onProgress?.(++done, store.nshard); }
   };
   await Promise.all(Array.from({ length: Math.min(concurrency, store.nshard) }, worker));
-  const ord = (x, y) => x.m - y.m || x.i - y.i || x.p - y.p; // shards land in any order: sort so ties and "latest team" never depend on it
-  return { bat: bat.sort(ord), bowl: bowl.sort(ord), fld: fld.sort(ord) };
+  return sorted();
 }
 
 // ------------------------------------------------------------------ totals per player

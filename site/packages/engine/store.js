@@ -106,6 +106,18 @@ export class Store {
     return this.shards.get(n);
   }
 
+  /** The rows of one named competition (`ev/E.json`: same columns as a player file, all its seasons), or null when the build has none for it (an older build, or the unnamed group). */
+  async eventFile(e) {
+    if (!this.index.ev?.includes(e)) return null;
+    this.evs ||= new Map();
+    if (!this.evs.has(e)) {
+      const p = this.get(`ev/${e}.json`);
+      this.evs.set(e, p);
+      p.catch(() => { if (this.evs.get(e) === p) this.evs.delete(e); }); // a failed read is not kept: the next ask tries again
+    }
+    return this.evs.get(e);
+  }
+
   async progShard(n) {
     this.prog ||= new Map();
     if (!this.prog.has(n)) {

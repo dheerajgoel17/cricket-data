@@ -77,6 +77,22 @@ test("rows of one edition only: every shard read, other matches left out, order 
   assert.equal(rows.fld.length, 4);
 });
 
+test("a build with the competition's own file reads that one file and gets the same rows as the player files", async () => {
+  const merge = (k) => Object.fromEntries(Object.keys(SHARDS[0][k]).map((c) => [c, [...SHARDS[0][k][c], ...SHARDS[1][k][c]]]));
+  const evFile = { bat: merge("bat"), bowl: merge("bowl"), fld: merge("fld") };
+  const asked = [];
+  const withEv = new Store({}, { ...index, ev: [0] }, M, async (p) => { asked.push(p); return p === "ev/0.json" ? evFile : SHARDS[Number(p.slice(2, 4))]; });
+  const ed = edition(withEv, "2025"), seen = [];
+  const fast = await editionRows(withEv, ed.ms, { onProgress: (d, n) => seen.push([d, n]) });
+  assert.deepEqual(asked, ["ev/0.json"]);
+  assert.deepEqual(seen, [[1, 1]]);
+  const store = mkStore();
+  assert.deepEqual(fast, await editionRows(store, edition(store, "2025").ms));
+  // a file that fails to load falls back to the player files
+  const broken = new Store({}, { ...index, ev: [0] }, M, async (p) => { if (p.startsWith("ev/")) throw new Error("gone"); return SHARDS[Number(p.slice(2, 4))]; });
+  assert.deepEqual(await editionRows(broken, edition(broken, "2025").ms), fast);
+});
+
 test("batting boards: runs, average, strike rate, sixes, fours and 50+ scores by hand", async () => {
   const store = mkStore(), ed = edition(store, "2025");
   const b = boards(store, ed, await editionRows(store, ed.ms));

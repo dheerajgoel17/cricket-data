@@ -248,6 +248,7 @@ def update(root: Path, book: dict, now: dt.datetime, fx_of: dict | None = None, 
                **{k: _merge(k, (old or {}).get(k, []), [_slim(x) if k == "lines" else x for x in g[k]], refresh) for k in KINDS},
                **({"results": old["results"]} if (old or {}).get("results") else {}),  # stored by ``settle``, never touched here
                **({"held_in_play": old["held_in_play"]} if (old or {}).get("held_in_play") else {}),  # set aside by hand, carried as it is
+               **({"archive_sources": old["archive_sources"]} if (old or {}).get("archive_sources") else {}),
                **({"fixture_repair_evidence": old["fixture_repair_evidence"]} if (old or {}).get("fixture_repair_evidence") else {}),
                **({"settled_at": old["settled_at"]} if (old or {}).get("settled_at") else {})}
         for k in ("catalogue", "moves"):

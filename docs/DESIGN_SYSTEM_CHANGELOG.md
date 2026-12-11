@@ -1361,6 +1361,10 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Change:** when `hot-rows.json` is for the current build, only lines it knows with a moved main line and the 12 soonest lines it has never seen are scored on the page; the lines it skipped no longer load ~30 player files (~7 MB) on a cold Props or Home. Rows from the file still show first.
 - **Callers:** Props, Home rail, fixture Props tab.
 
+### 2026-12-11 — Leagues: one competition file instead of every player file
+- **Path:** `src/cricket_site/build.py` (`ev/E.json`), `site/packages/engine/store.js` (`eventFile`), `site/packages/engine/tournament.js` (`editionRows`), `mobile` shares the engine
+- **Change:** the Leagues leaderboards read one file for the competition (all seasons) instead of scanning all 64 player files; the "Reading player files" bar is a single step. A build without the files, or a failed read, falls back to the old scan.
+- **Callers:** Leagues, competition pages, the app's league stats.
 
 ### 2026-12-11 — iOS feel: materials and shadcn primitives
 - **Path:** `site/packages/tokens/tokens.json`, `site/src/index.css`, `site/src/components/ui/*` (button, card, input, textarea, select, switch, checkbox, tabs, dialog, sheet, popover, dropdown-menu)
