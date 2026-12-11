@@ -19,7 +19,7 @@ import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/comp
 import { TeamBadge, PlayerFace } from "./badges";
 import { FormChips, FormGames } from "./recent-form";
 import { formatKickoff, formatTemp, formatWind } from "@cricket/engine/units.js";
-import { teamColors } from "@/lib/team-colors";
+import { teamColor, teamColors } from "@/lib/team-colors";
 import { broadcastersFor } from "@cricket/engine/broadcasters.js";
 import { useCountry } from "@/lib/useCountry";
 import { useBroadcasterLogos } from "@/lib/useBroadcasterLogos";
@@ -71,7 +71,8 @@ function SheetH2h({ rows, aName, bName }: { rows: any[]; aName: string; bName: s
   const a = rows.find((r) => r.key === teamKey(aName) || teamKey(r.team) === teamKey(aName));
   const b = rows.find((r) => r.key === teamKey(bName) || teamKey(r.team) === teamKey(bName));
   if (!a && !b) return null;
-  const colours = teamColors(aName, bName);
+  // each side keeps its own colour (teamColors would swap a close hue, e.g. red vs orange, for slate); only an identical pair falls back
+  const colours = teamColor(aName) === teamColor(bName) ? teamColors(aName, bName) : [teamColor(aName), teamColor(bName)];
   const aw = a?.wins ?? 0, bw = b?.wins ?? 0, tot = aw + bw;
   return (
     <div className="flex flex-col gap-snug" aria-label="Head to head">
