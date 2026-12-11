@@ -38,7 +38,7 @@ function TeamBattingLeaders({ result, format }: { result: any; format: string })
   return (
     <section className="flex flex-col gap-snug" aria-labelledby="team-batting-leaders">
       <div className="flex flex-col gap-hair">
-        <h2 id="team-batting-leaders" className="text-title font-emphasis">Top batters</h2>
+        <h2 id="team-batting-leaders" className="label-cap text-footnote text-muted-foreground">Top batters</h2>
         <Muted>{result.sample.n} {format} matches where the team batted first.</Muted>
       </div>
       <DataTable bleed columns={["Batter", "Sole", "Tied", "Sole %", "Fair odds"]} rows={result.rows.map((row: any) => [
@@ -199,7 +199,7 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
         </Section>
       )}
       {!isTeam && <Card className="gap-hair px-inset py-stack shadow-none">
-        <h3 className="text-title font-label">About {label}</h3>
+        <h3 className="text-body font-label">About {label}</h3>
         <Muted>{`${label} ground stats: ${ground?.total || 0} matches in the data${ground?.by.length ? ` (${ground.by.join(", ")})` : ""}. Match markets (runs, sixes, fours, 30s, 50s, highest over, top batter) use ${fmtName} only, never mixed with another format. Every figure is computed from ball-by-ball data and shown with its sample size.`}</Muted>
       </Card>}
       <Link to="/teams" className="sr-only">Teams</Link>

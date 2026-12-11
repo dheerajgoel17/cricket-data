@@ -1,0 +1,21 @@
+# Sitewide design plan
+
+Measured on the code (site/src/pages + components/app), not guessed. Each phase ships as one PR with tests, the catalogue and DESIGN_SYSTEM_CHANGELOG updated.
+
+## Findings
+| Area | Today | Target |
+|---|---|---|
+| Headings | 7+ classes on h1-h3 (`text-title font-emphasis`, `text-body font-label`, `text-body font-emphasis`, small-caps, ...) | Three roles: **page** (`PageTitle` / `EntityHero`, display), **section** (`Section`, small-caps), **item** (body, label weight). Nothing else. |
+| Page wrappers | `gap-stack` 18, `gap-snug` 7, `gap-section` 7 | `gap-stack` between blocks, `gap-snug` inside one block |
+| Surfaces | `bg-card` 58, `bg-secondary` 35, ring-hairline 21, border-hairline 21, edge-to-edge hairlines 11 | Lists and tables edge to edge (hairlines); cards only for a self-contained unit (fixture, tip, hero stat); form groups unboxed |
+| Radii | full 116, 2xl 32, md 21, chip-radius 16, lg 13, xl 10 | full (chips, avatars), 2xl (cards), md (inputs), `--chip-radius`; lg / xl retired |
+| Lists | table of links, card list, marketing cards (fixed: DirectoryList) | `DirectoryList` for every "pick one" page |
+| Loading | skeletons on 17 files, plain "Loading..." text on admin pages and Ground weather | Skeleton with the layout of what it replaces; text only for admin |
+| Motion | 22 files use motion; durations 0.25 / 0.3 / 0.35 / 0.6 / 0.7 and 150 / 200 ms | Two durations: 150 ms (feedback), 250 ms (enter / layout); one ease; all gated on reduced motion |
+| Performance | main chunk 470 kB, DesignSystem 165 kB (own chunk) | no new eager imports; measure before and after each phase |
+
+## Phases
+1. **Primitives and headings.** One heading per role; `Panel` title to item size; admin pages on `PageTitle`; retire radius lg / xl on surfaces; form groups unboxed. Catalogue + changelog.
+2. **Page migration.** Every page on the shared wrappers: Leagues, Player, Fixture header, Home rail headings, Tips, Markets, result views. Remaining boxed groups to hairline lists.
+3. **Loading and motion.** Replace text loaders with skeletons; one motion token pair (150 / 250 ms, one ease) in a shared constant; remove ad hoc durations.
+4. **Performance and QA.** Bundle sizes before / after, no layout shift on skeleton to content, phone / tablet / desktop pass, accessibility pass (focus rings, 44 px targets, reduced motion).

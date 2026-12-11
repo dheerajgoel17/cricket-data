@@ -37,11 +37,11 @@ import { GroundSkeleton } from "@/components/app/skeletons";
 import { AnimatedNumber } from "@/components/app/animated-number";
 import { ValueBars } from "@/components/app/mini-bars";
 import { GroundGenderSheet } from "@/components/app/ground-filters";
+import { EASE, T_ENTER } from "@/lib/motion";
 
 export { fixtureHasGround, genderFilterLabel, tourDatesAtGround, tourStatusAtGround } from "@/lib/ground";
 export type { GenderFilter } from "@/lib/ground";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 const pct1 = (n: number) => `${(n * 100).toFixed(1)}%`;
 
 function TourStatusMark({ status }: { status: TourStatus }) {
@@ -364,8 +364,8 @@ function GroundMarkets({ store, venueIndexes, fmt, gender }: { store: any; venue
             {tops.rows.map((r: any, i: number) => {
               const max = Math.max(...tops.rows.map((x: any) => x.pSole), 0.0001);
               return (
-                <motion.li key={r.player} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.03, duration: 0.3, ease: EASE }} className="relative border-t border-hairline">
-                  <motion.span aria-hidden className="absolute inset-y-0 left-0 origin-left bg-primary/10" style={{ width: `${(r.pSole / max) * 100}%` }} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.03, ease: EASE }} />
+                <motion.li key={r.player} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.03, duration: T_ENTER, ease: EASE }} className="relative border-t border-hairline">
+                  <motion.span aria-hidden className="absolute inset-y-0 left-0 origin-left bg-primary/10" style={{ width: `${(r.pSole / max) * 100}%` }} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: T_ENTER, delay: Math.min(i, 8) * 0.03, ease: EASE }} />
                   <Link to={`/player/${r.player}`} className="relative flex items-center gap-snug px-gutter py-snug outline-none transition-colors hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring active:bg-accent">
                     <PlayerBadge idx={r.player} size="sm" />
                     <span className="min-w-0 flex-1">
@@ -428,7 +428,7 @@ function GroundMarkets({ store, venueIndexes, fmt, gender }: { store: any; venue
                     <div className="text-footnote font-label capitalize text-muted-foreground">{side} {activeLine}</div>
                     <AnimatedNumber className={cn("text-title font-emphasis tabular-nums", side === "over" ? "text-primary" : "text-foreground")} value={p} format={pct1} />
                     <div className="h-1.5 overflow-hidden rounded-full bg-hairline">
-                      <motion.div className={cn("h-full w-full origin-left rounded-full", side === "over" ? "bg-primary" : "bg-foreground/70")} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: p ?? 0 }} transition={{ duration: 0.3, ease: EASE }} />
+                      <motion.div className={cn("h-full w-full origin-left rounded-full", side === "over" ? "bg-primary" : "bg-foreground/70")} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: p ?? 0 }} transition={{ duration: T_ENTER, ease: EASE }} />
                     </div>
                     <div className="text-footnote text-muted-foreground">{hit != null ? `${hit} of ${rep.n}` : "—"} · fair {odds(fair)}</div>
                   </div>
@@ -444,7 +444,7 @@ function GroundMarkets({ store, venueIndexes, fmt, gender }: { store: any; venue
               <span className={cn(TABLE_HEAD, "px-0 text-right")}>Under</span>
             </div>
             {ladder.map((l: any, i: number) => (
-              <motion.button key={l.line} type="button" onClick={() => setLine(l.line)} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 7) * 0.03, duration: 0.3, ease: EASE }}
+              <motion.button key={l.line} type="button" onClick={() => setLine(l.line)} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 7) * 0.03, duration: T_ENTER, ease: EASE }}
                 className="relative grid w-full grid-cols-[1fr_1fr_1fr] items-center border-t border-hairline px-gutter py-snug text-left text-body transition-colors active:bg-accent lg:px-inset">
                 {l.line === activeLine && <motion.span layoutId="ground-ladder-sel" aria-hidden className="absolute inset-0 bg-accent/60" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }} />}
                 <span className="relative font-label tabular-nums">{l.line}</span>
@@ -540,7 +540,7 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
       <motion.section
         initial={reduce ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: T_ENTER, ease: EASE }}
         className="relative -mx-gutter overflow-hidden border-b border-hairline px-gutter pb-stack"
       >
         <div

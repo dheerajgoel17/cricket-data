@@ -1320,3 +1320,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/tip-card.tsx`, `pill-group.tsx`, `tournament-stats.tsx`, `page.tsx`
 - **Change:** the tip slip loses its punched notches and dashed lines (plain hairlines). Outlined chip rows (`PillGroup chips`) fade out at the right edge so a cut-off chip reads as scrollable, not clipped under the Filters button. The league facts row no longer overflows (the date range takes the free width and truncates; format badge and info button keep theirs). `DirectoryList` fades in (200 ms, off under reduced motion).
 - **Callers:** Tips, every chip row (Player, Ground, Props), Leagues, directory pages.
+
+### 2026-12-11 — Sitewide plan, phase 1 and 3: three heading roles, radii, one motion pair
+- **Path:** `docs/DESIGN_PLAN.md`, `site/src/lib/motion.ts`, headings and radii across `site/src/pages` and `components/app`
+- **Change:** headings are page (display), section (small-caps) or item (body, label weight): admin pages, Leagues header, Props section headings, Top batters, Latest stands and the Panel title moved onto them. Radii `lg` / `xl` retired on surfaces (inputs `md`, cards `2xl`). Partnerships form unboxed like `LiveForm`. Motion: `lib/motion.ts` holds the one ease and the two durations (fast 0.15 s, enter 0.25 s); the ad hoc 0.2–0.35 s durations and two near-identical eases now use them.
+- **Callers:** all of the above.

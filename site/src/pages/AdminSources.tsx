@@ -21,7 +21,7 @@ export function AdminSourcesPage() {
   return (
     <div className="flex flex-col gap-section">
       <header>
-        <h1 className="text-title font-emphasis tracking-tight">Source status</h1>
+        <h1 className="text-display font-emphasis tracking-tight">Source status</h1>
         <p className="text-footnote text-muted-foreground">
           The books the hourly odds job reads, from its last run{q.data?.generated_at_utc ? ` (${agoLabel(q.data.generated_at_utc)})` : ""}. In-play readers are not listed here.
         </p>

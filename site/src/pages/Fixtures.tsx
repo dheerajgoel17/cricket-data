@@ -126,7 +126,7 @@ function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: bool
   );
   // `self-start`: parent is flex-col (stretch); without it the desktop Back hit target spans the full content width.
   const backBtn = (
-    <button type="button" aria-label="Back" onClick={() => (history.length > 1 ? nav(-1) : nav("/"))} className="-ml-2 hidden w-fit items-center self-start rounded-lg px-1 py-tight text-body text-primary transition-opacity active:opacity-40 lg:inline-flex"><ChevronLeftIcon className="size-5" />Back</button>
+    <button type="button" aria-label="Back" onClick={() => (history.length > 1 ? nav(-1) : nav("/"))} className="-ml-2 hidden w-fit items-center self-start rounded-md px-1 py-tight text-body text-primary transition-opacity active:opacity-40 lg:inline-flex"><ChevronLeftIcon className="size-5" />Back</button>
   );
   // data-flush zeros Shell pt (phone scoreboard under the bar). Desktop Back needs lg:pt-stack (Player / Fancy crumbs pattern).
   return (
@@ -284,7 +284,7 @@ export function TrendsPage() {
         <GridFilterBar {...{ stat, line, setQ }} games={n} hit={q.hit || "0.6"} items={STAT_OPTIONS} />
       </>}
       {!sel ? <EmptyState title="No fixtures to trend" body="No upcoming matches with known teams right now." /> : (
-        <div className="flex flex-col gap-snug"><h2 className="text-title font-emphasis">{sel.a} v {sel.b}</h2>
+        <div className="flex flex-col gap-snug"><h2 className="text-body font-label">{sel.a} v {sel.b}</h2>
           {grids.data ? <TrendCards grids={grids.data} line={line} minHit={Number(q.hit || 0.6)} stat={stat} /> : <ListSkeleton rows={4} />}
           <Muted>Players whose last {n} {fmt} games for their team cleared {(STATS as any)[stat].label.toLowerCase()} over {line}. Games he did not feature in are excluded.</Muted></div>)}
     </div>

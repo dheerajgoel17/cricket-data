@@ -49,6 +49,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { setTitle, syncMeta } from "@/lib/title";
 import { cn } from "@/lib/utils";
+import { EASE } from "@/lib/motion";
 
 const BOOK_DEMO = [
   { source: "book_a", over: 1.9, under: 1.95 },
@@ -909,7 +910,7 @@ export function DesignSystemPage() {
             initial={{ opacity: 0, y: reduce ? 0 : 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.2, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: reduce ? 0 : 0.2, ease: EASE }}
             className="min-w-0 pb-section"
           >
             {notFound ? (

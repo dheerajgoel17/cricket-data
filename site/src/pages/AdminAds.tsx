@@ -58,7 +58,7 @@ export function AdminAdsPage() {
   if (!user) {
     return (
       <div className="flex flex-col gap-group">
-        <h1 className="text-title font-emphasis tracking-tight">Ads admin</h1>
+        <h1 className="text-display font-emphasis tracking-tight">Ads admin</h1>
         <EmptyState title="Sign in required" body="Sign in with an ads admin account to manage manual creatives." />
         <Button type="button" disabled={loading} className="h-control w-fit rounded-full" onClick={openSignIn}>Sign in</Button>
       </div>
@@ -68,7 +68,7 @@ export function AdminAdsPage() {
   if (!adminQ.data) {
     return (
       <div className="flex flex-col gap-group">
-        <h1 className="text-title font-emphasis tracking-tight">Ads admin</h1>
+        <h1 className="text-display font-emphasis tracking-tight">Ads admin</h1>
         <EmptyState title="Not an ads admin" body="Ask an existing admin to add your account email, or bootstrap the first row in Supabase (see OPERATIONS)." />
         <Button asChild variant="secondary" className="w-fit rounded-full"><Link to="/">Home</Link></Button>
       </div>
@@ -79,7 +79,7 @@ export function AdminAdsPage() {
     <div className="flex flex-col gap-section">
       <header className="flex flex-wrap items-end justify-between gap-snug">
         <div>
-          <h1 className="text-title font-emphasis tracking-tight">Ads admin</h1>
+          <h1 className="text-display font-emphasis tracking-tight">Ads admin</h1>
           <p className="text-footnote text-muted-foreground">Manual creatives override AdSense. Empty slots stay hidden.</p>
         </div>
         <div className="flex gap-tight">
@@ -176,7 +176,7 @@ function PlacementsPanel({ rows, loading, onChange }: { rows: ManualPlacement[];
           <>
         <label className="grid gap-hair text-callout">
           Slot
-          <select className="h-control rounded-lg border border-input bg-background px-snug" value={slotId} onChange={(e) => setSlotId(e.target.value as AdSlotId)}>
+          <select className="h-control rounded-md border border-input bg-background px-snug" value={slotId} onChange={(e) => setSlotId(e.target.value as AdSlotId)}>
             {AD_SLOTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
           </select>
         </label>
