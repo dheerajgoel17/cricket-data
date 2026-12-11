@@ -350,7 +350,7 @@ def fixture_for_cluster(c, fixtures, tres):
 
 def detect_fmt(texts, has_draw, fixture_fmt, last_meeting_fmt):
     if fixture_fmt:
-        return {"T20": "T20", "T20I": "T20", "ODI": "ODI", "TEST": "MULTI", "Test": "MULTI", "FC": "MULTI"}.get(fixture_fmt,
+        return {"T20": "T20", "T20I": "T20", "ODI": "ODI", "List A": "ODI", "TEST": "MULTI", "Test": "MULTI", "FC": "MULTI"}.get(fixture_fmt,
                                                                                             "T20" if "20" in fixture_fmt else None), "fixtures"
     if has_draw:
         return "MULTI", "draw-market"
@@ -456,6 +456,15 @@ def canon_team_name(raw, ev, tres):
     return c
 
 
+def verified_player_team(pid, sides, match_date, gender):
+    """Verified fixture affiliation for an already-resolved player ID."""
+    # Official ILT20 season-five squad list and CREX match 14SG.
+    if (match_date == "2026-12-11" and gender == "male"
+            and pid in {"25f7b7d6", "3f1066d0"} and set(sides) == {"Sharjah Warriorz", "MI Emirates"}):
+        return "Sharjah Warriorz"
+    return None
+
+
 # ---------------------------------------------------------------- main
 def run():
     t0 = time.time()
@@ -540,6 +549,8 @@ def run():
             if pr:
                 r["player_id"], r["player_hist_name"], r["match_score"] = pr["player_id"], pr["name"], pr["score"]
                 scope_team = scope_team or pr["team"]
+                if mt in PLAYER_STAT_MKTS:
+                    scope_team = verified_player_team(pr["player_id"], cand, mdate, c["gender"]) or scope_team
                 r["sel_id"] = pr["player_id"]
             else:
                 r["sel_id"] = "raw:" + norm_team(r["player"] or "")[0]
