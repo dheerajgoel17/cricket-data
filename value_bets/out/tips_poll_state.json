@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-11T15:23:21.441481+00:00",
-      "id": "x:2131393965685620899",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-11T14:21:35Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2131393965685620899"
-      },
-      "last_try_at": "2026-12-11T15:31:58.588770+00:00",
-      "photo_url": "",
-      "text": "MI Emirates Total Sixes\n\nOver 7.5 \u2705\ufe0f\n\n#ILT20 #SWvMIE",
-      "tipster_key": "tc_edge",
-      "tries": 3,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
