@@ -95,6 +95,17 @@ describe("useHotRows", () => {
     expect(env.store.requested).toEqual([]);
     expect(env.plans).toEqual([]);
   });
+  it("with published history, does not load player files for lines the history skipped (beyond the few soonest unseen)", async () => {
+    const known = env.doc.lines[0];
+    env.doc.lines = env.doc.lines.slice(0, 30); // 30 priced lines: one has a record, 29 are unknown to the history
+    env.seed = { v: 1, build: "test-build", generated_at_utc: "test", rows: {
+      [lineKey(known)]: { idx: 0, line: known.line, l10: { played: 8, hits: 5 }, last: [], max: 30, opp: "Pakistan", venue: "" },
+    } };
+    const { result } = run();
+    await flush(); landAll(); await settle();
+    expect(env.plans.length).toBeLessThanOrEqual(12); // never the 29 unseen lines
+    expect(result.current.data?.some((r) => r.pid === "id0")).toBe(true);
+  });
   it("asks for the player files the selected day's lines need, the first file alone and then several at once", async () => {
     const { result } = run(0);
     await flush();
