@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-13 02:00 IST
+# Cricket value bets - 2026-12-13 03:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 39 prices
 - **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 520 prices
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
-- **feedl**: ok, 545 prices, 23 events
+- **smarkets**: ok, 542 prices
+- **feedl**: ok, 598 prices, 20 events
 - **feedk**: ok, 248 prices, 7 events
-- **feede**: ok, 524 prices, 17 events
-- **feedf**: ok, 474 prices, 10 events
-- **feedj**: ok, 626 prices, 10 events
-- **feedi**: ok, 1647 prices, 63 events
+- **feede**: ok, 556 prices, 18 events
+- **feedf**: ok, 530 prices, 11 events
+- **feedj**: ok, 530 prices, 7 events
+- **feedi**: ok, 1747 prices, 62 events
 
-Matches starting in next 168h: **53**, markets priced: **378**, value bets: **12** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **50**, markets priced: **396**, value bets: **12** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -45,9 +45,6 @@ Matches starting in next 168h: **53**, markets priced: **378**, value bets: **12
 - **India vs Sri Lanka / G9182 batter_fours / Dasun Shanaka under 1.5** - why: Model 59% vs market 47% for under 1.5 fours; form 1.8 fours/inn recency-weighted ODI (n_eff 11.1; last 5: 2, 0, 6, 3, 0), bats in 83% of games played; venue unknown/unmatched (venue terms neutral); vs India: 8 inns avg 2.2. Notes: 2 market source(s) for fair price; model 0.590 vs market 0.474; assumes bet void if player doesn't bat/bowl - check book rules
 - **Dubai Capitals vs MI Emirates / 1st innings - Ahmed, Rehan total / Rehan Ahmed under 17.5** - why: Model 64% vs market 50% for under 17.5 runs; form 18.8 runs/inn recency-weighted T20 (n_eff 41.8; last 5: 19, 92, 31, 29, 23), bats in 83% of games played; context adj: team H2H context -3%. Notes: 2 market source(s) for fair price; model 0.640 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 
-### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-13 04:00 IST West Indies W vs Pakistan W / 1st innings - Ali Siddiqi, Muneeba to score 50 / Muneeba Ali Siddiqi 50+ yes @ 9.00 (feedf_p): edge 31.7%, model 0.1438, market 0.1484
-
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Northern Strikers (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), SW Districts (male), Saurashtra U23 (male), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Victorian Royals (male), Vidarbha U23 (male), Western Province (W) (female), Western Province (Women) (female), Western Province (female), Westside Falcons (male)
 
-Runtime 212.1s. Snapshot: `odds_20261212T203042Z.jsonl.gz`
+Runtime 199.3s. Snapshot: `odds_20261212T213036Z.jsonl.gz`
