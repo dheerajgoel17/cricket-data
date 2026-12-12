@@ -318,3 +318,14 @@ def test_reader_cannot_replace_explicit_player_performance_with_wickets(monkeypa
     )
     assert (rows[0]["pick"]["stat"], rows[0]["pick"]["line"]) == ("points", 23.5)
     assert seen == [None]
+
+
+def test_low_stake_followup_does_not_make_an_extra_tip():
+    from value_bets.tips_poll import _read_rows
+
+    tipster = {"tipster_key": "example"}
+    kwargs = {"source": "telegram", "parent_id": "tg:c:1", "posted_at": "2026-12-12T00:00:00Z"}
+    text = "ADKR total fours under 11.5 @ 1.96\nTaking low here also"
+    (row,) = _read_rows(tipster, ext_id="tg:c:2", text=text, **kwargs)
+    assert (row["units"], row["pick"]["line"], row["pick"]["odds"]) == (0.5, 11.5, 1.96)
+    assert _read_rows(tipster, ext_id="tg:c:3", text="Take 11.5 low", **kwargs) == []

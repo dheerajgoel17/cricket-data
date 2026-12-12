@@ -323,3 +323,18 @@ test("both opening overs are one explicit market, separate from innings and matc
   assert.equal(parseTipText("First over runs in both innings under 15.5 @ 1.90").side, "under");
   assert.notEqual(parseTipText("1st over runs under 9.5 @ 1.90")?.market, p.market);
 });
+
+test("low only sizes an actual stake instruction", () => {
+  const base = "ADKR total fours under 11.5";
+  for (const note of [" low", " low stake", "\nTake 11.5 low", "\nTaking low here also", "\nLow stake"]) {
+    const p = parseTipText(base + note);
+    assert.deepEqual([p.units, p.market, p.line], [0.5, "team_total_fours", 11.5]);
+  }
+  for (const note of ["\nLow score", "\nLow-scoring pitch", "\nThe game has low stakes", "\nTheir scoring is low"]) {
+    assert.equal(parseTipText(base + note).units, 1);
+  }
+  assert.equal(parseTipText(base + " 1.5 units\nLow stake").units, 1.5);
+  assert.equal(parseTipText(base + " 1.5u @ 1.96\nLow stake").units, 1.5);
+  assert.equal(parseTipText(base + " Two units\nTake 11.5 low").units, 2);
+  for (const advice of ["Take 11.5 low", "Taking low here also", "Low stake"]) assert.equal(parseTipText(advice), null);
+});

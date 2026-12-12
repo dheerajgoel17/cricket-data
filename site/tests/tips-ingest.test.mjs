@@ -295,3 +295,23 @@ test("estimated exit uses the appropriate side and only fresh quotes at or befor
   assert.equal(estimateExit(parent, at, [q("43", 2.31, 2.34)]), null);
   assert.equal(estimateExit(parent, at, [...rows, q("40", 2.34, 2.36)]), null);
 });
+
+test("text ingestion keeps an existing tip at half units without adding an advice card", async () => {
+  const original = global.fetch;
+  const rows = [];
+  global.fetch = async (url, options = {}) => {
+    if (options.method === "POST" && String(url).includes("/tips?")) rows.push(...JSON.parse(options.body));
+    return { ok: true, json: async () => [], text: async () => "" };
+  };
+  try {
+    const shared = { source: "telegram", tipster_key: "example", posted_at: "2026-12-12T00:00:00Z" };
+    const result = await ingestTips([
+      { ...shared, id: "tg:c:1", text: "ADKR total fours under 11.5 @ 1.96\nTaking low here also" },
+      { ...shared, id: "tg:c:2", parent_id: "tg:c:1", text: "Take 11.5 low" },
+    ], { base: "https://example.invalid", key: "k" });
+    assert.equal(result.status, 200);
+    assert.deepEqual(rows.map((row) => [row.id, row.units, row.line, row.odds]), [["tg:c:1", 0.5, 11.5, 1.96]]);
+  } finally {
+    global.fetch = original;
+  }
+});
