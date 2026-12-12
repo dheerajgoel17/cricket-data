@@ -412,12 +412,19 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
     side = agreed_side(a, b) if state == "accept" else ""
     for row in rows:
         pick = row.get("pick") or {}
-        if side and pick.get("kind") == "fancy" and pick.get("team") and fixtures and not _names_a_side(pick["team"], fixtures):
+        team = str(pick.get("team") or "").strip()
+        if side and pick.get("kind") == "fancy" and team and not explicit_team_market(team, text) and fixtures and not _names_a_side(team, fixtures):
             _STATE.setdefault("renamed", []).append({"id": row["id"], "wrote": pick["team"], "side": side})
             pick["team"] = side  # the post's nickname becomes the fixture's own spelling, so settlement matches it
         if row.get("pick") and row["pick"].get("kind") in ("prop", "fancy"):
             entries.append(_entry(row["id"], row["pick"], str(row.get("text") or "")))
     return rows
+
+
+def explicit_team_market(team: str, text: str) -> bool:
+    """A fully named side in an explicit market is not an alias to invent."""
+    return bool(team and " " in team and re.search(
+        rf"(?im)^\s*{re.escape(team)}\s+(?:(?:team\s+)?total\s+(?:runs|fours|sixes)|\d{{1,2}}\s+overs?\b)", text))
 
 
 def _names_a_side(team: str, fixtures: list[dict]) -> bool:
