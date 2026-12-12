@@ -1,4 +1,23 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-12T10:59:16.881585+00:00",
+      "id": "tg:-1002046338074:4272",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-12T10:28:55+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-12T11:07:24.559820+00:00",
+      "photo_url": "",
+      "text": "Melbourne over 147 backed with 5 points",
+      "tipster_key": "the_boss",
+      "tries": 3,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -118,7 +137,7 @@
   },
   "x": {
     "CricketRahul7": 2131647938149703783,
-    "Cricket___07": 2131693277468561569,
+    "Cricket___07": 2131706307996684410,
     "TheCricEdge0": 2129069382437667051,
     "TradeCric": 2131624589465972756,
     "iamenaam": 2131683176292418021,
