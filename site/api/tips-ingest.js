@@ -65,7 +65,35 @@ async function quotedParent(db, update) {
   return rows[0]?.id || "";
 }
 
-async function closeUnpriced(db, update) {
+/** A graph quote is an estimate, not a fill. Never read a post-exit or wrong-side price. */
+export function estimateExit(parent, at, rows) {
+  if (!["match_draw", "match_winner"].includes(parent.market) || !["lay", "back"].includes(parent.action)
+      || !Number.isFinite(parent.odds) || parent.odds <= 1 || !Number.isFinite(parent.units) || parent.units <= 0) return null;
+  const end = Date.parse(at);
+  if (!Number.isFinite(end)) return null;
+  const fold = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const pair = [fold(parent.match_a), fold(parent.match_b)].sort().join("|");
+  const target = fold(parent.team);
+  const offers = [];
+  for (const r of Array.isArray(rows) ? rows : []) {
+    const time = Date.parse(r.at), home = fold(r.home), away = fold(r.away);
+    if (!Number.isFinite(time) || time > end || time < end - 45_000 || !home || !away ||
+        [home, away].sort().join("|") !== pair || !Array.isArray(r.match3) || r.match3.length !== 3) continue;
+    const id = parent.market === "match_draw" ? "draw" : target === home ? "home" : target === away ? "away" : "";
+    const lanes = r.match3.filter((lane) => lane?.id === id);
+    if (lanes.length !== 1) continue;
+    const bid = Number(lanes[0].back), ask = Number(lanes[0].lay);
+    if (!Number.isFinite(bid) || !Number.isFinite(ask) || !(bid > 1 && ask >= bid)) continue;
+    const odds = parent.action === "lay" ? bid : ask;
+    const pnl = parent.action === "lay" ? parent.units / (parent.odds - 1) * (1 - parent.odds / odds)
+      : parent.units * (parent.odds / odds - 1);
+    offers.push({ odds, pnl_u: Math.round(pnl * 10000) / 10000, at: r.at, time });
+  }
+  if (offers.some((o) => o.pnl_u < 0) && offers.some((o) => o.pnl_u > 0)) return null;
+  return offers.sort((a, b) => Math.abs(a.pnl_u) - Math.abs(b.pnl_u) || b.time - a.time)[0] || null;
+}
+
+async function closeUnpriced(db, update, readExitOdds) {
   const { id, parent_id, source, tipster_key, posted_at } = update;
   if (!id || !parent_id || id === parent_id || !tipster_key || !Number.isFinite(Date.parse(posted_at))) return false;
   if (source === "telegram") {
@@ -86,12 +114,25 @@ async function closeUnpriced(db, update) {
     && Number.isFinite(parent.result_value) && before > when;
   const sameExit = parent.status === "unsettled" && parent.result_value == null && parent.pnl_u == null && before === when;
   if (parent.status !== "open" && !wasMatchGrade && !sameExit) return false;
-  await upsertRows(db, "tips", [cashoutRow({ ...update, odds: null }, parent_id)], "id", "ignore-duplicates");
+  let estimate = null;
+  if (!sameExit && readExitOdds && parent.match_a && parent.match_b && Number.isFinite(Date.parse(parent.start_utc))
+      && extractOdds(parent.text || "") === parent.odds && ["match_draw", "match_winner"].includes(parent.market)) {
+    try {
+      const rows = await readExitOdds({ a: parent.match_a, b: parent.match_b, start: parent.start_utc, exit_at: posted_at });
+      estimate = estimateExit(parent, posted_at, rows);
+    } catch { /* no graph quote still leaves a valid, unpriced exit */ }
+  }
+  const evidence = estimate
+    ? { ...update, odds: estimate.odds, text: `${update.text.slice(0, 3400)}\n[Estimated exit price from Fancy.cash odds history, ${estimate.at}]` }
+    : { ...update, odds: null };
+  await upsertRows(db, "tips", [cashoutRow(evidence, parent_id)], "id", "ignore-duplicates");
   if (sameExit) return true;
+  const pnl = estimate?.pnl_u ?? null;
+  const status = pnl == null ? "unsettled" : pnl > 0 ? "won" : pnl < 0 ? "lost" : "push";
   const guard = new URLSearchParams({ status: `eq.${parent.status}` });
   if (parent.updated_at) guard.set("updated_at", `eq.${parent.updated_at}`);
   const changed = await fetch(`${target}&${guard}`, { method: "PATCH", headers: { ...headers, Prefer: "return=representation" },
-    body: JSON.stringify({ status: "unsettled", pnl_u: null, result_value: null, settled_at: posted_at }) });
+    body: JSON.stringify({ status, pnl_u: pnl, result_value: null, settled_at: posted_at }) });
   if (!changed.ok) throw new Error(`apply unpriced exit HTTP ${changed.status}`);
   return (await changed.json()).length === 1;
 }
@@ -171,7 +212,7 @@ function one(raw) {
   return normalizeIngestTip(raw, parsed);
 }
 
-export async function ingestTips(items, db = sb()) {
+export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
   if (!db) return { error: "tips ingest is off", status: 503 };
   const list = Array.isArray(items) ? items : items ? [items] : [];
   if (!list.length) return { error: "body must be a tip or { tips: [] }", status: 400 };
@@ -258,7 +299,7 @@ export async function ingestTips(items, db = sb()) {
     }
   }
   for (const update of unpricedExits.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
-    if (await closeUnpriced(db, update)) accepted.push(update.id);
+    if (await closeUnpriced(db, update, readExitOdds)) accepted.push(update.id);
     else skipped.push({ id: update.id, intent: "unresolved_unpriced_exit" });
   }
   const unresolved = [];
@@ -280,7 +321,7 @@ export async function ingestTips(items, db = sb()) {
   return { ok: true, accepted, rejected, skipped, status: 200 };
 }
 
-export default async function handler(req, res) {
+export default async function handler(req, res, options) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return fail(res, 405, "POST only");
   const want = (process.env.TIPS_INGEST_TOKEN || "").trim();
@@ -293,7 +334,7 @@ export default async function handler(req, res) {
   }
   const items = Array.isArray(body?.tips) ? body.tips : Array.isArray(body) ? body : body;
   try {
-    const out = await ingestTips(items);
+    const out = await ingestTips(items, undefined, options);
     if (out.error) return res.status(out.status || 400).json({ error: out.error, rejected: out.rejected, skipped: out.skipped });
     return res.status(200).json({ ok: true, accepted: out.accepted, rejected: out.rejected, skipped: out.skipped });
   } catch (e) {

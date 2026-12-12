@@ -40,6 +40,7 @@ export type TipRow = {
   match_key?: string;
   exit_of?: string;
   exit_odds?: number | null;
+  exit_price_estimated?: boolean;
   exit_how?: "exit" | "green";
 };
 

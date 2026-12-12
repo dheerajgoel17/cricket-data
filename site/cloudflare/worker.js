@@ -51,7 +51,7 @@ async function readBody(request, maxBytes) {
   return { text };
 }
 
-async function runHandler(handler, request) {
+async function runHandler(handler, request, options) {
   const headers = new Headers();
   let status = 200;
   let body;
@@ -73,7 +73,7 @@ async function runHandler(handler, request) {
     status(code) { status = code; return res; },
     json(value) { body = value; return res; },
   };
-  await handler(req, res);
+  await handler(req, res, options);
   return Response.json(body, { status, headers });
 }
 
@@ -235,6 +235,9 @@ export default {
       // ?a=&b=&start=; the match's saved prices as chart series (cached 15 s by its own header)
       if (path === "/api/market") return runHandler(marketHandler(async (q) => (await marketStore(env, `?${new URLSearchParams(q)}`)).json()), request);
       if (ttl.has(path)) return snapshot(path, request, env, ctx);
+      if (path === "/api/tips-ingest") return runHandler(tipsIngest, request, {
+        readExitOdds: async (q) => (await marketStore(env, `?${new URLSearchParams(q)}`)).json(),
+      });
       const handler = routes.get(path);
       return handler ? runHandler(handler, request) : Response.json({ error: "Not found" }, { status: 404 });
     }

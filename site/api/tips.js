@@ -110,7 +110,9 @@ export async function loadTips(query = {}, client = db()) {
     }
     if (!parent || parent.result_value !== null || Date.parse(parent.settled_at) !== Date.parse(u.posted_at) ||
        !Number.isFinite(parent.pnl_u) || !(u.odds >= 1.01)) continue;
-    closedBy.set(parent.id, { exit_odds: u.odds, exit_how: /green/i.test(u.text || "") ? "green" : "exit" });
+    const estimated = /\[Estimated exit price from (?:Fancy\.cash odds history|owner-provided odds history),/.test(u.text || "");
+    closedBy.set(parent.id, { exit_odds: u.odds, exit_how: /green/i.test(u.text || "") ? "green" : "exit",
+      ...(estimated ? { exit_price_estimated: true } : {}) });
   }
   const tips = dedupeTips(rawTips).slice(0, limit).map((row) => ({ ...withFace(row), ...closedBy.get(row.id) }));
 

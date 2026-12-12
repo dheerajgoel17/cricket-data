@@ -41,6 +41,7 @@ export type TipRow = {
   /** Set on the entry for an exit or green-up (the pick it closed), and on the closed pick (the price it closed at). */
   exit_of?: string;
   exit_odds?: number | null;
+  exit_price_estimated?: boolean;
   exit_how?: "exit" | "green";
 };
 

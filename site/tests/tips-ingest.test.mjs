@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { keyOk, ingestTips } from "../api/tips-ingest.js";
+import { keyOk, ingestTips, estimateExit } from "../api/tips-ingest.js";
 
 test("keyOk is length-safe", () => {
   assert.equal(keyOk("abc", "abc"), true);
@@ -281,4 +281,17 @@ test("a direct unpriced exit closes the original without a fictional P&L", async
   } finally {
     global.fetch = original;
   }
+});
+
+
+test("estimated exit uses the appropriate side and only fresh quotes at or before the message", () => {
+  const parent = { action: "lay", market: "match_draw", odds: 2.32, units: 1, match_a: "South Africa Women", match_b: "India Women" };
+  const q = (at, back, lay) => ({ at: "2026-12-09T09:58:" + at + "Z", home: parent.match_a, away: parent.match_b,
+    match3: [{ id: "home", back: 8, lay: 8.2 }, { id: "draw", back, lay }, { id: "away", back: 2.4, lay: 2.42 }] });
+  const rows = [q("37", 2.10, 2.12), q("36", 2.14, 2.18), q("43", 2.31, 2.34)];
+  const at = "2026-12-09T09:58:42Z";
+  assert.deepEqual([estimateExit(parent, at, rows).odds, estimateExit(parent, at, rows).pnl_u], [2.14, -0.0637]);
+  assert.equal(estimateExit({ ...parent, action: "back" }, at, rows).odds, 2.18);
+  assert.equal(estimateExit(parent, at, [q("43", 2.31, 2.34)]), null);
+  assert.equal(estimateExit(parent, at, [...rows, q("40", 2.34, 2.36)]), null);
 });
