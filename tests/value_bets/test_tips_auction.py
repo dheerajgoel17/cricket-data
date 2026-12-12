@@ -30,3 +30,18 @@ def test_sales_unsold_pending_equality_and_identity():
     assert settle_auction_bid(bid, **{**row, "state": "unsold", "final": False}) is None
     assert settle_auction_bid(bid, **{**row, "season": 2026}, sold_inr=54_000_000) is None
     assert settle_auction_bid(bid, **{**row, "player": "Other Batter"}, sold_inr=54_000_000) is None
+
+
+def test_2026_ravindra_first_pass_unsold_then_sold_cannot_settle_2027():
+    # KKR confirmed the final ₹2 crore purchase; the first pass was not final.
+    # https://www.kkr.in/news/kkr-go-big-at-ipl-2026-auction-blend-global-firepower-with-indian-promise
+    scenario = CARD.replace("Sample Batter", "Rachin Ravindra").replace("Odds: 1.90", "")
+    current = parse_auction_bid(scenario)
+    past = parse_auction_bid(scenario.replace("IPL 2027", "IPL 2026"))
+    assert current is not None and past is not None
+    display = {"season": 2026, "player": "Rachin Ravindra"}
+    assert settle_auction_bid(past, **display, final=False, state="unsold") is None
+    assert settle_auction_bid(past, **display, final=False, state="sold", sold_inr=20_000_000) is None
+    assert settle_auction_bid(past, **display, final=True, state="sold", sold_inr=20_000_000) == "won"
+    assert settle_auction_bid(current, **display, final=True, state="sold", sold_inr=20_000_000) is None
+    assert current.odds is None
