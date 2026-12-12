@@ -34,6 +34,8 @@ export function tipTitle(t) {
   if (t.kind === "prop") return upper(`${t.player_name || "Player"} ${end}${t.stat ? ` ${STAT[t.stat] || t.stat}` : ""}`);
   if (t.kind !== "fancy") return null;
   const market = String(t.market || "");
+  const auction = /^ipl_auction_(20\d{2})_winning_bid$/.exec(market);
+  if (auction) return `${t.player_name || "Player"} · IPL ${auction[1]} winning bid ${t.side} ${auctionINR(t.line)}`;
   const lay = t.action === "lay";
   if (market === "match_winner_super_over") return `${t.team || "Team"} to ${lay ? "lose" : "win"} (incl. Super Over)`;
   if (market === "match_winner") return `${t.team || "Team"} to ${lay ? "lose" : "win"}`;
@@ -49,6 +51,17 @@ export function tipTitle(t) {
   const session = /^overs_(\d+)(?:_bf)?$/.exec(market);
   if (session) return upper(`${team} ${inn}${session[1]} over runs ${end}`);
   return upper(`${t.team || market || "Total"} ${end}`);
+}
+
+const auctionINR = (value) => {
+  if (!Number.isSafeInteger(value)) return "–";
+  const [unit, factor] = value >= 10_000_000 ? ["crore", 10_000_000] : ["lakh", 100_000];
+  return `₹${String(value / factor)} ${unit}`;
+};
+
+export function tipResult(tip) {
+  if (tip?.result_value == null) return "–";
+  return /^ipl_auction_20\d{2}_winning_bid$/.test(tip.market || "") ? auctionINR(tip.result_value) : String(tip.result_value);
 }
 
 const NOISE = /\s*(?:\bbet\s+)?available\s+at\b.*$/i;

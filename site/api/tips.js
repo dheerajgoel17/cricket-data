@@ -32,6 +32,10 @@ function isoOrNull(v) {
 
 function isTip(row) {
   if (row?.kind === "parlay") return row.status !== "unparseable";
+  const season = /^ipl_auction_(20\d{2})_winning_bid$/.exec(String(row?.market || ""))?.[1];
+  if (season) return row.kind === "fancy" && row.match_key === `IPL ${season} Player Auction` &&
+    row.player_name && ["over", "under"].includes(row.side) && Number.isSafeInteger(row.line) &&
+    row.line > 0 && row.status !== "unparseable";
   return ["prop", "fancy"].includes(row?.kind) && ["over", "under"].includes(row.side)
     && Number.isFinite(row.line) && row.status !== "unparseable" && classifyTipIntent(row.text, row) === "tip";
 }

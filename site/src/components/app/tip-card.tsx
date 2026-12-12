@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { tipExitNote, tipPosted, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
+import { tipExitNote, tipPosted, tipResult, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SourceMark } from "@/components/app/source-mark";
 import { Badge } from "@/components/ui/badge";
@@ -148,7 +148,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
     : decided ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, stamp: pnl > 0 ? "Hit" : "Miss" }
     : tip.status === "open" ? { tone: "bg-amber/15 text-amber", label: "Open", stamp: "" }
     : { tone: "bg-secondary text-muted-foreground", label: STATUS[tip.status] || tip.status, stamp: "" };
-  const lines: [string, string][] = [["Type", tipType(tip)], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled && tip.result_value != null ? String(tip.result_value) : "–"]];
+  const lines: [string, string][] = [["Type", tipType(tip)], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled ? tipResult(tip) : "–"]];
   const body = (
     <div className={cn("relative flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline transition-colors", linked && "group-hover:bg-surface-raised")}>
       <header className="flex items-center gap-snug px-inset pt-inset">

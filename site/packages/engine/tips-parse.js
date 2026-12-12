@@ -196,6 +196,7 @@ function dayTotal(lines) {
 }
 
 export function parseTipText(text) {
+  if (/\bplayer\s+auction\s+winning\s+bid\b/i.test(String(text || ""))) return null; // auction is never a cricket match prop
   if (CONDITIONAL_ENTRY.test(String(text || ""))) return null;
   const raw = String(text || "").replace(/\s+/g, " ").trim().replace(/^[^A-Za-z0-9]+/, ""); // marker emoji would defeat anchored patterns
   if (!raw) return null;

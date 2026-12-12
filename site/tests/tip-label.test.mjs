@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { tipExitNote, tipPosted, tipStake, tipTitle, tipType } from "../packages/engine/tip-label.js";
+import { tipExitNote, tipPosted, tipResult, tipStake, tipTitle, tipType } from "../packages/engine/tip-label.js";
 
 test("a team's fours line says what it counts and which innings", () => {
   assert.equal(tipTitle({ kind: "fancy", market: "team_total_fours", team: "PAK A", side: "under", line: 19.5 }), "PAK A fours under 19.5");
@@ -52,4 +52,13 @@ test("a lay reads as what it bets on, and an exit names the pick it closed", () 
   assert.equal(tipExitNote({ exit_odds: 1.37, exit_how: "exit" }), "exited at 1.37");
   assert.equal(tipExitNote({ exit_odds: 1.43, exit_how: "green" }), "greened up at 1.43");
   assert.equal(tipExitNote({}), "");
+});
+
+test("IPL auction bids display a season and rupees, never cricket runs", () => {
+  const tip = { kind: "fancy", market: "ipl_auction_2027_winning_bid", player_name: "Rachin Ravindra",
+    side: "under", line: 55_000_000, result_value: 12_000_000 };
+  assert.equal(tipTitle(tip), "Rachin Ravindra · IPL 2027 winning bid under ₹5.5 crore");
+  assert.equal(tipResult(tip), "₹1.2 crore");
+  assert.equal(tipResult({ ...tip, result_value: null }), "–");
+  assert.equal(tipResult({ kind: "prop", result_value: 50 }), "50");
 });

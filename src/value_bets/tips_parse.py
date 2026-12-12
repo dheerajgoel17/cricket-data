@@ -437,7 +437,9 @@ def tip_market_text(text: str, tipster_key: str) -> str:
 
 
 def parse_tip_text(text: str) -> dict[str, Any] | None:
-    if is_conditional_entry(text):
+    from .tips_auction import is_auction_bid
+
+    if is_auction_bid(text or "") or is_conditional_entry(text):
         return None
     text = re.sub(r"\bforus\b", "fours", text or "", flags=re.I)  # a channel's usual typo ("Total forus under 25.5")
     raw = re.sub(r"\s+", " ", (text or "").strip())
