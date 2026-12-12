@@ -302,6 +302,22 @@ def test_a_post_held_for_any_other_reason_is_still_dropped(monkeypatch):
     assert tips_poll._last_resort(_TC, {**hold, "why": "rules read entry, the models read chatter"})
 
 
+def test_half_stake_follow_up_is_not_a_second_pick(monkeypatch):
+    from value_bets import tips_poll
+
+    def unexpected_reader(*args, **kwargs):
+        raise AssertionError("Follow-up stake must bypass the model")
+
+    monkeypatch.setattr(tips_poll.tips_read, "vet", unexpected_reader)
+    note = "Don’t stake high\nPlay with lesss here"
+    owner = {"tipster_key": "sample"}
+    common = {"source": "telegram", "posted_at": "2026-12-11T08:53:59Z"}
+    follow = tips_poll._announced_rows(owner, ext_id="tg:c:2", text=note, parent_id="tg:c:1", **common)
+    assert len(follow) == 1 and "pick" not in follow[0] and follow[0]["parent_id"] == "tg:c:1"
+    assert tips_poll._announced_rows(owner, ext_id="tg:c:2", text=note, **common) == []
+    assert not tips_poll.tips_parse.is_half_stake_reply("India A sixes under 5.5\nStake less")
+
+
 def test_reader_cannot_replace_explicit_player_performance_with_wickets(monkeypatch):
     from value_bets import tips_poll
 

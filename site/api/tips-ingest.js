@@ -3,7 +3,7 @@
 // Batches tipster + tip upserts (one request each) so Cloudflare Worker subrequest limits are not blown on backfills.
 import { timingSafeEqual } from "node:crypto";
 import { cashoutOdds, extractOdds, isPositionUpdate, parseTipText, profitShift } from "@cricket/engine/tips-parse.js";
-import { normalizeIngestTip } from "@cricket/engine/tips.js";
+import { normalizeIngestTip, tipPnlU } from "@cricket/engine/tips.js";
 
 const UA = "cricket-props-hub-tips-ingest/0.1 (server)";
 
@@ -63,6 +63,48 @@ async function quotedParent(db, update) {
   const rows = (await r.json()).filter((row) => row.market === (quoted.market || "") && row.side === quoted.side && row.line === quoted.line && row.odds === quoted.odds
     && (row.action || "back") === (quoted.action || "back") && fold(row.team) === fold(quoted.team) && fold(row.player_name) === fold(quoted.player_name));
   return rows[0]?.id || "";
+}
+
+function halfStakeReply(text) {
+  const lines = text.split("\n").map((s) => s.toLowerCase().replaceAll("’", "'").replace(/[^a-z0-9' ]+/g, "").trim().replace(/\s+/g, " ")).filter(Boolean);
+  const less = /^(?:stake less+|(?:play|take|go) with less+(?: (?:stake|here))?|(?:play|take) (?:with )?half stake|half stake)(?: here)?$/;
+  const caution = /^(?:don'?t|do not) stake high(?: here)?$/;
+  return lines.some((s) => less.test(s)) && lines.every((s) => less.test(s) || caution.test(s));
+}
+
+async function reviseStake(db, update) {
+  const { id, parent_id, source, tipster_key, posted_at } = update;
+  const at = Date.parse(posted_at);
+  if (!id || !parent_id || id === parent_id || !tipster_key || !Number.isFinite(at)) return false;
+  if (source === "telegram") {
+    const a = /^tg:([^:]+):\d+$/.exec(id), b = /^tg:([^:]+):\d+$/.exec(parent_id);
+    if (!a || !b || a[1].toLowerCase() !== b[1].toLowerCase()) return false;
+  } else if (source !== "twitter" || !/^x:\d+$/.test(id) || !/^x:\d+$/.test(parent_id)) return false;
+  const q = new URLSearchParams({ id: `eq.${parent_id}`, tipster_key: `eq.${tipster_key}`,
+    source: `eq.${source}`, parent_id: "is.null", kind: "in.(prop,fancy)" });
+  const headers = { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": "application/json" };
+  const target = `${db.base}/rest/v1/tips?${q}`;
+  const r = await fetch(`${target}&select=*&limit=1`, { headers });
+  if (!r.ok) throw new Error(`read stake parent HTTP ${r.status}`);
+  const [parent] = await r.json();
+  if (!parent || !["prop", "fancy"].includes(parent.kind) || parent.parent_id) return false;
+  const delay = at - Date.parse(parent.posted_at);
+  const settled = ["won", "lost", "push", "void"].includes(parent.status);
+  if (!(delay > 0 && delay <= 180_000) || !(Number(parent.units) >= 0.5) ||
+      (parent.status !== "open" && (!settled || !(Date.parse(parent.settled_at) >= at))) ||
+      (settled && parent.status !== "void" && !Number.isFinite(parent.result_value))) return false; // don't change a cash-out
+  if (Number(parent.units) > 0.5) {
+    const patch = { units: 0.5, ...(parent.action === "lay" ? { liability_u: 0.5 } : {}), updated_at: new Date().toISOString() };
+    if (settled) patch.pnl_u = tipPnlU(parent.status, parent.odds, { action: parent.action, units: patch.units });
+    const guard = new URLSearchParams({ units: `eq.${parent.units}`, status: `eq.${parent.status}` });
+    if (parent.updated_at) guard.set("updated_at", `eq.${parent.updated_at}`);
+    const changed = await fetch(`${target}&${guard}`, { method: "PATCH", headers: { ...headers, Prefer: "return=representation" },
+      body: JSON.stringify(patch) });
+    if (!changed.ok) throw new Error(`apply stake correction HTTP ${changed.status}`);
+    if ((await changed.json()).length !== 1) return false;
+  }
+  await upsertRows(db, "tips", [cashoutRow({ ...update, odds: null }, parent_id)], "id", "ignore-duplicates");
+  return true;
 }
 
 async function closeTip(db, update) {
@@ -152,10 +194,16 @@ export async function ingestTips(items, db = sb()) {
   const tips = [];
   const cashouts = [];
   const shifts = [];
+  const stakeReplies = [];
   const now = new Date().toISOString();
 
   for (const raw of list) {
     const text = String(raw?.text || "").slice(0, 4000);
+    if (halfStakeReply(text)) {
+      const { id, parent_id, source, tipster_key, posted_at } = raw;
+      stakeReplies.push({ id, parent_id, source, tipster_key, posted_at, text, url: String(raw.url || "").slice(0, 1000) });
+      continue;
+    }
     if (profitShift(text)) {
       shifts.push({ id: raw.id, source: raw.source, tipster_key: raw.tipster_key, tipster_name: raw.tipster_name,
         posted_at: raw.posted_at, parent_id: raw.parent_id, text, url: String(raw.url || "").slice(0, 1000) });
@@ -215,6 +263,10 @@ export async function ingestTips(items, db = sb()) {
     for (let i = 0; i < group.length; i += TIP_BATCH) {
       await upsertRows(db, "tips", group.slice(i, i + TIP_BATCH), "id", "ignore-duplicates");
     }
+  }
+  for (const update of stakeReplies.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
+    if (await reviseStake(db, update)) accepted.push(update.id);
+    else skipped.push({ id: update.id, intent: "unresolved_stake_reply" });
   }
   const unresolved = [];
   for (const update of cashouts.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {

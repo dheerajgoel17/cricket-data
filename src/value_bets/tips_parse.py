@@ -165,6 +165,16 @@ def _tip_caption(text: str) -> str:
 _NEGATED_EXIT = re.compile(r"\b(?:no point|not worth|not going to|won'?t|don'?t|do not|never|will not)\s+(?:in\s+)?(?:green|cash|exit|hedge|book)", re.I)
 
 
+def is_half_stake_reply(text: str) -> bool:
+    """A pure lower-stake instruction, never a selection with its own stake note."""
+    clean = [re.sub(r"[^a-z0-9' ]+", "", line.casefold().replace("’", "'")).strip() for line in text.splitlines()]
+    lines = [" ".join(line.split()) for line in clean if line]
+    less = r"(?:stake less+|(?:play|take|go) with less+(?: (?:stake|here))?|(?:play|take) (?:with )?half stake|half stake)(?: here)?"
+    caution = r"(?:don'?t|do not) stake high(?: here)?"
+    return bool(lines and any(re.fullmatch(less, line) for line in lines)
+                and all(re.fullmatch(f"(?:{less}|{caution})", line) for line in lines))
+
+
 def is_position_update(text: str) -> bool:
     caption = _tip_caption(text)
     return not _PLANNED_EXIT.search(caption) and not _NEGATED_EXIT.search(caption) and bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _LIABILITY_OFF.search(caption))
