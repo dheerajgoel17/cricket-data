@@ -168,7 +168,8 @@ def _payload(
     """Build the announced pick or position update from a post."""
     if tips_parse.is_conditional_entry(text) or tips_parse.is_personal_slip(text) or (announced_pick is None and tips_parse.is_slip(text)):
         return None  # a resulted slip is a record; a bet slip is read bet by bet (`announced_bundle`), never as one junk pick
-    pick = announced_pick or tips_parse.parse_tip_text(text)
+    pick = announced_pick or tips_parse.parse_tip_text(
+        tips_parse.tip_market_text(text, str(tipster.get("tipster_key") or tipster.get("key") or "")))
     if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(text) and not tips_parse.is_profit_shift(text):
         from . import tips_ai
 
@@ -231,7 +232,9 @@ def _own_link(caption: str, handle: str) -> str:
 
 def _pick_key(row: dict) -> tuple:
     pick = row.get("pick") or {}
-    return (pick.get("market"), pick.get("side"), pick.get("line"), str(pick.get("team") or "").lower(), pick.get("player_name"), pick.get("stat"))
+    sides = tuple(sorted(str(pick.get(k) or "").casefold().strip() for k in ("match_a", "match_b")))
+    return (pick.get("market"), pick.get("side"), pick.get("line"), str(pick.get("team") or "").lower(),
+            pick.get("player_name"), pick.get("stat"), pick.get("inn") or 0, pick.get("action") or "back", sides)
 
 
 def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
@@ -251,10 +254,13 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
                 (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=pick.get("line_text") or text,
                                  announced_pick={k: v for k, v in pick.items() if k != "line_text"}, **kwargs))]
 
-    day = any(str((r.get("pick") or {}).get("market") or "").startswith("day_") for r in rows)  # the models have no day-total market: the parser's play stands
+    deterministic = any(
+        str((r.get("pick") or {}).get("market") or "").startswith("day_")
+        or (r.get("pick") or {}).get("market") == "match_total_boundary_free_overs" for r in rows
+    )  # a model cannot replace a specifically parsed count with a different market
     before = len(tips_read._STATE.get("held") or [])
     out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
-                        photo_url, fixtures, _recent_context, None if day else rebuild)
+                        photo_url, fixtures, _recent_context, None if deterministic else rebuild)
     held = tips_read._STATE.get("held") or []
     if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
         _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,
@@ -426,6 +432,11 @@ def _board_odds(rows: list[dict], text: str, photo_url: str) -> list[dict]:
 
 
 def _read_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", **kwargs) -> list[dict]:
+    if _is_update(text):
+        row = _payload(tipster, ext_id=ext_id, text=text, **kwargs)
+        return [row] if row else []
+    if tips_parse.is_outcome_caption(text):
+        return []  # do not turn attached/quoted lines into picks or trust the outcome as a grade
     if tips_parse.is_parlay_post(text):
         pick = tips_parse.parse_parlay(text, image=image)
         row = _payload(tipster, ext_id=ext_id, text=text, announced_pick=pick, **kwargs) if pick else None

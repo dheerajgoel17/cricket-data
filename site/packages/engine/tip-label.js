@@ -6,6 +6,7 @@ const TEAM_STAT = { team_total_runs: "runs", team_total_fours: "fours", team_tot
 const MATCH = {
   first_innings_top_score: "First innings highest batter score",
   match_total_boundaries: "Match boundaries",
+  match_total_boundary_free_overs: "Overs without a boundary",
   match_total_fours: "Match fours",
   match_total_sixes: "Match sixes",
   match_total_overs: "Overs bowled in the match",

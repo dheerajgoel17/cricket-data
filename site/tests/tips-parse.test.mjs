@@ -282,3 +282,27 @@ test("a performance line with the number before the side is a points pick", () =
   assert.equal(pick.side, "over");
   assert.equal(pick.line, 29.5);
 });
+
+test("boundary-free overs stay separate from boundary hits or total overs", () => {
+  const pick = parseTipText("PS vs MR\nTotal no-boundary overs Not 12");
+  assert.deepEqual([pick.market, pick.side, pick.line], ["match_total_boundary_free_overs", "under", 11.5]);
+  assert.equal(parseTipText("Total boundaries under 42.5").market, "match_total_boundaries");
+});
+
+test("team and match sixes are distinct with a fixture header", () => {
+  for (const [line, market, team] of [
+    ["MI Emirates Total Sixes Over 7.5", "team_total_sixes", "MI Emirates"],
+    ["Match Sixes Over 15.5", "match_total_sixes", ""],
+    ["Total Sixes Over 15.5", "match_total_sixes", ""],
+  ]) {
+    const pick = parseTipText("SW v MIE\n" + line);
+    assert.deepEqual([pick.market, pick.team], [market, team]);
+  }
+});
+
+test("an outcome caption is not a new tip; Holder PP Yes is player performance", () => {
+  assert.notEqual(parseTipText("Void\nBAN W 20 Over Runs 148 Yes")?.intent, "tip");
+  assert.notEqual(parseTipText("Straight loss\nBAN W 20 Over Runs 148 Yes")?.intent, "tip");
+  const pick = parseTipText("WI v NZ\nJason Holder PP Yes 52");
+  assert.deepEqual([pick.kind, pick.player_name, pick.stat, pick.line], ["prop", "Jason Holder", "points", 51.5]);
+});

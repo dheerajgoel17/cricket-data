@@ -16,7 +16,7 @@ from math import prod
 from pathlib import Path
 from typing import Any
 
-from cricket_data.registry import pending_provisional
+from cricket_data.registry import _provisional_docs, pending_provisional
 from cricket_data.store import Store
 from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
@@ -24,7 +24,14 @@ from cricket_site.parse import INN_LEN, MULTI_DAY_FMTS, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
 from . import archive, ledger
-from .tips_parse import announced_bundle, classify_tip_intent, is_personal_slip, is_slip, parse_tip_text
+from .tips_parse import (
+    announced_bundle,
+    classify_tip_intent,
+    is_personal_slip,
+    is_slip,
+    parse_tip_text,
+    tip_market_text,
+)
 from .util import now_utc, parse_ts
 
 
@@ -153,9 +160,15 @@ def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) 
         return True  # MI E for MI Emirates: each part opens the same word of the side
     forms = {code, code[:-1]} if female and code.endswith("W") and len(code) > 2 else {code}
     named = [_NATIONAL[f] for f in forms if f in _NATIONAL]
+    franchise = _FRANCHISE_CODES.get(code)
+    if franchise and archive.team_key(franchise) == archive.team_key(side):
+        return True
     if named:  # a national code names one country exactly, never a longer name that starts alike
         return any(archive.team_key(side) == archive.team_key(n) for n in named)
     return initials in forms or (prefix and any(len(f) >= 3 and words[0].upper().startswith(f) for f in forms))
+
+
+_FRANCHISE_CODES = {"MIE": "MI Emirates"}  # the two-letter MI brand supplies two letters to the code
 
 
 _HASH_VS = re.compile(r"#([A-Za-z]{2,6})v([A-Za-z]{2,6})\b")
@@ -476,6 +489,14 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
         return None, False
     if stat == "first_innings_runs":
         return (None, True) if m.get("dls") else (innings[0]["runs"], False)
+    if stat == "boundary_free_overs":
+        # Do not guess whether the book counts partial overs, short games,
+        # super overs or extras crossing the rope. Only a full-length match is eligible.
+        expected = INN_LEN.get(m["fmt"])
+        if (not expected or m.get("res") not in (0, 1) or m.get("dls") or (m.get("overs") or expected) != expected or len(innings) != 2
+                or any(i["balls"] != expected * m["bpo"] for i in innings)):
+            return None, False
+        return m.get("boundary_free_overs"), False
     if not qualifies(m):
         return None, True
     if stat == "first_innings_top_score":
@@ -641,6 +662,35 @@ def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
     return done if len(done) == sum(1 for k in last if legal[k] >= bpo) else None
 
 
+def _boundary_free_overs(doc: dict, score: dict) -> int | None:
+    """Require complete legal-ball and run totals for both innings, never infer from innings sums."""
+    innings = [i for i in doc.get("innings", []) if not i.get("super_over")]
+    if len(innings) != 2 or len(score["innings"]) != 2:
+        return None
+    bpo = score["bpo"]
+    count = 0
+    for inn, official in zip(innings, score["innings"], strict=True):
+        overs = inn.get("overs") or []
+        if inn.get("team") != official["team"] or len(overs) * bpo != official["balls"]:
+            return None
+        if [o.get("over") for o in overs] != list(range(len(overs))):
+            return None
+        observed_runs = 0
+        for over in overs:
+            balls = over.get("deliveries") or []
+            if sum(not ({"wides", "noballs"} & (b.get("extras") or {}).keys()) for b in balls) != bpo:
+                return None
+            # A scorecard alone doesn't say whether four extras/overthrows
+            # reached the rope. Don't settle when this distinction can matter.
+            if any((b["runs"].get("extras", 0) >= 4 or b["runs"].get("batter", 0) > 6) for b in balls):
+                return None
+            observed_runs += sum(b["runs"]["total"] for b in balls)
+            count += not any(b["runs"]["batter"] in (4, 6) and not b["runs"].get("non_boundary") for b in balls)
+        if observed_runs != official["runs"]:
+            return None
+    return count
+
+
 def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) -> dict | None:
     mid = m["match_id"]
     if base and f"{mid}.json" in base.NameToInfo:
@@ -648,6 +698,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         full = parse_match(mid, doc)
         if full:
             full["stand"] = _stand_json(doc)
+            full["boundary_free_overs"] = _boundary_free_overs(doc, full)
             full["bowler_dots"] = _max_bowler_dots(doc)
             full["six_hitters"] = _six_hitters(doc)
             falls = _fow_from_doc(doc)
@@ -751,7 +802,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|six_hitters|dismissals|overs|impact_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|six_hitters|dismissals|overs|impact_overs|boundary_free_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     total_market = mtotal[1] if mtotal else None
     if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium", "first_innings_top_score"):
         total_market = tip["market"]
@@ -924,6 +975,16 @@ def settle_parlay(tip: dict, index: list[dict], matches: list[dict], *, scorecar
             "settled_at": now_utc().isoformat()}
 
 
+def _match_signature(m: dict) -> tuple | None:
+    """Exact-date and exact-team fallback for a canonical row whose ball ZIP has not arrived."""
+    if not all(m.get(key) for key in ("date", "team_a", "team_b", "match_type", "gender", "result")):
+        return None
+    if m["result"] not in ("win", "tie", "draw") or (m["result"] == "win" and not m.get("winner")):
+        return None
+    return (m["date"], frozenset(archive.team_key(m[n]) for n in ("team_a", "team_b")), m["match_type"],
+            m["gender"], m["result"], archive.team_key(m.get("winner")), bool(_dls_margin(m)))
+
+
 def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Path, base_zip: Path | None = None, *, cashouts=frozenset()):
     if not open_tips:
         return
@@ -949,12 +1010,28 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
         m.setdefault("players", players[m["match_id"]])
     base = zipfile.ZipFile(base_zip) if base_zip else None
     scores = {}
+    provisional_by_signature = defaultdict(list)
+    canonical_by_signature = defaultdict(list)
+    for report in _provisional_docs(store):
+        if report.get("date") in days and report.get("innings") and (signature := _match_signature(report)):
+            provisional_by_signature[signature].append(report)
+    for m in matches:
+        if m.get("source") == "cricsheet" and (signature := _match_signature(m)):
+            canonical_by_signature[signature].append(m["match_id"])
     day_totals = store.days_by_match()
 
     def scorecard(m):
         mid = m["match_id"]
         if mid not in scores:
             scores[mid] = _scorecard(m, deliveries[mid], base)
+            if not scores[mid] and m.get("source") == "cricsheet" and (signature := _match_signature(m)):
+                alternatives = provisional_by_signature[signature]
+                if len(alternatives) == len(canonical_by_signature[signature]) == 1:
+                    report = alternatives[0]
+                    # Official player scores remain canonical. A provisional
+                    # tape is usable only when _scorecard corroborates it.
+                    scores[mid] = _scorecard({**m, "match_id": report["match_id"], "innings": report["innings"]},
+                                             deliveries[report["match_id"]], None)
         return scores[mid]
 
     try:
@@ -1105,24 +1182,38 @@ def _live_body() -> dict | None:
 
 def list_recent(base: str, key: str, days: int = 10) -> list[dict[str, Any]]:
     since = (now_utc() - timedelta(days=days)).isoformat()
-    url = f"{base}/rest/v1/tips?select=id,tipster_key,posted_at,kind,side,line,team,market,inn,text,status&kind=in.(prop,fancy)&posted_at=gte.{urllib.parse.quote(since, safe='')}&limit=2000"
+    url = f"{base}/rest/v1/tips?select=id,tipster_key,posted_at,start_utc,match_key,match_a,match_b,kind,side,line,team,market,inn,player_id,player_name,stat,action,text,status&kind=in.(prop,fancy)&posted_at=gte.{urllib.parse.quote(since, safe='')}&limit=2000"
     code, body = _req("GET", url, key)
     return json.loads(body) if code < 400 else []
 
 
 def duplicate_slips(open_tips: list[dict], recent: list[dict]) -> list[str]:
-    """Open bet slips that only show a bet the tipster already announced (same side, team, market, innings and line within three days): a receipt, not a second play."""
-    same = ("tipster_key", "side", "line", "team", "market", "inn")
+    """Discard receipts only when both entries prove the same fixture and selection."""
+    same = ("tipster_key", "kind", "side", "line", "team", "market", "inn", "player_id", "player_name", "stat", "action")
+
+    def fixture(row):
+        start = parse_ts(row.get("start_utc"))
+        a, b = (row.get("match_a"), row.get("match_b"))
+        if not (a and b):
+            a, b = archive._sides({"match": row.get("match_key")})
+        pair = frozenset(archive.team_key(side) for side in (a, b) if side)
+        female = bool(_WOMEN.search(a or "") or _WOMEN.search(b or ""))
+        return (start, pair, female) if start and len(pair) == 2 else None
     out = []
     for tip in open_tips:
         if not is_slip(tip.get("text") or "") or is_personal_slip(tip.get("text") or ""):
             continue
         posted = parse_ts(tip.get("posted_at"))
+        event = fixture(tip)
+        if not event:
+            continue
         for other in recent:
             if other["id"] == tip["id"] or is_slip(other.get("text") or "") or not posted:
                 continue
             when = parse_ts(other.get("posted_at"))
-            if when and abs((when - posted).total_seconds()) <= 3 * 86400 and all((other.get(k) or "") == (tip.get(k) or "") for k in same):
+            if when and 0 < (posted - when).total_seconds() <= 3 * 86400 and fixture(other) == event and all(
+                (other.get(k) or "") == (tip.get(k) or "") for k in same
+            ):
                 out.append(tip["id"])
                 break
     return out
@@ -1131,15 +1222,41 @@ def duplicate_slips(open_tips: list[dict], recent: list[dict]) -> list[str]:
 _REREAD = ("kind", "side", "line", "team", "market", "inn")
 
 
+def boundary_free_repair(tip: dict, *, reopen_scored: bool = False) -> dict[str, Any] | None:
+    """Repair exactly the confirmed TradeCric market mix-up, preserving the entry and exposure."""
+    if (tip.get("tipster_key"), tip.get("kind"), tip.get("market")) != ("tc_edge", "fancy", "match_total_overs") or tip.get("parent_id"):
+        return None
+    status = tip.get("status")
+    if status != "open" and not (reopen_scored and status in ("won", "lost") and tip.get("result_value") is not None):
+        return None
+    original = tip.get("text") or ""
+    canonical = tip_market_text(original, "tc_edge")
+    if canonical == original:
+        return None  # preserve entries without exact evidence in the original post
+    pick = parse_tip_text(canonical)
+    if not pick or pick.get("intent") != "tip" or pick.get("market") != "match_total_boundary_free_overs":
+        return None
+    if pick["side"] != tip.get("side") or pick["line"] != tip.get("line"):
+        return None
+    sides = {k: pick[k] for k in ("match_a", "match_b") if pick.get(k) and not tip.get(k)}
+    patch = {"market": pick["market"], **sides}
+    if status != "open":
+        patch.update(status="open", result_value=None, pnl_u=None, settled_at=None)
+    return patch
+
+
 def reread(tip: dict) -> dict[str, Any] | None:
     """Refresh an announced open tip when the current reader recognizes its saved text."""
     if tip.get("status") != "open" or tip.get("parent_id") or tip.get("kind") not in ("prop", "fancy"):
         return None
+    if patch := boundary_free_repair(tip):
+        return patch
     text = tip.get("text") or ""
-    bundle = announced_bundle(text)
+    parsed_text = tip_market_text(text, str(tip.get("tipster_key") or ""))
+    bundle = announced_bundle(parsed_text)
     suffix = re.search(r"#(\d+)$", tip.get("id") or "")
     index = int(suffix[1]) - 1 if suffix else 0
-    pick = bundle[index] if 0 <= index < len(bundle) else parse_tip_text(text) if not bundle and not is_personal_slip(text) else None
+    pick = bundle[index] if 0 <= index < len(bundle) else parse_tip_text(parsed_text) if not bundle and not is_personal_slip(text) else None
     if not pick or pick.get("intent") != "tip" or pick.get("kind") not in ("prop", "fancy") or pick.get("line") is None:
         return None
     fresh = {"kind": pick["kind"], "side": pick["side"], "line": float(pick["line"]), "team": pick.get("team") or "", "market": pick.get("market") or "",
@@ -1170,18 +1287,18 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     graded_ids: list[tuple[str, dict]] = []
     closed = _settlement_rows(base, key, "market=eq.match_winner&status=in.(won,lost,push)&result_value=is.null")
     cashouts = {t["id"] for t in closed}
-    for tip_id, patch in settlement_patches(open_tips + closed, archive_root, data_root, base_zip, cashouts=cashouts):
+    dupes = set(duplicate_slips(open_tips, list_recent(base, key)))
+    if not dry_run:
+        for tip_id in dupes:
+            patch_tip(base, key, tip_id, {"status": "unparseable"})
+    for tip_id, patch in settlement_patches([tip for tip in open_tips if tip["id"] not in dupes] + closed, archive_root, data_root, base_zip, cashouts=cashouts):
         graded_ids.append((tip_id, patch))
         if not dry_run:
             patch_tip(base, key, tip_id, patch, cashout=tip_id in cashouts)
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
     graded = {tip_id for tip_id, _ in graded_ids}
-    dupes = duplicate_slips([t for t in open_tips if t["id"] not in graded], list_recent(base, key))
-    if dupes and not dry_run:
-        for tip_id in dupes:
-            patch_tip(base, key, tip_id, {"status": "unparseable"})
-    graded |= set(dupes)
+    graded |= dupes
     junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy")
             and classify_tip_intent(t.get("text") or "", t) != "tip"]  # a menu screenshot or a recap saved as a pick by an older reader: never gradable
     if junk and not dry_run:

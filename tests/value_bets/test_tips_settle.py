@@ -384,9 +384,13 @@ def test_resulted_slips_are_records_and_a_receipt_of_an_announced_bet_is_not_a_s
     assert [(p["team"], p["market"], p["inn"], p["line"]) for p in announced_bundle(bet)] == [("Western Province", "team_total_fours", 1, 11.5)]
     assert announced_bundle(won) == []
     fields = {"tipster_key": "edge", "side": "over", "line": 11.5, "team": "Western Province", "market": "team_total_fours", "inn": 1}
+    fields.update(start_utc="2026-11-07T16:00:00Z", match_a="Western Province", match_b="Lions")
     slip = {**fields, "id": "b", "posted_at": "2026-11-07T17:28:00Z", "text": bet, "status": "open"}
     first = {**fields, "id": "a", "posted_at": "2026-11-07T16:04:00Z", "text": "WP Total Fours\nOver 11.5 ✅", "status": "won"}
     assert duplicate_slips([slip], [first, slip]) == ["b"]
+    assert duplicate_slips([slip], [{**first, "start_utc": "2026-11-08T16:00:00Z"}]) == []
+    assert duplicate_slips([slip], [{**first, "start_utc": None}]) == []
+    assert duplicate_slips([slip], [{**first, "action": "lay"}]) == []
     assert duplicate_slips([slip], [slip]) == []  # no earlier announcement: the slip is the play
 
 

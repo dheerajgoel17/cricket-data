@@ -110,7 +110,7 @@ function extractUnits(raw) {
 }
 
 const RESULTISH = /\b(won|wins|winning|lost|loss|lose|losing|done|booked|cashed?\s*out|green(?:ed|ing)?\s*up|profit|personally|my\s+pnl|banked)\b/i;
-const CASHOUT = /\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|red(?:ded|ding)?\s+out|(?:full\s+)?exit(?:ed|ing)?(?=\s+(?:at|@|odds))|squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b/i;
+const CASHOUT = /\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|red(?:ded|ding)?\s+out|(?:full\s+)?exit(?:ed|ing)?(?:\s+(?:(?:the|my|our)\s+)?position\b|(?=\s+(?:at|@|odds)))|squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b/i;
 const ADJUSTMENT = /\b(?:partial(?:ly)?\s+(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|exit(?:ed|ing)?)|(?:book(?:ed|ing)?|hedg(?:e|ed|ing)|cover(?:ed|ing)?)\s+half|(?:cut|reduce[ds]?|trim(?:med|ming)?)\s+(?:the\s+)?(?:stake|exposure|liability)|(?:add(?:ed|ing)?|top(?:ped|ping)?\s+up)\s+\d+(?:\.\d+)?\s*(?:u|units?|points?)\b)/i;
 
 const PLANNED_EXIT = /\b(?:will|would|plan to|looking to|look to|want to)\s+(?:look to\s+)?(?:green|exit|cash|hedge)\b/i;
@@ -174,7 +174,7 @@ export function classifyTipIntent(raw, pick) {
   if (!hasPick || CONDITIONAL_ENTRY.test(t)) return "commentary";
   const caption = tipCaption(t);
   if (/^[^\n]{1,80}\bpinned\s+«/i.test(caption) ||
-      isRecapPost(t) || CASHOUT.test(caption) || ADJUSTMENT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
+      /^\W*(?:void(?:ed)?(?!\s+if\b)|straight\s+loss|settled\s+(?:won|lost|void))\b/i.test(t) || isRecapPost(t) || CASHOUT.test(caption) || ADJUSTMENT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
   return "tip";
 }
 
@@ -223,8 +223,8 @@ export function parseTipText(text) {
   const lines = String(text).split("\n").map((line) => line.trim().replace(/^[^A-Za-z0-9]+/, "")).filter(Boolean);
   const first = lines[0] || raw;
   const selection = lines.length > 1 && /^pre[ -]?match\s+(?:bets?|beta)\s+for\b/i.test(first) ? lines[1] : first;
-  const performance = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+(?<side>yes|not|no|over|under)\s+(?<line>\d+(?:\.\d+)?)\b/i;
-  const performanceLineFirst = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i;
+  const performance = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:(?:player\s+)?performance|PP)\s+(?<side>yes|not|no|over|under)\s+(?<line>\d+(?:\.\d+)?)\b/i;
+  const performanceLineFirst = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:(?:player\s+)?performance|PP)\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i;
   const pp = /^(?<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups
     ?? lines.map((line) => performance.exec(line) ?? performanceLineFirst.exec(line)).find(Boolean)?.groups;
   const high = /^highest\s+runs?\s+in\s+an\s+over\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups;
@@ -255,8 +255,9 @@ export function parseTipText(text) {
       side: ["yes", "over"].includes(side) ? "over" : "under",
       line: half(side, Number(runline.line)), ...stakeBits, ...matchBits };
   }
-  const labelled = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+(?:runs?|total))?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups;
-  if (!pick && labelled) {
+  const labelledPattern = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+(?:runs?|total))?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i;
+  const labelled = (lines.map((ln) => labelledPattern.exec(ln)).find(Boolean) ?? labelledPattern.exec(raw))?.groups;
+  if (!pick && labelled && !/\b(?:vs?\.?|versus)\s/i.test(labelled.team) && !/^(?:total|match)\b/i.test(labelled.team)) {
     const overs = Number(labelled.overs || 0);
     const side = (labelled.side ?? labelled.exchangeSide).toLowerCase();
     pick = {
@@ -287,7 +288,13 @@ export function parseTipText(text) {
       odds: extractOdds(`@ ${won.odds}`) ?? 1.85, ...matchBits,
     };
   }
-  const mtotal = /\btotal\s+(?:match\s+)?(?<stat>boundaries|fours|sixes|impact\s+overs|overs)\s*[:–—-]?\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups ?? /\btotal\s+(?:match\s+)?(?<stat>runs)\s+(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no)\b/i.exec(raw)?.groups;
+  const free = /\btotal\s+(?:match\s+)?(?:no[- ]boundar(?:y|ies)\s+overs?|boundary[- ]free\s+overs?|overs?\s+without\s+(?:a\s+)?boundar(?:y|ies))\s+(?:(?<side>over|under|yes|no|not)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|no|not))\b/i.exec(raw)?.groups;
+  if (!pick && free) {
+    const side = (free.side ?? free.xside).toLowerCase();
+    pick = { kind: "fancy", team: "", market: "match_total_boundary_free_overs", inn: 0,
+      side: ["over", "yes"].includes(side) ? "over" : "under", line: half(side, Number(free.line ?? free.xline)), ...stakeBits, ...matchBits };
+  }
+  const mtotal = /\b(?:total\s+(?:match\s+)?|match\s+(?:total\s+)?)(?<stat>boundaries|fours|sixes|impact\s+overs|overs)\s*[:–—-]?\s+(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i.exec(raw)?.groups ?? /\btotal\s+(?:match\s+)?(?<stat>runs)\s+(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|not|no)\b/i.exec(raw)?.groups;
   if (!pick && mtotal) {
     const mside = (mtotal.side ?? mtotal.xside).toLowerCase();
     pick = {
