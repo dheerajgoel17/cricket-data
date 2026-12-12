@@ -1,6 +1,6 @@
 import copy
 
-from value_bets import tips_ai, tips_parse, tips_poll, tips_settle
+from value_bets import tips_ai, tips_parse, tips_poll, tips_repair, tips_settle
 
 POST = "Total Boundaries Over Not 12\nPS vs MR\n5 units"
 MARKET = "match_total_boundary_free_overs"
@@ -128,3 +128,22 @@ def test_holder_pp_yes_is_a_performance_market_and_needs_a_number():
     pick = tips_parse.parse_tip_text("WI v NZ\nJason Holder PP Yes 52")
     assert (pick["kind"], pick["player_name"], pick["stat"], pick["line"]) == ("prop", "Jason Holder", "points", 51.5)
     assert not (tips_parse.parse_tip_text("Jason Holder PP Yes") or {}).get("line")
+
+
+def test_weather_void_is_scoped_to_the_verified_innings_and_market():
+    fixture = {"match_id": "1539521", "date": "2026-12-10", "match_type": "T20", "gender": "female"}
+    score = {"bpo": 6, "innings": [{"team": "New Zealand Women", "balls": 120}, {"team": "Bangladesh Women", "balls": 114}]}
+    assert tips_settle._confirmed_rain_cut(fixture, score, "Bangladesh Women", 20)
+    assert not tips_settle._confirmed_rain_cut(fixture, score, "Bangladesh Women", 19)
+    assert not tips_settle._confirmed_rain_cut(fixture, score, "New Zealand Women", 20)
+    assert not tips_settle._confirmed_rain_cut({**fixture, "match_id": "rematch"}, score, "Bangladesh Women", 20)
+
+
+def test_holder_repair_does_not_infer_source_or_accept_rematch():
+    tip = {"posted_at": "2026-12-09T12:51:55+00:00", "tipster_name": "Rocking Bets", "kind": "prop",
+           "stat": "runs", "status": "lost", "side": "over", "line": 29.5, "result_value": 7,
+           "match_a": "Sharjah Warriorz", "match_b": "Abu Dhabi Knight Riders",
+           "text": "Holder player performance 30 yes"}
+    assert tips_repair.holder_candidate(tip)
+    assert not tips_repair.holder_candidate({**tip, "text": "Holder runs 30 yes"})
+    assert not tips_repair.holder_candidate({**tip, "posted_at": "2026-12-12T12:51:55+00:00"})

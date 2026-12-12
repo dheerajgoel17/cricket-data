@@ -790,6 +790,21 @@ def settle_day(tip: dict, days: dict[str, list[dict]], matches: list[dict] = ())
             "settled_at": now_utc().isoformat()}
 
 
+
+def _confirmed_rain_cut(match: dict, score: dict, side: str, overs: int) -> bool:
+    # Dec 10 first T20I: rain reduced only the Bangladesh chase to 19 overs.
+    # NZC scorecard: https://archive.nzc.nz/Scorecards/1455/1455473.html
+    # Do not generalize a short innings into a weather reduction.
+    if (str(match.get("match_id")), match.get("date"), match.get("match_type"), match.get("gender"), overs) != (
+            "1539521", "2026-12-10", "T20", "female", 20):
+        return False
+    if archive.team_key(side) != "bangladesh":
+        return False
+    innings = score.get("innings", [])
+    return (len(innings) == 2 and innings[-1]["team"] == side and innings[-1]["balls"] == 19 * score["bpo"]
+            and innings[0]["balls"] == 20 * score["bpo"] and archive.team_key(innings[0]["team"]) == "newzealand")
+
+
 def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None, cashout: bool = False) -> dict[str, Any] | None:
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
@@ -887,6 +902,8 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                     inn = 1
             day = (parse_ts(tip.get("posted_at")).date() - date.fromisoformat(match["date"])).days if parse_ts(tip.get("posted_at")) else 0
             value, voided = _fancy_value(score, side, stat, inn, overs, bat_first, max(day, 0), tip["line"])
+            if _confirmed_rain_cut(match, score, side, overs):
+                value, voided = None, True
             if overs and value is None and match.get("result") == "no result" and any(
                     i["team"] == side and i["balls"] < overs * score["bpo"] and i["wkts"] < 10 for i in score["innings"]):
                 voided = True  # play stopped for good before the session's overs were bowled
@@ -1264,6 +1281,8 @@ def reread(tip: dict) -> dict[str, Any] | None:
     sides = {key: pick[key] for key in ("match_a", "match_b") if pick.get(key) and not tip.get(key)}
     unchanged = all((tip.get(k) if k == "line" else tip.get(k) or ("" if k != "inn" else 0)) == v for k, v in fresh.items())
     if unchanged and not sides and (not bundle or tip.get("units") == pick["units"]):
+        if pick["kind"] == "prop" and pick.get("stat") == "points" and tip.get("stat") != "points":
+            return {"stat": "points", "player_name": tip.get("player_name") or pick.get("player_name") or ""}
         return None
     return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": pick.get("units") or tip.get("units") or 1,
             "odds": tip.get("odds") or pick.get("odds"), **sides}
