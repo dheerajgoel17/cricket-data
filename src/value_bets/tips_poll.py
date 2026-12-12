@@ -273,7 +273,7 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
 
     deterministic = any(
         str((r.get("pick") or {}).get("market") or "").startswith("day_")
-        or (r.get("pick") or {}).get("market") == "match_total_boundary_free_overs"
+        or (r.get("pick") or {}).get("market") in ("match_total_boundary_free_overs", tips_parse.FIRST_OVER_BOTH_INNINGS)
         or (explicit_pp and (r.get("pick") or {}).get("stat") == "points")
         for r in rows
     )  # a reader may vet the post, but cannot replace an explicit performance/count market

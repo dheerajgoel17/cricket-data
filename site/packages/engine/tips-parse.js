@@ -231,8 +231,15 @@ export function parseTipText(text) {
   const high = /^highest\s+runs?\s+in\s+an\s+over\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|over|under)\b/i.exec(selection)?.groups;
   const runs = /\bstakes?\b/i.test(raw)
     ? /^(?<team>[A-Za-z][A-Za-z .'-]{1,30})\s+(?<line>\d+(?:\.\d+)?)\s+(?<side>yes|not|no|overs?|unders?)\s*[!✅]*$/i.exec(first)?.groups : null;
+  const opening = lines.map((line) =>
+    /^(?:the\s+)?(?:1st|first)\s+over\s+runs?\s+in\s+both\s+(?:the\s+)?innings\s*[:–—-]?\s+(?<side>over|under)\s+(?<line>\d+(?:\.\d+)?)(?![\d.,])\b/i.exec(line)
+  ).find(Boolean)?.groups;
+  if (opening) {
+    pick = { kind: "fancy", team: "", market: "match_total_first_over_runs", inn: 0,
+      side: opening.side.toLowerCase(), line: Number(opening.line), ...stakeBits, ...matchBits };
+  }
   const day = dayTotal(lines);
-  if (day) {
+  if (!pick && day) {
     pick = { kind: "fancy", team: "", market: day.market, inn: 0, side: ["yes", "over"].includes(day.side) ? "over" : "under",
       line: half(day.side, day.line), ...stakeBits, ...(["yes", "no", "not"].includes(day.side) && !/@|\bodds\b/i.test(raw) ? { odds: 2 } : {}), ...matchBits };
   }

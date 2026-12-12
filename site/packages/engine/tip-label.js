@@ -8,6 +8,7 @@ const MATCH = {
   match_total_boundaries: "Match boundaries",
   match_total_boundary_free_overs: "Overs without a boundary",
   match_total_fours: "Match fours",
+  match_total_first_over_runs: "First-over runs (both innings)",
   match_total_sixes: "Match sixes",
   match_total_overs: "Overs bowled in the match",
   match_total_dismissals: "Dismissals in the match",

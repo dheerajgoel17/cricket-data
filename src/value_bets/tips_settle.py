@@ -488,6 +488,14 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
     innings = m.get("innings") or []
     if not innings or m.get("incomplete"):
         return None, False
+    if stat == "first_over_runs":
+        # No book-rule assumption for reduced, no-result or incomplete games.
+        expected = INN_LEN.get(m["fmt"])
+        if (m["fmt"] in MULTI_DAY_FMTS or not expected or m["bpo"] != 6 or m.get("res") not in (0, 1)
+                or m.get("dls") or m.get("overs") not in (0, expected) or len(innings) != 2
+                or any(i["balls"] < m["bpo"] for i in innings)):
+            return None, False
+        return m.get("first_over_runs"), False
     if stat == "first_innings_runs":
         return (None, True) if m.get("dls") else (innings[0]["runs"], False)
     if stat == "boundary_free_overs":
@@ -692,6 +700,29 @@ def _boundary_free_overs(doc: dict, score: dict) -> int | None:
     return count
 
 
+def _opening_overs(doc: dict, score: dict) -> int | None:
+    """Two complete regulation opening overs, using delivery totals including extras."""
+    innings = [inn for inn in doc.get("innings", []) if not inn.get("super_over")]
+    if (len(innings) != 2 or len(score["innings"]) != 2 or score["bpo"] != 6
+            or len({inn.get("team") for inn in innings}) != 2):
+        return None
+    total = 0
+    for inn, stated in zip(innings, score["innings"], strict=True):
+        overs = inn.get("overs") or []
+        if (inn.get("team") != stated["team"] or not overs or overs[0].get("over") != 0
+                or sum(over.get("over") == 0 for over in overs) != 1):
+            return None
+        deliveries = overs[0].get("deliveries") or []
+        legal = [not ({"wides", "noballs"} & (ball.get("extras") or {}).keys()) for ball in deliveries]
+        if sum(legal) != score["bpo"] or not legal[-1]:
+            return None
+        runs = [(ball.get("runs") or {}).get("total") for ball in deliveries]
+        if any(type(value) is not int or value < 0 for value in runs):
+            return None
+        total += sum(runs)
+    return total
+
+
 def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) -> dict | None:
     mid = m["match_id"]
     if base and f"{mid}.json" in base.NameToInfo:
@@ -700,6 +731,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         if full:
             full["stand"] = _stand_json(doc)
             full["boundary_free_overs"] = _boundary_free_overs(doc, full)
+            full["first_over_runs"] = _opening_overs(doc, full)
             full["bowler_dots"] = _max_bowler_dots(doc)
             full["six_hitters"] = _six_hitters(doc)
             falls = _fow_from_doc(doc)
@@ -749,6 +781,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         all(official[k] == recorded[k] for k in ("team", "runs", "balls", "wkts"))
         for official, recorded in zip(score["innings"], tape["innings"], strict=True)
     ):
+        score["first_over_runs"] = _opening_overs(tape_doc, score)
         score["bowler_dots"] = _max_bowler_dots(tape_doc)
         score["six_hitters"] = _six_hitters(tape_doc)
     if score["fmt"] not in MULTI_DAY_FMTS:
@@ -856,12 +889,25 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if parsed.get("intent") == "tip" and parsed.get("kind") == "prop" and (parsed.get("side"), parsed.get("line")) == (tip["side"], tip["line"]):
             player = parsed.get("player_name") or ""
     value, voided, resolved = None, False, {}
-    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|six_hitters|dismissals|overs|impact_overs|boundary_free_overs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
+    mtotal = re.fullmatch(r"match_total_(runs|boundaries|fours|sixes|six_hitters|dismissals|overs|impact_overs|boundary_free_overs|first_over_runs|highest_over|bowler_runs|bowler_dots|pship_balls)", str(tip.get("market") or "")) if tip["kind"] == "fancy" else None
     total_market = mtotal[1] if mtotal else None
     if tip.get("market") in ("first_innings_runs", "first_innings_runs_premium", "first_innings_top_score"):
         total_market = tip["market"]
     hits = _matches(tip, matches, index, team, player, pid) if team else []
-    if total_market:
+    if total_market == "first_over_runs":
+        # Do not collapse same-day rematches or infer a fixture from the competition alone.
+        a, b = tip.get("match_a"), tip.get("match_b")
+        if not (a and b):
+            a, b = archive._sides({"match": tip.get("match_key")})
+        if not a or not b or archive.team_key(a) == archive.team_key(b):
+            return None
+        raw_hits = _matches_by(tip, matches, index, "", "", "", False)
+        if not raw_hits and not tip.get("start_utc"):
+            raw_hits = _matches_by(tip, matches, index, "", "", "", False, ahead=True)
+        hits = list({h[0]["match_id"]: h for h in raw_hits}.values())
+        if len(hits) != 1:
+            return None
+    elif total_market:
         hits = _matches(tip, matches, index, "", "", "")
     if team and tip["kind"] == "fancy" and len(pair := _draw_matches(tip, matches)) == 1:
         m = pair[0][0]

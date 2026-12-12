@@ -423,6 +423,12 @@ def day_total(lines: list[str]) -> tuple[str, float, str] | None:
     return None
 
 
+FIRST_OVER_BOTH_INNINGS = "match_total_first_over_runs"
+_FIRST_OVER_BOTH = re.compile(
+    r"^(?:the\s+)?(?:1st|first)\s+over\s+runs?\s+in\s+both\s+(?:the\s+)?innings\s*[:–—-]?\s+"
+    r"(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)(?![\d.,])\b", re.I)
+
+
 _BOUNDARY_FREE = re.compile(
     r"\btotal\s+(?:match\s+)?(?:no[- ]boundar(?:y|ies)\s+overs?|boundary[- ]free\s+overs?|overs?\s+without\s+(?:a\s+)?boundar(?:y|ies))\s+"
     r"(?:(?P<side>over|under|yes|no|not)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|no|not))\b", re.I)
@@ -479,7 +485,10 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     selection = lines[1] if len(lines) > 1 and _PREMATCH.match(first) else first
     pick: dict[str, Any] | None = None
     boundary_free = on_lines(_BOUNDARY_FREE) or _BOUNDARY_FREE.search(raw)
-    if boundary_free:
+    if opening := on_lines(_FIRST_OVER_BOTH):
+        pick = {"kind": "fancy", "team": "", "market": FIRST_OVER_BOTH_INNINGS, "inn": 0,
+                "side": opening["side"].lower(), "line": float(opening["line"]), **stake_bits, **match_bits}
+    if not pick and boundary_free:
         side = (boundary_free["side"] or boundary_free["xside"]).lower()
         pick = {"kind": "fancy", "team": "", "market": "match_total_boundary_free_overs", "inn": 0,
                 "side": "over" if side in ("over", "yes") else "under",
