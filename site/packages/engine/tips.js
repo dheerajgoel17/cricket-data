@@ -195,6 +195,22 @@ const SAME_POST_MS = 12 * 3600 * 1000;
 /** The same words, or one is the other plus a tail (a footer, more hashtags): the same post on another channel. */
 const sameWords = (a, b) => a === b || (Math.min(a.length, b.length) >= 20 && (a.startsWith(b) || b.startsWith(a)));
 
+// A cross-post can default to Back on one source and carry Lay on the other.
+// Treat only matching, same-fixture whole-number Not slips at evens as equivalent.
+const CROSS_POST_MS = 90 * 1000;
+const pickKey = (t) => [t.tipster_key, t.kind, t.market, t.team, t.player_name, t.stat, t.side, t.line, t.inn || 0].join("|");
+function exchangeCopyKey(t) {
+  const words = canonText(t);
+  const at = Date.parse(t.posted_at);
+  const units = Number(t.units);
+  if (!t.tipster_key || !t.match_key || t.parent_id || !Number.isFinite(at) || t.kind !== "fancy" || t.side !== "under" ||
+      Number(t.odds) !== 2 || !Number.isFinite(units) || units <= 0 || !Number.isInteger(Number(t.line) + 0.5) ||
+      !["telegram", "twitter"].includes(t.source) || !["back", "lay"].includes(t.action) ||
+      /\b(?:add|more|exit|out|void|cashout|green)\b/.test(words) ||
+      !new RegExp("\\b" + (Number(t.line) + 0.5) + "\\s+not\\b").test(words)) return "";
+  return [pickKey(t), t.match_key, units, words].join("|");
+}
+
 /**
  * One bet posted twice (Telegram and X, or a re-post) is one tip: the same tipster and pick, the same words (ignoring links, hashtags and a trailing footer), within 12 hours.
  * A graded copy (won / lost / push) is kept over a void one, and a void one over an ungraded one; among those, the copy with a price of its own (not the 1.85 default), else the earliest. Rows are never deleted; the feed and the record just count the bet once.
@@ -205,7 +221,7 @@ export function dedupeTips(tips) {
   const groups = new Map();
   for (const t of rows) {
     if (!t?.tipster_key || t.kind === "parlay" || !t.side || t.line == null || !canonText(t) || !Number.isFinite(Date.parse(t.posted_at))) continue;
-    const key = [t.tipster_key, t.kind, t.market, t.team, t.player_name, t.stat, t.side, t.line, t.inn || 0, t.action || "back"].join("|");
+    const key = [pickKey(t), t.action || "back"].join("|");
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(t);
   }
@@ -223,6 +239,26 @@ export function dedupeTips(tips) {
       const graded = c.filter((t) => gradeRank(t) === best);
       const keep = graded.find((t) => Number.isFinite(Number(t.odds)) && Number(t.odds) !== DEFAULT_ODDS) || graded[0];
       for (const t of c) if (t !== keep) drop.add(t);
+    }
+  }
+  const copies = new Map();
+  for (const t of rows) {
+    if (!t || drop.has(t)) continue;
+    const key = exchangeCopyKey(t);
+    if (!key) continue;
+    if (!copies.has(key)) copies.set(key, []);
+    copies.get(key).push(t);
+  }
+  for (const group of copies.values()) {
+    for (const a of group) {
+      if (drop.has(a)) continue;
+      const b = group.find((t) => t !== a && !drop.has(t) && t.source !== a.source && t.action !== a.action &&
+        Math.abs(Date.parse(t.posted_at) - Date.parse(a.posted_at)) <= CROSS_POST_MS &&
+        (!t.start_utc || !a.start_utc || Date.parse(t.start_utc) === Date.parse(a.start_utc)) &&
+        (gradeRank(t) !== gradeRank(a) || t.status === a.status));
+      if (!b) continue;
+      const keep = gradeRank(a) === gradeRank(b) ? (a.action === "lay" ? a : b) : (gradeRank(a) > gradeRank(b) ? a : b);
+      drop.add(keep === a ? b : a);
     }
   }
   return rows.filter((t) => !drop.has(t));
