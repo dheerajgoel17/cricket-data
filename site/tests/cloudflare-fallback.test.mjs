@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { CARD_V } from "@cricket/engine/card-path.js";
 import worker from "../cloudflare/worker.js";
 import wwwRedirect from "../cloudflare/www-redirect.js";
 
@@ -48,10 +49,12 @@ test("fallback protects site data and keeps shared player links usable", async (
     assert.equal((await fetch("/data/index.json", { ...browser, cookie: cookie + "a" })).status, 403);
     assert.equal((await fetch("/api/unknown")).status, 404);
     assert.equal((await fetch("/card/v9/pid/1/runs/20.5.jpg")).status, 404);
-    const card = await fetch("/card/v17/player/1/runs/20.5.jpg");
+    const card = await fetch(`/card/v${CARD_V}/player/1/runs/20.5.jpg`);
     assert.equal(card.headers.get("content-type"), "image/jpeg");
+    assert.equal(cardRequests.at(-1).searchParams.get("vcard"), CARD_V);
     await fetch("/api/og?f=match&fm=team_runs%3A2&sc=1&poster=1");
     assert.equal(cardRequests.at(-1).searchParams.get("fm"), "team_runs:2");
+    assert.equal(cardRequests.at(-1).searchParams.has("vcard"), false);
     assert.equal((await fetch("/api/card", browser, { ...env, CARD_API_KEY: "test-bot" })).status, 401);
     const share = await fetch("/share/player/1/runs/20.5", { ...browser, "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" });
     assert.equal(share.headers.get("location"), "/player/1?stat=runs&line=20.5");

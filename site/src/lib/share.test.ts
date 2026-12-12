@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { downloadBlob, sendShareImage, shareFixtureUrl, sharePlayerUrl, shareVenueUrl } from "./share";
+import { downloadBlob, sendShareImage, shareFancyUrl, shareFixtureUrl, sharePlayerUrl, shareVenueUrl } from "./share";
 
 describe("share links", () => {
   it("name the player, and his stat and line when there is one", () => {
@@ -10,6 +10,10 @@ describe("share links", () => {
     expect(sharePlayerUrl("https://x.test", 12, "runs", null)).toBe("https://x.test/share/player/12");
   });
   it("name a fixture by its id", () => expect(shareFixtureUrl("https://x.test", "2026-10-29-afghanistan-v-zimbabwe")).toBe("https://x.test/share/fixture/2026-10-29-afghanistan-v-zimbabwe"));
+  it("keeps the match or team scope and the market innings in a Fancy share", () => {
+    expect(shareFancyUrl("https://x.test", "fixture", "match_runs", -1)).toBe("https://x.test/share/fixture/fixture/fancy/match_runs/-1");
+    expect(shareFancyUrl("https://x.test/", "fixture", "team_runs:2", 0)).toBe("https://x.test/share/fixture/fixture/fancy/team_runs%3A2/0");
+  });
   it("name a ground by its index", () => expect(shareVenueUrl("https://x.test/", 4)).toBe("https://x.test/share/venue/4"));
 });
 

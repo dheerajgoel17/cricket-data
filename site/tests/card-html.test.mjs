@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fancyCardHtml, propCardHtml } from "../cloudflare/card-html.js";
+import { fancyCardHtml, pageCardHtml, propCardHtml } from "../cloudflare/card-html.js";
 
 const prop = { kind: "prop", name: "Harry Brook", team: "England", opp: "India", fmt: "T20", stat: "Runs", line: 24.5, price: 1.83, book: "bet365", source: "bet365", initials: "HB",
   photos: ["https://img.example/face.png"], kitPhotos: ["https://img.example/kit.png"], l5: { hits: 3, played: 5, p: 0.6 }, last5: [{ value: 30, vs: "India" }, { value: 10, vs: "New Zealand" }, { value: 24.5, vs: "Pakistan" }, { value: 40, vs: "Oman" }, { value: 5, vs: "Nepal" }] };
@@ -22,6 +22,20 @@ test("a prop card without form or photo still draws: initials in place of the po
   assert.match(html, /HB/);
   assert.doesNotMatch(html, /LAST 5 INNINGS/);
   assert.doesNotMatch(html, /class="sticker"/);
+});
+
+test("page cards use the page subject and official mark instead of the social metadata copy", () => {
+  const fixture = pageCardHtml({ kind: "fixture", a: "Australia", b: "New Zealand", venue: "Perth", series: "Test series" });
+  assert.match(fixture, /<h1[^>]*>Australia<\/h1>/);
+  assert.match(fixture, />New Zealand<\/div>/);
+  assert.match(fixture, />Perth<\/p>/);
+  assert.match(fixture, /<svg[^>]+aria-hidden="true"/);
+  assert.doesNotMatch(fixture, /stats, props and listed lines/);
+  assert.match(pageCardHtml({ kind: "venue", name: "Oval & Park" }), />Oval &amp; Park<\/h1>/);
+  const player = pageCardHtml({ ...prop, kind: "player" });
+  assert.match(player, />Harry Brook<\/h1>/);
+  assert.match(player, /kit\.png/);
+  assert.doesNotMatch(player, /LAST 5 INNINGS/);
 });
 
 test("the fancy card shows both sides' lines with the better one outlined, the hit count and the fair price", () => {

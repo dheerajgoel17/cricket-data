@@ -81,6 +81,17 @@ test("a fixture link works the same way, and an unknown one goes to the home pag
   assert.equal(r.headers.get("location"), "/");
 });
 
+test("team and whole-match Fancy shares advertise the selected market image", async () => {
+  for (const market of ["team_runs%3A2/0", "match_runs/-1"]) {
+    const url = `/share/fixture/2026-10-29-a-v-b/fancy/${market}`;
+    const res = await fetch(base + url);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    const image = /og:image" content="([^"]+)"/.exec(html)[1];
+    assert.equal(new URL(image).pathname, `/card/v${CARD_V}/fixture/2026-10-29-a-v-b/fancy/${market}.jpg`);
+  }
+});
+
 test("a person opening a share link in a browser lands on the real page; every preview fetcher still gets the tags", async () => {
   const safari = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
   const nav = { "user-agent": safari, "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" };
