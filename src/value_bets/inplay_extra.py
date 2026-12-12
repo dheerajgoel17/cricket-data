@@ -3,10 +3,10 @@
 Read once a minute by `scripts/inplay_extra.py`; nothing here is filed in the pre-match book or the archive. Each match is `{home, away, league, kickoff, lines}`, and each line carries `book`, the
 name that book is published under (from the environment, never code):
   {"kind": "team_runs", "team", "inn", "line", "over", "under"}   a side's innings total
-  {"kind": "player_runs", "player", "line", "over", "under"}       a batter's runs in his innings
-  {"kind": "ou", "market", "line", "over", "under"}                any other over / under line (runs in the first N overs, in an over, at the fall of a wicket ...)
+  {"kind": "player_runs", "player", "line", "over", "under", "inn"?}  a batter's runs (``inn`` 1/2 when the label names it)
+  {"kind": "ou", "market", "line", "over", "under", "inn"?}         other O/U — player fours/sixes/wickets/points as ``"{player} · Fours"`` etc., plus sessions
   {"kind": "pick", "market", "outcomes": [{"label", "price"}]}      everything else with prices (next batter out, odd / even, method of dismissal ...)
-Match winner style markets (match odds, draw no bet, double chance) are not props or fancy and are left out. A price is decimal, back only. A source that fails costs only itself.
+When trimming to ``MAX_LINES``, player props and side totals are kept before other ou and picks. Match winner style markets are left out. A price is decimal, back only. A source that fails costs only itself.
 """
 from __future__ import annotations
 
@@ -126,6 +126,20 @@ def _pick(market: str, outcomes: list[tuple[str, float]], book: str) -> dict | N
     return {"kind": "pick", "market": market, "outcomes": outs, "book": book} if outs else None
 
 
+def _line_priority(l: dict) -> int:
+    """Keep player props and side totals when trimming to MAX_LINES; ladders and picks fill the rest."""
+    k = l.get("kind")
+    if k == "player_runs":
+        return 0
+    if k == "ou" and " · " in (l.get("market") or ""):
+        return 1
+    if k == "team_runs":
+        return 2
+    if k == "ou":
+        return 3
+    return 4
+
+
 # ----------------------------------------------------------------------------------------------------------------------------------- Feed K
 def _k_session(m: re.Match) -> str:
     """A session in the words the engine and the grader read: one over, one ball, the first N overs or the runs at a wicket."""
@@ -141,7 +155,12 @@ def _k_session(m: re.Match) -> str:
 
 
 def k_lines(ev: dict, offers: list[dict], book: str) -> list[dict]:
-    """The in-play lines of one started Feed K event from its bet offers."""
+    """The in-play lines of one started Feed K event from its bet offers.
+
+    Player Total Runs / Fours / Sixes / Wickets / Performance become structured props (with ``inn`` when the label
+    names 1st/2nd innings). Side totals and sessions keep their earlier shapes. Props and team totals are kept first
+    when the match has more than ``MAX_LINES`` offers.
+    """
     home, away = ev.get("homeName") or "", ev.get("awayName") or ""
     out: list[dict] = []
     for offer in offers:
@@ -167,23 +186,34 @@ def k_lines(ev: dict, offers: list[dict], book: str) -> list[dict]:
             sides[m["side"].lower()] = p
         if sides and line is not None:
             # a label names the side as "Home Team" / "Away Team" or by its own name
-            runs = K_RUNS.match(K_SIDE.sub(lambda m: home if m.group(1) == "Home" else away, label))
-            player = next((o.get("participant") for o, _ in outs if o.get("participant")), None)
-            if player and "total runs" in label.lower():
-                out.append(_ou("player_runs", line, sides, book, player=player))
-            elif runs and not player and runs["team"] in (home, away):
+            renamed = K_SIDE.sub(lambda m: home if m.group(1) == "Home" else away, label)
+            runs = K_RUNS.match(renamed)
+            player = feedk.flip_name(next((o.get("participant") for o, _ in outs if o.get("participant")), None))
+            got = feedk.live_player_stat(label)
+            if got and (player or got[1]):
+                stat, from_label, inn = got
+                who = player or from_label
+                # team "Total Runs - Home Team…" has no participant and is not a player prop
+                if who and not (runs and not player and runs["team"] in (home, away)):
+                    extra = {"inn": inn} if inn in (1, 2) else {}
+                    if stat == "runs":
+                        out.append(_ou("player_runs", line, sides, book, player=who, **extra))
+                    else:
+                        out.append(_ou("ou", line, sides, book, market=f"{who} · {feedk.STAT_LABEL[stat]}", **extra))
+                    continue
+            if runs and not player and runs["team"] in (home, away):
                 if runs["what"]:
                     out.append(_ou("ou", line, sides, book, market=_k_session(runs)))
                 else:  # no innings named: a limited-overs side total (a Test's carries ", Innings N")
                     out.append(_ou("team_runs", line, sides, book, team=runs["team"], inn=int(runs["inn"] or 1)))
             else:
-                name = K_SIDE.sub(lambda m: home if m.group(1) == "Home" else away, label)
-                out.append(_ou("ou", line, sides, book, market=f"{name} - {player}" if player else name))
+                out.append(_ou("ou", line, sides, book, market=f"{renamed} - {player}" if player else renamed))
             continue
         name = K_SIDE.sub(lambda m: home if m.group(1) == "Home" else away, label)
         pick = _pick(name, [((o.get("participant") or o.get("englishLabel") or o.get("label") or "").strip(), p) for o, p in outs], book)
         if pick:
             out.append(pick)
+    out.sort(key=_line_priority)
     return out[:MAX_LINES]
 
 

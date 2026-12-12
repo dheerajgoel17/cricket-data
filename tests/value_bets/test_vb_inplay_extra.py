@@ -43,11 +43,34 @@ def test_feed_k_reads_team_totals_other_over_unders_and_picks_and_leaves_the_mat
     fall = by[("ou", "Pakistan Runs at Fall of Wicket 4 1st Innings")]
     assert (fall["over"], fall["under"]) == (1.9, None)
     pl = by[("player_runs", "Saud Shakeel")]
-    assert (pl["line"], pl["over"], pl["under"]) == (31.5, 1.85, 1.85)
+    assert (pl["line"], pl["over"], pl["under"], pl.get("inn")) == (31.5, 1.85, 1.85, 1)
     nxt = by[("pick", "Next Batter Out - Pakistan, Innings 1, Wicket 4")]
     assert nxt["outcomes"] == [{"label": "Saud Shakeel", "price": 3.0}, {"label": "Babar Azam", "price": 4.5}]
     yn = by[("pick", "Wicket - Pakistan, Innings 1, Over 42")]
     assert yn["outcomes"] == [{"label": "Yes", "price": 11.0}, {"label": "No", "price": 1.05}]
+
+
+def test_feed_k_reads_player_fours_sixes_wickets_points_with_innings_scope():
+    ev = {"homeName": "South Africa (W)", "awayName": "India (W)"}
+    offers = [
+        k_offer("Total Fours - Dercksen, Annerie - 2nd Innings", [
+            k_out("Over 2.5", 1830, participant="Dercksen, Annerie"), k_out("Under 2.5", 1870, participant="Dercksen, Annerie")]),
+        k_offer("Player's Total Sixes - Innings 1", [
+            k_out("Over 0.5", 1900, participant="Sune Luus"), k_out("Under 0.5", 1800, participant="Sune Luus")]),
+        k_offer("Bowler's Total Wickets - Innings 2", [
+            k_out("Over 1.5", 2000, participant="Deepti Sharma"), k_out("Under 1.5", 1700, participant="Deepti Sharma")]),
+        k_offer("Player Performance - Innings 1", [
+            k_out("Over 40.5", 1850, participant="Marizanne Kapp"), k_out("Under 40.5", 1850, participant="Marizanne Kapp")]),
+        k_offer("Total Runs - Home Team, Innings 2", [k_out("Over", 1900, line=250500), k_out("Under", 1800, line=250500)]),
+    ]
+    lines = ix.k_lines(ev, offers, "Dafabet")
+    by = {(x["kind"], x.get("player") or x.get("team") or x.get("market")): x for x in lines}
+    fours = by[("ou", "Annerie Dercksen · Fours")]
+    assert (fours["line"], fours["over"], fours["under"], fours.get("inn"), fours["book"]) == (2.5, 1.83, 1.87, 2, "Dafabet")
+    assert (by[("ou", "Sune Luus · Sixes")]["inn"], by[("ou", "Sune Luus · Sixes")]["line"]) == (1, 0.5)
+    assert (by[("ou", "Deepti Sharma · Wickets")]["inn"], by[("ou", "Deepti Sharma · Wickets")]["line"]) == (2, 1.5)
+    assert (by[("ou", "Marizanne Kapp · Points")]["inn"], by[("ou", "Marizanne Kapp · Points")]["line"]) == (1, 40.5)
+    assert by[("team_runs", "South Africa (W)")]["inn"] == 2
 
 
 def test_feed_k_sessions_and_side_totals_take_the_shared_names():
@@ -56,9 +79,11 @@ def test_feed_k_sessions_and_side_totals_take_the_shared_names():
               "Total Runs - South", "Total Runs - South, Overs 1-20", "Total Runs - South, Over 19, Delivery 1"]
     offers = [{"criterion": {"englishLabel": label}, "outcomes": [{"englishLabel": s, "line": 12500, "odds": 1900, "status": "OPEN"} for s in ("Over", "Under")]} for label in labels]
     got = [(x["kind"], x.get("team") or x.get("market")) for x in ix.k_lines({"homeName": "North", "awayName": "South"}, offers, "BookK")]
-    assert got == [("team_runs", "North"), ("ou", "South Runs in Over 7"), ("ou", "North Over 1 Delivery 2 Runs"), ("ou", "North First 12 Overs Runs"),
+    # team_runs before other ou (line-budget priority); order inside each band is stable
+    assert got == [("team_runs", "North"), ("team_runs", "South"),
+                   ("ou", "South Runs in Over 7"), ("ou", "North Over 1 Delivery 2 Runs"), ("ou", "North First 12 Overs Runs"),
                    ("ou", "South Runs at Fall of Wicket 3"), ("ou", "North Runs in Over 42 2nd Innings"),
-                   ("team_runs", "South"), ("ou", "South First 20 Overs Runs"), ("ou", "South Over 19 Delivery 1 Runs")]
+                   ("ou", "South First 20 Overs Runs"), ("ou", "South Over 19 Delivery 1 Runs")]
 
 
 def e_out(name, dec, status="A"):

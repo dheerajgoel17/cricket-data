@@ -98,6 +98,24 @@ def test_milestone_lines():
     assert [feedk.milestone_line(x) for x in ("To score a Half-Century - Innings 1", "To score a Century", "To score at least 30 Runs", "To score a duck")] == [49.5, 99.5, 29.5, None]
 
 
+def test_innings_of_reads_ordinal_and_numbered_forms():
+    assert feedk.innings_of("Player's Total Fours - Innings 2") == 2
+    assert feedk.innings_of("Total Fours - Dercksen, Annerie - 2nd Innings") == 2
+    assert feedk.innings_of("Saud Shakeel - Total Runs - 1st Innings") == 1
+    assert feedk.innings_of("Player's Total Runs") is None
+
+
+def test_women_competition_path_sets_gender_hint_when_sides_are_untagged():
+    ev, offers = load("feedk_t20.json")
+    # sides lose their (W) tag; the competition path still says Women
+    ev = {**ev, "homeName": "Melbourne Renegades", "awayName": "Sydney Thunder"}
+    runs = next(b for b in offers if b["criterion"]["label"] == "Player's Total Runs")
+    rows, _, _ = feedk.parse_event(ev, [runs], "feedk_a", STAMP)
+    assert rows and rows[0]["gender_hint"] == "female"
+    assert rows[0]["match"] == "Melbourne Renegades vs Sydney Thunder"
+    assert rows[0]["competition"] == "T20 Womens Big Bash"
+
+
 def test_books_come_from_the_environment(monkeypatch):
     monkeypatch.delenv("FEEDK_BOOKS", raising=False)
     monkeypatch.delenv("FEEDK_URL", raising=False)

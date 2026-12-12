@@ -40,18 +40,38 @@ const NOT_OVER_TOTAL = /boundar|\bfours?\b|\bsix(?:es)?\b|\bwkts?\b|p(?:artner)?
 const ONE_BALL = /\bdeliver(?:y|ies)\b|\b(?:\d+(?:st|nd|rd|th)|next)\s+ball\b|\bball\s+\d|\b\d+\.\d\s+ball\b/i;
 
 const BATTER_TOTAL = /^(.+?)\s+(balls(?: faced)?|boundaries)$/i;
+/** Feed I / Feed K house style: "{player} · Fours|Sixes|Wickets|Points". */
+const PLAYER_DOT_STAT = /^(.+?) · (Fours|Sixes|Wickets|Points)$/i;
+const DOT_STAT = { Fours: "fours", Sixes: "sixes", Wickets: "wickets", Points: "points" };
 const NON_BATTER = /\b(?:total|team|match|innings?|overs?|wickets?|wkts?|p(?:artner)?ship|first|next|only|combined|most)\b|[0-9/]/i;
 const DISMISSAL_METHOD = /\b(?:dismissal[ -]method|method of dismissal)\b/i;
 const WICKET_CAUGHT = /^(.+?\s+\d+(?:st|nd|rd|th))\s+(?:wkt|wicket)\s+caught out$/i;
 const EXPLICIT_CAUGHT = /^(.+?)\s+(?:to be |will be )?caught(?: out)?$/i;
+/** VBET-style "2nd Inning S Luus" / "1st Innings A Dercksen" baked into the player field. */
+const PLAYER_INN_PREFIX = /^(?:([12])(?:st|nd)|1st|2nd)\s+innings?\s+(.+)$/i;
+
+/** Strip a leading 1st/2nd innings tag from a player spelling; `{ player, inn }` with `inn` null when none. */
+export function cleanPlayerScope(name) {
+  const m = PLAYER_INN_PREFIX.exec(String(name || "").trim());
+  if (!m) return { player: String(name || "").trim(), inn: null };
+  const ord = (m[1] || m[0]).toString();
+  return { player: m[2].trim(), inn: /^2/.test(ord) ? 2 : 1 };
+}
 
 function propName(market, sides) {
-  const batter = market.kind === "ou" ? BATTER_TOTAL.exec(market.market) : market.kind === "pick" ? EXPLICIT_CAUGHT.exec(market.market) : null;
+  const batter = market.kind === "ou"
+    ? (PLAYER_DOT_STAT.exec(market.market) || BATTER_TOTAL.exec(market.market))
+    : market.kind === "pick" ? EXPLICIT_CAUGHT.exec(market.market) : null;
   const name = batter?.[1].trim();
   return name && !NON_BATTER.test(name) && !sides.some((side) => sameTeam(side, name)) ? name : null;
 }
 
-const batterStat = (market) => market.kind === "pick" ? "caught" : /\bballs(?: faced)?$/i.test(market.market) ? "balls" : "boundaries";
+const batterStat = (market) => {
+  if (market.kind === "pick") return "caught";
+  const dot = PLAYER_DOT_STAT.exec(market.market || "");
+  if (dot) return DOT_STAT[dot[2]] || "boundaries";
+  return /\bballs(?: faced)?$/i.test(market.market || "") ? "balls" : "boundaries";
+};
 
 /** Display genuine binary quotes for a caught dismissal, including a single wicket's 0.5 line. */
 function displayMarket(l) {
@@ -83,7 +103,7 @@ export const shownLive = (l) => {
 
 const escRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const OVER_NO = /(?:\b(\d+(?:st|nd|rd|th))\s+over\b|\bover\s+(\d+)\b)/i;
-const PLAYER_STAT = / · (?:Fours|Sixes|Wickets)$/;
+const PLAYER_STAT = / · (?:Fours|Sixes|Wickets|Points)$/;
 const ODD_EVEN = /\bodd\s*(?:\/|or)\s*even\b/i;
 /**
  * The title of a live market the page cannot score, in one house style (the scored rows read "AND · Over 1 runs"): the side's name is dropped (its badge and the "AND ·" prefix say it), the book's
@@ -307,11 +327,13 @@ export const totalId = (team, inn) => `total|${core(team)}|${inn || 1}`;
  * a line that moves by a run is the same market. `sides` are the match's two names.
  */
 export function marketId(l, sides = []) {
-  if (l.kind === "player_runs") return `player|runs|${flat(l.player)}`;
+  // Append |1 / |2 only when scoped so unscoped trail keys stay `player|runs|name` (backward compatible).
+  const scope = lineScope(l), scopeSuffix = scope ? `|${scope}` : "";
+  if (l.kind === "player_runs") return `player|runs|${flat(cleanPlayerScope(l.player).player)}${scopeSuffix}`;
   if (l.kind === "team_runs") return totalId(l.team, l.inn);
   if (l.kind === "pick") return `pick|${flat(l.market)}`;
   const batter = propName(l, sides);
-  if (batter) return `player|${batterStat(l)}|${flat(batter)}`;
+  if (batter) return `player|${batterStat(l)}|${flat(batter)}${scopeSuffix}`;
   const s = parseLiveOu(l.market, sides);
   // "Only 6th Wkt Boundaries" is another book's "6th wkt Pship Boundaries"
   return s && (s.team || !liveMarketSide(l.market, sides)) ? sessionId(s.key, s.team, s.inn) : `ou|${flat(l.market).replace(/\bonly (\d+(?:st|nd|rd|th)) (?:wkt|wicket) boundaries\b/, "$1 wkt pship boundaries")}`;
@@ -390,12 +412,14 @@ function onePerBatter(rows) {
 }
 
 /**
- * The lines data (`{ lines, fancy }`, what the tables read) with live player runs and team totals folded in alongside pre-match rows (two rows when both exist; tables then split Pre-match / In-play):
+ * The lines data (`{ lines, fancy }`, what the tables read) with live player props and team totals folded in alongside pre-match rows (two rows when both exist; tables then split Pre-match / In-play):
  * - a batter's innings-runs line becomes a `lines` entry (`live: true`, `opened` from `first` via `stampFirst`);
+ * - player fours / sixes / wickets / points / balls / boundaries (`"{player} · Fours"` etc.) become Props rows the same way;
  * - a side's innings-total becomes a `fancy` entry (`live: true`) beside any pre-match `team_total_runs` for that side and innings;
  * - a milestone at a rung with no pre-match line at that rung becomes a props row; a rung that was priced stays pre-match only;
  * - every other line (over / under or pick, `shownLive`), and a batter who cannot be linked, goes to `live`: `[{ home, away, start_utc, fmt, markets }]`, shown as live rows.
- * `resolve(name, [home, away])` links a book's player name to `{ pid, name, team }` (or null). A Test's "Innings Runs" is the batter's current innings: `innOf(team, [home, away])` is 1 or 2. `soFarOf` / `teamRunsOf` are kept for callers but no longer gate what is shown. A match the books never priced before it started takes its fixture from `fixtures`. Returns `doc` itself when there is nothing live.
+ * Innings scope: explicit `inn` on the snapshot (or a "1st/2nd Inning(s)" prefix on the player name) wins; else current dig only for unscoped player_runs / "innings runs"; else unscoped (CMM).
+ * `resolve(name, [home, away])` links a book's player name to `{ pid, name, team }` (or null). `soFarOf` / `teamRunsOf` are kept for callers but no longer gate what is shown. A match the books never priced before it started takes its fixture from `fixtures`. Returns `doc` itself when there is nothing live.
  * @param {any} doc
  * @param {any} inplay
  * @param {any} [resolve]
@@ -437,21 +461,33 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
         ? { pid: hit.pid, name: hit.player, team: hit.team }
         : resolve?.(name, sides) || null;
     };
+    /**
+     * Scope for a live prop: explicit `inn` on the snapshot wins; else current dig only for unscoped
+     * player_runs / "innings runs" (Book A style); else unscoped (CMM) — never invent 1st innings for fours etc.
+     */
+    const propInn = (l, team, cleanedInn = null) => {
+      if (cleanedInn === 1 || cleanedInn === 2) return cleanedInn;
+      if (Number.isFinite(l.inn) && l.inn >= 1) return l.inn;
+      if (l.kind === "player_runs" || /innings runs$/i.test(l.market || "")) return innsOf(team);
+      return 0;
+    };
     const putProp = (l, player, stat) => {
-      const who = link(player);
-      const inn = innsOf(who?.team);
+      const cleaned = cleanPlayerScope(player);
+      const who = link(cleaned.player);
+      const inn = propInn(l, who?.team, cleaned.inn);
       if (!who?.pid || stat === "caught") {
-        markets.push({ ...l, player: who?.name || player, book_name: player, pid: who?.pid, team: who?.team, stat, inn, book: l.book || FEED_BOOK });
+        markets.push({ ...l, player: who?.name || cleaned.player, book_name: cleaned.player, pid: who?.pid, team: who?.team, stat, inn, book: l.book || FEED_BOOK });
         return;
       }
       const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: l.over, under: l.under, live: true, ...heldOf(l), ...(l.main ? { main: true } : {}), ...(l.first != null ? { opened: l.first } : {}) };
       const at = addLines.find((x) => x.pid === who.pid && x.stat === stat && x.line === l.line && lineScope(x) === inn);
       if (at) at.books.push(quote);
-      else addLines.push({ ...info, pid: who.pid, player: who.name || player, book_name: player, team: who.team || "", stat, ...(inn ? { inn } : {}), line: l.line, match: label, books: [quote] });
+      else addLines.push({ ...info, pid: who.pid, player: who.name || cleaned.player, book_name: cleaned.player, team: who.team || "", stat, ...(inn ? { inn } : {}), line: l.line, match: label, books: [quote] });
     };
     for (const l of collapseLines(m.lines, sides)) {
       if (l.kind === "player_runs") {
-        putProp({ ...l, kind: "ou", market: l.player + " innings runs" }, l.player, "runs");
+        const cleaned = cleanPlayerScope(l.player);
+        putProp({ ...l, player: cleaned.player, ...(cleaned.inn ? { inn: cleaned.inn } : {}), kind: "ou", market: cleaned.player + " innings runs" }, cleaned.player, "runs");
       } else if (l.kind === "team_runs") {
         const team = [refHome, refAway].find((t) => sameTeam(t, l.team)) || l.team;
         const opened = l.first != null ? { line: l.first } : null;
@@ -459,14 +495,16 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
       } else if (l.kind === "pick" && milestoneRows(l).length) {
         // a batter's milestone is a props row only when that rung was not priced before the start; a batter who cannot be linked keeps the market as it is listed
         let unlinked = false;
+        const msInn = Number.isFinite(l.inn) && l.inn >= 1 ? l.inn : null;
         for (const ms of milestoneRows(l)) {
-          const who = link(ms.player);
+          const cleaned = cleanPlayerScope(ms.player);
+          const who = link(cleaned.player);
           if (!who?.pid) { unlinked = true; continue; }
-          const inn = innsOf(who.team);
+          const inn = cleaned.inn || msInn || innsOf(who.team);
           if (lines.some((x) => pairOf(x) === pair && x.stat === "runs" && x.pid === who.pid && lineScope(x) === inn && x.line === ms.line && !x.books?.every((b) => b.live))) continue;
           const quote = { source: l.book || FEED_BOOK, kind: "bookmaker", over: ms.over, under: ms.under, live: true, milestone: true, ...heldOf(l) }, at = addLines.find((x) => x.pid === who.pid && x.stat === "runs" && x.line === ms.line && lineScope(x) === inn);
           if (at) at.books.push(quote);
-          else addLines.push({ pid: who.pid, player: who.name || ms.player, book_name: ms.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: ms.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
+          else addLines.push({ pid: who.pid, player: who.name || cleaned.player, book_name: cleaned.player, team: who.team || "", fmt: ref.fmt, stat: "runs", ...(inn ? { inn } : {}), line: ms.line, match: label, competition: ref.competition, start_utc: ref.start_utc, books: [quote] });
         }
         if (unlinked && shownLive(l)) markets.push({ ...l, book: l.book || FEED_BOOK });
       } else if (shownLive(l)) {
