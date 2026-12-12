@@ -68,3 +68,38 @@ def test_live_day_one_total_waits_for_stumps_and_voids_a_short_day():
     assert settle_live_day(tip(), live_body(innings=({"runs": 120, "overs": 50.0},)))["status"] == "void"  # 300 balls, a reduced day
     assert settle_live_day(tip(), live_body(innings=({"runs": 296, "overs": 50.0},)))["status"] == "lost"  # the line was passed anyway
     assert settle_live_day(tip(), live_body(start="2026-12-20T02:20:00Z")) is None
+
+
+def test_verified_completed_day_is_fallback_not_an_override(tmp_path):
+    from value_bets.tips_settle import verified_test_days
+
+    path = tmp_path / "verified_test_days.csv"
+    header = "date,team_a,team_b,day,session,runs,wickets,balls,source_url\n"
+    row = "2026-12-09,Australia,New Zealand,1,,294,6,540,https://example.org/day-one-report\n"
+    path.write_text(header + row)
+    posted = tip(posted_at="2026-12-06T18:23:00Z", match_a="AUS", match_b="NZ", line=294.5)
+    result = settle_day(posted, verified_test_days({}, path))
+    assert (result["status"], result["result_value"]) == ("won", 294)
+    existing = {"normal": [{"date": "2026-12-09", "team_a": "Australia", "team_b": "New Zealand",
+                            "day": "1", "session": "", "runs": "295", "balls": "540"}]}
+    assert verified_test_days(existing, path) == existing
+    path.write_text(header + row + row)
+    assert verified_test_days({}, path) == {}
+
+
+def test_completed_test_innings_settles_before_match_result():
+    from value_bets.tips_settle import settle_completed_test_innings
+
+    pick = {"kind": "fancy", "market": "team_total_runs", "team": "IND W", "side": "under", "line": 370.5,
+            "inn": 1, "odds": 2, "units": 1, "posted_at": "2026-12-10T08:22:00Z",
+            "match_a": "SAW", "match_b": "INDW", "text": "IND W 1st Inns Runs 371 Not"}
+    a, b = "South Africa Women", "India Women"
+    card = {"fmt": "Test", "status": "live", "start": "2026-12-09T08:00:00Z", "teams": [{"name": a}, {"name": b}],
+            "innings": [{"n": 1, "team": a, "runs": 276, "wkts": 10}, {"n": 2, "team": b, "runs": 457, "wkts": 10},
+                        {"n": 3, "team": a, "runs": 159, "wkts": 2}]}
+    grade = settle_completed_test_innings(pick, {"matches": [card]})
+    assert (grade["status"], grade["result_value"], grade["pnl_u"]) == ("lost", 457, -1.0)
+    assert settle_completed_test_innings({**pick, "inn": 0}, {"matches": [card]}) is None
+    assert settle_completed_test_innings({**pick, "inn": 2}, {"matches": [card]}) is None
+    card["innings"][1]["wkts"] = 9
+    assert settle_completed_test_innings(pick, {"matches": [card]}) is None
