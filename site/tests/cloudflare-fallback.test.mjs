@@ -55,6 +55,8 @@ test("fallback protects site data and keeps shared player links usable", async (
     await fetch("/api/og?f=match&fm=team_runs%3A2&sc=1&poster=1");
     assert.equal(cardRequests.at(-1).searchParams.get("fm"), "team_runs:2");
     assert.equal(cardRequests.at(-1).searchParams.has("vcard"), false);
+    await fetch("/api/og?p=1&stat=runs&line=20.5&poster=1");
+    assert.equal(cardRequests.at(-1).searchParams.get("vposter"), "2");
     assert.equal((await fetch("/api/card", browser, { ...env, CARD_API_KEY: "test-bot" })).status, 401);
     const share = await fetch("/share/player/1/runs/20.5", { ...browser, "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" });
     assert.equal(share.headers.get("location"), "/player/1?stat=runs&line=20.5");

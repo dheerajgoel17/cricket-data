@@ -1,10 +1,17 @@
 // The form of a prop card (L5 / last five / hit rates), read from the stats store in one format, never mixed. Shared by api/og.js (Node) and the Cloudflare card renderer.
 import { propForm } from "./card.js";
+import { bookLogoStem } from "./books.js";
 import { dominantFormat } from "./props.js";
 import { STATS } from "./rules.js";
 import { Resolver } from "./resolve.js";
 import { runPlan } from "./plan.js";
 import { fmtIndex } from "./util.js";
+
+/** Keep the bookmaker box when only one price is listed. */
+export function posterBookFields(f) {
+  if (f.bookLines?.length || !f.price) return f;
+  return { ...f, bookTitle: `BOOKS AT ${f.line}`, bookLines: [{ line: f.line, price: f.price, book: f.book, stem: bookLogoStem(f.source), best: true }] };
+}
 
 /** L5 / last / hit rate from this player's shard in one format (never mixed). Times out so a slow shard does not drop the JPEG. */
 export async function attachForm(f, store) {

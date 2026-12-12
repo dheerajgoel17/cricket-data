@@ -28,27 +28,27 @@ const CSS = `*{box-sizing:border-box}html,body{margin:0;padding:0;background:#0f
 .chart{left:64px;top:424px;width:470px;height:190px}.bars{position:relative;display:flex;gap:16px;margin-top:22px}.col{width:81px;text-align:center}.track{position:relative;height:68px;border-radius:8px;background:#1c1c1e;overflow:hidden}.fill{position:absolute;left:0;right:0;bottom:0;border-radius:8px}.fig{font-size:20px;line-height:22px;height:22px;margin-bottom:5px}.vs{margin-top:8px;font-size:15px;font-weight:500;color:#8e8e93;line-height:18px}.ln{position:absolute;left:-4px;right:0;border-top:2px dashed #fff}.lv{position:absolute;left:478px;font-size:18px;color:#8e8e93;transform:translateY(-50%)}
 .crest-name{top:376px;width:240px;text-align:center;font-size:27px;line-height:1.1;color:#0f0f0f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}`;
 
-function shell(body, { css, script }) {
+function shell(body, { css, script, layout = "" }) {
   return `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https:; style-src 'unsafe-inline' https:; font-src https:; script-src 'unsafe-inline'">
-${css ? `<link rel="stylesheet" href="${esc(css)}">` : ""}<style>${CSS}</style><body>${body}<script>${script || ""}(async()=>{try{await document.fonts.load('700 20px Satoshi');await document.fonts.load('500 20px Satoshi');await document.fonts.load('700 20px "Barlow Condensed"');await Promise.all([...document.images].map((i)=>i.complete?0:new Promise((r)=>{i.onload=i.onerror=r})));}catch(e){}document.body.dataset.ready="1"})()</script>`;
+${css ? `<link rel="stylesheet" href="${esc(css)}">` : ""}<style>${CSS}${layout}</style><body>${body}<script>${script || ""}(async()=>{try{await document.fonts.load('700 20px Satoshi');await document.fonts.load('500 20px Satoshi');await document.fonts.load('700 20px "Barlow Condensed"');await Promise.all([...document.images].map((i)=>i.complete?0:new Promise((r)=>{i.onload=i.onerror=r})));}catch(e){}document.body.dataset.ready="1"})()</script>`;
 }
 
 /** One bar chart of `bars` ([{ value, vs?, state? }]) against `line`; `colour(bar)` picks the bar's class. */
-function chart(bars, line, colour, { width = 470, rowW = 81, gap = 16, trackH = 68, showVs = true } = {}) {
+function chart(bars, line, colour, { width = 470, rowW = 81, gap = 16, trackH = 68, showDates = false } = {}) {
   const vals = bars.map((b) => Number(b.value)).filter(Number.isFinite);
   if (!vals.length) return "";
   const max = Math.max(line, ...vals, 1) * 1.2, ly = trackH - (line / max) * trackH;
   const cols = bars.map((b) => {
     const v = Number(b.value), cl = colour(b), h = Math.max(4, (v / max) * trackH);
-    return `<div class="col" style="width:${rowW}px"><div class="fig n ${cl}">${esc(v)}</div><div class="track"><div class="fill" style="height:${h.toFixed(1)}px;background:${cl === "g" ? "#27da8e" : cl === "r" ? "#ff4444" : "#f5a524"}"></div></div>${showVs ? `<div class="vs">${esc(abbr(b.vs))}</div>` : ""}</div>`;
+    return `<div class="col" style="width:${rowW}px"><div class="fig n ${cl}">${esc(v)}</div><div class="track" style="height:${trackH}px"><div class="fill" style="height:${h.toFixed(1)}px;background:${cl === "g" ? "#27da8e" : cl === "r" ? "#ff4444" : "#f5a524"}"></div></div><div class="vs">${showDates && b.date ? `${esc(b.date)}<br>` : ""}${esc(abbr(b.vs))}</div></div>`;
   }).join("");
   const top = 27 + ly;
   return `<div class="bars" style="gap:${gap}px;width:${width}px">${cols}<div class="ln" style="top:${top.toFixed(1)}px"></div><div class="lv n" style="top:${top.toFixed(1)}px">${esc(line)}</div></div>`;
 }
 
-function bookChip(origin, stem, name) {
+function bookArt(origin, stem, name) {
   const file = stem && bookLogoFile(stem);
-  return file ? `<span class="chip"><img src="${esc(origin)}/books/${esc(file)}" alt="${esc(name)}"></span>` : (name ? `<span class="chip">${esc(name)}</span>` : "");
+  return file ? `<img src="${esc(origin)}/books/${esc(file)}" alt="${esc(name)}">` : esc(name);
 }
 
 function portrait(f) {
@@ -71,6 +71,56 @@ const PORTRAIT_SCRIPT = `{
   position();
   document.querySelectorAll('.portrait img').forEach((img) => { img.addEventListener('load', position); img.addEventListener('error', position); });
 }`;
+
+const POSTER_CSS = `
+body{width:1080px;height:1350px}.poster-header{position:relative;height:440px;overflow:hidden;border-bottom:2px solid #2c2c2e;background:radial-gradient(circle 320px at 810px 250px,#27da8e38,transparent)}
+.poster-title{position:absolute;left:44px;top:38px;width:540px}.poster-title h1{margin:0;font-size:62px;line-height:1.04;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.poster-title p{margin:14px 0 0;font-size:28px;line-height:1.1;font-weight:500}
+.poster-photo{left:580px;top:0;width:460px;height:100%}.poster-photo .initials{top:110px;color:#27da8e}
+.poster-crests{position:absolute;left:44px;bottom:34px;display:flex;gap:14px;align-items:center;font-size:30px}.poster-crest{width:170px;text-align:center;font-size:62px}.poster-crest img{width:170px;height:130px;object-fit:contain;display:block}
+.poster-stats{position:absolute;left:44px;top:500px;width:660px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+.poster-stats dl{margin:0;min-width:0}.poster-stats dt,.poster-books h2{color:#8e8e93;font-size:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}.poster-stats dd{margin:8px 0 0;font-size:46px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.poster-stats small{font-size:24px;margin-left:8px}.poster-stats .prop-value{font-size:34px}
+.poster-books{position:absolute;right:44px;top:470px;width:296px;padding:16px 12px;border:2px solid #2c2c2e;border-radius:26px;background:#161618}.poster-books h2{margin:0 12px 8px}
+.poster-quote{height:81px;border:2px solid transparent;border-radius:14px;padding:7px 12px}.poster-quote.best{border-color:#27da8e}.poster-quote div{display:flex;justify-content:space-between;font-size:39px}.poster-quote span{display:block;font-size:17px;color:#8e8e93;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.poster-quote img{height:22px;max-width:130px;object-fit:contain;display:block}
+.poster-chart{position:absolute;left:44px;top:904px}.poster-chart .bars{margin-top:13px}.poster-chart .lv{left:946px;font-size:22px}.poster-chart .vs{font-size:22px;line-height:25px}.poster-chart .fig{font-size:26px}.poster-chart .track{background:#161618}
+.poster-footer .brand{left:44px;top:auto;bottom:44px}
+`;
+
+function playColour(value, line, under) {
+  if (value === line) return "a";
+  return (under ? value < line : value > line) ? "g" : "r";
+}
+
+/** The 4:5 player file published by the Share button and card maker. */
+export function playerPosterHtml(f, { origin = "", css = "" } = {}) {
+  const under = f.side === "under";
+  const crest = (photos, team) => {
+    const src = https(photos);
+    return `<span class="poster-crest n mut">${src ? `<img src="${esc(src)}" alt="${esc(team)}">` : esc(abbr(team))}</span>`;
+  };
+  const cell = (label, value, colour = "", sub = "") => `<dl><dt class="n">${esc(label)}</dt><dd class="n ${colour}">${esc(value)}${sub ? `<small class="mut">${esc(sub)}</small>` : ""}</dd></dl>`;
+  const rate = (label, record) => record?.p == null ? cell(label, "--", "mut") : cell(label, `${Math.round(record.p * 100)}%`, record.p >= 0.6 ? "g" : record.p < 0.4 ? "r" : "", `${record.hits}/${record.played}`);
+  const stats = [
+    cell([f.year, "Avg"].filter(Boolean).join(" "), f.season?.mean == null ? "--" : Number(f.season.mean.toFixed(1)), f.season?.mean == null ? "mut" : f.season.mean > f.line ? "g" : "r"),
+    cell("Line", `${under ? "Under" : "Over"} ${f.line}`),
+    cell("Prop", f.stat, "prop-value"),
+    rate([f.year, "Hit rate"].filter(Boolean).join(" "), f.season),
+    cell(f.fair ? `Fair · ${f.fair.label}` : "Fair", f.fair?.odds?.toFixed(2) ?? "--"),
+    cell(f.book ? `Listed · ${f.book}` : "Listed", f.price?.toFixed(2) ?? "--", f.price ? "g" : "mut"),
+    rate("Last 5 hit", f.l5),
+    rate(f.h2h ? `vs ${abbr(f.h2h.name)}` : "vs Opp", f.h2h),
+    rate(f.atGround ? `At ${f.atGround.name}` : "At ground", f.atGround),
+  ].join("");
+  const quotes = (f.bookLines || []).slice(0, 4).map((row) => `<div class="poster-quote${row.best ? " best" : ""}">
+    <div class="n">${esc(row.line)}<b class="${row.best ? "g" : "mut"}">${row.price.toFixed(2)}</b></div><span>${bookArt(origin, row.stem, row.book)}</span></div>`).join("");
+  const recent = (f.recent?.length ? f.recent : f.last5 || []).slice(-8);
+  const bars = recent.length ? chart(recent, f.line, (b) => playColour(Number(b.value), f.line, under), { width: 932, rowW: 103, gap: 14, trackH: 200, showDates: true }) : "";
+  return shell(`<header class="poster-header"><div class="abs poster-photo">${portrait(f)}</div>
+    <div class="poster-title"><h1>${esc(f.name)}</h1><p class="mut">${esc(f.team)}</p><p class="mut">${esc([f.fmt, f.role].filter(Boolean).join(" · "))}</p></div>
+    <div class="poster-crests">${crest(f.teamPhotos, f.team)}${f.opp ? `<span class="mut">v</span>${crest(f.oppPhotos, f.opp)}` : ""}</div></header>
+    <section class="poster-stats">${stats}</section>${quotes ? `<aside class="poster-books"><h2 class="n">${esc(f.bookTitle || "Book lines")}</h2>${quotes}</aside>` : ""}
+    ${bars ? `<section class="poster-chart"><div class="n mut" style="font-size:25px">Last ${recent.length} innings</div>${bars}</section>` : ""}
+    <footer class="poster-footer">${BRAND}</footer>`, { css, script: PORTRAIT_SCRIPT, layout: POSTER_CSS });
+}
 
 /** Standalone player, fixture and venue previews use the layout from renderCard. */
 export function pageCardHtml(f, { css = "" } = {}) {
@@ -95,19 +145,14 @@ export function propCardHtml(f, { origin = "", css = "" } = {}) {
   const l5 = f.l5 && f.l5.played >= 3 ? f.l5 : null;
   const bars = (f.last5 || []).slice(-5);
   const play = f.side === "under" ? "UNDER" : "OVER";
-  const colour = (b) => {
-    const v = Number(b.value);
-    if (v === f.line) return "a";
-    const overHit = v > f.line;
-    return (f.side === "under" ? !overHit : overHit) ? "g" : "r";
-  };
+  const colour = (b) => playColour(Number(b.value), f.line, f.side === "under");
   const stem = f.source ? bookLogoStem(f.source) : "";
   const body = `<div class="green">${portrait(f)}
 ${l5 ? `<div class="sticker"><div class="n g">${l5.hits}/${l5.played}</div><div class="n mut">${play} IN LAST ${l5.played}</div></div>` : ""}</div>
 ${BRAND}
 <div class="abs name">${esc(f.name)}</div>${meta ? `<div class="abs meta mut">${esc(meta)}</div>` : ""}
 <div class="abs label n g">${esc(String(f.stat || ""))}</div><div class="abs head n">${play} ${esc(f.line)}</div>
-${f.price ? `<div class="abs row">${bookChip(origin, stem, f.book)}<span class="price n g">${f.price.toFixed(2)}</span></div>` : ""}
+${f.price ? `<div class="abs row">${f.book ? `<span class="chip">${bookArt(origin, stem, f.book)}</span>` : ""}<span class="price n g">${f.price.toFixed(2)}</span></div>` : ""}
 ${bars.length ? `<div class="abs chart"><div class="n mut" style="font-size:20px">LAST 5 INNINGS</div>${chart(bars, f.line, colour)}</div>` : ""}`;
   return shell(body, { css, script: PORTRAIT_SCRIPT });
 }

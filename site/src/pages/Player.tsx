@@ -222,7 +222,7 @@ function PlayerScreen({ idx }: { idx: number }) {
     void (async () => {
       try {
         const sideQ = plan.side === "under" ? "&side=under" : "";
-        const r = await fetch(`/api/og?p=${idx}&stat=${encodeURIComponent(stat)}&line=${shareLine}${sideQ}&poster=1`);
+        const r = await fetch(`/api/og?p=${idx}&stat=${encodeURIComponent(stat)}&line=${shareLine}${sideQ}&poster=1`, { cache: "no-store" });
         if (!r.ok || !/^image\//.test(r.headers.get("content-type") || "")) throw new Error("poster");
         await sendShareImage({ file: await r.blob(), text, title: name, filename: `fancy-${idx}-${stat}-${shareLine}${plan.side === "under" ? "-under" : ""}.png`, copied: () => toast("Copied"), saved: () => toast("Image saved") });
       } catch {

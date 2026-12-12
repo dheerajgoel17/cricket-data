@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-12 — Player Share PNG
+- **Path:** `site/cloudflare/card-html.js`, `site/cloudflare/cards.js`, `site/packages/engine/card-form.js`
+- **Change:** Restored the 4:5 player poster on Cloudflare with the shared player history and bookmaker fields. The image has the player header, form and price grid, book lines with logos, and last-innings chart.
+- **Callers:** Player Share button, player links in the card maker, and player poster requests to the bot API.
+
 ### 2026-12-12 — Social share cards
 - **Path:** `site/cloudflare/card-html.js`, `site/cloudflare/cards.js`, `site/src/lib/share.ts`
 - **Change:** Restored the dark page artwork with the Fancy.cash mark, site typography and page-specific content on Cloudflare. Match Fancy shares carry the selected market and team or match scope. Long team names wrap within the market artwork.

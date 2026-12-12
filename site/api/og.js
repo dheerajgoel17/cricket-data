@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cardFields, cardQuery, renderCard } from "@cricket/engine/card.js";
-import { attachForm } from "@cricket/engine/card-form.js";
+import { attachForm, posterBookFields } from "@cricket/engine/card-form.js";
 import { renderPoster } from "@cricket/engine/poster.js";
 import { fancyPosterFields, renderFancyCard, renderFancyPoster } from "@cricket/engine/fancy-poster.js";
 import { teamLogos } from "@cricket/engine/photos.js";
@@ -170,7 +170,7 @@ export default async function handler(req, res) {
     if (f.pid && names && names[f.pid]) f.name = names[f.pid]; // the full name the site shows ("Maia Bouchier"), not the scorecard's initials
     f = await withTimeout(loadStore().then((store) => attachForm(f, store)), FORM_MS, f);
     const [photo, jersey, teamLogo, oppLogo] = await Promise.all([firstPhoto(f.photos), firstPhoto(f.kitPhotos), firstPhoto(f.teamPhotos), firstPhoto(f.oppPhotos)]);
-    if (q.poster && f.kind === "prop" && !f.bookLines?.length && f.price) f.bookLines = [{ line: f.line, price: f.price, book: f.book, stem: bookLogoStem(f.source), best: true }], f.bookTitle = `BOOKS AT ${f.line}`; // one book is still a box on the right, so the sheet is not lopsided
+    if (q.poster && f.kind === "prop") f = posterBookFields(f);
     const bookMarks = {}; // each listed book's own logo, by stem (the file the site's badges use)
     for (const b of f.bookLines || []) if (b.stem && !bookMarks[b.stem]) { const m = readBookMark(b.stem); if (m) bookMarks[b.stem] = m; }
     const fonts = {

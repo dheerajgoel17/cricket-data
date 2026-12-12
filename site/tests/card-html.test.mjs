@@ -1,9 +1,41 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fancyCardHtml, pageCardHtml, propCardHtml } from "../cloudflare/card-html.js";
+import { Cards } from "../cloudflare/cards.js";
 
 const prop = { kind: "prop", name: "Harry Brook", team: "England", opp: "India", fmt: "T20", stat: "Runs", line: 24.5, price: 1.83, book: "bet365", source: "bet365", initials: "HB",
   photos: ["https://img.example/face.png"], kitPhotos: ["https://img.example/kit.png"], l5: { hits: 3, played: 5, p: 0.6 }, last5: [{ value: 30, vs: "India" }, { value: 10, vs: "New Zealand" }, { value: 24.5, vs: "Pakistan" }, { value: 40, vs: "Oman" }, { value: 5, vs: "Nepal" }] };
+
+test("the player Share PNG renders the full poster with recent form and a single book's logo", async () => {
+  const screenshots = [];
+  const cards = new Cards({ storage: { get: async () => null, put: async () => {}, setAlarm: async () => {} } }, {
+    BROWSER: { quickAction: async (action, options) => {
+      screenshots.push(options);
+      return new Response("png", { headers: { "Content-Type": "image/png" } });
+    } },
+  });
+  cards.data = async () => ({
+    index: { players: { id: ["1111aaaa"], nm: ["Harry Brook"], tm: [0] }, teams: [{ n: "England" }] },
+    photos: {},
+    fixtures: [],
+    lines: { lines: [{ pid: "1111aaaa", stat: "runs", line: 24.5, fmt: "T20", team: "England", match: "England v India", books: [{ source: "bet365", over: 1.83, under: 1.95 }] }] },
+  });
+  cards.css = async () => "";
+  cards.store = Promise.resolve({
+    playerRows: async () => ({ bat: [30, 40, 11, 12, 37, 20].map((r) => ({ fmt: 0, r, date: "2026-11-03", opp: 1, v: 0 })) }),
+    teamName: () => "India",
+    venueName: () => "Oval",
+  });
+  const response = await cards.fetch(new Request("https://site.example/api/og?p=0&stat=runs&line=24.5&poster=1"));
+  assert.equal(response.headers.get("content-type"), "image/png");
+  const [shot] = screenshots;
+  assert.deepEqual(shot.viewport, { width: 1080, height: 1350 });
+  assert.equal(shot.waitForSelector.selector, "body[data-ready]");
+  assert.match(shot.html, /Last 6 innings/);
+  assert.match(shot.html, /BOOKS AT 24\.5/);
+  assert.match(shot.html, /\/books\/bet365\.svg/);
+  assert.match(shot.html, />1\.83<\/b>/);
+});
 
 test("the Cloudflare prop card carries the line, price, book logo, hit count and the last five from the same fields as the canvas card", () => {
   const html = propCardHtml(prop, { origin: "https://site.example", css: "https://site.example/assets/index-x.css" });
