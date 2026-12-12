@@ -426,3 +426,10 @@ def test_receipt_names_the_team_instead_of_total_match_sixes():
     assert (pick["team"], pick["market"], pick["side"], pick["line"]) == ("Australia", "team_total_sixes", "over", 8.5)
     assert (pick["match_a"], pick["match_b"]) == ("Australia", "England")
     assert parse_tip_text("Australia vs England\nMatch total sixes Over 8.5 @ 1.95")["market"] == "match_total_sixes"
+
+def test_youth_team_session_retains_age_group_and_fixture_sides():
+    pick = parse_tip_text("NZ U19 8 Over Runs\n43 Yes ✅\n#NZU19vAUSU19")
+    assert pick is not None
+    assert tuple(pick[k] for k in ("kind", "team", "market", "line", "match_a", "match_b")) == (
+        "fancy", "NZ U19", "overs_8", 42.5, "NZU19", "AUSU19"
+    )

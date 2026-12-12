@@ -306,3 +306,9 @@ test("an outcome caption is not a new tip; Holder PP Yes is player performance",
   const pick = parseTipText("WI v NZ\nJason Holder PP Yes 52");
   assert.deepEqual([pick.kind, pick.player_name, pick.stat, pick.line], ["prop", "Jason Holder", "points", 51.5]);
 });
+
+test("youth team sessions retain the age group and both fixture sides", () => {
+  const p = parseTipText("NZ U19 8 Over Runs\n43 Yes ✅\n#NZU19vAUSU19");
+  assert.deepEqual([p.kind, p.team, p.market, p.line, p.match_a, p.match_b],
+    ["fancy", "NZ U19", "overs_8", 42.5, "NZU19", "AUSU19"]);
+});

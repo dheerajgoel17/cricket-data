@@ -31,7 +31,7 @@ _PROP = re.compile(
     re.I,
 )
 _TEAM_MARKET = re.compile(
-    r"^(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+"
+    r"^(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?(?:\s+U19)?)\s+"
     r"(?:(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?"
     r"(?:(?P<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+(?:runs?|total))?|(?:team\s+(?:total\s+)?|total\s+)(?P<stat>runs|fours|sixes)|innings\s+total|(?P<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)"
     r"\s*[:–—-]?\s*(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>over|under|yes|not|no|o|u))"
@@ -53,7 +53,7 @@ _FOW = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+fall\s+of\s+(?:(?:1st|first)\s+)?(?P<n>\d{1,2})(?:st|nd|rd|th)?\s+wickets?\s+(?:runs?\s*)?[:–—-]?\s*"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
-_COMPACT_VS = re.compile(r"\b([A-Z]{2,12})(?:vs|v)([A-Z]{2,12})\b")
+_COMPACT_VS = re.compile(r"\b([A-Z]{2,12}(?:U19)?)(?:vs|v)([A-Z]{2,12}(?:U19)?)\b")
 _RUNLINE = re.compile(
     r"^(?:(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,35}?)\s+)?(?P<market>lambi|first innings total)\s+"
     r"(?P<line>\d+(?:\.\d+)?)\s*[|:]?\s+(?P<side>yes|no|not|over|under)\b", re.I,

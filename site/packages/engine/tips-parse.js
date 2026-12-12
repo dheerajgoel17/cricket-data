@@ -208,7 +208,7 @@ export function parseTipText(text) {
   const oddsOk = extractOdds(raw) ?? (/(?<![\d.])\d{2,3}(?![\d.]|,\d)\s*[|:]?\s+(?:yes|not|no|unders?|overs?)\b|\b(?:yes|not|no)\s+\d{2,3}(?![\d.]|,\d)\b/i.test(raw) ? 2.0 : 1.85);
   const action = extractAction(raw);
   const units = extractUnits(raw);
-  const compact = /\b([A-Z]{2,12})(?:vs|v)([A-Z]{2,12})\b/.exec(text);
+  const compact = /\b([A-Z]{2,12}(?:U19)?)(?:vs|v)([A-Z]{2,12}(?:U19)?)\b/.exec(text);
   const matchBits = compact ? { match_a: compact[1], match_b: compact[2] }
     : match_a && match_b ? { match_a, match_b } : {};
   const stakeBits = {
@@ -255,7 +255,7 @@ export function parseTipText(text) {
       side: ["yes", "over"].includes(side) ? "over" : "under",
       line: half(side, Number(runline.line)), ...stakeBits, ...matchBits };
   }
-  const labelledPattern = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+(?:runs?|total))?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i;
+  const labelledPattern = /^(?<team>[A-Za-z][A-Za-z .&'-]{0,45}?(?:\s+U19)?)\s+(?:(?<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?(?:(?<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+(?:runs?|total))?|(?:team\s+(?:total\s+)?|total\s+)(?<stat>runs|fours|sixes)|innings\s+total|(?<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)\s*[:–—-]?\s*(?:(?<side>over|under|yes|not|no|o|u)\s+(?<line>\d+(?:\.\d+)?)|(?<exchangeLine>\d+(?:\.\d+)?)\s+(?<exchangeSide>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])/i;
   const labelled = (lines.map((ln) => labelledPattern.exec(ln)).find(Boolean) ?? labelledPattern.exec(raw))?.groups;
   if (!pick && labelled && !/\b(?:vs?\.?|versus)\s/i.test(labelled.team) && !/^(?:total|match)\b/i.test(labelled.team)) {
     const overs = Number(labelled.overs || 0);
