@@ -34,11 +34,6 @@
   "start_utc": "2026-12-13T08:00:00Z",
   "alerted_at": "2026-12-10T00:34:23.583470+00:00"
  },
- "male|Bangladesh|South Africa|2026-12-12|batter_sixes||Saif Hassan under 0.5|0.5|under": {
-  "edge": 0.0944,
-  "start_utc": "2026-12-12T16:00:00Z",
-  "alerted_at": "2026-12-10T22:34:33.875445+00:00"
- },
  "female|Pakistan Women|West Indies Women|2026-12-12|batter_runs||Sidra Ameen under 16.5|16.5|under": {
   "edge": 0.063,
   "start_utc": "2026-12-12T22:30:00Z",
@@ -48,11 +43,6 @@
   "edge": 0.0573,
   "start_utc": "2026-12-12T22:30:00Z",
   "alerted_at": "2026-12-11T03:33:46.211766+00:00"
- },
- "male|Bangladesh|South Africa|2026-12-12|batter_sixes||Tristan Stubbs under 0.5|0.5|under": {
-  "edge": 0.1074,
-  "start_utc": "2026-12-12T16:00:00Z",
-  "alerted_at": "2026-12-11T14:27:32.054874+00:00"
  },
  "male|India|Sri Lanka|2026-12-13|batter_fours||Shreyas Iyer under 2.5|2.5|under": {
   "edge": 0.0638,
@@ -73,11 +63,6 @@
   "edge": 0.0556,
   "start_utc": "2026-12-12T22:30:00Z",
   "alerted_at": "2026-12-11T22:34:55.247135+00:00"
- },
- "male|Bangladesh|South Africa XI|2026-12-12|batter_sixes||Saif Hassan under 0.5|0.5|under": {
-  "edge": 0.1598,
-  "start_utc": "2026-12-12T16:00:00Z",
-  "alerted_at": "2026-12-12T01:51:42.733807+00:00"
  },
  "male|Dubai Capitals|MI Emirates|2026-12-13|batter_runs||Rehan Ahmed under 17.5|17.5|under": {
   "edge": 0.0694,
