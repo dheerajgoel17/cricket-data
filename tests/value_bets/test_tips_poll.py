@@ -316,3 +316,21 @@ def test_half_stake_follow_up_is_not_a_second_pick(monkeypatch):
     assert len(follow) == 1 and "pick" not in follow[0] and follow[0]["parent_id"] == "tg:c:1"
     assert tips_poll._announced_rows(owner, ext_id="tg:c:2", text=note, **common) == []
     assert not tips_poll.tips_parse.is_half_stake_reply("India A sixes under 5.5\nStake less")
+
+
+def test_reader_cannot_replace_explicit_player_performance_with_wickets(monkeypatch):
+    from value_bets import tips_poll
+
+    seen = []
+    def inspect(rows, text, key, ext_id, parent_id, photo_url, fixtures, load_context, rebuild):
+        seen.append(rebuild)
+        return rows
+
+    monkeypatch.setattr(tips_poll.tips_read, "vet", inspect)
+    rows = tips_poll._announced_rows(
+        {"tipster_key": "example", "name": "Example"}, ext_id="tg:synthetic:1",
+        source="telegram", posted_at="2026-12-04T10:00:00Z",
+        text="Ngidi player performance 24 Yes\nHe can reach this with two wickets or a catch",
+    )
+    assert (rows[0]["pick"]["stat"], rows[0]["pick"]["line"]) == ("points", 23.5)
+    assert seen == [None]

@@ -142,3 +142,19 @@ test("dedupeTips: a bookmaker footer is not part of the bet, and a graded copy b
   assert.deepEqual(dedupeTips([x, tg]).map((t) => t.id), ["tg:r:1"]);
   assert.deepEqual(dedupeTips([{ ...x, status: "open" }, { ...tg, status: "void" }]).map((t) => t.id), ["tg:r:1"]);
 });
+
+test("one Not cross-post survives source-specific Back and Lay labels at even odds", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const tg = { id: "tg:test:1", tipster_key: "tc_edge", kind: "fancy", market: "team_total_runs",
+    match_key: "SAW vs INDW", team: "IND W", side: "under", line: 370.5, inn: 1, units: 1, odds: 2,
+    source: "telegram", action: "lay", status: "open", posted_at: "2026-12-10T08:22:05Z",
+    text: "IND W 1st Inns Runs 371 Not" };
+  const x = { ...tg, id: "x:1", source: "twitter", action: "back", posted_at: "2026-12-10T08:22:02Z" };
+  assert.deepEqual(dedupeTips([x, tg]).map((t) => t.id), [tg.id]);
+  assert.deepEqual(dedupeTips([{ ...x, status: "won" }, tg]).map((t) => t.id), [x.id]);
+  for (const distinct of [
+    { line: 411.5, text: "IND W 1st Inns Runs 412 Not" }, { odds: 1.95 }, { units: 2 },
+    { match_key: "different fixture" }, { source: "telegram" }, { parent_id: "prior" },
+    { posted_at: "2026-12-10T08:27:00Z" }, { text: tg.text + " 1 unit more" },
+  ]) assert.equal(dedupeTips([tg, { ...x, ...distinct }]).length, 2);
+});
