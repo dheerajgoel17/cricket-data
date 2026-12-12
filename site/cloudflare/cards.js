@@ -3,9 +3,9 @@ import { cardFields, cardQuery, cardText } from "@cricket/engine/card.js";
 import { CARD_V } from "@cricket/engine/card-path.js";
 import { parseCardLink, posterPath } from "@cricket/engine/card-link.js";
 import { fancyPosterFields } from "@cricket/engine/fancy-poster.js";
-import { attachForm } from "@cricket/engine/card-form.js";
+import { attachForm, posterBookFields } from "@cricket/engine/card-form.js";
 import { teamLogos } from "@cricket/engine/photos.js";
-import { fancyCardHtml, pageCardHtml, propCardHtml } from "./card-html.js";
+import { fancyCardHtml, pageCardHtml, playerPosterHtml, propCardHtml } from "./card-html.js";
 import { createStore } from "@cricket/engine/store.js";
 import { STATS } from "@cricket/engine/rules.js";
 import { handleShare, isPerson, parseShare } from "../api/share.js";
@@ -66,6 +66,7 @@ export async function media(request, env, ctx, sharePath) {
   const query = normalizeCard(url);
   if (!query) return missing();
   if (!query.has("poster")) query.set("vcard", CARD_V); // include the artwork revision in the edge and Durable Object cache keys
+  else if (!query.has("f")) query.set("vposter", "2");
   url.pathname = "/api/og";
   url.search = query.toString();
   const cache = globalThis.caches?.default;
@@ -162,9 +163,10 @@ export class Cards {
     } else {
       f = cardFields(query, data);
       text = cardText(f);
-      if (f?.kind === "prop" && !poster) {
+      if (f?.kind === "prop") {
         try { f = await attachForm(f, await store()); } catch { /* the card without its form */ }
-        html = propCardHtml(f, { origin: this.origin, css: await this.css() });
+        const assets = { origin: this.origin, css: await this.css() };
+        html = poster ? playerPosterHtml(posterBookFields(f), assets) : propCardHtml(f, assets);
       }
     }
     if (!text || (poster && f.kind !== "prop" && f.kind !== "fancy")) return null;
