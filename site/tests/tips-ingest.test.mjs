@@ -255,3 +255,41 @@ test("an exit read after the pick was graded on the result still closes it, neve
     global.fetch = original;
   }
 });
+
+
+test("a clear stake reply within three minutes revises one original and keeps the result", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const calls = [];
+  const entry = { kind: "fancy", action: "back", units: 1, odds: 1.85, status: "lost", result_value: 11,
+    parent_id: null, posted_at: "2026-12-11T08:51:26Z", settled_at: "2026-12-11T13:00:00Z" };
+  global.fetch = async (url, options = {}) => {
+    calls.push({ url, ...options });
+    if (options.method === "PATCH") return { ok: true, json: async () => [{ id: "tg:c:1" }] };
+    if (options.method === "POST") return { ok: true };
+    return { ok: true, json: async () => [entry] };
+  };
+  try {
+    const update = { id: "tg:c:2", parent_id: "tg:c:1", source: "telegram", tipster_key: "a",
+      posted_at: "2026-12-11T08:53:59Z", text: "Don’t stake high\nPlay with lesss here" };
+    const result = await ingestTips([update], db);
+    assert.deepEqual(result.accepted, ["tg:c:2"]);
+    const patch = calls.find((c) => c.method === "PATCH");
+    assert.equal(new URL(patch.url).searchParams.get("id"), "eq.tg:c:1");
+    const { updated_at, ...changed } = JSON.parse(patch.body);
+    assert.ok(updated_at);
+    assert.deepEqual(changed, { units: 0.5, pnl_u: -0.5 });
+    assert.equal(JSON.parse(calls.find((c) => c.method === "POST").body)[0].parent_id, "tg:c:1");
+    for (const bad of [{ posted_at: "2026-12-11T08:54:27Z" }, { parent_id: "tg:other:1" }, { parent_id: "" }]) {
+      calls.length = 0;
+      assert.deepEqual((await ingestTips([{ ...update, ...bad }], db)).accepted, []);
+      assert.ok(!calls.some((c) => c.method === "PATCH" || c.method === "POST"));
+    }
+    entry.result_value = null; // a previously cashed-out loss
+    calls.length = 0;
+    assert.deepEqual((await ingestTips([update], db)).accepted, []);
+    assert.ok(!calls.some((c) => c.method === "PATCH"));
+  } finally {
+    global.fetch = original;
+  }
+});

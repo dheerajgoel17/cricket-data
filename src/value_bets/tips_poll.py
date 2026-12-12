@@ -214,7 +214,7 @@ def _payload(
 
 
 def _is_update(text: str) -> bool:
-    return tips_parse.is_position_update(text) or tips_parse.is_profit_shift(text)
+    return tips_parse.is_position_update(text) or tips_parse.is_profit_shift(text) or tips_parse.is_half_stake_reply(text)
 
 
 def _own_link(caption: str, handle: str) -> str:
@@ -245,6 +245,12 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
+    if tips_parse.is_half_stake_reply(text):
+        # A correction has no new pick and must not be rebuilt by a model.
+        if not kwargs.get("parent_id") or not kwargs.get("posted_at"):
+            return []
+        return [{"id": ext_id, "text": text, "tipster_key": tipster.get("tipster_key") or tipster.get("key"),
+                 **{key: kwargs[key] for key in ("source", "parent_id", "posted_at", "url") if key in kwargs}}]
     rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
     rows = _board_odds(rows, text, photo_url)
     fixtures = _fixtures_for(str(kwargs.get("posted_at") or "")) if tips_read.enabled() else None
