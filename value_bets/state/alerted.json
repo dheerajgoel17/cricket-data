@@ -34,35 +34,10 @@
   "start_utc": "2026-12-13T08:00:00Z",
   "alerted_at": "2026-12-10T00:34:23.583470+00:00"
  },
- "female|Pakistan Women|West Indies Women|2026-12-12|batter_runs||Sidra Ameen under 16.5|16.5|under": {
-  "edge": 0.063,
-  "start_utc": "2026-12-12T22:30:00Z",
-  "alerted_at": "2026-12-11T03:33:46.211766+00:00"
- },
- "female|Pakistan Women|West Indies Women|2026-12-12|batter_runs||Gull Feroza under 15.5|15.5|under": {
-  "edge": 0.0573,
-  "start_utc": "2026-12-12T22:30:00Z",
-  "alerted_at": "2026-12-11T03:33:46.211766+00:00"
- },
  "male|India|Sri Lanka|2026-12-13|batter_fours||Shreyas Iyer under 2.5|2.5|under": {
   "edge": 0.0638,
   "start_utc": "2026-12-13T08:30:00Z",
   "alerted_at": "2026-12-11T15:34:28.010626+00:00"
- },
- "female|Pakistan Women|West Indies Women|2026-12-12|batter_runs||Sadaf Shamas under 13.5|13.5|under": {
-  "edge": 0.0639,
-  "start_utc": "2026-12-12T22:30:00Z",
-  "alerted_at": "2026-12-11T18:33:47.169801+00:00"
- },
- "female|Pakistan|West Indies|2026-12-12|batter_runs||Realeanna Grimmond under 16.5|16.5|under": {
-  "edge": 0.0693,
-  "start_utc": "2026-12-12T22:30:00Z",
-  "alerted_at": "2026-12-11T22:34:55.247135+00:00"
- },
- "female|Pakistan|West Indies|2026-12-12|batter_runs||Gull Feroza under 15.5|15.5|under": {
-  "edge": 0.0556,
-  "start_utc": "2026-12-12T22:30:00Z",
-  "alerted_at": "2026-12-11T22:34:55.247135+00:00"
  },
  "male|Dubai Capitals|MI Emirates|2026-12-13|batter_runs||Rehan Ahmed under 17.5|17.5|under": {
   "edge": 0.0694,

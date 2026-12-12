@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-12T21:35:16Z",
+ "generated_at_utc": "2026-12-12T22:35:57Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -24,9 +24,9 @@
    "hits": 18,
    "played": 20,
    "window": 20,
-   "chance": 0.7732,
-   "edge": 0.4303,
-   "edge_pct": 43,
+   "chance": 0.7726,
+   "edge": 0.4293,
+   "edge_pct": 42.9,
    "bat_first": false
   },
   {
@@ -47,9 +47,9 @@
    "hits": 31,
    "played": 39,
    "window": 20,
-   "chance": 0.7318,
-   "edge": 0.4271,
-   "edge_pct": 42.7,
+   "chance": 0.7322,
+   "edge": 0.4279,
+   "edge_pct": 42.8,
    "bat_first": false
   },
   {
@@ -73,29 +73,6 @@
    "chance": 0.7695,
    "edge": 0.4236,
    "edge_pct": 42.4,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-12-west-indies-women-v-pakistan-women|team_total_fours|West Indies Women|0|under",
-   "fixture_id": "2026-12-12-west-indies-women-v-pakistan-women",
-   "match": "West Indies Women vs Pakistan Women",
-   "format": "T20",
-   "series": "Pakistan Women tour of West Indies 2026",
-   "start_utc": "2026-12-12T22:30:00Z",
-   "start_ist": "2026-12-13 04:00 IST",
-   "key": "team_total_fours",
-   "team": "West Indies Women",
-   "inn": 0,
-   "side": "under",
-   "line": 16.5,
-   "best_odds": 1.9,
-   "best_source": "FairWin247 Premium",
-   "hits": 17,
-   "played": 20,
-   "window": 20,
-   "chance": 0.7333,
-   "edge": 0.3933,
-   "edge_pct": 39.3,
    "bat_first": false
   },
   {
@@ -162,8 +139,8 @@
    "hits": 28,
    "played": 39,
    "window": 20,
-   "chance": 0.67,
-   "edge": 0.3399,
+   "chance": 0.6698,
+   "edge": 0.3397,
    "edge_pct": 34,
    "bat_first": false
   },
@@ -188,29 +165,6 @@
    "chance": 0.6809,
    "edge": 0.2936,
    "edge_pct": 29.4,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-12-west-indies-women-v-pakistan-women|match_fours||0|under",
-   "fixture_id": "2026-12-12-west-indies-women-v-pakistan-women",
-   "match": "West Indies Women vs Pakistan Women",
-   "format": "T20",
-   "series": "Pakistan Women tour of West Indies 2026",
-   "start_utc": "2026-12-12T22:30:00Z",
-   "start_ist": "2026-12-13 04:00 IST",
-   "key": "match_fours",
-   "team": null,
-   "inn": 0,
-   "side": "under",
-   "line": 30.5,
-   "best_odds": 1.9,
-   "best_source": "FairWin247 Premium",
-   "hits": 27,
-   "played": 38,
-   "window": 20,
-   "chance": 0.6667,
-   "edge": 0.2667,
-   "edge_pct": 26.7,
    "bat_first": false
   },
   {
