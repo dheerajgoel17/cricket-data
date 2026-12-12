@@ -331,6 +331,55 @@ def _prev_from_archive(book: dict, root: Path, extra: list[dict] | None = None) 
     return prev
 
 
+
+def prune_settled_book(book: dict, root: Path, now: dt.datetime, active=None) -> dict:
+    """Do not publish expired short-format prices for a fixture with final results.
+
+    The live schedule rolls forward, but verified fixture links and settlement
+    survive in the archive. Match on kickoff, both sides and gender, never the
+    team names alone: a rematch can already be priced. Only the current snapshot
+    is filtered; the archive and chart moves are not modified.
+    """
+    from .booklines import LIVE_KEEP
+
+    settled_by_date: dict = {}
+
+    def keep(row: dict) -> bool:
+        st = parse_ts(row.get("start_utc"))
+        if not st or st + LIVE_KEEP > now or (active and active(row)):
+            return True
+        a, b = _sides(row)
+        if not (a and b):
+            return True
+        date = st.astimezone(dt.timezone.utc).date().isoformat()
+        if date not in settled_by_date:
+            fixtures = []
+            for path in (root / date[:7]).glob(f"{date}-*.json"):
+                try:
+                    record = _read(path)
+                    f = (record or {}).get("fixture") or {}
+                    if f.get("fmt") not in {"T20", "ODI", "T10", "List A"} or not any(
+                        not x.get("inn") for x in record.get("results") or []
+                    ):
+                        continue
+                    start = parse_ts(f.get("start"))
+                    if start and f.get("a") and f.get("b") and f.get("gender") in {"female", "male"}:
+                        fixtures.append((start, _pair_key(f["a"], f["b"]), f["gender"]))
+                except (OSError, ValueError):
+                    continue
+            settled_by_date[date] = fixtures
+        comp = row.get("competition")
+        context = verified_event_context(a, b, comp, row.get("start_utc"), row.get("gender"))
+        if context:
+            a, b, comp = context
+        gender = match_gender(a, b, comp, row.get("gender"))
+        pair = _pair_key(*scoped_sides(*youth_sides(a, b, comp), comp, gender, row.get("start_utc")))
+        return not any(st == start and gender == sex and same_pair(pair, sides)
+                       for start, sides, sex in settled_by_date[date])
+
+    return {**book, **{kind: [row for row in book[kind] if keep(row)]
+                       for kind in ("events", "lines", "fancy") if kind in book}}
+
 def heal_book(book: dict, root: Path, now: dt.datetime, ended: list | None = None, schedule: list[dict] | None = None, active=None) -> dict:
     """Re-add closing lines and fancy a partial post-start pull wiped, from the permanent archive.
 

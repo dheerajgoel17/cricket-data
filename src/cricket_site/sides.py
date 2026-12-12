@@ -70,6 +70,9 @@ def _raw_key(n: str | None) -> str:
 # U19 semi-final was at 05:00 (PCB 36974). BCCI Inter-Zonal Women's matches 9
 # and 7 likewise corroborate the dated labelled and unlabelled archive copies.
 _VERIFIED_EVENT_SERIES = {
+    # Cricket West Indies first T20I at Windsor Park, plus the dated archive's
+    # player prices. Do not infer the gender from the countries at other starts.
+    (frozenset({"west indies", "pakistan"}), "2026-12-08T22:30:00Z"): "Pakistan Women tour of West Indies 2026",
     (frozenset({"pakistan", "bangladesh"}), "2026-11-12T08:45:00Z"): "Women's Emerging Nations Trophy T20 2026",
     (frozenset({"pakistan", "bangladesh"}), "2026-11-12T09:15:00Z"): "Women's Emerging Nations Trophy T20 2026",
     (frozenset({"central zone", "west zone"}), "2026-11-28T02:30:00Z"): "Senior Women's Inter Zonal T20 Trophy",
