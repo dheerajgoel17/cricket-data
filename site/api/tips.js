@@ -73,7 +73,7 @@ export async function loadTips(query = {}, client = db()) {
   const headers = { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA };
   const read = (path) => fetch(`${client.base}/rest/v1/${path}`, { headers, signal: AbortSignal.timeout(FETCH_MS) });
   // The wider record window covers linked entries even when only one fits on the feed page.
-  const aggQs = "select=id,parent_id,posted_at,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
+  const aggQs = "select=id,parent_id,posted_at,source,start_utc,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
   const [ar, faces, ur] = await Promise.all([read(`tips?${aggQs}`), read("tipsters?select=tipster_key,avatar,sources"),
     read("tips?select=*,tipsters(avatar)&parent_id=not.is.null&order=posted_at.desc&limit=300")]);
   const settled = ar.ok ? await ar.json() : [];
