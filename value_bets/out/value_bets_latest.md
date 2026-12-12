@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-12 17:00 IST
+# Cricket value bets - 2026-12-12 18:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 25 prices
 - **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 568 prices
+- **smarkets**: ok, 551 prices
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
-- **feedl**: ok, 680 prices, 22 events
+- **feedl**: ok, 746 prices, 23 events
 - **feedk**: ok, 216 prices, 6 events
-- **feede**: ok, 478 prices, 15 events
+- **feede**: ok, 502 prices, 16 events
 - **feedf**: ok, 470 prices, 8 events
-- **feedj**: ok, 824 prices, 10 events
-- **feedi**: ok, 1905 prices, 56 events
+- **feedj**: ok, 792 prices, 9 events
+- **feedi**: ok, 1926 prices, 55 events
 
-Matches starting in next 168h: **40**, markets priced: **397**, value bets: **15** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **41**, markets priced: **393**, value bets: **15** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -54,6 +54,6 @@ Matches starting in next 168h: **40**, markets priced: **397**, value bets: **15
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-13 04:00 IST West Indies W vs Pakistan W / 1st innings - Ali Siddiqi, Muneeba to score 50 / Muneeba Ali Siddiqi 50+ yes @ 9.00 (feedf_p): edge 31.7%, model 0.1438, market 0.1484
 
-Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), SW Districts (male), Saurashtra U23 (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female)
+Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), SW Districts (male), Saurashtra U23 (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female), Western Province (female)
 
-Runtime 180.5s. Snapshot: `odds_20261212T113040Z.jsonl.gz`
+Runtime 186.7s. Snapshot: `odds_20261212T123039Z.jsonl.gz`
