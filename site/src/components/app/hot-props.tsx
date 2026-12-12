@@ -8,7 +8,7 @@ import { ChartBarIcon, ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/rea
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
-import { LIVE_TTL_MS, displayStanding, liveForFixture, lineNotIn, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
+import { LIVE_TTL_MS, displayStanding, liveForFixture, lineNotIn, linePlayerTeam, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
 import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { isDualLiveProp, partitionPropRows, propOpened, savedPropMarkets } from "@cricket/engine/inplay-lines.js";
 import { LINE_PHASES, pickLinePhase, type LinePhase } from "@/lib/line-phase";
@@ -588,8 +588,12 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
   // the edge is worked out from the window shown, so it moves with it; rows of a match in play come first (`hotOrder`), so they follow the live feed
   const scored = useMemo(() => allRows.map((r) => {
     const match = matchOf(r);
-    const out = lineNotIn(match, asLine(r), identity);
-    return { ...r, ...modelSide(r[win], r.prior, r.over, r.under), out, live: match?.status === "live" };
+    const line = asLine(r);
+    const out = lineNotIn(match, line, identity);
+    const confirmedTeam = linePlayerTeam(match, line, identity);
+    const [a, b] = String(r.match).split(/\s+vs\s+/i);
+    const opp = confirmedTeam ? (teamKey(a) === teamKey(confirmedTeam) ? b : a) : r.opp;
+    return { ...r, team: confirmedTeam || r.team, opp: opp || r.opp, ...modelSide(r[win], r.prior, r.over, r.under), out, live: match?.status === "live" };
   })
     .filter((r) => (teams ? onThis(r) : r.day === Number(day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)) && (stat === "all" || r.stat === stat) && enoughHistory(r, win)),
   [allRows, stat, win, day, teams, start, fmt, live.data, identity, pick]); // eslint-disable-line react-hooks/exhaustive-deps
