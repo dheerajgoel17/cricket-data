@@ -41,7 +41,7 @@ const CHIP_CLEAR: Record<string, Record<string, string>> = {
 };
 import { useFixtures, useRunPlan } from "@/hooks/useEngine";
 import { useLiveDoc } from "@/hooks/useLive";
-import { liveForFixture, lineNotIn, lineStanding } from "@cricket/engine/live.js";
+import { liveForFixture, lineNotIn, linePlayerTeam, lineStanding, playerFixtureAt } from "@cricket/engine/live.js";
 import { venueStem } from "@cricket/engine/markets.js";
 import { matchPhase, matchSide, pickPricedMatch, teamIndexByName } from "@cricket/engine/next-match.js";
 import { bookVariant } from "@/lib/books";
@@ -139,7 +139,7 @@ function PlayerHeader({ idx, name, team, teamIx, test, fmts }: { idx: number; na
 }
 
 function PlayerScreen({ idx }: { idx: number }) {
-  const { store, names } = useData();
+  const { store, names, identity } = useData();
   const nav = useNavigate();
   const rawName = store.playerName(idx), team = store.teamName(store.P.tm[idx]);
   const [version, setVersion] = useState(0);          // bumps when the URL changes through the router (stat, format, filters)
@@ -170,6 +170,15 @@ function PlayerScreen({ idx }: { idx: number }) {
   const pricedIn = doc ? fmtIndex(bookFormatFor(doc, pid, askedStat, undefined, TEST_KEEP_MS) ?? "") : -1; // a link with no format opens where a book has a line out
   const fmtVal = Number(q.fmt ?? (fmts.some(([i]) => i === pricedIn) ? pricedIn : fmts.length ? fmts[0][0] : 0));
   const keep = keepMsFor(FORMATS[fmtVal]);
+  const current = useLiveDoc();
+  const linked = useMemo(() => playerFixtureAt(current.data, q.start, FORMATS[fmtVal], { pid, player: name, book_name: bookName }, identity),
+    [current.data, q.start, fmtVal, pid, name, bookName, identity]);
+  const scopedDoc = useMemo(() => {
+    if (!linked || !doc) return doc;
+    const [a, b] = linked.match.teams;
+    const f = { a: a.name, b: b.name, start: linked.match.start, fmt: FORMATS[fmtVal] };
+    return { ...doc, lines: (doc.lines || []).filter((line: any) => sameFixture(line, f, doc)) };
+  }, [doc, linked, fmtVal]);
   // a fixture / Hot props link carries ?line= and often ?start= so a player priced on two games of this format (NZ ODI and a List A) opens on that match, not the sooner club one
   const preferLine = q.line !== undefined && q.line !== "" ? Number(q.line) : undefined;
   const prefer = useMemo(() => ({
@@ -177,7 +186,7 @@ function PlayerScreen({ idx }: { idx: number }) {
     line: Number.isFinite(preferLine as number) ? preferLine : undefined,
     stat: askedStat || undefined,
   }), [q.start, preferLine, askedStat]);
-  const pricedStats = doc ? bookStatsFor(doc, pid, FORMATS[fmtVal], undefined, keep, prefer) : [];
+  const pricedStats = scopedDoc ? bookStatsFor(scopedDoc, pid, FORMATS[fmtVal], undefined, keep, prefer) : [];
   const pricedSet = new Set(pricedStats);
   // Every prop category stays on the rail. Listed ones read at full weight; the rest are muted and open the same chart with no book line.
   const statItems: [string, ReactNode][] = STAT_OPTIONS.map(([k, label]) => [k, pricedSet.has(k) ? label : <span className="opacity-70">{label}</span>]);
@@ -186,14 +195,14 @@ function PlayerScreen({ idx }: { idx: number }) {
   // 2nd. `?scope=` is 0, 1 or 2; with none, the page opens on the combined view when the books price it, else on the first scope they do price. The switch is always shown for a
   // Test batting stat (T20 and ODI have one innings a player), so a scope no book prices still charts that innings. The sheet's "batted first / chasing" filter is another thing.
   const testBat = isMultiDay(fmtVal) && (STATS as any)[stat]?.side === "bat";
-  const priced: number[] = doc && testBat ? bookScopesFor(doc, pid, stat, FORMATS[fmtVal], undefined, keep, prefer) : [];
+  const priced: number[] = scopedDoc && testBat ? bookScopesFor(scopedDoc, pid, stat, FORMATS[fmtVal], undefined, keep, prefer) : [];
   const asked = q.scope === undefined || q.scope === "" ? null : Number(q.scope);
   const scope = !testBat ? 0 : asked != null && [0, 1, 2].includes(asked) ? asked : priced.length && !priced.includes(0) ? priced[0] : 0;
-  const book = doc ? bookLinesFor(doc, pid, stat, FORMATS[fmtVal], undefined, keep, scope, prefer) : null;
+  const book = scopedDoc ? bookLinesFor(scopedDoc, pid, stat, FORMATS[fmtVal], undefined, keep, scope, prefer) : null;
   const bookDefault = !!book && (q.line === undefined || q.line === "");
   // once a match is chosen, keep its kick-off in the URL so changing the prop category does not flip the kit to the other game
   useEffect(() => {
-    if (!book?.start_utc || q.start === book.start_utc) return;
+    if (!book?.start_utc || q.start) return;
     navigateWith({ start: book.start_utc });
   }, [book?.start_utc]); // eslint-disable-line react-hooks/exhaustive-deps
   const plan = {
@@ -205,7 +214,7 @@ function PlayerScreen({ idx }: { idx: number }) {
   };
   const res = useRunPlan(plan, { playerIdx: idx }, !lines.isLoading);
   const lastGame = res.data?.ok ? res.data.chart?.entries?.at(-1) : undefined;
-  const nextMatch = useNextMatch(doc, pid, idx, FORMATS[fmtVal], team, lastGame, prefer);
+  const nextMatch = useNextMatch(scopedDoc, pid, idx, FORMATS[fmtVal], team, name, lastGame, prefer, linked);
   // kit, crest and hero label follow the match side (India vs NZ → India; IPL → Sunrisers); profile team only when there is no match
   const side = matchSide(nextMatch?.team, team);
   const sideIx = teamIndexByName(store.teams, side, store.P.tm[idx]);
@@ -332,14 +341,16 @@ function PlayerScreen({ idx }: { idx: number }) {
  * this format. The opponent and ground are the schedule's spelling. Null when there is none. A finished listed match is
  * not replaced by the next unpriced one while Hot props still has it.
  */
-function useNextMatch(doc: any, pid: string, idx: number, fmt: string, team: string, lastGame?: any, prefer?: { start?: string; line?: number; stat?: string } | null) {
-  const { store } = useData();
+function useNextMatch(doc: any, pid: string, idx: number, fmt: string, team: string, player: string, lastGame?: any, prefer?: { start?: string; line?: number; stat?: string } | null, linked?: ReturnType<typeof playerFixtureAt>) {
+  const { store, identity } = useData();
   const fixtures = useFixtures();
   const live = useLiveDoc();
   const state = useQuery(stateQuery);
   return useMemo(() => {
     const now = Date.now(), fx = fixtures.data || [];
-    const priced = pickPricedMatch(doc, pid, fmt, now, prefer);
+    const candidate = pickPricedMatch(doc, pid, fmt, now, prefer);
+    const exactFixture = linked && { a: linked.match.teams[0].name, b: linked.match.teams[1].name, start: linked.match.start, fmt };
+    const priced = exactFixture && candidate && !sameFixture(candidate, exactFixture) ? null : candidate;
     let match: string, start: string, competition: string, club = "", row: any, phase: "upcoming" | "live" | "final" = "upcoming";
     // the side he last played for in this format (his profile team is often his country, and his next club game is the one that matters)
     let lastSide = "";
@@ -353,6 +364,11 @@ function useNextMatch(doc: any, pid: string, idx: number, fmt: string, team: str
       // the live feed's word first (15 s), then the match-state table (a job's, minutes old but one phase for the match), then the clock
       const asked = { a: h, b: w, start, fmt };
       phase = matchPhase(start, now, liveForFixture(live.data, asked)?.status ?? liveForFixture(freshState(state.data, now), asked)?.status, fmt);
+    } else if (exactFixture) {
+      match = `${exactFixture.a} vs ${exactFixture.b}`; start = exactFixture.start;
+      row = fx.find((f: any) => sameFixture({ match, start_utc: start, fmt }, f));
+      competition = row?.series || linked.match.series || "";
+      phase = matchPhase(start, now, linked.match.status, fmt);
     } else {
       const women = store.P.g[idx] === 1;
       row = fx.filter((f: any) => f.fmt === fmt && (f.gender === "female") === women && (teamKey(f.a) === teamKey(lastSide || team) || teamKey(f.b) === teamKey(lastSide || team)) && fixtureStart(f).getTime() > now).sort((x: any, y: any) => (x.start < y.start ? -1 : 1))[0];
@@ -361,15 +377,17 @@ function useNextMatch(doc: any, pid: string, idx: number, fmt: string, team: str
     }
     const [a, b] = String(match).split(/\s+vs\s+/i);
     const other = (t: string) => (teamKey(t) === teamKey(a) ? b : teamKey(t) === teamKey(b) ? a : "");
-    const mineRaw = club || lastSide || team;
-    const oppRaw = other(club) || other(lastSide) || other(team); // the book's side first: a club player's profile team is often his country
+    const fixtureLive = liveForFixture(live.data, { a, b, start, fmt });
+    const actualSide = linked?.team || linePlayerTeam(fixtureLive, { pid, player, book_name: priced?.book_name }, identity);
+    const mineRaw = actualSide || [club, lastSide, team].find((side) => other(side)) || "";
+    const oppRaw = other(mineRaw);
     const listed = (t: string) => [row?.a, row?.b].find((x) => x && teamKey(x) === teamKey(t)) || t;
     const opp = listed(oppRaw);
     const mine = listed(mineRaw);
     const ground = String(row?.venue || "");
     const known = ground ? (store.venues as string[]).find((n) => venueStem(n) === venueStem(ground)) : undefined; // the data spells a ground several ways
     return { match, start, competition, team: mine, opp, ground, known, priced: !!priced, phase, id: row?.id ? String(row.id) : undefined };
-  }, [doc, pid, idx, fmt, team, lastGame, prefer, fixtures.data, live.data, state.data, store]);
+  }, [doc, pid, idx, fmt, team, player, lastGame, prefer, fixtures.data, live.data, state.data, store, identity, linked]);
 }
 
 function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope, fmt }: any) {
@@ -435,7 +453,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
   const quotedLive = !!book?.lines.some((l: any) => l.books.some((b: any) => b.live));
   const [la, lb] = String(inPlay?.match || "").split(/\s+vs\s+/i);
   const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc, live: true } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
-  const liveMatch = next ? liveForFixture(live.data, { a: next.team || ha, b: next.opp || hb, start: next.start, fmt }) : null;
+  const liveMatch = next ? liveForFixture(live.data, { a: ha, b: hb, start: next.start, fmt }) : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
   const lastE = entries[entries.length - 1];
   const settled = lastE && next && teamKey(lastE.opp) === teamKey(next.opp) && Math.abs(Date.parse(String(lastE.date)) - Date.parse(String(next.start).slice(0, 10))) <= 86400e3 ? lastE.value : undefined;

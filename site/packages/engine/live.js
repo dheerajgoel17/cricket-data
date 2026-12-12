@@ -1587,10 +1587,11 @@ function inningsRow(match, l, idn, books, sid) {
 /** One priced line read off the match's card, by the player's id through the identity table (names only for a player it does not know): `{value, state, verdict}`; a player the named XI rules out is `{value: null, notInXI: true}`; null when he has no row (he may not have batted yet). `l`: {pid, player, book_name, team, stat, line, inn?}; with `inn` it is the Test innings's own number. */
 function readLine(match, l, idn) {
   const sid = idn.sourceOf(l.pid), books = [l.book_name, ...idn.bookNames(l.pid)].filter(Boolean);
-  const got = l.inn ? inningsRow(match, l, idn, books, sid) : null;
+  const actualTeam = l.inn ? linePlayerTeam(match, l, idn) : "";
+  const got = l.inn ? inningsRow(match, actualTeam ? { ...l, team: actualTeam } : l, idn, books, sid) : null;
   const p = l.inn ? got?.p : livePlayer(match, l.player, l.stat, books, sid, idn.isLinked), value = liveStat(p, l.stat);
   if (value != null) { const state = l.inn ? got.state : liveState(match, p, l.stat); return { value, state, verdict: lineVerdict(value, l.line, state) }; }
-  return notInXI(match, l.player, l.team, sid, books) ? { value: null, state: "live", verdict: null, notInXI: true } : null;
+  return notInXI(match, l.player, l.team, sid, books, idn.isLinked) ? { value: null, state: "live", verdict: null, notInXI: true } : null;
 }
 
 /** Is this book row (a player line or a fancy line: `match` "A vs B" and `start_utc`) one of this match's: the same two sides, same format, and a start within 14 hours (6 days for a Test)? */
@@ -1665,8 +1666,9 @@ export function lineStanding(match, l, idn = NO_IDENTITY, known = {}) {
 /** Is the line's player ruled out of the XI? The server's word when it settled him; otherwise the browser's own reading of the card. */
 export function lineNotIn(match, l, idn = NO_IDENTITY) {
   const s = settledEntry(match, l);
-  if (s) return !!s.notInXI;
-  return notInXI(match, l.player, l.team, idn.sourceOf(l.pid), [l.book_name, ...idn.bookNames(l.pid)].filter(Boolean));
+  if (s && !s.notInXI) return false;
+  // Recheck saved exclusions against current roster rules and participation evidence.
+  return notInXI(match, l.player, l.team, idn.sourceOf(l.pid), [l.book_name, ...idn.bookNames(l.pid)].filter(Boolean), idn.isLinked);
 }
 
 function sessionSoFar(inn, n) {
@@ -1857,14 +1859,70 @@ export function matchSquads(match) {
 const surname = (n) => norm(n).split(" ").filter(Boolean).pop() || "";
 
 /**
+ * A fixture's own scorecard or confirmed roster overrides stale club tags, but never guess from an
+ * unconfirmed named squad or an ambiguous name. A real scorecard row takes precedence over a roster.
+ */
+export function fixturePlayerTeam(match, name, sourceId = "", commonName = "", isLinked = null) {
+  if (!match) return "";
+  const teams = new Map((match.teams || []).map((t) => [teamKey(t.name), t.name]));
+  const aliases = new Set([norm(name), ...nameSet(commonName)].filter(Boolean));
+  const sideOf = (rows) => {
+    const candidates = rows.filter((r) => teams.has(teamKey(r.team)));
+    const exactId = sourceId ? candidates.filter((r) => r.id === sourceId) : [];
+    const hits = exactId.length ? exactId : candidates.filter((r) => aliases.has(norm(r.name)) && !(sourceId && r.id && isLinked?.(r.id)));
+    const sides = new Set(hits.map((r) => teamKey(r.team)));
+    return { found: hits.length > 0, team: sides.size === 1 ? teams.get([...sides][0]) : "" };
+  };
+  const direct = sideOf((match.players || []).filter((p) => p.runs != null || p.wickets != null || p.catches > 0 || p.stumpings > 0));
+  if (direct.found) return direct.team;
+  const card = sideOf((match.card || []).flatMap((i) => [
+    ...(i.batters || []).map((p) => ({ ...p, team: i.team })),
+    ...(i.bowlers || []),
+    ...(i.xi || []).map((p) => ({ ...p, team: i.team })),
+  ]));
+  if (card.found) return card.team;
+  return sideOf((match.squads || []).filter((s) => s.kind === "confirmed").flatMap((s) =>
+    (s.players || []).map((p) => ({ ...p, team: s.team })),
+  )).team;
+}
+
+export function linePlayerTeam(match, l, idn = NO_IDENTITY) {
+  return fixturePlayerTeam(match, l.player, idn.sourceOf(l.pid), [l.book_name, ...idn.bookNames(l.pid)].filter(Boolean), idn.isLinked);
+}
+
+/** A dated player deep link may outlive the quote. Use a unique scorecard that confirms him. */
+export function playerFixtureAt(doc, start, fmt, l, idn = NO_IDENTITY) {
+  const wanted = Date.parse(start || "");
+  if (!Number.isFinite(wanted)) return null;
+  const hits = [];
+  for (const match of doc?.matches || []) {
+    const played = Date.parse(match.start || "");
+    if (!Number.isFinite(played) || Math.abs(played - wanted) >= 2 * 3600e3 || !sameFmt(fmt, match.fmt)) continue;
+    if (match.teams?.length !== 2) continue;
+    const team = linePlayerTeam(match, l, idn);
+    if (team) hits.push({ match, team });
+  }
+  return hits.length === 1 ? hits[0] : null;
+}
+
+// Since BBL|16 a side may submit eleven batting/fielding slots with two different players sharing one.
+// An eleven-name feed list alone cannot prove a player absent; do not treat an ordinary named squad as proof.
+function bblMayNameTwelve(match) {
+  const series = String(match?.series || match?.league || "");
+  return String(match?.start || "") >= "2026-12-12" && !/women|\bw\s*bbl\b/i.test(series)
+    && /\bbig bash league\b|\bbbl\b/i.test(series);
+}
+
+/**
  * True only when the side's XI is fully known and the player is not in it. With the source's own id for the player the answer is exact. Without one it goes by name,
  * and a name is not enough to say "not in": the source gives the common name ("Kusal Mendis") where the data has initials ("BKG Mendis"), so anyone in the XI
  * who shares his surname might be him, and he is left unmarked. (Better a missed mark than a wrong one.)
  * @param {string | string[]} [commonName] the name(s) the books use for him
  */
-export function notInXI(match, name, team, sourceId = "", commonName = "") {
+export function notInXI(match, name, team, sourceId = "", commonName = "", isLinked = null) {
   const xi = playingXI(match).get(teamKey(team));
-  if (!xi?.complete) return false;
+  if (!xi?.complete || (bblMayNameTwelve(match) && xi.names.length < 12)) return false;
+  if (fixturePlayerTeam(match, name, sourceId, commonName, isLinked)) return false;
   if (sourceId && xi.ids.size) return !xi.ids.has(sourceId);
   if (nameSet(commonName).some((c) => xi.names.some((n) => norm(n) === c))) return false;
   if (xi.names.some((n) => namesMatch(n, name))) return false;

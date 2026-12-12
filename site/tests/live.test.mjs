@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, lineNotIn, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
   matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
 } from "@cricket/engine/live.js";
 
@@ -1048,6 +1048,36 @@ test("once a side has batted its XI is the batters and the yet to bat together",
   assert.equal(playingXI(m).get("srilanka").names.length, 11);
   assert.equal(notInXI(m, "Kusal Mendis", "Sri Lanka"), false);
   assert.equal(notInXI(m, "Dasun Shanaka", "Sri Lanka"), true);
+});
+
+test("BBL designated batter and confirmed participation override stale XI and team tags", () => {
+  const a = "Melbourne Renegades", b = "Perth Scorchers";
+  const marsh = { id: "marsh", name: "Mitchell Marsh", team: b, runs: 12, balls: 8 };
+  const turner = { id: "turner", name: "Ashton Turner", team: b, runs: 2, balls: 4 };
+  const eleven = XI.map((name, i) => ({ name, id: "X" + i }));
+  const match = {
+    series: "Big Bash League 2026-27", start: "2026-12-12T09:50Z", status: "live", fmt: "T20",
+    teams: [{ name: a }, { name: b }], card: [{ team: a, xi: eleven }, { team: b, xi: eleven }],
+    players: [marsh, turner],
+    lines: [{ pid: "p-turner", stat: "runs", line: 60.5, notInXI: true, value: null }],
+  };
+  const line = { pid: "p-turner", player: "AJ Turner", book_name: "Ashton Turner", team: a, line: 60.5, stat: "runs" };
+  assert.equal(linePlayerTeam(match, line), b);
+  assert.equal(playerFixtureAt({ matches: [match] }, "2026-12-12T09:10Z", "T20", line)?.team, b, "the deep link still works if the quote closed");
+  assert.equal(playerFixtureAt({ matches: [match] }, "2026-12-13T09:10Z", "T20", line), null);
+  assert.equal(playerFixtureAt({ matches: [match, { ...match, start: "2026-12-12T10:50Z" }] }, "2026-12-12T09:10Z", "T20", line), null);
+  assert.equal(lineNotIn(match, line), false, "stale server flag and wrong book side cannot rule out a batter");
+  assert.equal(lineStanding(match, line)?.v, 2);
+  assert.equal(notInXI(match, "MR Marsh", b, "marsh", "Mitchell Marsh"), false);
+  assert.equal(notInXI({ ...match, players: [] }, "Mitchell Marsh", b, "marsh"), false, "11 names cannot exclude the designated batter");
+  assert.equal(fixturePlayerTeam({ ...match, players: [], squads: [{ kind: "named", team: b, players: [marsh] }] }, "Mitchell Marsh"), "");
+  assert.equal(fixturePlayerTeam({ ...match, players: [], squads: [{ kind: "confirmed", team: b, players: [marsh] }] }, "Mitchell Marsh"), b);
+  assert.equal(fixturePlayerTeam({ ...match, players: [turner, { ...turner, id: "other", team: a }] }, "Ashton Turner"), "");
+  assert.equal(fixturePlayerTeam({ ...match, players: [turner, { ...turner, id: "other", team: a }] }, "Ashton Turner", "turner"), b);
+  const twelve = { ...match, card: [{ team: b, xi: [...eleven, { id: "marsh", name: "Mitchell Marsh" }] }] };
+  assert.equal(notInXI(twelve, "Unlisted Player", b), true);
+  assert.equal(notInXI({ ...match, series: "Women's Big Bash League", players: [] }, "Unlisted Player", b), true);
+  assert.equal(notInXI({ ...match, start: "2025-12-12T09:50Z", players: [] }, "Unlisted Player", b), true);
 });
 
 test("a finished match is final: status 2, the winner as a team key, and the result line is its status", () => {
