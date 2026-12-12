@@ -39,6 +39,20 @@ CENTURY = re.compile(r"^To score a Century\b", re.I)
 AT_LEAST = re.compile(r"^To score at least (\d+) Runs?\b", re.I)
 OVER_UNDER = re.compile(r"^(Over|Under) (\d+(?:\.\d+)?)$", re.I)
 INNINGS = re.compile(r"\bInnings (\d)\b", re.I)
+INNINGS_ORD = re.compile(r"\b(1st|2nd|3rd|4th)\s+Innings?\b", re.I)
+INNINGS_ORD_N = {"1st": 1, "2nd": 2, "3rd": 3, "4th": 4}
+# Live white-labels often print "Total Fours - Last, First - 2nd Innings" (player in the label, not only as participant).
+# Innings words are stripped before these match (see live_player_stat).
+LIVE_TOTAL_STAT = re.compile(
+    r"^(?:Player's |Bowler's )?Total (?P<what>Runs|Fours|Sixes|Wickets)\b(?:\s*-\s*(?P<p>.+))?$",
+    re.I,
+)
+LIVE_PERF = re.compile(r"^Player Performance\b(?:\s*-\s*(?P<p>.+))?$", re.I)
+STAT_LABEL = {"runs": "Runs", "fours": "Fours", "sixes": "Sixes", "wickets": "Wickets", "points": "Points"}
+MT_TO_STAT = {
+    "batter_runs": "runs", "batter_fours": "fours", "batter_sixes": "sixes",
+    "bowler_wickets": "wickets", "player_points": "points",
+}
 TEAM_INNINGS_RUNS = re.compile(r"^Total Runs - (Home|Away) Team, Innings (\d)$", re.I)
 BATTER_MARKETS = ("batter_runs", "batter_sixes", "batter_fours")
 
@@ -101,9 +115,55 @@ def is_test(ev: dict) -> bool:
 
 
 def innings_of(label: str) -> int | None:
-    """The innings a label names ("Player's Total Runs - Innings 1" -> 1), else None. It is the side's own innings: its first is 1 whoever bats first."""
-    m = INNINGS.search(label)
-    return int(m.group(1)) if m else None
+    """The innings a label names ("Player's Total Runs - Innings 1" / "… - 2nd Innings" -> 1 or 2), else None.
+
+    It is the side's own innings: its first is 1 whoever bats first. Ordinal forms are what live white-labels print.
+    """
+    if m := INNINGS.search(label or ""):
+        return int(m.group(1))
+    if m := INNINGS_ORD.search(label or ""):
+        return INNINGS_ORD_N.get(m.group(1).lower())
+    return None
+
+
+def flip_name(name: str | None) -> str | None:
+    """'Dercksen, Annerie' -> 'Annerie Dercksen'; already-forward names unchanged."""
+    if not name or "," not in name:
+        return name
+    last, _, first = name.partition(",")
+    flipped = f"{first.strip()} {last.strip()}".strip()
+    return flipped or name
+
+
+_PLAYER_THEN_TOTAL = re.compile(
+    r"^(?P<p>.+?)\s*-\s*Total (?P<what>Runs|Fours|Sixes|Wickets)\b",
+    re.I,
+)
+
+
+def live_player_stat(label: str) -> tuple[str, str | None, int | None] | None:
+    """(stat, player-from-label-or-None, inn) for a live player OU label, else None (team totals stay out)."""
+    raw = (label or "").strip()
+    inn = innings_of(raw)
+    base = INNINGS_ORD.sub("", raw)
+    base = INNINGS.sub("", base)
+    base = re.sub(r"[\s\-–,;:]+$", "", base).strip()
+    if m := LIVE_PERF.match(base):
+        return "points", flip_name((m["p"] or "").strip() or None), inn
+    if m := LIVE_TOTAL_STAT.match(base):
+        who = flip_name((m["p"] or "").strip() or None)
+        # "Total Runs - Home Team" / side names are team totals, not player props
+        if who and re.search(r"\b(?:home|away)\s+team\b|\bovers?\b|\bfall\b|\bwicket\b", who, re.I):
+            return None
+        return m["what"].lower(), who, inn
+    if m := _PLAYER_THEN_TOTAL.match(base):
+        who = (m["p"] or "").strip()
+        if who and not re.search(r"\b(?:home|away)\s+team\b", who, re.I):
+            return m["what"].lower(), flip_name(who), inn
+    mt = next((mt for rx, mt in OU_MARKETS if rx.match(raw) or rx.match(base)), None)
+    if not mt:
+        return None
+    return MT_TO_STAT[mt], None, inn
 
 
 def _over_under(offer: dict):
@@ -160,7 +220,7 @@ def parse_event(ev: dict, offers: list[dict], src: str, fetched_at: str) -> tupl
     multi, test = multi_day(ev, offers), is_test(ev)
     start = iso(parse_ts(ev["start"])) if ev.get("start") else None
     common = dict(source=src, source_type="bookmaker", event_id=str(ev["id"]), match=f"{home} vs {away}", team_a=home, team_b=away,
-                  gender_hint=gender_hint(home, away), competition=comp, start_utc=ev.get("start"), in_play=False, fetched_at=fetched_at)
+                  gender_hint=gender_hint(home, away, comp), competition=comp, start_utc=ev.get("start"), in_play=False, fetched_at=fetched_at)
     rows: list[dict] = []
     fancy: list[dict] = []
     skipped: Counter = Counter()

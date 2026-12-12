@@ -605,10 +605,9 @@ def live_game_lines(value: dict, book: str) -> list[dict]:
                     out.append(_live_ou("ou", line, {"over": ov, "under": un}, book, market=f"{player} · {LIVE_PLAYER_STAT[mt]}"))
             continue
         if g in FANCY_G:
-            for player, line, ov, un in _ou_pairs(outs):
-                if line is None or player:
-                    continue
-                out.append(_live_ou("ou", line, {"over": ov, "under": un}, book, market=f"G{g}"))
+            # Mixed per-innings / per-over ladders — catalogue-only pre-match; do not crowd the live snapshot as bare G{id}.
+            continue
+    out.sort(key=lambda line: 0 if line.get("kind") == "player_runs" else 1 if " · " in (line.get("market") or "") else 2)
     return out[:MAX_LIVE_LINES]
 
 

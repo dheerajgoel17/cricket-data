@@ -134,6 +134,19 @@ def test_live_game_lines_player_runs():
     assert any(x["kind"] == "player_runs" and x["player"] == "Meg Lanning" for x in lines)
 
 
+def test_live_game_lines_player_fours_and_skips_bare_fancy_g_ids():
+    value = game([
+        {"T": 3012, "P": 2.5, "PL": {"N": "Annerie Dercksen"}, "C": 1.83, "G": 9182},
+        {"T": 3013, "P": 2.5, "PL": {"N": "Annerie Dercksen"}, "C": 1.87, "G": 9182},
+        {"T": 3016, "P": 0.5, "C": 2.1, "G": 2508},
+        {"T": 3017, "P": 0.5, "C": 1.667, "G": 2508},
+    ])
+    lines = feedi.live_game_lines(value, "1xBet")
+    fours = [x for x in lines if x.get("market") == "Annerie Dercksen · Fours"]
+    assert fours and fours[0]["line"] == 2.5 and fours[0]["over"] == 1.83
+    assert not any(str(x.get("market") or "").startswith("G") for x in lines)
+
+
 def test_wickets_over_is_higher_selection_id_and_live_agrees():
     outcomes = [
         {"T": 4957, "P": 1.5, "PL": {"N": "Ella Wilson"}, "C": 1.167, "G": 3555},

@@ -547,6 +547,40 @@ test("player balls and boundaries go to Props while team markets and quoted bina
   assert.ok(savedRows({ lines }).every((r) => !/Dismissal Method/i.test(r.label)));
 });
 
+test("player fours sixes wickets points promote to Props with explicit innings scope", async () => {
+  const { cleanPlayerScope, liveMerge, livePropRows } = await import("@cricket/engine/inplay-lines.js");
+  assert.deepEqual(cleanPlayerScope("2nd Inning S Luus"), { player: "S Luus", inn: 2 });
+  assert.deepEqual(cleanPlayerScope("Annerie Dercksen"), { player: "Annerie Dercksen", inn: null });
+  const fixture = { a: "South Africa Women", b: "India Women", start: "2026-12-09T08:00Z", fmt: "Test" };
+  const resolve = (name) => {
+    const n = String(name || "").toLowerCase();
+    if (n.includes("dercksen")) return { pid: "p-derck", name: "A Dercksen", team: "South Africa Women" };
+    if (n.includes("luus")) return { pid: "p-luus", name: "S Luus", team: "South Africa Women" };
+    return null;
+  };
+  const lines = [
+    { kind: "ou", market: "Annerie Dercksen · Fours", line: 2.5, over: 1.83, under: 1.87, book: "Dafabet", inn: 2 },
+    { kind: "ou", market: "Annerie Dercksen · Fours", line: 2.5, over: 1.9, under: 1.8, book: "1xBet", inn: 1 },
+    { kind: "ou", market: "Sune Luus · Sixes", line: 0.5, over: 1.9, under: 1.8, book: "Dafabet", inn: 2 },
+    { kind: "ou", market: "Sune Luus · Wickets", line: 1.5, over: 2.0, under: 1.7, book: "BookK", inn: 2 },
+    { kind: "ou", market: "Sune Luus · Points", line: 40.5, over: 1.85, under: 1.85, book: "BookK", inn: 1 },
+    { kind: "player_runs", player: "2nd Inning S Luus", line: 53.5, over: 1.85, under: 1.85, book: "VBET" },
+  ];
+  const merged = liveMerge({ lines: [], fancy: [] }, { matches: [{ home: fixture.a, away: fixture.b, kickoff: fixture.start, lines }] }, resolve, [fixture]);
+  const props = merged.lines.map((l) => [l.pid, l.stat, l.inn || 0, l.line, l.books.map((b) => b.source).sort().join(",")]);
+  assert.deepEqual(props.sort((a, b) => String(a).localeCompare(String(b))), [
+    ["p-derck", "fours", 1, 2.5, "1xBet"],
+    ["p-derck", "fours", 2, 2.5, "Dafabet"],
+    ["p-luus", "points", 1, 40.5, "BookK"],
+    ["p-luus", "runs", 2, 53.5, "VBET"],
+    ["p-luus", "sixes", 2, 0.5, "Dafabet"],
+    ["p-luus", "wickets", 2, 1.5, "BookK"],
+  ]);
+  assert.deepEqual(livePropRows(merged, fixture, "fours").map((l) => [l.player, l.inn, l.line]), []);
+  // linked props sit on doc.lines, not livePropRows (those are unlinked quoted markets)
+  assert.equal(merged.lines.filter((l) => l.stat === "fours" && l.inn === 2)[0].books[0].source, "Dafabet");
+});
+
 test("linked balls faced and boundaries join the normal Props lines using this fixture's identity", () => {
   const fixture = { a: "South Africa A", b: "England A", start: "2026-12-06T08:00Z", fmt: "ODI" };
   const base = { match: "South Africa A vs England A", team: fixture.a, fmt: fixture.fmt, stat: "runs", player: "Connor Esterhuizen", book_name: "C Esterhuizen", books: [] };
