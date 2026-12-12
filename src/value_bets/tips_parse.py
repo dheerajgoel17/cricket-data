@@ -62,6 +62,13 @@ _FIRST_INN_SIDE = re.compile(r"^first\s+innings\s+(?:total|runs)\s+(?P<side>over
 _TEAM_STAT_LINE = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?:total\s+)?(?P<stat>fours?|forus|sixes?)\s+(?:line\s+)?(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
 )
+# A sportsbook receipt can put the fixture and competition before an innings-market label.
+# Preserve that market's named team instead of letting the generic "total sixes" matcher eat it.
+_IMAGE_TEAM_STAT = re.compile(
+    r"\b(?:(?P<inn>first|second|1st|2nd)\s+)?l?[il]nnings\s*[-–—:]\s*"
+    r"(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,35}?)\s+total\s+(?P<stat>fours?|sixes?)"
+    r"\s+(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
+)
 _FILLER = re.compile(r"^(?:same\s+bet|same\s+match\s+maii|else\s+u\s+can\s+take|also|and)\s+", re.I)
 _IMAGE_TOTAL = re.compile(r"^Image market:\s*(first|second) innings - ([A-Za-z][A-Za-z .'-]{0,45}) total\s*$", re.M | re.I)
 _BUNDLE_TEAM_LINE = re.compile(r"^([A-Za-z][A-Za-z .'-]{1,35})\s+(\d+(?:\.\d+)?)\s+(yes|not|no|over|under)\b", re.I)
@@ -480,6 +487,19 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     if not pick and first_side:  # "First innings total under 293.5"
         pick = {"kind": "fancy", "team": "", "market": "first_innings_runs_premium" if re.search(r"\bpremium\b", raw, re.I) else "first_innings_runs", "inn": 0,
                 "side": first_side["side"].lower(), "line": float(first_side["line"]), **stake_bits, **match_bits}
+    image_stat = next((m for ln in lines if (m := _IMAGE_TEAM_STAT.search(ln))), None)
+    if not pick and image_stat:
+        market_inn = (image_stat["inn"] or "").lower()
+        stat = "sixes" if image_stat["stat"].lower().startswith("six") else "fours"
+        # Only use a separate fixture heading. An OCR market and fixture on one line can
+        # run together; the named team plus posting date will still narrow settlement.
+        region = _fixture_vs(text.splitlines()[0], text.splitlines()[0])
+        fixture = {"match_a": _clean(region[1]), "match_b": _clean(_SERIES_TAIL.sub("", region[2]))} if region else {}
+        if any(len(v) > 28 or _FIXTURE_NOISE.search(v) for v in fixture.values()):
+            fixture = {}
+        pick = {"kind": "fancy", "team": _clean(image_stat["team"]), "market": f"team_total_{stat}",
+                "inn": 1 if market_inn in ("first", "1st") else 2 if market_inn in ("second", "2nd") else 0,
+                "side": image_stat["side"].lower(), "line": float(image_stat["line"]), **stake_bits, **fixture}
     team_stat = on_lines(_TEAM_STAT_LINE)
     if not pick and team_stat and not (_VS.search(team_stat["team"]) or re.match(r"(?:total|match|team)\b", team_stat["team"], re.I)) and float(team_stat["line"]) >= (3.5 if team_stat["stat"].lower().startswith("six") else 5):
         # "West Indies a fours under 22.5": a line no single player reaches is a team line
