@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import re
@@ -762,6 +763,42 @@ _DAY_MARKET = re.compile(r"day_([1-5])_runs")
 DAY_BALLS = 432  # 80% of a Test day's 90 overs: a shorter day is a reduced one
 
 
+def verified_test_days(days: dict[str, list[dict]], path: Path) -> dict[str, list[dict]]:
+    """Use a sourced, completed day only when the normal day table has no row for it."""
+    if not path.is_file():
+        return days
+    out = {key: list(rows) for key, rows in days.items()}
+
+    def fixture(row):
+        return row.get("date"), frozenset(archive.team_key(row.get(k)) for k in ("team_a", "team_b"))
+
+    candidates = defaultdict(list)
+    with path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            try:
+                when = date.fromisoformat(row["date"])
+                day, runs, balls, wickets = (int(row[k]) for k in ("day", "runs", "balls", "wickets"))
+                sides = fixture(row)[1]
+                source = urllib.parse.urlsplit(row["source_url"])
+                if (not 1 <= day <= 5 or runs < 0 or balls < DAY_BALLS or not 0 <= wickets <= 40
+                        or len(sides) != 2 or not all(sides) or source.scheme != "https" or not source.hostname):
+                    continue
+            except (KeyError, TypeError, ValueError):
+                continue
+            candidates[(when, sides, day)].append(row)
+    for (when, sides, day), rows in candidates.items():
+        if len(rows) != 1:  # conflicting or duplicate evidence is not enough to settle
+            continue
+        same = [key for key, group in out.items() if group and fixture(group[0]) == (when.isoformat(), sides)]
+        if len(same) > 1:
+            continue
+        if same and any(not r.get("session") and str(r.get("day")) == str(day) for r in out[same[0]]):
+            continue
+        key = same[0] if same else f"verified-test-day:{when}:{':'.join(sorted(sides))}"
+        out.setdefault(key, []).append(rows[0])
+    return out
+
+
 def settle_day(tip: dict, days: dict[str, list[dict]], matches: list[dict] = ()) -> dict[str, Any] | None:
     """A Test day total from the days table (data/days/). The line passed is settled; short of it, a day under 80% of its overs is void unless
     the match was won that day. The post may come up to four days before the first ball, or during the match."""
@@ -1035,7 +1072,7 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
     for m in matches:
         if m.get("source") == "cricsheet" and (signature := _match_signature(m)):
             canonical_by_signature[signature].append(m["match_id"])
-    day_totals = store.days_by_match()
+    day_totals = verified_test_days(store.days_by_match(), data_root / "fixtures" / "verified_test_days.csv")
 
     def scorecard(m):
         mid = m["match_id"]
