@@ -123,5 +123,15 @@
   "edge": 0.0559,
   "start_utc": "2026-12-13T08:30:00Z",
   "alerted_at": "2026-12-12T04:41:43.555282+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_sixes||Dasun Shanaka under 0.5|0.5|under": {
+  "edge": 0.0868,
+  "start_utc": "2026-12-13T08:30:00Z",
+  "alerted_at": "2026-12-12T07:33:50.873234+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_fours||Dasun Shanaka under 1.5|1.5|under": {
+  "edge": 0.0525,
+  "start_utc": "2026-12-13T08:30:00Z",
+  "alerted_at": "2026-12-12T07:33:50.873234+00:00"
  }
 }
