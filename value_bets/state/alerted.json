@@ -88,5 +88,20 @@
   "edge": 0.1598,
   "start_utc": "2026-12-12T16:00:00Z",
   "alerted_at": "2026-12-12T01:51:42.733807+00:00"
+ },
+ "male|Dubai Capitals|MI Emirates|2026-12-13|batter_runs||Rehan Ahmed under 17.5|17.5|under": {
+  "edge": 0.0694,
+  "start_utc": "2026-12-13T10:00:00Z",
+  "alerted_at": "2026-12-12T02:34:30.511307+00:00"
+ },
+ "male|Dubai Capitals|MI Emirates|2026-12-13|batter_runs||Tajinder Singh under 15.5|15.5|under": {
+  "edge": 0.0601,
+  "start_utc": "2026-12-13T10:00:00Z",
+  "alerted_at": "2026-12-12T02:34:30.511307+00:00"
+ },
+ "male|Dubai Capitals|MI Emirates|2026-12-13|batter_runs||Sediqullah Atal under 18.5|18.5|under": {
+  "edge": 0.0534,
+  "start_utc": "2026-12-13T10:00:00Z",
+  "alerted_at": "2026-12-12T02:34:30.511307+00:00"
  }
 }
