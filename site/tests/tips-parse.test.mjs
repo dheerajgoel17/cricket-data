@@ -338,3 +338,13 @@ test("low only sizes an actual stake instruction", () => {
   assert.equal(parseTipText(base + " Two units\nTake 11.5 low").units, 2);
   for (const advice of ["Take 11.5 low", "Taking low here also", "Low stake"]) assert.equal(parseTipText(advice), null);
 });
+
+test("loss-removal reply is not a normal cashout", async () => {
+  const { lossRemoval } = await import("@cricket/engine/tips-parse.js");
+  const text = "Loss removed Harbor Hawks 1.65";
+  assert.deepEqual(lossRemoval(text), { team: "Harbor Hawks", odds: 1.65 });
+  assert.equal(isPositionUpdate(text), true);
+  assert.equal(cashoutOdds(text), null);
+  assert.equal(lossRemoval("Loss removed if Harbor Hawks 1.65"), null);
+  assert.equal(lossRemoval("Loss removed Harbor Hawks 1.65 or 1.70"), null);
+});

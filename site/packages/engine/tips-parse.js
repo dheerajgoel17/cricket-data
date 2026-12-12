@@ -126,9 +126,20 @@ function tipCaption(text) {
   return String(text || "").split(/\n\s*(?:available at\b|#)/i, 1)[0];
 }
 
+const LOSS_REMOVED = /^loss removed\s+(?<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+(?:(?:at|@)\s*)?(?<odds>\d+\.\d+)\s*[!.✅\uFE0F]*$/i;
+const LOSS_REMOVED_CONDITION = /\b(?:if|when|once|could|might|not|or|target|maybe)\b/i;
+
+/** Announced loss-only hedge, never an equal-profit exit quote. */
+export function lossRemoval(text) {
+  const m = LOSS_REMOVED.exec(tipCaption(text).trim().split("\n", 1)[0].trim())?.groups;
+  if (!m || LOSS_REMOVED_CONDITION.test(m.team)) return null;
+  const odds = extractOdds(`@ ${m.odds}`);
+  return odds != null ? { team: m.team, odds } : null;
+}
+
 export function isPositionUpdate(text) {
   const caption = tipCaption(text);
-  return !PLANNED_EXIT.test(caption) && !NEGATED_EXIT.test(caption) && (CASHOUT.test(caption) || ADJUSTMENT.test(caption) || LIABILITY_OFF.test(caption));
+  return Boolean(lossRemoval(text)) || (!PLANNED_EXIT.test(caption) && !NEGATED_EXIT.test(caption) && (CASHOUT.test(caption) || ADJUSTMENT.test(caption) || LIABILITY_OFF.test(caption)));
 }
 
 const PROFIT_SHIFT = /^\W*shift(?:ed|ing)?\s+(?:all\s+(?:the\s+)?)?profits?\s+(?:on|to)\s+(?<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+(?:at|@)\s*(?<odds>\d+(?:\.\d+)?)\b/i;

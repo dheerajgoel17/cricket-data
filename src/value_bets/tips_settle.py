@@ -30,6 +30,7 @@ from .tips_parse import (
     classify_tip_intent,
     is_personal_slip,
     is_slip,
+    loss_removal,
     parse_tip_text,
     tip_market_text,
 )
@@ -110,9 +111,13 @@ def list_open(base: str, key: str) -> list[dict[str, Any]]:
     return _settlement_rows(base, key, "status=eq.open")
 
 
-def patch_tip(base: str, key: str, tip_id: str, payload: dict[str, Any], *, cashout: bool = False) -> None:
+def patch_tip(base: str, key: str, tip_id: str, payload: dict[str, Any], *, cashout: bool = False, prior: dict | None = None) -> None:
     q = urllib.parse.quote(tip_id, safe="")
     filters = "status=in.(won,lost,push)&result_value=is.null" if cashout else "status=eq.open"
+    if prior:
+        filters = urllib.parse.urlencode({"status": f"eq.{prior['status']}",
+                                          "result_value": f"eq.{prior['result_value']}",
+                                          "settled_at": f"eq.{prior['settled_at']}"})
     code, body = _req("PATCH", f"{base}/rest/v1/tips?id=eq.{q}&{filters}", key, payload)
     if code >= 400:
         raise RuntimeError(f"patch tip HTTP {code}: {body[:120]}")
@@ -263,11 +268,29 @@ def _match_days(tip: dict, ahead: bool = False) -> set[str]:
 _TWO_WAY_FORMATS = ("T20", "IT20", "T20I", "ODI", "ODM", "List A", "T10", "Hundred", "O60")
 
 
-def is_cashout_opponent(tip: dict, quote: str, matches: list[dict], same: bool = False) -> bool:
+def is_cashout_opponent(tip: dict, quote: str, matches: list[dict], same: bool = False, *, unique: bool = False, final: bool = False) -> bool:
     """A reply names the other team (or, with ``same``, the entry's own team under another spelling: "SA A" for "AFRICA A") in one verified limited-overs fixture."""
     if tip.get("market") != "match_winner" or not tip.get("team") or not quote:
         return False
     hits = _matches(tip, matches, [], tip["team"], "", "")
+    if unique:
+        if len(hits) != 1:
+            return False
+        m = hits[0][0]
+        # The ordinary matcher folds provider copies by pair/date. It must not
+        # hide two distinct matches from the same provider for a hedge.
+        pair = frozenset(archive.team_key(m[n]) for n in ("team_a", "team_b"))
+        by_source = defaultdict(set)
+        for candidate in matches:
+            if (candidate["date"] == m["date"] and candidate.get("gender") == m.get("gender")
+                    and candidate["match_type"] == m["match_type"]
+                    and same_pair(pair, frozenset(archive.team_key(candidate[n]) for n in ("team_a", "team_b")))):
+                mid = str(candidate.get("match_id") or "")
+                source = candidate.get("source") or ("crex" if mid.startswith("crex-") else "canonical")
+                if mid:
+                    by_source[source].add(mid)
+        if any(len(ids) > 1 for ids in by_source.values()) or (final and m.get("result") != "win"):
+            return False
     eligible = []
     for match, entry_side, _ in hits:
         sides = match["team_a"], match["team_b"]
@@ -1087,7 +1110,55 @@ def _match_signature(m: dict) -> tuple | None:
             m["gender"], m["result"], archive.team_key(m.get("winner")), bool(_dls_margin(m)))
 
 
-def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Path, base_zip: Path | None = None, *, cashouts=frozenset()):
+def loss_removal_grade(tip: dict, grade: dict, replies: list[dict], matches: list[dict]) -> dict | None:
+    """Grade only the realized protected branch; the other branch has no documented P&L."""
+    if (tip.get("market"), tip.get("source"), tip.get("kind")) != ("match_winner", "telegram", "fancy"):
+        return None
+    if (tip.get("action"), tip.get("side"), tip.get("line")) not in (("lay", "under", 0.5), ("back", "over", 0.5)):
+        return None
+    if grade.get("status") not in ("won", "lost") or grade.get("result_value") not in (0, 1):
+        return None
+    parent = re.fullmatch(r"tg:([^:]+):(\d+)", tip.get("id") or "")
+    opened, graded = parse_ts(tip.get("posted_at")), parse_ts(tip.get("settled_at") or grade.get("settled_at"))
+    if not parent or not (opened and graded):
+        return None
+    quotes = set()
+    for reply in replies:
+        child = re.fullmatch(r"tg:([^:]+):(\d+)", reply.get("id") or "")
+        when = parse_ts(reply.get("posted_at"))
+        if (not child or child[1].casefold() != parent[1].casefold() or int(child[2]) <= int(parent[2])
+                or reply.get("parent_id") != tip["id"] or reply.get("tipster_key") != tip.get("tipster_key")
+                or reply.get("source") != "telegram" or not when or not opened < when < graded):
+            continue
+        parsed = loss_removal(reply.get("text") or "")
+        if parsed and parsed == (reply.get("team"), reply.get("odds")) and is_cashout_opponent(tip, parsed[0], matches, unique=True, final=True):
+            quotes.add(parsed)
+    if not quotes:
+        return None
+    # A quote is not a stake receipt. Do not invent returns for the other outcome
+    # or for competing adjustments to the same position.
+    protected = grade["status"] == "lost" and len(quotes) == 1
+    return {**grade, "status": "push" if protected else "unsettled", "pnl_u": 0.0 if protected else None}
+
+
+def _loss_removals(base: str, key: str, open_tips: list[dict]) -> tuple[dict, dict]:
+    since = urllib.parse.quote((now_utc() - timedelta(days=7)).isoformat(), safe="")
+    rows = _settlement_rows(base, key, f"market=eq.loss_removal_evidence&status=eq.unsettled&posted_at=gte.{since}")
+    replies = defaultdict(list)
+    for row in rows:
+        if row.get("parent_id"):
+            replies[row["parent_id"]].append(row)
+    missing = sorted(set(replies) - {t["id"] for t in open_tips})
+    graded = {}
+    for i in range(0, len(missing), 40):
+        ids = ",".join(urllib.parse.quote(t, safe="") for t in missing[i:i + 40] if re.fullmatch(r"tg:[\w-]+:\d+", t))
+        if ids:
+            graded.update({t["id"]: t for t in _settlement_rows(base, key,
+                           f"id=in.({ids})&market=eq.match_winner&status=in.(won,lost)&result_value=not.is.null")})
+    return replies, graded
+
+
+def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Path, base_zip: Path | None = None, *, cashouts=frozenset(), loss_replies=None, already_graded=frozenset()):
     auctions = [t for t in open_tips if tips_auction.is_auction_tip(t)]
     if auctions:
         evidence = tips_auction.official_auction_rows(data_root / "fixtures" / "verified_ipl_auction_results.json")
@@ -1152,8 +1223,13 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
             patch = (settle_day(tip, day_totals, matches) if _DAY_MARKET.fullmatch(str(tip.get("market") or ""))
                      else settle_parlay(tip, index, matches, scorecard=scorecard) if tip.get("kind") == "parlay"
                      else settle_one(tip, index, matches, scorecard=scorecard, cashout=tip["id"] in cashouts))
-            if patch:
-                yield tip["id"], patch
+            replies = (loss_replies or {}).get(tip["id"])
+            changed = loss_removal_grade(tip, patch, replies, matches) if patch and replies else None
+            if tip["id"] in already_graded:
+                if changed and tip["status"] == patch["status"] and tip["result_value"] == patch["result_value"]:
+                    yield tip["id"], {**changed, "settled_at": tip["settled_at"]}
+            elif patch:
+                yield tip["id"], changed or patch
     finally:
         if base:
             base.close()
@@ -1460,14 +1536,17 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     graded_ids: list[tuple[str, dict]] = []
     closed = _settlement_rows(base, key, "market=eq.match_winner&status=in.(won,lost,push)&result_value=is.null")
     cashouts = {t["id"] for t in closed}
+    loss_replies, loss_races = _loss_removals(base, key, open_tips)
     dupes = set(duplicate_slips(open_tips, list_recent(base, key)))
     if not dry_run:
         for tip_id in dupes:
             patch_tip(base, key, tip_id, {"status": "unparseable"})
-    for tip_id, patch in settlement_patches([tip for tip in open_tips if tip["id"] not in dupes] + closed, archive_root, data_root, base_zip, cashouts=cashouts):
+    pending = [tip for tip in open_tips if tip["id"] not in dupes] + closed + list(loss_races.values())
+    for tip_id, patch in settlement_patches(pending, archive_root, data_root, base_zip, cashouts=cashouts,
+                                            loss_replies=loss_replies, already_graded=loss_races):
         graded_ids.append((tip_id, patch))
         if not dry_run:
-            patch_tip(base, key, tip_id, patch, cashout=tip_id in cashouts)
+            patch_tip(base, key, tip_id, patch, cashout=tip_id in cashouts, prior=loss_races.get(tip_id))
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
     graded = {tip_id for tip_id, _ in graded_ids}

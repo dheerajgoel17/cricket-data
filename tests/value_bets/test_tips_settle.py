@@ -678,3 +678,52 @@ def test_a_franchise_sharing_a_word_with_a_country_is_not_that_country():
     assert _team_match("UAE", sides, False) == "United Arab Emirates"
     assert _team_match("United Arab Emirates", sides, False) == "United Arab Emirates"
     assert _team_match("South Africa Women", ("South Africa Women", "India Women"), True) == "South Africa Women"
+
+
+def test_loss_removal_grades_only_the_protected_outcome_and_accepts_late_ingest():
+    from value_bets.tips_settle import loss_removal_grade
+
+    entry = {"id": "tg:example:3", "source": "telegram", "tipster_key": "example", "kind": "fancy",
+             "market": "match_winner", "team": "Otago", "action": "lay", "side": "under", "line": 0.5, "posted_at": "2026-12-01T00:00:00Z"}
+    reply = {"id": "tg:example:4", "source": "telegram", "tipster_key": "example", "parent_id": entry["id"],
+             "posted_at": "2026-12-01T01:00:00Z", "team": "Wellington", "odds": 1.65,
+             "text": "Loss removed Wellington 1.65"}
+    match = {"match_id": "synthetic-1", "date": "2026-12-01", "team_a": "Otago", "team_b": "Wellington",
+             "gender": "male", "match_type": "T20", "result": "win"}
+    lost = {"status": "lost", "pnl_u": -1.0, "result_value": 1, "settled_at": "2026-12-01T03:00:00Z"}
+    won = {**lost, "status": "won", "pnl_u": 2.0, "result_value": 0}
+    assert loss_removal_grade(entry, lost, [reply], [match]) == {**lost, "status": "push", "pnl_u": 0.0}
+    assert loss_removal_grade({**entry, **lost}, lost, [reply, reply], [match]) == {**lost, "status": "push", "pnl_u": 0.0}
+    assert loss_removal_grade(entry, won, [reply], [match]) == {**won, "status": "unsettled", "pnl_u": None}
+    assert loss_removal_grade(entry, {**lost, "status": "void"}, [reply], [match]) is None
+    assert loss_removal_grade(entry, lost, [{**reply, "posted_at": lost["settled_at"]}], [match]) is None
+    assert loss_removal_grade(entry, lost, [{**reply, "id": "tg:other:4"}], [match]) is None
+    assert loss_removal_grade(entry, lost, [{**reply, "tipster_key": "other"}], [match]) is None
+    assert loss_removal_grade(entry, lost, [{**reply, "team": "Otago"}], [match]) is None
+    assert loss_removal_grade(entry, lost, [reply], [{**match, "match_type": "Test"}]) is None
+    other = {**match, "match_id": "synthetic-2", "team_b": "Canterbury"}
+    assert loss_removal_grade(entry, lost, [reply], [match, other]) is None
+    different = {**reply, "id": "tg:example:5", "odds": 1.8, "text": "Loss removed Wellington 1.8"}
+    assert loss_removal_grade(entry, lost, [reply, different], [match]) == {**lost, "status": "unsettled", "pnl_u": None}
+    assert loss_removal_grade(entry, lost, [reply], [match, {**match, "match_id": "synthetic-3"}]) is None
+
+
+def test_settler_updates_original_loss_but_not_an_already_closed_position(tmp_path: Path):
+    store = Store(tmp_path)
+    store.upsert([MatchRecord("synthetic", DAY, "T20", gender="male", team_a="Otago", team_b="Wellington",
+                              result="win", winner="Otago")])
+    tip = {**TIP, "id": "tg:demo:7", "tipster_key": "demo", "source": "telegram", "market": "match_winner",
+           "team": "Otago", "line": 0.5, "action": "lay", "side": "under", "text": "Otago laid @ 1.80"}
+    reply = {"id": "tg:demo:9", "tipster_key": "demo", "source": "telegram", "parent_id": tip["id"],
+             "posted_at": f"{DAY}T09:00:00Z", "team": "Wellington", "odds": 1.65,
+             "text": "Loss removed Wellington 1.65"}
+    replies = {tip["id"]: [reply]}
+    archive = tmp_path / "archive"
+    [(tid, patch)] = list(settlement_patches([tip], archive, tmp_path, loss_replies=replies))
+    assert (tid, patch["status"], patch["result_value"], patch["pnl_u"]) == (tip["id"], "push", 1, 0)
+    before = f"{DAY}T11:00:00Z"
+    lost = {**tip, "status": "lost", "result_value": 1, "pnl_u": -2, "settled_at": before}
+    [(tid, patch)] = list(settlement_patches([lost], archive, tmp_path, loss_replies=replies, already_graded={tip["id"]}))
+    assert (tid, patch["status"], patch["settled_at"]) == (tip["id"], "push", before)
+    closed = {**lost, "result_value": None}
+    assert list(settlement_patches([closed], archive, tmp_path, loss_replies=replies, already_graded={tip["id"]})) == []

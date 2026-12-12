@@ -315,3 +315,32 @@ test("text ingestion keeps an existing tip at half units without adding an advic
     global.fetch = original;
   }
 });
+
+test("loss removal retains one same-channel evidence row and never runs full cash-out", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const calls = [];
+  global.fetch = async (url, options = {}) => {
+    calls.push({ url, ...options });
+    return { ok: true, json: async () => [{ id: "tg:channel:1", status: "open",
+      team: "Otago", action: "lay", side: "under", line: 0.5, posted_at: "2026-11-29T00:00:00Z" }] };
+  };
+  try {
+    const update = { id: "tg:channel:2", parent_id: "tg:channel:1", source: "telegram", tipster_key: "a",
+      posted_at: "2026-11-29T01:00:00Z", text: "Loss removed Wellington 1.65", opponent_quote: "Wellington" };
+    const out = await ingestTips([update,
+      { ...update, id: "tg:channel:3", opponent_quote: "" },
+      { ...update, id: "tg:other:4" },
+      { ...update, id: "tg:channel:5", text: "Loss removed Otago 1.65", opponent_quote: "Otago" },
+    ], db);
+    assert.deepEqual(out.accepted, [update.id]);
+    assert.ok(calls.every((call) => call.method !== "PATCH"));
+    const writes = calls.filter((call) => call.method === "POST" && new URL(call.url).pathname.endsWith("/tips"));
+    assert.equal(writes.length, 1);
+    assert.deepEqual(JSON.parse(writes[0].body), [{ id: update.id, source: "telegram", tipster_key: "a",
+      posted_at: update.posted_at, text: update.text, url: "", odds: 1.65, parent_id: update.parent_id,
+      status: "unsettled", market: "loss_removal_evidence", team: "Wellington" }]);
+  } finally {
+    global.fetch = original;
+  }
+});
