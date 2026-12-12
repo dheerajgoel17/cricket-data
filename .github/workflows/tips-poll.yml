@@ -80,6 +80,7 @@ jobs:
       TIPS_TG_API_ID: ${{ secrets.TIPS_TG_API_ID }}
       TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
       TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
+      LIVE_SOURCE_BASE: ${{ secrets.LIVE_SOURCE_BASE }}
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
     steps:

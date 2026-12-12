@@ -96,7 +96,7 @@ export async function loadTips(query = {}, client = db()) {
     if (rows.length < pageSize) break;
   }
   const withFace = (row) => {
-    const { tipsters: join, ...rest } = row || {};
+    const { tipsters: join, live_run_refresh: _internalRefresh, ...rest } = row || {};
     const avatar = join && typeof join === "object" ? String(join.avatar || "") : "";
     return avatar ? { ...rest, tipster_avatar: avatar } : rest;
   };
