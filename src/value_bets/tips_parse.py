@@ -446,10 +446,20 @@ _BOUNDARY_FREE = re.compile(
 _TRADECRIC_BOUNDARY_FREE = re.compile(r"\btotal\s+boundaries\s+overs?\s+(not|no)\s+\d+(?:\.\d+)?\b", re.I)
 
 
+# A verified tipster convention for this terse team-run-line wording, not a blanket rule for integer overs.
+_BOSS_MELBOURNE_RUNLINE = re.compile(
+    r"^(?P<team>Melbourne(?: Renegades)?)\s+over\s+(?P<line>[1-9]\d{2})"
+    r"(?P<stake>\s+backed with\s+\d+(?:\.\d+)?\s+points?)"
+    r"(?=\s*(?:(?:@|at\b)\s*\d+(?:\.\d+)?\s*)?$)", re.I | re.M,
+)
+
+
 def tip_market_text(text: str, tipster_key: str) -> str:
-    """Translate only the owner's reported TradeCric shorthand; do not infer it for other tipsters."""
+    """Normalize verified tipster-specific phrasing without changing the source text."""
     if tipster_key == "tc_edge":
         return _TRADECRIC_BOUNDARY_FREE.sub(lambda m: re.sub(r"boundaries\s+overs?", "no-boundary overs", m[0], flags=re.I), text)
+    if tipster_key == "the_boss":
+        return _BOSS_MELBOURNE_RUNLINE.sub(r"\g<team> lambi \g<line> Yes\g<stake>", text)
     return text
 
 

@@ -329,3 +329,25 @@ def test_low_stake_followup_does_not_make_an_extra_tip():
     (row,) = _read_rows(tipster, ext_id="tg:c:2", text=text, **kwargs)
     assert (row["units"], row["pick"]["line"], row["pick"]["odds"]) == (0.5, 11.5, 1.96)
     assert _read_rows(tipster, ext_id="tg:c:3", text="Take 11.5 low", **kwargs) == []
+
+
+def test_boss_melbourne_whole_team_run_line_uses_exchange_convention():
+    from value_bets.tips_poll import _read_rows
+
+    def read(text, tipster="the_boss"):
+        return _read_rows({"tipster_key": tipster, "name": "Test"}, ext_id="tg:example:99",
+                          source="telegram", text=text, posted_at="2026-12-01T09:00:00Z")[0]
+
+    original = "Melbourne over 151 backed with 4 points"
+    row = read(original)
+    assert row["text"] == original
+    pick = row["pick"]
+    assert (pick["market"], pick["team"], pick["side"], pick["line"], pick["odds"], row["units"]) == (
+        "team_total_runs", "Melbourne", "over", 150.5, 2.0, 4,
+    )
+    priced = read("Melbourne Renegades over 151 backed with 4 points @ 1.93")["pick"]
+    assert (priced["team"], priced["line"], priced["odds"]) == ("Melbourne Renegades", 150.5, 1.93)
+    assert read("Melbourne over 151.5 backed with 4 points")["pick"]["line"] == 151.5
+    assert read(original, "another_tipster")["pick"]["line"] == 151
+    assert read("Melbourne lambi 151 over @ 1.93")["pick"]["line"] == 151
+    assert read("Other Club over 151 backed with 4 points")["pick"]["line"] == 151
