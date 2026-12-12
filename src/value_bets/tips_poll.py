@@ -245,6 +245,9 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
+    if tips_parse.is_unpriced_exit(text) or tips_parse.is_exit_advice(text):
+        # A deterministic reply is a position note, not a pick to reinterpret.
+        return _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
     rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
     rows = _board_odds(rows, text, photo_url)
     fixtures = _fixtures_for(str(kwargs.get("posted_at") or "")) if tips_read.enabled() else None

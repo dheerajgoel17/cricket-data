@@ -44,6 +44,15 @@ export class MarketStore {
       .toArray().map((r) => ({ at: new Date(r.at).toISOString(), home: r.home, away: r.away, ...Object.fromEntries(JSON.parse(r.v).map((v, i) => [FIELDS[i], v])) }));
   }
 
+  /** Exact fixture and bounded pre-message history for one estimated tip exit. */
+  readExitWindow(a, b, start, at) {
+    const kickoff = Date.parse(start), end = Date.parse(at);
+    if (!Number.isFinite(kickoff) || !Number.isFinite(end) || end < kickoff) return [];
+    return this.sql.exec("select p.at as at, p.v as v, m.home as home, m.away as away from points p join matches m on m.id = p.match where m.pair = ? and m.kickoff = ? and p.at between ? and ? order by p.at desc limit 20",
+      pairOf(a, b), kickoff, end - 45_000, end).toArray()
+      .map((r) => ({ at: new Date(r.at).toISOString(), home: r.home, away: r.away, match3: JSON.parse(r.v)[FIELDS.indexOf("match3")] }));
+  }
+
   /** One round of the recorder: read the live body, save what changed, and return how long to wait for the next. */
   async record(now = Date.now()) {
     const response = await this.env.SNAPSHOTS.getByName("/api/live").fetch("https://live.invalid/api/live");
@@ -62,6 +71,7 @@ export class MarketStore {
   async fetch(request) {
     if ((await this.ctx.storage.getAlarm()) == null) await this.ctx.storage.setAlarm(Date.now() + 1000);
     const q = new URL(request.url).searchParams;
+    if (q.has("exit_at")) return Response.json(this.readExitWindow(q.get("a"), q.get("b"), q.get("start"), q.get("exit_at")));
     return Response.json(q.has("a") ? this.read(q.get("a"), q.get("b"), q.get("start")) : []);
   }
 }

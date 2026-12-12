@@ -40,12 +40,13 @@ export type TipRow = {
   match_key?: string;
   exit_of?: string;
   exit_odds?: number | null;
+  exit_price_estimated?: boolean;
   exit_how?: "exit" | "green";
 };
 
 const STATUS: Record<string, string> = {
   position_entry: "Added to position",
-  exit: "Closed",
+  exit: "Exited · P&L unknown",
   open: "Open", won: "Won", lost: "Lost", push: "Push", void: "Void", unsettled: "Unsettled", unparseable: "Text only",
 };
 

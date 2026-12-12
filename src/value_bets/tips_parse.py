@@ -165,7 +165,24 @@ def _tip_caption(text: str) -> str:
 _NEGATED_EXIT = re.compile(r"\b(?:no point|not worth|not going to|won'?t|don'?t|do not|never|will not)\s+(?:in\s+)?(?:green|cash|exit|hedge|book)", re.I)
 
 
+_EXITED_WITHOUT_PRICE = re.compile(
+    r"^\W*(?:fully\s+)?exited(?:\s+(?:(?:(?:this|the|my|our)\s+)?position|this bet|here|it))?\W*$", re.I,
+)
+_EXIT_ADVICE = re.compile(r"(?im)^\s*cover\s+this\s+bet\s+and\s+exit\s+it\W*$")
+
+
+def is_unpriced_exit(text: str) -> bool:
+    first = _tip_caption(text).strip().split("\n", 1)[0]
+    return bool(_EXITED_WITHOUT_PRICE.fullmatch(first))
+
+
+def is_exit_advice(text: str) -> bool:
+    return bool(_EXIT_ADVICE.search(_tip_caption(text)))
+
+
 def is_position_update(text: str) -> bool:
+    if is_unpriced_exit(text) or is_exit_advice(text):
+        return True
     caption = _tip_caption(text)
     return not _PLANNED_EXIT.search(caption) and not _NEGATED_EXIT.search(caption) and bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _LIABILITY_OFF.search(caption))
 

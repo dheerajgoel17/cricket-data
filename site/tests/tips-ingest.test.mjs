@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { keyOk, ingestTips } from "../api/tips-ingest.js";
+import { keyOk, ingestTips, estimateExit } from "../api/tips-ingest.js";
 
 test("keyOk is length-safe", () => {
   assert.equal(keyOk("abc", "abc"), true);
@@ -254,4 +254,44 @@ test("an exit read after the pick was graded on the result still closes it, neve
   } finally {
     global.fetch = original;
   }
+});
+
+
+test("a direct unpriced exit closes the original without a fictional P&L", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const calls = [];
+  global.fetch = async (url, options = {}) => {
+    calls.push({ url, ...options });
+    if (options.method === "PATCH") return { ok: true, json: async () => [{ id: "tg:c:1" }] };
+    if (options.method === "POST") return { ok: true };
+    return { ok: true, json: async () => [{ id: "tg:c:1", status: "open", result_value: null }] };
+  };
+  try {
+    const update = { id: "tg:c:2", parent_id: "tg:c:1", source: "telegram", tipster_key: "a",
+      posted_at: "2026-12-09T09:58:42Z", text: "Exited this position" };
+    assert.deepEqual((await ingestTips([update], db)).accepted, [update.id]);
+    const patch = calls.find((c) => c.method === "PATCH");
+    assert.equal(new URL(patch.url).searchParams.get("id"), "eq.tg:c:1");
+    assert.deepEqual(JSON.parse(patch.body), { status: "unsettled", pnl_u: null, result_value: null, settled_at: update.posted_at });
+    calls.length = 0;
+    assert.deepEqual((await ingestTips([{ ...update, text: "Bangladesh over 193.5\nCover this bet and exit it" }], db)).accepted, []);
+    assert.deepEqual((await ingestTips([{ ...update, parent_id: "", text: "Exited this position" }], db)).accepted, []);
+    assert.equal(calls.length, 0);
+  } finally {
+    global.fetch = original;
+  }
+});
+
+
+test("estimated exit uses the appropriate side and only fresh quotes at or before the message", () => {
+  const parent = { action: "lay", market: "match_draw", odds: 2.32, units: 1, match_a: "South Africa Women", match_b: "India Women" };
+  const q = (at, back, lay) => ({ at: "2026-12-09T09:58:" + at + "Z", home: parent.match_a, away: parent.match_b,
+    match3: [{ id: "home", back: 8, lay: 8.2 }, { id: "draw", back, lay }, { id: "away", back: 2.4, lay: 2.42 }] });
+  const rows = [q("37", 2.10, 2.12), q("36", 2.14, 2.18), q("43", 2.31, 2.34)];
+  const at = "2026-12-09T09:58:42Z";
+  assert.deepEqual([estimateExit(parent, at, rows).odds, estimateExit(parent, at, rows).pnl_u], [2.14, -0.0637]);
+  assert.equal(estimateExit({ ...parent, action: "back" }, at, rows).odds, 2.18);
+  assert.equal(estimateExit(parent, at, [q("43", 2.31, 2.34)]), null);
+  assert.equal(estimateExit(parent, at, [...rows, q("40", 2.34, 2.36)]), null);
 });

@@ -1,3 +1,4 @@
+import { isUnpricedExit } from "@cricket/engine/tips-parse.js";
 // GET /api/tips — tipster feed + tipster aggregates. Service role read (RLS blocks anon). Empty without SUPABASE_*.
 // Query: tipster=, status=, source=, from=, to= (ISO times: posted in [from, to)), limit= (default 100, max 300). `first` is the earliest settled post, for the page's month filter; `curve` is the units of the last 100 settled tips (oldest first) of the tipster and window, whatever the status.
 import { classifyTipIntent } from "@cricket/engine/tips-parse.js";
@@ -97,14 +98,21 @@ export async function loadTips(query = {}, client = db()) {
   };
   // Keep the exit as an update to the original entry, not a second tip card.
   const updates = ur.ok ? await ur.json() : [];
-  const settledById = new Map(settledTips.map((tip) => [tip.id, tip]));
+  const settledById = new Map([...settledTips, ...rawTips.filter((t) => t.status === "unsettled")].map((tip) => [tip.id, tip]));
   const closedBy = new Map();
   for (const u of Array.isArray(updates) ? updates : []) {
     if (["prop", "fancy", "parlay"].includes(u.kind)) continue;
     const parent = settledById.get(u.parent_id);
+    if (parent?.status === "unsettled" && parent.tipster_key === u.tipster_key && parent.result_value == null && parent.pnl_u == null &&
+        Date.parse(parent.settled_at) === Date.parse(u.posted_at) && u.odds == null && isUnpricedExit(u.text)) {
+      closedBy.set(parent.id, { status: "exit", exit_odds: null, exit_how: "exit" });
+      continue;
+    }
     if (!parent || parent.result_value !== null || Date.parse(parent.settled_at) !== Date.parse(u.posted_at) ||
        !Number.isFinite(parent.pnl_u) || !(u.odds >= 1.01)) continue;
-    closedBy.set(parent.id, { exit_odds: u.odds, exit_how: /green/i.test(u.text || "") ? "green" : "exit" });
+    const estimated = /\[Estimated exit price from (?:Fancy\.cash odds history|owner-provided odds history),/.test(u.text || "");
+    closedBy.set(parent.id, { exit_odds: u.odds, exit_how: /green/i.test(u.text || "") ? "green" : "exit",
+      ...(estimated ? { exit_price_estimated: true } : {}) });
   }
   const tips = dedupeTips(rawTips).slice(0, limit).map((row) => ({ ...withFace(row), ...closedBy.get(row.id) }));
 
