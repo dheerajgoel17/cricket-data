@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-12 — Social share cards
+- **Path:** `site/cloudflare/card-html.js`, `site/cloudflare/cards.js`, `site/src/lib/share.ts`
+- **Change:** Restored the dark page artwork with the Fancy.cash mark, site typography and page-specific content on Cloudflare. Match Fancy shares carry the selected market and team or match scope. Long team names wrap within the market artwork.
+- **Callers:** Player, fixture and ground link previews and the Match Fancy detail Share button.
+
 ### 2026-12-11 — BroadcasterBadge; Preview drops the ground
 - **Path:** `site/src/components/app/broadcaster-badge.tsx`, `match-preview.tsx`, `site/packages/engine/broadcasters.js` + `broadcaster-logos.js`, `site/api/broadcaster-logos.js`, DesignSystem MatchPreview stage
 - **Change:** New `BroadcasterBadge`: the broadcaster's logo (a verified external URL, never a file in the repo) linking to its own page, else a name chip (the `BookBadge` fallback). Which ones render: `broadcastersFor` (source channel text -> known rights-holders available in the viewer's country from `/api/geo`; unknown country shows all known, unknown channel names are dropped). The logo URLs live in the Supabase table `broadcaster_logos`, filled by the `Broadcaster logos` workflow (open channel list, tv-logos via its CDN, free logo CDN, the site's own icon, then the brand-asset CDN by domain as a last resort when `BRANDFETCH_CLIENT_ID` is set; name AND country must agree; PNGs must be transparent) and read through `/api/broadcaster-logos`. Preview's meta line is "Watch" + badges + weather; the venue is gone (the Ground tab has it).

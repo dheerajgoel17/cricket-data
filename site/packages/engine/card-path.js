@@ -1,4 +1,4 @@
-export const CARD_V = "17"; // bump when the drawing changes so Twitter/WhatsApp drop a stale cached picture
+export const CARD_V = "18"; // bump when the drawing changes so Twitter/WhatsApp drop a stale cached picture
 
 /** over | under from a query value; anything else is over (the default share). */
 export const cardSide = (s) => (String(s || "").toLowerCase() === "under" ? "under" : "over");

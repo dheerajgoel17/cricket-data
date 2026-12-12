@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpOnSquareIcon, InformationCircleIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
 import { fancyShareText } from "@cricket/engine/share-text.js";
-import { sendShare, shareFixtureUrl } from "@/lib/share";
+import { sendShare, shareFancyUrl } from "@/lib/share";
 import { fancyRowPath } from "@/lib/fancy-path";
 import { fancySplitNote } from "@/lib/fancy-split";
 import { Button } from "@/components/ui/button";
@@ -252,14 +252,14 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const faceBook = (lane: typeof head.over, side: "over" | "under") => (lane && lane[side] != null ? lane.books.find((x: BookLine["books"][number]) => x[side] === lane[side]) : null);
   const overFace = faceBook(head.over, "over"), underFace = faceBook(head.under, "under");
   const splitNote = fancySplitNote(head.over?.line, head.under?.line, overFace?.source, underFace?.source);
-  // the shared text: the pick (the side the sample favours, at its best listed price), how the ground has gone and the recent matches; the link is the match's card
+  // Share the selected market with its scope and innings so the preview uses that market's artwork.
   const shareLine = () => {
     if (!rep) return;
     track("share", { kind: "fancy" });
     const pO = rep.summary.pOver, pU = rep.summary.pUnder;
     const lean = pO != null && pU != null && pO !== pU ? (pO > pU ? "over" : "under") : null;
     const vms = venueIdx.length ? (batFirstNow ? firstInnsMs(store, hereMatches(10), scope) : hereMatches(10)) : [];
-    const url = shareFixtureUrl(location.origin, fx.id);
+    const url = shareFancyUrl(location.origin, fx.id, fm, scope);
     const text = fancyShareText({ a: fx.a, b: fx.b, label: [innTag(inn, isMultiDay(fx.fmt), key), batFirstNow ? BAT_FIRST_TAG : "", team ? `${team[0]} ` : "", marketLabel(key)].filter(Boolean).join(" ").replace(/\s+/g, " "), line, side: lean, price: lean ? (bookHere as any)?.[lean] : null, values: rep.values, ground: venueName, groundValues: vms.length ? run(key, line, vms).values : [], url });
     void sendShare(text || url, `${fx.a} v ${fx.b}`, () => toast("Copied"));
   };

@@ -6,6 +6,7 @@ export function sharePlayerUrl(origin: string, idx: number, stat?: string | null
   return `${base}/${encodeURIComponent(stat)}/${line}${play}`;
 }
 export const shareFixtureUrl = (origin: string, id: string) => `${origin.replace(/\/+$/, "")}/share/fixture/${encodeURIComponent(id)}`;
+export const shareFancyUrl = (origin: string, id: string, market: string, scope: number) => `${shareFixtureUrl(origin, id)}/fancy/${encodeURIComponent(market)}/${scope}`;
 export const shareVenueUrl = (origin: string, idx: number) => `${origin.replace(/\/+$/, "")}/share/venue/${idx}`;
 
 /** Opens the phone's share sheet with the text (the link is inside it, so every app keeps both); on a computer, copies it. */

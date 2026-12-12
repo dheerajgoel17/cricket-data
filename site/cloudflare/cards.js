@@ -1,10 +1,11 @@
 import { timingSafeEqual } from "node:crypto";
 import { cardFields, cardQuery, cardText } from "@cricket/engine/card.js";
+import { CARD_V } from "@cricket/engine/card-path.js";
 import { parseCardLink, posterPath } from "@cricket/engine/card-link.js";
 import { fancyPosterFields } from "@cricket/engine/fancy-poster.js";
 import { attachForm } from "@cricket/engine/card-form.js";
 import { teamLogos } from "@cricket/engine/photos.js";
-import { fancyCardHtml, propCardHtml } from "./card-html.js";
+import { fancyCardHtml, pageCardHtml, propCardHtml } from "./card-html.js";
 import { createStore } from "@cricket/engine/store.js";
 import { STATS } from "@cricket/engine/rules.js";
 import { handleShare, isPerson, parseShare } from "../api/share.js";
@@ -64,6 +65,7 @@ export async function media(request, env, ctx, sharePath) {
   }
   const query = normalizeCard(url);
   if (!query) return missing();
+  if (!query.has("poster")) query.set("vcard", CARD_V); // include the artwork revision in the edge and Durable Object cache keys
   url.pathname = "/api/og";
   url.search = query.toString();
   const cache = globalThis.caches?.default;
@@ -153,6 +155,9 @@ export class Cards {
       if (f && !poster) {
         const logo = (name) => https(teamLogos(data.photos, f.female && !/\bwomen\b|\(w\)/i.test(name) ? `${name} Women` : name));
         html = fancyCardHtml(f, { origin: this.origin, css: await this.css(), aLogo: logo(f.a), bLogo: logo(f.b) });
+      } else if (!poster) {
+        f = cardFields({ f: query.f }, data);
+        text = cardText(f);
       }
     } else {
       f = cardFields(query, data);
@@ -163,6 +168,7 @@ export class Cards {
       }
     }
     if (!text || (poster && f.kind !== "prop" && f.kind !== "fancy")) return null;
+    if (!poster && !html) html = pageCardHtml(f, { css: await this.css() });
     const photo = f.photos?.find((value) => /^https:\/\//.test(value));
     const width = poster ? 1080 : 1200, height = poster ? 1350 : 630;
     const type = poster ? "png" : "jpeg";
