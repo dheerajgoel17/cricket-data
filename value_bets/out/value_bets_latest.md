@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-12 22:00 IST
+# Cricket value bets - 2026-12-12 22:42 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 29 prices
 - **feedg**: ok, 0 prices, 0 events
+- **smarkets**: ok, 554 prices
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
-- **smarkets**: ok, 550 prices
 - **feedl**: ok, 545 prices, 20 events
 - **feedk**: ok, 156 prices, 5 events
-- **feedf**: ok, 404 prices, 7 events
 - **feede**: ok, 446 prices, 15 events
-- **feedj**: ok, 421 prices, 6 events
-- **feedi**: ok, 1235 prices, 59 events
+- **feedf**: ok, 404 prices, 7 events
+- **feedj**: ok, 562 prices, 8 events
+- **feedi**: ok, 1267 prices, 59 events
 
-Matches starting in next 168h: **43**, markets priced: **284**, value bets: **15** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **47**, markets priced: **297**, value bets: **15** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -48,12 +48,12 @@ Matches starting in next 168h: **43**, markets priced: **284**, value bets: **15
 - **India vs Sri Lanka / 1st innings - Kohli, Virat total / Virat Kohli under 40.5** - why: Model 61% vs market 51% for under 40.5 runs; form 49.1 runs/inn recency-weighted ODI (n_eff 26.9; last 5: 5, 0, 7, 74, 0), bats in 96% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 15 inns avg 53.1. Notes: 3 market source(s) for fair price; model 0.610 vs market 0.511; assumes bet void if player doesn't bat/bowl - check book rules
 - **India vs Sri Lanka / G9182 batter_fours / Dasun Shanaka under 1.5** - why: Model 59% vs market 47% for under 1.5 fours; form 1.8 fours/inn recency-weighted ODI (n_eff 11.1; last 5: 2, 0, 6, 3, 0), bats in 83% of games played; venue unknown/unmatched (venue terms neutral); vs India: 8 inns avg 2.2. Notes: 2 market source(s) for fair price; model 0.590 vs market 0.474; assumes bet void if player doesn't bat/bowl - check book rules
 - **Dubai Capitals vs MI Emirates / 1st innings - Ahmed, Rehan total / Rehan Ahmed under 17.5** - why: Model 64% vs market 50% for under 17.5 runs; form 18.8 runs/inn recency-weighted T20 (n_eff 41.8; last 5: 19, 92, 31, 29, 23), bats in 83% of games played; context adj: team H2H context -3%. Notes: 2 market source(s) for fair price; model 0.640 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **Dubai Capitals vs MI Emirates / 1st innings - Singh, Tajinder total / Tajinder Singh under 15.5** - why: Model 63% vs market 50% for under 15.5 runs; form 17.2 runs/inn recency-weighted T20 (n_eff 24.7; last 5: 5, 0, 50, 2, 10), bats in 80% of games played; at Zayed Cricket Stadium, Abu Dhabi: 1 inns avg 0.0; context adj: team H2H context -2%. Notes: 2 market source(s) for fair price; model 0.629 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **Dubai Capitals vs MI Emirates / 1st innings - Singh, Tajinder total / Tajinder Singh under 15.5** - why: Model 63% vs market 50% for under 15.5 runs; form 17.2 runs/inn recency-weighted T20 (n_eff 24.7; last 5: 5, 0, 50, 2, 10), bats in 80% of games played; at Zayed Cricket Stadium, Abu Dhabi: 1 inns avg 0.0; context adj: team H2H context -2%. Notes: 3 market source(s) for fair price; model 0.629 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Dubai Capitals vs MI Emirates / 1st innings - Atal, Sediqullah total / Sediqullah Atal under 18.5** - why: Model 62% vs market 50% for under 18.5 runs; form 18.3 runs/inn recency-weighted T20 (n_eff 29.8; last 5: 2, 4, 20, 17, 2), bats in 98% of games played; at Zayed Cricket Stadium, Abu Dhabi: 3 inns avg 30.3; vs MI Emirates: 1 inns avg 7.0; context adj: team H2H context -3%. Notes: 3 market source(s) for fair price; model 0.621 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-13 04:00 IST West Indies W vs Pakistan W / 1st innings - Ali Siddiqi, Muneeba to score 50 / Muneeba Ali Siddiqi 50+ yes @ 9.00 (feedf_p): edge 31.7%, model 0.1438, market 0.1484
 
-Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), SW Districts (male), Saurashtra U23 (male), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female), Western Province (Women) (female), Western Province (female)
+Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Northern Strikers (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), SW Districts (male), Saurashtra U23 (male), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Victorian Royals (male), Vidarbha U23 (male), Western Province (W) (female), Western Province (Women) (female), Western Province (female), Westside Falcons (male)
 
-Runtime 184.5s. Snapshot: `odds_20261212T163040Z.jsonl.gz`
+Runtime 187.9s. Snapshot: `odds_20261212T171211Z.jsonl.gz`
