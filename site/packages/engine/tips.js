@@ -199,6 +199,12 @@ const sameWords = (a, b) => a === b || (Math.min(a.length, b.length) >= 20 && (a
 // Treat only matching, same-fixture whole-number Not slips at evens as equivalent.
 const CROSS_POST_MS = 90 * 1000;
 const pickKey = (t) => [t.tipster_key, t.kind, t.market, t.team, t.player_name, t.stat, t.side, t.line, t.inn || 0].join("|");
+// Exact aliases for the fixture labels used by the two feeds, not fuzzy matching.
+const exchangeFixtureKey = (label) => {
+  const name = typeof label === "string" ? label.trim().toLowerCase().replace(/\s+/g, " ") : "";
+  return ["saw vs indw", "south africa women vs india women"].includes(name)
+    ? "south africa women vs india women" : label;
+};
 function exchangeCopyKey(t) {
   const words = canonText(t);
   const at = Date.parse(t.posted_at);
@@ -208,7 +214,7 @@ function exchangeCopyKey(t) {
       !["telegram", "twitter"].includes(t.source) || !["back", "lay"].includes(t.action) ||
       /\b(?:add|more|exit|out|void|cashout|green)\b/.test(words) ||
       !new RegExp("\\b" + (Number(t.line) + 0.5) + "\\s+not\\b").test(words)) return "";
-  return [pickKey(t), t.match_key, units, words].join("|");
+  return [pickKey(t), exchangeFixtureKey(t.match_key), units, words].join("|");
 }
 
 /**

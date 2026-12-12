@@ -151,6 +151,13 @@ test("one Not cross-post survives source-specific Back and Lay labels at even od
     text: "IND W 1st Inns Runs 371 Not" };
   const x = { ...tg, id: "x:1", source: "twitter", action: "back", posted_at: "2026-12-10T08:22:02Z" };
   assert.deepEqual(dedupeTips([x, tg]).map((t) => t.id), [tg.id]);
+  const xFull = { ...x, match_key: "South Africa Women vs India Women", start_utc: "2026-12-09T06:00:00Z" };
+  const tgShort = { ...tg, start_utc: "2026-12-09T06:00:00Z" };
+  const add = { ...tgShort, id: "tg:test:add", line: 411.5, text: "IND W 1st Inns Runs 412 Not" };
+  assert.deepEqual(dedupeTips([xFull, tgShort, add]).map((t) => t.id), [tg.id, add.id]);
+  assert.equal(dedupeTips([tgShort, { ...xFull, start_utc: "2026-12-12T06:00:00Z" }]).length, 2);
+  assert.equal(dedupeTips([tgShort, { ...xFull, match_key: "South Africa vs India" }]).length, 2);
+
   assert.deepEqual(dedupeTips([{ ...x, status: "won" }, tg]).map((t) => t.id), [x.id]);
   for (const distinct of [
     { line: 411.5, text: "IND W 1st Inns Runs 412 Not" }, { odds: 1.95 }, { units: 2 },
