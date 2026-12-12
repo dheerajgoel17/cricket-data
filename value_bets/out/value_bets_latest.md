@@ -1,24 +1,23 @@
-# Cricket value bets - 2026-12-12 14:00 IST
+# Cricket value bets - 2026-12-12 15:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 25 prices
+- **moviodds_bet365**: ok, 27 prices
 - **feedg**: ok, 0 prices, 0 events
-- **smarkets**: ok, 515 prices
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
-- **feedl**: ok, 706 prices, 22 events
+- **smarkets**: ok, 483 prices
+- **feedl**: ok, 632 prices, 21 events
 - **feedk**: ok, 276 prices, 6 events
-- **feede**: ok, 458 prices, 14 events
-- **feedf**: ok, 492 prices, 9 events
-- **feedj**: ok, 824 prices, 10 events
-- **feedi**: ok, 2052 prices, 58 events
+- **feede**: ok, 438 prices, 13 events
+- **feedf**: ok, 414 prices, 8 events
+- **feedj**: ok, 824 prices, 11 events
+- **feedi**: ok, 1817 prices, 56 events
 
-Matches starting in next 168h: **39**, markets priced: **420**, value bets: **16** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **39**, markets priced: **384**, value bets: **15** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-12 14:35 IST | Melbourne Renegades vs Perth Scorchers | 1st innings - Lynn, Chris to score 50 | Chris Lynn 50+ yes | 4.95 @ feedf_p | 4.69 | 0.2147 | 5.5% | 0.35% | medium |
 | 12-13 04:00 IST | West Indies W vs Pakistan W | 1st innings - Grimmond, Realeanna total | Realeanna Grimmond under 16.5 | 1.90 @ feedf_p | 1.78 | 0.6396 | 6.9% | 1.93% | low |
 | 12-13 04:00 IST | West Indies W vs Pakistan W | 1st innings - Feroza, Gull total | Gull Feroza under 15.5 | 1.90 @ feedf_p | 1.80 | 0.6235 | 5.6% | 1.54% | low |
 | 12-13 13:30 IST | India vs Sri Lanka | 1st innings - Iyer, Shreyas to score 50 | Shreyas Iyer 50+ no | 1.52 @ feedf_p | 1.40 | 0.7828 | 8.7% | 2.00% | medium |
@@ -36,7 +35,6 @@ Matches starting in next 168h: **39**, markets priced: **420**, value bets: **16
 | 12-13 15:30 IST | Dubai Capitals vs MI Emirates | 1st innings - Atal, Sediqullah total | Sediqullah Atal under 18.5 | 1.90 @ feedf_p | 1.80 | 0.621 | 5.3% | 1.48% | medium |
 
 ### Why / notes per bet
-- **Melbourne Renegades vs Perth Scorchers / 1st innings - Lynn, Chris to score 50 / Chris Lynn 50+ yes** - why: Model 21% vs market 21% for 50+ runs; form 32.3 runs/inn recency-weighted T20 (n_eff 44.1; last 5: 46, 4, 39, 18, 19), bats in 98% of games played; at MA Chidambaram Stadium, Chennai: 3 inns avg 23.7; vs Perth Scorchers: 17 inns avg 30.6; context adj: team H2H context +1%. Notes: 4 market source(s) for fair price; model 0.215 vs market 0.212; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **West Indies W vs Pakistan W / 1st innings - Grimmond, Realeanna total / Realeanna Grimmond under 16.5** - why: Model 64% vs market 50% for under 16.5 runs; form 17.2 runs/inn recency-weighted T20 (n_eff 12.1; last 5: 0, 17, 23, 34, 2), bats in 87% of games played; at Windsor Park, Roseau, Dominica: 1 inns avg 0.0; vs Pakistan: 1 inns avg 0.0; context adj: team H2H context +6%; weather: rain chance up to 96%, high humidity 95%. Notes: 1 market source(s) for fair price; model 0.640 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 96% rain chance, 3.2 mm forecast during the match - shortened match or void props possible
 - **West Indies W vs Pakistan W / 1st innings - Feroza, Gull total / Gull Feroza under 15.5** - why: Model 62% vs market 50% for under 15.5 runs; form 15.8 runs/inn recency-weighted T20 (n_eff 24.9; last 5: 0, 54, 23, 31, 0), bats in 88% of games played; vs West Indies: 6 inns avg 11.0; weather: rain chance up to 96%, high humidity 95%. Notes: 1 market source(s) for fair price; model 0.624 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 96% rain chance, 3.2 mm forecast during the match - shortened match or void props possible
 - **India vs Sri Lanka / 1st innings - Iyer, Shreyas to score 50 / Shreyas Iyer 50+ no** - why: Model 78% vs market 66% for 50+ runs; form 33.9 runs/inn recency-weighted ODI (n_eff 23.1; last 5: 22, 0, 30, 15, 0), bats in 93% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka: 10 inns avg 37.6. Notes: 6 market source(s) for fair price; model 0.783 vs market 0.659; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
@@ -58,4 +56,4 @@ Matches starting in next 168h: **39**, markets priced: **420**, value bets: **16
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), Saurashtra U23 (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Vidarbha U23 (male), Western Province (W) (female)
 
-Runtime 177.4s. Snapshot: `odds_20261212T083035Z.jsonl.gz`
+Runtime 170.5s. Snapshot: `odds_20261212T093037Z.jsonl.gz`

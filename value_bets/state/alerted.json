@@ -29,11 +29,6 @@
   "start_utc": "2026-12-13T08:00:00Z",
   "alerted_at": "2026-12-08T02:34:41.732409+00:00"
  },
- "male|Melbourne Renegades|Perth Scorchers|2026-12-12|batter_sixes||Jonny Bairstow under 0.5|0.5|under": {
-  "edge": 0.0917,
-  "start_utc": "2026-12-12T09:10:00Z",
-  "alerted_at": "2026-12-08T07:34:10.839648+00:00"
- },
  "male|India|Sri Lanka|2026-12-13|batter_milestone||Shubman Gill 50+ no|49.5|under": {
   "edge": 0.0509,
   "start_utc": "2026-12-13T08:00:00Z",
@@ -53,11 +48,6 @@
   "edge": 0.0573,
   "start_utc": "2026-12-12T22:30:00Z",
   "alerted_at": "2026-12-11T03:33:46.211766+00:00"
- },
- "male|Melbourne Renegades|Perth Scorchers|2026-12-12|batter_milestone||Chris Lynn 50+ yes|49.5|over": {
-  "edge": 0.0672,
-  "start_utc": "2026-12-12T09:10:00Z",
-  "alerted_at": "2026-12-11T13:34:40.388623+00:00"
  },
  "male|Bangladesh|South Africa|2026-12-12|batter_sixes||Tristan Stubbs under 0.5|0.5|under": {
   "edge": 0.1074,
