@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-13 04:00 IST
+# Cricket value bets - 2026-12-13 05:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 39 prices
+- **moviodds_bet365**: ok, 37 prices
+- **feedg**: ok, 0 prices, 0 events
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
-- **smarkets**: ok, 527 prices
-- **feedg**: ok, 0 prices, 1 events
-- **feedl**: ok, 631 prices, 23 events
+- **smarkets**: ok, 501 prices
+- **feedl**: ok, 641 prices, 23 events
 - **feedk**: ok, 240 prices, 6 events
 - **feede**: ok, 520 prices, 17 events
-- **feedf**: ok, 466 prices, 10 events
-- **feedj**: ok, 426 prices, 5 events
-- **feedi**: ok, 1954 prices, 63 events
+- **feedf**: ok, 474 prices, 11 events
+- **feedj**: ok, 450 prices, 6 events
+- **feedi**: ok, 1970 prices, 65 events
 
-Matches starting in next 168h: **50**, markets priced: **399**, value bets: **10** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **50**, markets priced: **411**, value bets: **10** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -43,4 +43,4 @@ Matches starting in next 168h: **50**, markets priced: **399**, value bets: **10
 
 Unmatched team names (add to mappings/teams.csv): Andhra U23 (male), Assam U23 (male), Baroda U23 (male), Bengal U23 (male), Central Smashers (male), Chandigarh U23 (male), Chhattisgarh U23 (male), Delhi U23 (male), Gujarat U23 (male), Haryana U23 (male), Himachal Pradesh U23 (male), Hyderabad (male), Jammu And Kashmir U23 (male), Jharkhand U23 (male), Karnataka U23 (male), Kerala U23 (male), Madhya Pradesh U23 (male), Maharashtra U23 (male), Meghalaya U23 (male), Mumbai U23 (male), Northern Strikers (male), Odisha U23 (male), Pondicherry U23 (male), Punjab U23 (male), Railways U23 (male), Rajasthan U23 (male), SW Districts (male), Saurashtra U23 (male), Southern Hitters (male), Tamil Nadu U23 (male), Tripura U23 (male), Uttar Pradesh U23 (male), Uttarakhand U23 (male), Victorian Royals (male), Vidarbha U23 (male), Western Province (W) (female), Western Province (Women) (female), Western Province (female), Westside Falcons (male)
 
-Runtime 241.0s. Snapshot: `odds_20261212T223038Z.jsonl.gz`
+Runtime 206.6s. Snapshot: `odds_20261212T233045Z.jsonl.gz`
