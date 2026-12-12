@@ -165,3 +165,18 @@ test("one Not cross-post survives source-specific Back and Lay labels at even od
     { posted_at: "2026-12-10T08:27:00Z" }, { text: tg.text + " 1 unit more" },
   ]) assert.equal(dedupeTips([tg, { ...x, ...distinct }]).length, 2);
 });
+
+test("IPL auction accepts only an explicit structured bid, without a match", () => {
+  const body = { id: "tg:test:2795", source: "telegram", posted_at: "2026-12-12T06:12Z",
+    tipster_key: "rocking_bets", match_key: "IPL 2027 Player Auction",
+    text: "Bet Type: Player Auction Winning Bid - UNDER ₹5.5 Crore\nEvent: IPL 2027 Player Auction\nPlayer: Rachin Ravindra\nOdds: 1.90" };
+  const pick = { intent: "tip", kind: "fancy", market: "ipl_auction_2027_winning_bid",
+    side: "under", line: 55_000_000, player_name: "Rachin Ravindra", odds: 1.9 };
+  assert.equal(parseTipText(body.text), null);
+  assert.equal(normalizeIngestTip(body, null).skip, true);
+  assert.ok(normalizeIngestTip({ ...body, match_key: "IPL 2026 Player Auction" }, pick).error);
+  assert.ok(normalizeIngestTip(body, { ...pick, odds: null }).error);
+  const { tip } = normalizeIngestTip(body, pick);
+  assert.deepEqual([tip.status, tip.match_key, tip.match_a, tip.match_b, tip.start_utc, tip.market, tip.odds],
+    ["open", "IPL 2027 Player Auction", "", "", null, pick.market, 1.9]);
+});

@@ -185,3 +185,9 @@ void; a batter who is not found is left alone.
 
 `value_bets/inplay/summary.json` counts, by kind of market, side and price band, how often that price came in (pushes and voids left out). It is internal and counts each market at the line it opened at, once however often it moved;
 every price change stays in the in-play log.
+
+### IPL auction winning bids in Tips
+
+Recognized auction entries require an explicit player, IPL season, under/over INR threshold in crore or lakh, and quoted decimal odds. They use an auction-specific market key and integer rupees, never a match fixture or run line. Unclear, unpriced and promotional replies do not become a new pick.
+
+Auction tips wait for reviewed final IPL evidence in `data/fixtures/verified_ipl_auction_results.json`. Only add a result once the official season auction page confirms it after the final round. Entries require `season`, `player`, `final: true`, `official_url` (the official IPL season auction results hub at `https://www.iplt20.com/auction/{season}`), and either `state: "sold"` with integer `sold_inr`, or `state: "unsold"` with no price. A first-round pass, missing player, another season, conflicting records and a bid exactly on the line with no verified tie rule remain open. No evidence is included for auctions that have not concluded.

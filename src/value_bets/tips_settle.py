@@ -24,7 +24,7 @@ from cricket_site.crex_doc import balls_doc
 from cricket_site.parse import INN_LEN, MULTI_DAY_FMTS, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
-from . import archive, ledger
+from . import archive, ledger, tips_auction
 from .tips_parse import (
     announced_bundle,
     classify_tip_intent,
@@ -843,6 +843,8 @@ def _confirmed_rain_cut(match: dict, score: dict, side: str, overs: int) -> bool
 
 
 def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None, cashout: bool = False) -> dict[str, Any] | None:
+    if tips_auction.is_auction_tip(tip):
+        return None  # non-match results have a separate evidence-only path
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
     if classify_tip_intent(tip.get("text") or "", tip) != "tip":
@@ -1040,6 +1042,17 @@ def _match_signature(m: dict) -> tuple | None:
 
 
 def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Path, base_zip: Path | None = None, *, cashouts=frozenset()):
+    auctions = [t for t in open_tips if tips_auction.is_auction_tip(t)]
+    if auctions:
+        evidence = tips_auction.official_auction_rows(data_root / "fixtures" / "verified_ipl_auction_results.json")
+        for tip in auctions:
+            if result := tips_auction.auction_result(tip, evidence):
+                status, value = result
+                yield tip["id"], {"status": status, "result_value": value,
+                                  "pnl_u": tip_pnl_u(status, tip.get("odds"), action=tip.get("action") or "back",
+                                                     units=tip.get("units") or 1),
+                                  "settled_at": now_utc().isoformat()}
+        open_tips = [t for t in open_tips if not tips_auction.is_auction_tip(t)]
     if not open_tips:
         return
     index = ledger._archive_index(archive_root)
@@ -1260,6 +1273,8 @@ def settle_live_day(tip: dict, body: dict) -> dict[str, Any] | None:
 def live_patches(open_tips: list[dict], body: dict, archive_root: Path):
     remaining = []
     for tip in open_tips:
+        if tips_auction.is_auction_tip(tip):
+            continue
         if _DAY_MARKET.fullmatch(str(tip.get("market") or "")):
             if patch := settle_live_day(tip, body):
                 yield tip["id"], patch
@@ -1355,6 +1370,8 @@ def boundary_free_repair(tip: dict, *, reopen_scored: bool = False) -> dict[str,
 
 def reread(tip: dict) -> dict[str, Any] | None:
     """Refresh an announced open tip when the current reader recognizes its saved text."""
+    if tips_auction.is_auction_tip(tip):
+        return None
     if tip.get("status") != "open" or tip.get("parent_id") or tip.get("kind") not in ("prop", "fancy"):
         return None
     if patch := boundary_free_repair(tip):
@@ -1410,6 +1427,7 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     graded = {tip_id for tip_id, _ in graded_ids}
     graded |= dupes
     junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy")
+            and not tips_auction.is_auction_tip(t)
             and classify_tip_intent(t.get("text") or "", t) != "tip"]  # a menu screenshot or a recap saved as a pick by an older reader: never gradable
     if junk and not dry_run:
         for tip_id in junk:

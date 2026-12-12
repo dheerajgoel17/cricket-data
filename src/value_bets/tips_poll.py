@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from . import tips_parse, tips_read, tips_tg_private, tips_tg_public, tips_x
+from . import tips_auction, tips_parse, tips_read, tips_tg_private, tips_tg_public, tips_x
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "config" / "tipsters.json"
@@ -200,6 +200,7 @@ def _payload(
         "posted_at": posted_at or "1970-01-01T00:00:00Z",
         "text": text,
         "pick": pick,
+        **({"match_key": pick["match_key"]} if tips_auction.MARKET.fullmatch(str(pick.get("market") or "")) else {}),
         "action": pick.get("action") or "back",
         "units": pick.get("units") if pick.get("units") is not None else 1,
     }
@@ -245,6 +246,12 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
+    if tips_auction.is_auction_bid(text):
+        if kwargs.get("parent_id") or _is_update(text) or tips_parse.is_outcome_caption(text):
+            return []
+        pick = tips_auction.auction_pick(text, str(kwargs.get("source") or ""), str(kwargs.get("url") or ""))
+        row = _payload(tipster, ext_id=ext_id, text=text, announced_pick=pick, **kwargs) if pick else None
+        return [row] if row else []  # never hand unknown or auction-recap text to match or model parsing
     if tips_parse.is_unpriced_exit(text) or tips_parse.is_exit_advice(text):
         # A deterministic reply is a position note, not a pick to reinterpret.
         return _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)

@@ -113,6 +113,16 @@ export function normalizeIngestTip(body, parsed) {
     return { error: "id, source, tipster_key and posted_at are required" };
   }
   const pick = parsed || body?.pick || null;
+  const auction = /^ipl_auction_(20\d{2})_winning_bid$/.exec(String(pick?.market || ""));
+  if (/\bplayer\s+auction\s+winning\s+bid\b/i.test(String(body?.text || "")) && !auction) {
+    return { skip: true, intent: "commentary", tip: null };
+  }
+  if (auction && (pick?.kind !== "fancy" || body?.parent_id || !pick?.player_name ||
+      !["over", "under"].includes(pick.side) || !Number.isSafeInteger(pick.line) || pick.line <= 0 ||
+      pick.line > 1e9 || !Number.isFinite(pick.odds) || pick.odds < 1.01 ||
+      body?.match_key !== `IPL ${auction[1]} Player Auction`)) {
+    return { error: "auction bid requires player, season, integer INR amount and quoted decimal odds" };
+  }
   // The poller's own reading says what a post is; a slip screenshot's text reads like a recap to the text check, though each bet on it is a pick.
   const intent = pick?.intent !== "tip" && classifyTipIntent(body?.text, pick) === "result_update"
     ? "result_update" : pick?.intent || body?.intent || "";
