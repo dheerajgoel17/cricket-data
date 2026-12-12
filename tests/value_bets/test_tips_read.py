@@ -387,3 +387,13 @@ def test_a_performance_line_is_points_even_when_the_model_says_runs():
     pick = tips_read.play_pick(play, text)
     assert pick["stat"] == "points" and pick["line"] == 29.5
     assert tips_read.play_pick(play, "Holder runs 30 yes")["stat"] == "runs"  # a plain runs line stays runs
+
+def test_ai_cannot_rename_a_fully_named_team_when_its_fixture_is_missing(monkeypatch):
+    monkeypatch.setattr(tips_read, "enabled", lambda: True)
+    answer = {"intent": "entry", "side": "New Zealand"}
+    monkeypatch.setattr(tips_read, "read", lambda *args, **kwargs: (answer, answer))
+    rows = [{"id": "x:1", "pick": {"intent": "tip", "kind": "fancy", "team": "Northern Knights",
+                                   "market": "team_total_sixes", "side": "over", "line": 5.5}}]
+    out = tips_read.vet(rows, "Northern Knights Total Sixes Over 5.5", "synthetic", "x:1",
+                        fixtures=[{"a": "New Zealand", "b": "Australia"}])
+    assert out[0]["pick"]["team"] == "Northern Knights"

@@ -13,6 +13,7 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+from . import tips_parse
 from .tips_audit import MODEL, AuditError, _neuron_usage, audit_config
 
 MARKETS = ("session_runs", "team_total_runs", "team_total_fours", "team_total_sixes",
@@ -70,13 +71,19 @@ def validate(text: str, ai: dict[str, Any]) -> dict[str, Any] | None:
         subject = ""
     elif not subject or not all(re.search(rf"\b{re.escape(w)}\b", flat, re.I) for w in _words(subject)):
         return None
+    if youth := re.search(r"(?im)^([A-Za-z][A-Za-z .'-]{0,35}?\s+U19)\s+\d{1,2}\s+overs?\b", text):
+        # A suggested senior team must not replace the explicit youth side.
+        if market != "session_runs" or subject.casefold() != youth[1].strip().casefold():
+            return None
     overs = int(ai.get("overs") or 0)
     inn = int(ai.get("innings") or 0)
     if inn not in (0, 1, 2) or (overs and not re.search(rf"\b{overs}\s*(?:over|ov)", flat, re.I)):
         return None
     exchange = re.search(rf"(?<![\d.]){re.escape(line)}\s*(?:runs?\s+)?(?:yes|no|not)\b|\b(?:yes|no|not)\s+{re.escape(line)}(?![\d])", flat, re.I)
     value = float(line) - 0.5 if exchange and float(line) == int(float(line)) else float(line)  # exchange Yes/No at N is a half-point line
-    base = {"intent": "tip", "side": side, "line": value, "action": "back", "units": 1.0, "via": "ai"}
+    base = {"intent": "tip", "side": side, "line": value, "action": "back", "units": tips_parse._extract_units(text),
+            "odds": tips_parse._extract_odds(text) or (2.0 if exchange else 1.85),
+            "via": "ai", **tips_parse.match_sides(text)}
     scope = re.search(r"(?<![\d.])(\d{1,2})\s*(?:overs?|ov)\b", flat, re.I)
     if market in ("team_total_runs", "team_total_fours", "team_total_sixes") and not overs and scope and 1 <= int(scope[1]) <= 50:
         # "6 OVER AUS 60 RUNS YES" names a session, not the whole innings: grading it on the final total would be wrong.

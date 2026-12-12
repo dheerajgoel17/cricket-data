@@ -54,3 +54,13 @@ def test_a_session_line_read_as_a_whole_innings_total_is_a_session_or_nothing():
     assert (pick["market"], pick["team"], pick["line"], pick["side"]) == ("overs_6", "AUS", 59.5, "over")  # was team_total_runs over 60: graded on the final total
     assert tips_ai.validate("6 Over 44 YES HALF STAKE", {**AI, "subject": "6 Over", "line": "44", "overs": 0, "innings": 0}) is None  # the "team" is the session itself
     assert tips_ai.validate("AUS 6 over fours 9 yes", {**AI, "market": "team_total_fours", "subject": "AUS", "line": "9", "overs": 0, "innings": 0}) is None
+
+def test_fallback_retains_the_youth_side_and_exact_fixture():
+    from value_bets.tips_ai import validate
+
+    text = "NZ U19 8 Over Runs\n43 Yes\n#NZU19vAUSU19"
+    ai = {"market": "session_runs", "subject": "NZ U19", "side": "over", "line": "43", "overs": 8}
+    assert validate(text, {**ai, "subject": "NZ"}) is None
+    pick = validate(text, ai)
+    assert pick is not None
+    assert (pick["team"], pick["line"], pick["odds"], pick["match_a"], pick["match_b"]) == ("NZ U19", 42.5, 2.0, "NZU19", "AUSU19")
