@@ -157,9 +157,15 @@ async function retainLossRemoval(db, update, loss) {
       || entry.line !== 0.5 || !((entry.action === "back" && entry.side === "over") || (entry.action === "lay" && entry.side === "under"))
       || (entry.status !== "open" && !wasGraded)
       || !(Date.parse(entry.posted_at) < Date.parse(posted_at))) return false;
-  await upsertRows(db, "tips", [{ ...cashoutRow({ ...update, odds: loss.odds }, parent_id),
-    market: "loss_removal_evidence", team: loss.team }], "id", "ignore-duplicates");
-  return true;
+  const proof = update.loss_live_proof || {};
+  const a = String(proof.a || "").slice(0, 120), b = String(proof.b || "").slice(0, 120);
+  const observed = Date.parse(proof.as_of), start = Date.parse(proof.start), posted = Date.parse(posted_at);
+  const checked = Boolean(fold(a) && fold(b) && fold(a) !== fold(b) && start <= observed &&
+    posted <= observed && observed - posted <= 120_000 && observed <= Date.now() + 5_000);
+  const fixture = checked ? { match_a: a, match_b: b, start_utc: new Date(start).toISOString() } : {};
+  await upsertRows(db, "tips", [{ ...cashoutRow({ ...update, odds: loss.odds }, parent_id), ...fixture,
+    market: checked ? "loss_removal_evidence" : "loss_removal_review", team: loss.team }], "id", "ignore-duplicates");
+  return checked ? "verified" : "review";
 }
 
 async function closeTip(db, update) {
@@ -275,7 +281,7 @@ export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
         continue;
       }
       cashouts.push({ id, parent_id, source, tipster_key, posted_at, text, url: String(raw.url || "").slice(0, 1000),
-        odds: cashoutOdds(text), opponent_quote: String(raw.opponent_quote || "").slice(0, 120), same_quote: String(raw.same_quote || "").slice(0, 120) });
+        odds: cashoutOdds(text), loss_live_proof: raw.loss_live_proof, opponent_quote: String(raw.opponent_quote || "").slice(0, 120), same_quote: String(raw.same_quote || "").slice(0, 120) });
       if (!cashoutTipsters.has(tipster_key)) {
         cashoutTipsters.set(tipster_key, { tipster_key, name: String(raw.tipster_name || tipster_key),
           sources: [source], last_seen_at: now });
@@ -331,8 +337,10 @@ export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
   for (const update of cashouts.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
     const loss = lossRemoval(update.text);
     if (loss) {
-      if (await retainLossRemoval(db, update, loss)) accepted.push(update.id);
-      else skipped.push({ id: update.id, intent: "unverified_loss_removal" });
+      const outcome = await retainLossRemoval(db, update, loss);
+      if (outcome) accepted.push(update.id);
+      if (outcome !== "verified") skipped.push({ id: update.id, intent: outcome === "review"
+        ? "loss_removal_needs_timing_review" : "unverified_loss_removal" });
       continue;
     }
     if (!update.parent_id && update.odds != null) update.parent_id = await quotedParent(db, update);

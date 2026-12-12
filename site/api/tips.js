@@ -105,7 +105,7 @@ export async function loadTips(query = {}, client = db()) {
   const settledById = new Map([...settledTips, ...rawTips.filter((t) => t.status === "unsettled")].map((tip) => [tip.id, tip]));
   const closedBy = new Map();
   for (const u of Array.isArray(updates) ? updates : []) {
-    if (u.market === "loss_removal_evidence" || ["prop", "fancy", "parlay"].includes(u.kind)) continue;
+    if (["loss_removal_evidence", "loss_removal_review"].includes(u.market) || ["prop", "fancy", "parlay"].includes(u.kind)) continue;
     const parent = settledById.get(u.parent_id);
     if (parent?.status === "unsettled" && parent.tipster_key === u.tipster_key && parent.result_value == null && parent.pnl_u == null &&
         Date.parse(parent.settled_at) === Date.parse(u.posted_at) && u.odds == null && isUnpricedExit(u.text)) {

@@ -327,19 +327,24 @@ test("loss removal retains one same-channel evidence row and never runs full cas
   };
   try {
     const update = { id: "tg:channel:2", parent_id: "tg:channel:1", source: "telegram", tipster_key: "a",
-      posted_at: "2026-11-29T01:00:00Z", text: "Loss removed Wellington 1.65", opponent_quote: "Wellington" };
+      posted_at: "2026-11-29T01:00:00Z", text: "Loss removed Wellington 1.65", opponent_quote: "Wellington",
+      loss_live_proof: { a: "Otago", b: "Wellington", start: "2026-11-29T00:30:00Z", as_of: "2026-11-29T01:00:30Z" } };
     const out = await ingestTips([update,
       { ...update, id: "tg:channel:3", opponent_quote: "" },
       { ...update, id: "tg:other:4" },
       { ...update, id: "tg:channel:5", text: "Loss removed Otago 1.65", opponent_quote: "Otago" },
+      { ...update, id: "tg:channel:6", loss_live_proof: undefined },
     ], db);
-    assert.deepEqual(out.accepted, [update.id]);
+    assert.deepEqual(out.accepted, [update.id, "tg:channel:6"]);
+    assert.ok(out.skipped.some((row) => row.intent === "loss_removal_needs_timing_review"));
     assert.ok(calls.every((call) => call.method !== "PATCH"));
     const writes = calls.filter((call) => call.method === "POST" && new URL(call.url).pathname.endsWith("/tips"));
-    assert.equal(writes.length, 1);
+    assert.equal(writes.length, 2);
     assert.deepEqual(JSON.parse(writes[0].body), [{ id: update.id, source: "telegram", tipster_key: "a",
       posted_at: update.posted_at, text: update.text, url: "", odds: 1.65, parent_id: update.parent_id,
-      status: "unsettled", market: "loss_removal_evidence", team: "Wellington" }]);
+      status: "unsettled", market: "loss_removal_evidence", team: "Wellington",
+      match_a: "Otago", match_b: "Wellington", start_utc: "2026-11-29T00:30:00.000Z" }]);
+    assert.equal(JSON.parse(writes[1].body)[0].market, "loss_removal_review");
   } finally {
     global.fetch = original;
   }

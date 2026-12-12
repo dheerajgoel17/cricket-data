@@ -684,13 +684,15 @@ def test_loss_removal_grades_only_the_protected_outcome_and_accepts_late_ingest(
     from value_bets.tips_settle import loss_removal_grade
 
     entry = {"id": "tg:example:3", "source": "telegram", "tipster_key": "example", "kind": "fancy",
-             "market": "match_winner", "team": "Otago", "action": "lay", "side": "under", "line": 0.5, "posted_at": "2026-12-01T00:00:00Z"}
+             "market": "match_winner", "team": "Otago", "action": "lay", "side": "under", "line": 0.5, "posted_at": f"{DAY}T08:00:00Z"}
     reply = {"id": "tg:example:4", "source": "telegram", "tipster_key": "example", "parent_id": entry["id"],
-             "posted_at": "2026-12-01T01:00:00Z", "team": "Wellington", "odds": 1.65,
-             "text": "Loss removed Wellington 1.65"}
-    match = {"match_id": "synthetic-1", "date": "2026-12-01", "team_a": "Otago", "team_b": "Wellington",
+             "posted_at": f"{DAY}T09:00:00Z", "team": "Wellington", "odds": 1.65,
+             "text": "Loss removed Wellington 1.65", "match_a": "Otago", "match_b": "Wellington",
+             "start_utc": f"{DAY}T08:30:00Z"}
+    match = {"match_id": "synthetic-1", "date": DAY, "team_a": "Otago", "team_b": "Wellington",
              "gender": "male", "match_type": "T20", "result": "win"}
-    lost = {"status": "lost", "pnl_u": -1.0, "result_value": 1, "settled_at": "2026-12-01T03:00:00Z"}
+    lost = {"status": "lost", "pnl_u": -1.0, "result_value": 1, "settled_at": f"{DAY}T11:00:00Z",
+            "match_a": "Otago", "match_b": "Wellington"}
     won = {**lost, "status": "won", "pnl_u": 2.0, "result_value": 0}
     assert loss_removal_grade(entry, lost, [reply], [match]) == {**lost, "status": "push", "pnl_u": 0.0}
     assert loss_removal_grade({**entry, **lost}, lost, [reply, reply], [match]) == {**lost, "status": "push", "pnl_u": 0.0}
@@ -716,7 +718,8 @@ def test_settler_updates_original_loss_but_not_an_already_closed_position(tmp_pa
            "team": "Otago", "line": 0.5, "action": "lay", "side": "under", "text": "Otago laid @ 1.80"}
     reply = {"id": "tg:demo:9", "tipster_key": "demo", "source": "telegram", "parent_id": tip["id"],
              "posted_at": f"{DAY}T09:00:00Z", "team": "Wellington", "odds": 1.65,
-             "text": "Loss removed Wellington 1.65"}
+             "text": "Loss removed Wellington 1.65", "match_a": "Otago", "match_b": "Wellington",
+             "start_utc": f"{DAY}T08:30:00Z"}
     replies = {tip["id"]: [reply]}
     archive = tmp_path / "archive"
     [(tid, patch)] = list(settlement_patches([tip], archive, tmp_path, loss_replies=replies))
@@ -727,3 +730,28 @@ def test_settler_updates_original_loss_but_not_an_already_closed_position(tmp_pa
     assert (tid, patch["status"], patch["settled_at"]) == (tip["id"], "push", before)
     closed = {**lost, "result_value": None}
     assert list(settlement_patches([closed], archive, tmp_path, loss_replies=replies, already_graded={tip["id"]})) == []
+
+
+
+def test_loss_removal_requires_current_inplay_snapshot_after_the_reply():
+    from value_bets.tips_settle import loss_removal_live_proof
+    from value_bets.util import parse_ts
+
+    tip = {"team": "Otago", "market": "match_winner", "posted_at": f"{DAY}T08:00:00Z"}
+    card = {"id": "synthetic", "status": "live", "inplayPriced": True, "fmt": "T20",
+            "start": f"{DAY}T08:30:00Z", "teams": [{"name": "Otago"}, {"name": "Wellington"}]}
+    reply = f"{DAY}T09:00:00Z"
+    fresh = f"{DAY}T09:00:30Z"
+    now = parse_ts(f"{DAY}T09:00:35Z")
+    verify = loss_removal_live_proof
+    assert verify(tip, "Wellington", reply, {"asOf": fresh, "matches": [card]}, now)["a"] == "Otago"
+    for stale in (
+        {"asOf": f"{DAY}T08:59:59Z", "matches": [card]},
+        {"asOf": f"{DAY}T09:02:01Z", "matches": [card]},
+        {"asOf": fresh, "matches": [{**card, "stale": True}]},
+        {"asOf": fresh, "matches": [{**card, "inplayPriced": False}]},
+        {"asOf": fresh, "matches": [{**card, "status": "final"}]},
+    ):
+        assert verify(tip, "Wellington", reply, stale, now) is None
+    other = {**card, "id": "synthetic-2"}
+    assert verify(tip, "Wellington", reply, {"asOf": fresh, "matches": [card, other]}, now) is None

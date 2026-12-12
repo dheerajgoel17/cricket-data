@@ -100,6 +100,9 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
             with urllib.request.urlopen(req, timeout=90) as r:  # noqa: S310
                 last = json.loads(r.read().decode("utf-8"))
                 upserted += int(last.get("upserted") or last.get("n") or len(last.get("accepted") or []) or 0)
+                held = sum(row.get("intent") == "loss_removal_needs_timing_review" for row in (last.get("skipped") or []))
+                if held:
+                    print(f"::warning::{held} loss-removal reply(s) retained without reliable in-play timing; review required")
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", errors="replace")[:240]
             raise RuntimeError(f"ingest HTTP {e.code}: {detail}") from e
@@ -112,7 +115,7 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
     from cricket_data.registry import pending_provisional
     from cricket_data.store import Store
 
-    from .tips_settle import _match_days, _req, _sb, is_cashout_opponent
+    from .tips_settle import _live_body, _match_days, _req, _sb, is_cashout_opponent, loss_removal_live_proof
 
     entries = {r["id"]: {**r, **r["pick"]} for r in picks}
     candidates = []
@@ -152,9 +155,12 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
         with schedule.open(encoding="utf-8", newline="") as f:
             matches.extend({**m, "date": m["start_utc"][:10], "match_type": m["format"]} for m in csv.DictReader(f)
                            if m["start_utc"][:10] in days)
+    live = (_live_body() or {}) if any(loss for _, _, _, loss in candidates) else {}
     for update, parent, quote, loss in candidates:
         if is_cashout_opponent(parent, quote, matches, unique=loss):
             update["opponent_quote"] = quote
+            if loss and (proof := loss_removal_live_proof(parent, quote, update["posted_at"], live, datetime.now(timezone.utc))):
+                update["loss_live_proof"] = proof
         elif not loss and is_cashout_opponent(parent, quote, matches, same=True):
             update["same_quote"] = quote
 

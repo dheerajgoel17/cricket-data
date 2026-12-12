@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from math import prod
 from pathlib import Path
 from typing import Any
@@ -1110,6 +1110,27 @@ def _match_signature(m: dict) -> tuple | None:
             m["gender"], m["result"], archive.team_key(m.get("winner")), bool(_dls_margin(m)))
 
 
+def loss_removal_live_proof(tip: dict, opponent: str, posted_at: str, body: dict, now: datetime) -> dict | None:
+    """Refresh time is not match-end time: only a fresh, actively priced card after the reply can qualify."""
+    posted, as_of = parse_ts(posted_at), parse_ts(body.get("asOf"))
+    if not posted or not as_of or not (posted <= as_of <= now + timedelta(seconds=5)):
+        return None
+    if as_of - posted > timedelta(minutes=2) or now - as_of > timedelta(seconds=30):
+        return None
+    live = _live_matches(body)
+    hits = _matches(tip, live, [], tip.get("team") or "", "", "")
+    if len(hits) != 1 or not is_cashout_opponent(tip, opponent, live, unique=True):
+        return None
+    match = hits[0][0]
+    card = match["live"]
+    start = parse_ts(card["start"])
+    tip_start = parse_ts(tip.get("start_utc"))
+    if (card.get("stale") or card.get("inplayPriced") is not True or not start or start > as_of
+            or (tip_start and abs(start - tip_start) > timedelta(minutes=15))):
+        return None
+    return {"a": match["team_a"], "b": match["team_b"], "start": start.isoformat(), "as_of": as_of.isoformat()}
+
+
 def loss_removal_grade(tip: dict, grade: dict, replies: list[dict], matches: list[dict]) -> dict | None:
     """Grade only the realized protected branch; the other branch has no documented P&L."""
     if (tip.get("market"), tip.get("source"), tip.get("kind")) != ("match_winner", "telegram", "fancy"):
@@ -1130,8 +1151,18 @@ def loss_removal_grade(tip: dict, grade: dict, replies: list[dict], matches: lis
                 or reply.get("parent_id") != tip["id"] or reply.get("tipster_key") != tip.get("tipster_key")
                 or reply.get("source") != "telegram" or not when or not opened < when < graded):
             continue
+        start = parse_ts(reply.get("start_utc"))
+        a, b = reply.get("match_a"), reply.get("match_b")
+        if not start or not a or not b:
+            continue
+        pair = frozenset(archive.team_key(n) for n in (a, b))
+        grade_pair = frozenset(archive.team_key(grade.get(n)) for n in ("match_a", "match_b"))
+        final = [m for m in matches if m["date"] == start.date().isoformat()
+                 and same_pair(pair, frozenset(archive.team_key(m[n]) for n in ("team_a", "team_b")))]
         parsed = loss_removal(reply.get("text") or "")
-        if parsed and parsed == (reply.get("team"), reply.get("odds")) and is_cashout_opponent(tip, parsed[0], matches, unique=True, final=True):
+        if (len(grade_pair) == 2 and same_pair(pair, grade_pair) and parsed and parsed == (reply.get("team"), reply.get("odds"))
+                and is_cashout_opponent(tip, parsed[0], matches, unique=True, final=True)
+                and is_cashout_opponent(tip, parsed[0], final, unique=True, final=True)):
             quotes.add(parsed)
     if not quotes:
         return None
