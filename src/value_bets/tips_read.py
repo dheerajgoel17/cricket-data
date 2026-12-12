@@ -25,7 +25,7 @@ from .tips_audit import MODEL as CF_MODEL
 
 INTENTS = ("entry", "exit", "green_up", "profit_shift", "chatter")
 MATCH_MARKETS = ("match_total_runs", "match_total_boundaries", "match_total_fours", "match_total_sixes", "match_total_six_hitters", "match_total_dismissals", "match_total_overs",
-                 "match_total_impact_overs", "match_total_boundary_free_overs", "match_total_highest_over", "match_total_bowler_runs", "match_total_bowler_dots", "match_total_pship_balls")  # the whole match, no team
+                 "match_total_impact_overs", "match_total_boundary_free_overs", tips_parse.FIRST_OVER_BOTH_INNINGS, "match_total_highest_over", "match_total_bowler_runs", "match_total_bowler_dots", "match_total_pship_balls")  # the whole match, no team
 PLAY_MARKETS = ("team_total_runs", "team_total_fours", "team_total_sixes", "fall_of_wicket", "session_runs", "player_stat", "match_winner", *MATCH_MARKETS)
 PLAY_STATS = ("runs", "balls", "fours", "sixes", "wickets", "catches", "points")
 _PERFORMANCE_WORDS = re.compile(r"\b(?:player\s+performance|performance\s+points?|PP)\b", re.I)
@@ -74,6 +74,7 @@ PROMPT = (
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
     "A plain pick is an entry even when it is short and has a promotion line, a website or a #TEAMvTEAM tag under it: 'NZ Backed @ 4.3', 'Draw Laid @ 2.32 #SAWvINDW' (back or lay of a team or the draw, no plays for a draw), "
+    "First over runs in both innings is match_total_first_over_runs: the sum of the first over of each regulation innings, not the match total and not an individual team. "
     "Total no-boundary overs counts overs with zero boundaries, not total boundary hits. For TradeCric, Total Boundaries Over Not 12 names boundary-free overs under 11.5. "
     "'MI Emirates Total Sixes Over 4.5 #ILT20', 'Holder player performance 30 yes', 'Total Match Wkt 13.5 YES at 2.16' (match_total_dismissals, no team). A recap or reaction (below) stays chatter. "
     "'Exited @ 4.2' or 'Green @ 4.2' with a price closes the entry it replies to, or the entry quoted below it ('NZ Backed @ 4.3'): set closes to that entry, and when the post is a reply, to the entry it replies to. "

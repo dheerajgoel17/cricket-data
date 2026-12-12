@@ -312,3 +312,14 @@ test("youth team sessions retain the age group and both fixture sides", () => {
   assert.deepEqual([p.kind, p.team, p.market, p.line, p.match_a, p.match_b],
     ["fancy", "NZ U19", "overs_8", 42.5, "NZU19", "AUSU19"]);
 });
+
+test("both opening overs are one explicit market, separate from innings and match total", async () => {
+  const { tipTitle } = await import("@cricket/engine/tip-label.js");
+  const post = "Will Cover The Match 1 In Play Today 🏏\nI Also Have Taken A Pre Match Pick For This Match\n~ 1st Over Runs In Both The Innings Over 14.5 @ Evens (All The 4 Openers Are Aggressive So Worth A Try)\n#BBL16";
+  const p = parseTipText(post);
+  assert.deepEqual([p.kind, p.market, p.side, p.line, p.odds, p.inn, p.team, p.intent],
+    ["fancy", "match_total_first_over_runs", "over", 14.5, 2, 0, "", "tip"]);
+  assert.equal(tipTitle(p), "First-over runs (both innings) over 14.5");
+  assert.equal(parseTipText("First over runs in both innings under 15.5 @ 1.90").side, "under");
+  assert.notEqual(parseTipText("1st over runs under 9.5 @ 1.90")?.market, p.market);
+});
