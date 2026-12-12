@@ -126,12 +126,12 @@ def _pick(market: str, outcomes: list[tuple[str, float]], book: str) -> dict | N
     return {"kind": "pick", "market": market, "outcomes": outs, "book": book} if outs else None
 
 
-def _line_priority(l: dict) -> int:
+def _line_priority(line: dict) -> int:
     """Keep player props and side totals when trimming to MAX_LINES; ladders and picks fill the rest."""
-    k = l.get("kind")
+    k = line.get("kind")
     if k == "player_runs":
         return 0
-    if k == "ou" and " · " in (l.get("market") or ""):
+    if k == "ou" and " · " in (line.get("market") or ""):
         return 1
     if k == "team_runs":
         return 2

@@ -607,7 +607,7 @@ def live_game_lines(value: dict, book: str) -> list[dict]:
         if g in FANCY_G:
             # Mixed per-innings / per-over ladders — catalogue-only pre-match; do not crowd the live snapshot as bare G{id}.
             continue
-    out.sort(key=lambda l: 0 if l.get("kind") == "player_runs" else 1 if " · " in (l.get("market") or "") else 2)
+    out.sort(key=lambda line: 0 if line.get("kind") == "player_runs" else 1 if " · " in (line.get("market") or "") else 2)
     return out[:MAX_LIVE_LINES]
 
 
