@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-12",
   "date": "2026-11-18",
   "event": "Women's Emerging Nations Trophy",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ANO",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "BX0",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "678",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "45",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QR",
       "stumpings": "1",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1H8",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "14",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "B4L",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "12",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "WS",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "9PL",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "TM",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "ANN",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "7EU",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "2"
@@ -244,6 +256,7 @@
       "runs": "17",
       "runs_conceded": "21",
       "sixes": "1",
+      "source_player_id": "1HD",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "1HA",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "6V7",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "1HL",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "1HK",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "13",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "QOH",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "3",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "1HE",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "2"
@@ -377,6 +396,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1H9",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1HH",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1H7",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6V6",
       "stumpings": "0",
       "team": "Thailand Women",
       "wickets": "0"

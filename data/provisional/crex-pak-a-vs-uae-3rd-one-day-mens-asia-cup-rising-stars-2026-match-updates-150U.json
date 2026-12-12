@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-12",
   "date": "2026-11-20",
   "event": "Men's Asia Cup Rising Stars",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "62",
       "runs_conceded": "0",
       "sixes": "7",
+      "source_player_id": "9MH",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "53",
       "runs_conceded": "28",
       "sixes": "2",
+      "source_player_id": "7MY",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "2"
@@ -73,6 +76,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "18U",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4NA",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "CMY",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "9LW",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "7",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "9MG",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "2"
@@ -168,6 +176,7 @@
       "runs": "22",
       "runs_conceded": "25",
       "sixes": "1",
+      "source_player_id": "6C7",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "5ZZ",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "2",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "AZ8",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "3"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "DA7",
       "stumpings": "0",
       "team": "Pakistan A",
       "wickets": "3"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "53",
       "sixes": "0",
+      "source_player_id": "AP9",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "21",
       "runs_conceded": "48",
       "sixes": "2",
+      "source_player_id": "G2J",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "2"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "3DW",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "4"
@@ -301,6 +316,7 @@
       "runs": "9",
       "runs_conceded": "42",
       "sixes": "1",
+      "source_player_id": "G63",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "31",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "D2D",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "2"
@@ -339,6 +356,7 @@
       "runs": "45",
       "runs_conceded": "17",
       "sixes": "1",
+      "source_player_id": "APN",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7TK",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "16L",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "39",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "D2O",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8VQ",
       "stumpings": "0",
       "team": "United Arab Emirates",
       "wickets": "0"

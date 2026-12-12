@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-12",
   "date": "2026-11-18",
   "event": "Women's Emerging Nations Trophy",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6AZ",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "675",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "TD",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "TC",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "R1",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AT5",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "12",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "6AV",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "1",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "TJ",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "11",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "6B0",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "3",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "AT9",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "5",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "GBW",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "7",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "TU",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "2"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "4",
       "sixes": "0",
+      "source_player_id": "VP",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "4"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "VR",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "21",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "2Y5",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "VC",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "3"
@@ -339,6 +356,7 @@
       "runs": "30",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "B59",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "0",
       "runs_conceded": "1",
       "sixes": "0",
+      "source_player_id": "WG",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "1"
@@ -377,6 +396,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "TV",
       "stumpings": "2",
       "team": "Scotland Women",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GJ1",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6AW",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DOY",
       "stumpings": "0",
       "team": "Scotland Women",
       "wickets": "0"

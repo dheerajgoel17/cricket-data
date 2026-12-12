@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-12",
   "date": "2026-11-19",
   "event": "Men's Asia Cup Rising Stars",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "178",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "8W1",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M51",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "80",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "2YI",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YG",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7SB",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "3",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "4FO",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "12A",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "93C",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "7SI",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "2"
@@ -225,6 +236,7 @@
       "runs": "7",
       "runs_conceded": "41",
       "sixes": "1",
+      "source_player_id": "4FC",
       "stumpings": "0",
       "team": "Afghanistan A",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "12",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "7NM",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "2"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "4XW",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "7XV",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "2"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "D1V",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "5G5",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "179",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "2"
@@ -358,6 +376,7 @@
       "runs": "0",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "MDR",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "3"
@@ -377,6 +396,7 @@
       "runs": "40",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6UP",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "D1N",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "30",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4XU",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6UY",
       "stumpings": "0",
       "team": "Sri Lanka A",
       "wickets": "0"

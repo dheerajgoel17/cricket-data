@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-12",
   "date": "2026-11-19",
   "event": "CSA 4-Day Series Division 1",
   "gender": "male",
@@ -41,6 +42,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8MQ",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "0"
@@ -60,6 +62,7 @@
       "runs": "73",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73I",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "0"
@@ -79,6 +82,7 @@
       "runs": "84",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "882",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "0"
@@ -98,6 +102,7 @@
       "runs": "32",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "5M6",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "0"
@@ -117,6 +122,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "76D",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "0"
@@ -136,6 +142,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73P",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "0"
@@ -155,6 +162,7 @@
       "runs": "0",
       "runs_conceded": "82",
       "sixes": "0",
+      "source_player_id": "EUI",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "3"
@@ -174,6 +182,7 @@
       "runs": "49",
       "runs_conceded": "79",
       "sixes": "0",
+      "source_player_id": "1EY",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "0"
@@ -193,6 +202,7 @@
       "runs": "36",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "DP4",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "0"
@@ -212,6 +222,7 @@
       "runs": "1",
       "runs_conceded": "98",
       "sixes": "0",
+      "source_player_id": "5XX",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "3"
@@ -231,6 +242,7 @@
       "runs": "2",
       "runs_conceded": "64",
       "sixes": "0",
+      "source_player_id": "1G9",
       "stumpings": "0",
       "team": "Boland",
       "wickets": "1"
@@ -250,6 +262,7 @@
       "runs": "21",
       "runs_conceded": "65",
       "sixes": "0",
+      "source_player_id": "14U",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "3"
@@ -269,6 +282,7 @@
       "runs": "0",
       "runs_conceded": "73",
       "sixes": "0",
+      "source_player_id": "9PX",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "3"
@@ -288,6 +302,7 @@
       "runs": "0",
       "runs_conceded": "77",
       "sixes": "0",
+      "source_player_id": "1FC",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "6"
@@ -307,6 +322,7 @@
       "runs": "67",
       "runs_conceded": "61",
       "sixes": "2",
+      "source_player_id": "QE7",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -326,6 +342,7 @@
       "runs": "0",
       "runs_conceded": "70",
       "sixes": "0",
+      "source_player_id": "125",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -345,6 +362,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5HW",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -364,6 +382,7 @@
       "runs": "53",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "14A",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -383,6 +402,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1G3",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -402,6 +422,7 @@
       "runs": "154",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "76B",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -421,6 +442,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KD",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"
@@ -440,6 +462,7 @@
       "runs": "48",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HVT",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "0"

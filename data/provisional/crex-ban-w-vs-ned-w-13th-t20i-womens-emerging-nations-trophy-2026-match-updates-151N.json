@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-12",
   "date": "2026-11-16",
   "event": "Women's Emerging Nations Trophy",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "ANO",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "BX0",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "678",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QR",
       "stumpings": "2",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B4L",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1H8",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "WS",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "9PL",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "1",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "TM",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "2",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "ANN",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "7EU",
       "stumpings": "0",
       "team": "Bangladesh Women",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "8",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "U9",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "4"
@@ -263,6 +276,7 @@
       "runs": "3",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "7HY",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "1",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "VK",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "WP",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "7I1",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "2"
@@ -339,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "C3K",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "12",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "6SR",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "0",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "DW7",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "W1",
       "stumpings": "1",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "98E",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "68",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "TT",
       "stumpings": "0",
       "team": "Netherlands Women",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-12",
   "date": "2026-11-19",
   "event": "CSA 4-Day Series Division 1",
   "gender": "male",
@@ -47,6 +48,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "NQV",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -66,6 +68,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1F2",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -85,6 +88,7 @@
       "runs": "41",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "735",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -104,6 +108,7 @@
       "runs": "61",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "14L",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -123,6 +128,7 @@
       "runs": "71",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1G5",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -161,6 +167,7 @@
       "runs": "114",
       "runs_conceded": "17",
       "sixes": "1",
+      "source_player_id": "5I3",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -180,6 +187,7 @@
       "runs": "37",
       "runs_conceded": "168",
       "sixes": "2",
+      "source_player_id": "HC",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "11"
@@ -199,6 +207,7 @@
       "runs": "43",
       "runs_conceded": "178",
       "sixes": "2",
+      "source_player_id": "1FF",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "5"
@@ -218,6 +227,7 @@
       "runs": "41",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "DCQ",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "0"
@@ -237,6 +247,7 @@
       "runs": "0",
       "runs_conceded": "59",
       "sixes": "0",
+      "source_player_id": "1FS",
       "stumpings": "0",
       "team": "Dolphins",
       "wickets": "3"
@@ -256,6 +267,7 @@
       "runs": "0",
       "runs_conceded": "96",
       "sixes": "0",
+      "source_player_id": "1ER",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "4"
@@ -275,6 +287,7 @@
       "runs": "41",
       "runs_conceded": "80",
       "sixes": "2",
+      "source_player_id": "DGA",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "2"
@@ -294,6 +307,7 @@
       "runs": "4",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "CMH",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "2"
@@ -313,6 +327,7 @@
       "runs": "22",
       "runs_conceded": "182",
       "sixes": "1",
+      "source_player_id": "733",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "10"
@@ -332,6 +347,7 @@
       "runs": "0",
       "runs_conceded": "53",
       "sixes": "0",
+      "source_player_id": "H3H",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "1"
@@ -371,6 +387,7 @@
       "runs": "119",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "73Y",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -390,6 +407,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1G6",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -409,6 +427,7 @@
       "runs": "61",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8IL",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -428,6 +447,7 @@
       "runs": "76",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1G7",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -447,6 +467,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "76A",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"

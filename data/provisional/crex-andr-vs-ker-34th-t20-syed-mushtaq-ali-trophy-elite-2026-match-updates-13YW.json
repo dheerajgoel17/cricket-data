@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-12",
   "date": "2026-11-18",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "60",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7XM",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "32",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "8XQ",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AU",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "64",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "C3V",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "37",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "5N8",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "E76",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "5",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "5O1",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "2"
@@ -168,6 +176,7 @@
       "runs": "20",
       "runs_conceded": "33",
       "sixes": "3",
+      "source_player_id": "901",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "3",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "C4E",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "E6T",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "52",
       "sixes": "0",
+      "source_player_id": "5O2",
       "stumpings": "0",
       "team": "Andhra",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "5TN",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "3"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "E7",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "53",
       "sixes": "0",
+      "source_player_id": "ETT",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "2"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "EG2",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "70",
       "runs_conceded": "20",
       "sixes": "5",
+      "source_player_id": "7XL",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "27",
       "runs_conceded": "32",
       "sixes": "1",
+      "source_player_id": "7E0",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "72",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5TG",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "36",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "EW9",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2WK",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5TH",
       "stumpings": "0",
       "team": "Kerala",
       "wickets": "0"
