@@ -185,6 +185,8 @@ def _price(play: dict, text: str) -> float | None:
 
 def agreed_plays(a: dict | None, b: dict | None, text: str) -> list[dict]:
     """The plays of an entry that both readers found (the one reader's, when only one answered), each checked against the post."""
+    if tips_parse.is_recap_post(text) or tips_parse.is_outcome_caption(text):
+        return []
     def picks(reading: dict | None) -> list[dict]:
         out = [p for p in (play_pick(pl, text) for pl in (reading or {}).get("plays") or []) if p]
         return out
