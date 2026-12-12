@@ -29,6 +29,7 @@ import { SavedInplay, useSavedInplay } from "@/components/app/saved-inplay";
 import { LineMovesStrip } from "@/components/app/line-moves";
 import { fixtureState, useFixtureBooks, useFixtures, usePricedFixtures } from "@/hooks/useEngine";
 import { useLiveMatch } from "@/hooks/useLive";
+import { usePinnedMatchScore, type PinScore } from "@/hooks/usePinnedMatchScore";
 import { Field, NativeSelect, useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { GridFilterBar } from "@/components/app/grid-filters";
@@ -56,8 +57,6 @@ const HITS: [number, string][] = [[0.5, "50%+"], [0.6, "60%+"], [0.7, "70%+"], [
 const fmtOf = (f: any) => (FORMATS.includes(f?.fmt) ? f.fmt : "T20");
 
 const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["preview", "Preview"], ["ground", "Ground"], ["toss", "Toss"], ["oddeven", "Odd / Even"]];
-
-type PinScore = { a: string; b: string; aScore: string | null; bScore: string | null; badge: string; livePulse: boolean; session: boolean };
 
 /** One match header for scheduled, live and completed fixtures. */
 function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: boolean; onPin?: (pin: PinScore | null) => void }) {
@@ -100,22 +99,12 @@ function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: bool
   ) : null;
   const yetA = !scores[0]?.display && !!scores[1]?.display;
   const yetB = !scores[1]?.display && !!scores[0]?.display;
-  useEffect(() => {
-    if (!onPin) return;
-    const el = boardRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) onPin(null);
-      else onPin({
-        a: f.a, b: f.b,
-        aScore: yetA ? "Yet to bat" : (scores[0]?.display ? scoreLabel(scores[0]) : "—"),
-        bScore: yetB ? "Yet to bat" : (scores[1]?.display ? scoreLabel(scores[1]) : "—"),
-        badge, livePulse, session: !!session,
-      });
-    }, { root: null, threshold: 0, rootMargin: "-56px 0px 0px 0px" }); // header-h (3.5rem) — IO only accepts px/%
-    io.observe(el);
-    return () => { io.disconnect(); onPin(null); };
-  }, [onPin, f.a, f.b, badge, livePulse, session, scores, yetA, yetB]);
+  usePinnedMatchScore(boardRef, onPin, {
+    a: f.a, b: f.b,
+    aScore: yetA ? "Yet to bat" : (scores[0]?.display ? scoreLabel(scores[0]) : "—"),
+    bScore: yetB ? "Yet to bat" : (scores[1]?.display ? scoreLabel(scores[1]) : "—"),
+    badge, livePulse, session: !!session,
+  });
   const actions = (
     <HeaderActions>
       <div className="ml-auto flex shrink-0 items-center gap-snug">
