@@ -85,3 +85,21 @@ def test_verified_completed_day_is_fallback_not_an_override(tmp_path):
     assert verified_test_days(existing, path) == existing
     path.write_text(header + row + row)
     assert verified_test_days({}, path) == {}
+
+
+def test_completed_test_innings_settles_before_match_result():
+    from value_bets.tips_settle import settle_completed_test_innings
+
+    pick = {"kind": "fancy", "market": "team_total_runs", "team": "IND W", "side": "under", "line": 370.5,
+            "inn": 1, "odds": 2, "units": 1, "posted_at": "2026-12-10T08:22:00Z",
+            "match_a": "SAW", "match_b": "INDW", "text": "IND W 1st Inns Runs 371 Not"}
+    a, b = "South Africa Women", "India Women"
+    card = {"fmt": "Test", "status": "live", "start": "2026-12-09T08:00:00Z", "teams": [{"name": a}, {"name": b}],
+            "innings": [{"n": 1, "team": a, "runs": 276, "wkts": 10}, {"n": 2, "team": b, "runs": 457, "wkts": 10},
+                        {"n": 3, "team": a, "runs": 159, "wkts": 2}]}
+    grade = settle_completed_test_innings(pick, {"matches": [card]})
+    assert (grade["status"], grade["result_value"], grade["pnl_u"]) == ("lost", 457, -1.0)
+    assert settle_completed_test_innings({**pick, "inn": 0}, {"matches": [card]}) is None
+    assert settle_completed_test_innings({**pick, "inn": 2}, {"matches": [card]}) is None
+    card["innings"][1]["wkts"] = 9
+    assert settle_completed_test_innings(pick, {"matches": [card]}) is None

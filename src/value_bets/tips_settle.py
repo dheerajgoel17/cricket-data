@@ -1166,6 +1166,54 @@ def settle_live(tip: dict, live: list[dict], index: list[dict]) -> dict[str, Any
             "settled_at": now_utc().isoformat()}
 
 
+def settle_completed_test_innings(tip: dict, body: dict) -> dict[str, Any] | None:
+    """Settle an all-out team Test innings from the normal live scorecard, not the match result."""
+    if (tip.get("kind") != "fancy" or tip.get("market") != "team_total_runs"
+            or tip.get("side") not in ("over", "under") or tip.get("line") is None
+            or not tip.get("team") or classify_tip_intent(tip.get("text") or "", tip) != "tip"):
+        return None
+    a, b = (tip.get("match_a"), tip.get("match_b"))
+    if not (a and b):
+        a, b = archive._sides({"match": tip.get("match_key")})
+    if not (a and b):  # a team name by itself isn't a fixture
+        return None
+    tip = {**tip, "match_a": a, "match_b": b}
+    live = []
+    for m in (body or {}).get("matches", []):
+        names = [t.get("name") for t in m.get("teams") or []]
+        start = parse_ts(m.get("start"))
+        if m.get("fmt") != "Test" or m.get("status") not in ("live", "final") or not start or len(names) != 2 or not all(names):
+            continue
+        live.append({"match_id": f"live-{m.get('id') or start.isoformat()}", "date": start.date().isoformat(),
+                     "team_a": names[0], "team_b": names[1], "match_type": "Test", "live": m,
+                     "gender": "female" if any(_WOMEN.search(n) for n in names) else "male"})
+    hits = _matches(tip, live, [], tip["team"], "", "")
+    if len(hits) != 1:
+        return None
+    match, side, _ = hits[0]
+    innings = match["live"].get("innings") or []
+    if not all(isinstance(i.get("n"), int) and 1 <= i["n"] <= 4 for i in innings) or len({i["n"] for i in innings}) != len(innings):
+        return None
+    own = sorted((i for i in innings if archive.team_key(i.get("team")) == archive.team_key(side)), key=lambda i: i["n"])
+    ordinal = int(tip.get("inn") or 0)
+    if ordinal == 0:
+        # Without explicit scope, don't infer an innings once the Test has moved beyond the two first innings.
+        if len(own) != 1 or any(i["n"] > 2 for i in innings):
+            return None
+        ordinal = 1
+    if ordinal not in (1, 2) or len(own) < ordinal:
+        return None
+    target = own[ordinal - 1]
+    value = target.get("runs")
+    if target.get("wkts") != 10 or not isinstance(value, int) or value < 0:
+        return None  # an innings still underway or an unverified declaration
+    status = ledger.side_outcome(tip["side"], ledger.line_verdict(value, tip["line"]))
+    a, b = match["team_a"], match["team_b"]
+    return {"match_key": f"{a} vs {b}", "match_a": a, "match_b": b, "status": status, "result_value": value,
+            "pnl_u": tip_pnl_u(status, tip.get("odds"), action=tip.get("action") or "back", units=tip.get("units") or 1),
+            "settled_at": now_utc().isoformat()}
+
+
 def _balls(overs) -> int | None:
     """Overs as the source writes them (87.3 is 87 overs and 3 balls) in balls."""
     try:
@@ -1210,11 +1258,17 @@ def settle_live_day(tip: dict, body: dict) -> dict[str, Any] | None:
 
 
 def live_patches(open_tips: list[dict], body: dict, archive_root: Path):
+    remaining = []
     for tip in open_tips:
-        if _DAY_MARKET.fullmatch(str(tip.get("market") or "")) and (patch := settle_live_day(tip, body)):
+        if _DAY_MARKET.fullmatch(str(tip.get("market") or "")):
+            if patch := settle_live_day(tip, body):
+                yield tip["id"], patch
+        elif patch := settle_completed_test_innings(tip, body):
             yield tip["id"], patch
+        else:
+            remaining.append(tip)
     live = _live_matches(body)
-    open_tips = [t for t in open_tips if not _DAY_MARKET.fullmatch(str(t.get("market") or ""))]
+    open_tips = remaining
     if not live or not open_tips:
         return
     index = ledger._archive_index(archive_root)
