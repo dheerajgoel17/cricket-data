@@ -10,9 +10,9 @@
   "alerted_at": "2026-12-07T11:33:14.149259+00:00"
  },
  "male|India|Sri Lanka|2026-12-13|batter_sixes||Rohit Gurunath Sharma under 0.5|0.5|under": {
-  "edge": 0.0917,
+  "edge": 0.1908,
   "start_utc": "2026-12-13T08:30:00Z",
-  "alerted_at": "2026-12-07T13:33:57.748359+00:00"
+  "alerted_at": "2026-12-12T04:41:43.555282+00:00"
  },
  "male|India|Sri Lanka|2026-12-13|batter_milestone||Shreyas Iyer 50+ no|49.5|under": {
   "edge": 0.0947,
@@ -103,5 +103,25 @@
   "edge": 0.0534,
   "start_utc": "2026-12-13T10:00:00Z",
   "alerted_at": "2026-12-12T02:34:30.511307+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_milestone||Avishka Fernando 50+ yes|49.5|over": {
+  "edge": 0.0543,
+  "start_utc": "2026-12-13T08:00:00Z",
+  "alerted_at": "2026-12-12T04:41:43.555282+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_fours||Virat Kohli under 4.5|4.5|under": {
+  "edge": 0.1299,
+  "start_utc": "2026-12-13T08:30:00Z",
+  "alerted_at": "2026-12-12T04:41:43.555282+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_runs||Shreyas Iyer under 31.5|31.5|under": {
+  "edge": 0.0587,
+  "start_utc": "2026-12-13T08:30:00Z",
+  "alerted_at": "2026-12-12T04:41:43.555282+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-13|batter_runs||Virat Kohli under 40.5|40.5|under": {
+  "edge": 0.0559,
+  "start_utc": "2026-12-13T08:30:00Z",
+  "alerted_at": "2026-12-12T04:41:43.555282+00:00"
  }
 }
