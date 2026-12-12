@@ -286,6 +286,16 @@ def test_two_readers_must_find_the_same_plays_and_one_reader_stands_alone_when_t
     assert tips_read.agreed_plays(None, None, RAHUL) == []
 
 
+def test_result_posts_never_return_plays_even_if_the_reader_calls_them_entries():
+    pick = {"market": "fall_of_wicket", "subject": "Adelaide", "side_word": "Over",
+            "line_text": "119.5", "price_text": "1.90", "action": "back", "number": "4"}
+    play = "Adelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90"
+    a = {"intent": "entry", "plays": [pick]}
+    assert len(tips_read.agreed_plays(a, None, play)) == 1
+    assert tips_read.agreed_plays(a, None, "Winner From Adelaide 😍✅🏆\n#WBBL\n" + play) == []
+    assert tips_read.agreed_plays(a, a, "Void\n" + play) == []
+
+
 def test_vet_uses_the_models_plays_over_the_parser_and_keeps_the_parser_as_the_backup(monkeypatch):
     monkeypatch.setenv("TIPS_AI_READ", "1")
     monkeypatch.delenv("TIPS_AI_PLAYS", raising=False)  # on by default

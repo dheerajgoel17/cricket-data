@@ -95,24 +95,18 @@ export async function loadTips(query = {}, client = db()) {
     const avatar = join && typeof join === "object" ? String(join.avatar || "") : "";
     return avatar ? { ...rest, tipster_avatar: avatar } : rest;
   };
-  // An exit or green-up the tipster posted is its own entry on the feed (with the result it locked in), and the pick it closed says how it was closed.
+  // Keep the exit as an update to the original entry, not a second tip card.
   const updates = ur.ok ? await ur.json() : [];
-  const exits = (Array.isArray(updates) ? updates : []).filter((u) => !["prop", "fancy", "parlay"].includes(u.kind)).flatMap((u) => {
-    const parent = settledTips.find((p) => p.id === u.parent_id);
-    if (!parent || parent.result_value !== null || Date.parse(parent.settled_at) !== Date.parse(u.posted_at) || !Number.isFinite(parent.pnl_u) || !(u.odds >= 1.01)) return [];
-    const how = /green/i.test(u.text || "") ? "green" : "exit";
-    const { id, source, tipster_key, posted_at, text, url, odds, tipsters } = u;
-    const { tipster_name } = parent;  // the update row only carries the tipster's key
-    const { match_key, kind, market, team, side, line, inn, player_id, player_name, stat, action, units, pnl_u } = parent;
-    return [{ entry: withFace({ id, source, tipster_key, tipster_name, posted_at, text, url, odds, tipsters, match_key, kind, market, team, side, line, inn, player_id,
-      player_name, stat, action, units, pnl_u, status: "exit", exit_of: parent.id, exit_how: how }), parent: parent.id, odds, how }];
-  });
-  const closedBy = new Map(exits.map((e) => [e.parent, { exit_odds: e.odds, exit_how: e.how }]));
-  const picks = dedupeTips(rawTips).slice(0, limit).map((row) => (closedBy.has(row.id) ? { ...withFace(row), ...closedBy.get(row.id) } : withFace(row)));
-  const cutoff = picks.length >= limit ? Date.parse(picks[picks.length - 1].posted_at) : -Infinity;
-  const extra = status ? [] : exits.map((e) => e.entry).filter((e) => inWindow(e) && Date.parse(e.posted_at) >= cutoff
-    && (!query.tipster || e.tipster_key === String(query.tipster)) && (!["telegram", "twitter"].includes(query.source) || e.source === query.source));
-  const tips = extra.length ? [...picks, ...extra].sort((a, b) => Date.parse(b.posted_at) - Date.parse(a.posted_at) || String(a.id).localeCompare(String(b.id))) : picks;
+  const settledById = new Map(settledTips.map((tip) => [tip.id, tip]));
+  const closedBy = new Map();
+  for (const u of Array.isArray(updates) ? updates : []) {
+    if (["prop", "fancy", "parlay"].includes(u.kind)) continue;
+    const parent = settledById.get(u.parent_id);
+    if (!parent || parent.result_value !== null || Date.parse(parent.settled_at) !== Date.parse(u.posted_at) ||
+       !Number.isFinite(parent.pnl_u) || !(u.odds >= 1.01)) continue;
+    closedBy.set(parent.id, { exit_odds: u.odds, exit_how: /green/i.test(u.text || "") ? "green" : "exit" });
+  }
+  const tips = dedupeTips(rawTips).slice(0, limit).map((row) => ({ ...withFace(row), ...closedBy.get(row.id) }));
 
   const tipsterRows = faces.ok ? await faces.json() : [];
   const byKey = new Map((Array.isArray(tipsterRows) ? tipsterRows : []).map((t) => [t.tipster_key, t]));

@@ -85,7 +85,7 @@ test("the units curve follows the tipster and window, not the status shown", asy
   }
 });
 
-test("an exit the tipster posted is its own entry, and the closed pick says how it was closed", async () => {
+test("an exit updates the closed pick without creating a second tip card", async () => {
   const lay = { id: "x:1", tipster_key: "e", kind: "fancy", market: "match_winner", team: "AFRICA A", side: "under", line: 0.5, action: "lay", odds: 1.43, units: 0.86,
     match_key: "South Africa A vs England A", status: "lost", pnl_u: -0.0876, result_value: null, settled_at: "2026-12-01T11:51:36Z",
     posted_at: "2026-12-01T11:44:20Z", text: "AFRICA A LAID AT 1.43\n2 STAKES" };
@@ -95,9 +95,9 @@ test("an exit the tipster posted is its own entry, and the closed pick says how 
   global.fetch = async (url) => ({ ok: true, json: async () => url.includes("/tipsters?") ? [] : url.includes("parent_id=not.is.null") ? [exit] : [lay] });
   try {
     const feed = await loadTips({}, { base: "https://example.invalid", key: "k" });
-    assert.deepEqual(feed.tips.map((t) => t.id), ["tg:c:10285", "x:1"]);
-    const [entry, closed] = feed.tips;
-    assert.deepEqual([entry.status, entry.exit_of, entry.exit_how, entry.pnl_u, entry.odds, entry.action, entry.team], ["exit", "x:1", "exit", -0.0876, 1.37, "lay", "AFRICA A"]);
+    assert.deepEqual(feed.tips.map((t) => t.id), ["x:1"]);
+    const [closed] = feed.tips;
+    assert.deepEqual([closed.pnl_u, closed.odds, closed.action, closed.team], [-0.0876, 1.43, "lay", "AFRICA A"]);
     assert.deepEqual([closed.exit_odds, closed.exit_how, closed.status], [1.37, "exit", "lost"]);
     assert.equal((await loadTips({ status: "lost" }, { base: "https://example.invalid", key: "k" })).tips.some((t) => t.status === "exit"), false);
     assert.equal(feed.tipsters[0].settled, 1);

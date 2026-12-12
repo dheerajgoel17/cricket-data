@@ -133,7 +133,10 @@ async function openShift(db, update) {
 }
 
 function one(raw) {
-  const parsed = raw?.pick || parseTipText(raw?.text || "");
+  const text = String(raw?.text || "");
+  const canonical = raw?.tipster_key === "tc_edge" ? text.replace(
+    /\b(total\s+)boundaries\s+overs?(\s+(?:not|no)\s+\d+(?:\.\d+)?\b)/gi, "$1no-boundary overs$2") : text;
+  const parsed = raw?.pick || parseTipText(canonical);
   return normalizeIngestTip(raw, parsed);
 }
 

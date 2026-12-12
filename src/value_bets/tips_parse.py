@@ -45,7 +45,7 @@ _SESSION_FIRST = re.compile(  # "6 OVER AUS 60 RUNS YES KARO", "6 Over 44 YES": 
     r"^(?P<overs>\d{1,2})\s*overs?\s+(?:(?P<team>[A-Za-z][A-Za-z .&'-]{0,30}?)\s+)?(?P<line>\d+(?:\.\d+)?)\s*(?:runs?\s+)?(?P<side>yes|not|no|over|under)\b", re.I,
 )
 _MATCH_TOTAL = re.compile(
-    r"\btotal\s+(?:match\s+)?(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|six\s+hitters|dismissals|overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
+    r"\b(?:total\s+(?:match\s+)?|match\s+(?:total\s+)?)(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|six\s+hitters|dismissals|overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
@@ -60,7 +60,7 @@ _RUNLINE = re.compile(
 )
 _FIRST_INN_SIDE = re.compile(r"^first\s+innings\s+(?:total|runs)\s+(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I)
 _TEAM_STAT_LINE = re.compile(
-    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?P<stat>fours?|forus|sixes?)\s+(?:line\s+)?(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?:total\s+)?(?P<stat>fours?|forus|sixes?)\s+(?:line\s+)?(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
 )
 _FILLER = re.compile(r"^(?:same\s+bet|same\s+match\s+maii|else\s+u\s+can\s+take|also|and)\s+", re.I)
 _IMAGE_TOTAL = re.compile(r"^Image market:\s*(first|second) innings - ([A-Za-z][A-Za-z .'-]{0,45}) total\s*$", re.M | re.I)
@@ -77,11 +77,11 @@ _ANNOUNCED_PP = re.compile(
     r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
 )
 _PERFORMANCE = re.compile(
-    r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+"
+    r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:(?:player\s+)?performance|PP)\s+"
     r"(?P<side>yes|not|no|over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
 )
 _PERFORMANCE_LINE_FIRST = re.compile(  # "Holder player performance 30 yes": the line before the side
-    r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:player\s+)?performance\s+"
+    r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?:(?:player\s+)?performance|PP)\s+"
     r"(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
 )
 _ANNOUNCED_HIGH_OVER = re.compile(
@@ -135,7 +135,7 @@ _RESULTISH = re.compile(
 _CASHOUT = re.compile(
     r"\b(?:green(?:ed|ing)?(?:\s+(?:up|out|both\s+sides?)|(?=\s+(?:at|@|odds)))|cash(?:ed|ing)?[ -]?out|"
     r"red(?:ded|ding)?\s+out|"
-    r"(?:full\s+)?exit(?:ed|ing)?(?=\s+(?:at|@|odds))|"
+    r"(?:full\s+)?exit(?:ed|ing)?(?:\s+(?:(?:the|my|our)\s+)?position\b|(?=\s+(?:at|@|odds)))|"
     r"squar(?:e|ed|ing)[ -]+off|book(?:ed|ing)?\s+(?:(?:profit\s+)?(?:on\s+)?both\s+sides?|(?:profit|loss)(?=\s+(?:at|@|odds))))\b", re.I,
 )
 
@@ -348,6 +348,11 @@ def _extract_units(raw: str) -> float:
 _RESULT_MARK = re.compile(r"[❌✅🏆]")
 
 
+def is_outcome_caption(text: str) -> bool:
+    """An explicit outcome starts the original caption, never a new paid selection."""
+    return bool(re.match(r"^\W*(?:void(?:ed)?(?!\s+if\b)|straight\s+loss|settled\s+(?:won|lost|void))\b", text.lstrip(), re.I))
+
+
 def is_recap_post(text: str) -> bool:
     """A reaction to an earlier pick ("Winner From Adelaide 😍✅🏆", "Horrible ❌") followed by that pick: the first line carries a result mark and no play of its own."""
     lines = [ln.strip() for ln in str(text or "").splitlines() if ln.strip() and not re.fullmatch(r"(?:[#@]\S+\s*)+", ln.strip())]
@@ -359,7 +364,7 @@ def classify_tip_intent(raw: str, pick: dict[str, Any] | None) -> str:
         return "commentary"
     caption = _tip_caption(raw)
     pinned = re.match(r"^[^\n]{1,80}\bpinned\s+«", caption, re.I)
-    return "result_update" if pinned or is_recap_post(raw) or _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or is_personal_slip(raw) else "tip"
+    return "result_update" if pinned or is_outcome_caption(raw) or is_recap_post(raw) or _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or is_personal_slip(raw) else "tip"
 
 
 def is_conditional_entry(text: str) -> bool:
@@ -392,6 +397,19 @@ def day_total(lines: list[str]) -> tuple[str, float, str] | None:
         if key and "_s" not in key and (m := _DAY_QUOTE.fullmatch(quote)):
             return key, float(m["line"]), m["side"].lower()
     return None
+
+
+_BOUNDARY_FREE = re.compile(
+    r"\btotal\s+(?:match\s+)?(?:no[- ]boundar(?:y|ies)\s+overs?|boundary[- ]free\s+overs?|overs?\s+without\s+(?:a\s+)?boundar(?:y|ies))\s+"
+    r"(?:(?P<side>over|under|yes|no|not)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|no|not))\b", re.I)
+_TRADECRIC_BOUNDARY_FREE = re.compile(r"\btotal\s+boundaries\s+overs?\s+(not|no)\s+\d+(?:\.\d+)?\b", re.I)
+
+
+def tip_market_text(text: str, tipster_key: str) -> str:
+    """Translate only the owner's reported TradeCric shorthand; do not infer it for other tipsters."""
+    if tipster_key == "tc_edge":
+        return _TRADECRIC_BOUNDARY_FREE.sub(lambda m: re.sub(r"boundaries\s+overs?", "no-boundary overs", m[0], flags=re.I), text)
+    return text
 
 
 def parse_tip_text(text: str) -> dict[str, Any] | None:
@@ -434,7 +452,14 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
 
     selection = lines[1] if len(lines) > 1 and _PREMATCH.match(first) else first
     pick: dict[str, Any] | None = None
-    if day := day_total(lines):
+    boundary_free = on_lines(_BOUNDARY_FREE) or _BOUNDARY_FREE.search(raw)
+    if boundary_free:
+        side = (boundary_free["side"] or boundary_free["xside"]).lower()
+        pick = {"kind": "fancy", "team": "", "market": "match_total_boundary_free_overs", "inn": 0,
+                "side": "over" if side in ("over", "yes") else "under",
+                "line": _half(side, float(boundary_free["line"] or boundary_free["xline"])), **stake_bits,
+                **match_bits}
+    if not pick and (day := day_total(lines)):
         key, number, word = day
         pick = {"kind": "fancy", "team": "", "market": key, "inn": 0, "side": "over" if word in ("yes", "over") else "under",
                 "line": _half(word, number), **stake_bits, "odds": _extract_odds(raw) or (2.0 if word in ("yes", "no", "not") else 1.85), **match_bits}
@@ -456,7 +481,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": "", "market": "first_innings_runs_premium" if re.search(r"\bpremium\b", raw, re.I) else "first_innings_runs", "inn": 0,
                 "side": first_side["side"].lower(), "line": float(first_side["line"]), **stake_bits, **match_bits}
     team_stat = on_lines(_TEAM_STAT_LINE)
-    if not pick and team_stat and not re.match(r"(?:total|match|team)\b", team_stat["team"], re.I) and float(team_stat["line"]) >= (3.5 if team_stat["stat"].lower().startswith("six") else 5):
+    if not pick and team_stat and not (_VS.search(team_stat["team"]) or re.match(r"(?:total|match|team)\b", team_stat["team"], re.I)) and float(team_stat["line"]) >= (3.5 if team_stat["stat"].lower().startswith("six") else 5):
         # "West Indies a fours under 22.5": a line no single player reaches is a team line
         stat = "sixes" if team_stat["stat"].lower().startswith("six") else "fours"
         pick = {"kind": "fancy", "team": _clean(team_stat["team"]), "market": f"team_total_{stat}", "inn": 0, "side": team_stat["side"].lower(),
@@ -483,7 +508,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 "line": _half(side, float(pp["line"])), **stake_bits, **match_bits}
     body = re.sub(r"^.{1,80}?#pre[ -]?match\s+(?:#pick\d+\s+)?", "", raw, flags=re.I) if _VS.search(raw.split("#", 1)[0]) else ""
     labelled = on_lines(_TEAM_MARKET) or (_TEAM_MARKET.match(body) if body else None)  # "PAK v SL #PreMatch SL 1st Inns 10 Over Runs Over 28.5"
-    if not pick and labelled:
+    if not pick and labelled and not (_VS.search(labelled["team"]) or re.match(r"(?:total|match)\b", labelled["team"], re.I)):
         overs = int(labelled["overs"] or 0)
         stat = (labelled["stat"] or "runs").lower()
         side = (labelled["side"] or labelled["exchange_side"]).lower()

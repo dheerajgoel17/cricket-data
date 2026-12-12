@@ -63,6 +63,8 @@ def validate(text: str, ai: dict[str, Any]) -> dict[str, Any] | None:
         return None
     if not (_OVER_WORDS if side == "over" else _UNDER_WORDS).search(flat):
         return None
+    if re.search(r"\b(?:boundar(?:y|ies)\s+overs?|boundary[- ]free|overs?\s+without\s+(?:a\s+)?boundar)", flat, re.I):
+        return None  # do not turn an ambiguous over-count into total boundary hits
     subject = str(ai.get("subject") or "").strip()
     if market.startswith("match_total_"):
         subject = ""
