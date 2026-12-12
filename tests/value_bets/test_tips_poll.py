@@ -300,3 +300,21 @@ def test_a_post_held_for_any_other_reason_is_still_dropped(monkeypatch):
     hold = {"id": "x:1", "tipster_key": "tc_edge", "text": "Draw Laid @ 2.32\n\n#SAWvINDW", "why": "the models disagree", "kwargs": {"source": "telegram", "posted_at": "2026-12-09T08:47:39+00:00"}}
     assert tips_poll._last_resort(_TC, hold) == []
     assert tips_poll._last_resort(_TC, {**hold, "why": "rules read entry, the models read chatter"})
+
+
+def test_reader_cannot_replace_explicit_player_performance_with_wickets(monkeypatch):
+    from value_bets import tips_poll
+
+    seen = []
+    def inspect(rows, text, key, ext_id, parent_id, photo_url, fixtures, load_context, rebuild):
+        seen.append(rebuild)
+        return rows
+
+    monkeypatch.setattr(tips_poll.tips_read, "vet", inspect)
+    rows = tips_poll._announced_rows(
+        {"tipster_key": "example", "name": "Example"}, ext_id="tg:synthetic:1",
+        source="telegram", posted_at="2026-12-04T10:00:00Z",
+        text="Ngidi player performance 24 Yes\nHe can reach this with two wickets or a catch",
+    )
+    assert (rows[0]["pick"]["stat"], rows[0]["pick"]["line"]) == ("points", 23.5)
+    assert seen == [None]

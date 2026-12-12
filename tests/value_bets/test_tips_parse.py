@@ -418,3 +418,11 @@ def test_stake_words_set_the_units_and_a_number_wins():
 def test_performance_line_with_the_number_before_the_side_is_a_points_pick():
     pick = parse_tip_text("Holder player performance 30 yes")
     assert (pick["kind"], pick["stat"], pick["player_name"], pick["side"], pick["line"]) == ("prop", "points", "Holder", "over", 29.5)
+
+def test_receipt_names_the_team_instead_of_total_match_sixes():
+    from value_bets.tips_parse import parse_tip_text
+
+    pick = parse_tip_text("Australia vs England\nReceipt: T20 Internationals Australia vs England linnings - Australia total sixes Over 8.5 @ 1.95")
+    assert (pick["team"], pick["market"], pick["side"], pick["line"]) == ("Australia", "team_total_sixes", "over", 8.5)
+    assert (pick["match_a"], pick["match_b"]) == ("Australia", "England")
+    assert parse_tip_text("Australia vs England\nMatch total sixes Over 8.5 @ 1.95")["market"] == "match_total_sixes"

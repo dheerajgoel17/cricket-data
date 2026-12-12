@@ -254,10 +254,13 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
                 (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=pick.get("line_text") or text,
                                  announced_pick={k: v for k, v in pick.items() if k != "line_text"}, **kwargs))]
 
+    explicit_pp = bool(re.search(r"\b(?:pp|(?:player\s+)?performance)\b", text, re.I))
     deterministic = any(
         str((r.get("pick") or {}).get("market") or "").startswith("day_")
-        or (r.get("pick") or {}).get("market") == "match_total_boundary_free_overs" for r in rows
-    )  # a model cannot replace a specifically parsed count with a different market
+        or (r.get("pick") or {}).get("market") == "match_total_boundary_free_overs"
+        or (explicit_pp and (r.get("pick") or {}).get("stat") == "points")
+        for r in rows
+    )  # a reader may vet the post, but cannot replace an explicit performance/count market
     before = len(tips_read._STATE.get("held") or [])
     out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
                         photo_url, fixtures, _recent_context, None if deterministic else rebuild)
