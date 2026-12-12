@@ -2,7 +2,7 @@
 // Authorization: Bearer <TIPS_INGEST_TOKEN>. Off (503) until the token is set. Service role writes to tipsters + tips.
 // Batches tipster + tip upserts (one request each) so Cloudflare Worker subrequest limits are not blown on backfills.
 import { timingSafeEqual } from "node:crypto";
-import { cashoutOdds, extractOdds, isPositionUpdate, parseTipText, profitShift } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, extractOdds, isExitAdvice, isPositionUpdate, isUnpricedExit, parseTipText, profitShift } from "@cricket/engine/tips-parse.js";
 import { normalizeIngestTip } from "@cricket/engine/tips.js";
 
 const UA = "cricket-props-hub-tips-ingest/0.1 (server)";
@@ -63,6 +63,37 @@ async function quotedParent(db, update) {
   const rows = (await r.json()).filter((row) => row.market === (quoted.market || "") && row.side === quoted.side && row.line === quoted.line && row.odds === quoted.odds
     && (row.action || "back") === (quoted.action || "back") && fold(row.team) === fold(quoted.team) && fold(row.player_name) === fold(quoted.player_name));
   return rows[0]?.id || "";
+}
+
+async function closeUnpriced(db, update) {
+  const { id, parent_id, source, tipster_key, posted_at } = update;
+  if (!id || !parent_id || id === parent_id || !tipster_key || !Number.isFinite(Date.parse(posted_at))) return false;
+  if (source === "telegram") {
+    const a = /^tg:([^:]+):\d+$/.exec(id), b = /^tg:([^:]+):\d+$/.exec(parent_id);
+    if (!a || !b || a[1].toLowerCase() !== b[1].toLowerCase()) return false;
+  } else if (source !== "twitter" || !/^x:\d+$/.test(id) || !/^x:\d+$/.test(parent_id)) return false;
+  const q = new URLSearchParams({ id: `eq.${parent_id}`, tipster_key: `eq.${tipster_key}`, source: `eq.${source}`,
+    posted_at: `lt.${new Date(posted_at).toISOString()}`, parent_id: "is.null", kind: "in.(prop,fancy)" });
+  const target = `${db.base}/rest/v1/tips?${q}`;
+  const headers = { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": "application/json" };
+  const r = await fetch(`${target}&select=*&limit=1`, { headers });
+  if (!r.ok) throw new Error(`read unpriced-exit parent HTTP ${r.status}`);
+  const [parent] = await r.json();
+  if (!parent) return false;
+  const before = Date.parse(parent.settled_at || "");
+  const when = Date.parse(posted_at);
+  const wasMatchGrade = ["won", "lost", "push", "void"].includes(parent.status)
+    && Number.isFinite(parent.result_value) && before > when;
+  const sameExit = parent.status === "unsettled" && parent.result_value == null && parent.pnl_u == null && before === when;
+  if (parent.status !== "open" && !wasMatchGrade && !sameExit) return false;
+  await upsertRows(db, "tips", [cashoutRow({ ...update, odds: null }, parent_id)], "id", "ignore-duplicates");
+  if (sameExit) return true;
+  const guard = new URLSearchParams({ status: `eq.${parent.status}` });
+  if (parent.updated_at) guard.set("updated_at", `eq.${parent.updated_at}`);
+  const changed = await fetch(`${target}&${guard}`, { method: "PATCH", headers: { ...headers, Prefer: "return=representation" },
+    body: JSON.stringify({ status: "unsettled", pnl_u: null, result_value: null, settled_at: posted_at }) });
+  if (!changed.ok) throw new Error(`apply unpriced exit HTTP ${changed.status}`);
+  return (await changed.json()).length === 1;
 }
 
 async function closeTip(db, update) {
@@ -152,6 +183,7 @@ export async function ingestTips(items, db = sb()) {
   const tips = [];
   const cashouts = [];
   const shifts = [];
+  const unpricedExits = [];
   const now = new Date().toISOString();
 
   for (const raw of list) {
@@ -159,6 +191,15 @@ export async function ingestTips(items, db = sb()) {
     if (profitShift(text)) {
       shifts.push({ id: raw.id, source: raw.source, tipster_key: raw.tipster_key, tipster_name: raw.tipster_name,
         posted_at: raw.posted_at, parent_id: raw.parent_id, text, url: String(raw.url || "").slice(0, 1000) });
+      continue;
+    }
+    if (isExitAdvice(text)) {
+      skipped.push({ id: raw?.id, intent: "exit_advice_not_confirmation" });
+      continue;
+    }
+    if (isUnpricedExit(text)) {
+      const { id, parent_id, source, tipster_key, posted_at } = raw;
+      unpricedExits.push({ id, parent_id, source, tipster_key, posted_at, text, url: String(raw.url || "").slice(0, 1000) });
       continue;
     }
     if (isPositionUpdate(text)) {
@@ -215,6 +256,10 @@ export async function ingestTips(items, db = sb()) {
     for (let i = 0; i < group.length; i += TIP_BATCH) {
       await upsertRows(db, "tips", group.slice(i, i + TIP_BATCH), "id", "ignore-duplicates");
     }
+  }
+  for (const update of unpricedExits.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
+    if (await closeUnpriced(db, update)) accepted.push(update.id);
+    else skipped.push({ id: update.id, intent: "unresolved_unpriced_exit" });
   }
   const unresolved = [];
   for (const update of cashouts.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {

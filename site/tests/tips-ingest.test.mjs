@@ -255,3 +255,30 @@ test("an exit read after the pick was graded on the result still closes it, neve
     global.fetch = original;
   }
 });
+
+
+test("a direct unpriced exit closes the original without a fictional P&L", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const calls = [];
+  global.fetch = async (url, options = {}) => {
+    calls.push({ url, ...options });
+    if (options.method === "PATCH") return { ok: true, json: async () => [{ id: "tg:c:1" }] };
+    if (options.method === "POST") return { ok: true };
+    return { ok: true, json: async () => [{ id: "tg:c:1", status: "open", result_value: null }] };
+  };
+  try {
+    const update = { id: "tg:c:2", parent_id: "tg:c:1", source: "telegram", tipster_key: "a",
+      posted_at: "2026-12-09T09:58:42Z", text: "Exited this position" };
+    assert.deepEqual((await ingestTips([update], db)).accepted, [update.id]);
+    const patch = calls.find((c) => c.method === "PATCH");
+    assert.equal(new URL(patch.url).searchParams.get("id"), "eq.tg:c:1");
+    assert.deepEqual(JSON.parse(patch.body), { status: "unsettled", pnl_u: null, result_value: null, settled_at: update.posted_at });
+    calls.length = 0;
+    assert.deepEqual((await ingestTips([{ ...update, text: "Bangladesh over 193.5\nCover this bet and exit it" }], db)).accepted, []);
+    assert.deepEqual((await ingestTips([{ ...update, parent_id: "", text: "Exited this position" }], db)).accepted, []);
+    assert.equal(calls.length, 0);
+  } finally {
+    global.fetch = original;
+  }
+});

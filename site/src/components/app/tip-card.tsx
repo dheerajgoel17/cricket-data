@@ -66,7 +66,7 @@ const STATUS: Record<string, string> = {
   void: "Void",
   unsettled: "Unsettled",
   unparseable: "Text only",
-  exit: "Closed",
+  exit: "Exited · P&L unknown",
 };
 
 function when(iso: string) {

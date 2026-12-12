@@ -119,3 +119,22 @@ test("a bet posted on two channels shows once and counts once in the record; an 
     global.fetch = original;
   }
 });
+
+
+test("an explicitly linked unpriced exit remains one card and outside the graded record", async () => {
+  const original = global.fetch;
+  const pick = { id: "tg:c:1", tipster_key: "t", kind: "fancy", market: "match_draw", side: "under",
+    line: 0.5, status: "unsettled", pnl_u: null, result_value: null, settled_at: "2026-12-09T09:58:42Z",
+    posted_at: "2026-12-09T08:47:39Z", text: "Draw Laid @ 2.32" };
+  const linked = { id: "tg:c:2", parent_id: "tg:c:1", tipster_key: "t", text: "Exited this position", odds: null,
+    posted_at: pick.settled_at };
+  global.fetch = async (url) => ({ ok: true, json: async () =>
+    url.includes("/tipsters?") || url.includes("limit=2000") ? [] : url.includes("parent_id=not.is.null") ? [linked] : [pick] });
+  try {
+    const out = await loadTips({}, { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(out.tips.map((t) => [t.id, t.status, t.exit_odds, t.pnl_u]), [["tg:c:1", "exit", null, null]]);
+    assert.equal(out.tipsters.length, 0);
+  } finally {
+    global.fetch = original;
+  }
+});

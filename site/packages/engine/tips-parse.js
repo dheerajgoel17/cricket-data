@@ -364,3 +364,13 @@ export function tipIdTelegram(chatKey, msgId) {
 export function tipIdTwitter(statusId) {
   return `x:${String(statusId)}`;
 }
+
+
+export function isUnpricedExit(text) {
+  const first = String(text || "").trim().split("\n", 1)[0];
+  return /^\W*(?:fully\s+)?exited(?:\s+(?:(?:(?:this|the|my|our)\s+)?position|this bet|here|it))?\W*$/i.test(first);
+}
+
+export function isExitAdvice(text) {
+  return /^\s*cover\s+this\s+bet\s+and\s+exit\s+it\W*$/im.test(String(text || ""));
+}

@@ -45,7 +45,7 @@ export type TipRow = {
 
 const STATUS: Record<string, string> = {
   position_entry: "Added to position",
-  exit: "Closed",
+  exit: "Exited · P&L unknown",
   open: "Open", won: "Won", lost: "Lost", push: "Push", void: "Void", unsettled: "Unsettled", unparseable: "Text only",
 };
 
