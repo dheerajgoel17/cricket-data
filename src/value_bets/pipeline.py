@@ -581,6 +581,9 @@ def run():
     renamed = booklines.map_to_schedule([book, *([prev_book] if prev_book else [])], fixtures)  # a book's other name for a scheduled match is that match (one fixture, never a stop-gap beside it)
     for m in renamed:
         log(f"name map: {m['book']} -> {m['schedule']} ({m['start_utc']})")
+    active = booklines.schedule_active(fixtures)
+    if prev_book:
+        prev_book = archive.prune_settled_book(prev_book, config.ARCHIVE, now, active)
     for doc in (book, prev_book):
         booklines.label_first_class(doc, fixtures)
     book, held = booklines.hold_started(book, prev_book, now)  # the file is pre-match prices: a started match takes no line the file did not already have (a Test is re-listed between days with prices that know the score)
@@ -1014,13 +1017,13 @@ def run():
     except Exception as e:
         ended = []
         log(f"archive: ended Tests not read: {e!r}")
-    active = booklines.schedule_active(fixtures)  # the source still has the match on: it stays in the file until the source calls it over, however long a delay
     book = booklines.carry_started(book, prev_book, now, ended, active)  # a match stays in the file while it is being played
     try:  # closing lines a partial post-start pull wiped: the archive still has them; heal before publish
         book = archive.heal_book(book, config.ARCHIVE, now, ended, fixtures, active)
     except Exception as e:
         log(f"archive heal failed: {e!r}")
     booklines.label_first_class(book, fixtures)  # rows healed from an older archive file say Test
+    book = archive.prune_settled_book(book, config.ARCHIVE, now, active)  # also filter newly pulled or archive-healed rows
     (config.OUT / "book_lines.json").write_text(json.dumps(book, separators=(",", ":")))
     (config.OUT / "new_alerts.json").write_text(json.dumps({"generated_at_ist": ist(now), "alerts": alerts},
                                                           indent=1, default=str))
