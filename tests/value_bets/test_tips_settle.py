@@ -678,3 +678,90 @@ def test_a_franchise_sharing_a_word_with_a_country_is_not_that_country():
     assert _team_match("UAE", sides, False) == "United Arab Emirates"
     assert _team_match("United Arab Emirates", sides, False) == "United Arab Emirates"
     assert _team_match("South Africa Women", ("South Africa Women", "India Women"), True) == "South Africa Women"
+
+
+def test_live_over_run_refresh_marks_only_unfinished_batter_with_exact_provider_fixture(monkeypatch):
+    from value_bets.tips_settle import live_patches
+
+    tip = {"id": "p1", "kind": "prop", "posted_at": f"{DAY}T08:00:00Z", "side": "over", "line": 34.5, "odds": 1.9,
+           "player_name": "A Singh", "stat": "runs", "match_a": "North Stars", "match_b": "South", "text": "A Singh runs Over 34.5"}
+    monkeypatch.setenv("LIVE_SOURCE_BASE", "https://source.test")
+    url = "https://source.test/scoreboard/north-stars-vs-south-match-updates-1A23"
+    body = live_body(id="1A23", url=url)
+    get = lambda t, b=body, enabled=True: dict(live_patches([t], b, Path("none"), refresh_runs=enabled)).get("p1", {})  # noqa: E731
+    got = get(tip)
+    assert (got["status"], got["result_value"], got["pnl_u"]) == ("won", 38, 0.9)
+    assert got["live_run_refresh"] == "north-stars-vs-south-match-updates-1A23:northstars"
+    assert "live_run_refresh" not in get(tip, enabled=False)
+    assert "live_run_refresh" not in get(tip, live_body(id="1A24", url=url))
+    assert "live_run_refresh" not in get(tip, live_body(id="1A23", url=url.replace("source.test", "example.test")))
+    batters = [{"name": "A Singh", "team": "North Stars", "runs": 38, "out": True}]
+    assert "live_run_refresh" not in get(tip, live_body(id="1A23", url=url, players=batters))
+    under = get({**tip, "side": "under", "text": "A Singh runs Under 34.5"})
+    assert under["status"] == "lost" and "live_run_refresh" not in under
+
+
+def test_final_live_run_refresh_needs_exact_fixture_player_side_and_winning_score(tmp_path):
+    import json
+
+    from value_bets.tips_settle import _final_run_updates
+
+    path = tmp_path / "provisional"
+    path.mkdir()
+    slug = "north-stars-vs-south-match-updates-1A23"
+    fixture = path / f"crex-{slug}.json"
+    tip = {"id": "p1", "kind": "prop", "side": "over", "stat": "runs", "inn": 0, "status": "won", "line": 34.5,
+           "result_value": 38, "match_a": "North Stars", "match_b": "South", "player_name": "A Singh",
+           "live_run_refresh": f"{slug}:northstars"}
+    batter = {"player": "A. Singh", "team": "North Stars", "runs": "50"}
+    doc = {"match_id": fixture.stem, "result": "win", "winner": "South", "source": "crex", "match_type": "T20",
+           "team_a": "South", "team_b": "North Stars", "players": [batter],
+           "innings": [{"team": "South", "balls": 120}, {"team": "North Stars", "balls": 115}]}
+
+    def updates(candidate):
+        fixture.write_text(json.dumps(candidate))
+        return list(_final_run_updates([tip, {**tip, "id": "unmarked", "live_run_refresh": None}], tmp_path))
+
+    assert updates(doc) == [(tip, 50)]
+    assert updates({**doc, "players": [{**batter, "runs": "38"}]}) == [(tip, 38)]  # clear an unchanged score too
+    assert updates({**doc, "result": "no result"}) == []
+    assert updates({**doc, "innings": doc["innings"][:1]}) == []
+    assert updates({**doc, "innings": doc["innings"] * 2}) == []
+    assert updates({**doc, "winner": ""}) == []
+    assert updates({**doc, "match_type": "Test"}) == []
+    assert updates({**doc, "team_a": "Elsewhere"}) == []
+    assert updates({**doc, "match_id": "crex-different-fixture"}) == []
+    assert updates({**doc, "players": [{**batter, "runs": "37"}]}) == []  # lower, though still a win
+    assert updates({**doc, "players": [{**batter, "runs": "33"}]}) == []  # contradictory result
+    assert updates({**doc, "players": [batter, dict(batter)]}) == []
+    assert updates({**doc, "players": [{**batter, "team": "South"}]}) == []
+    assert updates({**doc, "players": [{**batter, "player": "B Singh"}]}) == []
+    assert updates({**doc, "players": [{**batter, "player": "Arjun Singh"}]}) == []
+
+
+def test_final_run_patch_is_display_only_and_queue_is_bounded(monkeypatch):
+    from urllib.parse import parse_qs, urlparse
+
+    from value_bets import tips_settle as settle
+
+    calls = []
+
+    def req(method, url, key, data=None):
+        calls.append((method, parse_qs(urlparse(url).query), data))
+        return 200, "[]"
+
+    monkeypatch.setattr(settle, "_req", req)
+    assert settle._pending_run_refresh("https://db", "test") == []
+    method, filters, _ = calls[0]
+    assert method == "GET" and filters["limit"] == ["100"] and filters["settled_at"][0].startswith("gte.")
+    assert filters["live_run_refresh"] == ["not.is.null"]
+    settle._patch_final_run("https://db", "test", {"id": "p1", "live_run_refresh": "fixture:northstars", "result_value": 38,
+                            "settled_at": "2026-12-12T09:00:00+00:00", "player_name": "A Singh", "match_a": "North Stars",
+                            "match_b": "South", "line": 34.5}, 50)
+    method, filters, patch = calls[1]
+    assert method == "PATCH" and patch == {"result_value": 50, "live_run_refresh": None}
+    assert filters["status"] == ["eq.won"] and filters["id"] == ["eq.p1"] and filters["result_value"] == ["eq.38"]
+    assert filters["live_run_refresh"] == ["eq.fixture:northstars"]
+
+    monkeypatch.setattr(settle, "_req", lambda *args: (400, '{"code":"42703","message":"column live_run_refresh does not exist"}'))
+    assert settle._pending_run_refresh("https://db", "test") is None

@@ -110,6 +110,46 @@ def list_open(base: str, key: str) -> list[dict[str, Any]]:
     return _settlement_rows(base, key, "status=eq.open")
 
 
+# A recent, bounded queue only for explicitly marked live wins. Old rows are
+# not candidates. The migration may land separately from the polling workflow.
+_RUN_REFRESH = "live_run_refresh"
+_RUN_REFRESH_LIMIT = 100
+
+
+def _pending_run_refresh(base: str, key: str) -> list[dict] | None:
+    fields = f"id,settled_at,{_RUN_REFRESH},kind,side,stat,inn,status,match_a,match_b,player_name,line,result_value"
+    cutoff = (now_utc() - timedelta(days=14)).isoformat()
+    query = urllib.parse.urlencode({
+        "select": fields, _RUN_REFRESH: "not.is.null", "status": "eq.won",
+        "settled_at": f"gte.{cutoff}", "order": "settled_at.desc,id", "limit": _RUN_REFRESH_LIMIT,
+    })
+    code, body = _req("GET", f"{base}/rest/v1/tips?{query}", key)
+    if code >= 400:
+        try:
+            error = json.loads(body)
+        except ValueError:
+            error = {}
+        if isinstance(error, dict) and error.get("code") in ("42703", "PGRST204") and _RUN_REFRESH in body:
+            return None  # old schema: keep existing timely settlement working
+        raise RuntimeError(f"list pending live scores HTTP {code}: {body[:120]}")
+    return json.loads(body)
+
+
+def _patch_final_run(base: str, key: str, tip: dict, value: int) -> None:
+    query = urllib.parse.urlencode({
+        "id": f"eq.{tip['id']}", "status": "eq.won", "kind": "eq.prop",
+        "stat": "eq.runs", "side": "eq.over", "inn": "eq.0",
+        _RUN_REFRESH: f"eq.{tip[_RUN_REFRESH]}", "result_value": f"eq.{tip['result_value']}",
+        "settled_at": f"eq.{tip['settled_at']}", "line": f"eq.{tip['line']}",
+        "player_name": f"eq.{tip['player_name']}", "match_a": f"eq.{tip['match_a']}",
+        "match_b": f"eq.{tip['match_b']}",
+    })
+    payload = {"result_value": value, _RUN_REFRESH: None}
+    code, body = _req("PATCH", f"{base}/rest/v1/tips?{query}", key, payload)
+    if code >= 400:
+        raise RuntimeError(f"patch final live score HTTP {code}: {body[:120]}")
+
+
 def patch_tip(base: str, key: str, tip_id: str, payload: dict[str, Any], *, cashout: bool = False) -> None:
     q = urllib.parse.quote(tip_id, safe="")
     filters = "status=in.(won,lost,push)&result_value=is.null" if cashout else "status=eq.open"
@@ -1173,12 +1213,88 @@ def _live_matches(body: dict) -> list[dict]:
             continue
         out.append({"match_id": f"live-{m.get('id') or start.isoformat()}", "date": start.date().isoformat(), "team_a": names[0], "team_b": names[1],
                     "gender": "female" if any(_WOMEN.search(n or "") for n in names) else "male", "match_type": m.get("fmt"), "result": "live",
-                    "players": [{"player": p.get("name") or "", "player_id": "", **{k: p.get(f) for k, f in _LIVE_STAT.items()}} for p in m.get("players") or []],
+                    "players": [{"player": p.get("name") or "", "player_id": "", "team": p.get("team"), "out": p.get("out"), **{k: p.get(f) for k, f in _LIVE_STAT.items()}} for p in m.get("players") or []],
                     "live": m})
     return out
 
 
-def settle_live(tip: dict, live: list[dict], index: list[dict]) -> dict[str, Any] | None:
+# CREX's match ID is both the live schedule row ID and the final scorecard
+# suffix. Require the two to agree; a synthetic/missing ID is not a marker.
+_CREX_RUN_SLUG = re.compile(r"[a-z0-9-]+-vs-[a-z0-9-]+-(?P<code>[0-9A-Z]{2,5})")
+
+
+def _run_refresh_marker(match: dict, player: dict) -> str | None:
+    raw = match["live"]
+    if match.get("match_type") not in ("T10", "T20", "ODI") or player.get("out") or not player.get("team"):
+        return None
+    url = urllib.parse.urlparse(raw.get("url") or "")
+    configured = urllib.parse.urlparse(os.environ.get("LIVE_SOURCE_BASE") or "")
+    if url.scheme != "https" or not configured.hostname or url.hostname != configured.hostname:
+        return None
+    slug = url.path.rstrip("/").rsplit("/", 1)[-1]
+    parsed = _CREX_RUN_SLUG.fullmatch(slug)
+    if parsed and parsed["code"] == str(raw.get("id") or ""):
+        return f"{slug}:{archive.team_key(player['team'])}"
+    return None
+
+
+def _final_run_value(tip: dict, doc: dict) -> int | None:
+    if (tip.get("kind"), tip.get("stat"), tip.get("side"), tip.get("status"), tip.get("inn")) != ("prop", "runs", "over", "won", 0):
+        return None
+    _, _, player_team = str(tip.get(_RUN_REFRESH) or "").partition(":")
+    if not player_team or doc.get("source") != "crex" or doc.get("match_type") not in ("T20", "ODI", "ODM"):
+        return None
+    pairs = [{archive.team_key(row.get(k)) for k in keys} for row, keys in
+             ((tip, ("match_a", "match_b")), (doc, ("team_a", "team_b")))]
+    if len(pairs[0]) != 2 or "" in pairs[0] or pairs[0] != pairs[1] or player_team not in pairs[1]:
+        return None
+    if doc.get("result") not in ("win", "tie") or (doc["result"] == "win" and archive.team_key(doc.get("winner")) not in pairs[1]):
+        return None
+    innings = doc.get("innings") or []
+    # Source scorecard player rows aggregate every innings. Do not count
+    # super-over runs or trust a scorecard missing one side's innings.
+    if (len(innings) != 2 or {archive.team_key(i.get("team")) for i in innings} != pairs[1]
+            or any(not isinstance(i.get("balls"), int) or i["balls"] <= 0 for i in innings)):
+        return None
+    # No fuzzy name or nearest-fixture fallback for updating closed tips.
+    name = ledger._name_key(tip.get("player_name") or "")
+    hits = [p for p in doc.get("players") or [] if name and ledger._name_key(p.get("player") or "") == name
+            and archive.team_key(p.get("team")) == player_team]
+    if len(hits) != 1:
+        return None
+    raw = str(hits[0].get("runs"))
+    if not raw.isdecimal() or tip.get("result_value") is None or tip.get("line") is None:
+        return None
+    value = int(raw)
+    if value >= tip["result_value"] and ledger.side_outcome("over", ledger.line_verdict(value, tip["line"])) == "won":
+        return value
+    return None
+
+
+def _final_run_updates(tips: list[dict], data_root: Path):
+    docs = {}
+    for tip in tips:
+        slug = str(tip.get(_RUN_REFRESH) or "").partition(":")[0]
+        parsed = _CREX_RUN_SLUG.fullmatch(slug)
+        if not parsed:
+            continue
+        if slug not in docs:
+            path = data_root / "provisional" / f"crex-{slug}.json"
+            if not path.is_file():
+                # Different CREX URL slug, same provider fixture ID. If it has
+                # more than one stored form, do not guess which one to use.
+                candidates = list(path.parent.glob(f"crex-*-{parsed['code']}.json"))
+                path = candidates[0] if len(candidates) == 1 else None
+            try:
+                doc = json.loads(path.read_text(encoding="utf-8")) if path else {}
+            except (OSError, ValueError):
+                doc = {}
+            docs[slug] = (doc if isinstance(doc, dict) and path and doc.get("match_id") == path.stem else {})
+        if (value := _final_run_value(tip, docs[slug])) is not None:
+            yield tip, value
+
+
+def settle_live(tip: dict, live: list[dict], index: list[dict], *, refresh_runs: bool = False) -> dict[str, Any] | None:
     """Grade a tip while its match is still on, when the count has already passed the line: counts only go up, so an over is won and an under is lost for good.
     A miss is never read mid-match. Session lines (first N overs) and a player's runs / fours / sixes / wickets / runs conceded settle this way; a team's innings
     total waits for the match to qualify (a shortened match voids it). Whole-number lines need the count to go above the line, never level with it."""
@@ -1220,6 +1336,9 @@ def settle_live(tip: dict, live: list[dict], index: list[dict]) -> dict[str, Any
     a, b = match["team_a"], match["team_b"]
     resolved.update(match_key=f"{a} vs {b}", match_a=a, match_b=b)
     status = ledger.side_outcome(tip["side"], ledger.line_verdict(value, tip["line"]))
+    if refresh_runs and tip["kind"] == "prop" and tip["side"] == "over" and status == "won" and prop_stat == "runs":
+        if marker := _run_refresh_marker(match, p):
+            resolved[_RUN_REFRESH] = marker
     return {**resolved, "status": status, "result_value": value,
             "pnl_u": tip_pnl_u(status, tip.get("odds"), action=tip.get("action") or "back", units=tip.get("units") or 1),
             "settled_at": now_utc().isoformat()}
@@ -1316,7 +1435,7 @@ def settle_live_day(tip: dict, body: dict) -> dict[str, Any] | None:
             "settled_at": now_utc().isoformat()}
 
 
-def live_patches(open_tips: list[dict], body: dict, archive_root: Path):
+def live_patches(open_tips: list[dict], body: dict, archive_root: Path, *, refresh_runs: bool = False):
     remaining = []
     for tip in open_tips:
         if tips_auction.is_auction_tip(tip):
@@ -1334,7 +1453,7 @@ def live_patches(open_tips: list[dict], body: dict, archive_root: Path):
         return
     index = ledger._archive_index(archive_root)
     for tip in open_tips:
-        if patch := settle_live(tip, live, index):
+        if patch := settle_live(tip, live, index, refresh_runs=refresh_runs):
             yield tip["id"], patch
 
 
@@ -1479,18 +1598,36 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
         for tip_id in junk:
             patch_tip(base, key, tip_id, {"status": "unparseable"})
     graded |= set(junk)
+    pending_runs, refresh_error = None, False
+    if os.environ.get("LIVE_SOURCE_BASE"):
+        try:
+            pending_runs = _pending_run_refresh(base, key)
+        except (RuntimeError, ValueError, OSError) as exc:
+            refresh_error = True
+            print(f"Live player-run refresh unavailable: {exc}", file=sys.stderr)
     live_n = 0
     if body := _live_body():
-        for tip_id, patch in live_patches([t for t in open_tips if t["id"] not in graded], body, archive_root):
+        still_open = [t for t in open_tips if t["id"] not in graded]
+        for tip_id, patch in live_patches(still_open, body, archive_root, refresh_runs=pending_runs is not None):
             graded.add(tip_id)
             live_n += 1
             if not dry_run:
                 patch_tip(base, key, tip_id, patch)
             counts[patch["status"]] = counts.get(patch["status"], 0) + 1
+    final_runs_n = 0
+    for tip, value in _final_run_updates(pending_runs or [], data_root):
+        try:
+            if not dry_run:
+                _patch_final_run(base, key, tip, value)
+        except (RuntimeError, OSError) as exc:
+            refresh_error = True
+            print(f"Live player-run display update deferred: {exc}", file=sys.stderr)
+        else:
+            final_runs_n += 1
     cutoff = now_utc() - timedelta(hours=48)
     stale = sum(1 for tip in open_tips if tip["id"] not in graded and (parse_ts(tip.get("posted_at")) or now_utc()) < cutoff)
     return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts,
-            "reread": reread_n, "mid_match": live_n, "unparseable": len(junk) + len(dupes), "open_over_48h": stale}
+            "reread": reread_n, "mid_match": live_n, "final_run_refresh": final_runs_n, "final_run_refresh_error": refresh_error, "unparseable": len(junk) + len(dupes), "open_over_48h": stale}
 
 
 def explain_matches(match_ids: list[str], data_root: Path, base_zip: Path | None) -> list[dict[str, Any]]:
