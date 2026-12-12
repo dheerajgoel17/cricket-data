@@ -333,7 +333,16 @@ _STAKE_WORD = re.compile(
     r"|\s(?P<w2>very\s+small|small|big|double)\s*[!.]*\s*$)", re.I)  # the text is one line by now: the word may close it
 
 
-def _extract_units(raw: str) -> float:
+# "Low" is sizing only in a stake instruction, not in match commentary.
+_LOW_STAKE = re.compile(
+    r"(?:^\W*(?:low[ \t]+stakes?|(?:take|taking)[ \t]+(?:\d+(?:\.\d+)?[ \t]+)?low"
+    r"(?:[ \t]+here)?(?:[ \t]+also)?)|\b(?:over|under|yes|not|no)[ \t]+\d+(?:\.\d+)?"
+    r"[ \t]+low(?:[ \t]+stakes?)?)"
+    r"[ \t]*[!.]*[ \t]*$", re.I,
+)
+
+
+def _extract_units(raw: str, *, stake_text: str | None = None) -> float:
     patterns = [
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b", re.I),
         re.compile(r"\b(\d+(?:\.\d+)?)\s+stake[sa]?\b", re.I),
@@ -350,8 +359,8 @@ def _extract_units(raw: str) -> float:
             continue
         if cre is patterns[1] and re.search(r"\b(?:over|under|yes|not|no)\s*$", raw[max(0, m.start(1) - 8):m.start(1)], re.I):
             continue  # "under 11.5 Stake less": the number is the line, "stake" opens the next words
-        around = raw[max(0, m.start() - 8) : m.end() + 8]
-        if re.search(r"(?:@|odds)\s*\d", around, re.I) and n < 5 and "." in m.group(1):
+        before_number = raw[max(0, m.start(1) - 12):m.start(1)]
+        if re.search(r"(?:@|\bodds)\s*$", before_number, re.I) and n < 5 and "." in m.group(1):
             continue
         return round(n, 4)
     amount = _AMOUNT.search(raw)
@@ -366,6 +375,8 @@ def _extract_units(raw: str) -> float:
     word_u = re.search(r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:full\s+)?(?:units?|u|points?|stakes?)\b", raw, re.I)
     if word_u and word_u.group(1).lower() in _WORD_NUM:
         return float(_WORD_NUM[word_u.group(1).lower()])
+    if any(_LOW_STAKE.search(line) for line in (raw if stake_text is None else stake_text).splitlines()):
+        return 0.5
     return 1.0
 
 
@@ -470,7 +481,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     if odds is None:
         odds = 2.0 if _WHOLE_YES_NO.search(raw) else 1.85
     action = _extract_action(raw)
-    units = _extract_units(raw)
+    units = _extract_units(raw, stake_text=text)
     stake_bits: dict[str, Any] = {"action": action, "units": units, "odds": odds}
     if action == "lay":
         stake_bits["liability_u"] = units

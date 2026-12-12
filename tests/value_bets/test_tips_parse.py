@@ -433,3 +433,17 @@ def test_youth_team_session_retains_age_group_and_fixture_sides():
     assert tuple(pick[k] for k in ("kind", "team", "market", "line", "match_a", "match_b")) == (
         "fancy", "NZ U19", "overs_8", 42.5, "NZU19", "AUSU19"
     )
+
+
+def test_low_only_sizes_an_actual_stake_instruction():
+    base = "ADKR total fours under 11.5"
+    for note in (" low", " low stake", "\nTake 11.5 low", "\nTaking low here also", "\nLow stake"):
+        pick = parse_tip_text(base + note)
+        assert (pick["units"], pick["market"], pick["line"]) == (0.5, "team_total_fours", 11.5)
+    for note in ("\nLow score", "\nLow-scoring pitch", "\nThe game has low stakes", "\nTheir scoring is low"):
+        assert parse_tip_text(base + note)["units"] == 1.0
+    assert parse_tip_text(base + " 1.5 units\nLow stake")["units"] == 1.5
+    assert parse_tip_text(base + " 1.5u @ 1.96\nLow stake")["units"] == 1.5
+    assert parse_tip_text(base + " Two units\nTake 11.5 low")["units"] == 2.0
+    for advice in ("Take 11.5 low", "Taking low here also", "Low stake"):
+        assert parse_tip_text(advice) is None

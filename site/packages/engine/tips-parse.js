@@ -79,7 +79,10 @@ const NUM = "\\d{1,3}(?:,\\d{2,3})+|\\d{4,7}";
 const AMOUNT = new RegExp(
   `(?:(?:₹|\\brs\\.?|\\binr)\\s*(?<a>${NUM})\\b)|(?:\\b(?<b>${NUM})\\s*(?:₹|/-|\\brs\\b|\\binr\\b))|(?:\\b(?:stake|amount|bet|invest\\w*)\\s*[:\\-]?\\s*(?<c>${NUM})\\b)`, "i");
 
-function extractUnits(raw) {
+// "Low" is sizing only in a stake instruction, not in match commentary.
+const LOW_STAKE = /(?:^\W*(?:low[ \t]+stakes?|(?:take|taking)[ \t]+(?:\d+(?:\.\d+)?[ \t]+)?low(?:[ \t]+here)?(?:[ \t]+also)?)|\b(?:over|under|yes|not|no)[ \t]+\d+(?:\.\d+)?[ \t]+low(?:[ \t]+stakes?)?)[ \t]*[!.]*[ \t]*$/i;
+
+function extractUnits(raw, stakeText = raw) {
   const t = String(raw || "");
   const patterns = [
     /\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b/i,
@@ -94,8 +97,9 @@ function extractUnits(raw) {
     const n = Number(m[1]);
     if (!Number.isFinite(n) || n <= 0 || n > 1000) continue;
     // Skip if this number is clearly the odds (e.g. "@ 1.50" captured wrongly).
-    const around = t.slice(Math.max(0, m.index - 8), m.index + m[0].length + 8);
-    if (/(?:@|odds)\s*\d/i.test(around) && n < 5 && String(m[1]).includes(".")) continue;
+    const numberAt = m.index + m[0].indexOf(m[1]);
+    const beforeNumber = t.slice(Math.max(0, numberAt - 12), numberAt);
+    if (/(?:@|\bodds)\s*$/i.test(beforeNumber) && n < 5 && String(m[1]).includes(".")) continue;
     return Math.round(n * 10000) / 10000;
   }
   const amount = AMOUNT.exec(t)?.groups;
@@ -106,6 +110,7 @@ function extractUnits(raw) {
   if (/\bhalf\s+stakes?\b/i.test(t)) return 0.5;
   const wordU = /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:full\s+)?(?:units?|u|points?|stakes?)\b/i.exec(t);
   if (wordU && WORD_NUM[wordU[1].toLowerCase()] != null) return WORD_NUM[wordU[1].toLowerCase()];
+  if (String(stakeText).split(/\r?\n/).some((line) => LOW_STAKE.test(line))) return 0.5;
   return 1;
 }
 
@@ -208,7 +213,7 @@ export function parseTipText(text) {
   // Missing odds → 2.0 for a whole-number Yes / Not / No line (rate 100), else 1.85 (tipster posts often omit price).
   const oddsOk = extractOdds(raw) ?? (/(?<![\d.])\d{2,3}(?![\d.]|,\d)\s*[|:]?\s+(?:yes|not|no|unders?|overs?)\b|\b(?:yes|not|no)\s+\d{2,3}(?![\d.]|,\d)\b/i.test(raw) ? 2.0 : 1.85);
   const action = extractAction(raw);
-  const units = extractUnits(raw);
+  const units = extractUnits(raw, text);
   const compact = /\b([A-Z]{2,12}(?:U19)?)(?:vs|v)([A-Z]{2,12}(?:U19)?)\b/.exec(text);
   const matchBits = compact ? { match_a: compact[1], match_b: compact[2] }
     : match_a && match_b ? { match_a, match_b } : {};
