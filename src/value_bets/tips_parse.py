@@ -180,8 +180,24 @@ def is_exit_advice(text: str) -> bool:
     return bool(_EXIT_ADVICE.search(_tip_caption(text)))
 
 
+_LOSS_REMOVED = re.compile(
+    r"^loss removed\s+(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+(?:(?:at|@)\s*)?(?P<odds>\d+\.\d+)\s*[!.✅\ufe0f]*$", re.I,
+)
+_LOSS_REMOVED_CONDITION = re.compile(r"\b(?:if|when|once|could|might|not|or|target|maybe)\b", re.I)
+
+
+def loss_removal(text: str) -> tuple[str, float] | None:
+    """An announced loss-only hedge, not an equal-profit exit."""
+    first = _tip_caption(text).strip().split("\n", 1)[0].strip()
+    match = _LOSS_REMOVED.fullmatch(first)
+    if not match or _LOSS_REMOVED_CONDITION.search(match["team"]):
+        return None
+    odds = _extract_odds(f'@ {match["odds"]}')
+    return (match["team"], odds) if odds is not None else None
+
+
 def is_position_update(text: str) -> bool:
-    if is_unpriced_exit(text) or is_exit_advice(text):
+    if is_unpriced_exit(text) or is_exit_advice(text) or loss_removal(text):
         return True
     caption = _tip_caption(text)
     return not _PLANNED_EXIT.search(caption) and not _NEGATED_EXIT.search(caption) and bool(_CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _LIABILITY_OFF.search(caption))

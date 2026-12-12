@@ -100,6 +100,9 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
             with urllib.request.urlopen(req, timeout=90) as r:  # noqa: S310
                 last = json.loads(r.read().decode("utf-8"))
                 upserted += int(last.get("upserted") or last.get("n") or len(last.get("accepted") or []) or 0)
+                held = sum(row.get("intent") == "loss_removal_needs_timing_review" for row in (last.get("skipped") or []))
+                if held:
+                    print(f"::warning::{held} loss-removal reply(s) retained without reliable in-play timing; review required")
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", errors="replace")[:240]
             raise RuntimeError(f"ingest HTTP {e.code}: {detail}") from e
@@ -112,15 +115,20 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
     from cricket_data.registry import pending_provisional
     from cricket_data.store import Store
 
-    from .tips_settle import _match_days, _req, _sb, is_cashout_opponent
+    from .tips_settle import _live_body, _match_days, _req, _sb, is_cashout_opponent, loss_removal_live_proof
 
     entries = {r["id"]: {**r, **r["pick"]} for r in picks}
     candidates = []
     creds = _sb()
     for update in updates:
         parent_id = update.get("parent_id")
+        loss = tips_parse.loss_removal(update["text"])
+        if loss and not (update.get("source") == "telegram" and re.fullmatch(r"tg:[^:]+:\d+", parent_id or "")
+                         and re.fullmatch(r"tg:[^:]+:\d+", update["id"])
+                         and parent_id.rsplit(":", 1)[0].lower() == update["id"].rsplit(":", 1)[0].lower()):
+            continue
         selection = re.search(r"(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)", update["text"].split("\n")[0], re.I)
-        if not (parent_id and selection and tips_parse.cashout_odds(update["text"]) is not None):
+        if not (parent_id and (loss or (selection and tips_parse.cashout_odds(update["text"]) is not None))):
             continue
         parent = entries.get(parent_id)
         if not parent and creds:
@@ -133,11 +141,12 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
             except (OSError, ValueError):
                 continue
         if parent and parent.get("market") == "match_winner" and parent["tipster_key"] == update["tipster_key"]:
-            candidates.append((update, parent, re.sub(r"\s+(?:boys|lads|guys|team|side)$", "", selection[1].strip(), flags=re.I)))
+            candidates.append((update, parent, loss[0] if loss else re.sub(
+                r"\s+(?:boys|lads|guys|team|side)$", "", selection[1].strip(), flags=re.I), bool(loss)))
     if not candidates:
         return
     store = Store(ROOT / "data")
-    days = set().union(*(_match_days(p) | _match_days(p, ahead=True) for _, p, _ in candidates))
+    days = set().union(*(_match_days(p) | _match_days(p, ahead=True) for _, p, _, _ in candidates))
     matches = [m for m in pending_provisional(store) if m["date"] in days]
     for month in sorted({d[:7] for d in days}):
         matches.extend(m for m in store.read("matches", month) if m["date"] in days)
@@ -146,10 +155,13 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
         with schedule.open(encoding="utf-8", newline="") as f:
             matches.extend({**m, "date": m["start_utc"][:10], "match_type": m["format"]} for m in csv.DictReader(f)
                            if m["start_utc"][:10] in days)
-    for update, parent, quote in candidates:
-        if is_cashout_opponent(parent, quote, matches):
+    live = (_live_body() or {}) if any(loss for _, _, _, loss in candidates) else {}
+    for update, parent, quote, loss in candidates:
+        if is_cashout_opponent(parent, quote, matches, unique=loss):
             update["opponent_quote"] = quote
-        elif is_cashout_opponent(parent, quote, matches, same=True):
+            if loss and (proof := loss_removal_live_proof(parent, quote, update["posted_at"], live, datetime.now(timezone.utc))):
+                update["loss_live_proof"] = proof
+        elif not loss and is_cashout_opponent(parent, quote, matches, same=True):
             update["same_quote"] = quote
 
 
@@ -246,6 +258,9 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
+    if tips_parse.loss_removal(text):
+        # Keep only a native reply; do not ask the pick model to reinterpret these words.
+        return _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs) if kwargs.get("parent_id") else []
     if tips_auction.is_auction_bid(text):
         if kwargs.get("parent_id") or _is_update(text) or tips_parse.is_outcome_caption(text):
             return []

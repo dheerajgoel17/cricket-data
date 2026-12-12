@@ -2,7 +2,7 @@
 // Authorization: Bearer <TIPS_INGEST_TOKEN>. Off (503) until the token is set. Service role writes to tipsters + tips.
 // Batches tipster + tip upserts (one request each) so Cloudflare Worker subrequest limits are not blown on backfills.
 import { timingSafeEqual } from "node:crypto";
-import { cashoutOdds, extractOdds, isExitAdvice, isPositionUpdate, isUnpricedExit, parseTipText, profitShift } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, extractOdds, isExitAdvice, isPositionUpdate, isUnpricedExit, lossRemoval, parseTipText, profitShift } from "@cricket/engine/tips-parse.js";
 import { normalizeIngestTip } from "@cricket/engine/tips.js";
 
 const UA = "cricket-props-hub-tips-ingest/0.1 (server)";
@@ -137,6 +137,37 @@ async function closeUnpriced(db, update, readExitOdds) {
   return (await changed.json()).length === 1;
 }
 
+// Keep this evidence away from the full cash-out math. The match result
+// determines which branch of the hedge was realized.
+async function retainLossRemoval(db, update, loss) {
+  const { id, parent_id, source, tipster_key, posted_at } = update;
+  const child = /^tg:([^:]+):(\d+)$/.exec(id), parent = /^tg:([^:]+):(\d+)$/.exec(parent_id || "");
+  const fold = (team) => String(team || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (source !== "telegram" || !child || !parent || child[1].toLowerCase() !== parent[1].toLowerCase()
+      || BigInt(child[2]) <= BigInt(parent[2]) || fold(loss.team) !== fold(update.opponent_quote)) return false;
+  const q = new URLSearchParams({ id: `eq.${parent_id}`, source: "eq.telegram", tipster_key: `eq.${tipster_key}`,
+    kind: "eq.fancy", market: "eq.match_winner", parent_id: "is.null", posted_at: `lt.${posted_at}`,
+    select: "id,posted_at,status,result_value,settled_at,action,team,side,line", limit: "1" });
+  const response = await fetch(`${db.base}/rest/v1/tips?${q}`, { headers: { apikey: db.key, Authorization: `Bearer ${db.key}` } });
+  if (!response.ok) throw new Error(`read loss-removal parent HTTP ${response.status}`);
+  const [entry] = await response.json();
+  const wasGraded = ["lost", "won"].includes(entry?.status) && Number.isFinite(entry.result_value)
+    && Date.parse(entry.settled_at) > Date.parse(posted_at);
+  if (!entry || entry.id !== parent_id || !entry.team || fold(entry.team) === fold(loss.team)
+      || entry.line !== 0.5 || !((entry.action === "back" && entry.side === "over") || (entry.action === "lay" && entry.side === "under"))
+      || (entry.status !== "open" && !wasGraded)
+      || !(Date.parse(entry.posted_at) < Date.parse(posted_at))) return false;
+  const proof = update.loss_live_proof || {};
+  const a = String(proof.a || "").slice(0, 120), b = String(proof.b || "").slice(0, 120);
+  const observed = Date.parse(proof.as_of), start = Date.parse(proof.start), posted = Date.parse(posted_at);
+  const checked = Boolean(fold(a) && fold(b) && fold(a) !== fold(b) && start <= observed &&
+    posted <= observed && observed - posted <= 120_000 && observed <= Date.now() + 5_000);
+  const fixture = checked ? { match_a: a, match_b: b, start_utc: new Date(start).toISOString() } : {};
+  await upsertRows(db, "tips", [{ ...cashoutRow({ ...update, odds: loss.odds }, parent_id), ...fixture,
+    market: checked ? "loss_removal_evidence" : "loss_removal_review", team: loss.team }], "id", "ignore-duplicates");
+  return checked ? "verified" : "review";
+}
+
 async function closeTip(db, update) {
   const { id, parent_id, source, tipster_key, posted_at, odds } = update;
   const shared = source === "telegram" && /^tg:[^:]+:\d+$/.test(id || "") && /^x:\d{15,22}$/.test(parent_id || "");
@@ -250,7 +281,7 @@ export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
         continue;
       }
       cashouts.push({ id, parent_id, source, tipster_key, posted_at, text, url: String(raw.url || "").slice(0, 1000),
-        odds: cashoutOdds(text), opponent_quote: String(raw.opponent_quote || "").slice(0, 120), same_quote: String(raw.same_quote || "").slice(0, 120) });
+        odds: cashoutOdds(text), loss_live_proof: raw.loss_live_proof, opponent_quote: String(raw.opponent_quote || "").slice(0, 120), same_quote: String(raw.same_quote || "").slice(0, 120) });
       if (!cashoutTipsters.has(tipster_key)) {
         cashoutTipsters.set(tipster_key, { tipster_key, name: String(raw.tipster_name || tipster_key),
           sources: [source], last_seen_at: now });
@@ -304,6 +335,14 @@ export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
   }
   const unresolved = [];
   for (const update of cashouts.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
+    const loss = lossRemoval(update.text);
+    if (loss) {
+      const outcome = await retainLossRemoval(db, update, loss);
+      if (outcome) accepted.push(update.id);
+      if (outcome !== "verified") skipped.push({ id: update.id, intent: outcome === "review"
+        ? "loss_removal_needs_timing_review" : "unverified_loss_removal" });
+      continue;
+    }
     if (!update.parent_id && update.odds != null) update.parent_id = await quotedParent(db, update);
     if (update.odds != null && await closeTip(db, update)) accepted.push(update.id);
     else {

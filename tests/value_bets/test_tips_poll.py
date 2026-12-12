@@ -351,3 +351,22 @@ def test_boss_melbourne_whole_team_run_line_uses_exchange_convention():
     assert read(original, "another_tipster")["pick"]["line"] == 151
     assert read("Melbourne lambi 151 over @ 1.93")["pick"]["line"] == 151
     assert read("Other Club over 151 backed with 4 points")["pick"]["line"] == 151
+
+
+def test_loss_removal_is_only_a_direct_reply_not_an_equal_close_or_new_pick():
+    from value_bets import tips_parse
+    from value_bets.tips_poll import _announced_rows
+
+    post = dict(ext_id="tg:test:11", text="Loss removed Harbor Hawks 1.65",
+                source="telegram", posted_at="2026-12-02T09:00:00Z")
+    tipster = {"tipster_key": "test_feed", "name": "Test"}
+    assert tips_parse.loss_removal(post["text"]) == ("Harbor Hawks", 1.65)
+    assert tips_parse.is_position_update(post["text"])
+    assert tips_parse.cashout_odds(post["text"]) is None
+    assert tips_parse.loss_removal("Loss removed if Harbor Hawks 1.65") is None
+    assert tips_parse.loss_removal("Will remove loss Harbor Hawks 1.65") is None
+    assert tips_parse.loss_removal("Loss removed Harbor Hawks 1.65 or 1.70") is None
+    assert _announced_rows(tipster, **post) == []
+    rows = _announced_rows(tipster, parent_id="tg:test:10", **post)
+    assert len(rows) == 1 and "pick" not in rows[0]
+    assert rows[0]["parent_id"] == "tg:test:10"
