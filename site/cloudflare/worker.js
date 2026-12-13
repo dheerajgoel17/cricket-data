@@ -24,11 +24,18 @@ const routes = new Map([
   ["/api/geo", geo],
   ["/api/ads-admin", adsAdmin],
   ["/api/trail", trail], // ?a=&b=&start=; where each in-play line of a match has stood since it first appeared
-  ["/api/tips", tips], // query filters (?tipster=&status=); not DO-cached
+  ["/api/tips", tips], // query filters (?tipster=&status=); cached per query (QUERY_CACHE)
   ["/api/tips-ingest", tipsIngest],
   ["/api/x-feed", xFeed], // the poller reads X timelines through here (token-gated)
   ["/api/broadcaster-logos", broadcasterLogos], // Preview: stored logo URLs (an hour)
   ["/api/match-news", matchNews], // Preview: free news/search links for squad / availability (not DO-cached long)
+]);
+// Read routes that answer per query. Each visitor's request used to reach the database (their `s-maxage` does nothing for a Worker's own response), so one answer
+// per query is now kept at this edge, never longer than the clients' own poll: the seconds it is kept, and the only query names that make a different answer.
+const QUERY_CACHE = new Map([
+  ["/api/tips", { seconds: 30, params: ["from", "limit", "source", "status", "tipster", "to"] }], // polled every 60 s
+  ["/api/trail", { seconds: 15, params: ["a", "b", "start"] }], // polled every 15 s while a match is on
+  ["/api/market", { seconds: 15, params: ["a", "b", "start"] }],
 ]);
 const POST_BODY = new Set([adsAdmin, tipsIngest]);
 const POST_MAX = new Map([[adsAdmin, 8192], [tipsIngest, 512_000]]);
@@ -153,6 +160,36 @@ async function snapshot(path, request, env, ctx) {
   return out;
 }
 
+/** A browser keeps no copy of its own: its poll is what keeps a chart current, and the edge copy makes that cheap. */
+function forBrowser(body, status, headers) {
+  const out = new Headers(headers);
+  out.set("Cache-Control", "no-cache");
+  out.delete("x-fresh-until");
+  out.delete("Last-Modified");
+  return new Response(body, { status, headers: out });
+}
+
+/** `handler` behind this edge's copy of the same query. Only a success is kept; `EDGE_CACHE="off"` serves every request from the handler. */
+async function queryCached(request, env, ctx, handler) {
+  const url = new URL(request.url);
+  const { seconds, params } = QUERY_CACHE.get(url.pathname);
+  const cache = globalThis.caches?.default;
+  if (request.method !== "GET" || !cache || env.EDGE_CACHE === "off") return runHandler(handler, request);
+  const key = new URL(url.pathname, url);
+  for (const name of params) if (url.searchParams.get(name)) key.searchParams.set(name, url.searchParams.get(name));
+  const hit = await cache.match(key.href);
+  // the copy's own expiry is checked too: the zone's cache settings must never make a price older than the seconds above
+  if (hit && Number(hit.headers.get("x-fresh-until")) > Date.now()) return forBrowser(hit.body, hit.status, hit.headers);
+  const response = await runHandler(handler, new Request(key.href, request)); // the handler sees the query the answer is filed under, no more
+  if (!response.ok) return response;
+  const body = await response.text();
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", `public, max-age=${seconds}`);
+  headers.set("x-fresh-until", String(Date.now() + seconds * 1000));
+  ctx.waitUntil(cache.put(key.href, new Response(body, { status: response.status, headers })));
+  return forBrowser(body, response.status, headers);
+}
+
 const marketStore = (env, query = "") => env.MARKETS.getByName("log").fetch(`https://markets.invalid/${query}`);
 // the recorder keeps itself going; live traffic starts it after a first deploy (and would restart it), at most once in ten minutes per isolate
 let woken = 0;
@@ -232,8 +269,9 @@ export default {
     if (denied) return denied;
     if (path.startsWith("/api/")) {
       if (path === "/api/live") wake(env, ctx);
-      // ?a=&b=&start=; the match's saved prices as chart series (cached 15 s by its own header)
-      if (path === "/api/market") return runHandler(marketHandler(async (q) => (await marketStore(env, `?${new URLSearchParams(q)}`)).json()), request);
+      // ?a=&b=&start=; the match's saved prices as chart series
+      if (path === "/api/market") return queryCached(request, env, ctx, marketHandler(async (q) => (await marketStore(env, `?${new URLSearchParams(q)}`)).json()));
+      if (QUERY_CACHE.has(path)) return queryCached(request, env, ctx, routes.get(path));
       if (ttl.has(path)) return snapshot(path, request, env, ctx);
       if (path === "/api/tips-ingest") return runHandler(tipsIngest, request, {
         readExitOdds: async (q) => (await marketStore(env, `?${new URLSearchParams(q)}`)).json(),
