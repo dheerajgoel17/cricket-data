@@ -1397,6 +1397,24 @@ export function livePlayer(match, name, stat, commonName = "", sourceId = "", is
   return takeRows(hits, stat);
 }
 
+const abbreviatedPlayerName = (s) => /^(?:[A-Z]\.?){1,3}\s/.test(String(s || "").trim()) || /^[a-z]\s/i.test(String(s || "").trim());
+
+/** A UI/history row cannot choose among simultaneous namesakes. Exact names beat initials. */
+export function uniquePlayerName(rows, name, sourceId = "") {
+  const n = norm(name);
+  if (!n) return null;
+  const candidates = rows || [];
+  if (sourceId) {
+    const linked = candidates.filter((p) => p.id === sourceId);
+    if (linked.length) return linked.length === 1 ? linked[0] : null;
+  }
+  const compatible = sourceId ? candidates.filter((p) => !p.id) : candidates;
+  const exact = compatible.filter((p) => norm(p.name) === n);
+  if (exact.length) return exact.length === 1 ? exact[0] : null;
+  const hits = compatible.filter((p) => (abbreviatedPlayerName(name) || abbreviatedPlayerName(p.name)) && namesMatch(p.name, name));
+  return hits.length === 1 ? hits[0] : null;
+}
+
 function withSr(p) {
   if (!p || p.sr != null) return p;
   const sr = strikeRate(p.runs, p.balls);

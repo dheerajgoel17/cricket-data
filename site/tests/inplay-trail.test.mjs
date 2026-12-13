@@ -70,3 +70,23 @@ test("an exchange's Yes and No a run apart are one market, each keeping its numb
   const out = collapseLines([ou("England U19 45 Over Runs", 207.5, 2, null, "A"), ou("England U19 45 Over Runs", 206.5, null, 2, "A")], SIDES);
   assert.deepEqual(out.map((l) => [l.line, l.underLine, l.over, l.under]), [[207.5, 206.5, 2, 2]]);
 });
+
+test("history fallback never takes the longest namesake's market", () => {
+  const doc = { markets: {
+    one: { player: "Alex Smith", stat: "runs", points: [[1, 20.5]] },
+    two: { player: "Adam Smith", stat: "runs", points: [[1, 38.5], [2, 40.5]] },
+  } };
+  assert.deepEqual(trailPoints(doc, { id: "one", player: "A Smith", stat: "runs" }), [{ t: 1000, y: 20.5 }]);
+  assert.deepEqual(trailPoints(doc, { player: "Alex Smith", stat: "runs" }), [{ t: 1000, y: 20.5 }]);
+  assert.deepEqual(trailPoints(doc, { player: "A Smith", stat: "runs" }), []);
+  assert.deepEqual(trailPoints(doc, { player: "Arthur Smith", stat: "runs" }), []);
+});
+
+test("one abbreviated quote cannot collapse two players in the same capture round", () => {
+  const line = (player) => ({ kind: "player_runs", player, line: 20.5, over: 1.9, under: 1.9, book: "A" });
+  const base = { home: SIDES[0], away: SIDES[1] };
+  for (const names of [["A Smith", "Alex Smith", "Adam Smith"], ["Alex Smith", "A Smith", "Adam Smith"]]) {
+    const { markets } = stepTrail({}, { ...base, lines: names.map(line) }, 100000);
+    assert.equal(Object.keys(markets).length, 3);
+  }
+});
