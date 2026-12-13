@@ -259,7 +259,7 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; /**
               <button type="button" aria-expanded={open === "scorecard"} onClick={() => toggle("scorecard")} className={cn(expandBtn, "w-full", graphs && "border-t border-hairline")}>
                 <span className="flex min-w-0 items-center gap-tight">
                   <TableCellsIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                  <span className="truncate">{open === "scorecard" ? "Hide scorecard" : "Full scorecard"}</span>
+                  <span className="truncate">{open === "scorecard" ? "Hide scorecard" : match?.archivedSummary ? "Archived scorecard" : "Full scorecard"}</span>
                 </span>
                 <ChevronDownIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open === "scorecard" && "rotate-180")} aria-hidden />
               </button>

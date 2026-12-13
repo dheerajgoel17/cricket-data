@@ -1232,6 +1232,12 @@ export function buildMatch(row, live, card, prior = null, details = null) {
   return built;
 }
 
+/** Use the exact scheduled match's final archive only when the current feed has no authoritative scorecard. */
+export function fixtureScoreMatch(match, archivedFinal) {
+  if (!archivedFinal?.archivedSummary || (match?.status === "final" && hasCard(match))) return match;
+  return archivedFinal;
+}
+
 export function liveForFixture(doc, fixture) {
   const matches = doc?.matches || [];
   const a = teamKey(fixture?.a), b = teamKey(fixture?.b);
@@ -1825,6 +1831,7 @@ export function fancyStanding(match, row) {
 export function playingXI(match) {
   const out = new Map();
   for (const inn of match?.card || []) {
+    if (match?.archivedSummary && !inn.xi?.length) continue;
     const list = inn.xi?.length ? inn.xi : [...(inn.batters || []).map((p) => ({ id: p.id, name: p.name })), ...(inn.yetToBat || []).map((n) => ({ id: "", name: n }))];
     const k = teamKey(inn.team);
     if (list.length && (!out.has(k) || list.length > out.get(k).names.length)) out.set(k, { names: list.map((x) => x.name), ids: new Set(list.map((x) => x.id).filter(Boolean)), complete: list.length >= 11 });

@@ -842,3 +842,30 @@ def test_a_team_stored_under_two_names_is_one_side(tmp_path, monkeypatch):
     _, IX = _load(out)
     assert "Alpha Aces" not in json.dumps(IX["teams"])
     assert sides.one_team("Alpha Aces Women") == "Alpha" and sides.one_team("Tuskers") == "Tuskers"
+
+
+def test_completed_fixture_uses_only_its_own_exact_source_card(tmp_path):
+    prov = tmp_path / "provisional"
+    prov.mkdir()
+    fixtures = tmp_path / "fixtures"
+    fixtures.mkdir()
+    (fixtures / "upcoming.csv").write_text(
+        "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+        "2026-12-10T22:30Z,game-2,S,T20,female,Alpha Women,Beta Women,V,Completed,u,Beta won by 3 runs\n"
+        "2026-12-11T22:30Z,game-3,S,T20,female,Alpha Women,Beta Women,V,Completed,u,Alpha won by 4 runs\n"
+    )
+    doc = {"match_id": "crex-game-2", "gender": "female", "match_type": "T20",
+           "team_a": "Alpha Women", "team_b": "Beta Women", "innings": [
+               {"team": "Beta Women", "runs": 176, "wickets": 8, "balls": 120},
+               {"team": "Alpha Women", "runs": 173, "wickets": 10, "balls": 119}],
+           "players": [{"team": "Beta Women", "player": "B Batter", "source_player_id": "p1", "runs": "53", "balls": "35"}]}
+    (prov / "crex-game-2.json").write_text(json.dumps(doc))
+    (prov / "crex-game-3.json").write_text(json.dumps(doc))  # even a copied card for the rematch is not accepted
+    first, second = B.build_fixtures(tmp_path, None, {})
+    saved = first["archivedFinal"]
+    assert [t["display"] for t in saved["teams"]] == ["176/8", "173/10"]
+    assert saved["card"][1]["overs"] == 19.5
+    assert saved["card"][0]["batters"][0]["team"] == "Beta Women"
+    assert "dismissal" not in saved["card"][0]["batters"][0]
+    assert saved["card"][0]["xi"] == []
+    assert "archivedFinal" not in second

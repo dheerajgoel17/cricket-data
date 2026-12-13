@@ -286,6 +286,7 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
               rows={[
                 ...inn.batters.map((p: any) => {
                   const out = !!p.out || (p.dismissal && !/not out/i.test(p.dismissal));
+                  const statusKnown = !match?.archivedSummary;
                   const runs = p.runs ?? 0;
                   return [
                     <span key="n" className="flex items-center gap-snug">
@@ -293,9 +294,9 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
                       <span className="min-w-0">
                         <span className="flex items-center gap-tight text-callout font-label leading-snug">
                           <Who name={p.name} team={p.team || inn.team} sides={teams} strike={onStrike(p.name)} short plain />
-                          {!out ? <BatIcon role="img" aria-label="Not out" className="size-3.5 shrink-0 text-primary" /> : null}
+                          {statusKnown && !out ? <BatIcon role="img" aria-label="Not out" className="size-3.5 shrink-0 text-primary" /> : null}
                         </span>
-                        <span title={p.dismissal || undefined} className={cn("block truncate text-footnote leading-snug", out ? "text-muted-foreground" : "text-primary")}>{shortDismissal(p.dismissal) || (out ? "out" : "not out")}</span>
+                        <span title={p.dismissal || undefined} className={cn("block truncate text-footnote leading-snug", out ? "text-muted-foreground" : "text-primary")}>{statusKnown ? (shortDismissal(p.dismissal) || (out ? "out" : "not out")) : "—"}</span>
                       </span>
                     </span>,
                     <b key="r" className={cn("font-condensed text-body font-emphasis", runs >= 50 ? "text-primary" : "text-foreground")}>{runs}</b>,
@@ -354,7 +355,7 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
               rows={inn.bowlers.map((p: any) => [
                 <span key="n" className="flex items-center gap-snug"><RowKit name={p.name} team={p.team || bowlTeam} sides={teams} /><Who name={p.name} team={p.team} sides={teams} short plain className="text-callout" /></span>,
                 fmtOv(p.overs),
-                p.maidens ?? 0,
+                p.maidens ?? (match?.archivedSummary ? "—" : 0),
                 p.conceded ?? 0,
                 <b key="w" className={cn("font-emphasis", (p.wickets ?? 0) > 0 ? "text-primary" : "text-foreground")}>{p.wickets ?? 0}</b>,
                 p.econ != null ? Number(p.econ).toFixed(2) : "—",
