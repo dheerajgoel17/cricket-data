@@ -21,8 +21,8 @@ export const trailQuery = (a: string, b: string, start: string, live: boolean) =
   queryOptions({ queryKey: ["trail", a, b, start], queryFn: () => loadTrail(a, b, start), enabled: !!a && !!b && !!start, refetchInterval: live ? LIVE_TTL_MS : false, staleTime: live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false });
 
 /** A match's logged source prices, re-read every ~15 s while it is on (a finished match's history does not change). */
-export const marketQuery = (a: string, b: string, start: string, live: boolean) =>
-  queryOptions({ queryKey: ["market", a, b, start], queryFn: () => loadMarket(a, b, start), enabled: !!a && !!b && !!start, refetchInterval: live ? LIVE_TTL_MS : false, staleTime: live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false });
+export const marketQuery = (a: string, b: string, start: string, live: boolean, id = "") =>
+  queryOptions({ queryKey: ["market", a, b, start, id], queryFn: () => loadMarket(a, b, start, id), enabled: !!a && !!b && !!start, refetchInterval: live ? LIVE_TTL_MS : false, staleTime: live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false });
 
 /** The match-state table: one phase per match, refreshed by a job every few minutes. A body older than `STATE_MAX_AGE_MS` is not trusted (see `freshState`). */
 export const stateQuery = queryOptions({ queryKey: ["match-state"], queryFn: loadState, refetchInterval: 30_000, staleTime: 30_000, retry: false });

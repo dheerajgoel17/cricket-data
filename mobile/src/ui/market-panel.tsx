@@ -185,7 +185,7 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; sco
   const names = (match?.teams || []).map((t: any) => t.name).filter(Boolean);
   const [a, b] = names.length === 2 ? names : [fx?.a || "", fx?.b || ""];
   const start = match?.start || fx?.start || "";
-  const q = useQuery(marketQuery(a, b, start, match?.status === "live"));
+  const q = useQuery(marketQuery(a, b, start, match?.status === "live", match?.id || ""));
   const data = useMemo(() => withNow(q.data, match, q.dataUpdatedAt), [q.data, q.dataUpdatedAt, match]);
   const lines = useMemo(() => {
     const named = (list: any[], id: string, name: string) => (list || []).map((g: any) => ({ id: `${id}${g.inn}-${g.overs}`, name: `${name} ${g.overs} ov${g.inn > 1 ? ` · inn ${g.inn}` : ""}`, g }));

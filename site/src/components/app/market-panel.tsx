@@ -211,7 +211,7 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; /**
   const [a, b] = sides.length === 2 ? sides : [fx?.a || "", fx?.b || ""];
   const start = match?.start || fx?.start || "";
   const live = match?.status === "live";
-  const q = useQuery(marketQuery(a, b, start, live));
+  const q = useQuery(marketQuery(a, b, start, live, match?.id || ""));
   const data = useMemo(() => withNow(q.data, match, q.dataUpdatedAt), [q.data, q.dataUpdatedAt, match]);
   const lines = useMemo(() => {
     const named = (list: any[], id: string, name: string) => (list || []).map((g: any) => ({ id: `${id}${g.inn}-${g.overs}`, name: `${name} ${g.overs} ov${g.inn > 1 ? ` · inn ${g.inn}` : ""}`, g }));
