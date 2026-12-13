@@ -1,18 +1,18 @@
 {
- "generated_at_utc": "2026-12-13T09:32:48Z",
+ "generated_at_utc": "2026-12-13T10:32:24Z",
  "error": "Traceback (most recent call last):\n  File \"~/work/cricket-data/cricket-data/src/value_bets/pipeline.py\", line 1101, in main\n    run()\n  File \"~/work/cricket-data/cricket-data/src/value_bets/pipeline.py\", line 484, in run\n    clusters, unmatched_teams = resolve_events(rows, H, tres)\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/work/cricket-data/cricket-data/src/value_bets/pipeline.py\", line 415, in resolve_events\n    ta, tb = sorted(c[\"teams\"])\n    ^^^^^^\nValueError: not enough values to unpack (expected 2, got 1)\n",
  "log": [
-  "[15:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[15:01 IST] history: 24712 matches, last 2026-12-13, players 447833",
-  "[15:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 24, 'secs': 0.2}",
-  "[15:02 IST] source smarkets: {'status': 'ok', 'rows': 387, 'secs': 1.7}",
-  "[15:02 IST] source feedg: {'status': 'ok', 'rows': 0, 'secs': 2.0, 'events': 0}",
-  "[15:02 IST] source feedh: {'status': 'error', 'reason': 'HTTPError: HTTP Error 301: Moved Permanently', 'secs': 2.2}",
-  "[15:02 IST] source feedl: {'status': 'ok', 'rows': 435, 'secs': 6.7, 'events': 11}",
-  "[15:02 IST] source feedk: {'status': 'ok', 'rows': 184, 'secs': 11.1, 'events': 4}",
-  "[15:02 IST] source feedf: {'status': 'ok', 'rows': 140, 'secs': 17.8, 'events': 3}",
-  "[15:02 IST] source feede: {'status': 'ok', 'rows': 210, 'secs': 23.5, 'events': 9}",
-  "[15:02 IST] source feedj: {'status': 'ok', 'rows': 654, 'secs': 67.7, 'events': 9}",
-  "[15:02 IST] source feedi: {'status': 'ok', 'rows': 1548, 'secs': 102.6, 'events': 33}"
+  "[16:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[16:00 IST] history: 24713 matches, last 2026-12-13, players 447855",
+  "[16:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 24, 'secs': 0.2}",
+  "[16:02 IST] source feedg: {'status': 'ok', 'rows': 0, 'secs': 1.6, 'events': 0}",
+  "[16:02 IST] source smarkets: {'status': 'ok', 'rows': 406, 'secs': 1.7}",
+  "[16:02 IST] source feedh: {'status': 'error', 'reason': 'HTTPError: HTTP Error 301: Moved Permanently', 'secs': 2.3}",
+  "[16:02 IST] source feedl: {'status': 'ok', 'rows': 435, 'secs': 8.0, 'events': 13}",
+  "[16:02 IST] source feedk: {'status': 'ok', 'rows': 152, 'secs': 8.1, 'events': 3}",
+  "[16:02 IST] source feedf: {'status': 'ok', 'rows': 140, 'secs': 18.7, 'events': 3}",
+  "[16:02 IST] source feede: {'status': 'ok', 'rows': 210, 'secs': 20.9, 'events': 8}",
+  "[16:02 IST] source feedj: {'status': 'ok', 'rows': 654, 'secs': 56.1, 'events': 9}",
+  "[16:02 IST] source feedi: {'status': 'ok', 'rows': 1547, 'secs': 91.8, 'events': 30}"
  ]
 }
