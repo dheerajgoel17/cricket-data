@@ -161,7 +161,7 @@ async function pullRssSearch(queries, loc) {
   return lists;
 }
 
-export async function loadMatchNews(query = {}) {
+export async function loadMatchNews(query = {}, { readSnapshot } = {}) {
   const a = String(query.a || "").trim();
   const b = String(query.b || "").trim();
   const series = String(query.series || "").trim();
@@ -174,7 +174,11 @@ export async function loadMatchNews(query = {}) {
   const hasRss = !!(process.env.NEWS_RSS_URL || "").trim();
   const hasRssSearch = !!(process.env.NEWS_RSS_SEARCH_URL || "").trim();
   const hasCse = !!(process.env.SEARCH_API_KEY || "").trim() && !!(process.env.SEARCH_CX || "").trim() && !!(process.env.SEARCH_API_URL || "").trim();
-  if (!hasSearch && !hasRss && !hasRssSearch && !hasCse) {
+  let snapshot;
+  try { snapshot = await readSnapshot?.(); } catch { /* live RSS remains the fallback */ }
+  const snapAge = Date.now() - Date.parse(snapshot?.asOf || "");
+  const retained = snapshot?.version === 1 && snapAge >= 0 && snapAge <= 7 * 86_400_000 && Array.isArray(snapshot.items) && snapshot.items.length;
+  if (!hasSearch && !hasRss && !hasRssSearch && !hasCse && !retained) {
     const body = empty({ a, b, series, error: "news search is off" });
     cache.set(key, { t: Date.now(), ttl: CACHE_MS, body });
     return body;
@@ -183,28 +187,30 @@ export async function loadMatchNews(query = {}) {
   const queries = newsQueries(a, b, series || "Big Bash");
   // RSS search first (fast, free); static RSS; DOC artlist last (slow + rate-limited)
   const rssSearchLists = await pullRssSearch(queries, newsLocale(a, b, series));
-  const rss = await pullRss();
+  const rss = retained ? snapshot.items : await pullRss();
   const cseLists = await pullCse(queries);
   let searchLists = [], rateLimited = false;
   const early = buildMatchNews([...rssSearchLists, ...cseLists, rss], { a, b, series: series || "Big Bash League", limit: 24 });
   if (early.items.length >= 4 || !hasSearch) {
     const ttl = early.items.length ? CACHE_MS : EMPTY_CACHE_MS;
+    if (retained) early.rssAsOf = snapshot.asOf;
     cache.set(key, { t: Date.now(), ttl, body: early });
     return early;
   }
   ({ lists: searchLists, rateLimited } = await pullSearch(queries));
   const body = buildMatchNews([...rssSearchLists, ...searchLists, ...cseLists, rss], { a, b, series: series || "Big Bash League", limit: 24 });
+  if (retained) body.rssAsOf = snapshot.asOf;
   if (rateLimited && !body.items.length) body.warning = "news search rate-limited; try again in a minute";
   const ttl = body.items.length ? CACHE_MS : EMPTY_CACHE_MS;
   cache.set(key, { t: Date.now(), ttl, body });
   return body;
 }
 
-export default async function handler(req, res) {
+export default async function handler(req, res, options) {
   res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600");
   if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
   try {
-    return res.status(200).json(await loadMatchNews(req.query || {}));
+    return res.status(200).json(await loadMatchNews(req.query || {}, options));
   } catch (e) {
     return res.status(502).json(empty({ error: String(e?.message || e) }));
   }

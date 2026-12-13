@@ -1,5 +1,6 @@
 // Live score snapshots from Source A: the home list + schedule page (match list, URLs, scores), the match page (current pair, partnership, rates) and the scorecard page (every innings).
 // Pure: no fetch, no DOM. Numbers here are "so far", never settlement — VOID rules still apply after the innings qualifies.
+import { bblMayNameTwelve, iplMayUseImpactPlayer } from "./competition-rules.js";
 import { NO_IDENTITY } from "./identity.js";
 import { inningsRunsMarket } from "./markets.js";
 import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
@@ -1912,14 +1913,6 @@ export function playerFixtureAt(doc, start, fmt, l, idn = NO_IDENTITY) {
   return hits.length === 1 ? hits[0] : null;
 }
 
-// Since BBL|16 a side may submit eleven batting/fielding slots with two different players sharing one.
-// An eleven-name feed list alone cannot prove a player absent; do not treat an ordinary named squad as proof.
-function bblMayNameTwelve(match) {
-  const series = String(match?.series || match?.league || "");
-  return String(match?.start || "") >= "2026-12-12" && !/women|\bw\s*bbl\b/i.test(series)
-    && /\bbig bash league\b|\bbbl\b/i.test(series);
-}
-
 /**
  * True only when the side's XI is fully known and the player is not in it. With the source's own id for the player the answer is exact. Without one it goes by name,
  * and a name is not enough to say "not in": the source gives the common name ("Kusal Mendis") where the data has initials ("BKG Mendis"), so anyone in the XI
@@ -1929,6 +1922,8 @@ function bblMayNameTwelve(match) {
 export function notInXI(match, name, team, sourceId = "", commonName = "", isLinked = null) {
   const xi = playingXI(match).get(teamKey(team));
   if (!xi?.complete || (bblMayNameTwelve(match) && xi.names.length < 12)) return false;
+  // An IPL XI without separate substitute activation evidence is not a list of all participants.
+  if (iplMayUseImpactPlayer(match)) return false;
   if (fixturePlayerTeam(match, name, sourceId, commonName, isLinked)) return false;
   if (sourceId && xi.ids.size) return !xi.ids.has(sourceId);
   if (nameSet(commonName).some((c) => xi.names.some((n) => norm(n) === c))) return false;

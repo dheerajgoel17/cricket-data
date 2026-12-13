@@ -70,6 +70,9 @@ snapshot built into the site. Details: [VALUE_BETS.md](VALUE_BETS.md), [MODEL_BA
 
 ## 5. The site
 
+Reviewed season-specific lineup rules live in `site/packages/engine/competition-rules.js` with official links. Fixture Preview explains each rule. RSS is for discovery, not proof of a named role or substitution. The men's BBL safeguard does not exclude an extra participant from an eleven-name card. In the 2025–27 IPL, a starting XI is not a full participation list; absence without activation evidence must not produce an exclusion or a settlement.
+
+
 ### 5.1 Build pipeline (`src/cricket_site`)
 `python -m cricket_site.build --zip all_json.zip --data data --out site/public/data [--value-bets value_bets/out] [--people people.csv --photos] [--site-url URL]`
 

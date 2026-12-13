@@ -239,7 +239,12 @@ export default {
         readExitOdds: async (q) => (await marketStore(env, `?${new URLSearchParams(q)}`)).json(),
       });
       const handler = routes.get(path);
-      return handler ? runHandler(handler, request) : Response.json({ error: "Not found" }, { status: 404 });
+      const options = handler === matchNews ? { readSnapshot: async () => {
+        const r = await env.ASSETS.fetch(new Request("https://assets.invalid/data/news-snapshot.json"));
+        if (!r.ok) return null;
+        return unwrapJson(await r.json(), env.DATA_WRAP_KEY || "");
+      } } : undefined;
+      return handler ? runHandler(handler, request, options) : Response.json({ error: "Not found" }, { status: 404 });
     }
     return dataFile(request, env, url);
   },

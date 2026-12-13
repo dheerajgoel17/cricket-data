@@ -9,6 +9,7 @@ import { ArrowTopRightOnSquareIcon, CloudIcon, SunIcon, TvIcon } from "@heroicon
 import { FORMATS } from "@cricket/engine/util.js";
 import { namesMatch, teamKey } from "@cricket/engine/live.js";
 import { matchSquads } from "@cricket/engine/preview.js";
+import { lineupRuleNotice } from "@cricket/engine/competition-rules.js";
 import { teamForm } from "@cricket/engine/form.js";
 import { useData } from "@/lib/data";
 import { shortDate } from "@/lib/format";
@@ -157,6 +158,7 @@ export function MatchPreview({
 }) {
   const { store } = useData();
   const fmtIdx = FORMATS.indexOf(fmt);
+  const rule = lineupRuleNotice(fx);
   const known = teams.filter(([, i]) => i >= 0) as [string, number][];
   const liveSquads = useMemo(() => (match?.squads?.length ? match.squads : matchSquads(match)), [match]);
   const sheetForm = match?.sheetForm || [];
@@ -276,9 +278,24 @@ export function MatchPreview({
         </Section>
       )}
 
+      {rule && (
+        <Section title="Playing conditions">
+          <Item asChild size="sm" className="px-0">
+            <a href={rule.source} target="_blank" rel="noopener noreferrer">
+              <ItemContent>
+                <ItemTitle>{rule.title}</ItemTitle>
+                <ItemDescription>{rule.text} Read the official rule ↗</ItemDescription>
+              </ItemContent>
+            </a>
+          </Item>
+        </Section>
+      )}
+
       <Section title="Press">
         {news.isLoading ? <RowsSkeleton /> : offline ? (
-          <EmptyState compact title="News search is off" body="Set NEWS_SEARCH_URL and/or NEWS_RSS_URL on the server." />
+          <EmptyState compact title="News isn’t available" body="The fixture news feed isn’t configured." />
+        ) : !allItems.length && (news.isError || news.data?.warning) ? (
+          <EmptyState compact title="News temporarily unavailable" body="The feed couldn’t be reached. Try again later." />
         ) : !allItems.length ? (
           <EmptyState compact title="No recent hits" body="Nothing matched these sides in the latest search window." />
         ) : (
