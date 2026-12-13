@@ -1,9 +1,36 @@
 // Match-preview helpers: optional XI frequency (not shown as availability on Preview), head-to-head, series squad parse.
 // Pure over the store / live match. Injury / tournament squad links live in match-news.js. Never invents a probable XI.
 
-import { teamKey } from "./live.js";
+import { namesMatch, teamKey } from "./live.js";
+import { norm } from "./util.js";
 
 export { matchSquads } from "./live.js";
+
+/** Prefer stable source identity, then a unique exact label on this gender. Never pick the first initial match. */
+export function squadProfileIndex(store, player, identity, gender, displayNames = {}) {
+  const ids = store?.P?.id || [];
+  const wanted = norm(player?.name);
+  if (!wanted || !ids.length) return null;
+  const visible = (i) => gender == null || store.P.g?.[i] === gender;
+  const pid = identity?.pidOf?.(player.id);
+  if (pid) {
+    const i = ids.indexOf(pid);
+    return i >= 0 && visible(i) ? i : null;
+  }
+  const exact = [], initial = [];
+  const abbreviated = (s) => /^(?:[A-Z]\.?){1,3}\s/.test(String(s).trim());
+  for (let i = 0; i < ids.length; i++) {
+    if (!visible(i)) continue;
+    if (player.id && identity?.sourceOf?.(ids[i]) && identity.sourceOf(ids[i]) !== player.id) continue;
+    const labels = [displayNames[ids[i]], store.playerName?.(i), store.P.nm?.[i]].filter(Boolean);
+    if (labels.some((label) => norm(label) === wanted)) exact.push(i);
+    else if (wanted.includes(" ") && labels.some((label) =>
+      (abbreviated(label) || abbreviated(player.name)) && namesMatch(label, player.name))) initial.push(i);
+  }
+  if (exact.length) return exact.length === 1 ? exact[0] : null;
+  return initial.length === 1 ? initial[0] : null;
+}
+
 
 const IR = 1, IW = 2;
 const score = (inns) => (inns.length ? inns.map((i) => `${i[IR]}/${i[IW]}`).join(" & ") : null);
