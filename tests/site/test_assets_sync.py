@@ -18,6 +18,9 @@ class FakeDB:
         assert key == "service-key"
         if method == "GET" and "/rest/v1/assets" in url:
             return 200, "application/json", json.dumps(self.assets).encode()
+        if method == "GET" and "/rest/v1/crex_" in url:
+            table, off = url.split("/rest/v1/")[1].split("?")[0], int(url.split("offset=")[1])
+            return 200, "application/json", json.dumps(self.tables.get(table, [])[off:off + 1000]).encode()
         if method == "POST" and "/storage/v1/object/avatars/" in url:
             self.objects[url.split("/avatars/")[1]] = (data, headers["Content-Type"])
             return 200, "", b"{}"
@@ -201,3 +204,71 @@ def test_sync_keeps_identity_but_omits_newly_copied_stock_avatar(tmp_path, monke
 
     assert json.loads(open(photos).read())["p"] == {"2": "c:BBB", "3": "w:Some.jpg"}
     assert db.tables["crex_players"] == [{"crex_id": "AAA", "name": "checked player", "cricsheet_id": "1"}]
+
+
+def _maps(tmp_path, players, teams=(("O", "india", "india"),)):
+    idx = tmp_path / "maps.json"
+    idx.write_text(json.dumps({"players": players, "teams": [list(t) for t in teams]}))
+    return str(idx)
+
+
+class Upserting(FakeDB):
+    """The id maps as tables: a posted row replaces the one with its id, and every posted row is counted."""
+
+    written = 0
+
+    def __call__(self, method, url, key, data=None, headers=None, timeout=60):
+        if method == "POST" and "/rest/v1/crex_" in url:
+            table, rows = url.rsplit("/", 1)[1], json.loads(data)
+            held = {r["crex_id"]: r for r in self.tables.get(table, [])}
+            held.update({r["crex_id"]: r for r in rows})
+            self.tables[table] = [held[k] for k in sorted(held)]
+            self.written += len(rows)
+            return 201, "", b""
+        return super().__call__(method, url, key, data, headers, timeout)
+
+
+def test_an_unchanged_id_map_is_not_written_again(tmp_path):
+    photos, db = write_photos(tmp_path), Upserting()
+    players = [[f"I{i:05d}", f"player {i}", None] for i in range(2300)]  # more than two pages
+
+    def run():
+        return s.sync(photos, _maps(tmp_path, players), BASE, "service-key", limit=0, pause=0, http=db, fetch=fake_fetch({}))
+
+    assert run()["crex_players_written"] == 2300
+    db.written = 0
+    stats = run()
+    assert (stats["crex_players_written"], stats["crex_teams_written"], db.written) == (0, 0, 0)
+    players[1500][1] = "renamed"
+    players[2000][2] = "4ae1755b"  # now matched to our data
+    players.append(["NEW", "someone new", None])
+    assert run()["crex_players_written"] == 3 and db.written == 3
+    assert {r["crex_id"]: r for r in db.tables["crex_players"]}["I02000"]["cricsheet_id"] == "4ae1755b"
+
+
+def test_an_unreadable_id_map_is_written_whole():
+    rows = [{"crex_id": "A", "name": "a", "cricsheet_id": None}]
+
+    def down(method, url, key, data=None, headers=None, timeout=60):
+        raise s.urllib.error.URLError("unreachable")
+
+    assert s.changed_rows(BASE, "service-key", "crex_players", rows, down) == rows
+
+
+def test_a_compressed_answer_is_read(monkeypatch):
+    class R:
+        status, headers = 200, {"Content-Type": "application/json", "Content-Encoding": "gzip"}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return s.gzip.compress(b'[{"crex_id": "A"}]')
+
+    seen = {}
+    monkeypatch.setattr(s.urllib.request, "urlopen", lambda req, timeout=60: seen.update(dict(req.header_items())) or R())
+    assert s._req("GET", BASE + "/rest/v1/crex_players", "sb_secret_abc")[2] == b'[{"crex_id": "A"}]'
+    assert seen["Accept-encoding"] == "gzip"
