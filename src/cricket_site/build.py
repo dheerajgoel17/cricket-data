@@ -28,7 +28,17 @@ from . import identity, profiles, testend
 from .crex_assets import display_name as ca_display_name
 from .crex_assets import league_key
 from .crex_doc import balls_doc
-from .parse import FORMAT_NAMES, FORMATS, INN_STATS, KINDS, pack_inn, parse_match, qualifies, squad_quality
+from .parse import (
+    FORMAT_NAMES,
+    FORMATS,
+    INN_LEN,
+    INN_STATS,
+    KINDS,
+    pack_inn,
+    parse_match,
+    qualifies,
+    squad_quality,
+)
 from .sides import SAME_SIDE, find_scheduled, one_team, same_pair, youth_sides
 
 NSHARD = 64
@@ -1140,7 +1150,91 @@ def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
             "summary": summary, "teams": scores, "card": innings}
 
 
-def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: datetime | None = None) -> list[dict]:
+
+def _verified_base_finals(data_dir: Path, zpath: Path | None) -> dict:
+    """Only explicitly checked cross-source links; never infer a match by date and teams."""
+    path = data_dir / "mappings" / "fixture_base_scorecards.csv"
+    if zpath is None or not path.is_file():
+        return {}
+    with path.open(encoding="utf-8", newline="") as fh:
+        pairs = [(r["schedule_match_id"], r["base_match_id"]) for r in csv.DictReader(fh)]
+    schedules = Counter(a for a, _ in pairs)
+    bases = Counter(b for _, b in pairs)
+    out = {}
+    with zipfile.ZipFile(zpath) as archive:
+        for a, b in pairs:
+            if schedules[a] != 1 or bases[b] != 1 or not re.fullmatch(r"\d+", b):
+                continue
+            try:
+                doc = json.loads(archive.read(b + ".json"))
+                if not isinstance(doc, dict):
+                    continue
+                parsed = parse_match(b, doc)
+            except (KeyError, TypeError, ValueError, zipfile.BadZipFile):
+                continue
+            if parsed:
+                out[a] = (parsed, doc.get("info", {}))
+    return out
+
+
+def _completed_base_card(row: dict, entry: tuple) -> dict | None:
+    m, info = entry
+    if (row["status"] != "Completed" or row["format"] not in ("T20", "ODI", "T10")
+            or row["format"] != FORMAT_NAMES[m["fmt"]] or m["date"] != row["start_utc"][:10]
+            or info.get("gender") != row["gender"] or m["bpo"] != 6):
+        return None
+    a, b = row["team_a"], row["team_b"]
+    sides = {_side(a): a, _side(b): b}
+    venue = _norm_team(row.get("venue") or "")
+    base_venue = _norm_team(m["venue"])
+    ar = m["innings"]
+    limit = INN_LEN[m["fmt"]] * 6
+    if (not base_venue or not venue.startswith(base_venue) or len(sides) != 2
+            or {_side(t) for t in m["teams"]} != set(sides)
+            or len(ar) != 2 or {_side(i["team"]) for i in ar} != set(sides)
+            or any(not 0 < i["balls"] <= limit or not 0 <= i["wkts"] <= 10 for i in ar)
+            or (ar[0]["balls"] != limit and ar[0]["wkts"] != 10)):
+        return None
+    outcome = info.get("outcome") or {}
+    margin = outcome.get("by") or {}
+    winner = sides.get(_side(m["winner"]))
+    if not winner or len(margin) != 1 or m["dls"]:
+        return None
+    metric, number = next(iter(margin.items()))
+    if metric not in ("runs", "wickets") or type(number) is not int or number < 1:
+        return None
+    winning_innings = next(i for i in ar if _side(i["team"]) == _side(winner))
+    losing_innings = next(i for i in ar if i is not winning_innings)
+    # A qualified, complete finish must support the source's declared result.
+    if (winning_innings["runs"] <= losing_innings["runs"]
+            or (metric == "runs" and (winning_innings is not ar[0] or winning_innings["runs"] - losing_innings["runs"] != number
+                                     or (ar[1]["balls"] != limit and ar[1]["wkts"] != 10)))
+            or (metric == "wickets" and (winning_innings is not ar[1] or 10 - winning_innings["wkts"] != number))):
+        return None
+    schedule_result = row.get("result", "").strip()
+    if schedule_result and not re.search(rf"\bwon by {number} {metric.rstrip('s')}s?$", schedule_result, re.I):
+        return None
+    people = {pid: name for name, pid in (info.get("registry") or {}).get("people", {}).items()}
+    innings, scores = [], []
+    for i in ar:
+        team, opp = sides[_side(i["team"])], sides[_side(i["opp"])]
+        overs = i["balls"] // 6 + i["balls"] % 6 / 10
+        batting = [{"name": people[pid], "team": team, "runs": v["r"], "balls": v["b"],
+                    "fours": v["f"], "sixes": v["s"], "sr": 100 * v["r"] / v["b"] if v["b"] else None}
+                   for pid, v in i["bat"].items() if pid in people]
+        bowling = [{"name": people[pid], "team": opp, "overs": v["bb"] // 6 + v["bb"] % 6 / 10,
+                    "conceded": v["rc"], "wickets": v["w"], "econ": 6 * v["rc"] / v["bb"] if v["bb"] else None}
+                   for pid, v in i["bowl"].items() if pid in people]
+        innings.append({"n": i["no"], "team": team, "runs": i["runs"], "wkts": i["wkts"],
+                        "overs": overs, "batters": batting, "bowlers": bowling, "xi": []})
+        scores.append({"name": team, "runs": i["runs"], "wkts": i["wkts"], "overs": overs,
+                       "display": f"{i['runs']}/{i['wkts']}"})
+    return {"status": "final", "archivedSummary": True, "archiveSource": "cricsheet",
+            "start": row["start_utc"], "fmt": row["format"], "teams": scores, "card": innings,
+            "summary": f"{winner} won by {number} {metric.rstrip('s') if number == 1 else metric}"}
+
+
+def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: datetime | None = None, *, base_zip: Path | None = None) -> list[dict]:
     """Fixtures and start times come from Source A's schedule only (data/fixtures/upcoming.csv).
 
     The bookmaker feed is for odds: books serve different regions, so its start times and team labels are not trustworthy as a
@@ -1149,6 +1243,7 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
     schedule's own row replaces that as soon as it appears."""
     rows = []
     p = data_dir / "fixtures" / "upcoming.csv"
+    base_finals = _verified_base_finals(data_dir, base_zip)
     if p.exists():
         with p.open(encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh):
@@ -1156,6 +1251,8 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
                              "b": r["team_b"], "venue": r.get("venue", ""), "series": r.get("series", ""),
                              "status": r.get("status", ""), "result": r.get("result", ""), "source": "src"})
                 card = _completed_fixture_card(data_dir, r)
+                if not card and (entry := base_finals.get(r["match_id"])):
+                    card = _completed_base_card(r, entry)
                 if card:
                     rows[-1]["archivedFinal"] = card
                     rows[-1]["result"] = card["summary"]
@@ -1272,7 +1369,7 @@ def build(zpath: Path, data_dir: Path, out: Path, vb_dir: Path | None = None, wo
         (out / "identity_review.json").write_text(json.dumps(review, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")  # for the job summary; not deployed
     else:
         (out / "identity_review.json").unlink(missing_ok=True)
-    fx = build_fixtures(data_dir, vb_dir, A["team_ix"])
+    fx = build_fixtures(data_dir, vb_dir, A["team_ix"], base_zip=zpath)
     (out / "fixtures.json").write_text(json.dumps(fx, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     build_sitemap(out, A, names, site_url, fx)
     if photos:

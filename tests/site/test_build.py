@@ -889,3 +889,58 @@ def test_archived_card_accepts_only_unique_stable_source_code_and_verified_resul
         assert B._completed_fixture_card(tmp_path, {**row, **wrong}) is None
     (p / "crex-other-AB12.json").write_text("{}")
     assert B._completed_fixture_card(tmp_path, row) is None
+
+
+def test_completed_fixture_uses_explicit_base_id_only(tmp_path):
+    import zipfile
+
+    fixtures = tmp_path / "fixtures"
+    fixtures.mkdir()
+    (fixtures / "upcoming.csv").write_text(
+        "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+        "2026-12-10T10:00Z,bad-venue,S,T20,male,Alpha,Beta,Other,Completed,,Alpha won by 120 runs\n"
+        "2026-12-10T12:00Z,exact,S,T20,male,Alpha,Beta,Venue City,Completed,,Alpha won by 120 runs\n"
+        "2026-12-11T12:00Z,rematch,S,T20,male,Alpha,Beta,Venue City,Completed,,Alpha won by 120 runs\n"
+    )
+    mapping = tmp_path / "mappings"
+    mapping.mkdir()
+    links = mapping / "fixture_base_scorecards.csv"
+    links.write_text("schedule_match_id,base_match_id\nexact,10\n")
+    def overs(bat, bowler, runs):
+        return [{"over": n, "deliveries": [
+            {"batter": bat, "non_striker": "Other", "bowler": bowler, "runs": {"total": runs, "batter": runs}}
+            for _ in range(6)]} for n in range(20)]
+    doc = {"info": {"match_type": "T20", "gender": "male", "dates": ["2026-12-10"],
+                    "teams": ["Alpha", "Beta"], "venue": "Venue", "overs": 20,
+                    "outcome": {"winner": "Alpha", "by": {"runs": 120}},
+                    "registry": {"people": {"A": "a1", "B": "b1", "Other": "o1"}}},
+           "innings": [{"team": "Alpha", "overs": overs("A", "B", 1)},
+                       {"team": "Beta", "overs": overs("B", "A", 0)}]}
+    z = tmp_path / "base.zip"
+    with zipfile.ZipFile(z, "w") as archive:
+        archive.writestr("10.json", json.dumps(doc))
+    # The historically public route may de-dupe same-day duplicates. Validate
+    # the source-id matcher directly as well as its normal fixture builder.
+    source = B._verified_base_finals(tmp_path, z)
+    assert set(source) == {"exact"}
+    row = {"match_id": "exact", "start_utc": "2026-12-10T12:00Z", "format": "T20", "gender": "male",
+           "status": "Completed", "team_a": "Alpha", "team_b": "Beta", "venue": "Venue City", "result": ""}
+    assert B._completed_base_card({**row, "venue": "Other"}, source["exact"]) is None
+    assert B._completed_base_card({**row, "start_utc": "2026-12-11T12:00Z"}, source["exact"]) is None
+    assert B._completed_base_card({**row, "gender": "female"}, source["exact"]) is None
+    assert B._completed_base_card({**row, "result": "Alpha won by 119 runs"}, source["exact"]) is None
+    card = B._completed_base_card(row, source["exact"])
+    assert card["summary"] == "Alpha won by 120 runs" and card["archiveSource"] == "cricsheet"
+    assert [t["display"] for t in card["teams"]] == ["120/0", "0/0"]
+    assert card["card"][0]["batters"][0]["name"] == "A"
+    assert all(not i["xi"] for i in card["card"])
+
+    p = fixtures / "upcoming.csv"
+    p.write_text("\n".join(line for line in p.read_text().splitlines() if "bad-venue" not in line) + "\n")
+    before = B.build_fixtures(tmp_path, None, {})
+    after = B.build_fixtures(tmp_path, None, {}, base_zip=z)
+    assert all("archivedFinal" not in r for r in before)
+    assert after[0]["archivedFinal"] == card
+    assert "archivedFinal" not in after[1]
+    links.write_text(links.read_text() + "rematch,10\n")
+    assert B._verified_base_finals(tmp_path, z) == {}
