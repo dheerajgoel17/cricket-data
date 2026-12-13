@@ -50,14 +50,47 @@ def test_complete_tape_counts_overs_not_boundary_hits():
              "innings": [{"team": team, "runs": 150, "balls": 120} for team in ("A", "B")]}
     assert tips_settle._boundary_free_overs(doc, score) == 10
     assert tips_settle._match_total({**score, "boundary_free_overs": 10}, "boundary_free_overs", 11.5) == (10, False)
-    assert tips_settle._match_total({**score, "dls": True}, "boundary_free_overs", 11.5) == (None, False)
-    assert tips_settle._match_total({**score, "overs": 18}, "boundary_free_overs", 11.5) == (None, False)
+    assert tips_settle._match_total({**score, "dls": True}, "boundary_free_overs", 11.5) == (None, True)
+    assert tips_settle._match_total({**score, "overs": 18}, "boundary_free_overs", 11.5) == (None, True)
     partial = copy.deepcopy(doc)
     partial["innings"][0]["overs"][-1]["deliveries"].pop()
     assert tips_settle._boundary_free_overs(partial, score) is None
     unclear = copy.deepcopy(doc)
     unclear["innings"][0]["overs"][-1]["deliveries"][0]["runs"]["extras"] = 4
     assert tips_settle._boundary_free_overs(unclear, score) is None
+    b = doc["innings"][0]["overs"][0]["deliveries"][2]
+    b["runs"] = {"batter": 0, "extras": 5, "total": 5}
+    b["extras"] = {"wides": 5}
+    doc["innings"][0]["overs"][0]["deliveries"].append({"runs": {"batter": 0, "total": 0}})
+    score["innings"][0]["runs"] += 5
+    assert tips_settle._boundary_free_overs(doc, score) == 10
+
+
+def test_boundary_free_normal_chase_and_revised_playing_conditions():
+    def over(n, runs):
+        return {"over": n, "deliveries": [{"runs": {"batter": x, "total": x}} for x in runs]}
+
+    a = [over(n, [6, 4, 0, 0, 0, 0]) for n in range(20)]
+    b = [over(n, [6, 6, 0, 0, 0, 0]) for n in range(17)] + [over(17, [4, 0, 0])]
+    b[3] = over(3, [1, 0, 0, 0, 0, 0])
+    doc = {"innings": [{"team": "A", "overs": a}, {"team": "B", "overs": b}]}
+    score = {"bpo": 6, "fmt": 0, "res": 0, "overs": 20, "winner": "B",
+             "innings": [{"team": "A", "runs": 200, "balls": 120, "wkts": 6},
+                         {"team": "B", "runs": 197, "balls": 105, "wkts": 6}]}
+    assert tips_settle._boundary_free_overs(doc, score) == 1
+    score["boundary_free_overs"] = 1
+    assert tips_settle._match_total(score, "boundary_free_overs", 11.5) == (None, False)
+    doc["innings"][0]["overs"][0] = over(0, [6, 0, 0, 0, 0, 0])
+    score["innings"][0]["runs"] = 196
+    assert tips_settle._boundary_free_overs(doc, score) == 1
+    assert tips_settle._match_total(score, "boundary_free_overs", 11.5) == (1, False)
+    assert tips_settle._match_total({**score, "dls": True}, "boundary_free_overs", 11.5) == (None, True)
+    assert tips_settle._match_total({**score, "overs": 18}, "boundary_free_overs", 11.5) == (None, True)
+    assert tips_settle._match_total({**score, "res": 2}, "boundary_free_overs", 11.5) == (None, False)
+    b[-1] = over(17, [2, 1, 1])
+    assert tips_settle._boundary_free_overs(doc, score) == 2  # a played partial over counts too
+    b[-1] = over(17, [4, 0])
+    assert tips_settle._boundary_free_overs(doc, score) is None  # missing ball
 
 
 def test_linked_receipt_must_match_the_fixture_innings_and_action():

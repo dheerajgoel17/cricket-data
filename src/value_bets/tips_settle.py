@@ -522,12 +522,22 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
     if stat == "first_innings_runs":
         return (None, True) if m.get("dls") else (innings[0]["runs"], False)
     if stat == "boundary_free_overs":
-        # Do not guess whether the book counts partial overs, short games,
-        # super overs or extras crossing the rope. Only a full-length match is eligible.
         expected = INN_LEN.get(m["fmt"])
-        if (not expected or m.get("res") not in (0, 1) or m.get("dls") or (m.get("overs") or expected) != expected or len(innings) != 2
-                or any(i["balls"] != expected * m["bpo"] for i in innings)):
+        if not expected or m["fmt"] in MULTI_DAY_FMTS or m.get("res") not in (0, 1) or len(innings) != 2:
             return None, False
+        if m.get("dls") or 0 < (m.get("overs") or 0) < expected:
+            return None, True  # an explicit revised allocation, not fewer balls bowled
+        if (m.get("overs") or expected) != expected:
+            return None, False
+        limit = expected * m["bpo"]
+        for n, inn in enumerate(innings):
+            # A normal all-out or a winning chase can finish before the allotted overs.
+            won_chase = (n == 1 and m.get("res") == 0 and m.get("winner") == inn["team"]
+                         and inn["runs"] > innings[0]["runs"])
+            if not 0 < inn["balls"] <= limit or (
+                inn["balls"] < limit and (inn.get("wkts") or 0) < 10 and not won_chase
+            ):
+                return None, False
         return m.get("boundary_free_overs"), False
     if not qualifies(m):
         return None, True
@@ -703,21 +713,27 @@ def _boundary_free_overs(doc: dict, score: dict) -> int | None:
     count = 0
     for inn, official in zip(innings, score["innings"], strict=True):
         overs = inn.get("overs") or []
-        if inn.get("team") != official["team"] or len(overs) * bpo != official["balls"]:
+        complete, partial = divmod(official["balls"], bpo)
+        if inn.get("team") != official["team"] or len(overs) != complete + bool(partial):
             return None
         if [o.get("over") for o in overs] != list(range(len(overs))):
             return None
         observed_runs = 0
-        for over in overs:
+        for n, over in enumerate(overs):
             balls = over.get("deliveries") or []
-            if sum(not ({"wides", "noballs"} & (b.get("extras") or {}).keys()) for b in balls) != bpo:
-                return None
-            # A scorecard alone doesn't say whether four extras/overthrows
-            # reached the rope. Don't settle when this distinction can matter.
-            if any((b["runs"].get("extras", 0) >= 4 or b["runs"].get("batter", 0) > 6) for b in balls):
+            need = partial if n == complete else bpo
+            if sum(not ({"wides", "noballs"} & (b.get("extras") or {}).keys()) for b in balls) != need:
                 return None
             observed_runs += sum(b["runs"]["total"] for b in balls)
-            count += not any(b["runs"]["batter"] in (4, 6) and not b["runs"].get("non_boundary") for b in balls)
+            has_boundary = any(b["runs"]["batter"] in (4, 6) and not b["runs"].get("non_boundary") for b in balls)
+            # A scorecard may not say whether extras/overthrows reached the rope.
+            # It cannot change the count if this over already has a bat boundary.
+            if not has_boundary and any(
+                b["runs"].get("extras", 0) >= 4 or b["runs"].get("batter", 0) > 6 for b in balls
+            ):
+                return None
+            # Count the final partial over as played; never add unbowled overs.
+            count += not has_boundary
         if observed_runs != official["runs"]:
             return None
     return count
