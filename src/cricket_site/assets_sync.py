@@ -11,6 +11,7 @@ Everything is best effort: a Source A or network error skips that image, a bad k
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -29,12 +30,15 @@ MAX_BYTES = 200_000
 
 
 def _req(method: str, url: str, key: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 60):
-    h = {"apikey": key, "User-Agent": API_UA, **(headers or {})}
+    h = {"apikey": key, "User-Agent": API_UA, **({"Accept-Encoding": "gzip"} if method == "GET" else {}), **(headers or {})}  # whole tables are read: compressed
     if not key.startswith("sb_"):  # new-style secret keys (sb_secret_...) go only in `apikey`; legacy service_role JWTs also go in Authorization
         h["Authorization"] = f"Bearer {key}"
     r = urllib.request.Request(url, data=data, method=method, headers=h)
     with urllib.request.urlopen(r, timeout=timeout) as resp:
-        return resp.status, resp.headers.get("Content-Type", ""), resp.read()
+        body = resp.read()
+        if resp.headers.get("Content-Encoding") == "gzip":
+            body = gzip.decompress(body)
+        return resp.status, resp.headers.get("Content-Type", ""), body
 
 
 def describe_key(key: str) -> str:
@@ -153,6 +157,28 @@ def upsert(base: str, key: str, table: str, rows: list[dict], http=_req) -> None
              {"Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal"})
 
 
+def changed_rows(base: str, key: str, table: str, rows: list[dict], http=_req) -> list[dict]:
+    """The rows of an id map (`crex_players` / `crex_teams`) that are new or differ from what the table holds. Writing an identical row still stores and logs a new copy
+    of it, and every build rewrote all 16,000 players: about half of everything the database logged. When the table cannot be read, every row is returned."""
+    if not rows:
+        return []
+    cols = ",".join(rows[0])
+    held: dict[str, dict] = {}
+    start = 0
+    try:
+        while True:
+            _, _, body = http("GET", f"{base}/rest/v1/{table}?select={cols}&order=crex_id&limit=1000&offset={start}", key)
+            page = json.loads(body)
+            held.update({r["crex_id"]: r for r in page})
+            if len(page) < 1000:
+                break
+            start += 1000
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        print(f"assets_sync: could not read {table} ({exc}); writing every row", file=sys.stderr)
+        return rows
+    return [r for cid, r in {r["crex_id"]: r for r in rows}.items() if held.get(cid) != r]
+
+
 def refresh_stock(base: str, key: str, refs: list[str], http=_req, fetch=None) -> int:
     """Replace checked stock copies only when the source now serves a different image."""
     stock = placeholder_images(base, key, http)
@@ -219,8 +245,12 @@ def sync(photos_path: str, index_path: str | None, base: str, key: str, limit: i
         upsert(base, key, "assets", pending_rows, http)
     if index_path and os.path.exists(index_path):
         idx = json.load(open(index_path, encoding="utf-8"))
-        upsert(base, key, "crex_players", [{"crex_id": c, "name": n, "cricsheet_id": p or None} for c, n, p in idx.get("players", [])], http)
-        upsert(base, key, "crex_teams", [{"crex_id": c, "name": n, "folded_name": f} for c, n, f in idx.get("teams", [])], http)
+        maps = {"crex_players": [{"crex_id": c, "name": n, "cricsheet_id": p or None} for c, n, p in idx.get("players", [])],
+                "crex_teams": [{"crex_id": c, "name": n, "folded_name": f} for c, n, f in idx.get("teams", [])]}
+        for table, rows in maps.items():
+            changed = changed_rows(base, key, table, rows, http)
+            upsert(base, key, table, changed, http)
+            stats[f"{table}_written"] = len(changed)
     if stock:
         ph["p"] = {pid: ref for pid, ref in ph.get("p", {}).items() if not (ref.startswith("c:") and ref[2:] in stock)}
     ph["base"] = f"{base}/storage/v1/object/public/avatars"
