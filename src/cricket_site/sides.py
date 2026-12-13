@@ -423,6 +423,16 @@ def _tokens(name: str | None, common: frozenset = frozenset()) -> set:
     return {w for w in re.findall(r"[a-z0-9]+", str(name or "").lower()) if len(w) >= 3 and w not in _GENERIC and w not in common}
 
 
+_COUNTRY = frozenset({"australia", "england", "india", "ireland", "wales"})
+_COMPASS = frozenset({"new", "north", "northern", "south", "southern", "east", "eastern", "west", "western", "central"})
+
+
+def _region_of_a_country(x: str, y: str) -> bool:
+    """"South Australia" is not "Australia", nor "New South Wales" "Wales": a state carrying its country's name is another side."""
+    short, long = sorted((set(re.findall(r"[a-z]+", x.lower())), set(re.findall(r"[a-z]+", y.lower()))), key=len)
+    return len(short) == 1 and short <= _COUNTRY and short < long and long - short <= _COMPASS
+
+
 def compatible_sides(x: str | None, y: str | None) -> bool:
     """Hard scope exclusions before using a weak name match."""
     ax, ay = _raw_key(x), _raw_key(y)
@@ -434,6 +444,8 @@ def compatible_sides(x: str | None, y: str | None) -> bool:
     if ax != ay and ({ax, ay} & UNSCOPED_GEOGRAPHY):
         return False
     bx, by = (WOMEN.sub(" ", str(n or "")).strip() for n in (x, y))
+    if _region_of_a_country(bx, by):
+        return False
     tx, ty = _tokens(bx), _tokens(by)
     if kx != ky and tx != ty and (tx & ty & UNSCOPED_GEOGRAPHY):
         return False
