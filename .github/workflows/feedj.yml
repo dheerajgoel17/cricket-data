@@ -35,6 +35,7 @@ jobs:
       - name: Install
         run: pip install -e ".[value-bets]"
       - name: Listing, plain and Chrome TLS
+        shell: bash
         run: |
           python - <<'PY' | tee "$GITHUB_STEP_SUMMARY"
           import os, urllib.request, urllib.error
@@ -52,6 +53,7 @@ jobs:
           print("curl_cffi", r.status_code, len(r.content), r.text[:120].replace(os.environ["FEEDJ_ORIGIN"], "<origin>") if r.status_code >= 400 else "")
           PY
       - name: Through the relay
+        shell: bash
         env:
           GITHUB_ACTIONS: "true"
         run: |
@@ -77,6 +79,7 @@ jobs:
               print("relay HTTP", e.code, e.headers.get("server"), e.headers.get("x-relay-colo"), e.read()[:160].decode("utf-8", "replace").replace(origin, "<origin>"))
           PY
       - name: Feed J run (relay when set)
+        shell: bash
         env:
           GITHUB_ACTIONS: "true"
         run: python -m value_bets.adapters.feedj | tee -a "$GITHUB_STEP_SUMMARY"

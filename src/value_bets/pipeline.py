@@ -10,6 +10,7 @@ import time
 import traceback
 from collections import defaultdict
 
+from cricket_data import quarantine
 from cricket_site import testend
 from cricket_site.sides import (
     hallyburton_history_sides,
@@ -372,34 +373,70 @@ def detect_fmt(texts, has_draw, fixture_fmt, last_meeting_fmt):
     return None, "unknown"
 
 
+def _offer(r):
+    return r["source"].split(":")[0], r["event_id"]
+
+
+def flag_broken_sources(status, offered, kept):
+    """Mark a source as failing when much of what it listed had to be set aside: isolated bad listings are a warning,
+    a source that changed shape must show on the source-status page."""
+    left = {_offer(r) for r in kept}
+    for name, offers in offered.items():
+        lost = len(offers - left)
+        if lost > max(quarantine.MAX_BAD, len(offers) * quarantine.MAX_SHARE):
+            status[name] = {**status.get(name, {}), "status": "error", "reason": f"{lost} of {len(offers)} offers unusable"}
+            log(f"source {name}: {status[name]['reason']}")
+
+
+def _offer_event(r, tres):
+    """One source's offer as an event, and the side names it could not match. Raises when the offer cannot be placed."""
+    comp = r.get("competition")
+    a, b = r["team_a"] or "", r["team_b"] or ""
+    context = verified_event_context(a, b, comp, r.get("start_utc"), r.get("gender_hint"))
+    if context:
+        a, b, comp = context
+    g = match_gender(a, b, comp, r.get("gender_hint"))
+    a, b = youth_sides(a, b, comp)
+    a, b = scoped_sides(a, b, comp, g, r.get("start_utc"))
+    a, b = hallyburton_history_sides(a, b, comp, g)
+    ca = tres.resolve(a, g) if a else None
+    cb = tres.resolve(b, g) if b else None
+    if context:
+        ca, cb = ca or a, cb or b
+    ta = ca or norm_team(a)[0]
+    tb = cb or norm_team(b)[0]
+    if not ta or not tb:
+        raise ValueError(f"a side is missing: {r['team_a']!r} v {r['team_b']!r}")
+    if ta == tb:
+        raise ValueError(f"both sides read as {ta!r}: {r['team_a']!r} v {r['team_b']!r}")
+    missed = [f"{raw} ({g})" for raw, c in ((r["team_a"], ca), (r["team_b"], cb)) if raw and not c]
+    event = {"gender": g, "teams": frozenset((ta, tb)), "canon": (ca, cb), "start": parse_ts(r["start_utc"]),
+             "raw": (r["team_a"], r["team_b"]), "verified_source_context": bool(context), "texts": {comp} if context else set()}
+    return event, missed
+
+
 def resolve_events(rows, H, tres):
-    """Assign event_key, canonical teams, gender to each row; cluster same match across sources."""
-    events = {}
+    """Assign event_key, canonical teams, gender to each row; cluster same match across sources.
+
+    An offer that cannot be placed (a side missing, both sides reading as one team, an unreadable start) is
+    reported and its rows are taken out of ``rows`` (in place), so one source's bad listing costs only itself."""
+    events, bad = {}, set()
     unmatched = set()
     for r in rows:
-        k = (r["source"].split(":")[0], r["event_id"])
-        if k in events:
+        k = _offer(r)
+        if k in events or k in bad:
             continue
-        comp = r.get("competition")
-        a, b = r["team_a"] or "", r["team_b"] or ""
-        context = verified_event_context(a, b, comp, r.get("start_utc"), r.get("gender_hint"))
-        if context:
-            a, b, comp = context
-        g = match_gender(a, b, comp, r.get("gender_hint"))
-        a, b = youth_sides(a, b, comp)
-        a, b = scoped_sides(a, b, comp, g, r.get("start_utc"))
-        a, b = hallyburton_history_sides(a, b, comp, g)
-        ca = tres.resolve(a, g) if a else None
-        cb = tres.resolve(b, g) if b else None
-        if context:
-            ca, cb = ca or a, cb or b
-        for raw, c in ((r["team_a"], ca), (r["team_b"], cb)):
-            if raw and not c:
-                unmatched.add(f"{raw} ({g})")
-        ta = ca or norm_team(a)[0]
-        tb = cb or norm_team(b)[0]
-        events[k] = {"gender": g, "teams": frozenset((ta, tb)), "canon": (ca, cb), "start": parse_ts(r["start_utc"]),
-                     "raw": (r["team_a"], r["team_b"]), "verified_source_context": bool(context), "texts": {comp} if context else set()}
+        try:
+            events[k], missed = _offer_event(r, tres)
+        except (ValueError, TypeError, KeyError, AttributeError) as e:
+            bad.add(k)
+            quarantine.add("odds offer", f"{k[0]}:{k[1]}", e)
+            continue
+        unmatched.update(missed)
+    if len(bad) > max(quarantine.MAX_BAD, len(events)):  # more broken than whole: a fault here or in every source, not bad listings
+        quarantine.check("odds offer", len(bad), len(bad) + len(events))
+    if bad:
+        rows[:] = [r for r in rows if _offer(r) not in bad]
     # cluster
     clusters = []
     for k, e in events.items():
@@ -418,9 +455,9 @@ def resolve_events(rows, H, tres):
         for m in c["members"]:
             keymap[m] = c
     for r in rows:
-        c = keymap[(r["source"].split(":")[0], r["event_id"])]
+        c = keymap[_offer(r)]
         r["event_key"] = c["key"]
-        e = events[(r["source"].split(":")[0], r["event_id"])]
+        e = events[_offer(r)]
         r["canon_a"], r["canon_b"] = e["canon"]
         r["gender"] = c["gender"]
         c["texts"].update([r.get("competition") or "", r.get("match") or "", r.get("market_raw") or ""])
@@ -481,7 +518,11 @@ def run():
     snap = store.save_snapshot(rows, raws, stamp) if rows else None
 
     tres = TeamResolver(H.teams_by_gender())
+    offered = defaultdict(set)
+    for r in rows:
+        offered[_offer(r)[0]].add(_offer(r))
     clusters, unmatched_teams = resolve_events(rows, H, tres)
+    flag_broken_sources(src_status, offered, rows)
     fixtures = load_fixtures()
     pres = PlayerResolver(H.rosters)
     womens_pres = PlayerResolver(H.rosters_for_gender("female"))
@@ -1097,6 +1138,7 @@ def render_md(res, alerts):
 
 
 def main():
+    """Exit 1 on failure, after writing what went wrong: a crashed run must not look like a good one."""
     try:
         run()
     except Exception:
@@ -1108,6 +1150,7 @@ def main():
                 {"generated_at_utc": iso(now_utc()), "error": tb[-2000:], "log": LOG}, indent=1))
         except Exception:
             pass
+        return 1
     return 0
 
 

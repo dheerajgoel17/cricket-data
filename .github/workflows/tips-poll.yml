@@ -81,7 +81,7 @@ jobs:
       TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
       TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      SUPABASE_SERVICE_KEY: ${{ github.event_name != 'pull_request' && secrets.SUPABASE_SERVICE_KEY || '' }}  # a pull request never writes the database
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -144,6 +144,7 @@ jobs:
           # A Daily match import can advance independently of the first Tips run of the day.
           key: tips-base-v2-${{ steps.day.outputs.date }}-${{ hashFiles('data/matches/*.csv.gz') }}
       - name: Fetch Base archive
+        id: base_archive
         if: ${{ steps.day.outputs.date != '' && env.BASE_DATA_URL != '' }}
         run: |
           if [ ! -f .tipscache/all_json.zip ]; then
@@ -151,6 +152,7 @@ jobs:
           fi
         continue-on-error: true
       - name: Check recent Base delivery coverage
+        id: base_coverage
         if: ${{ steps.day.outputs.date != '' }}
         run: python scripts/check_tips_base_coverage.py .tipscache/all_json.zip
         continue-on-error: true
@@ -175,7 +177,7 @@ jobs:
           python scripts/download_base_archive.py .tipscache/all_json.zip 2>/dev/null || true
           python -m value_bets.tips_settle --zip .tipscache/all_json.zip --explain $EXPLAIN
       - name: Settle tips
-        if: ${{ steps.loop.outcome == 'skipped' && inputs.explain_matches == '' && steps.day.outputs.date != '' }}
+        if: ${{ github.event_name != 'pull_request' && steps.loop.outcome == 'skipped' && inputs.explain_matches == '' && steps.day.outputs.date != '' }}
         run: |
           if [ -f .tipscache/all_json.zip ]; then
             python -m value_bets.tips_settle --zip .tipscache/all_json.zip
@@ -189,4 +191,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add value_bets/out/tips_poll_state.json || true
           git diff --cached --quiet || git commit -m "chore(tips): advance tipster poll cursors"
-          git push || true
+          git push || echo "::warning::poll cursors not pushed; the next run resumes from the last pushed ones"
+      - name: Fail the run if a step failed
+        if: always()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 scripts/report_failed_steps.py --warn-only

@@ -75,8 +75,8 @@ jobs:
       - name: Install
         run: pip install -e . "curl_cffi>=0.17" "websocket-client>=1.8"
       - name: The other books' live lines
-        continue-on-error: true
-        run: python scripts/inplay_extra.py data/fixtures/upcoming.csv > "$RUNNER_TEMP/inplay-extra.json"
+        # a warning, not a failure: this runs every minute and the price feed's lines are still published
+        run: python scripts/inplay_extra.py data/fixtures/upcoming.csv > "$RUNNER_TEMP/inplay-extra.json" || echo "::warning title=In-play books failed::their lines are missing from this snapshot"
       - name: Snapshot
         env:
           INPLAY_EXTRA_FILE: ${{ runner.temp }}/inplay-extra.json

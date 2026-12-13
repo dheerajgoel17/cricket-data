@@ -103,17 +103,20 @@ jobs:
             --cli-exit "${CLI_EXIT:-125}" --tee-exit "${TEE_EXIT:-125}" --batch-size "${BATCH_SIZE:-0}" \
             --health "$HEALTH" --output "$GITHUB_OUTPUT" --summary "$GITHUB_STEP_SUMMARY"
       - name: Refresh upcoming fixtures (Source A's own schedule page, one request)
+        id: fixtures
         if: github.event.schedule != '17 3 * * *'
         continue-on-error: true
         run: cricket-data fixtures
 
       - name: Add stated innings totals to saved matches (a few per run, all formats)
+        id: refresh_innings
         # not on the daily backfill run (about 23 minutes already: the job has 30) nor on a manual run with a backfill batch
         if: github.event.schedule != '17 3 * * *' && (github.event.inputs.backfill_batch_size || '0') == '0'
         continue-on-error: true
         run: cricket-data refresh-innings --limit 20 --max-minutes 8
 
       - name: Check saved matches against the source (once a day, 60 scorecards)
+        id: verify_players
         if: github.event.schedule != '17 3 * * *' && (github.event.inputs.backfill_batch_size || '0') == '0'
         continue-on-error: true
         timeout-minutes: 8
@@ -262,6 +265,12 @@ jobs:
         run: |
           echo "::error title=Scraper run failed::$FAILURE_REASON"
           exit 1
+
+      - name: Fail the run if a step failed
+        if: always()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 scripts/report_failed_steps.py --optional health,scrape
 
       - name: Open an issue if scraper infrastructure failed
         if: failure() && steps.check_failures.outputs.has_failures != 'true'

@@ -637,7 +637,7 @@ def main(argv: list[str] | None = None) -> int:
         if a.upsert_fancy is None and a.backfill_history is None and not a.settle and not a.summary:
             ap.print_help()
             return 2
-    except Exception as exc:  # noqa: BLE001 — best effort: InvalidURL / HTTP / JSON must not sink the job
+    except Exception as exc:  # noqa: BLE001 — InvalidURL / HTTP / JSON: said out loud; the workflow carries on and fails the run at its end
         detail = ""
         if isinstance(exc, urllib.error.HTTPError):
             try:
@@ -645,7 +645,7 @@ def main(argv: list[str] | None = None) -> int:
             except OSError:
                 pass
         print(f"ledger failed: {exc}{detail}", file=sys.stderr)
-        return 0
+        return 1
     return 0
 
 
