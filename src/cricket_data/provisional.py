@@ -19,9 +19,11 @@ from __future__ import annotations
 import csv
 import json
 import re
+from dataclasses import fields
 from datetime import date, timedelta
 from pathlib import Path
 
+from . import quarantine
 from .models import MatchRecord, MatchStatus, PlayerPerf
 from .store import Store
 
@@ -67,21 +69,65 @@ def write_provisional(store: Store, rec: MatchRecord) -> Path:
     return path
 
 
-def load_provisional(store: Store) -> list[tuple[Path, MatchRecord]]:
-    out = []
-    for p in sorted(_dir(store).glob("*.json")):
-        d = json.loads(p.read_text(encoding="utf-8"))
-        # Audit and ID-repair metadata belong to the saved document, not the score records.
-        players = [PlayerPerf(**{k: (int(v) if k in _INTS and v != "" else v)
-                                 for k, v in pl.items() if k not in {"points", "split_from"}})
-                   for pl in d.pop("players", [])]
-        d.pop("checked", None)
-        out.append((p, MatchRecord(**d, players=players)))
+_INTS = {"runs", "balls", "fours", "sixes", "wickets", "balls_bowled", "runs_conceded",
+         "catches", "stumpings", "run_outs"}
+_PLAYER_KEYS = {f.name for f in fields(PlayerPerf)}
+_MATCH_KEYS = {f.name for f in fields(MatchRecord)} - {"players"}
+
+
+def _check_doc(doc) -> dict:
+    """What every reader of a saved match relies on; raises when one of them would fail on this document.
+    Absent fields are allowed here (each reader copes, or leaves the match out); a wrong value is not."""
+    if not isinstance(doc, dict):
+        raise ValueError("not a JSON object")
+    saved = doc.get("players", [])
+    if not isinstance(saved, list) or not all(isinstance(p, dict) for p in saved):
+        raise ValueError("players is not a list of objects")
+    if doc.get("date"):
+        date.fromisoformat(doc["date"])
+    for p in saved:
+        if not isinstance(p.get("player"), str) or not p["player"].strip():
+            raise ValueError("a player without a name")
+        for key in _INTS & p.keys():
+            if p[key] not in ("", None):
+                int(p[key])
+    return doc
+
+
+def record_from_doc(doc: dict) -> MatchRecord:
+    """The score records of one saved match. A saved document also carries metadata its audit and repair jobs
+    write (``checked``, ``points``, ``split_from``, ...), so only the record's own fields are read: a new
+    metadata key can never break a reader. Raises when the document does not make a whole record."""
+    _check_doc(doc)
+    for key in ("match_id", "date", "team_a", "team_b"):
+        if not isinstance(doc.get(key), str) or not doc[key].strip():
+            raise ValueError(f"missing {key}")
+    players = [PlayerPerf(**{k: (int(v) if k in _INTS and v != "" else v)
+                             for k, v in pl.items() if k in _PLAYER_KEYS}) for pl in doc.get("players", [])]
+    return MatchRecord(**{k: v for k, v in doc.items() if k in _MATCH_KEYS}, players=players)
+
+
+def _read(store: Store, make) -> list[tuple[Path, object]]:
+    """``make(document)`` for every saved match. An unusable file is reported and left untouched on disk."""
+    out, bad = [], 0
+    paths = sorted(_dir(store).glob("*.json"))
+    for p in paths:
+        try:
+            out.append((p, make(json.loads(p.read_text(encoding="utf-8")))))
+        except (OSError, ValueError, TypeError) as e:
+            quarantine.add("provisional", p.name, e)
+            bad += 1
+    quarantine.check("provisional", bad, len(paths))
     return out
 
 
-_INTS = {"runs", "balls", "fours", "sixes", "wickets", "balls_bowled", "runs_conceded",
-         "catches", "stumpings", "run_outs"}
+def read_docs(store: Store) -> list[tuple[Path, dict]]:
+    """The one way to read every saved match as its document (metadata included)."""
+    return _read(store, _check_doc)
+
+
+def load_provisional(store: Store) -> list[tuple[Path, MatchRecord]]:
+    return _read(store, record_from_doc)
 
 
 def _same_fixture(a: MatchRecord | dict, b: MatchRecord | dict) -> bool:

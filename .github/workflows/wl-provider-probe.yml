@@ -48,6 +48,7 @@ jobs:
       - name: Install
         run: pip install -e ".[value-bets]"
       - name: Fingerprint + score
+        shell: bash
         run: |
           if [ -z "$WL_PROBE_ORIGIN" ] && [ -z "$WL_PROBE_API" ]; then
             echo "Set origin input or WL_PROBE_ORIGIN / WL_PROBE_API secret"

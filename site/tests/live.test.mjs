@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
-  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard,
+  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart,
 } from "@cricket/engine/live.js";
+import { sameFixture } from "@cricket/engine/lines.js";
 
 import { identityIndex } from "@cricket/engine/identity.js";
 
@@ -1228,6 +1229,42 @@ test("unlistedRows: a priced match that began and is not on the schedule page co
   assert.deepEqual([done.status, done.summary], ["final", 'India won by 5 runs, "DLS"']);
   assert.deepEqual(unlistedRows(listed, null, sched), []);
   assert.deepEqual(unlistedRows(listed, books, null, "", now).length, 0);
+});
+
+// 13 December 2026: a first-class match of 17 December was served as in play, from book listings of the same sides four and five days earlier
+const LATER_FC = [
+  "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result",
+  '2026-12-17T08:00Z,war-vs-wp-fc,CSA 4-Day 2026,FC,male,Warriors,Western Province,"St George\'s Park, Gqeberha",Upcoming,/cricket-live-score/war-vs-wp-fc,',
+].join("\n");
+const listing = (start) => ({ events: [{ match: "Western Province vs Warriors", start_utc: start }] });
+
+test("a match we list for a later day is never live, however a book dated it", () => {
+  const sched = parseFixtureCsv(LATER_FC), now = Date.parse("2026-12-13T10:30:00Z");
+  for (const start of ["2026-12-12T08:00:00Z", "2026-12-13T08:00:00Z", "2026-12-17T08:00:00Z"]) assert.deepEqual(unlistedRows([], bookFixtures(listing(start)), sched, "", now), [], start);
+  const fixture = { a: "Warriors", b: "Western Province", start: "2026-12-17T08:00Z", fmt: "FC" };
+  assert.equal(fixtureInBooks(bookFixtures(listing("2026-12-13T08:00:00Z")), fixture), false, "the earlier game does not price this one");
+  assert.equal(sameFixture({ match: "Western Province vs Warriors", start_utc: "2026-12-13T08:00:00Z" }, fixture), false, "nor show its lines on this page");
+});
+
+test("a Test or first-class match still finds its own lines on later days, and one a book dated a day early", () => {
+  const sched = parseFixtureCsv(LATER_FC), fixture = { a: "Warriors", b: "Western Province", start: "2026-12-17T08:00Z", fmt: "FC" };
+  for (const [start, now] of [["2026-12-20T08:00:00Z", "2026-12-20T10:00:00Z"], ["2026-12-16T08:00:00Z", "2026-12-17T10:00:00Z"]]) {
+    const [row] = unlistedRows([], bookFixtures(listing(start)), sched, "", Date.parse(now));
+    assert.deepEqual([row?.id, row?.status], ["war-vs-wp-fc", "live"], start);
+    assert.ok(fixtureInBooks(bookFixtures(listing(start)), fixture), start);
+    assert.ok(sameFixture({ match: "Western Province vs Warriors", start_utc: start }, fixture), start);
+  }
+  // a listing that says it is first-class keeps its place when our start is moved on to a later day
+  assert.ok(sameFixture({ match: "Western Province vs Warriors", start_utc: "2026-12-14T08:00:00Z", fmt: "FC" }, fixture));
+});
+
+test("notBeforeStart: a scoreless card well ahead of its start reads upcoming; the toss and a restamped Test in play stay live", () => {
+  const now = Date.parse("2026-12-13T10:30:00Z");
+  const card = (start, display) => ({ status: "live", session: "Stumps", start, teams: [{ name: "A", ...(display ? { display } : {}) }, { name: "B" }] });
+  const early = notBeforeStart(card("2026-12-17T08:00:00Z"), now);
+  assert.deepEqual([early.status, early.session], ["upcoming", ""]);
+  assert.equal(notBeforeStart(card("2026-12-13T11:00:00Z"), now).status, "live", "the toss");
+  assert.equal(notBeforeStart(card("2026-12-14T04:00:00Z", "231-4"), now).status, "live", "a source may restamp a Test to its next day while it is on");
 });
 
 // --- the identity table: ids first, names only as the fallback ---

@@ -88,6 +88,7 @@ jobs:
           python scripts/download_base_archive.py .sitecache/all_json.zip
           curl -fsSL --retry 3 -o .sitecache/people.csv "$BASE_DATA_URL/register/people.csv" || echo "::warning::people.csv unavailable, so no player photos"
       - name: Refresh verified player portraits stored as stock avatars
+        id: portraits
         if: github.event_name != 'pull_request'
         continue-on-error: true
         env:
@@ -95,6 +96,7 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python -m cricket_site.assets_sync --refresh-stock data/mappings/player_photo_refresh.txt
       - name: Build site data
+        shell: bash
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}  # public read of our own copy of the source's player list and picture hashes (no key that can write)
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -115,28 +117,35 @@ jobs:
           PY
           du -sh site/public/data
       - name: Score the priced lines for the apps (hot-rows.json is optional and fails soft, without it the apps score on the phone)
+        id: hot_rows
         continue-on-error: true
         run: |
-          node site/scripts/hot-rows.mjs --data site/public/data --lines value_bets/out/book_lines.json --fancy-out site/public/data/home-fancy.json || rm -f site/public/data/hot-rows.json site/public/data/home-fancy.json
+          node site/scripts/hot-rows.mjs --data site/public/data --lines value_bets/out/book_lines.json --fancy-out site/public/data/home-fancy.json || { echo "::warning title=Hot rows failed::the apps score on the phone for this build"; rm -f site/public/data/hot-rows.json site/public/data/home-fancy.json; }
       - name: Data guard (the built data and the book lines hold their invariants; a hard failure stops the deploy and the last good one stays)
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
           LIVE=""; [ -n "$SITE_URL" ] && LIVE="--live ${SITE_URL%/}/api/live"
-          python -m cricket_site.guard --site site/public/data --data data $LIVE --summary "$GITHUB_STEP_SUMMARY"
+          python -m cricket_site.guard --site site/public/data --data data $LIVE --quarantine --summary "$GITHUB_STEP_SUMMARY"
       - name: List the priced players that could not be linked to the source
+        id: identity_review
+        continue-on-error: true
+        shell: bash
         run: |
-          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          rc=0
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY" || rc=$?
           import json
           m = json.load(open("site/public/data/meta.json"))
           if "priced_players" in m:
               print(f"Faces: {m['priced_with_photo']} of {m['priced_players']} priced players have a photo ({m.get('photo_shared', 0)} share one with a second id of the same person); the rest show the silhouette.")
           PY
           if [ -f site/public/data/identity_review.json ]; then
-            { echo "### Player identity: names to review"; python -m cricket_site.identity site/public/data/identity_review.json; } | tee -a "$GITHUB_STEP_SUMMARY"
+            { echo "### Player identity: names to review"; python -m cricket_site.identity site/public/data/identity_review.json; } | tee -a "$GITHUB_STEP_SUMMARY" || rc=$?
             rm -f site/public/data/identity_review.json
           fi
+          exit "$rc"
       - name: Player profiles (role, batting hand, bowling style; resumable, polite, fails soft)
+        id: profiles
         if: github.event_name != 'pull_request'
         continue-on-error: true
         env:
@@ -159,6 +168,7 @@ jobs:
           done
           echo "::error::push failed after retries"; exit 1
       - name: Keep our own copy of Source A images and id maps (Supabase Storage + Postgres; never from a pull request, which must not write to production)
+        id: asset_sync
         if: github.event_name != 'pull_request'
         continue-on-error: true
         env:
@@ -168,6 +178,7 @@ jobs:
         run: |
           python -m cricket_site.assets_sync --photos site/public/data/photos.json --index site/public/data/crex_index.json
       - name: Grade archived in-play batter lines
+        id: grade_inplay
         if: github.event_name != 'pull_request' && vars.INPLAY_LOG == 'storage'
         continue-on-error: true
         env:
@@ -182,6 +193,7 @@ jobs:
           key: site-news-v1-${{ github.run_id }}
           restore-keys: site-news-v1-
       - name: Refresh public RSS news snapshot
+        id: news
         if: github.ref_name == 'main' && github.event_name != 'pull_request'
         continue-on-error: true
         env:
@@ -219,3 +231,8 @@ jobs:
           worker=cricket-props-fallback
           if [ "$GITHUB_REF_NAME" != main ]; then worker=cricket-props-performance-preview; fi
           npx --yes wrangler@4.166.0 deploy --name "$worker" --config cloudflare/wrangler.jsonc --secrets-file "$file"
+      - name: Fail the run if a step failed
+        if: always()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 scripts/report_failed_steps.py --optional news

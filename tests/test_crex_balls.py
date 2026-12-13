@@ -321,7 +321,7 @@ def test_a_side_with_a_fixture_gets_the_tape_of_its_last_matches(tmp_path):
     (tmp_path / "provisional").mkdir()
     (tmp_path / "fixtures" / "upcoming.csv").write_text(
         "start_utc,format,team_a,team_b\n2026-12-08T04:00Z,ODI,Pakistan U19,England U19\n2026-12-30T04:00Z,ODI,India,Nepal\n")
-    for i, (a, mt, players) in enumerate([("England U19", "ODI", [1]), ("England U19", "ODI", [1]), ("England U19", "ODI", []),
+    for i, (a, mt, players) in enumerate([("England U19", "ODI", [{"player": "A"}]), ("England U19", "ODI", [{"player": "A"}]), ("England U19", "ODI", []),
                                          ("England U19", "T20", [1]), ("India", "ODI", [1])]):
         (tmp_path / "provisional" / f"crex-m{i}.json").write_text(json.dumps(
             {"match_id": f"crex-m{i}", "date": f"2026-0{i + 1}-01", "team_a": a, "team_b": "X", "match_type": mt, "players": players}))
@@ -354,7 +354,7 @@ def test_named_sides_get_their_history_without_a_fixture(tmp_path):
     from cricket_data.store import Store
     (tmp_path / "provisional").mkdir()
     (tmp_path / "provisional" / "crex-m1.json").write_text(json.dumps(
-        {"match_id": "crex-m1", "date": "2022-01-01", "team_a": "England U19", "team_b": "X", "match_type": "ODI", "players": [1]}))
+        {"match_id": "crex-m1", "date": "2022-01-01", "team_a": "England U19", "team_b": "X", "match_type": "ODI", "players": [{"player": "A"}]}))
     got = fixture_history_targets(Store(tmp_path), "/s/", set(), datetime(2026, 12, 7), sides=["England U19"])
     assert got == [("crex-m1", "2022-01-01", "/s/m1")]
 

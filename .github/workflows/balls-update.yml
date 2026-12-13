@@ -54,6 +54,9 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
       - name: Scrape ball-by-ball
+        id: scrape
+        continue-on-error: true  # what was scraped is still committed; the last step then fails the run
+        shell: bash
         env:
           LIMIT: ${{ inputs.limit || '12' }}
           DAYS: ${{ inputs.days || '3' }}
@@ -92,3 +95,8 @@ jobs:
           name: balls-log-${{ github.run_id }}
           path: balls_output.log
           if-no-files-found: ignore
+      - name: Fail the run if a step failed
+        if: always()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 scripts/report_failed_steps.py

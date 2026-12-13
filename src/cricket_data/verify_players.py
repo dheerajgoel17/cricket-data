@@ -16,6 +16,7 @@ from pathlib import Path
 from .crex_scorecard import parse_scorecard, player_rows
 from .crex_sitemap import base
 from .polite import PoliteFetcher
+from .provisional import read_docs
 from .registry import _given, _key, link_players
 from .store import Store
 
@@ -72,8 +73,8 @@ def conflicts(docs: list[dict]) -> tuple[dict, dict]:
 
 def run(store: Store, limit: int, fetch, today: str = "", link: bool = True, daily: bool = False) -> dict:
     today = today or date.today().isoformat()
-    paths = sorted((store.root / "provisional").glob("*.json"))
-    docs = [json.loads(p.read_text(encoding="utf-8")) for p in paths]
+    saved = read_docs(store)
+    paths, docs = [p for p, _ in saved], [d for _, d in saved]
     first = doubtful(docs)
     rest = sorted((i for i in range(len(docs)) if i not in set(first)), key=lambda i: docs[i].get("date", ""), reverse=True)
     rest.sort(key=lambda i: docs[i].get("checked", ""))
@@ -100,7 +101,7 @@ def run(store: Store, limit: int, fetch, today: str = "", link: bool = True, dai
         paths[i].write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         checked += 1
     linked = link_players(store) if link else "left to the next update"
-    mixed, split = conflicts([json.loads(p.read_text(encoding="utf-8")) for p in paths])
+    mixed, split = conflicts([d for _, d in read_docs(store)])
     report = {"date": today, "checked": checked, "failed": failed, "never_checked": sum(not d.get("checked") for d in docs),
               "score_mismatches": sorted(wrong.values(), key=lambda w: (w["match_id"], w["player"], w["field"])), "mixed_ids": mixed, "split_players": split}
     out.parent.mkdir(parents=True, exist_ok=True)

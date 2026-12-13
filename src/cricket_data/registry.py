@@ -27,6 +27,7 @@ from collections.abc import Iterator
 from datetime import date, timedelta
 
 from .models import MATCH_FIELDS, PLAYER_FIELDS
+from .provisional import read_docs
 from .store import Store
 
 UNMATCHED_FIELDS = ["date", "match_id", "team", "player", "reason", "candidates"]
@@ -342,8 +343,8 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
         everyone[g].update(n for n, _, _ in ros.values())
     stats = {"files": 0, "rows": 0, "already": 0, "linked": 0, "minted": 0, "unmatched": 0, "split": 0, "files_changed": 0}
     unmatched = []
-    paths = sorted((store.root / "provisional").glob("*.json"))
-    docs = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+    saved = read_docs(store)
+    paths, docs = [p for p, _ in saved], [d for _, d in saved]
     base = base_players(store)
     owners = _owners(docs, base, rosters, aliases)
     for path, doc in zip(paths, docs, strict=True):
@@ -454,7 +455,7 @@ def _fixture_key(d: str, a: str, b: str) -> tuple[str, frozenset]:
 
 
 def _provisional_docs(store: Store) -> list[dict]:
-    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((store.root / "provisional").glob("*.json"))]
+    return [d for _, d in read_docs(store)]
 
 
 def pending_provisional(store: Store) -> list[dict]:
@@ -478,6 +479,8 @@ def pending_provisional(store: Store) -> list[dict]:
             x = date.fromisoformat(d.get("date", ""))
         except ValueError:
             continue
+        if not (d.get("team_a") and d.get("team_b") and d.get("match_id")):
+            continue  # without two sides and an id a saved match is not a fixture
         keys = [_fixture_key((x + timedelta(days=i)).isoformat(), d["team_a"], d["team_b"]) for i in (-1, 0, 1)]
         if any(k in canon for k in keys) or keys[1] in seen or d["match_id"] in seen:
             continue

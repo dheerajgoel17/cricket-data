@@ -42,6 +42,7 @@ from .crex_lookup import (
 from .crex_sitemap import CREXSitemapIndex, MatchEntry, season_years
 from .hosts import rel
 from .permanent_matches import MissingMatch, fetch_cricsheet_missing_matches
+from .provisional import read_docs
 
 Category = Literal["cricsheet_missing", "cricsheet_withheld"]
 
@@ -467,7 +468,7 @@ def _other_format(url: str, fmt: str) -> bool:
 def _history_counts(store) -> dict[tuple[str, str, str], int]:
     """(side, gender, format) -> matches stored, Base and scraped; format "" counts them all."""
     rows = list(store.iter_all("matches"))
-    rows += [json.loads(p.read_text(encoding="utf-8")) for p in sorted((store.root / "provisional").glob("*.json"))]
+    rows += [d for _, d in read_docs(store)]
     out: dict[tuple[str, str, str], int] = {}
     for r in rows:
         fmt = _FORMAT.get(r.get("match_type", ""), r.get("match_type", ""))

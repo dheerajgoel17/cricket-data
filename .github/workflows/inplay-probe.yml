@@ -26,8 +26,10 @@ jobs:
       - name: Install
         run: pip install -e ".[value-bets]"
       - name: Probe
+        shell: bash
         run: python scripts/probe_inplay.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Why the other readers give no lines
+        shell: bash
         env:
           FEEDF_NAME: ${{ secrets.FEEDF_NAME }}
           FEEDF_API: ${{ secrets.FEEDF_API }}

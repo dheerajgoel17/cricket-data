@@ -38,6 +38,7 @@ jobs:
             if [ -z "${!k}" ]; then echo "$k is not set (repository variable or secret); an update without it would break the app." >&2; exit 1; fi
           done
       - name: Is this change OTA-safe
+        shell: bash
         run: node scripts/ota-check.mjs origin/main | tee ota.txt
       - name: Refuse a native change
         run: |
