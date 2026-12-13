@@ -42,7 +42,7 @@ export function OddsPage() {
         <StatTile k="Margin (overround)" v={over ? `${((over - 1) * 100).toFixed(1)}%` : "–"} s="both sides of the market" />
         <StatTile k="No-vig probability" v={fair ? pc(fair) : "–"} s={fair ? `fair price ${odds(1 / fair)}` : "enter both sides"} />
         <StatTile k="Expected value" v={ev != null ? `${(ev * 100).toFixed(1)}%` : "–"} s="per 1 staked at your probability" />
-        <StatTile k="Kelly stake" v={kelly != null && b ? `${(kelly * b).toFixed(0)}` : "–"} s={kelly != null ? `full Kelly ${(kelly * 100).toFixed(1)}% · quarter ${(kelly * 25).toFixed(1)}%` : ""} />
+        <StatTile k="Quarter Kelly stake" v={kelly != null && b ? `${((kelly * b) / 4).toFixed(0)}` : "–"} s={kelly != null ? `${(kelly * 25).toFixed(1)}% of bankroll · full Kelly ${(kelly * 100).toFixed(1)}%` : "enter a bankroll"} />
       </div>
       <Muted>For reading prices as statistics only. Fair price on this site is 1 ÷ historical hit rate and ignores margin, form, pitch and XIs. Fancy.cash does not offer, promote or encourage gambling.</Muted>
     </div>
@@ -86,10 +86,10 @@ export function GlossaryPage() {
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], ["Cricket stats explained"]]} />
       <PageTitle sub="Every market, rule and number on this site, in plain words.">Cricket stats explained</PageTitle>
-      <div className="flex flex-wrap items-center gap-stack">
+      <div className="flex flex-wrap items-end gap-stack">
         <DirectorySearch label="Search stats and rules" value={t} onChange={setT} className="min-w-52 flex-1" />
-        <NativeSelect name="c" options={cats.map((x) => [x, x])} defaultValue={c} onChange={(e) => setC(e.target.value)} />
-        <NativeSelect name="l" options={levels.map((x) => [x, x])} defaultValue={l} onChange={(e) => setL(e.target.value)} />
+        <Field label="Topic"><NativeSelect name="c" options={cats.map((x) => [x, x === "All" ? "All topics" : x])} defaultValue={c} onChange={(e) => setC(e.target.value)} /></Field>
+        <Field label="Level"><NativeSelect name="l" options={levels.map((x) => [x, x === "All" ? "All levels" : x])} defaultValue={l} onChange={(e) => setL(e.target.value)} /></Field>
       </div>
       {list.length ? (
         <div className="-mx-gutter border-y border-hairline px-gutter lg:mx-0 lg:rounded-2xl lg:border lg:px-inset">
