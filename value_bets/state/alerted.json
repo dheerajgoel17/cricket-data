@@ -103,5 +103,15 @@
   "edge": 0.0532,
   "start_utc": "2026-12-15T08:15:00Z",
   "alerted_at": "2026-12-13T22:35:36.243140+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||Ellyse Perry under 35.5|35.5|under": {
+  "edge": 0.0889,
+  "start_utc": "2026-12-15T04:00:00Z",
+  "alerted_at": "2026-12-13T23:08:13.280685+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-16|batter_milestone||Pratika Rawal 50+ no|49.5|under": {
+  "edge": 0.0501,
+  "start_utc": "2026-12-16T08:00:00Z",
+  "alerted_at": "2026-12-13T23:08:13.280685+00:00"
  }
 }
