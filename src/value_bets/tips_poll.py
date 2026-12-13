@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from . import tips_auction, tips_parse, tips_read, tips_tg_private, tips_tg_public, tips_x
+from . import tips_auction, tips_parse, tips_read, tips_seal, tips_tg_private, tips_tg_public, tips_x
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "config" / "tipsters.json"
@@ -33,16 +33,37 @@ def load_state(path: Path) -> dict[str, Any]:
     if not path.is_file():
         return {"tg": {}, "x": {}}
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        state = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {"tg": {}, "x": {}}
+    for key in ("held", "held_dropped"):
+        if state.get(key):
+            state[key] = [_opened(h) for h in state[key]]
+    return state
+
+
+def _opened(hold: dict) -> dict:
+    """A sealed post with its words back, when this run holds the session that sealed them; as it is otherwise."""
+    words = tips_seal.unseal(hold["sealed"], tips_seal.secret()) if hold.get("sealed") and tips_seal.secret() else None
+    return hold if words is None else {**{k: v for k, v in hold.items() if k != "sealed"}, **words}
+
+
+def _for_disk(hold: dict) -> dict:
+    """The picture link of a held post names a hosted service and is never written. Words are written as they are only for a public channel."""
+    hold = {**hold, "kwargs": {k: v for k, v in (hold.get("kwargs") or {}).items() if k != "avatar"}}
+    if hold.get("public"):
+        return hold
+    words = {k: hold.pop(k) for k in tips_seal.FIELDS if k in hold}
+    if words and tips_seal.secret():
+        hold["sealed"] = tips_seal.seal(words, tips_seal.secret())
+    return hold
 
 
 def save_state(path: Path, state: dict[str, Any]) -> None:
-    """The file is committed to a public repo: a held post's picture link names a hosted service, so it is never written (a retry takes the tipster's own)."""
+    """The file is committed to a public repo (``_for_disk``)."""
     for key in ("held", "held_dropped"):
         if state.get(key):
-            state = {**state, key: [{**h, "kwargs": {k: v for k, v in (h.get("kwargs") or {}).items() if k != "avatar"}} for h in state[key]]}
+            state = {**state, key: [_for_disk(h) for h in state[key]]}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -298,13 +319,23 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     held = tips_read._STATE.get("held") or []
     if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
         _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,
+                          "public": _is_public(tipster),
                           "photo_url": photo_url, "why": str(held[-1].get("why") or ""),
                           "kwargs": {k: v for k, v in kwargs.items() if v is None or isinstance(v, (str, int, float, bool))}}
     if EXPLAIN is not None:
         EXPLAIN.append({"id": ext_id, "tipster": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "at": str(kwargs.get("posted_at") or ""),
-                        "text": " / ".join(text.split())[:160], "rules": [_brief(r) for r in rows] or [_why_empty(text)], "sent": [_brief(r) for r in out],
+                        "text": " / ".join(text.split())[:160] if _is_public(tipster) else _unquoted(text), "rules": [_brief(r) for r in rows] or [_why_empty(text)], "sent": [_brief(r) for r in out],
                         "held": _HOLDS[ext_id]["why"] if ext_id in _HOLDS else ""})
     return out
+
+
+def _is_public(tipster: dict) -> bool:
+    return (tipster.get("tg_kind") or "public") == "public"
+
+
+def _unquoted(text: str) -> str:
+    """What the public run log says in place of a private channel's words."""
+    return f"({len(text)} characters, not quoted)"
 
 
 EXPLAIN: list[dict] | None = None  # set by ``run(explain=True)``: one record per post read, so "what did the poller do with this post?" has an answer
@@ -341,7 +372,8 @@ _HOLDS: dict[str, dict] = {}  # posts held in this process, by id; ``collect`` m
 
 
 def _say_hold(kind: str, hold: dict) -> None:
-    print(f"HELD POST {kind} {hold['tipster_key']} {hold['id']} (read {hold.get('tries', 1)}x): {hold.get('why') or '-'} :: {str(hold['text'])[:100]!r}", file=sys.stderr)
+    words = str(hold["text"])[:100] if hold.get("public") else _unquoted(str(hold.get("text") or ""))
+    print(f"HELD POST {kind} {hold['tipster_key']} {hold['id']} (read {hold.get('tries', 1)}x): {hold.get('why') or '-'} :: {words!r}", file=sys.stderr)
 
 
 _LAST_RESORT = ("rules read entry, the models read chatter", "the models close a different entry than the reply points at")
@@ -368,13 +400,13 @@ def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[
         first = tips_tg_public._parse_dt(str(hold.get("first_held_at") or ""))
         last = tips_tg_public._parse_dt(str(hold.get("last_try_at") or ""))
         if not tipster or (first and (now - first).total_seconds() > HOLD_MAX_AGE_S):
-            if tipster and (rows := _last_resort(tipster, hold)):
+            if tipster and "text" in hold and (rows := _last_resort(tipster, hold)):
                 released.extend(rows)
                 _say_hold("RELEASED (rules, models still disagree)", hold)
             else:
                 dropped.append(hold)
                 _say_hold("DROPPED", hold)
-        elif last and (now - last).total_seconds() < HOLD_GAP_S:
+        elif "text" not in hold or (last and (now - last).total_seconds() < HOLD_GAP_S):  # no words: sealed under a session this run lacks
             waiting.append(hold)
         else:
             _HOLDS.pop(hold["id"], None)
