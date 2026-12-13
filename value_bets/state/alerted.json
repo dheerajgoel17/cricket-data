@@ -40,8 +40,38 @@
   "alerted_at": "2026-12-13T14:33:26.513186+00:00"
  },
  "male|Abu Dhabi Knight Riders|Dubai Capitals|2026-12-14|batter_milestone||Faf Du Plessis 50+ yes|49.5|over": {
-  "edge": 0.0876,
+  "edge": 0.1296,
   "start_utc": "2026-12-14T14:30:00Z",
-  "alerted_at": "2026-12-13T18:10:01.726566+00:00"
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-16|batter_milestone||Sune Luus 50+ yes|49.5|over": {
+  "edge": 0.1424,
+  "start_utc": "2026-12-16T08:00:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_milestone||Shubman Gill 50+ no|49.5|under": {
+  "edge": 0.1047,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_sixes||Virat Kohli under 0.5|0.5|under": {
+  "edge": 0.1045,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_milestone||Virat Kohli 50+ no|49.5|under": {
+  "edge": 0.0776,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_fours||Virat Kohli under 4.5|4.5|under": {
+  "edge": 0.0533,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_fours||Shubman Gill under 5.5|5.5|under": {
+  "edge": 0.05,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
  }
 }
