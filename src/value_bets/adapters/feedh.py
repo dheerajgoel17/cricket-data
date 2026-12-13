@@ -35,7 +35,7 @@ from cricket_site.sides import side_key
 
 from .. import config
 from .. import fancy as fancy_mod
-from ..util import decimal_ok, http_json, iso, parse_ts
+from ..util import _ua, decimal_ok, http_json, iso, parse_ts
 from .base import Pace, gender_hint, multi_day, row
 from .feedf import person
 
@@ -184,14 +184,15 @@ def request(url: str):
         raise urllib.error.HTTPError(e.url, e.code, _http_body(e) or e.reason, e.hdrs, None) from e
 
 
-def _peek(url: str, rl: tuple[str, str]) -> tuple[int, str, bytes]:
-    """(status, the redirect target the relay passed on, the first bytes) of one GET through the relay."""
-    req = urllib.request.Request(f"{rl[0]}?u={urllib.parse.quote(url, safe='')}", headers={"Accept": "application/json", **_relay_headers(url, rl[1])})
+def _peek(url: str, rl: tuple[str, str]) -> tuple[int, str, bytes, str]:
+    """(status, the redirect target the relay passed on, the first bytes, the status the relay got from the book) of one GET through the relay."""
+    req = urllib.request.Request(f"{rl[0]}?u={urllib.parse.quote(url, safe='')}", headers={"User-Agent": _ua(), "Accept": "application/json", **_relay_headers(url, rl[1])})
     try:
         with urllib.request.urlopen(req, timeout=config.get("HTTP_TIMEOUT")) as r:
-            return r.status, r.headers.get("x-relay-location") or "", r.read(4096)
+            return r.status, r.headers.get("x-relay-location") or "", r.read(4096), r.headers.get("x-relay-upstream-status") or ""
     except urllib.error.HTTPError as e:
-        return e.code, (e.headers.get("x-relay-location") if e.headers else "") or "", e.read(4096) if e.fp else b""
+        h = e.headers or {}
+        return e.code, h.get("x-relay-location") or "", e.read(4096) if e.fp else b"", h.get("x-relay-upstream-status") or ""
 
 
 def probe(peek=_peek) -> list[str]:
@@ -215,14 +216,15 @@ def probe(peek=_peek) -> list[str]:
     for label, url in targets.items():
         time.sleep(config.get("FEEDH_SPACING_SECS"))
         try:
-            code, location, body = peek(url, rl)
+            code, location, body, upstream = peek(url, rl)
         except Exception as e:  # noqa: BLE001
             out.append(f"{label}: no answer ({type(e).__name__})")
             continue
         text = body.decode("utf-8", "replace").strip()
         kind = "JSON" if text[:1] in ("[", "{") else "HTML" if "<" in text[:200] else "empty" if not text else "text"
         refused = " (the relay's allow list refuses that host)" if text.startswith("host not allowed") else ""
-        out.append(f"{label}: HTTP {code}, {kind}{refused}" + (f", redirects to {describe(url, location)}" if location else ""))
+        by = "the book" if upstream else "the relay, not the book"
+        out.append(f"{label}: HTTP {code} from {by}, {kind}{refused}" + (f", redirects to {describe(url, location)}" if location else ""))
     return out
 
 
