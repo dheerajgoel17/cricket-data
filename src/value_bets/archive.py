@@ -400,6 +400,90 @@ def heal_book(book: dict, root: Path, now: dt.datetime, ended: list | None = Non
     return carry_started(book, prev, now, ended, active)
 
 
+def own_meeting_only(book: dict, root: Path, now: dt.datetime) -> tuple[dict, int]:
+    """``book`` without what one meeting of two sides took from another: ``(book, how many prices and line moves went)``. A started match loses a price its own match file never had and
+    another meeting's did; a line move goes when only another meeting ever quoted its opening line (a coming match included). Limited overs only (a multi-day match is listed again day
+    by day), and only a market this meeting's own file records is judged: a file found by name can hold nothing of it (another team of the same name)."""
+    from .booklines import MULTI_DAY, SAME_START, TEST_KEEP  # late, as in ``heal_book``
+
+    names = {x.get("match") for kind in ("lines", "fancy", "moves") for x in book.get(kind) or []}
+    files: dict[str, list] = {}
+    for path in root.glob("*/*.json"):
+        try:
+            d = _read(path)
+        except (ValueError, OSError):
+            continue
+        st = parse_ts(d.get("start_utc")) if d and d.get("match") in names else None
+        if st:
+            files.setdefault(d["match"], []).append((st, d))
+    long_form = [(x.get("match"), parse_ts(x.get("start_utc"))) for x in book.get("lines") or [] if x.get("fmt") in MULTI_DAY]
+
+    def meetings(row: dict) -> tuple[list, list] | None:
+        """(this meeting's files, other meetings' files), or None when the row cannot be judged."""
+        st = parse_ts(row.get("start_utc"))
+        if not st or row.get("fmt") in MULTI_DAY or any(m == row.get("match") and t and abs(t - st) <= TEST_KEEP for m, t in long_form):
+            return None
+        near = [(t, d) for t, d in files.get(row.get("match"), []) if abs(t - st) <= TEST_KEEP]
+        if any((d.get("fixture") or {}).get("fmt") in MULTI_DAY or any(x.get("fmt") in MULTI_DAY for x in d.get("lines") or []) for _, d in near):
+            return None
+        own = [d for t, d in near if abs(t - st) <= SAME_START]
+        other = [d for t, d in near if abs(t - st) > SAME_START]
+        return (own, other) if own and other else None
+
+    def line_of(x: dict, line) -> tuple:
+        return (x.get("pid"), x.get("stat"), x.get("inn", 0), line)
+
+    def fancy_of(x: dict, line) -> tuple:
+        return (x.get("key"), x.get("scope"), x.get("team") or "", x.get("inn", 0), line, x.get("source"), x.get("kind"))
+
+    def priced(docs: list, row: dict, line) -> set:
+        """The (source, kind) pairs ``docs`` have on this player line."""
+        return {(b.get("source"), b.get("kind")) for d in docs for y in d.get("lines") or [] if line_of(y, y.get("line")) == line_of(row, line) for b in y.get("books") or []}
+
+    def fancied(docs: list, row: dict, line) -> bool:
+        return any(fancy_of(y, y.get("line")) == fancy_of(row, line) for d in docs for y in d.get("fancy") or [])
+
+    def recorded(docs: list, row: dict) -> bool:
+        if row.get("key"):
+            return any((y.get("key"), y.get("scope"), y.get("team") or "") == (row.get("key"), row.get("scope"), row.get("team") or "") for d in docs for y in d.get("fancy") or [])
+        return any((y.get("pid"), y.get("stat")) == (row.get("pid"), row.get("stat")) for d in docs for y in d.get("lines") or [])
+
+    def started(row: dict) -> bool:
+        st = parse_ts(row.get("start_utc"))
+        return bool(st) and st <= now
+
+    out, gone = dict(book), 0
+    lines, fancy, moves = [], [], []
+    for x in book.get("lines") or []:
+        found = meetings(x) if started(x) else None
+        if found and recorded(found[0], x):
+            alien = priced(found[1], x, x.get("line")) - priced(found[0], x, x.get("line"))
+            books = [b for b in x["books"] if (b.get("source"), b.get("kind")) not in alien]
+            gone += len(x["books"]) - len(books)
+            if not books:
+                continue
+            x = {**x, "books": books}
+        lines.append(x)
+    for x in book.get("fancy") or []:
+        found = meetings(x) if started(x) else None
+        if found and recorded(found[0], x) and not fancied(found[0], x, x.get("line")) and fancied(found[1], x, x.get("line")):
+            gone += 1
+            continue
+        fancy.append(x)
+    for m in book.get("moves") or []:
+        found = meetings(m)
+        if found and recorded(found[0], m):
+            mine, theirs = ((fancied(docs, m, m.get("open")) if m.get("t") == "fancy" else (m.get("source"), m.get("kind")) in priced(docs, m, m.get("open"))) for docs in found)
+            if theirs and not mine:
+                gone += 1
+                continue
+        moves.append(m)
+    for kind, kept in (("lines", lines), ("fancy", fancy), ("moves", moves)):
+        if kind in book:
+            out[kind] = kept
+    return out, gone
+
+
 def book_names(root: Path, *books: dict) -> dict[str, str]:
     """{player id: the name the books use} for every player the archive and the given book files know by exactly one such name (two spellings: left out)."""
     seen: dict[str, set[str]] = {}
