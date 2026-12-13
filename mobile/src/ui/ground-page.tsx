@@ -19,7 +19,7 @@ import { useStore } from "@/lib/use-store";
 import { openFixture, openPlayer } from "@/lib/nav";
 import { fixturesQuery, linesQuery, liveQuery } from "@/lib/queries";
 import { fixtureState, liveMatchFor, type RailItem } from "@/lib/rail";
-import { useNow } from "@/lib/use-now";
+import { useScreenNow } from "@/lib/use-screen-now";
 import { Chips } from "@/ui/chips";
 import { DataTable, Metric } from "@/ui/data-table";
 import { EmptyState } from "@/ui/empty-state";
@@ -169,7 +169,7 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
 }
 
 function GroundConditions({ count, weather, loading, unavailable }: { count: number; weather?: Awaited<ReturnType<typeof fetchVenueWx>>; loading: boolean; unavailable: boolean }) {
-  const now = useNow(30_000);
+  const now = useScreenNow(30_000);
   const local = weather?.timeZone ? groundClock(weather.timeZone, now) : weather?.localTime;
   return (
     <View style={styles.conditions}>
@@ -185,7 +185,7 @@ function GroundConditions({ count, weather, loading, unavailable }: { count: num
 function GroundMatches({ list, preferUpcoming }: { list: any[]; preferUpcoming?: boolean }) {
   const [shown, setShown] = useState(PAGE);
   const scores = useQuery(liveQuery), lines = useQuery(linesQuery);
-  const now = useNow(30_000);
+  const now = useScreenNow(30_000);
   const parts = useMemo(() => partitionGroundMatches(list, now), [list, now]);
   const [phase, setPhase] = useState<GroundMatchPhase>(() => defaultGroundMatchPhase(parts, !!preferUpcoming));
   useEffect(() => {
@@ -242,7 +242,7 @@ function GroundMatches({ list, preferUpcoming }: { list: any[]; preferUpcoming?:
 
 /** The series' games at this ground as one row back to the match: crests, dates here, status. */
 function TourChip({ from, fixtureId, atGround }: { from: any; fixtureId: string; atGround: any[] }) {
-  const now = useNow(30_000);
+  const now = useScreenNow(30_000);
   const series = seriesName(from);
   const same = useMemo(() => {
     const hits = atGround.filter((f) => seriesName(f) === series);

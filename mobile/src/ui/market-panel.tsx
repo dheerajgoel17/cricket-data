@@ -7,6 +7,7 @@ import { Badge } from "@/ui/badge";
 import { Accordion } from "@/ui/accordion";
 import { Segmented } from "@/ui/segmented";
 import { Chips } from "@/ui/chips";
+import { useIsFocused } from "expo-router";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { lineSeries, oddsViews, type Series, type Tone } from "@/lib/market";
@@ -167,7 +168,8 @@ export type TrailPick = { id?: string; player?: string; stat?: string };
 
 /** One in-play market's line since it first appeared (`/api/trail`), held up to now while the match is on. Nothing when it has no history. */
 export function LineTrail({ a, b, start, live, pick, title = "In-play line", style }: { a: string; b: string; start: string; live: boolean; pick: TrailPick; title?: string; style?: object }) {
-  const q = useQuery(trailQuery(a, b, start, live));
+  const focused = useIsFocused();
+  const q = useQuery({ ...trailQuery(a, b, start, live), subscribed: focused });
   const series = useMemo<Series[]>(() => {
     const points: Series["points"] = trailPoints(q.data, pick);
     const last = points[points.length - 1];
@@ -187,7 +189,8 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; sco
   const start = match?.start || fx?.start || "";
   const [open, setOpen] = useState<"" | "movement" | "scorecard">("");
   const live = match?.status === "live";
-  const q = useQuery(marketQuery(a, b, start, live, match?.id || "", open === "movement"));
+  const focused = useIsFocused();
+  const q = useQuery({ ...marketQuery(a, b, start, live, match?.id || "", open === "movement"), subscribed: focused });
   const offered = useRef<any>(null);
   offered.current = offeredNow(offered.current, match?.markets);
   const data = useMemo(() => withNow(q.data, match, q.dataUpdatedAt), [q.data, q.dataUpdatedAt, match]);

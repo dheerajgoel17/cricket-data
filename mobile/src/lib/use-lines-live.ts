@@ -16,6 +16,15 @@ const versionOf = (doc: any): number => {
 };
 
 /**
+ * Which matches are live, as a key: the merge needs the scores doc only to find the live match and the innings, so a new score every 3 s must not start a fresh merge.
+ * The merge runs again on each in-play tick (~15 s) and whenever a match starts or ends; it reads the newest scores when it runs.
+ */
+export function liveMatchesKey(doc: any): string {
+  return (doc?.matches || []).filter((m: any) => m.status === "live")
+    .map((m: any) => m.id ?? (m.teams || []).map((t: any) => t.name).join(" v ")).sort().join("|");
+}
+
+/**
  * Book lines with in-play folds when the stats store is **already** loaded (Fancy / Player / Leagues).
  * Never starts `storeQuery` itself — that was freezing tab switches when Home/Props mounted this hook.
  * Android live network is already deferred via `useLive({ defer })`; no second merge delay (that stacked ~8 s).
@@ -35,7 +44,7 @@ export function useLinesLive() {
 
   // One merge per snapshot across all mounted consumers, rather than one per hook instance.
   const merged = useQuery({
-    queryKey: ["merged-live-lines", versionOf(lines.data), versionOf(inplay.data), versionOf(live.data), versionOf(fixtures.data), versionOf(store)],
+    queryKey: ["merged-live-lines", versionOf(lines.data), versionOf(inplay.data), liveMatchesKey(live.data), versionOf(fixtures.data), versionOf(store)],
     enabled: wantMerge && !!inplay.data && !!lines.data,
     staleTime: Infinity,
     gcTime: 60_000,
