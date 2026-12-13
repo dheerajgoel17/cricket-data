@@ -370,3 +370,70 @@ def test_loss_removal_is_only_a_direct_reply_not_an_equal_close_or_new_pick():
     rows = _announced_rows(tipster, parent_id="tg:test:10", **post)
     assert len(rows) == 1 and "pick" not in rows[0]
     assert rows[0]["parent_id"] == "tg:test:10"
+
+
+_PRIVATE = {"tipster_key": "tc_edge", "name": "TC Edge", "tg_kind": "private"}
+
+
+def test_a_private_channels_held_post_is_sealed_in_the_committed_state_and_never_quoted(monkeypatch, capsys, tmp_path):
+    from value_bets import tips_poll
+
+    monkeypatch.setenv("TIPS_TG_SESSION", "synthetic-session")
+    calls = _holding_vet(monkeypatch, [False, True])
+    assert tips_poll._announced_rows(_PRIVATE, **_SA_POST) == []
+    state = tips_poll.collect([_PRIVATE], {})[1]  # held on the first read, still waiting
+    saved = tmp_path / "state.json"
+    tips_poll._HOLDS.clear()
+    calls.clear()
+    _holding_vet(monkeypatch, [False])
+    tips_poll._announced_rows(_PRIVATE, **_SA_POST)
+    state = tips_poll.collect([_PRIVATE], {})[1]
+    tips_poll.save_state(saved, state)
+    written = saved.read_text()
+    assert "Over Runs" not in written and '"text"' not in written and '"sealed"' in written
+    tips_poll.save_state(saved, tips_poll.load_state(saved))
+    assert saved.read_text() == written  # the same words seal to the same text: no commit for nothing
+    held, = tips_poll.load_state(saved)["held"]
+    assert held["text"] == _SA_POST["text"] and "sealed" not in held
+    err = capsys.readouterr().err
+    assert "HELD POST HELD tc_edge" in err and "Over Runs" not in err and "not quoted" in err
+
+
+def test_a_sealed_post_this_run_cannot_open_waits_and_is_then_given_up(monkeypatch, tmp_path):
+    from value_bets import tips_poll
+
+    monkeypatch.setenv("TIPS_TG_SESSION", "synthetic-session")
+    _holding_vet(monkeypatch, [False])
+    tips_poll._announced_rows(_PRIVATE, **_SA_POST)
+    saved = tmp_path / "state.json"
+    tips_poll.save_state(saved, tips_poll.collect([_PRIVATE], {})[1])
+    monkeypatch.setenv("TIPS_TG_SESSION", "another-session")
+    state = tips_poll.load_state(saved)
+    assert "text" not in state["held"][0]
+    tips, state = tips_poll.collect([_PRIVATE], state)
+    assert tips == [] and [h["id"] for h in state["held"]] == [_SA_POST["ext_id"]]
+    monkeypatch.setattr(tips_poll, "HOLD_MAX_AGE_S", -1)
+    tips, state = tips_poll.collect([_PRIVATE], state)
+    assert tips == [] and "held" not in state and state["held_dropped"][0]["sealed"]
+
+
+def test_without_a_session_a_private_posts_words_are_not_written_at_all(monkeypatch, tmp_path):
+    from value_bets import tips_poll
+
+    monkeypatch.delenv("TIPS_TG_SESSION", raising=False)
+    saved = tmp_path / "state.json"
+    old = {"id": "c1:7", "tipster_key": "tc_edge", "text": "private words", "image": "more private words", "kwargs": {}, "tries": 4}
+    tips_poll.save_state(saved, {"tg": {}, "x": {}, "held_dropped": [old]})  # an entry written before this rule carries no flag
+    assert "private words" not in saved.read_text() and "c1:7" in saved.read_text()
+
+
+def test_explain_does_not_quote_a_private_channels_post(monkeypatch):
+    from value_bets import tips_poll
+
+    _holding_vet(monkeypatch, [True])
+    monkeypatch.setattr(tips_poll, "EXPLAIN", [])
+    tips_poll._announced_rows(_PRIVATE, **_SA_POST)
+    tips_poll._announced_rows(_TC, **_SA_POST)
+    private, public = tips_poll.EXPLAIN
+    assert private["text"].endswith("characters, not quoted)") and public["text"].startswith("SA / 10 / Over / Runs")
+
