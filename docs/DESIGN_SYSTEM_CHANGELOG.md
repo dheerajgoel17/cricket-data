@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-13 — Desktop layouts: FixtureRail grid, DirectoryList columns, MatchScoreboard crest, team rail
+- **Path:** `site/src/components/app/fixture-card.tsx` (`FixtureRail`), `site/src/components/app/page.tsx` (`DirectoryList`), `site/src/components/app/match-scoreboard.tsx`, `site/src/components/app/forms.tsx` (`NativeSelect`), `site/src/pages/Markets.tsx`, `site/src/pages/Tips.tsx`, `site/src/lib/next-fixture.ts`, DesignSystem stages
+- **Change:** `FixtureRail` is a wrapping grid from `lg` (first 8 cards, a shadcn `Button` "Show all N matches"); below `lg` it is the same snap rail. `DirectoryList` lays rows in 2 columns from `lg`, 3 from `xl`. `MatchScoreboard` shows the whole crest (40 / 56 px) inset from the outer edge instead of cropping it, and the full team name from `lg`. `NativeSelect` uses the dark colour scheme. Team and ground pages use `DetailSplit` with the current or next match in a sticky rail and default to that match's format. Tips keeps the last cards while a filter loads. New catalogue stage: DirectoryList.
+- **Callers:** Home, Teams / Venues, Players, Competitions, team and ground pages, fixture header, every filter form with a select, Tips.
+
 ### 2026-12-12 — Player Share PNG
 - **Path:** `site/cloudflare/card-html.js`, `site/cloudflare/cards.js`, `site/packages/engine/card-form.js`
 - **Change:** Restored the 4:5 player poster on Cloudflare with the shared player history and bookmaker fields. The image has the player header, form and price grid, book lines with logos, and last-innings chart.
