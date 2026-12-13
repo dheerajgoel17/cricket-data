@@ -28,7 +28,7 @@ export function HomePage() {
   return (
     <div className="flex flex-col">
       <h1 className="sr-only">Cricket fixtures</h1>
-      <HomePhaseBar value={phase} counts={counts} onChange={(p) => setQ({ view: p })} />
+      <HomePhaseBar value={phase} counts={ready ? counts : null} onChange={(p) => setQ({ view: p })} />
       <div className="flex flex-col gap-section pt-stack">
         {ready ? <FixtureRail fx={shown} /> : firstHomeRail && !q.view ? <section aria-label="Matches" dangerouslySetInnerHTML={{ __html: firstHomeRail }} /> : <RailSkeleton />}
         <Suspense fallback={<HomePropsSkeleton />}><HotHome phase={phase} /></Suspense>
