@@ -147,6 +147,31 @@ def _is_initials(tok):
     return tok.isupper() and len(tok) <= 4 and tok.isalpha()
 
 
+# Forms of one given name that neither contain nor closely spell each other.
+_GIVEN_FORMS = (("muhammad", "mohammad", "mohammed", "muhammed", "mohamed", "mohamad", "mohd", "md"),
+                ("thomas", "tom"), ("michael", "mike"), ("nicholas", "nick"), ("andrew", "andy"),
+                ("james", "jim", "jimmy"), ("william", "bill", "billy"), ("robert", "bob", "bobby"),
+                ("anthony", "tony"), ("harold", "harry"), ("oliver", "ollie"), ("charles", "charlie"),
+                ("joseph", "joe"), ("jonathan", "jonny"), ("frederick", "freddie"), ("edward", "eddie", "ed"))
+_GIVEN = {form: forms[0] for forms in _GIVEN_FORMS for form in forms}
+
+
+def _same_given(a, b):
+    """True when two written-out given names can be one person's: a shortened or near spelling, or a known short form.
+
+    A shared first letter is not enough: Abhirath and Aniketh Reddy, or Avishka and Asitha Fernando, are two people.
+    """
+    a, b = (strip_accents(x).lower() for x in (a, b))
+    a, b = _GIVEN.get(a, a), _GIVEN.get(b, b)
+    short, long = sorted((a, b), key=len)
+    return a == b or len(short) >= 3 and long.startswith(short) or fuzz.ratio(a, b) >= 80
+
+
+def _house_name_first(a, b):
+    """True when one side prints a house or family name ahead of the given name the other uses (Morawakage Maheesh Theekshana)."""
+    return any(y[0].lower() in {t.lower() for t in x[1:-1]} for x, y in ((a, b), (b, a)))
+
+
 class PlayerResolver:
     def __init__(self, rosters, scoped_map=None):
         """rosters: {team: [(name, player_id, last_date_str, n_apps)]} (recent players for each canonical team)."""
@@ -275,7 +300,7 @@ class PlayerResolver:
                     s += 40 if rf == cf else (25 if rf[0] == cf[0] else -30)
                 elif _is_initials(rf) or _is_initials(cf):
                     s += 30 if rf[0].upper() == cf[0].upper() else -30
-                elif rf[0].lower() == cf[0].lower():
+                elif rf[0].lower() == cf[0].lower() and (_same_given(rf, cf) or _house_name_first(rt, ct)):
                     s += 15
                 else:
                     s -= 30
