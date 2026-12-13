@@ -1,9 +1,4 @@
 {
- "male|Bangladesh|South Africa XI|2026-12-13|batter_milestone||Towhid Hridoy 50+ no|49.5|under": {
-  "edge": 0.053,
-  "start_utc": "2026-12-13T16:00:00Z",
-  "alerted_at": "2026-12-13T00:34:40.125686+00:00"
- },
  "female|Bangladesh|New Zealand Women|2026-12-15|batter_milestone||Georgia Plimmer 50+ no|49.5|under": {
   "edge": 0.0665,
   "start_utc": "2026-12-15T03:00:00Z",
@@ -18,16 +13,6 @@
   "edge": 0.0806,
   "start_utc": "2026-12-16T08:00:00Z",
   "alerted_at": "2026-12-13T07:33:40.064622+00:00"
- },
- "male|Bangladesh|South Africa XI|2026-12-13|batter_milestone||Litton Das 50+ no|49.5|under": {
-  "edge": 0.0766,
-  "start_utc": "2026-12-13T16:00:00Z",
-  "alerted_at": "2026-12-13T12:40:35.720543+00:00"
- },
- "male|Bangladesh|South Africa XI|2026-12-13|batter_milestone||Saif Hassan 50+ no|49.5|under": {
-  "edge": 0.0703,
-  "start_utc": "2026-12-13T16:00:00Z",
-  "alerted_at": "2026-12-13T12:40:35.720543+00:00"
  },
  "male|Canada|Nepal|2026-12-14|batter_milestone||Aasif Sheikh 50+ yes|49.5|over": {
   "edge": 0.1077,
