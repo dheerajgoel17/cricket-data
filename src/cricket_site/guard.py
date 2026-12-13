@@ -15,6 +15,7 @@ engine's own function would agree with a bug in it (the one place the engine is 
     f  hard  one pair of sides is not two fixtures within 12 h, and a stop-gap row from the books is not a scheduled match under other names (same start, both sides alike)
     g  warn  priced players that could not be linked to the live source
     h  warn  the published hot rows file (when there is one) is for this build of the data, is well formed and kept most of the priced lines it was asked to score
+    i  warn  a recent completed fixture with independent archive evidence publishes the correct innings totals
 """
 from __future__ import annotations
 
@@ -450,6 +451,71 @@ def check_hot_rows(hot: dict | None, meta: dict, now: float) -> Check:
     return c
 
 
+def check_final_fixture_cards(fixtures: list[dict], schedule: list[dict] | None,
+                              docs: list[dict], now: float) -> Check:
+    """Report-only cross-check: keyed to stable source identity, never to the nearest match."""
+    c = Check("i", "Recent finals retain their verified scorecard", WARN)
+    if schedule is None:
+        c.skipped = "schedule unavailable"
+        return c
+    exact, codes, published = {}, defaultdict(list), defaultdict(list)
+    for d in docs:
+        mid = str(d.get("match_id") or "")
+        if mid.startswith("crex-"):
+            exact[mid[5:]] = d
+            codes[mid.rsplit("-", 1)[-1]].append(d)
+    for f in fixtures:
+        pair = frozenset((_side(f.get("a") or ""), _side(f.get("b") or "")))
+        published[(_ts(f.get("start")), pair, f.get("gender"), f.get("fmt"))].append(f)
+    screened = unverified = incomplete = 0
+    for r in schedule:
+        st, fmt = _ts(r.get("start_utc")), r.get("format")
+        if (r.get("status") != "Completed" or st is None or not 0 <= now - st <= 72 * H
+                or fmt not in ("T20", "ODI", "T10") or re.search(r"abandoned|no result", r.get("result") or "", re.I)):
+            continue
+        screened += 1
+        name = f"{r.get('team_a')} v {r.get('team_b')} ({r.get('start_utc')})"
+        mid = r.get("match_id") or ""
+        code = mid.rsplit("-", 1)[-1]
+        aliases = codes[code] if re.fullmatch(r"[A-Z0-9]{2,8}", code) else []
+        d = exact.get(mid) or (aliases[0] if len(aliases) == 1 else None)
+        pair = frozenset((_side(r.get("team_a") or ""), _side(r.get("team_b") or "")))
+        if (not d or len(pair) != 2 or d.get("gender") != r.get("gender")
+                or ("ODI" if d.get("match_type") == "ODM" else d.get("match_type")) != fmt
+                or frozenset(_side(d.get(k) or "") for k in ("team_a", "team_b")) != pair):
+            unverified += 1
+            continue
+        ar = d.get("innings")
+        if not isinstance(ar, list) or len(ar) != 2:
+            incomplete += 1
+            continue
+        expected = {_side(i.get("team") or ""): (i.get("runs"), i.get("wickets")) for i in ar if isinstance(i, dict)}
+        if set(expected) != pair or any(type(n) is not int or n < 0 for t in expected.values() for n in t):
+            incomplete += 1
+            continue
+        ar_time = _ts(d.get("date"))
+        if ar_time is None or abs(datetime.fromtimestamp(ar_time, timezone.utc).date().toordinal()
+                                  - datetime.fromtimestamp(st, timezone.utc).date().toordinal()) > 1:
+            unverified += 1
+            continue
+        c.checked += 1
+        matches = published[(st, pair, r.get("gender"), fmt)]
+        if len(matches) != 1:
+            c.problems.append(f"{name}: expected one published fixture, found {len(matches)}")
+            continue
+        archived = matches[0].get("archivedFinal") or {}
+        card = archived.get("card") or []
+        actual = {_side(i.get("team") or ""): (i.get("runs"), i.get("wkts")) for i in card if isinstance(i, dict)}
+        if len(card) != 2 or actual != expected:
+            c.problems.append(f"{name}: stored scorecard exists but built fallback is missing or differs")
+        elif not (matches[0].get("result") or "").strip() and d.get("winner"):
+            c.problems.append(f"{name}: stored winner exists but built fixture result is blank")
+    c.note = f"{screened} screened, {unverified} unverified, {incomplete} incomplete archive"
+    if not c.checked:
+        c.skipped = "no comparable completed scorecards"
+    return c
+
+
 # ------------------------------------------------------------------ run and report
 def _read(path: Path, default=None):
     try:
@@ -491,6 +557,7 @@ def run(site: Path, data: Path, live: dict | None = None, now: float | None = No
     checks += [check_complete_not_void(M), check_void_share(M, today), check_toss(M)]
     docs = [d for f in sorted((data / "provisional").glob("*.json")) if (d := _read(f))]
     checks.append(check_scraped_totals(docs, ball_totals(data, {d.get("match_id", "") for d in docs}) if (data / "balls").is_dir() else None))
+    checks.append(check_final_fixture_cards(fixtures, schedule, docs, now))
     checks += [check_duplicate_fixtures(fixtures), check_unlinked(_read(site / "identity_review.json", []), meta.get("identity_linked"))]
     checks.append(check_hot_rows(_read(site / "hot-rows.json"), meta, now))
     return checks
