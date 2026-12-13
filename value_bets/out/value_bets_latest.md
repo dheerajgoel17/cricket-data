@@ -1,27 +1,27 @@
-# Cricket value bets - 2026-12-13 23:34 IST
+# Cricket value bets - 2026-12-14 00:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 34 prices
-- **feedg**: ok, 0 prices, 0 events
 - **smarkets**: ok, 499 prices
 - **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
+- **feedg**: ok, 0 prices, 0 events
 - **feedk**: ok, 60 prices, 1 events
 - **feedl**: ok, 623 prices, 27 events
 - **feedf**: ok, 122 prices, 5 events
-- **feede**: ok, 1034 prices, 29 events
-- **feedj**: ok, 539 prices, 12 events
-- **feedi**: ok, 3027 prices, 51 events
+- **feedj**: ok, 571 prices, 13 events
+- **feede**: ok, 1142 prices, 32 events
+- **feedi**: ok, 3390 prices, 57 events
 
-Matches starting in next 168h: **44**, markets priced: **488**, value bets: **4** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **46**, markets priced: **515**, value bets: **4** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
 | 12-14 08:45 IST | Nepal vs Canada | Aasif Sheikh To Score 50 | Aasif Sheikh 50+ yes | 5.00 @ feede_lb | 4.51 | 0.2167 | 10.8% | 0.67% | medium |
 | 12-14 20:00 IST | Abu Dhabi Knight Riders vs Dubai Capitals | 1st innings - Du Plessis, Faf to score 50 | Faf Du Plessis 50+ yes | 4.95 @ feedf_p | 4.55 | 0.2217 | 8.8% | 0.55% | medium |
-| 12-15 10:00 IST | Sri Lanka (Women) vs Australia (Women) | To score 50 - Harshitha Samarawickrama | Harshitha Samarawickrama 50+ yes | 4.33 @ feedi_d | 4.11 | 0.2377 | 5.4% | 0.41% | medium |
-| 12-15 10:00 IST | Sri Lanka (Women) vs Australia (Women) | G9182 batter_fours | Ellyse Perry under 2.5 | 2.20 @ feedi_d | 2.09 | 0.5463 | 5.3% | 1.11% | low |
+| 12-15 09:30 IST | Sri Lanka (Women) vs Australia (Women) | To score 50 - Harshitha Samarawickrama | Harshitha Samarawickrama 50+ yes | 4.33 @ feedi_d | 4.11 | 0.2377 | 5.4% | 0.41% | medium |
+| 12-15 10:00 IST | Sri Lanka (Women) vs Australia (Women) | G9182 batter_fours | Ellyse Perry under 2.5 | 2.20 @ feedi_d | 2.09 | 0.5463 | 5.3% | 1.10% | low |
 
 ### Why / notes per bet
 - **Nepal vs Canada / Aasif Sheikh To Score 50 / Aasif Sheikh 50+ yes** - why: Model 22% vs market 23% for 50+ runs; form 26.2 runs/inn recency-weighted ODI (n_eff 32.4; last 5: 8, 17, 19, 19, 7), bats in 98% of games played; at Tribhuvan University International Cricket Ground, Kirtipur: 30 inns avg 28.8; vs Canada: 6 inns avg 10.7. Notes: 3 market source(s) for fair price; model 0.217 vs market 0.226; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
@@ -31,4 +31,4 @@ Matches starting in next 168h: **44**, markets priced: **488**, value bets: **4*
 
 Unmatched team names (add to mappings/teams.csv): Amucc (male), Melbourne Wolves (male), New South Wales Breakers (W) (female), New South Wales Breakers (Wom) (female), New South Wales Breakers (Women) (female), New South Wales Breakers (female), Peshawar Blues (male), Pondicherry (male), Sialkot Blues (male), South Australia (W) (female), South Australia W (female), South Australian (Women) (female), South Australian Scorpions (W) (female), South Australian Scorpions (Wom) (female), South Australian Scorpions (female), Victorian Royals (male), Western Australia (W) (female), Western Australia (Women) (female), Western Australia (female), Western Australia W (female), Western Fury (Wom) (female), Westside Falcons (male)
 
-Runtime 323.4s. Snapshot: `odds_20261213T180440Z.jsonl.gz`
+Runtime 340.2s. Snapshot: `odds_20261213T183043Z.jsonl.gz`

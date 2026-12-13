@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-13T18:11:33Z",
+ "generated_at_utc": "2026-12-13T18:37:33Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -96,29 +96,6 @@
    "chance": 0.4858,
    "edge": 0.2582,
    "edge_pct": 25.8,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-16-south-africa-women-v-india-women|top_score||0|over",
-   "fixture_id": "2026-12-16-south-africa-women-v-india-women",
-   "match": "South Africa Women vs India Women",
-   "format": "ODI",
-   "series": "IND-W vs SA-W 2026",
-   "start_utc": "2026-12-16T08:00:00Z",
-   "start_ist": "2026-12-16 13:30 IST",
-   "key": "top_score",
-   "team": null,
-   "inn": 0,
-   "side": "over",
-   "line": 90.5,
-   "best_odds": 1.9,
-   "best_source": "bc.game",
-   "hits": 25,
-   "played": 38,
-   "window": 20,
-   "chance": 0.625,
-   "edge": 0.1875,
-   "edge_pct": 18.8,
    "bat_first": false
   }
  ]
