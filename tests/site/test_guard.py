@@ -380,3 +380,23 @@ def test_hot_rows_check_passes_a_good_file_skips_a_missing_one_and_names_each_fa
     assert any("lack a field" in p for p in G.check_hot_rows(hot(rows={"a": {"idx": 1}, "b": {"idx": 2}}, lines=3), meta, NOW).problems)
     assert any("says 5 rows" in p for p in G.check_hot_rows(hot(scored=5, lines=3), meta, NOW).problems)
     assert G.check_hot_rows(hot(), meta, NOW).level == G.WARN
+
+
+def test_recent_final_card_guard_separates_oracle_mismatches_from_missing_evidence():
+    st = "2026-11-01T07:30Z"
+    row = {"match_id": "eagles-v-tuskers-AB12", "start_utc": st, "status": "Completed", "format": "T20",
+           "gender": "male", "team_a": "Eagles", "team_b": "Tuskers", "result": ""}
+    oracle = {"match_id": "crex-eagles-v-tuskers-2nd-match-AB12", "date": "2026-11-01",
+              "gender": "male", "match_type": "T20", "team_a": "Eagles", "team_b": "Tuskers", "winner": "Eagles",
+              "innings": [{"team": "Eagles", "runs": 150, "wickets": 6}, {"team": "Tuskers", "runs": 140, "wickets": 10}]}
+    emitted = fx(start=st, status="Completed", fmt="T20", source="src", result="Eagles won by 10 runs")
+    c = G.check_final_fixture_cards([emitted], [row], [oracle], NOW)
+    assert c.checked == 1 and c.level == G.WARN and len(c.problems) == 1
+    correct = {**emitted, "archivedFinal": {"card": [{"team": "Eagles", "runs": 150, "wkts": 6},
+                                                   {"team": "Tuskers", "runs": 140, "wkts": 10}]}}
+    assert not G.check_final_fixture_cards([correct], [row], [oracle], NOW).problems
+    assert G.check_final_fixture_cards([{**correct, "result": ""}], [row], [oracle], NOW).problems
+    assert G.check_final_fixture_cards([correct], [row], [], NOW).checked == 0
+    assert G.check_final_fixture_cards([correct], [{**row, "result": "Match abandoned"}], [oracle], NOW).checked == 0
+    assert G.check_final_fixture_cards([correct], [row], [oracle, {**oracle, "match_id": "crex-other-AB12"}], NOW).checked == 0
+    assert G.check_final_fixture_cards([correct], [row], [{**oracle, "date": "2026-10-25"}], NOW).checked == 0
