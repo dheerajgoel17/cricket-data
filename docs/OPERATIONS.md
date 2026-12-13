@@ -487,3 +487,18 @@ The poller reads each tipster's X timeline in this order, stopping at the first 
 
 ## Broadcaster logos
 The Preview tab's "Watch" row shows each broadcaster's logo, only for broadcasters available in the viewer's country (`/api/geo`). Logos are never files in the repository: `.github/workflows/broadcaster-logos.yml` (every 6 hours, or by hand) runs `site/scripts/resolve-broadcaster-logos.mjs`, which stores a verified external URL per broadcaster in the Supabase table `broadcaster_logos` (migration `20261211_broadcaster_logos.sql`; apply it before the first run). Sources in order: the open channel list (channels.json + logos.json), the public tv-logos repository through the jsDelivr CDN, the free logo CDN by domain, the broadcaster's own site icon, then (last resort, only when the repository variable `BRANDFETCH_CLIENT_ID` is set; its free logo-API client id, also in gitignored `site/.env.local` for local runs) the brand-asset CDN's dark-theme PNG by domain (`logo_source = 'brandfetch'`; the stored URL carries that public client id, as the CDN requires); otherwise the name shows. A source only counts when the name and a country the broadcaster is shown in both match, a PNG must have an alpha channel (transparent on the dark theme), and every URL must load as an image of at most 1.5 MB (an SVG with a script is refused). New channel names on the live match sheets are added automatically (`LIVE_SOURCE_BASE`); an unresolved row is retried after 1, 2, 4... days (at most 30), a resolved one is re-checked every 30 days and goes back to pending when its URL dies. Free sources only (the free plan's client id is the only key); each run resolves at most 25 rows with a pause between requests. Registry (names, aliases, countries, links): `site/packages/engine/broadcasters.js`. Read route: `/api/broadcaster-logos` (public key, one hour). Needs `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (already set) and, optionally, `LIVE_SOURCE_BASE`. Logos belong to their owners and are shown only as a link to that broadcaster.
+
+## Database backup
+Take one before any change to production data or schema (a migration, a repair script, a manual edit). It needs the PostgreSQL client, 17 or newer (`brew install libpq`, free), and the database connection string from the Supabase dashboard (Connect, Session pooler). Both values come from the environment; type them into your shell, never into a file in the repository:
+```bash
+SUPABASE_DB_URL='...' BACKUP_PASSPHRASE='...' scripts/backup_db.sh
+```
+The file lands in `~/db-backups` (or the folder given), encrypted and readable only by you, and is decrypted and read through once before the script reports success. Keep the passphrase apart from the file, and keep a second copy of the file off the machine. It holds the `public`, `private`, `auth`, `storage` and `supabase_migrations` schemas: account data is in it, so do not upload it as a workflow artifact or share it. Images and logs in Storage are not in it, only their rows. Restore into an empty database first and check it (`TARGET_DB_URL`), then copy back what is needed:
+```bash
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BACKUP_PASSPHRASE -in FILE | pg_restore --no-owner -d "$TARGET_DB_URL"
+```
+One table only: add `--data-only --table=NAME` to `pg_restore`.
+
+## Measuring resource use
+Before and after a change that is meant to save something: `scripts/measure_db.sql` (SQL editor: write-log volume by statement, update counts) and `scripts/measure_feeds.browser.js` (browser console on the site: bytes on the wire per polled route). Worker requests and CPU time are in the Cloudflare dashboard. Decide on a larger database plan or a server only from a measurement taken after the savings are live.
+
