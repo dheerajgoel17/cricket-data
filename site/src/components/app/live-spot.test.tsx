@@ -159,3 +159,12 @@ describe("LiveTrack", () => {
     }
   });
 });
+
+it("does not show batter estimates for a surname/initial shared by two current batters", () => {
+  match = live({ players: [
+    { name: "Alex Smith", team: "Alpha", runs: 30, balls: 20, out: false, strike: true },
+    { name: "Adam Smith", team: "Alpha", runs: 24, balls: 18, out: false },
+  ] });
+  const { container } = render(wrap(<BatterSpot r={{ pid: "pid1", name: "A Smith", team: "Alpha", opp: "Beta", fmt: "T20", line: 49.5 }} />));
+  expect(container).toBeEmptyDOMElement();
+});

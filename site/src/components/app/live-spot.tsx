@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MIN_SAMPLE, conditionalReport as conditional, inplayScopes, liveInnings, sideIndex } from "@cricket/engine/inplay.js";
 import { PLAYER_MIN_SAMPLE, PLAYER_RANGE, playerConditional as playerCond } from "@cricket/engine/player-inplay.js";
-import { liveBoard, namesMatch, teamKey } from "@cricket/engine/live.js";
+import { liveBoard, teamKey, uniquePlayerName } from "@cricket/engine/live.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useLiveMatch } from "@/hooks/useLive";
 import { batterHistoryKey } from "@cricket/engine/inplay-history.js";
@@ -101,10 +101,15 @@ export function TeamSpot({ r, fx, teams, className }: { r: any; fx: any; teams: 
 
 /** The same for a batter at the crease (10 to 150 balls in): his own past innings in the same spot against this row's line. Needs his progression shard; nothing shows without it. */
 export function BatterSpot({ r, className }: { r: any; className?: string }) {
-  const { store } = useData();
+  const { store, identity } = useData();
   const { match } = useLiveMatch({ a: r.team, b: r.opp, start: r.start, fmt: r.fmt });
   const fmtIx = FORMATS.indexOf(r.fmt);
-  const bat = useMemo(() => (liveBoard(match)?.batters as any[] | undefined)?.find((b) => namesMatch(b.name, r.name) && b.balls >= PLAYER_RANGE[0] && b.balls <= PLAYER_RANGE[1]) ?? null, [match, r.name]);
+  const sourceId = identity?.sourceOf(r.pid) || "";
+  const bat = useMemo(() => {
+    const sameSide = (liveBoard(match)?.batters || []).filter((p: any) => !p.team || teamKey(p.team) === teamKey(r.team));
+    const b = uniquePlayerName(sameSide, r.name, sourceId);
+    return b && b.balls >= PLAYER_RANGE[0] && b.balls <= PLAYER_RANGE[1] ? b : null;
+  }, [match, r.name, r.team, sourceId]);
   const idx = useMemo(() => (store.P?.id ?? []).indexOf(r.pid), [store, r.pid]);
   const rows = useQuery({ queryKey: ["progression", idx], enabled: bat != null && idx >= 0, staleTime: Infinity, queryFn: () => store.playerProgression(idx) });
   const rep = useMemo(() => (bat && rows.data && store.M ? playerConditional(store, rows.data, { fmt: fmtIx, state: { balls: bat.balls, runs: bat.runs }, line: r.line }) : null), [bat, rows.data, store, fmtIx, r.line]);

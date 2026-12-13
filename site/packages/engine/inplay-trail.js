@@ -2,7 +2,8 @@
 // (scripts/inplay-trail.mjs), /api/trail serves it and the match and player pages draw it. Pre-match lines never come here.
 import { mainLine, marketId } from "./inplay-lines.js";
 import { liveMatchOf, scoreState } from "./inplay-log.js";
-import { namesMatch, teamKey } from "./live.js";
+import { namesMatch, teamKey, uniquePlayerName } from "./live.js";
+import { norm } from "./util.js";
 import { thin } from "./market-series.js";
 
 /** A safety bound on one market's points, not a time window: past it the history is thinned, its first and latest points kept. */
@@ -26,11 +27,24 @@ function scoreText(live, l) {
  */
 export function stepTrail(markets, match, atMs, liveDoc = null) {
   const sides = [match.home, match.away], groups = new Map();
-  // two books' spellings of a batter ("F Yousaf", "Farhan Yousaf") are one market, when exactly one kept or already read history fits the name
+  const roundIds = (match.lines || []).filter((l) => l.kind !== "pick" && !l.held && Number.isFinite(l.line)).map((l) => marketId(l, sides));
+  const publicNames = new Set([...Object.keys(markets), ...roundIds]);
+  const abbreviated = (v) => /^[a-z]{1,2}\s[a-z][a-z]+$/i.test(v);
+  // Two books' spellings can share a market only if the abbreviation identifies one known full name.
   const sameBatter = (id) => {
     if (!id.startsWith("player|") || markets[id]) return id;
     const [, stat, name] = id.split("|");
-    const hits = [...new Set([...Object.keys(markets), ...groups.keys()])].filter((k) => k.startsWith(`player|${stat}|`) && namesMatch(k.split("|")[2], name));
+    const prefix = `player|${stat}|`;
+    const hits = [...new Set([...Object.keys(markets), ...groups.keys()])].filter((k) => {
+      if (!k.startsWith(prefix)) return false;
+      const other = k.split("|")[2];
+      if (norm(other) === norm(name)) return true;
+      if (!(abbreviated(name) || abbreviated(other)) || !namesMatch(other, name)) return false;
+      const short = abbreviated(name) ? name : other;
+      const full = [...publicNames].filter((key) => key.startsWith(prefix)).map((key) => key.split("|")[2])
+        .filter((v) => !abbreviated(v) && namesMatch(v, short));
+      return new Set(full.map(norm)).size === 1;
+    });
     return hits.length === 1 ? hits[0] : id;
   };
   for (const l of match.lines || []) {
@@ -57,10 +71,11 @@ export function stepTrail(markets, match, atMs, liveDoc = null) {
   return { lines, markets: next, changed };
 }
 
-/** A market's history as chart points `[{ t, y }]`. A batter is found by name when the id (a book's spelling) is not there; of several spellings the longest history. */
+/** A market's history as chart points. Without an exact market ID, only one unambiguous player history can be shown. */
 export function trailPoints(doc, { id = "", player = "", stat = "" } = {}) {
   const markets = doc?.markets || {};
-  const hit = markets[id] || Object.values(markets).filter((m) => player && m.stat === stat && namesMatch(m.player, player)).sort((a, b) => b.points.length - a.points.length)[0];
+  const candidate = player ? uniquePlayerName(Object.values(markets).filter((m) => m.stat === stat).map((m) => ({ name: m.player, market: m })), player) : null;
+  const hit = markets[id] || candidate?.market;
   return (hit?.points || []).map(([s, y]) => ({ t: s * 1000, y }));
 }
 

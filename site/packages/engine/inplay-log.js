@@ -2,7 +2,8 @@
 // A row is written when a line (one book, market, subject, innings and line) FIRST APPEARS or its prices MOVE, and when a line comes back after a round in which its book was listed without it
 // (the main line often moves away and back); a repeated identical read writes nothing. Every market the feed gives is kept, including the ones the site hides.
 // Each row carries the match's score at that moment (from /api/live: the batting side, innings, runs / wickets / overs, and for a batter line his own runs and balls). Writes live in site/scripts/inplay-log.mjs.
-import { namesMatch, oversToBalls, teamKey } from "./live.js";
+import { namesMatch, oversToBalls, teamKey, uniquePlayerName } from "./live.js";
+import { norm } from "./util.js";
 import { FEED_BOOK, sameTeam } from "./inplay-lines.js";
 
 const HOURS_3 = 3 * 3600e3;
@@ -51,16 +52,26 @@ function currentInnings(lm) {
  * `inn` is his side's own innings number (1, or 1 / 2 in a Test): the position of that innings among the side's innings on the card.
  */
 export function batterOf(lm, name) {
-  const card = lm.card || [];
-  for (let k = card.length - 1; k >= 0; k--) {
-    const ci = card[k];
-    const row = (ci.batters || []).find((p) => namesMatch(p.name, name));
-    if (row || (ci.yetToBat || []).some((n) => namesMatch(n, name))) {
-      const inn = card.filter((x) => sameTeam(x.team, ci.team)).indexOf(ci) + 1;
-      return { side: ci.team, inn: inn || 1, runs: row ? num(row.runs) : 0, balls: row ? num(row.balls) : 0 };
+  const card = lm.card || [], people = new Map();
+  for (const ci of card) {
+    const at = card.filter((x) => sameTeam(x.team, ci.team)).indexOf(ci) + 1;
+    const batters = ci.batters || [];
+    const named = [...batters, ...(ci.yetToBat || []).filter((n) => !batters.some((b) => norm(b.name) === norm(n))).map((n) => ({ name: n, runs: 0, balls: 0 }))];
+    for (const p of named) {
+      if (!norm(p.name)) continue;
+      // A later innings for the same identity supersedes the earlier figures; a different side never does.
+      const key = `${teamKey(ci.team)}|${p.id || norm(p.name)}`;
+      people.set(key, { id: p.id, name: p.name, side: ci.team, inn: at || 1, runs: num(p.runs), balls: num(p.balls) });
     }
   }
-  const p = (lm.players || []).find((x) => x.runs != null && namesMatch(x.name, name));
+  const found = uniquePlayerName([...people.values()], name);
+  if (found) {
+    const { side, inn, runs, balls } = found;
+    return { side, inn, runs, balls };
+  }
+  // An ambiguous card is authoritative evidence not to attribute a score; do not let a smaller fallback pick one.
+  if ([...people.values()].some((p) => namesMatch(p.name, name))) return null;
+  const p = uniquePlayerName((lm.players || []).filter((x) => x.runs != null), name);
   if (!p) return null;
   const begun = (lm.innings || []).filter((i) => i.runs != null && sameTeam(i.team, p.team)).length;
   return { side: p.team, inn: begun || 1, runs: num(p.runs), balls: num(p.balls) };

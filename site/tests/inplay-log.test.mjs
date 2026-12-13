@@ -320,3 +320,13 @@ test("the snapshot run logs each round after saving it, never delays or fails a 
   const quiet = await run({ read: async () => [], save: async () => {}, record: async () => { throw new Error("must not be called"); }, sleep: async () => {} });
   assert.deepEqual(quiet, { reads: 1, saved: 1, failed: 0, matches: 0, logged: 0, unchanged: 0 });
 });
+
+test("score logging never attributes a batter snapshot to a different same-initial player", () => {
+  const first = { id: "alex", name: "Alex Smith", runs: 16, balls: 11 };
+  const second = { id: "adam", name: "Adam Smith", runs: 42, balls: 24 };
+  const feed = { card: [{ team: "Alpha", batters: [second, first] }], players: [second] };
+  assert.equal(batterOf(feed, "Alex Smith")?.runs, 16);
+  assert.equal(batterOf(feed, "A Smith"), null);
+  assert.equal(batterOf({ card: [{ team: "Alpha", batters: [second] }] }, "Alex Smith"), null);
+  assert.equal(batterOf({ card: [{ team: "Alpha", batters: [first] }] }, "A Smith")?.runs, 16);
+});
