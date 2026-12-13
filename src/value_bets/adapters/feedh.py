@@ -5,7 +5,8 @@ The book and its host are deployment configuration, never code (docs/OPERATIONS.
 ``Skip`` unless ``GITHUB_ACTIONS`` is set (tests use ``*.invalid`` hosts only). On GitHub it always goes through the Cloudflare Worker relay
 (``FEEDH_RELAY`` / ``FEEDH_RELAY_KEY``, or Feed G's pair when those still point at the Worker); there is no direct call, so a home IP is never on the book's logs. Polite: one sport listing, then every
 in-horizon game and competition page (internationals first), ``FEEDH_SPACING_SECS`` apart, one attempt each; a 429 ends the run and
-``FEEDH_BUDGET_SECS`` stops new pages.
+``FEEDH_BUDGET_SECS`` stops new pages. If the book moves and redirects the same request elsewhere, the redirect is followed through the
+relay (``request``); any other redirect is an error that says so.
 
 Rows are the player markets the other books already map: "Batsman Runs / Sixes / Fours - Last, First" and "Bowler Wickets - Last, First"
 over/unders, "Player Performance - Last, First" (fantasy points: 1 per run, 20 per wicket, 10 per catch, 25 per stumping; the book's
@@ -43,6 +44,8 @@ NAME = "feedh"
 AUTO = True  # on whenever FEEDH_URL and FEEDH_NAME are set; no need to list it in CV_SOURCES
 SOURCE = "feedh_d"
 CRIC = 215
+API = "/xapi/"  # everything the book is asked for is under this path; what stands before it is FEEDH_URL
+HOPS = 2  # redirects followed for one request (a moved host, then its own canonical form)
 SKIP_PATH = re.compile(r"virtual|simulated|electronic|\bsrl\b|long term|futures", re.I)
 INTL_PATH = re.compile(r"\binternational\b|\bworld cup\b|\basia cup\b|\btri[- ]?series\b|\btests?\b series|\bodi series\b|\bt20 series\b", re.I)
 TEST = re.compile(r"\btests?\b|ashes", re.I)
@@ -146,10 +149,12 @@ def on_runner() -> bool:
 
 
 def _http_body(err: urllib.error.HTTPError) -> str:
-    """The Worker/book body on a 4xx (``host not allowed``, ``forbidden``), else empty. ``HTTPError.read`` is one-shot."""
+    """The Worker/book body on a 4xx (``host not allowed``, ``forbidden``), else empty. ``HTTPError.read`` is one-shot.
+    The relay writes the refused host after ``host not allowed``; it is dropped, because the repository's logs are public."""
     try:
         raw = err.read() if err.fp is not None else b""
-        return raw.decode("utf-8", "replace").strip()[:80]
+        text = raw.decode("utf-8", "replace").strip()
+        return "host not allowed" if text.startswith("host not allowed") else text[:80]
     except Exception:
         return ""
 
@@ -165,8 +170,28 @@ def _relay_headers(url: str, key: str) -> dict[str, str]:
     }
 
 
-def request(url: str):
-    """One GET through the free Mumbai Worker hop. Direct only for test hosts. A laptop never reaches a real book."""
+def moved_root(url: str, location: str) -> str | None:
+    """The new sportsbook root when a redirect from ``url`` serves the same request (same API path and query) elsewhere over https, else None.
+    A redirect to a front page or a notice page is not that, and is never followed."""
+    root = url.split(API, 1)[0]
+    rest, target = url[len(root):], urllib.parse.urljoin(url, location)
+    if not rest or target == url or not target.startswith("https://") or not target.endswith(rest):
+        return None
+    return target[:-len(rest)]
+
+
+def _moved_reason(url: str, location: str) -> str:
+    """Why a redirect stopped the source, for the public log and the source-status page: what to change, naming no host."""
+    if not location:
+        return "the book moved and the relay does not pass on where to (redeploy relay/; docs/OPERATIONS.md)"
+    return f"the book moved to {describe(url, location)}: set FEEDH_URL (docs/OPERATIONS.md)"
+
+
+def request(url: str, moved: dict[str, str] | None = None):
+    """One GET through the free Mumbai Worker hop. Direct only for test hosts. A laptop never reaches a real book.
+
+    The relay does not follow redirects; it names the target in ``x-relay-location``. A redirect that serves the same request elsewhere is
+    followed through the relay (whose allow list still has to name the new host) and remembered in ``moved`` for the rest of the run."""
     if not on_runner() and not lab(url):
         raise Skip("Feed H does not run on a local machine")
     rl = relay()
@@ -174,14 +199,28 @@ def request(url: str):
         if lab(url):
             return http_json(url, retries=0)[0]
         raise Skip("FEEDH_RELAY not set (never call the book directly)")
-    try:
-        return http_json(
-            f"{rl[0]}?u={urllib.parse.quote(url, safe='')}",
-            headers=_relay_headers(url, rl[1]),
-            retries=0,
-        )[0]
-    except urllib.error.HTTPError as e:
-        raise urllib.error.HTTPError(e.url, e.code, _http_body(e) or e.reason, e.hdrs, None) from e
+    moved = {} if moved is None else moved
+    root = url.split(API, 1)[0]
+    rest = url[len(root):]
+    at = moved.get(root, root) + rest
+    for hop in range(HOPS + 1):
+        try:
+            got = http_json(f"{rl[0]}?u={urllib.parse.quote(at, safe='')}", headers=_relay_headers(at, rl[1]), retries=0)[0]
+        except urllib.error.HTTPError as e:
+            if not 300 <= e.code < 400:
+                detail = _http_body(e)
+                if hop and detail == "host not allowed":
+                    detail = "the book moved to a host the relay refuses: add it to RELAY_ALLOW_EXTRA (docs/OPERATIONS.md)"
+                raise urllib.error.HTTPError(e.url, e.code, detail or e.reason, e.hdrs, None) from e
+            location = (e.hdrs.get("x-relay-location") if e.hdrs else None) or ""
+            new = moved_root(at, location) if location else None
+            if new is None or hop == HOPS:
+                raise urllib.error.HTTPError(e.url, e.code, _moved_reason(at, location), e.hdrs, None) from e
+            at = new + rest
+            continue
+        if at != url:
+            moved[root] = at[:len(at) - len(rest)]
+        return got
 
 
 def _peek(url: str, rl: tuple[str, str]) -> tuple[int, str, bytes, str]:
@@ -228,6 +267,12 @@ def probe(peek=_peek) -> list[str]:
     return out
 
 
+def _site(hostname: str) -> str:
+    """The registrable part of a host name, roughly: the last two labels, three when the middle one is short (``co.uk``)."""
+    labels = hostname.split(".")
+    return ".".join(labels[-3:] if len(labels) > 2 and len(labels[-2]) <= 3 else labels[-2:])
+
+
 def describe(asked: str, location: str) -> str:
     """Where a redirect from ``asked`` leads, in words and a path, naming no host."""
     a, b = urllib.parse.urlparse(asked), urllib.parse.urlparse(urllib.parse.urljoin(asked, location))
@@ -236,13 +281,13 @@ def describe(asked: str, location: str) -> str:
         where = "the same host"
     elif x == y:
         where = "the same host with www added or removed"
-    elif y.endswith(f".{x}") or x.endswith(f".{y}") or x.split(".")[-2:] == y.split(".")[-2:]:
+    elif y.endswith(f".{x}") or x.endswith(f".{y}") or _site(x) == _site(y):
         where = "another subdomain of the same domain"
     else:
         where = "another domain"
     name = (os.environ.get("FEEDH_NAME") or "").strip()
     path = re.sub(re.escape(name), "…", b.path, flags=re.I) if name else b.path
-    for label in {*x.split(".")[:-1], *y.split(".")[:-1]}:
+    for label in {_site(x).split(".")[0], _site(y).split(".")[0]}:  # the book's brand can also sit in the path
         if len(label) > 3:
             path = re.sub(re.escape(label), "…", path, flags=re.I)
     return f"{where}, path {path or '/'}" + ("" if b.scheme == "https" else f" (over {b.scheme})") + (" with a different query" if b.query != a.query else "")
@@ -578,7 +623,8 @@ def fetch(fetched_at: str):
     if not relay() and not lab(s["URL"]):
         raise Skip("FEEDH_RELAY not set (never call the book directly)")
     base = host("FEEDH_URL")
-    pace = Pace(config.get("FEEDH_SPACING_SECS"), lambda u: request(u))
+    moved: dict[str, str] = {}
+    pace = Pace(config.get("FEEDH_SPACING_SECS"), lambda u: request(u, moved))
     deadline = time.monotonic() + config.get("FEEDH_BUDGET_SECS")
     now, horizon = parse_ts(fetched_at), parse_ts(fetched_at) + dt.timedelta(hours=config.get("FEEDH_HORIZON_HOURS"))
     info: dict = {"events": 0, "rows": 0, "fancy": 0, "catalogue": 0, "left_out": Counter()}

@@ -1,5 +1,6 @@
 import copy
 import urllib.error
+import urllib.parse
 
 import pytest
 
@@ -498,3 +499,129 @@ def test_every_day_and_session_run_market_is_a_match_fancy_line_not_a_batter():
     mapped = {c["name"]: c["mapped"] for c in cat}
     assert mapped["Total 1st Day Runs"] == "day_1_runs" and mapped["Day 2 Total Runs"] == "day_2_runs"
     assert mapped["Day 1 - 1st Session"] == "day_1_s1_runs"
+
+
+def _moved_book(monkeypatch, answer):
+    """A relay in front of ``answer(book_url)``, which returns JSON or raises ``_status``; -> the book addresses asked."""
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("FEEDH_URL", ROOT)
+    monkeypatch.setenv("FEEDH_NAME", "Bookname")
+    monkeypatch.setenv("FEEDH_RELAY", "https://relay.invalid/api/relay")
+    monkeypatch.setenv("FEEDH_RELAY_KEY", "k-1")
+    monkeypatch.setenv("CV_FEEDH_SPACING_SECS", "0")
+    asked = []
+
+    def fake(url, retries=1, **kw):
+        assert url.startswith("https://relay.invalid/api/relay?u=")  # a redirect is never followed around the relay
+        asked.append(urllib.parse.unquote(url.split("?u=", 1)[1]))
+        return answer(asked[-1]), {}
+
+    monkeypatch.setattr(feedh, "http_json", fake)
+    return asked
+
+
+def _status(code, location=None, body=""):
+    return urllib.error.HTTPError("https://relay.invalid/api/relay", code, "Moved Permanently", {"x-relay-location": location} if location else {}, _Body(body))
+
+
+def _reason(err) -> str:
+    assert "invalid" not in err.reason  # the run's logs are public: a reason names no host
+    return err.reason
+
+
+def test_a_book_that_moved_is_followed_through_the_relay_and_remembered(monkeypatch):
+    def answer(url):
+        if url.startswith(ROOT):
+            raise _status(301, url.replace(ROOT, "https://moved.invalid/sb"))
+        return [event([])] if "includeMarkets=false" in url else [event(MARKETS)]
+
+    asked = _moved_book(monkeypatch, answer)
+    rows, _ = feedh.fetch(STAMP)
+    assert rows
+    assert asked[0].startswith(f"{ROOT}/xapi/") and all(u.startswith("https://moved.invalid/sb/xapi/") for u in asked[1:])
+
+
+def test_a_redirect_to_another_page_is_an_error_that_says_where_without_naming_it(monkeypatch):
+    def answer(url):
+        raise _status(302, "https://bookname-notice.invalid/bookname/closed")
+
+    asked = _moved_book(monkeypatch, answer)
+    with pytest.raises(urllib.error.HTTPError) as ei:
+        feedh.fetch(STAMP)
+    assert len(asked) == 1 and ei.value.code == 302
+    assert _reason(ei.value) == "the book moved to another domain, path /…/closed with a different query: set FEEDH_URL (docs/OPERATIONS.md)"
+
+
+def test_a_redirect_the_relay_does_not_pass_on_says_to_redeploy_it(monkeypatch):
+    def answer(url):
+        raise _status(301)
+
+    _moved_book(monkeypatch, answer)
+    with pytest.raises(urllib.error.HTTPError) as ei:
+        feedh.fetch(STAMP)
+    assert "redeploy relay/" in _reason(ei.value)
+
+
+def test_a_new_host_the_relay_refuses_says_to_add_it(monkeypatch):
+    def answer(url):
+        if url.startswith(ROOT):
+            raise _status(301, url.replace(ROOT, "https://moved.invalid"))
+        raise _status(403, body="host not allowed:moved.invalid")
+
+    _moved_book(monkeypatch, answer)
+    with pytest.raises(urllib.error.HTTPError) as ei:
+        feedh.fetch(STAMP)
+    assert ei.value.code == 403 and "RELAY_ALLOW_EXTRA" in _reason(ei.value)
+
+
+def test_a_redirect_loop_ends(monkeypatch):
+    def answer(url):
+        other = url.replace(ROOT, "https://b.invalid") if url.startswith(ROOT) else url.replace("https://b.invalid", ROOT)
+        raise _status(301, other)
+
+    asked = _moved_book(monkeypatch, answer)
+    with pytest.raises(urllib.error.HTTPError):
+        feedh.fetch(STAMP)
+    assert len(asked) == feedh.HOPS + 1
+
+
+def test_the_refused_host_is_kept_out_of_the_reason(monkeypatch):
+    def answer(url):
+        raise _status(403, body="host not allowed:feedh.invalid")
+
+    _moved_book(monkeypatch, answer)
+    with pytest.raises(urllib.error.HTTPError) as ei:
+        feedh.fetch(STAMP)
+    assert ei.value.reason == "host not allowed"
+
+
+def test_only_the_same_request_over_https_counts_as_a_move():
+    url = "https://a.invalid/sports/xapi/rest/events?x=1"
+    assert feedh.moved_root(url, "https://b.invalid/xapi/rest/events?x=1") == "https://b.invalid"
+    assert feedh.moved_root(url, "/en/xapi/rest/events?x=1") == "https://a.invalid/en"
+    for elsewhere in ("https://b.invalid/", "https://b.invalid/xapi/rest/events", "http://b.invalid/xapi/rest/events?x=1", url):
+        assert feedh.moved_root(url, elsewhere) is None, elsewhere
+
+
+def test_a_redirect_is_described_without_a_host():
+    asked = "https://sports.book.invalid/xapi/rest/events?x=1"
+    assert feedh.describe(asked, "/blocked") == "the same host, path /blocked with a different query"
+    assert feedh.describe(asked, "https://www.sports.book.invalid/xapi/rest/events?x=1") == "the same host with www added or removed, path /xapi/rest/events"
+    assert feedh.describe(asked, "https://m.book.invalid/xapi/rest/events?x=1").startswith("another subdomain of the same domain, path")
+    assert feedh.describe(asked, "http://other.test/").startswith("another domain, path / (over http)")
+
+
+def test_the_probe_names_no_host(monkeypatch):
+    _moved_book(monkeypatch, lambda url: {})
+    seen = []
+
+    def peek(url, rl):
+        seen.append(url)
+        if len(seen) > 1:
+            return 403, "", b"host not allowed:www.feedh.invalid", ""
+        return 301, "https://moved.invalid/xapi/rest/events", b"", "301"
+
+    out = feedh.probe(peek)
+    assert "invalid" not in "\n".join(out)
+    assert out[0].startswith("events, as configured: HTTP 301 from the book, empty, redirects to another domain")
+    assert out[2] == "events, www added: HTTP 403 from the relay, not the book, text (the relay's allow list refuses that host)"

@@ -222,6 +222,10 @@ jobs:
             sleep $((i * 10))
           done
           echo "::error::push failed after retries"; exit 1
+      - name: Fail the run if an odds source has been down for a day
+        # after the commit, so the other sources' outputs are kept; one bad read does not reach this (docs/OPERATIONS.md)
+        if: github.event_name != 'pull_request' && github.event.schedule != '0 7 * * 0'
+        run: python3 scripts/report_stale_sources.py
       - name: Upload odds snapshots (rotated by artifact retention, not committed)
         if: always()
         uses: actions/upload-artifact@v4

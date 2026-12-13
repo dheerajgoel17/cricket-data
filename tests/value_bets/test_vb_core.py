@@ -348,11 +348,30 @@ def test_source_health_names_the_books_and_carries_last_ok():
         "feedh": {"status": "skipped", "reason": "not set"},
     }
     out = source_health(status, prev, names, "2026-12-04T15:00:00Z")
-    assert out["feedg"] == {"status": "error", "reason": "HTTPError: HTTP Error 402", "books": ["BookG Fancy"], "last_ok_utc": "2026-12-04T10:00:00Z"}
+    assert out["feedg"] == {"status": "error", "reason": "HTTPError: HTTP Error 402", "books": ["BookG Fancy"], "last_ok_utc": "2026-12-04T10:00:00Z",
+                            "failing_since_utc": "2026-12-04T15:00:00Z"}
     assert out["feedf"]["books"] == ["BookF Fancy", "BookF Premium"] and out["feedf"]["last_ok_utc"] == "2026-12-04T15:00:00Z"
     assert out["moviodds_bet365"]["books"] == ["bet365"]
     assert "books" not in out["smarkets"] and out["smarkets"]["last_ok_utc"] == "2026-12-04T15:00:00Z"
     assert "last_ok_utc" not in out["feedh"] and status["feedg"] == {"status": "error", "reason": "HTTPError: HTTP Error 402"}  # input untouched
+
+
+def test_source_health_dates_a_string_of_failures_from_its_first_run():
+    from value_bets.pipeline import source_health
+
+    def runs(*statuses):
+        prev = {}
+        for hour, status in enumerate(statuses):
+            prev = source_health({"feedh": status}, prev, {}, f"2026-12-04T{hour:02d}:00:00Z")
+        return prev["feedh"].get("failing_since_utc")
+
+    ok, down = {"status": "ok", "rows": 5}, {"status": "error", "reason": "HTTPError: HTTP Error 301"}
+    empty = {"status": "ok", "rows": 0, "stopped": "HTTP 503"}
+    assert runs(down, down, down) == "2026-12-04T00:00:00Z"
+    assert runs(down, ok) is None and runs(down, ok, down) == "2026-12-04T02:00:00Z"
+    assert runs(empty, down) == "2026-12-04T00:00:00Z"  # stopped early with nothing is a failure too
+    assert runs({"status": "ok", "rows": 0}) is None and runs({"status": "ok", "rows": 3, "stopped": "time budget"}) is None
+    assert runs(down, {"status": "skipped", "reason": "not set"}) is None
 
 
 def test_a_state_named_after_its_country_is_not_the_national_side():

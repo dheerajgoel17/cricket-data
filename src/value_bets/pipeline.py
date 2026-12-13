@@ -267,8 +267,9 @@ def pull_odds(stamp):
 
 
 def source_health(status: dict, prev: dict, names: dict[str, str], stamp: str) -> dict:
-    """Each source's status for the internal source-status page (``/admin/sources``): the book names it is published under (``books``, public already in ``book_lines.json``) and
-    ``last_ok_utc`` (this run's time when it priced, else carried over from the previous file, so a failing source says since when)."""
+    """Each source's status for the internal source-status page (``/admin/sources``): the book names it is published under (``books``, public already in ``book_lines.json``),
+    ``last_ok_utc`` (this run's time when it priced, else carried over from the previous file, so a failing source says since when) and ``failing_since_utc`` (the first run of an
+    unbroken string of failures: an error, or stopped early with nothing). scripts/report_stale_sources.py turns the job red once that is a day old."""
     out = {}
     for key, st in status.items():
         s = dict(st)
@@ -278,6 +279,8 @@ def source_health(status: dict, prev: dict, names: dict[str, str], stamp: str) -
         ok = stamp if st.get("status") == "ok" else (prev.get(key) or {}).get("last_ok_utc")
         if ok:
             s["last_ok_utc"] = ok
+        if st.get("status") == "error" or (st.get("status") == "ok" and st.get("stopped") and not st.get("rows")):
+            s["failing_since_utc"] = (prev.get(key) or {}).get("failing_since_utc") or stamp
         out[key] = s
     return out
 
