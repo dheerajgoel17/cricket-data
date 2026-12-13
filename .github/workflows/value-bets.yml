@@ -133,6 +133,7 @@ jobs:
         with:
           path: .sitecache
           key: fancy-dl2-${{ steps.day.outputs.d }}  # separate from the Site cache, which also holds the people register
+          restore-keys: fancy-dl2-  # an earlier day's archive stands in when today's download fails (it is only replaced by a download that validated)
       - name: Download Base ball-by-ball (once a day)
         id: base_download
         if: github.event.schedule != '0 7 * * 0' && steps.dl.outputs.cache-hit != 'true'
@@ -144,7 +145,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .sitecache
-          key: fancy-dl1-${{ steps.day.outputs.d }}
+          key: ${{ steps.dl.outputs.cache-primary-key }}
       - name: Fancy edge alerts (site data built, then scored by the site's engine)
         id: fancy_alerts
         # the same data build the Site workflow runs (without photos), written outside the repository; the alert file is rewritten whole each run, and a failure leaves the last one in place

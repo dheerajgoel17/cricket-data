@@ -33,6 +33,27 @@ def test_the_parser_sees_the_steps():
     assert len(FLOWS) > 10 and sum(len(steps(p)) for p in FLOWS) > 50
 
 
+def test_a_cache_is_saved_under_the_name_it_is_restored_by():
+    """A save key of its own never matches the restore, so every run downloads again and a failed download has nothing to fall back on."""
+    pairs = 0
+    for p in FLOWS:
+        found = steps(p)
+        for save in (s for s in found if "actions/cache/save@" in s):
+            key = re.search(r"^\s+key: (.+)$", save, re.M).group(1)
+            restores = [s for s in found if "actions/cache/restore@" in s]
+            ids = [re.search(r"^\s+id: (\S+)", s, re.M) for s in restores]
+            keys = [re.search(r"^\s+key: ([^#\n]+)", s, re.M).group(1).strip() for s in restores]
+            keys += [f"${{{{ steps.{i.group(1)}.outputs.cache-primary-key }}}}" for i in ids if i]
+            assert key.strip() in keys, f"{p.name}: saves {key}, restores {keys}"
+            pairs += 1
+    assert pairs
+
+
+def test_a_failed_archive_download_still_has_an_earlier_copy_to_read():
+    restore = next(s for s in steps(ROOT / ".github" / "workflows" / "value-bets.yml") if "actions/cache/restore@" in s)
+    assert re.search(r"^\s+restore-keys: fancy-dl2-(\s|$)", restore, re.M)
+
+
 def test_a_pipe_into_tee_keeps_the_exit_code():
     bad = [f"{p.name}: {s.strip().splitlines()[0]}" for p in FLOWS for s in steps(p)
            if re.search(r"\|\s*tee\b", s) and not re.search(r"shell: bash|pipefail|PIPESTATUS", s)]
