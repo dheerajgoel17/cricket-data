@@ -1,4 +1,4 @@
-// GET /api/live -> {asOf, source, matches[]} (wrapped with DATA_WRAP_KEY when set). Source A only, cached ~3 s.
+// GET /api/live -> {asOf, source, matches[]} (plain JSON; wrapped only when WRAP_ROUTES names "live"). Source A only, cached ~3 s.
 // The source's home list still shows a Test at stumps after the schedule page (live and upcoming only, cached ~5 min) has dropped it; both pages give match URLs and scores. Only matches the books price are kept.
 // A finished match drops off those pages soon after the end; a priced one that began in the keep window (24 h, 6 days for a Test, including close of play) is then read from its own match page (the path is in our schedule file).
 // For live ones (and ones about to start) the match page (max-age 10 s) adds fresh scores, the current pair, partnership and run rates,
@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { LIVE_SCORE_TTL_MS } from "@cricket/engine/live.js";
 import { createFeed } from "@cricket/engine/feed.js";
 import { identityIndex, NO_IDENTITY } from "@cricket/engine/identity.js";
-import { wireSync } from "@cricket/engine/wrap-node.js";
+import { wireFeed } from "@cricket/engine/wrap-node.js";
 import { snapshot as inplaySnapshot } from "./inplay.js";
 
 // Where the pages live is configuration, not code: LIVE_SOURCE_BASE (no trailing slash) comes from the deployment's environment variables.
@@ -66,8 +66,7 @@ function identityLoader(readIdentity) {
 }
 
 async function send(res, status, body) {
-  const out = wireSync(body, process.env.DATA_WRAP_KEY);
-  return res.status(status).json(out);
+  return res.status(status).json(wireFeed("live", body));
 }
 
 export function liveHandler(readIdentity = () => readFile(join(process.cwd(), IDENTITY_FILE), "utf8").then(JSON.parse)) {

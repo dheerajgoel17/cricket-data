@@ -1,9 +1,9 @@
-// GET /api/inplay -> {asOf, source: "inplay", matches[]} (wrapped with DATA_WRAP_KEY when set), cached ~15 s with one read in flight at a time.
+// GET /api/inplay -> {asOf, source: "inplay", matches[]} (plain JSON; wrapped only when WRAP_ROUTES names "inplay"), cached ~15 s with one read in flight at a time.
 // The in-play lines the price feed lists for matches that have started (player innings runs, a side's innings total). A GitHub run keeps the latest copy in Supabase while a match is on
 // (scripts/inplay-snapshot.mjs, started every minute by the scheduler Worker); this route only reads that row with the project's public key, so the feed's address never leaves GitHub.
 // A copy older than STALE_MS is not shown (an old price is worse than none), and without SUPABASE_URL / SUPABASE_ANON_KEY the list is empty. Nothing is stored here or in the pre-match files.
 import { LIVE_TTL_MS } from "@cricket/engine/live.js";
-import { wireSync } from "@cricket/engine/wrap-node.js";
+import { wireFeed } from "@cricket/engine/wrap-node.js";
 
 const UA = "cricket-props-hub-inplay/0.1 (server)";
 const FETCH_MS = 6000;
@@ -37,7 +37,7 @@ export async function snapshot(now = Date.now()) {
 export const lastBody = () => last?.body || null;
 
 async function send(res, status, body) {
-  return res.status(status).json(wireSync(body, process.env.DATA_WRAP_KEY));
+  return res.status(status).json(wireFeed("inplay", body));
 }
 
 export default async function handler(req, res) {

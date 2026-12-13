@@ -23,3 +23,12 @@ export function wireSync(obj, secret) {
   const s = String(secret || "").trim();
   return s ? wrapSync(obj, s) : obj;
 }
+
+/**
+ * The polled feeds (`live`, `inplay`) go out as plain JSON: a wrapped body is random base64 that no edge can compress (340 KB and 1.24 MB a poll instead of
+ * about 42 KB and 97 KB), and every client passes a plain body through. WRAP_ROUTES="live,inplay" wraps the routes it names again, with no code change.
+ */
+export function wireFeed(route, obj, env = process.env) {
+  const wrapped = String(env.WRAP_ROUTES || "").split(",").some((r) => r.trim() === route);
+  return wrapped ? wireSync(obj, env.DATA_WRAP_KEY) : obj;
+}
