@@ -98,5 +98,10 @@
   "edge": 0.1318,
   "start_utc": "2026-12-15T04:30:00Z",
   "alerted_at": "2026-12-13T21:35:34.335934+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_fours||Josh Philippe under 1.5|1.5|under": {
+  "edge": 0.0532,
+  "start_utc": "2026-12-15T08:15:00Z",
+  "alerted_at": "2026-12-13T22:35:36.243140+00:00"
  }
 }
