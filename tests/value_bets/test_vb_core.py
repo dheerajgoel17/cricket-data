@@ -353,3 +353,17 @@ def test_source_health_names_the_books_and_carries_last_ok():
     assert out["moviodds_bet365"]["books"] == ["bet365"]
     assert "books" not in out["smarkets"] and out["smarkets"]["last_ok_utc"] == "2026-12-04T15:00:00Z"
     assert "last_ok_utc" not in out["feedh"] and status["feedg"] == {"status": "error", "reason": "HTTPError: HTTP Error 402"}  # input untouched
+
+
+def test_a_state_named_after_its_country_is_not_the_national_side():
+    """One offer "South Australia (W) v Western Australia (W)" read both sides as Australia: it crashed the pipeline, and with only one
+    state side it would have scored that side on the national team's record."""
+    t = TeamResolver({"male": {"Australia": 300, "Ireland": 90, "South Africa": 200},
+                      "female": {"Australia": 150, "Wales": 5, "New Zealand": 90}})
+    for name in ("South Australia", "Western Australia", "Northern Ireland"):
+        assert t.resolve(name, "male") is None, name
+    for name in ("South Australia (W)", "Western Australia Women", "New South Wales (W)"):
+        assert t.resolve(name, "female") is None, name
+    assert t.resolve("Australia", "male") == "Australia" and t.resolve("South Africa", "male") == "South Africa"
+    assert t.resolve("Australia (W)", "female") == "Australia" and t.resolve("New Zealand Women", "female") == "New Zealand"
+
