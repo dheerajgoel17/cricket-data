@@ -48,5 +48,10 @@
   "edge": 0.053,
   "start_utc": "2026-12-15T04:30:00Z",
   "alerted_at": "2026-12-13T13:33:32.494339+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-15|batter_milestone||Maddy Green 50+ no|49.5|under": {
+  "edge": 0.067,
+  "start_utc": "2026-12-15T03:00:00Z",
+  "alerted_at": "2026-12-13T14:33:26.513186+00:00"
  }
 }
