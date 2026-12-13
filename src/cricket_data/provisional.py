@@ -71,9 +71,12 @@ def load_provisional(store: Store) -> list[tuple[Path, MatchRecord]]:
     out = []
     for p in sorted(_dir(store).glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
+        # Audit and ID-repair metadata belong to the saved document, not the score records.
         players = [PlayerPerf(**{k: (int(v) if k in _INTS and v != "" else v)
-                                 for k, v in pl.items() if k != "points"}) for pl in d.pop("players", [])]
-        out.append((p, MatchRecord(**{k: v for k, v in d.items() if k != "players"}, players=players)))
+                                 for k, v in pl.items() if k not in {"points", "split_from"}})
+                   for pl in d.pop("players", [])]
+        d.pop("checked", None)
+        out.append((p, MatchRecord(**d, players=players)))
     return out
 
 

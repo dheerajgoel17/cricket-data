@@ -24,6 +24,27 @@ def test_pending_provisional_kept(tmp_path):
     assert len(load_provisional(s)) == 1
 
 
+def test_reconcile_reads_provisional_audit_metadata_without_rewriting_it(tmp_path):
+    s = Store(tmp_path)
+    rec = prov()
+    rec.innings = [{"team": "Australia", "runs": 171, "wickets": 10, "balls": 115}]
+    rec.players[0].source_player_id = "synthetic-source-id"
+    rec.players[0].player_id = "synthetic-player-id"
+    path = write_provisional(s, rec)
+    doc = json.loads(path.read_text())
+    doc["checked"] = "2026-10-01"
+    doc["players"][0]["split_from"] = "synthetic-prior-id"
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    original = path.read_bytes()
+
+    [(loaded_path, loaded)] = load_provisional(s)
+    assert loaded_path == path
+    assert loaded.innings == rec.innings
+    assert loaded.players == rec.players
+    assert reconcile(s, today=date(2026, 10, 2))["pending"] == 1
+    assert path.read_bytes() == original
+
+
 def test_landing_deletes_provisional_and_logs(tmp_path):
     s = Store(tmp_path)
     write_provisional(s, prov())
