@@ -123,15 +123,21 @@ def _cmd_update(a: argparse.Namespace, browser) -> int:
     # Initialize scraper run report
     report = ScraperRunReport(started_at=datetime.now().isoformat())
     
-    if a.zip:
-        stats = _ingest_zip(store, Path(a.zip))
-    else:
-        z = download(a.dataset)
+    z = None
+    try:
+        z = Path(a.zip) if a.zip else download(a.dataset)
+    except RuntimeError as exc:
+        # With scrapers on, Base is one source among several: the run records the failure and goes on (reconcile catches up once it is back). Without them it is the whole job.
+        if not a.enable_scraper:
+            raise
+        print(f"warning: {exc}", file=sys.stderr)
+        report.add_failure(ScraperFailure(source="base", error_type=type(exc).__name__, error_message=str(exc), timestamp=datetime.now().isoformat()))
+    if z:
         try:
-            stats = _ingest_zip(store, z)
+            print(f"cricsheet: {_ingest_zip(store, z)}")
         finally:
-            z.unlink(missing_ok=True)  # never keep the archive: saves space
-    print(f"cricsheet: {stats}")
+            if not a.zip:
+                z.unlink(missing_ok=True)  # never keep the archive: saves space
 
     since = date.today() - timedelta(days=a.provisional_days)
     sources = [InboxSource(store.root / "provisional" / "inbox"), *load_extra_sources()]
