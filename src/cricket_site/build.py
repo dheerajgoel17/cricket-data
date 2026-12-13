@@ -1216,7 +1216,16 @@ def build_props(vb_dir: Path | None) -> dict:
         out["value_bets"] = [{k: v.get(k) for k in BET_FIELDS} for v in d.get("value_bets", [])]
     hist = vb_dir / "alerts_history.jsonl"
     if hist.exists():
-        rows = [json.loads(x) for x in hist.read_text(encoding="utf-8").splitlines() if x.strip()]
+        from cricket_data import quarantine  # local import: keeps the parser usable standalone
+
+        rows = []
+        for n, x in enumerate(hist.read_text(encoding="utf-8").splitlines(), 1):
+            if not x.strip():
+                continue
+            try:
+                rows.append(json.loads(x))
+            except ValueError as e:  # a line cut off by an interrupted write is one lost alert, not a failed build
+                quarantine.add("alerts_history", f"line {n}", e)
         out["recent_alerts"] = rows[-60:]
     return _public(out)
 

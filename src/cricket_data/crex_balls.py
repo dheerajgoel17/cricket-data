@@ -21,6 +21,7 @@ import time
 from dataclasses import asdict, dataclass, fields
 
 from .days import day_rows, teams_of
+from .provisional import read_docs
 
 BALL_FIELDS = ("match_key", "innings", "seq", "over", "ball", "legal", "batting_team", "striker", "non_striker",
                "bowler", "bat_runs", "extra_type", "extra_runs", "total", "wicket", "dismissed", "dismissal",
@@ -527,9 +528,8 @@ def fixture_history_targets(store, base: str, have: set[str], now, per_side: int
                         key = (r[k].casefold(), r["format"])
                         wanted[key] = min(wanted.get(key, r["start_utc"]), r["start_utc"])
     seen: dict[tuple[str, str], list[tuple[str, str]]] = {}
-    for f in (store.root / "provisional").glob("crex-*.json"):
-        d = json.loads(f.read_text(encoding="utf-8"))
-        if not d.get("players"):
+    for f, d in read_docs(store):
+        if not f.name.startswith("crex-") or not d.get("players"):
             continue  # abandoned or no scorecard: there is no tape to fetch
         for team in (d.get("team_a", ""), d.get("team_b", "")):
             for fmt, types in _FORMAT_TYPES.items():
