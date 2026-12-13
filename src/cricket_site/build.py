@@ -1059,6 +1059,87 @@ def _untracked(path: Path = UNTRACKED) -> tuple[set[str], list[str]]:
     return set(c.get("formats") or []), [str(x).lower() for x in c.get("series") or []]
 
 
+def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
+    """Restore a completed one-innings-per-side card by stable source ID, never by team/date proximity."""
+    mid = row.get("match_id", "")
+    if row.get("status") != "Completed" or row["format"] not in ("T20", "ODI", "T10"):
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", mid):
+        return None
+    rid = "crex-" + mid
+    directory = data_dir / "provisional"
+    path = directory / (rid + ".json")
+    if not path.is_file():
+        code = mid.rsplit("-", 1)[-1]
+        if not re.fullmatch(r"[A-Z0-9]{2,8}", code):
+            return None
+        candidates = list(directory.glob("crex-*-" + code + ".json"))
+        if len(candidates) != 1:
+            return None  # no guess if the source code has competing archive entries
+        path = candidates[0]
+        rid = path.stem
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict):
+        return None
+    a, b = row["team_a"], row["team_b"]
+    sides = {_side(a): a, _side(b): b}
+    raw = d.get("innings") or []
+    archived_format = {"ODM": "ODI"}.get(d.get("match_type"), d.get("match_type"))  # presentation only
+    try:
+        same_day = abs((date.fromisoformat(d.get("date", "")) - date.fromisoformat(row["start_utc"][:10])).days) <= 1
+    except (TypeError, ValueError):
+        return None
+    if (not same_day or d.get("match_id") != rid or d.get("gender") != row["gender"] or archived_format != row["format"]
+            or len(sides) != 2 or {_side(d.get(k, "")) for k in ("team_a", "team_b")} != set(sides)
+            or not isinstance(raw, list) or len(raw) != 2 or not all(isinstance(i, dict) for i in raw)
+            or {_side(i.get("team", "")) for i in raw} != set(sides)):
+        return None
+    summary = row.get("result") or ""
+    if not summary:
+        winner, margin = sides.get(_side(d.get("winner", ""))), d.get("result_margin") or ""
+        if d.get("result") != "win" or not winner or not re.fullmatch(r"[1-9]\d* (?:runs?|wickets?)", margin):
+            return None
+        summary = f"{winner} won by {margin}"
+    players = {k: [] for k in sides}
+    for p in d.get("players", []):
+        k = _side(p.get("team", ""))
+        if k in sides and p.get("player"):
+            players[k].append(p)
+    innings, scores = [], []
+    for n, i in enumerate(raw, 1):
+        k = _side(i["team"])
+        opp = next(x for x in sides if x != k)
+        r, w, balls = (i.get(key) for key in ("runs", "wickets", "balls"))
+        if not all(type(x) is int and x >= 0 for x in (r, w, balls)) or w > 10 or not balls:
+            return None
+        overs = balls // 6 + balls % 6 / 10
+        batting, bowling = [], []
+        for p in players[k]:
+            m = _int_getter(p)
+            if m("balls") or m("runs"):
+                batting.append({"name": p["player"], "id": p.get("source_player_id", ""), "team": sides[k],
+                                "runs": m("runs"), "balls": m("balls"), "fours": m("fours"), "sixes": m("sixes"),
+                                "sr": 100 * m("runs") / m("balls") if m("balls") else None})
+        for p in players[opp]:
+            m = _int_getter(p)
+            bb = m("balls_bowled")
+            if bb:
+                bowling.append({"name": p["player"], "id": p.get("source_player_id", ""), "team": sides[opp],
+                                "overs": bb // 6 + bb % 6 / 10, "conceded": m("runs_conceded"),
+                                "wickets": m("wickets"), "econ": 6 * m("runs_conceded") / bb})
+        xi = [{"name": p["player"], "id": p.get("source_player_id", "")} for p in players[k]]
+        if len(xi) != 11 or len({p["id"] for p in xi if p["id"]}) != 11:
+            xi = []  # incomplete data cannot announce a playing XI
+        innings.append({"n": n, "team": sides[k], "runs": r, "wkts": w, "overs": overs,
+                        "batters": batting, "bowlers": bowling, "xi": xi})
+        scores.append({"name": sides[k], "runs": r, "wkts": w, "overs": overs, "display": f"{r}/{w}"})
+    return {"status": "final", "archivedSummary": True, "start": row["start_utc"], "fmt": row["format"],
+            "summary": summary, "teams": scores, "card": innings}
+
+
 def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: datetime | None = None) -> list[dict]:
     """Fixtures and start times come from Source A's schedule only (data/fixtures/upcoming.csv).
 
@@ -1074,6 +1155,10 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
                 rows.append({"start": r["start_utc"], "fmt": r["format"], "gender": r["gender"], "a": r["team_a"],
                              "b": r["team_b"], "venue": r.get("venue", ""), "series": r.get("series", ""),
                              "status": r.get("status", ""), "result": r.get("result", ""), "source": "src"})
+                card = _completed_fixture_card(data_dir, r)
+                if card:
+                    rows[-1]["archivedFinal"] = card
+                    rows[-1]["result"] = card["summary"]
     _name_series(rows)
     now = now or datetime.now(timezone.utc)
     coverage = None

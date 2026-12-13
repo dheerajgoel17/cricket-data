@@ -1740,3 +1740,16 @@ test("relinkByName finds the match by its name when the source links it by a new
   assert.equal(relinkByName("", home), "");
   assert.equal(relinkByName(`${base}-15CI/`, home), `${base}-15MN`, "a trailing slash is not part of the name");
 });
+
+test("a dated archived summary fills a missing final scorecard without replacing a richer final", async () => {
+  const { fixtureScoreMatch } = await import("../packages/engine/live.js");
+  const card = [{ team: "Beta Women", batters: [{ name: "B Batter", runs: 53 }] }];
+  const archived = { archivedSummary: true, status: "final", card, teams: [{ name: "Beta Women" }, { name: "Alpha Women" }] };
+  const full = { status: "final", card };
+  assert.equal(fixtureScoreMatch(null, archived), archived);
+  assert.equal(fixtureScoreMatch({ status: "final" }, archived), archived);
+  assert.equal(fixtureScoreMatch(full, archived), full);
+  assert.equal(fixtureScoreMatch(null, { status: "final" }), null);
+  assert.equal(playingXI(archived).size, 0);
+  assert.equal(fixturePlayerTeam(archived, "B Batter"), "Beta Women");
+});

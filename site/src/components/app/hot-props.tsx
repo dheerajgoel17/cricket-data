@@ -508,7 +508,7 @@ export function PropTable(props: { rows: Row[]; win: Win; onWin: (w: Win) => voi
 }
 
 /** "Hot player props" for the selected day's matches (today by default, any of the next 10 days from Filters), in the props.cash lines-table style: stat tabs, then one ranked row per bookmaker line. */
-export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: { teams?: [string, string]; start?: string; fmt?: string; archive?: any; saved?: any; phase?: HomePhase; syncUrl?: boolean } = {}) {
+export function HotProps({ teams, start, fmt, archive, saved, archivedScore, phase, syncUrl }: { teams?: [string, string]; start?: string; fmt?: string; archive?: any; saved?: any; archivedScore?: any; phase?: HomePhase; syncUrl?: boolean } = {}) {
   // The screener's filters: in the URL on the Props page (a link or a refresh restores the view, and going to a player and back keeps it), plain state elsewhere (home, a fixture's own page).
   const [params, setParams] = useSearchParams();
   const [local, setLocal] = useState<Screener>(DEFAULTS);
@@ -590,13 +590,13 @@ export function HotProps({ teams, start, fmt, archive, saved, phase, syncUrl }: 
     const match = matchOf(r);
     const line = asLine(r);
     const out = lineNotIn(match, line, identity);
-    const confirmedTeam = linePlayerTeam(match, line, identity);
+    const confirmedTeam = (archivedScore && teams && onThis(r) ? linePlayerTeam(archivedScore, line, identity) : "") || linePlayerTeam(match, line, identity);
     const [a, b] = String(r.match).split(/\s+vs\s+/i);
     const opp = confirmedTeam ? (teamKey(a) === teamKey(confirmedTeam) ? b : a) : r.opp;
     return { ...r, team: confirmedTeam || r.team, opp: opp || r.opp, ...modelSide(r[win], r.prior, r.over, r.under), out, live: match?.status === "live" };
   })
     .filter((r) => (teams ? onThis(r) : r.day === Number(day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)) && (stat === "all" || r.stat === stat) && enoughHistory(r, win)),
-  [allRows, stat, win, day, teams, start, fmt, live.data, identity, pick]); // eslint-disable-line react-hooks/exhaustive-deps
+  [allRows, stat, win, day, teams, start, fmt, live.data, identity, pick, archivedScore]); // eslint-disable-line react-hooks/exhaustive-deps
   // a match page lists its live match's players in scorecard order (crease, bowler now, batting order, bowling order)
   const ordered = useMemo(() => {
     const ranks = new Map<any, ((n: string) => number | null) | null>();
