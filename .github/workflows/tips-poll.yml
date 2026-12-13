@@ -141,13 +141,18 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .tipscache/all_json.zip
-          key: tips-base-${{ steps.day.outputs.date }}
+          # A Daily match import can advance independently of the first Tips run of the day.
+          key: tips-base-v2-${{ steps.day.outputs.date }}-${{ hashFiles('data/matches/*.csv.gz') }}
       - name: Fetch Base archive
         if: ${{ steps.day.outputs.date != '' && env.BASE_DATA_URL != '' }}
         run: |
           if [ ! -f .tipscache/all_json.zip ]; then
             python scripts/download_base_archive.py .tipscache/all_json.zip
           fi
+        continue-on-error: true
+      - name: Check recent Base delivery coverage
+        if: ${{ steps.day.outputs.date != '' }}
+        run: python scripts/check_tips_base_coverage.py .tipscache/all_json.zip
         continue-on-error: true
       - name: Poll and settle loop (about 55 minutes, Telegram every 30 s)
         id: loop
