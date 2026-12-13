@@ -57,6 +57,17 @@ def clean_team(t: str) -> str:
     return fold(re.sub(r"\s*\((w|wom|women)\)|\bwomen\b|\bwomens\b|\bu19\b|\bu23\b|\bxi\b", " ", str(t or ""), flags=re.I))
 
 
+def other_given(raw: str, written: set[str]) -> bool:
+    """True when the data writes this player's given name out and it is none of those printed: a shared initial must not join two people (Niraj Yadav is not Nandan "NK" Yadav)."""
+    rt = raw.split()
+    given, full = [fold(x) for x in rt[:-1] if len(x) >= 3], set()
+    for n in written:
+        t = n.split()
+        if len(t) > 1 and len(t[0]) >= 3 and not (t[0].isupper() and len(t[0]) <= 4) and fold(t[-1]) == fold(rt[-1]):
+            full.add(fold(t[0]))
+    return bool(given and full) and not any(g.startswith(f) or f.startswith(g) for g in given for f in full)
+
+
 # ------------------------------------------------------------------ Base
 def load_base(data_dir: Path, since_year: int = 2018) -> dict[str, dict]:
     """{player id: {name, g: gender, n: matches, last, teams: Counter, nat: Counter of national sides}} from the monthly Base player and match files."""
@@ -79,11 +90,16 @@ def load_base(data_dir: Path, since_year: int = 2018) -> dict[str, dict]:
                 g, tt = meta.get(r["match_id"], ("male", ""))
                 p = out.setdefault(pid, {"name": r["player"], "g": Counter(), "n": 0, "last": "", "teams": Counter(), "nat": Counter()})
                 p["name"], p["n"], p["last"] = r["player"], p["n"] + 1, max(p["last"], r["date"])
+                p.setdefault("written", set()).add(r["player"])
                 p["g"][g] += 1
                 team = clean_team(r["team"])
                 p["teams"][team] += 1
                 if tt == "international":
                     p["nat"][team] += 1
+    for f in sorted(glob.glob(str(data_dir / "provisional" / "*.json"))):  # the scraped squads write out names Base prints as initials
+        for r in json.loads(Path(f).read_text(encoding="utf-8")).get("players") or []:
+            if r.get("player_id") in out:
+                out[r["player_id"]].setdefault("written", set()).add(r.get("player") or "")
     return out
 
 
@@ -144,7 +160,7 @@ def base_candidates(raw: str, gender: str, base: dict[str, dict], since: str) ->
         if p["last"] < since or (p["g"] and p["g"].most_common(1)[0][0] != gender):
             continue
         s = strength(raw, p["name"])
-        if s:
+        if s and not (s == "weak" and other_given(raw, p.get("written") or set())):
             out.append((pid, s))
     return sorted(out, key=lambda x: -base[x[0]]["n"])
 
