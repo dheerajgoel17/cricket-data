@@ -231,7 +231,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
   const quotedLive = !!book?.lines.some((l: any) => l.books.some((b: any) => b.live));
   const [la, lb] = String(inPlay?.match || "").split(/\s+vs\s+/i);
   const liveMatch = next ? liveForFixture(s.live.data, { a: next.team || ha, b: next.opp || hb, start: next.start, fmt }) : null;
-  const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc!, live: true } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
+  const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc!, live: inPlay.books.some((b: any) => b.live && !b.held) } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
   const lastE = entries[entries.length - 1];
   const settled = lastE && next && abbr(lastE.opp) === abbr(next.opp) && Math.abs(Date.parse(String(lastE.date)) - Date.parse(String(next.start).slice(0, 10))) <= 86400e3 ? lastE.value : undefined;

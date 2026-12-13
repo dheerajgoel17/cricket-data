@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChartBarIcon, ChevronDownIcon, TableCellsIcon } from "@heroicons/react/24/outline";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
-import { favIndex as favIndexOf, favRun, fmtOdds, selectionBoard, selectionRun, sessionShown, sideSeries, withNow } from "@cricket/engine/market-series.js";
+import { favIndex as favIndexOf, favRun, fmtOdds, selectionBoard, selectionRun, offeredNow, sessionShown, sideSeries, withNow } from "@cricket/engine/market-series.js";
 import { isMultiDay } from "@cricket/engine/util.js";
 import { heldAt } from "@cricket/engine/smooth-line.js";
 import { Badge } from "@/components/ui/badge";
@@ -211,21 +211,26 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; /**
   const [a, b] = sides.length === 2 ? sides : [fx?.a || "", fx?.b || ""];
   const start = match?.start || fx?.start || "";
   const live = match?.status === "live";
-  const q = useQuery(marketQuery(a, b, start, live, match?.id || ""));
+  const [open, setOpen] = useState<"" | "movement" | "scorecard">("");
+  const q = useQuery(marketQuery(a, b, start, live, match?.id || "", open === "movement"));
+  const offered = useRef<any>(null);
+  offered.current = offeredNow(offered.current, match?.markets);
   const data = useMemo(() => withNow(q.data, match, q.dataUpdatedAt), [q.data, q.dataUpdatedAt, match]);
   const lines = useMemo(() => {
     const named = (list: any[], id: string, name: string) => (list || []).map((g: any) => ({ id: `${id}${g.inn}-${g.overs}`, name: `${name} ${g.overs} ov${g.inn > 1 ? ` · inn ${g.inn}` : ""}`, g }));
     return [...named(data?.session, "s", "Session"), ...named(data?.lambi, "l", "Run line")];
   }, [data]);
   const [pick, setPick] = useState("");
-  const [open, setOpen] = useState<"" | "movement" | "scorecard">("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;
-  const now = sessionShown(match?.markets || null, q.data?.session); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
+  const now = sessionShown(match?.markets || null, q.data?.session, undefined, undefined, offered.current); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
   const graphs = hasOdds || !!chosen;
   const hasCard = !!scorecard;
   if (!graphs && !now && !hasCard) return null;
-  const toggle = (id: "movement" | "scorecard") => setOpen((cur) => (cur === id ? "" : id));
+  const toggle = (id: "movement" | "scorecard") => {
+    if (id === "movement" && open !== id && (live || !q.data)) void q.refetch();
+    setOpen(open === id ? "" : id);
+  };
   return (
     <section aria-label="Match odds and line movement" className="flex flex-col border-t border-hairline bg-card">
       <OddsStrip markets={now} />

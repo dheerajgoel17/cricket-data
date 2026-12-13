@@ -185,12 +185,23 @@ export const SUSPENDED_HIDE_MS = 10 * 60e3;
 
 /**
  * The strip's markets with a suspended session line taken off. A session line of 0 / 0 is "not on offer": it stays while it may come back, and is hidden once it has been off
- * for `idleMs` (the time its last priced point was logged, `groups` from `shapeSeries`; never priced here counts as long ago). Any priced figure shows it again at once.
+ * for `idleMs` (the time its last priced point was logged, `groups` from `shapeSeries`, or the page saw it on offer, `offered` from `offeredNow`; never priced here counts as long ago).
+ * Any priced figure shows it again at once.
  */
-export function sessionShown(markets, groups, now = Date.now(), idleMs = SUSPENDED_HIDE_MS) {
+export function sessionShown(markets, groups, now = Date.now(), idleMs = SUSPENDED_HIDE_MS, offered = null) {
   const s = markets?.session;
   if (!s || [s.a, s.b].some((v) => Number(v) > 0)) return markets;
   const g = (groups || []).filter((x) => String(x.overs) === String(markets.session_overs)).at(-1);
-  const last = g?.points?.at(-1)?.t ?? 0;
+  const last = Math.max(g?.points?.at(-1)?.t ?? 0, offered?.overs === String(markets.session_overs) ? offered.t : 0);
   return now - last > idleMs ? { ...markets, session: null, session_overs: "" } : markets;
+}
+
+/**
+ * When the page itself last saw the session line on offer, from the live card it already polls (the saved history is only re-read while the graph is open). `was` is the previous answer;
+ * a line that has just gone off was on offer until `now`.
+ */
+export function offeredNow(was, markets, now = Date.now()) {
+  const s = markets?.session, overs = String(markets?.session_overs ?? "");
+  const on = !!s && [s.a, s.b].some((v) => Number(v) > 0);
+  return on || (was?.on && was.overs === overs) ? { overs, t: now, on } : was;
 }

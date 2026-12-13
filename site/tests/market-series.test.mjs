@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shapeSeries, sideSeries, favIndex, favRun, selectionRun, thin, withNow } from "@cricket/engine/market-series.js";
+import { shapeSeries, sideSeries, favIndex, favRun, offeredNow, selectionRun, sessionShown, thin, withNow } from "@cricket/engine/market-series.js";
 import handler, { queryFor } from "../api/market.js";
 
 const row = (at, o = {}) => ({ at, home: "Italy", away: "Namibia", fav_abbr: "NAM", fav_name: "Namibia", back: null, lay: null, session_a: null, session_b: null, session_overs: null, lambi_a: null, lambi_b: null, lambi_overs: null, runs: 10, wkts: 0, overs: 2.1, cur_inn: 1, ...o });
@@ -159,4 +159,19 @@ test("a short form that could be either side is never guessed", () => {
   assert.equal(favIndex("South Africa", pair), 1);
   assert.equal(favIndex("UAE", [{ name: "United Arab Emirates" }, { name: "Canada" }]), 0);
   assert.equal(favIndex("Boland", [{ name: "Rocks" }, { name: "Dolphins" }]), 0, "an alias of the same side");
+});
+
+test("a session line the page saw on offer stays ten minutes after it goes off, with no new history read", () => {
+  const t = Date.parse("2026-12-11T07:00:00Z"), min = 60e3;
+  const on = { session: { a: "52", b: "53" }, session_overs: "6" }, off = { session: { a: "0", b: "0" }, session_overs: "6" };
+  const groups = [{ overs: "6", points: [{ t: t - 30 * min }] }]; // the history as read when the page opened
+  let seen = offeredNow(null, on, t - 2 * min);
+  seen = offeredNow(seen, off, t);
+  assert.deepEqual([seen.t, seen.on], [t, false]);
+  seen = offeredNow(seen, off, t + 4 * min);
+  assert.equal(seen.t, t, "staying off does not renew it");
+  assert.ok(sessionShown(off, groups, t + 9 * min, undefined, seen).session);
+  assert.equal(sessionShown(off, groups, t + 11 * min, undefined, seen).session, null);
+  assert.equal(sessionShown(off, groups, t, undefined, offeredNow(null, off, t)).session, null, "never seen on offer: the history decides");
+  assert.equal(offeredNow(seen, { session: { a: "0", b: "0" }, session_overs: "10" }, t + min), seen, "another over window is not this one");
 });

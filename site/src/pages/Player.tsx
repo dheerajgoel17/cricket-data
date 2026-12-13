@@ -452,7 +452,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
   const [ha, hb] = String(next?.match || "").split(/\s+vs\s+/i);
   const quotedLive = !!book?.lines.some((l: any) => l.books.some((b: any) => b.live));
   const [la, lb] = String(inPlay?.match || "").split(/\s+vs\s+/i);
-  const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc, live: true } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
+  const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc, live: inPlay.books.some((b: any) => b.live && !b.held) } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
   const liveMatch = next ? liveForFixture(live.data, { a: ha, b: hb, start: next.start, fmt }) : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
   const lastE = entries[entries.length - 1];

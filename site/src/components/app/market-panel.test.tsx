@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import { MoveChart, OddsGraph, OddsStrip } from "./market-panel";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { MarketPanel, MoveChart, OddsGraph, OddsStrip } from "./market-panel";
 
 Element.prototype.scrollTo = () => {}; // jsdom has none; the chip row scrolls its active chip into view
 
@@ -66,5 +67,29 @@ describe("market panel", () => {
     expect(big().textContent).toBe("1.50");
     fireEvent.pointerLeave(area);
     expect(big().textContent).toBe("1.40");
+  });
+});
+
+describe("a closed movement graph makes no requests", () => {
+  const start = "2026-12-11T06:35:00.000Z";
+  const match = { id: "B", status: "live", start, fmt: "T20", teams: [{ name: "Indonesia", abbr: "INA" }, { name: "Cambodia", abbr: "CAM" }], markets: { fav: { name: "Indonesia" }, match: { back: 1.48, lay: 1.5 } } };
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  it("reads once while closed, polls while open, and stops when closed again", async () => {
+    const asked: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => { asked.push(String(url)); return new Response(JSON.stringify({ match: [{ t: 1, back: 1.48, lay: 1.5, fav: "Indonesia" }], session: [], lambi: [] })); }));
+    vi.useFakeTimers();
+    const pass = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
+    render(<QueryClientProvider client={new QueryClient()}><MarketPanel fx={{ a: "Indonesia", b: "Cambodia", start, fmt: "T20" }} match={match} /></QueryClientProvider>);
+    await pass(120_000);
+    expect(asked).toHaveLength(1);
+    expect(asked[0]).toContain("id=B");
+    fireEvent.click(screen.getByRole("button", { name: /Price & runs movement/ }));
+    await pass(46_000);
+    expect(asked.length).toBeGreaterThanOrEqual(4);
+    fireEvent.click(screen.getByRole("button", { name: /Hide price & runs movement/ }));
+    const closedAt = asked.length;
+    await pass(120_000);
+    expect(asked).toHaveLength(closedAt);
   });
 });
