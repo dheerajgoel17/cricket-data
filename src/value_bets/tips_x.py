@@ -83,6 +83,13 @@ def parse_feed(xml: str, *, handle: str = "", after_id: int = 0, since: datetime
     return sorted(out, key=lambda p: int(p["id"]))
 
 
+def _read_feed(xml: str, handle: str, after_id: int, since: datetime | None) -> list[dict[str, Any]]:
+    """A 200 response is not a timeline until at least one usable own post is present."""
+    if not isinstance(xml, str) or not parse_feed(xml, handle=handle):
+        raise ValueError("feed has no verifiable own posts")
+    return parse_feed(xml, handle=handle, after_id=after_id, since=since)
+
+
 def own_status_id(url: str, handle: str) -> str:
     try:
         parsed = urllib.parse.urlsplit(url)
@@ -179,7 +186,10 @@ def fetch_handle_timeline(
             req = urllib.request.Request(f"{relay}?h={urllib.parse.quote(user, safe='')}", headers={
                 "User-Agent": UA, "Accept": "application/json", "Authorization": f"Bearer {os.environ['TIPS_INGEST_TOKEN'].strip()}"})
             with urllib.request.urlopen(req, timeout=25) as r:  # noqa: S310 — the site's own URL from env
-                posts = parse_feed(json.load(r).get("xml") or "", handle=user, after_id=after_id, since=since)
+                payload = json.load(r)
+                if not isinstance(payload, dict):
+                    raise ValueError("relay response is not an object")
+                posts = _read_feed(payload.get("xml") or "", user, after_id, since)
             time.sleep(max(0.0, pause))
             if diagnostics is not None:
                 diagnostics.update(status="ok" if posts else "no_new_posts", via="relay")
@@ -193,9 +203,7 @@ def fetch_handle_timeline(
                 req = urllib.request.Request(f"{mirror}/{user}/feed.xml", headers={"User-Agent": UA, "Accept": "application/rss+xml,text/xml"})
                 with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
                     body = r.read().decode("utf-8", "replace")
-                if "<item>" not in body:
-                    raise ValueError("no items")  # a page that is not a timeline must not read as "nothing new"
-                posts = parse_feed(body, handle=user, after_id=after_id, since=since)
+                posts = _read_feed(body, user, after_id, since)
                 time.sleep(max(0.0, pause))
                 if diagnostics is not None:
                     diagnostics.update(status="ok" if posts else "no_new_posts", via="feed")

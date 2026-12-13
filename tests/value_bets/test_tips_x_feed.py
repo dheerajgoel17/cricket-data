@@ -123,6 +123,46 @@ def test_the_relay_is_asked_first_and_the_mirror_and_embed_follow(monkeypatch):
     assert tips_x.relay_url() == ""  # no token: the relay is not used
 
 
+def test_relay_http_200_with_unusable_feed_does_not_hide_a_failed_read(monkeypatch):
+    import json
+
+    monkeypatch.setenv("TIPS_X_RELAY_URL", "https://site.invalid/api/x-feed")
+    monkeypatch.setenv("TIPS_INGEST_TOKEN", "tok")
+    monkeypatch.setenv("TIPS_X_FEED_BASE", "https://mirror.invalid")
+    monkeypatch.delenv("TIPS_X_SYNDICATION_BASE", raising=False)
+    monkeypatch.setattr(tips_x.time, "sleep", lambda s: None)
+    answers = []
+
+    class Resp:
+        def __init__(self, body):
+            self.body = body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return self.body.encode()
+
+    monkeypatch.setattr(tips_x.urllib.request, "urlopen", lambda req, timeout=0: Resp(answers.pop(0)))
+    for wrong in ({"xml": ""}, {"xml": FEED.replace("/h/status/", "/other/status/")}, [], {"xml": 1}):
+        answers[:] = [json.dumps(wrong), FEED]
+        diag = {}
+        assert len(tips_x.fetch_handle_timeline("h", diagnostics=diag)) == 3
+        assert diag == {"relay": "ValueError", "status": "ok", "via": "feed"} and not answers
+    answers[:] = [json.dumps({"xml": FEED})]
+    diag = {}
+    assert tips_x.fetch_handle_timeline("h", after_id=2127729734847283292, diagnostics=diag) == []
+    assert diag == {"status": "no_new_posts", "via": "relay"} and not answers
+    answers[:] = [json.dumps({})] + [FEED.replace("/h/status/", "/other/status/")] * tips_x.FEED_TRIES
+    diag = {}
+    assert tips_x.fetch_handle_timeline("h", diagnostics=diag) == [] and not answers
+    assert diag == {"relay": "ValueError", "feed": "ValueError", "status": "missing_configuration"}
+    assert tips_x.read_failed(diag)
+
+
 def test_a_failed_feed_read_is_retried_and_a_page_that_is_no_timeline_is_a_failure(monkeypatch):
     monkeypatch.setenv("TIPS_X_FEED_BASE", "https://mirror.invalid")
     monkeypatch.delenv("TIPS_X_RELAY_URL", raising=False)
