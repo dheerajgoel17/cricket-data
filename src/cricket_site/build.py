@@ -1060,15 +1060,26 @@ def _untracked(path: Path = UNTRACKED) -> tuple[set[str], list[str]]:
 
 
 def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
-    """Restore a completed one-innings-per-side card by exact schedule source ID, never by team/date proximity."""
+    """Restore a completed one-innings-per-side card by stable source ID, never by team/date proximity."""
     mid = row.get("match_id", "")
-    if row.get("status") != "Completed" or not row.get("result") or row["format"] not in ("T20", "ODI", "T10"):
+    if row.get("status") != "Completed" or row["format"] not in ("T20", "ODI", "T10"):
         return None
     if not re.fullmatch(r"[A-Za-z0-9_-]+", mid):
         return None
     rid = "crex-" + mid
+    directory = data_dir / "provisional"
+    path = directory / (rid + ".json")
+    if not path.is_file():
+        code = mid.rsplit("-", 1)[-1]
+        if not re.fullmatch(r"[A-Z0-9]{2,8}", code):
+            return None
+        candidates = list(directory.glob("crex-*-" + code + ".json"))
+        if len(candidates) != 1:
+            return None  # no guess if the source code has competing archive entries
+        path = candidates[0]
+        rid = path.stem
     try:
-        d = json.loads((data_dir / "provisional" / (rid + ".json")).read_text(encoding="utf-8"))
+        d = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
     if not isinstance(d, dict):
@@ -1076,11 +1087,22 @@ def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
     a, b = row["team_a"], row["team_b"]
     sides = {_side(a): a, _side(b): b}
     raw = d.get("innings") or []
-    if (d.get("match_id") != rid or d.get("gender") != row["gender"] or d.get("match_type") != row["format"]
+    archived_format = {"ODM": "ODI"}.get(d.get("match_type"), d.get("match_type"))  # presentation only
+    try:
+        same_day = abs((date.fromisoformat(d.get("date", "")) - date.fromisoformat(row["start_utc"][:10])).days) <= 1
+    except (TypeError, ValueError):
+        return None
+    if (not same_day or d.get("match_id") != rid or d.get("gender") != row["gender"] or archived_format != row["format"]
             or len(sides) != 2 or {_side(d.get(k, "")) for k in ("team_a", "team_b")} != set(sides)
             or not isinstance(raw, list) or len(raw) != 2 or not all(isinstance(i, dict) for i in raw)
             or {_side(i.get("team", "")) for i in raw} != set(sides)):
         return None
+    summary = row.get("result") or ""
+    if not summary:
+        winner, margin = sides.get(_side(d.get("winner", ""))), d.get("result_margin") or ""
+        if d.get("result") != "win" or not winner or not re.fullmatch(r"[1-9]\d* (?:runs?|wickets?)", margin):
+            return None
+        summary = f"{winner} won by {margin}"
     players = {k: [] for k in sides}
     for p in d.get("players", []):
         k = _side(p.get("team", ""))
@@ -1115,7 +1137,7 @@ def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
                         "batters": batting, "bowlers": bowling, "xi": xi})
         scores.append({"name": sides[k], "runs": r, "wkts": w, "overs": overs, "display": f"{r}/{w}"})
     return {"status": "final", "archivedSummary": True, "start": row["start_utc"], "fmt": row["format"],
-            "summary": row["result"], "teams": scores, "card": innings}
+            "summary": summary, "teams": scores, "card": innings}
 
 
 def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: datetime | None = None) -> list[dict]:
@@ -1136,6 +1158,7 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
                 card = _completed_fixture_card(data_dir, r)
                 if card:
                     rows[-1]["archivedFinal"] = card
+                    rows[-1]["result"] = card["summary"]
     _name_series(rows)
     now = now or datetime.now(timezone.utc)
     coverage = None

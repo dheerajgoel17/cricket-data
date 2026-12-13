@@ -854,7 +854,7 @@ def test_completed_fixture_uses_only_its_own_exact_source_card(tmp_path):
         "2026-12-10T22:30Z,game-2,S,T20,female,Alpha Women,Beta Women,V,Completed,u,Beta won by 3 runs\n"
         "2026-12-11T22:30Z,game-3,S,T20,female,Alpha Women,Beta Women,V,Completed,u,Alpha won by 4 runs\n"
     )
-    doc = {"match_id": "crex-game-2", "gender": "female", "match_type": "T20",
+    doc = {"match_id": "crex-game-2", "date": "2026-12-11", "gender": "female", "match_type": "T20",
            "team_a": "Alpha Women", "team_b": "Beta Women", "innings": [
                {"team": "Beta Women", "runs": 176, "wickets": 8, "balls": 120},
                {"team": "Alpha Women", "runs": 173, "wickets": 10, "balls": 119}],
@@ -869,3 +869,23 @@ def test_completed_fixture_uses_only_its_own_exact_source_card(tmp_path):
     assert "dismissal" not in saved["card"][0]["batters"][0]
     assert saved["card"][0]["xi"] == []
     assert "archivedFinal" not in second
+
+
+def test_archived_card_accepts_only_unique_stable_source_code_and_verified_result(tmp_path):
+    p = tmp_path / "provisional"
+    p.mkdir()
+    row = {"match_id": "red-v-blue-2nd-one-day-AB12", "start_utc": "2026-12-11T08:30Z", "status": "Completed",
+           "result": "", "format": "ODI", "gender": "female", "team_a": "Red Women", "team_b": "Blue Women"}
+    archive = p / "crex-red-v-blue-2nd-match-AB12.json"
+    doc = {"match_id": archive.stem, "date": "2026-12-11", "gender": "female", "match_type": "ODM",
+           "team_a": "Red Women", "team_b": "Blue Women", "winner": "Red Women", "result": "win", "result_margin": "41 runs",
+           "innings": [{"team": "Red Women", "runs": 343, "wickets": 10, "balls": 287},
+                       {"team": "Blue Women", "runs": 302, "wickets": 10, "balls": 285}]}
+    archive.write_text(json.dumps(doc))
+    card = B._completed_fixture_card(tmp_path, row)
+    assert card["summary"] == "Red Women won by 41 runs"
+    assert [x["display"] for x in card["teams"]] == ["343/10", "302/10"]
+    for wrong in ({"format": "T20"}, {"team_b": "Orange Women"}, {"start_utc": "2026-12-14T08:30Z"}, {"gender": "male"}):
+        assert B._completed_fixture_card(tmp_path, {**row, **wrong}) is None
+    (p / "crex-other-AB12.json").write_text("{}")
+    assert B._completed_fixture_card(tmp_path, row) is None
