@@ -18,6 +18,8 @@ import { PlayerBadge, TeamBadge } from "@/components/app/badges";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useQ } from "@/components/app/forms";
 import { setTitle } from "@/lib/title";
+import { useFixtures } from "@/hooks/useEngine";
+import { squadPlayers } from "@cricket/engine/squad.js";
 void localWhen; void num; void tzName; void TeamBadge;
 
 export function OddsPage() {
@@ -142,6 +144,28 @@ export function AboutPage() {
   );
 }
 
+/** Regulars of both sides in the next few matches with known teams (3 a side, 12 at most), for the Players page before anyone searches. */
+function useMatchPlayers(enabled: boolean) {
+  const { store } = useData();
+  const { data } = useFixtures();
+  return useMemo(() => {
+    if (!enabled) return [];
+    const now = Date.now(), out: { p: number; match: string }[] = [], seen = new Set<number>();
+    for (const f of data || []) {
+      if (out.length >= 12) break;
+      if (f.a_ix < 0 || f.b_ix < 0 || f.status === "Completed") continue;
+      const start = Date.parse(f.start.length > 10 ? f.start : `${f.start}T23:59:59`);
+      if (start < now - 12 * 36e5) continue;
+      const fmt = FORMATS.indexOf(FORMATS.includes(f.fmt) ? f.fmt : "T20");
+      const match = `${store.teamName(f.a_ix, true)} v ${store.teamName(f.b_ix, true)}`;
+      for (const team of [f.a_ix, f.b_ix]) for (const p of squadPlayers(store, team, fmt, 5, 3)) {
+        if (!seen.has(p)) { seen.add(p); out.push({ p, match }); }
+      }
+    }
+    return out.slice(0, 12);
+  }, [enabled, data, store]);
+}
+
 export function PlayersPage() {
   setTitle("Cricket player stats");
   const { store, rz } = useData();
@@ -150,11 +174,21 @@ export function PlayersPage() {
   const t = text.trim();
   const rows = useMemo(() => (t.length < 2 ? [] : rz.players(t, {}, 20)), [t, rz]);
   const change = (v: string) => { setText(v); setQ({ q: v }); };
+  const featured = useMatchPlayers(t.length < 2);
   return (
     <div className="flex flex-col gap-stack">
       <PageTitle>Players</PageTitle>
       <DirectorySearch label="Search players" value={text} onChange={change} />
-      {t.length < 2 ? <EmptyState compact title="Type at least two letters" body="Search finds players by name (typos ok)." />
+      {t.length < 2 ? (featured.length ? (
+        <section className="flex flex-col gap-snug">
+          <h2 className="text-body font-label">In the next matches</h2>
+          <DirectoryList label="Players in the next matches" rows={featured.map(({ p, match }) => ({
+            key: p, to: `/player/${p}`, media: <PlayerBadge idx={p} size="md" className="size-control" />, title: store.P.nm[p],
+            sub: `${store.teamName(store.P.tm[p])} · ${match}`, end: `${store.P.n[p]} inns`,
+          }))} />
+          <Muted>Or type at least two letters of any name to search every player (typos are fine).</Muted>
+        </section>
+      ) : <EmptyState compact title="Search every player" body="Type at least two letters of a name. Typos are fine." />)
         : !rows.length ? <EmptyState compact title={`No player matches “${t}”`} body="Try another spelling." /> : (
           <DirectoryList label="Players" rows={rows.map((p: any) => ({
             key: p.idx, to: `/player/${p.idx}`, media: <PlayerBadge idx={p.idx} size="md" className="size-control" />, title: p.name,

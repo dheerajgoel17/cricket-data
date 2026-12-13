@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-13 — NotFoundState, empty states with a next step
+- **Path:** `site/src/components/app/empty-state.tsx`, `site/src/components/layout/GlobalSearch.tsx`
+- **Change:** New `NotFoundState` (EmptyState with a search icon, a **Search** button that opens the header dialog through `openSearch()`, a **Today's matches** link, and the page title set to its title). `openSearch()` is the one way to open search from content. Catalogue stage "NotFoundState" under Empty & notes.
+- **Callers:** unknown address (`App.tsx`), player, team, ground, competition and match pages. Also: Players page lists players in the next matches before a search; match Preview says "XI not recorded" on a finished match and turns the Press skeleton into "No news yet" after 3 s (request gives up after 10 s); the ground strip hides Weather and Local time when there is no data and labels °C; Trends opens on the next match and says why a list is empty.
+
 ### 2026-12-12 — Player Share PNG
 - **Path:** `site/cloudflare/card-html.js`, `site/cloudflare/cards.js`, `site/packages/engine/card-form.js`
 - **Change:** Restored the 4:5 player poster on Cloudflare with the shared player history and bookmaker fields. The image has the player header, form and price grid, book lines with logos, and last-innings chart.

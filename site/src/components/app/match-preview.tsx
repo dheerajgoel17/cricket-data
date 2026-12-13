@@ -3,7 +3,7 @@
  * Fixture Preview (Crex-style prep): venue/meta, team form + last games, source H2H,
  * tabbed squads with faces, press cards with thumbnails. No tipster analysis.
  */
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowTopRightOnSquareIcon, CloudIcon, SunIcon, TvIcon } from "@heroicons/react/24/outline";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -13,6 +13,7 @@ import { lineupRuleNotice } from "@cricket/engine/competition-rules.js";
 import { teamForm } from "@cricket/engine/form.js";
 import { useData } from "@/lib/data";
 import { shortDate } from "@/lib/format";
+import { groundMatchPhase } from "@/lib/ground";
 import { Link } from "react-router-dom";
 import { track } from "@/lib/analytics";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -95,13 +96,13 @@ function SheetH2h({ rows, aName, bName }: { rows: any[]; aName: string; bName: s
   );
 }
 
-function SquadList({ live, store, identity, gender, names }: { live?: any; store: any; identity: any; gender: number | undefined; names: Record<string, string> }) {
+function SquadList({ live, store, identity, gender, names, over }: { live?: any; store: any; identity: any; gender: number | undefined; names: Record<string, string>; over?: boolean }) {
   const fromSource = live?.players?.length ? live : null;
   const confirmed = fromSource?.kind === "confirmed" ? fromSource.players : null;
   const named = !confirmed && fromSource?.kind === "named" ? fromSource.players : null;
   const rows = confirmed || named || [];
   if (!rows.length) {
-    return <Muted className="text-callout">XI not announced yet — and no named match squad from the live source.</Muted>;
+    return <Muted className="text-callout">{over ? "XI not recorded for this match." : "XI not announced yet, and no named squad from our source."}</Muted>;
   }
   return (
     <>
@@ -137,6 +138,21 @@ function SquadList({ live, store, identity, gender, names }: { live?: any; store
   );
 }
 
+/** The Press skeleton gives way to "No news yet" after this long; the request itself gives up after NEWS_TIMEOUT_MS. */
+const NEWS_SKELETON_MS = 3_000;
+const NEWS_TIMEOUT_MS = 10_000;
+
+/** True once `waiting` has stayed true for `ms`. */
+function useSlow(waiting: boolean, ms: number) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!waiting) { setSlow(false); return; }
+    const t = setTimeout(() => setSlow(true), ms);
+    return () => clearTimeout(t);
+  }, [waiting, ms]);
+  return slow;
+}
+
 /** Body of the fixture Preview tab. */
 export function MatchPreview({
   fx, teams, fmt, match,
@@ -155,15 +171,17 @@ export function MatchPreview({
   const sheetH2h = match?.sheetH2h || [];
   const [squadSide, setSquadSide] = useState(() => known[0]?.[0] || "");
   const [pressKind, setPressKind] = useState("all");
+  const over = groundMatchPhase({ start: String(fx?.start || ""), status: match?.status || fx?.status }) === "resulted";
 
   const news = useQuery({
     queryKey: ["fx-match-news", fx?.a, fx?.b, fx?.series],
     enabled: !!(fx?.a || fx?.b),
     staleTime: 10 * 60_000,
+    retry: 1,
     queryFn: async () => {
       const q = new URLSearchParams({ a: fx.a || "", b: fx.b || "" });
       if (fx.series) q.set("series", fx.series);
-      const r = await fetch(`/api/match-news?${q}`);
+      const r = await fetch(`/api/match-news?${q}`, { signal: AbortSignal.timeout(NEWS_TIMEOUT_MS) });
       if (!r.ok) throw new Error(`news ${r.status}`);
       return r.json();
     },
@@ -183,6 +201,7 @@ export function MatchPreview({
     [store, known, fmtIdx, sheetForm],
   );
 
+  const newsSlow = useSlow(news.isLoading, NEWS_SKELETON_MS);
   const offline = news.data?.error === "news search is off";
   const byKind = news.data?.byKind || { squad: [], availability: [], preview: [] };
   const allItems = news.data?.items || [];
@@ -264,7 +283,7 @@ export function MatchPreview({
           {known.length > 1 && (
             <PillGroup chips layoutId="fx-preview-squad" label="Squad side" value={activeSquadName} onChange={setSquadSide} items={known.map(([name]) => [name, name] as [string, string])} />
           )}
-          <SquadList live={activeSquad} store={store} identity={identity} gender={fx?.gender === "female" ? 1 : fx?.gender === "male" ? 0 : undefined} names={names} />
+          <SquadList live={activeSquad} store={store} identity={identity} gender={fx?.gender === "female" ? 1 : fx?.gender === "male" ? 0 : undefined} names={names} over={over} />
         </Section>
       )}
 
@@ -282,7 +301,9 @@ export function MatchPreview({
       )}
 
       <Section title="Press">
-        {news.isLoading ? <RowsSkeleton /> : offline ? (
+        {news.isLoading && !newsSlow ? <RowsSkeleton /> : news.isLoading ? (
+          <EmptyState compact title="No news yet" body="Nothing has come in for these sides yet. Stories show here when they arrive." />
+        ) : offline ? (
           <EmptyState compact title="News isn’t available" body="The fixture news feed isn’t configured." />
         ) : !allItems.length && (news.isError || news.data?.warning) ? (
           <EmptyState compact title="News temporarily unavailable" body="The feed couldn’t be reached. Try again later." />

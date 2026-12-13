@@ -499,22 +499,20 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
     else nav("/teams?tab=venues");
   };
 
+  // Weather and Local only when there is something to show: a skeleton while loading, nothing (not "—") when the lookup has no data.
+  const wait = <Skeleton className="h-6 w-12" />;
+  const facts: [string, ReactNode][] = [["Matches", atGround.length]];
+  if (wxQ.isLoading || wx) facts.push(["Weather", wx ? (
+    <span className="inline-flex items-baseline gap-hair">
+      <CloudIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+      <span>{wx.temp}°C</span>
+    </span>
+  ) : wait]);
+  if (wxQ.isLoading || local) facts.push(["Local time", local || wait]);
   const metrics = (
     <>
-      <div className="-mx-gutter grid grid-cols-3 divide-x divide-hairline border-y border-hairline px-gutter py-snug">
-        <div className="px-snug first:pl-0"><Metric k="Matches" v={atGround.length} /></div>
-        <div className="px-snug">
-          <Metric
-            k="Weather"
-            v={wxQ.isLoading ? <Skeleton className="h-6 w-12" /> : wx ? (
-              <span className="inline-flex items-baseline gap-hair">
-                <CloudIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                <span>{wx.temp}°</span>
-              </span>
-            ) : "—"}
-          />
-        </div>
-        <div className="px-snug last:pr-0"><Metric k="Local" v={wxQ.isLoading ? <Skeleton className="h-6 w-12" /> : (local || "—")} /></div>
+      <div className={cn("-mx-gutter grid divide-x divide-hairline border-y border-hairline px-gutter py-snug", facts.length === 3 ? "grid-cols-3" : facts.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
+        {facts.map(([k, v]) => <div key={k} className="px-snug first:pl-0 last:pr-0"><Metric k={k} v={v} /></div>)}
       </div>
       {wx ? (
         <p className="text-callout text-muted-foreground">{wx.label} · ground local time{wx.city && wx.city !== city ? ` · ${wx.city}` : ""}</p>
@@ -533,7 +531,7 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
           <Link to={`/fixture/${fixtureId}/ground`} className="-mx-gutter flex items-center gap-snug border-y border-hairline px-gutter py-snug outline-none transition-colors hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring active:bg-accent lg:mx-0 lg:px-0" aria-label={`${ground} ground page`}>
             <MapPinIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
             <span className="min-w-0 flex-1 truncate text-callout font-label">{ground}{city ? <span className="font-copy text-muted-foreground"> · {city}</span> : null}</span>
-            {wx ? <span className="inline-flex shrink-0 items-center gap-hair text-callout tabular-nums text-muted-foreground"><CloudIcon className="size-4" aria-hidden />{wx.temp}°{local ? ` · ${local}` : ""}</span> : null}
+            {wx ? <span className="inline-flex shrink-0 items-center gap-hair text-callout tabular-nums text-muted-foreground"><CloudIcon className="size-4" aria-hidden />{wx.temp}°C{local ? ` · ${local}` : ""}</span> : null}
             <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           </Link>
         ) : null
