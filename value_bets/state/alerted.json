@@ -88,5 +88,20 @@
   "edge": 0.053,
   "start_utc": "2026-12-13T16:00:00Z",
   "alerted_at": "2026-12-13T00:34:40.125686+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-15|batter_milestone||Georgia Plimmer 50+ no|49.5|under": {
+  "edge": 0.0665,
+  "start_utc": "2026-12-15T03:00:00Z",
+  "alerted_at": "2026-12-13T07:33:40.064622+00:00"
+ },
+ "female|India|South Africa|2026-12-16|batter_milestone||Sune Luus 50+ yes|49.5|over": {
+  "edge": 0.1337,
+  "start_utc": "2026-12-16T08:00:00Z",
+  "alerted_at": "2026-12-13T07:33:40.064622+00:00"
+ },
+ "female|India|South Africa|2026-12-16|batter_milestone||Tazmin Brits 50+ yes|49.5|over": {
+  "edge": 0.0806,
+  "start_utc": "2026-12-16T08:00:00Z",
+  "alerted_at": "2026-12-13T07:33:40.064622+00:00"
  }
 }
