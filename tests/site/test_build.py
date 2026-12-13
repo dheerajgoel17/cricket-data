@@ -944,3 +944,20 @@ def test_completed_fixture_uses_explicit_base_id_only(tmp_path):
     assert "archivedFinal" not in after[1]
     links.write_text(links.read_text() + "rematch,10\n")
     assert B._verified_base_finals(tmp_path, z) == {}
+
+
+def test_one_league_under_its_sponsors_names_is_one_league_and_a_books_short_team_name_is_the_team():
+    from cricket_site.parse import one_event
+    from cricket_site.sides import same_pair, side_key
+
+    assert {one_event(n) for n in ("NatWest T20 Blast", "Vitality Blast Men", "Vitality Blast", "T20 Blast")} == {"Vitality Blast"}
+    assert one_event("Specsavers County Championship") == one_event("LV= County Championship") == "County Championship"
+    assert one_event("Vitality Blast Women") == "Vitality Blast Women"  # a women's competition is its own
+
+    def pair(a, b):
+        return frozenset((side_key(a), side_key(b)))
+
+    assert same_pair(pair("North West", "Western Province"), pair("North West Dragons", "Western Province"))
+    assert same_pair(pair("Peshawar Whites", "Abbottabad Region"), pair("Peshawar Region Whites", "Abbottabad Region"))
+    assert not same_pair(pair("Peshawar Blues", "Abbottabad Region"), pair("Peshawar Whites", "Abbottabad Region"))
+    assert side_key("North West Warriors") != side_key("North West")  # the Irish side is not the South African one
