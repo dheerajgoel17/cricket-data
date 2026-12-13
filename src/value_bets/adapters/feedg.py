@@ -327,6 +327,7 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
     listing = pace.get(f"{s['API']}/api/guest/event_list")
     stubs = []
     events = (listing.get("data") or {}).get("events") or []
+    info["listed"] = sum(e.get("event_type_id") == CRICKET for e in events)
     for e in events:
         st = start_of(e.get("open_date"))
         if e.get("event_type_id") != CRICKET or not e.get("fancy_active") or not st:
@@ -378,7 +379,7 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
         info["left_out"].update(left)
     info["rows"], info["fancy"] = len(rows), len(fancy)
     if live:
-        report("feedg", sum(e.get("event_type_id") == CRICKET for e in events), len(stubs), len(matches), info.get("stopped"))
+        report("feedg", info["listed"], len(stubs), len(matches), info.get("stopped"))
     if not rows and not fancy and not matches and errors:
         raise errors[-1]
     return rows, {"matches": matches} if live else {"books": {s["NAME"]: {**info, "left_out": dict(info["left_out"])}}, "fancy": fancy}

@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-14 — Status page (outside the site)
+- **Path:** `status/page.js`
+- **Change:** a server-rendered page on its own Worker, so it opens when the site does not. It takes its colours from `site/packages/tokens/tokens.json` (canvas, surface, hairline, secondary ink, hit, amber, miss) and draws the grouped list and state badge itself; no React component, no new token and no new site variant. System font: the site's fonts are served by the site.
+- **Callers:** `/` and `/admin` of the status Worker only. A change to those colour tokens reaches it on its next deploy.
+
 ### 2026-12-12 — Player Share PNG
 - **Path:** `site/cloudflare/card-html.js`, `site/cloudflare/cards.js`, `site/packages/engine/card-form.js`
 - **Change:** Restored the 4:5 player poster on Cloudflare with the shared player history and bookmaker fields. The image has the player header, form and price grid, book lines with logos, and last-innings chart.
