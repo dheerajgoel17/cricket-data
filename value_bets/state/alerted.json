@@ -83,5 +83,10 @@
   "edge": 0.0525,
   "start_utc": "2026-12-13T08:30:00Z",
   "alerted_at": "2026-12-12T07:33:50.873234+00:00"
+ },
+ "male|Bangladesh|South Africa XI|2026-12-13|batter_milestone||Towhid Hridoy 50+ no|49.5|under": {
+  "edge": 0.053,
+  "start_utc": "2026-12-13T16:00:00Z",
+  "alerted_at": "2026-12-13T00:34:40.125686+00:00"
  }
 }
