@@ -85,6 +85,12 @@ test("a missing asset is a real uncacheable 404, a page route still gets the app
       assert.equal(res.headers.get("cache-control"), "public, max-age=0, must-revalidate");
     }
     assert.equal((await worker.fetch(new Request("https://fallback.example/assets/a.js", { method: "POST" }), env)).status, 404);
+    for (const path of ["/no-such-page", "/player/abc", "/props/extra"]) {
+      const res = await get(path);
+      assert.equal(res.status, 404, path);
+      assert.equal(res.headers.get("cache-control"), "no-store", path);
+      assert.equal(await res.text(), "<html>shell</html>", path); // the app still loads and shows its not-found screen
+    }
   } finally {
     if (prior === undefined) delete process.env.DATA_WRAP_KEY;
     else process.env.DATA_WRAP_KEY = prior;
@@ -159,6 +165,32 @@ test("a feed is answered by the Worker itself when its Durable Object cannot ans
     assert.equal(again.status, 200);
     assert.equal(await again.text(), body, "the second reader inside the lifetime gets the same prepared response");
     assert.equal(asked, 2, "the object is still tried first on every read");
+  } finally {
+    if (prior === undefined) delete process.env.DATA_WRAP_KEY;
+    else process.env.DATA_WRAP_KEY = prior;
+  }
+});
+
+test("a page with no prebuilt HTML gets its own title, or 404 when the data has no such player", async () => {
+  const prior = process.env.DATA_WRAP_KEY;
+  process.env.DATA_WRAP_KEY = "test-only";
+  try {
+    const shell = '<html><head><title>Fancy.cash: free cricket stats and data</title><meta name="robots" content="index, follow, max-image-preview:large" /><meta property="og:title" content="Fancy.cash: free cricket stats and data" /></head><body></body></html>';
+    const index = { players: { nm: ["Ada One", "Bo Two"] }, teams: [{ n: "Alpha" }], venues: ["Green Park"], events: ["Test League"] };
+    const env = { DATA_WRAP_KEY: "test-only", ASSETS: assets({ "/": shell, "/data/index.json": JSON.stringify(index) }) };
+    const get = (path) => worker.fetch(new Request("https://fallback.example" + path, { headers: { "user-agent": "Mozilla/5.0 Chrome/120.0" } }), env);
+    const known = await get("/player/1");
+    assert.equal(known.status, 200);
+    const html = await known.text();
+    assert.match(html, /<title>Bo Two: stats, hit rates and form \| Fancy\.cash<\/title>/);
+    assert.match(html, /og:title" content="Bo Two: stats, hit rates and form \| Fancy\.cash"/);
+    assert.match(await (await get("/venue/0")).text(), /<title>Green Park: ground stats/);
+    const gone = await get("/player/7");
+    assert.equal(gone.status, 404);
+    const body = await gone.text();
+    assert.match(body, /<title>Page not found \| Fancy\.cash<\/title>/);
+    assert.match(body, /name="robots" content="noindex, follow"/);
+    assert.equal((await get("/fixture/anything")).status, 200);
   } finally {
     if (prior === undefined) delete process.env.DATA_WRAP_KEY;
     else process.env.DATA_WRAP_KEY = prior;
