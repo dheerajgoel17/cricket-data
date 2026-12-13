@@ -33,5 +33,20 @@
   "edge": 0.1077,
   "start_utc": "2026-12-14T03:15:00Z",
   "alerted_at": "2026-12-13T12:40:35.720543+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Georgia Voll 50+ no|49.5|under": {
+  "edge": 0.1044,
+  "start_utc": "2026-12-15T04:30:00Z",
+  "alerted_at": "2026-12-13T13:33:32.494339+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Harshitha Samarawickrama 50+ yes|49.5|over": {
+  "edge": 0.0544,
+  "start_utc": "2026-12-15T04:30:00Z",
+  "alerted_at": "2026-12-13T13:33:32.494339+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-15|batter_fours||Ellyse Perry under 2.5|2.5|under": {
+  "edge": 0.053,
+  "start_utc": "2026-12-15T04:30:00Z",
+  "alerted_at": "2026-12-13T13:33:32.494339+00:00"
  }
 }
