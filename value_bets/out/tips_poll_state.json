@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-13T16:17:10.827223+00:00",
-      "id": "tg:Rockingbets0105:2809",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-13T15:36:50+00:00",
-        "source": "telegram",
-        "url": "https://t.me/Rockingbets0105/2809"
-      },
-      "last_try_at": "2026-12-13T16:26:09.464434+00:00",
-      "photo_url": "https://cdn5.telesco.pe/file/QV9EtcLtk-yIqiK7B27m7v2F-XUWv5k8a4j4DpRCLQecpyi_bEEpeOLx0DqZmd5_edxL-xWDuBu4hqsYrehzDRVlgbWICpmENZ6OSu6hdTKn0G-_-Lta6NSLltUtOlrZdd0R8brwibcrYQJWJImT6QRLLEmLBkksbDPu5XTY8NEtgb9eJZLczgWWWO96r-adiKhKficVo94NKCSh7MD8cX13f8dL0aBtLllkuNpi3op68OPnhBH9Vs04Wgn1tS6osrD7nhKEIUk_eKqOGY_G-UnzxexmwsRudpdF4HqBoI-TfMnlgQNSXXfOK2vZUn0eaifD5Ef3AAzst2mvnCa_Sw.jpg",
-      "text": "Bangladesh sixes over 7.5 \n\nLive match \n\nBan vs Africa \n\nSmall ground ball travel here \n\nHope they will score here",
-      "tipster_key": "rocking_bets",
-      "tries": 3,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -139,7 +120,7 @@
     "CricketRahul7": 2132058816208687508,
     "Cricket___07": 2132067068677956006,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2132099342542705122,
+    "TradeCric": 2132152416351264956,
     "iamenaam": 2132132530069590298,
     "kad75263": 2132020718854623427
   }
