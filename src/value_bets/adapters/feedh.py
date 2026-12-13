@@ -23,9 +23,11 @@ from __future__ import annotations
 import datetime as dt
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
+import urllib.request
 from collections import Counter
 
 from cricket_data.hosts import host
@@ -180,6 +182,68 @@ def request(url: str):
         )[0]
     except urllib.error.HTTPError as e:
         raise urllib.error.HTTPError(e.url, e.code, _http_body(e) or e.reason, e.hdrs, None) from e
+
+
+def _peek(url: str, rl: tuple[str, str]) -> tuple[int, str, bytes]:
+    """(status, the redirect target the relay passed on, the first bytes) of one GET through the relay."""
+    req = urllib.request.Request(f"{rl[0]}?u={urllib.parse.quote(url, safe='')}", headers={"Accept": "application/json", **_relay_headers(url, rl[1])})
+    try:
+        with urllib.request.urlopen(req, timeout=config.get("HTTP_TIMEOUT")) as r:
+            return r.status, r.headers.get("x-relay-location") or "", r.read(4096)
+    except urllib.error.HTTPError as e:
+        return e.code, (e.headers.get("x-relay-location") if e.headers else "") or "", e.read(4096) if e.fp else b""
+
+
+def probe(peek=_peek) -> list[str]:
+    """What the book answers through the relay at the configured address and at the addresses next to it (the dispatch-only probe in feedh.yml).
+    This repository's logs are public, so no line names a host."""
+    s, rl = settings(), relay()
+    if not s or not rl or not on_runner():
+        return ["probe: needs FEEDH_URL, FEEDH_NAME and a relay, on a GitHub runner"]
+    at = urllib.parse.urlparse(s["URL"])
+    host = at.hostname or ""
+    other = host[4:] if host.startswith("www.") else f"www.{host}"
+    events = "/xapi/rest/events?" + _qs(eventPathIds=str(CRIC), includeMarkets="false", maxMarketPerEvent=0)
+    targets = {"events, as configured": s["URL"] + events, "site root": f"https://{host}/",
+               f"events, www {'removed' if host.startswith('www.') else 'added'}": f"https://{other}{at.path}{events}",
+               f"site root, www {'removed' if host.startswith('www.') else 'added'}": f"https://{other}/"}
+    if at.path.strip("/"):
+        targets["events, configured host without its path"] = f"https://{host}{events}"
+    if host.count(".") > 1 and not host.startswith("www."):
+        targets["events, parent domain"] = f"https://{host.split('.', 1)[1]}{at.path}{events}"
+    out = []
+    for label, url in targets.items():
+        time.sleep(config.get("FEEDH_SPACING_SECS"))
+        try:
+            code, location, body = peek(url, rl)
+        except Exception as e:  # noqa: BLE001
+            out.append(f"{label}: no answer ({type(e).__name__})")
+            continue
+        text = body.decode("utf-8", "replace").strip()
+        kind = "JSON" if text[:1] in ("[", "{") else "HTML" if "<" in text[:200] else "empty" if not text else "text"
+        refused = " (the relay's allow list refuses that host)" if text.startswith("host not allowed") else ""
+        out.append(f"{label}: HTTP {code}, {kind}{refused}" + (f", redirects to {describe(url, location)}" if location else ""))
+    return out
+
+
+def describe(asked: str, location: str) -> str:
+    """Where a redirect from ``asked`` leads, in words and a path, naming no host."""
+    a, b = urllib.parse.urlparse(asked), urllib.parse.urlparse(urllib.parse.urljoin(asked, location))
+    x, y = (a.hostname or "").removeprefix("www."), (b.hostname or "").removeprefix("www.")
+    if a.hostname == b.hostname:
+        where = "the same host"
+    elif x == y:
+        where = "the same host with www added or removed"
+    elif y.endswith(f".{x}") or x.endswith(f".{y}") or x.split(".")[-2:] == y.split(".")[-2:]:
+        where = "another subdomain of the same domain"
+    else:
+        where = "another domain"
+    name = (os.environ.get("FEEDH_NAME") or "").strip()
+    path = re.sub(re.escape(name), "…", b.path, flags=re.I) if name else b.path
+    for label in {*x.split(".")[:-1], *y.split(".")[:-1]}:
+        if len(label) > 3:
+            path = re.sub(re.escape(label), "…", path, flags=re.I)
+    return f"{where}, path {path or '/'}" + ("" if b.scheme == "https" else f" (over {b.scheme})") + (" with a different query" if b.query != a.query else "")
 
 
 def flip(name: str) -> str:
@@ -598,6 +662,10 @@ def fetch(fetched_at: str):
 
 if __name__ == "__main__":
     from ..util import now_utc
+
+    if "--probe" in sys.argv:
+        print("\n".join(probe()))
+        raise SystemExit(0)
 
     stamp = iso(now_utc())
     try:

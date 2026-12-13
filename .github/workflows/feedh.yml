@@ -1,13 +1,13 @@
 name: Feed H probe
 
-# Dispatch only: pull Dafabet through the Mumbai Worker, and (optional job) try ReddyBook header variants; nothing committed.
+# Dispatch only: pull Feed H through the Mumbai Worker, and (optional job) try Feed G's header variants; nothing committed.
 # A pull request never runs this (the repository is public). GitHub US runners only; the book is reached via the relay.
 # Prefer `.github/workflows/feedg.yml` for Feed G alone once that workflow exists on the default branch.
 on:
   workflow_dispatch:
     inputs:
       also_feedg:
-        description: Also probe Feed G (ReddyBook) through the relay
+        description: Also probe Feed G through the relay
         type: boolean
         default: true
 
@@ -55,10 +55,14 @@ jobs:
               print("health", e.code, e.read()[:200])
               # workers.dev sometimes returns CF 1010 on bare health; Feed H below is the real check
           PY
+      - name: Where the book answers (statuses only, no host is printed)
+        shell: bash
+        run: |
+          python -m value_bets.adapters.feedh --probe | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Feed H only
         shell: bash
         run: |
-          python -m value_bets.adapters.feedh | tee "$GITHUB_STEP_SUMMARY"
+          python -m value_bets.adapters.feedh | tee -a "$GITHUB_STEP_SUMMARY"
 
   feedg:
     if: inputs.also_feedg
