@@ -4,7 +4,31 @@
 const AVAIL_RE = /\b(injur(?:y|ed)|ruled\s+out|sidelined|doubt(?:ful)?|rested|unavailable|miss(?:es|ing)?|out\s+for|quad|hamstring|fitness|returns?|available|fit\s+again|surgery|strain)\b/i;
 const SQUAD_RE = /\b(squad|playing\s*xi|team\s*sheet|line[- ]?up|named|contracted|signings?|ins?\s*and\s*outs?|overseas|marquee)\b/i;
 const PREVIEW_RE = /\b(preview|team\s*news|how\s+to\s+watch|match\s+centre|all\s+you\s+need)\b/i;
-const SERIES_HINT = /\b(bbl|big\s+bash|ipl|wbbl|hundred|sa20|psl|cpl|ilt20|bpl)\b/i;
+const SERIES_WORDS = [
+  ["WBBL", /\b(?:wbbl|women(?: s)? big bash(?: league)?)\b/],
+  ["BBL", /\b(?:bbl|big bash(?: league)?)\b/],
+  ["WPL", /\b(?:wpl|women(?: s)? premier league)\b/],
+  ["IPL", /\b(?:ipl|indian premier league)\b/],
+  ["The Hundred", /\b(?:the hundred|hundred)\b/],
+  ["SA20", /\bsa20\b/],
+  ["PSL", /\b(?:psl|pakistan super league)\b/],
+  ["WCPL", /\b(?:wcpl|women(?: s)? caribbean premier league)\b/],
+  ["CPL", /\b(?:cpl|caribbean premier league)\b/],
+  ["ILT20", /\b(?:ilt20|international league t20)\b/],
+  ["BPL", /\b(?:bpl|bangladesh premier league)\b/],
+  ["MLC", /\b(?:mlc|major league cricket)\b/],
+];
+const NATIONAL = new Set("afghanistan australia bangladesh canada england india ireland namibia nepal netherlands oman pakistan scotland thailand usa zimbabwe".split(" ").concat(["new zealand", "south africa", "sri lanka", "united arab emirates", "united states", "west indies"]));
+const SHARED_NICKS = new Set("kings royals warriors giants knights stars thunder riders strikers challengers lions tigers titans".split(" "));
+const GENERIC = new Set(["women", "men", "girls", "boys", "team", "united", "city", "cricket", "club", "juniors"]);
+const seasonless = (s) => String(s || "").trim().replace(/\s+20\d{2}(?:[-/]\d{2,4})?$/, "").trim();
+const phraseIn = (blob, label) => !!label && ` ${blob} `.includes(` ${label} `);
+const newsWords = (s) => norm(s).replace(/\b(?:under|u) (\d{2})\b/g, "u$1").replace(/\b(women|men|girls|boys) s\b/g, "$1")
+  .replace(/\b(women|girls|boys) (u[0-9]{2})\b/g, "$2 $1");
+const sideWords = (s) => newsWords(s).replace(/ w$/, " women");
+const leagueHint = (s) => SERIES_WORDS.find(([, re]) => re.test(newsWords(s)))?.[0] || "";
+const hasGroup = (b) => /\b(?:women|girls|boys|u\d{2}|[aw])\b$/.test(b);
+const unqualified = (b, term) => new RegExp(`(?:^| )${term}(?! (?:women|girls|boys|u[0-9]{2}|a|w)(?: |$))(?= |$)`).test(b);
 
 /** Soft tag from headline/snippet text. Null when nothing matches the whitelist. */
 export function softTag(text) {
@@ -38,33 +62,41 @@ export function shortLabel(side) {
   return toks[toks.length - 1] || String(side || "").trim();
 }
 
-/**
- * True when blob mentions a side: full name, club nickname (last word, e.g. Scorchers),
- * or every token when the name is short (Brisbane Heat). Do not match city-only (Perth/Sydney) —
- * that pulled unrelated Test headlines into BBL Preview.
- */
+/** Match whole identities; a gender, age category, city or substring is not a club nickname. */
 export function mentionsSide(blob, side) {
-  const b = norm(blob), sideN = norm(side);
-  if (!b || !sideN) return false;
-  if (b.includes(sideN)) return true;
-  const toks = sideN.split(" ").filter(Boolean);
-  if (!toks.length) return false;
-  const nick = toks[toks.length - 1];
-  if (toks.length >= 2 && nick.length >= 5 && b.includes(nick)) return true; // Scorchers, Renegades, Sixers…
-  if (toks.length >= 2 && toks.every((w) => w.length >= 4 && b.includes(w))) return true; // Brisbane Heat
-  if (toks.length === 1 && nick.length >= 5 && b.includes(nick)) return true;
-  return false;
+  const b = newsWords(blob), sideN = sideWords(side);
+  if (!b || !sideN || GENERIC.has(sideN)) return false;
+  if (phraseIn(b, sideN)) return hasGroup(sideN) || unqualified(b, sideN);
+  const qualifier = sideN.match(/ (women|girls|boys|u\d{2})$/)?.[1];
+  if (qualifier) {
+    const base = sideN.slice(0, -(qualifier.length + 1));
+    return phraseIn(b, `${qualifier} ${base}`) || (qualifier === "women" && phraseIn(b, `${base} w`));
+  }
+  if (hasGroup(sideN) || NATIONAL.has(sideN)) return false;
+  const tokens = sideN.split(" ");
+  const nick = tokens.at(-1);
+  return tokens.length >= 2 && nick.length >= 5 && !GENERIC.has(nick) && !SHARED_NICKS.has(nick) && unqualified(b, nick);
 }
 
-/** League mention must actually appear in the headline (not every cricket RSS item). */
+/** Require this league, not merely another named cricket league in the same headline. */
 export function mentionsSeries(blob, series) {
-  const b = norm(blob), s = norm(series);
+  const b = newsWords(blob), s = newsWords(seasonless(series));
   if (!b || !s) return false;
-  if (b.includes(s)) return true;
-  if (s.includes("bash") || /\bbbl\b/.test(s)) return b.includes("big bash") || /\bbbl\b/.test(b);
-  if (s.includes("ipl")) return /\bipl\b/.test(b);
-  if (s.includes("hundred")) return /\bthe hundred\b/.test(b) || /\bhundred\b/.test(b);
-  return SERIES_HINT.test(s) && SERIES_HINT.test(b) && (SQUAD_RE.test(blob) || AVAIL_RE.test(blob) || PREVIEW_RE.test(blob));
+  const league = leagueHint(s);
+  if (league) return leagueHint(b) === league;
+  return s.split(" ").length >= 2 && phraseIn(b, s);
+}
+
+/** External news links can appear in user-facing anchors; don't pass unsafe schemes or credentials through. */
+export function safeNewsUrl(raw) {
+  const v = String(raw || "").trim();
+  if (!/^https?:\/\//i.test(v) || /[\u0000-\u001f\u007f]/.test(v)) return "";
+  try {
+    const u = new URL(v);
+    return (u.protocol === "http:" || u.protocol === "https:") && !u.username && !u.password ? v : "";
+  } catch {
+    return "";
+  }
 }
 
 /** Keep https (or upgrade http) image URLs only — decorative for Preview cards, never settlement. */
@@ -83,11 +115,13 @@ export function filterFixtureNews(items, { a, b, series, limit = 24 } = {}) {
   const out = [], seen = new Set();
   for (const raw of items || []) {
     const title = String(raw.title || "").trim();
-    const url = String(raw.url || "").trim();
+    const url = safeNewsUrl(raw.url);
     if (!title || !url || seen.has(url)) continue;
     const blob = `${title} ${raw.snippet || ""}`;
-    const sideHit = mentionsSide(blob, a) || mentionsSide(blob, b);
-    const seriesHit = mentionsSeries(blob, series) && (sideHit || SQUAD_RE.test(blob) || AVAIL_RE.test(blob) || PREVIEW_RE.test(blob) || /\bsquad|preview|injury|team news\b/i.test(blob));
+    const fixtureLeague = leagueHint(series), articleLeague = leagueHint(title);
+    const wrongLeague = fixtureLeague && articleLeague && fixtureLeague !== articleLeague;
+    const sideHit = !wrongLeague && (mentionsSide(blob, a) || mentionsSide(blob, b));
+    const seriesHit = mentionsSeries(title, series) && (sideHit || SQUAD_RE.test(blob) || AVAIL_RE.test(blob) || PREVIEW_RE.test(blob) || /\bsquad|preview|injury|team news\b/i.test(blob));
     if (!sideHit && !seriesHit) continue;
     seen.add(url);
     const image = safeImageUrl(raw.image);
@@ -105,16 +139,21 @@ export function filterFixtureNews(items, { a, b, series, limit = 24 } = {}) {
   return out;
 }
 
-/** Compact queries (few DOC hits — that API is ~1 req / 5 s). */
+/** Use full national/women/youth labels, and never issue a query for a generic token or bare season. */
 export function newsQueries(a, b, series = "") {
-  const sa = shortLabel(a), sb = shortLabel(b);
-  const sides = [sa, sb].filter(Boolean);
-  const league = /bash|bbl/i.test(series) ? "BBL" : (shortLabel(series) || "cricket");
-  const q = [];
-  if (sides.length) q.push(`(${sides.join(" OR ")}) ${league}`);
-  if (sides.length) q.push(`(${sides.join(" OR ")}) ${league} (squad OR injury OR preview OR out OR available)`);
-  if (!q.length && series) q.push(`${series} squad`);
-  return q;
+  const label = seasonless(series);
+  const league = leagueHint(label);
+  const safeSide = (side) => {
+    const key = sideWords(side);
+    if (!key || GENERIC.has(key)) return "";
+    const nick = shortLabel(side);
+    const club = league && !["WBBL", "WPL", "WCPL"].includes(league) && !hasGroup(key) && !NATIONAL.has(key);
+    return club && nick.length >= 5 && !GENERIC.has(newsWords(nick)) && !SHARED_NICKS.has(newsWords(nick)) ? nick : `"${key}"`;
+  };
+  const sides = [...new Set([safeSide(a), safeSide(b)].filter(Boolean))];
+  if (!sides.length) return league ? [`${league} squad`] : [];
+  const scope = league || "cricket";
+  return [`(${sides.join(" OR ")}) ${scope}`, `(${sides.join(" OR ")}) ${scope} (squad OR injury OR preview OR out OR available)`];
 }
 
 const LOCALES = {
@@ -197,7 +236,9 @@ export function parseRss(xml) {
       const m = chunk.match(new RegExp(`<${name}[^>]*><!\\[CDATA\\[([\\s\\S]*?)\\]\\]><\\/${name}>|<${name}[^>]*>([\\s\\S]*?)<\\/${name}>`, "i"));
       return m ? String(m[1] ?? m[2] ?? "").replace(/<[^>]+>/g, "").trim() : "";
     };
-    const title = tag("title"), url = tag("link") || tag("guid");
+    const title = tag("title");
+    const xmlLink = tag("link") || tag("guid");
+    const url = safeNewsUrl(xmlLink.replace(/&amp;/gi, "&"));
     if (!title || !url) continue;
     const image = rssItemImage(chunk);
     const descRaw = (chunk.match(/<description[^>]*><!\[CDATA\[([\s\S]*?)\]\]><\/description>|<description[^>]*>([\s\S]*?)<\/description>/i) || []);
@@ -219,7 +260,7 @@ export function buildMatchNews(rawLists, fixture) {
   const seen = new Set();
   for (const list of rawLists || []) {
     for (const it of list || []) {
-      const url = String(it.url || "").trim();
+      const url = safeNewsUrl(it.url);
       if (!url || seen.has(url)) continue;
       seen.add(url);
       merged.push(it);

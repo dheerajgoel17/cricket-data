@@ -9,6 +9,11 @@ Accounts and where things live (names only, never paste secrets in chat, issues 
 | Image/id store | Supabase project `cricket-props-hub` (ref `fgqcuvtpguuoxgwcgqyw`, Mumbai) | free plan; tables + `avatars` bucket |
 | LLM parser | retired: there is no `/api/ask` any more (`site/api/` has no `ask.js`) | the `XAI_*`, `GEMINI_*` and `ASK_*` rows below are history; nothing reads them |
 
+
+### Public RSS snapshot
+
+The existing production Site job refreshes the configured static cricket RSS URLs into a bounded, deployed snapshot. The Actions cache retains last-good article metadata per configured feed for up to seven days if a request fails. The Preview news endpoint reads this asset and falls back to its live RSS path on missing/expired snapshots. RSS discovery cannot verify lineup participation, change playing conditions, or settle markets. No production database or new scheduler is required.
+
 ## Secrets and variables
 | name | kind | where set | used by |
 |---|---|---|---|

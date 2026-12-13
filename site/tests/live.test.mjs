@@ -1753,3 +1753,22 @@ test("a dated archived summary fills a missing final scorecard without replacing
   assert.equal(playingXI(archived).size, 0);
   assert.equal(fixturePlayerTeam(archived, "B Batter"), "Beta Women");
 });
+
+test("a named IPL Impact option is not excluded by the starting XI alone", async () => {
+  const { lineupRuleNotice } = await import("@cricket/engine/competition-rules.js");
+  const a = "Mumbai Indians", b = "Chennai Super Kings";
+  const xi = XI.map((name, i) => ({ name, id: "P" + i }));
+  const match = { series: "TATA IPL 2027", fmt: "T20", start: "2027-04-01T14:00Z", status: "live",
+    teams: [{ name: a }, { name: b }], card: [{ team: a, xi }], lines: [] };
+  const option = { pid: "impact", player: "Example Impact", team: a, line: 20.5, stat: "runs" };
+  assert.equal(lineupRuleNotice(match)?.id, "ipl-impact-player");
+  assert.equal(lineNotIn(match, option), false);
+  assert.equal(lineStanding(match, option), null, "a nomination is not participation or a result");
+  assert.equal(lineStanding({ ...match, players: [{ name: option.player, team: a, runs: 21, balls: 13 }] }, option)?.v, 21);
+  for (const unrelated of [{ ...match, series: "Women's Premier League" }, { ...match, series: "IPL auction" }, { ...match, start: "2028-04-01T14:00Z" }]) {
+    assert.equal(lineupRuleNotice(unrelated), null);
+    assert.equal(lineNotIn(unrelated, option), true, "special safeguard does not leak to unverified competitions");
+  }
+  assert.equal(lineupRuleNotice({ series: "Big Bash League 2026-27", start: "2026-12-12T09:50Z" })?.id, "bbl16-designated-players");
+  assert.equal(lineupRuleNotice({ series: "Women's Big Bash League", start: "2026-12-12T09:50Z" }), null);
+});
