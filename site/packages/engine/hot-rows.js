@@ -3,7 +3,7 @@
 // that file back (`seedRow`). Plain ESM, no DOM. Every number is the engine's (`runPlan`, `windowRate`); nothing here is a model.
 import { bookLinesFor, bookName, bookQuotes, keepMsFor, lineScope, sameFixture } from "./lines.js";
 import { teamKey } from "./live.js";
-import { venueStem } from "./markets.js";
+import { sameVenue } from "./markets.js";
 import { resolvePlayerLabel } from "./player-label.js";
 import { runPlan } from "./plan.js";
 import { barState, windowRate } from "./windows.js";
@@ -94,7 +94,7 @@ export function historyOf({ entries, line, opp, venue, startUtc, year }) {
   const l5 = windowRate(entries, 5, line), l10 = windowRate(entries, 10, line);
   const season = windowRate(entries.filter((e) => String(e.date).startsWith(year)), 0, line);
   const h2h = windowRate(entries.filter((e) => norm(e.opp) === norm(opp)), 0, line);
-  const ven = windowRate(venue ? entries.filter((e) => venueStem(e.venueName) === venueStem(venue)) : [], 0, line); // his games at the match's ground (the data spells a ground several ways)
+  const ven = windowRate(venue ? entries.filter((e) => sameVenue(e.venueName, venue)) : [], 0, line); // his games at the match's ground (the data spells a ground several ways)
   const last = entries.slice(-10).map((e) => ({ v: e.value, s: barState(e, line) }));
   // once the match itself is in the data its result is his latest game: same opponent, within a day of the start
   const lastE = entries[entries.length - 1];
