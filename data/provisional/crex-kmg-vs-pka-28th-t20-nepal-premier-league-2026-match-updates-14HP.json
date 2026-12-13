@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-13",
   "date": "2026-11-15",
   "event": "Nepal Premier League",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "89",
       "runs_conceded": "24",
       "sixes": "5",
+      "source_player_id": "EBI",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "1"
@@ -54,6 +56,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "731",
       "stumpings": "1",
       "team": "Pokhara Avengers",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "99",
       "runs_conceded": "27",
       "sixes": "8",
+      "source_player_id": "69M",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "19",
       "runs_conceded": "14",
       "sixes": "2",
+      "source_player_id": "IC",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "2",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "4XO",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QJN",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M7A",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "6Z9",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "3"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "FU9",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "4"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "4XI",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QJO",
       "stumpings": "0",
       "team": "Pokhara Avengers",
       "wickets": "1"
@@ -264,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "YT",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "2"
@@ -323,6 +336,7 @@
       "runs": "31",
       "runs_conceded": "55",
       "sixes": "2",
+      "source_player_id": "6Z2",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -362,6 +376,7 @@
       "runs": "34",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4UH",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -381,6 +396,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4O3",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -440,6 +456,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6YV",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"

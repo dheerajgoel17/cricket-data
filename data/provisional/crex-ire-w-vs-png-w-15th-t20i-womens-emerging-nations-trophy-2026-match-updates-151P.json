@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-13",
   "date": "2026-11-16",
   "event": "Women's Emerging Nations Trophy",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6AZ",
       "stumpings": "2",
       "team": "Ireland Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "60",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "675",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "16",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "TD",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "33",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "TC",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "R1",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "AT5",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "6AV",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "2"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "TJ",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "3"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "6B0",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "2"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "GBW",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "ATA",
       "stumpings": "0",
       "team": "Ireland Women",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "20",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "UP",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "1",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "9LL",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "4",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "VD",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "10C",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "3"
@@ -320,6 +336,7 @@
       "runs": "10",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "LLE",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "10",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "9K3",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "39",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "WF",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "WL",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DNW",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "U4",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DNU",
       "stumpings": "0",
       "team": "Papua New Guinea Women",
       "wickets": "0"

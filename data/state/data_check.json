@@ -1,7 +1,7 @@
 {
- "checked": 43,
- "date": "2026-12-12",
- "failed": 17,
+ "checked": 41,
+ "date": "2026-12-13",
+ "failed": 19,
  "mixed_ids": {
   "0f60513c": [
    "5TS",
@@ -84,7 +84,7 @@
    "FFF"
   ]
  },
- "never_checked": 939,
+ "never_checked": 918,
  "score_mismatches": [
   {
    "field": "runs_conceded",
@@ -761,6 +761,10 @@
   "D7S": [
    "8698b919",
    "cc829ab1"
+  ],
+  "D8": [
+   "650d5e49",
+   "dcfb3b85"
   ],
   "DAX": [
    "1520519f",
