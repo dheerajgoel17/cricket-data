@@ -400,3 +400,77 @@ def test_recent_final_card_guard_separates_oracle_mismatches_from_missing_eviden
     assert G.check_final_fixture_cards([correct], [{**row, "result": "Match abandoned"}], [oracle], NOW).checked == 0
     assert G.check_final_fixture_cards([correct], [row], [oracle, {**oracle, "match_id": "crex-other-AB12"}], NOW).checked == 0
     assert G.check_final_fixture_cards([correct], [row], [{**oracle, "date": "2026-10-25"}], NOW).checked == 0
+
+
+# ------------------------------------------------------------------ isolated bad records are set aside (the deploy runs with --quarantine)
+def run_deploy(site, tmp_path):
+    return G.main(["--site", str(site), "--data", str(tmp_path / "none"), "--now", "2026-11-02T10:00Z", "--quarantine"])
+
+
+def read(site, name):
+    return json.loads((site / name).read_text())
+
+
+def stale_lines(n_stale, n_good=40):
+    def rows(prefix, start, n):
+        return [{"match": f"{prefix} {i} vs Other", "start_utc": start, "fmt": "T20", "player": "p", "stat": "runs", "line": 20.5, "books": []} for i in range(n)]
+
+    return {"generated_at_utc": "2026-11-02T09:50:00Z", "lines": rows("Stale", "2026-10-27T08:00:00Z", n_stale) + rows("Fresh", "2026-11-02T08:00:00Z", n_good),
+            "events": [], "fancy": []}
+
+
+def test_one_stale_book_line_no_longer_holds_the_deploy(tmp_path, monkeypatch, capsys):
+    """December 2026: one row written 143 h after its start stopped six hourly deploys."""
+    monkeypatch.setattr(G, "engine_editions", lambda site: [])
+    site = site_dir(tmp_path, [], lines=stale_lines(1))
+    assert G.main(["--site", str(site), "--data", str(tmp_path / "none"), "--now", "2026-11-02T10:00Z"]) == 1  # read-only run still says so, and changes nothing
+    assert len(read(site, "lines.json")["lines"]) == 41
+    assert run_deploy(site, tmp_path) == 0
+    kept = read(site, "lines.json")["lines"]
+    assert len(kept) == 40 and all(r["match"].startswith("Fresh") for r in kept)
+    out = capsys.readouterr().out
+    assert "::warning title=Data guard b::book lines for Stale 0 vs Other" in out and "set aside, the rest ships" in out
+
+
+def test_stale_lines_across_many_matches_are_a_fault_and_still_stop_the_deploy(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "engine_editions", lambda site: [])
+    site = site_dir(tmp_path, [], lines=stale_lines(G.SET_ASIDE + 1))
+    before = (site / "lines.json").read_text()
+    assert run_deploy(site, tmp_path) == 1 and (site / "lines.json").read_text() == before
+
+
+def test_bad_fixtures_are_set_aside_and_the_good_ones_ship(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "engine_editions", lambda site: [])
+    good = fx(status="Started", start="2026-11-02T06:30Z")
+    site = site_dir(tmp_path, [
+        good,
+        fx("Clock", "Only", status="Live", source="books", start="2026-11-02T06:30Z"),  # a: no evidence -> Started
+        fx("Long", "Gone", status="Started", start="2026-10-29T06:30Z", fmt="T20"),     # b: past its window -> out
+        fx("Done", "Side", status="Live", source="src", start="2026-11-02T06:30Z", fmt="T20", result="Done won"),  # b: has a result -> Completed
+        fx("Twin", "Pair", status="Upcoming", source="src", start="2026-11-03T07:30Z"),
+        fx("Twin", "Pair", status="Upcoming", source="books", start="2026-11-03T08:00Z"),  # f: the stop-gap copy goes
+    ])
+    assert run_deploy(site, tmp_path) == 0
+    by = {(f["a"], f["source"]): f["status"] for f in read(site, "fixtures.json")}
+    assert by == {(good["a"], "books"): "Started", ("Clock", "books"): "Started", ("Done", "src"): "Completed", ("Twin", "src"): "Upcoming"}
+
+
+def test_a_swapped_quote_and_a_tiny_total_are_taken_out_of_their_rows(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "engine_editions", lambda site: [])
+    quote = lambda source, over, under: {"source": source, "over": over, "under": under}  # noqa: E731
+    fair = quote("c", 1.9, 1.9)
+    lines = {"generated_at_utc": "2026-11-02T09:50:00Z", "events": [],
+             "lines": [{"match": "A vs B", "player": "p", "stat": "wickets", "line": 1.5, "books": [quote("a", 1.17, 4.5), quote("b", 4.5, 1.17), fair]},
+                       {"match": "A vs B", "player": "q", "stat": "wickets", "line": 1.5, "books": [quote("a", 1.17, 4.5), quote("b", 4.5, 1.17)]}],
+             "fancy": [{"match": "A vs B", "key": "match_runs", "line": 8.5, "source": "a", "over": 1.9, "under": 1.9},
+                       {"match": "A vs B", "key": "match_runs", "line": 310.5, "source": "a", "over": 1.9, "under": 1.9}]}
+    site = site_dir(tmp_path, [], lines=lines)
+    assert run_deploy(site, tmp_path) == 0
+    kept = read(site, "lines.json")
+    assert [(r["player"], r["books"]) for r in kept["lines"]] == [("p", [fair])] and [f["line"] for f in kept["fancy"]] == [310.5]
+
+
+def test_a_wrong_computation_is_never_set_aside(tmp_path):
+    c = G.Check("c", "recount", G.HARD, 1, problems=["the site says 50%, a recount says 40%"])
+    assert G.set_aside([c], tmp_path, {}) == [] and c.level == G.HARD
+

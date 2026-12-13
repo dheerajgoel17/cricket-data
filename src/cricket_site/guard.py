@@ -3,7 +3,8 @@
     python -m cricket_site.guard --site site/public/data --data data [--live URL_OR_FILE] [--summary FILE]
 
 Prints a table (markdown; also appended to ``--summary``, the job summary) and exits 1 only when a *hard* check finds something: the build stops before the deploy and the
-last good deploy stays up. Warnings are listed and never stop a build. Each rule is restated here in plain terms on purpose: a check that called the builder's or the
+last good deploy stays up. With ``--quarantine`` (the deploy) a hard check that found at most ``SET_ASIDE`` bad records takes them out of this build, or keeps the
+conservative reading, and reports them as warnings: one bad record must not hold every other one back. More than that, or a wrong computation (c), still stops it. Warnings are listed and never stop a build. Each rule is restated here in plain terms on purpose: a check that called the builder's or the
 engine's own function would agree with a bug in it (the one place the engine is asked, check c, is compared with a recount).
 
     a  hard  a fixture published as Live has the schedule's word for it (a stop-gap row from the books cannot know); warn: the live body lists a match in play with no score and no players
@@ -34,6 +35,8 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from cricket_data.quarantine import MAX_BAD as SET_ASIDE
+
 from .build import _side
 from .parse import FORMAT_NAMES, INN_LEN
 from .sides import find_scheduled, same_pair, side_key
@@ -44,6 +47,7 @@ H = 3600
 # Windows. Kept equal to BOOK_KEEP_MS / TEST_KEEP_MS in site/packages/engine/lines.js and LIVE_KEEP / TEST_KEEP in src/value_bets/booklines.py (tests/site/test_guard.py checks both).
 KEEP_S, TEST_KEEP_S = 24 * H, 6 * 24 * H
 CARRY_S, TEST_CARRY_S = 40 * H, 6 * 24 * H
+LIVE_EARLY_S = 3 * H  # LIVE_EARLY_MS in site/packages/engine/live.js: the toss, or a delay before the first ball
 LINES_STALE_S = 3 * H  # two missed hourly runs
 GRACE_S = H  # the build runs hourly: a row inside its window at the last build may be a little past it now
 DUP_S = 12 * H
@@ -64,6 +68,12 @@ class Check:
     problems: list[str] = field(default_factory=list)
     skipped: str = ""
     note: str = ""
+    fixes: list = field(default_factory=list)  # one per problem that can be set aside: (file it changes or None, what to do)
+
+    def add(self, problem: str, file: str | None = None, fix=None) -> None:
+        """A finding and how to set it aside; ``file`` None keeps the data as it is (the reading it already has is the cautious one)."""
+        self.problems.append(problem)
+        self.fixes.append((file, fix))
 
     @property
     def status(self) -> str:
@@ -89,23 +99,33 @@ def _name(f: dict) -> str:
     return f"{f.get('a')} v {f.get('b')} ({str(f.get('start'))[:16]})"
 
 
+def _drop(rows: list, row) -> None:
+    """Take this very row out of `rows` (by identity: two equal rows are two records)."""
+    rows[:] = [r for r in rows if r is not row]
+
+
 def keep_s(fmt: str) -> int:
     return TEST_KEEP_S if fmt in MULTI_DAY else KEEP_S
 
 
 # ------------------------------------------------------------------ a: evidence for "in play"
-def check_live_evidence(fixtures: list[dict], live: dict | None = None) -> list[Check]:
+def check_live_evidence(fixtures: list[dict], live: dict | None = None, now: float | None = None) -> list[Check]:
     c = Check("a", "Live has evidence: only the schedule's word makes a fixture Live", HARD, len(fixtures))
-    c.problems = [f"{_name(f)} is Live from source '{f.get('source')}', which cannot know (only the schedule says Live)" for f in fixtures if f.get("status") == "Live" and f.get("source") != "src"]
+    for f in fixtures:
+        if f.get("status") == "Live" and f.get("source") != "src":
+            c.add(f"{_name(f)} is Live from source '{f.get('source')}', which cannot know (only the schedule says Live)", "fixtures.json", lambda f=f: f.update(status="Started"))
     c.note = f"{sum(f.get('status') == 'Started' for f in fixtures)} started with no word on play (shown as Started, no score), {sum(f.get('status') == 'Live' for f in fixtures)} Live"
     if live is None:
         return [c]
-    w = Check("a-live", "The live body has a score or players for every match in play", WARN, 0)
+    w = Check("a-live", "The live body has a score or players for every match in play, and none before it starts", WARN, 0)
     for m in live.get("matches") or []:
         if m.get("status") != "live":
             continue
         w.checked += 1
         scored = any((t or {}).get("display") for t in m.get("teams") or [])
+        start = _ts(str(m.get("start") or ""))
+        if not scored and now is not None and start is not None and start > now + LIVE_EARLY_S:
+            w.problems.append(f"{' v '.join(str((t or {}).get('name')) for t in m.get('teams') or [])} is in play {(start - now) / H:.0f} h before its start ({str(m.get('start'))[:16]})")
         if not (scored or m.get("innings") or m.get("players")):
             w.problems.append(f"{' v '.join(str((t or {}).get('name')) for t in m.get('teams') or [])} ({str(m.get('start'))[:16]}) is in play with no score and no players")
     return [c, w]
@@ -140,9 +160,9 @@ def check_keep_window(fixtures: list[dict], lines: dict | None, now: float, sche
         c.checked += 1
         t = _ts(f.get("start"))
         if (f.get("result") or "").strip():
-            c.problems.append(f"{_name(f)} is {f['status']} but has a result: {f['result']}")
+            c.add(f"{_name(f)} is {f['status']} but has a result: {f['result']}", "fixtures.json", lambda f=f: f.update(status="Completed"))
         elif t is not None and now > t + keep_s(f.get("fmt")) + GRACE_S:
-            c.problems.append(f"{_name(f)} is {f['status']} {(now - t) / H:.0f} h after its start (keep {keep_s(f.get('fmt')) // H} h)")
+            c.add(f"{_name(f)} is {f['status']} {(now - t) / H:.0f} h after its start (keep {keep_s(f.get('fmt')) // H} h)", "fixtures.json", lambda f=f: _drop(fixtures, f))
     # the published book lines: the pipeline carries a started match 40 h (a Test 6 days) at the moment it writes the file; older rows mean a finished match was kept
     ref = _ts((lines or {}).get("generated_at_utc")) or now
     rows = [x for k in ("lines", "events", "fancy") for x in (lines or {}).get(k) or []]
@@ -172,7 +192,13 @@ def check_keep_window(fixtures: list[dict], lines: dict | None, now: float, sche
         limit = TEST_CARRY_S if x.get("fmt") in ("Test", "FC") or x.get("match") in tests or is_open(x, t) else CARRY_S
         if ref > t + limit + GRACE_S:
             stale[(x.get("match"), x.get("start_utc"))] = (ref - t) / H
-    c.problems += [f"book lines for {m} ({s[:16]}) were written {h:.0f} h after the start" for (m, s), h in sorted(stale.items(), key=lambda kv: str(kv[0]))]
+    def forget(match, start) -> None:
+        for k in ("lines", "events", "fancy"):
+            if (lines or {}).get(k):
+                lines[k][:] = [x for x in lines[k] if (x.get("match"), x.get("start_utc")) != (match, start)]
+
+    for (m, s), h in sorted(stale.items(), key=lambda kv: str(kv[0])):
+        c.add(f"book lines for {m} ({s[:16]}) were written {h:.0f} h after the start", "lines.json", lambda m=m, s=s: forget(m, s))
     return c
 
 
@@ -198,16 +224,26 @@ def check_book_sides(lines: dict | None) -> Check:
     rows = (lines or {}).get("lines") or []
     fancy = (lines or {}).get("fancy") or []
     groups: list[tuple[str, list[dict]]] = [(f"{x.get('match')} {x.get('player')} {x.get('stat')} {x.get('line')}", x.get("books") or []) for x in rows]
+    owner = {id(x.get("books")): x for x in rows if x.get("books")}
+
+    def unquote(books: list, a: dict, b: dict) -> None:
+        """Which of the two is swapped cannot be told, so both go: the two quotes of a player line, or the two fancy rows."""
+        row = owner.get(id(books))
+        for q in (a, b):
+            _drop(books if row is not None else fancy, q)
+        if row is not None and not books:
+            _drop(rows, row)
     fx: dict[tuple, list[dict]] = defaultdict(list)
     for x in fancy:
         fx[(x.get("match"), x.get("start_utc"), x.get("key"), x.get("scope"), x.get("team"), x.get("line"))].append(x)
         if x.get("key") == "match_runs" and isinstance(x.get("line"), (int, float)) and x["line"] < MATCH_RUNS_MIN:
             c.checked += 1
-            c.problems.append(f"{x.get('match')}: {x.get('source')} match_runs line {x['line']} is not a match total")
+            c.add(f"{x.get('match')}: {x.get('source')} match_runs line {x['line']} is not a match total", "lines.json", lambda x=x: _drop(fancy, x))
     groups += [(f"{k[0]} {k[2]} {k[5]}", v) for k, v in fx.items()]
     seen: set[tuple] = set()
     for label, books in groups:
         bs = [b for b in books if isinstance(b.get("over"), (int, float)) and isinstance(b.get("under"), (int, float))]
+        source_list = books
         c.checked += len(bs)
         for i, a in enumerate(bs):
             for b in bs[i + 1:]:
@@ -217,7 +253,8 @@ def check_book_sides(lines: dict | None) -> Check:
                     key = (label, *sorted((str(a.get("source")), str(b.get("source")))))
                     if key not in seen:
                         seen.add(key)
-                        c.problems.append(f"{label}: {a.get('source')} {a['over']}/{a['under']} is the reverse of {b.get('source')} {b['over']}/{b['under']}")
+                        c.add(f"{label}: {a.get('source')} {a['over']}/{a['under']} is the reverse of {b.get('source')} {b['over']}/{b['under']}",
+                              "lines.json", lambda books=source_list, a=a, b=b: unquote(books, a, b))
     return c
 
 
@@ -270,7 +307,9 @@ def check_toss(M: dict) -> Check:
     for k in range(len(M["id"])):
         c.checked += 1
         if tw[k] not in (-1, M["a"][k], M["b"][k]) or (tw[k] == -1) != (td[k] == -1) or td[k] not in (-1, 0, 1):
-            c.problems.append(f"{M['id'][k]}: toss winner {tw[k]} / decision {td[k]} for sides {M['a'][k]} v {M['b'][k]}")
+            def blank(k=k):
+                tw[k] = td[k] = -1
+            c.add(f"{M['id'][k]}: toss winner {tw[k]} / decision {td[k]} for sides {M['a'][k]} v {M['b'][k]}", "matches.json", blank)
     return c
 
 
@@ -300,7 +339,7 @@ def check_complete_not_void(M: dict) -> Check:
             continue
         c.checked += 1
         if M["q"][k] == 0 and not (dls and dls[k]) and complete_match(M, k):
-            c.problems.append(f"{M['id'][k]} ({M['d'][k]}, {FORMAT_NAMES[M['f'][k]]}) is void for summary markets but both innings ran their course")
+            c.add(f"{M['id'][k]} ({M['d'][k]}, {FORMAT_NAMES[M['f'][k]]}) is void for summary markets but both innings ran their course")  # it stays out of them
     return c
 
 
@@ -402,14 +441,15 @@ def check_duplicate_fixtures(fixtures: list[dict]) -> Check:
         rows.sort(key=lambda r: r[0])
         for (t1, f1), (t2, f2) in zip(rows, rows[1:], strict=False):
             if t2 - t1 < DUP_S:
-                c.problems.append(f"{_name(f1)} and {_name(f2)} are {(t2 - t1) / H:.1f} h apart")
+                stopgap = next((f for f in (f2, f1) if f.get("source") == "books"), None)  # two rows of the schedule are both kept: they may be a double-header
+                c.add(f"{_name(f1)} and {_name(f2)} are {(t2 - t1) / H:.1f} h apart", "fixtures.json" if stopgap else None, (lambda f=stopgap: _drop(fixtures, f)) if stopgap else None)
     sched = [(f, f.get("a"), f.get("b"), _ts(f.get("start")), f.get("gender") == "female") for f in fixtures if f.get("source") != "books" and f.get("fmt") not in ("Test", "FC") and _ts(f.get("start")) is not None]
     for f in fixtures:
         t = _ts(f.get("start"))
         if f.get("source") == "books" and f.get("fmt") not in ("Test", "FC") and t is not None and (
             g := find_scheduled(f.get("a"), f.get("b"), t, f.get("gender") == "female", sched, warn_untagged_youth=True)
         ):
-            c.problems.append(f"{_name(f)} (from the books) is the scheduled {_name(g)}: same start, sides alike")
+            c.add(f"{_name(f)} (from the books) is the scheduled {_name(g)}: same start, sides alike", "fixtures.json", lambda f=f: _drop(fixtures, f))
     return c
 
 
@@ -538,7 +578,24 @@ def load_live(src: str) -> dict | None:
     return body if isinstance(body, dict) and isinstance(body.get("matches"), list) else None
 
 
-def run(site: Path, data: Path, live: dict | None = None, now: float | None = None, editions: list[dict] | None | str = "run") -> list[Check]:
+def set_aside(checks: list[Check], site: Path, docs: dict) -> list[str]:
+    """Take isolated bad records out of the built files (``docs``: name -> the object the checks judged) and turn their checks into warnings; returns the files rewritten."""
+    changed: set[str] = set()
+    for c in checks:
+        if c.level != HARD or not c.problems or len(c.fixes) != len(c.problems) or len(c.problems) > SET_ASIDE:
+            continue
+        for file, fix in c.fixes:
+            if fix:
+                fix()
+                changed.add(file)
+        c.level = WARN
+        c.note = "; ".join(filter(None, [c.note, f"{len(c.problems)} bad record{'s' if len(c.problems) > 1 else ''} set aside, the rest ships"]))
+    for file in changed:
+        (site / file).write_text(json.dumps(docs[file], separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    return sorted(changed)
+
+
+def run(site: Path, data: Path, live: dict | None = None, now: float | None = None, editions: list[dict] | None | str = "run", docs_out: dict | None = None) -> list[Check]:
     now = datetime.now(timezone.utc).timestamp() if now is None else now
     today = datetime.fromtimestamp(now, timezone.utc).date()
     fixtures = _read(site / "fixtures.json", [])
@@ -547,12 +604,14 @@ def run(site: Path, data: Path, live: dict | None = None, now: float | None = No
     if M is None:
         raise FileNotFoundError(f"{site / 'matches.json'} is missing or unreadable")
     meta = _read(site / "meta.json", {})
+    if docs_out is not None:
+        docs_out.update({"fixtures.json": fixtures, "lines.json": lines, "matches.json": M})
     schedule = None
     schedule_path = data / "fixtures" / "upcoming.csv"
     if schedule_path.is_file():
         with schedule_path.open(encoding="utf-8", newline="") as fh:
             schedule = list(csv.DictReader(fh))
-    checks = [*check_live_evidence(fixtures, live), *([check_live_gap(fixtures, live, now)] if live is not None else []), check_keep_window(fixtures, lines, now, schedule), check_lines_fresh(lines, now), check_book_sides(lines)]
+    checks = [*check_live_evidence(fixtures, live, now), *([check_live_gap(fixtures, live, now)] if live is not None else []), check_keep_window(fixtures, lines, now, schedule), check_lines_fresh(lines, now), check_book_sides(lines)]
     checks.append(check_bat_first(M, engine_editions(site) if editions == "run" else editions))
     checks += [check_complete_not_void(M), check_void_share(M, today), check_toss(M)]
     docs = [d for f in sorted((data / "provisional").glob("*.json")) if (d := _read(f))]
@@ -584,10 +643,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--live", default="", help="a /api/live body, as a file or URL (optional: its findings are warnings)")
     ap.add_argument("--summary", default="", help="append the table to this file (the job summary)")
     ap.add_argument("--now", default="", help="judge by this ISO time instead of the clock (replays and tests)")
+    ap.add_argument("--quarantine", action="store_true", help=f"take up to {SET_ASIDE} bad records per hard check out of the build instead of stopping it (the deploy)")
     a = ap.parse_args(argv)
     live = load_live(a.live) if a.live else None
+    docs: dict = {}
     try:
-        checks = run(Path(a.site), Path(a.data), live, _ts(a.now) if a.now else None)
+        checks = run(Path(a.site), Path(a.data), live, _ts(a.now) if a.now else None, docs_out=docs)
+        if a.quarantine:
+            set_aside(checks, Path(a.site), docs)
     except (OSError, RuntimeError) as exc:
         print(f"::error title=Data guard::{exc}")
         return 2
