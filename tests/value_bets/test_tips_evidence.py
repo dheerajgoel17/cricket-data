@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import tarfile
 
@@ -17,6 +18,7 @@ def test_bundle_round_trip(tmp_path):
     aes = tmp_path / "aes"
     subprocess.run(["openssl", "pkeyutl", "-decrypt", "-inkey", str(key), "-pkeyopt", "rsa_padding_mode:oaep",
                     "-in", str(out / "bundle.key.enc"), "-out", str(aes)], check=True)
+    assert re.fullmatch(rb"[0-9a-f]{64}\n?", aes.read_bytes())  # the whole key is the password: nothing for `-pass file:` to stop at
     tar = tmp_path / "b.tar"
     subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-pass", f"file:{aes}", "-in", str(out / "bundle.tar.enc"), "-out", str(tar)], check=True)
     with tarfile.open(tar) as tf:

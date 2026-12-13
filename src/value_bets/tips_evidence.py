@@ -40,7 +40,8 @@ def write_bundle(rows: list[dict[str, Any]], out_dir: Path, public_key: Path = P
             if images:
                 tf.add(root / "img", "img")
         key = root / "aes.key"
-        subprocess.run(["openssl", "rand", "-out", str(key), "32"], check=True)
+        # hex text on one line: `-pass file:` reads the first line only, so raw random bytes were cut at their first newline or NUL
+        subprocess.run(["openssl", "rand", "-hex", "-out", str(key), "32"], check=True)
         subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-pass", f"file:{key}", "-in", str(tar),
                         "-out", str(out_dir / "bundle.tar.enc")], check=True)
         subprocess.run(["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", str(public_key), "-pkeyopt",
