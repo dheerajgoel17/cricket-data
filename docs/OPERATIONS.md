@@ -124,12 +124,6 @@ To measure by hand: `cd site && LIVE_SOURCE_BASE=... LIVE_FEED_BASE=... node scr
 **Site shows no photos**: `data/photos.json` missing? (cache restored an old format: bump the cache key prefix in `site.yml`). Source A CDN down: the browser falls back to our Supabase copy / flags / silhouettes.
 **Vercel deploy limits**: Hobby allows ~100 deploys/day; hourly = 24.
 
-## Health checks
-* Site: `/data/meta.json` (`built_at`, `newest_base`, `newest_provisional`), `/sitemap.xml`, a deep link like `/player/<idx>`.
-* API: `POST /api/ask {"question":"..."}` returns a plan (503 = no key; 429 = rate limit; 502 = provider error: client falls back).
-* Supabase: `select count(*) from assets;` should approach ~5.5k after the backfill.
-* CI: all four checks on PRs (`build`, `site-js`, `test (3.10)`, `test (3.12)`).
-
 ## Status page
 `status/` is a Worker of its own (`status-page`: `worker.js`, `checks.js`, `page.js`) with its own D1, on its `workers.dev` address, so it opens when the site, its domain, Supabase or GitHub is down. It does not survive a Cloudflare outage, and it shares the account's daily free request limit. Every 5 minutes it reads `value_bets_latest.json` from GitHub, the site's `/data/meta.json` and `/api/live` (naming itself `cricket-data-status/1`; the site refuses anonymous scripts), and the tips poll posts each source's read result to `POST /beat`.
 
@@ -151,6 +145,12 @@ A feed is failing on an error or on 0 prices; `listed` says whether its answer w
 3. In the repository: variable `STATUS_URL` (the address the deploy printed) and secret `STATUS_BEAT_TOKEN` (the same value as `BEAT_TOKEN`). The next hourly tips run starts sending.
 
 The first reading appears within 5 minutes; an incident needs two. "Checks have stopped" means the cron has not run for 15 minutes (Cloudflare dashboard -> Workers -> `status-page` -> Observability). Nothing deploys this Worker automatically: after changing `status/`, run step 1 again.
+
+## Health checks
+* Site: `/data/meta.json` (`built_at`, `newest_base`, `newest_provisional`), `/sitemap.xml`, a deep link like `/player/<idx>`.
+* API: `POST /api/ask {"question":"..."}` returns a plan (503 = no key; 429 = rate limit; 502 = provider error: client falls back).
+* Supabase: `select count(*) from assets;` should approach ~5.5k after the backfill.
+* CI: all four checks on PRs (`build`, `site-js`, `test (3.10)`, `test (3.12)`).
 
 ## Data guard failed the Site build
 The "Data guard" step of `site.yml` (PROJECT_GUIDE 5.8) stops the job before the deploy when a hard invariant breaks, so the last good deploy stays up and nothing wrong ships. Open the run summary: the table names the check (a to g) and lists the matches at fault. The soft rows (warn) never stop a build; read them there. To reproduce: build the data (PROJECT_GUIDE section 7) and run `python -m cricket_site.guard --site site/public/data --data data`; `--now 2026-11-02T10:00Z` replays a moment. The live-body row needs the repository variable `SITE_URL` (the workflow reads `<site>/api/live`; with `DATA_WRAP_KEY` set it unwraps the body) and is skipped, never failed, when the body cannot be read. A failing hard check is fixed in the data or in the rule that made it (a stale `Live` row in `data/fixtures/upcoming.csv`, a duplicate fixture, an engine figure that no longer matches a recount), not by switching the step off; to ship an urgent change while the cause is fixed, run the workflow after correcting the data file.
