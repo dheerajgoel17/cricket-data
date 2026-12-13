@@ -91,7 +91,7 @@ cd mobile && EXPO_PUBLIC_PERF=1 npx expo run:ios --configuration Release
 ```
 Cold start: clear the app's MMKV (`Documents/mmkv` on iOS; app storage on Android) before launch. Warm: leave storage intact. `lib/perf.ts` prints `[perf] <mark> <ms since the bundle started>` (fonts-ready, rail-ready, first-fixture-card, first-props, scoring-done, fancy-ready, splash-done, store-ready), `[perf-span]` for each network read (net / body / unwrap / parse) and any slice of work over 15 ms, `[perf-render]` for React commits over 12 ms, and `[perf-stall]` / `[perf-jank]` for stretches where the JS thread did not answer a 100 ms timer. The same lines are kept in storage (`perf-log`) so a release build (no readable console) can still be read back from the device. Nothing runs without the flag.
 
-Live-poll hitch check: with PERF on, watch `[perf-span]` for `/api/live` and `/api/inplay`. Unchanged ciphertext reuses the last parsed object (`lib/net.ts`) so a quiet poll does not rebuild the rail; a real score change still unwraps once.
+Live-poll hitch check: with PERF on, watch `[perf-span]` for `/api/live` and `/api/inplay`. An unchanged body reuses the last parsed object (`lib/net.ts`: matched by ciphertext when wrapped, by ETag or text when plain) so a quiet poll does not rebuild the rail. The two live feeds are plain, so a score change costs a parse and no unwrap.
 
 
 ## Store readiness checklist
