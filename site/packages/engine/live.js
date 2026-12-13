@@ -3,6 +3,7 @@
 import { bblMayNameTwelve, iplMayUseImpactPlayer } from "./competition-rules.js";
 import { NO_IDENTITY } from "./identity.js";
 import { inningsRunsMarket } from "./markets.js";
+import { SAME_START_MS } from "./meeting.js";
 import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, bookTimeFits, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
 import { SAME_SIDE, norm, surnamesEq, isMultiDay } from "./util.js";
 
@@ -1257,7 +1258,7 @@ export function liveForFixture(doc, fixture) {
   const a = teamKey(fixture?.a), b = teamKey(fixture?.b);
   if (!a || !b) return null;
   const t = fixture?.start ? Date.parse(fixture.start) : NaN;
-  let fallback = null;
+  let fits = [];
   for (const m of matches) {
     const names = (m.teams || []).map((x) => teamKey(x.name));
     if (!(names.includes(a) && names.includes(b))) continue;
@@ -1265,10 +1266,15 @@ export function liveForFixture(doc, fixture) {
     const mt = m.start ? Date.parse(m.start) : NaN;
     // Missing start on either side: still allow a live hit (books sometimes omit kick-off). Outside the window: never — next game of the tour.
     if (Number.isFinite(t) && Number.isFinite(mt) && Math.abs(mt - t) >= sameMatchWindowFor(fixture.fmt, m.fmt)) continue;
-    if (m.status === "live") return m;
-    fallback = fallback || m;
+    fits.push(m);
   }
-  return fallback;
+  // Two limited-overs sides can meet twice in a day: a card starting over 90 minutes further from this fixture than another is the other meeting, even when it is the one live.
+  if (!isMultiDay(fixture?.fmt)) {
+    const gap = (m) => Math.abs(Date.parse(m.start) - t);
+    const best = Math.min(Infinity, ...fits.map(gap).filter(Number.isFinite));
+    fits = fits.filter((m) => !(gap(m) > best + SAME_START_MS));
+  }
+  return fits.find((m) => m.status === "live") || fits[0] || null;
 }
 
 /** Team totals present (board supplement or Source A card). */

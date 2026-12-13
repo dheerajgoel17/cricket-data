@@ -24,10 +24,12 @@ export class MarketStore {
     for (const r of rows) {
       const kickoff = Date.parse(r.kickoff);
       if (!Number.isFinite(kickoff)) continue;
-      let m = this.sql.exec("select id, sig from matches where key = ?", r.match_key).toArray()[0];
+      // the source's own match id is part of the stored key, so two matches listed for the same sides at the same time stay apart
+      const key = r.match_id ? `${r.match_key}#${r.match_id}` : r.match_key;
+      let m = this.sql.exec("select id, sig from matches where key = ?", key).toArray()[0];
       if (!m) {
-        this.sql.exec("insert into matches (key, pair, kickoff, home, away) values (?, ?, ?, ?, ?)", r.match_key, r.pair, kickoff, r.home, r.away);
-        m = this.sql.exec("select id, sig from matches where key = ?", r.match_key).toArray()[0];
+        this.sql.exec("insert into matches (key, pair, kickoff, home, away) values (?, ?, ?, ?, ?)", key, r.pair, kickoff, r.home, r.away);
+        m = this.sql.exec("select id, sig from matches where key = ?", key).toArray()[0];
       }
       if (m.sig === r.ctx.sig) continue;
       this.sql.exec("insert or ignore into points (match, at, v) values (?, ?, ?)", m.id, Date.parse(r.at), JSON.stringify(FIELDS.map((f) => r[f])));
@@ -40,8 +42,8 @@ export class MarketStore {
   read(a, b, start) {
     const t = Date.parse(start);
     if (!Number.isFinite(t)) return [];
-    return this.sql.exec("select p.at as at, p.v as v, m.home as home, m.away as away from points p join matches m on m.id = p.match where m.pair = ? and m.kickoff between ? and ? order by p.at", pairOf(a, b), t - WINDOW_MS, t + WINDOW_MS)
-      .toArray().map((r) => ({ at: new Date(r.at).toISOString(), home: r.home, away: r.away, ...Object.fromEntries(JSON.parse(r.v).map((v, i) => [FIELDS[i], v])) }));
+    return this.sql.exec("select p.at as at, p.v as v, m.home as home, m.away as away, m.kickoff as kickoff, m.key as key from points p join matches m on m.id = p.match where m.pair = ? and m.kickoff between ? and ? order by p.at", pairOf(a, b), t - WINDOW_MS, t + WINDOW_MS)
+      .toArray().map((r) => ({ at: new Date(r.at).toISOString(), home: r.home, away: r.away, kickoff: new Date(r.kickoff).toISOString(), match_id: r.key.split("#")[1] || null, ...Object.fromEntries(JSON.parse(r.v).map((v, i) => [FIELDS[i], v])) }));
   }
 
   /** Exact fixture and bounded pre-message history for one estimated tip exit. */

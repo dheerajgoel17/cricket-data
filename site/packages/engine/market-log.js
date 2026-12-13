@@ -37,7 +37,7 @@ export function marketRows(liveDoc, at) {
     const cur = currentInnings(m), bat = m.teams.find((t) => t.batting);
     out.push({
       at, source_at: liveDoc.asOf || liveDoc.as_of || null,
-      match_key: marketMatchKey(m, at), pair: pairOf(m.teams[0].name, m.teams[1].name), home: m.teams[0].name, away: m.teams[1].name,
+      match_key: marketMatchKey(m, at), match_id: m.id ? String(m.id) : null, pair: pairOf(m.teams[0].name, m.teams[1].name), home: m.teams[0].name, away: m.teams[1].name,
       kickoff: Number.isFinite(Date.parse(m.start)) ? new Date(m.start).toISOString() : null, fmt: m.fmt || null,
       fav_key: mk.fav?.key || null, fav_abbr: mk.fav?.abbr || null, fav_name: mk.fav?.name || null,
       back_raw: mk.match?.back_raw ?? null, lay_raw: mk.match?.lay_raw ?? null, back: mk.match?.back ?? null, lay: mk.match?.lay ?? null,

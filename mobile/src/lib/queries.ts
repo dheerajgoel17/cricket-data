@@ -125,10 +125,10 @@ export function watchAppState(): () => void {
   return () => sub.remove();
 }
 
-/** One match's logged source prices ({ match[], session[], lambi[] }); null when the route is down or the match has none. Polled while the match is on. */
-export const marketQuery = (a: string, b: string, start: string, live: boolean) =>
+/** One match's logged source prices ({ match[], session[], lambi[] }); null when the route is down or the match has none. Polled while the match is on and the graph is `open`. */
+export const marketQuery = (a: string, b: string, start: string, live: boolean, id = "", open = true) =>
   queryOptions({
-    queryKey: ["market", a, b, start],
-    queryFn: async (): Promise<any | null> => { try { return await getJson(`/api/market?${new URLSearchParams({ a, b, start })}`); } catch { return null; } },
-    enabled: !!a && !!b && !!start, refetchInterval: live ? LIVE_TTL_MS : false, staleTime: live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false,
+    queryKey: ["market", a, b, start, id],
+    queryFn: async (): Promise<any | null> => { try { return await getJson(`/api/market?${new URLSearchParams({ a, b, start, ...(id ? { id } : {}) })}`); } catch { return null; } },
+    enabled: !!a && !!b && !!start, refetchInterval: live && open ? LIVE_TTL_MS : false, staleTime: !open ? Infinity : live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false,
   });
