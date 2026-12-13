@@ -494,3 +494,27 @@ test("withMoves stamps the moved line on that source's entry only, before the st
   assert.equal(withMoves({ lines: doc.lines }, NOW).lines, doc.lines); // no moves, the same doc
   assert.equal(fixtureMoves(doc, fx, NOW).length, 2);
 });
+
+test("ODI numeric run sessions stay distinct from totals, conditional per side, and within their fixture", async () => {
+  const { teamFancyKeys, marketRow } = await import("@cricket/engine/fancy-edge.js");
+  const start_utc = "2026-12-13T08:30:00Z", fx = { a: "India", b: "Sri Lanka", fmt: "ODI", startMs: Date.parse(start_utc) };
+  const base = { home: fx.a, away: fx.b, start_utc, fmt: "ODI", scope: "team", team: "India", bat_first: true, source: "FairWin247 Fancy", over: 2 };
+  const d = { fancy: [
+    { ...base, key: "team_total_runs", line: 120.5 }, // old serialized archive, counted session lost
+    { ...base, key: "team_total_runs", line: 340.5, source: "Unrelated sportsbook", bat_first: false },
+    { ...base, key: "overs_20", line: 120.5 },
+    { ...base, key: "overs_20", line: 94.5, team: "Sri Lanka" },
+    { ...base, key: "overs_25", line: 171.5 },
+    { ...base, key: "overs_30", line: 191.5 },
+    { ...base, key: "overs_50", line: 343.5 },
+    { ...base, key: "overs_40", line: 240.5, start_utc: "2026-12-16T08:30:00Z" },
+  ] };
+  assert.deepEqual(teamFancyKeys(d, fx).filter(([k]) => /^overs_(?:20|25|30|40|50)/.test(k)),
+    [["overs_20_bf", "20 overs"], ["overs_25_bf", "25 overs"], ["overs_30_bf", "30 overs"], ["overs_50_bf", "50 overs"]]);
+  assert.deepEqual(fancyFor(d, fx, "team_total_runs_bf", "India"), []);
+  assert.deepEqual(fancyFor(d, fx, "team_total_runs", "India").map(x => x.line), [340.5]);
+  assert.deepEqual(fancyFor(d, fx, "overs_20_bf", "Sri Lanka").map(x => x.line), [94.5]);
+  assert.deepEqual(fancyFor(d, fx, "overs_50_bf", "India").map(x => x.line), [343.5]);
+  const unscored = marketRow({ store: {}, doc: d, fxInfo: fx, ms: [], scope: 0, teamName: "India", key: "overs_25_bf" });
+  assert.deepEqual([unscored.line, unscored.played, unscored.edge, unscored.chance], [171.5, 0, null, null]);
+});
