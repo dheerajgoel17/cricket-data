@@ -38,5 +38,10 @@
   "edge": 0.067,
   "start_utc": "2026-12-15T03:00:00Z",
   "alerted_at": "2026-12-13T14:33:26.513186+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Dubai Capitals|2026-12-14|batter_milestone||Faf Du Plessis 50+ yes|49.5|over": {
+  "edge": 0.0876,
+  "start_utc": "2026-12-14T14:30:00Z",
+  "alerted_at": "2026-12-13T18:10:01.726566+00:00"
  }
 }

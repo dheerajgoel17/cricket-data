@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-13 23:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-13 23:34 IST",
+ "alerts": [
+  {
+   "event_key": "male|Abu Dhabi Knight Riders|Dubai Capitals|2026-12-14",
+   "match": "Abu Dhabi Knight Riders vs Dubai Capitals",
+   "start_utc": "2026-12-14T14:30:00Z",
+   "start_ist": "2026-12-14 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "1st innings - Du Plessis, Faf to score 50",
+   "team_scope": "",
+   "selection": "Faf Du Plessis 50+ yes",
+   "player_matched_as": "Faf du Plessis",
+   "player_id": "3355b542",
+   "player_team": "Dubai Capitals",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "over",
+   "best_odds": 4.95,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 4.95,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0495,
+   "implied_prob": 0.202,
+   "fair_odds": 4.551,
+   "fair_prob": 0.2197,
+   "model_prob": 0.2217,
+   "market_prob": 0.2181,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0876,
+   "edge_pct": 8.76,
+   "kelly_quarter_stake_pct": 0.55,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 22% vs market 22% for 50+ runs; form 31.4 runs/inn recency-weighted T20 (n_eff 78.9; last 5: 23, 4, 3, 19, 26), bats in 97% of games played; at Zayed Cricket Stadium, Abu Dhabi: 1 inns avg 23.0; vs Abu Dhabi Knight Riders: 1 inns avg 2.0; context adj: team H2H context +7%; weather: high humidity 76%",
+   "notes": "3 market source(s) for fair price; model 0.222 vs market 0.218; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 78.9,
+    "expected": 33.32,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.968,
+    "venue_matched": "zayed cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 76,
+    "cloud_pct": 25,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "2823b7bf6a691f6b",
+   "alert_key": "male|Abu Dhabi Knight Riders|Dubai Capitals|2026-12-14|batter_milestone||Faf Du Plessis 50+ yes|49.5|over",
+   "alerted_at_ist": "2026-12-13 23:40 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
