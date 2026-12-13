@@ -31,6 +31,20 @@ export function sameMatchWindowFor(...fmts) {
   return sameMatchWindow(fmts.some((f) => { const c = canonFmt(f); return c === "Test" || c === "FC"; }) ? "Test" : (fmts.map(canonFmt).find(Boolean) || ""));
 }
 
+/** How much earlier than our start a listing that states no format may be dated (books have dated a tour game a day early). */
+export const BOOK_EARLY_MS = 36 * 3600e3;
+
+/**
+ * Whether a book's start `bookT` can belong to the match that starts at `t`: within 14 h either side, six days for a Test or first-class match, which is priced
+ * again on its later days. The six days reach back from our start only for a listing that says it is a Test / FC (a source may move a Test's start to its next
+ * day): one with no format dated days before the match is the sides' earlier, shorter game, not this one (a listing of 13 December is not the game of the 17th).
+ */
+export function bookTimeFits(bookT, t, matchFmt, bookFmt) {
+  const window = sameMatchWindowFor(matchFmt, bookFmt);
+  const early = canonFmt(bookFmt) ? window : Math.min(window, BOOK_EARLY_MS);
+  return bookT - t > -early && bookT - t < window;
+}
+
 /** The market's no-vig probability of the over, from one book's two prices (null if either is missing). */
 export function overProb(over, under) {
   if (!(over > 1) || !(under > 1)) return null;
@@ -268,7 +282,7 @@ export function sameFixture(line, fixture, doc) {
   if (!sameFmt(lf, ff)) return false;
   const t = startMs(fixture), u = line?.start_utc ? Date.parse(line.start_utc) : NaN;
   if (!Number.isFinite(t) || !Number.isFinite(u)) return true;
-  return Math.abs(t - u) < sameMatchWindowFor(ff, lf);
+  return bookTimeFits(u, t, ff, lf);
 }
 
 // Older F/G snapshots and archived closing lines lost the stated overs; never score them as innings totals.

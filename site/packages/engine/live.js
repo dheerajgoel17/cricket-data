@@ -3,7 +3,7 @@
 import { bblMayNameTwelve, iplMayUseImpactPlayer } from "./competition-rules.js";
 import { NO_IDENTITY } from "./identity.js";
 import { inningsRunsMarket } from "./markets.js";
-import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
+import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, bookTimeFits, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
 import { SAME_SIDE, norm, surnamesEq, isMultiDay } from "./util.js";
 
 export const LIVE_TTL_MS = 15_000;
@@ -317,7 +317,7 @@ export function fixtureInBooks(books, fixture) {
   if (!a || !b) return false;
   return books.some((m) => ((m.a === a && m.b === b) || (m.a === b && m.b === a))
     && sameFmt(fixture.fmt, m.fmt)
-    && (!Number.isFinite(t) || Math.abs(m.t - t) < sameMatchWindowFor(fixture.fmt, m.fmt)));
+    && (!Number.isFinite(t) || bookTimeFits(m.t, t, fixture.fmt, m.fmt)));
 }
 
 /** A comma-separated file with quoted fields (`"a,b"`, `""` for a quote) as one object per row, keyed by the header line. */
@@ -339,6 +339,18 @@ export function parseFixtureCsv(text) {
   return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
 }
 
+/** How far ahead of its start a match may honestly read "live" with no score: the toss, or a delay before the first ball. */
+export const LIVE_EARLY_MS = 3 * 3600e3;
+
+/**
+ * A match cannot be in play before it starts, whatever matched it: a "live" card well ahead of its start with no score on it is upcoming. One with a score
+ * is kept (a source may restamp a Test's start to its next day while it is being played).
+ */
+export function notBeforeStart(card, now = Date.now()) {
+  if (card?.status !== "live" || !(Date.parse(card.start) - now > LIVE_EARLY_MS) || (card.teams || []).some((t) => t?.display)) return card;
+  return { ...card, status: "upcoming", session: "" };
+}
+
 /**
  * Priced matches that began in the keep window (24 hours, 6 days for a Test) and are not on the source's schedule page. The page lists live and upcoming games only, so a finished
  * match drops off it soon after the end and its scorecard with it, though the match page itself is still served. A Test at close of play is treated the same way. The rows
@@ -354,8 +366,9 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
         && (!m.start || Math.abs(Date.parse(m.start) - b.t) < sameMatchWindowFor(m.fmt, b.fmt));
     });
     if (there) continue;
+    // our schedule's own start must have passed: a book's time having passed says nothing about a match we list for a later day
     const f = (schedule || []).find((r) => r.url && r.start_utc && sameFmt(r.format, b.fmt)
-      && Math.abs(Date.parse(r.start_utc) - b.t) < sameMatchWindowFor(r.format, b.fmt)
+      && Date.parse(r.start_utc) <= now && bookTimeFits(b.t, Date.parse(r.start_utc), r.format, b.fmt)
       && ((teamKey(r.team_a) === b.a && teamKey(r.team_b) === b.b) || (teamKey(r.team_a) === b.b && teamKey(r.team_b) === b.a)));
     if (!f || out.some((m) => m.id === f.match_id)) continue;
     if (now - b.t > keepMsFor(f.format || b.fmt)) continue;
