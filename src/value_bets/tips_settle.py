@@ -317,6 +317,31 @@ def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, playe
     return []
 
 
+def _bbl_opener_hits(tip: dict, matches: list[dict], index: list[dict]) -> list | None:
+    """Treat the verified opener label as fixture context, not part of a team name."""
+    a, b = tip.get("match_a"), tip.get("match_b")
+    if not (a and b):
+        pair = re.split(r"\s+vs?\s+", tip.get("match_key") or "", maxsplit=1, flags=re.I)
+        if len(pair) != 2:
+            return None
+        a, b = pair
+    suffix = re.fullmatch(r"(.+?)\s+BBL\s+Opener", b or "", re.I)
+    if not suffix:
+        return None
+    aliases = {"ps": "Perth Scorchers", "perthscorchers": "Perth Scorchers",
+               "mr": "Melbourne Renegades", "melbournerenegades": "Melbourne Renegades"}
+    labels = [aliases.get(archive.team_key(n or "")) for n in (a, suffix[1])]
+    if None in labels or labels[0] == labels[1]:
+        return []
+    normalized = {**tip, "match_a": labels[0], "match_b": labels[1]}
+    eligible = [m for m in matches if m.get("source") == "cricsheet" and m.get("gender") == "male"
+                and m.get("match_type") == "T20"
+                and re.fullmatch(r"Big Bash League(?:\s+\d{4}(?:[-/]\d{2,4})?)?", m.get("event") or "", re.I)]
+    hits = {h[0]["match_id"]: h for ahead in (False, True)
+            for h in _matches_by(normalized, eligible, index, "", "", "", False, ahead)}
+    return list(hits.values()) if len(hits) == 1 else []
+
+
 def _one_each(hits: list[tuple[dict, str | None, dict | None]]) -> list[tuple[dict, str | None, dict | None]]:
     """One match listed twice (the canonical file and a provisional one that spells a side differently): keep the canonical one."""
     out: list[tuple[dict, str | None, dict | None]] = []
@@ -947,7 +972,8 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if len(hits) != 1:
             return None
     elif total_market:
-        hits = _matches(tip, matches, index, "", "", "")
+        opener = _bbl_opener_hits(tip, matches, index) if total_market == "boundary_free_overs" else None
+        hits = _matches(tip, matches, index, "", "", "") if opener is None else opener
     if team and tip["kind"] == "fancy" and len(pair := _draw_matches(tip, matches)) == 1:
         m = pair[0][0]
         if side := _team_match(team, (m["team_a"], m["team_b"]), m.get("gender") == "female", prefix=True):
