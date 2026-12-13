@@ -180,3 +180,32 @@ def test_holder_repair_does_not_infer_source_or_accept_rematch():
     assert tips_repair.holder_candidate(tip)
     assert not tips_repair.holder_candidate({**tip, "text": "Holder runs 30 yes"})
     assert not tips_repair.holder_candidate({**tip, "posted_at": "2026-12-12T12:51:55+00:00"})
+
+
+def test_bbl_opener_suffix_does_not_become_part_of_the_team_name():
+    text = "Total Boundaries Over Not 12\nPS v MR BBL Opener\n5 units"
+    parsed = tips_parse.parse_tip_text(tips_parse.tip_market_text(text, "tc_edge"))
+    tip = {**parsed, "text": text, "posted_at": "2026-12-11T17:58:00Z"}
+    match = {"match_id": "1545498", "date": "2026-12-12", "source": "cricsheet", "match_type": "T20",
+             "gender": "male", "team_a": "Melbourne Renegades", "team_b": "Perth Scorchers",
+             "event": "Big Bash League", "result": "win"}
+    def scorecard(_):
+        return {"fmt": 0, "bpo": 6, "overs": 20, "res": 0, "boundary_free_overs": 13,
+                "winner": match["team_b"], "innings": [
+                    {"team": match["team_a"], "balls": 120, "wkts": 6, "runs": 163},
+                    {"team": match["team_b"], "balls": 105, "wkts": 6, "runs": 164}]}
+
+    assert (parsed["match_a"], parsed["match_b"]) == ("PS", "MR BBL Opener")
+    out = tips_settle.settle_one(tip, [], [match], scorecard=scorecard)
+    assert (out["status"], out["result_value"], out["match_b"]) == ("lost", 13, "Perth Scorchers")
+    legacy = {**tip, "match_a": None, "match_b": None, "match_key": "PS v MR BBL Opener"}
+    assert tips_settle.settle_one(legacy, [], [match], scorecard=scorecard)["status"] == "lost"
+
+    for impostor in (
+        {**match, "gender": "female"},
+        {**match, "event": "Other competition"},
+        {**match, "date": "2026-12-13"},
+    ):
+        assert tips_settle.settle_one(tip, [], [impostor], scorecard=scorecard) is None
+    assert tips_settle.settle_one(tip, [], [match, {**match, "match_id": "different"}], scorecard=scorecard) is None
+    assert tips_settle.settle_one({**tip, "match_b": "XX BBL Opener"}, [], [match], scorecard=scorecard) is None
