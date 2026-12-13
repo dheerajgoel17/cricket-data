@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { loadFixture } from "./helpers.mjs";
-import { availabilityTag, headToHead, parseSquadPage, xiFrequency } from "@cricket/engine/preview.js";
+import { availabilityTag, headToHead, parseSquadPage, squadProfileIndex, xiFrequency } from "@cricket/engine/preview.js";
 import { pageState, stateAt } from "@cricket/engine/live.js";
 
 test("availabilityTag: regular / rotation / rare / missed_last from XI counts only", () => {
@@ -52,4 +52,18 @@ test("parseSquadPage: copies named squads from page state, invents nothing", () 
   assert.equal(sq[0].kind, "named");
   assert.equal(sq[1].team, "Melbourne Stars");
   assert.deepEqual(parseSquadPage("<html></html>", pageState, stateAt), []);
+});
+
+test("XI links prefer verified source identity and full names over initial-only matches", () => {
+  const store = { P: { id: ["sikander", "shawaal", "sadia"], g: [0, 1, 1],
+    nm: ["Sikander Zulfiqar", "S Zulfiqar", "S Zulfiqar"] } };
+  const labels = { shawaal: "Shawaal Zulfiqar", sadia: "Sadia Zulfiqar" };
+  const none = {};
+  const named = { name: "Shawaal Zulfiqar", id: "source-shawaal" };
+  assert.equal(squadProfileIndex(store, named, none, 1, labels), 1);
+  assert.equal(squadProfileIndex(store, named, none, 1), null, "two initials are ambiguous");
+  assert.equal(squadProfileIndex(store, { name: "S Zulfiqar" }, none, 1, labels), null);
+  assert.equal(squadProfileIndex(store, named, { pidOf: () => "shawaal" }, 1), 1);
+  assert.equal(squadProfileIndex(store, named, { pidOf: () => "sikander" }, 1, labels), null);
+  assert.equal(squadProfileIndex(store, named, { sourceOf: () => "other-person" }, 1, labels), null);
 });

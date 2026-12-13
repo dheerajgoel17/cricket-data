@@ -7,8 +7,8 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowTopRightOnSquareIcon, CloudIcon, SunIcon, TvIcon } from "@heroicons/react/24/outline";
 import { FORMATS } from "@cricket/engine/util.js";
-import { namesMatch, teamKey } from "@cricket/engine/live.js";
-import { matchSquads } from "@cricket/engine/preview.js";
+import { teamKey } from "@cricket/engine/live.js";
+import { matchSquads, squadProfileIndex } from "@cricket/engine/preview.js";
 import { lineupRuleNotice } from "@cricket/engine/competition-rules.js";
 import { teamForm } from "@cricket/engine/form.js";
 import { useData } from "@/lib/data";
@@ -63,16 +63,6 @@ const ROLE_LABEL: Record<string, string> = {
   wk: "WK",
 };
 
-function findPlayerIdx(store: any, name: string): number | null {
-  if (!name || !store?.P?.nm) return null;
-  const n = store.P.nm.length;
-  for (let i = 0; i < n; i++) {
-    const label = typeof store.playerName === "function" ? store.playerName(i) : store.P.nm[i];
-    if (namesMatch(label, name) || namesMatch(store.P.nm[i], name)) return i;
-  }
-  return null;
-}
-
 function SheetH2h({ rows, aName, bName }: { rows: any[]; aName: string; bName: string }) {
   const a = rows.find((r) => r.key === teamKey(aName) || teamKey(r.team) === teamKey(aName));
   const b = rows.find((r) => r.key === teamKey(bName) || teamKey(r.team) === teamKey(bName));
@@ -105,7 +95,7 @@ function SheetH2h({ rows, aName, bName }: { rows: any[]; aName: string; bName: s
   );
 }
 
-function SquadList({ live, store }: { live?: any; store: any }) {
+function SquadList({ live, store, identity, gender, names }: { live?: any; store: any; identity: any; gender: number | undefined; names: Record<string, string> }) {
   const fromSource = live?.players?.length ? live : null;
   const confirmed = fromSource?.kind === "confirmed" ? fromSource.players : null;
   const named = !confirmed && fromSource?.kind === "named" ? fromSource.players : null;
@@ -117,7 +107,7 @@ function SquadList({ live, store }: { live?: any; store: any }) {
     <>
       <ol className="-mx-gutter lg:mx-0">
         {rows.map((p: any, i: number) => {
-          const idx = findPlayerIdx(store, p.name);
+          const idx = squadProfileIndex(store, p, identity, gender, names);
           return (
             <li key={`${p.id || p.name}-${i}`} className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+3.5rem)] after:right-0 after:h-px after:bg-hairline last:after:hidden">
               {idx != null ? (
@@ -156,7 +146,7 @@ export function MatchPreview({
   fmt: string;
   match: any;
 }) {
-  const { store } = useData();
+  const { store, identity, names } = useData();
   const fmtIdx = FORMATS.indexOf(fmt);
   const rule = lineupRuleNotice(fx);
   const known = teams.filter(([, i]) => i >= 0) as [string, number][];
@@ -274,7 +264,7 @@ export function MatchPreview({
           {known.length > 1 && (
             <PillGroup chips layoutId="fx-preview-squad" label="Squad side" value={activeSquadName} onChange={setSquadSide} items={known.map(([name]) => [name, name] as [string, string])} />
           )}
-          <SquadList live={activeSquad} store={store} />
+          <SquadList live={activeSquad} store={store} identity={identity} gender={fx?.gender === "female" ? 1 : fx?.gender === "male" ? 0 : undefined} names={names} />
         </Section>
       )}
 
