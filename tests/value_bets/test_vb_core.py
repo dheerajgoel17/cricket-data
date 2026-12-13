@@ -81,7 +81,9 @@ def test_australian_state_aliases_join_the_scheduled_first_class_fixture():
     assert detect_fmt([], False, fixture["format"], "ODI") == ("MULTI", "fixtures")
 
 
-def test_player_resolver():
+def test_player_resolver(monkeypatch, tmp_path):
+    # Exercise roster matching with synthetic IDs, independent of generated production aliases.
+    monkeypatch.setattr(config, "MAPPINGS", tmp_path)
     ros = {"India": [("Ishan Kishan", "a1", "2026-10-11", 30), ("Kuldeep Yadav", "a2", "2026-10-11", 40),
                      ("MP Yadav", "a3", "2026-10-11", 10), ("Prince Yadav", "a4", "2026-10-11", 5)],
            "West Indies": [("SD Hope", "b1", "2026-10-11", 60)]}
@@ -91,6 +93,18 @@ def test_player_resolver():
     assert p.resolve("Kuldeep Singh Yadav", ["India"])["player_id"] == "a2"
     assert p.resolve("Mayank Yadav", ["India"])["player_id"] == "a3"
     assert p.resolve("Nobody Atall", ["India"]) is None
+
+
+def test_checked_full_name_cannot_borrow_a_different_roster_id(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "MAPPINGS", tmp_path)
+    (tmp_path / "players.csv").write_text("Shai Hope,1fc6ef83\n")
+    teams = ["India", "West Indies"]
+
+    def roster(pid):
+        return {"West Indies": [("SD Hope", pid, "2026-10-11", 60)]}
+
+    assert PlayerResolver(roster("b1")).resolve("Shai Hope", teams) is None
+    assert PlayerResolver(roster("1fc6ef83")).resolve("Shai Hope", teams)["player_id"] == "1fc6ef83"
 
 
 def test_player_resolver_hand_link_follows_a_player_who_moved(monkeypatch):
