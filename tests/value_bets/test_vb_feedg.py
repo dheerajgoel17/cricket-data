@@ -63,15 +63,15 @@ def test_session_rows_read_back_and_lay_rates_as_the_exchange_does_hand_computed
     assert by["match_fours", None, 32.5] == (2.0, None) and by["match_fours", None, 29.5] == (None, 2.0)
     # 30s 3 / 3 at 100 / 150: one two-way line at 2.5: 2.00 and 1 + 100 / 150
     assert by["match_30s", None, 2.5] == (2.0, 1.667)
-    # the whole innings of a side is the longest "N Over Runs" (20 here); 150 / 147 gives over 149.5 and under 146.5
-    assert by["team_total_runs", "Melbourne Renegades W", 149.5] == (2.0, None) and by["team_total_runs", "Melbourne Renegades W", 146.5] == (None, 2.0)
+    # the book names this 20-over session; 150 / 147 gives over 149.5 and under 146.5
+    assert by["overs_20", "Melbourne Renegades W", 149.5] == (2.0, None) and by["overs_20", "Melbourne Renegades W", 146.5] == (None, 2.0)
     assert by["team_total_fours", "Sydney Thunder W", 16.5] == (2.0, None)  # "1st Inn Total Match Fours ST W"
     assert ("top_score", None, 58.5) in by and ("highest_over", None, 17.5) in by
     # 6 Over Runs MR W 43 / 41 at 100 / 100: over 42.5 and under 40.5; extras 19 / 17; most wickets 4 / 3; first over 6 / 5
     assert by["overs_6", "Melbourne Renegades W", 42.5] == (2.0, None) and by["overs_6", "Melbourne Renegades W", 40.5] == (None, 2.0)
     assert by["match_extras", None, 18.5] == (2.0, None) and by["max_wickets", None, 3.5] == (2.0, None)
     assert by["first_over", None, 5.5] == (2.0, None) and by["first_over", None, 4.5] == (None, 2.0)
-    side = [f for f in fx if f["key"] == "team_total_runs"]
+    side = [f for f in fx if f["key"] == "overs_20"]
     assert all(f["bat_first"] and f["rules"] == "void_any_ball" for f in side) and all("bat_first" not in f and f["rules"] == "not_voided_by_lost_balls" for f in fx if f["scope"] == "match")
     sess = [f for f in fx if f["key"].startswith("overs_")]
     assert sess and all(f["bat_first"] and f["rules"] == "void_any_ball" for f in sess)
@@ -235,3 +235,13 @@ def test_a_live_read_says_what_it_listed_and_why_it_gave_nothing(env, monkeypatc
     serve(monkeypatch, fail="/api/guest/event/")
     assert feedg.live_matches(parse_ts(STAMP)) == []
     assert capsys.readouterr().err.strip() == "inplay feedg listed=2 live=1 matches=0 stopped=HTTP 429"
+
+
+def test_longest_offered_session_does_not_become_full_innings():
+    ev, _ = parsed()
+    cat = [{"name": f"{n} Over Runs MR W Adv", "market_id": str(n), "fancy_type": "RUN"} for n in (10, 25, 30)]
+    quote = {"status": "1", "active_rate": "1", "back_price": "171", "back_rate": "100"}
+    _, lines, _ = feedg.parse_event(cat, {c["market_id"]: quote for c in cat}, ev)
+    assert [(row["key"], row["bat_first"], row["line"], row["over"], row["under"]) for row in lines] == [
+        (f"overs_{n}", True, 170.5, 2.0, None) for n in (10, 25, 30)
+    ]

@@ -597,3 +597,16 @@ def test_a_scheduled_first_class_match_is_filed_as_first_class_never_as_a_test()
     book = book_lines([mine, test], "2026-12-04T10:00:00Z")
     assert label_first_class(book, fixtures) >= 1
     assert {x["match"]: x["fmt"] for x in book["lines"]} == {"Mumbai vs Delhi": "FC", "India vs Australia": "Test"}
+
+
+def test_legacy_session_totals_are_not_carried_or_relabelled_without_overs():
+    from value_bets.booklines import book_lines, rescope_prev
+
+    quote = {"key": "team_total_runs", "scope": "team", "source": "FairWin247 Fancy",
+             "team": "India", "bat_first": True, "line": 120.5}
+    unambiguous = {**quote, "key": "overs_30"}
+    genuine = {**quote, "source": "Other book"}
+    doc = {"fancy": [quote, unambiguous, genuine]}
+    assert rescope_prev(doc)["fancy"] == [unambiguous, genuine]
+    assert book_lines([], "2026-12-13T03:00:00Z", doc["fancy"])["fancy"] == [unambiguous, genuine]
+    assert doc["fancy"][0] is quote

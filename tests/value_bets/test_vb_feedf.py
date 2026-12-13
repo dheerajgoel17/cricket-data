@@ -93,12 +93,12 @@ def test_fancy_yes_is_over_line_minus_half_and_no_is_under_line_minus_half():
     assert {r["source"] for r in rows} == {"feedf_f"} and {f["source"] for f in fx} == {"feedf_f"}
     by = {(f["key"], f["line"]): f for f in fx}
     # 50 over runs, England: Yes 316 (over 315.5) and No 312 (under 311.5), both at rate 100: two one-sided lines a gap apart
-    assert (by["team_total_runs", 315.5]["over"], by["team_total_runs", 315.5]["under"]) == (2.0, None)
-    assert (by["team_total_runs", 311.5]["over"], by["team_total_runs", 311.5]["under"]) == (None, 2.0)
-    assert by["team_total_runs", 315.5]["team"] == "England" and by["team_total_runs", 315.5]["bat_first"] and by["team_total_runs", 315.5]["rules"] == "void_any_ball"
+    assert (by["overs_50", 315.5]["over"], by["overs_50", 315.5]["under"]) == (2.0, None)
+    assert (by["overs_50", 311.5]["over"], by["overs_50", 311.5]["under"]) == (None, 2.0)
+    assert by["overs_50", 315.5]["team"] == "England" and by["overs_50", 315.5]["bat_first"] and by["overs_50", 315.5]["rules"] == "void_any_ball"
     # 10 Over Run ENG 61 / 59: over 60.5 and under 58.5; fancy side run lines void if that side bowls first
     assert (by["overs_10", 60.5]["over"], by["overs_10", 58.5]["under"], by["overs_10", 60.5]["team"]) == (2.0, 2.0, "England")
-    assert by["overs_10", 60.5]["bat_first"] and by["team_total_runs", 315.5]["bat_first"]
+    assert by["overs_10", 60.5]["bat_first"] and by["overs_50", 315.5]["bat_first"]
     # Match 1st Over Run Adv 5 / 4: over 4.5 and under 3.5
     assert (by["first_over", 4.5]["over"], by["first_over", 3.5]["under"]) == (2.0, 2.0)
     # match fours 50 / 47: over 49.5, under 46.5; fifties 3 / 3 at 80 / 130: one two-way line at 2.5
@@ -272,3 +272,20 @@ def test_a_premium_batters_fours_are_his_and_a_live_innings_total_is_a_side_tota
     for name in ("1st Innings Run DOL", "Dolphins 1st Inning Runs"):
         got = feedf.live_session(name, ("Dolphins", "Lions"), "B", (256.5, 2.0), (254.5, 2.0))
         assert [(x["kind"], x["team"], x["inn"], x["line"]) for x in got] == [("team_runs", "Dolphins", 1, 256.5), ("team_runs", "Dolphins", 1, 254.5)], name
+
+
+def test_numbered_odi_sessions_and_50_over_quotes_never_share_a_market():
+    event = england_sri_lanka()
+    marks = [
+        {"marketType": f"{overs} Over Run {team} Adv", "status": "OPEN",
+         "runners": [{"backRuns": line, "backOdds": 100}]}
+        for overs, team, line in [(20, "ENG", 121), (25, "ENG", 172), (30, "ENG", 192),
+                                 (50, "ENG", 344), (20, "SL", 95), (50, "SL", 273)]
+    ]
+    _, fx, _ = feedf.parse_fancy(
+        [{"categoryDetails": {"catName": "Fancy Market"}, "markets": marks}], event, STAMP)
+    assert [(x["key"], x["team"], x["line"], x["over"], x["under"], x["bat_first"]) for x in fx] == [
+        (f"overs_{n}", team, line - 0.5, 2.0, None, True)
+        for n, team, line in [(20, "England", 121), (25, "England", 172), (30, "England", 192),
+                              (50, "England", 344), (20, "Sri Lanka", 95), (50, "Sri Lanka", 273)]
+    ]

@@ -1,6 +1,6 @@
 // The Match Fancy edge as plain functions of the data (no DOM, no clock of its own): one definition for the site (Match Fancy tab, /fancy cards) and for the server step that picks
 // the pre-match edges worth announcing (site/scripts/fancy-alerts.mjs). Every number is the history of the two sides over a line the books list, through `sideEdge` (stats.js).
-import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb } from "./lines.js";
+import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb, sameFixture } from "./lines.js";
 import { liveRows, parseLiveOu, liveMarketSide } from "./inplay-lines.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
 import { shrunkProb, sideEdge } from "./stats.js";
@@ -21,6 +21,18 @@ const withBf = (list) => list.flatMap(([k, lab]) => (BF_KEYS.has(k) ? [[k, lab],
 export const TEAM_KEYS = withBf([["team_total_runs", "Runs"], ["overs_1", "1st over"], ["overs_5", "5 overs"], ["overs_6", "6 overs"], ["overs_10", "10 overs"], ["overs_15", "15 overs"],
   ["team_total_sixes", "Sixes"], ["team_total_fours", "Fours"], ["team_total_boundaries", "Boundaries"], ["team_total_wickets", "Wickets lost"],
   ["team_total_extras", "Extras"], ["team_total_runouts", "Run outs"], ["team_total_ducks", "Ducks"], ["team_total_highest_over", "Highest runs in an over"], ["top_batter", "Top batter"]]);
+/** Add the explicit sessions a book prices for these sides, without inventing generic innings totals. */
+export function teamFancyKeys(doc, fixture) {
+  const known = new Set(TEAM_KEYS.map(([key]) => key));
+  const extra = new Map();
+  for (const row of doc?.fancy || []) {
+    if (row.scope !== "team" || !/^overs_[1-9][0-9]{0,2}$/.test(row.key || "")) continue;
+    const key = row.bat_first ? `${row.key}_bf` : row.key;
+    if (!known.has(key) && !extra.has(key) && sameFixture(row, fixture, doc)) extra.set(key, oversLabel(oversN(key)));
+  }
+  return [...TEAM_KEYS, ...[...extra].sort(([a], [b]) => oversN(a) - oversN(b) || a.localeCompare(b))];
+}
+
 export const FANCY_INNS = [0, 1, 2]; // 0 = the whole match (or the side's match total); 1 / 2 = that side's own 1st / 2nd innings (a Test)
 /** Each side's last matches a market is scored on, and the last matches at the ground. */
 export const WINDOW = 20, GROUND_WINDOW = 10;
@@ -64,7 +76,7 @@ export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, gro
   const groundSample = batFirst && ground ? firstInnsMs(store, ground, scope) : ground;
   const run = (line) => scoreMarket(store, sample, scope, k, line, inn);
   const so = lo ? run(lo.line).summary : null, su = lu ? run(lu.line).summary : null, base = so ?? su;
-  if (!base || !base.n) return null;
+  if (!base || (!base.n && !(scope >= 0 && /^overs_/.test(k)))) return null;
   const po = lo ? lineProb(lo.books) : null, pu = lu && lineProb(lu.books) != null ? 1 - lineProb(lu.books) : null;
   const eo = lo && so ? sideEdge(so.over, so.over + so.under, po, lo.over) : null;
   const eu = lu && su ? sideEdge(su.under, su.over + su.under, pu, lu.under) : null;
@@ -76,9 +88,9 @@ export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, gro
   // the same line scored on the matches at the ground alone: how the market has gone there (a ground can sit far from the sides' form)
   const gs = groundSample && groundSample.length >= GROUND_MIN ? scoreMarket(store, groundSample, scope, k, b.line, inn).summary : null;
   const at = gs && gs.n >= GROUND_MIN ? { n: gs.n, over: gs.over, under: gs.under, side: gs.under > gs.over ? "under" : "over" } : null;
-  const mine = side === "over" ? so : su, hits = mine ? (side === "over" ? mine.over : mine.under) : 0, played = mine ? mine.over + mine.under : 0;
+  const mine = side === "over" ? so : su, hits = mine?.n ? (side === "over" ? mine.over : mine.under) : 0, played = mine?.n ? mine.over + mine.under : 0;
   return { key: k, inn, scope, team: teamName, batFirst, line: b.line, overLine: lo?.line ?? null, underLine: lu?.line ?? null, over: lo?.over ?? null, under: lu?.under ?? null, books: shownBooks,
-    overBook: src(lo, "over"), underBook: src(lu, "under"), live: shownBooks.some((x) => x.live), held: shownBooks.some((x) => x.live) && shownBooks.every((x) => !x.live || x.held), opened: shownBooks.find((x) => x.opened != null)?.opened ?? null, moved: shownBooks.find((x) => x.moved)?.moved ?? null, side, edge: side === "over" ? eo : eu, hits, played, chance: shrunkProb(hits, played, side === "over" ? po : pu),
+    overBook: src(lo, "over"), underBook: src(lu, "under"), live: shownBooks.some((x) => x.live), held: shownBooks.some((x) => x.live) && shownBooks.every((x) => !x.live || x.held), opened: shownBooks.find((x) => x.opened != null)?.opened ?? null, moved: shownBooks.find((x) => x.moved)?.moved ?? null, side, edge: side === "over" ? eo : eu, hits, played, chance: played ? shrunkProb(hits, played, side === "over" ? po : pu) : null,
     at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > b.line ? "hit" : v < b.line ? "miss" : "push" })) };
 }
 
@@ -110,7 +122,7 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
   const rep = run(at_);
   const gs = ground && ground.length >= GROUND_MIN ? scoreMarket(store, ground, scope, k, at_, inn).summary : null;
   const at = gs && gs.n >= GROUND_MIN ? { n: gs.n, over: gs.over, under: gs.under, side: gs.under > gs.over ? "under" : "over" } : null;
-  const mine = side === "over" ? so : su, hits = mine ? (side === "over" ? mine.over : mine.under) : 0, played = mine ? mine.over + mine.under : 0;
+  const mine = side === "over" ? so : su, hits = mine?.n ? (side === "over" ? mine.over : mine.under) : 0, played = mine?.n ? mine.over + mine.under : 0;
   const teamName = teamEntry ? teamEntry[0] : parsed.team;
   const r = {
     key: k, inn, scope, team: teamName, batFirst: false, line: at_, overLine: line, underLine: under,
@@ -157,7 +169,7 @@ export function fancyOverview({ store, doc, fxInfo, ms, teams, ground }) {
   const lanes = (doc?.fancy || []).some((l) => l.live) ? [false, true] : [null];
   const rows = lanes.flatMap((live) => [
     ...overviewRows({ store, doc, fxInfo, ms, scope: -1, teamName: null, keys: MATCH_KEYS.map(([k]) => k), ground, live }),
-    ...teams.filter(([, i]) => i >= 0).flatMap(([name, i]) => FANCY_INNS.flatMap((inn) => overviewRows({ store, doc, fxInfo, ms, scope: i, teamName: name, keys: TEAM_KEYS.map(([k]) => k), ground, inn, live }))),
+    ...teams.filter(([, i]) => i >= 0).flatMap(([name, i]) => FANCY_INNS.flatMap((inn) => overviewRows({ store, doc, fxInfo, ms, scope: i, teamName: name, keys: teamFancyKeys(doc, fxInfo).map(([k]) => k), ground, inn, live }))),
   ]);
   return rows.sort((x, y) => (y.edge ?? -9) - (x.edge ?? -9));
 }
@@ -290,7 +302,7 @@ export function buildOverview({ store, doc, fxInfo, ms, scope, teamName, keys, l
 /** `fancyOverview` with each row labelled ("Total runs", "IND · Runs"); `innScope` carries CMM / 1st INN for the meta line. */
 export function collectOverview({ store, doc, fxInfo, ms, teams, ground }) {
   const matchLabel = (k) => MATCH_KEYS.find(([id]) => id === k)?.[1] ?? MATCH_MARKETS[k]?.label ?? k;
-  const teamLabel = (k) => TEAM_KEYS.find(([id]) => id === k)?.[1] ?? TEAM_TOTAL_MARKETS[k]?.label ?? k;
+  const teamLabel = (k) => TEAM_KEYS.find(([id]) => id === k)?.[1] ?? TEAM_TOTAL_MARKETS[k]?.label ?? (oversN(k) ? oversLabel(oversN(k)) : k);
   return fancyOverview({ store, doc, fxInfo, ms, teams, ground }).map((r) => (r.scope < 0 ? withLabel(r, matchLabel, false, isMultiDay(fxInfo?.fmt)) : withLabel(r, teamLabel, true, isMultiDay(fxInfo?.fmt))));
 }
 

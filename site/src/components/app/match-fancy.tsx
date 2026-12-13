@@ -23,7 +23,7 @@ import { LineStepper } from "./line-stepper";
 import { BookTable } from "./book-table";
 import { LadderRow, type LadderPriced } from "./line-ladder";
 import { DetailSplit, StickyFilterBand, StickyPanel, TABLE_HEAD } from "./page";
-import { askedSessionChip, FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, BAT_FIRST_TAG, batFirstBooked, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, firstInnsMs as firstInns, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
+import { askedSessionChip, FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, teamFancyKeys, BAT_FIRST_TAG, batFirstBooked, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, firstInnsMs as firstInns, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS, isMultiDay } from "@cricket/engine/util.js";
 import { useLiveMatch } from "@/hooks/useLive";
@@ -109,6 +109,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const [graph, setGraph] = useState(""); // the in-play row with no market page whose line history is open
   useHeaderFlush(mode === "detail");
   const fxInfo = useMemo(() => ({ a: fx.a, b: fx.b, fmt: fx.fmt, startMs: fixtureStart(fx).getTime() }), [fx]);
+  const teamKeys = useMemo(() => teamFancyKeys(doc.data, fxInfo) as [string, string][], [doc.data, fxInfo]);
   const booked = (k: string, teamName: string | null, inn = 0) => k !== "top_batter" && fancyLines(doc.data, fxInfo, k, teamName, inn).length > 0;
   const anyBooked = (list: [string, string][], teamName: string | null) => list.some(([k]) => FANCY_INNS.some((inn) => booked(k, teamName, inn)));
   const fxSides = { a: fx.a, b: fx.b, fmt: fx.fmt };
@@ -116,7 +117,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const hasLive = (teamName: string | null) => (liveRows as (d: any, f: any) => any[])(doc.data, { a: fx.a, b: fx.b }).some((m: any) => liveOnScope(m.market, [fx.a, fx.b], teamName, null) && !!store?.M && !!(scoreLiveRow as any)({ store, m, sides: [fx.a, fx.b], teams, fmt: FORMATS.indexOf(fmt), gender: fx.gender === "female" ? 1 : 0 }));
   const wantSc = q.sc === "" || q.sc == null ? "-1" : q.sc;
   const asked = (mode === "detail" ? askedSessionChip(q.fm, isMultiDay(fx.fmt)) : null) as [string, string] | null;
-  const teamScopes = teams.map(([name, i]) => [String(i), name, anyBooked(TEAM_KEYS, name) || liveChips(name).length > 0 || (mode === "list" && hasLive(name)) || (!!asked && String(i) === wantSc)] as const).filter(([, , on]) => on);
+  const teamScopes = teams.map(([name, i]) => [String(i), name, anyBooked(teamKeys, name) || liveChips(name).length > 0 || (mode === "list" && hasLive(name)) || (!!asked && String(i) === wantSc)] as const).filter(([, , on]) => on);
   // "Match" is offered when the whole match has something of its own, or no side does: a match whose only lines are a side's opens on that side, not on an empty view
   const matchOn = anyBooked(MATCH_KEYS, null) || liveChips(null).length > 0 || (mode === "list" && hasLive(null)) || (!!asked && wantSc === "-1");
   const scopes = [...(matchOn || !teamScopes.length ? [["-1", "Match", true] as const] : []), ...teamScopes];
@@ -124,7 +125,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const team = teams.find(([, i]) => i === scope);
   const keysFor = (sc: number) => {
     const t = teams.find(([, i]) => i === sc);
-    return (sc < 0 ? MATCH_KEYS : TEAM_KEYS).flatMap(([k, lab]) => (sc < 0 ? [0] : FANCY_INNS).filter((inn) => booked(k, t?.[0] ?? null, inn)).map((inn) => [fancyFm(k, inn), [innTag(inn, isMultiDay(fx.fmt), k), batFirstBooked(fancyLines(doc.data, fxInfo, k, t?.[0] ?? null, inn), inn, sc) ? BAT_FIRST_TAG : "", lab].filter(Boolean).join(" · ")] as [string, string]));
+    return (sc < 0 ? MATCH_KEYS : teamKeys).flatMap(([k, lab]) => (sc < 0 ? [0] : FANCY_INNS).filter((inn) => booked(k, t?.[0] ?? null, inn)).map((inn) => [fancyFm(k, inn), [innTag(inn, isMultiDay(fx.fmt), k), batFirstBooked(fancyLines(doc.data, fxInfo, k, t?.[0] ?? null, inn), inn, sc) ? BAT_FIRST_TAG : "", lab].filter(Boolean).join(" · ")] as [string, string]));
   };
   const keyList = (() => {
     const base = keysFor(scope);
@@ -138,7 +139,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
   const win = WINDOWS.includes(Number(q.mw)) ? Number(q.mw) : 10;
   const fmtIdx = FORMATS.indexOf(fmt);
   const marketLabel = (k: string) => {
-    const listed = (scope < 0 ? MATCH_KEYS : TEAM_KEYS).find(([id]) => id === k)?.[1];
+    const listed = (scope < 0 ? MATCH_KEYS : teamKeys).find(([id]) => id === k)?.[1];
     if (listed) return listed;
     const n = oversN(k);
     if (n) return oversLabel(n);
@@ -189,7 +190,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
     const ground = venueIdx.length ? hereMatches(10) : undefined;
     const inns = scope < 0 ? [0] : FANCY_INNS;
     const fancyDoc = doc.data?.fancy || [];
-    return inns.flatMap((n) => buildOverview({ store, doc: doc.data, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : TEAM_KEYS, label: marketLabel, ground, inn: n }))
+    return inns.flatMap((n) => buildOverview({ store, doc: doc.data, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : teamKeys, label: marketLabel, ground, inn: n }))
       .map((r: any) => {
         const dual = !!r.live && isDualLiveFancy(fancyDoc, r);
         const settleLine = r.live && !dual && r.opened != null ? r.opened : r.line;
@@ -197,7 +198,7 @@ export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" 
         return { ...r, venue: fx.venue, standing: displayStanding(raw, !!r.live, { dual }) };
       })
       .sort((x: any, y: any) => (y.edge ?? -9) - (x.edge ?? -9));
-  }, [doc.data, ms, fxInfo, team, scope, store, liveMatch, venueIdx, fx.venue]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [doc.data, ms, fxInfo, team, scope, store, liveMatch, venueIdx, fx.venue, teamKeys]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const listRows = overview; // phase tabs split live vs pre; toss has its own tab (pages/Toss.tsx)
   const book = useMemo(() => byLine(bookedNow), [bookedNow]);

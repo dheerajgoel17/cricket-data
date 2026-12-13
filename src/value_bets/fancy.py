@@ -33,7 +33,7 @@ def needs_test_session_scope(row: dict) -> bool:
     return (
         row.get("fmt") in ("Test", "FC")
         and not row.get("inn")
-        and row.get("key") in TEST_SESSION_KEYS
+        and (row.get("key") in TEST_SESSION_KEYS or re.fullmatch(r"overs_[1-9][0-9]{0,2}", row.get("key") or ""))
         and bool(row.get("team") or (row.get("key") or "").startswith("overs_"))
     )
 

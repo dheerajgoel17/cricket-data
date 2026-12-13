@@ -340,13 +340,16 @@ def parse_fancy(data: list[dict], ev: dict, fetched_at: str) -> tuple[list[dict]
                 continue
             if clean in FANCY_MATCH:
                 key, team, rules = FANCY_MATCH[clean], None, "fancy_total"
-            elif (mm := FANCY_TEAM_RUNS.match(clean)):
+            elif (mm := FANCY_TEAM_RUNS.fullmatch(clean)):
                 teams = [t for t in (ev["home"], ev["away"]) if abbreviates(mm["abbr"], t)]
                 if len(teams) != 1:
                     left[name] += 1
                     continue
                 n = int(mm["n"])
-                key, team, rules = ("team_total_runs", teams[0], "fancy_side") if n >= 20 else (f"overs_{n}", teams[0], "fancy_side")
+                key, team, rules = f"overs_{n}", teams[0], "fancy_side"
+                if not 1 <= n <= 999:
+                    left[name] += 1
+                    continue
             elif (dkey := day_runs_key(clean)):  # a Test's day or session total, both innings; not a player called "Day 1"
                 key, team, rules = dkey, None, "fancy_total"
             elif (mm := FANCY_PLAYER.match(clean)) and not NOT_A_PLAYER.search(mm["p"]):
@@ -363,7 +366,7 @@ def parse_fancy(data: list[dict], ev: dict, fetched_at: str) -> tuple[list[dict]
             if ov and un and ov[0] == un[0]:
                 fancy.append(_fancy(ev, key, team, ov[0], ov[1], un[1], rules, FANCY, **extra))
             else:  # a gap between the two lines: each side stands alone on its own line
-                for line, price, side in [(ov[0], ov[1], "over")] * bool(ov) + [(un[0], un[1], "under")] * bool(un):
+                for line, price, side in [(v[0], v[1], sd) for sd, v in (("over", ov), ("under", un)) if v]:
                     fancy.append(_fancy(ev, key, team, line, price if side == "over" else None, price if side == "under" else None, rules, FANCY, **extra))
     return rows, fancy, left
 

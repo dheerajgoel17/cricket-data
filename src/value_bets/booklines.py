@@ -42,6 +42,13 @@ def public_names() -> dict[str, str]:
     return {**PUBLIC_SOURCE, **feedk.published(), **feede.published(), **feedf.published(), **feedg.published(), **feedh.published(), **feedi.published(), **feedj.published(), **feedl.published()}
 
 
+def _unscoped_session_total(row: dict, names: dict) -> bool:
+    """Legacy F/G session entries threw away their explicit overs. Never carry them forward as a total."""
+    ids = (feedf.FANCY, feedg.SOURCE)
+    return (row.get("key") == "team_total_runs" and row.get("scope") == "team" and row.get("bat_first")
+            and row.get("source") in {*ids, *(names.get(k, k) for k in ids), "FairWin247 Fancy", "bc.game"})
+
+
 def public(doc: dict) -> dict:
     """The document with every source key under its published name (rows carried over from an older pull included)."""
     s = json.dumps(doc)
@@ -73,7 +80,7 @@ def book_lines(rows: list[dict], generated_at: str, fancy: list[dict] | None = N
     """rows: pipeline rows after player resolution. Returns {"generated_at_utc", "lines": [...], "events": [...], "fancy": [...]}; lines are sorted by start time, player, stat, line."""
     groups: dict[tuple, dict] = {}
     names = public_names()
-    scoped_fancy, _ = fancy_mod.scope_test_session_fancy(fancy)
+    scoped_fancy, _ = fancy_mod.scope_test_session_fancy([x for x in fancy or [] if not _unscoped_session_total(x, names)])
     for r in rows:
         stat = STAT.get(r.get("market_type"))
         pid, line, side, back = r.get("player_id"), r.get("line"), r.get("side"), r.get("back")
@@ -121,12 +128,17 @@ def rescope_prev(prev: dict) -> dict:
         if other:
             moved.append({**x, "inn": 1, "books": other})
     fancy_out, fancy_moved = [], []
+    removed = False
+    names = public_names()
     for x in prev.get("fancy") or []:
+        if _unscoped_session_total(x, names):
+            removed = True
+            continue
         if fancy_mod.needs_test_session_scope(x):
             fancy_moved.append({**x, "inn": 1})
         else:
             fancy_out.append(x)
-    if not moved and not fancy_moved:
+    if not moved and not fancy_moved and not removed:
         return prev
     return {**prev, "lines": out + moved, "fancy": fancy_out + fancy_moved}
 

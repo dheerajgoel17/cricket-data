@@ -219,8 +219,6 @@ def parse_event(catalogue: list[dict], odds: dict[str, dict[str, str]], ev: dict
     """(player rows, fancy lines, a count of the market names left out) of one event: ``catalogue`` is its fancy market list, ``odds`` the decoded odds rows by market id."""
     rows, fancy, left = [], [], Counter()
     common = ev["common"]
-    runs = [m for m in catalogue if m.get("fancy_type") == "RUN"]
-    full = max((int(mm["n"]) for m in runs if (mm := TEAM_OVERS.match(m["name"].strip()))), default=0)  # the longest "N Over Runs" is the whole innings (20 or 50)
     teams = (ev["home"], ev["away"])
     for m in catalogue:
         name = re.sub(r"\s+", " ", m["name"]).strip()
@@ -237,14 +235,11 @@ def parse_event(catalogue: list[dict], odds: dict[str, dict[str, str]], ev: dict
             key = MATCH_KEY[mm["what"]]
         elif (base := re.sub(r" \(.+ vs .+\) Adv$", "", name)) in MATCH_OTHER:
             key = MATCH_OTHER[base]
-        elif (mm := TEAM_OVERS.match(name)):
+        elif (mm := TEAM_OVERS.fullmatch(name)):
             hit = [t for t in teams if abbreviates(mm["abbr"], t)]
             n = int(mm["n"])
-            if len(hit) == 1:
-                if n == full >= 20:
-                    key, team, rules, extra = "team_total_runs", hit[0], "fancy_side", {"bat_first": True}
-                else:
-                    key, team, rules, extra = f"overs_{n}", hit[0], "fancy_side", {"bat_first": True}
+            if len(hit) == 1 and 1 <= n <= 999:
+                key, team, rules, extra = f"overs_{n}", hit[0], "fancy_side", {"bat_first": True}
         elif FIRST_OVER.match(name):
             key = "first_over"
         elif (dkey := day_runs_key(name)):  # a Test's day or session total, both innings (before the player-run rule reads "First Day" as a name)
