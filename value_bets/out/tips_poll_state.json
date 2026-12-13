@@ -1,4 +1,40 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-13T13:08:59.404057+00:00",
+      "id": "x:2132092997097632136",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-13T12:39:17Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132092997097632136"
+      },
+      "last_try_at": "2026-12-13T13:08:59.404057+00:00",
+      "photo_url": "",
+      "text": "SL 4 wicket Runs\n\n149 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-13T13:08:59.404057+00:00",
+      "id": "x:2132099342542705122",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-13T13:04:30Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132099342542705122"
+      },
+      "last_try_at": "2026-12-13T13:08:59.404057+00:00",
+      "photo_url": "",
+      "text": "DV v GG ILT20\n\n#PreMatch\n\nGG 10 Over Runs\n\n77 Not \ud83d\udd3b\n\nAvailable at https://FairWin247.pro",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -111,7 +147,7 @@
   "tg": {
     "-1002046338074": 4277,
     "-1004410773188": 1071,
-    "-1004459104170": 618,
+    "-1004459104170": 620,
     "Rockingbets0105": 2808,
     "ValueBets_28": 4182,
     "enaamthecricketanalyst": 10383
@@ -120,7 +156,7 @@
     "CricketRahul7": 2132058816208687508,
     "Cricket___07": 2132067068677956006,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2132025508359794716,
+    "TradeCric": 2132099342542705122,
     "iamenaam": 2132094695753068921,
     "kad75263": 2132020718854623427
   }
