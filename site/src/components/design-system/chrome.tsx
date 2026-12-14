@@ -111,7 +111,7 @@ export function DesignDocsShell({
 }) {
   return (
     <HeaderSlotProvider>
-      <SidebarProvider className="flex min-h-svh flex-col pb-[calc(var(--phone-dock-h,calc(var(--tabbar-h)+var(--tabbar-pad)+env(safe-area-inset-bottom)))+var(--space-stack))] lg:pb-0">
+      <SidebarProvider className="flex min-h-svh flex-col pb-[calc(var(--phone-dock-h,calc(var(--tabbar-h)+var(--tabbar-pad)+env(safe-area-inset-bottom))))] lg:pb-0">
         <ProductHandoff />
         <div className="sticky top-0 z-50"><Header /></div>
         <div className="flex flex-1">

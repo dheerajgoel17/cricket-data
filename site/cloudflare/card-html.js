@@ -2,7 +2,6 @@
 // Fonts come from the site's own stylesheet (Satoshi + Barlow Condensed), the book logos from /books.
 // Every figure is read from the same fields as the canvas card (never invented); a block with no data is left out.
 import { bookLogoFile, bookLogoStem } from "@cricket/engine/books.js";
-import { fixtureDetail } from "@cricket/engine/card.js";
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const https = (list) => (list || []).find((u) => /^https:\/\//.test(u)) || "";
@@ -20,9 +19,6 @@ const CSS = `*{box-sizing:border-box}html,body{margin:0;padding:0;background:#0f
 .page-card .brand{left:auto;right:72px;top:36px}.page-card .brand svg{width:48px;height:48px}.page-card .brand b{font-size:30px}
 .page-label,.page-title,.page-detail,.versus{position:absolute;left:72px;margin:0;max-width:1056px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .page-label{top:92px;font-size:30px;font-weight:500}.page-title{font-size:92px;line-height:1.06}.page-detail{font-size:32px;font-weight:500}.versus{top:285px;font-size:55px}
-.match-card .page-label,.match-card .page-title,.match-card .page-detail{max-width:620px}.match-card .page-title{font-size:80px}
-.match-crest{top:200px;width:180px;height:180px;border-radius:32px;background:#1c1c1e;display:grid;place-items:center;overflow:hidden}.match-crest img{width:150px;height:150px;object-fit:contain}.match-crest span{font-size:72px}
-.match-v{left:922px;top:268px;width:40px;text-align:center;font-size:36px}.match-state{left:742px;top:410px;width:400px;text-align:center;font-size:30px;letter-spacing:.04em}.live{color:#ff4444}
 .profile-card{height:100%;background:radial-gradient(circle 360px at 890px 400px,#27da8e38,transparent),#0f0f0f}
 .profile-card .page-label,.profile-card .page-title,.profile-card .page-detail{max-width:560px}.profile-card .page-label{top:126px;font-size:22px}.profile-card .page-title{top:160px;font-size:72px}.profile-card .initials{color:#27da8e;top:150px;left:90px;width:320px;height:400px;background:#1c1c1e;border-radius:40px;display:grid;place-items:center}
 .name{left:64px;top:122px;width:500px;font-size:54px;line-height:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{left:64px;top:188px;width:500px;font-size:22px;line-height:28px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -138,16 +134,9 @@ ${detail(f.team, 248)}${detail("Hit rates, form and listed lines", 382, false)}$
     return shell(`<main class="page-card">${BRAND}<div class="page-label mut">Ground stats</div><h1 class="page-title" style="top:245px;font-size:72px">${esc(f.name)}</h1>
 ${detail("Runs, sixes, fours and match totals", 382)}</main>`, { css });
   }
-  const crest = (photos, name, x) => {
-    const src = https(photos);
-    return `<div class="abs match-crest" style="left:${x}px">${src ? `<img src="${esc(src)}" alt="">` : `<span class="n g">${esc(abbr(name))}</span>`}</div>`;
-  };
-  const state = f.phase === "live" ? `<div class="abs match-state n live">Live now</div>` : f.phase === "final" ? `<div class="abs match-state n mut">Result</div>` : "";
-  const detailText = f.kind === "fixture" ? fixtureDetail(f, { live: false }) : [f.when, f.venue].filter(Boolean).join(" · ");
-  const crests = f.kind === "fixture" ? `${crest(f.aPhotos, f.a, 742)}<span class="abs match-v mut">v</span>${crest(f.bPhotos, f.b, 962)}${state}` : "";
-  return shell(`<main class="page-card${crests ? " match-card" : ""}">${BRAND}<div class="page-label mut">${esc(f.series || "Cricket")}</div>
+  return shell(`<main class="page-card">${BRAND}<div class="page-label mut" style="max-width:760px">${esc(f.series || "Cricket")}</div>
 <h1 class="page-title" style="top:157px">${esc(f.a)}</h1><span class="versus g">v</span><div class="page-title" style="top:350px">${esc(f.b)}</div>
-${detail(detailText, 473)}${crests}</main>`, { css });
+${detail([f.when, f.venue].filter(Boolean).join(" · "), 473)}</main>`, { css });
 }
 
 /** The prop card: `f` is `cardFields` + `attachForm`. */

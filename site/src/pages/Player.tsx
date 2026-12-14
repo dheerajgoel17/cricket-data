@@ -27,7 +27,7 @@ import { profileParts } from "@cricket/engine/props-view.js";
 import { loadJson, useData } from "@/lib/data";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { freshState, linesQuery, stateQuery } from "@/lib/queries";
-import { abbr, fixtureStart, num, odds, pc, shortDate, edgeText, edgeClass } from "@/lib/format";
+import { abbr, fixtureStart, num, odds, pc, shortDate } from "@/lib/format";
 import { setTitle } from "@/lib/title";
 import { pushRecentPlayer } from "@/lib/saved";
 import { track } from "@/lib/analytics";
@@ -58,7 +58,7 @@ import { PlayerPortrait } from "@/components/app/portrait";
 import { sendShare, sendShareImage, sharePlayerUrl } from "@/lib/share";
 import { shareText } from "@cricket/engine/share-text.js";
 import { Crumbs, DataTable, DetailSplit, StickyFilterBand, StickyPanel, TABLE_BLEED, TABLE_HEAD } from "@/components/app/page";
-import { EmptyState, NotFoundState } from "@/components/app/empty-state";
+import { EmptyState } from "@/components/app/empty-state";
 import { LadderTable, SplitTables } from "@/components/app/result";
 import { PlayerSkeleton } from "@/components/app/skeletons";
 import { LineStepper } from "@/components/app/line-stepper";
@@ -114,7 +114,7 @@ export function PlayerPage() {
   const { store } = useData();
   const { id } = useParams();
   const idx = Number(id);
-  if (!(idx >= 0 && idx < store.P.id.length)) return <NotFoundState title="Player not found" body="We can't find this player in the stats. Search by name, or see today's matches." />;
+  if (!(idx >= 0 && idx < store.P.id.length)) return <EmptyState title="Unknown player" body="This player is not in the stats data." />;
   return <PlayerScreen key={idx} idx={idx} />;
 }
 
@@ -593,7 +593,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
             <div className="hidden items-baseline justify-between gap-snug border-b border-hairline px-gutter py-snug lg:flex">
               <h2 className="text-body font-emphasis">Lines{scopeTag(fmt, scope) ? ` · ${scopeTag(fmt, scope)}` : ""}</h2>
               <span className="flex items-center gap-snug text-footnote text-muted-foreground">
-                {edge != null && <span className={cn("font-label tabular-nums", edgeClass(edge))}>{edgeText(edge)}</span>}
+                {edge != null && <span className={cn("font-label tabular-nums", edge >= 0 ? "text-primary" : "text-miss")}>{edge >= 0 ? "+" : ""}{Math.round(edge * 100)}%</span>}
                 <span>Tap a row</span>
               </span>
             </div>

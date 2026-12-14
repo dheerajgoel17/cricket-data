@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { abbr, dayLabel, edgeClass, edgeText, localTimeZ, zoneAbbr, fixtureWhen, fixtureStart, fromIst, initials, localTime, matchDateLabel, num, odds, pc, shortDate, shortVenue } from "./format";
+import { abbr, dayLabel, fixtureWhen, fixtureStart, fromIst, initials, localTime, matchDateLabel, num, odds, pc, shortDate, shortVenue } from "./format";
 
 describe("format helpers", () => {
   it("formats odds, percentages and numbers, with a dash for missing values", () => {
@@ -55,23 +55,5 @@ describe("format helpers", () => {
     expect(fixtureWhen({ start: utc })).not.toMatch(/TBC/);
     expect(fixtureWhen({ start: "2026-12-10" })).toMatch(/time TBC/);
     expect(fixtureWhen({ start: "2026-12-10" })).not.toMatch(/12:00/);
-  });
-});
-
-
-describe("edge and time labels", () => {
-  it("writes the edge with a % unit and keeps no edge neutral", () => {
-    expect(edgeText(0.46)).toBe("+46%");
-    expect(edgeText(0.429, 1)).toBe("+42.9%");
-    expect(edgeText(-0.032, 1)).toBe("-3.2%");
-    expect(edgeText(null)).toBe("–");
-    expect(edgeClass(0.1)).toBe("text-primary");
-    expect(edgeClass(-0.1)).toBe("text-muted-foreground");
-    expect(edgeClass(0.1, true)).toBe("text-muted-foreground");
-  });
-  it("puts the viewer's zone after a time", () => {
-    const d = new Date("2026-12-13T14:00:00Z");
-    expect(localTimeZ(d).endsWith(zoneAbbr(d))).toBe(true);
-    expect(zoneAbbr(d)).not.toBe("");
   });
 });

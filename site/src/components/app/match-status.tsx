@@ -1,5 +1,5 @@
 import { CheckCircleIcon } from "@heroicons/react/24/solid";
-import { localTime, localTimeZ } from "@/lib/format";
+import { localTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { StatusLabel } from "./status-label";
 
@@ -11,7 +11,7 @@ const sameDay = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.g
 export function startLabel(iso: string, now = new Date()): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  const t = localTimeZ(d), tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
+  const t = localTime(d), tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
   if (sameDay(d, now)) return t;
   if (sameDay(d, tomorrow)) return `Tomorrow ${t}`;
   return `${d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })} ${t}`;

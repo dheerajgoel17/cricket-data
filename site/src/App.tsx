@@ -1,16 +1,23 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Navigate, Outlet, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Shell } from "@/components/layout/Shell";
 import { syncAds } from "@/lib/ads";
 import { AppSkeleton, PageSkeleton } from "@/components/app/skeletons";
 import { ErrorBoundary } from "@/components/app/error-boundary";
 import { HomePage } from "@/pages/Home";
-import { EmptyState, NotFoundState } from "@/components/app/empty-state";
+import { EmptyState } from "@/components/app/empty-state";
+import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/data";
 import { initGa, track, trackPage } from "@/lib/ga";
 
 function NotFoundPage() {
-  return <NotFoundState title="Page not found" body="This address may have changed. Search for a player, team or ground, or see today's matches." />;
+  return (
+    <EmptyState
+      title="Page not found"
+      body="This address may have changed."
+      action={<Button asChild variant="secondary" className="h-control rounded-full"><Link to="/">Back to fixtures</Link></Button>}
+    />
+  );
 }
 
 const Player = lazy(() => import("@/pages/Player").then((m) => ({ default: m.PlayerPage })));

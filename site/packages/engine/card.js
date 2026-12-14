@@ -6,7 +6,7 @@ import { bookLogoStem, bookVariant } from "./books.js";
 import { brandWidth, drawBrand as drawBrandGroup, visibleBounds } from "./brand-draw.js";
 import { playerPhotos, teamJerseys, teamLogos } from "./photos.js";
 import { windowRate } from "./windows.js";
-import { atGround, matchPhase } from "./next-match.js";
+import { atGround } from "./next-match.js";
 import { fairOdds } from "./stats.js";
 import { labelOf } from "./fancy-poster.js";
 import { parseFm } from "./fancy-edge.js";
@@ -15,29 +15,7 @@ export { CARD_V, cardPath, cardQuery, cardSide } from "./card-path.js";
 
 const num = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
 const initials = (n) => String(n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
-/** Kick-off on a share card: one fixed zone, named, since the picture is the same for every viewer ("Sat 13 Dec, 7:30 PM IST"). */
-export const CARD_ZONE = { tz: "Asia/Kolkata", abbr: "IST" };
-export const when = (iso) => {
-  const d = new Date(iso);
-  if (Number.isNaN(+d)) return "";
-  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: CARD_ZONE.tz })
-    .formatToParts(d).map((x) => [x.type, x.value]));
-  return `${p.weekday} ${p.day} ${p.month}, ${p.hour}:${p.minute} ${String(p.dayPeriod).toUpperCase()} ${CARD_ZONE.abbr}`;
-};
-/** A name as the card prints it: no control, format or private-use characters (they draw as empty boxes), single spaces. */
-export const cleanName = (s) => String(s ?? "").normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}\uFFFD]/gu, "").replace(/\s+/g, " ").trim();
-/** upcoming / live / final for a fixture card: the fixture's own status or result first, then its start and format. */
-export function fixturePhase(fx, now = Date.now()) {
-  const st = String(fx?.status || "").toLowerCase();
-  if (fx?.result || st === "completed" || st === "final") return "final";
-  if (st === "live" || st === "started") return "live";
-  return matchPhase(fx?.start, now, undefined, fx?.fmt);
-}
-/** The line under a match card's teams: kick-off, live or the result, then the ground. `live: false` leaves "Live now" to a badge. */
-export function fixtureDetail(f, { live = true } = {}) {
-  const state = f.phase === "live" ? (live ? "Live now" : "") : f.phase === "final" ? (f.result || "Finished") : f.when;
-  return [state, f.venue].filter(Boolean).join("  ·  ");
-}
+const when = (iso) => { const d = new Date(iso); return Number.isNaN(+d) ? "" : d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC", hour12: false }) + " UTC"; };
 const abbr = (n) => { const w = String(n || "").replace(/\(W\)/i, "").trim().split(/\s+/).filter(Boolean); return (w.length > 1 ? w.map((x) => x[0]).join("") : (w[0] || "?")).slice(0, 3).toUpperCase(); };
 const biggerPhoto = (urls) => (urls || []).map((u) => u.replace(/([?&]width=)\d+/, "$1800"));
 
@@ -191,19 +169,16 @@ export function cardFields(q, data) {
   }
   const vidx = num(q.v);
   if (vidx != null) {
-    const name = cleanName(data.index?.venues?.[vidx]);
-    return name && name !== "?" ? { kind: "venue", name } : null;
+    const name = data.index?.venues?.[vidx];
+    return name ? { kind: "venue", name } : null;
   }
   const fixtures = Array.isArray(data.fixtures) ? data.fixtures : [];
   const fx = fixtures.find((x) => x.id === q.f);
   if (fx && q.fm) { // one Match Fancy market of the fixture: the words only, the numbers come from the renderer's store
     const { key } = parseFm(String(q.fm)), sc = Number.isFinite(Number(q.sc)) ? Number(q.sc) : -1;
-    return { kind: "fancyLink", a: cleanName(fx.a), b: cleanName(fx.b), fm: String(q.fm), sc, label: labelOf(key, sc), when: when(fx.start), venue: cleanName(fx.venue), series: cleanName(fx.series) };
+    return { kind: "fancyLink", a: fx.a, b: fx.b, fm: String(q.fm), sc, label: labelOf(key, sc), when: when(fx.start), venue: fx.venue || "", series: fx.series || "" };
   }
-  if (!fx) return null;
-  const female = fx.gender === "female", crest = (n) => teamLogos(data.photos, female && !/\bwomen\b|\(w\)/i.test(n) ? `${n} Women` : n);
-  return { kind: "fixture", a: cleanName(fx.a), b: cleanName(fx.b), venue: cleanName(fx.venue), series: cleanName(fx.series), when: when(fx.start),
-    phase: fixturePhase(fx), result: cleanName(fx.result), aPhotos: crest(fx.a), bPhotos: crest(fx.b) };
+  return fx ? { kind: "fixture", a: fx.a, b: fx.b, venue: fx.venue || "", series: fx.series || "", when: when(fx.start) } : null;
 }
 
 /** The title and description of the page that carries the card (what a link preview prints under the picture). */
@@ -216,9 +191,7 @@ export function cardText(f, brand = "Fancy.cash") {
   if (f.kind === "player") return { title: `${f.name}: stats, hit rates and form`, description: `${f.name}${f.team ? ` (${f.team})` : ""}: hit rates over any line, recent form and listed lines on ${brand}.` };
   if (f.kind === "fancyLink") return { title: `${f.a} v ${f.b}: ${f.label.toLowerCase()}, over or under`, description: `${f.label} in ${f.a} v ${f.b}${f.when ? `, ${f.when}` : ""}: listed lines, prices and the last ten results against the line on ${brand}.` };
   if (f.kind === "venue") return { title: `${f.name}: ground stats`, description: `Runs, sixes, fours and match totals at ${f.name}. Free cricket ground stats on ${brand}.` };
-  const state = f.phase === "live" ? "Live now" : f.phase === "final" ? (f.result || "Finished") : f.when ? `Starts ${f.when}` : "";
-  const where = f.venue ? `${state ? " at" : "At"} ${f.venue}` : "";
-  return { title: `${f.a} v ${f.b}${f.series ? `, ${f.series}` : ""}`, description: `${state}${where}${state || where ? ". " : ""}Player props, hit rates and listed lines for this match on ${brand}.` };
+  return { title: `${f.a} v ${f.b}: stats, props and listed lines`, description: `${f.a} v ${f.b}${f.when ? `, ${f.when}` : ""}${f.venue ? `, ${f.venue}` : ""}: player stats, hit rates and listed lines on ${brand}.` };
 }
 
 const GREEN = "#27da8e";
@@ -293,7 +266,7 @@ function drawPlain(g, f, { text, bold, reg }) {
     text(f.a, 72, 260, 100, "#ffffff", bold, "left", 1056);
     text("v", 72, 350, 56, GREEN);
     text(f.b, 72, 450, 100, "#ffffff", bold, "left", 1056);
-    text(f.kind === "fixture" ? fixtureDetail(f) : [f.when, f.venue].filter(Boolean).join("  ·  "), 72, 510, 32, MUTED, reg, "left", 1056);
+    text([f.when, f.venue].filter(Boolean).join("  ·  "), 72, 510, 32, MUTED, reg, "left", 1056);
   }
 }
 

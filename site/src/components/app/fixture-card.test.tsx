@@ -7,8 +7,7 @@ const env = vi.hoisted(() => ({ match: null as any }));
 vi.mock("@/hooks/useLive", () => ({ useLiveMatch: () => ({ match: env.match }) }));
 vi.mock("./badges", () => ({ TeamBadge: ({ name }: { name: string }) => <span data-testid="badge">{name.slice(0, 2)}</span>, usePreloadTeams: () => {} }));
 
-import { FixtureCard, FixtureRail, LiveScore, RAIL_GRID_FIRST } from "./fixture-card";
-import { fireEvent } from "@testing-library/react";
+import { FixtureCard, LiveScore } from "./fixture-card";
 
 const NOW = Date.parse("2026-11-01T10:30:00Z");
 const card = (over: Record<string, unknown> = {}) => render(<MemoryRouter><FixtureCard f={{ id: "2026-11-01-eagles-v-tuskers", a: "Eagles", b: "Tuskers", a_ix: -1, b_ix: -1, fmt: "", gender: "male", start: "2026-11-01T07:30Z", venue: "", series: "", status: "Started", result: "", ...over }} /></MemoryRouter>);
@@ -60,21 +59,5 @@ describe("FixtureCard", () => {
     card({ status: "Upcoming", start: "2026-11-01T09:30Z" });
     expect(screen.queryByText("Live")).not.toBeInTheDocument();
     expect(screen.getByText("Started")).toBeInTheDocument();
-  });
-});
-
-describe("FixtureRail", () => {
-  const fx = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `2026-11-0${i}-a-v-b`, a: `A${i}`, b: `B${i}`, a_ix: -1, b_ix: -1, fmt: "T20", gender: "male", start: "2026-11-02T07:30Z", venue: "", series: "", status: "Scheduled", result: "" }));
-  it("shows the first cards in the desktop grid and the rest behind Show all", () => {
-    render(<MemoryRouter><FixtureRail fx={fx(RAIL_GRID_FIRST + 2)} /></MemoryRouter>);
-    const items = screen.getAllByRole("listitem");
-    expect(items).toHaveLength(RAIL_GRID_FIRST + 2);
-    expect(items.filter((el) => el.className.includes("lg:hidden"))).toHaveLength(2);
-    fireEvent.click(screen.getByRole("button", { name: `Show all ${RAIL_GRID_FIRST + 2} matches` }));
-    expect(screen.getAllByRole("listitem").filter((el) => el.className.includes("lg:hidden"))).toHaveLength(0);
-  });
-  it("has no Show all when every card fits", () => {
-    render(<MemoryRouter><FixtureRail fx={fx(3)} /></MemoryRouter>);
-    expect(screen.queryByRole("button", { name: /Show all/ })).toBeNull();
   });
 });

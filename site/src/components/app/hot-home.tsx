@@ -14,7 +14,6 @@ import { EmptyState } from "./empty-state";
 import { EMPTY_PHASE } from "./home-phase-bar";
 import { MatchChip } from "./fixture-card";
 import { OverviewRow } from "./fancy-lines";
-import { MiniBarsLegend } from "./mini-bars";
 import { HomeMixDenseTable } from "./home-mix-table";
 import { PropRow, useHotRows } from "./hot-props";
 import { PillGroup } from "./pill-group";
@@ -125,7 +124,6 @@ export function HotHome({ phase }: { phase?: HomePhase } = {}) {
                   onOpenFancy={(item) => nav(fancyRowPath(item.f.id, item.r))}
                 />
               </div>
-              <MiniBarsLegend className="pt-snug" />
             </>
           ) : null}
         </div>
