@@ -5,7 +5,7 @@ import { ChevronRightIcon, PuzzlePieceIcon } from "@heroicons/react/24/outline";
 import { liveBlurb, nextTestDayLine, sessionBadge, sessionLabel, teamScore } from "@cricket/engine/live.js";
 import { motion } from "motion/react";
 import { useNow } from "@/lib/clock";
-import { dayKey, dayLabel, fixtureStart, localTime, matchDateLabel, pretty } from "@/lib/format";
+import { dayKey, dayLabel, fixtureStart, localTime, matchDateLabel, pretty, zoneAbbr } from "@/lib/format";
 import { fancyMarketPath } from "@/lib/fancy-path";
 import { TabTitle } from "@/lib/header-slot";
 import { hotDay, hotDayCells, matchChipId } from "@/lib/hot-lines";
@@ -164,7 +164,7 @@ function FancyCard({ f, ms, rows, i }: { f: any; ms: number[]; rows: any[]; i: n
                   <LiveScore live={live && !session} pending={live && !match} s={scores[k]} className={cn(lost(t) && "opacity-60")} />
                 ) : k === 0 && !final ? (
                   <span className="grid shrink-0 justify-items-end text-right">
-                    <span className="text-footnote text-muted-foreground">{dayLabel(dayKey(f))}</span>
+                    <span className="text-footnote text-muted-foreground">{dayLabel(dayKey(f))}{timed ? ` · ${zoneAbbr(when)}` : ""}</span>
                     {timed ? <span className="text-callout font-label tabular-nums">{localTime(when)}</span> : null}
                   </span>
                 ) : null}

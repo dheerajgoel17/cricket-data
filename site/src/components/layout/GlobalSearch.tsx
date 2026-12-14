@@ -16,6 +16,10 @@ import { goProduct, isDesignHost } from "@/lib/design-host";
 
 /** (CommandDialog does not expose cmdk's shouldFilter, so each item's value carries the typed text and always passes cmdk's own filter.)
  * Search state shared by the header field (desktop) and the icon button (phones): a shadcn command dialog opened with Cmd/Ctrl+K. Players are typo tolerant (engine resolver), plus teams and grounds. */
+const OPEN_SEARCH = "fc:open-search";
+/** Opens the header's search dialog from anywhere (not-found states, empty lists). */
+export const openSearch = () => window.dispatchEvent(new Event(OPEN_SEARCH));
+
 export function useSearchDialog() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLElement | null>(null);
@@ -29,8 +33,10 @@ export function useSearchDialog() {
   };
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (!open) show(); } };
+    const ask = () => { if (!open) show(); };
     window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
+    window.addEventListener(OPEN_SEARCH, ask);
+    return () => { window.removeEventListener("keydown", k); window.removeEventListener(OPEN_SEARCH, ask); };
   }, [open]);
   return { open, setOpen, show, restoreFocus };
 }
@@ -39,10 +45,11 @@ export function useSearchDialog() {
 export function SearchField({ onOpen, className = "" }: { onOpen: () => void; className?: string }) {
   return (
     <button type="button" aria-haspopup="dialog" aria-label="Search" onClick={onOpen}
-      className={`h-10 items-center gap-snug rounded-[var(--chip-radius)] bg-muted px-inset text-left text-body text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring ${className}`}>
+      className={`h-10 min-w-0 items-center gap-snug overflow-hidden whitespace-nowrap rounded-[var(--chip-radius)] bg-muted px-inset text-left text-body text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring ${className}`}>
       <MagnifyingGlassIcon className="size-4 shrink-0" aria-hidden />
-      <span className="flex-1">Search players, teams, matches, grounds</span>
-      <Kbd aria-hidden>⌘K</Kbd>
+      {/* One line at every width: the long hint only where it fits, never wrapping out of the pill (tablet header, a page that owns the bar). */}
+      <span className="min-w-0 flex-1 truncate"><span className="xl:hidden">Search</span><span className="hidden xl:inline">Search players, teams, matches, grounds</span></span>
+      <Kbd aria-hidden className="hidden shrink-0 lg:inline-flex">⌘K</Kbd>
     </button>
   );
 }

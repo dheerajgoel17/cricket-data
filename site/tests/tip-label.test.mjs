@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { tipExitNote, tipPosted, tipResult, tipStake, tipTitle, tipType } from "../packages/engine/tip-label.js";
+import { tipExitNote, tipPosted, tipResult, tipStake, tipTitle, tipType, tipMatch } from "../packages/engine/tip-label.js";
 
 test("a team's fours line says what it counts and which innings", () => {
   assert.equal(tipTitle({ kind: "fancy", market: "team_total_fours", team: "PAK A", side: "under", line: 19.5 }), "PAK A fours under 19.5");
@@ -61,4 +61,13 @@ test("IPL auction bids display a season and rupees, never cricket runs", () => {
   assert.equal(tipResult(tip), "₹1.2 crore");
   assert.equal(tipResult({ ...tip, result_value: null }), "–");
   assert.equal(tipResult({ kind: "prop", result_value: 50 }), "50");
+});
+
+test("a tip's match names South Africa in full and leaves other sides alone", () => {
+  const match = (match_key) => tipMatch({ match_key });
+  assert.equal(match("Ban vs Africa"), "Ban vs South Africa");
+  assert.equal(match("Africa v Bangladesh"), "South Africa v Bangladesh");
+  assert.equal(match("IND vs S Africa"), "IND vs South Africa");
+  for (const same of ["Bangladesh vs South Africa", "West Africa vs Kenya", "Africa A vs India A", "Ban vs East Africa"]) assert.equal(match(same), same);
+  assert.equal(tipMatch({}), "");
 });

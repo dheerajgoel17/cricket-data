@@ -1,16 +1,31 @@
 /** Number and time formatting shared by every page. Times are shown in the viewer's own time zone. */
 export const odds = (x: number | null | undefined) => (x == null ? "–" : x.toFixed(2));
 export const pc = (x: number | null | undefined) => (x == null ? "–" : `${(x * 100).toFixed(1)}%`);
+/** Model edge as signed percentage points ("+46%", "-3.2%"); "–" when there is none. One format on every props and fancy surface. */
+export const edgeText = (e: number | null | undefined, digits = 0) => (e == null ? "–" : `${e > 0 ? "+" : ""}${(e * 100).toFixed(digits)}%`);
+/** Edge colour: green only for a positive edge. No edge (zero or below) stays neutral, never red next to "No edge". */
+export const edgeClass = (e: number | null | undefined, out?: boolean) => (out || e == null || e <= 0 ? "text-muted-foreground" : "text-primary");
 export const num = (x: number | null | undefined) => (x == null ? "–" : Number.isInteger(x) ? String(x) : String(Math.round(x * 100) / 100));
 
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
 /** 12-hour clock for Indian viewers (IST zone or an -IN locale); everyone else gets their locale default. */
 export const H12: { hour12?: boolean } = /^Asia\/(Kolkata|Calcutta)$/.test(TZ) || /-IN$/.test(navigator.language || "") ? { hour12: true } : {};
 export const tzName = () => TZ;
+/** Short name of the viewer's time zone for a label after a time: "IST" in India, else the browser's short name ("GMT", "EST", "GMT+4"). */
+export function zoneAbbr(d: Date = new Date()) {
+  if (/^Asia\/(Kolkata|Calcutta)$/.test(TZ)) return "IST";
+  try {
+    return new Intl.DateTimeFormat(undefined, { timeZoneName: "short" }).formatToParts(d).find((x) => x.type === "timeZoneName")?.value || "";
+  } catch { return ""; }
+}
 
 const DEFAULT_WHEN: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" };
 export const localWhen = (d?: string | number | Date | null, opts: Intl.DateTimeFormatOptions = DEFAULT_WHEN) => (d ? new Date(d).toLocaleString(undefined, { ...opts, ...H12 }) : "");
 export const localTime = (d?: string | number | Date | null) => (d ? new Date(d).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", ...H12 }) : "");
+/** A time with the viewer's zone after it ("7:30 pm IST"), for any time shown on its own. */
+export const localTimeZ = (d?: string | number | Date | null) => (d ? `${localTime(d)} ${zoneAbbr(new Date(d))}`.trim() : "");
+/** localWhen with the zone after it when the format includes a time. */
+export const localWhenZ = (d?: string | number | Date | null, opts: Intl.DateTimeFormatOptions = DEFAULT_WHEN) => (d ? `${localWhen(d, opts)}${opts.hour ? ` ${zoneAbbr(new Date(d))}` : ""}`.trim() : "");
 
 /** "2026-10-23 17:00 IST" (the value-bets feed) -> a Date. */
 export function fromIst(str?: string | null) {
@@ -81,4 +96,4 @@ export function matchDateLabel(start: string, refYear = new Date().getFullYear()
 
 /** Kick-off in the viewer's time zone; a fixture that only has a date (no time yet) shows the date alone, never an invented time. */
 export const fixtureWhen = (f: { start: string }, opts: Intl.DateTimeFormatOptions = DEFAULT_WHEN) =>
-  f.start.length > 10 ? localWhen(f.start, opts) : new Date(`${f.start}T12:00:00`).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + " · time TBC";
+  f.start.length > 10 ? localWhenZ(f.start, opts) : new Date(`${f.start}T12:00:00`).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + " · time TBC";
