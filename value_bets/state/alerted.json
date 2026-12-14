@@ -14,11 +14,6 @@
   "start_utc": "2026-12-16T08:00:00Z",
   "alerted_at": "2026-12-13T07:33:40.064622+00:00"
  },
- "male|Canada|Nepal|2026-12-14|batter_milestone||Aasif Sheikh 50+ yes|49.5|over": {
-  "edge": 0.1077,
-  "start_utc": "2026-12-14T03:15:00Z",
-  "alerted_at": "2026-12-13T12:40:35.720543+00:00"
- },
  "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Georgia Voll 50+ no|49.5|under": {
   "edge": 0.1044,
   "start_utc": "2026-12-15T04:30:00Z",
@@ -40,8 +35,88 @@
   "alerted_at": "2026-12-13T14:33:26.513186+00:00"
  },
  "male|Abu Dhabi Knight Riders|Dubai Capitals|2026-12-14|batter_milestone||Faf Du Plessis 50+ yes|49.5|over": {
-  "edge": 0.0876,
+  "edge": 0.1296,
   "start_utc": "2026-12-14T14:30:00Z",
-  "alerted_at": "2026-12-13T18:10:01.726566+00:00"
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-16|batter_milestone||Sune Luus 50+ yes|49.5|over": {
+  "edge": 0.1424,
+  "start_utc": "2026-12-16T08:00:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_milestone||Shubman Gill 50+ no|49.5|under": {
+  "edge": 0.1047,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_sixes||Virat Kohli under 0.5|0.5|under": {
+  "edge": 0.1045,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_milestone||Virat Kohli 50+ no|49.5|under": {
+  "edge": 0.0776,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_fours||Virat Kohli under 4.5|4.5|under": {
+  "edge": 0.0533,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_fours||Shubman Gill under 5.5|5.5|under": {
+  "edge": 0.05,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_fours||Nathan McSweeney under 2.5|2.5|under": {
+  "edge": 0.1279,
+  "start_utc": "2026-12-15T08:15:00Z",
+  "alerted_at": "2026-12-13T20:36:25.209040+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_sixes||Josh Philippe under 0.5|0.5|under": {
+  "edge": 0.093,
+  "start_utc": "2026-12-15T08:15:00Z",
+  "alerted_at": "2026-12-13T20:36:25.209040+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_runs||Nathan McSweeney under 22.5|22.5|under": {
+  "edge": 0.0643,
+  "start_utc": "2026-12-15T08:15:00Z",
+  "alerted_at": "2026-12-13T20:36:25.209040+00:00"
+ },
+ "male|Abu Dhabi Knight Riders|Dubai Capitals|2026-12-14|batter_fours||Andre Fletcher under 1.5|1.5|under": {
+  "edge": 0.0619,
+  "start_utc": "2026-12-14T14:30:00Z",
+  "alerted_at": "2026-12-13T21:35:34.335934+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Ellyse Perry 50+ no|49.5|under": {
+  "edge": 0.1318,
+  "start_utc": "2026-12-15T04:30:00Z",
+  "alerted_at": "2026-12-13T21:35:34.335934+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_fours||Josh Philippe under 1.5|1.5|under": {
+  "edge": 0.0532,
+  "start_utc": "2026-12-15T08:15:00Z",
+  "alerted_at": "2026-12-13T22:35:36.243140+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||Ellyse Perry under 35.5|35.5|under": {
+  "edge": 0.0889,
+  "start_utc": "2026-12-15T04:00:00Z",
+  "alerted_at": "2026-12-13T23:08:13.280685+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-16|batter_milestone||Pratika Rawal 50+ no|49.5|under": {
+  "edge": 0.0501,
+  "start_utc": "2026-12-16T08:00:00Z",
+  "alerted_at": "2026-12-13T23:08:13.280685+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-16|batter_milestone||Shafali Verma 50+ no|49.5|under": {
+  "edge": 0.0818,
+  "start_utc": "2026-12-16T08:00:00Z",
+  "alerted_at": "2026-12-14T01:35:40.310040+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_runs||Nathan McSweeney under 21.5|21.5|under": {
+  "edge": 0.0638,
+  "start_utc": "2026-12-15T08:15:00Z",
+  "alerted_at": "2026-12-14T02:35:21.974254+00:00"
  }
 }

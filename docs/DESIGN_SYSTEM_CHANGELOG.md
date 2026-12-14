@@ -20,6 +20,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Change:** a server-rendered page on its own Worker, so it opens when the site does not. It takes its colours from `site/packages/tokens/tokens.json` (canvas, surface, hairline, secondary ink, hit, amber, miss) and draws the grouped list and state badge itself; no React component, no new token and no new site variant. System font: the site's fonts are served by the site.
 - **Callers:** `/` and `/admin` of the status Worker only. A change to those colour tokens reaches it on its next deploy.
 
+### 2026-12-13 — Shell width, header search pill, tab bar clearance
+- **Path:** `site/src/index.css`, `site/src/components/layout/GlobalSearch.tsx`, `site/src/components/layout/Shell.tsx`, `site/src/components/design-system/chrome.tsx`
+- **Change:** `--content-max` becomes `80rem` from `xl` (1440px), centred beside the sidebar; below that it stays `100%`. `SearchField` never wraps: "Search" below 1280px (Tailwind `xl:`), the full hint from 1280px, the ⌘K key from `lg`, text truncates inside the pill. The page bottom padding under the phone and tablet tab bar adds `space-stack` to the dock's height.
+- **Callers:** every page (Shell), the header on Tips, Props, Fancy and Leagues where the search pill sits beside the page's own actions, the design-system chrome stage.
+
 ### 2026-12-12 — Player Share PNG
 - **Path:** `site/cloudflare/card-html.js`, `site/cloudflare/cards.js`, `site/packages/engine/card-form.js`
 - **Change:** Restored the 4:5 player poster on Cloudflare with the shared player history and bookmaker fields. The image has the player header, form and price grid, book lines with logos, and last-innings chart.
