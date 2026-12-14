@@ -16,10 +16,6 @@ import { goProduct, isDesignHost } from "@/lib/design-host";
 
 /** (CommandDialog does not expose cmdk's shouldFilter, so each item's value carries the typed text and always passes cmdk's own filter.)
  * Search state shared by the header field (desktop) and the icon button (phones): a shadcn command dialog opened with Cmd/Ctrl+K. Players are typo tolerant (engine resolver), plus teams and grounds. */
-const OPEN_SEARCH = "fc:open-search";
-/** Opens the header's search dialog from anywhere (not-found states, empty lists). */
-export const openSearch = () => window.dispatchEvent(new Event(OPEN_SEARCH));
-
 export function useSearchDialog() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLElement | null>(null);
@@ -33,10 +29,8 @@ export function useSearchDialog() {
   };
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (!open) show(); } };
-    const ask = () => { if (!open) show(); };
     window.addEventListener("keydown", k);
-    window.addEventListener(OPEN_SEARCH, ask);
-    return () => { window.removeEventListener("keydown", k); window.removeEventListener(OPEN_SEARCH, ask); };
+    return () => window.removeEventListener("keydown", k);
   }, [open]);
   return { open, setOpen, show, restoreFocus };
 }

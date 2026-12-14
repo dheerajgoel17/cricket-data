@@ -25,7 +25,7 @@ import { LeagueBadge, TeamBadge } from "@/components/app/badges";
 import { StarButton } from "@/components/app/star";
 import { Crumbs, DataTable, DetailSplit, DirectoryList, Section, Muted, OddsText, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
 import { PlayerName } from "@/components/app/player-name";
-import { EmptyState, NotFoundState } from "@/components/app/empty-state";
+import { EmptyState } from "@/components/app/empty-state";
 import { ResultView } from "@/components/app/result";
 import { ListSkeleton } from "@/components/app/skeletons";
 import { FixtureCard } from "@/components/app/fixture-card";
@@ -91,7 +91,7 @@ export function LeaguePage() {
     return { ms, fmtName, seasons, tt, teams, mk, recent };
   }, [store, e, valid]);
   setTitle(valid ? `${store.events[e]}: stats, top run-scorers, wicket-takers and totals` : "Competition stats");
-  if (!valid || !data) return <NotFoundState title="Competition not found" body="We can't find this competition. Search for a team or ground, or see today's matches." />;
+  if (!valid || !data) return <EmptyState title="Unknown competition" body="That league is not in the data." />;
   const tab = ["stats", "overview", "teams", "results"].includes(q.tab) ? q.tab : "stats";
   const name = store.events[e];
   return (
@@ -150,7 +150,7 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
   }, [store, idx, isTeam]);
   setTitle(valid ? (isTeam ? `${label}: stats and player grid` : `${label}: ground stats`) : isTeam ? "Team stats and player grid" : "Ground stats");
   if (!valid) {
-    return <NotFoundState title={isTeam ? "Team not found" : "Ground not found"} body={`We can't find this ${kind}. Search by name, or see today's matches.`} />;
+    return <EmptyState title={`Unknown ${kind}`} body={`That ${kind} is not in the data.`} />;
   }
   const activeFilters = ["opp", "vt", "market", "line", "since", "until", "last"].filter((k) => q[k]).length;
   const form = (
