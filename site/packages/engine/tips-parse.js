@@ -172,10 +172,10 @@ export function cashoutOdds(text) {
   return /^(?:[a-z]+|\d+)\s+point\s+/i.test(quote) ? parseOddsWords(quote) : null;
 }
 
-// "Green out Adkr 1.07": the side named before its price, on the exit's own line.
+// "Green out Stars 1.12": the side named before its price, on the exit's own line.
 const NAMED_EXIT = /^(?:on\s+)?(?<team>(?!(?:at|odds|now|or|to|and|here|it|this)\b)[A-Za-z][A-Za-z.'&-]*(?:\s+[A-Za-z][A-Za-z.'&-]*){0,3}?)\s+(?:at\s*|@\s*)?(?<odds>\d+\.\d+)\b/i;
 
-/** The side an exit was taken on: "green up at 1.28 ANDHRA" or "Green out Adkr 1.07". */
+/** The side an exit was taken on: "green up at 1.28 ANDHRA" or "Green out Stars 1.12". */
 export function exitSelection(text) {
   const first = tipCaption(text).split("\n", 1)[0];
   const after = /(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)/i.exec(first);

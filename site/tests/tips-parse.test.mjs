@@ -350,9 +350,9 @@ test("loss-removal reply is not a normal cashout", async () => {
 });
 
 test("an exit names its side before or after the price", () => {
-  assert.equal(cashoutOdds("Green out Adkr 1.07"), 1.07);
-  assert.equal(cashoutOdds("Green out Adkr 1.07 or 1.05"), null);
-  assert.equal(exitSelection("Green out Adkr 1.07"), "Adkr");
+  assert.equal(cashoutOdds("Green out Stars 1.12"), 1.12);
+  assert.equal(cashoutOdds("Green out Stars 1.12 or 1.10"), null);
+  assert.equal(exitSelection("Green out Stars 1.12"), "Stars");
   assert.equal(exitSelection("GREENING UP AT 1.28 ANDHRA✅️✅️"), "ANDHRA");
   assert.equal(exitSelection("Exited at 1.37 SA A"), "SA A");
   assert.equal(exitSelection("Green out at 1.5"), null);

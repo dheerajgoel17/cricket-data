@@ -470,7 +470,7 @@ def test_exit_selection_reads_the_side_either_side_of_the_price():
     from value_bets.tips_parse import exit_selection
 
     assert exit_selection("GREENING UP AT 1.28 ANDHRA✅️✅️\n\nThank You Boys!!") == "ANDHRA"
-    assert exit_selection("Green out Adkr 1.07") == "Adkr"
+    assert exit_selection("Green out Stars 1.12") == "Stars"
     assert exit_selection("Exited at 1.37 SA A") == "SA A"
     assert exit_selection("Green out at 1.5") is None
-    assert exit_selection("Laying Dubai 1.75 with 5 points") is None
+    assert exit_selection("Laying Renegades 1.46 with 5 points") is None

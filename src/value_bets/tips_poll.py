@@ -295,7 +295,7 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
     if not kwargs.get("parent_id") and tips_parse.cashout_odds(text) is not None and tips_parse.exit_selection(text):
-        # "Green out Adkr 1.07" posted without replying to the trade: it closes the tipster's one recent match trade, if there is one.
+        # "Green out Stars 1.12" posted without replying to the trade: it closes the tipster's one recent match trade, if there is one.
         key = str(tipster.get("tipster_key") or tipster.get("key") or "")
         if parent := _unreplied_exit_parent(key, str(kwargs.get("posted_at") or ""), ext_id):
             kwargs = {**kwargs, "parent_id": parent}

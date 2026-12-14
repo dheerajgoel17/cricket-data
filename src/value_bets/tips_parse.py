@@ -232,14 +232,14 @@ def cashout_odds(text: str) -> float | None:
     return parse_odds_words(quote) if re.match(r"^(?:[a-z]+|\d+)\s+point\s+", quote, re.I) else None
 
 
-# "Green out Adkr 1.07": the side named before its price, on the exit's own line.
+# "Green out Stars 1.12": the side named before its price, on the exit's own line.
 _NAMED_EXIT = re.compile(
     r"^(?:on\s+)?(?P<team>(?!(?:at|odds|now|or|to|and|here|it|this|now)\b)[A-Za-z][A-Za-z.'&-]*(?:\s+[A-Za-z][A-Za-z.'&-]*){0,3}?)"
     r"\s+(?:at\s*|@\s*)?(?P<odds>\d+\.\d+)\b", re.I)
 
 
 def exit_selection(text: str) -> str | None:
-    """The side an exit was taken on: "green up at 1.28 ANDHRA" or "Green out Adkr 1.07"."""
+    """The side an exit was taken on: "green up at 1.28 ANDHRA" or "Green out Stars 1.12"."""
     first = _tip_caption(text).split("\n", 1)[0]
     after = re.search(r"(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)", first, re.I)
     if after:
