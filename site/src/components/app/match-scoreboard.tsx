@@ -47,13 +47,14 @@ function SideBlock({ side, colour, mirror, live, pending, yet }: { side: BoardSi
   const fig = cn("font-condensed font-emphasis leading-none tabular-nums text-white", (total?.length ?? 0) > 9 ? "text-figure" : "text-[1.75rem] sm:text-[2.25rem]");
   const body = (
     <>
-      <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 grid w-16 place-items-center sm:w-24", mirror ? "-right-5 sm:-right-8" : "-left-5 sm:-left-8")}>
-        <TeamBadge name={side.name} size="xl" className="size-16 opacity-90 sm:size-24" eager />
+      {/* the whole crest at a fixed size, inset from the outer edge (it used to be cropped off it) */}
+      <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 grid place-items-center", mirror ? "right-snug sm:right-inset" : "left-snug sm:left-inset")}>
+        <TeamBadge name={side.name} size="xl" className="size-10 opacity-90 sm:size-14" eager />
       </span>
       {/* three fixed rows (code · score · run rate) so both halves line up whatever is shown; the ball mark hangs outside the score */}
-      <span className={cn("relative grid min-w-0 gap-hair px-snug py-tight sm:px-inset", mirror ? "justify-items-start text-left" : "justify-items-end text-right")}>
-        <span className="label-cap text-callout font-emphasis leading-4 text-white">
-          {abbr(side.name)}
+      <span className={cn("relative grid min-w-0 gap-hair py-tight", mirror ? "justify-items-start pl-snug pr-16 text-left sm:pl-inset sm:pr-24" : "justify-items-end pl-16 pr-snug text-right sm:pl-24 sm:pr-inset")}>
+        <span className="label-cap max-w-full truncate text-callout font-emphasis leading-4 text-white">
+          <span className="lg:hidden">{abbr(side.name)}</span><span className="hidden normal-case lg:inline">{side.name}</span>
           {side.score?.overs != null ? <span className="ml-tight text-footnote font-label normal-case text-white/70">{side.score.overs} ov</span> : null}
         </span>
         <span className={cn("relative flex h-7 items-center sm:h-10", mirror ? "justify-start" : "justify-end")}>
