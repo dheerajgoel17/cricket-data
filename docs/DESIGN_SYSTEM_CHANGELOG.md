@@ -15,6 +15,31 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-13 — Match and ground share cards
+- **Path:** `site/cloudflare/card-html.js`, `site/packages/engine/card.js`, `site/packages/engine/card-path.js`
+- **Change:** The match card fills its right half with both sides' crests (the team logo, or the side's initials on a dark tile when there is none), shows a "Live now" or "Result" badge, and its line under the teams reads the kick-off in India time with the zone named ("Thu 29 Oct, 8:00 PM IST"), or the result. Team, ground and series names drop characters that draw as empty boxes. Link previews for a match now read "A v B, Series" with the start, live state or result and the ground. Card version 19 so chat apps fetch the new picture.
+- **Callers:** fixture and ground link previews; the canvas renderer (`api/og.js`) uses the same detail line.
+
+### 2026-12-13 — Labels and units: edge %, bar legend, windows, time zones
+- **Path:** `site/src/lib/format.ts`, `site/src/components/app/mini-bars.tsx`, `site/src/components/app/hot-props.tsx`, `site/src/components/app/tip-card.tsx`
+- **Change:** `edgeText` / `edgeClass` are the one edge format: signed percent ("+46%"), green only when positive, neutral (not red) for no edge; `ScanEdge` track is `w-12` for the % sign. `MiniBars` takes `side`, so colour is the pick's result (an under pick's win is green). New `MiniBarsLegend` (pick won, pick lost, on the line, did not play, line) under every prop and fancy list. Props table windows read "2026 season", "Vs opponent", "Ground", "Last 5", "Last 10" with a tooltip saying what each counts. `zoneAbbr`, `localTimeZ`, `localWhenZ` put the viewer's zone after times (match header, next match, start labels, tip cards, fixture cards' day line, Trends picker). Tips hero says what its figures count; a lay's stake reads "Liability". Price calculator leads with quarter Kelly. Glossary filters have labels.
+- **Callers:** PropLines, FancyLines, Home mixed list, Player page edge, catalogue row demos (now use `ScanEdge` and `MiniBarsLegend`).
+
+### 2026-12-13 — NotFoundState, empty states with a next step
+- **Path:** `site/src/components/app/empty-state.tsx`, `site/src/components/layout/GlobalSearch.tsx`
+- **Change:** New `NotFoundState` (EmptyState with a search icon, a **Search** button that opens the header dialog through `openSearch()`, a **Today's matches** link, and the page title set to its title). `openSearch()` is the one way to open search from content. Catalogue stage "NotFoundState" under Empty & notes.
+- **Callers:** unknown address (`App.tsx`), player, team, ground, competition and match pages. Also: Players page lists players in the next matches before a search; match Preview says "XI not recorded" on a finished match and turns the Press skeleton into "No news yet" after 3 s (request gives up after 10 s); the ground strip hides Weather and Local time when there is no data and labels °C; Trends opens on the next match and says why a list is empty.
+
+### 2026-12-13 — Desktop layouts: FixtureRail grid, DirectoryList columns, MatchScoreboard crest, team rail
+- **Path:** `site/src/components/app/fixture-card.tsx` (`FixtureRail`), `site/src/components/app/page.tsx` (`DirectoryList`), `site/src/components/app/match-scoreboard.tsx`, `site/src/components/app/forms.tsx` (`NativeSelect`), `site/src/pages/Markets.tsx`, `site/src/pages/Tips.tsx`, `site/src/lib/next-fixture.ts`, DesignSystem stages
+- **Change:** `FixtureRail` is a wrapping grid from `lg` (first 8 cards, a shadcn `Button` "Show all N matches"); below `lg` it is the same snap rail. `DirectoryList` lays rows in 2 columns from `lg`, 3 from `xl`. `MatchScoreboard` shows the whole crest (40 / 56 px) inset from the outer edge instead of cropping it, and the full team name from `lg`. `NativeSelect` uses the dark colour scheme. Team and ground pages use `DetailSplit` with the current or next match in a sticky rail and default to that match's format. Tips keeps the last cards while a filter loads. New catalogue stage: DirectoryList.
+- **Callers:** Home, Teams / Venues, Players, Competitions, team and ground pages, fixture header, every filter form with a select, Tips.
+
+### 2026-12-13 — Shell width, header search pill, tab bar clearance
+- **Path:** `site/src/index.css`, `site/src/components/layout/GlobalSearch.tsx`, `site/src/components/layout/Shell.tsx`, `site/src/components/design-system/chrome.tsx`
+- **Change:** `--content-max` becomes `80rem` from `xl` (1440px), centred beside the sidebar; below that it stays `100%`. `SearchField` never wraps: "Search" below 1280px (Tailwind `xl:`), the full hint from 1280px, the ⌘K key from `lg`, text truncates inside the pill. The page bottom padding under the phone and tablet tab bar adds `space-stack` to the dock's height.
+- **Callers:** every page (Shell), the header on Tips, Props, Fancy and Leagues where the search pill sits beside the page's own actions, the design-system chrome stage.
+
 ### 2026-12-12 — Player Share PNG
 - **Path:** `site/cloudflare/card-html.js`, `site/cloudflare/cards.js`, `site/packages/engine/card-form.js`
 - **Change:** Restored the 4:5 player poster on Cloudflare with the shared player history and bookmaker fields. The image has the player header, form and price grid, book lines with logos, and last-innings chart.

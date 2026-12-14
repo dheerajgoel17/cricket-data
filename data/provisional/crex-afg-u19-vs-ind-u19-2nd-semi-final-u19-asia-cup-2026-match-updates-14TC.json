@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-14",
   "date": "2026-11-12",
   "event": "U19 Asia Cup",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QI1",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QI2",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "QHA",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "QHC",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QN9",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "QH9",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QHE",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "36",
       "runs_conceded": "56",
       "sixes": "1",
+      "source_player_id": "D0T",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "8",
       "runs_conceded": "44",
       "sixes": "1",
+      "source_player_id": "QIS",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "8",
       "runs_conceded": "58",
       "sixes": "1",
+      "source_player_id": "QHH",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "QKW",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "P1N",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "3"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "P1L",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "K7G",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "P1P",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "16",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "P1A",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "OHD",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "2"
@@ -358,6 +376,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "E3N",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "1"
@@ -377,6 +396,7 @@
       "runs": "93",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "LUV",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "L1U",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "P1C",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "P1F",
       "stumpings": "0",
       "team": "India U19",
       "wickets": "0"

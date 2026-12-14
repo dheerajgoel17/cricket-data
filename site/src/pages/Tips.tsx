@@ -14,6 +14,7 @@ import { TabTitle } from "@/lib/header-slot";
 import { setTitle } from "@/lib/title";
 import { loadTips, monthChips, monthRange, cumulative } from "@/lib/tips-feed";
 import { RowsSkeleton } from "@/components/app/skeletons";
+import { cn } from "@/lib/utils";
 
 const STATUS_ITEMS: [string, string][] = [
   ["all", "All statuses"],
@@ -62,8 +63,10 @@ export function TipsPage() {
   for (const a of tipsters) seen.current.tipsters.set(a.tipster_key, a);
   if (feed.data?.first) seen.current.first = feed.data.first;
   const chipTipsters = [...seen.current.tipsters.values()];
-  const loading = feed.isLoading || feed.isPlaceholderData;
-  const failed = !loading && (feed.isError || !!feed.data?.error);
+  // a skeleton only before the first answer; a filter change keeps the last cards on screen (dimmed) until the new ones arrive
+  const loading = feed.isLoading && !feed.data;
+  const refreshing = feed.isPlaceholderData;
+  const failed = !loading && !refreshing && (feed.isError || !!feed.data?.error);
   const filtered = !!(tipster || status || period);
   const all = summarize(tipsters);
   const sum = tipster ? summarize(tipsters.filter((a) => a.tipster_key === tipster)) : all;
@@ -101,16 +104,16 @@ export function TipsPage() {
         <EmptyState icon={<LightBulbIcon />} title="Could not load tips"
           action={<Button variant="secondary" size="sm" onClick={() => void feed.refetch()}>Try again</Button>} />
       )}
-      {!loading && !failed && tips.length === 0 && (
+      {!loading && !refreshing && !failed && tips.length === 0 && (
         <EmptyState icon={<LightBulbIcon />} title={filtered ? "No tips match these filters" : "No tips yet"}
           action={filtered ? <Button variant="secondary" size="sm" onClick={clear}>Clear filters</Button> : undefined} />
       )}
       {!loading && !failed && tips.length > 0 ? (
-        <section aria-label="Tips feed" className="flex flex-col gap-stack">
+        <section aria-label="Tips feed" aria-busy={refreshing || undefined} className={cn("flex flex-col gap-stack transition-opacity duration-200", refreshing && "opacity-60")}>
           {days.map(([day, rows]) => (
             <div key={day} className="flex flex-col gap-snug">
               <h2 className="label-cap text-footnote font-emphasis text-muted-foreground">{day}</h2>
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-snug md:grid-cols-2">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-snug md:grid-cols-2 2xl:grid-cols-3">
                 {rows.map((tip) => <TipCard key={tip.id} tip={tip} index={order.get(tip.id)} onOpen={() => track("tips_open", { id: tip.id, tipster: tip.tipster_key })} />)}
               </div>
             </div>

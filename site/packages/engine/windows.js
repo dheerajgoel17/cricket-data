@@ -19,6 +19,24 @@ export function windowRates(entries, line, side = "over", sizes = WINDOWS) {
   return sizes.filter((n) => n === 0 || n <= entries.length).map((n) => windowRate(entries, n, line, side));
 }
 
+/**
+ * Of a player's games against one side (oldest first), the one that is the match starting at `startUtc`, or undefined. A game is dated by the ground's own day and matches start in
+ * its daytime or evening, so that is the start's UTC day; the next one only when the start is late in the UTC day (a ground ahead: Australia, New Zealand) and the one before only
+ * just after UTC midnight (a ground behind: the Americas). Never "a day either way": two sides play on consecutive days, and yesterday's game is not today's result.
+ * @template {{date: string, value?: number | null}} G
+ * @param {G[]} games
+ * @param {string} startUtc
+ * @returns {G | undefined}
+ */
+export function gameOfMatch(games, startUtc) {
+  const start = Date.parse(startUtc);
+  if (!Number.isFinite(start)) return undefined;
+  const day = Math.floor(start / 864e5), hour = new Date(start).getUTCHours();
+  const gap = (g) => Date.parse(String(g.date).slice(0, 10)) / 864e5 - day;
+  const recent = games.slice(-3).reverse();
+  return recent.find((g) => gap(g) === 0) ?? recent.find((g) => (gap(g) === 1 && hour >= 20) || (gap(g) === -1 && hour < 6));
+}
+
 /** Per-fixture result for colouring a bar: "hit", "miss", "push" (exactly on the line) or the reason it has no value. */
 export function barState(e, line, side = "over") {
   if (e.value == null) return e.void ? "void" : e.unknown ? "na" : "dnp";
