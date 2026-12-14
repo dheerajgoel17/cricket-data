@@ -3,7 +3,8 @@ import { track } from "@/lib/analytics";
 import { HOME_PHASES, type HomePhase } from "@/lib/home-phase";
 
 /** Match-state segmented control (In play / Pre-match / Completed) with the count beside each label. */
-export function HomePhaseBar({ value, counts, onChange }: { value: HomePhase; counts: Record<HomePhase, number>; onChange: (p: HomePhase) => void }) {
+/** `counts` is null until the matches have loaded: the tabs then show no number rather than a 0 that is not true yet. */
+export function HomePhaseBar({ value, counts, onChange }: { value: HomePhase; counts: Record<HomePhase, number> | null; onChange: (p: HomePhase) => void }) {
   const pick = (p: string) => {
     if (p === value) return;
     track("home_phase", { phase: p });
@@ -17,7 +18,7 @@ export function HomePhaseBar({ value, counts, onChange }: { value: HomePhase; co
             <TabsTrigger key={id} value={id}>
               <span className="flex items-center gap-hair">
                 {label}
-                <span className="text-caption font-label tabular-nums opacity-70">{counts[id]}</span>
+                {counts ? <span className="text-caption font-label tabular-nums opacity-70">{counts[id]}</span> : null}
               </span>
             </TabsTrigger>
           ))}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { homeSnapshot } from "../scripts/seo.mjs";
+import { SNAPSHOT_MAX_AGE_MS, homeSnapshot } from "../scripts/seo.mjs";
 
 const now = Date.parse("2026-11-22T09:00:00Z");
 const fixture = { id: "2026-11-22-alpha-v-beta", a: "Alpha", b: "Beta", start: "2026-11-22T11:00:00Z", status: "Upcoming", fmt: "T20", venue: "<Ground>" };
@@ -38,6 +38,18 @@ test("the first response includes every current priced live fixture even before 
   const events = [...live, stale, fixture].map((f) => ({ match: `${f.a} vs ${f.b}`, start_utc: f.start, fmt: f.fmt }));
   const html = homeSnapshot([...live, stale, unpriced, fixture], { events }, now);
   assert.equal((html.match(/href="\/fixture\//g) || []).length, 6);
-  assert.match(html, /Score updating/);
+  assert.match(html, /In play/);
+  assert.doesNotMatch(html, /Score updating/);
   assert.doesNotMatch(html, /alpha-v-(old|unpriced|beta)/);
+});
+
+test("the first paint shows no build-time scores and drops itself in the browser once it is old", () => {
+  const live = { ...fixture, start: "2026-11-22T08:00:00Z", status: "Live", cardScores: [{ display: "0/0" }, { display: "187/4" }] };
+  const html = homeSnapshot([live], { events: [{ match: "Alpha vs Beta", start_utc: live.start, fmt: "T20" }] }, now);
+  assert.doesNotMatch(html, /0\/0|187\/4/);
+  assert.match(html, new RegExp(`data-at="${now}"`));
+  assert.match(html, new RegExp(`Date.now\\(\\)-Number\\(s.dataset.at\\)<${SNAPSHOT_MAX_AGE_MS}`));
+  const upcoming = homeSnapshot([fixture], lines, now);
+  assert.match(upcoming, /<time datetime="2026-11-22T11:00:00Z">/);
+  assert.match(upcoming, /toLocaleString/);
 });
