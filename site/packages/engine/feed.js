@@ -26,10 +26,11 @@ export const CARD_BUDGET_MS = 700;
  * `base()` is the source's address (throws when it is not configured); `getJson` / `getText` / `getHtml` fetch a URL (and throw on a bad status); `loadIdentity()` gives the
  * player-identity index (a function, because where the table lives differs by runtime). Returns `snapshot()`: the body of /api/live, cached for ttlMs, one read in flight at a time.
  */
-export function createFeed({ base, feedBase = () => "", getJson, getText, getHtml, loadIdentity, loadInplay = async () => null, now = () => Date.now(), booksUrl = BOOKS_URL, scheduleUrl = SCHEDULE_URL, cardBudgetMs = CARD_BUDGET_MS, ttlMs = LIVE_TTL_MS, readBudget = READ_BUDGET, pool = POOL, pageMs = PAGE_MS, liveWaitMs = LIVE_WAIT_MS, settle = true, shareInflight = true }) {
+export function createFeed({ base, feedBase = () => "", getJson, getText, getHtml, loadIdentity, loadInplay = async () => null, now = () => Date.now(), booksUrl = BOOKS_URL, scheduleUrl = SCHEDULE_URL, cardBudgetMs = CARD_BUDGET_MS, ttlMs = LIVE_TTL_MS, readBudget = READ_BUDGET, maxCards = Infinity, details = true, pool = POOL, pageMs = PAGE_MS, liveWaitMs = LIVE_WAIT_MS, settle = true, shareInflight = true }) {
   let inflight = null;
   const cache = new Map(); // match page URL -> { t, pages }: the last good read of a match (any status)
   const html = new Map(); // match page URL -> { t, live, card }: the pages behind a match whose polled record is read first
+  const tried = new Map(); // match page URL -> when its pages were last asked for, whether or not they came: who is next when `maxCards` leaves some out
   let memo = { t: 0, body: null, books: null };
 
   let discovery;
@@ -83,12 +84,12 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       let timedOut = 0;
       // One match's pages (match + scorecard + match-details for named squad / playing XI). A read that gives nothing leaves the last good read in the cache.
       const readPages = async (m) => {
-        const [live, card, details] = await Promise.all([
+        const [live, card, sheet] = await Promise.all([
           timed(getHtml(m.url)).catch(() => ""),
           timed(getHtml(cardPageUrl(m.url))).catch(() => ""),
-          timed(getHtml(detailsPageUrl(m.url))).catch(() => ""),
+          details ? timed(getHtml(detailsPageUrl(m.url))).catch(() => "") : "",
         ]);
-        return { t: now(), live, card, details };
+        return { t: now(), live, card, details: sheet };
       };
       // getIV4 (squads / form / H2H) is on the match page and on match-details — use either.
       const parseGot = (read, live, card) => ({
@@ -114,6 +115,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         return parseGot(pages, sv ? parseMatchRecord(sv) : parseMatchPage(pages.live), card || parseCardPage(pages.card));
       };
       const loadCard = async (m) => {
+        tried.set(m.url, t0);
         let got = await readLive(m);
         if (!got) {
           const read = await readPages(m);
@@ -128,15 +130,19 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const urls = new Set(rows.map((m) => m.url));
       for (const u of cache.keys()) if (!urls.has(u)) cache.delete(u);
       for (const u of html.keys()) if (!urls.has(u)) html.delete(u);
+      for (const u of tried.keys()) if (!urls.has(u)) tried.delete(u);
       const ageOf = (m) => (cache.has(m.url) ? now() - cache.get(m.url).t : Infinity);
       const wanted = cardFetchList(rows, now());
-      const liveCards = wanted.filter((m) => m.status === "live" && (!unpriced.has(m) || ageOf(m) >= OTHER_LIVE_TTL_MS));
+      const liveDue = wanted.filter((m) => m.status === "live" && (!unpriced.has(m) || ageOf(m) >= OTHER_LIVE_TTL_MS));
       // the rest: a finished match once in ten minutes; an upcoming one within SHEET_AHEAD_MS (named squad / form / H2H) once in two; never-read first, then oldest-read
       // an upcoming match whose two playing XIs are both announced is not read again until it is live: nothing left to wait for (squad -> XI is the one change that mattered)
       const xiKnown = (m) => { const xi = cache.get(m.url)?.pages?.details?.xi; return m.status === "upcoming" && Array.isArray(xi) && xi.length >= 2 && xi.every((s) => s?.players?.length >= 11); };
       const due = wanted.filter((m) => m.status !== "live" && !xiKnown(m) && ageOf(m) >= (m.status === "final" ? FINAL_TTL_MS : UPCOMING_TTL_MS) && (m.status === "final" || Date.parse(m.start) - now() < SHEET_AHEAD_MS))
         .sort((a, b) => (a.status === b.status ? 0 : a.status === "final" ? -1 : 1) || ageOf(b) - ageOf(a));
-      const rest = due.slice(0, Math.max(0, readBudget - liveCards.length));
+      // A runtime that allows only so many requests a run (`maxCards`) takes the live matches in turn, longest unasked first, and keeps two places for the others.
+      const room = maxCards - Math.min(2, due.length);
+      const liveCards = liveDue.length <= room ? liveDue : [...liveDue].sort((a, b) => (tried.get(a.url) || 0) - (tried.get(b.url) || 0)).slice(0, Math.max(0, room));
+      const rest = due.slice(0, Math.max(0, Math.min(readBudget, maxCards) - liveCards.length));
       // Live cards are the score on the rail: the response waits for them, but not past liveWaitMs. A finished or upcoming card is included when it arrives inside the budget.
       for (const m of liveCards.slice(0, POLL_BUDGET)) polls.add(m);
       const doneLive = run(liveCards);
@@ -168,7 +174,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         if (stale.has(m)) pub.stale = true;
         return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching
       });
-      const reads = { live: liveCards.length, polled: fast.size, read: fresh.size, held: wanted.length - liveCards.length - due.length, skipped: due.length - rest.length, timedOut };
+      const reads = { live: liveCards.length, polled: fast.size, read: fresh.size, held: wanted.length - liveDue.length - due.length, skipped: liveDue.length - liveCards.length + due.length - rest.length, timedOut };
       const body = { asOf: new Date().toISOString(), source: "live", delaySec: ttlMs / 1000, linked: idn.size, reads, matches };
       memo = { t: now(), body, books: booksDoc };
       return body;

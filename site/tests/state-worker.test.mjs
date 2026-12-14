@@ -61,3 +61,37 @@ test("an alert problem never stops the state table: a refused claim shows up und
   assert.equal(body.written, 0);
   assert.match(body.alerts.error, /claim failed/);
 }));
+
+// --- a busy day: the plan allows a Worker 50 requests a run ---
+const page = (payload) => `<script id="app-root-state">${JSON.stringify(payload).replace(/"/g, "&q;")}</script>`;
+const busyRows = Array.from({ length: 30 }, (_, i) => ({ team1: `Home ${i}`, team2: `Away ${i}`, t1SName: `H${i}`, t2SName: `A${i}`, t: Date.now() - 36e5, fo: "T20", mf: `M${i}`, link: `/match/m${i}`, s1: "50-1", o1: "6.0", status: 1, winningTeam: -1, w: -1, statusText: "Live" }));
+const busySchedule = page({ "https://src.test/fixture/getFixture": busyRows });
+
+test("with 30 matches live a run stays inside the request limit, still writes the table, and the next run reads the ones left out", async () => {
+  const real = globalThis.fetch, clock = Date.now;
+  let urls = [], skew = 0;
+  Date.now = () => clock() + skew;
+  globalThis.fetch = async (url) => {
+    url = String(url); urls.push(url);
+    if (url.includes("book_lines.json")) return Response.json({ lines: [], fancy: [] });
+    if (url.includes("/rest/v1/match_state")) return Response.json([]);
+    if (url.includes("/rpc/apply_match_state")) return Response.json({ upserted: 30 });
+    if (url === "https://src.test/" || url.endsWith("/schedule")) return new Response(busySchedule);
+    const id = /\/match\/m(\d+)/.exec(url)?.[1];
+    return new Response(id ? page({ "https://src.test/v3/getSV3": { team1_f_n: `Home ${id}`, team2_f_n: `Away ${id}`, status: 1, score1: "60-1", over1: "7.0" } }) : "");
+  };
+  try {
+    const asked = new Set();
+    for (let round = 0; round < 2; round++) {
+      urls = [];
+      const body = await (await worker.fetch(new Request("https://worker.test/?alerts=off", { headers: { "x-state-key": "tok" } }), env)).json();
+      assert.equal(body.ok, true);
+      assert.equal(body.listed, 30, "every live match is still listed");
+      assert.ok(urls.length <= 40, `${urls.length} requests leaves room inside 50 for the alerts`);
+      assert.ok(urls.some((u) => u.includes("/rpc/apply_match_state")), "the table is written");
+      for (const u of urls) { const m = /\/match\/m(\d+)$/.exec(u); if (m) asked.add(m[1]); }
+      skew += 60_000; // the next minute's run
+    }
+    assert.equal(asked.size, 30, "two runs cover all 30");
+  } finally { globalThis.fetch = real; Date.now = clock; }
+});
