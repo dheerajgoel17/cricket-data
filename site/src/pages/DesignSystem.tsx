@@ -22,7 +22,7 @@ import { BroadcasterBadge } from "@/components/app/broadcaster-badge";
 import { FormChips } from "@/components/app/recent-form";
 import { BookTable } from "@/components/app/book-table";
 import { ActiveChip, Chip } from "@/components/app/chip";
-import { EmptyState } from "@/components/app/empty-state";
+import { EmptyState, NotFoundState } from "@/components/app/empty-state";
 import { FancyFilters } from "@/components/app/fancy-filters";
 import { Field, LiveForm, NativeSelect } from "@/components/app/forms";
 import { HeroWash, sideAccent } from "@/components/app/hero-wash";
@@ -168,6 +168,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
   ],
   feedback: [
     { id: slugify("EmptyState"), label: "EmptyState" },
+    { id: slugify("NotFoundState"), label: "NotFoundState" },
     { id: slugify("Loading skeleton"), label: "Skeleton" },
     { id: slugify("Unknown / error"), label: "Error" },
     { id: slugify("Note"), label: "Note" },
@@ -591,6 +592,9 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame title="Unknown / error" description="Same EmptyState job with a retry action.">
           <EmptyState compact title="Couldn’t load props" body="Check the connection and try again." action={<Button type="button" variant="secondary" size="sm">Retry</Button>} />
+        </PreviewFrame>
+        <PreviewFrame title="NotFoundState" description="Unknown player, team, ground, competition, match or address: EmptyState with Search (opens the header dialog) and Today's matches, and the page title set to the title. One pattern on every route." source="components/app/empty-state.tsx">
+          <NotFoundState pageTitle={false} title="Player not found" body="We can't find this player in the stats. Search by name, or see today's matches." />
         </PreviewFrame>
         <PreviewFrame title="Note" description="How numbers are worked out — not warnings." source="components/app/note.tsx">
           <Note title="Reading tip" items={["Fair price is 1 ÷ historical hit rate.", "Void and DNP rules stay intact across formats."]} />
