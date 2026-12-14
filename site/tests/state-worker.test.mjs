@@ -95,3 +95,18 @@ test("with 30 matches live a run stays inside the request limit, still writes th
     assert.equal(asked.size, 30, "two runs cover all 30");
   } finally { globalThis.fetch = real; Date.now = clock; }
 });
+
+test("with the site's shared snapshot bound, the writer reads that and asks the source nothing; if it cannot answer, it collects itself", () => withFakeNetwork(async (urls) => {
+  const off = () => new Request("https://worker.test/?alerts=off", { headers: { "x-state-key": "tok" } });
+  const match = { id: "M1", status: "live", fmt: "T20", start: new Date(Date.now() - 36e5).toISOString(), teams: [{ name: "Home", display: "60/1 (7.0 ov)" }, { name: "Away" }] };
+  const bound = (answer) => ({ ...env, SNAPSHOTS: { getByName: () => ({ fetch: async () => answer() }) } });
+  const shared = await (await worker.fetch(off(), bound(() => Response.json({ matches: [match] })))).json();
+  assert.deepEqual([shared.from, shared.listed], ["site", 1]);
+  assert.ok(urls.every((u) => u.startsWith("https://db.test/")), "only the database is called");
+  for (const answer of [() => new Response("no", { status: 502 }), () => Response.json({ v: 1, iv: "x", ct: "y" }), () => { throw new Error("gone"); }]) {
+    urls.length = 0; resetFeeds();
+    const own = await (await worker.fetch(off(), bound(answer))).json();
+    assert.equal(own.from, "source");
+    assert.ok(urls.some((u) => u.startsWith("https://src.test/")));
+  }
+}));
