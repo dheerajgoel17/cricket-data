@@ -1,22 +1,4 @@
 {
-  "held": [
-    {
-      "first_held_at": "2026-12-14T16:23:22.188604+00:00",
-      "id": "x:2132502816740778010",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-14T15:47:46Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2132502816740778010"
-      },
-      "last_try_at": "2026-12-14T16:31:45.485078+00:00",
-      "public": false,
-      "sealed": "WWQOTUFdeYjhsT0D4KV3DHoB4GbdOX/bNx4jL/lLGFChkJ6DCl3Dw9BfXzlUCX2JUIO9846I00aTaHLor9wEZrCHHCAiw3hMLG9E9Ty69BAxXvxCxsISjjt+OryVM0caKd6Maffzp3Olak3KkSxKco76moSxTqrwUEfo4U4c3uOuBdjI4Lefgna0XanloBQM8eKSl3x7Dq00IvR1sU9kZYO63VCPow/MnYEY1Q1KzNp8",
-      "tipster_key": "tc_edge",
-      "tries": 3,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "tg": {
     "-1002046338074": 4282,
     "-1004459104170": 648,
