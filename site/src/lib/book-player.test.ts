@@ -31,4 +31,15 @@ describe("resolveBookPlayer", () => {
   it("is null when no name clears the resolver's bar", () => {
     expect(resolveBookPlayer("Nobody Atall", ["South Africa", "Bangladesh"], rz, { P }, teamIdx)).toBeNull();
   });
+
+  it("never links a man in a women's match, though the caller's team lookup finds the men's side of that name", () => {
+    // 0 = Moeen Ali (the better name hit for "M Ali"), 1 = Muneeba Ali; the men's Pakistan comes first in the team list
+    const store = { P: { id: ["moeen", "muneeba"], nm: ["Moeen Ali", "Muneeba Ali"], tm: [2, 1], g: [0, 1] }, teams: [{ n: "Pakistan", g: 0 }, { n: "Pakistan", g: 1 }, { n: "England", g: 0 }] };
+    const byName = (t: string) => store.teams.findIndex((x) => x.n === t.replace(/ Women$/, ""));
+    const hits = { players: (_: string, opts: Record<string, unknown> = {}) => [0, 1].map((idx) => ({ idx, score: (idx ? 11 : 13) + (opts.team === store.P.tm[idx] ? 3 : 0) })) };
+    expect(resolveBookPlayer("M Ali", ["West Indies Women", "Pakistan Women"], hits, store, byName)).toMatchObject({ pid: "muneeba", team: "Pakistan Women" });
+    expect(resolveBookPlayer("M Ali", ["England", "Pakistan"], hits, store, byName)).toMatchObject({ pid: "moeen" });
+    const menOnly = { players: () => [{ idx: 0, score: 13 }] };
+    expect(resolveBookPlayer("M Ali", ["West Indies Women", "Pakistan Women"], menOnly, store, byName)).toBeNull();
+  });
 });
