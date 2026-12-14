@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-15 03:00 IST
+# Cricket value bets - 2026-12-15 04:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 30 prices
-- **smarkets**: ok, 498 prices
-- **feedl**: ok, 683 prices, 16 events
+- **moviodds_bet365**: ok, 34 prices
+- **smarkets**: ok, 463 prices
+- **feedl**: ok, 663 prices, 15 events
 - **feedk**: ok, 398 prices, 9 events
-- **feedg**: ok, 56 prices, 7 events
-- **feede**: ok, 732 prices, 17 events
-- **feedf**: ok, 282 prices, 10 events
-- **feedj**: ok, 618 prices, 10 events
-- **feedh**: ok, 1743 prices, 58 events
-- **feedi**: ok, 2302 prices, 38 events
+- **feedg**: ok, 48 prices, 7 events
+- **feedf**: ok, 254 prices, 10 events
+- **feede**: ok, 712 prices, 17 events
+- **feedj**: ok, 590 prices, 9 events
+- **feedh**: ok, 1672 prices, 56 events
+- **feedi**: ok, 2290 prices, 37 events
 
-Matches starting in next 168h: **29**, markets priced: **432**, value bets: **15** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **27**, markets priced: **443**, value bets: **15** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -51,6 +51,6 @@ Matches starting in next 168h: **29**, markets priced: **432**, value bets: **15
 - **India vs Sri Lanka / G9182 batter_fours / Virat Kohli under 4.5** - why: Model 63% vs market 49% for under 4.5 fours; form 4.8 fours/inn recency-weighted ODI (n_eff 27.8; last 5: 14, 0, 0, 1, 13), bats in 96% of games played; at M.Chinnaswamy Stadium, Bangalore: 3 inns avg 5.3; vs Sri Lanka: 16 inns avg 6.2. Notes: 1 market source(s) for fair price; model 0.633 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 - **India vs Sri Lanka / G9182 batter_fours / Shubman Gill under 5.5** - why: Model 63% vs market 49% for under 5.5 fours; form 6.7 fours/inn recency-weighted ODI (n_eff 25.5; last 5: 0, 0, 5, 0, 26), bats in 95% of games played; at M.Chinnaswamy Stadium, Bangalore: 1 inns avg 3.0; vs Sri Lanka: 10 inns avg 5.4. Notes: 1 market source(s) for fair price; model 0.629 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 
-Unmatched team names (add to mappings/teams.csv): Melbourne Pirates (male), Melbourne Wolves (male), NSW Breakers (female), New South Wales (W) (female), New South Wales Breakers (W) (female), New South Wales Breakers (Wom) (female), New South Wales Breakers (Women) (female), New South Wales Breakers (female), New South Wales Breakers W (female), Peshawar Blues (male), Sialkot Blues (male), South Australian (Women) (female), South Australian Scorpions (W) (female), Victorian Royals (male), Westside Falcons (male)
+Unmatched team names (add to mappings/teams.csv): Melbourne Pirates (male), Melbourne Wolves (male), New South Wales (W) (female), New South Wales Breakers (W) (female), New South Wales Breakers (female), New South Wales Breakers W (female), Peshawar Blues (male), Sialkot Blues (male), South Australian (Women) (female), South Australian Scorpions (W) (female), Victorian Royals (male), Westside Falcons (male)
 
-Runtime 247.2s. Snapshot: `odds_20261214T213042Z.jsonl.gz`
+Runtime 191.4s. Snapshot: `odds_20261214T223036Z.jsonl.gz`
