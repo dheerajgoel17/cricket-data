@@ -399,3 +399,19 @@ test("a first-class match whose id our schedule has stale is read from the page 
   assert.equal(fc?.teams[0].runs, 379, "the score comes from the newer page");
   assert.ok(asked.some((u) => u.includes("-NEW1")) && !asked.some((u) => u.includes("-OLD1")), "the old page is not asked");
 });
+
+test("a live match's details page is read once in two minutes, its score pages every round", async () => {
+  const { mk, calls, advance } = busyDay({ live: 3, upcoming: 0, final: 0 });
+  const feed = mk({ liveWaitMs: Infinity });
+  const count = async () => {
+    calls.length = 0;
+    await feed.snapshot();
+    const of = calls.filter((u) => /m0(\D|$)/.test(u));
+    return [of.length, of.filter((u) => /details/.test(u)).length];
+  };
+  assert.deepEqual(await count(), [3, 1]);
+  advance(20_000);
+  assert.deepEqual(await count(), [2, 0]);
+  advance(110_000);
+  assert.deepEqual(await count(), [3, 1]);
+});

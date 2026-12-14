@@ -4,5 +4,7 @@
   "compatibility_date": "2026-10-30",
   "workers_dev": true,
   "triggers": { "crons": ["* * * * *"] },
+  // the site Worker's shared live snapshot: the writer reads it instead of reading the source a second time
+  "durable_objects": { "bindings": [{ "name": "SNAPSHOTS", "class_name": "Snapshots", "script_name": "cricket-props-fallback" }] },
   "observability": { "enabled": true }
 }

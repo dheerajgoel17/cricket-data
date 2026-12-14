@@ -173,3 +173,18 @@ def test_a_row_with_no_venue_gets_the_held_one_else_its_match_page_and_a_failing
     assert cs.fill_venues(rows, [{"match_id": "held", "venue": "Kept Oval"}], f, cap=5) == 2
     assert [r["venue"] for r in rows] == ["Kept Oval", "Sharjah Cricket Stadium, Sharjah", "", "Here"]
     assert f.got == ["https://example.test/m/page", "https://example.test/m/bad"]  # the held one and the one with a venue are not fetched
+
+
+def test_a_game_whose_series_says_its_length_is_not_carried_past_it(tmp_path):
+    """A four-day game the page stopped listing, with no result line, stayed Live for six days; it is let go the day after its fourth."""
+    from cricket_data.cli import _merge_fixtures
+
+    head = "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+    row = "2026-12-09T08:00Z,{id},{series},FC,male,{a},B,Ground,Live,/x,\n"
+    path = tmp_path / "upcoming.csv"
+    path.write_text(head + row.format(id="four", series="CSA 4-Day Series Division 1", a="A") + row.format(id="open", series="Trophy final", a="C"), encoding="utf-8")
+    fresh = [{"start_utc": "2026-12-15T03:00Z", "match_id": "new", "team_a": "D", "team_b": "E", "series": "S", "format": "T20", "gender": "male", "status": "Upcoming"}]
+    on_day_five = {r["match_id"] for r in _merge_fixtures(fresh, path, datetime(2026, 12, 13, 12, 0))}
+    on_day_six = {r["match_id"] for r in _merge_fixtures(fresh, path, datetime(2026, 12, 14, 12, 0))}
+    assert {"four", "open"} <= on_day_five
+    assert "four" not in on_day_six and "open" in on_day_six
