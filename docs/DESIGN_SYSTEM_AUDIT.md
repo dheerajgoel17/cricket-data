@@ -28,6 +28,6 @@ Reference for this pass: structural consistency (centralized tokens, predictable
 | Token lint coverage | **Was partial → closed** | Four product modules used named roles but were off GOVERNED; now enrolled |
 | App micro-gaps (2 px) | **Intentional** | Icon+label tight pairs; not competing with `space.hair` (4) / `space.tight` (6) |
 | Condensed figure sizes | **Intentional** | Scoreboard `fontSize` overrides on native twin web `font-condensed text-metric` / `text-title` |
-| Content max width (narrow column) | **Wide screens only** | Full width up to 1440 px; from `xl` the shell caps at `80rem` and centres (not a 536 px editorial column) |
+| Content max width (narrow column) | **Missing by design** | Product is full-bleed stats (`content-max: 100%`), not a 536 px editorial column |
 
 **Inconsistencies found:** governance enrollment lag only (no arbitrary spacing/type regressions in ungoverned product files). No visual redesign required.
