@@ -944,3 +944,39 @@ def test_completed_fixture_uses_explicit_base_id_only(tmp_path):
     assert "archivedFinal" not in after[1]
     links.write_text(links.read_text() + "rematch,10\n")
     assert B._verified_base_finals(tmp_path, z) == {}
+
+
+def test_a_washed_out_match_keeps_its_innings_after_the_official_record_arrives(tmp_path):
+    """One innings, no result, no hand link: the reconcile log's checked link is enough, and the elevens come with it."""
+    import json
+    import zipfile
+
+    (tmp_path / "fixtures").mkdir()
+    (tmp_path / "fixtures" / "upcoming.csv").write_text(
+        "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+        "2026-12-12T16:00Z,washed,S,T20,male,Alpha,Beta,Venue City,Completed,,No Result\n"
+    )
+    (tmp_path / "reconcile_log.csv").write_text(
+        "checked_on,provisional_id,canonical_id,date,status,winner_ok,players_compared,player_mismatches,action\n"
+        "2026-12-13,crex-washed,10,2026-12-12,provisional,true,4,0,landed_deleted\n"
+        "2026-12-13,crex-doubtful,11,2026-12-12,provisional,true,4,3,landed_deleted\n"
+    )
+    overs = [{"over": n, "deliveries": [{"batter": "A", "non_striker": "Other", "bowler": "B", "runs": {"total": 1, "batter": 1}} for _ in range(6)]} for n in range(20)]
+    xi = {"Alpha": [f"A{i}" for i in range(11)], "Beta": [f"B{i}" for i in range(11)]}
+    doc = {"info": {"match_type": "T20", "gender": "male", "dates": ["2026-12-12"], "teams": ["Alpha", "Beta"], "venue": "Venue", "overs": 20,
+                    "outcome": {"result": "no result"}, "players": xi, "registry": {"people": {"A": "a1", "B": "b1", "Other": "o1"}}},
+           "innings": [{"team": "Alpha", "overs": overs}]}
+    z = tmp_path / "base.zip"
+    with zipfile.ZipFile(z, "w") as archive:
+        for name in ("10.json", "11.json"):
+            archive.writestr(name, json.dumps(doc))
+
+    assert set(B._verified_base_finals(tmp_path, z)) == {"washed"}  # figures that disagree are never linked
+    card = B.build_fixtures(tmp_path, None, {}, base_zip=z)[0]["archivedFinal"]
+    assert card["summary"] == "No Result"
+    assert [(t["name"], t["display"]) for t in card["teams"]] == [("Alpha", "120/0")]
+    assert [s["team"] for s in card["squads"]] == ["Alpha", "Beta"] and len(card["squads"][1]["players"]) == 11
+    assert all(not i["xi"] for i in card["card"])
+    row = {"match_id": "washed", "start_utc": "2026-12-12T16:00Z", "format": "T20", "gender": "male", "status": "Completed",
+           "team_a": "Alpha", "team_b": "Beta", "venue": "Venue City", "result": "Alpha won by 5 runs"}
+    assert B._completed_base_card(row, B._verified_base_finals(tmp_path, z)["washed"]) is None  # a winner the record does not have
