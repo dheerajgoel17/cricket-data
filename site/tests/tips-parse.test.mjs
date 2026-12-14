@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cashoutOdds, classifyTipIntent, isPositionUpdate, parseOddsWords, parseTipText, profitShift, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, classifyTipIntent, exitSelection, isPositionUpdate, parseOddsWords, parseTipText, profitShift, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
 
 test("prop over with stat and odds", () => {
   const p = parseTipText("Virat Kohli Over 24.5 runs @ 1.85");
@@ -347,4 +347,13 @@ test("loss-removal reply is not a normal cashout", async () => {
   assert.equal(cashoutOdds(text), null);
   assert.equal(lossRemoval("Loss removed if Harbor Hawks 1.65"), null);
   assert.equal(lossRemoval("Loss removed Harbor Hawks 1.65 or 1.70"), null);
+});
+
+test("an exit names its side before or after the price", () => {
+  assert.equal(cashoutOdds("Green out Adkr 1.07"), 1.07);
+  assert.equal(cashoutOdds("Green out Adkr 1.07 or 1.05"), null);
+  assert.equal(exitSelection("Green out Adkr 1.07"), "Adkr");
+  assert.equal(exitSelection("GREENING UP AT 1.28 ANDHRA✅️✅️"), "ANDHRA");
+  assert.equal(exitSelection("Exited at 1.37 SA A"), "SA A");
+  assert.equal(exitSelection("Green out at 1.5"), null);
 });

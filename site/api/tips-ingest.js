@@ -2,7 +2,7 @@
 // Authorization: Bearer <TIPS_INGEST_TOKEN>. Off (503) until the token is set. Service role writes to tipsters + tips.
 // Batches tipster + tip upserts (one request each) so Cloudflare Worker subrequest limits are not blown on backfills.
 import { timingSafeEqual } from "node:crypto";
-import { cashoutOdds, extractOdds, isExitAdvice, isPositionUpdate, isUnpricedExit, lossRemoval, parseTipText, profitShift } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, exitSelection, extractOdds, isExitAdvice, isPositionUpdate, isUnpricedExit, lossRemoval, parseTipText, profitShift } from "@cricket/engine/tips-parse.js";
 import { normalizeIngestTip } from "@cricket/engine/tips.js";
 
 const UA = "cricket-props-hub-tips-ingest/0.1 (server)";
@@ -68,6 +68,12 @@ async function quotedParent(db, update) {
   return rows[0]?.id || "";
 }
 
+/** What a trade risks: a lay's liability where it is stored (a later stake fix can leave units behind), else its units. */
+export function layLiability(parent) {
+  const liability = Number(parent?.liability_u);
+  return parent?.action === "lay" && Number.isFinite(liability) && liability > 0 ? liability : parent.units;
+}
+
 /** A graph quote is an estimate, not a fill. Never read a post-exit or wrong-side price. */
 export function estimateExit(parent, at, rows) {
   if (!["match_draw", "match_winner"].includes(parent.market) || !["lay", "back"].includes(parent.action)
@@ -88,7 +94,7 @@ export function estimateExit(parent, at, rows) {
     const bid = Number(lanes[0].back), ask = Number(lanes[0].lay);
     if (!Number.isFinite(bid) || !Number.isFinite(ask) || !(bid > 1 && ask >= bid)) continue;
     const odds = parent.action === "lay" ? bid : ask;
-    const pnl = parent.action === "lay" ? parent.units / (parent.odds - 1) * (1 - parent.odds / odds)
+    const pnl = parent.action === "lay" ? layLiability(parent) / (parent.odds - 1) * (1 - parent.odds / odds)
       : parent.units * (parent.odds / odds - 1);
     offers.push({ odds, pnl_u: Math.round(pnl * 10000) / 10000, at: r.at, time });
   }
@@ -190,18 +196,20 @@ async function closeTip(db, update) {
       || !Number.isFinite(parent.units) || parent.units <= 0 || parent.odds < 1.01
       || extractOdds(parent.text || "") !== parent.odds) return false;
   const firstLine = update.text.split("\n")[0];
-  const selection = /(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)(?=[^\w .'-]|$)/i.exec(firstLine);
+  const side = exitSelection(update.text);
+  const selection = side ? [side, side] : null;
   const fold = (name) => String(name || "").toLowerCase().replace(/^the\s+/, "").replace(/\s+(?:boys|lads|guys|team|side)$/, "").replace(/[^a-z0-9]/g, "");
   const outcomeMarket = ["match_winner", "match_draw"].includes(parent.market);
   const entrySelection = parent.market === "match_draw" ? "draw" : parent.team;
   const otherSelection = outcomeMarket && selection && fold(selection[1]) !== fold(entrySelection) && fold(selection[1]) !== fold(update.same_quote);
   const opponent = parent.market === "match_winner" && otherSelection && fold(selection[1]) === fold(update.opponent_quote);
   const ratio = parent.odds / odds;
+  const size = layLiability(parent);
   // Lay the opponent to close an original lay, or back the opponent to close an original back.
   // These balance the two outcomes of the fixture that the poller verified.
   const value = parent.action === "lay"
-    ? (opponent ? parent.units * (ratio / (parent.odds - 1) - 1) : (parent.units / (parent.odds - 1)) * (1 - ratio))
-    : (opponent ? parent.units * (parent.odds - 1 - ratio) : parent.units * (ratio - 1));
+    ? (opponent ? size * (ratio / (parent.odds - 1) - 1) : (size / (parent.odds - 1)) * (1 - ratio))
+    : (opponent ? size * (parent.odds - 1 - ratio) : size * (ratio - 1));
   const pnl_u = Math.round(value * 10000) / 10000;
   const description = firstLine.split(/\d+\.\d+/)[0];
   const inconsistent = (/\bgreen(?:ed|ing)?\b/i.test(description) && pnl_u < 0) ||

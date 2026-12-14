@@ -256,7 +256,9 @@ def test_verb_first_match_lays_and_hedge_captions():
     )
     assert (again["action"], again["odds"], again["units"]) == ("lay", 1.38, 2)
     assert is_position_update("Green out Stars 1.28")
-    assert cashout_odds("Green out Stars 1.28") is None
+    # The side is named before its price: the exit is priced, and closes the trade only when that side is the trade's opponent.
+    assert cashout_odds("Green out Stars 1.28") == 1.28
+    assert cashout_odds("Green out Stars 1.28 or 1.25") is None
     assert not is_position_update("Will look to green @ 1.35")
     assert cashout_odds("Will look to green @ 1.35") is None
     assert is_position_update("All liability off at 1.28")
@@ -462,3 +464,13 @@ def test_a_match_wickets_line_and_a_players_to_score_line_are_read():
 def test_a_post_that_opens_on_a_result_repeats_the_pick_and_is_not_a_new_one():
     assert parse_tip_text("Done in 18 overs✅️ Thank You Boys🧡\nMUMBAI 200 YES HALF STAKE\n#SMAT")["intent"] == "result_update"
     assert parse_tip_text("SA 10 Over Runs 61 Yes ✅️ Available at https://FairWin247.pro")["intent"] == "tip"
+
+
+def test_exit_selection_reads_the_side_either_side_of_the_price():
+    from value_bets.tips_parse import exit_selection
+
+    assert exit_selection("GREENING UP AT 1.28 ANDHRA✅️✅️\n\nThank You Boys!!") == "ANDHRA"
+    assert exit_selection("Green out Adkr 1.07") == "Adkr"
+    assert exit_selection("Exited at 1.37 SA A") == "SA A"
+    assert exit_selection("Green out at 1.5") is None
+    assert exit_selection("Laying Dubai 1.75 with 5 points") is None

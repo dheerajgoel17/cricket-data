@@ -148,7 +148,7 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
                          and re.fullmatch(r"tg:[^:]+:\d+", update["id"])
                          and parent_id.rsplit(":", 1)[0].lower() == update["id"].rsplit(":", 1)[0].lower()):
             continue
-        selection = re.search(r"(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)", update["text"].split("\n")[0], re.I)
+        selection = tips_parse.exit_selection(update["text"])
         if not (parent_id and (loss or (selection and tips_parse.cashout_odds(update["text"]) is not None))):
             continue
         parent = entries.get(parent_id)
@@ -162,8 +162,7 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
             except (OSError, ValueError):
                 continue
         if parent and parent.get("market") == "match_winner" and parent["tipster_key"] == update["tipster_key"]:
-            candidates.append((update, parent, loss[0] if loss else re.sub(
-                r"\s+(?:boys|lads|guys|team|side)$", "", selection[1].strip(), flags=re.I), bool(loss)))
+            candidates.append((update, parent, loss[0] if loss else selection, bool(loss)))
     if not candidates:
         return
     store = Store(ROOT / "data")
@@ -295,6 +294,11 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
+    if not kwargs.get("parent_id") and tips_parse.cashout_odds(text) is not None and tips_parse.exit_selection(text):
+        # "Green out Adkr 1.07" posted without replying to the trade: it closes the tipster's one recent match trade, if there is one.
+        key = str(tipster.get("tipster_key") or tipster.get("key") or "")
+        if parent := _unreplied_exit_parent(key, str(kwargs.get("posted_at") or ""), ext_id):
+            kwargs = {**kwargs, "parent_id": parent}
     if tips_parse.loss_removal(text):
         # Keep only a native reply; do not ask the pick model to reinterpret these words.
         return _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs) if kwargs.get("parent_id") else []
@@ -453,6 +457,43 @@ def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[
                 else:
                     waiting.append(hold)
     return released, waiting, dropped
+
+
+EXIT_LINK_HOURS = 12
+
+
+def _unreplied_exit_parent(tipster_key: str, posted_at: str, ext_id: str) -> str:
+    """The trade an exit posted without a reply closes: the tipster's only match-winner or draw trade in the hours before it.
+    Two or more such trades, or none, leave the exit unlinked; ingest then checks that the named side is the trade's opponent."""
+    from .tips_settle import _req, _sb
+
+    creds = _sb()
+    try:
+        at = datetime.fromisoformat(posted_at.replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    if not creds or not tipster_key:
+        return ""
+    base, key = creds
+    source = ext_id.split(":", 1)[0]
+    query = urllib.parse.urlencode([
+        ("select", "id,posted_at,status"), ("tipster_key", f"eq.{tipster_key}"), ("parent_id", "is.null"),
+        ("market", "in.(match_winner,match_draw)"), ("status", "neq.void"), ("id", f"like.{source}:*"),
+        ("posted_at", f"gte.{(at - timedelta(hours=EXIT_LINK_HOURS)).isoformat()}"), ("posted_at", f"lt.{at.isoformat()}"),
+        ("order", "posted_at.desc"), ("limit", "3"),
+    ])
+    try:
+        code, body = _req("GET", f"{base}/rest/v1/tips?{query}", key)
+        rows = json.loads(body) if code < 400 else []
+    except (OSError, ValueError):
+        return ""
+    if len(rows) != 1:
+        return ""
+    parent = str(rows[0].get("id") or "")
+    # A Telegram exit closes only a trade from the same channel (ingest checks this too).
+    if source == "tg" and parent.rsplit(":", 1)[0] != ext_id.rsplit(":", 1)[0]:
+        return ""
+    return parent
 
 
 def _recent_context(tipster_key: str) -> tuple[list[str], list[dict]]:

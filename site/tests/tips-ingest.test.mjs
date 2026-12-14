@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { keyOk, ingestTips, estimateExit } from "../api/tips-ingest.js";
+import { keyOk, ingestTips, estimateExit, layLiability } from "../api/tips-ingest.js";
 
 test("keyOk is length-safe", () => {
   assert.equal(keyOk("abc", "abc"), true);
@@ -373,4 +373,10 @@ test("loss removal retains one same-channel evidence row and never runs full cas
   } finally {
     global.fetch = original;
   }
+});
+
+test("a lay's exit is sized by its stored liability, not a stale units value", () => {
+  assert.equal(layLiability({ action: "lay", units: 1, liability_u: 0.8 }), 0.8);
+  assert.equal(layLiability({ action: "lay", units: 0.88, liability_u: null }), 0.88);
+  assert.equal(layLiability({ action: "back", units: 2, liability_u: null }), 2);
 });

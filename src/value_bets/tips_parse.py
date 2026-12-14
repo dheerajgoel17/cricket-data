@@ -226,7 +226,30 @@ def cashout_odds(text: str) -> float | None:
     price = re.match(r"^(\d+\.\d+)\b", quote)
     if price and not re.match(r"\s*(?:(?:or|to)\b|[-–/])", quote[price.end():], re.I):
         return _extract_odds(f"@ {price[1]}")
+    named = _NAMED_EXIT.match(quote.split("\n", 1)[0])
+    if named and not re.match(r"\s*(?:(?:or|to)\b|[-–/])", quote.split("\n", 1)[0][named.end():], re.I):
+        return _extract_odds(f"@ {named['odds']}")
     return parse_odds_words(quote) if re.match(r"^(?:[a-z]+|\d+)\s+point\s+", quote, re.I) else None
+
+
+# "Green out Adkr 1.07": the side named before its price, on the exit's own line.
+_NAMED_EXIT = re.compile(
+    r"^(?:on\s+)?(?P<team>(?!(?:at|odds|now|or|to|and|here|it|this|now)\b)[A-Za-z][A-Za-z.'&-]*(?:\s+[A-Za-z][A-Za-z.'&-]*){0,3}?)"
+    r"\s+(?:at\s*|@\s*)?(?P<odds>\d+\.\d+)\b", re.I)
+
+
+def exit_selection(text: str) -> str | None:
+    """The side an exit was taken on: "green up at 1.28 ANDHRA" or "Green out Adkr 1.07"."""
+    first = _tip_caption(text).split("\n", 1)[0]
+    after = re.search(r"(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)", first, re.I)
+    if after:
+        return re.sub(r"\s+(?:boys|lads|guys|team|side)$", "", after[1].strip(), flags=re.I)
+    update = _CASHOUT.search(first)
+    if not update:
+        return None
+    quote = re.sub(r"^\s*(?:now\s+)?", "", first[update.end():], count=1, flags=re.I)
+    named = _NAMED_EXIT.match(quote)
+    return named["team"].strip() if named else None
 
 
 _RECAP = re.compile(

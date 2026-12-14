@@ -478,3 +478,28 @@ def test_a_post_younger_than_a_minute_waits_for_the_next_run_and_the_cursor_stay
     tips, state = tips_poll.collect([{"tipster_key": "x_t", "name": "T", "x_handle": "t"}], {"tg": {}, "x": {}}, avatars=False)
     assert [t["id"] for t in tips] == ["x:5"]
     assert state["x"]["t"] == 5
+
+
+def test_an_unreplied_green_out_closes_the_only_recent_match_trade(monkeypatch):
+    import json as _json
+
+    from value_bets import tips_poll, tips_settle
+
+    seen = {}
+
+    def fake_req(method, url, key, data=None):
+        seen["url"] = url
+        return 200, _json.dumps(seen.get("rows", []))
+
+    monkeypatch.setattr(tips_settle, "_sb", lambda: ("https://db.example", "k"))
+    monkeypatch.setattr(tips_settle, "_req", fake_req)
+    at = "2026-12-14T17:30:23+00:00"
+    seen["rows"] = [{"id": "tg:-100204:4281", "posted_at": "2026-12-14T15:57:09+00:00", "status": "won"}]
+    assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == "tg:-100204:4281"
+    assert "market=in.%28match_winner%2Cmatch_draw%29" in seen["url"]
+    seen["rows"].append({"id": "tg:-100204:4279", "posted_at": "2026-12-14T15:00:00+00:00", "status": "open"})
+    assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == ""  # two trades: which one is unclear
+    seen["rows"] = [{"id": "tg:-999:12", "posted_at": "2026-12-14T15:57:09+00:00", "status": "open"}]
+    assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == ""  # another channel
+    seen["rows"] = []
+    assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == ""
