@@ -114,6 +114,24 @@ def test_settle_skips_when_no_archive_result(tmp_path, monkeypatch):
     assert out["settled"] == 0 and out["left_open"] == 1 and not patches
 
 
+def test_an_unplaced_player_stays_open_even_when_the_match_has_results(tmp_path, monkeypatch):
+    (tmp_path / "archive" / "2026-11").mkdir(parents=True)
+    (tmp_path / "archive" / "2026-11" / "x.json").write_text(json.dumps({
+        "match": "Alpha vs Beta", "start_utc": "2026-11-01T10:00:00Z", "lines": [], "results": [{"pid": "p9", "stat": "runs", "value": 40}],
+    }))
+    monkeypatch.setenv("SUPABASE_URL", "https://db.example.invalid")
+    monkeypatch.setenv("SUPABASE_SERVICE_KEY", "sb_secret_test")
+    monkeypatch.setattr(ledger, "_list_open", lambda *a: [{
+        "bet_key": "k", "kind": "model", "match": "Alpha vs Beta", "start_utc": "2026-11-01T10:00:00Z",
+        "market_type": "batter_runs", "selection": "Nobody Known over 24.5", "player_id": None, "stat": "runs", "inn": 0, "line": 24.5,
+        "side": "over", "best_odds": 2.0, "status": "open",
+    }])
+    patches = []
+    monkeypatch.setattr(ledger, "_patch_settled", lambda *a, **k: patches.append(a))
+    out = ledger.settle(tmp_path / "archive")
+    assert out["settled"] == 0 and out["left_open"] == 1 and out["void"] == 0 and not patches
+
+
 def test_upsert_noop_without_secrets(monkeypatch):
     monkeypatch.delenv("SUPABASE_URL", raising=False)
     monkeypatch.delenv("SUPABASE_SERVICE_KEY", raising=False)

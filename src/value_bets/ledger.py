@@ -548,12 +548,9 @@ def settle(root: Path | None = None) -> dict:
             pid = resolve_player_id(row, arc)
             stat, inn = row.get("stat"), int(row.get("inn") or 0)
             if not (pid and stat):
-                # archive has finals but we still cannot place the player: void
-                if arc.get("has_results"):
-                    upd = {"status": "void", "result_value": None, "pnl_u": 0.0}
-                else:
-                    n["left_open"] += 1
-                    continue
+                # a name we cannot place is our fault, not a void bet: it stays open until the link is fixed
+                n["left_open"] += 1
+                continue
             elif (pid, stat, inn) in arc["results"]:
                 upd = _settle_ou_ms(row, arc["results"][(pid, stat, inn)])
                 upd["player_id"] = pid  # fill in for history backfills
