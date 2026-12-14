@@ -624,6 +624,7 @@ def collect(
 
     public = [t for t in tipsters if (t.get("tg_kind") or "public") == "public" and t.get("tg_channel")]
     private = [t for t in tipsters if t.get("tg_kind") == "private" and t.get("tg_channel")]
+    by_session: list[dict[str, Any]] = []  # public channels whose preview page came back empty
 
     def audit_context(post: dict, captions: dict[str, str], previous: list[str], body: str) -> str:
         if not body.strip():
@@ -643,6 +644,12 @@ def collect(
             posts = [post for post in posts if (stamp := tips_tg_public._parse_dt(post.get("posted_at", ""))) and stamp < until]
         prior: list[str] = []
         captions = {str(post["id"]): post.get("preview_text") or post.get("text") or "" for post in posts}
+        if read.get("status") == "no_posts_on_page" and tips_tg_private.session_ready():
+            # The channel's preview page shows nothing (it can be switched off or blocked), but the channel is still public:
+            # read it through the signed-in Telegram session below instead, with the same ids and cursor.
+            print(f"TG preview empty for {t['tipster_key']}: reading it through the Telegram session")
+            by_session.append({**t, "tg_kind": "private"})
+            continue
         stats = diagnostics[f"telegram:{t['tipster_key']}"] = {"status": read.get("status", "ok"), "posts": len(posts)}
         _say_tg_read(t["tipster_key"], stats["status"])
         handle = str(t.get("x_handle") or "").lstrip("@")
@@ -715,6 +722,7 @@ def collect(
                 tips.extend(rows)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
+    private += by_session
     if private:
         private_status: dict[str, str] = {}
         try:
