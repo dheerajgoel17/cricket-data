@@ -34,6 +34,7 @@ from .parse import (
     INN_LEN,
     INN_STATS,
     KINDS,
+    one_event,
     pack_inn,
     parse_match,
     qualifies,
@@ -171,7 +172,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
             fmt = 5
         mid = d["match_id"]
         m = {"id": mid, "date": d["date"], "fmt": fmt, "gender": g, "intl": 1 if d.get("team_type") == "international" else 0,
-             "event": d.get("event", ""), "venue": d.get("venue", ""), "city": "",
+             "event": one_event(d.get("event", "")), "venue": d.get("venue", ""), "city": "",
              "teams": [d["team_a"], d["team_b"]], "winner": d.get("winner", ""),
              "res": 0 if d.get("winner") else 2, "overs": 0, "bpo": 6, "days": 1, "first": "", "q": -1,
              "toss_winner": (d.get("toss_winner") or "").strip(), "toss_decision": (d.get("toss_decision") or "").strip().lower(),

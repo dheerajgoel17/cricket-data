@@ -12,7 +12,7 @@ import { InPlayBadge, LineMove } from "./live-spot";
 import { MiniBars, MiniBarsSlot } from "./mini-bars";
 import { PlayerAvatar } from "./portrait";
 import { Tick } from "./tick";
-import { odds, shortVenue } from "@/lib/format";
+import { odds, shortVenue, edgeText, edgeClass } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const TH = "h-auto py-tight text-left label-cap text-footnote font-label text-muted-foreground whitespace-nowrap";
@@ -63,7 +63,7 @@ export function HomeMixDenseTable({
 
 function PlayerDenseRow({ r, soFar, out, onOpen }: { r: any; soFar: any; out: boolean; onOpen: () => void }) {
   const ground = shortVenue(r.venue);
-  const edgeTone = out || r.edge == null ? "text-muted-foreground" : r.edge > 0 ? "text-primary" : "text-miss";
+  const edgeTone = edgeClass(r.edge, out);
   return (
     <tr className="cursor-pointer border-b border-hairline last:border-b-0 hover:bg-surface-hover" onClick={onOpen}>
       <td className={TD_START}>
@@ -95,7 +95,7 @@ function PlayerDenseRow({ r, soFar, out, onOpen }: { r: any; soFar: any; out: bo
       <td className={cn(TD_END, "text-right font-condensed text-title font-emphasis tabular-nums", edgeTone)}>
         {out || r.edge == null ? "–" : (
           <>
-            <span>{`${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}`}</span>
+            <span>{edgeText(r.edge, 1)}</span>
             <span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span>
           </>
         )}
@@ -107,7 +107,7 @@ function PlayerDenseRow({ r, soFar, out, onOpen }: { r: any; soFar: any; out: bo
 function FancyDenseRow({ r, onOpen }: { r: any; onOpen: () => void }) {
   const mark = r.standing;
   const voided = mark?.state === "void";
-  const edgeTone = r.edge == null ? "text-muted-foreground" : r.edge > 0 ? "text-primary" : "text-miss";
+  const edgeTone = edgeClass(r.edge);
   return (
     <tr className="cursor-pointer border-b border-hairline last:border-b-0 hover:bg-surface-hover" onClick={onOpen}>
       <td className={TD_START}>
@@ -130,7 +130,7 @@ function FancyDenseRow({ r, onOpen }: { r: any; onOpen: () => void }) {
             <StatusLabel tone="void" surface="outline" />
           </MiniBarsSlot>
         ) : (
-          <MiniBars last={r.last || []} line={r.line} max={r.max} />
+          <MiniBars last={r.last || []} line={r.line} max={r.max} side={r.side === "under" ? "under" : undefined} />
         )}
       </td>
       <td className={cn(TD_MID, "font-condensed text-title font-emphasis tabular-nums")}>
@@ -142,7 +142,7 @@ function FancyDenseRow({ r, onOpen }: { r: any; onOpen: () => void }) {
       <td className={cn(TD_END, "text-right font-condensed text-title font-emphasis tabular-nums", edgeTone)}>
         {r.edge == null ? "–" : (
           <>
-            <span>{`${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}`}</span>
+            <span>{edgeText(r.edge, 1)}</span>
             <span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span>
           </>
         )}
