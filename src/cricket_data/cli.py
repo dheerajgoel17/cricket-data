@@ -19,13 +19,14 @@ from .provisional import (
     find_canonical,
     innings_gaps,
     load_provisional,
+    read_docs,
     reconcile,
     refresh_innings,
     write_provisional,
 )
 from .registry import freshness, iter_combined, link_players
 from .scraper_monitor import ScraperFailure, ScraperRunReport, save_report
-from .scrapers import ScraperSource
+from .scrapers import ScraperSource, finished_fixture_slugs
 from .sources import InboxSource, load_extra_sources
 from .store import Store
 
@@ -109,6 +110,26 @@ def _run_backfill(a: argparse.Namespace, store: Store, browser) -> None:
         "afghanistan_enumeration": afg, "youth_enumeration": youth, "gap_enumeration": gaps, "queue": qs}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def _reconciled_slugs(store: Store) -> set[str]:
+    """Scraped matches that Base has since published (their files were deleted on landing): never scraped again."""
+    path = store.root / "reconcile_log.csv"
+    if not path.is_file():
+        return set()
+    with path.open(encoding="utf-8", newline="") as fh:
+        return {r["provisional_id"].removeprefix("crex-") for r in csv.DictReader(fh) if r.get("provisional_id")}
+
+
+def _landed_pairs(store: Store, since: date) -> set[tuple[str, frozenset]]:
+    """(date, both sides) of every Base match and saved scraped match since ``since``: a finished game we already have is not scraped again."""
+    side = lambda n: re.sub(r"[^a-z0-9]", "", (n or "").lower())  # noqa: E731
+    months = sorted({since.isoformat()[:7], date.today().isoformat()[:7]})
+    pairs = {(m["date"], frozenset((side(m["team_a"]), side(m["team_b"])))) for month in months for m in store.read("matches", month)
+             if m["date"] >= since.isoformat() and m.get("source") == "cricsheet"}
+    # a match saved under another of the source's page addresses ("eliminator-1" and "eliminator-1st-match") is the same match: not saved twice
+    pairs |= {(d.get("date", ""), frozenset((side(d.get("team_a", "")), side(d.get("team_b", ""))))) for _, d in read_docs(store) if d.get("date", "") >= since.isoformat()}
+    return pairs
+
+
 def cmd_update(a: argparse.Namespace) -> int:
     from .crex_browser import CREXBrowser
     browser = CREXBrowser()  # starts Chromium lazily; closed once, here
@@ -147,7 +168,10 @@ def _cmd_update(a: argparse.Namespace, browser) -> int:
     if a.enable_scraper:
         # matches already saved are not fetched again: a finished result never changes (`refresh-innings` adds what older files lack)
         known = {p.stem.removeprefix("crex-") for p in (store.root / "provisional").glob("crex-*.json")}
-        scraper_source = ScraperSource(browser=browser, known_ids=known)
+        # finished games on our own schedule that are not saved yet, so their lines settle the same day instead of waiting for Base
+        finished = finished_fixture_slugs(store.root / "fixtures" / "upcoming.csv", since, known | _reconciled_slugs(store), _landed_pairs(store, since))
+        print(f"scraper: {len(finished)} finished schedule match(es) not saved yet")
+        scraper_source = ScraperSource(browser=browser, known_ids=known, extra_ids=finished)
         sources.append(scraper_source)
         
         # Track which scrapers were attempted
