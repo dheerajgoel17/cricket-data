@@ -1,7 +1,7 @@
 // How a player has done on the chart's line at the next match's ground and against that opponent.
 // Numbers come from the same chart entries the page already shows (this format, filters applied); DNP / VOID never count.
 import { keepMsFor, teamKey } from "./lines.js";
-import { venueStem } from "./markets.js";
+import { sameVenue } from "./markets.js";
 import { fairOdds } from "./stats.js";
 import { windowRate } from "./windows.js";
 
@@ -72,8 +72,7 @@ export function matchPhase(startUtc, now, status, fmt) {
 /** The games on the chart that were at this ground (the first comma-part of the name: "Allan Border Field, Brisbane" = "Allan Border Field"). */
 export function atGround(entries, ground) {
   if (!ground) return [];
-  const want = venueStem(ground);
-  return (entries || []).filter((e) => venueStem(e.venueName) === want);
+  return (entries || []).filter((e) => sameVenue(e.venueName, ground));
 }
 
 /** The games on the chart against this side. "(W)" / "Women" fold, so Sydney Sixers Women is the same opponent as Sydney Sixers. */

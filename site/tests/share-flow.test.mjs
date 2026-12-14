@@ -74,7 +74,8 @@ test("an under share path draws the under play (title, alt, card path) and sends
 
 test("a fixture link works the same way, and an unknown one goes to the home page", async () => {
   const html = await (await fetch(`${base}/share/fixture/2026-10-29-a-v-b`)).text();
-  assert.match(html, /<title>A v B: stats, props/);
+  assert.match(html, /<title>A v B \| Fancy\.cash<\/title>/);
+  assert.match(html, /name="description" content="(Starts|Live now|Finished)[^"]* at Ground, City\. Player props, hit rates and listed lines for this match/);
   assert.match(html, new RegExp(`og:image" content="[^"]*/card/v${CARD_V}/fixture/2026-10-29-a-v-b\\.jpg"`));
   const r = await fetch(`${base}/share/fixture/nope`, { redirect: "manual" });
   assert.equal(r.status, 302);
