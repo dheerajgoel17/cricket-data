@@ -219,7 +219,7 @@ export function TeamsPage() {
       <div><PillGroup sub layoutId="tv-tab" label="Directory" value={tab} onChange={(k) => setQ({ tab: k })} items={[["teams", "Teams"], ["venues", "Venues"]]} /></div>
       <DirectorySearch label={`Search ${tab}`} value={text} onChange={(value) => { setText(value); setQ({ q: value }); }} />
       {rows.length ? <DirectoryList label={tab === "teams" ? "Teams" : "Venues"} rows={rows.map(([n, i, c]) => ({
-        key: i, to: `/${tab === "teams" ? "team" : "venue"}/${i}`, title: n, end: c,
+        key: i, to: `/${tab === "teams" ? "team" : "venue"}/${i}`, title: n, end: `${c.toLocaleString()} ${c === 1 ? "match" : "matches"}`,
         media: tab === "teams" ? <TeamBadge name={n} size="md" /> : <MapPinIcon className="size-5 text-muted-foreground" aria-hidden />,
       }))} /> :
         <EmptyState compact title={`No ${tab} found`} body="Try a different search." />}

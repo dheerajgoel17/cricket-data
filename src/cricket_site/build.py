@@ -1103,11 +1103,11 @@ def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
     except (TypeError, ValueError):
         return None
     if (not same_day or d.get("match_id") != rid or d.get("gender") != row["gender"] or archived_format != row["format"]
-            or len(sides) != 2 or {_side(d.get(k, "")) for k in ("team_a", "team_b")} != set(sides)
-            or not isinstance(raw, list) or len(raw) != 2 or not all(isinstance(i, dict) for i in raw)
-            or {_side(i.get("team", "")) for i in raw} != set(sides)):
+            or len(sides) != 2 or {_side(d.get(k, "")) for k in ("team_a", "team_b")} != set(sides)):
         return None
     summary = row.get("result") or ""
+    if not _innings_of(raw, sides, _washed_out(summary)):
+        return None
     if not summary:
         winner, margin = sides.get(_side(d.get("winner", ""))), d.get("result_margin") or ""
         if d.get("result") != "win" or not winner or not re.fullmatch(r"[1-9]\d* (?:runs?|wickets?)", margin):
@@ -1151,13 +1151,42 @@ def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
 
 
 
-def _verified_base_finals(data_dir: Path, zpath: Path | None) -> dict:
-    """Only explicitly checked cross-source links; never infer a match by date and teams."""
-    path = data_dir / "mappings" / "fixture_base_scorecards.csv"
-    if zpath is None or not path.is_file():
-        return {}
+def _washed_out(summary: str) -> bool:
+    return bool(re.search(r"\bno result\b|\babandon", summary or "", re.I))
+
+
+def _innings_of(raw, sides: dict, washed_out: bool) -> bool:
+    """Are these the innings of this match: one by each side, or for a washed-out match as far as it got."""
+    if not isinstance(raw, list) or not all(isinstance(i, dict) for i in raw):
+        return False
+    teams = [_side(i.get("team", "")) for i in raw]
+    return len(set(teams)) == len(teams) and set(teams) <= set(sides) and (len(teams) == 2 or (washed_out and len(teams) == 1))
+
+
+def _reconciled_links(data_dir: Path) -> list[tuple[str, str]]:
+    """(schedule id, official id) of the matches the reconcile step saw arrive (``data/reconcile_log.csv``), only where the scraped scorecard and the official one agree on the
+    winner and on every player compared. Without this a finished match loses its scorecard the day its official record replaces the scraped one."""
+    path = data_dir / "reconcile_log.csv"
+    if not path.is_file():
+        return []
     with path.open(encoding="utf-8", newline="") as fh:
-        pairs = [(r["schedule_match_id"], r["base_match_id"]) for r in csv.DictReader(fh)]
+        return sorted({(r["provisional_id"][5:], r["canonical_id"]) for r in csv.DictReader(fh)
+                       if r["provisional_id"].startswith("crex-") and r["winner_ok"] == "true" and r["player_mismatches"] == "0" and r["players_compared"] not in ("", "0")})
+
+
+def _verified_base_finals(data_dir: Path, zpath: Path | None) -> dict:
+    """Only checked cross-source links (the hand list first, then the reconcile log); never infer a match by date and teams."""
+    path = data_dir / "mappings" / "fixture_base_scorecards.csv"
+    if zpath is None:
+        return {}
+    pairs = []
+    if path.is_file():
+        with path.open(encoding="utf-8", newline="") as fh:
+            pairs = [(r["schedule_match_id"], r["base_match_id"]) for r in csv.DictReader(fh)]
+    by_hand = {a for a, _ in pairs} | {b for _, b in pairs}
+    pairs += [(a, b) for a, b in _reconciled_links(data_dir) if a not in by_hand and b not in by_hand]
+    if not pairs:
+        return {}
     schedules = Counter(a for a, _ in pairs)
     bases = Counter(b for _, b in pairs)
     out = {}
@@ -1189,31 +1218,36 @@ def _completed_base_card(row: dict, entry: tuple) -> dict | None:
     base_venue = _norm_team(m["venue"])
     ar = m["innings"]
     limit = INN_LEN[m["fmt"]] * 6
+    washed_out = m["res"] == 2
     if (not base_venue or not venue.startswith(base_venue) or len(sides) != 2
-            or {_side(t) for t in m["teams"]} != set(sides)
-            or len(ar) != 2 or {_side(i["team"]) for i in ar} != set(sides)
-            or any(not 0 < i["balls"] <= limit or not 0 <= i["wkts"] <= 10 for i in ar)
-            or (ar[0]["balls"] != limit and ar[0]["wkts"] != 10)):
-        return None
-    outcome = info.get("outcome") or {}
-    margin = outcome.get("by") or {}
-    winner = sides.get(_side(m["winner"]))
-    if not winner or len(margin) != 1 or m["dls"]:
-        return None
-    metric, number = next(iter(margin.items()))
-    if metric not in ("runs", "wickets") or type(number) is not int or number < 1:
-        return None
-    winning_innings = next(i for i in ar if _side(i["team"]) == _side(winner))
-    losing_innings = next(i for i in ar if i is not winning_innings)
-    # A qualified, complete finish must support the source's declared result.
-    if (winning_innings["runs"] <= losing_innings["runs"]
-            or (metric == "runs" and (winning_innings is not ar[0] or winning_innings["runs"] - losing_innings["runs"] != number
-                                     or (ar[1]["balls"] != limit and ar[1]["wkts"] != 10)))
-            or (metric == "wickets" and (winning_innings is not ar[1] or 10 - winning_innings["wkts"] != number))):
+            or {_side(t) for t in m["teams"]} != set(sides) or not _innings_of(ar, sides, washed_out)
+            or any(not 0 < i["balls"] <= limit or not 0 <= i["wkts"] <= 10 for i in ar)):
         return None
     schedule_result = row.get("result", "").strip()
-    if schedule_result and not re.search(rf"\bwon by {number} {metric.rstrip('s')}s?$", schedule_result, re.I):
-        return None
+    if washed_out:
+        if schedule_result and not _washed_out(schedule_result):
+            return None
+        summary = schedule_result or "No result"
+    else:
+        outcome = info.get("outcome") or {}
+        margin = outcome.get("by") or {}
+        winner = sides.get(_side(m["winner"]))
+        if (ar[0]["balls"] != limit and ar[0]["wkts"] != 10) or not winner or len(margin) != 1 or m["dls"]:
+            return None
+        metric, number = next(iter(margin.items()))
+        if metric not in ("runs", "wickets") or type(number) is not int or number < 1:
+            return None
+        winning_innings = next(i for i in ar if _side(i["team"]) == _side(winner))
+        losing_innings = next(i for i in ar if i is not winning_innings)
+        # A qualified, complete finish must support the source's declared result.
+        if (winning_innings["runs"] <= losing_innings["runs"]
+                or (metric == "runs" and (winning_innings is not ar[0] or winning_innings["runs"] - losing_innings["runs"] != number
+                                         or (ar[1]["balls"] != limit and ar[1]["wkts"] != 10)))
+                or (metric == "wickets" and (winning_innings is not ar[1] or 10 - winning_innings["wkts"] != number))):
+            return None
+        if schedule_result and not re.search(rf"\bwon by {number} {metric.rstrip('s')}s?$", schedule_result, re.I):
+            return None
+        summary = f"{winner} won by {number} {metric.rstrip('s') if number == 1 else metric}"
     people = {pid: name for name, pid in (info.get("registry") or {}).get("people", {}).items()}
     innings, scores = [], []
     for i in ar:
@@ -1229,9 +1263,13 @@ def _completed_base_card(row: dict, entry: tuple) -> dict | None:
                         "overs": overs, "batters": batting, "bowlers": bowling, "xi": []})
         scores.append({"name": team, "runs": i["runs"], "wkts": i["wkts"], "overs": overs,
                        "display": f"{i['runs']}/{i['wkts']}"})
+    # the elevens the official record names, both sides, so the Preview tab has them; the innings carry none (official short names must not settle a priced player as left out)
+    named = {_side(k): v for k, v in (info.get("players") or {}).items() if isinstance(v, list)}
+    squads = [{"team": sides[k], "players": [{"id": "", "name": n} for n in named[k]], "complete": True, "kind": "confirmed"}
+              for k in sides if len(named.get(k, ())) >= 11]
     return {"status": "final", "archivedSummary": True, "archiveSource": "cricsheet",
-            "start": row["start_utc"], "fmt": row["format"], "teams": scores, "card": innings,
-            "summary": f"{winner} won by {number} {metric.rstrip('s') if number == 1 else metric}"}
+            "start": row["start_utc"], "fmt": row["format"], "teams": scores, "card": innings, "summary": summary,
+            **({"squads": squads} if squads else {})}
 
 
 def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: datetime | None = None, *, base_zip: Path | None = None) -> list[dict]:

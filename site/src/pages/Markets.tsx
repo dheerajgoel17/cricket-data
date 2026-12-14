@@ -14,6 +14,7 @@ import { num, odds, pc } from "@/lib/format";
 import { setTitle } from "@/lib/title";
 import { useHeaderFlush } from "@/lib/header-slot";
 import { useFixtures, useRunPlan } from "@/hooks/useEngine";
+import { currentOrNext, hasStarted } from "@/lib/next-fixture";
 import { DirectorySearch, Field, HOME_AWAY, LiveForm, NativeSelect, useQ } from "@/components/app/forms";
 import { EntityHero } from "@/components/app/entity-hero";
 import { HeroWash } from "@/components/app/hero-wash";
@@ -22,7 +23,7 @@ import { PillGroup } from "@/components/app/pill-group";
 import { Squad } from "@/components/app/squad";
 import { LeagueBadge, TeamBadge } from "@/components/app/badges";
 import { StarButton } from "@/components/app/star";
-import { Crumbs, DataTable, DirectoryList, Section, Muted, OddsText, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
+import { Crumbs, DataTable, DetailSplit, DirectoryList, Section, Muted, OddsText, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
 import { PlayerName } from "@/components/app/player-name";
 import { EmptyState, NotFoundState } from "@/components/app/empty-state";
 import { ResultView } from "@/components/app/result";
@@ -127,8 +128,13 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
     }
     return FORMATS.map((name, i) => ({ name, count: counts[i] })).filter(({ count }) => count > 0);
   }, [isTeam, valid, idx, store]);
-  const defaultFormat = teamFormats.reduce((best, f) => f.count > best.count ? f : best, { name: "T20", count: 0 }).name;
+  const { data: fixtures } = useFixtures();
+  // the match on now, else the next one: the team page opens on that match's format, and the rail shows it
+  const nextFx = useMemo(() => isTeam
+    ? currentOrNext(fixtures, (f: any) => f.a_ix === idx || f.b_ix === idx)
+    : currentOrNext(fixtures, (f: any) => venueIndices(store, f.venue).includes(idx)), [fixtures, isTeam, idx, store]);
   const offeredFormats = teamFormats.length ? teamFormats.map(({ name }) => name) : FORMATS;
+  const defaultFormat = nextFx && offeredFormats.includes(nextFx.fmt) ? nextFx.fmt : teamFormats.reduce((best, f) => f.count > best.count ? f : best, { name: "T20", count: 0 }).name;
   const fmtName = offeredFormats.includes(q.fmt) ? q.fmt : defaultFormat;
   const tab = (isTeam ? ["squad", "markets", "top"] : ["markets", "top"]).includes(q.tab) ? q.tab : isTeam ? "squad" : "markets";
   const plan = { kind: "match_market", market: q.market || null, line: q.line ? Number(q.line) : null, side: "over",
@@ -136,19 +142,12 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
   const hints = isTeam ? { teamIdx: idx } : { venueIdx: idx };
   const res = useRunPlan(plan, hints, valid && tab === "markets");
   const top = useRunPlan({ ...plan, kind: "top_batter", market: null }, hints, valid && tab === "top");
-  const { data: fixtures } = useFixtures();
   const ground = useMemo(() => {
     if (isTeam || idx < 0 || idx >= store.venues.length) return null;
     const fc = FORMATS.map(() => 0);
     for (let m = 0; m < store.n; m++) if (store.M.v[m] === idx) fc[store.M.f[m]]++;
     return { total: fc.reduce((a, b) => a + b, 0), by: FORMATS.map((f, i) => (fc[i] ? `${fc[i]} ${f}` : "")).filter(Boolean) };
   }, [store, idx, isTeam]);
-  const nextFx = useMemo(() => {
-    const list = fixtures || [];
-    const soon = (f: { start: string }) => (f.start.length > 10 ? Date.parse(f.start) > Date.now() : f.start >= new Date().toISOString().slice(0, 10));
-    if (isTeam) return list.find((f) => (f.a_ix === idx || f.b_ix === idx) && soon(f)) || null;
-    return list.find((f) => venueIndices(store, f.venue).includes(idx) && soon(f)) || null;
-  }, [fixtures, isTeam, idx, store]);
   setTitle(valid ? (isTeam ? `${label}: stats and player grid` : `${label}: ground stats`) : isTeam ? "Team stats and player grid" : "Ground stats");
   if (!valid) {
     return <NotFoundState title={isTeam ? "Team not found" : "Ground not found"} body={`We can't find this ${kind}. Search by name, or see today's matches.`} />;
@@ -178,6 +177,8 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
         <EntityHero name={label} sub={ground ? `${ground.total} matches` : "Ground"} meta={[fmtName, ...(ground?.by || [])]} />
       )}
       <datalist id="dl-teams">{[...new Set<string>(store.teams.map((t: any) => t.n))].map((n) => <option key={n} value={n} />)}</datalist>
+      <DetailSplit className={nextFx ? undefined : "lg:grid-cols-1"}>
+      <div className="flex min-w-0 flex-col gap-stack">
       <PillTabs layoutId="mk-tab" scrollable tabs={tabs} value={tab} onChange={(t) => setQ({ tab: t })}>
         {isTeam && offeredFormats.length > 1 && (
           <div className="-mx-gutter px-gutter">
@@ -192,11 +193,16 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
             : top.isError ? <EmptyState title="Could not load batting leaders" body="Try another format or reload the page." /> : <ListSkeleton rows={4} />}
         </TabsContent>
       </PillTabs>
-      {nextFx && (
-        <Section title="Next match">
-          <div className="w-full max-w-(--fixture-card)"><FixtureCard f={nextFx} /></div>
-        </Section>
-      )}
+      </div>
+      {/* phone: under the tabs; from lg a sticky right rail beside them */}
+      {nextFx ? (
+        <aside className="lg:sticky lg:top-[calc(var(--header-h)+var(--space-stack))]">
+          <Section title={hasStarted(nextFx) ? "This match" : "Next match"}>
+            <div className="w-full max-w-(--fixture-card) lg:max-w-none"><FixtureCard f={nextFx} /></div>
+          </Section>
+        </aside>
+      ) : null}
+      </DetailSplit>
       {!isTeam && <div className="flex flex-col gap-hair">
         <h3 className="text-body font-label">About {label}</h3>
         <Muted>{`${label} ground stats: ${ground?.total || 0} matches in the data${ground?.by.length ? ` (${ground.by.join(", ")})` : ""}. Match markets (runs, sixes, fours, 30s, 50s, highest over, top batter) use ${fmtName} only, never mixed with another format. Every figure is computed from ball-by-ball data and shown with its sample size.`}</Muted>

@@ -10,7 +10,7 @@ import { LinePlot } from "@/ui/line-plot";
 import { Chips } from "@/ui/chips";
 import { HScroll } from "@/ui/h-scroll";
 import { CHIP_SLOP } from "@/ui/platform";
-import { tipExitNote, tipPosted, tipResult, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
+import { tipExitNote, tipMatch, tipPosted, tipResult, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
 import { Press } from "@/ui/press";
 import { push } from "@/lib/nav";
 import { SourceMark } from "@/ui/source-mark";
@@ -134,7 +134,7 @@ export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
         <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size={32} />
         <View style={styles.who}>
           <Text style={styles.name} numberOfLines={1}>{name}</Text>
-          <Text style={styles.when} numberOfLines={1}>{when(tip.posted_at)}{tip.match_key ? ` · ${tip.match_key}` : ""}</Text>
+          <Text style={styles.when} numberOfLines={1}>{when(tip.posted_at)}{tip.match_key ? ` · ${tipMatch(tip)}` : ""}</Text>
         </View>
       </View>
       <View style={styles.pick}>

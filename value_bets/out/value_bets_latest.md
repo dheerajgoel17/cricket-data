@@ -1,34 +1,49 @@
-# Cricket value bets - 2026-12-14 00:00 IST
+# Cricket value bets - 2026-12-14 10:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 34 prices
-- **smarkets**: ok, 499 prices
-- **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
+- **moviodds_bet365**: ok, 30 prices
 - **feedg**: ok, 0 prices, 0 events
-- **feedk**: ok, 60 prices, 1 events
-- **feedl**: ok, 623 prices, 27 events
-- **feedf**: ok, 122 prices, 5 events
-- **feedj**: ok, 571 prices, 13 events
-- **feede**: ok, 1142 prices, 32 events
-- **feedi**: ok, 3390 prices, 57 events
+- **smarkets**: ok, 447 prices
+- **feedh**: error - HTTPError: HTTP Error 301: Moved Permanently
+- **feedl**: ok, 749 prices, 18 events
+- **feedk**: ok, 296 prices, 7 events
+- **feede**: ok, 340 prices, 13 events
+- **feedj**: ok, 572 prices, 8 events
+- **feedf**: ok, 326 prices, 10 events
+- **feedi**: ok, 2538 prices, 37 events
 
-Matches starting in next 168h: **46**, markets priced: **515**, value bets: **4** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **24**, markets priced: **339**, value bets: **10** (new alerts: 2). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-14 08:45 IST | Nepal vs Canada | Aasif Sheikh To Score 50 | Aasif Sheikh 50+ yes | 5.00 @ feede_lb | 4.51 | 0.2167 | 10.8% | 0.67% | medium |
-| 12-14 20:00 IST | Abu Dhabi Knight Riders vs Dubai Capitals | 1st innings - Du Plessis, Faf to score 50 | Faf Du Plessis 50+ yes | 4.95 @ feedf_p | 4.55 | 0.2217 | 8.8% | 0.55% | medium |
-| 12-15 09:30 IST | Sri Lanka (Women) vs Australia (Women) | To score 50 - Harshitha Samarawickrama | Harshitha Samarawickrama 50+ yes | 4.33 @ feedi_d | 4.11 | 0.2377 | 5.4% | 0.41% | medium |
-| 12-15 10:00 IST | Sri Lanka (Women) vs Australia (Women) | G9182 batter_fours | Ellyse Perry under 2.5 | 2.20 @ feedi_d | 2.09 | 0.5463 | 5.3% | 1.10% | low |
+| 12-14 20:00 IST | Abu Dhabi Knight Riders vs Dubai Capitals | 1st innings - Du Plessis, Faf to score 50 | Faf Du Plessis 50+ yes | 4.95 @ feedf_p | 4.41 | 0.2217 | 12.4% | 0.78% | medium |
+| 12-15 08:30 IST | New Zealand W vs Bangladesh W | 1st innings - Green, Maddy total | Maddy Green under 21.5 | 1.90 @ feedf_p | 1.77 | 0.6441 | 7.3% | 2.00% | medium |
+| 12-15 09:30 IST | Sri Lanka W vs Australia W | 1st innings - Voll, Georgia to score 50 | Georgia Voll 50+ no | 1.57 @ feedf_p | 1.44 | 0.7375 | 9.1% | 2.00% | medium |
+| 12-15 10:00 IST | Sri Lanka W vs Australia W | 1st innings - Voll, Georgia total | Georgia Voll under 36.5 | 1.90 @ feedf_p | 1.79 | 0.631 | 6.2% | 1.72% | medium |
+| 12-15 10:00 IST | Sri Lanka (Women) vs Australia (Women) | G9182 batter_fours | Ellyse Perry under 2.5 | 2.20 @ feedi_d | 2.09 | 0.5463 | 5.3% | 1.11% | low |
+| 12-15 13:45 IST | Brisbane Heat vs Sydney Sixers | 1st innings - McSweeney, Nathan total | Nathan McSweeney under 21.5 | 1.90 @ feedf_p | 1.79 | 0.6331 | 6.4% | 1.77% | medium |
+| 12-16 13:30 IST | South Africa (Women) vs India (Women) | To score 50 - Sune Luus | Sune Luus 50+ yes | 4.90 @ feedi_d | 4.29 | 0.2217 | 14.2% | 0.91% | medium |
+| 12-16 13:30 IST | South Africa (W) vs India (W) | To score a Half-Century | Pratika Rawal 50+ no | 1.47 @ feedk_leoal | 1.40 | 0.7514 | 5.0% | 2.00% | medium |
+| 12-16 14:00 IST | India vs Sri Lanka | To score 50 - Shubman Gill | Shubman Gill 50+ no | 1.80 @ feedi_d | 1.65 | 0.673 | 9.2% | 2.00% | medium |
+| 12-16 14:00 IST | India vs Sri Lanka | G9182 batter_fours | Virat Kohli under 4.5 | 1.91 @ feedi_d | 1.81 | 0.6331 | 5.3% | 1.47% | low |
 
 ### Why / notes per bet
-- **Nepal vs Canada / Aasif Sheikh To Score 50 / Aasif Sheikh 50+ yes** - why: Model 22% vs market 23% for 50+ runs; form 26.2 runs/inn recency-weighted ODI (n_eff 32.4; last 5: 8, 17, 19, 19, 7), bats in 98% of games played; at Tribhuvan University International Cricket Ground, Kirtipur: 30 inns avg 28.8; vs Canada: 6 inns avg 10.7. Notes: 3 market source(s) for fair price; model 0.217 vs market 0.226; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **Abu Dhabi Knight Riders vs Dubai Capitals / 1st innings - Du Plessis, Faf to score 50 / Faf Du Plessis 50+ yes** - why: Model 22% vs market 22% for 50+ runs; form 31.4 runs/inn recency-weighted T20 (n_eff 78.9; last 5: 23, 4, 3, 19, 26), bats in 97% of games played; at Zayed Cricket Stadium, Abu Dhabi: 1 inns avg 23.0; vs Abu Dhabi Knight Riders: 1 inns avg 2.0; context adj: team H2H context +7%; weather: high humidity 76%. Notes: 3 market source(s) for fair price; model 0.222 vs market 0.218; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **Sri Lanka (Women) vs Australia (Women) / To score 50 - Harshitha Samarawickrama / Harshitha Samarawickrama 50+ yes** - why: Model 24% vs market 25% for 50+ runs; form 37.5 runs/inn recency-weighted ODI (n_eff 17.8; last 5: 71, 100, 2, 44, 50), bats in 93% of games played; vs Australia: 3 inns avg 28.3; weather: rain chance up to 100%, high humidity 82%, cloud cover 71%. Notes: 3 market source(s) for fair price; model 0.238 vs market 0.248; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 100% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
-- **Sri Lanka (Women) vs Australia (Women) / G9182 batter_fours / Ellyse Perry under 2.5** - why: Model 55% vs market 42% for under 2.5 fours; form 3.1 fours/inn recency-weighted ODI (n_eff 20.2; last 5: 8, 2, 2, 3, 0), bats in 92% of games played; at Rangiri Dambulla International Stadium, Dambulla: 1 inns avg 1.0; weather: rain chance up to 100%, high humidity 82%, cloud cover 71%. Notes: 1 market source(s) for fair price; model 0.546 vs market 0.423; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 2.3 mm forecast during the match - shortened match or void props possible
+- **Abu Dhabi Knight Riders vs Dubai Capitals / 1st innings - Du Plessis, Faf to score 50 / Faf Du Plessis 50+ yes** - why: Model 22% vs market 23% for 50+ runs; form 31.4 runs/inn recency-weighted T20 (n_eff 78.8; last 5: 23, 4, 3, 19, 26), bats in 97% of games played; at Zayed Cricket Stadium, Abu Dhabi: 1 inns avg 23.0; vs Abu Dhabi Knight Riders: 1 inns avg 2.0; context adj: team H2H context +7%; weather: high humidity 76%. Notes: 6 market source(s) for fair price; model 0.222 vs market 0.231; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **New Zealand W vs Bangladesh W / 1st innings - Green, Maddy total / Maddy Green under 21.5** - why: Model 64% vs market 50% for under 21.5 runs; form 22.3 runs/inn recency-weighted T20 (n_eff 61.4; last 5: 54, 28, 4, 28, 7), bats in 87% of games played; at Basin Reserve, Wellington: 23 inns avg 20.1; vs Bangladesh: 7 inns avg 31.6; weather: high humidity 83%. Notes: 2 market source(s) for fair price; model 0.644 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **Sri Lanka W vs Australia W / 1st innings - Voll, Georgia to score 50 / Georgia Voll 50+ no** - why: Model 74% vs market 66% for 50+ runs; form 41.5 runs/inn recency-weighted ODI (n_eff 11.3; last 5: 11, 131, 19, 23, 23), bats in 96% of games played; weather: rain chance up to 100%, high humidity 84%, cloud cover 80%. Notes: 4 market source(s) for fair price; model 0.737 vs market 0.660; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 100% rain chance, 3.6 mm forecast during the match - shortened match or void props possible
+- **Sri Lanka W vs Australia W / 1st innings - Voll, Georgia total / Georgia Voll under 36.5** - why: Model 63% vs market 50% for under 36.5 runs; form 41.5 runs/inn recency-weighted ODI (n_eff 11.3; last 5: 11, 131, 19, 23, 23), bats in 96% of games played; weather: rain chance up to 100%, high humidity 84%, cloud cover 80%. Notes: 3 market source(s) for fair price; model 0.631 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 3.6 mm forecast during the match - shortened match or void props possible
+- **Sri Lanka (Women) vs Australia (Women) / G9182 batter_fours / Ellyse Perry under 2.5** - why: Model 55% vs market 42% for under 2.5 fours; form 3.1 fours/inn recency-weighted ODI (n_eff 20.2; last 5: 8, 2, 2, 3, 0), bats in 92% of games played; at Rangiri Dambulla International Stadium, Dambulla: 1 inns avg 1.0; weather: rain chance up to 100%, high humidity 84%, cloud cover 80%. Notes: 1 market source(s) for fair price; model 0.546 vs market 0.423; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 3.6 mm forecast during the match - shortened match or void props possible
+- **Brisbane Heat vs Sydney Sixers / 1st innings - McSweeney, Nathan total / Nathan McSweeney under 21.5** - why: Model 63% vs market 50% for under 21.5 runs; form 25.0 runs/inn recency-weighted T20 (n_eff 21.7; last 5: 1, 30, 28, 13, 14), bats in 95% of games played; vs Sydney Sixers: 10 inns avg 30.8; context adj: team H2H context -6%; weather: high humidity 80%. Notes: 3 market source(s) for fair price; model 0.633 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **South Africa (Women) vs India (Women) / To score 50 - Sune Luus / Sune Luus 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 31.6 runs/inn recency-weighted ODI (n_eff 28.6; last 5: 1, 54, 67, 10, 19), bats in 92% of games played; venue unknown/unmatched (venue terms neutral). Notes: 2 market source(s) for fair price; model 0.222 vs market 0.242; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **South Africa (W) vs India (W) / To score a Half-Century / Pratika Rawal 50+ no** - why: Model 75% vs market 68% for 50+ runs; form 47.7 runs/inn recency-weighted ODI (n_eff 17.7; last 5: 59, 61, 100, 46, 27), bats in 88% of games played; venue unknown/unmatched (venue terms neutral). Notes: 2 market source(s) for fair price; model 0.751 vs market 0.684; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **India vs Sri Lanka / To score 50 - Shubman Gill / Shubman Gill 50+ no** - why: Model 67% vs market 55% for 50+ runs; form 55.2 runs/inn recency-weighted ODI (n_eff 25.5; last 5: 2, 0, 37, 1, 223), bats in 95% of games played; at M.Chinnaswamy Stadium, Bangalore: 1 inns avg 51.0; vs Sri Lanka: 10 inns avg 40.4. Notes: 3 market source(s) for fair price; model 0.673 vs market 0.552; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **India vs Sri Lanka / G9182 batter_fours / Virat Kohli under 4.5** - why: Model 63% vs market 49% for under 4.5 fours; form 4.8 fours/inn recency-weighted ODI (n_eff 27.8; last 5: 14, 0, 0, 1, 13), bats in 96% of games played; at M.Chinnaswamy Stadium, Bangalore: 3 inns avg 5.3; vs Sri Lanka: 16 inns avg 6.2. Notes: 1 market source(s) for fair price; model 0.633 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 
-Unmatched team names (add to mappings/teams.csv): Amucc (male), Melbourne Wolves (male), New South Wales Breakers (W) (female), New South Wales Breakers (Wom) (female), New South Wales Breakers (Women) (female), New South Wales Breakers (female), Peshawar Blues (male), Pondicherry (male), Sialkot Blues (male), South Australia (W) (female), South Australia W (female), South Australian (Women) (female), South Australian Scorpions (W) (female), South Australian Scorpions (Wom) (female), South Australian Scorpions (female), Victorian Royals (male), Western Australia (W) (female), Western Australia (Women) (female), Western Australia (female), Western Australia W (female), Western Fury (Wom) (female), Westside Falcons (male)
+### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
+- 12-15 08:30 IST New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes @ 9.00 (feedf_p): edge 35.9%, model 0.1208, market 0.1756
 
-Runtime 340.2s. Snapshot: `odds_20261213T183043Z.jsonl.gz`
+Unmatched team names (add to mappings/teams.csv): Amucc (male), New South Wales Breakers (W) (female), New South Wales Breakers (Wom) (female), New South Wales Breakers (Women) (female), New South Wales Breakers (female), New South Wales Breakers W (female), South Australian Scorpions (W) (female), Western Australia (W) (female), Westside Falcons (male)
+
+Runtime 185.9s. Snapshot: `odds_20261214T043043Z.jsonl.gz`
