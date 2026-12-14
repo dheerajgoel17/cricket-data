@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-13 — Match and ground share cards
+- **Path:** `site/cloudflare/card-html.js`, `site/packages/engine/card.js`, `site/packages/engine/card-path.js`
+- **Change:** The match card fills its right half with both sides' crests (the team logo, or the side's initials on a dark tile when there is none), shows a "Live now" or "Result" badge, and its line under the teams reads the kick-off in India time with the zone named ("Thu 29 Oct, 8:00 PM IST"), or the result. Team, ground and series names drop characters that draw as empty boxes. Link previews for a match now read "A v B, Series" with the start, live state or result and the ground. Card version 19 so chat apps fetch the new picture.
+- **Callers:** fixture and ground link previews; the canvas renderer (`api/og.js`) uses the same detail line.
+
 ### 2026-12-14 — Status page (outside the site)
 - **Path:** `status/page.js`
 - **Change:** a server-rendered page on its own Worker, so it opens when the site does not. It takes its colours from `site/packages/tokens/tokens.json` (canvas, surface, hairline, secondary ink, hit, amber, miss) and draws the grouped list and state badge itself; no React component, no new token and no new site variant. System font: the site's fonts are served by the site.

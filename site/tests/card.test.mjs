@@ -221,3 +221,37 @@ test("a Match Fancy market link has its own card path, share path and words", ()
   assert.equal(f.kind, "fancyLink");
   assert.match(cardText(f).title, /Afghanistan v Zimbabwe: sixes/i);
 });
+
+test("a match card names the kick-off in IST, its state, and both sides' crests; the preview text says the match, not a slogan", async () => {
+  const { when, fixturePhase } = await import("@cricket/engine/card.js");
+  assert.equal(when("2026-10-29T14:30Z"), "Thu 29 Oct, 8:00 PM IST");
+  assert.equal(when("not a date"), "");
+  const f = cardFields({ f: "2026-10-29-afghanistan-v-zimbabwe" }, { ...data, photos: { ...data.photos, t: { afghanistan: "7" } } });
+  assert.equal(f.when, "Thu 29 Oct, 8:00 PM IST");
+  assert.equal(f.aPhotos.length > 0, true);
+  assert.deepEqual(f.bPhotos, []);
+  const text = cardText({ ...f, phase: "upcoming" });
+  assert.equal(text.title, "Afghanistan v Zimbabwe, Afghanistan vs Zimbabwe in UAE 2026");
+  assert.equal(text.description, "Starts Thu 29 Oct, 8:00 PM IST at Sharjah Cricket Stadium, Sharjah. Player props, hit rates and listed lines for this match on Fancy.cash.");
+  assert.match(cardText({ ...f, phase: "live" }).description, /^Live now at Sharjah/);
+  assert.match(cardText({ ...f, phase: "final", result: "Zimbabwe won by 4 wickets" }).description, /^Zimbabwe won by 4 wickets at Sharjah/);
+  const start = "2026-10-29T14:30Z", t = Date.parse(start);
+  assert.equal(fixturePhase({ start, status: "" }, t - 1), "upcoming");
+  assert.equal(fixturePhase({ start, status: "Started" }, t - 1), "live");
+  assert.equal(fixturePhase({ start, status: "Live" }, t + 1), "live");
+  assert.equal(fixturePhase({ start, status: "Completed" }, t + 1), "final");
+  assert.equal(fixturePhase({ start, status: "", result: "A won" }, t + 1), "final");
+  assert.equal(fixturePhase({ start, status: "", fmt: "T20" }, t + 3600e3), "live");
+});
+
+test("a ground's name loses characters that draw as empty boxes (control, format, private-use), and a blank name gives no card", async () => {
+  const { cleanName } = await import("@cricket/engine/card.js");
+  assert.equal(cleanName("\u001aJB Marks Oval,  Potchefstroom​"), "JB Marks Oval, Potchefstroom");
+  assert.equal(cleanName("Lord's"), "Lord's");
+  assert.equal(cleanName("Estadio Municipal de Almería"), "Estadio Municipal de Almería");
+  const venues = { ...data, index: { ...data.index, venues: ["?", "\u001aJB Marks Oval, Potchefstroom", "\u0007"] } };
+  assert.equal(cardFields({ v: "0" }, venues), null);
+  assert.deepEqual(cardFields({ v: "1" }, venues), { kind: "venue", name: "JB Marks Oval, Potchefstroom" });
+  assert.equal(cardFields({ v: "2" }, venues), null);
+  assert.equal(cardText(cardFields({ v: "1" }, venues)).title, "JB Marks Oval, Potchefstroom: ground stats");
+});
