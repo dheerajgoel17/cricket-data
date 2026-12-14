@@ -221,9 +221,13 @@ export function MatchPreview({
   return (
     <div className="flex min-w-0 flex-col gap-section" aria-label="Match preview">
       {(!!channels.length || !!temp) && (
-        <div className="-mx-gutter flex min-w-0 items-center gap-snug border-y border-hairline px-gutter py-snug lg:mx-0 lg:px-0" aria-label="Where to watch">
-          <TvIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-          <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-gutter">{channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}</span>
+        <div className="-mx-gutter flex min-w-0 items-center gap-snug border-y border-hairline px-gutter py-snug lg:mx-0 lg:px-0" aria-label={channels.length ? "Where to watch" : "Weather"}>
+          {!!channels.length && (
+            <>
+              <TvIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+              <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-gutter">{channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}</span>
+            </>
+          )}
           {temp && (
             <span className="inline-flex shrink-0 items-center gap-hair text-callout tabular-nums text-muted-foreground" title={weatherTip} aria-label={`Weather ${temp}${weatherTip ? `, ${weatherTip}` : ""}`}>
               <WeatherIcon className="size-4" aria-hidden />{temp}
