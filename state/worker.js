@@ -25,12 +25,14 @@ export const alertMode = (env, want = "post") => (want === "preview" ? "preview"
 // CPU: a run used to build a fresh feed, so every minute re-read and re-parsed every match page (a finished match is only due every 10 minutes, an upcoming one every 2) and matched every
 // book line to every match, ending past the plan's CPU limit ("Exceeded CPU Time Limits"). The feed now lives as long as the isolate (its page cache keeps those intervals), a cold run reads at
 // most `STATE_READ_BUDGET` matches (live ones always; the rest roll over to the next minutes), and the per-line settling is only done when the alerts will read it.
-const READ_BUDGET = 24;
+// Requests: the free plan allows 50 a run, and reading every live match each run went past it on a busy day, so the database write was refused and nothing was written. A run now asks
+// for at most `STATE_MAX_CARDS` matches, two pages each (the match sheet is not needed here), and takes the live ones in turn; 16 leaves room for the table and the alerts.
+const READ_BUDGET = 24, MAX_CARDS = 16;
 const feeds = new Map();
 export const resetFeeds = () => feeds.clear();
 function feedFor(env, base, settle) {
   const k = `${base}|${settle}`;
-  if (!feeds.has(k)) feeds.set(k, createFeed({ base: () => base, getJson: (u) => json(u, "json"), getText: (u) => text(u), getHtml: (u) => html(u), loadIdentity: async () => NO_IDENTITY, cardBudgetMs: Infinity, shareInflight: false, readBudget: Number(env.STATE_READ_BUDGET) || READ_BUDGET, settle }));
+  if (!feeds.has(k)) feeds.set(k, createFeed({ base: () => base, getJson: (u) => json(u, "json"), getText: (u) => text(u), getHtml: (u) => html(u), loadIdentity: async () => NO_IDENTITY, cardBudgetMs: Infinity, shareInflight: false, readBudget: Number(env.STATE_READ_BUDGET) || READ_BUDGET, maxCards: Number(env.STATE_MAX_CARDS) || MAX_CARDS, details: false, settle }));
   return feeds.get(k);
 }
 
