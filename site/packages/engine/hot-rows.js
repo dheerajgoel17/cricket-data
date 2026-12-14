@@ -186,7 +186,7 @@ export function rowOf({ store, l, b, idx, hist, venue, opp, names }) {
 
 /**
  * Score one line from scratch after loading the player's shard.
- * @param {{store: any, rz: any, l: any, byChip: Map<any, any>, fixtures: any[], now: number, year: string, innings?: "first" | "second" | null, names?: Record<string, string> | null}} options
+ * @param {{store: any, rz: any, l: any, byChip: Map<any, any>, fixtures: any[], now: number, year: string, innings?: "first" | "second" | null, names?: Record<string, string> | null, graceMs?: number}} options
  */
 export async function scoreLine({ store, rz, l, byChip, fixtures, now, year, innings = null, names = null, graceMs }) {
   const idx = store.P.id.indexOf(l.pid);
