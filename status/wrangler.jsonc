@@ -6,6 +6,6 @@
   "workers_dev": true,
   "triggers": { "crons": ["*/5 * * * *"] },
   "vars": { "GITHUB_REPO": "dheerajgoel17/cricket-data" },
-  "d1_databases": [{ "binding": "DB" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "status-page-db", "database_id": "a888922d-964e-402e-8101-6b4f6b2c5df0" }],
   "observability": { "enabled": true }
 }
