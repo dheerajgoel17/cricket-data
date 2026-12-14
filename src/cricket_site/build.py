@@ -130,7 +130,11 @@ def _int_getter(row: dict):
 
 def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, str] | None = None) -> tuple[list[dict], dict]:
     """Provisional (scraped) matches that Base has not published yet, as compact match dicts."""
-    from cricket_data.registry import another_meeting, meeting_mark, pending_provisional  # local import: keeps the parser usable standalone
+    from cricket_data.registry import (  # local import: keeps the parser usable standalone
+        another_meeting,
+        meeting_mark,
+        pending_provisional,
+    )
     from cricket_data.store import Store
 
     store = Store(data_dir)
