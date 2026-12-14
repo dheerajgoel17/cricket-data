@@ -6,7 +6,7 @@ import { ChartBarIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
 import { PropRow } from "@/components/app/hot-props";
 import { propQuoteRows } from "@cricket/engine/hot-rows.js";
 import { useDataMaybe } from "@/lib/data";
-import { MiniBars } from "@/components/app/mini-bars";
+import { MiniBars, MiniBarsLegend, ScanEdge } from "@/components/app/mini-bars";
 import { LiveMarketRow } from "@/components/app/live-markets";
 import { InPlayBadge } from "@/components/app/live-spot";
 import { ResultStamp } from "@/components/app/result-stamp";
@@ -42,13 +42,8 @@ function EdgeCol({ edge, side }: { edge: number; side: "Over" | "Under" }) {
   return (
     <>
       <span className="sr-only">{side}</span>
-      {/* Same fixed ScanEdge track as product rows */}
-      <span className="grid w-11 shrink-0 justify-items-center gap-hair px-tight">
-        <span className="label-cap text-caption text-muted-foreground">Edge</span>
-        <span className={cn("font-condensed text-title font-emphasis leading-none tabular-nums", edge > 0 ? "text-primary" : edge < 0 ? "text-miss" : "text-muted-foreground")}>
-          {edge > 0 ? "+" : ""}{(edge * 100).toFixed(0)}
-        </span>
-      </span>
+      {/* Same ScanEdge as product rows */}
+      <ScanEdge edge={edge} />
     </>
   );
 }
@@ -135,8 +130,8 @@ function DensePropDemo() {
             <th className="px-snug py-tight pl-[calc(var(--control)+var(--spacing-snug)*2)] text-left label-cap text-footnote text-muted-foreground">Lines</th>
             <DenseHead label="L10 chart" />
             <th className="px-snug py-tight text-left label-cap text-footnote text-muted-foreground">Over / under</th>
-            <DenseHead label="2026" />
-            <DenseHead label="H2H" />
+            <DenseHead label={`${new Date().getFullYear()} season`} />
+            <DenseHead label="Vs opponent" />
             <DenseHead label="Ground" />
             <th className="px-snug py-tight text-right label-cap text-footnote text-muted-foreground">Model edge</th>
           </tr>
@@ -252,7 +247,9 @@ export function RowDensityDemos() {
             <PhoneShell>
               <ScanFancyRow />
             </PhoneShell>
-          </div>
+            <MiniBarsLegend className="w-full max-w-[375px]" />
+        </div>
+          <MiniBarsLegend className="w-full max-w-[375px]" />
         </div>
       </PreviewFrame>
       <PreviewFrame

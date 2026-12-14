@@ -15,6 +15,7 @@ import matchNews from "../api/match-news.js";
 import broadcasterLogos from "../api/broadcaster-logos.js";
 import middleware, { CRAWLER, crawlerSharePath } from "../middleware.js";
 import { media } from "./cards.js";
+import { namesOf, shellFor, withHead } from "./page-head.js";
 export { Cards } from "./cards.js";
 export { MarketStore } from "./market-store.js";
 
@@ -35,7 +36,7 @@ const routes = new Map([
 const QUERY_CACHE = new Map([
   ["/api/tips", { seconds: 30, params: ["from", "limit", "source", "status", "tipster", "to"] }], // polled every 60 s
   ["/api/trail", { seconds: 15, params: ["a", "b", "start"] }], // polled every 15 s while a match is on
-  ["/api/market", { seconds: 15, params: ["a", "b", "start"] }],
+  ["/api/market", { seconds: 15, params: ["a", "b", "start", "id"] }],
 ]);
 const POST_BODY = new Set([adsAdmin, tipsIngest]);
 const POST_MAX = new Map([[adsAdmin, 8192], [tipsIngest, 512_000]]);
@@ -212,7 +213,26 @@ async function page(request, env, url) {
   const shell = await env.ASSETS.fetch(new Request(new URL("/", url), request));
   const headers = new Headers(shell.headers);
   headers.set("Cache-Control", "public, max-age=0, must-revalidate");
-  return new Response(shell.body, { status: shell.status, headers });
+  if (!shell.ok) return new Response(shell.body, { status: shell.status, headers });
+  // a path the app has no page for answers 404 (the app still shows its not-found screen); a player, team, competition or ground gets its own title
+  const entity = /^\/(player|team|venue|league)\/\d/.test(url.pathname);
+  const head = shellFor(url.pathname, entity ? await loadNames(env) : null);
+  headers.delete("content-length");
+  if (head.status === 404) headers.set("Cache-Control", "no-store");
+  const body = request.method === "HEAD" ? null : withHead(await shell.text(), head);
+  return new Response(body, { status: head.status, headers });
+}
+
+// The names in the site's index, read once per deploy (a new deploy is a new isolate); null when the file cannot be read, and then no entity page turns into a 404.
+const names = new WeakMap();
+function loadNames(env) {
+  if (!names.has(env.ASSETS)) {
+    const read = env.ASSETS.fetch(new Request("https://assets.invalid/data/index.json"))
+      .then(async (r) => (r.ok ? namesOf(unwrapJson(await r.json(), env.DATA_WRAP_KEY || "")) : null)).catch(() => null)
+      .then((n) => { if (!n) names.delete(env.ASSETS); return n; });
+    names.set(env.ASSETS, read);
+  }
+  return names.get(env.ASSETS);
 }
 
 // The build lists the content hash of every data file (`data-manifest.json`, the same values the page carries as `window.__DV`).

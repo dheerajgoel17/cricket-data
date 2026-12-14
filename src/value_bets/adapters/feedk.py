@@ -290,6 +290,7 @@ def fetch(fetched_at: str):
             errors.append(e)
             info["error"] = f"{type(e).__name__}: {e}"[:200]
             continue
+        info["listed"] = len(listing.get("events") or [])
         evs = sorted((e["event"] for e in listing.get("events") or []
                       if e.get("event", {}).get("state") == "NOT_STARTED" and parse_ts(e["event"]["start"]) <= horizon
                       and (e["event"].get("nonLiveBoCount") or 0) >= config.get("FEEDK_MIN_OFFERS")), key=lambda x: x["start"])

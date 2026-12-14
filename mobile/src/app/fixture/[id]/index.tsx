@@ -5,7 +5,7 @@ import { Share, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import Animated from "react-native-reanimated";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useIsFocused, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
 import { liveForFixture, scorecardRank, teamKey } from "@cricket/engine/live.js";
@@ -27,7 +27,8 @@ import { linesQuery, liveQuery } from "@/lib/queries";
 import { useFixtureBooks, useSavedInplay } from "@/lib/archive";
 import { fixtureState, fixtureStart, liveMatchFor, type RailItem } from "@/lib/rail";
 import { useHotView } from "@/lib/use-hot";
-import { useNow } from "@/lib/use-now";
+import { useScreenNow } from "@/lib/use-screen-now";
+import { makeStabilizer } from "@/lib/stable-rows";
 import { useLater } from "@/lib/use-later";
 import { useStore } from "@/lib/use-store";
 import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
@@ -71,8 +72,10 @@ export default function FixturePage() {
     if (fmParam && id) router.replace(fancyMarketPath(id, { fm: Array.isArray(fmParam) ? fmParam[0] : fmParam, sc: scParam, mw: mwParam, mv: mvParam }) as never);
   }, [fmParam, id, scParam, mwParam, mvParam]);
   const inset = useScreenInsets(false);
-  const now = useNow(60_000);
-  const lines = useQuery(linesQuery), live = useQuery(liveQuery);
+  const now = useScreenNow(60_000);
+  // a match page under another one keeps its data but stops re-rendering on every live poll
+  const focused = useIsFocused();
+  const lines = useQuery({ ...linesQuery, subscribed: focused }), live = useQuery({ ...liveQuery, subscribed: focused });
   // the schedule's row and the live book file while the match is on or to come; a finished match the feed has let go is read from its permanent archive file
   const { fx: f, doc, archived, isLoading: fxLoading } = useFixtureBooks(id);
   const item: RailItem | null = f ? { fixture: f, state: fixtureState(f, liveForFixture(live.data, f)?.status, now), live: liveMatchFor(live.data, doc, f), noProps: false } : null;
@@ -103,15 +106,16 @@ export default function FixturePage() {
   const stat = statKeys.includes(filters.stat) ? filters.stat : "all";
   const propTeams = useMemo(() => options(here, "team", scope?.teams), [here, scope]);
   const active = activeFilters(filters);
+  // the same row object while its side, live state and out state are unchanged, so a score tick does not redraw every PropRow (the Props tab does the same)
+  const stabilize = useMemo(() => makeStabilizer<Row, Record<string, unknown>>(), []);
   const ordered = useMemo(() => {
     const { win } = filters;
-    const scored = here
-      .filter((r) => (stat === "all" || r.stat === stat) && enoughHistory(r, win))
-      .map((r) => ({ ...r, ...modelSide(r[win], r.prior, r.over, r.under), live: matchOf(r)?.status === "live", out: outOf(r) }));
+    const scored = stabilize(here.filter((r) => (stat === "all" || r.stat === stat) && enoughHistory(r, win)),
+      (r) => ({ ...modelSide(r[win], r.prior, r.over, r.under), live: matchOf(r)?.status === "live", out: outOf(r) })) as any[];
     // players in scorecard order (crease, bowler now, batting order, bowling order) while the match is on
     const place = scorecardRank(item?.live);
     return order(narrow(scored, filters, scope?.teams), filters, place ? (r: any) => place(r.name) : null);
-  }, [here, stat, filters, matchOf, outOf, item?.live, scope]);
+  }, [here, stat, filters, matchOf, outOf, item?.live, scope, stabilize]);
   const propParts = useMemo(() => partitionPropRows(ordered), [ordered]);
   const hasInplayProps = propParts.inplay.length > 0;
   const [linePhase, setLinePhase] = useState<LinePhase>("inplay");

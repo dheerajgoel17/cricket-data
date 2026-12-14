@@ -45,12 +45,37 @@ function reuse(path: string, mark: string, text: string): any { // eslint-disabl
   return obj;
 }
 
+/**
+ * How long a request may run before it is given up. A live route answers in well under a second, so a hung one must not hold back the next poll (the site cuts its own at a few seconds);
+ * the big data files get far longer. The timer covers the body as well as the headers.
+ */
+export const API_TIMEOUT_MS = 8_000;
+export const FILE_TIMEOUT_MS = 45_000;
+export const timeoutFor = (path: string): number => (path.startsWith("/api/") ? API_TIMEOUT_MS : FILE_TIMEOUT_MS);
+
+/** `fetch` that gives up after `ms`, headers and body together: `read` gets the response and returns what is needed from it before the timer stops. */
+export async function fetchWithin<T>(url: string, init: RequestInit, ms: number, read: (r: Response) => Promise<T>): Promise<T> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
+  try { return await read(await fetch(url, { ...init, signal: ctl.signal })); } finally { clearTimeout(timer); }
+}
+
+/**
+ * Where a response is kept for the next conditional request. A data file goes to the device (the next launch paints from it); an /api route is polled every few seconds and only
+ * this run needs it, so it stays in memory: writing the whole body to device storage on every poll was a hot-path cost for nothing.
+ */
+const apiKept = new Map<string, { etag: string; text: string }>();
+const isApi = (path: string) => path.startsWith("/api/");
+const keptOf = (path: string) => (isApi(path) ? apiKept.get(path) ?? null : cacheGet(path));
+const keep = (path: string, etag: string, text: string, tag?: string) => { if (isApi(path)) apiKept.set(path, { etag, text }); else cachePut(path, etag, text, tag); };
+const touch = (path: string, tag?: string) => { if (!isApi(path)) cacheTouch(path, tag); };
+
 /** The unwrap key, fetched once (`force` asks again after the 12-hour cookie has lapsed). */
 export function gateKey(force = false): Promise<string | undefined> {
   if (key && !force) return Promise.resolve(key);
   pending ??= (async () => {
     try {
-      const r = await fetch(`${SITE_URL}/api/gate`, { headers: { "user-agent": USER_AGENT, accept: "application/json" }, credentials: "omit" });
+      const r = await fetchWithin(`${SITE_URL}/api/gate`, { headers: { "user-agent": USER_AGENT, accept: "application/json" }, credentials: "omit" }, API_TIMEOUT_MS, async (x) => x);
       if (!r.ok) return undefined;
       cookie = /(?:^|[\s,;])(cdg=[^;,\s]+)/.exec(r.headers.get("set-cookie") ?? "")?.[1] ?? cookie;
       key = r.headers.get("x-cd-k") ?? key;
@@ -68,7 +93,7 @@ export async function getJson(path: string): Promise<any> { // eslint-disable-li
   const t0 = Date.now();
   if (!key) await gateKey();
   span(`gate ${path}`, t0);
-  const kept = cacheGet(path);
+  const kept = keptOf(path);
   const pinned = !!dataTag && PINNED.test(path);
   if (kept && pinned && cacheTag(path) === dataTag) {
     await beforeBigParse(kept.text.length);
@@ -76,30 +101,32 @@ export async function getJson(path: string): Promise<any> { // eslint-disable-li
     span(`get ${path} pinned`, t0, `chars=${kept.text.length}`);
     return o;
   }
-  const ask = () => fetch(SITE_URL + path, { headers: { ...headers(path), ...(kept ? { "if-none-match": kept.etag } : {}) }, credentials: "omit" });
+  // The status and the body are read inside the timer: a hung request throws instead of holding the poll (the callers already treat a throw as "keep what is on screen").
+  const ask = () => fetchWithin(SITE_URL + path, { headers: { ...headers(path), ...(kept ? { "if-none-match": kept.etag } : {}) }, credentials: "omit" }, timeoutFor(path),
+    async (res) => ({ status: res.status, ok: res.ok, etag: res.headers.get("etag"), text: res.status === 304 || !res.ok ? "" : await res.text() }));
   let r = await ask();
   if (r.status === 403) { await gateKey(true); r = await ask(); } // the cookie lapsed
   const t1 = Date.now();
   if (r.status === 304 && kept) {
-    cacheTouch(path, pinned ? dataTag : undefined);
+    touch(path, pinned ? dataTag : undefined);
     await beforeBigParse(kept.text.length);
     const o = reuse(path, `etag:${kept.etag}`, kept.text);
     span(`get ${path} 304 parse`, t1, `net=${t1 - t0}ms chars=${kept.text.length}`);
     return o;
   }
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
-  const text = await r.text();
+  const text = r.text;
   const t2 = Date.now();
   const doc = JSON.parse(text);
-  const etag = r.headers.get("etag");
+  const etag = r.etag;
   let body = text, out = doc;
   if (isWrapped(doc)) {
     const ctMark = `ct:${doc.ct}`;
     const hit = memo.get(path);
     if (hit && hit.mark === ctMark) {
       // Same ciphertext as last poll: skip unwrap (hundreds of ms on Hermes) and keep object identity so react-query subscribers do not re-render.
-      if (etag && kept) cachePut(path, etag, kept.text, pinned ? dataTag : undefined);
-      else if (kept) cacheTouch(path, pinned ? dataTag : undefined);
+      if (etag && kept) keep(path, etag, kept.text, pinned ? dataTag : undefined);
+      else if (kept) touch(path, pinned ? dataTag : undefined);
       span(`get ${path} 200 wrapped-fp`, t0, `net=${t1 - t0}ms body=${t2 - t1}ms`);
       return hit.obj;
     }
@@ -121,7 +148,7 @@ export async function getJson(path: string): Promise<any> { // eslint-disable-li
     memo.set(path, { mark, obj: out, text: textOf(body) });
     span(`get ${path} 200 plain`, t0, `net=${t1 - t0}ms body=${t2 - t1}ms parse=${Date.now() - t2}ms chars=${body.length}`);
   }
-  if (etag) cachePut(path, etag, body, pinned ? dataTag : undefined);
+  if (etag) keep(path, etag, body, pinned ? dataTag : undefined);
   return out;
 }
 

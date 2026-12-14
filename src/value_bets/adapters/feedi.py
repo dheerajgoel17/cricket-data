@@ -509,7 +509,6 @@ def fetch(fetched_at: str):
 
     sports = pace.get(linefeed(base, "GetSportsZip", gr="70"))
     leagues = _cricket_league_ids(sports if isinstance(sports, dict) else {})
-    info["listed"] = len(leagues)
     game_ids: list[int] = []
     for li, _name in leagues:
         if time.monotonic() > deadline:
@@ -530,6 +529,7 @@ def fetch(fetched_at: str):
         if eid not in seen:
             seen.add(eid)
             ordered.append(eid)
+    info["listed"] = len(ordered)  # matches the listing named, before the window and the cap
     cap = config.get("FEEDI_MAX_EVENTS")
     if cap > 0:
         ordered = ordered[:cap]

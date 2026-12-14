@@ -2,16 +2,22 @@
 import { AppState } from "react-native";
 import { focusManager, queryOptions } from "@tanstack/react-query";
 import { LIVE_SCORE_TTL_MS, LIVE_TTL_MS, liveScorePollMs, mergeBoardLive } from "@cricket/engine/live.js";
-import { getJson, peekJson } from "@/lib/net";
+import { API_TIMEOUT_MS, fetchWithin, getJson, peekJson } from "@/lib/net";
 import { withKeptFallback } from "@/lib/kept-fallback";
 import { readLive, saveLive } from "@/lib/storage";
 
 const BOARD_SCORES_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/board_scores.json";
-async function loadBoardScores(): Promise<any | null> {
-  try {
-    const r = await fetch(BOARD_SCORES_URL, { headers: { "cache-control": "no-cache" } });
-    return r.ok ? await r.json() : null;
-  } catch { return null; }
+/** The board file changes a few times an hour: read it at most once a minute, and give up after 1.5 s (as the site does) so a slow read never holds the live scores. */
+export const BOARD_EVERY_MS = 60_000;
+export const BOARD_TIMEOUT_MS = 1_500;
+let board: { t: number; body: any | null } | null = null;
+export const resetBoardScores = () => { board = null; };
+export async function loadBoardScores(now = Date.now()): Promise<any | null> {
+  if (board && now - board.t < BOARD_EVERY_MS) return board.body;
+  const body = await fetchWithin(BOARD_SCORES_URL, { headers: { "cache-control": "no-cache" } }, BOARD_TIMEOUT_MS, async (r) => (r.ok ? r.json() : null)).catch(() => undefined);
+  if (body === undefined) return board?.body ?? null; // failed or slow: keep the last one, try again on the next poll
+  board = { t: now, body };
+  return body;
 }
 
 // Feeds the Home rail reads. Same cadence as the site: the fixture and book files are fresh for 10 minutes, /api/live is polled every ~3 s during live play.
@@ -42,14 +48,28 @@ export const photosQuery = queryOptions({
 });
 
 /** Starts from the last body kept on the device (counted as stale, so the fresh one is asked for at once); a failed poll keeps what is on screen. */
+/** Keeping the live scores on the device costs a write of the whole body: once every 30 s is enough for the next launch to paint from. */
+export const LIVE_SAVE_EVERY_MS = 30_000;
+let lastLive: { body: any; board: any; merged: any; saved: number } | null = null;
+/**
+ * The poll's answer: when neither the live body nor the board file changed (getJson hands back the very same object for an unchanged body), the very same merged object, so
+ * nothing downstream re-renders or re-scores; it is kept on the device at most every 30 s.
+ */
+export function liveAnswer(body: any, boardDoc: any, now = Date.now(), save: (merged: any) => void = saveLive): any {
+  if (lastLive && lastLive.body === body && lastLive.board === boardDoc) return lastLive.merged;
+  const merged = mergeBoardLive(body, boardDoc);
+  const due = !lastLive || now - lastLive.saved >= LIVE_SAVE_EVERY_MS;
+  if (due) save(merged);
+  lastLive = { body, board: boardDoc, merged, saved: due ? now : lastLive!.saved };
+  return merged;
+}
+export const resetLiveAnswer = () => { lastLive = null; };
 export const liveQuery = queryOptions({
   queryKey: ["live-scores"],
   queryFn: async (): Promise<any | null> => {
     try {
-      const [body, board] = await Promise.all([getJson("/api/live"), loadBoardScores()]);
-      const merged = mergeBoardLive(body, board);
-      saveLive(merged);
-      return merged;
+      const [body, boardDoc] = await Promise.all([getJson("/api/live"), loadBoardScores()]);
+      return liveAnswer(body, boardDoc);
     } catch {
       // Soft-fail: keep MMKV / last good body so a bad poll does not blank the rail.
       return readLive()?.body ?? null;
@@ -115,7 +135,7 @@ export const hotRowsQuery = queryOptions({
 const RAIL_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/config/home_rail.json";
 export const railConfigQuery = queryOptions({
   queryKey: ["home-rail-config"],
-  queryFn: async (): Promise<any | null> => { try { const r = await fetch(RAIL_URL, { headers: { "cache-control": "no-cache" } }); return r.ok ? await r.json() : null; } catch { return null; } },
+  queryFn: async (): Promise<any | null> => { try { return await fetchWithin(RAIL_URL, { headers: { "cache-control": "no-cache" } }, API_TIMEOUT_MS, async (r) => (r.ok ? r.json() : null)); } catch { return null; } },
   staleTime: 10 * 60_000, gcTime: FEED_GC_MS, retry: false,
 });
 
@@ -125,10 +145,10 @@ export function watchAppState(): () => void {
   return () => sub.remove();
 }
 
-/** One match's logged source prices ({ match[], session[], lambi[] }); null when the route is down or the match has none. Polled while the match is on. */
-export const marketQuery = (a: string, b: string, start: string, live: boolean) =>
+/** One match's logged source prices ({ match[], session[], lambi[] }); null when the route is down or the match has none. Polled while the match is on and the graph is `open`. */
+export const marketQuery = (a: string, b: string, start: string, live: boolean, id = "", open = true) =>
   queryOptions({
-    queryKey: ["market", a, b, start],
-    queryFn: async (): Promise<any | null> => { try { return await getJson(`/api/market?${new URLSearchParams({ a, b, start })}`); } catch { return null; } },
-    enabled: !!a && !!b && !!start, refetchInterval: live ? LIVE_TTL_MS : false, staleTime: live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false,
+    queryKey: ["market", a, b, start, id],
+    queryFn: async (): Promise<any | null> => { try { return await getJson(`/api/market?${new URLSearchParams({ a, b, start, ...(id ? { id } : {}) })}`); } catch { return null; } },
+    enabled: !!a && !!b && !!start, refetchInterval: live && open ? LIVE_TTL_MS : false, staleTime: !open ? Infinity : live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false,
   });

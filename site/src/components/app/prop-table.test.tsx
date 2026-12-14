@@ -43,7 +43,7 @@ describe("PropLines", () => {
       </MemoryRouter>,
     );
     expect(screen.getByText("Edge")).toBeInTheDocument();
-    expect(screen.getByText("+5")).toBeInTheDocument();
+    expect(screen.getByText("+5%")).toBeInTheDocument();
     expect(screen.queryByText("Lines")).toBeNull();
     expect(screen.queryByText("Model edge")).toBeNull();
   });
@@ -54,16 +54,16 @@ describe("PropLines", () => {
     expect(screen.getByText("Lines")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /L10 chart/ })).toBeInTheDocument();
     expect(screen.getByText("Over / under")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "H2H" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Vs opponent" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Ground" })).toBeInTheDocument();
     expect(screen.getByText("Model edge")).toBeInTheDocument();
     expect(screen.queryByText("DVP")).toBeNull();
     expect(screen.queryByText("MATCHUP")).toBeNull();
     expect(screen.getByText("AM Tribe")).toBeInTheDocument();
     expect(screen.getAllByText("1.85").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText("+5.1")).toBeInTheDocument();
+    expect(screen.getByText("+5.1%")).toBeInTheDocument();
     expect(screen.getByText("Wankhede")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "H2H" }));
+    fireEvent.click(screen.getByRole("button", { name: "Vs opponent" }));
     expect(onWin).toHaveBeenCalledWith("h2h");
   });
 
@@ -99,7 +99,7 @@ describe("PropLines", () => {
   it("scan card keeps edge + bars without a save control on the graph", () => {
     render(<MemoryRouter><PropLines rows={[row]} density="compact" soFarOf={() => null} outOf={() => false} /></MemoryRouter>);
     expect(screen.getByText("Edge")).toBeInTheDocument();
-    expect(screen.getByText("+5")).toBeInTheDocument();
+    expect(screen.getByText("+5%")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Last 2/ })).toBeInTheDocument();
     expect(screen.queryByText(/in L10/)).toBeNull();
     expect(screen.queryByText(/at WACA|at Eden/)).toBeNull();
@@ -111,7 +111,7 @@ describe("PropLines", () => {
     expect(screen.getByRole("img", { name: "Hit" })).toBeInTheDocument();
     expect(screen.queryByText(/so far|Cleared|Missed/)).toBeNull();
     expect(screen.getByText("Edge")).toBeInTheDocument();
-    expect(screen.getByText("+5")).toBeInTheDocument();
+    expect(screen.getByText("+5%")).toBeInTheDocument();
     rerender(<MemoryRouter><PropLines rows={[row]} density="compact" soFarOf={() => ({ v: 12, state: "final", verdict: "missed" })} outOf={() => false} /></MemoryRouter>);
     expect(screen.getByRole("img", { name: "Miss" })).toBeInTheDocument();
     expect(screen.queryByText(/so far|Cleared|Missed/)).toBeNull();

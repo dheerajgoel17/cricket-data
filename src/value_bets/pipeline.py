@@ -229,6 +229,10 @@ def pull_odds(stamp):
             r, raw = mod.fetch(stamp)
             extra = {}
             if isinstance(raw, dict):
+                # how many matches the source named, whatever it priced: "0 listed" is an empty answer, "12 listed, 0 prices" is not
+                listed = [x.get("listed") for x in (raw, *(raw.get("books") or {}).values()) if isinstance(x, dict)]
+                if any(n is not None for n in listed):
+                    extra["listed"] = max(n for n in listed if n is not None)
                 for b in (raw.get("books") or {}).values():
                     if isinstance(b, dict):
                         if b.get("stopped"):
@@ -1067,6 +1071,12 @@ def run():
     except Exception as e:
         log(f"archive heal failed: {e!r}")
     booklines.label_first_class(book, fixtures)  # rows healed from an older archive file say Test
+    try:  # a price or a line move one meeting took from another of the same sides, from before they were told apart
+        book, gone = archive.own_meeting_only(book, config.ARCHIVE, now)
+        if gone:
+            log(f"dropped {gone} prices and line moves that belonged to another meeting of the same sides")
+    except Exception as e:
+        log(f"archive: meetings not checked: {e!r}")
     book = archive.prune_settled_book(book, config.ARCHIVE, now, active)  # also filter newly pulled or archive-healed rows
     (config.OUT / "book_lines.json").write_text(json.dumps(book, separators=(",", ":")))
     (config.OUT / "new_alerts.json").write_text(json.dumps({"generated_at_ist": ist(now), "alerts": alerts},

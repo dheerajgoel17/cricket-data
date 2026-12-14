@@ -64,6 +64,19 @@ test("page cards use the page subject and official mark instead of the social me
   assert.match(fixture, /<svg[^>]+aria-hidden="true"/);
   assert.doesNotMatch(fixture, /stats, props and listed lines/);
   assert.match(pageCardHtml({ kind: "venue", name: "Oval & Park" }), />Oval &amp; Park<\/h1>/);
+  assert.match(fixture, /class="abs match-crest"[^>]*><span class="n g">AUS<\/span>/); // no crest: the side's initials, so the right half is never empty
+  const live = pageCardHtml({ kind: "fixture", a: "Australia", b: "New Zealand", venue: "Perth", when: "Thu 29 Oct, 8:00 PM IST", phase: "live", aPhotos: ["https://img.test/a.png"], bPhotos: [] });
+  assert.match(live, /<img src="https:\/\/img\.test\/a\.png"/);
+  assert.match(live, /<span class="n g">NZ<\/span>/);
+  assert.match(live, />Live now<\/div>/);
+  assert.equal(live.match(/Live now/g).length, 1); // the badge, not the line under the teams too
+  assert.match(live, />Perth<\/p>/);
+  const soon = pageCardHtml({ kind: "fixture", a: "Australia", b: "New Zealand", venue: "Perth", when: "Thu 29 Oct, 8:00 PM IST", phase: "upcoming" });
+  assert.match(soon, />Thu 29 Oct, 8:00 PM IST  ·  Perth<\/p>/);
+  assert.doesNotMatch(soon, /class="abs match-state/);
+  const done = pageCardHtml({ kind: "fixture", a: "Australia", b: "New Zealand", venue: "Perth", phase: "final", result: "Australia won by 6 runs" });
+  assert.match(done, />Result<\/div>/);
+  assert.match(done, />Australia won by 6 runs  ·  Perth<\/p>/);
   const player = pageCardHtml({ ...prop, kind: "player" });
   assert.match(player, />Harry Brook<\/h1>/);
   assert.match(player, /kit\.png/);

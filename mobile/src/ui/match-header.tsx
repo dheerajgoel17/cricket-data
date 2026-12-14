@@ -10,7 +10,7 @@ import { cardModel } from "@/lib/card";
 import { countdown, dayLabel, localTime, seriesName } from "@/lib/format";
 import type { RailItem } from "@/lib/rail";
 import { teamTint } from "@/lib/team-tint";
-import { useNow } from "@/lib/use-now";
+import { useScreenNow } from "@/lib/use-screen-now";
 import { BallIcon, BatIcon } from "@/ui/cricket-icons";
 import { StatusLabel } from "@/ui/status-label";
 import { TeamBadge } from "@/ui/team-badge";
@@ -71,7 +71,7 @@ function Half({ name, score, colour, mirror, live, pending, yet, role }: { name:
 
 /** Series · format on the left, the match status on the right (LIVE red caption with the on-air dot, session amber, Final / Started muted): top of the fixture header, above the colour band. */
 export function MatchInfoRow({ item }: { item: RailItem }) {
-  const now = useNow(1000);
+  const now = useScreenNow(1000);
   const f = item.fixture, m = cardModel(item, now);
   const livePulse = m.live && !m.session;
   const badge = m.session || (m.live ? "LIVE" : m.final ? "Final" : m.delayed ? "Delayed" : m.started ? "Started" : "Upcoming");
@@ -89,7 +89,7 @@ export function MatchInfoRow({ item }: { item: RailItem }) {
  * `bare`: inside the fixture flush `scoreShell` — the band is full bleed; `MatchInfoRow` sits above it at the top of the shell. Fancy detail keeps the series line on top and a rounded band.
  */
 export function MatchHeader({ item, onShare, onGround, bare }: { item: RailItem; onShare?: () => void; onGround?: () => void; bare?: boolean }) {
-  const now = useNow(1000);
+  const now = useScreenNow(1000);
   const f = item.fixture, m = cardModel(item, now);
   const place = shortVenue(f.venue) || f.venue;
   const ms = m.when.getTime() - now;

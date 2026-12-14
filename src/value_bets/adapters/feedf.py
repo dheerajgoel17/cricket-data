@@ -472,7 +472,7 @@ def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
             info["stopped"] = type(e).__name__
             break
         info["events"] += 1
-    info["rows"], info["fancy"] = len(rows), len(fancy)
+    info["rows"], info["fancy"], info["listed"] = len(rows), len(fancy), listed
     if live:
         report("feedf", listed, len(stubs), len(matches), info.get("stopped"))
     if not rows and not fancy and not matches and errors:

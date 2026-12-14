@@ -1,4 +1,5 @@
 """link_suggest: the fixture's sides and the source's nationality settle a name; only a settled one is applied."""
+import gzip
 import json
 from collections import Counter
 from datetime import datetime, timezone
@@ -103,3 +104,23 @@ def test_unmatched_names_prefer_the_odds_jobs_own_full_list(tmp_path):
     out.mkdir()
     (out / "value_bets_latest.json").write_text(json.dumps({"unmatched_players_detail": {"Abdul Samad": [{"match": "India vs Pakistan", "competition": "", "start": "x"}], "Both Teams To Hit Over 6.5 Sixes": [{"match": "m"}]}}))
     assert list(L.unmatched_names(tmp_path)) == ["Abdul Samad"]
+
+
+def test_an_initial_alone_never_joins_two_written_out_given_names():
+    base = {"nk": player("NK Yadav", ["Nepal"], nat=["Nepal"])}
+    base["nk"]["written"] = {"NK Yadav", "Nandan Yadav"}
+    assert L.base_candidates("Niraj Yadav", "male", base, "2022-01-01") == []
+    assert [p for p, _ in L.base_candidates("Nandan Yadav", "male", base, "2022-01-01")] == ["nk"]
+    assert [p for p, _ in L.base_candidates("N Yadav", "male", base, "2022-01-01")] == ["nk"]
+    base["nk"]["written"] = {"NK Yadav"}  # nothing written out: the initial is all there is, as before
+    assert [p for p, _ in L.base_candidates("Niraj Yadav", "male", base, "2022-01-01")] == ["nk"]
+
+
+def test_load_base_keeps_the_names_scraped_squads_write_out(tmp_path):
+    for name, head, row in [("matches", "match_id,gender,team_type", "1,male,international"), ("players", "match_id,date,player,player_id,team", "1,2026-11-01,NK Yadav,nk,Nepal")]:
+        (tmp_path / name).mkdir()
+        with gzip.open(tmp_path / name / "2026-11.csv.gz", "wt", encoding="utf-8") as fh:
+            fh.write(f"{head}\n{row}\n")
+    (tmp_path / "provisional").mkdir()
+    (tmp_path / "provisional" / "a.json").write_text(json.dumps({"players": [{"player": "Nandan Yadav", "player_id": "nk"}]}), encoding="utf-8")
+    assert L.load_base(tmp_path)["nk"]["written"] == {"NK Yadav", "Nandan Yadav"}

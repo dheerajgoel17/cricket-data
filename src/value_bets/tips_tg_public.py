@@ -101,10 +101,15 @@ def fetch_public_channel(
     since: datetime | None = None,
     max_pages: int = 40,
     include_media_only: bool = False,
+    diagnostics: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Posts newer than ``after_id``. With ``since``, pages backwards until that date."""
+    """Posts newer than ``after_id``. With ``since``, pages backwards until that date.
+    ``diagnostics["status"]`` says whether the channel was read: an empty list alone does not tell a failed read from no new posts."""
+    read = diagnostics if diagnostics is not None else {}
+    read["status"] = "ok"
     base = preview_base()
     if not base:
+        read["status"] = "missing_configuration"
         return []
     user = username.lstrip("@")
     since_utc = since.astimezone(timezone.utc) if since and since.tzinfo else (
@@ -120,13 +125,17 @@ def fetch_public_channel(
         try:
             with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
                 html = r.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError:
+        except urllib.error.HTTPError as e:
+            read["status"] = f"http_{e.code}"
             break
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            read["status"] = type(e).__name__
             break
         time.sleep(max(0.0, pause))
         p = _PreviewParser()
         p.feed(html)
+        if before is None and not p.posts:  # a public channel's page always carries its latest posts
+            read["status"] = "no_posts_on_page"
         page_ids: list[int] = []
         reached_since = False
         for post in p.posts:

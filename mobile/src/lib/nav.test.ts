@@ -1,7 +1,7 @@
 jest.mock("expo-router", () => ({ router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn(() => false) } }));
 
 import { router } from "expo-router";
-import { fancyMarketPath, fixturePath, goBack, openFixture, openPlayer, playerPath, push } from "@/lib/nav";
+import { fancyMarketPath, fixturePath, goBack, isRepeatTap, openFixture, openPlayer, playerPath, push } from "@/lib/nav";
 
 describe("links", () => {
   test("a player link carries the site's parameters, the format as its number", () => {
@@ -58,6 +58,21 @@ describe("taps", () => {
     push("/c");
     frame();
     expect(router.push).toHaveBeenCalledWith("/c");
+  });
+
+  test("within 700 ms a tap on another page goes through, a second tap on the same page does not", () => {
+    (Date.now as jest.Mock).mockImplementation(() => 95_000_000);
+    push("/fixture/a");
+    (Date.now as jest.Mock).mockImplementation(() => 95_000_400);
+    push("/fixture/a"); // the same page again: dropped
+    push({ pathname: "/player/1", params: { stat: "runs" } }); // another page: opens
+    frame();
+    expect(router.push).toHaveBeenCalledTimes(2);
+    expect(router.push).toHaveBeenLastCalledWith({ pathname: "/player/1", params: { stat: "runs" } });
+    expect(isRepeatTap("/x", 1_000, { t: 900, to: "/y" })).toBe(true); // any second tap within 250 ms
+    expect(isRepeatTap("/x", 1_300, { t: 900, to: "/y" })).toBe(false);
+    expect(isRepeatTap("/y", 1_300, { t: 900, to: "/y" })).toBe(true);
+    expect(isRepeatTap("/y", 1_700, { t: 900, to: "/y" })).toBe(false);
   });
 
   test("back goes to Fixtures when there is no page behind", () => {

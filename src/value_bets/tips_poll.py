@@ -543,6 +543,39 @@ def _check_coverage(tips: list[dict], diagnostics: dict[str, Any]) -> None:
             stats["missing_pick_ids"] = missing
 
 
+def _say_tg_read(tipster_key: str, status: str) -> None:
+    """A Telegram read that failed, in the poll log (a source that is not set up is not one)."""
+    if status not in ("ok", "missing_configuration"):
+        print(f"TG READ FAILED {tipster_key}: {status}", file=sys.stderr)
+
+
+def read_results(sources: dict[str, Any]) -> list[dict[str, Any]]:
+    """Each source's read in one poll, as the status page takes it: "ok" (whether or not anything was new), "off" (not set up), or what failed."""
+    out = []
+    for key, d in sources.items():
+        status = str(d.get("status") or "failed")
+        if status == "missing_configuration" and not d.get("feed") and not d.get("relay"):
+            status = "off"
+        elif key.startswith("twitter:"):
+            status = str(d.get("feed") or status) if tips_x.read_failed(d) else "ok"
+        out.append({"key": key, "status": status, "posts": int(d.get("posts") or 0)})
+    return out
+
+
+def send_beat(sources: dict[str, Any]) -> None:
+    """Tell the status page (status/worker.js) what each source's read did. Off unless STATUS_URL and STATUS_BEAT_TOKEN are set; never fails the poll."""
+    base, token = (os.environ.get("STATUS_URL") or "").strip().rstrip("/"), (os.environ.get("STATUS_BEAT_TOKEN") or "").strip()
+    if not base or not token or not sources:
+        return
+    try:
+        req = urllib.request.Request(f"{base}/beat", data=json.dumps({"tips": read_results(sources)}).encode(), method="POST",
+                                     headers={"User-Agent": UA, "Content-Type": "application/json", "Authorization": f"Bearer {token}"})
+        with urllib.request.urlopen(req, timeout=15) as r:  # noqa: S310 — the status page's own URL from env
+            r.read()
+    except Exception as e:  # noqa: BLE001 — never fails the poll
+        print(f"::warning::the status page was not told about this poll ({type(e).__name__})", file=sys.stderr)
+
+
 def collect(
     tipsters: list[dict[str, Any]],
     state: dict[str, Any],
@@ -588,12 +621,14 @@ def collect(
     for t in public:
         chan = str(t["tg_channel"]).lstrip("@")
         after = int(tg_state.get(chan) or 0)
-        posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since, include_media_only=audit_posts is not None)
+        read: dict[str, str] = {}
+        posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since, include_media_only=audit_posts is not None, diagnostics=read)
         if until:
             posts = [post for post in posts if (stamp := tips_tg_public._parse_dt(post.get("posted_at", ""))) and stamp < until]
         prior: list[str] = []
         captions = {str(post["id"]): post.get("preview_text") or post.get("text") or "" for post in posts}
-        stats = diagnostics[f"telegram:{t['tipster_key']}"] = {"status": "ok", "posts": len(posts)}
+        stats = diagnostics[f"telegram:{t['tipster_key']}"] = {"status": read.get("status", "ok"), "posts": len(posts)}
+        _say_tg_read(t["tipster_key"], stats["status"])
         handle = str(t.get("x_handle") or "").lstrip("@")
         face = ""
         if posts and avatars and not t.get("avatar"):  # a public channel has no MTProto photo: take the one its preview page shows
@@ -675,6 +710,7 @@ def collect(
                 "status": private_status.get(key) or private_status.get("session") or "unavailable",
                 "posts": sum(p.get("tipster_key") == key for p in priv_posts),
             }
+            _say_tg_read(key, diagnostics[f"telegram:{key}"]["status"])
         private_context: dict[str, list[str]] = {}
         private_captions: dict[str, dict[str, str]] = {}
         if audit_posts is not None:
@@ -842,6 +878,8 @@ def run(
         print(json.dumps({"workers_ai_authenticated": True, "synthetic_labels": smoke}), flush=True)
     tips, new_state = collect(tipsters, state, since=since, until=until, diagnostics=sources, avatars=not dry_run,
                               telegram_only=telegram_only, audit_posts=posts, evidence=evidence)
+    if not (dry_run or telegram_only or since or until):  # the full poll, every five minutes, reads every source
+        send_beat(sources)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
     if new_state.get("held"):
         result["held_posts"] = [{"id": h["id"], "tries": h.get("tries", 1), "why": h.get("why")} for h in new_state["held"]]

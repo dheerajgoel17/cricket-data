@@ -193,6 +193,7 @@ def fetch(fetched_at: str):
             errors.append(e)
             info["error"] = f"{type(e).__name__}: {e}"[:200]
             continue
+        info["listed"] = sum("event" in c for c in (listing.get("SSResponse") or {}).get("children") or [])
         evs = sorted((c["event"] for c in (listing.get("SSResponse") or {}).get("children") or [] if "event" in c
                       and c["event"].get("eventStatusCode") == "A" and " v " in (c["event"].get("name") or "")), key=lambda e: e["startTime"])
         for stub in evs[:config.get("FEEDE_MAX_EVENTS")]:

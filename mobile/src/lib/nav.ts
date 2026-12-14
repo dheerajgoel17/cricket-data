@@ -27,15 +27,25 @@ export function fancyMarketPath(id: string, o: { fm: string; sc?: number | strin
 export const playerPath = (r: { idx: number; stat: string; line: number; fmt: string; inn?: number; team?: string; start?: string }) =>
   `/player/${r.idx}?stat=${r.stat}&line=${r.line}&fmt=${fmtIndex(r.fmt)}${r.start ? `&start=${encodeURIComponent(r.start)}` : ""}${r.inn ? `&scope=${r.inn}` : ""}${r.team ? `&team=${encodeURIComponent(r.team)}` : ""}`;
 
-let lastPush = 0;
+let lastPush = { t: 0, to: "" };
+/** Where a push goes, as one string, so two taps can be compared. */
+const pushKey = (path: string | { pathname: string; params?: Record<string, string> }) => (typeof path === "string" ? path : `${path.pathname}?${new URLSearchParams(path.params || {})}`);
+/** How long a second tap to the same page is dropped, and how long any second tap is (a ghost tap lands within a frame or two). */
+export const SAME_TAP_MS = 700;
+export const ANY_TAP_MS = 250;
 /**
- * `router.push` for a tap: a second tap on the same screen within 700 ms is dropped (when the phone lags, an impatient second tap opened the page twice), and the push waits one
- * frame so the pressed state is drawn before the new screen starts to mount.
+ * Whether a tap at `t` to `path` should be dropped: the same page within 700 ms (when the phone lags, an impatient second tap opened the page twice), or any page within 250 ms.
+ * A deliberate tap on another page after that goes through, where it used to wait out the full 700 ms.
  */
+export function isRepeatTap(path: Parameters<typeof push>[0], t = Date.now(), last = lastPush): boolean {
+  const gap = t - last.t;
+  return gap < ANY_TAP_MS || (pushKey(path) === last.to && gap < SAME_TAP_MS);
+}
+/** `router.push` for a tap: a repeat tap is dropped (`isRepeatTap`), and the push waits one frame so the pressed state is drawn before the new screen starts to mount. */
 export function push(path: string | { pathname: string; params?: Record<string, string> }) {
   const t = Date.now();
-  if (t - lastPush < 700) return;
-  lastPush = t;
+  if (isRepeatTap(path, t)) return;
+  lastPush = { t, to: pushKey(path) };
   requestAnimationFrame(() => router.push(path as never));
 }
 

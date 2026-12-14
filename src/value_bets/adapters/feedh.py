@@ -360,19 +360,24 @@ def _cat(common: dict, name: str, player, team, line, over, under, mapped) -> di
             "name": name, "player": player, "team": team, "line": line, "over": over, "under": under, "mapped": mapped}
 
 
+def _label(node: dict) -> str:
+    """The name of a side or a competition node: the book's newer site sends it as ``description``."""
+    return node.get("name") or node.get("description") or ""
+
+
 def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[dict], list[dict], Counter]:
     """(player rows, fancy lines, catalogue rows, names left out of rows) of one pre-match cricket event."""
     if (ev.get("sportCode") or "") != "CRIC":
         return [], [], [], Counter()
-    home = next((o.get("name") for o in (ev.get("opponents") or [])[:1]), None)
-    away = next((o.get("name") for o in (ev.get("opponents") or [])[1:2]), None)
+    home = next((_label(o) for o in (ev.get("opponents") or [])[:1]), None)
+    away = next((_label(o) for o in (ev.get("opponents") or [])[1:2]), None)
     if not home or not away:
         parts = VS.split(ev.get("description") or "", maxsplit=1)
         home, away = (parts[0].strip(), parts[1].strip()) if len(parts) == 2 else (None, None)
     if not home or not away:
         return [], [], [], Counter()
-    paths = " / ".join(p.get("name") or "" for p in (ev.get("eventPaths") or []))
-    competition = next((p.get("name") for p in reversed(ev.get("eventPaths") or []) if p.get("name")), None) or paths
+    paths = " / ".join(_label(p) for p in (ev.get("eventPaths") or []))
+    competition = next((_label(p) for p in reversed(ev.get("eventPaths") or []) if _label(p)), None) or paths
     if SKIP_PATH.search(f"{paths} {ev.get('description') or ''}"):
         return [], [], [], Counter()
     start = iso(parse_ts(ev.get("eventDate")))
@@ -609,7 +614,7 @@ def _path_id(ev) -> int | str | None:
 
 def _path_rank(ev) -> int:
     """0 = international / series (fetch first), 1 = everything else. Club trees must not starve Pak vs SL."""
-    blob = " ".join(p.get("name") or "" for p in (ev.get("eventPaths") or []))
+    blob = " ".join(_label(p) for p in (ev.get("eventPaths") or []))
     blob += " " + (ev.get("description") or ev.get("name") or "")
     return 0 if INTL_PATH.search(blob) else 1
 
@@ -638,7 +643,7 @@ def fetch(fetched_at: str):
     for ev in _walk(listing):
         if (ev.get("sportCode") or "") not in ("", "CRIC"):
             continue
-        if SKIP_PATH.search(" ".join(p.get("name") or "" for p in (ev.get("eventPaths") or []))):
+        if SKIP_PATH.search(" ".join(_label(p) for p in (ev.get("eventPaths") or []))):
             continue
         pid = _path_id(ev)
         if pid:
@@ -659,7 +664,7 @@ def fetch(fetched_at: str):
         targets = targets[:cap]
 
     def pull(kind, eid):
-        extra = {"includeMarkets": "true", ("eventPathIds" if kind == "path" else "eventIds"): str(eid)}
+        extra = {"includeMarkets": "true", ("eventPathIds" if kind == "path" else "ids"): str(eid)}
         return pace.get(f"{base}/xapi/rest/events?" + _qs(**extra))
 
     parsed = set()

@@ -112,4 +112,5 @@ def fetch(fetched_at):
                             market_type=mt, market_raw=q.get("group_name"), group_key=gk, selection=sel,
                             player=player, team=team, line=line, side=side, back=q.get("odds_dec"),
                             fetched_at=fetched_at, ms_scope=ms_scope))
+    d["listed"] = len(d.get("matches", []))
     return rows, d

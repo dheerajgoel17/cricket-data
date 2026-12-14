@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { edgeClass, edgeText } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const BAR: Record<string, string> = { hit: "bg-primary", miss: "bg-miss", push: "bg-amber", dnp: "bg-dnp/50", void: "bg-dnp/50", na: "bg-dnp/50" };
@@ -10,14 +11,19 @@ export const MINI_BARS_SLOTS = 10;
 export const MINI_BARS_SLOT = "h-9 w-[72px] shrink-0 sm:w-[104px]";
 
 /** Fixed Edge column so each row's own `auto` track does not shift MiniBars (Home mixed list). */
-export const SCAN_EDGE_COL = "grid w-11 shrink-0 justify-items-center gap-hair px-tight";
+export const SCAN_EDGE_COL = "grid w-12 shrink-0 justify-items-center gap-hair px-tight";
 
 /** Scan row grid: avatar · copy · Edge · MiniBars — same tracks on props and fancy. */
 export const SCAN_ROW_GRID = "grid min-h-row w-full grid-cols-[var(--control)_minmax(0,1fr)_auto_auto] items-center gap-snug px-gutter py-snug";
 
-/** Last-games bars against a dashed line (green hit, red miss, amber push, grey DNP). `last` is oldest to newest; `max` is the bar-height scale. */
-export function MiniBars({ last, line, max, className }: { last: { v: number | null; s: string }[]; line: number; max?: number; className?: string }) {
-  const shown = last.slice(-MINI_BARS_SLOTS);
+const FLIP: Record<string, string> = { hit: "miss", miss: "hit" };
+
+/**
+ * Last-games bars against a dashed line (green hit, red miss, amber push, grey DNP). `last` is oldest to newest, its `s` read as over the line;
+ * with `side="under"` a bar under the line is the hit, so colour always means the pick's result. `max` is the bar-height scale.
+ */
+export function MiniBars({ last, line, max, side, className }: { last: { v: number | null; s: string }[]; line: number; max?: number; side?: "over" | "under"; className?: string }) {
+  const shown = (side === "under" ? last.map((x) => ({ ...x, s: FLIP[x.s] || x.s })) : last).slice(-MINI_BARS_SLOTS);
   const pad = Math.max(0, MINI_BARS_SLOTS - shown.length);
   const top = max ?? Math.max(line * 1.5, ...shown.map((x) => x.v ?? 0), 1);
   return (
@@ -29,6 +35,21 @@ export function MiniBars({ last, line, max, className }: { last: { v: number | n
   );
 }
 
+/** Key for MiniBars: what the colours and the dashed line mean. Once per list, above or below it. */
+export function MiniBarsLegend({ className }: { className?: string }) {
+  const key = (cls: string, text: string) => <span className="inline-flex items-center gap-hair"><span aria-hidden className={cn("size-2 rounded-[2px]", cls)} />{text}</span>;
+  return (
+    <p className={cn("flex flex-wrap items-center gap-x-snug gap-y-hair text-caption text-muted-foreground", className)}>
+      <span>Last 10 games:</span>
+      {key("bg-primary", "pick won")}
+      {key("bg-miss", "pick lost")}
+      {key("bg-amber", "on the line")}
+      {key("bg-dnp/50", "did not play")}
+      <span className="inline-flex items-center gap-hair"><span aria-hidden className="w-3 border-t border-dashed border-foreground/40" />line</span>
+    </p>
+  );
+}
+
 /** Placeholder that keeps the MiniBars column width (Not in XI / VOID). */
 export function MiniBarsSlot({ children, className }: { children?: ReactNode; className?: string }) {
   return <span className={cn("grid place-items-center text-center", MINI_BARS_SLOT, className)}>{children}</span>;
@@ -36,12 +57,12 @@ export function MiniBarsSlot({ children, className }: { children?: ReactNode; cl
 
 /** Compact Edge figure shared by PropLines and fancy OverviewRow. */
 export function ScanEdge({ edge, out }: { edge: number | null | undefined; out?: boolean }) {
-  const tone = out || edge == null ? "text-muted-foreground" : edge > 0 ? "text-primary" : "text-miss";
+  const tone = edgeClass(edge, out);
   return (
     <span className={SCAN_EDGE_COL}>
       <span className="label-cap text-caption text-muted-foreground">Edge</span>
       <span className={cn("font-condensed text-title font-emphasis leading-none tabular-nums", tone)}>
-        {out || edge == null ? "–" : `${edge > 0 ? "+" : ""}${(edge * 100).toFixed(0)}`}
+        {out ? "–" : edgeText(edge)}
       </span>
     </span>
   );

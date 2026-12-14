@@ -58,7 +58,8 @@ export function TrendCards({ grids, line, minHit, stat }: { grids: { g: Grid; te
   }
   items.sort((a, b) => b.rate - a.rate || b.vals.length - a.vals.length);
   const list = items.filter((i) => i.rate >= minHit).slice(0, 24);
-  if (!list.length) return <EmptyState title="No one clears that bar" body="Lower the hit-rate filter or the line to see more players." />;
+  if (!items.length) return <EmptyState title="Not enough games yet" body="No player on either side has 5 or more of these games to read a streak from. Try another format or a longer window." />;
+  if (!list.length) return <EmptyState title="No one clears that bar" body={`${items.length} ${items.length === 1 ? "player has" : "players have"} 5 or more games, and none reach ${pc(minHit)}. Lower the hit-rate filter or the line to see them.`} />;
   const label = (STATS as any)[stat].label;
   return (
     <ul className="-mx-4 sm:mx-0">

@@ -42,7 +42,14 @@ export function render(template, page) {
   return template.replace("<!--seo-head-->", headTags(page)).replace("<!--seo-body-->", () => page.body || bodyHtml(page.h1 || page.title, page.description));
 }
 
-/** Only display information already public on Home. The live rail replaces this snapshot. */
+/** A first paint older than this is dropped in the browser (the app's own loading cards show instead), so a page built hours ago never shows old matches as live. */
+export const SNAPSHOT_MAX_AGE_MS = 90 * 60e3;
+
+/**
+ * Only display information already public on Home. The live rail replaces this snapshot.
+ * It carries no scores (they would be the build's, not now's), says "In play" for a live match, and its script drops it when it is older than
+ * SNAPSHOT_MAX_AGE_MS and writes each start time in the reader's own time zone.
+ */
 export function homeSnapshot(fixtures, lines, now = Date.now()) {
   const books = bookFixtures(lines);
   const priced = fixtures.filter((f) => isFixtureId(f.id) && !f.noProps && fixtureInBooks(books, f));
@@ -52,14 +59,14 @@ export function homeSnapshot(fixtures, lines, now = Date.now()) {
   const rows = live.length ? live : upcoming.slice(0, 4);
   if (!rows.length) return "";
   const cards = rows.map((f) => {
-    const teams = [f.a, f.b].map((name, i) => `<div class="flex min-w-0 items-center gap-snug"><span aria-hidden="true" class="inline-grid size-9 shrink-0 place-items-center text-caption text-muted-foreground">${esc(String(name).split(/\s+/).slice(0, 3).map((word) => word[0]).join(""))}</span><span class="min-w-0 flex-1 truncate text-body font-emphasis">${esc(name)}</span><span class="text-footnote tabular-nums">${esc(f.cardScores?.[i]?.display)}</span></div>`).join("");
+    const teams = [f.a, f.b].map((name) => `<div class="flex min-w-0 items-center gap-snug"><span aria-hidden="true" class="inline-grid size-9 shrink-0 place-items-center text-caption text-muted-foreground">${esc(String(name).split(/\s+/).slice(0, 3).map((word) => word[0]).join(""))}</span><span class="min-w-0 flex-1 truncate text-body font-emphasis">${esc(name)}</span></div>`).join("");
     const status = f.status === "Live" ? "Live" : "Upcoming";
     const start = new Date(f.start);
-    const detail = status === "Live" ? (f.cardScores?.some((s) => s?.display) ? "Live score" : "Score updating") : `<time datetime="${esc(f.start)}">${esc(start.toUTCString().replace(/:00 GMT$/, " UTC"))}</time>`;
+    const detail = status === "Live" ? "In play" : `<time datetime="${esc(f.start)}">${esc(start.toUTCString().replace(/:00 GMT$/, " UTC"))}</time>`;
     return `<div role="listitem" class="w-(--fixture-card) shrink-0 snap-start"><a href="/fixture/${esc(f.id)}" class="flex min-h-48 flex-col gap-snug rounded-2xl bg-card p-inset ring-1 ring-inset ring-hairline"><span class="text-footnote font-label text-muted-foreground">${status} · ${esc(f.fmt)}${f.gender === "female" ? " · W" : ""}</span>${teams}<div class="mt-auto flex min-w-0 items-center justify-between gap-snug pt-tight"><div class="grid min-w-0"><span class="truncate text-footnote font-label">${detail}</span><span class="truncate text-caption text-muted-foreground">${esc(f.venue)}</span></div><span class="text-footnote font-label text-primary">Props</span></div></a></div>`;
   }).join("");
   const label = live.length ? "In play" : "Pre-match";
-  return `<div id="home-start"><header class="flex h-(--header-h) items-center border-b border-hairline px-gutter"><a class="text-title font-emphasis" href="/">Fancy.cash</a></header><main class="mx-auto w-full max-w-(--content-max) px-gutter pb-section"><h1 class="sr-only">Cricket fixtures</h1><div class="flex h-12 items-center border-b border-hairline text-callout font-label">${label}</div><section id="home-start-rail" aria-label="Matches" class="pt-stack"><div role="list" aria-label="Match cards" class="-mx-gutter flex snap-x snap-mandatory gap-snug overflow-x-auto px-gutter [scrollbar-width:none]">${cards}</div></section></main></div><script>if(location.pathname!=="/"||new URLSearchParams(location.search).has("view")||location.hash.startsWith("#/"))document.getElementById("home-start").remove()</script>`;
+  return `<div id="home-start" data-at="${now}"><header class="flex h-(--header-h) items-center border-b border-hairline px-gutter"><a class="text-title font-emphasis" href="/">Fancy.cash</a></header><main class="mx-auto w-full max-w-(--content-max) px-gutter pb-section"><h1 class="sr-only">Cricket fixtures</h1><div class="flex h-12 items-center border-b border-hairline text-callout font-label">${label}</div><section id="home-start-rail" aria-label="Matches" class="pt-stack"><div role="list" aria-label="Match cards" class="-mx-gutter flex snap-x snap-mandatory gap-snug overflow-x-auto px-gutter [scrollbar-width:none]">${cards}</div></section></main></div><script>(function(){var s=document.getElementById("home-start");if(location.pathname!=="/"||new URLSearchParams(location.search).has("view")||location.hash.startsWith("#/")||!(Date.now()-Number(s.dataset.at)<${SNAPSHOT_MAX_AGE_MS})){s.remove();return}s.querySelectorAll("time[datetime]").forEach(function(t){try{t.textContent=new Date(t.getAttribute("datetime")).toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"})}catch(e){}})})()</script>`;
 }
 
 const crumbs = (site, items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site}${path}` })) });

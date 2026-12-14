@@ -41,6 +41,22 @@ def kind_code(kind: str) -> int:
     return KIND_CODE.get(kind, KIND_CODE["other"])
 
 
+# One competition under its sponsors' and divisions' names: its history, records and league page are one. A women's competition keeps its own name.
+EVENT_NAMES = {
+    "NatWest T20 Blast": "Vitality Blast", "Vitality Blast Men": "Vitality Blast", "T20 Blast": "Vitality Blast",
+    "LV= County Championship": "County Championship", "Specsavers County Championship": "County Championship",
+    "County Championship Division One": "County Championship", "County Championship Division Two": "County Championship",
+    "Royal London One-Day Cup": "One-Day Cup",
+    "MiWAY T20 Challenge": "CSA T20 Challenge", "Ram Slam T20 Challenge": "CSA T20 Challenge",
+    "The Marsh Cup": "One-Day Cup (Australia)", "Australia Domestic One-Day Cup": "One-Day Cup (Australia)",
+    "Marsh Sheffield Shield": "Sheffield Shield",
+}
+
+
+def one_event(name: str) -> str:
+    return EVENT_NAMES.get((name or "").strip(), name)
+
+
 def _is_legal(extras: dict) -> bool:
     return "wides" not in extras and "noballs" not in extras
 
@@ -82,7 +98,7 @@ def parse_match(mid: str, doc: dict) -> dict | None:
     m = {
         "id": mid, "date": dates[0], "fmt": fmt, "gender": 1 if info.get("gender") == "female" else 0,
         "intl": 1 if info.get("team_type") == "international" else 0,
-        "event": (info.get("event") or {}).get("name", "") if isinstance(info.get("event"), dict) else str(info.get("event") or ""),
+        "event": one_event((info.get("event") or {}).get("name", "") if isinstance(info.get("event"), dict) else str(info.get("event") or "")),
         "venue": info.get("venue", "") or "", "city": info.get("city", "") or "",
         "teams": list(info["teams"]), "winner": winner, "res": res, "overs": sched_overs, "bpo": bpo,
         "days": len(dates), "dls": dls, "full": int(bool(docs_innings)), "toss_winner": toss.get("winner", ""), "toss_decision": toss.get("decision", ""),

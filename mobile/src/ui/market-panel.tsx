@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { Text } from "@/ui/text";
@@ -7,11 +7,12 @@ import { Badge } from "@/ui/badge";
 import { Accordion } from "@/ui/accordion";
 import { Segmented } from "@/ui/segmented";
 import { Chips } from "@/ui/chips";
+import { useIsFocused } from "expo-router";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { lineSeries, oddsViews, type Series, type Tone } from "@/lib/market";
 import { heldAt } from "@cricket/engine/smooth-line.js";
-import { fmtOdds, sessionShown, withNow } from "@cricket/engine/market-series.js";
+import { fmtOdds, offeredNow, sessionShown, withNow } from "@cricket/engine/market-series.js";
 import { LinePlot } from "@/ui/line-plot";
 import { cap, color, d, dStrong, figure, fs, metric, radius, space, tint } from "@/ui/tokens";
 
@@ -167,7 +168,8 @@ export type TrailPick = { id?: string; player?: string; stat?: string };
 
 /** One in-play market's line since it first appeared (`/api/trail`), held up to now while the match is on. Nothing when it has no history. */
 export function LineTrail({ a, b, start, live, pick, title = "In-play line", style }: { a: string; b: string; start: string; live: boolean; pick: TrailPick; title?: string; style?: object }) {
-  const q = useQuery(trailQuery(a, b, start, live));
+  const focused = useIsFocused();
+  const q = useQuery({ ...trailQuery(a, b, start, live), subscribed: focused });
   const series = useMemo<Series[]>(() => {
     const points: Series["points"] = trailPoints(q.data, pick);
     const last = points[points.length - 1];
@@ -185,17 +187,21 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; sco
   const names = (match?.teams || []).map((t: any) => t.name).filter(Boolean);
   const [a, b] = names.length === 2 ? names : [fx?.a || "", fx?.b || ""];
   const start = match?.start || fx?.start || "";
-  const q = useQuery(marketQuery(a, b, start, match?.status === "live"));
+  const [open, setOpen] = useState<"" | "movement" | "scorecard">("");
+  const live = match?.status === "live";
+  const focused = useIsFocused();
+  const q = useQuery({ ...marketQuery(a, b, start, live, match?.id || "", open === "movement"), subscribed: focused });
+  const offered = useRef<any>(null);
+  offered.current = offeredNow(offered.current, match?.markets);
   const data = useMemo(() => withNow(q.data, match, q.dataUpdatedAt), [q.data, q.dataUpdatedAt, match]);
   const lines = useMemo(() => {
     const named = (list: any[], id: string, name: string) => (list || []).map((g: any) => ({ id: `${id}${g.inn}-${g.overs}`, name: `${name} ${g.overs} ov${g.inn > 1 ? ` · inn ${g.inn}` : ""}`, g }));
     return [...named(data?.session, "s", "Session"), ...named(data?.lambi, "l", "Run line")];
   }, [data]);
   const [pick, setPick] = useState("");
-  const [open, setOpen] = useState<"" | "movement" | "scorecard">("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;
-  const now = sessionShown(match?.markets || null, q.data?.session); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
+  const now = sessionShown(match?.markets || null, q.data?.session, undefined, undefined, offered.current); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
   const fallback = useMemo<[string, string]>(() => [a, b], [a, b]);
   const graphs = hasOdds || !!chosen;
   const hasCard = !!scorecard;
@@ -209,7 +215,7 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; sco
           badge="Beta"
           title={open === "movement" ? "Hide price & runs movement" : "Price & runs movement"}
           open={open === "movement"}
-          onToggle={(next) => setOpen(next ? "movement" : "")}
+          onToggle={(next) => { if (next && (live || !q.data)) void q.refetch(); setOpen(next ? "movement" : ""); }}
         >
           {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={fallback} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /> : null}
           {chosen ? (

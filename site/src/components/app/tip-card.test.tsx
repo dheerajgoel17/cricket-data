@@ -35,3 +35,11 @@ describe("TipCard pick and wording", () => {
     expect(title.className).toMatch(/break-words/);
   });
 });
+
+describe("heroWindow", () => {
+  it("says the big figure is every settled tip and how much of it the curve shows", async () => {
+    const { heroWindow } = await import("./tip-card");
+    expect(heroWindow({ won: 186, lost: 178, settled: 380, pnl: 33.48, hit: 0.51 }, 100)).toBe("All 380 settled (16 push or void) · curve shows the last 100");
+    expect(heroWindow({ won: 3, lost: 2, settled: 5, pnl: 1, hit: 0.6 }, 5)).toBe("All 5 settled");
+  });
+});
