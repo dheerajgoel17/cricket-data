@@ -113,5 +113,10 @@
   "edge": 0.0501,
   "start_utc": "2026-12-16T08:00:00Z",
   "alerted_at": "2026-12-13T23:08:13.280685+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-16|batter_milestone||Shafali Verma 50+ no|49.5|under": {
+  "edge": 0.0818,
+  "start_utc": "2026-12-16T08:00:00Z",
+  "alerted_at": "2026-12-14T01:35:40.310040+00:00"
  }
 }

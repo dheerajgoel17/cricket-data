@@ -1,4 +1,60 @@
 {
- "generated_at_ist": "2026-12-14 06:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-14 07:00 IST",
+ "alerts": [
+  {
+   "event_key": "female|India Women|South Africa Women|2026-12-16",
+   "match": "South Africa (W) vs India (W)",
+   "start_utc": "2026-12-16T08:00:00Z",
+   "start_ist": "2026-12-16 13:30 IST",
+   "format": "ODI",
+   "gender": "female",
+   "market_type": "batter_milestone",
+   "market": "To score a Half-Century",
+   "team_scope": "",
+   "selection": "Shafali Verma 50+ no",
+   "player_matched_as": "Shafali Verma",
+   "player_id": "d8f59089",
+   "player_team": "India Women",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.38,
+   "best_source": "feedk_leoal",
+   "effective_odds_after_commission": 1.38,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0719,
+   "implied_prob": 0.7246,
+   "fair_odds": 1.276,
+   "fair_prob": 0.7839,
+   "model_prob": 0.7851,
+   "market_prob": 0.783,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0818,
+   "edge_pct": 8.18,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 79% vs market 78% for 50+ runs; form 30.9 runs/inn recency-weighted ODI (n_eff 11.6; last 5: 51, 8, 64, 4, 87), bats in 96% of games played; venue unknown/unmatched (venue terms neutral)",
+   "notes": "2 market source(s) for fair price; model 0.785 vs market 0.783; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 11.6,
+    "expected": 32.83,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.956,
+    "venue_matched": null,
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": null,
+   "weather": null,
+   "alert_id": "8931d847f865a7ad",
+   "alert_key": "female|India Women|South Africa Women|2026-12-16|batter_milestone||Shafali Verma 50+ no|49.5|under",
+   "alerted_at_ist": "2026-12-14 07:05 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
