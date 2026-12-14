@@ -65,6 +65,9 @@ export default async function handler(req, res, fetchImpl = fetch) {
     res.setHeader("x-relay-upstream-status", String(r.status));
     const sc = r.headers.get("set-cookie");
     if (sc) res.setHeader("x-relay-set-cookie", sc.slice(0, 500));
+    // A redirect's target goes back under its own name: a `Location` header would make the caller follow it straight to the book.
+    const to = r.headers.get("location");
+    if (to) res.setHeader("x-relay-location", to.slice(0, 1000));
     res.end(Buffer.from(await r.arrayBuffer()));
   } catch (e) {
     res.statusCode = 502;

@@ -64,6 +64,9 @@ export default {
       });
       const sc = r.headers.get("set-cookie");
       if (sc) headers.set("x-relay-set-cookie", sc.slice(0, 500));
+      // A redirect's target goes back under its own name: a `Location` header would make the caller follow it straight to the book.
+      const to = r.headers.get("location");
+      if (to) headers.set("x-relay-location", to.slice(0, 1000));
       return new Response(r.body, { status: r.status, headers });
     } catch (e) {
       return new Response(`upstream error: ${String(e).slice(0, 100)}`, { status: 502 });

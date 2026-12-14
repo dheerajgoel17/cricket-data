@@ -90,6 +90,14 @@ test("RELAY_ALLOW_EXTRA admits a host that is not on RELAY_ALLOW", async () => {
   assert.equal((await call({ headers: { "x-relay-key": "k-123" }, query: { u: "https://evil.example/x" } }, answer(200, "{}"))).code, 403);
 });
 
+test("a redirect is passed back under its own header: the caller never follows it around the relay", async () => {
+  const f = async () => new Response(null, { status: 301, headers: { location: "https://new.hub.example/a?b=1" } });
+  const res = await call({ headers: { "x-relay-key": "k-123" }, query: { u: "https://hub.example/a?b=1" } }, f);
+  assert.equal(res.code, 301);
+  assert.equal(res.headers["x-relay-location"], "https://new.hub.example/a?b=1");
+  assert.equal(res.headers.location, undefined);
+});
+
 test("Feed H has its own allow list, added to the others", () => {
   const list = allowList({ RELAY_ALLOW: "a.example", RELAY_ALLOW_EXTRA: "b.example", RELAY_ALLOW_FEEDH: "h.example" });
   assert.ok(["a.example", "b.example", "h.example", "www.h.example"].every((host) => allowed(host, list)) && !allowed("c.example", list));

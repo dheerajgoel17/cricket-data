@@ -73,3 +73,11 @@ test("allowed() and same() for the Vercel hop", () => {
   assert.ok(allowed("a.b.example", "b.example") && !allowed("xb.example", "b.example"));
   assert.ok(same("abc", "abc") && !same("abc", "abd"));
 });
+
+test("Vercel relay: a redirect is passed back under its own header, never as Location", async () => {
+  const f = async () => new Response(null, { status: 302, headers: { location: "https://new.hub.example/x" } });
+  const res = await call({ headers: { "x-relay-key": "k-123" }, query: { u: "https://hub.example/x" } }, f);
+  assert.equal(res.code, 302);
+  assert.equal(res.headers["x-relay-location"], "https://new.hub.example/x");
+  assert.equal(res.headers.location, undefined);
+});
