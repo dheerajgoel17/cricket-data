@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -141,37 +139,23 @@ export function MatchChip({ f }: { f: any }) {
   );
 }
 
-/** Cards shown in the desktop grid before "Show all": two rows at four across. */
-export const RAIL_GRID_FIRST = 8;
-
-/**
- * Native snap rail of FixtureCards (iOS momentum, one-card snap). On a phone and tablet each card is `--fixture-card` (80% of the screen) so the next match peeks.
- * From `lg` the rail becomes a wrapping grid (as many `--fixture-card` columns as fit, three or four), the first `RAIL_GRID_FIRST` cards with a "Show all" for the rest,
- * so a desktop never scrolls sideways through a one-row strip. The home phase tabs (In play / Pre-match / Completed) pick which cards sit here.
- */
+/** Native snap rail of FixtureCards (iOS momentum, one-card snap). On a phone each card is `--fixture-card` (80% of the screen) so the next match peeks; from `lg` the token is a fixed rem. The home phase tabs (In play / Pre-match / Completed) pick which cards sit here. */
 export function FixtureRail({ fx }: { fx: any[] }) {
   usePreloadTeams(fx.slice(0, 8).flatMap((f) => [f.a, f.b]));
-  const [all, setAll] = useState(false);
   if (!fx.length) return null;
-  const more = fx.length - RAIL_GRID_FIRST;
   return (
-    <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER }} aria-label="Matches" className="flex flex-col gap-snug">
+    <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER }} aria-label="Matches">
       <div
         role="list"
         aria-label="Match cards"
-        className="-mx-gutter flex snap-x snap-mandatory gap-snug overflow-x-auto overscroll-x-contain px-gutter [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [scroll-padding-inline:var(--gutter)] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:snap-none lg:grid-cols-[repeat(auto-fill,minmax(var(--fixture-card),1fr))] lg:overflow-visible lg:px-0"
+        className="-mx-gutter flex snap-x snap-mandatory gap-snug overflow-x-auto overscroll-x-contain px-gutter [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [scroll-padding-inline:var(--gutter)] [&::-webkit-scrollbar]:hidden"
       >
         {fx.map((f, i) => (
-          <div key={`${f.id}${f.a}${f.b}`} role="listitem" className={cn("w-(--fixture-card) shrink-0 snap-start lg:w-auto", !all && i >= RAIL_GRID_FIRST && "lg:hidden")}>
+          <div key={`${f.id}${f.a}${f.b}`} role="listitem" className="w-(--fixture-card) shrink-0 snap-start">
             <FixtureCard f={f} i={i} />
           </div>
         ))}
       </div>
-      {more > 0 ? (
-        <Button variant="secondary" onClick={() => setAll((v) => !v)} aria-expanded={all} className="hidden h-control self-center rounded-full lg:inline-flex">
-          {all ? "Show fewer matches" : `Show all ${fx.length} matches`}
-        </Button>
-      ) : null}
     </motion.section>
   );
 }
