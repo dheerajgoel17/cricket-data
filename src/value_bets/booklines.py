@@ -179,6 +179,31 @@ def _fancy_key(x: dict):
     return (x.get("match"), x.get("key"), x.get("scope"), x.get("team") or "", x.get("inn", 0), x.get("line"), x.get("source"), x.get("kind"))
 
 
+SAME_START = dt.timedelta(minutes=90)  # one match however its books stamp it, as in cricket_site.sides.find_scheduled
+
+
+def _meetings(*docs: dict | None):
+    """-> f(row): which meeting of its two sides a row is on, as a start time. The same sides meet again (the next day, or twice in one day) and each match has its own prices, so nothing
+    is compared or merged by the teams' names alone. A row within ``SAME_START`` of a start already seen for its match is that meeting; ``docs`` are read in order, so the first names them."""
+    seen: dict = defaultdict(list)
+
+    def of(row: dict):
+        st = parse_ts(row.get("start_utc"))
+        if not st:
+            return row.get("start_utc")
+        known = seen[row.get("match")]
+        found = next((a for a in known if abs(st - a) <= SAME_START), None)
+        if found is None:
+            known.append(st)
+        return found or st
+
+    for doc in docs:
+        for kind in ("lines", "fancy"):
+            for x in (doc or {}).get(kind) or []:
+                of(x)
+    return of
+
+
 def hold_started(book: dict, prev: dict | None, now: dt.datetime) -> tuple[dict, dict]:
     """The pull without the lines and fancy lines of a match that has started and that the previous published file did not have: ``(book, {"lines": n, "fancy": n})`` with the counts held back.
 
@@ -194,8 +219,14 @@ def hold_started(book: dict, prev: dict | None, now: dt.datetime) -> tuple[dict,
         return book, none
     prev = rescope_prev(prev)
     _, starts = _test_starts(prev, book)
-    known = {"lines": {_line_key(x) for x in prev.get("lines") or []}, "fancy": {_fancy_key(x) for x in prev.get("fancy") or []}}
+    meet = _meetings(book, prev)
     keyed = {"lines": _line_key, "fancy": _fancy_key}
+
+    def meeting(row: dict):
+        first = _first_start(row, starts)
+        return meet({**row, "start_utc": first[1]} if first else row)
+
+    known = {kind: {(key(x), meeting(x)) for x in prev.get(kind) or []} for kind, key in keyed.items()}
 
     def begun(row: dict) -> bool:
         first = _first_start(row, starts)
@@ -204,28 +235,28 @@ def hold_started(book: dict, prev: dict | None, now: dt.datetime) -> tuple[dict,
 
     out, held = dict(book), dict(none)
     for kind, key in keyed.items():
-        keep = [x for x in book.get(kind) or [] if key(x) in known[kind] or not begun(x)]
+        keep = [x for x in book.get(kind) or [] if (key(x), meeting(x)) in known[kind] or not begun(x)]
         held[kind] = len(book.get(kind) or []) - len(keep)
         out[kind] = keep
     return out, held
 
 
-def _quotes(doc: dict | None) -> dict[tuple, set]:
+def _quotes(doc: dict | None, meet) -> dict[tuple, set]:
     """``{(kind, who, source, book kind): lines}`` one source quotes on one market of one match: a player's stat (``who`` = match, player, stat, innings) or a fancy market
     (match, key, scope, team, innings). More than one line for a key is a ladder of alternatives, which is not a move."""
     out: dict[tuple, set] = defaultdict(set)
     for x in (doc or {}).get("lines") or []:
         for b in x.get("books") or []:
             if x.get("line") is not None:
-                out[("line", (x.get("match"), x.get("pid") or x.get("player"), x.get("stat"), x.get("inn", 0)), b.get("source"), b.get("kind"))].add(float(x["line"]))
+                out[("line", (x.get("match"), meet(x), x.get("pid") or x.get("player"), x.get("stat"), x.get("inn", 0)), b.get("source"), b.get("kind"))].add(float(x["line"]))
     for x in (doc or {}).get("fancy") or []:
         if x.get("line") is not None and x.get("source"):
-            out[("fancy", (x.get("match"), x.get("key"), x.get("scope"), x.get("team") or "", x.get("inn", 0)), x.get("source"), x.get("kind"))].add(float(x["line"]))
+            out[("fancy", (x.get("match"), meet(x), x.get("key"), x.get("scope"), x.get("team") or "", x.get("inn", 0)), x.get("source"), x.get("kind"))].add(float(x["line"]))
     return out
 
 
-def _move_id(m: dict) -> tuple:
-    return (m["t"], m.get("match"), m.get("pid") or m.get("key"), m.get("stat") or m.get("scope"), (m.get("team") or "") if m["t"] == "fancy" else "", m.get("inn", 0), m.get("source"), m.get("kind"))
+def _move_id(m: dict, meet) -> tuple:
+    return (m["t"], m.get("match"), meet(m), m.get("pid") or m.get("key"), m.get("stat") or m.get("scope"), (m.get("team") or "") if m["t"] == "fancy" else "", m.get("inn", 0), m.get("source"), m.get("kind"))
 
 
 def track_moves(book: dict, prev: dict | None, now: dt.datetime) -> list[dict]:
@@ -236,17 +267,18 @@ def track_moves(book: dict, prev: dict | None, now: dt.datetime) -> list[dict]:
     Only a match that has not started is tracked (a started match's lines are held: ``hold_started``), and only a source that quotes exactly one line before and after (a ladder of
     alternative lines is not one price moving). The source's line before is the latest move's ``line`` when it has one: the previous file keeps an old line beside the new within ``PRE_HOLD`` of the start
     (``carry_started``), so its lines alone would be a ladder. Moves of a match go with the match (``LIVE_KEEP``, ``TEST_KEEP``). Nothing here prices or changes a line."""
-    moves = {_move_id(m): m for m in (prev or {}).get("moves") or [] if isinstance(m, dict) and m.get("t")}
+    meet = _meetings(book, prev)
+    moves = {_move_id(m, meet): m for m in (prev or {}).get("moves") or [] if isinstance(m, dict) and m.get("t")}
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    before, after = _quotes(rescope_prev(prev) if prev else None), _quotes(book)
+    before, after = _quotes(rescope_prev(prev) if prev else None, meet), _quotes(book, meet)
     meta: dict[tuple, dict] = {}
     for x in book.get("lines") or []:
         for b in x.get("books") or []:
-            meta[("line", (x.get("match"), x.get("pid") or x.get("player"), x.get("stat"), x.get("inn", 0)), b.get("source"), b.get("kind"))] = {
+            meta[("line", (x.get("match"), meet(x), x.get("pid") or x.get("player"), x.get("stat"), x.get("inn", 0)), b.get("source"), b.get("kind"))] = {
                 "t": "line", "match": x.get("match"), "start_utc": x.get("start_utc"), "pid": x.get("pid"), "player": x.get("player"), "team": x.get("team"),
                 "fmt": x.get("fmt"), "stat": x.get("stat"), **({"inn": x["inn"]} if x.get("inn") else {}), "source": b.get("source"), "kind": b.get("kind")}
     for x in book.get("fancy") or []:
-        meta[("fancy", (x.get("match"), x.get("key"), x.get("scope"), x.get("team") or "", x.get("inn", 0)), x.get("source"), x.get("kind"))] = {
+        meta[("fancy", (x.get("match"), meet(x), x.get("key"), x.get("scope"), x.get("team") or "", x.get("inn", 0)), x.get("source"), x.get("kind"))] = {
             "t": "fancy", "match": x.get("match"), "start_utc": x.get("start_utc"), "key": x.get("key"), "scope": x.get("scope"), **({"team": x["team"]} if x.get("team") else {}),
             "fmt": x.get("fmt"), **({"inn": x["inn"]} if x.get("inn") else {}), "source": x.get("source"), "kind": x.get("kind")}
     for k, now_lines in after.items():
@@ -255,16 +287,16 @@ def track_moves(book: dict, prev: dict | None, now: dt.datetime) -> list[dict]:
         if len(now_lines) != 1 or not st or st <= now:
             continue
         (line,) = now_lines
-        old = moves.get(_move_id(m))
+        old = moves.get(_move_id(m, meet))
         was = old["line"] if old else (next(iter(before[k])) if len(before.get(k, ())) == 1 else None)
         if was is None or was == line:
             continue
         opened = old["open"] if old else was
         n = (old["n"] if old else 0) + 1
         if line == opened:
-            moves.pop(_move_id(m), None)
+            moves.pop(_move_id(m, meet), None)
             continue
-        moves[_move_id(m)] = {**m, "open": opened, "line": line, "at": stamp, "n": n}
+        moves[_move_id(m, meet)] = {**m, "open": opened, "line": line, "at": stamp, "n": n}
 
     def keep(m: dict) -> bool:
         st = parse_ts(m.get("start_utc"))
@@ -352,6 +384,8 @@ def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list |
     A Test is one match: books restamp ``start_utc`` each morning, so rows of the same pair within ``TEST_KEEP`` keep the earliest start
     (the first morning) and merge by player / stat / inn / line. A first-innings line is not dropped when a later day's pull only has the match total.
 
+    Rows merge only within one meeting (``_meetings``): the next match of a series has its own prices.
+
     Player lines (limited-overs too) merge by player / stat / inn / line: books drop off at different times, so a post-start pull that still has
     one book must not wipe another book's closing line for the same match. Fancy rows merge by market / team / line / source the same way.
     Events still key by match (and start for limited overs). When the same player line is in both pulls, sources the new pull lacks are kept
@@ -391,11 +425,13 @@ def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list |
         return (x.get("start_utc") or "", x.get("match") or "", x.get("player") or "", x.get("stat") or x.get("key") or "", x.get("team") or "", x.get("inn", 0),
                 line if isinstance(line, (int, float)) else 0.0)
 
+    meet = _meetings(book, prev)
+
     def row_key(kind: str, x: dict):
         if kind == "lines":
-            return _line_key(x)
+            return _line_key(x), meet(x)
         if kind == "fancy":
-            return _fancy_key(x)
+            return _fancy_key(x), meet(x)
         return x.get("match") if is_test(x) else (x.get("match"), x.get("start_utc"))
 
     def merge_books(cur: dict, old: dict) -> dict:
