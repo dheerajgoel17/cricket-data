@@ -599,6 +599,24 @@ def test_a_scheduled_first_class_match_is_filed_as_first_class_never_as_a_test()
     assert {x["match"]: x["fmt"] for x in book["lines"]} == {"Mumbai vs Delhi": "FC", "India vs Australia": "Test"}
 
 
+def test_the_finished_file_has_one_row_per_line_however_a_match_was_spelt():
+    from value_bets.booklines import one_row
+
+    def line(match, start, book, pid="p1", value=24.5):
+        return {"match": match, "start_utc": start, "pid": pid, "stat": "runs", "line": value, "fmt": "T20", "competition": "",
+                "books": [{"source": book, "kind": "bookmaker", "over": 1.8, "under": 1.8}]}
+
+    start = "2026-12-13T14:30:00Z"
+    total = {"key": "team_total_runs", "scope": "team", "team": "Gulf Giants", "line": 160.5, "source": "A", "kind": "bookmaker", "start_utc": start, "competition": ""}
+    book = {"lines": [line("Desert Vipers vs Gulf Giants", start, "A"), line("Gulf Giants vs Desert Vipers", start, "A"), line("Gulf Giants vs Desert Vipers", start, "B"),
+                      line("Desert Vipers vs Gulf Giants", start, "A", pid="p2"), line("Desert Vipers vs Gulf Giants", "2026-12-14T14:30:00Z", "A")],
+            "fancy": [{**total, "match": "Desert Vipers vs Gulf Giants"}, {**total, "match": "Gulf Giants vs Desert Vipers"}]}
+    assert one_row(book) == 3
+    assert [(x["pid"], x["start_utc"], [b["source"] for b in x["books"]]) for x in book["lines"]] == [
+        ("p1", start, ["A", "B"]), ("p2", start, ["A"]), ("p1", "2026-12-14T14:30:00Z", ["A"])]  # the next day's meeting keeps its own row
+    assert len(book["fancy"]) == 1
+
+
 def test_legacy_session_totals_are_not_carried_or_relabelled_without_overs():
     from value_bets.booklines import book_lines, rescope_prev
 

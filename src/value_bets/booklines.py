@@ -501,6 +501,27 @@ def one_name(docs: list) -> int:
     return n
 
 
+def one_row(book: dict, prev: dict | None = None) -> int:
+    """``one_name`` again over the finished file, then one row per line: a row healed from an older match file can bring a second spelling back after the first pass, and the
+    site then lists the same bookmaker twice. The books of both rows are joined, and the row already there wins. Returns how many rows went."""
+    one_name([prev, book])
+    meet, gone = _meetings(book), 0
+    for kind, key in (("lines", _line_key), ("fancy", _fancy_key)):
+        by: dict = {}
+        for x in book.get(kind) or []:
+            k = (key(x), meet(x))
+            if k not in by:
+                by[k] = x
+                continue
+            gone += 1
+            if kind == "lines":
+                books = {(b.get("source"), b.get("kind")): b for b in [*(x.get("books") or []), *(by[k].get("books") or [])]}
+                by[k] = {**by[k], "books": [books[s] for s in sorted(books, key=str)]}
+        if kind in book:
+            book[kind] = list(by.values())
+    return gone
+
+
 def map_to_schedule(docs: list, fixtures: list[dict]) -> list[dict]:
     """Rename a book's match to the schedule's own when it is that match under other names, and say what was renamed.
 

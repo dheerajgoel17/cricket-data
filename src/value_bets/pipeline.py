@@ -1073,6 +1073,8 @@ def run():
     except Exception as e:
         log(f"archive heal failed: {e!r}")
     booklines.label_first_class(book, fixtures)  # rows healed from an older archive file say Test
+    if twice := booklines.one_row(book, prev_book):
+        log(f"one row per line: {twice} repeated rows joined")
     try:  # a price or a line move one meeting took from another of the same sides, from before they were told apart
         book, gone = archive.own_meeting_only(book, config.ARCHIVE, now)
         if gone:
