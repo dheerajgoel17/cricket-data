@@ -118,5 +118,10 @@
   "edge": 0.0818,
   "start_utc": "2026-12-16T08:00:00Z",
   "alerted_at": "2026-12-14T01:35:40.310040+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_runs||Nathan McSweeney under 21.5|21.5|under": {
+  "edge": 0.0638,
+  "start_utc": "2026-12-15T08:15:00Z",
+  "alerted_at": "2026-12-14T02:35:21.974254+00:00"
  }
 }
