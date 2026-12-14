@@ -579,7 +579,7 @@ def test_a_new_host_the_relay_refuses_says_to_add_it(monkeypatch):
     _moved_book(monkeypatch, answer)
     with pytest.raises(urllib.error.HTTPError) as ei:
         feedh.fetch(STAMP)
-    assert ei.value.code == 403 and "RELAY_ALLOW_EXTRA" in _reason(ei.value)
+    assert ei.value.code == 403 and "RELAY_ALLOW_FEEDH" in _reason(ei.value)
 
 
 def test_a_redirect_loop_ends(monkeypatch):

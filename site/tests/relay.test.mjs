@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { allowed, same, upstreamHeaders } from "../../relay/worker.js";
+import worker, { allowList, allowed, same, upstreamHeaders } from "../../relay/worker.js";
 
 const envOf = () => ({ RELAY_KEY: process.env.RELAY_KEY, RELAY_ALLOW: process.env.RELAY_ALLOW, RELAY_ALLOW_EXTRA: process.env.RELAY_ALLOW_EXTRA });
 const call = async (req, fetchImpl) => {
@@ -96,4 +96,9 @@ test("a redirect is passed back under its own header: the caller never follows i
   assert.equal(res.code, 301);
   assert.equal(res.headers["x-relay-location"], "https://new.hub.example/a?b=1");
   assert.equal(res.headers.location, undefined);
+});
+
+test("Feed H has its own allow list, added to the others", () => {
+  const list = allowList({ RELAY_ALLOW: "a.example", RELAY_ALLOW_EXTRA: "b.example", RELAY_ALLOW_FEEDH: "h.example" });
+  assert.ok(["a.example", "b.example", "h.example", "www.h.example"].every((host) => allowed(host, list)) && !allowed("c.example", list));
 });

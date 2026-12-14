@@ -210,7 +210,7 @@ def request(url: str, moved: dict[str, str] | None = None):
             if not 300 <= e.code < 400:
                 detail = _http_body(e)
                 if hop and detail == "host not allowed":
-                    detail = "the book moved to a host the relay refuses: add it to RELAY_ALLOW_EXTRA (docs/OPERATIONS.md)"
+                    detail = "the book moved to a host the relay refuses: add it to RELAY_ALLOW_FEEDH (docs/OPERATIONS.md)"
                 raise urllib.error.HTTPError(e.url, e.code, detail or e.reason, e.hdrs, None) from e
             location = (e.hdrs.get("x-relay-location") if e.hdrs else None) or ""
             new = moved_root(at, location) if location else None
