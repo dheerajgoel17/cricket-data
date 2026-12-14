@@ -42,7 +42,7 @@ const CHIP_CLEAR: Record<string, Record<string, string>> = {
 import { useFixtures, useRunPlan } from "@/hooks/useEngine";
 import { useLiveDoc } from "@/hooks/useLive";
 import { liveForFixture, lineNotIn, linePlayerTeam, lineStanding, playerFixtureAt } from "@cricket/engine/live.js";
-import { venueStem } from "@cricket/engine/markets.js";
+import { sameVenue } from "@cricket/engine/markets.js";
 import { matchPhase, matchSide, pickPricedMatch, teamIndexByName } from "@cricket/engine/next-match.js";
 import { bookVariant } from "@/lib/books";
 import { MatchupRates, NextFilters, NextMatch, UnpricedNote } from "@/components/app/next-match";
@@ -385,7 +385,7 @@ function useNextMatch(doc: any, pid: string, idx: number, fmt: string, team: str
     const opp = listed(oppRaw);
     const mine = listed(mineRaw);
     const ground = String(row?.venue || "");
-    const known = ground ? (store.venues as string[]).find((n) => venueStem(n) === venueStem(ground)) : undefined; // the data spells a ground several ways
+    const known = ground ? (store.venues as string[]).find((n) => sameVenue(n, ground)) : undefined; // the data spells a ground several ways
     return { match, start, competition, team: mine, opp, ground, known, priced: !!priced, phase, id: row?.id ? String(row.id) : undefined };
   }, [doc, pid, idx, fmt, team, player, lastGame, prefer, fixtures.data, live.data, state.data, store, identity, linked]);
 }

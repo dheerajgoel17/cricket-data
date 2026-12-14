@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { ChevronRightIcon, MapPinIcon } from "@heroicons/react/24/outline";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { RULES } from "@cricket/engine/rules.js";
+import { groundRows } from "@cricket/engine/markets.js";
 import { useData } from "@/lib/data";
 import { localWhen, num, odds, pc, tzName } from "@/lib/format";
 import { Crumbs, DataTable, DirectoryList, Muted, OddsText, PageTitle, StatTile } from "@/components/app/page";
@@ -173,11 +174,13 @@ export function TeamsPage() {
   const [text, setText] = useState(q.q || "");
   const rows = useMemo((): [string, number, number][] => {
     const t = text.trim();
-    if (tab === "venues" && t.length >= 2) return rz.venues(t, 60).map((v: { name: string; idx: number }) => [v.name, v.idx, rz.venueCount[v.idx]] as [string, number, number]);
+    if (tab === "venues" && t.length >= 2) return groundRows(store.venues, rz.venueCount, rz.venues(t, 60).map((v: { idx: number }) => v.idx)) as [string, number, number][];
     const counts = tab === "teams" ? rz.teamCount : rz.venueCount;
     const names: string[] = tab === "teams" ? store.teams.map((_: any, i: number) => store.teamName(i)) : store.venues;
     const q = t.toLowerCase();
-    return names.map((n, i) => [n, i] as [string, number]).filter(([n]) => !q || n.toLowerCase().includes(q)).sort((a, b) => counts[b[1]] - counts[a[1]]).slice(0, 60).map(([n, i]) => [n, i, counts[i]] as [string, number, number]);
+    const found = names.map((n, i) => [n, i] as [string, number]).filter(([n]) => !q || n.toLowerCase().includes(q)).sort((a, b) => counts[b[1]] - counts[a[1]]);
+    if (tab === "venues") return (groundRows(store.venues, counts, found.map(([, i]) => i)) as [string, number, number][]).sort((a, b) => b[2] - a[2]).slice(0, 60);
+    return found.slice(0, 60).map(([n, i]) => [n, i, counts[i]] as [string, number, number]);
   }, [tab, text, store, rz]);
   return (
     <div className="flex flex-col gap-stack">
