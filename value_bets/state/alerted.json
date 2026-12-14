@@ -133,5 +133,10 @@
   "edge": 0.073,
   "start_utc": "2026-12-15T04:30:00Z",
   "alerted_at": "2026-12-14T20:34:06.398938+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||Georgia Voll under 37.5|37.5|under": {
+  "edge": 0.0685,
+  "start_utc": "2026-12-15T04:30:00Z",
+  "alerted_at": "2026-12-14T21:34:47.699677+00:00"
  }
 }
