@@ -64,6 +64,9 @@ export type HotScope =
   | { day: number }                                            // the home: the lines of one local day
   | { teams: [string, string]; archive: boolean; start?: string; fmt?: string };            // a fixture page: the lines of that pair of sides (an archived match whatever its age)
 
+/** A fixture page that knows its match shows that match's lines whatever their age: the price file can hold a match a while longer than the home keeps it. */
+export const anyAge = (scope: HotScope): boolean => "teams" in scope && (scope.archive || !!scope.start);
+
 /**
  * The priced lines to score. The home scores one day's lines at a time (today by default, another of the next `HOT_DAYS` when asked): every other day's lines would be scored and then thrown
  * away by the day filter, and each one costs a player file. A fixture page scores only its own two sides.
@@ -72,7 +75,7 @@ export function hotLines(lines: any[], scope: HotScope, now = Date.now()): any[]
   const priced = (l: any) => l.start_utc && l.books?.length;
   if ("teams" in scope) {
     const fixture = { a: scope.teams[0], b: scope.teams[1], start: scope.start, fmt: scope.fmt };
-    return lines.filter((l) => priced(l) && sameFixture(l, fixture) && (scope.archive || Date.parse(l.start_utc) > now - keepMsFor(l.fmt)));
+    return lines.filter((l) => priced(l) && sameFixture(l, fixture) && (anyAge(scope) || Date.parse(l.start_utc) > now - keepMsFor(l.fmt)));
   }
   return lines.filter((l) => priced(l) && hotDay(l.start_utc, l.fmt, now) === scope.day);
 }

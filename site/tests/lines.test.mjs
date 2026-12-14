@@ -220,6 +220,13 @@ test("withArchive leaves the live doc as it is when it still has the match's lin
   assert.equal(withArchive(undefined, ENTRY).lines.length, 1);
 });
 
+test("withArchive puts the stored results on the lines the price file still holds for that match, and on no other", () => {
+  const mine = { ...L(17.5, 1.85, 1.95), match: "New Zealand vs India", start_utc: "2026-10-27T07:00:00Z" };
+  const next = { ...mine, start_utc: "2026-10-29T07:00:00Z" };
+  const doc = withArchive({ lines: [mine, next], fancy: [] }, { ...ENTRY, results: [{ pid: "ab12", stat: "runs", value: 31 }] });
+  assert.deepEqual(doc.lines.map((l) => l.result), [31, undefined]);
+});
+
 test("withArchive still adds the pre-match lines when the live doc holds only in-play rows of the started match", () => {
   const fx = archiveFixture(ENTRY);
   const liveFancy = { ...ENTRY.fancy[0], match: ENTRY.match, start_utc: ENTRY.start_utc, live: true }, liveLine = { ...ENTRY.lines[0], match: ENTRY.match, competition: ENTRY.competition, start_utc: ENTRY.start_utc, pid: "zz99", books: [{ source: "x", kind: "bookmaker", over: 1.9, under: 1.9, live: true }] };

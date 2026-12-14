@@ -5,7 +5,7 @@ import { Platform } from "react-native";
 import { booksOf, groupByChip, lineKey, scoreLine, seedRow } from "@cricket/engine/hot-rows.js";
 import { prioritizeHotGroups, shouldPublishHot } from "@/lib/hot-priority";
 import { span } from "@/lib/perf";
-import { byShard, hotDay, hotLines, pool, type HotScope } from "@site/lib/hot-lines";
+import { anyAge, byShard, hotDay, hotLines, pool, type HotScope } from "@site/lib/hot-lines";
 
 export const MAX_ROWS = 30;
 /** Player files fetched at a time: several at once (they are latency-bound), few enough that the first ones land early. */
@@ -30,6 +30,7 @@ const REST_MS = Platform.OS === "android" ? 12 : 4;
 /** The rows for one day of priced lines, or for one match (`scope`: `{ day }` or `{ teams, archive }`). `onRows` is given the rows so far while the player files are still coming in. */
 export async function scoreHotRows({ store, rz, loadStore, lines, fixtures, scope, now = Date.now(), onRows, seed, names = null, seedOnly = false, innings }: { store?: any; rz?: any; loadStore?: () => Promise<{ store: any; rz: any }>; lines: any[]; fixtures: any[]; scope: HotScope; now?: number; onRows?: (rows: Row[]) => void; seed?: Record<string, any> | null; names?: Record<string, string> | null; /** When set, return seeded rows only — do not pull matches.json for leftovers (Android Home cold start). */ seedOnly?: boolean; innings?: "first" | "second" }): Promise<Row[]> {
   const todays = hotLines(lines || [], scope, now);
+  const graceMs = anyAge(scope) ? Infinity : undefined; // a match's own page keeps its lines at any age
   // one row per player, stat and match: a series has several matches between the same sides, each priced on its own. A live line is a row of its own beside the pre-match one (that stays: it is the bet we settle).
   const keys = new Map<string, any>();
   for (const l of todays) keys.set(lineKey(l), l);
@@ -41,7 +42,7 @@ export async function scoreHotRows({ store, rz, loadStore, lines, fixtures, scop
   // lines the published file already scored (the history part; the prices are the books' own, now) need no player files and no plan: they are rows at once
   const todo: any[] = [];
   for (const l of keys.values()) {
-    const row = seed && !innings ? seedRow({ store, l, b: booksOf(l, byChip, now), rec: seed[lineKey(l)], names }) : null;
+    const row = seed && !innings ? seedRow({ store, l, b: booksOf(l, byChip, now, graceMs), rec: seed[lineKey(l)], names }) : null;
     if (row) out.push({ ...row, day: hotDay(row.start, l.fmt, now) }); else todo.push(l);
   }
   if (out.length) onRows?.([...out]);
@@ -53,7 +54,7 @@ export async function scoreHotRows({ store, rz, loadStore, lines, fixtures, scop
   await store.ready;
   const score = async (l: any) => {
     const tp = Date.now();
-    const r = await scoreLine({ store, rz, l, byChip, fixtures, now, year, names, innings });
+    const r = await scoreLine({ store, rz, l, byChip, fixtures, now, year, names, innings, graceMs });
     plan += Date.now() - tp;
     if (r) out.push({ ...r, day: hotDay(r.start, l.fmt, now) });
   };

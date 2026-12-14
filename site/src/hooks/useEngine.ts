@@ -32,7 +32,9 @@ export function useFixtureBooks(id: string) {
   const lines = useLinesLive();
   const listed = (fixtures.data || []).find((f) => f.id === id) ?? (fixtures.data || []).find((f) => sameFixtureId(f.id, id));
   const books = listed ? preMatchBooks(lines.data, listed) : { props: false, fancy: false };
-  const need = !fixtures.isLoading && !lines.isLoading && (!listed || !books.props || !books.fancy);
+  // the price file can hold a finished match after the home has let it go; its stored results are in the archive file
+  const old = !!listed && listed.status === "Completed" && !startedSince(listed, keepMsFor(listed.fmt), Date.now());
+  const need = !fixtures.isLoading && !lines.isLoading && (!listed || !books.props || !books.fancy || old);
   const fid = listed?.id ?? id;
   const archive = useQuery({ queryKey: ["archive", fid], enabled: need, queryFn: () => loadArchive(fid), staleTime: Infinity });
   const entry = need ? archive.data ?? null : null;

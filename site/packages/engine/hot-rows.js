@@ -76,11 +76,11 @@ export function groupByChip(lines) {
 }
 
 /** The books' view of one line (`bookLinesFor`), from only the lines of its own match and kind. Null when no book has it. */
-export function booksOf(l, byChip, now) {
+export function booksOf(l, byChip, now, graceMs = keepMsFor(l.fmt)) {
   const chip = matchChipId(l.match, l.start_utc, l.fmt);
   const live = isLiveLine(l);
   const split = separateLiveThreshold(l.stat, live);
-  return bookLinesFor({ lines: (byChip.get(chip) ?? []).filter((x) => isLiveLine(x) === live && (!split || x.line === l.line)) }, l.pid, l.stat, l.fmt, now, keepMsFor(l.fmt), lineScope(l));
+  return bookLinesFor({ lines: (byChip.get(chip) ?? []).filter((x) => isLiveLine(x) === live && (!split || x.line === l.line)) }, l.pid, l.stat, l.fmt, now, graceMs, lineScope(l));
 }
 
 /** The opponent of the line's team in "A vs B". */
@@ -186,11 +186,11 @@ export function rowOf({ store, l, b, idx, hist, venue, opp, names }) {
 
 /**
  * Score one line from scratch after loading the player's shard.
- * @param {{store: any, rz: any, l: any, byChip: Map<any, any>, fixtures: any[], now: number, year: string, innings?: "first" | "second" | null, names?: Record<string, string> | null}} options
+ * @param {{store: any, rz: any, l: any, byChip: Map<any, any>, fixtures: any[], now: number, year: string, innings?: "first" | "second" | null, names?: Record<string, string> | null, graceMs?: number}} options
  */
-export async function scoreLine({ store, rz, l, byChip, fixtures, now, year, innings = null, names = null }) {
+export async function scoreLine({ store, rz, l, byChip, fixtures, now, year, innings = null, names = null, graceMs }) {
   const idx = store.P.id.indexOf(l.pid);
-  const b = booksOf(l, byChip, now);
+  const b = booksOf(l, byChip, now, graceMs);
   if (idx < 0 || !b) return null;
   const main = b.main, inn = lineScope(l);
   const r = await runPlan(store, rz, { kind: "player_prop", stat: l.stat, line: main.line, side: "over", filters: { format: l.fmt, team_innings: inn || null, innings }, split_by: [] }, { playerIdx: idx });
