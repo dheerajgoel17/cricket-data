@@ -235,7 +235,7 @@ def test_fetch_lists_then_reads_a_few_events(monkeypatch):
     assert len(rows) > 0 and raw["fancy"] and raw["catalogue"]
     assert raw["books"]["Dafabet"]["events"] == 1
     assert "xapi/rest/events" in calls[0] and "eventPathIds=215" in calls[0]
-    assert "eventIds=44628333" in calls[1]
+    assert "&ids=44628333" in calls[1]
     assert {x["key"] for x in fancy.adapter_fancy({"feedh": raw})} == {x["key"] for x in raw["fancy"]}
 
 
@@ -256,7 +256,7 @@ def test_a_competition_node_is_fetched_as_a_path_not_an_event(monkeypatch):
     rows, raw = feedh.fetch(STAMP)
     assert len(rows) > 0
     assert "eventPathIds=22908454" in calls[1]
-    assert "eventIds=" not in calls[1]
+    assert "&ids=" not in calls[1]
     assert raw["books"]["Dafabet"]["events"] == 1
 
 
@@ -271,14 +271,14 @@ def test_a_400_on_an_event_id_retries_the_same_id_as_a_path(monkeypatch):
         calls.append(url)
         if "includeMarkets=false" in url:
             return [stub], {}
-        if "eventIds=" in url:
+        if "&ids=" in url:
             raise urllib.error.HTTPError(url, 400, "x", {}, None)
         return [event(MARKETS)], {}
 
     monkeypatch.setattr(feedh, "http_json", fake)
     rows, raw = feedh.fetch(STAMP)
     assert len(rows) > 0
-    assert any("eventIds=44628333" in u for u in calls)
+    assert any("&ids=44628333" in u for u in calls)
     assert any("eventPathIds=44628333" in u for u in calls)
     assert raw["books"]["Dafabet"].get("stopped") is None
 
@@ -300,7 +300,7 @@ def test_an_in_horizon_game_is_fetched_before_a_club_path(monkeypatch):
 
     monkeypatch.setattr(feedh, "http_json", fake)
     feedh.fetch(STAMP)
-    assert any("eventIds=44628333" in u for u in calls)
+    assert any("&ids=44628333" in u for u in calls)
     assert not any("eventPathIds=1001" in u for u in calls)
 
 
@@ -498,3 +498,11 @@ def test_every_day_and_session_run_market_is_a_match_fancy_line_not_a_batter():
     mapped = {c["name"]: c["mapped"] for c in cat}
     assert mapped["Total 1st Day Runs"] == "day_1_runs" and mapped["Day 2 Total Runs"] == "day_2_runs"
     assert mapped["Day 1 - 1st Session"] == "day_1_s1_runs"
+
+
+def test_the_newer_site_names_sides_and_competitions_by_description():
+    newer = event(MARKETS, opponents=[{"description": "New Zealand"}, {"description": "India"}], description="NZ v IND",
+                  eventPaths=[{"description": "Cricket"}, {"description": "International"}, {"description": "T20 Series New Zealand vs India"}])
+    assert feedh.parse_event(newer, feedh.SOURCE, "2026-10-31T00:00:00Z") == feedh.parse_event(event(MARKETS, description="NZ v IND"), feedh.SOURCE, "2026-10-31T00:00:00Z")
+    virtual = event(MARKETS, eventPaths=[{"description": "Cricket"}, {"description": "Virtual Cricket"}])
+    assert feedh.parse_event(virtual, feedh.SOURCE, "2026-10-31T00:00:00Z")[:3] == ([], [], [])
