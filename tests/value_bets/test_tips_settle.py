@@ -757,6 +757,19 @@ def test_loss_removal_requires_current_inplay_snapshot_after_the_reply():
     assert verify(tip, "Wellington", reply, {"asOf": fresh, "matches": [card, other]}, now) is None
 
 
+def test_a_shared_nickname_or_city_is_not_the_same_franchise():
+    """A tip on one franchise must not be graded on another league's side of the same nickname."""
+    other = ("Majees Titans", "Yalla Shabab Giants")
+    assert tips_settle._team_match("Gulf Giants", other, False) is None
+    assert tips_settle._team_match("Gujarat Giants", ("Desert Vipers", "Gulf Giants"), False) is None
+    assert tips_settle._team_match("Trinbago Knight Riders", ("Abu Dhabi Knight Riders", "Gulf Giants"), False) is None
+    assert tips_settle._team_match("Sydney Thunder", ("Sydney Sixers", "Perth Scorchers"), False) is None
+    assert tips_settle._team_match("Gulf Giants", ("Desert Vipers", "Gulf Giants"), False) == "Gulf Giants"
+    assert tips_settle._team_match("Giants", ("Desert Vipers", "Gulf Giants"), False) == "Gulf Giants"
+    assert tips_settle._team_match("Sharjah Warriors", ("Sharjah Warriorz", "Gulf Giants"), False) == "Sharjah Warriorz"
+    assert tips_settle._team_match("Royal Champs", ("Royal Desert Champions", "Gulf Giants"), False) == "Royal Desert Champions"
+
+
 def test_short_country_code_in_any_case_names_the_match_and_a_washout_voids():
     # "Ban vs Africa": the channel wrote the code in title case; a full-match team total in a game washed out after 5.1 overs is void
     washed = {"date": "2026-12-13", "team_a": "South Africa", "team_b": "Bangladesh", "result": "no result", "gender": "male", "match_type": "T20",
