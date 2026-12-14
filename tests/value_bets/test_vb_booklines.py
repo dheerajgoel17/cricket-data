@@ -599,6 +599,19 @@ def test_a_scheduled_first_class_match_is_filed_as_first_class_never_as_a_test()
     assert {x["match"]: x["fmt"] for x in book["lines"]} == {"Mumbai vs Delhi": "FC", "India vs Australia": "Test"}
 
 
+def test_legacy_session_totals_are_not_carried_or_relabelled_without_overs():
+    from value_bets.booklines import book_lines, rescope_prev
+
+    quote = {"key": "team_total_runs", "scope": "team", "source": "FairWin247 Fancy",
+             "team": "India", "bat_first": True, "line": 120.5}
+    unambiguous = {**quote, "key": "overs_30"}
+    genuine = {**quote, "source": "Other book"}
+    doc = {"fancy": [quote, unambiguous, genuine]}
+    assert rescope_prev(doc)["fancy"] == [unambiguous, genuine]
+    assert book_lines([], "2026-12-13T03:00:00Z", doc["fancy"])["fancy"] == [unambiguous, genuine]
+    assert doc["fancy"][0] is quote
+
+
 def test_the_finished_file_has_one_row_per_line_however_a_match_was_spelt():
     from value_bets.booklines import one_row
 
@@ -615,16 +628,3 @@ def test_the_finished_file_has_one_row_per_line_however_a_match_was_spelt():
     assert [(x["pid"], x["start_utc"], [b["source"] for b in x["books"]]) for x in book["lines"]] == [
         ("p1", start, ["A", "B"]), ("p2", start, ["A"]), ("p1", "2026-12-14T14:30:00Z", ["A"])]  # the next day's meeting keeps its own row
     assert len(book["fancy"]) == 1
-
-
-def test_legacy_session_totals_are_not_carried_or_relabelled_without_overs():
-    from value_bets.booklines import book_lines, rescope_prev
-
-    quote = {"key": "team_total_runs", "scope": "team", "source": "FairWin247 Fancy",
-             "team": "India", "bat_first": True, "line": 120.5}
-    unambiguous = {**quote, "key": "overs_30"}
-    genuine = {**quote, "source": "Other book"}
-    doc = {"fancy": [quote, unambiguous, genuine]}
-    assert rescope_prev(doc)["fancy"] == [unambiguous, genuine]
-    assert book_lines([], "2026-12-13T03:00:00Z", doc["fancy"])["fancy"] == [unambiguous, genuine]
-    assert doc["fancy"][0] is quote
