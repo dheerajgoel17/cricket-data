@@ -1,4 +1,54 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-14T06:22:27.246739+00:00",
+      "id": "tg:-1004459104170:635",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T06:22:32+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-14T06:22:27.246739+00:00",
+      "public": false,
+      "sealed": "i3XmPwzx6okgbusZekkpw88cEPXJt2ihCB/GgBSCvGgKmb6PB869p/Nhgcybbb16F3U//JM63RJNi9GBIYgKLqFE4SaaYeI8QSymXuddcASKriZyjh5aEk73kW+6Qt/ZWmvkC/HfU8HjcmTX59tp6djawYDaCPaZZ8XQqOudsvq5/DUIuJKDfI2pxgxOkUB9iDhvmfC835DLZOdHQyDnVkUzS23czsJwBQeYkAPsKYf1nPomNmErCuD/a9X+mcTn6bVBCSeJtiiehaQ1rVLeWOi7BRCH/Y3gpjqEPegrDE+1BHVbd1Zq/IOTeb3q/Sejnyq/uMXzX8nbGSKFgANOmEYE5p0PS6XCWWGDJnGGJhKljYNuF6RgKlflyfS0f8kbqc5taqyYWydyDuDjkIX8eOwD",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-14T06:23:22.059337+00:00",
+      "id": "x:2132351497933627771",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T05:46:28Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132351497933627771"
+      },
+      "last_try_at": "2026-12-14T06:23:22.059337+00:00",
+      "public": false,
+      "sealed": "vEMB4T3mt3yN782XoJSJb4YwtdoLjip8dCmtNugdB99Dz0T3XxG+4qm8tFqlhSEfIVDgM6btlFDmlRrmzONgQkKhTLV4oU1zouJ5Mt3koZkR4UkYZ6sOtuXoPZp7Zktr5adWXdSfbuzxW8UUZTfXQ4DmsdMIn37r9Xz9dUcxw1wIZIasMvLw/DoLeYtABMfCb6MasztJkw8Z+akkLTMT",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "first_held_at": "2026-12-14T06:23:22.059337+00:00",
+      "id": "x:2132352006526324936",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T05:48:30Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132352006526324936"
+      },
+      "last_try_at": "2026-12-14T06:23:22.059337+00:00",
+      "public": false,
+      "sealed": "gx+ZkPCNx0QwfPFVEFCAXHRBU86xDs9U0D2RWQbluHWstF58YD/9myS7vd6vt2I/EOnRDr2NkZtNK/K6K8tV1De43Wktx4991+EUh58xMJ7uQSKthg+LXUdMFfxH0oM/p0nDg6ZcxuBnaaAkDvvf39b97JRhBtF1pzd2oAIk8sJ8O/un3xYD7gnOBUv2L9s2HRxIsYOe3FsdMtXKJsT+4C1cFmTIchX4gc4Stc2BsDrf3hTI46lg3DKxWx8=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -99,7 +149,7 @@
   "tg": {
     "-1002046338074": 4279,
     "-1004410773188": 1071,
-    "-1004459104170": 633,
+    "-1004459104170": 635,
     "Rockingbets0105": 2809,
     "ValueBets_28": 4182,
     "enaamthecricketanalyst": 10383
@@ -108,8 +158,8 @@
     "CricketRahul7": 2132058816208687508,
     "Cricket___07": 2132067068677956006,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2132309790378639394,
-    "iamenaam": 2132132530069590298,
+    "TradeCric": 2132352006526324936,
+    "iamenaam": 2132354935555563530,
     "kad75263": 2132020718854623427
   }
 }
