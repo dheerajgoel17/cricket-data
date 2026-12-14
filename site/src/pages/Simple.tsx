@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { ChevronRightIcon, MapPinIcon } from "@heroicons/react/24/outline";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { RULES } from "@cricket/engine/rules.js";
+import { groundRows } from "@cricket/engine/markets.js";
 import { useData } from "@/lib/data";
 import { localWhen, num, odds, pc, tzName } from "@/lib/format";
 import { Crumbs, DataTable, DirectoryList, Muted, OddsText, PageTitle, StatTile } from "@/components/app/page";
@@ -18,6 +19,8 @@ import { PlayerBadge, TeamBadge } from "@/components/app/badges";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useQ } from "@/components/app/forms";
 import { setTitle } from "@/lib/title";
+import { useFixtures } from "@/hooks/useEngine";
+import { squadPlayers } from "@cricket/engine/squad.js";
 void localWhen; void num; void tzName; void TeamBadge;
 
 export function OddsPage() {
@@ -142,6 +145,28 @@ export function AboutPage() {
   );
 }
 
+/** Regulars of both sides in the next few matches with known teams (3 a side, 12 at most), for the Players page before anyone searches. */
+function useMatchPlayers(enabled: boolean) {
+  const { store } = useData();
+  const { data } = useFixtures();
+  return useMemo(() => {
+    if (!enabled) return [];
+    const now = Date.now(), out: { p: number; match: string }[] = [], seen = new Set<number>();
+    for (const f of data || []) {
+      if (out.length >= 12) break;
+      if (f.a_ix < 0 || f.b_ix < 0 || f.status === "Completed") continue;
+      const start = Date.parse(f.start.length > 10 ? f.start : `${f.start}T23:59:59`);
+      if (start < now - 12 * 36e5) continue;
+      const fmt = FORMATS.indexOf(FORMATS.includes(f.fmt) ? f.fmt : "T20");
+      const match = `${store.teamName(f.a_ix, true)} v ${store.teamName(f.b_ix, true)}`;
+      for (const team of [f.a_ix, f.b_ix]) for (const p of squadPlayers(store, team, fmt, 5, 3)) {
+        if (!seen.has(p)) { seen.add(p); out.push({ p, match }); }
+      }
+    }
+    return out.slice(0, 12);
+  }, [enabled, data, store]);
+}
+
 export function PlayersPage() {
   setTitle("Cricket player stats");
   const { store, rz } = useData();
@@ -150,11 +175,21 @@ export function PlayersPage() {
   const t = text.trim();
   const rows = useMemo(() => (t.length < 2 ? [] : rz.players(t, {}, 20)), [t, rz]);
   const change = (v: string) => { setText(v); setQ({ q: v }); };
+  const featured = useMatchPlayers(t.length < 2);
   return (
     <div className="flex flex-col gap-stack">
       <PageTitle>Players</PageTitle>
       <DirectorySearch label="Search players" value={text} onChange={change} />
-      {t.length < 2 ? <EmptyState compact title="Type at least two letters" body="Search finds players by name (typos ok)." />
+      {t.length < 2 ? (featured.length ? (
+        <section className="flex flex-col gap-snug">
+          <h2 className="text-body font-label">In the next matches</h2>
+          <DirectoryList label="Players in the next matches" rows={featured.map(({ p, match }) => ({
+            key: p, to: `/player/${p}`, media: <PlayerBadge idx={p} size="md" className="size-control" />, title: store.P.nm[p],
+            sub: `${store.teamName(store.P.tm[p])} · ${match}`, end: `${store.P.n[p]} inns`,
+          }))} />
+          <Muted>Or type at least two letters of any name to search every player (typos are fine).</Muted>
+        </section>
+      ) : <EmptyState compact title="Search every player" body="Type at least two letters of a name. Typos are fine." />)
         : !rows.length ? <EmptyState compact title={`No player matches “${t}”`} body="Try another spelling." /> : (
           <DirectoryList label="Players" rows={rows.map((p: any) => ({
             key: p.idx, to: `/player/${p.idx}`, media: <PlayerBadge idx={p.idx} size="md" className="size-control" />, title: p.name,
@@ -173,11 +208,13 @@ export function TeamsPage() {
   const [text, setText] = useState(q.q || "");
   const rows = useMemo((): [string, number, number][] => {
     const t = text.trim();
-    if (tab === "venues" && t.length >= 2) return rz.venues(t, 60).map((v: { name: string; idx: number }) => [v.name, v.idx, rz.venueCount[v.idx]] as [string, number, number]);
+    if (tab === "venues" && t.length >= 2) return groundRows(store.venues, rz.venueCount, rz.venues(t, 60).map((v: { idx: number }) => v.idx)) as [string, number, number][];
     const counts = tab === "teams" ? rz.teamCount : rz.venueCount;
     const names: string[] = tab === "teams" ? store.teams.map((_: any, i: number) => store.teamName(i)) : store.venues;
     const q = t.toLowerCase();
-    return names.map((n, i) => [n, i] as [string, number]).filter(([n]) => !q || n.toLowerCase().includes(q)).sort((a, b) => counts[b[1]] - counts[a[1]]).slice(0, 60).map(([n, i]) => [n, i, counts[i]] as [string, number, number]);
+    const found = names.map((n, i) => [n, i] as [string, number]).filter(([n]) => !q || n.toLowerCase().includes(q)).sort((a, b) => counts[b[1]] - counts[a[1]]);
+    if (tab === "venues") return (groundRows(store.venues, counts, found.map(([, i]) => i)) as [string, number, number][]).sort((a, b) => b[2] - a[2]).slice(0, 60);
+    return found.slice(0, 60).map(([n, i]) => [n, i, counts[i]] as [string, number, number]);
   }, [tab, text, store, rz]);
   return (
     <div className="flex flex-col gap-stack">
@@ -185,7 +222,7 @@ export function TeamsPage() {
       <div><PillGroup sub layoutId="tv-tab" label="Directory" value={tab} onChange={(k) => setQ({ tab: k })} items={[["teams", "Teams"], ["venues", "Venues"]]} /></div>
       <DirectorySearch label={`Search ${tab}`} value={text} onChange={(value) => { setText(value); setQ({ q: value }); }} />
       {rows.length ? <DirectoryList label={tab === "teams" ? "Teams" : "Venues"} rows={rows.map(([n, i, c]) => ({
-        key: i, to: `/${tab === "teams" ? "team" : "venue"}/${i}`, title: n, end: c,
+        key: i, to: `/${tab === "teams" ? "team" : "venue"}/${i}`, title: n, end: `${c.toLocaleString()} ${c === 1 ? "match" : "matches"}`,
         media: tab === "teams" ? <TeamBadge name={n} size="md" /> : <MapPinIcon className="size-5 text-muted-foreground" aria-hidden />,
       }))} /> :
         <EmptyState compact title={`No ${tab} found`} body="Try a different search." />}

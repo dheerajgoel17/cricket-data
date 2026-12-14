@@ -22,7 +22,7 @@ import { SPLITS } from "@cricket/engine/props.js";
 import { STATS } from "@cricket/engine/rules.js";
 import { sideEdge } from "@cricket/engine/stats.js";
 import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
-import { barState, windowRate, windowRates } from "@cricket/engine/windows.js";
+import { barState, gameOfMatch, windowRate, windowRates } from "@cricket/engine/windows.js";
 import { profileParts } from "@cricket/engine/props-view.js";
 import { loadJson, useData } from "@/lib/data";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -42,7 +42,7 @@ const CHIP_CLEAR: Record<string, Record<string, string>> = {
 import { useFixtures, useRunPlan } from "@/hooks/useEngine";
 import { useLiveDoc } from "@/hooks/useLive";
 import { liveForFixture, lineNotIn, linePlayerTeam, lineStanding, playerFixtureAt } from "@cricket/engine/live.js";
-import { venueStem } from "@cricket/engine/markets.js";
+import { sameVenue } from "@cricket/engine/markets.js";
 import { matchPhase, matchSide, pickPricedMatch, teamIndexByName } from "@cricket/engine/next-match.js";
 import { bookVariant } from "@/lib/books";
 import { MatchupRates, NextFilters, NextMatch, UnpricedNote } from "@/components/app/next-match";
@@ -58,7 +58,7 @@ import { PlayerPortrait } from "@/components/app/portrait";
 import { sendShare, sendShareImage, sharePlayerUrl } from "@/lib/share";
 import { shareText } from "@cricket/engine/share-text.js";
 import { Crumbs, DataTable, DetailSplit, StickyFilterBand, StickyPanel, TABLE_BLEED, TABLE_HEAD } from "@/components/app/page";
-import { EmptyState } from "@/components/app/empty-state";
+import { EmptyState, NotFoundState } from "@/components/app/empty-state";
 import { LadderTable, SplitTables } from "@/components/app/result";
 import { PlayerSkeleton } from "@/components/app/skeletons";
 import { LineStepper } from "@/components/app/line-stepper";
@@ -114,7 +114,7 @@ export function PlayerPage() {
   const { store } = useData();
   const { id } = useParams();
   const idx = Number(id);
-  if (!(idx >= 0 && idx < store.P.id.length)) return <EmptyState title="Unknown player" body="This player is not in the stats data." />;
+  if (!(idx >= 0 && idx < store.P.id.length)) return <NotFoundState title="Player not found" body="We can't find this player in the stats. Search by name, or see today's matches." />;
   return <PlayerScreen key={idx} idx={idx} />;
 }
 
@@ -385,7 +385,7 @@ function useNextMatch(doc: any, pid: string, idx: number, fmt: string, team: str
     const opp = listed(oppRaw);
     const mine = listed(mineRaw);
     const ground = String(row?.venue || "");
-    const known = ground ? (store.venues as string[]).find((n) => venueStem(n) === venueStem(ground)) : undefined; // the data spells a ground several ways
+    const known = ground ? (store.venues as string[]).find((n) => sameVenue(n, ground)) : undefined; // the data spells a ground several ways
     return { match, start, competition, team: mine, opp, ground, known, priced: !!priced, phase, id: row?.id ? String(row.id) : undefined };
   }, [doc, pid, idx, fmt, team, player, lastGame, prefer, fixtures.data, live.data, state.data, store, identity, linked]);
 }
@@ -455,8 +455,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
   const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc, live: inPlay.books.some((b: any) => b.live && !b.held) } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
   const liveMatch = next ? liveForFixture(live.data, { a: ha, b: hb, start: next.start, fmt }) : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
-  const lastE = entries[entries.length - 1];
-  const settled = lastE && next && teamKey(lastE.opp) === teamKey(next.opp) && Math.abs(Date.parse(String(lastE.date)) - Date.parse(String(next.start).slice(0, 10))) <= 86400e3 ? lastE.value : undefined;
+  const settled = next ? gameOfMatch(entries.filter((e) => teamKey(e.opp) === teamKey(next.opp)), next.start)?.value : undefined;
   const standing = book && next?.priced && asLine ? lineStanding(liveMatch, asLine, identity, { stored: book.result, settled }) : null;
   const out = !!(book && next?.priced && asLine && lineNotIn(liveMatch, asLine, identity));
 

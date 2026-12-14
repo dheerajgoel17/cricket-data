@@ -1908,9 +1908,13 @@
     "platform": "web",
     "route": false,
     "exports": [
-      "EmptyState"
+      "EmptyState",
+      "NotFoundState"
     ],
-    "dependencies": []
+    "dependencies": [
+      "site/src/components/ui/button.tsx",
+      "site/src/components/layout/GlobalSearch.tsx"
+    ]
   },
   {
     "path": "site/src/components/app/entity-hero.tsx",
@@ -1992,11 +1996,13 @@
       "FixtureRail",
       "LiveScore",
       "MatchChip",
-      "NO"
+      "NO",
+      "RAIL"
     ],
     "dependencies": [
       "site/src/components/ui/avatar.tsx",
       "site/src/components/ui/badge.tsx",
+      "site/src/components/ui/button.tsx",
       "site/src/components/ui/card.tsx",
       "site/src/components/ui/skeleton.tsx",
       "site/src/components/app/badges.tsx",
@@ -3393,7 +3399,6 @@
     ],
     "dependencies": [
       "site/src/components/ui/badge.tsx",
-      "site/src/components/ui/button.tsx",
       "site/src/components/ui/skeleton.tsx",
       "site/src/components/ui/card.tsx",
       "site/src/components/app/saved-inplay.tsx",

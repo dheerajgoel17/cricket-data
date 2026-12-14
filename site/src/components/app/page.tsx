@@ -203,12 +203,15 @@ export function Section({ title, count, aside, children, label, className }: { t
 }
 
 
-/** Directory rows (teams, venues, players): inset grouped card (iOS Settings style) with separators inset to the text (they start after the crest / face), crest / face, name, one quiet line, count and chevron. One list shape for every "pick one" page. */
+/**
+ * Directory rows (teams, venues, players, competitions): inset grouped card (iOS Settings style) with separators inset to the text (they start after the crest / face), crest / face, name, one quiet line, count and chevron. One list shape for every "pick one" page.
+ * From `lg` the same card lays the rows out in two columns (three from `xl`), each row with a hairline under it, so a desktop directory is not one 1,000 px wide row per item.
+ */
 export function DirectoryList({ rows, label }: { rows: { key: string | number; to: string; media?: ReactNode; title: string; sub?: ReactNode; end?: ReactNode }[]; label: string }) {
   return (
-    <ul aria-label={label} className="animate-in fade-in-0 duration-200 motion-reduce:animate-none overflow-hidden rounded-2xl bg-card">
+    <ul aria-label={label} className="animate-in fade-in-0 duration-200 motion-reduce:animate-none overflow-hidden rounded-2xl bg-card lg:grid lg:grid-cols-2 xl:grid-cols-3">
       {rows.map((r) => (
-        <li key={r.key} className={cn("relative before:absolute before:right-0 before:top-0 before:h-px before:bg-hairline first:before:hidden", r.media ? "before:left-[calc(var(--gutter)+3.75rem)]" : "before:left-gutter")}>
+        <li key={r.key} className={cn("relative before:absolute before:right-0 before:top-0 before:h-px before:bg-hairline first:before:hidden lg:before:hidden lg:shadow-[inset_0_-1px_0_var(--hairline)]", r.media ? "before:left-[calc(var(--gutter)+3.75rem)]" : "before:left-gutter")}>
           <Item asChild size="sm" className="min-h-row rounded-none border-0 px-gutter py-snug transition-colors hover:bg-accent/40 active:bg-accent">
             <Link to={r.to}>
               {r.media ? <ItemMedia>{r.media}</ItemMedia> : null}

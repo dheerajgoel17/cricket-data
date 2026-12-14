@@ -99,3 +99,8 @@ export function tipExitNote(t) {
   const o = Number(t?.exit_odds);
   return Number.isFinite(o) && o >= 1.01 ? `${t.exit_how === "green" ? "greened up" : "exited"} at ${o.toFixed(2)}${t.exit_price_estimated ? " (estimated)" : ""}` : "";
 }
+
+/** A tip's match as the card names it. Tipsters write "Africa" for South Africa; "West Africa" and "Africa A" are other sides. The saved tip keeps the poster's words. */
+export function tipMatch(t) {
+  return String(t?.match_key || "").replace(/(^|\bvs?\.?\s+|🆚\s*)(?:s(?:th)?\.?\s*)?africa(?=\s*(?:$|·|🆚|\bvs?\b))/giu, "$1South Africa");
+}

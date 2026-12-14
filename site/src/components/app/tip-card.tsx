@@ -3,7 +3,7 @@ import { localWhenZ } from "@/lib/format";
 import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { tipExitNote, tipPosted, tipResult, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
+import { tipExitNote, tipMatch, tipPosted, tipResult, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SourceMark } from "@/components/app/source-mark";
 import { Badge } from "@/components/ui/badge";
@@ -156,7 +156,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
         <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size="sm" />
         <div className="flex min-w-0 flex-1 flex-col">
           <p className="truncate text-callout font-emphasis">{name}</p>
-          <p className="truncate text-footnote text-muted-foreground tabular-nums">{when(tip.posted_at)}{tip.match_key ? ` · ${tip.match_key}` : ""}</p>
+          <p className="truncate text-footnote text-muted-foreground tabular-nums">{when(tip.posted_at)}{tip.match_key ? ` · ${tipMatch(tip)}` : ""}</p>
         </div>
       </header>
       <div className="flex flex-col gap-hair px-inset pb-inset pt-snug">
