@@ -130,7 +130,7 @@ def _int_getter(row: dict):
 
 def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, str] | None = None) -> tuple[list[dict], dict]:
     """Provisional (scraped) matches that Base has not published yet, as compact match dicts."""
-    from cricket_data.registry import pending_provisional  # local import: keeps the parser usable standalone
+    from cricket_data.registry import another_meeting, meeting_mark, pending_provisional  # local import: keeps the parser usable standalone
     from cricket_data.store import Store
 
     store = Store(data_dir)
@@ -146,11 +146,15 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
     for month in store.months("balls"):
         for r in store.read("balls", month):
             deliveries.setdefault(r["match_id"], []).append(r)
+    marks: dict[tuple, list] = {}  # the provisional matches kept so far, by the same key
     for d in pending_provisional(store):
         stat["files"] += 1
         g = gen.get(d.get("gender", ""), 0)
         key = (d.get("date", ""), frozenset((_norm_team(one_team(d["team_a"])), _norm_team(one_team(d["team_b"])))), g)
         if not d.get("date"):
+            continue
+        mark = meeting_mark(d)
+        if key in marks and not another_meeting(mark, marks[key]):
             continue
         if key in seen:
             # same fixture +/-1 day, but consecutive-day games between the same two sides are real: an adjacent-date "duplicate" only
@@ -210,7 +214,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
             _inn_from_totals(m, d, fmt, stat)
         out.append(m)
         stat["matches"] += 1
-        seen.setdefault(key, []).append(-1)
+        marks.setdefault(key, []).append(mark)
     return out, stat
 
 
