@@ -13,7 +13,7 @@ import { cardModel } from "@/lib/card";
 import { city, dayLabel, localTime, seriesName } from "@/lib/format";
 import { useFancyCards, type FancyCard as Card } from "@/lib/fancy";
 import { fancyMarketPath, fixturePath, push } from "@/lib/nav";
-import { useNow } from "@/lib/use-now";
+import { useScreenNow } from "@/lib/use-screen-now";
 import { AppHeader } from "@/ui/brand";
 import { DateStrip } from "@/ui/date-strip";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
@@ -89,7 +89,7 @@ function Fancy() {
 /** Desktop Fancy panel twin: FixtureCard shell + zoned header / rows / footer. */
 function MatchCardView({ f, ms, rows, match }: Card) {
   const stumps = /stumps|close of (?:play|day)|end of (?:the )?day/i.test(String(match?.summary || match?.session || ""));
-  const now = useNow(stumps ? 1000 : 30_000);
+  const now = useScreenNow(stumps ? 1000 : 30_000);
   const model = cardModel({ fixture: f, live: match }, now);
   const place = city(f.venue);
   const to = (fm?: string, sc?: number) => (fm ? fancyMarketPath(f.id, { fm, sc: sc != null && sc >= 0 ? sc : null }) : `${fixturePath(f.id)}?tab=fancy`);
