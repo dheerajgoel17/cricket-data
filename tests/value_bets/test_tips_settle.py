@@ -195,6 +195,18 @@ def test_test_tip_without_scope_is_the_innings_of_the_day_it_was_posted():
     assert settle_one({**tip, "posted_at": "2026-12-05T08:00:00Z"}, [], [test], scorecard=lambda _: score) is None  # beyond the window
 
 
+def test_a_test_player_bet_with_no_innings_named_is_not_marked_from_two_innings_added():
+    test = {"date": DAY, "team_a": "North Stars", "team_b": "South", "result": "draw", "gender": "female", "match_type": "Test",
+            "players": [{"player": "A Batter", "team": "North Stars", "runs": "93", "balls": "172", "player_id": "p1"}]}
+    tip = {**TIP, "kind": "prop", "player_name": "A Batter", "stat": "runs", "line": 53.5, "text": "A Batter To Score Over 53.5"}
+    assert settle_one(tip, [], [test]) is None  # 93 over two innings: she may have made 40 and 53
+    got = settle_one({**tip, "line": 120.5}, [], [test])
+    assert (got["result_value"], got["status"]) == (93, "lost")  # under 121 in total, so under it in each innings
+    assert settle_one({**tip, "line": 120.5, "side": "under"}, [], [test])["status"] == "won"
+    one_day = {**test, "match_type": "ODI", "result": "win", "winner": "South"}
+    assert settle_one(tip, [], [one_day])["status"] == "won"
+
+
 def test_header_team_codes_resolve_the_match_for_a_match_total():
     m = {"date": DAY, "team_a": "Abu Dhabi Knight Riders", "team_b": "Gulf Giants", "result": "win", "winner": "Gulf Giants", "gender": "male"}
     tip = {**TIP, "side": "under", "line": 25.0, "market": "match_total_fours", "match_a": "ADKR", "match_b": "GG", "odds": 1.85,

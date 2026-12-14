@@ -452,6 +452,12 @@ def _one_letter_off(a: str, b: str) -> bool:
     return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
 
 
+def _summed_innings(tip: dict, fmt: str, value: Any) -> bool:
+    """A multi-day match stores a player's two innings added together. With no innings named, a total below the line settles (neither innings can be higher);
+    one at or over it says nothing about either."""
+    return fmt in ("Test", "FC", "MDM") and not int(tip.get("inn") or 0) and value is not None and value >= float(tip.get("line") or 0)
+
+
 def _archive_player(tip: dict, arc: dict) -> tuple[str | None, Any]:
     stat = tip.get("stat") or "runs"
     pid = ledger.resolve_player_id({**tip, "stat": stat, "selection": tip.get("player_name") or ""}, arc)
@@ -1098,6 +1104,8 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 player_id, value = _archive_player({**tip, "player_name": player, **resolved}, arc)
                 if player_id:
                     resolved["player_id"] = player_id
+            if _summed_innings(tip, str(match.get("match_type") or ""), value):
+                value = None
             hits = candidates
         elif not candidates:
             a, b = archive._sides({"match": tip.get("match_key")})
@@ -1119,6 +1127,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                     archives.append((item, player_id, result))
             if len(archives) == 1:
                 arc, player_id, value = archives[0]
+                value = None if _summed_innings(tip, arc.get("fmt") or "", value) else value
                 a, b = archive._sides(arc)
                 resolved.update(match_key=arc["match"], match_a=a, match_b=b, player_id=player_id)
     if value is None and not voided:
