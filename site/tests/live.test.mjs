@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
-  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart,
+  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue,
 } from "@cricket/engine/live.js";
 import { sameFixture } from "@cricket/engine/lines.js";
 
@@ -1229,6 +1229,30 @@ test("unlistedRows: a priced match that began and is not on the schedule page co
   assert.deepEqual([done.status, done.summary], ["final", 'India won by 5 runs, "DLS"']);
   assert.deepEqual(unlistedRows(listed, null, sched), []);
   assert.deepEqual(unlistedRows(listed, books, null, "", now).length, 0);
+});
+
+// 14 December 2026: six one-day games dropped off the source's schedule mid-match, our file marked them Completed with no result, and their stuck pages kept them
+// "live" at the same score all afternoon
+const DROPPED_ODI = [
+  "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result",
+  "2026-12-14T03:30Z,dl-vs-goa-vhz,Vijay Hazare Trophy 2026,ODI,male,Delhi,Goa,Alur,Completed,/cricket-live-score/dl-vs-goa-vhz,",
+  "2026-12-14T03:30Z,t20-dropped,Some T20 Cup 2026,T20,male,Alpha,Beta,Somewhere,Completed,/cricket-live-score/t20-dropped,",
+].join("\n");
+
+test("a one-day match the source dropped and our file calls Completed is over once its longest length has passed", () => {
+  const sched = parseFixtureCsv(DROPPED_ODI);
+  const books = bookFixtures({ events: [{ match: "Delhi vs Goa", start_utc: "2026-12-14T03:30:00Z" }, { match: "Alpha vs Beta", start_utc: "2026-12-14T03:30:00Z" }] });
+  const at = (iso) => Object.fromEntries(unlistedRows([], books, sched, "", Date.parse(iso)).map((r) => [r.id, [r.status, !!r.overdue]]));
+  assert.deepEqual(at("2026-12-14T08:00:00Z"), { "dl-vs-goa-vhz": ["live", false], "t20-dropped": ["live", false] }, "still within a day's play: the page decides");
+  assert.deepEqual(at("2026-12-14T10:00:00Z"), { "dl-vs-goa-vhz": ["live", false], "t20-dropped": ["final", true] }, "a T20 is past six hours");
+  assert.deepEqual(at("2026-12-14T14:00:00Z"), { "dl-vs-goa-vhz": ["final", true], "t20-dropped": ["final", true] }, "a 50-over game is past ten hours");
+  assert.equal(maxPlayMs("FC"), Infinity);
+  assert.equal(maxPlayMs("Test"), Infinity);
+  // the card its stuck page builds is shown as over, without the mid-match line; a result line is kept
+  assert.deepEqual(closeOverdue({ status: "live", session: "Innings break", summary: "Innings Break" }), { status: "final", session: "", summary: "" });
+  assert.deepEqual(closeOverdue({ status: "live", session: "", summary: "Goa won by 4 wickets" }).summary, "Goa won by 4 wickets");
+  const done = { status: "final", summary: "x" };
+  assert.equal(closeOverdue(done), done);
 });
 
 // 13 December 2026: a first-class match of 17 December was served as in play, from book listings of the same sides four and five days earlier
