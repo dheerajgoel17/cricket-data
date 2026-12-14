@@ -541,6 +541,22 @@ def test_a_priced_test_the_schedule_dropped_comes_back_from_its_archive(tmp_path
     assert B._unscheduled_priced(vb, listed, now=now) == []
 
 
+def test_a_saved_one_day_match_filed_as_a_test_is_not_kept_as_one(tmp_path):
+    arc = tmp_path / "value_bets" / "archive" / "2026-12"
+    arc.mkdir(parents=True)
+    vb = tmp_path / "value_bets" / "out"
+    vb.mkdir(parents=True)
+    (arc / "2026-12-12-central-hinds-women-v-canterbury-magicians-women.json").write_text(json.dumps({
+        "match": "Central Hinds Women vs Canterbury Magicians Women", "start_utc": "2026-12-12T21:30:00Z",
+        "competition": "Hallyburton Johnstone Shield. Women", "lines": [{"fmt": "Test"}],
+    }))
+    # 10 hours after the start it is listed, as the one-day match it is
+    got = B._unscheduled_priced(vb, [], now=datetime(2026, 12, 13, 7, 30, tzinfo=timezone.utc))
+    assert [(r["fmt"], r["status"]) for r in got] == [("ODI", "Started")]
+    # 43 hours after, with no result, it is gone: a one-day match stays 24 hours, a Test would stay 6 days
+    assert B._unscheduled_priced(vb, [], now=datetime(2026, 12, 14, 16, 30, tzinfo=timezone.utc)) == []
+
+
 def test_a_match_named_by_its_sides_joins_the_series_of_its_siblings():
     rows = [{"start": "2026-10-27T14:30Z", "a": "Afghanistan", "b": "Zimbabwe", "series": "Afghanistan vs Zimbabwe in UAE 2026"},
             {"start": "2026-11-01T14:30Z", "a": "Afghanistan", "b": "Zimbabwe", "series": "AFG vs ZIM"},

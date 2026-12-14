@@ -40,7 +40,7 @@ from .parse import (
     qualifies,
     squad_quality,
 )
-from .sides import SAME_SIDE, find_scheduled, one_team, same_pair, youth_sides
+from .sides import SAME_SIDE, find_scheduled, one_day, one_team, same_pair, youth_sides
 
 NSHARD = 64
 SCHEMA = 1
@@ -998,6 +998,8 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
             continue
         fx = d.get("fixture") or {}
         fmt = fx.get("fmt") or next((x["fmt"] for x in d.get("lines", []) if x.get("fmt")), "")
+        if fmt == "Test" and one_day(d.get("competition")):
+            fmt = "ODI"  # saved before the reader knew this competition is one-day; saved files are never rewritten, so it is read right here
         women = bool(re.search(r"\(w\)|women", f"{a} {b}", re.I))
         if fmt not in ("Test", "FC") and find_scheduled(a, b, mins * 60, (fx.get("gender") == "female") if fx.get("gender") else women, sched) is not None:
             continue  # the schedule lists this match under the names it uses (the book said "Bangla Tigers v Royal Champs" for United Tigers v Royal Desert Champions): one fixture, not two

@@ -21,6 +21,7 @@ from cricket_site.sides import (
     alike,
     find_scheduled,
     match_gender,
+    one_day,
     same_pair,
     scoped_sides,
     side_key,
@@ -30,7 +31,6 @@ from cricket_site.sides import (
 
 from . import fancy as fancy_mod
 from .adapters import feede, feedf, feedg, feedh, feedi, feedj, feedk, feedl
-from .adapters.base import one_day
 from .util import parse_ts
 
 STAT ={"batter_runs": "runs", "batter_sixes": "sixes", "batter_fours": "fours", "bowler_wickets": "wickets", "player_points": "points"}
