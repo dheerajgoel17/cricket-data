@@ -488,6 +488,15 @@ Web filter sheets now share their layout, Apply and Clear all. Fixture Props omi
 - Run the focused checks from `site/` with `npx vitest run src/lib/screener.test.ts src/components/app/screener-filters.test.tsx` and run the mobile suite for changes to the shared screener.
 - After deployment, open a priced women's fixture or an archived match with both spellings. Select each team in Props and confirm its player rows appear together. Check a player deep link with a line selected and confirm that applying and clearing a history filter keep that line.
 
+## Tip post archive (`tip_posts`, bucket `tip-media`)
+
+Every Telegram post the poller reads is kept in the private table `tip_posts` (migration `20261214_tip_posts.sql`): the full text as first read, its image in the private bucket `tip-media`, and when it was edited or deleted (`src/value_bets/tips_posts.py`). RLS is on with no policy, so only the service key reads it; the public poll state never holds post text or hashes. Each poll compares the channel's newest page with what earlier polls saw:
+
+* **Edits.** A post edited within a minute of posting is read again as edited, under the same tip id. A later edit leaves the original as the pick (`rule = keep_original`). A post whose first read already shows an edit after a minute has lost its original words, so it is flagged (`rule = review`, a warning in the run log). A session-read post carries Telegram's exact edit time; a preview page only says "edited", so its edits keep the original.
+* **Deletions.** A post we saw before that is missing inside the page's id range was deleted. Its tips are voided only when a read within a minute of posting already missed it (`rule = void`); when a read more than a minute after posting still saw it, its tips are graded (`rule = grade`); anything between is flagged for review.
+
+Turning it on: apply the migration (it also makes the bucket), then merge. Without the table the poll warns once per run and goes on without the archive.
+
 ## Incident review — Tips feed controls diverged from Props, 29 November 2026
 
 ### What users saw
