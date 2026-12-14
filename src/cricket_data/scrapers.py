@@ -18,10 +18,12 @@ All scrapers respect robots.txt and rate limits via PoliteFetcher.
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Protocol
 from urllib.parse import urljoin
 
@@ -411,6 +413,7 @@ class CREXScraper:
         self.browser = browser
         self._owns_browser = False
         self.skip_ids: set[str] = set()  # slugs already saved: finished results never change
+        self.extra_ids: list[str] = []  # finished matches from our own schedule: the home page lists only a few, so most played games never reached it
 
     def use_browser(self, browser: CREXBrowser) -> None:
         self.close()
@@ -443,6 +446,7 @@ class CREXScraper:
                 slug = href.rstrip("/").split("/")[-1]
                 if slug not in ids and slug not in self.skip_ids:
                     ids.append(slug)
+        ids.extend(slug for slug in dict.fromkeys(self.extra_ids) if slug not in ids and slug not in self.skip_ids)
         return ids
 
     def fetch_match(self, match_id: str) -> MatchRecord | None:
@@ -680,7 +684,7 @@ class ScraperSource:
     
     name = "scraper"
     
-    def __init__(self, browser: CREXBrowser | None = None, known_ids: set[str] | None = None):
+    def __init__(self, browser: CREXBrowser | None = None, known_ids: set[str] | None = None, extra_ids: list[str] | None = None):
         self.scraper = MultiSourceScraper()
         self._missing_matches_cache = None
         if browser is not None:  # share one Playwright session with the backfill
@@ -690,6 +694,8 @@ class ScraperSource:
         for sc in self.scraper.scrapers:
             if known_ids and hasattr(sc, "skip_ids"):
                 sc.skip_ids = set(known_ids)
+            if extra_ids and hasattr(sc, "extra_ids"):
+                sc.extra_ids = list(extra_ids)
 
     def close(self) -> None:
         for sc in self.scraper.scrapers:
@@ -748,3 +754,37 @@ def register_free_api_scrapers():
 
 # Auto-register API scrapers if keys present
 register_free_api_scrapers()
+
+
+FINISHED_PER_RUN = 15  # finished schedule matches read per run, newest first; each is a rendered page or two, so a busy day catches up over a few runs
+
+
+def _side(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+
+
+def finished_fixture_slugs(path: Path, since: date, known: set[str], landed: set[tuple[str, frozenset]] = frozenset(), now: datetime | None = None,
+                           limit: int = FINISHED_PER_RUN) -> list[str]:
+    """Match pages of games our own schedule (``fixtures/upcoming.csv``) shows as finished since ``since`` and not saved yet, newest first.
+
+    The home page lists only a handful of finished games, so most played matches (associate ODIs, domestic one-dayers) waited for the history backfill,
+    which reads 30 a day from a queue thousands long. Their settled lines then waited days for Base. Reading them from the schedule saves them the same day."""
+    if not path.is_file():
+        return []
+    now = now or datetime.now(timezone.utc)
+    out: list[tuple[str, str]] = []
+    with path.open(encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            url, start = (r.get("url") or "").strip(), r.get("start_utc") or ""
+            if not url.startswith("/cricket-live-score/") or (r.get("status") or "").strip().lower() not in ("completed", "finished", "abandoned"):
+                continue
+            try:
+                when = datetime.strptime(start, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            slug = url.rstrip("/").split("/")[-1]
+            if (when.date().isoformat(), frozenset((_side(r.get("team_a", "")), _side(r.get("team_b", ""))))) in landed:
+                continue  # Base already has it: nothing to bridge
+            if when.date() >= since and when <= now and slug not in known:
+                out.append((start, slug))
+    return [slug for _, slug in sorted(set(out), reverse=True)[:limit]]

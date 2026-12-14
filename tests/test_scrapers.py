@@ -672,3 +672,40 @@ def test_sources_that_disallow_bots_are_not_registered():
     importlib.reload(sc)  # fresh default registry (other tests clear it)
     names = [getattr(c, "name", "") for c in sc.ScraperRegistry._scrapers if isinstance(c, type)]
     assert "crex" in names and "espncricinfo" not in names and "cricbuzz" not in names
+
+
+def test_finished_schedule_matches_are_read_when_the_home_page_misses_them(tmp_path):
+    from datetime import date, datetime, timezone
+
+    from cricket_data.scrapers import finished_fixture_slugs
+
+    path = tmp_path / "upcoming.csv"
+    path.write_text(
+        "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+        "2026-12-13T03:15Z,1,Q,ODI,male,Uganda,Kuwait,K,Completed,/cricket-live-score/kuw-vs-ugn-15th-odi-x-156D,\n"
+        "2026-12-14T03:30Z,2,V,ODI,male,Goa,Delhi,G,Completed,/cricket-live-score/del-vs-goa-6th-x-141K,\n"
+        "2026-12-14T03:30Z,3,V,ODI,male,Assam,Kerala,G,Completed,/cricket-live-score/asm-vs-ker-4th-x-141J,\n"
+        "2026-12-12T03:15Z,4,Q,ODI,male,Namibia,Canada,K,Completed,/cricket-live-score/nam-vs-can-x-156A,\n"
+        "2026-12-14T08:30Z,5,W,ODI,female,India A Women,England A Women,M,Live,/cricket-live-score/indw-a-vs-engw-a-x-1230,\n"
+        "2026-12-15T03:15Z,6,Q,ODI,male,Italy,Uganda,K,Upcoming,/cricket-live-score/ita-vs-ugn-x-156J,\n"
+        "2026-12-01T03:15Z,7,Q,ODI,male,Nepal,Oman,K,Completed,/cricket-live-score/nep-vs-oma-x-150A,\n",
+        encoding="utf-8")
+    now = datetime(2026, 12, 14, 14, 30, tzinfo=timezone.utc)
+    known = {"asm-vs-ker-4th-x-141J"}  # saved already
+    landed = {("2026-12-12", frozenset({"namibia", "canada"}))}  # Base has it
+    got = finished_fixture_slugs(path, date(2026, 12, 7), known, landed, now=now)
+    assert got == ["del-vs-goa-6th-x-141K", "kuw-vs-ugn-15th-odi-x-156D"]  # newest first; live, upcoming, too old, saved and landed ones left out
+    assert finished_fixture_slugs(path, date(2026, 12, 7), known, landed, now=now, limit=1) == ["del-vs-goa-6th-x-141K"]
+    assert finished_fixture_slugs(tmp_path / "none.csv", date(2026, 12, 7), set()) == []
+
+
+def test_crex_recent_ids_add_schedule_matches_after_the_home_page():
+    class Home:
+        def links(self, url, contains):
+            from cricket_data.crex_browser import RenderedPage
+            return RenderedPage(url, 200, "", "", ""), [{"href": "/cricket-live-score/a-vs-b-x-AAA", "text": "A Won"}]
+
+    scraper = CREXScraper(browser=Home())
+    scraper.skip_ids = {"c-vs-d-x-BBB"}
+    scraper.extra_ids = ["a-vs-b-x-AAA", "c-vs-d-x-BBB", "e-vs-f-x-CCC", "e-vs-f-x-CCC"]
+    assert scraper.fetch_recent_match_ids() == ["a-vs-b-x-AAA", "e-vs-f-x-CCC"]
