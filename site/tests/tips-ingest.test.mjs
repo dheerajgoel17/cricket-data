@@ -86,6 +86,31 @@ test("an exit that quotes the entry it closes (no reply link) closes that entry"
   }
 });
 
+test("a quoted entry with chatter after its price is still found, and an exit on the other side is not priced by guess", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const original = global.fetch;
+  const calls = [];
+  const entry = { id: "x:1", kind: "fancy", market: "match_winner", action: "lay", side: "under", line: 0.5, team: "India", odds: 1.44, units: 1,
+    status: "open", posted_at: "2026-12-13T13:32:53Z", text: "INDIA LAID AT 1.44" };
+  global.fetch = async (url, options = {}) => {
+    calls.push({ url, ...options });
+    if (options.method === "PATCH") return { ok: true, json: async () => [{ id: "x:1" }] };
+    if (options.method === "POST") return { ok: true };
+    return { ok: true, json: async () => [entry] };
+  };
+  try {
+    const update = { id: "x:2", parent_id: "", source: "twitter", tipster_key: "tc", posted_at: "2026-12-13T15:16:22Z",
+      text: "GREENING UP AT 1.25 LANKA\u2705\n\nThank You Boys\n\nINDIA LAID AT 1.44 2 STAKES Got the start. 3 overs of Bumrah out of way. #INDvsSL" };
+    await ingestTips([update], db);
+    const patch = calls.find((c) => c.method === "PATCH");
+    assert.equal(new URL(patch.url).searchParams.get("id"), "eq.x:1");
+    // the other side is named and nothing verified which fixture it is: the entry is set aside, never graded on the result
+    assert.deepEqual(JSON.parse(patch.body), { status: "unsettled", pnl_u: null, result_value: null, settled_at: null });
+  } finally {
+    global.fetch = original;
+  }
+});
+
 test("tipster upserts keep uniform keys when only some tipsters have an avatar", async () => {
   const db = { base: "https://example.invalid", key: "k" };
   const original = global.fetch;

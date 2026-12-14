@@ -51,7 +51,10 @@ function cashoutRow({ id, source, tipster_key, posted_at, text, url, odds }, par
 /** An exit posted as a quote has no reply link ("Exited @ 4.2" above the quoted "NZ Backed @ 4.3"): the tipster's own earlier entry that the quoted lines read as, or "". */
 async function quotedParent(db, update) {
   const fold = (name) => String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const quoted = update.text.split("\n").slice(1).map((line) => parseTipText(line.trim().replace(/\s+take your predictions\b.*$/i, ""))).find((pick) => pick?.intent === "tip" && pick.odds);
+  const priced = (pick) => (pick?.intent === "tip" && pick.odds ? pick : null);
+  // A quoted entry can carry chatter after its price ("INDIA LAID AT 1.44 2 STAKES Got the start..."), so the line cut at that price is read too.
+  const quoted = update.text.split("\n").slice(1).map((line) => line.trim().replace(/\s+take your predictions\b.*$/i, ""))
+    .map((line) => priced(parseTipText(line)) || priced(parseTipText(/^.*?(?:\bat\b|@)\s*\d+(?:\.\d+)?/i.exec(line)?.[0] || ""))).find(Boolean);
   if (!quoted || !Number.isFinite(Date.parse(update.posted_at))) return "";
   const since = new Date(Date.parse(update.posted_at) - 4 * 86400000).toISOString();
   const query = new URLSearchParams({ tipster_key: `eq.${update.tipster_key}`, source: `eq.${update.source}`, kind: "in.(prop,fancy)", parent_id: "is.null",
