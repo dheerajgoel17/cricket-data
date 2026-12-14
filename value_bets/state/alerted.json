@@ -118,5 +118,15 @@
   "edge": 0.0638,
   "start_utc": "2026-12-15T08:15:00Z",
   "alerted_at": "2026-12-14T02:35:21.974254+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-15|batter_runs||Maddy Green under 21.5|21.5|under": {
+  "edge": 0.0732,
+  "start_utc": "2026-12-15T03:00:00Z",
+  "alerted_at": "2026-12-14T04:33:46.822317+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||Georgia Voll under 36.5|36.5|under": {
+  "edge": 0.062,
+  "start_utc": "2026-12-15T04:30:00Z",
+  "alerted_at": "2026-12-14T04:33:46.822317+00:00"
  }
 }

@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-14T03:35:16Z",
+ "generated_at_utc": "2026-12-14T04:35:00Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -165,6 +165,29 @@
    "chance": 0.7134,
    "edge": 0.22,
    "edge_pct": 22,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-15-new-zealand-women-v-bangladesh-women|match_fours||0|under",
+   "fixture_id": "2026-12-15-new-zealand-women-v-bangladesh-women",
+   "match": "New Zealand Women vs Bangladesh Women",
+   "format": "T20",
+   "series": "BAN-W vs NZ-W 2026",
+   "start_utc": "2026-12-15T03:00:00Z",
+   "start_ist": "2026-12-15 08:30 IST",
+   "key": "match_fours",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 28.5,
+   "best_odds": 2,
+   "best_source": "FairWin247 Premium",
+   "hits": 24,
+   "played": 38,
+   "window": 20,
+   "chance": 0.5999,
+   "edge": 0.1998,
+   "edge_pct": 20,
    "bat_first": false
   },
   {
