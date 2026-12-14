@@ -1,4 +1,22 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-14T01:38:13.011451+00:00",
+      "id": "x:2132286432106688603",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T01:27:56Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132286432106688603"
+      },
+      "last_try_at": "2026-12-14T01:38:13.011451+00:00",
+      "public": false,
+      "sealed": "msfWuVzo2bNHENxnVfyiEAhiaQkKyp7f8mktnxBafKDsLJwc32ypm1/LMbK82iMMoFfkqgLttWQlrSi93ywHmdRKfucTzKF8k2rncT8zv8MZu5BKxFLjnYwE9gMbBeJXY8NXafX6+AG0EWjjJna8OXxATDlwnYyBgEYcl8r3BgVeUOoHIl+iwMBoWTX0KblX3OHZ1X3/SHBACoaS7OaI5TI8gUSLq4o=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "first_held_at": "2026-12-07T15:27:44.416967+00:00",
@@ -108,7 +126,7 @@
     "CricketRahul7": 2132058816208687508,
     "Cricket___07": 2132067068677956006,
     "TheCricEdge0": 2129069382437667051,
-    "TradeCric": 2132152416351264956,
+    "TradeCric": 2132286432106688603,
     "iamenaam": 2132132530069590298,
     "kad75263": 2132020718854623427
   }
