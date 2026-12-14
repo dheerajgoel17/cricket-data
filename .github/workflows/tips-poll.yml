@@ -69,7 +69,8 @@ jobs:
     env:
       BASE_DATA_URL: ${{ secrets.BASE_DATA_URL }}
       SITE_URL: ${{ vars.SITE_URL }}
-      STATUS_URL: ${{ vars.STATUS_URL }}  # the status page (status/worker.js): told what each source's read did; unset = not told
+      # the status page (status/worker.js) is told what each source's read did; unset = not told. A secret, so that public run logs never show its address
+      STATUS_URL: ${{ github.event_name != 'pull_request' && secrets.STATUS_URL || '' }}
       STATUS_BEAT_TOKEN: ${{ github.event_name != 'pull_request' && secrets.STATUS_BEAT_TOKEN || '' }}
       DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
       TIPS_INGEST_TOKEN: ${{ secrets.TIPS_INGEST_TOKEN }}
