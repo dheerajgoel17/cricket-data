@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-14 22:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-14 23:00 IST",
+ "alerts": [
+  {
+   "event_key": "female|Bangladesh|New Zealand Women|2026-12-15",
+   "match": "New Zealand W vs Bangladesh W",
+   "start_utc": "2026-12-15T03:00:00Z",
+   "start_ist": "2026-12-15 08:30 IST",
+   "format": "T20",
+   "gender": "female",
+   "market_type": "batter_runs",
+   "market": "1st innings - Green, Maddy total",
+   "team_scope": "",
+   "selection": "Maddy Green under 20.5",
+   "player_matched_as": "Maddy Green",
+   "player_id": "865eae1f",
+   "player_team": "New Zealand Women",
+   "stat": "runs",
+   "inn": 0,
+   "line": 20.5,
+   "side": "under",
+   "best_odds": 1.9,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 1.9,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0526,
+   "implied_prob": 0.5263,
+   "fair_odds": 1.792,
+   "fair_prob": 0.5579,
+   "model_prob": 0.6288,
+   "market_prob": 0.5,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0601,
+   "edge_pct": 6.01,
+   "kelly_quarter_stake_pct": 1.67,
+   "n_sources": 4,
+   "confidence": "medium",
+   "why": "Model 63% vs market 50% for under 20.5 runs; form 22.3 runs/inn recency-weighted T20 (n_eff 61.4; last 5: 54, 28, 4, 28, 7), bats in 87% of games played; at Basin Reserve, Wellington: 23 inns avg 20.1; vs Bangladesh: 7 inns avg 31.6; weather: high humidity 78%",
+   "notes": "4 market source(s) for fair price; model 0.629 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 61.4,
+    "expected": 21.56,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.872,
+    "venue_matched": "basin reserve",
+    "context_terms": [
+     "p_bat",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 78,
+    "cloud_pct": 32,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "91745c1a893348a4",
+   "alert_key": "female|Bangladesh|New Zealand Women|2026-12-15|batter_runs||Maddy Green under 20.5|20.5|under",
+   "alerted_at_ist": "2026-12-14 23:04 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }

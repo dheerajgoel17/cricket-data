@@ -123,5 +123,10 @@
   "edge": 0.1277,
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-14T10:15:12.995028+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-15|batter_runs||Maddy Green under 20.5|20.5|under": {
+  "edge": 0.0601,
+  "start_utc": "2026-12-15T03:00:00Z",
+  "alerted_at": "2026-12-14T17:34:38.024971+00:00"
  }
 }
