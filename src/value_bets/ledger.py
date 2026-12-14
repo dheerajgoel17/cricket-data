@@ -417,6 +417,7 @@ def _archive_index(root: Path) -> list[dict]:
             "k": frozenset((archive.team_key(a), archive.team_key(b))),
             "start": st,
             "match": d.get("match") or "",
+            "fmt": (d.get("fixture") or {}).get("fmt") or next((line.get("fmt") for line in lines if line.get("fmt")), ""),
             "results": results,
             "has_results": bool(results),
             "lines": lines,
