@@ -6,7 +6,7 @@ import { teamKey } from "./live.js";
 import { venueStem } from "./markets.js";
 import { resolvePlayerLabel } from "./player-label.js";
 import { runPlan } from "./plan.js";
-import { barState, windowRate } from "./windows.js";
+import { barState, windowRate, gameOfMatch } from "./windows.js";
 
 export const norm = (n) => String(n || "").toLowerCase().replace(/\(w\)|women'?s?|\sw$/g, "").replace(/[^a-z0-9]/g, "");
 
@@ -96,9 +96,8 @@ export function historyOf({ entries, line, opp, venue, startUtc, year }) {
   const h2h = windowRate(entries.filter((e) => norm(e.opp) === norm(opp)), 0, line);
   const ven = windowRate(venue ? entries.filter((e) => venueStem(e.venueName) === venueStem(venue)) : [], 0, line); // his games at the match's ground (the data spells a ground several ways)
   const last = entries.slice(-10).map((e) => ({ v: e.value, s: barState(e, line) }));
-  // once the match itself is in the data its result is his latest game: same opponent, within a day of the start
-  const lastE = entries[entries.length - 1];
-  const settled = lastE && norm(lastE.opp) === norm(opp) && Math.abs(Date.parse(String(lastE.date)) - Date.parse(String(startUtc).slice(0, 10))) <= 86400e3 ? lastE.value : undefined;
+  // once the match itself is in the data, its result is his game of that day against this side
+  const settled = gameOfMatch(entries.filter((e) => norm(e.opp) === norm(opp)), startUtc)?.value;
   return { l5, l10, season, h2h, ven, last, max: Math.max(line * 1.5, ...last.map((x) => x.v ?? 0), 1), settled };
 }
 

@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { booksOf, groupByChip, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, rowLineKey, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, historyOf, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, rowLineKey, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { buildDoc, wantedLines } from "../scripts/hot-rows.mjs";
 import { fixtureDir, loadFixture } from "./helpers.mjs";
 import { modelSide } from "@cricket/engine/props-view.js";
+import { gameOfMatch } from "@cricket/engine/windows.js";
 import { Store } from "@cricket/engine/store.js";
 import { collectOverview, fancyInputs } from "@cricket/engine/fancy-edge.js";
 
@@ -154,4 +155,18 @@ test("a batter's saved quotes are one row: the number it opened at, and it repla
   const live = { name: rows[0].name, stat: "runs", line: 90.5, inn: 0, quotes: [{ live: true }] };
   const before = { name: rows[0].name, stat: "runs", line: 22.5, inn: 0, quotes: [{}] };
   assert.deepEqual(withPropQuotes([live, before], rows).map((r) => r.line), [22.5, 28.5]);
+});
+
+test("yesterday's game against the same side is not today's result", () => {
+  const first = { date: "2026-12-12", value: 14 }, second = { date: "2026-12-13", value: 31 };
+  assert.equal(gameOfMatch([first], "2026-12-13T16:00:00Z"), undefined);
+  assert.equal(gameOfMatch([first], "2026-12-12T16:00:00Z"), first);
+  assert.equal(gameOfMatch([first, second], "2026-12-12T16:00:00Z"), first); // both in the data: each match takes its own
+  assert.equal(gameOfMatch([first, second], "2026-12-13T16:00:00Z"), second);
+  // a ground on another day than UTC
+  assert.equal(gameOfMatch([second], "2026-12-12T21:00:00Z"), second); // New Zealand, already the 13th there
+  assert.equal(gameOfMatch([first], "2026-12-13T00:30:00Z"), first); // the West Indies, still the 12th there
+  assert.equal(gameOfMatch([second], "2026-12-12T09:00:00Z"), undefined);
+  assert.equal(gameOfMatch([first], ""), undefined);
+  assert.equal(historyOf({ entries: [{ ...first, opp: "Bangladesh" }], line: 24.5, opp: "Bangladesh", venue: "", startUtc: "2026-12-13T16:00:00Z", year: "2026" }).settled, undefined);
 });
