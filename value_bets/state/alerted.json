@@ -128,5 +128,10 @@
   "edge": 0.062,
   "start_utc": "2026-12-15T04:30:00Z",
   "alerted_at": "2026-12-14T04:33:46.822317+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_milestone||KL Rahul 50+ no|49.5|under": {
+  "edge": 0.1277,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-14T10:15:12.995028+00:00"
  }
 }
