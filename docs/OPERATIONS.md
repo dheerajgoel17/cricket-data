@@ -140,7 +140,7 @@ To measure by hand: `cd site && LIVE_SOURCE_BASE=... LIVE_FEED_BASE=... node scr
 A feed is failing on an error or on 0 prices; `listed` says whether its answer was empty. A tips read with no new posts is a good read; a blocked or empty Telegram preview page, a failed X read or a failed private read is not. An incident opens after 2 failing checks and closes after 2 good ones. The page says whether things are there and moving, **not whether a score or a price is right**.
 
 **Set up once** (needs the Cloudflare account; 1 of its 5 free cron triggers):
-1. `cd status && npx --yes wrangler@4.166.0 deploy`. The first deploy creates the D1 database and writes its id into `status/wrangler.jsonc` (not a secret; commit it).
+1. `cd status && npx --yes wrangler@4.166.0 deploy`. The first deploy creates the D1 database; its id belongs in `status/wrangler.jsonc` (not a secret; commit it, and add it by hand if the deploy only printed it).
 2. `npx --yes wrangler@4.166.0 secret put SITE_URL` (the site's address), then `ADMIN_PASSWORD` and `BEAT_TOKEN` the same way.
 3. In the repository: secrets `STATUS_URL` (the address the deploy printed; a secret because this repository's run logs are public) and `STATUS_BEAT_TOKEN` (the same value as `BEAT_TOKEN`). The next hourly tips run starts sending.
 
