@@ -1,7 +1,25 @@
 {
+  "held": [
+    {
+      "first_held_at": "2026-12-14T15:03:24.203355+00:00",
+      "id": "tg:-1004459104170:642",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T14:58:15+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-14T15:12:22.539735+00:00",
+      "public": false,
+      "sealed": "JSdtlOv15gvoiWvQOwYIEPTEc2mmez4dQdIbvzUJm4RM7tOnAiSTr2VanIv8fIcUg9tmIRDSlhj9hIlAKzBXNjBJhaqppmPMxF6GlWU7wpOp3rX/yvAD55a/qOJld140OYqUSoaCgLKEqgiW7imBCLMLg5qz0eg5SJ8zl47NbEdFyocy5BkKunQkulQggNojy42FVSIwZ1nZ2u+iJQFgT5zHCgc3yUhdiODHS12RXWtVC03IIqt0qznnY32X3MTJ3chPOAHen9La1R2VqwPjhnYAwZ28dMauhxZ5ZaryaF8YMAv/CEYK/ApUnAeiNbaBbTB34naHztW/xCV694DMynAcaPlIhq6XoBnzijZs8aI4S1rA7FTryCc+p4/iQgiS7RwwlIbb44cSWTSINg==",
+      "tipster_key": "tc_edge",
+      "tries": 3,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "tg": {
     "-1002046338074": 4279,
-    "-1004459104170": 641,
+    "-1004459104170": 644,
     "Rockingbets0105": 2817,
     "ValueBets_28": 4182
   },
