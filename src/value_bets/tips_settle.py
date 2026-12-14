@@ -198,6 +198,21 @@ def _fits_national(name: str, side: str) -> bool:
     return len(words) < 2 or all(w in have for w in words)
 
 
+# Franchise nicknames are reused across leagues ("Gulf Giants", "Gujarat Giants") and cities across franchises ("Sydney Thunder", "Sydney Sixers").
+_NICKNAMES = frozenset("bulls capitals challengers falcons giants kings knight knights lions panthers renegades riders royals scorchers sixers stars "
+                       "strikers sunrisers super superchargers thunder tigers titans vipers warriors".split())
+
+
+def _other_franchise(x: str, y: str) -> bool:
+    """Do two names that share a word belong to two franchises: nothing but a nickname in common ("Gulf Giants" / "Yalla Shabab Giants"),
+    or a different nickname each ("Sydney Thunder" / "Sydney Sixers"), while both say something the other does not?"""
+    a, b = ({"warriors" if w == "warriorz" else w for w in re.findall(r"[a-z]{3,}", _WOMEN.sub(" ", n).lower())} for n in (x, y))
+    only_a, only_b, shared = a - b, b - a, a & b
+    if not (only_a and only_b and shared):
+        return False
+    return shared <= _NICKNAMES or bool(only_a & _NICKNAMES and only_b & _NICKNAMES)
+
+
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
@@ -217,7 +232,7 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     key = archive.team_key(name)
     exact = [s for s in sides if archive.team_key(s) == key]
     hits = exact or [
-        s for s in sides if (alike(name, s) and _fits_national(name, s)) or (
+        s for s in sides if (alike(name, s) and not _other_franchise(name, s) and _fits_national(name, s)) or (
             re.fullmatch(r"[A-Z]{2}", name)
             and "".join(word[0] for word in re.findall(r"[A-Za-z]+", _WOMEN.sub("", s))).upper() == name
         ) or _code_hit(name, s, female, prefix)

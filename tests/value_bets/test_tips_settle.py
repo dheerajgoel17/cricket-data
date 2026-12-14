@@ -755,3 +755,16 @@ def test_loss_removal_requires_current_inplay_snapshot_after_the_reply():
         assert verify(tip, "Wellington", reply, stale, now) is None
     other = {**card, "id": "synthetic-2"}
     assert verify(tip, "Wellington", reply, {"asOf": fresh, "matches": [card, other]}, now) is None
+
+
+def test_a_shared_nickname_or_city_is_not_the_same_franchise():
+    """A tip on one franchise must not be graded on another league's side of the same nickname."""
+    other = ("Majees Titans", "Yalla Shabab Giants")
+    assert tips_settle._team_match("Gulf Giants", other, False) is None
+    assert tips_settle._team_match("Gujarat Giants", ("Desert Vipers", "Gulf Giants"), False) is None
+    assert tips_settle._team_match("Trinbago Knight Riders", ("Abu Dhabi Knight Riders", "Gulf Giants"), False) is None
+    assert tips_settle._team_match("Sydney Thunder", ("Sydney Sixers", "Perth Scorchers"), False) is None
+    assert tips_settle._team_match("Gulf Giants", ("Desert Vipers", "Gulf Giants"), False) == "Gulf Giants"
+    assert tips_settle._team_match("Giants", ("Desert Vipers", "Gulf Giants"), False) == "Gulf Giants"
+    assert tips_settle._team_match("Sharjah Warriors", ("Sharjah Warriorz", "Gulf Giants"), False) == "Sharjah Warriorz"
+    assert tips_settle._team_match("Royal Champs", ("Royal Desert Champions", "Gulf Giants"), False) == "Royal Desert Champions"
