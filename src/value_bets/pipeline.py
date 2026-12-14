@@ -629,6 +629,8 @@ def run():
     renamed = booklines.map_to_schedule([book, *([prev_book] if prev_book else [])], fixtures)  # a book's other name for a scheduled match is that match (one fixture, never a stop-gap beside it)
     for m in renamed:
         log(f"name map: {m['book']} -> {m['schedule']} ({m['start_utc']})")
+    if n_named := booklines.one_name([prev_book, book]):  # one match, one spelling: a second spelling would be a second row of every line
+        log(f"one name per match: {n_named} rows renamed")
     active = booklines.schedule_active(fixtures)
     if prev_book:
         prev_book = archive.prune_settled_book(prev_book, config.ARCHIVE, now, active)

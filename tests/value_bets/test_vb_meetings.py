@@ -3,7 +3,7 @@ import datetime as dt
 import json
 
 from value_bets.archive import own_meeting_only
-from value_bets.booklines import carry_started, hold_started, track_moves
+from value_bets.booklines import carry_started, hold_started, one_name, track_moves
 
 FIRST, SECOND = "2026-12-13T08:30:00Z", "2026-12-16T08:30:00Z"
 NOW = dt.datetime(2026, 12, 13, 18, 30, tzinfo=dt.timezone.utc)  # the first meeting has been played, the second is days away
@@ -89,3 +89,45 @@ def test_nothing_is_judged_without_the_meetings_own_file_or_for_a_multi_day_matc
     filed(tmp_path, started, line(started, ("A", 1.9)))
     day_two = doc({**line(started, ("B", 1.83)), "fmt": "Test"})
     assert own_meeting_only(day_two, tmp_path, NOW) == (day_two, 0)
+
+
+def test_one_match_spelled_two_ways_is_one_row_with_each_book_once():
+    """Books name the sides either way round; the file held a copy of every line under each."""
+    start = "2026-12-13T14:30:00Z"
+    prev = doc(line(start, ("A", 1.85), ("B", 1.83), match="Gulf Giants vs Desert Vipers"))
+    book = doc(line(start, ("A", 1.9), match="Desert Vipers vs Gulf Giants"))
+    assert one_name([prev, book]) == 1 and book["lines"][0]["match"] == "Gulf Giants vs Desert Vipers"
+    out = carry_started(book, prev, NOW)
+    assert prices(out) == {start: {"A": 1.9, "B": 1.83}} and len(out["lines"]) == 1
+
+
+def test_two_rows_of_one_pull_under_one_name_keep_both_sets_of_books():
+    start = "2026-12-13T16:00:00Z"
+    book = doc(line(start, ("A", 1.9), match="Assam vs Kerala"), line(start, ("B", 1.8), match="Assam vs Keralam"))
+    assert one_name([None, book]) == 1
+    assert prices(carry_started(book, doc(), NOW)) == {start: {"A": 1.9, "B": 1.8}}
+
+
+def test_one_name_renames_the_sides_with_the_match():
+    start = "2026-12-13T08:00:00Z"
+    fancy = {"match": "South Africa (Women) vs India (Women)", "home": "South Africa (Women)", "away": "India (Women)", "team": "India (Women)", "start_utc": start}
+    prev = doc(line(start, ("A", 1.9), match="South Africa (W) vs India (W)"))
+    assert one_name([prev, doc(fancy=[fancy])]) == 1
+    assert (fancy["match"], fancy["home"], fancy["away"], fancy["team"]) == ("South Africa (W) vs India (W)", "South Africa (W)", "India (W)", "India (W)")
+
+
+def test_one_name_never_joins_two_different_matches():
+    """Same states or countries, same hour: the under-age match, the women's match and another meeting keep their own names."""
+    start, later = "2026-12-14T03:30:00Z", "2026-12-14T09:00:00Z"
+    names = [(start, "Assam vs Kerala"), (start, "Assam U23 vs Kerala U23"), (start, "Assam (W) vs Kerala (W)"), (later, "Kerala vs Assam")]
+    book = doc(*[line(s, ("A", 1.9), match=m) for s, m in names])
+    assert one_name([book]) == 0 and [x["match"] for x in book["lines"]] == [m for _, m in names]
+
+
+def test_one_name_keeps_the_womens_mark():
+    start = "2026-12-13T08:00:00Z"
+    unmarked = {**line(start, ("A", 1.9), match="New Zealand vs Bangladesh"), "competition": "New Zealand Women v Bangladesh Women"}
+    marked = line(start, ("B", 1.8), match="New Zealand (W) vs Bangladesh (W)")
+    assert one_name([doc(unmarked), doc(marked)]) == 1
+    assert unmarked["match"] == marked["match"] == "New Zealand (W) vs Bangladesh (W)"
+

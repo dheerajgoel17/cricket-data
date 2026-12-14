@@ -17,6 +17,7 @@ from collections import defaultdict
 
 from cricket_site import testend
 from cricket_site.sides import (
+    WOMEN,
     alike,
     find_scheduled,
     match_gender,
@@ -447,7 +448,8 @@ def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list |
         by: dict = {}
         for x in book.get(kind) or []:
             y = restamp(x)
-            by[row_key(kind, y)] = y
+            k = row_key(kind, y)
+            by[k] = merge_books(y, by[k]) if kind == "lines" and k in by else y  # one line from two spellings of the match (``one_name``): both sets of books
         for x in prev.get(kind) or []:
             y = restamp(x)
             if not alive(y):
@@ -466,6 +468,37 @@ def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list |
     have = {x.get("match") for k in ("lines", "fancy") for x in out.get(k) or []}
     out["events"] = [e for e in out.get("events") or [] if e.get("match") in have or not ((st := parse_ts(e.get("start_utc"))) and st + LIVE_KEEP <= now)]
     return public(out)
+
+
+def one_name(docs: list) -> int:
+    """One spelling per meeting across ``docs``, read in order (the previous file first, so a match keeps the name it was published under). Two books spell one match
+    differently (the sides the other way round, "(W)" for "(Women)", "Keralam" for "Kerala"); rows merge by the match's name, so the second spelling was a second row of the
+    same lines with the same books, and the site listed a bookmaker twice. Exact side keys and gender only, within ``SAME_START``: a senior and an under-age match of the
+    same two states can start together. Rows are renamed in place (``match``, ``home`` / ``away``, ``team``); returns how many."""
+    def sides_in(name) -> list[str]:
+        p = re.split(r"\s+vs\s+", str(name or ""), maxsplit=1, flags=re.I)
+        return [x.strip() for x in p] if len(p) == 2 else []
+
+    rows = [x for doc in docs for kind in ("lines", "fancy", "events", "moves") for x in (doc or {}).get(kind) or []]
+    rows.sort(key=lambda x: not WOMEN.search(str(x.get("match") or "")))  # stable: a name marked as the women's comes first, so a match never loses that mark
+    seen: dict = defaultdict(list)  # (side keys, women) -> [(start, name)]
+    n = 0
+    for x in rows:
+        parts, st = sides_in(x.get("match")), parse_ts(x.get("start_utc"))
+        if not parts or not st:
+            continue
+        known = seen[(frozenset(map(side_key, parts)), match_gender(*parts, x.get("competition")))]
+        name = next((m for a, m in known if abs(st - a) <= SAME_START), None)
+        if name is None:
+            known.append((st, x["match"]))
+        elif name != x["match"]:
+            to = {side_key(s): s for s in sides_in(name)}
+            for field in ("home", "away", "team"):
+                if x.get(field) and side_key(x[field]) in to:
+                    x[field] = to[side_key(x[field])]
+            x["match"] = name
+            n += 1
+    return n
 
 
 def map_to_schedule(docs: list, fixtures: list[dict]) -> list[dict]:
