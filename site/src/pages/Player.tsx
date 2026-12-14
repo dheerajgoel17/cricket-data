@@ -22,7 +22,7 @@ import { SPLITS } from "@cricket/engine/props.js";
 import { STATS } from "@cricket/engine/rules.js";
 import { sideEdge } from "@cricket/engine/stats.js";
 import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
-import { barState, windowRate, windowRates } from "@cricket/engine/windows.js";
+import { barState, gameOfMatch, windowRate, windowRates } from "@cricket/engine/windows.js";
 import { profileParts } from "@cricket/engine/props-view.js";
 import { loadJson, useData } from "@/lib/data";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -455,8 +455,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
   const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc, live: inPlay.books.some((b: any) => b.live && !b.held) } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
   const liveMatch = next ? liveForFixture(live.data, { a: ha, b: hb, start: next.start, fmt }) : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
-  const lastE = entries[entries.length - 1];
-  const settled = lastE && next && teamKey(lastE.opp) === teamKey(next.opp) && Math.abs(Date.parse(String(lastE.date)) - Date.parse(String(next.start).slice(0, 10))) <= 86400e3 ? lastE.value : undefined;
+  const settled = next ? gameOfMatch(entries.filter((e) => teamKey(e.opp) === teamKey(next.opp)), next.start)?.value : undefined;
   const standing = book && next?.priced && asLine ? lineStanding(liveMatch, asLine, identity, { stored: book.result, settled }) : null;
   const out = !!(book && next?.priced && asLine && lineNotIn(liveMatch, asLine, identity));
 
