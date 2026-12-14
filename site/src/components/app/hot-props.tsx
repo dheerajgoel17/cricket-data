@@ -30,7 +30,7 @@ import { loadJson, useData } from "@/lib/data";
 import { EmptyState } from "./empty-state";
 import { StickyFilterBand } from "./page";
 import { EMPTY_PHASE } from "./home-phase-bar";
-import { byShard, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder, matchChipId, norm, otherHotCount, pool, prioritizeHotGroups } from "@/lib/hot-lines";
+import { anyAge, byShard, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder, matchChipId, norm, otherHotCount, pool, prioritizeHotGroups } from "@/lib/hot-lines";
 import { lineHomePhase, type HomePhase } from "@/lib/home-phase";
 import { abbr, odds, shortVenue } from "@/lib/format";
 import { useLinesLive } from "@/hooks/useLinesLive";
@@ -124,7 +124,7 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
         const idx = store.P.id.indexOf(l.pid);
         const inn = lineScope(l);
         const chip = matchChipId(l.match, l.start_utc, l.fmt);
-        const b = bookLinesFor({ lines: todays.lines.filter((x: any) => matchChipId(x.match, x.start_utc, x.fmt) === chip && isLive(x) === isLive(l)) }, l.pid, l.stat, l.fmt, now, archive ? Infinity : keepMsFor(l.fmt), inn);
+        const b = bookLinesFor({ lines: todays.lines.filter((x: any) => matchChipId(x.match, x.start_utc, x.fmt) === chip && isLive(x) === isLive(l)) }, l.pid, l.stat, l.fmt, now, anyAge(hotScope) ? Infinity : keepMsFor(l.fmt), inn);
         if (idx < 0 || !b) return;
         const main = b.main, over = Math.max(...main.books.map((x: any) => x.over || 0)), under = Math.max(...main.books.map((x: any) => x.under || 0));
         const r: any = await runPlan(store, rz, { kind: "player_prop", stat: l.stat, line: main.line, side: "over", filters: { format: l.fmt, team_innings: inn || null, innings: inns === "all" ? null : inns }, split_by: [] }, { playerIdx: idx });

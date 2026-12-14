@@ -170,3 +170,9 @@ test("yesterday's game against the same side is not today's result", () => {
   assert.equal(gameOfMatch([first], ""), undefined);
   assert.equal(historyOf({ entries: [{ ...first, opp: "Bangladesh" }], line: 24.5, opp: "Bangladesh", venue: "", startUtc: "2026-12-13T16:00:00Z", year: "2026" }).settled, undefined);
 });
+
+test("a match's own page reads a line older than the home keeps it", () => {
+  const old = line({ start_utc: "2026-11-02T04:00:00Z" }), byChip = groupByChip([old]); // 25 h before NOW
+  assert.equal(booksOf(old, byChip, NOW), null);
+  assert.equal(booksOf(old, byChip, NOW, Infinity).main.line, 20.5);
+});

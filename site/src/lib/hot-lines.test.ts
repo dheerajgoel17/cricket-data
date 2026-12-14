@@ -223,6 +223,12 @@ describe("a trailing W on a side", () => {
   });
 });
 
+it("keeps a match's lines on its own page a day and more after the start, and still leaves an earlier meeting out", () => {
+  const mine = line("a", "India vs Pakistan", iso(26, 19)), earlier = line("x", "India vs Pakistan", iso(20, 19));
+  const scope = { teams: ["India", "Pakistan"] as [string, string], archive: false, start: mine.start_utc, fmt: "T20" };
+  expect(hotLines([earlier, mine], scope, NOW)).toEqual([mine]); // 41 h old: past the home's 24 h
+});
+
 it("scores the fixture when the book uses a side alias, without crossing dates or formats", () => {
   const line = { match: "South Africa A vs England Lions", start_utc: "2026-12-06T08:00Z", fmt: "ODI", books: [{}] };
   const wrongFormat = { ...line, fmt: "FC" };

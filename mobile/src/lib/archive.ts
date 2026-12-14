@@ -3,7 +3,7 @@
 // (site/src/hooks/useEngine.ts, a React hook). Props are never deleted, so a link to an old match keeps working.
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { archiveFixture, preMatchBooks, isFixtureId, teamKey, withArchive } from "@cricket/engine/lines.js";
+import { archiveFixture, preMatchBooks, isFixtureId, keepMsFor, teamKey, withArchive } from "@cricket/engine/lines.js";
 import { ARCHIVE_URL, SAVED_INPLAY_URL } from "@/lib/config";
 import { useStore } from "@/lib/use-store";
 import { fixturesQuery } from "@/lib/queries";
@@ -39,7 +39,9 @@ export function useFixtureBooks(id: string) {
   const listed = (fixtures.data || []).find((f: any) => f.id === id);
   const books = listed ? preMatchBooks(lines.data, listed) : { props: false, fancy: false };
   const settled = !fixtures.isLoading && !lines.isLoading;
-  const need = settled && (!listed || !books.props || !books.fancy);
+  // the price file can hold a finished match after the home has let it go; its stored results are in the archive file
+  const old = listed?.status === "Completed" && Date.parse(listed.start) < Date.now() - keepMsFor(listed.fmt);
+  const need = settled && (!listed || !books.props || !books.fancy || old);
   const archive = useQuery({ queryKey: ["archive", id], enabled: need, queryFn: () => loadArchive(id), staleTime: Infinity });
   const entry = need ? archive.data ?? null : null;
   // a match nobody priced before the start has no archive file; its saved in-play file still names it

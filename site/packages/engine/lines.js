@@ -393,5 +393,7 @@ export function withArchive(doc, entry) {
   const rkey = (x) => `${x.pid}|${x.stat}|${lineScope(x)}`; // a first-innings result is not the match total's
   const done = new Map((entry.results || []).map((r) => [rkey(r), r.value]));
   const archived = (l) => (done.has(rkey(l)) ? { ...l, ...shared, result: done.get(rkey(l)) } : { ...l, ...shared });
-  return { ...doc, lines: have.props ? doc?.lines : [...(doc?.lines || []), ...(entry.lines || []).map(archived)], fancy: have.fancy ? doc?.fancy : [...(doc?.fancy || []), ...(entry.fancy || [])] };
+  // a match the price file still holds keeps its own lines, with the stored results put on them
+  const settled = (l) => (done.has(rkey(l)) && sameFixture(l, fx, doc) ? { ...l, result: done.get(rkey(l)) } : l);
+  return { ...doc, lines: have.props ? (done.size ? doc.lines.map(settled) : doc.lines) : [...(doc?.lines || []), ...(entry.lines || []).map(archived)], fancy: have.fancy ? doc?.fancy : [...(doc?.fancy || []), ...(entry.fancy || [])] };
 }
