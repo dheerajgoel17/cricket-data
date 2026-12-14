@@ -489,12 +489,28 @@ def _board_odds(rows: list[dict], text: str, photo_url: str) -> list[dict]:
         return rows
     from . import tips_ocr
 
-    prices = tips_ocr.board_odds(photo_url)
+    boards: dict[float, dict[str, float]] = {}
     for r in rows:
         pick = r.get("pick") or {}
-        if pick.get("side") in prices and pick.get("action") != "lay":
-            pick["odds"] = prices[pick["side"]]
+        if pick.get("side") not in ("over", "under") or pick.get("action") == "lay" or pick.get("line") is None:
+            continue
+        line = float(pick["line"])
+        if line not in boards:
+            boards[line] = tips_ocr.board_odds(photo_url, line)
+        if pick["side"] in boards[line]:
+            pick["odds"] = boards[line][pick["side"]]
     return rows
+
+
+SETTLE_IN_S = 60  # a post the tipster deletes within its first minute was a slip of the thumb, not a bet; one that stays longer is his record, deleted or not
+
+
+def _too_new(post: dict, now: datetime, since: datetime | None) -> bool:
+    """A live poll leaves a post younger than a minute for the next run: if it is gone by then it never counts; once read, a later delete does not remove it."""
+    if since:
+        return False
+    stamp = tips_tg_public._parse_dt(str(post.get("posted_at") or ""))
+    return bool(stamp and (now - stamp).total_seconds() < SETTLE_IN_S)
 
 
 def _read_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", **kwargs) -> list[dict]:
@@ -635,7 +651,9 @@ def collect(
             from . import tips_avatar
 
             face = tips_avatar.upload_from_url(t["tipster_key"], tips_tg_public.public_avatar_url(chan))
-        for p in posts:
+        for p in sorted(posts, key=lambda post: int(post["id"])):
+            if _too_new(p, now, since):
+                break  # this and later posts wait for the next run; the cursor stays before them
             mid = int(p["id"])
             caption = p.get("text") or ""
             ext_id = tips_parse.tip_id_telegram(chan, mid)
@@ -719,8 +737,12 @@ def collect(
                 private_captions.setdefault(str(post["channel"]), {})[str(post["id"])] = post.get("audit_text") or ""
         announced: dict[int, list[dict]] = {}
         priv_posts.sort(key=lambda post: (str(post["channel"]), int(post["id"])))  # parents before replies
+        waiting_chans: set[str] = set()
         for p in priv_posts:
             chan = str(p.get("channel") or "")
+            if chan in waiting_chans or _too_new(p, now, since):
+                waiting_chans.add(chan)  # this and later posts of the channel wait for the next run
+                continue
             mid = int(p["id"])
             owner = next((t for t in private if str(t.get("tg_channel") or "").lstrip("@") == chan
                           or str(t.get("tg_channel") or "") in (chan, f"-{chan.lstrip('-')}")), private[0])
@@ -785,8 +807,11 @@ def collect(
             floor = datetime.now(timezone.utc).timestamp() - 60 * 86400
             posts = [p for p in posts if (stamp := tips_tg_public._parse_dt(str(p.get("posted_at") or ""))) is None or stamp.timestamp() >= floor]
         diagnostics[f"twitter:{t['tipster_key']}"] = {**timeline, "posts": len(posts)}
+        young = [int(p["id"]) for p in posts if str(p.get("id") or "").isdigit() and _too_new(p, now, since)]
         for p in posts:
             sid = str(p["id"])
+            if young and sid.isdigit() and int(sid) >= min(young):
+                continue  # read on the next run, once it has stood a minute
             ext_id = tips_parse.tip_id_twitter(sid)
             if ext_id in shared_ids:
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
@@ -798,6 +823,8 @@ def collect(
                 from . import tips_ocr
 
                 image = tips_ocr.ocr_public_photo(photo_url, psm=3, preserve_lines=True)
+                if tips_ocr.quoted_post(image, caption, (handle,)):
+                    image = ""  # a screenshot of someone else's post: their bet is not this tipster's
             rows = _announced_rows(
                 t,
                 source="twitter",
@@ -814,6 +841,8 @@ def collect(
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
             except ValueError:
                 x_state[handle] = sid
+        if young and str(x_state.get(handle) or "").isdigit():
+            x_state[handle] = min(int(x_state[handle]), min(young) - 1)
 
     # Merge cursors: never move backwards after a since-backfill.
     for k, v in tg_state.items():

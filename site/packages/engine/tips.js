@@ -199,11 +199,24 @@ export function normalizeIngestTip(body, parsed) {
 
 const DEFAULT_ODDS = 1.85;
 // The words of a post without what a channel adds: links, #hashtags, @mentions and the "Available at <book>" footer.
-const canonText = (t) => String(t?.text || "").toLowerCase().replace(/\bavailable at\b[\s\S]*$/, " ").replace(/https?:\/\/\S+/g, " ").replace(/[#@]\w+/g, " ").replace(/[^a-z0-9.]+/g, " ").trim();
+const canonText = (t) => String(t?.text || "").toLowerCase().replace(/\b(?:available (?:at|on)|take your predictions at)\b[\s\S]*$/, " ").replace(/https?:\/\/\S+/g, " ").replace(/[#@]\w+/g, " ").replace(/[^a-z0-9.]+/g, " ").trim();
 const gradeRank = (t) => (["won", "lost", "push"].includes(t.status) ? 2 : t.status === "void" ? 1 : 0);
 const SAME_POST_MS = 12 * 3600 * 1000;
-/** The same words, or one is the other plus a tail (a footer, more hashtags): the same post on another channel. */
-const sameWords = (a, b) => a === b || (Math.min(a.length, b.length) >= 20 && (a.startsWith(b) || b.startsWith(a)));
+/** Words that make a second post a second bet ("add more", "again"), not the first one repeated. */
+const MORE_STAKE = /\b(?:add(?:ed|ing)?|again|double|reload|top\s+up|(?:one|some|bit)\s+more|more\s+(?:stake|units?)|another\s+(?:bet|entry|unit))\b/;
+/**
+ * The same words, or one post is the other with words around it: a footer, more hashtags, a lead-in ("They are in the zone to accelerate Hyderabad 287 Yes")
+ * or a result line ("Done in 18 overs, thank you boys, MUMBAI 200 YES"). Either way the same bet posted again, unless the extra words add stake.
+ */
+const sameWords = (a, b) => {
+  if (a === b) return true;
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  if (short.length < 10 || !long.includes(short)) return false;
+  return !MORE_STAKE.test(long.replace(short, " "));
+};
+/** The words of a post with its numbers taken out: a post and its cross-post a moment later that differ only in the line ("61 Yes" on X, "62 Yes" on Telegram). */
+const wordsNoNumbers = (t) => canonText(t).replace(/\d+(?:\.\d+)?/g, "#");
+const RELINE_MS = 2 * 60 * 1000;
 
 // A cross-post can default to Back on one source and carry Lay on the other.
 // Treat only matching, same-fixture whole-number Not slips at evens as equivalent.
@@ -229,11 +242,13 @@ function exchangeCopyKey(t) {
 
 /**
  * One bet posted twice (Telegram and X, or a re-post) is one tip: the same tipster and pick, the same words (ignoring links, hashtags and a trailing footer), within 12 hours.
- * A graded copy (won / lost / push) is kept over a void one, and a void one over an ungraded one; among those, the copy with a price of its own (not the 1.85 default), else the earliest. Rows are never deleted; the feed and the record just count the bet once.
+ * A graded copy (won / lost / push) is kept over a void one, and a void one over an ungraded one; among those, the copy an exit or add replies to, then the copy with a price of its own (not the 1.85 default), else the earliest.
+ * A cross-post a moment later that changes only the line is the same bet too. Rows are never deleted; the feed and the record just count the bet once.
  * Returns the rows in their order.
  */
 export function dedupeTips(tips) {
   const rows = Array.isArray(tips) ? tips : [];
+  const parents = new Set(rows.map((t) => t?.parent_id).filter(Boolean));  // a copy with an exit or add under it carries the whole position
   const groups = new Map();
   for (const t of rows) {
     if (!t?.tipster_key || t.kind === "parlay" || !t.side || t.line == null || !canonText(t) || !Number.isFinite(Date.parse(t.posted_at))) continue;
@@ -253,8 +268,27 @@ export function dedupeTips(tips) {
       if (c.length < 2) continue;
       const best = Math.max(...c.map(gradeRank));
       const graded = c.filter((t) => gradeRank(t) === best);
-      const keep = graded.find((t) => Number.isFinite(Number(t.odds)) && Number(t.odds) !== DEFAULT_ODDS) || graded[0];
+      const keep = graded.find((t) => parents.has(t.id)) ||
+        graded.find((t) => Number.isFinite(Number(t.odds)) && Number(t.odds) !== DEFAULT_ODDS) || graded[0];
       for (const t of c) if (t !== keep) drop.add(t);
+    }
+  }
+  // The same post on X and Telegram a moment apart with only the line changed: one bet, kept once (the later copy, a corrected line, unless the other is graded and it is not).
+  const relined = new Map();
+  for (const t of rows) {
+    if (!t || drop.has(t) || !t.tipster_key || t.kind === "parlay" || t.parent_id || !t.side || t.line == null || !wordsNoNumbers(t).includes("#")) continue;
+    const key = [t.tipster_key, t.kind, t.market, t.team, t.player_name, t.stat, t.side, t.inn || 0, t.action || "back", wordsNoNumbers(t)].join("|");
+    if (!relined.has(key)) relined.set(key, []);
+    relined.get(key).push(t);
+  }
+  for (const list of relined.values()) {
+    const sorted = [...list].sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at));
+    for (let i = 1; i < sorted.length; i++) {
+      const a = sorted[i - 1], b = sorted[i];
+      if (drop.has(a) || drop.has(b) || a.source === b.source || Number(a.line) === Number(b.line) ||
+          Date.parse(b.posted_at) - Date.parse(a.posted_at) > RELINE_MS) continue;
+      const keep = parents.has(a.id) && !parents.has(b.id) ? a : gradeRank(a) > gradeRank(b) ? a : b;
+      drop.add(keep === a ? b : a);
     }
   }
   const copies = new Map();
