@@ -1,7 +1,7 @@
 name: Feed G probe
 
 # Dispatch only: try ReddyBook (Feed G) through the Mumbai hop (Vercel bom1, or Worker) with a few header variants; nothing committed.
-# A pull request never runs this (the repository is public). Prints status + a short body so a 403 is readable (book vs host-not-allowed).
+# A pull request never runs this (the repository is public). Prints the status and whether the hop refused the host, never a reply body.
 on:
   workflow_dispatch:
 
@@ -54,6 +54,9 @@ jobs:
           import json, os, urllib.error, urllib.parse, urllib.request
           from urllib.parse import urlparse
 
+          def refused(raw):  # the hop's refusal names the host it refused: the log is public, so only say that it did
+              return "host not allowed" if b"host not allowed" in raw[:400] else "reply not shown"
+
           api = os.environ["FEEDG_API"].strip().rstrip("/")
           addr = os.environ["FEEDG_RELAY"].strip().rstrip("/")
           key = os.environ["FEEDG_RELAY_KEY"].strip()
@@ -73,9 +76,9 @@ jobs:
                   cookie = (r.headers.get("x-relay-set-cookie") or "").split(";")[0].strip()
                   print(f"warmup www: HTTP {r.status} cookie={bool(cookie)}")
           except urllib.error.HTTPError as e:
-              print(f"warmup www: HTTP {e.code} body={e.read()[:80]!r}")
+              print(f"warmup www: HTTP {e.code} ({refused(e.read())})")
           except Exception as e:  # noqa: BLE001
-              print(f"warmup www: {type(e).__name__}: {e}")
+              print(f"warmup www: {type(e).__name__}")
 
           strategies = [
               ("default", {"x-relay-origin": f"https://{host}", "x-relay-referer": f"https://{host}/"}),
@@ -100,14 +103,14 @@ jobs:
               try:
                   with urllib.request.urlopen(req, timeout=30) as r:
                       raw = r.read()
-                      code, text = r.status, raw[:120].decode("utf-8", "replace")
+                      code = r.status
                       upstream = r.headers.get("x-relay-upstream-status", "")
               except urllib.error.HTTPError as e:
                   raw = e.read()
-                  code, text = e.code, raw[:120].decode("utf-8", "replace")
+                  code = e.code
                   upstream = e.headers.get("x-relay-upstream-status", "") if e.headers else ""
               ok = code == 200 and b"events" in raw[:2000]
-              line = f"{name}: HTTP {code} upstream={upstream or '-'} ok={ok} body={text!r}"
+              line = f"{name}: HTTP {code} upstream={upstream or '-'} ok={ok}" + ("" if ok else f" ({refused(raw)})")
               print(line)
               lines.append(line)
           # Inventory: every cricket fixture on the book vs what the adapter keeps (not only value-bet alerts).
@@ -129,7 +132,7 @@ jobs:
                   no_start.append(e); continue
               t = parse_ts(st)
               name = e.get("name") or "?"
-              row = f"{st}  {name}"
+              row = f"{st}  in_play={e.get('in_play')!r}  {name}"
               if t <= now:
                   started.append(row)
               elif t < horizon:
@@ -156,7 +159,7 @@ jobs:
               by = {}
               for f in fancy:
                   by.setdefault(f.get("match"), []).append(f.get("key"))
-              summary = f"adapter: ok events={info.get('events')} rows={len(rows)} fancy={len(fancy)} left_out={sum((info.get('left_out') or {}).values())}"
+              summary = f"adapter: ok events={info.get('events')} rows={len(rows)} fancy={len(fancy)} left_out={sum((info.get('left_out') or {}).values())} stopped={info.get('stopped') or '-'}"
               print(summary)
               lines.append(summary)
               for m, keys in sorted(by.items(), key=lambda kv: kv[0] or ""):
@@ -173,7 +176,7 @@ jobs:
                       print(line)
                       lines.append(line)
           except Exception as e:  # noqa: BLE001
-              summary = f"adapter: FAIL {type(e).__name__}: {e}"
+              summary = f"adapter: FAIL {type(e).__name__}"
               print(summary)
               lines.append(summary)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "w", encoding="utf-8") as f:
