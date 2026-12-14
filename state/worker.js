@@ -36,11 +36,22 @@ function feedFor(env, base, settle) {
   return feeds.get(k);
 }
 
+/** The site Worker already collects the feed for its visitors: with its object bound (`SNAPSHOTS`) the writer reads that answer and asks the source nothing. Null when it cannot. */
+async function fromSite(env) {
+  if (!env.SNAPSHOTS) return null;
+  try {
+    const r = await env.SNAPSHOTS.getByName("/api/live").fetch("https://live.invalid/api/live");
+    const doc = r.ok ? await r.json() : null;
+    return doc?.matches?.length ? doc.matches : null; // a wrapped or failed body has no matches: collect here instead
+  } catch { return null; }
+}
+
 export async function run(env, { alerts = "post" } = {}) {
   for (const k of ["LIVE_SOURCE_BASE", "SUPABASE_URL", "SUPABASE_ANON_KEY", "STATE_WRITE_TOKEN"]) if (!env?.[k]) throw new Error(`${k} is not set`);
   const base = String(env.LIVE_SOURCE_BASE).replace(/\/+$/, ""), mode = alertMode(env, alerts);
-  const feed = feedFor(env, base, mode !== "off");
-  const { matches } = await feed.snapshot();
+  const shared = mode === "off" ? await fromSite(env) : null; // the alerts need the books file a feed of our own settled against
+  const feed = shared ? null : feedFor(env, base, mode !== "off");
+  const matches = shared || (await feed.snapshot()).matches;
   const db = { base: String(env.SUPABASE_URL).replace(/\/+$/, ""), key: env.SUPABASE_ANON_KEY, token: env.STATE_WRITE_TOKEN };
   // the two are independent: a Telegram or alert-file problem never stops the state table, and the other way round
   const [state, posted] = await Promise.allSettled([
@@ -49,7 +60,7 @@ export async function run(env, { alerts = "post" } = {}) {
       postAlerts({ matches, booksDoc: feed.books() || {}, propsDoc, fancyDoc, telegram: { token: env.TELEGRAM_BOT_TOKEN, chat: env.TELEGRAM_CHAT_ID }, db, siteUrl: env.SITE_URL || "", mode })),
   ]);
   if (state.status === "rejected") throw state.reason;
-  return { ...state.value, alerts: posted.status === "fulfilled" ? posted.value : { error: String(posted.reason?.message || posted.reason).slice(0, 120) } };
+  return { ...state.value, from: shared ? "site" : "source", alerts: posted.status === "fulfilled" ? posted.value : { error: String(posted.reason?.message || posted.reason).slice(0, 120) } };
 }
 
 /** Constant-time string compare (the manual trigger below is guarded by the write token). */

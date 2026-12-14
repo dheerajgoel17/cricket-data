@@ -30,6 +30,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
   let inflight = null;
   const cache = new Map(); // match page URL -> { t, pages }: the last good read of a match (any status)
   const html = new Map(); // match page URL -> { t, live, card }: the pages behind a match whose polled record is read first
+  const sheets = new Map(); // live match page URL -> { t, details }: its match-details page, read once in UPCOMING_TTL_MS (squads and form change slowly; the score pages every round)
   const tried = new Map(); // match page URL -> when its pages were last asked for, whether or not they came: who is next when `maxCards` leaves some out
   let memo = { t: 0, body: null, books: null };
 
@@ -83,20 +84,21 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const timed = (p) => { let id; return Promise.race([p, new Promise((_, rej) => { id = setTimeout(() => rej(new Error("timeout")), pageMs); })]).finally(() => clearTimeout(id)); };
       let timedOut = 0;
       // One match's pages (match + scorecard + match-details for named squad / playing XI). A read that gives nothing leaves the last good read in the cache.
+      const heldSheet = (m) => (m.status === "live" && now() - (sheets.get(m.url)?.t ?? -Infinity) < UPCOMING_TTL_MS ? sheets.get(m.url) : null);
       const readPages = async (m) => {
         const [live, card, sheet] = await Promise.all([
           timed(getHtml(m.url)).catch(() => ""),
           timed(getHtml(cardPageUrl(m.url))).catch(() => ""),
-          details ? timed(getHtml(detailsPageUrl(m.url))).catch(() => "") : "",
+          details && !heldSheet(m) ? timed(getHtml(detailsPageUrl(m.url))).catch(() => "") : "",
         ]);
         return { t: now(), live, card, details: sheet };
       };
       // getIV4 (squads / form / H2H) is on the match page and on match-details — use either.
-      const parseGot = (read, live, card) => ({
-        live,
-        card,
-        details: parseDetailsPage(read.details) || parseDetailsPage(read.live) || null,
-      });
+      const parseGot = (m, read, live, card) => {
+        const sheet = parseDetailsPage(read.details) || parseDetailsPage(read.live) || sheets.get(m.url)?.details || null;
+        if (read.details && m.status === "live") sheets.set(m.url, { t: now(), details: sheet });
+        return { live, card, details: sheet };
+      };
       // A live match with a polled record: that is read every round and laid over the pages, which are read again every PAGE_KEEP_MS, or at once when
       // the record or its scorecard rows cannot be used (another innings, a new name, a failed read). Whatever they cannot cover is a fresh page's.
       const readLive = async (m) => {
@@ -112,14 +114,14 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         if (pages.live || pages.card || pages.details) html.set(m.url, pages);
         else if (held) pages = held;
         if (sv) fast.add(m);
-        return parseGot(pages, sv ? parseMatchRecord(sv) : parseMatchPage(pages.live), card || parseCardPage(pages.card));
+        return parseGot(m, pages, sv ? parseMatchRecord(sv) : parseMatchPage(pages.live), card || parseCardPage(pages.card));
       };
       const loadCard = async (m) => {
         tried.set(m.url, t0);
         let got = await readLive(m);
         if (!got) {
           const read = await readPages(m);
-          got = parseGot(read, parseMatchPage(read.live), parseCardPage(read.card));
+          got = parseGot(m, read, parseMatchPage(read.live), parseCardPage(read.card));
         }
         if (!got.live && !got.card) return void timedOut++;
         cache.set(m.url, { t: now(), pages: got });
@@ -131,6 +133,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       for (const u of cache.keys()) if (!urls.has(u)) cache.delete(u);
       for (const u of html.keys()) if (!urls.has(u)) html.delete(u);
       for (const u of tried.keys()) if (!urls.has(u)) tried.delete(u);
+      for (const u of sheets.keys()) if (!urls.has(u)) sheets.delete(u);
       const ageOf = (m) => (cache.has(m.url) ? now() - cache.get(m.url).t : Infinity);
       const wanted = cardFetchList(rows, now());
       const liveDue = wanted.filter((m) => m.status === "live" && (!unpriced.has(m) || ageOf(m) >= OTHER_LIVE_TTL_MS));

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import re
 import sqlite3
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -352,6 +353,15 @@ def cmd_backfill(a: argparse.Namespace) -> int:
     return cmd_update(a)
 
 
+def _carry_days(row: dict) -> int:
+    """How long a started match the page no longer lists is carried: 3 days for limited overs, 6 for a Test / FC. A series that says its length (4-Day) is carried one day
+    past that: a four-day game with no result line was still marked live on its sixth day."""
+    if row.get("format") not in ("Test", "FC"):
+        return 3
+    said = re.search(r"\b([345])[- ]day\b", row.get("series") or "", re.I)
+    return min(6, int(said.group(1)) + 1) if said else 6
+
+
 def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = None) -> list[dict]:
     """The schedule page only reaches ~1-2 days ahead. Rows we already hold that start after its horizon (e.g. tours announced weeks
     ahead) are kept until they pass; anything inside the horizon is replaced by the page, so cancelled or moved games drop out."""
@@ -386,7 +396,7 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
     for r in held:
         if r["match_id"].startswith("nzc-hbj-20261212-"):
             continue
-        days = 6 if r.get("format") in ("Test", "FC") else 3
+        days = _carry_days(r)
         since = (now_dt - timedelta(days=days)).strftime("%Y-%m-%dT%H:%MZ")
         if not (since < r["start_utc"] <= now) or key(r) in seen:
             continue
