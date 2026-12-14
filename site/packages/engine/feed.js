@@ -11,6 +11,10 @@ const FINAL_TTL_MS = 10 * 60e3; // a finished match does not change: its pages a
 const UPCOMING_TTL_MS = 2 * 60e3; // an upcoming match's card (XIs, named squad) changes slowly: read once in two minutes
 export const OTHER_LIVE_TTL_MS = 20e3; // a live match nobody priced is shown too, but read less often than a priced one
 const STALE_LIVE_MS = 5 * 60e3; // a live card that could not be read this round is shown from the last good read for up to this long, marked `stale`
+/** A live score that has not moved for this long, with no break named, is shown as paused: the source has stopped updating it (14 Dec 2026: Delhi v Goa read
+ * 153/3 after 35 overs for over an hour after the game had ended, with a Live badge). A break the source names (rain, drinks, innings break) keeps its own badge. */
+export const SCORE_PAUSED_MS = 20 * 60e3;
+export const SCORE_PAUSED = "Score paused";
 const LIVE_BOOK_START_MS = 90 * 60e3;
 /** Page reads are paced so a day with 25 live and 30+ upcoming neither floods the source nor passes a runtime's subrequest limit. Every match is still read: live ones each round, the rest oldest-read first. */
 export const READ_BUDGET = 60; // matches read per snapshot (up to 3 page fetches each); live ones always, the others fill what is left and roll to the next round
@@ -32,6 +36,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
   const html = new Map(); // match page URL -> { t, live, card }: the pages behind a match whose polled record is read first
   const sheets = new Map(); // live match page URL -> { t, details }: its match-details page, read once in UPCOMING_TTL_MS (squads and form change slowly; the score pages every round)
   const tried = new Map(); // match page URL -> when its pages were last asked for, whether or not they came: who is next when `maxCards` leaves some out
+  const moved = new Map(); // match id -> { sig, t }: the live score as last published and when it last changed (kept as long as the feed: an isolate restart starts the clock again)
   let memo = { t: 0, body: null, books: null };
 
   let discovery;
@@ -165,6 +170,14 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       }
       // the public body names no source: match URLs stay on the server. A match the schedule no longer lists is kept when its own page was read, or while it is still live,
       // and each match carries where its priced lines stand (the books' player lines, settled with the identity table)
+      // a live score that has stood still for SCORE_PAUSED_MS with no break named says so: the clock starts again whenever the score moves, a break is named or play is not on
+      const pausedCheck = (m, pub) => {
+        const k = String(m.id || m.url), teams = pub.teams || [];
+        if (pub.status !== "live" || pub.session || !teams.some((x) => x.display)) return void moved.delete(k);
+        const sig = JSON.stringify(teams.map((x) => x.display || "")), seen = moved.get(k);
+        if (!seen || seen.sig !== sig) return void moved.set(k, { sig, t: now() });
+        if (now() - seen.t >= SCORE_PAUSED_MS) { pub.session = SCORE_PAUSED; pub.scorePaused = true; }
+      };
       const priorById = new Map((memo.body?.matches || []).map((x) => [String(x.id), x]));
       const proven = (m) => { const got = pages.get(m); return !!got?.live && buildMatch(m, got.live, got.card).status === "live"; };
       const shown = rows.filter((m) => (gaps.includes(m) ? keepGapRow(m, pages.get(m)?.live) : !scheduled.includes(m) || proven(m)));
@@ -175,8 +188,11 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         const pub = notBeforeStart(m.overdue ? closeOverdue(built) : built, now()); // a stuck page does not keep a finished one-day game in play
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
         if (stale.has(m)) pub.stale = true;
+        pausedCheck(m, pub);
         return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching
       });
+      const ids = new Set(shown.map((m) => String(m.id || m.url)));
+      for (const k of moved.keys()) if (!ids.has(k)) moved.delete(k);
       const reads = { live: liveCards.length, polled: fast.size, read: fresh.size, held: wanted.length - liveDue.length - due.length, skipped: liveDue.length - liveCards.length + due.length - rest.length, timedOut };
       const body = { asOf: new Date().toISOString(), source: "live", delaySec: ttlMs / 1000, linked: idn.size, reads, matches };
       memo = { t: now(), body, books: booksDoc };
