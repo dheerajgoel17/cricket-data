@@ -7,7 +7,8 @@ from conftest import make_match
 from cricket_data.cli import main
 from cricket_data.cricsheet import parse_match
 from cricket_data.models import MatchRecord, PlayerPerf
-from cricket_data.provisional import load_provisional, reconcile, write_provisional
+from cricket_data.provisional import load_provisional, reconcile, same_meeting_a_day_off, write_provisional
+from cricket_data.registry import pending_provisional
 from cricket_data.store import Store
 
 
@@ -257,3 +258,25 @@ def test_source_player_key_round_trips_only_in_provisional_json(tmp_path):
     assert json.loads(path.read_text())["players"][0]["source_player_id"] == stored.source_player_id == "A1B"
     assert stored.player_id == ""
     assert "source_player_id" not in stored.row()
+
+
+def test_the_next_days_match_is_not_swallowed_by_the_one_before(tmp_path):
+    """The same sides on consecutive days: the second match's scraped record stays when the first day's official record is already taken."""
+    s = Store(tmp_path)
+    s.upsert([parse_match("77", make_match(date="2026-09-30"))])
+    write_provisional(s, prov())
+    assert reconcile(s, today=date(2026, 10, 1))["landed"] == 1
+
+    second = prov(runs=7)
+    second.date = second.players[0].date = "2026-10-01"
+    write_provisional(s, second)
+    assert [d["date"] for d in pending_provisional(s)] == ["2026-10-01"]  # still counted in the stats
+    assert reconcile(s, today=date(2026, 10, 2))["pending"] == 1
+    assert [r.date for _, r in load_provisional(s)] == ["2026-10-01"]
+
+
+def test_a_day_off_is_the_same_match_only_when_the_figures_allow_it():
+    assert same_meeting_a_day_off(4, 0, claimed=False) and same_meeting_a_day_off(4, 1, claimed=False) and same_meeting_a_day_off(0, 0, claimed=False)
+    assert not same_meeting_a_day_off(4, 2, claimed=False)  # half of them differ
+    assert same_meeting_a_day_off(4, 0, claimed=True)  # one match saved under two page names
+    assert not same_meeting_a_day_off(4, 1, claimed=True) and not same_meeting_a_day_off(0, 0, claimed=True)

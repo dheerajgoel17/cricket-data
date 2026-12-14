@@ -36,7 +36,7 @@ import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
+import { CardGrid, Crumbs, DataTable, DetailSplit, DirectoryList, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
 import { hotDayCells } from "@/lib/hot-lines";
 import { Ball, LiveBoard } from "@/components/app/live-board";
 import { DateStrip } from "@/components/app/date-strip";
@@ -180,6 +180,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
     { id: slugify("StickyFilterBand + flush header"), label: "StickyFilterBand" },
     { id: slugify("DetailSplit + StickyPanel"), label: "DetailSplit" },
+    { id: slugify("DirectoryList"), label: "DirectoryList" },
     { id: slugify("CardGrid"), label: "CardGrid" },
     { id: slugify("MatchScoreboard"), label: "MatchScoreboard" },
     { id: slugify("MarketPanel"), label: "MarketPanel" },
@@ -677,6 +678,9 @@ export function DesignSystemPage() {
             </StickyPanel>
           </DetailSplit>
         </PreviewFrame>
+        <PreviewFrame title="DirectoryList" description="Pick-one directory (teams, venues, players, competitions): one inset grouped card; one column below lg, two from lg, three from xl, a hairline under each row. Counts carry their unit (“1,060 matches”)." source="components/app/page.tsx" canvasClassName="items-stretch bg-background">
+          <div className="w-full"><DirectoryList label="Teams" rows={[["India", 1060], ["Australia", 1012], ["England", 998]].map(([n, c]) => ({ key: n as string, to: "#", title: n as string, end: `${(c as number).toLocaleString()} matches` }))} /></div>
+        </PreviewFrame>
         <PreviewFrame title="CardGrid" description="Directory cards: 1 → 2 (md) → 3 (xl). Fancy list." source="components/app/page.tsx" canvasClassName="items-stretch bg-background">
           <CardGrid className="w-full">
             {["Match A", "Match B", "Match C"].map((label) => (
@@ -686,7 +690,7 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MatchScoreboard"
-          description="Fixture header: MatchInfoRow on top on canvas background (series · format, LIVE / session status) · split halves (cropped crest, score, run rate; bat mark) · live strip below (bowler O-R-W + ongoing over | batters). Desktop shows large (64 px) player photos in the team kit with the name above the score, with the shared helmet fallback."
+          description="Fixture header: MatchInfoRow on top on canvas background (series · format, LIVE / session status) · split halves (whole crest inset from the outer edge, 40 / 56 px; team code below lg, full name from lg; score, run rate; bat mark) · live strip below (bowler O-R-W + ongoing over | batters). Desktop shows large (64 px) player photos in the team kit with the name above the score, with the shared helmet fallback."
           source="components/app/match-scoreboard.tsx · live-board.tsx"
           canvasClassName="items-stretch bg-background"
         >

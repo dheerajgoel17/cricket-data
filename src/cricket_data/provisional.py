@@ -35,6 +35,30 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
+def claimed_canonicals(store: Store) -> set[str]:
+    """Canonical match ids a scraped record has already been matched to (``reconcile_log.csv``)."""
+    path = store.root / "reconcile_log.csv"
+    if not path.is_file():
+        return set()
+    with path.open(encoding="utf-8", newline="") as fh:
+        return {r["canonical_id"] for r in csv.DictReader(fh)}
+
+
+def figures_of(store: Store, canonical: dict, players: list[tuple[str, int, int, int]]) -> tuple[int, int]:
+    """(players compared, players who differ) between a scraped scorecard's (name, runs, wickets, catches) and a canonical match."""
+    theirs = {r["player"]: r for r in store.read("players", canonical["date"][:7]) if r["match_id"] == canonical["match_id"]}
+    both = [(theirs[name], runs, wickets) for name, runs, wickets, catches in players if name in theirs and (runs or wickets or catches)]
+    return len(both), sum((int(c["runs"]), int(c["wickets"])) != (runs, wickets) for c, runs, wickets in both)
+
+
+def same_meeting_a_day_off(compared: int, differ: int, claimed: bool) -> bool:
+    """Is a canonical match of the same sides dated a day from the scraped record that record's match? Sources can date one match a day apart, and sides also play on consecutive
+    days. A canonical match another record already landed on is taken only when every compared figure agrees; a free one unless most figures differ."""
+    if claimed:
+        return compared > 0 and differ == 0
+    return compared == 0 or differ * 2 < compared
+
+
 def slug(rec: MatchRecord) -> str:
     teams = "-".join(sorted([_norm(rec.team_a), _norm(rec.team_b)]))
     return f"prov-{rec.date}-{teams}"
@@ -138,14 +162,26 @@ def _same_fixture(a: MatchRecord | dict, b: MatchRecord | dict) -> bool:
 
 
 def find_canonical(store: Store, prov: MatchRecord) -> dict[str, str] | None:
+    """The canonical match a scraped record became: the one of its own date, else one a day off that is not another meeting (``same_meeting_a_day_off``)."""
     try:
         d = date.fromisoformat(prov.date)
     except ValueError:
         return None
-    window = {(d + timedelta(days=i)).isoformat() for i in (-1, 0, 1)}
-    for month in {w[:7] for w in window}:
+    near = {(d + timedelta(days=i)).isoformat() for i in (-1, 1)}
+    off = []
+    for month in sorted({w[:7] for w in near | {prov.date}}):
         for row in store.read("matches", month):
-            if row["date"] in window and row["status"] == "canonical" and _same_fixture(row, prov):
+            if row["status"] != "canonical" or not _same_fixture(row, prov):
+                continue
+            if row["date"] == prov.date:
+                return row
+            if row["date"] in near:
+                off.append(row)
+    if off:
+        claimed = claimed_canonicals(store)
+        players = [(p.player, p.runs, p.wickets, p.catches) for p in prov.players]
+        for row in off:
+            if same_meeting_a_day_off(*figures_of(store, row, players), row["match_id"] in claimed):
                 return row
     return None
 

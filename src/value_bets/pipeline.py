@@ -1068,6 +1068,12 @@ def run():
     except Exception as e:
         log(f"archive heal failed: {e!r}")
     booklines.label_first_class(book, fixtures)  # rows healed from an older archive file say Test
+    try:  # a price or a line move one meeting took from another of the same sides, from before they were told apart
+        book, gone = archive.own_meeting_only(book, config.ARCHIVE, now)
+        if gone:
+            log(f"dropped {gone} prices and line moves that belonged to another meeting of the same sides")
+    except Exception as e:
+        log(f"archive: meetings not checked: {e!r}")
     book = archive.prune_settled_book(book, config.ARCHIVE, now, active)  # also filter newly pulled or archive-healed rows
     (config.OUT / "book_lines.json").write_text(json.dumps(book, separators=(",", ":")))
     (config.OUT / "new_alerts.json").write_text(json.dumps({"generated_at_ist": ist(now), "alerts": alerts},
