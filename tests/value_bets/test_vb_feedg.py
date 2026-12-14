@@ -1,3 +1,4 @@
+import io
 import json
 import urllib.error
 import urllib.parse
@@ -150,6 +151,18 @@ def test_a_run_reads_the_list_then_each_upcoming_cricket_match_with_a_catalogue_
     assert {f["source"] for f in raw["fancy"]} == {"feedg_f"}
 
 
+def test_an_upcoming_match_flagged_in_play_is_still_read_before_it_starts(env, monkeypatch):
+    calls = serve(monkeypatch)
+    listing = J("feedg_list.json")
+    for e in listing["data"]["events"]:
+        e["in_play"] = 1  # the list sets it days ahead of the start
+    get = feedg.http_json
+    monkeypatch.setattr(feedg, "http_json", lambda url, **kw: (listing, {}) if url.endswith("/api/guest/event_list") else get(url, **kw))
+    rows, raw = feedg.fetch(STAMP)
+    assert [url for _, url, _ in calls if "/api/guest/event/" in url] == ["https://api.invalid/api/guest/event/36224613"]  # the started one stays out
+    assert raw["books"]["Test Book"]["events"] == 1 and rows
+
+
 def test_live_reader_uses_only_the_sources_started_events(env, monkeypatch):
     calls = serve(monkeypatch)
     matches = feedg.live_matches(parse_ts(STAMP))
@@ -226,6 +239,11 @@ def test_with_a_relay_every_call_goes_through_it_with_the_key_and_the_real_addre
     assert calls[1][2]["Content-Type"] == "application/x-www-form-urlencoded" and calls[2][3].startswith(b"market_ids[]=")
     monkeypatch.delenv("FEEDG_RELAY_KEY")
     assert feedg.relay() is None  # no key: direct calls
+
+
+def test_the_relay_s_refusal_is_passed_on_without_the_host_it_refused():
+    err = urllib.error.HTTPError("u", 403, "Forbidden", {}, io.BytesIO(b"host not allowed:moved.invalid"))
+    assert feedg._http_body(err) == "host not allowed"
 
 
 def test_a_live_read_says_what_it_listed_and_why_it_gave_nothing(env, monkeypatch, capsys):

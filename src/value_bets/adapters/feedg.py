@@ -84,14 +84,15 @@ def relay_targets() -> list[tuple[str, str]]:
 
 
 def _http_body(err: urllib.error.HTTPError) -> str:
-    """Upstream / hop body on a 4xx (``host not allowed``, Cloudflare HTML, book JSON), else empty. ``HTTPError.read`` is one-shot."""
+    """Upstream / hop body on a 4xx (``host not allowed``, Cloudflare HTML, book JSON), else empty. ``HTTPError.read`` is one-shot.
+    The relay writes the refused host after ``host not allowed``; it is dropped, because the repository's logs are public."""
     try:
         text = (err.read() or b"").decode("utf-8", "replace").strip()
     except Exception:  # noqa: BLE001
         return ""
     low = text[:400].lower()
     if "host not allowed" in low:
-        return text.split("\n", 1)[0][:240]
+        return "host not allowed"
     if "<!doctype html" in low or "cf-browser-verification" in low or "just a moment" in low or "cdn-cgi/challenge" in low:
         return "cloudflare challenge from the book (try FEEDG_RELAY on Vercel bom1, or FEEDG_RELAY_ALT on the other free hop)"
     return text[:240]
@@ -334,7 +335,8 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
             continue
         started = str(e.get("in_play")).lower() in ("1", "true")
         when = parse_ts(st)
-        if (live and started and when <= now) or (not live and not started and now < when < horizon):
+        # ``in_play`` is "1" days before a match begins (it says in-play betting is offered), so before the start only the clock decides
+        if (live and started and when <= now) or (not live and now < when < horizon):
             stubs.append((st, e))
     stubs.sort(key=lambda x: x[0])
     if live:
