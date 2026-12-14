@@ -35,13 +35,13 @@ def test_a_first_read_of_the_x_feed_ignores_posts_older_than_two_months(monkeypa
 
 
 def test_x_parlay_poll_reads_the_attached_photo(monkeypatch):
-    from datetime import datetime, timezone
+    from datetime import datetime, timedelta, timezone
 
     from value_bets import tips_ocr, tips_poll, tips_x
 
     photo = "https://pbs.twimg.com/media/ticket.jpg"
     post = {"id": "1", "text": "Playing this parlay", "photo_url": photo,
-            "posted_at": datetime.now(timezone.utc).isoformat()}
+            "posted_at": (datetime.now(timezone.utc) - timedelta(minutes=2)).isoformat()}
     monkeypatch.setattr(tips_x, "fetch_handle_timeline", lambda handle, **kwargs: [post])
 
     def read_image(url, **kwargs):
@@ -159,7 +159,7 @@ def test_a_post_without_a_price_takes_its_sides_price_from_the_attached_board(mo
     from value_bets import tips_ocr
     from value_bets.tips_poll import _board_odds
 
-    monkeypatch.setattr(tips_ocr, "board_odds", lambda url: {"over": 1.90, "under": 1.75})
+    monkeypatch.setattr(tips_ocr, "board_odds", lambda url, line=None: {"over": 1.90, "under": 1.75} if line == 17.5 else {})
     rows = [{"id": "x", "pick": {"kind": "fancy", "side": "under", "line": 17.5, "action": "back", "odds": 1.85}}]
     assert _board_odds(rows, "Total sixes under 17.5\n\n18 high line there", "https://example.invalid/p.jpg")[0]["pick"]["odds"] == 1.75
     rows = [{"id": "x", "pick": {"kind": "fancy", "side": "under", "line": 17.5, "action": "back", "odds": 1.85}}]
@@ -437,3 +437,18 @@ def test_explain_does_not_quote_a_private_channels_post(monkeypatch):
     private, public = tips_poll.EXPLAIN
     assert private["text"].endswith("characters, not quoted)") and public["text"].startswith("SA / 10 / Over / Runs")
 
+
+
+def test_a_post_younger_than_a_minute_waits_for_the_next_run_and_the_cursor_stays_before_it(monkeypatch):
+    """A post the tipster deletes within its first minute never counts; one read after that minute is his record even if he deletes it later."""
+    from datetime import datetime, timedelta, timezone
+
+    from value_bets import tips_poll, tips_x
+
+    now = datetime.now(timezone.utc)
+    posts = [{"id": "5", "text": "Hobart To Score Over 150.5 @ Evens", "posted_at": (now - timedelta(minutes=3)).isoformat()},
+             {"id": "6", "text": "Perth To Score Over 160.5 @ Evens", "posted_at": (now - timedelta(seconds=20)).isoformat()}]
+    monkeypatch.setattr(tips_x, "fetch_handle_timeline", lambda handle, **kw: list(posts))
+    tips, state = tips_poll.collect([{"tipster_key": "x_t", "name": "T", "x_handle": "t"}], {"tg": {}, "x": {}}, avatars=False)
+    assert [t["id"] for t in tips] == ["x:5"]
+    assert state["x"]["t"] == 5

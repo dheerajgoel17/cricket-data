@@ -180,3 +180,39 @@ test("IPL auction accepts only an explicit structured bid, without a match", () 
   assert.deepEqual([tip.status, tip.match_key, tip.match_a, tip.match_b, tip.start_utc, tip.market, tip.odds],
     ["open", "IPL 2027 Player Auction", "", "", null, pick.market, 1.9]);
 });
+
+test("dedupeTips: a lead-in, a result line, a short footer and a changed line on the cross-post are each the same bet", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "tc", kind: "fancy", market: "overs_50", team: "Hyderabad", side: "over", line: 286.5, inn: 0, action: "back", status: "lost" };
+  const first = { ...base, id: "x:1", source: "twitter", posted_at: "2026-12-14T05:46:28Z", text: "Hyderabad 50 Over Runs 287 Yes ✅️ Available at https://FairWin247.pro #VijayHazare" };
+  const leadIn = { ...base, id: "x:2", source: "twitter", posted_at: "2026-12-14T05:48:30Z", text: "They are in the zone to accelerate Hyderabad 50 Over Runs 287 Yes ✅️ Available at https://FairWin247.pro #VijayHazare" };
+  assert.deepEqual(dedupeTips([first, leadIn]).map((t) => t.id), ["x:1"]);
+  const added = { ...leadIn, text: "Add more Hyderabad 50 Over Runs 287 Yes" };
+  assert.equal(dedupeTips([first, added]).length, 2);  // more stake is another bet
+
+  const mumbai = { tipster_key: "en", kind: "fancy", market: "team_total_runs", team: "Mumbai", side: "over", line: 199.5, inn: 0, action: "back", status: "won" };
+  const tip = { ...mumbai, id: "x:3", source: "twitter", posted_at: "2026-12-04T11:30:34Z", text: "MUMBAI 200 YES" };
+  const done = { ...mumbai, id: "x:4", source: "twitter", posted_at: "2026-12-04T12:32:32Z", text: "Done in 18 overs✅️ Thank You Boys🧡 MUMBAI 200 YES HALF STAKE #SMAT" };
+  assert.deepEqual(dedupeTips([tip, done]).map((t) => t.id), ["x:3"]);
+
+  const nz = { tipster_key: "tc", kind: "fancy", market: "match_winner", team: "NZ", side: "over", line: 0.5, inn: 0, action: "back", odds: 4.3, status: "won" };
+  const nzX = { ...nz, id: "x:5", source: "twitter", posted_at: "2026-12-09T02:05:13Z", text: "NZ Backed @ 4.3" };
+  const nzTg = { ...nz, id: "tg:c:570", source: "telegram", posted_at: "2026-12-09T02:05:36Z", text: "NZ Backed @ 4.3 Take your predictions at FairWin247.pro #AUSvNZ" };
+  assert.equal(dedupeTips([nzX, nzTg]).length, 1);
+
+  const sa = { tipster_key: "tc", kind: "fancy", market: "overs_10", team: "South Africa", side: "over", inn: 0, action: "back", status: "won" };
+  const saX = { ...sa, id: "x:6", source: "twitter", line: 60.5, posted_at: "2026-12-04T11:51:15Z", text: "SA 10 Over Runs 61 Yes ✅️ Available at https://FairWin247.pro" };
+  const saTg = { ...sa, id: "tg:c:556", source: "telegram", line: 61.5, posted_at: "2026-12-04T11:51:33Z", text: "SA 10 Over Runs 62 Yes ✅️ Available at FairWin247.pro" };
+  assert.deepEqual(dedupeTips([saX, saTg]).map((t) => t.id), ["tg:c:556"]);
+  assert.equal(dedupeTips([saX, { ...saTg, posted_at: "2026-12-04T12:30:00Z" }]).length, 2);  // half an hour later is a new bet
+  assert.equal(dedupeTips([saX, { ...saTg, source: "twitter" }]).length, 2);                  // two posts on one channel are two bets
+});
+
+test("dedupeTips: of two copies, the one an exit replies to is kept, since it carries the whole position", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const draw = { tipster_key: "tc", kind: "fancy", market: "match_draw", team: "", side: "under", line: 0.5, inn: 0, action: "lay", odds: 2.32, status: "lost" };
+  const x = { ...draw, id: "x:7", source: "twitter", posted_at: "2026-12-09T08:47:30Z", text: "Draw Laid @ 2.32 #SAWvINDW", pnl_u: -1 };
+  const tg = { ...draw, id: "tg:c:574", source: "telegram", posted_at: "2026-12-09T08:47:39Z", text: "Draw Laid @ 2.32 #SAWvINDW", pnl_u: -0.0637 };
+  const exit = { id: "repair:exit", tipster_key: "tc", parent_id: "tg:c:574", posted_at: "2026-12-09T09:58:42Z", text: "Exited", status: "unsettled" };
+  assert.deepEqual(dedupeTips([x, tg, exit]).map((t) => t.id), ["tg:c:574", "repair:exit"]);
+});

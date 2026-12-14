@@ -45,7 +45,7 @@ _SESSION_FIRST = re.compile(  # "6 OVER AUS 60 RUNS YES KARO", "6 Over 44 YES": 
     r"^(?P<overs>\d{1,2})\s*overs?\s+(?:(?P<team>[A-Za-z][A-Za-z .&'-]{0,30}?)\s+)?(?P<line>\d+(?:\.\d+)?)\s*(?:runs?\s+)?(?P<side>yes|not|no|over|under)\b", re.I,
 )
 _MATCH_TOTAL = re.compile(
-    r"\b(?:total\s+(?:match\s+)?|match\s+(?:total\s+)?)(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|six\s+hitters|dismissals|overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
+    r"\b(?:total\s+(?:match\s+)?|match\s+(?:total\s+)?)(?P<stat>runs|boundaries|fours|sixes|impact\s+overs|six\s+hitters|dismissals|wickets?|wkts?|overs|(?:in\s+the\s+)?highest\s+(?:scoring\s+)?over)\s*[:–—-]?\s+"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|"
     r"(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
@@ -396,12 +396,27 @@ def _extract_units(raw: str, *, stake_text: str | None = None) -> float:
     return 1.0
 
 
+# A side, not a player, before "to score": nations, their short names and the words a side's name carries ("Women", "XI", "A").
+_KNOWN_SIDE = re.compile(
+    r"\b(?:india|pakistan|australia|england|south\s+africa|new\s+zealand|sri\s+lanka|bangladesh|afghanistan|west\s+indies|ireland|zimbabwe|"
+    r"scotland|netherlands|nepal|oman|uae|usa|canada|namibia|kuwait|hong\s+kong|ind|pak|aus|eng|sa|nz|sl|ban|afg|wi|ire|zim|"
+    r"women|w|xi|a|u19|kings|royals|capitals|titans|giants|strikers|stars|heat|thunder|sixers|scorchers|hurricanes|renegades|"
+    r"super|riders|knights|warriors|tigers|lions|eagles|panthers|emirates|team)\b", re.I)
 _RESULT_MARK = re.compile(r"[❌✅🏆]")
 
 
 def is_outcome_caption(text: str) -> bool:
     """An explicit outcome starts the original caption, never a new paid selection."""
     return bool(re.match(r"^\W*(?:void(?:ed)?(?!\s+if\b)|straight\s+loss|settled\s+(?:won|lost|void))\b", text.lstrip(), re.I))
+
+
+_RESULT_LEAD = re.compile(
+    r"^\W*(?:done\s+in\s+\d+(?:\.\d)?\s+(?:overs?|balls?)\b|(?:[^\n]{0,40}[✅🏆][^\n]{0,20})?\bthank\s*(?:you|u)\s+(?:boys|guys|all|everyone|fam(?:ily)?)\b)", re.I)
+
+
+def is_result_lead(text: str) -> bool:
+    """A post that opens on the result of an earlier pick ("Done in 18 overs ✅ Thank You Boys / MUMBAI 200 YES") repeats that pick; it is not a new one."""
+    return bool(_RESULT_LEAD.match(" ".join(str(text or "").split())))
 
 
 def is_recap_post(text: str) -> bool:
@@ -415,7 +430,7 @@ def classify_tip_intent(raw: str, pick: dict[str, Any] | None) -> str:
         return "commentary"
     caption = _tip_caption(raw)
     pinned = re.match(r"^[^\n]{1,80}\bpinned\s+«", caption, re.I)
-    return "result_update" if pinned or is_outcome_caption(raw) or is_recap_post(raw) or _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or is_personal_slip(raw) else "tip"
+    return "result_update" if pinned or is_outcome_caption(raw) or is_result_lead(raw) or is_recap_post(raw) or _CASHOUT.search(caption) or _ADJUSTMENT.search(caption) or _RECAP.search(caption) or is_personal_slip(raw) else "tip"
 
 
 def is_conditional_entry(text: str) -> bool:
@@ -629,7 +644,9 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     mtotal = next((m for m in totals if m["stat"].lower() != "runs"), totals[0] if totals else None)
     if not pick and mtotal:
         side = (mtotal["side"] or mtotal["xside"]).lower()
-        pick = {"kind": "fancy", "team": "", "market": "match_total_" + ("highest_over" if "highest" in mtotal["stat"].lower() else re.sub(r"\s+", "_", mtotal["stat"].lower())), "inn": 0,
+        stat_word = mtotal["stat"].lower()
+        stat_key = "highest_over" if "highest" in stat_word else "dismissals" if re.fullmatch(r"wickets?|wkts?", stat_word) else re.sub(r"\s+", "_", stat_word)
+        pick = {"kind": "fancy", "team": "", "market": "match_total_" + stat_key, "inn": 0,  # "Total Match Wkt 13.5 YES": the wickets in the match
                 "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(mtotal["line"] or mtotal["xline"])), **stake_bits, **match_bits}
     pship = _PSHIP.search(raw)
@@ -655,11 +672,13 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         has_stat = bool(prop.group(4))
         name = _clean(prop.group(1))
         if side and name and not _FANCY_NAME.search(name):
-            if not has_stat and line >= 50:
+            to_score = re.search(r"\s+to\s+score$", name, re.I)
+            if not has_stat and line >= 50 and not (to_score and line < 100 and not _KNOWN_SIDE.search(name[:to_score.start()])):
                 name = re.sub(r"\s+to\s+score$", "", name, flags=re.I)  # "South Africa To Score Over 299.5": the side is South Africa
                 pick = {"kind": "fancy", "side": side, "line": line, "team": name, "market": "team_total_runs", "inn": 0, **stake_bits, **match_bits}
             else:
                 stat = _STAT_MAP.get((prop.group(4) or "runs").lower(), "runs")
+                name = re.sub(r"\s+to\s+score$", "", name, flags=re.I)  # "Wolvaardt To Score Over 53.5": her runs; no side scores under 100 in a full innings
                 pick = {"kind": "prop", "side": side, "line": line, "player_name": name, "stat": stat, **stake_bits, **match_bits}
 
     if not pick:
@@ -685,6 +704,8 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 }
 
     intent = classify_tip_intent(text, pick)
+    if not pick and is_result_lead(text):
+        intent = "result_update"  # never handed to a model to recover a pick from: it is the result of one
     if not pick:
         # Only tag result/green chatter; plain chat stays None (poller skips either way).
         if intent == "result_update" or (intent == "commentary" and _RESULTISH.search(raw)):

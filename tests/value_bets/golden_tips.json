@@ -469,7 +469,7 @@
           "id": "d6",
           "text": "Total Match Wkt 13.5 YES at 2.16",
           "want": "entry",
-          "rules": "chatter",
+          "rules": "entry",
           "plays": [
             [
               "match_total_dismissals",
@@ -485,8 +485,7 @@
               "intent": "entry"
             }
           ],
-          "state": "hold",
-          "parser_misses": true
+          "state": "accept"
         }
       ]
     }

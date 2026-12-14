@@ -146,6 +146,8 @@ async def _fetch_async(
                     if caption_is_pick:
                         # OCR often contains account controls or old lines alongside a valid caption.
                         text = tips_ocr.market_context(caption, ocr, pick["line"]) if needs_context else caption
+                    elif tips_ocr.quoted_post(ocr, caption, (key, str(ch.get("x_handle") or ch.get("twitter") or ""))):
+                        text = caption  # a screenshot of someone else's post: their bet is not this tipster's
                     else:
                         text = tips_ocr.merge_caption_ocr(caption, ocr)
                     if not text and not photo and not audit:

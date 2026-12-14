@@ -447,3 +447,18 @@ def test_low_only_sizes_an_actual_stake_instruction():
     assert parse_tip_text(base + " Two units\nTake 11.5 low")["units"] == 2.0
     for advice in ("Take 11.5 low", "Taking low here also", "Low stake"):
         assert parse_tip_text(advice) is None
+
+
+def test_a_match_wickets_line_and_a_players_to_score_line_are_read():
+    wk = parse_tip_text("Total Match Wkt 13.5 YES at 2.16")
+    assert (wk["market"], wk["side"], wk["line"], wk["odds"]) == ("match_total_dismissals", "over", 13.5, 2.16)
+    bat = parse_tip_text("Wolvaardt To Score Over 53.5 @ 1.90")
+    assert (bat["kind"], bat["player_name"], bat["stat"], bat["line"]) == ("prop", "Wolvaardt", "runs", 53.5)
+    side = parse_tip_text("South Africa To Score Over 299.5")
+    assert (side["kind"], side["team"], side["market"]) == ("fancy", "South Africa", "team_total_runs")
+    assert parse_tip_text("India Women To Score Over 75.5")["team"] == "India Women"
+
+
+def test_a_post_that_opens_on_a_result_repeats_the_pick_and_is_not_a_new_one():
+    assert parse_tip_text("Done in 18 overs✅️ Thank You Boys🧡\nMUMBAI 200 YES HALF STAKE\n#SMAT")["intent"] == "result_update"
+    assert parse_tip_text("SA 10 Over Runs 61 Yes ✅️ Available at https://FairWin247.pro")["intent"] == "tip"
