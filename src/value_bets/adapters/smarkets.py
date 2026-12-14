@@ -39,7 +39,7 @@ def _comp(e):
 def fetch(fetched_at):
     ev = http_json(host("EXCHANGE_API_URL") + "/events/?type_domain=cricket&type_scope=single_event&state=upcoming&state=live"
                    "&sort=start_datetime,id&limit=200")[0]["events"]
-    raw = {"events": ev}
+    raw = {"events": ev, "listed": len(ev)}
     E = {e["id"]: e for e in ev}
     mk = []
     for c in _chunks(list(E), 20):

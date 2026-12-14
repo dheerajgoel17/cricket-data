@@ -393,7 +393,7 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None, schedule=None):
             "where": {"sport": {"id": CRICKET}},
         })
         games = _walk_games(listing)
-        listed = len(games)
+        listed = info["listed"] = len(games)
         games = [
             g for g in games
             if (g.get("markets_count") or 0) >= (1 if live else 3) and g.get("start_ts")

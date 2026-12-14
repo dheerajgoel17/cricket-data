@@ -1,0 +1,11 @@
+{
+  "name": "status-page",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-30",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": { "GITHUB_REPO": "dheerajgoel17/cricket-data" },
+  "d1_databases": [{ "binding": "DB" }],
+  "observability": { "enabled": true }
+}

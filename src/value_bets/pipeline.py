@@ -229,6 +229,10 @@ def pull_odds(stamp):
             r, raw = mod.fetch(stamp)
             extra = {}
             if isinstance(raw, dict):
+                # how many matches the source named, whatever it priced: "0 listed" is an empty answer, "12 listed, 0 prices" is not
+                listed = [x.get("listed") for x in (raw, *(raw.get("books") or {}).values()) if isinstance(x, dict)]
+                if any(n is not None for n in listed):
+                    extra["listed"] = max(n for n in listed if n is not None)
                 for b in (raw.get("books") or {}).values():
                     if isinstance(b, dict):
                         if b.get("stopped"):
