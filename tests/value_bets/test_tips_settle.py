@@ -7,7 +7,7 @@ from zipfile import ZipFile
 from cricket_data.models import MatchRecord, PlayerPerf
 from cricket_data.store import Store
 from value_bets import tips_settle
-from value_bets.tips_settle import archive_stale, settle_one, settlement_patches
+from value_bets.tips_settle import _scorecard, archive_stale, settle_one, settlement_patches
 
 DAY = "2026-11-29"
 MATCH = {"date": DAY, "team_a": "North Stars", "team_b": "South", "result": "win", "gender": "female"}
@@ -768,3 +768,13 @@ def test_a_shared_nickname_or_city_is_not_the_same_franchise():
     assert tips_settle._team_match("Giants", ("Desert Vipers", "Gulf Giants"), False) == "Gulf Giants"
     assert tips_settle._team_match("Sharjah Warriors", ("Sharjah Warriorz", "Gulf Giants"), False) == "Sharjah Warriorz"
     assert tips_settle._team_match("Royal Champs", ("Royal Desert Champions", "Gulf Giants"), False) == "Royal Desert Champions"
+
+
+def test_short_country_code_in_any_case_names_the_match_and_a_washout_voids():
+    # "Ban vs Africa": the channel wrote the code in title case; a full-match team total in a game washed out after 5.1 overs is void
+    washed = {"date": "2026-12-13", "team_a": "South Africa", "team_b": "Bangladesh", "result": "no result", "gender": "male", "match_type": "T20",
+              "match_id": "crex-ban-vs-sa-x", "source": "crex", "innings": [{"team": "Bangladesh", "runs": 32, "balls": 31, "wickets": 5}, {"team": "South Africa", "runs": 0, "balls": 0, "wickets": 0}], "players": []}
+    tip = {"kind": "fancy", "posted_at": "2026-12-13T15:36:50Z", "side": "over", "line": 7.5, "odds": 1.8, "units": 1, "text": "Bangladesh sixes over 7.5",
+           "match_key": "Ban vs Africa", "match_a": "Ban", "match_b": "Africa", "team": "Bangladesh", "market": "team_total_sixes", "inn": 0}
+    got = settle_one(tip, [], [washed], scorecard=lambda m: _scorecard(m, [], None))
+    assert (got["status"], got["pnl_u"], got["match_a"], got["match_b"]) == ("void", 0.0, "South Africa", "Bangladesh")

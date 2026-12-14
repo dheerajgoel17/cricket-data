@@ -371,7 +371,7 @@ def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, pl
     a, b = tip.get("match_a"), tip.get("match_b")
     if not (a and b):
         a, b = archive._sides({"match": tip.get("match_key")})
-    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n, n))) for n in (a, b) if n)
+    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n.strip().upper(), n))) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
     days, tdays = _match_days(tip, ahead), _test_days(tip)
     hits = []
@@ -919,7 +919,7 @@ def settle_day(tip: dict, days: dict[str, list[dict]], matches: list[dict] = ())
     names = (tip.get("match_a"), tip.get("match_b"))
     if not day or not posted or not all(names) or tip.get("line") is None:
         return None
-    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n, n))) for n in names)
+    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n.strip().upper(), n))) for n in names)
     near = {(posted + timedelta(days=n)).date().isoformat() for n in range(-5, 5)}
     hits = [rows for rows in days.values() if rows[0]["date"] in near
             and same_pair(keys, frozenset(archive.team_key(rows[0][k]) for k in ("team_a", "team_b")))]
@@ -1454,7 +1454,7 @@ def settle_live_day(tip: dict, body: dict) -> dict[str, Any] | None:
     names = (tip.get("match_a"), tip.get("match_b"))
     if not day or day[1] != "1" or not posted or not all(names) or tip.get("line") is None or tip.get("side") not in ("over", "under"):
         return None
-    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n, n))) for n in names)
+    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n.strip().upper(), n))) for n in names)
     hits = []
     for m in (body or {}).get("matches") or []:
         start, teams = parse_ts(m.get("start")), [t.get("name") for t in m.get("teams") or []]
