@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from "react";
-import { localWhenZ } from "@/lib/format";
 import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
@@ -74,7 +73,7 @@ const STATUS: Record<string, string> = {
 function when(iso: string) {
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return "";
-  return localWhenZ(t, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  return new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
 function initials(name: string) {
@@ -149,7 +148,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
     : decided ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, stamp: pnl > 0 ? "Hit" : "Miss" }
     : tip.status === "open" ? { tone: "bg-amber/15 text-amber", label: "Open", stamp: "" }
     : { tone: "bg-secondary text-muted-foreground", label: STATUS[tip.status] || tip.status, stamp: "" };
-  const lines: [string, string][] = [["Type", tipType(tip)], [tip.action === "lay" ? "Liability" : "Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled ? tipResult(tip) : "–"]];
+  const lines: [string, string][] = [["Type", tipType(tip)], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled ? tipResult(tip) : "–"]];
   const body = (
     <div className={cn("relative flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline transition-colors", linked && "group-hover:bg-surface-raised")}>
       <header className="flex items-center gap-snug px-inset pt-inset">
@@ -224,13 +223,6 @@ export function PnlCurve({ series, at = null, onAt = () => {}, className }: { se
     rails={[{ v: 0, label: "0" }]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, now ${units(end)}`} />;
 }
 
-/** Says what the big figure and the curve count, so the record reads as one window: "All 380 settled (16 push or void) · curve shows the last 100". */
-export function heroWindow(sum: ReturnType<typeof summarize>, curve: number) {
-  const pv = Math.max(0, sum.settled - sum.won - sum.lost);
-  const all = `All ${sum.settled} settled${pv ? ` (${pv} push or void)` : ""}`;
-  return curve > 1 && curve < sum.settled ? `${all} · curve shows the last ${curve}` : all;
-}
-
 /** The head of the Tips page: whose record this is, the units as the one big figure, the curve under it, then Settled / W–L / Hit rate. */
 export function TipsHero({ name, sum, series, periods, period, onPeriod }: { name: string; sum: ReturnType<typeof summarize>; series: number[]; periods?: [string, string][]; period?: string; onPeriod?: (v: string) => void }) {
   const [at, setAt] = useState<number | null>(null);
@@ -255,7 +247,7 @@ export function TipsHero({ name, sum, series, periods, period, onPeriod }: { nam
         <p className="label-cap truncate text-caption font-copy text-muted-foreground">{name} · units</p>
         {read == null ? <AnimatedNumber className={cn("num-cond text-display font-emphasis", tone)} value={sum.pnl} format={units} />
           : <span className={cn("num-cond text-display font-emphasis", tone)}>{units(figure)}</span>}
-        <p className="text-footnote text-muted-foreground">{read != null ? `After ${read} of the last ${series.length} settled` : heroWindow(sum, series.length)}</p>
+        <p className="text-footnote text-muted-foreground">{read != null ? `After ${read} of ${series.length} settled` : `Flat stakes${series.length > 1 ? ` · last ${series.length} settled` : ""}`}</p>
       </header>
       {series.length > 1 ? <PnlCurve series={series} at={read} onAt={setAt} className="px-inset pt-snug" /> : null}
       <dl className="mt-snug grid grid-cols-3 divide-x divide-hairline border-t border-hairline py-snug">

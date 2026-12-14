@@ -84,7 +84,7 @@ describe("FancyLines", () => {
     expect(screen.getAllByText("1.90").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/60%/)).toBeInTheDocument();
     expect(screen.getByText(/Ground · Under/)).toBeInTheDocument();
-    expect(screen.getByText("+4.0%")).toBeInTheDocument();
+    expect(screen.getByText("+4.0")).toBeInTheDocument();
   });
 
   it("compact and dense keep Hit/Miss stamp; dense skips Cleared so-far copy", () => {

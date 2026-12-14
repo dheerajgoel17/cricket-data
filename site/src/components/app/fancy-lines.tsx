@@ -7,12 +7,12 @@ import { edgeTag } from "@cricket/engine/props-view.js";
 import { BookBadge } from "./book-badge";
 import { TeamBadge } from "./badges";
 import { InPlayBadge, LineMove } from "./live-spot";
-import { MiniBars, MiniBarsLegend, MiniBarsSlot, SCAN_ROW_GRID, ScanEdge } from "./mini-bars";
+import { MiniBars, MiniBarsSlot, SCAN_ROW_GRID, ScanEdge } from "./mini-bars";
 import { FormChips } from "./recent-form";
 import { ResultStamp, sideStamp } from "./result-stamp";
 import { Tick, type Standing } from "./tick";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { odds, edgeText, edgeClass } from "@/lib/format";
+import { odds } from "@/lib/format";
 import type { LinePhase } from "@/lib/line-phase";
 import { cn } from "@/lib/utils";
 
@@ -154,7 +154,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset, line
           </span>
         ) : toss ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
       </span>
-      {voided || toss || r.outcome ? <span className="w-12 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
+      {voided || toss || r.outcome ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
       {toss ? (
         r.form?.length ? <FormChips compact results={r.form.slice(-5)} /> : <MiniBarsSlot><span className="text-caption text-muted-foreground">–</span></MiniBarsSlot>
       ) : r.outcome ? (
@@ -168,7 +168,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset, line
       ) : r.bare ? (
         <MiniBarsSlot><span className="text-caption text-muted-foreground">–</span></MiniBarsSlot>
       ) : (
-        <MiniBars last={r.last || []} line={r.line} max={r.max} side={r.side === "under" ? "under" : undefined} />
+        <MiniBars last={r.last || []} line={r.line} max={r.max} />
       )}
     </>
   );
@@ -232,7 +232,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow, linePhase 
           {rows.map((r) => {
             const mark = standingOf?.(r) ?? r.standing;
             const voided = mark?.state === "void";
-            const edgeTone = edgeClass(r.edge);
+            const edgeTone = r.edge == null ? "text-muted-foreground" : r.edge > 0 ? "text-primary" : "text-miss";
             const badge = fancyInPlayBadge(r, linePhase);
             return (
               <tr key={rowKey(r)} className={cn("border-b border-hairline last:border-b-0", !r.static && "cursor-pointer hover:bg-surface-hover")} onClick={r.static ? undefined : () => onOpen(r)}>
@@ -260,7 +260,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow, linePhase 
                       <StatusLabel tone="void" surface="outline" />
                     </MiniBarsSlot>
                   ) : r.bare ? null : (
-                    <MiniBars last={r.last || []} line={r.line} max={r.max} side={r.side === "under" ? "under" : undefined} />
+                    <MiniBars last={r.last || []} line={r.line} max={r.max} />
                   )}
                 </td>
                 <td className={cn(TD_MID, "font-condensed text-title font-emphasis tabular-nums")}>
@@ -272,7 +272,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow, linePhase 
                 <td className={cn(TD_END, "text-right font-condensed text-title font-emphasis tabular-nums", edgeTone)}>
                   {isToss(r) || r.bare ? null : r.edge == null ? "–" : (
                     <>
-                      <span>{edgeText(r.edge, 1)}</span>
+                      <span>{`${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}`}</span>
                       <span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span>
                     </>
                   )}
@@ -322,7 +322,6 @@ export function FancyLines({
           <DenseFancyTable rows={rows} onOpen={onOpen} standingOf={standingOf} subOf={subOf} afterRow={afterRow} linePhase={linePhase} />
         </div>
       ) : null}
-      {rows.some((r) => r.last?.length) ? <MiniBarsLegend className="pt-snug" /> : null}
     </>
   );
 }

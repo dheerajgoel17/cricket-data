@@ -32,7 +32,7 @@ import { StickyFilterBand } from "./page";
 import { EMPTY_PHASE } from "./home-phase-bar";
 import { byShard, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder, matchChipId, norm, otherHotCount, pool, prioritizeHotGroups } from "@/lib/hot-lines";
 import { lineHomePhase, type HomePhase } from "@/lib/home-phase";
-import { abbr, odds, shortVenue, edgeText, edgeClass } from "@/lib/format";
+import { abbr, odds, shortVenue } from "@/lib/format";
 import { useLinesLive } from "@/hooks/useLinesLive";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -42,7 +42,7 @@ import { TeamFlag } from "./badges";
 import { motion, useReducedMotion } from "motion/react";
 import { DateStrip } from "@/components/app/date-strip";
 import { PillGroup } from "./pill-group";
-import { MiniBars, MiniBarsLegend, MiniBarsSlot, SCAN_ROW_GRID, ScanEdge } from "./mini-bars";
+import { MiniBars, MiniBarsSlot, SCAN_ROW_GRID, ScanEdge } from "./mini-bars";
 import { ResultStamp, sideStamp } from "./result-stamp";
 import { MatchChip } from "./fixture-card";
 import { ActiveChip } from "./chip";
@@ -57,16 +57,7 @@ import { T_ENTER } from "@/lib/motion";
 
 const MAX_ROWS = 30;
 type Win = "season" | "h2h" | "ven" | "l5" | "l10";
-const YEAR = String(new Date().getFullYear());
-const WINS: [Win, string][] = [["season", `${YEAR} season`], ["h2h", "Vs opponent"], ["ven", "Ground"], ["l5", "Last 5"], ["l10", "Last 10"]];
-/** What each window's hit rate counts, for the column's tooltip and screen readers. */
-const WIN_HINT: Record<Win, string> = {
-  season: `Hit rate in the player's games this calendar year (${YEAR})`,
-  h2h: "Hit rate in the player's games against today's opponent",
-  ven: "Hit rate in the player's games at today's ground",
-  l5: "Hit rate in the player's last 5 games",
-  l10: "Hit rate in the player's last 10 games",
-};
+const WINS: [Win, string][] = [["season", String(new Date().getFullYear())], ["h2h", "H2H"], ["ven", "Venue"], ["l5", "L5"], ["l10", "L10"]];
 const SHARDS_AT_ONCE = 8; // after the first file, player files fetched at a time: several at once (they are latency-bound)
 const FRESH_SCORED = 12; // with the published history: lines it has no record of that are still scored on the page (the soonest to start)
 const PUBLISH_MS = 300; // rows already scored are shown at most this often while the rest are still coming
@@ -227,7 +218,7 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
   return { ...rows, data, isLoading: !data.length && (rows.isLoading || (canSeed && seed.isPending) || (!rows.isError && !doc.data)), scoring, otherDay, doc: doc.data };
 }
 
-const Spark = ({ r }: { r: Row }) => <MiniBars last={r.last} line={r.line} max={r.max} side={r.side} />;
+const Spark = ({ r }: { r: Row }) => <MiniBars last={r.last} line={r.line} max={r.max} />;
 
 /** List card: face + name, hero OVER line (condensed), book price, model edge. */
 type SoFar = { v: number; state: "live" | "out" | "final" | "void"; verdict: "cleared" | "missed" | "push" | null };
@@ -358,8 +349,7 @@ export function PropLineMeta({ r, soFar, out, density }: { r: Row; soFar: SoFar 
 }
 
 export function RateCell({ p, n }: { p: number | null; n?: number }) {
-  const games = n != null && n > 0 ? `${n} ${n === 1 ? "game" : "games"}` : "";
-  return <span title={games ? `${pct(p)} over ${games}` : undefined} className={cn("font-condensed text-body font-label tabular-nums", pctClass(p))}>{pct(p)}{n != null && n > 0 && n < 10 ? <span className="font-copy text-muted-foreground"> · {n}<span className="sr-only"> {n === 1 ? "game" : "games"}</span></span> : null}</span>;
+  return <span className={cn("font-condensed text-body font-label tabular-nums", pctClass(p))}>{pct(p)}{n != null && n > 0 && n < 10 ? <span className="font-copy text-muted-foreground"> · {n}</span> : null}</span>;
 }
 
 /** Player deep-link used by PropLines dense + Home dense mix. */
@@ -375,7 +365,7 @@ function ColHead({ id, label, win, onWin, align, className }: { id?: Win; label:
   const cls = cn(TH_BASE, align === "right" && "text-right", active ? "text-foreground" : "text-muted-foreground", className ?? "px-snug");
   if (!id) return <th className={cls}>{label}</th>;
   return (
-    <th className={cls} title={WIN_HINT[id]}>
+    <th className={cls}>
       <button type="button" className="inline-flex items-center gap-hair rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => onWin(id)}>
         {label}{active ? <ChevronDownIcon className="size-3" aria-hidden /> : <ChevronUpDownIcon className="size-3 opacity-40" aria-hidden />}
       </button>
@@ -398,7 +388,7 @@ function CompactPropItem({ r, soFar, out, linePhase }: { r: Row; soFar: SoFar | 
           <PropLineIdentity r={r} out={out} linePhase={linePhase} linkClass="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring" />
           <PropLineMeta r={r} soFar={soFar} out={out} />
         </span>
-        {out ? <span className="w-12 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
+        {out ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
         <PropBarsSlot r={r} soFar={soFar} out={out} />
       </div>
       <SubLines lines={r.subLines} className="relative z-10 px-gutter pb-snug" />
@@ -418,6 +408,7 @@ function CompactPropList({ rows, soFarOf, outOf, linePhase }: { rows: Row[]; soF
 
 function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: { rows: Row[]; win: Win; onWin: (w: Win) => void; bars: boolean; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean; linePhase?: LinePhase }) {
   const nav = useNavigate();
+  const year = WINS[0][1];
   return (
     <div className="-mx-gutter overflow-x-auto">
       <table className="w-full min-w-[44rem] border-collapse text-callout">
@@ -426,8 +417,8 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
             <ColHead label="Lines" win={win} onWin={onWin} className={TH_LINES} />
             {bars ? <ColHead id="l10" label="L10 chart" win={win} onWin={onWin} className="px-snug" /> : null}
             <ColHead label="Over / under" win={win} onWin={onWin} className="px-snug" />
-            <ColHead id="season" label={WINS[0][1]} win={win} onWin={onWin} className="px-snug" />
-            <ColHead id="h2h" label="Vs opponent" win={win} onWin={onWin} className="px-snug" />
+            <ColHead id="season" label={year} win={win} onWin={onWin} className="px-snug" />
+            <ColHead id="h2h" label="H2H" win={win} onWin={onWin} className="px-snug" />
             <ColHead id="ven" label="Ground" win={win} onWin={onWin} className="px-snug" />
             <ColHead label="Model edge" win={win} onWin={onWin} align="right" className="pl-snug pr-snug" />
             <th className={cn(TH_BASE, "w-10 pr-gutter text-muted-foreground")}><span className="sr-only">Watchlist</span></th>
@@ -438,7 +429,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
             const soFar = soFarOf(r), out = outOf(r);
             const to = propHref(r);
             const ground = shortVenue(r.venue);
-            const edgeTone = edgeClass(r.edge, out);
+            const edgeTone = out || r.edge == null ? "text-muted-foreground" : r.edge > 0 ? "text-primary" : "text-miss";
             return (
               <tr key={rowKey(r)} className={cn("border-b border-hairline last:border-b-0", r.idx >= 0 && "cursor-pointer hover:bg-surface-hover")} onClick={r.idx >= 0 ? () => nav(to) : undefined}>
                 <td className={TD_START}>
@@ -457,7 +448,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
                 <td className={TD_MID}><RateCell p={r.season.p} n={r.season.played} /></td>
                 <td className={TD_MID}><RateCell p={r.h2h.p} n={r.h2h.played} /></td>
                 <td className={TD_MID} title={r.venue}><span className="grid min-w-0 gap-hair"><RateCell p={r.ven.p} n={r.ven.played} />{ground ? <span className="truncate text-caption text-muted-foreground">{ground}</span> : null}</span></td>
-                <td className={cn(TD_MID, "text-right font-condensed text-title font-label tabular-nums", edgeTone)}>{out || r.edge == null ? "–" : <><span>{edgeText(r.edge, 1)}</span><span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span></>}</td>
+                <td className={cn(TD_MID, "text-right font-condensed text-title font-label tabular-nums", edgeTone)}>{out || r.edge == null ? "–" : <><span>{`${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}`}</span><span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span></>}</td>
                 <td className={cn(TD_END, "w-10 pl-tight")}>{r.idx >= 0 && r.stat !== "caught" ? <PropStar idx={r.idx} stat={r.stat} line={r.line} fmt={fmtIndex(r.fmt)} /> : null}</td>
               </tr>
             );
@@ -501,7 +492,6 @@ export function PropLines({
           <DensePropTable rows={rows} win={win} onWin={winChange} bars={bars} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} />
         </div>
       ) : null}
-      {rows.length ? <MiniBarsLegend className="pt-snug" /> : null}
     </>
   );
 }

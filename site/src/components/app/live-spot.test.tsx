@@ -119,7 +119,7 @@ describe("live rows", () => {
     render(<LiveMarketRow m={{ kind: "ou", market: "Runs in First 50 Overs", line: 181.5, over: 1.83, under: 1.83 }} scored={scored} />);
     expect(screen.getByText("BAN · 50 overs")).toBeInTheDocument();
     expect(screen.getByText("In play line")).toBeInTheDocument();
-    expect(screen.getByText("+12%")).toBeInTheDocument();
+    expect(screen.getByText("+12")).toBeInTheDocument();
     expect(document.querySelector("[data-book]")).toBeNull();
   });
 });

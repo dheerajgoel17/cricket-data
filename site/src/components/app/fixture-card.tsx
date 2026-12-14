@@ -12,7 +12,7 @@ import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { liveBlurb, nextTestDayLine, scoreLabel, sessionBadge, sessionLabel, teamScore } from "@cricket/engine/live.js";
 import { useLiveMatch } from "@/hooks/useLive";
 import { playState } from "@/lib/play-state";
-import { abbr, dayKey, dayLabel, fixtureStart, localTime, matchDateLabel, pretty, zoneAbbr } from "@/lib/format";
+import { abbr, dayKey, dayLabel, fixtureStart, localTime, matchDateLabel, pretty } from "@/lib/format";
 import { useNow } from "@/lib/clock";
 import { TeamAvatar, TeamBadge, usePreloadTeams } from "./badges";
 import { StatusLabel } from "./status-label";
@@ -97,7 +97,7 @@ export function FixtureCard({ f, i = 0 }: { f: any; i?: number }) {
                   <LiveScore live={live && !session} pending={live && !match} s={scores[k]} className={cn(lost(t) && "opacity-60")} />
                 ) : k === 0 && !final ? (
                   <span className="grid shrink-0 justify-items-end text-right">
-                    <span className="text-footnote text-muted-foreground">{dayLabel(dayKey(f))}{timed ? ` · ${zoneAbbr(when)}` : ""}</span>
+                    <span className="text-footnote text-muted-foreground">{dayLabel(dayKey(f))}</span>
                     {timed && <span className="text-callout font-label tabular-nums">{localTime(when)}</span>}
                   </span>
                 ) : null}

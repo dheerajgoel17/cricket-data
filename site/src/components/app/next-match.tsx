@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { track } from "@/lib/analytics";
 import { nextMatchRates } from "@cricket/engine/next-match.js";
-import { abbr, localTime, odds, localTimeZ } from "@/lib/format";
+import { abbr, localTime, odds } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import { Chip } from "./chip";
@@ -72,7 +72,7 @@ export function whenLabel(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
   const day = d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
-  return String(iso).length > 10 ? `${day} · ${localTimeZ(d)}` : day;
+  return String(iso).length > 10 ? `${day} · ${localTime(d)}` : day;
 }
 
 /**
