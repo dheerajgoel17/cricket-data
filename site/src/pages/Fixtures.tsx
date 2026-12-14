@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams, Link } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpOnSquareIcon, ChevronLeftIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
@@ -10,7 +10,6 @@ import { fancyMarketPath } from "@/lib/fancy-path";
 import { track } from "@/lib/analytics";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
 import { STATS } from "@cricket/engine/rules.js";
@@ -49,7 +48,7 @@ import { FixtureGroundPanel, FixtureVenue, fixtureHasGround } from "@/components
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ListSkeleton, MatchHeaderSkeleton, RowsSkeleton } from "@/components/app/skeletons";
 import { Crumbs, DataTable, Muted, PageTitle, StickyFilterBand } from "@/components/app/page";
-import { EmptyState } from "@/components/app/empty-state";
+import { EmptyState, NotFoundState } from "@/components/app/empty-state";
 import { abbr } from "@/lib/format";
 
 const STAT_OPTIONS: [string, string][] = Object.entries(STATS).map(([k, v]: any) => [k, v.label]);
@@ -187,12 +186,7 @@ export function FixturePage() {
   setTitle(fx ? `${fx.a} v ${fx.b}: stats, props and listed lines` : "Match preview, player grid and trends");
   // Soft archive / books fetch: keep header + chrome when fx is already known from the cached schedule (Player → fixture). Full skeleton only on cold first load.
   if (isLoading && !fx) return <div className="flex flex-col gap-stack"><MatchHeaderSkeleton /><RowsSkeleton /></div>;
-  if (!fx) return (
-    <div className="flex flex-col items-stretch gap-snug pt-snug">
-      <EmptyState title="Fixture gone" body="That match is no longer in the schedule." />
-      <Button asChild variant="secondary" className="w-fit rounded-full"><Link to="/">Back to fixtures</Link></Button>
-    </div>
-  );
+  if (!fx) return <div className="flex flex-col pt-snug"><NotFoundState title="Match not found" body="We can't find this match in the schedule. Search for a team or player, or see today's matches." /></div>;
   if (fancyDetail) {
     setTitle(`Match Fancy · ${fx.a} v ${fx.b}`);
     // phone header back only (player / ground pattern) — no second in-content “Match Fancy” crumb
@@ -253,7 +247,8 @@ export function TrendsPage() {
   const [q, setQ] = useQ();
   const { data } = useFixtures();
   const fxs = (data || []).filter((f) => f.a_ix >= 0 && f.b_ix >= 0 && (f.start.length > 10 ? Date.parse(f.start) > Date.now() - 4 * 36e5 : true)).slice(0, 40);
-  const sel = fxs.find((f) => f.id === q.f) || fxs[0];
+  // Default to the next match to start; one already under way is still in the list to pick.
+  const sel = fxs.find((f) => f.id === q.f) || fxs.find((f) => (f.start.length > 10 ? Date.parse(f.start) > Date.now() : f.start > new Date().toISOString().slice(0, 10))) || fxs[0];
   const fmt = FORMATS.includes(q.fmt) ? q.fmt : sel ? fmtOf(sel) : "T20";
   const stat = (STATS as any)[q.stat] ? q.stat : "sixes";
   const line = q.line !== undefined && q.line !== "" ? Number(q.line) : 0.5;
@@ -275,7 +270,7 @@ export function TrendsPage() {
       {!sel ? <EmptyState title="No fixtures to trend" body="No upcoming matches with known teams right now." /> : (
         <div className="flex flex-col gap-snug"><h2 className="text-body font-label">{sel.a} v {sel.b}</h2>
           {grids.data ? <TrendCards grids={grids.data} line={line} minHit={Number(q.hit || 0.6)} stat={stat} /> : <ListSkeleton rows={4} />}
-          <Muted>Players whose last {n} {fmt} games for their team cleared {(STATS as any)[stat].label.toLowerCase()} over {line}. Games he did not feature in are excluded.</Muted></div>)}
+          <Muted>Players whose last {n} {fmt} games for their team cleared {(STATS as any)[stat].label.toLowerCase()} over {line}. Players need 5 or more of these games, and games they missed are left out.</Muted></div>)}
     </div>
   );
 }

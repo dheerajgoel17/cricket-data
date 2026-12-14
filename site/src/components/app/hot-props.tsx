@@ -19,7 +19,7 @@ import { STATS } from "@cricket/engine/rules.js";
 import { edgeTag, modelSide, propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
-import { venueStem } from "@cricket/engine/markets.js";
+import { sameVenue } from "@cricket/engine/markets.js";
 import { barState, gameOfMatch, windowRate } from "@cricket/engine/windows.js";
 import { fixtureState } from "@/hooks/useEngine";
 import { useLiveDoc } from "@/hooks/useLive";
@@ -138,7 +138,7 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
         const fixture = (fixtures.data || []).find((f: any) => sameFixture({ match: b.match, start_utc: b.start_utc, fmt: l.fmt }, f));
         const venue = String(fixture?.venue || "");
         const gender = fixture?.gender === "female" ? 1 : fixture?.gender === "male" ? 0 : null;
-        const ven = windowRate(venue ? entries.filter((e) => venueStem(e.venueName) === venueStem(venue)) : [], 0, main.line); // his games at the match's ground (the data spells a ground several ways)
+        const ven = windowRate(venue ? entries.filter((e) => sameVenue(e.venueName, venue)) : [], 0, main.line); // his games at the match's ground (the data spells a ground several ways)
         const last = entries.slice(-10).map((e) => ({ v: e.value as number | null, s: barState(e, main.line) as string }));
         // once the match itself is in the data, its result is his game of that day against this side
         const settled: number | null | undefined = gameOfMatch(entries.filter((e) => norm(e.opp) === norm(opp)), b.start_utc)?.value;

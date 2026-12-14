@@ -5,7 +5,7 @@
  * The site's `fixture-ground.tsx` and the app's `ground-page.tsx` both import this, so a fix lands in one place.
  */
 import { ballsToOvers } from "@cricket/engine/live.js";
-import { oversScore, venueIndices, venueStem } from "@cricket/engine/markets.js";
+import { currentVenue, oversScore, sameVenue, venueIndices, venueStem } from "@cricket/engine/markets.js";
 import { FORMATS, round } from "@cricket/engine/util.js";
 import { matchDateLabel, pretty } from "./format";
 
@@ -214,16 +214,15 @@ export function historyAtVenue(store: any, venue: string): any[] {
 /** The venue's most-played stats index, its display label, and every game there: scheduled/live first (newest first), then history not already scheduled. */
 export function groundGames(store: any, fixtures: any[] | undefined, venue?: string) {
   const ixs: number[] = venue ? venueIndices(store, venue) : [];
-  let primary = -1, bestN = -1;
+  const counts: Record<number, number> = {};
   if (ixs.length) {
-    const counts = new Map<number, number>(ixs.map((i) => [i, 0]));
-    for (let m = 0; m < store.n; m++) { const v = store.M.v[m]; if (counts.has(v)) counts.set(v, counts.get(v)! + 1); }
-    for (const [i, n] of counts) if (n > bestN) { bestN = n; primary = i; }
+    const want = new Set(ixs);
+    for (let m = 0; m < store.n; m++) { const v = store.M.v[m]; if (want.has(v)) counts[v] = (counts[v] || 0) + 1; }
   }
+  const primary: number = currentVenue(store.venues, ixs, counts);
   const label = primary >= 0 ? store.venues[primary] : (venue || "");
-  const want = venueStem(venue || "");
-  const scheduled = want
-    ? (fixtures || []).filter((f: any) => venueStem(f.venue) === want).map((f: any) => ({ ...f, _key: pairKey(f.start, f.a, f.b), source: f.source || "schedule" }))
+  const scheduled = venue
+    ? (fixtures || []).filter((f: any) => sameVenue(f.venue, venue)).map((f: any) => ({ ...f, _key: pairKey(f.start, f.a, f.b), source: f.source || "schedule" }))
     : [];
   const seen = new Set(scheduled.map((f: any) => f._key));
   const past = (venue ? historyAtVenue(store, venue) : []).filter((f) => !seen.has(f._key));

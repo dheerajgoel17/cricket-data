@@ -183,9 +183,41 @@ export function selectMatches(store, f) {
  * "Cricket Association Stadium") or under a former name. [] when the fixture has no venue or the data has no such ground.
  */
 export function venueIndices(store, name) {
-  const want = venueStem(name);
-  if (!want) return [];
-  return store.venues.flatMap((v, i) => (venueStem(v) === want ? [i] : []));
+  return store.venues.flatMap((v, i) => (sameVenue(v, name) ? [i] : []));
+}
+
+/** Names that different grounds share: for these the town decides (``The County Ground`` alone is Derby, Chelmsford, Taunton, Hove and Beckenham). */
+const SHARED_NAMES = new Set(["county ground", "nehru stadium", "national stadium", "university oval", "gymkhana club ground", "queen s park"]);
+
+/** One ground under two spellings of its name: the same stem, and for a shared name the same town. A shared name with no town to tell by is nobody's. */
+export function sameVenue(a, b) {
+  const stem = venueStem(a);
+  if (!stem || stem !== venueStem(b)) return false;
+  if (!SHARED_NAMES.has(stem)) return true;
+  const town = (v) => norm(String(v ?? "").split(",").slice(1).join(" "));
+  const x = town(a), y = town(b);
+  if (!x || !y) return x === y;
+  return ` ${x} `.includes(` ${y} `) || ` ${y} `.includes(` ${x} `); // "Nairobi Kenya" is Nairobi
+}
+
+/** Of one ground's spellings, the one to show: its current name (not one it is only an alias of), the most played of those. */
+export function currentVenue(venues, ids, counts) {
+  const current = (i) => (norm(String(venues[i]).split(",")[0]) === venueStem(venues[i]) ? 1 : 0);
+  return ids.slice().sort((a, b) => current(b) - current(a) || (counts[b] || 0) - (counts[a] || 0))[0] ?? -1;
+}
+
+/** A list of grounds with each listed once: ``ids`` in the order to show, ``counts`` per venue index. Rows are ``[name, index, matches]``. */
+export function groundRows(venues, counts, ids) {
+  const seen = new Set(), rows = [];
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    const group = venueIndices({ venues }, venues[id]);
+    if (!group.includes(id)) group.push(id);
+    for (const i of group) seen.add(i);
+    const shown = currentVenue(venues, group, counts);
+    rows.push([venues[shown], shown, group.reduce((n, i) => n + (counts[i] || 0), 0)]);
+  }
+  return rows;
 }
 
 const VENUE_ALIASES = new Map([
@@ -224,6 +256,7 @@ const VENUE_ALIASES = new Map([
   ["sedgars park", "jb marks oval"],
   ["senwes park", "jb marks oval"],
   ["north west cricket stadium", "jb marks oval"],
+  ["the county ground", "county ground"],
   ["sharad pawar cricket academy bkc", "bandra kurla complex"],
   ["sharad pawar cricket academy ground", "bandra kurla complex"],
 ]);

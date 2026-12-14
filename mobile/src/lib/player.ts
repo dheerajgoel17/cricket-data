@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { TEST_KEEP_MS, bookFormatFor, bookLinesFor, bookScopesFor, bookStatsFor, keepMsFor, sameFixture, teamKey } from "@cricket/engine/lines.js";
 import { liveForFixture } from "@cricket/engine/live.js";
-import { venueStem } from "@cricket/engine/markets.js";
+import { sameVenue } from "@cricket/engine/markets.js";
 import { matchPhase, matchSide, pickPricedMatch } from "@cricket/engine/next-match.js";
 import { runPlan } from "@cricket/engine/plan.js";
 import { SPLITS } from "@cricket/engine/props.js";
@@ -111,7 +111,7 @@ export function nextMatchOf({ store, doc, pid, idx, fmt, team, lastGame, fixture
   const oppRaw = other(club) || other(lastSide) || other(team); // the book's side first: a club player's profile team is often his country
   const listed = (t: string) => [row?.a, row?.b].find((x) => x && teamKey(x) === teamKey(t)) || t;
   const ground = String(row?.venue || "");
-  const known = ground ? (store.venues as string[]).find((n) => venueStem(n) === venueStem(ground)) : undefined; // the data spells a ground several ways
+  const known = ground ? (store.venues as string[]).find((n) => sameVenue(n, ground)) : undefined; // the data spells a ground several ways
   return { match, start, competition, team: listed(mineRaw), opp: listed(oppRaw), ground, known, priced: !!priced, phase, id: row?.id ? String(row.id) : undefined };
 }
 
