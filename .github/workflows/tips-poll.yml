@@ -59,7 +59,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: tips-poll${{ inputs.ai_audit && '-audit' || (inputs.dry_run || inputs.explain) && format('-dry-run-{0}', github.run_id) || '' }}
+  # the transcript check shares the poller's group: one Telegram session must never be used from two runners at once
+  group: tips-poll${{ !inputs.evidence && (inputs.ai_audit && '-audit' || (inputs.dry_run || inputs.explain) && format('-dry-run-{0}', github.run_id) || '') || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -102,7 +103,9 @@ jobs:
           TIPS_UNTIL: ${{ inputs.until }}
           TIPS_SINCE: ${{ inputs.since || '' }}
           TIPS_AI_AUDIT: ${{ inputs.ai_audit }}
-          TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request' && '1' || '' }}
+          TIPS_AI_READ: ${{ !inputs.evidence && vars.TIPS_AI_READ == '1' && github.event_name != 'pull_request' && '1' || '' }}
+          TIPS_EVIDENCE_KEY_FILE: tips_transcript_pub.pem
+          TIPS_EVIDENCE_ALL: "1"
           GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}  # reads a board's prices; the post reader still needs TIPS_AI_READ
           TIPS_AI_RECOVER: ${{ !inputs.ai_audit && vars.TIPS_AI_RECOVER == '1' && github.event_name != 'pull_request' && '1' || '' }}
           TIPS_CLOUDFLARE_API_BASE: ${{ (inputs.ai_audit || vars.TIPS_AI_RECOVER == '1' || vars.TIPS_AI_READ == '1') && github.event_name != 'pull_request' && vars.TIPS_CLOUDFLARE_API_BASE || '' }}

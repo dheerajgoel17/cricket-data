@@ -676,6 +676,9 @@ def collect(
                 stats["linked_x_posts"] = stats.get("linked_x_posts", 0) + 1
                 if not caption:
                     stats["unreadable_x_posts"] = stats.get("unreadable_x_posts", 0) + 1
+                    if evidence is not None:
+                        evidence.append({"id": ext_id, "tipster_key": t["tipster_key"], "source": "telegram_public", "posted_at": p.get("posted_at"),
+                                         "text": p.get("text") or "", "linked_x": status_id, "unreadable_linked_x": True, "rows": []})
                     # The short timeline can temporarily lose an embed. Leave it for a dated replay.
                     tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
                     if audit_posts is not None:
@@ -709,6 +712,16 @@ def collect(
             )
             if not rows and tips_parse.is_parlay_post(caption):
                 stats["unreadable_parlays"] = stats.get("unreadable_parlays", 0) + 1
+            if evidence is not None:
+                ocr = ""
+                if p.get("photo_url"):
+                    from . import tips_ocr
+
+                    ocr = image or tips_ocr.ocr_public_photo(p["photo_url"])
+                evidence.append({"id": tips_parse.tip_id_telegram(chan, mid), "saved_as": ext_id, "tipster_key": t["tipster_key"], "source": "telegram_public",
+                                 "posted_at": p.get("posted_at"), "reply_to": p.get("reply_to"), "text": p.get("text") or "", "caption_used": caption,
+                                 "ocr": ocr, "has_photo": bool(p.get("photo_url")), "linked_x": status_id,
+                                 "rows": [{"id": r["id"], "pick": r.get("pick"), "parent_id": r.get("parent_id")} for r in rows]})
             if audit_posts is not None:
                 audit_posts.append((t["tipster_key"], audit_body, any(r.get("pick") for r in rows), tips_parse.tip_id_telegram(chan, mid)))
             if not status_id or _is_update(caption) or all(r.get("pick") for r in rows):
@@ -773,7 +786,7 @@ def collect(
                     "has_photo": p.get("has_photo"), "image": p.get("image") or b"", "media_kind": p.get("media_kind"), "fwd_origin": p.get("fwd_origin"),
                     "parsed": {k: parsed.get(k) for k in ("intent", "kind", "market", "side", "line", "odds", "units", "action")},
                     "position_update": tips_parse.is_position_update(p.get("audit_text") or ""),
-                    "rows": [r["id"] for r in rows if r.get("pick")],
+                    "rows": [{"id": r["id"], "pick": r.get("pick"), "parent_id": r.get("parent_id")} for r in rows], "source": "telegram_private",
                 })
             if audit_posts is not None:
                 body = p.get("audit_text") or ""
@@ -814,6 +827,9 @@ def collect(
                 continue  # read on the next run, once it has stood a minute
             ext_id = tips_parse.tip_id_twitter(sid)
             if ext_id in shared_ids:
+                if evidence is not None:
+                    evidence.append({"id": ext_id, "tipster_key": t["tipster_key"], "source": "twitter", "posted_at": p.get("posted_at"), "text": p.get("text") or "",
+                                     "shared_from_telegram": True, "rows": []})
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
                 continue
             caption = p.get("text") or ""
@@ -836,6 +852,15 @@ def collect(
                 url=p.get("url") or "",
                 parent_id=tips_parse.tip_id_twitter(p["reply_to"]) if p.get("reply_to") else "",
             )
+            if evidence is not None:
+                ocr = image
+                if photo_url and not ocr:
+                    from . import tips_ocr
+
+                    ocr = tips_ocr.ocr_public_photo(photo_url)
+                evidence.append({"id": ext_id, "tipster_key": t["tipster_key"], "source": "twitter", "posted_at": p.get("posted_at"), "reply_to": p.get("reply_to"),
+                                 "text": caption, "ocr": ocr, "has_photo": bool(photo_url),
+                                 "rows": [{"id": r["id"], "pick": r.get("pick"), "parent_id": r.get("parent_id")} for r in rows]})
             tips.extend(rows)
             try:
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
@@ -890,7 +915,8 @@ def run(
     posts: list[tuple[str, str, bool, str]] | None = [] if ai_audit else None
     evidence: list[dict[str, Any]] | None = None
     if evidence_dir:
-        evidence, dry_run, telegram_only = [], True, True
+        evidence, dry_run = [], True
+        telegram_only = telegram_only or os.getenv("TIPS_EVIDENCE_ALL") != "1"  # the transcript check reads X too
     if explain:
         dry_run, EXPLAIN = True, []  # read-only: nothing is sent and no cursor moves
     if ai_audit:

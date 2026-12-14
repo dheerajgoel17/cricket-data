@@ -13,7 +13,9 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-PUBLIC_KEY = Path(__file__).resolve().parents[2] / "config" / "tips_evidence_pub.pem"
+import os
+
+PUBLIC_KEY = Path(__file__).resolve().parents[2] / "config" / os.getenv("TIPS_EVIDENCE_KEY_FILE", "tips_evidence_pub.pem")
 
 
 def write_bundle(rows: list[dict[str, Any]], out_dir: Path, public_key: Path = PUBLIC_KEY) -> dict[str, Any]:
