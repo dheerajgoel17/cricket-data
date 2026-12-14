@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { allowed, same, upstreamHeaders } from "../../relay/worker.js";
+import worker, { allowList, allowed, same, upstreamHeaders } from "../../relay/worker.js";
 
 const envOf = () => ({ RELAY_KEY: process.env.RELAY_KEY, RELAY_ALLOW: process.env.RELAY_ALLOW, RELAY_ALLOW_EXTRA: process.env.RELAY_ALLOW_EXTRA });
 const call = async (req, fetchImpl) => {
@@ -88,4 +88,9 @@ test("RELAY_ALLOW_EXTRA admits a host that is not on RELAY_ALLOW", async () => {
   process.env.RELAY_ALLOW_EXTRA = "other.example";
   assert.equal((await call({ headers: { "x-relay-key": "k-123" }, query: { u: "https://api.other.example/x" } }, answer(200, "{}"))).code, 200);
   assert.equal((await call({ headers: { "x-relay-key": "k-123" }, query: { u: "https://evil.example/x" } }, answer(200, "{}"))).code, 403);
+});
+
+test("Feed H has its own allow list, added to the others", () => {
+  const list = allowList({ RELAY_ALLOW: "a.example", RELAY_ALLOW_EXTRA: "b.example", RELAY_ALLOW_FEEDH: "h.example" });
+  assert.ok(["a.example", "b.example", "h.example", "www.h.example"].every((host) => allowed(host, list)) && !allowed("c.example", list));
 });
