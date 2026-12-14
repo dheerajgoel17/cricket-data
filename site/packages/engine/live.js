@@ -61,6 +61,7 @@ export function sessionLabel(s) {
   if (/bad weather/i.test(t)) return "Weather";
   if (/\btoss\b.*\bdelay(?:ed)?\b|\bdelay(?:ed)?\b.*\btoss\b/i.test(t)) return "Toss delay";
   if (/\bground\b.*\bdelay(?:ed)?\b|\bdelay(?:ed)?\b.*\bground\b/i.test(t)) return "Ground delay";
+  if (/\bscore paused\b/i.test(t)) return "Score paused"; // our own badge for a live score the source stopped updating (feed.js SCORE_PAUSED_MS), not a break in play
   if (/\bpaused\b|match delayed|play (?:stopped|suspended)/i.test(t)) return "Paused";
   if (/\bdelay(?:ed)?\b|\b(?:play|match) (?:interrupted|halted|on hold)\b/i.test(t)) return "Delayed";
   return "";

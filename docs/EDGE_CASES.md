@@ -28,6 +28,7 @@ Rule of thumb: **the chart and hit rates only count games where the bet would ha
 | Afghanistan men's matches (Base withholds them) | kept as scraped, used in Match Fancy when they qualify | `q === 1` (innings from balls, or from the scorecard totals). Totals-only rows stay out so missing fours are not shown as 0 |
 | A women's T20 of the same country name | its own team index | men and women are never mixed; Match Fancy also passes `gender` |
 | Test at close of play (stumps / lunch / tea / rain delay / paused / bad light) | still live, with scores and the session badge | the source's status 2 without a result is a day break, not the end; home still lists it after `/schedule` drops it; `/api/live` keeps it for 6 days; once it has a result the published book file and schedule drop it 24 h after it ended (`cricket_site.testend`) |
+| Live page stops updating mid-match (no break named) | still live, badge **Score paused** after 20 minutes without a score change | 14 Dec 2026: Delhi v Goa read 153/3 (35 ov) for over an hour after the game ended; the badge clears when the score moves (`SCORE_PAUSED_MS`) |
 | First-class (MDM) | not included | not a Test |
 
 ## Known gaps

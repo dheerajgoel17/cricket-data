@@ -415,3 +415,41 @@ test("a live match's details page is read once in two minutes, its score pages e
   advance(110_000);
   assert.deepEqual(await count(), [3, 1]);
 });
+
+test("a live score that stops moving for 20 minutes is shown as paused, and the badge clears once it moves; a break the source names is left alone", async () => {
+  const { SCORE_PAUSED, SCORE_PAUSED_MS } = await import("@cricket/engine/feed.js");
+  const { isResultLine, sessionBadge } = await import("@cricket/engine/live.js");
+  let t = Date.parse(START), score2 = "153-3", comment1 = "";
+  const list = () => pageHtml({ [FIXTURE]: [{
+    team1: "Goa", team2: "Delhi", fo: "ODI", mf: "ODI-1", link: "/match/odi", t: Date.parse(START), s1: "267-8", status: 1, statusText: "Live", comment1,
+  }] });
+  const feed = createFeed({
+    now: () => t, base: () => "https://src.test", cardBudgetMs: Infinity,
+    getJson: async () => ({ lines: [{ match: "Goa vs Delhi", start_utc: START, fmt: "ODI" }] }),
+    getText: async () => "", loadIdentity: async () => NO_IDENTITY,
+    getHtml: async (url) => {
+      if (url.endsWith("/schedule") || url.endsWith("/")) return list();
+      if (url.endsWith("/match/odi")) return pageHtml({ [LIVE]: { team1_f_n: "Goa", team2_f_n: "Delhi", score1: "267-8", score2, status: 1, comment1: comment1 || "Delhi need 115 runs" } });
+      return "";
+    },
+  });
+  const at = async (ms) => { t += ms; return (await feed.snapshot()).matches[0]; };
+  assert.equal((await at(0)).session, "");
+  assert.equal((await at(SCORE_PAUSED_MS - 60e3)).session, "", "19 minutes still is not enough");
+  const paused = await at(60e3);
+  assert.equal(paused.status, "live");
+  assert.equal(paused.session, SCORE_PAUSED);
+  assert.equal(paused.scorePaused, true);
+  assert.equal(sessionBadge(paused.session), "Score paused");
+  assert.equal(isResultLine(paused.session), false);
+  score2 = "160-3";
+  const moving = await at(20_000);
+  assert.equal(moving.session, "");
+  assert.equal(moving.scorePaused, undefined);
+  // the source names a break: its badge stays, the score's clock starts again when play resumes
+  comment1 = "Rain delay";
+  assert.equal((await at(SCORE_PAUSED_MS + 60e3)).session, "Rain delay");
+  comment1 = "";
+  assert.equal((await at(20_000)).session, "", "play is back on: the clock starts again");
+  assert.equal((await at(SCORE_PAUSED_MS)).session, SCORE_PAUSED);
+});
