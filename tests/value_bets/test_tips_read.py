@@ -397,3 +397,77 @@ def test_ai_cannot_rename_a_fully_named_team_when_its_fixture_is_missing(monkeyp
     out = tips_read.vet(rows, "Northern Knights Total Sixes Over 5.5", "synthetic", "x:1",
                         fixtures=[{"a": "New Zealand", "b": "Australia"}])
     assert out[0]["pick"]["team"] == "Northern Knights"
+
+
+def test_a_post_that_only_repeats_an_open_line_is_not_saved_as_a_second_pick(monkeypatch):
+    """Dec 14: TC Edge posted "ADKR 6 Over Runs / 46 Yes", then a note about Phil Salt that ended "go for 46 Yes".
+    The rules read the note as commentary, the models turned it into a Phil Salt runs over 45.5, and the same bet was saved twice."""
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.delenv("TIPS_AI_PLAYS", raising=False)
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "plays_used": 0, "plays_differ": [], "seeded": set()})
+    first = tips_read._entry("tg:c:638", {"kind": "fancy", "team": "ADKR", "market": "overs_6", "side": "over", "line": 45.5, "action": "back"}, "ADKR 6 Over Runs\n46 Yes")
+    tips_read._STATE["entries"]["tc"], tips_read._STATE["restated"] = [first], []
+    note = ("saw first boundary of Phil Salt & Rehan Ahmed. Rehan Ahmed is an intent merchant. "
+            "Phil Salt getting out made it as great value pick go for 46 Yes")
+    play = {"market": "player_stat", "subject": "Phil Salt", "stat": "runs", "side_word": "Yes", "line_text": "46", "price_text": "", "action": "back", "number": "", "quote": "go for 46 Yes"}
+    reading = {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (reading, reading))
+    rebuilt = lambda picks: [{"id": "tg:c:642", "pick": p} for p in picks]  # noqa: E731
+    assert tips_read.play_pick(play, note) is not None  # the play itself checks out against the words of the post
+    assert tips_read.vet([], note, "tc", "tg:c:642", rebuild=rebuilt) == []
+    assert tips_read.usage().get("restated") == [{"id": "tg:c:642", "plays": 1}]
+    assert "side" not in json.dumps([tips_read._models_view(first)])  # the models are shown the entry as before
+    tips_read._STATE["entries"]["tc"] = [tips_read._entry("tg:c:638", {"team": "ADKR", "action": "back"}, "ADKR 6 Over Runs\n46 Yes")]  # settled: no line kept
+    assert len(tips_read.vet([], note, "tc", "tg:c:643", rebuild=rebuilt)) == 1  # a line that is not open is a new bet
+
+
+def _gate_setup(monkeypatch, reading):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.delenv("TIPS_AI_PLAYS", raising=False)
+    monkeypatch.delenv("TIPS_GATE", raising=False)
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "plays_used": 0, "plays_differ": [], "seeded": set(), "restated": [], "untracked": []})
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (reading, reading))
+
+
+_REBUILT = lambda picks: [{"id": "tg:c:9", "pick": p} for p in picks]  # noqa: E731
+_TEXT_ONLY = lambda why: [{"id": "tg:c:9", "pick": {"intent": "tip", "untracked": why}}]  # noqa: E731
+
+
+def test_gate_counts_a_bet_only_when_the_parser_and_the_readers_read_the_same_one(monkeypatch):
+    post = "ADKR 6 Over Runs\n46 Yes"
+    play = {"market": "session_runs", "subject": "ADKR", "side_word": "Yes", "line_text": "46", "number": "6", "action": "back", "quote": "46 Yes"}
+    _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""})
+    parser = [{"id": "tg:c:9", "text": post, "pick": {"intent": "tip", "kind": "fancy", "team": "ADKR", "market": "overs_6", "side": "over", "line": 45.5}}]
+    rows = tips_read.vet(parser, post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY)
+    assert [r["pick"].get("kind") for r in rows] == ["fancy"] and tips_read.usage()["untracked"] == []
+
+
+def test_gate_keeps_a_post_as_text_when_the_parser_and_the_readers_read_different_bets(monkeypatch):
+    post = "ADKR 6 Over Runs\n46 Yes"
+    play = {"market": "session_runs", "subject": "ADKR", "side_word": "Yes", "line_text": "46", "number": "6", "action": "back", "quote": "46 Yes"}
+    _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""})
+    parser = [{"id": "tg:c:9", "text": post, "pick": {"intent": "tip", "kind": "fancy", "team": "ADKR", "market": "overs_6", "side": "under", "line": 45.5}}]
+    rows = tips_read.vet(parser, post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY)
+    assert rows == _TEXT_ONLY("the parser and the readers read different bets")
+    assert tips_read.usage()["untracked"] == [{"id": "tg:c:9", "why": "the parser and the readers read different bets", "parser": 1, "models": 1}]
+
+
+def test_gate_keeps_a_bet_only_the_readers_found_as_text(monkeypatch):
+    """The Dec 14 Phil Salt case without an open line to repeat: the rules read chatter, the readers built a player bet. It is not graded."""
+    note = "Phil Salt getting out made it as great value pick go for 46 Yes"
+    play = {"market": "player_stat", "subject": "Phil Salt", "stat": "runs", "side_word": "Yes", "line_text": "46", "action": "back", "quote": "go for 46 Yes"}
+    _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""})
+    assert tips_read.vet([], note, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == _TEXT_ONLY("the parser found no bet the readers read")
+
+
+def test_gate_holds_a_parser_bet_when_no_reader_answers(monkeypatch):
+    post = "ADKR 6 Over Runs\n46 Yes"
+    _gate_setup(monkeypatch, None)
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (None, None))
+    parser = [{"id": "tg:c:9", "text": post, "pick": {"intent": "tip", "kind": "fancy", "team": "ADKR", "market": "overs_6", "side": "over", "line": 45.5}}]
+    assert tips_read.vet(parser, post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == []
+    assert tips_read._STATE["held"][-1]["why"] == "no model answered"
+    monkeypatch.setenv("TIPS_GATE", "0")
+    assert tips_read.vet(parser, post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == parser  # gate off: the parser alone, as before

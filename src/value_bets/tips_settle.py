@@ -367,10 +367,18 @@ def _one_each(hits: list[tuple[dict, str | None, dict | None]]) -> list[tuple[di
     return out
 
 
+def _widen(side: str | None, team: str) -> str | None:
+    """A side saved by its first word ("Mi") when the bet's own team names it in full ("Mi emirates"): the full name settles it.
+    Dec 14: Rocking's "Mi emirates sixes" was saved as "Mi vs Dubai capitals" and never found its match (Mi is also Mumbai Indians)."""
+    return team if side and team and team.casefold().startswith(side.strip().casefold() + " ") else side
+
+
 def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str, prefix: bool, ahead: bool = False) -> list[tuple[dict, str | None, dict | None]]:
     a, b = tip.get("match_a"), tip.get("match_b")
     if not (a and b):
         a, b = archive._sides({"match": tip.get("match_key")})
+    full = str(tip.get("team") or "").strip()
+    a, b = _widen(a, full), _widen(b, full)
     keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n.strip().upper(), n))) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
     days, tdays = _match_days(tip, ahead), _test_days(tip)
