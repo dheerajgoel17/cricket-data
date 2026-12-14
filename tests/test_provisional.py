@@ -8,7 +8,7 @@ from cricket_data.cli import main
 from cricket_data.cricsheet import parse_match
 from cricket_data.models import MatchRecord, PlayerPerf
 from cricket_data.provisional import load_provisional, reconcile, same_meeting_a_day_off, write_provisional
-from cricket_data.registry import pending_provisional
+from cricket_data.registry import meeting_mark, pending_provisional
 from cricket_data.store import Store
 
 
@@ -280,3 +280,15 @@ def test_a_day_off_is_the_same_match_only_when_the_figures_allow_it():
     assert not same_meeting_a_day_off(4, 2, claimed=False)  # half of them differ
     assert same_meeting_a_day_off(4, 0, claimed=True)  # one match saved under two page names
     assert not same_meeting_a_day_off(4, 1, claimed=True) and not same_meeting_a_day_off(0, 0, claimed=True)
+
+
+def test_second_meeting_of_a_day_is_its_own_match(tmp_path):
+    """Two numbered games with different run totals are both pending; a copy under another name (same number, or same total) is not."""
+    s = Store(tmp_path)
+    (tmp_path / "provisional").mkdir(parents=True)
+    for mid, runs in (("a-vs-b-4th-t20i-x", 300), ("a-vs-b-5th-t20i-y", 287), ("a-vs-b-4th-match-z", 301), ("a-vs-b-6th-t20i-w", 287)):
+        d = {"match_id": mid, "date": "2026-12-14", "team_a": "A", "team_b": "B", "status": "provisional", "players": [{"player": "P", "runs": str(runs)}]}
+        (tmp_path / "provisional" / f"{mid}.json").write_text(json.dumps(d), encoding="utf-8")
+    kept = sorted(d["match_id"] for d in pending_provisional(s))
+    assert len(kept) == 2
+    assert {meeting_mark(d)[0] for d in pending_provisional(s)} in ({"4", "5"}, {"4", "6"})

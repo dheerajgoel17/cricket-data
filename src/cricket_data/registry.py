@@ -458,6 +458,18 @@ def _provisional_docs(store: Store) -> list[dict]:
     return [d for _, d in read_docs(store)]
 
 
+def meeting_mark(doc: dict) -> tuple[str, int]:
+    """(match number in the page's name, batter runs): what tells two meetings of one day apart. ``...-4th-t20i-...`` -> ("4", runs)."""
+    n = re.search(r"-(\d+)(?:st|nd|rd|th)-", str(doc.get("match_id", "")))
+    return n.group(1) if n else "", sum(int(p.get("runs") or 0) for p in doc.get("players") or [])
+
+
+def another_meeting(mark: tuple[str, int], earlier: list[tuple[str, int]]) -> bool:
+    """True only when every earlier same-day match of these sides has a different number and a different run total, both known.
+    Anything less is taken for one match saved twice."""
+    return all(mark[0] and n and mark[0] != n and mark[1] and r and mark[1] != r for n, r in earlier)
+
+
 def pending_provisional(store: Store) -> list[dict]:
     """Provisional docs whose fixture is not yet in the canonical store (+/-1 day). Deduped by fixture."""
     docs = _provisional_docs(store)
@@ -473,7 +485,7 @@ def pending_provisional(store: Store) -> list[dict]:
         for r in store.read("matches", m):
             canon[_fixture_key(r["date"], r["team_a"], r["team_b"])].append(r)
     claimed = claimed_canonicals(store)
-    out, seen = [], set()
+    out, seen, days = [], set(), defaultdict(list)
     taped = store.balls_match_ids()  # a fixture saved under two page names: keep the one whose ball-by-ball is stored
     for d in sorted(docs, key=lambda d: d.get("match_id") not in taped):
         try:
@@ -483,13 +495,17 @@ def pending_provisional(store: Store) -> list[dict]:
         if not (d.get("team_a") and d.get("team_b") and d.get("match_id")):
             continue  # without two sides and an id a saved match is not a fixture
         keys = [_fixture_key((x + timedelta(days=i)).isoformat(), d["team_a"], d["team_b"]) for i in (-1, 0, 1)]
-        if keys[1] in canon or keys[1] in seen or d["match_id"] in seen:
+        if keys[1] in canon or d["match_id"] in seen:
+            continue
+        mark = meeting_mark(d)
+        if keys[1] in days and not another_meeting(mark, days[keys[1]]):
             continue
         if off := [c for k in (keys[0], keys[2]) for c in canon.get(k, [])]:  # a day away: the same match dated differently, or the sides' other meeting
             players = [(p.get("player", ""), int(p.get("runs") or 0), int(p.get("wickets") or 0), int(p.get("catches") or 0)) for p in d.get("players") or []]
             if any(same_meeting_a_day_off(*figures_of(store, c, players), c["match_id"] in claimed) for c in off):
                 continue
-        seen |= {keys[1], d["match_id"]}
+        seen.add(d["match_id"])
+        days[keys[1]].append(mark)
         out.append(d)
     return out
 
