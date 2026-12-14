@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-13 — Match and ground share cards
+- **Path:** `site/cloudflare/card-html.js`, `site/packages/engine/card.js`, `site/packages/engine/card-path.js`
+- **Change:** The match card fills its right half with both sides' crests (the team logo, or the side's initials on a dark tile when there is none), shows a "Live now" or "Result" badge, and its line under the teams reads the kick-off in India time with the zone named ("Thu 29 Oct, 8:00 PM IST"), or the result. Team, ground and series names drop characters that draw as empty boxes. Link previews for a match now read "A v B, Series" with the start, live state or result and the ground. Card version 19 so chat apps fetch the new picture.
+- **Callers:** fixture and ground link previews; the canvas renderer (`api/og.js`) uses the same detail line.
+
 ### 2026-12-13 — Labels and units: edge %, bar legend, windows, time zones
 - **Path:** `site/src/lib/format.ts`, `site/src/components/app/mini-bars.tsx`, `site/src/components/app/hot-props.tsx`, `site/src/components/app/tip-card.tsx`
 - **Change:** `edgeText` / `edgeClass` are the one edge format: signed percent ("+46%"), green only when positive, neutral (not red) for no edge; `ScanEdge` track is `w-12` for the % sign. `MiniBars` takes `side`, so colour is the pick's result (an under pick's win is green). New `MiniBarsLegend` (pick won, pick lost, on the line, did not play, line) under every prop and fancy list. Props table windows read "2026 season", "Vs opponent", "Ground", "Last 5", "Last 10" with a tooltip saying what each counts. `zoneAbbr`, `localTimeZ`, `localWhenZ` put the viewer's zone after times (match header, next match, start labels, tip cards, fixture cards' day line, Trends picker). Tips hero says what its figures count; a lay's stake reads "Liability". Price calculator leads with quarter Kelly. Glossary filters have labels.
