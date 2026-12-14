@@ -18,7 +18,7 @@ import { useData } from "@/lib/data";
 import { collectGrid } from "@/lib/grid";
 import { liveBlurb, liveBoard, liveCard, nextTestDayLine, sessionBadge, sessionLabel, teamKey, teamScore, scoreLabel } from "@cricket/engine/live.js";
 import { playState } from "@/lib/play-state";
-import { dayKey, dayLabel, fixtureStart, fixtureWhen, localTime } from "@/lib/format";
+import { dayKey, dayLabel, fixtureStart, fixtureWhen, localTime, localTimeZ } from "@/lib/format";
 import { formatCountdown, useNow } from "@/lib/clock";
 import { setTitle } from "@/lib/title";
 import { HeaderActions, useHeaderFlush } from "@/lib/header-slot";
@@ -86,7 +86,7 @@ function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: bool
   });
   const batTeam = on && !session ? liveBoard(match)?.batters?.[0]?.team : "";
   const batNow = batTeam ? teamKey(batTeam) : "";
-  const start = `${dayLabel(dayKey(f))}${timed ? `, ${localTime(when)}` : ""}`;
+  const start = `${dayLabel(dayKey(f))}${timed ? `, ${localTimeZ(when)}` : ""}`;
   const tickerMain = blurb || (state === "delayed" ? "Start delayed" : final ? "Match completed" : start);
   // Live card matches the scoreboard mock: series · scores · strip — no mid ticker (session blurb is the badge).
   const ticker = !on ? (
@@ -107,7 +107,7 @@ function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: bool
   const actions = (
     <HeaderActions>
       <div className="ml-auto flex shrink-0 items-center gap-snug">
-        <button type="button" aria-label="Share" onClick={() => { track("share", { kind: "fixture" }); void sendShare(matchShareText({ a: f.a, b: f.b, when: `${dayLabel(dayKey(f))}${timed ? `, ${localTime(when)}` : ""}`, venue: f.venue, series: f.series, url: shareFixtureUrl(location.origin, f.id) }) || shareFixtureUrl(location.origin, f.id), `${f.a} v ${f.b}`, () => toast("Copied")); }}
+        <button type="button" aria-label="Share" onClick={() => { track("share", { kind: "fixture" }); void sendShare(matchShareText({ a: f.a, b: f.b, when: `${dayLabel(dayKey(f))}${timed ? `, ${localTimeZ(when)}` : ""}`, venue: f.venue, series: f.series, url: shareFixtureUrl(location.origin, f.id) }) || shareFixtureUrl(location.origin, f.id), `${f.a} v ${f.b}`, () => toast("Copied")); }}
           className="grid size-control place-items-center rounded-full bg-secondary outline-none focus-visible:ring-2 focus-visible:ring-ring"><ArrowUpOnSquareIcon className="size-5" /></button>
       </div>
     </HeaderActions>
