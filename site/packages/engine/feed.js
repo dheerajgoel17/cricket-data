@@ -1,6 +1,6 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, notBeforeStart, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, notBeforeStart, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
 
 import { shownLive } from "./inplay-lines.js";
 import { cardFromRows, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
@@ -171,8 +171,8 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const matches = shown.map((m) => {
         const prior = priorById.get(String(m.id));
         const got = pages.get(m);
-        const { url, ...built } = got ? buildMatch(m, got.live, got.card, prior, got.details) : m;
-        const pub = notBeforeStart(built, now());
+        const { url, overdue, ...built } = got ? buildMatch(m, got.live, got.card, prior, got.details) : m;
+        const pub = notBeforeStart(m.overdue ? closeOverdue(built) : built, now()); // a stuck page does not keep a finished one-day game in play
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
         if (stale.has(m)) pub.stale = true;
         return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching

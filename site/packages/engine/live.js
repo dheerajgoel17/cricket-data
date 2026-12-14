@@ -26,6 +26,21 @@ export function clockStartedMs(fmt) {
   return fmt === "Test" || fmt === "FC" ? TEST_WINDOW_MS : 4 * 3600e3;
 }
 
+/**
+ * The longest a one-day match runs from its start, delays and an innings break included (a Test or first-class match has no such limit here).
+ * A match past it that the source has dropped and our schedule calls Completed is over, whatever a stuck page of it still says.
+ */
+export function maxPlayMs(fmt) {
+  if (isMultiDay(fmt)) return Infinity;
+  return /^(T20|T10|Hundred)$/i.test(String(fmt || "")) ? 6 * 3600e3 : 10 * 3600e3;
+}
+
+/** A card for such a match: shown as over, without a live badge or a mid-match line its stuck page gave it. A result line is kept. */
+export function closeOverdue(card) {
+  if (card?.status !== "live") return card;
+  return { ...card, status: "final", session: "", summary: isResultLine(card.summary) ? card.summary : "" };
+}
+
 /** An unlisted match is kept when its own page was read, or while it is still being played so a failed page does not hide a Test. */
 export function keepGapRow(m, parsed) {
   return !!(parsed || m?.status === "live");
@@ -377,7 +392,10 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
     const result = f.result || "";
     const betweenDays = (f.format === "Test" || f.format === "FC") && f.status === "Completed" && !result;
     const summary = result || (betweenDays ? "Close of play" : "");
-    out.push({ id: f.match_id, status: f.status === "Completed" && result ? "final" : "live", fmt: f.format, start: new Date(f.start_utc).toISOString(),
+    // a one-day match marked Completed with no result: in play until its longest length has passed, then over (14 Dec 2026: six games dropped off the source mid-match
+    // and their pages stopped at an old over, so they read "live" at the same score for the rest of the day)
+    const overdue = f.status === "Completed" && !result && now - Date.parse(f.start_utc) > maxPlayMs(f.format);
+    out.push({ id: f.match_id, status: f.status === "Completed" && (result || overdue) ? "final" : "live", ...(overdue ? { overdue: true } : {}), fmt: f.format, start: new Date(f.start_utc).toISOString(),
       summary, note: "", session: sessionLabel(summary) || (betweenDays ? "Stumps" : ""),
       url: `${base}${f.url}`, teams: [{ name: f.team_a, abbr: f.team_a }, { name: f.team_b, abbr: f.team_b }], innings: [], players: [] });
   }
