@@ -7,7 +7,7 @@ import type { HomePhase } from "@site/lib/home-phase";
 import { EMPTY_PHASE, phaseView, type RailItem } from "@/lib/rail";
 import { subscribeQuick, takeQuick, type QuickIntent } from "@/lib/quick-actions";
 import { useLater } from "@/lib/use-later";
-import { useNow } from "@/lib/use-now";
+import { useScreenNow } from "@/lib/use-screen-now";
 import { useRail } from "@/lib/use-rail";
 import { AppHeader } from "@/ui/brand";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
@@ -134,7 +134,7 @@ function Fixtures() {
 /** One rail card with its own clock. Memoized on its item: the rail re-renders its cells when the band's height is measured and on every poll, and a card whose match did not move stays as it is. */
 const RailCard = memo(function RailCard({ item, holo }: { item: RailItem; holo: boolean }) {
   const stumps = /stumps|close of (?:play|day)|end of (?:the )?day/i.test(String(item.live?.summary || item.live?.session || ""));
-  const now = useNow(stumps ? 1000 : 30_000);
+  const now = useScreenNow(stumps ? 1000 : 30_000);
   return <FixtureCard item={item} now={now} holo={holo} />;
 });
 

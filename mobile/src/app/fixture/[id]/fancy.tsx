@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { ScrollView, StyleSheet, View } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useIsFocused } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { liveForFixture } from "@cricket/engine/live.js";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -8,7 +8,7 @@ import { useFixtureBooks } from "@/lib/archive";
 import { useStore } from "@/lib/use-store";
 import { liveQuery } from "@/lib/queries";
 import { fixtureState, liveMatchFor, type RailItem } from "@/lib/rail";
-import { useNow } from "@/lib/use-now";
+import { useScreenNow } from "@/lib/use-screen-now";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
 import { MatchFancy } from "@/ui/match-fancy";
@@ -27,8 +27,8 @@ export default function FancyMarketPage() {
   const id = one(params.id) || "";
   const start = { fm: one(params.fm), sc: one(params.sc), mw: one(params.mw), mv: one(params.mv), ml: one(params.ml) };
   const inset = useScreenInsets(false);
-  const now = useNow(60_000);
-  const live = useQuery(liveQuery);
+  const now = useScreenNow(60_000);
+  const live = useQuery({ ...liveQuery, subscribed: useIsFocused() });
   const { fx: f, doc, isLoading } = useFixtureBooks(id);
   const stats = useStore();
   const item: RailItem | null = f ? { fixture: f, state: fixtureState(f, liveForFixture(live.data, f)?.status, now), live: liveMatchFor(live.data, doc, f), noProps: false } : null;
