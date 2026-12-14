@@ -146,6 +146,16 @@ def test_detect_fmt_reads_50_over_competition_names_before_falling_back_to_the_l
     assert detect_fmt(["Some Unknown Cup"], False, None, "T20") == ("T20", "last-meeting")  # no name to go on: the last meeting still decides
 
 
+def test_detect_fmt_never_guesses_a_test_and_reads_a_one_day_slug():
+    from value_bets.pipeline import detect_fmt
+
+    # no competition name: the last men's meeting was a Test, the match offered was a women's T20 of the same two names
+    assert detect_fmt([" /  / "], False, None, "MULTI") == (None, "unknown")
+    assert detect_fmt(["list-a-shield-south-africa"], False, None, None) == ("ODI", "name")
+    assert detect_fmt(["Sheffield Shield"], False, None, None) == ("MULTI", "name")
+    assert detect_fmt(["trophy-grade"], False, None, None) == ("MULTI", "name")
+
+
 def test_detect_fmt_test_is_a_word_not_a_substring_of_a_market_name():
     """Regression (23 Nov 2026, SL v PAK women): a market called "Fastest 50" made a T20 a Test, so every player line sat under the wrong format and the match showed no book odds."""
     from value_bets.pipeline import detect_fmt
