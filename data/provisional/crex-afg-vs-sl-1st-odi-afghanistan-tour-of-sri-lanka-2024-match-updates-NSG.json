@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-14",
   "date": "2024-02-09",
   "event": "Afghanistan tour of Sri Lanka",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "210",
       "runs_conceded": "0",
       "sixes": "8",
+      "source_player_id": "65I",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -48,13 +50,13 @@
       "match_id": "crex-afg-vs-sl-1st-odi-afghanistan-tour-of-sri-lanka-2024-match-updates-NSG",
       "opponent": "Afghanistan",
       "player": "Avishka Fernando",
-      "player_id": "592fe07e",
+      "player_id": "9550470d",
       "points": "88",
       "run_outs": "0",
       "runs": "88",
       "runs_conceded": "0",
       "sixes": "3",
-      "split_from": "de3d549a",
+      "source_player_id": "YL",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -74,6 +76,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "F5",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -93,6 +96,7 @@
       "runs": "45",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "MZ",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -112,6 +116,7 @@
       "runs": "7",
       "runs_conceded": "3",
       "sixes": "0",
+      "source_player_id": "4XR",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -131,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "7NM",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -150,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "57",
       "sixes": "0",
+      "source_player_id": "10N",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -169,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "56",
       "sixes": "0",
+      "source_player_id": "4XS",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -188,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "65",
       "sixes": "0",
+      "source_player_id": "17J",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "0"
@@ -207,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "IY",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "2"
@@ -226,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "75",
       "sixes": "0",
+      "source_player_id": "7NU",
       "stumpings": "0",
       "team": "Sri Lanka",
       "wickets": "4"
@@ -245,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "77",
       "sixes": "0",
+      "source_player_id": "5XK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -264,6 +276,7 @@
       "runs": "149",
       "runs_conceded": "55",
       "sixes": "6",
+      "source_player_id": "1CG",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -283,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "79",
       "sixes": "0",
+      "source_player_id": "MA",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -302,6 +316,7 @@
       "runs": "16",
       "runs_conceded": "61",
       "sixes": "0",
+      "source_player_id": "ME",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -321,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "62",
       "sixes": "0",
+      "source_player_id": "174",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -340,6 +356,7 @@
       "runs": "136",
       "runs_conceded": "44",
       "sixes": "3",
+      "source_player_id": "8S",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "1"
@@ -359,6 +376,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "10U",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -378,6 +396,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "10Q",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -397,6 +416,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "IM",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -416,6 +436,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4EK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -435,6 +456,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YG",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"

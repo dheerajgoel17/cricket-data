@@ -20,7 +20,7 @@ import { edgeTag, modelSide, propSideLabel, propStatLabel } from "@cricket/engin
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { sameVenue } from "@cricket/engine/markets.js";
-import { barState, windowRate } from "@cricket/engine/windows.js";
+import { barState, gameOfMatch, windowRate } from "@cricket/engine/windows.js";
 import { fixtureState } from "@/hooks/useEngine";
 import { useLiveDoc } from "@/hooks/useLive";
 import { useRail } from "@/hooks/useRail";
@@ -140,9 +140,8 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
         const gender = fixture?.gender === "female" ? 1 : fixture?.gender === "male" ? 0 : null;
         const ven = windowRate(venue ? entries.filter((e) => sameVenue(e.venueName, venue)) : [], 0, main.line); // his games at the match's ground (the data spells a ground several ways)
         const last = entries.slice(-10).map((e) => ({ v: e.value as number | null, s: barState(e, main.line) as string }));
-        // once the match itself is in the data its result is his latest game: same opponent, within a day of the start
-        const lastE = entries[entries.length - 1];
-        const settled: number | null | undefined = lastE && norm(lastE.opp) === norm(opp) && Math.abs(Date.parse(String(lastE.date)) - Date.parse(String(b.start_utc).slice(0, 10))) <= 86400e3 ? lastE.value : undefined;
+        // once the match itself is in the data, its result is his game of that day against this side
+        const settled: number | null | undefined = gameOfMatch(entries.filter((e) => norm(e.opp) === norm(opp)), b.start_utc)?.value;
         out.push({ gender, comp: String(b.competition || l.competition || ""), day: hotDay(b.start_utc, l.fmt, now), idx, pid: l.pid, inn, name: resolvePlayerLabel(store.playerName(idx), { bookName: l.book_name, catalogName: names?.[l.pid] }), bookName: l.book_name || "", team: l.team, opp, stat: l.stat, line: main.line, fmt: l.fmt, match: b.match, start: b.start_utc, over, under, quotes: bookQuotes(b.lines), l5, l10, season, h2h, ven, venue,
           prior: main.prob ?? null, edge: null, last, settled, stored: l.result ?? null, max: Math.max(main.line * 1.5, ...last.map((x) => x.v ?? 0), 1) }); // `result`: the archive file's stored result for this player and stat
       };

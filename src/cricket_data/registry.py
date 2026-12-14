@@ -27,7 +27,7 @@ from collections.abc import Iterator
 from datetime import date, timedelta
 
 from .models import MATCH_FIELDS, PLAYER_FIELDS
-from .provisional import read_docs
+from .provisional import claimed_canonicals, figures_of, read_docs, same_meeting_a_day_off
 from .store import Store
 
 UNMATCHED_FIELDS = ["date", "match_id", "team", "player", "reason", "candidates"]
@@ -468,10 +468,11 @@ def pending_provisional(store: Store) -> list[dict]:
         except ValueError:
             continue
         months |= {(x + timedelta(days=i)).isoformat()[:7] for i in (-1, 1)}
-    canon = set()
-    for m in months:
+    canon: dict[tuple, list[dict]] = defaultdict(list)
+    for m in sorted(months):
         for r in store.read("matches", m):
-            canon.add(_fixture_key(r["date"], r["team_a"], r["team_b"]))
+            canon[_fixture_key(r["date"], r["team_a"], r["team_b"])].append(r)
+    claimed = claimed_canonicals(store)
     out, seen = [], set()
     taped = store.balls_match_ids()  # a fixture saved under two page names: keep the one whose ball-by-ball is stored
     for d in sorted(docs, key=lambda d: d.get("match_id") not in taped):
@@ -482,8 +483,12 @@ def pending_provisional(store: Store) -> list[dict]:
         if not (d.get("team_a") and d.get("team_b") and d.get("match_id")):
             continue  # without two sides and an id a saved match is not a fixture
         keys = [_fixture_key((x + timedelta(days=i)).isoformat(), d["team_a"], d["team_b"]) for i in (-1, 0, 1)]
-        if any(k in canon for k in keys) or keys[1] in seen or d["match_id"] in seen:
+        if keys[1] in canon or keys[1] in seen or d["match_id"] in seen:
             continue
+        if off := [c for k in (keys[0], keys[2]) for c in canon.get(k, [])]:  # a day away: the same match dated differently, or the sides' other meeting
+            players = [(p.get("player", ""), int(p.get("runs") or 0), int(p.get("wickets") or 0), int(p.get("catches") or 0)) for p in d.get("players") or []]
+            if any(same_meeting_a_day_off(*figures_of(store, c, players), c["match_id"] in claimed) for c in off):
+                continue
         seen |= {keys[1], d["match_id"]}
         out.append(d)
     return out
