@@ -599,6 +599,28 @@ def test_a_scheduled_first_class_match_is_filed_as_first_class_never_as_a_test()
     assert {x["match"]: x["fmt"] for x in book["lines"]} == {"Mumbai vs Delhi": "FC", "India vs Australia": "Test"}
 
 
+def test_limpopo_is_the_impalas_to_the_name_matching():
+    from cricket_site.sides import same_pair, side_key
+
+    a = frozenset((side_key("Limpopo"), side_key("Eastern Storm")))
+    assert same_pair(a, frozenset((side_key("Limpopo Impalas"), side_key("Easterns"))))
+
+
+def test_a_one_day_match_is_never_left_filed_as_a_test():
+    from value_bets.booklines import label_first_class
+    fixtures = [{"team_a": "Central Hinds Women", "team_b": "Canterbury Magicians Women", "start_utc": "2026-12-11T21:30:00Z", "format": "List A", "gender": "female"},
+                {"team_a": "Limpopo Impalas", "team_b": "Eastern Storm", "start_utc": "2026-12-13T08:00:00Z", "format": "List A", "gender": "male"}]
+    said_list_a = {"match": "Central Hinds Women vs Canterbury Magicians Women", "fmt": "Test", "inn": 1, "start_utc": "2026-12-11T21:30:00Z", "competition": ""}
+    said_one_day = {"match": "Limpopo vs Eastern Storm", "fmt": "Test", "inn": 1, "start_utc": "2026-12-13T08:00:00Z", "competition": "CSA One Day Cup Division Two"}
+    unlisted = {"match": "Otago Sparks Women vs Auckland Hearts Women", "fmt": "Test", "inn": 1, "start_utc": "2026-12-12T21:30:00Z", "competition": "Hallyburton Johnstone Shield. Women"}
+    test = {"match": "India vs Australia", "fmt": "Test", "inn": 2, "start_utc": "2026-12-05T04:00:00Z", "competition": "Test Matches"}
+    total = {**unlisted, "key": "team_total_runs"}
+    book = {"lines": [said_list_a, said_one_day, unlisted, test], "fancy": [total]}
+    assert label_first_class(book, fixtures) == 4
+    assert [(x["fmt"], x.get("inn")) for x in book["lines"]] == [("ODI", None), ("ODI", None), ("ODI", None), ("Test", 2)]
+    assert (total["fmt"], total["inn"]) == ("ODI", 1)  # a team's total keeps its innings
+
+
 def test_legacy_session_totals_are_not_carried_or_relabelled_without_overs():
     from value_bets.booklines import book_lines, rescope_prev
 

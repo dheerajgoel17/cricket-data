@@ -365,8 +365,8 @@ def detect_fmt(texts, has_draw, fixture_fmt, last_meeting_fmt):
     t = " ".join(x for x in texts if x).lower()
     if re.search(r"\bt10\b", t):
         return None, "unsupported-format"  # preserve identities/catalogue; never borrow T20 probabilities
-    if re.search(r"\bhallyburton johnstone shield\b", t):
-        return "ODI", "name"  # a women's List A competition, not a multi-day Shield
+    if re.search(r"\bhallyburton johnstone shield\b|\blist[ -]a\b", t):
+        return "ODI", "name"  # a List A competition, not a multi-day Shield
     # whole words only: the texts include every market name, and "Fastest 50" / "Latest" / "Contest" must not make a T20 a Test
     if re.search(r"\btests?\b|\bfirst[ -]class\b|\bshield\b|trophy-grade|\branji\b", t):
         return "MULTI", "name"
@@ -375,7 +375,7 @@ def detect_fmt(texts, has_draw, fixture_fmt, last_meeting_fmt):
     if ("odi" in t or "one day" in t or "one-day" in t or "50 over" in t or "50-over" in t or "pro50" in t or "pro 50" in t
             or "ford trophy" in t or "hazare" in t or "league 2" in t or "list a" in t):
         return "ODI", "name"
-    if last_meeting_fmt:
+    if last_meeting_fmt and last_meeting_fmt != "MULTI":  # a Test is never guessed: a book with no competition name is often a women's match of the same sides
         return last_meeting_fmt, "last-meeting"
     return None, "unknown"
 

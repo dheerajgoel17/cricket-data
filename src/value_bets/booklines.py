@@ -30,6 +30,7 @@ from cricket_site.sides import (
 
 from . import fancy as fancy_mod
 from .adapters import feede, feedf, feedg, feedh, feedi, feedj, feedk, feedl
+from .adapters.base import one_day
 from .util import parse_ts
 
 STAT ={"batter_runs": "runs", "batter_sixes": "sixes", "batter_fours": "fours", "bowler_wickets": "wickets", "player_points": "points"}
@@ -309,6 +310,16 @@ def track_moves(book: dict, prev: dict | None, now: dt.datetime) -> list[dict]:
 SCHEDULE_START_DELTA = dt.timedelta(hours=12)  # books and the schedule often disagree on a start by hours (the join the pipeline's fixture match uses)
 
 
+SCHEDULE_FMT = {"T20I": "T20", "List A": "ODI"}  # the schedule's names for the formats the lines are filed under
+
+
+def one_day_row(x: dict, kind: str, fmt: str) -> None:
+    """Refile a row wrongly called a Test as limited overs; a player's line then carries no innings (only a Test's does)."""
+    x["fmt"] = fmt
+    if kind == "lines":
+        x.pop("inn", None)
+
+
 def label_first_class(book: dict | None, fixtures: list[dict] | None) -> int:
     """File the lines of a match the schedule calls first-class under ``FC``, in place: the books and the pipeline only know "multi-day", and a first-class line filed as a Test never
     reaches its fixture (formats are never mixed). Only the schedule says which it is; the sides must be the same two and the start within the match (a day before to four after the
@@ -334,6 +345,10 @@ def label_first_class(book: dict | None, fixtures: list[dict] | None) -> int:
             if x.get("fmt") != "Test" or not (a and b and st):
                 continue
             comp = x.get("competition")
+            if one_day(comp):
+                one_day_row(x, kind, "ODI")
+                n += 1
+                continue
             female = match_gender(a, b, comp, x.get("gender")) == "female"
             a, b = scoped_sides(*youth_sides(a, b, comp), comp, "female" if female else "male")
             key = frozenset((side_key(a), side_key(b)))
@@ -341,9 +356,9 @@ def label_first_class(book: dict | None, fixtures: list[dict] | None) -> int:
                 x["fmt"] = "FC"
                 n += 1
             elif not any(female == w and same_pair(key, k) and -dt.timedelta(days=1) <= st - s <= dt.timedelta(days=4) for k, s, w, _ in multi):
-                hit = [fm for k, s, w, fm in limited if female == w and same_pair(key, k) and abs(st - s) <= SCHEDULE_START_DELTA and fm]
-                if len(set(hit)) == 1:  # a women's T20I the pipeline once filed under "Test" beside a men's series of the same names: it stayed a Test for six days
-                    x["fmt"] = hit[0]
+                hit = {SCHEDULE_FMT.get(fm, fm) for k, s, w, fm in limited if female == w and same_pair(key, k) and abs(st - s) <= SCHEDULE_START_DELTA and fm}
+                if len(hit) == 1 and hit <= {"T20", "ODI"}:  # a women's T20I the pipeline once filed under "Test" beside a men's series of the same names: it stayed a Test for six days
+                    one_day_row(x, kind, hit.pop())
                     n += 1
     return n
 

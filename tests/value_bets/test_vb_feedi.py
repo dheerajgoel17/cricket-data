@@ -165,6 +165,15 @@ def test_wickets_over_is_higher_selection_id_and_live_agrees():
     assert wk[0]["over"] == 5.0 and wk[0]["under"] == 1.167
 
 
+def test_a_one_day_shield_is_not_multi_day():
+    from value_bets.adapters.base import multi_day, one_day
+
+    for comp in ("Hallyburton Johnstone Shield. Women", "list-a-shield-south-africa"):
+        assert one_day(comp) and not multi_day(comp), comp
+    assert multi_day("Sheffield Shield 2026-27") and not one_day("Sheffield Shield 2026-27")
+    assert not one_day("Test Matches", "Day 1 one day market") and not one_day("Super Smash T20")
+
+
 def test_an_odi_championship_is_limited_overs_not_multi_day():
     from value_bets.adapters.base import multi_day
 
