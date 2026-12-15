@@ -438,9 +438,12 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
                 rows = []
     parser = [r["pick"] for r in rows if (r.get("pick") or {}).get("kind") in ("prop", "fancy")]
     gate = gate_enabled() and rebuild is not None and untracked is not None
+    # "MS backed @ 1.85": the readers name the backed or laid side instead of listing a play; that is the same bet the parser read
+    named = bool(gate and not picks and intents == {"entry"} and parser and all(p.get("market") == "match_winner" for p in parser)
+                 and (side := agreed_side(a, b)) and all(_same_side(str(p.get("team") or ""), side) for p in parser))
     if gate and state == "unverified" and parser:  # no reader answered: the bet waits for them (held and asked again), it is never saved on the parser alone
         state, why = "hold", "no model answered"
-    elif gate and (picks or (parser and rules == "entry" and state != "hold")) and not same_bets(parser, picks):  # a hold over what the post is waits to be asked again
+    elif gate and not named and (picks or (parser and rules == "entry" and state != "hold")) and not same_bets(parser, picks):  # a hold over what the post is waits to be asked again
         why = ("the readers found no bet the parser read" if not picks else "the parser found no bet the readers read" if not parser
                else "the parser and the readers read different bets")
         _STATE.setdefault("untracked", []).append({"id": ext_id, "why": why, "parser": len(parser), "models": len(picks)})
@@ -479,6 +482,18 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
     return rows
 
 
+def _same_side(team: str, side: str) -> bool:
+    """Does the parser's team ("MS", "PAK W") name the side the readers picked from today's list ("Melbourne Stars")?"""
+    team, side = team.strip(), side.strip()
+    if not team or not side:
+        return False
+    if team.lower() == side.lower():
+        return True
+    from .tips_settle import _team_match
+
+    return any(_team_match(team, (side, ""), female) == side for female in (False, True))
+
+
 def explicit_team_market(team: str, text: str) -> bool:
     """A fully named side in an explicit market is not an alias to invent."""
     return bool(team and " " in team and re.search(
@@ -500,6 +515,8 @@ def status_line() -> str:
     names = [r["name"] for r in readers()]
     line = " ".join(f"{n}={answered.get(n, 0)}" for n in names)
     line = f"AI READER answered[{line}] parser_only={_STATE.get('unverified', 0)} one_reader={_STATE.get('solo', 0)} held={len(_STATE.get('held', []))} model_plays={_STATE.get('plays_used', 0)}"
+    if untracked := _STATE.get("untracked"):  # a post with a bet that the parser and the readers read differently: kept as text, never graded, so it must be seen here
+        line += f" untracked={len(untracked)} [{', '.join(str(u.get('id')) for u in untracked[:5])}]"
     if _STATE.get("errors") or _STATE.get("skipped"):
         line += f" errors={_STATE.get('errors', 0)} rested={_STATE.get('skipped', 0)} last_error={_STATE.get('last_error') or '-'}"
     return line

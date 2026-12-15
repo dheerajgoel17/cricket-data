@@ -380,3 +380,26 @@ test("a lay's exit is sized by its stored liability, not a stale units value", (
   assert.equal(layLiability({ action: "lay", units: 0.88, liability_u: null }), 0.88);
   assert.equal(layLiability({ action: "back", units: 2, liability_u: null }), 2);
 });
+
+test("a post the parser and the readers read differently is kept as text, not dropped", async () => {
+  const db = { base: "https://example.invalid", key: "k" };
+  const orig = global.fetch;
+  const posted = [];
+  global.fetch = async (url, options = {}) => {
+    if (options.method === "POST" && String(url).includes("/tips")) posted.push(...JSON.parse(options.body));
+    return { ok: true, text: async () => "", json: async () => [] };
+  };
+  try {
+    const row = { id: "x:9", source: "twitter", tipster_key: "a", posted_at: "2026-12-15T03:18:26Z", text: "Amy Brook To Face Over 19.5 Balls @ 1.90",
+      pick: { intent: "tip", untracked: "the parser and the readers read different bets" } };
+    const out = await ingestTips([row], db);
+    assert.deepEqual(out.accepted, ["x:9"]);
+    const saved = posted.find((r) => r.id === "x:9");
+    assert.equal(saved.status, "unparseable");
+    assert.ok(!saved.kind && saved.line == null);
+    const plain = await ingestTips([{ ...row, id: "x:10", text: "Good luck today", pick: { intent: "tip" } }], db);
+    assert.deepEqual(plain.accepted, []);
+  } finally {
+    global.fetch = orig;
+  }
+});

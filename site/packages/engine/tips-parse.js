@@ -9,6 +9,7 @@ const STAT_MAP = {
   wicket: "wickets", wickets: "wickets", wkt: "wickets", wkts: "wickets",
   four: "fours", fours: "fours", "4s": "fours", "4": "fours",
   six: "sixes", sixes: "sixes", "6s": "sixes", "6": "sixes",
+  ball: "balls", balls: "balls",
   catch: "catches", catches: "catches", caught: "catches",
   stump: "stumpings", stumping: "stumpings", stumpings: "stumpings",
 };
@@ -263,7 +264,7 @@ export function parseTipText(text) {
     ...(action === "lay" ? { liability_u: units } : {}),
   };
 
-  const prop = /([A-Za-z][A-Za-z .'-]{1,40}?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?/i.exec(raw);
+  const prop = /([A-Za-z][A-Za-z .'-]{1,40}?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)(?:\s+\b(runs?|balls?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?/i.exec(raw);
   let pick = null;
   const lines = String(text).split("\n").map((line) => line.trim().replace(/^[^A-Za-z0-9]+/, "")).filter(Boolean);
   const first = lines[0] || raw;
@@ -371,7 +372,10 @@ export function parseTipText(text) {
       if (!hasStat && line >= 50) {
         pick = { kind: "fancy", side, line, team: player_name, market: player_name, ...stakeBits, ...matchBits };
       } else {
-        pick = { kind: "prop", side, line, player_name, stat: normStat(prop[4]) || "runs", ...stakeBits, ...matchBits };
+        const stat = normStat(prop[4]) || "runs";
+        const faces = /\s+to\s+face$/i.test(player_name) && (stat === "runs" || stat === "balls");  // "Maddy Green To Face Over 19.5 Balls": the balls she faces
+        pick = { kind: "prop", side, line, player_name: faces ? player_name.replace(/\s+to\s+face$/i, "") : player_name,
+          stat: faces ? "balls" : stat, ...stakeBits, ...matchBits };
       }
     }
   }

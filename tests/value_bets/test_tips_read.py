@@ -471,3 +471,16 @@ def test_gate_holds_a_parser_bet_when_no_reader_answers(monkeypatch):
     assert tips_read._STATE["held"][-1]["why"] == "no model answered"
     monkeypatch.setenv("TIPS_GATE", "0")
     assert tips_read.vet(parser, post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == parser  # gate off: the parser alone, as before
+
+
+def test_gate_counts_a_side_backed_when_the_readers_name_that_side_instead_of_a_play(monkeypatch):
+    """A team back like "MS backed @ 1.85": a reader may answer with the side from today's list and no play. That is the bet the parser read, so it counts."""
+    post = "MS backed @ 1.85"
+    parser = [{"id": "tg:c:9", "text": post, "pick": {"intent": "tip", "kind": "fancy", "team": "MS", "market": "match_winner", "side": "over", "line": 0.5, "odds": 1.85}}]
+    _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "Melbourne Stars", "plays": [], "note": ""})
+    rows = tips_read.vet([dict(r, pick=dict(r["pick"])) for r in parser], post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY)
+    assert [r["pick"]["market"] for r in rows] == ["match_winner"] and tips_read.usage()["untracked"] == []
+    _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "Sydney Thunder", "plays": [], "note": ""})  # the readers back the other side
+    assert tips_read.vet([dict(r, pick=dict(r["pick"])) for r in parser], post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == _TEXT_ONLY("the readers found no bet the parser read")
+    _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [], "note": ""})  # no side, no play: still text
+    assert tips_read.vet([dict(r, pick=dict(r["pick"])) for r in parser], post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == _TEXT_ONLY("the readers found no bet the parser read")

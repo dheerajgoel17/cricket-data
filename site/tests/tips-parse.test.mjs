@@ -363,3 +363,10 @@ test("an exit names its side before or after the price", () => {
   assert.equal(exitSelection("Exited at 1.37 SA A"), "SA A");
   assert.equal(exitSelection("Green out at 1.5"), null);
 });
+
+test("a player's to-face line is the balls faced, without 'to face' in the name", () => {
+  const pick = parseTipText("Amy Brook To Face Over 19.5 Balls @ 1.90 🏏 #AAvBB");
+  assert.deepEqual([pick.kind, pick.player_name, pick.stat, pick.line], ["prop", "Amy Brook", "balls", 19.5]);
+  assert.equal(parseTipText("Sam Cole Over 30.5 Balls @ 1.9").stat, "balls");
+  assert.equal(parseTipText("Sam Cole Over 30.5 Runs @ 1.9").stat, "runs");
+});
