@@ -36,7 +36,7 @@ export function Squad({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
                 <ItemMedia><PlayerBadge idx={r.p} size="md" /></ItemMedia>
                 <ItemContent className="min-w-0 gap-hair">
                   <ItemTitle className="max-w-full"><span className="truncate"><PlayerName idx={r.p} /></span></ItemTitle>
-                  {r.role ? <ItemDescription className="truncate text-footnote">{r.role}</ItemDescription> : null}
+                  {r.detail ? <ItemDescription className="truncate text-footnote">{r.detail}</ItemDescription> : null}
                 </ItemContent>
               </Link>
             </Item>

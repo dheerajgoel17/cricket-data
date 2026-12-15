@@ -6,7 +6,7 @@
  */
 import { ballsToOvers } from "@cricket/engine/live.js";
 import { currentVenue, oversScore, sameVenue, venueIndices, venueStem } from "@cricket/engine/markets.js";
-import { FORMATS, round } from "@cricket/engine/util.js";
+import { FORMATS, pctiles, round } from "@cricket/engine/util.js";
 import { matchDateLabel, pretty } from "./format";
 
 /** Innings array layout (matches.json / markets.js): runs, 4s, 6s, extras. */
@@ -41,16 +41,25 @@ export function powerplayOvers(fmt: string): number | null {
 
 export type GroundHighestFirst = { runs: number; a: string; b: string; date: string; m: number };
 
+/** p10 / p50 / p90 of an innings KPI (engine `pctiles`). Null when the sample is empty. */
+export type GroundPctiles = { p10: number; p50: number; p90: number; n: number };
+
+/** Fewest matches before Ground stats drops the small-sample note. Same bar as toss impact. */
+export const GROUND_SMALL = 10;
+
 /** Venue intelligence KPIs for the match indexes `ms` (same sample Markets uses: one format, void games out). */
 export type GroundSummary = {
   counted: number;
   avgFirst: number | null;
   firstN: number;
+  firstPct: GroundPctiles | null;
   avgSecond: number | null;
   secondN: number;
+  secondPct: GroundPctiles | null;
   powerplayOvers: number | null;
   avgPowerplay: number | null;
   powerplayN: number;
+  powerplayPct: GroundPctiles | null;
   chaseWinPct: number | null;
   defendWinPct: number | null;
   decided: number;
@@ -61,6 +70,12 @@ export type GroundSummary = {
   extrasN: number;
   highestFirst: GroundHighestFirst | null;
 };
+
+/** One labelled figure for a p10–p90 row (`142 · 165 · 189`). Em dash when the sample is empty. */
+export function pctileBand(p: GroundPctiles | null): string {
+  if (!p) return "—";
+  return `${Math.round(p.p10)} · ${Math.round(p.p50)} · ${Math.round(p.p90)}`;
+}
 
 /**
  * Scoring at this ground for the filtered match list (qualified summary matches only for averages;
@@ -73,6 +88,7 @@ export function groundSummary(store: any, ms: number[], fmt: string): GroundSumm
   let f4 = 0, f6 = 0, runs = 0, innsN = 0, extras = 0, extrasN = 0;
   let ppSum = 0, powerplayN = 0, decided = 0, batFirstWins = 0;
   let highestFirst: GroundHighestFirst | null = null;
+  const firsts: number[] = [], seconds: number[] = [], pps: number[] = [];
   for (const m of ms) {
     if (M.r[m] === 0 && M.w[m] >= 0 && M.fi[m] >= 0) {
       decided++;
@@ -83,7 +99,7 @@ export function groundSummary(store: any, ms: number[], fmt: string): GroundSumm
     counted++;
     if (inn[0]) {
       const r0 = inn[0][IR] || 0;
-      first += r0; firstN++;
+      first += r0; firstN++; firsts.push(r0);
       if (!highestFirst || r0 > highestFirst.runs) {
         highestFirst = {
           runs: r0, m, date: M.d[m],
@@ -92,10 +108,10 @@ export function groundSummary(store: any, ms: number[], fmt: string): GroundSumm
       }
       if (ppN) {
         const v = oversScore(M.ov?.[m]?.[0], inn[0], ppN);
-        if (v != null) { ppSum += v; powerplayN++; }
+        if (v != null) { ppSum += v; powerplayN++; pps.push(v); }
       }
     }
-    if (inn[1]) { second += inn[1][IR] || 0; secondN++; }
+    if (inn[1]) { const r1 = inn[1][IR] || 0; second += r1; secondN++; seconds.push(r1); }
     let exKnown = inn.length > 0;
     for (const x of inn) {
       if (x[IEX] == null) exKnown = false;
@@ -108,8 +124,9 @@ export function groundSummary(store: any, ms: number[], fmt: string): GroundSumm
   const chase = decided ? round((100 * (decided - batFirstWins)) / decided, 1) : null;
   const boundaryRuns = 4 * f4 + 6 * f6;
   return {
-    counted, avgFirst: per(first, firstN), firstN, avgSecond: per(second, secondN), secondN,
-    powerplayOvers: ppN, avgPowerplay: per(ppSum, powerplayN), powerplayN,
+    counted, avgFirst: per(first, firstN), firstN, firstPct: pctiles(firsts, 1),
+    avgSecond: per(second, secondN), secondN, secondPct: pctiles(seconds, 1),
+    powerplayOvers: ppN, avgPowerplay: per(ppSum, powerplayN), powerplayN, powerplayPct: pctiles(pps, 1),
     chaseWinPct: chase, defendWinPct: defend, decided,
     foursPerInns: per(f4, innsN), sixesPerInns: per(f6, innsN),
     boundaryRunPct: runs ? round((100 * boundaryRuns) / runs, 1) : null,

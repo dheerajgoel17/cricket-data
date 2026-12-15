@@ -72,6 +72,7 @@ function CompactPropDemo({ inPlay = false, stamp }: { inPlay?: boolean; stamp?: 
             <span className="font-condensed tabular-nums text-muted-foreground">{PRICE.toFixed(2)}</span>
             {stamp ? <ResultStamp kind={stamp} /> : null}
           </span>
+          <span className="label-cap min-w-0 truncate text-caption text-muted-foreground">Expected 26.1 · NB p 58%</span>
         </span>
         <EdgeCol edge={EDGE} side="Over" />
         <MiniBars last={LAST} line={LINE} />
@@ -125,7 +126,7 @@ function DenseHead({ label }: { label: string }) {
   );
 }
 
-/** PropLines dense: identity + books + L10 + season/H2H/ground + model edge. */
+/** PropLines dense: identity + books + L10 + season/H2H/ground + NB expected + hit-rate model edge. */
 function DensePropDemo() {
   return (
     <div className="w-full overflow-x-auto rounded-xl border border-hairline bg-background shadow-sm">
@@ -138,6 +139,7 @@ function DensePropDemo() {
             <DenseHead label="2026" />
             <DenseHead label="H2H" />
             <DenseHead label="Ground" />
+            <th className="px-snug py-tight text-right label-cap text-footnote text-muted-foreground">Expected</th>
             <th className="px-snug py-tight text-right label-cap text-footnote text-muted-foreground">Model edge</th>
           </tr>
         </thead>
@@ -168,7 +170,8 @@ function DensePropDemo() {
             <td className="px-snug py-snug font-condensed text-body font-label tabular-nums text-primary">72%</td>
             <td className="px-snug py-snug font-condensed text-body font-label tabular-nums">50%</td>
             <td className="px-snug py-snug"><span className="grid gap-hair"><span className="font-condensed text-body font-label tabular-nums text-miss">40%</span><span className="truncate text-caption text-muted-foreground">Wankhede</span></span></td>
-            <td className="px-snug py-snug text-right font-condensed text-title font-emphasis tabular-nums text-primary">+12.0<span className="block label-cap text-caption font-label text-muted-foreground">Lean over</span></td>
+            <td className="px-snug py-snug text-right font-condensed text-title font-emphasis tabular-nums">26.1<span className="block label-cap text-caption font-label text-muted-foreground">NB p 58%</span></td>
+            <td className="px-snug py-snug text-right font-condensed text-title font-emphasis tabular-nums text-primary">+12.0<span className="block label-cap text-caption font-label text-muted-foreground">Over</span></td>
           </tr>
         </tbody>
       </table>

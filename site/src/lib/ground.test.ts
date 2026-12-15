@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { selectMatches, venueStem } from "@cricket/engine/markets.js";
 import {
-  defaultGroundMatchPhase, filterGames, groundGames, groundMatchPhase, groundSummary,
-  majorityFormat, partitionGroundMatches, powerplayOvers, venueParts,
+  defaultGroundMatchPhase, filterGames, GROUND_SMALL, groundGames, groundMatchPhase, groundSummary,
+  majorityFormat, partitionGroundMatches, pctileBand, powerplayOvers, venueParts,
 } from "./ground";
 
 const G = [
@@ -127,5 +127,21 @@ describe("ground page rules", () => {
     expect(s.boundaryRunPct).toBe(46.2);
     expect(s.avgExtras).toBe(23.5); // (14+10+12+11)/2 matches
     expect(s.highestFirst).toMatchObject({ runs: 140, a: "Australia", b: "Pakistan", date: "2024-11-10" });
+    // two 1st inns 136 and 140: p10 = 136.4, p50 = 138, p90 = 139.6
+    expect(s.firstPct).toEqual({ p10: 136.4, p50: 138, p90: 139.6, n: 2 });
+    expect(s.secondPct).toEqual({ p10: 136.2, p50: 137, p90: 137.8, n: 2 });
+    expect(s.powerplayPct).toEqual({ p10: 42.9, p50: 50.5, p90: 58.1, n: 2 });
+    expect(pctileBand(s.firstPct)).toBe("136 · 138 · 140");
+    expect(pctileBand(null)).toBe("—");
+    expect(GROUND_SMALL).toBe(10);
+  });
+  it("empty sample: counted 0, percentile bands null", () => {
+    const store = kpiStore();
+    const s = groundSummary(store, [], "ODI");
+    expect(s.counted).toBe(0);
+    expect(s.firstPct).toBeNull();
+    expect(s.secondPct).toBeNull();
+    expect(s.powerplayPct).toBeNull();
+    expect(s.avgFirst).toBeNull();
   });
 });

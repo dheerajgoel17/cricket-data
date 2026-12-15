@@ -24,9 +24,15 @@ test("squadPlayers: the team's regulars since its last fixtures, most appearance
 });
 
 test("rows carry the profile role label; counts and filters follow the group", () => {
-  const profiles = { l: { r: { BAT: "Batter", AR: "All-rounder" } }, p: { a: { r: "BAT" }, b: { r: "AR" } } };
+  const profiles = {
+    l: { r: { BAT: "Batter", AR: "All-rounder" }, w: { OB: "Off-spin" } },
+    p: { a: { r: "BAT", b: "RHB" }, b: { r: "AR", b: "LHB", w: "OB" } },
+  };
   const rows = squadRows([0, 1], { idOf: (p) => store.P.id[p], nameOf: (p) => `P${p}`, profiles });
-  assert.deepEqual(rows.map((r) => [r.name, r.group, r.role]), [["P0", "bat", "Batter"], ["P1", "ar", "All-rounder"]]);
+  assert.deepEqual(rows.map((r) => [r.name, r.group, r.role, r.detail]), [
+    ["P0", "bat", "Batter", "Batter · RHB"],
+    ["P1", "ar", "All-rounder", "All-rounder · LHB · Off-spin"],
+  ]);
   assert.deepEqual(squadCounts(rows), { all: 2, bat: 1, bowl: 0, ar: 1 });
   assert.deepEqual(filterSquad(rows, "ar").map((r) => r.name), ["P1"]);
   assert.equal(filterSquad(rows, "all").length, 2);
@@ -36,5 +42,6 @@ test("a player without a profile stays in All with no role", () => {
   const rows = squadRows([0], { idOf: (p) => store.P.id[p], nameOf: () => "X", profiles: null });
   assert.deepEqual(rows[0].group, null);
   assert.equal(rows[0].role, "");
+  assert.equal(rows[0].detail, "");
   assert.equal(squadCounts(rows).all, 1);
 });

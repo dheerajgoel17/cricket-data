@@ -40,12 +40,12 @@ export function SquadList({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
         <ChipsEdge><Chips flush items={(SQUAD_GROUPS as string[][]).map(([id, label]) => [id, label, counts[id as keyof typeof counts]] as [string, string, number])} value={group} onChange={setGroup} /></ChipsEdge>
       </View>
       {shown.map((r: any, i: number) => (
-        <Press key={r.p} scale={1} onPress={() => push(`/player/${r.p}`)} accessibilityRole="link" accessibilityLabel={r.role ? `${r.name}, ${r.role}` : r.name}
+        <Press key={r.p} scale={1} onPress={() => push(`/player/${r.p}`)} accessibilityRole="link" accessibilityLabel={r.detail ? `${r.name}, ${r.detail}` : r.name}
           style={({ pressed }) => [styles.row, i > 0 && styles.sep, pressed && state.pressed]}>
           <PlayerAvatar pid={r.pid} team={store.teamName(teamIdx)} size={control} name={r.name} />
           <View style={styles.text}>
             <Text style={styles.name} numberOfLines={1}>{r.name}</Text>
-            {r.role ? <Text style={styles.role} numberOfLines={1}>{r.role}</Text> : null}
+            {r.detail ? <Text style={styles.role} numberOfLines={1}>{r.detail}</Text> : null}
           </View>
         </Press>
       ))}
