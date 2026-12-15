@@ -30,9 +30,9 @@
   "alerted_at": "2026-12-13T19:35:31.121208+00:00"
  },
  "male|India|Sri Lanka|2026-12-16|batter_fours||Virat Kohli under 4.5|4.5|under": {
-  "edge": 0.0533,
+  "edge": 0.0926,
   "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
+  "alerted_at": "2026-12-15T23:35:13.639951+00:00"
  },
  "male|India|Sri Lanka|2026-12-16|batter_fours||Shubman Gill under 5.5|5.5|under": {
   "edge": 0.05,
@@ -98,5 +98,10 @@
   "edge": 0.0568,
   "start_utc": "2026-12-16T14:30:00Z",
   "alerted_at": "2026-12-15T19:36:12.841251+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_sixes||Rohit Gurunath Sharma under 0.5|0.5|under": {
+  "edge": 0.0921,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-15T23:35:13.639951+00:00"
  }
 }
