@@ -4,7 +4,6 @@ import pytest
 
 from value_bets.tips_match_adda_backfill import normalize
 
-
 ROW = dict(post=11, posted_at="2026-12-01T05:10:00Z", start_utc="2026-12-01T05:00:00Z",
            match_a="Example A", match_b="Example B", market="match_winner", team="Example A",
            side="over", line=0.5, odds=2.25, units=0.5, inn=0)
