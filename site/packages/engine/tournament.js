@@ -94,7 +94,7 @@ export async function editionRows(store, ms, { onProgress, concurrency = 8 } = {
   const take = (d) => {
     const b = d.bat || {}, w = d.bowl || {}, f = d.fld || {};
     for (let k = 0; k < (b.p?.length || 0); k++) if (want[b.m[k]]) bat.push({ p: b.p[k], m: b.m[k], i: b.i[k], t: b.t[k], q: b.q[k], r: b.r[k], b: b.b[k], f: b.f[k], s: b.s[k], k: b.k[k] });
-    for (let k = 0; k < (w.p?.length || 0); k++) if (want[w.m[k]]) bowl.push({ p: w.p[k], m: w.m[k], i: w.i[k], t: w.t[k], q: w.q[k], w: w.w[k], c: w.c[k], n: w.n[k] });
+    for (let k = 0; k < (w.p?.length || 0); k++) if (want[w.m[k]]) bowl.push({ p: w.p[k], m: w.m[k], i: w.i[k], t: w.t[k], q: w.q[k], w: w.w[k], c: w.c[k], n: w.n[k], kd: w.kd?.[k] ?? null });
     for (let k = 0; k < (f.p?.length || 0); k++) if (want[f.m[k]]) fld.push({ p: f.p[k], m: f.m[k], i: f.i[k], t: f.t[k], q: f.q[k], ct: f.ct[k], st: f.st[k] });
   };
   // One competition file instead of every player file, when the build has it and the matches are one competition's.

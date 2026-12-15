@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { OutcomeDonut, RateHeatStrip } from "./viz";
+import { DismissalMix, OutcomeDonut, RateHeatStrip } from "./viz";
 
 describe("OutcomeDonut", () => {
   it("stays off when fewer than three outcome kinds are live", () => {
@@ -21,6 +21,28 @@ describe("OutcomeDonut", () => {
       ]} />,
     );
     expect(screen.getByRole("img", { name: "L20 mix 55%" })).toBeInTheDocument();
+  });
+});
+
+describe("DismissalMix", () => {
+  it("draws a donut when three or more how-out kinds are live", () => {
+    render(<DismissalMix caption="How out" profile={{ n: 12, buckets: [
+      { key: "caught", n: 6 }, { key: "bowled", n: 3 }, { key: "lbw", n: 3 },
+    ] }} />);
+    expect(screen.getByRole("img", { name: "How out 12" })).toBeInTheDocument();
+  });
+
+  it("uses bars for a two-way split", () => {
+    render(<DismissalMix caption="How out" profile={{ n: 8, buckets: [
+      { key: "caught", n: 5 }, { key: "bowled", n: 3 },
+    ] }} />);
+    expect(screen.getByRole("img", { name: "How out" })).toBeInTheDocument();
+    expect(screen.getByText("caught")).toBeInTheDocument();
+  });
+
+  it("says not recorded when every innings is k=-1", () => {
+    render(<DismissalMix caption="How out" profile={{ n: 4, unknown: 4, buckets: [{ key: "not recorded", n: 4 }] }} />);
+    expect(screen.getByRole("status")).toHaveTextContent("not recorded");
   });
 });
 

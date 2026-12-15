@@ -195,15 +195,27 @@ export class Store {
     const d = await this.shard(this.shardOf(pidx));
     const bat = [], bowl = [];
     const b = d.bat || {};
+    const ph = d.ph || {};
+    const phBy = new Map();
+    for (let k = 0; k < (ph.p?.length || 0); k++) {
+      if (ph.p[k] !== pidx) continue;
+      phBy.set(`${ph.m[k]}:${ph.i[k]}`, {
+        r: [ph.r0[k], ph.r1[k], ph.r2[k]],
+        b: [ph.b0[k], ph.b1[k], ph.b2[k]],
+        f: [ph.f0[k], ph.f1[k], ph.f2[k]],
+        s: [ph.s0[k], ph.s1[k], ph.s2[k]],
+      });
+    }
     for (let k = 0; k < (b.p?.length || 0); k++) {
       if (b.p[k] !== pidx) continue;
       bat.push(this._row(b.m[k], b.t[k], { i: b.i[k], t: b.t[k], opp: b.q[k], o: b.o[k], r: b.r[k], b: b.b[k], f: b.f[k],
-        s: b.s[k], bd: Number.isFinite(b.f[k]) && Number.isFinite(b.s[k]) ? b.f[k] + b.s[k] : null, k: b.k[k], tb: b.tb[k], mt: b.mt[k] }));
+        s: b.s[k], bd: Number.isFinite(b.f[k]) && Number.isFinite(b.s[k]) ? b.f[k] + b.s[k] : null, k: b.k[k], tb: b.tb[k], mt: b.mt[k],
+        ph: phBy.get(`${b.m[k]}:${b.i[k]}`) || null }));
     }
     const w = d.bowl || {};
     for (let k = 0; k < (w.p?.length || 0); k++) {
       if (w.p[k] !== pidx) continue;
-      bowl.push(this._row(w.m[k], w.t[k], { i: w.i[k], t: w.t[k], opp: w.q[k], w: w.w[k], c: w.c[k], n: w.n[k] }));
+      bowl.push(this._row(w.m[k], w.t[k], { i: w.i[k], t: w.t[k], opp: w.q[k], w: w.w[k], c: w.c[k], n: w.n[k], kd: w.kd?.[k] ?? null }));
     }
     const fld = [];
     const f = d.fld || {};

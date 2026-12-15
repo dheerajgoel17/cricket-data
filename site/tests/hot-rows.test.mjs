@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { booksOf, groupByChip, historyOf, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, rowLineKey, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, historyOf, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, rowLineKey, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { buildDoc, wantedLines } from "../scripts/hot-rows.mjs";
 import { fixtureDir, loadFixture } from "./helpers.mjs";
 import { modelSide } from "@cricket/engine/props-view.js";
@@ -23,6 +23,28 @@ async function dataDir(lines) {
   await writeFile(join(dir, "book_lines.json"), JSON.stringify({ generated_at_utc: "2026-11-03T04:50:00Z", lines }));
   return { data: join(dir, "data"), lines: join(dir, "book_lines.json") };
 }
+
+test("nbFit copies pipeline expected / model_prob and omits both when the model did not fit", () => {
+  assert.deepEqual(nbFit({ expected: 22.4, model_prob: 0.41 }), { expected: 22.4, model_prob: 0.41 });
+  assert.deepEqual(nbFit({}), {});
+  assert.deepEqual(nbFit({ expected: null, model_prob: undefined }), {});
+});
+
+test("a book line's NB expected and model_prob are copied onto the scored row and omitted when missing", async () => {
+  const { store, rz } = await loadFixture();
+  const fitted = line({ expected: 22.4, model_prob: 0.41 }), byChip = groupByChip([fitted]), year = "2026";
+  await store.shard(store.shardOf(store.P.id.indexOf(KOHLI)));
+  const row = await scoreLine({ store, rz, l: fitted, byChip, fixtures: [FIXTURE], now: NOW, year });
+  assert.equal(row.expected, 22.4);
+  assert.equal(row.model_prob, 0.41);
+  const rec = historyRecord(row);
+  assert.equal("expected" in rec, false, "published history is still history-only");
+  const seeded = seedRow({ store, l: fitted, b: booksOf(fitted, byChip, NOW), rec });
+  assert.equal(seeded.expected, 22.4);
+  const plain = await scoreLine({ store, rz, l: line(), byChip: groupByChip([line()]), fixtures: [FIXTURE], now: NOW, year });
+  assert.equal("expected" in plain, false);
+  assert.equal("model_prob" in plain, false);
+});
 
 test("the published history, read back with the line's own books, is the row scored from scratch", async () => {
   const { store, rz } = await loadFixture();
