@@ -858,7 +858,7 @@
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/bleed.tsx",
       "mobile/src/ui/tab-fade.tsx",
-      "mobile/src/ui/phase-heat.tsx"
+      "mobile/src/ui/win-prob.tsx"
     ]
   },
   {
@@ -893,6 +893,17 @@
     ],
     "dependencies": [
       "mobile/src/ui/bleed.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/hit-rate-curve.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "HitRateCurve"
+    ],
+    "dependencies": [
       "mobile/src/ui/text.tsx"
     ]
   },
@@ -1847,6 +1858,19 @@
     ]
   },
   {
+    "path": "mobile/src/ui/win-prob.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "FixtureWinProb",
+      "WinProbPlot"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/empty-state.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/window-pills.tsx",
     "platform": "native",
     "route": false,
@@ -2207,6 +2231,15 @@
     "route": false,
     "exports": [
       "HeroWash"
+    ],
+    "dependencies": []
+  },
+  {
+    "path": "site/src/components/app/hit-rate-curve.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "HitRateCurve"
     ],
     "dependencies": []
   },
@@ -2758,6 +2791,7 @@
       "site/src/components/app/page.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/hit-rate-curve.tsx",
       "site/src/components/app/viz.tsx"
     ]
   },
@@ -2962,6 +2996,18 @@
       "RateHeatStrip"
     ],
     "dependencies": []
+  },
+  {
+    "path": "site/src/components/app/win-prob.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "FixtureWinProb",
+      "WinProbPlot"
+    ],
+    "dependencies": [
+      "site/src/components/app/empty-state.tsx"
+    ]
   },
   {
     "path": "site/src/components/layout/GlobalSearch.tsx",
@@ -3563,6 +3609,8 @@
       "site/src/components/app/match-scoreboard.tsx",
       "site/src/components/app/live-board.tsx",
       "site/src/components/app/market-panel.tsx",
+      "site/src/components/app/innings-charts.tsx",
+      "site/src/components/app/win-prob.tsx",
       "site/src/components/app/match-preview.tsx",
       "site/src/components/app/fixture-ground.tsx",
       "site/src/components/app/animated-height.tsx",
@@ -3703,6 +3751,7 @@
       "site/src/components/app/forms.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/hit-rate-curve.tsx",
       "site/src/components/app/hero-wash.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/pill-group.tsx",
