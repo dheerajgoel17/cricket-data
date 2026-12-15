@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-15 14:22 IST
+# Cricket value bets - 2026-12-15 15:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 24 prices
-- **smarkets**: ok, 369 prices
-- **feedl**: ok, 442 prices, 11 events
+- **smarkets**: ok, 322 prices
+- **feedl**: ok, 569 prices, 13 events
 - **feedk**: ok, 298 prices, 6 events
-- **feedg**: ok, 32 prices, 4 events
+- **feedg**: ok, 40 prices, 5 events
 - **feede**: ok, 480 prices, 11 events
-- **feedj**: ok, 480 prices, 8 events
+- **feedj**: ok, 480 prices, 7 events
 - **feedf**: ok, 366 prices, 9 events
 - **feedh**: ok, 1201 prices, 38 events
-- **feedi**: ok, 1842 prices, 24 events
+- **feedi**: ok, 1965 prices, 26 events
 
-Matches starting in next 168h: **21**, markets priced: **318**, value bets: **8** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **20**, markets priced: **343**, value bets: **8** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -42,4 +42,4 @@ Matches starting in next 168h: **21**, markets priced: **318**, value bets: **8*
 
 Unmatched team names (add to mappings/teams.csv): South Australia (W) (female), South Australian (Women) (female), South Australian Scorpions (W) (female), South Australian Scorpions (female)
 
-Runtime 177.6s. Snapshot: `odds_20261215T085228Z.jsonl.gz`
+Runtime 182.5s. Snapshot: `odds_20261215T093041Z.jsonl.gz`
