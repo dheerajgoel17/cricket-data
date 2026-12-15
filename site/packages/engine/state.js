@@ -2,7 +2,7 @@
 // working the phase out again from sources of different ages. Pure helpers only (no I/O): the writer is scripts/state-sync.mjs, the reader api/state.js.
 import { teamKey } from "./lines.js";
 import { matchPhase } from "./next-match.js";
-import { maxPlayMs } from "./live.js";
+import { FC_SCHEDULE_KEEP_MS, maxPlayMs } from "./live.js";
 
 export const PHASES = ["upcoming", "live", "final"];
 
@@ -30,7 +30,8 @@ export function settlePhase(row, now = Date.now(), listed = []) {
   const same = sameMatchRow(row, listed);
   if (same) return same.phase;
   const start = Date.parse(row.start_utc);
-  if (row.phase === "live" && Number.isFinite(start) && now - start >= maxPlayMs(row.fmt)) return "final";
+  const longest = /^FC$/i.test(String(row.fmt || "")) ? FC_SCHEDULE_KEEP_MS : maxPlayMs(row.fmt); // a first-class game is over after five days, a Test keeps its six
+  if (row.phase === "live" && Number.isFinite(start) && now - start >= longest) return "final";
   return matchPhase(row.start_utc, now, undefined, row.fmt);
 }
 

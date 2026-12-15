@@ -407,12 +407,17 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
  * Matches our own schedule file marks `Live` that nothing else here lists: the source's home list and schedule page leave first-class games out, so a day of them had no row at all.
  * The schedule word alone is not evidence (it can be an hour old), so the feed keeps one only when its own match page says play is on.
  */
+// A first-class match lasts four days at most (three to five in some competitions): one our schedule still calls Live five days after its start is over, though the
+// schedule was not updated. The six-day keep is a Test's. (England A in South Africa, a four-day game from 10 December, was still shown in play on the 15th.)
+export const FC_SCHEDULE_KEEP_MS = 5 * 24 * 3600e3;
+
 export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
   const ids = new Set((rows || []).map((m) => String(m.id)));
   const out = [];
   for (const f of schedule || []) {
     const t = Date.parse(f.start_utc || "");
-    if (f.status !== "Live" || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || now - t >= keepMsFor(f.format)) continue;
+    const keep = /^FC$/i.test(String(f.format || "")) ? FC_SCHEDULE_KEEP_MS : keepMsFor(f.format);
+    if (f.status !== "Live" || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || now - t >= keep) continue;
     const there = ids.has(f.match_id) || (rows || []).some((m) => {
       const n = (m.teams || []).map((x) => teamKey(x.name));
       return n.includes(teamKey(f.team_a)) && n.includes(teamKey(f.team_b)) && (!m.start || Math.abs(Date.parse(m.start) - t) < sameMatchWindowFor(f.format, m.fmt === "Test" && f.format === "FC" ? "FC" : m.fmt));

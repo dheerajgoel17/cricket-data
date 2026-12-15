@@ -1898,3 +1898,12 @@ test("a match one list calls finished stays finished when the other list still s
   const laggingWord = { ...lagging, summary: "Live" };
   assert.equal(mergeSchedule([done], [laggingWord])[0].status, "final", "a bare Live word does not outweigh a result");
 });
+
+test("scheduledLive: a first-class match our schedule still calls Live five days after its start is not shown in play; a Test is kept six days", async () => {
+  const { scheduledLive } = await import("@cricket/engine/live.js");
+  const row = (format) => ({ status: "Live", url: "/x/a-v-b-1", match_id: "1", team_a: "South Africa A", team_b: "England A", start_utc: "2026-12-10T08:00:00Z", format });
+  const at = (days) => Date.parse("2026-12-10T08:00:00Z") + days * 24 * 3600e3;
+  assert.equal(scheduledLive([], [row("FC")], "", at(3)).length, 1);
+  assert.equal(scheduledLive([], [row("FC")], "", at(5.2)).length, 0);
+  assert.equal(scheduledLive([], [row("Test")], "", at(5.2)).length, 1);
+});

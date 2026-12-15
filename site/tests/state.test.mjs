@@ -38,7 +38,9 @@ test("settlePhase: a limited-overs match the feed dropped is over once its longe
   assert.equal(settlePhase(row(), start + 6 * 3600e3 + 1), "final"); // was "live" until 24 hours
   assert.equal(settlePhase(row({ fmt: "ODI" }), start + 9 * 3600e3), "live");
   assert.equal(settlePhase(row({ fmt: "ODI" }), start + 11 * 3600e3), "final");
-  assert.equal(settlePhase(row({ fmt: "FC" }), start + 2 * 24 * 3600e3), "live"); // a first-class game keeps its six days
+  assert.equal(settlePhase(row({ fmt: "FC" }), start + 2 * 24 * 3600e3), "live");
+  assert.equal(settlePhase(row({ fmt: "FC" }), start + 5 * 24 * 3600e3 + 1), "final"); // a first-class game is over after five days
+  assert.equal(settlePhase(row({ fmt: "Test" }), start + 5 * 24 * 3600e3 + 1), "live"); // a Test keeps its six
 });
 
 test("settlePhase: the same match listed under another format label takes that row's phase, not six more days in play", () => {
