@@ -6,7 +6,7 @@ Everything here is stdlib-only. Output (all JSON, columnar, deterministic):
   meta.json      freshness, counts, rules
   index.json     players / teams / venues / events tables
   matches.json   one column per field, one entry per match (+ per-innings market aggregates)
-  p/NN.json      player shards: batting rows, bowling spells, partnerships keyed by the lower player index
+  p/NN.json      player shards: batting rows, bowling spells, partnerships keyed by the lower player index; companion `ph` (PP / middle / death runs/balls/4s/6s) when the innings has deliveries
   ev/E.json      the batting, bowling and fielding rows of one named competition (E = its index in `index.events`), same columns as the player files; read only by the Leagues stats so a season needs one file, not every player file. `index.ev` lists the E that exist
   pp/NN.json     batting progression (runs after 10 / 20 / 30 / 50 / 75 / 100 / 150 balls faced), same shard number, read only by the live rows of the tables
   fixtures.json  upcoming fixtures
@@ -58,7 +58,7 @@ def _compact(m: dict) -> dict:
     out["inn"] = [pack_inn(i) for i in m["innings"]]
     out["ov"] = [i.get("ov") or [] for i in m["innings"]]
     out["fow"] = [i.get("fow") or [] for i in m["innings"]]
-    out["bat"] = [(p, i["no"], i["team"], i["opp"], v["o"], v["r"], v["b"], v["f"], v["s"], v["k"], v["tb"], v["mt"], v.get("pr"))
+    out["bat"] = [(p, i["no"], i["team"], i["opp"], v["o"], v["r"], v["b"], v["f"], v["s"], v["k"], v["tb"], v["mt"], v.get("pr"), v.get("ph"))
                   for i in m["innings"] for p, v in i["bat"].items()]
     out["bowl"] = [(p, i["no"], i["opp"], i["team"], v["w"], v["rc"], v["bb"])
                    for i in m["innings"] for p, v in i["bowl"].items()]
@@ -418,6 +418,8 @@ MATCH_KEYS = ("id", "d", "f", "g", "i", "e", "v", "a", "b", "w", "r", "o", "dy",
 BAT_KEYS = ("p", "m", "i", "t", "q", "o", "r", "b", "f", "s", "k", "tb", "mt")
 # progression shard (`pp/NN.json`, read only by the live rows of the tables): one row per batting innings of 10+ balls, with the runs after 10 / 20 / 30 / 50 / 75 / 100 / 150 balls faced (null if he was out or not there yet)
 PROG_KEYS = ("p", "m", "i", "b", "r", "x1", "x2", "x3", "x4", "x5", "x6", "x7")
+# companion columns on p/NN.json (`ph`): one row per batting innings with deliveries, fixed 3 phases × runs/balls/4s/6s (PP / middle / death). 0 balls = he did not face in that phase. Test/FC and totals-only scrapes have none.
+PH_KEYS = ("p", "m", "i", "r0", "b0", "f0", "s0", "r1", "b1", "f1", "s1", "r2", "b2", "f2", "s2")
 BOWL_KEYS = ("p", "m", "i", "t", "q", "w", "c", "n")
 FLD_KEYS = ("p", "m", "i", "t", "q", "ct", "st")
 XI_KEYS = ("p", "m")
@@ -567,7 +569,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
     pids = sorted({r[0] for m in ms for r in m["bat"]} | {r[0] for m in ms for r in m["bowl"]})
     pix = {p: i for i, p in enumerate(pids)}
 
-    shards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list), "pt": defaultdict(list), "xi": defaultdict(list), "pr": defaultdict(list)})
+    shards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list), "pt": defaultdict(list), "xi": defaultdict(list), "pr": defaultdict(list), "ph": defaultdict(list)})
 
     def shard_of(pid: str) -> int:
         try:
@@ -605,6 +607,10 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
             pr = r[12] if len(r) > 12 else None
             if pr and pr[0] is not None:  # scraped totals carry no deliveries, so no progression
                 _push(shards[shard_of(pid)]["pr"], PROG_KEYS, (pix[pid], mi, r[1], r[6], r[5], *pr))
+            ph = r[13] if len(r) > 13 else None
+            if ph and len(ph) == 3:  # ball-by-ball only; Test/FC and totals-only leave this off
+                flat = tuple(x for cell in ph for x in cell)
+                _push(shards[shard_of(pid)]["ph"], PH_KEYS, (pix[pid], mi, r[1], *flat))
         for r in m["bowl"]:
             pid = r[0]
             try:
@@ -897,12 +903,12 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
              "teams": [{"n": t, "g": g} for t, g in A["teams"]], "venues": A["venues"], "events": A["events"],
              "hosts": A["hosts"],
 
-             "kinds": KINDS, "formats": FORMAT_NAMES, "nshard": NSHARD, "pp": 1, "ev": sorted(A.get("evshards", {}))}
+             "kinds": KINDS, "formats": FORMAT_NAMES, "nshard": NSHARD, "pp": 1, "ph": 1, "ev": sorted(A.get("evshards", {}))}
     (out / "index.json").write_text(dump(index), encoding="utf-8")
     for e, d in sorted(A.get("evshards", {}).items()):
         (out / "ev" / f"{e}.json").write_text(dump({k: dict(v) for k, v in d.items()}), encoding="utf-8")
     for s, d in sorted(A["shards"].items()):
-        (out / "p" / f"{s:02d}.json").write_text(dump({k: dict(v) for k, v in d.items() if k != "pr"}), encoding="utf-8")
+        (out / "p" / f"{s:02d}.json").write_text(dump({k: dict(v) for k, v in d.items() if k != "pr" and (k != "ph" or v)}), encoding="utf-8")
         if d["pr"]:
             (out / "pp" / f"{s:02d}.json").write_text(dump(dict(d["pr"])), encoding="utf-8")
     meta = {"schema": SCHEMA, "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),

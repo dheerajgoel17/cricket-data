@@ -132,6 +132,26 @@ def test_progression_shard_has_one_row_per_innings_of_ten_balls_and_agrees_with_
         assert all((m is not None) == (balls >= b) for m, b in zip(marks, at, strict=True))  # a mark is there exactly when he faced that many balls
 
 
+def test_phase_companion_is_on_the_player_file_and_agrees_with_the_innings(tmp_path):
+    z, data, out, _ = _out(tmp_path)
+    B.build(z, data, out, None, workers=1)
+    _, IX = _load(out)
+    assert IX["ph"] == 1
+    brook = IX["players"]["id"].index(synth.pid(synth.BROOK))
+    sh = int(synth.pid(synth.BROOK), 16) % IX["nshard"]
+    d = json.loads((out / "p" / f"{sh:02d}.json").read_text())
+    assert "pr" not in d
+    ph = d["ph"]
+    mine = [k for k in range(len(ph["p"])) if ph["p"][k] == brook]
+    assert mine
+    bat = d["bat"]
+    for k in mine:
+        balls = next(bat["b"][i] for i in range(len(bat["p"])) if bat["p"][i] == ph["p"][k] and bat["m"][i] == ph["m"][k] and bat["i"][i] == ph["i"][k])
+        faced = ph["b0"][k] + ph["b1"][k] + ph["b2"][k]
+        assert faced == balls
+        assert ph["r0"][k] + ph["r1"][k] + ph["r2"][k] <= next(bat["r"][i] for i in range(len(bat["p"])) if bat["p"][i] == ph["p"][k] and bat["m"][i] == ph["m"][k] and bat["i"][i] == ph["i"][k])
+
+
 def _prov(match_id, date, team_a, team_b, players, **kw):
     d = {"match_id": match_id, "date": date, "match_type": "T20", "team_type": "international", "gender": "male", "event": "X",
          "venue": "Beta Oval", "team_a": team_a, "team_b": team_b, "winner": team_a, "status": "provisional", "players": players}

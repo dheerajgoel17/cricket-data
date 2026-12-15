@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — HeatGrid (phase runs)
+- **Path:** `site/src/components/app/heat-grid.tsx` + `phase-heat.tsx`; `mobile/src/ui/heat-grid.tsx` + `phase-heat.tsx`; `site/src/lib/heat.ts` (`relativeHeat`); engine `phase-splits.js`; DesignSystem Data & metrics stage
+- **Change:** Shared 2-D `HeatGrid` (cells `{text, p}`, `rateClass` / `rateStep` tokens, RateHeatStrip cell recipe). No unnamed variants. Ground shows this-match innings + venue 1st/2nd PP / middle / death; player last-N innings; squad batter totals. Missing over tape is a dash, never a zero.
+- **Callers:** Fixture / venue Ground, Player, team Squad (web + app)
+
 ### 2026-12-14 — Reverted: the Dec 13 design changes
 - **Path:** shell, desktop layouts, empty states, labels and units, share cards (PRs #609, #611, #613, #615, #618)
 - **Change:** all five were reverted at the owner's request, so `NotFoundState`, `MiniBarsLegend`, the FixtureRail grid, DirectoryList columns, the team rail, the shell width cap and header search pill, the edge % format and zone labels, and card version 19 are gone. Components and tokens are as they were on Dec 12. Data fixes merged since, the server 404s and page titles (#624), the home first paint fix (#625) and the status page stay.

@@ -39,6 +39,7 @@ import { AnimatedNumber } from "@/components/app/animated-number";
 import { ValueBars } from "@/components/app/mini-bars";
 import { GroundGenderSheet } from "@/components/app/ground-filters";
 import { EASE, T_ENTER } from "@/lib/motion";
+import { GroundPhaseHeat } from "@/components/app/phase-heat";
 
 export { fixtureHasGround, genderFilterLabel, tourDatesAtGround, tourStatusAtGround } from "@/lib/ground";
 export type { GenderFilter } from "@/lib/ground";
@@ -114,7 +115,7 @@ function statsTip(s: GroundSummary): string {
  * Venue intelligence for the active format + gender (same sample as Markets).
  * Always a 2x2 Facts grid + full-width hairline secondary rows (Fancy Typical/Average shape).
  */
-function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIndexes: number[]; fmt: string; gender: GenderFilter }) {
+function GroundStats({ store, venueIndexes, fmt, gender, fx }: { store: any; venueIndexes: number[]; fmt: string; gender: GenderFilter; fx?: FromFx }) {
   const fmtName = FORMATS.includes(fmt) ? fmt : "T20";
   const ms = useMemo(() => selectMatches(store, {
     fmt: FORMATS.indexOf(fmtName),
@@ -148,6 +149,7 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
     </span>
   )]);
   return (
+    <>
     <Section
       label="Ground stats"
       title={<span className="inline-flex items-center gap-tight">Ground stats
@@ -179,6 +181,8 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
       </div>
       {s.counted < 10 ? <p className="text-footnote text-amber" role="status">Small sample ({s.counted} matches): treat these with caution.</p> : null}
     </Section>
+    <GroundPhaseHeat store={store} ms={ms} fmt={fmtName} fx={fx} />
+    </>
   );
 }
 
@@ -292,7 +296,7 @@ function GroundFilterBar({ fx, fmt, gender, onFmt, onGender }: {
   );
 }
 
-type FromFx = { a: string; b: string; series?: string; start?: string; status?: string; gender?: string; fmt?: string };
+type FromFx = { a: string; b: string; a_ix?: number; b_ix?: number; series?: string; start?: string; status?: string; gender?: string; fmt?: string };
 
 /** Compact tour row back to the match: crests, series, dates here, status mark (MatchStatus language). */
 function TourChip({ from, fixtureId, atGround, now }: { from: FromFx; fixtureId: string; atGround: any[]; now: number }) {
@@ -584,7 +588,7 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
       ) : null}
 
       {/* Fancy rhythm: stats → Markets → collapsed Matches (not a long dump before prices). */}
-      {primary >= 0 ? <GroundStats store={store} venueIndexes={venueIndices} fmt={activeFmt} gender={gender} /> : null}
+      {primary >= 0 ? <GroundStats store={store} venueIndexes={venueIndices} fmt={activeFmt} gender={gender} fx={from} /> : null}
       {primary >= 0 ? <GroundMarkets store={store} venueIndexes={venueIndices} fmt={activeFmt} gender={gender} /> : null}
       <GroundMatches
         key={`${activeFmt}|${gender}`}

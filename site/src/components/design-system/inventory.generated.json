@@ -325,7 +325,8 @@
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/page-atmosphere.tsx",
       "mobile/src/ui/tab-fade.tsx",
-      "mobile/src/ui/window-pills.tsx"
+      "mobile/src/ui/window-pills.tsx",
+      "mobile/src/ui/phase-heat.tsx"
     ]
   },
   {
@@ -837,7 +838,8 @@
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/bleed.tsx",
-      "mobile/src/ui/tab-fade.tsx"
+      "mobile/src/ui/tab-fade.tsx",
+      "mobile/src/ui/phase-heat.tsx"
     ]
   },
   {
@@ -861,6 +863,18 @@
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/round-button.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/heat-grid.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "HeatGrid"
+    ],
+    "dependencies": [
+      "mobile/src/ui/bleed.tsx",
+      "mobile/src/ui/text.tsx"
     ]
   },
   {
@@ -1313,6 +1327,20 @@
     ]
   },
   {
+    "path": "mobile/src/ui/phase-heat.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "GroundPhaseHeat",
+      "PlayerPhaseHeat",
+      "TeamPhaseHeat"
+    ],
+    "dependencies": [
+      "mobile/src/ui/heat-grid.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/player-avatar.tsx",
     "platform": "native",
     "route": false,
@@ -1534,7 +1562,8 @@
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/press.tsx",
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/phase-heat.tsx"
     ]
   },
   {
@@ -2048,7 +2077,8 @@
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/animated-number.tsx",
       "site/src/components/app/mini-bars.tsx",
-      "site/src/components/app/ground-filters.tsx"
+      "site/src/components/app/ground-filters.tsx",
+      "site/src/components/app/phase-heat.tsx"
     ]
   },
   {
@@ -2112,6 +2142,17 @@
     "dependencies": [
       "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/chip.tsx"
+    ]
+  },
+  {
+    "path": "site/src/components/app/heat-grid.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "HeatGrid"
+    ],
+    "dependencies": [
+      "site/src/components/app/page.tsx"
     ]
   },
   {
@@ -2522,6 +2563,20 @@
     ]
   },
   {
+    "path": "site/src/components/app/phase-heat.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "GroundPhaseHeat",
+      "PlayerPhaseHeat",
+      "TeamPhaseHeat"
+    ],
+    "dependencies": [
+      "site/src/components/app/heat-grid.tsx",
+      "site/src/components/app/page.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/pill-group.tsx",
     "platform": "web",
     "route": false,
@@ -2734,7 +2789,8 @@
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/badges.tsx",
-      "site/src/components/app/player-name.tsx"
+      "site/src/components/app/player-name.tsx",
+      "site/src/components/app/phase-heat.tsx"
     ]
   },
   {
@@ -3386,6 +3442,7 @@
       "site/src/components/app/status-label.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/heat-grid.tsx",
       "site/src/components/ui/switch.tsx",
       "site/src/components/ui/tabs.tsx",
       "site/src/components/app/page.tsx",
@@ -3582,6 +3639,7 @@
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/line-stepper.tsx",
       "site/src/components/app/viz.tsx",
+      "site/src/components/app/phase-heat.tsx",
       "site/src/components/app/tick.tsx",
       "site/src/components/ui/popover.tsx",
       "site/src/components/app/chip.tsx"

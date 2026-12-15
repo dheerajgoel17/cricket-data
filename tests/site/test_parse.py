@@ -207,6 +207,20 @@ def test_over_tape_is_cumulative_runs_after_each_completed_over():
     assert i0["ov"] == [6, 30] and i0["runs"] == 6 + 24 + 3 and i0["ho"] == 24
 
 
+def test_t20_batter_phases_are_hand_computed_and_a_test_has_none():
+    """6 PP overs of ones (36), then over 7 of fours (24). Death never starts → zeros, shown as no sample."""
+    pp = [D("A1", "A2", "B1", 1) for _ in range(36)]
+    mid = [D("A1", "A2", "B1", 4) for _ in range(6)]
+    inn = {"team": "X", "overs": to_overs(pp + mid, ["B1"])}
+    other = {"team": "Y", "overs": to_overs([D("C1", "C2", "A1") for _ in range(6)], ["A1"])}
+    m = parse_match("ph", doc("2024-01-01", ("X", "Y"), [inn, other]))
+    a1 = m["innings"][0]["bat"][pid("A1")]
+    assert a1["ph"] == [[36, 36, 0, 0], [24, 6, 6, 0], [0, 0, 0, 0]]
+    assert m["innings"][0]["ov"][-1] == 60
+    test_m = parse_match("ph-t", doc("2024-01-01", ("X", "Y"), [inn, other], mtype="Test"))
+    assert test_m["innings"][0]["bat"][pid("A1")]["ph"] is None
+
+
 def test_progression_is_runs_after_10_20_30_50_75_100_150_balls_faced_and_none_before_he_got_there():
     """A1: 4, 4, 6 then twenty singles (23 balls; two wides do not count as balls faced): 21 after 10, 31 after 20, never faced 30. A4 faces the 94 dot-ball padding: 0 at 10 to 75, never 100."""
     st = {"A1": dict(runs=34, f4=2, f6=1, out=True, wides=2), "A2": dict(runs=3, out=True), "A3": dict(runs=0, out=False), "A4": dict(runs=0, out=False)}

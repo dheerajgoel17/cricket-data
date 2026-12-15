@@ -31,3 +31,31 @@ export function rateClass(p: number | null): string {
   const s = rateStep(p);
   return s == null ? "bg-muted text-muted-foreground" : heatClass(s);
 }
+
+/** Map a grid of numbers onto 0–1 by min–max. Equal values sit at 0.5. Null stays null. */
+export function relativeHeat(values: (number | null | undefined)[]): (number | null)[] {
+  const nums = values.filter((v): v is number => v != null && Number.isFinite(v));
+  if (!nums.length) return values.map((v) => (v == null || !Number.isFinite(v as number) ? null : 0.5));
+  const lo = Math.min(...nums), hi = Math.max(...nums);
+  if (hi === lo) return values.map((v) => (v == null || !Number.isFinite(v) ? null : 0.5));
+  return values.map((v) => (v == null || !Number.isFinite(v) ? null : (v - lo) / (hi - lo)));
+}
+
+export function heatText(v: number | null | undefined): string {
+  if (v == null || !Number.isFinite(v)) return "–";
+  const r = Math.round(v * 10) / 10;
+  return Number.isInteger(r) ? String(r) : r.toFixed(1);
+}
+
+export type HeatCell = { text: string; p: number | null };
+export type HeatRow = { label: string; cells: HeatCell[] };
+
+/** One colour scale across the whole grid, then `{text, p}` cells for HeatGrid. */
+export function heatGridRows(rows: { label: string; values: (number | null)[] }[]): HeatRow[] {
+  const ps = relativeHeat(rows.flatMap((r) => r.values));
+  let k = 0;
+  return rows.map((r) => ({
+    label: r.label,
+    cells: r.values.map((v) => ({ text: heatText(v), p: ps[k++] })),
+  }));
+}
