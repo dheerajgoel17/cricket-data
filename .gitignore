@@ -32,3 +32,6 @@ relay/.env.local
 
 # Runner-local tips poll cache (data zip, model breaker): never committed
 .tipscache/
+
+# Encrypted tips evidence bundles downloaded from the Tips poll artifact (gh run download): private, never committed
+state/tips-evidence/
