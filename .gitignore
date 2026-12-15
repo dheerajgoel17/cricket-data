@@ -21,6 +21,8 @@ value_bets/logs/
 
 # generated site data (built by cricket_site.build)
 site/public/data
+# bare path too: a trailing-slash rule misses a symlink, which #685 accidentally committed
+site/node_modules
 site/node_modules/
 .vercel
 # local Wrangler cache (holds the account id and name)
