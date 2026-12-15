@@ -47,6 +47,25 @@ test("the live feed returns one cash-out outcome and preserves the add-on entry"
   }
 });
 
+test("a reviewed trade adds settled linked legs to the parent net and hides leg cards", async () => {
+  const parent = { id: "tg:match_adda_plays:11", tipster_key: "match_adda_plays", tipster_name: "Match Adda | Plays",
+    kind: "fancy", market: "match_winner", team: "Example A", side: "over", line: 0.5, match_key: "Example A vs Example B",
+    status: "won", result_value: 1, pnl_u: 1.2, settled_at: "2026-12-01T06:00:00Z", posted_at: "2026-12-01T05:00:00Z", text: "", odds: 2.2 };
+  const leg = { id: "tg:match_adda_plays:11:leg-1", parent_id: parent.id, tipster_key: parent.tipster_key,
+    kind: "fancy", market: "match_winner", team: "Example B", side: "over", line: 0.5, match_key: parent.match_key,
+    status: "lost", result_value: 0, pnl_u: -0.5, settled_at: parent.settled_at, posted_at: "2026-12-01T05:20:00Z",
+    text: "", trade_leg: { type: "loss_cut", evidence: ["screenshot"] }, odds: 1.85 };
+  const original = global.fetch;
+  global.fetch = async (url) => ({ ok: true, json: async () => url.includes("limit=2000") ? [parent, leg] : url.includes("parent_id=not.is.null") ? [leg] : [parent] });
+  try {
+    const feed = await loadTips({}, { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(feed.tips.map((t) => [t.id, t.status, t.pnl_u]), [[parent.id, "won", 0.7]]);
+    assert.equal(feed.tipsters[0].pnl_u, 0.7);
+  } finally {
+    global.fetch = original;
+  }
+});
+
 test("from / to keep the feed and the records to one window and `first` is the earliest post", async () => {
   const tip = { kind: "fancy", side: "over", line: 175.5, tipster_key: "a", text: "Team A over 175.5" };
   const items = [

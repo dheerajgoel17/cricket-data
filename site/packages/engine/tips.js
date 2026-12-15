@@ -159,6 +159,12 @@ export function normalizeIngestTip(body, parsed) {
   const units = Number.isFinite(unitsRaw) && unitsRaw > 0 ? Math.round(unitsRaw * 10000) / 10000 : 1;
   const status = legs || (kind && side && line != null) ? "open" : "unparseable";
   const parent_id = body?.parent_id ? String(body.parent_id).slice(0, 200) : null;
+  const rawTradeLeg = body?.trade_leg;
+  const tradeLeg = rawTradeLeg && typeof rawTradeLeg === "object" &&
+    ["loss_cut", "bookset", "exit"].includes(rawTradeLeg.type) &&
+    Array.isArray(rawTradeLeg.evidence) && rawTradeLeg.evidence.length &&
+    rawTradeLeg.evidence.every((tag) => ["caption", "screenshot", "sheet", "scorecard"].includes(tag))
+    ? { type: rawTradeLeg.type, evidence: [...new Set(rawTradeLeg.evidence)].slice(0, 4) } : null;
   return {
     tip: {
       id,
@@ -192,6 +198,7 @@ export function normalizeIngestTip(body, parsed) {
       units,
       liability_u: action === "lay" ? units : null,
       parent_id,
+      ...(tradeLeg ? { trade_leg: tradeLeg } : {}),
       status,
     },
   };

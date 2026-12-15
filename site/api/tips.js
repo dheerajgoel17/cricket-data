@@ -31,22 +31,33 @@ function isoOrNull(v) {
 }
 
 function isTip(row) {
+  const reviewedPrivate = row?.tipster_key === "match_adda_plays" && row?.text === "";
   if (row?.kind === "parlay") return row.status !== "unparseable";
   const season = /^ipl_auction_(20\d{2})_winning_bid$/.exec(String(row?.market || ""))?.[1];
   if (season) return row.kind === "fancy" && row.match_key === `IPL ${season} Player Auction` &&
     row.player_name && ["over", "under"].includes(row.side) && Number.isSafeInteger(row.line) &&
     row.line > 0 && row.status !== "unparseable";
   return ["prop", "fancy"].includes(row?.kind) && ["over", "under"].includes(row.side)
-    && Number.isFinite(row.line) && row.status !== "unparseable" && classifyTipIntent(row.text, row) === "tip";
+    && Number.isFinite(row.line) && row.status !== "unparseable" && (reviewedPrivate || classifyTipIntent(row.text, row) === "tip");
 }
 
 function cashoutPositions(tips) {
   // A structured add-on links to an earlier entry. The same recorded close identifies one cash-out.
-  const closed = tips.filter((t) => CASHOUT_STATUSES.includes(t.status) && t.result_value === null &&
-    t.settled_at && t.match_key && Number.isFinite(t.pnl_u));
+  const tradeParents = new Set(tips.filter((t) => t.trade_leg && t.parent_id).map((t) => t.parent_id));
+  const closed = tips.filter((t) => CASHOUT_STATUSES.includes(t.status) && t.settled_at && t.match_key && Number.isFinite(t.pnl_u) &&
+    (t.result_value === null || t.trade_leg || tradeParents.has(t.id)));
   const byId = new Map(closed.map((t) => [t.id, t]));
   const changes = new Map();
   for (const entry of closed) {
+    if (entry.parent_id || !entry.id) continue;
+    const legs = closed.filter((leg) => leg.parent_id === entry.id && leg.trade_leg && Number.isFinite(leg.pnl_u));
+    if (!legs.length) continue;
+    const pnl = Math.round((entry.pnl_u + legs.reduce((sum, leg) => sum + leg.pnl_u, 0)) * 10000) / 10000;
+    changes.set(entry.id, { status: pnl > 0 ? "won" : pnl < 0 ? "lost" : "push", pnl_u: pnl });
+    for (const leg of legs) changes.set(leg.id, { status: "position_entry", pnl_u: null });
+  }
+  for (const entry of closed) {
+    if (entry.trade_leg) continue;
     const parent = byId.get(entry.parent_id);
     if (!parent || parent.id === entry.id || parent.parent_id || parent.tipster_key !== entry.tipster_key ||
         parent.settled_at !== entry.settled_at || parent.match_key !== entry.match_key ||
@@ -65,7 +76,7 @@ export async function loadTips(query = {}, client = db()) {
   const limit = clampLimit(query.limit);
   const from = isoOrNull(query.from), to = isoOrNull(query.to);
   const inWindow = (t) => { const at = Date.parse(t.posted_at); return !Number.isFinite(at) || ((!from || at >= Date.parse(from)) && (!to || at < Date.parse(to))); };
-  const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc,id", "kind=in.(prop,fancy,parlay)"];
+  const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc,id", "kind=in.(prop,fancy,parlay)", "parent_id=is.null"];
   if (query.tipster) qs.push(`tipster_key=eq.${encodeURIComponent(String(query.tipster))}`);
   const status = String(query.status || "");
   const statusFilter = [...CASHOUT_STATUSES, "position_entry"].includes(status)
@@ -78,7 +89,7 @@ export async function loadTips(query = {}, client = db()) {
   const headers = { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA };
   const read = (path) => fetch(`${client.base}/rest/v1/${path}`, { headers, signal: AbortSignal.timeout(FETCH_MS) });
   // The wider record window covers linked entries even when only one fits on the feed page.
-  const aggQs = "select=id,parent_id,posted_at,source,start_utc,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
+  const aggQs = "select=id,parent_id,trade_leg,posted_at,source,start_utc,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
   const [ar, faces, ur] = await Promise.all([read(`tips?${aggQs}`), read("tipsters?select=tipster_key,avatar,sources"),
     read("tips?select=*,tipsters(avatar)&parent_id=not.is.null&order=posted_at.desc&limit=300")]);
   const settled = ar.ok ? await ar.json() : [];

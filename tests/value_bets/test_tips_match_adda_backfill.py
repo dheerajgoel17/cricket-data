@@ -33,3 +33,42 @@ def test_rejects_duplicate_post_or_duplicate_selection():
     for dup in (deepcopy(ROW), {**ROW, "post": 44, "match_a": "Example B", "match_b": "Example A"}):
         with pytest.raises(ValueError, match="entry 2 failed validation"):
             normalize([ROW, dup])
+
+
+def test_normalizes_linked_trade_legs_without_public_source_text():
+    row = {
+        **ROW,
+        "legs": [
+            {"type": "loss_cut", "posted_at": "2026-12-01T05:20:00Z", "team": "Example B",
+             "action": "back", "odds": 1.85, "units": 0.5, "evidence": ["caption", "screenshot"]},
+            {"type": "bookset", "posted_at": "2026-12-01T05:30:00Z", "team": "Example A",
+             "action": "lay", "odds": 1.72, "units": 0.25, "evidence": ["screenshot"]},
+        ],
+        "sheet_pnl_u": 0.0,
+    }
+    tips = normalize([row])
+    assert [tip["id"] for tip in tips] == [
+        "tg:match_adda_plays:11",
+        "tg:match_adda_plays:11:leg-1",
+        "tg:match_adda_plays:11:leg-2",
+    ]
+    assert tips[1]["parent_id"] == tips[2]["parent_id"] == tips[0]["id"]
+    assert tips[1]["trade_leg"] == {"type": "loss_cut", "evidence": ["caption", "screenshot"]}
+    assert tips[2]["pick"]["action"] == "lay"
+    assert all(tip["text"] == tip["url"] == "" for tip in tips)
+
+
+def test_rejects_unpriced_or_unproven_trade_leg():
+    leg = {"type": "exit", "posted_at": "2026-12-01T05:20:00Z", "team": "Example A",
+           "action": "lay", "odds": 1.72, "units": 0.25, "evidence": ["screenshot"]}
+    for change in ({"units": None}, {"team": "Other"}, {"evidence": []}):
+        bad = {**ROW, "post": 12, "legs": [{**leg, **change}]}
+        with pytest.raises(ValueError, match="entry 2 failed validation"):
+            normalize([ROW, bad])
+
+
+def test_accepts_team_sixes_and_session_overs():
+    sixes = {**ROW, "post": 95, "market": "team_total_sixes", "team": "Example A", "line": 8.5, "odds": 1.9}
+    session = {**ROW, "post": 46, "market": "overs_10", "team": "Example B", "line": 42.5, "inn": 0}
+    tips = normalize([sixes, session])
+    assert [tip["pick"]["market"] for tip in tips] == ["team_total_sixes", "overs_10"]
