@@ -2,7 +2,7 @@
 // Authorization: Bearer <TIPS_INGEST_TOKEN>. Off (503) until the token is set. Service role writes to tipsters + tips.
 // Batches tipster + tip upserts (one request each) so Cloudflare Worker subrequest limits are not blown on backfills.
 import { timingSafeEqual } from "node:crypto";
-import { cashoutOdds, exitSelection, extractOdds, isExitAdvice, isPositionUpdate, isUnpricedExit, lossRemoval, parseTipText, profitShift } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, exitSelection, extractOdds, isExitAdvice, isPositionUpdate, isUnpricedExit, lossRemoval, parseTipText, profitShift, tipMarketText } from "@cricket/engine/tips-parse.js";
 import { normalizeIngestTip } from "@cricket/engine/tips.js";
 
 const UA = "cricket-props-hub-tips-ingest/0.1 (server)";
@@ -249,7 +249,7 @@ async function openShift(db, update) {
 function one(raw) {
   const text = String(raw?.text || "");
   const canonical = raw?.tipster_key === "tc_edge" ? text.replace(
-    /\b(total\s+)boundaries\s+overs?(\s+(?:not|no)\s+\d+(?:\.\d+)?\b)/gi, "$1no-boundary overs$2") : text;
+    /\b(total\s+)boundaries\s+overs?(\s+(?:not|no)\s+\d+(?:\.\d+)?\b)/gi, "$1no-boundary overs$2") : tipMarketText(text, raw?.tipster_key);
   const parsed = raw?.pick || parseTipText(canonical);
   return normalizeIngestTip(raw, parsed);
 }

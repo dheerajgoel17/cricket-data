@@ -542,3 +542,18 @@ def test_public_channel_with_an_empty_preview_page_and_no_session_reports_the_fa
     rows, _ = tips_poll.collect([{"tipster_key": "example", "tg_channel": "example"}], {}, avatars=False, telegram_only=True, diagnostics=diagnostics)
     assert rows == []
     assert diagnostics["telegram:example"]["status"] == "no_posts_on_page"
+
+
+def test_boss_terse_melbourne_runline_retains_verified_rate_and_scope():
+    from value_bets.tips_parse import parse_tip_text, tip_market_text
+
+    cases = [
+        ("Melbourne over 147", "the_boss", 146.5, 2.0),
+        ("Melbourne Renegades over 147 @ 1.91", "the_boss", 146.5, 1.91),
+        ("Melbourne over 147 backed with 0.5 points", "the_boss", 146.5, 2.0),
+        ("Melbourne over 147.5", "the_boss", 147.5, 1.85),
+        ("Melbourne over 147", "another", 147.0, 1.85),
+    ]
+    for text, key, line, odds in cases:
+        pick = parse_tip_text(tip_market_text(text, key))
+        assert (pick["market"], pick["line"], pick["odds"]) == ("team_total_runs", line, odds)
