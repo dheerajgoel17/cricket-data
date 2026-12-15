@@ -56,3 +56,57 @@ def test_without_a_key_or_a_board_the_reader_keeps_the_default(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     monkeypatch.setattr(tips_ocr, "vision_prices", lambda data, line, **kw: {"over": 2.05, "under": 1.72})
     assert tips_ocr.board_odds("https://example.invalid/b.jpg", 34.5) == {"over": 2.05, "under": 1.72}
+
+
+def test_caption_needs_photo_when_odds_or_innings_are_missing():
+    from value_bets import tips_ocr, tips_parse
+
+    sixes = tips_parse.parse_tip_text("England vs Australia 1U - Over 8.5 Sixes")
+    assert tips_ocr.caption_needs_photo_read(sixes, "England vs Australia 1U - Over 8.5 Sixes")
+    priced = tips_parse.parse_tip_text("Total fours under 46.5 @ 1.91")
+    assert not tips_ocr.caption_needs_photo_read(priced, "Total fours under 46.5 @ 1.91")
+    runline = tips_parse.parse_tip_text("Lambi 323 Not 1.5 units\nINDvsUAE")
+    assert runline and runline.get("market") == "runline"
+    assert tips_ocr.caption_needs_photo_read(runline, "Lambi 323 Not 1.5 units\nINDvsUAE")
+
+
+def test_fours_caption_vs_boundaries_board_is_a_conflict_not_a_merge():
+    from value_bets import tips_ocr, tips_parse
+
+    caption = "New Zealand vs India 1u - Total Match Fours 63 YES"
+    ocr = "Total Match Boundaries Adv 60 63"
+    assert tips_ocr.caption_image_market_conflict(caption, ocr)
+    pick = tips_parse.parse_tip_text(caption)
+    assert tips_ocr.enrich_caption_from_photo(caption, pick, ocr) == caption
+
+
+def test_screenshot_fills_first_innings_sixes_and_board_odds(monkeypatch):
+    from value_bets import tips_ocr, tips_parse
+
+    caption = "England vs Australia 1U - Over 8.5 Sixes"
+    ocr = "Ist innings - Australia total sixes Over 8.5 Under 8.5"
+    pick = tips_parse.parse_tip_text(caption)
+    monkeypatch.setattr(tips_ocr, "board_odds_from_bytes", lambda data, line=None: {"over": 1.90, "under": 1.80})
+    text = tips_ocr.enrich_caption_from_photo(caption, pick, ocr, image_bytes=b"img")
+    after = tips_parse.parse_tip_text(text)
+    assert (after.get("market"), after.get("team"), after.get("inn"), after.get("side"), after.get("line"), after.get("odds")) == (
+        "team_total_sixes", "Australia", 1, "over", 8.5, 1.9,
+    )
+
+
+def test_enrichment_never_takes_back_column_for_a_lay(monkeypatch):
+    from value_bets import tips_ocr, tips_parse
+
+    caption = "Laying Dubai 1.75 with 5 points"
+    pick = tips_parse.parse_tip_text(caption)
+    monkeypatch.setattr(tips_ocr, "board_odds_from_bytes", lambda data, line=None: {"over": 2.25, "under": 1.65})
+    assert "2.25" not in tips_ocr.enrich_caption_from_photo(caption, pick, "Over Under 2.25 1.65", image_bytes=b"img")
+
+
+def test_match_adda_pipe_and_win_dash_odds_are_explicit():
+    from value_bets.tips_parse import _extract_odds, parse_tip_text
+
+    assert _extract_odds("Srilanka W over 207 | 2.00") == 2.0
+    assert _extract_odds("Sydney Sixers win - 1.86") == 1.86
+    pick = parse_tip_text("Australia W vs Srilanka W 1u – Srilanka W over 207 | 2.00")
+    assert pick and pick.get("odds") == 2.0

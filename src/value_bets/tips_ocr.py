@@ -61,19 +61,124 @@ def quoted_post(ocr: str, caption: str = "", own: tuple[str, ...] | list[str] = 
     return False
 
 
+def normalize_ocr_innings(ocr: str) -> str:
+    """Repair common OCR spellings of 1st / 2nd innings so the existing market readers can match."""
+    text = ocr or ""
+    text = re.sub(r"\bIst\b", "1st", text, flags=re.I)
+    text = re.sub(r"\bIInd\b|\b2ndd\b", "2nd", text, flags=re.I)
+    return text
+
+
+def caption_needs_photo_read(pick: dict | None, caption: str) -> bool:
+    """True when a caption already parses as a tip but still leaves fields the attached board may fill.
+
+    Missing explicit odds, runline innings scope, or a bare sixes/fours prop (often a team innings board)
+    trigger a targeted OCR pass. Does not OCR every caption-only tip.
+    """
+    if not pick or pick.get("intent") != "tip":
+        return False
+    from . import tips_parse
+
+    if pick.get("market") == "runline":
+        return True
+    if tips_parse._extract_odds(caption or "") is None:
+        return True
+    if pick.get("kind") == "prop" and pick.get("stat") in ("sixes", "fours") and not pick.get("team"):
+        return True
+    return False
+
+
+def caption_image_market_conflict(caption: str, ocr: str) -> bool:
+    """Caption and board name different match markets for the same line (e.g. fours vs boundaries)."""
+    cap, shot = (caption or "").lower(), (ocr or "").lower()
+    if not cap or not shot:
+        return False
+    pairs = (("fours", "boundaries"), ("boundaries", "fours"), ("sixes", "boundaries"), ("boundaries", "sixes"))
+    return any(a in cap and b in shot and a not in shot for a, b in pairs)
+
+
+_TEAM_STAT_SHOT = re.compile(
+    r"\b(?:(?P<inn>first|second|1st|2nd)\s+)?innings\s*[-–—:]\s*"
+    r"(?P<team>[A-Za-z][A-Za-z0-9 .'-]{0,35}?)\s+total\s+(?P<stat>fours?|sixes?)"
+    r"\s+(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b",
+    re.I,
+)
+
+
+def team_stat_context(text: str, ocr: str, line: float) -> str:
+    """Append the unique first/second-innings team fours/sixes board line for the tipped threshold."""
+    ocr = normalize_ocr_innings(ocr)
+    if not re.search(rf"(?<![\d.]){re.escape(f'{float(line):g}')}(?![\d.])", ocr):
+        return text
+    hits = [m for m in _TEAM_STAT_SHOT.finditer(ocr) if abs(float(m["line"]) - float(line)) < 0.01]
+    if len(hits) != 1:
+        return text
+    m = hits[0]
+    inn = (m["inn"] or "first").lower()
+    inn = {"1st": "first", "2nd": "second"}.get(inn, inn)
+    return (
+        f"{text.rstrip()}\n{inn} innings - {m['team'].strip()} total {m['stat'].lower()} "
+        f"{m['side'].lower()} {float(m['line']):g}"
+    )
+
+
 def market_context(text: str, ocr: str, line: float) -> str:
     """Append a unique screenshot market heading only when its line is visible."""
+    ocr = normalize_ocr_innings(ocr)
     if not re.search(rf"(?<![\d.]){re.escape(f'{line:g}')}(?![\d.])", ocr):
         return text
     labels = {(scope.lower(), team.strip()) for scope, team in re.findall(
-        r"\b(first|second)\s+innings\s*[-–—:]\s*([A-Za-z][A-Za-z .'-]{0,45}?)\s+total\b", ocr, re.I
+        r"\b(first|second|1st|2nd)\s+innings\s*[-–—:]\s*([A-Za-z][A-Za-z .'-]{0,45}?)\s+total\b", ocr, re.I
     )}
+    labels = {("first" if s in ("1st", "first") else "second" if s in ("2nd", "second") else s, t) for s, t in labels}
     if len(labels) != 1:
         return text
     scope, team = labels.pop()
     if not team:
         return text
     return f"{text.rstrip()}\nImage market: {scope} innings - {team} total"
+
+
+def board_odds_from_bytes(data: bytes, line: float | None = None) -> dict[str, float]:
+    """Over/Under (or Yes/No) prices from a downloaded board image; same rules as ``board_odds``."""
+    if not data:
+        return {}
+    if line is not None and (prices := vision_prices(data, line)):
+        return prices
+    return located_prices(ocr_words(data))
+
+
+def enrich_caption_from_photo(
+    caption: str,
+    pick: dict | None,
+    ocr: str,
+    *,
+    image_bytes: bytes = b"",
+) -> str:
+    """Fill missing caption fields from the tipster's own board without overriding a clear conflict."""
+    from . import tips_parse
+
+    ocr = normalize_ocr_innings(ocr)
+    if not ocr or not pick or pick.get("intent") != "tip":
+        return caption
+    if caption_image_market_conflict(caption, ocr):
+        return caption
+    text = caption
+    line = pick.get("line")
+    if line is not None and pick.get("market") == "runline":
+        text = market_context(text, ocr, float(line))
+    if line is not None and (
+        pick.get("kind") == "prop" and pick.get("stat") in ("sixes", "fours")
+        or pick.get("market") in ("team_total_sixes", "team_total_fours")
+    ):
+        text = team_stat_context(text, ocr, float(line))
+    if tips_parse._extract_odds(caption) is None and image_bytes and line is not None and pick.get("side") in ("over", "under"):
+        if pick.get("action") == "lay":
+            return text  # never take the Back column for a lay
+        prices = board_odds_from_bytes(image_bytes, float(line))
+        if pick["side"] in prices:
+            text = f"{text.rstrip()} @ {prices[pick['side']]:g}"
+    return text
 
 
 def _public_photo(url: str) -> bytes:
