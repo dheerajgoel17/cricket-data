@@ -3,8 +3,6 @@
 Rules baked in here (see docs/SITE.md):
 * balls faced exclude wides; a boundary four excludes `non_boundary` runs; sixes are batter runs == 6
 * bowler wickets exclude run outs, retired and obstructing the field; "retired hurt" is never a wicket
-* bowler `kd` is six counts in KINDS 1–6 order (bowled, caught, c&b, lbw, stumped, hit wicket)
-* `fow` / `fowb` are the innings score and legal balls at each recorded wicket (parallel; worm markers)
 * runs conceded = batter runs + wides + no-balls + penalty runs (byes / leg byes excluded), as in data/players
 * penalty runs count in team totals, over totals and partnerships
 * batting position = order in which a batter first appears at the crease (striker or non-striker)
@@ -20,12 +18,14 @@ FORMAT_NAMES = ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"]
 MULTI_DAY_FMTS = (2, FC)
 INN_LEN = {0: 20, 1: 50, HUNDRED: 20, T10: 10, O60: 60}  # scheduled overs; Test (2) and FC use the result/overs rule instead
 BOWLER_WICKETS = {"bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket"}
-# counts packed on a bowling spell (`kd`): one slot per BOWLER_WICKETS kind, same order as KINDS[1:7]
-BOWL_KIND_ORDER = ("bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket")
 NOT_A_WICKET = {"retired hurt", "retired not out"}
 KINDS = ["", "bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket", "run out",
          "retired out", "obstructing the field", "other", "retired hurt"]
 KIND_CODE = {k: i for i, k in enumerate(KINDS)}
+# DRS / umpire review decisions on a delivery (`info` review block). Unknown strings are dropped.
+REVIEW_DECISIONS = ("struck down", "upheld", "technical failure")
+REVIEW_CODE = {k: i for i, k in enumerate(REVIEW_DECISIONS)}
+OFFICIAL_KEYS = ("umpires", "tv_umpires", "reserve_umpires", "match_referees")
 # innings array layout (all ints, then the top-scorer player indices). `ov` (cumulative runs at the end of each
 # completed over) is a parallel column on matches.json, not packed here: it is variable-length.
 INN_FIELDS = ["team", "runs", "wkts", "balls", "f4", "f6", "n30", "n50", "n100", "n10", "nsd", "nduck",
@@ -33,6 +33,19 @@ INN_FIELDS = ["team", "runs", "wkts", "balls", "f4", "f6", "n30", "n50", "n100",
 PROG_BALLS = (10, 20, 30, 50, 75, 100, 150)  # a batter's runs after this many balls faced (`pr`): the data behind "30 off 20, how often does he reach 50" (a Test innings runs on to 150 and beyond)
 INN_STATS = tuple(INN_FIELDS[1:])  # everything after team; compact rows insert opp between team and these
 OVERS_QUAL = 0.8  # T20/ODI summary markets: void unless 80% of the scheduled overs were bowled in BOTH innings
+
+
+def _official_ids(officials: dict | None, people: dict, key: str) -> list[str]:
+    """Registry ids for one officials list; unknown names are dropped."""
+    if not isinstance(officials, dict):
+        return []
+    out, seen = [], set()
+    for nm in officials.get(key) or []:
+        pid = people.get(nm) or ""
+        if pid and pid not in seen:
+            seen.add(pid)
+            out.append(pid)
+    return out
 
 
 def squad_quality(sizes: list[int], lo: int = 9, hi: int = 13) -> int:
@@ -108,7 +121,11 @@ def parse_match(mid: str, doc: dict) -> dict | None:
         "days": len(dates), "dls": dls, "full": int(bool(docs_innings)), "toss_winner": toss.get("winner", ""), "toss_decision": toss.get("decision", ""),
         "pom": list(info.get("player_of_match") or []),
     }
-    innings, bat, bowl, fld, parts = [], [], [], [], []
+    officials = info.get("officials") or {}
+    for key in OFFICIAL_KEYS:
+        m[key] = _official_ids(officials, people, key)
+    innings, bat, bowl, fld, parts, reviews = [], [], [], [], [], []
+    wides = noballs = balls = lbw = bwk = 0
     k = 0
     for inn in doc.get("innings", []):
         if inn.get("super_over"):
@@ -121,6 +138,12 @@ def parse_match(mid: str, doc: dict) -> dict | None:
         r = _parse_innings(inn, people, bpo)
         r["team"], r["opp"], r["no"] = team, opp, k
         innings.append(r)
+        wides += r["wides"]
+        noballs += r["noballs"]
+        balls += r["balls"]
+        lbw += r["lbw"]
+        bwk += r["bwk"]
+        reviews.extend(r["reviews"])
         for p, b in r["bat"].items():
             bat.append({"pid": p, "inn": k, "team": team, "opp": opp, **b})
         for p, b in r["bowl"].items():
@@ -131,6 +154,8 @@ def parse_match(mid: str, doc: dict) -> dict | None:
             parts.append({"inn": k, **pt})
     m["innings"] = innings
     m["bat"], m["bowl"], m["fld"], m["parts"] = bat, bowl, fld, parts
+    m["reviews"] = reviews
+    m["wides"], m["noballs"], m["balls"], m["lbw"], m["bwk"] = wides, noballs, balls, lbw, bwk
     # the named playing XI (registry ids): in the XI but never batting / bowling means player bets on that stat are void
     m["xi"] = [people[n] for names in (info.get("players") or {}).values() for n in names if people.get(n)]
     m["xq"] = squad_quality([len(v) for v in (info.get("players") or {}).values()])
@@ -146,11 +171,12 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
     F: dict[str, dict] = {}  # fielding credits: catches (a caught-and-bowled is the bowler's) and stumpings
     order: list[str] = []
     parts: list[dict] = []
+    reviews: list[dict] = []
     runs = wkts = legal = extras = runouts = 0
+    wides = noballs = lbw = bwk = 0
     ho = 0
     ov: list[int] = []  # cumulative runs at the end of each completed over (session / first-over markets)
-    fow: list[int] = []  # innings score (runs) at each recorded wicket
-    fowb: list[int] = []  # legal balls bowled when that wicket fell (exact worm / FOW markers)
+    fow: list[int] = []
     seg = None
     seg_k = 0
     for over in inn.get("overs", []):
@@ -167,6 +193,10 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
             runs += tot
             orun += tot
             extras += sum(ex.values()) if ex else int(rr.get("extras") or 0)
+            if "wides" in ex:
+                wides += 1
+            if "noballs" in ex:
+                noballs += 1
             b = B[bt]
             b["r"] += rr["batter"]
             if "wides" not in ex:
@@ -177,13 +207,24 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                 b["f"] += 1
             if rr["batter"] == 6:
                 b["s"] += 1
-            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0, "kd": [0] * len(BOWL_KIND_ORDER)})
+            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0})
             w["rc"] += rr["batter"] + ex.get("wides", 0) + ex.get("noballs", 0) + ex.get("penalty", 0)
             leg = _is_legal(ex)
             if leg:
                 w["bb"] += 1
                 legal += 1
                 over_legal += 1
+            rev = dl.get("review")
+            if isinstance(rev, dict):
+                dec = REVIEW_CODE.get((rev.get("decision") or "").strip().lower())
+                uid = pid(rev.get("umpire") or "")
+                if dec is not None and uid:
+                    reviews.append({
+                        "umpire": uid, "decision": dec,
+                        "umpires_call": bool(rev["umpires_call"]) if "umpires_call" in rev else None,
+                        "batter": pid(rev.get("batter") or "") or "",
+                        "type": (rev.get("type") or "") or "",
+                    })
             # partnership segment
             pair = frozenset((bt, ns))
             if seg is not None and seg["pair"] != pair:  # pair changed without a wicket (retirement): close it
@@ -207,7 +248,6 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                     continue
                 wkts += 1
                 fow.append(runs)
-                fowb.append(legal)  # balls so far this innings (legal deliveries), including this ball when it was legal
                 if kind == "run out":
                     runouts += 1
                 if kind in ("caught", "caught and bowled", "stumped"):
@@ -219,7 +259,9 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                     B[out]["k"] = kind_code(kind)
                 if kind in BOWLER_WICKETS:
                     w["w"] += 1
-                    w["kd"][BOWL_KIND_ORDER.index(kind)] += 1
+                    bwk += 1
+                    if kind == "lbw":
+                        lbw += 1
                 if seg is not None and not ended:
                     parts.append(_close(seg, pid, out, kind_code(kind)))
                     seg = None
@@ -230,7 +272,8 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
     if seg is not None:
         parts.append(_close(seg, pid, None, 0))
     return {"bat": {pid(p): v for p, v in B.items() if pid(p)}, "bowl": {pid(p): v for p, v in W.items() if pid(p)}, "fld": {pid(p): v for p, v in F.items() if pid(p)},
-            "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow, "fowb": fowb,
+            "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow,
+            "wides": wides, "noballs": noballs, "lbw": lbw, "bwk": bwk, "reviews": reviews,
             "declared": bool(inn.get("declared")), "order": [pid(p) for p in order]}
 
 

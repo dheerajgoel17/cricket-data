@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — Umpire summary strip
+- **Path:** `site/src/pages/Umpire.tsx`, `site/src/pages/Simple.tsx` (`UmpiresPage`), `mobile/src/app/umpire/[id].tsx`, DesignSystem "Umpire summary strip", `packages/engine/umpires.js`
+- **Change:** New `/umpires` directory and `/umpire/:id` detail (format filter, StatTiles for LBW share / wides / noballs / matches, DRS table). Catalogue stage shows the summary strip plus the honest empty when a format has no reviews. App twin uses the same Metric + EmptyState jobs.
+- **Callers:** Umpire research pages; design-host data section.
+- **PR:** (this branch)
+
 ### 2026-12-15 — DismissalMix (player how-out)
 - **Path:** `site/src/components/app/viz.tsx`, `mobile/src/ui/charts.tsx`, `site/packages/engine/how-out.js`
 - **Change:** Shared how-out mix on the player page: donut when three or more slices, bars otherwise. Scraped `k=-1` is “not recorded”, never guessed. Bowler-credited kinds (`kd` on a spell) use the same viz. Catalogue stage added.

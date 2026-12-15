@@ -308,6 +308,7 @@ Full `App.tsx` route checklist:
 | `/leagues`, `/league/:id` | Aligned | Boards + markets |
 | `/props`, `/fancy` | Aligned | Screener lists |
 | `/player/:id` | Aligned | Bleed tables + EmptyState |
+| `/umpire/:id` · `/umpires` | Aligned | StatTile strip + honest DRS EmptyState (app `umpire/[id]`) |
 | `/teams`, `/team/:id` | Aligned | Directory bleed; detail uses EntityHero, section tabs (Squad / Markets / Top batter), format chips only when the team has more than one format, and the squad list |
 | `/venue/:id` | Aligned | Ground |
 | `/competitions` | Aligned | Shared directory search, result rows and EmptyState |

@@ -23,6 +23,7 @@ export const SKELETON_ROUTES: readonly SkeletonRoute[] = [
   { id: "fixture/fancy", page: "Fixture · Match Fancy", shape: "fancy", file: "components/app/match-fancy.tsx" },
   { id: "fixture/ground", page: "Fixture · Ground", shape: "ground", file: "components/app/fixture-ground.tsx" },
   { id: "player", page: "Player page", shape: "player", file: "pages/Player.tsx" },
+  { id: "umpire", page: "Umpire page", shape: "list", file: "pages/Umpire.tsx" },
   { id: "markets/team", page: "Team / ground markets", shape: "list", file: "pages/Markets.tsx" },
   { id: "scorecard", page: "Scorecard route", shape: "scorecard", file: "components/app/skeletons.tsx" },
   { id: "leagues", page: "Leagues · tournament stats", shape: "league", file: "components/app/tournament-stats.tsx" },
@@ -37,7 +38,7 @@ export function routeShape(pathname: string): RouteShape {
   if (p.startsWith("/player/")) return "player";
   if (p.startsWith("/fixture/")) return "match";
   if (/^\/venue\/[^/]+$/.test(p)) return "ground";
-  if (/^\/team\/[^/]+$/.test(p) || p === "/teams" || p === "/players" || p === "/pair" || p === "/odds" || p === "/glossary") return "list";
+  if (/^\/team\/[^/]+$/.test(p) || /^\/umpire\/[^/]+$/.test(p) || p === "/teams" || p === "/players" || p === "/umpires" || p === "/pair" || p === "/odds" || p === "/glossary") return "list";
   if (p === "/leagues" || p === "/competitions" || p.startsWith("/league/")) return "league";
   return "rows"; // props, fancy, tips, and anything else
 }
