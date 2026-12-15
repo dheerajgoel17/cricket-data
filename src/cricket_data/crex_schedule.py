@@ -88,11 +88,12 @@ def rows_from(items: list) -> list[dict]:
 
 
 def merge_rows(*groups: list) -> list[dict]:
-    """Union of home and schedule rows. Same match_id: prefer Live, then a row that still has a venue."""
+    """Union of home and schedule rows. Same match_id: prefer a finished copy with a result (one page can still hold the match as live after
+    it ended: 15 Dec 2026, a drawn four-day game stayed Live in our file), then Live, then a row that still has a venue."""
     out: dict[str, dict] = {}
 
     def rank(r: dict) -> tuple:
-        return (1 if r.get("status") == "Live" else 0, 1 if r.get("venue") else 0, 1 if r.get("result") else 0)
+        return (1 if r.get("result") else 0, 1 if r.get("status") == "Live" else 0, 1 if r.get("venue") else 0)
 
     for rows in groups:
         for r in rows or []:
