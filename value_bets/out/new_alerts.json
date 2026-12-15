@@ -1,4 +1,69 @@
 {
- "generated_at_ist": "2026-12-16 00:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-16 01:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-16",
+   "match": "Gulf Giants vs Abu Dhabi Knight Riders",
+   "start_utc": "2026-12-16T14:30:00Z",
+   "start_ist": "2026-12-16 20:00 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "G9182 batter_fours",
+   "team_scope": "",
+   "selection": "Ibrahim Zadran under 2.5",
+   "player_matched_as": "Ibrahim Zadran",
+   "player_id": "d4550956",
+   "player_team": "Gulf Giants",
+   "stat": "fours",
+   "inn": 0,
+   "line": 2.5,
+   "side": "under",
+   "best_odds": 1.833,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.833,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0911,
+   "implied_prob": 0.5456,
+   "fair_odds": 1.735,
+   "fair_prob": 0.5765,
+   "model_prob": 0.6533,
+   "market_prob": 0.5137,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0568,
+   "edge_pct": 5.68,
+   "kelly_quarter_stake_pct": 1.7,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 65% vs market 51% for under 2.5 fours; form 2.9 fours/inn recency-weighted T20 (n_eff 44.3; last 5: 2, 3, 2, 5, 2), bats in 97% of games played; at Zayed Cricket Stadium, Abu Dhabi: 3 inns avg 0.3; vs Abu Dhabi Knight Riders: 3 inns avg 3.7; context adj: venue environment -4%, at this venue -9%, team H2H context +2%; weather: high humidity 86%",
+   "notes": "2 market source(s) for fair price; model 0.653 vs market 0.514; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 44.3,
+    "expected": 2.34,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.97,
+    "venue_matched": "zayed cricket stadium",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "ven_fours",
+     "h2h_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 86,
+    "cloud_pct": 31,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "98e4e90ae06af545",
+   "alert_key": "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-16|batter_fours||Ibrahim Zadran under 2.5|2.5|under",
+   "alerted_at_ist": "2026-12-16 01:06 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
