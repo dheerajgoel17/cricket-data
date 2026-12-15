@@ -78,6 +78,84 @@ def _official_ids(officials: dict | None, people: dict, key: str) -> list[str]:
     return out
 
 
+
+# Bowling style from profiles (`bowl`): pace vs spin matchup buckets. Unknown / missing style is excluded (never guessed).
+PACE_STYLES = frozenset({"RF", "RFM", "RM", "LF", "LFM", "LM"})
+SPIN_STYLES = frozenset({"OB", "LB", "SLA", "SLC"})
+MATCHUP_KEYS = ("r", "b", "out", "f", "s", "d")  # runs, balls faced, outs, fours, sixes, dots
+
+
+def style_bucket(style: str | None) -> str | None:
+    """'pace' / 'spin' from a profile bowling code, or None when unknown."""
+    if not style:
+        return None
+    if style in PACE_STYLES:
+        return "pace"
+    if style in SPIN_STYLES:
+        return "spin"
+    return None
+
+
+def hand_bucket(hand: str | None) -> str | None:
+    """'lhb' / 'rhb' from a profile batting hand, or None when unknown."""
+    if hand == "LHB":
+        return "lhb"
+    if hand == "RHB":
+        return "rhb"
+    return None
+
+
+def _empty_mw() -> dict:
+    return {k: {"r": 0, "b": 0, "out": 0, "f": 0, "s": 0, "d": 0} for k in ("pace", "spin")}
+
+
+def _empty_bw() -> dict:
+    return {k: {"r": 0, "b": 0, "out": 0, "f": 0, "s": 0, "d": 0} for k in ("lhb", "rhb")}
+
+
+def _bump(cell: dict, *, runs: int, faced: bool, four: bool, six: bool, out: bool = False) -> None:
+    cell["r"] += runs
+    if faced:
+        cell["b"] += 1
+        if runs == 0:
+            cell["d"] += 1
+    if four:
+        cell["f"] += 1
+    if six:
+        cell["s"] += 1
+    if out:
+        cell["out"] += 1
+
+
+def pack_matchup(bucket: dict | None) -> list | None:
+    """Fixed [r, b, out, f, s, d] for one pace/spin or lhb/rhb cell; None when empty."""
+    if not bucket or not bucket.get("b"):
+        return None
+    return [bucket.get(k, 0) for k in MATCHUP_KEYS]
+
+
+def pack_mw(mw: dict | None) -> list | None:
+    """[[pace…], [spin…]] or None when neither bucket has balls."""
+    if not mw:
+        return None
+    pace, spin = pack_matchup(mw.get("pace")), pack_matchup(mw.get("spin"))
+    if pace is None and spin is None:
+        return None
+    z = [0, 0, 0, 0, 0, 0]
+    return [pace or z, spin or z]
+
+
+def pack_bw(bw: dict | None) -> list | None:
+    """[[lhb…], [rhb…]] or None when neither bucket has balls."""
+    if not bw:
+        return None
+    lhb, rhb = pack_matchup(bw.get("lhb")), pack_matchup(bw.get("rhb"))
+    if lhb is None and rhb is None:
+        return None
+    z = [0, 0, 0, 0, 0, 0]
+    return [lhb or z, rhb or z]
+
+
 def squad_quality(sizes: list[int], lo: int = 9, hi: int = 13) -> int:
     """1 when both sides' named XI looks complete (9-13 players). Anything else (missing list, a half-scraped scorecard, a whole
     15-man squad) is unreliable: "not in the XI" / "in the XI" cannot be trusted, so the site shows N/A instead of DNP / VOID."""
@@ -108,7 +186,10 @@ def _is_legal(extras: dict) -> bool:
     return "wides" not in extras and "noballs" not in extras
 
 
-def parse_match(mid: str, doc: dict) -> dict | None:
+def parse_match(mid: str, doc: dict, style_of=None, hand_of=None) -> dict | None:
+    """Parse one Base match. Optional ``style_of(bowler_id)`` / ``hand_of(batter_id)`` fill live
+    pace/spin and LHB/RHB buckets when profiles are already known; otherwise delivery pairs in
+    ``xp`` are joined to profiles at build time (``apply_matchups``)."""
     info = doc.get("info", {})
     fmt = FORMATS.get(info.get("match_type"))
     if fmt is None:
@@ -165,7 +246,7 @@ def parse_match(mid: str, doc: dict) -> dict | None:
         if team not in info["teams"]:
             continue
         opp = info["teams"][1 - info["teams"].index(team)]
-        r = _parse_innings(inn, people, bpo, phase_windows(fmt))
+        r = _parse_innings(inn, people, bpo, phase_windows(fmt), style_of=style_of, hand_of=hand_of)
         tgt = inn.get("target") if isinstance(inn.get("target"), dict) else None
         runs_tgt = (tgt or {}).get("runs")
         r["tg"] = int(runs_tgt) if isinstance(runs_tgt, (int, float)) and runs_tgt > 0 else None
@@ -197,11 +278,12 @@ def parse_match(mid: str, doc: dict) -> dict | None:
     return m
 
 
-def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None) -> dict:
+def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of=None, hand_of=None) -> dict:
     pid = lambda n: people.get(n) or ""  # noqa: E731 - unknown registry ids are dropped by the exporter
     B: dict[str, dict] = {}
     W: dict[str, dict] = {}
     F: dict[str, dict] = {}  # fielding credits: catches (a caught-and-bowled is the bowler's) and stumpings
+    XP: dict[tuple[str, str], dict] = {}  # (batter name, bowler name) -> matchup cell; joined to profiles at build
     order: list[str] = []
     parts: list[dict] = []
     reviews: list[dict] = []
@@ -223,7 +305,8 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None) -> dict:
             for p in (bt, ns):
                 if p not in B:
                     B[p] = {"r": 0, "b": 0, "f": 0, "s": 0, "k": 0, "o": len(order) + 1, "pr": [None] * len(PROG_BALLS),
-                            "ph": [row[:] for row in empty_ph] if empty_ph else None}
+                            "ph": [row[:] for row in empty_ph] if empty_ph else None,
+                            "mw": _empty_mw()}
                     order.append(p)
             rr = dl["runs"]
             ex = dl.get("extras", {})
@@ -257,7 +340,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None) -> dict:
                     cell[2] += 1
                 if six:
                     cell[3] += 1
-            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0, "kd": [0] * len(BOWL_KIND_ORDER)})
+            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0, "kd": [0] * len(BOWL_KIND_ORDER), "bw": _empty_bw()})
             w["rc"] += rr["batter"] + ex.get("wides", 0) + ex.get("noballs", 0) + ex.get("penalty", 0)
             leg = _is_legal(ex)
             if leg:
@@ -288,6 +371,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None) -> dict:
                 seg["balls"] += 1
             seg["ra"][bt] = seg["ra"].get(bt, 0) + rr["batter"]
             ended = False
+            bowler_out = False
             for wk in dl.get("wickets", []):
                 kind = wk["kind"]
                 out = wk["player_out"]
@@ -314,16 +398,44 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None) -> dict:
                     bwk += 1
                     if kind == "lbw":
                         lbw += 1
+                    if out == bt:
+                        bowler_out = True
                 if seg is not None and not ended:
                     parts.append(_close(seg, pid, out, kind_code(kind)))
                     seg = None
                     ended = True
+            # batter–bowler pair for build-time profile join (style/hand from profiles, not ball-tracking)
+            xp = XP.setdefault((bt, bw), {"r": 0, "b": 0, "out": 0, "f": 0, "s": 0, "d": 0})
+            _bump(xp, runs=rr["batter"], faced=faced, four=four, six=six, out=bowler_out)
+            bt_id, bw_id = pid(bt), pid(bw)
+            if style_of and bt_id and bw_id:
+                sk = style_bucket(style_of(bw_id))
+                if sk and b.get("mw"):
+                    _bump(b["mw"][sk], runs=rr["batter"], faced=faced, four=four, six=six, out=bowler_out)
+            if hand_of and bt_id and bw_id:
+                hk = hand_bucket(hand_of(bt_id))
+                if hk and w.get("bw"):
+                    _bump(w["bw"][hk], runs=rr["batter"], faced=faced, four=four, six=six, out=bowler_out)
         ho = max(ho, orun)
         if over_legal >= bpo:  # only a completed over is a session checkpoint; a partial last over stays in `runs`
             ov.append(runs)
     if seg is not None:
         parts.append(_close(seg, pid, None, 0))
-    return {"bat": {pid(p): v for p, v in B.items() if pid(p)}, "bowl": {pid(p): v for p, v in W.items() if pid(p)}, "fld": {pid(p): v for p, v in F.items() if pid(p)},
+    bat = {}
+    for p, v in B.items():
+        i = pid(p)
+        if not i:
+            continue
+        bat[i] = {**v, "mw": pack_mw(v.get("mw"))}
+    bowl = {}
+    for p, v in W.items():
+        i = pid(p)
+        if not i:
+            continue
+        bowl[i] = {**v, "bw": pack_bw(v.get("bw"))}
+    xp = {(pid(bt), pid(bw)): cell for (bt, bw), cell in XP.items() if pid(bt) and pid(bw)}
+    return {"bat": bat, "bowl": bowl, "fld": {pid(p): v for p, v in F.items() if pid(p)},
+            "xp": xp,
             "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow, "fowb": fowb,
             "wides": wides, "noballs": noballs, "lbw": lbw, "bwk": bwk, "reviews": reviews,
             "declared": bool(inn.get("declared")), "order": [pid(p) for p in order]}

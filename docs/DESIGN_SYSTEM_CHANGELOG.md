@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — Matchup splits (pace/spin · LHB/RHB)
+- **Path:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`, `site/packages/engine/matchups.js`, `site/src/lib/heat.ts` (`relativeHeat` / `heatGridRows`)
+- **Change:** Player-page Matchups section: compact heat table (rateClass cells) for batter vs pace/spin and bowler vs LHB/RHB from shard companions `mw` / `bw`. Coverage note: style/hand from player profiles, not ball-tracking. Design-host demo stage. Coexists with phase-heat `ph` and bowler `kd` on the same shards.
+- **Callers:** web + app Player pages; DesignSystem data stage
+- **PR:** (matchup-splits branch)
+
 ### 2026-12-15 — Restore builder columns after feature-merge conflicts
 - **Path:** `src/cricket_site/build.py`, `parse.py`, `site/src/pages/Fixtures.tsx`, DesignSystem Data stage
 - **Change:** Re-combined `fowb`, umpire shards, chase `tg`, and batter phase `ph` after parallel PR merges dropped columns; restored fixture Innings tab + catalogue stages (Manhattan/Worm, HeatGrid, DismissalMix, HitRateCurve).

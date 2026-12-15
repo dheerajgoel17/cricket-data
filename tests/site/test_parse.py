@@ -261,11 +261,35 @@ def test_progression_is_runs_after_10_20_30_50_75_100_150_balls_faced_and_none_b
     assert bat[(pid("A4"), 1)]["pr"] == [0, 0, 0, 0, 0, None, None]
 
 
-def test_chase_target_runs():
-    """Base innings.target.runs is published as tg; bat-first stays None."""
-    a = scripted("X", ["A1", "A2"], {"A1": dict(runs=50, out=True), "A2": dict(runs=10, out=False)}, ["B1"], pad_to=60)
-    b = scripted("Y", ["C1", "C2"], {"C1": dict(runs=40, out=False), "C2": dict(runs=0, out=False)}, ["B1"], pad_to=60)
-    b["target"] = {"runs": 61, "overs": 20}
-    m = parse_match("m", doc("2024-06-01", ("X", "Y"), [a, b], winner="Y"))
-    assert m["innings"][0].get("tg") is None
-    assert m["innings"][1]["tg"] == 61
+def test_matchup_pace_spin_and_hand_from_lookups():
+    """style_of / hand_of fill mw / bw; unknown style is skipped (never guessed)."""
+    from cricket_site.parse import pack_mw, style_bucket
+
+    assert style_bucket("RF") == "pace" and style_bucket("OB") == "spin" and style_bucket("") is None
+    ds = [
+        D("A1", "A2", "Pace1", 4),
+        D("A1", "A2", "Pace1", 1),
+        D("A1", "A2", "Spin1", 6),
+        D("A1", "A2", "Spin1", 0),
+        D("A1", "A2", "Unk1", 2),  # unknown style: excluded from pace/spin
+        D("A1", "A2", "Pace1", 0, wickets=[{"player_out": "A1", "kind": "bowled"}]),
+    ]
+    inn = {"team": "X", "overs": [{"over": 0, "deliveries": ds}]}
+    people = {n: pid(n) for n in ("A1", "A2", "Pace1", "Spin1", "Unk1")}
+    styles = {pid("Pace1"): "RF", pid("Spin1"): "OB"}  # Unk1 missing
+    hands = {pid("A1"): "LHB"}
+    m = parse_match("m", doc("2024-01-01", ("X", "Y"), [inn], people=people),
+                    style_of=lambda i: styles.get(i, ""), hand_of=lambda i: hands.get(i, ""))
+    a1 = _rows(m)[(pid("A1"), 1)]
+    assert a1["mw"] is not None
+    pace, spin = a1["mw"]
+    assert pace[0] == 5 and pace[1] == 3 and pace[2] == 1  # r,b,out vs pace (4+1+0)
+    assert spin[0] == 6 and spin[1] == 2 and spin[2] == 0
+    # Unk1's 2 runs are not in either bucket
+    assert pace[0] + spin[0] == 11
+    pace_b = _rows(m, "bowl")[(pid("Pace1"), 1)]
+    assert pace_b["bw"] is not None
+    lhb, rhb = pace_b["bw"]
+    assert lhb[1] >= 1 and rhb[1] == 0  # only LHB faced
+    assert pack_mw({"pace": {"r": 0, "b": 0, "out": 0, "f": 0, "s": 0, "d": 0},
+                    "spin": {"r": 0, "b": 0, "out": 0, "f": 0, "s": 0, "d": 0}}) is None

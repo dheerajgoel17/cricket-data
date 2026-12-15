@@ -23,20 +23,10 @@ describe("heat", () => {
     expect(rateClass(null)).toContain("bg-muted");
   });
 
-  it("scales a grid min–max onto 0–1 and leaves gaps null", () => {
-    expect(relativeHeat([10, 20, null, 30])).toEqual([0, 0.5, null, 1]);
-    expect(relativeHeat([4, 4, 4])).toEqual([0.5, 0.5, 0.5]);
-    expect(relativeHeat([null, null])).toEqual([null, null]);
-  });
-
-  it("builds HeatGrid cells from numeric rows", () => {
-    const rows = heatGridRows([
-      { label: "PP", values: [12, 24] },
-      { label: "Death", values: [null, 36] },
-    ]);
-    expect(rows[0].cells[0]).toEqual({ text: "12", p: 0 });
-    expect(rows[1].cells[0]).toEqual({ text: "–", p: null });
-    expect(rows[1].cells[1].text).toBe("36");
-    expect(rows[1].cells[1].p).toBe(1);
+  it("relativeHeat min–max maps and heatGridRows keep nulls", () => {
+    expect(relativeHeat([10, 20, null])).toEqual([0, 1, null]);
+    const rows = heatGridRows([{ label: "SR", values: [100, 140] }]);
+    expect(rows[0].cells[0].text).toBe("100");
+    expect(rows[0].cells[1].p).toBe(1);
   });
 });

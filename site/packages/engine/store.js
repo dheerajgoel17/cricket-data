@@ -206,16 +206,37 @@ export class Store {
         s: [ph.s0[k], ph.s1[k], ph.s2[k]],
       });
     }
+    const mw = d.mw || {};
+    const mwBy = new Map();
+    for (let k = 0; k < (mw.p?.length || 0); k++) {
+      if (mw.p[k] !== pidx) continue;
+      mwBy.set(`${mw.m[k]}:${mw.i[k]}`, {
+        pace: [mw.pr[k], mw.pb[k], mw.po[k], mw.pf[k], mw.ps[k], mw.pd[k]],
+        spin: [mw.sr[k], mw.sb[k], mw.so[k], mw.sf[k], mw.ss[k], mw.sd[k]],
+      });
+    }
     for (let k = 0; k < (b.p?.length || 0); k++) {
       if (b.p[k] !== pidx) continue;
       bat.push(this._row(b.m[k], b.t[k], { i: b.i[k], t: b.t[k], opp: b.q[k], o: b.o[k], r: b.r[k], b: b.b[k], f: b.f[k],
         s: b.s[k], bd: Number.isFinite(b.f[k]) && Number.isFinite(b.s[k]) ? b.f[k] + b.s[k] : null, k: b.k[k], tb: b.tb[k], mt: b.mt[k],
-        ph: phBy.get(`${b.m[k]}:${b.i[k]}`) || null }));
+        ph: phBy.get(`${b.m[k]}:${b.i[k]}`) || null,
+        mw: mwBy.get(`${b.m[k]}:${b.i[k]}`) || null }));
     }
     const w = d.bowl || {};
+    const bw = d.bw || {};
+    const bwBy = new Map();
+    for (let k = 0; k < (bw.p?.length || 0); k++) {
+      if (bw.p[k] !== pidx) continue;
+      bwBy.set(`${bw.m[k]}:${bw.i[k]}`, {
+        lhb: [bw.lr[k], bw.lb[k], bw.lo[k], bw.lf[k], bw.ls[k], bw.ld[k]],
+        rhb: [bw.rr[k], bw.rb[k], bw.ro[k], bw.rf[k], bw.rs[k], bw.rd[k]],
+      });
+    }
     for (let k = 0; k < (w.p?.length || 0); k++) {
       if (w.p[k] !== pidx) continue;
-      bowl.push(this._row(w.m[k], w.t[k], { i: w.i[k], t: w.t[k], opp: w.q[k], w: w.w[k], c: w.c[k], n: w.n[k], kd: w.kd?.[k] ?? null }));
+      bowl.push(this._row(w.m[k], w.t[k], { i: w.i[k], t: w.t[k], opp: w.q[k], w: w.w[k], c: w.c[k], n: w.n[k],
+        kd: w.kd?.[k] ?? null,
+        bw: bwBy.get(`${w.m[k]}:${w.i[k]}`) || null }));
     }
     const fld = [];
     const f = d.fld || {};

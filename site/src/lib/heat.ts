@@ -50,7 +50,7 @@ export function heatText(v: number | null | undefined): string {
 export type HeatCell = { text: string; p: number | null };
 export type HeatRow = { label: string; cells: HeatCell[] };
 
-/** One colour scale across the whole grid, then `{text, p}` cells for HeatGrid. */
+/** One colour scale across the whole grid, then `{text, p}` cells for heat tables. */
 export function heatGridRows(rows: { label: string; values: (number | null)[] }[]): HeatRow[] {
   const ps = relativeHeat(rows.flatMap((r) => r.values));
   let k = 0;
