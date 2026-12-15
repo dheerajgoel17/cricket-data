@@ -111,6 +111,11 @@ test("isSessionLine / isResultLine: stumps is a day break, won-by is the end", (
   assert.equal(isSessionLine("Team Break"), true);
   assert.equal(isResultLine("South Africa won by 5 wickets"), true);
   assert.equal(isResultLine("Match Drawn"), true);
+  assert.equal(isResultLine("Northside Won (DLS Method)"), true);
+  assert.equal(isResultLine("Southside Won in Super Over"), true);
+  assert.equal(isResultLine("Northside won on boundary count"), true);
+  assert.equal(isResultLine("Northside won the toss and opt to bat"), false);
+  assert.equal(isResultLine("Southside need 20 runs to win"), false);
   assert.equal(isResultLine("Stumps - Day 3"), false);
   assert.equal(isResultLine("Close of play"), false);
   assert.equal(isResultLine("Rain Delay"), false);
