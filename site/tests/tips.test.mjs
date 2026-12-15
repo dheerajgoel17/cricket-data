@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { gradeTip, normalizeIngestTip, tipPnlU, tipSideOutcome, tipsterAggregates } from "@cricket/engine/tips.js";
-import { parseTipText } from "@cricket/engine/tips-parse.js";
+import { parseTipText, tipMarketText } from "@cricket/engine/tips-parse.js";
 
 test("side outcome and pnl (hand-computed)", () => {
   assert.equal(tipSideOutcome("over", "cleared"), "won");
@@ -215,4 +215,19 @@ test("dedupeTips: of two copies, the one an exit replies to is kept, since it ca
   const tg = { ...draw, id: "tg:c:574", source: "telegram", posted_at: "2026-12-09T08:47:39Z", text: "Draw Laid @ 2.32 #SAWvINDW", pnl_u: -0.0637 };
   const exit = { id: "repair:exit", tipster_key: "tc", parent_id: "tg:c:574", posted_at: "2026-12-09T09:58:42Z", text: "Exited", status: "unsettled" };
   assert.deepEqual(dedupeTips([x, tg, exit]).map((t) => t.id), ["tg:c:574", "repair:exit"]);
+});
+
+
+test("Boss run-line shorthand keeps its fancy price without requiring a stake suffix", () => {
+  for (const [text, key, line, odds] of [
+    ["Melbourne over 147", "the_boss", 146.5, 2],
+    ["Melbourne Renegades over 147 @ 1.91", "the_boss", 146.5, 1.91],
+    ["Melbourne over 147.5", "the_boss", 147.5, 1.85],
+    ["Melbourne over 147", "another", 147, 1.85],
+  ]) {
+    const pick = parseTipText(tipMarketText(text, key));
+    assert.equal(pick.market, line === 146.5 ? "team_total_runs" : parseTipText(text).market);
+    assert.equal(pick.line, line);
+    assert.equal(pick.odds, odds);
+  }
 });

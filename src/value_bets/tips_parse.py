@@ -504,9 +504,9 @@ _TRADECRIC_BOUNDARY_FREE = re.compile(r"\btotal\s+boundaries\s+overs?\s+(not|no)
 
 # A verified tipster convention for this terse team-run-line wording, not a blanket rule for integer overs.
 _BOSS_MELBOURNE_RUNLINE = re.compile(
-    r"^(?P<team>Melbourne(?: Renegades)?)\s+over\s+(?P<line>[1-9]\d{2})"
-    r"(?P<stake>\s+backed with\s+\d+(?:\.\d+)?\s+points?)"
-    r"(?=\s*(?:(?:@|at\b)\s*\d+(?:\.\d+)?\s*)?$)", re.I | re.M,
+    r"^(?P<team>Melbourne(?: Renegades)?)[ \t]+over[ \t]+(?P<line>[1-9]\d{2})"
+    r"(?P<stake>[ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?"
+    r"(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)", re.I | re.M,
 )
 
 

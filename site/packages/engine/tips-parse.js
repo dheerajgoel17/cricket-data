@@ -231,6 +231,14 @@ function dayTotal(lines) {
   return null;
 }
 
+// Verified Boss shorthand; do not infer fancy odds for other tipsters or decimal totals.
+export function tipMarketText(text, tipsterKey) {
+  const raw = String(text || "");
+  if (tipsterKey !== "the_boss") return raw;
+  return raw.replace(/^(Melbourne(?: Renegades)?)[ \t]+over[ \t]+([1-9]\d{2})([ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)/gim,
+    (_, team, line, stake) => team + " lambi " + line + " Yes" + (stake || ""));
+}
+
 export function parseTipText(text) {
   if (/\bplayer\s+auction\s+winning\s+bid\b/i.test(String(text || ""))) return null; // auction is never a cricket match prop
   if (CONDITIONAL_ENTRY.test(String(text || ""))) return null;
