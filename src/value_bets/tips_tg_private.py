@@ -23,6 +23,16 @@ def _as_utc(dt: datetime | None) -> datetime | None:
     return dt.astimezone(timezone.utc)
 
 
+def _match_adda_binding() -> tuple[str, int] | None:
+    """Protected peer and last exported message ID; both are required for forward intake."""
+    peer, _, floor = os.environ.get("TIPS_MATCH_ADDA_BINDING", "").partition(":")
+    if not peer.startswith("-100") or not peer[4:].isascii() or not peer[4:].isdigit():
+        return None
+    if not floor.isascii() or not floor.isdigit() or len(floor) > 10 or int(floor) <= 0:
+        return None
+    return peer, int(floor)
+
+
 def _channel_peer(key: str) -> int:
     """Normalize a raw channel id to its marked Telegram peer id."""
     return int(key) if key.startswith("-100") else int(f"-100{abs(int(key))}")
@@ -98,8 +108,17 @@ async def _fetch_async(
                 continue
             tipster_key = str(ch.get("tipster_key") or key)
             after = int(cursors.get(key) or 0)
+            peer, floor = key, 0
+            if tipster_key == "match_adda_plays":
+                binding = _match_adda_binding()
+                if not binding or since or until or audit or media:
+                    if diagnostics is not None:
+                        diagnostics[tipster_key] = "missing_configuration" if not binding else "forward_only"
+                    continue
+                peer, floor = binding
+                after = max(after, floor)
             try:
-                entity = await _channel_entity(client, key, dialogs)
+                entity = await _channel_entity(client, peer, dialogs)
             except Exception as exc:
                 if diagnostics is not None:
                     diagnostics[tipster_key] = f"resolve_{type(exc).__name__}"
@@ -115,6 +134,8 @@ async def _fetch_async(
                 # Telethon rejects offset_id=None (max(None, int) TypeError); omit when 0.
                 try:
                     kwargs: dict[str, Any] = {"limit": 100}
+                    if floor:
+                        kwargs["min_id"] = floor
                     if offset_id:
                         kwargs["offset_id"] = offset_id
                     messages = await client.get_messages(entity, **kwargs)
@@ -129,6 +150,8 @@ async def _fetch_async(
 
                 for msg in batch:
                     mid = int(getattr(msg, "id", 0) or 0)
+                    if floor and mid <= floor:
+                        continue
                     caption = (getattr(msg, "message", None) or "").strip()
                     date = _as_utc(getattr(msg, "date", None))
                     if since_utc and date and date < since_utc:

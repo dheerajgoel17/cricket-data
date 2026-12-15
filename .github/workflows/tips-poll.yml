@@ -82,6 +82,7 @@ jobs:
       TIPS_X_RELAY_URL: ${{ vars.TIPS_X_RELAY == '1' && vars.SITE_URL && format('{0}/api/x-feed', vars.SITE_URL) || '' }}
       TIPS_TG_API_ID: ${{ secrets.TIPS_TG_API_ID }}
       TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
+      TIPS_MATCH_ADDA_BINDING: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && secrets.TIPS_MATCH_ADDA_BINDING || '' }}
       TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ github.event_name != 'pull_request' && secrets.SUPABASE_SERVICE_KEY || '' }}  # a pull request never writes the database

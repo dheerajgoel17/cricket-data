@@ -97,6 +97,12 @@ export async function loadTips(query = {}, client = db()) {
   }
   const withFace = (row) => {
     const { tipsters: join, ...rest } = row || {};
+    // Private source attribution is public, but its original post and leg captions are not.
+    if (rest.tipster_key === "match_adda_plays") {
+      delete rest.text;
+      delete rest.url;
+      if (Array.isArray(rest.legs)) rest.legs = rest.legs.map(({ text, url, ...leg }) => leg);
+    }
     const avatar = join && typeof join === "object" ? String(join.avatar || "") : "";
     return avatar ? { ...rest, tipster_avatar: avatar } : rest;
   };

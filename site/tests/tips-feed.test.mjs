@@ -138,3 +138,19 @@ test("an explicitly linked unpriced exit remains one card and outside the graded
     global.fetch = original;
   }
 });
+
+test("Match Adda cards expose attribution and structured legs without original posts", async () => {
+  const original = global.fetch;
+  const row = { id: "test", tipster_key: "match_adda_plays", tipster_name: "Match Adda | Plays",
+    kind: "parlay", status: "open", text: "private example", url: "https://example.invalid/private",
+    legs: [{ text: "private leg example", side: "over", line: 10.5 }] };
+  global.fetch = async (url) => ({ ok: true, json: async () => url.includes("/tipsters?") ? [] : [row] });
+  try {
+    const feed = await loadTips({ limit: 1 }, { base: "https://example.invalid", key: "k" });
+    assert.equal(feed.tips[0].tipster_name, row.tipster_name);
+    assert.deepEqual(feed.tips[0].legs, [{ side: "over", line: 10.5 }]);
+    assert.doesNotMatch(JSON.stringify(feed), /private example|private leg example|example\.invalid/);
+  } finally {
+    global.fetch = original;
+  }
+});

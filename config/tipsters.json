@@ -1,6 +1,12 @@
 {
   "tipsters": [
     {
+      "tipster_key": "match_adda_plays",
+      "name": "Match Adda | Plays",
+      "tg_kind": "private",
+      "tg_channel": "match_adda_plays"
+    },
+    {
       "tipster_key": "the_boss",
       "name": "THE BOSS",
       "tg_kind": "private",
