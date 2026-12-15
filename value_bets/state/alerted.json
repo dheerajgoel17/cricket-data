@@ -9,21 +9,6 @@
   "start_utc": "2026-12-16T08:00:00Z",
   "alerted_at": "2026-12-13T07:33:40.064622+00:00"
  },
- "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Georgia Voll 50+ no|49.5|under": {
-  "edge": 0.1044,
-  "start_utc": "2026-12-15T04:30:00Z",
-  "alerted_at": "2026-12-13T13:33:32.494339+00:00"
- },
- "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Harshitha Samarawickrama 50+ yes|49.5|over": {
-  "edge": 0.0544,
-  "start_utc": "2026-12-15T04:30:00Z",
-  "alerted_at": "2026-12-13T13:33:32.494339+00:00"
- },
- "female|Australia|Sri Lanka Women|2026-12-15|batter_fours||Ellyse Perry under 2.5|2.5|under": {
-  "edge": 0.053,
-  "start_utc": "2026-12-15T04:30:00Z",
-  "alerted_at": "2026-12-13T13:33:32.494339+00:00"
- },
  "female|India Women|South Africa Women|2026-12-16|batter_milestone||Sune Luus 50+ yes|49.5|over": {
   "edge": 0.1424,
   "start_utc": "2026-12-16T08:00:00Z",
@@ -69,20 +54,10 @@
   "start_utc": "2026-12-15T08:15:00Z",
   "alerted_at": "2026-12-13T20:36:25.209040+00:00"
  },
- "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Ellyse Perry 50+ no|49.5|under": {
-  "edge": 0.1318,
-  "start_utc": "2026-12-15T04:30:00Z",
-  "alerted_at": "2026-12-13T21:35:34.335934+00:00"
- },
  "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_fours||Josh Philippe under 1.5|1.5|under": {
   "edge": 0.0532,
   "start_utc": "2026-12-15T08:15:00Z",
   "alerted_at": "2026-12-13T22:35:36.243140+00:00"
- },
- "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||Ellyse Perry under 35.5|35.5|under": {
-  "edge": 0.0889,
-  "start_utc": "2026-12-15T04:00:00Z",
-  "alerted_at": "2026-12-13T23:08:13.280685+00:00"
  },
  "female|India Women|South Africa Women|2026-12-16|batter_milestone||Pratika Rawal 50+ no|49.5|under": {
   "edge": 0.0501,
@@ -99,25 +74,10 @@
   "start_utc": "2026-12-15T08:15:00Z",
   "alerted_at": "2026-12-14T02:35:21.974254+00:00"
  },
- "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||Georgia Voll under 36.5|36.5|under": {
-  "edge": 0.062,
-  "start_utc": "2026-12-15T04:30:00Z",
-  "alerted_at": "2026-12-14T04:33:46.822317+00:00"
- },
  "male|India|Sri Lanka|2026-12-16|batter_milestone||KL Rahul 50+ no|49.5|under": {
   "edge": 0.1277,
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-14T10:15:12.995028+00:00"
- },
- "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||G Voll under 37.5|37.5|under": {
-  "edge": 0.073,
-  "start_utc": "2026-12-15T04:30:00Z",
-  "alerted_at": "2026-12-14T20:34:06.398938+00:00"
- },
- "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||Georgia Voll under 37.5|37.5|under": {
-  "edge": 0.0685,
-  "start_utc": "2026-12-15T04:30:00Z",
-  "alerted_at": "2026-12-14T21:34:47.699677+00:00"
  },
  "male|India|Sri Lanka|2026-12-16|batter_runs||Shreyas Iyer under 33.5|33.5|under": {
   "edge": 0.0751,
@@ -128,10 +88,5 @@
   "edge": 0.0568,
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-15T01:34:22.097596+00:00"
- },
- "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Harshitha Madavi 50+ yes|49.5|over": {
-  "edge": 0.059,
-  "start_utc": "2026-12-15T04:30:00Z",
-  "alerted_at": "2026-12-15T03:34:02.635790+00:00"
  }
 }
