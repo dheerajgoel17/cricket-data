@@ -46,6 +46,7 @@ describe("PropLines", () => {
     expect(screen.getByText("+5")).toBeInTheDocument();
     expect(screen.queryByText("Lines")).toBeNull();
     expect(screen.queryByText("Model edge")).toBeNull();
+    expect(screen.queryByText("Expected")).toBeNull();
   });
 
   it("dense table shows cricket columns and ranks from a header click", () => {
@@ -56,6 +57,7 @@ describe("PropLines", () => {
     expect(screen.getByText("Over / under")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "H2H" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Ground" })).toBeInTheDocument();
+    expect(screen.getByText("Expected")).toBeInTheDocument();
     expect(screen.getByText("Model edge")).toBeInTheDocument();
     expect(screen.queryByText("DVP")).toBeNull();
     expect(screen.queryByText("MATCHUP")).toBeNull();
@@ -138,6 +140,31 @@ describe("PropLines", () => {
     expect(authState.openSignIn).toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Add to watchlist" })).toHaveAttribute("aria-pressed", "false");
     expect(savedKeys()).toEqual([]);
+  });
+
+  it("shows pipeline Expected / NB p on the row, distinct from hit-rate Model edge, and omits them with no fit", () => {
+    const fitted = { ...row, expected: 22.4, model_prob: 0.41 };
+    const { rerender } = render(
+      <MemoryRouter>
+        <PropLines rows={[fitted]} density="compact" soFarOf={() => null} outOf={() => false} />
+        <PropLines rows={[fitted]} win="l10" onWin={() => {}} bars density="dense" soFarOf={() => null} outOf={() => false} />
+      </MemoryRouter>,
+    );
+    expect(screen.getAllByText("Expected 22.4 · NB p 41%").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Expected")).toBeInTheDocument();
+    expect(screen.getByText("22.4")).toBeInTheDocument();
+    expect(screen.getByText("NB p 41%")).toBeInTheDocument();
+    expect(screen.getByText("Model edge")).toBeInTheDocument();
+    expect(screen.getByText("+5.1")).toBeInTheDocument();
+    rerender(
+      <MemoryRouter>
+        <PropLines rows={[row]} density="compact" soFarOf={() => null} outOf={() => false} />
+        <PropLines rows={[row]} win="l10" onWin={() => {}} bars density="dense" soFarOf={() => null} outOf={() => false} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText(/NB p/)).toBeNull();
+    expect(screen.queryByText("Expected 22.4 · NB p 41%")).toBeNull();
+    expect(screen.getByText("Model edge")).toBeInTheDocument();
   });
 
   it("shows one model-side price on the scan card (books live on the detail)", () => {

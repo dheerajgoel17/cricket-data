@@ -1,9 +1,17 @@
 import type { Row } from "@/lib/hot";
+import { nbFitTag } from "@cricket/engine/props-view.js";
 import { sideRate, withModelSide } from "@/lib/model-side";
 
 // shrunk chance = (hits + 10 * market chance) / (played + 10); edge = chance * price - 1 (engine `sideEdge`)
 const row = (hits: number, played: number, prior: number | null, over: number, under: number): Row =>
   ({ l10: { hits, played, p: played ? hits / played : null }, prior, over, under, edge: null }) as unknown as Row;
+
+describe("nbFitTag on a prop row (distinct from hit-rate edge)", () => {
+  test("labels the pipeline mean and P(over), and is empty with no fit", () => {
+    expect(nbFitTag(22.4, 0.41)).toBe("Expected 22.4 · NB p 41%");
+    expect(nbFitTag(null, null)).toBe("");
+  });
+});
 
 describe("withModelSide", () => {
   test("an over that cleared 8 of 10 against an even market at 2.00 is a +30% over", () => {

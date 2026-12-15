@@ -34,7 +34,6 @@ import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
-import { InningsChartsPanel, type InnChart } from "@/components/app/innings-charts";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
@@ -77,27 +76,6 @@ const CHART_DEMO = [
   { date: "2026-05-29", opp: "Sunrisers Hyderabad", value: 51 },
 ];
 
-/** Synthetic Manhattan / worm for the catalogue (fixture sample t20_00 innings 0). */
-const INNINGS_DEMO: InnChart = {
-  i: 0,
-  team: "Alpha",
-  teamIx: 0,
-  bars: [
-    { over: 1, runs: 9, cum: 9 }, { over: 2, runs: 12, cum: 21 }, { over: 3, runs: 6, cum: 27 }, { over: 4, runs: 3, cum: 30 },
-    { over: 5, runs: 0, cum: 30 }, { over: 6, runs: 0, cum: 30 }, { over: 7, runs: 0, cum: 30 }, { over: 8, runs: 0, cum: 30 },
-    { over: 9, runs: 0, cum: 30 }, { over: 10, runs: 0, cum: 30 }, { over: 11, runs: 0, cum: 30 }, { over: 12, runs: 0, cum: 30 },
-    { over: 13, runs: 0, cum: 30 }, { over: 14, runs: 0, cum: 30 }, { over: 15, runs: 0, cum: 30 }, { over: 16, runs: 0, cum: 30 },
-    { over: 17, runs: 0, cum: 30 }, { over: 18, runs: 0, cum: 30 }, { over: 19, runs: 0, cum: 30 }, { over: 20, runs: 0, cum: 30 },
-  ],
-  worm: Array.from({ length: 20 }, (_, i) => ({ over: i + 1, runs: [9, 21, 27, 30][Math.min(i, 3)] })),
-  marks: [
-    { wicket: 1, runs: 10, over: 1.1, exact: true },
-    { wicket: 2, runs: 30, over: 4.0, exact: true },
-  ],
-  exactMarks: true,
-  approxMarks: false,
-};
-
 const GROUPS: readonly { title: string; sections: readonly (readonly [string, string])[] }[] = [
   { title: "Foundations", sections: [["type", "Typography"], ["color", "Colour"], ["space", "Space & size"], ["motion", "Motion"]] },
   { title: "Components", sections: [["components", "Overview"], ["buttons", "Buttons"], ["chips", "Chips & tabs"], ["feedback", "Empty & notes"], ["data", "Data & metrics"], ["rows", "Prop & fancy rows"], ["forms", "Forms"], ["icons", "Icons"]] },
@@ -131,8 +109,8 @@ const PAGE_WHEN: Record<string, string> = {
   buttons: "One primary action per region. Prefer h-control rounded-full for product CTAs. Match / row status marks use StatusLabel tones — never fork LIVE colours at the call site.",
   chips: "Chip / PillGroup for filters; PillTabs when panels switch with the selection.",
   feedback: "Every empty, unknown, or error list uses EmptyState — never a bare spinner or blank panel.",
-  data: "StatTile for glances; ChartBars for line history; ManhattanBars + WormPlot for innings tapes; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
-  rows: "Breakpoint density, not page chrome. PropLines + FancyLines share SCAN_ROW_GRID / ScanEdge.",
+  data: "StatTile for glances; ChartBars for line history; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
+  rows: "Breakpoint density, not page chrome. PropLines + FancyLines share SCAN_ROW_GRID / ScanEdge. Prop Expected / NB p is the pipeline fit; Model edge stays the hit-rate figure.",
   tips: "Reuse TipCard / TipsHero — no page-local tip row forks. Stats framing only (past data, not advice).",
   forms: "LiveForm for filters that apply as you change them; pair Field with NativeSelect or Input.",
   icons: "Heroicons only under components/app, components/ui, and pages — never Lucide.",
@@ -199,7 +177,6 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("iOS controls"), label: "iOS controls" },
     { id: slugify("StatTile + Panel"), label: "StatTile" },
     { id: slugify("ChartBars"), label: "ChartBars" },
-    { id: slugify("Manhattan + Worm"), label: "Innings charts" },
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
     { id: slugify("StickyFilterBand + flush header"), label: "StickyFilterBand" },
     { id: slugify("DetailSplit + StickyPanel"), label: "DetailSplit" },
@@ -655,21 +632,15 @@ export function DesignSystemPage() {
             <ChartBars entries={CHART_DEMO} line={28.5} side="over" height={220} animateKey="ds-chart" label="Runs over 28.5" />
           </div>
         </PreviewFrame>
-        <PreviewFrame title="Manhattan + Worm" description="Innings over tape from matches.json ov / fow / fowb. Manhattan = runs per completed over; worm = cumulative with exact wicket markers when fowb is present (else approximate and labelled). Fixture Innings tab; empty tape uses EmptyState, never zeros. App twin: ui/innings-charts." canvasClassName="items-stretch bg-card" source="components/app/innings-charts.tsx · engine/innings-charts.js">
-          <div className="w-full min-w-0 py-snug">
-            <InningsChartsPanel chart={INNINGS_DEMO} />
-          </div>
-        </PreviewFrame>
         <PreviewFrame
           id={tableBleedId}
           title={`DataTable bleed (${TABLE_HEAD.includes("footnote") ? "TABLE_HEAD" : "head"})`}
-          description="Dense stats: phone edge bleed, label-cap + footnote headers. Product uses TABLE_BLEED (-mx-gutter). Toss tab mounts a decision × result table on the same DataTable (Won / Lost is the toss winner's match result)."
+          description="Dense stats: phone edge bleed, label-cap + footnote headers. Product uses TABLE_BLEED (-mx-gutter)."
           canvasClassName="items-stretch bg-background"
           source="components/app/page.tsx"
         >
-          <div className="grid w-full min-w-0 gap-stack">
+          <div className="w-full min-w-0">
             <DataTable bleed columns={["Line", "Over", "Fair", "Under"]} rows={[["24.5", "1.90", "1.61", "1.95"], ["25.5", "2.10", "1.85", "1.75"], ["26.5", "2.40", "2.05", "1.55"]]} />
-            <DataTable bleed columns={["Decision", "Won", "Lost", "Win %"]} rows={[["Bat", "8", "7", "53.3%"], ["Field", "12", "6", "66.7%"]]} />
           </div>
         </PreviewFrame>
         <PreviewFrame title="AndroidAppBanner" description="OS-style smart app banner (icon · title/blurb · Download · × last) above the shell header. Android mobile web only — hidden from lg up, iPhone, standalone PWA, when the native package is already installed (getInstalledRelatedApps), and inside the app. × collapses for this visit only (sessionStorage); next visit promotes again. Download resolves the latest release APK (GitHub API) and starts the file download." source="components/app/android-app-banner.tsx · lib/android-app.ts" canvasClassName="items-stretch bg-background p-0">

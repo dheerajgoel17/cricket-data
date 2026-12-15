@@ -1082,6 +1082,22 @@ def run():
     except Exception as e:
         log(f"archive: meetings not checked: {e!r}")
     book = archive.prune_settled_book(book, config.ARCHIVE, now, active)  # also filter newly pulled or archive-healed rows
+    fits = {}
+    for r in rows:
+        mt = r.get("market_type")
+        if mt not in OU_MKTS or r.get("inn") or not r.get("player_id") or r.get("line") is None:
+            continue  # innings / points / unmatched: no NB fit, so the published row must not grow expected keys
+        k = skey(r)
+        mi, pm = model_info.get(k), model.get(k)
+        if not mi or pm is None or mi.get("expected") is None:
+            continue
+        po = pm if r.get("side") == "over" else 1.0 - pm
+        val = (mi["expected"], round(float(po), 4))
+        pid, stat, line = r["player_id"], booklines.STAT[mt], float(r["line"])
+        fits[(pid, stat, 0, line, r.get("match"))] = val
+        fits.setdefault((pid, stat, 0, line), val)
+    n_fit = booklines.attach_model(book, fits)
+    log(f"prop model: {n_fit} book lines with expected / model_prob")
     (config.OUT / "book_lines.json").write_text(json.dumps(book, separators=(",", ":")))
     (config.OUT / "new_alerts.json").write_text(json.dumps({"generated_at_ist": ist(now), "alerts": alerts},
                                                           indent=1, default=str))
