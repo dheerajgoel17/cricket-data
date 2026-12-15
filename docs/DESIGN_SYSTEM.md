@@ -51,7 +51,7 @@ Radii: `radius-sm` 8 · `radius` 12 (`radius.control`) · card 16 · sheet 24 ·
 * **Grouped lists:** a set of navigation rows (`DirectoryList`) is an inset grouped card with separators inset to the text. Dense data (Props rows, stats tables) stays flat and full-bleed.
 * **Controls:** 44 pt filled / tinted / gray / plain buttons with press scale 0.97, filled fields with no outline, 51x31 switch, round checkbox, squircle corners where supported.
 * **Motion:** a route change pushes in from the right (pop from the left, shorter) on the one content element, no remount; reduced motion skips it. Safe-area insets pad the header and bottom sheets.
-* **Entity tint:** the whole player / team page takes the side colour (see Principles above); the player page lays out like Match Fancy: chart full width, then the split (stepper, windows, hit-rate lanes | sticky Lines rail).
+* **Entity tint:** the whole player / team page takes the side colour (see Principles above); the player page lays out like Match Fancy: chart full width (`ChartBars` + `HitRateCurve`), then the split (stepper, windows, hit-rate lanes | sticky Lines rail).
 
 ## Foundations scorecard (the designer's view)
 
@@ -153,8 +153,7 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Squad list | `SquadList` (app) / `Squad` (site) | Team page: role chips with counts (All / Bat / Bowl / AR) over player rows (avatar, name, role); logic in `engine/squad.js` |
 | List / competition row | list rows on Competitions / Saved | Directory navigation |
 | Scorecard | live board scorecard | Fixture live / final card |
-| Charts | `chart.tsx` bars; app `charts.tsx` adds a scrub crosshair (dashed vertical cursor snapped to the bar, dashed horizontal cursor with value, readout chip; maths in `chart-scrub.ts`, adapted from Candillon's Coinbase Pro chart, MIT; bars glide to a new height on the settle spring, adapted from Enzo Manuel Mangano's Miles bar chart, custom licence) | Player + ResultView histograms |
-| Dismissal mix | `DismissalMix` in `viz.tsx` (donut ≥3 slices, bars otherwise); app twin `charts.tsx`; maths `engine/how-out.js` | Player how-out / bowler-credited kinds. `k=-1` → “not recorded” |
+| Charts | `chart.tsx` bars; `HitRateCurve` (`hit-rate-curve.tsx`, engine `hitRateCurve` in `windows.js`) for hit rate across lines from the same entries; app `charts.tsx` adds a scrub crosshair (dashed vertical cursor snapped to the bar, dashed horizontal cursor with value, readout chip; maths in `chart-scrub.ts`, adapted from Candillon's Coinbase Pro chart, MIT; bars glide to a new height on the settle spring, adapted from Enzo Manuel Mangano's Miles bar chart, custom licence); app twin `ui/hit-rate-curve.tsx` | Player + ResultView histograms; player hit-rate-by-line curve |
 | Contact mailto | `Contact` Card + mailto CTA | Support surface |
 | Legal doc | `Legal` pages | Privacy / terms / disclaimer |
 | Cards / panels | `Card`, `Panel`, `FixtureCard` | Match surfaces, reference blocks — **not** around bleed stats tables |
@@ -308,7 +307,6 @@ Full `App.tsx` route checklist:
 | `/leagues`, `/league/:id` | Aligned | Boards + markets |
 | `/props`, `/fancy` | Aligned | Screener lists |
 | `/player/:id` | Aligned | Bleed tables + EmptyState |
-| `/umpire/:id` · `/umpires` | Aligned | StatTile strip + honest DRS EmptyState (app `umpire/[id]`) |
 | `/teams`, `/team/:id` | Aligned | Directory bleed; detail uses EntityHero, section tabs (Squad / Markets / Top batter), format chips only when the team has more than one format, and the squad list |
 | `/venue/:id` | Aligned | Ground |
 | `/competitions` | Aligned | Shared directory search, result rows and EmptyState |
@@ -325,7 +323,7 @@ Full `App.tsx` route checklist:
 | Surface | Phone | `md` | `lg+` | Stats tables |
 | --- | --- | --- | --- | --- |
 | Home rail | Snap cards, tab bar | Same | Sidebar + rail above full-width props | — |
-| Player stats | Chart-first; O/U meters + `SideBook`/`BookTable`; quiet `WindowPills`; Lines \| Game log \| Splits \| When it hits; no Alt lines / At a glance / phone gauge | Same | `DetailSplit` + sticky Lines; Game log / Splits / When it hits tabs | `TABLE_HEAD` + bleed |
+| Player stats | Chart-first; `HitRateCurve` under ChartBars; O/U meters + `SideBook`/`BookTable`; quiet `WindowPills`; Lines \| Game log \| Splits \| When it hits; no Alt lines / At a glance / phone gauge | Same | `DetailSplit` + sticky Lines; Game log / Splits / When it hits tabs | `TABLE_HEAD` + bleed |
 | ResultView (`/pair`, team markets) | Bleed ladders / corr / log / splits | Same | Same | `TABLE_HEAD` + bleed |
 | Markets (competition) | Bleed overview / teams / results | Same | Same | `TABLE_HEAD` + bleed |
 | Directories (players, teams, venues, competitions) | Shared title, search and empty state | Same | Same | `TABLE_HEAD` + bleed where tabular |

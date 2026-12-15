@@ -10,7 +10,7 @@ const GOVERNED = [
   "components/layout/Shell.tsx", "components/layout/Header.tsx", "components/layout/GlobalSearch.tsx", "components/layout/IosTabBar.tsx", "pages/Fixtures.tsx", "pages/Home.tsx", "pages/Player.tsx", "pages/Lists.tsx", "components/app/hot-home.tsx", "components/app/home-phase-bar.tsx",
   "components/app/alt-lines.tsx", "components/app/chip.tsx", "components/app/match-status.tsx", "components/app/note.tsx", "components/app/player-name.tsx", "components/app/odds-table.tsx", "components/app/screener-filters.tsx", "components/app/tournament-stats.tsx", "components/app/result.tsx", "pages/Leagues.tsx",
   "components/app/live-spot.tsx", "components/app/live-markets.tsx", "components/app/fixture-ground.tsx", "components/app/ground-filters.tsx",
-  "components/app/page.tsx", "components/app/forms.tsx", "components/app/entity-hero.tsx", "components/app/pill-tabs.tsx", "components/app/chart.tsx", "components/app/star.tsx",
+  "components/app/page.tsx", "components/app/forms.tsx", "components/app/entity-hero.tsx", "components/app/pill-tabs.tsx", "components/app/chart.tsx", "components/app/hit-rate-curve.tsx", "components/app/star.tsx",
   "pages/Markets.tsx", "pages/Simple.tsx", "pages/Tools.tsx", "pages/Legal.tsx",
   "components/app/ad-slot.tsx", "components/app/animated-height.tsx", "components/app/animated-number.tsx", "components/app/badges.tsx", "components/app/book-badge.tsx",
   "components/app/book-table.tsx", "components/app/empty-state.tsx", "components/app/error-boundary.tsx", "components/app/fancy-filters.tsx", "components/app/grid-filters.tsx",

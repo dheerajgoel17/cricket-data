@@ -15,11 +15,22 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
-### 2026-12-15 — Matchup splits (pace/spin · LHB/RHB)
-- **Path:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`, `site/packages/engine/matchups.js`, `site/src/lib/heat.ts` (`relativeHeat` / `heatGridRows`)
-- **Change:** Player-page Matchups section: compact heat table (rateClass cells) for batter vs pace/spin and bowler vs LHB/RHB from shard companions `mw` / `bw`. Coverage note: style/hand from player profiles, not ball-tracking. Design-host demo stage. HeatGrid from the phase-heat branch was not on main — shipped a self-contained heat table instead of forking that component.
-- **Callers:** web + app Player pages; DesignSystem data stage
-- **PR:** (matchup-splits branch)
+### 2026-12-15 — Restore builder columns after feature-merge conflicts
+- **Path:** `src/cricket_site/build.py`, `parse.py`, `site/src/pages/Fixtures.tsx`, DesignSystem Data stage
+- **Change:** Re-combined `fowb`, umpire shards, chase `tg`, and batter phase `ph` after parallel PR merges dropped columns; restored fixture Innings tab + catalogue stages (Manhattan/Worm, HeatGrid, DismissalMix, HitRateCurve).
+- **Callers:** site data build, fixture Innings / Ground, design-system catalogue.
+- **PR:** restore-stats-merge
+
+### 2026-12-15 — WinProbPlot (chase win probability)
+- **Path:** `site/src/components/app/win-prob.tsx` · `site/packages/engine/chase-state.js` · app twin `mobile/src/ui/win-prob.tsx`
+- **Change:** Shared chase win-probability line from `matches.json` `ov`/`fow`/`tg` using the backtested RRR heuristic. EmptyState when target/tape missing (never zeros). Catalogue stage on `/design-system`.
+- **Callers:** Fixture Ground tab (`FixtureWinProb`); design-system PreviewFrame.
+- **PR:** (win-prob pipeline)
+
+### 2026-12-15 — HitRateCurve (hit rate by line)
+- **Path:** `site/src/components/app/hit-rate-curve.tsx`, `mobile/src/ui/hit-rate-curve.tsx`, engine `windows.js` (`hitRateCurve` / `curveAt`), DesignSystem Data stage; ChartBars faint 50%/100% rails
+- **Change:** Curve of hit rate across half-lines from existing ChartBars/windows entries (DNP/VOID out, pushes void, same `windowRate` rules). Exact rates, 0–100% axis, no smoothing. Tap picks the line. Web + app player page; ResultView. Catalogue stage next to ChartBars.
+- **Callers:** `/player/:idx`, ResultView (`/pair`), `/design-system` HitRateCurve stage, app `player/[idx]`.
 
 ### 2026-12-15 — Umpire summary strip
 - **Path:** `site/src/pages/Umpire.tsx`, `site/src/pages/Simple.tsx` (`UmpiresPage`), `mobile/src/app/umpire/[id].tsx`, DesignSystem "Umpire summary strip", `packages/engine/umpires.js`

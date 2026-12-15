@@ -49,6 +49,7 @@ import { MatchupRates, NextFilters, NextMatch, UnpricedNote } from "@/components
 import { Field, HOME_AWAY, NativeSelect } from "@/components/app/forms";
 import { TeamBadge } from "@/components/app/badges";
 import { ChartBars } from "@/components/app/chart";
+import { HitRateCurve } from "@/components/app/hit-rate-curve";
 import { HeroWash } from "@/components/app/hero-wash";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { PillGroup } from "@/components/app/pill-group";
@@ -501,6 +502,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
           </div>
           {!book ? <UnpricedNote statLabel={res.statLabel} /> : null}
           <ChartBars entries={shown} line={line} side={side} height={phone ? 240 : 340} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
+          <HitRateCurve entries={shown} line={line} side={side} onPick={pickLine} label={`${res.statLabel} hit rate by line`} />
         </section>
         <DetailSplit className={!ladder ? "lg:grid-cols-1" : undefined}>
         <section className="flex min-w-0 flex-col gap-stack">

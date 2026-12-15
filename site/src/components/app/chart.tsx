@@ -23,6 +23,9 @@ export function ChartBars({ entries, line, side, label, onSelect, height = 340, 
       <div ref={scroller} className={cn("w-full min-w-0", wide && "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
         <div className={cn("flex flex-col gap-tight", wide ? "w-max min-w-full" : "w-full")}>
           <div className="relative flex w-full items-end gap-tight" style={{ height }}>
+            {[0.5, 1].map((g) => (
+              <div key={g} className="pointer-events-none absolute inset-x-0 border-t border-hairline" style={{ bottom: `${g * 100}%` }} />
+            ))}
             {entries.map((e, i) => {
               const s = barState(e, line, side) as string;
               const tip = `${e.date} v ${e.opp}${e.venueName ? ` · ${e.venueName}` : ""}${e.value == null ? ({ void: " · in the XI, did not bat/bowl: bet void", na: " · XI not recorded", dnp: " · not in the XI" } as any)[s] : ` · ${e.value}`}`;
