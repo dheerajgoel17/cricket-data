@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — DismissalMix (player how-out)
+- **Path:** `site/src/components/app/viz.tsx`, `mobile/src/ui/charts.tsx`, `site/packages/engine/how-out.js`
+- **Change:** Shared how-out mix on the player page: donut when three or more slices, bars otherwise. Scraped `k=-1` is “not recorded”, never guessed. Bowler-credited kinds (`kd` on a spell) use the same viz. Catalogue stage added.
+- **Callers:** Player (web + app). Builder publishes `bowl.kd` and innings `fowb` (legal balls at each fall; Crex 5/6 on totals-only after `fix_fall`). `fowb` on ball-by-ball matches matches the manhattan PR if that lands first — additive.
+
 ### 2026-12-15 — HeatGrid (phase runs)
 - **Path:** `site/src/components/app/heat-grid.tsx` + `phase-heat.tsx`; `mobile/src/ui/heat-grid.tsx` + `phase-heat.tsx`; `site/src/lib/heat.ts` (`relativeHeat`); engine `phase-splits.js`; DesignSystem Data & metrics stage
 - **Change:** Shared 2-D `HeatGrid` (cells `{text, p}`, `rateClass` / `rateStep` tokens, RateHeatStrip cell recipe). No unnamed variants. Ground shows this-match innings + venue 1st/2nd PP / middle / death; player last-N innings; squad batter totals. Missing over tape is a dash, never a zero.
