@@ -137,7 +137,8 @@ export function isResultLine(s) {
   const t = String(s || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
   if (/\b(?:abandoned|no result)\b/.test(t)) return true;
   if (!t || isSessionLine(t)) return false;
-  return /\bwon by\b|\bmatch (drawn|tied|abandoned)\b|\bdrawn\b|\bno result\b|\babandoned\b|\btied\b/.test(t);
+  // the source also writes "X Won (DLS Method)", "X Won in Super Over" and "X won on boundary count"; "won the toss" is not a result
+  return /\bwon\s*(?:by\b|in\b|on\b|\()|\bmatch (drawn|tied|abandoned)\b|\bdrawn\b|\bno result\b|\babandoned\b|\btied\b/.test(t);
 }
 
 // The rail asks for a side's key once per fixture per live match (tens of thousands of calls a build): the answer for a name never changes, so it is kept.
