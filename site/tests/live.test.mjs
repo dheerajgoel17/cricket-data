@@ -1853,3 +1853,36 @@ test("a one-day match weather cut to fewer overs ends its innings, its bowlers' 
   assert.equal(liveState(spell, bowler, "wickets"), "final"); // nine overs is the most in a 45-over innings
   assert.equal(liveState({ ...spell, note: "" }, bowler, "wickets"), "live");
 });
+
+test("a finished match the source still shows in play is over when the scores settle it", async () => {
+  const { resultFromScores } = await import("../packages/engine/live.js");
+  const inn = (n, team, runs, wkts, overs) => ({ n, team, runs, wkts, overs });
+  // a chase passed
+  assert.equal(resultFromScores("ODI", [inn(1, "Alpha Women", 192, 10, 43.5), inn(2, "Beta Women", 195, 5, 30.3)]), "Beta Women won by 5 wickets");
+  // the side batting last all out short, and out of overs short
+  assert.equal(resultFromScores("T20", [inn(1, "Gamma", 225, 4, 20), inn(2, "Delta", 169, 10, 18.4)]), "Gamma won by 56 runs");
+  assert.equal(resultFromScores("T20", [inn(1, "Gamma", 150, 6, 20), inn(2, "Delta", 149, 7, 20)]), "Gamma won by 1 run");
+  // still going, level, or a super over: the source decides
+  assert.equal(resultFromScores("T20", [inn(1, "Gamma", 150, 6, 20), inn(2, "Delta", 120, 4, 17)]), "");
+  assert.equal(resultFromScores("T20", [inn(1, "Gamma", 150, 6, 20), inn(2, "Delta", 150, 7, 20)]), "");
+  assert.equal(resultFromScores("T20", [inn(1, "Gamma", 150, 6, 20), inn(2, "Delta", 150, 7, 20), inn(3, "Delta", 12, 1, 1)]), "");
+  // the card lacks the first innings: the other side's score stands in
+  assert.equal(resultFromScores("ODI", [inn(2, "Beta", 208, 3, 29.3)], [{ name: "Alpha", runs: 205 }, { name: "Beta", runs: 208 }]), "Beta won by 7 wickets");
+  // multi-day: an innings win after the follow-on, a fourth-innings chase, the side batting last all out
+  assert.equal(resultFromScores("Test", [inn(1, "Alpha U19", 411, 10, 110.5), inn(2, "Beta U19", 186, 10, 60), inn(3, "Beta U19", 215, 10, 42.1)]), "Alpha U19 won by an innings and 10 runs");
+  assert.equal(resultFromScores("FC", [inn(1, "A", 248, 10, 70), inn(2, "B", 115, 10, 40), inn(3, "A", 206, 10, 58), inn(4, "B", 340, 6, 80)]), "B won by 4 wickets");
+  assert.equal(resultFromScores("FC", [inn(1, "A", 248, 10, 70), inn(2, "B", 115, 10, 40), inn(3, "A", 206, 10, 58), inn(4, "B", 217, 10, 46.1)]), "A won by 122 runs");
+  assert.equal(resultFromScores("FC", [inn(1, "A", 248, 10, 70), inn(2, "B", 115, 10, 40), inn(3, "A", 206, 10, 58), inn(4, "B", 217, 9, 46.1)]), "", "a fourth innings still batting");
+  assert.equal(resultFromScores("FC", [inn(1, "A", 127, 10, 40), inn(2, "B", 100, 10, 30), inn(3, "B", 364, 10, 74.2)]), "", "the other side has not batted twice: no innings win");
+});
+
+test("buildMatch closes a match the scores settle, but not one with a rain-revised target", () => {
+  const row = { id: "x", status: "live", fmt: "T20", start: "", summary: "", teams: [{ name: "Gamma", abbr: "GAM" }, { name: "Delta", abbr: "DEL" }] };
+  const card = { innings: [{ n: 1, team: "Gamma", runs: 225, wkts: 4, overs: 20 }, { n: 2, team: "Delta", runs: 169, wkts: 10, overs: 18.4 }], players: [], card: [] };
+  const m = buildMatch(row, null, card);
+  assert.equal(m.status, "final");
+  assert.equal(m.summary, "Gamma won by 56 runs");
+  const chasing = { innings: [{ n: 1, team: "Gamma", runs: 225, wkts: 4, overs: 20 }, { n: 2, team: "Delta", runs: 226, wkts: 3, overs: 18 }], players: [], card: [] };
+  assert.equal(buildMatch({ ...row, summary: "Delta need 10 runs in 6 balls (DLS)" }, null, chasing).status, "live");
+  assert.equal(buildMatch({ ...row, summary: "Rain delay" }, null, card).status, "live");
+});
