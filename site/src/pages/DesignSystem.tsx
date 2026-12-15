@@ -34,6 +34,7 @@ import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
+import { WinProbPlot } from "@/components/app/win-prob";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
@@ -630,6 +631,17 @@ export function DesignSystemPage() {
         <PreviewFrame title="ChartBars" description="Last fixtures vs a line — hit / miss / push / DNP / void. Fancy ValueBars width recipe (flex-1, no y-axis ticks); line badge on the right. Player + ResultView." canvasClassName="items-stretch bg-card" source="components/app/chart.tsx">
           <div className="w-full min-w-0 py-snug">
             <ChartBars entries={CHART_DEMO} line={28.5} side="over" height={220} animateKey="ds-chart" label="Runs over 28.5" />
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="WinProbPlot" description="Chase win-probability from matches.json ov/fow/tg via the backtested RRR heuristic (docs/WIN_PROB_BACKTEST.md). Fixture Ground tab. Missing target/tape → EmptyState, never zeros. App twin: ui/win-prob." canvasClassName="items-stretch bg-card" source="components/app/win-prob.tsx · engine/chase-state.js">
+          <div className="w-full min-w-0 py-snug">
+            <WinProbPlot
+              label="Demo chase win probability"
+              series={[
+                { over: 1, p: 0.42 }, { over: 4, p: 0.48 }, { over: 8, p: 0.55 },
+                { over: 12, p: 0.61 }, { over: 16, p: 0.58 }, { over: 20, p: 0.72 },
+              ]}
+            />
           </div>
         </PreviewFrame>
         <PreviewFrame

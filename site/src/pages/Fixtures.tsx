@@ -46,6 +46,7 @@ import { MarketPanel } from "@/components/app/market-panel";
 import { INNINGS_BALLS } from "@/lib/scorecard-names";
 import { MatchPreview } from "@/components/app/match-preview";
 import { FixtureGroundPanel, FixtureVenue, fixtureHasGround } from "@/components/app/fixture-ground";
+import { FixtureWinProb } from "@/components/app/win-prob";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ListSkeleton, MatchHeaderSkeleton, RowsSkeleton } from "@/components/app/skeletons";
 import { Crumbs, DataTable, Muted, PageTitle, StickyFilterBand } from "@/components/app/page";
@@ -233,7 +234,12 @@ export function FixturePage() {
               <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex min-w-0 flex-col gap-tight">
           {tab === "props" && <HotProps teams={[fx.a, fx.b]} start={fx.start} fmt={fx.fmt} archive={archived ? doc : undefined} saved={final ? saved : null} archivedScore={match?.archivedSummary ? match : undefined} />}
           {tab === "preview" && <MatchPreview fx={fx} teams={known} fmt={fmt} match={match} />}
-          {tab === "ground" && <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />}
+          {tab === "ground" && (
+            <div className="flex flex-col gap-stack">
+              <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />
+              <FixtureWinProb fx={fx} />
+            </div>
+          )}
           {tab === "toss" && <Toss fx={fx} doc={doc.data} q={q} setQ={setQ} />}
           {tab === "oddeven" && <OddEven embedded fx={fx} q={q} setQ={setQ} />}
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}

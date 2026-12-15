@@ -216,3 +216,13 @@ def test_progression_is_runs_after_10_20_30_50_75_100_150_balls_faced_and_none_b
     assert bat[(pid("A1"), 1)]["pr"] == [21, 31, None, None, None, None, None]
     assert bat[(pid("A2"), 1)]["pr"] == [None] * 7  # three balls: out before ten
     assert bat[(pid("A4"), 1)]["pr"] == [0, 0, 0, 0, 0, None, None]
+
+
+def test_chase_target_runs():
+    """Base innings.target.runs is published as tg; bat-first stays None."""
+    a = scripted("X", ["A1", "A2"], {"A1": dict(runs=50, out=True), "A2": dict(runs=10, out=False)}, ["B1"], pad_to=60)
+    b = scripted("Y", ["C1", "C2"], {"C1": dict(runs=40, out=False), "C2": dict(runs=0, out=False)}, ["B1"], pad_to=60)
+    b["target"] = {"runs": 61, "overs": 20}
+    m = parse_match("m", doc("2024-06-01", ("X", "Y"), [a, b], winner="Y"))
+    assert m["innings"][0].get("tg") is None
+    assert m["innings"][1]["tg"] == 61

@@ -36,6 +36,7 @@ import { Text } from "@/ui/text";
 import { Bleed } from "@/ui/bleed";
 import { cap, color, font, num, radius, space, type, fs, surface, rhythm, t, state, icon } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
+import { FixtureWinProb } from "@/ui/win-prob";
 
 /** Past games listed before "Show more": a busy ground has hundreds, and each is a card. */
 const PAGE = 8;
@@ -97,6 +98,7 @@ export function GroundPage({ venue, fixtureId, from }: { venue?: string; fixture
         </View>
 
         {g.primary >= 0 ? <GroundStats store={store} venueIndexes={g.venueIndices} fmt={activeFmt} gender={gender} /> : null}
+        {from ? <FixtureWinProb store={store} fx={from} /> : null}
 
         {activeSection === "markets"
           ? <GroundMarkets store={store} venueIndexes={g.venueIndices} fmt={activeFmt} gender={gender} />

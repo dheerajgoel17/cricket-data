@@ -116,6 +116,10 @@ def parse_match(mid: str, doc: dict) -> dict | None:
         opp = info["teams"][1 - info["teams"].index(team)]
         r = _parse_innings(inn, people, bpo)
         r["team"], r["opp"], r["no"] = team, opp, k
+        # chase target runs when Base sets them (D/L and ordinary +1); None when absent (bat-first innings)
+        tgt = inn.get("target") if isinstance(inn.get("target"), dict) else None
+        runs_tgt = (tgt or {}).get("runs")
+        r["tg"] = int(runs_tgt) if isinstance(runs_tgt, (int, float)) and runs_tgt > 0 else None
         innings.append(r)
         for p, b in r["bat"].items():
             bat.append({"pid": p, "inn": k, "team": team, "opp": opp, **b})

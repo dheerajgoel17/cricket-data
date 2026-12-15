@@ -837,7 +837,8 @@
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/bleed.tsx",
-      "mobile/src/ui/tab-fade.tsx"
+      "mobile/src/ui/tab-fade.tsx",
+      "mobile/src/ui/win-prob.tsx"
     ]
   },
   {
@@ -1769,6 +1770,19 @@
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/win-prob.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "FixtureWinProb",
+      "WinProbPlot"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/empty-state.tsx"
     ]
   },
   {
@@ -2832,6 +2846,18 @@
     "dependencies": []
   },
   {
+    "path": "site/src/components/app/win-prob.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "FixtureWinProb",
+      "WinProbPlot"
+    ],
+    "dependencies": [
+      "site/src/components/app/empty-state.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/layout/GlobalSearch.tsx",
     "platform": "web",
     "route": false,
@@ -3386,6 +3412,7 @@
       "site/src/components/app/status-label.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/win-prob.tsx",
       "site/src/components/ui/switch.tsx",
       "site/src/components/ui/tabs.tsx",
       "site/src/components/app/page.tsx",
@@ -3432,6 +3459,7 @@
       "site/src/components/app/market-panel.tsx",
       "site/src/components/app/match-preview.tsx",
       "site/src/components/app/fixture-ground.tsx",
+      "site/src/components/app/win-prob.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/page.tsx",

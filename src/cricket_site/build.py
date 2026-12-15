@@ -58,6 +58,7 @@ def _compact(m: dict) -> dict:
     out["inn"] = [pack_inn(i) for i in m["innings"]]
     out["ov"] = [i.get("ov") or [] for i in m["innings"]]
     out["fow"] = [i.get("fow") or [] for i in m["innings"]]
+    out["tg"] = [i.get("tg") for i in m["innings"]]  # chase target runs per innings (null when bat-first / unknown)
     out["bat"] = [(p, i["no"], i["team"], i["opp"], v["o"], v["r"], v["b"], v["f"], v["s"], v["k"], v["tb"], v["mt"], v.get("pr"))
                   for i in m["innings"] for p, v in i["bat"].items()]
     out["bowl"] = [(p, i["no"], i["opp"], i["team"], v["w"], v["rc"], v["bb"])
@@ -184,7 +185,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
              "teams": [d["team_a"], d["team_b"]], "winner": d.get("winner", ""),
              "res": 0 if d.get("winner") else 2, "overs": 0, "bpo": 6, "days": 1, "first": "", "q": -1,
              "toss_winner": (d.get("toss_winner") or "").strip(), "toss_decision": (d.get("toss_decision") or "").strip().lower(),
-             "mc": 0, "ts": 0, "ho": 0, "mw": 0, "dls": int(_dls_margin(d)), "pv": 1, "inn": [], "ov": [], "bat": [], "bowl": [], "fld": [], "parts": [], "aliases": [], "xi": [], "xq": 0}
+             "mc": 0, "ts": 0, "ho": 0, "mw": 0, "dls": int(_dls_margin(d)), "pv": 1, "inn": [], "ov": [], "fow": [], "tg": [], "bat": [], "bowl": [], "fld": [], "parts": [], "aliases": [], "xi": [], "xq": 0}
         registry: dict[str, str] = {}
         for p in d.get("players", []):
             stat["rows"] += 1
@@ -240,7 +241,7 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
     if not parsed or len(parsed["innings"]) < 1:
         return
     c = _compact(parsed)
-    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "bat", "bowl", "parts"):
+    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "tg", "bat", "bowl", "parts"):
         m[k] = c[k]
     if c["fld"]:  # the deliveries' own fielding credits; else the scraped totals stay
         m["fld"] = c["fld"]
@@ -317,7 +318,7 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
             "n30": sum(30 <= x < 50 for x in sc), "n50": sum(50 <= x < 100 for x in sc),
             "n100": sum(x >= 100 for x in sc), "n10": sum(x >= 10 for x in sc),
             "nsd": sum(1 <= x <= 9 for x in sc), "nduck": None,  # dismissals (and so ducks) are not on a totals-only card
-            "ho": None, "mc": None, "ts": ts, "ex": ex, "ro": None, "mw": None, "ov": [],
+            "ho": None, "mc": None, "ts": ts, "ex": ex, "ro": None, "mw": None, "ov": [], "tg": None,
             "tops": [pid for pid, r in side[t]["tops"] if r == ts and ts > 0],
         })
     if len(inns) < 2:
@@ -328,6 +329,7 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
     m["ts"] = max(i["ts"] for i in inns)
     m["inn"] = [pack_inn(i) for i in inns]
     m["ov"] = [i.get("ov") or [] for i in inns]
+    m["tg"] = [i.get("tg") for i in inns]
     winner = next((t for t in teams if d.get("winner") and _norm_team(t) == _norm_team(d["winner"])), "")  # in the innings' own spelling
     m["q"] = qualifies({"fmt": fmt, "overs": m["overs"], "bpo": m["bpo"], "innings": inns, "res": m["res"], "days": m["days"], "winner": winner, "dls": _dls_margin(d)})
     stat["with_totals_innings"] = stat.get("with_totals_innings", 0) + 1
@@ -575,7 +577,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         except ValueError:
             return 0
 
-    inn_col, ov_col, fow_col, dd_col = [], [], [], []
+    inn_col, ov_col, fow_col, tg_col, dd_col = [], [], [], [], []
     nstat = len(INN_STATS)
     unnamed = event_ix.get("")
     evshards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list)})
@@ -589,6 +591,8 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         ov = m.get("ov")
         ov_col.append(ov if ov is not None else [[] for _ in m["inn"]])
         fow_col.append(m.get("fow") or [])
+        tg = m.get("tg")
+        tg_col.append(tg if tg is not None else [None for _ in m["inn"]])
         dd_col.append(_match_days(m, days_by_id, days_by_pair))
         for r in m["bat"]:
             pid = r[0]
@@ -638,7 +642,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
                 _push(shards[shard_of(pid)]["xi"], XI_KEYS, (pix[pid], mi))
         for pid, nm in m.get("aliases", []):
             aliases[pid].add(nm)
-    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
+    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "tg": tg_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
             "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "evshards": evshards, "aliases": aliases, "team_ix": team_ix}
 
 
@@ -885,6 +889,7 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     cols["inn"] = A["inn"]
     cols["ov"] = A["ov"]
     cols["fow"] = A["fow"]
+    cols["tg"] = A.get("tg") or [[None for _ in row] for row in A["inn"]]
     cols["dd"] = A.get("dd") or [[] for _ in A["ms"]]
     (out / "matches.json").write_text(dump(cols), encoding="utf-8")
     ps = A["pstat"]
@@ -897,7 +902,7 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
              "teams": [{"n": t, "g": g} for t, g in A["teams"]], "venues": A["venues"], "events": A["events"],
              "hosts": A["hosts"],
 
-             "kinds": KINDS, "formats": FORMAT_NAMES, "nshard": NSHARD, "pp": 1, "ev": sorted(A.get("evshards", {}))}
+             "kinds": KINDS, "formats": FORMAT_NAMES, "nshard": NSHARD, "pp": 1, "tg": 1, "ev": sorted(A.get("evshards", {}))}
     (out / "index.json").write_text(dump(index), encoding="utf-8")
     for e, d in sorted(A.get("evshards", {}).items()):
         (out / "ev" / f"{e}.json").write_text(dump({k: dict(v) for k, v in d.items()}), encoding="utf-8")
