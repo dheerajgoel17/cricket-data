@@ -117,7 +117,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         let pages = read, sv = lay(pages), card = cardFromRows(rows, pages.card);
         if (kept && (!sv || !card)) { pages = await readPages(m); sv = lay(pages); card = cardFromRows(rows, pages.card); } // whatever falls back is shown from a fresh page
         if (pages.live || pages.card || pages.details) html.set(m.url, pages);
-        else if (held) pages = held;
+        else if (held && now() - held.t < STALE_LIVE_MS) pages = held; // a page that cannot be read again is used for a few minutes, not for ever: its status would hold a finished match in play
         if (sv) fast.add(m);
         return parseGot(m, pages, sv ? parseMatchRecord(sv) : parseMatchPage(pages.live), card || parseCardPage(pages.card));
       };

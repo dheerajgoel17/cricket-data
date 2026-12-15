@@ -1886,3 +1886,15 @@ test("buildMatch closes a match the scores settle, but not one with a rain-revis
   assert.equal(buildMatch({ ...row, summary: "Delta need 10 runs in 6 balls (DLS)" }, null, chasing).status, "live");
   assert.equal(buildMatch({ ...row, summary: "Rain delay" }, null, card).status, "live");
 });
+
+test("a match one list calls finished stays finished when the other list still shows it in play", () => {
+  const done = { id: "9X", url: "/m/9x", status: "final", summary: "Gamma won by 56 runs", teams: [{ name: "Gamma", display: "225/4 (20.0 ov)" }, { name: "Delta", display: "169/10 (18.4 ov)" }] };
+  const lagging = { id: "9X", url: "/m/9x", status: "live", summary: "", teams: [{ name: "Gamma", display: "225/4 (20.0 ov)" }, { name: "Delta", display: "169/10 (18.4 ov)" }] };
+  for (const [a, b] of [[[done], [lagging]], [[lagging], [done]]]) {
+    const [m] = mergeSchedule(a, b);
+    assert.equal(m.status, "final");
+    assert.equal(m.summary, "Gamma won by 56 runs");
+  }
+  const laggingWord = { ...lagging, summary: "Live" };
+  assert.equal(mergeSchedule([done], [laggingWord])[0].status, "final", "a bare Live word does not outweigh a result");
+});
