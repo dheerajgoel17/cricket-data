@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — Prop rows: Expected / NB p (pipeline fit)
+- **Path:** `site/src/components/app/hot-props.tsx` (`NbFitMark`, dense **Expected** column), `mobile/src/ui/prop-row.tsx`, `engine/props-view.js` (`nbFitTag`), catalogue `row-density-demos.tsx`
+- **Change:** Prop rows show the pipeline NB mean and P(over) when `book_lines.json` carries `expected` / `model_prob`. Labels are **Expected** and **NB p**, distinct from hit-rate **Model edge** / compact **Edge**. Both fields are omitted when there is no fit. Fancy rows are unchanged.
+- **Callers:** Hot props, fixture Props, Home mix compact meta, app PropRow; `/design-system` rows stage.
+
 ### 2026-12-14 — Reverted: the Dec 13 design changes
 - **Path:** shell, desktop layouts, empty states, labels and units, share cards (PRs #609, #611, #613, #615, #618)
 - **Change:** all five were reverted at the owner's request, so `NotFoundState`, `MiniBarsLegend`, the FixtureRail grid, DirectoryList columns, the team rail, the shell width cap and header search pill, the edge % format and zone labels, and card version 19 are gone. Components and tokens are as they were on Dec 12. Data fixes merged since, the server 404s and page titles (#624), the home first paint fix (#625) and the status page stay.

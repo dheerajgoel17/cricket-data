@@ -26,6 +26,18 @@ export const sideRate = (p, side) => (p == null ? null : side === "under" ? 1 - 
 /** What the label under a model edge says: the side when there is an edge, "No edge" when even the better side is below the price, nothing without a figure. */
 export const edgeTag = (edge, side) => (edge == null ? "" : edge > 0 ? (side === "under" ? "Under" : "Over") : "No edge");
 
+/** Pipeline NB mean on a prop row. Empty when that line has no fit. Distinct from hit-rate `edgeTag` / "Model edge". */
+export const expectedLabel = (expected) => (Number.isFinite(expected) ? String(expected) : "");
+/** Pipeline NB P(over the listed line), as a percent. Empty when that line has no fit. */
+export const modelProbLabel = (p) => (Number.isFinite(p) ? `${Math.round(p * 100)}%` : "");
+/** Compact caption: "Expected 21.4 · NB p 48%". Empty when both fields are missing. */
+export function nbFitTag(expected, modelProb) {
+  const exp = expectedLabel(expected), p = modelProbLabel(modelProb);
+  if (!exp && !p) return "";
+  if (exp && p) return `Expected ${exp} · NB p ${p}`;
+  return exp ? `Expected ${exp}` : `NB p ${p}`;
+}
+
 /** His record at the match's ground, as a note: from `GROUND_MIN_GAMES`, with a tone when it is lopsided (75% or better: `good`, 25% or worse: `bad`). Null before then. */
 export const GROUND_MIN_GAMES = 2;
 export function groundNote(ven) {

@@ -4,6 +4,10 @@ The pipeline already holds these rows (to price value bets) and used to discard 
 player was matched to the Base registry, so the site can show the market's line and decimal odds on that player's page
 and use the market line as the default. Prices are decimal back prices only; no stake advice is made here.
 
+When the negative-binomial model fitted a whole-match O/U line, ``attach_model`` copies ``expected`` (the NB mean) and
+``model_prob`` (P the player finishes over the line) onto that published row. Both keys are omitted when there is no fit
+(innings lines, points, a player the model skipped). They are not a price and not the site's hit-rate "Model edge".
+
 A line is the whole match's unless it carries ``inn``: 1 or 2, the player's own side's first or second innings, which only a Test has. A Test's first-innings line is
 a different bet from its match total (a book's 26.5 for the first innings and 72.5 for the match are two lines of one player), so ``inn`` is part of the line's key here,
 in the archive and in the site's chart. A line with no ``inn`` is the whole match, which is how every line filed before the field existed reads.
@@ -106,6 +110,51 @@ def book_lines(rows: list[dict], generated_at: str, fancy: list[dict] | None = N
             lines.append({**g, "books": books})
     lines.sort(key=lambda x: (x["start_utc"] or "", x["player"] or "", x["stat"], x.get("inn", 0), x["line"]))
     return {"generated_at_utc": generated_at, "lines": lines, "events": prop_events(rows), "fancy": scoped_fancy}
+
+
+def _model_key(row: dict) -> tuple:
+    return (row.get("pid") or row.get("player_id"), row.get("stat"), row.get("inn") or 0, row.get("line"), row.get("match"))
+
+
+def _model_key_loose(row: dict) -> tuple:
+    return (row.get("pid") or row.get("player_id"), row.get("stat"), row.get("inn") or 0, row.get("line"))
+
+
+def attach_model(book: dict, fits: dict) -> int:
+    """Stamp ``expected`` (NB mean) and ``model_prob`` (P over the line) onto matching player lines.
+
+    ``fits`` is ``{(pid, stat, inn, line[, match]): (expected, model_prob)}``. A five-part key wins over the
+    four-part one when both exist. Either value may be omitted (``None``): that key is not written. A line with
+    no fit keeps a previous run's numbers if they are real, and never gains ``null`` keys. Returns how many
+    lines carry at least one of the fields after the pass.
+    """
+    exact, loose = {}, {}
+    for key, val in (fits or {}).items():
+        if not val or len(key) < 4:
+            continue
+        if len(key) >= 5:
+            exact[key[:5]] = val
+        loose[key[:4]] = val
+    n = 0
+    for ln in book.get("lines") or []:
+        fit = exact.get(_model_key(ln)) or loose.get(_model_key_loose(ln))
+        if fit is not None:
+            expected, model_prob = fit[0], fit[1]
+            if expected is None:
+                ln.pop("expected", None)
+            else:
+                ln["expected"] = expected
+            if model_prob is None:
+                ln.pop("model_prob", None)
+            else:
+                ln["model_prob"] = model_prob
+        if ln.get("expected") is None:
+            ln.pop("expected", None)
+        if ln.get("model_prob") is None:
+            ln.pop("model_prob", None)
+        if "expected" in ln or "model_prob" in ln:
+            n += 1
+    return n
 
 
 LIVE_KEEP = dt.timedelta(hours=40)  # buffer past the site's 24 h keep so a late pull still has the closing line
@@ -456,7 +505,8 @@ def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list |
             k = (b.get("source"), b.get("kind"))
             if k not in books:
                 books[k] = b
-        return {**cur, "books": [books[k] for k in sorted(books)]}
+        kept = {k: old[k] for k in ("expected", "model_prob") if k in old and k not in cur}
+        return {**cur, **kept, "books": [books[k] for k in sorted(books)]}
 
     out = dict(book)
     for kind in kinds:
