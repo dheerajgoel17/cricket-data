@@ -39,26 +39,6 @@
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-13T19:35:31.121208+00:00"
  },
- "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_fours||Nathan McSweeney under 2.5|2.5|under": {
-  "edge": 0.1279,
-  "start_utc": "2026-12-15T08:15:00Z",
-  "alerted_at": "2026-12-13T20:36:25.209040+00:00"
- },
- "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_sixes||Josh Philippe under 0.5|0.5|under": {
-  "edge": 0.093,
-  "start_utc": "2026-12-15T08:15:00Z",
-  "alerted_at": "2026-12-13T20:36:25.209040+00:00"
- },
- "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_runs||Nathan McSweeney under 22.5|22.5|under": {
-  "edge": 0.0643,
-  "start_utc": "2026-12-15T08:15:00Z",
-  "alerted_at": "2026-12-13T20:36:25.209040+00:00"
- },
- "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_fours||Josh Philippe under 1.5|1.5|under": {
-  "edge": 0.0532,
-  "start_utc": "2026-12-15T08:15:00Z",
-  "alerted_at": "2026-12-13T22:35:36.243140+00:00"
- },
  "female|India Women|South Africa Women|2026-12-16|batter_milestone||Pratika Rawal 50+ no|49.5|under": {
   "edge": 0.0501,
   "start_utc": "2026-12-16T08:00:00Z",
@@ -68,11 +48,6 @@
   "edge": 0.0818,
   "start_utc": "2026-12-16T08:00:00Z",
   "alerted_at": "2026-12-14T01:35:40.310040+00:00"
- },
- "male|Brisbane Heat|Sydney Sixers|2026-12-15|batter_runs||Nathan McSweeney under 21.5|21.5|under": {
-  "edge": 0.0638,
-  "start_utc": "2026-12-15T08:15:00Z",
-  "alerted_at": "2026-12-14T02:35:21.974254+00:00"
  },
  "male|India|Sri Lanka|2026-12-16|batter_milestone||KL Rahul 50+ no|49.5|under": {
   "edge": 0.1277,
