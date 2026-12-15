@@ -2,7 +2,7 @@
 
 Scrapers such as Source A give full names ("Harry Brook"); Base uses initials ("HC Brook") and an 8-hex
 registry id. `link_players` fills `player_id` in provisional files from, in order:
-  0. an unambiguous hand-checked source player key from player_identity.csv;
+  0. an unambiguous hand-checked source player key from player_identity.csv (a minted row of the same name on the same team joins that id too);
   1. data/mappings/player_aliases.csv (raw_name, team, player_id), team may be blank (and a name all its aliases give to one player
      stands in for a minted id on any other team);
   2. an exact name match within the team's canonical roster;
@@ -328,6 +328,20 @@ def _same_person(pid: str, pl: dict, day: str, base: dict[str, tuple[str, str, s
     return not given or not owner or any(_similar(t.lower(), owner) for t in _tokens(raw)[:-1])  # any given word: some names lead with the family's
 
 
+def _named_by_checked_key(docs: list[dict], source_players: dict[str, str]) -> dict[tuple[str, str, str], str]:
+    """(gender, full name, team) -> id, for a name whose rows on that team the source's own hand-checked key (player_identity.csv) gives to one player.
+
+    A row scraped before the key was checked, or from a page that carried no key, got the name's minted id; this lets that row join the
+    player's checked id, so one player never keeps two histories (Nathan McSweeney's Australia A one-dayers sat under a minted id while
+    his other rows had his Base id). Scoped to the team: a name alone is not one person (Afghanistan's Rashid Khan is not Nepal's)."""
+    ids: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+    for doc in docs:
+        for pl in doc.get("players", []):
+            if (pid := source_players.get(pl.get("source_player_id", ""), "")) and _key(pl.get("player", "")) and _team(pl.get("team", "")):
+                ids[(_gender(doc.get("gender", ""), pl.get("team", "")), _key(pl["player"]), _team(pl["team"]))].add(pid)
+    return {k: next(iter(v)) for k, v in ids.items() if len(v) == 1}
+
+
 def link_players(store: Store, today: date | None = None) -> dict[str, int]:
     """Fill player_id in every provisional JSON file; write data/provisional_unmatched.csv."""
     rosters, aliases = build_rosters(store), load_aliases(store)
@@ -347,6 +361,7 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
     paths, docs = [p for p, _ in saved], [d for _, d in saved]
     base = base_players(store)
     owners = _owners(docs, base, rosters, aliases)
+    keyed = _named_by_checked_key(docs, source_players)
     for path, doc in zip(paths, docs, strict=True):
         stats["files"] += 1
         changed = False
@@ -376,7 +391,7 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
                 old_pid = pl["player_id"]
                 alias = checked or aliases.get((_key(pl.get("player", "")), _team(pl.get("team", "")))) or aliases.get((_key(pl.get("player", "")), ""))
-                alias = alias or named.get((g, _key(pl.get("player", ""))))
+                alias = alias or named.get((g, _key(pl.get("player", "")))) or keyed.get((g, _key(pl.get("player", "")), _team(pl.get("team", ""))))
                 if alias and alias != old_pid and old_pid == minted_id(pl.get("player", ""), g) and pid_counts[alias] == 0:
                     pl["player_id"], changed = alias, True
                     pid_counts[old_pid] -= 1
@@ -421,7 +436,8 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
                 if new_to_base(pl.get("player", ""), pl.get("team", ""), rosters, everyone, g) and (m := minted_id(pl["player"], g)) not in base_ids:
                     pid, minted_now = m, True
-            if minted_now and (known := named.get((_gender(doc.get("gender", ""), pl.get("team", "")), _key(pl["player"])))):
+            if minted_now and (known := named.get((_gender(doc.get("gender", ""), pl.get("team", "")), _key(pl["player"])))
+                               or keyed.get((_gender(doc.get("gender", ""), pl.get("team", "")), _key(pl["player"]), _team(pl.get("team", ""))))):
                 pid, minted_now = known, False
             if pid and pid_counts[pid] > 0:
                 cands = pid

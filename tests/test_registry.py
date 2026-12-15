@@ -361,3 +361,26 @@ def test_the_sources_own_player_key_decides_over_the_name(tmp_path):
     link_players(store)
     ids = [json.loads(p.read_text())["players"][0]["player_id"] for p in paths]
     assert ids[:3] == ["9b3b9987"] * 3 and ids[3] != "9b3b9987"
+
+
+def test_a_minted_row_joins_the_id_the_source_key_gives_the_same_name_on_the_same_side(tmp_path):
+    # Nathan McSweeney: two Australia A one-dayers kept a minted id while the third, carrying the source key, had his Base id.
+    store = Store(tmp_path)
+    (tmp_path / "mappings").mkdir()
+    (tmp_path / "mappings" / "player_identity.csv").write_text("player_id,source_id,note\ne94d2d50,5FQ,checked\n")
+    (tmp_path / "provisional").mkdir()
+    minted = minted_id("Nathan McSweeney", "male")
+
+    def save(mid, team, pid, key=""):
+        row = {"player": "Nathan McSweeney", "team": team, "player_id": pid, **({"source_player_id": key} if key else {})}
+        f = tmp_path / "provisional" / f"{mid}.json"
+        f.write_text(json.dumps({"match_id": mid, "date": "2026-10-09", "gender": "male", "players": [row]}))
+        return f
+
+    keyed = save("m3", "Australia A", "e94d2d50", "5FQ")
+    old = save("m2", "Australia A", minted)
+    other_side = save("m9", "Some Club XI", minted)  # the same name on another side is not known to be him
+    assert link_players(store)["linked"] == 1
+    ids = {f.stem: json.loads(f.read_text())["players"][0]["player_id"] for f in (keyed, old, other_side)}
+    assert ids == {"m3": "e94d2d50", "m2": "e94d2d50", "m9": minted}
+    assert link_players(store)["files_changed"] == 0
