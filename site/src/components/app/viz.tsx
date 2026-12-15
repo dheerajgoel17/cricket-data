@@ -67,7 +67,7 @@ export function DismissalMix({ profile, caption }: { profile: MixProfile | null 
       </div>
     );
   }
-  const total = slices.reduce((t, s) => t + s.n, 0);
+  const total = slices.reduce((t: number, s: { n: number }) => t + s.n, 0);
   if (slices.length >= 3) return <OutcomeDonut slices={slices} center={String(total)} caption={caption} />;
   return <KindBars slices={slices} caption={caption} />;
 }
