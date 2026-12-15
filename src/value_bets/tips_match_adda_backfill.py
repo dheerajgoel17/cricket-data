@@ -9,8 +9,12 @@ from datetime import datetime
 from .tips_poll import post_tips
 
 KEY = "match_adda_plays"
-MARKETS = {"match_winner", "team_total_runs", "match_total_fours", "match_total_sixes", "match_total_boundaries"}
+MARKETS = {
+    "match_winner", "team_total_runs", "team_total_fours", "team_total_sixes",
+    "match_total_fours", "match_total_sixes", "match_total_boundaries",
+}
 FIELDS = {"post", "posted_at", "start_utc", "match_a", "match_b", "market", "team", "side", "line", "odds", "units", "inn"}
+_OVERS = re.compile(r"^overs_([1-9]\d?)$")
 
 
 def date(s):
@@ -18,6 +22,10 @@ def date(s):
     if d.tzinfo is None:
         raise ValueError("time zone required")
     return d
+
+
+def _market_ok(market: str) -> bool:
+    return market in MARKETS or bool(_OVERS.fullmatch(market))
 
 
 def normalize(rows):
@@ -35,7 +43,7 @@ def normalize(rows):
             if row["match_a"].casefold() == row["match_b"].casefold() or row["team"] not in ("", row["match_a"], row["match_b"]):
                 raise ValueError
             market = row["market"]
-            if market not in MARKETS or row["side"] not in {"over", "under"} or type(row["inn"]) is not int or not 0 <= row["inn"] <= 2:
+            if not _market_ok(market) or row["side"] not in {"over", "under"} or type(row["inn"]) is not int or not 0 <= row["inn"] <= 2:
                 raise ValueError
             if any(type(row[k]) not in (int, float) or not math.isfinite(row[k]) for k in ("odds", "units", "line")):
                 raise ValueError
@@ -43,7 +51,9 @@ def normalize(rows):
                 raise ValueError
             if market == "match_winner" and (not row["team"] or row["side"] != "over" or row["line"] != 0.5 or row["inn"]):
                 raise ValueError
-            if market == "team_total_runs" and (not row["team"] or not row["inn"]):
+            if market.startswith("team_total_") and not row["team"]:
+                raise ValueError
+            if _OVERS.fullmatch(market) and not row["team"]:
                 raise ValueError
             if market.startswith("match_total_") and (row["team"] or row["inn"]):
                 raise ValueError
