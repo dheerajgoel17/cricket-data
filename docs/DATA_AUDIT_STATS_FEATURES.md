@@ -29,8 +29,8 @@ rule 4), no large data files committed, no app or pipeline changes.
 | # | Feature | Data we have today | Free source available | Gaps | Verdict | Effort |
 |---|---|---|---|---|---|---|
 | 1 | Batter vs pace/spin, batter vs bowler, bowler vs LHB/RHB | Per-player match totals only. **No** ball-level pair table in `data/` or the built site. Base has 11.88M deliveries and 686,082 batter-bowler pairs, 414,841 of them ≥6 balls [verified] | Base ball-by-ball (already downloaded every build and thrown away after parsing); bowling style + batting hand in the source's player page via `data/profiles/profiles.csv` | Style known for 67–77% of deliveries, hand for 66–79%; nothing published; profile fetch covers 6,473 of ~16k players | **Buildable with pipeline work** | New builder pass over the zip + a published pair/split file + engine + UI. Central: one new engine module, called from the player page and the fixture page |
-| 2 | Phase splits (PP / middle / death) for teams + stat heatmaps | **Teams: yes**, `matches.json` `ov` (over tape, 96.0% of matches) and `inn` [verified]. **Players: no** — no per-phase breakdown anywhere | Base ball-by-ball for player phases (powerplays blocks in 100% of T20 and 92.6% of ODI innings [verified]); the live source's `S` 5-over checkpoints for teams in play | Player phase split needs a builder pass (deliveries × innings phase). Heatmap shell exists (`RateHeatStrip`) but is 1-D | **Team: buildable now. Player: buildable with pipeline work** | Engine-only for team phases (read `ov` at over 6/15/20); builder pass + shard column for players |
-| 3 | Manhattan (runs per over) and worm (cumulative + wicket markers) | Fully derivable now: `ov` (cumulative runs after each completed over) + `fow` (runs at each wicket), 23,737 matches have both [verified] | Nothing extra needed for Manhattan. Exact wicket **over** needs a builder pass (see evidence) | `fow` is runs only — no ball/over. From the tape alone the wicket's over is right within one over 97.5% of the time but exact only 44.4% [verified]; cumulative partnership balls give an exact match in 300/315 innings (95%) [verified] | **Manhattan: buildable now. Worm with exact markers: buildable with pipeline work** | Manhattan: one UI component over `ov`. Worm: +1 builder column (wicket overs), or accept ±1 over |
+| 2 | Phase splits (PP / middle / death) for teams + stat heatmaps | **Teams: yes on Base**, `matches.json` `ov` (over tape, 96.0% of matches) and `inn` [verified] — but only **31% of recent matches still on the live source's copy** have a tape (§2.4). **Players: no** — no per-phase breakdown anywhere | Base ball-by-ball for player phases (powerplays blocks in 100% of T20 and 92.6% of ODI innings [verified]); the live source's `S` 5-over checkpoints for teams in play | Player phase split needs a builder pass. Tape missing for the last 3–4 days unless filled from the live source | **Team: buildable now for Base matches; needs pipeline work to cover the live window. Player: buildable with pipeline work** | Engine-only for team phases (read `ov` at over 6/15/20); builder pass + shard column for players; + a live-window tape source |
+| 3 | Manhattan (runs per over) and worm (cumulative + wicket markers) | Fully derivable: `ov` + `fow`, 23,737 matches have both [verified] — **but on 31% of the matches in the last 30 days** (§2.4) | Nothing extra for Manhattan on Base. The live source's `S` checkpoints give 5-over runs for the current match (populated on 3 of 14 sampled pages). Exact wicket **over** needs a builder pass | `fow` is runs only — no ball/over. From the tape alone the wicket's over is right within one over 97.5% of the time but exact only 44.4% [verified]; cumulative partnership balls give an exact match in 300/315 innings (95%) [verified]. Blank for the live window | **Manhattan: buildable now (Base), with a live-window gap. Worm with exact markers: buildable with pipeline work** | Manhattan: one UI component over `ov`. Worm: +1 builder column, or accept ±1 over. Live window: needs the tape on the provisional copy |
 | 4 | Dismissal profile (batter how-out, bowler wicket types) | Batter: `p/NN.json` `bat.k` — caught 46.3%, bowled 16.0%, lbw 9.1%, run out 5.3%, stumped 2.2%, c&b 2.4% of 446,923 Base innings [verified]. Bowler: **nothing** (`bowl` carries only `w c n`) | Both are in Base `wickets[].kind`, keyed to the bowler on the same delivery [verified] | `k = -1` for all 14,635 provisional batting innings (17.1% have a position only) [verified]; bowler-type split needs a builder pass | **Batter: buildable now. Bowler: buildable with pipeline work** | Batter: engine + small component. Bowler: builder column on the bowl row |
 | 5 | Expected runs / expected wickets ("cricket xG") next to lines | A fitted NB model already produces `expected` (μ) and `model_prob` per priced selection — but only in `value_bets_latest.json` / `value_bets/out/` alerts, **not** in `book_lines.json` and **not** on the site [verified] | The existing model (`propmodel.py`, walk-forward, `docs/MODEL_BACKTEST.md`) | Nothing published per line; no ball-level / shot-quality xR is possible without spatial data; 12 model fits only (runs/sixes/fours/wkts × T20/ODI/MULTI) | **Publish the existing expectation: buildable with small pipeline work. Ball-level xG: blocked** | Pipeline: add `expected`/`prob` to each `book_lines.json` row (already computed upstream). Site: one column/panel. Blocked part: needs a paid spatial feed |
 | 6 | Umpire pages (matches, LBW share, wides/no-balls, DRS + overturns) | **Nothing published.** Base carries `info.officials` (umpires 95.5%, tv 49.4%, referees 81.4% of matches) with registry ids, and 17,622 `review` records in 4,987 matches (21.1%) [verified]. The live source has **no** official field on any page sampled [verified] | All of it from Base, free | Builder drops `officials` and `review` entirely (`parse.py` reads neither). Reviews exist only in T20 (21.9% of matches), ODI (35.5%) and Test (64.2%) — none in MDM/ODM/IT20 [verified] | **Buildable with pipeline work** | Parser + builder + a new `um/` shard set + route + engine module. Largest genuinely-new dataset of the list |
@@ -101,6 +101,99 @@ historical corpus (`docs/BALL_BY_BALL.md`, "Role: bridge, not replacement").
 | `profiles.json` | 404 players offline / ~4,646 linkable | roles, hand, style |
 
 Size: 110 MB total (`matches.json` 13.5 MB, `p/` 50 MB, `ev/` 33 MB, `pp/` 13 MB) — relevant to any new published column.
+
+### 2.4 The two sources are one match at two ages — and the handoff is not seamless
+
+This is the constraint that governs every feature below, so it goes before them.
+
+Base publishes a match **3–4 days** after it is played. Until then the site shows the live source's scraped copy
+(`data/provisional/*.json`), and when Base lands, `reconcile` deletes the provisional file and the site's numbers silently
+switch source. So a match has two versions of the same game, and a user can look at it on both sides of the swap.
+
+How much of the recent past is still on the live source's copy [verified, fresh build]:
+
+| Date (2026) | matches | provisional | share |
+|---|---|---|---|
+| 12-15 | 10 | 10 | **100%** |
+| 12-14 | 26 | 22 | **85%** |
+| 12-13 | 19 | 10 | 53% |
+| 12-12 | 14 | 6 | 43% |
+| 12-11 | 9 | 5 | 56% |
+| 12-10 | 11 | 4 | 36% |
+| last 30 days | 480 | 193 | **40%** |
+
+**The two copies do not carry the same fields.** Comparing the last 30 days' matches by which source holds them [verified]:
+
+| Source of that match | matches | `ov` over tape | `fow` | `inn` |
+|---|---|---|---|---|
+| Base | 287 | **287 (100%)** | 287 (100%) | 287 (100%) |
+| live source (provisional) | 193 | **59 (31%)** | 59 (31%) | 175 (91%) |
+
+Consequence, stated plainly: **Manhattan, worm, team phase splits and any win-probability history are empty for the last
+3–4 days** and appear when Base lands — i.e. they work for the matches nobody is betting on and fail for the ones they are.
+The same asymmetry hits the batter dismissal profile (`k = -1` on 14,635 provisional innings), batting position (17.1% on
+provisional vs 100% on Base) and therefore every matchup split.
+
+**And the swap check is weaker than "the two sources match".** `data/reconcile_log.csv` records 286 provisional→Base pairs
+[verified]: **only 1,871 player rows were compared in total** (about 6.5 per match, of which 9 disagreed) and **27 pairs
+compared zero players**; the only other test is a single winner flag per match. `docs/BALL_BY_BALL.md` is stricter for the
+delivery feed (a match is stored only if every batter and innings check reconciles), but the plain scorecard swap — the one
+that moves the site's headline numbers — is not held to that standard.
+
+**Checked directly on 14 matches both sources have published** (2026-12-12/13 fixtures that Base has since landed, compared
+live source → Base, [verified]):
+
+| Compared | Result |
+|---|---|
+| player rows matched by name across the two sources | 117 |
+| disagreements on runs, balls, fours, sixes, wickets, balls bowled, runs conceded, catches, stumpings | **0** |
+| players the live copy has and Base does not | ~14 per match |
+| players Base has and the live copy does not | ~14 per match, same names |
+
+So on the fields the site prices, the two sources do agree — player totals are identical. The mismatches are structural, not
+numeric: each source lists a different roster (a full squad of 20+ vs a card of 10–12 who actually batted or bowled), so any
+per-player feature that counts "players" rather than "players with a row" will differ across the swap for reasons that are not
+about the cricket.
+
+**The scorecard endpoint changed shape on 2026-12-15 and broke the pipeline — confirmed live, fixed in the companion
+`state_at` PR.** The live source began keying the scorecard as `.../api/v3/getSC4?key=<matchId>` instead of
+`.../api/v3/getSC4`. `state_at` compared a strict suffix, so `parse_scorecard` returned `None` on every page [verified]:
+18 of 18 sampled scorecard pages, with the production user agent too. That is not theoretical — it is visible in CI the same
+day [verified]:
+
+| Run (UTC, 2026-12-15) | Result |
+|---|---|
+| 10:47 | `1 saved … 0 failed` — healthy |
+| 12:33 | `0 saved … 4 failed`, 4 × "scorecard unavailable, cannot verify" |
+| 12:52 | `0 saved … 7 failed`, 7 × "scorecard unavailable, cannot verify" |
+
+and in the recent-match job: `provisional: 0 written`, `Matches scraped: 0`, `reconcile: {'pending': 1343, 'stale': 872}` — so
+**no new match was being saved from either path**, while both workflows still reported `success`. The unit tests did not catch
+it because the scorecard fixture keys the card with the **bare** path, which can never exercise the query shape
+(`tests/fixtures/crex/ind_wi_1st_t20_2026_scorecard.html`).
+
+The fix is one line in `state_at` (`src/cricket_data/hosts.py`): drop the query before comparing the suffix, so a key that
+starts carrying `?key=…` keeps matching. Verified: the same URL that returned `None` now parses 2 innings and 22 player rows,
+and `tests/test_source_state_keys.py` pins both key shapes for the scorecard and the schedule.
+
+This is the sharpest illustration of the section's point. The relay between the two sources is the single most fragile part of
+the data layer: an undocumented change on one endpoint silently stopped **both** the live-data path and the Base verification
+path, and neither the health checks nor the fixtures noticed, because both were written against the shape the source used to
+have.
+
+What this means for the features in section 3:
+
+* A feature built only from Base is **correct but absent for the live window**.
+* A feature built from both copies must be **source-invariant**, or it will change under the user at the swap.
+* Any figure whose inputs exist on Base but not on the live copy (tape, `fow`, dismissal kind, position) must say so on the
+  page rather than show a zero.
+
+**Verified gap in the tests:** the scorecard parser's tests pass against a fixture whose state key is host-relative
+(`tests/fixtures/crex/ind_wi_1st_t20_2026_scorecard.html` keys the card as `/api/v3/getSC4`), while live pages key it with a
+query string (`.../api/v3/getSC4?key=<matchKey>`). `parse_scorecard` matched a strict `"/v3/getSC4"` suffix, so it returned
+`None` on 18 of 18 live scorecard pages and on a real Chromium capture [verified]. This was a **live pipeline outage on
+2026-12-15** (§2.4 has the CI evidence); the fixture's key shape could not detect the difference, which is the durable lesson.
+Fixed in `state_at`, with `tests/test_source_state_keys.py` covering both shapes.
 
 ---
 
@@ -623,11 +716,24 @@ Not on the list, but cheap given what we hold. Each is one engine function plus 
 
 ## 5. Cross-cutting findings worth acting on
 
-1. **The biggest gap is not a missing source; it is a discarded one.** Base carries officials, reviews, powerplays, dismissal
+1. **The sources do agree on player totals — verified, and the swap is safe on that one axis.** On the 14 matches both sources
+   have published, 117 matched player rows disagree on **zero** of runs, balls, fours, sixes, wickets, balls bowled, runs
+   conceded, catches and stumpings (§2.4). What differs is *coverage*, not correctness: **40% of the last 30 days' matches are
+   still the live source's copy**, and that copy has an over tape on **31%** of them against Base's **100%**. So the relay is
+   sound for the numbers every existing prop market uses, and unsound for the stats this audit is about.
+   **Recommendation: make source parity a build invariant, not a hope.** The cheapest form is one guard check — for every
+   match both sources hold, the player totals must be identical (they are, today), and every published per-player series must
+   declare which source it came from and whether both copies were available. That is exactly the `guard.py` pattern the repo
+   already uses (a `check_*` function, a row in `run`, a test that feeds it deliberately wrong data).
+2. **The relay is the most fragile part of the data layer, and it failed today.** One undocumented query string on one endpoint
+   silently stopped both the live-score path and the Base verification path; both workflows still reported `success`. Health
+   checks and fixtures were built against the old shape, so nothing noticed (§2.4). Any feature built on this relay inherits
+   that fragility, which is an argument for the parity guard above rather than for more per-feature handling.
+3. **The biggest gap is not a missing source; it is a discarded one.** Base carries officials, reviews, powerplays, dismissal
    kinds per bowler and every batter-bowler pair, and the build throws all of it away because `data/` was designed for
    per-player prop pricing. Features 1, 2 (player side), 4 (bowler side), 6 and 10 are held back by that one decision, not by
    anything the sources lack.
-2. **One live-source finding is a genuine free win.** The scorecard's batter rows carry, in two fields the parser skips, the
+4. **One live-source finding is a genuine free win.** The scorecard's batter rows carry, in two fields the parser skips, the
    **side's balls and runs at the fall of that wicket**. `crex_scorecard._batter` reads indices 0–4 and the dismissal code at
    index 7; indices 5 and 6 are read by nobody:
 
@@ -648,17 +754,17 @@ Not on the list, but cheap given what we hold. Each is one engine function plus 
    1,343 provisional matches that have no tape. It is one line in `_batter` plus a field in the provisional file (and the
    docstring's two field names want swapping at the same time).
    The scorecard page also serves `getWD`: a prose description per wicket ("fuller at the pads line… finds Tariq at short fine").
-3. **`fow` is a half-built field.** It holds runs only. Adding the ball (or over) is one column and unblocks exact worm markers
+5. **`fow` is a half-built field.** It holds runs only. Adding the ball (or over) is one column and unblocks exact worm markers
    and a better win-probability history.
-4. **Two published-data gaps block otherwise-ready features:** the chase `target` (Feature 10) and the model's `expected`
+6. **Two published-data gaps block otherwise-ready features:** the chase `target` (Feature 10) and the model's `expected`
    (Feature 5). Both numbers are already computed somewhere in the repo; neither is published.
-5. **`profiles.csv` is the throttle on every matchup and heatmap feature.** 4.6% of squad rows offline, 38.9% with name
+7. **`profiles.csv` is the throttle on every matchup and heatmap feature.** 4.6% of squad rows offline, 38.9% with name
    matching, 74% of IPL balls with a known bowler style. The fetcher works and is polite; the budget and the ordering are what
    to change.
-6. **Provisional matches are a second-class citizen in exactly the stats the list asks for**: `k = -1` (unknown dismissal) for
+8. **Provisional matches are a second-class citizen in exactly the stats the list asks for**: `k = -1` (unknown dismissal) for
    14,635 innings, position for 17.1%, days/sessions for 2 matches. Any new per-player column should state its provisional
    coverage rather than showing a 0.
-7. **Design-system note for whoever builds these:** three of the visualisations (batter × phase grid, batter × bowler-type
+9. **Design-system note for whoever builds these:** three of the visualisations (batter × phase grid, batter × bowler-type
    grid, worm) are new *shared* chart primitives, not page-local code. Per
    `.cursor/rules/design-system-centralization.mdc` they belong in `site/src/components/app/`, need a `/design-system` stage
    and a `docs/DESIGN_SYSTEM_CHANGELOG.md` entry, and the same job in the app.
