@@ -111,10 +111,10 @@ export function chaseWinProb(state, fmt) {
 
 /** Win-prob series for a chase tape: `{ over, p }` points. Empty when no target / tape. */
 export function winProbSeries({ ov, fow, tg, fmt, bpo = 6 }) {
-  return chaseTape({ ov, fow, tg, fmt, bpo })
-    .map((s) => {
-      const p = chaseWinProb(s, fmt);
-      return p == null ? null : { over: s.over, p, runs: s.runs, wkts: s.wkts, need: s.need };
-    })
-    .filter(Boolean);
+  const out = [];
+  for (const s of chaseTape({ ov, fow, tg, fmt, bpo })) {
+    const p = chaseWinProb(s, fmt);
+    if (p != null) out.push({ over: s.over, p });
+  }
+  return out;
 }
