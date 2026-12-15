@@ -463,9 +463,10 @@ function unescapeState(s) {
   return String(s || "").replace(/&q;/g, '"').replace(/&a;/g, "&").replace(/&s;/g, "'").replace(/&l;/g, "<").replace(/&g;/g, ">");
 }
 
-/** The page's embedded state is keyed by endpoint URL; the host part is not ours to know, so keys are matched by their trailing path. */
+/** The page's embedded state is keyed by endpoint URL; the host part is not ours to know, so keys are matched by their trailing path.
+ * A query (`?key=…`) or pipe-params payload (`|{"type":…}`) on the key is dropped first — the source adds those without notice. */
 export function stateAt(state, suffix) {
-  const k = Object.keys(state || {}).find((x) => x.endsWith(suffix));
+  const k = Object.keys(state || {}).find((x) => String(x).split("?", 1)[0].split("|", 1)[0].endsWith(suffix));
   return k ? state[k] : undefined;
 }
 
