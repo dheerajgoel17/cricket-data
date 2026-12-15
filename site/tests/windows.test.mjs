@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { barState, windowRate, windowRates } from "@cricket/engine/windows.js";
+import { barState, curveAt, curveLines, hitRateCurve, windowRate, windowRates } from "@cricket/engine/windows.js";
 
 const e = (value, extra = {}) => ({ value, ...extra });
 // oldest -> newest: 3, 0, 5, DNP, 2, 4, VOID, 1
@@ -37,6 +37,50 @@ test("windows larger than the history are dropped but All stays", () => {
   const ws = windowRates(entries, 1.5, "over");
   assert.deepEqual(ws.map((w) => w.label), ["L5", "All"]); // 8 fixtures: L10/L20/L30 do not fit
   assert.deepEqual(windowRates([e(1), e(2)], 1.5).map((w) => w.label), ["All"]);
+});
+
+test("hitRateCurve is the windowRate at each half-line (hand-computed, DNP/VOID out)", () => {
+  // played 3, 0, 5, 2, 4, 1 — over 0.5: 5 of 6; over 1.5: 4 of 6; over 4.5: 1 of 6; over 5.5: 0 of 6
+  const pts = hitRateCurve(entries, 0, "over");
+  const at = (line) => pts.find((p) => p.line === line);
+  assert.deepEqual([at(0.5).hits, at(0.5).played, at(0.5).p], [5, 6, 5 / 6]);
+  assert.deepEqual([at(1.5).hits, at(1.5).p], [4, 4 / 6]);
+  assert.equal(at(4.5).hits, 1);
+  assert.equal(at(5.5).p, 0);
+  assert.equal(pts[0].line, 0.5);
+  assert.equal(pts[pts.length - 1].line, 5.5);
+});
+
+test("hitRateCurve uses the same L5 slice as windowRate", () => {
+  const pts = hitRateCurve(entries, 5, "over");
+  const w = windowRate(entries, 5, 1.5, "over");
+  const at = pts.find((p) => p.line === 1.5);
+  assert.deepEqual([at.played, at.hits, at.p], [w.played, w.hits, w.p]);
+});
+
+test("hitRateCurve under side: a value on the line is not a hit", () => {
+  const pts = hitRateCurve([e(2), e(1), e(3)], 0, "under", { focus: 2 });
+  assert.equal(pts.find((p) => p.line === 2).hits, 1); // only the 1
+});
+
+test("hitRateCurve is empty when nothing was played", () => {
+  assert.deepEqual(hitRateCurve([e(null), e(null, { void: true })], 0, "over"), []);
+});
+
+test("curveLines keeps the ends and the focus when thinning", () => {
+  const lines = curveLines(0.5, 50.5, 0.5, 21, 24.5);
+  assert.ok(lines.length <= 21);
+  assert.equal(lines[0], 0.5);
+  assert.equal(lines[lines.length - 1], 50.5);
+  assert.ok(lines.some((x) => x === 24.5));
+});
+
+test("curveAt snaps to the nearest point", () => {
+  const pts = [{ line: 0.5, p: 1 }, { line: 2.5, p: 0.5 }, { line: 4.5, p: 0 }];
+  assert.equal(curveAt(pts, 0).line, 0.5);
+  assert.equal(curveAt(pts, 1).line, 4.5);
+  assert.equal(curveAt(pts, 0.5).line, 2.5);
+  assert.equal(curveAt([], 0.5), null);
 });
 
 test("barState names every kind of bar", () => {

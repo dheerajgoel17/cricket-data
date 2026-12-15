@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — HitRateCurve (hit rate by line)
+- **Path:** `site/src/components/app/hit-rate-curve.tsx`, `mobile/src/ui/hit-rate-curve.tsx`, engine `windows.js` (`hitRateCurve` / `curveAt`), DesignSystem Data stage; ChartBars faint 50%/100% rails
+- **Change:** Curve of hit rate across half-lines from existing ChartBars/windows entries (DNP/VOID out, pushes void, same `windowRate` rules). Exact rates, 0–100% axis, no smoothing. Tap picks the line. Web + app player page; ResultView. Catalogue stage next to ChartBars.
+- **Callers:** `/player/:idx`, ResultView (`/pair`), `/design-system` HitRateCurve stage, app `player/[idx]`.
+
 ### 2026-12-15 — Umpire summary strip
 - **Path:** `site/src/pages/Umpire.tsx`, `site/src/pages/Simple.tsx` (`UmpiresPage`), `mobile/src/app/umpire/[id].tsx`, DesignSystem "Umpire summary strip", `packages/engine/umpires.js`
 - **Change:** New `/umpires` directory and `/umpire/:id` detail (format filter, StatTiles for LBW share / wides / noballs / matches, DRS table). Catalogue stage shows the summary strip plus the honest empty when a format has no reviews. App twin uses the same Metric + EmptyState jobs.
