@@ -14,5 +14,6 @@ test("Enaam has a note on how his lays are graded", () => {
 test("Match Adda note identifies the partial historical record", () => {
   const note = tipsterNote("match_adda_plays");
   assert.match(note.title, /under review/);
-  assert.match(note.items[0], /settled picks only/);
+  assert.match(note.items[0], /settled positions only/);
+  assert.match(note.items[0], /same-stake loss cuts/);
 });

@@ -163,8 +163,10 @@ export function normalizeIngestTip(body, parsed) {
   const tradeLeg = rawTradeLeg && typeof rawTradeLeg === "object" &&
     ["loss_cut", "bookset", "exit"].includes(rawTradeLeg.type) &&
     Array.isArray(rawTradeLeg.evidence) && rawTradeLeg.evidence.length &&
-    rawTradeLeg.evidence.every((tag) => ["caption", "screenshot", "sheet", "scorecard"].includes(tag))
-    ? { type: rawTradeLeg.type, evidence: [...new Set(rawTradeLeg.evidence)].slice(0, 4) } : null;
+    rawTradeLeg.evidence.every((tag) => ["caption", "screenshot", "sheet", "scorecard", "receipt"].includes(tag)) &&
+    (rawTradeLeg.stake_basis == null || rawTradeLeg.stake_basis === "same_stake")
+    ? { type: rawTradeLeg.type, evidence: [...new Set(rawTradeLeg.evidence)].slice(0, 5),
+      ...(rawTradeLeg.stake_basis ? { stake_basis: rawTradeLeg.stake_basis } : {}) } : null;
   return {
     tip: {
       id,

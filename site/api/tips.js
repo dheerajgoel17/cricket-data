@@ -44,7 +44,7 @@ function isTip(row) {
 function cashoutPositions(tips) {
   // A structured add-on links to an earlier entry. The same recorded close identifies one cash-out.
   const tradeParents = new Set(tips.filter((t) => t.trade_leg && t.parent_id).map((t) => t.parent_id));
-  const closed = tips.filter((t) => CASHOUT_STATUSES.includes(t.status) && t.settled_at && t.match_key && Number.isFinite(t.pnl_u) &&
+  const closed = tips.filter((t) => [...CASHOUT_STATUSES, "void"].includes(t.status) && t.settled_at && t.match_key && Number.isFinite(t.pnl_u) &&
     (t.result_value === null || t.trade_leg || tradeParents.has(t.id)));
   const byId = new Map(closed.map((t) => [t.id, t]));
   const changes = new Map();
@@ -53,7 +53,9 @@ function cashoutPositions(tips) {
     const legs = closed.filter((leg) => leg.parent_id === entry.id && leg.trade_leg && Number.isFinite(leg.pnl_u));
     if (!legs.length) continue;
     const pnl = Math.round((entry.pnl_u + legs.reduce((sum, leg) => sum + leg.pnl_u, 0)) * 10000) / 10000;
-    changes.set(entry.id, { status: pnl > 0 ? "won" : pnl < 0 ? "lost" : "push", pnl_u: pnl });
+    const status = entry.status === "void" && legs.every((leg) => leg.status === "void") ? "void" :
+      pnl > 0 ? "won" : pnl < 0 ? "lost" : "push";
+    changes.set(entry.id, { status, pnl_u: pnl });
     for (const leg of legs) changes.set(leg.id, { status: "position_entry", pnl_u: null });
   }
   for (const entry of closed) {

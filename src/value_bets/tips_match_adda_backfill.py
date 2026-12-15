@@ -16,9 +16,9 @@ MARKETS = {
 BASE_FIELDS = {"post", "posted_at", "start_utc", "match_a", "match_b", "market", "team", "side", "line", "odds", "units", "inn"}
 OPTIONAL_FIELDS = {"legs", "sheet_pnl_u"}
 LEG_FIELDS = {"type", "posted_at", "team", "action", "odds", "units", "evidence"}
+LEG_OPTIONAL_FIELDS = {"stake_basis"}
 LEG_TYPES = {"loss_cut", "bookset", "exit"}
 EVIDENCE = {"caption", "screenshot", "sheet", "scorecard", "receipt"}
-# A quote, scorecard, or tracker result cannot prove the price and size of a matched hedge.
 _OVERS = re.compile(r"^overs_([1-9]\d?)$")
 
 
@@ -68,17 +68,26 @@ def normalize(rows):
             previous = date(row["posted_at"])
             latest = date(row["start_utc"])
             for leg in legs:
-                if not isinstance(leg, dict) or set(leg) != LEG_FIELDS or leg["type"] not in LEG_TYPES:
+                if not isinstance(leg, dict) or not LEG_FIELDS.issubset(leg) or not set(leg).issubset(LEG_FIELDS | LEG_OPTIONAL_FIELDS) or leg["type"] not in LEG_TYPES:
                     raise ValueError
                 if not re.fullmatch(r"[\w .&'()-]{2,80}", leg["team"]):
                     raise ValueError
                 if leg["team"] not in (row["match_a"], row["match_b"]):
                     raise ValueError
-                if leg["action"] not in {"back", "lay"} or not isinstance(leg["evidence"], list) or "receipt" not in leg["evidence"] or any(tag not in EVIDENCE for tag in leg["evidence"]):
+                if leg["action"] not in {"back", "lay"} or not isinstance(leg["evidence"], list) or any(tag not in EVIDENCE for tag in leg["evidence"]):
                     raise ValueError
                 if any(type(leg[k]) not in (int, float) or not math.isfinite(leg[k]) for k in ("odds", "units")):
                     raise ValueError
                 if not (1.01 <= leg["odds"] <= 100 and 0 < leg["units"] <= 50):
+                    raise ValueError
+                same_stake = (leg.get("stake_basis") == "same_stake" and market == "match_winner"
+                              and leg["type"] in {"loss_cut", "bookset"} and leg["action"] == "lay"
+                              and leg["team"] == row["team"] and "caption" in leg["evidence"]
+                              and any(tag in leg["evidence"] for tag in ("sheet", "screenshot"))
+                              and math.isclose(leg["units"], row["units"] * (leg["odds"] - 1), abs_tol=0.00005))
+                if leg.get("stake_basis") not in (None, "same_stake") or not ("receipt" in leg["evidence"] or same_stake):
+                    raise ValueError
+                if leg.get("stake_basis") == "same_stake" and not same_stake:
                     raise ValueError
                 leg_at = date(leg["posted_at"])
                 if leg_at < previous or leg_at > latest + timedelta(days=5):
@@ -115,7 +124,8 @@ def normalize(rows):
                 "posted_at": leg["posted_at"], "start_utc": row["start_utc"],
                 "match_a": row["match_a"], "match_b": row["match_b"],
                 "text": "", "url": "", "parent_id": f"tg:{KEY}:{row['post']}",
-                "trade_leg": {"type": leg["type"], "evidence": list(dict.fromkeys(leg["evidence"]))},
+                "trade_leg": {"type": leg["type"], "evidence": list(dict.fromkeys(leg["evidence"])),
+                              **({"stake_basis": "same_stake"} if leg.get("stake_basis") else {})},
                 "pick": leg_pick,
             })
     return tips

@@ -3,6 +3,7 @@ from copy import deepcopy
 import pytest
 
 from value_bets.tips_match_adda_backfill import normalize
+from value_bets.tips_settle import tip_pnl_u
 
 ROW = dict(post=11, posted_at="2026-12-01T05:10:00Z", start_utc="2026-12-01T05:00:00Z",
            match_a="Example A", match_b="Example B", market="match_winner", team="Example A",
@@ -65,6 +66,41 @@ def test_rejects_unpriced_or_unproven_trade_leg():
         bad = {**ROW, "post": 12, "legs": [{**leg, **change}]}
         with pytest.raises(ValueError, match="entry 2 failed validation"):
             normalize([ROW, bad])
+
+
+@pytest.mark.parametrize("entry,lay,liability,winning_net", [
+    (2.84, 2.20, 1.20, 0.64),
+    (3.10, 1.26, 0.26, 1.84),
+    (2.50, 1.13, 0.13, 1.37),
+])
+def test_same_stake_loss_cut_is_outcome_dependent(entry, lay, liability, winning_net):
+    row = {**ROW, "odds": entry, "units": 1, "legs": [{
+        "type": "loss_cut", "posted_at": "2026-12-01T05:20:00Z", "team": "Example A",
+        "action": "lay", "odds": lay, "units": liability,
+        "evidence": ["caption", "sheet"], "stake_basis": "same_stake",
+    }]}
+    parent, leg = normalize([row])
+    assert leg["pick"]["units"] == liability  # lay units record liability, not stake
+    assert leg["trade_leg"]["stake_basis"] == "same_stake"
+    assert tip_pnl_u("won", parent["pick"]["odds"], units=1) + tip_pnl_u(
+        "lost", leg["pick"]["odds"], action="lay", units=liability,
+    ) == pytest.approx(winning_net)
+    assert tip_pnl_u("lost", entry, units=1) + tip_pnl_u(
+        "won", lay, action="lay", units=liability,
+    ) == pytest.approx(0)
+
+
+@pytest.mark.parametrize("change", [
+    {"units": 0.25}, {"action": "back"}, {"team": "Example B"},
+    {"evidence": ["sheet"]}, {"evidence": ["caption", "scorecard"]},
+    {"stake_basis": "balanced_cashout"},
+])
+def test_same_stake_guard_rejects_unsupported_or_mismatched_leg(change):
+    leg = {"type": "bookset", "posted_at": "2026-12-01T05:20:00Z", "team": "Example A",
+           "action": "lay", "odds": 1.26, "units": 0.26,
+           "evidence": ["caption", "screenshot"], "stake_basis": "same_stake"}
+    with pytest.raises(ValueError, match="entry 1 failed validation"):
+        normalize([{**ROW, "odds": 3.1, "units": 1, "legs": [{**leg, **change}]}])
 
 
 def test_accepts_team_sixes_and_session_overs():

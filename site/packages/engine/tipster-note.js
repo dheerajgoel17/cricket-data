@@ -10,7 +10,7 @@ const NOTES = {
   match_adda_plays: {
     title: "Historical record under review",
     items: [
-      "The units above include settled picks only. Loss cuts and booksets without confirmed execution are held out of the record until their net result can be verified.",
+      "The units above include settled positions only. Reviewed same-stake loss cuts use linked back and lay results; booksets whose final net cannot be verified are held out of the record.",
     ],
   },
 };

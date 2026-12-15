@@ -64,6 +64,17 @@ test("normalize ingest keeps reviewed trade-leg metadata and the parent link", (
   assert.equal(tip.status, "open");
 });
 
+test("normalize ingest keeps same-stake liability evidence", () => {
+  const { tip } = normalizeIngestTip({
+    id: "tg:match_adda_plays:39:leg-1", source: "telegram", tipster_key: "match_adda_plays",
+    posted_at: "2026-11-19T11:05:12Z", text: "", parent_id: "tg:match_adda_plays:39",
+    trade_leg: { type: "loss_cut", evidence: ["caption", "sheet"], stake_basis: "same_stake" },
+  }, { kind: "fancy", intent: "tip", market: "match_winner", team: "Sydney Thunder Women",
+    side: "under", action: "lay", line: 0.5, odds: 2.2, units: 1.2 });
+  assert.deepEqual(tip.trade_leg, { type: "loss_cut", evidence: ["caption", "sheet"], stake_basis: "same_stake" });
+  assert.equal(tip.liability_u, 1.2);
+});
+
 test("normalize unparseable", () => {
   const { tip } = normalizeIngestTip({
     id: "tg:c:2",
