@@ -166,7 +166,8 @@ def test_wickets_over_is_higher_selection_id_and_live_agrees():
 
 
 def test_a_one_day_shield_is_not_multi_day():
-    from value_bets.adapters.base import multi_day, one_day
+    from cricket_site.sides import one_day
+    from value_bets.adapters.base import multi_day
 
     for comp in ("Hallyburton Johnstone Shield. Women", "list-a-shield-south-africa"):
         assert one_day(comp) and not multi_day(comp), comp

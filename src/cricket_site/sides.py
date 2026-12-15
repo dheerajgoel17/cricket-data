@@ -38,6 +38,15 @@ SAME_SIDE = {"aucklandaces": "auckland", "canterburykings": "canterbury", "welli
 
 _YOUTH_COMP = re.compile(r"\b(?:u|under)[\s-]?(1[2-9]|2[0-3])s?\b", re.I)
 
+_ONE_DAY = re.compile(r"\bodi\b|\bone.day\b|\blist.a\b|\b50[ -]overs?\b|hallyburton.johnstone", re.I)  # "list.a": a slug writes it "list-a"; the Hallyburton Johnstone Shield is one-day cricket
+_ASHES_OR_TEST = re.compile(r"\btests?\b|ashes", re.I)
+
+
+def one_day(*texts) -> bool:
+    """Does this competition name say 50-over cricket outright? Such a match is never a Test, whatever else it is called ("Shield", "Trophy") or whatever a book offers on it."""
+    t = " ".join(str(x or "") for x in texts)
+    return bool(_ONE_DAY.search(t)) and not _ASHES_OR_TEST.search(t)
+
 
 def match_gender(a: str | None, b: str | None, competition: str | None = None, hint: str | None = None) -> str:
     """A women's side or competition is evidence; a provider's default male is not."""

@@ -58,7 +58,6 @@ def gender_hint(*names):
 _TEST_ASHES = re.compile(r"\btests?\b|ashes", re.I)
 _MULTI = re.compile(r"shield|first.class|championship|ranji|presidents? trophy", re.I)
 _LIMITED = re.compile(r"\bodi\b|one.day|\bt20i?\b|twenty20|\bt10\b|list.a\b|\b(20|50)[ -]overs?\b|hundred|hallyburton", re.I)
-_ONE_DAY = re.compile(r"\bodi\b|\bone.day\b|\blist.a\b|\b50[ -]overs?\b|hallyburton.johnstone", re.I)  # "list.a": a slug writes it "list-a"; the Hallyburton Johnstone Shield is one-day cricket
 
 
 def multi_day(*texts) -> bool:
@@ -68,9 +67,3 @@ def multi_day(*texts) -> bool:
     if _TEST_ASHES.search(t):
         return True
     return bool(_MULTI.search(t)) and not _LIMITED.search(t)
-
-
-def one_day(*texts) -> bool:
-    """Does this competition name say 50-over cricket outright? Such a match is never a Test, whatever else it is called ("Shield", "Trophy") or whatever a book offers on it."""
-    t = " ".join(str(x or "") for x in texts)
-    return bool(_ONE_DAY.search(t)) and not _TEST_ASHES.search(t)
