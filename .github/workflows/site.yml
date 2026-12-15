@@ -152,7 +152,7 @@ jobs:
         if: github.event_name != 'pull_request'
         continue-on-error: true
         env:
-          PROFILES_LIMIT: ${{ vars.PROFILES_LIMIT || '250' }}
+          PROFILES_LIMIT: ${{ vars.PROFILES_LIMIT || '500' }}
         run: |
           python -m cricket_site.profiles --site site/public/data --data data --value-bets value_bets/out --limit "$PROFILES_LIMIT"
           git config user.name "github-actions[bot]"
