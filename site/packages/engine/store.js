@@ -160,7 +160,7 @@ export class Store {
     const w = d.bowl || {};
     for (let k = 0; k < (w.p?.length || 0); k++) {
       if (w.p[k] !== pidx) continue;
-      bowl.push(this._row(w.m[k], w.t[k], { i: w.i[k], t: w.t[k], opp: w.q[k], w: w.w[k], c: w.c[k], n: w.n[k] }));
+      bowl.push(this._row(w.m[k], w.t[k], { i: w.i[k], t: w.t[k], opp: w.q[k], w: w.w[k], c: w.c[k], n: w.n[k], kd: w.kd?.[k] ?? null }));
     }
     const fld = [];
     const f = d.fld || {};

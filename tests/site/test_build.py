@@ -40,6 +40,8 @@ def test_build_outputs_and_meta(tmp_path):
         assert sum(i[4] for i in inn) == e["fours"] and sum(i[5] for i in inn) == e["sixes"]
         assert sum(i[6] for i in inn) == e["n30"] and sum(i[7] for i in inn) == e["n50"] and M["ts"][m] == e["top"]
         assert len(M["ov"][m]) == len(inn) and all(len(tape) == 20 for tape in M["ov"][m])  # a completed T20 over tape
+        assert len(M["fow"][m]) == len(inn) and len(M["fowb"][m]) == len(inn)
+        assert all(len(M["fow"][m][k]) == len(M["fowb"][m][k]) for k in range(len(inn)))
         assert all(i[15] is not None and i[16] is not None for i in inn)  # extras and run-outs from deliveries
     # an "X tour of Y" event makes Y the host, and Alpha's matches there are away
     hosts = IX["hosts"]
@@ -80,6 +82,19 @@ def test_player_shards_hold_rows_and_partnerships(tmp_path):
         if b["p"][k] == brook and M["f"][b["m"][k]] == 0 and M["q"][b["m"][k]] != 0:
             sixes_t20.append((M["d"][b["m"][k]], b["s"][k]))
     assert [s for _, s in sorted(sixes_t20)] == synth.BROOK_F6
+    kd_ok = False
+    for s in range(n_shard):
+        pth = out / "p" / f"{s:02d}.json"
+        if not pth.exists():
+            continue
+        w = json.loads(pth.read_text()).get("bowl") or {}
+        if not w.get("kd"):
+            continue
+        assert all(w["kd"][k] is None or (isinstance(w["kd"][k], list) and len(w["kd"][k]) == 6) for k in range(len(w["p"])))
+        kd_ok = any(isinstance(w["kd"][k], list) and sum(w["kd"][k]) == w["w"][k] for k in range(len(w["p"])) if w["w"][k])
+        if kd_ok:
+            break
+    assert kd_ok, "bowler-credited kinds (kd) should sum to wickets on a ball-by-ball spell"
     # partnerships live in the shard of the lower player index
     duck = IX["players"]["id"].index(synth.pid(synth.DUCKETT))
     lo, hi = sorted((brook, duck))
@@ -205,6 +220,22 @@ def test_a_stated_innings_summary_replaces_the_sum_of_the_player_rows():
     stated = {"overs": 0, "bpo": 6, "res": 0, "days": 1}
     B._inn_from_totals(stated, {**d, "innings": [{"team": "Stars", "runs": 192, "wickets": 4, "balls": 120}, {"team": "Hurricanes", "runs": 174, "wickets": 8, "balls": 120}]}, 0, {})
     assert [(i[2], i[3], i[4], i[16]) for i in stated["inn"]] == [(192, 4, 120, 16), (174, 8, 120, 9)]  # extras = stated total - batters: 16 and 9
+
+
+def test_stated_fow_and_fowb_land_on_a_totals_only_match():
+    """Crex batter-row FOW (indices 5/6) is stored on totals-only provisional so worm markers can still be exact."""
+    def row(team, opp, **kw):
+        return {"player": f"{team}{len(kw)}", "player_id": "", "team": team, "opponent": opp, "runs": "0", "balls": "0", **{k: str(v) for k, v in kw.items()}}
+
+    pl = [row("Stars", "Hurricanes", runs=176, balls=110), row("Hurricanes", "Stars", runs=165, balls=118),
+          row("Hurricanes", "Stars", balls_bowled=120, wickets=3), row("Stars", "Hurricanes", balls_bowled=120, wickets=8)]
+    d = {"team_a": "Stars", "team_b": "Hurricanes", "winner": "Stars", "toss_winner": "Hurricanes", "toss_decision": "field", "players": pl,
+         "innings": [{"team": "Stars", "runs": 192, "wickets": 4, "balls": 120, "fow": [10, 40, 90, 150], "fowb": [12, 36, 72, 110]},
+                     {"team": "Hurricanes", "runs": 174, "wickets": 8, "balls": 120}]}
+    m = {"overs": 0, "bpo": 6, "res": 0, "days": 1}
+    B._inn_from_totals(m, d, 0, {})
+    assert m["fow"] == [[10, 40, 90, 150], []]
+    assert m["fowb"] == [[12, 36, 72, 110], []]
 
 
 def test_a_scraped_scorecard_counts_run_outs_so_an_all_out_innings_is_a_natural_end():

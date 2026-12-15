@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — DismissalMix (player how-out)
+- **Path:** `site/src/components/app/viz.tsx`, `mobile/src/ui/charts.tsx`, `site/packages/engine/how-out.js`
+- **Change:** Shared how-out mix on the player page: donut when three or more slices, bars otherwise. Scraped `k=-1` is “not recorded”, never guessed. Bowler-credited kinds (`kd` on a spell) use the same viz. Catalogue stage added.
+- **Callers:** Player (web + app). Builder publishes `bowl.kd` and innings `fowb` (legal balls at each fall; Crex 5/6 on totals-only after `fix_fall`). `fowb` on ball-by-ball matches matches the manhattan PR if that lands first — additive.
+
 ### 2026-12-14 — Reverted: the Dec 13 design changes
 - **Path:** shell, desktop layouts, empty states, labels and units, share cards (PRs #609, #611, #613, #615, #618)
 - **Change:** all five were reverted at the owner's request, so `NotFoundState`, `MiniBarsLegend`, the FixtureRail grid, DirectoryList columns, the team rail, the shell width cap and header search pill, the edge % format and zone labels, and card version 19 are gone. Components and tokens are as they were on Dec 12. Data fixes merged since, the server 404s and page titles (#624), the home first paint fix (#625) and the status page stay.

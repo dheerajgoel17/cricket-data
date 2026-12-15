@@ -58,9 +58,10 @@ def _compact(m: dict) -> dict:
     out["inn"] = [pack_inn(i) for i in m["innings"]]
     out["ov"] = [i.get("ov") or [] for i in m["innings"]]
     out["fow"] = [i.get("fow") or [] for i in m["innings"]]
+    out["fowb"] = [i.get("fowb") or [] for i in m["innings"]]
     out["bat"] = [(p, i["no"], i["team"], i["opp"], v["o"], v["r"], v["b"], v["f"], v["s"], v["k"], v["tb"], v["mt"], v.get("pr"))
                   for i in m["innings"] for p, v in i["bat"].items()]
-    out["bowl"] = [(p, i["no"], i["opp"], i["team"], v["w"], v["rc"], v["bb"])
+    out["bowl"] = [(p, i["no"], i["opp"], i["team"], v["w"], v["rc"], v["bb"], v.get("kd"))
                    for i in m["innings"] for p, v in i["bowl"].items()]
     out["fld"] = [(p, i["no"], i["opp"], i["team"], v["ct"], v["st"]) for i in m["innings"] for p, v in i["fld"].items()]
     out["xi"] = m.get("xi", [])
@@ -240,7 +241,7 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
     if not parsed or len(parsed["innings"]) < 1:
         return
     c = _compact(parsed)
-    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "bat", "bowl", "parts"):
+    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "fowb", "bat", "bowl", "parts"):
         m[k] = c[k]
     if c["fld"]:  # the deliveries' own fielding credits; else the scraped totals stay
         m["fld"] = c["fld"]
@@ -308,9 +309,11 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
         ts = max(sc) if sc else 0
         runs, wkts = side[t]["runs"], min(10, side[o]["bowl_wkts"] + side[o]["run_outs"])
         ex = None
+        fow, fowb = [], []
         if (st := stated.get(_norm_team(t))) is not None:  # player rows alone miss extras and run-outs: the stated summary has them
             ex = max(0, st["runs"] - runs)
             runs, wkts, balls = st["runs"], st["wickets"], st["balls"]
+            fow, fowb = st.get("fow") or [], st.get("fowb") or []
         inns.append({
             "team": t, "opp": o, "runs": runs, "wkts": wkts, "balls": balls,
             "f4": side[t]["f4"], "f6": side[t]["f6"],
@@ -318,6 +321,7 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
             "n100": sum(x >= 100 for x in sc), "n10": sum(x >= 10 for x in sc),
             "nsd": sum(1 <= x <= 9 for x in sc), "nduck": None,  # dismissals (and so ducks) are not on a totals-only card
             "ho": None, "mc": None, "ts": ts, "ex": ex, "ro": None, "mw": None, "ov": [],
+            "fow": fow, "fowb": fowb,
             "tops": [pid for pid, r in side[t]["tops"] if r == ts and ts > 0],
         })
     if len(inns) < 2:
@@ -328,6 +332,8 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
     m["ts"] = max(i["ts"] for i in inns)
     m["inn"] = [pack_inn(i) for i in inns]
     m["ov"] = [i.get("ov") or [] for i in inns]
+    m["fow"] = [i.get("fow") or [] for i in inns]
+    m["fowb"] = [i.get("fowb") or [] for i in inns]
     winner = next((t for t in teams if d.get("winner") and _norm_team(t) == _norm_team(d["winner"])), "")  # in the innings' own spelling
     m["q"] = qualifies({"fmt": fmt, "overs": m["overs"], "bpo": m["bpo"], "innings": inns, "res": m["res"], "days": m["days"], "winner": winner, "dls": _dls_margin(d)})
     stat["with_totals_innings"] = stat.get("with_totals_innings", 0) + 1
@@ -418,7 +424,7 @@ MATCH_KEYS = ("id", "d", "f", "g", "i", "e", "v", "a", "b", "w", "r", "o", "dy",
 BAT_KEYS = ("p", "m", "i", "t", "q", "o", "r", "b", "f", "s", "k", "tb", "mt")
 # progression shard (`pp/NN.json`, read only by the live rows of the tables): one row per batting innings of 10+ balls, with the runs after 10 / 20 / 30 / 50 / 75 / 100 / 150 balls faced (null if he was out or not there yet)
 PROG_KEYS = ("p", "m", "i", "b", "r", "x1", "x2", "x3", "x4", "x5", "x6", "x7")
-BOWL_KEYS = ("p", "m", "i", "t", "q", "w", "c", "n")
+BOWL_KEYS = ("p", "m", "i", "t", "q", "w", "c", "n", "kd")  # kd = bowler-credited kinds (KINDS 1–6), null on totals-only
 FLD_KEYS = ("p", "m", "i", "t", "q", "ct", "st")
 XI_KEYS = ("p", "m")
 PART_KEYS = ("a", "b", "m", "i", "o", "w", "r", "n", "ra", "rb", "x", "kd")
@@ -575,7 +581,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         except ValueError:
             return 0
 
-    inn_col, ov_col, fow_col, dd_col = [], [], [], []
+    inn_col, ov_col, fow_col, fowb_col, dd_col = [], [], [], [], []
     nstat = len(INN_STATS)
     unnamed = event_ix.get("")
     evshards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list)})
@@ -589,6 +595,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         ov = m.get("ov")
         ov_col.append(ov if ov is not None else [[] for _ in m["inn"]])
         fow_col.append(m.get("fow") or [])
+        fowb_col.append(m.get("fowb") or [])
         dd_col.append(_match_days(m, days_by_id, days_by_pair))
         for r in m["bat"]:
             pid = r[0]
@@ -613,7 +620,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
                 continue
             touch(pid, m, team)
             S = shards[shard_of(pid)]["bowl"]
-            wrow = (pix[pid], mi, r[1], team, opp, r[4], r[5], r[6])
+            wrow = (pix[pid], mi, r[1], team, opp, r[4], r[5], r[6], r[7] if len(r) > 7 else None)
             _push(S, BOWL_KEYS, wrow)
             if EV:
                 _push(EV["bowl"], BOWL_KEYS, wrow)
@@ -638,7 +645,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
                 _push(shards[shard_of(pid)]["xi"], XI_KEYS, (pix[pid], mi))
         for pid, nm in m.get("aliases", []):
             aliases[pid].add(nm)
-    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
+    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "fowb": fowb_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
             "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "evshards": evshards, "aliases": aliases, "team_ix": team_ix}
 
 
@@ -885,6 +892,7 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     cols["inn"] = A["inn"]
     cols["ov"] = A["ov"]
     cols["fow"] = A["fow"]
+    cols["fowb"] = A.get("fowb") or [[] for _ in A["ms"]]
     cols["dd"] = A.get("dd") or [[] for _ in A["ms"]]
     (out / "matches.json").write_text(dump(cols), encoding="utf-8")
     ps = A["pstat"]

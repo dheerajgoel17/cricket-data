@@ -24,6 +24,7 @@ import { CountUp, ReText } from "@/ui/count-up";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { barState } from "@cricket/engine/windows.js";
+import { howOutSlices, UNKNOWN_KIND } from "@cricket/engine/how-out.js";
 import { abbr, shortDate as shortDateRaw } from "@site/lib/format";
 import { color, font, space, type, fs, tint, duration, spring, w } from "@/ui/tokens";
 import { easeOutCubic } from "@/ui/curves";
@@ -67,6 +68,47 @@ export function Gauge({ p, caption }: { p: number | null; caption: string }) {
 }
 
 export interface Slice { key: string; n: number; color: string }
+
+function toneColor(tone: string) {
+  if (tone === "muted") return color["muted-foreground"];
+  return (color as Record<string, string>)[tone] || color.dnp;
+}
+
+function KindBars({ slices, caption }: { slices: Slice[]; caption: string }) {
+  const total = slices.reduce((t, s) => t + s.n, 0) || 1;
+  return (
+    <View style={styles.gauge} accessibilityRole="image" accessibilityLabel={caption}>
+      <View style={styles.kindTrack}>
+        {slices.map((s) => <View key={s.key} style={{ height: "100%", flexGrow: s.n / total, flexBasis: 0, backgroundColor: s.color }} />)}
+      </View>
+      {slices.map((s) => (
+        <View key={s.key} style={styles.kindRow}>
+          <Text style={styles.kindKey} numberOfLines={1}>{s.key}</Text>
+          <Text style={styles.kindN}>{s.n}</Text>
+        </View>
+      ))}
+      <Text style={styles.caption}>{caption}</Text>
+    </View>
+  );
+}
+
+/** Batter how-out (or bowler-credited kinds): donut when three or more slices, bars otherwise (the site's `DismissalMix`). */
+export function DismissalMix({ profile, caption }: { profile: { n: number; buckets: { key: string; n: number }[] } | null | undefined; caption: string }) {
+  if (!profile?.n) return null;
+  const slices = howOutSlices(profile).map((s: { key: string; n: number; tone: string }) => ({ key: s.key, n: s.n, color: toneColor(s.tone) }));
+  if (!slices.length) return null;
+  if (slices.length === 1 && slices[0].key === UNKNOWN_KIND) {
+    return (
+      <View style={styles.gauge} accessibilityRole="text" accessibilityLabel={`${UNKNOWN_KIND} ${caption}`}>
+        <Text style={styles.centerText}>{UNKNOWN_KIND}</Text>
+        <Text style={styles.caption}>{caption}</Text>
+      </View>
+    );
+  }
+  const total = slices.reduce((t, s) => t + s.n, 0);
+  if (slices.length >= 3) return <OutcomeDonut slices={slices} center={String(total)} caption={caption} />;
+  return <KindBars slices={slices} caption={caption} />;
+}
 
 /** A ring split into how his games went: cleared, missed, pushed, not counted (the site's `OutcomeDonut`). Each segment draws in after the one before. */
 export function OutcomeDonut({ slices, center, caption }: { slices: Slice[]; center: string; caption: string }) {
@@ -219,6 +261,10 @@ function HatchStub({ i, active }: { i: number; active: SharedValue<number> }) {
 const styles = StyleSheet.create({
   gauge: { alignItems: "center", gap: space.hair },
   caption: { ...type.caption, color: color["muted-foreground"] },
+  kindTrack: { flexDirection: "row", height: 8, width: "100%", minWidth: 120, overflow: "hidden", borderRadius: 99, backgroundColor: color.border },
+  kindRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.snug, width: "100%", minWidth: 120 },
+  kindKey: { ...type.caption, color: color["muted-foreground"], flex: 1 },
+  kindN: { fontSize: fs.caption, ...w.data, color: color.foreground, fontVariant: ["tabular-nums"] },
   chart: { width: "100%" },
   plotArea: { position: "absolute", left: 0, right: 0, top: LABEL, bottom: 0 },
   grid: { position: "absolute", left: 0, right: 0, height: StyleSheet.hairlineWidth, backgroundColor: tint.white(0.08) },

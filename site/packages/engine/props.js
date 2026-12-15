@@ -1,5 +1,6 @@
 // Player prop analysis: hit rates over/under any line, median, form, fair decimal price, and splits.
 import { applyFilters, aggregateByMatch, assertSingleFormat } from "./filters.js";
+import { bowlKindProfile, howOutProfile } from "./how-out.js";
 import { STATS } from "./rules.js";
 import { fairOdds, summarize, suggestLines } from "./stats.js";
 import { FORMATS, median, round, isMultiDay } from "./util.js";
@@ -83,7 +84,8 @@ export async function playerReport(store, pidx, q) {
   for (const [k, v] of Object.entries(dropped)) if (v) notes.push(`${v} rows left out of this view: ${k.replace(/_/g, " ")}.`);
   const chart = buildChart(store, base.filter((r) => r.fmt === fmt), chartRows, def, f, fmt, { line: q.line ?? lineForSplit, side: q.side || "over", aggregate: isMultiDay(fmt), pidx, xi: all.xi });
   const corr = q.line != null || lineForSplit != null ? correlated(rows, q.stat, q.line ?? lineForSplit, q.side || "over") : null;
-  return { ok: true, chart, corr, pidx, name: store.playerName(pidx), stat: q.stat, statLabel: def.label, fmt, fmtName: FORMATS[fmt], scope,
+  const howOut = def.side === "bat" ? howOutProfile(rows) : def.side === "bowl" ? bowlKindProfile(rows) : null;
+  return { ok: true, chart, corr, howOut, pidx, name: store.playerName(pidx), stat: q.stat, statLabel: def.label, fmt, fmtName: FORMATS[fmt], scope,
     n: rows.length, line: q.line ?? null, lineForSplit, summary, ladder, splits, last, notes, filters: f,
     rawMedian: median(values), mean: round(summary.mean, 2) };
 }
@@ -144,7 +146,7 @@ export function buildChart(store, base, rows, def, f, fmt, { line, side = "over"
         const named = !unknown && !!xi?.has(m);
         if (def.zeroIfNamed && named) entries.push({ m, date: M.d[m], opp, value: 0, aux: 0, pv: M.pv[m], venue: M.v[m] }); // a points stat: in the XI and no runs, wickets or catches is 0 points, not a void
         else entries.push({ m, date: M.d[m], opp, value: null, void: named, unknown, venue: M.v[m] });
-      } else entries.push({ m, date: M.d[m], opp, value: hit[def.key], aux: hit[auxKey], pos: hit.o || null, pv: M.pv[m], venue: M.v[m] });
+      } else entries.push({ m, date: M.d[m], opp, value: hit[def.key], aux: hit[auxKey], pos: hit.o || null, pv: M.pv[m], venue: M.v[m], k: hit.k ?? null, kd: hit.kd ?? null });
       break;
     }
   }

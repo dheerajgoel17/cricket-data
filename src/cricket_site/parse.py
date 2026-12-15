@@ -3,6 +3,8 @@
 Rules baked in here (see docs/SITE.md):
 * balls faced exclude wides; a boundary four excludes `non_boundary` runs; sixes are batter runs == 6
 * bowler wickets exclude run outs, retired and obstructing the field; "retired hurt" is never a wicket
+* bowler `kd` is six counts in KINDS 1–6 order (bowled, caught, c&b, lbw, stumped, hit wicket)
+* `fow` / `fowb` are the innings score and legal balls at each recorded wicket (parallel; worm markers)
 * runs conceded = batter runs + wides + no-balls + penalty runs (byes / leg byes excluded), as in data/players
 * penalty runs count in team totals, over totals and partnerships
 * batting position = order in which a batter first appears at the crease (striker or non-striker)
@@ -18,6 +20,8 @@ FORMAT_NAMES = ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"]
 MULTI_DAY_FMTS = (2, FC)
 INN_LEN = {0: 20, 1: 50, HUNDRED: 20, T10: 10, O60: 60}  # scheduled overs; Test (2) and FC use the result/overs rule instead
 BOWLER_WICKETS = {"bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket"}
+# counts packed on a bowling spell (`kd`): one slot per BOWLER_WICKETS kind, same order as KINDS[1:7]
+BOWL_KIND_ORDER = ("bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket")
 NOT_A_WICKET = {"retired hurt", "retired not out"}
 KINDS = ["", "bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket", "run out",
          "retired out", "obstructing the field", "other", "retired hurt"]
@@ -145,7 +149,8 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
     runs = wkts = legal = extras = runouts = 0
     ho = 0
     ov: list[int] = []  # cumulative runs at the end of each completed over (session / first-over markets)
-    fow: list[int] = []
+    fow: list[int] = []  # innings score (runs) at each recorded wicket
+    fowb: list[int] = []  # legal balls bowled when that wicket fell (exact worm / FOW markers)
     seg = None
     seg_k = 0
     for over in inn.get("overs", []):
@@ -172,7 +177,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                 b["f"] += 1
             if rr["batter"] == 6:
                 b["s"] += 1
-            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0})
+            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0, "kd": [0] * len(BOWL_KIND_ORDER)})
             w["rc"] += rr["batter"] + ex.get("wides", 0) + ex.get("noballs", 0) + ex.get("penalty", 0)
             leg = _is_legal(ex)
             if leg:
@@ -202,6 +207,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                     continue
                 wkts += 1
                 fow.append(runs)
+                fowb.append(legal)  # balls so far this innings (legal deliveries), including this ball when it was legal
                 if kind == "run out":
                     runouts += 1
                 if kind in ("caught", "caught and bowled", "stumped"):
@@ -213,6 +219,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                     B[out]["k"] = kind_code(kind)
                 if kind in BOWLER_WICKETS:
                     w["w"] += 1
+                    w["kd"][BOWL_KIND_ORDER.index(kind)] += 1
                 if seg is not None and not ended:
                     parts.append(_close(seg, pid, out, kind_code(kind)))
                     seg = None
@@ -223,7 +230,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
     if seg is not None:
         parts.append(_close(seg, pid, None, 0))
     return {"bat": {pid(p): v for p, v in B.items() if pid(p)}, "bowl": {pid(p): v for p, v in W.items() if pid(p)}, "fld": {pid(p): v for p, v in F.items() if pid(p)},
-            "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow,
+            "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow, "fowb": fowb,
             "declared": bool(inn.get("declared")), "order": [pid(p) for p in order]}
 
 
