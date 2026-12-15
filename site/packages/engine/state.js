@@ -40,6 +40,18 @@ export function sameMatchRow(row, listed = []) {
   return listed.find((r) => r.match_key !== row.match_key && head(r.match_key) === head(row.match_key) && day(r.match_key) === day(row.match_key)) || null;
 }
 
+/**
+ * One row per match for the reader: rows that are the same match under another format label (same two sides and start day, see `sameMatchRow`) are one, and the one
+ * written last is kept. Order is kept otherwise.
+ */
+export function oneRowPerMatch(rows = []) {
+  const head = (k) => { const p = String(k || "").split("|"); return `${p[0]}|${p[1]}|${p[3]}`; };
+  const best = new Map();
+  for (const r of rows) { const k = head(r.match_key), b = best.get(k); if (!b || String(r.updated_at || "") > String(b.updated_at || "")) best.set(k, r); }
+  const keep = new Set(best.values());
+  return rows.filter((r) => keep.has(r));
+}
+
 /** A row as the reader gives it to the browser: the same shape as one `matches[]` entry of /api/live (so `liveForFixture` finds it), with the phase as `status`. */
 export function toLiveShape(row) {
   const names = [row.a, row.b];

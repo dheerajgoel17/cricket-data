@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { settlePhase, stateRow, toLiveShape } from "@cricket/engine/state.js";
+import { oneRowPerMatch, settlePhase, stateRow, toLiveShape } from "@cricket/engine/state.js";
 import { liveForFixture } from "@cricket/engine/live.js";
 
 const feed = (o = {}) => ({ teams: [{ name: "India" }, { name: "Australia", display: "152/6" }], start: "2026-10-31T09:00:00Z", fmt: "T20", status: "live", session: "", summary: "Australia need 20", series: "Tour", venue: "MCG", ...o });
@@ -60,4 +60,15 @@ test("a row read back is found by the same lookup the live feed uses, with the p
   const hit = liveForFixture(doc, { a: "Australia", b: "India", start: "2026-10-31T09:30:00Z", fmt: "T20" });
   assert.equal(hit.status, "final");
   assert.equal(hit.teams.find((t) => t.name === "Australia").display, "152/6");
+});
+
+test("oneRowPerMatch: the same match under two format labels is read back once, the row written last; other matches are untouched", () => {
+  const rows = [
+    { match_key: "northside|southside|Test|2026-12-14", updated_at: "2026-12-15T03:04:30Z", scores: [{ name: "Southside", display: "12/3" }] },
+    { match_key: "northside|southside|FC|2026-12-14", updated_at: "2026-12-15T13:44:30Z", scores: [{ name: "Southside", display: "31/2" }] },
+    { match_key: "northside|southside|FC|2026-12-20", updated_at: "2026-12-15T13:00:00Z" },
+    { match_key: "east|west|T20|2026-12-14", updated_at: "2026-12-14T10:00:00Z" },
+  ];
+  assert.deepEqual(oneRowPerMatch(rows).map((r) => r.match_key), ["northside|southside|FC|2026-12-14", "northside|southside|FC|2026-12-20", "east|west|T20|2026-12-14"]);
+  assert.deepEqual(oneRowPerMatch([]), []);
 });

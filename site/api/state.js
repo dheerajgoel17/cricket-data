@@ -1,7 +1,7 @@
 // GET /api/state -> {asOf, updatedAt, source: "state", matches[]}: the match-state table (one row, one phase per match) in the shape of /api/live's `matches[]`, so the
 // browser finds a match with the same lookup. Written every few minutes by scripts/state-sync.mjs; read here with the project's public (anon) key. Without SUPABASE_URL and
 // SUPABASE_ANON_KEY it answers 503 and the site keeps working the phase out itself, as before. Wrapped with DATA_WRAP_KEY when set, like the other feeds.
-import { toLiveShape } from "@cricket/engine/state.js";
+import { oneRowPerMatch, toLiveShape } from "@cricket/engine/state.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
 
 const TTL_S = 10;
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const rows = await r.json();
     const updatedAt = rows.reduce((m, x) => (x.updated_at > m ? x.updated_at : m), "");
-    return send(res, 200, { asOf: new Date().toISOString(), updatedAt: updatedAt || null, source: "state", matches: rows.map(toLiveShape) });
+    return send(res, 200, { asOf: new Date().toISOString(), updatedAt: updatedAt || null, source: "state", matches: oneRowPerMatch(rows).map(toLiveShape) });
   } catch (e) {
     return send(res, 502, { error: String(e.message || "unavailable").slice(0, 80), asOf: new Date().toISOString(), source: "state", matches: [] });
   }
