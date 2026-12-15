@@ -7,6 +7,12 @@ const NOTES = {
       "“Laid 2 stakes” means he wins 2 if the lay holds, so a lay at 1.5 shows 1u risked; greens and exits use his posted price and count as one result.",
     ],
   },
+  match_adda_plays: {
+    title: "Historical record under review",
+    items: [
+      "The units above include settled picks only. Loss cuts and booksets without confirmed execution are held out of the record until their net result can be verified.",
+    ],
+  },
 };
 
 /** The note for a tipster key, or null. */
