@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { loadFixture, sum } from "./helpers.mjs";
 import { runPlan } from "@cricket/engine/plan.js";
 import { playerReport } from "@cricket/engine/props.js";
+import { howOutProfile } from "@cricket/engine/how-out.js";
 import { teamForm } from "@cricket/engine/form.js";
 import { MATCH_MARKETS, dayReport, dayValues, marketReport, oversScore, selectMatches, teamOversReport, teamTotalReport, topBatters } from "@cricket/engine/markets.js";
 
@@ -22,6 +23,17 @@ test("player report: hit rate over 0.5 sixes, split by format (T20 never feeds O
   // the short rain-hit T20 still counts for player props when `full` is off
   const all = await playerReport(store, brook, { stat: "sixes", line: 0.5, fmt: 0, filters: {} });
   assert.equal(all.n, 11);
+});
+
+test("player report how-out: kinds from bat.k; chart entries carry k; scraped k=-1 is not recorded", async () => {
+  const { store, idx } = await loadFixture();
+  const r = await playerReport(store, idx("HC Brook"), { stat: "runs", fmt: 0, filters: { full: true } });
+  assert.equal(r.howOut.n, r.n);
+  assert.equal(r.howOut.unknown, 0);
+  assert.ok(r.howOut.buckets.every((b) => b.key !== "not recorded"));
+  assert.ok(r.chart.entries.some((e) => e.value != null && e.k != null));
+  const scraped = howOutProfile([{ k: -1 }, { k: -1 }]);
+  assert.equal(scraped.unknown, 2);
 });
 
 test("filters: away, batting first, position and last N", async () => {

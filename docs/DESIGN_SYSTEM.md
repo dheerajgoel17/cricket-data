@@ -150,11 +150,11 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Research ladder | `LadderTable` | Unpriced research tab |
 | Game log list | bleed `ul` + `min-h-row` | Player game history |
 | Heat grid | `GridTable` in `Card` | Fixture grid widget (not full-bleed); the team page uses the squad list instead |
-| Phase heat | `HeatGrid` (`heat-grid.tsx`; app twin `mobile/src/ui/heat-grid.tsx`) | 2-D token heat for PP / middle / death. Cells `{text, p}` via `relativeHeat` + `rateClass`. Ground, player, squad. |
 | Squad list | `SquadList` (app) / `Squad` (site) | Team page: role chips with counts (All / Bat / Bowl / AR) over player rows (avatar, name, role); logic in `engine/squad.js` |
 | List / competition row | list rows on Competitions / Saved | Directory navigation |
 | Scorecard | live board scorecard | Fixture live / final card |
-| Charts | `chart.tsx` bars; app `charts.tsx` adds a scrub crosshair (dashed vertical cursor snapped to the bar, dashed horizontal cursor with value, readout chip; maths in `chart-scrub.ts`, adapted from Candillon's Coinbase Pro chart, MIT; bars glide to a new height on the settle spring, adapted from Enzo Manuel Mangano's Miles bar chart, custom licence); innings Manhattan + worm in `innings-charts.tsx` / app `ui/innings-charts.tsx` (engine `innings-charts.js`) | Player + ResultView histograms; fixture Innings tab |
+| Charts | `chart.tsx` bars; app `charts.tsx` adds a scrub crosshair (dashed vertical cursor snapped to the bar, dashed horizontal cursor with value, readout chip; maths in `chart-scrub.ts`, adapted from Candillon's Coinbase Pro chart, MIT; bars glide to a new height on the settle spring, adapted from Enzo Manuel Mangano's Miles bar chart, custom licence) | Player + ResultView histograms |
+| Dismissal mix | `DismissalMix` in `viz.tsx` (donut ≥3 slices, bars otherwise); app twin `charts.tsx`; maths `engine/how-out.js` | Player how-out / bowler-credited kinds. `k=-1` → “not recorded” |
 | Contact mailto | `Contact` Card + mailto CTA | Support surface |
 | Legal doc | `Legal` pages | Privacy / terms / disclaimer |
 | Cards / panels | `Card`, `Panel`, `FixtureCard` | Match surfaces, reference blocks — **not** around bleed stats tables |
@@ -198,7 +198,6 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Empty state | `ui/empty-state` | Mirror — required on unknown / error / empty drill-ins |
 | Chips / filters | `Chips`, `ActiveChip`, `ChoiceChip`, `CapsuleTabs` | Compatible contract |
 | Dense DataTable | `ui/data-table` (`bleed`, head = `type.footnote` + `cap`) | **Native twin** (flex rows, not HTML table) |
-| Phase heat | `ui/heat-grid` (`HeatGrid`) | Twin of web `HeatGrid` — 2-D token heat via `rateStep` / `tint` |
 | Game log list | `Bleed` + press rows | Twin of web list |
 | Skeletons | `ui/skeletons` + Reanimated | Twin |
 | Segmented control | `Segmented` (JS twin; the thumb is system glass on iOS 26; draggable, spring thumb, idea from Enzo Manuel Mangano's Custom Segmented Control, credit in file) | **Native-exclusive** |

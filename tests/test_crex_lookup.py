@@ -486,6 +486,17 @@ def test_the_innings_summary_is_kept_and_equals_batters_plus_extras():
     assert [sum(b.runs for b in i.batters) for i in sc.innings] == [163, 171]
 
 
+def test_stated_innings_carries_fow_from_batter_rows():
+    from cricket_data.crex_lookup import stated_innings
+    sc = _scorecard()
+    rows = stated_innings(sc, ("India", "West Indies"))
+    assert rows[0]["fow"] and len(rows[0]["fow"]) == rows[0]["wickets"]
+    assert rows[0]["fow"] == sorted(rows[0]["fow"])
+    assert rows[0]["fow"][-1] <= rows[0]["runs"]
+    if "fowb" in rows[0]:
+        assert len(rows[0]["fowb"]) == len(rows[0]["fow"])
+
+
 def test_fetch_record_survives_an_unreadable_scorecard():
     from cricket_data.crex_lookup import fetch_record
     from cricket_data.crex_sitemap import MatchEntry

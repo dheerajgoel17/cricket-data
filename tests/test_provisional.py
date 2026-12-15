@@ -217,7 +217,9 @@ def test_refresh_innings_stores_the_stated_totals_of_every_saved_match_provision
     assert refresh_innings(Store(tmp_path), pages, "https://src.test/cricket-live-score/", limit=2) == {"saved": 2, "failed": 0, "left": 1}
     assert [u.rsplit("/", 2)[-2] for u in pages.urls] == ["new", "old"] and pages.urls[0].endswith("/new/match-scorecard")
     got = json.loads(paths["new"].read_text())
-    assert got.pop("innings") == [{"team": teams[0], "runs": 171, "wickets": 10, "balls": 115}, {"team": teams[1], "runs": 172, "wickets": 2, "balls": 88}]
+    inns = got.pop("innings")
+    assert [(i["team"], i["runs"], i["wickets"], i["balls"]) for i in inns] == [(teams[0], 171, 10, 115), (teams[1], 172, 2, 88)]
+    assert inns[0]["fow"] and len(inns[0]["fow"]) == 10
     assert got == before  # nothing else in the saved match changed
     assert "innings" not in json.loads(paths["perm"].read_text())
     assert refresh_innings(Store(tmp_path), _Pages(html), "https://src.test/cricket-live-score/", limit=5)["saved"] == 1  # the permanent match is reached too
