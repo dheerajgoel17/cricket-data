@@ -58,6 +58,7 @@ def _compact(m: dict) -> dict:
     out["inn"] = [pack_inn(i) for i in m["innings"]]
     out["ov"] = [i.get("ov") or [] for i in m["innings"]]
     out["fow"] = [i.get("fow") or [] for i in m["innings"]]
+    out["fowb"] = [i.get("fowb") or [] for i in m["innings"]]
     out["bat"] = [(p, i["no"], i["team"], i["opp"], v["o"], v["r"], v["b"], v["f"], v["s"], v["k"], v["tb"], v["mt"], v.get("pr"))
                   for i in m["innings"] for p, v in i["bat"].items()]
     out["bowl"] = [(p, i["no"], i["opp"], i["team"], v["w"], v["rc"], v["bb"])
@@ -240,7 +241,7 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
     if not parsed or len(parsed["innings"]) < 1:
         return
     c = _compact(parsed)
-    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "bat", "bowl", "parts"):
+    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "fowb", "bat", "bowl", "parts"):
         m[k] = c[k]
     if c["fld"]:  # the deliveries' own fielding credits; else the scraped totals stay
         m["fld"] = c["fld"]
@@ -575,7 +576,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         except ValueError:
             return 0
 
-    inn_col, ov_col, fow_col, dd_col = [], [], [], []
+    inn_col, ov_col, fow_col, fowb_col, dd_col = [], [], [], [], []
     nstat = len(INN_STATS)
     unnamed = event_ix.get("")
     evshards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list)})
@@ -589,6 +590,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         ov = m.get("ov")
         ov_col.append(ov if ov is not None else [[] for _ in m["inn"]])
         fow_col.append(m.get("fow") or [])
+        fowb_col.append(m.get("fowb") or [])
         dd_col.append(_match_days(m, days_by_id, days_by_pair))
         for r in m["bat"]:
             pid = r[0]
@@ -638,7 +640,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
                 _push(shards[shard_of(pid)]["xi"], XI_KEYS, (pix[pid], mi))
         for pid, nm in m.get("aliases", []):
             aliases[pid].add(nm)
-    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
+    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "fowb": fowb_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
             "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "evshards": evshards, "aliases": aliases, "team_ix": team_ix}
 
 
@@ -885,6 +887,7 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     cols["inn"] = A["inn"]
     cols["ov"] = A["ov"]
     cols["fow"] = A["fow"]
+    cols["fowb"] = A.get("fowb") or [[] for _ in A["ms"]]
     cols["dd"] = A.get("dd") or [[] for _ in A["ms"]]
     (out / "matches.json").write_text(dump(cols), encoding="utf-8")
     ps = A["pstat"]

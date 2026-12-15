@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — ManhattanBars + WormPlot (innings charts)
+- **Path:** `site/src/components/app/innings-charts.tsx`, `site/packages/engine/innings-charts.js`, `mobile/src/ui/innings-charts.tsx`, DesignSystem Data stage
+- **Change:** Shared Manhattan (runs/over) and worm (cumulative + wicket markers) from `matches.json` `ov` / `fow` / new `fowb` (legal balls at fall). Exact markers when `fowb` is present; otherwise approximate and labelled. Missing tape → EmptyState, never zeros. Fixture **Innings** tab (web + app).
+- **Callers:** `/fixture/:id?tab=innings`, design-system catalogue, app fixture Innings tab.
+- **PR:** (manhattan-worm)
+
 ### 2026-12-14 — Reverted: the Dec 13 design changes
 - **Path:** shell, desktop layouts, empty states, labels and units, share cards (PRs #609, #611, #613, #615, #618)
 - **Change:** all five were reverted at the owner's request, so `NotFoundState`, `MiniBarsLegend`, the FixtureRail grid, DirectoryList columns, the team rail, the shell width cap and header search pill, the edge % format and zone labels, and card version 19 are gone. Components and tokens are as they were on Dec 12. Data fixes merged since, the server 404s and page titles (#624), the home first paint fix (#625) and the status page stay.
