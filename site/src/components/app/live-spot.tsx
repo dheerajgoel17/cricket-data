@@ -88,7 +88,7 @@ export function TeamSpot({ r, fx, teams, className }: { r: any; fx: any; teams: 
     if (!r.live || r.key !== "team_total_runs" || !inn || !store.M || teamKey(inn.team) !== teamKey(r.team) || (r.inn || inn.innNo) !== inn.innNo) return null;
     const ti = sideIndex(teams, inn.team);
     const scopes = inplayScopes(store, { fmt: fmtIx, gender, team: ti >= 0 ? ti : null, now: Date.now() });
-    return conditionalReport(store, scopes.wide, { innNo: inn.innNo, state: { balls: inn.balls, runs: inn.runs }, target: { kind: "total" }, line: r.line });
+    return conditionalReport(store, scopes.wide, { innNo: inn.innNo, state: { balls: inn.balls, runs: inn.runs }, target: inn.reduced ? { kind: "total", n: inn.max } : { kind: "total" }, line: r.line });
   }, [r.live, r.key, r.team, r.inn, r.line, inn, store, teams, fmtIx, gender]);
   if (!rep || !rep.n) return null;
   const [lo, hi] = rep.band as [number, number];

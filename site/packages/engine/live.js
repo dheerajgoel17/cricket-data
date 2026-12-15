@@ -1569,7 +1569,36 @@ export function liveStat(player, stat) {
 }
 
 const MAX_OVERS = { T20: 20, ODI: 50, T10: 10, O60: 60 };
-const SPELL_BALLS = { T20: 24, ODI: 60, T10: 12, O60: 72 };
+
+/** Overs a side's innings now has when weather cut a one-day match, from the source's own words: "reduced to 45 overs (per side)", "45 overs a side", "Target 190 in 40 overs" (that one is
+ * the chase's only). `{ match, chase }` in overs, each null when the text names none or names no fewer than the format's length. A Test or the Hundred has none. */
+export function reducedOvers(match) {
+  const full = MAX_OVERS[match?.fmt];
+  const out = { match: null, chase: null };
+  if (!full) return out;
+  const text = [match.summary, match.note, match.session, match.status_text].filter((t) => typeof t === "string").join(" \n ");
+  const fewer = (v) => { const n = Number(v); return Number.isInteger(n) && n > 0 && n < full ? n : null; };
+  const side = text.match(/\breduced to (\d{1,2}) overs?\b/i) || text.match(/\b(\d{1,2}) overs? (?:per|a|each) side\b/i) || text.match(/\b(\d{1,2})[- ]overs?(?:-| )a[- ]side\b/i);
+  out.match = side ? fewer(side[1]) : null;
+  // Only a target names the chase's length: "need 50 runs in 10 overs" counts what is left, not the limit.
+  const chase = text.match(/\btarget (?:of )?\d{1,3}(?: runs)? (?:in|from) (\d{1,2}) overs?\b/i);
+  out.chase = chase ? fewer(chase[1]) : null;
+  return out;
+}
+
+/** The overs innings `n` (1 or 2) of a one-day match may last: the format's length, or fewer when the source says weather cut it. Null for a Test. */
+export function inningsLimit(match, n = 1) {
+  const full = match?.fmt === "Hundred" ? 20 : MAX_OVERS[match?.fmt];
+  if (full == null) return null;
+  const cut = reducedOvers(match);
+  return (n >= 2 ? cut.chase ?? cut.match : cut.match) ?? full;
+}
+
+/** The most balls one bowler may bowl: a fifth of the innings' overs, rounded up when it does not divide (a 45-over innings: 9 overs). */
+function spellBalls(match, n) {
+  const max = inningsLimit(match, n);
+  return max == null || match?.fmt === "Hundred" ? null : Math.ceil(max / 5) * 6;
+}
 
 /** Has this side's innings ended? All out, its overs used, the other side now batting, or the match over. */
 function inningsOver(match, team) {
@@ -1577,7 +1606,7 @@ function inningsOver(match, team) {
   const inns = match?.innings || [];
   const mine = [...inns].reverse().find((i) => teamKey(i.team) === teamKey(team));
   if (!mine) return false;
-  const max = MAX_OVERS[match.fmt];
+  const max = MAX_OVERS[match.fmt] ? inningsLimit(match, mine.n) : null;
   return mine.wkts === 10 || (max != null && mine.overs != null && mine.overs >= max) || inns.some((i) => i.n > mine.n);
 }
 
@@ -1591,8 +1620,9 @@ export function liveState(match, player, stat) {
   if (!["T20", "ODI", "Hundred", "T10", "O60"].includes(match.fmt)) return "live";
   if (BAT_STATS.has(stat)) return player.out ? "out" : inningsOver(match, player.team) ? "final" : "live";
   if (BOWL_STATS.has(stat)) {
-    const quota = SPELL_BALLS[match.fmt];
     const opp = (match.teams || []).find((t) => teamKey(t.name) !== teamKey(player.team))?.name;
+    const oppInn = [...(match.innings || [])].reverse().find((i) => teamKey(i.team) === teamKey(opp));
+    const quota = MAX_OVERS[match.fmt] ? spellBalls(match, oppInn?.n || 1) : null;
     return (quota != null && (player.ballsBowled || 0) >= quota) || (opp && inningsOver(match, opp)) ? "final" : "live";
   }
   return "live";
@@ -1806,14 +1836,14 @@ export function fancyState(match, { key, team, inn = 0 } = {}) {
     const row = src[inn - 1];
     if (!row) return "live";
     if (src.length > inn || inns.some((i) => i.n > row.n)) return "final";
-    const max = MAX_OVERS[match.fmt];
+    const max = MAX_OVERS[match.fmt] ? inningsLimit(match, row.n) : null;
     if (row.wkts === 10 || (max != null && row.overs != null && row.overs >= max)) return "final";
     return "live";
   }
   if (key === "first_innings_runs") {
     const first = inns.find((i) => i.n === 1);
     if (!first) return "live";
-    const max = MAX_OVERS[match.fmt];
+    const max = MAX_OVERS[match.fmt] ? inningsLimit(match, 1) : null;
     if (inns.some((i) => i.n > 1) || first.wkts === 10 || (max != null && first.overs != null && first.overs >= max)) return "final";
     return "live";
   }
@@ -1837,7 +1867,7 @@ function inningsRunsStanding(match, team, inn, { over, n }) {
   const innings = (match.innings || []).filter((i) => i.runs != null || i.overs != null);
   const row = innings.filter(ours)[inn - 1];
   if (!row) return null;
-  const max = match.fmt === "Hundred" ? 20 : MAX_OVERS[match.fmt];
+  const max = inningsLimit(match, row.n);
   const ended = match.status === "final" || row.wkts >= 10 || (max != null && row.overs >= max) || innings.some((i) => i.n > row.n);
   if (!over) {
     const card = (match.card || []).find((i) => i.n === row.n && ours(i));

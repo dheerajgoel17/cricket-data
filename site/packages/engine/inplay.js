@@ -2,7 +2,7 @@
 // Every number is a count over past matches (never a model): given 60 runs after 6 overs, in how many of the n similar innings did the side go past 150?
 // Team innings only read the per-over run tape the data keeps (`ov`, cumulative runs at the end of each completed over); a player's progression is in `player-inplay.js`.
 import { selectMatches } from "./markets.js";
-import { oversToBalls, teamKey } from "./live.js";
+import { inningsLimit, oversToBalls, teamKey } from "./live.js";
 import { suggestLines, summarize } from "./stats.js";
 
 const IT = 0, IR = 1, IW = 2, IB = 3; // innings array layout (see markets.js)
@@ -14,6 +14,7 @@ export const MIN_SAMPLE = 8;
 /** How far a past innings' runs at the same point may sit from the live ones to count as "the same spot": 10% of the live runs, at least 4. */
 export const BAND = { pct: 0.1, min: 4 };
 const MAX_OVERS = { 0: 20, 1: 50, 4: 10, 5: 60 }; // a Test has none
+const FMT_NAME = { 0: "T20", 1: "ODI", 4: "T10", 5: "O60" };
 /** Each side's last matches in the format that make up the team scope, and how far back the wide scope (every side in the format) reaches. */
 export const TEAM_WINDOW = 40, WIDE_YEARS = 3;
 
@@ -72,8 +73,12 @@ export function inningsComplete(store, m, k) {
   return k < inns.length - 1 || (inn[IW] || 0) >= 10 || store.M.w?.[m] === inn[IT];
 }
 
-/** The value a target takes in one similar innings: `{kind: "total"}` the innings' final runs, `{kind: "overs", n}` its runs after n overs (the total if it was bowled out sooner). Null if unknown. */
+/**
+ * The value a target takes in one similar innings: `{kind: "total"}` the innings' final runs, `{kind: "overs", n}` its runs after n overs (the total if it was bowled out sooner). A total
+ * with `n` (an innings weather cut to n overs) is the past innings' runs at that mark. Null if unknown.
+ */
 export function targetValue(row, target) {
+  if (target?.kind === "total" && target.n) return row.complete === false ? null : targetValue(row, { kind: "overs", n: target.n });
   if (!target || target.kind === "total") return row.complete === false ? null : (row.total ?? null);
   const nb = target.n * 6, v = runsAtBalls(row.pts, nb);
   if (v != null) return Math.round(v);
@@ -124,9 +129,13 @@ export function liveInnings(match, fmtIndex) {
   const inns = (match.innings || []).filter((i) => i.runs != null);
   if (!inns.length) return null;
   const cur = inns.reduce((a, i) => (i.n > a.n ? i : a), inns[0]);
-  const balls = oversToBalls(cur.overs), max = MAX_OVERS[fmtIndex] ?? null;
+  const full = MAX_OVERS[fmtIndex] ?? null, innNo = fmtIndex === TEST ? Math.min(cur.n, 4) : Math.min(cur.n, 2);
+  const cut = full != null ? inningsLimit({ ...match, fmt: match.fmt || FMT_NAME[fmtIndex] }, innNo) : null;
+  const max = cut != null && cut < full ? cut : full;
+  const balls = oversToBalls(cur.overs);
   if (balls == null || balls <= 0 || (cur.wkts || 0) >= 10 || (max != null && cur.overs >= max)) return null;
-  return { team: cur.team, innNo: fmtIndex === TEST ? Math.min(cur.n, 4) : Math.min(cur.n, 2), balls, runs: cur.runs, wkts: cur.wkts || 0, overs: cur.overs, max };
+  // `reduced`: weather cut this innings to `max` overs, so a past full-length innings is read at that mark, not at its end
+  return { team: cur.team, innNo, balls, runs: cur.runs, wkts: cur.wkts || 0, overs: cur.overs, max, ...(max !== full ? { reduced: true } : {}) };
 }
 
 /** The overs a line can be on, for the innings being batted: the marks the books use beyond where it is now (a Test: the next three multiples of 30 overs). */
