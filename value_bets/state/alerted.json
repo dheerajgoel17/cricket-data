@@ -88,5 +88,10 @@
   "edge": 0.0568,
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-15T01:34:22.097596+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-16|batter_milestone||Tazmin Brits 50+ yes|49.5|over": {
+  "edge": 0.0615,
+  "start_utc": "2026-12-16T08:00:00Z",
+  "alerted_at": "2026-12-15T05:33:34.122759+00:00"
  }
 }
