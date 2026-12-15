@@ -2,7 +2,7 @@
 
 Scrapers such as Source A give full names ("Harry Brook"); Base uses initials ("HC Brook") and an 8-hex
 registry id. `link_players` fills `player_id` in provisional files from, in order:
-  0. an unambiguous hand-checked source player key from player_identity.csv;
+  0. an unambiguous hand-checked source player key from player_identity.csv (a minted row of the same name on the same team joins that id too);
   1. data/mappings/player_aliases.csv (raw_name, team, player_id), team may be blank (and a name all its aliases give to one player
      stands in for a minted id on any other team);
   2. an exact name match within the team's canonical roster;
