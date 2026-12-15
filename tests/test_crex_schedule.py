@@ -106,7 +106,8 @@ def test_a_match_that_has_dropped_off_the_page_is_kept_for_three_days_as_complet
     assert [(r["team_a"], r["status"]) for r in merged] == [("Still", "Live"), ("New Zealand", "Completed"), ("India Women", "Upcoming")]  # 5 days ago is gone
 
 
-def test_a_dropped_test_is_kept_live_for_six_days_without_a_result(tmp_path):
+def test_a_dropped_test_is_kept_six_days_as_started_without_a_result(tmp_path):
+    """Off the page with no result it may be at stumps or over: Started (no word on play), never Live; the site asks its match page."""
     import csv
 
     from cricket_data.cli import _merge_fixtures
@@ -125,7 +126,7 @@ def test_a_dropped_test_is_kept_live_for_six_days_without_a_result(tmp_path):
     fresh = [row("2026-10-30T07:00Z", "India", "New Zealand")]
     merged = _merge_fixtures(fresh, path, datetime(2026, 10, 30, 12, 0))
     by = {r["team_a"]: r["status"] for r in merged}
-    assert by["South Africa"] == "Live" and "Old" not in by  # day 4 of the Test is kept; 8 days ago is gone
+    assert by["South Africa"] == "Started" and "Old" not in by  # day 4 of the Test is kept; 8 days ago is gone
     done = [row("2026-10-27T08:30Z", "South Africa", "Australia", "Live", "Test", "South Africa won by 5 wickets")]
     with path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
