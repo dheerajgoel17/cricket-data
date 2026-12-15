@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-15T05:35:05Z",
+ "generated_at_utc": "2026-12-15T06:34:46Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -25,7 +25,7 @@
    "played": 39,
    "window": 20,
    "chance": 0.752,
-   "edge": 0.4663,
+   "edge": 0.4664,
    "edge_pct": 46.6,
    "bat_first": false
   },
@@ -93,9 +93,9 @@
    "hits": 28,
    "played": 36,
    "window": 20,
-   "chance": 0.7171,
-   "edge": 0.3625,
-   "edge_pct": 36.2,
+   "chance": 0.7172,
+   "edge": 0.3627,
+   "edge_pct": 36.3,
    "bat_first": false
   },
   {
@@ -116,9 +116,9 @@
    "hits": 16,
    "played": 20,
    "window": 20,
-   "chance": 0.699,
-   "edge": 0.328,
-   "edge_pct": 32.8,
+   "chance": 0.6993,
+   "edge": 0.3287,
+   "edge_pct": 32.9,
    "bat_first": false
   },
   {
@@ -140,7 +140,7 @@
    "played": 20,
    "window": 20,
    "chance": 0.7478,
-   "edge": 0.3086,
+   "edge": 0.3087,
    "edge_pct": 30.9,
    "bat_first": false
   },
@@ -208,8 +208,8 @@
    "hits": 15,
    "played": 20,
    "window": 20,
-   "chance": 0.663,
-   "edge": 0.2928,
+   "chance": 0.6629,
+   "edge": 0.2927,
    "edge_pct": 29.3,
    "bat_first": false
   },
@@ -231,8 +231,8 @@
    "hits": 17,
    "played": 20,
    "window": 20,
-   "chance": 0.753,
-   "edge": 0.2801,
+   "chance": 0.7528,
+   "edge": 0.2798,
    "edge_pct": 28,
    "bat_first": false
   },
@@ -300,8 +300,8 @@
    "hits": 16,
    "played": 20,
    "window": 20,
-   "chance": 0.7141,
-   "edge": 0.2498,
+   "chance": 0.7145,
+   "edge": 0.2504,
    "edge_pct": 25,
    "bat_first": false
   },
@@ -346,9 +346,9 @@
    "hits": 17,
    "played": 20,
    "window": 20,
-   "chance": 0.7563,
-   "edge": 0.2328,
-   "edge_pct": 23.3,
+   "chance": 0.7559,
+   "edge": 0.2321,
+   "edge_pct": 23.2,
    "bat_first": false
   },
   {
