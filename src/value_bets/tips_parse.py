@@ -503,9 +503,11 @@ _BOUNDARY_FREE = re.compile(
 _TRADECRIC_BOUNDARY_FREE = re.compile(r"\btotal\s+boundaries\s+overs?\s+(not|no)\s+\d+(?:\.\d+)?\b", re.I)
 
 
-# A verified tipster convention for this terse team-run-line wording, not a blanket rule for integer overs.
-_BOSS_MELBOURNE_RUNLINE = re.compile(
-    r"^(?P<team>Melbourne(?: Renegades)?)[ \t]+over[ \t]+(?P<line>[1-9]\d{2})"
+# THE BOSS posts whole-number team run lines as "{team} over N [backed with …]".
+# Verified for that tipster only: rewrite to lambi / Yes so exchange rate 100 (odds 2.0)
+# and the half-point line apply. Decimal totals and other tipsters stay untouched.
+_BOSS_TERSE_RUNLINE = re.compile(
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+over[ \t]+(?P<line>[1-9]\d{2})"
     r"(?P<stake>[ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?"
     r"(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)", re.I | re.M,
 )
@@ -516,7 +518,7 @@ def tip_market_text(text: str, tipster_key: str) -> str:
     if tipster_key == "tc_edge":
         return _TRADECRIC_BOUNDARY_FREE.sub(lambda m: re.sub(r"boundaries\s+overs?", "no-boundary overs", m[0], flags=re.I), text)
     if tipster_key == "the_boss":
-        return _BOSS_MELBOURNE_RUNLINE.sub(r"\g<team> lambi \g<line> Yes\g<stake>", text)
+        return _BOSS_TERSE_RUNLINE.sub(r"\g<team> lambi \g<line> Yes\g<stake>", text)
     return text
 
 
