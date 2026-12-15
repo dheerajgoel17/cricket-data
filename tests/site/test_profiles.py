@@ -92,11 +92,15 @@ def test_a_run_fetches_priced_players_first_then_the_busiest_saves_as_it_goes_an
     assert (st["fetched"], st["found"], st["empty"], st["pending"]) == (3, 2, 1, 4)
     rows = P.load(data)
     assert rows["S4"]["bowl"] == "SLA" and rows["S2"]["role"] == "BWL" and rows["S3"]["checked"] == "2026-11-03" and "S1" not in rows
-    fake2 = Fake({U["S1"]: page("Batter", "right handed . opener")})
+    fake2 = Fake({
+        U["S1"]: page("Batter", "right handed . opener"),
+        U["S2"]: page("Bowler", "right handed . lower order", "right-arm fast . Faster"),  # refresh: BWL was missing bat hand
+    })
     st = P.run(site, data, vb, limit=10, budget=60, pause=0, today=date(2026, 11, 4), fetcher=fake2, sitemap=SITEMAP)
-    assert [u[-2:] for u in fake2.got] == ["S1"], "only the player not seen yet; the empty answer stands"
+    assert [u[-2:] for u in fake2.got] == ["S2", "S1"], "incomplete BWL (no hand) before never-seen; empty S3 still stands"
+    assert st["refreshed"] == 1
     doc = P.write_site(site, data, {"p1": "S1", "p2": "S2", "p3": "S3", "p4": "S4"})
-    assert doc["p"] == {"p1": {"r": "BAT", "b": "RHB"}, "p2": {"r": "BWL", "w": "RF"}, "p4": {"r": "AR", "b": "LHB", "w": "SLA"}}
+    assert doc["p"] == {"p1": {"r": "BAT", "b": "RHB"}, "p2": {"r": "BWL", "b": "RHB", "w": "RF"}, "p4": {"r": "AR", "b": "LHB", "w": "SLA"}}
     assert json.loads((site / "profiles.json").read_text()) == doc
 
 

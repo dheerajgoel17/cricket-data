@@ -47,6 +47,7 @@ def test_bowler_credit_penalty_wides_and_retirements():
     assert i0["wkts"] == 2 and i0["runs"] == 4 + 1 + 3 + 2 + 5   # retired hurt is not a wicket; penalty counts in the total
     assert i0["ex"] == 1 + 1 + 2 + 5 and i0["ro"] == 1  # wides + no-ball extra + byes + penalty; one run out
     assert i0["fow"] == [15, 15]  # the penalty precedes the run out and catch
+    assert i0["fowb"] == [5, 6]  # legal balls at each fall (wide was not legal; no-ball was not)
     assert i0["mw"] == 1 and m["mw"] == 1  # B2's catch is the only bowler wicket
     a1 = _rows(m)[(pid("A1"), 1)]
     assert (a1["r"], a1["b"]) == (6, 6)      # the wide is not a ball faced; the no-ball, byes and penalty ball are
@@ -205,6 +206,20 @@ def test_over_tape_is_cumulative_runs_after_each_completed_over():
     m = parse_match("ov", doc("2024-01-01", ("X", "Y"), [inn, other]))
     i0 = m["innings"][0]
     assert i0["ov"] == [6, 30] and i0["runs"] == 6 + 24 + 3 and i0["ho"] == 24
+
+
+def test_fowb_is_legal_balls_at_each_wicket():
+    """Worm markers: fowb tracks legal balls when the wicket fell (parallel to fow runs)."""
+    ones = [D("A1", "A2", "B1", 1) for _ in range(6)]
+    # seventh legal ball: A1 out caught → fow runs=7, fowb=7
+    fall = [D("A1", "A2", "B1", 1, wickets=[{"player_out": "A1", "kind": "caught", "fielders": [{"name": "C1"}]}])]
+    rest = [D("A3", "A2", "B1", 0) for _ in range(5)]
+    inn = {"team": "X", "overs": [
+        {"over": 0, "deliveries": ones},
+        {"over": 1, "deliveries": fall + rest}]}
+    m = parse_match("fowb", doc("2024-01-01", ("X", "Y"), [inn, {"team": "Y", "overs": []}]))
+    i0 = m["innings"][0]
+    assert i0["fow"] == [7] and i0["fowb"] == [7]
 
 
 def test_progression_is_runs_after_10_20_30_50_75_100_150_balls_faced_and_none_before_he_got_there():

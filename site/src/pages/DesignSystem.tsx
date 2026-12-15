@@ -34,6 +34,7 @@ import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
+import { InningsChartsPanel, type InnChart } from "@/components/app/innings-charts";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
@@ -76,6 +77,27 @@ const CHART_DEMO = [
   { date: "2026-05-29", opp: "Sunrisers Hyderabad", value: 51 },
 ];
 
+/** Synthetic Manhattan / worm for the catalogue (fixture sample t20_00 innings 0). */
+const INNINGS_DEMO: InnChart = {
+  i: 0,
+  team: "Alpha",
+  teamIx: 0,
+  bars: [
+    { over: 1, runs: 9, cum: 9 }, { over: 2, runs: 12, cum: 21 }, { over: 3, runs: 6, cum: 27 }, { over: 4, runs: 3, cum: 30 },
+    { over: 5, runs: 0, cum: 30 }, { over: 6, runs: 0, cum: 30 }, { over: 7, runs: 0, cum: 30 }, { over: 8, runs: 0, cum: 30 },
+    { over: 9, runs: 0, cum: 30 }, { over: 10, runs: 0, cum: 30 }, { over: 11, runs: 0, cum: 30 }, { over: 12, runs: 0, cum: 30 },
+    { over: 13, runs: 0, cum: 30 }, { over: 14, runs: 0, cum: 30 }, { over: 15, runs: 0, cum: 30 }, { over: 16, runs: 0, cum: 30 },
+    { over: 17, runs: 0, cum: 30 }, { over: 18, runs: 0, cum: 30 }, { over: 19, runs: 0, cum: 30 }, { over: 20, runs: 0, cum: 30 },
+  ],
+  worm: Array.from({ length: 20 }, (_, i) => ({ over: i + 1, runs: [9, 21, 27, 30][Math.min(i, 3)] })),
+  marks: [
+    { wicket: 1, runs: 10, over: 1.1, exact: true },
+    { wicket: 2, runs: 30, over: 4.0, exact: true },
+  ],
+  exactMarks: true,
+  approxMarks: false,
+};
+
 const GROUPS: readonly { title: string; sections: readonly (readonly [string, string])[] }[] = [
   { title: "Foundations", sections: [["type", "Typography"], ["color", "Colour"], ["space", "Space & size"], ["motion", "Motion"]] },
   { title: "Components", sections: [["components", "Overview"], ["buttons", "Buttons"], ["chips", "Chips & tabs"], ["feedback", "Empty & notes"], ["data", "Data & metrics"], ["rows", "Prop & fancy rows"], ["forms", "Forms"], ["icons", "Icons"]] },
@@ -109,7 +131,7 @@ const PAGE_WHEN: Record<string, string> = {
   buttons: "One primary action per region. Prefer h-control rounded-full for product CTAs. Match / row status marks use StatusLabel tones — never fork LIVE colours at the call site.",
   chips: "Chip / PillGroup for filters; PillTabs when panels switch with the selection.",
   feedback: "Every empty, unknown, or error list uses EmptyState — never a bare spinner or blank panel.",
-  data: "StatTile for glances; ChartBars for line history; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
+  data: "StatTile for glances; ChartBars for line history; ManhattanBars + WormPlot for innings tapes; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
   rows: "Breakpoint density, not page chrome. PropLines + FancyLines share SCAN_ROW_GRID / ScanEdge.",
   tips: "Reuse TipCard / TipsHero — no page-local tip row forks. Stats framing only (past data, not advice).",
   forms: "LiveForm for filters that apply as you change them; pair Field with NativeSelect or Input.",
@@ -177,6 +199,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("iOS controls"), label: "iOS controls" },
     { id: slugify("StatTile + Panel"), label: "StatTile" },
     { id: slugify("ChartBars"), label: "ChartBars" },
+    { id: slugify("Manhattan + Worm"), label: "Innings charts" },
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
     { id: slugify("StickyFilterBand + flush header"), label: "StickyFilterBand" },
     { id: slugify("DetailSplit + StickyPanel"), label: "DetailSplit" },
@@ -630,6 +653,11 @@ export function DesignSystemPage() {
         <PreviewFrame title="ChartBars" description="Last fixtures vs a line — hit / miss / push / DNP / void. Fancy ValueBars width recipe (flex-1, no y-axis ticks); line badge on the right. Player + ResultView." canvasClassName="items-stretch bg-card" source="components/app/chart.tsx">
           <div className="w-full min-w-0 py-snug">
             <ChartBars entries={CHART_DEMO} line={28.5} side="over" height={220} animateKey="ds-chart" label="Runs over 28.5" />
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="Manhattan + Worm" description="Innings over tape from matches.json ov / fow / fowb. Manhattan = runs per completed over; worm = cumulative with exact wicket markers when fowb is present (else approximate and labelled). Fixture Innings tab; empty tape uses EmptyState, never zeros. App twin: ui/innings-charts." canvasClassName="items-stretch bg-card" source="components/app/innings-charts.tsx · engine/innings-charts.js">
+          <div className="w-full min-w-0 py-snug">
+            <InningsChartsPanel chart={INNINGS_DEMO} />
           </div>
         </PreviewFrame>
         <PreviewFrame
