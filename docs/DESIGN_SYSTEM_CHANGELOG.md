@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — WinProbPlot (chase win probability)
+- **Path:** `site/src/components/app/win-prob.tsx` · `site/packages/engine/chase-state.js` · app twin `mobile/src/ui/win-prob.tsx`
+- **Change:** Shared chase win-probability line from `matches.json` `ov`/`fow`/`tg` using the backtested RRR heuristic. EmptyState when target/tape missing (never zeros). Catalogue stage on `/design-system`.
+- **Callers:** Fixture Ground tab (`FixtureWinProb`); design-system PreviewFrame.
+- **PR:** (win-prob pipeline)
+
 ### 2026-12-15 — HitRateCurve (hit rate by line)
 - **Path:** `site/src/components/app/hit-rate-curve.tsx`, `mobile/src/ui/hit-rate-curve.tsx`, engine `windows.js` (`hitRateCurve` / `curveAt`), DesignSystem Data stage; ChartBars faint 50%/100% rails
 - **Change:** Curve of hit rate across half-lines from existing ChartBars/windows entries (DNP/VOID out, pushes void, same `windowRate` rules). Exact rates, 0–100% axis, no smoothing. Tap picks the line. Web + app player page; ResultView. Catalogue stage next to ChartBars.

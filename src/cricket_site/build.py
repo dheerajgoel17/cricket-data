@@ -4,10 +4,9 @@
 
 Everything here is stdlib-only. Output (all JSON, columnar, deterministic):
   meta.json      freshness, counts, rules
-  index.json     players / teams / venues / events / umpires tables
+  index.json     players / teams / venues / events tables
   matches.json   one column per field, one entry per match (+ per-innings market aggregates)
   p/NN.json      player shards: batting rows, bowling spells, partnerships keyed by the lower player index
-  um/NN.json     umpire shards: on-field stands + DRS reviews (same NSHARD as players)
   ev/E.json      the batting, bowling and fielding rows of one named competition (E = its index in `index.events`), same columns as the player files; read only by the Leagues stats so a season needs one file, not every player file. `index.ev` lists the E that exist
   pp/NN.json     batting progression (runs after 10 / 20 / 30 / 50 / 75 / 100 / 150 balls faced), same shard number, read only by the live rows of the tables
   fixtures.json  upcoming fixtures
@@ -35,8 +34,6 @@ from .parse import (
     INN_LEN,
     INN_STATS,
     KINDS,
-    OFFICIAL_KEYS,
-    REVIEW_DECISIONS,
     one_event,
     pack_inn,
     parse_match,
@@ -61,6 +58,7 @@ def _compact(m: dict) -> dict:
     out["inn"] = [pack_inn(i) for i in m["innings"]]
     out["ov"] = [i.get("ov") or [] for i in m["innings"]]
     out["fow"] = [i.get("fow") or [] for i in m["innings"]]
+    out["tg"] = [i.get("tg") for i in m["innings"]]  # chase target runs per innings (null when bat-first / unknown)
     out["bat"] = [(p, i["no"], i["team"], i["opp"], v["o"], v["r"], v["b"], v["f"], v["s"], v["k"], v["tb"], v["mt"], v.get("pr"))
                   for i in m["innings"] for p, v in i["bat"].items()]
     out["bowl"] = [(p, i["no"], i["opp"], i["team"], v["w"], v["rc"], v["bb"])
@@ -70,30 +68,13 @@ def _compact(m: dict) -> dict:
     out["xq"] = m.get("xq", 0)
     out["parts"] = [(t["a"], t["b"], i["no"], t["open"], t["w"], t["runs"], t["balls"], t["ra"], t["rb"], t["x"], t["kd"])
                     for i in m["innings"] for t in i["parts"]]
-    for key in OFFICIAL_KEYS:
-        out[key] = list(m.get(key) or [])
-    # review: umpire id, decision code, umpires_call (1/0/-1 unknown), batter id ("" if unknown)
-    out["reviews"] = [(r["umpire"], r["decision"],
-                       -1 if r.get("umpires_call") is None else int(bool(r["umpires_call"])),
-                       r.get("batter") or "") for r in (m.get("reviews") or [])]
-    out["wides"] = int(m.get("wides") or 0)
-    out["noballs"] = int(m.get("noballs") or 0)
-    out["balls"] = int(m.get("balls") or 0)
-    out["lbw"] = int(m.get("lbw") or 0)
-    out["bwk"] = int(m.get("bwk") or 0)
     return out
 
 
 def _work(args: tuple[str, str]) -> dict | None:
     global _ZIP
     zpath, name = args
-    # reopen when the path changes (tests call build on more than one zip in one process)
-    if _ZIP is None or getattr(_ZIP, "filename", None) != zpath:
-        if _ZIP is not None:
-            try:
-                _ZIP.close()
-            except Exception:
-                pass
+    if _ZIP is None:
         _ZIP = zipfile.ZipFile(zpath)
     try:
         m = parse_match(name[:-5].rsplit("/", 1)[-1], json.loads(_ZIP.read(name)))
@@ -204,9 +185,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
              "teams": [d["team_a"], d["team_b"]], "winner": d.get("winner", ""),
              "res": 0 if d.get("winner") else 2, "overs": 0, "bpo": 6, "days": 1, "first": "", "q": -1,
              "toss_winner": (d.get("toss_winner") or "").strip(), "toss_decision": (d.get("toss_decision") or "").strip().lower(),
-             "mc": 0, "ts": 0, "ho": 0, "mw": 0, "dls": int(_dls_margin(d)), "pv": 1, "inn": [], "ov": [], "bat": [], "bowl": [], "fld": [], "parts": [], "aliases": [], "xi": [], "xq": 0,
-             "umpires": [], "tv_umpires": [], "reserve_umpires": [], "match_referees": [], "reviews": [],
-             "wides": 0, "noballs": 0, "balls": 0, "lbw": 0, "bwk": 0}
+             "mc": 0, "ts": 0, "ho": 0, "mw": 0, "dls": int(_dls_margin(d)), "pv": 1, "inn": [], "ov": [], "fow": [], "tg": [], "bat": [], "bowl": [], "fld": [], "parts": [], "aliases": [], "xi": [], "xq": 0}
         registry: dict[str, str] = {}
         for p in d.get("players", []):
             stat["rows"] += 1
@@ -262,9 +241,7 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
     if not parsed or len(parsed["innings"]) < 1:
         return
     c = _compact(parsed)
-    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "bat", "bowl", "parts",
-              "umpires", "tv_umpires", "reserve_umpires", "match_referees", "reviews",
-              "wides", "noballs", "balls", "lbw", "bwk"):
+    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "tg", "bat", "bowl", "parts"):
         m[k] = c[k]
     if c["fld"]:  # the deliveries' own fielding credits; else the scraped totals stay
         m["fld"] = c["fld"]
@@ -341,7 +318,7 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
             "n30": sum(30 <= x < 50 for x in sc), "n50": sum(50 <= x < 100 for x in sc),
             "n100": sum(x >= 100 for x in sc), "n10": sum(x >= 10 for x in sc),
             "nsd": sum(1 <= x <= 9 for x in sc), "nduck": None,  # dismissals (and so ducks) are not on a totals-only card
-            "ho": None, "mc": None, "ts": ts, "ex": ex, "ro": None, "mw": None, "ov": [],
+            "ho": None, "mc": None, "ts": ts, "ex": ex, "ro": None, "mw": None, "ov": [], "tg": None,
             "tops": [pid for pid, r in side[t]["tops"] if r == ts and ts > 0],
         })
     if len(inns) < 2:
@@ -352,6 +329,7 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
     m["ts"] = max(i["ts"] for i in inns)
     m["inn"] = [pack_inn(i) for i in inns]
     m["ov"] = [i.get("ov") or [] for i in inns]
+    m["tg"] = [i.get("tg") for i in inns]
     winner = next((t for t in teams if d.get("winner") and _norm_team(t) == _norm_team(d["winner"])), "")  # in the innings' own spelling
     m["q"] = qualifies({"fmt": fmt, "overs": m["overs"], "bpo": m["bpo"], "innings": inns, "res": m["res"], "days": m["days"], "winner": winner, "dls": _dls_margin(d)})
     stat["with_totals_innings"] = stat.get("with_totals_innings", 0) + 1
@@ -439,11 +417,7 @@ def infer_hosts(matches: list[dict], geo: dict[str, str | None]) -> tuple[list[s
 
 
 MATCH_KEYS = ("id", "d", "f", "g", "i", "e", "v", "a", "b", "w", "r", "o", "dy", "h", "fi", "pv", "q", "ho", "mc", "ts", "mw", "xq", "dls", "tw", "td")
-# optional match extras for umpire rates (wides / noballs / legal balls / LBW / bowler wickets) + on-field umpire indices
-UMPIRE_MATCH_KEYS = ("wd", "nb", "bl", "lb", "bw", "um")
 BAT_KEYS = ("p", "m", "i", "t", "q", "o", "r", "b", "f", "s", "k", "tb", "mt")
-STAND_KEYS = ("u", "m", "role")  # umpire index, match index, role (0 on-field, 1 tv, 2 reserve, 3 referee)
-REV_KEYS = ("u", "m", "d", "uc", "b")  # umpire, match, decision, umpires_call (-1 unknown), batter player index (-1 unknown)
 # progression shard (`pp/NN.json`, read only by the live rows of the tables): one row per batting innings of 10+ balls, with the runs after 10 / 20 / 30 / 50 / 75 / 100 / 150 balls faced (null if he was out or not there yet)
 PROG_KEYS = ("p", "m", "i", "b", "r", "x1", "x2", "x3", "x4", "x5", "x6", "x7")
 BOWL_KEYS = ("p", "m", "i", "t", "q", "w", "c", "n")
@@ -595,23 +569,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
     pids = sorted({r[0] for m in ms for r in m["bat"]} | {r[0] for m in ms for r in m["bowl"]})
     pix = {p: i for i, p in enumerate(pids)}
 
-    # umpire / referee registry ids from Base officials + named DRS reviews (provisional matches carry empty lists)
-    uids = sorted({uid for m in ms for key in OFFICIAL_KEYS for uid in (m.get(key) or [])}
-                  | {r[0] for m in ms for r in (m.get("reviews") or []) if r and r[0]})
-    uix = {u: i for i, u in enumerate(uids)}
-    ustat: dict[str, dict] = {}
-
-    def touch_ump(uid: str, m: dict) -> None:
-        s = ustat.get(uid)
-        if s is None:
-            s = ustat[uid] = {"last": m["date"], "n": 0, "fm": 0}
-        s["n"] += 1
-        s["fm"] |= 1 << m["fmt"]
-        if m["date"] >= s["last"]:
-            s["last"] = m["date"]
-
     shards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list), "pt": defaultdict(list), "xi": defaultdict(list), "pr": defaultdict(list)})
-    umshards: dict[int, dict] = defaultdict(lambda: {"stand": defaultdict(list), "rev": defaultdict(list)})
 
     def shard_of(pid: str) -> int:
         try:
@@ -619,7 +577,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         except ValueError:
             return 0
 
-    inn_col, ov_col, fow_col, dd_col = [], [], [], []
+    inn_col, ov_col, fow_col, tg_col, dd_col = [], [], [], [], []
     nstat = len(INN_STATS)
     unnamed = event_ix.get("")
     evshards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list)})
@@ -633,6 +591,8 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         ov = m.get("ov")
         ov_col.append(ov if ov is not None else [[] for _ in m["inn"]])
         fow_col.append(m.get("fow") or [])
+        tg = m.get("tg")
+        tg_col.append(tg if tg is not None else [None for _ in m["inn"]])
         dd_col.append(_match_days(m, days_by_id, days_by_pair))
         for r in m["bat"]:
             pid = r[0]
@@ -682,27 +642,8 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
                 _push(shards[shard_of(pid)]["xi"], XI_KEYS, (pix[pid], mi))
         for pid, nm in m.get("aliases", []):
             aliases[pid].add(nm)
-        # officials: one stand row per role; on-field counts toward match activity in ustat
-        on_field = [uid for uid in (m.get("umpires") or []) if uid in uix]
-        for role, key in enumerate(OFFICIAL_KEYS):
-            for uid in m.get(key) or []:
-                if uid not in uix:
-                    continue
-                if role == 0:
-                    touch_ump(uid, m)
-                _push(umshards[shard_of(uid)]["stand"], STAND_KEYS, (uix[uid], mi, role))
-        for r in m.get("reviews") or []:
-            uid = r[0] if r else ""
-            if uid not in uix:
-                continue
-            bat_ix = pix.get(r[3], -1) if len(r) > 3 and r[3] else -1
-            _push(umshards[shard_of(uid)]["rev"], REV_KEYS, (uix[uid], mi, r[1], r[2] if len(r) > 2 else -1, bat_ix))
-        _push(cols, UMPIRE_MATCH_KEYS, (int(m.get("wides") or 0), int(m.get("noballs") or 0), int(m.get("balls") or 0),
-                                        int(m.get("lbw") or 0), int(m.get("bwk") or 0),
-                                        [uix[u] for u in on_field]))
-    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
-            "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "evshards": evshards, "aliases": aliases, "team_ix": team_ix,
-            "uids": uids, "uix": uix, "ustat": ustat, "umshards": umshards}
+    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "tg": tg_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
+            "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "evshards": evshards, "aliases": aliases, "team_ix": team_ix}
 
 
 def player_names(zpath: Path | None) -> dict[str, str]:
@@ -940,9 +881,6 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     (out / "pp").mkdir(exist_ok=True)
     for f in (out / "pp").glob("*.json"):
         f.unlink()
-    (out / "um").mkdir(exist_ok=True)
-    for f in (out / "um").glob("*.json"):
-        f.unlink()
     (out / "ev").mkdir(exist_ok=True)
     for f in (out / "ev").glob("*.json"):
         f.unlink()
@@ -951,6 +889,7 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     cols["inn"] = A["inn"]
     cols["ov"] = A["ov"]
     cols["fow"] = A["fow"]
+    cols["tg"] = A.get("tg") or [[None for _ in row] for row in A["inn"]]
     cols["dd"] = A.get("dd") or [[] for _ in A["ms"]]
     (out / "matches.json").write_text(dump(cols), encoding="utf-8")
     ps = A["pstat"]
@@ -958,18 +897,12 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
              "g": [ps[p]["g"] for p in A["pids"]], "last": [ps[p]["last"] for p in A["pids"]],
              "n": [ps[p]["n"] for p in A["pids"]], "tm": [ps[p]["tm"] for p in A["pids"]],
              "fm": [ps[p]["fm"] for p in A["pids"]]}
-    us = A.get("ustat") or {}
-    uids = A.get("uids") or []
-    ucols = {"id": uids, "nm": [names.get(u, u) for u in uids],
-             "last": [us.get(u, {}).get("last", "") for u in uids],
-             "n": [us.get(u, {}).get("n", 0) for u in uids],
-             "fm": [us.get(u, {}).get("fm", 0) for u in uids]}
     al = {A["pix"][p]: sorted(n for n in v if n and n != names.get(p)) for p, v in A["aliases"].items() if p in A["pix"]}
     index = {"players": pcols, "aliases": {k: v for k, v in al.items() if v},
              "teams": [{"n": t, "g": g} for t, g in A["teams"]], "venues": A["venues"], "events": A["events"],
-             "hosts": A["hosts"], "umpires": ucols,
-             "kinds": KINDS, "formats": FORMAT_NAMES, "reviews": list(REVIEW_DECISIONS),
-             "nshard": NSHARD, "pp": 1, "um": 1, "ev": sorted(A.get("evshards", {}))}
+             "hosts": A["hosts"],
+
+             "kinds": KINDS, "formats": FORMAT_NAMES, "nshard": NSHARD, "pp": 1, "tg": 1, "ev": sorted(A.get("evshards", {}))}
     (out / "index.json").write_text(dump(index), encoding="utf-8")
     for e, d in sorted(A.get("evshards", {}).items()):
         (out / "ev" / f"{e}.json").write_text(dump({k: dict(v) for k, v in d.items()}), encoding="utf-8")
@@ -977,11 +910,8 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
         (out / "p" / f"{s:02d}.json").write_text(dump({k: dict(v) for k, v in d.items() if k != "pr"}), encoding="utf-8")
         if d["pr"]:
             (out / "pp" / f"{s:02d}.json").write_text(dump(dict(d["pr"])), encoding="utf-8")
-    for s, d in sorted((A.get("umshards") or {}).items()):
-        (out / "um" / f"{s:02d}.json").write_text(dump({k: dict(v) for k, v in d.items()}), encoding="utf-8")
     meta = {"schema": SCHEMA, "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-            "matches": len(A["ms"]), "players": len(A["pids"]), "umpires": len(uids),
-            "teams": len(A["teams"]), "venues": len(A["venues"]),
+            "matches": len(A["ms"]), "players": len(A["pids"]), "teams": len(A["teams"]), "venues": len(A["venues"]),
             **meta_extra}
     (out / "meta.json").write_text(dump(meta), encoding="utf-8")
     return meta
@@ -1007,13 +937,9 @@ def build_sitemap(out: Path, A: dict, names: dict[str, str], site_url: str, fixt
     if not site_url:
         return 0
     base = site_url.rstrip("/")
-    urls = [f"{base}/{p}" for p in ("", "props", "fancy", "leagues", "players", "umpires", "teams", "competitions", "trends", "odds", "glossary", "about", "pair")]
+    urls = [f"{base}/{p}" for p in ("", "props", "fancy", "leagues", "players", "teams", "competitions", "trends", "odds", "glossary", "about", "pair")]
     top = sorted(range(len(A["pids"])), key=lambda i: -A["pstat"][A["pids"][i]]["n"])[:3000]
     urls += [f"{base}/player/{i}" for i in top]
-    uids = A.get("uids") or []
-    ustat = A.get("ustat") or {}
-    utop = sorted(range(len(uids)), key=lambda i: -ustat.get(uids[i], {}).get("n", 0))[:800]
-    urls += [f"{base}/umpire/{i}" for i in utop]
     cnt = Counter(m["event"] for m in A["ms"] if m["event"])
     urls += [f"{base}/league/{A['events'].index(e)}" for e, c in cnt.most_common(400) if c >= 20]
     tcnt = Counter()
