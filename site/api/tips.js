@@ -48,6 +48,12 @@ function cashoutPositions(tips) {
     (t.result_value === null || t.trade_leg || tradeParents.has(t.id)));
   const byId = new Map(closed.map((t) => [t.id, t]));
   const changes = new Map();
+  for (const leg of tips) {
+    if (leg.trade_leg && leg.parent_id && leg.status === "void" &&
+        tips.some((parent) => parent.id === leg.parent_id && parent.tipster_key === leg.tipster_key && parent.status === "void")) {
+      changes.set(leg.id, { status: "position_entry", pnl_u: null });
+    }
+  }
   for (const entry of closed) {
     if (entry.parent_id || !entry.id) continue;
     const legs = closed.filter((leg) => leg.parent_id === entry.id && leg.trade_leg && Number.isFinite(leg.pnl_u));
