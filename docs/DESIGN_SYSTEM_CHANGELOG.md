@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — Restore builder columns after feature-merge conflicts
+- **Path:** `src/cricket_site/build.py`, `parse.py`, `site/src/pages/Fixtures.tsx`, DesignSystem Data stage
+- **Change:** Re-combined `fowb`, umpire shards, chase `tg`, and batter phase `ph` after parallel PR merges dropped columns; restored fixture Innings tab + catalogue stages (Manhattan/Worm, HeatGrid, DismissalMix, HitRateCurve).
+- **Callers:** site data build, fixture Innings / Ground, design-system catalogue.
+- **PR:** restore-stats-merge
+
 ### 2026-12-15 — WinProbPlot (chase win probability)
 - **Path:** `site/src/components/app/win-prob.tsx` · `site/packages/engine/chase-state.js` · app twin `mobile/src/ui/win-prob.tsx`
 - **Change:** Shared chase win-probability line from `matches.json` `ov`/`fow`/`tg` using the backtested RRR heuristic. EmptyState when target/tape missing (never zeros). Catalogue stage on `/design-system`.
