@@ -49,6 +49,7 @@ import { MatchupRates, NextFilters, NextMatch, UnpricedNote } from "@/components
 import { Field, HOME_AWAY, NativeSelect } from "@/components/app/forms";
 import { TeamBadge } from "@/components/app/badges";
 import { ChartBars } from "@/components/app/chart";
+import { HitRateCurve } from "@/components/app/hit-rate-curve";
 import { HeroWash } from "@/components/app/hero-wash";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { PillGroup } from "@/components/app/pill-group";
@@ -62,7 +63,8 @@ import { EmptyState } from "@/components/app/empty-state";
 import { LadderTable, SplitTables } from "@/components/app/result";
 import { PlayerSkeleton } from "@/components/app/skeletons";
 import { LineStepper } from "@/components/app/line-stepper";
-import { OutcomeDonut } from "@/components/app/viz";
+import { DismissalMix, OutcomeDonut } from "@/components/app/viz";
+import { bowlKindProfile, howOutProfile } from "@cricket/engine/how-out.js";
 import { Tick, TrendArrow } from "@/components/app/tick";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ActiveChip } from "@/components/app/chip";
@@ -446,6 +448,11 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
     { key: "hit", n: mix.hit, color: "var(--primary)" }, { key: "miss", n: mix.miss, color: "var(--miss)" },
     { key: "push", n: mix.push, color: "var(--amber)" }, { key: "out", n: mix.out, color: "var(--dnp)" },
   ].filter((s) => s.n > 0);
+  const played = shown.filter((e: any) => e.value != null);
+  const statSide = (STATS as Record<string, { side?: string }>)[stat]?.side;
+  const dismissProfile = statSide === "bat" ? howOutProfile(played)
+    : statSide === "bowl" ? bowlKindProfile(played) : null;
+  const dismissCaption = statSide === "bowl" ? "Wicket kinds" : "How out";
 
   // the match the graph is of: the one his line is in play on (a batter nobody priced before the start has no other), else the one on the page
   const inPlay = (useLinesLive().data?.lines || []).find((l: any) => l.pid === pid && l.stat === stat && l.fmt === fmt && l.books?.some((b: any) => b.live));
@@ -498,8 +505,14 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                 : <Gauge p={cur.p} caption={`${cur.label} hit rate`} />}
             </div>
           </div>
+          {dismissProfile?.n ? (
+            <div className="max-w-xs">
+              <DismissalMix profile={dismissProfile} caption={dismissCaption} />
+            </div>
+          ) : null}
           {!book ? <UnpricedNote statLabel={res.statLabel} /> : null}
           <ChartBars entries={shown} line={line} side={side} height={phone ? 240 : 340} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
+          <HitRateCurve entries={shown} line={line} side={side} onPick={pickLine} label={`${res.statLabel} hit rate by line`} />
         </section>
         <DetailSplit className={!ladder ? "lg:grid-cols-1" : undefined}>
         <section className="flex min-w-0 flex-col gap-stack">

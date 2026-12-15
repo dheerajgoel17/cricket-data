@@ -1,8 +1,10 @@
 import { cn } from "@/lib/utils";
 import { rateClass } from "@/lib/heat";
 import { pc } from "@/lib/format";
+import { howOutSlices, toneVar, UNKNOWN_KIND } from "@cricket/engine/how-out.js";
 
 type Slice = { key: string; n: number; color: string };
+type MixProfile = { n: number; unknown?: number; buckets: { key: string; n: number }[] };
 
 /** Donut of mixed outcomes (cleared / missed / push / not counted). Skip when fewer than three slices would show — a two-way split is the gauge. */
 export function OutcomeDonut({ slices, center, caption }: { slices: Slice[]; center: string; caption: string }) {
@@ -25,6 +27,49 @@ export function OutcomeDonut({ slices, center, caption }: { slices: Slice[]; cen
       <span className="text-caption text-muted-foreground">{caption}</span>
     </div>
   );
+}
+
+function KindBars({ slices, caption }: { slices: Slice[]; caption: string }) {
+  const total = slices.reduce((t, s) => t + s.n, 0) || 1;
+  return (
+    <div className="grid min-w-[7.5rem] shrink-0 gap-hair">
+      <div className="flex h-2 overflow-hidden rounded-full bg-border" role="img" aria-label={caption}>
+        {slices.map((s) => (
+          <span key={s.key} className="h-full" style={{ width: `${(s.n / total) * 100}%`, background: s.color }} />
+        ))}
+      </div>
+      <ul className="grid gap-hair">
+        {slices.map((s) => (
+          <li key={s.key} className="flex items-center justify-between gap-snug text-caption">
+            <span className="truncate text-muted-foreground">{s.key}</span>
+            <b className="font-condensed tabular-nums">{s.n}</b>
+          </li>
+        ))}
+      </ul>
+      <span className="text-caption text-muted-foreground">{caption}</span>
+    </div>
+  );
+}
+
+/**
+ * Batter how-out (or bowler-credited kinds): donut when three or more slices, bars otherwise.
+ * All-unknown (provisional k=-1) reads "not recorded", never guessed zeros.
+ */
+export function DismissalMix({ profile, caption }: { profile: MixProfile | null | undefined; caption: string }) {
+  if (!profile?.n) return null;
+  const slices = howOutSlices(profile).map((s: { key: string; n: number; tone: string }) => ({ key: s.key, n: s.n, color: toneVar(s.tone) }));
+  if (!slices.length) return null;
+  if (slices.length === 1 && slices[0].key === UNKNOWN_KIND) {
+    return (
+      <div className="grid shrink-0 justify-items-center gap-hair" role="status">
+        <span className="text-callout text-muted-foreground">{UNKNOWN_KIND}</span>
+        <span className="text-caption text-muted-foreground">{caption}</span>
+      </div>
+    );
+  }
+  const total = slices.reduce((t: number, s: { n: number }) => t + s.n, 0);
+  if (slices.length >= 3) return <OutcomeDonut slices={slices} center={String(total)} caption={caption} />;
+  return <KindBars slices={slices} caption={caption} />;
 }
 
 /** One-dimensional heat strip: each cell is a split's hit rate. Only used when there are enough rows to scan. */

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fairOdds, shrunkProb, sideEdge, summarize, wilson } from "@cricket/engine/stats.js";
+import { median, percentile, pctiles } from "@cricket/engine/util.js";
 import { assertSingleFormat } from "@cricket/engine/filters.js";
 
 test("half lines: over/under hit rates and fair decimal odds", () => {
@@ -20,6 +21,18 @@ test("whole-number lines: pushes are void and excluded from the fair price", () 
   assert.equal(s.pOver, 0.375);
   assert.equal(s.fairOver, 2.67);
   assert.equal(s.fairUnder, 1.6);
+});
+
+test("percentile is linear interpolation; p50 matches median; empty is null (hand-computed)", () => {
+  const ten = [100, 110, 120, 130, 140, 150, 160, 170, 180, 190];
+  assert.equal(percentile(ten, 0.1), 109); // i = 0.9 → 100 + 0.9×10
+  assert.equal(percentile(ten, 0.5), 145);
+  assert.equal(percentile(ten, 0.9), 181); // i = 8.1 → 180 + 0.1×10
+  assert.equal(percentile(ten, 0.5), median(ten));
+  assert.equal(percentile([7], 0.1), 7);
+  assert.equal(percentile([], 0.5), null);
+  assert.deepEqual(pctiles(ten, 0), { p10: 109, p50: 145, p90: 181, n: 10 });
+  assert.equal(pctiles([]), null);
 });
 
 test("no hits means no price rather than infinity", () => {

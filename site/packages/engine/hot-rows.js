@@ -1,6 +1,7 @@
 // Hot props rows: one priced line scored against the player's history (hit rate over the last 5 / 10 games, this year, against the opponent, at the ground). One definition, used by the
 // phone's scoring loop (mobile/src/lib/hot.ts), by the build-time script that publishes the result (site/scripts/hot-rows.mjs, docs/PROJECT_GUIDE.md 5.11) and by the phone again to read
-// that file back (`seedRow`). Plain ESM, no DOM. Every number is the engine's (`runPlan`, `windowRate`); nothing here is a model.
+// that file back (`seedRow`). Plain ESM, no DOM. History numbers are the engine's (`runPlan`, `windowRate`). Optional `expected` / `model_prob` are copied from the book line when the
+// pipeline NB model fitted it; they are omitted otherwise and are never invented here.
 import { bookLinesFor, bookName, bookQuotes, keepMsFor, lineScope, sameFixture } from "./lines.js";
 import { teamKey } from "./live.js";
 import { sameVenue } from "./markets.js";
@@ -64,7 +65,7 @@ export function patchHotQuotes(rows, lines, now = Date.now()) {
     const main = b.main;
     const over = Math.max(...main.books.map((x) => x.over || 0));
     const under = Math.max(...main.books.map((x) => x.under || 0));
-    return [{ ...r, over, under, quotes: bookQuotes(b.lines), prior: main.prob ?? null, stored: l.result ?? r.stored }];
+    return [{ ...r, over, under, quotes: bookQuotes(b.lines), prior: main.prob ?? null, stored: l.result ?? r.stored, ...nbFit(l) }];
   });
 }
 
@@ -171,6 +172,14 @@ export function withPropQuotes(rows, quotes) {
   return rows.filter((r) => !r.quotes?.some((q) => q.live) || !covered.has(key(r))).concat(quotes);
 }
 
+/** Pipeline NB mean / P(over) on a book line or grouped main line. Empty object when the model did not fit. */
+export function nbFit(l) {
+  const out = {};
+  if (Number.isFinite(l?.expected)) out.expected = l.expected;
+  if (Number.isFinite(l?.model_prob)) out.model_prob = l.model_prob;
+  return out;
+}
+
 /** The row: the line's own fields (book names, quotes, prices) and a history. `day` is the viewer's, so it is not here. `names` is the optional source full-name map (names.json). */
 export function rowOf({ store, l, b, idx, hist, venue, opp, names }) {
   const main = b.main;
@@ -180,7 +189,7 @@ export function rowOf({ store, l, b, idx, hist, venue, opp, names }) {
     comp: String(b.competition || l.competition || ""), idx, pid: l.pid, inn: lineScope(l),
     name: resolvePlayerLabel(raw, { bookName: l.book_name, catalogName: names?.[l.pid] }), bookName: l.book_name || "", team: l.team, opp, stat: l.stat, line: main.line,
     fmt: l.fmt, match: b.match, start: b.start_utc, over, under, quotes: bookQuotes(b.lines), l5: hist.l5, l10: hist.l10, season: hist.season, h2h: hist.h2h, ven: hist.ven, venue, prior: main.prob ?? null, edge: null,
-    last: hist.last, settled: hist.settled, stored: l.result ?? null, max: hist.max,
+    last: hist.last, settled: hist.settled, stored: l.result ?? null, max: hist.max, ...nbFit(main.expected != null || main.model_prob != null ? main : l),
   };
 }
 

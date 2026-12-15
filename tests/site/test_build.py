@@ -40,6 +40,8 @@ def test_build_outputs_and_meta(tmp_path):
         assert sum(i[4] for i in inn) == e["fours"] and sum(i[5] for i in inn) == e["sixes"]
         assert sum(i[6] for i in inn) == e["n30"] and sum(i[7] for i in inn) == e["n50"] and M["ts"][m] == e["top"]
         assert len(M["ov"][m]) == len(inn) and all(len(tape) == 20 for tape in M["ov"][m])  # a completed T20 over tape
+        assert len(M["fow"][m]) == len(inn) and len(M["fowb"][m]) == len(inn)
+        assert all(len(M["fow"][m][k]) == len(M["fowb"][m][k]) for k in range(len(inn)))
         assert all(i[15] is not None and i[16] is not None for i in inn)  # extras and run-outs from deliveries
     # an "X tour of Y" event makes Y the host, and Alpha's matches there are away
     hosts = IX["hosts"]
@@ -67,6 +69,48 @@ def test_day_rows_are_written_for_the_match_and_survive_a_published_id(tmp_path)
     assert B._match_days({"id": "base-2", "date": "2025-04-05", "teams": ["Beta", "Gamma"]}, by_id, by_pair) == []
 
 
+def test_umpire_shards_and_index_from_officials(tmp_path):
+    """A Base match with officials + one review writes um/NN.json and index.umpires; provisional empties stay honest."""
+    import zipfile
+
+    from cricket_site.parse import parse_match
+
+    people = {n: synth.pid(n) for n in ("A1", "A2", "B1", "Ump A", "Ump B", "TV U")}
+    ds = [
+        synth.D("A1", "A2", "B1", 0, extras={"wides": 1}),
+        {**synth.D("A1", "A2", "B1", 0, wickets=[{"player_out": "A1", "kind": "lbw"}]),
+         "review": {"by": "X", "umpire": "Ump A", "batter": "A1", "decision": "struck down", "umpires_call": False}},
+        synth.D("A2", "A1", "B1", 1),
+    ]
+    # pad enough legal balls for a valid T20 pair so assemble keeps the match
+    while sum(1 for d in ds if "wides" not in d.get("extras", {}) and "noballs" not in d.get("extras", {})) < 96:
+        ds.append(synth.D("A2", "A1", "B1", 0))
+    inn = {"team": "X", "overs": synth.to_overs(ds, ["B1"])}
+    other = synth.scripted("Y", ["C1", "C2"], {"C1": dict(runs=0), "C2": dict(runs=0)}, ["B1"], pad_to=96)
+    people.update({n: synth.pid(n) for n in ("C1", "C2")})
+    d = synth.doc("2024-07-01", ("X", "Y"), [inn, other], people=people, venue="Ground")
+    d["info"]["officials"] = {"umpires": ["Ump A", "Ump B"], "tv_umpires": ["TV U"], "reserve_umpires": [], "match_referees": []}
+    assert parse_match("um_t", d)["reviews"]
+    zpath = tmp_path / "all_json.zip"
+    with zipfile.ZipFile(zpath, "w") as z:
+        z.writestr("um_t.json", json.dumps(d))
+    data, out = tmp_path / "data", tmp_path / "out"
+    data.mkdir()
+    (data / "provisional").mkdir()
+    meta = B.build(zpath, data, out, None, workers=1)
+    assert meta["umpires"] == 3
+    IX = json.loads((out / "index.json").read_text())
+    assert IX["um"] == 1 and "umpires" in IX and IX["reviews"][0] == "struck down"
+    assert "Ump A" in IX["umpires"]["nm"]
+    ua = IX["umpires"]["nm"].index("Ump A")
+    uid = IX["umpires"]["id"][ua]
+    sh = int(uid, 16) % IX["nshard"]
+    um = json.loads((out / "um" / f"{sh:02d}.json").read_text())
+    assert ua in um["stand"]["u"] and ua in um["rev"]["u"]
+    M = json.loads((out / "matches.json").read_text())
+    assert M["wd"][0] >= 1 and M["lb"][0] == 1 and ua in M["um"][0]
+
+
 def test_player_shards_hold_rows_and_partnerships(tmp_path):
     z, data, out, exp = _out(tmp_path)
     B.build(z, data, out, None, workers=1)
@@ -80,6 +124,19 @@ def test_player_shards_hold_rows_and_partnerships(tmp_path):
         if b["p"][k] == brook and M["f"][b["m"][k]] == 0 and M["q"][b["m"][k]] != 0:
             sixes_t20.append((M["d"][b["m"][k]], b["s"][k]))
     assert [s for _, s in sorted(sixes_t20)] == synth.BROOK_F6
+    kd_ok = False
+    for s in range(n_shard):
+        pth = out / "p" / f"{s:02d}.json"
+        if not pth.exists():
+            continue
+        w = json.loads(pth.read_text()).get("bowl") or {}
+        if not w.get("kd"):
+            continue
+        assert all(w["kd"][k] is None or (isinstance(w["kd"][k], list) and len(w["kd"][k]) == 6) for k in range(len(w["p"])))
+        kd_ok = any(isinstance(w["kd"][k], list) and sum(w["kd"][k]) == w["w"][k] for k in range(len(w["p"])) if w["w"][k])
+        if kd_ok:
+            break
+    assert kd_ok, "bowler-credited kinds (kd) should sum to wickets on a ball-by-ball spell"
     # partnerships live in the shard of the lower player index
     duck = IX["players"]["id"].index(synth.pid(synth.DUCKETT))
     lo, hi = sorted((brook, duck))
@@ -130,6 +187,26 @@ def test_progression_shard_has_one_row_per_innings_of_ten_balls_and_agrees_with_
         seen = [a for a in marks if a is not None]
         assert seen == sorted(seen)  # runs only go up
         assert all((m is not None) == (balls >= b) for m, b in zip(marks, at, strict=True))  # a mark is there exactly when he faced that many balls
+
+
+def test_phase_companion_is_on_the_player_file_and_agrees_with_the_innings(tmp_path):
+    z, data, out, _ = _out(tmp_path)
+    B.build(z, data, out, None, workers=1)
+    _, IX = _load(out)
+    assert IX["ph"] == 1
+    brook = IX["players"]["id"].index(synth.pid(synth.BROOK))
+    sh = int(synth.pid(synth.BROOK), 16) % IX["nshard"]
+    d = json.loads((out / "p" / f"{sh:02d}.json").read_text())
+    assert "pr" not in d
+    ph = d["ph"]
+    mine = [k for k in range(len(ph["p"])) if ph["p"][k] == brook]
+    assert mine
+    bat = d["bat"]
+    for k in mine:
+        balls = next(bat["b"][i] for i in range(len(bat["p"])) if bat["p"][i] == ph["p"][k] and bat["m"][i] == ph["m"][k] and bat["i"][i] == ph["i"][k])
+        faced = ph["b0"][k] + ph["b1"][k] + ph["b2"][k]
+        assert faced == balls
+        assert ph["r0"][k] + ph["r1"][k] + ph["r2"][k] <= next(bat["r"][i] for i in range(len(bat["p"])) if bat["p"][i] == ph["p"][k] and bat["m"][i] == ph["m"][k] and bat["i"][i] == ph["i"][k])
 
 
 def _prov(match_id, date, team_a, team_b, players, **kw):
@@ -205,6 +282,22 @@ def test_a_stated_innings_summary_replaces_the_sum_of_the_player_rows():
     stated = {"overs": 0, "bpo": 6, "res": 0, "days": 1}
     B._inn_from_totals(stated, {**d, "innings": [{"team": "Stars", "runs": 192, "wickets": 4, "balls": 120}, {"team": "Hurricanes", "runs": 174, "wickets": 8, "balls": 120}]}, 0, {})
     assert [(i[2], i[3], i[4], i[16]) for i in stated["inn"]] == [(192, 4, 120, 16), (174, 8, 120, 9)]  # extras = stated total - batters: 16 and 9
+
+
+def test_stated_fow_and_fowb_land_on_a_totals_only_match():
+    """Crex batter-row FOW (indices 5/6) is stored on totals-only provisional so worm markers can still be exact."""
+    def row(team, opp, **kw):
+        return {"player": f"{team}{len(kw)}", "player_id": "", "team": team, "opponent": opp, "runs": "0", "balls": "0", **{k: str(v) for k, v in kw.items()}}
+
+    pl = [row("Stars", "Hurricanes", runs=176, balls=110), row("Hurricanes", "Stars", runs=165, balls=118),
+          row("Hurricanes", "Stars", balls_bowled=120, wickets=3), row("Stars", "Hurricanes", balls_bowled=120, wickets=8)]
+    d = {"team_a": "Stars", "team_b": "Hurricanes", "winner": "Stars", "toss_winner": "Hurricanes", "toss_decision": "field", "players": pl,
+         "innings": [{"team": "Stars", "runs": 192, "wickets": 4, "balls": 120, "fow": [10, 40, 90, 150], "fowb": [12, 36, 72, 110]},
+                     {"team": "Hurricanes", "runs": 174, "wickets": 8, "balls": 120}]}
+    m = {"overs": 0, "bpo": 6, "res": 0, "days": 1}
+    B._inn_from_totals(m, d, 0, {})
+    assert m["fow"] == [[10, 40, 90, 150], []]
+    assert m["fowb"] == [[12, 36, 72, 110], []]
 
 
 def test_a_scraped_scorecard_counts_run_outs_so_an_all_out_innings_is_a_natural_end():
