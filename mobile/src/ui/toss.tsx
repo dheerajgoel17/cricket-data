@@ -1,13 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* Toss tab: the toss winner's price (a book's, else the 1.95 default) and each side's toss history (twin of the site's `pages/Toss.tsx`). History only: a coin flip carries no edge. */
+/* Toss tab: the toss winner's price (a book's, else the 1.95 default), each side's toss history, and a decision × result table at this ground (twin of the site's `pages/Toss.tsx`). History only: a coin flip carries no edge. */
 import { useMemo, useState } from "react";
-import { View } from "react-native";
-import { tossMarket, tossMarks } from "@cricket/engine/toss.js";
+import { StyleSheet, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { tossImpact, tossMarket, tossMarks } from "@cricket/engine/toss.js";
 import { venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { abbr, fixtureStart, shortVenue } from "@site/lib/format";
 import { useStore } from "@/lib/use-store";
 import { ChoiceChip, ChoiceRow, FilterButton, filterBar } from "@/ui/chips";
+import { DataTable } from "@/ui/data-table";
 import { EmptyState } from "@/ui/empty-state";
 import { MarkRow, MarkSection, markStyles, type MarkData } from "@/ui/mark-rows";
 import { Working } from "@/ui/motion";
@@ -15,10 +17,12 @@ import { FilterSection, FilterSheet } from "@/ui/sheet";
 import { BookBadge } from "@/ui/book-badge";
 import { TeamBadge } from "@/ui/team-badge";
 import { Text } from "@/ui/text";
+import { color, icon, space, type } from "@/ui/tokens";
 
 const WINDOWS = [5, 10, 20, 30];
 const SMALL = 5;
 const day = (d: string | null) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit", timeZone: "UTC" }) : "");
+const winCell = (arm: { winPct: number | null }) => (arm.winPct == null ? "–" : `${arm.winPct}%`);
 
 function TossRow({ title, sub, marks, vsName }: { title: string; sub: string; marks: any[] | null; vsName: (i: number) => string }) {
   if (!marks?.length) return null;
@@ -47,6 +51,7 @@ export function Toss({ fx, doc }: { fx: any; doc: any }) {
       here: venue.length ? (tossMarks as any)(store, ix, { ...base, venue, lastN: win }) : null,
     };
   }) : []), [ready, store, fx.a, fx.b, fx.a_ix, fx.b_ix, fmtIdx, gender, venue, win, market]) as any[];
+  const impact = useMemo(() => (ready && venue.length ? (tossImpact as any)(store, { fmt: fmtIdx, gender, venue }) : null), [ready, store, fmtIdx, gender, venue]);
   if (!ready) return <Working label="Loading…" shape="rows" />;
   const vsName = (i: number) => abbr(store.teamName(i, true));
   const ground = shortVenue(fx.venue);
@@ -61,6 +66,39 @@ export function Toss({ fx, doc }: { fx: any; doc: any }) {
           <ChoiceRow>{WINDOWS.map((n) => <ChoiceChip key={n} label={`L${n}`} on={draftWin === n} onPress={() => setDraftWin(n)} />)}</ChoiceRow>
         </FilterSection>
       </FilterSheet>
+      <View style={styles.impact}>
+        <View style={styles.impactHead}>
+          <View style={styles.impactTitle}>
+            <Ionicons name="location-outline" size={icon.sm} color={color["muted-foreground"]} />
+            <Text style={styles.h2} accessibilityRole="header">Toss impact</Text>
+          </View>
+          <Text style={styles.note}>{ground}{impact?.n ? ` · ${impact.n} decided` : ""}</Text>
+        </View>
+        {!impact?.n ? (
+          <View style={styles.pad}>
+            <EmptyState
+              compact
+              title="No toss results at this ground"
+              body={venue.length
+                ? `No decided ${fx.fmt} matches with a recorded toss decision at ${ground}.`
+                : "This match has no venue to score toss impact against."}
+            />
+          </View>
+        ) : (
+          <>
+            <DataTable
+              bleed
+              columns={["Decision", "Won", "Lost", "Win %"]}
+              rows={[
+                ["Bat", String(impact.bat.won), String(impact.bat.lost), winCell(impact.bat)],
+                ["Field", String(impact.field.won), String(impact.field.lost), winCell(impact.field)],
+              ]}
+            />
+            <Text style={styles.caption}>Toss winner’s match result after choosing to bat or field. Decided matches only.</Text>
+            {impact.small ? <Text style={styles.warn} accessibilityRole="text">Small sample ({impact.n} decided): treat these with caution.</Text> : null}
+          </>
+        )}
+      </View>
       {sides.map((s) => (
         <MarkSection key={s.name} label={s.name} head={<><TeamBadge name={s.name} size={28} /><Text style={markStyles.name} numberOfLines={1}>{s.name}</Text><Text style={markStyles.muted}>toss winner</Text></>}>
           <MarkRow title="Price" sub={market.default ? "Default, no book lists the toss" : `Best of ${market.books.length} book${market.books.length === 1 ? "" : "s"}`} headline={s.side.price.toFixed(2)} headlineSub={s.side.book ? <BookBadge source={s.side.book} /> : "default"} marks={[]} hideWhenEmpty={false} />
@@ -73,3 +111,14 @@ export function Toss({ fx, doc }: { fx: any; doc: any }) {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  impact: { gap: space.snug, paddingBottom: space.stack },
+  impactHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.snug, paddingHorizontal: space.gutter },
+  impactTitle: { flexDirection: "row", alignItems: "center", gap: space.tight, flex: 1, minWidth: 0 },
+  h2: { ...type.heading, color: color.foreground },
+  note: { ...type.footnote, color: color["muted-foreground"] },
+  pad: { paddingHorizontal: space.gutter },
+  caption: { ...type.footnote, color: color["muted-foreground"], paddingHorizontal: space.gutter },
+  warn: { ...type.footnote, color: color.amber, paddingHorizontal: space.gutter },
+});

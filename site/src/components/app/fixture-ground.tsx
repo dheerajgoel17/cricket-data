@@ -18,8 +18,8 @@ import { useFixtures } from "@/hooks/useEngine";
 import { useNow } from "@/lib/clock";
 import { matchDateLabel, odds, pc } from "@/lib/format";
 import {
-  defaultGroundMatchPhase, filterGames, genderFilterLabel, groundGames, GROUND_MATCH_PHASES, groundSummary,
-  majorityFormat, MARKET_CHIPS, partitionGroundMatches, seriesName, tourDatesAtGround, tourStatusAtGround,
+  defaultGroundMatchPhase, filterGames, genderFilterLabel, GROUND_SMALL, groundGames, GROUND_MATCH_PHASES, groundSummary,
+  majorityFormat, MARKET_CHIPS, partitionGroundMatches, pctileBand, seriesName, tourDatesAtGround, tourStatusAtGround,
   venueParts, type GenderFilter, type GroundMatchPhase, type GroundSummary, type TourStatus,
 } from "@/lib/ground";
 import { setTitle } from "@/lib/title";
@@ -100,11 +100,12 @@ function Fact({ k, v }: { k: string; v: ReactNode }) {
 function statsTip(s: GroundSummary): string {
   const parts = [
     `Averages over ${s.counted} void-excluded ${s.firstN ? `${s.firstN} 1st` : "0 1st"} / ${s.secondN} 2nd inns.`,
+    s.firstPct ? `1st inns p10–p90 ${pctileBand(s.firstPct)}.` : null,
     s.decided ? `Chase ${num0(s.chaseWinPct)}% · defend ${num0(s.defendWinPct)}% of ${s.decided} decided.` : null,
     s.powerplayOvers
       ? (s.avgPowerplay == null
         ? `Powerplay (overs 1–${s.powerplayOvers}): no full over tape in this sample.`
-        : `Powerplay (overs 1–${s.powerplayOvers}): ${s.powerplayN} with a full tape.`)
+        : `Powerplay (overs 1–${s.powerplayOvers}): ${s.powerplayN} with a full tape${s.powerplayPct ? ` · p10–p90 ${pctileBand(s.powerplayPct)}` : ""}.`)
       : null,
   ];
   return parts.filter(Boolean).join(" ");
@@ -122,7 +123,6 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
     gender: gender === "female" ? 1 : gender === "male" ? 0 : null,
   }) as number[], [store, venueIndexes, fmtName, gender]);
   const s = useMemo(() => groundSummary(store, ms, fmtName), [store, ms, fmtName]);
-  if (!s.counted) return null;
   const hi = s.highestFirst;
   const showPp = s.powerplayOvers != null;
   // Always 2x2: when the format has no powerplay, Extras fills the fourth cell.
@@ -136,9 +136,11 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
   ];
   // One labelled figure per row (Fancy rhythm) — not "20.4 4s · 3.4 6s · 45%".
   const secondary: [string, ReactNode][] = [
-    ["Fours / inns", num1(s.foursPerInns)],
-    ["Sixes / inns", num1(s.sixesPerInns)],
+    ["1st inns p10–p90", pctileBand(s.firstPct)],
+    ["2nd inns p10–p90", pctileBand(s.secondPct)],
   ];
+  if (showPp) secondary.push([`PP 1–${s.powerplayOvers} p10–p90`, pctileBand(s.powerplayPct)]);
+  secondary.push(["Fours / inns", num1(s.foursPerInns)], ["Sixes / inns", num1(s.sixesPerInns)]);
   if (s.boundaryRunPct != null) secondary.push(["Boundary runs", `${num0(s.boundaryRunPct)}%`]);
   if (showPp) secondary.push(["Extras / match", num1(s.avgExtras)]);
   secondary.push(["Highest 1st", (
@@ -157,27 +159,33 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
               <InformationCircleIcon className="size-4" />
             </button>
           </PopoverTrigger>
-          <PopoverContent side="bottom" align="start" className="max-w-64 text-callout normal-case tracking-normal text-muted-foreground">{statsTip(s)}</PopoverContent>
+          <PopoverContent side="bottom" align="start" className="max-w-64 text-callout normal-case tracking-normal text-muted-foreground">{s.counted ? statsTip(s) : `No void-excluded ${fmtName} matches at this ground for these filters.`}</PopoverContent>
         </Popover></span>}
       aside={<span className="shrink-0 text-footnote tabular-nums normal-case text-muted-foreground">{s.counted} {fmtName}</span>}
     >
-      {/* One bordered block (no gap between 2x2 and rows) — same continuous hairline stack as Fancy lists. */}
-      <div className="-mx-gutter overflow-hidden border-y border-hairline lg:mx-0">
-        <dl className="grid grid-cols-2 divide-x divide-hairline">
-          {primary.map(([k, v]) => (
-            <Fact key={k} k={k} v={v} />
-          ))}
-        </dl>
-        <dl className="border-t border-hairline">
-          {secondary.map(([k, v]) => (
-            <div key={k} className="flex items-center justify-between gap-snug border-t border-hairline px-gutter py-snug lg:px-snug">
-              <dt className="label-cap shrink-0 text-muted-foreground">{k}</dt>
-              <dd className="min-w-0 text-right font-condensed text-metric font-label tabular-nums">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      {s.counted < 10 ? <p className="text-footnote text-amber" role="status">Small sample ({s.counted} matches): treat these with caution.</p> : null}
+      {!s.counted ? (
+        <EmptyState compact title="No ground stats yet" body={`No void-excluded ${fmtName} matches at this ground for these filters.`} />
+      ) : (
+        <>
+          {/* One bordered block (no gap between 2x2 and rows) — same continuous hairline stack as Fancy lists. */}
+          <div className="-mx-gutter overflow-hidden border-y border-hairline lg:mx-0">
+            <dl className="grid grid-cols-2 divide-x divide-hairline">
+              {primary.map(([k, v]) => (
+                <Fact key={k} k={k} v={v} />
+              ))}
+            </dl>
+            <dl className="border-t border-hairline">
+              {secondary.map(([k, v]) => (
+                <div key={k} className="flex items-center justify-between gap-snug border-t border-hairline px-gutter py-snug lg:px-snug">
+                  <dt className="label-cap shrink-0 text-muted-foreground">{k}</dt>
+                  <dd className="min-w-0 text-right font-condensed text-metric font-label tabular-nums">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          {s.counted < GROUND_SMALL ? <p className="text-footnote text-amber" role="status">Small sample ({s.counted} matches): treat these with caution.</p> : null}
+        </>
+      )}
     </Section>
   );
 }
