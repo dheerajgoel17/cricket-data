@@ -21,3 +21,50 @@ def test_private_channel_falls_back_to_direct_lookup():
             return peer
 
     assert asyncio.run(_channel_entity(Client(), "12345", {})) == -10012345
+
+
+def test_protected_channel_reads_only_after_export_and_emits_public_key(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    from value_bets import tips_tg_private as tg
+
+    requests = []
+
+    class Client:
+        def __init__(self, *args):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def iter_dialogs(self):
+            for dialog in ():
+                yield dialog
+
+        async def get_entity(self, peer):
+            assert peer == -10012345
+            return object()
+
+        async def get_messages(self, entity, **kwargs):
+            requests.append(kwargs)
+            return [SimpleNamespace(id=i, message="example", date=None) for i in (12, 11, 10)]
+
+    monkeypatch.setitem(sys.modules, "telethon", SimpleNamespace(TelegramClient=Client, utils=None))
+    monkeypatch.setitem(sys.modules, "telethon.sessions", SimpleNamespace(StringSession=str))
+    for k in ("TIPS_TG_API_ID", "TIPS_TG_API_HASH", "TIPS_TG_SESSION"):
+        monkeypatch.setenv(k, "1")
+    key = "match_adda_plays"
+    config = [{"tipster_key": key, "tg_channel": key, "name": "Match Adda | Plays"}]
+    monkeypatch.delenv("TIPS_MATCH_ADDA_BINDING", raising=False)
+    assert tg.fetch_private_channels(config, avatars=False) == []
+    monkeypatch.setenv("TIPS_MATCH_ADDA_BINDING", "-10012345:10")
+    assert tg.fetch_private_channels(config, audit=True, avatars=False) == []
+    seen = []
+    posts = tg.fetch_private_channels(config, {key: 11}, avatars=False, observed=seen)
+    assert requests == [{"limit": 100, "min_id": 10}]
+    assert [(p["channel"], p["id"], p["url"]) for p in posts] == [(key, 12, "")]
+    assert [(p["channel"], p["id"]) for p in seen] == [(key, 12), (key, 11)]
