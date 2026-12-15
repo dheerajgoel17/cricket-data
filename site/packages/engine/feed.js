@@ -1,9 +1,9 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, notBeforeStart, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, maxPlayMs, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, notBeforeStart, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
 
 import { shownLive } from "./inplay-lines.js";
-import { cardFromRows, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
+import { cardFromRows, isMultiDay, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
 
 export const BOOKS_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/book_lines.json";
 export const SCHEDULE_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/data/fixtures/upcoming.csv"; // our own schedule: the match pages of games the source's schedule no longer list
@@ -74,7 +74,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       }
       for (const m of livePriced) if (!listed.includes(m)) listed.push(m);
       const mine = parseFixtureCsv(ours);
-      const gaps = unlistedRows(listed, books, mine, base());
+      const gaps = unlistedRows(listed, books, mine, base(), now());
       // Every match in play is published, priced or not. The priced ones come first (their pages are read first and the rail keeps them in front); then the rest of the source's
       // live list, then what only our schedule marks Live. The source calls a first-class match "Test"; our schedule row says which it is, and the fixture is matched on that.
       const mineById = new Map(mine.map((r) => [r.match_id, r]));
@@ -180,12 +180,14 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       };
       const priorById = new Map((memo.body?.matches || []).map((x) => [String(x.id), x]));
       const proven = (m) => { const got = pages.get(m); return !!got?.live && buildMatch(m, got.live, got.card).status === "live"; };
-      const shown = rows.filter((m) => (gaps.includes(m) ? keepGapRow(m, pages.get(m)?.live) : !scheduled.includes(m) || proven(m)));
+      const shown = rows.filter((m) => (gaps.includes(m) ? (m.guessed ? !!pages.get(m)?.live : keepGapRow(m, pages.get(m)?.live)) : !scheduled.includes(m) || proven(m)));
       const matches = shown.map((m) => {
         const prior = priorById.get(String(m.id));
         const got = pages.get(m);
         const { url, overdue, ...built } = got ? buildMatch(m, got.live, got.card, prior, got.details) : m;
-        const pub = notBeforeStart(m.overdue ? closeOverdue(built) : built, now()); // a stuck page does not keep a finished one-day game in play
+        // a stuck page does not keep a finished one-day game in play, nor any Test or first-class match past its fifth day, whichever list still calls it live
+        const tooLong = isMultiDay(m.fmt) && now() - Date.parse(m.start) > maxPlayMs(m.fmt);
+        const pub = notBeforeStart(m.overdue || tooLong ? closeOverdue(built) : built, now());
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
         if (stale.has(m)) pub.stale = true;
         pausedCheck(m, pub);

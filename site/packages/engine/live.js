@@ -31,7 +31,8 @@ export function clockStartedMs(fmt) {
  * A match past it that the source has dropped and our schedule calls Completed is over, whatever a stuck page of it still says.
  */
 export function maxPlayMs(fmt) {
-  if (isMultiDay(fmt)) return Infinity;
+  // a first-class game is over five days after its start, a Test six (a reserve day). 15 Dec 2026: a four-day game of 10 Dec was still "in play" on the 15th
+  if (isMultiDay(fmt)) return (/test/i.test(String(fmt || "")) ? 6 : 5) * 24 * 3600e3;
   return /^(T20|T10|Hundred)$/i.test(String(fmt || "")) ? 6 * 3600e3 : 10 * 3600e3;
 }
 
@@ -395,8 +396,11 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
     const summary = result || (betweenDays ? "Close of play" : "");
     // a one-day match marked Completed with no result: in play until its longest length has passed, then over (14 Dec 2026: six games dropped off the source mid-match
     // and their pages stopped at an old over, so they read "live" at the same score for the rest of the day)
-    const overdue = f.status === "Completed" && !result && now - Date.parse(f.start_utc) > maxPlayMs(f.format);
-    out.push({ id: f.match_id, status: f.status === "Completed" && (result || overdue) ? "final" : "live", ...(overdue ? { overdue: true } : {}), fmt: f.format, start: new Date(f.start_utc).toISOString(),
+    // the same holds when our file still says Live: the scraper does not always move a match on, and a game cannot be in play past its longest length
+    const overdue = !result && now - Date.parse(f.start_utc) > maxPlayMs(f.format);
+    // "live" from a Completed row with no result is a guess: shown only once the match page has been read (right after a restart a finished game came back "live" with no score)
+    const guessed = f.status === "Completed" && !result && !overdue;
+    out.push({ id: f.match_id, status: (f.status === "Completed" && result) || overdue ? "final" : "live", ...(overdue ? { overdue: true } : {}), ...(guessed ? { guessed: true } : {}), fmt: f.format, start: new Date(f.start_utc).toISOString(),
       summary, note: "", session: sessionLabel(summary) || (betweenDays ? "Stumps" : ""),
       url: `${base}${f.url}`, teams: [{ name: f.team_a, abbr: f.team_a }, { name: f.team_b, abbr: f.team_b }], innings: [], players: [] });
   }
@@ -407,16 +411,12 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
  * Matches our own schedule file marks `Live` that nothing else here lists: the source's home list and schedule page leave first-class games out, so a day of them had no row at all.
  * The schedule word alone is not evidence (it can be an hour old), so the feed keeps one only when its own match page says play is on.
  */
-// A first-class match lasts four days at most (three to five in some competitions): one our schedule still calls Live five days after its start is over, though the
-// schedule was not updated. The six-day keep is a Test's. (England A in South Africa, a four-day game from 10 December, was still shown in play on the 15th.)
-export const FC_SCHEDULE_KEEP_MS = 5 * 24 * 3600e3;
-
 export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
   const ids = new Set((rows || []).map((m) => String(m.id)));
   const out = [];
   for (const f of schedule || []) {
     const t = Date.parse(f.start_utc || "");
-    const keep = /^FC$/i.test(String(f.format || "")) ? FC_SCHEDULE_KEEP_MS : keepMsFor(f.format);
+    const keep = Math.min(keepMsFor(f.format), maxPlayMs(f.format)); // our Live word is not moved on for every match: past its longest length a match is over
     if (f.status !== "Live" || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || now - t >= keep) continue;
     const there = ids.has(f.match_id) || (rows || []).some((m) => {
       const n = (m.teams || []).map((x) => teamKey(x.name));

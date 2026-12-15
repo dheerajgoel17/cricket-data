@@ -2,7 +2,7 @@
 // working the phase out again from sources of different ages. Pure helpers only (no I/O): the writer is scripts/state-sync.mjs, the reader api/state.js.
 import { teamKey } from "./lines.js";
 import { matchPhase } from "./next-match.js";
-import { FC_SCHEDULE_KEEP_MS, maxPlayMs } from "./live.js";
+import { maxPlayMs } from "./live.js";
 
 export const PHASES = ["upcoming", "live", "final"];
 
@@ -20,7 +20,7 @@ export function stateRow(m) {
 }
 
 /**
- * The phase of a row the feed no longer lists: a match that was on stays in play for the keep window (6 days for a Test or first-class game) and is then over; one that never
+ * The phase of a row the feed no longer lists: a match that was on stays in play for its longest length and is then over; one that never
  * started is still to come. A row already final stays final. A limited-overs match is over once its longest length has passed (6 h for a T20, 10 h for a one-day game), not
  * after 24 hours: the feed dropping a T20 three hours in kept it "in play" for the rest of the day. `listed` is the feed's rows of this run: the same two sides on the same
  * start day under another format label (Test one run, FC the next) are the same match, so this row takes that row's phase instead of staying open for six days beside it.
@@ -30,8 +30,7 @@ export function settlePhase(row, now = Date.now(), listed = []) {
   const same = sameMatchRow(row, listed);
   if (same) return same.phase;
   const start = Date.parse(row.start_utc);
-  const longest = /^FC$/i.test(String(row.fmt || "")) ? FC_SCHEDULE_KEEP_MS : maxPlayMs(row.fmt); // a first-class game is over after five days, a Test keeps its six
-  if (row.phase === "live" && Number.isFinite(start) && now - start >= longest) return "final";
+  if (row.phase === "live" && Number.isFinite(start) && now - start >= maxPlayMs(row.fmt)) return "final"; // five days for a first-class game, six for a Test
   return matchPhase(row.start_utc, now, undefined, row.fmt);
 }
 

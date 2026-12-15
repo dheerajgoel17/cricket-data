@@ -1246,13 +1246,30 @@ test("a one-day match the source dropped and our file calls Completed is over on
   assert.deepEqual(at("2026-12-14T08:00:00Z"), { "dl-vs-goa-vhz": ["live", false], "t20-dropped": ["live", false] }, "still within a day's play: the page decides");
   assert.deepEqual(at("2026-12-14T10:00:00Z"), { "dl-vs-goa-vhz": ["live", false], "t20-dropped": ["final", true] }, "a T20 is past six hours");
   assert.deepEqual(at("2026-12-14T14:00:00Z"), { "dl-vs-goa-vhz": ["final", true], "t20-dropped": ["final", true] }, "a 50-over game is past ten hours");
-  assert.equal(maxPlayMs("FC"), Infinity);
-  assert.equal(maxPlayMs("Test"), Infinity);
+  assert.equal(maxPlayMs("FC"), 5 * 24 * 3600e3);
+  assert.equal(maxPlayMs("Test"), 6 * 24 * 3600e3);
   // the card its stuck page builds is shown as over, without the mid-match line; a result line is kept
   assert.deepEqual(closeOverdue({ status: "live", session: "Innings break", summary: "Innings Break" }), { status: "final", session: "", summary: "" });
   assert.deepEqual(closeOverdue({ status: "live", session: "", summary: "Goa won by 4 wickets" }).summary, "Goa won by 4 wickets");
   const done = { status: "final", summary: "x" };
   assert.equal(closeOverdue(done), done);
+});
+
+// 15 December 2026: a four-day game of 10 December was still in play on the 15th. Our file still called it Live and a book still priced it, though the
+// source had finished it; and right after a restart a finished one-day game came back live with no score before its page was read
+const STALE_LIVE = [
+  "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result",
+  "2026-12-10T08:00Z,saa-vs-enga,England Lions tour 2026,FC,male,South Africa A,England Lions,Somewhere,Live,/cricket-live-score/saa-vs-enga,",
+  "2026-12-15T03:15Z,uae-vs-kuw,Some ODI Series 2026,ODI,male,UAE,Kuwait,Somewhere,Completed,/cricket-live-score/uae-vs-kuw,",
+  "2026-12-15T08:00Z,live-odi,Some ODI Series 2026,ODI,male,Gamma,Delta,Somewhere,Live,/cricket-live-score/live-odi,",
+].join("\n");
+
+test("a match our file still calls Live is over past its longest length, and a guessed live row is marked", () => {
+  const sched = parseFixtureCsv(STALE_LIVE);
+  const books = bookFixtures({ events: [{ match: "South Africa A vs England Lions", start_utc: "2026-12-10T08:00:00Z" }, { match: "UAE vs Kuwait", start_utc: "2026-12-15T03:15:00Z" }, { match: "Gamma vs Delta", start_utc: "2026-12-15T08:00:00Z" }] });
+  const at = (iso) => Object.fromEntries(unlistedRows([], books, sched, "", Date.parse(iso)).map((r) => [r.id, [r.status, !!r.overdue, !!r.guessed]]));
+  assert.deepEqual(at("2026-12-15T12:00:00Z"), { "saa-vs-enga": ["final", true, false], "uae-vs-kuw": ["live", false, true], "live-odi": ["live", false, false] });
+  assert.deepEqual(at("2026-12-14T12:00:00Z")["saa-vs-enga"], ["live", false, false], "on its fifth day it may still be on");
 });
 
 // 13 December 2026: a first-class match of 17 December was served as in play, from book listings of the same sides four and five days earlier

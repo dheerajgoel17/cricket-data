@@ -43,6 +43,7 @@ test("qualifying in-play quotes can open a source-live scorecard without pre-mat
     loadInplay: async () => ({ matches: [offer] }),
     getHtml: async (url) => url.includes("/match/") ? livePage : schedule,
     cardBudgetMs: Infinity,
+    now: () => Date.parse(START) + 3600e3,
   });
   const offer = { home: "West Indies", away: "Bangladesh", kickoff: START, lines: markets };
   const live = await make(offer).snapshot();
@@ -452,4 +453,28 @@ test("a live score that stops moving for 20 minutes is shown as paused, and the 
   comment1 = "";
   assert.equal((await at(20_000)).session, "", "play is back on: the clock starts again");
   assert.equal((await at(SCORE_PAUSED_MS)).session, SCORE_PAUSED);
+});
+
+test("a match our file calls Completed with no result is not published live before its page is read, and a first-class match past five days is over", async () => {
+  const fcStart = "2026-10-30T08:00:00Z";
+  const csv = "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+    + `${START},ODI9,Series,ODI,male,Alpha,Beta,V,Completed,/match/odi9,\n`
+    + `${fcStart},FC9,Tour,FC,male,Gamma,Delta,V,Live,/match/fc9,\n`;
+  const fcPage = pageHtml({ [LIVE]: { team1_f_n: "Gamma", team2_f_n: "Delta", status: 1, score1: "318-9", over1: "90.0" } });
+  const books = { events: [{ match: "Alpha vs Beta", start_utc: START }, { match: "Gamma vs Delta", start_utc: fcStart }] };
+  const make = (odiPage) => createFeed({
+    base: () => "https://src.test",
+    getJson: async () => books,
+    getText: async () => csv,
+    loadIdentity: async () => NO_IDENTITY,
+    getHtml: async (url) => url.includes("/match/odi9") ? odiPage : url.includes("/match/fc9") ? fcPage : url.includes("/match/") ? livePage : schedule,
+    cardBudgetMs: Infinity,
+    now: () => Date.parse(START) + 3600e3,
+  });
+  const blank = (await make("").snapshot()).matches;
+  assert.equal(blank.find((m) => m.id === "ODI9"), undefined, "no page read yet: not shown as live with no score");
+  assert.notEqual(blank.find((m) => m.id === "FC9")?.status, "live", "five days after its start, our stale Live word does not keep it on");
+  const odiPage = pageHtml({ [LIVE]: { team1_f_n: "Alpha", team2_f_n: "Beta", status: 1, score1: "120-3", over1: "25.0" } });
+  const read = (await make(odiPage).snapshot()).matches.find((m) => m.id === "ODI9");
+  assert.equal(read?.status, "live", "once its page says it is on, it is shown");
 });
