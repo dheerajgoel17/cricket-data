@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { ChevronRightIcon, MapPinIcon } from "@heroicons/react/24/outline";
+import { MapPinIcon, UserIcon } from "@heroicons/react/24/outline";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { RULES } from "@cricket/engine/rules.js";
 import { groundRows } from "@cricket/engine/markets.js";
@@ -17,6 +17,7 @@ import { DirectorySearch, Field, NativeSelect } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { PlayerBadge, TeamBadge } from "@/components/app/badges";
 import { FORMATS } from "@cricket/engine/util.js";
+import { umpireDirectory } from "@cricket/engine/umpires.js";
 import { useQ } from "@/components/app/forms";
 import { setTitle } from "@/lib/title";
 void localWhen; void num; void tzName; void TeamBadge;
@@ -192,6 +193,39 @@ export function TeamsPage() {
         media: tab === "teams" ? <TeamBadge name={n} size="md" /> : <MapPinIcon className="size-5 text-muted-foreground" aria-hidden />,
       }))} /> :
         <EmptyState compact title={`No ${tab} found`} body="Try a different search." />}
+    </div>
+  );
+}
+
+export function UmpiresPage() {
+  setTitle("Cricket umpire stats");
+  const { store } = useData();
+  const [q, setQ] = useQ();
+  const [text, setText] = useState(q.q || "");
+  const t = text.trim();
+  const rows = useMemo(() => (t.length < 2 ? [] : umpireDirectory(store.index, { q: t, limit: 40 })), [t, store.index]);
+  const change = (v: string) => { setText(v); setQ({ q: v }); };
+  if (!store.index.um) {
+    return (
+      <div className="flex flex-col gap-stack">
+        <PageTitle>Umpires</PageTitle>
+        <EmptyState compact title="Umpire data not built yet" body="Rebuild site data from Base to list officials." />
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-stack">
+      <PageTitle>Umpires</PageTitle>
+      <DirectorySearch label="Search umpires" value={text} onChange={change} />
+      {t.length < 2 ? <EmptyState compact title="Type at least two letters" body="Search finds umpires by name." />
+        : !rows.length ? <EmptyState compact title={`No umpire matches “${t}”`} body="Try another spelling." /> : (
+          <DirectoryList label="Umpires" rows={rows.map((u) => ({
+            key: u.idx, to: `/umpire/${u.idx}`,
+            media: <UserIcon className="size-5 text-muted-foreground" aria-hidden />,
+            title: u.name,
+            sub: `${FORMATS.filter((_: string, i: number) => (u.fm >> i) & 1).join(" ")}${u.last ? ` · last ${u.last}` : ""}`,
+            end: `${u.n} matches`,
+          }))} />)}
     </div>
   );
 }

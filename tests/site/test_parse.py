@@ -207,6 +207,49 @@ def test_over_tape_is_cumulative_runs_after_each_completed_over():
     assert i0["ov"] == [6, 30] and i0["runs"] == 6 + 24 + 3 and i0["ho"] == 24
 
 
+def test_officials_and_reviews_resolve_registry_ids_and_match_extras():
+    """On-field / TV officials resolve via registry; a delivery review keeps decision + optional umpire's call; LBW and extras tally."""
+    people = {n: pid(n) for n in ("A1", "A2", "B1", "Ump A", "Ump B", "TV U", "Ref R", "Unknown")}
+    ds = [
+        D("A1", "A2", "B1", 0, extras={"wides": 1}),
+        D("A1", "A2", "B1", 0, extras={"noballs": 1}),
+        D("A1", "A2", "B1", 0, wickets=[{"player_out": "A1", "kind": "lbw"}],
+          ),
+    ]
+    # attach a review on the LBW ball
+    ds[2] = {**ds[2], "review": {"by": "X", "umpire": "Ump A", "batter": "A1", "decision": "struck down", "umpires_call": True, "type": "wicket"}}
+    ds.append({**D("A2", "A1", "B1", 0, wickets=[{"player_out": "A2", "kind": "bowled"}]),
+               "review": {"by": "Y", "umpire": "Ump B", "batter": "A2", "decision": "upheld"}})
+    inn = {"team": "X", "overs": [{"over": 0, "deliveries": ds}]}
+    other = {"team": "Y", "overs": []}
+    d = doc("2024-06-01", ("X", "Y"), [inn, other], people=people)
+    d["info"]["officials"] = {
+        "umpires": ["Ump A", "Ump B", "Missing Name"],
+        "tv_umpires": ["TV U"],
+        "reserve_umpires": [],
+        "match_referees": ["Ref R"],
+    }
+    m = parse_match("um1", d)
+    assert m["umpires"] == [pid("Ump A"), pid("Ump B")]
+    assert m["tv_umpires"] == [pid("TV U")] and m["match_referees"] == [pid("Ref R")]
+    assert m["wides"] == 1 and m["noballs"] == 1 and m["lbw"] == 1 and m["bwk"] == 2
+    assert m["balls"] == 2  # wide and no-ball are not legal; LBW and bowled are
+    assert len(m["reviews"]) == 2
+    r0 = m["reviews"][0]
+    assert r0["umpire"] == pid("Ump A") and r0["decision"] == 0 and r0["umpires_call"] is True and r0["batter"] == pid("A1")
+    assert m["reviews"][1]["decision"] == 1 and m["reviews"][1]["umpires_call"] is None
+    # no officials block → empty official lists (reviews still come from deliveries when present)
+    bare = doc("2024-06-01", ("X", "Y"), [inn, other], people=people)
+    m2 = parse_match("um2", bare)
+    assert m2["umpires"] == [] and m2["tv_umpires"] == [] and len(m2["reviews"]) == 2
+    # deliveries without review → reviews list empty
+    plain = doc("2024-06-01", ("X", "Y"), [
+        {"team": "X", "overs": [{"over": 0, "deliveries": [D("A1", "A2", "B1", 1)]}]},
+        {"team": "Y", "overs": []},
+    ], people=people)
+    assert parse_match("um3", plain)["reviews"] == []
+
+
 def test_progression_is_runs_after_10_20_30_50_75_100_150_balls_faced_and_none_before_he_got_there():
     """A1: 4, 4, 6 then twenty singles (23 balls; two wides do not count as balls faced): 21 after 10, 31 after 20, never faced 30. A4 faces the 94 dot-ball padding: 0 at 10 to 75, never 100."""
     st = {"A1": dict(runs=34, f4=2, f6=1, out=True, wides=2), "A2": dict(runs=3, out=True), "A3": dict(runs=0, out=False), "A4": dict(runs=0, out=False)}

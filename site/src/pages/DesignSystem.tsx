@@ -176,6 +176,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("PageTitle + Crumbs"), label: "PageTitle" },
     { id: slugify("iOS controls"), label: "iOS controls" },
     { id: slugify("StatTile + Panel"), label: "StatTile" },
+    { id: slugify("Umpire summary strip"), label: "Umpire strip" },
     { id: slugify("ChartBars"), label: "ChartBars" },
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
     { id: slugify("StickyFilterBand + flush header"), label: "StickyFilterBand" },
@@ -625,6 +626,17 @@ export function DesignSystemPage() {
               <StatTile k="Line" v="O 24.5" s="best book 1.90" />
             </StatGridCards>
             <Panel title="Panel"><Muted>Not for bleed stats tables.</Muted></Panel>
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="Umpire summary strip" description="On-field rates for an umpire page: matches, LBW share, wides per 100, reviews sample. DRS rates stay empty (–) when the format has no reviews — never a fake 0%." source="pages/Umpire.tsx · packages/engine/umpires.js" canvasClassName="items-stretch">
+          <div className="grid w-full gap-stack">
+            <StatGridCards>
+              <StatTile k="Matches" v="84" s="on-field · T20" />
+              <StatTile k="LBW share" v="18.2%" s="of bowler wickets" />
+              <StatTile k="Wides / 100" v="3.4" s="legal balls" />
+              <StatTile k="Reviews" v="12" s="DRS sample" />
+            </StatGridCards>
+            <EmptyState compact title="No DRS sample in this format" body="Reviews only appear in T20, ODI and Test. Formats without reviews hide rates." />
           </div>
         </PreviewFrame>
         <PreviewFrame title="ChartBars" description="Last fixtures vs a line — hit / miss / push / DNP / void. Fancy ValueBars width recipe (flex-1, no y-axis ticks); line badge on the right. Player + ResultView." canvasClassName="items-stretch bg-card" source="components/app/chart.tsx">

@@ -106,6 +106,49 @@ export class Store {
     return this.shards.get(n);
   }
 
+  umpireShardOf(uidx) {
+    const id = this.index.umpires?.id?.[uidx];
+    if (!id) return 0;
+    const n = parseInt(id, 16);
+    return Number.isNaN(n) ? 0 : n % this.nshard;
+  }
+
+  async umShard(n) {
+    this.umShards ||= new Map();
+    if (!this.umShards.has(n)) {
+      const p = this.get(`um/${String(n).padStart(2, "0")}.json`);
+      this.umShards.set(n, p);
+      p.catch(() => { if (this.umShards.get(n) === p) this.umShards.delete(n); });
+    }
+    return this.umShards.get(n);
+  }
+
+  /** On-field / TV / reserve / referee stands and DRS reviews for one umpire, oldest first. Empty when the build has no `um` flag. */
+  async umpireRows(uidx) {
+    if (!this.index.um) return { stand: [], rev: [] };
+    let d;
+    try { d = await this.umShard(this.umpireShardOf(uidx)); } catch { return { stand: [], rev: [] }; }
+    const stand = [], rev = [];
+    const s = d?.stand || {};
+    for (let k = 0; k < (s.u?.length || 0); k++) {
+      if (s.u[k] !== uidx) continue;
+      const m = s.m[k];
+      stand.push({ m, date: this.M.d[m], fmt: this.M.f[m], g: this.M.g[m], role: s.role[k],
+        wd: this.M.wd?.[m] ?? 0, nb: this.M.nb?.[m] ?? 0, bl: this.M.bl?.[m] ?? 0,
+        lb: this.M.lb?.[m] ?? 0, bw: this.M.bw?.[m] ?? 0 });
+    }
+    const r = d?.rev || {};
+    for (let k = 0; k < (r.u?.length || 0); k++) {
+      if (r.u[k] !== uidx) continue;
+      const m = r.m[k];
+      rev.push({ m, date: this.M.d[m], fmt: this.M.f[m], d: r.d[k], uc: r.uc[k], b: r.b[k] });
+    }
+    const ord = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : x.m - y.m);
+    return { stand: stand.sort(ord), rev: rev.sort(ord) };
+  }
+
+  umpireName(i) { return this.index.umpires?.nm?.[i] || "?"; }
+
   /** The rows of one named competition (`ev/E.json`: same columns as a player file, all its seasons), or null when the build has none for it (an older build, or the unnamed group). */
   async eventFile(e) {
     if (!this.index.ev?.includes(e)) return null;

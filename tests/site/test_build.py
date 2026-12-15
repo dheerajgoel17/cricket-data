@@ -67,6 +67,48 @@ def test_day_rows_are_written_for_the_match_and_survive_a_published_id(tmp_path)
     assert B._match_days({"id": "base-2", "date": "2025-04-05", "teams": ["Beta", "Gamma"]}, by_id, by_pair) == []
 
 
+def test_umpire_shards_and_index_from_officials(tmp_path):
+    """A Base match with officials + one review writes um/NN.json and index.umpires; provisional empties stay honest."""
+    import zipfile
+
+    from cricket_site.parse import parse_match
+
+    people = {n: synth.pid(n) for n in ("A1", "A2", "B1", "Ump A", "Ump B", "TV U")}
+    ds = [
+        synth.D("A1", "A2", "B1", 0, extras={"wides": 1}),
+        {**synth.D("A1", "A2", "B1", 0, wickets=[{"player_out": "A1", "kind": "lbw"}]),
+         "review": {"by": "X", "umpire": "Ump A", "batter": "A1", "decision": "struck down", "umpires_call": False}},
+        synth.D("A2", "A1", "B1", 1),
+    ]
+    # pad enough legal balls for a valid T20 pair so assemble keeps the match
+    while sum(1 for d in ds if "wides" not in d.get("extras", {}) and "noballs" not in d.get("extras", {})) < 96:
+        ds.append(synth.D("A2", "A1", "B1", 0))
+    inn = {"team": "X", "overs": synth.to_overs(ds, ["B1"])}
+    other = synth.scripted("Y", ["C1", "C2"], {"C1": dict(runs=0), "C2": dict(runs=0)}, ["B1"], pad_to=96)
+    people.update({n: synth.pid(n) for n in ("C1", "C2")})
+    d = synth.doc("2024-07-01", ("X", "Y"), [inn, other], people=people, venue="Ground")
+    d["info"]["officials"] = {"umpires": ["Ump A", "Ump B"], "tv_umpires": ["TV U"], "reserve_umpires": [], "match_referees": []}
+    assert parse_match("um_t", d)["reviews"]
+    zpath = tmp_path / "all_json.zip"
+    with zipfile.ZipFile(zpath, "w") as z:
+        z.writestr("um_t.json", json.dumps(d))
+    data, out = tmp_path / "data", tmp_path / "out"
+    data.mkdir()
+    (data / "provisional").mkdir()
+    meta = B.build(zpath, data, out, None, workers=1)
+    assert meta["umpires"] == 3
+    IX = json.loads((out / "index.json").read_text())
+    assert IX["um"] == 1 and "umpires" in IX and IX["reviews"][0] == "struck down"
+    assert "Ump A" in IX["umpires"]["nm"]
+    ua = IX["umpires"]["nm"].index("Ump A")
+    uid = IX["umpires"]["id"][ua]
+    sh = int(uid, 16) % IX["nshard"]
+    um = json.loads((out / "um" / f"{sh:02d}.json").read_text())
+    assert ua in um["stand"]["u"] and ua in um["rev"]["u"]
+    M = json.loads((out / "matches.json").read_text())
+    assert M["wd"][0] >= 1 and M["lb"][0] == 1 and ua in M["um"][0]
+
+
 def test_player_shards_hold_rows_and_partnerships(tmp_path):
     z, data, out, exp = _out(tmp_path)
     B.build(z, data, out, None, workers=1)
