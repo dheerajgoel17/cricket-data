@@ -3697,7 +3697,8 @@
       "site/src/components/app/page.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/pill-group.tsx",
-      "site/src/components/app/forms.tsx"
+      "site/src/components/app/forms.tsx",
+      "site/src/components/app/skeletons.tsx"
     ]
   }
 ]

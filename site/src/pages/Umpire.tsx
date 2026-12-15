@@ -10,6 +10,7 @@ import { Crumbs, DataTable, Muted, PageTitle, StatGridCards, StatTile } from "@/
 import { EmptyState } from "@/components/app/empty-state";
 import { PillGroup } from "@/components/app/pill-group";
 import { useQ } from "@/components/app/forms";
+import { ListSkeleton } from "@/components/app/skeletons";
 
 /** Umpire research: format filter, on-field rates, DRS table with honest empties when no sample. */
 export function UmpirePage() {
@@ -64,7 +65,7 @@ export function UmpirePage() {
       ) : fmtItems.length === 1 ? (
         <Muted>{FORMATS[fmtOpts[0]]}</Muted>
       ) : null}
-      {!rows ? <Muted>Loading stands…</Muted> : !summary || summary.matches === 0 && summary.reviews_n === 0 ? (
+      {!rows ? <ListSkeleton rows={4} /> : !summary || summary.matches === 0 && summary.reviews_n === 0 ? (
         <EmptyState compact title="No Base officials for this filter" body="Provisional matches and formats without a named umpire stay empty — never a fake 0%." />
       ) : (
         <>
