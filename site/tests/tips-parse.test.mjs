@@ -212,6 +212,12 @@ test("stakes on a separate line from a session comment are not a receipt", () =>
   assert.deepEqual([tip.intent, tip.odds, tip.units], ["tip", 1.55, 1.5]);
 });
 
+test("a quoted pick under an unpriced exit is not the exit price", () => {
+  assert.equal(cashoutOdds("Exited the position\nNZ Backed @ 2.15"), null);
+  assert.equal(cashoutOdds("Exited the position @ 1.37\nNZ Backed @ 2.15"), 1.37);
+  assert.equal(cashoutOdds("Green out Stars 1.12"), 1.12);
+});
+
 test("redding out is a quoted exit", () => {
   assert.equal(cashoutOdds("Redding out at 1.10 Lions"), 1.1);
 });

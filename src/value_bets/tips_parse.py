@@ -226,8 +226,10 @@ def cashout_odds(text: str) -> float | None:
     price = re.match(r"^(\d+\.\d+)\b", quote)
     if price and not re.match(r"\s*(?:(?:or|to)\b|[-–/])", quote[price.end():], re.I):
         return _extract_odds(f"@ {price[1]}")
-    named = _NAMED_EXIT.match(quote.split("\n", 1)[0])
-    if named and not re.match(r"\s*(?:(?:or|to)\b|[-–/])", quote.split("\n", 1)[0][named.end():], re.I):
+    # Only the exit's own line can name the side: a quoted pick under it ("NZ Backed @ 2.15") is not the exit price.
+    own = re.sub(r"^[ \t]*(?:now\s+)?(?:at\s*|@\s*|odds\s+)?", "", text[update.end():].split("\n", 1)[0], count=1, flags=re.I)
+    named = _NAMED_EXIT.match(own)
+    if named and not re.match(r"\s*(?:(?:or|to)\b|[-–/])", own[named.end():], re.I):
         return _extract_odds(f"@ {named['odds']}")
     return parse_odds_words(quote) if re.match(r"^(?:[a-z]+|\d+)\s+point\s+", quote, re.I) else None
 

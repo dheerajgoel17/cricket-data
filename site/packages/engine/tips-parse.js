@@ -164,9 +164,10 @@ export function cashoutOdds(text) {
   if (price && !/^\s*(?:(?:or|to)\b|[-–/])/i.test(quote.slice(price[0].length))) {
     return extractOdds(`@ ${price[1]}`) ?? null;
   }
-  const firstLine = quote.split("\n", 1)[0];
-  const named = NAMED_EXIT.exec(firstLine);
-  if (named && !/^\s*(?:(?:or|to)\b|[-–/])/i.test(firstLine.slice(named[0].length))) {
+  // Only the exit's own line can name the side: a quoted pick under it ("NZ Backed @ 2.15") is not the exit price.
+  const own = raw.slice(m.index + m[0].length).split("\n", 1)[0].replace(/^[ \t]*(?:now\s+)?(?:at\s*|@\s*|odds\s+)?/i, "");
+  const named = NAMED_EXIT.exec(own);
+  if (named && !/^\s*(?:(?:or|to)\b|[-–/])/i.test(own.slice(named[0].length))) {
     return extractOdds(`@ ${named.groups.odds}`) ?? null;
   }
   return /^(?:[a-z]+|\d+)\s+point\s+/i.test(quote) ? parseOddsWords(quote) : null;
