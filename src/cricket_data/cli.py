@@ -417,7 +417,9 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
     key = lambda r: (r["start_utc"][:10], frozenset((r["team_a"], r["team_b"])))  # noqa: E731
     keep = [r for r in old if key(r) not in seen]
     # A match that has started and is no longer on the page: limited-overs stay 3 days as Completed (the page drops a match soon after
-    # the end). A Test/FC stays 6 days; without a result line it is still being played (stumps), so it stays Live.
+    # the end). A Test/FC is kept for its length; without a result line it may be at stumps or it may have ended unseen (a final
+    # whose result the page never showed us stayed Live for days), so it is Started: no word on play. The site reads its match page
+    # and shows it in play, at stumps or finished from that page alone.
     done = []
     for r in held:
         if r["match_id"].startswith("nzc-hbj-20261212-"):
@@ -430,7 +432,7 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
         if r.get("status") == "Upcoming" and not result:
             continue  # a missing fixture that was never seen playing has no finish to carry
         if r.get("format") in ("Test", "FC") and not result:
-            done.append({**r, "status": "Live"})
+            done.append({**r, "status": "Started"})
         else:
             done.append({**r, "status": "Completed"})
     return sorted(fresh + keep + done, key=lambda r: (r["start_utc"], r["match_id"]))
