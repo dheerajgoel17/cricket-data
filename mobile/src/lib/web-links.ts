@@ -7,7 +7,7 @@
 const SAME: Record<string, string> = {
   fixtures: "/", tools: "/", features: "/", ask: "/", contact: "/",
   stats: "/leagues",
-  players: "/search", teams: "/search",
+  players: "/search", teams: "/search", umpires: "/search",
 };
 
 /** The path part of a link the system hands the app: "https://site/players?q=1" or "/players?q=1" -> "/players?q=1". */

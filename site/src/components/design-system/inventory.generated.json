@@ -237,6 +237,7 @@
       "mobile/src/ui/info-button.tsx",
       "mobile/src/ui/odd-even.tsx",
       "mobile/src/ui/toss.tsx",
+      "mobile/src/ui/innings-charts.tsx",
       "mobile/src/ui/grid-table.tsx",
       "mobile/src/ui/live-board.tsx",
       "mobile/src/ui/match-fancy.tsx",
@@ -326,7 +327,8 @@
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/page-atmosphere.tsx",
       "mobile/src/ui/tab-fade.tsx",
-      "mobile/src/ui/window-pills.tsx"
+      "mobile/src/ui/window-pills.tsx",
+      "mobile/src/ui/phase-heat.tsx"
     ]
   },
   {
@@ -390,6 +392,23 @@
       "mobile/src/ui/page-atmosphere.tsx",
       "mobile/src/ui/blur-bar.tsx",
       "mobile/src/ui/tab-fade.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/app/umpire/[id].tsx",
+    "platform": "native",
+    "route": true,
+    "exports": [
+      "UmpirePage"
+    ],
+    "dependencies": [
+      "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/data-table.tsx",
+      "mobile/src/ui/empty-state.tsx",
+      "mobile/src/ui/motion.tsx",
+      "mobile/src/ui/page-header.tsx",
+      "mobile/src/ui/page-atmosphere.tsx",
+      "mobile/src/ui/text.tsx"
     ]
   },
   {
@@ -611,6 +630,7 @@
     "route": false,
     "exports": [
       "ChartBars",
+      "DismissalMix",
       "Gauge",
       "OutcomeDonut"
     ],
@@ -838,7 +858,8 @@
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/bleed.tsx",
-      "mobile/src/ui/tab-fade.tsx"
+      "mobile/src/ui/tab-fade.tsx",
+      "mobile/src/ui/phase-heat.tsx"
     ]
   },
   {
@@ -862,6 +883,18 @@
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/round-button.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/heat-grid.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "HeatGrid"
+    ],
+    "dependencies": [
+      "mobile/src/ui/bleed.tsx",
+      "mobile/src/ui/text.tsx"
     ]
   },
   {
@@ -925,6 +958,19 @@
     ],
     "dependencies": [
       "mobile/src/ui/press.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/innings-charts.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "FixtureInningsCharts"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/empty-state.tsx",
+      "mobile/src/ui/chips.tsx"
     ]
   },
   {
@@ -1327,6 +1373,20 @@
     ]
   },
   {
+    "path": "mobile/src/ui/phase-heat.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "GroundPhaseHeat",
+      "PlayerPhaseHeat",
+      "TeamPhaseHeat"
+    ],
+    "dependencies": [
+      "mobile/src/ui/heat-grid.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
     "path": "mobile/src/ui/player-avatar.tsx",
     "platform": "native",
     "route": false,
@@ -1548,7 +1608,8 @@
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/press.tsx",
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/phase-heat.tsx"
     ]
   },
   {
@@ -1712,6 +1773,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/data-table.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/mark-rows.tsx",
       "mobile/src/ui/motion.tsx",
@@ -2062,7 +2124,8 @@
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/animated-number.tsx",
       "site/src/components/app/mini-bars.tsx",
-      "site/src/components/app/ground-filters.tsx"
+      "site/src/components/app/ground-filters.tsx",
+      "site/src/components/app/phase-heat.tsx"
     ]
   },
   {
@@ -2126,6 +2189,17 @@
     "dependencies": [
       "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/chip.tsx"
+    ]
+  },
+  {
+    "path": "site/src/components/app/heat-grid.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "HeatGrid"
+    ],
+    "dependencies": [
+      "site/src/components/app/page.tsx"
     ]
   },
   {
@@ -2193,6 +2267,7 @@
     "exports": [
       "BookQuotes",
       "HotProps",
+      "NbFitMark",
       "PropBarsSlot",
       "PropLineIdentity",
       "PropLineMeta",
@@ -2227,6 +2302,21 @@
       "site/src/components/app/player-name.tsx",
       "site/src/components/app/live-spot.tsx",
       "site/src/components/app/portrait.tsx"
+    ]
+  },
+  {
+    "path": "site/src/components/app/innings-charts.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "FixtureInningsCharts",
+      "InningsChartsPanel",
+      "ManhattanBars",
+      "WormPlot"
+    ],
+    "dependencies": [
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/pill-group.tsx"
     ]
   },
   {
@@ -2549,6 +2639,20 @@
     ]
   },
   {
+    "path": "site/src/components/app/phase-heat.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "GroundPhaseHeat",
+      "PlayerPhaseHeat",
+      "TeamPhaseHeat"
+    ],
+    "dependencies": [
+      "site/src/components/app/heat-grid.tsx",
+      "site/src/components/app/page.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/pill-group.tsx",
     "platform": "web",
     "route": false,
@@ -2761,7 +2865,8 @@
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/badges.tsx",
-      "site/src/components/app/player-name.tsx"
+      "site/src/components/app/player-name.tsx",
+      "site/src/components/app/phase-heat.tsx"
     ]
   },
   {
@@ -2853,6 +2958,7 @@
     "platform": "web",
     "route": false,
     "exports": [
+      "DismissalMix",
       "OutcomeDonut",
       "RateHeatStrip"
     ],
@@ -3413,6 +3519,7 @@
       "site/src/components/app/status-label.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/viz.tsx",
       "site/src/components/ui/switch.tsx",
       "site/src/components/ui/tabs.tsx",
       "site/src/components/app/page.tsx",
@@ -3625,7 +3732,8 @@
       "GlossaryPage",
       "OddsPage",
       "PlayersPage",
-      "TeamsPage"
+      "TeamsPage",
+      "UmpiresPage"
     ],
     "dependencies": [
       "site/src/components/ui/accordion.tsx",
@@ -3693,7 +3801,24 @@
       "site/src/components/app/book-badge.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/chip.tsx",
-      "site/src/components/app/fancy-filters.tsx"
+      "site/src/components/app/fancy-filters.tsx",
+      "site/src/components/app/page.tsx"
+    ]
+  },
+  {
+    "path": "site/src/pages/Umpire.tsx",
+    "platform": "web",
+    "route": true,
+    "exports": [
+      "UmpirePage",
+      "UmpireSummaryStrip"
+    ],
+    "dependencies": [
+      "site/src/components/app/page.tsx",
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/forms.tsx",
+      "site/src/components/app/skeletons.tsx"
     ]
   }
 ]

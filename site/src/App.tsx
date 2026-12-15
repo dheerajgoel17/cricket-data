@@ -31,10 +31,12 @@ const CompetitionsPage = page(() => import("@/pages/Markets"), "CompetitionsPage
 const PropsPage = page(() => import("@/pages/Lists"), "PropsPage"), FancyPage = page(() => import("@/pages/Lists"), "FancyPage"), PairPage = page(() => import("@/pages/Tools"), "PairPage");
 const OddsPage = page(() => import("@/pages/Simple"), "OddsPage"), GlossaryPage = page(() => import("@/pages/Simple"), "GlossaryPage");
 const AboutPage = page(() => import("@/pages/Simple"), "AboutPage"), PlayersPage = page(() => import("@/pages/Simple"), "PlayersPage"), TeamsPage = page(() => import("@/pages/Simple"), "TeamsPage");
+const UmpiresPage = page(() => import("@/pages/Simple"), "UmpiresPage");
 const AuthCallbackPage = page(() => import("@/pages/AuthCallback"), "AuthCallbackPage");
 const PrivacyPage = page(() => import("@/pages/Legal"), "PrivacyPage"), TermsPage = page(() => import("@/pages/Legal"), "TermsPage"), DisclaimerPage = page(() => import("@/pages/Legal"), "DisclaimerPage");
 const TeamPage = lazy(() => import("@/pages/Markets").then((m) => ({ default: () => <m.MarketPage kind="team" /> })));
 const VenuePage = lazy(() => import("@/components/app/fixture-ground").then((m) => ({ default: m.VenueGroundPage })));
+const Umpire = lazy(() => import("@/pages/Umpire").then((m) => ({ default: m.UmpirePage })));
 const AdminAdsPage = page(() => import("@/pages/AdminAds"), "AdminAdsPage");
 const AdminCardPage = page(() => import("@/pages/AdminCard"), "AdminCardPage");
 const AdminSourcesPage = page(() => import("@/pages/AdminSources"), "AdminSourcesPage");
@@ -54,6 +56,7 @@ function Analytics() {
   useEffect(() => { syncAds(pathname); }, [pathname]);
   useEffect(() => {
     if (pathname.startsWith("/player/")) track("player_view", { page_path: pathname });
+    if (pathname.startsWith("/umpire/")) track("umpire_view", { page_path: pathname });
   }, [pathname]);
   return null;
 }
@@ -99,6 +102,8 @@ export function App() {
             <Route path="auth/callback" element={<AuthCallbackPage />} />
             <Route path="players" element={<PlayersPage />} />
             <Route path="player/:id" element={<Player />} />
+            <Route path="umpires" element={<UmpiresPage />} />
+            <Route path="umpire/:id" element={<Umpire />} />
             <Route path="teams" element={<TeamsPage />} />
             <Route path="team/:id" element={<TeamPage />} />
             <Route path="venue/:id/preview" element={<Navigate to=".." relative="path" replace />} />

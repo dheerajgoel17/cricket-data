@@ -20,6 +20,15 @@ test("lineProb averages the books that price the line", () => {
   assert.equal(lineProb([{ over: 1, under: 1 }]), null);
 });
 
+test("NB expected and model_prob on a book line ride with the grouped main line and are omitted when missing", () => {
+  const r = bookLinesFor({ lines: [L(17.5, 1.85, 1.95, { expected: 22.4, model_prob: 0.41 })] }, "ab12", "runs", "T20", NOW);
+  assert.equal(r.main.expected, 22.4);
+  assert.equal(r.main.model_prob, 0.41);
+  const plain = bookLinesFor({ lines: [L(17.5, 1.85, 1.95)] }, "ab12", "runs", "T20", NOW);
+  assert.equal("expected" in plain.main, false);
+  assert.equal("model_prob" in plain.main, false);
+});
+
 test("main line is the one priced closest to evens", () => {
   const doc = { lines: [L(12.5, 1.4, 3.0), L(17.5, 1.85, 1.95), L(22.5, 2.6, 1.45)] };
   const r = bookLinesFor(doc, "ab12", "runs", "T20", NOW);

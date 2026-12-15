@@ -1,5 +1,6 @@
 // Bookmaker / exchange lines for a player (value_bets/out/book_lines.json): which line is "the" line and how the market prices it.
-// All prices are decimal back prices as published; nothing here is computed by a model. Pure functions, unit-tested.
+// Prices are decimal back prices as published. Optional `expected` / `model_prob` are the pipeline NB fit, copied through
+// when present and omitted when the model did not fit that line. Pure functions, unit-tested.
 import { bookDisplayName, bookLogoStem } from "./books.js";
 import { SAME_SIDE, canonFmt, isMultiDay } from "./util.js";
 
@@ -114,6 +115,8 @@ export function bookLinesFor(doc, pid, stat, fmt, now = Date.now(), graceMs = 3 
   for (const l of here) {
     const g = byLine.get(l.line) || { line: l.line, books: [] };
     g.books.push(...(l.books || []));
+    if (Number.isFinite(l.expected)) g.expected = l.expected;
+    if (Number.isFinite(l.model_prob)) g.model_prob = l.model_prob;
     byLine.set(l.line, g);
   }
   const mine = [...byLine.values()].map((l) => ({ ...l, prob: lineProb(l.books) })).sort((a, b) => a.line - b.line);

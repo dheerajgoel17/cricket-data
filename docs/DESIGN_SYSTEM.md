@@ -154,6 +154,7 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | List / competition row | list rows on Competitions / Saved | Directory navigation |
 | Scorecard | live board scorecard | Fixture live / final card |
 | Charts | `chart.tsx` bars; app `charts.tsx` adds a scrub crosshair (dashed vertical cursor snapped to the bar, dashed horizontal cursor with value, readout chip; maths in `chart-scrub.ts`, adapted from Candillon's Coinbase Pro chart, MIT; bars glide to a new height on the settle spring, adapted from Enzo Manuel Mangano's Miles bar chart, custom licence) | Player + ResultView histograms |
+| Dismissal mix | `DismissalMix` in `viz.tsx` (donut ≥3 slices, bars otherwise); app twin `charts.tsx`; maths `engine/how-out.js` | Player how-out / bowler-credited kinds. `k=-1` → “not recorded” |
 | Contact mailto | `Contact` Card + mailto CTA | Support surface |
 | Legal doc | `Legal` pages | Privacy / terms / disclaimer |
 | Cards / panels | `Card`, `Panel`, `FixtureCard` | Match surfaces, reference blocks — **not** around bleed stats tables |
@@ -307,6 +308,7 @@ Full `App.tsx` route checklist:
 | `/leagues`, `/league/:id` | Aligned | Boards + markets |
 | `/props`, `/fancy` | Aligned | Screener lists |
 | `/player/:id` | Aligned | Bleed tables + EmptyState |
+| `/umpire/:id` · `/umpires` | Aligned | StatTile strip + honest DRS EmptyState (app `umpire/[id]`) |
 | `/teams`, `/team/:id` | Aligned | Directory bleed; detail uses EntityHero, section tabs (Squad / Markets / Top batter), format chips only when the team has more than one format, and the squad list |
 | `/venue/:id` | Aligned | Ground |
 | `/competitions` | Aligned | Shared directory search, result rows and EmptyState |

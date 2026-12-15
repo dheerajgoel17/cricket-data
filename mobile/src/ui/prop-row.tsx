@@ -14,7 +14,7 @@ import { canSwipeSave } from "@/ui/swipe-save";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { scopeTag } from "@cricket/engine/lines.js";
-import { propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
+import { nbFitTag, propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
 import { odds } from "@site/lib/format";
 import type { Quote, Row } from "@/lib/hot";
 import { openPlayer, push } from "@/lib/nav";
@@ -52,6 +52,7 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
     void addSaved(user.id, propKey(r.idx, r.stat, r.line, fmtIndex(r.fmt))).then((ok) => Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error));
   };
   const scoreGap = !out && inPlay && (soFar == null || (soFar.v == null && soFar.state !== "void"));
+  const fitTag = !out ? nbFitTag(r.expected, r.model_prob) : "";
   return (
     <View style={i > 0 ? styles.sep : undefined}>
       <SwipeSave enabled={canSwipeSave(r.idx) && !binary && !out} onSave={save}>
@@ -59,7 +60,7 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
         scale={1}
         onPress={open}
         accessibilityRole={open ? "link" : undefined}
-        accessibilityLabel={`${r.name}, ${binary ? label + " " + quote : sideLetter + " " + r.line + " " + label}${!binary && price > 1 ? `, ${odds(price)}` : ""}${r.edge != null ? `, edge ${(r.edge * 100).toFixed(0)}` : ""}`}
+        accessibilityLabel={`${r.name}, ${binary ? label + " " + quote : sideLetter + " " + r.line + " " + label}${!binary && price > 1 ? `, ${odds(price)}` : ""}${fitTag ? `, ${fitTag}` : ""}${r.edge != null ? `, edge ${(r.edge * 100).toFixed(0)}` : ""}`}
         style={({ pressed }) => [styles.row, pressed && styles.pressed]}
       >
         <PlayerAvatar pid={r.pid} team={r.team} test={isMultiDay(r.fmt)} size={control} name={r.name} />
@@ -83,6 +84,7 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
           ) : (
             <Text style={styles.outLine}>{r.line} <Text style={styles.outStat}>{label}</Text></Text>
           )}
+          {fitTag ? <Text style={styles.fitLine} numberOfLines={1}>{fitTag}</Text> : null}
         </View>
         {!out ? (
           <View style={styles.edge}>
@@ -145,6 +147,7 @@ const styles = StyleSheet.create({
   priceRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.hair, rowGap: 2 },
   priceLine: { ...t.calloutLabel, color: color.foreground, flexShrink: 1 },
   odds: { ...w.data, fontVariant: ["tabular-nums"], color: color["muted-foreground"] },
+  fitLine: { ...type.caption, textTransform: "uppercase", letterSpacing: 0.4, color: color["muted-foreground"] },
   outLine: { ...d.callout, color: color["muted-foreground"] },
   outStat: { textTransform: "uppercase", letterSpacing: 0.4 },
   edge: { width: 44, alignItems: "center", gap: space.hair, paddingHorizontal: space.tight },

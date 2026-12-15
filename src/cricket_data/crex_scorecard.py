@@ -6,7 +6,11 @@ Source A renders ``<match>/match-scorecard`` on the server and embeds the scorec
 Row layout, verified against Base records (stumpings, catches, run-outs):
 
 * batting row  ``id.runs.balls.fours.sixes.fowScore.fowBalls.code.<bowler>.<fielder>`` (a batter who
-  did not bat is just ``id``; a not-out batter stops after the sixes);
+  did not bat is just ``id``; a not-out batter stops after the sixes). Indices 5/6 are the innings
+  score and legal balls when that batter fell — the live card already reads them (`cardBatter`);
+  the source sometimes crosses the two (`fix_fall`, same rule as `live.js` `fixFall`). They are
+  not mapped into Base ``bat.k``: Crex 4 is run out, KINDS 4 is lbw. Totals-only provisional keeps
+  ``k=-1`` ("not recorded") and stores innings ``fow`` / ``fowb`` from these fields when present;
 * bowling row  ``id.runs_conceded.balls_bowled.maidens.wickets``;
 * dismissal ``code``: 1 bowled, 2 caught, 3 caught and bowled, 4 run out, 5 lbw, 8 stumped
   (other codes, e.g. retired or hit wicket, give nobody a fielding credit).
@@ -42,6 +46,8 @@ class Batter:
     balls: int = 0
     fours: int = 0
     sixes: int = 0
+    fow_runs: int | None = None  # innings score at this batter's fall (Crex index 5); None if the row has no FOW
+    fow_balls: int | None = None  # legal balls bowled at this fall (Crex index 6); may be crossed with fow_runs
     code: int = 0  # dismissal code, 0 = not out / did not bat
     bowler: str = ""
     fielders: list[str] = field(default_factory=list)
@@ -83,6 +89,8 @@ def _batter(row: str) -> Batter:
     b = Batter(pid=f[0])
     if len(f) >= 5:
         b.runs, b.balls, b.fours, b.sixes = _i(f[1]), _i(f[2]), _i(f[3]), _i(f[4])
+    if len(f) >= 7:  # dismissed rows carry fowScore.fowBalls before the code; not-out rows stop after sixes
+        b.fow_runs, b.fow_balls = _i(f[5]), _i(f[6])
     if len(f) >= 8:
         b.code = _i(f[7])
         rest = [x for x in f[8:] if x]
@@ -94,6 +102,49 @@ def _batter(row: str) -> Batter:
         else:
             b.bowler = rest[0] if rest else ""
     return b
+
+
+def fix_fall(w: dict, total_runs: int | None, total_balls: int | None) -> dict:
+    """Put a crossed FOW (runs/balls swapped) back. Same rule as ``live.js`` ``fixFall``."""
+    runs, balls = w.get("runs"), w.get("balls")
+    if (runs is not None and balls is not None and total_runs is not None and total_balls is not None
+            and (runs > total_runs or balls > total_balls) and balls <= total_runs and runs <= total_balls):
+        w["runs"], w["balls"] = balls, runs
+    return w
+
+
+def innings_falls(inn: Innings) -> tuple[list[int], list[int]]:
+    """Innings score and legal balls at each recorded wicket, sorted, after ``fix_fall``.
+
+    ``fowb`` is emptied when any ball is missing or goes backwards (same as the live card dropping
+    an out-of-order over): the lists stay parallel ints, never a null in the tape.
+    """
+    falls: list[dict] = []
+    for b in inn.batters:
+        if not b.code or b.fow_runs is None:
+            continue
+        w = {"runs": b.fow_runs, "balls": b.fow_balls}
+        fix_fall(w, inn.runs, inn.balls)
+        falls.append(w)
+    falls.sort(key=lambda w: ((w["runs"] if w["runs"] is not None else 0), (w["balls"] if w["balls"] is not None else 0)))
+    kept: list[int] = []
+    for i, w in enumerate(falls):
+        b = w.get("balls")
+        if b is None:
+            continue
+        bad = False
+        while kept and falls[kept[-1]].get("balls") is not None and falls[kept[-1]]["balls"] > b:
+            falls[kept.pop()]["balls"] = None
+            bad = True
+        if bad:
+            w["balls"] = None
+        else:
+            kept.append(i)
+    fow = [w["runs"] for w in falls if w["runs"] is not None]
+    fowb = [w["balls"] for w in falls]
+    if any(b is None for b in fowb) or len(fowb) != len(fow):
+        return fow, []
+    return fow, fowb
 
 
 def _bowler(row: str) -> Bowler:

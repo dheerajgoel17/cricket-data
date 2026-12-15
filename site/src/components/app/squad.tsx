@@ -10,6 +10,7 @@ import { EmptyState } from "./empty-state";
 import { PillGroup } from "./pill-group";
 import { PlayerBadge } from "./badges";
 import { PlayerName } from "./player-name";
+import { TeamPhaseHeat } from "./phase-heat";
 
 /** A team's squad, as the reference app shows it on tapping a team: All / Bat / Bowl / AR chips with counts, then the regulars of the format (most recent games first) with their role. The app's `SquadList` twin. */
 export function Squad({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
@@ -25,6 +26,7 @@ export function Squad({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
   const shown = filterSquad(rows, group);
   return (
     <div className="flex flex-col gap-snug">
+      <TeamPhaseHeat store={store} teamIdx={teamIdx} fmt={fmt} />
       <PillGroup chips layoutId="squad-role" label="Role" value={group} onChange={setGroup} items={(SQUAD_GROUPS as string[][]).map(([id, label]) => [id, `${label} ${counts[id]}`])} />
       <ul className="-mx-4 sm:mx-0">
         {shown.map((r: any) => (
@@ -34,7 +36,7 @@ export function Squad({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
                 <ItemMedia><PlayerBadge idx={r.p} size="md" /></ItemMedia>
                 <ItemContent className="min-w-0 gap-hair">
                   <ItemTitle className="max-w-full"><span className="truncate"><PlayerName idx={r.p} /></span></ItemTitle>
-                  {r.role ? <ItemDescription className="truncate text-footnote">{r.role}</ItemDescription> : null}
+                  {r.detail ? <ItemDescription className="truncate text-footnote">{r.detail}</ItemDescription> : null}
                 </ItemContent>
               </Link>
             </Item>

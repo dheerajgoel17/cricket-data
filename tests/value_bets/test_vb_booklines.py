@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from value_bets.booklines import book_lines, carry_started, hold_started, prop_events, public
+from value_bets.booklines import attach_model, book_lines, carry_started, hold_started, prop_events, public
 
 
 def row(**kw):
@@ -12,6 +12,28 @@ def row(**kw):
             "line": 17.5, "side": "over", "back": 1.85, "source": "moviodds_bet365", "source_type": "bookmaker"}
     base.update(kw)
     return base
+
+
+def test_nb_fit_is_stamped_on_a_line_and_omitted_when_there_is_none():
+    out = book_lines([row(), row(side="under", back=1.95)], "t")
+    ln = out["lines"][0]
+    assert "expected" not in ln and "model_prob" not in ln
+    n = attach_model(out, {("ab12", "runs", 0, 17.5, "India vs NZ"): (22.4, 0.41)})
+    assert n == 1
+    assert ln["expected"] == 22.4 and ln["model_prob"] == 0.41
+    n = attach_model(out, {})  # a later run with no fit keeps the last numbers
+    assert n == 1 and ln["expected"] == 22.4
+    n = attach_model(out, {("ab12", "runs", 0, 17.5, "India vs NZ"): (None, None)})
+    assert n == 0 and "expected" not in ln and "model_prob" not in ln
+
+
+def test_nb_fit_does_not_land_on_an_innings_line_from_a_whole_match_key():
+    rows = [row(fmt="MULTI", inn=1, line=26.5), row(fmt="MULTI", inn=1, line=26.5, side="under")]
+    out = book_lines(rows, "t")
+    attach_model(out, {("ab12", "runs", 0, 26.5, "India vs NZ"): (30.0, 0.55)})
+    inns = out["lines"][0]
+    assert inns.get("inn") == 1
+    assert "expected" not in inns and "model_prob" not in inns
 
 
 def test_two_sided_line_is_kept_with_both_decimal_prices():
@@ -154,6 +176,17 @@ def doc(*matches):
             "events": [{"match": m, "start_utc": st, "markets": ["batter_runs"], "sources": [], "n": 1} for m, st, _ in matches],
             "lines": [{"match": m, "start_utc": st, "fmt": f, "player": "P", "stat": "runs", "line": 17.5, "books": []} for m, st, f in matches],
             "fancy": [{"match": m, "start_utc": st, "key": "match_runs", "team": None, "line": 300.5} for m, st, _ in matches]}
+
+
+def test_carry_keeps_a_previous_nb_fit_when_the_new_pull_has_none_yet():
+    prev = doc(("India vs NZ", "2026-10-27T07:00:00Z", "T20"))
+    prev["lines"][0].update(pid="ab12", expected=22.4, model_prob=0.41)
+    new = doc(("India vs NZ", "2026-10-27T07:00:00Z", "T20"))
+    new["lines"][0]["pid"] = "ab12"
+    new["lines"][0]["books"] = [{"source": "bet365", "kind": "bookmaker", "over": 1.8, "under": 1.8}]
+    out = carry_started(new, prev, NOW)
+    ln = out["lines"][0]
+    assert ln["expected"] == 22.4 and ln["model_prob"] == 0.41
 
 
 def test_a_started_match_stays_in_the_file_after_the_books_stop_pricing_it():

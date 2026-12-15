@@ -66,6 +66,25 @@ test("a reviewed trade adds settled linked legs to the parent net and hides leg 
   }
 });
 
+test("a void position counts once even when its linked trade legs also void", async () => {
+  const parent = { id: "tg:match_adda_plays:202", tipster_key: "match_adda_plays", kind: "fancy",
+    market: "match_winner", team: "Bangladesh", side: "over", line: 0.5,
+    match_key: "South Africa vs Bangladesh", status: "void", pnl_u: 0,
+    posted_at: "2026-12-12T16:12:32Z", text: "" };
+  const legs = [1, 2].map((n) => ({ ...parent, id: `${parent.id}:leg-${n}`, parent_id: parent.id,
+    posted_at: `2026-12-12T16:2${n}:00Z`, trade_leg: { type: n === 1 ? "loss_cut" : "bookset" } }));
+  const original = global.fetch;
+  global.fetch = async (url) => ({ ok: true, json: async () => url.includes("/tipsters?") ? [] :
+    url.includes("parent_id=not.is.null") ? legs : url.includes("limit=2000") ? [parent, ...legs] : [parent] });
+  try {
+    const feed = await loadTips({}, { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(feed.tips.map((tip) => tip.id), [parent.id]);
+    assert.deepEqual([feed.tipsters[0].settled, feed.tipsters[0].void, feed.tipsters[0].pnl_u], [1, 1, 0]);
+  } finally {
+    global.fetch = original;
+  }
+});
+
 test("from / to keep the feed and the records to one window and `first` is the earliest post", async () => {
   const tip = { kind: "fancy", side: "over", line: 175.5, tipster_key: "a", text: "Team A over 175.5" };
   const items = [
