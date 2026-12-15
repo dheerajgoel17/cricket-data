@@ -31,16 +31,16 @@ export function PlayerPhaseHeat({ store, playerIdx, fmt }: { store: any; playerI
     queryKey: ["player-phase", playerIdx, fmt],
     queryFn: async () => {
       const { bat } = await store.playerRows(playerIdx);
-      return playerPhaseRows(bat, { fmt, lastN: 8, teamName: (i: number) => store.teamName(i, true) });
+      return playerPhaseRows(bat as any[], { fmt, lastN: 8, teamName: (i: number) => store.teamName(i, true) } as any);
     },
     enabled: !!store && playerIdx >= 0 && !!phaseWindows(fmt),
     staleTime: 60 * 60_000,
   });
-  const rows = q.data;
+  const rows = q.data as { label: string; runs: (number | null)[] }[] | undefined;
   if (!rows?.length) return null;
   return (
     <Section title="Phase runs" aside={<span className="text-footnote tabular-nums text-muted-foreground">Last {rows.length}</span>}>
-      <HeatGrid title="Phase runs" cols={["PP", "Middle", "Death"]} rows={heatGridRows(rows.map((r) => ({ label: r.label, values: r.runs })))} />
+      <HeatGrid title="Phase runs" cols={["PP", "Middle", "Death"]} rows={heatGridRows(rows.map((r: { label: string; runs: (number | null)[] }) => ({ label: r.label, values: r.runs })))} />
     </Section>
   );
 }
@@ -54,7 +54,7 @@ export function TeamPhaseHeat({ store, teamIdx, fmt }: { store: any; teamIdx: nu
       const players = await Promise.all(idxs.map(async (p: number) => ({
         p, name: store.playerName(p), bat: (await store.playerRows(p)).bat,
       })));
-      return teamPhaseRows(players, { fmt }).sort((a, b) => {
+      return (teamPhaseRows(players, { fmt } as any) as { label: string; runs: (number | null)[] }[]).sort((a: { runs: (number | null)[] }, b: { runs: (number | null)[] }) => {
         const sa = a.runs.reduce((n: number, v: number | null) => n + (v || 0), 0);
         const sb = b.runs.reduce((n: number, v: number | null) => n + (v || 0), 0);
         return sb - sa;
@@ -63,11 +63,11 @@ export function TeamPhaseHeat({ store, teamIdx, fmt }: { store: any; teamIdx: nu
     enabled: idxs.length > 0 && !!phaseWindows(fmt),
     staleTime: 60 * 60_000,
   });
-  const rows = q.data;
+  const rows = q.data as { label: string; runs: (number | null)[] }[] | undefined;
   if (!rows?.length) return null;
   return (
     <Section title="Phase runs" aside={<span className="text-footnote tabular-nums text-muted-foreground">{fmt}</span>}>
-      <HeatGrid title="Phase runs" cols={["PP", "Middle", "Death"]} rows={heatGridRows(rows.map((r) => ({ label: r.label, values: r.runs })))} />
+      <HeatGrid title="Phase runs" cols={["PP", "Middle", "Death"]} rows={heatGridRows(rows.map((r: { label: string; runs: (number | null)[] }) => ({ label: r.label, values: r.runs })))} />
     </Section>
   );
 }
