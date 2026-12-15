@@ -1,6 +1,7 @@
 // Toss winner as plain functions of the book doc (no DOM, no history): a coin flip carries no edge, so nothing here scores it. The one definition for the web Match Fancy tab and the app's.
 // A book that lists the toss is two fancy rows (`key: "toss_winner"`, one per side, `over` the side's decimal price; src/value_bets/fancy.py); with none listed both sides sit at TOSS_DEFAULT.
 import { fancyFor } from "./lines.js";
+import { round } from "./util.js";
 
 export const TOSS_KEY = "toss_winner";
 /** Decimal price of each side when no book lists the toss (an even coin with a margin). The UI says so: `default` is true. */
@@ -53,6 +54,49 @@ export function tossRecord(store, team, opts = {}) {
   const hit = tossMarks(store, team, opts);
   if (!hit) return null;
   return { n: hit.length, won: hit.filter((x) => x.won).length, bat: hit.filter((x) => x.bat === true).length, form: hit.map((x) => (x.won ? "W" : "L")) };
+}
+
+/** Fewest decided tosses before the impact table drops the small-sample note. Same bar as Ground stats. */
+export const TOSS_IMPACT_SMALL = 10;
+
+const impactArm = () => ({ n: 0, won: 0, lost: 0, winPct: null });
+const finishArm = (arm) => {
+  arm.winPct = arm.n ? round((100 * arm.won) / arm.n, 1) : null;
+  return arm;
+};
+
+/**
+ * Decision × result: when the toss winner chose to bat vs field, how often they then won the match.
+ * Only decided matches (`r === 0` and a winner) with a recorded toss and a bat/field choice. Ties, draws, no-result
+ * and an unknown decision are left out. Optionally at a ground (`venue`), only when `team` won the toss, or the last
+ * `lastN` (0 = all). `{ n, bat: { n, won, lost, winPct }, field, small }` — `won`/`lost` are the toss winner's match
+ * result, `small` when 0 < n < TOSS_IMPACT_SMALL. Null when the build carries no toss columns. History only: a coin
+ * flip carries no edge, so this does not rank the next toss.
+ * @param {object} store
+ * @param {{ fmt: number, gender?: number, venue?: number|number[]|null, team?: number|null, lastN?: number }} [opts]
+ */
+export function tossImpact(store, { fmt, gender = 0, venue = null, team = null, lastN = 0 } = {}) {
+  const M = store?.M;
+  if (!M?.tw || !M?.td || M.w == null || M.r == null) return null;
+  const venues = venue == null ? null : Array.isArray(venue) ? venue : [venue];
+  const hit = [];
+  for (let m = 0; m < store.n; m++) {
+    if (M.f[m] !== fmt || M.g[m] !== gender) continue;
+    if (venues && !venues.includes(M.v[m])) continue;
+    if (M.tw[m] < 0 || M.td[m] < 0 || M.r[m] !== 0 || M.w[m] < 0) continue;
+    if (team != null && M.tw[m] !== team) continue;
+    hit.push(m);
+  }
+  const slice = lastN > 0 ? hit.slice(-lastN) : hit;
+  const bat = impactArm(), field = impactArm();
+  for (const m of slice) {
+    const arm = M.td[m] === 1 ? bat : field;
+    arm.n++;
+    if (M.w[m] === M.tw[m]) arm.won++;
+    else arm.lost++;
+  }
+  const n = bat.n + field.n;
+  return { n, bat: finishArm(bat), field: finishArm(field), small: n > 0 && n < TOSS_IMPACT_SMALL };
 }
 
 /**

@@ -1,21 +1,24 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* Toss tab: the toss winner's price (a book's, else the 1.95 default) and each side's toss history, laid out like Odd / Even. Engine: packages/engine/toss.js. History only: a coin flip carries no edge. */
+/* Toss tab: the toss winner's price (a book's, else the 1.95 default), each side's toss history, and a decision × result table at this ground. Engine: packages/engine/toss.js. History only: a coin flip carries no edge. */
 import { useMemo, useState } from "react";
+import { MapPinIcon } from "@heroicons/react/24/outline";
 import { MarkRow, MarkSection, type MarkData } from "@/components/app/mark-rows";
 import { TeamBadge } from "@/components/app/badges";
 import { BookBadge } from "@/components/app/book-badge";
 import { EmptyState } from "@/components/app/empty-state";
 import { FilterButton } from "@/components/app/chip";
 import { FancyFilters } from "@/components/app/fancy-filters";
+import { DataTable, Section } from "@/components/app/page";
 import { useData } from "@/lib/data";
 import { abbr, fixtureStart, shortVenue } from "@/lib/format";
-import { tossMarket, tossMarks } from "@cricket/engine/toss.js";
+import { tossImpact, tossMarket, tossMarks } from "@cricket/engine/toss.js";
 import { venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS } from "@cricket/engine/util.js";
 
 const WINDOWS = [5, 10, 20, 30];
 const SMALL = 5;
 const fmtDate = (d: string | null) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit", timeZone: "UTC" }) : "");
+const winCell = (arm: { winPct: number | null }) => (arm.winPct == null ? "—" : `${arm.winPct}%`);
 
 /** A row of one side's tosses: W / L marks, the headline "6 of 10 won". */
 function TossRow({ title, sub, marks, vsName }: { title: string; sub: string; marks: any[] | null; vsName: (i: number) => string }) {
@@ -45,6 +48,7 @@ export function Toss({ fx, doc, q = {}, setQ }: { fx: any; doc: any; q?: Record<
       here: venue.length ? tossMarks(store, ix, { ...base, venue, lastN: win }) : null,
     };
   }), [store, fx.a, fx.b, fx.a_ix, fx.b_ix, fmtIdx, gender, venue, win, market]) as any[];
+  const impact = useMemo(() => (venue.length ? tossImpact(store, { fmt: fmtIdx, gender, venue }) : null), [store, fmtIdx, gender, venue]);
   const vsName = (i: number) => abbr(store.teamName(i, true));
   const ground = shortVenue(fx.venue);
   const none = !sides.some((s) => s.last?.length);
@@ -54,6 +58,34 @@ export function Toss({ fx, doc, q = {}, setQ }: { fx: any; doc: any; q?: Record<
         <FilterButton label={`L${win}`} count={win !== 10 ? 1 : 0} onClick={() => setFiltersOpen(true)} />
       </div>
       <FancyFilters open={filtersOpen} onOpenChange={setFiltersOpen} win={win} here={false} venueName={ground} hasVenue={false} onApply={({ win: w }) => setQ?.({ mw: w === 10 ? "" : String(w) })} />
+      <Section
+        label="Toss impact"
+        title={<span className="inline-flex min-w-0 items-center gap-tight"><MapPinIcon className="size-4 shrink-0" aria-hidden />Toss impact</span>}
+        aside={<span className="shrink-0 text-footnote tabular-nums normal-case text-muted-foreground">{ground}{impact?.n ? ` · ${impact.n} decided` : ""}</span>}
+      >
+        {!impact?.n ? (
+          <EmptyState
+            compact
+            title="No toss results at this ground"
+            body={venue.length
+              ? `No decided ${fx.fmt} matches with a recorded toss decision at ${ground}.`
+              : "This match has no venue to score toss impact against."}
+          />
+        ) : (
+          <>
+            <DataTable
+              bleed
+              columns={["Decision", "Won", "Lost", "Win %"]}
+              rows={[
+                ["Bat", String(impact.bat.won), String(impact.bat.lost), winCell(impact.bat)],
+                ["Field", String(impact.field.won), String(impact.field.lost), winCell(impact.field)],
+              ]}
+            />
+            <p className="text-footnote text-muted-foreground">Toss winner’s match result after choosing to bat or field. Decided matches only.</p>
+            {impact.small ? <p className="text-footnote text-amber" role="status">Small sample ({impact.n} decided): treat these with caution.</p> : null}
+          </>
+        )}
+      </Section>
       <div className="grid gap-stack lg:grid-cols-2 lg:items-start">
         {sides.map((s) => (
           <MarkSection key={s.name} label={s.name} head={<><TeamBadge name={s.name} size="sm" /><span className="min-w-0 flex-1 truncate text-callout font-label">{s.name}</span></>}>

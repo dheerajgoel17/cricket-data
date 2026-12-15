@@ -9,8 +9,8 @@ import { MATCH_MARKETS, marketReport, selectMatches, topBatters } from "@cricket
 import { FORMATS } from "@cricket/engine/util.js";
 import { matchDateLabel, odds, pc } from "@site/lib/format";
 import {
-  defaultGroundMatchPhase, genderFilterLabel, groundGames, GROUND_MATCH_PHASES, groundSummary, MARKET_CHIPS,
-  partitionGroundMatches, seriesName, tourDatesAtGround, tourStatusAtGround, venueParts,
+  defaultGroundMatchPhase, genderFilterLabel, GROUND_SMALL, groundGames, GROUND_MATCH_PHASES, groundSummary, MARKET_CHIPS,
+  partitionGroundMatches, pctileBand, seriesName, tourDatesAtGround, tourStatusAtGround, venueParts,
   type GenderFilter, type GroundMatchPhase,
 } from "@site/lib/ground";
 import { fetchVenueWx, groundClock } from "@site/lib/venue-wx";
@@ -119,7 +119,6 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
     gender: gender === "female" ? 1 : gender === "male" ? 0 : null,
   }) as number[], [store, venueIndexes, fmtName, gender]);
   const s = useMemo(() => groundSummary(store, ms, fmtName), [store, ms, fmtName]);
-  if (!s.counted) return null;
   const hi = s.highestFirst;
   const showPp = s.powerplayOvers != null;
   const primary: [string, string][] = [
@@ -132,9 +131,11 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
   ];
   // One labelled figure per row (same as site) — not a jammed 4s · 6s · % string.
   const secondary: [string, string][] = [
-    ["Fours / inns", num1(s.foursPerInns)],
-    ["Sixes / inns", num1(s.sixesPerInns)],
+    ["1st inns p10–p90", pctileBand(s.firstPct)],
+    ["2nd inns p10–p90", pctileBand(s.secondPct)],
   ];
+  if (showPp) secondary.push([`PP 1–${s.powerplayOvers} p10–p90`, pctileBand(s.powerplayPct)]);
+  secondary.push(["Fours / inns", num1(s.foursPerInns)], ["Sixes / inns", num1(s.sixesPerInns)]);
   if (s.boundaryRunPct != null) secondary.push(["Boundary runs", `${num0(s.boundaryRunPct)}%`]);
   if (showPp) secondary.push(["Extras / match", num1(s.avgExtras)]);
   secondary.push(["Highest 1st", hi ? `${hi.runs} · ${hi.a} vs ${hi.b}, ${matchDateLabel(hi.date)}` : "–"]);
@@ -144,26 +145,32 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
         <Text style={styles.h2} accessibilityRole="header">Ground stats</Text>
         <Text style={styles.note}>{s.counted} · {fmtName} · void excluded</Text>
       </View>
-      {/* One continuous block — no gap between 2x2 and secondary rows (matches site / Fancy). */}
-      <View style={styles.factsBlock}>
-        <View style={styles.grid2}>
-          {primary.map(([k, v], i) => (
-            <View key={k} style={[styles.gridCell, i % 2 === 1 && styles.gridCellR, i >= 2 && styles.gridCellB]}>
-              <Text style={styles.kpiK} numberOfLines={1}>{k}</Text>
-              <Text style={styles.kpiV}>{v}</Text>
+      {!s.counted ? (
+        <EmptyState compact title="No ground stats yet" body={`No void-excluded ${fmtName} matches at this ground for these filters.`} />
+      ) : (
+        <>
+          {/* One continuous block — no gap between 2x2 and secondary rows (matches site / Fancy). */}
+          <View style={styles.factsBlock}>
+            <View style={styles.grid2}>
+              {primary.map(([k, v], i) => (
+                <View key={k} style={[styles.gridCell, i % 2 === 1 && styles.gridCellR, i >= 2 && styles.gridCellB]}>
+                  <Text style={styles.kpiK} numberOfLines={1}>{k}</Text>
+                  <Text style={styles.kpiV}>{v}</Text>
+                </View>
+              ))}
             </View>
-          ))}
-        </View>
-        <View style={styles.secList}>
-          {secondary.map(([k, v], i) => (
-            <View key={k} style={[styles.secRow, i === 0 && { borderTopWidth: 0 }]}>
-              <Text style={styles.kpiK}>{k}</Text>
-              <Text style={styles.secVal} numberOfLines={2}>{v}</Text>
+            <View style={styles.secList}>
+              {secondary.map(([k, v], i) => (
+                <View key={k} style={[styles.secRow, i === 0 && { borderTopWidth: 0 }]}>
+                  <Text style={styles.kpiK}>{k}</Text>
+                  <Text style={styles.secVal} numberOfLines={2}>{v}</Text>
+                </View>
+              ))}
             </View>
-          ))}
-        </View>
-      </View>
-      {s.counted < 10 ? <Text style={styles.warn}>Small sample ({s.counted} matches): treat these with caution.</Text> : null}
+          </View>
+          {s.counted < GROUND_SMALL ? <Text style={styles.warn}>Small sample ({s.counted} matches): treat these with caution.</Text> : null}
+        </>
+      )}
     </View>
   );
 }

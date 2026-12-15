@@ -635,12 +635,13 @@ export function DesignSystemPage() {
         <PreviewFrame
           id={tableBleedId}
           title={`DataTable bleed (${TABLE_HEAD.includes("footnote") ? "TABLE_HEAD" : "head"})`}
-          description="Dense stats: phone edge bleed, label-cap + footnote headers. Product uses TABLE_BLEED (-mx-gutter)."
+          description="Dense stats: phone edge bleed, label-cap + footnote headers. Product uses TABLE_BLEED (-mx-gutter). Toss tab mounts a decision × result table on the same DataTable (Won / Lost is the toss winner's match result)."
           canvasClassName="items-stretch bg-background"
           source="components/app/page.tsx"
         >
-          <div className="w-full min-w-0">
+          <div className="grid w-full min-w-0 gap-stack">
             <DataTable bleed columns={["Line", "Over", "Fair", "Under"]} rows={[["24.5", "1.90", "1.61", "1.95"], ["25.5", "2.10", "1.85", "1.75"], ["26.5", "2.40", "2.05", "1.55"]]} />
+            <DataTable bleed columns={["Decision", "Won", "Lost", "Win %"]} rows={[["Bat", "8", "7", "53.3%"], ["Field", "12", "6", "66.7%"]]} />
           </div>
         </PreviewFrame>
         <PreviewFrame title="AndroidAppBanner" description="OS-style smart app banner (icon · title/blurb · Download · × last) above the shell header. Android mobile web only — hidden from lg up, iPhone, standalone PWA, when the native package is already installed (getInstalledRelatedApps), and inside the app. × collapses for this visit only (sessionStorage); next visit promotes again. Download resolves the latest release APK (GitHub API) and starts the file download." source="components/app/android-app-banner.tsx · lib/android-app.ts" canvasClassName="items-stretch bg-background p-0">

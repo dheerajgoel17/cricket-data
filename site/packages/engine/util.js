@@ -70,6 +70,25 @@ export function median(a) {
 }
 export const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 
+/**
+ * Linear-interpolation percentile of `a` (`p` in 0..1). Same as `median` at 0.5. Null on an empty list.
+ * p10 / p50 / p90 of innings totals sit here so Ground stats and the engine share one definition.
+ */
+export function percentile(a, p) {
+  if (!a.length) return null;
+  const s = [...a].sort((x, y) => x - y);
+  const i = (s.length - 1) * p;
+  const lo = Math.floor(i), hi = Math.ceil(i);
+  return lo === hi ? s[lo] : s[lo] + (s[hi] - s[lo]) * (i - lo);
+}
+
+/** `{ p10, p50, p90, n }` of `a`, each percentile rounded. Null on an empty list. */
+export function pctiles(a, d = 1) {
+  if (!a.length) return null;
+  const at = (p) => round(percentile(a, p), d) ?? 0;
+  return { p10: at(0.1), p50: at(0.5), p90: at(0.9), n: a.length };
+}
+
 export function todayISO(now = new Date()) {
   return now.toISOString().slice(0, 10);
 }
