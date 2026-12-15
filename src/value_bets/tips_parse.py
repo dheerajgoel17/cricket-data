@@ -348,7 +348,17 @@ def _extract_odds(raw: str) -> float | None:
         return 2.0
     m = re.search(r"(?:@\s*|\bat\s+|\bodds\s*:?\s*)(\d+(?:\.\d+)?)(?!\w|[./]\d)", raw, re.I)
     if not m:
-        return None
+        # Match Adda-style "win - 1.86" / "over 207 | 2.00" (not a line threshold).
+        m = re.search(
+            r"(?:\bwin(?:ner)?\b|\bwon\b|\bback(?:ed|ing)?\b)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*$"
+            r"|\|\s*(\d+(?:\.\d+)?)\s*$",
+            raw.strip(),
+            re.I,
+        )
+        if not m:
+            return None
+        o = float(next(g for g in m.groups() if g is not None))
+        return o if o >= 1.01 else None
     o = float(m.group(1))
     return o if o >= 1.01 else None
 

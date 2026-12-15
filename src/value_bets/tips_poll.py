@@ -800,10 +800,12 @@ def collect(
                 image = tips_ocr.ocr_public_photo(p["photo_url"], psm=3, preserve_lines=True)
                 if not tips_parse.parse_parlay(caption, image=image):
                     image = tips_tg_private.public_photo_ocr(chan, mid)
-            elif p.get("photo_url") and (parsed := tips_parse.parse_tip_text(caption)) and parsed.get("market") == "runline":
+            elif p.get("photo_url") and (parsed := tips_parse.parse_tip_text(caption)):
                 from . import tips_ocr
 
-                caption = tips_ocr.market_context(caption, tips_ocr.ocr_public_photo(p["photo_url"]), parsed["line"])
+                if tips_ocr.caption_needs_photo_read(parsed, caption):
+                    shot = tips_ocr.ocr_public_photo(p["photo_url"])
+                    caption = tips_ocr.enrich_caption_from_photo(caption, parsed, shot)
             rows = _announced_rows(
                 t,
                 source="telegram",

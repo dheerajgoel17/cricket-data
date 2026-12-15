@@ -181,12 +181,16 @@ async def _fetch_async(
                         continue
                     pick = tips_parse.parse_tip_text(caption)
                     caption_is_pick = (pick and pick.get("intent") == "tip") or tips_parse.is_position_update(caption)
-                    needs_context = pick and pick.get("market") == "runline"
+                    needs_photo = bool(pick and pick.get("intent") == "tip" and tips_ocr.caption_needs_photo_read(pick, caption))
                     raw: list[bytes] = []
-                    ocr = await tips_ocr.ocr_telethon_message(client, msg, psm=6 if needs_context else 3, sink=raw) if photo and (audit or needs_context or not caption_is_pick) else ""
-                    if caption_is_pick:
-                        # OCR often contains account controls or old lines alongside a valid caption.
-                        text = tips_ocr.market_context(caption, ocr, pick["line"]) if needs_context else caption
+                    ocr = await tips_ocr.ocr_telethon_message(
+                        client, msg, psm=6 if needs_photo else 3, sink=raw,
+                    ) if photo and (audit or needs_photo or not caption_is_pick) else ""
+                    if caption_is_pick and pick and pick.get("intent") == "tip":
+                        # OCR only when fields are missing/ambiguous; never merge a conflicting board market.
+                        text = tips_ocr.enrich_caption_from_photo(
+                            caption, pick, ocr, image_bytes=raw[0] if raw else b"",
+                        ) if (needs_photo and ocr) else caption
                     elif tips_ocr.quoted_post(ocr, caption, (key, str(ch.get("x_handle") or ch.get("twitter") or ""))):
                         text = caption  # a screenshot of someone else's post: their bet is not this tipster's
                     else:
