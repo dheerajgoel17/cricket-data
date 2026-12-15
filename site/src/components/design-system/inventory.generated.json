@@ -3552,7 +3552,11 @@
       "site/src/components/ui/badge.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/input.tsx",
-      "site/src/components/ui/table.tsx"
+      "site/src/components/ui/table.tsx",
+      "site/src/components/app/innings-charts.tsx",
+      "site/src/components/app/heat-grid.tsx",
+      "site/src/components/app/viz.tsx",
+      "site/src/components/app/hit-rate-curve.tsx"
     ]
   },
   {
@@ -3583,9 +3587,10 @@
       "site/src/components/app/match-scoreboard.tsx",
       "site/src/components/app/live-board.tsx",
       "site/src/components/app/market-panel.tsx",
+      "site/src/components/app/innings-charts.tsx",
+      "site/src/components/app/win-prob.tsx",
       "site/src/components/app/match-preview.tsx",
       "site/src/components/app/fixture-ground.tsx",
-      "site/src/components/app/win-prob.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/page.tsx",

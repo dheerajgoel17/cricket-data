@@ -3,6 +3,8 @@
 Rules baked in here (see docs/SITE.md):
 * balls faced exclude wides; a boundary four excludes `non_boundary` runs; sixes are batter runs == 6
 * bowler wickets exclude run outs, retired and obstructing the field; "retired hurt" is never a wicket
+* bowler `kd` is six counts in KINDS 1–6 order (bowled, caught, c&b, lbw, stumped, hit wicket)
+* `fow` / `fowb` are the innings score and legal balls at each recorded wicket (parallel; worm markers)
 * runs conceded = batter runs + wides + no-balls + penalty runs (byes / leg byes excluded), as in data/players
 * penalty runs count in team totals, over totals and partnerships
 * batting position = order in which a batter first appears at the crease (striker or non-striker)
@@ -18,6 +20,8 @@ FORMAT_NAMES = ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"]
 MULTI_DAY_FMTS = (2, FC)
 INN_LEN = {0: 20, 1: 50, HUNDRED: 20, T10: 10, O60: 60}  # scheduled overs; Test (2) and FC use the result/overs rule instead
 BOWLER_WICKETS = {"bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket"}
+# counts packed on a bowling spell (`kd`): one slot per BOWLER_WICKETS kind, same order as KINDS[1:7]
+BOWL_KIND_ORDER = ("bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket")
 NOT_A_WICKET = {"retired hurt", "retired not out"}
 KINDS = ["", "bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket", "run out",
          "retired out", "obstructing the field", "other", "retired hurt"]
@@ -33,6 +37,32 @@ INN_FIELDS = ["team", "runs", "wkts", "balls", "f4", "f6", "n30", "n50", "n100",
 PROG_BALLS = (10, 20, 30, 50, 75, 100, 150)  # a batter's runs after this many balls faced (`pr`): the data behind "30 off 20, how often does he reach 50" (a Test innings runs on to 150 and beyond)
 INN_STATS = tuple(INN_FIELDS[1:])  # everything after team; compact rows insert opp between team and these
 OVERS_QUAL = 0.8  # T20/ODI summary markets: void unless 80% of the scheduled overs were bowled in BOTH innings
+# 1-based inclusive over ranges: powerplay / middle / death. Test/FC have none. Keep equal to engine/phase-splits.js.
+PHASE_WINDOWS = {
+    0: ((1, 6), (7, 15), (16, 20)),        # T20
+    1: ((1, 10), (11, 40), (41, 50)),      # ODI
+    HUNDRED: ((1, 5), (6, 15), (16, 20)),  # first 25 balls
+    T10: ((1, 3), (4, 7), (8, 10)),
+    O60: ((1, 12), (13, 48), (49, 60)),    # 20/60/20 like ODI
+}
+PHASE_N = 3
+
+
+def phase_windows(fmt: int):
+    """PP / middle / death over ranges for a format index, or None for Test/FC."""
+    return PHASE_WINDOWS.get(fmt)
+
+
+def phase_index(over_no: int, windows) -> int | None:
+    """0/1/2 for the phase that 1-based over `over_no` sits in. Overs past death count as death."""
+    if not windows or over_no < 1:
+        return None
+    for i, (a, b) in enumerate(windows):
+        if a <= over_no <= b:
+            return i
+    if over_no > windows[-1][1]:
+        return len(windows) - 1
+    return None
 
 
 def _official_ids(officials: dict | None, people: dict, key: str) -> list[str]:
@@ -135,12 +165,11 @@ def parse_match(mid: str, doc: dict) -> dict | None:
         if team not in info["teams"]:
             continue
         opp = info["teams"][1 - info["teams"].index(team)]
-        r = _parse_innings(inn, people, bpo)
-        r["team"], r["opp"], r["no"] = team, opp, k
-        # chase target runs when Base sets them (D/L and ordinary +1); None when absent (bat-first innings)
+        r = _parse_innings(inn, people, bpo, phase_windows(fmt))
         tgt = inn.get("target") if isinstance(inn.get("target"), dict) else None
         runs_tgt = (tgt or {}).get("runs")
         r["tg"] = int(runs_tgt) if isinstance(runs_tgt, (int, float)) and runs_tgt > 0 else None
+        r["team"], r["opp"], r["no"] = team, opp, k
         innings.append(r)
         wides += r["wides"]
         noballs += r["noballs"]
@@ -168,7 +197,7 @@ def parse_match(mid: str, doc: dict) -> dict | None:
     return m
 
 
-def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
+def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None) -> dict:
     pid = lambda n: people.get(n) or ""  # noqa: E731 - unknown registry ids are dropped by the exporter
     B: dict[str, dict] = {}
     W: dict[str, dict] = {}
@@ -180,16 +209,21 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
     wides = noballs = lbw = bwk = 0
     ho = 0
     ov: list[int] = []  # cumulative runs at the end of each completed over (session / first-over markets)
-    fow: list[int] = []
+    fow: list[int] = []  # innings score (runs) at each recorded wicket
+    fowb: list[int] = []  # legal balls bowled when that wicket fell (exact worm / FOW markers)
     seg = None
     seg_k = 0
+    empty_ph = [[0, 0, 0, 0] for _ in windows] if windows else None
     for over in inn.get("overs", []):
         orun = over_legal = 0
+        over_no = int(over.get("over", 0)) + 1  # Base overs are 0-based; phases are 1-based
+        ph_i = phase_index(over_no, windows)
         for dl in over["deliveries"]:
             bt, ns, bw = dl["batter"], dl["non_striker"], dl["bowler"]
             for p in (bt, ns):
                 if p not in B:
-                    B[p] = {"r": 0, "b": 0, "f": 0, "s": 0, "k": 0, "o": len(order) + 1, "pr": [None] * len(PROG_BALLS)}
+                    B[p] = {"r": 0, "b": 0, "f": 0, "s": 0, "k": 0, "o": len(order) + 1, "pr": [None] * len(PROG_BALLS),
+                            "ph": [row[:] for row in empty_ph] if empty_ph else None}
                     order.append(p)
             rr = dl["runs"]
             ex = dl.get("extras", {})
@@ -203,15 +237,27 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                 noballs += 1
             b = B[bt]
             b["r"] += rr["batter"]
-            if "wides" not in ex:
+            faced = "wides" not in ex
+            if faced:
                 b["b"] += 1
                 if b["b"] in PROG_BALLS:
                     b["pr"][PROG_BALLS.index(b["b"])] = b["r"]
-            if rr["batter"] == 4 and not rr.get("non_boundary"):
+            four = rr["batter"] == 4 and not rr.get("non_boundary")
+            six = rr["batter"] == 6
+            if four:
                 b["f"] += 1
-            if rr["batter"] == 6:
+            if six:
                 b["s"] += 1
-            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0})
+            if ph_i is not None and b.get("ph"):
+                cell = b["ph"][ph_i]
+                cell[0] += rr["batter"]
+                if faced:
+                    cell[1] += 1
+                if four:
+                    cell[2] += 1
+                if six:
+                    cell[3] += 1
+            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0, "kd": [0] * len(BOWL_KIND_ORDER)})
             w["rc"] += rr["batter"] + ex.get("wides", 0) + ex.get("noballs", 0) + ex.get("penalty", 0)
             leg = _is_legal(ex)
             if leg:
@@ -252,6 +298,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                     continue
                 wkts += 1
                 fow.append(runs)
+                fowb.append(legal)  # balls so far this innings (legal deliveries), including this ball when it was legal
                 if kind == "run out":
                     runouts += 1
                 if kind in ("caught", "caught and bowled", "stumped"):
@@ -263,6 +310,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
                     B[out]["k"] = kind_code(kind)
                 if kind in BOWLER_WICKETS:
                     w["w"] += 1
+                    w["kd"][BOWL_KIND_ORDER.index(kind)] += 1
                     bwk += 1
                     if kind == "lbw":
                         lbw += 1
@@ -276,7 +324,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6) -> dict:
     if seg is not None:
         parts.append(_close(seg, pid, None, 0))
     return {"bat": {pid(p): v for p, v in B.items() if pid(p)}, "bowl": {pid(p): v for p, v in W.items() if pid(p)}, "fld": {pid(p): v for p, v in F.items() if pid(p)},
-            "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow,
+            "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow, "fowb": fowb,
             "wides": wides, "noballs": noballs, "lbw": lbw, "bwk": bwk, "reviews": reviews,
             "declared": bool(inn.get("declared")), "order": [pid(p) for p in order]}
 
