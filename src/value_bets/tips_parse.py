@@ -11,6 +11,7 @@ _STAT_MAP = {
     "wicket": "wickets", "wickets": "wickets", "wkt": "wickets", "wkts": "wickets",
     "four": "fours", "fours": "fours", "4s": "fours",
     "six": "sixes", "sixes": "sixes", "6s": "sixes",
+    "ball": "balls", "balls": "balls",
     "catch": "catches", "catches": "catches", "caught": "catches",
     "stump": "stumpings", "stumping": "stumpings", "stumpings": "stumpings",
 }
@@ -27,7 +28,7 @@ _VS = re.compile(
 )
 _PROP = re.compile(
     r"([A-Za-z][A-Za-z .'-]{1,40}?(?:\s+(?:U|Under\s?)\d{2})?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)"
-    r"(?:\s+\b(runs?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?",
+    r"(?:\s+\b(runs?|balls?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?",
     re.I,
 )
 _TEAM_MARKET = re.compile(
@@ -703,6 +704,8 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 pick = {"kind": "fancy", "side": side, "line": line, "team": name, "market": "team_total_runs", "inn": 0, **stake_bits, **match_bits}
             else:
                 stat = _STAT_MAP.get((prop.group(4) or "runs").lower(), "runs")
+                if re.search(r"\s+to\s+face$", name, re.I) and stat in ("runs", "balls"):  # "Maddy Green To Face Over 19.5 Balls": the balls she faces
+                    name, stat = re.sub(r"\s+to\s+face$", "", name, flags=re.I), "balls"
                 name = re.sub(r"\s+to\s+score$", "", name, flags=re.I)  # "Wolvaardt To Score Over 53.5": her runs; no side scores under 100 in a full innings
                 pick = {"kind": "prop", "side": side, "line": line, "player_name": name, "stat": stat, **stake_bits, **match_bits}
 

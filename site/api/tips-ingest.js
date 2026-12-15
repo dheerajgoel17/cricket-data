@@ -308,7 +308,8 @@ export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
       rejected.push({ id: raw?.id, error: out.error || "invalid" });
       continue;
     }
-    if (out.tip.status === "unparseable") {
+    // A post the parser and the readers read differently is kept as text ("Text only" on the site), never graded, so it can be found and fixed.
+    if (out.tip.status === "unparseable" && !raw?.pick?.untracked) {
       skipped.push({ id: raw?.id, intent: "unparseable" });
       continue;
     }

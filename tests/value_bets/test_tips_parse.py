@@ -474,3 +474,12 @@ def test_exit_selection_reads_the_side_either_side_of_the_price():
     assert exit_selection("Exited at 1.37 SA A") == "SA A"
     assert exit_selection("Green out at 1.5") is None
     assert exit_selection("Laying Renegades 1.46 with 5 points") is None
+
+
+def test_a_players_to_face_balls_line_is_the_balls_she_faces():
+    for text, name, line in (("Amy Brook To Face Over 19.5 Balls @ 1.90 🏏 #AAvBB", "Amy Brook", 19.5), ("Sam Cole To Face Under 24.5 Balls", "Sam Cole", 24.5),
+                             ("Sam Cole To Face Over 31.5 @ 1.90", "Sam Cole", 31.5)):
+        pick = parse_tip_text(text)
+        assert (pick["kind"], pick["player_name"], pick["stat"], pick["line"]) == ("prop", name, "balls", line)
+    assert parse_tip_text("Sam Cole Over 30.5 Balls @ 1.9")["stat"] == "balls"
+    assert parse_tip_text("Sam Cole To Score Over 30.5 @ 1.9")["stat"] == "runs"
