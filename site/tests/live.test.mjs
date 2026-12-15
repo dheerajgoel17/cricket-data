@@ -1566,7 +1566,8 @@ test("unlistedRows keeps a Test through the day break, and pricedLive matches a 
   assert.equal(liveForFixture({ matches: [liveMatch] }, { a: "South Africa", b: "Australia", start: "2026-10-30T08:30:00Z" })?.id, "aus-vs-sa-3rd-test", "a day-4 book start still finds the Test when the fixture has no fmt");
   assert.equal(clockStartedMs("Test"), TEST_WINDOW_MS);
   assert.equal(clockStartedMs("T20"), 4 * 3600e3);
-  assert.equal(keepGapRow({ status: "live" }, null), true, "a live Test that dropped off the schedule stays even if its page was not read");
+  assert.equal(keepGapRow({ status: "live" }, null), false, "the books and our file alone never show a match live: its page must have been read");
+  assert.equal(keepGapRow({ status: "live" }, { status: "live" }), true);
   assert.equal(keepGapRow({ status: "final" }, null), false);
   assert.equal(keepGapRow({ status: "final" }, { status: "final" }), true);
   const finals = Array.from({ length: 20 }, (_, i) => ({ id: `f${i}`, status: "final", url: `/f${i}`, start: "2026-10-29T08:00:00Z", fmt: "T20" }));
