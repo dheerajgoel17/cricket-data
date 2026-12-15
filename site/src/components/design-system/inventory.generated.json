@@ -2454,7 +2454,6 @@
     "platform": "web",
     "route": false,
     "exports": [
-      "FORMATS",
       "MatchupSplitsDemo",
       "PlayerMatchupSplits"
     ],
