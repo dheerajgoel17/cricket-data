@@ -1201,6 +1201,45 @@ function carriedInnings(prior, live) {
  * `prior` is the previous published row for this match: its over tape is merged in, because each match-page poll only carries a recent window of deliveries.
  * `details` is the match-details parse (`parseDetailsPage`): named squads and playing XI when the card has not listed them yet.
  */
+const FULL_OVERS = { T20: 20, ODI: 50, T10: 10 };
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/**
+ * The result the scores alone settle, for a match the source still shows in play after it ended ("" when they settle nothing): a chase passed, the side batting
+ * last all out or out of overs short of the total, or (multi-day) the last innings all out or the fourth-innings chase passed. A tie, a super over, or a
+ * rain-revised target is left to the source. `innings` is the card's list ({ n, team, runs, wkts, overs }); `teams` gives a first innings the card lacks.
+ */
+export function resultFromScores(fmt, innings, teams = []) {
+  const inns = (innings || []).filter((i) => i && i.runs != null && i.team).sort((a, b) => a.n - b.n);
+  const multiDay = fmt === "Test" || fmt === "FC";
+  const allOut = (i) => Number(i?.wkts) >= 10;
+  if (!multiDay) {
+    if (inns.some((i) => i.n > 2)) return ""; // a super over: the source says who won it
+    const second = inns.find((i) => i.n === 2);
+    if (!second || second.wkts == null) return "";
+    const other = (teams || []).find((t) => t?.name && teamKey(t.name) !== teamKey(second.team));
+    const first = inns.find((i) => i.n === 1 && teamKey(i.team) !== teamKey(second.team)) || (other?.runs != null ? { team: other.name, runs: other.runs } : null);
+    if (!first) return "";
+    if (second.runs > first.runs && !allOut(second)) return `${second.team} won by ${plural(10 - Number(second.wkts), "wicket")}`;
+    const full = FULL_OVERS[fmt] && Number(second.overs) >= FULL_OVERS[fmt];
+    if ((allOut(second) || full) && second.runs < first.runs) return `${first.team} won by ${plural(first.runs - second.runs, "run")}`;
+    return "";
+  }
+  if (inns.length < 3 || inns.length > 4 || inns.some((i, k) => i.n !== k + 1)) return "";
+  const total = (team) => inns.filter((i) => teamKey(i.team) === teamKey(team)).reduce((n, i) => n + i.runs, 0);
+  const last = inns[inns.length - 1], rival = inns.find((i) => teamKey(i.team) !== teamKey(last.team))?.team;
+  if (!rival) return "";
+  const mine = total(last.team), theirs = total(rival);
+  if (inns.length === 3) {
+    // the side with two innings is all out short of the other's one: an innings win (follow-on or not)
+    const twice = inns.filter((i) => teamKey(i.team) === teamKey(last.team)).length === 2;
+    return twice && allOut(last) && mine < theirs ? `${rival} won by an innings and ${plural(theirs - mine, "run")}` : "";
+  }
+  if (mine > theirs && !allOut(last)) return `${last.team} won by ${plural(10 - Number(last.wkts ?? 10), "wicket")}`;
+  if (allOut(last) && mine < theirs) return `${rival} won by ${plural(theirs - mine, "run")}`;
+  return "";
+}
+
 export function buildMatch(row, live, card, prior = null, details = null) {
   const same = (a, b) => teamKey(a.name) === teamKey(b.name) || (!!a.abbr && teamKey(a.abbr) === teamKey(b.abbr));
   const teams = (row.teams || []).map((t) => {
@@ -1227,12 +1266,15 @@ export function buildMatch(row, live, card, prior = null, details = null) {
   const multiDay = row.fmt === "Test" || row.fmt === "FC";
   const session = isSessionLine(live?.summary) || isSessionLine(row.summary);
   const tossDone = isTossComplete(live?.summary) || isTossComplete(row.summary);
-  const over = isResultLine(live?.summary) || isResultLine(row.summary) || ((row.status === "final" || live?.status === "final") && !multiDay && !session);
+  // the source can leave a finished match in play for an hour with no result line: when the scores settle it, it is over (not after a rain revision, which only the source knows)
+  const revised = [live?.summary, row.summary].some((t) => /\b(?:DLS|D\/L|VJD)\b|revised|reduced/i.test(String(t || "")) || Number(String(t || "").match(/need\D*?(\d+)\s*runs?/i)?.[1]) > 0);
+  const byScores = !session && !revised && !isResultLine(live?.summary) && !isResultLine(row.summary) ? resultFromScores(row.fmt, innings, lined) : "";
+  const over = isResultLine(live?.summary) || isResultLine(row.summary) || !!byScores || ((row.status === "final" || live?.status === "final") && !multiDay && !session);
   // keep schedule/match-page live (bare Live, session delay, toss done) even with no totals yet
   const status = over ? "final" : scored || session || tossDone || live?.status === "live" || row.status === "live" ? "live" : "upcoming";
   const rawLive = String(live?.summary || "").trim();
   const rawRow = String(row.summary || "").trim();
-  const raw = (over ? [rawLive, rawRow].find(isResultLine) : [rawLive, rawRow].find(isSessionLine) || [rawLive, rawRow].find(isTossComplete))
+  const raw = (over ? [rawLive, rawRow, byScores].find(isResultLine) : [rawLive, rawRow].find(isSessionLine) || [rawLive, rawRow].find(isTossComplete))
     || (rawLive && !/^live$/i.test(rawLive) ? rawLive : rawRow);
   const summary = raw && !/^live$/i.test(raw) ? raw
     : (status === "live" && multiDay && (live?.status === "final" || row.status === "final") ? "Close of play" : raw);
