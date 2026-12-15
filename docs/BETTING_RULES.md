@@ -71,6 +71,24 @@ The Hundred counts balls, not overs (5-ball overs, 100 balls): 80 of 100 is the 
 * **Bets on a future innings stay valid whatever happens in the current one** (UK-A), which is why second-innings team lines exist before the match.
 * A player's "Innings 1" is his own team's first innings (Feed K's Test event prices it for both sides' batters; inferred from the labels), while a team-runs "first innings" market can mean the first innings of the match: label them differently.
 
+### 2.4 What our tipster grading does with interrupted matches
+
+The tips grader (`src/value_bets/tips_settle.py`) follows the conventions above. Each case has a test in `tests/value_bets/test_tips_interrupted.py` and its neighbours.
+
+| case | how a tip is graded |
+|---|---|
+| overs cut before the start, pick posted before the start | the 80% rule is judged against the format's full length (the length the line was priced for): 50 to 45 overs still stands, 20 to 12 voids. A market that names the new length (`overs_45`) is priced for it and stands |
+| overs cut before the start, pick posted after the start | graded on the new length (80% of the new schedule) |
+| match cut during play (DLS chase, innings cut short) | team, match and player lines need 80% of the scheduled overs in both innings, else void |
+| line already passed when play stopped | settles anyway (a count only goes up): an over wins, an under loses. A batter who was out has a final score, so his line settles too |
+| abandoned / no result | void, unless the line was already decided as above |
+| first-N-overs session | stands once those N overs are bowled (or the innings ends sooner); void if play stops for good first |
+| match winner | official result; a DLS result stands; no result is void |
+| tie | void for now: our data does not yet keep the super-over winner, and a tie with no super over is a dead heat at the books |
+| player named in the XI who neither bats nor bowls | void (the majority rule in 2.1); not in the XI is void |
+| super overs | never counted in any total or player stat |
+| a side's first-innings line (`bat_first`) when that side bowls first | void |
+
 ## 3. Lines
 
 * **Half-lines (x.5)** dominate; a **whole-number line** needs push handling (stake back) and exists on the exchange line markets and some books. Our chart already has a push state.
