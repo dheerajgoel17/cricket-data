@@ -148,11 +148,23 @@ async def _fetch_async(
                     break
                 from . import tips_ocr, tips_parse
 
+                # Match Adda publishes several sports. Require its cricket
+                # marker, or a direct reply to a cricket-marked post on this page.
+                cricket_only = tipster_key == "match_adda_plays"
+                cricket_parents = {
+                    int(getattr(msg, "id", 0) or 0) for msg in batch
+                    if "🏏" in (getattr(msg, "message", None) or "") and "🎾" not in (getattr(msg, "message", None) or "")
+                } if cricket_only else set()
                 for msg in batch:
                     mid = int(getattr(msg, "id", 0) or 0)
                     if floor and mid <= floor:
                         continue
                     caption = (getattr(msg, "message", None) or "").strip()
+                    if cricket_only and (
+                        "🎾" in caption
+                        or (mid not in cricket_parents and getattr(msg, "reply_to_msg_id", None) not in cricket_parents)
+                    ):
+                        continue
                     date = _as_utc(getattr(msg, "date", None))
                     if since_utc and date and date < since_utc:
                         reached_since = True

@@ -51,7 +51,15 @@ def test_protected_channel_reads_only_after_export_and_emits_public_key(monkeypa
 
         async def get_messages(self, entity, **kwargs):
             requests.append(kwargs)
-            return [SimpleNamespace(id=i, message="example", date=None) for i in (12, 11, 10)]
+            return [
+                SimpleNamespace(id=16, message="Close", date=None, reply_to_msg_id=13),
+                SimpleNamespace(id=15, message="Close", date=None, reply_to_msg_id=12),
+                SimpleNamespace(id=14, message="Unlabelled pick", date=None),
+                SimpleNamespace(id=13, message="🎾 Example win", date=None),
+                SimpleNamespace(id=12, message="🏏 Example win", date=None),
+                SimpleNamespace(id=11, message="🏏 Older cricket pick", date=None),
+                SimpleNamespace(id=10, message="🏏 Export cutoff", date=None),
+            ]
 
     monkeypatch.setitem(sys.modules, "telethon", SimpleNamespace(TelegramClient=Client, utils=None))
     monkeypatch.setitem(sys.modules, "telethon.sessions", SimpleNamespace(StringSession=str))
@@ -66,5 +74,5 @@ def test_protected_channel_reads_only_after_export_and_emits_public_key(monkeypa
     seen = []
     posts = tg.fetch_private_channels(config, {key: 11}, avatars=False, observed=seen)
     assert requests == [{"limit": 100, "min_id": 10}]
-    assert [(p["channel"], p["id"], p["url"]) for p in posts] == [(key, 12, "")]
-    assert [(p["channel"], p["id"]) for p in seen] == [(key, 12), (key, 11)]
+    assert [(p["channel"], p["id"], p["url"]) for p in posts] == [(key, 15, ""), (key, 12, "")]
+    assert [(p["channel"], p["id"]) for p in seen] == [(key, 15), (key, 12), (key, 11)]
