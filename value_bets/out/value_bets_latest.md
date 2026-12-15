@@ -1,31 +1,29 @@
-# Cricket value bets - 2026-12-15 07:00 IST
+# Cricket value bets - 2026-12-15 08:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 32 prices
-- **smarkets**: ok, 484 prices
-- **feedl**: ok, 683 prices, 15 events
+- **smarkets**: ok, 450 prices
+- **feedl**: ok, 670 prices, 14 events
 - **feedk**: ok, 398 prices, 9 events
-- **feedg**: ok, 56 prices, 7 events
-- **feede**: ok, 688 prices, 16 events
-- **feedj**: ok, 593 prices, 9 events
-- **feedh**: ok, 1672 prices, 56 events
-- **feedf**: ok, 360 prices, 16 events
-- **feedi**: ok, 2308 prices, 38 events
+- **feedg**: ok, 48 prices, 6 events
+- **feede**: ok, 656 prices, 16 events
+- **feedj**: ok, 518 prices, 8 events
+- **feedh**: ok, 1568 prices, 54 events
+- **feedf**: ok, 338 prices, 15 events
+- **feedi**: ok, 2089 prices, 37 events
 
-Matches starting in next 168h: **25**, markets priced: **441**, value bets: **17** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **24**, markets priced: **428**, value bets: **15** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-15 08:30 IST | New Zealand W vs Bangladesh W | 1st innings - Green, Maddy total | Maddy Green under 20.5 | 1.90 @ feedf_p | 1.79 | 0.6288 | 6.0% | 1.67% | medium |
-| 12-15 09:30 IST | Sri Lanka W vs Australia W | 1st innings - Voll, Georgia to score 50 | Georgia Voll 50+ no | 1.57 @ feedf_p | 1.48 | 0.7375 | 5.9% | 2.00% | medium |
+| 12-15 09:30 IST | Sri Lanka W vs Australia W | 1st innings - Voll, Georgia to score 50 | Georgia Voll 50+ no | 1.57 @ feedf_p | 1.47 | 0.7375 | 6.7% | 2.00% | medium |
 | 12-15 10:00 IST | Sri Lanka W vs Australia W | G Voll Runs Adv | G Voll under 37.5 | 1.91 @ feedg_f | 1.78 | 0.6395 | 7.4% | 2.00% | medium |
 | 12-15 10:00 IST | Sri Lanka W vs Australia W | 1st innings - Voll, Georgia total | Georgia Voll under 37.5 | 1.90 @ feedf_p | 1.78 | 0.6395 | 6.9% | 1.91% | medium |
-| 12-15 13:45 IST | Brisbane Heat vs Sydney Sixers | G9182 batter_fours | Nathan McSweeney under 2.5 | 1.80 @ feedi_d | 1.62 | 0.6852 | 10.8% | 2.00% | medium |
-| 12-15 13:45 IST | Brisbane Heat vs Sydney Sixers | G9181 batter_sixes | Josh Philippe under 0.5 | 1.91 @ feedi_d | 1.75 | 0.6063 | 9.3% | 2.00% | medium |
 | 12-15 13:45 IST | Brisbane Heat vs Sydney Sixers | M13700 batter_runs | Nathan McSweeney under 22.5 | 1.82 @ feedj_d | 1.71 | 0.6478 | 6.4% | 1.96% | medium |
 | 12-15 13:45 IST | Brisbane Heat vs Sydney Sixers | 1st innings - McSweeney, Nathan total | Nathan McSweeney under 21.5 | 1.90 @ feedf_p | 1.79 | 0.6331 | 6.4% | 1.77% | medium |
+| 12-15 13:45 IST | Brisbane Heat vs Sydney Sixers | G9182 batter_fours | Josh Philippe under 1.5 | 2.25 @ feedi_d | 2.14 | 0.5239 | 5.3% | 1.06% | medium |
 | 12-16 13:30 IST | South Africa vs India | Sune Luus To Score 50 | Sune Luus 50+ yes | 5.00 @ feede_lb | 4.42 | 0.2217 | 13.1% | 0.82% | medium |
 | 12-16 13:30 IST | India vs Sri Lanka | To score 50 - Shubman Gill | Shubman Gill 50+ no | 1.83 @ feedi_d | 1.65 | 0.673 | 10.8% | 2.00% | medium |
 | 12-16 13:30 IST | India vs Sri Lanka | Virat Kohli To Score 50 | Virat Kohli 50+ no | 1.80 @ feede_lb | 1.67 | 0.6722 | 7.8% | 2.00% | medium |
@@ -37,14 +35,12 @@ Matches starting in next 168h: **25**, markets priced: **441**, value bets: **17
 | 12-16 14:00 IST | India vs Sri Lanka | G9182 batter_fours | Shubman Gill under 5.5 | 1.91 @ feedi_d | 1.82 | 0.6293 | 5.0% | 1.38% | low |
 
 ### Why / notes per bet
-- **New Zealand W vs Bangladesh W / 1st innings - Green, Maddy total / Maddy Green under 20.5** - why: Model 63% vs market 50% for under 20.5 runs; form 22.3 runs/inn recency-weighted T20 (n_eff 61.3; last 5: 54, 28, 4, 28, 7), bats in 87% of games played; at Basin Reserve, Wellington: 23 inns avg 20.1; vs Bangladesh: 7 inns avg 31.6; weather: high humidity 83%. Notes: 4 market source(s) for fair price; model 0.629 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **Sri Lanka W vs Australia W / 1st innings - Voll, Georgia to score 50 / Georgia Voll 50+ no** - why: Model 74% vs market 62% for 50+ runs; form 41.5 runs/inn recency-weighted ODI (n_eff 11.3; last 5: 11, 131, 19, 23, 23), bats in 95% of games played; weather: rain chance up to 100%, high humidity 78%. Notes: 4 market source(s) for fair price; model 0.738 vs market 0.623; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 100% rain chance, 0.8 mm forecast during the match - shortened match or void props possible
+- **Sri Lanka W vs Australia W / 1st innings - Voll, Georgia to score 50 / Georgia Voll 50+ no** - why: Model 74% vs market 63% for 50+ runs; form 41.5 runs/inn recency-weighted ODI (n_eff 11.3; last 5: 11, 131, 19, 23, 23), bats in 95% of games played; weather: rain chance up to 100%, high humidity 78%. Notes: 4 market source(s) for fair price; model 0.738 vs market 0.632; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 100% rain chance, 0.8 mm forecast during the match - shortened match or void props possible
 - **Sri Lanka W vs Australia W / G Voll Runs Adv / G Voll under 37.5** - why: Model 64% vs market 50% for under 37.5 runs; form 41.5 runs/inn recency-weighted ODI (n_eff 11.3; last 5: 11, 131, 19, 23, 23), bats in 95% of games played; weather: rain chance up to 100%, high humidity 78%. Notes: 5 market source(s) for fair price; model 0.639 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 0.8 mm forecast during the match - shortened match or void props possible
 - **Sri Lanka W vs Australia W / 1st innings - Voll, Georgia total / Georgia Voll under 37.5** - why: Model 64% vs market 50% for under 37.5 runs; form 41.5 runs/inn recency-weighted ODI (n_eff 11.3; last 5: 11, 131, 19, 23, 23), bats in 95% of games played; weather: rain chance up to 100%, high humidity 78%. Notes: 5 market source(s) for fair price; model 0.639 vs market 0.499; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 0.8 mm forecast during the match - shortened match or void props possible
-- **Brisbane Heat vs Sydney Sixers / G9182 batter_fours / Nathan McSweeney under 2.5** - why: Model 69% vs market 56% for under 2.5 fours; form 2.5 fours/inn recency-weighted T20 (n_eff 21.7; last 5: 0, 3, 3, 0, 1), bats in 95% of games played; vs Sydney Sixers: 10 inns avg 2.8; context adj: team H2H context -7%; weather: high humidity 81%. Notes: 2 market source(s) for fair price; model 0.685 vs market 0.558; assumes bet void if player doesn't bat/bowl - check book rules
-- **Brisbane Heat vs Sydney Sixers / G9181 batter_sixes / Josh Philippe under 0.5** - why: Model 61% vs market 54% for under 0.5 sixes; form 0.6 sixes/inn recency-weighted T20 (n_eff 38.1; last 5: 0, 1, 0, 1, 0), bats in 91% of games played; vs Brisbane Heat: 16 inns avg 0.6; context adj: venue environment -3%; weather: high humidity 81%. Notes: 2 market source(s) for fair price; model 0.606 vs market 0.545; assumes bet void if player doesn't bat/bowl - check book rules
 - **Brisbane Heat vs Sydney Sixers / M13700 batter_runs / Nathan McSweeney under 22.5** - why: Model 65% vs market 53% for under 22.5 runs; form 25.0 runs/inn recency-weighted T20 (n_eff 21.7; last 5: 1, 30, 28, 13, 14), bats in 95% of games played; vs Sydney Sixers: 10 inns avg 30.8; context adj: team H2H context -6%; weather: high humidity 81%. Notes: 2 market source(s) for fair price; model 0.648 vs market 0.533; assumes bet void if player doesn't bat/bowl - check book rules
 - **Brisbane Heat vs Sydney Sixers / 1st innings - McSweeney, Nathan total / Nathan McSweeney under 21.5** - why: Model 63% vs market 50% for under 21.5 runs; form 25.0 runs/inn recency-weighted T20 (n_eff 21.7; last 5: 1, 30, 28, 13, 14), bats in 95% of games played; vs Sydney Sixers: 10 inns avg 30.8; context adj: team H2H context -6%; weather: high humidity 81%. Notes: 4 market source(s) for fair price; model 0.633 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **Brisbane Heat vs Sydney Sixers / G9182 batter_fours / Josh Philippe under 1.5** - why: Model 52% vs market 42% for under 1.5 fours; form 2.5 fours/inn recency-weighted T20 (n_eff 38.1; last 5: 1, 3, 2, 2, 3), bats in 91% of games played; vs Brisbane Heat: 16 inns avg 1.9; context adj: team H2H context -4%; weather: high humidity 81%. Notes: 2 market source(s) for fair price; model 0.524 vs market 0.422; assumes bet void if player doesn't bat/bowl - check book rules
 - **South Africa vs India / Sune Luus To Score 50 / Sune Luus 50+ yes** - why: Model 22% vs market 23% for 50+ runs; form 31.6 runs/inn recency-weighted ODI (n_eff 28.5; last 5: 1, 54, 67, 10, 19), bats in 92% of games played; at Boland Park, Paarl: 4 inns avg 16.0. Notes: 3 market source(s) for fair price; model 0.222 vs market 0.230; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **India vs Sri Lanka / To score 50 - Shubman Gill / Shubman Gill 50+ no** - why: Model 67% vs market 55% for 50+ runs; form 55.2 runs/inn recency-weighted ODI (n_eff 25.5; last 5: 2, 0, 37, 1, 223), bats in 95% of games played; at M.Chinnaswamy Stadium, Bangalore: 1 inns avg 51.0; vs Sri Lanka: 10 inns avg 40.4. Notes: 6 market source(s) for fair price; model 0.673 vs market 0.548; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **India vs Sri Lanka / Virat Kohli To Score 50 / Virat Kohli 50+ no** - why: Model 67% vs market 54% for 50+ runs; form 52.2 runs/inn recency-weighted ODI (n_eff 27.8; last 5: 136, 5, 0, 7, 74), bats in 96% of games played; at M.Chinnaswamy Stadium, Bangalore: 3 inns avg 53.7; vs Sri Lanka: 16 inns avg 58.2. Notes: 6 market source(s) for fair price; model 0.672 vs market 0.539; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
@@ -55,6 +51,6 @@ Matches starting in next 168h: **25**, markets priced: **441**, value bets: **17
 - **India vs Sri Lanka / G9182 batter_fours / Virat Kohli under 4.5** - why: Model 63% vs market 49% for under 4.5 fours; form 4.8 fours/inn recency-weighted ODI (n_eff 27.8; last 5: 14, 0, 0, 1, 13), bats in 96% of games played; at M.Chinnaswamy Stadium, Bangalore: 3 inns avg 5.3; vs Sri Lanka: 16 inns avg 6.2. Notes: 1 market source(s) for fair price; model 0.633 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 - **India vs Sri Lanka / G9182 batter_fours / Shubman Gill under 5.5** - why: Model 63% vs market 49% for under 5.5 fours; form 6.7 fours/inn recency-weighted ODI (n_eff 25.5; last 5: 0, 0, 5, 0, 26), bats in 95% of games played; at M.Chinnaswamy Stadium, Bangalore: 1 inns avg 3.0; vs Sri Lanka: 10 inns avg 5.4. Notes: 1 market source(s) for fair price; model 0.629 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 
-Unmatched team names (add to mappings/teams.csv): Melbourne Pirates (male), Melbourne Wolves (male), New South Wales Breakers (W) (female), Peshawar Blues (male), Sialkot Blues (male), South Australian (Women) (female), South Australian Scorpions (W) (female), Victorian Royals (male), Westside Falcons (male)
+Unmatched team names (add to mappings/teams.csv): Melbourne Wolves (male), New South Wales Breakers (W) (female), Peshawar Blues (male), Sialkot Blues (male), South Australian (Women) (female), South Australian Scorpions (W) (female), Westside Falcons (male)
 
-Runtime 212.5s. Snapshot: `odds_20261215T013051Z.jsonl.gz`
+Runtime 194.1s. Snapshot: `odds_20261215T023041Z.jsonl.gz`
