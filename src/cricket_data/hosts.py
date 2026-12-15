@@ -45,11 +45,12 @@ def rel(url: str | None) -> str | None:
 def state_at(state: dict | None, suffix: str):
     """Page state is keyed by endpoint URL; match by the trailing path so no host has to be written down.
 
-    The source appends a query string to some of those keys and has changed which ones over time
-    (`.../v3/getSC4?key=13W5`), so the query is dropped before the suffix is compared: a key that now
-    carries `?key=...` would otherwise stop matching and the page would read as having no card at all.
+    The source appends a query string or a pipe-params payload to some of those keys and has changed
+    which ones over time (`.../v3/getSC4?key=13W5`, `.../fixture/getFixture|{"type":"0",...}`), so both
+    are dropped before the suffix is compared: otherwise the schedule and live pages read as empty.
     """
     for k, v in (state or {}).items():
-        if k.split("?", 1)[0].endswith(suffix):
+        path = k.split("?", 1)[0].split("|", 1)[0]
+        if path.endswith(suffix):
             return v
     return None
