@@ -357,7 +357,7 @@ def test_low_stake_followup_does_not_make_an_extra_tip():
     assert _read_rows(tipster, ext_id="tg:c:3", text="Take 11.5 low", **kwargs) == []
 
 
-def test_boss_melbourne_whole_team_run_line_uses_exchange_convention():
+def test_boss_terse_whole_team_run_line_uses_exchange_convention():
     from value_bets.tips_poll import _read_rows
 
     def read(text, tipster="the_boss"):
@@ -373,10 +373,14 @@ def test_boss_melbourne_whole_team_run_line_uses_exchange_convention():
     )
     priced = read("Melbourne Renegades over 151 backed with 4 points @ 1.93")["pick"]
     assert (priced["team"], priced["line"], priced["odds"]) == ("Melbourne Renegades", 150.5, 1.93)
+    heat = read("Heat over 194 backed with 2 points")["pick"]
+    assert (heat["team"], heat["line"], heat["odds"]) == ("Heat", 193.5, 2.0)
     assert read("Melbourne over 151.5 backed with 4 points")["pick"]["line"] == 151.5
     assert read(original, "another_tipster")["pick"]["line"] == 151
     assert read("Melbourne lambi 151 over @ 1.93")["pick"]["line"] == 151
-    assert read("Other Club over 151 backed with 4 points")["pick"]["line"] == 151
+    assert read("Other Club over 151 backed with 4 points", "another_tipster")["pick"]["line"] == 151
+    other_boss = read("Other Club over 151 backed with 4 points")["pick"]
+    assert (other_boss["team"], other_boss["line"], other_boss["odds"]) == ("Other Club", 150.5, 2.0)
 
 
 def test_loss_removal_is_only_a_direct_reply_not_an_equal_close_or_new_pick():
@@ -544,16 +548,20 @@ def test_public_channel_with_an_empty_preview_page_and_no_session_reports_the_fa
     assert diagnostics["telegram:example"]["status"] == "no_posts_on_page"
 
 
-def test_boss_terse_melbourne_runline_retains_verified_rate_and_scope():
+def test_boss_terse_runline_retains_verified_rate_and_scope():
     from value_bets.tips_parse import parse_tip_text, tip_market_text
 
     cases = [
-        ("Melbourne over 147", "the_boss", 146.5, 2.0),
-        ("Melbourne Renegades over 147 @ 1.91", "the_boss", 146.5, 1.91),
-        ("Melbourne over 147 backed with 0.5 points", "the_boss", 146.5, 2.0),
-        ("Melbourne over 147.5", "the_boss", 147.5, 1.85),
-        ("Melbourne over 147", "another", 147.0, 1.85),
+        ("Melbourne over 147", "the_boss", "Melbourne", 146.5, 2.0),
+        ("Melbourne Renegades over 147 @ 1.91", "the_boss", "Melbourne Renegades", 146.5, 1.91),
+        ("Melbourne over 147 backed with 0.5 points", "the_boss", "Melbourne", 146.5, 2.0),
+        ("Heat over 194 backed with 2 points", "the_boss", "Heat", 193.5, 2.0),
+        ("Sydney over 177 backed with 5 points", "the_boss", "Sydney", 176.5, 2.0),
+        ("Srilanka women over 190 backed with 2 points", "the_boss", "Srilanka women", 189.5, 2.0),
+        ("Melbourne over 147.5", "the_boss", "Melbourne", 147.5, 1.85),
+        ("Melbourne over 147", "another", "Melbourne", 147.0, 1.85),
+        ("Heat over 194 backed with 2 points", "another", "Heat", 194.0, 1.85),
     ]
-    for text, key, line, odds in cases:
+    for text, key, team, line, odds in cases:
         pick = parse_tip_text(tip_market_text(text, key))
-        assert (pick["market"], pick["line"], pick["odds"]) == ("team_total_runs", line, odds)
+        assert (pick["market"], pick["team"], pick["line"], pick["odds"]) == ("team_total_runs", team, line, odds)

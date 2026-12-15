@@ -234,15 +234,20 @@ test("dedupeTips: of two copies, the one an exit replies to is kept, since it ca
 });
 
 
-test("Boss run-line shorthand keeps its fancy price without requiring a stake suffix", () => {
-  for (const [text, key, line, odds] of [
-    ["Melbourne over 147", "the_boss", 146.5, 2],
-    ["Melbourne Renegades over 147 @ 1.91", "the_boss", 146.5, 1.91],
-    ["Melbourne over 147.5", "the_boss", 147.5, 1.85],
-    ["Melbourne over 147", "another", 147, 1.85],
+test("Boss run-line shorthand keeps its fancy price for any team, not only Melbourne", () => {
+  for (const [text, key, team, line, odds, market] of [
+    ["Melbourne over 147", "the_boss", "Melbourne", 146.5, 2, "team_total_runs"],
+    ["Melbourne Renegades over 147 @ 1.91", "the_boss", "Melbourne Renegades", 146.5, 1.91, "team_total_runs"],
+    ["Heat over 194 backed with 2 points", "the_boss", "Heat", 193.5, 2, "team_total_runs"],
+    ["Sydney over 177 backed with 5 points", "the_boss", "Sydney", 176.5, 2, "team_total_runs"],
+    ["Srilanka women over 190 backed with 2 points", "the_boss", "Srilanka women", 189.5, 2, "team_total_runs"],
+    ["Melbourne over 147.5", "the_boss", "Melbourne", 147.5, 1.85, null], // decimal: no Boss rewrite
+    ["Melbourne over 147", "another", "Melbourne", 147, 1.85, null], // other tipsters unchanged
+    ["Heat over 194 backed with 2 points", "another", "Heat", 194, 1.85, null],
   ]) {
     const pick = parseTipText(tipMarketText(text, key));
-    assert.equal(pick.market, line === 146.5 ? "team_total_runs" : parseTipText(text).market);
+    if (market) assert.equal(pick.market, market);
+    assert.equal(pick.team, team);
     assert.equal(pick.line, line);
     assert.equal(pick.odds, odds);
   }

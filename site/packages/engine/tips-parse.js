@@ -232,11 +232,11 @@ function dayTotal(lines) {
   return null;
 }
 
-// Verified Boss shorthand; do not infer fancy odds for other tipsters or decimal totals.
+// THE BOSS whole-number team run lines ("{team} over N"); other tipsters / decimal totals stay as posted.
 export function tipMarketText(text, tipsterKey) {
   const raw = String(text || "");
   if (tipsterKey !== "the_boss") return raw;
-  return raw.replace(/^(Melbourne(?: Renegades)?)[ \t]+over[ \t]+([1-9]\d{2})([ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)/gim,
+  return raw.replace(/^([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+over[ \t]+([1-9]\d{2})([ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)/gim,
     (_, team, line, stake) => team + " lambi " + line + " Yes" + (stake || ""));
 }
 
