@@ -6,7 +6,7 @@ import { matchInningsCharts, matchIndexForFixture } from "@cricket/engine/inning
 import { Text } from "@/ui/text";
 import { EmptyState } from "@/ui/empty-state";
 import { ChoiceChip, ChoiceRow } from "@/ui/chips";
-import { color, space, type as typo, font } from "@/ui/tokens";
+import { color, space, t } from "@/ui/tokens";
 import { useStore } from "@/lib/use-store";
 
 type InnChart = ReturnType<typeof matchInningsCharts>[number];
@@ -97,10 +97,10 @@ export function FixtureInningsCharts({ fx }: { fx: any }) {
 
 const styles = StyleSheet.create({
   wrap: { gap: space.snug, paddingTop: space.tight },
-  label: { ...typo.footnote, fontFamily: font.medium, color: color["muted-foreground"], textTransform: "uppercase", letterSpacing: 0.4, paddingHorizontal: space.gutter },
+  label: { ...t.footnoteLabel, color: color["muted-foreground"], textTransform: "uppercase", letterSpacing: 0.4, paddingHorizontal: space.gutter },
   manWrap: { gap: space.snug },
   manRow: { flexDirection: "row", alignItems: "flex-end", height: 112, gap: 1, paddingHorizontal: space.gutter },
   manBar: { flex: 1, minWidth: 0, backgroundColor: color.primary, borderTopLeftRadius: 2, borderTopRightRadius: 2, opacity: 0.85 },
   capRow: { flexDirection: "row", justifyContent: "space-between", paddingHorizontal: space.gutter },
-  cap: { ...typo.caption, fontFamily: font.medium, color: color["muted-foreground"], fontVariant: ["tabular-nums"] },
+  cap: { ...t.captionLabel, color: color["muted-foreground"], fontVariant: ["tabular-nums"] },
 });

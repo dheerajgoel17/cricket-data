@@ -237,6 +237,7 @@
       "mobile/src/ui/info-button.tsx",
       "mobile/src/ui/odd-even.tsx",
       "mobile/src/ui/toss.tsx",
+      "mobile/src/ui/innings-charts.tsx",
       "mobile/src/ui/grid-table.tsx",
       "mobile/src/ui/live-board.tsx",
       "mobile/src/ui/match-fancy.tsx",
@@ -924,6 +925,19 @@
     ],
     "dependencies": [
       "mobile/src/ui/press.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/innings-charts.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "FixtureInningsCharts"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/empty-state.tsx",
+      "mobile/src/ui/chips.tsx"
     ]
   },
   {
@@ -2216,6 +2230,21 @@
     ]
   },
   {
+    "path": "site/src/components/app/innings-charts.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "FixtureInningsCharts",
+      "InningsChartsPanel",
+      "ManhattanBars",
+      "WormPlot"
+    ],
+    "dependencies": [
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/pill-group.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/line-ladder.tsx",
     "platform": "web",
     "route": false,
@@ -3386,6 +3415,7 @@
       "site/src/components/app/status-label.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/innings-charts.tsx",
       "site/src/components/ui/switch.tsx",
       "site/src/components/ui/tabs.tsx",
       "site/src/components/app/page.tsx",
@@ -3430,6 +3460,7 @@
       "site/src/components/app/match-scoreboard.tsx",
       "site/src/components/app/live-board.tsx",
       "site/src/components/app/market-panel.tsx",
+      "site/src/components/app/innings-charts.tsx",
       "site/src/components/app/match-preview.tsx",
       "site/src/components/app/fixture-ground.tsx",
       "site/src/components/app/animated-height.tsx",
