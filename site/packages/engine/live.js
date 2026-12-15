@@ -42,12 +42,9 @@ export function closeOverdue(card) {
   return { ...card, status: "final", session: "", summary: isResultLine(card.summary) ? card.summary : "" };
 }
 
-/**
- * A match only the books and our schedule file name (the source's lists do not) is shown once its own page has been read (this round, or a read a few minutes old):
- * a book's list never makes a match live. It used to stay "live" with no read at all, so a finished final the books still priced came back in play after every restart.
- */
-export function keepGapRow(_m, parsed) {
-  return !!parsed;
+/** An unlisted match is kept when its own page was read, or while it is still being played so a failed page does not hide a Test. */
+export function keepGapRow(m, parsed) {
+  return !!(parsed || m?.status === "live");
 }
 
 /** Short badge the source puts on a card: Stumps, Lunch, Rain delay — not the Live pulse. */
