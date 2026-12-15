@@ -238,9 +238,10 @@ jobs:
           npx --yes wrangler@4.166.0 deploy --name "$worker" --config cloudflare/wrangler.jsonc --secrets-file "$file"
       # The match-state writer (state/worker.js) bundles the same engine files as the site, so a fix to the live feed or the phase rules reaches the table only when it
       # is deployed too. It used to be deployed by hand and fell behind the site. Its secrets live in Cloudflare and a deploy keeps them; it binds the site's
-      # Snapshots object, so it goes after the site.
+      # Snapshots object, so it goes after the site. Only when its code may have changed (a push to main touching site/** or state/**, or a run by hand): the hourly
+      # data run left the writer's code as it was but restarted it, so its held page reads were lost every hour and rows came back from the schedule file alone.
       - name: Deploy the match-state writer
-        if: github.ref_name == 'main' && github.event_name != 'pull_request'
+        if: github.ref_name == 'main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         working-directory: state
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
