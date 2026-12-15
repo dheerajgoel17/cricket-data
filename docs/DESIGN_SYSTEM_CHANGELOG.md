@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — Matchup splits (pace/spin · LHB/RHB)
+- **Path:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`, `site/packages/engine/matchups.js`, `site/src/lib/heat.ts` (`relativeHeat` / `heatGridRows`)
+- **Change:** Player-page Matchups section: compact heat table (rateClass cells) for batter vs pace/spin and bowler vs LHB/RHB from shard companions `mw` / `bw`. Coverage note: style/hand from player profiles, not ball-tracking. Design-host demo stage. HeatGrid from the phase-heat branch was not on main — shipped a self-contained heat table instead of forking that component.
+- **Callers:** web + app Player pages; DesignSystem data stage
+- **PR:** (matchup-splits branch)
+
 ### 2026-12-15 — Umpire summary strip
 - **Path:** `site/src/pages/Umpire.tsx`, `site/src/pages/Simple.tsx` (`UmpiresPage`), `mobile/src/app/umpire/[id].tsx`, DesignSystem "Umpire summary strip", `packages/engine/umpires.js`
 - **Change:** New `/umpires` directory and `/umpire/:id` detail (format filter, StatTiles for LBW share / wides / noballs / matches, DRS table). Catalogue stage shows the summary strip plus the honest empty when a format has no reviews. App twin uses the same Metric + EmptyState jobs.
