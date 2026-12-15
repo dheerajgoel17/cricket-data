@@ -14,7 +14,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from . import tips_auction, tips_parse, tips_read, tips_seal, tips_tg_private, tips_tg_public, tips_x
+from . import (
+    tips_auction,
+    tips_parse,
+    tips_posts,
+    tips_read,
+    tips_seal,
+    tips_tg_private,
+    tips_tg_public,
+    tips_x,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "config" / "tipsters.json"
@@ -670,8 +679,24 @@ def collect(
     telegram_only: bool = False,
     audit_posts: list[tuple[str, str, bool, str]] | None = None,
     evidence: list[dict[str, Any]] | None = None,
+    post_log: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """``post_log``, when given, receives the post archive rows and edit or delete events (tips_posts) for `run` to write."""
     tips: list[dict[str, Any]] = []
+    book = tips_posts.load_book() if post_log is not None else None
+    if post_log is not None:
+        post_log.setdefault("rows", [])
+        post_log.setdefault("events", [])
+
+    def archive(seen: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Record the page; return the edited posts whose edit came within a minute, to be read again as edited."""
+        if book is None or post_log is None:
+            return []
+        rows, events = tips_posts.observe(book, seen)
+        post_log["rows"].extend(rows)
+        post_log["events"].extend(events)
+        return [e["post"] for e in events if e["kind"] == "edited" and e["rule"] == "use_edit"]
+
     diagnostics = diagnostics if diagnostics is not None else {}
     # Backfill from ``since`` ignores saved cursors so November history is pulled once.
     tg_state = {} if since else dict(state.get("tg") or {})
@@ -691,6 +716,7 @@ def collect(
 
     public = [t for t in tipsters if (t.get("tg_kind") or "public") == "public" and t.get("tg_channel")]
     private = [t for t in tipsters if t.get("tg_kind") == "private" and t.get("tg_channel")]
+    by_session: list[dict[str, Any]] = []  # public channels whose preview page came back empty
 
     def audit_context(post: dict, captions: dict[str, str], previous: list[str], body: str) -> str:
         if not body.strip():
@@ -705,11 +731,27 @@ def collect(
         chan = str(t["tg_channel"]).lstrip("@")
         after = int(tg_state.get(chan) or 0)
         read: dict[str, str] = {}
-        posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since, include_media_only=audit_posts is not None, diagnostics=read)
+        page: list[dict[str, Any]] = []
+        posts = tips_tg_public.fetch_public_channel(chan, after_id=after, since=since, include_media_only=audit_posts is not None, diagnostics=read,
+                                                    observed=page if book is not None else None)
         if until:
             posts = [post for post in posts if (stamp := tips_tg_public._parse_dt(post.get("posted_at", ""))) and stamp < until]
+        if page:
+            for seen in page:
+                seen["tipster_key"] = t["tipster_key"]
+            have = {str(post["id"]) for post in posts}
+            for edited in archive(page):  # edited within a minute: the edited words are the pick, under the same id
+                if str(edited["id"]) not in have:
+                    posts.append({"id": str(edited["id"]), "text": edited.get("text") or "", "posted_at": edited.get("posted_at") or "",
+                                  "reply_to": edited.get("reply_to"), "url": ""})
         prior: list[str] = []
         captions = {str(post["id"]): post.get("preview_text") or post.get("text") or "" for post in posts}
+        if read.get("status") == "no_posts_on_page" and tips_tg_private.session_ready():
+            # The channel's preview page shows nothing (it can be switched off or blocked), but the channel is still public:
+            # read it through the signed-in Telegram session below instead, with the same ids and cursor.
+            print(f"TG preview empty for {t['tipster_key']}: reading it through the Telegram session")
+            by_session.append({**t, "tg_kind": "private"})
+            continue
         stats = diagnostics[f"telegram:{t['tipster_key']}"] = {"status": read.get("status", "ok"), "posts": len(posts)}
         _say_tg_read(t["tipster_key"], stats["status"])
         handle = str(t.get("x_handle") or "").lstrip("@")
@@ -782,10 +824,22 @@ def collect(
                 tips.extend(rows)
             tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
 
+    private += by_session
     if private:
         private_status: dict[str, str] = {}
         try:
-            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, until=until, diagnostics=private_status, avatars=avatars, audit=audit_posts is not None or evidence is not None, media=evidence is not None)
+            priv_page: list[dict[str, Any]] = []
+            priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, until=until, diagnostics=private_status, avatars=avatars,
+                                                                audit=audit_posts is not None or evidence is not None, media=evidence is not None,
+                                                                observed=priv_page if book is not None else None)
+            have = {(str(p.get("channel")), int(p["id"])) for p in priv_posts}
+            for edited in archive(priv_page):  # edited within a minute: the edited words are the pick, under the same id
+                if (str(edited["channel"]), int(edited["id"])) not in have:
+                    owner = next((t for t in private if t["tipster_key"] == edited.get("tipster_key")), {})
+                    priv_posts.append({"tipster_key": edited.get("tipster_key"), "tipster_name": owner.get("name") or edited.get("tipster_key"),
+                                       "channel": edited["channel"], "id": int(edited["id"]), "reply_to": edited.get("reply_to"),
+                                       "text": edited.get("text") or "", "has_photo": bool(edited.get("has_photo")),
+                                       "posted_at": edited.get("posted_at") or "", "url": ""})
         except Exception as exc:
             priv_posts = []
             private_status["session"] = type(exc).__name__
@@ -972,8 +1026,9 @@ def run(
         if smoke != ["fancy", "commentary"]:
             return {"ok": False, "audit_error": "synthetic_classification_failed", "synthetic_labels": smoke}
         print(json.dumps({"workers_ai_authenticated": True, "synthetic_labels": smoke}), flush=True)
+    post_log: dict[str, Any] | None = None if (dry_run or since or until or evidence is not None) else {}
     tips, new_state = collect(tipsters, state, since=since, until=until, diagnostics=sources, avatars=not dry_run,
-                              telegram_only=telegram_only, audit_posts=posts, evidence=evidence)
+                              telegram_only=telegram_only, audit_posts=posts, evidence=evidence, post_log=post_log)
     if not (dry_run or telegram_only or since or until):  # the full poll, every five minutes, reads every source
         send_beat(sources)
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
@@ -1013,9 +1068,26 @@ def run(
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError) as e:
             result["ingest_error"] = str(e)[:200]
             return result
+    if post_log:
+        result["posts"] = _record_posts(post_log)
     save_state(state_path, new_state)
     result["ok"] = True
     return result
+
+
+def _record_posts(post_log: dict[str, Any]) -> dict[str, Any]:
+    """Write the post archive and apply the delete rule: void a post's tips when it was gone within a minute."""
+    events = post_log.get("events") or []
+    out: dict[str, Any] = tips_posts.write(post_log.get("rows") or [])
+    void = [e["id"] for e in events if e["kind"] == "deleted" and e["rule"] == "void"]
+    out["voided"] = tips_posts.void_deleted(void)
+    for e in events:
+        if e["rule"] == "review":
+            what = "deleted" if e["kind"] == "deleted" else "edited after a minute before it was first read"
+            print(f"::warning::tip post {e['id']} was {what}: check by hand whether its tip stands")
+    out["edited"] = sum(e["kind"] == "edited" for e in events)
+    out["deleted"] = sum(e["kind"] == "deleted" for e in events)
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

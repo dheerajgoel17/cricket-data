@@ -23,6 +23,7 @@ class _PreviewParser(HTMLParser):
         self.avatar = ""
         self._in_photo = False
         self._preview = False
+        self._meta = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         d = {k: v or "" for k, v in attrs}
@@ -59,12 +60,16 @@ class _PreviewParser(HTMLParser):
             parts = path.rsplit("/", 2)
             if len(parts) == 3 and parts[1].casefold() == self._cur["channel"].casefold() and parts[2].isdigit():
                 self._cur["reply_to"] = parts[2]
+        if tag == "span" and (self._meta or "tgme_widget_message_meta" in cls.split()):
+            self._meta += 1  # depth inside the post's meta line (views, "edited", time)
         if tag == "time" and d.get("datetime"):
             self._cur["posted_at"] = d["datetime"]
         if tag == "br" and self._capture:
             self._buf.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "span" and self._meta:
+            self._meta -= 1
         if tag == "a":
             self._preview = False
         if tag == "div" and self._capture and self._cur is not None:
@@ -73,6 +78,8 @@ class _PreviewParser(HTMLParser):
             self._buf = []
 
     def handle_data(self, data: str) -> None:
+        if self._meta and self._cur is not None and data.strip().casefold() == "edited":
+            self._cur["edited"] = True  # the page marks an edited post, without the edit's time
         if self._capture:
             self._buf.append(data)
 
@@ -102,8 +109,9 @@ def fetch_public_channel(
     max_pages: int = 40,
     include_media_only: bool = False,
     diagnostics: dict[str, str] | None = None,
+    observed: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Posts newer than ``after_id``. With ``since``, pages backwards until that date.
+    """Posts newer than ``after_id`` (``observed`` collects every post on the pages read, old ones too: tips_posts). With ``since``, pages backwards until that date.
     ``diagnostics["status"]`` says whether the channel was read: an empty list alone does not tell a failed read from no new posts."""
     read = diagnostics if diagnostics is not None else {}
     read["status"] = "ok"
@@ -144,6 +152,10 @@ def fetch_public_channel(
             except (TypeError, ValueError):
                 continue
             page_ids.append(mid)
+            if observed is not None and mid not in seen:
+                observed.append({"channel": user, "id": mid, "posted_at": post.get("posted_at") or "", "text": post.get("text") or "",
+                                 "photo_url": (post.get("photo_url") or "") if mid > after_id else "", "edited": bool(post.get("edited")),
+                                 "reply_to": post.get("reply_to")})
             if mid in seen or mid <= after_id or (not include_media_only and not post.get("text")):
                 continue
             dt = _parse_dt(str(post.get("posted_at") or ""))

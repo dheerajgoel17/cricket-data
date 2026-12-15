@@ -68,6 +68,7 @@ async def _fetch_async(
     avatars: bool = True,
     audit: bool = False,
     media: bool = False,
+    observed: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     try:
         from telethon import TelegramClient, utils  # type: ignore
@@ -135,9 +136,14 @@ async def _fetch_async(
                         break
                     if until and (not date or date >= until):
                         continue
+                    photo = bool(getattr(msg, "photo", None))
+                    if observed is not None:  # every post on the page, old ones too: edits and deletions are found by comparing pages
+                        observed.append({"channel": key, "tipster_key": tipster_key, "id": mid, "posted_at": date.isoformat() if date else "",
+                                         "text": caption, "reply_to": getattr(msg, "reply_to_msg_id", None), "has_photo": photo,
+                                         "edited_at": edited.isoformat() if (edited := _as_utc(getattr(msg, "edit_date", None))) else None,
+                                         "_msg": msg if photo and mid > after else None})
                     if mid <= after:
                         continue
-                    photo = bool(getattr(msg, "photo", None))
                     pick = tips_parse.parse_tip_text(caption)
                     caption_is_pick = (pick and pick.get("intent") == "tip") or tips_parse.is_position_update(caption)
                     needs_context = pick and pick.get("market") == "runline"
@@ -187,6 +193,14 @@ async def _fetch_async(
                     if avatar:
                         row["avatar"] = avatar
                     out.append(row)
+                if observed is not None:
+                    for seen in observed:
+                        msg = seen.pop("_msg", None)
+                        if msg is not None and not seen.get("image"):
+                            try:  # the full image, kept privately with the post
+                                seen["image"] = await client.download_media(msg, file=bytes) or b""
+                            except Exception:
+                                seen["image"] = b""
                 if reached_since:
                     break
                 # Incremental poll: stop once we hit messages we already have.
@@ -212,13 +226,14 @@ def fetch_private_channels(
     avatars: bool = True,
     audit: bool = False,
     media: bool = False,
+    observed: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """No-op when Telethon or session secrets are missing."""
+    """No-op when Telethon or session secrets are missing. ``observed`` collects every post on the pages read (tips_posts)."""
     if not session_ready() or not channels:
         if diagnostics is not None and channels:
             diagnostics["session"] = "missing_configuration"
         return []
-    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, until=until, diagnostics=diagnostics, avatars=avatars, audit=audit, media=media))
+    return asyncio.run(_fetch_async(channels, cursors or {}, since=since, until=until, diagnostics=diagnostics, avatars=avatars, audit=audit, media=media, observed=observed))
 
 
 

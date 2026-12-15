@@ -503,3 +503,42 @@ def test_an_unreplied_green_out_closes_the_only_recent_match_trade(monkeypatch):
     assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == ""  # another channel
     seen["rows"] = []
     assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == ""
+
+
+def test_public_channel_with_an_empty_preview_page_is_read_through_the_session(monkeypatch):
+    from value_bets import tips_poll, tips_tg_private, tips_tg_public
+
+    def empty(channel, *, diagnostics, **kwargs):
+        diagnostics["status"] = "no_posts_on_page"
+        return []
+
+    asked = []
+
+    def session(channels, cursors, **kwargs):
+        asked.append([c["tg_channel"] for c in channels])
+        return [{"tipster_key": "example", "tipster_name": "Example", "channel": "example", "id": 7, "reply_to": None,
+                 "text": "India 20 over runs 180 yes", "has_photo": False, "posted_at": "2026-12-14T10:00:00+00:00", "url": ""}]
+
+    monkeypatch.setattr(tips_tg_public, "fetch_public_channel", empty)
+    monkeypatch.setattr(tips_tg_private, "session_ready", lambda: True)
+    monkeypatch.setattr(tips_tg_private, "fetch_private_channels", session)
+    channel = {"tipster_key": "example", "tg_channel": "example", "tg_kind": "public"}
+    rows, state = tips_poll.collect([channel], {}, avatars=False, telegram_only=True)
+    assert asked == [["example"]]
+    assert [r["id"] for r in rows] == ["tg:example:7"]  # the same id the preview page would have given
+    assert state["tg"]["example"] == 7
+
+
+def test_public_channel_with_an_empty_preview_page_and_no_session_reports_the_failed_read(monkeypatch):
+    from value_bets import tips_poll, tips_tg_private, tips_tg_public
+
+    def empty(channel, *, diagnostics, **kwargs):
+        diagnostics["status"] = "no_posts_on_page"
+        return []
+
+    monkeypatch.setattr(tips_tg_public, "fetch_public_channel", empty)
+    monkeypatch.setattr(tips_tg_private, "session_ready", lambda: False)
+    diagnostics: dict = {}
+    rows, _ = tips_poll.collect([{"tipster_key": "example", "tg_channel": "example"}], {}, avatars=False, telegram_only=True, diagnostics=diagnostics)
+    assert rows == []
+    assert diagnostics["telegram:example"]["status"] == "no_posts_on_page"
