@@ -48,6 +48,22 @@ test("normalize ingest with parse", () => {
   assert.equal(tip.units, 1);
 });
 
+test("normalize ingest keeps reviewed trade-leg metadata and the parent link", () => {
+  const { tip, error } = normalizeIngestTip({
+    id: "tg:match_adda_plays:11:leg-1",
+    source: "telegram",
+    tipster_key: "match_adda_plays",
+    posted_at: "2026-12-01T05:20:00Z",
+    text: "",
+    parent_id: "tg:match_adda_plays:11",
+    trade_leg: { type: "loss_cut", evidence: ["caption", "screenshot", "caption"] },
+  }, { kind: "fancy", intent: "tip", market: "match_winner", team: "Example B", side: "over", line: 0.5, odds: 1.85, units: 0.5 });
+  assert.equal(error, undefined);
+  assert.equal(tip.parent_id, "tg:match_adda_plays:11");
+  assert.deepEqual(tip.trade_leg, { type: "loss_cut", evidence: ["caption", "screenshot"] });
+  assert.equal(tip.status, "open");
+});
+
 test("normalize unparseable", () => {
   const { tip } = normalizeIngestTip({
     id: "tg:c:2",

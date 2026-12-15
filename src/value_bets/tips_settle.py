@@ -110,6 +110,15 @@ def tip_pnl_u(status: str, odds, *, action: str = "back", units: float = 1.0) ->
     return 0.0
 
 
+def is_structured_tip(tip: dict[str, Any]) -> bool:
+    """A reviewed private backfill has no public transcript, but its pick is still a tip."""
+    return classify_tip_intent(tip.get("text") or "", tip) == "tip" or (
+        tip.get("tipster_key") == "match_adda_plays" and tip.get("source") == "telegram"
+        and tip.get("text") == "" and tip.get("kind") in ("prop", "fancy")
+        and tip.get("side") in ("over", "under") and tip.get("line") is not None
+    )
+
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ARCHIVE = ROOT / "value_bets" / "archive"
 UA = "cricket-props-hub-tips-settle/0.1"
@@ -1071,7 +1080,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         return None  # non-match results have a separate evidence-only path
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
-    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
+    if not is_structured_tip(tip):
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
@@ -1472,7 +1481,7 @@ def settle_live(tip: dict, live: list[dict], index: list[dict]) -> dict[str, Any
     total waits for the match to qualify (a shortened match voids it). Whole-number lines need the count to go above the line, never level with it."""
     if tip.get("kind") not in ("prop", "fancy") or tip.get("side") not in ("over", "under") or tip.get("line") is None:
         return None
-    if classify_tip_intent(tip.get("text") or "", tip) != "tip":
+    if not is_structured_tip(tip):
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
@@ -1517,7 +1526,7 @@ def settle_completed_test_innings(tip: dict, body: dict) -> dict[str, Any] | Non
     """Settle an all-out team Test innings from the normal live scorecard, not the match result."""
     if (tip.get("kind") != "fancy" or tip.get("market") != "team_total_runs"
             or tip.get("side") not in ("over", "under") or tip.get("line") is None
-            or not tip.get("team") or classify_tip_intent(tip.get("text") or "", tip) != "tip"):
+            or not tip.get("team") or not is_structured_tip(tip)):
         return None
     a, b = (tip.get("match_a"), tip.get("match_b"))
     if not (a and b):
@@ -1772,7 +1781,7 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     graded |= dupes
     junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy")
             and not tips_auction.is_auction_tip(t)
-            and classify_tip_intent(t.get("text") or "", t) != "tip"]  # a menu screenshot or a recap saved as a pick by an older reader: never gradable
+            and not is_structured_tip(t)]  # a menu screenshot or a recap saved as a pick by an older reader: never gradable
     if junk and not dry_run:
         for tip_id in junk:
             patch_tip(base, key, tip_id, {"status": "unparseable"})
