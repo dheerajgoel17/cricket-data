@@ -378,12 +378,14 @@ def cmd_backfill(a: argparse.Namespace) -> int:
 
 
 def _carry_days(row: dict) -> int:
-    """How long a started match the page no longer lists is carried: 3 days for limited overs, 6 for a Test / FC. A series that says its length (4-Day) is carried one day
-    past that: a four-day game with no result line was still marked live on its sixth day."""
+    """How long a started match the page no longer lists is carried: 3 days for limited overs, 6 for a Test (a reserve day), 5 for a first-class game (five
+    days covers even a five-day final). A series that says its length (4-Day) is carried one day past that: a four-day game with no result line was still
+    marked live on its sixth day."""
     if row.get("format") not in ("Test", "FC"):
         return 3
+    longest = 6 if row.get("format") == "Test" else 5
     said = re.search(r"\b([345])[- ]day\b", row.get("series") or "", re.I)
-    return min(6, int(said.group(1)) + 1) if said else 6
+    return min(longest, int(said.group(1)) + 1) if said else longest
 
 
 def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = None) -> list[dict]:

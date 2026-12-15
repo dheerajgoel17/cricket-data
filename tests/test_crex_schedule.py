@@ -187,4 +187,12 @@ def test_a_game_whose_series_says_its_length_is_not_carried_past_it(tmp_path):
     on_day_five = {r["match_id"] for r in _merge_fixtures(fresh, path, datetime(2026, 12, 13, 12, 0))}
     on_day_six = {r["match_id"] for r in _merge_fixtures(fresh, path, datetime(2026, 12, 14, 12, 0))}
     assert {"four", "open"} <= on_day_five
-    assert "four" not in on_day_six and "open" in on_day_six
+    assert "four" not in on_day_six and "open" not in on_day_six  # a first-class game is over five days after its start, its length said or not
+
+
+def test_a_finished_copy_with_a_result_wins_over_a_stale_live_copy():
+    live = cs.parse_schedule(page([item(status=1, formats="FC", team1="South Africa A", team2="England A", link="/cricket-live-score/x-128O")]))[0]
+    done = {**live, "status": "Completed", "result": "Match drawn"}
+    for groups in ([live], [done]), ([done], [live]):
+        merged = cs.merge_rows(*groups)
+        assert (merged[0]["status"], merged[0]["result"]) == ("Completed", "Match drawn")
