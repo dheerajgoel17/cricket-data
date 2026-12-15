@@ -2,6 +2,7 @@
 // working the phase out again from sources of different ages. Pure helpers only (no I/O): the writer is scripts/state-sync.mjs, the reader api/state.js.
 import { teamKey } from "./lines.js";
 import { matchPhase } from "./next-match.js";
+import { FC_SCHEDULE_KEEP_MS, maxPlayMs } from "./live.js";
 
 export const PHASES = ["upcoming", "live", "final"];
 
@@ -19,12 +20,25 @@ export function stateRow(m) {
 }
 
 /**
- * The phase of a row the feed no longer lists: a match that was on stays in play for the keep window (24 h, 6 days for a Test) and is then over; one that never
- * started is still to come. A row already final stays final.
+ * The phase of a row the feed no longer lists: a match that was on stays in play for the keep window (6 days for a Test or first-class game) and is then over; one that never
+ * started is still to come. A row already final stays final. A limited-overs match is over once its longest length has passed (6 h for a T20, 10 h for a one-day game), not
+ * after 24 hours: the feed dropping a T20 three hours in kept it "in play" for the rest of the day. `listed` is the feed's rows of this run: the same two sides on the same
+ * start day under another format label (Test one run, FC the next) are the same match, so this row takes that row's phase instead of staying open for six days beside it.
  */
-export function settlePhase(row, now = Date.now()) {
+export function settlePhase(row, now = Date.now(), listed = []) {
   if (row.phase === "final") return "final";
+  const same = sameMatchRow(row, listed);
+  if (same) return same.phase;
+  const start = Date.parse(row.start_utc);
+  const longest = /^FC$/i.test(String(row.fmt || "")) ? FC_SCHEDULE_KEEP_MS : maxPlayMs(row.fmt); // a first-class game is over after five days, a Test keeps its six
+  if (row.phase === "live" && Number.isFinite(start) && now - start >= longest) return "final";
   return matchPhase(row.start_utc, now, undefined, row.fmt);
+}
+
+/** The listed row that is the same match as `row` under another format label: same two sides (the key's first part) and the same start day. */
+export function sameMatchRow(row, listed = []) {
+  const head = (k) => String(k || "").split("|").slice(0, 2).join("|"), day = (k) => String(k || "").split("|")[3];
+  return listed.find((r) => r.match_key !== row.match_key && head(r.match_key) === head(row.match_key) && day(r.match_key) === day(row.match_key)) || null;
 }
 
 /** A row as the reader gives it to the browser: the same shape as one `matches[]` entry of /api/live (so `liveForFixture` finds it), with the phase as `status`. */

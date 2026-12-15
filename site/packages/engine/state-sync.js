@@ -16,7 +16,7 @@ export async function syncState({ matches, base, key, token, now = Date.now(), f
   const phases = [];
   for (const r of open) {
     if (seen.has(r.match_key)) continue;
-    const phase = settlePhase(r, now);
+    const phase = settlePhase(r, now, rows);
     if (phase !== r.phase) phases.push({ match_key: r.match_key, phase });
   }
   const res = await fetchImpl(`${base}/rest/v1/rpc/apply_match_state`, { method: "POST", headers, body: JSON.stringify({ token, upserts: rows, phases }) });
