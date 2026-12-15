@@ -31,6 +31,28 @@ test("settlePhase: in play inside the keep window, over after it, to come before
   assert.equal(settlePhase(row({ fmt: "Test" }), start + 7 * 24 * 3600e3), "final");
 });
 
+test("settlePhase: a limited-overs match the feed dropped is over once its longest length has passed, not after a day", () => {
+  const start = Date.parse("2026-10-31T09:00:00Z");
+  const row = (o) => ({ phase: "live", start_utc: "2026-10-31T09:00:00Z", fmt: "T20", ...o });
+  assert.equal(settlePhase(row(), start + 5 * 3600e3), "live");
+  assert.equal(settlePhase(row(), start + 6 * 3600e3 + 1), "final"); // was "live" until 24 hours
+  assert.equal(settlePhase(row({ fmt: "ODI" }), start + 9 * 3600e3), "live");
+  assert.equal(settlePhase(row({ fmt: "ODI" }), start + 11 * 3600e3), "final");
+  assert.equal(settlePhase(row({ fmt: "FC" }), start + 2 * 24 * 3600e3), "live"); // a first-class game keeps its six days
+});
+
+test("settlePhase: the same match listed under another format label takes that row's phase, not six more days in play", () => {
+  const start = Date.parse("2026-12-14T21:30:00Z");
+  const old = { match_key: "northernbrave|otago|Test|2026-12-14", phase: "live", start_utc: "2026-12-14T21:30:00Z", fmt: "Test" };
+  const now = stateRow({ teams: [{ name: "Otago" }, { name: "Northern Brave" }], start: "2026-12-14T21:30:00Z", fmt: "FC", status: "final" });
+  assert.equal(now.match_key, "northernbrave|otago|FC|2026-12-14");
+  assert.equal(settlePhase(old, start + 3 * 24 * 3600e3), "live"); // alone, a Test row stays on
+  assert.equal(settlePhase(old, start + 3 * 24 * 3600e3, [now]), "final");
+  assert.equal(settlePhase(old, start + 3600e3, [{ ...now, phase: "live" }]), "live");
+  const other = stateRow({ teams: [{ name: "Otago" }, { name: "Northern Brave" }], start: "2026-12-20T21:30:00Z", fmt: "FC", status: "final" });
+  assert.equal(settlePhase(old, start + 3600e3, [other]), "live"); // another day is another match
+});
+
 test("a row read back is found by the same lookup the live feed uses, with the phase as its status", () => {
   const doc = { matches: [toLiveShape({ a: "India", b: "Australia", fmt: "T20", start_utc: "2026-10-31T09:00:00.000Z", phase: "final", scores: [{ name: "Australia", display: "152/6" }], session: "", summary: "India won", series: "", venue: "" })] };
   const hit = liveForFixture(doc, { a: "Australia", b: "India", start: "2026-10-31T09:30:00Z", fmt: "T20" });
