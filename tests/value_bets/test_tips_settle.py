@@ -790,3 +790,13 @@ def test_short_country_code_in_any_case_names_the_match_and_a_washout_voids():
            "match_key": "Ban vs Africa", "match_a": "Ban", "match_b": "Africa", "team": "Bangladesh", "market": "team_total_sixes", "inn": 0}
     got = settle_one(tip, [], [washed], scorecard=lambda m: _scorecard(m, [], None))
     assert (got["status"], got["pnl_u"], got["match_a"], got["match_b"]) == ("void", 0.0, "South Africa", "Bangladesh")
+
+
+def test_a_side_saved_by_its_first_word_is_read_as_the_team_the_bet_names():
+    """Dec 14: Rocking's "Mi emirates sixes under 9.5" was saved as "Mi vs Dubai capitals"; Mi is also Mumbai Indians, so the match was never found."""
+    m = {"date": DAY, "team_a": "MI Emirates", "team_b": "Dubai Capitals", "result": "win", "winner": "Dubai Capitals", "gender": "male"}
+    tip = {**TIP, "kind": "fancy", "market": "team_total_sixes", "team": "Mi emirates", "side": "under", "line": 9.5, "match_a": "Mi", "match_b": "Dubai capitals",
+           "text": "Mi emirates sixes under 9.5"}
+    score = card(innings("MI Emirates", 150, f4=12, f6=4), innings("Dubai Capitals", 151, f4=10, f6=7))
+    got = settle_one(tip, [], [m], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"], got["match_key"]) == (4, "won", "MI Emirates vs Dubai Capitals")

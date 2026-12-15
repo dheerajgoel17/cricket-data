@@ -164,7 +164,27 @@ export function cashoutOdds(text) {
   if (price && !/^\s*(?:(?:or|to)\b|[-–/])/i.test(quote.slice(price[0].length))) {
     return extractOdds(`@ ${price[1]}`) ?? null;
   }
+  // Only the exit's own line can name the side: a quoted pick under it ("NZ Backed @ 2.15") is not the exit price.
+  const own = raw.slice(m.index + m[0].length).split("\n", 1)[0].replace(/^[ \t]*(?:now\s+)?(?:at\s*|@\s*|odds\s+)?/i, "");
+  const named = NAMED_EXIT.exec(own);
+  if (named && !/^\s*(?:(?:or|to)\b|[-–/])/i.test(own.slice(named[0].length))) {
+    return extractOdds(`@ ${named.groups.odds}`) ?? null;
+  }
   return /^(?:[a-z]+|\d+)\s+point\s+/i.test(quote) ? parseOddsWords(quote) : null;
+}
+
+// "Green out Stars 1.12": the side named before its price, on the exit's own line.
+const NAMED_EXIT = /^(?:on\s+)?(?<team>(?!(?:at|odds|now|or|to|and|here|it|this)\b)[A-Za-z][A-Za-z.'&-]*(?:\s+[A-Za-z][A-Za-z.'&-]*){0,3}?)\s+(?:at\s*|@\s*)?(?<odds>\d+\.\d+)\b/i;
+
+/** The side an exit was taken on: "green up at 1.28 ANDHRA" or "Green out Stars 1.12". */
+export function exitSelection(text) {
+  const first = tipCaption(text).split("\n", 1)[0];
+  const after = /(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)/i.exec(first);
+  if (after) return after[1].trim().replace(/\s+(?:boys|lads|guys|team|side)$/i, "");
+  const m = CASHOUT.exec(first);
+  if (!m) return null;
+  const named = NAMED_EXIT.exec(first.slice(m.index + m[0].length).replace(/^\s*(?:now\s+)?/i, ""));
+  return named ? named.groups.team.trim() : null;
 }
 
 const RECAP = /\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|done\s*(?:&|and)\s*dusted|(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|personally|what you guys (?:done|did))\b/i;

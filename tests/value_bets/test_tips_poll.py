@@ -272,6 +272,7 @@ def test_explain_says_what_the_poller_made_of_each_post(monkeypatch):
 def test_a_clean_entry_the_models_keep_calling_chatter_is_released_on_the_rules_after_the_retries(monkeypatch, capsys):
     from value_bets import tips_poll, tips_read
 
+    monkeypatch.setenv("TIPS_GATE", "0")  # the old way; with the gate on, see the test below
     monkeypatch.setitem(tips_read._STATE, "held", [])
     monkeypatch.setattr(tips_poll, "HOLD_GAP_S", 0)
     monkeypatch.setattr(tips_poll, "HOLD_TRIES", 3)
@@ -294,6 +295,31 @@ def test_a_clean_entry_the_models_keep_calling_chatter_is_released_on_the_rules_
     assert "RELEASED (rules, models still disagree)" in capsys.readouterr().err
 
 
+def test_with_the_gate_a_post_the_readers_never_confirm_is_kept_as_text_and_never_graded(monkeypatch, capsys):
+    from value_bets import tips_poll, tips_read
+
+    monkeypatch.delenv("TIPS_GATE", raising=False)
+    monkeypatch.setitem(tips_read._STATE, "held", [])
+    monkeypatch.setattr(tips_poll, "HOLD_GAP_S", 0)
+    monkeypatch.setattr(tips_poll, "HOLD_TRIES", 3)
+
+    def vet(rows, text, key, ext_id, *args, **kwargs):
+        tips_read._STATE["held"].append({"id": ext_id, "why": "the models disagree", "rules": "entry", "models": ["entry", "chatter"]})
+        return []
+
+    monkeypatch.setattr(tips_read, "vet", vet)
+    post = dict(ext_id="tg:-100:574", text="Draw Laid @ 2.32\n\n#SAWvINDW", source="telegram", posted_at="2026-12-09T08:47:39+00:00", url="")
+    assert tips_poll._announced_rows(_TC, **post) == []
+    state: dict = {}
+    tips: list = []
+    for _ in range(3):
+        tips, state = tips_poll.collect([_TC], state)
+    row, = tips
+    assert row["id"] == "tg:-100:574" and row["pick"] == {"intent": "tip", "untracked": "held: the models disagree"}  # no market, side or line: the site shows it as text
+    assert row["text"].startswith("Draw Laid") and row["posted_at"] == "2026-12-09T08:47:39+00:00"
+    assert "KEPT AS TEXT (not tracked)" in capsys.readouterr().err
+
+
 def test_a_post_held_for_any_other_reason_is_still_dropped(monkeypatch):
     from value_bets import tips_poll
 
@@ -306,7 +332,7 @@ def test_reader_cannot_replace_explicit_player_performance_with_wickets(monkeypa
     from value_bets import tips_poll
 
     seen = []
-    def inspect(rows, text, key, ext_id, parent_id, photo_url, fixtures, load_context, rebuild):
+    def inspect(rows, text, key, ext_id, parent_id, photo_url, fixtures, load_context, rebuild, **_):
         seen.append(rebuild)
         return rows
 
@@ -452,6 +478,31 @@ def test_a_post_younger_than_a_minute_waits_for_the_next_run_and_the_cursor_stay
     tips, state = tips_poll.collect([{"tipster_key": "x_t", "name": "T", "x_handle": "t"}], {"tg": {}, "x": {}}, avatars=False)
     assert [t["id"] for t in tips] == ["x:5"]
     assert state["x"]["t"] == 5
+
+
+def test_an_unreplied_green_out_closes_the_only_recent_match_trade(monkeypatch):
+    import json as _json
+
+    from value_bets import tips_poll, tips_settle
+
+    seen = {}
+
+    def fake_req(method, url, key, data=None):
+        seen["url"] = url
+        return 200, _json.dumps(seen.get("rows", []))
+
+    monkeypatch.setattr(tips_settle, "_sb", lambda: ("https://db.example", "k"))
+    monkeypatch.setattr(tips_settle, "_req", fake_req)
+    at = "2026-12-14T17:30:23+00:00"
+    seen["rows"] = [{"id": "tg:-100204:4281", "posted_at": "2026-12-14T15:57:09+00:00", "status": "won"}]
+    assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == "tg:-100204:4281"
+    assert "market=in.%28match_winner%2Cmatch_draw%29" in seen["url"]
+    seen["rows"].append({"id": "tg:-100204:4279", "posted_at": "2026-12-14T15:00:00+00:00", "status": "open"})
+    assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == ""  # two trades: which one is unclear
+    seen["rows"] = [{"id": "tg:-999:12", "posted_at": "2026-12-14T15:57:09+00:00", "status": "open"}]
+    assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == ""  # another channel
+    seen["rows"] = []
+    assert tips_poll._unreplied_exit_parent("the_boss", at, "tg:-100204:4283") == ""
 
 
 def test_public_channel_with_an_empty_preview_page_is_read_through_the_session(monkeypatch):

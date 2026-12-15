@@ -24,7 +24,7 @@ from cricket_site.crex_doc import balls_doc
 from cricket_site.parse import INN_LEN, MULTI_DAY_FMTS, parse_match, qualifies
 from cricket_site.sides import alike, same_pair
 
-from . import archive, ledger, tips_auction
+from . import archive, ledger, tips_auction, tips_glossary
 from .tips_parse import (
     announced_bundle,
     classify_tip_intent,
@@ -316,6 +316,34 @@ def is_cashout_opponent(tip: dict, quote: str, matches: list[dict], same: bool =
 
 
 def _matches(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str) -> list[tuple[dict, str | None, dict | None]]:
+    hits = _matches_as_written(tip, matches, index, team, player, pid)
+    if hits:
+        return hits
+    named = _glossary_names(tip, team)  # the tipster's own short names, learned from bets already graded: tried only when the words as written find nothing
+    if named is None:
+        return []
+    return _matches_as_written(named[0], matches, index, named[1], player, pid)
+
+
+_GLOSSARY: dict | None = None
+
+
+def _glossary_names(tip: dict, team: str) -> tuple[dict, str] | None:
+    global _GLOSSARY
+    if _GLOSSARY is None:
+        _GLOSSARY = tips_glossary.load()
+    key = str(tip.get("tipster_key") or "")
+    swap = {k: tips_glossary.alias(_GLOSSARY, key, str(tip.get(k) or "")) for k in ("match_a", "match_b")}
+    full = tips_glossary.alias(_GLOSSARY, key, team) if team else None
+    if not any(swap.values()) and not full:
+        return None
+    named = {**tip, **{k: v for k, v in swap.items() if v}, **({"team": full} if full else {})}
+    if named.get("match_a") and named.get("match_b"):
+        named["match_key"] = f"{named['match_a']} vs {named['match_b']}"
+    return named, full or team
+
+
+def _matches_as_written(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str) -> list[tuple[dict, str | None, dict | None]]:
     for ahead in (False, True):  # a pre-match post can come the day before the match
         hits = _one_each(_matches_by(tip, matches, index, team, player, pid, False, ahead))
         if not hits and team and re.fullmatch(r"[A-Z]{3,6}", team):  # WAR for Warriors: leading letters, accepted only when that day has one such side
@@ -367,10 +395,18 @@ def _one_each(hits: list[tuple[dict, str | None, dict | None]]) -> list[tuple[di
     return out
 
 
+def _widen(side: str | None, team: str) -> str | None:
+    """A side saved by its first word ("Mi") when the bet's own team names it in full ("Mi emirates"): the full name settles it.
+    Dec 14: Rocking's "Mi emirates sixes" was saved as "Mi vs Dubai capitals" and never found its match (Mi is also Mumbai Indians)."""
+    return team if side and team and team.casefold().startswith(side.strip().casefold() + " ") else side
+
+
 def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str, prefix: bool, ahead: bool = False) -> list[tuple[dict, str | None, dict | None]]:
     a, b = tip.get("match_a"), tip.get("match_b")
     if not (a and b):
         a, b = archive._sides({"match": tip.get("match_key")})
+    full = str(tip.get("team") or "").strip()
+    a, b = _widen(a, full), _widen(b, full)
     keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n.strip().upper(), n))) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
     days, tdays = _match_days(tip, ahead), _test_days(tip)
@@ -1647,6 +1683,13 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
         status = patch["status"]
         counts[status] = counts.get(status, 0) + 1
     graded = {tip_id for tip_id, _ in graded_ids}
+    learned = 0
+    if not dry_run and graded_ids:  # each bet graded here shows which team a tipster's short name meant
+        by_id = {t["id"]: t for t in pending}
+        glossary = tips_glossary.load()
+        learned = tips_glossary.learn(glossary, [(by_id[i], p) for i, p in graded_ids if i in by_id])
+        if learned:
+            tips_glossary.save(glossary)
     graded |= dupes
     junk = [t["id"] for t in open_tips if t["id"] not in graded and t.get("kind") in ("prop", "fancy")
             and not tips_auction.is_auction_tip(t)
@@ -1666,7 +1709,7 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     cutoff = now_utc() - timedelta(hours=48)
     stale = sum(1 for tip in open_tips if tip["id"] not in graded and (parse_ts(tip.get("posted_at")) or now_utc()) < cutoff)
     return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts,
-            "reread": reread_n, "mid_match": live_n, "unparseable": len(junk) + len(dupes), "open_over_48h": stale}
+            "reread": reread_n, "mid_match": live_n, "names_learned": learned, "unparseable": len(junk) + len(dupes), "open_over_48h": stale}
 
 
 def explain_matches(match_ids: list[str], data_root: Path, base_zip: Path | None) -> list[dict[str, Any]]:

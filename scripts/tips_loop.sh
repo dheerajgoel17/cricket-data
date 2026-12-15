@@ -10,7 +10,7 @@ log=$(mktemp)
 commit_cursors() {
   git config user.name "github-actions[bot]"
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-  git add value_bets/out/tips_poll_state.json || true
+  git add value_bets/out/tips_poll_state.json value_bets/out/tips_glossary.json 2>/dev/null || git add value_bets/out/tips_poll_state.json || true
   git diff --cached --quiet && return 0
   git commit -qm "chore(tips): advance tipster poll cursors"
   git push -q || { git pull --rebase --autostash -q && git push -q; } || true

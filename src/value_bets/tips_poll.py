@@ -157,7 +157,7 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
                          and re.fullmatch(r"tg:[^:]+:\d+", update["id"])
                          and parent_id.rsplit(":", 1)[0].lower() == update["id"].rsplit(":", 1)[0].lower()):
             continue
-        selection = re.search(r"(?:\bat\b|@)\s*\d+\.\d+\s+([A-Za-z0-9][A-Za-z0-9 .'-]*)", update["text"].split("\n")[0], re.I)
+        selection = tips_parse.exit_selection(update["text"])
         if not (parent_id and (loss or (selection and tips_parse.cashout_odds(update["text"]) is not None))):
             continue
         parent = entries.get(parent_id)
@@ -171,8 +171,7 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
             except (OSError, ValueError):
                 continue
         if parent and parent.get("market") == "match_winner" and parent["tipster_key"] == update["tipster_key"]:
-            candidates.append((update, parent, loss[0] if loss else re.sub(
-                r"\s+(?:boys|lads|guys|team|side)$", "", selection[1].strip(), flags=re.I), bool(loss)))
+            candidates.append((update, parent, loss[0] if loss else selection, bool(loss)))
     if not candidates:
         return
     store = Store(ROOT / "data")
@@ -256,6 +255,22 @@ def _payload(
     return row
 
 
+def _untracked_row(tipster: dict[str, Any], *, source: str, ext_id: str, text: str, why: str, posted_at: str = "", url: str = "", avatar: str = "",
+                   parent_id: str = "", **_: Any) -> dict[str, Any]:
+    """A post with a bet in it that the parser and the readers did not read the same way: saved with its words and no market, so the site shows it as text
+    ("not tracked") and it is never graded. Nothing is guessed for it."""
+    row: dict[str, Any] = {
+        "id": ext_id, "source": source, "tipster_key": tipster.get("tipster_key") or tipster.get("key") or "unknown",
+        "tipster_name": tipster.get("name") or tipster.get("tipster_name") or tipster.get("tipster_key") or "",
+        "posted_at": posted_at or "1970-01-01T00:00:00Z", "text": text, "pick": {"intent": "tip", "untracked": why}, "action": "back", "units": 1,
+    }
+    if url:
+        row["url"] = url
+    if avatar or tipster.get("avatar"):
+        row["avatar"] = avatar or tipster.get("avatar")
+    return row
+
+
 def _is_update(text: str) -> bool:
     return tips_parse.is_position_update(text) or tips_parse.is_profit_shift(text)
 
@@ -288,6 +303,11 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
+    if not kwargs.get("parent_id") and tips_parse.cashout_odds(text) is not None and tips_parse.exit_selection(text):
+        # "Green out Stars 1.12" posted without replying to the trade: it closes the tipster's one recent match trade, if there is one.
+        key = str(tipster.get("tipster_key") or tipster.get("key") or "")
+        if parent := _unreplied_exit_parent(key, str(kwargs.get("posted_at") or ""), ext_id):
+            kwargs = {**kwargs, "parent_id": parent}
     if tips_parse.loss_removal(text):
         # Keep only a native reply; do not ask the pick model to reinterpret these words.
         return _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs) if kwargs.get("parent_id") else []
@@ -309,6 +329,9 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
                 (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=pick.get("line_text") or text,
                                  announced_pick={k: v for k, v in pick.items() if k != "line_text"}, **kwargs))]
 
+    def untracked(why: str) -> list[dict]:  # the parser and the readers did not read the same bet: the post is kept as text, never graded
+        return [_untracked_row(tipster, ext_id=ext_id, text=text, why=why, **kwargs)]
+
     explicit_pp = bool(re.search(r"\b(?:pp|(?:player\s+)?performance)\b", text, re.I))
     explicit_team_stat = any(
         (r.get("pick") or {}).get("kind") == "fancy"
@@ -324,12 +347,12 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     )  # a reader may vet the post, but cannot replace an explicit performance/count market
     before = len(tips_read._STATE.get("held") or [])
     out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
-                        photo_url, fixtures, _recent_context, None if deterministic or explicit_team_stat else rebuild)
+                        photo_url, fixtures, _recent_context, None if deterministic or explicit_team_stat else rebuild, **({"untracked": untracked} if tips_read.gate_enabled() else {}))
     held = tips_read._STATE.get("held") or []
     if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
         _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,
                           "public": _is_public(tipster),
-                          "photo_url": photo_url, "why": str(held[-1].get("why") or ""),
+                          "photo_url": photo_url, "why": str(held[-1].get("why") or ""), "entry": "entry" in [held[-1].get("rules"), *(held[-1].get("models") or [])],
                           "kwargs": {k: v for k, v in kwargs.items() if v is None or isinstance(v, (str, int, float, bool))}}
     if EXPLAIN is not None:
         EXPLAIN.append({"id": ext_id, "tipster": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "at": str(kwargs.get("posted_at") or ""),
@@ -389,8 +412,14 @@ _LAST_RESORT = ("rules read entry, the models read chatter", "the models close a
 
 
 def _last_resort(tipster: dict, hold: dict) -> list[dict]:
-    """A post the readers kept holding for one of two reasons, the rules reading a clean entry that the models call chatter, or an exit whose reply link the models
+    """With the gate on (``tips_read.gate_enabled``), a held post that had a bet in it is kept as text, not tracked, once the retries are spent: the readers
+    never agreed with the parser, so nothing is graded. Otherwise: A post the readers kept holding for one of two reasons, the rules reading a clean entry that the models call chatter, or an exit whose reply link the models
     dispute, is still the tipster's play: after the retries the rules' own reading is used (its numbers come from the post, never from a model). Any other disagreement stays dropped."""
+    if tips_read.gate_enabled():
+        if not (hold.get("entry") or str(hold.get("why") or "").startswith(_LAST_RESORT[0])):
+            return []
+        kwargs = {k: v for k, v in (hold.get("kwargs") or {}).items() if k in ("source", "posted_at", "url", "avatar", "parent_id")}
+        return [_untracked_row(tipster, ext_id=hold["id"], text=hold["text"], why=f"held: {hold.get('why') or 'the readers did not agree'}", **kwargs)]
     if not str(hold.get("why") or "").startswith(_LAST_RESORT):
         return []
     kwargs = hold.get("kwargs") or {}
@@ -411,7 +440,7 @@ def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[
         if not tipster or (first and (now - first).total_seconds() > HOLD_MAX_AGE_S):
             if tipster and "text" in hold and (rows := _last_resort(tipster, hold)):
                 released.extend(rows)
-                _say_hold("RELEASED (rules, models still disagree)", hold)
+                _say_hold("KEPT AS TEXT (not tracked)" if tips_read.gate_enabled() else "RELEASED (rules, models still disagree)", hold)
             else:
                 dropped.append(hold)
                 _say_hold("DROPPED", hold)
@@ -430,13 +459,50 @@ def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[
                 if hold["tries"] >= HOLD_TRIES:
                     if rows := _last_resort(tipster, hold):
                         released.extend(rows)
-                        _say_hold("RELEASED (rules, models still disagree)", hold)
+                        _say_hold("KEPT AS TEXT (not tracked)" if tips_read.gate_enabled() else "RELEASED (rules, models still disagree)", hold)
                     else:
                         dropped.append(hold)
                         _say_hold("DROPPED", hold)
                 else:
                     waiting.append(hold)
     return released, waiting, dropped
+
+
+EXIT_LINK_HOURS = 12
+
+
+def _unreplied_exit_parent(tipster_key: str, posted_at: str, ext_id: str) -> str:
+    """The trade an exit posted without a reply closes: the tipster's only match-winner or draw trade in the hours before it.
+    Two or more such trades, or none, leave the exit unlinked; ingest then checks that the named side is the trade's opponent."""
+    from .tips_settle import _req, _sb
+
+    creds = _sb()
+    try:
+        at = datetime.fromisoformat(posted_at.replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    if not creds or not tipster_key:
+        return ""
+    base, key = creds
+    source = ext_id.split(":", 1)[0]
+    query = urllib.parse.urlencode([
+        ("select", "id,posted_at,status"), ("tipster_key", f"eq.{tipster_key}"), ("parent_id", "is.null"),
+        ("market", "in.(match_winner,match_draw)"), ("status", "neq.void"), ("id", f"like.{source}:*"),
+        ("posted_at", f"gte.{(at - timedelta(hours=EXIT_LINK_HOURS)).isoformat()}"), ("posted_at", f"lt.{at.isoformat()}"),
+        ("order", "posted_at.desc"), ("limit", "3"),
+    ])
+    try:
+        code, body = _req("GET", f"{base}/rest/v1/tips?{query}", key)
+        rows = json.loads(body) if code < 400 else []
+    except (OSError, ValueError):
+        return ""
+    if len(rows) != 1:
+        return ""
+    parent = str(rows[0].get("id") or "")
+    # A Telegram exit closes only a trade from the same channel (ingest checks this too).
+    if source == "tg" and parent.rsplit(":", 1)[0] != ext_id.rsplit(":", 1)[0]:
+        return ""
+    return parent
 
 
 def _recent_context(tipster_key: str) -> tuple[list[str], list[dict]]:
@@ -448,7 +514,7 @@ def _recent_context(tipster_key: str) -> tuple[list[str], list[dict]]:
         return [], []
     base, key = creds
     since = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(hours=30)).isoformat(), safe="")
-    url = (f"{base}/rest/v1/tips?select=id,posted_at,text,kind,market,team,player_name,action,side,line,parent_id"
+    url = (f"{base}/rest/v1/tips?select=id,posted_at,text,kind,market,team,player_name,action,side,line,status,parent_id"
            f"&tipster_key=eq.{urllib.parse.quote(tipster_key, safe='')}&posted_at=gte.{since}&order=posted_at.asc&limit=80")
     try:
         code, body = _req("GET", url, key)
@@ -456,7 +522,8 @@ def _recent_context(tipster_key: str) -> tuple[list[str], list[dict]]:
     except (OSError, ValueError):
         return [], []
     posts = [str(r.get("text") or "") for r in rows if r.get("text")][-12:]
-    entries = [tips_read._entry(r["id"], {"team": r.get("team"), "player_name": r.get("player_name"), "action": r.get("action")}, str(r.get("text") or ""))
+    entries = [tips_read._entry(r["id"], {"team": r.get("team"), "player_name": r.get("player_name"), "action": r.get("action"),
+                                          **({"side": r.get("side"), "line": r.get("line")} if r.get("status") == "open" else {})}, str(r.get("text") or ""))
                for r in rows if r.get("kind") in ("prop", "fancy") and not r.get("parent_id")][-12:]
     return posts, entries
 

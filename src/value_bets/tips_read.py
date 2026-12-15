@@ -179,6 +179,27 @@ def play_pick(play: dict, text: str) -> dict | None:
     return {**pick, "kind": "fancy", "team": subject, "market": market}
 
 
+def gate_enabled() -> bool:
+    """A bet counts only when the rule parser and the readers read the same bet; any other post with a bet in it is saved as not tracked
+    (shown as text, never graded). TIPS_GATE=0 turns this off."""
+    return os.getenv("TIPS_GATE") != "0"
+
+
+def bet_key(pick: dict) -> tuple:
+    """What makes two readings the same bet: the kind of market, the stat or market, the side and the line (names are spelt too many ways to compare)."""
+    try:
+        line = round(float(pick.get("line")), 2)
+    except (TypeError, ValueError):
+        line = None
+    what = pick.get("stat") if pick.get("kind") == "prop" else pick.get("market")
+    return (pick.get("kind"), str(what or ""), pick.get("side"), line)
+
+
+def same_bets(parser: list[dict], models: list[dict]) -> bool:
+    """Did the parser and the readers find exactly the same bets in the post?"""
+    return bool(parser) and sorted(map(str, map(bet_key, parser))) == sorted(map(str, map(bet_key, models)))
+
+
 def _price(play: dict, text: str) -> float | None:
     price_text = str(play.get("price_text") or "").strip()
     return tips_parse._extract_odds(f"@ {price_text}") if price_text and _in_text(price_text, text) else None
@@ -283,7 +304,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
     started = time.time()
     sides = {s for f in fixtures or [] for s in (f["a"], f["b"])}
     listing = "\n\nToday's matches: " + "; ".join(f"{f['a']} v {f['b']}" for f in fixtures or []) if fixtures else ""
-    prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps(entries) + listing + "\n\nPOST:\n" + text + (f"\n\nIMG: {img}" if img else "")
+    prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps([_models_view(e) for e in entries]) + listing + "\n\nPOST:\n" + text + (f"\n\nIMG: {img}" if img else "")
     if name == "gemini":
         url = GEMINI_ENDPOINT.format(model=reader["model"])
         headers = {"Content-Type": "application/json", "x-goog-api-key": reader["token"]}
@@ -337,8 +358,26 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
 
 
 def _entry(entry_id: str, pick: dict, text: str) -> dict:
-    """An open entry as the models see it: who, which side, and the first words of the post."""
-    return {"id": entry_id, "team": pick.get("team") or pick.get("player_name") or "", "action": pick.get("action") or "", "post": " ".join(text.split())[:80]}
+    """An open entry as the models see it: who, which side, and the first words of the post. Its side and line (not shown to the models) let a later post that only repeats it be recognised."""
+    out = {"id": entry_id, "team": pick.get("team") or pick.get("player_name") or "", "action": pick.get("action") or "", "post": " ".join(text.split())[:80]}
+    if pick.get("side") and pick.get("line") is not None:
+        out["side"], out["line"] = str(pick["side"]), pick["line"]
+    return out
+
+
+def _models_view(entry: dict) -> dict:
+    """What the models are shown of an open entry (its side and line are for the repeat check only)."""
+    return {k: entry[k] for k in ("id", "team", "action", "post") if k in entry}
+
+
+def restates(pick: dict, entries: list[dict]) -> bool:
+    """Does a play only repeat a line this tipster already has open? Same side and the same line is the same bet, whatever the
+    models call it (a tipster's "go for 46 Yes" under a word about a batter repeats his "6 over runs 46 Yes", it is not a new player bet)."""
+    try:
+        line = float(pick.get("line"))
+    except (TypeError, ValueError):
+        return False
+    return any(e.get("side") == pick.get("side") and e.get("line") is not None and abs(float(e["line"]) - line) < 1e-9 for e in entries)
 
 
 def clear(reading: dict | None, rules: str, text: str) -> bool:
@@ -373,7 +412,7 @@ def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] 
 
 
 def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "", fixtures: list[dict] | None = None,
-        context: Any = None, rebuild: Any = None) -> list[dict]:
+        context: Any = None, rebuild: Any = None, untracked: Any = None) -> list[dict]:
     """The rows to send for one post: all of them when rules and both models agree (or the models are unavailable), none when held for review."""
     if not enabled():
         return rows
@@ -389,6 +428,24 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
     state, why = verdict(rules, a, b, parent_id)
     intents = {m["intent"] for m in (a, b) if m}
     picks = agreed_plays(a, b, checked) if plays_enabled() and rebuild and intents == {"entry"} and not tips_parse.is_recap_post(text) else []  # a recap is never turned into a play
+    if picks and rules != "entry":  # the rules saw no new tip: a play that only repeats an open line of this tipster's is that same bet, not a second one
+        repeats = [p for p in picks if restates(p, _STATE["entries"].get(tipster_key, []))]
+        if repeats:
+            _STATE.setdefault("restated", []).append({"id": ext_id, "plays": len(repeats)})
+            picks = [p for p in picks if p not in repeats]
+            if not picks:
+                state, why = "accept", "repeats an open pick"
+                rows = []
+    parser = [r["pick"] for r in rows if (r.get("pick") or {}).get("kind") in ("prop", "fancy")]
+    gate = gate_enabled() and rebuild is not None and untracked is not None
+    if gate and state == "unverified" and parser:  # no reader answered: the bet waits for them (held and asked again), it is never saved on the parser alone
+        state, why = "hold", "no model answered"
+    elif gate and (picks or (parser and rules == "entry" and state != "hold")) and not same_bets(parser, picks):  # a hold over what the post is waits to be asked again
+        why = ("the readers found no bet the parser read" if not picks else "the parser found no bet the readers read" if not parser
+               else "the parser and the readers read different bets")
+        _STATE.setdefault("untracked", []).append({"id": ext_id, "why": why, "parser": len(parser), "models": len(picks)})
+        _STATE["history"].setdefault(tipster_key, []).append(text)
+        return untracked(why)
     if picks:  # the models read the post first: their plays (each checked against the words of the post) replace the parser's; the parser is the backup when they cannot
         state, why = "accept", "the models read the plays"
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
@@ -450,7 +507,7 @@ def status_line() -> str:
 
 def usage() -> dict[str, Any]:
     return {"calls": _STATE["calls"], "errors": _STATE["errors"], "last_error": _STATE.get("last_error", ""), "unverified": _STATE["unverified"], "held": _STATE["held"], "renamed": _STATE.get("renamed", []),
-            "solo": _STATE.get("solo", 0), "plays_used": _STATE.get("plays_used", 0), "plays_differ": _STATE.get("plays_differ", []), "tripped": _STATE.get("tripped", []), "skipped": _STATE.get("skipped", 0), "model_seconds": round(_STATE.get("spent", 0.0), 1)}
+            "solo": _STATE.get("solo", 0), "plays_used": _STATE.get("plays_used", 0), "plays_differ": _STATE.get("plays_differ", []), "restated": _STATE.get("restated", []), "untracked": _STATE.get("untracked", []), "tripped": _STATE.get("tripped", []), "skipped": _STATE.get("skipped", 0), "model_seconds": round(_STATE.get("spent", 0.0), 1)}
 
 
 GOLDEN = Path(__file__).resolve().parents[2] / "tests" / "value_bets" / "golden_tips.json"
