@@ -43,6 +43,7 @@ import { LineStepper } from "@/ui/line-stepper";
 import { enter } from "@/ui/motion";
 import { PlayerSkeleton } from "@/ui/skeletons";
 import { MatchupRates, NextFilters, NextMatchCard } from "@/ui/next-match";
+import { PlayerMatchupSplits } from "@/ui/matchup-splits";
 import { LineTabs } from "@/ui/line-tabs";
 import { PageHeader, RoundButton } from "@/ui/page-header";
 import { PlayerPortrait } from "@/ui/player-avatar";
@@ -364,6 +365,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
         </View>
       </View>
 
+      {s.store && s.idx >= 0 ? <PlayerMatchupSplits store={s.store} playerIdx={s.idx} fmt={fmt} /> : null}
 
       <View style={styles.pad}>
         <Accordion title="Filters" badge={active.length || undefined} value={active.length ? `${active.length} on` : "All matches"} open={filtersOpen} onToggle={setFiltersOpen}>

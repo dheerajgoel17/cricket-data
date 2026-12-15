@@ -315,6 +315,7 @@
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/skeletons.tsx",
       "mobile/src/ui/next-match.tsx",
+      "mobile/src/ui/matchup-splits.tsx",
       "mobile/src/ui/line-tabs.tsx",
       "mobile/src/ui/page-header.tsx",
       "mobile/src/ui/player-avatar.tsx",
@@ -1194,6 +1195,19 @@
       "mobile/src/ui/status-label.tsx",
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/tick.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/matchup-splits.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "PlayerMatchupSplits"
+    ],
+    "dependencies": [
+      "mobile/src/ui/bleed.tsx",
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/empty-state.tsx"
     ]
   },
   {
@@ -2436,6 +2450,20 @@
     ]
   },
   {
+    "path": "site/src/components/app/matchup-splits.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "FORMATS",
+      "MatchupSplitsDemo",
+      "PlayerMatchupSplits"
+    ],
+    "dependencies": [
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/page.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/mini-bars.tsx",
     "platform": "web",
     "route": false,
@@ -3389,6 +3417,7 @@
       "site/src/components/ui/switch.tsx",
       "site/src/components/ui/tabs.tsx",
       "site/src/components/app/page.tsx",
+      "site/src/components/app/matchup-splits.tsx",
       "site/src/components/app/live-board.tsx",
       "site/src/components/app/date-strip.tsx",
       "site/src/components/app/pill-group.tsx",
@@ -3582,6 +3611,7 @@
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/line-stepper.tsx",
       "site/src/components/app/viz.tsx",
+      "site/src/components/app/matchup-splits.tsx",
       "site/src/components/app/tick.tsx",
       "site/src/components/ui/popover.tsx",
       "site/src/components/app/chip.tsx"

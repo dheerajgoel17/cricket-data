@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — Matchup splits (pace/spin · LHB/RHB)
+- **Path:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`, `site/packages/engine/matchups.js`, `site/src/lib/heat.ts` (`relativeHeat` / `heatGridRows`)
+- **Change:** Player-page Matchups section: compact heat table (rateClass cells) for batter vs pace/spin and bowler vs LHB/RHB from shard companions `mw` / `bw`. Coverage note: style/hand from player profiles, not ball-tracking. Design-host demo stage. HeatGrid from the phase-heat branch was not on main — shipped a self-contained heat table instead of forking that component.
+- **Callers:** web + app Player pages; DesignSystem data stage
+- **PR:** (matchup-splits branch)
+
 ### 2026-12-14 — Reverted: the Dec 13 design changes
 - **Path:** shell, desktop layouts, empty states, labels and units, share cards (PRs #609, #611, #613, #615, #618)
 - **Change:** all five were reverted at the owner's request, so `NotFoundState`, `MiniBarsLegend`, the FixtureRail grid, DirectoryList columns, the team rail, the shell width cap and header search pill, the edge % format and zone labels, and card version 19 are gone. Components and tokens are as they were on Dec 12. Data fixes merged since, the server 404s and page titles (#624), the home first paint fix (#625) and the status page stay.

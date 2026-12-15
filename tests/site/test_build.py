@@ -1013,3 +1013,32 @@ def test_one_league_under_its_sponsors_names_is_one_league_and_a_books_short_tea
     assert same_pair(pair("Peshawar Whites", "Abbottabad Region"), pair("Peshawar Region Whites", "Abbottabad Region"))
     assert not same_pair(pair("Peshawar Blues", "Abbottabad Region"), pair("Peshawar Whites", "Abbottabad Region"))
     assert side_key("North West Warriors") != side_key("North West")  # the Irish side is not the South African one
+
+
+def test_matchup_companions_on_player_shards(tmp_path):
+    """With profiles + identity overrides, bat mw / bowl bw companions land on shards; index.mw = 1."""
+    z, data, out, exp = _out(tmp_path)
+    (data / "profiles").mkdir(parents=True)
+    (data / "mappings").mkdir(parents=True)
+    # Brook faces BETA_BOWL; mark first two as pace / spin and Brook as RHB so bowling bw has a hand
+    rows = [
+        (synth.BROOK, "sBrook", "RHB", ""),
+        (synth.BETA_BOWL[0], "sPace", "RHB", "RF"),
+        (synth.BETA_BOWL[1], "sSpin", "RHB", "OB"),
+    ]
+    (data / "profiles" / "profiles.csv").write_text(
+        "source_id,role,bat,bowl,checked\n" + "".join(f"{sid},,{bat},{bowl},2026-01-01\n" for _n, sid, bat, bowl in rows),
+        encoding="utf-8")
+    (data / "mappings" / "player_identity.csv").write_text(
+        "player_id,source_id,note\n" + "".join(f"{synth.pid(n)},{sid},\n" for n, sid, _a, _b in rows),
+        encoding="utf-8")
+    meta = B.build(z, data, out, None, workers=1)
+    assert meta["profiles"] >= 1
+    IX = json.loads((out / "index.json").read_text())
+    assert IX.get("mw") == 1
+    n_shard = IX["nshard"]
+    brook = IX["players"]["id"].index(synth.pid(synth.BROOK))
+    shard = json.loads((out / "p" / f"{int(synth.pid(synth.BROOK), 16) % n_shard:02d}.json").read_text())
+    assert "mw" in shard and shard["mw"]["p"]
+    # at least one innings has pace or spin balls
+    assert any(shard["mw"]["pb"][k] or shard["mw"]["sb"][k] for k in range(len(shard["mw"]["p"])) if shard["mw"]["p"][k] == brook)
