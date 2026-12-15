@@ -3518,7 +3518,6 @@
       "site/src/components/app/match-scoreboard.tsx",
       "site/src/components/app/live-board.tsx",
       "site/src/components/app/market-panel.tsx",
-      "site/src/components/app/innings-charts.tsx",
       "site/src/components/app/match-preview.tsx",
       "site/src/components/app/fixture-ground.tsx",
       "site/src/components/app/animated-height.tsx",

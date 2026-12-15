@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — HeatGrid (phase runs)
+- **Path:** `site/src/components/app/heat-grid.tsx` + `phase-heat.tsx`; `mobile/src/ui/heat-grid.tsx` + `phase-heat.tsx`; `site/src/lib/heat.ts` (`relativeHeat`); engine `phase-splits.js`; DesignSystem Data & metrics stage
+- **Change:** Shared 2-D `HeatGrid` (cells `{text, p}`, `rateClass` / `rateStep` tokens, RateHeatStrip cell recipe). No unnamed variants. Ground shows this-match innings + venue 1st/2nd PP / middle / death; player last-N innings; squad batter totals. Missing over tape is a dash, never a zero.
+- **Callers:** Fixture / venue Ground, Player, team Squad (web + app)
+
 ### 2026-12-15 — Prop rows: Expected / NB p (pipeline fit)
 - **Path:** `site/src/components/app/hot-props.tsx` (`NbFitMark`, dense **Expected** column), `mobile/src/ui/prop-row.tsx`, `engine/props-view.js` (`nbFitTag`), catalogue `row-density-demos.tsx`
 - **Change:** Prop rows show the pipeline NB mean and P(over) when `book_lines.json` carries `expected` / `model_prob`. Labels are **Expected** and **NB p**, distinct from hit-rate **Model edge** / compact **Edge**. Both fields are omitted when there is no fit. Fancy rows are unchanged.
