@@ -21,7 +21,8 @@ from cricket_data.registry import _provisional_docs, pending_provisional
 from cricket_data.store import Store
 from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
-from cricket_site.parse import INN_LEN, MULTI_DAY_FMTS, parse_match, qualifies
+from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, parse_match
+from cricket_site.parse import qualifies as _qualifies_as_scheduled
 from cricket_site.sides import alike, same_pair
 
 from . import archive, ledger, tips_auction, tips_glossary
@@ -35,6 +36,54 @@ from .tips_parse import (
     tip_market_text,
 )
 from .util import now_utc, parse_ts
+
+
+def qualifies(m: dict) -> int:
+    """The 80% rule, judged against the overs scheduled when the bet was struck (docs/BETTING_RULES.md 2.2).
+
+    A pick posted before the start of a match that was then cut before a ball (rain: 50 overs became 30) was priced for the full length, so
+    the books measure 80% against the full length: a 10% cut still stands, a 40% cut voids. ``judge_overs`` carries that length; without it the
+    scorecard's own scheduled overs are used (a pick posted after the cut is priced for the new length)."""
+    return _qualifies_as_scheduled({**m, "overs": m["judge_overs"]} if m.get("judge_overs") else m)
+
+
+def _cut_before_start(score: dict) -> bool:
+    full = INN_LEN.get(score.get("fmt"))
+    return bool(full) and score.get("fmt") not in MULTI_DAY_FMTS and 0 < (score.get("overs") or 0) < full
+
+
+def _posted_pre_match(tip: dict, arc: dict | None) -> bool:
+    posted, start = parse_ts(tip.get("posted_at")), (arc or {}).get("start") or parse_ts(tip.get("start_utc"))
+    return bool(posted and start and posted < start)
+
+
+def _as_priced(tip: dict, score: dict, arc: dict | None) -> dict:
+    """The scorecard as the pick saw it: a pre-match pick in a match cut before the start is judged against the format's full length."""
+    if _cut_before_start(score) and _posted_pre_match(tip, arc) and not re.fullmatch(rf"overs_{score['overs']}", str(tip.get("market") or "")):
+        return {**score, "judge_overs": INN_LEN[score["fmt"]]}
+    return score
+
+
+def _so_far(score: dict, stat: str, side: str = "", inn: int = 0) -> int | None:
+    """A count that can only go up, as far as play got: the match's (or one side's) runs, fours, sixes, boundaries or wickets.
+    Used for "result already determined": a line the count has passed settles even when the match is then cut short or abandoned."""
+    rows = [i for i in score.get("innings") or [] if not side or archive.team_key(i["team"]) == archive.team_key(side)]
+    if side and inn:
+        rows = rows[inn - 1:inn]
+    if not rows:
+        return None
+    field = {"runs": "runs", "fours": "f4", "sixes": "f6", "dismissals": "wkts"}.get(stat)
+    if stat == "boundaries":
+        if any(i.get("f4") is None or i.get("f6") is None for i in rows):
+            return None
+        return sum(i["f4"] + i["f6"] for i in rows)
+    if not field or any(i.get(field) is None for i in rows):
+        return None
+    return sum(i[field] for i in rows)
+
+
+def _determined(tip: dict, value: Any) -> bool:
+    return value is not None and tip.get("line") is not None and value > tip["line"]
 
 
 def tip_pnl_u(status: str, odds, *, action: str = "back", units: float = 1.0) -> float:
@@ -996,6 +1045,27 @@ def _confirmed_rain_cut(match: dict, score: dict, side: str, overs: int) -> bool
             and innings[0]["balls"] == 20 * score["bpo"] and archive.team_key(innings[0]["team"]) == "newzealand")
 
 
+def _prop_stands(tip: dict, match: dict, p: dict, stat: str, value: int, scorecard, arc: dict | None) -> bool:
+    """A player line in a match cut short (under 80% of the overs scheduled when the pick was posted) or abandoned is void unless already
+    determined: the count passed the line, or (batting) the batter was out. A completed full match always stands."""
+    if value > (tip.get("line") or 0):
+        return True
+    score = scorecard(match) if scorecard else None
+    if score and score.get("fmt") in MULTI_DAY_FMTS:
+        return True
+    if match.get("result") != "no result":
+        if not score:
+            return True  # no scorecard to judge the overs by: graded as before
+        if qualifies(_as_priced(tip, score, arc)):
+            return True
+    if stat in ("runs", "balls", "fours", "sixes"):
+        out = [b for b in (score or {}).get("bat") or [] if b.get("pid") and b["pid"] == p.get("player_id")]
+        retired_hurt = KIND_CODE.get("retired hurt")
+        if out and any(b.get("k") and b["k"] != retired_hurt for b in out):
+            return True  # dismissed: his score could not change
+    return False
+
+
 def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorecard=None, cashout: bool = False) -> dict[str, Any] | None:
     if tips_auction.is_auction_tip(tip):
         return None  # non-match results have a separate evidence-only path
@@ -1087,6 +1157,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
     if value is None and not wmarket and len(hits) == 1 and scorecard and hits[0][0].get("result") in ("win", "tie", "draw", "no result"):
         match, side, arc = hits[0]
         score = scorecard(match)
+        score = _as_priced(tip, score, arc) if score else score
         if mtotal and mtotal[1] == "pship_balls":  # settles the moment a stand reaches the line; a shorter one needs the whole tape
             stand = (score or {}).get("stand")
             if stand and (stand["max"] > tip["line"] or stand["complete"]):
@@ -1101,6 +1172,8 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": tip["market"]}
         elif score and total_market:
             value, voided = _match_total(score, total_market, tip["line"])
+            if voided and _determined(tip, part := _so_far(score, total_market)):
+                value, voided = part, False  # the line was passed before play stopped: the result was already determined
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "",
                         "market": tip["market"]}
         elif score:
@@ -1109,6 +1182,10 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                     inn = 1
             day = (parse_ts(tip.get("posted_at")).date() - date.fromisoformat(match["date"])).days if parse_ts(tip.get("posted_at")) else 0
             value, voided = _fancy_value(score, side, stat, inn, overs, bat_first, max(day, 0), tip["line"])
+            batted = not (bat_first and not inn and score["innings"] and score["innings"][0]["team"] != side)
+            if (voided and batted and not overs and score["fmt"] not in MULTI_DAY_FMTS and stat in ("runs", "fours", "sixes")
+                    and _determined(tip, part := _so_far(score, stat, side, inn))):
+                value, voided = part, False  # the side had already passed the line when play stopped
             if _confirmed_rain_cut(match, score, side, overs):
                 value, voided = None, True
             if overs and value is None and match.get("result") == "no result" and any(
@@ -1121,7 +1198,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if len(candidates) == 1:
             match, _, arc = candidates[0]
             p = _player(match, player, pid)
-            if p and match.get("result") in ("win", "tie", "draw") and not int(tip.get("inn") or 0):
+            if p and match.get("result") in ("win", "tie", "draw", "no result") and not int(tip.get("inn") or 0):
                 prop_stat = tip.get("stat") or "runs"
                 participation = {"runs": "balls", "balls": "balls", "fours": "balls", "sixes": "balls",
                                  "wickets": "balls_bowled", "runs_conceded": "balls_bowled"}
@@ -1132,6 +1209,8 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                         value, voided = None, True
                 if prop_stat == "points" and p.get("points") not in (None, ""):
                     value = int(p["points"])
+                if value is not None and not _prop_stands(tip, match, p, prop_stat, value, scorecard, arc):
+                    value, voided = None, True
                 resolved = {"player_id": p.get("player_id") or None, "player_name": p["player"], "stat": prop_stat}
             elif not p and match.get("result") in ("win", "tie", "draw") and not int(tip.get("inn") or 0) and _not_in_squads(match, player, pid):
                 voided = True  # named by the tipster but in neither side's XI: the book voids a player who did not play
