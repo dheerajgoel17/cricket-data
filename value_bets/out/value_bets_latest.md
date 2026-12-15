@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-15 15:00 IST
+# Cricket value bets - 2026-12-15 16:03 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 24 prices
-- **smarkets**: ok, 322 prices
-- **feedl**: ok, 569 prices, 13 events
+- **moviodds_bet365**: ok, 26 prices
+- **smarkets**: ok, 304 prices
+- **feedl**: ok, 519 prices, 14 events
 - **feedk**: ok, 298 prices, 6 events
 - **feedg**: ok, 40 prices, 5 events
 - **feede**: ok, 480 prices, 11 events
 - **feedj**: ok, 480 prices, 7 events
 - **feedf**: ok, 366 prices, 9 events
-- **feedh**: ok, 1201 prices, 38 events
-- **feedi**: ok, 1965 prices, 26 events
+- **feedh**: ok, 1201 prices, 39 events
+- **feedi**: ok, 1997 prices, 27 events
 
-Matches starting in next 168h: **20**, markets priced: **343**, value bets: **8** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **21**, markets priced: **319**, value bets: **8** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,6 +40,6 @@ Matches starting in next 168h: **20**, markets priced: **343**, value bets: **8*
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-15 23:00 IST West Indies (Women) vs Pakistan (Women) / G2520 / Fatima Sana @ 14.00 (feedi_d): edge 52.0%, model 0.097, market 0.1149
 
-Unmatched team names (add to mappings/teams.csv): South Australia (W) (female), South Australian (Women) (female), South Australian Scorpions (W) (female), South Australian Scorpions (female)
+Unmatched team names (add to mappings/teams.csv): Amucc (male), Melbourne Pirates (male), South Australia (W) (female), South Australian (Women) (female), South Australian Scorpions (W) (female), South Australian Scorpions (female)
 
-Runtime 182.5s. Snapshot: `odds_20261215T093041Z.jsonl.gz`
+Runtime 169.5s. Snapshot: `odds_20261215T103309Z.jsonl.gz`
