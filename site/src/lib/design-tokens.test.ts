@@ -6,7 +6,7 @@ const GOVERNED = [
   "components/app/hot-props.tsx", "components/app/fixture-card.tsx", "components/app/match-scoreboard.tsx", "components/app/status-label.tsx", "components/app/live-board.tsx", "components/app/match-fancy.tsx", "components/app/recent-form.tsx",
   "components/app/pill-group.tsx", "components/app/grid.tsx", "components/app/skeletons.tsx", "components/app/mini-bars.tsx", "components/app/live-feed.tsx",
   "components/app/tick.tsx", "components/app/next-match.tsx",
-  "components/app/line-stepper.tsx", "components/app/viz.tsx",
+  "components/app/line-stepper.tsx", "components/app/viz.tsx", "components/app/heat-grid.tsx", "components/app/phase-heat.tsx",
   "components/layout/Shell.tsx", "components/layout/Header.tsx", "components/layout/GlobalSearch.tsx", "components/layout/IosTabBar.tsx", "pages/Fixtures.tsx", "pages/Home.tsx", "pages/Player.tsx", "pages/Lists.tsx", "components/app/hot-home.tsx", "components/app/home-phase-bar.tsx",
   "components/app/alt-lines.tsx", "components/app/chip.tsx", "components/app/match-status.tsx", "components/app/note.tsx", "components/app/player-name.tsx", "components/app/odds-table.tsx", "components/app/screener-filters.tsx", "components/app/tournament-stats.tsx", "components/app/result.tsx", "pages/Leagues.tsx",
   "components/app/live-spot.tsx", "components/app/live-markets.tsx", "components/app/fixture-ground.tsx", "components/app/ground-filters.tsx",

@@ -34,6 +34,8 @@ import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
+import { HeatGrid } from "@/components/app/heat-grid";
+import { heatGridRows } from "@/lib/heat";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
@@ -109,8 +111,8 @@ const PAGE_WHEN: Record<string, string> = {
   buttons: "One primary action per region. Prefer h-control rounded-full for product CTAs. Match / row status marks use StatusLabel tones — never fork LIVE colours at the call site.",
   chips: "Chip / PillGroup for filters; PillTabs when panels switch with the selection.",
   feedback: "Every empty, unknown, or error list uses EmptyState — never a bare spinner or blank panel.",
-  data: "StatTile for glances; ChartBars for line history; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
-  rows: "Breakpoint density, not page chrome. PropLines + FancyLines share SCAN_ROW_GRID / ScanEdge. Prop Expected / NB p is the pipeline fit; Model edge stays the hit-rate figure.",
+  data: "StatTile for glances; ChartBars for line history; HeatGrid for 2-D phase heat; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
+  rows: "Breakpoint density, not page chrome. PropLines + FancyLines share SCAN_ROW_GRID / ScanEdge.",
   tips: "Reuse TipCard / TipsHero — no page-local tip row forks. Stats framing only (past data, not advice).",
   forms: "LiveForm for filters that apply as you change them; pair Field with NativeSelect or Input.",
   icons: "Heroicons only under components/app, components/ui, and pages — never Lucide.",
@@ -177,6 +179,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("iOS controls"), label: "iOS controls" },
     { id: slugify("StatTile + Panel"), label: "StatTile" },
     { id: slugify("ChartBars"), label: "ChartBars" },
+    { id: slugify("HeatGrid"), label: "HeatGrid" },
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
     { id: slugify("StickyFilterBand + flush header"), label: "StickyFilterBand" },
     { id: slugify("DetailSplit + StickyPanel"), label: "DetailSplit" },
@@ -625,6 +628,19 @@ export function DesignSystemPage() {
               <StatTile k="Line" v="O 24.5" s="best book 1.90" />
             </StatGridCards>
             <Panel title="Panel"><Muted>Not for bleed stats tables.</Muted></Panel>
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="HeatGrid" description="Two-dimensional token heat (primary / miss / amber via rateClass). Cells are {text, p} with p from relativeHeat across the grid. Ground / player / squad phase runs. App twin mobile/src/ui/heat-grid.tsx. No unnamed variants." canvasClassName="items-stretch bg-background" source="components/app/heat-grid.tsx">
+          <div className="w-full min-w-0 py-snug">
+            <HeatGrid
+              title="Phase runs"
+              cols={["PP", "Middle", "Death"]}
+              rows={heatGridRows([
+                { label: "This match", values: [48, 72, 41] },
+                { label: "1st inns avg", values: [45, 68, 40] },
+                { label: "2nd inns avg", values: [42, 61, 38] },
+              ])}
+            />
           </div>
         </PreviewFrame>
         <PreviewFrame title="ChartBars" description="Last fixtures vs a line — hit / miss / push / DNP / void. Fancy ValueBars width recipe (flex-1, no y-axis ticks); line badge on the right. Player + ResultView." canvasClassName="items-stretch bg-card" source="components/app/chart.tsx">

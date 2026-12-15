@@ -14,6 +14,7 @@ import { PlayerAvatar } from "@/ui/player-avatar";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { color, control, space, state, t, type } from "@/ui/tokens";
+import { TeamPhaseHeat } from "@/ui/phase-heat";
 
 /**
  * A team's squad, as the reference app shows it when you tap a team: All / Bat / Bowl / AR chips with counts, then the regulars of the format (most recent games first) with their role.
@@ -32,7 +33,9 @@ export function SquadList({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
   const shown = filterSquad(rows, group);
   if (!rows.length) return <EmptyState compact title="No squad yet" body={`No recent ${fmt} players for this team.`} />;
   return (
-    <View style={styles.wrap}>
+    <View>
+      {store ? <TeamPhaseHeat store={store} teamIdx={teamIdx} fmt={fmt} /> : null}
+      <View style={styles.wrap}>
       <View style={filterBar.row}>
         <ChipsEdge><Chips flush items={(SQUAD_GROUPS as string[][]).map(([id, label]) => [id, label, counts[id as keyof typeof counts]] as [string, string, number])} value={group} onChange={setGroup} /></ChipsEdge>
       </View>
@@ -46,6 +49,7 @@ export function SquadList({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
           </View>
         </Press>
       ))}
+      </View>
     </View>
   );
 }

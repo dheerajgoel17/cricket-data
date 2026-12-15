@@ -36,6 +36,7 @@ import { Text } from "@/ui/text";
 import { Bleed } from "@/ui/bleed";
 import { cap, color, font, num, radius, space, type, fs, surface, rhythm, t, state, icon } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
+import { GroundPhaseHeat } from "@/ui/phase-heat";
 
 /** Past games listed before "Show more": a busy ground has hundreds, and each is a card. */
 const PAGE = 8;
@@ -96,7 +97,7 @@ export function GroundPage({ venue, fixtureId, from }: { venue?: string; fixture
           {both ? <Chips items={[["", genderFilterLabel("")], ["male", genderFilterLabel("male")], ["female", genderFilterLabel("female")]] as [GenderFilter, string][]} value={gender} onChange={(g) => setGender(g as GenderFilter)} /> : null}
         </View>
 
-        {g.primary >= 0 ? <GroundStats store={store} venueIndexes={g.venueIndices} fmt={activeFmt} gender={gender} /> : null}
+        {g.primary >= 0 ? <GroundStats store={store} venueIndexes={g.venueIndices} fmt={activeFmt} gender={gender} fx={from} /> : null}
 
         {activeSection === "markets"
           ? <GroundMarkets store={store} venueIndexes={g.venueIndices} fmt={activeFmt} gender={gender} />
@@ -111,7 +112,7 @@ const num0 = (n: number | null | undefined) => (n == null ? "–" : String(Math.
 const num1 = (n: number | null | undefined) => (n == null ? "–" : n.toFixed(1));
 
 /** Same 2x2 + hairline secondary rows as the site ground page (`groundSummary`). */
-function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIndexes: number[]; fmt: string; gender: GenderFilter }) {
+function GroundStats({ store, venueIndexes, fmt, gender, fx }: { store: any; venueIndexes: number[]; fmt: string; gender: GenderFilter; fx?: any }) {
   const fmtName = FORMATS.includes(fmt) ? fmt : "T20";
   const ms = useMemo(() => selectMatches(store, {
     fmt: FORMATS.indexOf(fmtName),
@@ -140,6 +141,7 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
   if (showPp) secondary.push(["Extras / match", num1(s.avgExtras)]);
   secondary.push(["Highest 1st", hi ? `${hi.runs} · ${hi.a} vs ${hi.b}, ${matchDateLabel(hi.date)}` : "–"]);
   return (
+    <>
     <View style={[styles.pad, { gap: space.snug }]}>
       <View style={styles.titleRow}>
         <Text style={styles.h2} accessibilityRole="header">Ground stats</Text>
@@ -172,6 +174,8 @@ function GroundStats({ store, venueIndexes, fmt, gender }: { store: any; venueIn
         </>
       )}
     </View>
+    <GroundPhaseHeat store={store} ms={ms} fmt={fmtName} fx={fx} />
+    </>
   );
 }
 

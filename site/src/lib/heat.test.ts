@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { heatClass, heatStep, rateClass, rateStep } from "./heat";
+import { heatClass, heatGridRows, heatStep, rateClass, rateStep, relativeHeat } from "./heat";
 
 describe("heat", () => {
   it("steps a value against the line by how far it cleared or missed", () => {
@@ -21,5 +21,22 @@ describe("heat", () => {
     expect(heatClass(2)).toContain("bg-primary");
     expect(heatClass(-2)).toContain("bg-miss");
     expect(rateClass(null)).toContain("bg-muted");
+  });
+
+  it("scales a grid min–max onto 0–1 and leaves gaps null", () => {
+    expect(relativeHeat([10, 20, null, 30])).toEqual([0, 0.5, null, 1]);
+    expect(relativeHeat([4, 4, 4])).toEqual([0.5, 0.5, 0.5]);
+    expect(relativeHeat([null, null])).toEqual([null, null]);
+  });
+
+  it("builds HeatGrid cells from numeric rows", () => {
+    const rows = heatGridRows([
+      { label: "PP", values: [12, 24] },
+      { label: "Death", values: [null, 36] },
+    ]);
+    expect(rows[0].cells[0]).toEqual({ text: "12", p: 0 });
+    expect(rows[1].cells[0]).toEqual({ text: "–", p: null });
+    expect(rows[1].cells[1].text).toBe("36");
+    expect(rows[1].cells[1].p).toBe(1);
   });
 });

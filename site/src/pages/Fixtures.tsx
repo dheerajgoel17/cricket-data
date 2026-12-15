@@ -1,11 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpOnSquareIcon, ChevronLeftIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
 import { matchShareText } from "@cricket/engine/share-text.js";
-import { matchIndexForFixture } from "@cricket/engine/innings-charts.js";
 import { sendShare, shareFixtureUrl } from "@/lib/share";
 import { fancyMarketPath } from "@/lib/fancy-path";
 import { track } from "@/lib/analytics";
@@ -44,7 +43,6 @@ import { NO_SCORE } from "@/components/app/fixture-card";
 import { CompactMatchStrip, LineScore, MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { LiveBoard, ScorecardBody, hasCard } from "@/components/app/live-board";
 import { MarketPanel } from "@/components/app/market-panel";
-import { FixtureInningsCharts } from "@/components/app/innings-charts";
 import { INNINGS_BALLS } from "@/lib/scorecard-names";
 import { MatchPreview } from "@/components/app/match-preview";
 import { FixtureGroundPanel, FixtureVenue, fixtureHasGround } from "@/components/app/fixture-ground";
@@ -58,7 +56,7 @@ const STAT_OPTIONS: [string, string][] = Object.entries(STATS).map(([k, v]: any)
 const HITS: [number, string][] = [[0.5, "50%+"], [0.6, "60%+"], [0.7, "70%+"], [0.8, "80%+"]];
 const fmtOf = (f: any) => (FORMATS.includes(f?.fmt) ? f.fmt : "T20");
 
-const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["preview", "Preview"], ["innings", "Innings"], ["ground", "Ground"], ["toss", "Toss"], ["oddeven", "Odd / Even"]];
+const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["preview", "Preview"], ["ground", "Ground"], ["toss", "Toss"], ["oddeven", "Odd / Even"]];
 
 /** One match header for scheduled, live and completed fixtures. */
 function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: boolean; onPin?: (pin: PinScore | null) => void }) {
@@ -167,8 +165,7 @@ export function FixturePage() {
   const teams: [string, number][] = fx ? [[fx.a, fx.a_ix], [fx.b, fx.b_ix]] : [];
   const known = teams.filter(([, i]) => i >= 0);
   const hasGround = fixtureHasGround(store, fx?.venue);
-  const hasInnings = useMemo(() => !!fx && matchIndexForFixture(store, fx) >= 0, [store, fx]);
-  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && (final && savedRows(saved, [fx.a, fx.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "ground" ? hasGround : k === "preview" ? known.length > 0 : k === "innings" ? hasInnings : true));
+  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && (final && savedRows(saved, [fx.a, fx.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "ground" ? hasGround : k === "preview" ? known.length > 0 : true));
   // old links: ?tab=markets → fancy; ?tab=form → preview (form lives on Preview now)
   const wanted = q.tab === "markets" ? "fancy" : q.tab === "form" ? "preview" : q.tab;
   const tab = tabs.some(([k]) => k === wanted) ? wanted : tabs[0][0];
@@ -214,7 +211,7 @@ export function FixturePage() {
     );
   }
   if (groundDetail) {
-    return <FixtureGroundPanel venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />;
+    return <FixtureGroundPanel venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, a_ix: fx.a_ix, b_ix: fx.b_ix, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />;
   }
   // Tight stack: header → sticky chrome → body. Compact sticky score appears once the detailed board scrolls away.
   return (
@@ -236,8 +233,7 @@ export function FixturePage() {
               <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex min-w-0 flex-col gap-tight">
           {tab === "props" && <HotProps teams={[fx.a, fx.b]} start={fx.start} fmt={fx.fmt} archive={archived ? doc : undefined} saved={final ? saved : null} archivedScore={match?.archivedSummary ? match : undefined} />}
           {tab === "preview" && <MatchPreview fx={fx} teams={known} fmt={fmt} match={match} />}
-          {tab === "innings" && <FixtureInningsCharts fx={fx} />}
-          {tab === "ground" && <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />}
+          {tab === "ground" && <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, a_ix: fx.a_ix, b_ix: fx.b_ix, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />}
           {tab === "toss" && <Toss fx={fx} doc={doc.data} q={q} setQ={setQ} />}
           {tab === "oddeven" && <OddEven embedded fx={fx} q={q} setQ={setQ} />}
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}
