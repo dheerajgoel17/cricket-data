@@ -42,6 +42,8 @@ import { EmptyState } from "@/ui/empty-state";
 import { InfoButton } from "@/ui/info-button";
 import { OddEven } from "@/ui/odd-even";
 import { Toss } from "@/ui/toss";
+import { FixtureInningsCharts } from "@/ui/innings-charts";
+import { matchIndexForFixture } from "@cricket/engine/innings-charts.js";
 import { GridFilters, TrendList } from "@/ui/grid-table";
 import { useScreenInsets } from "@/ui/insets";
 import { MatchAccordions, ScorecardCard } from "@/ui/live-board";
@@ -82,7 +84,11 @@ export default function FixturePage() {
   const saved = useSavedInplay(f?.id ?? id);
   const final = item?.state === "final";
   const books = useMemo(() => (f ? fixtureBooks(doc, f) : { props: false, fancy: false }), [doc, f]);
-  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && (final && savedRows(saved, [f.a, f.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : true)), [books, doc, f, final, saved]);
+  const stats = useStore();
+  const store: any = stats.data?.store;
+  const rz = stats.data?.rz;
+  const hasInnings = useMemo(() => !!f && !!store?.M && matchIndexForFixture(store, f) >= 0, [f, store]);
+  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["innings", "Innings"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && (final && savedRows(saved, [f.a, f.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : k === "innings" ? hasInnings : true)), [books, doc, f, final, saved, hasInnings]);
   const [tabAsked, setTab] = useState<string | undefined>(tabParam);
   useEffect(() => { setTab(tabParam); }, [id, tabParam]);
   const tab = tabs.some(([k]) => k === tabAsked) ? tabAsked! : tabs[0][0];
@@ -91,9 +97,6 @@ export default function FixturePage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [draft, setDraft] = useState({ win: DEFAULTS.win, sort: DEFAULTS.sort, team: DEFAULTS.team });
   const { rows, isLoading, scoring, error, soFarOf, outOf, matchOf } = useHotView(scope, undefined, archived ? doc : undefined, filters.inns === "all" ? undefined : filters.inns);
-  const stats = useStore();
-  const store: any = stats.data?.store;
-  const rz = stats.data?.rz;
   const quoted = useMemo<Row[]>(() => {
     if (!f) return [];
     const resolve = store && rz ? (name: string, sides: string[]) => resolveBookPlayer(name, sides, rz, store, (side) => store.teams.findIndex((t: any) => teamKey(t.n) === teamKey(side))) : null;
@@ -238,6 +241,8 @@ export default function FixturePage() {
                   <View style={[styles.pad, { paddingTop: 0 }]}><MatchFancy key={`${f.id}`} fx={f} teams={known} fmt={fmt} doc={doc} mode="list" /></View>
                   <SavedInplay key={`saved-${f.id}`} doc={saved} sides={[f.a, f.b]} book={doc} />
                 </>
+              ) : tab === "innings" ? (
+                <View style={[styles.pad, { paddingTop: 0 }]}><FixtureInningsCharts key={f.id} fx={f} /></View>
               ) : tab === "toss" ? (
                 <Toss key={f.id} fx={f} doc={doc} />
               ) : tab === "oddeven" ? (

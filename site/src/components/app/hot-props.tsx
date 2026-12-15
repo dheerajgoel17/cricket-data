@@ -9,14 +9,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
 import { LIVE_TTL_MS, displayStanding, liveForFixture, lineNotIn, linePlayerTeam, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
-import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, patchHotQuotes, prematchLines, propQuoteRows, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { isDualLiveProp, partitionPropRows, propOpened, savedPropMarkets } from "@cricket/engine/inplay-lines.js";
 import { LINE_PHASES, pickLinePhase, type LinePhase } from "@/lib/line-phase";
 import { Tick } from "./tick";
 import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture, scopeTag } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
 import { STATS } from "@cricket/engine/rules.js";
-import { edgeTag, modelSide, propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
+import { edgeTag, expectedLabel, modelProbLabel, modelSide, nbFitTag, propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { sameVenue } from "@cricket/engine/markets.js";
@@ -66,7 +66,7 @@ const pctClass = (p: number | null) => (p == null ? "text-muted-foreground" : p 
 
 /** One book's own line and over price for the row's player and stat (`bookQuotes`); `best` marks the friendliest one when 2+ books quote. */
 type Quote = { source: string; name: string; line: number; over: number | null; under: number | null; best: boolean; live?: boolean; opened?: number; underAt?: { line: number; price: number }; underOnly?: boolean; moved?: { from: number; to: number; at: string; n: number } };
-interface Row { subLines?: SubLine[]; gender: number | null; comp: string; day: number; idx: number; pid: string; inn: number; name: string; bookName: string; settled?: number | null; stored?: number | null; voided?: boolean; team: string; opp: string; stat: string; line: number; fmt: string; match: string; start: string; over: number; under: number; quotes: Quote[]; prior: number | null; l5: any; l10: any; season: any; h2h: any; ven: any; venue: string; edge: number | null; side?: "over" | "under"; last: { v: number | null; s: string }[]; max: number }
+interface Row { subLines?: SubLine[]; gender: number | null; comp: string; day: number; idx: number; pid: string; inn: number; name: string; bookName: string; settled?: number | null; stored?: number | null; voided?: boolean; team: string; opp: string; stat: string; line: number; fmt: string; match: string; start: string; over: number; under: number; quotes: Quote[]; prior: number | null; l5: any; l10: any; season: any; h2h: any; ven: any; venue: string; edge: number | null; side?: "over" | "under"; last: { v: number | null; s: string }[]; max: number; expected?: number; model_prob?: number }
 type HistorySeed = { v: number; build: string; generated_at_utc: string; rows: Record<string, any> };
 
 /**
@@ -143,7 +143,7 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
         // once the match itself is in the data, its result is his game of that day against this side
         const settled: number | null | undefined = gameOfMatch(entries.filter((e) => norm(e.opp) === norm(opp)), b.start_utc)?.value;
         out.push({ gender, comp: String(b.competition || l.competition || ""), day: hotDay(b.start_utc, l.fmt, now), idx, pid: l.pid, inn, name: resolvePlayerLabel(store.playerName(idx), { bookName: l.book_name, catalogName: names?.[l.pid] }), bookName: l.book_name || "", team: l.team, opp, stat: l.stat, line: main.line, fmt: l.fmt, match: b.match, start: b.start_utc, over, under, quotes: bookQuotes(b.lines), l5, l10, season, h2h, ven, venue,
-          prior: main.prob ?? null, edge: null, last, settled, stored: l.result ?? null, max: Math.max(main.line * 1.5, ...last.map((x) => x.v ?? 0), 1) }); // `result`: the archive file's stored result for this player and stat
+          prior: main.prob ?? null, edge: null, last, settled, stored: l.result ?? null, max: Math.max(main.line * 1.5, ...last.map((x) => x.v ?? 0), 1), ...nbFit(main.expected != null || main.model_prob != null ? main : l) }); // `result`: the archive file's stored result for this player and stat
       };
       // Started matches' files go first, and that first file is fetched alone so its rows can show before the rest of the day's files.
       // Later files come several at a time. A few plans run at once, giving the main thread back in between. Rows are published as they land.
@@ -337,15 +337,25 @@ export function PropLineMeta({ r, soFar, out, density }: { r: Row; soFar: SoFar 
   }
   const price = under ? r.under : r.over;
   return (
-    <span className="flex min-w-0 items-center gap-x-tight text-callout font-sans font-label leading-snug text-foreground">
-      {!binary && <span className={cn("shrink-0", under ? "text-miss" : "text-primary")}>{propSideLabel(r.stat, under)}</span>}
-      {!binary && <span className="shrink-0 tabular-nums">{r.line}</span>}
-      <span className="min-w-0 truncate">{label}{scope ? ` · ${scope}` : ""}</span>
-      {binary ? (density !== "dense" && <span className="shrink-0 font-condensed tabular-nums text-muted-foreground">{[r.over > 1 && "Yes " + odds(r.over), r.under > 1 && "No " + odds(r.under)].filter(Boolean).join(" · ")}</span>)
-        : price > 1 ? <span className="shrink-0 font-condensed tabular-nums text-muted-foreground">{odds(price)}</span> : null}
-      {stamp ? <ResultStamp kind={stamp} /> : null}
-    </span>
+    <>
+      <span className="flex min-w-0 items-center gap-x-tight text-callout font-sans font-label leading-snug text-foreground">
+        {!binary && <span className={cn("shrink-0", under ? "text-miss" : "text-primary")}>{propSideLabel(r.stat, under)}</span>}
+        {!binary && <span className="shrink-0 tabular-nums">{r.line}</span>}
+        <span className="min-w-0 truncate">{label}{scope ? ` · ${scope}` : ""}</span>
+        {binary ? (density !== "dense" && <span className="shrink-0 font-condensed tabular-nums text-muted-foreground">{[r.over > 1 && "Yes " + odds(r.over), r.under > 1 && "No " + odds(r.under)].filter(Boolean).join(" · ")}</span>)
+          : price > 1 ? <span className="shrink-0 font-condensed tabular-nums text-muted-foreground">{odds(price)}</span> : null}
+        {stamp ? <ResultStamp kind={stamp} /> : null}
+      </span>
+      {density !== "dense" && !out ? <NbFitMark expected={r.expected} modelProb={r.model_prob} /> : null}
+    </>
   );
+}
+
+/** Pipeline NB mean + P(over). Distinct from hit-rate ScanEdge / "Model edge". Hidden when the line has no fit. */
+export function NbFitMark({ expected, modelProb, className }: { expected?: number | null; modelProb?: number | null; className?: string }) {
+  const tag = nbFitTag(expected, modelProb);
+  if (!tag) return null;
+  return <span className={cn("label-cap min-w-0 truncate text-caption text-muted-foreground", className)} title="Negative-binomial expected and P(over); not the hit-rate Model edge">{tag}</span>;
 }
 
 export function RateCell({ p, n }: { p: number | null; n?: number }) {
@@ -420,6 +430,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
             <ColHead id="season" label={year} win={win} onWin={onWin} className="px-snug" />
             <ColHead id="h2h" label="H2H" win={win} onWin={onWin} className="px-snug" />
             <ColHead id="ven" label="Ground" win={win} onWin={onWin} className="px-snug" />
+            <ColHead label="Expected" win={win} onWin={onWin} align="right" className="pl-snug pr-snug" />
             <ColHead label="Model edge" win={win} onWin={onWin} align="right" className="pl-snug pr-snug" />
             <th className={cn(TH_BASE, "w-10 pr-gutter text-muted-foreground")}><span className="sr-only">Watchlist</span></th>
           </tr>
@@ -448,6 +459,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
                 <td className={TD_MID}><RateCell p={r.season.p} n={r.season.played} /></td>
                 <td className={TD_MID}><RateCell p={r.h2h.p} n={r.h2h.played} /></td>
                 <td className={TD_MID} title={r.venue}><span className="grid min-w-0 gap-hair"><RateCell p={r.ven.p} n={r.ven.played} />{ground ? <span className="truncate text-caption text-muted-foreground">{ground}</span> : null}</span></td>
+                <td className={cn(TD_MID, "text-right font-condensed text-title font-label tabular-nums", out || r.expected == null ? "text-muted-foreground" : "text-foreground")}>{out || r.expected == null ? "–" : <><span>{expectedLabel(r.expected)}</span>{r.model_prob != null ? <span className="block label-cap text-caption font-label text-muted-foreground">NB p {modelProbLabel(r.model_prob)}</span> : null}</>}</td>
                 <td className={cn(TD_MID, "text-right font-condensed text-title font-label tabular-nums", edgeTone)}>{out || r.edge == null ? "–" : <><span>{`${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}`}</span><span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span></>}</td>
                 <td className={cn(TD_END, "w-10 pl-tight")}>{r.idx >= 0 && r.stat !== "caught" ? <PropStar idx={r.idx} stat={r.stat} line={r.line} fmt={fmtIndex(r.fmt)} /> : null}</td>
               </tr>

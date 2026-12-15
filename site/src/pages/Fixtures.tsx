@@ -211,7 +211,7 @@ export function FixturePage() {
     );
   }
   if (groundDetail) {
-    return <FixtureGroundPanel venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />;
+    return <FixtureGroundPanel venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, a_ix: fx.a_ix, b_ix: fx.b_ix, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />;
   }
   // Tight stack: header → sticky chrome → body. Compact sticky score appears once the detailed board scrolls away.
   return (
@@ -233,7 +233,7 @@ export function FixturePage() {
               <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex min-w-0 flex-col gap-tight">
           {tab === "props" && <HotProps teams={[fx.a, fx.b]} start={fx.start} fmt={fx.fmt} archive={archived ? doc : undefined} saved={final ? saved : null} archivedScore={match?.archivedSummary ? match : undefined} />}
           {tab === "preview" && <MatchPreview fx={fx} teams={known} fmt={fmt} match={match} />}
-          {tab === "ground" && <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />}
+          {tab === "ground" && <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, a_ix: fx.a_ix, b_ix: fx.b_ix, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />}
           {tab === "toss" && <Toss fx={fx} doc={doc.data} q={q} setQ={setQ} />}
           {tab === "oddeven" && <OddEven embedded fx={fx} q={q} setQ={setQ} />}
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}

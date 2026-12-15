@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { ChevronRightIcon, MapPinIcon } from "@heroicons/react/24/outline";
+import { MapPinIcon, UserIcon } from "@heroicons/react/24/outline";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { RULES } from "@cricket/engine/rules.js";
 import { groundRows } from "@cricket/engine/markets.js";
@@ -17,6 +17,7 @@ import { DirectorySearch, Field, NativeSelect } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { PlayerBadge, TeamBadge } from "@/components/app/badges";
 import { FORMATS } from "@cricket/engine/util.js";
+import { umpireDirectory } from "@cricket/engine/umpires.js";
 import { useQ } from "@/components/app/forms";
 import { setTitle } from "@/lib/title";
 void localWhen; void num; void tzName; void TeamBadge;
@@ -52,6 +53,9 @@ export function OddsPage() {
 
 const GLOSS: [string, string, string, string][] = [
   ["Hit rate", "Basic", "Prices", "Share of eligible games that finished on the chosen side of the line. Over means above the line, and under means below it. A result exactly on the line is left out of the rate."],
+  ["Model edge", "Basic", "Prices", "The hit-rate edge on a prop row: the player's record over the window shown, pulled toward the market's no-vig chance, times the best listed price, minus 1. No figure under ten games. It is not the negative-binomial model."],
+  ["Expected", "Intermediate", "Prices", "The negative-binomial model's mean for this player, stat and format on a prop row. Shown only when the hourly pipeline fitted that whole-match line. Distinct from Model edge."],
+  ["NB p", "Intermediate", "Prices", "The same model's probability the player finishes over the listed line. Omitted when there is no fit. Not the hit-rate Model edge."],
   ["Fair decimal price", "Basic", "Prices", "1 ÷ hit rate. The price at which the historical rate breaks even, with no bookmaker margin."],
   ["Line", "Basic", "Prices", "The threshold in a prop, e.g. sixes over 0.5 or runs over 24.5."],
   ["Similar in-play lines", "Basic", "Form", "How recent live batter-run lines finished in comparable T20 or ODI innings. The comparison uses runs scored, balls faced and runs needed to go over. Each batter innings counts once in the comparison."],
@@ -192,6 +196,39 @@ export function TeamsPage() {
         media: tab === "teams" ? <TeamBadge name={n} size="md" /> : <MapPinIcon className="size-5 text-muted-foreground" aria-hidden />,
       }))} /> :
         <EmptyState compact title={`No ${tab} found`} body="Try a different search." />}
+    </div>
+  );
+}
+
+export function UmpiresPage() {
+  setTitle("Cricket umpire stats");
+  const { store } = useData();
+  const [q, setQ] = useQ();
+  const [text, setText] = useState(q.q || "");
+  const t = text.trim();
+  const rows = useMemo(() => (t.length < 2 ? [] : umpireDirectory(store.index, { q: t, limit: 40 })), [t, store.index]);
+  const change = (v: string) => { setText(v); setQ({ q: v }); };
+  if (!store.index.um) {
+    return (
+      <div className="flex flex-col gap-stack">
+        <PageTitle>Umpires</PageTitle>
+        <EmptyState compact title="Umpire data not built yet" body="Rebuild site data from Base to list officials." />
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-stack">
+      <PageTitle>Umpires</PageTitle>
+      <DirectorySearch label="Search umpires" value={text} onChange={change} />
+      {t.length < 2 ? <EmptyState compact title="Type at least two letters" body="Search finds umpires by name." />
+        : !rows.length ? <EmptyState compact title={`No umpire matches “${t}”`} body="Try another spelling." /> : (
+          <DirectoryList label="Umpires" rows={rows.map((u) => ({
+            key: u.idx, to: `/umpire/${u.idx}`,
+            media: <UserIcon className="size-5 text-muted-foreground" aria-hidden />,
+            title: u.name,
+            sub: `${FORMATS.filter((_: string, i: number) => (u.fm >> i) & 1).join(" ")}${u.last ? ` · last ${u.last}` : ""}`,
+            end: `${u.n} matches`,
+          }))} />)}
     </div>
   );
 }

@@ -43,8 +43,13 @@ def rel(url: str | None) -> str | None:
 
 
 def state_at(state: dict | None, suffix: str):
-    """Page state is keyed by endpoint URL; match by the trailing path so no host has to be written down."""
+    """Page state is keyed by endpoint URL; match by the trailing path so no host has to be written down.
+
+    The source appends a query string to some of those keys and has changed which ones over time
+    (`.../v3/getSC4?key=13W5`), so the query is dropped before the suffix is compared: a key that now
+    carries `?key=...` would otherwise stop matching and the page would read as having no card at all.
+    """
     for k, v in (state or {}).items():
-        if k.endswith(suffix):
+        if k.split("?", 1)[0].endswith(suffix):
             return v
     return None

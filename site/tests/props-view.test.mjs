@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { profileParts, edgeTag, expectedEnd, groundNote, homeProps, modelSide, seriesChips, sideRate } from "@cricket/engine/props-view.js";
+import { profileParts, edgeTag, expectedEnd, expectedLabel, groundNote, homeProps, modelProbLabel, modelSide, nbFitTag, seriesChips, sideRate } from "@cricket/engine/props-view.js";
 
 // shrunk chance = (hits + 10 * market chance) / (played + 10); edge = chance * price - 1 (stats.js sideEdge)
 
@@ -31,6 +31,18 @@ test("modelSide: a side with no price is not claimed", () => {
   const r = modelSide({ hits: 2, played: 10 }, 0.5, 2, 0);
   assert.equal(r.side, "over");
   assert.ok(Math.abs(r.edge + 0.3) < 1e-12);
+});
+
+test("nbFitTag is the pipeline expected / NB p, omitted without a fit, and is not the hit-rate edge tag", () => {
+  assert.equal(expectedLabel(22.4), "22.4");
+  assert.equal(expectedLabel(null), "");
+  assert.equal(modelProbLabel(0.41), "41%");
+  assert.equal(modelProbLabel(undefined), "");
+  assert.equal(nbFitTag(22.4, 0.41), "Expected 22.4 · NB p 41%");
+  assert.equal(nbFitTag(22.4, null), "Expected 22.4");
+  assert.equal(nbFitTag(null, 0.41), "NB p 41%");
+  assert.equal(nbFitTag(null, null), "");
+  assert.notEqual(nbFitTag(22.4, 0.41), edgeTag(0.1, "over"));
 });
 
 test("sideRate and edgeTag", () => {

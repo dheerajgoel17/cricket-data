@@ -414,12 +414,28 @@ def second_string(team: str) -> bool:
 
 
 def stated_innings(scorecard, teams: tuple[str, str]) -> list[dict]:
-    """Each innings' stated runs / wickets / balls under the match page's own team names (the player rows alone miss extras and run-outs)."""
+    """Each innings' stated runs / wickets / balls under the match page's own team names (the player rows alone miss extras and run-outs).
+
+    When the batting rows carry FOW runs/balls (Crex indices 5/6), ``fow`` / ``fowb`` are filled after
+    ``fix_fall`` so a totals-only provisional match can still place worm markers. Empty when unknown.
+    """
+    from .crex_scorecard import innings_falls
+
     def canon(n: str) -> str:
         return next((t for t in teams if names_match(n, t)), n)
 
-    return [{"team": canon(scorecard.teams.get(i.batting_team, "")), "runs": i.runs, "wickets": i.wickets, "balls": i.balls}
-            for i in scorecard.innings if i.runs is not None]
+    out = []
+    for i in scorecard.innings:
+        if i.runs is None:
+            continue
+        row = {"team": canon(scorecard.teams.get(i.batting_team, "")), "runs": i.runs, "wickets": i.wickets, "balls": i.balls}
+        fow, fowb = innings_falls(i)
+        if fow:
+            row["fow"] = fow
+            if fowb:
+                row["fowb"] = fowb
+        out.append(row)
+    return out
 
 
 def record_from_facts(entry: MatchEntry, facts: PageFacts, match_date: str, match_type: str = "",
