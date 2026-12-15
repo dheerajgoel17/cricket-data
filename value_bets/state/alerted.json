@@ -78,5 +78,15 @@
   "edge": 0.0577,
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-15T14:36:45.516079+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Thunder|2026-12-16|batter_runs||Matthew Gilkes under 18.5|18.5|under": {
+  "edge": 0.0573,
+  "start_utc": "2026-12-16T08:15:00Z",
+  "alerted_at": "2026-12-15T15:34:34.988641+00:00"
+ },
+ "female|Bangladesh Women|New Zealand Women|2026-12-17|batter_milestone||Sharmin Akhter 50+ yes|49.5|over": {
+  "edge": 0.0598,
+  "start_utc": "2026-12-17T22:00:00Z",
+  "alerted_at": "2026-12-15T15:34:34.988641+00:00"
  }
 }
