@@ -40,9 +40,9 @@ def test_normalizes_linked_trade_legs_without_public_source_text():
         **ROW,
         "legs": [
             {"type": "loss_cut", "posted_at": "2026-12-01T05:20:00Z", "team": "Example B",
-             "action": "back", "odds": 1.85, "units": 0.5, "evidence": ["caption", "screenshot"]},
+             "action": "back", "odds": 1.85, "units": 0.5, "evidence": ["caption", "receipt"]},
             {"type": "bookset", "posted_at": "2026-12-01T05:30:00Z", "team": "Example A",
-             "action": "lay", "odds": 1.72, "units": 0.25, "evidence": ["screenshot"]},
+             "action": "lay", "odds": 1.72, "units": 0.25, "evidence": ["receipt"]},
         ],
         "sheet_pnl_u": 0.0,
     }
@@ -53,7 +53,7 @@ def test_normalizes_linked_trade_legs_without_public_source_text():
         "tg:match_adda_plays:11:leg-2",
     ]
     assert tips[1]["parent_id"] == tips[2]["parent_id"] == tips[0]["id"]
-    assert tips[1]["trade_leg"] == {"type": "loss_cut", "evidence": ["caption", "screenshot"]}
+    assert tips[1]["trade_leg"] == {"type": "loss_cut", "evidence": ["caption", "receipt"]}
     assert tips[2]["pick"]["action"] == "lay"
     assert all(tip["text"] == tip["url"] == "" for tip in tips)
 
@@ -61,7 +61,7 @@ def test_normalizes_linked_trade_legs_without_public_source_text():
 def test_rejects_unpriced_or_unproven_trade_leg():
     leg = {"type": "exit", "posted_at": "2026-12-01T05:20:00Z", "team": "Example A",
            "action": "lay", "odds": 1.72, "units": 0.25, "evidence": ["screenshot"]}
-    for change in ({"units": None}, {"team": "Other"}, {"evidence": []}):
+    for change in ({"units": None}, {"team": "Other"}, {"evidence": []}, {"evidence": ["screenshot"]}):
         bad = {**ROW, "post": 12, "legs": [{**leg, **change}]}
         with pytest.raises(ValueError, match="entry 2 failed validation"):
             normalize([ROW, bad])

@@ -17,7 +17,8 @@ BASE_FIELDS = {"post", "posted_at", "start_utc", "match_a", "match_b", "market",
 OPTIONAL_FIELDS = {"legs", "sheet_pnl_u"}
 LEG_FIELDS = {"type", "posted_at", "team", "action", "odds", "units", "evidence"}
 LEG_TYPES = {"loss_cut", "bookset", "exit"}
-EVIDENCE = {"caption", "screenshot", "sheet", "scorecard"}
+EVIDENCE = {"caption", "screenshot", "sheet", "scorecard", "receipt"}
+# A quote, scorecard, or tracker result cannot prove the price and size of a matched hedge.
 _OVERS = re.compile(r"^overs_([1-9]\d?)$")
 
 
@@ -73,7 +74,7 @@ def normalize(rows):
                     raise ValueError
                 if leg["team"] not in (row["match_a"], row["match_b"]):
                     raise ValueError
-                if leg["action"] not in {"back", "lay"} or not isinstance(leg["evidence"], list) or not leg["evidence"] or any(tag not in EVIDENCE for tag in leg["evidence"]):
+                if leg["action"] not in {"back", "lay"} or not isinstance(leg["evidence"], list) or "receipt" not in leg["evidence"] or any(tag not in EVIDENCE for tag in leg["evidence"]):
                     raise ValueError
                 if any(type(leg[k]) not in (int, float) or not math.isfinite(leg[k]) for k in ("odds", "units")):
                     raise ValueError
