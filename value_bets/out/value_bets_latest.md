@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-15 18:00 IST
+# Cricket value bets - 2026-12-15 18:09 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 30 prices
 - **smarkets**: ok, 308 prices
-- **feedl**: ok, 556 prices, 17 events
+- **feedl**: ok, 574 prices, 17 events
 - **feedk**: ok, 298 prices, 6 events
 - **feedg**: ok, 40 prices, 5 events
 - **feede**: ok, 648 prices, 15 events
 - **feedf**: ok, 386 prices, 9 events
-- **feedj**: ok, 601 prices, 9 events
+- **feedj**: ok, 541 prices, 7 events
 - **feedh**: ok, 1552 prices, 44 events
-- **feedi**: ok, 2481 prices, 31 events
+- **feedi**: ok, 2613 prices, 33 events
 
-Matches starting in next 168h: **26**, markets priced: **414**, value bets: **9** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **26**, markets priced: **415**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -41,7 +41,9 @@ Matches starting in next 168h: **26**, markets priced: **414**, value bets: **9*
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-15 23:00 IST West Indies (Women) vs Pakistan (Women) / G2520 / Fatima Sana @ 14.00 (feedi_d): edge 52.0%, model 0.097, market 0.1149
+- 12-18 10:00 IST Sri Lanka (Women) vs Australia (Women) / G1007 / Ashleigh Gardner @ 12.50 (feedi_d): edge 49.0%, model None, market 0.1192
+- 12-18 10:00 IST Sri Lanka (Women) vs Australia (Women) / G2520 / Ashleigh Gardner @ 13.50 (feedi_d): edge 60.9%, model None, market 0.1192
 
 Unmatched team names (add to mappings/teams.csv): Amucc (male), Melbourne Pirates (male), Melbourne Wolves (male), South Australia (W) (female), South Australian (Women) (female), South Australian Scorpions (W) (female), South Australian Scorpions (female), Victorian Royals (male)
 
-Runtime 248.6s. Snapshot: `odds_20261215T123038Z.jsonl.gz`
+Runtime 194.1s. Snapshot: `odds_20261215T123946Z.jsonl.gz`
