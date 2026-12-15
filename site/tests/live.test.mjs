@@ -1833,3 +1833,23 @@ test("a named IPL Impact option is not excluded by the starting XI alone", async
   assert.equal(lineupRuleNotice({ series: "Big Bash League 2026-27", start: "2026-12-12T09:50Z" })?.id, "bbl16-designated-players");
   assert.equal(lineupRuleNotice({ series: "Women's Big Bash League", start: "2026-12-12T09:50Z" }), null);
 });
+
+test("a one-day match weather cut to fewer overs ends its innings, its bowlers' spells and its team totals at the new length", async () => {
+  const { reducedOvers, inningsLimit } = await import("@cricket/engine/live.js");
+  const base = { fmt: "ODI", status: "live", teams: [{ name: "Alpha" }, { name: "Beta" }] };
+  assert.deepEqual(reducedOvers({ ...base, summary: "Match reduced to 45 overs per side" }), { match: 45, chase: null });
+  assert.deepEqual(reducedOvers({ ...base, summary: "Beta need 50 runs in 10 overs" }), { match: null, chase: null }); // what is left, not the limit
+  assert.deepEqual(reducedOvers({ ...base, summary: "Target 190 in 40 overs" }), { match: null, chase: 40 });
+  assert.deepEqual(reducedOvers({ ...base, summary: "50 overs per side" }), { match: null, chase: null });
+  assert.deepEqual(reducedOvers({ ...base, fmt: "Test", summary: "reduced to 45 overs" }), { match: null, chase: null });
+  const cut = { ...base, note: "Rain: reduced to 45 overs", innings: [{ n: 1, team: "Alpha", runs: 230, wkts: 6, overs: 45 }] };
+  assert.equal(inningsLimit(cut, 1), 45);
+  assert.equal(inningsLimit({ ...cut, summary: "Target 200 in 42 overs" }, 2), 42);
+  assert.equal(inningsLimit(base, 1), 50);
+  assert.equal(fancyState(cut, { key: "team_total_runs", team: "Alpha" }), "final");
+  assert.equal(fancyState({ ...cut, note: "" }, { key: "team_total_runs", team: "Alpha" }), "live");
+  const bowler = { name: "B One", team: "Beta", ballsBowled: 54, wickets: 2 };
+  const spell = { ...cut, innings: [{ n: 1, team: "Alpha", runs: 150, wkts: 3, overs: 30 }], players: [bowler] };
+  assert.equal(liveState(spell, bowler, "wickets"), "final"); // nine overs is the most in a 45-over innings
+  assert.equal(liveState({ ...spell, note: "" }, bowler, "wickets"), "live");
+});

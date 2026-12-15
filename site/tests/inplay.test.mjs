@@ -236,3 +236,13 @@ test("the overs a line can be on: a limited-overs format's marks beyond now, a T
   assert.deepEqual(targetMarks({ max: null, overs: 150 }), [180]);
   assert.deepEqual(targetMarks(null), []);
 });
+
+test("an innings weather cut to fewer overs is read at that mark in past full-length innings", () => {
+  const live = { status: "live", fmt: "ODI", summary: "Match reduced to 45 overs per side", innings: [{ n: 1, team: "Alpha", runs: 20, wkts: 0, overs: 5 }] };
+  assert.deepEqual(liveInnings(live, 1), { team: "Alpha", innNo: 1, balls: 30, runs: 20, wkts: 0, overs: 5, max: 45, reduced: true });
+  assert.equal(liveInnings({ ...live, innings: [{ n: 1, team: "Alpha", runs: 230, wkts: 6, overs: 45 }] }, 1), null); // its overs are used
+  assert.equal(liveInnings({ ...live, summary: "" }, 1).max, 50);
+  const row = { pts: [[0, 0], [270, 230], [300, 260]], total: 260, wkts: 6, complete: true };
+  assert.equal(targetValue(row, { kind: "total" }), 260);
+  assert.equal(targetValue(row, { kind: "total", n: 45 }), 230);
+});
