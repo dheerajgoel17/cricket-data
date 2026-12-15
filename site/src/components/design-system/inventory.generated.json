@@ -1698,6 +1698,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/chips.tsx",
+      "mobile/src/ui/data-table.tsx",
       "mobile/src/ui/empty-state.tsx",
       "mobile/src/ui/mark-rows.tsx",
       "mobile/src/ui/motion.tsx",
@@ -3664,7 +3665,8 @@
       "site/src/components/app/book-badge.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/chip.tsx",
-      "site/src/components/app/fancy-filters.tsx"
+      "site/src/components/app/fancy-filters.tsx",
+      "site/src/components/app/page.tsx"
     ]
   }
 ]
