@@ -15,10 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
-### 2026-12-15 — Prop rows: Expected / NB p (pipeline fit)
-- **Path:** `site/src/components/app/hot-props.tsx` (`NbFitMark`, dense **Expected** column), `mobile/src/ui/prop-row.tsx`, `engine/props-view.js` (`nbFitTag`), catalogue `row-density-demos.tsx`
-- **Change:** Prop rows show the pipeline NB mean and P(over) when `book_lines.json` carries `expected` / `model_prob`. Labels are **Expected** and **NB p**, distinct from hit-rate **Model edge** / compact **Edge**. Both fields are omitted when there is no fit. Fancy rows are unchanged.
-- **Callers:** Hot props, fixture Props, Home mix compact meta, app PropRow; `/design-system` rows stage.
+### 2026-12-15 — Toss impact table; Ground stats p10–p90
+- **Path:** `site/packages/engine/toss.js` (`tossImpact`), `site/src/lib/ground.ts` (`groundSummary` percentiles), `site/src/pages/Toss.tsx`, `mobile/src/ui/toss.tsx`, `site/src/components/app/fixture-ground.tsx`, `mobile/src/ui/ground-page.tsx`, DesignSystem DataTable stage
+- **Change:** Toss tab mounts a decision × result table (bat / field × toss winner won / lost the match) on the existing `DataTable` + `EmptyState` (no new variant). Ground stats adds hairline p10–p90 rows for 1st inns, 2nd inns and powerplay from `pctiles` in the engine; `EmptyState` when the sample is empty; the existing amber small-sample note under 10 matches stays. Catalogue DataTable stage shows the toss-impact columns.
+- **Callers:** fixture Toss tab (web + app); Ground stats on `/venue/:id` and `/fixture/:id/ground` (web + app).
+- **PR:** #680
 
 ### 2026-12-14 — Reverted: the Dec 13 design changes
 - **Path:** shell, desktop layouts, empty states, labels and units, share cards (PRs #609, #611, #613, #615, #618)

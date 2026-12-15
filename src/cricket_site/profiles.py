@@ -1,6 +1,6 @@
 """Player profiles: role, batting hand and bowling style, read once per player from the source's public player page.
 
-    python -m cricket_site.profiles --site site/public/data --data data [--value-bets value_bets/out] [--limit 250] [--budget 600] [--pause 2]
+    python -m cricket_site.profiles --site site/public/data --data data [--value-bets value_bets/out] [--limit 500] [--budget 1200] [--pause 2]
 
 The page is the same one the photo map and the identity table already point at (``/player/<name>-<source id>``, found in the source's sitemap, robots-allowed; its API is never
 called). The "Role", "Bats" and "Bowls" rows are read off the HTML and reduced to a small fixed vocabulary:
@@ -140,9 +140,22 @@ def write_site(out: Path, data_dir: Path, links: dict[str, str]) -> dict:
     return doc
 
 
-def order(links: dict[str, str], priced: set[str], matches: dict[str, int]) -> list[str]:
-    """Source ids to fetch, priced players first, then by matches played (most first); ties by id so a run is repeatable."""
-    return [t[2] for t in sorted((pid not in priced, -matches.get(pid, 0), sid) for pid, sid in links.items())]
+def order(links: dict[str, str], priced: set[str], matches: dict[str, int], rows: dict[str, dict[str, str]] | None = None) -> list[str]:
+    """Source ids to fetch: priced first, then incomplete profiles (missing hand/style), then by matches (most first); ties by id.
+
+    Incomplete stored rows (role without bowl/bat) are re-queued ahead of never-fetched low-match players so squad and
+    matchup heatmaps gain style/hand coverage faster than a pure match-count order.
+    """
+    stored = rows or {}
+
+    def incomplete(sid: str) -> bool:
+        r = stored.get(sid) or {}
+        return bool(r.get("role") or r.get("bat") or r.get("bowl")) and not (r.get("bat") and (r.get("bowl") or r.get("role") in ("BAT", "WK")))
+
+    return [t[3] for t in sorted(
+        (pid not in priced, 0 if incomplete(sid) else 1, -matches.get(pid, 0), sid)
+        for pid, sid in links.items()
+    )]
 
 
 def run(site: Path, data_dir: Path, vb_dir: Path | None, limit: int, budget: float, pause: float, today: date | None = None, fetcher=None, sitemap: str | None = None) -> dict:
@@ -152,8 +165,21 @@ def run(site: Path, data_dir: Path, vb_dir: Path | None, limit: int, budget: flo
     idx = json.loads((site / "index.json").read_text(encoding="utf-8"))["players"]
     matches = dict(zip(idx["id"], idx["n"], strict=True))
     rows = load(data_dir)
-    todo = [s for s in order(links, set(identity.collect_books(vb_dir)), matches) if not known(rows.get(s), today)]
-    stats = {"linked": len(links), "stored": len(rows), "pending": len(todo), "fetched": 0, "found": 0, "empty": 0, "failed": 0}
+    # Re-fetch incomplete profiles (have some fields but missing hand/style) even when "known", so coverage improves.
+    def needs_fetch(sid: str) -> bool:
+        r = rows.get(sid)
+        if not known(r, today):
+            return True
+        if not r:
+            return True
+        if r.get("role") in ("BWL", "AR") and not r.get("bowl"):
+            return True
+        if (r.get("role") in ("BAT", "WK", "AR") or r.get("bowl")) and not r.get("bat"):
+            return True
+        return False
+
+    todo = [s for s in order(links, set(identity.collect_books(vb_dir)), matches, rows) if needs_fetch(s)]
+    stats = {"linked": len(links), "stored": len(rows), "pending": len(todo), "fetched": 0, "found": 0, "empty": 0, "failed": 0, "refreshed": 0}
     if not todo or limit <= 0:
         return stats
     try:
@@ -171,6 +197,7 @@ def run(site: Path, data_dir: Path, vb_dir: Path | None, limit: int, budget: flo
         url = by_id.get(sid)
         if not url:
             continue  # the source's list no longer has him
+        had = bool(rows.get(sid) and any(rows[sid].get(k) for k in ("role", "bat", "bowl")))
         try:
             prof = parse_profile(fetcher.get(url))
         except (urllib.error.URLError, OSError, PermissionError, ValueError):
@@ -181,6 +208,8 @@ def run(site: Path, data_dir: Path, vb_dir: Path | None, limit: int, budget: flo
         stats["fetched"] += 1
         rows[sid] = {"source_id": sid, **(prof or {"role": "", "bat": "", "bowl": ""}), "checked": today.isoformat()}
         stats["found" if prof and any(prof.values()) else "empty"] += 1
+        if had:
+            stats["refreshed"] += 1
         if stats["fetched"] % 25 == 0:
             save(data_dir, rows)
     if stats["fetched"]:
@@ -194,8 +223,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--site", default="site/public/data", help="the built site data (needs identity.json and index.json; profiles.json is written here)")
     ap.add_argument("--data", default="data")
     ap.add_argument("--value-bets", default="value_bets/out")
-    ap.add_argument("--limit", type=int, default=250, help="most pages to fetch this run")
-    ap.add_argument("--budget", type=float, default=600, help="stop fetching after this many seconds")
+    ap.add_argument("--limit", type=int, default=500, help="most pages to fetch this run")
+    ap.add_argument("--budget", type=float, default=1200, help="stop fetching after this many seconds")
     ap.add_argument("--pause", type=float, default=2.0, help="seconds between requests")
     a = ap.parse_args(argv)
     site, data = Path(a.site), Path(a.data)

@@ -1,0 +1,141 @@
+// Manhattan (runs per over) and worm (cumulative runs + wicket markers) from matches.json `ov` / `fow` / `fowb`.
+// Pure: every figure comes from the published columns. A missing tape is null — never a fake zero.
+
+/**
+ * Runs scored in each completed over from a cumulative over tape.
+ * `ov[i]` = total runs after over i+1; bar[i] = ov[i] - (ov[i-1] ?? 0).
+ * Empty / missing tape → null (caller shows “not recorded”).
+ */
+export function manhattanBars(ov) {
+  if (!Array.isArray(ov) || !ov.length) return null;
+  const bars = [];
+  for (let i = 0; i < ov.length; i++) {
+    const cur = Number(ov[i]);
+    if (!Number.isFinite(cur)) return null;
+    const prev = i ? Number(ov[i - 1]) : 0;
+    bars.push({ over: i + 1, runs: cur - (Number.isFinite(prev) ? prev : 0), cum: cur });
+  }
+  return bars;
+}
+
+/**
+ * Worm points: one per completed over — `{ over, runs }` cumulative.
+ */
+export function wormSeries(ov) {
+  if (!Array.isArray(ov) || !ov.length) return null;
+  return ov.map((runs, i) => ({ over: i + 1, runs: Number(runs) })).filter((p) => Number.isFinite(p.runs));
+}
+
+/**
+ * Exact over index (1-based, fractional) from legal balls at the fall, using balls-per-over.
+ * e.g. 7 legal balls at bpo 6 → over 2.1 (second over, first ball).
+ */
+export function overFromBalls(balls, bpo = 6) {
+  const n = Number(balls), bp = Number(bpo) || 6;
+  if (!Number.isFinite(n) || n < 0 || bp < 1) return null;
+  if (n === 0) return 0;
+  const completed = Math.floor((n - 1) / bp);
+  const ballInOver = ((n - 1) % bp) + 1;
+  return completed + ballInOver / 10;
+}
+
+/**
+ * Approximate wicket over from the tape alone: first completed over whose cumulative ≥ fall score.
+ * Mid-over wickets snap forward (audit: exact only ~44% without fowb).
+ */
+export function approxOverFromTape(ov, score) {
+  if (!Array.isArray(ov) || !ov.length || !Number.isFinite(Number(score))) return null;
+  const s = Number(score);
+  for (let i = 0; i < ov.length; i++) {
+    if (Number(ov[i]) >= s) return i + 1;
+  }
+  return ov.length;
+}
+
+/**
+ * Wicket markers for a worm: `{ wicket, runs, over, exact }`.
+ * Prefer `fowb` (legal balls) for exact placement; else approximate from `ov` and set exact=false.
+ */
+export function wicketMarks(fow, fowb, ov, bpo = 6) {
+  if (!Array.isArray(fow) || !fow.length) return [];
+  const out = [];
+  for (let i = 0; i < fow.length; i++) {
+    const runs = Number(fow[i]);
+    if (!Number.isFinite(runs)) continue;
+    const balls = Array.isArray(fowb) && fowb[i] != null ? Number(fowb[i]) : null;
+    let over = balls != null && Number.isFinite(balls) ? overFromBalls(balls, bpo) : null;
+    let exact = over != null;
+    if (over == null) over = approxOverFromTape(ov, runs);
+    if (over == null) continue;
+    out.push({ wicket: i + 1, runs, over, exact });
+  }
+  return out;
+}
+
+/**
+ * Full chart payload for one innings row of a match: bars, worm, markers, and whether markers are exact.
+ * Returns null when there is no over tape (provisional totals-only / not yet published).
+ */
+export function inningsChart(ov, fow = [], fowb = [], bpo = 6) {
+  const bars = manhattanBars(ov);
+  if (!bars) return null;
+  const worm = wormSeries(ov) || [];
+  const marks = wicketMarks(fow, fowb, ov, bpo);
+  return {
+    bars,
+    worm,
+    marks,
+    exactMarks: marks.length > 0 && marks.every((m) => m.exact),
+    approxMarks: marks.some((m) => !m.exact),
+  };
+}
+
+/**
+ * Find the matches.json index for a schedule fixture (same sides, format, start day ±1).
+ * Returns -1 when the history has not landed yet (upcoming, or not in the build).
+ */
+export function matchIndexForFixture(store, fx) {
+  const M = store?.M;
+  if (!M?.id || !fx) return -1;
+  const a = fx.a_ix, b = fx.b_ix;
+  if (!(a >= 0) || !(b >= 0)) return -1;
+  const day = String(fx.start || fx.date || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return -1;
+  const fmtName = fx.fmt || "T20";
+  const formats = store.index?.formats || ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"];
+  const fmt = formats.indexOf(fmtName);
+  if (fmt < 0) return -1;
+  const dayMs = Date.parse(`${day}T00:00:00Z`);
+  let best = -1, bestDist = Infinity;
+  for (let m = 0; m < store.n; m++) {
+    if (M.f[m] !== fmt) continue;
+    if (!((M.a[m] === a && M.b[m] === b) || (M.a[m] === b && M.b[m] === a))) continue;
+    const dist = Math.abs(Date.parse(`${M.d[m]}T00:00:00Z`) - dayMs);
+    if (dist <= 36 * 3600 * 1000 && dist < bestDist) { best = m; bestDist = dist; }
+  }
+  return best;
+}
+
+/**
+ * Every innings chart for a match index, labelled by batting side name when possible.
+ * `bpo` defaults from `M.bpo[m]` or 6.
+ */
+export function matchInningsCharts(store, m) {
+  const M = store?.M;
+  if (m == null || m < 0 || !M?.ov?.[m]) return [];
+  const bpo = Number(M.bpo?.[m]) || 6;
+  const inns = M.inn?.[m] || [];
+  const out = [];
+  for (let k = 0; k < (M.ov[m] || []).length; k++) {
+    const chart = inningsChart(M.ov[m][k], M.fow?.[m]?.[k] || [], M.fowb?.[m]?.[k] || [], bpo);
+    if (!chart) continue;
+    const teamIx = inns[k]?.[0];
+    out.push({
+      i: k,
+      teamIx: teamIx ?? -1,
+      team: teamIx >= 0 ? store.teamName(teamIx, true) : `Innings ${k + 1}`,
+      ...chart,
+    });
+  }
+  return out;
+}

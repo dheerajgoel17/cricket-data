@@ -20,11 +20,25 @@ export function squadPlayers(store, teamIdx, fmt, nFx = 10, max = 24) {
   return out.sort((x, y) => store.P.n[y] - store.P.n[x]).slice(0, max);
 }
 
-/** Rows for the list: `{ p, pid, name, group, role }` (role = the profile's label for it, "" when unknown). */
+/** Profile subtitle parts for a squad row: role label, batting hand code, bowling-style label (only when known — never guessed). */
+export function squadProfileLine(profiles, pid) {
+  const p = pid ? profiles?.p?.[pid] : null;
+  if (!p) return { role: "", detail: "" };
+  const l = profiles?.l || {}, parts = [];
+  const role = p.r ? (l.r?.[p.r] || p.r) : "";
+  if (role) parts.push(role);
+  if (p.b) parts.push(p.b);
+  if (p.w) parts.push(l.w?.[p.w] || p.w);
+  return { role, detail: parts.join(" · ") };
+}
+
+/** Rows for the list: `{ p, pid, name, group, role, detail }` (`detail` = role · hand · style when known). */
 export function squadRows(players, { idOf, nameOf, profiles }) {
   return players.map((p) => {
-    const code = profiles?.p?.[idOf(p)]?.r;
-    return { p, pid: idOf(p), name: nameOf(p), group: roleGroup(code), role: code ? profiles?.l?.r?.[code] || code : "" };
+    const pid = idOf(p);
+    const code = profiles?.p?.[pid]?.r;
+    const { role, detail } = squadProfileLine(profiles, pid);
+    return { p, pid, name: nameOf(p), group: roleGroup(code), role, detail };
   });
 }
 

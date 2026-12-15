@@ -73,5 +73,10 @@
   "edge": 0.0503,
   "start_utc": "2026-12-16T08:15:00Z",
   "alerted_at": "2026-12-15T13:34:47.272615+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-16|batter_runs||Virat Kohli under 43.5|43.5|under": {
+  "edge": 0.0577,
+  "start_utc": "2026-12-16T08:30:00Z",
+  "alerted_at": "2026-12-15T14:36:45.516079+00:00"
  }
 }
