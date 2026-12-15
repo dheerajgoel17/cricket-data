@@ -7,6 +7,7 @@ import { odds, num, pc } from "@/lib/format";
 import { Chips, DataTable, Muted, OddsText, Panel, StatGridCards, StatTile } from "./page";
 import { EmptyState } from "./empty-state";
 import { ChartBars } from "./chart";
+import { HitRateCurve } from "./hit-rate-curve";
 import { RateHeatStrip } from "./viz";
 import { rateClass } from "@/lib/heat";
 import { cn } from "@/lib/utils";
@@ -81,8 +82,13 @@ function PlayerProp({ r }: { r: any }) {
         </> : null}
       </StatGridCards>
       {r.player.alternatives?.length ? <Muted>Also matched: {r.player.alternatives.join(", ")} (be more specific to pick another).</Muted> : null}
-      {r.chart?.entries.length ? <Panel title={`${r.player.name}: ${r.statLabel}`}><ChartBars entries={r.chart.entries.slice(-20)} line={r.chart.line} side={r.chart.side} height={260} animateKey={r.title} />
-        <div className="text-center"><Link className="text-callout text-primary" to={`/player/${r.player.idx}?stat=${r.plan.stat}${Number.isInteger(r.fmt) ? `&fmt=${r.fmt}` : ""}${r.line != null ? `&line=${r.line}` : ""}&side=${r.chart.side}`}>Open the full player page →</Link></div></Panel> : null}
+      {r.chart?.entries.length ? <Panel title={`${r.player.name}: ${r.statLabel}`}>
+        <div className="flex flex-col gap-stack">
+          <ChartBars entries={r.chart.entries.slice(-20)} line={r.chart.line} side={r.chart.side} height={260} animateKey={r.title} />
+          <HitRateCurve entries={r.chart.entries.slice(-20)} line={r.chart.line} side={r.chart.side} />
+          <div className="text-center"><Link className="text-callout text-primary" to={`/player/${r.player.idx}?stat=${r.plan.stat}${Number.isInteger(r.fmt) ? `&fmt=${r.fmt}` : ""}${r.line != null ? `&line=${r.line}` : ""}&side=${r.chart.side}`}>Open the full player page →</Link></div>
+        </div>
+      </Panel> : null}
       {r.corr ? (
         <div className="flex flex-col gap-snug">
           <h3 className="text-body font-label">When {r.statLabel.toLowerCase()} {side} {r.chart?.line ?? r.line} hits</h3>

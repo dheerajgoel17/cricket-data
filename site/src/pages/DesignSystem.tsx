@@ -34,6 +34,7 @@ import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
+import { HitRateCurve } from "@/components/app/hit-rate-curve";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
@@ -109,7 +110,7 @@ const PAGE_WHEN: Record<string, string> = {
   buttons: "One primary action per region. Prefer h-control rounded-full for product CTAs. Match / row status marks use StatusLabel tones — never fork LIVE colours at the call site.",
   chips: "Chip / PillGroup for filters; PillTabs when panels switch with the selection.",
   feedback: "Every empty, unknown, or error list uses EmptyState — never a bare spinner or blank panel.",
-  data: "StatTile for glances; ChartBars for line history; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
+  data: "StatTile for glances; ChartBars for line history; HitRateCurve for hit rate across lines; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
   rows: "Breakpoint density, not page chrome. PropLines + FancyLines share SCAN_ROW_GRID / ScanEdge.",
   tips: "Reuse TipCard / TipsHero — no page-local tip row forks. Stats framing only (past data, not advice).",
   forms: "LiveForm for filters that apply as you change them; pair Field with NativeSelect or Input.",
@@ -125,7 +126,7 @@ const PAGE_SOURCE: Record<string, string> = {
   buttons: "components/ui/button.tsx · status-label.tsx",
   chips: "components/app/pill-group.tsx",
   feedback: "components/app/empty-state.tsx",
-  data: "components/app/page.tsx · chart.tsx · match-scoreboard.tsx · live-board.tsx · badges.tsx · line-ladder.tsx · book-table.tsx",
+  data: "components/app/page.tsx · chart.tsx · hit-rate-curve.tsx · match-scoreboard.tsx · live-board.tsx · badges.tsx · line-ladder.tsx · book-table.tsx",
   rows: "components/design-system/row-density-demos.tsx → hot-props PropLines · fancy-lines FancyLines",
   tips: "components/app/tip-card.tsx · mobile/src/ui/tip-card.tsx",
   forms: "components/app/forms.tsx",
@@ -177,6 +178,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("iOS controls"), label: "iOS controls" },
     { id: slugify("StatTile + Panel"), label: "StatTile" },
     { id: slugify("ChartBars"), label: "ChartBars" },
+    { id: slugify("HitRateCurve"), label: "HitRateCurve" },
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
     { id: slugify("StickyFilterBand + flush header"), label: "StickyFilterBand" },
     { id: slugify("DetailSplit + StickyPanel"), label: "DetailSplit" },
@@ -627,9 +629,14 @@ export function DesignSystemPage() {
             <Panel title="Panel"><Muted>Not for bleed stats tables.</Muted></Panel>
           </div>
         </PreviewFrame>
-        <PreviewFrame title="ChartBars" description="Last fixtures vs a line — hit / miss / push / DNP / void. Fancy ValueBars width recipe (flex-1, no y-axis ticks); line badge on the right. Player + ResultView." canvasClassName="items-stretch bg-card" source="components/app/chart.tsx">
+        <PreviewFrame title="ChartBars" description="Last fixtures vs a line — hit / miss / push / DNP / void. Fancy ValueBars width recipe (flex-1, no y-axis ticks); faint 50%/100% rails; line badge on the right. Player + ResultView." canvasClassName="items-stretch bg-card" source="components/app/chart.tsx">
           <div className="w-full min-w-0 py-snug">
             <ChartBars entries={CHART_DEMO} line={28.5} side="over" height={220} animateKey="ds-chart" label="Runs over 28.5" />
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="HitRateCurve" description="Hit rate at each half-line from the same ChartBars entries (engine hitRateCurve). Exact rates, 0–100% axis, no smoothing. Tap a point to pick that line. Player + ResultView; app twin ui/hit-rate-curve." canvasClassName="items-stretch bg-card" source="components/app/hit-rate-curve.tsx · engine/windows.js">
+          <div className="w-full min-w-0 py-snug">
+            <HitRateCurve entries={CHART_DEMO} line={28.5} side="over" label="Runs hit rate by line" />
           </div>
         </PreviewFrame>
         <PreviewFrame

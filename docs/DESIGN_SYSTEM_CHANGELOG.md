@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-15 — HitRateCurve (hit rate by line)
+- **Path:** `site/src/components/app/hit-rate-curve.tsx`, `mobile/src/ui/hit-rate-curve.tsx`, engine `windows.js` (`hitRateCurve` / `curveAt`), DesignSystem Data stage; ChartBars faint 50%/100% rails
+- **Change:** Curve of hit rate across half-lines from existing ChartBars/windows entries (DNP/VOID out, pushes void, same `windowRate` rules). Exact rates, 0–100% axis, no smoothing. Tap picks the line. Web + app player page; ResultView. Catalogue stage next to ChartBars.
+- **Callers:** `/player/:idx`, ResultView (`/pair`), `/design-system` HitRateCurve stage, app `player/[idx]`.
+
 ### 2026-12-14 — Reverted: the Dec 13 design changes
 - **Path:** shell, desktop layouts, empty states, labels and units, share cards (PRs #609, #611, #613, #615, #618)
 - **Change:** all five were reverted at the owner's request, so `NotFoundState`, `MiniBarsLegend`, the FixtureRail grid, DirectoryList columns, the team rail, the shell width cap and header search pill, the edge % format and zone labels, and card version 19 are gone. Components and tokens are as they were on Dec 12. Data fixes merged since, the server 404s and page titles (#624), the home first paint fix (#625) and the status page stay.

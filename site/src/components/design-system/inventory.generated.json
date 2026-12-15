@@ -304,6 +304,7 @@
       "mobile/src/ui/blur-bar.tsx",
       "mobile/src/ui/book-table.tsx",
       "mobile/src/ui/charts.tsx",
+      "mobile/src/ui/hit-rate-curve.tsx",
       "mobile/src/ui/count-up.tsx",
       "mobile/src/ui/capsule.tsx",
       "mobile/src/ui/bleed.tsx",
@@ -861,6 +862,17 @@
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/round-button.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/hit-rate-curve.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "HitRateCurve"
+    ],
+    "dependencies": [
+      "mobile/src/ui/text.tsx"
     ]
   },
   {
@@ -2124,6 +2136,15 @@
     "dependencies": []
   },
   {
+    "path": "site/src/components/app/hit-rate-curve.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "HitRateCurve"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "site/src/components/app/home-mix-table.tsx",
     "platform": "web",
     "route": false,
@@ -2628,6 +2649,7 @@
       "site/src/components/app/page.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/hit-rate-curve.tsx",
       "site/src/components/app/viz.tsx"
     ]
   },
@@ -3386,6 +3408,7 @@
       "site/src/components/app/status-label.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/hit-rate-curve.tsx",
       "site/src/components/ui/switch.tsx",
       "site/src/components/ui/tabs.tsx",
       "site/src/components/app/page.tsx",
@@ -3570,6 +3593,7 @@
       "site/src/components/app/forms.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/hit-rate-curve.tsx",
       "site/src/components/app/hero-wash.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/pill-group.tsx",

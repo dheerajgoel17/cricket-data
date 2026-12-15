@@ -31,6 +31,7 @@ import { Accordion } from "@/ui/accordion";
 import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
 import { BookTable } from "@/ui/book-table";
 import { ChartBars } from "@/ui/charts";
+import { HitRateCurve } from "@/ui/hit-rate-curve";
 import { CountUp } from "@/ui/count-up";
 import { CapsuleTabs } from "@/ui/capsule";
 import { Bleed } from "@/ui/bleed";
@@ -289,6 +290,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
 
       <View style={[styles.pad, { gap: space.snug }]}>
         <ChartBars entries={shown} line={line} side={side} height={188} onSelect={(e, st) => onGame(e, st, `${label} ${side} ${line}`, c.auxLabel)} />
+        <HitRateCurve entries={shown} line={line} side={side} onPick={setLine} label={`${label} hit rate by line`} />
         <View style={styles.controls}>
           <Segmented<"over" | "under"> items={[["over", "O"], ["under", "U"]]} value={side} onChange={setSide} label="Side" width={112} />
           <LineStepper value={line} label="O/U" onSet={setLine} onStep={step} />

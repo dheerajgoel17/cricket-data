@@ -7,6 +7,7 @@ import { PreviewFrame } from "./example-stage";
 it("slugify builds stable section anchors", () => {
   expect(slugify("PillGroup — default")).toBe("pillgroup-default");
   expect(slugify("ChartBars")).toBe("chartbars");
+  expect(slugify("HitRateCurve")).toBe("hitratecurve");
 });
 
 it("DocsArticle renders header, when-to-use, TOC, and pager", () => {
