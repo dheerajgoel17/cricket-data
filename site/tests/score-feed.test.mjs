@@ -151,3 +151,23 @@ test("the polled scorecard takes the page's names; a new unnamed player or an ol
   assert.ok(cardFromRows(rows("59/1(55", "NEW"), card(rows("55/1(54", "NEW"))));
   assert.equal(cardFromRows(rows("55/1(54", "B1"), card(rows("59/1(55", "B1"))), null);
 });
+
+test("a match page that can no longer be read is not used for ever: its old status would hold a finished match in play", async () => {
+  const wrap = (sv) => `<script id="app-root-state">${JSON.stringify({ "x/v3/getSV3": sv }).replace(/"/g, "&q;")}</script>`;
+  const home = `<script id="app-root-state">{}</script>`;
+  let t = Date.now(), pageUp = true;
+  const feed = createFeed({ base: () => "https://source.test", feedBase: () => "https://polled.test/v3", now: () => t, ttlMs: 0,
+    getJson: async (u) => { if (u.includes("getSV3")) return later; if (u.includes("getSC4")) return null; return { lines: [] }; },
+    getText: async () => "match_id,date,start_utc,gender,format,series,team_a,team_b,venue,status,url\n1AB,2026-01-01," + new Date(t - 3600e3).toISOString() + ",male,ODI,S,Alpha,Beta,V,Live,/m-1AB\n",
+    getHtml: async (u) => { if (!u.includes("1AB")) return home; if (!pageUp) throw new Error("HTTP 404"); return u.endsWith("/m-1AB") ? wrap(shown) : home; },
+    loadIdentity: async () => ({ size: 0, byOurId: new Map(), bySourceId: new Map(), byName: new Map() }), liveWaitMs: Infinity, details: false }); // the match-state writer reads no match-details page, so nothing else replaces a held page
+  const first = await feed.snapshot();
+  assert.equal(first.matches[0].summary, "ALP need 43 runs in 244 balls");
+  pageUp = false;
+  t += 60e3;
+  const soon = await feed.snapshot();
+  assert.equal(soon.matches[0]?.status, "live", "a page that failed a minute ago still stands in");
+  t += 10 * 60e3;
+  const later2 = await feed.snapshot(); console.log("DBG", JSON.stringify(soon.reads), JSON.stringify(later2.reads), later2.matches.map((m) => [m.status, m.summary]));
+  assert.ok(!later2.matches.some((m) => m.status === "live"), "ten minutes on, the old page no longer keeps the match in play");
+});

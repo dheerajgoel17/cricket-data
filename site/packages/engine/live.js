@@ -703,7 +703,9 @@ export function mergeSchedule(a, b) {
     const i = ix.get(k);
     if (i == null) { ix.set(k, out.length); out.push(m); continue; }
     const prev = out[i];
-    const [best, other] = score(m) >= score(prev) ? [m, prev] : [prev, m];
+    // a match one list already calls finished is finished: the other list can lag behind with "in play" (and the same scores, so the score alone would tie)
+    const [best, other] = prev.status === "final" && m.status !== "final" ? [prev, m] : m.status === "final" && prev.status !== "final" ? [m, prev]
+      : score(m) >= score(prev) ? [m, prev] : [prev, m];
     out[i] = best.status === "live" && other.status === "live" && !best.session && other.session
       ? { ...best, summary: other.summary, session: other.session }
       : best;
