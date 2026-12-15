@@ -1,14 +1,50 @@
 {
+  "held": [
+    {
+      "entry": true,
+      "first_held_at": "2026-12-15T17:53:38.450745+00:00",
+      "id": "tg:-1004459104170:656",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-15T17:38:22+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-15T18:02:36.425173+00:00",
+      "public": false,
+      "sealed": "0kberTjdO3kKsFYeCnv0fjuLczv3UTkp/La9DC8CY55eqCNoMVjnmsKjMoTHFSFS496pEH/3KscB7chUxWMI//7AN99qfxHMuIhU+xRbwhFv4WCPMPTGD+SBR1eG7k0sUhWEkFV7p8VwBtHUADdR4cL5CruJs+GsWU8sLnvpR0wTBJ4mFmmdrzZ2VZlkEuemJewJSUMdFKzfIghMH+NeEYRnsIQwM0hsjkKZQVDNUTq5kQJy4/w2E0Kg7YlUoi4IR0SjmcS4LuFG",
+      "tipster_key": "tc_edge",
+      "tries": 3,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-15T17:53:38.450745+00:00",
+      "id": "x:2132892854829895684",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-15T17:37:38Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132892854829895684"
+      },
+      "last_try_at": "2026-12-15T18:02:36.425173+00:00",
+      "public": false,
+      "sealed": "g6RSeVNan3Oi2qAbWp+YJZduWlBrHUnFFx8mZ7T+D0H4NcMcLtMqso+dvwnTrmeaIwq4coYlCwj10/TszknvFQJtCSgmfm5BQdj1qKdK5sDq2eNnWPzIhBVBID0FhNozMhPL58aOeMpj9Tf967actL3Bhhuy7pfDe7887ScVarHmN+icf0AY8YBVg7Q5s0+siNf3syYQ+HrzbFwUD21i7y1pnOIaUJlhAKjDQpRDHjmz7UWtBbbhcDLVhvZ499u38HKdPFLiqZ+yLYMBtV/koeo=",
+      "tipster_key": "tc_edge",
+      "tries": 3,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "tg": {
     "-1002046338074": 4295,
     "-1004459104170": 656,
-    "Rockingbets0105": 2827,
+    "Rockingbets0105": 2828,
     "ValueBets_28": 4182
   },
   "x": {
     "CricketRahul7": 2132783955267244107,
     "Cricket___07": 2132792381334561267,
-    "TradeCric": 2132838627612762354,
+    "TradeCric": 2132892854829895684,
     "iamenaam": 2132510286800371856,
     "kad75263": 2132832674880618729
   }
