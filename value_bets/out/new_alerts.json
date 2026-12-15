@@ -1,4 +1,66 @@
 {
- "generated_at_ist": "2026-12-15 08:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-15 09:00 IST",
+ "alerts": [
+  {
+   "event_key": "female|Australia|Sri Lanka Women|2026-12-15",
+   "match": "Sri Lanka W vs Australia W",
+   "start_utc": "2026-12-15T04:30:00Z",
+   "start_ist": "2026-12-15 10:00 IST",
+   "format": "ODI",
+   "gender": "female",
+   "market_type": "batter_milestone",
+   "market": "1st innings - Madavi, Harshitha to score 50",
+   "team_scope": "",
+   "selection": "Harshitha Madavi 50+ yes",
+   "player_matched_as": "Harshitha Madavi Samarawickrama",
+   "player_id": "85021bcd",
+   "player_team": "Sri Lanka Women",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "over",
+   "best_odds": 4.35,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 4.35,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0496,
+   "implied_prob": 0.2299,
+   "fair_odds": 4.107,
+   "fair_prob": 0.2435,
+   "model_prob": 0.2376,
+   "market_prob": 0.2483,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.059,
+   "edge_pct": 5.9,
+   "kelly_quarter_stake_pct": 0.44,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 24% vs market 25% for 50+ runs; form 37.5 runs/inn recency-weighted ODI (n_eff 17.8; last 5: 71, 100, 2, 44, 50), bats in 93% of games played; vs Australia: 3 inns avg 28.3; weather: rain chance up to 95%, high humidity 78%",
+   "notes": "3 market source(s) for fair price; model 0.238 vs market 0.248; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 95% rain chance, 0.8 mm forecast during the match - shortened match or void props possible",
+   "model_detail": {
+    "n_eff": 17.8,
+    "expected": 36.48,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.929,
+    "venue_matched": "rangiri dambulla international stadium",
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": true,
+   "weather": {
+    "rain_prob_max_pct": 95,
+    "rain_mm_in_window": 0.8,
+    "humidity_pct": 78,
+    "cloud_pct": 66,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "ef320e3dcda8dcfb",
+   "alert_key": "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Harshitha Madavi 50+ yes|49.5|over",
+   "alerted_at_ist": "2026-12-15 09:04 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }

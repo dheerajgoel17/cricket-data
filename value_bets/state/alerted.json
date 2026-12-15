@@ -1,9 +1,4 @@
 {
- "female|Bangladesh|New Zealand Women|2026-12-15|batter_milestone||Georgia Plimmer 50+ no|49.5|under": {
-  "edge": 0.1299,
-  "start_utc": "2026-12-15T03:00:00Z",
-  "alerted_at": "2026-12-14T18:34:13.298402+00:00"
- },
  "female|India|South Africa|2026-12-16|batter_milestone||Sune Luus 50+ yes|49.5|over": {
   "edge": 0.1337,
   "start_utc": "2026-12-16T08:00:00Z",
@@ -28,11 +23,6 @@
   "edge": 0.053,
   "start_utc": "2026-12-15T04:30:00Z",
   "alerted_at": "2026-12-13T13:33:32.494339+00:00"
- },
- "female|Bangladesh|New Zealand Women|2026-12-15|batter_milestone||Maddy Green 50+ no|49.5|under": {
-  "edge": 0.067,
-  "start_utc": "2026-12-15T03:00:00Z",
-  "alerted_at": "2026-12-13T14:33:26.513186+00:00"
  },
  "female|India Women|South Africa Women|2026-12-16|batter_milestone||Sune Luus 50+ yes|49.5|over": {
   "edge": 0.1424,
@@ -109,11 +99,6 @@
   "start_utc": "2026-12-15T08:15:00Z",
   "alerted_at": "2026-12-14T02:35:21.974254+00:00"
  },
- "female|Bangladesh|New Zealand Women|2026-12-15|batter_runs||Maddy Green under 21.5|21.5|under": {
-  "edge": 0.0732,
-  "start_utc": "2026-12-15T03:00:00Z",
-  "alerted_at": "2026-12-14T04:33:46.822317+00:00"
- },
  "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||Georgia Voll under 36.5|36.5|under": {
   "edge": 0.062,
   "start_utc": "2026-12-15T04:30:00Z",
@@ -123,11 +108,6 @@
   "edge": 0.1277,
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-14T10:15:12.995028+00:00"
- },
- "female|Bangladesh|New Zealand Women|2026-12-15|batter_runs||Maddy Green under 20.5|20.5|under": {
-  "edge": 0.0601,
-  "start_utc": "2026-12-15T03:00:00Z",
-  "alerted_at": "2026-12-14T17:34:38.024971+00:00"
  },
  "female|Australia|Sri Lanka Women|2026-12-15|batter_runs||G Voll under 37.5|37.5|under": {
   "edge": 0.073,
@@ -148,5 +128,10 @@
   "edge": 0.0568,
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-15T01:34:22.097596+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-15|batter_milestone||Harshitha Madavi 50+ yes|49.5|over": {
+  "edge": 0.059,
+  "start_utc": "2026-12-15T04:30:00Z",
+  "alerted_at": "2026-12-15T03:34:02.635790+00:00"
  }
 }
