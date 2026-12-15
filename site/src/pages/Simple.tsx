@@ -52,6 +52,9 @@ export function OddsPage() {
 
 const GLOSS: [string, string, string, string][] = [
   ["Hit rate", "Basic", "Prices", "Share of eligible games that finished on the chosen side of the line. Over means above the line, and under means below it. A result exactly on the line is left out of the rate."],
+  ["Model edge", "Basic", "Prices", "The hit-rate edge on a prop row: the player's record over the window shown, pulled toward the market's no-vig chance, times the best listed price, minus 1. No figure under ten games. It is not the negative-binomial model."],
+  ["Expected", "Intermediate", "Prices", "The negative-binomial model's mean for this player, stat and format on a prop row. Shown only when the hourly pipeline fitted that whole-match line. Distinct from Model edge."],
+  ["NB p", "Intermediate", "Prices", "The same model's probability the player finishes over the listed line. Omitted when there is no fit. Not the hit-rate Model edge."],
   ["Fair decimal price", "Basic", "Prices", "1 ÷ hit rate. The price at which the historical rate breaks even, with no bookmaker margin."],
   ["Line", "Basic", "Prices", "The threshold in a prop, e.g. sixes over 0.5 or runs over 24.5."],
   ["Similar in-play lines", "Basic", "Form", "How recent live batter-run lines finished in comparable T20 or ODI innings. The comparison uses runs scored, balls faced and runs needed to go over. Each batter innings counts once in the comparison."],
