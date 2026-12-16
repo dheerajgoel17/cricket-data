@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-16 08:00 IST
+# Cricket value bets - 2026-12-16 09:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 36 prices
-- **smarkets**: ok, 544 prices
-- **feedl**: ok, 801 prices, 33 events
+- **moviodds_bet365**: ok, 34 prices
+- **smarkets**: ok, 526 prices
+- **feedl**: ok, 547 prices, 17 events
 - **feedk**: ok, 354 prices, 8 events
 - **feedg**: ok, 48 prices, 6 events
-- **feedf**: ok, 508 prices, 10 events
-- **feedh**: ok, 2601 prices, 73 events
-- **feede**: ok, 1546 prices, 32 events
-- **feedj**: ok, 846 prices, 13 events
-- **feedi**: ok, 2301 prices, 37 events
+- **feede**: ok, 644 prices, 16 events
+- **feedf**: ok, 392 prices, 9 events
+- **feedh**: ok, 1540 prices, 52 events
+- **feedj**: ok, 742 prices, 10 events
+- **feedi**: ok, 2317 prices, 35 events
 
-Matches starting in next 168h: **49**, markets priced: **690**, value bets: **9** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **30**, markets priced: **459**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,8 +40,8 @@ Matches starting in next 168h: **49**, markets priced: **690**, value bets: **9*
 - **Italy vs Kuwait / Ravija Sandaruwan To Score 50 / Ravija Sandaruwan 50+ yes** - why: Model 21% vs market 21% for 50+ runs; form 29.4 runs/inn recency-weighted ODI (n_eff 15.7; last 5: 17, 30, 8, 7, 36), bats in 97% of games played; at Tribhuvan University International Cricket Ground, Kirtipur: 2 inns avg 18.5. Notes: 2 market source(s) for fair price; model 0.211 vs market 0.211; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-18 03:30 IST New Zealand (W) vs Bangladesh (W) / New Zealand (W) top batsman / Brooke Halliday @ 8.00 (smarkets): edge 37.6%, model 0.1673, market 0.1792
+- 12-18 03:30 IST New Zealand (W) vs Bangladesh (W) / New Zealand (W) top batsman / Brooke Halliday @ 8.00 (smarkets): edge 37.5%, model 0.167, market 0.1792
 
-Unmatched team names (add to mappings/teams.csv): Giants (male), Melbourne Wolves (male), Mighty Thunder (male), New South Wales (W) (female), New South Wales Breakers (W) (female), New South Wales Breakers (Wom) (female), New South Wales Breakers (Women) (female), New South Wales Breakers (female), New South Wales Breakers W (female), Pondicherry (male), Scorpions (male), South Australian Scorpions (W) (female), Victorian Royals (male), Westside Falcons (male)
+Unmatched team names (add to mappings/teams.csv): Giants (male), Melbourne Wolves (male), Mighty Thunder (male), New South Wales (W) (female), New South Wales Breakers (W) (female), New South Wales Breakers (Wom) (female), New South Wales Breakers (Women) (female), New South Wales Breakers (female), New South Wales Breakers W (female), Scorpions (male), South Australian Scorpions (W) (female), Victorian Royals (male), Westside Falcons (male)
 
-Runtime 327.5s. Snapshot: `odds_20261216T023043Z.jsonl.gz`
+Runtime 179.1s. Snapshot: `odds_20261216T033038Z.jsonl.gz`
