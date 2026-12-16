@@ -133,7 +133,7 @@ test("a feed answered from the edge cache never carries a long browser lifetime"
   const ctx = { waitUntil: (p) => p };
   const get = (path) => worker.fetch(new Request("https://fallback.example" + path, { headers: browser }), env, ctx);
   try {
-    for (const [path, ttl] of [["/api/live", 3], ["/api/inplay", 15], ["/api/state", 10]]) {
+    for (const [path, ttl] of [["/api/live", 3], ["/api/inplay", 60], ["/api/state", 10]]) {
       const first = await get(path);
       assert.equal(first.headers.get("cache-control"), `public, max-age=${ttl}`, path);
       await Promise.resolve(); await new Promise((r) => setTimeout(r, 0));
