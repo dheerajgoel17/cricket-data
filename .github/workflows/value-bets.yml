@@ -101,10 +101,11 @@ jobs:
         # GitHub currently spells the cron string in github.event.schedule (the old equality condition skipped every week).
         if: (github.event_name == 'schedule' && github.event.schedule != '30 * * * *') || inputs.refit
         env:
-          # The optional weather study only reads the cached weather here. Fetching after a gap took more than the whole 45-minute
-          # job window (2026-12-17 run 49902806441 printed every stat then stalled in attach_weather). The refit itself finishes in
-          # minutes without the top-up; weather is informational only (no weather term is in any live model).
+          # The optional weather study only reads cached weather and still took longer than the whole job window (2026-12-17 run
+          # 49913277542 was still inside it after 12 min; the earlier fetch run stalled to its 45-minute timeout). The refit's
+          # model selection takes ~5 minutes; skip the optional study. No live model has a weather term.
           CV_WEATHER_FETCH: "0"
+          CV_WEATHER_STUDY: "0"
         run: python -m value_bets.backtest
       - name: Find value bets
         id: find_bets
