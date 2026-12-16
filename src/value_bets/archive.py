@@ -149,6 +149,54 @@ def _archived_gender(old: dict) -> str:
     return match_gender(f.get("a") or a, f.get("b") or b, old.get("competition") or f.get("series"), f.get("gender"))
 
 
+def stamp_fixtures(root: Path, schedule: list[dict], since: str, now: dt.datetime | None = None) -> list[str]:
+    """Give an archive file the schedule's match id once the source has one.
+
+    A fixture is filed the first time a book prices it, which can be before the source's schedule carries its id:
+    ``_fixture_record`` stamps the row it is handed, and that row can still have a blank ``match_id``/``url``. Nothing
+    re-stamps the file afterwards, and the schedule only lists a rolling window, so a file whose row was blank at the
+    time keeps no score authority for life (405 of the 418 finished files on 2026-12-16). This fills the stamp from the
+    schedule row for the same two sides and start, and only when exactly one row fits.
+    """
+    out: list[str] = []
+    rows = [(parse_ts(f.get("start_utc")), f) for f in schedule or []]
+    rows = [(t, f) for t, f in rows if t and str(f.get("match_id") or "").strip()]
+    if not rows or not root.exists():
+        return out
+    stamp = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for path in sorted(root.glob("*/*.json")):
+        if path.stem[:10] < since:
+            continue
+        d = _read(path)
+        if not isinstance(d, dict):
+            continue
+        fx = d.get("fixture") or {}
+        if fx.get("match_id") or fx.get("url"):
+            continue
+        st = parse_ts(fx.get("start") or d.get("start_utc"))
+        a, b = fx.get("a") or d.get("a") or "", fx.get("b") or d.get("b") or ""
+        if not st or not a or not b:
+            continue
+        pair = frozenset((team_key(a), team_key(b)))
+        gender = _archived_gender(d)
+        hits = [f for t, f in rows
+                if same_pair(pair, frozenset((team_key(f.get("team_a") or ""), team_key(f.get("team_b") or ""))))
+                and abs((t - st).total_seconds()) < 12 * 3600 and _fixture_gender(f) == gender]
+        if len(hits) != 1:
+            continue
+        f = hits[0]
+        fx["match_id"] = str(f["match_id"]).strip()
+        if str(f.get("url") or "").strip():
+            fx["url"] = str(f["url"]).strip()
+        d["fixture"] = fx
+        d["updated"] = stamp
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(d, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+        tmp.replace(path)
+        out.append(path.stem)
+    return out
+
+
 def _fixture_record(f: dict, fid: str, old: dict | None = None) -> dict:
     """Schedule identity for this archive file. ``match_id`` / ``url`` / ``result`` are stamped once so a
     finished match keeps a score authority after the CSV carry drops the schedule row."""
