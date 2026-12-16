@@ -58,6 +58,17 @@ describe("keepFinished", () => {
 });
 
 describe("useHomeRail", () => {
+  it("hides a schedule-only live from Home while keeping other fixtures", async () => {
+    const { result } = run();
+    feeds.fixtures.resolve(SCHEDULE); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);
+    const body: any = liveBody(["Namibia", "Oman", 1, "live"], ["Pakistan", "Sri Lanka", 2, "live"]);
+    body.matches[0].homeLive = false;
+    feeds.live.resolve(body);
+    await flush();
+    expect(names({ current: result.current.rail })).toEqual(["Pakistan v Sri Lanka", "India v Australia"]);
+    expect(result.current.priced.fixtures.some((f: any) => f.a === "Namibia")).toBe(true);
+  });
+
   it("shows nothing while the bookmaker lines are out, rather than the whole unpriced schedule", async () => {
     const { result } = run();
     feeds.fixtures.resolve(SCHEDULE); feeds.rail.resolve(null); feeds.live.resolve({ matches: [] });

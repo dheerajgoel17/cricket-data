@@ -8,7 +8,10 @@ import {
   wicketMarks,
   inningsChart,
   matchInningsCharts,
+  matchIndexForFixture,
+  archivedFinalFromStore,
 } from "../packages/engine/innings-charts.js";
+import { fixtureScoreMatch, teamScore } from "../packages/engine/live.js";
 
 test("manhattanBars diffs a cumulative tape", () => {
   assert.deepEqual(
@@ -70,4 +73,69 @@ test("matchInningsCharts skips empty tapes", () => {
   const charts = matchInningsCharts(store, 0);
   assert.equal(charts.length, 1);
   assert.equal(charts[0].team, "Alpha");
+});
+
+test("archivedFinalFromStore rebuilds team totals for an aged-off fixture", () => {
+  const store = {
+    n: 1,
+    teams: [{ n: "Alpha" }, { n: "Beta" }],
+    index: { formats: ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"] },
+    teamName: (i) => (i === 0 ? "Alpha" : "Beta"),
+    M: {
+      id: ["m1"],
+      d: ["2026-12-10"],
+      f: [0],
+      a: [0],
+      b: [1],
+      w: [0],
+      r: [0],
+      inn: [[[1, 142, 8, 120], [0, 143, 3, 108]]],
+      bpo: [6],
+    },
+  };
+  const fx = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-10T16:00Z", fmt: "T20" };
+  assert.equal(matchIndexForFixture(store, fx), 0);
+  const card = archivedFinalFromStore(store, fx);
+  assert.equal(card.archivedSummary, true);
+  assert.equal(card.archiveSource, "store");
+  assert.equal(card.summary, "Alpha won");
+  assert.equal(teamScore(card, "Beta").display, "142/8");
+  assert.equal(teamScore(card, "Alpha").display, "143/3");
+  assert.equal(fixtureScoreMatch(null, card), card);
+  assert.equal(archivedFinalFromStore(store, { ...fx, start: "2026-06-01T16:00Z" }), null);
+});
+
+test("archivedFinalFromStore keeps a washed-out single innings", () => {
+  const store = {
+    n: 1,
+    teams: [{ n: "Alpha" }, { n: "Beta" }],
+    index: { formats: ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"] },
+    M: {
+      id: ["m2"],
+      d: ["2026-12-13"],
+      f: [0],
+      a: [0],
+      b: [1],
+      w: [-1],
+      r: [2],
+      inn: [[[1, 32, 5, 31]]],
+      bpo: [6],
+    },
+  };
+  const card = archivedFinalFromStore(store, { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-13T16:00Z", fmt: "T20" });
+  assert.equal(card.summary, "No Result");
+  assert.equal(card.teams.length, 1);
+  assert.equal(card.teams[0].display, "32/5");
+  assert.equal(card.card.length, 1);
+});
+
+test("archivedFinalFromStore refuses two same-day meetings of the same sides", () => {
+  const store = {
+    n: 2, teams: [{ n: "Alpha" }, { n: "Beta" }], index: { formats: ["T20"] },
+    M: { id: ["m1", "m2"], d: ["2026-12-10", "2026-12-10"], f: [0, 0], a: [0, 0], b: [1, 1],
+      inn: [[1, 2], [3, 4]] },
+  };
+  const fx = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-10T16:00Z", fmt: "T20" };
+  assert.equal(matchIndexForFixture(store, fx), -1);
+  assert.equal(archivedFinalFromStore(store, fx), null);
 });

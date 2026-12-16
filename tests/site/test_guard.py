@@ -402,6 +402,28 @@ def test_recent_final_card_guard_separates_oracle_mismatches_from_missing_eviden
     assert G.check_final_fixture_cards([correct], [row], [{**oracle, "date": "2026-10-25"}], NOW).checked == 0
 
 
+def test_priced_archive_without_stamp_or_card_is_warned(tmp_path):
+    import json
+
+    root = tmp_path / "archive" / "2026-11"
+    root.mkdir(parents=True)
+    (root / "2026-11-01-alpha-v-beta.json").write_text(json.dumps({
+        "id": "2026-11-01-alpha-v-beta", "start_utc": "2026-11-01T07:30:00Z",
+        "fixture": {"id": "2026-11-01-alpha-v-beta", "start": "2026-11-01T07:30Z", "a": "Alpha", "b": "Beta"},
+        "results": [{"pid": "p", "stat": "runs", "value": 12}],
+    }))
+    c = G.check_priced_archive_cards([], tmp_path / "archive", NOW)
+    assert c.checked == 1 and c.problems and "2026-11-01-alpha-v-beta" in c.problems[0]
+    stamped = json.loads((root / "2026-11-01-alpha-v-beta.json").read_text())
+    stamped["fixture"]["match_id"] = "alpha-v-beta-x"
+    (root / "2026-11-01-alpha-v-beta.json").write_text(json.dumps(stamped))
+    assert not G.check_priced_archive_cards([], tmp_path / "archive", NOW).problems
+    carded = [{"id": "2026-11-01-alpha-v-beta", "archivedFinal": {"archivedSummary": True}}]
+    stamped["fixture"].pop("match_id")
+    (root / "2026-11-01-alpha-v-beta.json").write_text(json.dumps(stamped))
+    assert not G.check_priced_archive_cards(carded, tmp_path / "archive", NOW).problems
+
+
 # ------------------------------------------------------------------ isolated bad records are set aside (the deploy runs with --quarantine)
 def run_deploy(site, tmp_path):
     return G.main(["--site", str(site), "--data", str(tmp_path / "none"), "--now", "2026-11-02T10:00Z", "--quarantine"])

@@ -68,6 +68,29 @@ def _dir(store: Store) -> Path:
     return store.root / "provisional"
 
 
+def provisional_complete(doc: dict) -> bool:
+    """A finished scrape is done only when both the player rows and the innings totals are present.
+
+    A result-only shell (winner, no scorecard) may be written first so match-winner tips settle the same day;
+    it stays incomplete until a later scrape fills players and innings, or Base lands and reconcile deletes it."""
+    return bool(doc.get("players")) and bool(doc.get("innings"))
+
+
+def incomplete_crex_slugs(store: Store) -> list[str]:
+    """Source page slugs of incomplete crex provisionals, newest match date first (for re-scrape)."""
+    rows: list[tuple[str, str]] = []
+    for p in _dir(store).glob("crex-*.json"):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if provisional_complete(d):
+            continue
+        rows.append((d.get("date") or "", p.stem.removeprefix("crex-")))
+    rows.sort(reverse=True)
+    return [slug for _, slug in rows]
+
+
 def write_provisional(store: Store, rec: MatchRecord) -> Path:
     if rec.status not in (MatchStatus.CRICSHEET_MISSING.value, MatchStatus.CRICSHEET_WITHHELD.value):
         rec.status = MatchStatus.PROVISIONAL.value  # permanent classes keep the status they were given
@@ -76,6 +99,7 @@ def write_provisional(store: Store, rec: MatchRecord) -> Path:
         pl.match_id, pl.date = rec.match_id, rec.date
     path = _dir(store) / f"{rec.match_id}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
+    kept_innings = None
     if path.exists():  # a re-scrape adds what was missing; it never replaces a stored scorecard with an emptier one
         try:
             old = json.loads(path.read_text(encoding="utf-8"))
@@ -85,10 +109,15 @@ def write_provisional(store: Store, rec: MatchRecord) -> Path:
             return path
         if old.get("status") in (MatchStatus.CRICSHEET_MISSING.value, MatchStatus.CRICSHEET_WITHHELD.value):
             rec.status = old["status"]
+        # refresh-innings may have filled totals before players arrived; keep them when this write has none
+        if old.get("innings") and not rec.innings:
+            kept_innings = old["innings"]
     doc = {**rec.row(), "players": [{**p.row(), **({"source_player_id": p.source_player_id} if p.source_player_id else {})}
                                    for p in rec.players]}
     if rec.innings:
         doc["innings"] = rec.innings
+    elif kept_innings:
+        doc["innings"] = kept_innings
     path.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
 
@@ -270,7 +299,7 @@ def reconcile(store: Store, today: date | None = None) -> dict[str, int]:
     return stats
 
 
-REFRESH_TRIES = 3  # a page that gives no usable scorecard this many times is left alone
+REFRESH_TRIES = 3  # a page that gives no usable scorecard this many times is left alone (only when players are already stored)
 
 
 def innings_gaps(store: Store) -> list[tuple[Path, dict]]:
@@ -292,7 +321,8 @@ def refresh_innings(store: Store, browser, base: str, *, limit: int = 20, max_se
     """Store the stated innings summary (runs / wickets / balls) of saved scraped matches that lack it, a few per run, by fetching just the scorecard page.
 
     Only the `innings` key is added; nothing else in a saved match changes. A scorecard is accepted only when its teams are the match's own and no side's batters
-    out-score its stated total. A page that gives nothing is counted in `data/state/innings_refresh.json` and left alone after `REFRESH_TRIES` tries."""
+    out-score its stated total. Files that still lack players are left to a full re-scrape (not retired here). A file that already has players but a bad
+    scorecard page is counted in `data/state/innings_refresh.json` and left alone after `REFRESH_TRIES` tries."""
     import time
 
     from .crex_lookup import stated_innings
@@ -303,7 +333,14 @@ def refresh_innings(store: Store, browser, base: str, *, limit: int = 20, max_se
     ledger_path = store.root / "state" / "innings_refresh.json"
     ledger: dict[str, int] = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else {}
     res = {"saved": 0, "failed": 0, "left": 0}
-    todo = [(p, d) for p, d in innings_gaps(store) if ledger.get(d["match_id"], 0) < REFRESH_TRIES]
+    todo: list[tuple[Path, dict]] = []
+    for p, d in innings_gaps(store):
+        mid = d["match_id"]
+        if not d.get("players"):
+            ledger.pop(mid, None)  # full re-scrape recovers these; never permanently retire
+            continue
+        if ledger.get(mid, 0) < REFRESH_TRIES:
+            todo.append((p, d))
     for p, d in todo:
         if res["saved"] + res["failed"] >= limit or clock() - started > max_seconds:
             res["left"] += 1
@@ -325,6 +362,7 @@ def refresh_innings(store: Store, browser, base: str, *, limit: int = 20, max_se
             continue
         d["innings"] = innings
         p.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        ledger.pop(mid, None)
         res["saved"] += 1
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     ledger_path.write_text(json.dumps(ledger, indent=2, sort_keys=True) + "\n", encoding="utf-8")

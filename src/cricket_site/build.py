@@ -1185,10 +1185,49 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
                for k, m, w, g in archived_starts):
             continue
         archived_starts.append((public_pair, public_min, window, gender))
-        out.append({"start": public_start, "fmt": fmt, "gender": gender,
-                    "a": fx.get("a") or a.strip(), "b": fx.get("b") or b.strip(), "venue": fx.get("venue") or "",
-                    "series": fx.get("series") or "", "status": status, "result": fx.get("result") or "", "source": "books"})
+        row = {"start": public_start, "fmt": fmt, "gender": gender,
+               "a": fx.get("a") or a.strip(), "b": fx.get("b") or b.strip(), "venue": fx.get("venue") or "",
+               "series": fx.get("series") or "", "status": status, "result": fx.get("result") or "", "source": "books"}
+        # Stamps from the archive file let the builder rebuild a scorecard after the schedule row ages off.
+        if fx.get("match_id"):
+            row["match_id"] = fx["match_id"]
+        if fx.get("url"):
+            row["url"] = fx["url"]
+        out.append(row)
     return out
+
+
+def _schedule_row_for_card(r: dict) -> dict:
+    """Shape expected by ``_completed_fixture_card`` / ``_completed_base_card`` from a fixture or stop-gap row."""
+    return {
+        "start_utc": r.get("start") or r.get("start_utc") or "",
+        "match_id": r.get("match_id") or "",
+        "format": r.get("fmt") or r.get("format") or "",
+        "gender": r.get("gender") or "",
+        "team_a": r.get("a") or r.get("team_a") or "",
+        "team_b": r.get("b") or r.get("team_b") or "",
+        "venue": r.get("venue") or "",
+        "status": r.get("status") or "",
+        "result": r.get("result") or "",
+        "url": r.get("url") or "",
+    }
+
+
+def _attach_completed_cards(rows: list[dict], data_dir: Path, base_finals: dict) -> None:
+    """Fill ``archivedFinal`` on Completed rows that still lack one, using stamped ``match_id``."""
+    for r in rows:
+        if r.get("archivedFinal") or r.get("status") != "Completed":
+            continue
+        sched = _schedule_row_for_card(r)
+        if not sched["match_id"]:
+            continue
+        card = _completed_fixture_card(data_dir, sched)
+        if not card and (entry := base_finals.get(sched["match_id"])):
+            card = _completed_base_card(sched, entry)
+        if card:
+            r["archivedFinal"] = card
+            if card.get("summary"):
+                r["result"] = card["summary"]
 
 
 _SHORT_SERIES = re.compile(r"^[A-Za-z0-9]{2,5} vs [A-Za-z0-9]{2,5}$")
@@ -1469,6 +1508,7 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
     except (OSError, ValueError):
         pass
     rows += _unscheduled_priced(vb_dir, rows, now, coverage=coverage)
+    _attach_completed_cards(rows, data_dir, base_finals)
     rows = _drop_ended_tests(rows, vb_dir, now)
     skip_fmt, skip_series = _untracked()
     rows = [r for r in rows if (r.get("status") == "Live" and r.get("source") == "src") or (r["fmt"] not in skip_fmt and not any(x in (r.get("series") or "").lower() for x in skip_series))]  # a match in play is always listed

@@ -980,6 +980,37 @@ def test_completed_fixture_uses_only_its_own_exact_source_card(tmp_path):
     assert "archivedFinal" not in second
 
 
+def test_stop_gap_row_gets_archived_final_from_stamped_match_id(tmp_path):
+    """A priced archive stop-gap keeps a scorecard via fixture.match_id after the schedule drops the row."""
+    from datetime import datetime, timezone
+
+    prov = tmp_path / "provisional"
+    prov.mkdir()
+    vb = tmp_path / "out"
+    (vb.parent / "archive" / "2026-12").mkdir(parents=True)
+    (vb.parent / "archive" / "2026-12" / "2026-12-10-alpha-v-beta.json").write_text(json.dumps({
+        "id": "2026-12-10-alpha-v-beta", "match": "Alpha vs Beta", "competition": "S",
+        "start_utc": "2026-12-10T16:00:00Z",
+        "fixture": {"id": "2026-12-10-alpha-v-beta", "start": "2026-12-10T16:00Z", "fmt": "T20",
+                    "gender": "male", "a": "Alpha", "b": "Beta", "venue": "V", "series": "S",
+                    "match_id": "alpha-v-beta-1st-t20-AB99", "result": "Alpha won by 7 wickets"},
+        "lines": [{"pid": "p1", "player": "A", "fmt": "T20", "stat": "runs", "line": 10.5, "books": []}],
+    }))
+    (prov / "crex-alpha-v-beta-1st-t20-AB99.json").write_text(json.dumps({
+        "match_id": "crex-alpha-v-beta-1st-t20-AB99", "date": "2026-12-10", "gender": "male", "match_type": "T20",
+        "team_a": "Alpha", "team_b": "Beta",
+        "innings": [{"team": "Beta", "runs": 140, "wickets": 8, "balls": 120},
+                    {"team": "Alpha", "runs": 141, "wickets": 3, "balls": 108}],
+        "players": [],
+    }))
+    now = datetime(2026, 12, 10, 20, tzinfo=timezone.utc)
+    rows = B._unscheduled_priced(vb, [], now=now)
+    assert len(rows) == 1 and rows[0]["match_id"].endswith("AB99") and rows[0]["status"] == "Completed"
+    B._attach_completed_cards(rows, tmp_path, {})
+    assert rows[0]["archivedFinal"]["teams"][0]["display"] == "140/8"
+    assert rows[0]["result"] == "Alpha won by 7 wickets"
+
+
 def test_archived_card_accepts_only_unique_stable_source_code_and_verified_result(tmp_path):
     p = tmp_path / "provisional"
     p.mkdir()

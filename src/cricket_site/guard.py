@@ -17,6 +17,7 @@ engine's own function would agree with a bug in it (the one place the engine is 
     g  warn  priced players that could not be linked to the live source
     h  warn  the published hot rows file (when there is one) is for this build of the data, is well formed and kept most of the priced lines it was asked to score
     i  warn  a recent completed fixture with independent archive evidence publishes the correct innings totals
+    j  warn  a finished priced archive (results within 7 days) has a match_id/url stamp or a published archivedFinal
 """
 from __future__ import annotations
 
@@ -556,6 +557,32 @@ def check_final_fixture_cards(fixtures: list[dict], schedule: list[dict] | None,
     return c
 
 
+def check_priced_archive_cards(fixtures: list[dict], archive_root: Path | None, now: float) -> Check:
+    """Warn when a finished priced archive has no path back to a scorecard (stamp or published card)."""
+    c = Check("j", "Finished priced archives keep a score authority", WARN)
+    if archive_root is None or not archive_root.is_dir():
+        c.skipped = "archive unavailable"
+        return c
+    by_id = {f.get("id"): f for f in fixtures if f.get("id")}
+    for path in sorted(archive_root.glob("*/*.json")):
+        d = _read(path)
+        if not isinstance(d, dict) or not d.get("results"):
+            continue
+        start = _ts((d.get("fixture") or {}).get("start") or d.get("start_utc"))
+        if start is None or not 0 <= now - start <= 7 * 24 * H:
+            continue
+        c.checked += 1
+        fx = d.get("fixture") or {}
+        fid = d.get("id") or path.stem
+        pub = by_id.get(fid) or {}
+        if pub.get("archivedFinal") or fx.get("match_id") or fx.get("url"):
+            continue
+        c.problems.append(f"{fid}: priced archive has results but no match_id/url stamp and no published scorecard")
+    if not c.checked:
+        c.skipped = "no recent settled archives"
+    return c
+
+
 # ------------------------------------------------------------------ run and report
 def _read(path: Path, default=None):
     try:
@@ -617,6 +644,8 @@ def run(site: Path, data: Path, live: dict | None = None, now: float | None = No
     docs = [d for f in sorted((data / "provisional").glob("*.json")) if (d := _read(f))]
     checks.append(check_scraped_totals(docs, ball_totals(data, {d.get("match_id", "") for d in docs}) if (data / "balls").is_dir() else None))
     checks.append(check_final_fixture_cards(fixtures, schedule, docs, now))
+    archive_root = ROOT / "value_bets" / "archive"
+    checks.append(check_priced_archive_cards(fixtures, archive_root if archive_root.is_dir() else None, now))
     checks += [check_duplicate_fixtures(fixtures), check_unlinked(_read(site / "identity_review.json", []), meta.get("identity_linked"))]
     checks.append(check_hot_rows(_read(site / "hot-rows.json"), meta, now))
     return checks

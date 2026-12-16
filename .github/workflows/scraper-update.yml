@@ -65,6 +65,12 @@ jobs:
         if: inputs.health_check || github.event.schedule == '17 3 * * *'  # daily; it downloads the sitemaps
         run: cricket-data health --out diagnostics
         continue-on-error: true
+      # Fixtures before scrape so finished_fixture_slugs sees today's Completed rows in the same run.
+      - name: Refresh upcoming fixtures (before scrape)
+        id: fixtures
+        if: github.event.schedule != '17 3 * * *'
+        continue-on-error: true
+        run: cricket-data fixtures
       - name: Scrape recent matches
         id: scrape
         env:
@@ -102,8 +108,8 @@ jobs:
           python3 scripts/scraper_workflow_status.py --started "${STARTED:-$(date -u +%s)}" \
             --cli-exit "${CLI_EXIT:-125}" --tee-exit "${TEE_EXIT:-125}" --batch-size "${BATCH_SIZE:-0}" \
             --health "$HEALTH" --output "$GITHUB_OUTPUT" --summary "$GITHUB_STEP_SUMMARY"
-      - name: Refresh upcoming fixtures (Source A's own schedule page, one request)
-        id: fixtures
+      - name: Refresh upcoming fixtures (after scrape)
+        id: fixtures_after
         if: github.event.schedule != '17 3 * * *'
         continue-on-error: true
         run: cricket-data fixtures

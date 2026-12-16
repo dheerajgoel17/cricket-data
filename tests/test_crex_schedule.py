@@ -106,6 +106,35 @@ def test_a_match_that_has_dropped_off_the_page_is_kept_for_three_days_as_complet
     assert [(r["team_a"], r["status"]) for r in merged] == [("Still", "Live"), ("New Zealand", "Completed"), ("India Women", "Upcoming")]  # 5 days ago is gone
 
 
+def test_priced_limited_overs_is_carried_seven_days_until_reconciled(tmp_path):
+    import csv
+    import json
+
+    from cricket_data.cli import _merge_fixtures
+    from cricket_data.fixtures import FIELDS
+
+    def row(start, a, b, mid, status="Completed"):
+        return {**{k: "" for k in FIELDS}, "start_utc": start, "match_id": mid, "team_a": a, "team_b": b,
+                "status": status, "format": "T20", "result": f"{a} won"}
+
+    path = tmp_path / "upcoming.csv"
+    mid = "alpha-v-beta-1st-t20-AB99"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows([row("2026-12-10T16:00Z", "Alpha", "Beta", mid)])
+    archive = tmp_path / "archive" / "2026-12"
+    archive.mkdir(parents=True)
+    (archive / "2026-12-10-alpha-v-beta.json").write_text(json.dumps({
+        "id": "2026-12-10-alpha-v-beta", "fixture": {"a": "Alpha", "b": "Beta", "match_id": mid},
+    }))
+    fresh = [{**{k: "" for k in FIELDS}, "start_utc": "2026-12-16T08:00Z", "match_id": "other", "team_a": "X", "team_b": "Y"}]
+    kept = _merge_fixtures(fresh, path, datetime(2026, 12, 16, 12, 0), archive_root=tmp_path / "archive", reconciled=set())
+    assert any(r["match_id"] == mid and r["status"] == "Completed" for r in kept)
+    dropped = _merge_fixtures(fresh, path, datetime(2026, 12, 16, 12, 0), archive_root=tmp_path / "archive", reconciled={mid})
+    assert not any(r["match_id"] == mid for r in dropped)
+
+
 def test_a_dropped_test_is_kept_six_days_as_started_without_a_result(tmp_path):
     """Off the page with no result it may be at stumps or over: Started (no word on play), never Live; the site asks its match page."""
     import csv

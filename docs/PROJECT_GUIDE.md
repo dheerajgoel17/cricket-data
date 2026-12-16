@@ -187,8 +187,14 @@ Role, batting hand and bowling style exist in neither Base nor its people regist
 | f | hard | one pair of sides (`SAME_SIDE` folded, same gender) is not two fixtures within 12 h |
 | g | warn | priced players that could not be linked to the live source (the list `identity_review.json`; 5.7) |
 | h | warn | `hot-rows.json` (5.11), when there is one, is for this build of the data (`build` = `meta.json` `built_at`), well formed, under 6 h old and kept at least half of its priced lines |
+| i | warn | a recent completed schedule row with a provisional scorecard publishes matching `archivedFinal` totals |
+| j | warn | a finished priced archive (settled `results`, start within 7 days) has a `fixture.match_id` / `url` stamp or a published `archivedFinal` (so deep links keep scores after CSV carry) |
 
 A hard failure prints the matches at fault in the summary (`::error` lines too). Fix the data or the rule that produced it, not the check; a check that is wrong is fixed in `guard.py` with a test. Add a new invariant as one `check_*` function, one row in `run`, and a test that feeds it deliberately wrong data (`tests/site/test_guard.py`).
+
+**Fixture score authority.** Limited-overs `Completed` rows stay in `upcoming.csv` for 3 days (7 while still priced and not yet in `reconcile_log`). The props archive stamps `match_id` / `url` / `result` from that row. Site build attaches `archivedFinal` from provisional or Base while the row (or a stamped stop-gap) is present. After the schedule ages off, the fixture page still opens from the archive and rebuilds team totals from `matches.json` (`archivedFinalFromStore`). `scraper-update` refreshes fixtures before the finished scrape; `archive_finish_slugs` queues stamped URLs still missing a scrape.
+
+**Incomplete scorecards.** Result-only provisional files remain eligible for a full re-scrape until players and innings are present or Base lands. The newest eight retry every run; older gaps rotate through the bounded queue. `refresh-innings` skips files without players rather than retiring them after three failed partial reads. A later full scrape preserves innings totals already saved by `refresh-innings`.
 
 ### 5.10 In-play line log (`site/packages/engine/inplay-log.js`, `site/scripts/inplay-log.mjs`, table `inplay_log`)
 **What.** An append-only Supabase table of every in-play line the price feed and the other books list while a match is on, kept for later statistical grading (how did an in-play line stand against the score when it was offered, and how did it settle). It is **data only**: settlement stays on the pre-match lines (`book_lines.json` and the archive, `settle` in `archive.py`, 5.4c), the site never reads it, and no job or script updates or deletes a row (a trigger on the table refuses it as well; retention is forever; dropping the trigger is a deliberate maintainer act). RLS is on with no policy: only the service key reads or writes.

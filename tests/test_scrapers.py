@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import pytest
 
+from cricket_data.cli import _retry_order
 from cricket_data.models import MatchRecord, PlayerPerf
 from cricket_data.scrapers import (
     CREXScraper,
@@ -21,6 +22,13 @@ from cricket_data.scrapers import (
 def test_norm():
     assert _norm("India") == "india"
     assert _norm("West Indies") == "westindies"
+
+
+def test_incomplete_retry_order_rotates_older_cards_without_losing_recent_ones():
+    slugs = [f"match-{i}" for i in range(35)]
+    runs = [_retry_order(slugs, h)[:12] for h in range(27)]
+    assert all(row[:8] == slugs[:8] for row in runs)
+    assert set(slugs) == set().union(*map(set, runs))
     assert _norm("New Zealand") == "newzealand"
 
 
@@ -697,6 +705,34 @@ def test_finished_schedule_matches_are_read_when_the_home_page_misses_them(tmp_p
     assert got == ["del-vs-goa-6th-x-141K", "kuw-vs-ugn-15th-odi-x-156D"]  # newest first; live, upcoming, too old, saved and landed ones left out
     assert finished_fixture_slugs(path, date(2026, 12, 7), known, landed, now=now, limit=1) == ["del-vs-goa-6th-x-141K"]
     assert finished_fixture_slugs(tmp_path / "none.csv", date(2026, 12, 7), set()) == []
+
+
+def test_finished_slugs_prefer_priced_archive_stamps_and_archive_finish_queues_orphans(tmp_path):
+    import json
+    from datetime import date, datetime, timezone
+
+    from cricket_data.scrapers import archive_finish_slugs, finished_fixture_slugs
+
+    path = tmp_path / "upcoming.csv"
+    path.write_text(
+        "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+        "2026-12-13T03:15Z,1,Q,ODI,male,Uganda,Kuwait,K,Completed,/cricket-live-score/kuw-vs-ugn-15th-odi-x-156D,\n"
+        "2026-12-14T03:30Z,2,V,ODI,male,Goa,Delhi,G,Completed,/cricket-live-score/del-vs-goa-6th-x-141K,\n",
+        encoding="utf-8")
+    archive = tmp_path / "archive" / "2026-12"
+    archive.mkdir(parents=True)
+    (archive / "2026-12-13-uganda-v-kuwait.json").write_text(json.dumps({
+        "id": "2026-12-13-uganda-v-kuwait",
+        "fixture": {"a": "Uganda", "b": "Kuwait", "start": "2026-12-13T03:15Z", "url": "/cricket-live-score/kuw-vs-ugn-15th-odi-x-156D", "result": "Uganda won"},
+        "results": [{"pid": "p", "stat": "runs", "value": 1}],
+    }))
+    now = datetime(2026, 12, 14, 14, 30, tzinfo=timezone.utc)
+    got = finished_fixture_slugs(path, date(2026, 12, 7), set(), now=now, archive_root=tmp_path / "archive")
+    assert got[0] == "kuw-vs-ugn-15th-odi-x-156D"  # priced stamp before newer unpriced
+    assert got[1] == "del-vs-goa-6th-x-141K"
+    orphans = archive_finish_slugs(tmp_path / "archive", date(2026, 12, 7), set(), now=now)
+    assert orphans == ["kuw-vs-ugn-15th-odi-x-156D"]
+    assert archive_finish_slugs(tmp_path / "archive", date(2026, 12, 7), {"kuw-vs-ugn-15th-odi-x-156D"}, now=now) == []
 
 
 def test_crex_recent_ids_add_schedule_matches_after_the_home_page():
