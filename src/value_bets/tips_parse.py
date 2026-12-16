@@ -5,6 +5,7 @@ import math
 import re
 from typing import Any
 
+from . import tipster_settings
 from .fancy import day_runs_key
 
 _STAT_MAP = {
@@ -504,8 +505,8 @@ _BOUNDARY_FREE = re.compile(
 _TRADECRIC_BOUNDARY_FREE = re.compile(r"\btotal\s+boundaries\s+overs?\s+(not|no)\s+\d+(?:\.\d+)?\b", re.I)
 
 
-# THE BOSS posts whole-number team run lines as "{team} over N [backed with …]".
-# Verified for that tipster only: rewrite to lambi / Yes so exchange rate 100 (odds 2.0)
+# A tipster with the terse_runline setting (config/tipsters.json) posts whole-number team run lines as "{team} over N [backed with …]".
+# Verified for those tipsters only: rewrite to lambi / Yes so exchange rate 100 (odds 2.0)
 # and the half-point line apply. Decimal totals and other tipsters stay untouched.
 # Only when the words name a side: a market ("Total runs over 160", "First innings over 165") or a player ("Kohli over 100")
 # is left as posted. The word lists are the same in site/packages/engine/tips-parse.js (tests/value_bets/test_tips_boss_runline.py).
@@ -557,10 +558,10 @@ _BOSS_TERSE_RUNLINE = re.compile(
 
 
 def tip_market_text(text: str, tipster_key: str) -> str:
-    """Normalize verified tipster-specific phrasing without changing the source text."""
-    if tipster_key == "tc_edge":
+    """Normalize verified tipster-specific phrasing without changing the source text (the tipster's settings in config/tipsters.json)."""
+    if tipster_settings.setting(tipster_key, "boundary_rewrite"):
         return _TRADECRIC_BOUNDARY_FREE.sub(lambda m: re.sub(r"boundaries\s+overs?", "no-boundary overs", m[0], flags=re.I), text)
-    if tipster_key == "the_boss":
+    if tipster_settings.setting(tipster_key, "terse_runline"):
         return _BOSS_TERSE_RUNLINE.sub(lambda m: f"{m['team']} lambi {m['line']} Yes{m['stake'] or ''}" if _boss_side(m["team"]) else m[0], text)
     return text
 

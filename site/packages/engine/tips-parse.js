@@ -3,6 +3,7 @@
  * Recognises prop/fancy lines, back/lay, units (default 1; lay units = liability), and post intent
  * (tip | result_update | commentary) so personal wins without a prior tip are not tracked.
  */
+import { tipsterSetting } from "./tipster-settings.js";
 
 const STAT_MAP = {
   run: "runs", runs: "runs",
@@ -267,7 +268,9 @@ const bossSide = (words) => {
 };
 export function tipMarketText(text, tipsterKey) {
   const raw = String(text || "");
-  if (tipsterKey !== "the_boss") return raw;
+  if (tipsterSetting(tipsterKey, "boundary_rewrite"))
+    return raw.replace(/\b(total\s+)boundaries\s+overs?(\s+(?:not|no)\s+\d+(?:\.\d+)?\b)/gi, "$1no-boundary overs$2");
+  if (!tipsterSetting(tipsterKey, "terse_runline")) return raw;
   return raw.replace(/^([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+over[ \t]+([1-9]\d{2})([ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)/gim,
     (all, team, line, stake) => bossSide(team) ? team + " lambi " + line + " Yes" + (stake || "") : all);
 }

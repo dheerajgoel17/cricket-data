@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
 
-from . import archive
+from . import archive, tipster_settings
 from .tips_parse import parse_tip_text
 from .tips_settle import (
     DEFAULT_ARCHIVE,
@@ -68,7 +68,10 @@ def run_boundary_free(*, dry_run: bool = True) -> dict[str, Any]:
     if not sb:
         return {"ok": False, "error": "SUPABASE_URL / SUPABASE_SERVICE_KEY missing"}
     base, key = sb
-    rows = _settlement_rows(base, key, "tipster_key=eq.tc_edge&kind=eq.fancy&market=eq.match_total_overs&status=in.(open,won,lost)&parent_id=is.null")
+    keys = tipster_settings.keys_with("boundary_rewrite")
+    if not keys:
+        return {"ok": True, "dry_run": dry_run, "candidates": 0, "submitted": 0, "changes": []}
+    rows = _settlement_rows(base, key, f"tipster_key=in.({','.join(keys)})&kind=eq.fancy&market=eq.match_total_overs&status=in.(open,won,lost)&parent_id=is.null")
     changes, applied = [], 0
     for tip in rows:
         patch = boundary_free_repair(tip, reopen_scored=True)
@@ -77,7 +80,7 @@ def run_boundary_free(*, dry_run: bool = True) -> dict[str, Any]:
         changes.append({"id": tip["id"], "status": tip["status"], "line": tip["line"], "new_market": patch["market"]})
         if not dry_run:
             guard = {"id": f"eq.{tip['id']}", "market": "eq.match_total_overs", "status": f"eq.{tip['status']}",
-                     "tipster_key": "eq.tc_edge", "parent_id": "is.null"}
+                     "tipster_key": f"eq.{tip['tipster_key']}", "parent_id": "is.null"}
             if tip["status"] != "open":
                 guard.update(result_value=f"eq.{tip['result_value']}", settled_at=f"eq.{tip['settled_at']}")
             code, _ = _req("PATCH", f"{base}/rest/v1/tips?{urlencode(guard)}", key, patch)

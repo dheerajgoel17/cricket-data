@@ -4,32 +4,43 @@
       "tipster_key": "match_adda_plays",
       "name": "Match Adda | Plays",
       "tg_kind": "private",
-      "tg_channel": "match_adda_plays"
+      "tg_channel": "match_adda_plays",
+      "sources": ["telegram"],
+      "private_transcript": true,
+      "cricket_marker": true,
+      "forward_binding_env": "TIPS_MATCH_ADDA_BINDING",
+      "trade_legs": true
     },
     {
       "tipster_key": "the_boss",
       "name": "THE BOSS",
       "tg_kind": "private",
-      "tg_channel": "-1002046338074"
+      "tg_channel": "-1002046338074",
+      "sources": ["telegram"],
+      "terse_runline": true
     },
     {
       "tipster_key": "tc_edge",
       "name": "TC Edge",
       "tg_kind": "private",
       "tg_channel": "-1004459104170",
-      "x_handle": "TradeCric"
+      "x_handle": "TradeCric",
+      "sources": ["telegram", "twitter"],
+      "boundary_rewrite": true
     },
     {
       "tipster_key": "valuebets_28",
       "name": "Value Bets",
       "tg_kind": "public",
-      "tg_channel": "ValueBets_28"
+      "tg_channel": "ValueBets_28",
+      "sources": ["telegram"]
     },
     {
       "tipster_key": "x_cricket_07",
       "name": "Cricket___07",
       "x_handle": "Cricket___07",
-      "avatar": "https://unavatar.io/twitter/Cricket___07"
+      "avatar": "https://unavatar.io/twitter/Cricket___07",
+      "sources": ["twitter"]
     },
     {
       "tipster_key": "x_iamenaam",
@@ -38,26 +49,41 @@
       "avatar": "https://unavatar.io/twitter/iamenaam",
       "tg_kind": "public",
       "tg_channel": "enaamthecricketanalyst",
-      "lay_units": "stake"
+      "lay_units": "stake",
+      "sources": ["twitter", "telegram"]
     },
     {
       "tipster_key": "rocking_bets",
       "name": "Rocking Bets",
       "tg_kind": "public",
       "tg_channel": "Rockingbets0105",
-      "x_handle": "kad75263"
+      "x_handle": "kad75263",
+      "sources": ["telegram", "twitter"]
     },
     {
       "tipster_key": "x_cricketrahul7",
       "name": "CricketRahul7",
       "x_handle": "CricketRahul7",
-      "avatar": "https://unavatar.io/twitter/CricketRahul7"
+      "avatar": "https://unavatar.io/twitter/CricketRahul7",
+      "sources": ["twitter"]
     },
     {
       "tipster_key": "edgegod",
       "name": "EdgeGod",
       "sheet": "edgegod",
-      "avatar_local": "config/tipster_avatars/edgegod.jpg"
+      "avatar_local": "config/tipster_avatars/edgegod.jpg",
+      "sources": ["sheet"]
     }
-  ]
+  ],
+  "_settings": {
+    "sources": "where the tipster is read: telegram (tg_channel), twitter (x_handle), sheet (sheet)",
+    "terse_runline": "'{team} over NNN' is a whole-number team run line at exchange rate 100 (lambi / Yes: half-point line, odds 2.0 unless a price is quoted)",
+    "boundary_rewrite": "'total boundaries overs not N' means overs without a boundary (match_total_boundary_free_overs)",
+    "private_transcript": "the original post and leg captions are never published; a reviewed row with no text still counts as a tip",
+    "cricket_marker": "the channel posts several sports: a post needs the cricket marker, or must reply to one that has it",
+    "forward_binding_env": "read only through the protected peer and floor id in this environment variable (forward intake)",
+    "trade_legs": "reviewed backfill entries carry their trade legs (loss cut, book set, exit)",
+    "sheet": "read from a published sheet by this reader (tips_poll._SHEET_READERS)",
+    "lay_units": "'stake': a lay's units are the stake, not the liability"
+  }
 }
