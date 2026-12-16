@@ -1213,19 +1213,73 @@ def _schedule_row_for_card(r: dict) -> dict:
     }
 
 
-def _attach_completed_cards(rows: list[dict], data_dir: Path, base_finals: dict) -> None:
-    """Fill ``archivedFinal`` on Completed rows that still lack one, using stamped ``match_id``."""
+def _store_matches(data_dir: Path, month: str) -> list[dict]:
+    """The store's matches for one month. Local import: the builder stays usable without the dataset package installed."""
+    from cricket_data.store import Store
+
+    return Store(data_dir).read("matches", month)
+
+
+def _base_final_by_identity(row: dict, data_dir: Path, zpath: Path | None, cache: dict) -> dict | None:
+    """A Base card for a row the schedule never linked, found by exact identity and then validated like any other.
+
+    Only a candidate id comes from the store (the same day, both sides, the same gender and format, exactly one match). The card
+    is built by ``_completed_base_card``, which re-checks the date, the sides, the gender, the format, a complete pair of innings
+    and a winner with a margin, so a wrong candidate cannot publish a card. A fixture the source never scraped still has a score
+    authority when Base has it.
+    """
+    if zpath is None or not zpath.is_file():
+        return None
+    day = (row.get("start_utc") or "")[:10]
+    pair = frozenset((_side(row.get("team_a") or ""), _side(row.get("team_b") or "")))
+    if len(day) != 10 or len(pair) != 2:
+        return None
+    month = day[:7]
+    if month not in cache:
+        try:
+            cache[month] = _store_matches(data_dir, month)
+        except (OSError, ValueError, KeyError):
+            cache[month] = []
+    fmt = {"ODM": "ODI"}.get(row.get("format") or "", row.get("format") or "")
+    hits = [m for m in cache[month]
+            if m.get("date") == day and frozenset((_side(m.get("team_a") or ""), _side(m.get("team_b") or ""))) == pair
+            and (m.get("gender") or "male") == (row.get("gender") or "male")
+            and {"ODM": "ODI"}.get(m.get("match_type") or "", m.get("match_type") or "") == fmt]
+    if len(hits) != 1:
+        return None
+    mid = str(hits[0].get("match_id") or "")
+    if not re.fullmatch(r"\d+", mid):
+        return None
+    try:
+        with zipfile.ZipFile(zpath) as z:
+            doc = json.loads(z.read(mid + ".json"))
+    except (KeyError, OSError, ValueError, zipfile.BadZipFile):
+        return None
+    parsed = parse_match(mid, doc)
+    if not parsed:
+        return None
+    return _completed_base_card({**row, "status": "Completed"}, (parsed, doc.get("info", {})))
+
+
+def _attach_completed_cards(rows: list[dict], data_dir: Path, base_finals: dict, zpath: Path | None = None) -> None:
+    """Fill ``archivedFinal`` on a finished row that still lacks one: by stamped ``match_id``, then by exact identity in Base.
+
+    A row whose start has passed but whose archive file carries no result is ``Started``; a validated Base card proves the match
+    finished, so the row becomes ``Completed`` with its card rather than showing a finished match as started with no score.
+    """
+    cache: dict = {}
     for r in rows:
-        if r.get("archivedFinal") or r.get("status") != "Completed":
+        if r.get("archivedFinal") or r.get("status") not in ("Completed", "Started"):
             continue
         sched = _schedule_row_for_card(r)
-        if not sched["match_id"]:
-            continue
-        card = _completed_fixture_card(data_dir, sched)
-        if not card and (entry := base_finals.get(sched["match_id"])):
+        card = _completed_fixture_card(data_dir, sched) if sched["match_id"] else None
+        if not card and sched["match_id"] and (entry := base_finals.get(sched["match_id"])):
             card = _completed_base_card(sched, entry)
+        if not card:
+            card = _base_final_by_identity(sched, data_dir, zpath, cache)
         if card:
             r["archivedFinal"] = card
+            r["status"] = "Completed"
             if card.get("summary"):
                 r["result"] = card["summary"]
 
@@ -1424,7 +1478,9 @@ def _completed_base_card(row: dict, entry: tuple) -> dict | None:
     ar = m["innings"]
     limit = INN_LEN[m["fmt"]] * 6
     washed_out = m["res"] == 2
-    if (not base_venue or not venue.startswith(base_venue) or len(sides) != 2
+    # A row built from the archive carries no venue: the two sides, the day, the gender and the format already name the match,
+    # and everything below still has to validate before a card is published.
+    if (not base_venue or (venue and not venue.startswith(base_venue)) or len(sides) != 2
             or {_side(t) for t in m["teams"]} != set(sides) or not _innings_of(ar, sides, washed_out)
             or any(not 0 < i["balls"] <= limit or not 0 <= i["wkts"] <= 10 for i in ar)):
         return None
@@ -1508,7 +1564,7 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
     except (OSError, ValueError):
         pass
     rows += _unscheduled_priced(vb_dir, rows, now, coverage=coverage)
-    _attach_completed_cards(rows, data_dir, base_finals)
+    _attach_completed_cards(rows, data_dir, base_finals, base_zip)
     rows = _drop_ended_tests(rows, vb_dir, now)
     skip_fmt, skip_series = _untracked()
     rows = [r for r in rows if (r.get("status") == "Live" and r.get("source") == "src") or (r["fmt"] not in skip_fmt and not any(x in (r.get("series") or "").lower() for x in skip_series))]  # a match in play is always listed
