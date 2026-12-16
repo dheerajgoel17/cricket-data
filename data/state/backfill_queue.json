@@ -1,5 +1,5 @@
 {
- "afghanistan_enumerated_at": "2026-12-16T21:07:02",
+ "afghanistan_enumerated_at": "2026-12-16T21:35:35",
  "already_in_cricsheet": [
   {
    "canonical_id": "1290881",
@@ -5410,6 +5410,54 @@
    "key": "2023-12-09-ABT-PRB",
    "match_id": "crex-abt-vs-prb-1st-semi-final-pakistan-national-t20-2023-match-updates-NEV",
    "saved_at": "2026-12-16T21:10:06"
+  },
+  {
+   "crex_url": "/cricket-live-score/abt-vs-lahw-55th-match-pakistan-national-t20-2023-match-updates-NEB",
+   "key": "2023-12-07-ABT-LAHW",
+   "match_id": "crex-abt-vs-lahw-55th-match-pakistan-national-t20-2023-match-updates-NEB",
+   "saved_at": "2026-12-16T21:36:23"
+  },
+  {
+   "crex_url": "/cricket-live-score/abt-vs-karw-46th-match-pakistan-national-t20-2023-match-updates-NDD",
+   "key": "2023-12-04-ABT-KARW",
+   "match_id": "crex-abt-vs-karw-46th-match-pakistan-national-t20-2023-match-updates-NDD",
+   "saved_at": "2026-12-16T21:36:35"
+  },
+  {
+   "crex_url": "/cricket-live-score/abt-vs-fata-42nd-match-pakistan-national-t20-2023-match-updates-NCW",
+   "key": "2023-12-03-ABT-FATA",
+   "match_id": "crex-abt-vs-fata-42nd-match-pakistan-national-t20-2023-match-updates-NCW",
+   "saved_at": "2026-12-16T21:36:46"
+  },
+  {
+   "crex_url": "/cricket-live-score/abt-vs-rwl-33rd-match-pakistan-national-t20-2023-match-updates-NC4",
+   "key": "2023-12-01-ABT-RWL",
+   "match_id": "crex-abt-vs-rwl-33rd-match-pakistan-national-t20-2023-match-updates-NC4",
+   "saved_at": "2026-12-16T21:37:03"
+  },
+  {
+   "crex_url": "/cricket-live-score/abt-vs-fais-25th-match-pakistan-national-t20-2023-match-updates-NAF",
+   "key": "2023-11-27-ABT-FAIS",
+   "match_id": "crex-abt-vs-fais-25th-match-pakistan-national-t20-2023-match-updates-NAF",
+   "saved_at": "2026-12-16T21:37:14"
+  },
+  {
+   "crex_url": "/cricket-live-score/abt-vs-bhwr-18th-match-pakistan-national-t20-2023-match-updates-NA1",
+   "key": "2023-11-26-ABT-BHWR",
+   "match_id": "crex-abt-vs-bhwr-18th-match-pakistan-national-t20-2023-match-updates-NA1",
+   "saved_at": "2026-12-16T21:37:27"
+  },
+  {
+   "crex_url": "/cricket-live-score/abt-vs-rwl-7th-match-pakistan-national-t20-2023-match-updates-NAO",
+   "key": "2023-11-24-ABT-RWL",
+   "match_id": "crex-abt-vs-rwl-7th-match-pakistan-national-t20-2023-match-updates-NAO",
+   "saved_at": "2026-12-16T21:37:38"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-wel-11th-match-the-ford-trophy-2026-27-match-updates-13L4",
+   "key": "2026-11-08-AUCK-WEL",
+   "match_id": "crex-auck-vs-wel-11th-match-the-ford-trophy-2026-27-match-updates-13L4",
+   "saved_at": "2026-12-16T21:37:50"
   }
  ],
  "failed": [],
@@ -21132,23 +21180,21 @@
    "checked_at": "2026-12-16T14:43:34",
    "key": "2026-12-06-AUCK-WEL",
    "reason": "auck-vs-wel-7th-first-class-plunket-shield-2026-27-match-updates-13RZ is no longer in the Source A sitemap"
+  },
+  {
+   "checked": [],
+   "checked_at": "2026-12-16T21:36:12",
+   "key": "2023-12-08-ABT-LAHB",
+   "reason": "abt-vs-lahb-58th-match-pakistan-national-t20-2023-match-updates-NEE is no longer in the Source A sitemap"
+  },
+  {
+   "checked": [],
+   "checked_at": "2026-12-16T21:36:51",
+   "key": "2023-12-02-ABT-SRB",
+   "reason": "abt-vs-srb-40th-match-pakistan-national-t20-2023-match-updates-NCK is no longer in the Source A sitemap"
   }
  ],
  "pending": [
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-wel-11th-match-the-ford-trophy-2026-27-match-updates-13L4",
-   "date": "2026-11-08",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "WEL"
-  },
   {
    "attempts": 0,
    "category": "cricsheet_missing",
@@ -22888,20 +22934,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mat-vs-mut-13th-t20-oman-d20-league-2026-match-updates-158U",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MAT",
-   "team_b": "MUT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/mut-vs-ros-24th-t20-oman-d20-league-2026-match-updates-1595",
    "date": "2026-12-14",
    "gender": "male",
@@ -22926,6 +22958,20 @@
    "rejected_ids": [],
    "team_a": "MUT",
    "team_b": "ROS"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mat-vs-mut-13th-t20-oman-d20-league-2026-match-updates-158U",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MAT",
+   "team_b": "MUT"
   },
   {
    "attempts": 0,
@@ -112572,20 +112618,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/abt-vs-lahb-58th-match-pakistan-national-t20-2023-match-updates-NEE",
-   "date": "2023-12-08",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ABT",
-   "team_b": "LAHB"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/fata-vs-prb-59th-match-pakistan-national-t20-2023-match-updates-NEF",
    "date": "2023-12-08",
    "gender": "male",
@@ -112820,20 +112852,6 @@
    "rejected_ids": [],
    "team_a": "AUCK",
    "team_b": "NB"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/abt-vs-lahw-55th-match-pakistan-national-t20-2023-match-updates-NEB",
-   "date": "2023-12-07",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ABT",
-   "team_b": "LAHW"
   },
   {
    "attempts": 0,
@@ -113244,20 +113262,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/abt-vs-karw-46th-match-pakistan-national-t20-2023-match-updates-NDD",
-   "date": "2023-12-04",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ABT",
-   "team_b": "KARW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/lahb-vs-rwl-48th-match-pakistan-national-t20-2023-match-updates-NDF",
    "date": "2023-12-04",
    "gender": "male",
@@ -113664,20 +113668,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/abt-vs-fata-42nd-match-pakistan-national-t20-2023-match-updates-NCW",
-   "date": "2023-12-03",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ABT",
-   "team_b": "FATA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/abd-vs-dg-12th-match-abu-dhabi-t10-league-2023-match-updates-N1B",
    "date": "2023-12-02",
    "gender": "male",
@@ -113688,20 +113678,6 @@
    "rejected_ids": [],
    "team_a": "ABD",
    "team_b": "DG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/abt-vs-srb-40th-match-pakistan-national-t20-2023-match-updates-NCK",
-   "date": "2023-12-02",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ABT",
-   "team_b": "SRB"
   },
   {
    "attempts": 0,
@@ -114108,20 +114084,6 @@
    "rejected_ids": [],
    "team_a": "GOA",
    "team_b": "NAGL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/abt-vs-rwl-33rd-match-pakistan-national-t20-2023-match-updates-NC4",
-   "date": "2023-12-01",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ABT",
-   "team_b": "RWL"
   },
   {
    "attempts": 0,
@@ -114910,20 +114872,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/abt-vs-fais-25th-match-pakistan-national-t20-2023-match-updates-NAF",
-   "date": "2023-11-27",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ABT",
-   "team_b": "FAIS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/fata-vs-mul-21st-match-pakistan-national-t20-2023-match-updates-NA6",
    "date": "2023-11-27",
    "gender": "male",
@@ -115018,20 +114966,6 @@
    "rejected_ids": [],
    "team_a": "FAIS",
    "team_b": "RWL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/abt-vs-bhwr-18th-match-pakistan-national-t20-2023-match-updates-NA1",
-   "date": "2023-11-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ABT",
-   "team_b": "BHWR"
   },
   {
    "attempts": 0,
@@ -115452,20 +115386,6 @@
    "rejected_ids": [],
    "team_a": "ISLR",
    "team_b": "KARW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/abt-vs-rwl-7th-match-pakistan-national-t20-2023-match-updates-NAO",
-   "date": "2023-11-24",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ABT",
-   "team_b": "RWL"
   },
   {
    "attempts": 0,
