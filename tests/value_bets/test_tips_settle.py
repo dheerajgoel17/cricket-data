@@ -838,3 +838,63 @@ def test_a_side_saved_by_its_first_word_is_read_as_the_team_the_bet_names():
     score = card(innings("MI Emirates", 150, f4=12, f6=4), innings("Dubai Capitals", 151, f4=10, f6=7))
     got = settle_one(tip, [], [m], scorecard=lambda _: score)
     assert (got["result_value"], got["status"], got["match_key"]) == (4, "won", "MI Emirates vs Dubai Capitals")
+
+
+def test_source_codes_settle_the_stuck_edgegod_tips():
+    """Production tips from 2026-12-12/14/15 that never linked (sheet:edgegod): the source's own codes for the fixture
+    (crex-brh-vs-sys-…, crex-asm-vs-ker-…) name the match, so the tip grades against the card the store holds."""
+    sixers = {"date": "2026-12-15", "team_a": "Brisbane Heat", "team_b": "Sydney Sixers", "result": "win", "winner": "Sydney Sixers",
+              "gender": "male", "match_type": "T20",
+              "match_id": "crex-brh-vs-sys-2nd-t20-big-bash-league-2026-27-match-updates-1302"}
+    bbl = card(innings("Sydney Sixers", 225, balls=120, wkts=4), innings("Brisbane Heat", 169, balls=112, wkts=10))
+    over_sixers = {"kind": "fancy", "posted_at": "2026-12-15T12:00:00Z", "side": "over", "line": 178.5, "odds": 1.85, "units": 1.5,
+                   "match_key": "SYS vs BRH", "match_a": "SYS", "match_b": "BRH", "team": "Sydney Sixers", "market": "overs_20", "inn": 0,
+                   "text": "SYS vs BRH\nSydney Sixers 20 Over Runs o178.5 @ 1.85"}
+    got = settle_one(over_sixers, [], [sixers], scorecard=lambda _: bbl)
+    assert (got["status"], got["result_value"], got["match_key"]) == ("won", 225, "Brisbane Heat vs Sydney Sixers")
+    over_heat = {**over_sixers, "line": 162.5, "team": "Brisbane Heat"}
+    assert settle_one(over_heat, [], [sixers], scorecard=lambda _: bbl)["result_value"] == 169
+    # The same codes in the other order, and against a day with a second fixture: still one match.
+    other = {**sixers, "match_id": "crex-sta-vs-thu-3rd-t20-big-bash-league-2026-27-x",
+             "team_a": "Melbourne Stars", "team_b": "Sydney Thunder", "winner": "Sydney Thunder"}
+    assert settle_one(over_sixers, [], [sixers, other], scorecard=lambda m: bbl if m is sixers else None)["result_value"] == 225
+
+    hazare = {"date": "2026-12-14", "team_a": "Assam", "team_b": "Kerala", "result": "win", "winner": "Kerala",
+              "gender": "male", "match_type": "List A",
+              "match_id": "crex-asm-vs-ker-4th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141J"}
+    fifty = {**card(innings("Kerala", 283, balls=300, wkts=10), innings("Assam", 256, balls=297, wkts=10), winner="Kerala"), "fmt": 1, "overs": 50}
+    kerala = {"kind": "fancy", "posted_at": "2026-12-14T12:00:00Z", "side": "over", "line": 330.5, "odds": 1.85, "units": 1.5,
+              "match_key": "KER vs ASM", "match_a": "KER", "match_b": "ASM", "team": "Kerala", "market": "overs_50", "inn": 0,
+              "text": "KER vs ASM\nKerala 50 Over Runs o330.5 @ 1.85"}
+    got = settle_one(kerala, [], [hazare], scorecard=lambda _: fifty)
+    assert (got["status"], got["result_value"]) == ("lost", 283)
+
+
+def test_franchise_codes_settle_the_bbl_fixture_with_no_source_label():
+    """MLR vs PRS on 2026-12-12 is a cricsheet fixture, so no source address carries its codes: the code table names it."""
+    renegades = {"date": "2026-12-12", "team_a": "Melbourne Renegades", "team_b": "Perth Scorchers", "result": "win",
+                 "winner": "Perth Scorchers", "gender": "male", "match_type": "T20", "match_id": "1545498", "source": "cricsheet",
+                 "players": [{"player": "AJ Turner", "player_id": "ff1e12a0", "runs": "63", "balls": "35", "fours": "5", "sixes": "4"},
+                             {"player": "W Sutherland", "player_id": "bc2d4f2e", "runs": "40", "balls": "27", "fours": "4", "sixes": "2"}]}
+    bbl = card(innings("Melbourne Renegades", 163, balls=120, wkts=6), innings("Perth Scorchers", 164, balls=105, wkts=6), winner="Perth Scorchers")
+    total = {"kind": "fancy", "posted_at": "2026-12-12T12:00:00Z", "side": "over", "line": 342.5, "odds": 1.85, "units": 1.5,
+             "match_key": "MLR vs PRS", "match_a": "MLR", "match_b": "PRS", "team": "", "market": "match_total_runs", "inn": 0,
+             "text": "MLR vs PRS\nTotal Match Runs o342.5 @ 1.85"}
+    got = settle_one(total, [], [renegades], scorecard=lambda _: bbl)
+    assert (got["status"], got["result_value"], got["match_key"]) == ("lost", 327, "Melbourne Renegades vs Perth Scorchers")
+    prop = {"kind": "prop", "posted_at": "2026-12-12T12:00:00Z", "side": "over", "line": 21.5, "odds": 1.85, "units": 1.5,
+            "match_key": "MLR vs PRS", "match_a": "MLR", "match_b": "PRS", "player_name": "A Tuner", "stat": "runs", "inn": 0,
+            "text": "MLR vs PRS\nA Tuner o21.5 runs @ 1.85"}
+    got = settle_one(prop, [], [renegades], scorecard=lambda _: bbl)
+    assert (got["status"], got["result_value"], got["player_name"]) == ("won", 63, "AJ Turner")
+
+
+def test_misspelt_srilanka_settles_the_match_winner():
+    """sheet:edgegod:20261213 wrote the side as "SrilLanka": Sri Lanka won, and the tip must grade won, not stay open."""
+    india = {"date": "2026-12-13", "team_a": "India", "team_b": "Sri Lanka", "result": "win", "winner": "Sri Lanka",
+             "gender": "male", "match_type": "ODI", "match_id": "1529235", "source": "cricsheet"}
+    tip = {"kind": "fancy", "posted_at": "2026-12-13T12:00:00Z", "side": "over", "line": 0.5, "odds": 1.85, "units": 1.5,
+           "match_key": "IND vs SL", "match_a": "IND", "match_b": "SL", "team": "SrilLanka", "market": "match_winner", "inn": 0,
+           "text": "IND vs SL\nSrilLanka to win @ 1.85"}
+    got = settle_one(tip, [], [india])
+    assert (got["status"], got["result_value"]) == ("won", 1)

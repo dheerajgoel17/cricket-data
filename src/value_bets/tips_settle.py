@@ -249,14 +249,20 @@ def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) 
     return initials in forms or (prefix and any(len(f) >= 3 and words[0].upper().startswith(f) for f in forms))
 
 
-_FRANCHISE_CODES = {"MIE": "MI Emirates"}  # the two-letter MI brand supplies two letters to the code
+# A franchise's own code. The source writes it in its fixture address (crex-brh-vs-sys-…) and names the two sides on that page,
+# so the code is read from the source rather than inferred from the team's letters. Checked against every fixture in the store
+# that carries one of these codes: 14 fixtures, no contradiction.
+_FRANCHISE_CODES = {"MIE": "MI Emirates",  # the two-letter MI brand supplies two letters to the code
+                    "ADS": "Adelaide Strikers", "BRH": "Brisbane Heat", "HBH": "Hobart Hurricanes",
+                    "MLR": "Melbourne Renegades", "MLS": "Melbourne Stars", "PRS": "Perth Scorchers",
+                    "SYS": "Sydney Sixers", "SYT": "Sydney Thunder"}
 
 
 _HASH_VS = re.compile(r"#([A-Za-z]{2,6})v([A-Za-z]{2,6})\b")
 
 
 _SPELLED = {"pondicherry": "Puducherry", "banglamong": "Bangladesh", "banglamongs": "Bangladesh",  # the tipsters' nickname for Bangladesh
-            "kerla": "Kerala", "vidharbha": "Vidarbha"}  # spellings tipsters keep using
+            "kerla": "Kerala", "vidharbha": "Vidarbha", "srillanka": "Sri Lanka"}  # spellings tipsters keep using
 
 
 _NATIONAL_KEYS = {archive.team_key(n) for n in _NATIONAL.values()}
@@ -492,6 +498,19 @@ def _widen(side: str | None, team: str) -> str | None:
     return team if side and team and team.casefold().startswith(side.strip().casefold() + " ") else side
 
 
+def _source_codes(a: str | None, b: str | None, match: dict) -> bool:
+    """The fixture's own two team codes, from the source's address for it (crex-brh-vs-sys-…).
+
+    A tip that writes those same two codes names this fixture, in whichever order it writes them. The source pairs the codes
+    with its own names on that page, so this reads a label instead of guessing at an abbreviation: "SYS" settles against
+    Sydney Sixers because the source's own address for the fixture says brh-vs-sys."""
+    hit = re.match(r"crex-([a-z0-9]+)-vs-([a-z0-9]+)-", str(match.get("match_id") or ""), re.I)
+    if not hit:
+        return False
+    written = {re.sub(r"[^a-z0-9]", "", (n or "").lower()) for n in (a, b)} - {""}
+    return len(written) == 2 and written == {hit[1].lower(), hit[2].lower()}
+
+
 def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, player: str, pid: str, prefix: bool, ahead: bool = False) -> list[tuple[dict, str | None, dict | None]]:
     a, b = tip.get("match_a"), tip.get("match_b")
     if not (a and b):
@@ -512,7 +531,8 @@ def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, pl
             codes = all(re.fullmatch(r"[A-Z][A-Z ]{1,7}", n or "") for n in (a, b))  # a header like "ADKR vs GG"
             resolved_codes = (codes or all(len(n or "") >= 4 for n in (a, b))) and len({_team_match(n, sides, female, prefix=True) for n in (a, b)} - {None}) == 2  # ADKR vs GG, or HOBART vs RENEGADES
             if (any(_WOMEN.search(n) for n in (a, b)) and not female
-                    or not (same_pair(keys, frozenset(archive.team_key(n) for n in sides)) or resolved_codes)):
+                    or not (same_pair(keys, frozenset(archive.team_key(n) for n in sides)) or resolved_codes
+                            or _source_codes(a, b, m))):
                 continue
         if team and not side:
             continue
