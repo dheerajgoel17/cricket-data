@@ -47,6 +47,9 @@ def test_bowler_credit_penalty_wides_and_retirements():
     assert i0["wkts"] == 2 and i0["runs"] == 4 + 1 + 3 + 2 + 5   # retired hurt is not a wicket; penalty counts in the total
     assert i0["ex"] == 1 + 1 + 2 + 5 and i0["ro"] == 1  # wides + no-ball extra + byes + penalty; one run out
     assert i0["fow"] == [15, 15]  # the penalty precedes the run out and catch
+    assert i0["fowb"] == [5, 6]  # legal balls at each fall (wide was not legal; no-ball was not)
+    assert b2["kd"] == [0, 1, 0, 0, 0, 0]  # the catch is KINDS[2] → kd slot 1
+    assert b1["kd"] == [0, 0, 0, 0, 0, 0]
     assert i0["mw"] == 1 and m["mw"] == 1  # B2's catch is the only bowler wicket
     a1 = _rows(m)[(pid("A1"), 1)]
     assert (a1["r"], a1["b"]) == (6, 6)      # the wide is not a ball faced; the no-ball, byes and penalty ball are
@@ -207,6 +210,34 @@ def test_over_tape_is_cumulative_runs_after_each_completed_over():
     assert i0["ov"] == [6, 30] and i0["runs"] == 6 + 24 + 3 and i0["ho"] == 24
 
 
+def test_fowb_is_legal_balls_at_each_wicket():
+    """Worm markers: fowb tracks legal balls when the wicket fell (parallel to fow runs)."""
+    ones = [D("A1", "A2", "B1", 1) for _ in range(6)]
+    # seventh legal ball: A1 out caught → fow runs=7, fowb=7
+    fall = [D("A1", "A2", "B1", 1, wickets=[{"player_out": "A1", "kind": "caught", "fielders": [{"name": "C1"}]}])]
+    rest = [D("A3", "A2", "B1", 0) for _ in range(5)]
+    inn = {"team": "X", "overs": [
+        {"over": 0, "deliveries": ones},
+        {"over": 1, "deliveries": fall + rest}]}
+    m = parse_match("fowb", doc("2024-01-01", ("X", "Y"), [inn, {"team": "Y", "overs": []}]))
+    i0 = m["innings"][0]
+    assert i0["fow"] == [7] and i0["fowb"] == [7]
+
+
+def test_t20_batter_phases_are_hand_computed_and_a_test_has_none():
+    """6 PP overs of ones (36), then over 7 of fours (24). Death never starts → zeros, shown as no sample."""
+    pp = [D("A1", "A2", "B1", 1) for _ in range(36)]
+    mid = [D("A1", "A2", "B1", 4) for _ in range(6)]
+    inn = {"team": "X", "overs": to_overs(pp + mid, ["B1"])}
+    other = {"team": "Y", "overs": to_overs([D("C1", "C2", "A1") for _ in range(6)], ["A1"])}
+    m = parse_match("ph", doc("2024-01-01", ("X", "Y"), [inn, other]))
+    a1 = m["innings"][0]["bat"][pid("A1")]
+    assert a1["ph"] == [[36, 36, 0, 0], [24, 6, 6, 0], [0, 0, 0, 0]]
+    assert m["innings"][0]["ov"][-1] == 60
+    test_m = parse_match("ph-t", doc("2024-01-01", ("X", "Y"), [inn, other], mtype="Test"))
+    assert test_m["innings"][0]["bat"][pid("A1")]["ph"] is None
+
+
 def test_officials_and_reviews_resolve_registry_ids_and_match_extras():
     """On-field / TV officials resolve via registry; a delivery review keeps decision + optional umpire's call; LBW and extras tally."""
     people = {n: pid(n) for n in ("A1", "A2", "B1", "Ump A", "Ump B", "TV U", "Ref R", "Unknown")}
@@ -259,6 +290,16 @@ def test_progression_is_runs_after_10_20_30_50_75_100_150_balls_faced_and_none_b
     assert bat[(pid("A1"), 1)]["pr"] == [21, 31, None, None, None, None, None]
     assert bat[(pid("A2"), 1)]["pr"] == [None] * 7  # three balls: out before ten
     assert bat[(pid("A4"), 1)]["pr"] == [0, 0, 0, 0, 0, None, None]
+
+
+def test_chase_target_runs():
+    """Base innings.target.runs is published as tg; bat-first stays None."""
+    a = scripted("X", ["A1", "A2"], {"A1": dict(runs=50, out=True), "A2": dict(runs=10, out=False)}, ["B1"], pad_to=60)
+    b = scripted("Y", ["C1", "C2"], {"C1": dict(runs=40, out=False), "C2": dict(runs=0, out=False)}, ["B1"], pad_to=60)
+    b["target"] = {"runs": 61, "overs": 20}
+    m = parse_match("m", doc("2024-06-01", ("X", "Y"), [a, b], winner="Y"))
+    assert m["innings"][0].get("tg") is None
+    assert m["innings"][1]["tg"] == 61
 
 
 def test_matchup_pace_spin_and_hand_from_lookups():
