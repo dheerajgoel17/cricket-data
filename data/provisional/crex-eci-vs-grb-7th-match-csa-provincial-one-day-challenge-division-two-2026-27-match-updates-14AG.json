@@ -1,6 +1,6 @@
 {
   "date": "2026-11-22",
-  "event": "Csa Provincial One Day Challenge Division Two 2026 27",
+  "event": "",
   "gender": "male",
   "match_id": "crex-eci-vs-grb-7th-match-csa-provincial-one-day-challenge-division-two-2026-27-match-updates-14AG",
   "match_type": "ODM",
@@ -8,7 +8,7 @@
   "players": [],
   "result": "win",
   "result_margin": "127 runs",
-  "source": "crex",
+  "source": "multi(crex,crex)",
   "status": "cricsheet_missing",
   "team_a": "Garden Route Badgers",
   "team_b": "Eastern Cape Iinyathi",
