@@ -1,0 +1,23 @@
+{
+  "_doc": "THE BOSS whole-number run-line rewrite (tip_market_text / tipMarketText). Read by tests/value_bets/test_tips_boss_runline.py and site/tests/tips.test.mjs so both readers give the same text. 'pick' lists only the fields both parsers must agree on. Synthetic posts.",
+  "cases": [
+    {"text": "Melbourne over 147", "tipster": "the_boss", "out": "Melbourne lambi 147 Yes", "pick": {"market": "team_total_runs", "team": "Melbourne", "line": 146.5, "odds": 2}},
+    {"text": "Melbourne Renegades over 147 @ 1.91", "tipster": "the_boss", "out": "Melbourne Renegades lambi 147 Yes @ 1.91", "pick": {"market": "team_total_runs", "team": "Melbourne Renegades", "line": 146.5, "odds": 1.91}},
+    {"text": "Melbourne over 147 backed with 0.5 points", "tipster": "the_boss", "out": "Melbourne lambi 147 Yes backed with 0.5 points", "pick": {"market": "team_total_runs", "team": "Melbourne", "line": 146.5, "odds": 2}},
+    {"text": "Heat over 194 backed with 2 points", "tipster": "the_boss", "out": "Heat lambi 194 Yes backed with 2 points", "pick": {"market": "team_total_runs", "team": "Heat", "line": 193.5, "odds": 2}},
+    {"text": "Sydney over 177 backed with 5 points", "tipster": "the_boss", "out": "Sydney lambi 177 Yes backed with 5 points", "pick": {"market": "team_total_runs", "team": "Sydney", "line": 176.5, "odds": 2}},
+    {"text": "Srilanka women over 190 backed with 2 points", "tipster": "the_boss", "out": "Srilanka women lambi 190 Yes backed with 2 points", "pick": {"market": "team_total_runs", "team": "Srilanka women", "line": 189.5, "odds": 2}},
+    {"text": "Other Club over 151 backed with 4 points", "tipster": "the_boss", "out": "Other Club lambi 151 Yes backed with 4 points", "pick": {"market": "team_total_runs", "team": "Other Club", "line": 150.5, "odds": 2}},
+    {"text": "INDIA over 182", "tipster": "the_boss", "out": "INDIA lambi 182 Yes", "pick": {"market": "team_total_runs", "team": "INDIA", "line": 181.5, "odds": 2}},
+    {"text": "Total runs over 320\nIndia over 170", "tipster": "the_boss", "out": "Total runs over 320\nIndia lambi 170 Yes", "pick": null},
+    {"text": "Total runs over 160", "tipster": "the_boss", "out": "Total runs over 160", "pick": {"line": 160, "odds": 1.85}},
+    {"text": "Match total over 320", "tipster": "the_boss", "out": "Match total over 320", "pick": {"market": "total", "line": 320, "odds": 1.85}},
+    {"text": "First innings over 165", "tipster": "the_boss", "out": "First innings over 165", "pick": {"market": "total", "line": 165, "odds": 1.85}},
+    {"text": "Kohli over 100", "tipster": "the_boss", "out": "Kohli over 100", "pick": {"line": 100, "odds": 1.85}},
+    {"text": "Virat Kohli over 100 @ 1.9", "tipster": "the_boss", "out": "Virat Kohli over 100 @ 1.9", "pick": {"line": 100, "odds": 1.9}},
+    {"text": "Total sixes over 140", "tipster": "the_boss", "out": "Total sixes over 140", "pick": null},
+    {"text": "Melbourne over 147.5", "tipster": "the_boss", "out": "Melbourne over 147.5", "pick": {"team": "Melbourne", "line": 147.5, "odds": 1.85}},
+    {"text": "Melbourne over 147", "tipster": "another", "out": "Melbourne over 147", "pick": {"team": "Melbourne", "line": 147, "odds": 1.85}},
+    {"text": "Heat over 194 backed with 2 points", "tipster": "another", "out": "Heat over 194 backed with 2 points", "pick": {"team": "Heat", "line": 194, "odds": 1.85}}
+  ]
+}
