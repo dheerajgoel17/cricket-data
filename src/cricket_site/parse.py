@@ -33,7 +33,7 @@ OFFICIAL_KEYS = ("umpires", "tv_umpires", "reserve_umpires", "match_referees")
 # innings array layout (all ints, then the top-scorer player indices). `ov` (cumulative runs at the end of each
 # completed over) is a parallel column on matches.json, not packed here: it is variable-length.
 INN_FIELDS = ["team", "runs", "wkts", "balls", "f4", "f6", "n30", "n50", "n100", "n10", "nsd", "nduck",
-              "ho", "mc", "ts", "ex", "ro", "mw"]
+              "ho", "mc", "ts", "ex", "ro", "mw", "mb", "md", "b100", "b50", "mp"]
 PROG_BALLS = (10, 20, 30, 50, 75, 100, 150)  # a batter's runs after this many balls faced (`pr`): the data behind "30 off 20, how often does he reach 50" (a Test innings runs on to 150 and beyond)
 INN_STATS = tuple(INN_FIELDS[1:])  # everything after team; compact rows insert opp between team and these
 OVERS_QUAL = 0.8  # T20/ODI summary markets: void unless 80% of the scheduled overs were bowled in BOTH innings
@@ -298,6 +298,7 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of
     empty_ph = [[0, 0, 0, 0] for _ in windows] if windows else None
     for over in inn.get("overs", []):
         orun = over_legal = 0
+        over_rc: dict[str, int] = {}
         over_no = int(over.get("over", 0)) + 1  # Base overs are 0-based; phases are 1-based
         ph_i = phase_index(over_no, windows)
         for dl in over["deliveries"]:
@@ -340,8 +341,10 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of
                     cell[2] += 1
                 if six:
                     cell[3] += 1
-            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0, "kd": [0] * len(BOWL_KIND_ORDER), "bw": _empty_bw()})
-            w["rc"] += rr["batter"] + ex.get("wides", 0) + ex.get("noballs", 0) + ex.get("penalty", 0)
+            w = W.setdefault(bw, {"w": 0, "rc": 0, "bb": 0, "md": 0, "kd": [0] * len(BOWL_KIND_ORDER), "bw": _empty_bw()})
+            conceded = rr["batter"] + ex.get("wides", 0) + ex.get("noballs", 0) + ex.get("penalty", 0)
+            w["rc"] += conceded
+            over_rc[bw] = over_rc.get(bw, 0) + conceded
             leg = _is_legal(ex)
             if leg:
                 w["bb"] += 1
@@ -419,6 +422,10 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of
         ho = max(ho, orun)
         if over_legal >= bpo:  # only a completed over is a session checkpoint; a partial last over stays in `runs`
             ov.append(runs)
+            if len(over_rc) == 1:  # a maiden: a completed over whose bowler conceded nothing (byes and leg byes are not the bowler's)
+                bw, rc = next(iter(over_rc.items()))
+                if rc == 0:
+                    W[bw]["md"] += 1
     if seg is not None:
         parts.append(_close(seg, pid, None, 0))
     bat = {}
@@ -478,6 +485,17 @@ def _market_aggregates(m: dict) -> None:
         inn["ts"] = max(sc) if sc else 0
         inn["mc"] = max((v["rc"] for v in inn["bowl"].values()), default=0)
         inn["mw"] = max((v["w"] for v in inn["bowl"].values()), default=0)
+        inn["mb"] = max((v["b"] for v in inn["bat"].values()), default=0)
+        inn["md"] = sum(v.get("md", 0) for v in inn["bowl"].values())
+        inn["b100"] = sum(1 for v in inn["bowl"].values() if (v["rc"] or 0) >= 100)
+        inn["b50"] = sum(1 for v in inn["bat"].values() if (v["b"] or 0) >= 50)
+        falls = [x for x in (inn.get("fow") or []) if x is not None]
+        prev = 0
+        best = 0
+        for x in falls:
+            best = max(best, x - prev)
+            prev = x
+        inn["mp"] = max(best, (inn.get("runs") or 0) - prev)
         inn["tops"] = [p for p, v in inn["bat"].items() if v["r"] == inn["ts"] and inn["ts"] > 0]
         top_all = max(top_all, inn["ts"])
         for p, v in inn["bowl"].items():

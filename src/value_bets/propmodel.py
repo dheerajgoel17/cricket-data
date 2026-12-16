@@ -23,9 +23,13 @@ STATS = {
               "ctx": ["ven_fours", "opp_fours", "env_fours", "oppstr_fours", "h2h_runs", "intl", "p_bat"]},
     "wkts":  {"kind": "bowl", "y": "y_wkts", "form": "form_wkts", "vol": "form_bb", "n": "w_bowl",
               "ctx": ["ven_wkts", "opp_wkts", "env_wkts", "oppstr_wkts", "intl", "p_bowl"]},
+    # Fours plus sixes, the books' "boundaries". Its form is the sum of the two fitted form features (exact in expectation) and its
+    # context terms are the ones the batting feature set already carries: no per-venue or per-opposition boundary tracker is invented.
+    "boundaries": {"kind": "bat", "y": "y_boundaries", "form": "form_boundaries", "vol": "form_balls", "n": "w_bat",
+                   "ctx": ["h2h_runs", "intl", "p_bat"]},
 }
 LINES = {"runs": [9.5, 19.5, 29.5, 49.5, 99.5], "sixes": [0.5, 1.5, 2.5], "fours": [1.5, 2.5, 3.5],
-         "wkts": [0.5, 1.5, 2.5]}
+         "boundaries": [1.5, 2.5, 3.5, 4.5], "wkts": [0.5, 1.5, 2.5]}
 MODEL_FILE = config.STATE / "prop_model.json"
 
 

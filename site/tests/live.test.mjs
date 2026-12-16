@@ -1978,3 +1978,58 @@ test("homeRailLive hides every live match the source's home strip omits", () => 
   assert.equal(homeRailLive({ status: "final", homeLive: true }), false);
   assert.equal(homeRailLive(null), false);
 });
+
+test("the highest stand and the 1st-wicket fall read the scorecard's fow, not the innings rows (which carry none)", () => {
+  const m = {
+    status: "live", fmt: "Test",
+    innings: [
+      { n: 1, team: "South Africa", runs: 300, wkts: 3, overs: 90.2 },
+      { n: 2, team: "England", runs: 250, wkts: 2, overs: 80 },
+    ],
+    card: [
+      { n: 1, team: "South Africa", runs: 300, wkts: 3, fow: [{ runs: 40 }, { runs: 120 }, { runs: 300 }] },
+      { n: 2, team: "England", runs: 250, wkts: 2, fow: [{ runs: 90 }, { runs: 250 }] },
+    ],
+  };
+  assert.equal(liveMarket(m, "max_pship"), 180);
+  assert.equal(liveMarket(m, "fow1", "South Africa"), 40);
+  assert.equal(liveMarket(m, "fow1", "England"), 90);
+  assert.equal(liveMarket({ ...m, card: [{ n: 1, team: "South Africa", runs: 300, wkts: 3, fow: [{ runs: 40 }] }] }, "max_pship"), null, "a partial fall list is not trusted");
+});
+
+test("fow1 is final once that side's first innings is over", () => {
+  const m = { status: "live", fmt: "Test", innings: [{ n: 1, team: "Alpha", runs: 120, wkts: 10, overs: 30 }, { n: 2, team: "Beta", runs: 20, wkts: 0, overs: 5 }] };
+  assert.equal(fancyState(m, { key: "fow1", team: "Alpha" }), "final");
+  assert.equal(fancyState({ ...m, innings: [{ n: 1, team: "Alpha", runs: 80, wkts: 3, overs: 20 }] }, { key: "fow1", team: "Alpha" }), "live");
+});
+
+test("every match market the white-label books quote has a live value, not only a historical one", () => {
+  const m = {
+    innings: [
+      { n: 1, team: "South Africa", runs: 300, wkts: 3, overs: 90.2, fow: [{ runs: 40, balls: 60 }, { runs: 120, balls: 200 }, { runs: 300, balls: 542 }] },
+      { n: 2, team: "England", runs: 250, wkts: 2, overs: 80, fow: [{ runs: 90, balls: 120 }, { runs: 250, balls: 480 }] },
+    ],
+    players: [
+      { team: "South Africa", runs: 120, balls: 210, out: true },
+      { team: "South Africa", runs: 100, balls: 160, out: true },
+      { team: "South Africa", runs: 50, balls: 51, out: true },
+      { team: "South Africa", runs: 9, balls: 20, out: true },
+      { team: "England", runs: 0, balls: 4, out: true },
+      { team: "England", runs: 30, balls: 40, out: true, wickets: 4, conceded: 120, maidens: 3 },
+      { team: "England", runs: 10, balls: 30, out: true, wickets: 2, conceded: 60, maidens: 1 },
+    ],
+  };
+  assert.equal(liveMarket(m, "match_runs"), 550);
+  assert.equal(liveMarket(m, "match_100s"), 2); // 120 and 100
+  assert.equal(liveMarket(m, "match_double_digits"), 5); // 120, 100, 50, 30, 10
+  assert.equal(liveMarket(m, "match_single_digits"), 1); // the 9, not the duck
+  assert.equal(liveMarket(m, "match_bat_50balls"), 3); // 210, 160, 51
+  assert.equal(liveMarket(m, "match_bowl_100s"), 1); // 120 conceded
+  assert.equal(liveMarket(m, "max_conceded"), 120);
+  assert.equal(liveMarket(m, "max_balls"), 210);
+  assert.equal(liveMarket(m, "match_maidens"), 4);
+  assert.equal(liveMarket(m, "match_overs"), 170); // 90 completed overs, then 80: 90.2 is not 91
+  assert.equal(liveMarket(m, "max_pship"), 180); // South Africa's unbroken 3rd-wicket stand
+  assert.equal(liveMarket(m, "fow1", "South Africa"), 40);
+  assert.equal(liveMarket(m, "fow1", "England"), 90);
+});

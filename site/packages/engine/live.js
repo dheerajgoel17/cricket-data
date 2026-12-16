@@ -1886,6 +1886,16 @@ function oversNof(key) {
   return m ? +m[1] : 0;
 }
 
+/** The fall-of-wicket records of one innings: the scorecard's `card` row first (the live `innings` rows do not carry `fow`), then a fallback for older bodies and tests. Null when the fall data is missing or incomplete. */
+function cardFow(match, inn) {
+  const cards = match.card || [];
+  const c = cards.find((x) => x.n === inn.n && teamKey(x.team) === teamKey(inn.team)) || cards.find((x) => teamKey(x.team) === teamKey(inn.team));
+  const fow = Array.isArray(c?.fow) ? c.fow : Array.isArray(inn.fow) ? inn.fow : null;
+  if (fow == null) return null;
+  const wk = c?.wkts ?? inn.wkts;
+  return wk != null && fow.length !== wk ? null : fow; // a partial fall list cannot be trusted to delimit every stand
+}
+
 /** So-far for a fancy market. `inn` 1 or 2 is that side's own first or second innings (a Test); 0 sums every innings they have batted. */
 export function liveMarket(match, key, team, inn = 0) {
   if (!match) return null;
@@ -1923,6 +1933,51 @@ export function liveMarket(match, key, team, inn = 0) {
     const ps = (match.players || []).filter((p) => p.out && (p.runs || 0) === 0);
     return team ? ps.filter((p) => teamKey(p.team) === teamKey(team)).length : ps.length;
   }
+  if (key === "match_100s") return (match.players || []).filter((p) => (p.runs || 0) >= 100).length;
+  if (key === "match_double_digits") return (match.players || []).filter((p) => (p.runs || 0) >= 10).length;
+  if (key === "match_single_digits") return (match.players || []).filter((p) => (p.runs || 0) >= 1 && (p.runs || 0) <= 9).length;
+  if (key === "match_bat_50balls") return (match.players || []).filter((p) => (p.balls || 0) >= 50).length;
+  if (key === "match_bowl_100s") return (match.players || []).filter((p) => (p.conceded || 0) >= 100).length;
+  if (key === "max_conceded") {
+    const xs = (match.players || []).map((p) => p.conceded).filter((x) => x != null);
+    return xs.length ? Math.max(...xs) : null;
+  }
+  if (key === "max_balls") {
+    const xs = (match.players || []).map((p) => p.balls).filter((x) => x != null);
+    return xs.length ? Math.max(...xs) : null;
+  }
+  if (key === "match_maidens") {
+    const bs = (match.players || []).filter((p) => p.maidens != null);
+    return bs.length ? bs.reduce((a, p) => a + p.maidens, 0) : null;
+  }
+  // Completed overs only: 65.2 overs bowled is 65 overs for a "total overs" line.
+  if (key === "match_overs") return all.length && all.every((i) => i.overs != null) ? all.reduce((a, i) => a + Math.floor(i.overs), 0) : null;
+  // The highest stand of the match: each wicket's score less the one before it, and the unbroken stand from the last wicket to the innings total.
+  if (key === "max_pship") {
+    let best = null;
+    for (const i of all) {
+      const fow = cardFow(match, i);
+      if (fow == null || i.runs == null) return null;
+      let prev = 0;
+      for (const w of fow) {
+        if (w.runs == null) return null;
+        best = best == null ? w.runs - prev : Math.max(best, w.runs - prev);
+        prev = w.runs;
+      }
+      best = best == null ? i.runs - prev : Math.max(best, i.runs - prev);
+    }
+    return best;
+  }
+  // A side's score when its first wicket fell, in its own first innings (the market is per side).
+  if (key === "fow1") {
+    const i = src[0];
+    if (!i) return null;
+    const fow = cardFow(match, i);
+    if (fow == null) return null;
+    if (fow.length) return fow[0].runs != null ? fow[0].runs : null;
+    // An innings that ended without a wicket counts its final total (the tip settler's rule); before that the fall is not known.
+    return i.wkts === 0 && fancyState(match, { key, team }) === "final" ? i.runs : null;
+  }
   return null;
 }
 
@@ -1956,6 +2011,14 @@ export function fancyState(match, { key, team, inn = 0 } = {}) {
     if (!first) return "live";
     const max = MAX_OVERS[match.fmt] ? inningsLimit(match, 1) : null;
     if (inns.some((i) => i.n > 1) || first.wkts === 10 || (max != null && first.overs != null && first.overs >= max)) return "final";
+    return "live";
+  }
+  if (key === "fow1" && team) {
+    const row = inns.find((i) => teamKey(i.team) === teamKey(team));
+    if (!row) return "live";
+    if (inns.some((i) => i.n > row.n) || (row.wkts || 0) >= 10) return "final";
+    const max = MAX_OVERS[match.fmt] ? inningsLimit(match, row.n) : null;
+    if (max != null && row.overs != null && row.overs >= max) return "final";
     return "live";
   }
   if (team && String(key || "").startsWith("team_total_")) {

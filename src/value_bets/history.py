@@ -217,6 +217,7 @@ class History:
         p = p.merge(mm, on="match_id", how="inner")
         p["batted"] = (p["balls"] > 0) | (p["runs"] > 0)
         p["bowled"] = p["balls_bowled"] > 0
+        p["boundaries"] = p["fours"] + p["sixes"]  # the books' boundaries = fours plus sixes (the model's new stat)
         self.players = p
         self.by_pid = {pid: g.sort_values("date") for pid, g in p.groupby("player_id")}
         cut = self.last_date - pd.Timedelta(days=5 * 365)
@@ -241,7 +242,8 @@ class History:
         for (g, f), d in p[p.date >= self.last_date - pd.Timedelta(days=4 * 365)].groupby(["gender", "fmt"]):
             bat = d[d.batted]
             bowl = d[d.bowled]
-            self.pop[(g, f)] = {"runs": bat["runs"].values, "sixes": bat["sixes"].values,
+            self.pop[(g, f)] = {"runs": bat["runs"].values, "sixes": bat["sixes"].values, "fours": bat["fours"].values,
+                                "boundaries": bat["boundaries"].values,
                                 "wkts": bowl["wickets"].values, "p_bat": float(d["batted"].mean()),
                                 "p_bowl": float(d["bowled"].mean())}
 

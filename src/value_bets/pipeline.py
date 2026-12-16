@@ -55,7 +55,7 @@ def adapters():
 
 TEAM_MKTS = ("top_batter_team", "top_bowler_team")
 TOP_MKTS = ("top_batter_team", "top_bowler_team", "top_batter_match", "top_bowler_match")
-OU_MKTS = {"batter_runs": "runs", "batter_sixes": "sixes", "batter_fours": "fours", "bowler_wickets": "wkts"}
+OU_MKTS = {"batter_runs": "runs", "batter_sixes": "sixes", "batter_fours": "fours", "batter_boundaries": "boundaries", "bowler_wickets": "wkts"}
 MS_MKTS = {"batter_milestone": "runs", "bowler_milestone": "wkts"}
 PLAYER_STAT_MKTS = {**OU_MKTS, **MS_MKTS}
 # Single-innings milestones in multi-day games ("to score a Hundred in the match" = 100+ in ONE innings). The history
@@ -69,7 +69,7 @@ SINGLE_INNINGS_FMTS = ("T20", "ODI")  # one innings per side: innings milestone 
 # is his 1st-innings line (a median near 26, the level of the 1st-innings lines Feed K and Feed E tag themselves; Feed F's market names say "1st innings"), but those two books' format check reads the
 # competition text, which is empty for these events, so their rows arrive untagged and used to be filed as complete-match lines (checked 2026-11-09 against the archive: Dafabet, FairWin247, ReddyBook).
 MATCH_TOTAL_SOURCES = booklines.MATCH_TOTAL_SOURCES
-INNINGS_SCOPED_MKTS = ("batter_runs", "batter_fours", "batter_sixes", "bowler_wickets")
+INNINGS_SCOPED_MKTS = ("batter_runs", "batter_fours", "batter_sixes", "batter_boundaries", "bowler_wickets")
 
 
 def scope_multiday_rows(rows):
@@ -799,6 +799,8 @@ def run():
             continue
         stat, f = pc_["stat"], pc_["f"]
         po, mu, m = PE.p_over(stat, r["fmt"], f, r["line"])
+        if po is None or m is None:
+            continue  # no fitted model for this stat yet: the line still publishes, with no model edge
         play = f["p_bat"] if stat != "wkts" else f["p_bowl"]
         if mt in MS_MKTS:
             po = play * po  # milestone loses if the player doesn't bat/bowl

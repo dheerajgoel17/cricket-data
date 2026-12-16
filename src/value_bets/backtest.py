@@ -46,7 +46,7 @@ class Baseline:
     def __init__(self, p, pop_end_day):
         self.by = {}
         for pid, g in p.sort_values("day").groupby("player_id"):
-            self.by[pid] = {c: g[c].values for c in ("day", "fmt", "gender", "runs", "sixes", "fours", "wickets",
+            self.by[pid] = {c: g[c].values for c in ("day", "fmt", "gender", "runs", "sixes", "fours", "boundaries", "wickets",
                                                      "balls", "balls_bowled")}
         self.pop = {}
         win = p[(p.day < pop_end_day) & (p.day >= pop_end_day - 4 * 365)]
@@ -54,7 +54,7 @@ class Baseline:
             bat = d[(d.balls > 0) | (d.runs > 0)]
             bowl = d[d.balls_bowled > 0]
             self.pop[(gd, f)] = {"runs": bat.runs.values, "sixes": bat.sixes.values, "fours": bat.fours.values,
-                                 "wkts": bowl.wickets.values}
+                                 "boundaries": (bat.fours + bat.sixes).values, "wkts": bowl.wickets.values}
 
     def probs(self, r, stat, lines):
         d = self.by.get(r["pid"])

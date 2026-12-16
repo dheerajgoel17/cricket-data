@@ -5,7 +5,7 @@ import { runPlan } from "@cricket/engine/plan.js";
 import { playerReport } from "@cricket/engine/props.js";
 import { howOutProfile } from "@cricket/engine/how-out.js";
 import { teamForm } from "@cricket/engine/form.js";
-import { MATCH_MARKETS, dayReport, dayValues, marketReport, oversScore, selectMatches, teamOversReport, teamTotalReport, topBatters } from "@cricket/engine/markets.js";
+import { MATCH_MARKETS, dayReport, dayValues, marketReport, oversScore, selectMatches, teamFowReport, teamOversReport, teamTotalReport, topBatters } from "@cricket/engine/markets.js";
 
 const BROOK_F6 = [0, 2, 1, 0, 0, 3, 1, 0, 2, 0];
 
@@ -119,6 +119,27 @@ test("match fancy: boundaries, first-innings score and a team's own innings", as
   assert.equal(own.summary.over, byId.filter((m) => m.alpha_runs > 30.5).length);
   const sixes = teamTotalReport(store, ms, alpha, "team_total_sixes").values, all = marketReport(store, ms, "match_sixes").values;
   assert.ok(sixes.every((v, i) => v <= all[i]), "a team's sixes never exceed the match's");
+});
+
+test("the new card markets have their own history values (not undefined getters)", async () => {
+  const { store } = await loadFixture();
+  const ms = selectMatches(store, { fmt: 0 });
+  assert.deepEqual(marketReport(store, ms, "max_balls").values, [99, 99, 98, 98, 98, 106, 98, 98, 98, 98]);
+  assert.deepEqual(marketReport(store, ms, "match_overs").values, Array(10).fill(40));
+  assert.deepEqual(marketReport(store, ms, "match_maidens").values, [32, 32, 28, 30, 31, 33, 28, 27, 31, 30]);
+  assert.deepEqual(marketReport(store, ms, "max_pship").values, [30, 35, 52, 40, 33, 30, 61, 70, 44, 30]);
+  assert.deepEqual(marketReport(store, ms, "match_bowl_100s").values, Array(10).fill(0));
+  assert.deepEqual(marketReport(store, ms, "match_bat_50balls").values, Array(10).fill(2));
+});
+
+test("fow1 is a side's own first-innings fall, and a wicketless innings counts its total", () => {
+  const row = (team, runs, wkts) => { const a = Array(24).fill(0); a[0] = team; a[1] = runs; a[2] = wkts; return a; };
+  const store = { M: { inn: [[row(0, 120, 0), row(1, 80, 2)], [row(0, 50, 3), row(1, 0, 0)]], fow: [[[], [14, 80]], [[7], []]] } };
+  assert.deepEqual(teamFowReport(store, [0, 1], 0).values, [120, 7]);
+  assert.deepEqual(teamFowReport(store, [0, 1], 1).values, [14, 0]);
+  // a side that has not batted is left out; missing falls while wickets fell are not read as 0
+  assert.equal(teamFowReport({ M: { inn: [[row(0, 100, 4)]], fow: [[]] } }, [0], 1).n, 0);
+  assert.equal(teamFowReport({ M: { inn: [[row(0, 100, 4)]], fow: [[]] } }, [0], 0).n, 0);
 });
 
 test("team form: last results in one format, oldest first", async () => {

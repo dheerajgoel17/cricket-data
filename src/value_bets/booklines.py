@@ -37,7 +37,7 @@ from . import fancy as fancy_mod
 from .adapters import feede, feedf, feedg, feedh, feedi, feedj, feedk, feedl
 from .util import parse_ts
 
-STAT ={"batter_runs": "runs", "batter_sixes": "sixes", "batter_fours": "fours", "bowler_wickets": "wickets", "player_points": "points"}
+STAT ={"batter_runs": "runs", "batter_sixes": "sixes", "batter_fours": "fours", "batter_boundaries": "boundaries", "bowler_wickets": "wickets", "player_points": "points"}
 PROP_MARKETS = set(STAT) | {"top_batter_team", "top_batter_match", "top_bowler_team", "top_bowler_match", "batter_milestone", "bowler_milestone"}
 PUBLIC_SOURCE = {"moviodds_bet365": "bet365"}
 MATCH_TOTAL_SOURCES = ("moviodds_bet365",)  # see pipeline.MATCH_TOTAL_SOURCES: the one source that quotes a Test player's whole-match total  # published under the book's own name; the key names the feed it came through
