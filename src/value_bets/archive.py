@@ -6,6 +6,7 @@ changes the price of a line already there only inside the last ``CLOSE`` before 
 file. Feed H also files ``catalogue``: every open market of a fetched match (mapped or not) as compact rows of name, player, line and both decimal
 prices, so a later mapping can be pointed at a market we already stored. An empty catalogue is not written, so older files are not rewritten just to
 add the key. The file name is the fixture id the site uses (``start date`` + team slugs, from the schedule when it lists the match).
+When the schedule row is known, ``fixture`` also keeps ``match_id``, host-relative ``url``, and ``result`` so a scorecard can be rebuilt after the CSV carry drops.
 
 Once a match is over its file also gets ``results``: ``[{pid, stat, value}]``, what each priced player actually did, as the site's live route settled it
 (``settle``). They are only ever added, never changed, so an old fixture page needs neither the live feed nor any name matching to show how its lines went.
@@ -148,9 +149,22 @@ def _archived_gender(old: dict) -> str:
     return match_gender(f.get("a") or a, f.get("b") or b, old.get("competition") or f.get("series"), f.get("gender"))
 
 
-def _fixture_record(f: dict, fid: str) -> dict:
-    return {"id": fid, "start": f["start_utc"], "fmt": f.get("format", ""), "gender": f.get("gender", ""), "a": f["team_a"], "b": f["team_b"],
-            "venue": f.get("venue", ""), "series": f.get("series", "")}
+def _fixture_record(f: dict, fid: str, old: dict | None = None) -> dict:
+    """Schedule identity for this archive file. ``match_id`` / ``url`` / ``result`` are stamped once so a
+    finished match keeps a score authority after the CSV carry drops the schedule row."""
+    prev = (old or {}).get("fixture") or {}
+    out = {"id": fid, "start": f["start_utc"], "fmt": f.get("format", ""), "gender": f.get("gender", ""),
+           "a": f["team_a"], "b": f["team_b"], "venue": f.get("venue", ""), "series": f.get("series", "")}
+    mid = str(f.get("match_id") or prev.get("match_id") or "").strip()
+    url = str(f.get("url") or prev.get("url") or "").strip()
+    result = str(f.get("result") or prev.get("result") or "").strip()
+    if mid:
+        out["match_id"] = mid
+    if url:
+        out["url"] = url
+    if result:
+        out["result"] = result
+    return out
 
 
 def _slim(line: dict) -> dict:
@@ -243,7 +257,7 @@ def update(root: Path, book: dict, now: dt.datetime, fx_of: dict | None = None, 
         if held:  # a line a past clean-up moved to ``held_in_play`` is never filed back as a price
             g = {**g, **{k: [x for x in g[k] if KEY[k](x) not in held[k]] for k in ("lines", "fancy")}}
         new = {"id": fid, "match": (old or g)["match"], "competition": (old or {}).get("competition") or g["competition"], "start_utc": (old or g)["start_utc"],
-               "fixture": _fixture_record(f, fid) if f else (old or {}).get("fixture"),
+               "fixture": _fixture_record(f, fid, old) if f else (old or {}).get("fixture"),
                "first_seen": (old or {}).get("first_seen") or now.strftime("%Y-%m-%dT%H:%M:%SZ"),
                **{k: _merge(k, (old or {}).get(k, []), [_slim(x) if k == "lines" else x for x in g[k]], refresh) for k in KINDS},
                **({"results": old["results"]} if (old or {}).get("results") else {}),  # stored by ``settle``, never touched here

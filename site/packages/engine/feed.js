@@ -58,7 +58,9 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         discovery = { t: now(), inputs };
       }
       const [booksDoc, homeHtml, schedule, ours, idn, inplay] = discovery.inputs;
-      const available = mergeSchedule(parseSchedule(homeHtml, base()), parseSchedule(schedule, base()));
+      const homeRows = parseSchedule(homeHtml, base());
+      const available = mergeSchedule(homeRows, parseSchedule(schedule, base()));
+      const homeLiveIds = new Set(homeRows.filter((m) => m.status === "live").map((m) => String(m.id || m.url)));
       const books = bookFixtures(booksDoc), listed = pricedLive(available, books);
       const sourceLive = available.filter((m) => m.status === "live");
       const livePriced = new Set();
@@ -190,6 +192,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         const tooLong = isMultiDay(m.fmt) && now() - Date.parse(m.start) > maxPlayMs(m.fmt);
         const pub = notBeforeStart(m.overdue || tooLong ? closeOverdue(built) : built, now());
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
+        if (pub.status === "live") pub.homeLive = homeLiveIds.has(String(m.id || m.url));
         if (stale.has(m)) pub.stale = true;
         pausedCheck(m, pub);
         return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching

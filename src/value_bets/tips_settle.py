@@ -23,7 +23,7 @@ from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
 from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, parse_match
 from cricket_site.parse import qualifies as _qualifies_as_scheduled
-from cricket_site.sides import alike, same_pair
+from cricket_site.sides import UNSCOPED_GEOGRAPHY, alike, same_pair
 
 from . import archive, ledger, tips_auction, tips_glossary
 from .tips_parse import (
@@ -202,6 +202,20 @@ _NATIONAL = {
     "USA": "United States of America", "OMAN": "Oman", "NAM": "Namibia", "CAN": "Canada", "THA": "Thailand",
 }
 
+# Association / state codes tipsters write for Australian domestic sides (SACA v WACA). Not in SAME_SIDE:
+# SA alone is South Africa, and a bare code must still resolve against the fixture's two sides.
+_DOMESTIC_CODES = {
+    "SACA": "South Australia", "WACA": "Western Australia",
+    "NSWCA": "New South Wales", "VCA": "Victoria", "QCA": "Queensland", "TCA": "Tasmania",
+}
+
+
+def _named_side(name: str) -> str:
+    """Expand a tipster code or spelling to the side name settlement matches on."""
+    raw = (name or "").strip()
+    keyed = archive.team_key(raw)
+    return _SPELLED.get(keyed, _NATIONAL.get(raw.upper(), _DOMESTIC_CODES.get(raw.upper(), raw)))
+
 
 def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) -> bool:
     """A channel's team code (AUS, SA, AS W) against a full side name by initials. Leading letters (IND for
@@ -226,6 +240,9 @@ def _code_hit(name: str, side: str, female: bool = False, prefix: bool = False) 
     named = [_NATIONAL[f] for f in forms if f in _NATIONAL]
     franchise = _FRANCHISE_CODES.get(code)
     if franchise and archive.team_key(franchise) == archive.team_key(side):
+        return True
+    domestic = _DOMESTIC_CODES.get(code)
+    if domestic and archive.team_key(domestic) == archive.team_key(side):
         return True
     if named:  # a national code names one country exactly, never a longer name that starts alike
         return any(archive.team_key(side) == archive.team_key(n) for n in named)
@@ -271,6 +288,18 @@ def _other_franchise(x: str, y: str) -> bool:
     return shared <= _NICKNAMES or bool(only_a & _NICKNAMES and only_b & _NICKNAMES)
 
 
+def _fixture_city_hit(name: str, sides: tuple[str, str]) -> str | None:
+    """An unscoped city word ("Sydney") names the one side in this fixture that carries it.
+
+    ``alike`` refuses city-only tokens globally (Thunder and Sixers both say Sydney). Inside one fixture the
+    opponent disambiguates: Sydney vs Heat is the Sixers; Sydney vs Sydney is left open."""
+    bare = archive.team_key(_WOMEN.sub("", name or "").strip())
+    if bare not in UNSCOPED_GEOGRAPHY:
+        return None
+    hits = [s for s in sides if bare in set(re.findall(r"[a-z]{3,}", _WOMEN.sub(" ", s).lower()))]
+    return hits[0] if len(hits) == 1 else None
+
+
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
@@ -297,7 +326,11 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     ]
     if len(hits) == 1:
         return hits[0]
-    return _team_match(name[:-1], sides, female, prefix) if not hits and len(name) > 6 and name.upper().endswith("S") else None  # THUNDERS for Thunder
+    if not hits:
+        if city := _fixture_city_hit(name, sides):
+            return city
+        return _team_match(name[:-1], sides, female, prefix) if len(name) > 6 and name.upper().endswith("S") else None  # THUNDERS for Thunder
+    return None
 
 
 def _test_days(tip: dict) -> set[str]:
@@ -465,7 +498,7 @@ def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, pl
         a, b = archive._sides({"match": tip.get("match_key")})
     full = str(tip.get("team") or "").strip()
     a, b = _widen(a, full), _widen(b, full)
-    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n.strip().upper(), n))) for n in (a, b) if n)
+    keys = frozenset(archive.team_key(_named_side(n)) for n in (a, b) if n)
     start = parse_ts(tip.get("start_utc"))
     days, tdays = _match_days(tip, ahead), _test_days(tip)
     hits = []
@@ -1019,7 +1052,7 @@ def settle_day(tip: dict, days: dict[str, list[dict]], matches: list[dict] = ())
     names = (tip.get("match_a"), tip.get("match_b"))
     if not day or not posted or not all(names) or tip.get("line") is None:
         return None
-    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n.strip().upper(), n))) for n in names)
+    keys = frozenset(archive.team_key(_named_side(n)) for n in names)
     near = {(posted + timedelta(days=n)).date().isoformat() for n in range(-5, 5)}
     hits = [rows for rows in days.values() if rows[0]["date"] in near
             and same_pair(keys, frozenset(archive.team_key(rows[0][k]) for k in ("team_a", "team_b")))]
@@ -1587,7 +1620,7 @@ def settle_live_day(tip: dict, body: dict) -> dict[str, Any] | None:
     names = (tip.get("match_a"), tip.get("match_b"))
     if not day or day[1] != "1" or not posted or not all(names) or tip.get("line") is None or tip.get("side") not in ("over", "under"):
         return None
-    keys = frozenset(archive.team_key(_SPELLED.get(archive.team_key(n), _NATIONAL.get(n.strip().upper(), n))) for n in names)
+    keys = frozenset(archive.team_key(_named_side(n)) for n in names)
     hits = []
     for m in (body or {}).get("matches") or []:
         start, teams = parse_ts(m.get("start")), [t.get("name") for t in m.get("teams") or []]

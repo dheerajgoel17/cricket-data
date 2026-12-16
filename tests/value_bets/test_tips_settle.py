@@ -782,6 +782,44 @@ def test_a_shared_nickname_or_city_is_not_the_same_franchise():
     assert tips_settle._team_match("Royal Champs", ("Royal Desert Champions", "Gulf Giants"), False) == "Royal Desert Champions"
 
 
+def test_sydney_city_token_links_only_when_one_side_in_the_fixture_carries_it():
+    """UNSCOPED_GEOGRAPHY blocks a global Sydney→Sixers alias; the opponent in the fixture disambiguates."""
+    bbl = ("Brisbane Heat", "Sydney Sixers")
+    derby = ("Sydney Thunder", "Sydney Sixers")
+    assert tips_settle._team_match("Sydney", bbl, False) == "Sydney Sixers"
+    assert tips_settle._team_match("Sydney", derby, False) is None
+    assert tips_settle._team_match("Sydney", ("Melbourne Stars", "Perth Scorchers"), False) is None
+    tip = {**TIP, "kind": "fancy", "market": "team_total_runs", "team": "Sydney", "side": "over", "line": 176.5,
+           "match_a": "Sydney", "match_b": "heat", "text": "Sydney fours under 14.5"}
+    m = {"date": DAY, "team_a": "Brisbane Heat", "team_b": "Sydney Sixers", "result": "win", "winner": "Sydney Sixers",
+         "gender": "male", "match_type": "T20", "match_id": "crex-heat-sixers"}
+    score = card(innings("Brisbane Heat", 150), innings("Sydney Sixers", 182))
+    got = settle_one(tip, [], [m], scorecard=lambda _: score)
+    assert (got["status"], got["result_value"], got["match_key"]) == ("won", 182, "Brisbane Heat vs Sydney Sixers")
+    alone = {**tip, "match_a": "", "match_b": "", "match_key": "", "text": "Sydney over 177 backed with 5 points"}
+    assert settle_one(alone, [], [m], scorecard=lambda _: score)["status"] == "won"
+    # Two fixtures that day each have one Sydney side: no unique grade
+    other = {**m, "match_id": "crex-stars-thunder", "team_a": "Melbourne Stars", "team_b": "Sydney Thunder",
+             "winner": "Sydney Thunder"}
+    other_score = card(innings("Melbourne Stars", 140), innings("Sydney Thunder", 141))
+    assert settle_one(alone, [], [m, other],
+                      scorecard=lambda row: score if row["match_id"] == m["match_id"] else other_score) is None
+
+
+def test_shield_association_codes_resolve_saca_vs_waca():
+    """SACA/WACA are association codes, not SAME_SIDE aliases (SA alone is South Africa)."""
+    sides = ("South Australia", "Western Australia")
+    assert tips_settle._team_match("SACA", sides, False) == "South Australia"
+    assert tips_settle._team_match("WACA", sides, False) == "Western Australia"
+    tip = {**TIP, "kind": "fancy", "market": "match_total_fours", "team": "", "side": "over", "line": 56.5,
+           "match_a": "SACA", "match_b": "WACA", "match_key": "SACA vs WACA", "text": "SACA v WACA Total Match Fours 57 Yes"}
+    m = {"date": DAY, "team_a": "South Australia", "team_b": "Western Australia", "result": "win",
+         "winner": "Western Australia", "gender": "male", "match_type": "List A", "match_id": "crex-sa-wa"}
+    score = card(innings("South Australia", 250, f4=20, f6=4), innings("Western Australia", 251, f4=22, f6=5))
+    got = settle_one(tip, [], [m], scorecard=lambda _: score)
+    assert (got["status"], got["result_value"], got["match_key"]) == ("lost", 42, "South Australia vs Western Australia")
+
+
 def test_short_country_code_in_any_case_names_the_match_and_a_washout_voids():
     # "Ban vs Africa": the channel wrote the code in title case; a full-match team total in a game washed out after 5.1 overs is void
     washed = {"date": "2026-12-13", "team_a": "South Africa", "team_b": "Bangladesh", "result": "no result", "gender": "male", "match_type": "T20",

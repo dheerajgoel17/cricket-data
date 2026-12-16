@@ -189,6 +189,8 @@ A book that moves a line before the start (a player's fours 16.5 to 17.5, a team
 
 ## Live lines in the tables (in-play)
 
+The home rail shows a live match only when the source's home live strip lists it. Matches found only on the schedule or match page remain available on fixture pages and in search, where a delayed scorecard can still be useful. The live feed marks this distinction with `homeLive`; both web and mobile rails use the same engine rule.
+
 * **Which player is "Yasir Ali"?** An in-play book spells a player its own way, so `resolveBookPlayer` (`site/src/lib/book-player.ts`, used by `useLinesLive` and the live strip's player links) ranks every name hit from both sides together: the resolver's score, plus a bonus when the player belongs to that side and minus it when he belongs to the other side. A namesake of another team (Bangladesh A's Yasir Ali, Spain's) can no longer take the name and carry the wrong flag; the Bangladesh batter is Yasir Ali Chowdhury. To measure it, resolve every priced name of today's `lines.json` and compare with the pipeline's `pid` (501 names on 2026-12-01: 25 wrong links before, 17 after; the rest are one person registered under two ids). A pre-match line still links its batter by `pid` first.
 
 ### One market per session, and its line history

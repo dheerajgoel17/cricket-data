@@ -1,6 +1,16 @@
 // Manhattan (runs per over) and worm (cumulative runs + wicket markers) from matches.json `ov` / `fow` / `fowb`.
 // Pure: every figure comes from the published columns. A missing tape is null — never a fake zero.
 
+import { teamKey } from "./lines.js";
+
+const RESULT_WORD = { 0: "won", 1: "Tie", 2: "No Result", 3: "Draw" };
+
+function oversFromBalls(balls, bpo = 6) {
+  const n = Number(balls), bp = Number(bpo) || 6;
+  if (!Number.isFinite(n) || n < 0 || bp < 1) return null;
+  return Math.floor(n / bp) + (n % bp) / 10;
+}
+
 /**
  * Runs scored in each completed over from a cumulative over tape.
  * `ov[i]` = total runs after over i+1; bar[i] = ov[i] - (ov[i-1] ?? 0).
@@ -106,14 +116,78 @@ export function matchIndexForFixture(store, fx) {
   const fmt = formats.indexOf(fmtName);
   if (fmt < 0) return -1;
   const dayMs = Date.parse(`${day}T00:00:00Z`);
-  let best = -1, bestDist = Infinity;
+  let best = -1, bestDist = Infinity, ambiguous = false;
   for (let m = 0; m < store.n; m++) {
     if (M.f[m] !== fmt) continue;
     if (!((M.a[m] === a && M.b[m] === b) || (M.a[m] === b && M.b[m] === a))) continue;
     const dist = Math.abs(Date.parse(`${M.d[m]}T00:00:00Z`) - dayMs);
-    if (dist <= 36 * 3600 * 1000 && dist < bestDist) { best = m; bestDist = dist; }
+    if (dist > 36 * 3600 * 1000) continue;
+    if (dist < bestDist) { best = m; bestDist = dist; ambiguous = false; }
+    else if (dist === bestDist) ambiguous = true;
   }
-  return best;
+  return ambiguous ? -1 : best;
+}
+
+/**
+ * A finished-match scoreboard built from matches.json when the schedule row (and its
+ * `archivedFinal`) has aged off. Team totals only — player rows live in the player shards.
+ * Null when the fixture is not in the store or has no usable innings totals.
+ */
+export function archivedFinalFromStore(store, fx) {
+  const m = matchIndexForFixture(store, fx);
+  if (m < 0) return null;
+  const M = store.M;
+  const inns = M.inn?.[m];
+  if (!Array.isArray(inns) || !inns.length) return null;
+  const bpo = Number(M.bpo?.[m]) || 6;
+  const nameOf = (ix) => {
+    if (!(ix >= 0)) return "";
+    const t = store.teams?.[ix];
+    return t?.n || (typeof store.teamName === "function" ? store.teamName(ix, true) : "");
+  };
+  const card = [];
+  const byTeam = new Map();
+  for (let i = 0; i < inns.length; i++) {
+    const row = inns[i];
+    if (!Array.isArray(row) || row.length < 4) continue;
+    const tix = row[0], runs = row[1], wkts = row[2], balls = row[3];
+    if (!(tix >= 0) || typeof runs !== "number" || runs < 0) continue;
+    const team = nameOf(tix);
+    if (!team) continue;
+    const overs = oversFromBalls(balls, bpo);
+    const part = typeof wkts === "number" ? `${runs}/${wkts}` : String(runs);
+    card.push({ n: i + 1, team, runs, wkts: typeof wkts === "number" ? wkts : null, overs, batters: [], bowlers: [], xi: [] });
+    const prev = byTeam.get(tix);
+    if (!prev) byTeam.set(tix, { name: team, runs, wkts: typeof wkts === "number" ? wkts : null, overs, display: part });
+    else byTeam.set(tix, { name: team, runs: null, wkts: null, overs: null, display: `${prev.display} & ${part}` });
+  }
+  if (!card.length) return null;
+  const teams = [];
+  const seen = new Set();
+  for (const [name, ix] of [[fx.a, fx.a_ix], [fx.b, fx.b_ix]]) {
+    let hit = ix >= 0 ? byTeam.get(ix) : null;
+    if (!hit && name) hit = [...byTeam.values()].find((t) => teamKey(t.name) === teamKey(name));
+    if (hit && !seen.has(hit.name)) { teams.push(hit); seen.add(hit.name); }
+  }
+  for (const hit of byTeam.values()) {
+    if (!seen.has(hit.name)) { teams.push(hit); seen.add(hit.name); }
+  }
+  let summary = String(fx.result || "").trim();
+  if (!summary) {
+    const r = M.r?.[m], w = M.w?.[m];
+    if (r === 0 && w >= 0) summary = `${nameOf(w)} won`;
+    else if (RESULT_WORD[r]) summary = RESULT_WORD[r];
+  }
+  return {
+    status: "final",
+    archivedSummary: true,
+    archiveSource: "store",
+    start: fx.start,
+    fmt: fx.fmt,
+    teams,
+    card,
+    summary,
+  };
 }
 
 /**

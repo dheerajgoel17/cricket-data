@@ -375,6 +375,8 @@ test("every match in play is published: priced first, then unpriced ones, and a 
   // Source A page proves live (FC1) or final (FC2); a silent schedule-only page (FC3) is dropped
   assert.deepEqual(body.matches.map((m) => [m.id, m.status, m.fmt]), [["LIVE1", "live", "Test"], ["FC1", "live", "FC"], ["FC2", "final", "FC"]]);
   assert.equal(body.matches[1].teams[0].runs, 379);
+  assert.equal(body.matches[0].homeLive, true);
+  assert.equal(body.matches[1].homeLive, false);
   assert.ok(body.matches.every((m) => !("url" in m)));
 });
 

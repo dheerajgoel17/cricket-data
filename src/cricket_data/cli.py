@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import json
 import re
 import sqlite3
 import sys
@@ -17,8 +18,10 @@ from .models import MATCH_FIELDS, PLAYER_FIELDS
 from .polite import PoliteFetcher
 from .provisional import (
     find_canonical,
+    incomplete_crex_slugs,
     innings_gaps,
     load_provisional,
+    provisional_complete,
     read_docs,
     reconcile,
     refresh_innings,
@@ -26,7 +29,7 @@ from .provisional import (
 )
 from .registry import freshness, iter_combined, link_players
 from .scraper_monitor import ScraperFailure, ScraperRunReport, save_report
-from .scrapers import ScraperSource, finished_fixture_slugs
+from .scrapers import FINISHED_PER_RUN, ScraperSource, archive_finish_slugs, finished_fixture_slugs
 from .sources import InboxSource, load_extra_sources
 from .store import Store
 
@@ -120,14 +123,24 @@ def _reconciled_slugs(store: Store) -> set[str]:
 
 
 def _landed_pairs(store: Store, since: date) -> set[tuple[str, frozenset]]:
-    """(date, both sides) of every Base match and saved scraped match since ``since``: a finished game we already have is not scraped again."""
+    """(date, both sides) of every Base match and complete scraped match since ``since``."""
     side = lambda n: re.sub(r"[^a-z0-9]", "", (n or "").lower())  # noqa: E731
     months = sorted({since.isoformat()[:7], date.today().isoformat()[:7]})
     pairs = {(m["date"], frozenset((side(m["team_a"]), side(m["team_b"])))) for month in months for m in store.read("matches", month)
              if m["date"] >= since.isoformat() and m.get("source") == "cricsheet"}
     # a match saved under another of the source's page addresses ("eliminator-1" and "eliminator-1st-match") is the same match: not saved twice
-    pairs |= {(d.get("date", ""), frozenset((side(d.get("team_a", "")), side(d.get("team_b", ""))))) for _, d in read_docs(store) if d.get("date", "") >= since.isoformat()}
+    pairs |= {(d.get("date", ""), frozenset((side(d.get("team_a", "")), side(d.get("team_b", "")))))
+              for _, d in read_docs(store) if d.get("date", "") >= since.isoformat() and provisional_complete(d)}
     return pairs
+
+
+def _retry_order(slugs: list[str], hour: int) -> list[str]:
+    """Keep the newest gaps in every run and rotate the rest so the per-run cap cannot strand older cards."""
+    head, rest = slugs[:8], slugs[8:]
+    if not rest:
+        return head
+    offset = hour % len(rest)
+    return head + rest[offset:] + rest[:offset]
 
 
 def cmd_update(a: argparse.Namespace) -> int:
@@ -166,12 +179,23 @@ def _cmd_update(a: argparse.Namespace, browser) -> int:
     
     # Add web scraper if enabled
     if a.enable_scraper:
-        # matches already saved are not fetched again: a finished result never changes (`refresh-innings` adds what older files lack)
-        known = {p.stem.removeprefix("crex-") for p in (store.root / "provisional").glob("crex-*.json")}
+        # Result-only shells stay on the scrape queue until a full scorecard arrives or Base lands.
+        known = {d["match_id"].removeprefix("crex-") for _, d in read_docs(store)
+                 if str(d.get("match_id", "")).startswith("crex-") and provisional_complete(d)}
+        incomplete = incomplete_crex_slugs(store)
         # finished games on our own schedule that are not saved yet, so their lines settle the same day instead of waiting for Base
-        finished = finished_fixture_slugs(store.root / "fixtures" / "upcoming.csv", since, known | _reconciled_slugs(store), _landed_pairs(store, since))
-        print(f"scraper: {len(finished)} finished schedule match(es) not saved yet")
-        scraper_source = ScraperSource(browser=browser, known_ids=known, extra_ids=finished)
+        known_all = known | _reconciled_slugs(store)
+        landed = _landed_pairs(store, since)
+        archive_root = store.root.parent / "value_bets" / "archive"
+        finished = finished_fixture_slugs(store.root / "fixtures" / "upcoming.csv", since, known_all, landed,
+                                         archive_root=archive_root if archive_root.is_dir() else None)
+        from_archive = archive_finish_slugs(archive_root if archive_root.is_dir() else None, since, known_all | set(finished), landed)
+        finished = list(dict.fromkeys([*finished, *from_archive]))
+        hour = int(datetime.now(timezone.utc).timestamp() // 3600)
+        retries = _retry_order(incomplete, hour)
+        extra = list(dict.fromkeys([*retries[:12], *finished, *retries[12:]]))[:FINISHED_PER_RUN]
+        print(f"scraper: {len(finished)} finished schedule/archive match(es), {len(incomplete)} incomplete scorecard(s), {len(extra)} queued")
+        scraper_source = ScraperSource(browser=browser, known_ids=known, extra_ids=extra)
         sources.append(scraper_source)
         
         # Track which scrapers were attempted
@@ -377,18 +401,64 @@ def cmd_backfill(a: argparse.Namespace) -> int:
     return cmd_update(a)
 
 
-def _carry_days(row: dict) -> int:
-    """How long a started match the page no longer lists is carried: 3 days for limited overs, 6 for a Test (a reserve day), 5 for a first-class game (five
-    days covers even a five-day final). A series that says its length (4-Day) is carried one day past that: a four-day game with no result line was still
-    marked live on its sixth day."""
+def _carry_days(row: dict, *, extended: bool = False) -> int:
+    """How long a started match the page no longer lists is carried: 3 days for limited overs (7 when still priced and
+    not yet Base-landed), 6 for a Test (a reserve day), 5 for a first-class game. A series that says its length (4-Day)
+    is carried one day past that."""
     if row.get("format") not in ("Test", "FC"):
-        return 3
+        return 7 if extended else 3
     longest = 6 if row.get("format") == "Test" else 5
     said = re.search(r"\b([345])[- ]day\b", row.get("series") or "", re.I)
     return min(longest, int(said.group(1)) + 1) if said else longest
 
 
-def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = None) -> list[dict]:
+def _reconciled_schedule_ids(data_dir: Path) -> set[str]:
+    """Schedule ``match_id`` values already linked to Base in ``reconcile_log.csv``."""
+    path = data_dir / "reconcile_log.csv"
+    if not path.is_file():
+        return set()
+    out: set[str] = set()
+    with path.open(encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            pid = (r.get("provisional_id") or "").strip()
+            if pid.startswith("crex-"):
+                out.add(pid[5:])
+    return out
+
+
+def _archive_covers(archive_root: Path | None, row: dict) -> bool:
+    """True when the props archive has this schedule match (stamped match_id or date+sides file)."""
+    if not archive_root or not archive_root.is_dir():
+        return False
+    start = row.get("start_utc") or ""
+    if len(start) < 10:
+        return False
+    folder = archive_root / start[:7]
+    if not folder.is_dir():
+        return False
+    mid = (row.get("match_id") or "").strip()
+    day = start[:10]
+    a, b = row.get("team_a") or "", row.get("team_b") or ""
+    pair = frozenset((_side_key(a), _side_key(b)))
+    for f in folder.glob("*.json"):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError):
+            continue
+        fx = d.get("fixture") or {}
+        if mid and fx.get("match_id") == mid:
+            return True
+        if str(d.get("id") or "").startswith(day) and frozenset((_side_key(fx.get("a") or ""), _side_key(fx.get("b") or ""))) == pair:
+            return True
+    return False
+
+
+def _side_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+
+
+def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = None, *,
+                    archive_root: Path | None = None, reconciled: set[str] | None = None) -> list[dict]:
     """The schedule page only reaches ~1-2 days ahead. Rows we already hold that start after its horizon (e.g. tours announced weeks
     ahead) are kept until they pass; anything inside the horizon is replaced by the page, so cancelled or moved games drop out."""
     if not path.exists() or not fresh:
@@ -416,15 +486,16 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
     seen = {(r["start_utc"][:10], frozenset((r["team_a"], r["team_b"]))) for r in fresh}
     key = lambda r: (r["start_utc"][:10], frozenset((r["team_a"], r["team_b"])))  # noqa: E731
     keep = [r for r in old if key(r) not in seen]
-    # A match that has started and is no longer on the page: limited-overs stay 3 days as Completed (the page drops a match soon after
-    # the end). A Test/FC is kept for its length; without a result line it may be at stumps or it may have ended unseen (a final
-    # whose result the page never showed us stayed Live for days), so it is Started: no word on play. The site reads its match page
-    # and shows it in play, at stumps or finished from that page alone.
+    reconciled = reconciled or set()
+    # Limited-overs stay 3 days as Completed (7 while still priced and not Base-landed). Test/FC keep their length.
     done = []
     for r in held:
         if r["match_id"].startswith("nzc-hbj-20261212-"):
             continue
-        days = _carry_days(r)
+        mid = (r.get("match_id") or "").strip()
+        extended = (r.get("format") not in ("Test", "FC") and mid not in reconciled
+                    and _archive_covers(archive_root, r))
+        days = _carry_days(r, extended=extended)
         since = (now_dt - timedelta(days=days)).strftime("%Y-%m-%dT%H:%MZ")
         if not (since < r["start_utc"] <= now) or key(r) in seen:
             continue
@@ -473,7 +544,11 @@ def cmd_fixtures(a: argparse.Namespace) -> int:
             fill_venues(rows, held, PoliteFetcher(min_interval=2.0))
         except Exception as exc:  # noqa: BLE001  a missing venue must never cost the schedule
             print(f"venues not filled ({type(exc).__name__}: {exc})", file=sys.stderr)
-        rows = _merge_fixtures(rows, out, checked)
+        archive_root = Path(a.data_dir).resolve().parent / "value_bets" / "archive"
+        if not archive_root.is_dir():
+            archive_root = None
+        rows = _merge_fixtures(rows, out, checked, archive_root=archive_root,
+                               reconciled=_reconciled_schedule_ids(Path(a.data_dir)))
         buf = io.StringIO(newline="")
         w = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator="\n")
         w.writeheader()

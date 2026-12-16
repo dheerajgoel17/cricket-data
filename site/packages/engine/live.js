@@ -63,6 +63,11 @@ export function gapShown(m, got) {
   return status === "live" || status === "final";
 }
 
+/** Home shows only lives present on the source's live strip. Older cached bodies keep their previous behaviour. */
+export function homeRailLive(hit) {
+  return hit?.status === "live" && hit.homeLive !== false;
+}
+
 /** Short badge the source puts on a card: Stumps, Lunch, Rain delay — not the Live pulse. */
 export function sessionLabel(s) {
   const t = String(s || "");

@@ -19,7 +19,9 @@ from value_bets.archive import (
 )
 
 START = "2026-10-27T07:00:00Z"
-SCHED = [{"start_utc": "2026-10-27T07:00Z", "format": "T20", "gender": "male", "team_a": "New Zealand", "team_b": "India", "venue": "Eden Park", "series": "NZ v IND", "status": "Upcoming"}]
+SCHED = [{"start_utc": "2026-10-27T07:00Z", "format": "T20", "gender": "male", "team_a": "New Zealand", "team_b": "India",
+          "venue": "Eden Park", "series": "NZ v IND", "status": "Upcoming",
+          "match_id": "nz-vs-ind-3rd-t20-match-updates-X1", "url": "/cricket-live-score/nz-vs-ind-3rd-t20-match-updates-X1"}]
 
 
 def at(h, d=26):
@@ -50,7 +52,9 @@ def test_a_match_is_filed_under_the_fixture_id_with_the_shared_fields_once(tmp_p
     assert wrote == ["2026-10-27-new-zealand-v-india"] and bad == []
     d = read(tmp_path)
     assert (d["match"], d["competition"], d["start_utc"]) == ("New Zealand vs India", "NZ v IND - 3rd T20", START)
-    assert d["fixture"] == {"id": d["id"], "start": "2026-10-27T07:00Z", "fmt": "T20", "gender": "male", "a": "New Zealand", "b": "India", "venue": "Eden Park", "series": "NZ v IND"}
+    assert d["fixture"] == {"id": d["id"], "start": "2026-10-27T07:00Z", "fmt": "T20", "gender": "male", "a": "New Zealand", "b": "India",
+                            "venue": "Eden Park", "series": "NZ v IND", "match_id": "nz-vs-ind-3rd-t20-match-updates-X1",
+                            "url": "/cricket-live-score/nz-vs-ind-3rd-t20-match-updates-X1"}
     assert d["first_seen"] == d["updated"] == "2026-10-26T20:00:00Z"
     assert not {"match", "competition", "start_utc"} & set(d["lines"][0]) and d["lines"][0]["line"] == 17.5
     assert [x["line"] for x in d["fancy"]] == [198.5] and d["events"][0]["n"] == 10
@@ -60,6 +64,16 @@ def test_the_pipelines_own_fixture_match_wins_and_without_any_schedule_the_id_co
     fx = {"start_utc": "2026-10-27T07:00Z", "format": "T20", "gender": "male", "team_a": "India", "team_b": "NZ", "venue": "", "series": ""}
     assert update(tmp_path, book([line()]), at(20), {("New Zealand vs India", START): fx})[0] == ["2026-10-27-india-v-nz"]
     assert update(tmp_path, book([line()]), at(20))[0] == ["2026-10-27-new-zealand-v-india"] and read(tmp_path)["fixture"] is None
+
+
+def test_schedule_stamps_match_id_and_url_and_keeps_them_when_the_row_later_lacks_them(tmp_path):
+    update(tmp_path, book([line()]), at(20), None, SCHED)
+    assert read(tmp_path)["fixture"]["match_id"].endswith("X1")
+    bare = [{**SCHED[0], "match_id": "", "url": "", "result": "NZ won by 7 wickets", "status": "Completed"}]
+    update(tmp_path, book([line(books=(("bet365", 1.70, 2.10),))]), at(4, 27), None, bare)
+    fx = read(tmp_path)["fixture"]
+    assert fx["match_id"].endswith("X1") and fx["url"].endswith("X1")
+    assert fx["result"] == "NZ won by 7 wickets"
 
 
 def test_a_file_only_grows_and_prices_move_only_in_the_last_three_hours(tmp_path):

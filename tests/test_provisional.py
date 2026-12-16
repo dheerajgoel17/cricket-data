@@ -172,6 +172,23 @@ def test_a_failed_re_scrape_never_empties_a_stored_scorecard_nor_changes_a_perma
     assert json.loads(p2.read_text())["status"] == "cricsheet_withheld"
 
 
+def test_a_re_scrape_keeps_stored_innings_when_the_new_page_has_none(tmp_path):
+    """refresh-innings may fill totals before players arrive; a later write without innings must not wipe them."""
+    s = Store(tmp_path)
+    first = MatchRecord(match_id="crex-keep-innings", date="2026-12-15", team_a="Brisbane Heat", team_b="Sydney Sixers",
+                        winner="Sydney Sixers", result="win", source="test")
+    first.innings = [{"team": "Brisbane Heat", "runs": 181, "wickets": 8, "balls": 120},
+                     {"team": "Sydney Sixers", "runs": 182, "wickets": 4, "balls": 110}]
+    path = write_provisional(s, first)
+    again = MatchRecord(match_id="crex-keep-innings", date="2026-12-15", team_a="Brisbane Heat", team_b="Sydney Sixers",
+                        winner="Sydney Sixers", result="win", source="test",
+                        players=prov().players)
+    write_provisional(s, again)
+    doc = json.loads(path.read_text())
+    assert doc["innings"][0]["runs"] == 181
+    assert doc["players"][0]["player"]
+
+
 class _Pages:
     def __init__(self, html, status=200):
         self.html, self.status, self.urls = html, status, []

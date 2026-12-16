@@ -756,22 +756,40 @@ def register_free_api_scrapers():
 register_free_api_scrapers()
 
 
-FINISHED_PER_RUN = 15  # finished schedule matches read per run, newest first; each is a rendered page or two, so a busy day catches up over a few runs
+FINISHED_PER_RUN = 25  # finished schedule matches read per run; priced ones first, then newest; each is a rendered page or two
+ARCHIVE_FINISH_PER_RUN = 10  # stamped archive URLs still missing a scrape (schedule carry may already have dropped them)
 
 
 def _side(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (name or "").lower())
 
 
-def finished_fixture_slugs(path: Path, since: date, known: set[str], landed: set[tuple[str, frozenset]] = frozenset(), now: datetime | None = None,
-                           limit: int = FINISHED_PER_RUN) -> list[str]:
-    """Match pages of games our own schedule (``fixtures/upcoming.csv``) shows as finished since ``since`` and not saved yet, newest first.
+def _priced_slugs(archive_root: Path | None) -> set[str]:
+    """Host-relative match page slugs stamped on priced archive fixtures."""
+    if not archive_root or not archive_root.is_dir():
+        return set()
+    out: set[str] = set()
+    for f in archive_root.glob("*/*.json"):
+        try:
+            fx = (json.loads(f.read_text(encoding="utf-8")).get("fixture") or {})
+        except (OSError, ValueError, TypeError):
+            continue
+        url = str(fx.get("url") or "").strip()
+        if url.startswith("/cricket-live-score/"):
+            out.add(url.rstrip("/").split("/")[-1])
+    return out
 
-    The home page lists only a handful of finished games, so most played matches (associate ODIs, domestic one-dayers) waited for the history backfill,
-    which reads 30 a day from a queue thousands long. Their settled lines then waited days for Base. Reading them from the schedule saves them the same day."""
+
+def finished_fixture_slugs(path: Path, since: date, known: set[str], landed: set[tuple[str, frozenset]] = frozenset(), now: datetime | None = None,
+                           limit: int = FINISHED_PER_RUN, archive_root: Path | None = None) -> list[str]:
+    """Match pages of games our own schedule (``fixtures/upcoming.csv``) shows as finished since ``since`` and not saved yet.
+
+    Priced archive stamps come first, then newest starts. The home page lists only a handful of finished games, so most played
+    matches waited for the history backfill; reading them from the schedule saves them the same day."""
     if not path.is_file():
         return []
     now = now or datetime.now(timezone.utc)
+    priced = _priced_slugs(archive_root)
     out: list[tuple[str, str]] = []
     with path.open(encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh):
@@ -787,4 +805,43 @@ def finished_fixture_slugs(path: Path, since: date, known: set[str], landed: set
                 continue  # Base already has it: nothing to bridge
             if when.date() >= since and when <= now and slug not in known:
                 out.append((start, slug))
+    uniq = list(set(out))
+    priced_first = sorted((s for s in uniq if s[1] in priced), reverse=True)
+    rest = sorted((s for s in uniq if s[1] not in priced), reverse=True)
+    return [slug for _, slug in priced_first + rest][:limit]
+
+
+def archive_finish_slugs(archive_root: Path | None, since: date, known: set[str], landed: set[tuple[str, frozenset]] = frozenset(),
+                         now: datetime | None = None, limit: int = ARCHIVE_FINISH_PER_RUN) -> list[str]:
+    """Priced archive fixtures stamped with a Source A URL that still have no provisional/Base scrape."""
+    if not archive_root or not archive_root.is_dir():
+        return []
+    now = now or datetime.now(timezone.utc)
+    out: list[tuple[str, str]] = []
+    for f in archive_root.glob("*/*.json"):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError):
+            continue
+        fx = d.get("fixture") or {}
+        url = str(fx.get("url") or "").strip()
+        if not url.startswith("/cricket-live-score/"):
+            continue
+        start = str(fx.get("start") or d.get("start_utc") or "")
+        stamp = start[:16]
+        try:
+            when = datetime.strptime(stamp, "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if when.date() < since or when > now:
+            continue
+        a, b = fx.get("a") or "", fx.get("b") or ""
+        if (when.date().isoformat(), frozenset((_side(a), _side(b)))) in landed:
+            continue
+        slug = url.rstrip("/").split("/")[-1]
+        if slug in known:
+            continue
+        if not (fx.get("result") or d.get("results")):
+            continue  # only finished priced matches; upcoming stamps wait for the schedule path
+        out.append((stamp, slug))
     return [slug for _, slug in sorted(set(out), reverse=True)[:limit]]
