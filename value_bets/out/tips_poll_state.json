@@ -1,4 +1,23 @@
 {
+  "held": [
+    {
+      "entry": true,
+      "first_held_at": "2026-12-16T12:56:50.560750+00:00",
+      "id": "tg:match_adda_plays:232",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T12:55:19+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-16T13:05:47.016934+00:00",
+      "public": false,
+      "sealed": "2gBAMoDpsNi6Fy0g+6Auwlu+3QuY/H7cQJo03L1SpF9rlTR+Mn1SWTvxzbksAQmfOZJ5Yf3a4jK8pLSXXvPZVA8b3GxdOmauyRZ8ZmA2y6ulLm61jj3jM7ytSYUYSRDqEPjLIqw8qtinWfPr4t0Qd4Zm2kdLvFXQWmdKLdEzPhiIfajRQpnnl+E5McaKTQktS9AfKuf5hsZ5dAqu51P/GL9ZVKRv+2YUDW4Wa4QQja+BHdEWV/1FNH95d+NYHqAkXWET7pMNX2KJi516ooUB2bYd15RFEwkLrEgequG/gdr4Dl37z4CM+hMLm5mSAnXHtmWTtXgXDRvecuyLdeA2bltgXDHv0Z5zJhtfPNtFEmy4jfdcYUv+teY6kb0S+RrHbljaQIZZak1Zwa35JH7Hhg==",
+      "tipster_key": "match_adda_plays",
+      "tries": 3,
+      "why": "rules read exit, the models read entry"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -195,21 +214,26 @@
       "sheet:edgegod:20261216:c4e601122ab8",
       "sheet:edgegod:20261216:c6a02f3b8aa7",
       "sheet:edgegod:20261216:d1cead44b0b6",
-      "sheet:edgegod:20261216:fcbd851debbe"
+      "sheet:edgegod:20261216:fcbd851debbe",
+      "sheet:edgegod:20261217:42f7fb318378",
+      "sheet:edgegod:20261217:467ef2b36afa",
+      "sheet:edgegod:20261217:92f6229b9eae",
+      "sheet:edgegod:20261217:a6413190df40",
+      "sheet:edgegod:20261217:a7eb01100da1"
     ]
   },
   "tg": {
-    "-1002046338074": 4303,
-    "-1004459104170": 678,
+    "-1002046338074": 4305,
+    "-1004459104170": 679,
     "Rockingbets0105": 2832,
     "ValueBets_28": 4182,
-    "match_adda_plays": 230
+    "match_adda_plays": 232
   },
   "x": {
     "CricketRahul7": 2133158923012386908,
     "Cricket___07": 2133158717617222138,
-    "TradeCric": 2133156090326225339,
-    "iamenaam": 2133164666969039347,
+    "TradeCric": 2133177827810021467,
+    "iamenaam": 2133181897073401875,
     "kad75263": 2133147388542087390
   }
 }

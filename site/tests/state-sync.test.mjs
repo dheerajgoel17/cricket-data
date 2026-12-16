@@ -62,3 +62,11 @@ test("an open row that is a listed match under another format label is written w
   assert.equal(copy.session, "Stumps");
   assert.deepEqual(copy.scores.map((s) => s.display), ["31/2 (20.0 ov)", "235/10"]);
 });
+
+test("a match the feed still lists in play past its longest length is written final (a stuck one-day game), a Test inside its days stays live", async () => {
+  const now = Date.parse("2026-12-16T15:00:00Z");
+  const db = fakeDb();
+  await syncState({ matches: [feed({ fmt: "ODI", start: "2026-12-16T03:30:00Z", summary: "Mizoram need 66 runs" }), feed({ teams: [{ name: "Alpha" }, { name: "Beta" }], fmt: "Test", start: "2026-12-13T04:00:00Z" })],
+    base: "https://x.test", key: "k", token: "t", now, fetchImpl: db.fetchImpl });
+  assert.deepEqual(db.calls.find((c) => c.method === "POST").body.upserts.map((r) => [r.fmt, r.phase, r.summary]), [["ODI", "final", ""], ["Test", "live", ""]]);
+});

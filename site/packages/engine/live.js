@@ -27,8 +27,8 @@ export function clockStartedMs(fmt) {
 }
 
 /**
- * The longest a one-day match runs from its start, delays and an innings break included (a Test or first-class match has no such limit here).
- * A match past it that the source has dropped and our schedule calls Completed is over, whatever a stuck page of it still says.
+ * The longest a match runs from its start, delays and breaks included: 6 hours for a T20 / T10 / Hundred, 10 for a one-day or other overs game (two hours past a
+ * full 50-over day, for rain), 5 days for a first-class game and 6 for a Test (a reserve day). A match past it is over, whatever a stuck page or list still says.
  */
 export function maxPlayMs(fmt) {
   // a first-class game is over five days after its start, a Test six (a reserve day). 15 Dec 2026: a four-day game of 10 Dec was still "in play" on the 15th
@@ -36,15 +36,20 @@ export function maxPlayMs(fmt) {
   return /^(T20|T10|Hundred)$/i.test(String(fmt || "")) ? 6 * 3600e3 : 10 * 3600e3;
 }
 
+/**
+ * Whether a match is past its longest length (`maxPlayMs`) at `now`. The one clock cap for every format and every row: the live feed's (listed by the source, our
+ * schedule's gap and Live rows) and the match-state writer's. Takes a feed row (`start`, `fmt`), a schedule row (`start_utc`, `format`) or a state row (`start_utc`, `fmt`).
+ * 16 Dec 2026: three one-day Plate games the source's list still showed in play stayed "live" for hours after their pages froze, because the cap applied to multi-day games only.
+ */
+export function isPastMaxLength(row, now = Date.now()) {
+  const start = Date.parse(row?.start ?? row?.start_utc ?? "");
+  return Number.isFinite(start) && now - start > maxPlayMs(row?.fmt ?? row?.format);
+}
+
 /** A card for such a match: shown as over, without a live badge or a mid-match line its stuck page gave it. A result line is kept. */
 export function closeOverdue(card) {
   if (card?.status !== "live") return card;
   return { ...card, status: "final", session: "", summary: isResultLine(card.summary) ? card.summary : "" };
-}
-
-/** An unlisted match is kept when its own page was read, or while it is still being played so a failed page does not hide a Test. */
-export function keepGapRow(m, parsed) {
-  return !!(parsed || m?.status === "live");
 }
 
 /**
@@ -423,7 +428,7 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
     // a one-day match marked Completed with no result: in play until its longest length has passed, then over (14 Dec 2026: six games dropped off the source mid-match
     // and their pages stopped at an old over, so they read "live" at the same score for the rest of the day)
     // the same holds when our file still says Live: the scraper does not always move a match on, and a game cannot be in play past its longest length
-    const overdue = !result && now - Date.parse(f.start_utc) > maxPlayMs(f.format);
+    const overdue = !result && isPastMaxLength(f, now);
     // "live" from a Completed row with no result is a guess: shown only once the match page has been read (right after a restart a finished game came back "live" with no score)
     const guessed = f.status === "Completed" && !result && !overdue;
     out.push({ id: f.match_id, status: (f.status === "Completed" && result) || overdue ? "final" : "live", ...(overdue ? { overdue: true } : {}), ...(guessed ? { guessed: true } : {}), fmt: f.format, start: new Date(f.start_utc).toISOString(),
@@ -443,10 +448,9 @@ export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
   const out = [];
   for (const f of schedule || []) {
     const t = Date.parse(f.start_utc || "");
-    const keep = Math.min(keepMsFor(f.format), maxPlayMs(f.format)); // our Live word is not moved on for every match: past its longest length a match is over
     // a Test / first-class game our schedule carries as Started (no longer on the source's lists, no result) is asked too: its page alone says at stumps, in play or over
     const asked = f.status === "Live" || (f.status === "Started" && (f.format === "Test" || f.format === "FC"));
-    if (!asked || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || now - t >= keep) continue;
+    if (!asked || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || isPastMaxLength(f, now)) continue; // our Live word is not moved on for every match: past its longest length a match is over
     const there = ids.has(f.match_id) || (rows || []).some((m) => {
       const n = (m.teams || []).map((x) => teamKey(x.name));
       return n.includes(teamKey(f.team_a)) && n.includes(teamKey(f.team_b)) && (!m.start || Math.abs(Date.parse(m.start) - t) < sameMatchWindowFor(f.format, m.fmt === "Test" && f.format === "FC" ? "FC" : m.fmt));
