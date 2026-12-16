@@ -1,6 +1,6 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, maxPlayMs, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, gapShown, LIVE_TTL_MS, mergeSchedule, notBeforeStart, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, maxPlayMs, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, gapShown, LIVE_TTL_MS, mergeSchedule, notBeforeStart, pageState, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
 
 import { shownLive } from "./inplay-lines.js";
 import { cardFromRows, isMultiDay, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
@@ -60,7 +60,12 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const [booksDoc, homeHtml, schedule, ours, idn, inplay] = discovery.inputs;
       const homeRows = parseSchedule(homeHtml, base());
       const available = mergeSchedule(homeRows, parseSchedule(schedule, base()));
-      const homeLiveIds = new Set(homeRows.filter((m) => m.status === "live").map((m) => String(m.id || m.url)));
+      // The home page now embeds compact top matches rather than /fixture/getFixture rows.
+      // If the home request fails, keep the old all-live rail instead of hiding every match.
+      const top = pageState(homeHtml)?.desktopTopMatchesRaw;
+      const homeLiveIds = top && !Array.isArray(top) && typeof top === "object"
+        ? new Set(Object.keys(top))
+        : homeRows.length ? new Set(homeRows.filter((m) => m.status === "live").map((m) => String(m.id || m.url))) : null;
       const books = bookFixtures(booksDoc), listed = pricedLive(available, books);
       const sourceLive = available.filter((m) => m.status === "live");
       const livePriced = new Set();
@@ -192,7 +197,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         const tooLong = isMultiDay(m.fmt) && now() - Date.parse(m.start) > maxPlayMs(m.fmt);
         const pub = notBeforeStart(m.overdue || tooLong ? closeOverdue(built) : built, now());
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
-        if (pub.status === "live") pub.homeLive = homeLiveIds.has(String(m.id || m.url));
+        if (pub.status === "live" && homeLiveIds) pub.homeLive = homeLiveIds.has(String(m.id || m.url));
         if (stale.has(m)) pub.stale = true;
         pausedCheck(m, pub);
         return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching

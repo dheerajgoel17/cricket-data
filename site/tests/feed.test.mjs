@@ -367,7 +367,8 @@ test("every match in play is published: priced first, then unpriced ones, and a 
     getJson: async () => ({}),
     getText: async () => csv,
     loadIdentity: async () => NO_IDENTITY,
-    getHtml: async (url) => url.includes("/match/fc") ? fcPage : url.includes("/match/over") ? overPage : url.includes("/match/silent") ? "" : url.includes("/match/") ? livePage : schedule,
+    getHtml: async (url) => url === "https://src.test/" ? pageHtml({ desktopTopMatchesRaw: { LIVE1: {} } })
+      : url.includes("/match/fc") ? fcPage : url.includes("/match/over") ? overPage : url.includes("/match/silent") ? "" : url.includes("/match/") ? livePage : schedule,
     cardBudgetMs: Infinity,
     now: () => Date.parse(START) + 3600e3,
   });
@@ -378,6 +379,17 @@ test("every match in play is published: priced first, then unpriced ones, and a 
   assert.equal(body.matches[0].homeLive, true);
   assert.equal(body.matches[1].homeLive, false);
   assert.ok(body.matches.every((m) => !("url" in m)));
+});
+
+test("an unavailable home list does not hide every live match from the rail", async () => {
+  const feed = createFeed({
+    base: () => "https://src.test", getJson: async () => ({}), getText: async () => "",
+    loadIdentity: async () => NO_IDENTITY, now: () => Date.parse(START) + 3600e3,
+    getHtml: async (url) => url === "https://src.test/" ? "" : url.endsWith("/schedule") ? schedule : livePage,
+  });
+  const hit = (await feed.snapshot()).matches.find((m) => m.id === "LIVE1");
+  assert.equal(hit.status, "live");
+  assert.equal("homeLive" in hit, false);
 });
 
 test("a first-class match whose id our schedule has stale is read from the page the source links it by now", async () => {
