@@ -1060,6 +1060,10 @@ def run():
         booklines.map_to_schedule([cat], fixtures)
         wrote, bad = archive.update(config.ARCHIVE, {**book, "catalogue": cat} if cat else book, now, fx_of, fixtures)
         log(f"archive: {len(wrote)} match file(s) written" + (f", {len(bad)} unreadable and left as they are" if bad else ""))
+        # a file filed before the source had the fixture's id keeps no score authority until the schedule's id is written into it
+        stamped = archive.stamp_fixtures(config.ARCHIVE, fixtures, (now - dt.timedelta(days=14)).strftime("%Y-%m-%d"), now)
+        if stamped:
+            log(f"archive: stamped {len(stamped)} file(s) from the schedule")
     except Exception as e:
         log(f"archive failed: {e!r}")
     try:  # a Test with a result goes a day after it ended; the archive says when, and it being unreadable must never stop the run

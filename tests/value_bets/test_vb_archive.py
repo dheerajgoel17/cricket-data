@@ -642,3 +642,30 @@ def test_a_start_shared_by_several_matches_with_a_common_word_is_not_guessed():
     x = {"match": "Sindh Region vs Punjab Region", "start_utc": "2026-11-07T03:30:00Z"}
     map_to_schedule([{"lines": [x]}], fc)
     assert x["match"] == "Sindh Region vs Punjab Region"  # "region" says nothing here: left alone, a visible stop-gap at worst
+
+
+def test_stamp_fixtures_gives_a_file_filed_before_the_source_had_its_id_a_score_authority(tmp_path: Path):
+    """405 of 418 finished archive files carried no match_id: the row the file was stamped from still had a blank id,
+    and nothing wrote it later. The schedule's id is filled in once the source has one, and only when one row fits."""
+    root = tmp_path / "archive"
+    path = root / "2026-12" / "2026-12-10-kuwait-v-namibia.json"
+    path.parent.mkdir(parents=True)
+    doc = {"id": path.stem, "match": "Kuwait v Namibia", "start_utc": "2026-12-10T03:15Z",
+           "fixture": {"id": path.stem, "start": "2026-12-10T03:15Z", "fmt": "ODI", "gender": "male",
+                       "a": "Kuwait", "b": "Namibia", "venue": "Mulpani", "series": "WC Qualifier Playoff"},
+           "lines": [{"pid": "p1", "stat": "runs", "line": 20.5}],
+           "results": [{"pid": "p1", "stat": "runs", "value": 31}]}
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    sched = [{"start_utc": "2026-12-10T03:15Z", "format": "ODI", "gender": "male", "team_a": "Kuwait", "team_b": "Namibia",
+              "match_id": "kuw-vs-nam-19th-odi-match-updates-15ZZ", "url": "/cricket-live-score/kuw-vs-nam-19th-odi-match-updates-15ZZ"}]
+    assert arch.stamp_fixtures(root, [], "2026-12-01") == []  # no schedule row: nothing is guessed
+    stamped = arch.stamp_fixtures(root, sched, "2026-12-01")
+    assert stamped == [path.stem]
+    fx = json.loads(path.read_text(encoding="utf-8"))["fixture"]
+    assert (fx["match_id"], fx["url"]) == ("kuw-vs-nam-19th-odi-match-updates-15ZZ", "/cricket-live-score/kuw-vs-nam-19th-odi-match-updates-15ZZ")
+    assert arch.stamp_fixtures(root, sched, "2026-12-01") == []  # stamped once, never rewritten
+    # two rows fit the same sides and start: no stamp, rather than the wrong one
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    twin = {**sched[0], "match_id": "kuw-vs-nam-other-match-updates-15ZY"}
+    assert arch.stamp_fixtures(root, [sched[0], twin], "2026-12-01") == []
+    assert json.loads(path.read_text(encoding="utf-8"))["fixture"].get("match_id") is None
