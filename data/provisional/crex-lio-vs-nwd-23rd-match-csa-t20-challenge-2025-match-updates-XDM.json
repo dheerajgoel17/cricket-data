@@ -2,6 +2,65 @@
   "date": "2025-11-19",
   "event": "CSA T20 Challenge",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 120,
+      "fow": [
+        17,
+        22,
+        46,
+        75,
+        83,
+        172
+      ],
+      "fowb": [
+        23,
+        33,
+        49,
+        92,
+        109,
+        115
+      ],
+      "runs": 181,
+      "team": "North West Dragons",
+      "wickets": 6
+    },
+    {
+      "balls": 120,
+      "fow": [
+        35,
+        65,
+        85,
+        86,
+        126,
+        181,
+        181
+      ],
+      "runs": 181,
+      "team": "Lions",
+      "wickets": 7
+    },
+    {
+      "balls": 5,
+      "fow": [
+        2,
+        7
+      ],
+      "fowb": [
+        0,
+        5
+      ],
+      "runs": 7,
+      "team": "Lions",
+      "wickets": 2
+    },
+    {
+      "balls": 5,
+      "runs": 8,
+      "team": "North West Dragons",
+      "wickets": 0
+    }
+  ],
   "match_id": "crex-lio-vs-nwd-23rd-match-csa-t20-challenge-2025-match-updates-XDM",
   "match_type": "T20",
   "player_of_match": "",
@@ -21,6 +80,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "FHK",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -40,6 +100,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1FO",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -59,6 +120,7 @@
       "runs": "56",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "KE",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -78,6 +140,7 @@
       "runs": "11",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "1F6",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -97,6 +160,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5HE",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -116,6 +180,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1ES",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -135,6 +200,7 @@
       "runs": "45",
       "runs_conceded": "42",
       "sixes": "3",
+      "source_player_id": "5I2",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "4"
@@ -154,6 +220,7 @@
       "runs": "8",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "1EQ",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -167,12 +234,13 @@
       "match_id": "crex-lio-vs-nwd-23rd-match-csa-t20-challenge-2025-match-updates-XDM",
       "opponent": "Lions",
       "player": "Jade de Klerk",
-      "player_id": "1e3b4c66",
+      "player_id": "a941d2d5",
       "points": "60",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "5HQ",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "3"
@@ -192,6 +260,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "762",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -211,6 +280,7 @@
       "runs": "0",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "2PH",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "1"
@@ -230,6 +300,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "8MV",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "1"
@@ -249,6 +320,7 @@
       "runs": "8",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "73K",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "1"
@@ -268,6 +340,7 @@
       "runs": "54",
       "runs_conceded": "33",
       "sixes": "5",
+      "source_player_id": "739",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "2"
@@ -287,6 +360,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "M38",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "2"
@@ -306,6 +380,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "M39",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -325,6 +400,7 @@
       "runs": "23",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "JF",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -344,6 +420,7 @@
       "runs": "72",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "JS",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -363,6 +440,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "9PT",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -382,6 +460,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8NA",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -401,6 +480,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5XY",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -420,6 +500,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1FY",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"

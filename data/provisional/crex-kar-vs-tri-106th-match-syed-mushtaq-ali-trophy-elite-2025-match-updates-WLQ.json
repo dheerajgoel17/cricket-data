@@ -2,6 +2,64 @@
   "date": "2025-12-08",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 120,
+      "fow": [
+        34,
+        55,
+        143,
+        145,
+        164,
+        178
+      ],
+      "fowb": [
+        57,
+        89,
+        89,
+        91,
+        103,
+        112
+      ],
+      "runs": 197,
+      "team": "Karnataka",
+      "wickets": 6
+    },
+    {
+      "balls": 120,
+      "fow": [
+        32,
+        38,
+        45,
+        57,
+        65,
+        74,
+        160,
+        197
+      ],
+      "runs": 197,
+      "team": "Tripura",
+      "wickets": 8
+    },
+    {
+      "balls": 6,
+      "runs": 22,
+      "team": "Tripura",
+      "wickets": 0
+    },
+    {
+      "balls": 6,
+      "fow": [
+        9
+      ],
+      "fowb": [
+        3
+      ],
+      "runs": 18,
+      "team": "Karnataka",
+      "wickets": 1
+    }
+  ],
   "match_id": "crex-kar-vs-tri-106th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLQ",
   "match_type": "T20",
   "player_of_match": "Manisankar Murasingh",
@@ -21,6 +79,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "24Z",
       "stumpings": "1",
       "team": "Karnataka",
       "wickets": "0"
@@ -40,6 +99,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4C",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -59,6 +119,7 @@
       "runs": "32",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "EI",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -78,6 +139,7 @@
       "runs": "39",
       "runs_conceded": "29",
       "sixes": "3",
+      "source_player_id": "95O",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "1"
@@ -97,6 +159,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "27U",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -116,6 +179,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "96H",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -135,6 +199,7 @@
       "runs": "10",
       "runs_conceded": "37",
       "sixes": "1",
+      "source_player_id": "C33",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "1"
@@ -154,6 +219,7 @@
       "runs": "10",
       "runs_conceded": "6",
       "sixes": "1",
+      "source_player_id": "D1",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "2"
@@ -173,6 +239,7 @@
       "runs": "0",
       "runs_conceded": "76",
       "sixes": "0",
+      "source_player_id": "171",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "1"
@@ -192,6 +259,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "15X",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "2"
@@ -211,6 +279,7 @@
       "runs": "0",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "8E4",
       "stumpings": "0",
       "team": "Karnataka",
       "wickets": "0"
@@ -230,6 +299,7 @@
       "runs": "13",
       "runs_conceded": "57",
       "sixes": "1",
+      "source_player_id": "5IQ",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "1"
@@ -249,6 +319,7 @@
       "runs": "5",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "CT",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "1"
@@ -268,6 +339,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "M89",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -287,6 +359,7 @@
       "runs": "74",
       "runs_conceded": "48",
       "sixes": "6",
+      "source_player_id": "5I8",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "3"
@@ -306,6 +379,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "7C3",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "2"
@@ -325,6 +399,7 @@
       "runs": "9",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "9Q",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -344,6 +419,7 @@
       "runs": "36",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "AD",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -357,13 +433,13 @@
       "match_id": "crex-kar-vs-tri-106th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLQ",
       "opponent": "Karnataka",
       "player": "Sridam Paul",
-      "player_id": "828cc817",
+      "player_id": "b01f02cc",
       "points": "44",
       "run_outs": "0",
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "3",
-      "split_from": "35b67232",
+      "source_player_id": "A13",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -383,6 +459,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "FLX",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -402,6 +479,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5V3",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -415,13 +493,13 @@
       "match_id": "crex-kar-vs-tri-106th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLQ",
       "opponent": "Karnataka",
       "player": "Sentu Sarkar",
-      "player_id": "51b8b17b",
+      "player_id": "1569122e",
       "points": "34",
       "run_outs": "0",
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "0",
-      "split_from": "92cadfe2",
+      "source_player_id": "M31",
       "stumpings": "0",
       "team": "Tripura",
       "wickets": "0"
@@ -441,6 +519,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "63R",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

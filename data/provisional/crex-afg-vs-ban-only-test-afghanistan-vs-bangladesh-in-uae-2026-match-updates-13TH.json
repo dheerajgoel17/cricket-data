@@ -2,6 +2,96 @@
   "date": "2026-10-09",
   "event": "Afghanistan vs Bangladesh in UAE",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 555,
+      "fow": [
+        137,
+        227,
+        286,
+        287,
+        299,
+        303,
+        304,
+        305,
+        335,
+        346
+      ],
+      "runs": 346,
+      "team": "Bangladesh",
+      "wickets": 10
+    },
+    {
+      "balls": 535,
+      "fow": [
+        62,
+        124,
+        134,
+        139,
+        219,
+        220,
+        220,
+        220,
+        223,
+        240
+      ],
+      "fowb": [
+        30,
+        64,
+        275,
+        280,
+        491,
+        495,
+        496,
+        497,
+        520,
+        535
+      ],
+      "runs": 240,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 632,
+      "fow": [
+        45,
+        64,
+        90,
+        212,
+        222,
+        223,
+        372
+      ],
+      "fowb": [
+        31,
+        44,
+        53,
+        392,
+        425,
+        431,
+        632
+      ],
+      "runs": 372,
+      "team": "Bangladesh",
+      "wickets": 7
+    },
+    {
+      "balls": 852,
+      "fow": [
+        7,
+        39,
+        202,
+        242,
+        253,
+        264,
+        281,
+        326
+      ],
+      "runs": 346,
+      "team": "Afghanistan",
+      "wickets": 8
+    }
+  ],
   "match_id": "crex-afg-vs-ban-only-test-afghanistan-vs-bangladesh-in-uae-2026-match-updates-13TH",
   "match_type": "Test",
   "player_of_match": "Litton Das",
@@ -21,6 +111,7 @@
       "runs": "80",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G5",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -40,6 +131,7 @@
       "runs": "114",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "14K",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -59,6 +151,7 @@
       "runs": "46",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "F7",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -78,6 +171,7 @@
       "runs": "111",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "13J",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -97,6 +191,7 @@
       "runs": "81",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "F8",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -116,6 +211,7 @@
       "runs": "155",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "31R",
       "stumpings": "1",
       "team": "Bangladesh",
       "wickets": "0"
@@ -135,6 +231,7 @@
       "runs": "76",
       "runs_conceded": "114",
       "sixes": "0",
+      "source_player_id": "1CP",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "4"
@@ -154,6 +251,7 @@
       "runs": "35",
       "runs_conceded": "66",
       "sixes": "0",
+      "source_player_id": "I7",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -173,6 +271,7 @@
       "runs": "3",
       "runs_conceded": "121",
       "sixes": "0",
+      "source_player_id": "13K",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "6"
@@ -192,6 +291,7 @@
       "runs": "9",
       "runs_conceded": "156",
       "sixes": "0",
+      "source_player_id": "HZ",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "1"
@@ -211,6 +311,7 @@
       "runs": "0",
       "runs_conceded": "106",
       "sixes": "0",
+      "source_player_id": "2YJ",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "7"
@@ -230,6 +331,7 @@
       "runs": "19",
       "runs_conceded": "175",
       "sixes": "0",
+      "source_player_id": "GT",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "5"
@@ -249,6 +351,7 @@
       "runs": "0",
       "runs_conceded": "151",
       "sixes": "0",
+      "source_player_id": "4GA",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "6"
@@ -268,6 +371,7 @@
       "runs": "36",
       "runs_conceded": "56",
       "sixes": "2",
+      "source_player_id": "4EK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -287,6 +391,7 @@
       "runs": "5",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "4FF",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -306,6 +411,7 @@
       "runs": "0",
       "runs_conceded": "163",
       "sixes": "0",
+      "source_player_id": "4G0",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -325,6 +431,7 @@
       "runs": "49",
       "runs_conceded": "130",
       "sixes": "3",
+      "source_player_id": "12A",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -344,6 +451,7 @@
       "runs": "128",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "17A",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -363,6 +471,7 @@
       "runs": "64",
       "runs_conceded": "9",
       "sixes": "1",
+      "source_player_id": "65G",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -382,6 +491,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4E7",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -401,6 +511,7 @@
       "runs": "156",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "IM",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -420,6 +531,7 @@
       "runs": "65",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YG",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"

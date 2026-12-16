@@ -2,6 +2,60 @@
   "date": "2025-11-28",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 120,
+      "fow": [
+        13,
+        46,
+        142,
+        142,
+        154,
+        158,
+        199,
+        206,
+        207
+      ],
+      "runs": 207,
+      "team": "Haryana",
+      "wickets": 9
+    },
+    {
+      "balls": 120,
+      "fow": [
+        14,
+        16,
+        53,
+        145,
+        149,
+        169,
+        196
+      ],
+      "runs": 207,
+      "team": "Punjab",
+      "wickets": 7
+    },
+    {
+      "balls": 3,
+      "fow": [
+        1,
+        1
+      ],
+      "fowb": [
+        0,
+        3
+      ],
+      "runs": 1,
+      "team": "Punjab",
+      "wickets": 2
+    },
+    {
+      "balls": 1,
+      "runs": 4,
+      "team": "Haryana",
+      "wickets": 0
+    }
+  ],
   "match_id": "crex-har-vs-pun-19th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJC",
   "match_type": "T20",
   "player_of_match": "",
@@ -21,6 +75,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GQ9",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -40,6 +95,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "26U",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -59,6 +115,7 @@
       "runs": "65",
       "runs_conceded": "16",
       "sixes": "3",
+      "source_player_id": "7JM",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -78,6 +135,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "M8D",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -97,6 +155,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M8F",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -116,6 +175,7 @@
       "runs": "9",
       "runs_conceded": "17",
       "sixes": "1",
+      "source_player_id": "G2B",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -135,6 +195,7 @@
       "runs": "28",
       "runs_conceded": "55",
       "sixes": "1",
+      "source_player_id": "5QD",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -154,6 +215,7 @@
       "runs": "19",
       "runs_conceded": "37",
       "sixes": "2",
+      "source_player_id": "M8E",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "2"
@@ -173,6 +235,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "8C5",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "4"
@@ -192,7 +255,7 @@
       "runs": "1",
       "runs_conceded": "16",
       "sixes": "0",
-      "split_from": "3cc3f44d",
+      "source_player_id": "7AZ",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -212,6 +275,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "31",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "2"
@@ -231,6 +295,7 @@
       "runs": "6",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "1DH",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "1"
@@ -250,6 +315,7 @@
       "runs": "8",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "7O3",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -269,6 +335,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "7D1",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "3"
@@ -288,6 +355,7 @@
       "runs": "30",
       "runs_conceded": "16",
       "sixes": "2",
+      "source_player_id": "5KC",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -307,6 +375,7 @@
       "runs": "14",
       "runs_conceded": "14",
       "sixes": "1",
+      "source_player_id": "5JX",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "1"
@@ -326,6 +395,7 @@
       "runs": "10",
       "runs_conceded": "41",
       "sixes": "1",
+      "source_player_id": "ER",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "1"
@@ -345,6 +415,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "EA",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "1"
@@ -364,7 +435,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "2",
-      "split_from": "9418198b",
+      "source_player_id": "EN",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -384,6 +455,7 @@
       "runs": "81",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "CI",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -403,6 +475,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7D0",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -422,6 +495,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7D4",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"

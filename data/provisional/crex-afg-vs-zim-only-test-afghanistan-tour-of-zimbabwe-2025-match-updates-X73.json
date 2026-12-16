@@ -1,8 +1,63 @@
 {
-  "checked": "2026-12-09",
   "date": "2025-10-20",
   "event": "Afghanistan tour of Zimbabwe",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 195,
+      "fow": [
+        34,
+        93,
+        100,
+        102,
+        103,
+        114,
+        115,
+        115,
+        127,
+        127
+      ],
+      "runs": 127,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 618,
+      "fow": [
+        21,
+        199,
+        264,
+        272,
+        293,
+        302,
+        316,
+        316,
+        335,
+        359
+      ],
+      "runs": 359,
+      "team": "Zimbabwe",
+      "wickets": 10
+    },
+    {
+      "balls": 258,
+      "fow": [
+        24,
+        87,
+        108,
+        109,
+        119,
+        127,
+        135,
+        142,
+        159,
+        159
+      ],
+      "runs": 159,
+      "team": "Afghanistan",
+      "wickets": 10
+    }
+  ],
   "match_id": "crex-afg-vs-zim-only-test-afghanistan-tour-of-zimbabwe-2025-match-updates-X73",
   "match_type": "Test",
   "player_of_match": "Ben Curran",
@@ -156,7 +211,7 @@
       "match_id": "crex-afg-vs-zim-only-test-afghanistan-tour-of-zimbabwe-2025-match-updates-X73",
       "opponent": "Zimbabwe",
       "player": "Sharafuddin Ashraf",
-      "player_id": "d66befb4",
+      "player_id": "7e678d00",
       "points": "29",
       "run_outs": "0",
       "runs": "9",

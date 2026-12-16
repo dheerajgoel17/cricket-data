@@ -2,6 +2,102 @@
   "date": "2026-10-18",
   "event": "Ranji Trophy Elite",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 917,
+      "fow": [
+        136,
+        151,
+        159,
+        389,
+        398,
+        409,
+        422,
+        444,
+        449,
+        456
+      ],
+      "runs": 456,
+      "team": "Punjab",
+      "wickets": 10
+    },
+    {
+      "balls": 389,
+      "fow": [
+        37,
+        49,
+        93,
+        115,
+        117,
+        128,
+        129,
+        170,
+        186,
+        206
+      ],
+      "fowb": [
+        17,
+        21,
+        36,
+        45,
+        45,
+        263,
+        268,
+        310,
+        336,
+        389
+      ],
+      "runs": 206,
+      "team": "Chhattisgarh",
+      "wickets": 10
+    },
+    {
+      "balls": 698,
+      "fow": [
+        99,
+        100,
+        132,
+        176,
+        233,
+        233,
+        317,
+        318,
+        334,
+        335
+      ],
+      "fowb": [
+        48,
+        48,
+        49,
+        424,
+        528,
+        532,
+        656,
+        662,
+        686,
+        698
+      ],
+      "runs": 335,
+      "team": "Chhattisgarh",
+      "wickets": 10
+    },
+    {
+      "balls": 101,
+      "fow": [
+        16,
+        20,
+        50
+      ],
+      "fowb": [
+        12,
+        14,
+        47
+      ],
+      "runs": 86,
+      "team": "Punjab",
+      "wickets": 3
+    }
+  ],
   "match_id": "crex-chg-vs-pun-26th-first-class-ranji-trophy-elite-2026-27-match-updates-1471",
   "match_type": "MDM",
   "player_of_match": "Uday Saharan",
@@ -21,6 +117,7 @@
       "runs": "46",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "BZD",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -40,6 +137,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7JB",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -59,6 +157,7 @@
       "runs": "201",
       "runs_conceded": "3",
       "sixes": "1",
+      "source_player_id": "7J5",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -78,6 +177,7 @@
       "runs": "1",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "O5",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -97,7 +197,7 @@
       "runs": "86",
       "runs_conceded": "0",
       "sixes": "1",
-      "split_from": "9418198b",
+      "source_player_id": "EN",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -117,6 +217,7 @@
       "runs": "117",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7D0",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -136,6 +237,7 @@
       "runs": "27",
       "runs_conceded": "173",
       "sixes": "1",
+      "source_player_id": "ER",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "9"
@@ -155,6 +257,7 @@
       "runs": "7",
       "runs_conceded": "80",
       "sixes": "0",
+      "source_player_id": "BZ4",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "3"
@@ -174,6 +277,7 @@
       "runs": "16",
       "runs_conceded": "160",
       "sixes": "0",
+      "source_player_id": "BYH",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "6"
@@ -193,6 +297,7 @@
       "runs": "6",
       "runs_conceded": "77",
       "sixes": "0",
+      "source_player_id": "7O3",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "1"
@@ -212,6 +317,7 @@
       "runs": "2",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "1L",
       "stumpings": "0",
       "team": "Punjab",
       "wickets": "0"
@@ -231,6 +337,7 @@
       "runs": "1",
       "runs_conceded": "92",
       "sixes": "0",
+      "source_player_id": "9Z",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "1"
@@ -250,6 +357,7 @@
       "runs": "2",
       "runs_conceded": "57",
       "sixes": "0",
+      "source_player_id": "DZW",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "0"
@@ -269,6 +377,7 @@
       "runs": "47",
       "runs_conceded": "213",
       "sixes": "2",
+      "source_player_id": "5MV",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "9"
@@ -288,6 +397,7 @@
       "runs": "67",
       "runs_conceded": "129",
       "sixes": "3",
+      "source_player_id": "5LM",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "3"
@@ -307,6 +417,7 @@
       "runs": "48",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "E1V",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "0"
@@ -326,6 +437,7 @@
       "runs": "125",
       "runs_conceded": "3",
       "sixes": "2",
+      "source_player_id": "A1X",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "0"
@@ -345,6 +457,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5M0",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "0"
@@ -364,6 +477,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "60R",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "0"
@@ -383,6 +497,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7CI",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "0"
@@ -402,6 +517,7 @@
       "runs": "153",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5L8",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "0"
@@ -421,6 +537,7 @@
       "runs": "35",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "E0X",
       "stumpings": "0",
       "team": "Chhattisgarh",
       "wickets": "0"
@@ -440,6 +557,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5JX",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

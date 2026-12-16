@@ -2,6 +2,80 @@
   "date": "2025-01-02",
   "event": "Afghanistan tour of Zimbabwe",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 267,
+      "fow": [
+        64,
+        69,
+        81,
+        83,
+        84,
+        112,
+        125,
+        130,
+        133,
+        157
+      ],
+      "runs": 157,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 441,
+      "fow": [
+        48,
+        52,
+        81,
+        90,
+        119,
+        147,
+        220,
+        225,
+        226,
+        243
+      ],
+      "runs": 243,
+      "team": "Zimbabwe",
+      "wickets": 10
+    },
+    {
+      "balls": 683,
+      "fow": [
+        8,
+        43,
+        83,
+        124,
+        148,
+        268,
+        287,
+        318,
+        356,
+        363
+      ],
+      "runs": 363,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 411,
+      "fow": [
+        84,
+        125,
+        157,
+        176,
+        177,
+        177,
+        178,
+        202,
+        205,
+        205
+      ],
+      "runs": 205,
+      "team": "Zimbabwe",
+      "wickets": 10
+    }
+  ],
   "match_id": "crex-afg-vs-zim-2nd-test-afghanistan-tour-of-zimbabwe-2024-25-match-updates-RVC",
   "match_type": "Test",
   "player_of_match": "Rashid Khan",
@@ -21,6 +95,7 @@
       "runs": "18",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "65G",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -40,6 +115,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8C4",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -59,6 +135,7 @@
       "runs": "158",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "IM",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -78,6 +155,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4EK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -97,6 +175,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GI",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -116,6 +195,7 @@
       "runs": "34",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4E7",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -135,6 +215,7 @@
       "runs": "101",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "4FF",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -154,6 +235,7 @@
       "runs": "48",
       "runs_conceded": "160",
       "sixes": "0",
+      "source_player_id": "CE",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "11"
@@ -173,6 +255,7 @@
       "runs": "14",
       "runs_conceded": "76",
       "sixes": "0",
+      "source_player_id": "4G0",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "3"
@@ -192,6 +275,7 @@
       "runs": "21",
       "runs_conceded": "86",
       "sixes": "1",
+      "source_player_id": "GT",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "3"
@@ -211,6 +295,7 @@
       "runs": "19",
       "runs_conceded": "71",
       "sixes": "1",
+      "source_player_id": "MA",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -230,6 +315,7 @@
       "runs": "4",
       "runs_conceded": "94",
       "sixes": "0",
+      "source_player_id": "OY",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "4"
@@ -249,6 +335,7 @@
       "runs": "4",
       "runs_conceded": "151",
       "sixes": "0",
+      "source_player_id": "29Z",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "8"
@@ -268,6 +355,7 @@
       "runs": "11",
       "runs_conceded": "102",
       "sixes": "0",
+      "source_player_id": "DB4",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "3"
@@ -287,6 +375,7 @@
       "runs": "99",
       "runs_conceded": "109",
       "sixes": "0",
+      "source_player_id": "FO",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "4"
@@ -306,6 +395,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6I3",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "0"
@@ -325,6 +415,7 @@
       "runs": "53",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3G1",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "0"
@@ -344,6 +435,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "6I2",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "0"
@@ -363,6 +455,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "17D",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "0"
@@ -382,6 +475,7 @@
       "runs": "128",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "P4",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "0"
@@ -401,6 +495,7 @@
       "runs": "2",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "84U",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "0"
@@ -420,6 +515,7 @@
       "runs": "65",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1W3",
       "stumpings": "0",
       "team": "Zimbabwe",
       "wickets": "0"

@@ -2,6 +2,58 @@
   "date": "2026-10-08",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 120,
+      "fow": [
+        8,
+        61,
+        82,
+        121
+      ],
+      "runs": 164,
+      "team": "Boland",
+      "wickets": 4
+    },
+    {
+      "balls": 120,
+      "fow": [
+        10,
+        62,
+        127,
+        128,
+        164
+      ],
+      "fowb": [
+        12,
+        77,
+        101,
+        103,
+        120
+      ],
+      "runs": 164,
+      "team": "Eastern Storm",
+      "wickets": 5
+    },
+    {
+      "balls": 6,
+      "runs": 11,
+      "team": "Eastern Storm",
+      "wickets": 0
+    },
+    {
+      "balls": 6,
+      "fow": [
+        3
+      ],
+      "fowb": [
+        5
+      ],
+      "runs": 15,
+      "team": "Boland",
+      "wickets": 1
+    }
+  ],
   "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
   "match_type": "T20",
   "player_of_match": "",
@@ -21,8 +73,9 @@
       "runs": "5",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "5M6",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -40,8 +93,9 @@
       "runs": "49",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "73I",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -59,8 +113,9 @@
       "runs": "74",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "882",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -78,8 +133,9 @@
       "runs": "21",
       "runs_conceded": "37",
       "sixes": "1",
+      "source_player_id": "DM1",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -97,8 +153,9 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73P",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -116,8 +173,9 @@
       "runs": "26",
       "runs_conceded": "33",
       "sixes": "1",
+      "source_player_id": "2OV",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "1"
     },
     {
@@ -129,14 +187,15 @@
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
       "opponent": "Eastern Storm",
       "player": "Nathan Jacobs",
-      "player_id": "003995bd",
+      "player_id": "",
       "points": "0",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EUI",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -154,8 +213,9 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "2PF",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "2"
     },
     {
@@ -173,8 +233,9 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "5XX",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -186,14 +247,15 @@
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
       "opponent": "Eastern Storm",
       "player": "Yves Kamanzi",
-      "player_id": "927d7e44",
+      "player_id": "",
       "points": "0",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "737",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -211,8 +273,9 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "2ON",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -222,7 +285,7 @@
       "date": "2026-10-08",
       "fours": "5",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Jurie Snyman",
       "player_id": "3f1e738c",
       "points": "61",
@@ -230,6 +293,7 @@
       "runs": "61",
       "runs_conceded": "31",
       "sixes": "3",
+      "source_player_id": "76M",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -241,7 +305,7 @@
       "date": "2026-10-08",
       "fours": "0",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Chad Classen",
       "player_id": "80406623",
       "points": "40",
@@ -249,6 +313,7 @@
       "runs": "0",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "76F",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "2"
@@ -260,7 +325,7 @@
       "date": "2026-10-08",
       "fours": "0",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Tumelo Simelane",
       "player_id": "ecc7c620",
       "points": "0",
@@ -268,6 +333,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "76W",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -279,7 +345,7 @@
       "date": "2026-10-08",
       "fours": "0",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Martin Khumalo",
       "player_id": "5e079a16",
       "points": "20",
@@ -287,6 +353,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "COW",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "1"
@@ -298,7 +365,7 @@
       "date": "2026-10-08",
       "fours": "0",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Aryan Gopalan",
       "player_id": "a00f203f",
       "points": "20",
@@ -306,6 +373,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "M33",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "1"
@@ -317,7 +385,7 @@
       "date": "2026-10-08",
       "fours": "0",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Brayden Hicks",
       "player_id": "7d8728d7",
       "points": "13",
@@ -325,6 +393,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "NAA",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -336,7 +405,7 @@
       "date": "2026-10-08",
       "fours": "5",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Ronan Hermann",
       "player_id": "ca77fa6a",
       "points": "54",
@@ -344,6 +413,7 @@
       "runs": "54",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "879",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -355,7 +425,7 @@
       "date": "2026-10-08",
       "fours": "2",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Christopher Britz",
       "player_id": "aaf431ec",
       "points": "38",
@@ -363,6 +433,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "766",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -374,7 +445,7 @@
       "date": "2026-10-08",
       "fours": "0",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Juan Lubbe",
       "player_id": "d8270498",
       "points": "1",
@@ -382,6 +453,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CPS",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -393,7 +465,7 @@
       "date": "2026-10-08",
       "fours": "1",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Dewan Marais",
       "player_id": "110a45fc",
       "points": "14",
@@ -401,6 +473,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "9PP",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -412,7 +485,7 @@
       "date": "2026-10-08",
       "fours": "0",
       "match_id": "crex-es-vs-rocks-27th-match-csa-pro-t20-cup-2026-match-updates-14IZ",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Kabelo Sekhukhune",
       "player_id": "0cea1303",
       "points": "0",
@@ -420,6 +493,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5HR",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -439,6 +513,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9PY",
       "stumpings": "0",
       "team": "",
       "wickets": "0"
@@ -448,7 +523,7 @@
   "result_margin": "",
   "source": "crex",
   "status": "provisional",
-  "team_a": "Rocks",
+  "team_a": "Boland",
   "team_b": "Eastern Storm",
   "team_type": "club",
   "toss_decision": "field",

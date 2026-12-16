@@ -2,6 +2,98 @@
   "date": "2026-02-11",
   "event": "T20 World Cup",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 120,
+      "fow": [
+        15,
+        126,
+        127,
+        155,
+        159,
+        187
+      ],
+      "fowb": [
+        12,
+        76,
+        78,
+        104,
+        108,
+        120
+      ],
+      "runs": 187,
+      "team": "South Africa",
+      "wickets": 6
+    },
+    {
+      "balls": 118,
+      "fow": [
+        26,
+        28,
+        32,
+        121,
+        121,
+        139,
+        164,
+        169,
+        175,
+        187
+      ],
+      "fowb": [
+        51,
+        51,
+        52,
+        75,
+        77,
+        91,
+        107,
+        111,
+        114,
+        118
+      ],
+      "runs": 187,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 6,
+      "runs": 17,
+      "team": "Afghanistan",
+      "wickets": 0
+    },
+    {
+      "balls": 6,
+      "fow": [
+        7
+      ],
+      "fowb": [
+        3
+      ],
+      "runs": 17,
+      "team": "South Africa",
+      "wickets": 1
+    },
+    {
+      "balls": 6,
+      "runs": 23,
+      "team": "South Africa",
+      "wickets": 0
+    },
+    {
+      "balls": 6,
+      "fow": [
+        2,
+        19
+      ],
+      "fowb": [
+        0,
+        6
+      ],
+      "runs": 19,
+      "team": "Afghanistan",
+      "wickets": 2
+    }
+  ],
   "match_id": "crex-afg-vs-sa-13th-match-t20-world-cup-2026-match-updates-Y95",
   "match_type": "T20",
   "player_of_match": "Lungi Ngidi",
@@ -21,6 +113,7 @@
       "runs": "5",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "EY",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -40,6 +133,7 @@
       "runs": "59",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "92",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -59,6 +153,7 @@
       "runs": "61",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "1FG",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -78,6 +173,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "769",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -97,6 +193,7 @@
       "runs": "37",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "54",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -116,6 +213,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5ZT",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "0"
@@ -135,6 +233,7 @@
       "runs": "16",
       "runs_conceded": "42",
       "sixes": "1",
+      "source_player_id": "2OR",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "1"
@@ -154,6 +253,7 @@
       "runs": "0",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "126",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "1"
@@ -173,6 +273,7 @@
       "runs": "0",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "B4",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "1"
@@ -192,6 +293,7 @@
       "runs": "0",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "HC",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "3"
@@ -211,6 +313,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "DD",
       "stumpings": "0",
       "team": "South Africa",
       "wickets": "3"
@@ -230,6 +333,7 @@
       "runs": "0",
       "runs_conceded": "49",
       "sixes": "0",
+      "source_player_id": "5XK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -249,6 +353,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "11F",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -268,6 +373,7 @@
       "runs": "38",
       "runs_conceded": "64",
       "sixes": "1",
+      "source_player_id": "1CG",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "3"
@@ -287,6 +393,7 @@
       "runs": "5",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "8S",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -306,6 +413,7 @@
       "runs": "20",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "CE",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -325,6 +433,7 @@
       "runs": "15",
       "runs_conceded": "35",
       "sixes": "2",
+      "source_player_id": "174",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -344,6 +453,7 @@
       "runs": "103",
       "runs_conceded": "0",
       "sixes": "10",
+      "source_player_id": "10U",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -363,6 +473,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "10Q",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -382,6 +493,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ME",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -401,6 +513,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "17A",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -420,6 +533,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2YI",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"

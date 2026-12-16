@@ -2,6 +2,92 @@
   "date": "2026-10-06",
   "event": "President Trophy",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 378,
+      "fow": [
+        89,
+        142,
+        142,
+        148,
+        148,
+        153,
+        190,
+        207,
+        215,
+        223
+      ],
+      "runs": 223,
+      "team": "MIT",
+      "wickets": 10
+    },
+    {
+      "balls": 382,
+      "fow": [
+        2,
+        73,
+        151,
+        153,
+        159,
+        173,
+        179,
+        184,
+        193,
+        193
+      ],
+      "runs": 193,
+      "team": "OGDCL",
+      "wickets": 10
+    },
+    {
+      "balls": 326,
+      "fow": [
+        21,
+        92,
+        100,
+        118,
+        131,
+        141,
+        150,
+        168,
+        182,
+        190
+      ],
+      "fowb": [
+        19,
+        63,
+        68,
+        79,
+        213,
+        234,
+        265,
+        294,
+        307,
+        326
+      ],
+      "runs": 190,
+      "team": "MIT",
+      "wickets": 10
+    },
+    {
+      "balls": 197,
+      "fow": [
+        16,
+        34,
+        65,
+        77,
+        125,
+        136,
+        139,
+        139,
+        141,
+        145
+      ],
+      "runs": 145,
+      "team": "OGDCL",
+      "wickets": 10
+    }
+  ],
   "match_id": "crex-mit-vs-ogd-18th-match-president-trophy-2026-match-updates-13UY",
   "match_type": "MDM",
   "player_of_match": "Khalid Usman",
@@ -21,6 +107,7 @@
       "runs": "66",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "9MV",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "0"
@@ -40,6 +127,7 @@
       "runs": "176",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "G1Q",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "0"
@@ -59,6 +147,7 @@
       "runs": "32",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QB4",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "0"
@@ -78,6 +167,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CWM",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "0"
@@ -97,6 +187,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CUJ",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "0"
@@ -116,6 +207,7 @@
       "runs": "41",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "32I",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "0"
@@ -135,6 +227,7 @@
       "runs": "8",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "Q42",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "0"
@@ -154,6 +247,7 @@
       "runs": "18",
       "runs_conceded": "62",
       "sixes": "0",
+      "source_player_id": "3CE",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "10"
@@ -173,6 +267,7 @@
       "runs": "20",
       "runs_conceded": "129",
       "sixes": "1",
+      "source_player_id": "FPP",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "7"
@@ -192,6 +287,7 @@
       "runs": "13",
       "runs_conceded": "75",
       "sixes": "0",
+      "source_player_id": "FPV",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "1"
@@ -211,6 +307,7 @@
       "runs": "5",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "9MW",
       "stumpings": "0",
       "team": "MIT",
       "wickets": "2"
@@ -230,6 +327,7 @@
       "runs": "3",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "CQD",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "1"
@@ -249,6 +347,7 @@
       "runs": "10",
       "runs_conceded": "141",
       "sixes": "0",
+      "source_player_id": "199",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "4"
@@ -268,6 +367,7 @@
       "runs": "0",
       "runs_conceded": "97",
       "sixes": "0",
+      "source_player_id": "G2R",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "6"
@@ -287,6 +387,7 @@
       "runs": "7",
       "runs_conceded": "57",
       "sixes": "0",
+      "source_player_id": "3EL",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "4"
@@ -306,6 +407,7 @@
       "runs": "2",
       "runs_conceded": "57",
       "sixes": "0",
+      "source_player_id": "LDA",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "5"
@@ -325,6 +427,7 @@
       "runs": "3",
       "runs_conceded": "3",
       "sixes": "0",
+      "source_player_id": "D0C",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "0"
@@ -344,6 +447,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9OO",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "0"
@@ -363,6 +467,7 @@
       "runs": "48",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7GY",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "0"
@@ -382,6 +487,7 @@
       "runs": "113",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2Z5",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "0"
@@ -401,6 +507,7 @@
       "runs": "62",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "18U",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "0"
@@ -420,6 +527,7 @@
       "runs": "62",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8FV",
       "stumpings": "0",
       "team": "OGDCL",
       "wickets": "0"

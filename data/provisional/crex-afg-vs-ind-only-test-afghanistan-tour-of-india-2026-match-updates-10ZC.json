@@ -2,6 +2,70 @@
   "date": "2026-06-06",
   "event": "Afghanistan tour of India",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 762,
+      "fow": [
+        72,
+        256,
+        362,
+        416,
+        452,
+        456,
+        510,
+        540
+      ],
+      "fowb": [
+        41,
+        180,
+        247,
+        575,
+        611,
+        616,
+        701,
+        724
+      ],
+      "runs": 564,
+      "team": "India",
+      "wickets": 8
+    },
+    {
+      "balls": 352,
+      "fow": [
+        34,
+        52,
+        98,
+        113,
+        116,
+        118,
+        142,
+        143,
+        143,
+        152
+      ],
+      "runs": 152,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 215,
+      "fow": [
+        74,
+        79,
+        87,
+        93,
+        98,
+        106,
+        106,
+        112,
+        112,
+        112
+      ],
+      "runs": 112,
+      "team": "Afghanistan",
+      "wickets": 10
+    }
+  ],
   "match_id": "crex-afg-vs-ind-only-test-afghanistan-tour-of-india-2026-match-updates-10ZC",
   "match_type": "Test",
   "player_of_match": "Manav Suthar",
@@ -21,6 +85,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "15K",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -40,6 +105,7 @@
       "runs": "100",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AK",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -59,6 +125,7 @@
       "runs": "81",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6M2",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -78,6 +145,7 @@
       "runs": "126",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "O5",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -97,6 +165,7 @@
       "runs": "81",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "CL",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -116,6 +185,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "16J",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -135,6 +205,7 @@
       "runs": "52",
       "runs_conceded": "57",
       "sixes": "1",
+      "source_player_id": "LQ",
       "stumpings": "0",
       "team": "India",
       "wickets": "5"
@@ -154,6 +225,7 @@
       "runs": "28",
       "runs_conceded": "62",
       "sixes": "2",
+      "source_player_id": "7OY",
       "stumpings": "0",
       "team": "India",
       "wickets": "7"
@@ -173,6 +245,7 @@
       "runs": "22",
       "runs_conceded": "40",
       "sixes": "1",
+      "source_player_id": "E1",
       "stumpings": "0",
       "team": "India",
       "wickets": "1"
@@ -192,6 +265,7 @@
       "runs": "9",
       "runs_conceded": "62",
       "sixes": "0",
+      "source_player_id": "75",
       "stumpings": "0",
       "team": "India",
       "wickets": "3"
@@ -211,6 +285,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "EF",
       "stumpings": "0",
       "team": "India",
       "wickets": "3"
@@ -230,6 +305,7 @@
       "runs": "6",
       "runs_conceded": "91",
       "sixes": "1",
+      "source_player_id": "DPB",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "1"
@@ -249,6 +325,7 @@
       "runs": "4",
       "runs_conceded": "67",
       "sixes": "0",
+      "source_player_id": "1CG",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -268,6 +345,7 @@
       "runs": "0",
       "runs_conceded": "140",
       "sixes": "0",
+      "source_player_id": "4GA",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "6"
@@ -281,12 +359,13 @@
       "match_id": "crex-afg-vs-ind-only-test-afghanistan-tour-of-india-2026-match-updates-10ZC",
       "opponent": "India",
       "player": "Nangeyalia Kharote",
-      "player_id": "653bba15",
+      "player_id": "75b8e198",
       "points": "10",
       "run_outs": "0",
       "runs": "10",
       "runs_conceded": "115",
       "sixes": "1",
+      "source_player_id": "7SO",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -306,6 +385,7 @@
       "runs": "24",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "65G",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -325,6 +405,7 @@
       "runs": "25",
       "runs_conceded": "91",
       "sixes": "0",
+      "source_player_id": "4EK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "1"
@@ -344,6 +425,7 @@
       "runs": "59",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "17A",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -363,6 +445,7 @@
       "runs": "36",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "10U",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -382,6 +465,7 @@
       "runs": "73",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "IM",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -401,6 +485,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GI",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -414,12 +499,13 @@
       "match_id": "crex-afg-vs-ind-only-test-afghanistan-tour-of-india-2026-match-updates-10ZC",
       "opponent": "India",
       "player": "Sharafuddin Ashraf",
-      "player_id": "d66befb4",
+      "player_id": "7e678d00",
       "points": "11",
       "run_outs": "0",
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KV",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
