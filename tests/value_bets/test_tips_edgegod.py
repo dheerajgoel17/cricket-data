@@ -212,3 +212,18 @@ def test_fixtures_are_read_only_for_rows_not_seen(monkeypatch):
     assert asked[1] == {date(2026, 11, 2), date(2026, 11, 3)}  # only the dates of rows still unread (most sixes, a dual line)
     eg.parse_rows(HEAD + "5/11/2026,Football,SPA vs GER,Under 2.5 Goals,Goals,PreMatch,Unders,1,1.9\n", since=date(2026, 11, 1))
     assert len(asked) == 2  # nothing to time: no read
+
+
+def test_total_fours_sixes_and_boundaries_are_match_markets_not_a_team():
+    row = {"BET TYPE": "Fours/Sixes", "MATCH": "Alpha vs Beta", "ODDS": "1.9", "STAKE": "1"}
+    for bet, market, line in (("Total fours o19.5", "match_total_fours", 19.5),
+                              ("Total Sixes o8.5", "match_total_sixes", 8.5),
+                              ("Total Boundaries o22.5", "match_total_boundaries", 22.5)):
+        got = eg.map_bet({**row, "BET": bet})
+        assert (got["market"], got["team"], got["line"], got["side"]) == (market, "", line, "over")
+
+
+def test_a_dual_total_match_runs_cell_is_not_silently_given_one_of_its_lines():
+    row = {"BET TYPE": "Total Match Runs", "MATCH": "Alpha vs Beta", "ODDS": "1.9", "STAKE": "1",
+           "BET": "Total Match Runs o307.5/301.5"}
+    assert eg.map_bet(row) is None
