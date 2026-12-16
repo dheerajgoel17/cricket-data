@@ -1,89 +1,4 @@
 {
- "female|India|South Africa|2026-12-16|batter_milestone||Sune Luus 50+ yes|49.5|over": {
-  "edge": 0.1337,
-  "start_utc": "2026-12-16T08:00:00Z",
-  "alerted_at": "2026-12-13T07:33:40.064622+00:00"
- },
- "female|India|South Africa|2026-12-16|batter_milestone||Tazmin Brits 50+ yes|49.5|over": {
-  "edge": 0.0806,
-  "start_utc": "2026-12-16T08:00:00Z",
-  "alerted_at": "2026-12-13T07:33:40.064622+00:00"
- },
- "female|India Women|South Africa Women|2026-12-16|batter_milestone||Sune Luus 50+ yes|49.5|over": {
-  "edge": 0.1424,
-  "start_utc": "2026-12-16T08:00:00Z",
-  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_milestone||Shubman Gill 50+ no|49.5|under": {
-  "edge": 0.1047,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_sixes||Virat Kohli under 0.5|0.5|under": {
-  "edge": 0.1346,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-16T06:33:34.129437+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_milestone||Virat Kohli 50+ no|49.5|under": {
-  "edge": 0.0776,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_fours||Virat Kohli under 4.5|4.5|under": {
-  "edge": 0.0926,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-15T23:35:13.639951+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_fours||Shubman Gill under 5.5|5.5|under": {
-  "edge": 0.05,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-13T19:35:31.121208+00:00"
- },
- "female|India Women|South Africa Women|2026-12-16|batter_milestone||Pratika Rawal 50+ no|49.5|under": {
-  "edge": 0.0501,
-  "start_utc": "2026-12-16T08:00:00Z",
-  "alerted_at": "2026-12-13T23:08:13.280685+00:00"
- },
- "female|India Women|South Africa Women|2026-12-16|batter_milestone||Shafali Verma 50+ no|49.5|under": {
-  "edge": 0.0818,
-  "start_utc": "2026-12-16T08:00:00Z",
-  "alerted_at": "2026-12-14T01:35:40.310040+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_milestone||KL Rahul 50+ no|49.5|under": {
-  "edge": 0.1277,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-14T10:15:12.995028+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_runs||Shreyas Iyer under 33.5|33.5|under": {
-  "edge": 0.0751,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-15T01:34:22.097596+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_runs||Virat Kohli under 44.5|44.5|under": {
-  "edge": 0.0568,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-15T01:34:22.097596+00:00"
- },
- "female|India Women|South Africa Women|2026-12-16|batter_milestone||Tazmin Brits 50+ yes|49.5|over": {
-  "edge": 0.0615,
-  "start_utc": "2026-12-16T08:00:00Z",
-  "alerted_at": "2026-12-15T05:33:34.122759+00:00"
- },
- "male|Adelaide Strikers|Sydney Thunder|2026-12-16|batter_fours||Liam Scott under 1.5|1.5|under": {
-  "edge": 0.0503,
-  "start_utc": "2026-12-16T08:15:00Z",
-  "alerted_at": "2026-12-15T13:34:47.272615+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_runs||Virat Kohli under 43.5|43.5|under": {
-  "edge": 0.0577,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-15T14:36:45.516079+00:00"
- },
- "male|Adelaide Strikers|Sydney Thunder|2026-12-16|batter_runs||Matthew Gilkes under 18.5|18.5|under": {
-  "edge": 0.0573,
-  "start_utc": "2026-12-16T08:15:00Z",
-  "alerted_at": "2026-12-15T15:34:34.988641+00:00"
- },
  "female|Bangladesh Women|New Zealand Women|2026-12-17|batter_milestone||Sharmin Akhter 50+ yes|49.5|over": {
   "edge": 0.0598,
   "start_utc": "2026-12-17T22:00:00Z",
@@ -99,25 +14,10 @@
   "start_utc": "2026-12-16T14:30:00Z",
   "alerted_at": "2026-12-15T19:36:12.841251+00:00"
  },
- "male|India|Sri Lanka|2026-12-16|batter_sixes||Rohit Gurunath Sharma under 0.5|0.5|under": {
-  "edge": 0.0921,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-15T23:35:13.639951+00:00"
- },
  "female|Bangladesh Women|New Zealand Women|2026-12-17|top_batter_team|New Zealand Women|Brooke Halliday||": {
   "edge": 0.0952,
   "start_utc": "2026-12-17T22:00:00Z",
   "alerted_at": "2026-12-16T05:33:11.478253+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_fours||Shubman Gill under 4.5|4.5|under": {
-  "edge": 0.0555,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-16T06:33:34.129437+00:00"
- },
- "male|India|Sri Lanka|2026-12-16|batter_runs||Shubman Gill under 42.5|42.5|under": {
-  "edge": 0.0546,
-  "start_utc": "2026-12-16T08:30:00Z",
-  "alerted_at": "2026-12-16T06:33:34.129437+00:00"
  },
  "male|Brisbane Heat|Hobart Hurricanes|2026-12-17|batter_runs||Nikhil Chaudhary under 20.5|20.5|under": {
   "edge": 0.0622,
