@@ -1208,6 +1208,11 @@ def test_a_finished_row_with_no_source_doc_gets_its_card_from_base_by_identity(t
     assert row["status"] == "Completed"
     assert row["archivedFinal"]["summary"] == "Alpha won by 120 runs"
     assert row["result"] == "Alpha won by 120 runs"
+    # The identity-only path does not require the schedule's venue spelling to match Base's ground name.
+    other = {**row, "venue": "Different Ground Name", "status": "Started", "result": ""}
+    other.pop("archivedFinal")
+    B._attach_completed_cards([other], tmp_path, {}, z)
+    assert other["status"] == "Completed" and other["archivedFinal"]["summary"] == "Alpha won by 120 runs"
     # The venue rule still refuses a row that names a different ground.
     entry = (B.parse_match("10", doc), doc["info"])
     assert B._completed_base_card({"status": "Completed", "start_utc": "2026-12-10T12:00Z", "format": "T20", "gender": "male",

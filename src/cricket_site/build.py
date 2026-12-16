@@ -1271,7 +1271,9 @@ def _base_final_by_identity(row: dict, data_dir: Path, zpath: Path | None, cache
     parsed = parse_match(mid, doc)
     if not parsed:
         return None
-    return _completed_base_card({**row, "status": "Completed"}, (parsed, doc.get("info", {})))
+    # The store hit is already unique by date, sides, gender and format. A venue spelling the two sources write differently
+    # (The Gabba / Brisbane Cricket Ground) must not make this identity-only path reject a card the direct path would refuse.
+    return _completed_base_card({**row, "status": "Completed", "venue": ""}, (parsed, doc.get("info", {})))
 
 
 def _attach_completed_cards(rows: list[dict], data_dir: Path, base_finals: dict, zpath: Path | None = None) -> None:

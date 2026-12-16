@@ -733,6 +733,15 @@ def test_finished_slugs_prefer_priced_archive_stamps_and_archive_finish_queues_o
     orphans = archive_finish_slugs(tmp_path / "archive", date(2026, 12, 7), set(), now=now)
     assert orphans == ["kuw-vs-ugn-15th-odi-x-156D"]
     assert archive_finish_slugs(tmp_path / "archive", date(2026, 12, 7), {"kuw-vs-ugn-15th-odi-x-156D"}, now=now) == []
+    # A pre-#698 row kept the schedule's match_id (the page slug) but lost the URL: the scrape queue still needs to pick it up.
+    (archive / "2026-12-13-lions-v-warriors.json").write_text(json.dumps({
+        "id": "2026-12-13-lions-v-warriors",
+        "fixture": {"a": "Lions", "b": "Warriors", "start": "2026-12-13T08:00Z",
+                    "match_id": "lio-vs-war-21st-first-class-csa-4-day-15CJ", "result": "Lions won"},
+        "results": [{"pid": "p", "stat": "runs", "value": 1}],
+    }))
+    assert archive_finish_slugs(tmp_path / "archive", date(2026, 12, 7), set(), now=now) == [
+        "lio-vs-war-21st-first-class-csa-4-day-15CJ", "kuw-vs-ugn-15th-odi-x-156D"]
 
 
 def test_crex_recent_ids_add_schedule_matches_after_the_home_page():

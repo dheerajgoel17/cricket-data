@@ -825,7 +825,12 @@ def archive_finish_slugs(archive_root: Path | None, since: date, known: set[str]
             continue
         fx = d.get("fixture") or {}
         url = str(fx.get("url") or "").strip()
-        if not url.startswith("/cricket-live-score/"):
+        mid = str(fx.get("match_id") or "").strip()
+        if url.startswith("/cricket-live-score/"):
+            slug = url.rstrip("/").split("/")[-1]
+        elif mid and not mid.isdigit():
+            slug = mid  # the schedule's match_id is the page slug; older archive rows lost the URL but kept the id
+        else:
             continue
         start = str(fx.get("start") or d.get("start_utc") or "")
         stamp = start[:16]
@@ -838,7 +843,6 @@ def archive_finish_slugs(archive_root: Path | None, since: date, known: set[str]
         a, b = fx.get("a") or "", fx.get("b") or ""
         if (when.date().isoformat(), frozenset((_side(a), _side(b)))) in landed:
             continue
-        slug = url.rstrip("/").split("/")[-1]
         if slug in known:
             continue
         if not (fx.get("result") or d.get("results")):
