@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-16 21:12 IST
+# Cricket value bets - 2026-12-16 22:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 28 prices
-- **smarkets**: ok, 552 prices
-- **feedl**: ok, 832 prices, 29 events
+- **smarkets**: ok, 545 prices
 - **feedk**: ok, 242 prices, 6 events
-- **feedg**: ok, 32 prices, 5 events
-- **feedf**: ok, 264 prices, 5 events
-- **feede**: ok, 776 prices, 25 events
-- **feedh**: ok, 2283 prices, 63 events
-- **feedj**: ok, 779 prices, 15 events
-- **feedi**: ok, 3064 prices, 45 events
+- **feedl**: ok, 892 prices, 30 events
+- **feedf**: ok, 274 prices, 5 events
+- **feedg**: ok, 32 prices, 6 events
+- **feede**: ok, 774 prices, 25 events
+- **feedh**: ok, 2302 prices, 68 events
+- **feedj**: ok, 747 prices, 16 events
+- **feedi**: ok, 3181 prices, 45 events
 
-Matches starting in next 168h: **40**, markets priced: **483**, value bets: **3** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **45**, markets priced: **491**, value bets: **3** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -31,8 +31,7 @@ Matches starting in next 168h: **40**, markets priced: **483**, value bets: **3*
 - 12-18 03:30 IST New Zealand vs Bangladesh / Top Batsman - New Zealand / Brooke Halliday @ 8.80 (feedh_d): edge 54.3%, model 0.168, market 0.1792
 - 12-18 13:45 IST Melbourne Stars vs Adelaide Strikers / G2808 / Ben Stokes @ 9.50 (feedi_d): edge 32.2%, model None, market 0.1392
 - 12-18 03:30 IST New Zealand (Women) vs Bangladesh (Women) / To score 50 - Sharmin Akhter / Sharmin Akhter 50+ yes @ 6.50 (feedi_d): edge 38.0%, model 0.2482, market 0.183
-- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 39.1%, model 0.1126, market 0.134
 
-Unmatched team names (add to mappings/teams.csv): Amucc (male), Armed Police Force (W) (female), Boland Paarl Rocks (male), Delhi U23 (male), Maharashtra U23 (male), Melbourne Wolves (male), Mountaineers (male), Mumbai U23 (male), New South Wales (W) (female), New South Wales Breakers (W) (female), New South Wales Breakers (Wom) (female), New South Wales Breakers (Women) (female), New South Wales Breakers (female), New South Wales Breakers W (female), Punjab U23 (male), Scorpions (male), Tribhuvan Army Club (W) (female), Victorian Royals (male), Westside Falcons (male)
+Unmatched team names (add to mappings/teams.csv): Amucc (male), Armed Police Force (W) (female), Boland Paarl Rocks (male), Delhi U23 (male), Maharashtra U23 (male), Melbourne Wolves (male), Mountaineers (male), Mumbai U23 (male), New South Wales (W) (female), New South Wales Breakers (W) (female), New South Wales Breakers (Wom) (female), New South Wales Breakers (Women) (female), New South Wales Breakers (female), New South Wales Breakers W (female), Punjab U23 (male), Tribhuvan Army Club (W) (female), Victorian Royals (male), Westside Falcons (male)
 
-Runtime 239.2s. Snapshot: `odds_20261216T154211Z.jsonl.gz`
+Runtime 253.6s. Snapshot: `odds_20261216T163044Z.jsonl.gz`
