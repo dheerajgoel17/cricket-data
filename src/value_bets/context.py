@@ -93,7 +93,8 @@ class Context:
         cw = config.get("CROSS_FORMAT_WEIGHT")
         mix = [x + cw * (y - x) for x, y in zip(s, sa, strict=False)]
         return {"w_app": mix[0], "w_bat": mix[1], "runs": mix[2], "balls": mix[3], "sixes": mix[4],
-                "fours": mix[5], "w_bowl": mix[6], "wkts": mix[7], "bb": mix[8], "w_bat_fmt": s[1], "w_bowl_fmt": s[6]}
+                "fours": mix[5], "boundaries": mix[2] + mix[4], "w_bowl": mix[6], "wkts": mix[7], "bb": mix[8],
+                "w_bat_fmt": s[1], "w_bowl_fmt": s[6]}
 
     def bat_features(self, pid, team, opp, venue, fmt, g, intl, day):
         P = self.pop(fmt, g)
@@ -102,6 +103,7 @@ class Context:
         f = {"w_bat": wb, "w_bat_fmt": pl["w_bat_fmt"], "p_bat": (pl["w_bat"] + 2 * 0.7) / (pl["w_app"] + 2)}
         for st in ("runs", "sixes", "fours"):
             f[f"form_{st}"] = (pl[st] + K_FORM * P[st]) / (wb + K_FORM)
+        f["form_boundaries"] = f["form_fours"] + f["form_sixes"]  # the books' "boundaries" is fours plus sixes
         f["form_balls"] = (pl["balls"] + K_FORM * 18.0) / (wb + K_FORM)
         # player at venue / vs opposition, shrunk to own form (log ratio)
         for name, tab, key in (("ven", self.pv_bat, (pid, venue, fmt)), ("opp", self.po_bat, (pid, opp, fmt))):
@@ -220,7 +222,7 @@ def build(players_df, record_from_day=None):
                 if r["balls"] > 0 or r["runs"] > 0:
                     f = ctx.bat_features(r["player_id"], r["team"], r["opponent"], venue, fmt, g, intl, day)
                     f.pop("raw_form"); f.pop("raw_ven"); f.pop("raw_opp")
-                    f.update(y_runs=r["runs"], y_sixes=r["sixes"], y_fours=r["fours"], fmt=fmt, gender=g, day=day,
+                    f.update(y_runs=r["runs"], y_sixes=r["sixes"], y_fours=r["fours"], y_boundaries=r["fours"] + r["sixes"], fmt=fmt, gender=g, day=day,
                              pid=r["player_id"], match_id=mid)
                     bat_rows.append(f)
                 if r["balls_bowled"] > 0:

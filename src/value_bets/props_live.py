@@ -79,10 +79,14 @@ class PropEngine:
 
     def mu(self, stat, fmt, f):
         m = self.model(stat, fmt)
+        if m is None:  # a stat with no fitted model yet (a new market the books quote): the book line publishes without an edge
+            return None, None
         return float(pm.predict_mu(m, [f], stat)[0]), m
 
     def p_over(self, stat, fmt, f, line):
         mu, m = self.mu(stat, fmt, f)
+        if m is None:
+            return None, None, None
         return float(pm.p_over(mu, m["alpha"], line)), mu, m
 
     def anchor_mu(self, stat, fmt, line, p_target):
@@ -109,14 +113,16 @@ class PropEngine:
         s = pm.STATS[stat]
         m = self.model(stat, fmt)
         raw = f["raw_form"]
-        unit = {"runs": "runs", "sixes": "sixes", "fours": "fours", "wkts": "wkts"}[stat]
+        unit = {"runs": "runs", "sixes": "sixes", "fours": "fours", "boundaries": "boundaries", "wkts": "wkts"}[stat]
         if s["kind"] == "bat":
             n = raw["w_bat"]
             avg = raw[stat] / n if n else float("nan")
             role = f"bats in {100 * f['p_bat']:.0f}% of games played"
             last = self.recent(pid, fmt, g, "bat", col=stat)
             ven, opp_raw = f["raw_ven"], f["raw_opp"]
-            idx = {"runs": 1, "sixes": 2, "fours": 3}[stat]
+            idx = {"runs": 1, "sixes": 2, "fours": 3}[stat] if stat != "boundaries" else 0
+            def split_mean(row):
+                return (row[2] + row[3]) if stat == "boundaries" else row[idx]
         else:
             n = raw["w_bowl"]
             avg = raw["wkts"] / n if n else float("nan")
@@ -130,11 +136,13 @@ class PropEngine:
         parts.append(f"form {avg:.1f} {unit}/{'inn' if s['kind'] == 'bat' else 'spell'} recency-weighted {fmt} "
                      f"(n_eff {n:.1f}; last {len(last)}: {', '.join(map(str, last)) or '-'}), {role}")
         if venue_key and ven[0]:
-            parts.append(f"at {venue_raw}: {int(ven[0])} {'inns' if s['kind'] == 'bat' else 'spells'} avg {ven[idx] / ven[0]:.1f}")
+            vmean = split_mean(ven) if s["kind"] == "bat" else ven[idx]
+            parts.append(f"at {venue_raw}: {int(ven[0])} {'inns' if s['kind'] == 'bat' else 'spells'} avg {vmean / ven[0]:.1f}")
         elif not venue_key:
             parts.append("venue unknown/unmatched (venue terms neutral)")
         if opp_raw[0]:
-            parts.append(f"vs {opp}: {int(opp_raw[0])} {'inns' if s['kind'] == 'bat' else 'spells'} avg {opp_raw[idx] / opp_raw[0]:.1f}")
+            omean = split_mean(opp_raw) if s["kind"] == "bat" else opp_raw[idx]
+            parts.append(f"vs {opp}: {int(opp_raw[0])} {'inns' if s['kind'] == 'bat' else 'spells'} avg {omean / opp_raw[0]:.1f}")
         # multiplicative effect of each backtest-selected context term on the expected value
         coef = m["coef"][5:]
         eff = []

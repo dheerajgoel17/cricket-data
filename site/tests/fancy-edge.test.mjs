@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket } from "@cricket/engine/fancy-edge.js";
+import { MATCH_KEYS, TEAM_KEYS, WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket } from "@cricket/engine/fancy-edge.js";
+import { loadFixture } from "./helpers.mjs";
 import { Store } from "@cricket/engine/store.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { buildDoc } from "../scripts/fancy-alerts.mjs";
@@ -30,6 +31,19 @@ const fixture = (o = {}) => ({ id: "2026-11-02-alpha-v-beta", start: "2026-11-02
 // one book, over 2.00 and the given under price: the no-vig chance of the under is (1/under) / (1/2 + 1/under)
 const row = (key, line, under, o = {}) => ({ match: "Alpha vs Beta", home: "Alpha", away: "Beta", start_utc: START, fmt: "T20", key, scope: o.team ? "team" : "match", team: null, line, over: 2, under, source: "bet365", kind: "bookmaker", ...o });
 const doc = (...fancy) => ({ lines: [], fancy });
+
+test("every market key the Match Fancy tab lists has a history report (the new white-label keys included)", async () => {
+  const { store } = await loadFixture();
+  const ms = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], alpha = 0;
+  for (const [k] of MATCH_KEYS) {
+    if (k === "top_batter") continue; // not a line: a top-batter list, handled elsewhere
+    assert.doesNotThrow(() => scoreMarket(store, ms, -1, k, 30.5), `match ${k}`);
+  }
+  for (const [k] of TEAM_KEYS) {
+    if (k === "top_batter") continue;
+    assert.doesNotThrow(() => scoreMarket(store, ms, alpha, k, 30.5), `team ${k}`);
+  }
+});
 
 test("a market row is the better side's shrunk chance x best price - 1, hand-computed", () => {
   const store = synthetic(), f = fixture(), { ms, ground, teams } = fancyInputs(store, f);

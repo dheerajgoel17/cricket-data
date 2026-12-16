@@ -349,7 +349,8 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
     if not all(teams):
         return
     n = _int_getter
-    side = {t: {"runs": 0, "balls": 0, "f4": 0, "f6": 0, "scores": [], "bowl_wkts": 0, "run_outs": 0, "bowl_balls": 0, "bowl_rc": 0, "tops": []} for t in teams}
+    side = {t: {"runs": 0, "balls": 0, "f4": 0, "f6": 0, "scores": [], "bowl_wkts": 0, "run_outs": 0, "bowl_balls": 0, "bowl_rc": 0, "tops": [],
+                "bat_balls": [], "bowl_rcs": []} for t in teams}
     for p in d.get("players", []):
         t = p.get("team", "")
         if t not in side:
@@ -363,9 +364,12 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
             s["f4"] += f4
             s["f6"] += f6
             s["scores"].append(r)
+            s["bat_balls"].append(b)
             pid = p.get("player_id") or ""
             if pid:
                 s["tops"].append((pid, r))
+        if get("balls_bowled") > 0:
+            side[t]["bowl_rcs"].append(get("runs_conceded"))
         side[t]["bowl_wkts"] += get("wickets")
         side[t]["run_outs"] += get("run_outs")  # a run-out is no bowler's wicket: without it an all-out innings reads 9 down
         side[t]["bowl_balls"] += get("balls_bowled")
@@ -386,6 +390,12 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
             ex = max(0, st["runs"] - runs)
             runs, wkts, balls = st["runs"], st["wickets"], st["balls"]
             fow, fowb = st.get("fow") or [], st.get("fowb") or []
+        mp = None
+        if len(fow) == (wkts or 0) and all(x is not None and x <= runs for x in fow):
+            prev, best = 0, 0
+            for x in fow:
+                best, prev = max(best, x - prev), x
+            mp = max(best, runs - prev)
         inns.append({
             "team": t, "opp": o, "runs": runs, "wkts": wkts, "balls": balls,
             "f4": side[t]["f4"], "f6": side[t]["f6"],
@@ -393,6 +403,9 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
             "n100": sum(x >= 100 for x in sc), "n10": sum(x >= 10 for x in sc),
             "nsd": sum(1 <= x <= 9 for x in sc), "nduck": None,  # dismissals (and so ducks) are not on a totals-only card
             "ho": None, "mc": None, "ts": ts, "ex": ex, "ro": None, "mw": None, "ov": [],
+            "mb": max(side[t]["bat_balls"], default=0),
+            "md": None, "b100": sum(1 for rc in side[t]["bowl_rcs"] if rc >= 100), "b50": sum(1 for b in side[t]["bat_balls"] if b >= 50),
+            "mp": mp,
             "fow": fow, "fowb": fowb,
             "tops": [pid for pid, r in side[t]["tops"] if r == ts and ts > 0],
         })

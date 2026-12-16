@@ -1,9 +1,9 @@
 // Match-level "fancy" markets for team and venue pages. Computed from the per-innings aggregates in matches.json.
 import { summarize, fairOdds, suggestLines } from "./stats.js";
-import { norm, round } from "./util.js";
+import { FORMATS, norm, round } from "./util.js";
 
 // innings array layout (see src/cricket_site/parse.py INN_FIELDS). tops start at ITOP; `ov` is a parallel column.
-const [IT, IR, IW, IB, IF4, IF6, I30, I50, I100, I10, ISD, IDK, IHO, IMC, ITS, IEX, IRO, IMW, ITOP] = Array.from({ length: 19 }, (_, i) => i);
+const [IT, IR, IW, IB, IF4, IF6, I30, I50, I100, I10, ISD, IDK, IHO, IMC, ITS, IEX, IRO, IMW, IMB, IMD, IB100, IB50, IMP, ITOP] = Array.from({ length: 24 }, (_, i) => i);
 const sum = (inn, k) => inn.reduce((s, x) => s + (x[k] || 0), 0);
 const known = (inn, k) => inn.length && inn.every((x) => x[k] != null);
 
@@ -27,6 +27,16 @@ export const MATCH_MARKETS = {
   max_conceded: { label: "Most runs conceded by a bowler", get: (s, m) => (s.M.pv[m] && !s.M.mc[m] ? null : s.M.mc[m]) },
   max_wickets: { label: "Most wickets by a bowler", get: (s, m) => (s.M.pv[m] && !s.M.mw[m] ? null : s.M.mw[m]) },
   top_score: { label: "Top batter's score", get: (s, m) => s.M.ts[m] },
+  max_balls: { label: "Most balls faced in an innings", get: (s, m) => (known(s.M.inn[m], IMB) ? Math.max(...s.M.inn[m].map((i) => i[IMB])) : null) },
+  match_overs: { label: "Total overs of the match", get: (s, m) => {
+    const inns = s.M.inn[m];
+    if (!inns.length || inns.some((i) => i[IB] == null)) return null;
+    return Math.floor(sum(inns, IB) / (FORMATS[s.M.f[m]] === "Hundred" ? 5 : 6));
+  } },
+  match_maidens: { label: "Maidens", get: (s, m) => (known(s.M.inn[m], IMD) ? sum(s.M.inn[m], IMD) : null) },
+  max_pship: { label: "Highest partnership", get: (s, m) => (known(s.M.inn[m], IMP) ? Math.max(...s.M.inn[m].map((i) => i[IMP])) : null) },
+  match_bowl_100s: { label: "Bowlers conceding 100", get: (s, m) => (known(s.M.inn[m], IB100) ? sum(s.M.inn[m], IB100) : null) },
+  match_bat_50balls: { label: "Players facing 50+ balls", get: (s, m) => (known(s.M.inn[m], IB50) ? sum(s.M.inn[m], IB50) : null) },
 };
 
 // Team-specific markets: the innings of the team batting first only.
@@ -306,6 +316,22 @@ export function teamTotalReport(store, ms, team, key, line = null, inn = 0) {
   const sum_ = summarize(values, line);
   const lines = key === "team_total_runs" ? ladderAround(sum_.median, 10) : suggestLines(values, 1, 5);
   return { key, label: TEAM_TOTAL_MARKETS[key].label, n: values.length, summary: sum_, ladder: lines.map((l) => summarize(values, l)), values };
+}
+
+/** `fow1` for one side: its score when the first wicket fell in its own first innings. An innings that ended without a wicket counts its final total (the rule the tip settler uses). The falls are from `matches.json`'s `fow` column, the same as the history charts. */
+export function teamFowReport(store, ms, team, line = null) {
+  const values = [];
+  for (const m of ms) {
+    const inns = store.M.inn[m] || [];
+    const k = inns.findIndex((i) => i[IT] === team);
+    if (k < 0) continue;
+    const fow = store.M.fow?.[m]?.[k];
+    if (Array.isArray(fow) && fow.length) values.push(fow[0]);
+    else if ((inns[k][IW] || 0) === 0) values.push(inns[k][IR]); // no wicket lost: the innings total is the fall of the 1st wicket
+    // `fow` missing while wickets fell means the card has no fall data: leave the match out rather than invent a zero
+  }
+  const sum_ = summarize(values, line);
+  return { key: "fow1", label: "1st wkt runs", n: values.length, summary: sum_, ladder: suggestLines(values, 1, 5).map((l) => summarize(values, l)), values };
 }
 
 /**

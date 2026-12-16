@@ -263,3 +263,136 @@ def test_longest_offered_session_does_not_become_full_innings():
     assert [(row["key"], row["bat_first"], row["line"], row["over"], row["under"]) for row in lines] == [
         (f"overs_{n}", True, 170.5, 2.0, None) for n in (10, 25, 30)
     ]
+
+
+# The 48 market names the ReddyBook Test page published for South Africa v England on 2026-12-17, captured off the page as text
+# (its guest API refused the payload, so these are the page's own strings, double spaces and all). The platform words some markets differently
+# from the exchange feedg was written against: "50s" for fifties, "Duck Out", "Total Runs of the Match", "Most Wkts by a Bowler in an Inn".
+REDDYBOOK_TEST_MARKETS = [
+    "10 Over Runs SA Adv",
+    "5 Over Runs ENG Adv",
+    "10 Over Runs ENG Adv",
+    "5 Over Runs SA Adv",
+    "1st Day 1st Session Run  (SA vs ENG) Adv",
+    "1st Day 2nd Session Run  (SA vs ENG) Adv",
+    "1st Day Total Run  (SA vs ENG) Adv",
+    "Match 1st Over Run Adv",
+    "Fall of 1st wkt Runs SA Adv",
+    "Fall of 1st wkt Runs ENG Adv",
+    "A Markram Match Runs Adv",
+    "E Gay Match Runs Adv",
+    "E Gay 1st Inn Runs Adv",
+    "B Duckett Match Runs Adv",
+    "B Duckett 1st Inn Runs Adv",
+    "M Ackerman Match Runs Adv",
+    "M Ackerman 1st Inn Runs Adv",
+    "A Markram 1st Inn Runs Adv",
+    "E Gay Match Boundaries Adv",
+    "E Gay 1st Inn Boundaries Adv",
+    "B Duckett Match Boundaries Adv",
+    "M Ackerman Match Boundaries Adv",
+    "M Ackerman 1st Inn Boundaries Adv",
+    "A Markram Match Boundaries Adv",
+    "A Markram 1st Inn Boundaries  Adv",
+    "B Duckett 1st Inn Boundaries Adv",
+    "1st wkt Pship Boundaries  SA Adv",
+    "1st wkt Pship Boundaries  ENG Adv",
+    "Total Player Facing 50 Plus Balls  (SA vs ENG) Adv",
+    "Most Wkts by a Bowler in an Inn (SA vs ENG) Adv",
+    "Total Bowlers Giving 100 Runs in an Inn (SA vs ENG) Adv",
+    "Total Runs of the Match (SA vs ENG) Adv",
+    "Total Overs of the Match (SA vs ENG) Adv",
+    "Highest Pship Runs in the Match (SA vs ENG) Adv",
+    "Highest Scoring Over Runs in Match  (SA vs ENG) Adv",
+    "Top Batsman Runs in Match (SA vs ENG) Adv",
+    "Most Balls Faced by a Batsman in an Inn (SA vs ENG) Adv",
+    "Most Runs given by a Bowler in an Inn (SA vs ENG) Adv",
+    "Total Match Wicketkeeper's Dismissals (SA vs ENG) Adv",
+    "Total Match Double Digit Scores (SA vs ENG) Adv",
+    "Total Match Single Digit Scores (SA vs ENG) Adv",
+    "Total Match Duck Out (SA vs ENG) Adv",
+    "Total Match Maidens  (SA vs ENG) Adv",
+    "Total Match Wkts (SA vs ENG) Adv",
+    "Total Match 100s (SA vs ENG) Adv",
+    "Total Match 50s  (SA vs ENG) Adv",
+    "Total Match Extras (SA vs ENG) Adv",
+    "Total Match Fours (SA vs ENG) Adv",
+]
+
+
+def test_reddybook_wording_reads_as_the_match_market_it_names():
+    ev = {"id": "36394674", "home": "South Africa", "away": "England",
+          "common": {"match": "South Africa vs England", "start_utc": STAMP, "fmt": "MULTI"}}
+    cat = [{"name": n, "market_id": str(i), "fancy_type": "RUN"} for i, n in enumerate(REDDYBOOK_TEST_MARKETS)]
+    quote = {"status": "1", "active_rate": "1", "back_price": "500", "back_rate": "100", "lay_price": "500", "lay_rate": "100"}
+    rows, fx, left = feedg.parse_event(cat, {c["market_id"]: dict(quote) for c in cat}, ev)
+    assert len(rows) == 32 and {r["market_type"] for r in rows} == {"batter_runs", "batter_boundaries"}  # 16 player markets, over and under
+    assert {f["key"] for f in fx} == {
+        "match_runs", "match_fours", "match_wickets", "match_extras", "match_50s", "match_ducks", "max_wickets",
+        "highest_over", "top_score", "first_over", "day_1_runs", "day_1_s1_runs", "day_1_s2_runs", "overs_5", "overs_10",
+        "match_100s", "match_double_digits", "match_single_digits", "max_conceded", "max_balls", "match_overs", "match_maidens",
+        "max_pship", "match_bowl_100s", "match_bat_50balls", "fow1"}
+    # the four the book words its own way read as the same whole-match markets, one two-way line at 499.5
+    by = {f["key"]: (f["scope"], f["team"], f["line"], f["over"], f["under"]) for f in fx if f["scope"] == "match"}
+    assert by["match_runs"] == ("match", None, 499.5, 2.0, 2.0) and by["match_50s"] == ("match", None, 499.5, 2.0, 2.0)
+    assert by["match_ducks"] == ("match", None, 499.5, 2.0, 2.0) and by["max_wickets"] == ("match", None, 499.5, 2.0, 2.0)
+    # nothing else was swept in: only the two families this pass leaves out (1st-wkt partnership boundaries, keeper dismissals) still drop
+    assert set(left) == {"1st wkt Pship Boundaries SA Adv", "1st wkt Pship Boundaries ENG Adv", "Total Match Wicketkeeper's Dismissals (SA vs ENG) Adv"}
+
+
+# Each market the white-label books name in their own words, and the key it is worth. One test per name so a key that stops being read says which one.
+REDDYBOOK_NAMED = [
+    ("Total Runs of the Match (SA vs ENG) Adv", "match_runs", None),
+    ("Total Match 50s  (SA vs ENG) Adv", "match_50s", None),
+    ("Total Match 100s (SA vs ENG) Adv", "match_100s", None),
+    ("Total Match Duck Out (SA vs ENG) Adv", "match_ducks", None),
+    ("Total Match Double Digit Scores (SA vs ENG) Adv", "match_double_digits", None),
+    ("Total Match Single Digit Scores (SA vs ENG) Adv", "match_single_digits", None),
+    ("Total Match Maidens  (SA vs ENG) Adv", "match_maidens", None),
+    ("Total Overs of the Match (SA vs ENG) Adv", "match_overs", None),
+    ("Total Bowlers Giving 100 Runs in an Inn (SA vs ENG) Adv", "match_bowl_100s", None),
+    ("Total Player Facing 50 Plus Balls  (SA vs ENG) Adv", "match_bat_50balls", None),
+    ("Most Wkts by a Bowler in an Inn (SA vs ENG) Adv", "max_wickets", None),
+    ("Most Runs given by a Bowler in an Inn (SA vs ENG) Adv", "max_conceded", None),
+    ("Most Balls Faced by a Batsman in an Inn (SA vs ENG) Adv", "max_balls", None),
+    ("Highest Pship Runs in the Match (SA vs ENG) Adv", "max_pship", None),
+    ("Fall of 1st wkt Runs SA Adv", "fow1", "South Africa"),
+    ("Fall of 1st wkt Runs ENG Adv", "fow1", "England"),
+]
+
+
+@pytest.mark.parametrize("name,key,team", REDDYBOOK_NAMED)
+def test_a_market_the_books_name_in_their_own_words_reads_as_its_key(name, key, team):
+    ev = {"id": "1", "home": "South Africa", "away": "England",
+          "common": {"match": "South Africa vs England", "start_utc": STAMP, "fmt": "MULTI"}}
+    cat = [{"name": name, "market_id": "m", "fancy_type": "RUN"}]
+    quote = {"status": "1", "active_rate": "1", "back_price": "100", "back_rate": "100", "lay_price": "100", "lay_rate": "100"}
+    rows, fx, left = feedg.parse_event(cat, {"m": dict(quote)}, ev)
+    assert rows == [] and not left
+    assert [(f["key"], f["scope"], f["team"], f["line"], f["over"], f["under"]) for f in fx] == [(key, "team" if team else "match", team, 99.5, 2.0, 2.0)]
+
+
+def test_a_player_market_the_books_scope_in_its_name_carries_that_innings():
+    ev = {"id": "1", "home": "South Africa", "away": "England",
+          "common": {"match": "South Africa vs England", "start_utc": STAMP, "fmt": "MULTI"}}
+    names = ["A Markram Match Runs Adv", "A Markram 1st Inn Runs Adv", "B Duckett Match Boundaries Adv", "B Duckett 1st Inn Boundaries Adv"]
+    cat = [{"name": n, "market_id": str(i), "fancy_type": "RUN"} for i, n in enumerate(names)]
+    quote = {"status": "1", "active_rate": "1", "back_price": "30", "back_rate": "100"}
+    rows, fx, left = feedg.parse_event(cat, {c["market_id"]: dict(quote) for c in cat}, ev)
+    assert fx == [] and not left
+    assert [(r["player"], r["market_type"], r["inn"], r["side"], r["line"], r["back"]) for r in rows] == [
+        ("A Markram", "batter_runs", None, "over", 29.5, 2.0),
+        ("A Markram", "batter_runs", 1, "over", 29.5, 2.0),
+        ("B Duckett", "batter_boundaries", None, "over", 29.5, 2.0),
+        ("B Duckett", "batter_boundaries", 1, "over", 29.5, 2.0),
+    ]
+
+
+def test_the_two_markets_this_pass_leaves_out_stay_out():
+    ev = {"id": "1", "home": "South Africa", "away": "England",
+          "common": {"match": "South Africa vs England", "start_utc": STAMP, "fmt": "MULTI"}}
+    names = ["1st wkt Pship Boundaries  SA Adv", "Total Match Wicketkeeper's Dismissals (SA vs ENG) Adv"]
+    cat = [{"name": n, "market_id": str(i), "fancy_type": "RUN"} for i, n in enumerate(names)]
+    quote = {"status": "1", "active_rate": "1", "back_price": "30", "back_rate": "100"}
+    rows, fx, left = feedg.parse_event(cat, {c["market_id"]: dict(quote) for c in cat}, ev)
+    assert rows == [] and fx == [] and len(left) == 2

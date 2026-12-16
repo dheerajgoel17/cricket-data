@@ -88,6 +88,26 @@ def test_market_bands_and_validity():
     assert m2["q"] == 0  # one ball short: void
 
 
+def test_card_market_aggregates_maidens_balls_hundreds_and_highest_stand():
+    """The book markets the card carries: maidens from completed overs (byes are not the bowler's), most balls, 50-ball batters, 100-run bowlers and the highest stand (unbroken counts)."""
+    overs = []
+    for o in range(10):
+        overs.append({"over": o, "deliveries": [D("A1", "A2", "B1", 6 if o < 3 else 0) for _ in range(6)]})
+    inn = {"team": "X", "overs": overs}
+    m = parse_match("card-aggs", doc("2024-01-01", ("X", "Y"), [inn, {"team": "Y", "overs": []}]))
+    i0 = m["innings"][0]
+    assert (i0["runs"], i0["wkts"]) == (108, 0)
+    assert (i0["mb"], i0["b50"], i0["b100"], i0["md"], i0["mp"]) == (60, 1, 1, 7, 108)
+    # a wicket splits the stand: 10 then 98, so the highest is 98 (and the unbroken stand still counts)
+    wk = D("A1", "A2", "B1", 0, wickets=[{"player_out": "A1", "kind": "bowled"}])
+    overs2 = [{"over": 0, "deliveries": [D("A1", "A2", "B1", 1) for _ in range(5)] + [wk]},
+              {"over": 1, "deliveries": [D("A3", "A2", "B1", 1) for _ in range(6)]},
+              {"over": 2, "deliveries": [D("A3", "A2", "B1", 0) for _ in range(6)]}]
+    m2 = parse_match("card-agg-w", doc("2024-01-01", ("X", "Y"), [{"team": "X", "overs": overs2}, {"team": "Y", "overs": []}]))
+    i1 = m2["innings"][0]
+    assert i1["mp"] == i1["runs"] - 5 and i1["fow"] == [5]
+
+
 def test_void_rules_odi_hundred_and_test():
     full = lambda n: {"balls": n}  # noqa: E731
     odi = {"fmt": 1, "overs": 50, "bpo": 6, "innings": [full(240), full(239)], "res": 0, "days": 1}

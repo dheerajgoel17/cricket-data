@@ -2,7 +2,7 @@
 // the pre-match edges worth announcing (site/scripts/fancy-alerts.mjs). Every number is the history of the two sides over a line the books list, through `sideEdge` (stats.js).
 import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb, sameFixture } from "./lines.js";
 import { liveRows, parseLiveOu, liveMarketSide } from "./inplay-lines.js";
-import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
+import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, teamFowReport, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
 import { shrunkProb, sideEdge } from "./stats.js";
 import { FORMATS, isMultiDay } from "./util.js";
 import { teamKey } from "./live.js";
@@ -14,13 +14,18 @@ const DAY_KEYS = [1, 2, 3, 4, 5].flatMap((n) => [[`day_${n}_runs`, `Day ${n} run
 /** [market key, short label] of the whole-match and team-total markets the Match Fancy tab shows, in its order (a key a book prices that is not here is not scored). */
 export const MATCH_KEYS = [["match_runs", "Total runs"], ["first_innings_runs", "1st innings"], ...DAY_KEYS, ["first_over", "1st over"], ["overs_5", "5 overs"], ["overs_6", "6 overs"], ["overs_10", "10 overs"], ["overs_15", "15 overs"],
   ["match_sixes", "Sixes"], ["match_fours", "Fours"], ["match_boundaries", "Boundaries"], ["match_wickets", "Wickets"], ["match_50s", "50s"], ["match_30s", "30s"],
-  ["match_extras", "Extras"], ["match_runouts", "Run outs"], ["match_ducks", "Ducks"], ["highest_over", "Highest runs in an over"], ["max_wickets", "Most wickets"], ["top_score", "Top score"], ["top_batter", "Top batter"]];
+  ["match_extras", "Extras"], ["match_runouts", "Run outs"], ["match_ducks", "Ducks"], ["match_100s", "100s"],
+  ["match_double_digits", "Double-digit scores"], ["match_single_digits", "Single-digit scores"],
+  ["highest_over", "Highest runs in an over"], ["max_wickets", "Most wickets"], ["max_conceded", "Most runs conceded"], ["max_balls", "Most balls faced"],
+  ["match_overs", "Total overs"], ["match_maidens", "Maidens"], ["max_pship", "Highest partnership"], ["match_bowl_100s", "Bowlers conceding 100"],
+  ["match_bat_50balls", "Players facing 50+ balls"], ["top_score", "Top score"], ["top_batter", "Top batter"]];
 const BF_KEYS = new Set(["team_total_runs", "overs_1", "overs_5", "overs_6", "overs_10", "overs_15", "team_total_sixes", "team_total_fours"]);
 /** Each side line a book can tag "void if the side bowls first" has a market of its own beside the plain one (`<key>_bf`, shown with the BAT_FIRST_TAG). */
 const withBf = (list) => list.flatMap(([k, lab]) => (BF_KEYS.has(k) ? [[k, lab], [`${k}_bf`, lab]] : [[k, lab]]));
 export const TEAM_KEYS = withBf([["team_total_runs", "Runs"], ["overs_1", "1st over"], ["overs_5", "5 overs"], ["overs_6", "6 overs"], ["overs_10", "10 overs"], ["overs_15", "15 overs"],
   ["team_total_sixes", "Sixes"], ["team_total_fours", "Fours"], ["team_total_boundaries", "Boundaries"], ["team_total_wickets", "Wickets lost"],
-  ["team_total_extras", "Extras"], ["team_total_runouts", "Run outs"], ["team_total_ducks", "Ducks"], ["team_total_highest_over", "Highest runs in an over"], ["top_batter", "Top batter"]]);
+  ["team_total_extras", "Extras"], ["team_total_runouts", "Run outs"], ["team_total_ducks", "Ducks"], ["team_total_highest_over", "Highest runs in an over"], ["top_batter", "Top batter"],
+  ["fow1", "1st wkt runs"]]);
 /** Add the explicit sessions a book prices for these sides, without inventing generic innings totals. */
 export function teamFancyKeys(doc, fixture) {
   const known = new Set(TEAM_KEYS.map(([key]) => key));
@@ -54,6 +59,7 @@ export function scoreMarket(store, ms, scope, k, line, inn = 0) {
   const n = oversN(k), b = baseKey(k);
   if (inningsRunsMarket(k)) return inningsRunsReport(store, ms, scope, k, line, inn);
   if (n && scope >= 0) return teamOversReport(store, ms, scope, n, line, inn);
+  if (b === "fow1" && scope >= 0) return teamFowReport(store, ms, scope, line);
   return scope < 0 ? marketReport(store, ms, b, line) : teamTotalReport(store, ms, scope, b, line, inn);
 }
 /** True when every book line of a team's match total is one that voids if that side bowls first: then only the matches where it batted first count. */

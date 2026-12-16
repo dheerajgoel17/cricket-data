@@ -73,7 +73,7 @@ export function clearedHits(matches, booksDoc, { minOdds = HIGH_ODDS } = {}) {
   return out.sort((a, b) => b.over - a.over || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 }
 
-const OU_STAT = { batter_runs: "runs", batter_sixes: "sixes", batter_fours: "fours", bowler_wickets: "wickets" };
+const OU_STAT = { batter_runs: "runs", batter_sixes: "sixes", batter_fours: "fours", batter_boundaries: "boundaries", bowler_wickets: "wickets" };
 
 /** The share card for a model-edge alert: his id is found in the book file by name, line and stat (the alert carries a name only). `{}` when he is not found: the alert goes out as text. */
 function propImage(a, booksDoc) {

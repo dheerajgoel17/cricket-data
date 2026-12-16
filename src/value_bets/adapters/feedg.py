@@ -6,8 +6,8 @@ call for all the session markets, ``FEEDG_SPACING_SECS`` apart, one attempt each
 
 A session market quotes Yes at a line with a rate and No at a line with a rate, exactly as Feed F reads them (``feedf.session``): Yes (back) at rate R pays R per 100 staked
 (decimal 1 + R / 100), No (lay) at rate R needs R staked to win 100 (decimal 1 + 100 / R); Yes at Ly is "over Ly - 0.5" and No at Ln is "under Ln - 0.5", two lines usually a gap
-apart and so one-sided unless Ly == Ln. Player "<name> Runs Adv" gives two player rows; match totals ("Total Match Fours (A vs B) Adv": fours, sixes, boundaries, wickets, fifties,
-30s, extras), the top score, the highest over and most wickets by a bowler are ``fancy`` lines, and so are a side's full-innings runs, its first-N-overs session ("6 / 10 / 15 Over
+apart and so one-sided unless Ly == Ln. Player "<name> Runs Adv" gives two player rows; match totals ("Total Match Fours (A vs B) Adv": fours, sixes, boundaries, wickets, fifties/50s,
+30s, extras, duck-outs, and "Total Runs of the Match"), the top score, the highest over and most wickets by a bowler are ``fancy`` lines, and so are a side's full-innings runs, its first-N-overs session ("6 / 10 / 15 Over
 Runs"), "Match 1st Over Run Adv" and "1st Inn Total Match Fours / Sixes <side>" (``bat_first``: a side run line — first N overs, full innings, or 1st-inn fours/sixes — voids if that side does not bat first). Left
 out: odd/even, meter, khado, per-batter boundaries, bowler and counting markets. The book's own rules are not read yet: the lines carry the rule tags Feed F's fancy markets carry
 (an assumption: same family of exchange), and fancy markets close before the start.
@@ -36,14 +36,28 @@ SOURCE = "feedg_f"
 CRICKET = 4
 HUB_CHUNK = 80
 
-MATCH_TOTAL = re.compile(r"^Total Match (?P<what>Fours|Sixes|Boundaries|Wkts|Fifties|30s|Extras) \(.+ vs .+\) Adv$")
-MATCH_KEY = {"Fours": "match_fours", "Sixes": "match_sixes", "Boundaries": "match_boundaries", "Wkts": "match_wickets", "Fifties": "match_50s", "30s": "match_30s", "Extras": "match_extras"}
-MATCH_OTHER = {"Top Batsman Runs in Match": "top_score", "Highest Scoring Over Runs in Match": "highest_over", "Most Wickets By a Bowlers": "max_wickets"}
+MATCH_TOTAL = re.compile(r"^Total Match (?P<what>Fours|Sixes|Boundaries|Wkts|Fifties|50s|30s|Extras|Duck Out|100s|Double Digit Scores|Single Digit Scores) \(.+ vs .+\) Adv$")
+MATCH_KEY = {"Fours": "match_fours", "Sixes": "match_sixes", "Boundaries": "match_boundaries", "Wkts": "match_wickets", "Fifties": "match_50s", "50s": "match_50s", "30s": "match_30s",
+             "Extras": "match_extras", "Duck Out": "match_ducks", "100s": "match_100s",
+             "Double Digit Scores": "match_double_digits", "Single Digit Scores": "match_single_digits"}
+# Whole-match markets named in the book's own words (the " (A vs B) Adv" suffix stripped): the same platform words some of them differently,
+# so each spelling it is known to publish is a key here. "Total Runs of the Match" and "Most Wkts by a Bowler in an Inn" are ReddyBook's.
+MATCH_OTHER = {"Top Batsman Runs in Match": "top_score", "Highest Scoring Over Runs in Match": "highest_over", "Most Wickets By a Bowlers": "max_wickets",
+               "Total Runs of the Match": "match_runs", "Most Wkts by a Bowler in an Inn": "max_wickets",
+               "Most Runs given by a Bowler in an Inn": "max_conceded", "Most Balls Faced by a Batsman in an Inn": "max_balls",
+               "Total Overs of the Match": "match_overs", "Total Match Maidens": "match_maidens", "Highest Pship Runs in the Match": "max_pship",
+               "Total Bowlers Giving 100 Runs in an Inn": "match_bowl_100s", "Total Player Facing 50 Plus Balls": "match_bat_50balls"}
+MATCH_OTHER_SUFFIX = re.compile(r"(?: \(.+ vs .+\))? Adv$")
 TEAM_OVERS = re.compile(r"^(?P<n>\d+) Over Runs (?P<abbr>.+?) Adv$")
 FIRST_OVER = re.compile(r"^Match 1st Over Run Adv$")
 TEAM_FIRST = re.compile(r"^1st Inn Total Match (?P<what>Fours|Sixes) (?P<abbr>.+?) \(.+ vs .+\) Adv$")
 TEAM_FIRST_KEY = {"Fours": "team_total_fours", "Sixes": "team_total_sixes"}
+FALL_WKT = re.compile(r"^Fall of (?P<n>\d+)(?:st|nd|rd|th) wkt Runs (?P<abbr>.+?) Adv$")
 PLAYER_RUNS = re.compile(r"^(?P<p>[A-Z][A-Za-z.' -]*?) Runs Adv$")
+# The white-label books scope a player's market in its name: "<name> Match Runs" is both innings, "<name> 1st Inn Runs" his own first.
+PLAYER_SCOPED_RUNS = re.compile(r"^(?P<p>[A-Z][A-Za-z.' -]*?) (?P<inn>Match|1st Inn|2nd Inn) Runs Adv$")
+PLAYER_SCOPED_BOUNDS = re.compile(r"^(?P<p>[A-Z][A-Za-z.' -]*?) (?P<inn>Match|1st Inn|2nd Inn) Boundaries Adv$")
+INN_OF = {"Match": 0, "1st Inn": 1, "2nd Inn": 2}
 NOT_A_PLAYER = re.compile(r"\b(over|overs|wkt|pship|match|fall|total|top|highest|most|inn)\b", re.I)
 
 
@@ -234,13 +248,17 @@ def parse_event(catalogue: list[dict], odds: dict[str, dict[str, str]], ev: dict
         rules, extra = "fancy_total", {}
         if (mm := MATCH_TOTAL.match(name)):
             key = MATCH_KEY[mm["what"]]
-        elif (base := re.sub(r" \(.+ vs .+\) Adv$", "", name)) in MATCH_OTHER:
+        elif (base := MATCH_OTHER_SUFFIX.sub("", name)) in MATCH_OTHER:
             key = MATCH_OTHER[base]
         elif (mm := TEAM_OVERS.fullmatch(name)):
             hit = [t for t in teams if abbreviates(mm["abbr"], t)]
             n = int(mm["n"])
             if len(hit) == 1 and 1 <= n <= 999:
                 key, team, rules, extra = f"overs_{n}", hit[0], "fancy_side", {"bat_first": True}
+        elif (mm := FALL_WKT.fullmatch(name)) and int(mm["n"]) == 1:
+            hit = [t for t in teams if abbreviates(mm["abbr"], t)]
+            if len(hit) == 1:
+                key, team, rules = "fow1", hit[0], "fancy_side"
         elif FIRST_OVER.match(name):
             key = "first_over"
         elif (dkey := day_runs_key(name)):  # a Test's day or session total, both innings (before the player-run rule reads "First Day" as a name)
@@ -249,6 +267,20 @@ def parse_event(catalogue: list[dict], odds: dict[str, dict[str, str]], ev: dict
             hit = [t for t in teams if abbreviates(mm["abbr"], t)]
             if len(hit) == 1:
                 key, team, rules, extra = TEAM_FIRST_KEY[mm["what"]], hit[0], "fancy_side", {"bat_first": True}
+        elif (mm := PLAYER_SCOPED_RUNS.match(name)) and not NOT_A_PLAYER.search(mm["p"]):
+            player, inn = mm["p"].strip(), INN_OF[mm["inn"]] or None
+            for side, v in (("over", ov), ("under", un)):
+                if v:
+                    rows.append(row(**common, market_type="batter_runs", market_raw=name, group_key=f"{gk}:{v[0]}", selection=f"{player} {side} {v[0]}", player=player,
+                                    line=v[0], side=side, back=v[1], inn=inn))
+            continue
+        elif (mm := PLAYER_SCOPED_BOUNDS.match(name)) and not NOT_A_PLAYER.search(mm["p"]):
+            player, inn = mm["p"].strip(), INN_OF[mm["inn"]] or None
+            for side, v in (("over", ov), ("under", un)):
+                if v:
+                    rows.append(row(**common, market_type="batter_boundaries", market_raw=name, group_key=f"{gk}:{v[0]}", selection=f"{player} {side} {v[0]}",
+                                    player=player, line=v[0], side=side, back=v[1], inn=inn))
+            continue
         elif (mm := PLAYER_RUNS.match(name)) and not NOT_A_PLAYER.search(mm["p"]):
             player = mm["p"].strip()
             for side, v in (("over", ov), ("under", un)):

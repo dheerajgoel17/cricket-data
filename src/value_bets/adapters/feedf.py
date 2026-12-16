@@ -14,7 +14,7 @@ Rules the book states and the lines carry (``rules``): premium markets void unle
 only the side batting first (``bat_first``) and voids if that side bowls first, or if even one ball is lost to weather or the match is abandoned; fancy player lines stand once the outcome is decided;
 fancy match totals are not voided by lost balls. Fancy and player-performance markets close an hour before the scheduled start. Player-performance markets are
 fantasy points (1 per run, 20 per wicket, 10 per catch, 25 per stumping; the premium one does not state its scoring): they come back as ``player_points`` rows,
-published as the site's ``points`` stat (runs + 20 x wickets + 10 x catches + 25 x stumpings, counted from the ball by ball data; no model prices it). Meter, khado and lucky-number markets and multi-day matches (their markets are per innings) are left out.
+published as the site's ``points`` stat (runs + 20 x wickets + 10 x catches + 25 x stumpings, counted from the ball by ball data; no model prices it). Meter, khado and lucky-number markets are left out. A multi-day match is read with the innings the market names (premium's "1st innings - ..." lines, the fancy "1st Inn" player lines and the day/session totals); an unscoped player line is its 1st innings, as for the other books.
 """
 from __future__ import annotations
 
@@ -48,10 +48,15 @@ OU = re.compile(r"^(over|under) (\d+(?:\.\d+)?)$")
 
 FANCY_MATCH = {"Total Match Fours Adv": "match_fours", "Total Match Sixes Adv": "match_sixes", "Total Match Boundaries Adv": "match_boundaries",
                "Total Match Wkts Adv": "match_wickets", "Total Match Fifties Adv": "match_50s", "Total Match 30s Adv": "match_30s",
+               "Total Match Extras Adv": "match_extras", "Total Match Duckout Adv": "match_ducks",
+               "Top Scoring Over In Match Adv": "highest_over", "Top Batsman Run In Match Adv": "top_score",
                "Match 1st Over Run Adv": "first_over"}
 FANCY_PLAYER = re.compile(r"^(?P<p>[A-Za-z][A-Za-z.' -]*?)\s+Run Adv$")
 NOT_A_PLAYER = re.compile(r"\b(over|wkt|pship|match|fall|total|top|boundaries)\b", re.I)
 FANCY_TEAM_RUNS = re.compile(r"^(?P<n>\d+) Over Run (?P<abbr>[A-Z]{2,4})\s+Adv$")
+FANCY_FALL1 = re.compile(r"^Fall Of 1st Wkt (?P<abbr>[A-Z]{2,4})\s+Adv$", re.I)
+FANCY_PLAYER_INN = re.compile(r"^(?P<p>[A-Za-z][A-Za-z.' -]*?)\s+(?P<inn>1st|2nd)\s+Inn\s+(?P<what>Run|Boundaries)\s+Adv$", re.I)
+FANCY_PLAYER_INN_KEY = {"Run": "batter_runs", "Boundaries": "batter_boundaries"}
 
 
 RULES = {"premium": "void_below_80pct", "fancy_side": "void_any_ball", "fancy_player": "stands_once_decided", "fancy_total": "not_voided_by_lost_balls"}
@@ -250,6 +255,7 @@ def parse_premium(markets: list[dict], ev: dict, fetched_at: str) -> tuple[list[
     """(player rows, fancy lines, a count of the market names left out) of one event's sportsbook markets. ``ev`` has the event's names and times."""
     rows, fancy, left = [], [], Counter()
     common = {**ev["common"], "source": PREMIUM}
+    multi = multi_day(ev["common"].get("competition"))
     for m in markets:
         name = m.get("marketName") or ""
         if not _open(m):
@@ -298,7 +304,8 @@ def parse_premium(markets: list[dict], ev: dict, fetched_at: str) -> tuple[list[
                 left[name] += 1
                 continue
             key, team = (MATCH_TOTAL[name], None) if name in MATCH_TOTAL else (TEAM_KEY[mm["what"]], mm["team"])
-            fancy.append(_fancy(ev, key, team, p[0], p[1]["over"], p[1]["under"], "premium", PREMIUM))
+            # "1st innings - <team> total fours/sixes" is that side's first innings on a multi-day match; the key means the whole match otherwise.
+            fancy.append(_fancy(ev, key, team, p[0], p[1]["over"], p[1]["under"], "premium", PREMIUM, **({"inn": 1} if multi and name not in MATCH_TOTAL else {})))
         else:
             left[name] += 1
     return rows, fancy, left
@@ -352,6 +359,17 @@ def parse_fancy(data: list[dict], ev: dict, fetched_at: str) -> tuple[list[dict]
                     continue
             elif (dkey := day_runs_key(clean)):  # a Test's day or session total, both innings; not a player called "Day 1"
                 key, team, rules = dkey, None, "fancy_total"
+            elif (mm := FANCY_FALL1.fullmatch(clean)):
+                hit = [t for t in (ev["home"], ev["away"]) if abbreviates(mm["abbr"], t)]
+                if len(hit) == 1:
+                    key, team, rules = "fow1", hit[0], "fancy_total"
+            elif (mm := FANCY_PLAYER_INN.fullmatch(clean)) and not NOT_A_PLAYER.search(mm["p"]):
+                player = mm["p"].strip()
+                for side, v in (("over", ov), ("under", un)):
+                    if v:
+                        rows.append(row(**common, market_type=FANCY_PLAYER_INN_KEY[mm["what"]], market_raw=name, group_key=f"{gk}:{v[0]}",
+                                        selection=f"{player} {side} {v[0]}", player=player, line=v[0], side=side, back=v[1], inn=int(mm["inn"][0])))
+                continue
             elif (mm := FANCY_PLAYER.match(clean)) and not NOT_A_PLAYER.search(mm["p"]):
                 player = mm["p"].strip()
                 for side, v in (("over", ov), ("under", un)):
@@ -437,9 +455,6 @@ def _fetch(fetched_at: str, *, schedule: list[dict] | None = None):
         if time.monotonic() > deadline:
             info["stopped"] = "time budget"
             break
-        if not live and multi_day(ev["common"]["competition"]):
-            info["left_out"]["multi-day match"] += 1
-            continue
         try:
             j = pace.get(f"{s['API']}/exchange/v1/dashboard/getFancyEventDetails?eventId={ev['id']}")
             if live:
