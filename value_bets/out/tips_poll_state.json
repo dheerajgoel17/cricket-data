@@ -1,4 +1,23 @@
 {
+  "held": [
+    {
+      "entry": false,
+      "first_held_at": "2026-12-16T11:01:16.232659+00:00",
+      "id": "tg:match_adda_plays:229",
+      "kwargs": {
+        "parent_id": "tg:match_adda_plays:227",
+        "posted_at": "2026-12-16T10:59:28+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-16T11:01:16.232659+00:00",
+      "public": false,
+      "sealed": "lcbHV9vVTS03ih6GPrTNuVz5RIUJlcZ2VNtQor93mvsITDEUFlpB6tGA4m+BTSkHObyD9zLP6DY4fN4YwBn22Pf1FBK+MfWnVaGgPZgb5hKdG4Q6IjwzocHaMX1nVlh+Z4OCplqBqgpDCogXgRJYukqynDgJyCvsGG67y4/gNAKGUoTNxP0Z72X6++Nv8eIIn499ikVbUg==",
+      "tipster_key": "match_adda_plays",
+      "tries": 1,
+      "why": "rules read exit, the models read chatter"
+    }
+  ],
   "sheet": {
     "edgegod": [
       "sheet:edgegod:20261101:0dc1409152af",
@@ -182,7 +201,7 @@
     "-1004459104170": 674,
     "Rockingbets0105": 2832,
     "ValueBets_28": 4182,
-    "match_adda_plays": 227
+    "match_adda_plays": 229
   },
   "x": {
     "CricketRahul7": 2133150714373562718,
