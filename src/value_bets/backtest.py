@@ -6,6 +6,7 @@ Usage: python -m value_bets.backtest
 """
 import json
 import math
+import os
 import time
 
 import numpy as np
@@ -202,11 +203,14 @@ def run():
             print(f"{stat}/{fmt}: n={len(test)} sel={sel} base={res['models']['baseline_v1_empirical']['logloss']:.4f} "
                   f"form={res['models']['glm_form_only']['logloss']:.4f} sel={res['models']['glm_selected']['logloss']:.4f} "
                   f"[{time.time()-t0:.0f}s]", flush=True)
-    try:
-        report["weather"] = weather_study(H, DFB, DFW, report, live)
-    except Exception as e:  # weather is optional; never lose the main refit
-        report["weather"] = {"error": f"{type(e).__name__}: {e}"}
-        print("weather study failed:", e)
+    if os.environ.get("CV_WEATHER_STUDY", "1") != "0":
+        try:
+            report["weather"] = weather_study(H, DFB, DFW, report, live)
+        except Exception as e:  # weather is optional; never lose the main refit
+            report["weather"] = {"error": f"{type(e).__name__}: {e}"}
+            print("weather study failed:", e)
+    else:
+        report["weather"] = {"skipped": "CV_WEATHER_STUDY=0"}
     pm.save(live, {"trained_through": str(H.last_date.date()), "generated_at_ist": report["generated_at_ist"]})
     out = config.OUT / "backtest_props.json"
     out.write_text(json.dumps(report, indent=1))

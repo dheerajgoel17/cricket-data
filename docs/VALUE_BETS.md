@@ -122,9 +122,8 @@ When hunting a **new odds engine** (not another brand on Feed J / K / E / H / I)
   only if it gains ≥ 0.0003 validation log-loss **and** does not worsen the held-out test. Result: **no weather term was adopted**
   (best: `wx_rain` for T20 fours passed validation, then got worse on test, 0.4819 → 0.4820). Weather is therefore informational
   (why line + rain-risk flag) and is not in the probability. Base has no start times, so day/night and dew-at-night could not be
-  tested. The weekly refit re-runs this study and tops up the cache (`CV_WEATHER_FETCH=1`); a term that starts to help will be adopted
-  automatically. The weekly refit reads the existing weather cache only: fetching a long gap of missing weather took longer
-  than the whole job window (the 45-minute 16 Dec run stopped after printing every stat). Weather remains informational.
+  tested. The weekly refit skips this optional study (`CV_WEATHER_STUDY=0`) and never fetches weather: even on the cached data
+  the study exceeded the 45-minute job window (16 Dec 2026 run stopped after printing every stat). Weather is therefore informational.
 * Geocoding uses the venue's city with country hints from the match history (host country of tours/leagues); hits outside those
   countries, country-level centroids and a few checked mis-hits are left blank rather than guessed. 92 % of 2021+ T20/ODI matches (10,473 of 11,418; 402 of 487 venue spellings located)
   have weather; set `CV_WEATHER=0` to turn the live forecast off.
