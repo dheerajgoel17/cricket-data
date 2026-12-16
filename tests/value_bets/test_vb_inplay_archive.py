@@ -15,6 +15,25 @@ def over_line(line=6.5, over=1.8, under=1.9, **extra):
     return {"book": "b1", "kind": "market", "market": "Northland Runs in Over 2", "line": line, "over": over, "under": under, **extra}
 
 
+def test_rows_requests_gzip_and_decodes_the_snapshot(monkeypatch):
+    import gzip
+    import urllib.request
+    monkeypatch.setenv("SUPABASE_URL", "https://example.invalid")
+    monkeypatch.setenv("SUPABASE_SERVICE_KEY", "sb_secret_test")
+    seen = {}
+    class Resp:
+        headers = {"Content-Encoding": "gzip"}
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return gzip.compress(b'[{"ok":1}]')
+    def fake(req, timeout=30):
+        seen["ae"] = req.get_header("Accept-encoding")
+        return Resp()
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    assert ia._rows("inplay_lines?select=body&id=eq.1") == [{"ok": 1}]
+    assert seen["ae"] == "gzip"
+
+
 def test_markets_are_read_by_name():
     parse = ia.parse_market
     assert parse(over_line())["stat"] == "over_runs" and parse(over_line())["n"] == 2

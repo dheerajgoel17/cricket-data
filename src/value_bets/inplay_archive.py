@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import os
 import re
@@ -411,11 +412,15 @@ def _rows(query: str) -> list[dict] | None:
     base, key = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
     if not base or not key:
         return None
-    headers = {"apikey": key, "accept": "application/json", "user-agent": "cricket-props-hub-inplay/1"}
+    # The snapshot body is about 1.2 MB and was downloaded uncompressed hourly. Supabase honours gzip; decode it when it comes so.
+    headers = {"apikey": key, "accept": "application/json", "accept-encoding": "gzip", "user-agent": "cricket-props-hub-inplay/1"}
     if key.count(".") == 2:  # a legacy service-role JWT also goes in Authorization
         headers["authorization"] = f"Bearer {key}"
     with urllib.request.urlopen(urllib.request.Request(f"{base}/rest/v1/{query}", headers=headers), timeout=30) as r:
-        return json.load(r)
+        raw = r.read()
+        if r.headers.get("Content-Encoding", "").lower() == "gzip":
+            raw = gzip.decompress(raw)
+        return json.loads(raw)
 
 
 def read_snapshot() -> dict | None:
