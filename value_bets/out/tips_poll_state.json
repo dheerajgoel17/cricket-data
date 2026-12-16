@@ -10,12 +10,12 @@
         "source": "telegram",
         "url": ""
       },
-      "last_try_at": "2026-12-16T12:56:50.560750+00:00",
+      "last_try_at": "2026-12-16T13:05:47.016934+00:00",
       "public": false,
       "sealed": "2gBAMoDpsNi6Fy0g+6Auwlu+3QuY/H7cQJo03L1SpF9rlTR+Mn1SWTvxzbksAQmfOZJ5Yf3a4jK8pLSXXvPZVA8b3GxdOmauyRZ8ZmA2y6ulLm61jj3jM7ytSYUYSRDqEPjLIqw8qtinWfPr4t0Qd4Zm2kdLvFXQWmdKLdEzPhiIfajRQpnnl+E5McaKTQktS9AfKuf5hsZ5dAqu51P/GL9ZVKRv+2YUDW4Wa4QQja+BHdEWV/1FNH95d+NYHqAkXWET7pMNX2KJi516ooUB2bYd15RFEwkLrEgequG/gdr4Dl37z4CM+hMLm5mSAnXHtmWTtXgXDRvecuyLdeA2bltgXDHv0Z5zJhtfPNtFEmy4jfdcYUv+teY6kb0S+RrHbljaQIZZak1Zwa35JH7Hhg==",
       "tipster_key": "match_adda_plays",
-      "tries": 1,
-      "why": "rules read exit, the models read entry (one reader)"
+      "tries": 3,
+      "why": "rules read exit, the models read entry"
     }
   ],
   "held_dropped": [
