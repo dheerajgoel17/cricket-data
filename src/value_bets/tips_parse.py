@@ -530,6 +530,19 @@ maidens wides balls dots century fifty
 """.split())
 
 
+# Indian domestic sides, for ``_names_side``: the Boss list leaves them out on purpose (his posts never name them).
+_DOMESTIC_SIDE_WORDS = frozenset("""
+karnataka bengal kerala assam odisha bihar baroda goa haryana jharkhand maharashtra saurashtra vidarbha tripura puducherry
+pondicherry services railways andhra uttar madhya himachal uttarakhand tamil nadu jammu kashmir sikkim manipur mizoram
+meghalaya nagaland arunachal chhattisgarh chandigarh
+""".split())
+
+
+def _names_side(words: str) -> bool:
+    """Does a name before "over/under N" hold a side word (a nation, franchise, city or Indian domestic side)?"""
+    return any(t in _BOSS_SIDE_WORDS or t in _DOMESTIC_SIDE_WORDS for t in re.findall(r"[a-z0-9]+", words.lower()))
+
+
 def _boss_side(words: str) -> bool:
     """Do the words before "over N" name a side (a known side word, no market word)?"""
     tokens = re.findall(r"[a-z0-9]+", words.lower())
@@ -731,7 +744,9 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         name = _clean(prop.group(1))
         if side and name and not _FANCY_NAME.search(name):
             to_score = re.search(r"\s+to\s+score$", name, re.I)
-            if not has_stat and line >= 50 and not (to_score and line < 100 and not _KNOWN_SIDE.search(name[:to_score.start()])):
+            # Under 100 with no side word is a batter's runs ("Warner under 58", "David Warner Under 57.5"): no side's full innings is that low.
+            team_line = line >= 100 or _names_side(name)
+            if not has_stat and line >= 50 and team_line and not (to_score and line < 100 and not _KNOWN_SIDE.search(name[:to_score.start()])):
                 name = re.sub(r"\s+to\s+score$", "", name, flags=re.I)  # "South Africa To Score Over 299.5": the side is South Africa
                 pick = {"kind": "fancy", "side": side, "line": line, "team": name, "market": "team_total_runs", "inn": 0, **stake_bits, **match_bits}
             else:

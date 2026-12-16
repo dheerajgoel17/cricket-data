@@ -314,3 +314,12 @@ test("Boss run-line rewrite reads team lines only, the same cases as the Python 
   }
   for (const text of ["Total runs over 160", "Match total over 320", "First innings over 165", "Kohli over 100"]) assert.equal(tipMarketText(text, "the_boss"), text);
 });
+
+test("a batter's runs line with no stat word is a prop, a side's stays a team total (tips_parse._names_side)", () => {
+  for (const [text, name] of [["Warner under 58", "Warner"], ["David Warner Under 57.5 @ 1.90", "David Warner"], ["Virat Kohli over 50.5", "Virat Kohli"]]) {
+    const pick = parseTipText(text);
+    assert.equal(pick.kind, "prop", text);
+    assert.equal(pick.player_name, name, text);
+  }
+  for (const text of ["Karnataka over 65.5", "Perth over 60.5", "India over 406"]) assert.equal(parseTipText(text).kind, "fancy", text);
+});

@@ -254,6 +254,13 @@ total totals match innings inning inns runs run over overs wicket wickets wkt wk
 partnership first second 1st 2nd powerplay session extras player batter batsman bowler opening fow highest lowest most ducks
 maidens wides balls dots century fifty
 `.trim().split(/\s+/));
+// Same list as tips_parse._DOMESTIC_SIDE_WORDS (tests/value_bets/test_tips_player_line.py).
+const DOMESTIC_SIDE_WORDS = new Set(`
+karnataka bengal kerala assam odisha bihar baroda goa haryana jharkhand maharashtra saurashtra vidarbha tripura puducherry
+pondicherry services railways andhra uttar madhya himachal uttarakhand tamil nadu jammu kashmir sikkim manipur mizoram
+meghalaya nagaland arunachal chhattisgarh chandigarh
+`.trim().split(/\s+/));
+const namesSide = (words) => (words.toLowerCase().match(/[a-z0-9]+/g) || []).some((t) => BOSS_SIDE_WORDS.has(t) || DOMESTIC_SIDE_WORDS.has(t));
 const bossSide = (words) => {
   const tokens = words.toLowerCase().match(/[a-z0-9]+/g) || [];
   return !tokens.some((t) => BOSS_MARKET_WORDS.has(t)) && tokens.some((t) => BOSS_SIDE_WORDS.has(t));
@@ -394,7 +401,8 @@ export function parseTipText(text) {
     const player_name = cleanName(prop[1]);
     const fancyName = /\b(total|team|innings|fancy|session|overs?)\b/i.test(player_name);
     if (side && Number.isFinite(line) && player_name && !fancyName) {
-      if (!hasStat && line >= 50) {
+      // Under 100 with no side word is a batter's runs ("Warner under 58"): no side's full innings is that low (tips_parse._names_side).
+      if (!hasStat && line >= 50 && (line >= 100 || namesSide(player_name))) {
         pick = { kind: "fancy", side, line, team: player_name, market: player_name, ...stakeBits, ...matchBits };
       } else {
         const stat = normStat(prop[4]) || "runs";
