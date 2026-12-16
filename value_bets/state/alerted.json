@@ -63,5 +63,10 @@
   "edge": 0.0969,
   "start_utc": "2026-12-17T22:00:00Z",
   "alerted_at": "2026-12-16T13:34:07.372271+00:00"
+ },
+ "male|Dubai Capitals|MI Emirates|2026-12-17|batter_runs||Rehan Ahmed under 16.5|16.5|under": {
+  "edge": 0.0552,
+  "start_utc": "2026-12-17T14:30:00Z",
+  "alerted_at": "2026-12-16T15:34:43.167210+00:00"
  }
 }
