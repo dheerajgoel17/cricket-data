@@ -11,6 +11,7 @@ commit_cursors() {
   git config user.name "github-actions[bot]"
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   git add value_bets/out/tips_poll_state.json value_bets/out/tips_glossary.json 2>/dev/null || git add value_bets/out/tips_poll_state.json || true
+  git add value_bets/out/tips_alerts.json 2>/dev/null || true  # open tips past their fixture's end, read by the alerts workflow
   git diff --cached --quiet && return 0
   git commit -qm "chore(tips): advance tipster poll cursors"
   git push -q || { git pull --rebase --autostash -q && git push -q; } || true
@@ -29,7 +30,7 @@ while :; do
     if [ -f .tipscache/all_json.zip ] && python -m value_bets.tips_settle --zip .tipscache/all_json.zip --archive-stale; then
       python scripts/download_base_archive.py .tipscache/all_json.zip || echo "archive refresh failed"
     fi
-    if [ -f .tipscache/all_json.zip ]; then python -m value_bets.tips_settle --zip .tipscache/all_json.zip; else python -m value_bets.tips_settle; fi || echo "settle failed"
+    if [ -f .tipscache/all_json.zip ]; then python -m value_bets.tips_settle --zip .tipscache/all_json.zip --alerts-out value_bets/out/tips_alerts.json; else python -m value_bets.tips_settle --alerts-out value_bets/out/tips_alerts.json; fi || echo "settle failed"
   fi
   if [ $((t - last_commit)) -ge 600 ]; then last_commit=$t; commit_cursors; fi
   sleep "$tg"

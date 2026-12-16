@@ -21,6 +21,7 @@ from cricket_data.registry import _provisional_docs, pending_provisional
 from cricket_data.store import Store
 from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
+from cricket_site.guard import max_len_s
 from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, parse_match
 from cricket_site.parse import qualifies as _qualifies_as_scheduled
 from cricket_site.sides import UNSCOPED_GEOGRAPHY, alike, same_pair
@@ -1793,7 +1794,7 @@ def reread(tip: dict) -> dict[str, Any] | None:
 
 
 def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data",
-        base_zip: Path | None = None, dry_run: bool = False) -> dict[str, Any]:
+        base_zip: Path | None = None, dry_run: bool = False, seen: dict[str, str] | None = None) -> dict[str, Any]:
     sb = _sb()
     if not sb:
         return {"ok": False, "error": "SUPABASE_URL / SUPABASE_SERVICE_KEY missing"}
@@ -1849,8 +1850,84 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
             counts[patch["status"]] = counts.get(patch["status"], 0) + 1
     cutoff = now_utc() - timedelta(hours=48)
     stale = sum(1 for tip in open_tips if tip["id"] not in graded and (parse_ts(tip.get("posted_at")) or now_utc()) < cutoff)
+    late, ended = open_after_end([t for t in open_tips if t["id"] not in graded], _schedule(data_root), now_utc(), seen or {})
     return {"ok": True, "dry_run": dry_run, "open": len(open_tips), "graded": sum(counts.values()), "outcomes": counts,
-            "reread": reread_n, "mid_match": live_n, "names_learned": learned, "unparseable": len(junk) + len(dupes), "open_over_48h": stale}
+            "reread": reread_n, "mid_match": live_n, "names_learned": learned, "unparseable": len(junk) + len(dupes), "open_over_48h": stale,
+            "open_after_end": len(late), "open_after_end_tips": late, "_ended": ended}
+
+
+TIP_LATE = timedelta(hours=6)  # a tip still open this long after its fixture ended is stuck: the alerts workflow opens an issue (docs/OPERATIONS.md "Alerts")
+ENDED_KEEP = timedelta(days=8)  # how long the first sighting of a fixture's result is carried in the alerts file
+
+
+def _schedule(data_root: Path) -> list[dict]:
+    path = data_root / "fixtures" / "upcoming.csv"
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def _fixture_key(row: dict) -> str:
+    return row.get("match_id") or f"{row.get('team_a')}|{row.get('team_b')}|{row.get('start_utc')}"
+
+
+def fixture_end(row: dict, now: datetime, seen: dict[str, str]) -> datetime | None:
+    """When a schedule row's match ended, or None while it may still be on. A row with a result ended when a settle run first saw the result (``seen``, carried
+    between runs in the alerts file; this run when it is new), never later than its start plus the longest its format can last (``max_len_s``). A row with no
+    result is taken as over once that longest length has passed, whatever the source still says. A format we do not know is never judged without a result."""
+    start = parse_ts(row.get("start_utc"))
+    if not start:
+        return None
+    most = max_len_s(row.get("format"))
+    cap = start + timedelta(seconds=most) if most else None
+    if row.get("status") == "Completed" or (row.get("result") or "").strip():
+        first = parse_ts(seen.get(_fixture_key(row))) or now
+        return min(first, cap) if cap else first
+    return cap if cap and now >= cap else None
+
+
+def tip_fixture(tip: dict, schedule: list[dict]) -> dict | None:
+    """The one schedule row a tip names: both of its sides (``match_a`` / ``match_b``, else ``match_key``) and a start that fits the tip's own start, or its post time
+    when it has none. None when no row or more than one fits: the alert counts only tips it can pin to a match."""
+    a, b = tip.get("match_a"), tip.get("match_b")
+    if not (a and b):
+        a, b = archive._sides({"match": tip.get("match_key")})
+    if not (a and b):
+        return None
+    start, posted = parse_ts(tip.get("start_utc")), parse_ts(tip.get("posted_at"))
+    hits = []
+    for row in schedule:
+        st = parse_ts(row.get("start_utc"))
+        if not st:
+            continue
+        sides, female = (row.get("team_a") or "", row.get("team_b") or ""), row.get("gender") == "female"
+        x, y = _team_match(a, sides, female), _team_match(b, sides, female)
+        if not x or not y or x == y:
+            continue
+        span = timedelta(seconds=max(max_len_s(row.get("format")) or 0, 12 * 3600))
+        if (start and -timedelta(hours=12) <= start - st <= span) or (not start and posted and st - timedelta(hours=36) <= posted <= st + span):
+            hits.append(row)
+    return hits[0] if len(hits) == 1 else None
+
+
+def open_after_end(tips: list[dict], schedule: list[dict], now: datetime, seen: dict[str, str]) -> tuple[list[dict], dict[str, str]]:
+    """Open tips whose fixture ended more than ``TIP_LATE`` ago (by the fixture's end, never the post time), and the result sightings to carry to the next run."""
+    ended = {k: v for k, v in seen.items() if (t := parse_ts(v)) and now - t <= ENDED_KEEP}
+    for row in schedule:
+        st = parse_ts(row.get("start_utc"))
+        if st and now - st <= ENDED_KEEP and (row.get("status") == "Completed" or (row.get("result") or "").strip()):
+            ended.setdefault(_fixture_key(row), now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    late = []
+    for tip in tips:
+        row = tip_fixture(tip, schedule)
+        end = fixture_end(row, now, ended) if row else None
+        if end and now - end > TIP_LATE:
+            late.append({"match": f"{row.get('team_a')} v {row.get('team_b')}", "start_utc": row.get("start_utc"), "format": row.get("format") or "",
+                         "ended_utc": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "hours_after_end": round((now - end).total_seconds() / 3600, 1),
+                         "kind": tip.get("kind") or "", "market": tip.get("market") or ""})
+    late.sort(key=lambda x: (-x["hours_after_end"], x["match"], x["market"]))
+    return late, ended
 
 
 def explain_matches(match_ids: list[str], data_root: Path, base_zip: Path | None) -> list[dict[str, Any]]:
@@ -1883,6 +1960,22 @@ def archive_stale(base_zip: Path, data_root: Path, today: date | None = None, da
     return any(m["date"] >= since and m.get("source") == "cricsheet" and f"{m['match_id']}.json" not in held for month in months for m in store.read("matches", month))
 
 
+def _read_json(path: Path) -> dict:
+    try:
+        body = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return body if isinstance(body, dict) else {}
+
+
+def write_alerts(path: Path, late: list[dict], ended: dict[str, str]) -> None:
+    """``value_bets/out/tips_alerts.json``: committed by the tips loop and read by the alerts workflow (``cricket_site.alerts``). Match names, formats and market keys
+    only, never a tip's text or its source."""
+    body = {"generated_at_utc": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"), "tip_late_hours": TIP_LATE.total_seconds() / 3600,
+            "open_after_end": late, "ended": dict(sorted(ended.items()))}
+    path.write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Settle open tipster tips from completed cricket data")
     ap.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
@@ -1891,13 +1984,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--explain", nargs="+", default=[], metavar="MATCH_ID", help="Print the scorecard summary settlement reads for these match ids (public match data only)")
     ap.add_argument("--archive-stale", action="store_true", help="Exit 0 when the --zip lacks a recent match the repository has, else 1")
+    ap.add_argument("--alerts-out", type=Path, help="Write the open-after-the-end tips (and the result sightings carried between runs) here for the alerts workflow")
     args = ap.parse_args(argv)
     if args.archive_stale:
         return 0 if args.zip and args.zip.exists() and archive_stale(args.zip, args.data) else 1
     if args.explain:
         print(json.dumps(explain_matches(args.explain, args.data, args.zip), indent=2))
         return 0
-    out = run(archive_root=args.archive, data_root=args.data, base_zip=args.zip, dry_run=args.dry_run)
+    prev = _read_json(args.alerts_out) if args.alerts_out else {}
+    out = run(archive_root=args.archive, data_root=args.data, base_zip=args.zip, dry_run=args.dry_run, seen=prev.get("ended") or {})
+    ended = out.pop("_ended", {})
+    if args.alerts_out and out.get("ok"):
+        write_alerts(args.alerts_out, out["open_after_end_tips"], ended)
     print(json.dumps(out, indent=2))
     return 0 if out.get("ok") else 1
 
