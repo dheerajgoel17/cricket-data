@@ -2,13 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { CARD_BUDGET_MS, createFeed } from "@cricket/engine/feed.js";
 import { NO_IDENTITY } from "@cricket/engine/identity.js";
+import { sourceKey } from "./source-shapes.mjs";
 
 function pageHtml(payload) {
   return `<script id="app-root-state">${JSON.stringify(payload).replace(/"/g, "&q;")}</script>`;
 }
 
-const FIXTURE = "https://src.test/fixture/getFixture";
-const LIVE = "https://src.test/v3/getSV3";
+// the keys the source writes now (`getFixture|{"type":…}`, `getSV3?key=…`): a reader that only knows the bare path fails every test here
+const FIXTURE = sourceKey("schedule", "/fixture/getFixture");
+const LIVE = sourceKey("match", "/v3/getSV3");
 const START = "2026-11-05T03:00:00Z";
 
 const schedule = pageHtml({

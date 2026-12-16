@@ -26,6 +26,7 @@ Set them as repository variables for the workflows, as deployment variables for 
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 
@@ -42,15 +43,38 @@ def rel(url: str | None) -> str | None:
     return re.sub(r"^https?://[^/]+", "", url) if url else url
 
 
-def state_at(state: dict | None, suffix: str):
+def _state_path(k: str) -> str:
+    return k.split("?", 1)[0].split("|", 1)[0]
+
+
+def _filled(v) -> bool:
+    return bool(v) if isinstance(v, (list, dict)) else v is not None
+
+
+def state_at(state: dict | None, suffix: str, merge: bool = False):
     """Page state is keyed by endpoint URL; match by the trailing path so no host has to be written down.
 
     The source appends a query string or a pipe-params payload to some of those keys and has changed
     which ones over time (`.../v3/getSC4?key=13W5`, `.../fixture/getFixture|{"type":"0",...}`), so both
     are dropped before the suffix is compared: otherwise the schedule and live pages read as empty.
+
+    A page can hold several keys for one path (one fixture list per payload). They are taken in a fixed order, never the
+    page's: a non-empty value first, then a key in the current shape (with a query or payload) before a bare one, then the
+    key's sort order. Without ``merge`` the first is the answer; with ``merge`` every list is joined in that order and an
+    item listed twice (same ``mf`` / ``matchFkey`` / ``id`` / ``link``) is kept once. The same rule as ``stateAt`` in the site.
     """
-    for k, v in (state or {}).items():
-        path = k.split("?", 1)[0].split("|", 1)[0]
-        if path.endswith(suffix):
-            return v
-    return None
+    state = state or {}
+    keys = sorted((k for k in state if _state_path(k).endswith(suffix)),
+                  key=lambda k: ((0 if _filled(state[k]) else 2) + (1 if _state_path(k) == k else 0), k))
+    lists = [k for k in keys if isinstance(state[k], list)] if merge else []
+    if len(lists) < 2:
+        return state[lists[0] if lists else keys[0]] if keys else None
+    seen, out = set(), []
+    for k in lists:
+        for item in state[k]:
+            ident = next((item.get(f) for f in ("mf", "matchFkey", "id", "link") if isinstance(item, dict) and item.get(f) not in (None, "")), None)
+            sig = f"id:{ident}" if ident is not None else json.dumps(item, sort_keys=True)
+            if sig not in seen:
+                seen.add(sig)
+                out.append(item)
+    return out

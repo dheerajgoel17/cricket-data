@@ -8,14 +8,16 @@ import { sameFixture } from "@cricket/engine/lines.js";
 import { homeRailLive } from "@cricket/engine/live.js";
 
 import { identityIndex } from "@cricket/engine/identity.js";
+import { sourceKey } from "./source-shapes.mjs";
 
 function pageHtml(payload) {
   return `<script id="app-root-state">${JSON.stringify(payload).replace(/"/g, "&q;")}</script>`;
 }
 
-const FIXTURE = "https://src.test/fixture/getFixture";
-const LIVE = "https://src.test/v3/getSV3";
-const CARD = "https://src.test/v3/getSC4";
+// the keys the source writes now (`getFixture|{"type":…}`, `getSV3?key=…`, `getSC4?key=…`), from the stored captures
+const FIXTURE = sourceKey("schedule", "/fixture/getFixture");
+const LIVE = sourceKey("match", "/v3/getSV3");
+const CARD = sourceKey("scorecard", "/v3/getSC4");
 const MAP = "https://src.test/mapping/getHomeMapData";
 
 /** NZ v India T20I, second innings. The schedule page (cached ~5 min) still shows India at 7/0 (0.2). */

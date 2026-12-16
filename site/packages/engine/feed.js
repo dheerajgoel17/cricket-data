@@ -2,6 +2,7 @@
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
 import { bookFixtures, buildMatch, maxPlayMs, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, gapShown, LIVE_TTL_MS, mergeSchedule, notBeforeStart, pageState, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
 
+import { pageListsMatches } from "./live.js";
 import { shownLive } from "./inplay-lines.js";
 import { cardFromRows, isMultiDay, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
 
@@ -58,8 +59,11 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         discovery = { t: now(), inputs };
       }
       const [booksDoc, homeHtml, schedule, ours, idn, inplay] = discovery.inputs;
-      const homeRows = parseSchedule(homeHtml, base());
-      const available = mergeSchedule(homeRows, parseSchedule(schedule, base()));
+      const homeRows = parseSchedule(homeHtml, base()), listRows = parseSchedule(schedule, base());
+      const available = mergeSchedule(homeRows, listRows);
+      // a list page that plainly holds matches but gave us none has changed its format (15 Dec 2026, twice): said out loud and named in the body, not served as "nothing on"
+      const unread = [["home", homeHtml, homeRows], ["schedule", schedule, listRows]].filter(([, h, got]) => !got.length && pageListsMatches(h)).map(([name]) => name);
+      for (const name of unread) console.error(`::error::live feed: the source's ${name} page lists matches but none could be read (its format may have changed)`);
       // The home page now embeds compact top matches rather than /fixture/getFixture rows.
       // If the home request fails, keep the old all-live rail instead of hiding every match.
       const top = pageState(homeHtml)?.desktopTopMatchesRaw;
@@ -209,7 +213,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const ids = new Set(shown.map((m) => String(m.id || m.url)));
       for (const k of moved.keys()) if (!ids.has(k)) moved.delete(k);
       const reads = { live: liveCards.length, polled: fast.size, read: fresh.size, held: wanted.length - liveDue.length - due.length, skipped: liveDue.length - liveCards.length + due.length - rest.length, timedOut };
-      const body = { asOf: new Date().toISOString(), source: "live", delaySec: ttlMs / 1000, linked: idn.size, reads, matches };
+      const body = { asOf: new Date().toISOString(), source: "live", delaySec: ttlMs / 1000, linked: idn.size, reads, ...(unread.length ? { unread } : {}), matches };
       memo = { t: now(), body, books: booksDoc };
       return body;
     })().finally(() => { inflight = null; });
