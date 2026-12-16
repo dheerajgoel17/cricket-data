@@ -541,6 +541,15 @@ def test_reread_keeps_the_odds_already_on_the_row():
     assert got is None or got["odds"] == 2.0
 
 
+def test_reread_does_not_reparse_a_structured_sheet_pick_from_its_synthetic_text():
+    from value_bets.tips_settle import reread
+
+    tip = {"id": "sheet:edgegod:20261216:157b3ce96756", "source": "sheet", "status": "open", "kind": "fancy",
+           "side": "over", "line": 328.5, "team": "", "market": "match_total_runs", "inn": 0, "odds": 1.82, "units": 1.5,
+           "text": "Gulf Giants vs Abu Dhabi Knight Riders\nTotal Runs 328.5 @ 1.82 · 1.5u"}
+    assert reread(tip) is None
+
+
 def test_dismissals_count_every_wicket_of_the_match():
     tip = {**TIP, "market": "match_total_dismissals", "text": "Total dismissals OVER 13.5", "line": 13.5, "side": "over", "team": "", "match_a": "North Stars", "match_b": "South"}
     score = card(innings("North Stars", 150, wkts=8), innings("South", 100, wkts=6))

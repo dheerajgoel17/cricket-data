@@ -282,10 +282,11 @@ def map_bet(row: dict[str, str], bat_first: str = "") -> dict[str, Any] | None:
         })
 
     if bet_type == "Fours/Sixes":
-        if re.search(r"\bmost\b", bet, re.I):
-            return None  # race market, not a line
+        if re.search(r"\bmost\b", bet, re.I) or "/" in bet:
+            return None  # race market, or a dual line, not one price
+        boundaries = bool(re.search(r"\bboundar(?:y|ies)\b", bet, re.I))
         six = bool(re.search(r"\bsixes?\b", bet, re.I))
-        stat = "sixes" if six else "fours"
+        stat = "boundaries" if boundaries else "sixes" if six else "fours"
         m = _FOURS.search(bet)
         if not m:
             line, side, team = _line_side(bet, ou)
@@ -296,11 +297,16 @@ def map_bet(row: dict[str, str], bat_first: str = "") -> dict[str, Any] | None:
             team = tips_parse._clean(m.group("team") or "")
         if line is None or side is None:
             return None
+        if team and re.fullmatch(r"(?:total\s+)?(?:fours?|sixes?|boundar(?:y|ies))", team, re.I):
+            # The sheet labels a whole-match total just "Total fours / Total sixes / Total boundaries" (no side).
+            return done({"kind": "fancy", "market": f"match_total_{stat}", "team": "", "side": side, "line": line, "inn": 0})
         if team:
             return done({"kind": "fancy", "market": f"team_total_{stat}", "team": team, "side": side, "line": line, "inn": 0})
         return done({"kind": "fancy", "market": f"match_total_{stat}", "team": "", "side": side, "line": line, "inn": 0})
 
     if bet_type == "Total Match Runs":
+        if "/" in bet:
+            return None  # two quoted lines in one sheet cell — do not silently pick one
         m = _MATCH_RUNS.search(bet)
         if not m:
             line, side, _ = _line_side(bet, ou)

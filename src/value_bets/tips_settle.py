@@ -1769,6 +1769,8 @@ def reread(tip: dict) -> dict[str, Any] | None:
     """Refresh an announced open tip when the current reader recognizes its saved text."""
     if tips_auction.is_auction_tip(tip):
         return None
+    if tip.get("source") == "sheet":
+        return None  # the sheet's pick is already structured; re-reading its synthetic text invents a different market
     if tip.get("status") != "open" or tip.get("parent_id") or tip.get("kind") not in ("prop", "fancy"):
         return None
     if patch := boundary_free_repair(tip):
