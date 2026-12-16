@@ -101,7 +101,10 @@ jobs:
         # GitHub currently spells the cron string in github.event.schedule (the old equality condition skipped every week).
         if: (github.event_name == 'schedule' && github.event.schedule != '30 * * * *') || inputs.refit
         env:
-          CV_WEATHER_FETCH: "1"  # top up the Open-Meteo venue/day weather cache for new matches (free, no key)
+          # The optional weather study only reads the cached weather here. Fetching after a gap took more than the whole 45-minute
+          # job window (2026-12-17 run 49902806441 printed every stat then stalled in attach_weather). The refit itself finishes in
+          # minutes without the top-up; weather is informational only (no weather term is in any live model).
+          CV_WEATHER_FETCH: "0"
         run: python -m value_bets.backtest
       - name: Find value bets
         id: find_bets
