@@ -118,5 +118,25 @@
   "edge": 0.0546,
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-16T06:33:34.129437+00:00"
+ },
+ "male|Brisbane Heat|Hobart Hurricanes|2026-12-17|batter_runs||Nikhil Chaudhary under 20.5|20.5|under": {
+  "edge": 0.0622,
+  "start_utc": "2026-12-17T08:16:00Z",
+  "alerted_at": "2026-12-16T07:33:55.647143+00:00"
+ },
+ "female|Australia Women|Sri Lanka Women|2026-12-18|batter_milestone||Beth Mooney 50+ no|49.5|under": {
+  "edge": 0.1472,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-16T07:33:55.647143+00:00"
+ },
+ "female|Australia Women|Sri Lanka Women|2026-12-18|batter_milestone||Ellyse Perry 50+ no|49.5|under": {
+  "edge": 0.1244,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-16T07:33:55.647143+00:00"
+ },
+ "female|Australia Women|Sri Lanka Women|2026-12-18|batter_milestone||Georgia Voll 50+ no|49.5|under": {
+  "edge": 0.1037,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-16T07:33:55.647143+00:00"
  }
 }
