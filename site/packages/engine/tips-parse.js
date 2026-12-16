@@ -233,11 +233,36 @@ function dayTotal(lines) {
 }
 
 // THE BOSS whole-number team run lines ("{team} over N"); other tipsters / decimal totals stay as posted.
+// Only when the words name a side: a market ("Total runs over 160") or a player ("Kohli over 100") stays as posted.
+// Same word lists as tips_parse._BOSS_SIDE_WORDS / _BOSS_MARKET_WORDS (tests/value_bets/test_tips_boss_runline.py).
+const BOSS_SIDE_WORDS = new Set(`
+india pakistan australia england africa southafrica zealand newzealand lanka srilanka bangladesh afghanistan indies westindies
+ireland zimbabwe scotland netherlands nepal oman uae usa canada namibia kuwait kong hongkong uganda png qatar bahrain singapore
+malaysia italy germany jersey ind pak aus eng sa nz sl ban afg wi ire zim
+women w xi a u19 club cc team
+kings royals capitals titans giants strikers stars heat thunder sixers scorchers hurricanes renegades super riders knights knight
+warriors tigers lions eagles panthers emirates indians sunrisers challengers qalandars zalmi united sultans gladiators invincibles
+spirit rockets fire phoenix originals brave superchargers vipers bulls falcons patriots tallawahs
+melbourne sydney perth adelaide brisbane hobart canberra tasmania victoria queensland nsw auckland wellington canterbury otago
+northern districts mumbai chennai delhi kolkata punjab rajasthan gujarat lucknow hyderabad bangalore bengaluru karachi lahore
+islamabad multan peshawar quetta barbados jamaica trinidad guyana antigua durban paarl pretoria johannesburg joburg dubai sharjah
+colombo kandy galle jaffna dambulla dhaka chattogram sylhet rangpur khulna comilla barishal london birmingham manchester leeds
+nottingham southampton cardiff surrey essex kent sussex somerset yorkshire lancashire warwickshire hampshire middlesex durham
+`.trim().split(/\s+/));
+const BOSS_MARKET_WORDS = new Set(`
+total totals match innings inning inns runs run over overs wicket wickets wkt wkts four fours six sixes boundary boundaries
+partnership first second 1st 2nd powerplay session extras player batter batsman bowler opening fow highest lowest most ducks
+maidens wides balls dots century fifty
+`.trim().split(/\s+/));
+const bossSide = (words) => {
+  const tokens = words.toLowerCase().match(/[a-z0-9]+/g) || [];
+  return !tokens.some((t) => BOSS_MARKET_WORDS.has(t)) && tokens.some((t) => BOSS_SIDE_WORDS.has(t));
+};
 export function tipMarketText(text, tipsterKey) {
   const raw = String(text || "");
   if (tipsterKey !== "the_boss") return raw;
   return raw.replace(/^([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+over[ \t]+([1-9]\d{2})([ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)/gim,
-    (_, team, line, stake) => team + " lambi " + line + " Yes" + (stake || ""));
+    (all, team, line, stake) => bossSide(team) ? team + " lambi " + line + " Yes" + (stake || "") : all);
 }
 
 export function parseTipText(text) {

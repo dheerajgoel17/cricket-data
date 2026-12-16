@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { gradeTip, normalizeIngestTip, tipPnlU, tipSideOutcome, tipsterAggregates } from "@cricket/engine/tips.js";
 import { parseTipText, tipMarketText } from "@cricket/engine/tips-parse.js";
 
@@ -271,4 +272,16 @@ test("Boss run-line shorthand keeps its fancy price for any team, not only Melbo
     assert.equal(pick.line, line);
     assert.equal(pick.odds, odds);
   }
+});
+
+test("Boss run-line rewrite reads team lines only, the same cases as the Python reader", () => {
+  const { cases } = JSON.parse(readFileSync(new URL("../../tests/fixtures/boss_runline_cases.json", import.meta.url), "utf8"));
+  for (const c of cases) {
+    const out = tipMarketText(c.text, c.tipster);
+    assert.equal(out, c.out, c.text);
+    if (!c.pick) continue;
+    const pick = parseTipText(out);
+    assert.deepEqual(Object.fromEntries(Object.keys(c.pick).map((k) => [k, pick[k]])), c.pick, c.text);
+  }
+  for (const text of ["Total runs over 160", "Match total over 320", "First innings over 165", "Kohli over 100"]) assert.equal(tipMarketText(text, "the_boss"), text);
 });
