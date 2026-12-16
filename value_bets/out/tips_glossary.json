@@ -1,5 +1,35 @@
 {
  "aliases": {
+  "edgegod": {
+   "adelaide": {
+    "name": "Adelaide Strikers",
+    "seen": 1
+   },
+   "hobart": {
+    "name": "Hobart Hurricanes",
+    "seen": 5
+   },
+   "perth": {
+    "name": "Perth Scorchers",
+    "seen": 6
+   },
+   "renegades": {
+    "name": "Melbourne Renegades",
+    "seen": 4
+   },
+   "sixers": {
+    "name": "Sydney Sixers",
+    "seen": 1
+   },
+   "stars": {
+    "name": "Melbourne Stars",
+    "seen": 4
+   },
+   "thunders": {
+    "name": "Sydney Thunder",
+    "seen": 2
+   }
+  },
   "rocking_bets": {
    "sydney": {
     "name": "Sydney Sixers",
