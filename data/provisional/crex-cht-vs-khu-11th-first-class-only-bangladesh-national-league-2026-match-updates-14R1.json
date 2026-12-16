@@ -2,6 +2,80 @@
   "date": "2026-10-18",
   "event": "Bangladesh National League",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 426,
+      "fow": [
+        44,
+        61,
+        83,
+        127,
+        139,
+        164,
+        170,
+        190,
+        201,
+        201
+      ],
+      "runs": 201,
+      "team": "Khulna Division",
+      "wickets": 10
+    },
+    {
+      "balls": 378,
+      "fow": [
+        63,
+        73,
+        94,
+        193,
+        202,
+        213,
+        216,
+        225,
+        239,
+        250
+      ],
+      "runs": 250,
+      "team": "Chattogram Division",
+      "wickets": 10
+    },
+    {
+      "balls": 476,
+      "fow": [
+        62,
+        68,
+        141,
+        174,
+        221,
+        231,
+        256,
+        256,
+        278,
+        323
+      ],
+      "runs": 323,
+      "team": "Khulna Division",
+      "wickets": 10
+    },
+    {
+      "balls": 437,
+      "fow": [
+        149,
+        154,
+        177,
+        210,
+        225,
+        247,
+        248,
+        254,
+        258,
+        264
+      ],
+      "runs": 264,
+      "team": "Chattogram Division",
+      "wickets": 10
+    }
+  ],
   "match_id": "crex-cht-vs-khu-11th-first-class-only-bangladesh-national-league-2026-match-updates-14R1",
   "match_type": "MDM",
   "player_of_match": "Azizul Hakim",
@@ -21,6 +95,7 @@
       "runs": "59",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "P2",
       "stumpings": "1",
       "team": "Khulna Division",
       "wickets": "0"
@@ -40,6 +115,7 @@
       "runs": "184",
       "runs_conceded": "0",
       "sixes": "11",
+      "source_player_id": "G57",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "0"
@@ -59,6 +135,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G5B",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "0"
@@ -78,6 +155,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HB",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "0"
@@ -97,6 +175,7 @@
       "runs": "77",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "M1",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "0"
@@ -116,6 +195,7 @@
       "runs": "73",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "LM5",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "0"
@@ -135,6 +215,7 @@
       "runs": "28",
       "runs_conceded": "34",
       "sixes": "1",
+      "source_player_id": "G59",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "3"
@@ -154,6 +235,7 @@
       "runs": "26",
       "runs_conceded": "146",
       "sixes": "1",
+      "source_player_id": "OAW",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "5"
@@ -173,12 +255,13 @@
       "runs": "27",
       "runs_conceded": "91",
       "sixes": "0",
+      "source_player_id": "16F",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "2"
     },
     {
-      "balls": "59",
+      "balls": "60",
       "balls_bowled": "174",
       "catches": "3",
       "date": "2026-10-18",
@@ -192,6 +275,7 @@
       "runs": "25",
       "runs_conceded": "88",
       "sixes": "1",
+      "source_player_id": "D5N",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "5"
@@ -211,6 +295,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "O56",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "0"
@@ -230,6 +315,7 @@
       "runs": "0",
       "runs_conceded": "89",
       "sixes": "0",
+      "source_player_id": "JZO",
       "stumpings": "0",
       "team": "Khulna Division",
       "wickets": "5"
@@ -249,6 +335,7 @@
       "runs": "28",
       "runs_conceded": "167",
       "sixes": "0",
+      "source_player_id": "LXJ",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "5"
@@ -268,6 +355,7 @@
       "runs": "8",
       "runs_conceded": "97",
       "sixes": "0",
+      "source_player_id": "LM8",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "4"
@@ -287,6 +375,7 @@
       "runs": "18",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "LYF",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "1"
@@ -306,6 +395,7 @@
       "runs": "37",
       "runs_conceded": "79",
       "sixes": "1",
+      "source_player_id": "QI7",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "1"
@@ -325,6 +415,7 @@
       "runs": "13",
       "runs_conceded": "103",
       "sixes": "0",
+      "source_player_id": "176",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "4"
@@ -344,6 +435,7 @@
       "runs": "85",
       "runs_conceded": "30",
       "sixes": "1",
+      "source_player_id": "158",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "3"
@@ -363,6 +455,7 @@
       "runs": "88",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "LXK",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "0"
@@ -382,6 +475,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "D1K",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "0"
@@ -395,12 +489,13 @@
       "match_id": "crex-cht-vs-khu-11th-first-class-only-bangladesh-national-league-2026-match-updates-14R1",
       "opponent": "Khulna Division",
       "player": "Yasir Ali",
-      "player_id": "79209272",
+      "player_id": "5791b840",
       "points": "2",
       "run_outs": "0",
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1CO",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "0"
@@ -420,6 +515,7 @@
       "runs": "105",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "PVI",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "0"
@@ -439,6 +535,7 @@
       "runs": "61",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "15S",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "0"
@@ -458,6 +555,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QEL",
       "stumpings": "0",
       "team": "Chattogram Division",
       "wickets": "0"
@@ -477,6 +575,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1KC",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

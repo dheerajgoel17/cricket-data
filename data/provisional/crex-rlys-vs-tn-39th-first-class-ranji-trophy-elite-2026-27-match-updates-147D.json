@@ -1,8 +1,76 @@
 {
-  "checked": "2026-12-09",
   "date": "2026-10-26",
   "event": "Ranji Trophy Elite",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 321,
+      "fow": [
+        24,
+        33,
+        35,
+        64,
+        89,
+        102,
+        117,
+        123,
+        175,
+        184
+      ],
+      "runs": 184,
+      "team": "Railways",
+      "wickets": 10
+    },
+    {
+      "balls": 379,
+      "fow": [
+        16,
+        74,
+        75,
+        98,
+        112,
+        112,
+        159,
+        160,
+        162,
+        165
+      ],
+      "runs": 165,
+      "team": "Tamil Nadu",
+      "wickets": 10
+    },
+    {
+      "balls": 315,
+      "fow": [
+        12,
+        37,
+        56,
+        72,
+        75,
+        78,
+        85,
+        89,
+        100,
+        108
+      ],
+      "runs": 108,
+      "team": "Railways",
+      "wickets": 10
+    },
+    {
+      "balls": 355,
+      "fow": [
+        78,
+        84,
+        89,
+        90,
+        91
+      ],
+      "runs": 130,
+      "team": "Tamil Nadu",
+      "wickets": 5
+    }
+  ],
   "match_id": "crex-rlys-vs-tn-39th-first-class-ranji-trophy-elite-2026-27-match-updates-147D",
   "match_type": "MDM",
   "player_of_match": "Sai Kishore",
@@ -23,7 +91,6 @@
       "runs_conceded": "7",
       "sixes": "0",
       "source_player_id": "D00",
-      "split_from": "30829ea2",
       "stumpings": "0",
       "team": "Railways",
       "wickets": "0"
@@ -264,7 +331,6 @@
       "runs_conceded": "46",
       "sixes": "0",
       "source_player_id": "5IT",
-      "split_from": "33ffc3dd",
       "stumpings": "0",
       "team": "Tamil Nadu",
       "wickets": "3"

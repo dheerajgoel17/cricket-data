@@ -2,6 +2,86 @@
   "date": "2026-10-19",
   "event": "Afghanistan U19 vs Bangladesh U19 in Oman",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 300,
+      "fow": [
+        51,
+        89,
+        134,
+        224,
+        271,
+        283,
+        284,
+        291,
+        298
+      ],
+      "fowb": [
+        56,
+        100,
+        129,
+        198,
+        255,
+        279,
+        280,
+        291,
+        298
+      ],
+      "runs": 304,
+      "team": "Afghanistan U19",
+      "wickets": 9
+    },
+    {
+      "balls": 300,
+      "fow": [
+        58,
+        91,
+        165,
+        208,
+        243,
+        262,
+        272,
+        284
+      ],
+      "fowb": [
+        70,
+        101,
+        180,
+        220,
+        239,
+        252,
+        265,
+        282
+      ],
+      "runs": 304,
+      "team": "Bangladesh U19",
+      "wickets": 8
+    },
+    {
+      "balls": 6,
+      "fow": [
+        5
+      ],
+      "fowb": [
+        6
+      ],
+      "runs": 10,
+      "team": "Bangladesh U19",
+      "wickets": 1
+    },
+    {
+      "balls": 6,
+      "fow": [
+        2
+      ],
+      "fowb": [
+        1
+      ],
+      "runs": 3,
+      "team": "Afghanistan U19",
+      "wickets": 1
+    }
+  ],
   "match_id": "crex-afg-u19-vs-ban-u19-2nd-youth-odi-afghanistan-u19-vs-bangladesh-u19-in-oman-2026-match-updates-14SW",
   "match_type": "ODI",
   "player_of_match": "",
@@ -21,6 +101,7 @@
       "runs": "23",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "QI1",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -40,6 +121,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QI2",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -59,6 +141,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "QHA",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -78,6 +161,7 @@
       "runs": "76",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "QHC",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -97,6 +181,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "FVI",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -116,6 +201,7 @@
       "runs": "43",
       "runs_conceded": "11",
       "sixes": "3",
+      "source_player_id": "QHE",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -135,6 +221,7 @@
       "runs": "23",
       "runs_conceded": "42",
       "sixes": "2",
+      "source_player_id": "QH9",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "1"
@@ -154,6 +241,7 @@
       "runs": "1",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "KMO",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "2"
@@ -173,6 +261,7 @@
       "runs": "5",
       "runs_conceded": "64",
       "sixes": "0",
+      "source_player_id": "4FT",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "0"
@@ -192,6 +281,7 @@
       "runs": "4",
       "runs_conceded": "51",
       "sixes": "0",
+      "source_player_id": "OBT",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "2"
@@ -211,6 +301,7 @@
       "runs": "6",
       "runs_conceded": "72",
       "sixes": "0",
+      "source_player_id": "QHH",
       "stumpings": "0",
       "team": "Afghanistan U19",
       "wickets": "3"
@@ -230,6 +321,7 @@
       "runs": "3",
       "runs_conceded": "52",
       "sixes": "0",
+      "source_player_id": "QHT",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "0"
@@ -249,6 +341,7 @@
       "runs": "33",
       "runs_conceded": "74",
       "sixes": "2",
+      "source_player_id": "QHS",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "5"
@@ -268,6 +361,7 @@
       "runs": "74",
       "runs_conceded": "44",
       "sixes": "2",
+      "source_player_id": "QIA",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "1"
@@ -280,13 +374,14 @@
       "fours": "1",
       "match_id": "crex-afg-u19-vs-ban-u19-2nd-youth-odi-afghanistan-u19-vs-bangladesh-u19-in-oman-2026-match-updates-14SW",
       "opponent": "Afghanistan U19",
-      "player": "Sheikh Zarif Siam",
-      "player_id": "971bcf73",
+      "player": "SK Zarif Siam",
+      "player_id": "0d23e884",
       "points": "62",
       "run_outs": "0",
       "runs": "22",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "QHU",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "2"
@@ -306,6 +401,7 @@
       "runs": "4",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "QHO",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "1"
@@ -325,6 +421,7 @@
       "runs": "15",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "QHR",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "0"
@@ -344,6 +441,7 @@
       "runs": "25",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "QHQ",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "0"
@@ -363,6 +461,7 @@
       "runs": "56",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QHJ",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "0"
@@ -382,6 +481,7 @@
       "runs": "56",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QHK",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "0"
@@ -401,6 +501,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G56",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "0"
@@ -420,6 +521,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QHL",
       "stumpings": "0",
       "team": "Bangladesh U19",
       "wickets": "0"

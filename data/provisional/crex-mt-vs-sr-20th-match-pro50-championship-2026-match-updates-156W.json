@@ -1,6 +1,6 @@
 {
   "date": "2026-11-28",
-  "event": "Pro50 Championship 2026",
+  "event": "",
   "gender": "male",
   "match_id": "crex-mt-vs-sr-20th-match-pro50-championship-2026-match-updates-156W",
   "match_type": "ODM",
@@ -8,7 +8,7 @@
   "players": [],
   "result": "no result",
   "result_margin": "",
-  "source": "crex",
+  "source": "multi(crex,crex)",
   "status": "cricsheet_missing",
   "team_a": "Matabeleland Tuskers",
   "team_b": "Southern Rocks",

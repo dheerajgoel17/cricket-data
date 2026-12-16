@@ -2,6 +2,79 @@
   "date": "2026-10-24",
   "event": "India A tour of New Zealand",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 237,
+      "fow": [
+        15,
+        44,
+        52,
+        56,
+        58,
+        73,
+        81,
+        81,
+        86,
+        113
+      ],
+      "runs": 113,
+      "team": "India A",
+      "wickets": 10
+    },
+    {
+      "balls": 537,
+      "fow": [
+        205,
+        218,
+        234,
+        239,
+        240,
+        251,
+        285,
+        296,
+        307,
+        317
+      ],
+      "runs": 317,
+      "team": "New Zealand A",
+      "wickets": 10
+    },
+    {
+      "balls": 739,
+      "fow": [
+        19,
+        28,
+        368,
+        369,
+        378,
+        391,
+        419,
+        488,
+        491,
+        516
+      ],
+      "runs": 516,
+      "team": "India A",
+      "wickets": 10
+    },
+    {
+      "balls": 390,
+      "fow": [
+        13,
+        18,
+        26,
+        130,
+        148,
+        156,
+        160,
+        170,
+        180
+      ],
+      "runs": 187,
+      "team": "New Zealand A",
+      "wickets": 9
+    }
+  ],
   "match_id": "crex-ind-a-vs-nz-a-1st-first-class-india-a-tour-of-new-zealand-2026-match-updates-13QQ",
   "match_type": "MDM",
   "player_of_match": "",
@@ -21,6 +94,7 @@
       "runs": "22",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "15K",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -40,6 +114,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AK",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -59,6 +134,7 @@
       "runs": "231",
       "runs_conceded": "11",
       "sixes": "3",
+      "source_player_id": "EI",
       "stumpings": "0",
       "team": "India A",
       "wickets": "2"
@@ -78,6 +154,7 @@
       "runs": "91",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6M2",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -97,6 +174,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "16J",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -116,6 +194,7 @@
       "runs": "110",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "5UP",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -135,6 +214,7 @@
       "runs": "52",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "LQ",
       "stumpings": "0",
       "team": "India A",
       "wickets": "2"
@@ -154,6 +234,7 @@
       "runs": "33",
       "runs_conceded": "103",
       "sixes": "0",
+      "source_player_id": "8C5",
       "stumpings": "0",
       "team": "India A",
       "wickets": "4"
@@ -173,6 +254,7 @@
       "runs": "43",
       "runs_conceded": "97",
       "sixes": "2",
+      "source_player_id": "60B",
       "stumpings": "0",
       "team": "India A",
       "wickets": "6"
@@ -192,6 +274,7 @@
       "runs": "25",
       "runs_conceded": "82",
       "sixes": "3",
+      "source_player_id": "5KW",
       "stumpings": "0",
       "team": "India A",
       "wickets": "3"
@@ -211,6 +294,7 @@
       "runs": "2",
       "runs_conceded": "109",
       "sixes": "0",
+      "source_player_id": "5RX",
       "stumpings": "0",
       "team": "India A",
       "wickets": "2"
@@ -230,6 +314,7 @@
       "runs": "18",
       "runs_conceded": "134",
       "sixes": "0",
+      "source_player_id": "4WG",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "2"
@@ -249,6 +334,7 @@
       "runs": "9",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "14N",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "6"
@@ -268,6 +354,7 @@
       "runs": "45",
       "runs_conceded": "119",
       "sixes": "2",
+      "source_player_id": "149",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "3"
@@ -287,6 +374,7 @@
       "runs": "7",
       "runs_conceded": "109",
       "sixes": "0",
+      "source_player_id": "5FK",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "6"
@@ -306,6 +394,7 @@
       "runs": "78",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "14C",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -319,12 +408,13 @@
       "match_id": "crex-ind-a-vs-nz-a-1st-first-class-india-a-tour-of-new-zealand-2026-match-updates-13QQ",
       "opponent": "India A",
       "player": "Curtis Heaphy",
-      "player_id": "ec8d83ad",
+      "player_id": "fcbd6eb8",
       "points": "144",
       "run_outs": "0",
       "runs": "134",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AL2",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -338,12 +428,13 @@
       "match_id": "crex-ind-a-vs-nz-a-1st-first-class-india-a-tour-of-new-zealand-2026-match-updates-13QQ",
       "opponent": "India A",
       "player": "Jayden Lennox",
-      "player_id": "254d7864",
+      "player_id": "07793daf",
       "points": "46",
       "run_outs": "0",
       "runs": "6",
       "runs_conceded": "119",
       "sixes": "0",
+      "source_player_id": "5EY",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "2"
@@ -363,6 +454,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7KM",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -382,6 +474,7 @@
       "runs": "21",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "ARH",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -401,6 +494,7 @@
       "runs": "93",
       "runs_conceded": "81",
       "sixes": "0",
+      "source_player_id": "5GI",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "1"
@@ -414,12 +508,13 @@
       "match_id": "crex-ind-a-vs-nz-a-1st-first-class-india-a-tour-of-new-zealand-2026-match-updates-13QQ",
       "opponent": "India A",
       "player": "Mitchell Hay",
-      "player_id": "4079b6c7",
+      "player_id": "732f711b",
       "points": "86",
       "run_outs": "0",
       "runs": "36",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5GN",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -439,6 +534,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5F2",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

@@ -1,8 +1,79 @@
 {
-  "checked": "2026-12-09",
   "date": "2026-10-26",
   "event": "Ranji Trophy Elite",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 1014,
+      "fow": [
+        83,
+        145,
+        151,
+        282,
+        319,
+        368,
+        435,
+        469,
+        614,
+        616
+      ],
+      "fowb": [
+        36,
+        62,
+        63,
+        154,
+        169,
+        197,
+        783,
+        863,
+        1012,
+        1014
+      ],
+      "runs": 616,
+      "team": "Baroda",
+      "wickets": 10
+    },
+    {
+      "balls": 467,
+      "fow": [
+        71,
+        98,
+        184,
+        192,
+        197,
+        204,
+        235,
+        266,
+        268,
+        303
+      ],
+      "runs": 303,
+      "team": "Jammu and Kashmir",
+      "wickets": 10
+    },
+    {
+      "balls": 576,
+      "fow": [
+        34,
+        117,
+        134,
+        152,
+        278,
+        302
+      ],
+      "fowb": [
+        8,
+        45,
+        48,
+        53,
+        487,
+        515
+      ],
+      "runs": 316,
+      "team": "Jammu and Kashmir",
+      "wickets": 6
+    }
+  ],
   "match_id": "crex-brd-vs-jk-42nd-first-class-ranji-trophy-elite-2026-27-match-updates-147H",
   "match_type": "MDM",
   "player_of_match": "Priyanshu Moliya",
@@ -283,7 +354,6 @@
       "runs_conceded": "70",
       "sixes": "1",
       "source_player_id": "60H",
-      "split_from": "38c3881d",
       "stumpings": "0",
       "team": "Jammu and Kashmir",
       "wickets": "1"

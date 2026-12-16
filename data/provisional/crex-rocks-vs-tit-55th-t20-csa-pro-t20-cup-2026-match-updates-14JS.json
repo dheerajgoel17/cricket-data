@@ -2,6 +2,85 @@
   "date": "2026-10-25",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 120,
+      "fow": [
+        4,
+        22,
+        43,
+        53,
+        93,
+        101,
+        102,
+        125
+      ],
+      "runs": 137,
+      "team": "Titans",
+      "wickets": 8
+    },
+    {
+      "balls": 120,
+      "fow": [
+        6,
+        9,
+        28,
+        85,
+        94,
+        103,
+        106,
+        135,
+        137
+      ],
+      "runs": 137,
+      "team": "Boland",
+      "wickets": 9
+    },
+    {
+      "balls": 6,
+      "fow": [
+        4
+      ],
+      "fowb": [
+        2
+      ],
+      "runs": 9,
+      "team": "Boland",
+      "wickets": 1
+    },
+    {
+      "balls": 6,
+      "fow": [
+        2
+      ],
+      "fowb": [
+        2
+      ],
+      "runs": 9,
+      "team": "Titans",
+      "wickets": 1
+    },
+    {
+      "balls": 3,
+      "fow": [
+        1,
+        4
+      ],
+      "fowb": [
+        0,
+        3
+      ],
+      "runs": 4,
+      "team": "Titans",
+      "wickets": 2
+    },
+    {
+      "balls": 4,
+      "runs": 7,
+      "team": "Boland",
+      "wickets": 0
+    }
+  ],
   "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
   "match_type": "T20",
   "player_of_match": "",
@@ -13,7 +92,7 @@
       "date": "2026-10-25",
       "fours": "2",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Lhuan-dre Pretorius",
       "player_id": "60aa2db3",
       "points": "34",
@@ -21,6 +100,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CFT",
       "stumpings": "1",
       "team": "Titans",
       "wickets": "0"
@@ -32,7 +112,7 @@
       "date": "2026-10-25",
       "fours": "1",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Lethabo Phahlamohlaka",
       "player_id": "ffe6656f",
       "points": "21",
@@ -40,6 +120,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HVQ",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -51,7 +132,7 @@
       "date": "2026-10-25",
       "fours": "0",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Dewald Brevis",
       "player_id": "844e79d1",
       "points": "15",
@@ -59,6 +140,7 @@
       "runs": "5",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "769",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -70,7 +152,7 @@
       "date": "2026-10-25",
       "fours": "3",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Rivaldo Moonsamy",
       "player_id": "29e676b0",
       "points": "26",
@@ -78,6 +160,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5H5",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -89,7 +172,7 @@
       "date": "2026-10-25",
       "fours": "4",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Dayyaan Galiem",
       "player_id": "47c449c5",
       "points": "41",
@@ -97,6 +180,7 @@
       "runs": "31",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "1EP",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -108,7 +192,7 @@
       "date": "2026-10-25",
       "fours": "1",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Donovan Ferreira",
       "player_id": "f0af99a7",
       "points": "48",
@@ -116,6 +200,7 @@
       "runs": "28",
       "runs_conceded": "12",
       "sixes": "1",
+      "source_player_id": "2OT",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -127,7 +212,7 @@
       "date": "2026-10-25",
       "fours": "2",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Eathan Bosch",
       "player_id": "28d6c44d",
       "points": "131",
@@ -135,6 +220,7 @@
       "runs": "31",
       "runs_conceded": "30",
       "sixes": "1",
+      "source_player_id": "2OO",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "5"
@@ -146,7 +232,7 @@
       "date": "2026-10-25",
       "fours": "0",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Duan Jansen",
       "player_id": "8dc152d1",
       "points": "40",
@@ -154,6 +240,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "5TF",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "2"
@@ -165,7 +252,7 @@
       "date": "2026-10-25",
       "fours": "0",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Aphiwe Mnyanda",
       "player_id": "c3ff0454",
       "points": "0",
@@ -173,6 +260,7 @@
       "runs": "0",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "76I",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -184,7 +272,7 @@
       "date": "2026-10-25",
       "fours": "0",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Junior Dala",
       "player_id": "1cb14aa4",
       "points": "0",
@@ -192,6 +280,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "KU",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "0"
@@ -203,7 +292,7 @@
       "date": "2026-10-25",
       "fours": "0",
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
-      "opponent": "Rocks",
+      "opponent": "Boland",
       "player": "Tabraiz Shamsi",
       "player_id": "a03bba42",
       "points": "60",
@@ -211,6 +300,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "D6",
       "stumpings": "0",
       "team": "Titans",
       "wickets": "3"
@@ -230,8 +320,9 @@
       "runs": "8",
       "runs_conceded": "31",
       "sixes": "1",
+      "source_player_id": "1EY",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "3"
     },
     {
@@ -249,8 +340,9 @@
       "runs": "1",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "2PF",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "1"
     },
     {
@@ -268,8 +360,9 @@
       "runs": "1",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "5XX",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "2"
     },
     {
@@ -287,8 +380,9 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "1G9",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -306,8 +400,9 @@
       "runs": "13",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "5M6",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "1"
     },
     {
@@ -325,8 +420,9 @@
       "runs": "12",
       "runs_conceded": "10",
       "sixes": "1",
+      "source_player_id": "2OV",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -338,14 +434,15 @@
       "match_id": "crex-rocks-vs-tit-55th-t20-csa-pro-t20-cup-2026-match-updates-14JS",
       "opponent": "Titans",
       "player": "Nathan Jacobs",
-      "player_id": "003995bd",
+      "player_id": "",
       "points": "86",
       "run_outs": "0",
       "runs": "6",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "EUI",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "4"
     },
     {
@@ -363,8 +460,9 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "882",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -382,8 +480,9 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73I",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -401,8 +500,9 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "DM1",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     },
     {
@@ -420,8 +520,9 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73P",
       "stumpings": "0",
-      "team": "Rocks",
+      "team": "Boland",
       "wickets": "0"
     }
   ],
@@ -429,7 +530,7 @@
   "result_margin": "",
   "source": "crex",
   "status": "provisional",
-  "team_a": "Rocks",
+  "team_a": "Boland",
   "team_b": "Titans",
   "team_type": "club",
   "toss_decision": "bat",
