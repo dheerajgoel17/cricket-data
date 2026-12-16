@@ -216,6 +216,8 @@ def _test_starts(*docs: dict) -> tuple[set, dict]:
 
 def _first_start(row: dict, starts: dict) -> tuple | None:
     """(start, raw) of the first morning of the Test this row belongs to: the earliest start seen within ``TEST_WINDOW`` before the row's own. None for a match that is not a Test."""
+    if row.get("fmt") and row["fmt"] not in MULTI_DAY:
+        return None  # a row its book calls an ODI or a T20 is never a day of a Test, even one that shares its two names
     st = parse_ts(row.get("start_utc"))
     if st and row.get("match") in starts:
         return min((c for c in starts[row["match"]] if dt.timedelta(0) <= st - c[0] < testend.TEST_WINDOW), default=None)

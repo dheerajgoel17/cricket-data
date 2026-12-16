@@ -114,3 +114,16 @@ def test_live_listing_reads_the_books_integer_live_flag(monkeypatch):
     monkeypatch.setattr(feedl, "Swarm", Fake)
     got = feedl.live_matches(dt.datetime(2026, 12, 5, 8, tzinfo=dt.timezone.utc), [])
     assert [(m["home"], [line["kind"] for line in m["lines"]]) for m in got] == [("Pakistan U19", ["player_runs"])]
+
+
+def test_match_first_over_top_score_and_run_outs_take_the_keys_the_site_reads():
+    """15 Dec 2026: the match's "1st Over Total Runs" was filed under a side key the site has no match row for, and the top score and run outs were not read."""
+    markets = [
+        mkt("1st Over Total Runs", "1stOverTotalRuns", [("Over ", 1.85, 4.5), ("Under ", 1.85, 4.5)], base=4.5),
+        mkt("Highest Individual Score", "HighestIndividualScore", [("Over ", 1.83, 87.5), ("Under ", 1.87, 87.5)], base=87.5),
+        mkt("Total Run Outs", "TotalRunOuts", [("Over ", 2.1, 0.5), ("Under ", 1.65, 0.5)], base=0.5),
+    ]
+    _rows, fancy, _cat, left = feedl.parse_markets(markets, COMMON)
+    got = {(f["key"], f["scope"], f["team"], f["line"]) for f in fancy}
+    assert got == {("first_over", "match", None, 4.5), ("top_score", "match", None, 87.5), ("match_runouts", "match", None, 0.5)}
+    assert not left

@@ -139,7 +139,8 @@ def _cat(common: dict, name: str, player, team, line, over, under, mapped) -> di
 
 
 def _fancy(common: dict, key: str, team: str | None, line: float, over, under, **extra) -> dict:
-    f = {"match": common["match"], "home": common["team_a"], "away": common["team_b"], "start_utc": common["start_utc"], "key": key,
+    f = {"match": common["match"], "home": common["team_a"], "away": common["team_b"], "start_utc": common["start_utc"],
+         "fmt": common.get("fmt"), "competition": common.get("competition"), "key": key,
          "scope": "team" if team else "match", "team": team, "line": line, "over": over, "under": under,
          "source": common["source"], "kind": "bookmaker"}
     f.update(extra)

@@ -252,7 +252,11 @@ def parse_markets(markets: list[dict], common: dict) -> tuple[list[dict], list[d
                 team = home if "Team1" in mtype or name.startswith(home) else away
                 key = "overs_1"
             elif name == "1st Over Total Runs" or mtype == "1stOverTotalRuns":
-                key = "overs_1"
+                key = "first_over"  # the match's first over, as the other books name it
+            elif name == "Highest Individual Score":
+                key = "top_score"
+            elif name == "Total Run Outs":
+                key = "match_runouts"
             elif dkey := fancy_mod.day_runs_key(name):  # a Test's day or session total, both innings
                 key = dkey
             cat.append(_cat(common, name, None, team, line, ov, un, key))
