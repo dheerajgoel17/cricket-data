@@ -4,11 +4,12 @@ from __future__ import annotations
 import csv
 import hashlib
 import io
+import json
 import os
 import re
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -71,9 +72,17 @@ _NON_CRICKET = re.compile(
     re.I,
 )
 _SKIP_TYPES = {"Goals", "Asian Handicap"}
+_SHEET_WOMEN = re.compile(r"\bW(?:BBL|PL|CPL|T20I?)\b|\bwomen\b|\bW\b", re.I)
+_FIX_WOMEN = re.compile(r"\bwomen\b|\(w\)", re.I)
+# The sheet gives only a date. A pick on a known fixture is placed this far from its start: before it for a PreMatch row, after it for
+# an InPlay row, so the interrupted-match rules (tips_settle._posted_pre_match) see the side of the start the sheet says.
+START_MARGIN = timedelta(minutes=30)
 
 
 def tip_id_sheet(tipster_key: str, day: date, match: str, bet: str, stake: str, odds: str) -> str:
+    """The row's id from its own cells. The sheet has no row key (no id column; a row's position moves when one is inserted or removed
+    above it), so a corrected stake or price is a new id. Kept as it is: every stored EdgeGod tip and the poll cursor use these ids, and
+    the ingest ignores a duplicate id, so a position-based id would neither update a corrected row nor avoid re-adding every stored one."""
     raw = "|".join((match.strip().casefold(), bet.strip().casefold(), stake.strip(), odds.strip()))
     digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
     return f"sheet:{tipster_key}:{day.strftime('%Y%m%d')}:{digest}"
@@ -179,8 +188,8 @@ def _line_side(bet: str, ou_col: str) -> tuple[float | None, str | None, str]:
     return None, side, ""
 
 
-def map_bet(row: dict[str, str]) -> dict[str, Any] | None:
-    """Map one sheet row to a structured pick, or None to skip."""
+def map_bet(row: dict[str, str], bat_first: str = "") -> dict[str, Any] | None:
+    """Map one sheet row to a structured pick, or None to skip. ``bat_first`` is the sheet's name for the side that batted first, when known."""
     bet_type = (row.get("BET TYPE") or "").strip()
     bet = tips_parse._clean(row.get("BET") or "")
     ou = (row.get("OVERS/UNDERS/NA") or "").strip()
@@ -219,11 +228,11 @@ def map_bet(row: dict[str, str]) -> dict[str, Any] | None:
             if side is None:
                 return None
             line = tips_parse._half(_exchange_word(side_w, side), float(inn_m.group("line")))
-            # First-innings total without a named side: store as team_total on match_a when known.
-            team = match_a
-            if not team:
-                return None
-            return done({"kind": "fancy", "market": "team_total_runs", "team": team, "side": side, "line": line, "inn": 1})
+            # First-innings total without a named side: the side batting first when the scorecard says who that is,
+            # otherwise the first innings of the match whoever bats (never a guess at one side).
+            if bat_first:
+                return done({"kind": "fancy", "market": "team_total_runs", "team": bat_first, "side": side, "line": line, "inn": 1})
+            return done({"kind": "fancy", "market": "first_innings_runs", "team": "", "side": side, "line": line, "inn": 0})
         line, side, team = _line_side(bet, ou)
         if not team:
             m = _TEAM_RUNS.match(bet)
@@ -341,9 +350,109 @@ def map_bet(row: dict[str, str]) -> dict[str, Any] | None:
     return None
 
 
-def parse_rows(csv_text: str, *, since: date | None = None, seen: set[str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Parse sheet CSV into ingest tips. ``seen`` ids are skipped (cursor)."""
-    stats: dict[str, Any] = {"rows": 0, "mapped": 0, "skipped": 0, "non_cricket": 0, "duplicate": 0}
+def _window(day: date) -> list[date]:
+    return [day - timedelta(days=1), day, day + timedelta(days=1)]
+
+
+def load_fixtures(days: set[date], root: Path = ROOT) -> list[dict[str, Any]]:
+    """Fixtures on these sheet dates and the day either side: sides, start (archive, schedule) and the side that batted first (stored
+    scorecards: the toss)."""
+    from cricket_data.store import Store
+
+    want = {d for day in days for d in _window(day)}
+    out: list[dict[str, Any]] = []
+    for d in sorted(want):
+        for f in sorted((root / "value_bets" / "archive" / f"{d:%Y-%m}").glob(f"{d.isoformat()}-*.json")):
+            try:
+                doc = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            a, b = _vs(doc.get("match") or "")
+            if a and b and doc.get("start_utc"):
+                out.append({"a": a, "b": b, "date": d, "start": doc["start_utc"], "female": bool(_FIX_WOMEN.search(doc.get("match") or ""))})
+    schedule = root / "data" / "fixtures" / "upcoming.csv"
+    if schedule.is_file():
+        with schedule.open(encoding="utf-8", newline="") as fh:
+            for m in csv.DictReader(fh):
+                d = _iso_day(m.get("start_utc") or "")
+                if d in want and m.get("team_a") and m.get("team_b"):
+                    out.append({"a": m["team_a"], "b": m["team_b"], "date": d, "start": m["start_utc"], "female": m.get("gender") == "female"})
+    store = Store(root / "data")
+    for month in sorted({f"{d:%Y-%m}" for d in want}):
+        try:
+            rows = store.read("matches", month)
+        except (OSError, ValueError):
+            continue
+        for m in rows:
+            d = _iso_day(m.get("date") or "")
+            toss, call = m.get("toss_winner") or "", (m.get("toss_decision") or "").lower()
+            if d not in want or not (m.get("team_a") and m.get("team_b") and toss in (m["team_a"], m["team_b"]) and call in ("bat", "field")):
+                continue
+            first = toss if call == "bat" else (m["team_b"] if toss == m["team_a"] else m["team_a"])
+            out.append({"a": m["team_a"], "b": m["team_b"], "date": d, "start": "", "female": m.get("gender") == "female", "bat_first": first})
+    return out
+
+
+def _iso_day(raw: str) -> date | None:
+    try:
+        return date.fromisoformat(raw[:10])
+    except ValueError:
+        return None
+
+
+def _when(value: Any) -> datetime | None:
+    try:
+        st = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return st if st.tzinfo else st.replace(tzinfo=timezone.utc)
+
+
+def fixture_facts(day: date, match: str, series: str, fixtures: list[dict[str, Any]]) -> tuple[datetime | None, str]:
+    """The sheet row's fixture start and the sheet's name for the side that batted first ("" when unknown), each only when exactly one
+    known fixture fits: both sides named by the sheet, the same gender, on the sheet date (else the day either side)."""
+    from .tips_settle import _team_match
+
+    a, b = _vs(match)
+    if not (a and b):
+        return None, ""
+    female = bool(_SHEET_WOMEN.search(f"{series} {match}"))
+    near: dict[date, list[tuple[dict[str, Any], str]]] = {}
+    for f in fixtures:
+        if f.get("female", female) != female or f["date"] not in _window(day):
+            continue
+        sides = (f["a"], f["b"])
+        hit_a, hit_b = _team_match(a, sides, female, prefix=True), _team_match(b, sides, female, prefix=True)
+        if hit_a and hit_b and hit_a != hit_b:
+            near.setdefault(f["date"], []).append((f, hit_a))
+    start, first = None, ""
+    for d in (day, day - timedelta(days=1), day + timedelta(days=1)):
+        starts = {st for f, _ in near.get(d, ()) if (st := _when(f["start"])) is not None}
+        if starts:
+            start = next(iter(starts)) if len(starts) == 1 else None
+            break
+    for d in (day, day - timedelta(days=1), day + timedelta(days=1)):
+        firsts = {(a if f["bat_first"] == hit_a else b) for f, hit_a in near.get(d, ()) if f.get("bat_first")}
+        if firsts:
+            first = next(iter(firsts)) if len(firsts) == 1 else ""
+            break
+    return start, first
+
+
+def _posted(day: date, start: datetime | None, phase: str) -> str:
+    """When the pick was posted, as far as the sheet tells: by the fixture start (PreMatch before it, InPlay after it), else noon UTC."""
+    if start is None:
+        at = datetime(day.year, day.month, day.day, 12, 0, 0, tzinfo=timezone.utc)
+    else:
+        at = start + START_MARGIN if re.search(r"in\s*-?\s*play", phase or "", re.I) else start - START_MARGIN
+    return at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def parse_rows(csv_text: str, *, since: date | None = None, seen: set[str] | None = None,
+               fixtures: list[dict[str, Any]] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Parse sheet CSV into ingest tips. ``seen`` ids are skipped (cursor). ``fixtures`` (``load_fixtures``; read from the repo when
+    None) give a row its fixture start and batting order."""
+    stats: dict[str, Any] = {"rows": 0, "mapped": 0, "skipped": 0, "non_cricket": 0, "duplicate": 0, "start_known": 0}
     tips: list[dict[str, Any]] = []
     have = set(seen or ())
     floor = since or DEFAULT_FLOOR
@@ -354,6 +463,16 @@ def parse_rows(csv_text: str, *, since: date | None = None, seen: set[str] | Non
         stats["status"] = "no_header"
         return [], stats
     header = [(c or "").strip() for c in rows[hdr_i]]
+    if fixtures is None:  # only the dates of rows not read before: the archive is large and the cursor skips the rest
+        fresh = set()
+        for r in rows[hdr_i + 1:]:
+            if r and (d := _parse_day(r[0])) and d >= floor:
+                cells = {header[j]: (r[j] if j < len(r) else "").strip() for j in range(len(header))}
+                if (cells.get("BET TYPE") or "") in _SKIP_TYPES or _NON_CRICKET.search(f"{cells.get('BET') or ''} {cells.get('BET TYPE') or ''}"):
+                    continue
+                if tip_id_sheet(KEY, d, cells.get("MATCH") or "", cells.get("BET") or "", cells.get("STAKE") or "", cells.get("ODDS") or "") not in have:
+                    fresh.add(d)
+        fixtures = load_fixtures(fresh) if fresh else []
     for raw in rows[hdr_i + 1:]:
         if not raw or not (raw[0] or "").strip():
             continue
@@ -374,13 +493,14 @@ def parse_rows(csv_text: str, *, since: date | None = None, seen: set[str] | Non
         if ext_id in have:
             stats["duplicate"] += 1
             continue
-        pick = map_bet(row)
+        start, bat_first = fixture_facts(day, row.get("MATCH") or "", row.get("SERIES") or "", fixtures)
+        pick = map_bet(row, bat_first)
         if not pick:
             stats["skipped"] += 1
             continue
         match_a = pick.pop("match_a", "")
         match_b = pick.pop("match_b", "")
-        posted = datetime(day.year, day.month, day.day, 12, 0, 0, tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
+        posted = _posted(day, start, row.get("PreMatch/InPlay") or "")
         text = f"{row.get('MATCH') or ''}\n{bet} @ {odds} · {stake}u".strip()
         tip: dict[str, Any] = {
             "id": ext_id,
@@ -397,6 +517,9 @@ def parse_rows(csv_text: str, *, since: date | None = None, seen: set[str] | Non
         if match_a and match_b:
             tip["match_a"] = match_a
             tip["match_b"] = match_b
+        if start is not None:
+            tip["start_utc"] = start.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+            stats["start_known"] += 1
         tips.append(tip)
         have.add(ext_id)
         stats["mapped"] += 1
@@ -421,6 +544,7 @@ def fetch_tips(
     seen: set[str] | None = None,
     csv_text: str | None = None,
     diagnostics: dict[str, Any] | None = None,
+    fixtures: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], set[str]]:
     """Fetch + map EdgeGod sheet tips. Returns (tips, updated_seen_ids)."""
     read: dict[str, Any] = diagnostics if diagnostics is not None else {}
@@ -428,7 +552,7 @@ def fetch_tips(
     if not body:
         read.setdefault("status", "empty")
         return [], set(seen or ())
-    tips, stats = parse_rows(body, since=since, seen=seen)
+    tips, stats = parse_rows(body, since=since, seen=seen, fixtures=fixtures)
     read.update(stats)
     read["posts"] = stats.get("rows", 0)
     new_seen = set(seen or ()) | {t["id"] for t in tips}

@@ -553,6 +553,8 @@ def cmd_fixtures(a: argparse.Namespace) -> int:
             archive_root = None
         rows = _merge_fixtures(rows, out, checked, archive_root=archive_root,
                                reconciled=_reconciled_schedule_ids(Path(a.data_dir)))
+        from .crex_schedule import close_overdue
+        rows = close_overdue(rows, checked)
         buf = io.StringIO(newline="")
         w = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator="\n")
         w.writeheader()
