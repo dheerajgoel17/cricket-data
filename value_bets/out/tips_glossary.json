@@ -1,5 +1,11 @@
 {
  "aliases": {
+  "rocking_bets": {
+   "sydney": {
+    "name": "Sydney Sixers",
+    "seen": 1
+   }
+  },
   "tc_edge": {
    "aus": {
     "name": "Australia Women",
@@ -13,8 +19,22 @@
     "name": "India",
     "seen": 1
    },
+   "sl": {
+    "name": "Sri Lanka Women",
+    "seen": 1
+   },
    "wi": {
     "name": "West Indies Women",
+    "seen": 1
+   }
+  },
+  "the_boss": {
+   "heat": {
+    "name": "Brisbane Heat",
+    "seen": 1
+   },
+   "sydney": {
+    "name": "Sydney Sixers",
     "seen": 1
    }
   }
