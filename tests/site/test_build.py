@@ -1,4 +1,6 @@
+import io
 import json
+import zipfile
 from datetime import datetime, timezone
 
 import synth
@@ -1166,3 +1168,57 @@ def test_matchup_companions_on_player_shards(tmp_path):
     assert "mw" in shard and shard["mw"]["p"]
     # at least one innings has pace or spin balls
     assert any(shard["mw"]["pb"][k] or shard["mw"]["sb"][k] for k in range(len(shard["mw"]["p"])) if shard["mw"]["p"][k] == brook)
+
+
+def _store_matches(data_dir, rows):
+    """The store's own file shape: data/matches/<month>.csv.gz, which the builder reads for a row's month."""
+    import csv as _csv
+    import gzip
+    (data_dir / "matches").mkdir(parents=True, exist_ok=True)
+    fields = sorted({k for r in rows for k in r})
+    buf = io.StringIO(newline="")
+    w = _csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    with gzip.open(data_dir / "matches" / "2026-12.csv.gz", "wt", encoding="utf-8", newline="") as fh:
+        fh.write(buf.getvalue())
+
+
+def test_a_finished_row_with_no_source_doc_gets_its_card_from_base_by_identity(tmp_path):
+    """A fixture the source never scraped has no provisional doc, so the stamped path finds nothing. Base has the match under its
+    own id: the same day, both sides, the same gender and format is the candidate, and the card validator still decides."""
+    def overs(bat, bowler, runs):
+        return [{"over": n, "deliveries": [
+            {"batter": bat, "non_striker": "Other", "bowler": bowler, "runs": {"total": runs, "batter": runs}}
+            for _ in range(6)]} for n in range(20)]
+    doc = {"info": {"match_type": "T20", "gender": "male", "dates": ["2026-12-10"],
+                    "teams": ["Alpha", "Beta"], "venue": "Venue", "overs": 20,
+                    "outcome": {"winner": "Alpha", "by": {"runs": 120}},
+                    "registry": {"people": {"A": "a1", "B": "b1", "Other": "o1"}}},
+           "innings": [{"team": "Alpha", "overs": overs("A", "B", 1)},
+                       {"team": "Beta", "overs": overs("B", "A", 0)}]}
+    z = tmp_path / "base.zip"
+    with zipfile.ZipFile(z, "w") as archive:
+        archive.writestr("10.json", json.dumps(doc))
+    _store_matches(tmp_path, [{"match_id": "10", "date": "2026-12-10", "team_a": "Alpha", "team_b": "Beta",
+                               "gender": "male", "match_type": "T20"}])
+    row = {"start": "2026-12-10T12:00Z", "fmt": "T20", "gender": "male", "a": "Alpha", "b": "Beta", "venue": "",
+           "series": "Alpha v Beta", "status": "Started", "result": "", "source": "books"}
+    B._attach_completed_cards([row], tmp_path, {}, z)
+    assert row["status"] == "Completed"
+    assert row["archivedFinal"]["summary"] == "Alpha won by 120 runs"
+    assert row["result"] == "Alpha won by 120 runs"
+    # The venue rule still refuses a row that names a different ground.
+    entry = (B.parse_match("10", doc), doc["info"])
+    assert B._completed_base_card({"status": "Completed", "start_utc": "2026-12-10T12:00Z", "format": "T20", "gender": "male",
+                                   "team_a": "Alpha", "team_b": "Beta", "venue": "Other Ground", "result": ""}, entry) is None
+    assert B._completed_base_card({"status": "Completed", "start_utc": "2026-12-10T12:00Z", "format": "T20", "gender": "male",
+                                   "team_a": "Alpha", "team_b": "Beta", "venue": "", "result": ""}, entry)["summary"] == "Alpha won by 120 runs"
+    # Two matches that day with the same two sides: no card, rather than the wrong one.
+    _store_matches(tmp_path, [
+        {"match_id": "10", "date": "2026-12-10", "team_a": "Alpha", "team_b": "Beta", "gender": "male", "match_type": "T20"},
+        {"match_id": "11", "date": "2026-12-10", "team_a": "Alpha", "team_b": "Beta", "gender": "male", "match_type": "T20"}])
+    twin = {**row, "archivedFinal": None, "status": "Started", "result": ""}
+    twin.pop("archivedFinal")
+    B._attach_completed_cards([twin], tmp_path, {}, z)
+    assert "archivedFinal" not in twin and twin["status"] == "Started"
