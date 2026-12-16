@@ -9,11 +9,6 @@
   "start_utc": "2026-12-17T03:15:00Z",
   "alerted_at": "2026-12-15T17:35:46.333379+00:00"
  },
- "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-16|batter_fours||Ibrahim Zadran under 2.5|2.5|under": {
-  "edge": 0.0568,
-  "start_utc": "2026-12-16T14:30:00Z",
-  "alerted_at": "2026-12-15T19:36:12.841251+00:00"
- },
  "female|Bangladesh Women|New Zealand Women|2026-12-17|top_batter_team|New Zealand Women|Brooke Halliday||": {
   "edge": 0.0952,
   "start_utc": "2026-12-17T22:00:00Z",
