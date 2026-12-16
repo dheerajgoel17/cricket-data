@@ -512,3 +512,30 @@ test("a home page that lists fixtures but no live ones does not tag every life h
   assert.equal(hit.status, "live");
   assert.equal("homeLive" in hit, false, "no live match on the home page is not a list of zeros");
 });
+
+test("no listed match is in play past its longest length, a frozen chase included; a Test inside its days and a one-day game in progress are left alone", async () => {
+  // the shape of 16 Dec 2026: one-day Plate games the source's list still showed in play hours after their pages froze mid-chase
+  const now = Date.parse("2026-12-16T15:00:00Z"), ago = (h) => now - h * 3600e3;
+  const item = (mf, fo, t, comment1, team1, team2) => ({ team1, team2, fo, mf, link: `/match/${mf}`, t, s1: "245-8", o1: "50.0", s2: "180-6", o2: "40.0", status: 1, statusText: "Live", comment1 });
+  const list = pageHtml({ [FIXTURE]: [
+    item("od1", "ODI", ago(11.5), "Mizoram need 66 runs in 60 balls", "Sikkim", "Mizoram"),
+    item("od2", "ODI", ago(11.5), "Target revised to 220 (VJD), Nagaland need 40 runs", "Manipur", "Nagaland"),
+    item("od3", "ODI", ago(10.5), "Meghalaya reduced to 44 overs a side", "Arunachal", "Meghalaya"),
+    item("t1", "T20", ago(7), "Delta need 12 runs in 9 balls", "Gamma", "Delta"),
+    item("ts", "Test", ago(3 * 24), "Day 4: Session 2", "Alpha", "Beta"),
+    item("od4", "ODI", ago(3), "Bihar need 66 runs in 60 balls", "Goa", "Bihar"),
+  ] });
+  const frozen = pageHtml({ [LIVE]: { team1_f_n: "Sikkim", team2_f_n: "Mizoram", status: 1, score1: "245-8", over1: "50.0", score2: "180-6", over2: "40.0", comment1: "Mizoram need 66 runs in 60 balls" } });
+  const feed = createFeed({
+    base: () => "https://src.test", getJson: async () => ({}), getText: async () => "", loadIdentity: async () => NO_IDENTITY, cardBudgetMs: Infinity, now: () => now,
+    getHtml: async (url) => (url.endsWith("/match/od1") ? frozen : url.includes("/match/") ? "" : list),
+  });
+  const by = Object.fromEntries((await feed.snapshot()).matches.map((m) => [m.id, m]));
+  for (const id of ["od1", "od2", "od3", "t1"]) {
+    assert.equal(by[id]?.status, "final", `${id}: past its longest length, shown as over`);
+    assert.equal(by[id].summary, "", `${id}: no mid-match line`);
+    assert.ok(by[id].teams.some((t) => t.display), `${id}: its score is kept`);
+  }
+  assert.equal(by.ts?.status, "live", "a Test on its fourth day is still on");
+  assert.equal(by.od4?.status, "live", "a one-day game three hours in is left alone");
+});
