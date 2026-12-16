@@ -76,7 +76,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45  # a refit after a long gap tops up two months of weather data; the normal hourly run takes ~12
     env:
       CV_SOURCES: ${{ vars.CV_SOURCES }}
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
@@ -97,7 +97,9 @@ jobs:
       - name: Install
         run: pip install -e ".[value-bets]"
       - name: Refit prop model (weekly / on demand)
-        if: github.event.schedule == '0 7 * * 0' || inputs.refit
+        # The hourly cron is the other schedule entry; "not hourly" reaches the Sunday window without depending on how
+        # GitHub currently spells the cron string in github.event.schedule (the old equality condition skipped every week).
+        if: (github.event_name == 'schedule' && github.event.schedule != '30 * * * *') || inputs.refit
         env:
           CV_WEATHER_FETCH: "1"  # top up the Open-Meteo venue/day weather cache for new matches (free, no key)
         run: python -m value_bets.backtest
