@@ -193,6 +193,62 @@ export function archivedFinalFromStore(store, fx) {
 }
 
 /**
+ * The full batting and bowling card of a finished match, read from the stored rows of its competition (`ev/E.json`), for a fixture page whose
+ * live card is gone and whose saved final has team totals only. `base` is that totals-only final (from `archivedFinalFromStore`); its innings
+ * get the player rows and everything else is kept. Null when the match is not in the store, the build has no file for its competition, or no
+ * row could be placed. A scraped row with no innings number (`i` 0) goes to its side's innings only when that side batted once; a scraped
+ * dismissal is unknown (`k` < 0) and stays blank, never "not out". Player ids are the store's, kept apart from the source's (`pid`, not `id`).
+ */
+export async function storeScorecard(store, fx, base) {
+  const m = matchIndexForFixture(store, fx);
+  if (m < 0 || !base?.card?.length || typeof store.eventFile !== "function") return null;
+  const M = store.M;
+  const e = M.e?.[m];
+  if (!(e >= 0)) return null;
+  let d = null;
+  try { d = await store.eventFile(e); } catch { return null; }
+  if (!d) return null;
+  const inns = M.inn?.[m] || [];
+  const bpo = Number(M.bpo?.[m]) || 6;
+  const kinds = store.index?.kinds || [];
+  const teamOf = (ix) => store.teams?.[ix]?.n || (typeof store.teamName === "function" ? store.teamName(ix, true) : "");
+  const nameOf = (p) => (typeof store.playerName === "function" ? store.playerName(p) : store.P?.nm?.[p]) || "";
+  const pidOf = (p) => store.P?.id?.[p] || "";
+  const only = (keep) => { const hits = inns.map((row, k) => (Array.isArray(row) && keep(row[0]) ? k : -1)).filter((k) => k >= 0); return hits.length === 1 ? hits[0] : -1; };
+  // the innings (index into `inns`) a row belongs to: its own number when it has one, else the one innings that fits its side
+  const batSlot = (i, t) => (i >= 1 ? (inns[i - 1]?.[0] === t ? i - 1 : -1) : only((x) => x === t));
+  const bowlSlot = (i, t) => (i >= 1 ? (Array.isArray(inns[i - 1]) && inns[i - 1][0] !== t ? i - 1 : -1) : only((x) => x !== t));
+  const bat = inns.map(() => []), bowl = inns.map(() => []);
+  const B = d.bat || {}, W = d.bowl || {};
+  for (let k = 0; k < (B.m?.length || 0); k++) {
+    if (B.m[k] !== m) continue;
+    const s = batSlot(B.i[k], B.t[k]), name = nameOf(B.p[k]);
+    if (s < 0 || !name) continue;
+    const runs = B.r[k], balls = B.b[k], kind = B.k[k];
+    const how = kind > 0 ? { out: kinds[kind] !== "retired hurt", dismissal: kinds[kind] || "out" } : kind === 0 ? { out: false, dismissal: "not out" } : {};
+    bat[s].push({ o: B.o?.[k] || 0, at: k, row: { pid: pidOf(B.p[k]), name, team: teamOf(B.t[k]), runs, balls, fours: B.f[k], sixes: B.s[k],
+      sr: balls > 0 ? (100 * runs) / balls : null, ...how } });
+  }
+  for (let k = 0; k < (W.m?.length || 0); k++) {
+    if (W.m[k] !== m) continue;
+    const s = bowlSlot(W.i[k], W.t[k]), name = nameOf(W.p[k]);
+    if (s < 0 || !name) continue;
+    const n = W.n[k], conceded = W.c[k];
+    bowl[s].push({ pid: pidOf(W.p[k]), name, team: teamOf(W.t[k]), overs: oversFromBalls(n, bpo), conceded, wickets: W.w[k], econ: n > 0 ? (bpo * conceded) / n : null });
+  }
+  let placed = false;
+  const card = base.card.map((inn) => {
+    const j = (inn.n || 0) - 1, row = inns[j];
+    if (!Array.isArray(row) || teamKey(teamOf(row[0])) !== teamKey(inn.team)) return inn; // the saved innings is not this stored one: leave it as it was
+    const batters = bat[j].sort((x, y) => (x.o && y.o ? x.o - y.o : x.at - y.at)).map((x) => x.row);
+    if (batters.length || bowl[j].length) placed = true;
+    const ex = row[15];
+    return { ...inn, batters, bowlers: bowl[j], ...(typeof ex === "number" && ex >= 0 && !inn.extras ? { extras: { byes: 0, legByes: 0, wides: 0, noBalls: 0, penalty: 0, total: ex } } : {}) };
+  });
+  return placed ? { ...base, card, cardSource: "store" } : null;
+}
+
+/**
  * Every innings chart for a match index, labelled by batting side name when possible.
  * `bpo` defaults from `M.bpo[m]` or 6.
  */

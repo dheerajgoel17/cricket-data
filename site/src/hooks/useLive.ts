@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { bookFixtures, fixtureInBooks, fixtureScoreMatch, liveForFixture } from "@cricket/engine/live.js";
-import { archivedFinalFromStore } from "@cricket/engine/innings-charts.js";
+import { archivedFinalFromStore, storeScorecard } from "@cricket/engine/innings-charts.js";
 import { useDataMaybe } from "@/lib/data";
 import { linesQuery, liveQuery } from "@/lib/queries";
 
@@ -23,5 +23,18 @@ export function useLiveMatch(fixture: { a?: string; b?: string; start?: string; 
     if (!fixture || !data?.matchesReady) return null;
     return archivedFinalFromStore(data.store, fixture);
   }, [fixture, data?.matchesReady, data?.store]);
-  return { ...q, match: fixtureScoreMatch(eligible, archived) };
+  // A saved final with team totals only gets its batting and bowling rows from the stored competition file, read once per fixture.
+  const totalsOnly = !!archived && !hasPlayers(archived);
+  const full = useQuery({
+    queryKey: ["store-scorecard", fixture?.start, fixture?.a, fixture?.b],
+    queryFn: async () => (await storeScorecard(data!.store, fixture, archived)) ?? null,
+    enabled: totalsOnly && !!fixture && !!data?.matchesReady,
+    staleTime: Infinity,
+  });
+  return { ...q, match: fixtureScoreMatch(eligible, (totalsOnly && full.data) || archived) };
+}
+
+function hasPlayers(m: unknown): boolean {
+  const card = (m as { card?: { batters?: unknown[]; bowlers?: unknown[] }[] } | null)?.card;
+  return Array.isArray(card) && card.some((i) => (i?.batters?.length || 0) + (i?.bowlers?.length || 0) > 0);
 }
