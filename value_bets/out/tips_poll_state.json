@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "entry": true,
-      "first_held_at": "2026-12-16T09:26:15.192333+00:00",
-      "id": "x:2133125381079359857",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-16T09:01:37Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2133125381079359857"
-      },
-      "last_try_at": "2026-12-16T09:31:03.049486+00:00",
-      "public": false,
-      "sealed": "CUdI5+RHKFqpLJl9Fjzcf1Q+cLbP2uRCXuyHk7k41b36ZGnWMIdb/11jdupOI+7IgBcidZpLWpgfkXFsSybAOUaBdkumGwV3aH4IeBY/sAaMVozAoOsw25xsXZzmdbwTiz4y6EZTKtUAPqQ5oHHVH6pOaI4IoTdIGoZd7zMTzhoodZwc51qn+rldH7sMmHAMe3AhBg7G/hwjZJ8m08nHkL5dOqWYYS7owQ==",
-      "tipster_key": "tc_edge",
-      "tries": 2,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "sheet": {
     "edgegod": [
       "sheet:edgegod:20261101:0dc1409152af",
@@ -199,7 +180,7 @@
     "match_adda_plays": 225
   },
   "x": {
-    "CricketRahul7": 2133112360567291947,
+    "CricketRahul7": 2133125717940736510,
     "Cricket___07": 2133117299884544311,
     "TradeCric": 2133127698642092374,
     "iamenaam": 2133109253187772631,
