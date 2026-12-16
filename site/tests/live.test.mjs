@@ -5,6 +5,7 @@ import {
   matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue,
 } from "@cricket/engine/live.js";
 import { sameFixture } from "@cricket/engine/lines.js";
+import { homeRailLive } from "@cricket/engine/live.js";
 
 import { identityIndex } from "@cricket/engine/identity.js";
 
@@ -1956,4 +1957,13 @@ test("scheduledLive: a Test or first-class game our schedule carries as Started 
   assert.equal(scheduledLive([], [row("Test")], "", now).length, 1);
   assert.equal(scheduledLive([], [row("T20")], "", Date.parse("2026-12-13T06:00:00Z")).length, 0);
   assert.equal(scheduledLive([], [row("FC", "Completed")], "", now).length, 0);
+});
+
+test("homeRailLive hides every live match the source's home strip omits", () => {
+  assert.equal(homeRailLive({ status: "live", homeLive: true }), true);
+  assert.equal(homeRailLive({ status: "live" }), true, "no flag on an older body: keep showing it");
+  assert.equal(homeRailLive({ status: "live", homeLive: false, inplayPriced: true }), false, "a priced live match is hidden too: the rail leads with real-time updates, not prices");
+  assert.equal(homeRailLive({ status: "live", homeLive: false }), false, "an unpriced life off the strip is hidden");
+  assert.equal(homeRailLive({ status: "final", homeLive: true }), false);
+  assert.equal(homeRailLive(null), false);
 });

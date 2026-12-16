@@ -63,7 +63,11 @@ export function gapShown(m, got) {
   return status === "live" || status === "final";
 }
 
-/** Home shows only lives present on the source's live strip. Older cached bodies keep their previous behaviour. */
+/**
+ * Home shows only lives present on the source's live strip, priced or not: the rail leads with matches that are
+ * updating in real time, and a delayed scorecard-only life stays findable in search and on its own match page.
+ * Older cached bodies carry no flag and keep their previous behaviour (nothing is hidden).
+ */
 export function homeRailLive(hit) {
   return hit?.status === "live" && hit.homeLive !== false;
 }

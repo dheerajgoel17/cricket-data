@@ -6,6 +6,7 @@ import { teamKey } from "./lines.js";
 const RESULT_WORD = { 0: "won", 1: "Tie", 2: "No Result", 3: "Draw" };
 
 function oversFromBalls(balls, bpo = 6) {
+  if (balls === null || balls === undefined || balls === "") return null; // no ball count recorded: blank, never "0 ov" (Number(null) is 0)
   const n = Number(balls), bp = Number(bpo) || 6;
   if (!Number.isFinite(n) || n < 0 || bp < 1) return null;
   return Math.floor(n / bp) + (n % bp) / 10;
@@ -174,8 +175,9 @@ export function archivedFinalFromStore(store, fx) {
   }
   let summary = String(fx.result || "").trim();
   if (!summary) {
-    const r = M.r?.[m], w = M.w?.[m];
-    if (r === 0 && w >= 0) summary = `${nameOf(w)} won`;
+    const r = M.r?.[m], w = M.w?.[m], winner = w >= 0 ? nameOf(w) : "";
+    // no name for the winner index: leave the result line empty rather than publish the bare word "won"
+    if (r === 0) { if (winner) summary = `${winner} won`; }
     else if (RESULT_WORD[r]) summary = RESULT_WORD[r];
   }
   return {

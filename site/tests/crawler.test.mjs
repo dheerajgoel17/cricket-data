@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import middleware, { CRAWLER, crawlerSharePath } from "../middleware.js";
+import middleware, { CRAWLER, crawlerSharePath, sameMac } from "../middleware.js";
 import { ASSISTANT_UA, BOT_UA } from "../packages/engine/guard.js";
 
 const yes = [
@@ -114,4 +114,12 @@ test("a copied Match Fancy URL reaches the share page with its market", () => {
   assert.equal(crawlerSharePath(new URL("https://x.test/fixture/2026-10-29-a-v-b/fancy?fm=match_sixes&sc=1")), "fixture/2026-10-29-a-v-b/fancy/match_sixes/1");
   assert.equal(crawlerSharePath(new URL("https://x.test/fixture/2026-10-29-a-v-b/fancy?fm=match_sixes")), "fixture/2026-10-29-a-v-b/fancy/match_sixes/-1");
   assert.equal(crawlerSharePath(new URL("https://x.test/fixture/2026-10-29-a-v-b/fancy")), "fixture/2026-10-29-a-v-b/fancy");
+});
+
+test("sameMac compares the whole MAC without an early exit", () => {
+  assert.equal(sameMac("0123456789abcdef", "0123456789abcdef"), true);
+  assert.equal(sameMac("0123456789abcdef", "0123456789abcdee"), false);
+  assert.equal(sameMac("0123456789abcdef", "0123456789abcdef0"), false);
+  assert.equal(sameMac("", ""), false, "an empty MAC never matches");
+  assert.equal(sameMac(undefined, "abc"), false);
 });

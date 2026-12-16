@@ -139,3 +139,28 @@ test("archivedFinalFromStore refuses two same-day meetings of the same sides", (
   assert.equal(matchIndexForFixture(store, fx), -1);
   assert.equal(archivedFinalFromStore(store, fx), null);
 });
+
+test("archivedFinalFromStore leaves a missing ball count blank and never says a nameless side won", () => {
+  const store = {
+    n: 1,
+    teams: [{ n: "Alpha" }, { n: "Beta" }],
+    index: { formats: ["T20"] },
+    teamName: (i) => (i === 0 ? "Alpha" : i === 1 ? "Beta" : ""),
+    M: {
+      id: ["m3"],
+      d: ["2026-12-15"],
+      f: [0],
+      a: [0],
+      b: [1],
+      w: [5],
+      r: [0],
+      inn: [[[0, 169, 6, null], [1, 150, 8, 120]]],
+      bpo: [6],
+    },
+  };
+  const fx = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-15T16:00Z", fmt: "T20" };
+  const card = archivedFinalFromStore(store, fx);
+  assert.equal(card.summary, "", "no team name for the winner index: no bare \"won\"");
+  assert.equal(card.card[0].overs, null, "no ball count recorded: blank, not 0 ov");
+  assert.equal(card.card[1].overs, 20, "120 balls at 6 an over is 20 overs");
+});

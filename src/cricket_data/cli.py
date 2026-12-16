@@ -134,6 +134,9 @@ def _landed_pairs(store: Store, since: date) -> set[tuple[str, frozenset]]:
     return pairs
 
 
+INCOMPLETE_RETRY_DAYS = 90  # a result-only card older than this drops out of the retry queue (Base is the backstop)
+
+
 def _retry_order(slugs: list[str], hour: int) -> list[str]:
     """Keep the newest gaps in every run and rotate the rest so the per-run cap cannot strand older cards."""
     head, rest = slugs[:8], slugs[8:]
@@ -182,7 +185,8 @@ def _cmd_update(a: argparse.Namespace, browser) -> int:
         # Result-only shells stay on the scrape queue until a full scorecard arrives or Base lands.
         known = {d["match_id"].removeprefix("crex-") for _, d in read_docs(store)
                  if str(d.get("match_id", "")).startswith("crex-") and provisional_complete(d)}
-        incomplete = incomplete_crex_slugs(store)
+        floor = date.today() - timedelta(days=a.incomplete_retry_days)
+        incomplete = incomplete_crex_slugs(store, floor)
         # finished games on our own schedule that are not saved yet, so their lines settle the same day instead of waiting for Base
         known_all = known | _reconciled_slugs(store)
         landed = _landed_pairs(store, since)
@@ -639,6 +643,8 @@ def _add_update_options(p: argparse.ArgumentParser, *, dataset: str, provisional
     p.add_argument("--dataset", default=dataset, help=f"Base zip to download (default: {dataset})")
     p.add_argument("--zip", help="use a local zip instead of downloading")
     p.add_argument("--provisional-days", type=int, default=provisional_days)
+    p.add_argument("--incomplete-retry-days", type=int, default=INCOMPLETE_RETRY_DAYS,
+                   help=f"oldest result-only scorecard still re-scraped each run, in days (default: {INCOMPLETE_RETRY_DAYS})")
     p.add_argument("--enable-scraper", action="store_true", help="enable web scraping from public sources")
     p.add_argument("--backfill-batch-size", type=int, default=5,
                    help="number of historical missing matches to backfill per run (default: 5, 0 to disable)")

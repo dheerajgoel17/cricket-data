@@ -63,9 +63,13 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       // The home page now embeds compact top matches rather than /fixture/getFixture rows.
       // If the home request fails, keep the old all-live rail instead of hiding every match.
       const top = pageState(homeHtml)?.desktopTopMatchesRaw;
-      const homeLiveIds = top && !Array.isArray(top) && typeof top === "object"
+      // A home page that parses fixtures but names no live match is not evidence that nothing is live: the source's home
+      // page has dropped its live strip before. An empty set would tag every life `homeLive:false` and blank the rail, so it
+      // is treated like a home read that failed — no flag, and the rails keep showing lives until a later read names one.
+      const homeIds = top && !Array.isArray(top) && typeof top === "object"
         ? new Set(Object.keys(top))
         : homeRows.length ? new Set(homeRows.filter((m) => m.status === "live").map((m) => String(m.id || m.url))) : null;
+      const homeLiveIds = homeIds?.size ? homeIds : null;
       const books = bookFixtures(booksDoc), listed = pricedLive(available, books);
       const sourceLive = available.filter((m) => m.status === "live");
       const livePriced = new Set();
