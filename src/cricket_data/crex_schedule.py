@@ -106,6 +106,29 @@ def merge_rows(*groups: list) -> list[dict]:
     return sorted(out.values(), key=lambda r: (r["start_utc"], r["match_id"]))
 
 
+def max_play_hours(fmt: str) -> float:
+    """The longest a match runs from its start, delays and breaks included; the same numbers as ``maxPlayMs`` in the site's live feed."""
+    if fmt in ("Test", "FC"):
+        return (6 if fmt == "Test" else 5) * 24
+    return 6 if fmt in ("T20", "T10", "Hundred") else 10
+
+
+def close_overdue(rows: list[dict], now: datetime) -> list[dict]:
+    """A row a page still calls Live, with no result, past its longest length is no longer in play: Completed for limited overs, Started for a Test or
+    first-class game (as ``_merge_fixtures`` carries one with no result). 16 Dec 2026: one-day games the source still listed in play stayed Live for hours."""
+    out = []
+    for r in rows:
+        try:
+            start = datetime.fromisoformat(r["start_utc"].replace("Z", "+00:00"))
+        except (KeyError, ValueError):
+            out.append(r)
+            continue
+        if r.get("status") == "Live" and not r.get("result") and (now - start).total_seconds() > max_play_hours(r.get("format") or "") * 3600:
+            r = {**r, "status": "Started" if r.get("format") in ("Test", "FC") else "Completed"}
+        out.append(r)
+    return out
+
+
 def _fetch(path: str, timeout: int = 40) -> str:
     req = urllib.request.Request(
         f"{host('LIVE_SOURCE_BASE')}{path}",

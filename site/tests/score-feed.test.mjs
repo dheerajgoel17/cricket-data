@@ -168,6 +168,6 @@ test("a match page that can no longer be read is not used for ever: its old stat
   const soon = await feed.snapshot();
   assert.equal(soon.matches[0]?.status, "live", "a page that failed a minute ago still stands in");
   t += 10 * 60e3;
-  const later2 = await feed.snapshot(); console.log("DBG", JSON.stringify(soon.reads), JSON.stringify(later2.reads), later2.matches.map((m) => [m.status, m.summary]));
+  const later2 = await feed.snapshot();
   assert.ok(!later2.matches.some((m) => m.status === "live"), "ten minutes on, the old page no longer keeps the match in play");
 });
