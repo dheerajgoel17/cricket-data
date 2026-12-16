@@ -10,6 +10,7 @@ import {
   matchInningsCharts,
   matchIndexForFixture,
   archivedFinalFromStore,
+  storeScorecard,
 } from "../packages/engine/innings-charts.js";
 import { fixtureScoreMatch, teamScore } from "../packages/engine/live.js";
 
@@ -163,4 +164,66 @@ test("archivedFinalFromStore leaves a missing ball count blank and never says a 
   assert.equal(card.summary, "", "no team name for the winner index: no bare \"won\"");
   assert.equal(card.card[0].overs, null, "no ball count recorded: blank, not 0 ov");
   assert.equal(card.card[1].overs, 20, "120 balls at 6 an over is 20 overs");
+});
+
+// A finished match whose live card and schedule row are gone: totals from matches.json, players from the competition file.
+function cardStore(ev) {
+  return {
+    n: 1,
+    teams: [{ n: "Alpha" }, { n: "Beta" }],
+    index: { formats: ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"], kinds: ["", "bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket", "run out", "retired out", "obstructing the field", "other", "retired hurt"] },
+    P: { id: ["s1", "s2", "s3", "s4"], nm: ["A One", "A Two", "B One", "B Two"] },
+    playerName(i) { return this.P.nm[i]; },
+    eventFile: async (e) => (e === 3 ? ev : null),
+    M: { id: ["m9"], d: ["2026-12-02"], f: [0], e: [3], a: [0], b: [1], w: [1], r: [0], bpo: [6],
+      inn: [[[0, 131, 10, 118, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7], [1, 164, 2, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5]]] },
+  };
+}
+const fx9 = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-02T08:00Z", fmt: "T20" };
+
+test("storeScorecard fills the batting and bowling of an aged-off final", async () => {
+  const ev = {
+    // batting: p m i t q o r b f s k  (two Alpha batters in innings 1, one Beta batter in innings 2; a row of another match is ignored)
+    bat: { p: [1, 0, 2, 0], m: [0, 0, 0, 5], i: [1, 1, 2, 1], t: [0, 0, 1, 0], q: [1, 1, 0, 1], o: [2, 1, 1, 1], r: [40, 60, 90, 1], b: [30, 45, 50, 1], f: [4, 6, 9, 0], s: [1, 2, 5, 0], k: [2, 0, 0, 1] },
+    // bowling: Beta bowled innings 1, Alpha bowled innings 2
+    bowl: { p: [3, 1], m: [0, 0], i: [1, 2], t: [1, 0], q: [0, 1], w: [3, 1], c: [22, 40], n: [24, 21] },
+  };
+  const store = cardStore(ev);
+  const base = archivedFinalFromStore(store, fx9);
+  const full = await storeScorecard(store, fx9, base);
+  assert.equal(full.cardSource, "store");
+  assert.equal(full.summary, base.summary);
+  const [one, two] = full.card;
+  assert.deepEqual(one.batters.map((b) => b.name), ["A One", "A Two"]); // batting order, not file order
+  assert.equal(one.batters[0].dismissal, "not out");
+  assert.equal(one.batters[1].dismissal, "caught");
+  assert.equal(one.batters[1].out, true);
+  assert.equal(one.batters[0].pid, "s1");
+  assert.equal(one.batters[0].id, undefined);
+  assert.deepEqual(one.bowlers.map((b) => [b.name, b.wickets, b.overs, b.conceded]), [["B Two", 3, 4, 22]]);
+  assert.equal(one.extras.total, 7);
+  assert.deepEqual(two.batters.map((b) => [b.name, b.runs]), [["B One", 90]]);
+  assert.deepEqual(two.bowlers.map((b) => [b.name, b.overs]), [["A Two", 3.3]]);
+});
+
+test("storeScorecard places scraped rows by side and leaves unknown dismissals blank", async () => {
+  const ev = {
+    bat: { p: [0, 2], m: [0, 0], i: [0, 0], t: [0, 1], q: [1, 0], o: [0, 0], r: [12, 30], b: [10, 20], f: [1, 3], s: [0, 1], k: [-1, -1] },
+    bowl: { p: [2], m: [0], i: [0], t: [1], q: [0], w: [2], c: [18], n: [24] },
+  };
+  const store = cardStore(ev);
+  const full = await storeScorecard(store, fx9, archivedFinalFromStore(store, fx9));
+  assert.equal(full.card[0].batters[0].name, "A One");
+  assert.equal(full.card[0].batters[0].dismissal, undefined);
+  assert.equal(full.card[1].batters[0].name, "B One");
+  assert.equal(full.card[0].bowlers[0].name, "B One"); // Beta's bowler goes to Alpha's innings
+});
+
+test("storeScorecard is null without a competition file or rows", async () => {
+  const store = cardStore(null);
+  const base = archivedFinalFromStore(store, fx9);
+  assert.equal(await storeScorecard(store, fx9, base), null);
+  const empty = cardStore({ bat: { p: [], m: [] }, bowl: { p: [], m: [] } });
+  assert.equal(await storeScorecard(empty, fx9, base), null);
+  assert.equal(await storeScorecard(store, { ...fx9, start: "2026-06-01T08:00Z" }, base), null);
 });

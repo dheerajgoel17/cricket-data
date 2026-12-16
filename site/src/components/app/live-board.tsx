@@ -286,7 +286,7 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
               rows={[
                 ...inn.batters.map((p: any) => {
                   const out = !!p.out || (p.dismissal && !/not out/i.test(p.dismissal));
-                  const statusKnown = !match?.archivedSummary;
+                  const statusKnown = !match?.archivedSummary || p.dismissal != null; // a stored card knows how most batters got out
                   const runs = p.runs ?? 0;
                   return [
                     <span key="n" className="flex items-center gap-snug">
