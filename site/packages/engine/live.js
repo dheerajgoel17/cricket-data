@@ -492,11 +492,39 @@ function unescapeState(s) {
   return String(s || "").replace(/&q;/g, '"').replace(/&a;/g, "&").replace(/&s;/g, "'").replace(/&l;/g, "<").replace(/&g;/g, ">");
 }
 
-/** The page's embedded state is keyed by endpoint URL; the host part is not ours to know, so keys are matched by their trailing path.
- * A query (`?key=…`) or pipe-params payload (`|{"type":…}`) on the key is dropped first — the source adds those without notice. */
-export function stateAt(state, suffix) {
-  const k = Object.keys(state || {}).find((x) => String(x).split("?", 1)[0].split("|", 1)[0].endsWith(suffix));
-  return k ? state[k] : undefined;
+const statePath = (k) => String(k).split("?", 1)[0].split("|", 1)[0];
+const filled = (v) => (Array.isArray(v) ? v.length > 0 : v != null && (typeof v !== "object" || Object.keys(v).length > 0));
+
+/**
+ * The page's embedded state is keyed by endpoint URL; the host part is not ours to know, so keys are matched by their trailing path.
+ * A query (`?key=…`) or pipe-params payload (`|{"type":…}`) on the key is dropped first — the source adds those without notice.
+ * A page can hold several keys for one path (one fixture list per `|{"type":…}` payload). They are taken in a fixed order, never the page's: a non-empty value first, then
+ * a key in the current shape (with a query or payload) before a bare one, then the key's own sort order. Without `merge` the first is the answer; with `merge` every list
+ * is joined in that order, and an item listed twice (the same `mf` / `matchFkey` / `id` / `link`) is kept once, as first listed.
+ */
+export function stateAt(state, suffix, { merge = false } = {}) {
+  const rank = (k) => (filled(state[k]) ? 0 : 2) + (statePath(k) === k ? 1 : 0);
+  const keys = Object.keys(state || {}).filter((k) => statePath(k).endsWith(suffix)).sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : a > b ? 1 : 0));
+  const lists = merge ? keys.filter((k) => Array.isArray(state[k])) : [];
+  if (lists.length < 2) return keys.length ? state[lists[0] ?? keys[0]] : undefined;
+  const seen = new Set(), out = [];
+  for (const k of lists) {
+    for (const item of state[k]) {
+      const id = item && typeof item === "object" ? item.mf ?? item.matchFkey ?? item.id ?? item.link : undefined;
+      const sig = id != null && id !== "" ? `id:${id}` : JSON.stringify(item);
+      if (!seen.has(sig)) { seen.add(sig); out.push(item); }
+    }
+  }
+  return out;
+}
+
+/**
+ * Whether a list page (home, schedule) plainly holds matches, whatever we can read of it: a fixture list in its state (any key naming getFixture, in any shape) that is not
+ * empty, or links to match cards in its HTML. A page that does while `parseSchedule` reads no match off it has changed its format: that read is reported, not taken as "no matches".
+ */
+export function pageListsMatches(html) {
+  const state = pageState(html);
+  return Object.keys(state || {}).some((k) => /getFixture/i.test(k) && filled(state[k])) || /match-card-wrapper|href="\/cricket-live-score\//.test(String(html || ""));
 }
 
 export function pageState(html) {
@@ -691,7 +719,7 @@ export function ensureOverNumbers(overs, batOvers) {
 
 /** Source A schedule page (the schedule page, robots Allow). Every live and upcoming game in one HTML response: URL, format, start, team scores (the page is cached ~5 min). */
 export function parseSchedule(html, base = "") {
-  const rows = stateAt(pageState(html), "/fixture/getFixture");
+  const rows = stateAt(pageState(html), "/fixture/getFixture", { merge: true });
   if (!Array.isArray(rows)) return [];
   return rows.flatMap((row) => {
     const a = row.team1 || row.t1SName, b = row.team2 || row.t2SName;

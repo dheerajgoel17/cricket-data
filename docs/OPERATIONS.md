@@ -101,6 +101,13 @@ With `LIVE_FEED_BASE` set (GitHub secret, passed to the Cloudflare Worker by `si
 
 To measure by hand: `cd site && LIVE_SOURCE_BASE=... LIVE_FEED_BASE=... node scripts/score-feed-compare.mjs --minutes 25 --out /path/outside/the/repo.jsonl`.
 
+## Live scores: page shapes
+The source keys its embedded page state by endpoint URL and has changed the key's tail without notice (15 Dec 2026: `getSC4?key=…`, then `getFixture|{"type":…}`). The readers (`stateAt` in `site/packages/engine/live.js`, `state_at` in `src/cricket_data/hosts.py`) drop the tail; when a page holds several keys for one path they are taken in a fixed order, and the fixture lists are joined. The tests build their pages from stored captures in `tests/fixtures/source_state/` (home, schedule, match, scorecard; shared by the site's tests through `site/tests/source-shapes.mjs` and by the Python tests), so a reader that stops reading the shape the source writes now fails CI.
+
+A list page that plainly holds matches but reads as none is not taken as an empty day: the live feed logs `::error::`, names the page in the body's `unread` and the status page marks live scores down (the status Worker needs `wrangler deploy` for that); the schedule job prints `::error::` (`read_list`).
+
+To refresh the captures after a change: `cd site && LIVE_SOURCE_BASE=... node scripts/page-shapes.mjs --out /path/outside/the/repo`. It writes only the readers' keys, hosts replaced by `https://src.test`, lists cut to three items, and prints each page's key shapes; look the files over and copy what changed into `tests/fixtures/source_state/` by hand. Nothing is committed for you.
+
 ## Routine tasks
 **Rotate the xAI key**: console.x.ai -> API Keys -> create new, delete old; then `cd site && printf '%s' "$NEW" | npx vercel env add CLOUDFLARE_API_TOKEN production --sensitive --yes` (or the dashboard), then redeploy (`npx vercel deploy --prod --yes`).
 **Change the LLM model**: set `XAI_MODEL` (names from `GET https://api.x.ai/v1/models`) and redeploy.

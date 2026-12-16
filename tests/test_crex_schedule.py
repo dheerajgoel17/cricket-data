@@ -1,12 +1,16 @@
 import inspect
 import json
 from datetime import datetime
+from pathlib import Path
 
 from cricket_data import crex_schedule as cs
 
+# the key the source writes now (getFixture with a pipe-params payload), from the stored capture: a reader that only knows the bare path fails here
+LIST_KEY = next(k for k in json.loads((Path(__file__).parent / "fixtures" / "source_state" / "schedule.json").read_text(encoding="utf-8")) if cs.KEY in k)
+
 
 def page(items):
-    state = json.dumps({cs.KEY: items}).replace('"', "&q;")
+    state = json.dumps({LIST_KEY: items}).replace('"', "&q;")
     return f'<html><script id="app-root-state" type="application/json">{state}</script></html>'
 
 

@@ -48,10 +48,33 @@ def parse_schedule(html: str) -> list[dict]:
     if not m:
         return []
     try:
-        items = state_at(json.loads(unescape_state(m.group(1))), KEY) or []
+        items = state_at(json.loads(unescape_state(m.group(1))), KEY, merge=True) or []
     except ValueError:
         return []
     return rows_from(items)
+
+
+def lists_matches(html: str) -> bool:
+    """Whether a list page plainly holds matches, whatever we can read of it: a non-empty fixture list in its state under any key naming
+    getFixture, or links to match cards in its HTML. The same test as ``pageListsMatches`` in the site."""
+    m = _STATE.search(html or "")
+    if m:
+        try:
+            state = json.loads(unescape_state(m.group(1)))
+        except ValueError:
+            state = {}
+        if any("getfixture" in k.lower() and v for k, v in (state or {}).items()):
+            return True
+    return bool(re.search(r'match-card-wrapper|href="/cricket-live-score/', html or ""))
+
+
+def read_list(html: str, page: str) -> list[dict]:
+    """``parse_schedule``, said out loud when it reads nothing off a page that plainly lists matches: the page's format has changed
+    (15 Dec 2026, twice) and an empty read must not pass for "no matches". The ``::error::`` line marks the workflow run."""
+    rows = parse_schedule(html)
+    if not rows and lists_matches(html):
+        print(f"::error::the source's {page} page lists matches but none could be read (its format may have changed)")
+    return rows
 
 
 def status_of(x: dict, fmt: str) -> str:
@@ -142,11 +165,11 @@ def fetch_schedule(timeout: int = 40) -> list[dict]:
     """Home (a Test at stumps still sits here) union the schedule page (upcoming + the next ~20)."""
     home = sched = []
     try:
-        home = parse_schedule(_fetch("/", timeout))
+        home = read_list(_fetch("/", timeout), "home")
     except Exception:  # noqa: BLE001  one page that will not load must not cost the other
         pass
     try:
-        sched = parse_schedule(_fetch("/schedule", timeout))
+        sched = read_list(_fetch("/schedule", timeout), "schedule")
     except Exception:  # noqa: BLE001
         pass
     return merge_rows(home, sched)
@@ -210,10 +233,10 @@ def fetch_schedule_paged(days: int = 10, max_pages: int = 24, now: datetime | No
         finally:
             page.close()
     try:
-        front = parse_schedule(_fetch("/"))
+        front = read_list(_fetch("/"), "home")
     except Exception:  # noqa: BLE001  the schedule pages are enough if home will not load
         front = []
-    return merge_rows(cards, parse_schedule(html), front), min(horizon, max((r["start_utc"] for r in cards), default=""))
+    return merge_rows(cards, read_list(html, "schedule"), front), min(horizon, max((r["start_utc"] for r in cards), default=""))
 
 
 def fill_venues(rows: list[dict], held: list[dict], fetcher=None, cap: int = 30) -> int:
