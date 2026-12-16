@@ -752,6 +752,10 @@ def tip_id_twitter(status_id: int | str) -> str:
     return f"x:{status_id}"
 
 
+def tip_id_sheet(tipster_key: str, day_ymd: str, digest: str) -> str:
+    return f"sheet:{tipster_key}:{day_ymd}:{digest}"
+
+
 _PARLAY_HEADING = re.compile(r"^\s*(?:playing this\s+)?(?:\d+[ -]leg\s+)?(?:parlay|parley|accumulator)\b", re.I)
 _PARLAY_ODDS = re.compile(r"^\s*(?:total|combined|parlay) odds\s*:?\s*(\d+(?:\.\d+)?)\s*$", re.M | re.I)
 _PARLAY_LEG = re.compile(r"^\s*(?:[•●]|\d+[.)])\s*(.+)$")

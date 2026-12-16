@@ -84,6 +84,7 @@ jobs:
       TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
       TIPS_MATCH_ADDA_BINDING: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && secrets.TIPS_MATCH_ADDA_BINDING || '' }}
       TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
+      TIPS_EDGEGOD_SHEET_CSV: ${{ vars.TIPS_EDGEGOD_SHEET_CSV }}
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ github.event_name != 'pull_request' && secrets.SUPABASE_SERVICE_KEY || '' }}  # a pull request never writes the database
     steps:

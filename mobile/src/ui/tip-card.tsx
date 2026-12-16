@@ -17,7 +17,7 @@ import { SourceMark } from "@/ui/source-mark";
 
 export type TipRow = {
   id: string;
-  source: "telegram" | "twitter";
+  source: "telegram" | "twitter" | "sheet";
   tipster_key: string;
   tipster_name?: string;
   tipster_avatar?: string;

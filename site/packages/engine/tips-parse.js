@@ -421,6 +421,10 @@ export function tipIdTwitter(statusId) {
   return `x:${String(statusId)}`;
 }
 
+export function tipIdSheet(tipsterKey, dayYmd, digest) {
+  return `sheet:${String(tipsterKey)}:${String(dayYmd)}:${String(digest)}`;
+}
+
 
 export function isUnpricedExit(text) {
   const first = String(text || "").trim().split("\n", 1)[0];

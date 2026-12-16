@@ -1600,6 +1600,7 @@
     "platform": "native",
     "route": false,
     "exports": [
+      "SheetMark",
       "SourceMark",
       "TelegramMark",
       "XMark"
@@ -2880,6 +2881,7 @@
     "platform": "web",
     "route": false,
     "exports": [
+      "SheetMark",
       "SourceMark",
       "TelegramMark",
       "XMark"

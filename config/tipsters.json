@@ -52,6 +52,12 @@
       "name": "CricketRahul7",
       "x_handle": "CricketRahul7",
       "avatar": "https://unavatar.io/twitter/CricketRahul7"
+    },
+    {
+      "tipster_key": "edgegod",
+      "name": "EdgeGod",
+      "sheet": "edgegod",
+      "avatar_local": "config/tipster_avatars/edgegod.jpg"
     }
   ]
 }
