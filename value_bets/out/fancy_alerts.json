@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-16T16:36:52Z",
+ "generated_at_utc": "2026-12-16T17:36:55Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -356,7 +356,7 @@
    "fixture_id": "2026-12-18-uganda-v-united-arab-emirates",
    "match": "Uganda vs United Arab Emirates",
    "format": "ODI",
-   "series": "WC Qualifier Playoff 2026",
+   "series": "Men’s Cricket World Cup Qualifier Playoff 2026",
    "start_utc": "2026-12-18T03:15:00Z",
    "start_ist": "2026-12-18 08:45 IST",
    "key": "match_runouts",

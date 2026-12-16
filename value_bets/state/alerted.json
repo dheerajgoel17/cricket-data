@@ -68,5 +68,10 @@
   "edge": 0.0552,
   "start_utc": "2026-12-17T14:30:00Z",
   "alerted_at": "2026-12-16T15:34:43.167210+00:00"
+ },
+ "male|Namibia|Nepal|2026-12-18|batter_milestone||Aasif Sheikh 50+ yes|49.5|over": {
+  "edge": 0.064,
+  "start_utc": "2026-12-18T03:15:00Z",
+  "alerted_at": "2026-12-16T17:34:56.370722+00:00"
  }
 }
