@@ -33,7 +33,7 @@ OFFICIAL_KEYS = ("umpires", "tv_umpires", "reserve_umpires", "match_referees")
 # innings array layout (all ints, then the top-scorer player indices). `ov` (cumulative runs at the end of each
 # completed over) is a parallel column on matches.json, not packed here: it is variable-length.
 INN_FIELDS = ["team", "runs", "wkts", "balls", "f4", "f6", "n30", "n50", "n100", "n10", "nsd", "nduck",
-              "ho", "mc", "ts", "ex", "ro", "mw", "mb", "md", "b100", "b50", "mp"]
+              "ho", "mc", "ts", "ex", "ro", "mw", "mb", "md", "b100", "b50", "mp", "wk"]
 PROG_BALLS = (10, 20, 30, 50, 75, 100, 150)  # a batter's runs after this many balls faced (`pr`): the data behind "30 off 20, how often does he reach 50" (a Test innings runs on to 150 and beyond)
 INN_STATS = tuple(INN_FIELDS[1:])  # everything after team; compact rows insert opp between team and these
 OVERS_QUAL = 0.8  # T20/ODI summary markets: void unless 80% of the scheduled overs were bowled in BOTH innings
@@ -496,6 +496,9 @@ def _market_aggregates(m: dict) -> None:
             best = max(best, x - prev)
             prev = x
         inn["mp"] = max(best, (inn.get("runs") or 0) - prev)
+        # Wicketkeeper dismissals: only stumpings, the one dismissal type that always belongs to the keeper (catches are
+        # credited to a fielder without saying he kept). The card's fielding credits carry them per innings.
+        inn["wk"] = sum(int(v.get("st") or 0) for v in (inn.get("fld") or {}).values())
         inn["tops"] = [p for p, v in inn["bat"].items() if v["r"] == inn["ts"] and inn["ts"] > 0]
         top_all = max(top_all, inn["ts"])
         for p, v in inn["bowl"].items():

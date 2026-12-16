@@ -3,7 +3,7 @@ import { summarize, fairOdds, suggestLines } from "./stats.js";
 import { FORMATS, norm, round } from "./util.js";
 
 // innings array layout (see src/cricket_site/parse.py INN_FIELDS). tops start at ITOP; `ov` is a parallel column.
-const [IT, IR, IW, IB, IF4, IF6, I30, I50, I100, I10, ISD, IDK, IHO, IMC, ITS, IEX, IRO, IMW, IMB, IMD, IB100, IB50, IMP, ITOP] = Array.from({ length: 24 }, (_, i) => i);
+const [IT, IR, IW, IB, IF4, IF6, I30, I50, I100, I10, ISD, IDK, IHO, IMC, ITS, IEX, IRO, IMW, IMB, IMD, IB100, IB50, IMP, IWK, ITOP] = Array.from({ length: 25 }, (_, i) => i);
 const sum = (inn, k) => inn.reduce((s, x) => s + (x[k] || 0), 0);
 const known = (inn, k) => inn.length && inn.every((x) => x[k] != null);
 
@@ -37,6 +37,7 @@ export const MATCH_MARKETS = {
   max_pship: { label: "Highest partnership", get: (s, m) => (known(s.M.inn[m], IMP) ? Math.max(...s.M.inn[m].map((i) => i[IMP])) : null) },
   match_bowl_100s: { label: "Bowlers conceding 100", get: (s, m) => (known(s.M.inn[m], IB100) ? sum(s.M.inn[m], IB100) : null) },
   match_bat_50balls: { label: "Players facing 50+ balls", get: (s, m) => (known(s.M.inn[m], IB50) ? sum(s.M.inn[m], IB50) : null) },
+  match_keeper_dismissals: { label: "Wicketkeeper dismissals (stumpings)", get: (s, m) => (known(s.M.inn[m], IWK) ? sum(s.M.inn[m], IWK) : null) },
 };
 
 // Team-specific markets: the innings of the team batting first only.

@@ -2032,4 +2032,7 @@ test("every match market the white-label books quote has a live value, not only 
   assert.equal(liveMarket(m, "max_pship"), 180); // South Africa's unbroken 3rd-wicket stand
   assert.equal(liveMarket(m, "fow1", "South Africa"), 40);
   assert.equal(liveMarket(m, "fow1", "England"), 90);
+  // the same player's fielding credit is repeated on each innings row: count it once
+  assert.equal(liveMarket({ innings: m.innings, players: [{ id: "k1", stumpings: 2 }, { id: "k1", stumpings: 2 }, { id: "k2", stumpings: 1 }] },
+    "match_keeper_dismissals"), 3);
 });

@@ -1937,6 +1937,13 @@ export function liveMarket(match, key, team, inn = 0) {
   if (key === "match_double_digits") return (match.players || []).filter((p) => (p.runs || 0) >= 10).length;
   if (key === "match_single_digits") return (match.players || []).filter((p) => (p.runs || 0) >= 1 && (p.runs || 0) <= 9).length;
   if (key === "match_bat_50balls") return (match.players || []).filter((p) => (p.balls || 0) >= 50).length;
+  // Only stumpings: a catch's card credit names the fielder but not whether he was the keeper. The fielding credit is
+  // repeated on each innings row of the same player, so sum it once per player id.
+  if (key === "match_keeper_dismissals") {
+    const by = new Map();
+    for (const p of match.players || []) if (Number.isFinite(p.stumpings)) by.set(p.id || p.name, p.stumpings);
+    return [...by.values()].reduce((a, b) => a + b, 0);
+  }
   if (key === "match_bowl_100s") return (match.players || []).filter((p) => (p.conceded || 0) >= 100).length;
   if (key === "max_conceded") {
     const xs = (match.players || []).map((p) => p.conceded).filter((x) => x != null);
