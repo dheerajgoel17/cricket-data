@@ -19,7 +19,10 @@ import { namesOf, shellFor, withHead } from "./page-head.js";
 export { Cards } from "./cards.js";
 export { MarketStore } from "./market-store.js";
 
-const ttl = new Map([["/api/live", LIVE_SCORE_TTL_MS / 1000], ["/api/inplay", 15], ["/api/state", 10]]); // only feeds with one shared snapshot per path; match-news takes query strings and runs as a plain route
+// /api/inplay's row is ~1.2 MB and is re-read from Supabase on every refresh. The snapshot job writes ~every 15 s but the
+// route already tolerates a three-minute-old copy; keeping it for 60 s cuts the biggest Supabase egress read 4x. The
+// client's own 15 s poll is unchanged (it hits this cached response).
+const ttl = new Map([["/api/live", LIVE_SCORE_TTL_MS / 1000], ["/api/inplay", 60], ["/api/state", 10]]); // only feeds with one shared snapshot per path; match-news takes query strings and runs as a plain route
 const routes = new Map([
   ["/api/gate", gate],
   ["/api/geo", geo],
