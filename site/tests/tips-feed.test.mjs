@@ -19,6 +19,29 @@ test("feed and W–L exclude legacy recap and text-only rows", async () => {
   }
 });
 
+test("the Text filter returns unparseable rows with no kind, while the normal feed still leaves them out", async () => {
+  const text = { id: "text", kind: "", status: "unparseable", text: "Good morning", posted_at: "2026-12-01T10:00:00Z" };
+  const malformed = { id: "malformed", kind: "fancy", status: "unparseable", text: "bad line", posted_at: "2026-12-01T09:00:00Z" };
+  const tip = { id: "tip", kind: "fancy", side: "over", line: 175.5, status: "won", pnl_u: 0.5,
+    tipster_key: "a", text: "Team A over 175.5", posted_at: "2026-12-01T08:00:00Z" };
+  const items = [text, malformed, tip];
+  const original = global.fetch, urls = [];
+  global.fetch = async (url) => {
+    urls.push(String(url));
+    return { ok: true, json: async () => String(url).includes("/tipsters?") ? [] : items };
+  };
+  try {
+    const client = { base: "https://example.invalid", key: "k" };
+    const queue = await loadTips({ status: "unparseable" }, client);
+    assert.deepEqual(queue.tips.map((row) => row.id), ["text", "malformed"]);
+    assert.ok(urls.some((u) => u.includes("status=eq.unparseable") && !u.includes("kind=in.")));
+    const feed = await loadTips({ limit: 10 }, client);
+    assert.deepEqual(feed.tips.map((row) => row.id), ["tip"]);
+  } finally {
+    global.fetch = original;
+  }
+});
+
 test("the live feed returns one cash-out outcome and preserves the add-on entry", async () => {
   const primary = { id: "first", tipster_key: "edge", kind: "fancy", market: "match_draw", team: "",
     match_key: "Afghanistan vs Zimbabwe", side: "over", line: 0.5, settled_at: "2026-11-30T10:00:00Z",

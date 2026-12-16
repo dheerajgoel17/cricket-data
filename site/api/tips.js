@@ -81,10 +81,14 @@ export async function loadTips(query = {}, client = db()) {
   if (!client) return empty({ error: "tips feed is off" });
   const limit = clampLimit(query.limit);
   const from = isoOrNull(query.from), to = isoOrNull(query.to);
-  const inWindow = (t) => { const at = Date.parse(t.posted_at); return !Number.isFinite(at) || ((!from || at >= Date.parse(from)) && (!to || at < Date.parse(to))); };
-  const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc,id", "kind=in.(prop,fancy,parlay)", "parent_id=is.null"];
-  if (query.tipster) qs.push(`tipster_key=eq.${encodeURIComponent(String(query.tipster))}`);
   const status = String(query.status || "");
+  const textOnly = status === "unparseable";
+  const inWindow = (t) => { const at = Date.parse(t.posted_at); return !Number.isFinite(at) || ((!from || at >= Date.parse(from)) && (!to || at < Date.parse(to))); };
+  // The Text review filter is the one place unparseable rows are shown. Those rows may carry any kind (often none), so that query
+  // must not repeat the structured-feed kind filter or isTip — either one filter drops the whole queue again.
+  const qs = ["select=*,tipsters(avatar)", "order=posted_at.desc,id", "parent_id=is.null"];
+  if (!textOnly) qs.push("kind=in.(prop,fancy,parlay)");
+  if (query.tipster) qs.push(`tipster_key=eq.${encodeURIComponent(String(query.tipster))}`);
   const statusFilter = [...CASHOUT_STATUSES, "position_entry"].includes(status)
     ? "status=in.(won,lost,push)" : `status=eq.${encodeURIComponent(status)}`;
   if (from) qs.push(`posted_at=gte.${encodeURIComponent(from)}`);
@@ -111,7 +115,8 @@ export async function loadTips(query = {}, client = db()) {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const rows = await r.json();
     if (!Array.isArray(rows)) break;
-    rawTips.push(...rows.filter(isTip).map(project).filter((t) => (!status || t.status === status) && inWindow(t)));
+    const accept = textOnly ? (row) => row?.status === "unparseable" : isTip;
+    rawTips.push(...rows.filter(accept).map(project).filter((t) => (!status || t.status === status) && inWindow(t)));
     if (rows.length < pageSize) break;
   }
   const withFace = (row) => {
