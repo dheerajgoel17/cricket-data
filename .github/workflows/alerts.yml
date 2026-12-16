@@ -1,0 +1,38 @@
+name: Alerts
+
+# Every 30 minutes: one GitHub issue per stuck condition, so the owner is notified instead of finding it by hand (src/cricket_site/alerts.py, docs/OPERATIONS.md "Alerts"):
+# a match shown live past the longest its format can last, tips still open 6 h after their match ended, the Site workflow failing twice in a row on main.
+# The issue is updated while the condition lasts and closed when it clears. Only the workflow's own GITHUB_TOKEN: it reads the committed schedule and
+# value_bets/out/tips_alerts.json, the Actions API, and the site's public live feed when the SITE_URL variable is set.
+on:
+  schedule:
+    - cron: "15,45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read  # the Site workflow's runs
+
+concurrency:
+  group: alerts
+  cancel-in-progress: false
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Open, update or close the alert issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          PYTHONPATH: src
+        run: |
+          LIVE=""; [ -n "$SITE_URL" ] && LIVE="--live ${SITE_URL%/}/api/live"
+          python -m cricket_site.alerts $LIVE | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"

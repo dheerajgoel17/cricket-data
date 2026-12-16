@@ -18,6 +18,7 @@ engine's own function would agree with a bug in it (the one place the engine is 
     h  warn  the published hot rows file (when there is one) is for this build of the data, is well formed and kept most of the priced lines it was asked to score
     i  warn  a recent completed fixture with independent archive evidence publishes the correct innings totals
     j  warn  a finished priced archive (results within 7 days) has a match_id/url stamp or a published archivedFinal
+    k  warn  nothing is shown live past the longest its format can last (``MAX_LEN_S``); never stops a build, the alerts workflow opens an issue for it (docs/OPERATIONS.md "Alerts")
 """
 from __future__ import annotations
 
@@ -57,6 +58,10 @@ SKEW_MIN, REVERSE_TOL, MATCH_RUNS_MIN = 0.6, 0.002, 60  # check b-sides
 SHOWN = 12  # findings listed per check in the summary
 BALLS = {0: 120, 1: 300, 3: 100, 4: 60, 5: 360}  # scheduled balls per innings by format index (T20, ODI, Hundred, T10, 60-over); a Test has none
 MULTI_DAY = ("Test", "FC")
+# The longest a match can run from its start, rain delays and the cut-off included (check k, and the tips "open after the end" alert in value_bets.tips_settle). Shorter than
+# the keep windows above on purpose: a match past this is over whatever the source still says, while the keep window only says when to stop listing it.
+MAX_LEN_S = {"T10": 3 * H, "T20": 6 * H, "IT20": 6 * H, "T20I": 6 * H, "Hundred": 6 * H, "ODI": 12 * H, "ODM": 12 * H, "List A": 12 * H, "O60": 12 * H,
+             "Test": 4 * 24 * H + 10 * H, "FC": 4 * 24 * H + 10 * H}  # a Test or first-class match: five days of play, the last one ending before its evening
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -107,6 +112,11 @@ def _drop(rows: list, row) -> None:
 
 def keep_s(fmt: str) -> int:
     return TEST_KEEP_S if fmt in MULTI_DAY else KEEP_S
+
+
+def max_len_s(fmt) -> int | None:
+    """The longest a match of this format can last from its start (``MAX_LEN_S``); None for a format we do not know, which is then never judged."""
+    return MAX_LEN_S.get(str(fmt or "").strip())
 
 
 # ------------------------------------------------------------------ a: evidence for "in play"
@@ -430,6 +440,34 @@ def ball_totals(data: Path, match_ids: set[str]) -> dict[str, dict[str, tuple[in
     return out
 
 
+# ------------------------------------------------------------------ k: shown live too long
+def check_live_too_long(fixtures: list[dict], live: dict | None, now: float) -> Check:
+    """A match shown live (the schedule's Live, or ``live`` in the live body) longer after its start than its format can last is stuck: the source never called it over.
+    A warning only (check b stops the deploy past the keep window); the alerts workflow runs the same check on the committed schedule and opens an issue."""
+    c = Check("k", "Nothing is shown live past the longest its format can last (T20 6 h, ODI 12 h, Test 4 days 10 h)", WARN)
+    seen: list[tuple[frozenset, float]] = []
+    rows = [(f.get("a"), f.get("b"), f.get("start"), f.get("fmt")) for f in fixtures if f.get("status") == "Live"]
+    rows += [(*([str((t or {}).get("name") or "") for t in m.get("teams") or []] + ["", ""])[:2], m.get("start"), m.get("fmt"))
+             for m in (live or {}).get("matches") or [] if m.get("status") == "live"]
+    for a, b, start, fmt in rows:
+        t, most = _ts(str(start or "")), max_len_s(fmt)
+        if t is None or most is None or not (a and b):
+            continue
+        c.checked += 1
+        pair = frozenset((side_key(a), side_key(b)))
+        if now <= t + most or any(abs(t - st) <= DUP_S and same_pair(pair, p) for p, st in seen):
+            continue
+        seen.append((pair, t))
+        c.problems.append(f"{a} v {b} ({str(start)[:16]}, {fmt}) is still shown live; a {fmt} lasts at most {most // H} h from its start")
+    return c
+
+
+def schedule_fixtures(schedule: list[dict]) -> list[dict]:
+    """The schedule's rows (``data/fixtures/upcoming.csv``) in the shape of ``fixtures.json`` that check k reads, for a run without a built site (the alerts workflow)."""
+    return [{"a": r.get("team_a"), "b": r.get("team_b"), "start": r.get("start_utc"), "fmt": r.get("format"), "status": r.get("status"), "gender": r.get("gender"),
+             "result": r.get("result") or "", "source": "src"} for r in schedule]
+
+
 # ------------------------------------------------------------------ f: duplicate fixtures
 def check_duplicate_fixtures(fixtures: list[dict]) -> Check:
     c = Check("f", "One pair of sides is not two fixtures within 12 h", HARD, len(fixtures))
@@ -648,6 +686,7 @@ def run(site: Path, data: Path, live: dict | None = None, now: float | None = No
     checks.append(check_priced_archive_cards(fixtures, archive_root if archive_root.is_dir() else None, now))
     checks += [check_duplicate_fixtures(fixtures), check_unlinked(_read(site / "identity_review.json", []), meta.get("identity_linked"))]
     checks.append(check_hot_rows(_read(site / "hot-rows.json"), meta, now))
+    checks.append(check_live_too_long(fixtures, live, now))
     return checks
 
 

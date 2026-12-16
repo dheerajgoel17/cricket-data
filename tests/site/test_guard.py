@@ -496,3 +496,42 @@ def test_a_wrong_computation_is_never_set_aside(tmp_path):
     c = G.Check("c", "recount", G.HARD, 1, problems=["the site says 50%, a recount says 40%"])
     assert G.set_aside([c], tmp_path, {}) == [] and c.level == G.HARD
 
+
+
+# ------------------------------------------------------------------ k
+def test_k_a_match_shown_live_past_the_longest_its_format_can_last_is_a_warning():
+    rows = [fx(a="T20Late", start="2026-11-02T03:30Z", status="Live", source="src", fmt="T20"),    # 6.5 h: a T20 lasts 6 h at most
+            fx(a="T20On", start="2026-11-02T04:30Z", status="Live", source="src", fmt="T20"),      # 5.5 h: rain, still on
+            fx(a="OdiOn", start="2026-11-01T23:00Z", status="Live", source="src", fmt="ODI"),      # 11 h
+            fx(a="OdiLate", start="2026-11-01T21:00Z", status="Live", source="src", fmt="ODI"),    # 13 h
+            fx(a="TestOn", start="2026-10-29T04:00Z", status="Live", source="src", fmt="Test"),    # 4 days 6 h: day 5
+            fx(a="TestLate", start="2026-10-28T04:00Z", status="Live", source="src", fmt="Test"),  # 5 days 6 h
+            fx(a="Odd", start="2026-10-20T04:00Z", status="Live", source="src", fmt=""),           # a format we do not know is never judged
+            fx(a="Gone", start="2026-11-01T03:30Z", status="Started", fmt="T20")]                  # Started is not shown live (check b has it)
+    c = G.check_live_too_long(rows, None, NOW)
+    assert c.level == G.WARN and c.checked == 6
+    assert sorted(p.split(" v ")[0] for p in c.problems) == ["OdiLate", "T20Late", "TestLate"]
+    assert "a T20 lasts at most 6 h" in " ".join(c.problems)
+
+
+def test_k_reads_the_live_body_too_and_names_a_match_in_both_once():
+    live = {"matches": [
+        {"status": "live", "fmt": "T20", "start": "2026-11-02T03:30:00Z", "teams": [{"name": "Eagles"}, {"name": "Tuskers"}]},   # also a Live fixture below
+        {"status": "live", "fmt": "T20", "start": "2026-11-02T02:00:00Z", "teams": [{"name": "Lions"}, {"name": "Rhinos"}]},     # only in the body
+        {"status": "final", "fmt": "T20", "start": "2026-11-01T02:00:00Z", "teams": [{"name": "Old"}, {"name": "Side"}]}]}
+    c = G.check_live_too_long([fx(start="2026-11-02T03:30Z", status="Live", source="src", fmt="T20")], live, NOW)
+    assert [p.split(" (")[0] for p in c.problems] == ["Eagles v Tuskers", "Lions v Rhinos"]
+
+
+def test_k_runs_in_the_guard_and_never_fails_the_build(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "engine_editions", lambda site: [])
+    site = site_dir(tmp_path, [fx(start="2026-11-02T03:00Z", status="Live", source="src", fmt="T20")])
+    checks = G.run(site, tmp_path / "none", None, NOW, editions=[])
+    k = next(c for c in checks if c.id == "k")
+    assert k.problems and k.level == G.WARN
+    assert G.main(["--site", str(site), "--data", str(tmp_path / "none"), "--now", "2026-11-02T10:00Z"]) == 0
+
+
+def test_k_judges_the_schedule_rows_the_alerts_workflow_reads():
+    rows = G.schedule_fixtures([{"start_utc": "2026-11-02T03:00Z", "match_id": "x", "format": "T20", "gender": "male", "team_a": "Eagles", "team_b": "Tuskers", "status": "Live", "result": ""}])
+    assert G.check_live_too_long(rows, None, NOW).problems

@@ -898,3 +898,83 @@ def test_misspelt_srilanka_settles_the_match_winner():
            "text": "IND vs SL\nSrilLanka to win @ 1.85"}
     got = settle_one(tip, [], [india])
     assert (got["status"], got["result_value"]) == ("won", 1)
+
+
+def _sched(**kw):
+    row = {"start_utc": "2026-12-15T08:00Z", "match_id": "eag-v-tus", "format": "T20", "gender": "male", "team_a": "Eagles", "team_b": "Tuskers", "status": "Live", "result": ""}
+    return {**row, **kw}
+
+
+def _open_tip(**kw):
+    return {"id": "t1", "status": "open", "kind": "prop", "market": "player_runs", "match_a": "Eagles", "match_b": "Tuskers", "start_utc": "2026-12-15T08:00:00Z",
+            "posted_at": "2026-12-15T07:00:00Z", **kw}
+
+
+def test_a_tip_open_six_hours_after_its_fixture_ended_is_listed_by_the_end_not_the_post_time():
+    from datetime import datetime, timezone
+
+    from value_bets.tips_settle import open_after_end
+
+    now = datetime(2026, 12, 15, 20, 0, tzinfo=timezone.utc)
+    done = _sched(status="Completed", result="Eagles won by 5 runs")
+    late, _ = open_after_end([_open_tip()], [done], now, {"eag-v-tus": "2026-12-15T13:30:00Z"})   # result first seen 6.5 h ago
+    assert [(x["match"], x["hours_after_end"], x["market"]) for x in late] == [("Eagles v Tuskers", 6.5, "player_runs")]
+    assert open_after_end([_open_tip()], [done], now, {"eag-v-tus": "2026-12-15T14:30:00Z"})[0] == []  # 5.5 h: settlement still has time
+    # posted three days ago, but its (Test) fixture ended only 2 h ago: not late (the old open_over_48h clock would count it)
+    test = _sched(format="Test", start_utc="2026-12-12T04:00Z", status="Completed", result="Eagles won by an innings")
+    tip = _open_tip(start_utc="", posted_at="2026-12-12T03:00:00Z")
+    assert open_after_end([tip], [test], now, {"eag-v-tus": "2026-12-15T18:00:00Z"})[0] == []
+
+
+def test_a_tip_whose_match_is_still_in_play_is_not_listed_until_the_format_cannot_last_longer():
+    from datetime import datetime, timezone
+
+    from value_bets.tips_settle import fixture_end, open_after_end
+
+    live = _sched()  # T20 from 08:00, no result: the longest a T20 lasts is 6 h, so it is over by 14:00 whatever the source says
+    assert open_after_end([_open_tip()], [live], datetime(2026, 12, 15, 13, 0, tzinfo=timezone.utc), {})[0] == []
+    assert fixture_end(live, datetime(2026, 12, 15, 13, 0, tzinfo=timezone.utc), {}) is None
+    assert open_after_end([_open_tip()], [live], datetime(2026, 12, 15, 19, 59, tzinfo=timezone.utc), {})[0] == []
+    late, _ = open_after_end([_open_tip()], [live], datetime(2026, 12, 15, 20, 30, tzinfo=timezone.utc), {})
+    assert [x["ended_utc"] for x in late] == ["2026-12-15T14:00:00Z"]
+    assert fixture_end(_sched(format=""), datetime(2026, 12, 20, tzinfo=timezone.utc), {}) is None  # a format we do not know: never judged without a result
+
+
+def test_the_first_sighting_of_a_result_is_carried_and_old_ones_are_dropped():
+    from datetime import datetime, timezone
+
+    from value_bets.tips_settle import open_after_end
+
+    now = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
+    done = _sched(status="Completed", result="Eagles won")
+    _, ended = open_after_end([], [done], now, {"old": "2026-12-01T00:00:00Z"})
+    assert ended == {"eag-v-tus": "2026-12-15T12:00:00Z"}
+    _, again = open_after_end([], [done], datetime(2026, 12, 15, 13, 0, tzinfo=timezone.utc), ended)
+    assert again == ended  # the first sighting stays
+
+
+def test_a_tip_is_pinned_to_one_fixture_or_none():
+    from value_bets.tips_settle import tip_fixture
+
+    rows = [_sched(), _sched(match_id="other", team_a="Lions", team_b="Rhinos")]
+    assert tip_fixture(_open_tip(), rows)["match_id"] == "eag-v-tus"
+    assert tip_fixture(_open_tip(match_a="", match_b="", match_key="Eagles vs Tuskers"), rows)["match_id"] == "eag-v-tus"
+    assert tip_fixture(_open_tip(start_utc="2026-12-18T08:00:00Z"), rows) is None  # three days later: another meeting
+    assert tip_fixture(_open_tip(match_a="", match_b=""), rows) is None
+    assert tip_fixture(_open_tip(), [_sched(), _sched(match_id="twice", start_utc="2026-12-15T09:00Z")]) is None  # two fit: not counted
+
+
+def test_the_settle_run_writes_the_alerts_file_and_carries_the_sightings(tmp_path, monkeypatch):
+    out = tmp_path / "tips_alerts.json"
+    out.write_text(json.dumps({"ended": {"eag-v-tus": "2026-12-15T13:00:00Z"}}))
+    seen = {}
+
+    def fake_run(**kw):
+        seen.update(kw["seen"])
+        return {"ok": True, "open_after_end": 1, "open_after_end_tips": [{"match": "Eagles v Tuskers"}], "_ended": {"eag-v-tus": "2026-12-15T13:00:00Z"}}
+
+    monkeypatch.setattr(tips_settle, "run", fake_run)
+    assert tips_settle.main(["--alerts-out", str(out)]) == 0
+    body = json.loads(out.read_text())
+    assert seen == {"eag-v-tus": "2026-12-15T13:00:00Z"}
+    assert body["open_after_end"] == [{"match": "Eagles v Tuskers"}] and body["ended"] == seen and body["tip_late_hours"] == 6 and body["generated_at_utc"]

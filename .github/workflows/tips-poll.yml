@@ -185,9 +185,9 @@ jobs:
         if: ${{ github.event_name != 'pull_request' && steps.loop.outcome == 'skipped' && inputs.explain_matches == '' && steps.day.outputs.date != '' }}
         run: |
           if [ -f .tipscache/all_json.zip ]; then
-            python -m value_bets.tips_settle --zip .tipscache/all_json.zip
+            python -m value_bets.tips_settle --zip .tipscache/all_json.zip --alerts-out value_bets/out/tips_alerts.json
           else
-            python -m value_bets.tips_settle
+            python -m value_bets.tips_settle --alerts-out value_bets/out/tips_alerts.json
           fi
       - name: Commit poll cursors
         if: ${{ github.event_name != 'pull_request' && !inputs.groq_probe && !inputs.dry_run && !inputs.explain && !inputs.ai_audit }}
@@ -195,6 +195,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add value_bets/out/tips_poll_state.json value_bets/out/tips_glossary.json 2>/dev/null || git add value_bets/out/tips_poll_state.json || true
+          git add value_bets/out/tips_alerts.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(tips): advance tipster poll cursors"
           git push || echo "::warning::poll cursors not pushed; the next run resumes from the last pushed ones"
       - name: Fail the run if a step failed

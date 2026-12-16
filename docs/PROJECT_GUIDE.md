@@ -189,6 +189,7 @@ Role, batting hand and bowling style exist in neither Base nor its people regist
 | h | warn | `hot-rows.json` (5.11), when there is one, is for this build of the data (`build` = `meta.json` `built_at`), well formed, under 6 h old and kept at least half of its priced lines |
 | i | warn | a recent completed schedule row with a provisional scorecard publishes matching `archivedFinal` totals |
 | j | warn | a finished priced archive (settled `results`, start within 7 days) has a `fixture.match_id` / `url` stamp or a published `archivedFinal` (so deep links keep scores after CSV carry) |
+| k | warn | nothing is shown live (a `Live` fixture, or `live` in the live body) longer after its start than its format can last (`MAX_LEN_S`: T10 3 h, T20 / Hundred 6 h, ODI / O60 12 h, Test / FC 4 days 10 h; an unknown format is not judged). Never stops a build: the alerts workflow runs the same check on the committed schedule every 30 minutes and opens an issue (docs/OPERATIONS.md "Alerts") |
 
 A hard failure prints the matches at fault in the summary (`::error` lines too). Fix the data or the rule that produced it, not the check; a check that is wrong is fixed in `guard.py` with a test. Add a new invariant as one `check_*` function, one row in `run`, and a test that feeds it deliberately wrong data (`tests/site/test_guard.py`).
 
@@ -218,6 +219,7 @@ A hard failure prints the matches at fault in the summary (`::error` lines too).
 | `weekly-heal.yml` | Sun 06:15 | full re-sync / healing | none |
 | `value-bets.yml` | hourly, round the clock; weekly refit | odds -> value bets, commits `value_bets/out`; files every match's lines in `value_bets/archive` and adds the results of finished matches (5.4c) | optional odds keys; var `SITE_URL` (results step) |
 | `site.yml` | **hourly :50**, after Daily update, push to main touching site, manual | JS tests, build site data (zip/people/photos cached daily), **data guard** (5.8; a hard failure stops the deploy), list unlinked priced players in the run summary, sync images to Supabase, deploy to Cloudflare (PRs: build + test only) | `CLOUDFLARE_API_TOKEN`, `SUPABASE_SERVICE_KEY`; vars `CLOUDFLARE_ACCOUNT_ID`, `SITE_URL`, `SUPABASE_URL` |
+| `alerts.yml` | every 30 min (:15, :45), manual | opens / updates / closes one GitHub issue per stuck condition: a match live past its format's longest length, tips open 6 h after their match ended, `site.yml` failing twice in a row on main (docs/OPERATIONS.md "Alerts") | `GITHUB_TOKEN` only; var `SITE_URL` (optional) |
 | `auto-merge-scraper-fixes.yml` | workflow_run | merges `scraper-fix` PRs that only touch scraper files | none |
 | *(Worker)* `scheduler/` | Cloudflare cron, every minute | starts `scraper-update` (:07, :37), `value-bets` (:30), `site` (:50) and `balls-update` (:47 every 2nd hour) through `workflow_dispatch` when the slot has no run yet; their own crons above stay as the fallback (OPERATIONS, "Scheduler Worker") | Worker secret `GITHUB_DISPATCH_TOKEN`; vars `GITHUB_REPO`, `DISPATCH_REF` |
 
