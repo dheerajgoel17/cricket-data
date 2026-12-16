@@ -91,6 +91,13 @@ def test_match_and_side_lines_are_fancy_with_the_right_side_prices():
     assert all(f["scope"] == ("team" if f["team"] else "match") and f["source"] == "feedj_d" for f in fx)
 
 
+def test_fancy_lines_carry_the_books_format_and_competition():
+    """Without them the schedule join could not tell a women's ODI from the men's side of the same two names (15 Dec 2026)."""
+    c = common()
+    _rows, fx, _cat, _left = feedj.parse_event(MARKETS, PLAYERS, c, SIDE)
+    assert fx and all(f["fmt"] == c.get("fmt") and f["competition"] == c.get("competition") for f in fx)
+
+
 def test_unconfirmed_markets_stay_in_the_catalogue():
     _rows, fx, cat, left = feedj.parse_event(MARKETS, PLAYERS, common(), SIDE)
     keys = {f["key"] for f in fx}

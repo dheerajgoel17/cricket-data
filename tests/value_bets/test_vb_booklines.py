@@ -484,6 +484,27 @@ def test_a_line_with_no_usable_start_is_not_treated_as_started():
     assert held["lines"] == 0 and len(kept["lines"]) == 1
 
 
+def test_an_odi_sharing_its_two_names_with_a_carried_test_row_is_priced_pre_match():
+    """15 Dec 2026 (West Indies v Pakistan women): a T20 five days earlier was left in the file as a "Test" under the same two names. Today's ODI rows
+    took its morning as their first start, read as begun, and every new fancy line was held. A row its book calls an ODI is never a day of a Test."""
+    old = "2026-12-10T22:30:00Z"
+    odi = "2026-12-15T18:00:00Z"
+    prev = pull(tline("hm", 22.5, ["Dafabet"], old, inn=0, match="West Indies vs Pakistan"))
+
+    def fx(key, team, line, **kw):
+        return {"match": "West Indies vs Pakistan", "start_utc": odi, "key": key, "scope": "team" if team else "match", "team": team, "line": line,
+                "source": "LeoVegas", "kind": "bookmaker", **kw}
+    new = pull(fancy=[fx("overs_10", "West Indies", 45.5, fmt="ODI"), fx("top_score", None, 90.5, fmt="ODI")])
+    now = utc(2026, 12, 15, 14, 0)
+    kept, held = hold_started(new, prev, now)
+    assert held == {"lines": 0, "fancy": 0} and len(kept["fancy"]) == 2
+    out = carry_started(kept, prev, now)
+    assert {f["start_utc"] for f in out["fancy"]} == {odi}   # not restamped to the old match's morning
+    # the same rows with no format of their own still read as a day of that "Test", which is why the book's format is passed through
+    bare = pull(fancy=[fx("overs_10", "West Indies", 45.5)])
+    assert hold_started(bare, prev, now)[1]["fancy"] == 1
+
+
 def test_a_test_filed_as_an_odi_in_the_previous_pull_does_not_carry_the_odi_lines():
     """A pull that filed a Test's lines as ODI (no fixture join, no format text) left them in the file; once the Test lines exist they are not carried on beside them (the site read the ODI and hid the Test)."""
     prev = doc(("India vs NZ", "2026-10-27T07:00:00Z", "Test"))
