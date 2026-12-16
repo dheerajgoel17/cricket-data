@@ -2512,6 +2512,8 @@ date,match_id,team,player,reason,candidates
 2026-12-12,crex-bhu-vs-nep-a-qualifier-1st-match-gelephu-mens-t20i-series-2026-match-updates-15J1,Bhutan,Sonam Yeshey,no_candidate,
 2026-12-12,crex-mat-vs-mut-13th-t20-oman-d20-league-2026-match-updates-158U,,Pratheish Ramesh,no_candidate,
 2026-12-12,crex-mf-vs-ros-15th-t20-oman-d20-league-2026-match-updates-158W,,Arjun Meena,no_candidate,
+2026-12-13,crex-abt-vs-prw-final-quaid-e-azam-trophy-silver-2026-match-updates-15GQ,,Abubakar Khan,no_candidate,
+2026-12-13,crex-abt-vs-prw-final-quaid-e-azam-trophy-silver-2026-match-updates-15GQ,Peshawar Region Whites,Mohammad Mohsin Khan,duplicate_id,206fab8c
 2026-12-13,crex-bhr-vs-nep-a-final-gelephu-mens-t20i-series-2026-match-updates-15J3,Bahrain,Ahmer Bin Nasir,no_candidate,
 2026-12-14,crex-andr-vs-mp-13th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141R,Madhya Pradesh,Atharva Mahajan,no_candidate,
 2026-12-14,crex-andr-vs-mp-13th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141R,Andhra,CR Gnaneshwar,no_candidate,
@@ -2589,6 +2591,9 @@ date,match_id,team,player,reason,candidates
 2026-12-15,crex-idnwu19-vs-pakwu19-10th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EZ,,Ni Kadek Dwi Aprilia Putri,no_candidate,
 2026-12-15,crex-pak-w-vs-wi-w-1st-odi-pakistan-women-tour-of-west-indies-2026-match-updates-1585,Pakistan Women,Sidra Amin,no_candidate,
 2026-12-16,crex-ads-vs-syt-3rd-t20-big-bash-league-2026-27-match-updates-1303,Adelaide Strikers,Lachlan Bangs,no_candidate,
+2026-12-16,crex-andr-vs-rlys-26th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1424,Railways,Arpit Yadav,no_candidate,
+2026-12-16,crex-andr-vs-rlys-26th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1424,Andhra,CR Gnaneshwar,no_candidate,
+2026-12-16,crex-andr-vs-rlys-26th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1424,Andhra,Panduranga Raju,duplicate_id,c27b5a0e
 2026-12-16,crex-ap-vs-nagl-4th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XL,Arunachal Pradesh,Amarjeet Sharma,no_candidate,
 2026-12-16,crex-ap-vs-nagl-4th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XL,Nagaland,Mughavi Sumi,no_candidate,
 2026-12-16,crex-ap-vs-nagl-4th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XL,Arunachal Pradesh,Shuhel Ansari,no_candidate,
@@ -2629,6 +2634,9 @@ date,match_id,team,player,reason,candidates
 2026-12-16,crex-hyd-vs-ser-32nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142A,Hyderabad,Rahul Radesh,no_candidate,
 2026-12-16,crex-hyd-vs-ser-32nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142A,Services,Shubham Rohilla,no_candidate,
 2026-12-16,crex-hyd-vs-ser-32nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142A,Services,Vineet Dhankhar,no_candidate,
+2026-12-16,crex-ind-vs-sl-2nd-odi-sri-lanka-tour-of-india-2026-match-updates-11AR,Sri Lanka,Dushmantha Chameera,no_candidate,
+2026-12-16,crex-ind-vs-sl-2nd-odi-sri-lanka-tour-of-india-2026-match-updates-11AR,Sri Lanka,Kusal Mendis,no_candidate,
+2026-12-16,crex-ind-vs-sl-2nd-odi-sri-lanka-tour-of-india-2026-match-updates-11AR,Sri Lanka,Wanindu Hasaranga,no_candidate,
 2026-12-16,crex-jk-vs-mum-30th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1428,Mumbai,Akash Anand,no_candidate,
 2026-12-16,crex-jk-vs-mum-30th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1428,Jammu and Kashmir,Kanhaiya Wadhawan,no_candidate,
 2026-12-16,crex-jk-vs-mum-30th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1428,Mumbai,Suved Parkar,no_candidate,
