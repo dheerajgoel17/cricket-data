@@ -12,6 +12,7 @@ saw it was more than a minute after posting. Anything between is left for review
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -152,10 +153,14 @@ def load_book(now: datetime | None = None) -> dict[str, dict[str, Any]] | None:
     base, key = sb
     since = ((now or datetime.now(timezone.utc)) - KEEP).isoformat()
     query = urllib.parse.urlencode({"select": "id,posted_at,last_seen_at,text,edited_text,deleted_seen_at", "posted_at": f"gte.{since}", "limit": "5000"})
-    req = urllib.request.Request(f"{base}/rest/v1/tip_posts?{query}", headers={"Authorization": f"Bearer {key}", "apikey": key, "User-Agent": UA})
+    req = urllib.request.Request(f"{base}/rest/v1/tip_posts?{query}",
+                                 headers={"Authorization": f"Bearer {key}", "apikey": key, "User-Agent": UA, "Accept-Encoding": "gzip"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310
-            rows = json.loads(r.read().decode("utf-8") or "[]")
+            raw = r.read()
+            if r.headers.get("Content-Encoding", "").lower() == "gzip":
+                raw = gzip.decompress(raw)
+            rows = json.loads(raw.decode("utf-8") or "[]")
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         print(f"::warning::tip post archive: read failed ({type(exc).__name__}); edits and deletions are not checked this run")
         return None
