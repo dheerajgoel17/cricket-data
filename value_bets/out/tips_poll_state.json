@@ -10,11 +10,11 @@
         "source": "telegram",
         "url": ""
       },
-      "last_try_at": "2026-12-16T11:01:16.232659+00:00",
+      "last_try_at": "2026-12-16T11:11:16.172887+00:00",
       "public": false,
       "sealed": "lcbHV9vVTS03ih6GPrTNuVz5RIUJlcZ2VNtQor93mvsITDEUFlpB6tGA4m+BTSkHObyD9zLP6DY4fN4YwBn22Pf1FBK+MfWnVaGgPZgb5hKdG4Q6IjwzocHaMX1nVlh+Z4OCplqBqgpDCogXgRJYukqynDgJyCvsGG67y4/gNAKGUoTNxP0Z72X6++Nv8eIIn499ikVbUg==",
       "tipster_key": "match_adda_plays",
-      "tries": 1,
+      "tries": 3,
       "why": "rules read exit, the models read chatter"
     }
   ],
@@ -183,7 +183,9 @@
       "sheet:edgegod:20261215:d76748322ace",
       "sheet:edgegod:20261215:e79af51523c4",
       "sheet:edgegod:20261215:f8ac0bcce8e0",
+      "sheet:edgegod:20261216:07cf8dc8922e",
       "sheet:edgegod:20261216:1dec2772203d",
+      "sheet:edgegod:20261216:530f40d623fc",
       "sheet:edgegod:20261216:63a32354d617",
       "sheet:edgegod:20261216:7ef4848bebc9",
       "sheet:edgegod:20261216:83cd61d0d79b",
@@ -206,7 +208,7 @@
   "x": {
     "CricketRahul7": 2133150714373562718,
     "Cricket___07": 2133152378585223373,
-    "TradeCric": 2133127698642092374,
+    "TradeCric": 2133156090326225339,
     "iamenaam": 2133142915333681501,
     "kad75263": 2132832674880618729
   }
