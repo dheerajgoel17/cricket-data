@@ -48,6 +48,26 @@ test("normalize ingest with parse", () => {
   assert.equal(tip.units, 1);
 });
 
+test("normalize ingest accepts sheet source", () => {
+  const { tip, error } = normalizeIngestTip({
+    id: "sheet:edgegod:20261101:abc123def456",
+    source: "sheet",
+    tipster_key: "edgegod",
+    tipster_name: "EdgeGod",
+    posted_at: "2026-11-01T12:00:00Z",
+    text: "SYT vs ADS\nSydney Thunder to win @ 2.1 · 1.5u",
+    match_a: "SYT",
+    match_b: "ADS",
+  }, {
+    kind: "fancy", intent: "tip", market: "match_winner", team: "Sydney Thunder",
+    side: "over", line: 0.5, odds: 2.1, units: 1.5, action: "back", inn: 0,
+  });
+  assert.equal(error, undefined);
+  assert.equal(tip.source, "sheet");
+  assert.equal(tip.market, "match_winner");
+  assert.equal(tip.status, "open");
+});
+
 test("normalize ingest keeps reviewed trade-leg metadata and the parent link", () => {
   const { tip, error } = normalizeIngestTip({
     id: "tg:match_adda_plays:11:leg-1",

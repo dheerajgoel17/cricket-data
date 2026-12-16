@@ -105,7 +105,9 @@ export function tipsterAggregates(tips) {
 /** Normalize an ingest body into a tips row (without DB timestamps). */
 export function normalizeIngestTip(body, parsed) {
   const id = String(body?.id || "").trim();
-  const source = body?.source === "twitter" ? "twitter" : body?.source === "telegram" ? "telegram" : "";
+  const source = body?.source === "twitter" ? "twitter"
+    : body?.source === "telegram" ? "telegram"
+    : body?.source === "sheet" ? "sheet" : "";
   const tipster_key = String(body?.tipster_key || "").trim();
   const tipster_name = String(body?.tipster_name || tipster_key).trim();
   const posted_at = body?.posted_at ? new Date(body.posted_at).toISOString() : "";
@@ -241,7 +243,7 @@ function exchangeCopyKey(t) {
   const units = Number(t.units);
   if (!t.tipster_key || !t.match_key || t.parent_id || !Number.isFinite(at) || t.kind !== "fancy" || t.side !== "under" ||
       Number(t.odds) !== 2 || !Number.isFinite(units) || units <= 0 || !Number.isInteger(Number(t.line) + 0.5) ||
-      !["telegram", "twitter"].includes(t.source) || !["back", "lay"].includes(t.action) ||
+      !["telegram", "twitter", "sheet"].includes(t.source) || !["back", "lay"].includes(t.action) ||
       /\b(?:add|more|exit|out|void|cashout|green)\b/.test(words) ||
       !new RegExp("\\b" + (Number(t.line) + 0.5) + "\\s+not\\b").test(words)) return "";
   return [pickKey(t), exchangeFixtureKey(t.match_key), units, words].join("|");

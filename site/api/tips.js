@@ -90,7 +90,9 @@ export async function loadTips(query = {}, client = db()) {
   if (from) qs.push(`posted_at=gte.${encodeURIComponent(from)}`);
   if (to) qs.push(`posted_at=lt.${encodeURIComponent(to)}`);
   qs.push(status ? statusFilter : "status=neq.unparseable");
-  if (query.source === "telegram" || query.source === "twitter") qs.push(`source=eq.${query.source}`);
+  if (query.source === "telegram" || query.source === "twitter" || query.source === "sheet") {
+    qs.push(`source=eq.${query.source}`);
+  }
 
   const headers = { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA };
   const read = (path) => fetch(`${client.base}/rest/v1/${path}`, { headers, signal: AbortSignal.timeout(FETCH_MS) });
@@ -155,7 +157,9 @@ export async function loadTips(query = {}, client = db()) {
     const meta = byKey.get(a.tipster_key);
     if (!meta) return a;
     const sources = Array.isArray(meta.sources) ? meta.sources : [];
-    const source = sources.includes("twitter") ? "twitter" : sources.includes("telegram") ? "telegram" : "";
+    const source = sources.includes("twitter") ? "twitter"
+      : sources.includes("telegram") ? "telegram"
+      : sources.includes("sheet") ? "sheet" : "";
     return { ...a, avatar: meta.avatar || "", source };
   });
   return {

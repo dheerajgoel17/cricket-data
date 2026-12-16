@@ -24,14 +24,27 @@ export function TelegramMark({ className, title = "Telegram" }: { className?: st
   );
 }
 
-/** Tipster source brand mark (X or Telegram). */
+/** Spreadsheet / sheet tipster mark — monochrome grid. */
+export function SheetMark({ className, title = "Sheet" }: { className?: string; title?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" role="img" aria-label={title} className={cn("size-full", className)}>
+      <path
+        fill="currentColor"
+        d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v3h6V5H5zm8 0v3h6V5h-6zM5 10v4h6v-4H5zm8 0v4h6v-4h-6zM5 16v3h6v-3H5zm8 0v3h6v-3h-6z"
+      />
+    </svg>
+  );
+}
+
+/** Tipster source brand mark (X, Telegram, or sheet). */
 export function SourceMark({
   source,
   className,
 }: {
-  source: "telegram" | "twitter" | string;
+  source: "telegram" | "twitter" | "sheet" | string;
   className?: string;
 }) {
   if (source === "twitter") return <XMark className={className} />;
+  if (source === "sheet") return <SheetMark className={className} />;
   return <TelegramMark className={className} />;
 }

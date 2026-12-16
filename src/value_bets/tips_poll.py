@@ -16,6 +16,7 @@ from typing import Any
 
 from . import (
     tips_auction,
+    tips_edgegod,
     tips_parse,
     tips_posts,
     tips_read,
@@ -965,6 +966,33 @@ def collect(
         if young and str(x_state.get(handle) or "").isdigit():
             x_state[handle] = min(int(x_state[handle]), min(young) - 1)
 
+    # Sheet tipsters (EdgeGod): structured rows, no AI hold path.
+    sheet_keep = {k: list(v) for k, v in (state.get("sheet") or {}).items()}
+    if not telegram_only:
+        for t in tipsters:
+            sheet_key = str(t.get("sheet") or "").strip()
+            if not sheet_key or sheet_key != "edgegod":
+                continue
+            seen = set() if since else set(sheet_keep.get(sheet_key) or [])
+            floor = since.date() if since else (None if seen else tips_edgegod.DEFAULT_FLOOR)
+            diag: dict[str, Any] = {}
+            face = ""
+            if avatars:
+                from . import tips_avatar
+
+                local = tips_edgegod.local_avatar_bytes(str(t.get("avatar_local") or "config/tipster_avatars/edgegod.jpg"))
+                if local:
+                    face = tips_avatar.upload_tipster_avatar(t["tipster_key"], local[0], local[1])
+                face = face or str(t.get("avatar") or "")
+            rows, new_seen = tips_edgegod.fetch_tips(since=floor, seen=seen, diagnostics=diag)
+            if face:
+                for row in rows:
+                    row["avatar"] = face
+            tips.extend(rows)
+            diagnostics[f"sheet:{t['tipster_key']}"] = diag
+            # Keep the cursor bounded: ids from the floor window only (sha digests, not unbounded history).
+            sheet_keep[sheet_key] = sorted(new_seen)[-5000:]
+
     # Merge cursors: never move backwards after a since-backfill.
     for k, v in tg_state.items():
         tg_keep[k] = max(int(tg_keep.get(k) or 0), int(v or 0))
@@ -983,7 +1011,8 @@ def collect(
         _say_hold("HELD", {**hold, "tries": 1})
     _HOLDS.clear()
     gave_up = ([*(state.get("held_dropped") or []), *dropped])[-HOLD_LOG:]
-    return tips, {"tg": tg_keep, "x": x_keep, **({"shared_x": shared} if shared else {}), **({"held": waiting} if waiting else {}),
+    return tips, {"tg": tg_keep, "x": x_keep, **({"sheet": sheet_keep} if sheet_keep else {}),
+                  **({"shared_x": shared} if shared else {}), **({"held": waiting} if waiting else {}),
                   **({"held_dropped": gave_up} if gave_up else {})}
 
 

@@ -25,15 +25,28 @@ export function TelegramMark({ size = 12, tint = color.foreground }: { size?: nu
   );
 }
 
+/** Spreadsheet / sheet tipster mark. */
+export function SheetMark({ size = 12, tint = color.foreground }: { size?: number; tint?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityLabel="Sheet">
+      <Path
+        fill={tint}
+        d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v3h6V5H5zm8 0v3h6V5h-6zM5 10v4h6v-4H5zm8 0v4h6v-4h-6zM5 16v3h6v-3H5zm8 0v3h6v-3h-6z"
+      />
+    </Svg>
+  );
+}
+
 export function SourceMark({
   source,
   size = 12,
   tint,
 }: {
-  source: "telegram" | "twitter" | string;
+  source: "telegram" | "twitter" | "sheet" | string;
   size?: number;
   tint?: string;
 }) {
   if (source === "twitter") return <XMark size={size} tint={tint} />;
+  if (source === "sheet") return <SheetMark size={size} tint={tint} />;
   return <TelegramMark size={size} tint={tint} />;
 }
