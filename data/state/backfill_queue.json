@@ -1,5 +1,5 @@
 {
- "afghanistan_enumerated_at": "2026-12-16T21:35:35",
+ "afghanistan_enumerated_at": "2026-12-16T22:02:33",
  "already_in_cricsheet": [
   {
    "canonical_id": "1290881",
@@ -5458,6 +5458,60 @@
    "key": "2026-11-08-AUCK-WEL",
    "match_id": "crex-auck-vs-wel-11th-match-the-ford-trophy-2026-27-match-updates-13L4",
    "saved_at": "2026-12-16T21:37:50"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-cs-7th-match-the-ford-trophy-2026-27-match-updates-13L0",
+   "key": "2026-11-04-AUCK-CS",
+   "match_id": "crex-auck-vs-cs-7th-match-the-ford-trophy-2026-27-match-updates-13L0",
+   "saved_at": "2026-12-16T22:03:54"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-cant-1st-match-the-ford-trophy-2026-27-match-updates-13KU",
+   "key": "2026-10-28-AUCK-CANT",
+   "match_id": "crex-auck-vs-cant-1st-match-the-ford-trophy-2026-27-match-updates-13KU",
+   "saved_at": "2026-12-16T22:04:11"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-nb-13th-match-plunket-shield-2025-26-match-updates-W99",
+   "key": "2026-02-28-AUCK-NB",
+   "match_id": "crex-auck-vs-nb-13th-match-plunket-shield-2025-26-match-updates-W99",
+   "saved_at": "2026-12-16T22:04:24"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-otg-28th-match-the-ford-trophy-2025-26-match-updates-WAI",
+   "key": "2026-02-17-AUCK-OTG",
+   "match_id": "crex-auck-vs-otg-28th-match-the-ford-trophy-2025-26-match-updates-WAI",
+   "saved_at": "2026-12-16T22:04:36"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-wel-22nd-match-the-ford-trophy-2025-26-match-updates-WAC",
+   "key": "2026-02-10-AUCK-WEL",
+   "match_id": "crex-auck-vs-wel-22nd-match-the-ford-trophy-2025-26-match-updates-WAC",
+   "saved_at": "2026-12-16T22:04:48"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-cs-21st-match-the-ford-trophy-2025-26-match-updates-WAB",
+   "key": "2026-02-07-AUCK-CS",
+   "match_id": "crex-auck-vs-cs-21st-match-the-ford-trophy-2025-26-match-updates-WAB",
+   "saved_at": "2026-12-16T22:05:02"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-cant-17th-match-the-ford-trophy-2025-26-match-updates-WA7",
+   "key": "2026-02-04-AUCK-CANT",
+   "match_id": "crex-auck-vs-cant-17th-match-the-ford-trophy-2025-26-match-updates-WA7",
+   "saved_at": "2026-12-16T22:05:14"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-nb-26th-match-super-smash-2025-26-match-updates-WBN",
+   "key": "2026-01-22-AUCK-NB",
+   "match_id": "crex-auck-vs-nb-26th-match-super-smash-2025-26-match-updates-WBN",
+   "saved_at": "2026-12-16T22:05:26"
+  },
+  {
+   "crex_url": "/cricket-live-score/auck-vs-nb-4th-match-plunket-shield-2025-26-match-updates-YEI",
+   "key": "2025-11-26-AUCK-NB",
+   "match_id": "crex-auck-vs-nb-4th-match-plunket-shield-2025-26-match-updates-YEI",
+   "saved_at": "2026-12-16T22:05:38"
   }
  ],
  "failed": [],
@@ -21192,135 +21246,15 @@
    "checked_at": "2026-12-16T21:36:51",
    "key": "2023-12-02-ABT-SRB",
    "reason": "abt-vs-srb-40th-match-pakistan-national-t20-2023-match-updates-NCK is no longer in the Source A sitemap"
+  },
+  {
+   "checked": [],
+   "checked_at": "2026-12-16T22:03:59",
+   "key": "2026-10-31-AUCK-NB",
+   "reason": "auck-vs-nb-4th-match-the-ford-trophy-2026-27-match-updates-13KX is no longer in the Source A sitemap"
   }
  ],
  "pending": [
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-cs-7th-match-the-ford-trophy-2026-27-match-updates-13L0",
-   "date": "2026-11-04",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "CS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-nb-4th-match-the-ford-trophy-2026-27-match-updates-13KX",
-   "date": "2026-10-31",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "NB"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-cant-1st-match-the-ford-trophy-2026-27-match-updates-13KU",
-   "date": "2026-10-28",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "CANT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-nb-13th-match-plunket-shield-2025-26-match-updates-W99",
-   "date": "2026-02-28",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "NB"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-otg-28th-match-the-ford-trophy-2025-26-match-updates-WAI",
-   "date": "2026-02-17",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "OTG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-wel-22nd-match-the-ford-trophy-2025-26-match-updates-WAC",
-   "date": "2026-02-10",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "WEL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-cs-21st-match-the-ford-trophy-2025-26-match-updates-WAB",
-   "date": "2026-02-07",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "CS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-cant-17th-match-the-ford-trophy-2025-26-match-updates-WA7",
-   "date": "2026-02-04",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "CANT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-nb-26th-match-super-smash-2025-26-match-updates-WBN",
-   "date": "2026-01-22",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "NB"
-  },
   {
    "attempts": 0,
    "category": "cricsheet_missing",
@@ -21592,6 +21526,20 @@
    "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/nb-vs-wel-23rd-first-class-plunket-shield-2026-27-match-updates-13SF",
    "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "NB",
+   "team_b": "WEL"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/nb-vs-wel-8th-match-the-ford-trophy-2026-27-match-updates-13L1",
+   "date": "2026-11-04",
    "gender": "male",
    "last_attempt": null,
    "last_error": null,
@@ -33724,20 +33672,6 @@
    "rejected_ids": [],
    "team_a": "IRE-A",
    "team_b": "ZIM-A"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nb-vs-wel-8th-match-the-ford-trophy-2026-27-match-updates-13L1",
-   "date": "2026-11-04",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "NB",
-   "team_b": "WEL"
   },
   {
    "attempts": 0,
@@ -63642,20 +63576,6 @@
    "rejected_ids": [],
    "team_a": "AT",
    "team_b": "DG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-nb-4th-match-plunket-shield-2025-26-match-updates-YEI",
-   "date": "2025-11-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "NB"
   },
   {
    "attempts": 0,
