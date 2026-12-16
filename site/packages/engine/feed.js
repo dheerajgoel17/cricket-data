@@ -1,6 +1,6 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, maxPlayMs, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, keepGapRow, LIVE_TTL_MS, mergeSchedule, notBeforeStart, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, maxPlayMs, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, gapShown, LIVE_TTL_MS, mergeSchedule, notBeforeStart, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
 
 import { shownLive } from "./inplay-lines.js";
 import { cardFromRows, isMultiDay, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
@@ -168,8 +168,10 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         pages.set(m, k.pages);
         if (m.status === "live" && !(unpriced.has(m) && now() - k.t < OTHER_LIVE_TTL_MS)) stale.add(m);
       }
-      // the public body names no source: match URLs stay on the server. A match the schedule no longer lists is kept when its own page was read, or while it is still live,
-      // and each match carries where its priced lines stand (the books' player lines, settled with the identity table)
+      // the public body names no source: match URLs stay on the server. Rows already on a Source A list (home or `/schedule`) stay
+      // on our charts and keep reading match/scorecard pages — off the home live strip alone does not drop them. Only gap /
+      // our-CSV-only rows use `gapShown`: publish when the match page proves live or final; drop only when the page is silent too.
+      // Each match carries where its priced lines stand (settled with the identity table).
       // a live score that has stood still for SCORE_PAUSED_MS with no break named says so: the clock starts again whenever the score moves, a break is named or play is not on
       const pausedCheck = (m, pub) => {
         const k = String(m.id || m.url), teams = pub.teams || [];
@@ -179,8 +181,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         if (now() - seen.t >= SCORE_PAUSED_MS) { pub.session = SCORE_PAUSED; pub.scorePaused = true; }
       };
       const priorById = new Map((memo.body?.matches || []).map((x) => [String(x.id), x]));
-      const proven = (m) => { const got = pages.get(m); return !!got?.live && buildMatch(m, got.live, got.card).status === "live"; };
-      const shown = rows.filter((m) => (gaps.includes(m) ? (m.guessed ? !!pages.get(m)?.live : keepGapRow(m, pages.get(m)?.live)) : !scheduled.includes(m) || proven(m)));
+      const shown = rows.filter((m) => (gaps.includes(m) || scheduled.includes(m) ? gapShown(m, pages.get(m)) : true));
       const matches = shown.map((m) => {
         const prior = priorById.get(String(m.id));
         const got = pages.get(m);

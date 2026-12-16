@@ -47,6 +47,22 @@ export function keepGapRow(m, parsed) {
   return !!(parsed || m?.status === "live");
 }
 
+/**
+ * Whether a gap / our-CSV-only row belongs in `/api/live` (every format).
+ * Off Source A's home live strip alone is not enough to drop a match: if `/schedule` or a search
+ * still finds it, or its match/scorecard page still updates, we keep it and use those updates.
+ * We take it off our charts only when it is on neither Source A list and the match page is silent
+ * (or not found). When the page proves live or final, publish whatever it carries (totals,
+ * scorecard, result). A `guessed` Completed-without-result row still needs a page read first.
+ */
+export function gapShown(m, got) {
+  if (!m) return false;
+  if (m.guessed) return !!got?.live;
+  if (!got?.live) return false;
+  const status = buildMatch(m, got.live, got.card).status;
+  return status === "live" || status === "final";
+}
+
 /** Short badge the source puts on a card: Stumps, Lunch, Rain delay — not the Live pulse. */
 export function sessionLabel(s) {
   const t = String(s || "");
