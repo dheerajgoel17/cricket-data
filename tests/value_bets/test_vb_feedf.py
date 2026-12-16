@@ -1,6 +1,7 @@
 import datetime as dt
 import json
 import urllib.error
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -195,7 +196,7 @@ def test_an_http_error_ends_the_run_for_the_book_and_keeps_what_was_read(env, mo
     assert rows  # the first match's fancy rows were read before the premium call failed
 
 
-def test_a_stray_comma_in_the_event_name_is_dropped_and_multi_day_matches_are_not_read(env, monkeypatch):
+def test_a_stray_comma_in_the_event_name_is_dropped_and_multi_day_matches_are_read(env, monkeypatch):
     stub = {"eventId": "1", "eventName": "South Australia v Western Australia,", "eventDateTime": "29/10/2026 05:30:00"}
     ev = feedf._event(stub, (1, "Sheffield Shield 2026-27"), STAMP)
     assert (ev["home"], ev["away"], ev["common"]["match"]) == ("South Australia", "Western Australia", "South Australia vs Western Australia")
@@ -207,7 +208,44 @@ def test_a_stray_comma_in_the_event_name_is_dropped_and_multi_day_matches_are_no
     menu["data"][0]["children"].append({"data": {"name": "Sheffield Shield"}, "children": [{"betRadarId": "sr:match:7", "eventId": "1", "eventName": stub["eventName"]}]})
     monkeypatch.setattr(feedf, "http_json", lambda url, headers=None, retries=0, **_: (names if "getEventNames" in url else menu if "loadPlayerMenu" in url else (J("feedf_fancy.json") if "Fancy" in url else J("feedf_premium.json")), {}))
     rows, raw = feedf.fetch(STAMP)
-    assert raw["books"]["Test Book"]["left_out"]["multi-day match"] == 1 and "South Australia vs Western Australia" not in {r["match"] for r in rows}
+    assert "multi-day match" not in raw["books"]["Test Book"]["left_out"]
+    assert "South Australia vs Western Australia" in {r["match"] for r in rows}
+
+
+def test_the_fairwin_test_menu_is_read_with_the_innings_it_names():
+    """The live FairWin Test menu (captured 2026-12-16): 22 of its 24 market names now read; only the two first-wicket partnership-boundary markets (need ball by ball) stay out."""
+    data = J("feedf_test_fancy.json")["data"]
+    stub = {"eventId": "36394674", "eventName": "South Africa v England", "eventDateTime": "17/12/2026 13:30:00"}
+    ev = feedf._event(stub, (None, "Test Matches"), STAMP)
+    rows, fx, left = feedf.parse_fancy(data, ev, STAMP)
+    assert len(rows) == 36 and Counter(r["market_type"] for r in rows) == Counter(
+        {"player_points": 20, "batter_runs": 8, "batter_boundaries": 8})
+    assert all(r["inn"] == 1 for r in rows if r["market_type"] != "player_points")
+    assert {f["key"] for f in fx} == {"first_over", "overs_5", "overs_10", "match_fours", "match_extras",
+                                      "match_50s", "match_wickets", "match_ducks", "highest_over", "top_score", "fow1"}
+    assert len(fx) == 25
+    # the new fall-of-1st-wicket market is a side's own innings, never "void if that side bowls first"
+    falls = sorted((f["team"], f["line"]) for f in fx if f["key"] == "fow1")
+    assert falls == [("England", 22.5), ("South Africa", 25.5)]
+    assert not any(f.get("bat_first") for f in fx if f["key"] == "fow1")
+    # the 1st-Inn player names carry inn=1 (not the whole Test) and use the new boundaries stat
+    players = {(r["player"], r["market_type"]) for r in rows if r["market_type"] != "player_points"}
+    assert players == {("A Markram", "batter_runs"), ("M Ackerman", "batter_runs"), ("B Duckett", "batter_runs"), ("E Gay", "batter_runs"),
+                       ("A Markram", "batter_boundaries"), ("M Ackerman", "batter_boundaries"), ("B Duckett", "batter_boundaries"), ("E Gay", "batter_boundaries")}
+    assert all(r["inn"] == 1 for r in rows if r["market_type"] != "player_points")
+    assert dict(left) == {"1st Wkt Pship Boundaries SA  Adv": 1, "1st Wkt Pship Boundaries ENG  Adv": 1}
+
+
+def test_a_multi_day_teams_first_innings_fours_line_is_scoped_to_its_first_innings():
+    ev = feedf._event({"eventId": "36394674", "eventName": "South Africa v England", "eventDateTime": "17/12/2026 13:30:00"},
+                      (None, "Test Matches"), STAMP)
+    mk = {"marketName": "1st innings - England total fours", "marketStatus": "Active", "marketId": 9,
+          "uofOutComeOdds": [{"name": "over 22.5", "odd": 1.85, "active": True}, {"name": "under 22.5", "odd": 1.95, "active": True}]}
+    _, fx, _ = feedf.parse_premium([mk], ev, STAMP)
+    assert [(f["key"], f["team"], f.get("inn")) for f in fx] == [("team_total_fours", "England", 1)]
+    # limited overs keep the same key unscoped, as before
+    limited, limfx, _ = feedf.parse_premium([mk], england_sri_lanka(), STAMP)
+    assert limfx and limfx[0].get("inn") is None
 
 
 def test_a_player_performance_name_without_a_comma_is_read_as_it_is():
