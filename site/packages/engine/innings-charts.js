@@ -116,10 +116,14 @@ export function matchIndexForFixture(store, fx) {
   const formats = store.index?.formats || ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"];
   const fmt = formats.indexOf(fmtName);
   if (fmt < 0) return -1;
+  // A multi-day age-group / first-class fixture may be labelled Test in the archive and FC in the store (or the other way round).
+  // They are the same cricket; the unique day + sides match below still decides, and an ambiguous pair stays unmatched.
+  const multiDay = [formats.indexOf("Test"), formats.indexOf("FC")].filter((i) => i >= 0);
+  const fmts = multiDay.includes(fmt) ? multiDay : [fmt];
   const dayMs = Date.parse(`${day}T00:00:00Z`);
   let best = -1, bestDist = Infinity, ambiguous = false;
   for (let m = 0; m < store.n; m++) {
-    if (M.f[m] !== fmt) continue;
+    if (!fmts.includes(M.f[m])) continue;
     if (!((M.a[m] === a && M.b[m] === b) || (M.a[m] === b && M.b[m] === a))) continue;
     const dist = Math.abs(Date.parse(`${M.d[m]}T00:00:00Z`) - dayMs);
     if (dist > 36 * 3600 * 1000) continue;

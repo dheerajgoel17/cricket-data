@@ -106,6 +106,23 @@ test("archivedFinalFromStore rebuilds team totals for an aged-off fixture", () =
   assert.equal(archivedFinalFromStore(store, { ...fx, start: "2026-06-01T16:00Z" }), null);
 });
 
+test("an archive fixture labelled Test finds its FC record in the store", () => {
+  const store = {
+    n: 1,
+    teams: [{ n: "Alpha" }, { n: "Beta" }],
+    index: { formats: ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"] },
+    teamName: (i) => (i === 0 ? "Alpha" : "Beta"),
+    M: {
+      id: ["m-fc"], d: ["2026-12-13"], f: [6], a: [0], b: [1], w: [0], r: [0],
+      inn: [[[1, 142, 8, 120], [0, 143, 3, 108]]], bpo: [6],
+    },
+  };
+  const fx = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-13T16:00Z", fmt: "Test" };
+  assert.equal(matchIndexForFixture(store, fx), 0);
+  assert.equal(archivedFinalFromStore(store, fx)?.summary, "Alpha won");
+  assert.equal(matchIndexForFixture(store, { ...fx, fmt: "FC" }), 0, "the reverse label also works");
+});
+
 test("archivedFinalFromStore keeps a washed-out single innings", () => {
   const store = {
     n: 1,
