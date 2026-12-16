@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+
+const css = readFileSync("src/index.css", "utf8");
 
 // Pages and shared components that follow the design system (see "Type and spacing scales" in src/index.css and docs/SITE.md):
 // sizes come from named tokens, never from pixel values or raw spacing numbers. Add a file here when its page is migrated.
@@ -53,5 +56,18 @@ describe("empty + icon hygiene", () => {
   it("product pages, app components, and ui primitives do not import lucide-react", () => {
     const hits = [...PRODUCT, ...UI].filter((k) => /from\s+["']lucide-react["']/.test(sources[k] || ""));
     expect(hits, hits.join(", ")).toEqual([]);
+  });
+});
+
+describe("responsive layer guards", () => {
+  it("every portaled surface uses the shared layer above the floating dock", () => {
+    for (const f of ["components/ui/dialog.tsx", "components/ui/sheet.tsx", "components/ui/popover.tsx", "components/ui/dropdown-menu.tsx", "components/ui/select.tsx", "components/ui/tooltip.tsx"]) {
+      expect(src(f), f).toContain("overlay-layer");
+    }
+    expect(css).toMatch(/@utility overlay-layer \{ z-index: 70; \}/);
+  });
+
+  it("touch fields are 16px, even at md+, so Safari never zooms on focus", () => {
+    expect(css).toMatch(/@media \(pointer: coarse\) \{\s*input, textarea, select \{ font-size: 1rem; \}/);
   });
 });

@@ -12,9 +12,9 @@ function LegalNav({ current }: { current: string }) {
       {LEGAL_NAV.map(([label, to]) => (
         to === current
           ? <span key={to} className="text-callout font-label text-foreground">{label}</span>
-          : <Link key={to} to={to} className="text-callout text-primary">{label}</Link>
+          : <Link key={to} to={to} className="text-callout text-primary underline underline-offset-2">{label}</Link>
       ))}
-      <Link to="/about" className="text-callout text-primary">Rules &amp; data</Link>
+      <Link to="/about" className="text-callout text-primary underline underline-offset-2">Rules &amp; data</Link>
     </nav>
   );
 }
@@ -90,7 +90,7 @@ export function TermsPage() {
       <p>Fancy.cash publishes cricket statistics from open ball-by-ball data and provisional scorecards: hit rates, form, partnerships, grounds and match markets. Where a book has listed a decimal price, that figure is shown as market data next to the history, so you can see what was priced. The site is informational. It does not offer, promote or encourage gambling. It is not a bookmaker, exchange or broker. You cannot stake money here, and we do not send you to place a bet.</p>
 
       <h2>How to read the numbers</h2>
-      <p>Hit rates, fair prices and “edge” figures are historical rates on the filtered sample. They are not a prediction, not a tip, and not a recommendation to wager. Models are rough. Small samples mislead. Void and DNP rules are described on <Link to="/about" className="text-primary">Rules &amp; data</Link>.</p>
+      <p>Hit rates, fair prices and “edge” figures are historical rates on the filtered sample. They are not a prediction, not a tip, and not a recommendation to wager. Models are rough. Small samples mislead. Void and DNP rules are described on <Link to="/about" className="text-primary underline underline-offset-2">Rules &amp; data</Link>.</p>
 
       <h2>Prices and marks</h2>
       <p>Decimal prices and book names or logos are attribution: they say which source listed that line. Those names and logos are trademarks of their owners. A missing or stale price is possible: the data jobs run on a schedule and can lag. A book’s own rules still govern any market it offers; this site does not settle wagers.</p>
@@ -130,10 +130,10 @@ export function DisclaimerPage() {
       </ul>
 
       <h2>How to use the numbers</h2>
-      <p>Treat every rate as history on the sample shown. A high hit rate or a positive edge is not a promise and not a tip. Samples are often small; the page always shows how many games went into a figure. Read <Link to="/glossary" className="text-primary">Stats explained</Link> for the definitions.</p>
+      <p>Treat every rate as history on the sample shown. A high hit rate or a positive edge is not a promise and not a tip. Samples are often small; the page always shows how many games went into a figure. Read <Link to="/glossary" className="text-primary underline underline-offset-2">Stats explained</Link> for the definitions.</p>
 
       <h2>Other pages</h2>
-      <p>Settlement rules and data sources are on <Link to="/about" className="text-primary">Rules &amp; data</Link>. Device storage and analytics are on the privacy policy. The terms of use are the rules for using the site.</p>
+      <p>Settlement rules and data sources are on <Link to="/about" className="text-primary underline underline-offset-2">Rules &amp; data</Link>. Device storage and analytics are on the privacy policy. The terms of use are the rules for using the site.</p>
     </LegalDoc>
   );
 }

@@ -83,6 +83,8 @@
 @utility large-title { font-size: 2.125rem; line-height: 1.1; letter-spacing: -0.015em; font-weight: 700; }
 /* Top bars and rails: the page shows through, blurred (iOS navigation bar). The hairline is added by the caller only once content scrolls under it. */
 @utility chrome-bar { background: color-mix(in srgb, var(--background) 62%, transparent); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); }
+/* One stacking layer for every portaled surface: above the header (50) and the floating dock (60), alongside a sheet. */
+@utility overlay-layer { z-index: 70; }
 @supports (corner-shape: squircle) {
   .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, [data-slot="card"], [data-slot="button"], [data-slot="input"] { corner-shape: squircle; }
 }
@@ -158,6 +160,12 @@
   button, [role="button"] { -webkit-user-select: none; user-select: none; }
   /* Scores / odds / hit rates: equal-width figures when marked tabular or num-cond. */
   .tabular-nums, .num-cond { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+}
+
+/* iOS Safari zooms the page when a field under 16px is focused. Capability-based, so a touch tablet at md+
+   keeps the same readable size and a mouse-driven small window keeps the denser desktop controls. */
+@media (pointer: coarse) {
+  input, textarea, select { font-size: 1rem; }
 }
 
 /* Reduced motion: keep opacity/color comprehension; drop movement (Emil: gentler, not zero). */

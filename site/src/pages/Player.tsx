@@ -193,7 +193,7 @@ function PlayerScreen({ idx }: { idx: number }) {
   const pricedStats = scopedDoc ? bookStatsFor(scopedDoc, pid, FORMATS[fmtVal], undefined, keep, prefer) : [];
   const pricedSet = new Set(pricedStats);
   // Every prop category stays on the rail. Listed ones read at full weight; the rest are muted and open the same chart with no book line.
-  const statItems: [string, ReactNode][] = STAT_OPTIONS.map(([k, label]) => [k, pricedSet.has(k) ? label : <span className="opacity-70">{label}</span>]);
+  const statItems: [string, ReactNode][] = STAT_OPTIONS.map(([k, label]) => [k, pricedSet.has(k) ? label : <span className="group-data-[state=off]:text-muted-foreground">{label}</span>]);
   const stat = pricedStats.includes(askedStat) || (STATS as any)[askedStat] ? askedStat : (pricedStats[0] || "runs"); // the stat in the link when it is a real one, else the first listed prop
   // A Test batter has three views, each its own lines and its own chart, never mixed: both innings combined (the match total, which a 72.5 line is), his side's 1st innings and its
   // 2nd. `?scope=` is 0, 1 or 2; with none, the page opens on the combined view when the books price it, else on the first scope they do price. The switch is always shown for a
@@ -661,7 +661,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                         <button type="button" onClick={() => setGame({ e, s })} className="flex min-h-row w-full items-center gap-snug px-snug py-snug text-left transition-colors active:bg-accent">
                           <TeamBadge name={e.opp} size="sm" />
                           <span className="grid min-w-0 flex-1 gap-hair"><span className="truncate text-body font-label">{e.opp}</span><span className="truncate text-footnote text-muted-foreground">{e.date}{e.venueName ? ` · ${e.venueName}` : ""}</span></span>
-                          <span className={cn("min-w-14 rounded-md px-snug py-tight text-center text-callout font-emphasis tabular-nums", s === "hit" ? "bg-primary/20 text-primary" : s === "miss" ? "bg-miss/20 text-miss" : s === "push" ? "bg-amber/20 text-amber" : "bg-secondary")}>{e.value == null ? (s === "void" ? "VOID" : s === "na" ? "N/A" : "DNP") : e.value}</span>
+                          <span className={cn("min-w-14 rounded-md px-snug py-tight text-center text-callout font-emphasis tabular-nums", s === "hit" ? "bg-primary/20 text-primary" : s === "miss" ? "bg-miss/20 text-foreground" : s === "push" ? "bg-amber/20 text-amber" : "bg-secondary")}>{e.value == null ? (s === "void" ? "VOID" : s === "na" ? "N/A" : "DNP") : e.value}</span>
                         </button>
                       </li>
                     );
@@ -676,7 +676,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
       </div>
 
       <Sheet open={!!game} onOpenChange={(o) => !o && setGame(null)}>
-        <SheetContent side="bottom" className="z-[70] mx-auto max-w-xl rounded-t-2xl">
+        <SheetContent side="bottom" className="mx-auto max-w-xl rounded-t-2xl">
           {game && <><SheetHeader><SheetTitle>{name} · {shortDate(game.e.date)}</SheetTitle><SheetDescription className="sr-only">Game details</SheetDescription></SheetHeader>
             <div className="px-gutter pb-section">{[["Date", game.e.date], ["Opponent", game.e.opp], game.e.venueName ? ["Venue", game.e.venueName] : null,
               [res.statLabel, game.e.value == null ? ({ void: "VOID: in the XI, did not bat/bowl", na: "N/A: XI not recorded", dnp: "DNP: not in the XI" } as any)[game.s] : String(game.e.value)],

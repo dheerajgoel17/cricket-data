@@ -12,6 +12,7 @@ export function EmptyState({
   action,
   compact,
   className,
+  titleAs = "p",
 }: {
   icon?: ReactNode;
   title: ReactNode;
@@ -20,7 +21,10 @@ export function EmptyState({
   /** Tighter padding for a named section under a heading (Saved watchlist, etc.). */
   compact?: boolean;
   className?: string;
+  /** A route-level empty state is the page's heading; section-level ones stay a paragraph. */
+  titleAs?: "p" | "h1" | "h2";
 }) {
+  const Title = titleAs;
   return (
     <div
       role="status"
@@ -36,7 +40,7 @@ export function EmptyState({
         </span>
       ) : null}
       <div className="grid min-w-0 gap-hair">
-        <p className="text-body font-label text-foreground">{title}</p>
+        <Title className="text-body font-label text-foreground">{title}</Title>
         {body ? <p className="text-callout text-muted-foreground">{body}</p> : null}
       </div>
       {action ? <div className="pt-tight">{action}</div> : null}

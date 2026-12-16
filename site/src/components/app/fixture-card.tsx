@@ -92,7 +92,7 @@ export function FixtureCard({ f, i = 0 }: { f: any; i?: number }) {
                 <TeamBadge name={t} size="md" eager />
                 <span className={cn("min-w-0 flex-1 truncate text-body font-emphasis", lost(t) && "text-muted-foreground")}>{t}</span>
                 {hasScore || live ? (
-                  <LiveScore live={live && !session} pending={live && !match} s={scores[k]} className={cn(lost(t) && "opacity-60")} />
+                  <LiveScore live={live && !session} pending={live && !match} s={scores[k]} className={cn(lost(t) && "text-muted-foreground")} />
                 ) : k === 0 && !final ? (
                   <span className="grid shrink-0 justify-items-end text-right">
                     <span className="text-footnote text-muted-foreground">{dayLabel(dayKey(f))}</span>

@@ -2274,7 +2274,7 @@
       "HomePhaseBar"
     ],
     "dependencies": [
-      "site/src/components/ui/tabs.tsx"
+      "site/src/components/app/pill-group.tsx"
     ]
   },
   {

@@ -41,7 +41,7 @@ export function PillGroup({ items, value, onChange, layoutId, label, className, 
     <ToggleGroup ref={ref} type="single" value={value} onValueChange={(v) => { if (v) onChange(v); else if (resetValue != null && value !== resetValue) onChange(resetValue); }} variant="outline" spacing={segmented || sub ? 0 : 2} aria-label={label}
       className={cn("justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         segmented ? "h-control w-fit max-w-full rounded-[var(--chip-radius)] bg-card p-0.5"
-          : chips ? "h-auto w-full gap-tight bg-transparent [mask-image:linear-gradient(to_right,#000_calc(100%-20px),transparent)]"
+          : chips ? "h-auto w-full gap-tight bg-transparent"
           : sub ? "h-auto w-full gap-0 rounded-[var(--chip-radius)] bg-fill-field p-0.5 md:w-fit md:max-w-full"
             : "h-auto w-full gap-tight bg-transparent",
         className)}>
@@ -51,7 +51,7 @@ export function PillGroup({ items, value, onChange, layoutId, label, className, 
         return (
           <ToggleGroupItem key={v} value={v} title={clearable ? "Clear filter" : undefined}
             className={cn(
-              "relative shrink-0 font-label transition-colors",
+              "group relative shrink-0 font-label transition-colors",
               chips
                 ? "h-8 rounded-[var(--chip-radius)] border! border-hairline! bg-transparent! px-3 text-footnote text-muted-foreground! shadow-none hover:text-foreground! data-[state=on]:border-action! data-[state=on]:bg-card! data-[state=on]:text-foreground!"
               : sub

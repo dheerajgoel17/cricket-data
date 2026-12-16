@@ -28,8 +28,8 @@ function HeatTable({ title, cols, rows, caption }: {
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <tr key={r.label} className="border-t border-hairline">
+            {rows.map((r, ri) => (
+              <tr key={`${r.label}-${ri}`} className="border-t border-hairline">
                 <th className="max-w-28 truncate px-gutter py-tight text-left text-callout font-label lg:px-snug" scope="row">{r.label}</th>
                 {r.cells.map((cell, i) => (
                   <td key={cols[i] || i} className="px-tight py-tight">

@@ -23,6 +23,13 @@ describe("heat", () => {
     expect(rateClass(null)).toContain("bg-muted");
   });
 
+  it("keeps the value in foreground ink on every coloured heat fill", () => {
+    for (const step of [-2, -1, 0, 1, 2] as const) {
+      expect(heatClass(step)).toContain("text-foreground");
+      expect(heatClass(step)).not.toMatch(/text-(?:primary|miss|amber)\b/);
+    }
+  });
+
   it("scales a grid min–max onto 0–1 and leaves gaps null", () => {
     expect(relativeHeat([10, 20, null, 30])).toEqual([0, 0.5, null, 1]);
     expect(relativeHeat([4, 4, 4])).toEqual([0.5, 0.5, 0.5]);

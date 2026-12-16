@@ -196,7 +196,8 @@ export function playerPhaseRows(bat, { fmt, lastN = 8, teamName } = {}) {
   const list = (bat || []).filter((r) => (fmtIdx < 0 || r.fmt === fmtIdx) && r.ph);
   const slice = lastN > 0 ? list.slice(-lastN) : list;
   return slice.map((r) => ({
-    label: teamName ? teamName(r.opp, true) : String(r.date || "").slice(5),
+    // A player can face the same side several times in the last eight innings; the date keeps every row distinct.
+    label: [teamName ? teamName(r.opp, true) : "", String(r.date || "").slice(5)].filter(Boolean).join(" · "),
     date: r.date,
     m: r.m,
     i: r.i,

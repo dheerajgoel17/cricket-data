@@ -93,8 +93,8 @@ export function GlossaryPage() {
       <PageTitle sub="Every market, rule and number on this site, in plain words.">Cricket stats explained</PageTitle>
       <div className="flex flex-wrap items-center gap-stack">
         <DirectorySearch label="Search stats and rules" value={t} onChange={setT} className="min-w-52 flex-1" />
-        <NativeSelect name="c" options={cats.map((x) => [x, x])} defaultValue={c} onChange={(e) => setC(e.target.value)} />
-        <NativeSelect name="l" options={levels.map((x) => [x, x])} defaultValue={l} onChange={(e) => setL(e.target.value)} />
+        <NativeSelect name="c" aria-label="Category" options={cats.map((x) => [x, x])} defaultValue={c} onChange={(e) => setC(e.target.value)} />
+        <NativeSelect name="l" aria-label="Level" options={levels.map((x) => [x, x])} defaultValue={l} onChange={(e) => setL(e.target.value)} />
       </div>
       {list.length ? (
         <div className="-mx-gutter border-y border-hairline px-gutter lg:mx-0 lg:rounded-2xl lg:border lg:px-inset">

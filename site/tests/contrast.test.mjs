@@ -10,7 +10,7 @@ export const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) 
 
 // WCAG 2.2 AA: 4.5:1 for text, 3:1 for large text and UI glyphs. Every text colour on every surface it is drawn on.
 const SURFACES = ["background", "card", "secondary"];
-const TEXT = ["foreground", "muted-foreground", "primary"];
+const TEXT = ["foreground", "muted-foreground", "primary", "miss", "amber"];
 test("body text colours reach 4.5:1 on every dark surface", () => {
   for (const s of SURFACES) for (const t of TEXT) {
     const r = contrast(C[t], C[s]);
@@ -20,6 +20,13 @@ test("body text colours reach 4.5:1 on every dark surface", () => {
 test("text on the accent fill reaches 4.5:1", () => {
   const r = contrast(C["primary-foreground"], C.primary);
   assert.ok(r >= 4.5, `primary-foreground on primary is ${r.toFixed(2)}:1`);
+});
+test("soft status marks keep 4.5:1 text on their own tint", () => {
+  const mix = (fg, bg, a) => `#${[0, 2, 4].map((i) => Math.round(rgb(fg)[i / 2] * a + rgb(bg)[i / 2] * (1 - a)).toString(16).padStart(2, "0")).join("")}`;
+  for (const k of ["hit", "miss", "amber"]) {
+    const r = contrast(C[k], mix(C[k], C.card, 0.15));
+    assert.ok(r >= 4.5, `${k} on its 15% tint over card is ${r.toFixed(2)}:1`);
+  }
 });
 test("status colours reach 3:1 against the page (glyphs and large figures)", () => {
   for (const k of ["hit", "miss", "amber", "destructive"]) {
