@@ -1,13 +1,19 @@
 import csv
 import json
-from datetime import date
+from datetime import date, timedelta
 
 from conftest import make_match
 
 from cricket_data.cli import main
 from cricket_data.cricsheet import parse_match
 from cricket_data.models import MatchRecord, PlayerPerf
-from cricket_data.provisional import load_provisional, reconcile, same_meeting_a_day_off, write_provisional
+from cricket_data.provisional import (
+    incomplete_crex_slugs,
+    load_provisional,
+    reconcile,
+    same_meeting_a_day_off,
+    write_provisional,
+)
 from cricket_data.registry import meeting_mark, pending_provisional
 from cricket_data.store import Store
 
@@ -210,9 +216,9 @@ def _scorecard_fixture():
     return html, [sc.teams[i.batting_team] for i in sc.innings]
 
 
-def _saved(tmp_path, teams, mid, date, status="provisional", runs=(163, 171), innings=None):
+def _saved(tmp_path, teams, mid, date, status="provisional", runs=(163, 171), innings=None, players=None):
     d = {"match_id": mid, "date": date, "team_a": teams[0], "team_b": teams[1], "status": status,
-         "players": [{"team": teams[0], "runs": str(runs[0])}, {"team": teams[1], "runs": str(runs[1])}]}
+         "players": players if players is not None else [{"team": teams[0], "runs": str(runs[0])}, {"team": teams[1], "runs": str(runs[1])}]}
     if innings:
         d["innings"] = innings
     path = tmp_path / "provisional" / f"{mid}.json"
@@ -311,3 +317,131 @@ def test_second_meeting_of_a_day_is_its_own_match(tmp_path):
     kept = sorted(d["match_id"] for d in pending_provisional(s))
     assert len(kept) == 2
     assert {meeting_mark(d)[0] for d in pending_provisional(s)} in ({"4", "5"}, {"4", "6"})
+
+
+def test_incomplete_crex_queue_is_bounded_by_the_retry_floor(tmp_path):
+    s = Store(tmp_path)
+    d = tmp_path / "provisional"
+    d.mkdir(parents=True, exist_ok=True)
+
+    def doc(mid, day, players=0, innings=0):
+        return {"match_id": mid, "date": day, "team_a": "Alpha", "team_b": "Beta", "status": "provisional",
+                "players": [{}] * players, "innings": [{}] * innings}
+
+    (d / "crex-recent.json").write_text(json.dumps(doc("crex-recent", "2026-12-15")), encoding="utf-8")
+    (d / "crex-old.json").write_text(json.dumps(doc("crex-old", "2016-08-04")), encoding="utf-8")
+    (d / "crex-done.json").write_text(json.dumps(doc("crex-done", "2026-12-15", 22, 2)), encoding="utf-8")
+    assert incomplete_crex_slugs(s) == ["recent", "old"]  # newest first; a complete file is not queued
+    assert incomplete_crex_slugs(s, date(2026, 12, 2)) == ["recent"]  # a washed-out 2016 game is not re-scraped forever
+    assert incomplete_crex_slugs(s, date(2016, 8, 1)) == ["recent", "old"]  # a floor older than both keeps both
+
+
+def test_provisional_complete_needs_both_players_and_innings():
+    from cricket_data.provisional import provisional_complete
+
+    assert provisional_complete({"players": [{"team": "Alpha"}], "innings": [{"team": "Alpha", "runs": 171}]}) is True
+    assert provisional_complete({"players": [{"team": "Alpha"}], "innings": []}) is False  # the result-only shell
+    assert provisional_complete({"players": [], "innings": [{"team": "Alpha", "runs": 171}]}) is False
+    assert provisional_complete({}) is False
+
+
+def test_refresh_innings_never_retires_a_file_that_has_no_players(tmp_path):
+    """The ledger caps a dead scorecard page only once players are stored: without them a full re-scrape is the way back."""
+    from cricket_data.provisional import REFRESH_TRIES, refresh_innings
+
+    html, teams = _scorecard_fixture()
+    path = _saved(tmp_path, teams, "crex-noplayers", "2026-10-30", players=[])
+    ledger = tmp_path / "state" / "innings_refresh.json"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_text(json.dumps({"crex-noplayers": REFRESH_TRIES}), encoding="utf-8")  # already at the cap
+    pages = _Pages(html)
+    assert refresh_innings(Store(tmp_path), pages, "u/", limit=5) == {"saved": 0, "failed": 0, "left": 0}
+    assert pages.urls == []  # not read here at all: the scrape queue owns it
+    assert json.loads(ledger.read_text()) == {}  # the cap entry is dropped, not carried forever
+    assert "innings" not in json.loads(path.read_text())
+
+
+def test_update_queues_incomplete_scorecards_for_a_re_scrape(tmp_path, make_zip, monkeypatch):
+    import argparse
+
+    import cricket_data.cli as cli
+
+    d = tmp_path / "provisional"
+    d.mkdir(parents=True, exist_ok=True)
+    today = date.today().isoformat()
+    (d / "crex-gap.json").write_text(json.dumps({"match_id": "crex-gap", "date": today, "team_a": "Alpha", "team_b": "Beta",
+                                                 "status": "provisional", "players": [], "innings": []}), encoding="utf-8")
+    (d / "crex-done.json").write_text(json.dumps({"match_id": "crex-done", "date": today, "team_a": "Gamma", "team_b": "Delta",
+                                                  "status": "provisional", "players": [{"team": "Gamma", "player": "A Player", "runs": "10"}],
+                                                  "innings": [{"team": "Gamma", "runs": 10, "wickets": 1, "balls": 6}]}), encoding="utf-8")
+    seen = {}
+
+    class _Scraper:
+        scrapers = []
+        failures = []
+        conflict_log = []
+
+        def get_conflict_log(self):
+            return []
+
+    class FakeSource:
+        name = "scraper"
+
+        def __init__(self, **kw):
+            seen.update(kw)
+            self.scraper = _Scraper()
+
+        def fetch(self, since):
+            return []
+
+    monkeypatch.setattr(cli, "ScraperSource", FakeSource)
+    z = make_zip(make_match(date="2020-01-01"))
+    args = argparse.Namespace(data_dir=tmp_path, zip=str(z), dataset="", provisional_days=7,
+                              enable_scraper=True, backfill_batch_size=0, backfill_priority="",
+                              incomplete_retry_days=90)
+    assert cli._cmd_update(args, browser=None) == 0
+    assert seen["extra_ids"] == ["gap"]  # the result-only card is queued; the complete one is not
+    assert seen["known_ids"] == {"done"}
+
+
+def test_update_drops_a_card_older_than_the_retry_floor(tmp_path, make_zip, monkeypatch):
+    """--incomplete-retry-days bounds the queue; 90 is the default, and an older card never reaches the scraper."""
+    import argparse
+
+    import cricket_data.cli as cli
+
+    d = tmp_path / "provisional"
+    d.mkdir(parents=True, exist_ok=True)
+    old = (date.today() - timedelta(days=120)).isoformat()
+    (d / "crex-stale.json").write_text(json.dumps({"match_id": "crex-stale", "date": old, "team_a": "Alpha",
+                                                   "team_b": "Beta", "status": "provisional", "players": [], "innings": []}),
+                                       encoding="utf-8")
+    seen = {}
+
+    class _Scraper:
+        scrapers = []
+        failures = []
+        conflict_log = []
+
+        def get_conflict_log(self):
+            return []
+
+    class FakeSource:
+        name = "scraper"
+
+        def __init__(self, **kw):
+            seen.update(kw)
+            self.scraper = _Scraper()
+
+        def fetch(self, since):
+            return []
+
+    monkeypatch.setattr(cli, "ScraperSource", FakeSource)
+    z = make_zip(make_match(date="2020-01-01"))
+    for days, expect in ((90, []), (200, ["stale"])):
+        args = argparse.Namespace(data_dir=tmp_path, zip=str(z), dataset="", provisional_days=7,
+                                  enable_scraper=True, backfill_batch_size=0, backfill_priority="",
+                                  incomplete_retry_days=days)
+        assert cli._cmd_update(args, browser=None) == 0
+        assert seen["extra_ids"] == expect, f"floor {days} days"
+    assert cli.INCOMPLETE_RETRY_DAYS == 90  # the default the flag and the help text carry

@@ -7,7 +7,8 @@ from cricket_data import cli
 
 
 def _args(tmp_path, scraper):
-    return argparse.Namespace(data_dir=tmp_path / "data", zip=None, dataset="recent.zip", provisional_days=7, enable_scraper=scraper, backfill_batch_size=0, backfill_priority="")
+    return argparse.Namespace(data_dir=tmp_path / "data", zip=None, dataset="recent.zip", provisional_days=7, enable_scraper=scraper,
+                              backfill_batch_size=0, backfill_priority="", incomplete_retry_days=90)
 
 
 def _no_base(dataset):

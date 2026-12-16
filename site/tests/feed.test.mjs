@@ -494,3 +494,21 @@ test("a match our file calls Completed with no result is not published live befo
   const read = (await make(odiPage).snapshot()).matches.find((m) => m.id === "ODI9");
   assert.equal(read?.status, "live", "once its page says it is on, it is shown");
 });
+
+test("a home page that lists fixtures but no live ones does not tag every life homeLive:false", async () => {
+  // the shape the source's home page actually had on 2026-12-16: 20 fixtures, none of them in play, no desktopTopMatchesRaw
+  const rows = Array.from({ length: 20 }, (_, i) => ({
+    team1: `Team A${i}`, team2: `Team B${i}`, t1SName: `A${i}`, t2SName: `B${i}`,
+    s1: "", o1: "", s2: "", o2: "", t: Date.parse(START) + (i + 1) * 86400e3, status: 0, fo: "T20",
+    mf: `UP${i}`, link: `/cricket-live-score/up-${i}`,
+  }));
+  const home = pageHtml({ [FIXTURE]: rows });
+  const feed = createFeed({
+    base: () => "https://src.test", getJson: async () => ({}), getText: async () => "",
+    loadIdentity: async () => NO_IDENTITY, now: () => Date.parse(START) + 3600e3,
+    getHtml: async (url) => url === "https://src.test/" ? home : url.endsWith("/schedule") ? schedule : livePage,
+  });
+  const hit = (await feed.snapshot()).matches.find((m) => m.id === "LIVE1");
+  assert.equal(hit.status, "live");
+  assert.equal("homeLive" in hit, false, "no live match on the home page is not a list of zeros");
+});

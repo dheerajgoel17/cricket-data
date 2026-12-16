@@ -22,14 +22,14 @@ from cricket_data.scrapers import (
 def test_norm():
     assert _norm("India") == "india"
     assert _norm("West Indies") == "westindies"
+    assert _norm("New Zealand") == "newzealand"
 
 
 def test_incomplete_retry_order_rotates_older_cards_without_losing_recent_ones():
     slugs = [f"match-{i}" for i in range(35)]
     runs = [_retry_order(slugs, h)[:12] for h in range(27)]
-    assert all(row[:8] == slugs[:8] for row in runs)
-    assert set(slugs) == set().union(*map(set, runs))
-    assert _norm("New Zealand") == "newzealand"
+    assert all(row[:8] == slugs[:8] for row in runs)  # the newest eight are in every run
+    assert set(slugs) == set().union(*map(set, runs))  # and the rest still come round
 
 
 def test_match_key():

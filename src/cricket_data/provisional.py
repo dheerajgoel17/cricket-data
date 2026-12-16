@@ -76,8 +76,13 @@ def provisional_complete(doc: dict) -> bool:
     return bool(doc.get("players")) and bool(doc.get("innings"))
 
 
-def incomplete_crex_slugs(store: Store) -> list[str]:
-    """Source page slugs of incomplete crex provisionals, newest match date first (for re-scrape)."""
+def incomplete_crex_slugs(store: Store, floor: date | None = None) -> list[str]:
+    """Source page slugs of incomplete crex provisionals, newest match date first (for re-scrape).
+
+    ``floor`` is the oldest match date still worth retrying; the update run passes today minus
+    ``--incomplete-retry-days`` (90 by default). Without it a match whose scorecard will never exist
+    (washed out, abandoned, an unofficial game Base skips) is re-scraped on every run forever: the store
+    keeps 66 such files, the oldest from 2016."""
     rows: list[tuple[str, str]] = []
     for p in _dir(store).glob("crex-*.json"):
         try:
@@ -85,6 +90,8 @@ def incomplete_crex_slugs(store: Store) -> list[str]:
         except ValueError:
             continue
         if provisional_complete(d):
+            continue
+        if floor and (d.get("date") or "") < floor.isoformat():
             continue
         rows.append((d.get("date") or "", p.stem.removeprefix("crex-")))
     rows.sort(reverse=True)

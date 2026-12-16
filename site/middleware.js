@@ -33,12 +33,21 @@ async function hmacHex(secret, msg) {
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
+/** The same bytes in the same order without an early exit: `===` on a MAC leaks its prefix through timing. */
+export function sameMac(a, b) {
+  const x = new TextEncoder().encode(String(a || "")), y = new TextEncoder().encode(String(b || ""));
+  if (!x.length || x.length !== y.length) return false;
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+
 async function cookieOk(secret, cookie) {
   const m = /(?:^|;\s*)cdg=([^;]+)/.exec(cookie || "");
   if (!m) return false;
   const [exp, nonce, mac] = m[1].split(".");
   if (!exp || !nonce || !mac || Number(exp) < Date.now() / 1000) return false;
-  return (await hmacHex(secret, `${exp}.${nonce}`)) === mac;
+  return sameMac(await hmacHex(secret, `${exp}.${nonce}`), mac);
 }
 
 export default async function middleware(req) {
