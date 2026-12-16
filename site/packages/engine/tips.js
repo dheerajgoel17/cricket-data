@@ -282,6 +282,23 @@ export function dedupeTips(tips) {
       for (const t of c) if (t !== keep) drop.add(t);
     }
   }
+  // EdgeGod's sheet has no row key, so a corrected odds/stake cell is a new row id while the old row stays. Same sheet day,
+  // fixture, pick and side are one position; keep the copy ingested last (created_at), which is the sheet's current wording.
+  // The fixture day is part of the key: the same teams meeting on another date are another match, not this correction.
+  const sheetRows = new Map();
+  for (const t of rows) {
+    if (!t || drop.has(t) || t.source !== "sheet" || !t.tipster_key || t.kind === "parlay" || !t.side || t.line == null) continue;
+    const day = String(t.start_utc || t.posted_at || "").slice(0, 10);
+    const key = [t.match_key || "", day, pickKey(t), t.action || "back"].join("|");
+    if (!sheetRows.has(key)) sheetRows.set(key, []);
+    sheetRows.get(key).push(t);
+  }
+  for (const list of sheetRows.values()) {
+    if (list.length < 2) continue;
+    const at = (t) => Date.parse(t.created_at || "") || 0;
+    const keep = [...list].sort((a, b) => at(b) - at(a) || Date.parse(b.posted_at) - Date.parse(a.posted_at))[0];
+    for (const t of list) if (t !== keep) drop.add(t);
+  }
   // The same post on X and Telegram a moment apart with only the line changed: one bet, kept once (the later copy, a corrected line, unless the other is graded and it is not).
   const relined = new Map();
   for (const t of rows) {

@@ -203,6 +203,25 @@ test("one Not cross-post survives source-specific Back and Lay labels at even od
   ]) assert.equal(dedupeTips([tg, { ...x, ...distinct }]).length, 2);
 });
 
+test("dedupeTips: a corrected EdgeGod sheet row replaces the superseded copy", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "edgegod", source: "sheet", tipster_name: "EdgeGod", kind: "fancy", market: "match_total_runs",
+    match_key: "Gulf Giants vs Abu Dhabi Knight Riders", start_utc: "2026-12-16T13:00:00Z", team: "", player_name: "", stat: "",
+    side: "over", line: 328.5, inn: 0, action: "back", status: "won", units: 1.5, result_value: 402 };
+  const old = { ...base, id: "sheet:edgegod:20261216:c6a02f3b8aa7", posted_at: "2026-12-16T12:00:00Z", odds: 1.85, pnl_u: 1.275,
+    created_at: "2026-12-16T10:43:51.028845+00:00", text: "Gulf Giants vs Abu Dhabi Knight Riders\nTotal Runs 328.5 @ 1.85 · 1.5u" };
+  const cur = { ...base, id: "sheet:edgegod:20261216:157b3ce96756", posted_at: "2026-12-16T14:00:00Z", odds: 1.82, pnl_u: 1.23,
+    created_at: "2026-12-16T16:20:04.060206+00:00", text: "Gulf Giants vs Abu Dhabi Knight Riders\nTotal Runs 328.5 @ 1.82 · 1.5u" };
+  assert.deepEqual(dedupeTips([old, cur]).map((t) => t.id), [cur.id]);
+  // Same teams and pick on the next day is the next meeting, not a correction.
+  const next = { ...cur, id: "sheet:edgegod:20261217:111111111111", start_utc: "2026-12-17T13:00:00Z", posted_at: "2026-12-17T14:00:00Z",
+    created_at: "2026-12-17T16:20:04Z" };
+  assert.equal(dedupeTips([old, next]).length, 2);
+  // The sheet day is part of the key even when there is no start time.
+  const noStart = (day) => ({ ...cur, start_utc: "", posted_at: `${day}T14:00:00Z`, id: `sheet:x:${day}` });
+  assert.equal(dedupeTips([noStart("2026-12-16"), noStart("2026-12-17")]).length, 2);
+});
+
 test("IPL auction accepts only an explicit structured bid, without a match", () => {
   const body = { id: "tg:test:2795", source: "telegram", posted_at: "2026-12-12T06:12Z",
     tipster_key: "rocking_bets", match_key: "IPL 2027 Player Auction",
