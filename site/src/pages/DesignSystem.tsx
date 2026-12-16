@@ -34,6 +34,7 @@ import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
+import { WinProbPlot } from "@/components/app/win-prob";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
@@ -53,6 +54,11 @@ import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components
 import { setTitle, syncMeta } from "@/lib/title";
 import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
+import { InningsChartsPanel, type InnChart } from "@/components/app/innings-charts";
+import { HeatGrid } from "@/components/app/heat-grid";
+import { DismissalMix } from "@/components/app/viz";
+import { HitRateCurve } from "@/components/app/hit-rate-curve";
+import { heatGridRows } from "@/lib/heat";
 
 const BOOK_DEMO = [
   { source: "book_a", over: 1.9, under: 1.95 },
@@ -76,6 +82,26 @@ const CHART_DEMO = [
   { date: "2026-05-25", opp: "Kolkata Knight Riders", value: 22 },
   { date: "2026-05-29", opp: "Sunrisers Hyderabad", value: 51 },
 ];
+
+const INNINGS_DEMO: InnChart = {
+  i: 0,
+  team: "Alpha",
+  teamIx: 0,
+  bars: [
+    { over: 1, runs: 9, cum: 9 }, { over: 2, runs: 12, cum: 21 }, { over: 3, runs: 6, cum: 27 }, { over: 4, runs: 3, cum: 30 },
+    { over: 5, runs: 0, cum: 30 }, { over: 6, runs: 0, cum: 30 }, { over: 7, runs: 0, cum: 30 }, { over: 8, runs: 0, cum: 30 },
+    { over: 9, runs: 0, cum: 30 }, { over: 10, runs: 0, cum: 30 }, { over: 11, runs: 0, cum: 30 }, { over: 12, runs: 0, cum: 30 },
+    { over: 13, runs: 0, cum: 30 }, { over: 14, runs: 0, cum: 30 }, { over: 15, runs: 0, cum: 30 }, { over: 16, runs: 0, cum: 30 },
+    { over: 17, runs: 0, cum: 30 }, { over: 18, runs: 0, cum: 30 }, { over: 19, runs: 0, cum: 30 }, { over: 20, runs: 0, cum: 30 },
+  ],
+  worm: Array.from({ length: 20 }, (_, i) => ({ over: i + 1, runs: [9, 21, 27, 30][Math.min(i, 3)] })),
+  marks: [
+    { wicket: 1, runs: 10, over: 1.1, exact: true },
+    { wicket: 2, runs: 30, over: 4.0, exact: true },
+  ],
+  exactMarks: true,
+  approxMarks: false,
+};
 
 const GROUPS: readonly { title: string; sections: readonly (readonly [string, string])[] }[] = [
   { title: "Foundations", sections: [["type", "Typography"], ["color", "Colour"], ["space", "Space & size"], ["motion", "Motion"]] },
@@ -177,8 +203,15 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("PageTitle + Crumbs"), label: "PageTitle" },
     { id: slugify("iOS controls"), label: "iOS controls" },
     { id: slugify("StatTile + Panel"), label: "StatTile" },
+    { id: slugify("Matchup splits"), label: "Matchup splits" },
     { id: slugify("ChartBars"), label: "ChartBars" },
+    { id: slugify("WinProbPlot"), label: "WinProbPlot" },
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
+    { id: slugify("Manhattan + Worm"), label: "Manhattan + Worm" },
+    { id: slugify("HeatGrid"), label: "HeatGrid" },
+    { id: slugify("DismissalMix"), label: "DismissalMix" },
+    { id: slugify("Umpire summary strip"), label: "Umpire strip" },
+    { id: slugify("HitRateCurve"), label: "HitRateCurve" },
     { id: slugify("StickyFilterBand + flush header"), label: "StickyFilterBand" },
     { id: slugify("DetailSplit + StickyPanel"), label: "DetailSplit" },
     { id: slugify("CardGrid"), label: "CardGrid" },
@@ -638,6 +671,17 @@ export function DesignSystemPage() {
             <ChartBars entries={CHART_DEMO} line={28.5} side="over" height={220} animateKey="ds-chart" label="Runs over 28.5" />
           </div>
         </PreviewFrame>
+        <PreviewFrame title="WinProbPlot" description="Chase win-probability from matches.json ov/fow/tg via the backtested RRR heuristic (docs/WIN_PROB_BACKTEST.md). Fixture Ground tab. Missing target/tape → EmptyState, never zeros. App twin: ui/win-prob." canvasClassName="items-stretch bg-card" source="components/app/win-prob.tsx · engine/chase-state.js">
+          <div className="w-full min-w-0 py-snug">
+            <WinProbPlot
+              label="Demo chase win probability"
+              series={[
+                { over: 1, p: 0.42 }, { over: 4, p: 0.48 }, { over: 8, p: 0.55 },
+                { over: 12, p: 0.61 }, { over: 16, p: 0.58 }, { over: 20, p: 0.72 },
+              ]}
+            />
+          </div>
+        </PreviewFrame>
         <PreviewFrame
           id={tableBleedId}
           title={`DataTable bleed (${TABLE_HEAD.includes("footnote") ? "TABLE_HEAD" : "head"})`}
@@ -649,6 +693,52 @@ export function DesignSystemPage() {
             <DataTable bleed columns={["Line", "Over", "Fair", "Under"]} rows={[["24.5", "1.90", "1.61", "1.95"], ["25.5", "2.10", "1.85", "1.75"], ["26.5", "2.40", "2.05", "1.55"]]} />
           </div>
         </PreviewFrame>
+        <PreviewFrame title="Manhattan + Worm" description="Innings over tape from matches.json ov / fow / fowb. Manhattan = runs per completed over; worm = cumulative with exact wicket markers when fowb is present (else approximate and labelled). Fixture Innings tab; empty tape uses EmptyState, never zeros. App twin: ui/innings-charts." canvasClassName="items-stretch bg-card" source="components/app/innings-charts.tsx · engine/innings-charts.js">
+          <div className="w-full min-w-0 py-snug">
+            <InningsChartsPanel chart={INNINGS_DEMO} />
+          </div>
+        </PreviewFrame>
+
+        <PreviewFrame title="HeatGrid" description="Two-dimensional token heat (primary / miss / amber via rateClass). Cells are {text, p} with p from relativeHeat across the grid. Ground / player / squad phase runs. App twin mobile/src/ui/heat-grid.tsx. No unnamed variants." canvasClassName="items-stretch bg-background" source="components/app/heat-grid.tsx">
+          <div className="w-full min-w-0 py-snug">
+            <HeatGrid
+              title="Phase runs"
+              cols={["PP", "Middle", "Death"]}
+              rows={heatGridRows([
+                { label: "This match", values: [48, 72, 41] },
+                { label: "1st inns avg", values: [45, 68, 40] },
+                { label: "2nd inns avg", values: [42, 61, 38] },
+              ])}
+            />
+          </div>
+        </PreviewFrame>
+
+        <PreviewFrame title="DismissalMix" description="Batter how-out (or bowler-credited kinds) from bat.k / bowl.kd. Donut when three or more slices, bars otherwise; k=-1 is not recorded, never guessed. Player page (web + app). Maths in engine/how-out.js." canvasClassName="items-stretch bg-card" source="components/app/viz.tsx · engine/how-out.js">
+          <div className="flex w-full flex-wrap items-start gap-section py-snug">
+            <DismissalMix caption="How out" profile={{ n: 20, buckets: [{ key: "caught", n: 9 }, { key: "bowled", n: 5 }, { key: "lbw", n: 3 }, { key: "not out", n: 3 }] }} />
+            <DismissalMix caption="How out" profile={{ n: 8, buckets: [{ key: "caught", n: 5 }, { key: "bowled", n: 3 }] }} />
+            <DismissalMix caption="How out" profile={{ n: 4, unknown: 4, buckets: [{ key: "not recorded", n: 4 }] }} />
+          </div>
+        </PreviewFrame>
+
+        <PreviewFrame title="Umpire summary strip" description="On-field rates for an umpire page: matches, LBW share, wides per 100, reviews sample. DRS rates stay empty (–) when the format has no reviews — never a fake 0%." source="pages/Umpire.tsx · packages/engine/umpires.js" canvasClassName="items-stretch">
+          <div className="grid w-full gap-stack">
+            <StatGridCards>
+              <StatTile k="Matches" v="84" s="on-field · T20" />
+              <StatTile k="LBW share" v="18.2%" s="of bowler wickets" />
+              <StatTile k="Wides / 100" v="3.4" s="legal balls" />
+              <StatTile k="Reviews" v="12" s="DRS sample" />
+            </StatGridCards>
+            <EmptyState compact title="No DRS sample in this format" body="Reviews only appear in T20, ODI and Test. Formats without reviews hide rates." />
+          </div>
+        </PreviewFrame>
+
+        <PreviewFrame title="HitRateCurve" description="Hit rate at each half-line from the same ChartBars entries (engine hitRateCurve). Exact rates, 0–100% axis, no smoothing. Tap a point to pick that line. Player + ResultView; app twin ui/hit-rate-curve." canvasClassName="items-stretch bg-card" source="components/app/hit-rate-curve.tsx · engine/windows.js">
+          <div className="w-full min-w-0 py-snug">
+            <HitRateCurve entries={CHART_DEMO} line={28.5} side="over" label="Runs hit rate by line" />
+          </div>
+        </PreviewFrame>
+
         <PreviewFrame title="AndroidAppBanner" description="OS-style smart app banner (icon · title/blurb · Download · × last) above the shell header. Android mobile web only — hidden from lg up, iPhone, standalone PWA, when the native package is already installed (getInstalledRelatedApps), and inside the app. × collapses for this visit only (sessionStorage); next visit promotes again. Download resolves the latest release APK (GitHub API) and starts the file download." source="components/app/android-app-banner.tsx · lib/android-app.ts" canvasClassName="items-stretch bg-background p-0">
           <div className="w-full overflow-hidden rounded-lg border border-hairline">
             <AndroidAppBanner force />
