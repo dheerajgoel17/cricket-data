@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker, { resetFeeds } from "../../state/worker.js";
+import { sourceKey } from "./source-shapes.mjs";
 
 const req = (key) => new Request("https://worker.test/", { headers: key ? { "x-state-key": key } : {} });
 
@@ -65,7 +66,7 @@ test("an alert problem never stops the state table: a refused claim shows up und
 // --- a busy day: the plan allows a Worker 50 requests a run ---
 const page = (payload) => `<script id="app-root-state">${JSON.stringify(payload).replace(/"/g, "&q;")}</script>`;
 const busyRows = Array.from({ length: 30 }, (_, i) => ({ team1: `Home ${i}`, team2: `Away ${i}`, t1SName: `H${i}`, t2SName: `A${i}`, t: Date.now() - 36e5, fo: "T20", mf: `M${i}`, link: `/match/m${i}`, s1: "50-1", o1: "6.0", status: 1, winningTeam: -1, w: -1, statusText: "Live" }));
-const busySchedule = page({ "https://src.test/fixture/getFixture": busyRows });
+const busySchedule = page({ [sourceKey("schedule", "/fixture/getFixture")]: busyRows });
 
 test("with 30 matches live a run stays inside the request limit, still writes the table, and the next run reads the ones left out", async () => {
   const real = globalThis.fetch, clock = Date.now;
@@ -78,7 +79,7 @@ test("with 30 matches live a run stays inside the request limit, still writes th
     if (url.includes("/rpc/apply_match_state")) return Response.json({ upserted: 30 });
     if (url === "https://src.test/" || url.endsWith("/schedule")) return new Response(busySchedule);
     const id = /\/match\/m(\d+)/.exec(url)?.[1];
-    return new Response(id ? page({ "https://src.test/v3/getSV3": { team1_f_n: `Home ${id}`, team2_f_n: `Away ${id}`, status: 1, score1: "60-1", over1: "7.0" } }) : "");
+    return new Response(id ? page({ [sourceKey("match", "/v3/getSV3")]: { team1_f_n: `Home ${id}`, team2_f_n: `Away ${id}`, status: 1, score1: "60-1", over1: "7.0" } }) : "");
   };
   try {
     const asked = new Set();

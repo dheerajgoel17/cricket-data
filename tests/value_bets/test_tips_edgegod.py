@@ -21,7 +21,7 @@ DATE,SERIES,MATCH,BET,BET TYPE,PreMatch/InPlay,OVERS/UNDERS/NA,STAKE,ODDS,RESULT
 
 
 def test_maps_cricket_rows_since_floor_and_skips_junk():
-    tips, stats = eg.parse_rows(FIXTURE, since=date(2026, 11, 1))
+    tips, stats = eg.parse_rows(FIXTURE, since=date(2026, 11, 1), fixtures=[])
     assert stats["status"] == "ok"
     assert stats["non_cricket"] == 1
     assert stats["skipped"] >= 2  # most sixes + dual PPP
@@ -59,11 +59,11 @@ def test_maps_cricket_rows_since_floor_and_skips_junk():
     assert g["pick"]["stat"] == "points"
     assert g["pick"]["line"] == 26.5
 
-    inn = by_text["1st Innings u315.5"]
-    assert inn["pick"]["market"] == "team_total_runs"
-    assert inn["pick"]["team"] == "IND"
+    inn = by_text["1st Innings u315.5"]  # no batting order known: the match's first innings, not IND's
+    assert inn["pick"]["market"] == "first_innings_runs"
+    assert inn["pick"]["team"] == ""
     assert inn["pick"]["side"] == "under"
-    assert inn["pick"]["inn"] == 1
+    assert inn["pick"]["inn"] == 0
 
     sess = by_text["DC over 48.5 in 6"]
     assert sess["pick"]["market"] == "overs_6"
@@ -71,16 +71,16 @@ def test_maps_cricket_rows_since_floor_and_skips_junk():
 
 
 def test_cursor_skips_seen_ids():
-    tips, _ = eg.parse_rows(FIXTURE, since=date(2026, 11, 1))
+    tips, _ = eg.parse_rows(FIXTURE, since=date(2026, 11, 1), fixtures=[])
     seen = {t["id"] for t in tips}
-    again, stats = eg.parse_rows(FIXTURE, since=date(2026, 11, 1), seen=seen)
+    again, stats = eg.parse_rows(FIXTURE, since=date(2026, 11, 1), seen=seen, fixtures=[])
     assert again == []
     assert stats["duplicate"] >= 7
     assert stats["mapped"] == 0
 
 
 def test_rows_before_since_excluded():
-    tips, stats = eg.parse_rows(FIXTURE, since=date(2026, 11, 2))
+    tips, stats = eg.parse_rows(FIXTURE, since=date(2026, 11, 2), fixtures=[])
     assert all(t["posted_at"] >= "2026-11-02" for t in tips)
     assert stats["mapped"] == 4
 
@@ -95,7 +95,7 @@ def test_stable_id_independent_of_row_order():
 
 
 def test_fetch_tips_uses_csv_text_without_network():
-    tips, seen = eg.fetch_tips(since=date(2026, 11, 1), csv_text=FIXTURE, diagnostics={})
+    tips, seen = eg.fetch_tips(since=date(2026, 11, 1), csv_text=FIXTURE, diagnostics={}, fixtures=[])
     assert len(tips) == 7
     assert all(i.startswith("sheet:edgegod:") for i in seen)
 
@@ -118,3 +118,97 @@ def test_collect_sheet_branch_and_cursor(monkeypatch):
     assert tips2 == []
     tips3, _ = tips_poll.collect([tipster], state, avatars=False, telegram_only=True)
     assert tips3 == []
+
+
+HEAD = "DATE,SERIES,MATCH,BET,BET TYPE,PreMatch/InPlay,OVERS/UNDERS/NA,STAKE,ODDS,RESULT,P/L,BANK\n"
+
+
+def one(row: str, fixtures: list[dict]) -> dict:
+    (tip,), _ = eg.parse_rows(HEAD + row + "\n", since=date(2026, 11, 1), fixtures=fixtures)
+    return tip
+
+
+def fx(a, b, day, start="", female=False, bat_first=None):
+    return {"a": a, "b": b, "date": date.fromisoformat(day), "start": start, "female": female, **({"bat_first": bat_first} if bat_first else {})}
+
+
+def test_a_known_fixture_puts_a_prematch_pick_before_its_start_not_at_noon():
+    from value_bets.tips_settle import _posted_pre_match
+
+    row = "5/11/2026,BBL,SYT vs ADS,Sydney Thunder to win,Match Odds,PreMatch,NA,1,2.1"
+    tip = one(row, [fx("Sydney Thunder", "Adelaide Strikers", "2026-11-05", "2026-11-05T08:15:00Z")])
+    assert tip["posted_at"] == "2026-11-05T07:45:00Z"  # 30 minutes before an 08:15 UTC start
+    assert tip["start_utc"] == "2026-11-05T08:15:00Z"
+    assert _posted_pre_match(tip, None)  # noon UTC was after this start: the rain rules graded it on the cut length
+    assert not _posted_pre_match({**tip, "posted_at": "2026-11-05T12:00:00Z"}, None)
+
+
+def test_an_inplay_row_is_placed_after_the_start():
+    row = "5/11/2026,BBL,SYT vs ADS,Sydney Thunder over 160.5,20 over Runline,InPlay,Overs,1,1.85"
+    tip = one(row, [fx("Sydney Thunder", "Adelaide Strikers", "2026-11-05", "2026-11-05T08:15:00Z")])
+    assert tip["posted_at"] == "2026-11-05T08:45:00Z"
+
+
+def test_no_fixture_or_two_that_fit_keep_noon_and_no_start():
+    row = "5/11/2026,BBL,SYT vs ADS,Sydney Thunder to win,Match Odds,PreMatch,NA,1,2.1"
+    assert one(row, [])["posted_at"] == "2026-11-05T12:00:00Z"
+    two = [fx("Sydney Thunder", "Adelaide Strikers", "2026-11-05", "2026-11-05T03:00:00Z"),
+           fx("Sydney Thunder", "Adelaide Strikers", "2026-11-05", "2026-11-05T08:15:00Z")]
+    tip = one(row, two)
+    assert tip["posted_at"] == "2026-11-05T12:00:00Z" and "start_utc" not in tip
+
+
+def test_the_fixture_is_the_same_gender_and_the_sheet_date_first():
+    row = "5/11/2026,WBBL,SYT vs ADS,Sydney Thunder to win,Match Odds,PreMatch,NA,1,2.1"
+    fixtures = [fx("Sydney Thunder", "Adelaide Strikers", "2026-11-05", "2026-11-05T08:15:00Z"),
+                fx("Sydney Thunder Women", "Adelaide Strikers Women", "2026-11-05", "2026-11-05T04:40:00Z", female=True),
+                fx("Sydney Thunder Women", "Adelaide Strikers Women", "2026-11-06", "2026-11-06T04:40:00Z", female=True)]
+    assert one(row, fixtures)["posted_at"] == "2026-11-05T04:10:00Z"
+    # a pick dated the evening before, by the sheet's clock, still finds the next day's fixture
+    assert one(row.replace("5/11", "4/11"), fixtures[1:2])["posted_at"] == "2026-11-05T04:10:00Z"
+
+
+def test_first_innings_line_follows_the_batting_order_not_match_a():
+    row = "3/11/2026,ODI,IND vs NZ,1st Innings u315.5,50 over Runline,PreMatch,Unders,1,1.85"
+    tip = one(row, [fx("India", "New Zealand", "2026-11-03", bat_first="New Zealand")])
+    assert (tip["pick"]["market"], tip["pick"]["team"], tip["pick"]["inn"]) == ("team_total_runs", "NZ", 1)
+    tip = one(row, [fx("India", "New Zealand", "2026-11-03", bat_first="India")])
+    assert (tip["pick"]["team"], tip["pick"]["inn"]) == ("IND", 1)
+    tip = one(row, [])
+    assert (tip["pick"]["market"], tip["pick"]["team"], tip["pick"]["inn"]) == ("first_innings_runs", "", 0)
+
+
+def test_load_fixtures_reads_archive_schedule_and_toss(tmp_path):
+    import csv
+    import gzip
+    import json
+
+    day = tmp_path / "value_bets" / "archive" / "2026-11"
+    day.mkdir(parents=True)
+    (day / "2026-11-05-sydney-thunder-v-adelaide-strikers.json").write_text(json.dumps(
+        {"match": "Sydney Thunder vs Adelaide Strikers", "start_utc": "2026-11-05T08:15:00Z"}))
+    (tmp_path / "data" / "fixtures").mkdir(parents=True)
+    (tmp_path / "data" / "fixtures" / "upcoming.csv").write_text(
+        "start_utc,match_id,series,format,gender,team_a,team_b\n2026-11-06T04:40Z,x,s,T20,female,Perth Scorchers Women,Hobart Hurricanes Women\n")
+    (tmp_path / "data" / "matches").mkdir(parents=True)
+    with gzip.open(tmp_path / "data" / "matches" / "2026-11.csv.gz", "wt", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, ["date", "gender", "team_a", "team_b", "toss_winner", "toss_decision"])
+        w.writeheader()
+        w.writerow({"date": "2026-11-05", "gender": "male", "team_a": "India", "team_b": "New Zealand", "toss_winner": "India", "toss_decision": "field"})
+    got = eg.load_fixtures({date(2026, 11, 5)}, root=tmp_path)
+    assert {(f["a"], f["start"], f["female"], f.get("bat_first")) for f in got} == {
+        ("Sydney Thunder", "2026-11-05T08:15:00Z", False, None),
+        ("Perth Scorchers Women", "2026-11-06T04:40Z", True, None),
+        ("India", "", False, "New Zealand"),
+    }
+
+
+def test_fixtures_are_read_only_for_rows_not_seen(monkeypatch):
+    asked = []
+    monkeypatch.setattr(eg, "load_fixtures", lambda days, root=eg.ROOT: asked.append(days) or [])
+    tips, _ = eg.parse_rows(FIXTURE, since=date(2026, 11, 1))
+    assert asked == [{date(2026, 11, 1), date(2026, 11, 2), date(2026, 11, 3)}]
+    eg.parse_rows(FIXTURE, since=date(2026, 11, 1), seen={t["id"] for t in tips})
+    assert asked[1] == {date(2026, 11, 2), date(2026, 11, 3)}  # only the dates of rows still unread (most sixes, a dual line)
+    eg.parse_rows(HEAD + "5/11/2026,Football,SPA vs GER,Under 2.5 Goals,Goals,PreMatch,Unders,1,1.9\n", since=date(2026, 11, 1))
+    assert len(asked) == 2  # nothing to time: no read

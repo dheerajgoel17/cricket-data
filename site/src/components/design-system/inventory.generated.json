@@ -305,6 +305,7 @@
       "mobile/src/ui/blur-bar.tsx",
       "mobile/src/ui/book-table.tsx",
       "mobile/src/ui/charts.tsx",
+      "mobile/src/ui/hit-rate-curve.tsx",
       "mobile/src/ui/count-up.tsx",
       "mobile/src/ui/capsule.tsx",
       "mobile/src/ui/bleed.tsx",
@@ -327,7 +328,8 @@
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/page-atmosphere.tsx",
       "mobile/src/ui/tab-fade.tsx",
-      "mobile/src/ui/window-pills.tsx"
+      "mobile/src/ui/window-pills.tsx",
+      "mobile/src/ui/phase-heat.tsx"
     ]
   },
   {
@@ -858,7 +860,8 @@
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/bleed.tsx",
       "mobile/src/ui/tab-fade.tsx",
-      "mobile/src/ui/win-prob.tsx"
+      "mobile/src/ui/win-prob.tsx",
+      "mobile/src/ui/phase-heat.tsx"
     ]
   },
   {
@@ -3566,6 +3569,7 @@
       "site/src/components/app/status-label.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/chart.tsx",
+      "site/src/components/app/win-prob.tsx",
       "site/src/components/ui/switch.tsx",
       "site/src/components/ui/tabs.tsx",
       "site/src/components/app/page.tsx",
@@ -3580,7 +3584,11 @@
       "site/src/components/ui/badge.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/input.tsx",
-      "site/src/components/ui/table.tsx"
+      "site/src/components/ui/table.tsx",
+      "site/src/components/app/innings-charts.tsx",
+      "site/src/components/app/heat-grid.tsx",
+      "site/src/components/app/viz.tsx",
+      "site/src/components/app/hit-rate-curve.tsx"
     ]
   },
   {
@@ -3766,6 +3774,7 @@
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/line-stepper.tsx",
       "site/src/components/app/viz.tsx",
+      "site/src/components/app/phase-heat.tsx",
       "site/src/components/app/matchup-splits.tsx",
       "site/src/components/app/tick.tsx",
       "site/src/components/ui/popover.tsx",

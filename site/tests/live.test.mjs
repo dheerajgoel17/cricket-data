@@ -1,21 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, gapShown, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
-  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue,
+  relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, gapShown, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue, isPastMaxLength,
 } from "@cricket/engine/live.js";
 import { sameFixture } from "@cricket/engine/lines.js";
 import { homeRailLive } from "@cricket/engine/live.js";
 
 import { identityIndex } from "@cricket/engine/identity.js";
+import { sourceKey } from "./source-shapes.mjs";
 
 function pageHtml(payload) {
   return `<script id="app-root-state">${JSON.stringify(payload).replace(/"/g, "&q;")}</script>`;
 }
 
-const FIXTURE = "https://src.test/fixture/getFixture";
-const LIVE = "https://src.test/v3/getSV3";
-const CARD = "https://src.test/v3/getSC4";
+// the keys the source writes now (`getFixture|{"type":…}`, `getSV3?key=…`, `getSC4?key=…`), from the stored captures
+const FIXTURE = sourceKey("schedule", "/fixture/getFixture");
+const LIVE = sourceKey("match", "/v3/getSV3");
+const CARD = sourceKey("scorecard", "/v3/getSC4");
 const MAP = "https://src.test/mapping/getHomeMapData";
 
 /** NZ v India T20I, second innings. The schedule page (cached ~5 min) still shows India at 7/0 (0.2). */
@@ -1261,6 +1263,18 @@ test("a one-day match the source dropped and our file calls Completed is over on
   assert.equal(closeOverdue(done), done);
 });
 
+test("isPastMaxLength: one clock cap for every format, from a feed, schedule or state row", () => {
+  const now = Date.parse("2026-12-16T15:00:00Z"), ago = (h) => new Date(now - h * 3600e3).toISOString();
+  assert.equal(isPastMaxLength({ start: ago(10.5), fmt: "ODI" }, now), true);
+  assert.equal(isPastMaxLength({ start: ago(9.5), fmt: "ODI" }, now), false, "two hours past a full day are left for rain");
+  assert.equal(isPastMaxLength({ start_utc: ago(6.5), format: "T20" }, now), true, "a schedule row");
+  assert.equal(isPastMaxLength({ start_utc: ago(5.5), fmt: "Hundred" }, now), false, "a state row");
+  assert.equal(isPastMaxLength({ start: ago(4 * 24), fmt: "Test" }, now), false);
+  assert.equal(isPastMaxLength({ start: ago(5 * 24 + 1), fmt: "FC" }, now), true);
+  assert.equal(isPastMaxLength({ start: ago(5 * 24 + 1), fmt: "Test" }, now), false, "a Test keeps its six days");
+  assert.equal(isPastMaxLength({ start: "soon", fmt: "ODI" }, now), false, "no usable start: never closed by the clock");
+});
+
 // 15 December 2026: a four-day game of 10 December was still in play on the 15th. Our file still called it Live and a book still priced it, though the
 // source had finished it; and right after a restart a finished one-day game came back live with no score before its page was read
 const STALE_LIVE = [
@@ -1572,9 +1586,6 @@ test("unlistedRows keeps a Test through the day break, and pricedLive matches a 
   assert.equal(liveForFixture({ matches: [liveMatch] }, { a: "South Africa", b: "Australia", start: "2026-10-30T08:30:00Z" })?.id, "aus-vs-sa-3rd-test", "a day-4 book start still finds the Test when the fixture has no fmt");
   assert.equal(clockStartedMs("Test"), TEST_WINDOW_MS);
   assert.equal(clockStartedMs("T20"), 4 * 3600e3);
-  assert.equal(keepGapRow({ status: "live" }, null), true, "keepGapRow still used for fetch priority / Test page retries");
-  assert.equal(keepGapRow({ status: "final" }, null), false);
-  assert.equal(keepGapRow({ status: "final" }, { status: "final" }), true);
   assert.equal(gapShown({ status: "live", fmt: "Test" }, null), false, "silent Test gap is dropped — Source A page required");
   assert.equal(gapShown({ status: "live", fmt: "FC" }, null), false, "silent FC gap is dropped");
   assert.equal(gapShown({ status: "live", fmt: "ODI", teams: [{ name: "Assam" }, { name: "Odisha" }] }, null), false, "silent limited-overs gap is dropped");

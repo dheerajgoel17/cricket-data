@@ -1,12 +1,16 @@
 import inspect
 import json
 from datetime import datetime
+from pathlib import Path
 
 from cricket_data import crex_schedule as cs
 
+# the key the source writes now (getFixture with a pipe-params payload), from the stored capture: a reader that only knows the bare path fails here
+LIST_KEY = next(k for k in json.loads((Path(__file__).parent / "fixtures" / "source_state" / "schedule.json").read_text(encoding="utf-8")) if cs.KEY in k)
+
 
 def page(items):
-    state = json.dumps({cs.KEY: items}).replace('"', "&q;")
+    state = json.dumps({LIST_KEY: items}).replace('"', "&q;")
     return f'<html><script id="app-root-state" type="application/json">{state}</script></html>'
 
 
@@ -226,3 +230,17 @@ def test_a_finished_copy_with_a_result_wins_over_a_stale_live_copy():
     for groups in ([live], [done]), ([done], [live]):
         merged = cs.merge_rows(*groups)
         assert (merged[0]["status"], merged[0]["result"]) == ("Completed", "Match drawn")
+
+
+def test_a_live_row_past_its_longest_length_is_no_longer_live():
+    """The same clock cap as the site's live feed (maxPlayMs): 6 h for a T20, 10 for a one-day game, 5 days for a first-class game, 6 for a Test."""
+    from datetime import timezone
+
+    now = datetime(2026, 12, 16, 15, 0, tzinfo=timezone.utc)
+    row = lambda mid, fmt, start, **o: {"match_id": mid, "format": fmt, "start_utc": start, "status": "Live", "result": "", **o}  # noqa: E731
+    rows = [row("stuck", "ODI", "2026-12-16T03:30Z"), row("t20", "T20", "2026-12-16T08:00Z"), row("on", "ODI", "2026-12-16T12:00Z"),
+            row("test", "Test", "2026-12-12T04:00Z"), row("fc", "FC", "2026-12-11T04:00Z"), row("won", "ODI", "2026-12-16T03:30Z", result="A won by 4 runs"),
+            {**row("up", "ODI", "2026-12-16T03:30Z"), "status": "Upcoming"}]
+    got = {r["match_id"]: r["status"] for r in cs.close_overdue(rows, now)}
+    assert got == {"stuck": "Completed", "t20": "Completed", "on": "Live", "test": "Live", "fc": "Started", "won": "Live", "up": "Upcoming"}
+    assert cs.max_play_hours("Test") == 144 and cs.max_play_hours("Hundred") == 6 and cs.max_play_hours("O40") == 10

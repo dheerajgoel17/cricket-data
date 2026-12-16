@@ -8,7 +8,7 @@ import { sameMatchRow, settlePhase, stateRow } from "./state.js";
  * `fetchImpl` is injectable for tests. Returns { listed, settled, written }.
  */
 export async function syncState({ matches, base, key, token, now = Date.now(), fetchImpl = fetch }) {
-  const rows = matches.map(stateRow).filter(Boolean);
+  const rows = matches.map((m) => stateRow(m, now)).filter(Boolean);
   const headers = { apikey: key, "Content-Type": "application/json", "User-Agent": "cricket-props-hub-state/0.2 (server)" };
   const get = await fetchImpl(`${base}/rest/v1/match_state?select=match_key,phase,start_utc,fmt&phase=neq.final&limit=1000`, { method: "GET", headers });
   if (!get.ok) throw new Error(`GET match_state -> HTTP ${get.status}`);

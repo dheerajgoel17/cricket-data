@@ -1,9 +1,10 @@
 // The live feed as a function of its inputs, with no runtime in it (no fs, no process.env): `createFeed` is run by the Vercel function api/live.js (every request, cached
 // ~15 s) and by the Cloudflare Worker that writes the match-state table (every minute). Both read the same source pages with the same rules, so they agree.
-import { bookFixtures, buildMatch, maxPlayMs, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, gapShown, LIVE_TTL_MS, mergeSchedule, notBeforeStart, pageState, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
+import { bookFixtures, buildMatch, isPastMaxLength, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, gapShown, LIVE_TTL_MS, mergeSchedule, notBeforeStart, pageState, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
 
+import { pageListsMatches } from "./live.js";
 import { shownLive } from "./inplay-lines.js";
-import { cardFromRows, isMultiDay, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
+import { cardFromRows, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
 
 export const BOOKS_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/book_lines.json";
 export const SCHEDULE_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/data/fixtures/upcoming.csv"; // our own schedule: the match pages of games the source's schedule no longer list
@@ -58,8 +59,11 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         discovery = { t: now(), inputs };
       }
       const [booksDoc, homeHtml, schedule, ours, idn, inplay] = discovery.inputs;
-      const homeRows = parseSchedule(homeHtml, base());
-      const available = mergeSchedule(homeRows, parseSchedule(schedule, base()));
+      const homeRows = parseSchedule(homeHtml, base()), listRows = parseSchedule(schedule, base());
+      const available = mergeSchedule(homeRows, listRows);
+      // a list page that plainly holds matches but gave us none has changed its format (15 Dec 2026, twice): said out loud and named in the body, not served as "nothing on"
+      const unread = [["home", homeHtml, homeRows], ["schedule", schedule, listRows]].filter(([, h, got]) => !got.length && pageListsMatches(h)).map(([name]) => name);
+      for (const name of unread) console.error(`::error::live feed: the source's ${name} page lists matches but none could be read (its format may have changed)`);
       // The home page now embeds compact top matches rather than /fixture/getFixture rows.
       // If the home request fails, keep the old all-live rail instead of hiding every match.
       const top = pageState(homeHtml)?.desktopTopMatchesRaw;
@@ -197,9 +201,9 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         const prior = priorById.get(String(m.id));
         const got = pages.get(m);
         const { url, overdue, ...built } = got ? buildMatch(m, got.live, got.card, prior, got.details) : m;
-        // a stuck page does not keep a finished one-day game in play, nor any Test or first-class match past its fifth day, whichever list still calls it live
-        const tooLong = isMultiDay(m.fmt) && now() - Date.parse(m.start) > maxPlayMs(m.fmt);
-        const pub = notBeforeStart(m.overdue || tooLong ? closeOverdue(built) : built, now());
+        // no match is in play past its longest length (`isPastMaxLength`), whichever list or stuck page still calls it live, a chase frozen at "need N runs" included: it is
+        // shown as over with its score and no mid-match line (16 Dec 2026: three one-day games the source still listed read "live" for hours after their pages froze)
+        const pub = notBeforeStart(m.overdue || isPastMaxLength(m, now()) ? closeOverdue(built) : built, now());
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
         if (pub.status === "live" && homeLiveIds) pub.homeLive = homeLiveIds.has(String(m.id || m.url));
         if (stale.has(m)) pub.stale = true;
@@ -209,7 +213,7 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const ids = new Set(shown.map((m) => String(m.id || m.url)));
       for (const k of moved.keys()) if (!ids.has(k)) moved.delete(k);
       const reads = { live: liveCards.length, polled: fast.size, read: fresh.size, held: wanted.length - liveDue.length - due.length, skipped: liveDue.length - liveCards.length + due.length - rest.length, timedOut };
-      const body = { asOf: new Date().toISOString(), source: "live", delaySec: ttlMs / 1000, linked: idn.size, reads, matches };
+      const body = { asOf: new Date().toISOString(), source: "live", delaySec: ttlMs / 1000, linked: idn.size, reads, ...(unread.length ? { unread } : {}), matches };
       memo = { t: now(), body, books: booksDoc };
       return body;
     })().finally(() => { inflight = null; });

@@ -57,6 +57,8 @@ export function liveCheck(got, marks, now) {
   if (got.error) return { ...check, level: "down", why: got.error, cards: [], marks: marks || {} };
   const { body } = got;
   if (body?.stale || body?.error || !Array.isArray(body?.matches)) return { ...check, level: "down", why: "The live feed is serving an old or empty answer", cards: [], marks: marks || {} };
+  // the feed read a source list page that plainly holds matches and got none off it (its format changed): live scores are down, whatever else it still shows
+  if (Array.isArray(body.unread) && body.unread.length) return { ...check, level: "down", why: `The source's ${body.unread.join(" and ")} page lists matches but none could be read`, cards: [], marks: marks || {} };
   const next = {}, playing = [];
   for (const m of body.matches) {
     if (m?.status !== "live" || m.session) continue;

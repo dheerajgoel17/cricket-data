@@ -10,6 +10,7 @@ On 2026-12-15/16 the schedule key became ``.../fixture/getFixture|{"type":"0",..
 committed schedule file kept saying Upcoming. These tests pin both real key shapes.
 """
 import json
+from pathlib import Path
 
 from cricket_data import crex_schedule as cs
 from cricket_data.crex_scorecard import parse_scorecard
@@ -77,3 +78,44 @@ def test_state_at_ignores_a_pipe_params_payload():
     key = 'https://a.test/fixture/getFixture|{"type":"0","page":0}'
     assert state_at({key: ["hit"]}, "/fixture/getFixture") == ["hit"]
     assert state_at({key: ["hit"]}, "/fixture/getFixtureExtra") is None
+
+
+STORED = Path(__file__).parent / "fixtures" / "source_state"
+
+
+def stored(name: str) -> dict:
+    """One stored page state (home, schedule, match, scorecard): the key shapes the source writes now, shared with the site's tests."""
+    return json.loads((STORED / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def page_of(state: dict) -> str:
+    return f'<html><script id="app-root-state" type="application/json">{json.dumps(state).replace(chr(34), "&q;")}</script></html>'
+
+
+def test_the_stored_pages_read_as_the_source_writes_them_now():
+    home = cs.parse_schedule(page_of(stored("home")))
+    assert sorted((r["match_id"].rsplit("-", 1)[-1], r["status"]) for r in home) == [("1221", "Upcoming"), ("14QZ", "Completed"), ("1585", "Live")]
+    assert len(cs.parse_schedule(page_of(stored("schedule")))) == 2
+    sc = parse_scorecard(page_of(stored("scorecard")))
+    assert sc is not None and sc.innings[0].batters[0].runs == 40
+
+
+def test_state_at_takes_several_keys_in_a_fixed_order_not_the_pages():
+    state = stored("home")
+    reversed_state = dict(reversed(list(state.items())))
+    assert state_at(reversed_state, cs.KEY) == state_at(state, cs.KEY)
+    assert state_at(reversed_state, cs.KEY, merge=True) == state_at(state, cs.KEY, merge=True)
+    assert len(state_at(state, cs.KEY, merge=True)) == 3  # a match on both lists is kept once
+    assert state_at({"https://a.test/v3/getSC4?key=B": [], "https://a.test/v3/getSC4?key=A": ["a"]}, "/v3/getSC4") == ["a"]
+    assert state_at({"https://a.test/v3/getSC4?key=B": ["b"], "https://a.test/v3/getSC4?key=A": ["a"]}, "/v3/getSC4") == ["a"]
+    assert state_at({"https://a.test/v3/getSC4?key=B": ["b"], "https://a.test/v3/getSC4?key=A": ["a"]}, "/v3/getSC4", merge=True) == ["a", "b"]
+
+
+def test_a_list_page_that_holds_matches_but_reads_as_none_is_an_error(capsys):
+    moved = {k.replace("/fixture/getFixture|", "/fixture/getFixtureList|"): v for k, v in stored("schedule").items()}
+    assert cs.read_list(page_of(moved), "schedule") == []
+    assert "::error::the source's schedule page lists matches but none could be read" in capsys.readouterr().out
+    assert cs.read_list(page_of(stored("schedule")), "schedule")
+    assert cs.read_list(page_of({}), "home") == []
+    assert capsys.readouterr().out == ""  # a page with no list at all is not a broken read
+    assert cs.lists_matches('<a class="match-card-wrapper" href="/x">A v B</a>')

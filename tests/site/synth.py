@@ -128,6 +128,10 @@ def beta_innings():
     return st, [KOHLI, "G Gill", "H One", "H Two"]
 
 
+def _total(inn: dict) -> int:
+    return sum(d["runs"]["total"] for o in inn["overs"] for d in o["deliveries"])
+
+
 def make_dataset() -> tuple[dict[str, dict], dict]:
     docs, exp = {}, {"t20": []}
     for i in range(10):
@@ -138,6 +142,7 @@ def make_dataset() -> tuple[dict[str, dict], dict]:
         bst, border = beta_innings()
         b = scripted("Beta", border, bst, ALPHA_BOWL)
         innings = [a, b] if alpha_first else [b, a]
+        innings[1]["target"] = {"runs": _total(innings[0]) + 1, "overs": 20}  # Base states the chase target on the second innings
         date = f"2024-{1 + i // 3:02d}-{10 + i:02d}"
         event = "Alpha tour of Beta, 2024" if away else "Beta tour of Alpha, 2024"
         venue = "Beta Oval" if away else "Alpha Park"

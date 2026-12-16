@@ -506,6 +506,35 @@ _TRADECRIC_BOUNDARY_FREE = re.compile(r"\btotal\s+boundaries\s+overs?\s+(not|no)
 # THE BOSS posts whole-number team run lines as "{team} over N [backed with …]".
 # Verified for that tipster only: rewrite to lambi / Yes so exchange rate 100 (odds 2.0)
 # and the half-point line apply. Decimal totals and other tipsters stay untouched.
+# Only when the words name a side: a market ("Total runs over 160", "First innings over 165") or a player ("Kohli over 100")
+# is left as posted. The word lists are the same in site/packages/engine/tips-parse.js (tests/value_bets/test_tips_boss_runline.py).
+_BOSS_SIDE_WORDS = frozenset("""
+india pakistan australia england africa southafrica zealand newzealand lanka srilanka bangladesh afghanistan indies westindies
+ireland zimbabwe scotland netherlands nepal oman uae usa canada namibia kuwait kong hongkong uganda png qatar bahrain singapore
+malaysia italy germany jersey ind pak aus eng sa nz sl ban afg wi ire zim
+women w xi a u19 club cc team
+kings royals capitals titans giants strikers stars heat thunder sixers scorchers hurricanes renegades super riders knights knight
+warriors tigers lions eagles panthers emirates indians sunrisers challengers qalandars zalmi united sultans gladiators invincibles
+spirit rockets fire phoenix originals brave superchargers vipers bulls falcons patriots tallawahs
+melbourne sydney perth adelaide brisbane hobart canberra tasmania victoria queensland nsw auckland wellington canterbury otago
+northern districts mumbai chennai delhi kolkata punjab rajasthan gujarat lucknow hyderabad bangalore bengaluru karachi lahore
+islamabad multan peshawar quetta barbados jamaica trinidad guyana antigua durban paarl pretoria johannesburg joburg dubai sharjah
+colombo kandy galle jaffna dambulla dhaka chattogram sylhet rangpur khulna comilla barishal london birmingham manchester leeds
+nottingham southampton cardiff surrey essex kent sussex somerset yorkshire lancashire warwickshire hampshire middlesex durham
+""".split())
+_BOSS_MARKET_WORDS = frozenset("""
+total totals match innings inning inns runs run over overs wicket wickets wkt wkts four fours six sixes boundary boundaries
+partnership first second 1st 2nd powerplay session extras player batter batsman bowler opening fow highest lowest most ducks
+maidens wides balls dots century fifty
+""".split())
+
+
+def _boss_side(words: str) -> bool:
+    """Do the words before "over N" name a side (a known side word, no market word)?"""
+    tokens = re.findall(r"[a-z0-9]+", words.lower())
+    return not any(t in _BOSS_MARKET_WORDS for t in tokens) and any(t in _BOSS_SIDE_WORDS for t in tokens)
+
+
 _BOSS_TERSE_RUNLINE = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+over[ \t]+(?P<line>[1-9]\d{2})"
     r"(?P<stake>[ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?"
@@ -518,7 +547,7 @@ def tip_market_text(text: str, tipster_key: str) -> str:
     if tipster_key == "tc_edge":
         return _TRADECRIC_BOUNDARY_FREE.sub(lambda m: re.sub(r"boundaries\s+overs?", "no-boundary overs", m[0], flags=re.I), text)
     if tipster_key == "the_boss":
-        return _BOSS_TERSE_RUNLINE.sub(r"\g<team> lambi \g<line> Yes\g<stake>", text)
+        return _BOSS_TERSE_RUNLINE.sub(lambda m: f"{m['team']} lambi {m['line']} Yes{m['stake'] or ''}" if _boss_side(m["team"]) else m[0], text)
     return text
 
 
