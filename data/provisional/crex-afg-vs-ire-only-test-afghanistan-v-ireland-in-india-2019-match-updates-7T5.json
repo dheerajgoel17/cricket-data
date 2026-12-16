@@ -2,6 +2,102 @@
   "date": "2019-03-15",
   "event": "Afghanistan v Ireland in India",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 360,
+      "fow": [
+        52,
+        58,
+        65,
+        69,
+        79,
+        81,
+        85,
+        121,
+        133,
+        172
+      ],
+      "runs": 172,
+      "team": "Ireland",
+      "wickets": 10
+    },
+    {
+      "balls": 639,
+      "fow": [
+        75,
+        125,
+        198,
+        226,
+        227,
+        255,
+        272,
+        280,
+        311,
+        314
+      ],
+      "fowb": [
+        27,
+        68,
+        431,
+        490,
+        496,
+        563,
+        581,
+        592,
+        628,
+        639
+      ],
+      "runs": 314,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 558,
+      "fow": [
+        2,
+        98,
+        137,
+        141,
+        150,
+        157,
+        220,
+        229,
+        230,
+        288
+      ],
+      "fowb": [
+        0,
+        33,
+        292,
+        298,
+        318,
+        335,
+        471,
+        482,
+        495,
+        558
+      ],
+      "runs": 288,
+      "team": "Ireland",
+      "wickets": 10
+    },
+    {
+      "balls": 287,
+      "fow": [
+        58,
+        144,
+        145
+      ],
+      "fowb": [
+        5,
+        285,
+        286
+      ],
+      "runs": 149,
+      "team": "Afghanistan",
+      "wickets": 3
+    }
+  ],
   "match_id": "crex-afg-vs-ire-only-test-afghanistan-v-ireland-in-india-2019-match-updates-7T5",
   "match_type": "Test",
   "player_of_match": "Rahmat Shah",
@@ -21,6 +117,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "I4",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "0"
@@ -40,6 +137,7 @@
       "runs": "40",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "IE",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "0"
@@ -59,6 +157,7 @@
       "runs": "86",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "GV",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "0"
@@ -78,6 +177,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YE",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "0"
@@ -97,6 +197,7 @@
       "runs": "68",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "FU",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "0"
@@ -116,6 +217,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "N3",
       "stumpings": "1",
       "team": "Ireland",
       "wickets": "0"
@@ -135,6 +237,7 @@
       "runs": "4",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "1VU",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "3"
@@ -154,6 +257,7 @@
       "runs": "64",
       "runs_conceded": "121",
       "sixes": "0",
+      "source_player_id": "KB",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "2"
@@ -173,6 +277,7 @@
       "runs": "7",
       "runs_conceded": "112",
       "sixes": "0",
+      "source_player_id": "NH",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "3"
@@ -192,6 +297,7 @@
       "runs": "41",
       "runs_conceded": "118",
       "sixes": "0",
+      "source_player_id": "YF",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "3"
@@ -211,6 +317,7 @@
       "runs": "81",
       "runs_conceded": "48",
       "sixes": "2",
+      "source_player_id": "J3",
       "stumpings": "0",
       "team": "Ireland",
       "wickets": "1"
@@ -230,6 +337,7 @@
       "runs": "2",
       "runs_conceded": "93",
       "sixes": "0",
+      "source_player_id": "GT",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "6"
@@ -249,6 +357,7 @@
       "runs": "6",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "II",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -268,6 +377,7 @@
       "runs": "1",
       "runs_conceded": "94",
       "sixes": "0",
+      "source_player_id": "8S",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "3"
@@ -287,6 +397,7 @@
       "runs": "10",
       "runs_conceded": "102",
       "sixes": "1",
+      "source_player_id": "CE",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "7"
@@ -306,6 +417,7 @@
       "runs": "1",
       "runs_conceded": "101",
       "sixes": "0",
+      "source_player_id": "YD",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "4"
@@ -325,6 +437,7 @@
       "runs": "42",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "I6",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -344,6 +457,7 @@
       "runs": "72",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "1WX",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -363,6 +477,7 @@
       "runs": "174",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "IM",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -382,6 +497,7 @@
       "runs": "65",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4EK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -401,6 +517,7 @@
       "runs": "67",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "HL",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -420,6 +537,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YG",
       "stumpings": "1",
       "team": "Afghanistan",
       "wickets": "0"

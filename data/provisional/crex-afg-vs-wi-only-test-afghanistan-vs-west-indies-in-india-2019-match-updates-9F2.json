@@ -1,8 +1,75 @@
 {
-  "checked": "2026-12-09",
   "date": "2019-11-27",
   "event": "Afghanistan vs West Indies in India",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 411,
+      "fow": [
+        74,
+        91,
+        95,
+        98,
+        111,
+        165,
+        168,
+        184,
+        187,
+        187
+      ],
+      "runs": 187,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 501,
+      "fow": [
+        53,
+        67,
+        182,
+        224,
+        226,
+        241,
+        243,
+        260,
+        270,
+        277
+      ],
+      "runs": 277,
+      "team": "West Indies",
+      "wickets": 10
+    },
+    {
+      "balls": 259,
+      "fow": [
+        55,
+        55,
+        59,
+        96,
+        98,
+        109,
+        111,
+        114,
+        119,
+        120
+      ],
+      "runs": 120,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 38,
+      "fow": [
+        29
+      ],
+      "fowb": [
+        22
+      ],
+      "runs": 33,
+      "team": "West Indies",
+      "wickets": 1
+    }
+  ],
   "match_id": "crex-afg-vs-wi-only-test-afghanistan-vs-west-indies-in-india-2019-match-updates-9F2",
   "match_type": "Test",
   "player_of_match": "Rahkeem Cornwall",

@@ -2,6 +2,92 @@
   "date": "2021-11-21",
   "event": "Sheffield Shield",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 648,
+      "fow": [
+        7,
+        36,
+        99,
+        110,
+        270,
+        329,
+        350,
+        371,
+        379
+      ],
+      "runs": 405,
+      "team": "Western Australia",
+      "wickets": 9
+    },
+    {
+      "balls": 694,
+      "fow": [
+        197,
+        200,
+        214,
+        218,
+        218,
+        229,
+        243,
+        256,
+        259,
+        315
+      ],
+      "fowb": [
+        407,
+        429,
+        487,
+        496,
+        500,
+        529,
+        570,
+        595,
+        614,
+        694
+      ],
+      "runs": 317,
+      "team": "Tasmania",
+      "wickets": 10
+    },
+    {
+      "balls": 390,
+      "fow": [
+        153,
+        163,
+        166,
+        178,
+        184,
+        220,
+        222
+      ],
+      "runs": 226,
+      "team": "Western Australia",
+      "wickets": 7
+    },
+    {
+      "balls": 468,
+      "fow": [
+        138,
+        199,
+        219,
+        244,
+        248,
+        268
+      ],
+      "fowb": [
+        100,
+        133,
+        149,
+        155,
+        349,
+        400
+      ],
+      "runs": 318,
+      "team": "Tasmania",
+      "wickets": 6
+    }
+  ],
   "match_id": "crex-tas-vs-waca-12th-match-sheffield-shield-2021-22-match-updates-BZU",
   "match_type": "MDM",
   "player_of_match": "Caleb Jewell",
@@ -21,6 +107,7 @@
       "runs": "42",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "FT",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -40,6 +127,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7F6",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -59,6 +147,7 @@
       "runs": "189",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1YQ",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -78,6 +167,7 @@
       "runs": "69",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "20P",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "1"
@@ -97,6 +187,7 @@
       "runs": "33",
       "runs_conceded": "30",
       "sixes": "1",
+      "source_player_id": "1X6",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "1"
@@ -116,6 +207,7 @@
       "runs": "61",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1D7",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -135,6 +227,7 @@
       "runs": "97",
       "runs_conceded": "99",
       "sixes": "1",
+      "source_player_id": "J8",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "1"
@@ -154,6 +247,7 @@
       "runs": "57",
       "runs_conceded": "109",
       "sixes": "0",
+      "source_player_id": "GS",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "7"
@@ -173,6 +267,7 @@
       "runs": "14",
       "runs_conceded": "140",
       "sixes": "0",
+      "source_player_id": "2US",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "2"
@@ -192,6 +287,7 @@
       "runs": "8",
       "runs_conceded": "165",
       "sixes": "0",
+      "source_player_id": "1XU",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "4"
@@ -211,6 +307,7 @@
       "runs": "10",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "21X",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -230,6 +327,7 @@
       "runs": "1",
       "runs_conceded": "92",
       "sixes": "0",
+      "source_player_id": "I0",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "3"
@@ -249,6 +347,7 @@
       "runs": "8",
       "runs_conceded": "109",
       "sixes": "0",
+      "source_player_id": "4V3",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "5"
@@ -268,6 +367,7 @@
       "runs": "30",
       "runs_conceded": "115",
       "sixes": "0",
+      "source_player_id": "69F",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "4"
@@ -287,6 +387,7 @@
       "runs": "16",
       "runs_conceded": "124",
       "sixes": "0",
+      "source_player_id": "73S",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "1"
@@ -306,6 +407,7 @@
       "runs": "6",
       "runs_conceded": "165",
       "sixes": "0",
+      "source_player_id": "3MD",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "2"
@@ -325,6 +427,7 @@
       "runs": "156",
       "runs_conceded": "8",
       "sixes": "1",
+      "source_player_id": "1YG",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "1"
@@ -344,6 +447,7 @@
       "runs": "128",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4V2",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "0"
@@ -363,6 +467,7 @@
       "runs": "162",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "3LY",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "0"
@@ -382,6 +487,7 @@
       "runs": "53",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4V1",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "0"
@@ -401,6 +507,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "N5",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "0"
@@ -420,6 +527,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1Z6",
       "stumpings": "0",
       "team": "Tasmania",
       "wickets": "0"

@@ -2,6 +2,93 @@
   "date": "2023-06-14",
   "event": "Afghanistan tour of Bangladesh",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 516,
+      "fow": [
+        7,
+        265,
+        313,
+        348,
+        373,
+        375,
+        375,
+        377,
+        379,
+        382
+      ],
+      "runs": 382,
+      "team": "Bangladesh",
+      "wickets": 10
+    },
+    {
+      "balls": 234,
+      "fow": [
+        32,
+        41,
+        64,
+        79,
+        116,
+        116,
+        128,
+        140,
+        146,
+        146
+      ],
+      "fowb": [
+        18,
+        24,
+        35,
+        51,
+        149,
+        152,
+        179,
+        200,
+        226,
+        234
+      ],
+      "runs": 146,
+      "team": "Afghanistan",
+      "wickets": 10
+    },
+    {
+      "balls": 480,
+      "fow": [
+        12,
+        207,
+        319,
+        322
+      ],
+      "fowb": [
+        18,
+        191,
+        274,
+        282
+      ],
+      "runs": 425,
+      "team": "Bangladesh",
+      "wickets": 4
+    },
+    {
+      "balls": 198,
+      "fow": [
+        1,
+        11,
+        33,
+        78,
+        81,
+        91,
+        98,
+        106,
+        109,
+        110,
+        115
+      ],
+      "runs": 115,
+      "team": "Afghanistan",
+      "wickets": 10
+    }
+  ],
   "match_id": "crex-afg-vs-ban-only-test-afghanistan-tour-of-bangladesh-2023-match-updates-K5I",
   "match_type": "Test",
   "player_of_match": "Najmul Hossain Shanto",
@@ -21,6 +108,7 @@
       "runs": "93",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "158",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -40,6 +128,7 @@
       "runs": "72",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1KS",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -59,6 +148,7 @@
       "runs": "270",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "13J",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -78,6 +168,7 @@
       "runs": "136",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "F7",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -97,6 +188,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "F8",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "0"
@@ -116,6 +208,7 @@
       "runs": "75",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "31R",
       "stumpings": "1",
       "team": "Bangladesh",
       "wickets": "0"
@@ -135,6 +228,7 @@
       "runs": "48",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "1CP",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "3"
@@ -154,6 +248,7 @@
       "runs": "2",
       "runs_conceded": "85",
       "sixes": "0",
+      "source_player_id": "KY",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "4"
@@ -173,6 +268,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "HZ",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "2"
@@ -192,6 +288,7 @@
       "runs": "6",
       "runs_conceded": "56",
       "sixes": "0",
+      "source_player_id": "16T",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "5"
@@ -211,6 +308,7 @@
       "runs": "0",
       "runs_conceded": "69",
       "sixes": "0",
+      "source_player_id": "2YJ",
       "stumpings": "0",
       "team": "Bangladesh",
       "wickets": "5"
@@ -230,6 +328,7 @@
       "runs": "1",
       "runs_conceded": "100",
       "sixes": "0",
+      "source_player_id": "GT",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -249,6 +348,7 @@
       "runs": "4",
       "runs_conceded": "162",
       "sixes": "0",
+      "source_player_id": "4FS",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "5"
@@ -268,6 +368,7 @@
       "runs": "41",
       "runs_conceded": "81",
       "sixes": "2",
+      "source_player_id": "N1",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -287,6 +388,7 @@
       "runs": "4",
       "runs_conceded": "210",
       "sixes": "0",
+      "source_player_id": "YJ",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "3"
@@ -306,6 +408,7 @@
       "runs": "11",
       "runs_conceded": "175",
       "sixes": "0",
+      "source_player_id": "1SR",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "2"
@@ -325,6 +428,7 @@
       "runs": "22",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "4EK",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -344,6 +448,7 @@
       "runs": "39",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "IM",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "1"
@@ -363,6 +468,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "10Q",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -382,6 +488,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "65G",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -401,6 +508,7 @@
       "runs": "41",
       "runs_conceded": "4",
       "sixes": "0",
+      "source_player_id": "O3",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -420,6 +528,7 @@
       "runs": "42",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GI",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -439,6 +548,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4EG",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"

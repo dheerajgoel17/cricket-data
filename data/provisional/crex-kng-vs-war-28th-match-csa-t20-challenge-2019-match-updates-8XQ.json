@@ -1,8 +1,55 @@
 {
-  "checked": "2026-12-09",
   "date": "2019-04-28",
   "event": "CSA T20 Challenge",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 120,
+      "fow": [
+        20,
+        22,
+        30,
+        35,
+        43,
+        52,
+        53
+      ],
+      "fowb": [
+        17,
+        17,
+        29,
+        30,
+        32,
+        38,
+        38
+      ],
+      "runs": 96,
+      "team": "Knights",
+      "wickets": 7
+    },
+    {
+      "balls": 0,
+      "fow": [
+        16,
+        39,
+        43,
+        84,
+        85,
+        94
+      ],
+      "fowb": [
+        18,
+        45,
+        48,
+        81,
+        81,
+        87
+      ],
+      "runs": 0,
+      "team": "Warriors",
+      "wickets": 0
+    }
+  ],
   "match_id": "crex-kng-vs-war-28th-match-csa-t20-challenge-2019-match-updates-8XQ",
   "match_type": "T20",
   "player_of_match": "Andrew Birch",
@@ -116,7 +163,7 @@
       "match_id": "crex-kng-vs-war-28th-match-csa-t20-challenge-2019-match-updates-8XQ",
       "opponent": "Warriors",
       "player": "Grant Mokoena",
-      "player_id": "0827b38d",
+      "player_id": "",
       "points": "11",
       "run_outs": "0",
       "runs": "1",
@@ -196,14 +243,13 @@
       "match_id": "crex-kng-vs-war-28th-match-csa-t20-challenge-2019-match-updates-8XQ",
       "opponent": "Warriors",
       "player": "Luvuyo Adam",
-      "player_id": "bb3d1906",
+      "player_id": "",
       "points": "20",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
       "source_player_id": "5ZV",
-      "split_from": "f277f531",
       "stumpings": "0",
       "team": "Knights",
       "wickets": "1"
@@ -317,7 +363,7 @@
       "match_id": "crex-kng-vs-war-28th-match-csa-t20-challenge-2019-match-updates-8XQ",
       "opponent": "Knights",
       "player": "JJ Smuts",
-      "player_id": "42172c3c",
+      "player_id": "",
       "points": "12",
       "run_outs": "0",
       "runs": "12",

@@ -2,6 +2,74 @@
   "date": "2021-03-25",
   "event": "Sheffield Shield",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 714,
+      "fow": [
+        47,
+        129,
+        201,
+        226,
+        247,
+        282,
+        343,
+        372,
+        391
+      ],
+      "runs": 391,
+      "team": "Western Australia",
+      "wickets": 9
+    },
+    {
+      "balls": 446,
+      "fow": [
+        44,
+        138,
+        143,
+        168,
+        180,
+        189,
+        190,
+        193,
+        207,
+        4364
+      ],
+      "runs": 207,
+      "team": "Victoria",
+      "wickets": 10
+    },
+    {
+      "balls": 384,
+      "fow": [
+        201,
+        220,
+        248,
+        248,
+        261
+      ],
+      "runs": 269,
+      "team": "Western Australia",
+      "wickets": 5
+    },
+    {
+      "balls": 387,
+      "fow": [
+        21,
+        122,
+        136,
+        144,
+        145,
+        150,
+        160,
+        182,
+        198,
+        206
+      ],
+      "runs": 206,
+      "team": "Victoria",
+      "wickets": 10
+    }
+  ],
   "match_id": "crex-vic-vs-waca-21st-match-sheffield-shield-2020-21-match-updates-GT1",
   "match_type": "MDM",
   "player_of_match": "Joel Paris",
@@ -21,6 +89,7 @@
       "runs": "181",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "FT",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -40,6 +109,7 @@
       "runs": "117",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1YQ",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -59,6 +129,7 @@
       "runs": "40",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "58",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -78,6 +149,7 @@
       "runs": "48",
       "runs_conceded": "59",
       "sixes": "2",
+      "source_player_id": "20P",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -97,6 +169,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1X6",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -116,6 +189,7 @@
       "runs": "10",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "670",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "1"
@@ -135,6 +209,7 @@
       "runs": "120",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "20O",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "0"
@@ -154,6 +229,7 @@
       "runs": "102",
       "runs_conceded": "67",
       "sixes": "1",
+      "source_player_id": "AN",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "6"
@@ -173,6 +249,7 @@
       "runs": "6",
       "runs_conceded": "78",
       "sixes": "0",
+      "source_player_id": "2US",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "6"
@@ -192,6 +269,7 @@
       "runs": "10",
       "runs_conceded": "66",
       "sixes": "1",
+      "source_player_id": "1XU",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "3"
@@ -211,6 +289,7 @@
       "runs": "0",
       "runs_conceded": "92",
       "sixes": "0",
+      "source_player_id": "21X",
       "stumpings": "0",
       "team": "Western Australia",
       "wickets": "4"
@@ -230,6 +309,7 @@
       "runs": "39",
       "runs_conceded": "95",
       "sixes": "0",
+      "source_player_id": "5G",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "0"
@@ -249,6 +329,7 @@
       "runs": "39",
       "runs_conceded": "103",
       "sixes": "0",
+      "source_player_id": "AQ",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "2"
@@ -268,6 +349,7 @@
       "runs": "24",
       "runs_conceded": "109",
       "sixes": "0",
+      "source_player_id": "4V8",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "1"
@@ -287,6 +369,7 @@
       "runs": "39",
       "runs_conceded": "131",
       "sixes": "0",
+      "source_player_id": "200",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "5"
@@ -306,6 +389,7 @@
       "runs": "9",
       "runs_conceded": "166",
       "sixes": "0",
+      "source_player_id": "GR",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "5"
@@ -325,6 +409,7 @@
       "runs": "43",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "1YC",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "1"
@@ -344,6 +429,7 @@
       "runs": "41",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2WG",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "0"
@@ -363,6 +449,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FX",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "0"
@@ -382,6 +469,7 @@
       "runs": "61",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9D",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "0"
@@ -401,6 +489,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "96",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "0"
@@ -420,6 +509,7 @@
       "runs": "67",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1ZF",
       "stumpings": "0",
       "team": "Victoria",
       "wickets": "0"

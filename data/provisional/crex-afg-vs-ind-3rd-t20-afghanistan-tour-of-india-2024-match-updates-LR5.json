@@ -2,6 +2,92 @@
   "date": "2024-01-17",
   "event": "Afghanistan tour of India",
   "gender": "male",
+  "innings": [
+    {
+      "balls": 120,
+      "fow": [
+        15,
+        16,
+        24,
+        27
+      ],
+      "fowb": [
+        18,
+        18,
+        21,
+        22
+      ],
+      "runs": 212,
+      "team": "India",
+      "wickets": 4
+    },
+    {
+      "balls": 120,
+      "fow": [
+        66,
+        75,
+        76,
+        163,
+        167,
+        182
+      ],
+      "runs": 212,
+      "team": "Afghanistan",
+      "wickets": 6
+    },
+    {
+      "balls": 6,
+      "fow": [
+        1
+      ],
+      "fowb": [
+        1
+      ],
+      "runs": 16,
+      "team": "Afghanistan",
+      "wickets": 1
+    },
+    {
+      "balls": 6,
+      "fow": [
+        15
+      ],
+      "fowb": [
+        5
+      ],
+      "runs": 16,
+      "team": "India",
+      "wickets": 1
+    },
+    {
+      "balls": 5,
+      "fow": [
+        11,
+        11
+      ],
+      "fowb": [
+        4,
+        5
+      ],
+      "runs": 11,
+      "team": "India",
+      "wickets": 2
+    },
+    {
+      "balls": 3,
+      "fow": [
+        1,
+        1
+      ],
+      "fowb": [
+        0,
+        3
+      ],
+      "runs": 1,
+      "team": "Afghanistan",
+      "wickets": 2
+    }
+  ],
   "match_id": "crex-afg-vs-ind-3rd-t20-afghanistan-tour-of-india-2024-match-updates-LR5",
   "match_type": "T20",
   "player_of_match": "Rohit Sharma",
@@ -21,6 +107,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "15K",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -40,6 +127,7 @@
       "runs": "145",
       "runs_conceded": "0",
       "sixes": "11",
+      "source_player_id": "2X",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -59,6 +147,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4I",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -78,6 +167,7 @@
       "runs": "1",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "EJ",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -97,6 +187,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "72",
       "stumpings": "1",
       "team": "India",
       "wickets": "0"
@@ -116,6 +207,7 @@
       "runs": "69",
       "runs_conceded": "0",
       "sixes": "6",
+      "source_player_id": "DR",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -135,6 +227,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "LQ",
       "stumpings": "0",
       "team": "India",
       "wickets": "3"
@@ -154,6 +247,7 @@
       "runs": "0",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "16E",
       "stumpings": "0",
       "team": "India",
       "wickets": "2"
@@ -173,6 +267,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "75",
       "stumpings": "0",
       "team": "India",
       "wickets": "1"
@@ -192,6 +287,7 @@
       "runs": "0",
       "runs_conceded": "57",
       "sixes": "0",
+      "source_player_id": "5KZ",
       "stumpings": "0",
       "team": "India",
       "wickets": "0"
@@ -211,6 +307,7 @@
       "runs": "0",
       "runs_conceded": "55",
       "sixes": "0",
+      "source_player_id": "AZ",
       "stumpings": "0",
       "team": "India",
       "wickets": "1"
@@ -230,6 +327,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "MA",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "4"
@@ -249,6 +347,7 @@
       "runs": "0",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "1CG",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "1"
@@ -268,6 +367,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "12A",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -287,6 +387,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "4GA",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -300,12 +401,13 @@
       "match_id": "crex-afg-vs-ind-3rd-t20-afghanistan-tour-of-india-2024-match-updates-LR5",
       "opponent": "India",
       "player": "Sharafuddin Ashraf",
-      "player_id": "d66befb4",
+      "player_id": "7e678d00",
       "points": "5",
       "run_outs": "0",
       "runs": "5",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "KV",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -325,6 +427,7 @@
       "runs": "3",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "N1",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -344,6 +447,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "10U",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -363,6 +467,7 @@
       "runs": "50",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "10Q",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -382,6 +487,7 @@
       "runs": "56",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "ME",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -401,6 +507,7 @@
       "runs": "41",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "8S",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
@@ -420,6 +527,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "JH",
       "stumpings": "0",
       "team": "Afghanistan",
       "wickets": "0"
