@@ -30,7 +30,10 @@ import { StackBars } from "@/ui/stack-bars";
 import { Accordion } from "@/ui/accordion";
 import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
 import { BookTable } from "@/ui/book-table";
-import { ChartBars } from "@/ui/charts";
+import { ChartBars, DismissalMix } from "@/ui/charts";
+import { HitRateCurve } from "@/ui/hit-rate-curve";
+import { bowlKindProfile, howOutProfile } from "@cricket/engine/how-out.js";
+import { STATS } from "@cricket/engine/rules.js";
 import { CountUp } from "@/ui/count-up";
 import { CapsuleTabs } from "@/ui/capsule";
 import { Bleed } from "@/ui/bleed";
@@ -57,6 +60,7 @@ import { EntityHeroWash, PageAtmosphere, useEntityAccent } from "@/ui/page-atmos
 import { color, control, font, radius, rhythm, space, type, fs, tint, t, d, dStrong, w, state, icon } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 import { WindowPills } from "@/ui/window-pills";
+import { PlayerPhaseHeat } from "@/ui/phase-heat";
 
 const HOME_AWAY: [string, string][] = [["", "any"], ["home", "home"], ["away", "away"], ["neutral", "neutral"]];
 const FILTER_GROUPS: { key: keyof Filters; label: string; options?: [string, string][] }[] = [
@@ -205,6 +209,10 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
   const [filtersOpen, setFiltersOpen] = useState(false);
   const d = useMemo(() => deriveChart({ entries, line, side, win, summary: res.summary, sameLine: res.plan?.line === line && (res.plan?.side || "over") === side }), [entries, line, side, win, res]);
   const { ws, cur, shown, mix } = d;
+  const played = shown.filter((e: any) => e.value != null);
+  const statSide = (STATS as Record<string, { side?: string }>)[stat]?.side;
+  const dismissProfile = statSide === "bat" ? howOutProfile(played) : statSide === "bowl" ? bowlKindProfile(played) : null;
+  const dismissCaption = statSide === "bowl" ? "Wicket kinds" : "How out";
   const bookAt = book ? book.lines.find((l: any) => Math.abs(l.line - line) < 0.01) : null;
   const pricedAt = bookAt ? pricedFromBooks(bookAt.line, bookAt.books) : null;
   const overFace = pricedAt?.over != null ? pricedAt.books.find((b) => b.over === pricedAt.over) : null;
@@ -284,12 +292,14 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
           <Metric compact k="Fair price">{cur.p ? <CountUp value={1 / cur.p} digits={2} style={styles.metricNum} /> : "–"}</Metric>
           <Metric compact text k="Prop">{book ? (quotedLive && inPlay ? <View style={{ gap: 2, alignItems: "flex-start" }}><Text style={styles.metricTextSm}>{label}</Text><InPlayBadge held={inPlay.books!.every((b: any) => !b.live || b.held)} /></View> : label) : <View style={{ gap: 2 }}><Text style={styles.metricTextSm}>{label}</Text><Text style={styles.notListed}>Not listed</Text></View>}</Metric>
         </View>
+        {dismissProfile?.n ? <DismissalMix profile={dismissProfile} caption={dismissCaption} /> : null}
       </Animated.View>
 
       {!book ? <View style={styles.pad}><Unpriced label={label} /></View> : null}
 
       <View style={[styles.pad, { gap: space.snug }]}>
         <ChartBars entries={shown} line={line} side={side} height={188} onSelect={(e, st) => onGame(e, st, `${label} ${side} ${line}`, c.auxLabel)} />
+        <HitRateCurve entries={shown} line={line} side={side} onPick={setLine} label={`${label} hit rate by line`} />
         <View style={styles.controls}>
           <Segmented<"over" | "under"> items={[["over", "O"], ["under", "U"]]} value={side} onChange={setSide} label="Side" width={112} />
           <LineStepper value={line} label="O/U" onSet={setLine} onStep={step} />
@@ -365,6 +375,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
         </View>
       </View>
 
+      {s.store ? <PlayerPhaseHeat store={s.store} playerIdx={idx} fmt={fmt} /> : null}
       {s.store && s.idx >= 0 ? <PlayerMatchupSplits store={s.store} playerIdx={s.idx} fmt={fmt} /> : null}
 
       <View style={styles.pad}>

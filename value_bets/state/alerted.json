@@ -43,5 +43,25 @@
   "edge": 0.0574,
   "start_utc": "2026-12-17T18:00:00Z",
   "alerted_at": "2026-12-16T09:34:22.406128+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_milestone||Vishmi Gunaratne 50+ yes|49.5|over": {
+  "edge": 0.2024,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-16T12:34:02.778766+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_milestone||Beth Mooney 50+ no|49.5|under": {
+  "edge": 0.1472,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-16T12:34:02.778766+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_milestone||Ellyse Perry 50+ no|49.5|under": {
+  "edge": 0.1244,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-16T12:34:02.778766+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_milestone||Georgia Voll 50+ no|49.5|under": {
+  "edge": 0.1037,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-16T12:34:02.778766+00:00"
  }
 }

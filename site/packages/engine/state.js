@@ -2,12 +2,17 @@
 // working the phase out again from sources of different ages. Pure helpers only (no I/O): the writer is scripts/state-sync.mjs, the reader api/state.js.
 import { teamKey } from "./lines.js";
 import { matchPhase } from "./next-match.js";
-import { maxPlayMs } from "./live.js";
+import { closeOverdue, isPastMaxLength } from "./live.js";
 
 export const PHASES = ["upcoming", "live", "final"];
 
-/** The row for one match of the live feed (`api/live` body `matches[]`), or null when it has no two sides or no start. Same two sides, format and start day = same row. */
-export function stateRow(m) {
+/**
+ * The row for one match of the live feed (`api/live` body `matches[]`), or null when it has no two sides or no start. Same two sides, format and start day = same row.
+ * With `now` (the writer passes it), a match past its longest length (`isPastMaxLength`) is written as the feed shows it then (`closeOverdue`: final, its score, no
+ * mid-match line), whatever the feed called it.
+ */
+export function stateRow(match, now = null) {
+  const m = now != null && isPastMaxLength(match, now) ? closeOverdue(match) : match;
   const names = (m?.teams || []).map((t) => t?.name).filter(Boolean);
   if (names.length < 2 || !m?.start || !Number.isFinite(Date.parse(m.start))) return null;
   const [a, b] = names;
@@ -29,8 +34,7 @@ export function settlePhase(row, now = Date.now(), listed = []) {
   if (row.phase === "final") return "final";
   const same = sameMatchRow(row, listed);
   if (same) return same.phase;
-  const start = Date.parse(row.start_utc);
-  if (row.phase === "live" && Number.isFinite(start) && now - start >= maxPlayMs(row.fmt)) return "final"; // five days for a first-class game, six for a Test
+  if (row.phase === "live" && isPastMaxLength(row, now)) return "final"; // the same cap as the feed's: 6 h for a T20, 10 for a one-day game, five days for a first-class game, six for a Test
   return matchPhase(row.start_utc, now, undefined, row.fmt);
 }
 

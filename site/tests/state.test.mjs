@@ -72,3 +72,21 @@ test("oneRowPerMatch: the same match under two format labels is read back once, 
   assert.deepEqual(oneRowPerMatch(rows).map((r) => r.match_key), ["northside|southside|FC|2026-12-14", "northside|southside|FC|2026-12-20", "east|west|T20|2026-12-14"]);
   assert.deepEqual(oneRowPerMatch([]), []);
 });
+
+test("stateRow with the writer's clock: a listed match past its longest length is written final, whatever the feed called it; one inside it is left alone", () => {
+  const now = Date.parse("2026-12-16T15:00:00Z"), ago = (h) => new Date(now - h * 3600e3).toISOString();
+  const odi = (h, summary) => stateRow(feed({ fmt: "ODI", start: ago(h), summary, session: "" }), now);
+  for (const summary of ["Mizoram need 66 runs in 60 balls", "Target revised (VJD), Nagaland need 40 runs", "Meghalaya reduced to 44 overs"]) {
+    const r = odi(11, summary);
+    assert.equal(r.phase, "final", summary);
+    assert.equal(r.summary, "", "no mid-match line");
+    assert.deepEqual(r.scores.map((s) => s.display), ["", "152/6"], "the score is kept");
+  }
+  assert.equal(odi(11, "Goa won by 4 wickets").summary, "Goa won by 4 wickets", "a result line is kept");
+  assert.equal(stateRow(feed({ start: ago(7), session: "Rain delay" }), now).phase, "final", "a T20 seven hours on");
+  assert.equal(stateRow(feed({ start: ago(7), session: "Rain delay" }), now).session, "");
+  assert.equal(odi(3, "Bihar need 66 runs").phase, "live", "a one-day game three hours in");
+  assert.equal(odi(3, "Bihar need 66 runs").summary, "Bihar need 66 runs");
+  assert.equal(stateRow(feed({ fmt: "Test", start: ago(4 * 24) }), now).phase, "live", "a Test on its fifth day");
+  assert.equal(stateRow(feed({ fmt: "ODI", start: ago(11) })).phase, "live", "without a clock (the alerts' use) the feed's word stands");
+});

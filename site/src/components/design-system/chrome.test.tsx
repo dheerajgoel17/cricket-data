@@ -135,3 +135,21 @@ it("motion demos expose replay controls and product timing notes", () => {
   expect(screen.getByRole("button", { name: "Replay" })).toBeVisible();
   expect(screen.getByRole("heading", { name: "Selection spring" })).toBeVisible();
 });
+
+it("the Data topic documents every stats widget the product renders", () => {
+  render(
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <AuthProvider>
+        <MemoryRouter initialEntries={["/docs/data"]}>
+          <Routes>
+            <Route path="*" element={<DesignSystemPage />} />
+          </Routes>
+        </MemoryRouter>
+      </AuthProvider>
+    </QueryClientProvider>,
+  );
+  for (const name of ["Manhattan + Worm", "HeatGrid", "DismissalMix", "Umpire summary strip", "HitRateCurve", "WinProbPlot", "Matchup splits", "ChartBars"]) {
+    expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: name === "Umpire summary strip" ? "Umpire strip" : name }).length).toBeGreaterThan(0);
+  }
+});

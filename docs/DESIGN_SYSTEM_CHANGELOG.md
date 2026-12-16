@@ -15,6 +15,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-16 — Put back the stats widgets the Dec 15 merges dropped
+- **Path:** `site/src/pages/{Player,DesignSystem}.tsx`, `mobile/src/app/player/[idx].tsx`, `mobile/src/ui/ground-page.tsx`
+- **Change:** no new components or looks. Web Player shows `DismissalMix` under the hit-rate figures and `PlayerPhaseHeat` above Matchups again; the app player page shows `HitRateCurve` under the bars, `DismissalMix` under the figures and `PlayerPhaseHeat` again; the app ground page shows the p10–p90 rows, the "No ground stats yet" empty state and `GroundPhaseHeat` again, beside `FixtureWinProb`. Catalogue stages for Manhattan + Worm, HeatGrid, DismissalMix, Umpire summary strip, HitRateCurve and WinProbPlot are back, with links in the Data section. Tests now check each page still renders its widget.
+- **Callers:** web + app Player, app Ground, `/design-system` Data section.
+
 ### 2026-12-16 — SourceMark sheet glyph
 - **Path:** `site/src/components/app/source-mark.tsx`, `mobile/src/ui/source-mark.tsx`
 - **Change:** `source === "sheet"` renders a grid mark (EdgeGod and later spreadsheet tipsters); X and Telegram unchanged.
