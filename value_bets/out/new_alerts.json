@@ -1,4 +1,55 @@
 {
- "generated_at_ist": "2026-12-16 10:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-16 11:00 IST",
+ "alerts": [
+  {
+   "event_key": "female|Bangladesh Women|New Zealand Women|2026-12-17",
+   "match": "New Zealand (W) vs Bangladesh (W)",
+   "start_utc": "2026-12-17T22:00:00Z",
+   "start_ist": "2026-12-18 03:30 IST",
+   "format": "ODI",
+   "gender": "female",
+   "market_type": "top_batter_team",
+   "market": "New Zealand (W) top batsman",
+   "team_scope": "New Zealand Women",
+   "selection": "Brooke Halliday",
+   "player_matched_as": "Brooke Halliday",
+   "player_id": "efb6cb2a",
+   "player_team": "New Zealand Women",
+   "stat": "runs",
+   "inn": 0,
+   "line": null,
+   "side": null,
+   "best_odds": 8.0,
+   "best_source": "smarkets",
+   "effective_odds_after_commission": 7.86,
+   "lay_odds": 64.9351,
+   "back_liquidity": 28.93,
+   "overround": null,
+   "implied_prob": 0.125,
+   "fair_odds": 7.177,
+   "fair_prob": 0.1393,
+   "model_prob": 0.167,
+   "market_prob": 0.1244,
+   "fair_basis": "blend 0.35 model + 0.65 market",
+   "edge": 0.0952,
+   "edge_pct": 9.52,
+   "kelly_quarter_stake_pct": 0.35,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 17% vs market 12%: Monte Carlo over both XIs from recency-weighted ODI scores, picked 100% of last team games; model re-centred on the market (offset 0.0)",
+   "notes": "2 market source(s) for fair price; model 0.167 vs market 0.124",
+   "model_detail": {
+    "p_selected": 1.0,
+    "mc_raw_p": 0.167,
+    "group_logit_offset_removed": 0.0
+   },
+   "rain_risk": null,
+   "weather": null,
+   "alert_id": "c37ef6591ab4b727",
+   "alert_key": "female|Bangladesh Women|New Zealand Women|2026-12-17|top_batter_team|New Zealand Women|Brooke Halliday||",
+   "alerted_at_ist": "2026-12-16 11:03 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }

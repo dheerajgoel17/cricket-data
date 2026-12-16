@@ -103,5 +103,10 @@
   "edge": 0.0921,
   "start_utc": "2026-12-16T08:30:00Z",
   "alerted_at": "2026-12-15T23:35:13.639951+00:00"
+ },
+ "female|Bangladesh Women|New Zealand Women|2026-12-17|top_batter_team|New Zealand Women|Brooke Halliday||": {
+  "edge": 0.0952,
+  "start_utc": "2026-12-17T22:00:00Z",
+  "alerted_at": "2026-12-16T05:33:11.478253+00:00"
  }
 }
