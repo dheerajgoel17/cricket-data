@@ -358,7 +358,8 @@ test("shareInflight: false never awaits a read another call started (a Worker's 
 test("every match in play is published: priced first, then unpriced ones, and a first-class match only our schedule marks Live once its page says so", async () => {
   const csv = "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
     + `${START},FC1,Shield,FC,male,Victoria,Queensland,V,Live,/match/fc,\n`
-    + `${START},FC2,Shield,FC,male,Tasmania,South Australia,V,Live,/match/over,\n`;
+    + `${START},FC2,Shield,FC,male,Tasmania,South Australia,V,Live,/match/over,\n`
+    + `${START},FC3,Shield,FC,male,NSW,Western Australia,V,Live,/match/silent,\n`;
   const fcPage = pageHtml({ [LIVE]: { team1_f_n: "Victoria", team2_f_n: "Queensland", status: 1, score1: "379-8", over1: "100.0" } });
   const overPage = pageHtml({ [LIVE]: { team1_f_n: "Tasmania", team2_f_n: "South Australia", status: 2, score1: "200", over1: "60.0", B: "Tasmania won by 8 wickets" } });
   const feed = createFeed({
@@ -366,12 +367,13 @@ test("every match in play is published: priced first, then unpriced ones, and a 
     getJson: async () => ({}),
     getText: async () => csv,
     loadIdentity: async () => NO_IDENTITY,
-    getHtml: async (url) => url.includes("/match/fc") ? fcPage : url.includes("/match/over") ? overPage : url.includes("/match/") ? livePage : schedule,
+    getHtml: async (url) => url.includes("/match/fc") ? fcPage : url.includes("/match/over") ? overPage : url.includes("/match/silent") ? "" : url.includes("/match/") ? livePage : schedule,
     cardBudgetMs: Infinity,
     now: () => Date.parse(START) + 3600e3,
   });
   const body = await feed.snapshot();
-  assert.deepEqual(body.matches.map((m) => [m.id, m.status, m.fmt]), [["LIVE1", "live", "Test"], ["FC1", "live", "FC"]]);
+  // Source A page proves live (FC1) or final (FC2); a silent schedule-only page (FC3) is dropped
+  assert.deepEqual(body.matches.map((m) => [m.id, m.status, m.fmt]), [["LIVE1", "live", "Test"], ["FC1", "live", "FC"], ["FC2", "final", "FC"]]);
   assert.equal(body.matches[1].teams[0].runs, 379);
   assert.ok(body.matches.every((m) => !("url" in m)));
 });

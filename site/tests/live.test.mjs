@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, gapShown, keepGapRow, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
   matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue,
 } from "@cricket/engine/live.js";
 import { sameFixture } from "@cricket/engine/lines.js";
@@ -1571,9 +1571,25 @@ test("unlistedRows keeps a Test through the day break, and pricedLive matches a 
   assert.equal(liveForFixture({ matches: [liveMatch] }, { a: "South Africa", b: "Australia", start: "2026-10-30T08:30:00Z" })?.id, "aus-vs-sa-3rd-test", "a day-4 book start still finds the Test when the fixture has no fmt");
   assert.equal(clockStartedMs("Test"), TEST_WINDOW_MS);
   assert.equal(clockStartedMs("T20"), 4 * 3600e3);
-  assert.equal(keepGapRow({ status: "live" }, null), true, "a live Test that dropped off the schedule stays even if its page was not read");
+  assert.equal(keepGapRow({ status: "live" }, null), true, "keepGapRow still used for fetch priority / Test page retries");
   assert.equal(keepGapRow({ status: "final" }, null), false);
   assert.equal(keepGapRow({ status: "final" }, { status: "final" }), true);
+  assert.equal(gapShown({ status: "live", fmt: "Test" }, null), false, "silent Test gap is dropped — Source A page required");
+  assert.equal(gapShown({ status: "live", fmt: "FC" }, null), false, "silent FC gap is dropped");
+  assert.equal(gapShown({ status: "live", fmt: "ODI", teams: [{ name: "Assam" }, { name: "Odisha" }] }, null), false, "silent limited-overs gap is dropped");
+  assert.equal(gapShown({ status: "live", fmt: "ODI", teams: [{ name: "Assam" }, { name: "Odisha" }], guessed: true }, null), false, "guessed still needs a page");
+  assert.equal(gapShown(
+    { status: "live", fmt: "ODI", start: "2026-12-16T03:15:00Z", teams: [{ name: "Assam" }, { name: "Odisha" }] },
+    { live: { status: "live", summary: "Odisha are 110 for 0", teams: [{ name: "Assam", display: "" }, { name: "Odisha", display: "110/0", runs: 110, wkts: 0, batting: true }], players: [], innings: [] } },
+  ), true, "gap shown when Source A page proves live");
+  assert.equal(gapShown(
+    { status: "live", fmt: "Test", start: "2026-12-16T03:15:00Z", teams: [{ name: "India" }, { name: "England" }] },
+    { live: { status: "live", summary: "Stumps - Day 2", session: "Stumps", teams: [{ name: "India", display: "250/3", runs: 250, wkts: 3 }, { name: "England", display: "" }], players: [], innings: [] } },
+  ), true, "Test gap shown when Source A page proves live / session");
+  assert.equal(gapShown(
+    { status: "live", fmt: "ODI", start: "2026-12-16T03:15:00Z", teams: [{ name: "Assam" }, { name: "Odisha" }] },
+    { live: { status: "final", summary: "Odisha won by 5 wickets", teams: [{ name: "Assam", display: "200" }, { name: "Odisha", display: "201/5", runs: 201, wkts: 5 }], players: [], innings: [] } },
+  ), true, "gap kept for Source A final / result");
   const finals = Array.from({ length: 20 }, (_, i) => ({ id: `f${i}`, status: "final", url: `/f${i}`, start: "2026-10-29T08:00:00Z", fmt: "T20" }));
   const gapLive = { id: "sa-aus", status: "live", url: "/sa-aus", start: "2026-10-27T08:30:00Z", fmt: "Test" };
   const fetched = cardFetchList([gapLive, ...finals], now);
