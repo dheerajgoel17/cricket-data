@@ -331,13 +331,13 @@ def test_reddybook_wording_reads_as_the_match_market_it_names():
         "match_runs", "match_fours", "match_wickets", "match_extras", "match_50s", "match_ducks", "max_wickets",
         "highest_over", "top_score", "first_over", "day_1_runs", "day_1_s1_runs", "day_1_s2_runs", "overs_5", "overs_10",
         "match_100s", "match_double_digits", "match_single_digits", "max_conceded", "max_balls", "match_overs", "match_maidens",
-        "max_pship", "match_bowl_100s", "match_bat_50balls", "fow1"}
+        "max_pship", "match_bowl_100s", "match_bat_50balls", "match_keeper_dismissals", "fow1"}
     # the four the book words its own way read as the same whole-match markets, one two-way line at 499.5
     by = {f["key"]: (f["scope"], f["team"], f["line"], f["over"], f["under"]) for f in fx if f["scope"] == "match"}
     assert by["match_runs"] == ("match", None, 499.5, 2.0, 2.0) and by["match_50s"] == ("match", None, 499.5, 2.0, 2.0)
     assert by["match_ducks"] == ("match", None, 499.5, 2.0, 2.0) and by["max_wickets"] == ("match", None, 499.5, 2.0, 2.0)
-    # nothing else was swept in: only the two families this pass leaves out (1st-wkt partnership boundaries, keeper dismissals) still drop
-    assert set(left) == {"1st wkt Pship Boundaries SA Adv", "1st wkt Pship Boundaries ENG Adv", "Total Match Wicketkeeper's Dismissals (SA vs ENG) Adv"}
+    # nothing else was swept in: only the first-wicket partnership boundaries, which need the ball log, still drop
+    assert set(left) == {"1st wkt Pship Boundaries SA Adv", "1st wkt Pship Boundaries ENG Adv"}
 
 
 # Each market the white-label books name in their own words, and the key it is worth. One test per name so a key that stops being read says which one.
@@ -356,6 +356,7 @@ REDDYBOOK_NAMED = [
     ("Most Runs given by a Bowler in an Inn (SA vs ENG) Adv", "max_conceded", None),
     ("Most Balls Faced by a Batsman in an Inn (SA vs ENG) Adv", "max_balls", None),
     ("Highest Pship Runs in the Match (SA vs ENG) Adv", "max_pship", None),
+    ("Total Match Wicketkeeper's Dismissals (SA vs ENG) Adv", "match_keeper_dismissals", None),
     ("Fall of 1st wkt Runs SA Adv", "fow1", "South Africa"),
     ("Fall of 1st wkt Runs ENG Adv", "fow1", "England"),
 ]
@@ -388,11 +389,11 @@ def test_a_player_market_the_books_scope_in_its_name_carries_that_innings():
     ]
 
 
-def test_the_two_markets_this_pass_leaves_out_stay_out():
+def test_the_market_that_needs_the_ball_log_leaves_out():
     ev = {"id": "1", "home": "South Africa", "away": "England",
           "common": {"match": "South Africa vs England", "start_utc": STAMP, "fmt": "MULTI"}}
-    names = ["1st wkt Pship Boundaries  SA Adv", "Total Match Wicketkeeper's Dismissals (SA vs ENG) Adv"]
+    names = ["1st wkt Pship Boundaries  SA Adv"]
     cat = [{"name": n, "market_id": str(i), "fancy_type": "RUN"} for i, n in enumerate(names)]
     quote = {"status": "1", "active_rate": "1", "back_price": "30", "back_rate": "100"}
     rows, fx, left = feedg.parse_event(cat, {c["market_id"]: dict(quote) for c in cat}, ev)
-    assert rows == [] and fx == [] and len(left) == 2
+    assert rows == [] and fx == [] and len(left) == 1

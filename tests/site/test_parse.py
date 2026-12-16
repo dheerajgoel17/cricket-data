@@ -215,6 +215,7 @@ def test_fielding_credits_catches_stumpings_and_a_caught_and_bowled_go_to_the_fi
     assert (fld[pid("C2")]["ct"], fld[pid("C2")]["st"]) == (0, 1)  # a stumping; the run out gives him nothing
     assert (fld[pid("B1")]["ct"], fld[pid("B1")]["st"]) == (2, 0)  # a caught and bowled, with or without the fielder listed, is the bowler's catch
     assert {r["team"] for r in m["fld"]} == {"Y"} and {r["opp"] for r in m["fld"]} == {"X"} and {r["inn"] for r in m["fld"]} == {1}
+    assert [i["wk"] for i in m["innings"]] == [1, 0]  # the keeper-dismissals history counts stumpings (not the keeper's catches)
 
 
 def test_over_tape_is_cumulative_runs_after_each_completed_over():

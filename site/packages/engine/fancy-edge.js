@@ -18,7 +18,7 @@ export const MATCH_KEYS = [["match_runs", "Total runs"], ["first_innings_runs", 
   ["match_double_digits", "Double-digit scores"], ["match_single_digits", "Single-digit scores"],
   ["highest_over", "Highest runs in an over"], ["max_wickets", "Most wickets"], ["max_conceded", "Most runs conceded"], ["max_balls", "Most balls faced"],
   ["match_overs", "Total overs"], ["match_maidens", "Maidens"], ["max_pship", "Highest partnership"], ["match_bowl_100s", "Bowlers conceding 100"],
-  ["match_bat_50balls", "Players facing 50+ balls"], ["top_score", "Top score"], ["top_batter", "Top batter"]];
+  ["match_bat_50balls", "Players facing 50+ balls"], ["match_keeper_dismissals", "Wicketkeeper dismissals"], ["top_score", "Top score"], ["top_batter", "Top batter"]];
 const BF_KEYS = new Set(["team_total_runs", "overs_1", "overs_5", "overs_6", "overs_10", "overs_15", "team_total_sixes", "team_total_fours"]);
 /** Each side line a book can tag "void if the side bowls first" has a market of its own beside the plain one (`<key>_bf`, shown with the BAT_FIRST_TAG). */
 const withBf = (list) => list.flatMap(([k, lab]) => (BF_KEYS.has(k) ? [[k, lab], [`${k}_bf`, lab]] : [[k, lab]]));

@@ -46,7 +46,8 @@ MATCH_OTHER = {"Top Batsman Runs in Match": "top_score", "Highest Scoring Over R
                "Total Runs of the Match": "match_runs", "Most Wkts by a Bowler in an Inn": "max_wickets",
                "Most Runs given by a Bowler in an Inn": "max_conceded", "Most Balls Faced by a Batsman in an Inn": "max_balls",
                "Total Overs of the Match": "match_overs", "Total Match Maidens": "match_maidens", "Highest Pship Runs in the Match": "max_pship",
-               "Total Bowlers Giving 100 Runs in an Inn": "match_bowl_100s", "Total Player Facing 50 Plus Balls": "match_bat_50balls"}
+               "Total Bowlers Giving 100 Runs in an Inn": "match_bowl_100s", "Total Player Facing 50 Plus Balls": "match_bat_50balls",
+               "Total Match Wicketkeeper's Dismissals": "match_keeper_dismissals"}
 MATCH_OTHER_SUFFIX = re.compile(r"(?: \(.+ vs .+\))? Adv$")
 TEAM_OVERS = re.compile(r"^(?P<n>\d+) Over Runs (?P<abbr>.+?) Adv$")
 FIRST_OVER = re.compile(r"^Match 1st Over Run Adv$")
