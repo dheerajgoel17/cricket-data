@@ -93,5 +93,30 @@
   "edge": 0.0817,
   "start_utc": "2026-12-19T08:30:00Z",
   "alerted_at": "2026-12-16T19:40:19.970317+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-17|batter_milestone||Sharmin Akhter Supta 50+ yes|49.5|over": {
+  "edge": 0.0602,
+  "start_utc": "2026-12-17T22:00:00Z",
+  "alerted_at": "2026-12-16T19:51:26.152895+00:00"
+ },
+ "male|Uganda|United Arab Emirates|2026-12-18|batter_milestone||Muhammad Shahdad 50+ yes|49.5|over": {
+  "edge": 0.0871,
+  "start_utc": "2026-12-18T03:15:00Z",
+  "alerted_at": "2026-12-16T19:51:26.152895+00:00"
+ },
+ "male|Uganda|United Arab Emirates|2026-12-18|batter_milestone||Raghav Dhawan 50+ yes|49.5|over": {
+  "edge": 0.0542,
+  "start_utc": "2026-12-18T03:15:00Z",
+  "alerted_at": "2026-12-16T19:51:26.152895+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_fours||Ellyse Perry under 2.5|2.5|under": {
+  "edge": 0.0633,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-16T19:51:26.152895+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_runs||G Voll under 37.5|37.5|under": {
+  "edge": 0.0524,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-16T19:51:26.152895+00:00"
  }
 }
