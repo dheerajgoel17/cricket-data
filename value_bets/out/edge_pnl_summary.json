@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-16T18:46:08Z",
- "n": 291,
- "pnl_u": 28.184,
+ "generated_at_utc": "2026-12-16T19:46:41Z",
+ "n": 292,
+ "pnl_u": 29.017,
  "by": {
   "model|?|batter_milestone": {
    "n": 57,
@@ -20,12 +20,12 @@
    "pnl_u": 6.948
   },
   "model|?|batter_fours": {
-   "n": 102,
-   "won": 45,
+   "n": 103,
+   "won": 46,
    "lost": 38,
    "push": 0,
    "void": 19,
-   "pnl_u": 6.668
+   "pnl_u": 7.501
   },
   "model|?|bowler_wickets": {
    "n": 19,

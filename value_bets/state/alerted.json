@@ -70,9 +70,9 @@
   "alerted_at": "2026-12-16T15:34:43.167210+00:00"
  },
  "male|Namibia|Nepal|2026-12-18|batter_milestone||Aasif Sheikh 50+ yes|49.5|over": {
-  "edge": 0.064,
+  "edge": 0.0982,
   "start_utc": "2026-12-18T03:15:00Z",
-  "alerted_at": "2026-12-16T17:34:56.370722+00:00"
+  "alerted_at": "2026-12-16T19:40:19.970317+00:00"
  },
  "male|India|Sri Lanka|2026-12-19|batter_milestone||Virat Kohli 50+ no|49.5|under": {
   "edge": 0.1166,
@@ -88,5 +88,10 @@
   "edge": 0.0947,
   "start_utc": "2026-12-19T08:30:00Z",
   "alerted_at": "2026-12-16T18:40:03.045565+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-19|bowler_wickets||Asitha Fernando over 1.5|1.5|over": {
+  "edge": 0.0817,
+  "start_utc": "2026-12-19T08:30:00Z",
+  "alerted_at": "2026-12-16T19:40:19.970317+00:00"
  }
 }
