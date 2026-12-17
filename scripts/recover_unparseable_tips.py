@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import json
 import os
-import sys
 import urllib.parse
 import urllib.request
 
@@ -71,7 +70,7 @@ def main() -> int:
         if not rows:
             print("RECOVER no structured pick", tip_id, "rows", len(out), "held", len(tips_read._STATE.get("held") or []))
             continue
-        for i, out_row in enumerate(rows):
+        for out_row in rows:
             pick = out_row["pick"]
             fields = {"kind": pick["kind"], "side": pick["side"], "line": float(pick["line"]), "market": pick.get("market") or "",
                       "team": pick.get("team") or "", "player_name": pick.get("player_name") or "",
