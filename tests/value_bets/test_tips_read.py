@@ -192,7 +192,7 @@ def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypat
     monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
     tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "seeded": set()})
     seen = {}
-    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="", img="", thread="": seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
+    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="", img="", thread="", hint="": seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
     loads = []
 
     def context(key):
@@ -400,7 +400,7 @@ def test_the_image_goes_to_the_models_as_ocr_text_not_as_a_picture(monkeypatch):
     tips_read._STATE.update({"history": {}, "entries": {}})
     seen = {}
     monkeypatch.setattr(tips_read, "_photo", lambda url: {"inline_data": {}})
-    monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="", thread="": seen.update(photo=photo, img=img) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
+    monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="", thread="", hint="": seen.update(photo=photo, img=img) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
     tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "12:41 5G Over 243.5 1.90")
     assert seen == {"photo": None, "img": "12:41 5G Over 243.5 1.90"}  # text stands in for the picture
     tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "")
@@ -561,3 +561,39 @@ def test_gate_counts_a_side_backed_when_the_readers_name_that_side_instead_of_a_
     assert tips_read.vet([dict(r, pick=dict(r["pick"])) for r in parser], post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == _TEXT_ONLY("the readers found no bet the parser read")
     _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [], "note": ""})  # no side, no play: still text
     assert tips_read.vet([dict(r, pick=dict(r["pick"])) for r in parser], post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == _TEXT_ONLY("the readers found no bet the parser read")
+
+
+def test_the_reader_prompt_carries_the_parser_reading_as_a_hint(monkeypatch, tmp_path):
+    import io
+
+    seen = {}
+
+    class Ctx(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def answer(req):
+        seen["body"] = json.loads(req.data or b"{}")
+        return Ctx(json.dumps({"choices": [{"message": {"content": json.dumps({"intent": "chatter", "closes": None, "side": "", "plays": [], "note": ""})}}]}).encode())
+
+    _reader_call(monkeypatch, tmp_path, answer)
+    reader = {"name": "deploy", "endpoint": "https://d.invalid/v1", "token": "t", "model": "m"}
+    hint = tips_read.parser_hint([{"pick": {"kind": "fancy", "market": "overs_10_bf", "team": "MIE", "side": "under", "line": 77.5}}], "entry")
+    tips_read._ask(reader, "POST TEXT", [], [], None, hint=hint)
+    prompt = seen["body"]["messages"][1]["content"]
+    assert "PARSER HINT" in prompt and '"market": "overs_10_bf"' in prompt and '"intent": "entry"' in prompt
+
+
+def test_vet_passes_the_parser_reading_to_the_reader(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}])
+    seen = {}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: seen.update(k) or (None, None))
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "seeded": set()})
+    rows = [{"id": "x:1", "pick": {"intent": "tip", "kind": "fancy", "team": "MIE", "market": "overs_10_bf", "side": "under", "line": 77.5}}]
+    tips_read.vet(rows, "some post", "t", "x:1")
+    assert "overs_10_bf" in seen.get("hint", "") and "entry" in seen.get("hint", "")
+

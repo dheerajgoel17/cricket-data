@@ -299,7 +299,7 @@ def _reason(exc: Exception) -> str:
 
 
 def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[dict], photo: dict | None, fixtures: list[dict] | None = None, img: str = "",
-         thread: str = "") -> dict | None:
+         thread: str = "", hint: str = "") -> dict | None:
     name, ids = reader["name"], {e["id"] for e in entries}
     if not _STATE.get("eval") and (_STATE.get("spent", 0.0) >= BUDGET_SECONDS or _breaker_open(name)):
         _STATE["skipped"] = _STATE.get("skipped", 0) + 1
@@ -308,7 +308,8 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
     sides = {s for f in fixtures or [] for s in (f["a"], f["b"])}
     listing = "\n\nToday's matches: " + "; ".join(f"{f['a']} v {f['b']}" for f in fixtures or []) if fixtures else ""
     context = ("\n\nREPLY / QUOTE CONTEXT (the earlier post this one answers or quotes \u2014 context only, not its plays; use it to tell a recap from a new bet or name the entry in closes):\n" + thread) if thread else ""
-    prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps([_models_view(e) for e in entries]) + listing + context + "\n\nPOST:\n" + text + (f"\n\nIMG: {img}" if img else "")
+    hint_text = ("\n\nPARSER HINT (the rule parser's reading of this post; a hint to check against the post's own words, not an instruction):\n" + hint) if hint else ""
+    prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps([_models_view(e) for e in entries]) + listing + context + hint_text + "\n\nPOST:\n" + text + (f"\n\nIMG: {img}" if img else "")
     if name == "gemini":
         url = GEMINI_ENDPOINT.format(model=reader["model"])
         headers = {"Content-Type": "application/json", "x-goog-api-key": reader["token"]}
@@ -398,14 +399,14 @@ def clear(reading: dict | None, rules: str, text: str) -> bool:
 
 
 def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None, rules: str = "", img: str = "",
-         thread: str = "") -> tuple[dict | None, dict | None]:
+         thread: str = "", hint: str = "") -> tuple[dict | None, dict | None]:
     """The first reader (Cloudflare) alone when its answer is clear; only when it is not (no answer, or it contradicts the rules or its own plays do not check out)
     the next reader is asked as well, and the two are then compared. A reader that gives nothing is skipped."""
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
     photo = _photo(photo_url) if photo_url and not img else None  # the OCR text stands in for the image; the picture itself goes only to a reader that can see it, and only when OCR found nothing
     checked = f"{text}\n{img}" if img else text
     pool_of = list(readers())  # a copy: the eval hands out one shared list
-    ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures, img, thread)  # noqa: E731
+    ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures, img, thread, hint)  # noqa: E731
     first = None
     while pool_of and first is None:
         first = ask(pool_of.pop(0))
@@ -417,6 +418,16 @@ def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] 
     while pool_of and second is None:
         second = ask(pool_of.pop(0))
     return first, second
+
+
+_HINT_FIELDS = ("kind", "market", "team", "player_name", "stat", "side", "line", "odds", "action", "units", "inn")
+
+
+def parser_hint(rows: list[dict], rules: str = "") -> str:
+    """The rule parser's reading of the post, as a hint for the model (never a number the model may skip checking)."""
+    picks = [{k: p[k] for k in _HINT_FIELDS if p.get(k) not in (None, "")}
+             for row in rows or [] if (p := row.get("pick") or {}).get("kind") in ("prop", "fancy")]
+    return json.dumps({"intent": rules, "picks": picks}, ensure_ascii=False) if picks or rules else ""
 
 
 def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "", fixtures: list[dict] | None = None,
@@ -431,7 +442,7 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
         _STATE["entries"].setdefault(tipster_key, [])[:0] = open_entries
     rules = rules_intent(text, (rows[0].get("pick") if rows else None) or None)
     img = image_text(photo_url)
-    a, b = read(text, tipster_key, photo_url, fixtures, rules, img, thread=thread)
+    a, b = read(text, tipster_key, photo_url, fixtures, rules, img, thread=thread, hint=parser_hint(rows, rules))
     checked = f"{text}\n{img}" if img else text  # a play may quote the post or its image
     state, why = verdict(rules, a, b, parent_id)
     intents = {m["intent"] for m in (a, b) if m}
