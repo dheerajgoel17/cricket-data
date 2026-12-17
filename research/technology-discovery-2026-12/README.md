@@ -31,6 +31,7 @@ offline measurements. Use the ordinary read-only probes for those.
 - Python 3.10+ with the two pinned packages in `requirements.txt` (tested on 3.12.5).
 - Node 20+ (tested on 22.24.0) to run the existing engine modules.
 - About 2 GB free disk/memory headroom for the full extract stage.
+- For the optional mobile page profile: Playwright 1.66, Chromium installed (`npx playwright install chromium`).
 
 Use a throwaway virtual environment; do not install these into the site/runtime project.
 
@@ -120,11 +121,22 @@ inference/writer versions, so treat them as approximate.
   so the JS side is the real implementation, not a reimplementation.
 - No secrets or provider hostnames are required or written.
 
+## Mobile page profile (optional)
+
+`mobile_profile.mjs` loads `/`, `/player/11813` and `/props` in a fresh iPhone 13 Chromium context and records Resource Timing transfer/decoded sizes, FCP/LCP, long tasks and JS heap. It is read-only and uses a passed base URL; no credentials.
+
+```bash
+node research/technology-discovery-2026-12/mobile_profile.mjs "$SITE_URL" /tmp/fancy-mobile.json
+```
+
+The same viewport, device, script and cache conditions must be used before and after a payload change. It is a lab profile, not field data or a load test.
+
 ## Files
 
 | File | Purpose |
 |---|---|
 | `benchmark.py` | Data flattening, DuckDB comparisons, JS call, result writing |
 | `bench_js.mjs` | Existing-engine measurements |
-| `requirements.txt` | Pinned research-only packages |
+| `mobile_profile.mjs` | Optional Playwright mobile page measurement |
+| `requirements.txt` | Pinned research-only Python packages |
 | `reference-results-2026-12-17.json` | One checked baseline run, with input hashes |
