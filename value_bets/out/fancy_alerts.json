@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-17T10:27:03Z",
+ "generated_at_utc": "2026-12-17T10:38:27Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -142,6 +142,29 @@
    "chance": 0.6398,
    "edge": 0.1837,
    "edge_pct": 18.4,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-18-sri-lanka-women-v-australia-women|match_runs||0|under",
+   "fixture_id": "2026-12-18-sri-lanka-women-v-australia-women",
+   "match": "Sri Lanka Women vs Australia Women",
+   "format": "ODI",
+   "series": "Australia Women tour of Sri Lanka 2026",
+   "start_utc": "2026-12-18T04:30:00Z",
+   "start_ist": "2026-12-18 10:00 IST",
+   "key": "match_runs",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 475.5,
+   "best_odds": 2.16,
+   "best_source": "bc.game",
+   "hits": 23,
+   "played": 40,
+   "window": 20,
+   "chance": 0.5445,
+   "edge": 0.1761,
+   "edge_pct": 17.6,
    "bat_first": false
   },
   {

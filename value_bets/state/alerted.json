@@ -148,5 +148,30 @@
   "edge": 0.0522,
   "start_utc": "2026-12-18T08:15:00Z",
   "alerted_at": "2026-12-17T07:34:54.593895+00:00"
+ },
+ "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_sixes||Liam Scott under 0.5|0.5|under": {
+  "edge": 0.1602,
+  "start_utc": "2026-12-18T08:15:00Z",
+  "alerted_at": "2026-12-17T10:36:26.027641+00:00"
+ },
+ "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_fours||Mackenzie Harvey under 1.5|1.5|under": {
+  "edge": 0.0503,
+  "start_utc": "2026-12-18T08:15:00Z",
+  "alerted_at": "2026-12-17T10:36:26.027641+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||JR Philippe 50+ no|49.5|under": {
+  "edge": 0.0803,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-17T10:36:26.027641+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||Josh Philippe 50+ no|49.5|under": {
+  "edge": 0.0787,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-17T10:36:26.027641+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||DA Warner 50+ no|49.5|under": {
+  "edge": 0.0688,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-17T10:36:26.027641+00:00"
  }
 }
