@@ -218,6 +218,7 @@ describe("mixHomeRows", () => {
 describe("a trailing W on a side", () => {
   it("is the same side as Women and (W)", () => {
     expect(norm("Melbourne Renegades W")).toBe(norm("Melbourne Renegades Women"));
+    expect(norm("New Zealand (Wom)")).toBe(norm("New Zealand Women"));
     const line = { match: "Melbourne Renegades W vs Sydney Thunder W", start_utc: "2026-12-06T08:00Z", books: [{}] };
     expect(hotLines([line], { teams: ["Melbourne Renegades Women", "Sydney Thunder Women"], archive: true })).toEqual([line]);
   });

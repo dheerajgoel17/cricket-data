@@ -5,7 +5,7 @@ import { NO_IDENTITY } from "./identity.js";
 import { inningsRunsMarket } from "./markets.js";
 import { SAME_START_MS } from "./meeting.js";
 import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, bookTimeFits, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
-import { SAME_SIDE, norm, surnamesEq, isMultiDay } from "./util.js";
+import { SAME_SIDE, WOMEN_TAG, norm, surnamesEq, isMultiDay } from "./util.js";
 
 export const LIVE_TTL_MS = 15_000;
 export const LIVE_SCORE_TTL_MS = 3_000;
@@ -178,7 +178,7 @@ export function teamKey(n) {
   if (key !== undefined) return key;
   const k = s
     .toLowerCase()
-    .replace(/\(w\)|women'?s?|\sw$/g, "")
+    .replace(WOMEN_TAG, "")
     .replace(/under-?19s?/g, "u19")
     .replace(/[^a-z0-9]/g, "");
   key = SAME_SIDE[k] || k;

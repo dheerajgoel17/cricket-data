@@ -5,6 +5,7 @@ import { accentKey, dominantColor, entityAccent, stableAccent } from "@cricket/e
 test("accentKey folds women tags and SAME_SIDE aliases like teamKey", () => {
   assert.equal(accentKey("India (W)"), "india");
   assert.equal(accentKey("India Women"), "india");
+  assert.equal(accentKey("New Zealand (Wom)"), "newzealand");
   assert.equal(accentKey("UAE"), "unitedarabemirates");
   assert.equal(accentKey("Boland"), "rocks");
 });
