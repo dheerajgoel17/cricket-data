@@ -73,6 +73,7 @@ PROMPT = (
     'stat (runs, balls, fours, sixes, wickets, catches, points; for player_stat; a line that says "player performance" or "PP" is points), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
+    "A REPLY / QUOTE CONTEXT block, when present, is the earlier post this one answers or quotes: do not list its plays as this post's, and use it to tell a recap from a new bet or to name the entry in closes. "
     "A plain pick is an entry even when it is short and has a promotion line, a website or a #TEAMvTEAM tag under it: 'NZ Backed @ 4.3', 'Draw Laid @ 2.32 #SAWvINDW' (back or lay of a team or the draw, no plays for a draw), "
     "First over runs in both innings is match_total_first_over_runs: the sum of the first over of each regulation innings, not the match total and not an individual team. "
     "Total no-boundary overs counts overs with zero boundaries, not total boundary hits. For TradeCric, Total Boundaries Over Not 12 names boundary-free overs under 11.5. "
@@ -297,7 +298,8 @@ def _reason(exc: Exception) -> str:
     return f" ({text})" if text else ""
 
 
-def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[dict], photo: dict | None, fixtures: list[dict] | None = None, img: str = "") -> dict | None:
+def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[dict], photo: dict | None, fixtures: list[dict] | None = None, img: str = "",
+         thread: str = "") -> dict | None:
     name, ids = reader["name"], {e["id"] for e in entries}
     if not _STATE.get("eval") and (_STATE.get("spent", 0.0) >= BUDGET_SECONDS or _breaker_open(name)):
         _STATE["skipped"] = _STATE.get("skipped", 0) + 1
@@ -305,7 +307,8 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
     started = time.time()
     sides = {s for f in fixtures or [] for s in (f["a"], f["b"])}
     listing = "\n\nToday's matches: " + "; ".join(f"{f['a']} v {f['b']}" for f in fixtures or []) if fixtures else ""
-    prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps([_models_view(e) for e in entries]) + listing + "\n\nPOST:\n" + text + (f"\n\nIMG: {img}" if img else "")
+    context = ("\n\nREPLY / QUOTE CONTEXT (an earlier post, not this post's own words):\n" + thread) if thread else ""
+    prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps([_models_view(e) for e in entries]) + listing + context + "\n\nPOST:\n" + text + (f"\n\nIMG: {img}" if img else "")
     if name == "gemini":
         url = GEMINI_ENDPOINT.format(model=reader["model"])
         headers = {"Content-Type": "application/json", "x-goog-api-key": reader["token"]}
@@ -391,14 +394,15 @@ def clear(reading: dict | None, rules: str, text: str) -> bool:
     return reading["intent"] != "entry" or bool(agreed_plays(reading, None, text)) or not plays_enabled()
 
 
-def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None, rules: str = "", img: str = "") -> tuple[dict | None, dict | None]:
+def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None, rules: str = "", img: str = "",
+         thread: str = "") -> tuple[dict | None, dict | None]:
     """The first reader (Cloudflare) alone when its answer is clear; only when it is not (no answer, or it contradicts the rules or its own plays do not check out)
     the next reader is asked as well, and the two are then compared. A reader that gives nothing is skipped."""
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
     photo = _photo(photo_url) if photo_url and not img else None  # the OCR text stands in for the image; the picture itself goes only to a reader that can see it, and only when OCR found nothing
     checked = f"{text}\n{img}" if img else text
     pool_of = list(readers())  # a copy: the eval hands out one shared list
-    ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures, img)  # noqa: E731
+    ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures, img, thread)  # noqa: E731
     first = None
     while pool_of and first is None:
         first = ask(pool_of.pop(0))
@@ -413,7 +417,7 @@ def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] 
 
 
 def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "", fixtures: list[dict] | None = None,
-        context: Any = None, rebuild: Any = None, untracked: Any = None) -> list[dict]:
+        context: Any = None, rebuild: Any = None, untracked: Any = None, thread: str = "") -> list[dict]:
     """The rows to send for one post: all of them when rules and both models agree (or the models are unavailable), none when held for review."""
     if not enabled():
         return rows
@@ -424,7 +428,7 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
         _STATE["entries"].setdefault(tipster_key, [])[:0] = open_entries
     rules = rules_intent(text, (rows[0].get("pick") if rows else None) or None)
     img = image_text(photo_url)
-    a, b = read(text, tipster_key, photo_url, fixtures, rules, img)
+    a, b = read(text, tipster_key, photo_url, fixtures, rules, img, thread=thread)
     checked = f"{text}\n{img}" if img else text  # a play may quote the post or its image
     state, why = verdict(rules, a, b, parent_id)
     intents = {m["intent"] for m in (a, b) if m}
@@ -444,13 +448,13 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
                  and (side := agreed_side(a, b)) and all(_same_side(str(p.get("team") or ""), side) for p in parser))
     if gate and state == "unverified" and parser:  # no reader answered: the bet waits for them (held and asked again), it is never saved on the parser alone
         state, why = "hold", "no model answered"
-    elif gate and not named and (picks or (parser and rules == "entry" and state != "hold")) and not same_bets(parser, picks):  # a hold over what the post is waits to be asked again
-        why = ("the readers found no bet the parser read" if not picks else "the parser found no bet the readers read" if not parser
-               else "the parser and the readers read different bets")
-        _STATE.setdefault("untracked", []).append({"id": ext_id, "why": why, "parser": len(parser), "models": len(picks)})
+    elif gate and not named and not picks and (parser and rules == "entry" and state != "hold") and not same_bets(parser, picks):
+        # No validated reader play: the parser's bet is kept as text until the two readings can be checked.
+        why = "the readers found no bet the parser read"
+        _STATE.setdefault("untracked", []).append({"id": ext_id, "why": why, "parser": len(parser), "models": 0})
         _STATE["history"].setdefault(tipster_key, []).append(text)
         return untracked(why)
-    if picks:  # the models read the post first: their plays (each checked against the words of the post) replace the parser's; the parser is the backup when they cannot
+    if picks:  # LLM primary: a validated reader play is used even when the parser read no bet or another bet (each word/number is still checked against the post)
         state, why = "accept", "the models read the plays"
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
     history.append(text)

@@ -199,3 +199,12 @@ def test_a_failed_feed_read_is_retried_and_a_page_that_is_no_timeline_is_a_failu
     assert diag["feed"] == "http_404" and answers == [] and tips_x.read_failed(diag)
     assert tips_x.read_failed({"feed": "http_404", "status": "no_new_posts"})  # the stale fallback saying "nothing new" is still a failed read
     assert not tips_x.read_failed({"status": "no_new_posts", "via": "feed"})
+
+
+def test_feed_keeps_a_quoted_post_as_context_not_as_this_tweet_s_own_words():
+    xml = ('<rss><channel><item><title>Winner From X</title><link>https://x.com/h/status/2127729734847283292</link>'
+           '<pubDate>Tue, 01 Dec 2026 11:41:14 GMT</pubDate><description><![CDATA[<p>Winner From X 🏆</p>'
+           '<blockquote><a href="https://x.com/h/status/1">NZ Backed @ 4.3</a></blockquote>]]></description></item></channel></rss>')
+    post = tips_x.parse_feed(xml)[0]
+    assert post["quoted_text"] == "NZ Backed @ 4.3"
+    assert "Winner From X" in post["text"]

@@ -72,6 +72,11 @@ def parse_feed(xml: str, *, handle: str = "", after_id: int = 0, since: datetime
         photo = _feed_photo(markup)
         text = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</p>", "\n", markup))
         text = re.sub(r"\n{3,}", "\n\n", "\n".join(" ".join(line.split()) for line in text.splitlines())).strip()
+        quoted = re.search(r"<blockquote\b[^>]*>(.*?)</blockquote>", markup, re.S | re.I)
+        quoted_text = ""
+        if quoted:
+            qt = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</p>", "\n", quoted[1]))
+            quoted_text = re.sub(r"\s+", " ", qt).strip()[:1200]
         try:
             posted = parsedate_to_datetime(when[1]).astimezone(timezone.utc) if when else None
         except (TypeError, ValueError):
@@ -81,7 +86,7 @@ def parse_feed(xml: str, *, handle: str = "", after_id: int = 0, since: datetime
         author, sid = status.groups()
         out.append({"id": sid, "text": text, "posted_at": posted.strftime("%Y-%m-%dT%H:%M:%SZ") if posted else normalize_posted_at("", sid),
                     "url": f"https://x.com/{author}/status/{sid}",
-                    **({"photo_url": photo} if photo else {})})
+                    **({"photo_url": photo} if photo else {}), **({"quoted_text": quoted_text} if quoted_text else {})})
     return sorted(out, key=lambda p: int(p["id"]))
 
 
