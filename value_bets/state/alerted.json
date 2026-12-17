@@ -138,5 +138,20 @@
   "edge": 0.0594,
   "start_utc": "2026-12-18T04:30:00Z",
   "alerted_at": "2026-12-17T02:34:30.177688+00:00"
+ },
+ "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_milestone||Liam Scott 50+ no|49.5|under": {
+  "edge": 0.0643,
+  "start_utc": "2026-12-18T08:15:00Z",
+  "alerted_at": "2026-12-17T07:34:54.593895+00:00"
+ },
+ "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_milestone||MW Short 50+ no|49.5|under": {
+  "edge": 0.054,
+  "start_utc": "2026-12-18T08:15:00Z",
+  "alerted_at": "2026-12-17T07:34:54.593895+00:00"
+ },
+ "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_milestone||L Scott 50+ no|49.5|under": {
+  "edge": 0.0522,
+  "start_utc": "2026-12-18T08:15:00Z",
+  "alerted_at": "2026-12-17T07:34:54.593895+00:00"
  }
 }
