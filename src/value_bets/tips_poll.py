@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
 import json
 import os
@@ -303,7 +304,8 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
     return [r for r in rows if not (r.get("pick") and _pick_key(r) in seen)]
 
 
-def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", thread: str = "", **kwargs) -> list[dict]:
+def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", thread: str = "",
+                    photo_data: dict | None = None, **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
     if not kwargs.get("parent_id") and tips_parse.cashout_odds(text) is not None and tips_parse.exit_selection(text):
         # "Green out Stars 1.12" posted without replying to the trade: it closes the tipster's one recent match trade, if there is one.
@@ -350,7 +352,7 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     before = len(tips_read._STATE.get("held") or [])
     out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
                         photo_url, fixtures, _recent_context, None if deterministic or explicit_team_stat else rebuild,
-                        thread=thread, **({"untracked": untracked} if tips_read.gate_enabled() else {}))
+                        thread=thread, photo_data=photo_data, **({"untracked": untracked} if tips_read.gate_enabled() else {}))
     held = tips_read._STATE.get("held") or []
     if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
         _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,
@@ -837,7 +839,7 @@ def collect(
         try:
             priv_page: list[dict[str, Any]] = []
             priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, until=until, diagnostics=private_status, avatars=avatars,
-                                                                audit=audit_posts is not None or evidence is not None, media=evidence is not None,
+                                                                audit=audit_posts is not None or evidence is not None, media=True,
                                                                 observed=priv_page if book is not None else None)
             have = {(str(p.get("channel")), int(p["id"])) for p in priv_posts}
             for edited in archive(priv_page):  # edited within a minute: the edited words are the pick, under the same id
@@ -882,6 +884,11 @@ def collect(
             reply_text = private_texts.get((chan, str(p.get("reply_to") or "")), "") if p.get("reply_to") else ""
             thread = (("Reply parent: " + reply_text.strip()[:1200]) if reply_text.strip() else "") + (
                 ("\nQuoted post: " + str(p.get("quote_text") or "").strip()[:1200]) if p.get("quote_text") else "")
+            img = p.get("image") or b""
+            photo_data = None
+            if img:
+                mime = "image/png" if img[:8] == b"\x89PNG\r\n\x1a\n" else "image/webp" if img[:4] == b"RIFF" and img[8:12] == b"WEBP" else "image/jpeg"
+                photo_data = {"inline_data": {"mime_type": mime, "data": base64.b64encode(img).decode()}}
             rows = _announced_rows(
                 owner,
                 source="telegram",
@@ -892,6 +899,7 @@ def collect(
                 avatar=str(p.get("avatar") or ""),
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
                 thread=thread,
+                photo_data=photo_data,
             )
             if p.get("reply_to") and rows:
                 rows = drop_receipts(rows, announced.get(int(p["reply_to"]), []))

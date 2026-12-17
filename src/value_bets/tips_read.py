@@ -68,7 +68,7 @@ PROMPT = (
     "chatter = commentary, a plan, a result recap, a promotion, or saying he is NOT closing. Do not output prices, lines or stakes. "
     "For an entry, list every separate bet in the post under plays; for anything else plays is []. Each play copies WORDS FROM THE POST exactly, never your own numbers: "
     'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat, match_winner, or for a whole-match line match_total_sixes, match_total_fours, match_total_boundaries, match_total_runs, match_total_overs, match_total_dismissals, match_total_pship_balls for the highest partnership in balls), subject (the team or player as written; "" for a whole-match line), '
-    'stat (runs, balls, fours, sixes, wickets, catches, points; for player_stat; a line that says "player performance" or "PP" is points), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
+    'stat (runs, balls, fours, sixes, wickets, catches, points; for player_stat; a line that says "player performance" or "PP" is points), side_word (over, under, yes, no or not, as written), line_text (ONLY the line number, exactly as written: "233.5", never "Over 233.5" or "20 Over Runs 218"), price_text (the price as written, or ""), '
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
     "The earlier posts list is context only. A post is a recap only when THIS POST itself has reaction words or a result mark. Never call this post a recap merely because an earlier post recapped the same bet: a bare pick line is an entry. "
@@ -79,7 +79,7 @@ PROMPT = (
     "'Exited @ 4.2' or 'Green @ 4.2' with a price closes the entry it replies to, or the entry quoted below it ('NZ Backed @ 4.3'): set closes to that entry, and when the post is a reply, to the entry it replies to. "
     "A franchise name (MI Emirates, Desert Vipers) is a team on its own: write it as the post does, never as a country that shares a word. "
     "A line starting IMG: is the text OCR read from the image attached to the post; it can hold unrelated screen text (a phone's status bar, other markets). Use only the part that matches what the post's own words say (the market, the stake); "
-    "the post's words decide the market and the stake, the IMG text can supply the line and the price. "
+    "the post's words decide the market and the stake, the IMG text can supply the line and the price. When the image itself is attached, read the slip or board in it as well as the IMG text; the same word and number checks apply. "
     'When today\'s matches are listed and the post is about a team (by any nickname or short form), put in "side" that team exactly as the list spells it; otherwise "".'
 )
 BREAKER_SECONDS = 600  # a reader that is refused (limit reached, outage) is not asked again for 10 minutes
@@ -159,10 +159,17 @@ def play_pick(play: dict, text: str) -> dict | None:
         return {**base, "kind": "fancy", "market": "match_winner", "team": subject, "side": "under" if action == "lay" else "over", "line": 0.5,
                 "odds": _price(play, text) or 1.85}
     word, line_text = str(play.get("side_word") or "").strip().lower(), str(play.get("line_text") or "").strip()
-    number_in_line = re.search(r"\d+(?:\.\d+)?", line_text) if line_text else None
-    if word not in OVER_WORDS | UNDER_WORDS or not _in_text(word, text) or not number_in_line or not _in_text(number_in_line.group(0), text):
+    numbers = list(re.finditer(r"\d+(?:\.\d+)?", line_text))
+    if word not in OVER_WORDS | UNDER_WORDS or not _in_text(word, text) or not numbers:
         return None
-    line_text = number_in_line.group(0)  # a model may write "Over 233.5": the number is the line
+    if len(numbers) == 1:
+        chosen = numbers[0].group(0)
+    else:  # "20 Over Runs 218": the number nearest the side word is the line, else the last copied number
+        found = re.search(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", line_text, re.I)
+        chosen = min(numbers, key=lambda m: min(abs(m.start() - found.end()), abs(found.start() - m.end()))).group(0) if found else numbers[-1].group(0)
+    if not _in_text(chosen, text):
+        return None
+    line_text = chosen
     line = tips_parse._half(word, float(line_text))
     price = _price(play, text)
     exchange = word in ("yes", "no", "not") and float(line_text) == int(float(line_text))
@@ -332,6 +339,12 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
         elif name == "deploy":
             body.update(reasoning_effort="none", response_format={"type": "json_object"})
             body["max_completion_tokens"] = 800
+            if photo and photo.get("inline_data"):
+                inline = photo["inline_data"]
+                body["messages"][1]["content"] = [
+                    {"type": "text", "text": prompt},
+                    {"type": "image_url", "image_url": {"url": f"data:{inline['mime_type']};base64,{inline['data']}"}},
+                ]
         else:
             body.update(store=False, chat_template_kwargs={"enable_thinking": False}, response_format={"type": "json_schema", "json_schema": SCHEMA})
     with _LOCK:  # one call per reader every GAP seconds
@@ -399,11 +412,11 @@ def clear(reading: dict | None, rules: str, text: str) -> bool:
 
 
 def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] | None = None, rules: str = "", img: str = "",
-         thread: str = "", hint: str = "") -> tuple[dict | None, dict | None]:
+         thread: str = "", hint: str = "", photo_data: dict | None = None) -> tuple[dict | None, dict | None]:
     """The first reader (Cloudflare) alone when its answer is clear; only when it is not (no answer, or it contradicts the rules or its own plays do not check out)
     the next reader is asked as well, and the two are then compared. A reader that gives nothing is skipped."""
     history, entries = _STATE["history"].setdefault(tipster_key, []), _STATE["entries"].setdefault(tipster_key, [])
-    photo = _photo(photo_url) if photo_url and not img else None  # the OCR text stands in for the image; the picture itself goes only to a reader that can see it, and only when OCR found nothing
+    photo = photo_data if photo_data is not None else (_photo(photo_url) if photo_url else None)  # every reader gets the OCR text; the picture goes to readers that can see images
     checked = f"{text}\n{img}" if img else text
     pool_of = list(readers())  # a copy: the eval hands out one shared list
     ask = lambda r: _ask(r, text, list(history), list(entries), photo, fixtures, img, thread, hint)  # noqa: E731
@@ -423,6 +436,19 @@ def read(text: str, tipster_key: str, photo_url: str = "", fixtures: list[dict] 
 _HINT_FIELDS = ("kind", "market", "team", "player_name", "stat", "side", "line", "odds", "action", "units", "inn")
 
 
+def inherit_scope(picks: list[dict], rows: list[dict]) -> list[dict]:
+    """A model play has no innings field: take the parser's inn when both read the same selection."""
+    parsed = [row["pick"] for row in rows or [] if (row.get("pick") or {}).get("kind") in ("prop", "fancy")]
+    out = []
+    for pick in picks:
+        if not pick.get("inn"):
+            match = next((q for q in parsed if q.get("inn") and bet_key(q) == bet_key(pick)), None)
+            if match:
+                pick = {**pick, "inn": match["inn"]}
+        out.append(pick)
+    return out
+
+
 def parser_hint(rows: list[dict], rules: str = "") -> str:
     """The rule parser's reading of the post, as a hint for the model (never a number the model may skip checking)."""
     picks = [{k: p[k] for k in _HINT_FIELDS if p.get(k) not in (None, "")}
@@ -431,7 +457,7 @@ def parser_hint(rows: list[dict], rules: str = "") -> str:
 
 
 def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "", fixtures: list[dict] | None = None,
-        context: Any = None, rebuild: Any = None, untracked: Any = None, thread: str = "") -> list[dict]:
+        context: Any = None, rebuild: Any = None, untracked: Any = None, thread: str = "", photo_data: dict | None = None) -> list[dict]:
     """The rows to send for one post: all of them when rules and both models agree (or the models are unavailable), none when held for review."""
     if not enabled():
         return rows
@@ -442,11 +468,13 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
         _STATE["entries"].setdefault(tipster_key, [])[:0] = open_entries
     rules = rules_intent(text, (rows[0].get("pick") if rows else None) or None)
     img = image_text(photo_url)
-    a, b = read(text, tipster_key, photo_url, fixtures, rules, img, thread=thread, hint=parser_hint(rows, rules))
+    a, b = read(text, tipster_key, photo_url, fixtures, rules, img, thread=thread, hint=parser_hint(rows, rules), photo_data=photo_data)
     checked = f"{text}\n{img}" if img else text  # a play may quote the post or its image
     state, why = verdict(rules, a, b, parent_id)
     intents = {m["intent"] for m in (a, b) if m}
     picks = agreed_plays(a, b, checked) if plays_enabled() and rebuild and intents == {"entry"} and not tips_parse.is_recap_post(text) else []  # a recap is never turned into a play
+    if picks:  # a model play has no innings field: carry the parser's inn when both read the same selection
+        picks = inherit_scope(picks, rows)
     if picks and rules != "entry":  # the rules saw no new tip: a play that only repeats an open line of this tipster's is that same bet, not a second one
         repeats = [p for p in picks if restates(p, _STATE["entries"].get(tipster_key, []))]
         if repeats:
@@ -567,7 +595,10 @@ def _evaluate() -> int:
         _STATE["history"], _STATE["entries"] = {}, {}
         for case in scenario["posts"]:
             _STATE["errors_by"] = {}
-            a, b = read(case["text"], scenario["name"], fixtures=scenario.get("fixtures"))
+            parsed = tips_parse.parse_tip_text(case["text"]) or {}
+            hint = parser_hint([{"pick": parsed}] if parsed.get("kind") in ("prop", "fancy") and parsed.get("intent") == "tip" else [],
+                               rules_intent(case["text"], parsed or None))
+            a, b = read(case["text"], scenario["name"], fixtures=scenario.get("fixtures"), hint=hint)
             rules = rules_intent(case["text"])
             state, why = verdict(rules, a, b, case.get("parent", ""))
             acted = state == "accept" and rules in ACTIONABLE
