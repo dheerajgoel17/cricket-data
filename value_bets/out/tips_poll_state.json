@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "entry": true,
-      "first_held_at": "2026-12-17T16:23:09.680566+00:00",
-      "id": "x:2133597803356344480",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-17T16:18:51Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2133597803356344480"
-      },
-      "last_try_at": "2026-12-17T16:32:20.312967+00:00",
-      "public": false,
-      "sealed": "hBoQ6mdI0xa0smD1guwFCDA4yJx1rt4Sfq1lDGPmKKakH/2f4SSNbv7t7fvmLJxZk3MBsMPnFZej9R+Yw7geD8BKR1uKQ2BScHmyIn6fxK2WsOtBZSoq59YxScAslvWSEQBpkGr4rvZqyj2XSWOxeS6I+mbDuijHkmPbxv+6oFJqVN0bN7JSyETJKlssENmJ2zXuLtPZAxnKIftPJBjPFoqKeoWrPTu/9Ir4vt666MYhRZdNV9Ee4jYnfICyXowtUCGqCQ2kov+n1MaTT9gl/M0iBFjzWNCApnBOjOavT/L7BRgARnGCqVPWRqEcxIpVdoaPuBBLffv0CE2kktNAKharjOUygaesoGpm+ZicczTTNFLxTHQurLg01hb9qxtrs/PG3r/tvkUEGiiyDve614QzMA==",
-      "tipster_key": "tc_edge",
-      "tries": 3,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "entry": false,
@@ -251,15 +232,15 @@
   },
   "tg": {
     "-1002046338074": 4314,
-    "-1004459104170": 692,
+    "-1004459104170": 693,
     "Rockingbets0105": 2833,
     "ValueBets_28": 4182,
-    "match_adda_plays": 240
+    "match_adda_plays": 243
   },
   "x": {
     "CricketRahul7": 2133527585858711935,
     "Cricket___07": 2133493911696068841,
-    "TradeCric": 2133597803356344480,
+    "TradeCric": 2133601226214519070,
     "iamenaam": 2133598118960934949,
     "kad75263": 2133472061947568450
   }
