@@ -171,6 +171,16 @@ test("dedupeTips: the X copy with hashtags and a link is the same post as the Te
   assert.equal(dedupeTips([tg, { ...x, line: 16.5 }]).length, 2);
 });
 
+test("dedupeTips: a short numeric pick matches its cross-channel continuation note", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "tc_edge", kind: "fancy", market: "match_total_runs", side: "under", line: 411.5,
+    action: "back", match_key: "South Africa Women vs India Women", status: "lost", odds: 2, units: 1 };
+  const x = { ...base, id: "x:1", source: "twitter", posted_at: "2026-12-14T10:00:00Z", text: "412 Not 🔻" };
+  const tg = { ...base, id: "tg:1", source: "telegram", posted_at: "2026-12-14T10:00:33Z", text: "412 Not 🔻 / One more line" };
+  assert.equal(dedupeTips([x, tg]).length, 1);
+  assert.equal(dedupeTips([x, { ...tg, text: "412 Not 🔻 add one more unit" }]).length, 2);
+});
+
 test("dedupeTips: a bookmaker footer is not part of the bet, and a graded copy beats a void or open one", async () => {
   const { dedupeTips } = await import("../packages/engine/tips.js");
   const base = { tipster_key: "t", kind: "fancy", market: "match_winner", team: "Australia", side: "over", line: 0.5, odds: 2.1 };
