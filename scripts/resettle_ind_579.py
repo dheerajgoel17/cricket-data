@@ -42,6 +42,9 @@ def main() -> int:
         return 1
     tip = rows[0]
     print("current", tip.get("status"), tip.get("team"), tip.get("match_key"), tip.get("result_value"))
+    if tip.get("status") in ("won", "lost") and tip.get("team") == "IND" and tip.get("match_key") == "New Zealand vs India":
+        print("already re-settled on the right Test")
+        return 0
     pick = parse_tip_text(tip.get("text") or "") or {}
     if (tip.get("status") != "lost" or tip.get("team") != "Indonesia" or tip.get("match_key") != "Indonesia vs China"
             or "IND 1st Inns Runs" not in (tip.get("text") or "") or "579 Yes" not in (tip.get("text") or "")
