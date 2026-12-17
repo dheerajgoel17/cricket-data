@@ -24,11 +24,6 @@
   "start_utc": "2026-12-18T04:30:00Z",
   "alerted_at": "2026-12-16T07:33:55.647143+00:00"
  },
- "female|Pakistan Women|West Indies Women|2026-12-17|batter_runs||Realeanna Grimmond under 21.5|21.5|under": {
-  "edge": 0.0574,
-  "start_utc": "2026-12-17T18:00:00Z",
-  "alerted_at": "2026-12-16T09:34:22.406128+00:00"
- },
  "female|Australia|Sri Lanka Women|2026-12-18|batter_milestone||Vishmi Gunaratne 50+ yes|49.5|over": {
   "edge": 0.2024,
   "start_utc": "2026-12-18T04:30:00Z",
