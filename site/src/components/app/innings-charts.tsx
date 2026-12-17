@@ -7,6 +7,7 @@ import { EASE } from "@/lib/motion";
 import { EmptyState } from "./empty-state";
 import { PillGroup } from "./pill-group";
 import { useData } from "@/lib/data";
+import { useMatchColumns } from "@/hooks/useMatchColumns";
 
 export type InnChart = {
   i: number;
@@ -110,12 +111,14 @@ export function InningsChartsPanel({ chart, className }: { chart: InnChart; clas
  */
 export function FixtureInningsCharts({ fx, className }: { fx: any; className?: string }) {
   const { store } = useData();
+  const ready = useMatchColumns(["ov", "fow", "fowb"]);
   const charts = useMemo(() => {
+    if (!ready) return [];
     const m = matchIndexForFixture(store, fx);
     return m < 0 ? [] : matchInningsCharts(store, m);
-  }, [store, fx]);
+  }, [store, fx, ready]);
   const [inn, setInn] = useState("0");
-  if (!store?.M) return null;
+  if (!store?.M || !ready) return null;
   if (!charts.length) {
     return (
       <div className={className}>

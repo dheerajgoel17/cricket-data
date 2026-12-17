@@ -9,6 +9,7 @@ import { heatGridRows } from "@site/lib/heat";
 import { HeatGrid } from "@/ui/heat-grid";
 import { Text } from "@/ui/text";
 import { cap, color, rhythm, space, t } from "@/ui/tokens";
+import { useMatchColumns } from "@/lib/use-match-columns";
 
 function emptyCaption(rows: { values: (number | null)[] }[]) {
   return rows.every((r) => r.values.every((v) => v == null))
@@ -26,8 +27,9 @@ function Head({ title, aside }: { title: string; aside?: string }) {
 }
 
 export function GroundPhaseHeat({ store, ms, fmt, fx }: { store: any; ms: number[]; fmt: string; fx?: any }) {
-  const model = useMemo(() => groundPhaseHeat(store, ms, fmt, fx), [store, ms, fmt, fx]);
-  if (!model) return null;
+  const ready = useMatchColumns(store, ["ov"]);
+  const model = useMemo(() => (ready ? groundPhaseHeat(store, ms, fmt, fx) : null), [store, ms, fmt, fx, ready]);
+  if (!ready || !model) return null;
   return (
     <View style={styles.block}>
       <Head title="Phase runs" aside="PP · middle · death" />
@@ -40,6 +42,7 @@ export function PlayerPhaseHeat({ store, playerIdx, fmt }: { store: any; playerI
   const q = useQuery({
     queryKey: ["player-phase", playerIdx, fmt],
     queryFn: async () => {
+      await store.loadPlayerFamilies(playerIdx, ["ph"]);
       const { bat } = await store.playerRows(playerIdx);
       return playerPhaseRows(bat as any[], { fmt, lastN: 8, teamName: (i: number) => store.teamName(i, true) } as any);
     },

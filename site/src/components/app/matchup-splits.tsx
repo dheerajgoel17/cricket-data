@@ -75,6 +75,7 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: {
   const q = useQuery({
     queryKey: ["player-matchups", playerIdx, fmt],
     queryFn: async () => {
+      await store.loadPlayerFamilies(playerIdx, ["mw", "bw"]);
       const { bat, bowl } = await store.playerRows(playerIdx);
       return {
         bat: batterMatchupRows(bat, { fmt }),

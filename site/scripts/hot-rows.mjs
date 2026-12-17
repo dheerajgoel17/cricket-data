@@ -28,6 +28,7 @@ export async function buildDoc({ dataDir, linesPath, now = Date.now(), fancyOut 
   ]);
   if (!fixtures.length) throw new Error("no fixtures in the built data");
   if (fancyOut) {
+    await store.loadColumns(["ov", "fow", "fowb"]); // the seed's compact matches keep the columns the fancy scorer reads
     const home = await read(join(dataDir, "lines.json"));
     const cards = {};
     for (const f of fixtures) {

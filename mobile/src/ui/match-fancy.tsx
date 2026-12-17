@@ -26,6 +26,7 @@ import { shareFixtureUrl } from "@site/lib/share";
 import { SITE_URL } from "@/lib/config";
 import { fxInfoOf } from "@/lib/fancy";
 import { useStore } from "@/lib/use-store";
+import { useMatchColumns } from "@/lib/use-match-columns";
 import { liveQuery } from "@/lib/queries";
 import { liveMatchFor } from "@/lib/rail";
 import { BookBadge } from "@/ui/book-badge";
@@ -60,7 +61,16 @@ const short = (n: number | null | undefined, d = 1) => (n == null ? "–" : Numb
  * Match Fancy: whole-match and team-total markets over the teams' last N matches (the site's `MatchFancy`). List mode shows bookmaker lines; tapping one opens
  * `/fixture/:id/fancy`. Detail mode is that page: chart, over/under and ladder. Filters use the Props pattern (scope chips + Filters sheet for window / ground).
  */
-export function MatchFancy({ fx, teams, fmt, doc, start, mode = "list" }: { fx: any; teams: [string, number][]; fmt: string; doc: any; start?: { fm?: string; sc?: string; mw?: string; mv?: string; ml?: string }; mode?: "list" | "detail" }) {
+type MatchFancyProps = { fx: any; teams: [string, number][]; fmt: string; doc: any; start?: { fm?: string; sc?: string; mw?: string; mv?: string; ml?: string }; mode?: "list" | "detail" };
+
+export function MatchFancy(props: MatchFancyProps) {
+  const stats = useStore();
+  const ready = useMatchColumns(stats.data?.store, ["ov", "fow"]);
+  if (!stats.matchesReady || !ready) return <Working label="Loading…" shape="rows" />;
+  return <MatchFancyBody {...props} />;
+}
+
+function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFancyProps) {
   const stats = useStore(), live = useQuery(liveQuery);
   const store: any = stats.data?.store;
   const matchesReady = stats.matchesReady;

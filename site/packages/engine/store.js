@@ -4,6 +4,9 @@ import { teamInningNo } from "./filters.js";
 import { norm } from "./util.js";
 import { unwrap } from "./wrap.js";
 
+/** Optional matches.json columns: each is its own file under data/, so only the views that read it fetch it. */
+export const MATCH_COLUMN_FILES = { ov: "matches-ov.json", fow: "matches-fow.json", fowb: "matches-fowb.json" };
+
 /**
  * @param {{ base?: string, fetchJson?: (p: string) => Promise<any>, urlFor?: (url: string) => string, wrapKey?: string, deferMatches?: boolean, lazyMatches?: boolean }} [opts]
  * `urlFor`: maps each file's URL before it is fetched (the site adds a content version, so the browser can keep the file for good).
@@ -56,7 +59,64 @@ export class Store {
     this.n = M?.id?.length || 0;
     this.ready = Promise.resolve(this);
     this.fixtures = null;
+    this._columns = new Map();
+    this._families = new Map();
     this._eventNorm = this.events.map(norm);
+  }
+
+  /**
+   * Load the optional matches.json columns `names` (`ov`, `fow`, `fowb`) from their own files and attach them to `M` under the same names.
+   * Called by the views that read a column (`useMatchColumns` / the mobile twin); a build that still carries it inline (an older data build) needs no request.
+   * The files keep the columnar shape of matches.json (`{ ov: [...] }`); a view that never asks never downloads them.
+   */
+  async loadColumns(...names) {
+    if (!this.M) await this.ready;
+    const pending = [];
+    for (const name of names.flat()) {
+      const file = MATCH_COLUMN_FILES[name];
+      if (!file || this.M[name]) continue;
+      let p = this._columns.get(name);
+      if (!p) {
+        p = this.get(file).then((doc) => {
+          if (doc && Array.isArray(doc[name])) this.M[name] = doc[name];
+        }).catch(() => {
+          // A build with no file for this column (an older/minimal data build) just leaves it absent: the views already show their no-data state.
+          // A failed read is not kept (the next ask tries again).
+          if (this._columns.get(name) === p) this._columns.delete(name);
+        });
+        this._columns.set(name, p);
+      }
+      pending.push(p);
+    }
+    await Promise.all(pending);
+  }
+
+  /** Optional player-shard families a view can load: `mw` batter vs pace/spin, `pt` partnerships, `ph` phase runs, `bw` bowler vs hand. */
+  static PLAYER_FAMILIES = ["mw", "pt", "ph", "bw"];
+
+  /** One family of one shard, from its own file (`p/NN-mw.json`); merged onto the shard so playerRows/pairRows read it as before. */
+  async _shardFamily(n, name) {
+    const d = await this.shard(n);
+    if (d[name]) return d;
+    const key = `${n}:${name}`;
+    let p = this._families.get(key);
+    if (!p) {
+      p = this.get(`p/${String(n).padStart(2, "0")}-${name}.json`).then((doc) => {
+        if (doc && doc[name]) d[name] = doc[name];
+      }).catch(() => {
+        // A build with no such family (an older/minimal data build) leaves it absent; the view's no-data path shows.
+        if (this._families.get(key) === p) this._families.delete(key);
+      });
+      this._families.set(key, p);
+    }
+    await p;
+    return d;
+  }
+
+  /** Load the optional player families (`mw`, `pt`, `ph`, `bw`) this view reads for one player. */
+  async loadPlayerFamilies(pidx, names = Store.PLAYER_FAMILIES) {
+    await Promise.all(names.map((name) => this._shardFamily(this.shardOf(pidx), name)));
+    return this;
   }
 
   teamName(i, short = false) {
@@ -272,7 +332,7 @@ export class Store {
   /** Partnerships between two players (any order), oldest first. */
   async pairRows(p1, p2) {
     const [a, b] = p1 < p2 ? [p1, p2] : [p2, p1];
-    const d = await this.shard(this.shardOf(a));
+    const d = await this._shardFamily(this.shardOf(a), "pt");
     const t = d.pt || {};
     const out = [];
     for (let k = 0; k < (t.a?.length || 0); k++) {

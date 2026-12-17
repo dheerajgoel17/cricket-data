@@ -7,6 +7,7 @@ import { matchIndexForFixture, winProbSeries } from "@cricket/engine/chase-state
 import { Text } from "@/ui/text";
 import { EmptyState } from "@/ui/empty-state";
 import { color, space, t } from "@/ui/tokens";
+import { useMatchColumns } from "@/lib/use-match-columns";
 
 /** Chase win-probability line (site WinProbPlot twin). */
 export function WinProbPlot({ series, label }: { series: { over: number; p: number }[]; label: string }) {
@@ -32,8 +33,9 @@ export function WinProbPlot({ series, label }: { series: { over: number; p: numb
 }
 
 export function FixtureWinProb({ store, fx }: { store: any; fx: any }) {
+  const ready = useMatchColumns(store, ["ov", "fow"]);
   const model = useMemo(() => {
-    if (!store?.M || !fx) return null;
+    if (!ready || !store?.M || !fx) return null;
     const m = matchIndexForFixture(store, fx);
     if (m < 0) return null;
     const M = store.M;
@@ -50,9 +52,9 @@ export function FixtureWinProb({ store, fx }: { store: any; fx: any }) {
     const teamIx = M.inn[m]?.[1]?.[0];
     const team = teamIx >= 0 ? store.teamName?.(teamIx, true) || "Chase" : "Chase";
     return { series, team };
-  }, [store, fx]);
+  }, [store, fx, ready]);
 
-  if (!store?.M) return null;
+  if (!store?.M || !ready) return null;
   if (!model) {
     return (
       <EmptyState

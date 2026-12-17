@@ -53,6 +53,14 @@ async function loadStore() {
   } catch { return null; }
 }
 
+/** The Fancy poster/card scores over-tape and fall-of-wicket markets, so it also needs the optional matches.json columns. */
+async function loadFancyStore() {
+  const store = await loadStore();
+  if (!store) return null;
+  try { await store.loadColumns(["ov", "fow"]); } catch { return null; }
+  return store;
+}
+
 let namesCache = null;
 /** The source's full names (names.json by player id); {} when it cannot be read in time. */
 async function loadNames() {
@@ -140,7 +148,7 @@ export default async function handler(req, res) {
   try {
     const q = req.query || {};
     if (q.poster && q.f && q.fm) { // the 4:5 Match Fancy poster: one market of one fixture (/fixture/<id>/fancy?fm=&sc=)
-      const data = loadData(), store = await loadStore();
+      const data = loadData(), store = await loadFancyStore();
       const ff = store && data.fixtures && data.lines ? fancyPosterFields(store, data.lines, data.fixtures, { id: String(q.f), fm: String(q.fm), sc: q.sc }) : null;
       if (!ff) { res.statusCode = 404; res.setHeader("Cache-Control", "no-store"); return res.end(); }
       const side = (n) => (ff.female && !/\bwomen\b|\(w\)/i.test(n) ? `${n} Women` : n);
@@ -155,7 +163,7 @@ export default async function handler(req, res) {
     }
     const qq = q.path != null ? cardQuery(q.path) : q;
     if (!q.poster && qq.f && qq.fm) { // the link-preview card of one Match Fancy market
-      const data = loadData(), store = await loadStore();
+      const data = loadData(), store = await loadFancyStore();
       const ff = store && data.fixtures && data.lines ? fancyPosterFields(store, data.lines, data.fixtures, { id: String(qq.f), fm: String(qq.fm), sc: qq.sc }) : null;
       if (!ff) return sendJpeg(res, await plainJpeg());
       const side = (n) => (ff.female && !/\bwomen\b|\(w\)/i.test(n) ? `${n} Women` : n);

@@ -8,6 +8,7 @@ import { venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { abbr, shortVenue } from "@site/lib/format";
 import { useStore } from "@/lib/use-store";
+import { useMatchColumns } from "@/lib/use-match-columns";
 import { ChoiceChip, ChoiceRow, Chips, ChipsEdge, FilterButton, filterBar } from "@/ui/chips";
 import { EmptyState } from "@/ui/empty-state";
 import { MarkRow, MarkSection, markStyles, type MarkData } from "@/ui/mark-rows";
@@ -37,16 +38,17 @@ export function OddEven({ fx }: { fx: any }) {
   const stats = useStore();
   const store: any = stats.data?.store;
   const ready = !!store && stats.matchesReady; // the store object is the same before and after matches.json joins: memos must key on this
+  const columnsReady = useMatchColumns(store, ["ov"]);
   const fmtIdx = FORMATS.indexOf(fx.fmt), cuts: number[] = parityOvers(fx.fmt);
   const [over, setOver] = useState(String(cuts[0] ?? 5));
   const [win, setWin] = useState(10), [draftWin, setDraftWin] = useState(10), [open, setOpen] = useState(false);
   const gender = fx.gender === "female" ? 1 : 0;
   const venue = useMemo(() => (ready ? ((venueIndices as any)(store, fx.venue) as number[]) : []), [ready, store, fx.venue]);
   const overs = cuts.includes(Number(over)) ? Number(over) : cuts[0];
-  const sides = useMemo(() => (ready ? [[fx.a, fx.a_ix, fx.b_ix], [fx.b, fx.b_ix, fx.a_ix]].map(([name, ix, opp]: any) => ({
+  const sides = useMemo(() => (ready && columnsReady ? [[fx.a, fx.a_ix, fx.b_ix], [fx.b, fx.b_ix, fx.a_ix]].map(([name, ix, opp]: any) => ({
     name, blocks: ix >= 0 ? (parityBlocks as any)(store, { fmt: fmtIdx, gender, team: ix, opp, venue, overs, lastN: win }) : null,
-  })) : []), [ready, store, fx.a, fx.b, fx.a_ix, fx.b_ix, fmtIdx, gender, venue, overs, win]) as { name: string; blocks: any }[];
-  if (!ready) return <Working label="Loading…" shape="rows" />;
+  })) : []), [ready, columnsReady, store, fx.a, fx.b, fx.a_ix, fx.b_ix, fmtIdx, gender, venue, overs, win]) as { name: string; blocks: any }[];
+  if (!ready || !columnsReady) return <Working label="Loading…" shape="rows" />;
   if (!cuts.length) return <EmptyState title="Not offered for this format" body="Odd / Even is read at 5-over steps in T20, T10 and ODI matches." />;
   const vsName = (i: number) => abbr(store.teamName(i, true));
   const ground = shortVenue(fx.venue);

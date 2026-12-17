@@ -16,6 +16,7 @@ import {
 import { fetchVenueWx, groundClock } from "@site/lib/venue-wx";
 import { groundMatchFilters } from "@/lib/ground-filters";
 import { useStore } from "@/lib/use-store";
+import { useMatchColumns } from "@/lib/use-match-columns";
 import { openFixture, openPlayer } from "@/lib/nav";
 import { fixturesQuery, linesQuery, liveQuery } from "@/lib/queries";
 import { fixtureState, liveMatchFor, type RailItem } from "@/lib/rail";
@@ -121,7 +122,9 @@ function GroundStats({ store, venueIndexes, fmt, gender, fx }: { store: any; ven
     venue: venueIndexes,
     gender: gender === "female" ? 1 : gender === "male" ? 0 : null,
   }) as number[], [store, venueIndexes, fmtName, gender]);
-  const s = useMemo(() => groundSummary(store, ms, fmtName), [store, ms, fmtName]);
+  const columnsReady = useMatchColumns(store, ["ov"]);
+  const s = useMemo(() => (columnsReady ? groundSummary(store, ms, fmtName) : null), [store, ms, fmtName, columnsReady]);
+  if (!columnsReady || !s) return null;
   const hi = s.highestFirst;
   const showPp = s.powerplayOvers != null;
   const primary: [string, string][] = [
