@@ -62,6 +62,7 @@ jobs:
             src/cricket_site/__init__.py
             src/cricket_site/sides.py
             scripts/inplay_extra.py
+            scripts/run_manifest.py
             data/fixtures/upcoming.csv
             site/packages/engine
             site/scripts/inplay-snapshot.mjs
