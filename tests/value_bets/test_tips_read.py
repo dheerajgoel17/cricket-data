@@ -362,6 +362,15 @@ def test_a_session_play_keeps_the_bat_first_condition_from_the_post():
     assert tips_read.play_pick(play, text.replace("Valid only if MI E Bats First", ""))["market"] == "overs_10"
 
 
+def test_a_team_total_play_keeps_the_bat_first_condition_and_the_parser_innings_scope():
+    text = "IND W 50 Over Runs\n\n282 Not 🔻\n\nValid only if IND W Bats First"
+    play = {"market": "team_total_runs", "subject": "IND W", "stat": "runs", "side_word": "Not", "line_text": "282",
+            "price_text": "", "action": "back", "number": "", "quote": ""}
+    pick = tips_read.play_pick(play, text)
+    assert (pick["market"], pick["side"], pick["line"]) == ("team_total_runs_bf", "under", 281.5)
+    assert tips_read.play_pick(play, text.replace("Valid only if IND W Bats First", ""))["market"] == "team_total_runs"
+
+
 def test_two_readers_must_find_the_same_plays_and_one_reader_stands_alone_when_the_other_is_resting():
     a = {"intent": "entry", "closes": None, "side": "", "plays": RAHUL_PLAYS, "note": ""}
     b = {**a, "plays": RAHUL_PLAYS[:1]}
