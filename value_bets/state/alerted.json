@@ -9,11 +9,6 @@
   "start_utc": "2026-12-17T22:00:00Z",
   "alerted_at": "2026-12-16T05:33:11.478253+00:00"
  },
- "male|Brisbane Heat|Hobart Hurricanes|2026-12-17|batter_runs||Nikhil Chaudhary under 20.5|20.5|under": {
-  "edge": 0.0622,
-  "start_utc": "2026-12-17T08:16:00Z",
-  "alerted_at": "2026-12-16T07:33:55.647143+00:00"
- },
  "female|Australia Women|Sri Lanka Women|2026-12-18|batter_milestone||Beth Mooney 50+ no|49.5|under": {
   "edge": 0.1472,
   "start_utc": "2026-12-18T04:30:00Z",
