@@ -1,0 +1,78 @@
+name: Nightly database backup
+
+# DAT-4: one encrypted database dump a day to the private Supabase Storage bucket
+# `db-backups` (never a workflow artifact: artifacts of a public repository are public).
+# It fails loudly, with the missing names, while the owner has not set the credentials.
+# See docs/OPERATIONS.md, "Nightly database backup".
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "backup = take and store one; verify = restore the newest into an EMPTY TARGET_DB_URL; dry-run = check configuration only"
+        type: choice
+        default: backup
+        options:
+          - backup
+          - verify
+          - dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-database-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MODE: ${{ inputs.mode || 'backup' }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      TARGET_DB_URL: ${{ secrets.TARGET_DB_URL }}
+      BACKUP_KEEP: ${{ vars.BACKUP_KEEP || '14' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check backup configuration
+        run: python3 scripts/backup_preflight.py --mode "$MODE"
+      - name: Check the private backup bucket
+        run: python3 scripts/backup_store.py check
+      - name: Install PostgreSQL 17 client
+        if: env.MODE != 'dry-run'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          . /etc/os-release
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Dry run
+        if: env.MODE == 'dry-run'
+        run: |
+          echo "Dry run: configuration and private bucket check passed; no backup was taken. Dispatch with mode=backup to take one."
+      - name: Take the encrypted backup and store it privately
+        if: env.MODE == 'backup'
+        shell: bash
+        run: |
+          scripts/backup_db.sh "$RUNNER_TEMP/db-backups"
+          file=$(ls -1 "$RUNNER_TEMP"/db-backups/db-*.dump.enc)
+          python3 scripts/backup_store.py upload "$file"
+          python3 scripts/backup_store.py prune --keep "$BACKUP_KEEP"
+      - name: Restore the newest backup into an empty database and verify its row counts
+        if: env.MODE == 'verify'
+        shell: bash
+        run: |
+          name=$(python3 scripts/backup_store.py latest)
+          mkdir -p "$RUNNER_TEMP/db-restore"
+          python3 scripts/backup_store.py download "$name" "$RUNNER_TEMP/db-restore/$name"
+          scripts/restore_backup.sh "$RUNNER_TEMP/db-restore/$name"
+      - name: Remove the local backup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/db-backups" "$RUNNER_TEMP/db-restore"

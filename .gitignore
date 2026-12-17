@@ -35,6 +35,9 @@ relay/.env.local
 # Runner-local tips poll cache (data zip, model breaker): never committed
 .tipscache/
 
+# Encrypted database backups if someone writes one here by mistake: never committed
+*.dump.enc
+
 # Encrypted tips evidence bundles downloaded from the Tips poll artifact (gh run download): private, never committed
 state/tips-evidence/
 node_modules

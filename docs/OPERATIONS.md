@@ -20,6 +20,7 @@ The existing production Site job refreshes the configured static cricket RSS URL
 | `SUPABASE_SERVICE_KEY` | GitHub secret | Supabase dashboard -> Project Settings -> API Keys (service role / secret) | `assets_sync` (write access); value-bets internal `edge_bets` ledger |
 | `SUPABASE_URL` | GitHub variable | repo Settings -> Variables | `assets_sync`; value-bets ledger; also passed as `VITE_SUPABASE_URL` on the site deploy |
 | `SUPABASE_ANON_KEY` | GitHub secret | Supabase dashboard -> API Keys (anon / public) | browser Auth + Saved (`VITE_SUPABASE_ANON_KEY` at build); also `api/state.js` / Workers as `SUPABASE_ANON_KEY` |
+| `SUPABASE_DB_URL`, `BACKUP_PASSPHRASE`, `TARGET_DB_URL` | GitHub secrets (not set yet; 2026-12-17) | database connection string (Supabase dashboard -> Connect -> Session pooler); encryption passphrase (`openssl rand -base64 48`); connection string of an EMPTY database for the restore drill | `Nightly database backup`, below; `scripts/backup_db.sh` already reads `SUPABASE_DB_URL` and `BACKUP_PASSPHRASE` |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | GitHub via `site.yml` | same values as above; Vite inlines them into the client bundle (anon key is public by design) | sign-in + server Saved |
 | `DATA_WRAP_KEY` | GitHub secret | `openssl rand -hex 32` | wrap small JSON at build and the other wrapped routes at runtime (`/api/live` and `/api/inplay` are plain, see below); `site.yml` passes it to the data build and the Cloudflare Worker. `value-bets.yml` uses it to unwrap `/api/live` when storing results. Do not paste it into the repo |
 | `VITE_GA_MEASUREMENT_ID` | GitHub secret | GA4 measurement id (`G-…`) | inlined at build time by `site.yml`. Empty or unset: no Google tag. Never commit the id |
@@ -558,10 +559,26 @@ SUPABASE_DB_URL='...' BACKUP_PASSPHRASE='...' scripts/backup_db.sh
 ```
 The file lands in `~/db-backups` (or the folder given), encrypted and readable only by you, and is decrypted and read through once before the script reports success. Keep the passphrase apart from the file, and keep a second copy of the file off the machine. It holds the `public`, `private`, `auth`, `storage` and `supabase_migrations` schemas: account data is in it, so do not upload it as a workflow artifact or share it. Images and logs in Storage are not in it, only their rows. Restore into an empty database first and check it (`TARGET_DB_URL`), then copy back what is needed:
 ```bash
-openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BACKUP_PASSPHRASE -in FILE | pg_restore --no-owner -d "$TARGET_DB_URL"
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BACKUP_PASSPHRASE -in FILE | pg_restore --no-owner --no-privileges --clean --if-exists --single-transaction --exit-on-error -d "$TARGET_DB_URL"
 ```
-One table only: add `--data-only --table=NAME` to `pg_restore`.
+`--clean --if-exists` is needed because a fresh database already has `public` while the dump carries its own `CREATE SCHEMA public`. One table only: add `--data-only --table=NAME` to `pg_restore`. For the row-count check use `scripts/restore_backup.sh FILE` (below).
+
+### Nightly encrypted backup
+
+`.github/workflows/nightly-backup.yml` takes one encrypted dump a night at 02:17 UTC and writes it to the private Supabase Storage bucket `db-backups` under `nightly/` (the bucket is created by `supabase/migrations/20261217_db_backup_bucket.sql`; it has no public read policy). The bytes exist only in `$RUNNER_TEMP` on the runner and are deleted at the end: the job never uses a workflow artifact (artifacts of a public repository are public) and never writes inside the checkout. `scripts/backup_db.sh` takes the dump and reads it back; its existing encryption (AES-256-CBC, PBKDF2, 600000 iterations) and passphrase handling do not change and the passphrase is never printed. The newest 14 nightly objects are kept (optional repository variable `BACKUP_KEEP`); older ones are pruned only after a successful upload. The passphrase is a GitHub secret, kept apart from the backups.
+
+**State on 2026-12-17.** The repository has the variable `SUPABASE_URL` and the secrets `SUPABASE_SERVICE_KEY` and `SUPABASE_ANON_KEY`, but `gh secret list` has no `SUPABASE_DB_URL`, `BACKUP_PASSPHRASE` or `TARGET_DB_URL`. The REST keys cannot stand in for a PostgreSQL connection: `pg_dump` needs `SUPABASE_DB_URL`. Until the owner sets them, the scheduled workflow fails at `scripts/backup_preflight.py` and its `::error::` line names every missing setting — it does not skip or claim success. **No nightly backup or restore drill has run yet.**
+
+Owner setup, in order:
+
+1. Generate the passphrase with `openssl rand -base64 48`, keep it in a password manager apart from the backups, and add it as GitHub secret `BACKUP_PASSPHRASE`.
+2. Add GitHub secret `SUPABASE_DB_URL`: Supabase dashboard -> Connect -> Session pooler connection string. The service key is not a database password.
+3. Take a manual backup with the command above first, then run `supabase/migrations/20261217_db_backup_bucket.sql` in the SQL editor. It adds the private `db-backups` bucket.
+4. Optionally set the repository variable `BACKUP_KEEP` (default 14). `SUPABASE_URL` (variable) and `SUPABASE_SERVICE_KEY` (secret) already exist and are reused for the private bucket.
+5. Run **Nightly database backup** by hand with `mode=dry-run` (checks the settings and the bucket, takes no backup), then `mode=backup`. Confirm two consecutive nightly runs are green and `Storage -> db-backups -> nightly/` holds the encrypted files. Nothing is downloaded into the checkout.
+6. **Restore drill** (needed to close DAT-4): make an **empty** database (never production), add its connection string as GitHub secret `TARGET_DB_URL`, and run the workflow with `mode=verify`. It downloads the newest backup, refuses a non-empty target, restores in one transaction, then requires every table in `public`, `private`, `auth`, `storage` and `supabase_migrations` to have exactly the row count read from the backup, and the core tables (`crex_players`, `crex_teams`, `match_state`, `inplay_lines`, `profiles`, `tips`) to be present. A local drill uses the same script: `TARGET_DB_URL=... BACKUP_PASSPHRASE=... scripts/restore_backup.sh FILE.dump.enc`. Record the date, the backup name and the tables/rows printed; **drill record: not yet run (2026-12-17)**.
+
+**Off-machine copy (handoff).** The private bucket is in the same Supabase project as the database, so it covers a bad migration or corrupted rows, not loss or compromise of the project. No other private object store is configured in the repository. Download the newest encrypted file from the bucket to an off-machine location (a password manager attachment or an encrypted disk) and keep the passphrase somewhere else; this is a manual handoff until the owner configures a private destination. Never put a dump in an Actions artifact, release, issue, commit or any other public place.
 
 ## Measuring resource use
 Before and after a change that is meant to save something: `scripts/measure_db.sql` (SQL editor: write-log volume by statement, update counts) and `scripts/measure_feeds.browser.js` (browser console on the site: bytes on the wire per polled route). Worker requests and CPU time are in the Cloudflare dashboard. Decide on a larger database plan or a server only from a measurement taken after the savings are live.
-
