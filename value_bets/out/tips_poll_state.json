@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "entry": true,
-      "first_held_at": "2026-12-17T15:53:56.076238+00:00",
-      "id": "x:2133590500376727658",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-17T15:49:50Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2133590500376727658"
-      },
-      "last_try_at": "2026-12-17T15:57:58.970212+00:00",
-      "public": false,
-      "sealed": "ikfZUmoouTclNLBol5PIw2WuglnMqGeE9/bxxCp1Tx4bNY2KTsJr1Q/qGXIYsPgpeQaNNNK4OWuoKzhAqmNmURvOdV0deJJ+LH0wzB/wvWNcSiPSlaPbgh3jbcOSc9KFpDBT7tzXI20dxat7tMwFCQlv/ys3zHQQP6PggsHSnJDv6RTMTlxot2tmNMVikHFE+QzHeCmiCwe6C3LnOQtPvEjTMiFLBkNWpUyqxNl4zyC21gQfjZDWLYtaLYk9QYaONpIOiB7qVaO4QMqZIrXRKy+BQSBZtjDzhMBD5k9WkXHc7m6wGe092bjYAF0RpVF5Uhoru1Z4LNmdbkaHAOyvqBNkvJ/Pm2iiAVyGTE/cYUvjepuWFPs8I1iy9mmTqNXzeRcBm99RC0r3D3W7i9it/OYEODt5kKWskGAbleQWfUlfM2rarnBXbtXWm3FlQlKLBqceIrelkGOf29ceHG4gJmcNjFrLOnjGa59rrujzud+RBRnYs80aTfNFEoILFUYevI5aiBRGsv17oHl8ZwduKHfloWmftKEHbEb/m+OU4cTlp4RTy90/rKOoOFqjed9OMJmdndp6mexOP30=",
-      "tipster_key": "tc_edge",
-      "tries": 2,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "entry": false,
@@ -251,7 +232,7 @@
   },
   "tg": {
     "-1002046338074": 4314,
-    "-1004459104170": 691,
+    "-1004459104170": 692,
     "Rockingbets0105": 2833,
     "ValueBets_28": 4182,
     "match_adda_plays": 240
