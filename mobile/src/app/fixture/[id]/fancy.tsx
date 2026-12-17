@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { liveForFixture } from "@cricket/engine/live.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useFixtureBooks } from "@/lib/archive";
+import { useLiveHot } from "@/lib/live-polling";
 import { useStore } from "@/lib/use-store";
 import { liveQuery } from "@/lib/queries";
 import { fixtureState, liveMatchFor, type RailItem } from "@/lib/rail";
@@ -32,6 +33,7 @@ export default function FancyMarketPage() {
   const { fx: f, doc, isLoading } = useFixtureBooks(id);
   const stats = useStore();
   const item: RailItem | null = f ? { fixture: f, state: fixtureState(f, liveForFixture(live.data, f)?.status, now), live: liveMatchFor(live.data, doc, f), noProps: false } : null;
+  useLiveHot(item?.live?.status === "live");
   const fmt = f && FORMATS.includes(f.fmt) ? f.fmt : "T20";
   const teams: [string, number][] = f ? [[f.a, f.a_ix], [f.b, f.b_ix]] : [];
   const known = teams.filter(([, i]) => i >= 0);

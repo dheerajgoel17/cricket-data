@@ -5,6 +5,7 @@ import { homeTeam, sanitizeRail } from "@site/lib/priority";
 import { fixturesQuery, linesQuery, railConfigQuery } from "@/lib/queries";
 import { mark, timed } from "@/lib/perf";
 import { buildRail, type RailItem } from "@/lib/rail";
+import { useLiveHot } from "@/lib/live-polling";
 import { useLive } from "@/lib/use-live";
 
 /** How long Home waits for the live feed before showing the rail without it. */
@@ -41,6 +42,7 @@ export function useRail(): { ready: boolean; settled: boolean; liveKnown: boolea
     () => (ready ? railFor(fx.data!, lines.data, live.data, home, rail) : []),
     [ready, fx.data, lines.data, live.data, home, rail],
   );
+  useLiveHot(items.some((item) => item.state === "live"));
   // Stats store is not prefetched here — Home paints from hot-rows seed; Player / Fancy / leftover scoring pull the store when needed.
   if (ready) mark("rail-ready", `items=${items.length}`);
   return {

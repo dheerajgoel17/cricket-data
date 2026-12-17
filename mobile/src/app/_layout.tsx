@@ -21,6 +21,7 @@ import { ErrorState } from "@/ui/empty-state";
 import { SignInSheet } from "@/ui/sign-in-sheet";
 import { ToastProvider } from "@/ui/toast";
 import { WebFrame } from "@/ui/web-frame";
+import { LiveHotPoller } from "@/lib/live-polling";
 import { color, font, space } from "@/ui/tokens";
 
 void SplashScreen.preventAutoHideAsync();
@@ -82,6 +83,7 @@ export default function RootLayout() {
         <AuthProvider>
           <ThemeProvider value={theme}>
             <ToastProvider>
+            <LiveHotPoller />
             <StatusBar style="light" />
             <Profiler id="stack" onRender={onRender}>
             <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.background }, animation: Platform.OS === "android" ? "ios_from_right" : "default" }}>

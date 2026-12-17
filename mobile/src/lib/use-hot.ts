@@ -14,6 +14,7 @@ import { FEED_GC_MS, fixturesQuery, hotRowsQuery } from "@/lib/queries";
 import { hotSnapKey, readHotSnap, writeHotSnap } from "@/lib/hot-cache";
 import { scoreHotRows, type Row } from "@/lib/hot";
 import { sideRate, withModelSide } from "@/lib/model-side";
+import { useLiveHot } from "@/lib/live-polling";
 import { useLinesLive } from "@/lib/use-lines-live";
 import { useLive } from "@/lib/use-live";
 
@@ -111,6 +112,12 @@ function livePhaseSig(doc: any): string {
 export function useHotView(scope?: HotScope, phase?: HomePhase, doc?: any, innings?: "first" | "second") {
   const hot = useHotRows(scope, doc, innings);
   const live = useLive({ defer: true });
+  // The same relevance rule as the site's HotProps: a fixture scope looks at that fixture; a day scope is hot when any match is live.
+  const hotLive = !scope ? false
+    : "teams" in scope
+      ? liveForFixture(live.data, { a: scope.teams[0], b: scope.teams[1], start: scope.start, fmt: scope.fmt })?.status === "live"
+      : (live.data?.matches || []).some((m: any) => m.status === "live");
+  useLiveHot(hotLive);
   const identity = useQuery({ ...storeQuery, enabled: false }).data?.identity;
   const phaseSig = useMemo(() => livePhaseSig(live.data), [live.data]);
   const matchOf = useMemo(() => {
