@@ -74,6 +74,7 @@ PROMPT = (
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
     "A plain pick is an entry even when it is short and has a promotion line, a website or a #TEAMvTEAM tag under it: 'NZ Backed @ 4.3', 'Draw Laid @ 2.32 #SAWvINDW' (back or lay of a team or the draw, no plays for a draw), "
+    "A team session line that adds 'Valid only if <team> Bats First' is still an entry, not chatter: copy the line as one play (for 'MIE 10 Over Runs 78 Not' use market session_runs, subject MIE, number 10, side_word Not, line_text 78). "
     "First over runs in both innings is match_total_first_over_runs: the sum of the first over of each regulation innings, not the match total and not an individual team. "
     "Total no-boundary overs counts overs with zero boundaries, not total boundary hits. For TradeCric, Total Boundaries Over Not 12 names boundary-free overs under 11.5. "
     "'MI Emirates Total Sixes Over 4.5 #ILT20', 'Holder player performance 30 yes', 'Total Match Wkt 13.5 YES at 2.16' (match_total_dismissals, no team). A recap or reaction (below) stays chatter. "
