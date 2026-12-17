@@ -12,6 +12,7 @@ import { LIVE_SCORE_TTL_MS } from "@cricket/engine/live.js";
 import { createFeed } from "@cricket/engine/feed.js";
 import { identityIndex, NO_IDENTITY } from "@cricket/engine/identity.js";
 import { wireFeed } from "@cricket/engine/wrap-node.js";
+import { etagMatches, liveEtag } from "@cricket/engine/live-etag.js";
 import { snapshot as inplaySnapshot } from "./inplay.js";
 
 // Where the pages live is configuration, not code: LIVE_SOURCE_BASE (no trailing slash) comes from the deployment's environment variables.
@@ -65,22 +66,34 @@ function identityLoader(readIdentity) {
   };
 }
 
-async function send(res, status, body) {
+async function send(req, res, status, body) {
+  if (status === 200) {
+    const etag = await liveEtag(body);
+    if (etag) {
+      res.setHeader("ETag", etag);
+      const inbound = req.headers?.["if-none-match"] ?? req.headers?.get?.("if-none-match");
+      if (etagMatches(inbound, etag)) {
+        res.status(304);
+        if (typeof res.end === "function") return res.end();
+        return res.json(null);
+      }
+    }
+  }
   return res.status(status).json(wireFeed("live", body));
 }
 
-export function liveHandler(readIdentity = () => readFile(join(process.cwd(), IDENTITY_FILE), "utf8").then(JSON.parse)) {
-  const feed = createFeed({ base, feedBase, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: inplaySnapshot, ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
+export function liveHandler(readIdentity = () => readFile(join(process.cwd(), IDENTITY_FILE), "utf8").then(JSON.parse), makeFeed = createFeed) {
+  const feed = makeFeed({ base, feedBase, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: inplaySnapshot, ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
   return async function handler(req, res) {
     res.setHeader("Cache-Control", `public, s-maxage=${LIVE_SCORE_TTL_MS / 1000}`);
     if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
     try {
-      return send(res, 200, await feed.snapshot());
+      return send(req, res, 200, await feed.snapshot());
     } catch (e) {
       res.setHeader("Cache-Control", "no-store");
-      if (feed.last()) return send(res, 200, { ...feed.last(), stale: true });
+      if (feed.last()) return send(req, res, 200, { ...feed.last(), stale: true });
       const msg = e.name === "TimeoutError" ? "timeout" : String(e.message || "unavailable").slice(0, 80);
-      return send(res, 502, { error: msg, asOf: new Date().toISOString(), source: "live", matches: [] });
+      return send(req, res, 502, { error: msg, asOf: new Date().toISOString(), source: "live", matches: [] });
     }
   };
 }
