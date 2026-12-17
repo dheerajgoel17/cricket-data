@@ -170,7 +170,8 @@ def test_one_person_one_id_in_scraped_data():
             ("Nimna Nimsara De Silva", "94cd2abd"), ("Amshi de Silva", "7d608e12"), ("Kartik Sharma", "163b7ef5"),
             ("Ollie Pope", "8f6630c1"), ("David Bedingham", "43bc2aa3"), ("Connor Esterhuizen", "1ec429d1"), ("Jason Smith", "93391536"), ("Graeme Smith", "91cd48e0"),
             ("Awais Ahmed", "f9f857dc"), ("Hardus Viljoen", "7a80e2a5"), ("Hardus Viljoen", "69c2f86b"), ("Richard Seletswane", "15531194"),
-            ("Muhammad Manack", "5ec126fa"), ("Imran Manack", "8803186e"), ("Semal Pillay", "29bcd46c")}
+            ("Muhammad Manack", "5ec126fa"), ("Imran Manack", "8803186e"), ("Semal Pillay", "29bcd46c"),
+            ("Mitchell Owen", "c80e2b02")}
     for f in (root / "provisional").glob("*.json"):
         for p in json.loads(f.read_text(encoding="utf-8")).get("players", []):
             assert (p["player"], p.get("player_id")) not in gone, (f.name, p["player"])
@@ -179,6 +180,10 @@ def test_one_person_one_id_in_scraped_data():
     assert by1580["Hanu Viljoen"] == "7a80e2a5" and by1580["Joshua Richards"] == "15531194"
     assert by1580["Romashan Pillay"] == "29bcd46c" and by1580["Semal Pillay"] == "e5dcfd22"
     assert by1580["Jade Smith"] == "23fd4859" and by1580["Muhammad Manack"] == "4ccfcffa"
+    for f in (root / "provisional").glob("*aus-a-vs-ind-a*2026*.json"):
+        for p in json.loads(f.read_text(encoding="utf-8")).get("players", []):
+            if p["player"] == "Mitchell Owen":
+                assert p["player_id"] == "f2c936d7"
     al = load_aliases(Store(root))
     for name, team, want in (("Anushka Sharma", "India A Women", "9b3b9987"), ("Amshi de Silva", "Abu Dhabi Knight Riders", "dbe38f35"),
                              ("Kartik Sharma", "Rajasthan", "7b679de5"), ("Rubin Hermann", "Titans", "9c821d2e"),
@@ -194,7 +199,7 @@ def test_one_person_one_id_in_scraped_data():
                              ("Sipho Potsane", "South Africa Emerging", "95ba785f"), ("Hanu Viljoen", "Dolphins", "7a80e2a5"),
                              ("Hardus Viljoen", "Emirates Eagles", "a316d663"), ("Joshua Richards", "Dolphins", "15531194"),
                              ("Richard Seletswane", "Lions", "52caf24a"), ("Imran Manack", "Rocks", "5ec126fa"),
-                             ("Muhammad Manack", "Warriors", "4ccfcffa"), ("Romashan Pillay", "Dolphins", "29bcd46c"),
+                             ("Muhammad Manack", "Warriors", "4ccfcffa"), ("Mitchell Owen", "Australia A", "f2c936d7"), ("Romashan Pillay", "Dolphins", "29bcd46c"),
                              ("Semal Pillay", "Dolphins", "e5dcfd22")):
         assert resolve(name, team, {}, al)[0] == want
     # the books' spellings that used to link to a namesake: Mohammad Shoriful Islam is Shoriful Islam (not Mahfijul Islam), A de Silva is Amshi de Silva
