@@ -1970,13 +1970,22 @@ test("scheduledLive: a Test or first-class game our schedule carries as Started 
   assert.equal(scheduledLive([], [row("FC", "Completed")], "", now).length, 0);
 });
 
-test("homeRailLive hides every live match the source's home strip omits", () => {
+test("homeRailLive hides a live match with no named break that the source's home strip omits", () => {
   assert.equal(homeRailLive({ status: "live", homeLive: true }), true);
   assert.equal(homeRailLive({ status: "live" }), true, "no flag on an older body: keep showing it");
   assert.equal(homeRailLive({ status: "live", homeLive: false, inplayPriced: true }), false, "a priced live match is hidden too: the rail leads with real-time updates, not prices");
   assert.equal(homeRailLive({ status: "live", homeLive: false }), false, "an unpriced life off the strip is hidden");
   assert.equal(homeRailLive({ status: "final", homeLive: true }), false);
   assert.equal(homeRailLive(null), false);
+});
+
+test("homeRailLive keeps a live match on the rail while the source strip omits it for a named session break", () => {
+  assert.equal(homeRailLive({ status: "live", homeLive: false, session: "Stumps" }), true, "a Test at stumps is still on");
+  assert.equal(homeRailLive({ status: "live", homeLive: false, session: "Lunch" }), true);
+  assert.equal(homeRailLive({ status: "live", homeLive: false, session: "Drinks" }), true);
+  assert.equal(homeRailLive({ status: "live", homeLive: false, session: "Rain delay" }), true);
+  assert.equal(homeRailLive({ status: "live", homeLive: false, session: "Score paused", scorePaused: true }), false, "our own paused badge is not a break in play");
+  assert.equal(homeRailLive({ status: "live", homeLive: false, session: "" }), false, "a life off the strip with no named break stays hidden");
 });
 
 test("the highest stand and the 1st-wicket fall read the scorecard's fow, not the innings rows (which carry none)", () => {
