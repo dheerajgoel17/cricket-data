@@ -8,6 +8,7 @@ export const JOBS = [
   { file: "balls-update.yml", cron: "47 */2 * * *" },
   { file: "tips-poll.yml", cron: "*/5 * * * *" }, // tipster poll + settle (every five minutes, so a new play is on the site within minutes)
   { file: "balls-live.yml", cron: "*/5 * * * *" }, // live ball log: same five-minute slot, one page read per priced match in play
+  { file: "alerts.yml", cron: "15,45 * * * *" }, // stuck-state alerts (docs/OPERATIONS.md "Alerts"): GitHub's own cron ran it 3 times in its first 22 hours
   { file: "inplay.yml", cron: "* * * * *" }, // the in-play snapshot: a one-minute run, so every minute is a slot (a run still going counts as "running" and the next minute starts it)
 ];
 
