@@ -57,8 +57,8 @@ export const statusLabelVariants = cva("label-cap inline-flex max-w-full min-w-0
 function PulseDot() {
   return (
     <span aria-hidden className="relative grid size-1.5 shrink-0 place-items-center">
-      <span className="absolute inline-flex size-full animate-ping rounded-full bg-miss/60 motion-reduce:animate-none" />
-      <span className="relative size-1.5 rounded-full bg-miss" />
+      <span className="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60 motion-reduce:animate-none" />
+      <span className="relative size-1.5 rounded-full bg-current" />
     </span>
   );
 }

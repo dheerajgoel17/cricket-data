@@ -31,3 +31,7 @@ A full-width pass over the web app at the phone, tablet and desktop breakpoints.
 ## Not covered
 
 Chromium device emulation only; no physical iOS/Android Safari run was available. Hover-only behaviour and real software-keyboard resize remain device checks.
+
+## Post-deploy live-state follow-up
+
+After merge, a live-data axe pass at 390/1280 found three states that the pre-match snapshot could not render: the selected Home match chip showed red/amber LIVE/session ink on the green action pill (1.52:1), the gold Australia scoreboard half's `text-white/75` "Yet to bat" label was 4.18:1, and the live-batter name links were 16.9px tall. Fixed by switching selected status ink to the action foreground, making the on-air dot follow current ink, raising scoreboard secondary ink to `/85`, and adding a 24px-tall link target. The existing route suite is green again after that targeted follow-up.

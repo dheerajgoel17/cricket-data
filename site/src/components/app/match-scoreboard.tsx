@@ -54,7 +54,7 @@ function SideBlock({ side, colour, mirror, live, pending, yet }: { side: BoardSi
       <span className={cn("relative grid min-w-0 gap-hair px-snug py-tight sm:px-inset", mirror ? "justify-items-start text-left" : "justify-items-end text-right")}>
         <span className="label-cap text-callout font-emphasis leading-4 text-white">
           {abbr(side.name)}
-          {side.score?.overs != null ? <span className="ml-tight text-footnote font-label normal-case text-white/70">{side.score.overs} ov</span> : null}
+          {side.score?.overs != null ? <span className="ml-tight text-footnote font-label normal-case text-white/85">{side.score.overs} ov</span> : null}
         </span>
         <span className={cn("relative flex h-7 items-center sm:h-10", mirror ? "justify-start" : "justify-end")}>
           {side.batting || side.bowling ? <span className={cn("absolute top-1/2 -translate-y-1/2", mirror ? "left-full ml-snug" : "right-full mr-snug")}><RoleMark side={side} /></span> : null}
@@ -63,10 +63,10 @@ function SideBlock({ side, colour, mirror, live, pending, yet }: { side: BoardSi
           ) : total ? (
             live ? <Tick quiet arrow={false} value={change} className={cn("px-0", fig)}>{total}</Tick> : <span className={fig}>{total}</span>
           ) : (
-            yet ? <span className="text-callout font-label text-white/75">Yet to bat</span> : <span className={cn(fig, "text-white/50")}>—</span>
+            yet ? <span className="text-callout font-label text-white/85">Yet to bat</span> : <span className={cn(fig, "text-white/85")}>—</span>
           )}
         </span>
-        <span className="h-4 text-footnote font-label leading-4 tabular-nums text-white/70">{rr ? `RR ${rr}` : ""}</span>
+        <span className="h-4 text-footnote font-label leading-4 tabular-nums text-white/85">{rr ? `RR ${rr}` : ""}</span>
       </span>
     </>
   );
