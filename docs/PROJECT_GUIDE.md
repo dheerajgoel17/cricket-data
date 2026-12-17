@@ -239,6 +239,9 @@ Add `--people people.csv --photos` (people.csv from `$BASE_DATA_URL/register/peo
 * `tests/site/synth.py` builds **synthetic Base matches with hand-known numbers**; `test_parse.py` checks the rules, `test_build.py` the outputs/provisional dedupe/fixture drift,
   `test_crex_assets.py` the name matcher, `test_assets_sync.py` the sync with a fake HTTP layer.
 * `site/tests/*.test.mjs` run the engine on the generated mini dataset (`site/tests/fixtures`): arithmetic, resolver typos, rule parser, plan sanitizing, API handler (mocked fetch), photo URL logic.
+* `tests/value_bets/test_properties_settlement_parser.py` adds deterministic Hypothesis properties for line verdicts,
+  the 80% void rule, archive settlement replay/reordering and tip-parser safety. Hypothesis is a `dev`-only
+  dependency; the tests are local-only and the archived-results differential reads the committed archive.
 * The Gemini/Grok calls are never made in tests. Live behaviour was checked manually.
 
 See [EDGE_CASES.md](EDGE_CASES.md) for the full table of settlement edge cases (void / DNP / N/A and why).
