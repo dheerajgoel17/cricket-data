@@ -565,7 +565,7 @@ def check_final_fixture_cards(fixtures: list[dict], schedule: list[dict] | None,
             unverified += 1
             continue
         ar = d.get("innings")
-        if not isinstance(ar, list) or len(ar) != 2:
+        if not isinstance(ar, list) or len(ar) != 2 or not d.get("winner"):
             incomplete += 1
             continue
         expected = {_side(i.get("team") or ""): (i.get("runs"), i.get("wickets")) for i in ar if isinstance(i, dict)}
