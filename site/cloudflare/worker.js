@@ -1,4 +1,5 @@
 import { LIVE_SCORE_TTL_MS } from "@cricket/engine/live.js";
+import { etagMatches } from "@cricket/engine/live-etag.js";
 import gate from "../api/gate.js";
 import adsAdmin from "../api/ads-admin.js";
 import geo from "../api/geo.js";
@@ -134,15 +135,31 @@ export class Snapshots {
 // When a Durable Object cannot answer (the free tier's daily allowance is spent, it is being replaced, the edge cannot reach it) the Worker runs the feed itself,
 // one prepared response per feed in this isolate with the same lifetime, instead of a Cloudflare 1101 for every reader of the scores.
 const local = { handlers: null, slots: new Map() };
-function runHere(path, request, env) {
+function runHere(path, request, env, key = path) {
   local.handlers ||= feedHandlers(env);
-  if (!local.slots.has(path)) local.slots.set(path, { cache: null, pending: null });
-  return sharedSnapshot(local.slots.get(path), local.handlers.get(path), path, request);
+  if (!local.slots.has(key)) local.slots.set(key, { cache: null, pending: null });
+  return sharedSnapshot(local.slots.get(key), local.handlers.get(path), path, request);
+}
+
+/** The short in-play view (`?v=2`) is a different response: its own edge cache entry and Durable Object, never the full view's. */
+function feedKey(path, request) {
+  return path === "/api/inplay" && new URL(request.url).searchParams.get("v") === "2" ? "/api/inplay?v=2" : path;
+}
+
+/** A matching If-None-Match is answered here, from the prepared full response: the prepared response stays cacheable and a 304 is never stored. */
+function conditional(request, response) {
+  const etag = response.headers.get("etag");
+  if (!etag || response.status !== 200 || !etagMatches(request.headers.get("if-none-match"), etag)) return null;
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  headers.delete("content-encoding");
+  return new Response(null, { status: 304, headers });
 }
 
 async function snapshot(path, request, env, ctx) {
   if (request.method !== "GET") return Response.json({ error: "GET only" }, { status: 405 });
-  const url = new URL(path, request.url);
+  const key = feedKey(path, request);
+  const url = new URL(key, request.url);
   const cache = globalThis.caches?.default;
   const cached = await cache?.match(url.href);
   if (cached) {
@@ -151,11 +168,17 @@ async function snapshot(path, request, env, ctx) {
     const headers = new Headers(cached.headers);
     headers.set("Cache-Control", `public, max-age=${Math.max(1, ttl.get(path) - (Number(headers.get("age")) || 0))}`);
     headers.delete("Last-Modified");
-    return new Response(cached.body, { status: cached.status, headers });
+    const out = new Response(cached.body, { status: cached.status, headers });
+    return conditional(request, out) || out;
   }
   let response;
-  try { response = await env.SNAPSHOTS.getByName(path).fetch(url.href); }
-  catch { response = await runHere(path, new Request(url.href), env); }
+  try { response = await env.SNAPSHOTS.getByName(key).fetch(url.href); }
+  catch { response = await runHere(path, new Request(url.href), env, key); }
+  const hit = conditional(request, response);
+  if (hit) {
+    hit.headers.set("Cache-Control", `public, max-age=${ttl.get(path)}`);
+    return hit;
+  }
   if (!response.ok || !cache || response.headers.get("Cache-Control") === "no-store") return response;
   const headers = new Headers(response.headers);
   headers.set("Cache-Control", `public, max-age=${ttl.get(path)}`);

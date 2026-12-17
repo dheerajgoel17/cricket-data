@@ -799,3 +799,48 @@ export function mergeMatches(...lists) {
   }
   return all;
 }
+
+/** A held line past the UI's retention age: tables drop it at `UI_HOLD_MS`, while the stored snapshot keeps it for `HOLD_MS` (grading / history). */
+export function agedHeldLine(l, nowMs = Date.now()) {
+  if (!l?.held) return false;
+  const t = Date.parse(l.heldAt || "");
+  return Number.isFinite(t) && nowMs - t >= UI_HOLD_MS;
+}
+
+/**
+ * The opt-in short view of an in-play snapshot (`/api/inplay?v=2`): the same body with held lines older than `UI_HOLD_MS` left out.
+ * The stored row is untouched; old clients keep reading the full view (no `v`). `nowMs` defaults to the snapshot's own `asOf` so a
+ * response does not change with the clock while it is cached.
+ */
+export function shortInplay(doc, nowMs = Date.parse(doc?.asOf || "") || Date.now()) {
+  if (!doc || !Array.isArray(doc.matches)) return doc;
+  let dropped = false;
+  const matches = doc.matches.map((m) => {
+    const lines = m?.lines || [];
+    const kept = lines.filter((l) => !agedHeldLine(l, nowMs));
+    if (kept.length === lines.length) return m;
+    dropped = true;
+    return { ...m, lines: kept };
+  });
+  return dropped ? { ...doc, matches } : doc;
+}
+
+/**
+ * The short view plus the aged held lines of the last full read (the new client's slow full poll). Matches the short feed still lists only:
+ * the full copy can be minutes old and must not bring back a match that has ended. The short view's lines always win; of the full copy only
+ * held lines are added, so an offered line that has since moved is never restored at its old price.
+ */
+export function withAgedHeld(shortDoc, fullDoc) {
+  if (!shortDoc?.matches?.length || !fullDoc?.matches?.length) return shortDoc;
+  let added = false;
+  const matches = shortDoc.matches.map((m) => {
+    const old = fullDoc.matches.find((x) => samePair(x, m, x.kickoff));
+    if (!old) return m;
+    const seen = new Set((m.lines || []).map(lineId));
+    const extra = (old.lines || []).filter((l) => l?.held && !seen.has(lineId(l)));
+    if (!extra.length) return m;
+    added = true;
+    return { ...m, lines: [...(m.lines || []), ...extra] };
+  });
+  return added ? { ...shortDoc, matches } : shortDoc;
+}

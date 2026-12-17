@@ -6,12 +6,14 @@
 // With LIVE_FEED_BASE set, a live match's record and scorecard rows are polled from there first and the pages are the fallback (feed.js).
 // Each match also carries `lines`: where every line the books priced for it stands (value, state, Cleared / Missed / Push, Not in XI), settled here with the identity table
 // so the browser does no matching of its own. While a match is on that is "so far"; a "final" state in a finished match is its result (the archive job stores those).
+// An ETag over the content (never `asOf` or the `reads` counters) lets If-None-Match get a bodyless 304; an error or stale fallback carries no ETag.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { LIVE_SCORE_TTL_MS } from "@cricket/engine/live.js";
 import { createFeed } from "@cricket/engine/feed.js";
 import { identityIndex, NO_IDENTITY } from "@cricket/engine/identity.js";
 import { wireFeed } from "@cricket/engine/wrap-node.js";
+import { etagMatches, liveEtag } from "@cricket/engine/live-etag.js";
 import { snapshot as inplaySnapshot } from "./inplay.js";
 
 // Where the pages live is configuration, not code: LIVE_SOURCE_BASE (no trailing slash) comes from the deployment's environment variables.
@@ -69,13 +71,27 @@ async function send(res, status, body) {
   return res.status(status).json(wireFeed("live", body));
 }
 
-export function liveHandler(readIdentity = () => readFile(join(process.cwd(), IDENTITY_FILE), "utf8").then(JSON.parse)) {
-  const feed = createFeed({ base, feedBase, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: inplaySnapshot, ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
+/** A matching If-None-Match ends the response with no body: the client keeps the snapshot it holds (the ETag was over content, never a clock). */
+function notModified(res) {
+  res.setHeader("Cache-Control", `public, s-maxage=${LIVE_SCORE_TTL_MS / 1000}`);
+  const out = res.status(304);
+  if (typeof out?.end === "function") out.end();
+  else if (typeof res.end === "function") res.end();
+  return out;
+}
+
+export function liveHandler(readIdentity = () => readFile(join(process.cwd(), IDENTITY_FILE), "utf8").then(JSON.parse), makeFeed = createFeed) {
+  const feed = makeFeed({ base, feedBase, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: inplaySnapshot, ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
   return async function handler(req, res) {
     res.setHeader("Cache-Control", `public, s-maxage=${LIVE_SCORE_TTL_MS / 1000}`);
     if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
     try {
-      return send(res, 200, await feed.snapshot());
+      const body = await feed.snapshot();
+      const etag = await liveEtag(body);
+      res.setHeader("ETag", etag);
+      const inm = (req.headers || {})["if-none-match"];
+      if (etagMatches(inm, etag)) return notModified(res);
+      return send(res, 200, body);
     } catch (e) {
       res.setHeader("Cache-Control", "no-store");
       if (feed.last()) return send(res, 200, { ...feed.last(), stale: true });
