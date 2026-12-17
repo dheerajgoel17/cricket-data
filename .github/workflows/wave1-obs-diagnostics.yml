@@ -1,5 +1,7 @@
 name: Wave1 Worker exception diagnostics (temporary)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  pull_request:
 permissions:
   contents: read
 jobs:
