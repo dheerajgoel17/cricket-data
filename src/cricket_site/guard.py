@@ -17,7 +17,7 @@ engine's own function would agree with a bug in it (the one place the engine is 
     g  warn  priced players that could not be linked to the live source
     h  warn  the published hot rows file (when there is one) is for this build of the data, is well formed and kept most of the priced lines it was asked to score
     i  warn  a recent completed fixture with independent archive evidence publishes the correct innings totals
-    j  warn  a finished priced archive (results within 7 days) has a match_id/url stamp or a published archivedFinal
+    j  hard  a finished priced archive (results within 7 days) has a match_id/url stamp or a published archivedFinal
     k  warn  nothing is shown live past the longest its format can last (``MAX_LEN_S``); never stops a build, the alerts workflow opens an issue for it (docs/OPERATIONS.md "Alerts")
 """
 from __future__ import annotations
@@ -597,7 +597,7 @@ def check_final_fixture_cards(fixtures: list[dict], schedule: list[dict] | None,
 
 def check_priced_archive_cards(fixtures: list[dict], archive_root: Path | None, now: float) -> Check:
     """Warn when a finished priced archive has no path back to a scorecard (stamp or published card)."""
-    c = Check("j", "Finished priced archives keep a score authority", WARN)
+    c = Check("j", "Finished priced archives keep a score authority", HARD)
     if archive_root is None or not archive_root.is_dir():
         c.skipped = "archive unavailable"
         return c
