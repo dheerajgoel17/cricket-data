@@ -14,6 +14,7 @@ import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { barState, windowRates } from "@cricket/engine/windows.js";
 import { fixturesQuery, linesQuery, liveQuery } from "@/lib/queries";
+import { useLiveHot } from "@/lib/live-polling";
 import { useLinesLive } from "@/lib/use-lines-live";
 import { playerLines } from "@cricket/engine/inplay-lines.js";
 import { useStore } from "@/lib/use-store";
@@ -75,6 +76,7 @@ export function usePlayerScreen(idx: number, q: PlayerQuery) {
   });
   const lastGame = res.data?.ok ? res.data.chart?.entries?.at(-1) : undefined;
   const next = useMemo(() => nextMatchOf({ store, doc, pid, idx, fmt, team, lastGame, fixtures: fixtures.data || [], live: live.data, prefer }), [store, doc, pid, idx, fmt, team, lastGame, fixtures.data, live.data, prefer]);
+  useLiveHot(next?.phase === "live");
   // kit, crest and hero label follow the match side; profile team only when there is no match
   const side = matchSide(next?.team, team);
   return { ok, indexed, matchesReady, loadingStore: stats.isLoading, storeError: stats.isError, refetchStore: () => void stats.refetch(), refetchPlan: () => void res.refetch(), store, idx, pid, name, short, team, side, fmts, fmtVal, fmt, stat, pricedStats, testBat, scope, book, bookDefault, plan, res, next, lines, live, identity: stats.data?.identity };

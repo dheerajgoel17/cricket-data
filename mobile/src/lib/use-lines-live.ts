@@ -24,6 +24,9 @@ export function liveMatchesKey(doc: any): string {
     .map((m: any) => m.id ?? (m.teams || []).map((t: any) => t.name).join(" v ")).sort().join("|");
 }
 
+/** The live document already computes this from the in-play snapshot on the server, so gating here cannot hide a newly listed market. */
+export const hasInplayPriced = (doc: any): boolean => (doc?.matches || []).some((m: any) => m.status === "live" && !!m.inplayPriced);
+
 /**
  * Book lines with in-play folds when the stats store is **already** loaded (Fancy / Player / Leagues).
  * Never starts `storeQuery` itself — that was freezing tab switches when Home/Props mounted this hook.
@@ -31,10 +34,7 @@ export function liveMatchesKey(doc: any): string {
  */
 export function useLinesLive() {
   const lines = useQuery(linesQuery), live = useLive({ defer: true }), fixtures = useQuery(fixturesQuery);
-  const on = useMemo(
-    () => !!(live.gateOpen && (live.data?.matches || []).some((m: any) => m.status === "live")),
-    [live.gateOpen, live.data],
-  );
+  const on = useMemo(() => !!(live.gateOpen && hasInplayPriced(live.data)), [live.gateOpen, live.data]);
   // Read-only: do not enable storeQuery here.
   const stats = useQuery({ ...storeQuery, enabled: false });
   const store = stats.data?.store, rz = stats.data?.rz;

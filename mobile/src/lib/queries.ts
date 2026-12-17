@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { AppState } from "react-native";
 import { focusManager, queryOptions } from "@tanstack/react-query";
-import { LIVE_SCORE_TTL_MS, LIVE_TTL_MS, liveScorePollMs, mergeBoardLive } from "@cricket/engine/live.js";
+import { LIVE_SCORE_TTL_MS, LIVE_TTL_MS, mergeBoardLive } from "@cricket/engine/live.js";
 import { API_TIMEOUT_MS, fetchWithin, forgetKept, getJson, peekJson } from "@/lib/net";
 import { withKeptFallback } from "@/lib/kept-fallback";
 import { loadInplay } from "@/lib/inplay";
@@ -21,7 +21,7 @@ export async function loadBoardScores(now = Date.now()): Promise<any | null> {
   return body;
 }
 
-// Feeds the Home rail reads. Same cadence as the site: the fixture and book files are fresh for 10 minutes, /api/live is polled every ~3 s during live play.
+// Feeds the Home rail reads. Same cadence as the site: the fixture and book files are fresh for 10 minutes and the base /api/live poll is every 15 s; a visible live screen adds the shared 3 s path (`live-polling.ts`).
 // Both start from the copy kept by the last launch when it is under 3 hours old (counted as stale, so the real one is asked for at once): the rail and the kept Hot rows paint while the request is out.
 export const KEPT_MS = 3 * 60 * 60e3;
 /** Keep shared feeds in memory after leaving a screen so back-navigation does not rebuild from empty (default react-query gc is ~5 min). */
@@ -65,6 +65,7 @@ export function liveAnswer(body: any, boardDoc: any, now = Date.now(), save: (me
   return merged;
 }
 export const resetLiveAnswer = () => { lastLive = null; };
+/** Polls /api/live every 15 s so a screen can always discover new live content. `useLiveHot` in a relevant live component adds a shared 3 s timer through `LiveHotPoller`. */
 export const liveQuery = queryOptions({
   queryKey: ["live-scores"],
   queryFn: async (): Promise<any | null> => {
@@ -77,7 +78,7 @@ export const liveQuery = queryOptions({
       return readLive()?.body ?? null;
     }
   },
-  refetchInterval: (query) => liveScorePollMs(query.state.data),
+  refetchInterval: LIVE_TTL_MS,
   staleTime: LIVE_SCORE_TTL_MS,
   gcTime: FEED_GC_MS,
   placeholderData: (p: any) => p,

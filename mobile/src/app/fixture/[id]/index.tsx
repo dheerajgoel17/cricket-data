@@ -24,6 +24,7 @@ import type { Row } from "@/lib/hot";
 import { dayLabel, localTime, seriesName } from "@/lib/format";
 import { fancyMarketPath, goBack, groundPath, push } from "@/lib/nav";
 import { linesQuery, liveQuery } from "@/lib/queries";
+import { useLiveHot } from "@/lib/live-polling";
 import { useFixtureBooks, useSavedInplay } from "@/lib/archive";
 import { fixtureState, fixtureStart, liveMatchFor, type RailItem } from "@/lib/rail";
 import { useHotView } from "@/lib/use-hot";
@@ -81,6 +82,7 @@ export default function FixturePage() {
   // the schedule's row and the live book file while the match is on or to come; a finished match the feed has let go is read from its permanent archive file
   const { fx: f, doc, archived, isLoading: fxLoading } = useFixtureBooks(id);
   const item: RailItem | null = f ? { fixture: f, state: fixtureState(f, liveForFixture(live.data, f)?.status, now), live: liveMatchFor(live.data, doc, f), noProps: false } : null;
+  useLiveHot(item?.live?.status === "live");
   const saved = useSavedInplay(f?.id ?? id);
   const final = item?.state === "final";
   const books = useMemo(() => (f ? fixtureBooks(doc, f) : { props: false, fancy: false }), [doc, f]);
