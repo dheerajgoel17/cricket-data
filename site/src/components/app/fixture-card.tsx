@@ -130,9 +130,9 @@ export function MatchChip({ f }: { f: any }) {
       <span className="grid min-w-0 text-left leading-tight">
         <span className="truncate text-caption font-label">{abbr(f.a)} v {abbr(f.b)}</span>
         {session
-          ? <StatusLabel tone="session" surface="plain">{session}</StatusLabel>
+          ? <StatusLabel tone="session" surface="plain" className="group-data-[state=on]:text-action-foreground!">{session}</StatusLabel>
           : live
-            ? <StatusLabel tone="live" surface="dot" />
+            ? <StatusLabel tone="live" surface="dot" className="group-data-[state=on]:text-action-foreground!" />
             : <span className="truncate text-caption opacity-70">{sub}</span>}
       </span>
     </span>

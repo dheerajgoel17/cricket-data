@@ -31,6 +31,8 @@ describe("StatusLabel: the one status-mark recipe", () => {
     expect(mark.className).toContain("text-miss");
     expect(mark.className).not.toMatch(/\bbg-|\bborder\b|rounded|\bpx-/);
     expect(container.querySelector(".animate-ping")).not.toBeNull();
+    // The ring follows the mark's ink: red on dark cards, and the selected pill's foreground ink on a green chip.
+    expect(container.querySelector(".animate-ping")?.className).toContain("bg-current");
   });
 
   it("truncates a long label instead of overflowing its slot", () => {
