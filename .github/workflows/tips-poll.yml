@@ -48,6 +48,10 @@ on:
         description: "Read-only private Telegram evidence bundle (encrypted artifact). Requires since."
         type: boolean
         default: false
+      recover_ids:
+        description: "Comma-separated unparseable tip ids: re-read them with the current reader and open the validated picks for settlement."
+        required: false
+        default: ""
   pull_request:
     paths:
       - "src/value_bets/tips_*.py"
@@ -164,7 +168,7 @@ jobs:
         continue-on-error: true
       - name: Poll and settle loop (about 55 minutes, Telegram every 30 s)
         id: loop
-        if: ${{ github.event_name != 'pull_request' && inputs.since == '' && !inputs.groq_probe && !inputs.dry_run && !inputs.explain && !inputs.telegram_only && inputs.tipster == '' && !inputs.ai_audit && inputs.explain_matches == '' && !inputs.evidence }}
+        if: ${{ github.event_name != 'pull_request' && inputs.since == '' && !inputs.groq_probe && !inputs.dry_run && !inputs.explain && !inputs.telegram_only && inputs.tipster == '' && !inputs.ai_audit && inputs.explain_matches == '' && !inputs.evidence && inputs.recover_ids == '' }}
         env:
           TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && '1' || '' }}
           DEPLOY_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.DEPLOY_API_KEY || '' }}
@@ -183,6 +187,13 @@ jobs:
         run: |
           python scripts/download_base_archive.py .tipscache/all_json.zip 2>/dev/null || true
           python -m value_bets.tips_settle --zip .tipscache/all_json.zip --explain $EXPLAIN
+      - name: Recover unparseable tips
+        if: ${{ github.event_name != 'pull_request' && inputs.recover_ids != '' && steps.day.outputs.date != '' }}
+        env:
+          RECOVER_IDS: ${{ inputs.recover_ids }}
+          TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && '1' || '' }}
+          DEPLOY_API_KEY: ${{ vars.TIPS_AI_READ == '1' && secrets.DEPLOY_API_KEY || '' }}
+        run: python scripts/recover_unparseable_tips.py
       - name: Settle tips
         if: ${{ github.event_name != 'pull_request' && steps.loop.outcome == 'skipped' && inputs.explain_matches == '' && steps.day.outputs.date != '' }}
         run: |
