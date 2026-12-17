@@ -37,7 +37,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: scraper-update
+  group: data-write
   cancel-in-progress: false
 
 jobs:

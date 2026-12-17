@@ -36,7 +36,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: scraper-update  # same group as the 30-minute scraper: never two writers to data/ at once
+  group: data-write  # same group as the 30-minute scraper: never two writers to data/ at once
   cancel-in-progress: false
 
 jobs:
