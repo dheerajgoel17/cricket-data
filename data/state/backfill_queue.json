@@ -1,5 +1,5 @@
 {
- "afghanistan_enumerated_at": "2026-12-16T23:50:26",
+ "afghanistan_enumerated_at": "2026-12-17T05:56:18",
  "already_in_cricsheet": [
   {
    "canonical_id": "1290881",
@@ -301,9 +301,8 @@
  "batch_size": 20,
  "deferred": {
   "2026-12-06-ACT-W-QF-W": "2026-12-16T22:47:35",
-  "2026-12-06-AUCK-CANT": "2026-12-16T14:43:29",
-  "2026-12-06-AUCK-CS": "2026-12-16T14:43:14",
-  "2026-12-06-AUCK-OTG": "2026-12-16T14:43:21",
+  "2026-12-06-AUWU19-BANWU19": "2026-12-17T05:58:03",
+  "2026-12-06-BANWU19-NIGWU19": "2026-12-17T05:58:11",
   "2026-12-06-BOL-NWD": "2026-12-16T23:14:45",
   "2026-12-06-BOL-TIT": "2026-12-16T23:15:00",
   "2026-12-06-BOL-WP": "2026-12-16T23:14:53",
@@ -316,6 +315,9 @@
   "2026-12-06-DOL-TIT": "2026-12-16T23:16:01",
   "2026-12-06-DOL-WAR": "2026-12-16T23:15:45",
   "2026-12-06-IAI-MF": "2026-12-16T23:51:07",
+  "2026-12-06-INDWU19-IRWU19": "2026-12-17T05:58:44",
+  "2026-12-06-India U19 Women-Nepal U19 Women": "2026-12-17T05:58:26",
+  "2026-12-06-India U19 Women-West Indies U19 Women": "2026-12-17T05:58:51",
   "2026-12-06-KNG-NWD": "2026-12-16T23:51:52",
   "2026-12-06-KNG-TIT": "2026-12-16T23:51:37",
   "2026-12-06-KNG-WP": "2026-12-16T23:51:45",
@@ -327,12 +329,10 @@
   "2026-12-06-New Zealand U19 Women-Pakistan U19 Women": "2026-12-16T23:53:34",
   "2026-12-06-OTG-WEL": "2026-12-16T22:46:56",
   "2026-12-06-PAKWU19-SMWU19": "2026-12-16T23:53:26",
-  "2026-12-06-Pakistan U19-West Indies U19": "2026-12-16T14:40:32",
-  "2026-12-06-TIT-WP": "2026-12-16T23:51:21",
-  "2026-12-14-AUCK-CANT": "2026-12-16T14:43:07",
-  "2026-12-14-AUCK-CS": "2026-12-16T14:42:51",
-  "2026-12-14-AUCK-OTG": "2026-12-16T14:42:59",
-  "2026-12-14-Pakistan U19-West Indies U19": "2026-12-16T14:40:26"
+  "2026-12-06-Pakistan U19 Women-South Africa U19 Women": "2026-12-17T05:56:59",
+  "2026-12-06-SCWU19-SLWU19": "2026-12-17T05:57:31",
+  "2026-12-06-SLWU19-USWU19": "2026-12-17T05:57:38",
+  "2026-12-06-TIT-WP": "2026-12-16T23:51:21"
  },
  "delay_between_requests": 5.0,
  "done": [
@@ -5597,6 +5597,18 @@
    "key": "2026-12-03-IAI-MUT",
    "match_id": "crex-iai-vs-mut-6th-match-oman-d20-league-2026-match-updates-158N",
    "saved_at": "2026-12-16T23:53:07"
+  },
+  {
+   "crex_url": "/cricket-live-score/eng-a-vs-wi-a-2nd-odi-england-a-tour-of-west-indies-2026-match-updates-150O",
+   "key": "2026-11-09-ENG-A-WI-A",
+   "match_id": "crex-eng-a-vs-wi-a-2nd-odi-england-a-tour-of-west-indies-2026-match-updates-150O",
+   "saved_at": "2026-12-17T05:57:50"
+  },
+  {
+   "crex_url": "/cricket-live-score/engwu19-vs-indwu19-5th-t20-england-women-u19-tour-of-india-2026-match-updates-122U",
+   "key": "2026-12-06-England U19 Women-India U19 Women",
+   "match_id": "crex-engwu19-vs-indwu19-5th-t20-england-women-u19-tour-of-india-2026-match-updates-122U",
+   "saved_at": "2026-12-17T05:59:02"
   }
  ],
  "failed": [],
@@ -21505,275 +21517,81 @@
    "checked_at": "2026-12-16T23:53:19",
    "key": "2026-12-06-INA-U19W-PAKWU19",
    "reason": "ina-u19w-vs-pakwu19-10th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EZ is no longer in the Source A sitemap"
+  },
+  {
+   "checked": [],
+   "checked_at": "2026-12-17T05:57:04",
+   "key": "2026-12-06-PAKWU19-THAI-U19W",
+   "reason": "pakwu19-vs-thai-u19w-1st-youth-t20-womens-u19-asia-cup-2026-match-updates-15EQ is no longer in the Source A sitemap"
+  },
+  {
+   "checked": [],
+   "checked_at": "2026-12-17T05:57:10",
+   "key": "2026-12-06-Bangladesh U19 Women-Sri Lanka U19 Women",
+   "reason": "banwu19-vs-slwu19-4th-youth-t20-womens-u19-asia-cup-2026-match-updates-15ET is no longer in the Source A sitemap"
+  },
+  {
+   "checked": [
+    "15EW"
+   ],
+   "checked_at": "2026-12-17T05:57:17",
+   "key": "2026-12-06-Sri Lanka U19 Women-United Arab Emirates U19 Women",
+   "reason": "date 2026-12-14 != 2026-12-06"
+  },
+  {
+   "checked": [
+    "15F1"
+   ],
+   "checked_at": "2026-12-17T05:57:23",
+   "key": "2026-12-06-Nepal U19 Women-Sri Lanka U19 Women",
+   "reason": "date 2026-12-16 != 2026-12-06; sitemap date 2026-12-14 != page date 2026-12-16"
+  },
+  {
+   "checked": [
+    "15F0"
+   ],
+   "checked_at": "2026-12-17T05:57:55",
+   "key": "2026-12-06-Bangladesh U19 Women-United Arab Emirates U19 Women",
+   "reason": "date 2026-12-16 != 2026-12-06; sitemap date 2026-12-14 != page date 2026-12-16"
+  },
+  {
+   "checked": [
+    "15EX"
+   ],
+   "checked_at": "2026-12-17T05:58:18",
+   "key": "2026-12-06-Bangladesh U19 Women-Nepal U19 Women",
+   "reason": "date 2026-12-14 != 2026-12-06"
+  },
+  {
+   "checked": [],
+   "checked_at": "2026-12-17T05:58:31",
+   "key": "2026-12-06-INDWU19-THAI-U19W",
+   "reason": "indwu19-vs-thai-u19w-9th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EY is no longer in the Source A sitemap"
+  },
+  {
+   "checked": [],
+   "checked_at": "2026-12-17T05:58:36",
+   "key": "2026-12-06-INA-U19W-INDWU19",
+   "reason": "ina-u19w-vs-indwu19-2nd-youth-t20-womens-u19-asia-cup-2026-match-updates-15ER is no longer in the Source A sitemap"
+  },
+  {
+   "checked": [
+    "14SF"
+   ],
+   "checked_at": "2026-12-17T05:59:10",
+   "key": "2026-12-06-DC-GG",
+   "reason": "date 2026-12-10 != 2026-12-06"
+  },
+  {
+   "checked": [
+    "14SJ"
+   ],
+   "checked_at": "2026-12-17T05:59:17",
+   "key": "2026-12-06-DV-GG",
+   "reason": "date 2026-12-13 != 2026-12-06; sitemap date 2026-12-14 != page date 2026-12-13"
   }
  ],
  "pending": [
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pakwu19-vs-sawu19-7th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XI",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19 Women",
-   "team_b": "South Africa U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pakwu19-vs-thai-u19w-1st-youth-t20-womens-u19-asia-cup-2026-match-updates-15EQ",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "PAKWU19",
-   "team_b": "THAI-U19W"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/banwu19-vs-slwu19-4th-youth-t20-womens-u19-asia-cup-2026-match-updates-15ET",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19 Women",
-   "team_b": "Sri Lanka U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/slwu19-vs-uaewu19-7th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EW",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Sri Lanka U19 Women",
-   "team_b": "United Arab Emirates U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nepwu19-vs-slwu19-12th-youth-t20-womens-u19-asia-cup-2026-match-updates-15F1",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Nepal U19 Women",
-   "team_b": "Sri Lanka U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/scwu19-vs-slwu19-2nd-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XD",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "SCWU19",
-   "team_b": "SLWU19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/slwu19-vs-uswu19-20th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XV",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "SLWU19",
-   "team_b": "USWU19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/eng-a-vs-wi-a-2nd-odi-england-a-tour-of-west-indies-2026-match-updates-150O",
-   "date": "2026-11-09",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "ODI",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ENG-A",
-   "team_b": "WI-A"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/banwu19-vs-uaewu19-11th-youth-t20-womens-u19-asia-cup-2026-match-updates-15F0",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19 Women",
-   "team_b": "United Arab Emirates U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auwu19-vs-banwu19-11th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XM",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUWU19",
-   "team_b": "BANWU19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/banwu19-vs-nigwu19-19th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XU",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BANWU19",
-   "team_b": "NIGWU19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/banwu19-vs-nepwu19-8th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EX",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19 Women",
-   "team_b": "Nepal U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/indwu19-vs-nepwu19-14th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XP",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19 Women",
-   "team_b": "Nepal U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/indwu19-vs-thai-u19w-9th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EY",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "INDWU19",
-   "team_b": "THAI-U19W"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ina-u19w-vs-indwu19-2nd-youth-t20-womens-u19-asia-cup-2026-match-updates-15ER",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "INA-U19W",
-   "team_b": "INDWU19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/indwu19-vs-irwu19-24th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XZ",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "INDWU19",
-   "team_b": "IRWU19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/indwu19-vs-wiwu19-8th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XJ",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19 Women",
-   "team_b": "West Indies U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dc-vs-gg-25th-t20-international-league-t20-2026-match-updates-14SF",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DC",
-   "team_b": "GG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/dv-vs-gg-29th-t20-international-league-t20-2026-match-updates-14SJ",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "DV",
-   "team_b": "GG"
-  },
   {
    "attempts": 0,
    "category": "cricsheet_missing",
@@ -28483,20 +28301,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/engwu19-vs-indwu19-5th-t20-england-women-u19-tour-of-india-2026-match-updates-122U",
-   "date": "2026-12-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19 Women",
-   "team_b": "India U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/moa-vs-nga-3rd-match-nzc-womens-tri-series-2026-match-updates-15FX",
    "date": "2026-12-06",
    "gender": "female",
@@ -28931,6 +28735,62 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/pak-u19-vs-wi-u19-37th-youth-odi-u19-world-cup-2010-match-updates-154Y",
+   "date": "2026-12-14",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "ODI",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Pakistan U19",
+   "team_b": "West Indies U19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/auck-vs-cs-10th-first-class-plunket-shield-2026-27-match-updates-13S2",
+   "date": "2026-12-14",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "MDM",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AUCK",
+   "team_b": "CS"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/auck-vs-otg-15th-first-class-plunket-shield-2026-27-match-updates-13S7",
+   "date": "2026-12-14",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "MDM",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AUCK",
+   "team_b": "OTG"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/auck-vs-cant-21st-first-class-plunket-shield-2026-27-match-updates-13SD",
+   "date": "2026-12-14",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "MDM",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AUCK",
+   "team_b": "CANT"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/auck-vs-wel-14th-match-the-ford-trophy-2025-26-match-updates-WA4",
    "date": "2025-11-12",
    "gender": "male",
@@ -29025,48 +28885,6 @@
    "rejected_ids": [],
    "team_a": "AUCK",
    "team_b": "CANT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-otg-21st-match-the-ford-trophy-2024-25-match-updates-RCW",
-   "date": "2025-02-10",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "OTG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-cs-17th-match-the-ford-trophy-2024-25-match-updates-RCS",
-   "date": "2025-02-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "CS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/auck-vs-nb-13th-match-super-smash-2024-25-match-updates-RF8",
-   "date": "2025-01-13",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AUCK",
-   "team_b": "NB"
   },
   {
    "attempts": 0,
@@ -29197,20 +29015,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/cs-vs-dw-9th-match-assam-premier-league-2026-match-updates-13A4",
-   "date": "2026-08-05",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "CS",
-   "team_b": "DW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/cant-vs-wel-11th-first-class-plunket-shield-2026-27-match-updates-13S3",
    "date": "2026-12-14",
    "gender": "male",
@@ -29319,20 +29123,6 @@
    "rejected_ids": [],
    "team_a": "CANT",
    "team_b": "WEL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/cant-vs-nb-20th-match-the-ford-trophy-2025-26-match-updates-WAA",
-   "date": "2026-02-07",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "CANT",
-   "team_b": "NB"
   },
   {
    "attempts": 0,
@@ -29493,20 +29283,6 @@
    "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/nb-vs-otg-22nd-match-super-smash-2025-26-match-updates-WBJ",
    "date": "2026-01-18",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "NB",
-   "team_b": "OTG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nb-vs-otg-10th-match-super-smash-2025-26-match-updates-WB7",
-   "date": "2026-01-04",
    "gender": "male",
    "last_attempt": null,
    "last_error": null,
@@ -29897,6 +29673,20 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mf-vs-mut-7th-match-oman-d50-league-2026-match-updates-13RJ",
+   "date": "2026-09-03",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MF",
+   "team_b": "MUT"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/mat-vs-ysg-27th-t20-oman-d20-league-2026-match-updates-1598",
    "date": "2026-12-14",
    "gender": "male",
@@ -29990,6 +29780,20 @@
    "names_from_page": true,
    "rejected_ids": [],
    "team_a": "ROS",
+   "team_b": "YSG"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mat-vs-ysg-8th-match-oman-d50-league-2026-match-updates-13RK",
+   "date": "2026-09-04",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MAT",
    "team_b": "YSG"
   },
   {
@@ -30443,6 +30247,20 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/tit-vs-wp-final-metro-t10-cup-2026-match-updates-11MQ",
+   "date": "2026-04-19",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "TIT",
+   "team_b": "WP"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/kng-vs-wp-29th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CR",
    "date": "2026-12-14",
    "gender": "male",
@@ -30499,6 +30317,48 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/kng-vs-nwd-2nd-match-csa-4-day-series-division-1-2026-27-match-updates-15D5",
+   "date": "2026-09-10",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "KNG",
+   "team_b": "NWD"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/kng-vs-rno-52nd-match-csa-pro-t20-cup-2026-match-updates-14JO",
+   "date": "2026-10-24",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "KNG",
+   "team_b": "RNO"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/kng-vs-sa-e-42nd-match-csa-pro-t20-cup-2026-match-updates-14JE",
+   "date": "2026-10-18",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "KNG",
+   "team_b": "SA-E"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/nwd-vs-war-35th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CX",
    "date": "2026-12-14",
    "gender": "male",
@@ -30527,15 +30387,29 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kng-vs-nwd-2nd-match-csa-4-day-series-division-1-2026-27-match-updates-15D5",
-   "date": "2026-09-10",
+   "crex_url": "/cricket-live-score/nch-vs-nwd-54th-match-csa-pro-t20-cup-2026-match-updates-14JR",
+   "date": "2026-10-25",
    "gender": "male",
    "last_attempt": null,
    "last_error": null,
-   "match_type": "",
+   "match_type": "T20",
    "names_from_page": true,
    "rejected_ids": [],
-   "team_a": "KNG",
+   "team_a": "NCH",
+   "team_b": "NWD"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/lmp-vs-nwd-46th-match-csa-pro-t20-cup-2026-match-updates-14JI",
+   "date": "2026-10-21",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "LMP",
    "team_b": "NWD"
   },
   {
@@ -30547,6 +30421,20 @@
    "last_attempt": null,
    "last_error": null,
    "match_type": "MDM",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "WAR",
+   "team_b": "WP"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/war-vs-wp-1st-match-csa-4-day-series-division-1-2026-27-match-updates-15D4",
+   "date": "2026-09-10",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
    "names_from_page": true,
    "rejected_ids": [],
    "team_a": "WAR",
@@ -30611,6 +30499,34 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/iai-vs-mat-11th-match-oman-d50-league-2026-match-updates-13RN",
+   "date": "2026-09-08",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "IAI",
+   "team_b": "MAT"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/iai-vs-mut-9th-match-oman-d50-league-2026-match-updates-13RL",
+   "date": "2026-09-05",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "IAI",
+   "team_b": "MUT"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/mat-vs-ros-29th-t20-oman-d20-league-2026-match-updates-159A",
    "date": "2026-12-14",
    "gender": "male",
@@ -30639,6 +30555,20 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mat-vs-ros-6th-match-oman-d50-league-2026-match-updates-13RI",
+   "date": "2026-09-02",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MAT",
+   "team_b": "ROS"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/mut-vs-ros-24th-t20-oman-d20-league-2026-match-updates-1595",
    "date": "2026-12-14",
    "gender": "male",
@@ -30655,6 +30585,20 @@
    "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/mut-vs-ros-11th-match-oman-d20-league-2026-match-updates-158S",
    "date": "2026-12-10",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MUT",
+   "team_b": "ROS"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mut-vs-ros-14th-match-oman-d50-league-2026-match-updates-13RQ",
+   "date": "2026-09-11",
    "gender": "male",
    "last_attempt": null,
    "last_error": null,
@@ -30719,6 +30663,62 @@
    "rejected_ids": [],
    "team_a": "PAKWU19",
    "team_b": "THAIWU19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/banwu19-vs-pakwu19-4th-match-womens-under-19-tri-series-in-pakistan-2026-match-updates-1463",
+   "date": "2026-10-06",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Bangladesh U19 Women",
+   "team_b": "Pakistan U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/pakwu19-vs-slwu19-2nd-match-womens-under-19-tri-series-in-pakistan-2026-match-updates-1461",
+   "date": "2026-10-03",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Pakistan U19 Women",
+   "team_b": "Sri Lanka U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/banwu19-vs-pakwu19-1st-match-womens-under-19-tri-series-in-pakistan-2026-match-updates-1460",
+   "date": "2026-10-02",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Bangladesh U19 Women",
+   "team_b": "Pakistan U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/pakwu19-vs-sawu19-5th-t20-south-africa-women-u19-tour-of-pakistan-2026-match-updates-12SZ",
+   "date": "2026-07-24",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "Pakistan U19 Women",
+   "team_b": "South Africa U19 Women"
   },
   {
    "attempts": 0,
@@ -31013,20 +31013,6 @@
    "rejected_ids": [],
    "team_a": "BANWU19",
    "team_b": "NIGWU19"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/banwu19-vs-pakwu19-4th-match-womens-under-19-tri-series-in-pakistan-2026-match-updates-1463",
-   "date": "2026-10-06",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19 Women",
-   "team_b": "Pakistan U19 Women"
   },
   {
    "attempts": 0,
@@ -32903,6 +32889,20 @@
    "rejected_ids": [],
    "team_a": "GRB",
    "team_b": "TUS"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mdv-vs-nep-a-10th-match-gelephu-mens-t20i-series-2026-match-updates-15FU",
+   "date": "2026-12-09",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MDV",
+   "team_b": "NEP-A"
   },
   {
    "attempts": 0,
@@ -35189,20 +35189,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nch-vs-nwd-54th-match-csa-pro-t20-cup-2026-match-updates-14JR",
-   "date": "2026-10-25",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "NCH",
-   "team_b": "NWD"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ms-vs-vg-4th-match-global-t20-canada-2026-match-updates-14ZQ",
    "date": "2026-10-25",
    "gender": "male",
@@ -35371,20 +35357,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kng-vs-rno-52nd-match-csa-pro-t20-cup-2026-match-updates-14JO",
-   "date": "2026-10-24",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "KNG",
-   "team_b": "RNO"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/mont-vs-mt-1st-match-pro50-championship-2026-match-updates-15DC",
    "date": "2026-10-23",
    "gender": "male",
@@ -35535,20 +35507,6 @@
    "rejected_ids": [],
    "team_a": "ABD",
    "team_b": "SHA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/lmp-vs-nwd-46th-match-csa-pro-t20-cup-2026-match-updates-14JI",
-   "date": "2026-10-21",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "LMP",
-   "team_b": "NWD"
   },
   {
    "attempts": 0,
@@ -35997,20 +35955,6 @@
    "rejected_ids": [],
    "team_a": "MP",
    "team_b": "PDC"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kng-vs-sa-e-42nd-match-csa-pro-t20-cup-2026-match-updates-14JE",
-   "date": "2026-10-18",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "KNG",
-   "team_b": "SA-E"
   },
   {
    "attempts": 0,
@@ -37527,20 +37471,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pakwu19-vs-slwu19-2nd-match-womens-under-19-tri-series-in-pakistan-2026-match-updates-1461",
-   "date": "2026-10-03",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19 Women",
-   "team_b": "Sri Lanka U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/dub-vs-sha-24th-match-emirates-d10-league-2026-match-updates-14MQ",
    "date": "2026-10-03",
    "gender": "male",
@@ -37747,20 +37677,6 @@
    "rejected_ids": [],
    "team_a": "MAS-W",
    "team_b": "SAM-W"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/banwu19-vs-pakwu19-1st-match-womens-under-19-tri-series-in-pakistan-2026-match-updates-1460",
-   "date": "2026-10-02",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Bangladesh U19 Women",
-   "team_b": "Pakistan U19 Women"
   },
   {
    "attempts": 0,
@@ -39683,20 +39599,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mut-vs-ros-14th-match-oman-d50-league-2026-match-updates-13RQ",
-   "date": "2026-09-11",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MUT",
-   "team_b": "ROS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/amr-vs-lud-24th-match-sher-e-punjab-t20-2026-match-updates-13ON",
    "date": "2026-09-11",
    "gender": "male",
@@ -39707,20 +39609,6 @@
    "rejected_ids": [],
    "team_a": "AMR",
    "team_b": "LUD"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/war-vs-wp-1st-match-csa-4-day-series-division-1-2026-27-match-updates-15D4",
-   "date": "2026-09-10",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "WAR",
-   "team_b": "WP"
   },
   {
    "attempts": 0,
@@ -39805,20 +39693,6 @@
    "rejected_ids": [],
    "team_a": "FAZ",
    "team_b": "LUD"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/iai-vs-mat-11th-match-oman-d50-league-2026-match-updates-13RN",
-   "date": "2026-09-08",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "IAI",
-   "team_b": "MAT"
   },
   {
    "attempts": 0,
@@ -40131,20 +40005,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/iai-vs-mut-9th-match-oman-d50-league-2026-match-updates-13RL",
-   "date": "2026-09-05",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "IAI",
-   "team_b": "MUT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/cg-vs-tt-final-kerala-cricket-league-t20-2026-match-updates-13GR",
    "date": "2026-09-05",
    "gender": "male",
@@ -40225,20 +40085,6 @@
    "rejected_ids": [],
    "team_a": "MT",
    "team_b": "VD"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mat-vs-ysg-8th-match-oman-d50-league-2026-match-updates-13RK",
-   "date": "2026-09-04",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MAT",
-   "team_b": "YSG"
   },
   {
    "attempts": 0,
@@ -40355,20 +40201,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mf-vs-mut-7th-match-oman-d50-league-2026-match-updates-13RJ",
-   "date": "2026-09-03",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MF",
-   "team_b": "MUT"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/mas-vs-nep-10th-match-asian-mens-premier-cup-2026-match-updates-13MU",
    "date": "2026-09-03",
    "gender": "male",
@@ -40477,20 +40309,6 @@
    "rejected_ids": [],
    "team_a": "DK",
    "team_b": "VD"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mat-vs-ros-6th-match-oman-d50-league-2026-match-updates-13RI",
-   "date": "2026-09-02",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MAT",
-   "team_b": "ROS"
   },
   {
    "attempts": 0,
@@ -43463,6 +43281,20 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/cs-vs-dw-9th-match-assam-premier-league-2026-match-updates-13A4",
+   "date": "2026-08-05",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "CS",
+   "team_b": "DW"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/cw-vs-fl-32nd-match-ecs-england-hornchurch-2026-match-updates-13DL",
    "date": "2026-08-05",
    "gender": "male",
@@ -44649,20 +44481,6 @@
    "rejected_ids": [],
    "team_a": "BB-W",
    "team_b": "MW-W"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/pakwu19-vs-sawu19-5th-t20-south-africa-women-u19-tour-of-pakistan-2026-match-updates-12SZ",
-   "date": "2026-07-24",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "Pakistan U19 Women",
-   "team_b": "South Africa U19 Women"
   },
   {
    "attempts": 0,
@@ -52857,20 +52675,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/tit-vs-wp-final-metro-t10-cup-2026-match-updates-11MQ",
-   "date": "2026-04-19",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "TIT",
-   "team_b": "WP"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/clb-vs-kdy-3rd-match-national-super-league-4-day-2026-match-updates-11M6",
    "date": "2026-04-19",
    "gender": "male",
@@ -56861,6 +56665,20 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/cant-vs-nb-20th-match-the-ford-trophy-2025-26-match-updates-WAA",
+   "date": "2026-02-07",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "CANT",
+   "team_b": "NB"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/emb-vs-sha-2nd-semi-final-emirates-d10-league-2026-match-updates-ZMX",
    "date": "2026-02-07",
    "gender": "male",
@@ -60707,6 +60525,20 @@
    "rejected_ids": [],
    "team_a": "India U19",
    "team_b": "South Africa U19"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/nb-vs-otg-10th-match-super-smash-2025-26-match-updates-WB7",
+   "date": "2026-01-04",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "NB",
+   "team_b": "OTG"
   },
   {
    "attempts": 0,
@@ -87171,6 +87003,20 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/auck-vs-otg-21st-match-the-ford-trophy-2024-25-match-updates-RCW",
+   "date": "2025-02-10",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AUCK",
+   "team_b": "OTG"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/bby-vs-cw-8th-t20-legend-90-league-2025-match-updates-SYX",
    "date": "2025-02-10",
    "gender": "male",
@@ -87489,6 +87335,20 @@
    "rejected_ids": [],
    "team_a": "AUT",
    "team_b": "HUN"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/auck-vs-cs-17th-match-the-ford-trophy-2024-25-match-updates-RCS",
+   "date": "2025-02-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AUCK",
+   "team_b": "CS"
   },
   {
    "attempts": 0,
@@ -89505,6 +89365,20 @@
    "rejected_ids": [],
    "team_a": "QF-W",
    "team_b": "TAS-W"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/auck-vs-nb-13th-match-super-smash-2024-25-match-updates-RF8",
+   "date": "2025-01-13",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AUCK",
+   "team_b": "NB"
   },
   {
    "attempts": 0,
@@ -159799,20 +159673,6 @@
    "rejected_ids": [],
    "team_a": "Singapore",
    "team_b": "UZB"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mdv-vs-nep-a-10th-match-gelephu-mens-t20i-series-2026-match-updates-15FU",
-   "date": "2026-12-09",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MDV",
-   "team_b": "NEP-A"
   }
  ]
 }
