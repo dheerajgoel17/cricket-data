@@ -54,11 +54,6 @@
   "start_utc": "2026-12-17T22:00:00Z",
   "alerted_at": "2026-12-16T13:34:07.372271+00:00"
  },
- "male|Dubai Capitals|MI Emirates|2026-12-17|batter_runs||Rehan Ahmed under 16.5|16.5|under": {
-  "edge": 0.0552,
-  "start_utc": "2026-12-17T14:30:00Z",
-  "alerted_at": "2026-12-16T15:34:43.167210+00:00"
- },
  "male|Namibia|Nepal|2026-12-18|batter_milestone||Aasif Sheikh 50+ yes|49.5|over": {
   "edge": 0.0982,
   "start_utc": "2026-12-18T03:15:00Z",
@@ -160,9 +155,9 @@
   "alerted_at": "2026-12-17T10:36:26.027641+00:00"
  },
  "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||JR Philippe 50+ no|49.5|under": {
-  "edge": 0.0803,
+  "edge": 0.1267,
   "start_utc": "2026-12-19T08:15:00Z",
-  "alerted_at": "2026-12-17T10:36:26.027641+00:00"
+  "alerted_at": "2026-12-17T14:34:22.175450+00:00"
  },
  "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||Josh Philippe 50+ no|49.5|under": {
   "edge": 0.0787,
@@ -170,8 +165,23 @@
   "alerted_at": "2026-12-17T10:36:26.027641+00:00"
  },
  "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||DA Warner 50+ no|49.5|under": {
-  "edge": 0.0688,
+  "edge": 0.1121,
   "start_utc": "2026-12-19T08:15:00Z",
-  "alerted_at": "2026-12-17T10:36:26.027641+00:00"
+  "alerted_at": "2026-12-17T14:34:22.175450+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||TL Seifert 50+ no|49.5|under": {
+  "edge": 0.0902,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-17T14:34:22.175450+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||O Davies 50+ no|49.5|under": {
+  "edge": 0.0673,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-17T14:34:22.175450+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-19|batter_milestone||Pratika Rawal 50+ no|49.5|under": {
+  "edge": 0.0743,
+  "start_utc": "2026-12-19T12:00:00Z",
+  "alerted_at": "2026-12-17T14:34:22.175450+00:00"
  }
 }
