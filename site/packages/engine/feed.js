@@ -61,12 +61,16 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const [booksDoc, homeHtml, schedule, ours, idn, inplay] = discovery.inputs;
       const homeRows = parseSchedule(homeHtml, base()), listRows = parseSchedule(schedule, base());
       const available = mergeSchedule(homeRows, listRows);
-      // a list page that plainly holds matches but gave us none has changed its format (15 Dec 2026, twice): said out loud and named in the body, not served as "nothing on"
-      const unread = [["home", homeHtml, homeRows], ["schedule", schedule, listRows]].filter(([, h, got]) => !got.length && pageListsMatches(h)).map(([name]) => name);
-      for (const name of unread) console.error(`::error::live feed: the source's ${name} page lists matches but none could be read (its format may have changed)`);
-      // The home page now embeds compact top matches rather than /fixture/getFixture rows.
-      // If the home request fails, keep the old all-live rail instead of hiding every match.
+      // The home page now embeds compact top matches under desktopTopMatchesRaw instead of /fixture/getFixture rows.
+      // That is a successful read even when parseSchedule finds no rows; only flag home when it visibly lists cards and neither shape gives us data.
       const top = pageState(homeHtml)?.desktopTopMatchesRaw;
+      const homeTop = top && !Array.isArray(top) && typeof top === "object" ? Object.keys(top).length : 0;
+      // a list page that plainly holds matches but gave us none has changed its format (15 Dec 2026, twice): said out loud and named in the body, not served as "nothing on"
+      const unread = [];
+      if (!homeRows.length && !homeTop && pageListsMatches(homeHtml)) unread.push("home");
+      if (!listRows.length && pageListsMatches(schedule)) unread.push("schedule");
+      for (const name of unread) console.error(`::error::live feed: the source's ${name} page lists matches but none could be read (its format may have changed)`);
+      // If the home request fails, keep the old all-live rail instead of hiding every match.
       // A home page that parses fixtures but names no live match is not evidence that nothing is live: the source's home
       // page has dropped its live strip before. An empty set would tag every life `homeLive:false` and blank the rail, so it
       // is treated like a home read that failed — no flag, and the rails keep showing lives until a later read names one.

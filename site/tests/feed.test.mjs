@@ -383,6 +383,18 @@ test("every match in play is published: priced first, then unpriced ones, and a 
   assert.ok(body.matches.every((m) => !("url" in m)));
 });
 
+test("the compact top-matches home shape counts as a successful read, not an unread list", async () => {
+  const feed = createFeed({
+    base: () => "https://src.test", getJson: async () => ({}), getText: async () => "",
+    loadIdentity: async () => NO_IDENTITY, now: () => Date.parse(START) + 3600e3,
+    getHtml: async (url) => url === "https://src.test/" ? pageHtml({ desktopTopMatchesRaw: { LIVE1: {} } })
+      : url.endsWith("/schedule") ? schedule : livePage,
+  });
+  const body = await feed.snapshot();
+  assert.equal("unread" in body, false);
+  assert.equal(body.matches.find((m) => m.id === "LIVE1")?.homeLive, true);
+});
+
 test("an unavailable home list does not hide every live match from the rail", async () => {
   const feed = createFeed({
     base: () => "https://src.test", getJson: async () => ({}), getText: async () => "",
