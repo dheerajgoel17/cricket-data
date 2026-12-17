@@ -6,6 +6,8 @@ import os
 from datetime import datetime, timezone
 from typing import Any
 
+from . import tipster_settings
+
 
 def session_ready() -> bool:
     return bool(
@@ -23,9 +25,9 @@ def _as_utc(dt: datetime | None) -> datetime | None:
     return dt.astimezone(timezone.utc)
 
 
-def _match_adda_binding() -> tuple[str, int] | None:
-    """Protected peer and last exported message ID; both are required for forward intake."""
-    peer, _, floor = os.environ.get("TIPS_MATCH_ADDA_BINDING", "").partition(":")
+def _forward_binding(env: str) -> tuple[str, int] | None:
+    """Protected peer and last exported message ID (``peer:floor`` in the tipster's ``forward_binding_env``); both are required for forward intake."""
+    peer, _, floor = os.environ.get(env, "").partition(":")
     if not peer.startswith("-100") or not peer[4:].isascii() or not peer[4:].isdigit():
         return None
     if not floor.isascii() or not floor.isdigit() or len(floor) > 10 or int(floor) <= 0:
@@ -109,8 +111,8 @@ async def _fetch_async(
             tipster_key = str(ch.get("tipster_key") or key)
             after = int(cursors.get(key) or 0)
             peer, floor = key, 0
-            if tipster_key == "match_adda_plays":
-                binding = _match_adda_binding()
+            if binding_env := tipster_settings.setting(tipster_key, "forward_binding_env"):
+                binding = _forward_binding(binding_env)
                 if not binding or since or until or audit or media:
                     if diagnostics is not None:
                         diagnostics[tipster_key] = "missing_configuration" if not binding else "forward_only"
@@ -148,9 +150,9 @@ async def _fetch_async(
                     break
                 from . import tips_ocr, tips_parse
 
-                # Match Adda publishes several sports. Require its cricket
+                # A channel with the cricket_marker setting publishes several sports. Require its cricket
                 # marker, or a direct reply to a cricket-marked post on this page.
-                cricket_only = tipster_key == "match_adda_plays"
+                cricket_only = bool(tipster_settings.setting(tipster_key, "cricket_marker"))
                 cricket_parents = {
                     int(getattr(msg, "id", 0) or 0) for msg in batch
                     if "🏏" in (getattr(msg, "message", None) or "") and "🎾" not in (getattr(msg, "message", None) or "")

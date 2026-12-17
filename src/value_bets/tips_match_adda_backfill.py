@@ -6,9 +6,10 @@ import os
 import re
 from datetime import datetime, timedelta
 
+from . import tipster_settings
 from .tips_poll import post_tips
 
-KEY = "match_adda_plays"
+(KEY,) = tipster_settings.keys_with("trade_legs")  # the one tipster whose reviewed entries carry trade legs (config/tipsters.json)
 MARKETS = {
     "match_winner", "team_total_runs", "team_total_fours", "team_total_sixes",
     "match_total_fours", "match_total_sixes", "match_total_boundaries",

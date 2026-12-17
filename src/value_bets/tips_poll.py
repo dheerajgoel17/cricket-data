@@ -28,6 +28,7 @@ from . import (
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "config" / "tipsters.json"
+_SHEET_READERS = {tips_edgegod.KEY: tips_edgegod}  # a tipster's "sheet" setting names its reader
 DEFAULT_STATE = ROOT / "value_bets" / "out" / "tips_poll_state.json"
 UA = "cricket-props-hub-tips-poll/0.1"
 
@@ -971,20 +972,21 @@ def collect(
     if not telegram_only:
         for t in tipsters:
             sheet_key = str(t.get("sheet") or "").strip()
-            if not sheet_key or sheet_key != "edgegod":
+            if sheet_key not in _SHEET_READERS:
                 continue
             seen = set() if since else set(sheet_keep.get(sheet_key) or [])
-            floor = since.date() if since else (None if seen else tips_edgegod.DEFAULT_FLOOR)
+            reader = _SHEET_READERS[sheet_key]
+            floor = since.date() if since else (None if seen else reader.DEFAULT_FLOOR)
             diag: dict[str, Any] = {}
             face = ""
             if avatars:
                 from . import tips_avatar
 
-                local = tips_edgegod.local_avatar_bytes(str(t.get("avatar_local") or "config/tipster_avatars/edgegod.jpg"))
+                local = reader.local_avatar_bytes(str(t.get("avatar_local") or f"config/tipster_avatars/{sheet_key}.jpg"))
                 if local:
                     face = tips_avatar.upload_tipster_avatar(t["tipster_key"], local[0], local[1])
                 face = face or str(t.get("avatar") or "")
-            rows, new_seen = tips_edgegod.fetch_tips(since=floor, seen=seen, diagnostics=diag)
+            rows, new_seen = reader.fetch_tips(since=floor, seen=seen, diagnostics=diag)
             if face:
                 for row in rows:
                     row["avatar"] = face

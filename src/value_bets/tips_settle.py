@@ -26,7 +26,7 @@ from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, parse_match
 from cricket_site.parse import qualifies as _qualifies_as_scheduled
 from cricket_site.sides import UNSCOPED_GEOGRAPHY, alike, same_pair
 
-from . import archive, ledger, tips_auction, tips_glossary
+from . import archive, ledger, tips_auction, tips_glossary, tipster_settings
 from .tips_parse import (
     announced_bundle,
     classify_tip_intent,
@@ -114,7 +114,7 @@ def tip_pnl_u(status: str, odds, *, action: str = "back", units: float = 1.0) ->
 def is_structured_tip(tip: dict[str, Any]) -> bool:
     """A reviewed private backfill has no public transcript, but its pick is still a tip."""
     return classify_tip_intent(tip.get("text") or "", tip) == "tip" or (
-        tip.get("tipster_key") == "match_adda_plays" and tip.get("source") == "telegram"
+        tipster_settings.setting(tip.get("tipster_key"), "private_transcript") and tip.get("source") == "telegram"
         and tip.get("text") == "" and tip.get("kind") in ("prop", "fancy")
         and tip.get("side") in ("over", "under") and tip.get("line") is not None
     )
@@ -1744,13 +1744,13 @@ _REREAD = ("kind", "side", "line", "team", "market", "inn")
 
 def boundary_free_repair(tip: dict, *, reopen_scored: bool = False) -> dict[str, Any] | None:
     """Repair exactly the confirmed TradeCric market mix-up, preserving the entry and exposure."""
-    if (tip.get("tipster_key"), tip.get("kind"), tip.get("market")) != ("tc_edge", "fancy", "match_total_overs") or tip.get("parent_id"):
+    if not tipster_settings.setting(tip.get("tipster_key"), "boundary_rewrite") or (tip.get("kind"), tip.get("market")) != ("fancy", "match_total_overs") or tip.get("parent_id"):
         return None
     status = tip.get("status")
     if status != "open" and not (reopen_scored and status in ("won", "lost") and tip.get("result_value") is not None):
         return None
     original = tip.get("text") or ""
-    canonical = tip_market_text(original, "tc_edge")
+    canonical = tip_market_text(original, tip["tipster_key"])
     if canonical == original:
         return None  # preserve entries without exact evidence in the original post
     pick = parse_tip_text(canonical)

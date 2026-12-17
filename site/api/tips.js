@@ -4,6 +4,7 @@ import { isUnpricedExit } from "@cricket/engine/tips-parse.js";
 import { classifyTipIntent, isRecapPost } from "@cricket/engine/tips-parse.js";
 import { dedupeTips, tipsterAggregates } from "@cricket/engine/tips.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
+import { tipsterSetting } from "@cricket/engine/tipster-settings.js";
 
 const UA = "cricket-props-hub-tips/0.1 (server)";
 const FETCH_MS = 8000;
@@ -31,7 +32,7 @@ function isoOrNull(v) {
 }
 
 function isTip(row) {
-  const reviewedPrivate = row?.tipster_key === "match_adda_plays" && row?.text === "";
+  const reviewedPrivate = Boolean(tipsterSetting(row?.tipster_key, "private_transcript")) && row?.text === "";
   if (row?.kind === "parlay") return row.status !== "unparseable";
   const season = /^ipl_auction_(20\d{2})_winning_bid$/.exec(String(row?.market || ""))?.[1];
   if (season) return row.kind === "fancy" && row.match_key === `IPL ${season} Player Auction` &&
@@ -124,7 +125,7 @@ export async function loadTips(query = {}, client = db()) {
   const withFace = (row) => {
     const { tipsters: join, ...rest } = row || {};
     // Private source attribution is public, but its original post and leg captions are not.
-    if (rest.tipster_key === "match_adda_plays") {
+    if (tipsterSetting(rest.tipster_key, "private_transcript")) {
       delete rest.text;
       delete rest.url;
       if (Array.isArray(rest.legs)) rest.legs = rest.legs.map(({ text, url, ...leg }) => leg);
