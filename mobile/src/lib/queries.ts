@@ -2,8 +2,9 @@
 import { AppState } from "react-native";
 import { focusManager, queryOptions } from "@tanstack/react-query";
 import { LIVE_SCORE_TTL_MS, LIVE_TTL_MS, liveScorePollMs, mergeBoardLive } from "@cricket/engine/live.js";
-import { API_TIMEOUT_MS, fetchWithin, getJson, peekJson } from "@/lib/net";
+import { API_TIMEOUT_MS, fetchWithin, forgetKept, getJson, peekJson } from "@/lib/net";
 import { withKeptFallback } from "@/lib/kept-fallback";
+import { loadInplay } from "@/lib/inplay";
 import { readLive, saveLive } from "@/lib/storage";
 
 const BOARD_SCORES_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/board_scores.json";
@@ -72,6 +73,7 @@ export const liveQuery = queryOptions({
       return liveAnswer(body, boardDoc);
     } catch {
       // Soft-fail: keep MMKV / last good body so a bad poll does not blank the rail.
+      forgetKept("/api/live"); // an error forces a full snapshot on the next poll
       return readLive()?.body ?? null;
     }
   },
@@ -87,7 +89,7 @@ export const liveQuery = queryOptions({
 /** In-play lines (a batter's innings runs, a side's innings total, the other live markets) from /api/inplay: null when the route is down or has nothing. Polled every ~15 s, but only while a match is on (see `useLinesLive`). */
 export const inplayQuery = queryOptions({
   queryKey: ["inplay-lines"],
-  queryFn: async (): Promise<any | null> => { try { return await getJson("/api/inplay"); } catch { return null; } },
+  queryFn: () => loadInplay(),
   refetchInterval: LIVE_TTL_MS, staleTime: LIVE_TTL_MS, gcTime: FEED_GC_MS, retry: false,
 });
 
@@ -141,7 +143,10 @@ export const railConfigQuery = queryOptions({
 
 /** react-query on a phone: polling follows whether the app is in front, not a browser tab's focus. */
 export function watchAppState(): () => void {
-  const sub = AppState.addEventListener("change", (s) => focusManager.setFocused(s === "active"));
+  const sub = AppState.addEventListener("change", (s) => {
+    if (s === "active") forgetKept("/api/live"); // coming back is a reconnect: no conditional ask from the old session
+    focusManager.setFocused(s === "active");
+  });
   return () => sub.remove();
 }
 

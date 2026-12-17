@@ -2,6 +2,7 @@
 // Bookmaker lines and value bets: the live file from GitHub (hourly), else the copy bundled with the site build.
 import { isFixtureId, withMoves } from "@cricket/engine/lines.js";
 import { mergeBoardLive } from "@cricket/engine/live.js";
+import { withAgedHeld } from "@cricket/engine/inplay-lines.js";
 import { saveLive } from "@/lib/live-cache";
 import { dataUrl } from "@/lib/data-url";
 import { readJson } from "@/lib/wrap-key";
@@ -143,12 +144,39 @@ export async function loadLive(): Promise<any | null> {
   } catch { forgetLiveValidator(); return null; }
 }
 
-/** In-play lines (player innings runs, a side's innings total) from /api/inplay, or null when the route is down or has nothing: asked only while a match is on. */
-export async function loadInplay(): Promise<any | null> {
-  try {
-    const r = await fetch("/api/inplay", { credentials: "same-origin", cache: "no-store", headers: { accept: "application/json" } });
-    return r.ok ? await readJson(r) : null;
-  } catch { return null; }
+/** How often the new client reads the full in-play view to bring back the aged held rows the short view leaves out. */
+const INPLAY_FULL_MS = 5 * 60e3;
+/** Stop using the last full read when it is this old (its held lines have had time to leave the 20 h snapshot). */
+const INPLAY_FULL_MAX_MS = 15 * 60e3;
+let inplayFull: { t: number; doc: any } | null = null;
+let inplayInflight: Promise<any | null> | null = null;
+
+/** Clear the slow full snapshot (tests, or a fresh session). */
+export function resetInplayFull(): void { inplayFull = null; inplayInflight = null; }
+
+async function inplayDoc(url: string): Promise<any | null> {
+  const r = await fetch(url, { credentials: "same-origin", cache: "no-store", headers: { accept: "application/json" } });
+  return r.ok ? await readJson(r) : null;
+}
+
+/**
+ * In-play lines (player innings runs, a side's innings total, the other live markets) from /api/inplay, or null when the route is down or has nothing.
+ * The poll is the short view (`?v=2`: no aged held lines); a full read every few minutes brings those rows back, so the tables keep showing what they did.
+ * Asked only while a match is on.
+ */
+export async function loadInplay(now = Date.now()): Promise<any | null> {
+  if (inplayInflight) return inplayInflight;
+  inplayInflight = (async () => {
+    const due = !inplayFull || now - inplayFull.t >= INPLAY_FULL_MS;
+    const [shortDoc, fullDoc] = await Promise.all([
+      inplayDoc("/api/inplay?v=2").catch(() => null),
+      due ? inplayDoc("/api/inplay").catch(() => null) : Promise.resolve(null),
+    ]);
+    if (fullDoc && Array.isArray(fullDoc.matches)) inplayFull = { t: now, doc: fullDoc };
+    const base = shortDoc || fullDoc || null;
+    return base && inplayFull && now - inplayFull.t <= INPLAY_FULL_MAX_MS ? withAgedHeld(base, inplayFull.doc) : base;
+  })().finally(() => { inplayInflight = null; });
+  return inplayInflight;
 }
 
 /** One match's logged source prices as chart series ({ asOf, fav, match[], session[], lambi[] }) from /api/market, or null when the route is down. The sides are the live source's own names. */

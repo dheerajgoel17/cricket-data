@@ -135,10 +135,15 @@ export class Snapshots {
 // When a Durable Object cannot answer (the free tier's daily allowance is spent, it is being replaced, the edge cannot reach it) the Worker runs the feed itself,
 // one prepared response per feed in this isolate with the same lifetime, instead of a Cloudflare 1101 for every reader of the scores.
 const local = { handlers: null, slots: new Map() };
-function runHere(path, request, env) {
+function runHere(path, request, env, key = path) {
   local.handlers ||= feedHandlers(env);
-  if (!local.slots.has(path)) local.slots.set(path, { cache: null, pending: null });
-  return sharedSnapshot(local.slots.get(path), local.handlers.get(path), path, request);
+  if (!local.slots.has(key)) local.slots.set(key, { cache: null, pending: null });
+  return sharedSnapshot(local.slots.get(key), local.handlers.get(path), path, request);
+}
+
+/** The short in-play view (`?v=2`) is a different response: its own edge-cache entry and local slot, never the full view's. */
+function feedKey(path, request) {
+  return path === "/api/inplay" && new URL(request.url).searchParams.get("v") === "2" ? "/api/inplay?v=2" : path;
 }
 
 /** The per-client 304 for /api/live, after the shared 200 response has been taken from the edge or the snapshot slot. */
@@ -155,7 +160,8 @@ function liveNotModified(path, request, headers) {
 
 async function snapshot(path, request, env, ctx) {
   if (request.method !== "GET") return Response.json({ error: "GET only" }, { status: 405 });
-  const url = new URL(path, request.url);
+  const key = feedKey(path, request);
+  const url = new URL(key, request.url);
   const cache = globalThis.caches?.default;
   const cached = await cache?.match(url.href);
   if (cached) {
@@ -169,8 +175,8 @@ async function snapshot(path, request, env, ctx) {
     return new Response(cached.body, { status: cached.status, headers });
   }
   let response;
-  try { response = await env.SNAPSHOTS.getByName(path).fetch(url.href); }
-  catch { response = await runHere(path, new Request(url.href), env); }
+  try { response = await env.SNAPSHOTS.getByName(key).fetch(url.href); }
+  catch { response = await runHere(path, new Request(url.href), env, key); }
   if (!response.ok || !cache || response.headers.get("Cache-Control") === "no-store") {
     return response.ok ? (liveNotModified(path, request, response.headers) || response) : response;
   }
