@@ -159,7 +159,7 @@ def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypat
     monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
     tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "seeded": set()})
     seen = {}
-    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="", img="": seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
+    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="", img="", thread="": seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
     loads = []
 
     def context(key):
@@ -367,7 +367,7 @@ def test_the_image_goes_to_the_models_as_ocr_text_not_as_a_picture(monkeypatch):
     tips_read._STATE.update({"history": {}, "entries": {}})
     seen = {}
     monkeypatch.setattr(tips_read, "_photo", lambda url: {"inline_data": {}})
-    monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="": seen.update(photo=photo, img=img) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
+    monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="", thread="": seen.update(photo=photo, img=img) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
     tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "12:41 5G Over 243.5 1.90")
     assert seen == {"photo": None, "img": "12:41 5G Over 243.5 1.90"}  # text stands in for the picture
     tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "")
@@ -388,6 +388,39 @@ def test_ocr_text_is_cut_and_cached(monkeypatch):
 
 def test_the_prompt_explains_the_image_text():
     assert "IMG:" in tips_read.PROMPT
+
+
+def test_the_reader_prompt_carries_the_reply_or_quote_context(monkeypatch, tmp_path):
+    import io
+    seen = {}
+
+    class Ctx(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def answer(req):
+        seen["body"] = json.loads(req.data or b"{}")
+        return Ctx(json.dumps({"choices": [{"message": {"content": json.dumps({"intent": "chatter", "closes": None, "side": "", "plays": [], "note": ""})}}]}).encode())
+
+    _reader_call(monkeypatch, tmp_path, answer)
+    reader = {"name": "cloudflare", "endpoint": "https://cf.invalid/v1", "token": "t", "model": "m"}
+    tips_read._ask(reader, "POST TEXT", [], [], None, thread="Quoted post: NZ Backed @ 4.3")
+    prompt = seen["body"]["messages"][1]["content"]
+    assert "REPLY / QUOTE CONTEXT" in prompt and "Quoted post: NZ Backed @ 4.3" in prompt
+
+
+def test_vet_passes_the_thread_context_to_the_reader(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}])
+    seen = {}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: seen.update(k) or (None, None))
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "seeded": set()})
+    tips_read.vet([], "some post", "t", "x:1", thread="Reply parent: old pick")
+    assert seen.get("thread") == "Reply parent: old pick"
+
 
 
 def test_a_performance_line_is_points_even_when_the_model_says_runs():
@@ -453,22 +486,24 @@ def test_gate_counts_a_bet_only_when_the_parser_and_the_readers_read_the_same_on
     assert [r["pick"].get("kind") for r in rows] == ["fancy"] and tips_read.usage()["untracked"] == []
 
 
-def test_gate_keeps_a_post_as_text_when_the_parser_and_the_readers_read_different_bets(monkeypatch):
+def test_llm_primary_uses_the_readers_play_when_the_parser_read_a_different_bet(monkeypatch):
     post = "ADKR 6 Over Runs\n46 Yes"
     play = {"market": "session_runs", "subject": "ADKR", "side_word": "Yes", "line_text": "46", "number": "6", "action": "back", "quote": "46 Yes"}
     _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""})
     parser = [{"id": "tg:c:9", "text": post, "pick": {"intent": "tip", "kind": "fancy", "team": "ADKR", "market": "overs_6", "side": "under", "line": 45.5}}]
     rows = tips_read.vet(parser, post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY)
-    assert rows == _TEXT_ONLY("the parser and the readers read different bets")
-    assert tips_read.usage()["untracked"] == [{"id": "tg:c:9", "why": "the parser and the readers read different bets", "parser": 1, "models": 1}]
+    assert [r["pick"]["side"] for r in rows] == ["over"]  # the validated reader play, not the parser's different side
+    assert tips_read.usage()["untracked"] == [] and tips_read.usage()["plays_used"] == 1
 
 
-def test_gate_keeps_a_bet_only_the_readers_found_as_text(monkeypatch):
-    """The Dec 14 Phil Salt case without an open line to repeat: the rules read chatter, the readers built a player bet. It is not graded."""
+def test_llm_primary_uses_a_play_only_the_readers_found(monkeypatch):
+    """The readers built a player bet the rules did not see: the validated play counts now that the LLM is the primary reader."""
     note = "Phil Salt getting out made it as great value pick go for 46 Yes"
     play = {"market": "player_stat", "subject": "Phil Salt", "stat": "runs", "side_word": "Yes", "line_text": "46", "action": "back", "quote": "go for 46 Yes"}
     _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""})
-    assert tips_read.vet([], note, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == _TEXT_ONLY("the parser found no bet the readers read")
+    rows = tips_read.vet([], note, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY)
+    assert [(r["pick"]["kind"], r["pick"]["player_name"], r["pick"]["line"]) for r in rows] == [("prop", "Phil Salt", 45.5)]
+    assert tips_read.usage()["untracked"] == [] and tips_read.usage()["plays_used"] == 1
 
 
 def test_gate_holds_a_parser_bet_when_no_reader_answers(monkeypatch):

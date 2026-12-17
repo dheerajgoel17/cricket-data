@@ -303,7 +303,7 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
     return [r for r in rows if not (r.get("pick") and _pick_key(r) in seen)]
 
 
-def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
+def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", thread: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
     if not kwargs.get("parent_id") and tips_parse.cashout_odds(text) is not None and tips_parse.exit_selection(text):
         # "Green out Stars 1.12" posted without replying to the trade: it closes the tipster's one recent match trade, if there is one.
@@ -349,11 +349,12 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     )  # a reader may vet the post, but cannot replace an explicit performance/count market
     before = len(tips_read._STATE.get("held") or [])
     out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
-                        photo_url, fixtures, _recent_context, None if deterministic or explicit_team_stat else rebuild, **({"untracked": untracked} if tips_read.gate_enabled() else {}))
+                        photo_url, fixtures, _recent_context, None if deterministic or explicit_team_stat else rebuild,
+                        thread=thread, **({"untracked": untracked} if tips_read.gate_enabled() else {}))
     held = tips_read._STATE.get("held") or []
     if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
         _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,
-                          "public": _is_public(tipster),
+                          "public": _is_public(tipster), "thread": thread,
                           "photo_url": photo_url, "why": str(held[-1].get("why") or ""), "entry": "entry" in [held[-1].get("rules"), *(held[-1].get("models") or [])],
                           "kwargs": {k: v for k, v in kwargs.items() if v is None or isinstance(v, (str, int, float, bool))}}
     if EXPLAIN is not None:
@@ -451,7 +452,7 @@ def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[
         else:
             _HOLDS.pop(hold["id"], None)
             rows = _announced_rows(tipster, ext_id=hold["id"], text=hold["text"], image=hold.get("image") or "", photo_url=hold.get("photo_url") or "",
-                                   **(hold.get("kwargs") or {}))
+                                   thread=str(hold.get("thread") or ""), **(hold.get("kwargs") or {}))
             again = _HOLDS.pop(hold["id"], None)
             if rows:
                 released.extend(rows)
@@ -806,6 +807,9 @@ def collect(
                 from . import tips_ocr
 
                 caption = tips_ocr.market_context(caption, tips_ocr.ocr_public_photo(p["photo_url"]), parsed["line"])
+            reply_text = captions.get(str(p.get("reply_to") or ""), "") if p.get("reply_to") else ""
+            thread = (("Reply parent: " + reply_text.strip()[:1200]) if reply_text.strip() else "") + (
+                ("\nQuoted post: " + str(p.get("quote_text") or "").strip()[:1200]) if p.get("quote_text") else "")
             rows = _announced_rows(
                 t,
                 source="telegram",
@@ -817,6 +821,7 @@ def collect(
                 avatar=face,
                 photo_url=str(p.get("photo_url") or ""),
                 parent_id=shared.get(parent, parent),
+                thread=thread,
             )
             if not rows and tips_parse.is_parlay_post(caption):
                 stats["unreadable_parlays"] = stats.get("unreadable_parlays", 0) + 1
@@ -854,6 +859,7 @@ def collect(
             _say_tg_read(key, diagnostics[f"telegram:{key}"]["status"])
         private_context: dict[str, list[str]] = {}
         private_captions: dict[str, dict[str, str]] = {}
+        private_texts: dict[tuple[str, str], str] = {(str(p.get("channel")), str(p.get("id"))): str(p.get("text") or "") for p in priv_posts}
         if audit_posts is not None:
             priv_posts.sort(key=lambda post: (str(post["channel"]), int(post["id"])))
             for post in priv_posts:
@@ -873,6 +879,9 @@ def collect(
             by_key = next((t for t in private if t.get("tipster_key") == p.get("tipster_key")), None)
             if by_key:
                 owner = by_key
+            reply_text = private_texts.get((chan, str(p.get("reply_to") or "")), "") if p.get("reply_to") else ""
+            thread = (("Reply parent: " + reply_text.strip()[:1200]) if reply_text.strip() else "") + (
+                ("\nQuoted post: " + str(p.get("quote_text") or "").strip()[:1200]) if p.get("quote_text") else "")
             rows = _announced_rows(
                 owner,
                 source="telegram",
@@ -882,6 +891,7 @@ def collect(
                 url=p.get("url") or "",
                 avatar=str(p.get("avatar") or ""),
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
+                thread=thread,
             )
             if p.get("reply_to") and rows:
                 rows = drop_receipts(rows, announced.get(int(p["reply_to"]), []))
@@ -958,6 +968,7 @@ def collect(
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 parent_id=tips_parse.tip_id_twitter(p["reply_to"]) if p.get("reply_to") else "",
+                thread=("Quoted post: " + p["quoted_text"].strip()[:1200]) if p.get("quoted_text") else "",
             )
             tips.extend(rows)
             try:
