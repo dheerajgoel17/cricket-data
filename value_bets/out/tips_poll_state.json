@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "entry": true,
-      "first_held_at": "2026-12-17T13:19:07.256433+00:00",
-      "id": "tg:-1004459104170:688",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-17T13:16:23+00:00",
-        "source": "telegram",
-        "url": ""
-      },
-      "last_try_at": "2026-12-17T13:24:22.708194+00:00",
-      "public": false,
-      "sealed": "Zwi6cVfvK3AroV0+2FuQ1hkv8V6tiduM27G5XW66e3fuE3+IdhwUNOhzeRSB1BcFC7rVZ0JBS9FalPMZkjMsAr9yaukGFMI7XQuxRqQJXKmLjg==",
-      "tipster_key": "tc_edge",
-      "tries": 2,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "entry": false,
