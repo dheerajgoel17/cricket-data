@@ -190,8 +190,13 @@
   "alerted_at": "2026-12-17T15:40:53.885180+00:00"
  },
  "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_fours||Liam Scott under 1.5|1.5|under": {
-  "edge": 0.0651,
+  "edge": 0.1125,
   "start_utc": "2026-12-18T08:15:00Z",
-  "alerted_at": "2026-12-17T17:34:48.558728+00:00"
+  "alerted_at": "2026-12-17T20:36:51.013641+00:00"
+ },
+ "male|Dubai Capitals|Gulf Giants|2026-12-18|batter_runs||Rehan Ahmed under 17.5|17.5|under": {
+  "edge": 0.0515,
+  "start_utc": "2026-12-18T14:30:00Z",
+  "alerted_at": "2026-12-17T20:36:51.013641+00:00"
  }
 }
