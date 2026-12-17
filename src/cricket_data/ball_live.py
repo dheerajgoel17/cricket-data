@@ -8,7 +8,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .ball_log import log_path, record_events
+from .ball_log import current_events, log_path, record_events
+
+
+def meta_path(root: Path, match_id: str) -> Path:
+    return Path(root) / "data" / "balls_live" / f"{match_id}.meta.json"
 
 
 def fetch_latest_events(browser: Any, url: str, max_scrolls: int = 2) -> list[dict[str, Any]]:
@@ -75,6 +79,62 @@ def poll(browser: Any, root: Path, rows: list[dict[str, str]], url_base: str,
         except Exception as exc:  # one page failure must not stop the other live matches
             out["errors"].append(f"{match_id}: {type(exc).__name__}: {str(exc)[:120]}")
             continue
+        path = meta_path(root, match_id)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({**row, "poll_url": url, "last_seen_at": at.isoformat()}, ensure_ascii=False),
+                        encoding="utf-8")
         out["matches"] += 1
         out["changed"] += len(record_events(log_path(root, match_id), match_id, events, at))
     return out
+
+
+def seal_meta(browser: Any, store: Any, root: Path, meta: dict[str, Any]) -> dict[str, Any]:
+    """Reconcile a finished match's log with its scorecard and write the canonical data/balls rows."""
+    from .crex_balls import heal, is_hard, match_key, parse_balls, reconcile, rows_for
+    from .crex_scorecard import parse_scorecard
+    from .days import day_rows, teams_of
+
+    mid = str(meta.get("match_id") or "")
+    date = str(meta.get("start_utc") or meta.get("date") or "")[:10]
+    url = str(meta.get("poll_url") or "")
+    if not (mid and date and url):
+        return {"sealed": False, "reason": "missing id/date/url"}
+    events = current_events(log_path(root, mid))
+    if not events:
+        return {"sealed": False, "reason": "empty log"}
+    try:
+        page = browser.render(url + "/match-scorecard", marker="getSC4")
+        sc = parse_scorecard(page.html) if page.status < 400 else None
+    except Exception as exc:
+        return {"sealed": False, "reason": f"scorecard failed: {type(exc).__name__}"}
+    if sc is None:
+        return {"sealed": False, "reason": "scorecard unavailable"}
+    balls = parse_balls(events, match_key(url), sc)
+    issues = reconcile(balls, sc)
+    if any(is_hard(i) for i in issues):
+        moved = heal(balls, sc)
+        if moved:
+            issues = reconcile(balls, sc)
+    hard = [i for i in issues if is_hard(i)]
+    if hard:
+        return {"sealed": False, "reason": f"{len(hard)} hard mismatch(es): {hard[0]}"[:200]}
+    store.upsert_balls(mid, date, rows_for(mid, date, balls))
+    days = day_rows(balls, mid, date, *teams_of(balls, (meta.get("team_a", ""), meta.get("team_b", ""))))
+    if days and (len({r["day"] for r in days}) > 1 or str(meta.get("format") or "") in ("Test", "FC", "MDM")):
+        store.upsert_days(mid, date, days)
+    meta = {**meta, "sealed_at": datetime.now(timezone.utc).isoformat()}
+    meta_path(root, mid).write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    return {"sealed": True, "balls": len(balls), "warnings": len(issues)}
+
+
+def unsealed_metas(root: Path) -> list[dict[str, Any]]:
+    """Live-poll metadata files that are not yet sealed; newest last-seen first."""
+    out: list[dict[str, Any]] = []
+    for f in (Path(root) / "data" / "balls_live").glob("*.meta.json"):
+        try:
+            meta = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not meta.get("sealed_at") and meta.get("match_id"):
+            out.append(meta)
+    return sorted(out, key=lambda m: str(m.get("last_seen_at") or ""), reverse=True)
