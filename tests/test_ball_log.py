@@ -78,3 +78,14 @@ def test_poll_reads_each_target_and_only_counts_changed_events(tmp_path):
     ev[:] = [{"id": 1, "type": "b", "b": "2"}]
     assert ball_live.poll(None, tmp_path, rows, "https://source.invalid", t0, fetch)["changed"] == 1
     assert len(ball_log.load_log(ball_log.log_path(tmp_path, "m1"))) == 2
+
+
+def test_the_live_reader_bounds_scrolling_to_the_newest_pages():
+    from types import SimpleNamespace
+    calls = []
+    class Browser:
+        def capture(self, url, part, **kw):
+            calls.append((url, part, kw))
+            return SimpleNamespace(html=""), []
+    assert ball_live.fetch_latest_events(Browser(), "https://source.invalid/page") == []
+    assert calls == [("https://source.invalid/page", "/getBallFeeds", {"max_scrolls": 2, "idle_limit": 1})]
