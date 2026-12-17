@@ -1,7 +1,7 @@
 import { isUnpricedExit } from "@cricket/engine/tips-parse.js";
 // GET /api/tips — tipster feed + tipster aggregates. Service role read (RLS blocks anon). Empty without SUPABASE_*.
 // Query: tipster=, status=, source=, from=, to= (ISO times: posted in [from, to)), limit= (default 100, max 300). `first` is the earliest settled post, for the page's month filter; `curve` is the units of the last 100 settled tips (oldest first) of the tipster and window, whatever the status.
-import { classifyTipIntent } from "@cricket/engine/tips-parse.js";
+import { classifyTipIntent, isRecapPost } from "@cricket/engine/tips-parse.js";
 import { dedupeTips, tipsterAggregates } from "@cricket/engine/tips.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
 
@@ -37,8 +37,10 @@ function isTip(row) {
   if (season) return row.kind === "fancy" && row.match_key === `IPL ${season} Player Auction` &&
     row.player_name && ["over", "under"].includes(row.side) && Number.isSafeInteger(row.line) &&
     row.line > 0 && row.status !== "unparseable";
+  const settled = ["won", "lost", "push", "void"].includes(row?.status);
   return ["prop", "fancy"].includes(row?.kind) && ["over", "under"].includes(row.side)
-    && Number.isFinite(row.line) && row.status !== "unparseable" && (reviewedPrivate || classifyTipIntent(row.text, row) === "tip");
+    && Number.isFinite(row.line) && row.status !== "unparseable"
+    && (reviewedPrivate || classifyTipIntent(row.text, row) === "tip" || (settled && isRecapPost(row.text)));
 }
 
 function cashoutPositions(tips) {
