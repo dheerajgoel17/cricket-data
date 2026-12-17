@@ -363,6 +363,15 @@ def test_a_reaction_with_a_result_mark_that_repeats_a_pick_is_not_a_new_play():
     assert not is_recap_post("Team A Over 150.5 yes ✅\n\nGood conditions")  # the mark is on a play line (it has a number)
 
 
+def test_celebration_wording_without_a_result_mark_still_reads_as_a_recap():
+    from value_bets.tips_parse import classify_tip_intent, is_recap_post, parse_tip_text
+
+    for text in ("You Beauty 🦋💚\n\nTC Fam absolutely Feasted 💯\n\nDelhi 20 Over Runs 218 Yes ✅️ Available at https://FairWin247.pro #SMAT",
+                 "Streak Broken\n\nThought this will cruise too. Disappointed\n\nGG 20 Over Runs 181 Yes ✅️ Available at https://FairWin247.pro #ILT20"):
+        assert not is_recap_post(text)  # no tick/cross/trophy on the lead line
+        assert classify_tip_intent(text, parse_tip_text(text)) == "result_update"
+
+
 def test_performance_line_below_fixture_is_a_points_pick_and_quoted_recap_is_not_a_new_pick():
     from value_bets.tips_parse import parse_tip_text
 

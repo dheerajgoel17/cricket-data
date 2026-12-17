@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cashoutOdds, classifyTipIntent, exitSelection, isPositionUpdate, parseOddsWords, parseTipText, profitShift, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, classifyTipIntent, exitSelection, isPositionUpdate, isRecapPost, parseOddsWords, parseTipText, profitShift, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
 
 test("prop over with stat and odds", () => {
   const p = parseTipText("Virat Kohli Over 24.5 runs @ 1.85");
@@ -266,6 +266,14 @@ test("a reaction with a result mark that repeats an earlier pick is a recap, not
   assert.equal(isRecapPost("Tim David Over 23.5 @ 1.90 🏏 #AUSvENG"), false);
   const text = "Horrible ❌\n\nTim David Over 23.5 @ 1.90 🏏 #AUSvENG";
   assert.equal(classifyTipIntent(text, parseTipText(text.split("\n").pop())), "result_update");
+});
+
+test("celebration wording without a result mark still reads as a recap", () => {
+  for (const text of ["You Beauty 🦋💚\n\nTC Fam absolutely Feasted 💯\n\nDelhi 20 Over Runs 218 Yes ✅️ Available at https://FairWin247.pro #SMAT",
+    "Streak Broken\n\nThought this will cruise too. Disappointed\n\nGG 20 Over Runs 181 Yes ✅️ Available at https://FairWin247.pro #ILT20"]) {
+    assert.equal(isRecapPost(text), false);  // no tick/cross/trophy on the lead line
+    assert.equal(classifyTipIntent(text, parseTipText(text)), "result_update");
+  }
 });
 
 test("performance lines read as points beneath a fixture header and a done-and-dusted quote stays a recap", () => {
