@@ -22,6 +22,7 @@ import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { sameVenue } from "@cricket/engine/markets.js";
 import { barState, gameOfMatch, windowRate } from "@cricket/engine/windows.js";
 import { fixtureState } from "@/hooks/useEngine";
+import { useLiveHot } from "@/lib/live-polling";
 import { useLiveDoc } from "@/hooks/useLive";
 import { useRail } from "@/hooks/useRail";
 import { arrangeFixtures, homeTeam } from "@/lib/priority";
@@ -540,6 +541,8 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
   const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns, undefined, undefined, false, { start, fmt });
   const onThis = (r: Row) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: teams![0], b: teams![1], start, fmt }); // this match: the same two sides, a Test on any of its days, not the series' next game
   const live = useLiveDoc();
+  const hot = teams && start && fmt ? liveForFixture(live.data, { a: teams[0], b: teams[1], start, fmt })?.status === "live" : (live.data?.matches || []).some((m: any) => m.status === "live");
+  useLiveHot(hot);
   const { rail } = useRail();
   // a match stays 24 hours after the start (6 days for a Test), and while the live feed still lists it as being played
   const onFixture = !!teams;
