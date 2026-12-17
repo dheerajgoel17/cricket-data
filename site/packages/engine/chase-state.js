@@ -1,10 +1,10 @@
 // Chase state vector from matches.json `ov` / `fow` / `tg` for a future win-probability chart.
 // Pure: missing tape or target → null (never invent zeros). Wickets-at-over uses FOW runs vs over totals
 // (exact ball markers need `fowb` when present).
-import { FORMATS, SAME_SIDE } from "./util.js";
+import { FORMATS, SAME_SIDE, WOMEN_TAG } from "./util.js";
 
 function teamKey(n) {
-  const k = String(n || "").toLowerCase().replace(/\(w\)|women'?s?|\sw$/g, "").replace(/[^a-z0-9]/g, "");
+  const k = String(n || "").toLowerCase().replace(WOMEN_TAG, "").replace(/[^a-z0-9]/g, "");
   return SAME_SIDE[k] || k;
 }
 

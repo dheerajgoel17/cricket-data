@@ -93,6 +93,7 @@ test("namesMatch pairs initials with full book names", () => {
 test("teamKey folds Under-19 labels", () => {
   assert.equal(teamKey("Oman Under-19s"), teamKey("Oman U19"));
   assert.equal(teamKey("India Women"), teamKey("India (W)"));
+  assert.equal(teamKey("New Zealand Women"), teamKey("New Zealand (Wom)"));
 });
 
 test("liveBlurb shows the source's status line, not a bare Live", () => {

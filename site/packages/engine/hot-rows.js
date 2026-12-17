@@ -8,8 +8,9 @@ import { sameVenue } from "./markets.js";
 import { resolvePlayerLabel } from "./player-label.js";
 import { runPlan } from "./plan.js";
 import { barState, windowRate, gameOfMatch } from "./windows.js";
+import { WOMEN_TAG } from "./util.js";
 
-export const norm = (n) => String(n || "").toLowerCase().replace(/\(w\)|women'?s?|\sw$/g, "").replace(/[^a-z0-9]/g, "");
+export const norm = (n) => String(n || "").toLowerCase().replace(WOMEN_TAG, "").replace(/[^a-z0-9]/g, "");
 
 /** One chip per match: a Test's day-by-day book starts share a chip; a limited-overs line groups by UTC date so two books a few minutes apart are one fixture, not two kick-offs. */
 export function matchChipId(match, start, fmt) {

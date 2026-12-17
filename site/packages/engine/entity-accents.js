@@ -2,13 +2,13 @@
  * Curated side → accent hex for hero-bound washes (web HeroWash / app EntityHeroWash).
  * Keys match `teamKey` folding (SAME_SIDE + women strip). Unknown sides return null; UI may fall back to brand primary.
  */
-import { SAME_SIDE } from "./util.js";
+import { SAME_SIDE, WOMEN_TAG } from "./util.js";
 
 /** Same fold as `teamKey` in lines.js / live.js — keep equal so kit side names resolve. */
 export function accentKey(n) {
   const k = String(n || "")
     .toLowerCase()
-    .replace(/\(w\)|women'?s?|\sw$/g, "")
+    .replace(WOMEN_TAG, "")
     .replace(/[^a-z0-9]/g, "");
   return SAME_SIDE[k] || k;
 }
