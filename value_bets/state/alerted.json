@@ -183,5 +183,15 @@
   "edge": 0.0743,
   "start_utc": "2026-12-19T12:00:00Z",
   "alerted_at": "2026-12-17T14:34:22.175450+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_sixes||Lachlan Shaw under 0.5|0.5|under": {
+  "edge": 0.1184,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-17T15:40:53.885180+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_sixes||Josh Philippe under 0.5|0.5|under": {
+  "edge": 0.11,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-17T15:40:53.885180+00:00"
  }
 }
