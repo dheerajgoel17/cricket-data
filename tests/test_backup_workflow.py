@@ -38,8 +38,17 @@ def test_only_the_read_permission_is_granted_and_the_missing_names_are_wired():
     assert "permissions:\n  contents: read\n" in found
     for name in ("SUPABASE_DB_URL", "BACKUP_PASSPHRASE", "SUPABASE_SERVICE_KEY"):
         assert f"secrets.{name}" in found, name
-    assert "vars.SUPABASE_URL" in found and "secrets.TARGET_DB_URL" in found
+    assert "vars.SUPABASE_URL" in found
+    assert "secrets.TARGET_DB_URL" not in found
+    assert "postgres:17" in found and "TARGET_DB_URL" in found
     assert "BACKUP_KEEP" in found
+
+
+def test_verify_uses_an_ephemeral_empty_postgres_with_supabase_roles():
+    found = text()
+    assert re.search(r"^\s+services:\n\s+postgres:\n\s+image: postgres:17$", found, re.M)
+    assert "create role anon nologin; create role authenticated nologin; create role service_role nologin;" in found
+    assert "inputs.mode == 'verify'" in found
 
 
 def test_the_backup_file_is_deleted_from_the_runner_even_after_a_failure():

@@ -24,8 +24,8 @@ SETTINGS = {
         "service-role key; reads and writes the private db-backups bucket only",
     ),
     "TARGET_DB_URL": (
-        "repository secret",
-        "connection string of an EMPTY database for the restore drill",
+        "verify workflow",
+        "connection string of the ephemeral EMPTY PostgreSQL service set by the workflow",
     ),
 }
 

@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "backup = take and store one; verify = restore the newest into an EMPTY TARGET_DB_URL; dry-run = check configuration only"
+        description: "backup = take and store one; verify = restore the newest into an ephemeral empty PostgreSQL; dry-run = check configuration only"
         type: choice
         default: backup
         options:
@@ -29,13 +29,27 @@ jobs:
   backup:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
       MODE: ${{ inputs.mode || 'backup' }}
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
-      TARGET_DB_URL: ${{ secrets.TARGET_DB_URL }}
+      TARGET_DB_URL: ${{ inputs.mode == 'verify' && 'postgresql://postgres:postgres@postgres:5432/postgres?sslmode=disable' || '' }}
       BACKUP_KEEP: ${{ vars.BACKUP_KEEP || '14' }}
     steps:
       - uses: actions/checkout@v4
@@ -53,6 +67,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y postgresql-client-17
           echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Prepare the ephemeral restore target with Supabase's RLS role names
+        if: env.MODE == 'verify'
+        run: |
+          PGPASSWORD=postgres psql -h postgres -U postgres -d postgres -X -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin; create role service_role nologin;"
       - name: Dry run
         if: env.MODE == 'dry-run'
         run: |
