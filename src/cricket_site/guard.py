@@ -17,7 +17,7 @@ engine's own function would agree with a bug in it (the one place the engine is 
     g  warn  priced players that could not be linked to the live source
     h  warn  the published hot rows file (when there is one) is for this build of the data, is well formed and kept most of the priced lines it was asked to score
     i  warn  a recent completed fixture with independent archive evidence publishes the correct innings totals
-    j  warn  a finished priced archive (results within 7 days) has a match_id/url stamp or a published archivedFinal
+    j  hard  a finished priced archive (results within 7 days) has a match_id/url stamp or a published archivedFinal
     k  warn  nothing is shown live past the longest its format can last (``MAX_LEN_S``); never stops a build, the alerts workflow opens an issue for it (docs/OPERATIONS.md "Alerts")
 """
 from __future__ import annotations
@@ -597,7 +597,7 @@ def check_final_fixture_cards(fixtures: list[dict], schedule: list[dict] | None,
 
 def check_priced_archive_cards(fixtures: list[dict], archive_root: Path | None, now: float) -> Check:
     """Warn when a finished priced archive has no path back to a scorecard (stamp or published card)."""
-    c = Check("j", "Finished priced archives keep a score authority", WARN)
+    c = Check("j", "Finished priced archives keep a score authority", HARD)
     if archive_root is None or not archive_root.is_dir():
         c.skipped = "archive unavailable"
         return c
@@ -682,7 +682,7 @@ def run(site: Path, data: Path, live: dict | None = None, now: float | None = No
     docs = [d for f in sorted((data / "provisional").glob("*.json")) if (d := _read(f))]
     checks.append(check_scraped_totals(docs, ball_totals(data, {d.get("match_id", "") for d in docs}) if (data / "balls").is_dir() else None))
     checks.append(check_final_fixture_cards(fixtures, schedule, docs, now))
-    archive_root = ROOT / "value_bets" / "archive"
+    archive_root = data.resolve().parent / "value_bets" / "archive"
     checks.append(check_priced_archive_cards(fixtures, archive_root if archive_root.is_dir() else None, now))
     checks += [check_duplicate_fixtures(fixtures), check_unlinked(_read(site / "identity_review.json", []), meta.get("identity_linked"))]
     checks.append(check_hot_rows(_read(site / "hot-rows.json"), meta, now))
