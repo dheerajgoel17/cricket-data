@@ -465,6 +465,11 @@ def is_conditional_entry(text: str) -> bool:
     return bool(re.match(r"^[^A-Za-z0-9]*(?:will|may|might|would|plan to|looking to)\s+(?:back|lay)\b", text, re.I))
 
 
+def valid_only_if_bats_first(text: str) -> bool:
+    """A team line that stands only if that side bats first ("Valid only if MI E Bats First"; the _bf market suffix)."""
+    return bool(re.search(r"\bvalid only if\b[^()]*\bbats?\s+first\b", text or "", re.I))
+
+
 def match_sides(text: str) -> dict[str, str]:
     """The fixture a post names ("Australia vs England", "NZ🆚IND", "AUSvENG") as match_a / match_b; empty when it names none. The same reading ``parse_tip_text`` uses."""
     raw = re.sub(r"\s+", " ", (text or "").strip())
@@ -685,7 +690,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         stat = (labelled["stat"] or "runs").lower()
         side = (labelled["side"] or labelled["exchange_side"]).lower()
         pick = {"kind": "fancy", "team": _clean(labelled["team"]),
-                "market": (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if re.search(r"\bvalid only if\b[^()]*\bbats?\s+first\b", raw, re.I) else ""),
+                "market": (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if valid_only_if_bats_first(raw) else ""),
                 "inn": int(labelled["inn"] or labelled["inn2"] or 0), "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(labelled["line"] or labelled["exchange_line"])), **stake_bits, **match_bits}
     fow = on_lines(_FOW)
