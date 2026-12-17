@@ -1,4 +1,40 @@
 {
+  "held": [
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T15:06:50.167152+00:00",
+      "id": "tg:-1002046338074:4313",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-17T14:52:02+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T15:15:38.248415+00:00",
+      "public": false,
+      "sealed": "EY9q+L0Y4GFAumMPyoatT+AC4PMdG+tmVi5VoWZjfVANo8uN5iLV8jlzhd8puN1eGZiieQG1ZEKpe9i+FX+nh3OU6Dy/zVmHYjDH87BaH99eqQxemohXLy2+yFHS37MH",
+      "tipster_key": "the_boss",
+      "tries": 3,
+      "why": "rules read entry, the models read chatter"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T15:17:19.084153+00:00",
+      "id": "x:2133581962745131297",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-17T15:15:54Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133581962745131297"
+      },
+      "last_try_at": "2026-12-17T15:17:19.084153+00:00",
+      "public": false,
+      "sealed": "udkIrmr39d31d8WZf81U7E8qTe3GKqzlbac/zpCPO4SXRSe81KTcGmOijwW3Km9XzAOk7rj03qwWo/rSnXyBQKN8iaOItf91aD/IAEpiNSdHJIxDgxCREio5LaX8JWLicmqV3UgouFc9IK5EG1y0CtiNYBXzAFhKAXqVdZ2xguxrxRcrbnB/+Q==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -231,8 +267,8 @@
     ]
   },
   "tg": {
-    "-1002046338074": 4311,
-    "-1004459104170": 690,
+    "-1002046338074": 4314,
+    "-1004459104170": 691,
     "Rockingbets0105": 2833,
     "ValueBets_28": 4182,
     "match_adda_plays": 240
@@ -240,7 +276,7 @@
   "x": {
     "CricketRahul7": 2133527585858711935,
     "Cricket___07": 2133493911696068841,
-    "TradeCric": 2133553970094522479,
+    "TradeCric": 2133581962745131297,
     "iamenaam": 2133555161847169048,
     "kad75263": 2133472061947568450
   }
