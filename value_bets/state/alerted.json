@@ -120,8 +120,28 @@
   "alerted_at": "2026-12-16T19:51:26.152895+00:00"
  },
  "female|Bangladesh|New Zealand Women|2026-12-17|batter_milestone||Nigar Sultana Joty 50+ yes|49.5|over": {
-  "edge": 0.0632,
+  "edge": 0.1038,
   "start_utc": "2026-12-17T22:00:00Z",
-  "alerted_at": "2026-12-17T01:34:53.747014+00:00"
+  "alerted_at": "2026-12-17T02:34:30.177688+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_runs||Georgia Voll under 36.5|36.5|under": {
+  "edge": 0.0744,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-17T02:34:30.177688+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_milestone||Phoebe Litchfield 50+ no|49.5|under": {
+  "edge": 0.0629,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-17T02:34:30.177688+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_runs||Phoebe Litchfield under 39.5|39.5|under": {
+  "edge": 0.0611,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-17T02:34:30.177688+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_runs||Beth Mooney under 30.5|30.5|under": {
+  "edge": 0.0594,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-17T02:34:30.177688+00:00"
  }
 }
