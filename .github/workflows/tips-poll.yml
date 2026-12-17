@@ -48,6 +48,10 @@ on:
         description: "Read-only private Telegram evidence bundle (encrypted artifact). Requires since."
         type: boolean
         default: false
+      void_mie:
+        description: "One-off: mark the confirmed MIE bat-first rows void (evidence-gated)."
+        type: boolean
+        default: false
   pull_request:
     paths:
       - "src/value_bets/tips_*.py"
@@ -163,7 +167,7 @@ jobs:
         continue-on-error: true
       - name: Poll and settle loop (about 55 minutes, Telegram every 30 s)
         id: loop
-        if: ${{ github.event_name != 'pull_request' && inputs.since == '' && !inputs.groq_probe && !inputs.dry_run && !inputs.explain && !inputs.telegram_only && inputs.tipster == '' && !inputs.ai_audit && inputs.explain_matches == '' && !inputs.evidence }}
+        if: ${{ github.event_name != 'pull_request' && inputs.since == '' && !inputs.groq_probe && !inputs.dry_run && !inputs.explain && !inputs.telegram_only && inputs.tipster == '' && !inputs.ai_audit && inputs.explain_matches == '' && !inputs.evidence && !inputs.void_mie }}
         env:
           TIPS_AI_READ: ${{ vars.TIPS_AI_READ == '1' && '1' || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || '' }}  # reads a board's prices; the post reader still needs TIPS_AI_READ
@@ -198,6 +202,9 @@ jobs:
           git add value_bets/out/tips_alerts.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(tips): advance tipster poll cursors"
           git push || echo "::warning::poll cursors not pushed; the next run resumes from the last pushed ones"
+      - name: One-off MIE bat-first void repair
+        if: ${{ inputs.void_mie }}
+        run: python scripts/void_mie_bat_first.py --apply
       - name: Fail the run if a step failed
         if: always()
         env:
