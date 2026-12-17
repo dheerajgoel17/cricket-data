@@ -400,6 +400,7 @@ def test_recent_final_card_guard_separates_oracle_mismatches_from_missing_eviden
     assert G.check_final_fixture_cards([correct], [{**row, "result": "Match abandoned"}], [oracle], NOW).checked == 0
     assert G.check_final_fixture_cards([correct], [row], [oracle, {**oracle, "match_id": "crex-other-AB12"}], NOW).checked == 0
     assert G.check_final_fixture_cards([correct], [row], [{**oracle, "date": "2026-10-25"}], NOW).checked == 0
+    assert G.check_final_fixture_cards([correct], [row], [{**oracle, "winner": ""}], NOW).checked == 0
 
 
 def test_priced_archive_without_stamp_or_card_is_a_hard_failure(tmp_path):
