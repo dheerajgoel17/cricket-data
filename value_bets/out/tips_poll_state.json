@@ -1,23 +1,4 @@
 {
-  "held": [
-    {
-      "entry": false,
-      "first_held_at": "2026-12-17T11:31:51.395815+00:00",
-      "id": "tg:match_adda_plays:239",
-      "kwargs": {
-        "parent_id": "tg:match_adda_plays:235",
-        "posted_at": "2026-12-17T11:30:35+00:00",
-        "source": "telegram",
-        "url": ""
-      },
-      "last_try_at": "2026-12-17T11:40:26.962191+00:00",
-      "public": false,
-      "sealed": "LYJHPPechVPOsgaUr1wRqnmVwn2UWvIFjQluCAN39C2Yac384X4WABZZAyAkUweQOdw3py3z8sUQY1mKWh2HfFiEnYlkmbulfpSCY3/SljJg9HC7dXIBh/ZgoaEH0orGSgnPhb8zspOMqS4oZZY6uX9e5jEqfME+WNjZauVEq7ooqu22yWgwjRMPSql6beEQqCm9IalYnOe8Rm6NBT5O2ol8ihj+HPCSk2BVrzoEVatp87NCo9op2/BaIHldq3PJW9j/s7Fc7Jag5xlW/z3MhJCsLMpLWjP6JN/dKP4DZJmBiXfYf9SlK1ZtFUyhkexMevK1P/a/G42LnX/4dZ7y7tdNRXHfkVpy/fxoYyucwCWNqBw+Ez3bLZCzdUQ2R2RH8Cjus6hngI+kaFk90wQoOTv9boSJxv7pABBHRaEdTv0qq30CvRV7z1+0LEbdFdnCkFjB5I4PmgDHmVbsV4i28LA76sv0IMlWGC/ujPjD+qud",
-      "tipster_key": "match_adda_plays",
-      "tries": 3,
-      "why": "rules read exit, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "entry": false,
@@ -32,6 +13,23 @@
       "last_try_at": "2026-12-16T11:16:19.000448+00:00",
       "public": false,
       "sealed": "lcbHV9vVTS03ih6GPrTNuVz5RIUJlcZ2VNtQor93mvsITDEUFlpB6tGA4m+BTSkHObyD9zLP6DY4fN4YwBn22Pf1FBK+MfWnVaGgPZgb5hKdG4Q6IjwzocHaMX1nVlh+Z4OCplqBqgpDCogXgRJYukqynDgJyCvsGG67y4/gNAKGUoTNxP0Z72X6++Nv8eIIn499ikVbUg==",
+      "tipster_key": "match_adda_plays",
+      "tries": 4,
+      "why": "rules read exit, the models read chatter"
+    },
+    {
+      "entry": false,
+      "first_held_at": "2026-12-17T11:31:51.395815+00:00",
+      "id": "tg:match_adda_plays:239",
+      "kwargs": {
+        "parent_id": "tg:match_adda_plays:235",
+        "posted_at": "2026-12-17T11:30:35+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T11:45:05.917757+00:00",
+      "public": false,
+      "sealed": "LYJHPPechVPOsgaUr1wRqnmVwn2UWvIFjQluCAN39C2Yac384X4WABZZAyAkUweQOdw3py3z8sUQY1mKWh2HfFiEnYlkmbulfpSCY3/SljJg9HC7dXIBh/ZgoaEH0orGSgnPhb8zspOMqS4oZZY6uX9e5jEqfME+WNjZauVEq7ooqu22yWgwjRMPSql6beEQqCm9IalYnOe8Rm6NBT5O2ol8ihj+HPCSk2BVrzoEVatp87NCo9op2/BaIHldq3PJW9j/s7Fc7Jag5xlW/z3MhJCsLMpLWjP6JN/dKP4DZJmBiXfYf9SlK1ZtFUyhkexMevK1P/a/G42LnX/4dZ7y7tdNRXHfkVpy/fxoYyucwCWNqBw+Ez3bLZCzdUQ2R2RH8Cjus6hngI+kaFk90wQoOTv9boSJxv7pABBHRaEdTv0qq30CvRV7z1+0LEbdFdnCkFjB5I4PmgDHmVbsV4i28LA76sv0IMlWGC/ujPjD+qud",
       "tipster_key": "match_adda_plays",
       "tries": 4,
       "why": "rules read exit, the models read chatter"
@@ -217,6 +215,8 @@
       "sheet:edgegod:20261216:d1cead44b0b6",
       "sheet:edgegod:20261216:fcbd851debbe",
       "sheet:edgegod:20261217:2fbdd593c092",
+      "sheet:edgegod:20261217:3ad497103031",
+      "sheet:edgegod:20261217:40a8ff8eccab",
       "sheet:edgegod:20261217:42f7fb318378",
       "sheet:edgegod:20261217:467ef2b36afa",
       "sheet:edgegod:20261217:5fe57c0d353a",
@@ -236,7 +236,7 @@
     "match_adda_plays": 239
   },
   "x": {
-    "CricketRahul7": 2133512606782755256,
+    "CricketRahul7": 2133527585858711935,
     "Cricket___07": 2133493911696068841,
     "TradeCric": 2133477187898798311,
     "iamenaam": 2133494682756018659,
