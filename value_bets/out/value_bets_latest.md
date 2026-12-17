@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-18 03:07 IST
+# Cricket value bets - 2026-12-18 04:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 26 prices
-- **smarkets**: ok, 471 prices
-- **feedl**: ok, 633 prices, 22 events
-- **feedk**: ok, 268 prices, 8 events
+- **moviodds_bet365**: ok, 24 prices
+- **smarkets**: ok, 515 prices
+- **feedl**: ok, 615 prices, 21 events
+- **feedk**: ok, 260 prices, 7 events
 - **feedg**: ok, 32 prices, 5 events
-- **feede**: ok, 880 prices, 20 events
+- **feede**: ok, 880 prices, 19 events
 - **feedf**: ok, 342 prices, 9 events
-- **feedj**: ok, 523 prices, 7 events
+- **feedj**: ok, 619 prices, 8 events
 - **feedh**: ok, 1649 prices, 67 events
-- **feedi**: ok, 1927 prices, 27 events
+- **feedi**: ok, 1959 prices, 27 events
 
-Matches starting in next 168h: **44**, markets priced: **465**, value bets: **22** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **42**, markets priced: **468**, value bets: **23** (new alerts: 1). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -32,6 +32,7 @@ Matches starting in next 168h: **44**, markets priced: **465**, value bets: **22
 | 12-18 13:45 IST | Melbourne Stars vs Adelaide Strikers | To score 50 - Liam Scott | Liam Scott 50+ no | 1.29 @ feedi_d | 1.21 | 0.873 | 6.1% | 2.00% | medium |
 | 12-18 13:45 IST | Melbourne Stars vs Adelaide Strikers | MW Short (Adelaide Strikers) to Score a Fifty in the Match | MW Short 50+ no | 1.40 @ feedl | 1.32 | 0.8024 | 5.8% | 2.00% | medium |
 | 12-18 13:45 IST | Melbourne Stars vs Adelaide Strikers | G9182 batter_fours | Mackenzie Harvey under 1.5 | 1.67 @ feedi_d | 1.59 | 0.6831 | 5.0% | 1.89% | medium |
+| 12-18 20:00 IST | Gulf Giants vs Dubai Capitals | G3555 bowler_wickets | Mustafizur Rahman over 1.5 | 3.75 @ feedi_d | 3.44 | 0.3411 | 9.1% | 0.83% | low |
 | 12-18 20:00 IST | Gulf Giants vs Dubai Capitals | 1st innings - Ahmed, Rehan total | Rehan Ahmed under 17.5 | 1.90 @ feedf_p | 1.81 | 0.6187 | 5.2% | 1.43% | medium |
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | JR Philippe (Sydney Sixers) to Score a Fifty in the Match | JR Philippe 50+ no | 1.40 @ feedl | 1.30 | 0.8469 | 8.0% | 2.00% | medium |
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | To score 50 - Josh Philippe | Josh Philippe 50+ no | 1.40 @ feedi_d | 1.30 | 0.8469 | 7.9% | 2.00% | medium |
@@ -56,6 +57,7 @@ Matches starting in next 168h: **44**, markets priced: **465**, value bets: **22
 - **Melbourne Stars vs Adelaide Strikers / To score 50 - Liam Scott / Liam Scott 50+ no** - why: Model 87% vs market 79% for 50+ runs; form 23.8 runs/inn recency-weighted T20 (n_eff 14.5; last 5: 35, 2, 13, 14, 9), bats in 96% of games played; at Melbourne Cricket Ground, Melbourne: 1 inns avg 18.0; vs Melbourne Stars: 3 inns avg 17.0; context adj: opposition strength -1%. Notes: 4 market source(s) for fair price; model 0.873 vs market 0.786; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Melbourne Stars vs Adelaide Strikers / MW Short (Adelaide Strikers) to Score a Fifty in the Match / MW Short 50+ no** - why: Model 80% vs market 72% for 50+ runs; form 31.5 runs/inn recency-weighted T20 (n_eff 56.4; last 5: 78, 0, 43, 71, 60), bats in 97% of games played; at Melbourne Cricket Ground, Melbourne: 6 inns avg 27.3; vs Melbourne Stars: 13 inns avg 18.8; context adj: opposition strength -1%. Notes: 4 market source(s) for fair price; model 0.802 vs market 0.718; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Melbourne Stars vs Adelaide Strikers / G9182 batter_fours / Mackenzie Harvey under 1.5** - why: Model 68% vs market 59% for under 1.5 fours; form 1.2 fours/inn recency-weighted T20 (n_eff 9.6; last 5: 0, 0, 0, 6, 1), bats in 83% of games played; at Melbourne Cricket Ground, Melbourne: 6 inns avg 2.0; vs Melbourne Stars: 8 inns avg 2.5; context adj: venue environment +2%, team H2H context -6%, at this venue +6%. Notes: 2 market source(s) for fair price; model 0.683 vs market 0.587; assumes bet void if player doesn't bat/bowl - check book rules
+- **Gulf Giants vs Dubai Capitals / G3555 bowler_wickets / Mustafizur Rahman over 1.5** - why: Model 34% vs market 25% for over 1.5 wkts; form 1.3 wkts/spell recency-weighted T20 (n_eff 65.1; last 5: 3, 1, 1, 2, 0), bowls in 97% of games, 3.6 overs/spell; at Sharjah Cricket Stadium, Sharjah: 10 spells avg 0.7; vs Gulf Giants: 2 spells avg 2.5; context adj: opposition strength -3%; weather: cloud cover 100%. Notes: 1 market source(s) for fair price; model 0.341 vs market 0.250; assumes bet void if player doesn't bat/bowl - check book rules
 - **Gulf Giants vs Dubai Capitals / 1st innings - Ahmed, Rehan total / Rehan Ahmed under 17.5** - why: Model 62% vs market 50% for under 17.5 runs; form 19.0 runs/inn recency-weighted T20 (n_eff 44.5; last 5: 54, 11, 1, 19, 92), bats in 84% of games played; at Sharjah Cricket Stadium, Sharjah: 1 inns avg 12.0; vs Dubai Capitals: 2 inns avg 20.0; weather: cloud cover 100%. Notes: 3 market source(s) for fair price; model 0.619 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Sydney Thunder vs Sydney Sixers / JR Philippe (Sydney Sixers) to Score a Fifty in the Match / JR Philippe 50+ no** - why: Model 85% vs market 71% for 50+ runs; form 25.7 runs/inn recency-weighted T20 (n_eff 39.0; last 5: 94, 19, 33, 20, 31), bats in 91% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Thunder: 16 inns avg 25.0; context adj: opposition strength +8%. Notes: 3 market source(s) for fair price; model 0.847 vs market 0.710; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Sydney Thunder vs Sydney Sixers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 71% for 50+ runs; form 25.7 runs/inn recency-weighted T20 (n_eff 39.0; last 5: 94, 19, 33, 20, 31), bats in 91% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Thunder: 16 inns avg 25.0; context adj: opposition strength +8%. Notes: 3 market source(s) for fair price; model 0.847 vs market 0.708; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
@@ -66,8 +68,8 @@ Matches starting in next 168h: **44**, markets priced: **465**, value bets: **22
 - **South Africa (W) vs India (W) / To score a Half-Century / Pratika Rawal 50+ no** - why: Model 76% vs market 68% for 50+ runs; form 45.1 runs/inn recency-weighted ODI (n_eff 18.6; last 5: 0, 59, 61, 100, 46), bats in 89% of games played; venue unknown/unmatched (venue terms neutral). Notes: 4 market source(s) for fair price; model 0.761 vs market 0.680; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.5%, model 0.1106, market 0.1342
+- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.2%, model 0.1097, market 0.1342
 
 Unmatched team names (add to mappings/teams.csv): Ajk Jaguars (male), Amucc (male), Bangladesh W U19 (female), Baroda U23 (male), Dm Jamali Region (male), Fata Cheetahs (male), Karnataka U23 (male), Lahore Eagles (male), Larkana Bulls (male), Melbourne Pirates (male), Melbourne Wolves (male), Mountaineers (male), Scorpions (male), Sialkot Bisons (male), Tamil Nadu U23 (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Uttar Pradesh U23 (male), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female), Victorian Royals (male)
 
-Runtime 256.2s. Snapshot: `odds_20261217T213742Z.jsonl.gz`
+Runtime 239.0s. Snapshot: `odds_20261217T223044Z.jsonl.gz`

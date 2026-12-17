@@ -1,14 +1,4 @@
 {
- "female|Bangladesh Women|New Zealand Women|2026-12-17|batter_milestone||Sharmin Akhter 50+ yes|49.5|over": {
-  "edge": 0.0598,
-  "start_utc": "2026-12-17T22:00:00Z",
-  "alerted_at": "2026-12-15T15:34:34.988641+00:00"
- },
- "female|Bangladesh Women|New Zealand Women|2026-12-17|top_batter_team|New Zealand Women|Brooke Halliday||": {
-  "edge": 0.0952,
-  "start_utc": "2026-12-17T22:00:00Z",
-  "alerted_at": "2026-12-16T05:33:11.478253+00:00"
- },
  "female|Australia Women|Sri Lanka Women|2026-12-18|batter_milestone||Beth Mooney 50+ no|49.5|under": {
   "edge": 0.1472,
   "start_utc": "2026-12-18T04:30:00Z",
@@ -44,11 +34,6 @@
   "start_utc": "2026-12-18T04:30:00Z",
   "alerted_at": "2026-12-16T12:34:02.778766+00:00"
  },
- "female|Bangladesh|New Zealand Women|2026-12-17|top_batter_team|New Zealand Women|Brooke Halliday||": {
-  "edge": 0.0969,
-  "start_utc": "2026-12-17T22:00:00Z",
-  "alerted_at": "2026-12-16T13:34:07.372271+00:00"
- },
  "male|Namibia|Nepal|2026-12-18|batter_milestone||Aasif Sheikh 50+ yes|49.5|over": {
   "edge": 0.0982,
   "start_utc": "2026-12-18T03:15:00Z",
@@ -74,11 +59,6 @@
   "start_utc": "2026-12-19T08:30:00Z",
   "alerted_at": "2026-12-16T19:40:19.970317+00:00"
  },
- "female|Bangladesh|New Zealand Women|2026-12-17|batter_milestone||Sharmin Akhter Supta 50+ yes|49.5|over": {
-  "edge": 0.0602,
-  "start_utc": "2026-12-17T22:00:00Z",
-  "alerted_at": "2026-12-16T19:51:26.152895+00:00"
- },
  "male|Uganda|United Arab Emirates|2026-12-18|batter_milestone||Muhammad Shahdad 50+ yes|49.5|over": {
   "edge": 0.0871,
   "start_utc": "2026-12-18T03:15:00Z",
@@ -98,11 +78,6 @@
   "edge": 0.0524,
   "start_utc": "2026-12-18T04:30:00Z",
   "alerted_at": "2026-12-16T19:51:26.152895+00:00"
- },
- "female|Bangladesh|New Zealand Women|2026-12-17|batter_milestone||Nigar Sultana Joty 50+ yes|49.5|over": {
-  "edge": 0.1038,
-  "start_utc": "2026-12-17T22:00:00Z",
-  "alerted_at": "2026-12-17T02:34:30.177688+00:00"
  },
  "female|Australia|Sri Lanka Women|2026-12-18|batter_runs||Georgia Voll under 36.5|36.5|under": {
   "edge": 0.0744,
@@ -203,5 +178,10 @@
   "edge": 0.0619,
   "start_utc": "2026-12-19T08:15:00Z",
   "alerted_at": "2026-12-17T21:30:46.024937+00:00"
+ },
+ "male|Dubai Capitals|Gulf Giants|2026-12-18|bowler_wickets||Mustafizur Rahman over 1.5|1.5|over": {
+  "edge": 0.0913,
+  "start_utc": "2026-12-18T14:30:00Z",
+  "alerted_at": "2026-12-17T22:34:41.125885+00:00"
  }
 }
