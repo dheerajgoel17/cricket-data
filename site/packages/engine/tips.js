@@ -220,8 +220,10 @@ const MORE_STAKE = /\b(?:add(?:ed|ing)?|again|double|reload|top\s+up|(?:one|some
 const sameWords = (a, b) => {
   if (a === b) return true;
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
-  if (short.length < 10 || !long.includes(short)) return false;
-  return !MORE_STAKE.test(long.replace(short, " "));
+  if (!long.includes(short) || (short.length < 10 && !/\d/.test(short))) return false;
+  const rest = long.replace(short, " ");
+  if (/^[\s/|\-–—]*one more line[\s/|\-–—]*$/i.test(rest)) return true; // the same short pick followed by its continuation note
+  return !MORE_STAKE.test(rest);
 };
 /** The words of a post with its numbers taken out: a post and its cross-post a moment later that differ only in the line ("61 Yes" on X, "62 Yes" on Telegram). */
 const wordsNoNumbers = (t) => canonText(t).replace(/\d+(?:\.\d+)?/g, "#");
