@@ -1,6 +1,7 @@
 """The run manifest helper: hashes, failure class, safe sending, and the workflows that call it."""
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -57,8 +58,18 @@ def test_without_the_status_secrets_there_is_no_send_and_a_send_error_is_only_a_
 def test_every_named_production_workflow_posts_its_manifest():
     for name in NAMED:
         text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8")
-        assert text.count("scripts/run_manifest.py") == 1, name
+        assert text.count("python3 scripts/run_manifest.py") == 1, name
         assert "name: Run manifest" in text, name
         assert f"--job {name} " in text, name
         assert "github.event_name != 'pull_request'" in text, name
         assert "STATUS_BEAT_TOKEN" in text and "STATUS_URL" in text, name
+
+
+def test_sparse_checkout_workflows_include_the_manifest_script():
+    """A sparse checkout that omits the script fails before run_manifest.py can report anything."""
+    for name in NAMED:
+        text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8")
+        m = re.search(r"sparse-checkout:\s*\|\n((?:\s+.*\n)+)", text)
+        if not m:
+            continue
+        assert "scripts/run_manifest.py" in m.group(1), name
