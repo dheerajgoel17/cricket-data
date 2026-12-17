@@ -8,7 +8,7 @@
   "players": [],
   "result": "draw",
   "result_margin": "",
-  "source": "multi(crex,crex)",
+  "source": "crex",
   "status": "cricsheet_missing",
   "team_a": "Titans",
   "team_b": "Lions",
