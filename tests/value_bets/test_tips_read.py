@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from value_bets import tips_read
+from value_bets import tips_parse, tips_read
 from value_bets.tips_read import ACTIONABLE, rules_intent, verdict
 
 GOLDEN = json.loads((Path(__file__).parent / "golden_tips.json").read_text(encoding="utf-8"))
@@ -275,6 +275,15 @@ def test_a_models_plays_become_picks_only_with_words_and_numbers_from_the_post()
     assert (exchange["side"], exchange["line"], exchange["odds"], exchange["units"]) == ("over", 207.5, 2.0, 0.5)
     fow = tips_read.play_pick({"market": "fall_of_wicket", "subject": "Adelaide", "stat": "", "side_word": "Over", "line_text": "119.5", "price_text": "1.90", "action": "back", "number": "4", "quote": ""}, "Adelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90")
     assert fow["market"] == "fow_4" and fow["line"] == 119.5
+
+
+def test_a_session_play_keeps_the_bat_first_condition_from_the_post():
+    text = "MIE 10 Over Runs\n\n78 Not 🔻\n\n#ILT20\n\nValid only if MI E Bats First"
+    play = {"market": "session_runs", "subject": "MIE", "stat": "", "side_word": "Not", "line_text": "78", "price_text": "", "action": "back", "number": "10", "quote": ""}
+    pick = tips_read.play_pick(play, text)
+    assert (pick["market"], pick["side"], pick["line"]) == ("overs_10_bf", "under", 77.5)
+    assert tips_read.same_bets([tips_parse.parse_tip_text(text)], [pick])
+    assert tips_read.play_pick(play, text.replace("Valid only if MI E Bats First", ""))["market"] == "overs_10"
 
 
 def test_two_readers_must_find_the_same_plays_and_one_reader_stands_alone_when_the_other_is_resting():
