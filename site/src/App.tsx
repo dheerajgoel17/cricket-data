@@ -9,10 +9,13 @@ import { EmptyState } from "@/components/app/empty-state";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/data";
 import { initGa, track, trackPage } from "@/lib/ga";
+import { setTitle } from "@/lib/title";
 
 function NotFoundPage() {
+  setTitle("Page not found");
   return (
     <EmptyState
+      titleAs="h1"
       title="Page not found"
       body="This address may have changed."
       action={<Button asChild variant="secondary" className="h-control rounded-full"><Link to="/">Back to fixtures</Link></Button>}

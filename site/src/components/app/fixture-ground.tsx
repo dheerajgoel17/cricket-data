@@ -219,7 +219,7 @@ function GroundMatches({ list, pageSize, preferUpcoming }: { list: any[]; pageSi
     id,
     <span key={id} className="inline-flex items-center gap-hair">
       {label}
-      <span className="tabular-nums text-muted-foreground">{parts[id].length}</span>
+      <span className="tabular-nums">{parts[id].length}</span>
     </span>,
   ]);
   return (
@@ -287,7 +287,7 @@ function GroundFilterBar({ fx, fmt, gender, onFmt, onGender }: {
         <PillGroup chips layoutId="ground-format" label="Format" value={fmt} onChange={onFmt} className="min-w-0 flex-1"
           items={formats.flatMap(([f, n]) => {
             const count = gender ? fx.filter((x) => (x.fmt || "T20") === f && (x.gender === gender || (!x.gender && gender === "male"))).length : n;
-            return gender && !count ? [] : [[f, <span key={f} className="flex items-center gap-tight">{f}<span className="text-footnote opacity-70">{count}</span></span>] as [string, React.ReactNode]];
+            return gender && !count ? [] : [[f, <span key={f} className="flex items-center gap-tight">{f}<span className="text-footnote">{count}</span></span>] as [string, React.ReactNode]];
           })} />
         {both ? (
           <FilterButton label={gl} count={(gender ? 1 : 0)} onClick={() => setOpen(true)} />

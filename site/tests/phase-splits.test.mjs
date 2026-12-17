@@ -119,6 +119,7 @@ test("playerPhaseRows keeps last N with ph; teamPhaseRows sums faced phases only
   ];
   const rows = playerPhaseRows(bat, { fmt: "T20", lastN: 8, teamName: () => "Beta" });
   assert.equal(rows.length, 2);
+  assert.equal(rows[0].label, "Beta · 01-01");
   assert.deepEqual(rows[0].runs, [10, 20, 5]);
   assert.deepEqual(rows[1].runs, [null, 15, null]);
   const team = teamPhaseRows([{ name: "A", p: 0, bat }], { fmt: "T20" });

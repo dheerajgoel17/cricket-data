@@ -133,7 +133,7 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Entity hero | `EntityHero` | Player / team / league / venue identity strip |
 | Page atmosphere / hero wash | `HeroWash` (+ `engine/entity-accents.js`) | Hero-bound wash on player/team (scrolls with identity); elevated canvas everywhere |
 | Page header (shell) | layout `Header` + `TabTitle` | Top chrome; tab pages (except Fixtures) put the title in the bar via `TabTitle` / `HeaderActions` — app twin is `AppHeader title=` |
-| Empty section | `EmptyState` | Any list / unknown / error that can be empty — **not** `EmptyNote` (deprecated alias only) |
+| Empty section | `EmptyState` | Any list / unknown / error that can be empty — **not** `EmptyNote` (deprecated alias only); a route-level empty state passes `titleAs="h1"` so the 404 keeps a real heading |
 | 404 | `EmptyState` in `App.tsx` | Catch-all `*` route |
 | Forms | `LiveForm`, `Field`, `Segmented` (`forms.tsx`) | Pair tool, contact-ish inputs, live filters |
 | Metric / stat tile | `Metric`, `StatTile`, `StatGridCards` | Glance figures on Player / Odds / ResultView |
@@ -176,6 +176,14 @@ See [Floating navigation dock](#floating-navigation-dock) for the shared app and
 | `lg` (1024+) | Sidebar nav; `DetailSplit` + `StickyPanel` (asymmetric chart \| Lines rail); Fancy `CardGrid`; Fixture Form two teams; `lg:mx-0` ends table bleed |
 
 Details per surface: [Endpoint matrix (web)](#endpoint-matrix-web).
+
+### Layer order and responsive guards
+
+Web layers are fixed: sticky filter band `z-30`, header `z-50`, floating dock `z-60`, overlay `z-70`. Every portaled overlay — dialog, sheet, popover, dropdown, select, tooltip — uses the shared `overlay-layer` utility, so it is never behind the dock (this is the bug where the Saved sign-in/search dialog and the tab bar fought for the bottom of the screen). Dialog and sheet overlays use the same layer as their panel.
+
+Fields are at least `1rem` on `(pointer: coarse)` (before: `select` 13px and inputs 14px at `md+`, which made iOS Safari zoom the page on focus). The rule is capability-based, not a width guess, so a mouse-driven narrow window keeps the denser desktop controls. Pages must not disable zoom.
+
+Heat cells put the token-colour wash in the background and the number in `text-foreground`. A tinted fill such as `bg-primary/45` or `bg-miss/45` must not also colour the value: the stronger the wash, the lower that contrast becomes (and a page tint changes the surface underneath). `miss` is `#ff6b6b` (7.0:1 on the canvas, 6.1:1 on card); solid miss fills keep dark ink.
 
 ### Stats-table headers and bleed
 

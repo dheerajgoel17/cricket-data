@@ -193,7 +193,7 @@ export function FixturePage() {
   if (isLoading && !fx) return <div className="flex flex-col gap-stack"><MatchHeaderSkeleton /><RowsSkeleton /></div>;
   if (!fx) return (
     <div className="flex flex-col items-stretch gap-snug pt-snug">
-      <EmptyState title="Fixture gone" body="That match is no longer in the schedule." />
+      <EmptyState titleAs="h1" title="Fixture gone" body="That match is no longer in the schedule." />
       <Button asChild variant="secondary" className="w-fit rounded-full"><Link to="/">Back to fixtures</Link></Button>
     </div>
   );

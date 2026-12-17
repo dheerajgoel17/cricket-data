@@ -243,12 +243,14 @@ function Trends({ points, current, onPick }: { points: any[]; current: string; o
         <Info label="About season by season" className="-mr-tight"><p>Seasons with at least three counted matches, matches that count for summary markets only (void games out). Tap a bar to open that season.</p></Info>
       </div>
       <PillGroup layoutId={`trend-${id}`} label="Measure" value={metric} onChange={setMetric} items={TREND_METRICS.map((x: any) => [x.id, x.label] as [string, string])} />
-      <div role="img" aria-label={`${m.label} by season: ${points.map((p, i) => `${p.label} ${read(i)}`).join(", ")}`} className="flex h-28 items-end gap-hair border-b border-hairline">
-        {points.map((p, i) => (
-          <button key={p.key} type="button" aria-label={`${p.label}: ${read(i)}`} aria-pressed={p.key === current} title={`${p.label}: ${read(i)}`} onClick={() => onPick(p.key)} className="group flex h-full min-w-0 flex-1 items-end outline-none">
-            <span className={cn("w-full rounded-t-[3px] transition-colors", p.key === current ? "bg-primary" : "bg-foreground/25 group-hover:bg-foreground/40 group-focus-visible:bg-foreground/40")} style={{ height: `${Math.max(((vals[i] ?? 0) / top) * 100, 3)}%` }} />
-          </button>
-        ))}
+      <div className="-mx-inset overflow-x-auto px-inset [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div role="group" aria-label={`${m.label} by season: ${points.map((p, i) => `${p.label} ${read(i)}`).join(", ")}`} className="flex h-28 min-w-full items-end gap-hair border-b border-hairline">
+          {points.map((p, i) => (
+            <button key={p.key} type="button" aria-label={`${p.label}: ${read(i)}`} aria-pressed={p.key === current} title={`${p.label}: ${read(i)}`} onClick={() => onPick(p.key)} className="group flex h-full min-w-6 flex-1 items-end rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+              <span className={cn("w-full rounded-t-[3px] transition-colors", p.key === current ? "bg-primary" : "bg-foreground/25 group-hover:bg-foreground/40 group-focus-visible:bg-foreground/40")} style={{ height: `${Math.max(((vals[i] ?? 0) / top) * 100, 3)}%` }} />
+            </button>
+          ))}
+        </div>
       </div>
       <div className="grid grid-cols-3 items-center text-footnote tabular-nums text-muted-foreground">
         <span>{points[0].label}</span>

@@ -8,13 +8,14 @@ export function heatStep(value: number, line: number): -2 | -1 | 0 | 1 | 2 {
   return -2;
 }
 
-/** Tailwind classes for a heat step. Tokens only (primary / miss / amber). */
+/** Tailwind classes for a heat step. The fill carries the colour; the value stays in foreground ink
+ * so its contrast does not fall as the tint gets stronger (or as the page tint changes the card). */
 export function heatClass(step: -2 | -1 | 0 | 1 | 2): string {
-  if (step === 2) return "bg-primary/45 text-primary";
-  if (step === 1) return "bg-primary/20 text-primary";
-  if (step === 0) return "bg-amber/25 text-amber";
-  if (step === -1) return "bg-miss/20 text-miss";
-  return "bg-miss/45 text-miss";
+  if (step === 2) return "bg-primary/45 text-foreground";
+  if (step === 1) return "bg-primary/20 text-foreground";
+  if (step === 0) return "bg-amber/25 text-foreground";
+  if (step === -1) return "bg-miss/20 text-foreground";
+  return "bg-miss/45 text-foreground";
 }
 
 /** Hit-rate (0–1) as the same five-step scale. Null is muted. */

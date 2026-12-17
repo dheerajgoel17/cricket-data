@@ -110,7 +110,7 @@
     },
     "miss": {
       "$type": "color",
-      "$value": "#ff0000"
+      "$value": "#ff6b6b"
     },
     "dnp": {
       "$type": "color",
