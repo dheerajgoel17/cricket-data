@@ -20,8 +20,24 @@ def _out(tmp_path):
 
 def _load(out):
     M = json.loads((out / "matches.json").read_text())
+    for name in ("ov", "fow", "fowb"):  # optional columns live in their own files (store.loadColumns)
+        f = out / f"matches-{name}.json"
+        if f.exists():
+            M.update(json.loads(f.read_text()))
     IX = json.loads((out / "index.json").read_text())
     return M, IX
+
+
+def test_matches_optional_columns_are_written_as_their_own_column_files(tmp_path):
+    z, data, out, exp = _out(tmp_path)
+    B.build(z, data, out, None, workers=1)
+    M = json.loads((out / "matches.json").read_text())
+    assert not ({"ov", "fow", "fowb"} & set(M))  # the home first load no longer carries the tapes
+    assert {"inn", "tg", "dd"} <= set(M)  # core columns stay where the engine reads them
+    for name in ("ov", "fow", "fowb"):
+        doc = json.loads((out / f"matches-{name}.json").read_text())
+        assert list(doc) == [name]
+        assert len(doc[name]) == len(M["id"]) and doc[name] == _load(out)[0][name]
 
 
 def test_build_outputs_and_meta(tmp_path):
@@ -142,8 +158,9 @@ def test_player_shards_hold_rows_and_partnerships(tmp_path):
     # partnerships live in the shard of the lower player index
     duck = IX["players"]["id"].index(synth.pid(synth.DUCKETT))
     lo, hi = sorted((brook, duck))
-    shard_lo = json.loads((out / "p" / f"{int(IX['players']['id'][lo], 16) % n_shard:02d}.json").read_text())
-    pt = shard_lo["pt"]
+    sh = int(IX['players']['id'][lo], 16) % n_shard
+    assert "pt" not in json.loads((out / "p" / f"{sh:02d}.json").read_text())
+    pt = json.loads((out / "p" / f"{sh:02d}-pt.json").read_text())["pt"]
     rows = [k for k in range(len(pt["a"])) if (pt["a"][k], pt["b"][k]) == (lo, hi) and pt["o"][k] == 1]
     assert len(rows) == 15  # one opening stand in each of 10 T20s, 4 ODIs and the short T20
 
@@ -199,8 +216,8 @@ def test_phase_companion_is_on_the_player_file_and_agrees_with_the_innings(tmp_p
     brook = IX["players"]["id"].index(synth.pid(synth.BROOK))
     sh = int(synth.pid(synth.BROOK), 16) % IX["nshard"]
     d = json.loads((out / "p" / f"{sh:02d}.json").read_text())
-    assert "pr" not in d
-    ph = d["ph"]
+    assert "pr" not in d and "ph" not in d  # the phase family is its own file
+    ph = json.loads((out / "p" / f"{sh:02d}-ph.json").read_text())["ph"]
     mine = [k for k in range(len(ph["p"])) if ph["p"][k] == brook]
     assert mine
     bat = d["bat"]
@@ -1164,10 +1181,13 @@ def test_matchup_companions_on_player_shards(tmp_path):
     assert IX.get("mw") == 1
     n_shard = IX["nshard"]
     brook = IX["players"]["id"].index(synth.pid(synth.BROOK))
-    shard = json.loads((out / "p" / f"{int(synth.pid(synth.BROOK), 16) % n_shard:02d}.json").read_text())
-    assert "mw" in shard and shard["mw"]["p"]
+    sh = int(synth.pid(synth.BROOK), 16) % n_shard
+    shard = json.loads((out / "p" / f"{sh:02d}.json").read_text())
+    assert "mw" not in shard  # the matchup family is its own file
+    mw = json.loads((out / "p" / f"{sh:02d}-mw.json").read_text())["mw"]
+    assert mw["p"]
     # at least one innings has pace or spin balls
-    assert any(shard["mw"]["pb"][k] or shard["mw"]["sb"][k] for k in range(len(shard["mw"]["p"])) if shard["mw"]["p"][k] == brook)
+    assert any(mw["pb"][k] or mw["sb"][k] for k in range(len(mw["p"])) if mw["p"][k] == brook)
 
 
 def _store_matches(data_dir, rows):

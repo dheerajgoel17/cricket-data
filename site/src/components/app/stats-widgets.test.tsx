@@ -23,6 +23,8 @@ Element.prototype.scrollTo = () => {};
 
 beforeAll(async () => {
   data.store = await createStore({ fetchJson: async (p: string) => JSON.parse(readFileSync(join(base, p), "utf8")) });
+  await data.store.loadColumns(["ov", "fow", "fowb"]);
+  for (let p = 0; p < data.store.P.id.length; p++) await data.store.loadPlayerFamilies(p);
 });
 
 // t20_00: Alpha bat first for 30 (10 + 20), Beta chase a stated target of 31 at Beta Oval

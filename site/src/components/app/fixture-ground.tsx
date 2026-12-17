@@ -16,6 +16,7 @@ import { FORMATS } from "@cricket/engine/util.js";
 import { useData } from "@/lib/data";
 import { useFixtures } from "@/hooks/useEngine";
 import { useNow } from "@/lib/clock";
+import { useMatchColumns } from "@/hooks/useMatchColumns";
 import { matchDateLabel, odds, pc } from "@/lib/format";
 import {
   defaultGroundMatchPhase, filterGames, genderFilterLabel, GROUND_SMALL, groundGames, GROUND_MATCH_PHASES, groundSummary,
@@ -123,7 +124,9 @@ function GroundStats({ store, venueIndexes, fmt, gender, fx }: { store: any; ven
     venue: venueIndexes,
     gender: gender === "female" ? 1 : gender === "male" ? 0 : null,
   }) as number[], [store, venueIndexes, fmtName, gender]);
-  const s = useMemo(() => groundSummary(store, ms, fmtName), [store, ms, fmtName]);
+  const ready = useMatchColumns(["ov"]);
+  const s = useMemo(() => (ready ? groundSummary(store, ms, fmtName) : null), [store, ms, fmtName, ready]);
+  if (!ready || !s) return null;
   const hi = s.highestFirst;
   const showPp = s.powerplayOvers != null;
   // Always 2x2: when the format has no powerplay, Extras fills the fourth cell.

@@ -28,6 +28,7 @@ import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, overs
 import { FORMATS, isMultiDay } from "@cricket/engine/util.js";
 import { useLiveMatch } from "@/hooks/useLive";
 import { useData } from "@/lib/data";
+import { useMatchColumns } from "@/hooks/useMatchColumns";
 import { useLinesLive } from "@/hooks/useLinesLive";
 import { HeaderActions, useHeaderFlush } from "@/lib/header-slot";
 import { abbr, fixtureStart, num, odds, pc, shortVenue } from "@/lib/format";
@@ -98,7 +99,14 @@ type Props = { fx: any; teams: [string, number][]; fmt: string; q: Record<string
  * opens `/fixture/:id/fancy` with the median, a chart of every recent match against the line, over / under shares and fair prices, and a tappable line ladder. Filters
  * (window + ground) sit behind the same chip row + Filters button pattern as Player props.
  */
-export function MatchFancy({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: Props) {
+export function MatchFancy(props: Props) {
+  // The Fancy markets read the over tape (overs_* / first_over) and fall-of-wicket runs: fetch those optional columns with this view, never on the page before it.
+  const ready = useMatchColumns(["ov", "fow"]);
+  if (!ready) return <FancySkeleton />;
+  return <MatchFancyBody {...props} />;
+}
+
+function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: Props) {
   const { store } = useData();
   const nav = useNavigate();
   const { match: liveMatch } = useLiveMatch(fx);

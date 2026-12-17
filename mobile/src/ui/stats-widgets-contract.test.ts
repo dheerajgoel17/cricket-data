@@ -51,6 +51,8 @@ describe("the fixture holds what the widgets read", () => {
   let store: any;
   beforeAll(async () => {
     store = await createStore({ fetchJson: async (p: string) => JSON.parse(readFileSync(join(base, p), "utf8")) });
+    await store.loadColumns(["ov", "fow", "fowb"]);
+    for (let p = 0; p < store.P.id.length; p++) await store.loadPlayerFamilies(p);
   });
 
   it("a batter has how-out kinds, phase runs and a hit-rate curve", async () => {

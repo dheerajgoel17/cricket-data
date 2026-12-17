@@ -44,6 +44,7 @@ export function useFancyCards(enabled = true) {
     gcTime: FEED_GC_MS,
     placeholderData: (prev: FancyCard[] | undefined) => prev,
     queryFn: async (): Promise<FancyCard[]> => {
+      await store.loadColumns(["ov", "fow"]); // the scored markets read the over tape and fall-of-wicket runs
       const out: FancyCard[] = [];
       let shown = 0, at = 0;
       for (const f of fixtures) {

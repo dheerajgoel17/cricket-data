@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
 import { EmptyState } from "./empty-state";
 import { useData } from "@/lib/data";
+import { useMatchColumns } from "@/hooks/useMatchColumns";
 
 /**
  * Chase win-probability line from matches.json ov/fow/tg using the backtested RRR heuristic
@@ -55,8 +56,9 @@ export function WinProbPlot({
 /** Fixture chase win-prob: second innings only, when Base published a target + over tape. */
 export function FixtureWinProb({ fx, className }: { fx: any; className?: string }) {
   const { store } = useData();
+  const ready = useMatchColumns(["ov", "fow"]);
   const model = useMemo(() => {
-    if (!store?.M || !fx) return null;
+    if (!ready || !store?.M || !fx) return null;
     const m = matchIndexForFixture(store, fx);
     if (m < 0) return null;
     const M = store.M;
@@ -74,9 +76,9 @@ export function FixtureWinProb({ fx, className }: { fx: any; className?: string 
     const teamIx = M.inn[m]?.[1]?.[0];
     const team = teamIx >= 0 ? store.teamName?.(teamIx, true) || "Chase" : "Chase";
     return { series, team, fmt };
-  }, [store, fx]);
+  }, [store, fx, ready]);
 
-  if (!store?.M) return null;
+  if (!store?.M || !ready) return null;
   if (!model) {
     return (
       <div className={className}>

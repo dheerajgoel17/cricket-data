@@ -28,6 +28,7 @@ const base = join(import.meta.dirname, "../../tests/fixtures/data");
 
 beforeAll(async () => {
   data.store = await createStore({ fetchJson: async (p: string) => JSON.parse(readFileSync(join(base, p), "utf8")) });
+  await data.store.loadColumns(["ov", "fow", "fowb"]);
   data.rz = new Resolver(data.store);
 });
 

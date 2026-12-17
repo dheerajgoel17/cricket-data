@@ -11,6 +11,7 @@ import { createStore } from "../packages/engine/store.js";
 export async function buildDoc({ dataDir, linesPath, now = Date.now() }) {
   const read = async (p) => JSON.parse(await readFile(p, "utf8"));
   const store = await createStore({ fetchJson: (p) => read(join(dataDir, p)) });
+  await store.loadColumns(["ov", "fow"]); // the market history reads the over tape and fall-of-wicket runs
   const [doc, fixtures] = await Promise.all([read(linesPath), store.loadFixtures()]);
   if (!fixtures.length) throw new Error("no fixtures in the built data");
   const alerts = fancyEdgeAlerts({ store, doc, fixtures, now });

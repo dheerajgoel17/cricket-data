@@ -7,6 +7,7 @@ import { groundPhaseHeat, phaseWindows, playerPhaseRows, teamPhaseRows } from "@
 import { heatGridRows } from "@/lib/heat";
 import { HeatGrid } from "./heat-grid";
 import { Section } from "./page";
+import { useMatchColumns } from "@/hooks/useMatchColumns";
 
 function emptyCaption(rows: { values: (number | null)[] }[]) {
   return rows.every((r) => r.values.every((v) => v == null))
@@ -16,8 +17,9 @@ function emptyCaption(rows: { values: (number | null)[] }[]) {
 
 /** Venue 1st/2nd phase averages, plus this match when the history row is in. */
 export function GroundPhaseHeat({ store, ms, fmt, fx }: { store: any; ms: number[]; fmt: string; fx?: any }) {
-  const model = useMemo(() => groundPhaseHeat(store, ms, fmt, fx), [store, ms, fmt, fx]);
-  if (!model) return null;
+  const ready = useMatchColumns(["ov"]);
+  const model = useMemo(() => (ready ? groundPhaseHeat(store, ms, fmt, fx) : null), [store, ms, fmt, fx, ready]);
+  if (!ready || !model) return null;
   return (
     <Section title="Phase runs" aside={<span className="text-footnote tabular-nums text-muted-foreground">PP · middle · death</span>}>
       <HeatGrid title="Phase runs" cols={model.cols} rows={heatGridRows(model.rows)} caption={emptyCaption(model.rows)} />
@@ -30,6 +32,7 @@ export function PlayerPhaseHeat({ store, playerIdx, fmt }: { store: any; playerI
   const q = useQuery({
     queryKey: ["player-phase", playerIdx, fmt],
     queryFn: async () => {
+      await store.loadPlayerFamilies(playerIdx, ["ph"]);
       const { bat } = await store.playerRows(playerIdx);
       return playerPhaseRows(bat as any[], { fmt, lastN: 8, teamName: (i: number) => store.teamName(i, true) } as any);
     },

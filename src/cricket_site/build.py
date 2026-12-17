@@ -5,9 +5,12 @@
 Everything here is stdlib-only. Output (all JSON, columnar, deterministic):
   meta.json      freshness, counts, rules
   index.json     players / teams / venues / events / umpires tables
-  matches.json   one column per field, one entry per match (+ per-innings market aggregates)
-  p/NN.json      player shards: batting rows, bowling spells, partnerships keyed by the lower player index;
-                 companion `mw` (batter vs pace/spin) and `bw` (bowler vs LHB/RHB) from profile style/hand; companion `ph` (PP / middle / death) when deliveries exist
+  matches.json   one column per field, one entry per match (+ per-innings market aggregates); without the optional tapes below
+  matches-ov.json / matches-fow.json / matches-fowb.json   the optional per-innings columns (`ov`, `fow`, `fowb`), same columnar shape,
+                 fetched by the views that draw them (`store.loadColumns`), never on the home first load
+  p/NN.json      player shards: batting rows, bowling spells, fielding and XI; the optional families sit in their own
+                 p/NN-mw.json (batter vs pace/spin), p/NN-bw.json (bowler vs LHB/RHB), p/NN-ph.json (PP / middle / death) and
+                 p/NN-pt.json (partnerships) files and are loaded with store.loadPlayerFamilies when a view reads them
   um/NN.json     umpire shards: on-field stands + DRS reviews (same NSHARD as players)
   ev/E.json      the batting, bowling and fielding rows of one named competition (E = its index in `index.events`), same columns as the player files; read only by the Leagues stats so a season needs one file, not every player file. `index.ev` lists the E that exist
   pp/NN.json     batting progression (runs after 10 / 20 / 30 / 50 / 75 / 100 / 150 balls faced), same shard number, read only by the live rows of the tables
@@ -53,6 +56,7 @@ from .sides import SAME_SIDE, find_scheduled, one_day, one_team, same_pair, yout
 
 NSHARD = 64
 SCHEMA = 1
+PLAYER_FAMILIES = ("mw", "pt", "ph", "bw")
 NEUTRAL_VENUE = re.compile(r"dubai|sharjah|abu dhabi|zayed|dhabi|al amerat|muscat|doha", re.I)
 
 
@@ -1041,6 +1045,10 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     cols["fowb"] = A.get("fowb") or [[] for _ in A["ms"]]
     cols["tg"] = A.get("tg") or [[None for _ in row] for row in A["inn"]]
     cols["dd"] = A.get("dd") or [[] for _ in A["ms"]]
+    # The per-innings tapes are optional: views that draw them fetch their own file through store.loadColumns (engine/store.js),
+    # so the home first load only gets the core rows. Same columnar JSON shape, one file per column.
+    for name in ("ov", "fow", "fowb"):
+        (out / f"matches-{name}.json").write_text(dump({name: cols.pop(name)}), encoding="utf-8")
     (out / "matches.json").write_text(dump(cols), encoding="utf-8")
     ps = A["pstat"]
     pcols = {"id": A["pids"], "nm": [names.get(p, p) for p in A["pids"]],
@@ -1063,7 +1071,12 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     for e, d in sorted(A.get("evshards", {}).items()):
         (out / "ev" / f"{e}.json").write_text(dump({k: dict(v) for k, v in d.items()}), encoding="utf-8")
     for s, d in sorted(A["shards"].items()):
-        (out / "p" / f"{s:02d}.json").write_text(dump({k: dict(v) for k, v in d.items() if k != "pr" and (k not in ("ph", "mw", "bw") or v)}), encoding="utf-8")
+        # The optional companion families (`mw` batter vs pace/spin, `pt` partnerships, `ph` phase runs, `bw` bowler vs hand)
+        # are separate files beside the core shard; store.loadPlayerFamilies reads only the ones a view uses.
+        (out / "p" / f"{s:02d}.json").write_text(dump({k: dict(v) for k, v in d.items() if k != "pr" and k not in PLAYER_FAMILIES}), encoding="utf-8")
+        for name in PLAYER_FAMILIES:
+            # Written for every shard (empty when it has no such rows) so a view asking for a family never gets a 404.
+            (out / "p" / f"{s:02d}-{name}.json").write_text(dump({name: dict(d[name])}), encoding="utf-8")
         if d["pr"]:
             (out / "pp" / f"{s:02d}.json").write_text(dump(dict(d["pr"])), encoding="utf-8")
     for s, d in sorted((A.get("umshards") or {}).items()):
