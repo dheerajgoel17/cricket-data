@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/data";
 import { initGa, track, trackPage } from "@/lib/ga";
 import { setTitle } from "@/lib/title";
+import { LiveHotPoller } from "@/lib/live-polling";
 
 function NotFoundPage() {
   setTitle("Page not found");
@@ -82,6 +83,7 @@ export function App() {
   return (
     <>
       <LegacyHash />
+      <LiveHotPoller />
       <Analytics />
       <ErrorBoundary><Suspense fallback={<AppSkeleton />}>
         <Routes>

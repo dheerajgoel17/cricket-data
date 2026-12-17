@@ -41,6 +41,7 @@ const CHIP_CLEAR: Record<string, Record<string, string>> = {
 };
 import { useFixtures, useRunPlan } from "@/hooks/useEngine";
 import { useLiveDoc } from "@/hooks/useLive";
+import { useLiveHot } from "@/lib/live-polling";
 import { liveForFixture, lineNotIn, linePlayerTeam, lineStanding, playerFixtureAt } from "@cricket/engine/live.js";
 import { sameVenue } from "@cricket/engine/markets.js";
 import { matchPhase, matchSide, pickPricedMatch, teamIndexByName } from "@cricket/engine/next-match.js";
@@ -177,6 +178,7 @@ function PlayerScreen({ idx }: { idx: number }) {
   const current = useLiveDoc();
   const linked = useMemo(() => playerFixtureAt(current.data, q.start, FORMATS[fmtVal], { pid, player: name, book_name: bookName }, identity),
     [current.data, q.start, fmtVal, pid, name, bookName, identity]);
+  useLiveHot(linked?.match?.status === "live");
   const scopedDoc = useMemo(() => {
     if (!linked || !doc) return doc;
     const [a, b] = linked.match.teams;

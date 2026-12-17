@@ -9,6 +9,7 @@ import { loadArchive, loadSavedInplay } from "@/lib/feeds";
 import { linesQuery } from "@/lib/queries";
 import { useLinesLive } from "@/hooks/useLinesLive";
 import { useLiveDoc } from "@/hooks/useLive";
+import { useLiveHot } from "@/lib/live-polling";
 import { fixtureStart } from "@/lib/format";
 
 /** Runs an engine plan (cached by plan + hints). Every number the pages show comes from this, never from an LLM. */
@@ -93,7 +94,7 @@ export function usePricedFixtures() {
   const fx = useFixtures();
   const lines = useQuery(linesQuery);
   const live = useLiveDoc();
-  return useMemo(() => {
+  const data = useMemo(() => {
     const feed = bookFixtures(lines.data);
     const inplayCount = (live.data?.matches || []).filter((m: any) => m.status === "live" && m.inplayPriced).length;
     const haveBooks = feed.length + inplayCount > 0;
@@ -115,4 +116,6 @@ export function usePricedFixtures() {
     const last = priced.length ? Math.max(...priced.map((f) => fixtureStart(f).getTime())) : 0;
     return { loading: fx.isLoading, ready, all, fixtures, priced: haveBooks, through: priced.length ? new Date(last) : null, feedMatches: feed.length + inplayCount, doc: lines.data };
   }, [fx.data, fx.isLoading, lines.isLoading, lines.data, live.data]);
+  useLiveHot(data.fixtures.some((f: any) => fixtureState(f, liveForFixture(live.data, f)?.status) === "live"));
+  return data;
 }
