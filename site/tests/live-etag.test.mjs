@@ -15,9 +15,10 @@ test("the live ETag ignores only the clock and changes with the snapshot content
   assert.notEqual(a, changed);
 });
 
-test("a stale or partial snapshot has no validator", async () => {
+test("a stale fallback has no validator; a read warning is hashed as content", async () => {
   assert.equal(await liveEtag({ ...snapshot(), stale: true }), null);
-  assert.equal(await liveEtag({ ...snapshot(), unread: ["home"] }), null);
+  assert.match(await liveEtag({ ...snapshot(), unread: ["home"] }), /^"live-[0-9a-f]{64}"$/);
+  assert.notEqual(await liveEtag({ ...snapshot(), unread: ["home"] }), await liveEtag(snapshot()));
   assert.equal(await liveEtag(null), null);
 });
 
