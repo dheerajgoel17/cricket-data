@@ -118,6 +118,41 @@ def test_readers_put_deploy_first_and_cloudflare_second(monkeypatch):
     assert tips_read.enabled()
 
 
+def test_the_deploy_reader_gets_the_picture_as_an_image_part(monkeypatch, tmp_path):
+    import io
+
+    seen = {}
+
+    class Ctx(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def answer(req):
+        seen["body"] = json.loads(req.data or b"{}")
+        return Ctx(json.dumps({"choices": [{"message": {"content": json.dumps({"intent": "chatter", "closes": None, "side": "", "plays": [], "note": ""})}}]}).encode())
+
+    _reader_call(monkeypatch, tmp_path, answer)
+    reader = {"name": "deploy", "endpoint": "https://d.invalid/v1", "token": "t", "model": "m"}
+    photo = {"inline_data": {"mime_type": "image/jpeg", "data": "QUJD"}}
+    tips_read._ask(reader, "post", [], [], photo)
+    content = seen["body"]["messages"][1]["content"]
+    assert content[0] == {"type": "text", "text": content[0]["text"]}
+    assert content[1]["type"] == "image_url" and content[1]["image_url"]["url"] == "data:image/jpeg;base64,QUJD"
+
+
+def test_read_uses_telegram_image_bytes_when_given(monkeypatch):
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}])
+    tips_read._STATE.update({"history": {}, "entries": {}})
+    seen = {}
+    monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="", thread="", hint="": seen.update(photo=photo, img=img, thread=thread, hint=hint) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
+    photo = {"inline_data": {"mime_type": "image/png", "data": "QUJD"}}
+    tips_read.read("Back this", "t", photo_data=photo)
+    assert seen["photo"] == photo
+
+
 def test_the_deploy_reader_gets_a_json_object_reply_with_reasoning_off(monkeypatch, tmp_path):
     import io
 
@@ -139,6 +174,14 @@ def test_the_deploy_reader_gets_a_json_object_reply_with_reasoning_off(monkeypat
     got = tips_read._ask(reader, "post", [], [], None)
     assert got and got["intent"] == "chatter"
     assert seen["body"]["reasoning_effort"] == "none" and seen["body"]["response_format"] == {"type": "json_object"}
+
+
+def test_a_line_text_that_also_names_the_overs_uses_the_line_number():
+    text = "Delhi 20 Over Runs 218 Yes #SMAT"
+    play = {"market": "team_total_runs", "subject": "Delhi", "stat": "", "side_word": "yes", "line_text": "20 Over Runs 218",
+            "price_text": "", "action": "back", "number": "", "quote": "Delhi 20 Over Runs 218 Yes"}
+    pick = tips_read.play_pick(play, text)
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"]) == ("fancy", "team_total_runs", "Delhi", "over", 217.5)
 
 
 def test_an_over_prefixed_line_text_still_reads_the_number(monkeypatch):
@@ -192,7 +235,7 @@ def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypat
     monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
     tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "seeded": set()})
     seen = {}
-    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="", img="", thread="", hint="": seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
+    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="", img="", thread="", hint="", photo_data=None: seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
     loads = []
 
     def context(key):
@@ -394,7 +437,7 @@ def test_the_poll_log_line_says_which_readers_answered_and_what_fell_back(monkey
         tips_read._STATE.update(saved)
 
 
-def test_the_image_goes_to_the_models_as_ocr_text_not_as_a_picture(monkeypatch):
+def test_the_image_and_its_ocr_text_are_both_given_to_the_reader(monkeypatch):
     shared = [{"name": "a"}]
     monkeypatch.setattr(tips_read, "readers", lambda: shared)
     tips_read._STATE.update({"history": {}, "entries": {}})
@@ -402,7 +445,7 @@ def test_the_image_goes_to_the_models_as_ocr_text_not_as_a_picture(monkeypatch):
     monkeypatch.setattr(tips_read, "_photo", lambda url: {"inline_data": {}})
     monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="", thread="", hint="": seen.update(photo=photo, img=img) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
     tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "12:41 5G Over 243.5 1.90")
-    assert seen == {"photo": None, "img": "12:41 5G Over 243.5 1.90"}  # text stands in for the picture
+    assert seen == {"photo": {"inline_data": {}}, "img": "12:41 5G Over 243.5 1.90"}  # OCR text and the picture both go
     tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "")
     assert seen["photo"] == {"inline_data": {}}  # OCR found nothing: the picture still goes to a reader that can see it
 
