@@ -156,6 +156,10 @@ A feed is failing on an error or on 0 prices; `listed` says whether its answer w
 
 The first reading appears within 5 minutes; an incident needs two. "Checks have stopped" means the cron has not run for 15 minutes (Cloudflare dashboard -> Workers -> `status-page` -> Observability). Nothing deploys this Worker automatically: after changing `status/`, run step 1 again.
 
+**Run manifests.** The eight production scheduled workflows (site, value-bets, scraper-update, inplay, tips-poll, daily-update, balls-update, weekly-heal) end with a "Run manifest" step. `scripts/run_manifest.py` posts the outcome, failure class (the failed step id, or `cancelled` / `job-failed`), the GitHub run id and attempt and sha256 hashes of the listed input/output files (where they exist) to `POST /manifest` on the status Worker. It uses the existing `STATUS_URL` and `STATUS_BEAT_TOKEN` secrets; without them it does nothing, and a failed send is a warning, never a failed job. The Worker keeps one row per job in its D1 `run_manifests` table (created by the next check) and adds the expected slot (the latest scheduled slot) and the last successful time across failed attempts.
+
+`/admin` has a "Job run manifests" section: last success, latest scheduled slot, missed runs, the last attempt's status and failure class, run id/attempt, and the input/output hashes. A scheduled slot is missed once it is older than the job's `lateMin`, and a job is shown as delayed at the first missed slot and down once time since its last success exceeds `downMin` (`MANIFEST_JOBS` in `status/checks.js`); inplay, scraper-update, daily-update, balls-update and weekly-heal use those thresholds, while site, value-bets and tips-poll reuse the existing Website and data, Prices and Tips levels (typed with "freshness from ..."). Manifests are evidence only: they add no tracked check, incident or GitHub alert, so the public page and the existing self-closing alerts are unchanged. With no manifest yet the rows read Unknown ("No run manifest yet"); the rest of the page works as before. No new secret is needed: after changing `status/`, deploy the Worker as in step 1 and the workflows fill the table on their next runs.
+
 ## Alerts
 The status page and the data guard say what is wrong only to someone who looks. `.github/workflows/alerts.yml` (GitHub's own cron at :15 and :45, and by hand; not on the scheduler Worker, a late start does not matter here) turns three stuck states into **GitHub issues**, which GitHub notifies the repository owner of (web and email, by the owner's notification settings). The same mechanism the daily data update already uses for a stale download (`data-stale` label); no Telegram post: that channel is public and its bot secrets live in the Worker, not in GitHub. Code: `src/cricket_site/alerts.py`, tests `tests/site/test_alerts.py`.
 
@@ -374,7 +378,14 @@ In a three-way market, a single price on another selection cannot close an entry
 | `site.yml` | minute 50 of every hour |
 | `balls-update.yml` | minute 47 of every second hour (00, 02, ... 22) |
 | `tips-poll.yml` | every five minutes |
+| `balls-live.yml` | every five minutes |
 | `inplay.yml` | every minute (a run takes about a minute, so the next one starts when it finishes) |
+
+**Live ball log.** `balls-live.yml` reads the newest commentary pages for priced matches in play and appends changed
+events to `data/balls_live/<match_id>.jsonl` (an Actions cache, never committed). The key is the feed's event id, so a
+resend is an update, not a second ball; a changed payload writes `rev+1` and leaves the old version with
+`superseded_by`. After the match leaves the live list, the poll reconciles the current revisions against the scorecard
+and seeds the canonical `data/balls` rows (and `data/days` for multi-day games).
 
 For each job it reads the workflow's latest runs (`GET /repos/<repo>/actions/workflows/<file>/runs?branch=main&per_page=5`; pull-request dry runs are ignored, they commit nothing) and **skips** when a run was created since the slot began (GitHub's own cron firing late never doubles a run) or when one is queued or in progress (a run still "running" after 2 hours is stuck and does not block). Otherwise it starts the workflow: `POST .../dispatches` with `{"ref":"main"}` and the token as `Authorization: Bearer`. A slot that is handled costs no further calls; a failed call is retried after 5 minutes; one job failing never stops the others, and the cron handler never throws (it logs and counts). A late run still gets its slot: if the previous run is still going when a slot starts, the dispatch follows as soon as it has finished.
 
@@ -579,6 +590,39 @@ Owner setup, in order:
 6. **Restore drill** (needed to close DAT-4): make an **empty** database (never production), add its connection string as GitHub secret `TARGET_DB_URL`, and run the workflow with `mode=verify`. It downloads the newest backup, refuses a non-empty target, restores in one transaction, then requires every table in `public`, `private`, `auth`, `storage` and `supabase_migrations` to have exactly the row count read from the backup, and the core tables (`crex_players`, `crex_teams`, `match_state`, `inplay_lines`, `profiles`, `tips`) to be present. A local drill uses the same script: `TARGET_DB_URL=... BACKUP_PASSPHRASE=... scripts/restore_backup.sh FILE.dump.enc`. Record the date, the backup name and the tables/rows printed; **drill record: not yet run (2026-12-17)**.
 
 **Off-machine copy (handoff).** The private bucket is in the same Supabase project as the database, so it covers a bad migration or corrupted rows, not loss or compromise of the project. No other private object store is configured in the repository. Download the newest encrypted file from the bucket to an off-machine location (a password manager attachment or an encrypted disk) and keep the passphrase somewhere else; this is a manual handoff until the owner configures a private destination. Never put a dump in an Actions artifact, release, issue, commit or any other public place.
+
+## Database security hardening
+The 17 December 2026 advisor triage (audit F23 / DAT-6) is in `supabase/migrations/20261217_database_security_hardening.sql`. It changes function privileges, `search_path` settings and two policy expression shapes only: no rows, table grants, RLS switches or policy roles change. The live project's advisor list was not available to the change, so the migration touches only functions and policies the migrations create; re-run Security Advisor after applying. **This is not applied by merging:** an owner with database access must take the backup and run the migration and `scripts/verify_db_security.sql`.
+
+Triage: repository evidence confirms unnecessary grants (PostgreSQL's default PUBLIC execute on the trigger functions; `authenticated` on the token-gated writer RPCs), missing `search_path` on four non-SECURITY DEFINER functions, and per-row policy function calls. It does not confirm an exploitable critical path: the anon-callable writer RPCs check the random write token before doing anything, `is_ad_admin()` only reports the caller's own membership, `handle_new_user()` is a trigger function and not a callable RPC, and `inplay_log_latest` was already `service_role` only. Leaked-password protection is a real Auth setting but cannot be read or changed from SQL and remains an owner check; the per-row policy call is a performance warning. The migration is least-privilege hardening, not a fix for a demonstrated breach.
+
+Fixed by the migration (repository evidence):
+* PostgreSQL's default `PUBLIC` execute is removed from `handle_new_user()` (a SECURITY DEFINER trigger function) and the append-only trigger functions (`ad_placements_touch`, `inplay_log_append_only`, `market_log_append_only`). Triggers run without client EXECUTE.
+* `authenticated` loses EXECUTE on the three token-gated writer RPCs. They stay callable with the project's public (`anon`) key because the Cloudflare Worker and the scripts hold no service key; each checks the random write token whose SHA-256 is in `private.match_state_writer` (`state/worker.js`, `site/packages/engine/state-sync.js`, `site/packages/engine/alert-claims.js`). `is_ad_admin()` stays callable by `anon` and `authenticated` because RLS policies call it for both roles; it only reports whether `auth.uid()` is in `ad_admins`. `inplay_log_latest` stays `service_role` only.
+* Every function the migrations create is pinned to `search_path = ''`. The four advisor items (no setting) are `ad_placements_touch`, `inplay_log_append_only`, `inplay_log_latest` and `market_log_append_only`; `handle_new_user` and `is_ad_admin` move from `public` to empty. The bodies already qualify their tables.
+* The 20 `auth.uid()` / `is_ad_admin()` RLS policy expressions are rewritten as `(select ...)` so they are evaluated once per statement instead of per row. This is the advisor's performance warning, not an access-control gap; roles and predicates stay the same.
+
+Leaked-password protection is **not a SQL setting** and is not in this migration. It remains open until the owner turns on **Leaked password protection** (HaveIBeenPwned) in the Supabase Auth dashboard settings (Authentication -> Sign In / Providers / Email by the older layout, or Attack Protection by the newer one) and records the date. The repository holds no management token to do or verify that. Rollback: turn it off.
+
+**Apply.** Take the backup above first. Apply `supabase/migrations/20261217_database_security_hardening.sql` in the SQL editor (or the CLI). Every block checks that its function or policy exists, so it is safe to run twice and does not fail on an older database. Then run `scripts/verify_db_security.sql`; the expected matrix is:
+
+| function | security definer | anon execute | authenticated execute | PUBLIC execute | fixed search_path |
+|---|---|---|---|---|---|
+| `apply_match_state` | yes | yes | no | no | `''` |
+| `claim_alerts` | yes | yes | no | no | `''` |
+| `release_alerts` | yes | yes | no | no | `''` |
+| `is_ad_admin` | yes | yes | yes | no | `''` |
+| `handle_new_user` | yes | no | no | no | `''` |
+| `ad_placements_touch` | no | no | no | no | `''` |
+| `inplay_log_append_only` | no | no | no | no | `''` |
+| `market_log_append_only` | no | no | no | no | `''` |
+| `inplay_log_latest` | no | no | no | no | `''` (`service_role` yes) |
+
+The verification script's second query must return no rows (no unwrapped `auth.uid()` / `is_ad_admin()` policy call), and the third must show `anon_usage` and `authenticated_usage` false for schema `private`. Then check the callers still work: the next Worker tick writes `match_state` (a fresh `updated_at`), alerts still claim/release, a new Auth signup still creates its `profiles` row, an anon read of `ad_placements` works, and an admin write works. No client code changed. Finally re-run Security Advisor and record the date: anything it still reports outside these objects needs owner triage, not a guess that the list is clean.
+
+**If the pre-apply output differs from the matrix** (for example a function is missing or an unexpected grant exists), save the output first: the guards leave missing objects alone and the migration only changes the named functions and policies. Do not assume the project matched this repository.
+
+**Rollback** (metadata only; no data changed): restore the prior policy expressions from `supabase/migrations/20261103_user_saved.sql` and `supabase/migrations/20261112_manual_ads.sql` (the 20 expressions are the ones in this migration's value list), set `handle_new_user` and `is_ad_admin` back to `set search_path = public`, `reset search_path` on the other four, and re-grant what the pre-apply output showed was removed (if it was not saved, the grants from the defining migrations are the baseline; `handle_new_user` and the trigger functions had the default PUBLIC execute, the writer RPCs had anon only, and `inplay_log_latest` had service_role only). A full restore from the backup is the last resort.
 
 ## Measuring resource use
 Before and after a change that is meant to save something: `scripts/measure_db.sql` (SQL editor: write-log volume by statement, update counts) and `scripts/measure_feeds.browser.js` (browser console on the site: bytes on the wire per polled route). Worker requests and CPU time are in the Cloudflare dashboard. Decide on a larger database plan or a server only from a measurement taken after the savings are live.

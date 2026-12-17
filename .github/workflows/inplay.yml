@@ -62,6 +62,7 @@ jobs:
             src/cricket_site/__init__.py
             src/cricket_site/sides.py
             scripts/inplay_extra.py
+            scripts/run_manifest.py
             data/fixtures/upcoming.csv
             site/packages/engine
             site/scripts/inplay-snapshot.mjs
@@ -81,3 +82,11 @@ jobs:
         env:
           INPLAY_EXTRA_FILE: ${{ runner.temp }}/inplay-extra.json
         run: node site/scripts/inplay-snapshot.mjs
+
+      - name: Run manifest
+        if: always() && github.event_name != 'pull_request'
+        env:
+          STATUS_URL: ${{ secrets.STATUS_URL }}
+          STATUS_BEAT_TOKEN: ${{ secrets.STATUS_BEAT_TOKEN }}
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 scripts/run_manifest.py --job inplay --status "${{ job.status }}" --input data/fixtures/upcoming.csv

@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/app/empty-state";
 import { FilterButton } from "@/components/app/chip";
 import { FancyFilters } from "@/components/app/fancy-filters";
 import { useData } from "@/lib/data";
+import { useMatchColumns } from "@/hooks/useMatchColumns";
 import { abbr, shortVenue } from "@/lib/format";
 import { MarkRow, MarkSection, type MarkData } from "@/components/app/mark-rows";
 import { parityBlocks, parityOvers } from "@cricket/engine/parity.js";
@@ -35,6 +36,7 @@ const Section = MarkSection;
 
 export function OddEven({ fx, q = {}, setQ, embedded = false }: { fx: any; q?: Record<string, string>; setQ?: (p: Record<string, unknown>) => void; embedded?: boolean }) {
   const { store } = useData();
+  const ready = useMatchColumns(["ov"]);
   const fmtIdx = FORMATS.indexOf(fx.fmt), cuts: number[] = parityOvers(fx.fmt);
   const [over, setOver] = useState(String(cuts[0] ?? 5));
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -42,13 +44,14 @@ export function OddEven({ fx, q = {}, setQ, embedded = false }: { fx: any; q?: R
   const gender = fx.gender === "female" ? 1 : 0;
   const venue = useMemo(() => venueIndices(store, fx.venue) as number[], [store, fx.venue]);
   const overs = cuts.includes(Number(over)) ? Number(over) : cuts[0];
-  const sides = useMemo(() => [[fx.a, fx.a_ix, fx.b_ix], [fx.b, fx.b_ix, fx.a_ix]].map(([name, ix, opp]: any) => ({
+  const sides = useMemo(() => (ready ? [[fx.a, fx.a_ix, fx.b_ix], [fx.b, fx.b_ix, fx.a_ix]].map(([name, ix, opp]: any) => ({
     name, ix, blocks: ix >= 0 ? parityBlocks(store, { fmt: fmtIdx, gender, team: ix, opp, venue: venue as any, overs, lastN: win }) : null,
-  })), [store, fx.a, fx.b, fx.a_ix, fx.b_ix, fmtIdx, gender, venue, overs, win]) as any[];
+  })) : []), [store, fx.a, fx.b, fx.a_ix, fx.b_ix, fmtIdx, gender, venue, overs, win, ready]) as any[];
   const vsName = (i: number) => abbr(store.teamName(i, true));
   const ground = shortVenue(fx.venue);
   const g = sides.find((s) => s.blocks)?.blocks;
   if (!cuts.length) return <EmptyState title="Not offered for this format" body="Odd / Even is read at 5-over steps in T20, T10 and ODI matches." />;
+  if (!ready) return null;
   const empty = !sides.some((s) => s.blocks && [s.blocks.first, s.blocks.second, s.blocks.here, s.blocks.vs].some((x: Slice) => x?.n)) && !g?.ground1?.n && !g?.ground2?.n;
   return (
     <div className="flex min-w-0 flex-col gap-snug">

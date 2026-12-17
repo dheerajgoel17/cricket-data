@@ -14,7 +14,7 @@ const res = (status: number, body: string, headers: Record<string, string> = {})
   headers: { get: (k: string) => headers[k.toLowerCase()] ?? null },
 });
 
-let files: Record<string, { etag: string; body: string }> = {};
+let files: Record<string, { etag: string; body: string; gapETag?: string }> = {};
 beforeEach(() => {
   calls.length = 0;
   (globalThis as any).fetch = jest.fn(async (url: string, init: { headers: Record<string, string> }) => { // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -22,7 +22,7 @@ beforeEach(() => {
     if (url.endsWith("/api/gate")) return res(200, "ok", { "x-cd-k": "the-secret", "set-cookie": "cdg=abc; Path=/" });
     const f = files[url.replace(/^.*?(\/(?:data|api)\/.*)$/, "$1")];
     if (!f) return res(404, "{}");
-    return init.headers["if-none-match"] === f.etag ? res(304, "") : res(200, f.body, { etag: f.etag });
+    return init.headers["if-none-match"] === f.etag ? res(304, "", f.gapETag ? { etag: f.gapETag } : {}) : res(200, f.body, { etag: f.etag });
   });
 });
 
@@ -78,6 +78,16 @@ describe("getJson keeps what it reads", () => {
     files["/data/same-body.json"] = { etag: '"f2"', body };
     const second = await getJson("/data/same-body.json");
     expect(second).toBe(first);
+  });
+
+  test("a 304 naming a different ETag is a version gap: the full snapshot is asked for again", async () => {
+    files = { "/api/live": { etag: '"L1"', body: '{"v":1}' } };
+    expect(await getJson("/api/live")).toEqual({ v: 1 });
+    files["/api/live"] = { etag: '"L1"', body: '{"v":1}', gapETag: '"L2"' };
+    expect(await getJson("/api/live")).toEqual({ v: 1 });
+    const live = calls.filter((c) => c.url.endsWith("/api/live"));
+    expect(live).toHaveLength(3);
+    expect(live[2].headers["if-none-match"]).toBeUndefined();
   });
 
   test("a changed file (a new ETag) is downloaded again and replaces the kept copy", async () => {

@@ -144,8 +144,11 @@ jobs:
           PY
           if [ -f site/public/data/identity_review.json ]; then
             { echo "### Player identity: names to review"; python -m cricket_site.identity site/public/data/identity_review.json; } | tee -a "$GITHUB_STEP_SUMMARY" || rc=$?
-            rm -f site/public/data/identity_review.json
           fi
+          python -m cricket_site.identity_queue --data data --vb value_bets --review site/public/data/identity_review.json \
+            --fixtures site/public/data/fixtures.json --out "${RUNNER_TEMP:-/tmp}/identity_queue.json" \
+            --summary "$GITHUB_STEP_SUMMARY" --check || rc=$?
+          rm -f site/public/data/identity_review.json
           exit "$rc"
       - name: Player profiles (role, batting hand, bowling style; resumable, polite, fails soft)
         id: profiles
@@ -257,3 +260,11 @@ jobs:
         env:
           STEPS: ${{ toJSON(steps) }}
         run: python3 scripts/report_failed_steps.py --optional news
+
+      - name: Run manifest
+        if: always() && github.event_name != 'pull_request'
+        env:
+          STATUS_URL: ${{ secrets.STATUS_URL }}
+          STATUS_BEAT_TOKEN: ${{ secrets.STATUS_BEAT_TOKEN }}
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 scripts/run_manifest.py --job site --status "${{ job.status }}" --output site/public/data/meta.json --input data/fixtures/upcoming.csv --input value_bets/out/book_lines.json

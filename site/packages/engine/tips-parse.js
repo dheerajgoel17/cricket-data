@@ -427,6 +427,7 @@ export function parseTipText(text) {
   }
 
   // Lay/back without over/under line still gets stake bits for greening patches (no kind).
+  if (pick && (!Number.isFinite(pick.line) || (pick.odds != null && !Number.isFinite(pick.odds)))) pick = null; // a number too large for float is not a line or a price
   const intent = classifyTipIntent(text, pick);
   if (!pick) {
     // Only tag result/green chatter; plain chat stays null (poller skips either way).

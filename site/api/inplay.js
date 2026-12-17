@@ -2,7 +2,9 @@
 // The in-play lines the price feed lists for matches that have started (player innings runs, a side's innings total). A GitHub run keeps the latest copy in Supabase while a match is on
 // (scripts/inplay-snapshot.mjs, started every minute by the scheduler Worker); this route only reads that row with the project's public key, so the feed's address never leaves GitHub.
 // A copy older than STALE_MS is not shown (an old price is worse than none), and without SUPABASE_URL / SUPABASE_ANON_KEY the list is empty. Nothing is stored here or in the pre-match files.
+// `?v=2` is the opt-in short view: held lines past UI_HOLD_MS are left out of the response only (the stored row and old clients' full body stay as they are).
 import { LIVE_TTL_MS } from "@cricket/engine/live.js";
+import { shortInplay } from "@cricket/engine/inplay-lines.js";
 import { wireFeed } from "@cricket/engine/wrap-node.js";
 
 const UA = "cricket-props-hub-inplay/0.1 (server)";
@@ -43,10 +45,13 @@ async function send(res, status, body) {
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", `public, s-maxage=${LIVE_TTL_MS / 1000}, stale-while-revalidate=45`);
   if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
+  const q = req.query || (req.url ? Object.fromEntries(new URL(req.url, "http://localhost").searchParams) : {});
+  const short = q.v === "2"; // opt-in: old clients keep the full view they already read
   try {
-    return await send(res, 200, await snapshot());
+    const body = await snapshot();
+    return await send(res, 200, short ? shortInplay(body) : body);
   } catch (e) {
-    if (lastBody()) return send(res, 200, { ...lastBody(), stale: true });
+    if (lastBody()) return send(res, 200, short ? shortInplay({ ...lastBody(), stale: true }) : { ...lastBody(), stale: true });
     const msg = e.name === "TimeoutError" ? "timeout" : String(e.message || "unavailable").slice(0, 80);
     return send(res, 502, empty({ error: msg }));
   }

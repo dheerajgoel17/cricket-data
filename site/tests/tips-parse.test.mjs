@@ -370,3 +370,12 @@ test("a player's to-face line is the balls faced, without 'to face' in the name"
   assert.equal(parseTipText("Sam Cole Over 30.5 Balls @ 1.9").stat, "balls");
   assert.equal(parseTipText("Sam Cole Over 30.5 Runs @ 1.9").stat, "runs");
 });
+
+test("a number too long for a float is not a line or a price", () => {
+  const huge = "9".repeat(400);
+  assert.equal(parseTipText(`India over ${huge}`), null);
+  assert.equal(parseTipText(`IND to score 10 overs Yes ${huge}`), null);
+  assert.equal(parseTipText(`ADKR 20 Over Runs ${huge} Yes`), null);
+  assert.equal(parseTipText(`Virat Kohli Over 24.5 runs @ ${huge}`).odds, 1.85);
+  assert.equal(parseOddsWords(`${huge} point five`), null);
+});

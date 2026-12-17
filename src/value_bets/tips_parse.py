@@ -1,6 +1,7 @@
 """Mirror of site/packages/engine/tips-parse.js for the Python poller (no Node required)."""
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
 
@@ -294,7 +295,7 @@ _EXCHANGE_WORDS = ("yes", "no", "not")
 
 def _half(side_word: str, line: float) -> float:
     """Exchange Yes/No at N: Yes wins on N or more (over N-0.5), No on N-1 or fewer (under N-0.5)."""
-    return line - 0.5 if side_word.lower() in _EXCHANGE_WORDS and line == int(line) else line
+    return line - 0.5 if side_word.lower() in _EXCHANGE_WORDS and math.isfinite(line) and float(line).is_integer() else line
 
 
 def _side(s: str) -> str | None:
@@ -332,7 +333,7 @@ def parse_odds_words(raw: str) -> float | None:
         n = float(f"{whole}.{frac}")
     except ValueError:
         return None
-    return n if n >= 1.01 else None
+    return n if math.isfinite(n) and n >= 1.01 else None
 
 
 _WHOLE_YES_NO = re.compile(  # "143 YES", "46 Not", "137 UNDERS", "Yes 143": a whole-number line, never "156.5 YES" or "1.5 units"
@@ -350,7 +351,7 @@ def _extract_odds(raw: str) -> float | None:
     if not m:
         return None
     o = float(m.group(1))
-    return o if o >= 1.01 else None
+    return o if math.isfinite(o) and o >= 1.01 else None
 
 
 def _extract_action(raw: str) -> str:
@@ -762,6 +763,8 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                     **match_bits,
                 }
 
+    if pick and not all(v is None or (isinstance(v, (int, float)) and math.isfinite(v)) for v in (pick.get("line"), pick.get("odds"))):
+        pick = None  # a number too large for float() is not a line or a price
     intent = classify_tip_intent(text, pick)
     if not pick and is_result_lead(text):
         intent = "result_update"  # never handed to a model to recover a pick from: it is the result of one

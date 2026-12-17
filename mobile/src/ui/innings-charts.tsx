@@ -8,6 +8,7 @@ import { EmptyState } from "@/ui/empty-state";
 import { ChoiceChip, ChoiceRow } from "@/ui/chips";
 import { color, space, t } from "@/ui/tokens";
 import { useStore } from "@/lib/use-store";
+import { useMatchColumns } from "@/lib/use-match-columns";
 
 type InnChart = ReturnType<typeof matchInningsCharts>[number];
 
@@ -60,12 +61,14 @@ function WormPlot({ worm, marks }: { worm: InnChart["worm"]; marks: InnChart["ma
 export function FixtureInningsCharts({ fx }: { fx: any }) {
   const stats = useStore();
   const store: any = stats.data?.store;
+  const ready = useMatchColumns(store, ["ov", "fow", "fowb"]);
   const charts = useMemo(() => {
-    if (!store?.M || !fx) return [];
+    if (!ready || !store?.M || !fx) return [];
     const m = matchIndexForFixture(store, fx);
     return m < 0 ? [] : matchInningsCharts(store, m);
-  }, [store, fx]);
+  }, [store, fx, ready]);
   const [inn, setInn] = useState(0);
+  if (!ready) return null;
   if (!charts.length) {
     return (
       <EmptyState

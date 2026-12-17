@@ -1,0 +1,536 @@
+{
+ "schema": 1,
+ "repo_head": "e9153c4727e74880752df67b4f935e9f5a92679f",
+ "generated_at_utc": "2026-12-17T04:58:46Z",
+ "snapshot": {
+  "built_at": "2026-12-16T21:06Z",
+  "data_dir": "/private/tmp/fancy_public_data",
+  "archive_dir": "/private/tmp/fancy_baseline_inplay/value_bets/inplay",
+  "meta_sha256": "d951ff324afde47e5747ac3707c4867b9f6d3df36b18d316543e2ab001e96e10",
+  "index_sha256": "383ee9505f137cbead78c14d235482291bbded4c975bc1031932e25a32d6b675",
+  "matches_sha256": "ede44af0535dc5fdb421ba029e9c8843def816bef57901ab6f21d56a91dfc60d",
+  "data_manifest_sha256": "20d7bd5109a09e16c470c2e389b0d4da14bee6f1e2548a359e56e4cb08118545",
+  "baseline_report_commit": "5b711afc4",
+  "archive_source": "git archive 5b711afc4 value_bets/inplay"
+ },
+ "environment": {
+  "python": "3.12.5",
+  "node": "v22.24.0",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "arm",
+  "duckdb": "2.0.1",
+  "pyarrow": "26.0.1"
+ },
+ "data_footprint": {
+  "root_files": {
+   "files": 10,
+   "raw_bytes": 20657982,
+   "gzip_bytes": 5898526
+  },
+  "player_shards": {
+   "files": 64,
+   "raw_bytes": 96842217,
+   "gzip_bytes": 24606003
+  },
+  "progression_shards": {
+   "files": 64,
+   "raw_bytes": 13261677,
+   "gzip_bytes": 2612453
+  },
+  "core_subset": {
+   "files": 138,
+   "raw_bytes": 130761876,
+   "gzip_bytes": 33116982
+  },
+  "competition_files": null,
+  "core_subset_names": [
+   "fixtures.json",
+   "hot-rows.json",
+   "identity.json",
+   "index.json",
+   "lines.json",
+   "matches.json",
+   "meta.json",
+   "photos.json",
+   "profiles.json",
+   "props.json",
+   "p/00.json",
+   "p/01.json",
+   "p/02.json",
+   "p/03.json",
+   "p/04.json",
+   "p/05.json",
+   "p/06.json",
+   "p/07.json",
+   "p/08.json",
+   "p/09.json",
+   "p/10.json",
+   "p/11.json",
+   "p/12.json",
+   "p/13.json",
+   "p/14.json",
+   "p/15.json",
+   "p/16.json",
+   "p/17.json",
+   "p/18.json",
+   "p/19.json",
+   "p/20.json",
+   "p/21.json",
+   "p/22.json",
+   "p/23.json",
+   "p/24.json",
+   "p/25.json",
+   "p/26.json",
+   "p/27.json",
+   "p/28.json",
+   "p/29.json",
+   "p/30.json",
+   "p/31.json",
+   "p/32.json",
+   "p/33.json",
+   "p/34.json",
+   "p/35.json",
+   "p/36.json",
+   "p/37.json",
+   "p/38.json",
+   "p/39.json",
+   "p/40.json",
+   "p/41.json",
+   "p/42.json",
+   "p/43.json",
+   "p/44.json",
+   "p/45.json",
+   "p/46.json",
+   "p/47.json",
+   "p/48.json",
+   "p/49.json",
+   "p/50.json",
+   "p/51.json",
+   "p/52.json",
+   "p/53.json",
+   "p/54.json",
+   "p/55.json",
+   "p/56.json",
+   "p/57.json",
+   "p/58.json",
+   "p/59.json",
+   "p/60.json",
+   "p/61.json",
+   "p/62.json",
+   "p/63.json",
+   "pp/00.json",
+   "pp/01.json",
+   "pp/02.json",
+   "pp/03.json",
+   "pp/04.json",
+   "pp/05.json",
+   "pp/06.json",
+   "pp/07.json",
+   "pp/08.json",
+   "pp/09.json",
+   "pp/10.json",
+   "pp/11.json",
+   "pp/12.json",
+   "pp/13.json",
+   "pp/14.json",
+   "pp/15.json",
+   "pp/16.json",
+   "pp/17.json",
+   "pp/18.json",
+   "pp/19.json",
+   "pp/20.json",
+   "pp/21.json",
+   "pp/22.json",
+   "pp/23.json",
+   "pp/24.json",
+   "pp/25.json",
+   "pp/26.json",
+   "pp/27.json",
+   "pp/28.json",
+   "pp/29.json",
+   "pp/30.json",
+   "pp/31.json",
+   "pp/32.json",
+   "pp/33.json",
+   "pp/34.json",
+   "pp/35.json",
+   "pp/36.json",
+   "pp/37.json",
+   "pp/38.json",
+   "pp/39.json",
+   "pp/40.json",
+   "pp/41.json",
+   "pp/42.json",
+   "pp/43.json",
+   "pp/44.json",
+   "pp/45.json",
+   "pp/46.json",
+   "pp/47.json",
+   "pp/48.json",
+   "pp/49.json",
+   "pp/50.json",
+   "pp/51.json",
+   "pp/52.json",
+   "pp/53.json",
+   "pp/54.json",
+   "pp/55.json",
+   "pp/56.json",
+   "pp/57.json",
+   "pp/58.json",
+   "pp/59.json",
+   "pp/60.json",
+   "pp/61.json",
+   "pp/62.json",
+   "pp/63.json"
+  ],
+  "manifest_ev_files": 1245
+ },
+ "prepared": {
+  "batting_rows": 466965,
+  "bowling_rows": 322545,
+  "inplay_rows": 82538,
+  "inplay_match_files": 471,
+  "batting_parquet_bytes": 6251984,
+  "bowling_parquet_bytes": 3942523,
+  "inplay_parquet_bytes": 1187248
+ },
+ "duckdb": {
+  "ground_leaderboard": {
+   "first_ms": 64.5,
+   "median_ms": 10.31,
+   "p95_ms": 11.15,
+   "rows": [
+    [
+     2440,
+     "Mumbai Indians",
+     23,
+     780,
+     33.9
+    ],
+    [
+     7337,
+     "Mumbai Indians",
+     18,
+     612,
+     34.0
+    ],
+    [
+     14570,
+     "Mumbai Indians",
+     13,
+     557,
+     42.8
+    ],
+    [
+     11175,
+     "Mumbai Indians",
+     21,
+     400,
+     19.0
+    ],
+    [
+     13901,
+     "Mumbai Indians",
+     20,
+     364,
+     18.2
+    ]
+   ]
+  },
+  "player_line": {
+   "first_ms": 6.6,
+   "median_ms": 3.34,
+   "p95_ms": 3.87,
+   "rows": [
+    [
+     190,
+     200,
+     0,
+     390
+    ]
+   ]
+  },
+  "opposition_form": {
+   "first_ms": 8.79,
+   "median_ms": 8.01,
+   "p95_ms": 8.35,
+   "rows": [
+    [
+     9779,
+     11,
+     47.45
+    ],
+    [
+     4691,
+     11,
+     32.0
+    ],
+    [
+     9743,
+     11,
+     33.55
+    ],
+    [
+     3883,
+     11,
+     21.09
+    ],
+    [
+     14847,
+     11,
+     28.91
+    ]
+   ]
+  },
+  "inplay_player_cross_match": {
+   "first_ms": 4.75,
+   "median_ms": 3.22,
+   "p95_ms": 4.07,
+   "rows": [
+    [
+     "2026-12-16-sydney-thunder-v-adelaide-strikers",
+     "Ladbrokes",
+     null,
+     1,
+     "2026-12-16T11:03:02.000Z",
+     "2026-12-16T11:03:02.000Z"
+    ],
+    [
+     "2026-12-16-sydney-thunder-v-adelaide-strikers",
+     "1xBet",
+     null,
+     1,
+     "2026-12-16T10:35:04.119Z",
+     "2026-12-16T10:35:04.119Z"
+    ],
+    [
+     "2026-12-02-new-south-wales-v-western-australia",
+     "1xBet",
+     null,
+     1,
+     "2026-12-06T02:20:38.396Z",
+     "2026-12-06T02:20:38.396Z"
+    ],
+    [
+     "2026-12-02-new-south-wales-v-western-australia",
+     "Ladbrokes",
+     null,
+     1,
+     "2026-12-06T00:59:33.762Z",
+     "2026-12-06T00:59:33.762Z"
+    ]
+   ]
+  },
+  "inplay_match_series": {
+   "first_ms": 6.41,
+   "median_ms": 3.87,
+   "p95_ms": 4.47,
+   "rows": [
+    [
+     "FairWin247",
+     "ou",
+     "Match 1st Over Run",
+     1.5,
+     null,
+     2.0,
+     "2026-12-09T02:20:48.538Z"
+    ],
+    [
+     "LeoVegas",
+     "ou",
+     "Australia Over 1 Delivery 3 Runs 1st Innings",
+     0.5,
+     2.75,
+     1.29,
+     "2026-12-09T02:20:48.538Z"
+    ],
+    [
+     "FairWin247",
+     "ou",
+     "Match 1st Over Run",
+     2.5,
+     2.0,
+     null,
+     "2026-12-09T02:20:48.538Z"
+    ],
+    [
+     "ReddyBook",
+     "ou",
+     "Australia Runs in Over 2",
+     3.5,
+     2.0,
+     null,
+     "2026-12-09T02:22:42.981Z"
+    ],
+    [
+     "FairWin247",
+     "ou",
+     "Australia Runs in Over 2",
+     3.5,
+     2.0,
+     null,
+     "2026-12-09T02:22:42.981Z"
+    ]
+   ]
+  },
+  "batting_parquet_bytes": 6251984,
+  "bowling_parquet_bytes": 3942523,
+  "inplay_parquet_bytes": 1187248
+ },
+ "inplay_json_scan": {
+  "files": 471,
+  "line_records": 82538,
+  "runs_ms": [
+   277.4,
+   286.3,
+   311.1,
+   401.9
+  ],
+  "median_ms": 298.7
+ },
+ "js": {
+  "index_matches_parse_ms": 167.2,
+  "store_construct_ms": 4,
+  "resolver_construct_ms": 41.1,
+  "resolver_search": {
+   "kohli": {
+    "ms": 1.761,
+    "top": "V Kohli",
+    "score": 18.2
+   },
+   "virat kohli": {
+    "ms": 3.138,
+    "top": "V Kohli",
+    "score": 26.2
+   },
+   "rohit sharma": {
+    "ms": 3.6,
+    "top": "RG Sharma",
+    "score": 26.2
+   },
+   "bumrah": {
+    "ms": 2.445,
+    "top": "JJ Bumrah",
+    "score": 18.14
+   },
+   "jadeja": {
+    "ms": 2.57,
+    "top": "RA Jadeja",
+    "score": 18.2
+   },
+   "abhishek sharma": {
+    "ms": 2.88,
+    "top": "Abhishek Sharma",
+    "score": 25.4
+   },
+   "duckett": {
+    "ms": 2.351,
+    "top": "BM Duckett",
+    "score": 18.11
+   },
+   "brok": {
+    "ms": 0.957,
+    "top": "HC Brook",
+    "score": 14.84
+   },
+   "maxwell": {
+    "ms": 2.747,
+    "top": "GJ Maxwell",
+    "score": 18.2
+   },
+   "warner": {
+    "ms": 3.093,
+    "top": "DA Warner",
+    "score": 18.2
+   }
+  },
+  "player_report_cold_ms": 42.7,
+  "player_report": {
+   "idx": 11813,
+   "name": "V Kohli",
+   "fmt": "T20",
+   "line": 29.5,
+   "n": 390,
+   "over": 190,
+   "under": 200,
+   "push": 0,
+   "chartEntries": 484
+  },
+  "player_report_warm_median_ms": 3.4,
+  "all_shards_parse_ms": 742.5,
+  "all_shards_count": 64,
+  "rss_mb_after_parse": 484.3,
+  "cross_player_scan_ms": 6.8,
+  "rss_mb_after_scan": 484.3,
+  "top_players_by_runs": [
+   {
+    "pidx": 2440,
+    "name": "SA Yadav",
+    "runs": 780,
+    "innings": 23
+   },
+   {
+    "pidx": 7337,
+    "name": "RG Sharma",
+    "runs": 612,
+    "innings": 18
+   },
+   {
+    "pidx": 14570,
+    "name": "RD Rickelton",
+    "runs": 557,
+    "innings": 13
+   },
+   {
+    "pidx": 11175,
+    "name": "Tilak Varma",
+    "runs": 400,
+    "innings": 21
+   },
+   {
+    "pidx": 13901,
+    "name": "HH Pandya",
+    "runs": 364,
+    "innings": 20
+   },
+   {
+    "pidx": 7422,
+    "name": "Ishan Kishan",
+    "runs": 352,
+    "innings": 14
+   },
+   {
+    "pidx": 9926,
+    "name": "WG Jacks",
+    "runs": 350,
+    "innings": 13
+   },
+   {
+    "pidx": 15763,
+    "name": "Sameer Rizvi",
+    "runs": 284,
+    "innings": 6
+   },
+   {
+    "pidx": 16263,
+    "name": "Naman Dhir",
+    "runs": 247,
+    "innings": 16
+   },
+   {
+    "pidx": 15347,
+    "name": "Abhishek Sharma",
+    "runs": 240,
+    "innings": 6
+   }
+  ]
+ },
+ "checks": {
+  "js_duckdb_player_line_equal": true,
+  "all_player_shards_loaded": true,
+  "ground_leaderboard_top_equal": true,
+  "inplay_records_equal": true
+ },
+ "reference_note": "One run against the 2026-12-16T21:06Z generated build and value_bets/inplay at commit 5b711afc4. Timings are machine/load-dependent; input hashes identify the snapshot."
+}

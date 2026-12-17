@@ -67,6 +67,14 @@ export function adminPage({ state, incidents }, now) {
     esc(f.why),
   ]));
   const jobs = [...of("run:"), ...of("site:"), ...of("live:")].map((x) => row(esc(x.name), x.level, [esc(x.why), x.at && stamp(x.at)]));
+  const manifestRows = (state?.manifests || []).map((m) => row(esc(m.name), m.level, [
+    esc(m.why),
+    `last success ${m.lastSuccessAt ? stamp(m.lastSuccessAt) : "not recorded"} · latest slot ${m.expectedAt ? stamp(m.expectedAt) : "unknown"}${m.missed ? ` · ${m.missed} missed` : ""}`,
+    m.at && `last attempt ${esc(m.status || "unknown")} ${stamp(m.at)}${m.failureClass ? `: ${esc(m.failureClass)}` : ""}`,
+    m.runId && `run ${esc(m.runId)}${m.attempt != null ? ` · attempt ${esc(m.attempt)}` : ""}`,
+    [m.inputHash && `input ${esc(m.inputHash.slice(0, 12))}`, m.outputHash && `output ${esc(m.outputHash.slice(0, 12))}`].filter(Boolean).join(" · "),
+    m.via && `freshness from ${esc(m.via)}`,
+  ]));
   const cards = (state?.cards || []).map((x) => row(esc(x.id), "", [[x.priced ? "priced" : "not priced", x.stale ? "old read" : `unchanged ${x.still} min`, x.scored ? "" : "no score shown"].filter(Boolean).join(" · ")]));
   const tips = of("tips:").map((t) => row(esc(t.name), t.level, [esc(t.why), t.okAt && `last good read ${stamp(t.okAt)}`]));
   const past = incidents.map((i) => row(esc(i.detail || i.key), i.level, [when(i)]));
@@ -74,6 +82,7 @@ export function adminPage({ state, incidents }, now) {
     header(`Admin view${state ? `, ${failing ? `${failing} to look at` : "nothing to look at"}` : ""}`, state, now),
     section("Price feeds", list(feeds, "No feed has been read yet.")),
     section("Jobs", list(jobs, "Nothing checked yet.")),
+    section("Job run manifests", list(manifestRows, "No run manifest has been received yet.")),
     section("Cards in play that are not updating", list(cards, "None.")),
     section("Tip sources", list(tips, "The tips poll has not sent a read yet.")),
     section("Incidents, last 30 days", list(past, "None.")),

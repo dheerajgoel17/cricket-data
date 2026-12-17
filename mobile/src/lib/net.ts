@@ -69,6 +69,8 @@ const isApi = (path: string) => path.startsWith("/api/");
 const keptOf = (path: string) => (isApi(path) ? apiKept.get(path) ?? null : cacheGet(path));
 const keep = (path: string, etag: string, text: string, tag?: string) => { if (isApi(path)) apiKept.set(path, { etag, text }); else cachePut(path, etag, text, tag); };
 const touch = (path: string, tag?: string) => { if (!isApi(path)) cacheTouch(path, tag); };
+/** Drop the kept validator for a route: the next ask is a full snapshot (reconnect, error). */
+export function forgetKept(path: string): void { apiKept.delete(path); }
 
 /** The unwrap key, fetched once (`force` asks again after the 12-hour cookie has lapsed). */
 export function gateKey(force = false): Promise<string | undefined> {
@@ -93,7 +95,7 @@ export async function getJson(path: string): Promise<any> { // eslint-disable-li
   const t0 = Date.now();
   if (!key) await gateKey();
   span(`gate ${path}`, t0);
-  const kept = keptOf(path);
+  let kept = keptOf(path);
   const pinned = !!dataTag && PINNED.test(path);
   if (kept && pinned && cacheTag(path) === dataTag) {
     await beforeBigParse(kept.text.length);
@@ -102,10 +104,11 @@ export async function getJson(path: string): Promise<any> { // eslint-disable-li
     return o;
   }
   // The status and the body are read inside the timer: a hung request throws instead of holding the poll (the callers already treat a throw as "keep what is on screen").
-  const ask = () => fetchWithin(SITE_URL + path, { headers: { ...headers(path), ...(kept ? { "if-none-match": kept.etag } : {}) }, credentials: "omit" }, timeoutFor(path),
+  const ask = (cond = kept) => fetchWithin(SITE_URL + path, { headers: { ...headers(path), ...(cond ? { "if-none-match": cond.etag } : {}) }, credentials: "omit" }, timeoutFor(path),
     async (res) => ({ status: res.status, ok: res.ok, etag: res.headers.get("etag"), text: res.status === 304 || !res.ok ? "" : await res.text() }));
   let r = await ask();
   if (r.status === 403) { await gateKey(true); r = await ask(); } // the cookie lapsed
+  if (r.status === 304 && kept && r.etag && r.etag !== kept.etag) { apiKept.delete(path); kept = null; r = await ask(null); } // a version gap: ask for the full snapshot
   const t1 = Date.now();
   if (r.status === 304 && kept) {
     touch(path, pinned ? dataTag : undefined);

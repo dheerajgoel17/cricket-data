@@ -59,6 +59,7 @@ export function useFancyCards(phase?: HomePhase, preferSeeds = false) {
         }
         if (preferSeeds && home) continue;
         await loadHistory();
+        await store.loadColumns(["ov", "fow"]); // the scored markets read the over tape and fall-of-wicket runs
         const { ms, ground, teams } = fancyInputs(store, f); // the sides' last matches and the ground's: the same ones the alerts are scored on (engine/fancy-edge.js)
         out.push({ f, ms, rows: collectOverview({ store, doc, fxInfo: fx, ms, teams: teams as [string, number][], ground }) });
         await yieldToMain();

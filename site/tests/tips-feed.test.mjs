@@ -19,6 +19,20 @@ test("feed and W–L exclude legacy recap and text-only rows", async () => {
   }
 });
 
+test("a graded structured tip stays visible even when its words now read as a recap", async () => {
+  const tip = { id: "graded", kind: "fancy", side: "over", line: 175.5, status: "won", pnl_u: 0.5,
+    tipster_key: "a", posted_at: "2026-12-01T10:00:00Z", text: "✅\nTeam A over 175.5" };
+  const open = { ...tip, id: "open", status: "open", pnl_u: null, settled_at: null };
+  const original = global.fetch;
+  global.fetch = async (url) => ({ ok: true, json: async () => url.includes("/tipsters?") ? [] : [open, tip] });
+  try {
+    const feed = await loadTips({ limit: 10 }, { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(feed.tips.map((row) => row.id), ["graded"]);
+  } finally {
+    global.fetch = original;
+  }
+});
+
 test("the Text filter returns unparseable rows with no kind, while the normal feed still leaves them out", async () => {
   const text = { id: "text", kind: "", status: "unparseable", text: "Good morning", posted_at: "2026-12-01T10:00:00Z" };
   const malformed = { id: "malformed", kind: "fancy", status: "unparseable", text: "bad line", posted_at: "2026-12-01T09:00:00Z" };
