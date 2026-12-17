@@ -402,7 +402,7 @@ def test_recent_final_card_guard_separates_oracle_mismatches_from_missing_eviden
     assert G.check_final_fixture_cards([correct], [row], [{**oracle, "date": "2026-10-25"}], NOW).checked == 0
 
 
-def test_priced_archive_without_stamp_or_card_is_warned(tmp_path):
+def test_priced_archive_without_stamp_or_card_is_a_hard_failure(tmp_path):
     import json
 
     root = tmp_path / "archive" / "2026-11"
@@ -413,7 +413,7 @@ def test_priced_archive_without_stamp_or_card_is_warned(tmp_path):
         "results": [{"pid": "p", "stat": "runs", "value": 12}],
     }))
     c = G.check_priced_archive_cards([], tmp_path / "archive", NOW)
-    assert c.checked == 1 and c.problems and "2026-11-01-alpha-v-beta" in c.problems[0]
+    assert c.level == G.HARD and c.checked == 1 and c.problems and "2026-11-01-alpha-v-beta" in c.problems[0]
     stamped = json.loads((root / "2026-11-01-alpha-v-beta.json").read_text())
     stamped["fixture"]["match_id"] = "alpha-v-beta-x"
     (root / "2026-11-01-alpha-v-beta.json").write_text(json.dumps(stamped))
