@@ -189,7 +189,7 @@ export function exitSelection(text) {
   return named ? named.groups.team.trim() : null;
 }
 
-const RECAP = /\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|done\s*(?:&|and)\s*dusted|(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|personally|what you guys (?:done|did))\b/i;
+const RECAP = /\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|done\s*(?:&|and)\s*dusted|(?:easy|easiest|another|session|big)\s+win|(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|personally|what you guys (?:done|did)|you beauty|streak broken)\b/i;
 const SLIP = /\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes[ \t]+(?:total|\d+)|\d{1,2} [a-z]{3} \d{4},? \d{1,2}:\d{2}\s+(?:open|won|lost))\b/i;
 const CONDITIONAL_ENTRY = /^[^A-Za-z0-9]*(?:will|may|might|would|plan to|looking to)\s+(?:back|lay)\b/i;
 

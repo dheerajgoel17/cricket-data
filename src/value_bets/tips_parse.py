@@ -260,7 +260,7 @@ def exit_selection(text: str) -> str | None:
 _RECAP = re.compile(
     r"\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|personally|"
     r"done\s*(?:&|and)\s*dusted|(?:easy|easiest|another|session|big)\s+win|"
-    r"(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|what you guys (?:done|did))\b", re.I,
+    r"(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|what you guys (?:done|did)|you beauty|streak broken)\b", re.I,
 )
 _SLIP = re.compile(
     r"\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes[ \t]+(?:total|\d+)|"
