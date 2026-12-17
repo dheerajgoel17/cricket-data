@@ -1,0 +1,40 @@
+name: Wave1 Worker exception diagnostics (temporary)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query stored exceptions
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          token=os.environ['CF_TOKEN']; acct=os.environ['CF_ACCOUNT']
+          base=f'https://api.cloudflare.com/client/v4/accounts/{acct}/workers/observability/telemetry/query'
+          now=int(time.time()*1000)
+          for service in ('cricket-props-fallback','match-state'):
+              body={'queryId':'wave1-exception-log','timeframe':{'from':now-6*24*3600*1000,'to':now},'view':'events','limit':2000,
+                    'parameters':{'datasets':['cloudflare-workers'],'filterCombination':'and','filters':[
+                      {'key':'$metadata.service','operation':'eq','type':'string','value':service},
+                      {'key':'$metadata.error','operation':'exists','type':'string'}]}}
+              req=urllib.request.Request(base,data=json.dumps(body).encode(),headers={'Authorization':f'Bearer {token}','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=60) as r:
+                      j=json.loads(r.read()); status=r.status
+              except urllib.error.HTTPError as e:
+                  print('QUERY',service,'HTTP',e.code,e.read()[:500].decode(errors='replace')); continue
+              print('QUERY',service,'HTTP',status,'success',j.get('success'),'result keys',list((j.get('result') or {}).keys()))
+              ev=(j.get('result') or {}).get('events') or {}
+              rows=ev.get('events') or []
+              print('events',len(rows),'count',ev.get('count'))
+              for e in rows[:20]:
+                  md=e.get('$metadata') or {}
+                  print('EVENT',json.dumps({'time':e.get('timestamp'),'error':md.get('error'),'message':md.get('message'),'errorTemplate':md.get('errorTemplate'),'origin':md.get('origin'),'level':md.get('level')})[:1500])
+              from collections import Counter
+              c=Counter((str((e.get('$metadata') or {}).get('error',''))[:350], str(e.get('timestamp',''))[:10]) for e in rows)
+              for (err,day),n in c.most_common(20): print('GROUP',n,day,err)
+          PY
