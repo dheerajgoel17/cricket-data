@@ -413,7 +413,7 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
             "fow": fow, "fowb": fowb,
             "tops": [pid for pid, r in side[t]["tops"] if r == ts and ts > 0],
         })
-    if len(inns) < 2:
+    if len(inns) < 2 and not (len(inns) == 1 and re.search(r"\bno result\b|\babandon", d.get("result") or "", re.I)):
         return
     first = _batting_first(d)
     inns.sort(key=lambda i: 0 if _norm_team(i["team"]) == _norm_team(first) else 1)

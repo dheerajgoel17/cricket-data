@@ -319,6 +319,21 @@ def test_stated_fow_and_fowb_land_on_a_totals_only_match():
     assert m["fowb"] == [[12, 36, 72, 110], []]
 
 
+def test_a_one_innings_no_result_provisional_keeps_its_scorecard():
+    def row(team, opp, **kw):
+        return {"player": f"{team}{len(kw)}", "player_id": "", "team": team, "opponent": opp,
+                "runs": "0", "balls": "0", **{k: str(v) for k, v in kw.items()}}
+
+    pl = [row("Dolphins", "Titans", runs=13, balls=8, fours=1, sixes=1),
+          row("Dolphins", "Titans", runs=15, balls=10, fours=1, sixes=1),
+          row("Titans", "Dolphins", balls_bowled=18, runs_conceded=28)]
+    d = {"team_a": "Titans", "team_b": "Dolphins", "winner": "", "result": "no result", "toss_winner": "Titans",
+         "toss_decision": "field", "players": pl, "innings": [{"team": "Dolphins", "runs": 28, "wickets": 0, "balls": 18}]}
+    m = {"overs": 0, "bpo": 6, "res": 2, "days": 1}
+    B._inn_from_totals(m, d, 0, {})
+    assert len(m["inn"]) == 1 and (m["inn"][0][2], m["inn"][0][3]) == (28, 0) and m["first"] == "Dolphins"
+
+
 def test_a_scraped_scorecard_counts_run_outs_so_an_all_out_innings_is_a_natural_end():
     """Bowlers' wickets alone read an all-out innings as 9 down when a run-out ended it; 80% of overs then voided a complete match."""
     def row(team, opp, **kw):
