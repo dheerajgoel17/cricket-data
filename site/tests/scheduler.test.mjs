@@ -11,8 +11,8 @@ const ago = (min) => iso(T - min * MIN);
 const TOKEN = "tok-abc-123456";
 const env = { GITHUB_DISPATCH_TOKEN: TOKEN, GITHUB_REPO: "own/repo" };
 const job = (file) => JOBS.find((j) => j.file === file);
-// the four data workflows the older tests are about; tips-poll and the in-play snapshot have their own slot tests
-const DATA_JOBS = JOBS.filter((j) => !["inplay.yml", "tips-poll.yml"].includes(j.file));
+// the four data workflows the older tests are about; the high-frequency feeds have their own slot tests
+const DATA_JOBS = JOBS.filter((j) => !["inplay.yml", "tips-poll.yml", "balls-live.yml"].includes(j.file));
 const FILES = DATA_JOBS.map((j) => j.file);
 
 beforeEach(() => { mock.method(console, "error", () => {}); mock.method(console, "log", () => {}); });
@@ -371,12 +371,13 @@ test("in-play: dispatched when nothing ran this minute, left alone while its las
   assert.equal(gh.posts().length, 2);
 });
 
-test("the default Worker schedules the six product jobs, but never compares score feed speed", async () => {
+test("the default Worker schedules the seven product jobs, but never compares score feed speed", async () => {
   const gh = fakeGithub(), res = await createScheduler({ fetchImpl: gh.fetchImpl }).tick(env, T);
-  assert.deepEqual(res.counts, { dispatched: 6, skipped: 0, failed: 0 });
+  assert.deepEqual(res.counts, { dispatched: 7, skipped: 0, failed: 0 });
   assert.ok(!gh.calls.some((c) => c.file === "score-log.yml"));
   assert.ok(gh.posts().some((c) => c.file === "inplay.yml"));
   assert.ok(gh.posts().some((c) => c.file === "tips-poll.yml"));
+  assert.ok(gh.posts().some((c) => c.file === "balls-live.yml"));
 });
 
 test("score logs are manual-only, and stale scheduler dispatches without inputs skip the runner", () => {
