@@ -1,24 +1,24 @@
-# Cricket value bets - 2026-12-17 22:01 IST
+# Cricket value bets - 2026-12-17 22:21 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 26 prices
-- **smarkets**: ok, 422 prices
-- **feedl**: ok, 605 prices, 21 events
+- **smarkets**: ok, 439 prices
+- **feedl**: ok, 628 prices, 21 events
 - **feedk**: ok, 276 prices, 9 events
 - **feedg**: ok, 40 prices, 6 events
 - **feede**: ok, 868 prices, 18 events
 - **feedf**: ok, 408 prices, 10 events
-- **feedj**: ok, 749 prices, 10 events
 - **feedh**: ok, 1517 prices, 64 events
-- **feedi**: ok, 1885 prices, 33 events
+- **feedj**: ok, 749 prices, 10 events
+- **feedi**: ok, 1742 prices, 31 events
 
-Matches starting in next 168h: **39**, markets priced: **444**, value bets: **19** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **39**, markets priced: **441**, value bets: **19** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-18 03:30 IST | New Zealand (W) vs Bangladesh (W) | New Zealand (W) top batsman (New Zealand Women) | Brooke Halliday | 8.20 @ smarkets | 7.24 | 0.1657 | 11.2% | 0.40% | medium |
+| 12-18 03:30 IST | New Zealand (W) vs Bangladesh (W) | New Zealand (W) top batsman (New Zealand Women) | Brooke Halliday | 8.20 @ smarkets | 7.24 | 0.1659 | 11.3% | 0.40% | medium |
 | 12-18 03:30 IST | New Zealand W vs Bangladesh W | 1st innings - Sultana Joty, Nigar to score 50 | Nigar Sultana Joty 50+ yes | 4.85 @ feedf_p | 4.39 | 0.2109 | 10.4% | 0.67% | medium |
 | 12-18 08:45 IST | Nepal vs Namibia | Aasif Sheikh To Score 50 | Aasif Sheikh 50+ yes | 5.00 @ feede_lb | 4.55 | 0.2153 | 10.0% | 0.62% | medium |
 | 12-18 08:45 IST | Uganda vs United Arab Emirates | Muhammad Shahdad To Score 50 | Muhammad Shahdad 50+ yes | 4.50 @ feede_lb | 4.14 | 0.2289 | 8.7% | 0.62% | medium |
@@ -60,10 +60,10 @@ Matches starting in next 168h: **39**, markets priced: **444**, value bets: **19
 - **South Africa (W) vs India (W) / To score a Half-Century / Pratika Rawal 50+ no** - why: Model 76% vs market 71% for 50+ runs; form 45.1 runs/inn recency-weighted ODI (n_eff 18.6; last 5: 0, 59, 61, 100, 46), bats in 89% of games played; venue unknown/unmatched (venue terms neutral). Notes: 4 market source(s) for fair price; model 0.761 vs market 0.706; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-18 03:30 IST New Zealand vs Bangladesh / Top Batsman - New Zealand / Brooke Halliday @ 8.80 (feedh_d): edge 53.6%, model 0.1657, market 0.1792
-- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 39.1%, model 0.112, market 0.1342
+- 12-18 03:30 IST New Zealand vs Bangladesh / Top Batsman - New Zealand / Brooke Halliday @ 8.80 (feedh_d): edge 53.6%, model 0.1659, market 0.1792
+- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 40.1%, model 0.1146, market 0.1342
 - 12-18 03:30 IST New Zealand (Women) vs Bangladesh (Women) / To score 50 - Sharmin Akhter / Sharmin Akhter 50+ yes @ 6.50 (feedi_d): edge 36.4%, model 0.2463, market 0.1799
 
 Unmatched team names (add to mappings/teams.csv): Amucc (male), Baroda U23 (male), Dm Jamali Region (male), Fata Cheetahs (male), Karnataka U23 (male), Lahore Eagles (male), Larkana Bulls (male), Melbourne Pirates (male), Melbourne Wolves (male), Mountaineers (male), Tamil Nadu U23 (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Uttar Pradesh U23 (male), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female), Victorian Royals (male)
 
-Runtime 244.7s. Snapshot: `odds_20261217T163132Z.jsonl.gz`
+Runtime 195.6s. Snapshot: `odds_20261217T165111Z.jsonl.gz`
