@@ -1,9 +1,8 @@
-"""A second reader for tipster posts: two free models from different providers (Cloudflare Workers AI, Groq, optionally Gemini) read every post, and the poller acts on a post only when they agree with the rules.
+"""A reader for tipster posts: Deploy's DeepSeek-V4.1-Flash-1214 reads every post first; Cloudflare Workers AI is the secondary reader when its answer is not clear.
 
-The rules in ``tips_parse`` stay the source of every number (line, price, stake). The models only say what KIND of post it is (new entry, exit, green-up, profit shift, chatter)
-and which earlier entry an exit closes, so a misread can only hold a post back, never invent a trade. Anything the rules and the two models do not agree on is held for review
-and settles nothing. If the models are down, slow or rate limited the rules decide alone and the run says so.
-Disabled unless ``TIPS_AI_READ=1`` and at least two readers are configured (the Cloudflare and Groq keys the audit already uses; ``GEMINI_API_KEY`` adds a third that can also read a post's image). Before turning it on, ``python -m value_bets.tips_read --eval`` must score every golden case.
+The rules in ``tips_parse`` stay the source of every number (line, price, stake). The model says what KIND of post it is (new entry, exit, green-up, profit shift, chatter)
+and which earlier entry an exit closes; its validated plays are the primary reading and the parser is the fallback. If the model is down, slow or rate limited the rules decide alone
+and the run says so. Disabled unless ``TIPS_AI_READ=1``. Before turning it on, ``python -m value_bets.tips_read --eval`` must score every golden case.
 """
 from __future__ import annotations
 
@@ -20,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from . import tips_parse
-from .tips_audit import GROQ_ENDPOINT, GROQ_MODEL, AuditError, audit_config
+from .tips_audit import GROQ_MODEL, AuditError, audit_config
 from .tips_audit import MODEL as CF_MODEL
 
 INTENTS = ("entry", "exit", "green_up", "profit_shift", "chatter")
@@ -35,7 +34,9 @@ ACTIONABLE = {"entry", "exit", "green_up", "profit_shift"}
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 OPENROUTER_MODELS = ("google/gemma-4-31b-it:free", "openrouter/free")  # the first free model, then the router that picks any free one that is up
-GAPS = {"cloudflare": 1.0, "groq": 6.5, "gemini": 4.5, "openrouter": 3.5}  # Groq: about 9 posts a minute keeps it inside its 8,000 tokens a minute  # seconds between calls to one reader, inside each free tier's per-minute limit
+DEPLOY_ENDPOINT = "https://api-cdn.deploy.com/api/v1/chat/completions"
+DEPLOY_MODEL = "deepseek-ai/deepseek-v4.1-flash-1214"
+GAPS = {"deploy": 0.2, "cloudflare": 1.0, "groq": 6.5, "gemini": 4.5, "openrouter": 3.5}  # Deploy allows 5 requests a second
 SCHEMA = {"name": "tip_reading", "strict": True, "schema": {"type": "object", "additionalProperties": False, "required": ["intent", "closes", "side", "plays", "note"],
           "properties": {"intent": {"type": "string", "enum": list(INTENTS)}, "closes": {"type": "string"}, "side": {"type": "string"}, "note": {"type": "string"},
                          "plays": {"type": "array", "items": {"type": "object", "additionalProperties": False,
@@ -44,20 +45,17 @@ SCHEMA = {"name": "tip_reading", "strict": True, "schema": {"type": "object", "a
 
 
 def readers() -> list[dict[str, str]]:
-    """Readers with a key set, in the order TIPS_AI_READERS names them (default cloudflare, groq, gemini)."""
+    """The readers with a key set, in the order TIPS_AI_READERS names them (default deploy, cloudflare)."""
     have: dict[str, dict[str, str]] = {}
+    if os.getenv("DEPLOY_API_KEY", "").strip():
+        have["deploy"] = {"name": "deploy", "endpoint": DEPLOY_ENDPOINT, "token": os.environ["DEPLOY_API_KEY"].strip(),
+                           "model": os.getenv("TIPS_READ_DEPLOY_MODEL") or DEPLOY_MODEL}
     try:
         endpoint, token = audit_config()
         have["cloudflare"] = {"name": "cloudflare", "endpoint": endpoint, "token": token, "model": CF_MODEL}
     except AuditError:
         pass
-    if os.getenv("GROQ_API_KEY", "").strip():
-        have["groq"] = {"name": "groq", "endpoint": GROQ_ENDPOINT, "token": os.environ["GROQ_API_KEY"].strip(), "model": os.getenv("TIPS_READ_GROQ_MODEL") or GROQ_MODEL}
-    if os.getenv("GEMINI_API_KEY", "").strip():
-        have["gemini"] = {"name": "gemini", "endpoint": "", "token": os.environ["GEMINI_API_KEY"].strip(), "model": os.getenv("TIPS_READ_GEMINI_MODEL") or "gemini-3.5-flash-lite"}
-    if os.getenv("OPENROUTER_API_KEY", "").strip():  # the last resort: asked only when the readers before it gave nothing
-        have["openrouter"] = {"name": "openrouter", "endpoint": OPENROUTER_ENDPOINT, "token": os.environ["OPENROUTER_API_KEY"].strip(), "model": os.getenv("TIPS_READ_OPENROUTER_MODEL") or OPENROUTER_MODELS[0]}
-    order = [n.strip() for n in (os.getenv("TIPS_AI_READERS") or "cloudflare,groq,gemini,openrouter").split(",")]
+    order = [n.strip() for n in (os.getenv("TIPS_AI_READERS") or "deploy,cloudflare").split(",")]
     return [have[n] for n in order if n in have]
 
 
@@ -73,6 +71,7 @@ PROMPT = (
     'stat (runs, balls, fours, sixes, wickets, catches, points; for player_stat; a line that says "player performance" or "PP" is points), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
+    "The earlier posts list is context only. A post is a recap only when THIS POST itself has reaction words or a result mark. Never call this post a recap merely because an earlier post recapped the same bet: a bare pick line is an entry. "
     "A plain pick is an entry even when it is short and has a promotion line, a website or a #TEAMvTEAM tag under it: 'NZ Backed @ 4.3', 'Draw Laid @ 2.32 #SAWvINDW' (back or lay of a team or the draw, no plays for a draw), "
     "First over runs in both innings is match_total_first_over_runs: the sum of the first over of each regulation innings, not the match total and not an individual team. "
     "Total no-boundary overs counts overs with zero boundaries, not total boundary hits. For TradeCric, Total Boundaries Over Not 12 names boundary-free overs under 11.5. "
@@ -160,8 +159,10 @@ def play_pick(play: dict, text: str) -> dict | None:
         return {**base, "kind": "fancy", "market": "match_winner", "team": subject, "side": "under" if action == "lay" else "over", "line": 0.5,
                 "odds": _price(play, text) or 1.85}
     word, line_text = str(play.get("side_word") or "").strip().lower(), str(play.get("line_text") or "").strip()
-    if word not in OVER_WORDS | UNDER_WORDS or not _in_text(word, text) or not re.fullmatch(r"\d+(?:\.\d+)?", line_text) or not _in_text(line_text, text):
+    number_in_line = re.search(r"\d+(?:\.\d+)?", line_text) if line_text else None
+    if word not in OVER_WORDS | UNDER_WORDS or not _in_text(word, text) or not number_in_line or not _in_text(number_in_line.group(0), text):
         return None
+    line_text = number_in_line.group(0)  # a model may write "Over 233.5": the number is the line
     line = tips_parse._half(word, float(line_text))
     price = _price(play, text)
     exchange = word in ("yes", "no", "not") and float(line_text) == int(float(line_text))
@@ -327,10 +328,13 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
             body["response_format"] = {"type": "json_object"}
             if reader["model"] == GROQ_MODEL:
                 body.update(reasoning_effort="none", reasoning_format="hidden")
+        elif name == "deploy":
+            body.update(reasoning_effort="none", response_format={"type": "json_object"})
+            body["max_completion_tokens"] = 800
         else:
             body.update(store=False, chat_template_kwargs={"enable_thinking": False}, response_format={"type": "json_schema", "json_schema": SCHEMA})
     with _LOCK:  # one call per reader every GAP seconds
-        wait = _STATE["last"].get(name, 0.0) + GAPS[name] - time.time()
+        wait = _STATE["last"].get(name, 0.0) + GAPS.get(name, 1.0) - time.time()
         _STATE["last"][name] = time.time() + max(wait, 0)
     if wait > 0:
         time.sleep(wait)

@@ -97,23 +97,56 @@ def test_an_entry_is_clear_only_when_its_plays_check_out_against_the_post():
     assert tips_read.clear({**entry, "plays": [play]}, "chatter", "Loss\n\nBAN 66 Yes")  # the rules missed the play: the model's checked plays stand
 
 
-def test_readers_follow_the_keys_that_are_set(monkeypatch):
-    for k in ("OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
+def test_readers_put_deploy_first_and_cloudflare_second(monkeypatch):
+    for k in ("OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "DEPLOY_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
         monkeypatch.delenv(k, raising=False)
     assert tips_read.readers() == []
-    monkeypatch.setenv("GROQ_API_KEY", "g")
-    monkeypatch.setenv("GEMINI_API_KEY", "m")
-    assert [r["name"] for r in tips_read.readers()] == ["groq", "gemini"]
+    monkeypatch.setenv("DEPLOY_API_KEY", "d")
+    assert [r["name"] for r in tips_read.readers()] == ["deploy"]
+    assert tips_read.readers()[0]["model"] == tips_read.DEPLOY_MODEL
     monkeypatch.setenv("TIPS_CLOUDFLARE_API_BASE", "https://example.invalid/client/v4")
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
-    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "gemini"]
+    assert [r["name"] for r in tips_read.readers()] == ["deploy", "cloudflare"]
+    monkeypatch.setenv("GROQ_API_KEY", "g")
+    monkeypatch.setenv("GEMINI_API_KEY", "m")
     monkeypatch.setenv("OPENROUTER_API_KEY", "o")
-    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "gemini", "openrouter"]  # the last resort goes last
-    monkeypatch.setenv("TIPS_AI_READERS", "gemini,cloudflare")
-    assert [r["name"] for r in tips_read.readers()] == ["gemini", "cloudflare"]
+    assert [r["name"] for r in tips_read.readers()] == ["deploy", "cloudflare"]  # dropped: no Groq, Gemini or OpenRouter
+    monkeypatch.setenv("TIPS_AI_READERS", "cloudflare,deploy")
+    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "deploy"]
     monkeypatch.setenv("TIPS_AI_READ", "1")
     assert tips_read.enabled()
+
+
+def test_the_deploy_reader_gets_a_json_object_reply_with_reasoning_off(monkeypatch, tmp_path):
+    import io
+
+    seen = {}
+
+    class Ctx(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def answer(req):
+        seen["body"] = json.loads(req.data or b"{}")
+        return Ctx(json.dumps({"choices": [{"message": {"content": json.dumps({"intent": "chatter", "closes": None, "side": "", "plays": [], "note": ""})}}]}).encode())
+
+    _reader_call(monkeypatch, tmp_path, answer)
+    reader = {"name": "deploy", "endpoint": "https://d.invalid/v1", "token": "t", "model": tips_read.DEPLOY_MODEL}
+    got = tips_read._ask(reader, "post", [], [], None)
+    assert got and got["intent"] == "chatter"
+    assert seen["body"]["reasoning_effort"] == "none" and seen["body"]["response_format"] == {"type": "json_object"}
+
+
+def test_an_over_prefixed_line_text_still_reads_the_number(monkeypatch):
+    text = "Bangladesh Over 233.5 @ Evens 🏏"
+    play = {"market": "team_total_runs", "subject": "Bangladesh", "stat": "", "side_word": "over", "line_text": "Over 233.5",
+            "price_text": "Evens", "action": "back", "number": "", "quote": "Bangladesh Over 233.5 @ Evens"}
+    pick = tips_read.play_pick(play, text)
+    assert (pick["market"], pick["side"], pick["line"]) == ("team_total_runs", "over", 233.5)
 
 
 def test_an_accepted_exit_removes_its_entry_from_the_open_list(monkeypatch):
