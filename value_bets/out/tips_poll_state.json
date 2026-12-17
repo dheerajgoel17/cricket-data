@@ -1,4 +1,23 @@
 {
+  "held": [
+    {
+      "entry": false,
+      "first_held_at": "2026-12-17T11:31:51.395815+00:00",
+      "id": "tg:match_adda_plays:239",
+      "kwargs": {
+        "parent_id": "tg:match_adda_plays:235",
+        "posted_at": "2026-12-17T11:30:35+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T11:40:26.962191+00:00",
+      "public": false,
+      "sealed": "LYJHPPechVPOsgaUr1wRqnmVwn2UWvIFjQluCAN39C2Yac384X4WABZZAyAkUweQOdw3py3z8sUQY1mKWh2HfFiEnYlkmbulfpSCY3/SljJg9HC7dXIBh/ZgoaEH0orGSgnPhb8zspOMqS4oZZY6uX9e5jEqfME+WNjZauVEq7ooqu22yWgwjRMPSql6beEQqCm9IalYnOe8Rm6NBT5O2ol8ihj+HPCSk2BVrzoEVatp87NCo9op2/BaIHldq3PJW9j/s7Fc7Jag5xlW/z3MhJCsLMpLWjP6JN/dKP4DZJmBiXfYf9SlK1ZtFUyhkexMevK1P/a/G42LnX/4dZ7y7tdNRXHfkVpy/fxoYyucwCWNqBw+Ez3bLZCzdUQ2R2RH8Cjus6hngI+kaFk90wQoOTv9boSJxv7pABBHRaEdTv0qq30CvRV7z1+0LEbdFdnCkFjB5I4PmgDHmVbsV4i28LA76sv0IMlWGC/ujPjD+qud",
+      "tipster_key": "match_adda_plays",
+      "tries": 3,
+      "why": "rules read exit, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -210,11 +229,11 @@
     ]
   },
   "tg": {
-    "-1002046338074": 4309,
+    "-1002046338074": 4310,
     "-1004459104170": 687,
     "Rockingbets0105": 2833,
     "ValueBets_28": 4182,
-    "match_adda_plays": 237
+    "match_adda_plays": 239
   },
   "x": {
     "CricketRahul7": 2133512606782755256,
