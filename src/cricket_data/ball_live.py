@@ -11,6 +11,14 @@ from typing import Any
 from .ball_log import log_path, record_events
 
 
+def fetch_latest_events(browser: Any, url: str, max_scrolls: int = 2) -> list[dict[str, Any]]:
+    """Only the newest commentary page(s) — a live poll must not scroll a finished Test's whole feed."""
+    from .crex_balls import FEED_PART, feed_events
+
+    page, bodies = browser.capture(url, FEED_PART, max_scrolls=max_scrolls, idle_limit=1)
+    return feed_events(page.html, bodies)
+
+
 def priced_slugs(archive_root: Path) -> set[str]:
     """Source page slugs of archive files that were priced (their fixture carries the source URL)."""
     out: set[str] = set()
@@ -49,7 +57,7 @@ def poll(browser: Any, root: Path, rows: list[dict[str, str]], url_base: str,
          fetch_events_fn: Callable[[Any, str], list[dict[str, Any]]] | None = None) -> dict[str, Any]:
     """Read each target once and append its changed commentary events to the live log."""
     if fetch_events_fn is None:
-        from .crex_balls import fetch_events as fetch_events_fn
+        fetch_events_fn = fetch_latest_events
     at = now or datetime.now(timezone.utc)
     out: dict[str, Any] = {"matches": 0, "changed": 0, "errors": []}
     base = url_base.rstrip("/")
