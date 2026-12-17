@@ -13,7 +13,7 @@ const playerLookups = new WeakMap<object, Map<string, ResolvedPlayer | null>>();
 
 /**
  * The book lines the tables read, with live player runs alongside the frozen pre-match rows (`liveMerge`).
- * `/api/inplay` is asked (~15 s) only while a match is on.
+ * `/api/inplay` is asked (~15 s) only while a live match has live-priced content.
  * `data.live` holds the unscored Props and Match Fancy markets. Same shape as `useQuery(linesQuery)`.
  */
 export function useLinesLive() {
@@ -21,7 +21,9 @@ export function useLinesLive() {
   const { store, rz, identity } = useData();
   const live = useLiveDoc();
   const fixtures = useQuery({ queryKey: ["fixtures"], queryFn: () => store.loadFixtures() as Promise<any[]> }); // the same cache entry as `useFixtures`
-  const on = useMemo(() => (live.data?.matches || []).some((m: any) => m.status === "live"), [live.data]);
+  // The live document already computes inplayPriced server-side from the in-play snapshot (feed.js), so this gate
+  // cannot hide a newly listed market: the normal 15 s live poll can raise it, then this query turns on.
+  const on = useMemo(() => (live.data?.matches || []).some((m: any) => m.status === "live" && m.inplayPriced), [live.data]);
   const inplay = useQuery({ ...inplayQuery, enabled: on });
   const data = useMemo(() => {
     if (!on || !inplay.data?.matches?.length || !lines.data) return lines.data;

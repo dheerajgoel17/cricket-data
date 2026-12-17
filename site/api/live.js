@@ -6,7 +6,6 @@
 // With LIVE_FEED_BASE set, a live match's record and scorecard rows are polled from there first and the pages are the fallback (feed.js).
 // Each match also carries `lines`: where every line the books priced for it stands (value, state, Cleared / Missed / Push, Not in XI), settled here with the identity table
 // so the browser does no matching of its own. While a match is on that is "so far"; a "final" state in a finished match is its result (the archive job stores those).
-// An ETag over the content (never `asOf` or the `reads` counters) lets If-None-Match get a bodyless 304; an error or stale fallback carries no ETag.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { LIVE_SCORE_TTL_MS } from "@cricket/engine/live.js";
@@ -67,17 +66,20 @@ function identityLoader(readIdentity) {
   };
 }
 
-async function send(res, status, body) {
+async function send(req, res, status, body) {
+  if (status === 200) {
+    const etag = await liveEtag(body);
+    if (etag) {
+      res.setHeader("ETag", etag);
+      const inbound = req.headers?.["if-none-match"] ?? req.headers?.get?.("if-none-match");
+      if (etagMatches(inbound, etag)) {
+        res.status(304);
+        if (typeof res.end === "function") return res.end();
+        return res.json(null);
+      }
+    }
+  }
   return res.status(status).json(wireFeed("live", body));
-}
-
-/** A matching If-None-Match ends the response with no body: the client keeps the snapshot it holds (the ETag was over content, never a clock). */
-function notModified(res) {
-  res.setHeader("Cache-Control", `public, s-maxage=${LIVE_SCORE_TTL_MS / 1000}`);
-  const out = res.status(304);
-  if (typeof out?.end === "function") out.end();
-  else if (typeof res.end === "function") res.end();
-  return out;
 }
 
 export function liveHandler(readIdentity = () => readFile(join(process.cwd(), IDENTITY_FILE), "utf8").then(JSON.parse), makeFeed = createFeed) {
@@ -86,17 +88,12 @@ export function liveHandler(readIdentity = () => readFile(join(process.cwd(), ID
     res.setHeader("Cache-Control", `public, s-maxage=${LIVE_SCORE_TTL_MS / 1000}`);
     if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
     try {
-      const body = await feed.snapshot();
-      const etag = await liveEtag(body);
-      res.setHeader("ETag", etag);
-      const inm = (req.headers || {})["if-none-match"];
-      if (etagMatches(inm, etag)) return notModified(res);
-      return send(res, 200, body);
+      return send(req, res, 200, await feed.snapshot());
     } catch (e) {
       res.setHeader("Cache-Control", "no-store");
-      if (feed.last()) return send(res, 200, { ...feed.last(), stale: true });
+      if (feed.last()) return send(req, res, 200, { ...feed.last(), stale: true });
       const msg = e.name === "TimeoutError" ? "timeout" : String(e.message || "unavailable").slice(0, 80);
-      return send(res, 502, { error: msg, asOf: new Date().toISOString(), source: "live", matches: [] });
+      return send(req, res, 502, { error: msg, asOf: new Date().toISOString(), source: "live", matches: [] });
     }
   };
 }

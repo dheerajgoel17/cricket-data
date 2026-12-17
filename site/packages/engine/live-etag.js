@@ -1,36 +1,20 @@
-// A stable content version for /api/live: a SHA-256 over the body without its per-response clock (`asOf`) and read counters (`reads`),
-// so two snapshots with the same matches, scores and settled lines share an ETag however often they are rebuilt. A schema change to
-// the live body must bump VERSION: a deploy then hands every client a new version and a full 200 as before.
-const VERSION = 1;
-
-/** The fields that change without the live content changing; `reads` is diagnostic only and no client reads it. */
-const VOLATILE = new Set(["asOf", "reads"]);
-
-function canonical(v) {
-  if (v === undefined) return "null";
-  if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
-  if (v && typeof v === "object") return `{${Object.keys(v).filter((k) => !VOLATILE.has(k) && v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`;
-  return JSON.stringify(v);
-}
-
-/** The string the ETag hashes: object keys in a fixed order, without the volatile top-level fields. */
-export function liveContentText(body) {
-  return canonical(body && typeof body === "object" ? body : {});
-}
-
-/** `"live-<schema>-<hex>"`: the same content always gives the same value; any change of content gives a new one. */
+/**
+ * A live snapshot's content version. `asOf` changes on every build even when nothing a client shows moved, so it is
+ * left out; a match, line or reading change produces a different tag. A stale or partial snapshot has no validator:
+ * the next poll must ask for a full body rather than let 304 keep yesterday's picture.
+ */
 export async function liveEtag(body) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(liveContentText(body)));
-  const hex = [...new Uint8Array(digest)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
-  return `"live-${VERSION}-${hex}"`;
+  if (!body || typeof body !== "object" || body.stale || (Array.isArray(body.unread) && body.unread.length)) return null;
+  const { asOf: _asOf, ...content } = body;
+  if (!globalThis.crypto?.subtle) return null;
+  const digest = new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(content))));
+  return `"live-${Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("")}"`;
 }
 
-/** Whether an `If-None-Match` header (a list, `*`, or a weak tag) names this ETag. */
+/** If-None-Match's weak comparison (RFC 9110): list members and a weak prefix are allowed; `*` matches any current tag. */
 export function etagMatches(header, etag) {
-  const want = String(etag || "").replace(/^W\//, "");
-  if (!want) return false;
-  return String(header || "").split(",").some((part) => {
-    const tag = part.trim();
-    return tag === "*" || tag.replace(/^W\//, "") === want;
-  });
+  if (!header || !etag) return false;
+  const opaque = (v) => String(v).trim().replace(/^W\//, "");
+  const want = opaque(etag);
+  return String(header).split(",").some((part) => part.trim() === "*" || opaque(part) === want);
 }

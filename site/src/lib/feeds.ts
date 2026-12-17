@@ -4,7 +4,6 @@ import { isFixtureId, withMoves } from "@cricket/engine/lines.js";
 import { mergeBoardLive } from "@cricket/engine/live.js";
 import { withAgedHeld } from "@cricket/engine/inplay-lines.js";
 import { saveLive } from "@/lib/live-cache";
-import { forgetLive, liveNotModified, liveRequestHeaders, rememberLive } from "@/lib/live-version";
 import { dataUrl } from "@/lib/data-url";
 import { readJson } from "@/lib/wrap-key";
 
@@ -105,32 +104,44 @@ export async function loadProps(): Promise<{ snap: any | null; live: boolean }> 
 }
 
 
+// In memory only: a reload (or a new deployment) starts with no validator and asks for a full snapshot.
+let liveSnapshot: any | null = null;
+let liveEtag: string | null = null;
+
+/** A reconnect/focus gap must not reuse a validator across it: the next poll asks for a full snapshot. */
+function forgetLiveValidator() {
+  liveSnapshot = null;
+  liveEtag = null;
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("online", forgetLiveValidator);
+  window.addEventListener("pageshow", (event) => { if (event.persisted) forgetLiveValidator(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") forgetLiveValidator(); });
+}
+
 /** Live scores + player so-far from /api/live (Source A, ~15 s), with hourly board totals merged for priced gaps. Null if the route is down. */
 export async function loadLive(): Promise<any | null> {
   try {
-    const ask = () => fetch("/api/live", { credentials: "same-origin", cache: "no-store", headers: liveRequestHeaders() });
-    let [r, board] = await Promise.all([
-      ask(),
+    const headers: Record<string, string> = { accept: "application/json" };
+    if (liveEtag && liveSnapshot) headers["if-none-match"] = liveEtag;
+    const [r, board] = await Promise.all([
+      fetch("/api/live", { credentials: "same-origin", cache: "no-store", headers }),
       live("board_scores.json", LINES_LIVE_MS),
     ]);
     if (r.status === 304) {
-      const body = liveNotModified(r.headers.get("etag"));
-      if (body != null) {
-        const merged = mergeBoardLive(body, board);
-        saveLive(merged);
-        return merged;
-      }
-      forgetLive(); // a version gap: ask once more for a full snapshot, never show the old body
-      r = await ask();
+      if (!liveSnapshot) { forgetLiveValidator(); return null; }
+      const kept = mergeBoardLive(liveSnapshot, board);
+      saveLive(kept);
+      return kept;
     }
-    if (!r.ok) { forgetLive(); return null; }
+    if (!r.ok) { forgetLiveValidator(); return null; }
     const body = await readJson(r);
-    if (!body) { forgetLive(); return null; }
-    rememberLive(body, r.headers.get("etag"));
+    liveSnapshot = body;
+    liveEtag = r.headers.get("etag") || null;
     const merged = mergeBoardLive(body, board);
     saveLive(merged);
     return merged;
-  } catch { forgetLive(); return null; }
+  } catch { forgetLiveValidator(); return null; }
 }
 
 /** How often the new client reads the full in-play view to bring back the aged held rows the short view leaves out. */

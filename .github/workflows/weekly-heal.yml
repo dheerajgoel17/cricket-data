@@ -63,3 +63,11 @@ jobs:
             gh issue create --label heal-failed --title "Weekly full re-sync failed" \
               --body "The weekly Base re-sync failed. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
+
+      - name: Run manifest
+        if: always() && github.event_name != 'pull_request'
+        env:
+          STATUS_URL: ${{ secrets.STATUS_URL }}
+          STATUS_BEAT_TOKEN: ${{ secrets.STATUS_BEAT_TOKEN }}
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 scripts/run_manifest.py --job weekly-heal --status "${{ job.status }}" --output data/fixtures/upcoming.csv

@@ -7,7 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const dir = "../../supabase/migrations/";
 const latest = readdirSync(new URL(dir, import.meta.url)).filter((f) => f.endsWith(".sql")).sort()
-  .map((f) => read(dir + f)).filter((sql) => /function public\.apply_match_state/.test(sql)).at(-1);
+  .map((f) => read(dir + f)).filter((sql) => /create (or replace )?function public\.apply_match_state/.test(sql)).at(-1);
 const names = (list) => list.split(",").map((c) => c.trim().replace(/^\w\./, ""));
 
 test("every column the writer sets is compared before a row is skipped", () => {

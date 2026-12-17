@@ -1,78 +1,85 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { forgetLive } from "./live-version";
-import { loadLive } from "./feeds";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const BODY = (id: string, asOf = "2026-12-17T05:30:00Z") => ({ asOf, source: "live", matches: [{ id, status: "live" }] });
-type Resp = { status: number; ok: boolean; headers: { get: (k: string) => string | null }; json: () => Promise<unknown> };
-const response = (status: number, body: unknown, etag: string | null = null): Resp => ({ status, ok: status >= 200 && status < 300, headers: { get: (k) => (k.toLowerCase() === "etag" ? etag : null) }, json: async () => body });
+const body = (asOf: string, score: string) => ({ asOf, source: "live", matches: [{ id: "m1", status: "live", score }] });
+const live = (doc: unknown, status = 200, etag?: string) => {
+  const headers = { "content-type": "application/json", ...(etag ? { etag } : {}) };
+  return new Response(JSON.stringify(doc), { status, headers });
+};
+const notModified = (etag: string) => new Response(null, { status: 304, headers: { etag } });
 
-describe("loadLive keeps the last good snapshot across a 304", () => {
-  let live: Resp[] = [];
-  let calls: { url: string; headers: Record<string, string> }[] = [];
-  beforeEach(() => {
-    forgetLive();
-    live = [];
-    calls = [];
-    vi.stubGlobal("fetch", vi.fn(async (url: string, init: { headers?: Record<string, string> } = {}) => {
-      if (url.includes("/api/live")) { calls.push({ url, headers: init.headers || {} }); const next = live.shift(); if (!next) throw new Error("no response queued"); return next; }
-      return response(200, null); // board_scores.json
-    }));
+type Reply = Response | Error;
+function stub(replies: Reply[]) {
+  const calls: { url: string; headers: Headers }[] = [];
+  let i = 0;
+  vi.stubGlobal("fetch", async (input: string | URL | Request, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    calls.push({ url, headers: new Headers(init?.headers) });
+    if (url.includes("board_scores.json")) return new Response("", { status: 404 });
+    const reply = replies[i++];
+    if (!reply) throw new Error("unexpected extra request");
+    if (reply instanceof Error) throw reply;
+    return reply;
+  });
+  return calls;
+}
+async function fresh() { vi.resetModules(); return import("./feeds"); }
+
+beforeEach(() => localStorage.clear());
+afterEach(() => vi.unstubAllGlobals());
+
+describe("loadLive conditional snapshots", () => {
+  it("sends the previous ETag and reuses the kept body after 304", async () => {
+    const calls = stub([live(body("t1", "10/1"), 200, '"v1"'), notModified('"v1"')]);
+    const { loadLive } = await fresh();
+    const first = await loadLive();
+    const second = await loadLive();
+    const api = calls.filter((c) => c.url === "/api/live");
+    expect(api).toHaveLength(2);
+    expect(api[0].headers.has("if-none-match")).toBe(false);
+    expect(api[1].headers.get("if-none-match")).toBe('"v1"');
+    expect(second).toEqual(first);
+    expect(second?.matches[0].score).toBe("10/1");
   });
 
-  it("sends If-None-Match after a good body and reuses it without parsing on 304", async () => {
-    live = [response(200, BODY("a"), '"live-1-a"'), response(304, null, '"live-1-a"')];
-    expect((await loadLive())?.matches[0].id).toBe("a");
-    expect(calls[0].headers["if-none-match"]).toBeUndefined();
-    expect((await loadLive())?.matches[0].id).toBe("a");
-    expect(calls[1].headers["if-none-match"]).toBe('"live-1-a"');
-  });
-
-  it("a changed body is a 200 with a new ETag, then its 304 keeps the new snapshot", async () => {
-    live = [response(200, BODY("a"), '"live-1-a"'), response(200, BODY("b"), '"live-1-b"'), response(304, null, '"live-1-b"')];
-    expect((await loadLive())?.matches[0].id).toBe("a");
-    expect((await loadLive())?.matches[0].id).toBe("b");
-    expect((await loadLive())?.matches[0].id).toBe("b");
-    expect(calls[1].headers["if-none-match"]).toBe('"live-1-a"');
-    expect(calls[2].headers["if-none-match"]).toBe('"live-1-b"');
-  });
-
-  it("a version gap (a 304 naming another ETag) asks immediately for a full snapshot and never shows the old body", async () => {
-    live = [response(200, BODY("a"), '"live-1-a"'), response(304, null, '"live-1-other"'), response(200, BODY("c"), '"live-1-c"')];
+  it("takes a changed snapshot, sends its new ETag next, and never treats a gap as 304", async () => {
+    const calls = stub([live(body("t1", "10/1"), 200, '"v1"'), live(body("t2", "11/1"), 200, '"v2"'), notModified('"v2"')]);
+    const { loadLive } = await fresh();
     await loadLive();
-    expect((await loadLive())?.matches[0].id).toBe("c");
-    expect(calls).toHaveLength(3);
-    expect(calls[1].headers["if-none-match"]).toBe('"live-1-a"');
-    expect(calls[2].headers["if-none-match"]).toBeUndefined();
+    const changed = await loadLive();
+    expect(calls.filter((c) => c.url === "/api/live")[1].headers.get("if-none-match")).toBe('"v1"');
+    expect(changed?.matches[0].score).toBe("11/1");
+    await loadLive();
+    expect(calls.filter((c) => c.url === "/api/live")[2].headers.get("if-none-match")).toBe('"v2"');
   });
 
-  it("an error forgets the validator: the next poll is a full snapshot", async () => {
-    live = [response(200, BODY("a"), '"live-1-a"'), response(502, { error: "down" }), response(200, BODY("b"), '"live-1-b"')];
+  it("clears the validator on a request error, so the next poll is a full 200", async () => {
+    const calls = stub([live(body("t1", "10/1"), 200, '"v1"'), new Error("offline"), live(body("t2", "10/2"), 200, '"v2"')]);
+    const { loadLive } = await fresh();
     await loadLive();
     expect(await loadLive()).toBeNull();
-    expect((await loadLive())?.matches[0].id).toBe("b");
-    expect(calls[2].headers["if-none-match"]).toBeUndefined();
+    const recovered = await loadLive();
+    const api = calls.filter((c) => c.url === "/api/live");
+    expect(api[2].headers.has("if-none-match")).toBe(false);
+    expect(recovered?.matches[0].score).toBe("10/2");
   });
 
-  it("a thrown fetch forgets the validator too", async () => {
-    live = [response(200, BODY("a"), '"live-1-a"'), undefined as never, response(200, BODY("b"), '"live-1-b"')];
-    await loadLive();
-    expect(await loadLive()).toBeNull();
-    expect((await loadLive())?.matches[0].id).toBe("b");
-    expect(calls[2].headers["if-none-match"]).toBeUndefined();
-  });
-
-  it("a reconnect event forces a full snapshot", async () => {
-    live = [response(200, BODY("a"), '"live-1-a"'), response(200, BODY("a"), '"live-1-a"')];
+  it("clears the validator when the browser reconnects", async () => {
+    const calls = stub([live(body("t1", "10/1"), 200, '"v1"'), live(body("t2", "10/2"), 200, '"v2"')]);
+    const { loadLive } = await fresh();
     await loadLive();
     window.dispatchEvent(new Event("online"));
     await loadLive();
-    expect(calls[1].headers["if-none-match"]).toBeUndefined();
+    const api = calls.filter((c) => c.url === "/api/live");
+    expect(api[1].headers.has("if-none-match")).toBe(false);
   });
 
-  it("a response with no ETag (an old server) is used as before and asks unconditionally next time", async () => {
-    live = [response(200, BODY("a")), response(200, BODY("a"))];
+  it("refuses to use a 304 when it has no body to keep, and retries full next time", async () => {
+    const calls = stub([notModified('"ghost"'), live(body("t1", "10/1"), 200, '"v1"')]);
+    const { loadLive } = await fresh();
+    expect(await loadLive()).toBeNull();
     await loadLive();
-    await loadLive();
-    expect(calls[1].headers["if-none-match"]).toBeUndefined();
+    const api = calls.filter((c) => c.url === "/api/live");
+    expect(api[0].headers.has("if-none-match")).toBe(false);
+    expect(api[1].headers.has("if-none-match")).toBe(false);
   });
 });

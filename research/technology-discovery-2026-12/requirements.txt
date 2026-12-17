@@ -1,0 +1,4 @@
+# Research-only dependencies for the technology discovery benchmark harness.
+# Do not add these to the production project dependencies.
+duckdb==2.0.1
+pyarrow==26.0.1

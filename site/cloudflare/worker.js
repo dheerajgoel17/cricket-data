@@ -141,19 +141,21 @@ function runHere(path, request, env, key = path) {
   return sharedSnapshot(local.slots.get(key), local.handlers.get(path), path, request);
 }
 
-/** The short in-play view (`?v=2`) is a different response: its own edge cache entry and Durable Object, never the full view's. */
+/** The short in-play view (`?v=2`) is a different response: its own edge-cache entry and local slot, never the full view's. */
 function feedKey(path, request) {
   return path === "/api/inplay" && new URL(request.url).searchParams.get("v") === "2" ? "/api/inplay?v=2" : path;
 }
 
-/** A matching If-None-Match is answered here, from the prepared full response: the prepared response stays cacheable and a 304 is never stored. */
-function conditional(request, response) {
-  const etag = response.headers.get("etag");
-  if (!etag || response.status !== 200 || !etagMatches(request.headers.get("if-none-match"), etag)) return null;
-  const headers = new Headers(response.headers);
-  headers.delete("content-length");
-  headers.delete("content-encoding");
-  return new Response(null, { status: 304, headers });
+/** The per-client 304 for /api/live, after the shared 200 response has been taken from the edge or the snapshot slot. */
+function liveNotModified(path, request, headers) {
+  if (path !== "/api/live") return null;
+  const etag = headers.get("etag");
+  if (!etag || !etagMatches(request.headers.get("if-none-match"), etag)) return null;
+  const out = new Headers(headers);
+  out.delete("content-type");
+  out.delete("content-length");
+  out.delete("content-encoding");
+  return new Response(null, { status: 304, headers: out });
 }
 
 async function snapshot(path, request, env, ctx) {
@@ -168,23 +170,21 @@ async function snapshot(path, request, env, ctx) {
     const headers = new Headers(cached.headers);
     headers.set("Cache-Control", `public, max-age=${Math.max(1, ttl.get(path) - (Number(headers.get("age")) || 0))}`);
     headers.delete("Last-Modified");
-    const out = new Response(cached.body, { status: cached.status, headers });
-    return conditional(request, out) || out;
+    const notModified = liveNotModified(path, request, headers);
+    if (notModified) return notModified;
+    return new Response(cached.body, { status: cached.status, headers });
   }
   let response;
   try { response = await env.SNAPSHOTS.getByName(key).fetch(url.href); }
   catch { response = await runHere(path, new Request(url.href), env, key); }
-  const hit = conditional(request, response);
-  if (hit) {
-    hit.headers.set("Cache-Control", `public, max-age=${ttl.get(path)}`);
-    return hit;
+  if (!response.ok || !cache || response.headers.get("Cache-Control") === "no-store") {
+    return response.ok ? (liveNotModified(path, request, response.headers) || response) : response;
   }
-  if (!response.ok || !cache || response.headers.get("Cache-Control") === "no-store") return response;
   const headers = new Headers(response.headers);
   headers.set("Cache-Control", `public, max-age=${ttl.get(path)}`);
   const out = new Response(response.body, { status: response.status, headers });
   ctx.waitUntil(cache.put(url.href, out.clone()));
-  return out;
+  return liveNotModified(path, request, headers) || out;
 }
 
 /** A browser keeps no copy of its own: its poll is what keeps a chart current, and the edge copy makes that cheap. */
