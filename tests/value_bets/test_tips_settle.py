@@ -207,6 +207,32 @@ def test_a_test_player_bet_with_no_innings_named_is_not_marked_from_two_innings_
     assert settle_one(tip, [], [one_day])["status"] == "won"
 
 
+def test_a_test_player_points_total_is_a_match_total_not_an_innings_sum_ambiguity():
+    test = {"date": DAY, "team_a": "North Stars", "team_b": "South", "result": "draw", "gender": "female", "match_type": "Test",
+            "players": [{"player": "M Kapp", "team": "North Stars", "runs": "80", "points": "120", "balls": "167", "player_id": "p1"}]}
+    tip = {**TIP, "kind": "prop", "market": "", "player_name": "M Kapp", "stat": "points", "line": 100.5, "inn": 0, "text": "M Kapp over 100.5 PPP"}
+    got = settle_one(tip, [], [test])
+    assert (got["result_value"], got["status"]) == (120, "won")
+
+
+def test_player_lookup_accepts_a_two_word_surname():
+    from value_bets.tips_settle import _player
+
+    match = {"players": [{"player": "Q de Kock", "player_id": "p1", "runs": "0", "points": "10", "balls": "0"}]}
+    assert _player(match, "De Kock", "")["player"] == "Q de Kock"
+
+
+def test_a_test_player_line_with_an_innings_falls_back_to_the_scorecards_batter_row():
+    test = {"date": DAY, "team_a": "Australia", "team_b": "New Zealand", "result": "draw", "gender": "male", "match_type": "Test",
+            "players": [{"player": "AT Carey", "team": "Australia", "runs": "69", "points": "114", "balls": "224", "player_id": "p1"}]}
+    score = {**card(innings("Australia", 379), innings("New Zealand", 480), innings("Australia", 307)), "fmt": 2,
+             "bat": [{"pid": "p1", "inn": 1, "team": "Australia", "r": 9, "b": 22},
+                     {"pid": "p1", "inn": 3, "team": "Australia", "r": 60, "b": 202}]}
+    tip = {**TIP, "kind": "prop", "player_name": "Carey", "stat": "runs", "line": 27.5, "inn": 1, "text": "Carey 28 Yes"}
+    got = settle_one(tip, [], [test], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"]) == (9, "lost")
+
+
 def test_header_team_codes_resolve_the_match_for_a_match_total():
     m = {"date": DAY, "team_a": "Abu Dhabi Knight Riders", "team_b": "Gulf Giants", "result": "win", "winner": "Gulf Giants", "gender": "male"}
     tip = {**TIP, "side": "under", "line": 25.0, "market": "match_total_fours", "match_a": "ADKR", "match_b": "GG", "odds": 1.85,

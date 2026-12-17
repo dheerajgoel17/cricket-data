@@ -576,6 +576,11 @@ def _player(match: dict, name: str, pid: str, surname_only: bool = True) -> dict
             hits = [p for p in rows if same_initial(p) and _one_letter_off(surname, (p.get("player") or "").split()[-1].lower())]
         if not hits and surname_only and len(words) == 1 and len(surname) >= 4:  # "Pretorius" for "LG Pretorius": the surname alone, when one player in the match has it
             hits = [p for p in rows if (p.get("player") or "").split()[-1:] and (p.get("player") or "").split()[-1].lower() == surname]
+    if not hits and name:  # a two-word surname ("De Kock" for "Q de Kock"), when exactly one player's name ends with it
+        key = ledger._name_key(name)
+        suffix = [p for p in rows if ledger._name_key(p.get("player") or "").endswith(key)]
+        if len(suffix) == 1:
+            hits = suffix
     return hits[0] if len(hits) == 1 else None
 
 
@@ -603,7 +608,8 @@ def _one_letter_off(a: str, b: str) -> bool:
 def _summed_innings(tip: dict, fmt: str, value: Any) -> bool:
     """A multi-day match stores a player's two innings added together. With no innings named, a total below the line settles (neither innings can be higher);
     one at or over it says nothing about either."""
-    return fmt in ("Test", "FC", "MDM") and not int(tip.get("inn") or 0) and value is not None and value >= float(tip.get("line") or 0)
+    return (fmt in ("Test", "FC", "MDM") and not int(tip.get("inn") or 0) and (tip.get("stat") or "") != "points"
+            and value is not None and value >= float(tip.get("line") or 0))
 
 
 def _archive_player(tip: dict, arc: dict) -> tuple[str | None, Any]:
@@ -1282,6 +1288,19 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 player_id, value = _archive_player({**tip, "player_name": player, **resolved}, arc)
                 if player_id:
                     resolved["player_id"] = player_id
+            if value is None and not voided and p and int(tip.get("inn") or 0) and scorecard:
+                # A Test player line names the innings. The archive only has lines it has seen in books; a sheet's own
+                # line (Carey 28 Yes) may be missing there, so read the innings from the Base scorecard's batter row.
+                score = scorecard(match) or {}
+                stat = tip.get("stat") or "runs"
+                field = {"runs": "r", "balls": "b", "fours": "f", "sixes": "s"}.get(stat)
+                row = next((b for b in score.get("bat") or [] if b.get("pid") == p.get("player_id")
+                            and int(b.get("inn") or 0) == int(tip.get("inn") or 0)), None)
+                if field and row and row.get(field) is not None:
+                    value = int(row[field])
+                    if not _prop_stands(tip, match, p, stat, value, scorecard, arc):
+                        value, voided = None, True
+                    resolved.update(player_id=p.get("player_id") or None, player_name=p["player"], stat=stat)
             if _summed_innings(tip, str(match.get("match_type") or ""), value):
                 value = None
             hits = candidates
