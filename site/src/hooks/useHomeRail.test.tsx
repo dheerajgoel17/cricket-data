@@ -69,6 +69,17 @@ describe("useHomeRail", () => {
     expect(result.current.priced.fixtures.some((f: any) => f.a === "Namibia")).toBe(true);
   });
 
+  it("keeps a live Test at stumps on Home when the source's home strip omits it for the break", async () => {
+    const { result } = run();
+    const test = fx("Australia", "New Zealand", -1, { fmt: "Test", id: "ausnz" });
+    feeds.fixtures.resolve([...SCHEDULE, test]); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);
+    const body: any = liveBody(["Australia", "New Zealand", -1, "live"]);
+    body.matches[0] = { ...body.matches[0], fmt: "Test", session: "Stumps", homeLive: false };
+    feeds.live.resolve(body);
+    await flush();
+    expect(names({ current: result.current.rail })).toContain("Australia v New Zealand");
+  });
+
   it("shows nothing while the bookmaker lines are out, rather than the whole unpriced schedule", async () => {
     const { result } = run();
     feeds.fixtures.resolve(SCHEDULE); feeds.rail.resolve(null); feeds.live.resolve({ matches: [] });

@@ -71,10 +71,12 @@ export function gapShown(m, got) {
 /**
  * Home shows only lives present on the source's live strip, priced or not: the rail leads with matches that are
  * updating in real time, and a delayed scorecard-only life stays findable in search and on its own match page.
- * Older cached bodies carry no flag and keep their previous behaviour (nothing is hidden).
+ * A named session break (Stumps, Lunch, Tea, Drinks, Rain delay, Innings break) is a pause in a match that is still
+ * on — the source drops it from the strip for the break — so the match stays on the rail. Our own "Score paused"
+ * badge is not a break in play. Older cached bodies carry no flag and keep their previous behaviour (nothing is hidden).
  */
 export function homeRailLive(hit) {
-  return hit?.status === "live" && hit.homeLive !== false;
+  return hit?.status === "live" && (hit.homeLive !== false || (!!hit.session && !hit.scorePaused));
 }
 
 /** Short badge the source puts on a card: Stumps, Lunch, Rain delay — not the Live pulse. */
