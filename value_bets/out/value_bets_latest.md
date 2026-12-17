@@ -1,25 +1,23 @@
-# Cricket value bets - 2026-12-18 02:57 IST
+# Cricket value bets - 2026-12-18 03:07 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 26 prices
-- **smarkets**: ok, 500 prices
-- **feedl**: ok, 662 prices, 22 events
+- **smarkets**: ok, 471 prices
+- **feedl**: ok, 633 prices, 22 events
 - **feedk**: ok, 268 prices, 8 events
 - **feedg**: ok, 32 prices, 5 events
-- **feede**: ok, 926 prices, 20 events
-- **feedf**: ok, 388 prices, 10 events
-- **feedj**: ok, 676 prices, 9 events
-- **feedh**: ok, 1759 prices, 69 events
-- **feedi**: ok, 1927 prices, 30 events
+- **feede**: ok, 880 prices, 20 events
+- **feedf**: ok, 342 prices, 9 events
+- **feedj**: ok, 523 prices, 7 events
+- **feedh**: ok, 1649 prices, 67 events
+- **feedi**: ok, 1927 prices, 27 events
 
-Matches starting in next 168h: **44**, markets priced: **481**, value bets: **24** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **44**, markets priced: **465**, value bets: **22** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-18 03:30 IST | New Zealand (W) vs Bangladesh (W) | New Zealand (W) top batsman (New Zealand Women) | Brooke Halliday | 8.20 @ smarkets | 7.22 | 0.1669 | 11.6% | 0.41% | medium |
-| 12-18 03:30 IST | New Zealand W vs Bangladesh W | 1st innings - Sultana Joty, Nigar to score 50 | Nigar Sultana Joty 50+ yes | 4.85 @ feedf_p | 4.44 | 0.2109 | 9.2% | 0.60% | medium |
 | 12-18 08:45 IST | Nepal vs Namibia | Aasif Sheikh To Score 50 | Aasif Sheikh 50+ yes | 5.00 @ feede_lb | 4.55 | 0.2153 | 10.0% | 0.62% | medium |
 | 12-18 08:45 IST | Uganda vs United Arab Emirates | Muhammad Shahdad To Score 50 | Muhammad Shahdad 50+ yes | 4.50 @ feede_lb | 4.14 | 0.2289 | 8.7% | 0.62% | medium |
 | 12-18 08:45 IST | Uganda vs United Arab Emirates | Raghav Dhawan To Score 50 | Raghav Dhawan 50+ yes | 3.75 @ feede_lb | 3.56 | 0.2998 | 5.4% | 0.49% | medium |
@@ -44,8 +42,6 @@ Matches starting in next 168h: **44**, markets priced: **481**, value bets: **24
 | 12-19 17:30 IST | South Africa (W) vs India (W) | To score a Half-Century | Pratika Rawal 50+ no | 1.47 @ feedk_leoal | 1.40 | 0.7614 | 5.3% | 2.00% | medium |
 
 ### Why / notes per bet
-- **New Zealand (W) vs Bangladesh (W) / New Zealand (W) top batsman / Brooke Halliday** - why: Model 17% vs market 12%: Monte Carlo over both XIs from recency-weighted ODI scores, picked 100% of last team games; model re-centred on the market (offset 0.0). Notes: 2 market source(s) for fair price; model 0.167 vs market 0.123
-- **New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes** - why: Model 21% vs market 24% for 50+ runs; form 30.2 runs/inn recency-weighted ODI (n_eff 18.4; last 5: 3, 74, 29, 40, 58), bats in 95% of games played; at Basin Reserve, Wellington: 3 inns avg 34.0. Notes: 3 market source(s) for fair price; model 0.211 vs market 0.237; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Nepal vs Namibia / Aasif Sheikh To Score 50 / Aasif Sheikh 50+ yes** - why: Model 22% vs market 22% for 50+ runs; form 25.8 runs/inn recency-weighted ODI (n_eff 33.3; last 5: 12, 8, 17, 19, 19), bats in 98% of games played; at Tribhuvan University International Cricket Ground, Kirtipur: 31 inns avg 28.3; vs Namibia: 10 inns avg 27.9. Notes: 3 market source(s) for fair price; model 0.215 vs market 0.224; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Uganda vs United Arab Emirates / Muhammad Shahdad To Score 50 / Muhammad Shahdad 50+ yes** - why: Model 23% vs market 25% for 50+ runs; form 33.6 runs/inn recency-weighted ODI (n_eff 20.7; last 5: 30, 23, 14, 0, 28), bats in 93% of games played; at Mulpani Cricket Ground, Kathmandu: 3 inns avg 17.7. Notes: 3 market source(s) for fair price; model 0.229 vs market 0.252; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Uganda vs United Arab Emirates / Raghav Dhawan To Score 50 / Raghav Dhawan 50+ yes** - why: Model 30% vs market 27% for 50+ runs; form 47.8 runs/inn recency-weighted ODI (n_eff 12.0; last 5: 21, 115, 92, 36, 3), bats in 96% of games played; at Mulpani Cricket Ground, Kathmandu: 2 inns avg 47.5. Notes: 3 market source(s) for fair price; model 0.300 vs market 0.266; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
@@ -70,9 +66,8 @@ Matches starting in next 168h: **44**, markets priced: **481**, value bets: **24
 - **South Africa (W) vs India (W) / To score a Half-Century / Pratika Rawal 50+ no** - why: Model 76% vs market 68% for 50+ runs; form 45.1 runs/inn recency-weighted ODI (n_eff 18.6; last 5: 0, 59, 61, 100, 46), bats in 89% of games played; venue unknown/unmatched (venue terms neutral). Notes: 4 market source(s) for fair price; model 0.761 vs market 0.680; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-18 03:30 IST New Zealand vs Bangladesh / Top Batsman - New Zealand / Brooke Halliday @ 8.80 (feedh_d): edge 53.9%, model 0.1669, market 0.1792
-- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.7%, model 0.111, market 0.1342
+- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.5%, model 0.1106, market 0.1342
 
 Unmatched team names (add to mappings/teams.csv): Ajk Jaguars (male), Amucc (male), Bangladesh W U19 (female), Baroda U23 (male), Dm Jamali Region (male), Fata Cheetahs (male), Karnataka U23 (male), Lahore Eagles (male), Larkana Bulls (male), Melbourne Pirates (male), Melbourne Wolves (male), Mountaineers (male), Scorpions (male), Sialkot Bisons (male), Tamil Nadu U23 (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Uttar Pradesh U23 (male), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female), Victorian Royals (male)
 
-Runtime 215.4s. Snapshot: `odds_20261217T212713Z.jsonl.gz`
+Runtime 256.2s. Snapshot: `odds_20261217T213742Z.jsonl.gz`
