@@ -562,6 +562,39 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BACKUP_PASSPHRASE -in
 ```
 One table only: add `--data-only --table=NAME` to `pg_restore`.
 
+## Database security hardening
+The 17 December 2026 advisor triage (audit F23 / DAT-6) is in `supabase/migrations/20261217_database_security_hardening.sql`. It changes function privileges, `search_path` settings and two policy expression shapes only: no rows, table grants, RLS switches or policy roles change. The live project's advisor list was not available to the change, so the migration touches only functions and policies the migrations create; re-run Security Advisor after applying. **This is not applied by merging:** an owner with database access must take the backup and run the migration and `scripts/verify_db_security.sql`.
+
+Triage: repository evidence confirms unnecessary grants (PostgreSQL's default PUBLIC execute on the trigger functions; `authenticated` on the token-gated writer RPCs), missing `search_path` on four non-SECURITY DEFINER functions, and per-row policy function calls. It does not confirm an exploitable critical path: the anon-callable writer RPCs check the random write token before doing anything, `is_ad_admin()` only reports the caller's own membership, `handle_new_user()` is a trigger function and not a callable RPC, and `inplay_log_latest` was already `service_role` only. Leaked-password protection is a real Auth setting but cannot be read or changed from SQL and remains an owner check; the per-row policy call is a performance warning. The migration is least-privilege hardening, not a fix for a demonstrated breach.
+
+Fixed by the migration (repository evidence):
+* PostgreSQL's default `PUBLIC` execute is removed from `handle_new_user()` (a SECURITY DEFINER trigger function) and the append-only trigger functions (`ad_placements_touch`, `inplay_log_append_only`, `market_log_append_only`). Triggers run without client EXECUTE.
+* `authenticated` loses EXECUTE on the three token-gated writer RPCs. They stay callable with the project's public (`anon`) key because the Cloudflare Worker and the scripts hold no service key; each checks the random write token whose SHA-256 is in `private.match_state_writer` (`state/worker.js`, `site/packages/engine/state-sync.js`, `site/packages/engine/alert-claims.js`). `is_ad_admin()` stays callable by `anon` and `authenticated` because RLS policies call it for both roles; it only reports whether `auth.uid()` is in `ad_admins`. `inplay_log_latest` stays `service_role` only.
+* Every function the migrations create is pinned to `search_path = ''`. The four advisor items (no setting) are `ad_placements_touch`, `inplay_log_append_only`, `inplay_log_latest` and `market_log_append_only`; `handle_new_user` and `is_ad_admin` move from `public` to empty. The bodies already qualify their tables.
+* The 20 `auth.uid()` / `is_ad_admin()` RLS policy expressions are rewritten as `(select ...)` so they are evaluated once per statement instead of per row. This is the advisor's performance warning, not an access-control gap; roles and predicates stay the same.
+
+Leaked-password protection is **not a SQL setting** and is not in this migration. It remains open until the owner turns on **Leaked password protection** (HaveIBeenPwned) in the Supabase Auth dashboard settings (Authentication -> Sign In / Providers / Email by the older layout, or Attack Protection by the newer one) and records the date. The repository holds no management token to do or verify that. Rollback: turn it off.
+
+**Apply.** Take the backup above first. Apply `supabase/migrations/20261217_database_security_hardening.sql` in the SQL editor (or the CLI). Every block checks that its function or policy exists, so it is safe to run twice and does not fail on an older database. Then run `scripts/verify_db_security.sql`; the expected matrix is:
+
+| function | security definer | anon execute | authenticated execute | PUBLIC execute | fixed search_path |
+|---|---|---|---|---|---|
+| `apply_match_state` | yes | yes | no | no | `''` |
+| `claim_alerts` | yes | yes | no | no | `''` |
+| `release_alerts` | yes | yes | no | no | `''` |
+| `is_ad_admin` | yes | yes | yes | no | `''` |
+| `handle_new_user` | yes | no | no | no | `''` |
+| `ad_placements_touch` | no | no | no | no | `''` |
+| `inplay_log_append_only` | no | no | no | no | `''` |
+| `market_log_append_only` | no | no | no | no | `''` |
+| `inplay_log_latest` | no | no | no | no | `''` (`service_role` yes) |
+
+The verification script's second query must return no rows (no unwrapped `auth.uid()` / `is_ad_admin()` policy call), and the third must show `anon_usage` and `authenticated_usage` false for schema `private`. Then check the callers still work: the next Worker tick writes `match_state` (a fresh `updated_at`), alerts still claim/release, a new Auth signup still creates its `profiles` row, an anon read of `ad_placements` works, and an admin write works. No client code changed. Finally re-run Security Advisor and record the date: anything it still reports outside these objects needs owner triage, not a guess that the list is clean.
+
+**If the pre-apply output differs from the matrix** (for example a function is missing or an unexpected grant exists), save the output first: the guards leave missing objects alone and the migration only changes the named functions and policies. Do not assume the project matched this repository.
+
+**Rollback** (metadata only; no data changed): restore the prior policy expressions from `supabase/migrations/20261103_user_saved.sql` and `supabase/migrations/20261112_manual_ads.sql` (the 20 expressions are the ones in this migration's value list), set `handle_new_user` and `is_ad_admin` back to `set search_path = public`, `reset search_path` on the other four, and re-grant what the pre-apply output showed was removed (if it was not saved, the grants from the defining migrations are the baseline; `handle_new_user` and the trigger functions had the default PUBLIC execute, the writer RPCs had anon only, and `inplay_log_latest` had service_role only). A full restore from the backup is the last resort.
+
 ## Measuring resource use
 Before and after a change that is meant to save something: `scripts/measure_db.sql` (SQL editor: write-log volume by statement, update counts) and `scripts/measure_feeds.browser.js` (browser console on the site: bytes on the wire per polled route). Worker requests and CPU time are in the Cloudflare dashboard. Decide on a larger database plan or a server only from a measurement taken after the savings are live.
 
