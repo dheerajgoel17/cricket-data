@@ -198,5 +198,10 @@
   "edge": 0.0515,
   "start_utc": "2026-12-18T14:30:00Z",
   "alerted_at": "2026-12-17T20:36:51.013641+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_runs||S Konstas under 18.5|18.5|under": {
+  "edge": 0.0619,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-17T21:30:46.024937+00:00"
  }
 }

@@ -1,25 +1,25 @@
-# Cricket value bets - 2026-12-18 02:02 IST
+# Cricket value bets - 2026-12-18 02:57 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 26 prices
-- **smarkets**: ok, 496 prices
-- **feedl**: ok, 563 prices, 20 events
+- **smarkets**: ok, 500 prices
+- **feedl**: ok, 662 prices, 22 events
 - **feedk**: ok, 268 prices, 8 events
 - **feedg**: ok, 32 prices, 5 events
 - **feede**: ok, 926 prices, 20 events
-- **feedf**: ok, 396 prices, 10 events
-- **feedh**: ok, 1759 prices, 68 events
+- **feedf**: ok, 388 prices, 10 events
 - **feedj**: ok, 676 prices, 9 events
-- **feedi**: ok, 2089 prices, 30 events
+- **feedh**: ok, 1759 prices, 69 events
+- **feedi**: ok, 1927 prices, 30 events
 
-Matches starting in next 168h: **43**, markets priced: **482**, value bets: **23** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **44**, markets priced: **481**, value bets: **24** (new alerts: 1). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
 | 12-18 03:30 IST | New Zealand (W) vs Bangladesh (W) | New Zealand (W) top batsman (New Zealand Women) | Brooke Halliday | 8.20 @ smarkets | 7.22 | 0.1669 | 11.6% | 0.41% | medium |
-| 12-18 03:30 IST | New Zealand W vs Bangladesh W | 1st innings - Sultana Joty, Nigar to score 50 | Nigar Sultana Joty 50+ yes | 4.85 @ feedf_p | 4.39 | 0.2109 | 10.4% | 0.67% | medium |
+| 12-18 03:30 IST | New Zealand W vs Bangladesh W | 1st innings - Sultana Joty, Nigar to score 50 | Nigar Sultana Joty 50+ yes | 4.85 @ feedf_p | 4.44 | 0.2109 | 9.2% | 0.60% | medium |
 | 12-18 08:45 IST | Nepal vs Namibia | Aasif Sheikh To Score 50 | Aasif Sheikh 50+ yes | 5.00 @ feede_lb | 4.55 | 0.2153 | 10.0% | 0.62% | medium |
 | 12-18 08:45 IST | Uganda vs United Arab Emirates | Muhammad Shahdad To Score 50 | Muhammad Shahdad 50+ yes | 4.50 @ feede_lb | 4.14 | 0.2289 | 8.7% | 0.62% | medium |
 | 12-18 08:45 IST | Uganda vs United Arab Emirates | Raghav Dhawan To Score 50 | Raghav Dhawan 50+ yes | 3.75 @ feede_lb | 3.56 | 0.2998 | 5.4% | 0.49% | medium |
@@ -38,13 +38,14 @@ Matches starting in next 168h: **43**, markets priced: **482**, value bets: **23
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | JR Philippe (Sydney Sixers) to Score a Fifty in the Match | JR Philippe 50+ no | 1.40 @ feedl | 1.30 | 0.8469 | 8.0% | 2.00% | medium |
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | To score 50 - Josh Philippe | Josh Philippe 50+ no | 1.40 @ feedi_d | 1.30 | 0.8469 | 7.9% | 2.00% | medium |
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | DA Warner (Sydney Thunder) to Score a Fifty in the Match | DA Warner 50+ no | 1.48 @ feedl | 1.39 | 0.7884 | 6.9% | 2.00% | medium |
+| 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | S Konstas Runs Adv | S Konstas under 18.5 | 1.83 @ feedg_f | 1.73 | 0.6355 | 6.2% | 1.86% | medium |
 | 12-19 14:00 IST | India vs Sri Lanka | Virat Kohli To Score 50 | Virat Kohli 50+ no | 1.80 @ feede_lb | 1.61 | 0.6913 | 12.0% | 2.00% | medium |
 | 12-19 14:00 IST | India vs Sri Lanka | Shubman Gill To Score 50 | Shubman Gill 50+ no | 1.73 @ feede_lb | 1.60 | 0.6843 | 8.1% | 2.00% | medium |
-| 12-19 17:30 IST | South Africa (W) vs India (W) | To score a Half-Century | Pratika Rawal 50+ no | 1.47 @ feedk_leoal | 1.37 | 0.7614 | 7.4% | 2.00% | medium |
+| 12-19 17:30 IST | South Africa (W) vs India (W) | To score a Half-Century | Pratika Rawal 50+ no | 1.47 @ feedk_leoal | 1.40 | 0.7614 | 5.3% | 2.00% | medium |
 
 ### Why / notes per bet
 - **New Zealand (W) vs Bangladesh (W) / New Zealand (W) top batsman / Brooke Halliday** - why: Model 17% vs market 12%: Monte Carlo over both XIs from recency-weighted ODI scores, picked 100% of last team games; model re-centred on the market (offset 0.0). Notes: 2 market source(s) for fair price; model 0.167 vs market 0.123
-- **New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes** - why: Model 21% vs market 24% for 50+ runs; form 30.2 runs/inn recency-weighted ODI (n_eff 18.4; last 5: 3, 74, 29, 40, 58), bats in 95% of games played; at Basin Reserve, Wellington: 3 inns avg 34.0. Notes: 4 market source(s) for fair price; model 0.211 vs market 0.241; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes** - why: Model 21% vs market 24% for 50+ runs; form 30.2 runs/inn recency-weighted ODI (n_eff 18.4; last 5: 3, 74, 29, 40, 58), bats in 95% of games played; at Basin Reserve, Wellington: 3 inns avg 34.0. Notes: 3 market source(s) for fair price; model 0.211 vs market 0.237; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Nepal vs Namibia / Aasif Sheikh To Score 50 / Aasif Sheikh 50+ yes** - why: Model 22% vs market 22% for 50+ runs; form 25.8 runs/inn recency-weighted ODI (n_eff 33.3; last 5: 12, 8, 17, 19, 19), bats in 98% of games played; at Tribhuvan University International Cricket Ground, Kirtipur: 31 inns avg 28.3; vs Namibia: 10 inns avg 27.9. Notes: 3 market source(s) for fair price; model 0.215 vs market 0.224; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Uganda vs United Arab Emirates / Muhammad Shahdad To Score 50 / Muhammad Shahdad 50+ yes** - why: Model 23% vs market 25% for 50+ runs; form 33.6 runs/inn recency-weighted ODI (n_eff 20.7; last 5: 30, 23, 14, 0, 28), bats in 93% of games played; at Mulpani Cricket Ground, Kathmandu: 3 inns avg 17.7. Notes: 3 market source(s) for fair price; model 0.229 vs market 0.252; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Uganda vs United Arab Emirates / Raghav Dhawan To Score 50 / Raghav Dhawan 50+ yes** - why: Model 30% vs market 27% for 50+ runs; form 47.8 runs/inn recency-weighted ODI (n_eff 12.0; last 5: 21, 115, 92, 36, 3), bats in 96% of games played; at Mulpani Cricket Ground, Kathmandu: 2 inns avg 47.5. Notes: 3 market source(s) for fair price; model 0.300 vs market 0.266; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
@@ -63,15 +64,15 @@ Matches starting in next 168h: **43**, markets priced: **482**, value bets: **23
 - **Sydney Thunder vs Sydney Sixers / JR Philippe (Sydney Sixers) to Score a Fifty in the Match / JR Philippe 50+ no** - why: Model 85% vs market 71% for 50+ runs; form 25.7 runs/inn recency-weighted T20 (n_eff 39.0; last 5: 94, 19, 33, 20, 31), bats in 91% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Thunder: 16 inns avg 25.0; context adj: opposition strength +8%. Notes: 3 market source(s) for fair price; model 0.847 vs market 0.710; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Sydney Thunder vs Sydney Sixers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 71% for 50+ runs; form 25.7 runs/inn recency-weighted T20 (n_eff 39.0; last 5: 94, 19, 33, 20, 31), bats in 91% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Thunder: 16 inns avg 25.0; context adj: opposition strength +8%. Notes: 3 market source(s) for fair price; model 0.847 vs market 0.708; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Sydney Thunder vs Sydney Sixers / DA Warner (Sydney Thunder) to Score a Fifty in the Match / DA Warner 50+ no** - why: Model 79% vs market 67% for 50+ runs; form 32.7 runs/inn recency-weighted T20 (n_eff 53.0; last 5: 76, 1, 1, 44, 44), bats in 99% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Sixers: 7 inns avg 30.7; context adj: opposition strength -2%. Notes: 3 market source(s) for fair price; model 0.788 vs market 0.668; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **Sydney Thunder vs Sydney Sixers / S Konstas Runs Adv / S Konstas under 18.5** - why: Model 64% vs market 53% for under 18.5 runs; form 18.1 runs/inn recency-weighted T20 (n_eff 8.7; last 5: 14, 6, 18, 2, 0), bats in 94% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Sixers: 4 inns avg 4.2; context adj: opposition strength -2%. Notes: 2 market source(s) for fair price; model 0.635 vs market 0.533; assumes bet void if player doesn't bat/bowl - check book rules
 - **India vs Sri Lanka / Virat Kohli To Score 50 / Virat Kohli 50+ no** - why: Model 69% vs market 57% for 50+ runs; form 50.8 runs/inn recency-weighted ODI (n_eff 28.7; last 5: 11, 136, 5, 0, 7), bats in 93% of games played; at Narendra Modi Stadium, Ahmedabad: 6 inns avg 24.7; vs Sri Lanka: 17 inns avg 55.5; weather: cloud cover 96%. Notes: 4 market source(s) for fair price; model 0.691 vs market 0.566; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **India vs Sri Lanka / Shubman Gill To Score 50 / Shubman Gill 50+ no** - why: Model 68% vs market 58% for 50+ runs; form 55.1 runs/inn recency-weighted ODI (n_eff 26.4; last 5: 52, 2, 0, 37, 1), bats in 92% of games played; at Narendra Modi Stadium, Ahmedabad: 3 inns avg 44.0; vs Sri Lanka: 11 inns avg 41.5; weather: cloud cover 96%. Notes: 4 market source(s) for fair price; model 0.684 vs market 0.576; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **South Africa (W) vs India (W) / To score a Half-Century / Pratika Rawal 50+ no** - why: Model 76% vs market 71% for 50+ runs; form 45.1 runs/inn recency-weighted ODI (n_eff 18.6; last 5: 0, 59, 61, 100, 46), bats in 89% of games played; venue unknown/unmatched (venue terms neutral). Notes: 4 market source(s) for fair price; model 0.761 vs market 0.706; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **South Africa (W) vs India (W) / To score a Half-Century / Pratika Rawal 50+ no** - why: Model 76% vs market 68% for 50+ runs; form 45.1 runs/inn recency-weighted ODI (n_eff 18.6; last 5: 0, 59, 61, 100, 46), bats in 89% of games played; venue unknown/unmatched (venue terms neutral). Notes: 4 market source(s) for fair price; model 0.761 vs market 0.680; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-18 03:30 IST New Zealand vs Bangladesh / Top Batsman - New Zealand / Brooke Halliday @ 8.80 (feedh_d): edge 53.9%, model 0.1669, market 0.1792
-- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 39.6%, model 0.1134, market 0.1342
-- 12-18 03:30 IST New Zealand (Women) vs Bangladesh (Women) / To score 50 - Sharmin Akhter / Sharmin Akhter 50+ yes @ 6.50 (feedi_d): edge 36.4%, model 0.2463, market 0.1799
+- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.7%, model 0.111, market 0.1342
 
-Unmatched team names (add to mappings/teams.csv): Ajk Jaguars (male), Amucc (male), Bangladesh W U19 (female), Baroda U23 (male), Dm Jamali Region (male), Fata Cheetahs (male), Karnataka U23 (male), Lahore Eagles (male), Larkana Bulls (male), Melbourne Pirates (male), Melbourne Wolves (male), Mountaineers (male), Sialkot Bisons (male), Tamil Nadu U23 (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Uttar Pradesh U23 (male), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female), Victorian Royals (male)
+Unmatched team names (add to mappings/teams.csv): Ajk Jaguars (male), Amucc (male), Bangladesh W U19 (female), Baroda U23 (male), Dm Jamali Region (male), Fata Cheetahs (male), Karnataka U23 (male), Lahore Eagles (male), Larkana Bulls (male), Melbourne Pirates (male), Melbourne Wolves (male), Mountaineers (male), Scorpions (male), Sialkot Bisons (male), Tamil Nadu U23 (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Uttar Pradesh U23 (male), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female), Victorian Royals (male)
 
-Runtime 244.4s. Snapshot: `odds_20261217T203248Z.jsonl.gz`
+Runtime 215.4s. Snapshot: `odds_20261217T212713Z.jsonl.gz`

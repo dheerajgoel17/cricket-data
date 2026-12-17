@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-17T20:38:50Z",
+ "generated_at_utc": "2026-12-17T21:32:15Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -21,12 +21,12 @@
    "line": 45.5,
    "best_odds": 2.6,
    "best_source": "Dafabet",
-   "hits": 13,
-   "played": 20,
+   "hits": 14,
+   "played": 21,
    "window": 20,
-   "chance": 0.5511,
-   "edge": 0.4328,
-   "edge_pct": 43.3,
+   "chance": 0.5656,
+   "edge": 0.4705,
+   "edge_pct": 47,
    "bat_first": false
   },
   {
@@ -67,12 +67,12 @@
    "line": 76.5,
    "best_odds": 2.28,
    "best_source": "Dafabet",
-   "hits": 13,
-   "played": 20,
+   "hits": 14,
+   "played": 21,
    "window": 20,
-   "chance": 0.5677,
-   "edge": 0.2944,
-   "edge_pct": 29.4,
+   "chance": 0.5817,
+   "edge": 0.3262,
+   "edge_pct": 32.6,
    "bat_first": false
   },
   {
@@ -93,9 +93,9 @@
    "hits": 26,
    "played": 37,
    "window": 20,
-   "chance": 0.657,
-   "edge": 0.2812,
-   "edge_pct": 28.1,
+   "chance": 0.6572,
+   "edge": 0.2816,
+   "edge_pct": 28.2,
    "bat_first": false
   },
   {
@@ -139,9 +139,9 @@
    "hits": 10,
    "played": 19,
    "window": 20,
-   "chance": 0.4677,
-   "edge": 0.2161,
-   "edge_pct": 21.6,
+   "chance": 0.4679,
+   "edge": 0.2165,
+   "edge_pct": 21.7,
    "bat_first": false
   },
   {
@@ -303,6 +303,29 @@
    "chance": 0.5892,
    "edge": 0.1667,
    "edge_pct": 16.7,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-20-italy-v-jersey|match_runouts||0|under",
+   "fixture_id": "2026-12-20-italy-v-jersey",
+   "match": "Italy vs Jersey",
+   "format": "ODI",
+   "series": "WC Qualifier Playoff 2026",
+   "start_utc": "2026-12-20T03:15:00Z",
+   "start_ist": "2026-12-20 08:45 IST",
+   "key": "match_runouts",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 0.5,
+   "best_odds": 2.15,
+   "best_source": "VBET",
+   "hits": 22,
+   "played": 39,
+   "window": 20,
+   "chance": 0.5369,
+   "edge": 0.1544,
+   "edge_pct": 15.4,
    "bat_first": false
   },
   {
