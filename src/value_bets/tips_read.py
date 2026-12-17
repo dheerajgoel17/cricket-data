@@ -73,7 +73,6 @@ PROMPT = (
     'stat (runs, balls, fours, sixes, wickets, catches, points; for player_stat; a line that says "player performance" or "PP" is points), side_word (over, under, yes, no or not, as written), line_text (the line as written), price_text (the price as written, or ""), '
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
-    "A REPLY / QUOTE CONTEXT block, when present, is the earlier post this one answers or quotes: do not list its plays as this post's, and use it to tell a recap from a new bet or to name the entry in closes. "
     "A plain pick is an entry even when it is short and has a promotion line, a website or a #TEAMvTEAM tag under it: 'NZ Backed @ 4.3', 'Draw Laid @ 2.32 #SAWvINDW' (back or lay of a team or the draw, no plays for a draw), "
     "First over runs in both innings is match_total_first_over_runs: the sum of the first over of each regulation innings, not the match total and not an individual team. "
     "Total no-boundary overs counts overs with zero boundaries, not total boundary hits. For TradeCric, Total Boundaries Over Not 12 names boundary-free overs under 11.5. "
@@ -307,7 +306,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
     started = time.time()
     sides = {s for f in fixtures or [] for s in (f["a"], f["b"])}
     listing = "\n\nToday's matches: " + "; ".join(f"{f['a']} v {f['b']}" for f in fixtures or []) if fixtures else ""
-    context = ("\n\nREPLY / QUOTE CONTEXT (an earlier post, not this post's own words):\n" + thread) if thread else ""
+    context = ("\n\nREPLY / QUOTE CONTEXT (the earlier post this one answers or quotes \u2014 context only, not its plays; use it to tell a recap from a new bet or name the entry in closes):\n" + thread) if thread else ""
     prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps([_models_view(e) for e in entries]) + listing + context + "\n\nPOST:\n" + text + (f"\n\nIMG: {img}" if img else "")
     if name == "gemini":
         url = GEMINI_ENDPOINT.format(model=reader["model"])
