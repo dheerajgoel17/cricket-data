@@ -203,3 +203,11 @@ jobs:
         env:
           STEPS: ${{ toJSON(steps) }}
         run: python3 scripts/report_failed_steps.py --warn-only
+
+      - name: Run manifest
+        if: always() && github.event_name != 'pull_request'
+        env:
+          STATUS_URL: ${{ secrets.STATUS_URL }}
+          STATUS_BEAT_TOKEN: ${{ secrets.STATUS_BEAT_TOKEN }}
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 scripts/run_manifest.py --job tips-poll --status "${{ job.status }}" --output value_bets/out/tips_poll_state.json

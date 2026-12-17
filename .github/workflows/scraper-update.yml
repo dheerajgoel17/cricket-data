@@ -288,3 +288,11 @@ jobs:
             gh issue create --label scraper-failed --title "Scraper update failed" \
               --body "The scraper update failed. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
+
+      - name: Run manifest
+        if: always() && github.event_name != 'pull_request'
+        env:
+          STATUS_URL: ${{ secrets.STATUS_URL }}
+          STATUS_BEAT_TOKEN: ${{ secrets.STATUS_BEAT_TOKEN }}
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 scripts/run_manifest.py --job scraper-update --status "${{ job.status }}" --output data/fixtures/upcoming.csv

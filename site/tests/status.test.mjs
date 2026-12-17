@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { LIMITS, MIN, evaluate, liveCheck, priceChecks, siteCheck, tipsCheck, track } from "../../status/checks.js";
+import { LIMITS, MANIFEST_JOBS, MIN, evaluate, liveCheck, manifestChecks, manifestSlot, priceChecks, siteCheck, tipsCheck, track } from "../../status/checks.js";
 import { adminPage, publicPage } from "../../status/page.js";
 import { createStatus } from "../../status/worker.js";
 
@@ -278,4 +279,104 @@ test("anything else is not found", async () => {
   const s = setup();
   assert.equal((await s.get("/nope")).status, 404);
   assert.equal((await s.get("/beat")).status, 404);
+});
+
+// ---- run manifests --------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+const mrow = (over = {}) => ({
+  job: "daily-update", status: "success", failure_class: null, at: T, expected_at: Date.parse("2026-12-14T05:30:00Z"),
+  last_success_at: T, run_id: "1", attempt: 1, input_hash: "a".repeat(64), output_hash: "b".repeat(64), ...over,
+});
+
+test("a manifest's expected slot and last success turn a missed run from delayed to down", () => {
+  const at = Date.parse("2026-12-14T06:00:00Z");
+  const row = mrow({ at, last_success_at: at });
+  const get = (now) => manifestChecks([row], now).find((x) => x.job === "daily-update");
+  assert.equal(manifestSlot("daily-update", Date.parse("2026-12-14T10:00:00Z")), Date.parse("2026-12-14T05:30:00Z"));
+  assert.equal(manifestSlot("weekly-heal", Date.parse("2026-12-17T10:00:00Z")), Date.parse("2026-12-13T06:15:00Z"));
+  assert.equal(manifestSlot("weekly-heal", Date.parse("2026-12-13T06:20:00Z")), Date.parse("2026-12-13T06:15:00Z"));
+  const ok = get(Date.parse("2026-12-15T08:29:00Z"));
+  assert.equal(ok.level, "ok"); // 2 h 59 min after the slot: within lateMin
+  const late = get(Date.parse("2026-12-15T08:30:00Z"));
+  assert.deepEqual([late.level, late.missed], ["delayed", 1]);
+  assert.equal(late.lastSuccessAt, "2026-12-14T06:00:00.000Z");
+  assert.equal(late.expectedAt, "2026-12-15T05:30:00.000Z");
+  assert.equal(get(Date.parse("2026-12-15T17:31:00Z")).level, "down"); // over downMin past the missed slot
+  assert.match(late.why, /1 scheduled run missed/);
+});
+
+test("a manifest without a successful run is down, and no manifest is unknown, not down", () => {
+  const failed = manifestChecks([mrow({ status: "failure", failure_class: "step:commit", last_success_at: null })], T).find((x) => x.job === "daily-update");
+  assert.equal(failed.level, "down");
+  assert.match(failed.why, /No successful run recorded; last attempt failure \(step:commit\)/);
+  const empty = manifestChecks([], T);
+  assert.equal(empty.length, MANIFEST_JOBS.length);
+  assert.ok(empty.every((x) => x.level === "nodata" && x.why === "No run manifest yet" && x.lastSuccessAt === null));
+});
+
+test("an existing check is the freshness level where the page already has the signal", () => {
+  const site = manifestChecks([mrow({ job: "site", at: T, last_success_at: T })], T, { "site:data": { level: "delayed", why: "Built 4 h ago" } }).find((x) => x.job === "site");
+  assert.equal(site.level, "delayed");
+  assert.equal(site.via, "Website and data");
+  const checks = evaluate({ prices: null, site: null, live: null, tips: [], manifests: [mrow({ job: "scraper-update", at: T, last_success_at: T })] }, null, T).state;
+  assert.ok(checks.checks.every((c) => !c.key.startsWith("job:")));
+  assert.equal(checks.manifests.find((x) => x.job === "scraper-update").level, "ok");
+});
+
+test("each manifest job's cron strings are its workflow's own, and the workflow posts a manifest", () => {
+  for (const j of MANIFEST_JOBS) {
+    const text = readFileSync(new URL(`../../.github/workflows/${j.file}`, import.meta.url), "utf8");
+    for (const cron of j.crons) assert.ok(text.includes(`cron: "${cron}"`), `${j.file}: ${cron}`);
+    assert.match(text, /name: Run manifest/);
+    assert.ok(text.includes("scripts/run_manifest.py") && text.includes(`--job ${j.id} `), `${j.file} posts its manifest`);
+  }
+});
+
+test("manifests are stored, shown on admin with hashes and the failure class, and never open an incident", async () => {
+  const s = setup({ sources: { good: feed() } });
+  const post = (over = {}, token = "beat-token") => s.worker.fetch(new Request("https://status.invalid/manifest", {
+    method: "POST", headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ job: "daily-update", status: "success", at: iso(T), run_id: "42", attempt: 1, input_hash: "a".repeat(64), output_hash: "b".repeat(64), ...over }),
+  }), s.env);
+  assert.equal((await post({}, "wrong")).status, 401);
+  assert.equal((await post({ job: "unknown" })).status, 400);
+  assert.equal((await post({ status: "wat" })).status, 400);
+  assert.equal((await post({ input_hash: "nope" })).status, 400);
+  assert.equal((await post()).status, 200);
+  assert.equal((await s.round(5)).state.manifests.find((x) => x.job === "daily-update").level, "ok");
+  let page = await (await s.admin()).text();
+  assert.match(page, /Job run manifests/);
+  assert.match(page, /Daily update/);
+  assert.match(page, /aaaaaaaaaaaa/);
+  assert.match(page, /bbbbbbbbbbbb/);
+  assert.match(page, /run 42 · attempt 1/);
+  assert.match(page, /last success/);
+  const got = await s.round(10);
+  assert.ok(got.state.checks.every((c) => !c.key.startsWith("job:")));
+  assert.equal((await s.env.DB.prepare("SELECT COUNT(*) AS n FROM incidents").first()).n, 0); // evidence, not a new incident
+
+  assert.equal((await post({ status: "failure", failure_class: "step:commit", at: iso(T + MIN), run_id: "43" })).status, 200);
+  const failed = (await s.round(15)).state.manifests.find((x) => x.job === "daily-update");
+  assert.deepEqual([failed.status, failed.failureClass, failed.lastSuccessAt], ["failure", "step:commit", iso(T)]);
+  page = await (await s.admin()).text();
+  assert.match(page, /last attempt failure .*: step:commit/);
+  // an older run arriving late does not replace the newer attempt
+  assert.equal((await post({ status: "success", at: iso(T - 24 * 60 * MIN), run_id: "44" })).status, 200);
+  const stored = await s.env.DB.prepare("SELECT status, last_success_at FROM run_manifests WHERE job = 'daily-update'").first();
+  assert.deepEqual([stored.status, stored.last_success_at], ["failure", T]);
+  // no token configured: the endpoint does not exist
+  const off = setup({ env: { BEAT_TOKEN: "" } });
+  assert.equal((await off.worker.fetch(new Request("https://status.invalid/manifest", { method: "POST", body: "{}" }), off.env)).status, 404);
+});
+
+test("the admin page still works before any manifest has been received", async () => {
+  const s = setup();
+  await s.round(0);
+  const body = await (await s.admin()).text();
+  assert.match(body, /Job run manifests/);
+  assert.match(body, /No run manifest yet/);
+  assert.equal((await s.round(5)).state.manifests.length, MANIFEST_JOBS.length);
+  assert.equal(manifestChecks(undefined, T).length, MANIFEST_JOBS.length);
+  // the public page did not grow job names
+  assert.doesNotMatch(await (await s.get("/")).text(), /Daily update|Scraper update|Job run manifests/);
 });
