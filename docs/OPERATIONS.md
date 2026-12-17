@@ -377,7 +377,14 @@ In a three-way market, a single price on another selection cannot close an entry
 | `site.yml` | minute 50 of every hour |
 | `balls-update.yml` | minute 47 of every second hour (00, 02, ... 22) |
 | `tips-poll.yml` | every five minutes |
+| `balls-live.yml` | every five minutes |
 | `inplay.yml` | every minute (a run takes about a minute, so the next one starts when it finishes) |
+
+**Live ball log.** `balls-live.yml` reads the newest commentary pages for priced matches in play and appends changed
+events to `data/balls_live/<match_id>.jsonl` (an Actions cache, never committed). The key is the feed's event id, so a
+resend is an update, not a second ball; a changed payload writes `rev+1` and leaves the old version with
+`superseded_by`. After the match leaves the live list, the poll reconciles the current revisions against the scorecard
+and seeds the canonical `data/balls` rows (and `data/days` for multi-day games).
 
 For each job it reads the workflow's latest runs (`GET /repos/<repo>/actions/workflows/<file>/runs?branch=main&per_page=5`; pull-request dry runs are ignored, they commit nothing) and **skips** when a run was created since the slot began (GitHub's own cron firing late never doubles a run) or when one is queued or in progress (a run still "running" after 2 hours is stuck and does not block). Otherwise it starts the workflow: `POST .../dispatches` with `{"ref":"main"}` and the token as `Authorization: Bearer`. A slot that is handled costs no further calls; a failed call is retried after 5 minutes; one job failing never stops the others, and the cron handler never throws (it logs and counts). A late run still gets its slot: if the previous run is still going when a slot starts, the dispatch follows as soon as it has finished.
 
