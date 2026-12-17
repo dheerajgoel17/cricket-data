@@ -193,5 +193,10 @@
   "edge": 0.11,
   "start_utc": "2026-12-19T08:15:00Z",
   "alerted_at": "2026-12-17T15:40:53.885180+00:00"
+ },
+ "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_fours||Liam Scott under 1.5|1.5|under": {
+  "edge": 0.0651,
+  "start_utc": "2026-12-18T08:15:00Z",
+  "alerted_at": "2026-12-17T17:34:48.558728+00:00"
  }
 }

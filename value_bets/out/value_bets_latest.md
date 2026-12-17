@@ -1,25 +1,24 @@
-# Cricket value bets - 2026-12-17 22:21 IST
+# Cricket value bets - 2026-12-17 23:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 26 prices
-- **smarkets**: ok, 439 prices
-- **feedl**: ok, 628 prices, 21 events
+- **smarkets**: ok, 429 prices
+- **feedl**: ok, 580 prices, 20 events
 - **feedk**: ok, 276 prices, 9 events
-- **feedg**: ok, 40 prices, 6 events
-- **feede**: ok, 868 prices, 18 events
-- **feedf**: ok, 408 prices, 10 events
-- **feedh**: ok, 1517 prices, 64 events
-- **feedj**: ok, 749 prices, 10 events
-- **feedi**: ok, 1742 prices, 31 events
+- **feedg**: ok, 32 prices, 5 events
+- **feede**: ok, 864 prices, 19 events
+- **feedf**: ok, 340 prices, 10 events
+- **feedh**: ok, 1460 prices, 66 events
+- **feedj**: ok, 610 prices, 8 events
+- **feedi**: ok, 1756 prices, 28 events
 
-Matches starting in next 168h: **39**, markets priced: **441**, value bets: **19** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **42**, markets priced: **439**, value bets: **21** (new alerts: 1). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-18 03:30 IST | New Zealand (W) vs Bangladesh (W) | New Zealand (W) top batsman (New Zealand Women) | Brooke Halliday | 8.20 @ smarkets | 7.24 | 0.1659 | 11.3% | 0.40% | medium |
-| 12-18 03:30 IST | New Zealand W vs Bangladesh W | 1st innings - Sultana Joty, Nigar to score 50 | Nigar Sultana Joty 50+ yes | 4.85 @ feedf_p | 4.39 | 0.2109 | 10.4% | 0.67% | medium |
+| 12-18 03:30 IST | New Zealand W vs Bangladesh W | 1st innings - Sultana Joty, Nigar to score 50 | Nigar Sultana Joty 50+ yes | 4.85 @ feedf_p | 4.56 | 0.2109 | 6.3% | 0.41% | medium |
 | 12-18 08:45 IST | Nepal vs Namibia | Aasif Sheikh To Score 50 | Aasif Sheikh 50+ yes | 5.00 @ feede_lb | 4.55 | 0.2153 | 10.0% | 0.62% | medium |
 | 12-18 08:45 IST | Uganda vs United Arab Emirates | Muhammad Shahdad To Score 50 | Muhammad Shahdad 50+ yes | 4.50 @ feede_lb | 4.14 | 0.2289 | 8.7% | 0.62% | medium |
 | 12-18 08:45 IST | Uganda vs United Arab Emirates | Raghav Dhawan To Score 50 | Raghav Dhawan 50+ yes | 3.75 @ feede_lb | 3.56 | 0.2998 | 5.4% | 0.49% | medium |
@@ -29,8 +28,11 @@ Matches starting in next 168h: **39**, markets priced: **441**, value bets: **19
 | 12-18 10:00 IST | Sri Lanka W vs Australia W | G Voll  Run Adv | G Voll under 37.5 | 1.87 @ feedf_f | 1.74 | 0.6539 | 7.4% | 2.00% | medium |
 | 12-18 10:00 IST | Sri Lanka W vs Australia W | 1st innings - Litchfield, Phoebe total | Phoebe Litchfield under 39.5 | 1.90 @ feedf_p | 1.78 | 0.6272 | 6.6% | 1.84% | medium |
 | 12-18 10:00 IST | Sri Lanka W vs Australia W | 1st innings - Mooney, Beth total | Beth Mooney under 30.5 | 1.90 @ feedf_p | 1.79 | 0.628 | 5.9% | 1.65% | medium |
+| 12-18 13:45 IST | Melbourne Stars vs Adelaide Strikers | G9181 batter_sixes | Liam Scott under 0.5 | 1.91 @ feedi_d | 1.65 | 0.6173 | 16.0% | 2.00% | medium |
+| 12-18 13:45 IST | Melbourne Stars vs Adelaide Strikers | G9182 batter_fours | Liam Scott under 1.5 | 2.10 @ feedi_d | 1.97 | 0.5661 | 6.5% | 1.48% | medium |
 | 12-18 13:45 IST | Melbourne Stars vs Adelaide Strikers | To score 50 - Liam Scott | Liam Scott 50+ no | 1.29 @ feedi_d | 1.21 | 0.873 | 6.1% | 2.00% | medium |
 | 12-18 13:45 IST | Melbourne Stars vs Adelaide Strikers | MW Short (Adelaide Strikers) to Score a Fifty in the Match | MW Short 50+ no | 1.40 @ feedl | 1.32 | 0.8024 | 5.8% | 2.00% | medium |
+| 12-18 13:45 IST | Melbourne Stars vs Adelaide Strikers | G9182 batter_fours | Mackenzie Harvey under 1.5 | 1.67 @ feedi_d | 1.59 | 0.6831 | 5.0% | 1.89% | medium |
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | JR Philippe (Sydney Sixers) to Score a Fifty in the Match | JR Philippe 50+ no | 1.40 @ feedl | 1.30 | 0.8469 | 8.0% | 2.00% | medium |
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | To score 50 - Josh Philippe | Josh Philippe 50+ no | 1.40 @ feedi_d | 1.30 | 0.8469 | 7.9% | 2.00% | medium |
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | DA Warner (Sydney Thunder) to Score a Fifty in the Match | DA Warner 50+ no | 1.48 @ feedl | 1.39 | 0.7884 | 6.9% | 2.00% | medium |
@@ -39,8 +41,7 @@ Matches starting in next 168h: **39**, markets priced: **441**, value bets: **19
 | 12-19 17:30 IST | South Africa (W) vs India (W) | To score a Half-Century | Pratika Rawal 50+ no | 1.47 @ feedk_leoal | 1.37 | 0.7614 | 7.4% | 2.00% | medium |
 
 ### Why / notes per bet
-- **New Zealand (W) vs Bangladesh (W) / New Zealand (W) top batsman / Brooke Halliday** - why: Model 17% vs market 12%: Monte Carlo over both XIs from recency-weighted ODI scores, picked 100% of last team games; model re-centred on the market (offset 0.0). Notes: 2 market source(s) for fair price; model 0.166 vs market 0.123
-- **New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes** - why: Model 21% vs market 24% for 50+ runs; form 30.2 runs/inn recency-weighted ODI (n_eff 18.4; last 5: 3, 74, 29, 40, 58), bats in 95% of games played; at Basin Reserve, Wellington: 3 inns avg 34.0. Notes: 4 market source(s) for fair price; model 0.211 vs market 0.241; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes** - why: Model 21% vs market 23% for 50+ runs; form 30.2 runs/inn recency-weighted ODI (n_eff 18.4; last 5: 3, 74, 29, 40, 58), bats in 95% of games played; at Basin Reserve, Wellington: 3 inns avg 34.0. Notes: 3 market source(s) for fair price; model 0.211 vs market 0.226; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Nepal vs Namibia / Aasif Sheikh To Score 50 / Aasif Sheikh 50+ yes** - why: Model 22% vs market 22% for 50+ runs; form 25.8 runs/inn recency-weighted ODI (n_eff 33.3; last 5: 12, 8, 17, 19, 19), bats in 98% of games played; at Tribhuvan University International Cricket Ground, Kirtipur: 31 inns avg 28.3; vs Namibia: 10 inns avg 27.9. Notes: 3 market source(s) for fair price; model 0.215 vs market 0.224; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Uganda vs United Arab Emirates / Muhammad Shahdad To Score 50 / Muhammad Shahdad 50+ yes** - why: Model 23% vs market 25% for 50+ runs; form 33.6 runs/inn recency-weighted ODI (n_eff 20.7; last 5: 30, 23, 14, 0, 28), bats in 93% of games played; at Mulpani Cricket Ground, Kathmandu: 3 inns avg 17.7. Notes: 3 market source(s) for fair price; model 0.229 vs market 0.252; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Uganda vs United Arab Emirates / Raghav Dhawan To Score 50 / Raghav Dhawan 50+ yes** - why: Model 30% vs market 27% for 50+ runs; form 47.8 runs/inn recency-weighted ODI (n_eff 12.0; last 5: 21, 115, 92, 36, 3), bats in 96% of games played; at Mulpani Cricket Ground, Kathmandu: 2 inns avg 47.5. Notes: 3 market source(s) for fair price; model 0.300 vs market 0.266; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
@@ -50,8 +51,11 @@ Matches starting in next 168h: **39**, markets priced: **441**, value bets: **19
 - **Sri Lanka W vs Australia W / G Voll  Run Adv / G Voll under 37.5** - why: Model 65% vs market 51% for under 37.5 runs; form 40.5 runs/inn recency-weighted ODI (n_eff 12.3; last 5: 29, 11, 131, 19, 23), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 1 inns avg 29.0; weather: rain chance up to 100%, high humidity 84%, cloud cover 93%. Notes: 2 market source(s) for fair price; model 0.654 vs market 0.509; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 5.4 mm forecast during the match - shortened match or void props possible
 - **Sri Lanka W vs Australia W / 1st innings - Litchfield, Phoebe total / Phoebe Litchfield under 39.5** - why: Model 63% vs market 51% for under 39.5 runs; form 46.0 runs/inn recency-weighted ODI (n_eff 19.1; last 5: 59, 70, 77, 68, 46), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 1 inns avg 59.0; weather: rain chance up to 100%, high humidity 84%, cloud cover 93%. Notes: 7 market source(s) for fair price; model 0.627 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 5.4 mm forecast during the match - shortened match or void props possible
 - **Sri Lanka W vs Australia W / 1st innings - Mooney, Beth total / Beth Mooney under 30.5** - why: Model 63% vs market 50% for under 30.5 runs; form 38.3 runs/inn recency-weighted ODI (n_eff 20.2; last 5: 10, 21, 13, 65, 106), bats in 86% of games played; at Rangiri Dambulla International Stadium, Dambulla: 1 inns avg 10.0; weather: rain chance up to 100%, high humidity 84%, cloud cover 93%. Notes: 4 market source(s) for fair price; model 0.628 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 5.4 mm forecast during the match - shortened match or void props possible
+- **Melbourne Stars vs Adelaide Strikers / G9181 batter_sixes / Liam Scott under 0.5** - why: Model 62% vs market 60% for under 0.5 sixes; form 0.8 sixes/inn recency-weighted T20 (n_eff 14.5; last 5: 2, 0, 0, 0, 0), bats in 96% of games played; at Melbourne Cricket Ground, Melbourne: 1 inns avg 0.0; vs Melbourne Stars: 3 inns avg 0.3; context adj: venue environment -15%. Notes: 2 market source(s) for fair price; model 0.617 vs market 0.600; assumes bet void if player doesn't bat/bowl - check book rules
+- **Melbourne Stars vs Adelaide Strikers / G9182 batter_fours / Liam Scott under 1.5** - why: Model 57% vs market 46% for under 1.5 fours; form 1.9 fours/inn recency-weighted T20 (n_eff 14.5; last 5: 2, 0, 0, 1, 1), bats in 96% of games played; at Melbourne Cricket Ground, Melbourne: 1 inns avg 2.0; vs Melbourne Stars: 3 inns avg 1.7; context adj: venue environment +2%, team H2H context -6%. Notes: 2 market source(s) for fair price; model 0.566 vs market 0.459; assumes bet void if player doesn't bat/bowl - check book rules
 - **Melbourne Stars vs Adelaide Strikers / To score 50 - Liam Scott / Liam Scott 50+ no** - why: Model 87% vs market 79% for 50+ runs; form 23.8 runs/inn recency-weighted T20 (n_eff 14.5; last 5: 35, 2, 13, 14, 9), bats in 96% of games played; at Melbourne Cricket Ground, Melbourne: 1 inns avg 18.0; vs Melbourne Stars: 3 inns avg 17.0; context adj: opposition strength -1%. Notes: 4 market source(s) for fair price; model 0.873 vs market 0.786; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Melbourne Stars vs Adelaide Strikers / MW Short (Adelaide Strikers) to Score a Fifty in the Match / MW Short 50+ no** - why: Model 80% vs market 72% for 50+ runs; form 31.5 runs/inn recency-weighted T20 (n_eff 56.4; last 5: 78, 0, 43, 71, 60), bats in 97% of games played; at Melbourne Cricket Ground, Melbourne: 6 inns avg 27.3; vs Melbourne Stars: 13 inns avg 18.8; context adj: opposition strength -1%. Notes: 4 market source(s) for fair price; model 0.802 vs market 0.718; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **Melbourne Stars vs Adelaide Strikers / G9182 batter_fours / Mackenzie Harvey under 1.5** - why: Model 68% vs market 59% for under 1.5 fours; form 1.2 fours/inn recency-weighted T20 (n_eff 9.6; last 5: 0, 0, 0, 6, 1), bats in 83% of games played; at Melbourne Cricket Ground, Melbourne: 6 inns avg 2.0; vs Melbourne Stars: 8 inns avg 2.5; context adj: venue environment +2%, team H2H context -6%, at this venue +6%. Notes: 2 market source(s) for fair price; model 0.683 vs market 0.587; assumes bet void if player doesn't bat/bowl - check book rules
 - **Sydney Thunder vs Sydney Sixers / JR Philippe (Sydney Sixers) to Score a Fifty in the Match / JR Philippe 50+ no** - why: Model 85% vs market 71% for 50+ runs; form 25.7 runs/inn recency-weighted T20 (n_eff 39.0; last 5: 94, 19, 33, 20, 31), bats in 91% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Thunder: 16 inns avg 25.0; context adj: opposition strength +8%. Notes: 3 market source(s) for fair price; model 0.847 vs market 0.710; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Sydney Thunder vs Sydney Sixers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 71% for 50+ runs; form 25.7 runs/inn recency-weighted T20 (n_eff 39.0; last 5: 94, 19, 33, 20, 31), bats in 91% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Thunder: 16 inns avg 25.0; context adj: opposition strength +8%. Notes: 3 market source(s) for fair price; model 0.847 vs market 0.708; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Sydney Thunder vs Sydney Sixers / DA Warner (Sydney Thunder) to Score a Fifty in the Match / DA Warner 50+ no** - why: Model 79% vs market 67% for 50+ runs; form 32.7 runs/inn recency-weighted T20 (n_eff 53.0; last 5: 76, 1, 1, 44, 44), bats in 99% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Sixers: 7 inns avg 30.7; context adj: opposition strength -2%. Notes: 3 market source(s) for fair price; model 0.788 vs market 0.668; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
@@ -60,10 +64,9 @@ Matches starting in next 168h: **39**, markets priced: **441**, value bets: **19
 - **South Africa (W) vs India (W) / To score a Half-Century / Pratika Rawal 50+ no** - why: Model 76% vs market 71% for 50+ runs; form 45.1 runs/inn recency-weighted ODI (n_eff 18.6; last 5: 0, 59, 61, 100, 46), bats in 89% of games played; venue unknown/unmatched (venue terms neutral). Notes: 4 market source(s) for fair price; model 0.761 vs market 0.706; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-18 03:30 IST New Zealand vs Bangladesh / Top Batsman - New Zealand / Brooke Halliday @ 8.80 (feedh_d): edge 53.6%, model 0.1659, market 0.1792
-- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 40.1%, model 0.1146, market 0.1342
+- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 39.4%, model 0.1128, market 0.1342
 - 12-18 03:30 IST New Zealand (Women) vs Bangladesh (Women) / To score 50 - Sharmin Akhter / Sharmin Akhter 50+ yes @ 6.50 (feedi_d): edge 36.4%, model 0.2463, market 0.1799
 
-Unmatched team names (add to mappings/teams.csv): Amucc (male), Baroda U23 (male), Dm Jamali Region (male), Fata Cheetahs (male), Karnataka U23 (male), Lahore Eagles (male), Larkana Bulls (male), Melbourne Pirates (male), Melbourne Wolves (male), Mountaineers (male), Tamil Nadu U23 (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Uttar Pradesh U23 (male), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female), Victorian Royals (male)
+Unmatched team names (add to mappings/teams.csv): Ajk Jaguars (male), Amucc (male), Baroda U23 (male), Dm Jamali Region (male), Fata Cheetahs (male), Karnataka U23 (male), Lahore Eagles (male), Larkana Bulls (male), Melbourne Pirates (male), Melbourne Wolves (male), Mountaineers (male), Sialkot Bisons (male), Tamil Nadu U23 (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Uttar Pradesh U23 (male), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female), Victorian Royals (male)
 
-Runtime 195.6s. Snapshot: `odds_20261217T165111Z.jsonl.gz`
+Runtime 247.2s. Snapshot: `odds_20261217T173043Z.jsonl.gz`
