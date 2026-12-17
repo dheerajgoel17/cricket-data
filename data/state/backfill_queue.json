@@ -1,5 +1,5 @@
 {
- "afghanistan_enumerated_at": "2026-12-17T06:15:54",
+ "afghanistan_enumerated_at": "2026-12-17T06:45:50",
  "already_in_cricsheet": [
   {
    "canonical_id": "1290881",
@@ -305,16 +305,24 @@
   "2026-12-06-AP-MIZ": "2026-12-17T06:17:14",
   "2026-12-06-AP-SIKM": "2026-12-17T06:17:22",
   "2026-12-06-ASM-KAR": "2026-12-17T06:18:23",
+  "2026-12-06-ASM-PDC": "2026-12-17T06:46:46",
+  "2026-12-06-ASM-TRI": "2026-12-17T06:46:38",
+  "2026-12-06-ASM-UP": "2026-12-17T06:46:52",
   "2026-12-06-AUWU19-BANWU19": "2026-12-17T05:58:03",
   "2026-12-06-BANWU19-NIGWU19": "2026-12-17T05:58:11",
   "2026-12-06-BEN-KER": "2026-12-17T06:18:46",
+  "2026-12-06-BEN-ODSA": "2026-12-17T06:47:36",
+  "2026-12-06-BEN-PDC": "2026-12-17T06:47:21",
   "2026-12-06-BEN-TRI": "2026-12-17T06:18:54",
   "2026-12-06-BOL-NWD": "2026-12-16T23:14:45",
   "2026-12-06-BOL-TIT": "2026-12-16T23:15:00",
   "2026-12-06-BOL-WP": "2026-12-16T23:14:53",
   "2026-12-06-BRD-MP": "2026-12-17T06:19:10",
+  "2026-12-06-BRD-RLYS": "2026-12-17T06:48:05",
+  "2026-12-06-BRD-UTK": "2026-12-17T06:48:20",
   "2026-12-06-CANT-CS": "2026-12-16T22:46:04",
   "2026-12-06-CANT-WEL": "2026-12-16T22:46:34",
+  "2026-12-06-CG-CHG": "2026-12-17T06:48:49",
   "2026-12-06-CS-NB": "2026-12-16T22:46:11",
   "2026-12-06-CS-WEL": "2026-12-16T22:45:57",
   "2026-12-06-DOL-KNG": "2026-12-16T23:16:10",
@@ -326,7 +334,9 @@
   "2026-12-06-INDWU19-IRWU19": "2026-12-17T05:58:44",
   "2026-12-06-India U19 Women-Nepal U19 Women": "2026-12-17T05:58:26",
   "2026-12-06-India U19 Women-West Indies U19 Women": "2026-12-17T05:58:51",
+  "2026-12-06-KAR-KER": "2026-12-17T06:47:00",
   "2026-12-06-KAR-ODSA": "2026-12-17T06:18:31",
+  "2026-12-06-KAR-UP": "2026-12-17T06:47:07",
   "2026-12-06-KER-ODSA": "2026-12-17T06:19:02",
   "2026-12-06-KNG-NWD": "2026-12-16T23:51:52",
   "2026-12-06-KNG-TIT": "2026-12-16T23:51:37",
@@ -334,14 +344,18 @@
   "2026-12-06-MAT-ROS": "2026-12-16T23:52:32",
   "2026-12-06-MGLY-MNP": "2026-12-17T06:17:45",
   "2026-12-06-MGLY-SIKM": "2026-12-17T06:18:00",
+  "2026-12-06-MP-RLYS": "2026-12-17T06:48:27",
   "2026-12-06-MUT-YSG": "2026-12-16T23:14:38",
   "2026-12-06-NB-OTG": "2026-12-16T22:47:10",
   "2026-12-06-NB-WEL": "2026-12-16T22:47:04",
   "2026-12-06-NWD-TIT": "2026-12-16T23:51:29",
   "2026-12-06-New Zealand U19 Women-Pakistan U19 Women": "2026-12-16T23:53:34",
+  "2026-12-06-ODSA-TRI": "2026-12-17T06:47:43",
+  "2026-12-06-ODSA-UP": "2026-12-17T06:47:58",
   "2026-12-06-OTG-WEL": "2026-12-16T22:46:56",
   "2026-12-06-PAKWU19-SMWU19": "2026-12-16T23:53:26",
   "2026-12-06-Pakistan U19 Women-South Africa U19 Women": "2026-12-17T05:56:59",
+  "2026-12-06-RLYS-TN": "2026-12-17T06:48:35",
   "2026-12-06-SCWU19-SLWU19": "2026-12-17T05:57:31",
   "2026-12-06-SLWU19-USWU19": "2026-12-17T05:57:38",
   "2026-12-06-TIT-WP": "2026-12-16T23:51:21"
@@ -21663,121 +21677,57 @@
    "checked_at": "2026-12-17T06:18:38",
    "key": "2026-12-06-BEN-KAR",
    "reason": "date 2026-12-16 != 2026-12-06; sitemap date 2026-12-14 != page date 2026-12-16"
+  },
+  {
+   "checked": [
+    "141I"
+   ],
+   "checked_at": "2026-12-17T06:47:14",
+   "key": "2026-12-06-KAR-TRI",
+   "reason": "date 2026-12-14 != 2026-12-06"
+  },
+  {
+   "checked": [
+    "141G"
+   ],
+   "checked_at": "2026-12-17T06:47:28",
+   "key": "2026-12-06-BEN-UP",
+   "reason": "date 2026-12-14 != 2026-12-06"
+  },
+  {
+   "checked": [
+    "141H"
+   ],
+   "checked_at": "2026-12-17T06:47:51",
+   "key": "2026-12-06-ODSA-PDC",
+   "reason": "date 2026-12-14 != 2026-12-06"
+  },
+  {
+   "checked": [
+    "1427"
+   ],
+   "checked_at": "2026-12-17T06:48:12",
+   "key": "2026-12-06-BIHR-BRD",
+   "reason": "date 2026-12-16 != 2026-12-06; sitemap date 2026-12-14 != page date 2026-12-16"
+  },
+  {
+   "checked": [
+    "1424"
+   ],
+   "checked_at": "2026-12-17T06:48:42",
+   "key": "2026-12-06-ANDR-RLYS",
+   "reason": "date 2026-12-16 != 2026-12-06; sitemap date 2026-12-14 != page date 2026-12-16"
+  },
+  {
+   "checked": [
+    "141V"
+   ],
+   "checked_at": "2026-12-17T06:48:56",
+   "key": "2026-12-06-CG-HP",
+   "reason": "date 2026-12-16 != 2026-12-06; sitemap date 2026-12-14 != page date 2026-12-16"
   }
  ],
  "pending": [
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/brd-vs-rlys-43rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142L",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BRD",
-   "team_b": "RLYS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/bihr-vs-brd-29th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1427",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BIHR",
-   "team_b": "BRD"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mp-vs-rlys-93rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Z",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MP",
-   "team_b": "RLYS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/rlys-vs-tn-77th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143J",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "RLYS",
-   "team_b": "TN"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/andr-vs-rlys-26th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1424",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ANDR",
-   "team_b": "RLYS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/bihr-vs-rlys-109th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144F",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BIHR",
-   "team_b": "RLYS"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/cg-vs-chg-106th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144C",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "CG",
-   "team_b": "CHG"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/cg-vs-hp-17th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141V",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "CG",
-   "team_b": "HP"
-  },
   {
    "attempts": 0,
    "category": "cricsheet_missing",
@@ -22061,7 +22011,7 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/asm-vs-tri-55th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142X",
+   "crex_url": "/cricket-live-score/ker-vs-up-22nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1420",
    "date": "2026-12-06",
    "gender": "male",
    "last_attempt": null,
@@ -22069,13 +22019,13 @@
    "match_type": "",
    "names_from_page": true,
    "rejected_ids": [],
-   "team_a": "ASM",
-   "team_b": "TRI"
+   "team_a": "KER",
+   "team_b": "UP"
   },
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/odsa-vs-tri-68th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143A",
+   "crex_url": "/cricket-live-score/ker-vs-tri-38th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142G",
    "date": "2026-12-06",
    "gender": "male",
    "last_attempt": null,
@@ -22083,7 +22033,7 @@
    "match_type": "",
    "names_from_page": true,
    "rejected_ids": [],
-   "team_a": "ODSA",
+   "team_a": "KER",
    "team_b": "TRI"
   },
   {
@@ -22257,6 +22207,20 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mp-vs-vid-28th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1426",
+   "date": "2026-12-06",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MP",
+   "team_b": "VID"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/andr-vs-tn-60th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1432",
    "date": "2026-12-06",
    "gender": "male",
@@ -22281,90 +22245,6 @@
    "rejected_ids": [],
    "team_a": "NAGL",
    "team_b": "SIKM"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/asm-vs-pdc-84th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Q",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ASM",
-   "team_b": "PDC"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/odsa-vs-pdc-3rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141H",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ODSA",
-   "team_b": "PDC"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ben-vs-pdc-54th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142W",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BEN",
-   "team_b": "PDC"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/asm-vs-up-70th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143C",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ASM",
-   "team_b": "UP"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/odsa-vs-up-53rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142V",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "ODSA",
-   "team_b": "UP"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ben-vs-up-2nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141G",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BEN",
-   "team_b": "UP"
   },
   {
    "attempts": 0,
@@ -22705,7 +22585,7 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ben-vs-odsa-39th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142H",
+   "crex_url": "/cricket-live-score/bihr-vs-rlys-109th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144F",
    "date": "2026-12-06",
    "gender": "male",
    "last_attempt": null,
@@ -22713,8 +22593,8 @@
    "match_type": "",
    "names_from_page": true,
    "rejected_ids": [],
-   "team_a": "BEN",
-   "team_b": "ODSA"
+   "team_a": "BIHR",
+   "team_b": "RLYS"
   },
   {
    "attempts": 0,
@@ -23167,20 +23047,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/brd-vs-utk-61st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1433",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BRD",
-   "team_b": "UTK"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/nigwu19-vs-uaewu19-9th-youth-t20-u19-womens-t20-world-cup-2027-match-updates-14XK",
    "date": "2026-12-06",
    "gender": "female",
@@ -23233,48 +23099,6 @@
    "rejected_ids": [],
    "team_a": "ENGW-A",
    "team_b": "INDW-A"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kar-vs-ker-52nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142U",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "KAR",
-   "team_b": "KER"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kar-vs-up-87th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143T",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "KAR",
-   "team_b": "UP"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/kar-vs-tri-4th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141I",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "KAR",
-   "team_b": "TRI"
   },
   {
    "attempts": 0,
@@ -23475,34 +23299,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ker-vs-up-22nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1420",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "KER",
-   "team_b": "UP"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ker-vs-tri-38th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142G",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "KER",
-   "team_b": "TRI"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/ker-vs-pdc-103rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1449",
    "date": "2026-12-06",
    "gender": "male",
@@ -23555,20 +23351,6 @@
    "rejected_ids": [],
    "team_a": "MAH",
    "team_b": "RAJ"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mp-vs-vid-28th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1426",
-   "date": "2026-12-06",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MP",
-   "team_b": "VID"
   },
   {
    "attempts": 0,
@@ -30559,6 +30341,20 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/indwu19-vs-slwu19-1st-t20-sri-lanka-women-u19-tour-of-india-2026-match-updates-122I",
+   "date": "2026-06-22",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "India U19 Women",
+   "team_b": "Sri Lanka U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/eng-a-vs-sa-a-2nd-multi-day-england-a-tour-of-south-africa-2026-match-updates-128P",
    "date": "2026-12-14",
    "gender": "male",
@@ -30895,20 +30691,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/indwu19-vs-slwu19-1st-t20-sri-lanka-women-u19-tour-of-india-2026-match-updates-122I",
-   "date": "2026-06-22",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "India U19 Women",
-   "team_b": "Sri Lanka U19 Women"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/indwu19-vs-sawu19-final-u19-womens-t20-world-cup-2025-match-updates-SVW",
    "date": "2025-02-02",
    "gender": "female",
@@ -30919,6 +30701,20 @@
    "rejected_ids": [],
    "team_a": "India U19 Women",
    "team_b": "South Africa U19 Women"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/engwu19-vs-indwu19-2nd-semi-final-u19-womens-t20-world-cup-2025-match-updates-SVU",
+   "date": "2025-01-31",
+   "gender": "female",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "T20",
+   "names_from_page": false,
+   "rejected_ids": [],
+   "team_a": "England U19 Women",
+   "team_b": "India U19 Women"
   },
   {
    "attempts": 0,
@@ -31133,6 +30929,76 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ap-vs-mnp-9th-match-ranji-trophy-plate-2026-27-match-updates-144Y",
+   "date": "2026-10-26",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AP",
+   "team_b": "MNP"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ap-vs-sikm-6th-match-ranji-trophy-plate-2026-27-match-updates-144V",
+   "date": "2026-10-18",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AP",
+   "team_b": "SIKM"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ap-vs-nagl-13th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VLA",
+   "date": "2026-01-03",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AP",
+   "team_b": "NAGL"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ap-vs-mgly-12th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VL9",
+   "date": "2025-12-31",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AP",
+   "team_b": "MGLY"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/ap-vs-mnp-7th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VL4",
+   "date": "2025-12-29",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "AP",
+   "team_b": "MNP"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/mgly-vs-miz-5th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XM",
    "date": "2026-12-14",
    "gender": "male",
@@ -31185,6 +31051,76 @@
    "rejected_ids": [],
    "team_a": "MGLY",
    "team_b": "SIKM"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mgly-vs-sikm-106th-list-a-vijay-hazare-trophy-2024-25-match-updates-SG6",
+   "date": "2026-12-05",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MGLY",
+   "team_b": "SIKM"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mgly-vs-nagl-10th-match-ranji-trophy-plate-2026-27-match-updates-1450",
+   "date": "2026-11-02",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MGLY",
+   "team_b": "NAGL"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mgly-vs-miz-8th-match-ranji-trophy-plate-2026-27-match-updates-144X",
+   "date": "2026-10-26",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MGLY",
+   "team_b": "MIZ"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mgly-vs-sikm-1st-f-class-ranji-trophy-plate-2026-27-match-updates-144R",
+   "date": "2026-10-11",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MGLY",
+   "team_b": "SIKM"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/mgly-vs-mnp-14th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VLB",
+   "date": "2026-01-03",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MGLY",
+   "team_b": "MNP"
   },
   {
    "attempts": 0,
@@ -32281,6 +32217,20 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/miz-vs-nagl-5th-match-ranji-trophy-plate-2026-27-match-updates-144U",
+   "date": "2026-10-18",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "MIZ",
+   "team_b": "NAGL"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/mnp-vs-nagl-11th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XS",
    "date": "2026-12-14",
    "gender": "male",
@@ -32319,6 +32269,20 @@
    "rejected_ids": [],
    "team_a": "MNP",
    "team_b": "SIKM"
+  },
+  {
+   "attempts": 0,
+   "category": "cricsheet_missing",
+   "crex_url": "/cricket-live-score/bihr-vs-mnp-final-ranji-trophy-plate-2025-26-match-updates-VKX",
+   "date": "2026-01-22",
+   "gender": "male",
+   "last_attempt": null,
+   "last_error": null,
+   "match_type": "",
+   "names_from_page": true,
+   "rejected_ids": [],
+   "team_a": "BIHR",
+   "team_b": "MNP"
   },
   {
    "attempts": 0,
@@ -32435,16 +32399,16 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mgly-vs-nagl-10th-match-ranji-trophy-plate-2026-27-match-updates-1450",
-   "date": "2026-11-02",
+   "crex_url": "/cricket-live-score/nagl-vs-sikm-7th-match-ranji-trophy-plate-2026-27-match-updates-144W",
+   "date": "2026-10-26",
    "gender": "male",
    "last_attempt": null,
    "last_error": null,
    "match_type": "",
    "names_from_page": true,
    "rejected_ids": [],
-   "team_a": "MGLY",
-   "team_b": "NAGL"
+   "team_a": "NAGL",
+   "team_b": "SIKM"
   },
   {
    "attempts": 0,
@@ -32935,20 +32899,6 @@
    "rejected_ids": [],
    "team_a": "CHG",
    "team_b": "TN"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mgly-vs-sikm-106th-list-a-vijay-hazare-trophy-2024-25-match-updates-SG6",
-   "date": "2026-12-05",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MGLY",
-   "team_b": "SIKM"
   },
   {
    "attempts": 0,
@@ -34815,20 +34765,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/nagl-vs-sikm-7th-match-ranji-trophy-plate-2026-27-match-updates-144W",
-   "date": "2026-10-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "NAGL",
-   "team_b": "SIKM"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/asm-vs-saur-48th-match-ranji-trophy-elite-2026-27-match-updates-147N",
    "date": "2026-10-26",
    "gender": "male",
@@ -35025,20 +34961,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mgly-vs-miz-8th-match-ranji-trophy-plate-2026-27-match-updates-144X",
-   "date": "2026-10-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MGLY",
-   "team_b": "MIZ"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/me-vs-mt-6th-match-pro50-championship-2026-match-updates-15DH",
    "date": "2026-10-26",
    "gender": "male",
@@ -35119,20 +35041,6 @@
    "rejected_ids": [],
    "team_a": "EMB",
    "team_b": "SHA"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ap-vs-mnp-9th-match-ranji-trophy-plate-2026-27-match-updates-144Y",
-   "date": "2026-10-26",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AP",
-   "team_b": "MNP"
   },
   {
    "attempts": 0,
@@ -35837,20 +35745,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/miz-vs-nagl-5th-match-ranji-trophy-plate-2026-27-match-updates-144U",
-   "date": "2026-10-18",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MIZ",
-   "team_b": "NAGL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/asm-vs-tri-17th-match-ranji-trophy-elite-2026-27-match-updates-146S",
    "date": "2026-10-18",
    "gender": "male",
@@ -36169,20 +36063,6 @@
    "rejected_ids": [],
    "team_a": "TN",
    "team_b": "UTK"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ap-vs-sikm-6th-match-ranji-trophy-plate-2026-27-match-updates-144V",
-   "date": "2026-10-18",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AP",
-   "team_b": "SIKM"
   },
   {
    "attempts": 0,
@@ -36757,20 +36637,6 @@
    "rejected_ids": [],
    "team_a": "BEN",
    "team_b": "DEL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mgly-vs-sikm-1st-f-class-ranji-trophy-plate-2026-27-match-updates-144R",
-   "date": "2026-10-11",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MGLY",
-   "team_b": "SIKM"
   },
   {
    "attempts": 0,
@@ -58517,20 +58383,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/bihr-vs-mnp-final-ranji-trophy-plate-2025-26-match-updates-VKX",
-   "date": "2026-01-22",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "BIHR",
-   "team_b": "MNP"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/sa-u19-vs-wi-u19-21st-match-u19-world-cup-2026-match-updates-YIP",
    "date": "2026-01-22",
    "gender": "male",
@@ -60561,34 +60413,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ap-vs-nagl-13th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VLA",
-   "date": "2026-01-03",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AP",
-   "team_b": "NAGL"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/mgly-vs-mnp-14th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VLB",
-   "date": "2026-01-03",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "MGLY",
-   "team_b": "MNP"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/bihr-vs-miz-15th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VLC",
    "date": "2026-01-03",
    "gender": "male",
@@ -60953,20 +60777,6 @@
   {
    "attempts": 0,
    "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ap-vs-mgly-12th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VL9",
-   "date": "2025-12-31",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AP",
-   "team_b": "MGLY"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
    "crex_url": "/cricket-live-score/miz-vs-mnp-10th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VL7",
    "date": "2025-12-31",
    "gender": "male",
@@ -61285,20 +61095,6 @@
    "rejected_ids": [],
    "team_a": "CHW",
    "team_b": "OSW"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/ap-vs-mnp-7th-match-vijay-hazare-trophy-plate-2025-26-match-updates-VL4",
-   "date": "2025-12-29",
-   "gender": "male",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "",
-   "names_from_page": true,
-   "rejected_ids": [],
-   "team_a": "AP",
-   "team_b": "MNP"
   },
   {
    "attempts": 0,
@@ -87521,20 +87317,6 @@
    "rejected_ids": [],
    "team_a": "ESP",
    "team_b": "POR"
-  },
-  {
-   "attempts": 0,
-   "category": "cricsheet_missing",
-   "crex_url": "/cricket-live-score/engwu19-vs-indwu19-2nd-semi-final-u19-womens-t20-world-cup-2025-match-updates-SVU",
-   "date": "2025-01-31",
-   "gender": "female",
-   "last_attempt": null,
-   "last_error": null,
-   "match_type": "T20",
-   "names_from_page": false,
-   "rejected_ids": [],
-   "team_a": "England U19 Women",
-   "team_b": "India U19 Women"
   },
   {
    "attempts": 0,
