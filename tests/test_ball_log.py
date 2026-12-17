@@ -74,6 +74,9 @@ def test_poll_reads_each_target_and_only_counts_changed_events(tmp_path):
     out = ball_live.poll(None, tmp_path, rows, "https://source.invalid", t0, fetch)
     assert out == {"matches": 1, "changed": 1, "errors": []}
     assert seen_urls == ["https://source.invalid/cricket-live-score/m1-AAA"]
+    meta = json.loads(ball_live.meta_path(tmp_path, "m1").read_text())
+    assert meta["match_id"] == "m1" and meta["status"] == "Live"
+    assert [m["match_id"] for m in ball_live.unsealed_metas(tmp_path)] == ["m1"]
     assert ball_live.poll(None, tmp_path, rows, "https://source.invalid", t0, fetch)["changed"] == 0
     ev[:] = [{"id": 1, "type": "b", "b": "2"}]
     assert ball_live.poll(None, tmp_path, rows, "https://source.invalid", t0, fetch)["changed"] == 1
