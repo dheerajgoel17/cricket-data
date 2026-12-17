@@ -1,0 +1,43 @@
+name: Live ball log
+
+# Every five minutes: read the commentary feed of priced matches in play and append changed events to
+# data/balls_live (kept in the Actions cache, never committed). A changed payload writes rev+1 keyed by
+# the feed's event id; the post-match job will seal it into data/balls and reopen graded tips if a fix lands.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+env:
+  LIVE_SOURCE_BASE: ${{ secrets.LIVE_SOURCE_BASE }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: balls-live
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore live ball logs
+        uses: actions/cache@v4
+        with:
+          path: data/balls_live
+          key: balls-live-${{ github.run_id }}
+          restore-keys: |
+            balls-live-
+      - name: Install
+        run: |
+          pip install -e .
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Poll priced live matches
+        run: python scripts/balls_live.py
