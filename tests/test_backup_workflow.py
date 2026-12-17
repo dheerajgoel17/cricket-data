@@ -49,6 +49,8 @@ def test_verify_uses_an_ephemeral_empty_postgres_with_supabase_roles():
     assert re.search(r"^\s+services:\n\s+postgres:\n\s+image: postgres:17$", found, re.M)
     assert "create role anon nologin; create role authenticated nologin; create role service_role nologin;" in found
     assert "inputs.mode == 'verify'" in found
+    assert "postgresql://postgres:postgres@127.0.0.1:5432/postgres?sslmode=disable" in found
+    assert "psql -h 127.0.0.1 -U postgres" in found
 
 
 def test_the_backup_file_is_deleted_from_the_runner_even_after_a_failure():

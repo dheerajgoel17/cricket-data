@@ -49,7 +49,7 @@ jobs:
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
-      TARGET_DB_URL: ${{ inputs.mode == 'verify' && 'postgresql://postgres:postgres@postgres:5432/postgres?sslmode=disable' || '' }}
+      TARGET_DB_URL: ${{ inputs.mode == 'verify' && 'postgresql://postgres:postgres@127.0.0.1:5432/postgres?sslmode=disable' || '' }}
       BACKUP_KEEP: ${{ vars.BACKUP_KEEP || '14' }}
     steps:
       - uses: actions/checkout@v4
@@ -70,7 +70,7 @@ jobs:
       - name: Prepare the ephemeral restore target with Supabase's RLS role names
         if: env.MODE == 'verify'
         run: |
-          PGPASSWORD=postgres psql -h postgres -U postgres -d postgres -X -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin; create role service_role nologin;"
+          PGPASSWORD=postgres psql -h 127.0.0.1 -U postgres -d postgres -X -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin; create role service_role nologin;"
       - name: Dry run
         if: env.MODE == 'dry-run'
         run: |
