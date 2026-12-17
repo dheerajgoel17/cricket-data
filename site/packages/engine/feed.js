@@ -66,7 +66,9 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const top = pageState(homeHtml)?.desktopTopMatchesRaw;
       const homeTop = top && !Array.isArray(top) && typeof top === "object" ? Object.keys(top).length : 0;
       // a list page that plainly holds matches but gave us none has changed its format (15 Dec 2026, twice): said out loud and named in the body, not served as "nothing on"
-      const unread = [["home", homeHtml, homeRows.length || homeTop], ["schedule", schedule, listRows]].filter(([, h, got]) => !got.length && pageListsMatches(h)).map(([name]) => name);
+      const unread = [];
+      if (!homeRows.length && !homeTop && pageListsMatches(homeHtml)) unread.push("home");
+      if (!listRows.length && pageListsMatches(schedule)) unread.push("schedule");
       for (const name of unread) console.error(`::error::live feed: the source's ${name} page lists matches but none could be read (its format may have changed)`);
       // If the home request fails, keep the old all-live rail instead of hiding every match.
       // A home page that parses fixtures but names no live match is not evidence that nothing is live: the source's home
