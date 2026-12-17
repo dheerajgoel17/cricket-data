@@ -4,11 +4,6 @@
   "start_utc": "2026-12-17T22:00:00Z",
   "alerted_at": "2026-12-15T15:34:34.988641+00:00"
  },
- "male|Italy|Kuwait|2026-12-17|batter_milestone||Ravija Sandaruwan 50+ yes|49.5|over": {
-  "edge": 0.0554,
-  "start_utc": "2026-12-17T03:15:00Z",
-  "alerted_at": "2026-12-15T17:35:46.333379+00:00"
- },
  "female|Bangladesh Women|New Zealand Women|2026-12-17|top_batter_team|New Zealand Women|Brooke Halliday||": {
   "edge": 0.0952,
   "start_utc": "2026-12-17T22:00:00Z",
