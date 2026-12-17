@@ -121,16 +121,23 @@ export function matchIndexForFixture(store, fx) {
   const multiDay = [formats.indexOf("Test"), formats.indexOf("FC")].filter((i) => i >= 0);
   const fmts = multiDay.includes(fmt) ? multiDay : [fmt];
   const dayMs = Date.parse(`${day}T00:00:00Z`);
-  let best = -1, bestDist = Infinity, ambiguous = false;
+  let best = -1, bestDist = Infinity, tied = [];
   for (let m = 0; m < store.n; m++) {
     if (!fmts.includes(M.f[m])) continue;
     if (!((M.a[m] === a && M.b[m] === b) || (M.a[m] === b && M.b[m] === a))) continue;
     const dist = Math.abs(Date.parse(`${M.d[m]}T00:00:00Z`) - dayMs);
     if (dist > 36 * 3600 * 1000) continue;
-    if (dist < bestDist) { best = m; bestDist = dist; ambiguous = false; }
-    else if (dist === bestDist) ambiguous = true;
+    if (dist < bestDist) { best = m; bestDist = dist; tied = [m]; }
+    else if (dist === bestDist) tied.push(m);
   }
-  return ambiguous ? -1 : best;
+  if (tied.length === 1) return best;
+  // The store dates a late local game one day on; an adjacent-day meeting of the same sides can tie. The fixture's own
+  // source match_id decides only when exactly one tied record carries that id — never fall back to the earlier date.
+  if (tied.length > 1 && fx.match_id) {
+    const named = tied.filter((m) => String(M.id?.[m] || "").endsWith(String(fx.match_id)));
+    if (named.length === 1) return named[0];
+  }
+  return -1;
 }
 
 /**

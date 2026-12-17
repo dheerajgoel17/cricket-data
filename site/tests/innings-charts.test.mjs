@@ -158,6 +158,18 @@ test("archivedFinalFromStore refuses two same-day meetings of the same sides", (
   assert.equal(archivedFinalFromStore(store, fx), null);
 });
 
+test("an adjacent-day tie is decided only by the fixture's unique source match_id", () => {
+  const store = {
+    n: 2, teams: [{ n: "Alpha" }, { n: "Beta" }], index: { formats: ["T20"] },
+    M: { id: ["prov-8th-AAA", "prov-10th-BBB"], d: ["2026-12-15", "2026-12-17"], f: [0, 0], a: [0, 0], b: [1, 1],
+      inn: [[[0, 150, 5, 120], [1, 151, 4, 118]], [[0, 160, 5, 120], [1, 161, 4, 116]]] },
+  };
+  const fx = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-16T23:00Z", fmt: "T20", match_id: "prov-10th-BBB" };
+  assert.equal(matchIndexForFixture(store, fx), 1);
+  assert.equal(matchIndexForFixture(store, { ...fx, match_id: "not-one-of-the-tied-ids" }), -1);
+  assert.equal(matchIndexForFixture(store, { ...fx, match_id: "" }), -1);
+});
+
 test("archivedFinalFromStore leaves a missing ball count blank and never says a nameless side won", () => {
   const store = {
     n: 1,
