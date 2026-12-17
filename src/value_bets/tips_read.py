@@ -175,7 +175,8 @@ def play_pick(play: dict, text: str) -> dict | None:
     if market == "fall_of_wicket":
         return {**pick, "kind": "fancy", "team": subject, "market": f"fow_{number}"} if number.isdigit() and 1 <= int(number) <= 10 and _in_text(number, text) else None
     if market == "session_runs":
-        return {**pick, "kind": "fancy", "team": subject, "market": f"overs_{number}"} if number.isdigit() and 1 <= int(number) <= 50 and _in_text(number, text) else None
+        suffix = "_bf" if tips_parse.valid_only_if_bats_first(text) else ""
+        return {**pick, "kind": "fancy", "team": subject, "market": f"overs_{number}{suffix}"} if number.isdigit() and 1 <= int(number) <= 50 and _in_text(number, text) else None
     return {**pick, "kind": "fancy", "team": subject, "market": market}
 
 
