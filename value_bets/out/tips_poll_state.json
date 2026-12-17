@@ -1,4 +1,669 @@
 {
+  "held": [
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:618",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-13T12:39:29+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "TctLyCz5ZpypQZy6aXB88pBHL+PFrPJGpn3d2RYpmWPEeaBn+VPMDXdW1HLzoy97f1lJxB4kuRROPist6qaYdsLOT8XjJmgjeau350tDPBn6w3EdUoM9Sh2G6Mt58GAVc1+w3l0muJXPVxoap45veKE3hkf61So9bG1bmDSiY+/U",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:619",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-13T13:04:44+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "OSwKiLpHSm8eM/EZG2BYDnpyZ8xjKt8mz3GcFgN9r0k91gEX+VIgeGWQUwh9OvMrcxQxpDBNy+pEIDvZDjO+YI3dc+VabMwSPbel6KP8/MlV57NOzDx5EFkAplkZBp0ndzlhgin3vFTec3Pa8Yx9tVy5NlAyfwnIejDta/S6Tm/g2H0oeetkYczKYbTouVDejotyGYz06mAcUmJdcw==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:631",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T05:46:41+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "C7ohkjPGaj3ffWl9uhSWGjxleiR6ic/50FurCeDaSrrkMCpZptVPKp433N08OWUqREE0svMqoc2I5Z10QGe0KH51GAtC45VArJVYfq2GGhEqv7TnfRZcwXqk9cJNZot6mtIOQl2EK9s2chLb1ldI+T4iZcQFg/0HxJ097qh10dnYP2Rq35pBqzqTTj13g0jaMuTr+5h9m2c=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:638",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T14:35:41+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "j9M606wdYikKwWboBoQBy+cCVtjpPS2MAMNop5SdwCtpgeIuzWc34IyPNVYpH5ocbMJVhmn7AmZYIZjLkxFstH0ayloL+3wL8lui46dmFsfaxW/dQALU8NK7lxEBvhEJ7W9O/NynGY0nCC+4jt4nigkRcJhJnLHPBMKLJWgM",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:642",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T14:58:15+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "JSdtlOv15gvoiWvQOwYIEPTEc2mmez4dQdIbvzUJm4RM7tOnAiSTr2VanIv8fIcUg9tmIRDSlhj9hIlAKzBXNjBJhaqppmPMxF6GlWU7wpOp3rX/yvAD55a/qOJld140OYqUSoaCgLKEqgiW7imBCLMLg5qz0eg5SJ8zl47NbEdFyocy5BkKunQkulQggNojy42FVSIwZ1nZ2u+iJQFgT5zHCgc3yUhdiODHS12RXWtVC03IIqt0qznnY32X3MTJ3chPOAHen9La1R2VqwPjhnYAwZ28dMauhxZ5ZaryaF8YMAv/CEYK/ApUnAeiNbaBbTB34naHztW/xCV694DMynAcaPlIhq6XoBnzijZs8aI4S1rA7FTryCc+p4/iQgiS7RwwlIbb44cSWTSINg==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:649",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-15T05:44:48+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "WRlYPKAIj5FNhSRWEsAHRIk+KGl8mF/iUL+lFs52jpwwo3+afQwmRhgR6UDlIkTQvymDMg03hNSJzYP14t5n9HeE08GEqevtZRmT0pRLAq8jCgR51Vxq1JeWlxnmQrE1yctwOw==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:653",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-15T08:38:49+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "ct2R0NRtVysR6Lxal5osPUd49JN8Qn7ZPcwmPQQ0zViSonsw5KCnYQXEdor0Je+6qwRIk9EaT08ohz4LZ60ZNdyOltUlhYYDAw==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:660",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-15T21:31:48+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "JXW60JXtlEa5DzulxW9UTt9igDoBuz6wZx1W4uCDj1bjCvZQ8BvgSmwDWO+PwU1lLm04D8tz2xIRUmRJ0+PHHI5E8OPT5pw/L7czeWn8tOqGo1h7M88EzUcB7f1+ojTjnF65uDyi50rfoSuan3/vqJrqMueuY2gHtPmYyjVhquHm6Em5JRxMRKpIsvULd7SD3N1219uSahyjcX+nHIM=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:663",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T05:22:27+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "jKayNuNJBt7HP5o1kCTloEumBlWH2HF47WLzdms9Td/nHN/cLgX0PNFo3o1umqE73vM0gjbdoKfkSTv8mifNCK0NI0Cz9raFbIS7m4f7suIv+/rVe2uCSLbdMnGOD27r/2jBPGB6tYZxuvvnhtS3SgGucLIjkgRwiuEt3BZ0gRJt5s6oD1znGLh5H5ha/aN3cZOhphFLXtg7eMumjcV4gRJdKfIU6gwq6eRv495ta8aaWRAaRSXiOimtivfdiCg5AFpvWTPz3ecbROSdbwIrvDAi+pz+dq5nE9ILnd7cWKbkm+acnExa+1MX74D13k9pkURaaUGmrsDLDXo9ctlK",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:664",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T05:25:08+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "KMxU/A30MKnzXeMClbQ0JgUuurBv+7qp1zcduvExBHeDOFz69JmbDhEvC2KG27dcDtF6u37w2+dyKsvBdwudf1JhUcoZNOTzyCl8/aso5wK0zTw1WLvXkDM6Pv1if6aWTnZN/7F+gEbAQbtGrEfsyG75YRFU0BRt1zY4OeUETCon5iNDQDR/Z0rE01169LB4P/nXmSaUo9bsqy3DpIQjy+7x0KK4aNDsG1OcwczjXz54Kis9J9z0jKX4svn0ZeZfG3wjOzT6FFtO",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:678",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T12:19:19+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "fSKD1Bl4RWIRwDJxIcLiErZSQxl2Uxe4BlUpjFwMxeDMxavOSOdvfHLx5sk0nQ3MRkALToUdgg1EAKcJY1ddgzBh8hIPx38PsJmsEvWQMCfUwZaL7Vr4jZtN6OIsoYJTMqMQNRpOGWKHkvnvAJN7Z8Ny9fVP1212Bdi4p0Bg4xXZOwQlevOmjMsfdXW9",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:680",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T16:47:27+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "a/5bQAhqBYVp4SH6HD42j4Xbjn3v1g9NyBsIi4Ob7GSwpcDERlLjP2eo/f/HHZ7Sz87a0agqGy6Uqoyz5tXlgn5DrkehanyLHtRkbx/QtwOwGw3sp9874yjcojk35WqBQRKk55yBMgpIL3unSzKSxkBz9zGrIIur8MJkhvZwkFmTIlrH1kW1Ehnzrv1n2CrCiydaLU7spht5BqdSPeFCrH2HD6Aj",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:681",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T16:48:42+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "GMrd68p3Tip+nAPSkrD7dij9JfLFk4V2NlYq5H1fg3vuJbF9eXRePzEKwIJlUr0DCsmHmHK4xVCrB1WXR/1s1SWE1BlczUyv8vdLr/4m/Q1WIlHhBr7cvSQA8OxUuve3lUah0qhOqhOsnboWu7UVZmWroow2vEKiL/L7jdzuDFrtRLTBfRzktsh6Jn4GIXrHjobZJ5hQdSYcbRYfVp85wA7ixz0=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:688",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-17T13:16:23+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "Zwi6cVfvK3AroV0+2FuQ1hkv8V6tiduM27G5XW66e3fuE3+IdhwUNOhzeRSB1BcFC7rVZ0JBS9FalPMZkjMsAr9yaukGFMI7XQuxRqQJXKmLjg==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "tg:-1004459104170:689",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-17T13:24:55+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "xcO4VCurd3Ae0R44L+arTxfJiBSY+Hpnd9eHJB1Gq1PJW8hQ2rn8WiqjDWlhuEQGo9qypCKd41eMgBaOw0YspTRLFQ/Pzdk6ceav5Ulaaaa4evyNuPqOrwJs925l6anf/14qGniTHhw1+Y5zcCEGPnlAUpKE0qYFAsTiDKGMZ+ANE5JfFvv7h/TwAA3cXfNcAcGDb+UgJDEQBT9fxm7+oU3XFfVtrw/V6bOLVA==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2130941190480728503",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-10T08:22:25Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2130941190480728503"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "J4U0krw7F6gFOOQMVXBX1ObYAnrNiIxntO51+g/gVOj8i57+0dGNGZLEvq827DrpszPPETC795KpBsibvsaKImLe/eL5LmLVQQOC9CtqYTy0hQNOAVvZXFeyt4Sp3rB972KzIVN3BVDrLqJzjeqCoVhBdZoB4YzHMItqcIWXMlpYuYDzi7L9VeWF6YSuZiaJykfQJO5fHfKRRUz/PbaudN8/stQFIvLwn0oVucbtqkjN8NTv371xUBmtG/e5cHZI8b7ci/E=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2130982970001600588",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-10T11:08:26Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2130982970001600588"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "7wnsQOjajE8Y6TyMwS/WYIdPs4ObKxGMtRcuMwtHkVefPTouUL6HNaovz/8WmtBwi7pzZ+tG9BtOhpc3kCZrFqEWiNj6sL2wvhzgbcfYtDzt59dMtso7VIzBtpfM0X2uSEhzVyHHpViI5/wD5QRlUZA+xP4Old1wN9CURxEQaAcqmbGmxftfhb1yErcwFXSfTsaC3FkbW3vuysy7a8eq8I/wbxgTm+a3pIT2x4xpeROniok3eFYDOr2oWiyjTsHhnDuEK+u7s3Dm7H5OR9oKjsVN6wzNNuVh1j2TTG5ins5zPQ==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2131171033457770755",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-10T23:35:44Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2131171033457770755"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "dbsTMR6lSbNaP4s6zF2cvZUVaZQ182FChVn1yq/h2iyxxwARRlqhzvh73BrfPK9x7XUQ8H6+NuCh7gpc3dttwtWtrc/lOURqFLfmrTskd0skxz5ncIPlJ3EyaUsw3LIVrmnafb48aBEaF7NxM3t7PRz86sX5elf7QD7uGbvxJAyXvv5ZN2ddpgYGtTzP",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2131370771964661803",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-11T12:49:25Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2131370771964661803"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "h++9r3wxEADCG/oJLvh5IcUuQCG5oHNLqdx/8S9jDhBkusmxzpBbZcyPuJ73Z3EkfxJfCGVmtXjxI1ZjNhRNh5zeWA8RUrKjFgxCZvdJqkyK1K5mu4u/ppiUlG7GudXl6AFaF3F+zCb936yxoEWG5S0Xb7BnzRRIqxiMT/cx5Zdb4b15F1gTJ/SPClDSv6OugbFucwwySbCXgxBHwe1NUgcJU1ZsXndN7QO3",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2131371713548242963",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-11T12:53:10Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2131371713548242963"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "Y4GTsi1s/hvatsZUFX4m66HQ/lY2kk6ZwjFdE3CtZMj/KrqxaBUnD/jjhNf3jkJEr4As0T1oiUqpMNO4s3P0zRtCp2QTVuKphSuv+/FU0E+5oMimFcaZCTmxY9Dehk4EjLQohkxP2CDteqq4smeISU7DUzHSTEEZU/W8ksBaaRNMh3c22unkVeAXwXYho5XjdmzRhrlwjgpm/rAYxWhp+njR/P+zTuKYorJ4/anoOhPOq54NEbIv0Eg=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132092997097632136",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-13T12:39:17Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132092997097632136"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "JYHPWwL5mqOIBWfGfJYPE4IgwrpzHI9nD+RbIJziRxacord8DtPutLWrJGfOTKKxzhaTkch7hX+g7nsjDrHZmk3TqDpywVWMB4DRSRFwOThUUApVsDc70Bit0Gi5LKI01iNCtfxU8S92ov0Bh1j/jiFaOpsMm7uzWQCWbKyCgaM0voZzXQyyt9I=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132099342542705122",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-13T13:04:30Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132099342542705122"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "jgGvM6BsxWdigTEwZmA9BYtopoPKnb15k2TLQT70/v0pdNrv/IXnzxL1H2szH4OhDe9Mk2yuCC0u4fJiqCXT79sqbTyr27FC2AXJVcCx/2dPo1ucK79ckkELUWm38c7GcDfyzsTBuArh2vgtnDMLXC/Z97qtHg0ZXSGbGt4ZaedNoCOW11/PJqfQfTMeK8JqEOfX6/PDmXA5W2DQaPbyt8xeQkZb",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132152416351264956",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-13T16:35:24Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132152416351264956"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "EasC4P9Nwcjp2LExj07f/waAZqTujZSMwK9ytY/VLfMPuoYvEN9eIoJpP+rUz7wkGkYFFE685ECcbA4wofzg9UpOBMz+RbEscGpaXoxJJjZpcTI1xxx2wMC16N10w14fYPieHj4N/XIO0/Dk8ZZxPaWX3w==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132351497933627771",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T05:46:28Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132351497933627771"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "vEMB4T3mt3yN782XoJSJb4YwtdoLjip8dCmtNugdB99Dz0T3XxG+4qm8tFqlhSEfIVDgM6btlFDmlRrmzONgQkKhTLV4oU1zouJ5Mt3koZkR4UkYZ6sOtuXoPZp7Zktr5adWXdSfbuzxW8UUZTfXQ4DmsdMIn37r9Xz9dUcxw1wIZIasMvLw/DoLeYtABMfCb6MasztJkw8Z+akkLTMT",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132352006526324936",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T05:48:30Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132352006526324936"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "gx+ZkPCNx0QwfPFVEFCAXHRBU86xDs9U0D2RWQbluHWstF58YD/9myS7vd6vt2I/EOnRDr2NkZtNK/K6K8tV1De43Wktx4991+EUh58xMJ7uQSKthg+LXUdMFfxH0oM/p0nDg6ZcxuBnaaAkDvvf39b97JRhBtF1pzd2oAIk8sJ8O/un3xYD7gnOBUv2L9s2HRxIsYOe3FsdMtXKJsT+4C1cFmTIchX4gc4Stc2BsDrf3hTI46lg3DKxWx8=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132501780479238555",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T15:43:39Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132501780479238555"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "n3+ynHdVbYhUDuFBLgzUfOBP+YuKURlgM4wL1PT/Y5geQBeutWeLFgmhzPR9f0yWCQb3ybKwaRy8TB/UfM+l3ebUPyWDqUVFQICaOLYcWQfisquFEPLexvDYZOCFTSHT5m9taizFrN6B1ABsnf0R+923eI3gdGYgNhpsy8rlH7JB/8mSchsKIgLsj/C0Xts8vbc=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132502816740778010",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-14T15:47:46Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132502816740778010"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "WWQOTUFdeYjhsT0D4KV3DHoB4GbdOX/bNx4jL/lLGFChkJ6DCl3Dw9BfXzlUCX2JUIO9846I00aTaHLor9wEZrCHHCAiw3hMLG9E9Ty69BAxXvxCxsISjjt+OryVM0caKd6Maffzp3Olak3KkSxKco76moSxTqrwUEfo4U4c3uOuBdjI4Lefgna0XanloBQM8eKSl3x7Dq00IvR1sU9kZYO63VCPow/MnYEY1Q1KzNp8",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132713380670783864",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-15T05:44:28Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132713380670783864"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "WRlYPKAIj5FNhSRWEsAHRIk+KGl8mF/iUL+lFs52jpwwo3+afQwmRhgR6UDlIkTQvymDMg03hNSJzYP14t5n9HeE08GEqevtZRmT0pRLAq8jCgR51Vxq1JeWlxnmQrE1yctwOw==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132757193166582019",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-15T08:38:34Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132757193166582019"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "lnvV7GvbCMTv65tCB3UGAGoowqI8MqjCd3Ddamdg76XguP53ikM94sMSpoIuGCmNsaK9rn3ne+DNIyoP3KhmMbL2J8StnEb2N3r9ngHkfGYo",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2132951693927301367",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-15T21:31:26Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2132951693927301367"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "mt2UhVONRt3FyqQpJe+TRH0idw96NWTN3TUDtlPoQkWx+gFchu1ZGWufUNIm2nKyc7+9VWAVfnYeE/bONTCJULLYlRlxGFgOa+rF145wBdvmgpGZ7uKrF9HKPRuGqNRUw2krM/JzK5Qau5hNK9bDgn23UAsilnEaATVhGy41xg4ZME6bf8BGjgHKrT02PVjKnf3gH5sfzR2SrJVf0EvEwGV6Mq0Y",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2133070166670086265",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T05:22:12Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133070166670086265"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "vMK4HsyBPP3jV5w/JHkFPF5VBZaWDAbSXLlIe8WLef04B/IWaGDIZhcZTcOuplbL/2/3OT4coUdKlw43+txUlfXflxvrL88t9mNe0stX5KPrvPi7XoN+g6qerdA3cgw7RHti3SDAUV3dZBT9cZSWL8+0Wvwd7Pk5TQqXe/bOX+SqpKSUtwUxbOmp5PNx4dXIy7Y4QEgDtqzvw/KOxdlj4oWzjAbyuQQHXIPEmhOh9aimAklJ53Mq0n9HugafrSbwWmZ4qhCYxDr1mIHi5aZf+4tFiOoPL/NEoJ7N9NilBW63pK+ZFnNW1aeEBbDNPxAPemMKTMGoDbWrz9ipM4WxgvoPu3myCZvwse6A3otMCsdkZj1c2kbt7VGAJ1db0JCKqrpYfUWY9AEsIpXA0+2LX6+Je3w+kvev74PU2hheqA==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2133070808033755326",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T05:24:45Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133070808033755326"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "3HMivSkL5bNikbweFi9p71DH83LAgAJ4sk/lzEGOcBkDcJ3H8sduCse12N7C7mEduY/l+Qmx8x3GTiqN7A/kdiEJetv4tP7+HVM5GL7OpBmhgc/IIU8XhO+XQd35t0zqXNdsmw5JZ4z3zIbYCAWtuTOu0tx0P53q/GjhftK72ABMeVUoDcvxkdM7HegkTrAY21RnL3JJS/S/tnyBE7Me7bDbRKf3899YnQohUoj3Xzq6TksPPgAgR4OCsNvPaSFDH+BuNLUW6NqnolqSz+ihYCQo2GxBOY/t8zU333ntx4yNhJ2PwoMWB/MjBa9IbuQ6LOpYwczYq1RzUUeAKEY6dAOJGyba7Ak+d3A=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2133175081723695484",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T12:19:06Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133175081723695484"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "0AWBs15r/kcS0YlCL7Nw1qLmIUjQ/HQcjsxy0Tlj7EsS18GDiliplCXfjDchfa53+FvygNFx7c4AXVPBZevm2He6ncaWJN6vJlQ5xjcpu8RtWriIKYnON+AQGkH89OjTt8hMnHBt/Z/UaIRDQckbdgepBCDmWjGIUSaL5CN1UUiTBwMwd4Vq0192mf9Y9j4xrhnqCg==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2133177827810021467",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T12:30:01Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133177827810021467"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "OzFtIIsTDlPhlXTkMFu9xCffTzjjenHv6rLNNtsBFAYkCdqMEs3JiIW8KswyAF8OuSV1g7RPHvAAKBrm8lfqVYlCiOoZgNAGgk2ff7+9j6Bbm7Efxh4lXCTa5s/S8YXNSDhQPwUWTtDXY5hU2hNd+oNJGGU8Zh8kr8sRwbgVAhSg1tWumgM7BzO9ojRa6WL6iJIVZFzEqv34qOieCNt0oD2Zd/9zxNjS5UY8Kw/gdqX+bn77otLYRXg8YAnsNW9kbTC70GNSDVS3jEk=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2133242568490238307",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T16:47:16Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133242568490238307"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "m1JLcT7x7vpvKiCdrzrLqnlacOJEWtb/tLZg2XJkpStPeZECfO6W98cTV537j5KecNoalNrDrXHhIccpcVx4wO3F3BOKDP9z45OHvkPHfZvmZue4TottyQ7HN3c2X8iuvEzxysTW2oqU7/V//7Xd2X/TTRPgzc9P3sa+IAiilNQqadYGKWKopuqBe871C6V8wm7lgQvxSGpOxv3ysM3RHDmRZzazuTJ8ScrRTQ==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2133247446612677086",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-16T17:06:39Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133247446612677086"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "GQkwztyg4VqASR8LppKLLDN0IEUPhKTWAxbyEv/cokm8U9bzRFhSPhBUM9W8Yc12WzTXT31W7LbTOe65nnXaKca7hDpyiuFoIIqj4h3HMM8nTy5fK2fbbAq9fs4tvhaSiO4ORuCFDui3L9YfQWLb82Bc3DDFm7yURNuH1Upg6w00mGSQJFxjOsLYHAsCIpVR6Sbxo8kmHXraI4nTcVjYniqdNrL0L+bwNqOi",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2133551830139576587",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-17T13:16:10Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133551830139576587"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "Zwi6cVfvK3AroV0+2FuQ1hkv8V6tiduM27G5XW66e3fuE3+IdhwUNOhzeRSB1BcFC7rVZ0JBS9FalPMZkjMsAr9yaukGFMI7XQuxRqQJXKmLjg==",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2133552654400065629",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-17T13:19:26Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133552654400065629"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "zNilsVk4s5ijQeiSlHYxwVL0TDyoHHkUXBdeTVhLEHbTQLG0GVJ0aZsidztomLbO2LO1fqNtvoLccX4AhqG7Le93s9gIyXD1Mz1bQVMIG3g/5iWXxuRddbMfbp5LoQrMDe4K7x1XN8kx",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    },
+    {
+      "entry": true,
+      "first_held_at": "2026-12-17T14:06:07.368774+00:00",
+      "id": "x:2133553970094522479",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-17T13:24:40Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133553970094522479"
+      },
+      "last_try_at": "2026-12-17T14:06:07.368774+00:00",
+      "public": false,
+      "sealed": "6yNCTYwg+40Dtyy0ozoqKeLVYdz5uKL3em5M11jc12TgNeXO/C+YcNp3uIYvfe/Ord3dT5g43jWVy1dQzxWWB6gczht0pd+VwH2pCEgnJSSX8v5+12zaCkpaMPft9b5R2XmtQzY3eZXzaU8JxyQnMQa/5M4Ezt2hgnrOpnq+Z1Fof4p4d7R4lAzThu2xVRCaRXlaWziUuFVddooPJXB6Y+S0n8uo5+v6A2HSVdYbNXhPLX0=",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "no model answered"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
