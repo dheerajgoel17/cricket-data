@@ -183,5 +183,15 @@
   "edge": 0.0913,
   "start_utc": "2026-12-18T14:30:00Z",
   "alerted_at": "2026-12-17T22:34:41.125885+00:00"
+ },
+ "female|Australia|Sri Lanka Women|2026-12-18|batter_runs||Beth Mooney under 31.5|31.5|under": {
+  "edge": 0.0679,
+  "start_utc": "2026-12-18T04:30:00Z",
+  "alerted_at": "2026-12-17T23:34:40.827750+00:00"
+ },
+ "male|Dubai Capitals|Gulf Giants|2026-12-18|batter_fours||Philip Salt under 2.5|2.5|under": {
+  "edge": 0.0563,
+  "start_utc": "2026-12-18T14:30:00Z",
+  "alerted_at": "2026-12-17T23:34:40.827750+00:00"
  }
 }
