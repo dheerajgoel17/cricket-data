@@ -20,7 +20,8 @@ export default async function handler(req, res) {
   const handle = String(req.query?.h || "").replace(/^@/, "");
   if (!HANDLE.test(handle)) return fail(res, 400, "h must be an X handle");
   try {
-    const r = await fetch(`${base}/${handle}/feed.xml`, { headers: { "User-Agent": UA, Accept: "application/rss+xml,text/xml" }, signal: AbortSignal.timeout(15000) });
+    // with_replies=1: the mirror's default profile-timeline query fails upstream (404/500); its replies query still returns the timeline.
+    const r = await fetch(`${base}/${handle}/feed.xml?with_replies=1`, { headers: { "User-Agent": UA, Accept: "application/rss+xml,text/xml" }, signal: AbortSignal.timeout(15000) });
     if (!r.ok) return fail(res, 502, `upstream ${r.status}`);
     const xml = await r.text();
     if (xml.length > 2_000_000) return fail(res, 502, "upstream too large");

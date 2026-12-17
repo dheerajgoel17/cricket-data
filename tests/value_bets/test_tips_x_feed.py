@@ -68,7 +68,7 @@ def test_the_timeline_reads_the_feed_first_and_falls_back_to_the_embed(monkeypat
     diag: dict = {}
     posts = tips_x.fetch_handle_timeline("@h", after_id=2127680558406967475, diagnostics=diag)
     assert [p["id"] for p in posts] == ["2127729734847283292"]
-    assert seen == ["https://mirror.invalid/h/feed.xml"] and diag == {"status": "ok", "via": "feed"}
+    assert seen == ["https://mirror.invalid/h/feed.xml?with_replies=1"] and diag == {"status": "ok", "via": "feed"}
 
     def down(req, timeout=0):
         raise tips_x.urllib.error.HTTPError(req.full_url, 429, "busy", {}, None)

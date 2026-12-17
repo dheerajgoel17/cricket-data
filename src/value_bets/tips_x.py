@@ -18,6 +18,8 @@ UA = "Mozilla/5.0 (compatible; cricket-props-hub-tips-poll/0.1)"
 # Snowflake epoch (ms) used when created_at is missing.
 _SNOWFLAKE_EPOCH_MS = 1288834974657
 FEED_TRIES = 3
+# The mirror's default profile-timeline query fails upstream (404/500); its replies query still returns the timeline.
+FEED_QUERY = "?with_replies=1"
 
 
 def read_failed(diagnostics: dict[str, str]) -> bool:
@@ -200,7 +202,7 @@ def fetch_handle_timeline(
     if mirror := feed_base():  # the full timeline as RSS first: it is not throttled like the embed surface; the embed below is the fallback
         for attempt in range(FEED_TRIES):  # the mirror answers "not found" or an empty page now and then and works a moment later
             try:
-                req = urllib.request.Request(f"{mirror}/{user}/feed.xml", headers={"User-Agent": UA, "Accept": "application/rss+xml,text/xml"})
+                req = urllib.request.Request(f"{mirror}/{user}/feed.xml{FEED_QUERY}", headers={"User-Agent": UA, "Accept": "application/rss+xml,text/xml"})
                 with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
                     body = r.read().decode("utf-8", "replace")
                 posts = _read_feed(body, user, after_id, since)

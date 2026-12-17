@@ -27,7 +27,7 @@ test("x-feed only fetches a real X handle and returns the feed text", async () =
     for (const bad of ["", "a/b", "../x", "way_too_long_handle_name", "a b"]) assert.equal((await call({ query: { h: bad }, headers })).status, 400, bad);
     const ok = await call({ query: { h: "@CricketRahul7" }, headers });
     assert.deepEqual([ok.status, ok.body], [200, { handle: "CricketRahul7", xml: "<rss>ok</rss>" }]);
-    assert.deepEqual(seen, ["https://mirror.invalid/CricketRahul7/feed.xml"]);
+    assert.deepEqual(seen, ["https://mirror.invalid/CricketRahul7/feed.xml?with_replies=1"]);
     global.fetch = async () => ({ ok: false, status: 404 });
     assert.equal((await call({ query: { h: "abc" }, headers })).status, 502);
     global.fetch = async () => { throw new Error("down"); };
