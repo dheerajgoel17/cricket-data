@@ -1,4 +1,66 @@
 {
- "generated_at_ist": "2026-12-17 06:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-17 07:00 IST",
+ "alerts": [
+  {
+   "event_key": "female|Bangladesh|New Zealand Women|2026-12-17",
+   "match": "New Zealand W vs Bangladesh W",
+   "start_utc": "2026-12-17T22:00:00Z",
+   "start_ist": "2026-12-18 03:30 IST",
+   "format": "ODI",
+   "gender": "female",
+   "market_type": "batter_milestone",
+   "market": "1st innings - Sultana Joty, Nigar to score 50",
+   "team_scope": "",
+   "selection": "Nigar Sultana Joty 50+ yes",
+   "player_matched_as": "Nigar Sultana",
+   "player_id": "3827f6a2",
+   "player_team": "Bangladesh",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "over",
+   "best_odds": 4.85,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 4.85,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0536,
+   "implied_prob": 0.2062,
+   "fair_odds": 4.562,
+   "fair_prob": 0.2192,
+   "model_prob": 0.2109,
+   "market_prob": 0.2261,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0632,
+   "edge_pct": 6.32,
+   "kelly_quarter_stake_pct": 0.41,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 21% vs market 23% for 50+ runs; form 30.2 runs/inn recency-weighted ODI (n_eff 18.4; last 5: 3, 74, 29, 40, 58), bats in 95% of games played; at Basin Reserve, Wellington: 3 inns avg 34.0",
+   "notes": "3 market source(s) for fair price; model 0.211 vs market 0.226; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 18.4,
+    "expected": 32.42,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.953,
+    "venue_matched": "basin reserve",
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 7,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 63,
+    "cloud_pct": 50,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "cf97df3bf2786733",
+   "alert_key": "female|Bangladesh|New Zealand Women|2026-12-17|batter_milestone||Nigar Sultana Joty 50+ yes|49.5|over",
+   "alerted_at_ist": "2026-12-17 07:04 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
