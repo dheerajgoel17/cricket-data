@@ -8,6 +8,12 @@ from value_bets.tips_parse import (
 from value_bets.tips_settle import tip_pnl_u
 
 
+def test_a_team_over_runs_line_is_a_team_total_not_an_empty_prop():
+    pick = parse_tip_text("Eng over 438 Runs | 2.00")
+    assert pick and pick["intent"] == "tip"
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"]) == ("fancy", "team_total_runs", "Eng", "over", 438.0)
+
+
 def test_prop_and_ids():
     p = parse_tip_text("Virat Kohli Over 24.5 runs @ 1.85")
     assert p["kind"] == "prop"

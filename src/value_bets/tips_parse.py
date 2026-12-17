@@ -752,7 +752,10 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
             to_score = re.search(r"\s+to\s+score$", name, re.I)
             # Under 100 with no side word is a batter's runs ("Warner under 58", "David Warner Under 57.5"): no side's full innings is that low.
             team_line = line >= 100 or _names_side(name)
-            if not has_stat and line >= 50 and team_line and not (to_score and line < 100 and not _KNOWN_SIDE.search(name[:to_score.start()])):
+            runs_word = (prop.group(4) or "").lower() in ("run", "runs")
+            # "Eng over 438 Runs" is a side's total too: a side word before "over N Runs" is a team, not a player.
+            team_words = (not has_stat or (runs_word and _names_side(name)))
+            if team_words and line >= 50 and team_line and not (to_score and line < 100 and not _KNOWN_SIDE.search(name[:to_score.start()])):
                 name = re.sub(r"\s+to\s+score$", "", name, flags=re.I)  # "South Africa To Score Over 299.5": the side is South Africa
                 pick = {"kind": "fancy", "side": side, "line": line, "team": name, "market": "team_total_runs", "inn": 0, **stake_bits, **match_bits}
             else:
