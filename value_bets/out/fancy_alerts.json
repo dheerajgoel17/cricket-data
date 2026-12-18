@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-18T16:37:18Z",
+ "generated_at_utc": "2026-12-18T17:35:27Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -578,6 +578,29 @@
    "window": 20,
    "chance": 0.4756,
    "edge": 0.1604,
+   "edge_pct": 16,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-20-perth-scorchers-v-hobart-hurricanes|match_fours||0|under",
+   "fixture_id": "2026-12-20-perth-scorchers-v-hobart-hurricanes",
+   "match": "Perth Scorchers vs Hobart Hurricanes",
+   "format": "T20",
+   "series": "BBL 2026-27",
+   "start_utc": "2026-12-20T08:15:00Z",
+   "start_ist": "2026-12-20 13:45 IST",
+   "key": "match_fours",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 26.5,
+   "best_odds": 2,
+   "best_source": "ReddyBook Fancy",
+   "hits": 23,
+   "played": 38,
+   "window": 20,
+   "chance": 0.5798,
+   "edge": 0.1596,
    "edge_pct": 16,
    "bat_first": false
   }
