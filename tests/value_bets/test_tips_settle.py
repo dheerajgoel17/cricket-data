@@ -46,6 +46,14 @@ def test_fancy_uses_real_totals_and_void_rules():
     assert settle_one(batting_first, [], [MATCH], scorecard=lambda _: score)["status"] == "void"
 
 
+def test_reread_keeps_team_dismissals_out_of_the_player_prop_bucket():
+    tip = {"id": "tg:Rockingbets0105:2832", "source": "telegram", "tipster_key": "rocking_bets", "status": "open", "kind": "fancy",
+           "market": "team_dismissals", "team": "Adelaide Strikers", "side": "over", "line": 5.5, "units": 1.0, "inn": 0,
+           "text": "Adelaide strickers dismissals over 5.5 \n\nBbl bet 2026 \n\nAdelaide vs thunder match \n\nAvailable on stakeline.games sportsbook\n\nLive bet"}
+    got = tips_settle.reread(tip)
+    assert got is not None and got["market"] == "team_dismissals" and got["stat"] == "" and got["units"] == 1.0
+
+
 def test_team_dismissals_grades_wickets_lost_by_that_side():
     tip = {**TIP, "team": "North Stars", "market": "team_dismissals", "line": 5.5, "text": "North Stars dismissals over 5.5"}
     score = card(innings("North Stars", 150, wkts=3), innings("South", 151))
