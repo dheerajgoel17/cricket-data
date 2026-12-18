@@ -523,6 +523,18 @@ def test_ppp_is_player_performance_points_even_when_the_model_says_runs():
     assert "PPP" in tips_read.PROMPT and "whole-match" in tips_read.PROMPT
 
 
+def test_a_model_play_accepts_plural_unders_and_the_split_unit():
+    text = "AUS women 340.5 UNDERS @ 1.87 Take it in sportsbook. Can't see them getting near this total #AUSWvsSLW"
+    play = {"market": "team_total_runs", "subject": "AUS women", "stat": "runs", "side_word": "unders", "line_text": "340.5",
+            "price_text": "1.87", "action": "back", "number": "", "quote": "AUS women 340.5 UNDERS @ 1.87"}
+    pick = tips_read.play_pick(play, text)
+    assert pick and (pick["market"], pick["team"], pick["side"], pick["line"], pick["units"]) == ("team_total_runs", "AUS women", "under", 340.5, 1.0)
+    text2 = "AUS W Total Fours\n\n36 Yes\n\nAUS W 50 Over Runs\n\n336 Not\n\n5 Units evenly for both"
+    play2 = {"market": "team_total_runs", "subject": "AUS W", "stat": "runs", "side_word": "not", "line_text": "336",
+             "price_text": "", "action": "back", "number": "", "quote": "AUS W 50 Over Runs\n\n336 Not"}
+    assert tips_read.play_pick(play2, text2)["units"] == 2.5
+
+
 def test_ai_cannot_rename_a_fully_named_team_when_its_fixture_is_missing(monkeypatch):
     monkeypatch.setattr(tips_read, "enabled", lambda: True)
     answer = {"intent": "entry", "side": "New Zealand"}

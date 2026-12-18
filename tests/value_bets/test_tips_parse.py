@@ -14,6 +14,16 @@ def test_a_team_over_runs_line_is_a_team_total_not_an_empty_prop():
     assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"]) == ("fancy", "team_total_runs", "Eng", "over", 438.0)
 
 
+def test_plural_unders_is_a_team_total_line_and_split_units_are_half_each():
+    text = ("SL W v AUS W 2nd ODI\n\n#PreMatch\n\nAUS W Total Fours\n\n36 Yes ✅️\n\nAUS W 50 Over Runs\n\n336 Not 🔻\n\n"
+            "5 Units evenly for both. We are atleast winning one if not two\n\nBoth picks valid only if AUS W Bats First")
+    pick = parse_tip_text(text)
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"]) == ("fancy", "team_total_fours_bf", "AUS W", "over", 35.5)
+    assert pick["units"] == 2.5
+    aus = parse_tip_text("AUS women 340.5 UNDERS @ 1.87 Take it in sportsbook. Can't see them getting near this total #AUSWvsSLW")
+    assert (aus["kind"], aus["market"], aus["team"], aus["side"], aus["line"]) == ("fancy", "team_total_runs", "AUS women", "under", 340.5)
+
+
 def test_prop_and_ids():
     p = parse_tip_text("Virat Kohli Over 24.5 runs @ 1.85")
     assert p["kind"] == "prop"
