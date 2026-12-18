@@ -185,7 +185,7 @@ def patch_tip(base: str, key: str, tip_id: str, payload: dict[str, Any], *, cash
 _TEAM_PICK = re.compile(
     r"(?P<team>[a-z][a-z .&'-]{0,45}?(?:\s+u\d{2})?)"
     r"(?:\s+(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?)?"
-    r"(?:\s+(?:total\s+)?(?P<stat>runs|fours|sixes))?\s+"
+    r"(?:\s+(?:total\s+)?(?P<stat>runs|fours|sixes|dismissals|wickets))?\s+"
     r"(?P<side>over|under|o|u)\s+(?P<line>\d+(?:\.\d+)?)"
     r"(?:\s+(?P<after>runs|fours|sixes))?"
     r"(?:\s+(?:backed|laid))?(?:\s+with\s+\d+(?:\.\d+)?\s+(?:points|units?))?"
@@ -193,7 +193,7 @@ _TEAM_PICK = re.compile(
     re.I,
 )
 _WOMEN = re.compile(r"\b(?:women'?s?|girls)\b|\(w\)|\sw$", re.I)
-_FANCY = {"team_total_runs": "runs", "team_total_fours": "fours", "team_total_sixes": "sixes"}
+_FANCY = {"team_total_runs": "runs", "team_total_fours": "fours", "team_total_sixes": "sixes", "team_dismissals": "dismissals", "team_total_wickets": "dismissals"}
 
 
 _NATIONAL = {
@@ -669,7 +669,7 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
             return None, False
     elif not qualifies(m):
         return None, True
-    field = {"runs": "runs", "fours": "f4", "sixes": "f6"}[stat]
+    field = {"runs": "runs", "fours": "f4", "sixes": "f6", "dismissals": "wkts"}[stat]
     return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
 
 
@@ -1260,8 +1260,9 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             if overs and value is None and match.get("result") == "no result" and any(
                     i["team"] == side and i["balls"] < overs * score["bpo"] and i["wkts"] < 10 for i in score["innings"]):
                 voided = True  # play stopped for good before the session's overs were bowled
+            stat_key = "wickets" if stat == "dismissals" else stat
             resolved = {"kind": "fancy", "team": side, "inn": inn, "player_id": None, "player_name": "", "stat": "",
-                        "market": tip["market"] if stat.startswith("fow") else (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if bat_first else "")}
+                        "market": tip["market"] if stat.startswith("fow") else (f"overs_{overs}" if overs else f"team_total_{stat_key}") + ("_bf" if bat_first else "")}
     elif not hits and tip.get("kind") == "prop":
         candidates = _matches(tip, matches, index, "", player, pid)
         if len(candidates) == 1:
