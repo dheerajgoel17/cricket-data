@@ -515,6 +515,14 @@ def test_a_performance_line_is_points_even_when_the_model_says_runs():
     assert pick["stat"] == "points" and pick["line"] == 29.5
     assert tips_read.play_pick(play, "Holder runs 30 yes")["stat"] == "runs"  # a plain runs line stays runs
 
+def test_ppp_is_player_performance_points_even_when_the_model_says_runs():
+    text = "M Kapp over 100.5 PPP"
+    play = {"market": "player_stat", "subject": "M Kapp", "stat": "runs", "side_word": "over", "line_text": "100.5", "quote": text}
+    pick = tips_read.play_pick(play, text)
+    assert pick["stat"] == "points" and pick["line"] == 100.5
+    assert "PPP" in tips_read.PROMPT and "whole-match" in tips_read.PROMPT
+
+
 def test_ai_cannot_rename_a_fully_named_team_when_its_fixture_is_missing(monkeypatch):
     monkeypatch.setattr(tips_read, "enabled", lambda: True)
     answer = {"intent": "entry", "side": "New Zealand"}
