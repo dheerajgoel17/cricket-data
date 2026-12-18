@@ -29,7 +29,7 @@ from concurrent.futures import ProcessPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import identity, profiles, testend
+from . import identity, profiles, registers, testend
 from .crex_assets import display_name as ca_display_name
 from .crex_assets import league_key
 from .crex_doc import balls_doc
@@ -1067,6 +1067,8 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
              "hosts": A["hosts"], "umpires": ucols,
              "kinds": KINDS, "formats": FORMAT_NAMES, "reviews": list(REVIEW_DECISIONS),
              "nshard": NSHARD, "pp": 1, "tg": 1, "um": 1, "ph": 1, "mw": 1, "ev": sorted(A.get("evshards", {}))}
+    if A.get("venueAliases"):
+        index["venueAliases"] = A["venueAliases"]
     (out / "index.json").write_text(dump(index), encoding="utf-8")
     for e, d in sorted(A.get("evshards", {}).items()):
         (out / "ev" / f"{e}.json").write_text(dump({k: dict(v) for k, v in d.items()}), encoding="utf-8")
@@ -1682,7 +1684,46 @@ def build(zpath: Path, data_dir: Path, out: Path, vb_dir: Path | None = None, wo
     pdoc = profiles.build_json(profiles.load(data_dir), ident["s"])  # role / batting hand / bowling style per player, from data/profiles (fetched by cricket_site.profiles)
     apply_matchups(canonical, pdoc)  # batter vs pace/spin + bowler vs LHB/RHB from profile style/hand
     prov, pstat = load_provisional(data_dir, canonical, cx["names"])
-    A = assemble(canonical, prov, _load_geo(geo_path), load_days(data_dir))
+    geo = _load_geo(geo_path)
+    venue_aliases: dict[str, list[str]] = {}
+    if people_path:
+        # Optional base registers sit beside people.csv in the site cache. Group grounds by
+        # register id before assembly so their matches share one venue row and one page.
+        vcanon, venue_aliases = registers.canonical_venues(
+            [m["venue"] for m in canonical + prov], people_path.parent / "venues.csv", people_path.parent / "venue_names.csv")
+        if vcanon:
+            for m in canonical + prov:
+                m["venue"] = vcanon.get(m["venue"], m["venue"])
+            for old, new in vcanon.items():
+                old_key, new_key = _norm_venue(old), _norm_venue(new)
+                if old_key in geo and new_key not in geo:
+                    geo[new_key] = geo[old_key]
+    A = assemble(canonical, prov, geo, load_days(data_dir))
+    if venue_aliases:
+        vix = {v: i for i, v in enumerate(A["venues"])}
+        A["venueAliases"] = {v: sorted(names) for v, names in venue_aliases.items() if v in vix}
+    if people_path:
+        # Extra spellings from the people register are search aliases, never identity links.
+        # An alias that already means another player is left out (the register has many
+        # initials-and-surname variants such as "A Patel").
+        reg_aliases = registers.people_aliases(people_path, people_path.parent / "names.csv")
+        owner: dict[str, set[str]] = defaultdict(set)
+        for pid, nm in names.items():
+            owner[fold_name(nm)].add(pid)
+        for pid, entry in scraped.items():
+            owner[fold_name(entry["name"])].add(pid)
+        for pid, vals in A["aliases"].items():
+            for nm in vals:
+                owner[fold_name(nm)].add(pid)
+        for pid, vals in reg_aliases.items():
+            if pid not in A["pix"]:
+                continue
+            for nm in vals:
+                key = fold_name(nm)
+                if key and owner.get(key, set()) - {pid}:
+                    continue
+                A["aliases"][pid].add(nm)
+                owner[key].add(pid)
     names = {**{p: v["name"] for p, v in scraped.items()}, **names}  # a player only scraped matches know (Base has not named him) shows the scorecard's name, never his eight-hex id
     newest = max((m["date"] for m in canonical), default="")
     newest_prov = max((m["date"] for m in prov), default="")
@@ -1733,7 +1774,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="site/public/data")
     ap.add_argument("--value-bets", default="value_bets/out")
     ap.add_argument("--geo", default="value_bets/mappings/venue_geo.csv", help="venue -> country (optional)")
-    ap.add_argument("--people", default="", help="Base register people.csv (optional: enables player photos)")
+    ap.add_argument("--people", default="", help="Base register people.csv (also reads the name/venue files beside it; optional)")
     ap.add_argument("--photos", action="store_true", help="look up player photos on Wikidata (needs --people)")
     ap.add_argument("--site-url", default="", help="public base URL: enables sitemap.xml and robots.txt")
     ap.add_argument("--crex-cache", default="", help="directory caching the Source A/Wikidata matching for the day")
