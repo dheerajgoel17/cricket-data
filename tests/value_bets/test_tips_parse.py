@@ -19,7 +19,7 @@ def test_plural_unders_is_a_team_total_line_and_split_units_are_half_each():
             "5 Units evenly for both. We are atleast winning one if not two\n\nBoth picks valid only if AUS W Bats First")
     pick = parse_tip_text(text)
     assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"]) == ("fancy", "team_total_fours_bf", "AUS W", "over", 35.5)
-    assert pick["units"] == 2.5
+    assert pick["units"] == 2.5 and pick["odds"] == 2.0  # the "5 Units" after the blank "Available at" is not odds
     aus = parse_tip_text("AUS women 340.5 UNDERS @ 1.87 Take it in sportsbook. Can't see them getting near this total #AUSWvsSLW")
     assert (aus["kind"], aus["market"], aus["team"], aus["side"], aus["line"]) == ("fancy", "team_total_runs", "AUS women", "under", 340.5)
 

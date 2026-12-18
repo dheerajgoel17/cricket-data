@@ -351,11 +351,13 @@ def _extract_odds(raw: str) -> float | None:
         return words
     if re.search(r"(?:@\s*|\bat\s+|\bodds\s*:?\s*)evens?\b", raw, re.I):
         return 2.0
-    m = re.search(r"(?:@\s*|\bat\s+|\bodds\s*:?\s*)(\d+(?:\.\d+)?)(?!\w|[./]\d)", raw, re.I)
-    if not m:
-        return None
-    o = float(m.group(1))
-    return o if math.isfinite(o) and o >= 1.01 else None
+    for m in re.finditer(r"(?:@\s*|\bat\s+|\bodds\s*:?\s*)(\d+(?:\.\d+)?)(?!\w|[./]\d)", raw, re.I):
+        if re.match(r"\s*(?:units?|u|points?|stakes?)\b", raw[m.end():], re.I):
+            continue  # "Available at <blank>\n5 Units evenly for both": the 5 is a stake, not odds
+        o = float(m.group(1))
+        if math.isfinite(o) and o >= 1.01:
+            return o
+    return None
 
 
 def _extract_action(raw: str) -> str:
