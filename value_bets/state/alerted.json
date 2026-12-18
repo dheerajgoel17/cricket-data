@@ -108,5 +108,10 @@
   "edge": 0.0503,
   "start_utc": "2026-12-19T12:00:00Z",
   "alerted_at": "2026-12-18T05:40:36.331486+00:00"
+ },
+ "female|Australia Women|Sri Lanka Women|2026-12-20|batter_milestone||Georgia Voll 50+ no|49.5|under": {
+  "edge": 0.0583,
+  "start_utc": "2026-12-20T04:30:00Z",
+  "alerted_at": "2026-12-18T12:38:59.237906+00:00"
  }
 }

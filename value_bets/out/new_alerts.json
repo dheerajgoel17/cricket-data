@@ -1,4 +1,60 @@
 {
- "generated_at_ist": "2026-12-18 17:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-18 18:05 IST",
+ "alerts": [
+  {
+   "event_key": "female|Australia Women|Sri Lanka Women|2026-12-20",
+   "match": "Sri Lanka (Women) vs Australia (Women)",
+   "start_utc": "2026-12-20T04:30:00Z",
+   "start_ist": "2026-12-20 10:00 IST",
+   "format": "ODI",
+   "gender": "female",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Georgia Voll",
+   "team_scope": "",
+   "selection": "Georgia Voll 50+ no",
+   "player_matched_as": "Georgia Voll",
+   "player_id": "5c30d455",
+   "player_team": "Australia Women",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.54,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.54,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0695,
+   "implied_prob": 0.6494,
+   "fair_odds": 1.455,
+   "fair_prob": 0.6872,
+   "model_prob": 0.7343,
+   "market_prob": 0.6487,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0583,
+   "edge_pct": 5.83,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 73% vs market 65% for 50+ runs; form 42.9 runs/inn recency-weighted ODI (n_eff 13.3; last 5: 73, 29, 11, 131, 19), bats in 96% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka Women: 1 inns avg 73.0",
+   "notes": "3 market source(s) for fair price; model 0.734 vs market 0.649; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 13.3,
+    "expected": 39.08,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.961,
+    "venue_matched": null,
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": null,
+   "weather": null,
+   "alert_id": "acfd4ca437f3cca4",
+   "alert_key": "female|Australia Women|Sri Lanka Women|2026-12-20|batter_milestone||Georgia Voll 50+ no|49.5|under",
+   "alerted_at_ist": "2026-12-18 18:08 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
