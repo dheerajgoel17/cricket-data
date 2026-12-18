@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2026-12-18T08:30:39Z",
- "generated_at_ist": "2026-12-18 14:00 IST",
- "runtime_secs": 193.1,
+ "generated_at_utc": "2026-12-18T09:30:47Z",
+ "generated_at_ist": "2026-12-18 15:00 IST",
+ "runtime_secs": 144.1,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-18",
-  "commit": "4bd106319a"
+  "commit": "e8a0569af4"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 10,
-   "secs": 0.8,
-   "listed": 12,
+   "rows": 14,
+   "secs": 0.6,
+   "listed": 14,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-18T08:30:39Z"
+   "last_ok_utc": "2026-12-18T09:30:47Z"
   },
   "smarkets": {
    "status": "ok",
-   "rows": 379,
-   "secs": 2.0,
-   "listed": 34,
-   "last_ok_utc": "2026-12-18T08:30:39Z"
+   "rows": 326,
+   "secs": 1.4,
+   "listed": 29,
+   "last_ok_utc": "2026-12-18T09:30:47Z"
   },
   "feedl": {
    "status": "ok",
-   "rows": 467,
-   "secs": 9.0,
+   "rows": 469,
+   "secs": 7.9,
    "listed": 85,
-   "events": 15,
+   "events": 14,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-18T08:30:39Z"
-  },
-  "feedg": {
-   "status": "ok",
-   "rows": 24,
-   "secs": 15.2,
-   "listed": 57,
-   "events": 3,
-   "books": [
-    "ReddyBook Fancy"
-   ],
-   "last_ok_utc": "2026-12-18T08:30:39Z"
+   "last_ok_utc": "2026-12-18T09:30:47Z"
   },
   "feedk": {
    "status": "ok",
    "rows": 244,
-   "secs": 16.6,
+   "secs": 16.1,
    "listed": 9,
    "events": 6,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-18T08:30:39Z"
+   "last_ok_utc": "2026-12-18T09:30:47Z"
+  },
+  "feedg": {
+   "status": "ok",
+   "rows": 24,
+   "secs": 16.2,
+   "listed": 67,
+   "events": 3,
+   "books": [
+    "ReddyBook Fancy"
+   ],
+   "last_ok_utc": "2026-12-18T09:30:47Z"
+  },
+  "feedf": {
+   "status": "ok",
+   "rows": 408,
+   "secs": 36.5,
+   "listed": 15,
+   "events": 6,
+   "books": [
+    "FairWin247 Fancy",
+    "FairWin247 Premium"
+   ],
+   "last_ok_utc": "2026-12-18T09:30:47Z"
   },
   "feede": {
    "status": "ok",
    "rows": 702,
-   "secs": 37.1,
+   "secs": 37.4,
    "listed": 14,
    "events": 14,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-18T08:30:39Z"
-  },
-  "feedf": {
-   "status": "ok",
-   "rows": 408,
-   "secs": 42.9,
-   "listed": 15,
-   "events": 7,
-   "books": [
-    "FairWin247 Fancy",
-    "FairWin247 Premium"
-   ],
-   "last_ok_utc": "2026-12-18T08:30:39Z"
+   "last_ok_utc": "2026-12-18T09:30:47Z"
   },
   "feedj": {
    "status": "ok",
    "rows": 653,
-   "secs": 48.2,
+   "secs": 52.6,
    "listed": 14,
    "events": 8,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2026-12-18T08:30:39Z"
+   "last_ok_utc": "2026-12-18T09:30:47Z"
   },
   "feedh": {
    "status": "ok",
    "rows": 1148,
-   "secs": 53.8,
-   "listed": 33,
-   "events": 35,
+   "secs": 52.9,
+   "listed": 32,
+   "events": 34,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2026-12-18T08:30:39Z"
+   "last_ok_utc": "2026-12-18T09:30:47Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 1709,
-   "secs": 111.6,
-   "listed": 56,
-   "events": 25,
+   "rows": 1658,
+   "secs": 98.9,
+   "listed": 57,
+   "events": 24,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-18T08:30:39Z"
+   "last_ok_utc": "2026-12-18T09:30:47Z"
   }
  },
- "snapshot": "odds_20261218T083039Z.jsonl.gz",
+ "snapshot": "odds_20261218T093047Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -197,19 +197,19 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 21,
-  "rows_in_window": 5609,
-  "selections_with_model": 1990,
-  "selections_with_market_fair": 2520,
-  "markets_in_window": 360,
+  "events_in_window": 22,
+  "rows_in_window": 5572,
+  "selections_with_model": 1974,
+  "selections_with_market_fair": 2500,
+  "markets_in_window": 361,
   "value_bets": 11,
   "dropped_by_filter": {
-   "odds_range": 120,
-   "model_market_gap": 1311,
+   "model_market_gap": 1282,
+   "odds_range": 116,
    "model_disagrees": 6,
    "small_sample": 3,
-   "rarely_selected": 2,
    "policy_max_odds": 2,
+   "rarely_selected": 1,
    "suspect_edge": 1,
    "loose_name_match": 3,
    "market_disabled": 1,
@@ -223,41 +223,41 @@
     "n_prices": 592,
     "mean_model_p": 0.078,
     "mean_market_p": 0.062,
-    "mean_logit_diff_model_minus_market": 0.614,
-    "mean_abs_logit_diff": 0.851,
+    "mean_logit_diff_model_minus_market": 0.607,
+    "mean_abs_logit_diff": 0.844,
     "corr": 0.814
    },
    "batter_milestone": {
-    "n_prices": 1158,
-    "mean_model_p": 0.483,
-    "mean_market_p": 0.488,
-    "mean_logit_diff_model_minus_market": -0.035,
-    "mean_abs_logit_diff": 0.832,
+    "n_prices": 1138,
+    "mean_model_p": 0.482,
+    "mean_market_p": 0.487,
+    "mean_logit_diff_model_minus_market": -0.034,
+    "mean_abs_logit_diff": 0.841,
     "corr": 0.981
-   },
-   "top_batter_match": {
-    "n_prices": 605,
-    "mean_model_p": 0.025,
-    "mean_market_p": 0.03,
-    "mean_logit_diff_model_minus_market": -0.084,
-    "mean_abs_logit_diff": 0.763,
-    "corr": 0.718
-   },
-   "top_bowler_match": {
-    "n_prices": 418,
-    "mean_model_p": 0.041,
-    "mean_market_p": 0.042,
-    "mean_logit_diff_model_minus_market": -0.365,
-    "mean_abs_logit_diff": 1.695,
-    "corr": 0.134
    },
    "top_bowler_team": {
     "n_prices": 385,
     "mean_model_p": 0.104,
     "mean_market_p": 0.103,
     "mean_logit_diff_model_minus_market": -0.053,
-    "mean_abs_logit_diff": 0.377,
-    "corr": 0.599
+    "mean_abs_logit_diff": 0.374,
+    "corr": 0.6
+   },
+   "top_bowler_match": {
+    "n_prices": 422,
+    "mean_model_p": 0.041,
+    "mean_market_p": 0.041,
+    "mean_logit_diff_model_minus_market": -0.386,
+    "mean_abs_logit_diff": 1.712,
+    "corr": 0.138
+   },
+   "top_batter_match": {
+    "n_prices": 593,
+    "mean_model_p": 0.025,
+    "mean_market_p": 0.031,
+    "mean_logit_diff_model_minus_market": -0.086,
+    "mean_abs_logit_diff": 0.747,
+    "corr": 0.719
    },
    "batter_runs": {
     "n_prices": 1000,
@@ -272,8 +272,8 @@
     "mean_model_p": 0.497,
     "mean_market_p": 0.498,
     "mean_logit_diff_model_minus_market": -0.004,
-    "mean_abs_logit_diff": 0.362,
-    "corr": 0.613
+    "mean_abs_logit_diff": 0.36,
+    "corr": 0.615
    },
    "batter_fours": {
     "n_prices": 141,
@@ -284,29 +284,16 @@
     "corr": 0.562
    },
    "bowler_wickets": {
-    "n_prices": 68,
+    "n_prices": 70,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.309,
-    "corr": 0.867
+    "mean_abs_logit_diff": 0.303,
+    "corr": 0.871
    }
   }
  },
  "events_in_window": [
-  {
-   "event": "female|Bangladesh U19-Women|India U19-Women|2026-12-18",
-   "start_ist": "2026-12-18 14:30 IST",
-   "format": "T20",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Bangladesh U19-Women",
-    "India U19-Women"
-   ],
-   "sources": [
-    "smarkets"
-   ]
-  },
   {
    "event": "male|Trent Rockets|mighty thunder|2026-12-18",
    "start_ist": "2026-12-18 15:30 IST",
@@ -385,8 +372,7 @@
    ],
    "sources": [
     "feedf_f",
-    "feedf_p",
-    "feedi_d"
+    "feedf_p"
    ]
   },
   {
@@ -626,6 +612,32 @@
     "feedl",
     "moviodds_bet365",
     "smarkets"
+   ]
+  },
+  {
+   "event": "female|Pakistan Women|West Indies Women|2026-12-20",
+   "start_ist": "2026-12-20 23:30 IST",
+   "format": "ODI",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Pakistan Women",
+    "West Indies Women"
+   ],
+   "sources": [
+    "moviodds_bet365"
+   ]
+  },
+  {
+   "event": "female|Bangladesh Women|New Zealand Women|2026-12-20",
+   "start_ist": "2026-12-21 03:30 IST",
+   "format": "ODI",
+   "format_source": "name",
+   "teams_matched": [
+    "Bangladesh Women",
+    "New Zealand Women"
+   ],
+   "sources": [
+    "moviodds_bet365"
    ]
   }
  ],
@@ -924,7 +936,7 @@
    "format": "ODI",
    "gender": "male",
    "market_type": "batter_milestone",
-   "market": "Virat Kohli To Score 50",
+   "market": "1st innings - Kohli, Virat to score 50",
    "team_scope": "",
    "selection": "Virat Kohli 50+ no",
    "player_matched_as": "Virat Kohli",
@@ -935,7 +947,7 @@
    "line": 49.5,
    "side": "under",
    "best_odds": 1.8,
-   "best_source": "feede_lb",
+   "best_source": "feedf_p",
    "effective_odds_after_commission": 1.8,
    "lay_odds": null,
    "back_liquidity": null,
@@ -1250,26 +1262,22 @@
    "selection": "Deepti Sharma",
    "odds": 11.0,
    "source": "feedi_d",
-   "fair_prob": 0.1249,
-   "model_prob": 0.1077,
+   "fair_prob": 0.126,
+   "model_prob": 0.1108,
    "market_prob": 0.1342,
-   "edge_pct": 37.44,
+   "edge_pct": 38.63,
    "fair_basis": "blend 0.35 model + 0.65 market",
    "market_fair_from": null
   }
  ],
  "unmatched_teams": [
   "Ajk Jaguars (male)",
-  "Baroda U23 (male)",
   "Dm Jamali Region (male)",
   "Fata Cheetahs (male)",
-  "Karnataka U23 (male)",
   "Lahore Eagles (male)",
   "Larkana Bulls (male)",
   "Mighty Thunder (male)",
-  "Scorpions (male)",
   "Sialkot Bisons (male)",
-  "Tamil Nadu U23 (male)",
   "Tasmania (W) (female)",
   "Tasmania (female)",
   "Tasmania Tigers (female)",
@@ -1277,14 +1285,12 @@
   "Tasmanian Tigers (Wom) (female)",
   "Tasmanian Tigers (Women) (female)",
   "Tasmanian Tigers Women (female)",
-  "Uttar Pradesh U23 (male)",
   "Victoria (W) (female)",
   "Victoria (Wom) (female)",
   "Victoria (Women) (female)",
   "Victoria (female)",
   "Victoria W (female)",
-  "Victoria Women (female)",
-  "Victorian Royals (male)"
+  "Victoria Women (female)"
  ],
  "unmatched_players_in_window": [
   "Abhishek Desai",
@@ -1407,14 +1413,14 @@
   "van Breda,Scott"
  ],
  "unmatched_players_detail": {
-  "Harry Hoekstra": [
+  "Aidan O Connor": [
    {
     "match": "Sydney Thunder vs Sydney Sixers",
     "competition": "big-bash-league",
     "start": "2026-12-19T08:15:00Z"
    }
   ],
-  "Aidan O Connor": [
+  "Harry Hoekstra": [
    {
     "match": "Sydney Thunder vs Sydney Sixers",
     "competition": "big-bash-league",
@@ -1435,6 +1441,58 @@
     "start": "2026-12-19T08:15:00Z"
    }
   ],
+  "Kamindu Mendis": [
+   {
+    "match": "India vs Sri Lanka",
+    "competition": "odi-series-india-vs-sri-lanka",
+    "start": "2026-12-19T08:30:00Z"
+   }
+  ],
+  "Kusal Mendis": [
+   {
+    "match": "India vs Sri Lanka",
+    "competition": "odi-series-india-vs-sri-lanka",
+    "start": "2026-12-19T08:30:00Z"
+   }
+  ],
+  "Sonal Dinusha": [
+   {
+    "match": "India vs Sri Lanka",
+    "competition": "odi-series-india-vs-sri-lanka",
+    "start": "2026-12-19T08:30:00Z"
+   }
+  ],
+  "Wanindu Hasaranga": [
+   {
+    "match": "India vs Sri Lanka",
+    "competition": "odi-series-india-vs-sri-lanka",
+    "start": "2026-12-19T08:30:00Z"
+   }
+  ],
+  "Annabel Sutherland": [
+   {
+    "match": "Tasmania (W) vs Victoria (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2026-12-18T23:30:00Z"
+   }
+  ],
+  "Georgia Prestwidge": [
+   {
+    "match": "Tasmania (W) vs Victoria (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2026-12-18T23:30:00Z"
+   },
+   {
+    "match": "Tasmanian Tigers (Wom) vs Victoria (Wom)",
+    "competition": "",
+    "start": "2026-12-18T23:30:00Z"
+   },
+   {
+    "match": "Tasmanian Tigers Women vs Victoria Women",
+    "competition": "National Cricket League, Women",
+    "start": "2026-12-18T23:30:00Z"
+   }
+  ],
   "Hasrat Gill": [
    {
     "match": "Tasmania (W) vs Victoria (W)",
@@ -1442,13 +1500,13 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania W vs Victoria W",
-    "competition": "Australia NCL Women",
+    "match": "Tasmania vs Victoria",
+    "competition": "Women's NCL",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
@@ -1544,13 +1602,13 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania W vs Victoria W",
-    "competition": "Australia NCL Women",
+    "match": "Tasmania vs Victoria",
+    "competition": "Women's NCL",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
@@ -1578,13 +1636,13 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania W vs Victoria W",
-    "competition": "Australia NCL Women",
+    "match": "Tasmania vs Victoria",
+    "competition": "Women's NCL",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
@@ -1595,13 +1653,13 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania W vs Victoria W",
-    "competition": "Australia NCL Women",
+    "match": "Tasmania vs Victoria",
+    "competition": "Women's NCL",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
@@ -1651,36 +1709,12 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
   "Zoe Samuel": [
-   {
-    "match": "Tasmania (W) vs Victoria (W)",
-    "competition": "national-cricket-league-women",
-    "start": "2026-12-18T23:30:00Z"
-   },
-   {
-    "match": "Tasmanian Tigers (Wom) vs Victoria (Wom)",
-    "competition": "",
-    "start": "2026-12-18T23:30:00Z"
-   },
-   {
-    "match": "Tasmanian Tigers Women vs Victoria Women",
-    "competition": "National Cricket League, Women",
-    "start": "2026-12-18T23:30:00Z"
-   }
-  ],
-  "Annabel Sutherland": [
-   {
-    "match": "Tasmania (W) vs Victoria (W)",
-    "competition": "national-cricket-league-women",
-    "start": "2026-12-18T23:30:00Z"
-   }
-  ],
-  "Georgia Prestwidge": [
    {
     "match": "Tasmania (W) vs Victoria (W)",
     "competition": "national-cricket-league-women",
@@ -1789,8 +1823,8 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
@@ -1835,13 +1869,13 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania W vs Victoria W",
-    "competition": "Australia NCL Women",
+    "match": "Tasmania vs Victoria",
+    "competition": "Women's NCL",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
@@ -1869,13 +1903,13 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania W vs Victoria W",
-    "competition": "Australia NCL Women",
+    "match": "Tasmania vs Victoria",
+    "competition": "Women's NCL",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
@@ -1920,13 +1954,13 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania W vs Victoria W",
-    "competition": "Australia NCL Women",
+    "match": "Tasmania vs Victoria",
+    "competition": "Women's NCL",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
@@ -1942,8 +1976,8 @@
     "start": "2026-12-18T23:30:00Z"
    },
    {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
@@ -2015,34 +2049,6 @@
     "start": "2026-12-18T23:30:00Z"
    }
   ],
-  "Kamindu Mendis": [
-   {
-    "match": "India vs Sri Lanka",
-    "competition": "odi-series-india-vs-sri-lanka",
-    "start": "2026-12-19T08:30:00Z"
-   }
-  ],
-  "Kusal Mendis": [
-   {
-    "match": "India vs Sri Lanka",
-    "competition": "odi-series-india-vs-sri-lanka",
-    "start": "2026-12-19T08:30:00Z"
-   }
-  ],
-  "Sonal Dinusha": [
-   {
-    "match": "India vs Sri Lanka",
-    "competition": "odi-series-india-vs-sri-lanka",
-    "start": "2026-12-19T08:30:00Z"
-   }
-  ],
-  "Wanindu Hasaranga": [
-   {
-    "match": "India vs Sri Lanka",
-    "competition": "odi-series-india-vs-sri-lanka",
-    "start": "2026-12-19T08:30:00Z"
-   }
-  ],
   "Waduwalage Duleepa Akash Senaratne": [
    {
     "match": "Italy vs Jersey",
@@ -2099,6 +2105,13 @@
     "start": "2026-12-19T03:15:00Z"
    }
   ],
+  "Anand Joseph": [
+   {
+    "match": "Tripura vs Kerala",
+    "competition": "",
+    "start": "2026-12-19T03:15:00Z"
+   }
+  ],
   "M U,Harikrishnan": [
    {
     "match": "Tripura vs Kerala",
@@ -2113,14 +2126,19 @@
     "start": "2026-12-19T03:15:00Z"
    }
   ],
-  "Anand Joseph": [
+  "Mukul Negi": [
    {
-    "match": "Tripura vs Kerala",
+    "match": "Himachal vs Chhattisgarh",
     "competition": "",
-    "start": "2026-12-19T03:15:00Z"
+    "start": "2026-12-19T03:30:00Z"
+   },
+   {
+    "match": "Himachal Pradesh vs Chhattisgarh",
+    "competition": "Vijay Hazare Trophy Elite, Group C",
+    "start": "2026-12-19T03:30:00Z"
    }
   ],
-  "Mukul Negi": [
+  "Vasudev Bareth": [
    {
     "match": "Himachal vs Chhattisgarh",
     "competition": "",
@@ -2156,18 +2174,6 @@
     "start": "2026-12-19T03:30:00Z"
    }
   ],
-  "Vasudev Bareth": [
-   {
-    "match": "Himachal vs Chhattisgarh",
-    "competition": "",
-    "start": "2026-12-19T03:30:00Z"
-   },
-   {
-    "match": "Himachal Pradesh vs Chhattisgarh",
-    "competition": "Vijay Hazare Trophy Elite, Group C",
-    "start": "2026-12-19T03:30:00Z"
-   }
-  ],
   "van Breda,Scott": [
    {
     "match": "Italy vs Jersey",
@@ -2175,7 +2181,7 @@
     "start": "2026-12-20T03:15:00Z"
    }
   ],
-  "CourtneyGrace Sippel": [
+  "Mc Kenna,Rhys": [
    {
     "match": "Tasmanian Tigers (Wom) vs Victoria (Wom)",
     "competition": "",
@@ -2189,14 +2195,14 @@
     "start": "2026-12-18T23:30:00Z"
    }
   ],
-  "Davidson- Richards,Alice": [
+  "CourtneyGrace Sippel": [
    {
     "match": "Tasmanian Tigers (Wom) vs Victoria (Wom)",
     "competition": "",
     "start": "2026-12-18T23:30:00Z"
    }
   ],
-  "Mc Kenna,Rhys": [
+  "Davidson- Richards,Alice": [
    {
     "match": "Tasmanian Tigers (Wom) vs Victoria (Wom)",
     "competition": "",
@@ -2217,13 +2223,6 @@
    {
     "match": "Gujarat vs Hyderabad",
     "competition": "Trophy Vijay Hazare. Elite",
-    "start": "2026-12-19T03:30:00Z"
-   }
-  ],
-  "Sai Yadav,Nitin": [
-   {
-    "match": "Gujarat CC vs Hyderabad CA",
-    "competition": "",
     "start": "2026-12-19T03:30:00Z"
    }
   ],
@@ -2254,6 +2253,20 @@
     "match": "Gujarat vs Hyderabad",
     "competition": "Trophy Vijay Hazare. Elite",
     "start": "2026-12-19T03:30:00Z"
+   }
+  ],
+  "Sai Yadav,Nitin": [
+   {
+    "match": "Gujarat CC vs Hyderabad CA",
+    "competition": "",
+    "start": "2026-12-19T03:30:00Z"
+   }
+  ],
+  "K Mendis": [
+   {
+    "match": "India vs Sri Lanka",
+    "competition": "One Day Internationals",
+    "start": "2026-12-19T08:30:00Z"
    }
   ],
   "Vineet Dhankhar": [
@@ -2394,13 +2407,6 @@
     "match": "Chandigarh vs Goa",
     "competition": "Vijay Hazare Trophy",
     "start": "2026-12-19T03:30:00Z"
-   }
-  ],
-  "K Mendis": [
-   {
-    "match": "India vs Sri Lanka",
-    "competition": "One Day Internationals",
-    "start": "2026-12-19T08:30:00Z"
    }
   ],
   "Mohammad Zohaib Zubair": [
@@ -2814,32 +2820,32 @@
   }
  },
  "log": [
-  "[14:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[14:00 IST] history: 24933 matches, last 2026-12-18, players 452792",
-  "[14:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 10, 'secs': 0.8, 'listed': 12}",
-  "[14:02 IST] source smarkets: {'status': 'ok', 'rows': 379, 'secs': 2.0, 'listed': 34}",
-  "[14:02 IST] source feedl: {'status': 'ok', 'rows': 467, 'secs': 9.0, 'listed': 85, 'events': 15}",
-  "[14:02 IST] source feedg: {'status': 'ok', 'rows': 24, 'secs': 15.2, 'listed': 57, 'events': 3}",
-  "[14:02 IST] source feedk: {'status': 'ok', 'rows': 244, 'secs': 16.6, 'listed': 9, 'events': 6}",
-  "[14:02 IST] source feede: {'status': 'ok', 'rows': 702, 'secs': 37.1, 'listed': 14, 'events': 14}",
-  "[14:02 IST] source feedf: {'status': 'ok', 'rows': 408, 'secs': 42.9, 'listed': 15, 'events': 7}",
-  "[14:02 IST] source feedj: {'status': 'ok', 'rows': 653, 'secs': 48.2, 'listed': 14, 'events': 8}",
-  "[14:02 IST] source feedh: {'status': 'ok', 'rows': 1148, 'secs': 53.8, 'listed': 33, 'events': 35}",
-  "[14:02 IST] source feedi: {'status': 'ok', 'rows': 1709, 'secs': 111.6, 'listed': 56, 'events': 25}",
-  "[14:02 IST] prop model: trained through 2026-12-16, 15 stat/format models",
-  "[14:02 IST] 42 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[14:02 IST] 14 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[14:02 IST] name map: Gujarat vs Hyderabad Cc -> Gujarat vs Hyderabad (2026-12-19T03:30:00Z)",
-  "[14:02 IST] name map: Gujarat CC vs Hyderabad CA -> Gujarat vs Hyderabad (2026-12-19T03:30:00Z)",
-  "[14:02 IST] name map: Himachal vs Chhattisgarh -> Himachal Pradesh vs Chhattisgarh (2026-12-19T03:30:00Z)",
-  "[14:02 IST] name map: Gujarat vs Hyderabad Cc -> Gujarat vs Hyderabad (2026-12-19T03:30:00Z)",
-  "[14:02 IST] name map: ACT Meteors vs NSW Breakers -> ACT Meteors Women vs NSW Women (2026-12-17T03:30:00Z)",
-  "[14:02 IST] one name per match: 90 rows renamed",
-  "[14:02 IST] held back 10 player and 2 fancy lines first priced after their match started (not pre-match prices)",
-  "[14:02 IST] book lines: 415 player lines from 8 source(s)",
-  "[14:02 IST] 32 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[14:03 IST] weather: forecasts for 9 events, 0 failed",
-  "[14:03 IST] prop model: 1143 prop selections modelled, 104 milestone ladder prices anchored to O/U",
-  "[14:03 IST] ledger upsert model: {'upserted': 11, 'skipped_settled': 0}"
+  "[15:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[15:01 IST] history: 24933 matches, last 2026-12-18, players 452792",
+  "[15:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 14, 'secs': 0.6, 'listed': 14}",
+  "[15:02 IST] source smarkets: {'status': 'ok', 'rows': 326, 'secs': 1.4, 'listed': 29}",
+  "[15:02 IST] source feedl: {'status': 'ok', 'rows': 469, 'secs': 7.9, 'listed': 85, 'events': 14}",
+  "[15:02 IST] source feedk: {'status': 'ok', 'rows': 244, 'secs': 16.1, 'listed': 9, 'events': 6}",
+  "[15:02 IST] source feedg: {'status': 'ok', 'rows': 24, 'secs': 16.2, 'listed': 67, 'events': 3}",
+  "[15:02 IST] source feedf: {'status': 'ok', 'rows': 408, 'secs': 36.5, 'listed': 15, 'events': 6}",
+  "[15:02 IST] source feede: {'status': 'ok', 'rows': 702, 'secs': 37.4, 'listed': 14, 'events': 14}",
+  "[15:02 IST] source feedj: {'status': 'ok', 'rows': 653, 'secs': 52.6, 'listed': 14, 'events': 8}",
+  "[15:02 IST] source feedh: {'status': 'ok', 'rows': 1148, 'secs': 52.9, 'listed': 32, 'events': 34}",
+  "[15:02 IST] source feedi: {'status': 'ok', 'rows': 1658, 'secs': 98.9, 'listed': 57, 'events': 24}",
+  "[15:02 IST] prop model: trained through 2026-12-16, 15 stat/format models",
+  "[15:02 IST] 30 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[15:02 IST] 14 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[15:02 IST] name map: Gujarat vs Hyderabad Cc -> Gujarat vs Hyderabad (2026-12-19T03:30:00Z)",
+  "[15:02 IST] name map: Gujarat CC vs Hyderabad CA -> Gujarat vs Hyderabad (2026-12-19T03:30:00Z)",
+  "[15:02 IST] name map: Himachal vs Chhattisgarh -> Himachal Pradesh vs Chhattisgarh (2026-12-19T03:30:00Z)",
+  "[15:02 IST] name map: Gujarat vs Hyderabad Cc -> Gujarat vs Hyderabad (2026-12-19T03:30:00Z)",
+  "[15:02 IST] name map: ACT Meteors vs NSW Breakers -> ACT Meteors Women vs NSW Women (2026-12-17T03:30:00Z)",
+  "[15:02 IST] one name per match: 90 rows renamed",
+  "[15:02 IST] held back 10 player and 2 fancy lines first priced after their match started (not pre-match prices)",
+  "[15:02 IST] book lines: 416 player lines from 8 source(s)",
+  "[15:02 IST] 20 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[15:03 IST] weather: forecasts for 9 events, 0 failed",
+  "[15:03 IST] prop model: 1135 prop selections modelled, 104 milestone ladder prices anchored to O/U",
+  "[15:03 IST] ledger upsert model: {'upserted': 11, 'skipped_settled': 0}"
  ]
 }

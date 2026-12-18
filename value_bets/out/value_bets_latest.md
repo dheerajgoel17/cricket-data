@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-18 14:00 IST
+# Cricket value bets - 2026-12-18 15:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 10 prices
-- **smarkets**: ok, 379 prices
-- **feedl**: ok, 467 prices, 15 events
-- **feedg**: ok, 24 prices, 3 events
+- **moviodds_bet365**: ok, 14 prices
+- **smarkets**: ok, 326 prices
+- **feedl**: ok, 469 prices, 14 events
 - **feedk**: ok, 244 prices, 6 events
+- **feedg**: ok, 24 prices, 3 events
+- **feedf**: ok, 408 prices, 6 events
 - **feede**: ok, 702 prices, 14 events
-- **feedf**: ok, 408 prices, 7 events
 - **feedj**: ok, 653 prices, 8 events
-- **feedh**: ok, 1148 prices, 35 events
-- **feedi**: ok, 1709 prices, 25 events
+- **feedh**: ok, 1148 prices, 34 events
+- **feedi**: ok, 1658 prices, 24 events
 
-Matches starting in next 168h: **21**, markets priced: **360**, value bets: **11** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **22**, markets priced: **361**, value bets: **11** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ Matches starting in next 168h: **21**, markets priced: **360**, value bets: **11
 | 12-18 20:00 IST | Gulf Giants vs Dubai Capitals | 1st innings - Ahmed, Rehan total | Rehan Ahmed under 17.5 | 1.90 @ feedf_p | 1.80 | 0.6197 | 5.2% | 1.45% | medium |
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | S Konstas  Run Adv | S Konstas under 18.5 | 1.87 @ feedf_f | 1.76 | 0.6355 | 6.4% | 1.83% | medium |
 | 12-19 13:45 IST | Sydney Thunder vs Sydney Sixers | 1st innings - Konstas, Sam total | Sam Konstas under 17.5 | 1.90 @ feedf_p | 1.81 | 0.6177 | 5.1% | 1.41% | medium |
-| 12-19 14:00 IST | India vs Sri Lanka | Virat Kohli To Score 50 | Virat Kohli 50+ no | 1.80 @ feede_lb | 1.62 | 0.6913 | 11.0% | 2.00% | medium |
+| 12-19 14:00 IST | India vs Sri Lanka | 1st innings - Kohli, Virat to score 50 | Virat Kohli 50+ no | 1.80 @ feedf_p | 1.62 | 0.6913 | 11.0% | 2.00% | medium |
 | 12-19 14:00 IST | India vs Sri Lanka | 1st innings - Gill, Shubman to score 50 | Shubman Gill 50+ no | 1.75 @ feedf_p | 1.61 | 0.6843 | 8.4% | 2.00% | medium |
 | 12-19 14:00 IST | India vs Sri Lanka | 1st innings - Kohli, Virat total | Virat Kohli under 42.5 | 1.90 @ feedf_p | 1.80 | 0.6212 | 5.4% | 1.49% | medium |
 | 12-19 14:00 IST | India vs Sri Lanka | 1st innings - Kishan, Ishan total | Ishan Kishan under 30.5 | 1.90 @ feedf_p | 1.81 | 0.6183 | 5.1% | 1.42% | medium |
@@ -36,7 +36,7 @@ Matches starting in next 168h: **21**, markets priced: **360**, value bets: **11
 - **Gulf Giants vs Dubai Capitals / 1st innings - Ahmed, Rehan total / Rehan Ahmed under 17.5** - why: Model 62% vs market 50% for under 17.5 runs; form 19.0 runs/inn recency-weighted T20 (n_eff 44.5; last 5: 54, 11, 1, 19, 92), bats in 84% of games played; at Sharjah Cricket Stadium, Sharjah: 1 inns avg 12.0; vs Dubai Capitals: 2 inns avg 20.0; weather: cloud cover 98%. Notes: 3 market source(s) for fair price; model 0.620 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Sydney Thunder vs Sydney Sixers / S Konstas  Run Adv / S Konstas under 18.5** - why: Model 64% vs market 51% for under 18.5 runs; form 18.1 runs/inn recency-weighted T20 (n_eff 8.7; last 5: 14, 6, 18, 2, 0), bats in 94% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Sixers: 4 inns avg 4.2; context adj: opposition strength -2%. Notes: 3 market source(s) for fair price; model 0.636 vs market 0.514; assumes bet void if player doesn't bat/bowl - check book rules
 - **Sydney Thunder vs Sydney Sixers / 1st innings - Konstas, Sam total / Sam Konstas under 17.5** - why: Model 62% vs market 50% for under 17.5 runs; form 18.1 runs/inn recency-weighted T20 (n_eff 8.7; last 5: 14, 6, 18, 2, 0), bats in 94% of games played; venue unknown/unmatched (venue terms neutral); vs Sydney Sixers: 4 inns avg 4.2; context adj: opposition strength -2%. Notes: 4 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **India vs Sri Lanka / Virat Kohli To Score 50 / Virat Kohli 50+ no** - why: Model 69% vs market 56% for 50+ runs; form 50.8 runs/inn recency-weighted ODI (n_eff 28.6; last 5: 11, 136, 5, 0, 7), bats in 93% of games played; at Narendra Modi Stadium, Ahmedabad: 6 inns avg 24.7; vs Sri Lanka: 17 inns avg 55.5; weather: cloud cover 90%. Notes: 5 market source(s) for fair price; model 0.691 vs market 0.556; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **India vs Sri Lanka / 1st innings - Kohli, Virat to score 50 / Virat Kohli 50+ no** - why: Model 69% vs market 56% for 50+ runs; form 50.8 runs/inn recency-weighted ODI (n_eff 28.6; last 5: 11, 136, 5, 0, 7), bats in 93% of games played; at Narendra Modi Stadium, Ahmedabad: 6 inns avg 24.7; vs Sri Lanka: 17 inns avg 55.5; weather: cloud cover 90%. Notes: 5 market source(s) for fair price; model 0.691 vs market 0.556; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **India vs Sri Lanka / 1st innings - Gill, Shubman to score 50 / Shubman Gill 50+ no** - why: Model 68% vs market 57% for 50+ runs; form 55.1 runs/inn recency-weighted ODI (n_eff 26.4; last 5: 52, 2, 0, 37, 1), bats in 92% of games played; at Narendra Modi Stadium, Ahmedabad: 3 inns avg 44.0; vs Sri Lanka: 11 inns avg 41.5; weather: cloud cover 90%. Notes: 5 market source(s) for fair price; model 0.684 vs market 0.566; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **India vs Sri Lanka / 1st innings - Kohli, Virat total / Virat Kohli under 42.5** - why: Model 62% vs market 50% for under 42.5 runs; form 50.8 runs/inn recency-weighted ODI (n_eff 28.6; last 5: 11, 136, 5, 0, 7), bats in 93% of games played; at Narendra Modi Stadium, Ahmedabad: 6 inns avg 24.7; vs Sri Lanka: 17 inns avg 55.5; weather: cloud cover 90%. Notes: 4 market source(s) for fair price; model 0.621 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **India vs Sri Lanka / 1st innings - Kishan, Ishan total / Ishan Kishan under 30.5** - why: Model 62% vs market 50% for under 30.5 runs; form 40.6 runs/inn recency-weighted ODI (n_eff 11.2; last 5: 64, 26, 46, 27, 14), bats in 87% of games played; at Narendra Modi Stadium, Ahmedabad: 1 inns avg 28.0; vs Sri Lanka: 6 inns avg 34.3; weather: cloud cover 90%. Notes: 3 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
@@ -44,8 +44,8 @@ Matches starting in next 168h: **21**, markets priced: **360**, value bets: **11
 - **South Africa W vs India W / 1st innings - Bosch, Anneke total / Anneke Bosch under 21.5** - why: Model 62% vs market 50% for under 21.5 runs; form 21.8 runs/inn recency-weighted ODI (n_eff 12.3; last 5: 42, 32, 0, 3, 91), bats in 92% of games played; venue unknown/unmatched (venue terms neutral). Notes: 3 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 37.4%, model 0.1077, market 0.1342
+- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.6%, model 0.1108, market 0.1342
 
-Unmatched team names (add to mappings/teams.csv): Ajk Jaguars (male), Baroda U23 (male), Dm Jamali Region (male), Fata Cheetahs (male), Karnataka U23 (male), Lahore Eagles (male), Larkana Bulls (male), Mighty Thunder (male), Scorpions (male), Sialkot Bisons (male), Tamil Nadu U23 (male), Tasmania (W) (female), Tasmania (female), Tasmania Tigers (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Uttar Pradesh U23 (male), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female), Victorian Royals (male)
+Unmatched team names (add to mappings/teams.csv): Ajk Jaguars (male), Dm Jamali Region (male), Fata Cheetahs (male), Lahore Eagles (male), Larkana Bulls (male), Mighty Thunder (male), Sialkot Bisons (male), Tasmania (W) (female), Tasmania (female), Tasmania Tigers (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female)
 
-Runtime 193.1s. Snapshot: `odds_20261218T083039Z.jsonl.gz`
+Runtime 144.1s. Snapshot: `odds_20261218T093047Z.jsonl.gz`
