@@ -213,6 +213,19 @@ test("one Not cross-post survives source-specific Back and Lay labels at even od
   ]) assert.equal(dedupeTips([tg, { ...x, ...distinct }]).length, 2);
 });
 
+test("dedupeTips: an EdgeGod sheet row and its Telegram copy are the same bet even when the wording differs", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const sheet = { id: "sheet:edgegod:20261204:aa", source: "sheet", tipster_key: "edgegod", kind: "fancy", market: "team_total_runs",
+    team: "England A", side: "over", line: 281.5, action: "back", posted_at: "2026-12-04T07:30:00Z",
+    text: "SA vs ENG A\nEngland 282 Yes @ 2 · 1.5u", odds: 2, units: 1.5 };
+  const tg = { ...sheet, id: "tg:-1003486087344:1226", source: "telegram", posted_at: "2026-12-04T07:31:00Z",
+    text: "England 282 Yes", odds: 1.85 };
+  assert.equal(dedupeTips([sheet, tg]).length, 1);
+  assert.equal(dedupeTips([sheet, { ...tg, line: 282.5 }]).length, 2);
+  assert.equal(dedupeTips([sheet, { ...tg, posted_at: "2026-12-05T07:31:00Z" }]).length, 2);
+});
+
+
 test("dedupeTips: a corrected EdgeGod sheet row replaces the superseded copy", async () => {
   const { dedupeTips } = await import("../packages/engine/tips.js");
   const base = { tipster_key: "edgegod", source: "sheet", tipster_name: "EdgeGod", kind: "fancy", market: "match_total_runs",

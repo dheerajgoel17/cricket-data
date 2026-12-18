@@ -72,7 +72,9 @@
       "name": "EdgeGod",
       "sheet": "edgegod",
       "avatar_local": "config/tipster_avatars/edgegod.jpg",
-      "sources": ["sheet"]
+      "tg_kind": "private",
+      "tg_channel": "-1003486087344",
+      "sources": ["sheet", "telegram"]
     }
   ],
   "_settings": {
