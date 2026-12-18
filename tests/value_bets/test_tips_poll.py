@@ -204,6 +204,24 @@ _SA_POST = dict(ext_id="x:2128819417534648457", text="SA 10 Over Runs\n\n61 Yes 
 _TC = {"tipster_key": "tc_edge", "name": "TC Edge"}
 
 
+def test_a_post_with_an_explicit_team_total_can_still_carry_the_readers_second_play(monkeypatch):
+    from value_bets import tips_poll, tips_read
+
+    text = ("SL W v AUS W 2nd ODI\n\n#PreMatch\n\nAUS W Total Fours\n\n36 Yes ✅️\n\nAUS W 50 Over Runs\n\n336 Not 🔻\n\n"
+            "5 Units evenly for both. We are atleast winning one if not two\n\nBoth picks valid only if AUS W Bats First")
+    answer = {"intent": "entry", "closes": None, "side": "", "plays": [
+        {"market": "team_total_fours", "subject": "AUS W", "stat": "fours", "side_word": "yes", "line_text": "36", "price_text": "",
+         "action": "back", "number": "", "quote": "AUS W Total Fours\n\n36 Yes"},
+        {"market": "team_total_runs", "subject": "AUS W", "stat": "runs", "side_word": "not", "line_text": "336", "price_text": "",
+         "action": "back", "number": "", "quote": "AUS W 50 Over Runs\n\n336 Not"}], "note": ""}
+    monkeypatch.setattr(tips_read, "enabled", lambda: True)
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (answer, None))
+    tips_read._STATE.update(history={}, entries={}, held=[], unverified=0)
+    rows = tips_poll._announced_rows(_TC, ext_id="x:2133601226214519070", source="twitter", posted_at="2026-12-17T16:32:27+00:00", text=text)
+    assert [(r["pick"]["market"], r["pick"]["side"], r["pick"]["line"], r["units"]) for r in rows] == [
+        ("team_total_fours_bf", "over", 35.5, 2.5), ("team_total_runs_bf", "under", 335.5, 2.5)]
+
+
 def test_a_held_post_is_kept_and_released_when_the_readers_confirm_it_later(monkeypatch, capsys):
     from value_bets import tips_poll
 
