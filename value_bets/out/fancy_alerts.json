@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-18T01:00:53Z",
+ "generated_at_utc": "2026-12-18T01:35:59Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -156,7 +156,7 @@
    "team": "Sri Lanka Women",
    "inn": 0,
    "side": "over",
-   "line": 58.5,
+   "line": 57.5,
    "best_odds": 1.48,
    "best_source": "Dafabet",
    "hits": 18,
