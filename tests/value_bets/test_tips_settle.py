@@ -46,6 +46,15 @@ def test_fancy_uses_real_totals_and_void_rules():
     assert settle_one(batting_first, [], [MATCH], scorecard=lambda _: score)["status"] == "void"
 
 
+def test_team_dismissals_grades_wickets_lost_by_that_side():
+    tip = {**TIP, "team": "North Stars", "market": "team_dismissals", "line": 5.5, "text": "North Stars dismissals over 5.5"}
+    score = card(innings("North Stars", 150, wkts=3), innings("South", 151))
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"], got["market"]) == (3, "lost", "team_total_wickets")
+    two_big = card(innings("North Stars", 150, wkts=7), innings("South", 151))
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: two_big)["status"] == "won"
+
+
 def test_session_requires_checkpoint_or_natural_end():
     tip = {**TIP, "text": "South over 40 in 6 overs"}
     quick_chase = card(innings("North Stars", 35), innings("South", 36, balls=23))
