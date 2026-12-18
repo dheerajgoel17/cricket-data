@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-18T13:37:01Z",
+ "generated_at_utc": "2026-12-18T14:21:59Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -70,9 +70,9 @@
    "hits": 30,
    "played": 38,
    "window": 20,
-   "chance": 0.7295,
-   "edge": 0.3861,
-   "edge_pct": 38.6,
+   "chance": 0.7309,
+   "edge": 0.3887,
+   "edge_pct": 38.9,
    "bat_first": false
   },
   {
@@ -165,6 +165,29 @@
    "chance": 0.7399,
    "edge": 0.3169,
    "edge_pct": 31.7,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-19-india-v-sri-lanka|match_fours||0|under",
+   "fixture_id": "2026-12-19-india-v-sri-lanka",
+   "match": "India vs Sri Lanka",
+   "format": "ODI",
+   "series": "SL vs IND 2026",
+   "start_utc": "2026-12-19T08:30:00Z",
+   "start_ist": "2026-12-19 14:00 IST",
+   "key": "match_fours",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 58.5,
+   "best_odds": 1.85,
+   "best_source": "FairWin247 Premium",
+   "hits": 29,
+   "played": 38,
+   "window": 20,
+   "chance": 0.711,
+   "edge": 0.3153,
+   "edge_pct": 31.5,
    "bat_first": false
   },
   {
@@ -300,9 +323,9 @@
    "hits": 16,
    "played": 20,
    "window": 20,
-   "chance": 0.7144,
-   "edge": 0.2503,
-   "edge_pct": 25,
+   "chance": 0.7149,
+   "edge": 0.251,
+   "edge_pct": 25.1,
    "bat_first": false
   },
   {
@@ -349,29 +372,6 @@
    "chance": 0.509,
    "edge": 0.2318,
    "edge_pct": 23.2,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-19-india-v-sri-lanka|match_runs||0|under",
-   "fixture_id": "2026-12-19-india-v-sri-lanka",
-   "match": "India vs Sri Lanka",
-   "format": "ODI",
-   "series": "SL vs IND 2026",
-   "start_utc": "2026-12-19T08:30:00Z",
-   "start_ist": "2026-12-19 14:00 IST",
-   "key": "match_runs",
-   "team": null,
-   "inn": 0,
-   "side": "under",
-   "line": 610.5,
-   "best_odds": 2.08,
-   "best_source": "bc.game",
-   "hits": 24,
-   "played": 38,
-   "window": 20,
-   "chance": 0.5909,
-   "edge": 0.2291,
-   "edge_pct": 22.9,
    "bat_first": false
   },
   {
