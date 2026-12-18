@@ -337,11 +337,6 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
         return [_untracked_row(tipster, ext_id=ext_id, text=text, why=why, **kwargs)]
 
     explicit_pp = bool(re.search(r"\b(?:pp|(?:player\s+)?performance)\b", text, re.I))
-    explicit_team_stat = any(
-        (r.get("pick") or {}).get("kind") == "fancy"
-        and tips_read.explicit_team_market(str((r.get("pick") or {}).get("team") or "").strip(), text)
-        for r in rows
-    )
 
     deterministic = any(
         str((r.get("pick") or {}).get("market") or "").startswith("day_")
@@ -351,7 +346,7 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     )  # a reader may vet the post, but cannot replace an explicit performance/count market
     before = len(tips_read._STATE.get("held") or [])
     out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
-                        photo_url, fixtures, _recent_context, None if deterministic or explicit_team_stat else rebuild,
+                        photo_url, fixtures, _recent_context, None if deterministic else rebuild,
                         thread=thread, photo_data=photo_data, **({"untracked": untracked} if tips_read.gate_enabled() else {}))
     held = tips_read._STATE.get("held") or []
     if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
