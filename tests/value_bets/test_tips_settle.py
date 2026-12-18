@@ -1045,6 +1045,19 @@ def test_the_first_sighting_of_a_result_is_carried_and_old_ones_are_dropped():
     assert again == ended  # the first sighting stays
 
 
+def test_schedule_for_the_stuck_alert_includes_completed_store_matches_dropped_from_upcoming(tmp_path):
+    from value_bets.tips_settle import _schedule
+
+    fixtures = tmp_path / "fixtures"
+    fixtures.mkdir()
+    (fixtures / "upcoming.csv").write_text("match_id,start_utc,format,gender,team_a,team_b,status,result\n", encoding="utf-8")
+    Store(tmp_path).upsert([MatchRecord("1545501", "2026-12-17", "T20", team_a="Hobart Hurricanes", team_b="Brisbane Heat",
+                                        gender="male", result="win", winner="Brisbane Heat", source="cricsheet")])
+    row = next(r for r in _schedule(tmp_path) if r["match_id"] == "1545501")
+    assert (row["team_a"], row["team_b"], row["status"], row["format"]) == ("Hobart Hurricanes", "Brisbane Heat", "Completed", "T20")
+    assert row["start_utc"] == "2026-12-17T12:00Z"
+
+
 def test_a_tip_is_pinned_to_one_fixture_or_none():
     from value_bets.tips_settle import tip_fixture
 
