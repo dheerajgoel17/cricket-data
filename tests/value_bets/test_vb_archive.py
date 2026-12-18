@@ -669,3 +669,27 @@ def test_stamp_fixtures_gives_a_file_filed_before_the_source_had_its_id_a_score_
     twin = {**sched[0], "match_id": "kuw-vs-nam-other-match-updates-15ZY"}
     assert arch.stamp_fixtures(root, [sched[0], twin], "2026-12-01") == []
     assert json.loads(path.read_text(encoding="utf-8"))["fixture"].get("match_id") is None
+
+
+def test_stamp_fixtures_gives_a_fixture_less_file_the_schedules_identity(tmp_path: Path):
+    """A file filed before the schedule listed the match (``fixture: null``) still gets a score authority once
+    the schedule row exists; its book label can be untagged, so the row's gender decides which match it is."""
+    root = tmp_path / "archive"
+    path = root / "2026-12" / "2026-12-18-sri-lanka-u19-v-pakistan-u19.json"
+    path.parent.mkdir(parents=True)
+    doc = {"id": path.stem, "match": "Sri Lanka U19 vs Pakistan U19",
+           "competition": "T20 U19 Asia Cup, Women", "start_utc": "2026-12-18T05:00:00Z", "fixture": None,
+           "lines": [{"pid": "p1", "stat": "runs", "line": 16.5}],
+           "results": [{"pid": "p1", "stat": "runs", "value": 11}]}
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    women = {"start_utc": "2026-12-18T05:00Z", "format": "T20", "gender": "female", "team_a": "Sri Lanka U19-Women",
+             "team_b": "Pakistan U19-Women", "venue": "Dubai", "series": "Women’s U19 Asia Cup 2026", "status": "Completed",
+             "match_id": "pakwu19-vs-slwu19-women-15F2", "url": "/cricket-live-score/pakwu19-vs-slwu19-women-15F2",
+             "result": "SLWU19 Won by 6 wickets"}
+    men = {**women, "gender": "male", "team_a": "Sri Lanka U19", "team_b": "Pakistan U19",
+           "series": "Men’s U19 Asia Cup 2026", "match_id": "pakmu19-vs-slmu19-men-15F1"}
+    assert arch.stamp_fixtures(root, [women, men], "2026-12-01") == [path.stem]
+    fx = json.loads(path.read_text(encoding="utf-8"))["fixture"]
+    assert fx["id"] == path.stem and fx["match_id"] == "pakwu19-vs-slwu19-women-15F2"
+    assert fx["a"] == "Sri Lanka U19-Women" and fx["gender"] == "female"
+    assert arch.stamp_fixtures(root, [women, men], "2026-12-01") == []  # stamped once, never rewritten
