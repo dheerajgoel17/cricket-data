@@ -529,6 +529,7 @@ def test_a_model_play_accepts_plural_unders_and_the_split_unit():
             "price_text": "1.87", "action": "back", "number": "", "quote": "AUS women 340.5 UNDERS @ 1.87"}
     pick = tips_read.play_pick(play, text)
     assert pick and (pick["market"], pick["team"], pick["side"], pick["line"], pick["units"]) == ("team_total_runs", "AUS women", "under", 340.5, 1.0)
+    assert tips_read.play_pick({**play, "side_word": "under"}, text)["line"] == 340.5  # the model normalises UNDERS to under
     text2 = "AUS W Total Fours\n\n36 Yes\n\nAUS W 50 Over Runs\n\n336 Not\n\n5 Units evenly for both"
     play2 = {"market": "team_total_runs", "subject": "AUS W", "stat": "runs", "side_word": "not", "line_text": "336",
              "price_text": "", "action": "back", "number": "", "quote": "AUS W 50 Over Runs\n\n336 Not"}

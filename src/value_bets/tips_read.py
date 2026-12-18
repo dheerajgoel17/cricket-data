@@ -160,7 +160,10 @@ def play_pick(play: dict, text: str) -> dict | None:
                 "odds": _price(play, text) or 1.85}
     word, line_text = str(play.get("side_word") or "").strip().lower(), str(play.get("line_text") or "").strip()
     numbers = list(re.finditer(r"\d+(?:\.\d+)?", line_text))
-    if word not in OVER_WORDS | UNDER_WORDS or not _in_text(word, text) or not numbers:
+    spoken = word
+    if word in ("under", "over") and not _in_text(word, text) and _in_text(word + "s", text):
+        spoken = word + "s"  # the post says UNDERS/OVERS, the model normalises the side word to under/over
+    if word not in OVER_WORDS | UNDER_WORDS or not _in_text(spoken, text) or not numbers:
         return None
     if len(numbers) == 1:
         chosen = numbers[0].group(0)
