@@ -27,7 +27,7 @@ MATCH_MARKETS = ("match_total_runs", "match_total_boundaries", "match_total_four
                  "match_total_impact_overs", "match_total_boundary_free_overs", tips_parse.FIRST_OVER_BOTH_INNINGS, "match_total_highest_over", "match_total_bowler_runs", "match_total_bowler_dots", "match_total_pship_balls")  # the whole match, no team
 PLAY_MARKETS = ("team_total_runs", "team_total_fours", "team_total_sixes", "fall_of_wicket", "session_runs", "player_stat", "match_winner", *MATCH_MARKETS)
 PLAY_STATS = ("runs", "balls", "fours", "sixes", "wickets", "catches", "points")
-_PERFORMANCE_WORDS = re.compile(r"\b(?:player\s+performance|performance\s+points?|PP)\b", re.I)
+_PERFORMANCE_WORDS = re.compile(r"\b(?:player\s+performance|performance\s+points?|PP|PPP)\b", re.I)
 OVER_WORDS, UNDER_WORDS = {"over", "yes", "o"}, {"under", "not", "no", "u"}
 CLOSING = {"exit", "green_up"}  # one action for settlement: the position is closed
 ACTIONABLE = {"entry", "exit", "green_up", "profit_shift"}
@@ -68,7 +68,7 @@ PROMPT = (
     "chatter = commentary, a plan, a result recap, a promotion, or saying he is NOT closing. Do not output prices, lines or stakes. "
     "For an entry, list every separate bet in the post under plays; for anything else plays is []. Each play copies WORDS FROM THE POST exactly, never your own numbers: "
     'market (team_total_runs, team_total_fours, team_total_sixes, fall_of_wicket, session_runs, player_stat, match_winner, or for a whole-match line match_total_sixes, match_total_fours, match_total_boundaries, match_total_runs, match_total_overs, match_total_dismissals, match_total_pship_balls for the highest partnership in balls), subject (the team or player as written; "" for a whole-match line), '
-    'stat (runs, balls, fours, sixes, wickets, catches, points; for player_stat; a line that says "player performance" or "PP" is points), side_word (over, under, yes, no or not, as written), line_text (ONLY the line number, exactly as written: "233.5", never "Over 233.5" or "20 Over Runs 218"), price_text (the price as written, or ""), '
+    'stat (runs, balls, fours, sixes, wickets, catches, points; for player_stat; a line that says "player performance", "PP" or "PPP" is points), side_word (over, under, yes, no or not, as written), line_text (ONLY the line number, exactly as written: "233.5", never "Over 233.5" or "20 Over Runs 218"), price_text (the price as written, or ""), '
     'action (back or lay), number (the wicket number for fall_of_wicket or the overs for session_runs, else ""), quote (the words of the post that make this bet). '
     "A reaction to an earlier bet is chatter, not a new play, even when the bet is repeated below it: a first line like 'Winner From X' or 'Horrible' with a tick, cross or trophy mark, followed by the old bet, is a recap. "
     "The earlier posts list is context only. A post is a recap only when THIS POST itself has reaction words or a result mark. Never call this post a recap merely because an earlier post recapped the same bet: a bare pick line is an entry. "
@@ -79,7 +79,7 @@ PROMPT = (
     "'Exited @ 4.2' or 'Green @ 4.2' with a price closes the entry it replies to, or the entry quoted below it ('NZ Backed @ 4.3'): set closes to that entry, and when the post is a reply, to the entry it replies to. "
     "A franchise name (MI Emirates, Desert Vipers) is a team on its own: write it as the post does, never as a country that shares a word. "
     "A line starting IMG: is the text OCR read from the image attached to the post; it can hold unrelated screen text (a phone's status bar, other markets). Use only the part that matches what the post's own words say (the market, the stake); "
-    "the post's words decide the market and the stake, the IMG text can supply the line and the price. When the image itself is attached, read the slip or board in it as well as the IMG text; the same word and number checks apply. "
+    "the post's words decide the market and the stake, the IMG text can supply the line and the price. When the image itself is attached, read the slip or board in it as well as the IMG text; the same word and number checks apply. ""PPP (player performance points) is a whole-match total, both innings together in a Test, not one innings: the runs, wickets, catches and stumping points the match adds up. "
     'When today\'s matches are listed and the post is about a team (by any nickname or short form), put in "side" that team exactly as the list spells it; otherwise "".'
 )
 BREAKER_SECONDS = 600  # a reader that is refused (limit reached, outage) is not asked again for 10 minutes
