@@ -452,6 +452,14 @@ def _matches_as_written(tip: dict, matches: list[dict], index: list[dict], team:
             hits = hits if len(hits) == 1 else []
         if hits:
             return hits
+    if not hits and (team or player or pid):
+        # OCR or a pre-#704 sheet header can leave the fixture pair unreadable ("PREMATCH HBH" / "BRH Tim David").
+        # The team/player and posting day are still evidence: only a single candidate from that search may settle.
+        loose = {**tip, "match_a": "", "match_b": "", "match_key": ""}
+        for ahead in (False, True):
+            loose_hits = _one_each(_matches_by(loose, matches, index, team, player, pid, False, ahead))
+            if loose_hits:
+                return loose_hits if len(loose_hits) == 1 else []
     if tip.get("match_a") and tip.get("match_b") and not tip.get("start_utc") and (posted := parse_ts(tip.get("posted_at"))):
         for n in (2, 3):  # a post that names both sides can come days early: the first later day with exactly that one match
             later = {**tip, "posted_at": (posted + timedelta(days=n)).isoformat()}
