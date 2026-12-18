@@ -59,25 +59,10 @@
   "start_utc": "2026-12-19T08:15:00Z",
   "alerted_at": "2026-12-17T15:40:53.885180+00:00"
  },
- "male|Dubai Capitals|Gulf Giants|2026-12-18|batter_runs||Rehan Ahmed under 17.5|17.5|under": {
-  "edge": 0.0515,
-  "start_utc": "2026-12-18T14:30:00Z",
-  "alerted_at": "2026-12-17T20:36:51.013641+00:00"
- },
  "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_runs||S Konstas under 18.5|18.5|under": {
   "edge": 0.0619,
   "start_utc": "2026-12-19T08:15:00Z",
   "alerted_at": "2026-12-17T21:30:46.024937+00:00"
- },
- "male|Dubai Capitals|Gulf Giants|2026-12-18|bowler_wickets||Mustafizur Rahman over 1.5|1.5|over": {
-  "edge": 0.0913,
-  "start_utc": "2026-12-18T14:30:00Z",
-  "alerted_at": "2026-12-17T22:34:41.125885+00:00"
- },
- "male|Dubai Capitals|Gulf Giants|2026-12-18|batter_fours||Philip Salt under 2.5|2.5|under": {
-  "edge": 0.0563,
-  "start_utc": "2026-12-18T14:30:00Z",
-  "alerted_at": "2026-12-17T23:34:40.827750+00:00"
  },
  "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||Oliver Davies 50+ no|49.5|under": {
   "edge": 0.0886,

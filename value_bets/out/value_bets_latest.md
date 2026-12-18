@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-18 19:45 IST
+# Cricket value bets - 2026-12-18 20:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 18 prices
-- **smarkets**: ok, 382 prices
-- **feedl**: ok, 828 prices, 24 events
-- **feedk**: ok, 280 prices, 7 events
-- **feedg**: ok, 26 prices, 4 events
-- **feedf**: ok, 336 prices, 5 events
-- **feedj**: ok, 607 prices, 9 events
-- **feede**: ok, 1122 prices, 23 events
-- **feedh**: ok, 1854 prices, 57 events
-- **feedi**: ok, 2388 prices, 40 events
+- **moviodds_bet365**: ok, 16 prices
+- **smarkets**: ok, 439 prices
+- **feedl**: ok, 727 prices, 23 events
+- **feedk**: ok, 248 prices, 6 events
+- **feedg**: ok, 24 prices, 5 events
+- **feedf**: ok, 356 prices, 5 events
+- **feedj**: ok, 607 prices, 8 events
+- **feede**: ok, 1180 prices, 23 events
+- **feedh**: ok, 1926 prices, 58 events
+- **feedi**: ok, 2381 prices, 41 events
 
-Matches starting in next 168h: **31**, markets priced: **497**, value bets: **9** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **31**, markets priced: **505**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,8 +40,8 @@ Matches starting in next 168h: **31**, markets priced: **497**, value bets: **9*
 - **Sri Lanka (Women) vs Australia (Women) / To score 50 - Georgia Voll / Georgia Voll 50+ no** - why: Model 73% vs market 65% for 50+ runs; form 42.9 runs/inn recency-weighted ODI (n_eff 13.3; last 5: 73, 29, 11, 131, 19), bats in 96% of games played; venue unknown/unmatched (venue terms neutral); vs Sri Lanka Women: 1 inns avg 73.0. Notes: 3 market source(s) for fair price; model 0.734 vs market 0.649; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.9%, model 0.1116, market 0.1342
+- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 39.3%, model 0.1125, market 0.1342
 
 Unmatched team names (add to mappings/teams.csv): Melbourne Pirates (male), Tasmania (W) (female), Tasmania (female), Tasmania Tigers (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female), Westside Falcons (male)
 
-Runtime 289.7s. Snapshot: `odds_20261218T141519Z.jsonl.gz`
+Runtime 275.2s. Snapshot: `odds_20261218T143050Z.jsonl.gz`
