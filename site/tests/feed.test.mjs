@@ -383,6 +383,23 @@ test("every match in play is published: priced first, then unpriced ones, and a 
   assert.ok(body.matches.every((m) => !("url" in m)));
 });
 
+test("a schedule match's long link id matches the source home strip's short key", async () => {
+  // our schedule row id is the long link slug ending in the source's 4-character match key; the strip lists that short key
+  const long = "aus-vs-nz-2nd-test-new-zealand-tour-of-australia-2026-27-match-updates-117Z";
+  const csv = "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+    + `${START},${long},Tour,Test,male,West Indies,Bangladesh,V,Live,/match/windies-bangladesh-test-match-updates-117Z,\n`;
+  const feed = createFeed({
+    base: () => "https://src.test", getJson: async () => ({}), getText: async () => csv,
+    loadIdentity: async () => NO_IDENTITY, cardBudgetMs: Infinity, now: () => Date.parse(START) + 3600e3,
+    getHtml: async (url) => url === "https://src.test/" ? pageHtml({ desktopTopMatchesRaw: { "117Z": {} } })
+      : url.includes("/match/") ? livePage : pageHtml({ [FIXTURE]: [] }),
+  });
+  const hit = (await feed.snapshot()).matches.find((m) => m.id === long);
+  assert.ok(hit, "the schedule Test is on the live body");
+  assert.equal(hit.status, "live");
+  assert.equal(hit.homeLive, true, "the strip's 117Z names the same match as the long slug ending in -117Z");
+});
+
 test("the compact top-matches home shape counts as a successful read, not an unread list", async () => {
   const feed = createFeed({
     base: () => "https://src.test", getJson: async () => ({}), getText: async () => "",

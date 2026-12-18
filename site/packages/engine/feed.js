@@ -209,7 +209,9 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         // shown as over with its score and no mid-match line (16 Dec 2026: three one-day games the source still listed read "live" for hours after their pages froze)
         const pub = notBeforeStart(m.overdue || isPastMaxLength(m, now()) ? closeOverdue(built) : built, now());
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
-        if (pub.status === "live" && homeLiveIds) pub.homeLive = homeLiveIds.has(String(m.id || m.url));
+        // The strip keys a match by the source's short id, while our schedule rows carry the long link slug ending in it
+        // (aus-vs-nz-...-117Z). Match either the raw id/URL or its trailing source key.
+        if (pub.status === "live" && homeLiveIds) pub.homeLive = [m.id, m.url].some((x) => homeLiveIds.has(String(x || "")) || homeLiveIds.has(matchKey(x)));
         if (stale.has(m)) pub.stale = true;
         pausedCheck(m, pub);
         return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching
