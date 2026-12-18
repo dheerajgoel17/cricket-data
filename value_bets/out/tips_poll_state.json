@@ -1,4 +1,24 @@
 {
+  "held": [
+    {
+      "entry": true,
+      "first_held_at": "2026-12-18T12:22:19.378589+00:00",
+      "id": "x:2133900042335641694",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-18T12:19:50Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2133900042335641694"
+      },
+      "last_try_at": "2026-12-18T12:22:19.378589+00:00",
+      "public": false,
+      "sealed": "3PpisDrDopZYq/1YadMjvU0qOJX5sbmeoyoOzhRoAAU5R/ht+1AOxYd1FrYiigxcFnCVS/T4r+V6MRow247HFxAtyJBKUxDtXkYSs1RyYgsu9OLvEkMbs8bU6tpIt4XtgOsU3/BWXFjiQFDpxWmIhD4ScraYxjVwKZa8NhUBWDt+yxvohM9jNFwgK+a4cwZyXWVuPulqa8vah6ZBkoJuR61+iiosVsYJ/CHpbv54Jerv+A43KU8mZzjOEvomrZsivLGTJi3cOgcQFp4Rtt0pP38hzVlzjDlxtZUSyi9OsSbJz5Orx9cO5JI3XdvoWOx0o8zgbtuM0vNrfPT8xlUIOp6O06vZrlNZWlwBpfnwIOGOu3zVbqB6yXucNfufN31y5seXhjoDcOgVTnz4q2kCnvZk9y5uODF606pUS3jQEUL92wte1LeIi5nZZIDK74Qcdh5BuEvxJIJoZcrkm8nLj+NHeEzbf4lRqA1+LYjbnjuzp1yEuLJJ",
+      "thread": "Quoted post: I expect 4 wickets down for South Africa Under 150 Runs. The issue is Luann Dre Pretorius may take the game away if he plays for 20 or more overs. SA lower order may help them to get a decent score. ENG 2nd Inns collapse is a possibility too in Day 3 conditions at Joburg.",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -231,7 +251,7 @@
   "x": {
     "CricketRahul7": 2133852567377760337,
     "Cricket___07": 2133878832306463165,
-    "TradeCric": 2133888474529042520,
+    "TradeCric": 2133900042335641694,
     "iamenaam": 2133873807421325443,
     "kad75263": 2133472061947568450
   }
