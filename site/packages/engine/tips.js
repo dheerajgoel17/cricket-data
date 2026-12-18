@@ -272,7 +272,11 @@ export function dedupeTips(tips) {
     const clusters = [];
     for (const t of [...list].sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
       const words = canonText(t);
-      const home = clusters.find((c) => Date.parse(t.posted_at) - Date.parse(c[0].posted_at) <= SAME_POST_MS && sameWords(words, canonText(c[0])));
+      // The EdgeGod sheet rewrites the same tip in its own wording, so its source is the normaliser: a sheet row and a
+      // Telegram row with the same pick key in the same window are the same bet even when the words differ.
+      const sheetCopy = (a, b) => (a.source === "sheet" || b.source === "sheet") && Math.abs(Date.parse(a.posted_at) - Date.parse(b.posted_at)) <= SAME_POST_MS;
+      const home = clusters.find((c) => Date.parse(t.posted_at) - Date.parse(c[0].posted_at) <= SAME_POST_MS &&
+        (sameWords(words, canonText(c[0])) || sheetCopy(t, c[0])));
       if (home) home.push(t); else clusters.push([t]);
     }
     for (const c of clusters) {
