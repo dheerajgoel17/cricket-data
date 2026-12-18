@@ -54,6 +54,26 @@ def test_reread_keeps_team_dismissals_out_of_the_player_prop_bucket():
     assert got is not None and got["market"] == "team_dismissals" and got["stat"] == "" and got["units"] == 1.0
 
 
+def test_national_codes_are_case_insensitive_and_aus_women_is_aus_w():
+    from value_bets.tips_settle import _team_match
+
+    assert _team_match("Eng", ("South Africa", "England"), False) == "England"
+    assert _team_match("AUS women", ("Sri Lanka Women", "Australia Women"), True) == "Australia Women"
+    assert _team_match("AUS Women's", ("Sri Lanka Women", "Australia Women"), True) == "Australia Women"
+
+
+def test_aus_women_team_total_voids_on_a_no_result_match_after_normalising_the_code():
+    tip = {**TIP, "team": "AUS women", "market": "team_total_runs", "side": "under", "line": 340.5,
+           "posted_at": "2026-12-18T05:11:06+00:00", "match_key": "AUSW vs SLW", "match_a": "AUSW", "match_b": "SLW"}
+    match = {**MATCH, "date": "2026-12-18", "team_a": "Sri Lanka Women", "team_b": "Australia Women",
+             "gender": "female", "match_type": "ODI", "result": "no result"}
+    score = {"innings": [{"team": "Australia Women", "runs": 170, "balls": 164, "wkts": 1},
+                         {"team": "Sri Lanka Women", "runs": 40, "balls": 34, "wkts": 3}],
+             "fmt": 1, "overs": 50, "bpo": 6, "winner": "", "res": 0, "dls": 0}
+    got = settle_one(tip, [], [match], scorecard=lambda _: score)
+    assert (got["status"], got["result_value"], got["pnl_u"], got["team"]) == ("void", None, 0.0, "Australia Women")
+
+
 def test_team_dismissals_grades_wickets_lost_by_that_side():
     tip = {**TIP, "team": "North Stars", "market": "team_dismissals", "line": 5.5, "text": "North Stars dismissals over 5.5"}
     score = card(innings("North Stars", 150, wkts=3), innings("South", 151))

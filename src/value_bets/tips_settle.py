@@ -310,6 +310,9 @@ def _fixture_city_hit(name: str, sides: tuple[str, str]) -> str | None:
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
+    name = _named_side(name)  # "Eng" is England: a national code is case-insensitive
+    if code_women := re.fullmatch(r"([A-Za-z]{2,4})\s+(?:women|womens|women's)", name.strip(), re.I):
+        name = code_women[1].upper() + " W"  # "AUS women" is the same side as the sheet's "AUS W"
     name = re.sub(r"\bgirls\b", "Women", name, flags=re.I)
     if squad := re.fullmatch(r"(.+?)\s+A", name.strip()):  # "AFRICA A" / "SA A" is the A side, never the senior team of that country
         base = squad[1]
