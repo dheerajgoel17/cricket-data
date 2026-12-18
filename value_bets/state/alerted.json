@@ -138,5 +138,10 @@
   "edge": 0.0512,
   "start_utc": "2026-12-19T12:00:00Z",
   "alerted_at": "2026-12-18T00:34:41.617368+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-19|batter_milestone||Harmanpreet Kaur 50+ no|49.5|under": {
+  "edge": 0.0503,
+  "start_utc": "2026-12-19T12:00:00Z",
+  "alerted_at": "2026-12-18T05:40:36.331486+00:00"
  }
 }

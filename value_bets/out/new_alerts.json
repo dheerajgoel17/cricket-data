@@ -1,4 +1,60 @@
 {
- "generated_at_ist": "2026-12-18 10:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-18 11:06 IST",
+ "alerts": [
+  {
+   "event_key": "female|India Women|South Africa Women|2026-12-19",
+   "match": "South Africa W vs India W",
+   "start_utc": "2026-12-19T12:00:00Z",
+   "start_ist": "2026-12-19 17:30 IST",
+   "format": "ODI",
+   "gender": "female",
+   "market_type": "batter_milestone",
+   "market": "1st innings - Kaur, Harmanpreet to score 50",
+   "team_scope": "",
+   "selection": "Harmanpreet Kaur 50+ no",
+   "player_matched_as": "Harmanpreet Kaur",
+   "player_id": "53cd8da6",
+   "player_team": "India Women",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.42,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 1.42,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0491,
+   "implied_prob": 0.7042,
+   "fair_odds": 1.352,
+   "fair_prob": 0.7396,
+   "model_prob": 0.7966,
+   "market_prob": 0.693,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0503,
+   "edge_pct": 5.03,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 80% vs market 69% for 50+ runs; form 42.6 runs/inn recency-weighted ODI (n_eff 22.5; last 5: 110, 126, 25, 54, 53), bats in 84% of games played; venue unknown/unmatched (venue terms neutral); vs South Africa Women: 2 inns avg 42.0",
+   "notes": "3 market source(s) for fair price; model 0.797 vs market 0.693; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 22.5,
+    "expected": 34.71,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.844,
+    "venue_matched": null,
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": null,
+   "weather": null,
+   "alert_id": "c94f5cb2651f66be",
+   "alert_key": "female|India Women|South Africa Women|2026-12-19|batter_milestone||Harmanpreet Kaur 50+ no|49.5|under",
+   "alerted_at_ist": "2026-12-18 11:10 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
