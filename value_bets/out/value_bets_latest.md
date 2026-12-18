@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-18 16:00 IST
+# Cricket value bets - 2026-12-18 17:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 16 prices
-- **smarkets**: ok, 358 prices
+- **smarkets**: ok, 309 prices
 - **feedl**: ok, 528 prices, 16 events
+- **feedg**: ok, 24 prices, 3 events
 - **feedk**: ok, 244 prices, 6 events
-- **feedg**: ok, 24 prices, 4 events
 - **feedf**: ok, 408 prices, 6 events
 - **feede**: ok, 748 prices, 15 events
-- **feedj**: ok, 557 prices, 7 events
+- **feedj**: ok, 653 prices, 8 events
 - **feedh**: ok, 1258 prices, 34 events
-- **feedi**: ok, 1829 prices, 25 events
+- **feedi**: ok, 1837 prices, 26 events
 
-Matches starting in next 168h: **21**, markets priced: **378**, value bets: **11** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **21**, markets priced: **379**, value bets: **11** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -44,8 +44,8 @@ Matches starting in next 168h: **21**, markets priced: **378**, value bets: **11
 - **South Africa W vs India W / 1st innings - Bosch, Anneke total / Anneke Bosch under 21.5** - why: Model 62% vs market 50% for under 21.5 runs; form 21.8 runs/inn recency-weighted ODI (n_eff 12.3; last 5: 42, 32, 0, 3, 91), bats in 92% of games played; venue unknown/unmatched (venue terms neutral). Notes: 3 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 39.1%, model 0.112, market 0.1342
+- 12-19 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.6%, model 0.1108, market 0.1342
 
 Unmatched team names (add to mappings/teams.csv): Mighty Thunder (male), Tasmania (W) (female), Tasmania (female), Tasmania Tigers (female), Tasmania W (female), Tasmanian Tigers (Wom) (female), Tasmanian Tigers (Women) (female), Tasmanian Tigers Women (female), Victoria (W) (female), Victoria (Wom) (female), Victoria (Women) (female), Victoria (female), Victoria W (female), Victoria Women (female)
 
-Runtime 148.0s. Snapshot: `odds_20261218T103050Z.jsonl.gz`
+Runtime 150.6s. Snapshot: `odds_20261218T113048Z.jsonl.gz`
