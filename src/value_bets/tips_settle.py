@@ -1897,10 +1897,28 @@ ENDED_KEEP = timedelta(days=8)  # how long the first sighting of a fixture's res
 
 def _schedule(data_root: Path) -> list[dict]:
     path = data_root / "fixtures" / "upcoming.csv"
-    if not path.is_file():
-        return []
-    with path.open(encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
+    rows = []
+    if path.is_file():
+        with path.open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+    # The rolling upcoming file drops a fixture once its day is over. The result store keeps it; include those
+    # completed matches too so the "still open after the match" alert does not go blind to older open tips.
+    seen = {row.get("match_id") for row in rows if row.get("match_id")}
+    store = Store(data_root)
+    cutoff = (now_utc().date() - timedelta(days=45)).isoformat()
+    for file in sorted((data_root / "matches").glob("*.csv.gz")):
+        if file.name[:7] < cutoff[:7]:
+            continue
+        for match in store.read("matches", file.name[:7]):
+            mid = match.get("match_id")
+            if not mid or mid in seen or (match.get("date") or "") < cutoff:
+                continue
+            seen.add(mid)
+            rows.append({"start_utc": f"{match.get('date', '')}T12:00Z", "match_id": mid,
+                         "format": match.get("match_type") or "", "gender": match.get("gender") or "",
+                         "team_a": match.get("team_a") or "", "team_b": match.get("team_b") or "",
+                         "status": "Completed" if match.get("result") else "", "result": match.get("result") or ""})
+    return rows
 
 
 def _fixture_key(row: dict) -> str:
@@ -2031,6 +2049,9 @@ def main(argv: list[str] | None = None) -> int:
     ended = out.pop("_ended", {})
     if args.alerts_out and out.get("ok"):
         write_alerts(args.alerts_out, out["open_after_end_tips"], ended)
+    if out.get("open_after_end"):
+        print(f"::warning title=Tips open after their fixture ended::{out['open_after_end']} tips are still open "
+              f"more than {TIP_LATE.total_seconds() / 3600:g}h after the fixture finished", file=sys.stderr)
     print(json.dumps(out, indent=2))
     return 0 if out.get("ok") else 1
 
