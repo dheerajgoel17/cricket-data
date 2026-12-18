@@ -35,9 +35,9 @@
   "alerted_at": "2026-12-16T12:34:02.778766+00:00"
  },
  "male|Namibia|Nepal|2026-12-18|batter_milestone||Aasif Sheikh 50+ yes|49.5|over": {
-  "edge": 0.0982,
+  "edge": 0.1337,
   "start_utc": "2026-12-18T03:15:00Z",
-  "alerted_at": "2026-12-16T19:40:19.970317+00:00"
+  "alerted_at": "2026-12-18T02:34:23.834219+00:00"
  },
  "male|India|Sri Lanka|2026-12-19|batter_milestone||Virat Kohli 50+ no|49.5|under": {
   "edge": 0.1166,
@@ -60,9 +60,9 @@
   "alerted_at": "2026-12-16T19:40:19.970317+00:00"
  },
  "male|Uganda|United Arab Emirates|2026-12-18|batter_milestone||Muhammad Shahdad 50+ yes|49.5|over": {
-  "edge": 0.0871,
+  "edge": 0.1178,
   "start_utc": "2026-12-18T03:15:00Z",
-  "alerted_at": "2026-12-16T19:51:26.152895+00:00"
+  "alerted_at": "2026-12-18T02:34:23.834219+00:00"
  },
  "male|Uganda|United Arab Emirates|2026-12-18|batter_milestone||Raghav Dhawan 50+ yes|49.5|over": {
   "edge": 0.0542,
