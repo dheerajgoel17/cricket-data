@@ -152,11 +152,12 @@ def _archived_gender(old: dict) -> str:
 def stamp_fixtures(root: Path, schedule: list[dict], since: str, now: dt.datetime | None = None) -> list[str]:
     """Give an archive file the schedule's match id once the source has one.
 
-    A fixture is filed the first time a book prices it, which can be before the source's schedule carries its id:
-    ``_fixture_record`` stamps the row it is handed, and that row can still have a blank ``match_id``/``url``. Nothing
-    re-stamps the file afterwards, and the schedule only lists a rolling window, so a file whose row was blank at the
-    time keeps no score authority for life (405 of the 418 finished files on 2026-12-16). This fills the stamp from the
-    schedule row for the same two sides and start, and only when exactly one row fits.
+    A fixture is filed the first time a book prices it, which can be before the source's schedule carries its id (or
+    the match at all): ``_fixture_record`` stamps the row it is handed, and that row can still have a blank
+    ``match_id``/``url``, while a file filed before the schedule listed the match has no fixture record. Nothing
+    re-stamps the file afterwards, and the schedule only lists a rolling window, so such a file keeps no score authority
+    for life (405 of the 418 finished files on 2026-12-16). This fills the stamp from the schedule row for the same two
+    sides and start, and only when exactly one row fits.
     """
     out: list[str] = []
     rows = [(parse_ts(f.get("start_utc")), f) for f in schedule or []]
@@ -175,6 +176,8 @@ def stamp_fixtures(root: Path, schedule: list[dict], since: str, now: dt.datetim
             continue
         st = parse_ts(fx.get("start") or d.get("start_utc"))
         a, b = fx.get("a") or d.get("a") or "", fx.get("b") or d.get("b") or ""
+        if not (a and b):
+            a, b = _sides(d)
         if not st or not a or not b:
             continue
         pair = frozenset((team_key(a), team_key(b)))
@@ -185,10 +188,13 @@ def stamp_fixtures(root: Path, schedule: list[dict], since: str, now: dt.datetim
         if len(hits) != 1:
             continue
         f = hits[0]
-        fx["match_id"] = str(f["match_id"]).strip()
-        if str(f.get("url") or "").strip():
-            fx["url"] = str(f["url"]).strip()
-        d["fixture"] = fx
+        if fx:
+            fx["match_id"] = str(f["match_id"]).strip()
+            if str(f.get("url") or "").strip():
+                fx["url"] = str(f["url"]).strip()
+            d["fixture"] = fx
+        else:  # filed before the schedule had the match: take the whole identity from the one matching row
+            d["fixture"] = _fixture_record(f, path.stem, d)
         d["updated"] = stamp
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(d, separators=(",", ":"), sort_keys=True), encoding="utf-8")
