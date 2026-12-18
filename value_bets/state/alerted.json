@@ -98,5 +98,20 @@
   "edge": 0.0583,
   "start_utc": "2026-12-20T04:30:00Z",
   "alerted_at": "2026-12-18T12:38:59.237906+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_fours||Matthew Gilkes under 1.5|1.5|under": {
+  "edge": 0.067,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-18T19:14:33.749507+00:00"
+ },
+ "female|Bangladesh Women|New Zealand Women|2026-12-20|batter_milestone||Nigar Sultana Joty 50+ yes|49.5|over": {
+  "edge": 0.2162,
+  "start_utc": "2026-12-20T22:00:00Z",
+  "alerted_at": "2026-12-18T19:14:33.749507+00:00"
+ },
+ "female|Bangladesh Women|New Zealand Women|2026-12-20|top_batter_team|New Zealand Women|Brooke Halliday||": {
+  "edge": 0.0872,
+  "start_utc": "2026-12-20T22:00:00Z",
+  "alerted_at": "2026-12-18T19:14:33.749507+00:00"
  }
 }
