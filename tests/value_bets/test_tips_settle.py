@@ -54,6 +54,18 @@ def test_reread_keeps_team_dismissals_out_of_the_player_prop_bucket():
     assert got is not None and got["market"] == "team_dismissals" and got["stat"] == "" and got["units"] == 1.0
 
 
+def test_a_player_tip_with_a_garbled_fixture_header_still_finds_the_single_candidate():
+    match = {"date": "2026-12-17", "team_a": "Hobart Hurricanes", "team_b": "Brisbane Heat", "gender": "male",
+             "match_type": "T20", "result": "win", "winner": "Brisbane Heat",
+             "players": [{"player": "BR McDermott", "player_id": "p1", "team": "Hobart Hurricanes", "points": "12"}]}
+    tip = {"kind": "prop", "posted_at": "2026-12-17T05:50:45+00:00", "side": "over", "line": 24.5, "odds": 2.0,
+           "units": 1.95, "player_name": "Ben Mcdermott", "stat": "points", "inn": 0,
+           "match_a": "PREMATCH HBH", "match_b": "BRH Tim David", "match_key": "PREMATCH HBH vs BRH Tim David"}
+    got = settle_one(tip, [], [match], scorecard=lambda _: None)
+    assert (got["status"], got["result_value"], got["player_name"], got["pnl_u"]) == ("lost", 12, "BR McDermott", -1.95)
+    assert settle_one(tip, [], [match, {**match, "team_b": "Melbourne Stars"}], scorecard=lambda _: None) is None  # two candidates stay open
+
+
 def test_national_codes_are_case_insensitive_and_aus_women_is_aus_w():
     from value_bets.tips_settle import _team_match
 
