@@ -58,18 +58,18 @@ describe("keepFinished", () => {
 });
 
 describe("useHomeRail", () => {
-  it("hides a schedule-only live from Home while keeping other fixtures", async () => {
+  it("shows a schedule-only live from Home too, whatever the old home-strip flag said", async () => {
     const { result } = run();
     feeds.fixtures.resolve(SCHEDULE); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);
     const body: any = liveBody(["Namibia", "Oman", 1, "live"], ["Pakistan", "Sri Lanka", 2, "live"]);
     body.matches[0].homeLive = false;
     feeds.live.resolve(body);
     await flush();
-    expect(names({ current: result.current.rail })).toEqual(["Pakistan v Sri Lanka", "India v Australia"]);
+    expect(names({ current: result.current.rail })).toEqual(["Pakistan v Sri Lanka", "Namibia v Oman", "India v Australia"]);
     expect(result.current.priced.fixtures.some((f: any) => f.a === "Namibia")).toBe(true);
   });
 
-  it("keeps a live Test at stumps on Home when the source's home strip omits it for the break", async () => {
+  it("keeps a live Test at stumps on Home, whatever the old home-strip flag said", async () => {
     const { result } = run();
     const test = fx("Australia", "New Zealand", -1, { fmt: "Test", id: "ausnz" });
     feeds.fixtures.resolve([...SCHEDULE, test]); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);

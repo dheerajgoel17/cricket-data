@@ -166,6 +166,7 @@ test("an adjacent-day tie is decided only by the fixture's unique source match_i
   };
   const fx = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-16T23:00Z", fmt: "T20", match_id: "prov-10th-BBB" };
   assert.equal(matchIndexForFixture(store, fx), 1);
+  assert.equal(matchIndexForFixture(store, { ...fx, match_id: "BBB" }), 1, "a short source key names the same match as the full id");
   assert.equal(matchIndexForFixture(store, { ...fx, match_id: "not-one-of-the-tied-ids" }), -1);
   assert.equal(matchIndexForFixture(store, { ...fx, match_id: "" }), -1);
 });

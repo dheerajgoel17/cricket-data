@@ -23,10 +23,10 @@ const FIXTURE_BOOKS = books(["India vs New Zealand", 3], ["Pakistan vs Sri Lanka
 const FIXTURE_LIVE = scored(["Pakistan", "Sri Lanka", -1, "live"], ["Ireland", "Namibia", -10, "final", 180, 6]);
 
 describe("buildRail", () => {
-  test("schedule-only live stays off Home, while other fixtures remain", () => {
+  test("a schedule-only live is on Home too, whatever the old home-strip flag said", () => {
     const live: any = scored(["Pakistan", "Sri Lanka", -1, "live"], ["Ireland", "Namibia", -10, "final"]);
     live.matches[0].homeLive = false;
-    expect(ids(buildRail({ fixtures, lines: FIXTURE_BOOKS, live, now: NOW }))).toEqual(["ind-nz", "ire-nam"]);
+    expect(ids(buildRail({ fixtures, lines: FIXTURE_BOOKS, live, now: NOW }))).toEqual(["pak-sl", "ind-nz", "ire-nam"]);
   });
 
   test("empty book feed → empty rail (no source-only fallback)", () => {

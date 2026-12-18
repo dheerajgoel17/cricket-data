@@ -5,7 +5,7 @@ import { NO_IDENTITY } from "./identity.js";
 import { inningsRunsMarket } from "./markets.js";
 import { SAME_START_MS } from "./meeting.js";
 import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, bookTimeFits, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
-import { SAME_SIDE, norm, surnamesEq, isMultiDay } from "./util.js";
+import { SAME_SIDE, norm, surnamesEq, isMultiDay, sourceMatchKey, sameSourceMatchId } from "./util.js";
 
 export const LIVE_TTL_MS = 15_000;
 export const LIVE_SCORE_TTL_MS = 3_000;
@@ -66,17 +66,6 @@ export function gapShown(m, got) {
   if (!got?.live) return false;
   const status = buildMatch(m, got.live, got.card).status;
   return status === "live" || status === "final";
-}
-
-/**
- * Home shows only lives present on the source's live strip, priced or not: the rail leads with matches that are
- * updating in real time, and a delayed scorecard-only life stays findable in search and on its own match page.
- * A named session break (Stumps, Lunch, Tea, Drinks, Rain delay, Innings break) is a pause in a match that is still
- * on — the source drops it from the strip for the break — so the match stays on the rail. Our own "Score paused"
- * badge is not a break in play. Older cached bodies carry no flag and keep their previous behaviour (nothing is hidden).
- */
-export function homeRailLive(hit) {
-  return hit?.status === "live" && (hit.homeLive !== false || (!!hit.session && !hit.scorePaused));
 }
 
 /** Short badge the source puts on a card: Stumps, Lunch, Rain delay — not the Live pulse. */
@@ -421,7 +410,7 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
     const f = (schedule || []).find((r) => r.url && r.start_utc && sameFmt(r.format, b.fmt)
       && Date.parse(r.start_utc) <= now && bookTimeFits(b.t, Date.parse(r.start_utc), r.format, b.fmt)
       && ((teamKey(r.team_a) === b.a && teamKey(r.team_b) === b.b) || (teamKey(r.team_a) === b.b && teamKey(r.team_b) === b.a)));
-    if (!f || out.some((m) => m.id === f.match_id)) continue;
+    if (!f || out.some((m) => sameSourceMatchId(m.id, f.match_id))) continue;
     if (now - b.t > keepMsFor(f.format || b.fmt)) continue;
     // "Completed" in our file is a guess when it has no result line (a Test that has dropped off the source's page is still being played): only the match page then calls it over
     const result = f.result || "";
@@ -446,19 +435,19 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
  * The schedule word alone is not evidence (it can be an hour old), so the feed keeps one only when its own match page says play is on.
  */
 export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
-  const ids = new Set((rows || []).map((m) => String(m.id)));
+  const ids = new Set((rows || []).flatMap((m) => [String(m.id || ""), sourceMatchKey(m.id)]).filter(Boolean));
   const out = [];
   for (const f of schedule || []) {
     const t = Date.parse(f.start_utc || "");
     // a Test / first-class game our schedule carries as Started (no longer on the source's lists, no result) is asked too: its page alone says at stumps, in play or over
     const asked = f.status === "Live" || (f.status === "Started" && (f.format === "Test" || f.format === "FC"));
     if (!asked || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || isPastMaxLength(f, now)) continue; // our Live word is not moved on for every match: past its longest length a match is over
-    const there = ids.has(f.match_id) || (rows || []).some((m) => {
+    const there = ids.has(String(f.match_id)) || ids.has(sourceMatchKey(f.match_id)) || (rows || []).some((m) => {
       const n = (m.teams || []).map((x) => teamKey(x.name));
       return n.includes(teamKey(f.team_a)) && n.includes(teamKey(f.team_b)) && (!m.start || Math.abs(Date.parse(m.start) - t) < sameMatchWindowFor(f.format, m.fmt === "Test" && f.format === "FC" ? "FC" : m.fmt));
     });
     if (there) continue;
-    ids.add(f.match_id);
+    ids.add(String(f.match_id)); ids.add(sourceMatchKey(f.match_id));
     out.push({ id: f.match_id, status: "live", fmt: f.format, start: new Date(t).toISOString(), summary: "", note: "", session: "",
       url: `${base}${f.url}`, teams: [{ name: f.team_a, abbr: f.team_a }, { name: f.team_b, abbr: f.team_b }], innings: [], players: [] });
   }
