@@ -63,7 +63,7 @@ _RUNLINE = re.compile(
 )
 _FIRST_INN_SIDE = re.compile(r"^first\s+innings\s+(?:total|runs)\s+(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I)
 _TEAM_STAT_LINE = re.compile(
-    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?:total\s+)?(?P<stat>fours?|forus|sixes?)\s+(?:line\s+)?(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?:total\s+)?(?P<stat>fours?|forus|sixes?|dismissals?)\s+(?:line\s+)?(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
 )
 # A sportsbook receipt can put the fixture and competition before an innings-market label.
 # Preserve that market's named team instead of letting the generic "total sixes" matcher eat it.
@@ -418,7 +418,8 @@ def _extract_units(raw: str, *, stake_text: str | None = None) -> float:
     amount = _AMOUNT.search(raw)
     if amount:  # 1 unit is 10,000, so 12,500 is 1.25 units
         value = float((amount["a"] or amount["b"] or amount["c"]).replace(",", "")) / _UNIT_AMOUNT
-        if 0 < value <= 1000:
+        year = amount["c"] and re.fullmatch(r"(?:19|20)\d{2}", amount["c"])  # "Bbl bet 2026" is the season, not 0.2026 units
+        if 0 < value <= 1000 and not year:
             return round(value, 4)
     if re.search(r"\bhalf\s+stakes?\b", raw, re.I):
         return 0.5
@@ -666,10 +667,11 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 "inn": 1 if market_inn in ("first", "1st") else 2 if market_inn in ("second", "2nd") else 0,
                 "side": image_stat["side"].lower(), "line": float(image_stat["line"]), **stake_bits, **fixture}
     team_stat = on_lines(_TEAM_STAT_LINE)
-    if not pick and team_stat and not (_VS.search(team_stat["team"]) or re.match(r"(?:total|match|team)\b", team_stat["team"], re.I)) and float(team_stat["line"]) >= (3.5 if team_stat["stat"].lower().startswith("six") else 5):
-        # "West Indies a fours under 22.5": a line no single player reaches is a team line
-        stat = "sixes" if team_stat["stat"].lower().startswith("six") else "fours"
-        pick = {"kind": "fancy", "team": _clean(team_stat["team"]), "market": f"team_total_{stat}", "inn": 0, "side": team_stat["side"].lower(),
+    if not pick and team_stat and not (_VS.search(team_stat["team"]) or re.match(r"(?:total|match|team)\b", team_stat["team"], re.I)) and float(team_stat["line"]) >= (3.5 if team_stat["stat"].lower().startswith(("six", "dismiss")) else 5):
+        # "West Indies a fours under 22.5" / "Adelaide dismissals over 5.5": a line no single player reaches is a team line
+        stat = team_stat["stat"].lower()
+        market = "team_dismissals" if stat.startswith("dismiss") else f"team_total_{'sixes' if stat.startswith('six') else 'fours'}"
+        pick = {"kind": "fancy", "team": _clean(team_stat["team"]), "market": market, "inn": 0, "side": team_stat["side"].lower(),
                 "line": float(team_stat["line"]), **stake_bits, **match_bits}
     runline = on_lines(_RUNLINE)
     if not pick and runline:

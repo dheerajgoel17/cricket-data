@@ -14,6 +14,12 @@ def test_a_team_over_runs_line_is_a_team_total_not_an_empty_prop():
     assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"]) == ("fancy", "team_total_runs", "Eng", "over", 438.0)
 
 
+def test_team_dismissals_is_a_team_market_and_a_season_is_not_a_stake():
+    text = "Adelaide strickers dismissals over 5.5 \n\nBbl bet 2026 \n\nAdelaide vs thunder match \n\nAvailable on stakeline.games sportsbook\n\nLive bet"
+    pick = parse_tip_text(text)
+    assert (pick["kind"], pick["market"], pick["side"], pick["line"], pick["units"]) == ("fancy", "team_dismissals", "over", 5.5, 1.0)
+
+
 def test_plural_unders_is_a_team_total_line_and_split_units_are_half_each():
     text = ("SL W v AUS W 2nd ODI\n\n#PreMatch\n\nAUS W Total Fours\n\n36 Yes ✅️\n\nAUS W 50 Over Runs\n\n336 Not 🔻\n\n"
             "5 Units evenly for both. We are atleast winning one if not two\n\nBoth picks valid only if AUS W Bats First")
