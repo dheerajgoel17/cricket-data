@@ -19,31 +19,6 @@
   "start_utc": "2026-12-19T08:30:00Z",
   "alerted_at": "2026-12-16T19:40:19.970317+00:00"
  },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_milestone||Liam Scott 50+ no|49.5|under": {
-  "edge": 0.0643,
-  "start_utc": "2026-12-18T08:15:00Z",
-  "alerted_at": "2026-12-17T07:34:54.593895+00:00"
- },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_milestone||MW Short 50+ no|49.5|under": {
-  "edge": 0.054,
-  "start_utc": "2026-12-18T08:15:00Z",
-  "alerted_at": "2026-12-17T07:34:54.593895+00:00"
- },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_milestone||L Scott 50+ no|49.5|under": {
-  "edge": 0.0522,
-  "start_utc": "2026-12-18T08:15:00Z",
-  "alerted_at": "2026-12-17T07:34:54.593895+00:00"
- },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_sixes||Liam Scott under 0.5|0.5|under": {
-  "edge": 0.1602,
-  "start_utc": "2026-12-18T08:15:00Z",
-  "alerted_at": "2026-12-17T10:36:26.027641+00:00"
- },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_fours||Mackenzie Harvey under 1.5|1.5|under": {
-  "edge": 0.0503,
-  "start_utc": "2026-12-18T08:15:00Z",
-  "alerted_at": "2026-12-17T10:36:26.027641+00:00"
- },
  "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||JR Philippe 50+ no|49.5|under": {
   "edge": 0.1267,
   "start_utc": "2026-12-19T08:15:00Z",
@@ -84,11 +59,6 @@
   "start_utc": "2026-12-19T08:15:00Z",
   "alerted_at": "2026-12-17T15:40:53.885180+00:00"
  },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_fours||Liam Scott under 1.5|1.5|under": {
-  "edge": 0.1125,
-  "start_utc": "2026-12-18T08:15:00Z",
-  "alerted_at": "2026-12-17T20:36:51.013641+00:00"
- },
  "male|Dubai Capitals|Gulf Giants|2026-12-18|batter_runs||Rehan Ahmed under 17.5|17.5|under": {
   "edge": 0.0515,
   "start_utc": "2026-12-18T14:30:00Z",
@@ -108,11 +78,6 @@
   "edge": 0.0563,
   "start_utc": "2026-12-18T14:30:00Z",
   "alerted_at": "2026-12-17T23:34:40.827750+00:00"
- },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-18|batter_milestone||GJ Maxwell 50+ no|49.5|under": {
-  "edge": 0.0935,
-  "start_utc": "2026-12-18T08:15:00Z",
-  "alerted_at": "2026-12-18T00:34:41.617368+00:00"
  },
  "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_milestone||Oliver Davies 50+ no|49.5|under": {
   "edge": 0.0886,
