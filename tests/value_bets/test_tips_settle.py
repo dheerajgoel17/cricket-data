@@ -567,6 +567,14 @@ def test_reread_keeps_the_odds_already_on_the_row():
     assert got is None or got["odds"] == 2.0
 
 
+def test_reread_does_not_clobber_the_second_play_of_a_multi_bet_post():
+    from value_bets.tips_settle import reread
+
+    tip = {"id": "tg:1:693#2", "source": "telegram", "status": "open", "kind": "fancy", "side": "under", "line": 335.5,
+           "team": "AUS W", "market": "overs_50_bf", "inn": 0, "odds": 2.0, "units": 2.5, "text": "AUS W 50 Over Runs 336 Not"}
+    assert reread(tip) is None
+
+
 def test_reread_does_not_reparse_a_structured_sheet_pick_from_its_synthetic_text():
     from value_bets.tips_settle import reread
 

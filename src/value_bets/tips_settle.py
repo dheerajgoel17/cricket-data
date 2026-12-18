@@ -1790,6 +1790,8 @@ def reread(tip: dict) -> dict[str, Any] | None:
         return None
     if tip.get("source") == "sheet":
         return None  # the sheet's pick is already structured; re-reading its synthetic text invents a different market
+    if "#" in str(tip.get("id") or ""):
+        return None  # a second play of a multi-bet post: its saved text is just that play, not the whole post
     if tip.get("status") != "open" or tip.get("parent_id") or tip.get("kind") not in ("prop", "fancy"):
         return None
     if patch := boundary_free_repair(tip):
