@@ -67,19 +67,28 @@
    }
   },
   "the_boss": {
+   "adelaide": {
+    "name": "Adelaide Strikers",
+    "seen": 1
+   },
    "heat": {
     "name": "Brisbane Heat",
     "seen": 2
+   },
+   "stars": {
+    "name": "Melbourne Stars",
+    "seen": 1
    },
    "sydney": {
     "name": "Sydney Sixers",
     "seen": 1
    }
   },
+  "x_cricketrahul7": {},
   "x_iamenaam": {
    "adelaide": {
     "name": "Adelaide Strikers",
-    "seen": 1
+    "seen": 2
    }
   }
  }
