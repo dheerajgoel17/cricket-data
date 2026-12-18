@@ -4,6 +4,15 @@ export const FORMATS = ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"];
 export const isMultiDay = (fmt) => { const name = typeof fmt === "number" ? FORMATS[fmt] : fmt; return name === "Test" || name === "FC"; };
 export const fmtIndex = (name) => FORMATS.findIndex((f) => f.toLowerCase() === String(name).toLowerCase());
 
+/** The live source's own short match key: the trailing token of its id or link (`aus-vs-nz-...-117Z` → `117Z`); a bare `117Z` stays. */
+export const sourceMatchKey = (x) => String(x || "").trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("-").pop() || "";
+
+/** Whether two ids (a short source key, our long schedule link slug, or a link) name the same match. Empty never matches. */
+export const sameSourceMatchId = (a, b) => {
+  const x = String(a || ""), y = String(b || "");
+  return !!x && !!y && (x === y || sourceMatchKey(x) === sourceMatchKey(y));
+};
+
 /** Site format names. T10/O60/O40/FC stay distinct from T20/ODI/Test. The pipeline calls a multi-day match MULTI. */
 export function canonFmt(f) {
   const s = String(f || "");
