@@ -1,26 +1,4 @@
 {
-  "held": [
-    {
-      "entry": true,
-      "first_held_at": "2026-12-18T08:03:55.514702+00:00",
-      "id": "x:2133831584046297257",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-18T07:47:48Z",
-        "source": "twitter",
-        "url": "https://x.com/iamenaam/status/2133831584046297257"
-      },
-      "last_try_at": "2026-12-18T08:08:25.977646+00:00",
-      "photo_url": "",
-      "public": true,
-      "text": "42 overs game.\n\nNo more rain please\ud83e\udd1e\n\nAUS women 340.5 UNDERS @ 1.87 Take it in sportsbook. Can't see them getting near this total #AUSWvsSLW",
-      "thread": "Quoted post: AUS women 340.5 UNDERS @ 1.87 Take it in sportsbook. Can't see them getting near this total #AUSWvsSLW",
-      "tipster_key": "x_iamenaam",
-      "tries": 2,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "entry": false,
@@ -254,7 +232,7 @@
     "CricketRahul7": 2133527585858711935,
     "Cricket___07": 2133493911696068841,
     "TradeCric": 2133828230792769661,
-    "iamenaam": 2133831584046297257,
+    "iamenaam": 2133838580325786089,
     "kad75263": 2133472061947568450
   }
 }
