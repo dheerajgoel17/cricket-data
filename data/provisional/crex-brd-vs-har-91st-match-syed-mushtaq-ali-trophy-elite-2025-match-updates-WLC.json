@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-18",
   "date": "2025-12-06",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GQ9",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "26U",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "28",
       "runs_conceded": "21",
       "sixes": "2",
+      "source_player_id": "7JM",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "1"
@@ -92,6 +96,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "M8D",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MB7",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "41",
       "runs_conceded": "20",
       "sixes": "2",
+      "source_player_id": "G2B",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "15",
       "runs_conceded": "36",
       "sixes": "1",
+      "source_player_id": "5QD",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "4",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "M8E",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "1",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "8C5",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "4"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "7AZ",
       "split_from": "3cc3f44d",
       "stumpings": "0",
       "team": "Haryana",
@@ -226,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "MCL",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "1"
@@ -245,6 +257,7 @@
       "runs": "1",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "EO",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -264,6 +277,7 @@
       "runs": "0",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "D0P",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -283,6 +297,7 @@
       "runs": "44",
       "runs_conceded": "48",
       "sixes": "1",
+      "source_player_id": "139",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "2"
@@ -302,6 +317,7 @@
       "runs": "5",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "CW",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -321,6 +337,7 @@
       "runs": "4",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "5KN",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -340,6 +357,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "173",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -359,6 +377,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5KQ",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -378,6 +397,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "60N",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -397,6 +417,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "CY",
       "split_from": "0ebaa16a",
       "stumpings": "0",
       "team": "Baroda",
@@ -417,6 +438,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "5U1",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -436,6 +458,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "A0H",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
