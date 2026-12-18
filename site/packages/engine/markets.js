@@ -194,7 +194,16 @@ export function selectMatches(store, f) {
  * "Cricket Association Stadium") or under a former name. [] when the fixture has no venue or the data has no such ground.
  */
 export function venueIndices(store, name) {
-  return store.venues.flatMap((v, i) => (sameVenue(v, name) ? [i] : []));
+  const out = new Set(store.venues.flatMap((v, i) => (sameVenue(v, name) ? [i] : [])));
+  const key = norm(String(name ?? ""));
+  if (key) {
+    for (const [canonical, aliases] of Object.entries(store.index?.venueAliases || {})) {
+      if (![canonical, ...(aliases || [])].some((v) => norm(String(v)) === key)) continue;
+      const i = store.venues.indexOf(canonical);
+      if (i >= 0) out.add(i);
+    }
+  }
+  return [...out].sort((a, b) => a - b);
 }
 
 /** Names that different grounds share: for these the town decides (``The County Ground`` alone is Derby, Chelmsford, Taunton, Hove and Beckenham). */

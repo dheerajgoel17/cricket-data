@@ -1,17 +1,19 @@
-# Data licence
+# Data licence and attribution
 
-The files under `data/` are derived from ball-by-ball data published by
-**Base** and are shared under the
-**[Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)** licence,
-the same terms Base publishes its data under (check the source for their current terms).
+The match data and the people and venue registers are derived from **Cricsheet**, the base
+ball-by-ball dataset. Cricsheet publishes its match data and registers under the
+[Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1.0/)
+(ODC-By 1.0); its XML data is under CC BY 4.0. Read the current, authoritative terms on
+Cricsheet's licensing page (linked from the dataset root configured as `BASE_DATA_URL`).
 
-If you use or redistribute this data you must:
+The derived files here are distributed under ODC-By 1.0. If you use or redistribute them:
 
-1. **Attribute** Base (the source) and this project.
-2. **Share alike**: release any derivative of the data under CC BY-SA 4.0.
-3. Indicate whether you changed it. This project reshapes ball-by-ball records into per-match and per-player
-   summaries and adds computed columns (e.g. `points`).
+1. **Attribute** Cricsheet and this project, and link to the licence.
+2. Indicate that the data was changed. This project reshapes ball-by-ball records into per-match and
+   per-player summaries and adds computed columns (for example `points`).
+3. Keep Cricsheet's notices with any copy of its data.
 
-The source code (`src/`, `tests/`, scripts, workflows, `site/`) is source-available under the Functional Source License; see `LICENSE`.
-Data in `data/provisional/` comes from contributor-supplied sources and is temporary: it is deleted once
-Base publishes the match.
+This notice does not replace Cricsheet's licence; its current terms govern its data. The source code
+(`src/`, `tests/`, scripts, workflows, `site/`) is source-available under the Functional Source
+License; see `LICENSE`. Data in `data/provisional/` comes from contributor-supplied sources and is
+temporary: it is deleted once the base dataset publishes the match.

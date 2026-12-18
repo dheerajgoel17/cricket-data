@@ -44,4 +44,4 @@ See the [getting-started guide](docs/GETTING_STARTED.md) for SQLite export and C
 
 Report a problem in [Issues](https://github.com/dheerajgoel17/cricket-data/issues) or read the [contribution guide](CONTRIBUTING.md) before submitting a patch.
 
-The data is licensed separately under [CC BY-SA 4.0](DATA_LICENSE.md), with attribution and share-alike requirements. The software is source-available under the [Functional Source License](LICENSE).
+The data is derived from Cricsheet and distributed under the [Open Data Commons Attribution License 1.0](DATA_LICENSE.md) (ODC-By 1.0), with attribution requirements. The software is source-available under the [Functional Source License](LICENSE).

@@ -85,11 +85,13 @@ jobs:
           key: site-dl7-${{ steps.day.outputs.d }}-${{ hashFiles('data/matches/*.csv.gz') }}
           restore-keys: |
             site-dl7-${{ steps.day.outputs.d }}-
-      - name: Download Base ball-by-ball and the people register (once a day, and when the records change)
+      - name: Download Base ball-by-ball and the registers (once a day, and when the records change)
         if: steps.dl.outputs.cache-hit != 'true'
         run: |
           python scripts/download_base_archive.py .sitecache/all_json.zip
-          curl -fsSL --retry 3 -o .sitecache/people.csv "$BASE_DATA_URL/register/people.csv" || echo "::warning::people.csv unavailable, so no player photos"
+          for f in people.csv names.csv venues.csv venue_names.csv; do
+            curl -fsSL --retry 3 -o ".sitecache/$f" "$BASE_DATA_URL/register/$f" || echo "::warning::$f unavailable, so its register enrichment is skipped"
+          done
       - name: Refresh verified player portraits stored as stock avatars
         id: portraits
         if: github.event_name != 'pull_request'
