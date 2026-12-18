@@ -29,7 +29,7 @@ _VS = re.compile(
     re.I,
 )
 _PROP = re.compile(
-    r"([A-Za-z][A-Za-z .'-]{1,40}?(?:\s+(?:U|Under\s?)\d{2})?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)"
+    r"([A-Za-z][A-Za-z .'-]{1,40}?(?:\s+(?:U|Under\s?)\d{2})?)\s+\b(over|under|overs|unders|o|u)\b\s+(\d+(?:\.\d+)?)"
     r"(?:\s+\b(runs?|balls?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?",
     re.I,
 )
@@ -37,7 +37,7 @@ _TEAM_MARKET = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?(?:\s+U19)?)\s+"
     r"(?:(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?"
     r"(?:(?P<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+(?:runs?|total))?|(?:team\s+(?:total\s+)?|total\s+)(?P<stat>runs|fours|sixes)|innings\s+total|(?P<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)"
-    r"\s*[:–—-]?\s*(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>over|under|yes|not|no|o|u))"
+    r"\s*[:–—-]?\s*(?:(?P<side>over|under|overs|unders|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>over|under|overs|unders|yes|not|no|o|u))"
     r"(?=$|[\s✅🔻@])", re.I,
 )
 _TO_SCORE = re.compile(
@@ -77,6 +77,9 @@ _IMAGE_TOTAL = re.compile(r"^Image market:\s*(first|second) innings - ([A-Za-z][
 _BUNDLE_TEAM_LINE = re.compile(r"^([A-Za-z][A-Za-z .'-]{1,35})\s+(\d+(?:\.\d+)?)\s+(yes|not|no|over|under)\b", re.I)
 _STAKED_RUNLINE = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z .'-]{1,30})\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|overs?|unders?)\s*[!✅]*$", re.I,
+)
+_TEAM_LINE_FIRST = re.compile(  # "AUS women 340.5 UNDERS @ 1.87 Take it in sportsbook"
+    r"^(?P<team>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|overs?|unders?|over|under)\b", re.I,
 )
 _WINNER_PREFIX = re.compile(
     r"^(?P<act>backed|backing|laid|laying)(?:\s+(?:again|more))?\s+"
@@ -301,9 +304,9 @@ def _half(side_word: str, line: float) -> float:
 
 def _side(s: str) -> str | None:
     t = (s or "").lower()
-    if t in ("o", "over"):
+    if t in ("o", "over", "overs"):
         return "over"
-    if t in ("u", "under"):
+    if t in ("u", "under", "unders"):
         return "under"
     return None
 
@@ -387,6 +390,9 @@ _LOW_STAKE = re.compile(
 
 
 def _extract_units(raw: str, *, stake_text: str | None = None) -> float:
+    split = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u|points?)\s+(?:evenly|equally|each)\s+(?:for|between)\s+(?:both|the two|the 2|two)\b", raw, re.I)
+    if split:  # "5 Units evenly for both" is 2.5 on each of the two picks
+        return round(float(split.group(1)) / 2, 4)
     patterns = [
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b", re.I),
         re.compile(r"\b(\d+(?:\.\d+)?)\s+stake[sa]?\b", re.I),
@@ -765,6 +771,12 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 name = re.sub(r"\s+to\s+score$", "", name, flags=re.I)  # "Wolvaardt To Score Over 53.5": her runs; no side scores under 100 in a full innings
                 pick = {"kind": "prop", "side": side, "line": line, "player_name": name, "stat": stat, **stake_bits, **match_bits}
 
+    exchange_team = next((m for ln in lines if (m := _TEAM_LINE_FIRST.match(ln))), None)
+    if not pick and exchange_team and _names_side(exchange_team["team"]):
+        side = _side(exchange_team["side"])
+        if side:
+            pick = {"kind": "fancy", "side": side, "line": float(exchange_team["line"]), "team": _clean(exchange_team["team"]),
+                    "market": "team_total_runs", "inn": 0, **stake_bits, **match_bits}
     if not pick:
         fancy = re.compile(
             r"\b(?:total|team\s*runs?|innings|fancy|session)\b\s+(?:([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+)?"
