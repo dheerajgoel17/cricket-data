@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, gapShown, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
-  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue, isPastMaxLength,
+  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue, isPastMaxLength, liveOnHome,
 } from "@cricket/engine/live.js";
 import { sameFixture } from "@cricket/engine/lines.js";
 import { sourceMatchKey, sameSourceMatchId } from "@cricket/engine/util.js";
@@ -1977,6 +1977,15 @@ test("source and schedule ids may spell the same match as a short key or a long 
   assert.equal(sameSourceMatchId("117Z", "aus-vs-nz-2nd-test-2026-27-match-updates-117Z"), true);
   assert.equal(sameSourceMatchId("117Z", "10MH"), false);
   assert.equal(sameSourceMatchId("", ""), false);
+});
+
+test("liveOnHome keeps a live match only once the source has score evidence or names a session break", () => {
+  assert.equal(liveOnHome({ status: "live", teams: [{ name: "A", display: "12/1" }, { name: "B", display: "" }] }), true);
+  assert.equal(liveOnHome({ status: "live", teams: [{ name: "A", display: "" }, { name: "B", display: "" }] }), false, "the toss only, both yet to bat: keep it off Home");
+  assert.equal(liveOnHome({ status: "live", teams: [], session: "Stumps" }), true);
+  assert.equal(liveOnHome({ status: "live", teams: [], session: "Score paused", scorePaused: true }), false, "our own paused badge is not source evidence");
+  assert.equal(liveOnHome({ status: "final", teams: [{ name: "A", display: "12/1" }] }), false);
+  assert.equal(liveOnHome(null), false);
 });
 
 test("the highest stand and the 1st-wicket fall read the scorecard's fow, not the innings rows (which carry none)", () => {

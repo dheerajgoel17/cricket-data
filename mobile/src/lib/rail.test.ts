@@ -29,6 +29,12 @@ describe("buildRail", () => {
     expect(ids(buildRail({ fixtures, lines: FIXTURE_BOOKS, live, now: NOW }))).toEqual(["pak-sl", "ind-nz", "ire-nam"]);
   });
 
+  test("a live match with no score yet (both yet to bat) stays off Home", () => {
+    const live: any = scored(["Pakistan", "Sri Lanka", -1, "live"]);
+    live.matches[0].teams.forEach((t: any) => { t.display = ""; t.runs = null; t.wkts = null; });
+    expect(ids(buildRail({ fixtures, lines: FIXTURE_BOOKS, live, now: NOW }))).not.toContain("pak-sl");
+  });
+
   test("empty book feed → empty rail (no source-only fallback)", () => {
     expect(ids(buildRail({ fixtures, lines: noBooks, live: null, now: NOW }))).toEqual([]);
   });

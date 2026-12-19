@@ -1404,6 +1404,16 @@ export function teamTotalsPresent(match) {
 }
 
 /**
+ * Home shows a live match only when the source is giving live evidence for it: a side's score on the card, or a named
+ * session break (Stumps, Lunch, Tea, Drinks, Rain delay, Innings break). A row the source still calls Live with only
+ * the toss done and both sides "yet to bat" stays in /api/live, search and its fixture page, and comes onto Home when
+ * a score arrives. Our own `Score paused` badge is not a source session.
+ */
+export function liveOnHome(hit) {
+  return hit?.status === "live" && !hit.scorePaused && (!!hit.session || (hit.teams || []).some((t) => String(t?.display || "").trim() !== ""));
+}
+
+/**
  * Merge hourly board-score rows into a /api/live body for priced gaps Source A did not score.
  * Source A wins when it already has team totals; board rows only fill holes (never replace).
  */

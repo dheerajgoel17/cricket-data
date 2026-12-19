@@ -2,7 +2,7 @@
 // The Home rail's order, built from the shared pieces: engine matching (`live.js`, `lines.js`) and the ranking in site/src/lib/priority.ts.
 // The composition below mirrors `usePricedFixtures` (site/src/hooks/useEngine.ts) and `useHomeRail` (site/src/hooks/useHomeRail.ts), which are
 // React hooks and cannot be imported. Phase 1 moves it into the engine so there is one copy; until then a change to those two files needs the same change here.
-import { fixtureInBooks, bookFixtures, liveForFixture, teamTotalsPresent } from "@cricket/engine/live.js";
+import { fixtureInBooks, bookFixtures, liveForFixture, liveOnHome, teamTotalsPresent } from "@cricket/engine/live.js";
 import { keepMsFor } from "@cricket/engine/lines.js";
 import { seriesChips as sharedSeriesChips } from "@cricket/engine/props-view.js";
 import { countPhases, phaseOf, pickHomePhase, type HomePhase } from "@site/lib/home-phase";
@@ -78,7 +78,15 @@ export function buildRail({ fixtures, lines, live, rail = DEFAULT_RAIL, home = n
   const arranged = arrangeFixtures(keepFinished(priced.filter((f) => stateOf(f) === "final"), now).concat(priced.filter((f) => stateOf(f) !== "final")), stateOf, home, rail, now)
     .concat(arrangeFixtures(ranked.filter((f) => !hasPrices(f) && stateOf(f) === "live"), stateOf, home, rail, now));
   const upcoming = new Set(arranged.filter((f) => stateOf(f) === "upcoming" && Date.parse(f.start) < now + SHOW_AHEAD_MS));
-  const shown = arranged.filter((f) => { const state = stateOf(f); return state !== "upcoming" || upcoming.has(f); });
+  const shown = arranged.filter((f) => {
+    const state = stateOf(f);
+    if (state === "upcoming") return upcoming.has(f);
+    if (state === "live") {
+      const hit = liveOf(f);
+      if (hit && !liveOnHome(hit)) return false;
+    }
+    return true;
+  });
   // Match the price eligibility used by the web fixture page.
   const matchOf = (f: any) => { const hit = liveOf(f); return hit && (hit.status === "live" || hasPrices(f)) ? hit : null; };
   return shown.map((f) => ({ fixture: f, state: stateOf(f), live: matchOf(f), noProps: !hasPrices(f) }));

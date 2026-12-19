@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { fixtureState, usePricedFixtures } from "@/hooks/useEngine";
 import { useLiveDoc } from "@/hooks/useLive";
 import { useRail } from "@/hooks/useRail";
-import { liveForFixture } from "@cricket/engine/live.js";
+import { liveForFixture, liveOnHome } from "@cricket/engine/live.js";
 import { keepMsFor } from "@cricket/engine/lines.js";
 import { arrangeFixtures, homeTeam, rankFixtures } from "@/lib/priority";
 
@@ -57,7 +57,15 @@ export function useHomeRail(): { ready: boolean; fixtures: any[] } {
       .concat(arrangeFixtures(ranked.filter((f) => f.noProps && stateOf(f) === "live"), stateOf, homeTeam(), rail));
     const upcoming = arranged.filter((f) => stateOf(f) === "upcoming" && Date.parse(f.start) < now + SHOW_AHEAD_MS);
     const cap = new Set(upcoming);
-    return arranged.filter((f) => stateOf(f) !== "upcoming" || cap.has(f));
+    return arranged.filter((f) => {
+      const state = stateOf(f);
+      if (state === "upcoming") return cap.has(f);
+      if (state === "live") {
+        const hit = liveForFixture(live.data, f);
+        if (hit && !liveOnHome(hit)) return false;
+      }
+      return true;
+    });
   }, [ready, fx, live.data, rail]);
   return { ready, fixtures };
 }
