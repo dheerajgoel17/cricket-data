@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-19 23:00 IST
+# Cricket value bets - 2026-12-20 00:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -7,14 +7,14 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **smarkets**: ok, 696 prices
 - **feedl**: ok, 828 prices, 25 events
 - **feedk**: ok, 212 prices, 8 events
-- **feedg**: ok, 48 prices, 7 events
-- **feedj**: ok, 606 prices, 8 events
+- **feedg**: ok, 48 prices, 6 events
+- **feedj**: ok, 528 prices, 7 events
 - **feede**: ok, 866 prices, 21 events
-- **feedh**: ok, 2114 prices, 62 events
+- **feedh**: ok, 2114 prices, 74 events
 - **feedf**: ok, 402 prices, 13 events
-- **feedi**: ok, 2594 prices, 43 events
+- **feedi**: ok, 2226 prices, 41 events
 
-Matches starting in next 168h: **42**, markets priced: **513**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **42**, markets priced: **501**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,4 +40,4 @@ Matches starting in next 168h: **42**, markets priced: **513**, value bets: **7*
 
 Unmatched team names (add to mappings/teams.csv): Amucc (male), Dm Jamali Region (male), Melbourne Pirates (male), Melbourne Wolves (male), Mountaineers (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Westside Falcons (male)
 
-Runtime 253.0s. Snapshot: `odds_20261219T173047Z.jsonl.gz`
+Runtime 269.8s. Snapshot: `odds_20261219T183051Z.jsonl.gz`

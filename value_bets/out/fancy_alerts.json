@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T17:37:06Z",
+ "generated_at_utc": "2026-12-19T18:37:25Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -326,6 +326,29 @@
    "chance": 0.8002,
    "edge": 0.2243,
    "edge_pct": 22.4,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-22-india-v-sri-lanka|first_over||0|under",
+   "fixture_id": "2026-12-22-india-v-sri-lanka",
+   "match": "India vs Sri Lanka",
+   "format": "T20",
+   "series": "",
+   "start_utc": "2026-12-22T13:30:00Z",
+   "start_ist": "2026-12-22 19:00 IST",
+   "key": "first_over",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 7.5,
+   "best_odds": 1.9,
+   "best_source": "VBET",
+   "hits": 23,
+   "played": 34,
+   "window": 20,
+   "chance": 0.6364,
+   "edge": 0.2091,
+   "edge_pct": 20.9,
    "bat_first": false
   },
   {
