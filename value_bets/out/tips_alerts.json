@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T08:14:16Z",
+ "generated_at_utc": "2026-12-19T08:24:47Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-11-04T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-04T18:00:00Z",
-   "hours_after_end": 1070.2,
+   "hours_after_end": 1070.4,
    "kind": "prop",
    "market": ""
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-11-04T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-05T00:00:00Z",
-   "hours_after_end": 1064.2,
+   "hours_after_end": 1064.4,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -25,7 +25,7 @@
    "start_utc": "2026-11-10T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-10T18:00:00Z",
-   "hours_after_end": 926.2,
+   "hours_after_end": 926.4,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -34,7 +34,7 @@
    "start_utc": "2026-11-12T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-12T18:00:00Z",
-   "hours_after_end": 878.2,
+   "hours_after_end": 878.4,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -43,7 +43,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 850.2,
+   "hours_after_end": 850.4,
    "kind": "prop",
    "market": ""
   },
@@ -52,7 +52,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 850.2,
+   "hours_after_end": 850.4,
    "kind": "prop",
    "market": ""
   },
@@ -61,7 +61,7 @@
    "start_utc": "2026-11-14T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-14T18:00:00Z",
-   "hours_after_end": 830.2,
+   "hours_after_end": 830.4,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -70,7 +70,7 @@
    "start_utc": "2026-11-15T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-16T00:00:00Z",
-   "hours_after_end": 800.2,
+   "hours_after_end": 800.4,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -79,7 +79,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 662.2,
+   "hours_after_end": 662.4,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -88,7 +88,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 662.2,
+   "hours_after_end": 662.4,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -97,7 +97,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 662.2,
+   "hours_after_end": 662.4,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -106,7 +106,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 610.2,
+   "hours_after_end": 610.4,
    "kind": "prop",
    "market": ""
   },
@@ -115,7 +115,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 610.2,
+   "hours_after_end": 610.4,
    "kind": "prop",
    "market": ""
   },
@@ -124,7 +124,7 @@
    "start_utc": "2026-11-27T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-27T18:00:00Z",
-   "hours_after_end": 518.2,
+   "hours_after_end": 518.4,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -133,7 +133,7 @@
    "start_utc": "2026-11-28T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-28T18:00:00Z",
-   "hours_after_end": 494.2,
+   "hours_after_end": 494.4,
    "kind": "fancy",
    "market": "overs_20"
   }
@@ -216,6 +216,7 @@
   "bhr-vs-nep-a-final-gelephu-mens-t20i-series-2026-match-updates-15J3": "2026-12-16T14:37:06Z",
   "bhu-vs-mdv-1st-t20i-bhutan-t20i-tri-series-2026-match-updates-15GU": "2026-12-16T14:37:06Z",
   "bhu-vs-mdv-5th-t20i-bhutan-t20i-tri-series-2026-match-updates-15GY": "2026-12-18T07:18:39Z",
+  "bhu-vs-mdv-eliminator-1-bhutan-t20i-tri-series-2026-match-updates-15H0": "2026-12-19T08:19:11Z",
   "bihr-vs-brd-29th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1427": "2026-12-16T14:37:06Z",
   "bihr-vs-tn-12th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141Q": "2026-12-16T14:37:06Z",
   "brd-vs-vid-5th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141F": "2026-12-16T14:37:06Z",
