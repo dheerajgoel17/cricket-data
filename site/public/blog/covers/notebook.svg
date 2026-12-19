@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
+  <title id="t">Fancy Journal — the notebook</title>
+  <rect width="1200" height="630" fill="#f3eedf"/>
+  <rect x="0" y="0" width="1200" height="14" fill="#111813"/>
+  <text x="64" y="72" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="28" letter-spacing="3" font-weight="700" fill="#111813">FANCY JOURNAL  /  ISSUE 001</text>
+  <text x="56" y="246" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="148" font-weight="900" fill="#111813">THE</text>
+  <text x="56" y="392" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="148" font-weight="900" fill="#111813">NOTEBOOK</text>
+  <text x="64" y="480" font-family="Georgia, serif" font-style="italic" font-size="36" fill="#111813">Cricket is a long conversation.</text>
+  <text x="64" y="526" font-family="Georgia, serif" font-style="italic" font-size="36" fill="#111813">This is where we keep notes.</text>
+  <circle cx="988" cy="330" r="150" fill="#e54121"/>
+  <path d="M834 196 C914 294 914 366 1034 464" fill="none" stroke="#f3eedf" stroke-width="5"/>
+  <path d="M860 176 C940 274 940 386 1060 486" fill="none" stroke="#f3eedf" stroke-width="3" stroke-dasharray="8 11"/>
+  <path d="M822 210 C860 290 922 382 1014 458" fill="none" stroke="#f3eedf" stroke-width="3"/>
+  <path d="M908 177 C986 260 1006 384 1066 442" fill="none" stroke="#111813" stroke-width="3" stroke-dasharray="2 11" opacity=".65"/>
+  <rect x="64" y="588" width="1064" height="2" fill="#111813"/>
+  <text x="64" y="617" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="22" letter-spacing="2" fill="#5b5b50">FANCY.CASH  /  NOTES FROM THE LONG GAME</text>
+</svg>

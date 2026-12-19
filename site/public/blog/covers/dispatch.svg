@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
+  <title id="t">What a scorecard still cannot tell you</title>
+  <rect width="1200" height="630" fill="#f3eedf"/>
+  <rect x="0" y="0" width="1200" height="14" fill="#111813"/>
+  <text x="64" y="83" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="28" letter-spacing="3" font-weight="700" fill="#111813">FANCY JOURNAL  /  FIELD NOTES</text>
+  <text x="56" y="247" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="138" font-weight="900" fill="#111813">WHAT A</text>
+  <text x="56" y="374" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="138" font-weight="900" fill="#111813">SCORECARD</text>
+  <text x="56" y="501" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="138" font-weight="900" fill="#e54121">MISSES</text>
+  <g transform="translate(765 207)">
+    <rect x="0" y="170" width="44" height="100" fill="#173f31"/>
+    <rect x="66" y="120" width="44" height="150" fill="#173f31"/>
+    <rect x="132" y="60" width="44" height="210" fill="#173f31"/>
+    <rect x="198" y="15" width="44" height="255" fill="#173f31"/>
+    <circle cx="22" cy="130" r="12" fill="#e54121"/>
+    <circle cx="88" cy="92" r="12" fill="#e54121"/>
+    <circle cx="154" cy="39" r="12" fill="#e54121"/>
+    <circle cx="220" cy="0" r="12" fill="#e54121"/>
+    <rect x="0" y="275" width="242" height="2" fill="#111813"/>
+    <text x="0" y="318" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#111813">The rest is context.</text>
+  </g>
+  <text x="64" y="602" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="22" letter-spacing="2" fill="#5b5b50">FANCY.CASH  /  NOTES FROM THE LONG GAME</text>
+</svg>

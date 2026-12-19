@@ -2,9 +2,10 @@
 // text body that the app replaces on load), so a crawler or a link preview sees the page without running the app. Static pages, the upcoming fixtures and the
 // biggest players, teams and competitions of the sitemap. Every other path still gets the app's shell (dist/index.html), which sets its tags in the browser.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { markdownToHtml, parseBlogDocument } from "../packages/engine/blog.js";
 import { BRAND, DEFAULT_DESC, ROUTES, TAGLINE, fullTitle, pageMeta, shareMetas } from "../src/lib/seo.js";
 import { bookFixtures, fixtureInBooks } from "@cricket/engine/live.js";
 import { isFixtureId, keepMsFor } from "@cricket/engine/lines.js";
@@ -30,7 +31,17 @@ export function headTags({ title, description, url = "", image = "", type = "web
   ].filter(Boolean).join("\n    ");
 }
 
-const NAV = [["/", "Fixtures and hot props"], ["/players", "Players"], ["/teams", "Teams and venues"], ["/leagues", "Leagues"], ["/competitions", "Competitions"], ["/glossary", "Stats explained"], ["/about", "Rules and data"]];
+export const JOURNAL_DIR = join(import.meta.dirname, "..", "content", "blog");
+/** Every Journal story, from the same Markdown files the app imports. */
+export function journalPosts() {
+  if (!existsSync(JOURNAL_DIR)) return [];
+  return readdirSync(JOURNAL_DIR).filter((f) => f.endsWith(".md")).map((file) => {
+    const post = parseBlogDocument(readFileSync(join(JOURNAL_DIR, file), "utf8"), file.replace(/\.md$/, ""));
+    return { ...post, html: markdownToHtml(post.body) };
+  }).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(a.slug).localeCompare(String(b.slug)));
+}
+
+const NAV = [["/", "Fixtures and hot props"], ["/blog", "Fancy Journal"], ["/players", "Players"], ["/teams", "Teams and venues"], ["/leagues", "Leagues"], ["/competitions", "Competitions"], ["/glossary", "Stats explained"], ["/about", "Rules and data"]];
 
 /** A short text body for crawlers; the app replaces it as soon as it starts. */
 export function bodyHtml(h1, text) {
@@ -83,6 +94,28 @@ export function pages({ site, index, fixtures, sitemap }) {
   for (const [seg, r] of Object.entries(ROUTES)) {
     if (!seg) continue;
     out.push([seg, { title: r.title, description: r.description, url: abs(`/${seg}`), image, noindex: !!r.noindex, jsonld: site ? [crumbs(site, [[BRAND, "/"], [r.title, `/${seg}`]])] : [] }]);
+  }
+  const posts = journalPosts();
+  const blogIndex = out.find(([path]) => path === "blog");
+  if (blogIndex) {
+    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Fancy Journal</p><h1>Fancy Journal</h1><p>Cricket, prices and the spaces in between.</p>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}</main>`;
+  }
+  for (const p of posts) {
+    const path = `/blog/${p.slug}`;
+    const title = `${p.title} | ${BRAND}`;
+    const description = p.excerpt || pageMeta(path, title).description;
+    out.push([`blog/${p.slug}`, {
+      title, description, url: abs(path), ogUrl: abs(path), image: site ? `${site}${p.cover || "/og.png"}` : "",
+      type: "article", h1: p.title,
+      body: `<main><p><a href="/blog">Fancy Journal</a> / ${esc(p.category)}</p><article><h1>${esc(p.title)}</h1><p>${esc(p.excerpt)}</p>${p.html}</article></main>`,
+      jsonld: [
+        { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, datePublished: p.date,
+          dateModified: p.date, articleSection: p.category, author: { "@type": "Person", name: p.author },
+          publisher: { "@type": "Organization", name: BRAND, url: site || undefined },
+          mainEntityOfPage: site ? `${site}${path}` : undefined, image: site ? `${site}${p.cover || "/og.png"}` : undefined },
+        ...(site ? [crumbs(site, [[BRAND, "/"], ["Fancy Journal", "/blog"], [p.title, path]])] : []),
+      ],
+    }]);
   }
   for (const f of Array.isArray(fixtures) ? fixtures : []) {
     const name = `${f.a} v ${f.b}`, path = `/fixture/${f.id}`;
