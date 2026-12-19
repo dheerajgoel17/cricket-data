@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T08:41:10Z",
+ "generated_at_utc": "2026-12-19T08:51:59Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-11-04T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-04T18:00:00Z",
-   "hours_after_end": 1070.7,
+   "hours_after_end": 1070.9,
    "kind": "prop",
    "market": ""
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-11-04T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-05T00:00:00Z",
-   "hours_after_end": 1064.7,
+   "hours_after_end": 1064.9,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -25,7 +25,7 @@
    "start_utc": "2026-11-10T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-10T18:00:00Z",
-   "hours_after_end": 926.7,
+   "hours_after_end": 926.9,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -34,7 +34,7 @@
    "start_utc": "2026-11-12T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-12T18:00:00Z",
-   "hours_after_end": 878.7,
+   "hours_after_end": 878.9,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -43,7 +43,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 850.7,
+   "hours_after_end": 850.9,
    "kind": "prop",
    "market": ""
   },
@@ -52,7 +52,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 850.7,
+   "hours_after_end": 850.9,
    "kind": "prop",
    "market": ""
   },
@@ -61,7 +61,7 @@
    "start_utc": "2026-11-14T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-14T18:00:00Z",
-   "hours_after_end": 830.7,
+   "hours_after_end": 830.9,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -70,7 +70,7 @@
    "start_utc": "2026-11-15T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-16T00:00:00Z",
-   "hours_after_end": 800.7,
+   "hours_after_end": 800.9,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -79,7 +79,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 662.7,
+   "hours_after_end": 662.9,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -88,7 +88,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 662.7,
+   "hours_after_end": 662.9,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -97,7 +97,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 662.7,
+   "hours_after_end": 662.9,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -106,7 +106,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 610.7,
+   "hours_after_end": 610.9,
    "kind": "prop",
    "market": ""
   },
@@ -115,7 +115,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 610.7,
+   "hours_after_end": 610.9,
    "kind": "prop",
    "market": ""
   },
@@ -124,7 +124,7 @@
    "start_utc": "2026-11-27T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-27T18:00:00Z",
-   "hours_after_end": 518.7,
+   "hours_after_end": 518.9,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -133,7 +133,7 @@
    "start_utc": "2026-11-28T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-28T18:00:00Z",
-   "hours_after_end": 494.7,
+   "hours_after_end": 494.9,
    "kind": "fancy",
    "market": "overs_20"
   }
@@ -197,6 +197,7 @@
   "andr-vs-rlys-26th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1424": "2026-12-16T14:37:06Z",
   "ap-vs-mnp-3rd-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XK": "2026-12-16T14:37:06Z",
   "ap-vs-nagl-4th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XL": "2026-12-16T14:37:06Z",
+  "asm-vs-kar-34th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142F": "2026-12-19T08:51:57Z",
   "asm-vs-ker-4th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141J": "2026-12-16T14:37:06Z",
   "asm-vs-odsa-20th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1421": "2026-12-16T14:37:06Z",
   "aus-w-vs-sl-w-1st-odi-australia-women-tour-of-sri-lanka-2026-match-updates-157V": "2026-12-16T14:37:06Z",
@@ -208,6 +209,7 @@
   "banwu19-vs-nepwu19-8th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EX": "2026-12-16T14:37:06Z",
   "banwu19-vs-uaewu19-11th-youth-t20-womens-u19-asia-cup-2026-match-updates-15F0": "2026-12-16T14:37:06Z",
   "ben-vs-kar-17th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141Y": "2026-12-16T14:37:06Z",
+  "ben-vs-odsa-36th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142H": "2026-12-19T08:51:57Z",
   "ben-vs-up-1st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141G": "2026-12-16T14:37:06Z",
   "bhr-vs-bhu-2nd-t20i-bhutan-t20i-tri-series-2026-match-updates-15GV": "2026-12-16T14:37:06Z",
   "bhr-vs-bhu-4th-t20i-bhutan-t20i-tri-series-2026-match-updates-15GX": "2026-12-16T14:37:06Z",
@@ -258,6 +260,7 @@
   "jk-vs-mum-30th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1428": "2026-12-16T14:37:06Z",
   "jsy-vs-nam-18th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156G": "2026-12-16T14:37:06Z",
   "kar-vs-tri-3rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141I": "2026-12-16T14:37:06Z",
+  "ker-vs-tri-35th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142G": "2026-12-19T08:51:57Z",
   "ker-vs-up-19th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1420": "2026-12-16T14:37:06Z",
   "kuw-vs-uae-20th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156I": "2026-12-16T14:37:06Z",
   "lab-vs-lae-2nd-t20-national-t20-cup-silver-2026-match-updates-15NI": "2026-12-18T10:47:58Z",
@@ -281,6 +284,7 @@
   "pak-w-vs-wi-w-2nd-odi-pakistan-women-tour-of-west-indies-2026-match-updates-1586": "2026-12-17T23:46:10Z",
   "pakwu19-vs-slwu19-1st-semi-final-womens-u19-asia-cup-2026-match-updates-15F2": "2026-12-18T08:21:13Z",
   "pdc-vs-tri-18th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141Z": "2026-12-16T14:37:06Z",
+  "pdc-vs-up-33rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142E": "2026-12-19T08:51:57Z",
   "phi-vs-sin-3rd-t20i-thailand-invitational-t20i-series-2026-match-updates-15OD": "2026-12-19T06:21:00Z",
   "phi-vs-thai-2nd-t20i-thailand-invitational-t20i-series-2026-match-updates-15OC": "2026-12-18T09:49:26Z",
   "rlys-vs-utk-11th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141P": "2026-12-16T14:37:06Z",
