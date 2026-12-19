@@ -1,51 +1,44 @@
-# Cricket value bets - 2026-12-19 16:01 IST
+# Cricket value bets - 2026-12-19 17:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 24 prices
-- **smarkets**: ok, 470 prices
-- **feedl**: ok, 566 prices, 12 events
+- **smarkets**: ok, 411 prices
+- **feedl**: ok, 505 prices, 12 events
 - **feedk**: ok, 200 prices, 6 events
-- **feede**: ok, 510 prices, 11 events
-- **feedg**: ok, 48 prices, 7 events
-- **feedh**: ok, 1172 prices, 21 events
-- **feedj**: ok, 568 prices, 8 events
-- **feedf**: ok, 402 prices, 10 events
-- **feedi**: ok, 1648 prices, 22 events
+- **feedg**: ok, 40 prices, 5 events
+- **feede**: ok, 448 prices, 11 events
+- **feedh**: ok, 1056 prices, 20 events
+- **feedj**: ok, 469 prices, 8 events
+- **feedf**: ok, 332 prices, 10 events
+- **feedi**: ok, 1469 prices, 22 events
 
-Matches starting in next 168h: **16**, markets priced: **317**, value bets: **10** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **17**, markets priced: **276**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-19 17:30 IST | South Africa (W) vs India (W) | To score a Half-Century | Pratika Rawal 50+ no | 1.47 @ feedk_leoal | 1.39 | 0.7615 | 5.9% | 2.00% | medium |
 | 12-20 10:00 IST | Sri Lanka W vs Australia W | 1st innings - Voll, Georgia to score 50 | Georgia Voll 50+ no | 1.55 @ feedf_p | 1.43 | 0.7343 | 8.4% | 2.00% | medium |
 | 12-20 10:00 IST | Sri Lanka W vs Australia W | 1st innings - Voll, Georgia total | Georgia Voll under 38.5 | 1.90 @ feedf_p | 1.77 | 0.6459 | 7.5% | 2.00% | medium |
 | 12-20 10:00 IST | Sri Lanka W vs Australia W | 1st innings - Litchfield, Phoebe to score 50 | Phoebe Litchfield 50+ no | 1.65 @ feedf_p | 1.56 | 0.6974 | 6.0% | 2.00% | medium |
 | 12-20 10:00 IST | Sri Lanka W vs Australia W | 1st innings - Litchfield, Phoebe total | Phoebe Litchfield under 40.5 | 1.90 @ feedf_p | 1.80 | 0.6235 | 5.6% | 1.54% | medium |
 | 12-20 10:00 IST | Sri Lanka W vs Australia W | P Litchfield Run Adv | P Litchfield under 41.5 | 1.87 @ feedf_f | 1.77 | 0.6311 | 5.5% | 1.57% | medium |
-| 12-20 20:00 IST | Abu Dhabi Knight Riders vs Gulf Giants | 1st innings - Kalyan, Sagar total | Sagar Kalyan under 15.5 | 1.90 @ feedf_p | 1.79 | 0.6309 | 6.2% | 1.72% | medium |
 | 12-20 23:30 IST | West Indies W vs Pakistan W | 1st innings - Grimmond, Realeanna total | Realeanna Grimmond under 21.5 | 1.90 @ feedf_p | 1.78 | 0.6374 | 6.8% | 1.87% | medium |
-| 12-21 03:30 IST | New Zealand vs Bangladesh | Nigar Sultana Joty To Score 50 | Nigar Sultana Joty 50+ yes | 5.00 @ feede_lb | 4.38 | 0.2217 | 14.2% | 0.89% | medium |
-| 12-21 03:30 IST | New Zealand (W) vs Bangladesh (W) | New Zealand (W) top batsman (New Zealand Women) | Brooke Halliday | 9.60 @ smarkets | 8.76 | 0.1556 | 7.7% | 0.23% | medium |
+| 12-21 03:30 IST | New Zealand W vs Bangladesh W | 1st innings - Sultana Joty, Nigar to score 50 | Nigar Sultana Joty 50+ yes | 4.85 @ feedf_p | 4.30 | 0.2217 | 12.7% | 0.83% | medium |
 
 ### Why / notes per bet
-- **South Africa (W) vs India (W) / To score a Half-Century / Pratika Rawal 50+ no** - why: Model 76% vs market 69% for 50+ runs; form 45.1 runs/inn recency-weighted ODI (n_eff 18.6; last 5: 0, 59, 61, 100, 46), bats in 89% of games played. Notes: 5 market source(s) for fair price; model 0.761 vs market 0.686; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **Sri Lanka W vs Australia W / 1st innings - Voll, Georgia to score 50 / Georgia Voll 50+ no** - why: Model 73% vs market 67% for 50+ runs; form 42.9 runs/inn recency-weighted ODI (n_eff 13.3; last 5: 73, 29, 11, 131, 19), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 51.0; vs Sri Lanka Women: 1 inns avg 73.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 97%. Notes: 4 market source(s) for fair price; model 0.734 vs market 0.670; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 99% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
-- **Sri Lanka W vs Australia W / 1st innings - Voll, Georgia total / Georgia Voll under 38.5** - why: Model 65% vs market 50% for under 38.5 runs; form 42.9 runs/inn recency-weighted ODI (n_eff 13.3; last 5: 73, 29, 11, 131, 19), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 51.0; vs Sri Lanka Women: 1 inns avg 73.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 97%. Notes: 4 market source(s) for fair price; model 0.646 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 99% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
-- **Sri Lanka W vs Australia W / 1st innings - Litchfield, Phoebe to score 50 / Phoebe Litchfield 50+ no** - why: Model 70% vs market 60% for 50+ runs; form 48.0 runs/inn recency-weighted ODI (n_eff 20.1; last 5: 87, 59, 70, 77, 68), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 73.0; vs Sri Lanka Women: 1 inns avg 87.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 97%. Notes: 5 market source(s) for fair price; model 0.697 vs market 0.597; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 99% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
-- **Sri Lanka W vs Australia W / 1st innings - Litchfield, Phoebe total / Phoebe Litchfield under 40.5** - why: Model 62% vs market 50% for under 40.5 runs; form 48.0 runs/inn recency-weighted ODI (n_eff 20.1; last 5: 87, 59, 70, 77, 68), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 73.0; vs Sri Lanka Women: 1 inns avg 87.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 97%. Notes: 3 market source(s) for fair price; model 0.624 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 99% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
-- **Sri Lanka W vs Australia W / P Litchfield Run Adv / P Litchfield under 41.5** - why: Model 63% vs market 51% for under 41.5 runs; form 48.0 runs/inn recency-weighted ODI (n_eff 20.1; last 5: 87, 59, 70, 77, 68), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 73.0; vs Sri Lanka Women: 1 inns avg 87.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 97%. Notes: 2 market source(s) for fair price; model 0.631 vs market 0.509; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 99% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
-- **Abu Dhabi Knight Riders vs Gulf Giants / 1st innings - Kalyan, Sagar total / Sagar Kalyan under 15.5** - why: Model 63% vs market 50% for under 15.5 runs; form 14.6 runs/inn recency-weighted T20 (n_eff 10.6; last 5: 9, 10, 16, 22, 8), bats in 87% of games played; at Dubai International Cricket Stadium, Dubai: 5 inns avg 13.8; vs Abu Dhabi Knight Riders: 1 inns avg 0.0. Notes: 3 market source(s) for fair price; model 0.631 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **West Indies W vs Pakistan W / 1st innings - Grimmond, Realeanna total / Realeanna Grimmond under 21.5** - why: Model 64% vs market 50% for under 21.5 runs; form 20.2 runs/inn recency-weighted ODI (n_eff 9.8; last 5: 5, 4, 3, 4, 53), bats in 90% of games played; at Windsor Park, Roseau, Dominica: 2 inns avg 4.5; vs Pakistan Women: 1 inns avg 5.0; weather: rain chance up to 67%, high humidity 86%. Notes: 3 market source(s) for fair price; model 0.637 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 67% rain chance, 0.1 mm forecast during the match - shortened match or void props possible
-- **New Zealand vs Bangladesh / Nigar Sultana Joty To Score 50 / Nigar Sultana Joty 50+ yes** - why: Model 22% vs market 23% for 50+ runs; form 31.6 runs/inn recency-weighted ODI (n_eff 19.3; last 5: 56, 3, 74, 29, 40), bats in 96% of games played; venue unknown/unmatched (venue terms neutral); vs New Zealand Women: 1 inns avg 56.0. Notes: 4 market source(s) for fair price; model 0.222 vs market 0.234; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **New Zealand (W) vs Bangladesh (W) / New Zealand (W) top batsman / Brooke Halliday** - why: Model 16% vs market 9%: Monte Carlo over both XIs from recency-weighted ODI scores, picked 100% of last team games; model re-centred on the market (offset 0.0). Notes: 2 market source(s) for fair price; model 0.156 vs market 0.092
+- **Sri Lanka W vs Australia W / 1st innings - Voll, Georgia to score 50 / Georgia Voll 50+ no** - why: Model 73% vs market 67% for 50+ runs; form 42.9 runs/inn recency-weighted ODI (n_eff 13.3; last 5: 73, 29, 11, 131, 19), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 51.0; vs Sri Lanka Women: 1 inns avg 73.0; weather: rain chance up to 96%, high humidity 80%, cloud cover 97%. Notes: 4 market source(s) for fair price; model 0.734 vs market 0.670; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 96% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
+- **Sri Lanka W vs Australia W / 1st innings - Voll, Georgia total / Georgia Voll under 38.5** - why: Model 65% vs market 50% for under 38.5 runs; form 42.9 runs/inn recency-weighted ODI (n_eff 13.3; last 5: 73, 29, 11, 131, 19), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 51.0; vs Sri Lanka Women: 1 inns avg 73.0; weather: rain chance up to 96%, high humidity 80%, cloud cover 97%. Notes: 4 market source(s) for fair price; model 0.646 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 96% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
+- **Sri Lanka W vs Australia W / 1st innings - Litchfield, Phoebe to score 50 / Phoebe Litchfield 50+ no** - why: Model 70% vs market 60% for 50+ runs; form 48.0 runs/inn recency-weighted ODI (n_eff 20.1; last 5: 87, 59, 70, 77, 68), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 73.0; vs Sri Lanka Women: 1 inns avg 87.0; weather: rain chance up to 96%, high humidity 80%, cloud cover 97%. Notes: 5 market source(s) for fair price; model 0.697 vs market 0.597; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 96% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
+- **Sri Lanka W vs Australia W / 1st innings - Litchfield, Phoebe total / Phoebe Litchfield under 40.5** - why: Model 62% vs market 50% for under 40.5 runs; form 48.0 runs/inn recency-weighted ODI (n_eff 20.1; last 5: 87, 59, 70, 77, 68), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 73.0; vs Sri Lanka Women: 1 inns avg 87.0; weather: rain chance up to 96%, high humidity 80%, cloud cover 97%. Notes: 3 market source(s) for fair price; model 0.624 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 96% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
+- **Sri Lanka W vs Australia W / P Litchfield Run Adv / P Litchfield under 41.5** - why: Model 63% vs market 51% for under 41.5 runs; form 48.0 runs/inn recency-weighted ODI (n_eff 20.1; last 5: 87, 59, 70, 77, 68), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 73.0; vs Sri Lanka Women: 1 inns avg 87.0; weather: rain chance up to 96%, high humidity 80%, cloud cover 97%. Notes: 2 market source(s) for fair price; model 0.631 vs market 0.509; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 96% rain chance, 2.4 mm forecast during the match - shortened match or void props possible
+- **West Indies W vs Pakistan W / 1st innings - Grimmond, Realeanna total / Realeanna Grimmond under 21.5** - why: Model 64% vs market 50% for under 21.5 runs; form 20.2 runs/inn recency-weighted ODI (n_eff 9.8; last 5: 5, 4, 3, 4, 53), bats in 90% of games played; at Windsor Park, Roseau, Dominica: 2 inns avg 4.5; vs Pakistan Women: 1 inns avg 5.0; weather: rain chance up to 43%, high humidity 86%. Notes: 3 market source(s) for fair price; model 0.637 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 31.6 runs/inn recency-weighted ODI (n_eff 19.3; last 5: 56, 3, 74, 29, 40), bats in 96% of games played; venue unknown/unmatched (venue terms neutral); vs New Zealand Women: 1 inns avg 56.0. Notes: 4 market source(s) for fair price; model 0.222 vs market 0.241; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-21 03:30 IST New Zealand vs Bangladesh / Top Batsman - New Zealand / Brooke Halliday @ 10.50 (feedh_d): edge 45.9%, model 0.1556, market 0.13
-- 12-19 17:00 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 40.0%, model 0.1145, market 0.1342
-- 12-20 23:30 IST West Indies (Women) vs Pakistan (Women) / G2520 / Fatima Sana @ 13.50 (feedi_d): edge 42.3%, model 0.0971, market 0.1099
+- 12-21 13:45 IST Melbourne Stars vs Brisbane Heat / To score 50 - Paul Walter / Paul Walter 50+ yes @ 8.00 (feedi_d): edge 44.4%, model 0.1568, market 0.1998
+- 12-20 23:30 IST West Indies (Women) vs Pakistan (Women) / G2520 / Fatima Sana @ 13.50 (feedi_d): edge 43.0%, model 0.0984, market 0.1099
 
-Unmatched team names (add to mappings/teams.csv): Islamabad Leopards (male), Melbourne Pirates (male), Westside Falcons (male)
+Unmatched team names (add to mappings/teams.csv): Melbourne Pirates (male), Westside Falcons (male)
 
-Runtime 130.2s. Snapshot: `odds_20261219T103106Z.jsonl.gz`
+Runtime 127.3s. Snapshot: `odds_20261219T113046Z.jsonl.gz`
