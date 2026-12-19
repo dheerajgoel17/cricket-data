@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T21:14:07Z",
+ "generated_at_utc": "2026-12-19T21:19:09Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-11-04T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-04T18:00:00Z",
-   "hours_after_end": 1083.2,
+   "hours_after_end": 1083.3,
    "kind": "prop",
    "market": ""
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-11-04T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-05T00:00:00Z",
-   "hours_after_end": 1077.2,
+   "hours_after_end": 1077.3,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -25,7 +25,7 @@
    "start_utc": "2026-11-10T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-10T18:00:00Z",
-   "hours_after_end": 939.2,
+   "hours_after_end": 939.3,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -34,7 +34,7 @@
    "start_utc": "2026-11-12T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-12T18:00:00Z",
-   "hours_after_end": 891.2,
+   "hours_after_end": 891.3,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -43,7 +43,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 863.2,
+   "hours_after_end": 863.3,
    "kind": "prop",
    "market": ""
   },
@@ -52,7 +52,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 863.2,
+   "hours_after_end": 863.3,
    "kind": "prop",
    "market": ""
   },
@@ -61,7 +61,7 @@
    "start_utc": "2026-11-14T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-14T18:00:00Z",
-   "hours_after_end": 843.2,
+   "hours_after_end": 843.3,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -70,7 +70,7 @@
    "start_utc": "2026-11-15T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-16T00:00:00Z",
-   "hours_after_end": 813.2,
+   "hours_after_end": 813.3,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -79,7 +79,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 675.2,
+   "hours_after_end": 675.3,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -88,7 +88,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 675.2,
+   "hours_after_end": 675.3,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -97,7 +97,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 675.2,
+   "hours_after_end": 675.3,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -106,7 +106,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 623.2,
+   "hours_after_end": 623.3,
    "kind": "prop",
    "market": ""
   },
@@ -115,7 +115,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 623.2,
+   "hours_after_end": 623.3,
    "kind": "prop",
    "market": ""
   },
@@ -124,7 +124,7 @@
    "start_utc": "2026-11-27T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-27T18:00:00Z",
-   "hours_after_end": 531.2,
+   "hours_after_end": 531.3,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -133,7 +133,7 @@
    "start_utc": "2026-11-28T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-28T18:00:00Z",
-   "hours_after_end": 507.2,
+   "hours_after_end": 507.3,
    "kind": "fancy",
    "market": "overs_20"
   }
