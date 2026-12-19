@@ -20,6 +20,7 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `site/src/pages/Blog.tsx`, `site/src/pages/blog.css`, `site/src/lib/blog.ts`, `site/packages/engine/blog.js`, `site/src/App.tsx`, `site/src/main.tsx`, `site/src/lib/data.tsx`, `site/scripts/seo.mjs`, `docs/JOURNAL.md`
 - **Change:** a separate publication surface at `/blog` and `/blog/<slug>`. It deliberately does not use the dark stats Shell: warm paper (`#f3eedf`), ink `#111813`, vermilion `#df3f20`, deep green `#173f31`, Barlow Condensed display against Georgia reading copy, a Fancy Journal masthead, oversized cover story and numbered story cards. Scoped `.fj` CSS plus `html.fj-on` (removed on leave); no existing design tokens changed. The direct `/blog` route bypasses the stats data provider so the blog loads without downloading match data. Supports Markdown images/figures, tables, lists, quotes, code and links; one cover story and category filters.
 - **Callers:** `/blog`, `/blog/:slug` only; the About page links to it. Static HTML/metadata, Article JSON-LD and sitemap URLs are generated for it. Authoring and launch notes: [docs/JOURNAL.md](JOURNAL.md).
+- **PR:** #788
 
 ### 2026-12-17 — Live-state contrast: selected match chips and scoreboard ink
 - **Path:** `site/src/components/app/{fixture-card,status-label,match-scoreboard,live-board}.tsx`
