@@ -1,11 +1,15 @@
 {
- "checked": 38,
- "date": "2026-12-18",
- "failed": 22,
+ "checked": 39,
+ "date": "2026-12-19",
+ "failed": 21,
  "mixed_ids": {
   "0f60513c": [
    "5TS",
    "7PJ"
+  ],
+  "0f875b90": [
+   "QAK",
+   "QXZ"
   ],
   "12d57ebd": [
    "FVB",
@@ -27,6 +31,10 @@
    "1SR",
    "EJR",
    "QH9"
+  ],
+  "5d154c93": [
+   "CPP",
+   "QY1"
   ],
   "6855d20e": [
    "LB7",
@@ -63,6 +71,10 @@
   "b41fac70": [
    "DRB",
    "J6G"
+  ],
+  "b779c5fc": [
+   "FUW",
+   "QXT"
   ],
   "bd7067fc": [
    "A7E",
@@ -101,7 +113,7 @@
    "FFF"
   ]
  },
- "never_checked": 972,
+ "never_checked": 966,
  "score_mismatches": [
   {
    "field": "balls",
@@ -410,6 +422,20 @@
    "player": "Shashank Singh",
    "source": 66,
    "stored": 0
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-sin-vs-thai-1st-t20i-thailand-invitational-t20i-series-2026-match-updates-15OB",
+   "player": "Kannusami Sathish",
+   "source": 10,
+   "stored": 9
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-sin-vs-thai-1st-t20i-thailand-invitational-t20i-series-2026-match-updates-15OB",
+   "player": "Manpreet Singh",
+   "source": 32,
+   "stored": 33
   }
  ],
  "split_players": {
@@ -441,6 +467,10 @@
    "6d816d13",
    "7b89af7d"
   ],
+  "14E": [
+   "16452e58",
+   "47dc9794"
+  ],
   "14N": [
    "04a17a41",
    "6fb2d3a2"
@@ -449,6 +479,10 @@
    "20afc7e7",
    "2b9f2db8",
    "c0d59d9c"
+  ],
+  "14Z": [
+   "0ebb3444",
+   "1b6f5191"
   ],
   "154": [
    "bb965e9a",
@@ -461,6 +495,10 @@
   "15K": [
    "6c19c6e5",
    "856d7911"
+  ],
+  "162": [
+   "06cad4f0",
+   "9fc7d492"
   ],
   "16N": [
    "8d3c4b3a",
@@ -501,6 +539,10 @@
   "1BJ": [
    "36a7d031",
    "4b685e2d"
+  ],
+  "1C7": [
+   "85dcb721",
+   "ba40ac51"
   ],
   "1CO": [
    "5791b840",
@@ -574,9 +616,17 @@
    "37c86e87",
    "bc2d4f2e"
   ],
+  "21J": [
+   "4d7f517e",
+   "604b9de6"
+  ],
   "2OM": [
    "60fbf53a",
    "97f6249e"
+  ],
+  "2PU": [
+   "486065b3",
+   "96b8b92e"
   ],
   "2Q": [
    "0fe6a781",
@@ -753,6 +803,10 @@
    "10b58586",
    "40f8c535"
   ],
+  "5L1": [
+   "78ac83d0",
+   "8eaa058c"
+  ],
   "5L6": [
    "39f9e2bc",
    "c81e2c60"
@@ -848,6 +902,10 @@
   "6WF": [
    "9a35e79a",
    "c70448aa"
+  ],
+  "6WG": [
+   "76298484",
+   "8716233e"
   ],
   "717": [
    "5ad8c974",
@@ -981,6 +1039,10 @@
    "2e558c4a",
    "53597be1"
   ],
+  "8MA": [
+   "a2835676",
+   "fd094249"
+  ],
   "8R": [
    "89f64c19",
    "b5dd0425"
@@ -992,6 +1054,10 @@
   "92": [
    "372455c4",
    "c3510d3f"
+  ],
+  "97": [
+   "3d3197ac",
+   "aa8d28ae"
   ],
   "9LV": [
    "60ef3ddb",
@@ -1016,6 +1082,10 @@
   "9V": [
    "26a85969",
    "f6fbcdec"
+  ],
+  "9ZS": [
+   "d2c05733",
+   "fe58dac7"
   ],
   "A13": [
    "828cc817",
@@ -1158,10 +1228,6 @@
    "213c1054",
    "4e7153dd"
   ],
-  "D7J": [
-   "7ea2141b",
-   "a5fbc666"
-  ],
   "D7O": [
    "8bb34d86",
    "a5ad0fca"
@@ -1277,6 +1343,14 @@
   "I6": [
    "55bddfcc",
    "d6dcb0c9"
+  ],
+  "IEA": [
+   "1144c662",
+   "8246e0bf"
+  ],
+  "IK": [
+   "b0946605",
+   "fa3ba28e"
   ],
   "IY": [
    "24b428ed",
