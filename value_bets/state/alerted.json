@@ -173,5 +173,15 @@
   "edge": 0.0826,
   "start_utc": "2026-12-20T22:00:00Z",
   "alerted_at": "2026-12-19T03:33:46.356711+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_runs||O Davies under 18.5|18.5|under": {
+  "edge": 0.076,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-19T07:33:25.168414+00:00"
+ },
+ "male|Brisbane Heat|Melbourne Stars|2026-12-21|batter_milestone||Glenn Maxwell 50+ no|49.5|under": {
+  "edge": 0.0649,
+  "start_utc": "2026-12-21T08:15:00Z",
+  "alerted_at": "2026-12-19T07:33:25.168414+00:00"
  }
 }
