@@ -3551,7 +3551,9 @@
       "BlogIndexPage",
       "BlogPostPage"
     ],
-    "dependencies": []
+    "dependencies": [
+      "site/src/components/layout/Header.tsx"
+    ]
   },
   {
     "path": "site/src/pages/DesignSystem.tsx",

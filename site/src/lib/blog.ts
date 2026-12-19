@@ -11,6 +11,7 @@ type BlogFrontMatter = {
   coverAlt?: string;
   featured?: boolean;
   tags?: string[];
+  keyPoints?: string[];
   body: string;
   readingMinutes: number;
 };
@@ -26,6 +27,7 @@ export type BlogPost = {
   coverAlt: string;
   featured: boolean;
   tags: string[];
+  keyPoints: string[];
   readingMinutes: number;
   body: string;
   html: string;
@@ -49,6 +51,7 @@ export const BLOG_POSTS: BlogPost[] = sortBlogPosts(
       coverAlt: doc.coverAlt || doc.title,
       featured: !!doc.featured,
       tags: Array.isArray(doc.tags) ? doc.tags : [],
+      keyPoints: Array.isArray(doc.keyPoints) ? doc.keyPoints : [],
       readingMinutes: doc.readingMinutes,
       body: doc.body,
       html: markdownToHtml(doc.body),
@@ -67,4 +70,4 @@ export const formatBlogDate = (date: string) => {
 };
 
 /** The story's share title (the Journal masthead is the brand; the page title still names Fancy.cash for search). */
-export const blogDocumentTitle = (post?: BlogPost) => post ? `${post.title} | Fancy.cash` : "Fancy Journal: cricket notes, markets and the stories around them | Fancy.cash";
+export const blogDocumentTitle = (post?: BlogPost) => post ? `${post.title} | Fancy.cash` : "Fancy.cash Journal: cricket notes, markets and the stories around them";

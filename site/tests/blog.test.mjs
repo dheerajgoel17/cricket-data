@@ -9,6 +9,7 @@ slug: "a-story"
 date: "2026-12-19"
 category: "Guide"
 tags: ["cricket", "markets"]
+keyPoints: ["First point", "Second point"]
 draft: false
 ---
 # ignored title line
@@ -36,6 +37,7 @@ raw <tag>
   assert.equal(doc.title, "A story");
   assert.equal(doc.slug, "a-story");
   assert.deepEqual(doc.tags, ["cricket", "markets"]);
+  assert.deepEqual(doc.keyPoints, ["First point", "Second point"]);
   assert.equal(doc.draft, false);
   const html = markdownToHtml(doc.body);
   assert.match(html, /<h2 id="the-80-rule">The 80% rule<\/h2>/);

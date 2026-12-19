@@ -14,16 +14,16 @@ function at(path: string) {
   );
 }
 
-describe("Fancy Journal pages", () => {
+describe("Fancy.cash Journal pages", () => {
   beforeEach(() => { Object.defineProperty(window, "scrollTo", { value: () => {}, writable: true }); });
 
   it("renders the editable publication home without the stats chrome", () => {
     at("/blog");
     expect(screen.getByRole("heading", { level: 1, name: /Cricket is a long conversation/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Fresh from the notebook/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /The numbers at Fancy.cash/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /Open Fancy.cash/i })).toHaveAttribute("href", "/");
     expect(screen.queryByText("Player props")).not.toBeInTheDocument();
-    expect(document.title).toMatch(/^Fancy Journal:/);
+    expect(document.title).toMatch(/^Fancy\.cash Journal:/);
     expect(document.documentElement).toHaveClass("fj-on");
   });
 
@@ -35,6 +35,7 @@ describe("Fancy Journal pages", () => {
 
     at("/blog/the-80-percent-rule");
     expect(screen.getByRole("heading", { level: 1, name: "The 80% rule, without the small print" })).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "Key points" })).toHaveTextContent("The 80% rule is a minimum, not a guarantee");
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getAllByRole("row")).toHaveLength(5);
     expect(document.title).toMatch(/The 80% rule/);

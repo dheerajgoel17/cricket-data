@@ -2,11 +2,12 @@
 slug: "the-80-percent-rule"
 title: "The 80% rule, without the small print"
 excerpt: "A rain break can turn a settled cricket market into a void. The rule is a floor, not a promise — here is how it works."
+keyPoints: ["The 80% rule is a minimum, not a guarantee", "It is about a match cut short from outside, not a side bowled out early", "Check the scheduled overs and the balls actually bowled before reading the result"]
 category: "Explainer"
 date: "2026-12-18"
 author: "The Fancy Desk"
 cover: "/blog/covers/eighty.svg"
-coverAlt: "A huge 80% on a dark green scoreboard"
+coverAlt: "A huge green 80% on a black scoreboard"
 ---
 A cricket match can end before the scheduled overs are bowled. When that happens, the scorecard still has a result, but the market may need to be settled as though it never existed. The exchange convention is commonly called the **80% rule**.
 
