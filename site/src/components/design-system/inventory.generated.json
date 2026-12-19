@@ -3544,6 +3544,16 @@
     ]
   },
   {
+    "path": "site/src/pages/Blog.tsx",
+    "platform": "web",
+    "route": true,
+    "exports": [
+      "BlogIndexPage",
+      "BlogPostPage"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "site/src/pages/DesignSystem.tsx",
     "platform": "web",
     "route": true,

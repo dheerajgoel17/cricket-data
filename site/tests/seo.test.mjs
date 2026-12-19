@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { headTags, pages, render } from "../scripts/seo.mjs";
+import { headTags, journalPosts, pages, render } from "../scripts/seo.mjs";
 import { ROUTES, UNLISTED, fullTitle, pageMeta, clipDesc, shareMetas, THEME, CARD_W, CARD_H } from "../src/lib/seo.js";
 
 const TPL = "<html><head><!--seo-head--></head><body><div id=\"root\"><!--seo-body--></div></body></html>";
@@ -61,6 +61,22 @@ test("every page gets its own title, description, canonical link and structured 
   assert.doesNotMatch(render(TPL, by[""]), /href="\/privacy|href="\/docs|href="\/terms/);
 });
 
+test("Fancy Journal is pre-rendered: an index of stories and article pages with Article metadata and real tables", () => {
+  const by = Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: [] }));
+  const indexHtml = render(TPL, by.blog);
+  assert.match(indexHtml, /<title>Fancy Journal: cricket notes, markets and the stories around them \| Fancy\.cash<\/title>/);
+  assert.match(indexHtml, /<link rel="canonical" href="https:\/\/fancy\.cash\/blog"/);
+  assert.match(indexHtml, /href="\/blog\/the-notebook"/);
+  const article = render(TPL, by["blog/the-notebook"]);
+  assert.match(article, /<title>Cricket is a long conversation\. This is our notebook\. \| Fancy\.cash<\/title>/);
+  assert.match(article, /<meta property="og:type" content="article"/);
+  assert.match(article, /"@type":"BlogPosting"/);
+  assert.match(article, /<h1>Cricket is a long conversation\. This is our notebook\.<\/h1>/);
+  assert.match(article, /<table class="fj-table">/); // the story's Markdown table is in the crawler HTML
+  assert.ok(by["blog/the-80-percent-rule"] && by["blog/odds-are-a-price"] && by["blog/what-a-scorecard-misses"]);
+  assert.ok(!by["blog/not-a-story"]);
+});
+
 test("the home page has no canonical link (the app shell also serves unknown paths) but has the site data", () => {
   const home = render(TPL, Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: [] }))[""]);
   assert.doesNotMatch(home, /rel="canonical"/);
@@ -104,7 +120,7 @@ test("wrapped fixtures.json is unwrapped for SEO, and a wrap with no key does no
   writeFileSync(join(d2, "index.html"), TPL);
   writeFileSync(join(d2, "data/fixtures.json"), JSON.stringify(wrapped));
   writeFileSync(join(d2, "data/index.json"), JSON.stringify(index));
-  assert.equal(build(d2, SITE, ""), Object.keys(ROUTES).length, "no key: skip wrapped fixtures rather than throw");
+  assert.equal(build(d2, SITE, ""), Object.keys(ROUTES).length + journalPosts().length, "no key: skip wrapped fixtures rather than throw");
 });
 
 test("the site address is SITE_URL, else the one in the sitemap the data build wrote", async () => {

@@ -44,6 +44,8 @@ const Umpire = lazy(() => import("@/pages/Umpire").then((m) => ({ default: m.Ump
 const AdminAdsPage = page(() => import("@/pages/AdminAds"), "AdminAdsPage");
 const AdminCardPage = page(() => import("@/pages/AdminCard"), "AdminCardPage");
 const AdminSourcesPage = page(() => import("@/pages/AdminSources"), "AdminSourcesPage");
+const BlogIndexPage = page(() => import("@/pages/Blog"), "BlogIndexPage");
+const BlogPostPage = page(() => import("@/pages/Blog"), "BlogPostPage");
 
 /** Old links used hash routes (#/player/12?stat=runs): send them to the same path. */
 function LegacyHash() {
@@ -87,6 +89,8 @@ export function App() {
       <Analytics />
       <ErrorBoundary><Suspense fallback={<AppSkeleton />}>
         <Routes>
+          <Route path="blog" element={<BlogIndexPage />} />
+          <Route path="blog/:slug" element={<BlogPostPage />} />
           <Route element={<Shell />}>
             <Route index element={<HomePage />} />
             <Route path="tips" element={<TipsPage />} />

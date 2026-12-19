@@ -22,6 +22,7 @@ import { loadBookManifest } from "@/lib/books";
 const DesignSystem = lazy(() => import("@/pages/DesignSystem").then(({ DesignSystemPage }) => ({ default: DesignSystemPage })));
 const designHost = DESIGN_SYSTEM_HOST;
 const isDesignPage = location.hostname === designHost;
+const isJournal = /^\/blog(?:\/|$)/.test(location.pathname);
 if (isDesignPage) {
   document.documentElement.classList.replace("dark", "design-light");
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", "light");
@@ -40,7 +41,7 @@ function DesignAuthHandoff() {
 
 const client = new QueryClient({ defaultOptions: { queries: { staleTime: 5 * 60_000, refetchOnWindowFocus: false, retry: 1 } } });
 // Design host needs feeds for GlobalSearch; product host prefetches by route as before.
-if (isDesignPage || !/^\/design-system\/?$/.test(location.pathname)) prefetchFeeds(client, isDesignPage ? "/" : location.pathname);
+if (!isJournal && (isDesignPage || !/^\/design-system\/?$/.test(location.pathname))) prefetchFeeds(client, isDesignPage ? "/" : location.pathname);
 window.addEventListener("vite:preloadError", (e) => { e.preventDefault(); reportError("chunk"); reloadOnce(); });
 window.addEventListener("error", (e) => reportError("script", e.error ?? e.message));
 window.addEventListener("unhandledrejection", (e) => reportError("promise", e.reason)); // a script of an older deploy is gone: the new deploy has the page, so reload once
@@ -77,7 +78,7 @@ createRoot(document.getElementById("root")!).render(
         <TooltipProvider>
           <BrowserRouter>
             <AuthProvider>
-              <DataProvider><App /></DataProvider>
+              <DataProvider bypass={isJournal}><App /></DataProvider>
               <SignInSheet />
             </AuthProvider>
           </BrowserRouter>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t">
+  <title id="t">An open scorebook</title>
+  <rect width="1200" height="760" fill="#e8e0cf"/>
+  <rect x="70" y="42" width="1060" height="676" fill="#f8f5ea" stroke="#111813" stroke-width="2"/>
+  <text x="112" y="104" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="700" letter-spacing="3" fill="#111813">THE SCOREBOOK  /  OVERS &amp; WICKETS</text>
+  <rect x="112" y="131" width="976" height="3" fill="#111813"/>
+  <g font-family="Georgia, serif" font-size="25" fill="#111813">
+    <text x="112" y="187">Overs</text><text x="322" y="187">Runs</text><text x="520" y="187">Wickets</text><text x="798" y="187">At the fall</text>
+  </g>
+  <g fill="#c9bfab">
+    <rect x="112" y="210" width="976" height="1"/><rect x="112" y="290" width="976" height="1"/><rect x="112" y="370" width="976" height="1"/><rect x="112" y="450" width="976" height="1"/><rect x="112" y="530" width="976" height="1"/>
+  </g>
+  <g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="54" font-weight="700" fill="#111813">
+    <text x="112" y="268">10.0</text><text x="322" y="268">72</text><text x="520" y="268">1</text><text x="798" y="268">72-1</text>
+    <text x="112" y="348">20.0</text><text x="322" y="348">141</text><text x="520" y="348">3</text><text x="798" y="348">141-3</text>
+    <text x="112" y="428">30.0</text><text x="322" y="428">208</text><text x="520" y="428">5</text><text x="798" y="428">208-5</text>
+    <text x="112" y="508">40.0</text><text x="322" y="508">271</text><text x="520" y="508">7</text><text x="798" y="508">271-7</text>
+    <text x="112" y="588">50.0</text><text x="322" y="588">338</text><text x="520" y="588">9</text><text x="798" y="588">338-9</text>
+  </g>
+  <g fill="#e54121">
+    <rect x="111" y="220" width="7" height="18"/><rect x="111" y="299" width="7" height="18"/><rect x="111" y="379" width="7" height="18"/><rect x="111" y="459" width="7" height="18"/><rect x="111" y="539" width="7" height="18"/>
+  </g>
+  <text x="112" y="670" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#111813">The facts are here. The meaning is still up for discussion.</text>
+</svg>

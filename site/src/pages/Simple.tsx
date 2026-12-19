@@ -142,7 +142,7 @@ export function AboutPage() {
         <AccordionItem value="fresh"><AccordionTrigger>Data freshness</AccordionTrigger><AccordionContent><p className="text-callout text-muted-foreground">Ball-by-ball data through <b>{f.newestBase}</b>{f.provisionalIncluded ? <> · includes <b>{f.provisionalMatches}</b> provisional matches up to <b>{f.newestProvisional || "?"}</b></> : " · no provisional matches included"}.</p></AccordionContent></AccordionItem>
         <AccordionItem value="credits"><AccordionTrigger>Credits and how to use the site</AccordionTrigger><AccordionContent><p className="text-callout text-muted-foreground">We count page views and which buttons are used; analytics load without a consent prompt (ads cookies stay off; no account, no personal data sold). A short-lived site cookie is used only to load the data files; it is not a tracking cookie and is not prompted. Free cricket stats and data. Photos: Wikimedia Commons (free licences, where available). Data: open ball-by-ball data plus provisional scorecards. Decimal prices are market data shown next to history; fair price is 1 ÷ historical hit rate with no margin. Fancy.cash does not offer, promote or encourage gambling. Book names and logos are trademarks of their owners, shown only to say where a listed price comes from.</p></AccordionContent></AccordionItem>
       </Accordion></div>
-      <Muted>See also: <Link className="text-primary" to="/glossary">Cricket stats explained</Link>.</Muted>
+      <Muted>See also: <Link className="text-primary" to="/glossary">Cricket stats explained</Link> · <Link className="text-primary" to="/blog">Fancy Journal</Link>.</Muted>
     </div>
   );
 }

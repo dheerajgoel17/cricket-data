@@ -1104,6 +1104,19 @@ AI_CRAWLERS = ("GPTBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Go
                "SemrushBot", "AhrefsBot", "MJ12bot", "DotBot", "DataForSeoBot", "PetalBot")
 
 
+def journal_paths() -> list[str]:
+    """The Fancy Journal index plus every Markdown story in site/content/blog (slug is the frontmatter value, else the filename)."""
+    root = Path(__file__).resolve().parents[2] / "site" / "content" / "blog"
+    if not root.is_dir():
+        return []
+    paths = ["/blog"]
+    for file in sorted(root.glob("*.md")):
+        text = file.read_text(encoding="utf-8")
+        found = re.search(r"^slug:\s*[\"']?([^\"'\n]+)", text, re.M)
+        paths.append(f"/blog/{(found.group(1) if found else file.stem).strip()}")
+    return paths
+
+
 def build_sitemap(out: Path, A: dict, names: dict[str, str], site_url: str, fixtures: list[dict] | None = None) -> int:
     """sitemap.xml + robots.txt next to the site (real paths such as /player/12: the app uses path routes)."""
     if not site_url:
@@ -1127,6 +1140,7 @@ def build_sitemap(out: Path, A: dict, names: dict[str, str], site_url: str, fixt
     vcnt = Counter(m.get("venue") or "?" for m in A.get("ms") or [])
     urls += [f"{base}/venue/{vix[v]}" for v, c in vcnt.most_common(400) if c >= 8 and v in vix]
     urls += [f"{base}/fixture/{f['id']}" for f in fixtures or []]
+    urls += [f"{base}{p}" for p in journal_paths()]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     body = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     root = out.parent
