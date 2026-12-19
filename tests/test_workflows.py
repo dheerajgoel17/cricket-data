@@ -52,6 +52,30 @@ def test_a_cache_is_saved_under_the_name_it_is_restored_by():
 def test_a_failed_archive_download_still_has_an_earlier_copy_to_read():
     restore = next(s for s in steps(ROOT / ".github" / "workflows" / "value-bets.yml") if "actions/cache/restore@" in s)
     assert re.search(r"^\s+restore-keys: fancy-dl2-(\s|$)", restore, re.M)
+    site = next(s for s in steps(ROOT / ".github" / "workflows" / "site.yml") if "actions/cache/restore@" in s)
+    assert re.search(r"^\s+site-dl7-(\s|#|$)", site, re.M)
+
+
+def test_a_failed_site_base_download_keeps_the_restored_archive_and_only_warns():
+    path = ROOT / ".github" / "workflows" / "site.yml"
+    found = steps(path)
+    download = next(s for s in found if "scripts/download_base_archive.py" in s)
+    assert re.search(r"^\s+id: base_download$", download, re.M) and "        continue-on-error: true" in download
+    save = next(s for s in found if "actions/cache/save@" in s)
+    assert "steps.base_download.outcome == 'success'" in save  # a failed download never overwrites today's cache with the old archive
+    assert "--optional news,base_download,grade_inplay" in path.read_text(encoding="utf-8")
+
+
+def test_the_scraper_reuses_a_recent_base_archive_instead_of_downloading_every_run():
+    path = ROOT / ".github" / "workflows" / "scraper-update.yml"
+    found = steps(path)
+    restore = next(s for s in found if "actions/cache/restore@" in s and "base-recent-" in s)
+    assert re.search(r"^\s+restore-keys: base-recent-(\s|$)", restore, re.M)
+    download = next(s for s in found if "download_base_archive.py" in s and "recently_added_30_json.zip" in s)
+    assert "continue-on-error: true" in download
+    scrape = next(s for s in found if "cricket-data update --enable-scraper" in s)
+    assert "ARGS+=(--zip .basecache/recently_added_30_json.zip)" in scrape
+    assert "--optional health,scrape,base_download" in path.read_text(encoding="utf-8")
 
 
 def test_a_pipe_into_tee_keeps_the_exit_code():

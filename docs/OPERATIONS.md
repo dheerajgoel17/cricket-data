@@ -193,6 +193,12 @@ At 06:20 IST, the Site workflow reached data guard check b and stopped before de
 - If a download fails again, check the download step for the returned status or content type. Retry after the source recovers. If a restored cache entry is damaged, remove its exact key in Actions caches and dispatch Site again. If check b fails, compare the reported start and the book file's generation time with the raw schedule and verify that the teams, gender, and status match.
 - Verify recovery on a `main` Site run. Confirm that the data build, data guard, and production deploy steps succeeded, then fetch the public homepage and `/data/meta.json`.
 
+## Incident chapter · 19 December 2026 Site workflow failures
+
+Overnight the Site workflow failed five times at the Base download: the source answered with an HTML page instead of the ZIP, and the four retries saw the same page. Unlike Value bets, Site restored only today's cache, so after midnight it had no earlier archive to stand in; the first successful run of the day was the one that saved today's cache. Site now restores `site-dl7-` across days, lets the download fail and keeps building from the restored archive, and saves today's cache only after a ZIP validated. The scraper was also downloading its recent Base archive every 30 minutes, and its open failure issue carried the same error several times an hour. It now downloads that archive once a day from its own `base-recent-` cache, falls back to the earlier day's copy, and passes the cached file to the update; a failed download is a warning, not a scraper issue comment.
+
+Two other Site runs went red at the final gate because the in-play history Storage read returned HTTP 503 while refreshing its 12 h summary. `historyStorage` now retries 429/5xx responses and network errors (three retries, 1/2/4 s), and a `grade_inplay` failure is warning-only: the site has already deployed and the next run retries the grading. Workflow changes are checked with `actionlint`; run the Site workflow by hand after changing them.
+
 ## Cost and limits
 Everything runs on free tiers (GitHub Actions on a public repo, Vercel Hobby, Supabase free). Watch: Supabase free projects pause after inactivity (the hourly sync keeps it active);
 1 GB storage / 500 MB DB; Vercel function limits; xAI Grok is the one **metered** dependency (a few hundred tokens per question), remove `CLOUDFLARE_API_TOKEN` to go fully free.
