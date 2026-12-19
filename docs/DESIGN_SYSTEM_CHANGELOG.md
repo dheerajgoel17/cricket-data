@@ -20,7 +20,7 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `site/src/pages/Blog.tsx`, `site/src/pages/blog.css`, `site/src/lib/blog.ts`, `site/content/blog/*.md`, `site/public/blog/covers/*.svg`, `docs/JOURNAL.md`
 - **Change:** corrects the Journal's first cream-and-vermilion editorial pass to the Fancy.cash identity: the real `BrandMark`, Fancy.cash wordmark + green Journal label, `--background`/`--card`/`--primary`/`--muted-foreground` tokens, Satoshi reading copy and Barlow Condensed display type. Pill category filters, rounded surface cards, a green CTA, green table headers and a dark footer replace the warm-paper styling and all five covers; the old identity colours are gone. Adds an optional `keyPoints` field rendered as the top Key points summary, following the supplied match-tips reference. Layout, `/blog` routing, static HTML and data-bypass references are unchanged.
 - **Callers:** `/blog`, `/blog/<slug>`, the About-page Journal link and the Journal previews in `docs/readme/journal*.jpg`. Re-check at 1440 and 390.
-- **PR:** pending
+- **PR:** #789
 
 ### 2026-12-19 — Fancy Journal editorial sub-brand
 
