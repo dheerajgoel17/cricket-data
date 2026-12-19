@@ -158,5 +158,10 @@
   "edge": 0.062,
   "start_utc": "2026-12-20T14:30:00Z",
   "alerted_at": "2026-12-19T01:35:22.131969+00:00"
+ },
+ "female|Australia Women|Sri Lanka Women|2026-12-20|batter_runs||P Litchfield under 41.5|41.5|under": {
+  "edge": 0.0545,
+  "start_utc": "2026-12-20T04:30:00Z",
+  "alerted_at": "2026-12-19T02:33:22.087053+00:00"
  }
 }
