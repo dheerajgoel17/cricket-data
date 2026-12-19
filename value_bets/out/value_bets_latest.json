@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2026-12-19T14:30:38Z",
- "generated_at_ist": "2026-12-19 20:00 IST",
- "runtime_secs": 180.5,
+ "generated_at_utc": "2026-12-19T14:39:51Z",
+ "generated_at_ist": "2026-12-19 20:09 IST",
+ "runtime_secs": 155.2,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-19",
-  "commit": "3cabaf1a7a"
+  "commit": "a340ba2c26"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 24,
-   "secs": 0.8,
-   "listed": 16,
+   "secs": 0.4,
+   "listed": 17,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   },
   "smarkets": {
    "status": "ok",
-   "rows": 648,
-   "secs": 2.1,
-   "listed": 35,
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "rows": 652,
+   "secs": 2.7,
+   "listed": 36,
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   },
   "feedl": {
    "status": "ok",
    "rows": 671,
-   "secs": 7.4,
-   "listed": 72,
+   "secs": 8.7,
+   "listed": 73,
    "events": 14,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   },
   "feedk": {
    "status": "ok",
    "rows": 196,
-   "secs": 16.7,
+   "secs": 16.0,
    "listed": 12,
    "events": 6,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   },
   "feedg": {
    "status": "ok",
    "rows": 40,
-   "secs": 31.3,
+   "secs": 32.8,
    "listed": 66,
    "events": 6,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   },
   "feede": {
    "status": "ok",
    "rows": 546,
-   "secs": 40.2,
+   "secs": 39.5,
    "listed": 15,
    "events": 15,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   },
   "feedh": {
    "status": "ok",
    "rows": 1598,
-   "secs": 53.1,
+   "secs": 47.9,
    "listed": 32,
-   "events": 30,
+   "events": 31,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   },
   "feedj": {
    "status": "ok",
-   "rows": 606,
-   "secs": 54.8,
+   "rows": 472,
+   "secs": 53.4,
    "listed": 17,
    "events": 8,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   },
   "feedf": {
    "status": "ok",
    "rows": 320,
-   "secs": 57.8,
+   "secs": 61.6,
    "listed": 15,
    "events": 10,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 2067,
-   "secs": 95.2,
+   "rows": 2053,
+   "secs": 109.2,
    "listed": 49,
    "events": 27,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-19T14:30:38Z"
+   "last_ok_utc": "2026-12-19T14:39:51Z"
   }
  },
- "snapshot": "odds_20261219T143038Z.jsonl.gz",
+ "snapshot": "odds_20261219T143951Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -197,20 +197,20 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 25,
-  "rows_in_window": 6647,
-  "selections_with_model": 2699,
-  "selections_with_market_fair": 2907,
-  "markets_in_window": 387,
+  "events_in_window": 26,
+  "rows_in_window": 6503,
+  "selections_with_model": 2676,
+  "selections_with_market_fair": 2883,
+  "markets_in_window": 384,
   "value_bets": 7,
   "dropped_by_filter": {
-   "model_market_gap": 1724,
-   "odds_range": 174,
+   "model_market_gap": 1717,
+   "odds_range": 163,
    "model_only_no_market": 40,
    "top_wide_book": 1,
    "model_disagrees": 6,
-   "policy_max_odds": 8,
    "rarely_selected": 3,
+   "policy_max_odds": 8,
    "suspect_edge": 2,
    "model_alone_no_value": 1,
    "loose_name_match": 4,
@@ -221,68 +221,68 @@
   "innings_milestones_unmodelled": 16,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 932,
-    "mean_model_p": 0.084,
+    "n_prices": 895,
+    "mean_model_p": 0.085,
     "mean_market_p": 0.064,
-    "mean_logit_diff_model_minus_market": 0.796,
-    "mean_abs_logit_diff": 0.94,
-    "corr": 0.844
+    "mean_logit_diff_model_minus_market": 0.818,
+    "mean_abs_logit_diff": 0.962,
+    "corr": 0.841
    },
    "batter_milestone": {
-    "n_prices": 1108,
-    "mean_model_p": 0.482,
+    "n_prices": 1078,
+    "mean_model_p": 0.481,
     "mean_market_p": 0.486,
-    "mean_logit_diff_model_minus_market": -0.037,
-    "mean_abs_logit_diff": 0.699,
+    "mean_logit_diff_model_minus_market": -0.038,
+    "mean_abs_logit_diff": 0.703,
     "corr": 0.987
    },
    "top_batter_match": {
     "n_prices": 965,
     "mean_model_p": 0.022,
     "mean_market_p": 0.032,
-    "mean_logit_diff_model_minus_market": -0.048,
-    "mean_abs_logit_diff": 0.834,
-    "corr": 0.708
-   },
-   "top_bowler_team": {
-    "n_prices": 594,
-    "mean_model_p": 0.107,
-    "mean_market_p": 0.105,
-    "mean_logit_diff_model_minus_market": -0.034,
-    "mean_abs_logit_diff": 0.349,
-    "corr": 0.653
+    "mean_logit_diff_model_minus_market": -0.046,
+    "mean_abs_logit_diff": 0.831,
+    "corr": 0.707
    },
    "top_bowler_match": {
     "n_prices": 747,
     "mean_model_p": 0.043,
     "mean_market_p": 0.042,
-    "mean_logit_diff_model_minus_market": -0.319,
-    "mean_abs_logit_diff": 1.588,
-    "corr": 0.095
+    "mean_logit_diff_model_minus_market": -0.33,
+    "mean_abs_logit_diff": 1.586,
+    "corr": 0.091
+   },
+   "top_bowler_team": {
+    "n_prices": 569,
+    "mean_model_p": 0.109,
+    "mean_market_p": 0.106,
+    "mean_logit_diff_model_minus_market": -0.032,
+    "mean_abs_logit_diff": 0.354,
+    "corr": 0.644
    },
    "batter_runs": {
-    "n_prices": 1236,
+    "n_prices": 1218,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.37,
-    "corr": 0.184
+    "mean_abs_logit_diff": 0.373,
+    "corr": 0.185
    },
    "batter_fours": {
-    "n_prices": 96,
-    "mean_model_p": 0.499,
+    "n_prices": 78,
+    "mean_model_p": 0.498,
     "mean_market_p": 0.499,
-    "mean_logit_diff_model_minus_market": -0.003,
-    "mean_abs_logit_diff": 0.256,
-    "corr": 0.627
+    "mean_logit_diff_model_minus_market": -0.004,
+    "mean_abs_logit_diff": 0.266,
+    "corr": 0.576
    },
    "batter_sixes": {
-    "n_prices": 95,
-    "mean_model_p": 0.5,
+    "n_prices": 77,
+    "mean_model_p": 0.499,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.002,
-    "mean_abs_logit_diff": 0.275,
-    "corr": 0.881
+    "mean_abs_logit_diff": 0.293,
+    "corr": 0.883
    },
    "bowler_wickets": {
     "n_prices": 64,
@@ -446,6 +446,19 @@
    ]
   },
   {
+   "event": "male|FATA Cheetahs|Quetta Bears|2026-12-20",
+   "start_ist": "2026-12-20 12:00 IST",
+   "format": "T20",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "FATA Cheetahs",
+    "Quetta Bears"
+   ],
+   "sources": [
+    "smarkets"
+   ]
+  },
+  {
    "event": "male|Limpopo|Mpumalanga|2026-12-20",
    "start_ist": "2026-12-20 12:30 IST",
    "format": "ODI",
@@ -572,7 +585,6 @@
     "feedg_f",
     "feedh_d",
     "feedi_d",
-    "feedj_d",
     "feedk_leoal",
     "feedl",
     "moviodds_bet365",
@@ -1129,10 +1141,10 @@
    "selection": "Fatima Sana",
    "odds": 13.5,
    "source": "feedi_d",
-   "fair_prob": 0.1061,
-   "model_prob": 0.0991,
+   "fair_prob": 0.1051,
+   "model_prob": 0.0963,
    "market_prob": 0.1099,
-   "edge_pct": 43.25,
+   "edge_pct": 41.94,
    "fair_basis": "blend 0.35 model + 0.65 market",
    "market_fair_from": null
   }
@@ -2001,20 +2013,6 @@
     "start": "2026-12-20T08:00:00Z"
    }
   ],
-  "Aftab Alam": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
-    "competition": "International League T20",
-    "start": "2026-12-20T14:30:00Z"
-   }
-  ],
-  "Jayden Seales": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
-    "competition": "International League T20",
-    "start": "2026-12-20T14:30:00Z"
-   }
-  ],
   "Sidra Amin": [
    {
     "match": "West Indies vs Pakistan",
@@ -2050,7 +2048,14 @@
     "start": "2026-12-21T03:15:00Z"
    }
   ],
-  "Ali": [
+  "Aftab Alam": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
+    "competition": "UAE. International League T20",
+    "start": "2026-12-20T14:30:00Z"
+   }
+  ],
+  "Jayden Seales": [
    {
     "match": "Abu Dhabi Knight Riders vs Gulf Giants",
     "competition": "UAE. International League T20",
@@ -2058,6 +2063,13 @@
    }
   ],
   "Amit Kumar": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
+    "competition": "UAE. International League T20",
+    "start": "2026-12-20T14:30:00Z"
+   }
+  ],
+  "Ali": [
    {
     "match": "Abu Dhabi Knight Riders vs Gulf Giants",
     "competition": "UAE. International League T20",
@@ -2127,42 +2139,14 @@
     "start": "2026-12-20T08:00:00Z"
    }
   ],
-  "Chad Laycock": [
+  "Ludwig Kaestner": [
    {
     "match": "Northern Cape vs KwaZulu-Natal Inland",
     "competition": "South Africa. List-A Shield",
     "start": "2026-12-20T08:00:00Z"
    }
   ],
-  "Matthew Urquhart": [
-   {
-    "match": "Northern Cape vs KwaZulu-Natal Inland",
-    "competition": "South Africa. List-A Shield",
-    "start": "2026-12-20T08:00:00Z"
-   }
-  ],
-  "Rowan Rajah": [
-   {
-    "match": "Northern Cape vs KwaZulu-Natal Inland",
-    "competition": "South Africa. List-A Shield",
-    "start": "2026-12-20T08:00:00Z"
-   }
-  ],
-  "Daelen Fynn": [
-   {
-    "match": "Northern Cape vs KwaZulu-Natal Inland",
-    "competition": "South Africa. List-A Shield",
-    "start": "2026-12-20T08:00:00Z"
-   }
-  ],
-  "Thabiso Ndlela": [
-   {
-    "match": "Northern Cape vs KwaZulu-Natal Inland",
-    "competition": "South Africa. List-A Shield",
-    "start": "2026-12-20T08:00:00Z"
-   }
-  ],
-  "Parth Patel": [
+  "Bamanye Xenxe": [
    {
     "match": "Northern Cape vs KwaZulu-Natal Inland",
     "competition": "South Africa. List-A Shield",
@@ -2176,7 +2160,42 @@
     "start": "2026-12-20T08:00:00Z"
    }
   ],
-  "Ludwig Kaestner": [
+  "Parth Patel": [
+   {
+    "match": "Northern Cape vs KwaZulu-Natal Inland",
+    "competition": "South Africa. List-A Shield",
+    "start": "2026-12-20T08:00:00Z"
+   }
+  ],
+  "Chad Laycock": [
+   {
+    "match": "Northern Cape vs KwaZulu-Natal Inland",
+    "competition": "South Africa. List-A Shield",
+    "start": "2026-12-20T08:00:00Z"
+   }
+  ],
+  "Thabiso Ndlela": [
+   {
+    "match": "Northern Cape vs KwaZulu-Natal Inland",
+    "competition": "South Africa. List-A Shield",
+    "start": "2026-12-20T08:00:00Z"
+   }
+  ],
+  "Daelen Fynn": [
+   {
+    "match": "Northern Cape vs KwaZulu-Natal Inland",
+    "competition": "South Africa. List-A Shield",
+    "start": "2026-12-20T08:00:00Z"
+   }
+  ],
+  "Rowan Rajah": [
+   {
+    "match": "Northern Cape vs KwaZulu-Natal Inland",
+    "competition": "South Africa. List-A Shield",
+    "start": "2026-12-20T08:00:00Z"
+   }
+  ],
+  "Matthew Urquhart": [
    {
     "match": "Northern Cape vs KwaZulu-Natal Inland",
     "competition": "South Africa. List-A Shield",
@@ -2205,13 +2224,6 @@
    }
   ],
   "Ziyaad Abrahams": [
-   {
-    "match": "Northern Cape vs KwaZulu-Natal Inland",
-    "competition": "South Africa. List-A Shield",
-    "start": "2026-12-20T08:00:00Z"
-   }
-  ],
-  "Bamanye Xenxe": [
    {
     "match": "Northern Cape vs KwaZulu-Natal Inland",
     "competition": "South Africa. List-A Shield",
@@ -2364,32 +2376,32 @@
   }
  },
  "log": [
-  "[20:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[20:00 IST] history: 24981 matches, last 2026-12-19, players 453872",
-  "[20:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 24, 'secs': 0.8, 'listed': 16}",
-  "[20:02 IST] source smarkets: {'status': 'ok', 'rows': 648, 'secs': 2.1, 'listed': 35}",
-  "[20:02 IST] source feedl: {'status': 'ok', 'rows': 671, 'secs': 7.4, 'listed': 72, 'events': 14}",
-  "[20:02 IST] source feedk: {'status': 'ok', 'rows': 196, 'secs': 16.7, 'listed': 12, 'events': 6}",
-  "[20:02 IST] source feedg: {'status': 'ok', 'rows': 40, 'secs': 31.3, 'listed': 66, 'events': 6}",
-  "[20:02 IST] source feede: {'status': 'ok', 'rows': 546, 'secs': 40.2, 'listed': 15, 'events': 15}",
-  "[20:02 IST] source feedh: {'status': 'ok', 'rows': 1598, 'secs': 53.1, 'listed': 32, 'events': 30}",
-  "[20:02 IST] source feedj: {'status': 'ok', 'rows': 606, 'secs': 54.8, 'listed': 17, 'events': 8}",
-  "[20:02 IST] source feedf: {'status': 'ok', 'rows': 320, 'secs': 57.8, 'listed': 15, 'events': 10}",
-  "[20:02 IST] source feedi: {'status': 'ok', 'rows': 2067, 'secs': 95.2, 'listed': 49, 'events': 27}",
-  "[20:02 IST] prop model: trained through 2026-12-16, 15 stat/format models",
-  "[20:02 IST] 32 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[20:02 IST] 16 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[20:02 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
-  "[20:02 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
-  "[20:02 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
-  "[20:02 IST] name map: Northern Cape vs AET Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
-  "[20:02 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
-  "[20:02 IST] one name per match: 265 rows renamed",
-  "[20:02 IST] held back 8 player and 1 fancy lines first priced after their match started (not pre-match prices)",
-  "[20:02 IST] book lines: 424 player lines from 8 source(s)",
-  "[20:02 IST] 16 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[20:03 IST] weather: forecasts for 12 events, 0 failed",
-  "[20:03 IST] prop model: 1210 prop selections modelled, 104 milestone ladder prices anchored to O/U",
-  "[20:03 IST] ledger upsert model: {'upserted': 7, 'skipped_settled': 0}"
+  "[20:09 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[20:10 IST] history: 24981 matches, last 2026-12-19, players 453872",
+  "[20:11 IST] source moviodds_bet365: {'status': 'ok', 'rows': 24, 'secs': 0.4, 'listed': 17}",
+  "[20:11 IST] source smarkets: {'status': 'ok', 'rows': 652, 'secs': 2.7, 'listed': 36}",
+  "[20:11 IST] source feedl: {'status': 'ok', 'rows': 671, 'secs': 8.7, 'listed': 73, 'events': 14}",
+  "[20:11 IST] source feedk: {'status': 'ok', 'rows': 196, 'secs': 16.0, 'listed': 12, 'events': 6}",
+  "[20:11 IST] source feedg: {'status': 'ok', 'rows': 40, 'secs': 32.8, 'listed': 66, 'events': 6}",
+  "[20:11 IST] source feede: {'status': 'ok', 'rows': 546, 'secs': 39.5, 'listed': 15, 'events': 15}",
+  "[20:11 IST] source feedh: {'status': 'ok', 'rows': 1598, 'secs': 47.9, 'listed': 32, 'events': 31}",
+  "[20:11 IST] source feedj: {'status': 'ok', 'rows': 472, 'secs': 53.4, 'listed': 17, 'events': 8}",
+  "[20:11 IST] source feedf: {'status': 'ok', 'rows': 320, 'secs': 61.6, 'listed': 15, 'events': 10}",
+  "[20:11 IST] source feedi: {'status': 'ok', 'rows': 2053, 'secs': 109.2, 'listed': 49, 'events': 27}",
+  "[20:12 IST] prop model: trained through 2026-12-16, 15 stat/format models",
+  "[20:12 IST] 32 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[20:12 IST] 16 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[20:12 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
+  "[20:12 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
+  "[20:12 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
+  "[20:12 IST] name map: Northern Cape vs AET Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
+  "[20:12 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
+  "[20:12 IST] one name per match: 265 rows renamed",
+  "[20:12 IST] held back 8 player and 1 fancy lines first priced after their match started (not pre-match prices)",
+  "[20:12 IST] book lines: 419 player lines from 8 source(s)",
+  "[20:12 IST] 16 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[20:12 IST] weather: forecasts for 12 events, 0 failed",
+  "[20:12 IST] prop model: 1196 prop selections modelled, 104 milestone ladder prices anchored to O/U",
+  "[20:12 IST] ledger upsert model: {'upserted': 7, 'skipped_settled': 0}"
  ]
 }

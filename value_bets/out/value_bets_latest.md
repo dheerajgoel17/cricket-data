@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-19 20:00 IST
+# Cricket value bets - 2026-12-19 20:09 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 24 prices
-- **smarkets**: ok, 648 prices
+- **smarkets**: ok, 652 prices
 - **feedl**: ok, 671 prices, 14 events
 - **feedk**: ok, 196 prices, 6 events
 - **feedg**: ok, 40 prices, 6 events
 - **feede**: ok, 546 prices, 15 events
-- **feedh**: ok, 1598 prices, 30 events
-- **feedj**: ok, 606 prices, 8 events
+- **feedh**: ok, 1598 prices, 31 events
+- **feedj**: ok, 472 prices, 8 events
 - **feedf**: ok, 320 prices, 10 events
-- **feedi**: ok, 2067 prices, 27 events
+- **feedi**: ok, 2053 prices, 27 events
 
-Matches starting in next 168h: **25**, markets priced: **387**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **26**, markets priced: **384**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,8 +37,8 @@ Matches starting in next 168h: **25**, markets priced: **387**, value bets: **7*
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-21 13:45 IST Melbourne Stars vs Brisbane Heat / To score 50 - Paul Walter / Paul Walter 50+ yes @ 8.00 (feedi_d): edge 44.4%, model 0.1568, market 0.1998
-- 12-20 23:30 IST West Indies (Women) vs Pakistan (Women) / G2520 / Fatima Sana @ 13.50 (feedi_d): edge 43.2%, model 0.0991, market 0.1099
+- 12-20 23:30 IST West Indies (Women) vs Pakistan (Women) / G2520 / Fatima Sana @ 13.50 (feedi_d): edge 41.9%, model 0.0963, market 0.1099
 
 Unmatched team names (add to mappings/teams.csv): Melbourne Pirates (male), Westside Falcons (male)
 
-Runtime 180.5s. Snapshot: `odds_20261219T143038Z.jsonl.gz`
+Runtime 155.2s. Snapshot: `odds_20261219T143951Z.jsonl.gz`
