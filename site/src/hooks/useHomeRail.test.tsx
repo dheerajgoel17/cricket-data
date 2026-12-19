@@ -69,6 +69,17 @@ describe("useHomeRail", () => {
     expect(result.current.priced.fixtures.some((f: any) => f.a === "Namibia")).toBe(true);
   });
 
+  it("keeps a live match with no score yet off Home while it stays in the fixture/search data", async () => {
+    const { result } = run();
+    feeds.fixtures.resolve(SCHEDULE); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);
+    const body: any = liveBody(["Namibia", "Oman", 1, "live"]);
+    body.matches[0].teams = body.matches[0].teams.map((t: any) => ({ ...t, display: "", runs: null, wkts: null }));
+    feeds.live.resolve(body);
+    await flush();
+    expect(names({ current: result.current.rail })).not.toContain("Namibia v Oman");
+    expect(result.current.priced.fixtures.some((f: any) => f.a === "Namibia")).toBe(true);
+  });
+
   it("keeps a live Test at stumps on Home, whatever the old home-strip flag said", async () => {
     const { result } = run();
     const test = fx("Australia", "New Zealand", -1, { fmt: "Test", id: "ausnz" });
