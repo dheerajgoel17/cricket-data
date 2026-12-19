@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-19 07:59 IST
+# Cricket value bets - 2026-12-19 08:09 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 30 prices
+- **moviodds_bet365**: ok, 28 prices
 - **smarkets**: ok, 531 prices
-- **feedl**: ok, 923 prices, 34 events
+- **feedl**: ok, 925 prices, 34 events
 - **feedk**: ok, 268 prices, 8 events
 - **feedg**: ok, 64 prices, 9 events
 - **feedh**: ok, 2404 prices, 78 events
 - **feede**: ok, 1452 prices, 28 events
-- **feedf**: ok, 674 prices, 16 events
+- **feedf**: ok, 682 prices, 16 events
 - **feedj**: ok, 995 prices, 16 events
-- **feedi**: ok, 1971 prices, 38 events
+- **feedi**: ok, 1981 prices, 38 events
 
-Matches starting in next 168h: **42**, markets priced: **590**, value bets: **21** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **42**, markets priced: **590**, value bets: **21** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -65,8 +65,8 @@ Matches starting in next 168h: **42**, markets priced: **590**, value bets: **21
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-21 03:30 IST New Zealand vs Bangladesh / Top Batsman - New Zealand / Brooke Halliday @ 10.50 (feedh_d): edge 47.1%, model 0.1588, market 0.13
-- 12-19 17:00 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.9%, model 0.1115, market 0.1342
+- 12-19 17:00 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 38.4%, model 0.1102, market 0.1342
 
 Unmatched team names (add to mappings/teams.csv): Islamabad Leopards (male), Melbourne Pirates (male), Mountaineers (male), Peshawar Markhors (male), Peshawar Panthers (male), Quetta Bears (male), Tasmania (W) (female), Victoria (W) (female), Westside Falcons (male)
 
-Runtime 231.0s. Snapshot: `odds_20261219T022933Z.jsonl.gz`
+Runtime 235.7s. Snapshot: `odds_20261219T023940Z.jsonl.gz`
