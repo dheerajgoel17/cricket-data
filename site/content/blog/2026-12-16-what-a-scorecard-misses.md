@@ -2,11 +2,12 @@
 slug: "what-a-scorecard-misses"
 title: "What a scorecard still cannot tell you"
 excerpt: "Runs, wickets and overs are a precise language. They are not a full description of a cricket match."
+keyPoints: ["A scorecard records outcomes, not the reasons behind them", "Every hit rate needs a stated window and sample", "No data is a finding, not a zero"]
 category: "Field notes"
 date: "2026-12-16"
 author: "The Fancy Desk"
 cover: "/blog/covers/dispatch.svg"
-coverAlt: "An abstract cream sheet with green bars and red wickets"
+coverAlt: "A dark field of green bars and bright green wickets"
 ---
 A scorecard is remarkably good at what it does. It remembers every run, every wicket, every over and the order in which they came. It is also a story told almost entirely from the scoreboard's point of view.
 
@@ -28,6 +29,6 @@ It does not say how much the pitch changed after tea. It does not say that a sid
 | Boundary percentage | Contact quality | The risk taken to make those boundaries |
 | Wickets | Outcomes | Who bowled the good overs at the top |
 
-This is the habit Fancy Journal will keep returning to: numbers are the beginning of the cricket conversation, not the end of it. The next piece of evidence is often on the next page.
+This is the habit Fancy.cash Journal will keep returning to: numbers are the beginning of the cricket conversation, not the end of it. The next piece of evidence is often on the next page.
 
 > The scorecard is a map. It is not the walk.

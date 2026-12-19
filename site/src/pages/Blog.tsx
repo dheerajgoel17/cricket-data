@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { BLOG_POSTS, blogDocumentTitle, formatBlogDate, getBlogPost, getFeaturedPost, getNextPosts, type BlogPost } from "@/lib/blog";
+import { BrandMark } from "@/components/layout/Header";
 import "./blog.css";
 
 function setMeta(attr: "name" | "property", key: string, value: string) {
@@ -12,10 +13,10 @@ function setMeta(attr: "name" | "property", key: string, value: string) {
 function useJournalMeta(post?: BlogPost, category = "") {
   const path = post ? `/blog/${post.slug}` : "/blog";
   const title = blogDocumentTitle(post);
-  const description = post?.excerpt || "Fancy Journal: cricket notes, markets and the stories around the numbers. Slow reads, clear workings and the occasional argument with a scorecard.";
+  const description = post?.excerpt || "Fancy.cash Journal: cricket notes, markets and the stories around the numbers. Slow reads, clear workings and the occasional argument with a scorecard.";
   useEffect(() => {
     document.documentElement.classList.add("fj-on");
-    setMeta("name", "theme-color", "#f3eedf");
+    setMeta("name", "theme-color", "#0c0c0e");
     document.title = title;
     setMeta("name", "description", description);
     setMeta("name", "robots", "index, follow, max-image-preview:large");
@@ -44,14 +45,18 @@ function Masthead() {
   return (
     <>
       <div className="fj-topline">
-        <span>Fancy Journal</span>
-        <span className="fj-topline-mid">Notes from the long game</span>
-        <span>Issue 001 · December 2026</span>
+        <span>Fancy.cash Journal</span>
+        <span className="fj-topline-mid">Cricket notes · numbers · context</span>
+        <span>December 2026</span>
       </div>
       <header className="fj-masthead">
-        <Link to="/blog" className="fj-wordmark" aria-label="Fancy Journal home">Fancy <span className="fj-wordmark-journal">Journal</span><span className="fj-wordmark-dot">.</span></Link>
+        <Link to="/blog" className="fj-brand" aria-label="Fancy.cash Journal home">
+          <BrandMark className="fj-brandmark" />
+          <span className="fj-wordmark">Fancy.cash</span>
+          <span className="fj-wordmark-journal">Journal</span>
+        </Link>
         <p className="fj-masthead-line">Cricket, prices and the spaces in between.</p>
-        <a href="/" className="fj-site-link">The numbers at Fancy.cash <span aria-hidden="true">↗</span></a>
+        <a href="/" className="fj-site-link">Open Fancy.cash <span aria-hidden="true">↗</span></a>
       </header>
     </>
   );
@@ -61,8 +66,8 @@ function JournalFooter() {
   return (
     <footer className="fj-footer">
       <div>
-        <p className="fj-footer-mark">Fancy <span>Journal</span>.</p>
-        <p className="fj-footer-note">A notebook from the people behind Fancy.cash. Stats, context and an honest look at the small print.</p>
+        <p className="fj-footer-mark">Fancy.cash <span>Journal</span></p>
+        <p className="fj-footer-note">The cricket notebook from the people who build Fancy.cash. Stats, context and an honest look at the small print.</p>
       </div>
       <nav aria-label="Journal footer">
         <Link to="/blog">All stories</Link>
@@ -106,7 +111,7 @@ export function BlogIndexPage() {
         {featured && !category ? (
           <section className="fj-front" aria-labelledby="fj-cover-title">
             <div className="fj-front-copy">
-              <p className="fj-kicker">Cover story / {featured.category} / Issue 001</p>
+              <p className="fj-kicker">Cover story / {featured.category}</p>
               <h1 id="fj-cover-title" className="fj-front-title">{featured.title}</h1>
               <p className="fj-front-deck">{featured.excerpt}</p>
               <p className="fj-front-meta">By {featured.author} <span>·</span> {formatBlogDate(featured.date)} <span>·</span> {featured.readingMinutes} min read</p>
@@ -135,10 +140,10 @@ export function BlogIndexPage() {
         </section>
 
         {!category ? (
-          <section className="fj-manifesto" aria-label="About Fancy Journal">
+          <section className="fj-manifesto" aria-label="About Fancy.cash Journal">
             <p className="fj-manifesto-mark" aria-hidden="true">“</p>
             <p className="fj-manifesto-quote">A scorecard is a record, not a forecast.</p>
-            <p className="fj-manifesto-copy">Fancy Journal is a slower place for cricket&apos;s numbers: why a market did what it did, what a rule really says, and the bits of the game a column of figures cannot hold. Written by the people who build Fancy.cash.</p>
+            <p className="fj-manifesto-copy">Fancy.cash Journal is a slower place for cricket&apos;s numbers: why a market did what it did, what a rule really says, and the bits of the game a column of figures cannot hold. Written by the people who build Fancy.cash.</p>
           </section>
         ) : null}
       </main>
@@ -174,7 +179,7 @@ export function BlogPostPage() {
       <div className="fj">
         <Masthead />
         <main className="fj-main fj-missing">
-          <p className="fj-kicker">Fancy Journal / 404</p>
+          <p className="fj-kicker">Fancy.cash Journal / 404</p>
           <h1>That story is not in the notebook.</h1>
           <p>It may have moved, or it may not have been filed yet.</p>
           <Link className="fj-button" to="/blog">Back to the Journal <span aria-hidden="true">→</span></Link>
@@ -197,6 +202,12 @@ export function BlogPostPage() {
             <p className="fj-story-deck">{post.excerpt}</p>
             <p className="fj-story-meta">By {post.author} <span>·</span> {formatBlogDate(post.date)}</p>
           </header>
+          {post.keyPoints.length ? (
+            <aside className="fj-takeaways" aria-label="Key points">
+              <p className="fj-takeaways-label">Key points</p>
+              <ul>{post.keyPoints.map((point) => <li key={point}>{point}</li>)}</ul>
+            </aside>
+          ) : null}
           <figure className="fj-story-cover">
             <img src={post.cover} alt={post.coverAlt} />
             <figcaption>{post.coverAlt}</figcaption>

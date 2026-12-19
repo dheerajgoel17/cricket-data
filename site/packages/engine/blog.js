@@ -1,4 +1,4 @@
-// Fancy Journal content: a deliberately small, dependency-free Markdown reader for the editorial pages.
+// Fancy.cash Journal content: a deliberately small, dependency-free Markdown reader for the editorial pages.
 // It supports what a Journal story needs (headings, lists, quotes, fenced code, tables, image figures,
 // emphasis, inline code and links). Unknown syntax is escaped as text, never emitted as HTML.
 

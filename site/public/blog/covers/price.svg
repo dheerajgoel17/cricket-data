@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
   <title id="t">Decimal odds are a price</title>
-  <rect width="1200" height="630" fill="#f3eedf"/>
-  <rect x="780" y="0" width="420" height="630" fill="#e54121"/>
-  <text x="54" y="85" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="28" letter-spacing="3" font-weight="700" fill="#111813">FANCY JOURNAL  /  THE PRICE OF A CHANCE</text>
-  <text x="45" y="426" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="390" font-weight="900" fill="#111813">1.85</text>
-  <text x="58" y="514" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#111813">a price, not a prophecy</text>
-  <text x="814" y="341" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="130" font-weight="900" fill="#f3eedf">54.1%</text>
-  <text x="814" y="397" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="30" letter-spacing="2" fill="#f3eedf">BREAK-EVEN CHANCE</text>
-  <text x="814" y="513" font-family="Georgia, serif" font-size="28" fill="#f3eedf">before the margin.</text>
-  <rect x="54" y="559" width="700" height="2" fill="#111813"/>
-  <text x="54" y="608" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="23" letter-spacing="2" fill="#5b5b50">FANCY.CASH  /  NOTES FROM THE LONG GAME</text>
+  <rect width="1200" height="630" fill="#0c0c0e"/>
+  <rect x="780" y="0" width="420" height="630" fill="#27da8e"/>
+  <text x="54" y="85" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="28" letter-spacing="3" font-weight="700" fill="#27da8e">FANCY.CASH JOURNAL  /  THE PRICE OF A CHANCE</text>
+  <text x="45" y="426" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="390" font-weight="900" fill="#f5f7f4">1.85</text>
+  <text x="58" y="514" font-family="Satoshi, Arial, sans-serif" font-size="30" fill="#c7c7cc">a price, not a prophecy</text>
+  <text x="814" y="341" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="130" font-weight="900" fill="#0f0f0f">54.1%</text>
+  <text x="814" y="397" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="30" letter-spacing="2" fill="#0f0f0f">BREAK-EVEN CHANCE</text>
+  <text x="814" y="513" font-family="Satoshi, Arial, sans-serif" font-size="24" fill="#0f0f0f">before the margin.</text>
+  <rect x="54" y="559" width="700" height="1" fill="#2c2c2e"/>
+  <text x="54" y="608" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="23" letter-spacing="2" fill="#8e8e93">FANCY.CASH  /  THE NUMBERS BEHIND THE GAME</text>
 </svg>

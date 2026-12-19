@@ -41,7 +41,7 @@ export function journalPosts() {
   }).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(a.slug).localeCompare(String(b.slug)));
 }
 
-const NAV = [["/", "Fixtures and hot props"], ["/blog", "Fancy Journal"], ["/players", "Players"], ["/teams", "Teams and venues"], ["/leagues", "Leagues"], ["/competitions", "Competitions"], ["/glossary", "Stats explained"], ["/about", "Rules and data"]];
+const NAV = [["/", "Fixtures and hot props"], ["/blog", "Fancy.cash Journal"], ["/players", "Players"], ["/teams", "Teams and venues"], ["/leagues", "Leagues"], ["/competitions", "Competitions"], ["/glossary", "Stats explained"], ["/about", "Rules and data"]];
 
 /** A short text body for crawlers; the app replaces it as soon as it starts. */
 export function bodyHtml(h1, text) {
@@ -98,7 +98,7 @@ export function pages({ site, index, fixtures, sitemap }) {
   const posts = journalPosts();
   const blogIndex = out.find(([path]) => path === "blog");
   if (blogIndex) {
-    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Fancy Journal</p><h1>Fancy Journal</h1><p>Cricket, prices and the spaces in between.</p>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}</main>`;
+    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Fancy.cash Journal</p><h1>Fancy.cash Journal</h1><p>Cricket, prices and the spaces in between.</p>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}</main>`;
   }
   for (const p of posts) {
     const path = `/blog/${p.slug}`;
@@ -107,13 +107,13 @@ export function pages({ site, index, fixtures, sitemap }) {
     out.push([`blog/${p.slug}`, {
       title, description, url: abs(path), ogUrl: abs(path), image: site ? `${site}${p.cover || "/og.png"}` : "",
       type: "article", h1: p.title,
-      body: `<main><p><a href="/blog">Fancy Journal</a> / ${esc(p.category)}</p><article><h1>${esc(p.title)}</h1><p>${esc(p.excerpt)}</p>${p.html}</article></main>`,
+      body: `<main><p><a href="/blog">Fancy.cash Journal</a> / ${esc(p.category)}</p><article><h1>${esc(p.title)}</h1><p>${esc(p.excerpt)}</p>${Array.isArray(p.keyPoints) && p.keyPoints.length ? `<aside aria-label="Key points"><p>Key points</p><ul>${p.keyPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></aside>` : ""}${p.html}</article></main>`,
       jsonld: [
         { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, datePublished: p.date,
           dateModified: p.date, articleSection: p.category, author: { "@type": "Person", name: p.author },
           publisher: { "@type": "Organization", name: BRAND, url: site || undefined },
           mainEntityOfPage: site ? `${site}${path}` : undefined, image: site ? `${site}${p.cover || "/og.png"}` : undefined },
-        ...(site ? [crumbs(site, [[BRAND, "/"], ["Fancy Journal", "/blog"], [p.title, path]])] : []),
+        ...(site ? [crumbs(site, [[BRAND, "/"], ["Fancy.cash Journal", "/blog"], [p.title, path]])] : []),
       ],
     }]);
   }

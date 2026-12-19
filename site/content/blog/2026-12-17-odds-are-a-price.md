@@ -2,11 +2,12 @@
 slug: "odds-are-a-price"
 title: "Decimal odds are a price, not a prophecy"
 excerpt: "A 1.85 is not a 54% chance. It is a 54% chance with somebody's margin inside it. A short guide to reading the number."
+keyPoints: ["Break-even chance is one divided by the decimal price", "Bookmaker prices include a margin; exchange commissions work differently", "A price is market data, not a recommendation"]
 category: "Explainer"
 date: "2026-12-17"
 author: "The Fancy Desk"
 cover: "/blog/covers/price.svg"
-coverAlt: "A cream poster with a large 1.85 and a red percentage stamp"
+coverAlt: "A dark poster with a large green 1.85 and a 54.1% panel"
 ---
 Decimal odds look like a probability, and for a first approximation they almost are. Divide one by the price and you get the break-even chance: a price of 2.00 needs 50%, and 1.85 needs 54.1%.
 

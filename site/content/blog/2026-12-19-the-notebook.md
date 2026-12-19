@@ -1,12 +1,13 @@
 ---
 slug: "the-notebook"
 title: "Cricket is a long conversation. This is our notebook."
-excerpt: "Welcome to Fancy Journal — a slower, wider view of the numbers behind the game, the markets and the stories around them."
+excerpt: "Welcome to Fancy.cash Journal — a slower, wider view of the numbers behind the game, the markets and the stories around them."
+keyPoints: ["A new editorial home from the team behind Fancy.cash", "Explainers, field notes and product notes — with the working shown", "The same numbers, rules and market context as the site"]
 category: "From the desk"
 date: "2026-12-19"
 author: "The Fancy Desk"
 cover: "/blog/covers/notebook.svg"
-coverAlt: "A red cricket ball over a cream scorebook page"
+coverAlt: "A neon-green cricket ball over a dark scorebook page"
 featured: true
 ---
 Fancy.cash was built around a simple idea: the scorecard is a record, not a forecast. It tells you what happened. It does not tell you what a total *meant*, why a price moved, or which small decision changed the shape of an evening.

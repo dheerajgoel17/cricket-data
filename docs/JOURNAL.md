@@ -1,23 +1,25 @@
-# Fancy Journal (the blog)
+# Fancy.cash Journal (the blog)
 
-**URL: `/blog` on fancy.cash.** It is deliberately a different publication from the stats site: warm paper, ink rules, a separate Fancy *Journal* masthead, editorial serif copy, numbered dispatches, and square black buttons. It does not render the app Shell (sidebar, tab bar, header, search or filters) and a direct visit does not wait for the stats data files.
+**URL: `/blog` on fancy.cash.** The Journal is Fancy.cash's editorial surface: same brand mark, dark canvas, brand green, Satoshi and Barlow Condensed as the product, with a more magazine-like layout and without the stats Shell (sidebar, tab bar, header, search or filters). A direct visit does not wait for the stats data files.
 
 `blog.fancy.cash` is not configured here. If it is wanted later, map that host to the same site and redirect its root to `/blog`; the canonical URL and `og:url` are built from the current path, so change those to the subdomain before treating it as the canonical address.
 
 ## Design at a glance
 
-![Fancy Journal index](readme/journal.jpg)
+![Fancy.cash Journal index](readme/journal.jpg)
 
-![Fancy Journal story](readme/journal-story.jpg)
+![Fancy.cash Journal story](readme/journal-story.jpg)
 
-- **Type:** Barlow Condensed is the display face (masthead, headlines, kickers, tables); Georgia is the reading face. The design tokens/type scale of the product remain untouched.
-- **Palette:** cream `#f3eedf`, ink `#111813`, vermilion `#df3f20`, deep green `#173f31`. Brand green is deliberately only a note in the artwork — the Journal is not a dark app theme.
-- **Index (`/blog`):** top strap, masthead, one large cover story, a `Fresh from the notebook` grid with category filters (`.fj-topics`), a manifesto band and a dark footer.
-- **Story (`/blog/<slug>`):** breadcrumb, centred display headline, standfirst and byline, a 1200 × 630 cover, a 690 px Georgia reading column with a drop cap, styled blockquotes, image figures with captions, responsive data tables, ordered/unordered lists, code and links, then next-story cards.
-- **Motion:** a short rise-in for the lead copy; a thin reading-progress line on stories. `prefers-reduced-motion` turns all motion off.
-- **Responsive:** sport is read on a phone first. The cover story, cards, table wrapper and manifesto collapse to one column at 700 px; there is horizontal scroll only inside the table wrapper.
+- **Brand:** the real Fancy.cash mark (`BrandMark`) plus a Fancy.cash wordmark and a green `Journal` label. The top strap says Fancy.cash Journal; there is no separate publication name.
+- **Palette:** the product's own `--background` (#0C0C0E), `--card` (#1C1C1E), `--primary` (#27DA8E), `--muted-foreground` and border tokens. White display type, green kickers/links, a subtle green radial wash at the top; no warm paper or second palette.
+- **Type:** Satoshi is the reading face; Barlow Condensed is the display face (headlines, kickers, table headers, buttons). This is the same pairing as the product.
+- **Index (`/blog`):** green brand strap, a masthead with the Fancy.cash mark, one large cover story, a `Fresh from the notebook` grid with pill category filters, a manifesto band and a product-toned footer.
+- **Story (`/blog/<slug>`):** breadcrumb, centred display headline, standfirst and byline, optional **Key points** summary, 1200 × 630 cover, a 690 px Satoshi reading column with a green drop cap, styled blockquotes, image figures with captions, responsive data tables, ordered/unordered lists, code and links, then next-story cards.
+- **Reference structure:** the supplied match-tips article (headline → deck → short key-points summary → byline/date → scannable subheads and quick verdict) informed the story header: `keyPoints` is the four-bullet at-a-glance summary. The visual identity and all components remain Fancy.cash's.
+- **Motion:** a short rise-in for lead copy and a thin green reading-progress line. `prefers-reduced-motion` turns motion off.
+- **Responsive:** sport is read on a phone first. The cover story, cards, takeaway panel, table wrapper and manifesto collapse to one column at 700 px; only the table wrapper scrolls horizontally.
 
-The blog styling lives in [`site/src/pages/blog.css`](../site/src/pages/blog.css) and is scoped under `.fj` (plus `html.fj-on` only while a blog route is mounted). `useJournalMeta` adds that class and resets `theme-color` to the paper colour; leaving the route removes it. The design-system changelog has an entry for this sub-brand.
+The blog styling lives in [`site/src/pages/blog.css`](../site/src/pages/blog.css) and is scoped under `.fj` (plus `html.fj-on` only while a blog route is mounted). `useJournalMeta` adds that class, switches `theme-color` to the product canvas and restores it when leaving. The design-system changelog has entries for this surface.
 
 ## Writing a story
 
@@ -32,13 +34,15 @@ category: "Explainer"
 date: "2026-12-18"
 author: "The Fancy Desk"
 cover: "/blog/covers/eighty.svg"
-coverAlt: "A huge 80% on a dark green scoreboard"
+coverAlt: "A huge green 80% on a black scoreboard"
 featured: true
 tags: ["rules", "explained"]
+keyPoints: ["The 80% rule is a minimum, not a guarantee", "It is about a match cut short from outside, not a side bowled out early", "Check the scheduled overs and the balls actually bowled before reading the result"]
 ---
 ```
 
 - `title`, `slug`, `excerpt`, `category`, `date`, `author`, `cover` and `coverAlt` are the publication fields. Only one story should have `featured: true` (the newest featured story is the cover story).
+- `keyPoints` is an optional array of 2–4 short bullets. It renders as the green-accented Key points box under the standfirst (the at-a-glance layer of the supplied match-tips reference).
 - `readingMinutes` is computed from the body (220 words a minute, minimum 1) unless you put a number in frontmatter.
 - `tags` are optional.
 
