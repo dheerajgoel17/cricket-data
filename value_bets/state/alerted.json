@@ -163,5 +163,15 @@
   "edge": 0.0545,
   "start_utc": "2026-12-20T04:30:00Z",
   "alerted_at": "2026-12-19T02:33:22.087053+00:00"
+ },
+ "male|Sydney Sixers|Sydney Thunder|2026-12-19|batter_fours||Lachlan Shaw under 1.5|1.5|under": {
+  "edge": 0.2442,
+  "start_utc": "2026-12-19T08:15:00Z",
+  "alerted_at": "2026-12-19T03:33:46.356711+00:00"
+ },
+ "female|Bangladesh Women|New Zealand Women|2026-12-20|batter_milestone||Nigar Sultana 50+ yes|49.5|over": {
+  "edge": 0.0826,
+  "start_utc": "2026-12-20T22:00:00Z",
+  "alerted_at": "2026-12-19T03:33:46.356711+00:00"
  }
 }
