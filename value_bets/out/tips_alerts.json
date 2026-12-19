@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-19T09:39:40Z",
+ "generated_at_utc": "2026-12-19T09:50:51Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-11-04T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-04T18:00:00Z",
-   "hours_after_end": 1071.7,
+   "hours_after_end": 1071.8,
    "kind": "prop",
    "market": ""
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-11-04T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-05T00:00:00Z",
-   "hours_after_end": 1065.7,
+   "hours_after_end": 1065.8,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -25,7 +25,7 @@
    "start_utc": "2026-11-10T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-10T18:00:00Z",
-   "hours_after_end": 927.7,
+   "hours_after_end": 927.8,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -34,7 +34,7 @@
    "start_utc": "2026-11-12T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-12T18:00:00Z",
-   "hours_after_end": 879.7,
+   "hours_after_end": 879.8,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -43,7 +43,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 851.7,
+   "hours_after_end": 851.8,
    "kind": "prop",
    "market": ""
   },
@@ -52,7 +52,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 851.7,
+   "hours_after_end": 851.8,
    "kind": "prop",
    "market": ""
   },
@@ -61,7 +61,7 @@
    "start_utc": "2026-11-14T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-14T18:00:00Z",
-   "hours_after_end": 831.7,
+   "hours_after_end": 831.8,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -70,7 +70,7 @@
    "start_utc": "2026-11-15T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-16T00:00:00Z",
-   "hours_after_end": 801.7,
+   "hours_after_end": 801.8,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -79,7 +79,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 663.7,
+   "hours_after_end": 663.8,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -88,7 +88,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 663.7,
+   "hours_after_end": 663.8,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -97,7 +97,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 663.7,
+   "hours_after_end": 663.8,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -106,7 +106,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 611.7,
+   "hours_after_end": 611.8,
    "kind": "prop",
    "market": ""
   },
@@ -115,7 +115,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 611.7,
+   "hours_after_end": 611.8,
    "kind": "prop",
    "market": ""
   },
@@ -124,7 +124,7 @@
    "start_utc": "2026-11-27T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-27T18:00:00Z",
-   "hours_after_end": 519.7,
+   "hours_after_end": 519.8,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -133,7 +133,7 @@
    "start_utc": "2026-11-28T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-28T18:00:00Z",
-   "hours_after_end": 495.7,
+   "hours_after_end": 495.8,
    "kind": "fancy",
    "market": "overs_20"
   }
@@ -258,6 +258,7 @@
   "iai-vs-mat-23rd-t20-oman-d20-league-2026-match-updates-1594": "2026-12-17T14:24:03Z",
   "iai-vs-mut-21st-t20-oman-d20-league-2026-match-updates-1592": "2026-12-16T18:21:56Z",
   "iai-vs-ros-17th-t20-oman-d20-league-2026-match-updates-158Y": "2026-12-16T14:37:06Z",
+  "iai-vs-ros-25th-t20-oman-d20-league-2026-match-updates-1596": "2026-12-19T09:50:49Z",
   "idnwu19-vs-pakwu19-10th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EZ": "2026-12-16T14:37:06Z",
   "ind-vs-sl-2nd-odi-sri-lanka-tour-of-india-2026-match-updates-11AR": "2026-12-16T14:37:06Z",
   "ind-w-vs-sa-w-1st-odi-india-women-tour-of-south-africa-2026-match-updates-146B": "2026-12-16T14:37:06Z",
