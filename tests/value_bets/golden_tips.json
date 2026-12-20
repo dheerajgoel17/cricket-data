@@ -597,6 +597,34 @@
           "state": "accept"
         }
       ]
+    },
+    {
+      "name": "melbourne-stars-3-wkt-runs-2026-12-20",
+      "posts": [
+        {
+          "id": "w1",
+          "text": "Melbourne Stars 3 Wkt Runs\n\n80 Not 🔻",
+          "want": "entry",
+          "rules": "chatter",
+          "plays": [
+            [
+              "fow_3",
+              "under",
+              79.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "hold",
+          "parser_misses": true
+        }
+      ]
     }
   ]
 }

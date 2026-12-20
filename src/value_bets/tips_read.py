@@ -75,6 +75,7 @@ PROMPT = (
     "A plain pick is an entry even when it is short and has a promotion line, a website or a #TEAMvTEAM tag under it: 'NZ Backed @ 4.3', 'Draw Laid @ 2.32 #SAWvINDW' (back or lay of a team or the draw, no plays for a draw), "
     "First over runs in both innings is match_total_first_over_runs: the sum of the first over of each regulation innings, not the match total and not an individual team. "
     "Total no-boundary overs counts overs with zero boundaries, not total boundary hits. For TradeCric, Total Boundaries Over Not 12 names boundary-free overs under 11.5. "
+    "'3 Wkt Runs 80 Not' or '3 Wicket Runs 80 Not' is the team's score at the fall of its 3rd wicket: market fall_of_wicket, number 3, side under, line 79.5. It is not team_total_runs and not a partnership. "
     "'MI Emirates Total Sixes Over 4.5 #ILT20', 'Holder player performance 30 yes', 'Total Match Wkt 13.5 YES at 2.16' (match_total_dismissals, no team). A recap or reaction (below) stays chatter. "
     "'Exited @ 4.2' or 'Green @ 4.2' with a price closes the entry it replies to, or the entry quoted below it ('NZ Backed @ 4.3'): set closes to that entry, and when the post is a reply, to the entry it replies to. "
     "A franchise name (MI Emirates, Desert Vipers) is a team on its own: write it as the post does, never as a country that shares a word. "
