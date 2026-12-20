@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-20 — Journal editorial hierarchy
+
+- **Path:** `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
+- **Change:** the existing Journal routes use a light reading canvas with a dark masthead, a weekly lead report beside the monthly report, editorial archive rows, and a narrower article column with related reading. Report figures and tables still come from the same engine and shared components. The design-host guidance links to the Journal and documents its scoped pattern.
+- **Callers:** `/blog` and `/blog/<slug>` on the product host, plus root and story routes on the blog host. Review at phone and desktop widths.
+
 ### 2026-12-19 — Fancy.cash Journal: brand alignment
 
 - **Path:** `site/src/pages/Blog.tsx`, `site/src/pages/blog.css`, `site/src/lib/blog.ts`, `site/content/blog/*.md`, `site/public/blog/covers/*.svg`, `docs/JOURNAL.md`

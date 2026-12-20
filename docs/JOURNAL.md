@@ -6,10 +6,10 @@
 
 ## Design at a glance
 
-The Journal uses the app's own tokens, fonts, dark canvas, cards, tables, skeletons and motion (`site/src/index.css`, `components/ui`, `components/app/page.tsx`, `lib/motion.ts`); it has no stylesheet of its own except `.journal-prose` in `index.css` for Markdown stories. It is a separate site only in its frame: a slim sticky header (brand, This week / This month, an `Open fancy.cash` button) and a footer (records, product links, disclaimer), no sidebar or tab bar (`JournalLayout` in `site/src/pages/Blog.tsx`).
+The Journal uses the Fancy.cash fonts and green with a light reading canvas, dark masthead and footer. Its scoped `.journal` rules live in `site/src/index.css`; report tables still use the shared table and skeleton styles. It has its own header (brand, Latest / Weekly report / Monthly report, and an `Open fancy.cash` button) and footer, with no stats sidebar or tab bar (`JournalLayout` in `site/src/pages/Blog.tsx`).
 
-- **Home:** a general blog feed under section chips (Latest, Tipster reports, then each story category). The live weekly and monthly records are two cards among the stories (the cover carries its date range, the headline numbers load under it); the weekly and monthly archive lists sit below. Tips, news and explainers are Markdown stories in the same feed.
-- **Report article:** plain blog text: headline, cover with its date, a Key points box, paragraphs, then simple tables (leaderboard, day by day or week by week, markets, price bands, picks) and a short written note on each tipster's form (streak, cold run, off a cold start). No charts, tiles or scroll animations. A skeleton shaped like the article shows while the figures are counted.
+- **Home:** a visible publication title and section navigation, then a weekly lead story beside the monthly story. Published Markdown stories appear in a separate latest-stories grid; weekly and monthly archive lists sit below. Each report's date range is in the editorial copy, not over its cover artwork.
+- **Report article:** category, headline, standfirst, byline and cover lead into a narrow reading column. A related-reading rail sits beside it on wide screens and follows the article on phones. The body has key points, paragraphs, simple tables (leaderboard, day by day or week by week, markets, price bands, picks) and a written note on each tipster's form. No charts or scroll animations. A skeleton shaped like the article shows while the figures are counted.
 - **Separate articles:** every week and every month is its own page; there is no week or month switcher.
 - **Price chips:** write a decimal price as `[[1.85]]` in Markdown. Decimal only; a chip is market data, never a recommendation (rule 1).
 
@@ -78,7 +78,7 @@ The story appears at `/blog/<slug>` automatically; no index edit is needed. To p
 | Markdown/frontmatter parser, reading time | `site/packages/engine/blog.js` |
 | Post loader, metadata helpers | `site/src/lib/blog.ts` |
 | Index and story UI | `site/src/pages/Blog.tsx` |
-| Scoped editorial design | `site/src/pages/blog.css` |
+| Scoped editorial design | `.journal*` rules in `site/src/index.css` |
 | Routes (`/blog`, `/blog/:slug`; `/`, `/:slug` on a `blog.` host) | `site/src/App.tsx` (outside `Shell`), `site/src/lib/blog-host.ts`, `site/vercel.json` |
 | Direct-visit data bypass | `site/src/lib/data.tsx`, `site/src/main.tsx` |
 | Static HTML, Article JSON-LD | `site/scripts/seo.mjs` |

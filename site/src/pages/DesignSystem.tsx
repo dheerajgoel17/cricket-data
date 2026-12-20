@@ -982,6 +982,7 @@ export function DesignSystemPage() {
             <li>All numbers on the site come from the engine / data — never from an LLM.</li>
             <li>Named type and space roles only on GOVERNED files (design-tokens.test.ts).</li>
             <li>Empty lists use EmptyState; tables use TABLE_HEAD + optional bleed.</li>
+            <li>The Journal has a separate editorial layout for long-form reading: light canvas, dark masthead, lead report and narrow article column. <Link className="text-primary underline" to="/blog">View the Journal</Link>; its scoped rules and content contract live in <code className="text-foreground">docs/JOURNAL.md</code>.</li>
             <li>Web + app share jobs; native twins when DOM cannot run (Segmented, FlashList, blur).</li>
             <li>Before merge to main: centralize UI in shared components; ask before adding a variant; update the catalogue and <code className="text-foreground">docs/DESIGN_SYSTEM_CHANGELOG.md</code>.</li>
             <li>Docs: <code className="text-foreground">docs/DESIGN_SYSTEM.md</code>, <code className="text-foreground">docs/SITE.md</code>, <code className="text-foreground">.cursor/rules/design-system-centralization.mdc</code>.</li>
