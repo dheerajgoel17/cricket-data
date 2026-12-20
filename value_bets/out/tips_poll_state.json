@@ -1,4 +1,24 @@
 {
+  "held": [
+    {
+      "entry": true,
+      "first_held_at": "2026-12-20T12:54:31.255684+00:00",
+      "id": "tg:-1004459104170:708",
+      "kwargs": {
+        "parent_id": "tg:-1004459104170:707",
+        "posted_at": "2026-12-20T12:53:11+00:00",
+        "source": "telegram",
+        "url": ""
+      },
+      "last_try_at": "2026-12-20T12:54:31.255684+00:00",
+      "public": false,
+      "sealed": "FoO98i7f/bn8RiDrJGSTbTaOHRjLbloNQEcc3fAVQqeBHOEjtD0MF/xOXfwykahlWSHmGv2rt3iEeybT20Iev4k2mwlatt3jaqpRu/lWOwM3wqTlz4bfwk1SfMu7fKR69Fm+",
+      "thread": "",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "the models disagree"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -224,7 +244,7 @@
   "tg": {
     "-1002046338074": 4331,
     "-1003486087344": 1233,
-    "-1004459104170": 707,
+    "-1004459104170": 708,
     "Rockingbets0105": 2836,
     "ValueBets_28": 4182,
     "match_adda_plays": 243
