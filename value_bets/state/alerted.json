@@ -38,5 +38,15 @@
   "edge": 0.0905,
   "start_utc": "2026-12-22T08:15:00Z",
   "alerted_at": "2026-12-20T21:36:38.082899+00:00"
+ },
+ "male|Melbourne Renegades|Sydney Sixers|2026-12-22|batter_fours||Lachlan Shaw under 1.5|1.5|under": {
+  "edge": 0.2008,
+  "start_utc": "2026-12-22T08:15:00Z",
+  "alerted_at": "2026-12-20T22:48:07.987740+00:00"
+ },
+ "male|Melbourne Renegades|Sydney Sixers|2026-12-22|batter_fours||Oliver Davies under 1.5|1.5|under": {
+  "edge": 0.131,
+  "start_utc": "2026-12-22T08:15:00Z",
+  "alerted_at": "2026-12-20T22:48:07.987740+00:00"
  }
 }
