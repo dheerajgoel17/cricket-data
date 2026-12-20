@@ -1961,13 +1961,17 @@
     "exports": [
       "BLOG",
       "BlogArticleFrame",
+      "BlogCategoryTabs",
       "BlogCover",
+      "BlogDataTable",
+      "BlogKeyPoints",
       "BlogLayout",
       "BlogSectionHeading"
     ],
     "dependencies": [
       "site/src/components/ui/card.tsx",
       "site/src/components/ui/button.tsx",
+      "site/src/components/ui/table.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/layout/Header.tsx"
     ]
@@ -2876,6 +2880,7 @@
     "route": false,
     "exports": [
       "AppSkeleton",
+      "BlogPageSkeleton",
       "DateStripSkeleton",
       "FancySkeleton",
       "GridSkeleton",
@@ -3871,7 +3876,8 @@
     ],
     "dependencies": [
       "site/src/components/ui/card.tsx",
-      "site/src/components/ui/skeleton.tsx"
+      "site/src/components/ui/skeleton.tsx",
+      "site/src/components/app/blog-editorial.tsx"
     ]
   },
   {

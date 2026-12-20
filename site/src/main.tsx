@@ -24,10 +24,13 @@ const DesignSystem = lazy(() => import("@/pages/DesignSystem").then(({ DesignSys
 const designHost = DESIGN_SYSTEM_HOST;
 const isDesignPage = location.hostname === designHost;
 const isBlog = isBlogHost() || /^\/blog(?:\/|$)/.test(location.pathname);
-if (isDesignPage || isBlog) {
-  document.documentElement.classList.replace("dark", isDesignPage ? "design-light" : "blog-light");
+if (isDesignPage) {
+  document.documentElement.classList.replace("dark", "design-light");
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", "light");
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDesignPage ? "#ffffff" : "#f7faf8");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#ffffff");
+} else if (isBlog) {
+  document.documentElement.classList.add("blog-dark");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#18181a");
 } else if (/^\/design-system\/?$/.test(location.pathname)) {
   location.replace(`https://${designHost}/${location.search}${location.hash}`);
 }

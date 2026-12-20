@@ -31,7 +31,7 @@ import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard
 import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
 import { Note } from "@/components/app/note";
 import { AndroidAppBanner } from "@/components/app/android-app-banner";
-import { BlogCover, BlogSectionHeading } from "@/components/app/blog-editorial";
+import { BlogCategoryTabs, BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading } from "@/components/app/blog-editorial";
 import { Card } from "@/components/ui/card";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
@@ -635,13 +635,17 @@ export function DesignSystemPage() {
 
     data: (
       <>
-        <PreviewFrame title="Blog editorial" description="Shared section heading and cover on the blog listing and article routes. The Card surface uses the product tokens." source="components/app/blog-editorial.tsx · components/ui/card.tsx" canvasClassName="items-stretch bg-background">
-          <div className="journal w-full max-w-xl">
+        <PreviewFrame title="Blog editorial" description="Shared category links, story cover, key points and data table on the dark blog routes." source="components/app/blog-editorial.tsx · components/ui/card.tsx · components/ui/table.tsx" canvasClassName="items-stretch bg-background">
+          <div className="journal journal-preview w-full max-w-2xl p-4">
+            <BlogCategoryTabs categories={["Match analysis", "Player form"]} selected="" />
             <BlogSectionHeading title="Latest stories" detail="Cricket analysis" />
             <Card className="gap-0 overflow-hidden rounded-md py-0 shadow-none">
               <BlogCover src="/blog/covers/chase.webp" alt="Reading a cricket chase cover" />
               <div className="p-inset"><p className="journal-kicker">Match analysis</p><h3 className="text-title font-emphasis">Reading a cricket chase beyond the required rate</h3></div>
             </Card>
+            <div className="journal-prose mt-4"><BlogKeyPoints items={["Wickets in hand change the shape of a chase.", "Compare the target with the overs still available."]} />
+              <BlogDataTable head={["Section", "What to read"]} rows={[["Chase", "Wickets in hand"], ["Ground", "Conditions"]]} />
+            </div>
           </div>
         </PreviewFrame>
         <PreviewFrame title="PageTitle + Crumbs" description="Drill-in hierarchy on desktop." source="components/app/page.tsx" canvasClassName="items-stretch bg-background">
@@ -993,7 +997,7 @@ export function DesignSystemPage() {
             <li>All numbers on the site come from the engine / data — never from an LLM.</li>
             <li>Named type and space roles only on GOVERNED files (design-tokens.test.ts).</li>
             <li>Empty lists use EmptyState; tables use TABLE_HEAD + optional bleed.</li>
-            <li>The Blog has a separate editorial layout for long-form reading: dark canvas, left section rail, lead report and narrow article column. <Link className="text-primary underline" to="/blog">View the Blog</Link>; its scoped rules and content contract live in <code className="text-foreground">docs/JOURNAL.md</code>.</li>
+            <li>The Blog has a separate dark editorial layout: yellow masthead, no sidebar, a lead cricket story and a wide article column. <Link className="text-primary underline" to="/blog">View the Blog</Link>; its scoped rules and content contract live in <code className="text-foreground">docs/JOURNAL.md</code>.</li>
             <li>Web + app share jobs; native twins when DOM cannot run (Segmented, FlashList, blur).</li>
             <li>Before merge to main: centralize UI in shared components; ask before adding a variant; update the catalogue and <code className="text-foreground">docs/DESIGN_SYSTEM_CHANGELOG.md</code>.</li>
             <li>Docs: <code className="text-foreground">docs/DESIGN_SYSTEM.md</code>, <code className="text-foreground">docs/SITE.md</code>, <code className="text-foreground">.cursor/rules/design-system-centralization.mdc</code>.</li>

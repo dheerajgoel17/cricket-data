@@ -15,6 +15,18 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-20 — Blog reading components
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/components/app/skeletons.tsx`, `site/src/pages/TipsterReport.tsx`, `site/src/pages/Blog.tsx`, `site/src/App.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`
+- **Change:** category links, key points and report tables are shared blog components; report tables use the shadcn Table primitive and match Markdown tables. The blog has its own static route and report skeletons, replacing the stats Shell loading flash. Article text, headings and table rows use one dark editorial style.
+- **Callers:** listing categories, all blog articles and live or archived tipster reports. Catalogue preview under Data.
+
+### 2026-12-20 — Dark cricket blog publication
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`, `site/src/pages/DesignSystem.tsx`
+- **Change:** the blog adopts the supplied dark cricket publication's yellow masthead, charcoal canvas, category tabs, image-led feature with overlaid headline, compact side headlines and article order (headline, metadata, full-width cover, author, summary, body). It keeps Fancy.cash branding and green covers, with no sidebar or ads. Blog colors are isolated under `blog-dark`.
+- **Callers:** `/blog`, cricket articles and tipster reports on both hosts. Check 390px and desktop widths.
+
 ### 2026-12-20 — Blog light reading canvas
 
 - **Path:** `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`

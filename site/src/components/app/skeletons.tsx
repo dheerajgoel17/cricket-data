@@ -5,6 +5,23 @@ import { routeShape } from "@/lib/skeleton-routes";
 
 // Skeletons shaped like the real content (same row heights, radii and grids), so the page does not jump when data arrives.
 
+export function BlogPageSkeleton({ article = false }: { article?: boolean }) {
+  return <div className="journal journal-page-loading" role="status" aria-label="Loading Blog">
+    <div className="journal-masthead"><div className="mx-auto flex h-header max-w-7xl items-center px-gutter text-title font-emphasis">fancy.cash</div></div>
+    <div className="journal-nav-bar"><div className="mx-auto flex h-13 max-w-7xl items-center gap-inset px-gutter" aria-hidden><Skeleton className="h-3 w-12" /><Skeleton className="h-3 w-16" /><Skeleton className="h-3 w-20" /></div></div>
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-section px-gutter py-section" aria-hidden>
+      {article ? <div className="journal-loading-article flex w-full flex-col gap-stack">
+        <Skeleton className="h-3 w-28" /><Skeleton className="h-9 w-4/5" /><Skeleton className="h-3 w-56 max-w-full" />
+        <div className="journal-loading-cover" /><Skeleton className="h-16 w-full" />
+      </div> : <>
+        <Skeleton className="h-8 w-72 max-w-full" />
+        <div className="journal-sections flex gap-inset p-inset"><Skeleton className="h-4 w-14" /><Skeleton className="h-4 w-24" /><Skeleton className="h-4 w-20" /></div>
+        <div className="journal-loading-grid"><div className="journal-loading-cover" /><div className="grid gap-hair">{[0, 1].map((n) => <div key={n} className="flex items-center gap-inset bg-card p-inset"><div className="grid flex-1 gap-snug"><Skeleton className="h-3 w-20" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-3 w-1/2" /></div><Skeleton className="h-16 w-24" /></div>)}</div></div>
+      </>}
+    </main>
+  </div>;
+}
+
 /** Props / trends list rows: photo, two text lines, so-far pill, edge. */
 export function RowsSkeleton({ rows = 6 }: { rows?: number }) {
   return (

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/app/empty-state";
-import { BlogArticleFrame, BlogCover, BlogLayout, BlogSectionHeading, BLOG_REPORTS } from "@/components/app/blog-editorial";
+import { BlogArticleFrame, BlogCategoryTabs, BlogCover, BlogKeyPoints, BlogLayout, BlogSectionHeading, BLOG_REPORTS } from "@/components/app/blog-editorial";
 import { blogIndexHref, blogStoryHref } from "@/lib/blog-host";
 import { BLOG_POSTS, blogAgo, formatBlogDate, getBlogPost, type BlogPost } from "@/lib/blog";
 import { setTitle, useShare } from "@/lib/title";
@@ -52,6 +52,7 @@ function StoryTeaser({ post }: { post: BlogPost }) {
   return <article className="journal-secondary">
     <div className="journal-story-copy"><p className="journal-kicker">{post.category} <span aria-hidden="true">/</span> {blogAgo(post.date)}</p>
       <h3 className="journal-secondary-title"><Link to={storyHref(post.slug)}>{post.title}</Link></h3>
+      <p className="journal-deck">{post.excerpt}</p>
       <p className="journal-byline">By {post.author} · {post.readingMinutes} min read</p></div>
     <Link to={storyHref(post.slug)} className="journal-secondary-art" aria-label={`${post.title} cover`}><BlogCover src={post.cover} alt="" /></Link>
   </article>;
@@ -84,10 +85,7 @@ function IndexPage() {
         <h1>Cricket stories &amp; analysis</h1>
         <p>Match context, player form and ground guides, alongside tipster records counted from the data.</p>
       </div>
-      <nav className="journal-sections" aria-label="Sections">
-        <Link to={blogIndexHref()} aria-current={!category ? "page" : undefined}>Latest</Link>
-        {categories.map((c) => <Link key={c} to={`${blogIndexHref()}?c=${encodeURIComponent(c)}`} aria-current={category === c ? "page" : undefined}>{c}</Link>)}
-      </nav>
+      <BlogCategoryTabs categories={categories} selected={category} />
       {lead ? <section aria-labelledby="journal-latest-heading" className="journal-latest">
         <BlogSectionHeading id="journal-latest-heading" title={category || "Latest stories"} detail={`${String(posts.length).padStart(2, "0")} stories`} />
         <Card className={`journal-feature-grid gap-0 overflow-hidden rounded-md py-0 shadow-none${posts.length === 1 ? " journal-feature-single" : ""}`}><StoryLead post={lead} /><div className="journal-feature-list">
@@ -149,7 +147,7 @@ function StoryPageInner({ slug }: { slug?: string }) {
     coverAlt={post.coverAlt}
     slug={post.slug}
   ><div className="journal-prose">
-    {post.keyPoints.length ? <aside className="journal-key-points" aria-label="Key points"><h2>Key points</h2><ul>{post.keyPoints.map((p) => <li key={p}>{p}</li>)}</ul></aside> : null}
+    {post.keyPoints.length ? <BlogKeyPoints items={post.keyPoints} /> : null}
     <div dangerouslySetInnerHTML={{ __html: post.html }} />
   </div></BlogArticleFrame>;
 }

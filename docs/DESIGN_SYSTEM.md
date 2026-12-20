@@ -162,7 +162,7 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Skeletons | `skeletons.tsx` | Route-shaped loading |
 | Sheets / drawers | shadcn `Sheet` | Filters, game detail — not primary navigation |
 | Tab bar / sidebar | `IosTabBar`, desktop source list | Shell chrome |
-| Blog editorial layout | `BlogLayout`, `BlogArticleFrame`, `BlogCover`, `BlogSectionHeading` (`components/app/blog-editorial.tsx`) built on shadcn `Card` and `Button`; scoped `.journal*` rules and the shared light roles with `blog-light` overrides in `index.css` | Blog listing and article routes only; light reading canvas, lead cricket story, report section and a wide desktop article with headline beside cover. Catalogue preview under Data. |
+| Blog editorial layout | `BlogLayout`, `BlogArticleFrame`, `BlogCover`, `BlogSectionHeading`, `BlogCategoryTabs`, `BlogKeyPoints`, `BlogDataTable` (`components/app/blog-editorial.tsx`) built on shadcn `Card`, `Button` and `Table`; `BlogPageSkeleton` in `skeletons.tsx`; scoped `.journal*` rules and `blog-dark` roles in `index.css` | Blog listing and article routes only; yellow masthead, charcoal reading canvas, linked category tabs, image-led cricket story, flat data tables and a 900px desktop article. Static blog loading shapes replace the stats Shell fallback. No sidebar or ads. Catalogue preview under Data. |
 
 See [Floating navigation dock](#floating-navigation-dock) for the shared app and mobile web behavior.
 | Star / save | `star.tsx` (Heroicons) | Saved props / players / teams |

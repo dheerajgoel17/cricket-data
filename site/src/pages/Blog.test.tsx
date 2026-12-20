@@ -3,6 +3,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 import { BlogIndexPage, BlogPostPage } from "./Blog";
+import { BlogDataTable } from "@/components/app/blog-editorial";
+import { BlogPageSkeleton } from "@/components/app/skeletons";
 
 function at(path: string) {
   return render(
@@ -42,7 +44,8 @@ describe("Fancy.cash Blog pages", () => {
   it("opens a report with its cover as the share image", () => {
     at("/blog/tipster-report-month");
     expect(screen.getByRole("heading", { level: 1, name: /Monthly tipster record/ })).toBeInTheDocument();
-    expect(screen.getByRole("complementary", { name: "More from the Blog" })).toHaveTextContent("Weekly tipster record");
+    expect(screen.getByRole("region", { name: "More from the Blog" })).toHaveTextContent("Weekly tipster record");
+    expect(screen.getByText("Published by The Fancy Desk", { exact: false })).toBeInTheDocument();
     expect(og()).toMatch(/\/blog\/covers\/tipster-month\.webp$/);
     at("/blog/tipster-report-week-2026-11-02");
     expect(screen.getByRole("heading", { level: 1, name: /Weekly tipster record: 2–8 Nov 2026/ })).toBeInTheDocument();
@@ -58,5 +61,15 @@ describe("Fancy.cash Blog pages", () => {
   it("says so for a story that does not exist", () => {
     at("/blog/not-a-story");
     expect(screen.getByText("That story does not exist")).toBeInTheDocument();
+  });
+
+  it("uses shared blog tables and a blog-shaped loading state", () => {
+    render(<BlogDataTable head={["Section", "Focus"]} rows={[["Chase", "Wickets"]]} />);
+    expect(screen.getByRole("table")).toHaveAttribute("data-slot", "table");
+    expect(screen.getByRole("cell", { name: "Wickets" })).toBeInTheDocument();
+    render(<BlogPageSkeleton />);
+    expect(screen.getByRole("status", { name: "Loading Blog" })).toHaveTextContent("fancy.cash");
+    render(<BlogPageSkeleton article />);
+    expect(document.querySelector(".journal-loading-article")).toBeInTheDocument();
   });
 });

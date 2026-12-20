@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Crumbs } from "@/components/app/page";
 import { BrandMark } from "@/components/layout/Header";
 import { BLOG_POSTS } from "@/lib/blog";
@@ -14,17 +15,20 @@ export function BlogLayout({ children }: { children: ReactNode }) {
   const product = (path: string, label: string) => <a href={productHref(path)} className="text-callout text-muted-foreground transition-colors hover:text-foreground">{label}</a>;
   return <div className="journal flex min-h-svh flex-col">
     <a href="#blog-main" className="sr-only z-[70] focus:not-sr-only focus:fixed focus:left-gutter focus:top-snug focus:rounded-lg focus:bg-card focus:p-snug">Skip to content</a>
-    <header className="journal-header sticky top-0 z-50" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-      <div className="mx-auto flex h-header max-w-7xl items-center gap-inset px-gutter">
-        <Link to={blogIndexHref()} className="group flex items-center gap-snug" aria-label="Fancy.cash blog">
-          <BrandMark className="size-9" />
-          <span className="text-title font-emphasis tracking-tight">fancy.cash</span><span className="journal-brand-divider hidden sm:block" aria-hidden="true" /><span className="hidden label-cap text-callout text-primary sm:inline">Blog</span>
-        </Link>
-        <nav aria-label="Blog" className="ml-auto hidden items-center gap-inset sm:flex">
-          <Link to={blogIndexHref()} className="text-callout text-muted-foreground hover:text-foreground">Latest stories</Link>
-          <Link to={`${blogIndexHref()}?c=${encodeURIComponent(BLOG_REPORTS)}`} className="text-callout text-muted-foreground hover:text-foreground">Reports</Link>
+    <header className="journal-header" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      <div className="journal-masthead"><div className="mx-auto flex h-header max-w-7xl items-center justify-between gap-inset px-gutter">
+        <Link to={blogIndexHref()} className="journal-brand flex items-center gap-snug" aria-label="Fancy.cash blog"><BrandMark className="size-9" /><span className="text-title font-emphasis tracking-tight">fancy.cash</span></Link>
+        <Button asChild size="sm" variant="secondary" className="journal-product-link"><a href={productHref("/")}>Open fancy.cash ↗</a></Button>
+      </div></div>
+      <div className="journal-nav-bar"><div className="mx-auto flex max-w-7xl items-center px-gutter">
+        <nav aria-label="Blog" className="journal-site-nav flex items-center">
+          <Link to={blogIndexHref()}>Home</Link>
+          <a href={productHref("/")}>Fixtures</a>
+          <a href={productHref("/props")}>Player props</a>
+          <a href={productHref("/tips")}>Tipsters</a>
+          <a href={productHref("/glossary")}>Stats explained</a>
         </nav>
-        <Button asChild size="sm" className="ml-auto sm:ml-0"><a href={productHref("/")}><span className="sm:hidden">Stats ↗</span><span className="hidden sm:inline">Open fancy.cash ↗</span></a></Button>
+      </div>
       </div>
     </header>
     <main id="blog-main" tabIndex={-1} className="journal-shell mx-auto w-full max-w-7xl flex-1 px-gutter pb-section pt-section">
@@ -54,6 +58,26 @@ export function BlogSectionHeading({ id, title, detail }: { id?: string; title: 
   return <h2 id={id} className="journal-section-heading"><span>{title}</span>{detail ? <span>{detail}</span> : null}</h2>;
 }
 
+export function BlogCategoryTabs({ categories, selected }: { categories: string[]; selected: string }) {
+  return <nav className="journal-sections" aria-label="Sections">
+    <Link to={blogIndexHref()} aria-current={!selected ? "page" : undefined}>Latest</Link>
+    {categories.map((category) => <Link key={category} to={`${blogIndexHref()}?c=${encodeURIComponent(category)}`} aria-current={selected === category ? "page" : undefined}>{category}</Link>)}
+  </nav>;
+}
+
+export function BlogKeyPoints({ items }: { items: string[] }) {
+  return <Card className="journal-key-points gap-0 rounded-sm py-0 shadow-none"><aside aria-label="Key points"><h2>Key points</h2><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></aside></Card>;
+}
+
+export function BlogDataTable({ head, rows, right = [] }: { head: string[]; rows: (string | number)[][]; right?: number[] }) {
+  return <div className="fj-table-wrap" role="region" aria-label="Data table" tabIndex={0}>
+    <Table className={`fj-table${head.length >= 5 ? " journal-table-wide" : ""}`}>
+      <TableHeader><TableRow>{head.map((heading, i) => <TableHead key={heading} scope="col" className={right.includes(i) ? "text-right" : ""}>{heading}</TableHead>)}</TableRow></TableHeader>
+      <TableBody>{rows.map((row, i) => <TableRow key={i}>{row.map((cell, j) => <TableCell key={j} className={right.includes(j) ? "text-right" : ""}>{cell}</TableCell>)}</TableRow>)}</TableBody>
+    </Table>
+  </div>;
+}
+
 function BlogShare({ title, path }: { title: string; path: string }) {
   const url = encodeURIComponent(`${location.origin}${path}`), text = encodeURIComponent(title);
   const links: [string, string][] = [["X", `https://twitter.com/intent/tweet?url=${url}&text=${text}`], ["WhatsApp", `https://wa.me/?text=${text}%20${url}`], ["Telegram", `https://t.me/share/url?url=${url}&text=${text}`]];
@@ -69,21 +93,24 @@ function BlogRelated({ current }: { current: string }) {
     { slug: REPORT_LIVE.week, title: "Weekly tipster record", label: "Tipster reports" },
     { slug: REPORT_LIVE.month, title: "Monthly tipster record", label: "Tipster reports" },
   ].filter((p) => p.slug !== current).slice(0, 4);
-  return <aside className="journal-rail" aria-label="More from the Blog">
+  return <section className="journal-rail" aria-label="More from the Blog">
     <BlogSectionHeading title="Keep reading" />
     <ol>{links.map((p, i) => <li key={p.slug}><span className="journal-rail-number">{String(i + 1).padStart(2, "0")}</span><div><span className="journal-kicker">{p.label}</span><Link to={blogStoryHref(p.slug)}>{p.title}</Link></div></li>)}</ol>
     {current.startsWith("tipster-report-") ? <Card className="journal-rail-note gap-0 rounded-md py-0 shadow-none"><p className="journal-kicker">The method</p><p>Every figure in a tipster report is counted from settled picks. Read the live feed and see the underlying results on Fancy.cash.</p><a href={productHref("/tips")}>Explore tipsters →</a></Card> : null}
-  </aside>;
+  </section>;
 }
 
 export function BlogArticleFrame({ title, category, summary, byline, cover, coverAlt, slug, children }: {
   title: string; category: string; summary: string; byline: string; cover: string; coverAlt: string; slug: string; children: ReactNode;
 }) {
+  const [author, ...meta] = byline.replace(/^By /, "").split(" · ");
   return <div className="journal-article-page">
     <Crumbs items={[["Blog", blogIndexHref()], [title]]} />
     <div className="journal-article-grid"><article className="journal-article">
-      <header className="journal-article-head"><p className="journal-kicker">{category}</p><h1>{title}</h1><p className="journal-standfirst">{summary}</p><p className="journal-byline">{byline}</p></header>
+      <header className="journal-article-head"><p className="journal-kicker">{category}</p><h1>{title}</h1><p className="journal-byline">Published by {author}{meta.length ? ` · ${meta.join(" · ")}` : ""}</p></header>
       <BlogCover src={cover} alt={coverAlt} />
+      <Card className="journal-author gap-0 rounded-md shadow-none"><BrandMark className="size-11 shrink-0" /><div><strong>{author}</strong><p>Cricket stories, match context and records from Fancy.cash.</p></div></Card>
+      <p className="journal-standfirst">{summary}</p>
       <div className="journal-article-body">{children}</div>
       <BlogShare title={title} path={blogStoryHref(slug)} />
       <Link className="journal-back" to={blogIndexHref()}>← Back to the Blog</Link>

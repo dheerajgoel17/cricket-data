@@ -3,7 +3,7 @@ import { Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate, usePar
 import { isBlogHost } from "@/lib/blog-host";
 import { Shell } from "@/components/layout/Shell";
 import { syncAds } from "@/lib/ads";
-import { AppSkeleton, PageSkeleton } from "@/components/app/skeletons";
+import { AppSkeleton, BlogPageSkeleton, PageSkeleton } from "@/components/app/skeletons";
 import { ErrorBoundary } from "@/components/app/error-boundary";
 import { HomePage } from "@/pages/Home";
 import { EmptyState } from "@/components/app/empty-state";
@@ -92,12 +92,12 @@ export function App() {
     return (
       <>
         <Analytics />
-        <ErrorBoundary><Suspense fallback={<AppSkeleton />}>
+        <ErrorBoundary><Suspense fallback={<BlogPageSkeleton />}>
           <Routes>
             <Route index element={<BlogIndexPage />} />
             <Route path="blog" element={<Navigate to="/" replace />} />
             <Route path="blog/:slug" element={<BlogRedirect />} />
-            <Route path=":slug" element={<BlogPostPage />} />
+            <Route path=":slug" element={<Suspense fallback={<BlogPageSkeleton article />}><BlogPostPage /></Suspense>} />
           </Routes>
         </Suspense></ErrorBoundary>
       </>
@@ -110,8 +110,8 @@ export function App() {
       <Analytics />
       <ErrorBoundary><Suspense fallback={<AppSkeleton />}>
         <Routes>
-          <Route path="blog" element={<BlogIndexPage />} />
-          <Route path="blog/:slug" element={<BlogPostPage />} />
+          <Route path="blog" element={<Suspense fallback={<BlogPageSkeleton />}><BlogIndexPage /></Suspense>} />
+          <Route path="blog/:slug" element={<Suspense fallback={<BlogPageSkeleton article />}><BlogPostPage /></Suspense>} />
           <Route element={<Shell />}>
             <Route index element={<HomePage />} />
             <Route path="tips" element={<TipsPage />} />
