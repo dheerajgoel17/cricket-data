@@ -1,4 +1,24 @@
 {
+  "held": [
+    {
+      "entry": true,
+      "first_held_at": "2026-12-20T12:15:23.389115+00:00",
+      "id": "x:2134622585237193012",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-20T12:10:58Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2134622585237193012"
+      },
+      "last_try_at": "2026-12-20T12:15:23.389115+00:00",
+      "public": false,
+      "sealed": "cReJTNOGAwzLTc7x+88aQe90kw3Wpzg0ik4kMjSk+AGMRP/H60j0pmPmd+llxu1BzUAqdOwas7djakYcFy1NhiFnpO16gZSNh3ACwZA48l9X2L9qZlgXa3mBY33BHDeXyNL/a1Le9fa7rZfKOpQ4Yk4Vwq3XX9FILmMvSBJEGKg59iovbG/ktbmDN1c77bb+AlRi3XJxTrXXFuxVKLWLYfw=",
+      "thread": "",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "the models disagree"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -232,7 +252,7 @@
   "x": {
     "CricketRahul7": 2133852567377760337,
     "Cricket___07": 2134250224050995230,
-    "TradeCric": 2134588456563359745,
+    "TradeCric": 2134622585237193012,
     "iamenaam": 2134583632408752513,
     "kad75263": 2133890430035251674
   }
