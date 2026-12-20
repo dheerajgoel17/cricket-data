@@ -53,9 +53,17 @@
     "name": "Brisbane Heat",
     "seen": 1
    },
+   "eng": {
+    "name": "England",
+    "seen": 1
+   },
    "ind": {
     "name": "India",
     "seen": 1
+   },
+   "sa": {
+    "name": "South Africa",
+    "seen": 2
    },
    "sl": {
     "name": "Sri Lanka Women",
