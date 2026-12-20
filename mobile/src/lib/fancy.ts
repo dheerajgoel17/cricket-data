@@ -49,8 +49,8 @@ export function useFancyCards(enabled = true) {
       let shown = 0, at = 0;
       for (const f of fixtures) {
         const t = Date.now();
-        const { ms, ground, teams, bfMs } = fancyInputs(store, f);
-        out.push({ f, ms, rows: collectOverview({ store, doc: lines.data, fxInfo: fxInfoOf(f), ms, teams, ground, bfMs }) });
+        const { ms, ground, teams, bfMs, inn2Ms, dayMs } = fancyInputs(store, f);
+        out.push({ f, ms, rows: collectOverview({ store, doc: lines.data, fxInfo: fxInfoOf(f), ms, teams, ground, bfMs, inn2Ms, keyMs: dayMs }) });
         span("fancy card", t);
         // the first card with rows paints at once; after that the list is handed over a few cards at a time (a re-render per card, thirty in a row, was the tab's own stutter)
         const withRows = out.filter((c) => c.rows.length).length;
