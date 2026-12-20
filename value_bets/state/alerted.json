@@ -73,5 +73,10 @@
   "edge": 0.052,
   "start_utc": "2026-12-22T08:15:00Z",
   "alerted_at": "2026-12-20T16:35:32.196027+00:00"
+ },
+ "male|Melbourne Renegades|Sydney Sixers|2026-12-22|batter_sixes||Oliver Davies under 0.5|0.5|under": {
+  "edge": 0.0905,
+  "start_utc": "2026-12-22T08:15:00Z",
+  "alerted_at": "2026-12-20T21:36:38.082899+00:00"
  }
 }
