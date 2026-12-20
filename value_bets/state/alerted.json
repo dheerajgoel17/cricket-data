@@ -64,11 +64,6 @@
   "start_utc": "2026-12-20T22:00:00Z",
   "alerted_at": "2026-12-20T01:25:49.868374+00:00"
  },
- "female|India U19-Women|Sri Lanka U19-Women|2026-12-20|batter_runs||Vimoksha Balasuriya under 13.5|13.5|under": {
-  "edge": 0.0587,
-  "start_utc": "2026-12-20T08:30:00Z",
-  "alerted_at": "2026-12-20T06:34:26.524832+00:00"
- },
  "female|India Women|South Africa Women|2026-12-22|batter_milestone||Sune Luus 50+ yes|49.5|over": {
   "edge": 0.1871,
   "start_utc": "2026-12-22T12:00:00Z",
