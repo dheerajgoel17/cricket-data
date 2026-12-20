@@ -1454,6 +1454,25 @@ export function scoreLabel(s) {
   return innings;
 }
 
+/** One side's total as the scoreboard prints it: the live record's own, else the saved card's innings (a finished match whose schedule row aged off). */
+export function fixtureSideScore(match, teamName) {
+  const score = teamScore(match, teamName);
+  if (score?.display) return score;
+  const teamInnings = liveCard(match).filter((i) => i.runs != null && teamKey(i.team) === teamKey(teamName));
+  if (!teamInnings.length) return null;
+  const display = teamInnings.map((i) => (i.wkts == null ? String(i.runs) : `${i.runs}/${i.wkts}`)).join(" & ");
+  return { display, overs: teamInnings.length === 1 ? teamInnings[0].overs : null };
+}
+
+/** The score part of a fixture page's title: "India 120/3 v Australia 45/1". A side yet to bat has no number; empty until a side has a total. */
+export function fixtureScoreTitle(fixture, match) {
+  if (!fixture?.a || !fixture?.b) return "";
+  const a = fixtureSideScore(match, fixture.a), b = fixtureSideScore(match, fixture.b);
+  if (!a?.display && !b?.display) return "";
+  const side = (name, s) => (s?.display ? `${name} ${scoreLabel(s)}` : name);
+  return `${side(fixture.a, a)} v ${side(fixture.b, b)}`;
+}
+
 /** The status line Source A gives: "IND need 179 runs in 115 balls", "OMA opt to Bowl", "Stumps - Day 3". Bare "Live" says nothing the badge doesn't. */
 export function liveBlurb(match) {
   const blurbs = [match?.summary, match?.note];

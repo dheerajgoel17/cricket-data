@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-20 — Dynamic fixture and scorecard titles carry the live score
+- **Path:** `site/src/lib/title.ts`, `site/pages/Fixtures.tsx`, `site/packages/engine/live.js`
+- **Change:** `fixturePageTitle` / `fixtureScoreTitle` lead the browser title with both sides' totals as soon as a side has batted (a Test keeps both innings), say "live score" while the match is live, and update as the live query refreshes. The standalone scorecard page's `PageTitle` sub-line now shows the same score beside the session/result. `fixtureSideScore` is shared with the fixture scoreboard so the two readings never disagree. No component or token changes.
+- **Callers:** `/fixture/:id` (all tabs), `/fixture/:id/scorecard`, and the fixture page's `MatchScoreboard` scores. Re-check a live chase and a finished archived match.
+- **PR:** (dynamic score page title)
+
 ### 2026-12-19 — Fancy.cash Journal: brand alignment
 
 - **Path:** `site/src/pages/Blog.tsx`, `site/src/pages/blog.css`, `site/src/lib/blog.ts`, `site/content/blog/*.md`, `site/public/blog/covers/*.svg`, `docs/JOURNAL.md`

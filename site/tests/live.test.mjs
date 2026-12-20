@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, gapShown, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
-  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue, isPastMaxLength, liveOnHome,
+  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, fixtureSideScore, fixtureScoreTitle, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue, isPastMaxLength, liveOnHome,
 } from "@cricket/engine/live.js";
 import { sameFixture } from "@cricket/engine/lines.js";
 import { sourceMatchKey, sameSourceMatchId } from "@cricket/engine/util.js";
@@ -168,6 +168,32 @@ test("scoreLabel keeps both Test innings; a one-innings total is runs/wkts", () 
   assert.equal(scoreLabel({ display: "119/2 (17.3 ov)", runs: 119, wkts: 2, overs: 17.3 }), "119/2");
   assert.equal(scoreLabel({ display: "152 & 112/10 (35.5 ov)", runs: 112, wkts: 10, overs: 35.5 }), "152 & 112/10");
   assert.equal(scoreLabel({ display: "" }), "");
+});
+
+test("fixtureScoreTitle leads with each side's total, including a side yet to bat and a Test's two innings", () => {
+  const fixture = { a: "India", b: "Australia" };
+  const match = (a, b) => ({ teams: [{ name: "India", ...a }, { name: "Australia", ...b }] });
+  assert.equal(fixtureScoreTitle(fixture, match({ display: "120/3 (17.3 ov)", runs: 120, wkts: 3 }, { display: "45/1 (6.0 ov)", runs: 45, wkts: 1 })), "India 120/3 v Australia 45/1");
+  assert.equal(fixtureScoreTitle(fixture, match({ display: "120/3 (17.3 ov)", runs: 120, wkts: 3 }, { display: "" })), "India 120/3 v Australia");
+  assert.equal(fixtureScoreTitle(fixture, match({ display: "434/9 & 52/1 (21.0 ov)" }, { display: "446/10 (117.2 ov)" })), "India 434/9 & 52/1 v Australia 446/10");
+  assert.equal(fixtureScoreTitle(fixture, match({ display: "" }, { display: "" })), "");
+  assert.equal(fixtureScoreTitle(fixture, null), "");
+  assert.equal(fixtureScoreTitle({ a: "", b: "Australia" }, match({ display: "120/3" }, { display: "" })), "");
+});
+
+test("fixtureSideScore / fixtureScoreTitle also read a saved card when the live record has no team totals", () => {
+  const fixture = { a: "India", b: "Sri Lanka" };
+  const card = [
+    { team: "India", runs: 250, wkts: 8, batters: [{ name: "A" }], bowlers: [] },
+    { team: "Sri Lanka", runs: 120, wkts: 10, batters: [], bowlers: [{ name: "B" }] },
+  ];
+  const archived = { teams: [{ name: "India", display: "" }, { name: "Sri Lanka", display: "" }], card };
+  assert.equal(fixtureSideScore(archived, "India")?.display, "250/8");
+  assert.equal(fixtureSideScore(archived, "Sri Lanka")?.display, "120/10");
+  assert.equal(fixtureScoreTitle(fixture, archived), "India 250/8 v Sri Lanka 120/10");
+  // a live record's own totals win over the card
+  const live = { teams: [{ name: "India", display: "119/2 (17.3 ov)", runs: 119, wkts: 2 }], card };
+  assert.equal(fixtureSideScore(live, "India")?.display, "119/2 (17.3 ov)");
 });
 
 test("formatOf maps the source's format labels to the site's formats", () => {
