@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-20T05:46:10Z",
+ "generated_at_utc": "2026-12-20T05:52:20Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-11-10T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-10T18:00:00Z",
-   "hours_after_end": 947.8,
+   "hours_after_end": 947.9,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-11-12T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-12T18:00:00Z",
-   "hours_after_end": 899.8,
+   "hours_after_end": 899.9,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -25,7 +25,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 871.8,
+   "hours_after_end": 871.9,
    "kind": "prop",
    "market": ""
   },
@@ -34,7 +34,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 871.8,
+   "hours_after_end": 871.9,
    "kind": "prop",
    "market": ""
   },
@@ -43,7 +43,7 @@
    "start_utc": "2026-11-14T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-14T18:00:00Z",
-   "hours_after_end": 851.8,
+   "hours_after_end": 851.9,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -52,7 +52,7 @@
    "start_utc": "2026-11-15T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-16T00:00:00Z",
-   "hours_after_end": 821.8,
+   "hours_after_end": 821.9,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -61,7 +61,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 683.8,
+   "hours_after_end": 683.9,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -70,7 +70,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 683.8,
+   "hours_after_end": 683.9,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -79,7 +79,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 683.8,
+   "hours_after_end": 683.9,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -88,7 +88,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 631.8,
+   "hours_after_end": 631.9,
    "kind": "prop",
    "market": ""
   },
@@ -97,7 +97,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 631.8,
+   "hours_after_end": 631.9,
    "kind": "prop",
    "market": ""
   },
@@ -106,7 +106,7 @@
    "start_utc": "2026-11-27T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-27T18:00:00Z",
-   "hours_after_end": 539.8,
+   "hours_after_end": 539.9,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -115,7 +115,7 @@
    "start_utc": "2026-11-28T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-28T18:00:00Z",
-   "hours_after_end": 515.8,
+   "hours_after_end": 515.9,
    "kind": "fancy",
    "market": "overs_20"
   }
@@ -311,6 +311,7 @@
   "pem-vs-qub-7th-t20-national-t20-cup-silver-2026-match-updates-15NN": "2026-12-19T10:15:32Z",
   "phi-vs-sin-3rd-t20i-thailand-invitational-t20i-series-2026-match-updates-15OD": "2026-12-19T06:21:00Z",
   "phi-vs-thai-2nd-t20i-thailand-invitational-t20i-series-2026-match-updates-15OC": "2026-12-18T09:49:26Z",
+  "phi-vs-thai-5th-t20i-thailand-invitational-t20i-series-2026-match-updates-15OF": "2026-12-20T05:52:18Z",
   "rlys-vs-utk-11th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141P": "2026-12-16T14:37:06Z",
   "rno-vs-tus-10th-list-a-csa-provincial-one-day-challenge-division-two-2026-27-match-updates-14AK": "2026-12-16T14:37:06Z",
   "ros-vs-ysg-19th-t20-oman-d20-league-2026-match-updates-1590": "2026-12-16T14:37:06Z",
