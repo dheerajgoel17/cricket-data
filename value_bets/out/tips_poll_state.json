@@ -35,6 +35,9 @@
       "why": "rules read exit, the models read chatter"
     }
   ],
+  "shared_x": {
+    "tg:Rockingbets0105:2840": "x:2134683488825819429"
+  },
   "sheet": {
     "edgegod": [
       "sheet:edgegod:20261101:0dc1409152af",
@@ -225,7 +228,7 @@
     "-1002046338074": 4331,
     "-1003486087344": 1233,
     "-1004459104170": 708,
-    "Rockingbets0105": 2838,
+    "Rockingbets0105": 2840,
     "ValueBets_28": 4182,
     "match_adda_plays": 243
   },
