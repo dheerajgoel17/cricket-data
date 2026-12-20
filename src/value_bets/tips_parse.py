@@ -56,6 +56,9 @@ _FOW = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+fall\s+of\s+(?:(?:1st|first)\s+)?(?P<n>\d{1,2})(?:st|nd|rd|th)?\s+wickets?\s+(?:runs?\s*)?[:–—-]?\s*"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
+_FOW_WKT = re.compile(  # "Melbourne Stars 3 Wkt Runs 80 Not": score at the fall of the 3rd wicket
+    r"(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+(?P<n>\d{1,2})(?:st|nd|rd|th)?\s+(?:wkt|wickets?)\s+runs?\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>over|under|yes|not|no|o|u)\b", re.I,
+)
 _COMPACT_VS = re.compile(r"\b([A-Z]{2,12}(?:U19)?)(?:vs|v)([A-Z]{2,12}(?:U19)?)\b")
 _RUNLINE = re.compile(
     r"^(?:(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,35}?)\s+)?(?P<market>lambi|first innings total)\s+"
@@ -708,6 +711,10 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         side = (fow["side"] or fow["xside"]).lower()
         pick = {"kind": "fancy", "team": _clean(fow["team"]), "market": f"fow_{int(fow['n'])}", "inn": 0, "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(fow["line"] or fow["xline"])), **stake_bits, **match_bits}
+    if not pick and (fow_wkt := _FOW_WKT.search(raw)):
+        side = fow_wkt["side"].lower()
+        pick = {"kind": "fancy", "team": _clean(fow_wkt["team"]), "market": f"fow_{int(fow_wkt['n'])}", "inn": 0, "side": "over" if side in ("over", "o", "yes") else "under",
+                "line": _half(side, float(fow_wkt["line"])), **stake_bits, **match_bits}
     scored = on_lines(_TO_SCORE)
     if not pick and scored:
         side = scored["side"].lower()

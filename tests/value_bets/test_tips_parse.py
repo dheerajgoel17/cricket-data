@@ -514,3 +514,11 @@ def test_a_players_to_face_balls_line_is_the_balls_she_faces():
         assert (pick["kind"], pick["player_name"], pick["stat"], pick["line"]) == ("prop", name, "balls", line)
     assert parse_tip_text("Sam Cole Over 30.5 Balls @ 1.9")["stat"] == "balls"
     assert parse_tip_text("Sam Cole To Score Over 30.5 @ 1.9")["stat"] == "runs"
+
+
+def test_a_short_3_wkt_runs_line_is_the_fall_of_wicket_score_not_a_team_total():
+    pick = parse_tip_text("Melbourne Stars 3 Wkt Runs\n\n80 Not 🔻")
+    assert pick is not None and pick["intent"] == "tip"
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"], pick["odds"]) == (
+        "fancy", "fow_3", "Melbourne Stars", "under", 79.5, 2
+    )
