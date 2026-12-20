@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-20T01:40:22Z",
+ "generated_at_utc": "2026-12-20T02:36:54Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -455,9 +455,9 @@
    "team": null,
    "inn": 0,
    "side": "over",
-   "line": 78.5,
+   "line": 79.5,
    "best_odds": 1.85,
-   "best_source": "bc.game",
+   "best_source": "Dafabet",
    "hits": 27,
    "played": 40,
    "window": 20,
