@@ -157,6 +157,16 @@ test("dedupeTips: one bet posted on two channels is one tip, keeping the copy wi
   assert.equal(dedupeTips([tg, { ...x, tipster_key: "o" }]).length, 2);  // another tipster is another bet
 });
 
+test("dedupeTips: once both copies of Melbourne Stars 3 Wkt Runs read fow_3, they count once", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "tc_edge", kind: "fancy", market: "fow_3", team: "Melbourne Stars", side: "under", line: 79.5,
+    action: "back", odds: 2, status: "lost", text: "Melbourne Stars 3 Wkt Runs\n\n80 Not 🔻" };
+  const tg = { ...base, id: "tg:-1004459104170:697", posted_at: "2026-12-18T09:46:12Z" };
+  const x = { ...base, id: "x:2133861335138291964", posted_at: "2026-12-18T09:46:02Z" };
+  assert.equal(dedupeTips([tg, x]).length, 1);
+  assert.equal(dedupeTips([x, tg]).length, 1);
+});
+
 test("dedupeTips: the X copy with hashtags and a link is the same post as the Telegram one", async () => {
   const { dedupeTips } = await import("../packages/engine/tips.js");
   const words = "Total sixes under 17.5 \n\nEngland vs Australia \n\n18 high line there ..line will down for sure \n\nSo take fastt guyss \n\nStarts tomorrow 1 pm";

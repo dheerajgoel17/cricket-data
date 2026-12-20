@@ -19,6 +19,9 @@ def test_stake_sized_lays_are_stored_as_liability():
     other = {"tipster_key": "the_boss", "name": "Boss"}
     assert _payload(stake, source="telegram", ext_id="x:1", text="INDIA U19 LAID AT 1.5 TWO STAKES", posted_at="2026-11-08T10:56:00Z", announced_pick=pick)["units"] == 1.0
     assert _payload(other, source="telegram", ext_id="x:2", text="Laying India U19 1.5 with 2 points", posted_at="2026-11-08T10:56:00Z", announced_pick=pick)["units"] == 2.0
+    # The reviewed case: 2 stakes at 1.58 is 1.16 units of liability, not 2u.
+    exact = {**pick, "odds": 1.58, "liability_u": 2.0}
+    assert _payload(stake, source="telegram", ext_id="x:3", text="THUNDES LAID AT 1.58 2 STAKES #BBL16", posted_at="2026-12-19T09:48:19Z", announced_pick=exact)["units"] == 1.16
 
 
 def test_a_first_read_of_the_x_feed_ignores_posts_older_than_two_months(monkeypatch):
