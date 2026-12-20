@@ -93,6 +93,10 @@
    "adelaide": {
     "name": "Adelaide Strikers",
     "seen": 2
+   },
+   "hobart": {
+    "name": "Hobart Hurricanes",
+    "seen": 1
    }
   }
  }
