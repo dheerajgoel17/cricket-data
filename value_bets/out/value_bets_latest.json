@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2026-12-20T03:30:45Z",
- "generated_at_ist": "2026-12-20 09:00 IST",
- "runtime_secs": 241.6,
+ "generated_at_utc": "2026-12-20T04:30:52Z",
+ "generated_at_ist": "2026-12-20 10:00 IST",
+ "runtime_secs": 221.6,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-19",
-  "commit": "89d7a29f14"
+  "commit": "12bd8ccf31"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 32,
-   "secs": 0.9,
+   "rows": 30,
+   "secs": 0.5,
    "listed": 22,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-20T03:30:45Z"
+   "last_ok_utc": "2026-12-20T04:30:52Z"
   },
   "smarkets": {
    "status": "ok",
-   "rows": 694,
-   "secs": 2.3,
+   "rows": 649,
+   "secs": 2.6,
    "listed": 41,
-   "last_ok_utc": "2026-12-20T03:30:45Z"
+   "last_ok_utc": "2026-12-20T04:30:52Z"
   },
   "feedl": {
    "status": "ok",
-   "rows": 715,
-   "secs": 15.1,
-   "listed": 99,
+   "rows": 673,
+   "secs": 15.8,
+   "listed": 100,
    "events": 27,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-20T03:30:45Z"
+   "last_ok_utc": "2026-12-20T04:30:52Z"
   },
   "feedk": {
    "status": "ok",
-   "rows": 212,
-   "secs": 18.9,
+   "rows": 176,
+   "secs": 16.9,
    "listed": 11,
-   "events": 7,
+   "events": 6,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-20T03:30:45Z"
+   "last_ok_utc": "2026-12-20T04:30:52Z"
   },
   "feedg": {
    "status": "ok",
-   "rows": 48,
-   "secs": 37.4,
-   "listed": 82,
-   "events": 7,
+   "rows": 38,
+   "secs": 32.8,
+   "listed": 76,
+   "events": 6,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-20T03:30:45Z"
+   "last_ok_utc": "2026-12-20T04:30:52Z"
   },
   "feede": {
    "status": "ok",
-   "rows": 814,
-   "secs": 52.5,
-   "listed": 20,
-   "events": 20,
+   "rows": 778,
+   "secs": 51.0,
+   "listed": 19,
+   "events": 19,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-20T03:30:45Z"
+   "last_ok_utc": "2026-12-20T04:30:52Z"
   },
   "feedh": {
    "status": "ok",
-   "rows": 2089,
-   "secs": 59.8,
-   "listed": 33,
-   "events": 61,
+   "rows": 1977,
+   "secs": 55.8,
+   "listed": 32,
+   "events": 58,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2026-12-20T03:30:45Z"
-  },
-  "feedj": {
-   "status": "ok",
-   "rows": 660,
-   "secs": 66.6,
-   "listed": 21,
-   "events": 10,
-   "books": [
-    "bc.game"
-   ],
-   "last_ok_utc": "2026-12-20T03:30:45Z"
+   "last_ok_utc": "2026-12-20T04:30:52Z"
   },
   "feedf": {
    "status": "ok",
-   "rows": 462,
-   "secs": 76.6,
+   "rows": 402,
+   "secs": 73.7,
    "listed": 15,
-   "events": 14,
+   "events": 13,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-20T03:30:45Z"
+   "last_ok_utc": "2026-12-20T04:30:52Z"
+  },
+  "feedj": {
+   "status": "ok",
+   "rows": 840,
+   "secs": 78.7,
+   "listed": 24,
+   "events": 13,
+   "books": [
+    "bc.game"
+   ],
+   "last_ok_utc": "2026-12-20T04:30:52Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 2388,
-   "secs": 156.2,
-   "listed": 82,
+   "rows": 2553,
+   "secs": 172.8,
+   "listed": 80,
    "events": 45,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-20T03:30:45Z"
+   "last_ok_utc": "2026-12-20T04:30:52Z"
   }
  },
- "snapshot": "odds_20261220T033045Z.jsonl.gz",
+ "snapshot": "odds_20261220T043052Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -198,124 +198,102 @@
  },
  "stats": {
   "events_in_window": 39,
-  "rows_in_window": 7996,
-  "selections_with_model": 3372,
-  "selections_with_market_fair": 3903,
-  "markets_in_window": 519,
-  "value_bets": 12,
+  "rows_in_window": 8010,
+  "selections_with_model": 3234,
+  "selections_with_market_fair": 3780,
+  "markets_in_window": 494,
+  "value_bets": 4,
   "dropped_by_filter": {
-   "model_market_gap": 2112,
-   "odds_range": 165,
-   "model_only_no_market": 42,
+   "model_market_gap": 2080,
+   "odds_range": 187,
    "top_wide_book": 1,
-   "rarely_selected": 4,
-   "policy_max_odds": 5,
-   "model_disagrees": 5,
-   "small_sample": 4,
+   "model_only_no_market": 42,
+   "rarely_selected": 7,
+   "policy_max_odds": 7,
+   "model_disagrees": 3,
+   "small_sample": 6,
    "suspect_edge": 2,
-   "loose_name_match": 11,
-   "market_disabled": 2,
-   "policy_min_edge": 5
+   "loose_name_match": 4,
+   "policy_min_edge": 4
   },
   "suspect_edges": 2,
   "innings_milestones_unmodelled": 54,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 978,
-    "mean_model_p": 0.078,
+    "n_prices": 974,
+    "mean_model_p": 0.079,
     "mean_market_p": 0.063,
-    "mean_logit_diff_model_minus_market": 0.703,
-    "mean_abs_logit_diff": 0.965,
-    "corr": 0.794
+    "mean_logit_diff_model_minus_market": 0.652,
+    "mean_abs_logit_diff": 0.935,
+    "corr": 0.788
    },
    "batter_milestone": {
-    "n_prices": 1316,
+    "n_prices": 1366,
     "mean_model_p": 0.485,
     "mean_market_p": 0.489,
-    "mean_logit_diff_model_minus_market": -0.032,
-    "mean_abs_logit_diff": 0.862,
-    "corr": 0.982
+    "mean_logit_diff_model_minus_market": -0.03,
+    "mean_abs_logit_diff": 0.859,
+    "corr": 0.984
    },
    "top_batter_match": {
-    "n_prices": 1147,
-    "mean_model_p": 0.024,
+    "n_prices": 1119,
+    "mean_model_p": 0.025,
     "mean_market_p": 0.035,
-    "mean_logit_diff_model_minus_market": -0.042,
-    "mean_abs_logit_diff": 0.852,
-    "corr": 0.545
-   },
-   "top_bowler_team": {
-    "n_prices": 561,
-    "mean_model_p": 0.11,
-    "mean_market_p": 0.106,
-    "mean_logit_diff_model_minus_market": -0.013,
-    "mean_abs_logit_diff": 0.364,
-    "corr": 0.654
+    "mean_logit_diff_model_minus_market": -0.061,
+    "mean_abs_logit_diff": 0.837,
+    "corr": 0.533
    },
    "top_bowler_match": {
-    "n_prices": 800,
-    "mean_model_p": 0.043,
-    "mean_market_p": 0.043,
-    "mean_logit_diff_model_minus_market": -0.346,
-    "mean_abs_logit_diff": 1.466,
-    "corr": 0.168
+    "n_prices": 815,
+    "mean_model_p": 0.042,
+    "mean_market_p": 0.042,
+    "mean_logit_diff_model_minus_market": -0.36,
+    "mean_abs_logit_diff": 1.529,
+    "corr": 0.156
+   },
+   "top_bowler_team": {
+    "n_prices": 570,
+    "mean_model_p": 0.11,
+    "mean_market_p": 0.106,
+    "mean_logit_diff_model_minus_market": -0.02,
+    "mean_abs_logit_diff": 0.372,
+    "corr": 0.656
    },
    "batter_runs": {
-    "n_prices": 1482,
+    "n_prices": 1456,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.433,
-    "corr": 0.177
+    "mean_abs_logit_diff": 0.426,
+    "corr": 0.16
    },
    "batter_fours": {
-    "n_prices": 96,
+    "n_prices": 104,
     "mean_model_p": 0.497,
     "mean_market_p": 0.499,
-    "mean_logit_diff_model_minus_market": -0.009,
-    "mean_abs_logit_diff": 0.254,
-    "corr": 0.585
+    "mean_logit_diff_model_minus_market": -0.008,
+    "mean_abs_logit_diff": 0.246,
+    "corr": 0.66
    },
    "batter_sixes": {
-    "n_prices": 95,
+    "n_prices": 103,
     "mean_model_p": 0.499,
-    "mean_market_p": 0.501,
-    "mean_logit_diff_model_minus_market": -0.008,
-    "mean_abs_logit_diff": 0.32,
-    "corr": 0.475
+    "mean_market_p": 0.5,
+    "mean_logit_diff_model_minus_market": -0.005,
+    "mean_abs_logit_diff": 0.274,
+    "corr": 0.548
    },
    "bowler_wickets": {
-    "n_prices": 80,
+    "n_prices": 64,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.25,
-    "corr": 0.968
+    "mean_abs_logit_diff": 0.253,
+    "corr": 0.966
    }
   }
  },
  "events_in_window": [
-  {
-   "event": "female|Australia|Sri Lanka Women|2026-12-20",
-   "start_ist": "2026-12-20 10:00 IST",
-   "format": "ODI",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Australia",
-    "Sri Lanka Women"
-   ],
-   "sources": [
-    "feede_lb",
-    "feedf_f",
-    "feedf_p",
-    "feedg_f",
-    "feedh_d",
-    "feedk_leoal",
-    "feedl",
-    "moviodds_bet365",
-    "smarkets"
-   ]
-  },
   {
    "event": "male|IAS Invincibles|Mustafa Fragrance Strikers|2026-12-20",
    "start_ist": "2026-12-20 11:30 IST",
@@ -648,6 +626,7 @@
     "feedf_p",
     "feedg_f",
     "feedh_d",
+    "feedi_d",
     "feedj_d",
     "feedk_leoal",
     "feedl",
@@ -712,6 +691,19 @@
    "sources": [
     "feedh_d",
     "feedi_d"
+   ]
+  },
+  {
+   "event": "female|Spirit|Tasmanian Tigers Women|2026-12-20",
+   "start_ist": "2026-12-21 05:00 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": [
+    "Spirit",
+    "Tasmanian Tigers Women"
+   ],
+   "sources": [
+    "feedj_d"
    ]
   },
   {
@@ -842,7 +834,6 @@
     "feedg_f",
     "feedh_d",
     "feedi_d",
-    "feedj_d",
     "feedk_leoal",
     "feedl",
     "moviodds_bet365",
@@ -862,6 +853,7 @@
     "feede_lb",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedl",
     "moviodds_bet365",
     "smarkets"
@@ -898,6 +890,7 @@
     "feede_lb",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedl",
     "moviodds_bet365",
     "smarkets"
@@ -916,6 +909,7 @@
     "feede_lb",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedl",
     "moviodds_bet365",
     "smarkets"
@@ -923,342 +917,6 @@
   }
  ],
  "value_bets": [
-  {
-   "event_key": "female|Australia|Sri Lanka Women|2026-12-20",
-   "match": "Sri Lanka W vs Australia W",
-   "start_utc": "2026-12-20T04:00:00Z",
-   "start_ist": "2026-12-20 09:30 IST",
-   "format": "ODI",
-   "gender": "female",
-   "market_type": "batter_runs",
-   "market": "1st innings - Litchfield, Phoebe total",
-   "team_scope": "",
-   "selection": "Phoebe Litchfield under 40.5",
-   "player_matched_as": "P Litchfield",
-   "player_id": "4e6ef14f",
-   "player_team": "Australia",
-   "stat": "runs",
-   "inn": 0,
-   "line": 40.5,
-   "side": "under",
-   "best_odds": 1.9,
-   "best_source": "feedf_p",
-   "effective_odds_after_commission": 1.9,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0526,
-   "implied_prob": 0.5263,
-   "fair_odds": 1.8,
-   "fair_prob": 0.5556,
-   "model_prob": 0.6235,
-   "market_prob": 0.5,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0556,
-   "edge_pct": 5.56,
-   "kelly_quarter_stake_pct": 1.55,
-   "n_sources": 2,
-   "confidence": "medium",
-   "why": "Model 62% vs market 50% for under 40.5 runs; form 48.0 runs/inn recency-weighted ODI (n_eff 20.0; last 5: 87, 59, 70, 77, 68), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 73.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 99%",
-   "notes": "2 market source(s) for fair price; model 0.624 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 99% rain chance, 1.8 mm forecast during the match - shortened match or void props possible",
-   "model_detail": {
-    "n_eff": 20.0,
-    "expected": 44.17,
-    "nb_alpha": 1.313,
-    "p_bats_or_bowls": 0.963,
-    "venue_matched": "rangiri dambulla international stadium",
-    "context_terms": [
-     "p_bat"
-    ]
-   },
-   "rain_risk": true,
-   "weather": {
-    "rain_prob_max_pct": 99,
-    "rain_mm_in_window": 1.8,
-    "humidity_pct": 80,
-    "cloud_pct": 99,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "female|Australia|Sri Lanka Women|2026-12-20",
-   "match": "Sri Lanka W vs Australia W",
-   "start_utc": "2026-12-20T04:30:00Z",
-   "start_ist": "2026-12-20 10:00 IST",
-   "format": "ODI",
-   "gender": "female",
-   "market_type": "batter_runs",
-   "market": "1st innings - Voll, Georgia total",
-   "team_scope": "",
-   "selection": "Georgia Voll under 38.5",
-   "player_matched_as": "G Voll",
-   "player_id": "5c30d455",
-   "player_team": "Australia",
-   "stat": "runs",
-   "inn": 0,
-   "line": 38.5,
-   "side": "under",
-   "best_odds": 1.9,
-   "best_source": "feedf_p",
-   "effective_odds_after_commission": 1.9,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0526,
-   "implied_prob": 0.5263,
-   "fair_odds": 1.768,
-   "fair_prob": 0.5657,
-   "model_prob": 0.6459,
-   "market_prob": 0.5,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0748,
-   "edge_pct": 7.48,
-   "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 3,
-   "confidence": "medium",
-   "why": "Model 65% vs market 50% for under 38.5 runs; form 42.9 runs/inn recency-weighted ODI (n_eff 13.2; last 5: 73, 29, 11, 131, 19), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 51.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 99%",
-   "notes": "3 market source(s) for fair price; model 0.646 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 99% rain chance, 1.8 mm forecast during the match - shortened match or void props possible",
-   "model_detail": {
-    "n_eff": 13.2,
-    "expected": 39.07,
-    "nb_alpha": 1.313,
-    "p_bats_or_bowls": 0.961,
-    "venue_matched": "rangiri dambulla international stadium",
-    "context_terms": [
-     "p_bat"
-    ]
-   },
-   "rain_risk": true,
-   "weather": {
-    "rain_prob_max_pct": 99,
-    "rain_mm_in_window": 1.8,
-    "humidity_pct": 80,
-    "cloud_pct": 99,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "female|Australia|Sri Lanka Women|2026-12-20",
-   "match": "Sri Lanka W vs Australia W",
-   "start_utc": "2026-12-20T04:30:00Z",
-   "start_ist": "2026-12-20 10:00 IST",
-   "format": "ODI",
-   "gender": "female",
-   "market_type": "batter_runs",
-   "market": "G Voll Run Adv",
-   "team_scope": "",
-   "selection": "G Voll under 39.5",
-   "player_matched_as": "G Voll",
-   "player_id": "5c30d455",
-   "player_team": "Australia",
-   "stat": "runs",
-   "inn": 0,
-   "line": 39.5,
-   "side": "under",
-   "best_odds": 1.87,
-   "best_source": "feedf_f",
-   "effective_odds_after_commission": 1.87,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0753,
-   "implied_prob": 0.5348,
-   "fair_odds": 1.742,
-   "fair_prob": 0.5742,
-   "model_prob": 0.6539,
-   "market_prob": 0.509,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0737,
-   "edge_pct": 7.37,
-   "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 2,
-   "confidence": "medium",
-   "why": "Model 65% vs market 51% for under 39.5 runs; form 42.9 runs/inn recency-weighted ODI (n_eff 13.2; last 5: 73, 29, 11, 131, 19), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 51.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 99%",
-   "notes": "2 market source(s) for fair price; model 0.654 vs market 0.509; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 99% rain chance, 1.8 mm forecast during the match - shortened match or void props possible",
-   "model_detail": {
-    "n_eff": 13.2,
-    "expected": 39.07,
-    "nb_alpha": 1.313,
-    "p_bats_or_bowls": 0.961,
-    "venue_matched": "rangiri dambulla international stadium",
-    "context_terms": [
-     "p_bat"
-    ]
-   },
-   "rain_risk": true,
-   "weather": {
-    "rain_prob_max_pct": 99,
-    "rain_mm_in_window": 1.8,
-    "humidity_pct": 80,
-    "cloud_pct": 99,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "female|Australia|Sri Lanka Women|2026-12-20",
-   "match": "Sri Lanka W vs Australia W",
-   "start_utc": "2026-12-20T04:30:00Z",
-   "start_ist": "2026-12-20 10:00 IST",
-   "format": "ODI",
-   "gender": "female",
-   "market_type": "batter_milestone",
-   "market": "1st innings - Voll, Georgia to score 50",
-   "team_scope": "",
-   "selection": "Georgia Voll 50+ no",
-   "player_matched_as": "G Voll",
-   "player_id": "5c30d455",
-   "player_team": "Australia",
-   "stat": "runs",
-   "inn": 0,
-   "line": 49.5,
-   "side": "under",
-   "best_odds": 1.55,
-   "best_source": "feedf_p",
-   "effective_odds_after_commission": 1.55,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0533,
-   "implied_prob": 0.6452,
-   "fair_odds": 1.452,
-   "fair_prob": 0.6885,
-   "model_prob": 0.7344,
-   "market_prob": 0.651,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0672,
-   "edge_pct": 6.72,
-   "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 3,
-   "confidence": "medium",
-   "why": "Model 73% vs market 65% for 50+ runs; form 42.9 runs/inn recency-weighted ODI (n_eff 13.2; last 5: 73, 29, 11, 131, 19), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 51.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 99%",
-   "notes": "3 market source(s) for fair price; model 0.734 vs market 0.651; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 99% rain chance, 1.8 mm forecast during the match - shortened match or void props possible",
-   "model_detail": {
-    "n_eff": 13.2,
-    "expected": 39.07,
-    "nb_alpha": 1.313,
-    "p_bats_or_bowls": 0.961,
-    "venue_matched": "rangiri dambulla international stadium",
-    "context_terms": [
-     "p_bat"
-    ]
-   },
-   "rain_risk": true,
-   "weather": {
-    "rain_prob_max_pct": 99,
-    "rain_mm_in_window": 1.8,
-    "humidity_pct": 80,
-    "cloud_pct": 99,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "female|Australia|Sri Lanka Women|2026-12-20",
-   "match": "Sri Lanka W vs Australia W",
-   "start_utc": "2026-12-20T04:30:00Z",
-   "start_ist": "2026-12-20 10:00 IST",
-   "format": "ODI",
-   "gender": "female",
-   "market_type": "batter_milestone",
-   "market": "1st innings - Litchfield, Phoebe to score 50",
-   "team_scope": "",
-   "selection": "Phoebe Litchfield 50+ no",
-   "player_matched_as": "P Litchfield",
-   "player_id": "4e6ef14f",
-   "player_team": "Australia",
-   "stat": "runs",
-   "inn": 0,
-   "line": 49.5,
-   "side": "under",
-   "best_odds": 1.65,
-   "best_source": "feedf_p",
-   "effective_odds_after_commission": 1.65,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0505,
-   "implied_prob": 0.6061,
-   "fair_odds": 1.562,
-   "fair_prob": 0.64,
-   "model_prob": 0.6975,
-   "market_prob": 0.5931,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0561,
-   "edge_pct": 5.61,
-   "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 3,
-   "confidence": "medium",
-   "why": "Model 70% vs market 59% for 50+ runs; form 48.0 runs/inn recency-weighted ODI (n_eff 20.0; last 5: 87, 59, 70, 77, 68), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 73.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 99%",
-   "notes": "3 market source(s) for fair price; model 0.697 vs market 0.593; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 99% rain chance, 1.8 mm forecast during the match - shortened match or void props possible",
-   "model_detail": {
-    "n_eff": 20.0,
-    "expected": 44.17,
-    "nb_alpha": 1.313,
-    "p_bats_or_bowls": 0.963,
-    "venue_matched": "rangiri dambulla international stadium",
-    "context_terms": [
-     "p_bat"
-    ]
-   },
-   "rain_risk": true,
-   "weather": {
-    "rain_prob_max_pct": 99,
-    "rain_mm_in_window": 1.8,
-    "humidity_pct": 80,
-    "cloud_pct": 99,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "female|Australia|Sri Lanka Women|2026-12-20",
-   "match": "Sri Lanka W vs Australia W",
-   "start_utc": "2026-12-20T04:30:00Z",
-   "start_ist": "2026-12-20 10:00 IST",
-   "format": "ODI",
-   "gender": "female",
-   "market_type": "batter_runs",
-   "market": "P Litchfield Run Adv",
-   "team_scope": "",
-   "selection": "P Litchfield under 41.5",
-   "player_matched_as": "P Litchfield",
-   "player_id": "4e6ef14f",
-   "player_team": "Australia",
-   "stat": "runs",
-   "inn": 0,
-   "line": 41.5,
-   "side": "under",
-   "best_odds": 1.87,
-   "best_source": "feedf_f",
-   "effective_odds_after_commission": 1.87,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0753,
-   "implied_prob": 0.5348,
-   "fair_odds": 1.773,
-   "fair_prob": 0.5639,
-   "model_prob": 0.6311,
-   "market_prob": 0.509,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0546,
-   "edge_pct": 5.46,
-   "kelly_quarter_stake_pct": 1.57,
-   "n_sources": 2,
-   "confidence": "medium",
-   "why": "Model 63% vs market 51% for under 41.5 runs; form 48.0 runs/inn recency-weighted ODI (n_eff 20.0; last 5: 87, 59, 70, 77, 68), bats in 96% of games played; at Rangiri Dambulla International Stadium, Dambulla: 2 inns avg 73.0; weather: rain chance up to 99%, high humidity 80%, cloud cover 99%",
-   "notes": "2 market source(s) for fair price; model 0.631 vs market 0.509; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 99% rain chance, 1.8 mm forecast during the match - shortened match or void props possible",
-   "model_detail": {
-    "n_eff": 20.0,
-    "expected": 44.17,
-    "nb_alpha": 1.313,
-    "p_bats_or_bowls": 0.963,
-    "venue_matched": "rangiri dambulla international stadium",
-    "context_terms": [
-     "p_bat"
-    ]
-   },
-   "rain_risk": true,
-   "weather": {
-    "rain_prob_max_pct": 99,
-    "rain_mm_in_window": 1.8,
-    "humidity_pct": 80,
-    "cloud_pct": 99,
-    "source": "Open-Meteo forecast"
-   }
-  },
   {
    "event_key": "female|Pakistan Women|West Indies Women|2026-12-20",
    "match": "West Indies W vs Pakistan W",
@@ -1292,10 +950,10 @@
    "edge": 0.0675,
    "edge_pct": 6.75,
    "kelly_quarter_stake_pct": 1.87,
-   "n_sources": 2,
+   "n_sources": 3,
    "confidence": "medium",
    "why": "Model 64% vs market 50% for under 21.5 runs; form 20.2 runs/inn recency-weighted ODI (n_eff 9.8; last 5: 5, 4, 3, 4, 53), bats in 90% of games played; at Windsor Park, Roseau, Dominica: 2 inns avg 4.5; vs Pakistan Women: 1 inns avg 5.0; weather: rain chance up to 53%, high humidity 88%",
-   "notes": "2 market source(s) for fair price; model 0.637 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 53% rain chance, 0.8 mm forecast during the match - shortened match or void props possible",
+   "notes": "3 market source(s) for fair price; model 0.637 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 53% rain chance, 0.8 mm forecast during the match - shortened match or void props possible",
    "model_detail": {
     "n_eff": 9.8,
     "expected": 22.44,
@@ -1340,135 +998,23 @@
    "back_liquidity": null,
    "overround": 0.0536,
    "implied_prob": 0.2062,
-   "fair_odds": 4.469,
-   "fair_prob": 0.2238,
+   "fair_odds": 4.302,
+   "fair_prob": 0.2324,
    "model_prob": 0.2216,
-   "market_prob": 0.2255,
+   "market_prob": 0.2413,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0854,
-   "edge_pct": 8.54,
-   "kelly_quarter_stake_pct": 0.55,
+   "edge": 0.1274,
+   "edge_pct": 12.74,
+   "kelly_quarter_stake_pct": 0.83,
    "n_sources": 4,
    "confidence": "medium",
-   "why": "Model 22% vs market 23% for 50+ runs; form 31.6 runs/inn recency-weighted ODI (n_eff 19.3; last 5: 56, 3, 74, 29, 40), bats in 96% of games played; at Bay Oval, Mount Maunganui: 1 inns avg 25.0; weather: rain chance up to 90%, cloud cover 87%",
-   "notes": "4 market source(s) for fair price; model 0.222 vs market 0.226; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 90% rain chance, 0.5 mm forecast during the match - shortened match or void props possible",
+   "why": "Model 22% vs market 24% for 50+ runs; form 31.6 runs/inn recency-weighted ODI (n_eff 19.3; last 5: 56, 3, 74, 29, 40), bats in 96% of games played; at Bay Oval, Mount Maunganui: 1 inns avg 25.0; weather: rain chance up to 90%, cloud cover 87%",
+   "notes": "4 market source(s) for fair price; model 0.222 vs market 0.241; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 90% rain chance, 0.5 mm forecast during the match - shortened match or void props possible",
    "model_detail": {
     "n_eff": 19.3,
     "expected": 33.66,
     "nb_alpha": 1.313,
     "p_bats_or_bowls": 0.955,
-    "venue_matched": "bay oval",
-    "context_terms": [
-     "p_bat"
-    ]
-   },
-   "rain_risk": true,
-   "weather": {
-    "rain_prob_max_pct": 90,
-    "rain_mm_in_window": 0.5,
-    "humidity_pct": 60,
-    "cloud_pct": 87,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "female|Bangladesh|New Zealand Women|2026-12-20",
-   "match": "New Zealand vs Bangladesh",
-   "start_utc": "2026-12-20T22:00:00Z",
-   "start_ist": "2026-12-21 03:30 IST",
-   "format": "ODI",
-   "gender": "female",
-   "market_type": "batter_milestone",
-   "market": "Sharmin Akhter Supta To Score 50",
-   "team_scope": "",
-   "selection": "Sharmin Akhter Supta 50+ yes",
-   "player_matched_as": "Sharmin Akhter",
-   "player_id": "84fdd3cf",
-   "player_team": "Bangladesh",
-   "stat": "runs",
-   "inn": 0,
-   "line": 49.5,
-   "side": "over",
-   "best_odds": 5.0,
-   "best_source": "feede_lb",
-   "effective_odds_after_commission": 5.0,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0772,
-   "implied_prob": 0.2,
-   "fair_odds": 4.694,
-   "fair_prob": 0.213,
-   "model_prob": 0.2462,
-   "market_prob": 0.1859,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0651,
-   "edge_pct": 6.51,
-   "kelly_quarter_stake_pct": 0.41,
-   "n_sources": 4,
-   "confidence": "medium",
-   "why": "Model 25% vs market 19% for 50+ runs; form 35.3 runs/inn recency-weighted ODI (n_eff 16.4; last 5: 28, 50, 0, 24, 25), bats in 97% of games played; at Bay Oval, Mount Maunganui: 1 inns avg 17.0; weather: rain chance up to 90%, cloud cover 87%",
-   "notes": "4 market source(s) for fair price; model 0.246 vs market 0.186; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 90% rain chance, 0.5 mm forecast during the match - shortened match or void props possible",
-   "model_detail": {
-    "n_eff": 16.4,
-    "expected": 36.32,
-    "nb_alpha": 1.313,
-    "p_bats_or_bowls": 0.967,
-    "venue_matched": "bay oval",
-    "context_terms": [
-     "p_bat"
-    ]
-   },
-   "rain_risk": true,
-   "weather": {
-    "rain_prob_max_pct": 90,
-    "rain_mm_in_window": 0.5,
-    "humidity_pct": 60,
-    "cloud_pct": 87,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "female|Bangladesh|New Zealand Women|2026-12-20",
-   "match": "New Zealand (Women) vs Bangladesh (Women)",
-   "start_utc": "2026-12-20T22:00:00Z",
-   "start_ist": "2026-12-21 03:30 IST",
-   "format": "ODI",
-   "gender": "female",
-   "market_type": "batter_milestone",
-   "market": "To score 50 - Sharmin Akhter",
-   "team_scope": "",
-   "selection": "Sharmin Akhter 50+ yes",
-   "player_matched_as": "Sharmin Akhter",
-   "player_id": "84fdd3cf",
-   "player_team": "Bangladesh",
-   "stat": "runs",
-   "inn": 0,
-   "line": 49.5,
-   "side": "over",
-   "best_odds": 5.0,
-   "best_source": "feedi_d",
-   "effective_odds_after_commission": 5.0,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0696,
-   "implied_prob": 0.2,
-   "fair_odds": 4.7,
-   "fair_prob": 0.2128,
-   "model_prob": 0.2462,
-   "market_prob": 0.1854,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0639,
-   "edge_pct": 6.39,
-   "kelly_quarter_stake_pct": 0.4,
-   "n_sources": 4,
-   "confidence": "medium",
-   "why": "Model 25% vs market 19% for 50+ runs; form 35.3 runs/inn recency-weighted ODI (n_eff 16.4; last 5: 28, 50, 0, 24, 25), bats in 97% of games played; at Bay Oval, Mount Maunganui: 1 inns avg 17.0; weather: rain chance up to 90%, cloud cover 87%",
-   "notes": "4 market source(s) for fair price; model 0.246 vs market 0.185; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 90% rain chance, 0.5 mm forecast during the match - shortened match or void props possible",
-   "model_detail": {
-    "n_eff": 16.4,
-    "expected": 36.32,
-    "nb_alpha": 1.313,
-    "p_bats_or_bowls": 0.967,
     "venue_matched": "bay oval",
     "context_terms": [
      "p_bat"
@@ -1564,18 +1110,18 @@
    "back_liquidity": null,
    "overround": 0.0829,
    "implied_prob": 0.7752,
-   "fair_odds": 1.221,
-   "fair_prob": 0.8192,
+   "fair_odds": 1.21,
+   "fair_prob": 0.8263,
    "model_prob": 0.8793,
-   "market_prob": 0.77,
+   "market_prob": 0.783,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0567,
-   "edge_pct": 5.67,
+   "edge": 0.066,
+   "edge_pct": 6.6,
    "kelly_quarter_stake_pct": 2.0,
    "n_sources": 2,
    "confidence": "medium",
-   "why": "Model 88% vs market 77% for 50+ runs; form 20.6 runs/inn recency-weighted T20 (n_eff 73.2; last 5: 53, 3, 21, 82, 13), bats in 90% of games played; at Melbourne Cricket Ground (MCG), Melbourne: 41 inns avg 32.7; vs Brisbane Heat: 13 inns avg 19.9; context adj: opposition strength +5%",
-   "notes": "2 market source(s) for fair price; model 0.879 vs market 0.770; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "why": "Model 88% vs market 78% for 50+ runs; form 20.6 runs/inn recency-weighted T20 (n_eff 73.2; last 5: 53, 3, 21, 82, 13), bats in 90% of games played; at Melbourne Cricket Ground (MCG), Melbourne: 41 inns avg 32.7; vs Brisbane Heat: 13 inns avg 19.9; context adj: opposition strength +5%",
+   "notes": "2 market source(s) for fair price; model 0.879 vs market 0.783; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
    "model_detail": {
     "n_eff": 73.2,
     "expected": 23.56,
@@ -1599,21 +1145,6 @@
  ],
  "suspect_not_alerted": [
   {
-   "match": "Melbourne Stars vs Brisbane Heat",
-   "start_ist": "2026-12-21 13:45 IST",
-   "market_type": "batter_milestone",
-   "market": "To score at least 50 Runs",
-   "selection": "Paul Walter 50+ yes",
-   "odds": 7.5,
-   "source": "feedk_leoal",
-   "fair_prob": 0.1751,
-   "model_prob": 0.1563,
-   "market_prob": 0.1906,
-   "edge_pct": 31.36,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "market_fair_from": "anchored on feedk_leoal O/U 21.5 (de-vigged 0.500)"
-  },
-  {
    "match": "South Africa (Women) vs India (Women)",
    "start_ist": "2026-12-22 17:30 IST",
    "market_type": "top_bowler_match",
@@ -1621,10 +1152,25 @@
    "selection": "Deepti Sharma",
    "odds": 12.5,
    "source": "feedi_d",
-   "fair_prob": 0.1221,
-   "model_prob": 0.1104,
+   "fair_prob": 0.1216,
+   "model_prob": 0.1088,
    "market_prob": 0.1285,
-   "edge_pct": 52.68,
+   "edge_pct": 52.0,
+   "fair_basis": "blend 0.35 model + 0.65 market",
+   "market_fair_from": null
+  },
+  {
+   "match": "West Indies (Women) vs Pakistan (Women)",
+   "start_ist": "2026-12-20 23:00 IST",
+   "market_type": "top_bowler_match",
+   "market": "G2520",
+   "selection": "Fatima Sana",
+   "odds": 13.5,
+   "source": "feedi_d",
+   "fair_prob": 0.105,
+   "model_prob": 0.0959,
+   "market_prob": 0.1099,
+   "edge_pct": 41.77,
    "fair_basis": "blend 0.35 model + 0.65 market",
    "market_fair_from": null
   }
@@ -1651,13 +1197,10 @@
   "Akash Pougajendy",
   "Akshit Rana",
   "Albert Esterhuysen",
-  "Ali",
   "Alice Davidson-Richards",
   "Alick Athanaze",
-  "Amit Kumar",
   "Anand Joseph",
   "Aneesh KV",
-  "Anika Learoyd",
   "Anmol Sharma",
   "Annabel Sutherland",
   "Aravelly Avanish",
@@ -1665,14 +1208,11 @@
   "Austin Anlezark",
   "Ava Curtis",
   "Bamanye Xenxe",
-  "C Athapaththu",
   "CC Oberholzer",
   "Caitlin Mair",
   "Callie Wilson",
   "Chad Laycock",
-  "Chamari Athapaththu",
   "Charl Prinsloo",
-  "Charli Knott",
   "Christian Oberholzer",
   "Connolly",
   "Corey Wasley",
@@ -1681,7 +1221,6 @@
   "Daniel van der Merwe",
   "Ella Hayward",
   "Elyse Villani",
-  "Falak Noor",
   "Gautam Shastry",
   "Georgia Prestwidge",
   "Georgia Wareham",
@@ -1765,7 +1304,6 @@
   "Neyan Shyam Kangayan",
   "Nicola Carey",
   "Nicole Faltum",
-  "Nimasha Madushani",
   "Nithish Reddy",
   "Nitin Pranaav V",
   "Nitin Pranav V",
@@ -1784,6 +1322,7 @@
   "Rakshann Readdi",
   "Rakshann Readi",
   "Rhys McKenna",
+  "Rhys Mckenna",
   "Ricus Kramm",
   "Riley Miller",
   "Ritesh Gudge",
@@ -1838,7 +1377,9 @@
   "Wiaan Mulder",
   "Ximus du Plooy",
   "Yassar Cook",
-  "Yves Kamanzi"
+  "Yves Kamanzi",
+  "Ziyaad Abrahams",
+  "Zoe Samuel"
  ],
  "unmatched_players_detail": {
   "Albert Esterhuysen": [
@@ -1860,86 +1401,6 @@
     "match": "Perth Scorchers vs Hobart Hurricanes",
     "competition": "big-bash-league",
     "start": "2026-12-20T08:15:00Z"
-   }
-  ],
-  "Chamari Athapaththu": [
-   {
-    "match": "Sri Lanka (W) vs Australia (W)",
-    "competition": "odi-series-sri-lanka-vs-australia-women",
-    "start": "2026-12-20T04:30:00Z"
-   },
-   {
-    "match": "Sri Lanka (Wom) vs Australia (Wom)",
-    "competition": "",
-    "start": "2026-12-20T04:00:00Z"
-   },
-   {
-    "match": "Sri Lanka vs Australia",
-    "competition": "Women's ODI",
-    "start": "2026-12-20T04:30:00Z"
-   }
-  ],
-  "Nimasha Madushani": [
-   {
-    "match": "Sri Lanka (W) vs Australia (W)",
-    "competition": "odi-series-sri-lanka-vs-australia-women",
-    "start": "2026-12-20T04:30:00Z"
-   },
-   {
-    "match": "Sri Lanka (Wom) vs Australia (Wom)",
-    "competition": "",
-    "start": "2026-12-20T04:00:00Z"
-   },
-   {
-    "match": "Sri Lanka vs Australia",
-    "competition": "ODI Series Sri Lanka vs Australia, Women",
-    "start": "2026-12-20T04:00:00Z"
-   }
-  ],
-  "Anika Learoyd": [
-   {
-    "match": "Sri Lanka (W) vs Australia (W)",
-    "competition": "odi-series-sri-lanka-vs-australia-women",
-    "start": "2026-12-20T04:30:00Z"
-   },
-   {
-    "match": "Sri Lanka (Wom) vs Australia (Wom)",
-    "competition": "",
-    "start": "2026-12-20T04:00:00Z"
-   },
-   {
-    "match": "Sri Lanka vs Australia",
-    "competition": "ODI Series Sri Lanka vs Australia, Women",
-    "start": "2026-12-20T04:00:00Z"
-   }
-  ],
-  "Charli Knott": [
-   {
-    "match": "Sri Lanka (W) vs Australia (W)",
-    "competition": "odi-series-sri-lanka-vs-australia-women",
-    "start": "2026-12-20T04:30:00Z"
-   },
-   {
-    "match": "Sri Lanka (Wom) vs Australia (Wom)",
-    "competition": "",
-    "start": "2026-12-20T04:00:00Z"
-   },
-   {
-    "match": "Sri Lanka vs Australia",
-    "competition": "ODI Series Sri Lanka vs Australia, Women",
-    "start": "2026-12-20T04:00:00Z"
-   }
-  ],
-  "Ximus du Plooy": [
-   {
-    "match": "Mpumalanga Rhinos vs Limpopo",
-    "competition": "list-a-shield-south-africa",
-    "start": "2026-12-20T07:00:00Z"
-   },
-   {
-    "match": "Mpumalanga vs Limpopo",
-    "competition": "South Africa. List-A Shield",
-    "start": "2026-12-20T07:00:00Z"
    }
   ],
   "CC Oberholzer": [
@@ -2029,6 +1490,18 @@
    }
   ],
   "Thabo Mosefowa": [
+   {
+    "match": "Mpumalanga Rhinos vs Limpopo",
+    "competition": "list-a-shield-south-africa",
+    "start": "2026-12-20T07:00:00Z"
+   },
+   {
+    "match": "Mpumalanga vs Limpopo",
+    "competition": "South Africa. List-A Shield",
+    "start": "2026-12-20T07:00:00Z"
+   }
+  ],
+  "Ximus du Plooy": [
    {
     "match": "Mpumalanga Rhinos vs Limpopo",
     "competition": "list-a-shield-south-africa",
@@ -2417,6 +1890,13 @@
     "start": "2026-12-21T03:15:00Z"
    }
   ],
+  "Alick Athanaze": [
+   {
+    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
+    "competition": "international-league-t20",
+    "start": "2026-12-20T14:30:00Z"
+   }
+  ],
   "Imran": [
    {
     "match": "Abu Dhabi Knight Riders vs Gulf Giants",
@@ -2424,11 +1904,69 @@
     "start": "2026-12-20T14:30:00Z"
    }
   ],
-  "Alick Athanaze": [
+  "Alice Davidson-Richards": [
    {
-    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
-    "competition": "international-league-t20",
-    "start": "2026-12-20T14:30:00Z"
+    "match": "Tasmania (W) vs Victoria (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2026-12-20T23:30:00Z"
+   },
+   {
+    "match": "Tasmanian Tigers Women vs Victoria Women",
+    "competition": "National Cricket League, Women",
+    "start": "2026-12-20T23:30:00Z"
+   },
+   {
+    "match": "Tasmanian Tigers (Women) vs Victoria (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2026-12-20T23:30:00Z"
+   }
+  ],
+  "Ava Curtis": [
+   {
+    "match": "Tasmania (W) vs Victoria (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2026-12-20T23:30:00Z"
+   },
+   {
+    "match": "Tasmanian Tigers Women vs Victoria Women",
+    "competition": "National Cricket League, Women",
+    "start": "2026-12-20T23:30:00Z"
+   },
+   {
+    "match": "Tasmanian Tigers (Women) vs Victoria (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2026-12-20T23:30:00Z"
+   }
+  ],
+  "Caitlin Mair": [
+   {
+    "match": "Tasmania (W) vs Victoria (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2026-12-20T23:30:00Z"
+   },
+   {
+    "match": "Tasmanian Tigers Women vs Victoria Women",
+    "competition": "National Cricket League, Women",
+    "start": "2026-12-20T23:30:00Z"
+   },
+   {
+    "match": "Tasmanian Tigers (Women) vs Victoria (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2026-12-20T23:30:00Z"
+   }
+  ],
+  "Callie Wilson": [
+   {
+    "match": "Tasmania (W) vs Victoria (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2026-12-20T23:30:00Z"
+   }
+  ],
+  "Courtney Grace Sippel": [
+   {
+    "match": "Tasmania (W) vs Victoria (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2026-12-20T23:30:00Z"
    }
   ],
   "Ella Hayward": [
@@ -2500,6 +2038,23 @@
    {
     "match": "Tasmania (W) vs Victoria (W)",
     "competition": "national-cricket-league-women",
+    "start": "2026-12-20T23:30:00Z"
+   }
+  ],
+  "Lizelle Lee": [
+   {
+    "match": "Tasmania (W) vs Victoria (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2026-12-20T23:30:00Z"
+   },
+   {
+    "match": "Tasmania vs Victoria",
+    "competition": "Women's NCL",
+    "start": "2026-12-20T23:30:00Z"
+   },
+   {
+    "match": "Tasmania W vs Victoria W",
+    "competition": "Australia NCL Women",
     "start": "2026-12-20T23:30:00Z"
    }
   ],
@@ -2593,88 +2148,6 @@
    }
   ],
   "Tabatha Saville": [
-   {
-    "match": "Tasmania (W) vs Victoria (W)",
-    "competition": "national-cricket-league-women",
-    "start": "2026-12-20T23:30:00Z"
-   }
-  ],
-  "Lizelle Lee": [
-   {
-    "match": "Tasmania (W) vs Victoria (W)",
-    "competition": "national-cricket-league-women",
-    "start": "2026-12-20T23:30:00Z"
-   },
-   {
-    "match": "Tasmania vs Victoria",
-    "competition": "Women's NCL",
-    "start": "2026-12-20T23:30:00Z"
-   },
-   {
-    "match": "Tasmania W vs Victoria W",
-    "competition": "Australia NCL Women",
-    "start": "2026-12-20T23:30:00Z"
-   }
-  ],
-  "Alice Davidson-Richards": [
-   {
-    "match": "Tasmania (W) vs Victoria (W)",
-    "competition": "national-cricket-league-women",
-    "start": "2026-12-20T23:30:00Z"
-   },
-   {
-    "match": "Tasmanian Tigers Women vs Victoria Women",
-    "competition": "National Cricket League, Women",
-    "start": "2026-12-20T23:30:00Z"
-   },
-   {
-    "match": "Tasmanian Tigers (Women) vs Victoria (Women)",
-    "competition": "Australian Championship. Women",
-    "start": "2026-12-20T23:30:00Z"
-   }
-  ],
-  "Ava Curtis": [
-   {
-    "match": "Tasmania (W) vs Victoria (W)",
-    "competition": "national-cricket-league-women",
-    "start": "2026-12-20T23:30:00Z"
-   },
-   {
-    "match": "Tasmanian Tigers Women vs Victoria Women",
-    "competition": "National Cricket League, Women",
-    "start": "2026-12-20T23:30:00Z"
-   },
-   {
-    "match": "Tasmanian Tigers (Women) vs Victoria (Women)",
-    "competition": "Australian Championship. Women",
-    "start": "2026-12-20T23:30:00Z"
-   }
-  ],
-  "Caitlin Mair": [
-   {
-    "match": "Tasmania (W) vs Victoria (W)",
-    "competition": "national-cricket-league-women",
-    "start": "2026-12-20T23:30:00Z"
-   },
-   {
-    "match": "Tasmanian Tigers Women vs Victoria Women",
-    "competition": "National Cricket League, Women",
-    "start": "2026-12-20T23:30:00Z"
-   },
-   {
-    "match": "Tasmanian Tigers (Women) vs Victoria (Women)",
-    "competition": "Australian Championship. Women",
-    "start": "2026-12-20T23:30:00Z"
-   }
-  ],
-  "Callie Wilson": [
-   {
-    "match": "Tasmania (W) vs Victoria (W)",
-    "competition": "national-cricket-league-women",
-    "start": "2026-12-20T23:30:00Z"
-   }
-  ],
-  "Courtney Grace Sippel": [
    {
     "match": "Tasmania (W) vs Victoria (W)",
     "competition": "national-cricket-league-women",
@@ -2991,20 +2464,6 @@
     "start": "2026-12-22T13:30:00Z"
    }
   ],
-  "Harikrishnan MU": [
-   {
-    "match": "Karnataka vs Kerala",
-    "competition": "",
-    "start": "2026-12-21T03:15:00Z"
-   }
-  ],
-  "Pavan Raj": [
-   {
-    "match": "Karnataka vs Kerala",
-    "competition": "",
-    "start": "2026-12-21T03:15:00Z"
-   }
-  ],
   "Anand Joseph": [
    {
     "match": "Karnataka vs Kerala",
@@ -3013,6 +2472,20 @@
    }
   ],
   "Vyshak Chandran": [
+   {
+    "match": "Karnataka vs Kerala",
+    "competition": "",
+    "start": "2026-12-21T03:15:00Z"
+   }
+  ],
+  "Harikrishnan MU": [
+   {
+    "match": "Karnataka vs Kerala",
+    "competition": "",
+    "start": "2026-12-21T03:15:00Z"
+   }
+  ],
+  "Pavan Raj": [
    {
     "match": "Karnataka vs Kerala",
     "competition": "",
@@ -3041,13 +2514,6 @@
     "match": "Chandigarh vs Delhi",
     "competition": "",
     "start": "2026-12-21T03:30:00Z"
-   }
-  ],
-  "C Athapaththu": [
-   {
-    "match": "Sri Lanka W vs Australia W",
-    "competition": "",
-    "start": "2026-12-20T04:30:00Z"
    }
   ],
   "Aneesh KV": [
@@ -3476,6 +2942,20 @@
     "start": "2026-12-20T22:00:00Z"
    }
   ],
+  "Rhys Mckenna": [
+   {
+    "match": "Tasmania Tigers vs Victorian Spirit",
+    "competition": "National Cricket League, Women",
+    "start": "2026-12-20T23:30:00Z"
+   }
+  ],
+  "Mitchell Perry": [
+   {
+    "match": "Adelaide Strikers vs Sydney Thunder",
+    "competition": "Big Bash League",
+    "start": "2026-12-23T08:15:00Z"
+   }
+  ],
   "Juma Miyagi": [
    {
     "match": "Canada vs Uganda",
@@ -3495,34 +2975,6 @@
     "match": "Nepal vs Kuwait",
     "competition": "World Cup. 2027. Qualification",
     "start": "2026-12-21T03:15:00Z"
-   }
-  ],
-  "Falak Noor": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
-    "competition": "UAE. International League T20",
-    "start": "2026-12-20T14:30:00Z"
-   }
-  ],
-  "Amit Kumar": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
-    "competition": "UAE. International League T20",
-    "start": "2026-12-20T14:30:00Z"
-   }
-  ],
-  "Ali": [
-   {
-    "match": "Abu Dhabi Knight Riders vs Gulf Giants",
-    "competition": "UAE. International League T20",
-    "start": "2026-12-20T14:30:00Z"
-   }
-  ],
-  "Mitchell Perry": [
-   {
-    "match": "Adelaide Strikers vs Sydney Thunder",
-    "competition": "Big Bash League",
-    "start": "2026-12-23T08:15:00Z"
    }
   ],
   "Aidan O\u2019Connor": [
@@ -3951,37 +3403,37 @@
   }
  },
  "log": [
-  "[09:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[09:01 IST] history: 24986 matches, last 2026-12-19, players 453980",
-  "[09:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 32, 'secs': 0.9, 'listed': 22}",
-  "[09:03 IST] source smarkets: {'status': 'ok', 'rows': 694, 'secs': 2.3, 'listed': 41}",
-  "[09:03 IST] source feedl: {'status': 'ok', 'rows': 715, 'secs': 15.1, 'listed': 99, 'events': 27}",
-  "[09:03 IST] source feedk: {'status': 'ok', 'rows': 212, 'secs': 18.9, 'listed': 11, 'events': 7}",
-  "[09:03 IST] source feedg: {'status': 'ok', 'rows': 48, 'secs': 37.4, 'listed': 82, 'events': 7}",
-  "[09:03 IST] source feede: {'status': 'ok', 'rows': 814, 'secs': 52.5, 'listed': 20, 'events': 20}",
-  "[09:03 IST] source feedh: {'status': 'ok', 'rows': 2089, 'secs': 59.8, 'listed': 33, 'events': 61}",
-  "[09:03 IST] source feedj: {'status': 'ok', 'rows': 660, 'secs': 66.6, 'listed': 21, 'events': 10}",
-  "[09:03 IST] source feedf: {'status': 'ok', 'rows': 462, 'secs': 76.6, 'listed': 15, 'events': 14}",
-  "[09:03 IST] source feedi: {'status': 'ok', 'rows': 2388, 'secs': 156.2, 'listed': 82, 'events': 45}",
-  "[09:03 IST] prop model: trained through 2026-12-16, 15 stat/format models",
-  "[09:03 IST] 118 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[09:03 IST] 54 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[09:03 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
-  "[09:03 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
-  "[09:03 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
-  "[09:03 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
-  "[09:03 IST] name map: Jammu And Kashmir vs Hyderabad Cc -> Jammu and Kashmir vs Hyderabad (2026-12-21T03:30:00Z)",
-  "[09:03 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
-  "[09:03 IST] name map: Northern Cape vs AET Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
-  "[09:03 IST] name map: Jammu and Kashmir vs Hyderabad CA -> Jammu and Kashmir vs Hyderabad (2026-12-21T03:30:00Z)",
-  "[09:03 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T07:30:00Z)",
-  "[09:03 IST] name map: Jammu & Kashmir vs Hyderabad Cc -> Jammu and Kashmir vs Hyderabad (2026-12-21T03:30:00Z)",
-  "[09:03 IST] one name per match: 300 rows renamed",
-  "[09:03 IST] held back 28 player and 2 fancy lines first priced after their match started (not pre-match prices)",
-  "[09:03 IST] book lines: 531 player lines from 8 source(s)",
-  "[09:03 IST] 72 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[09:04 IST] weather: forecasts for 16 events, 0 failed",
-  "[09:04 IST] prop model: 1579 prop selections modelled, 104 milestone ladder prices anchored to O/U",
-  "[09:04 IST] ledger upsert model: {'upserted': 12, 'skipped_settled': 0}"
+  "[10:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[10:01 IST] history: 24986 matches, last 2026-12-19, players 453980",
+  "[10:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 30, 'secs': 0.5, 'listed': 22}",
+  "[10:03 IST] source smarkets: {'status': 'ok', 'rows': 649, 'secs': 2.6, 'listed': 41}",
+  "[10:03 IST] source feedl: {'status': 'ok', 'rows': 673, 'secs': 15.8, 'listed': 100, 'events': 27}",
+  "[10:03 IST] source feedk: {'status': 'ok', 'rows': 176, 'secs': 16.9, 'listed': 11, 'events': 6}",
+  "[10:03 IST] source feedg: {'status': 'ok', 'rows': 38, 'secs': 32.8, 'listed': 76, 'events': 6}",
+  "[10:03 IST] source feede: {'status': 'ok', 'rows': 778, 'secs': 51.0, 'listed': 19, 'events': 19}",
+  "[10:03 IST] source feedh: {'status': 'ok', 'rows': 1977, 'secs': 55.8, 'listed': 32, 'events': 58}",
+  "[10:03 IST] source feedf: {'status': 'ok', 'rows': 402, 'secs': 73.7, 'listed': 15, 'events': 13}",
+  "[10:03 IST] source feedj: {'status': 'ok', 'rows': 840, 'secs': 78.7, 'listed': 24, 'events': 13}",
+  "[10:03 IST] source feedi: {'status': 'ok', 'rows': 2553, 'secs': 172.8, 'listed': 80, 'events': 45}",
+  "[10:04 IST] prop model: trained through 2026-12-16, 15 stat/format models",
+  "[10:04 IST] 118 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[10:04 IST] 54 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[10:04 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
+  "[10:04 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
+  "[10:04 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
+  "[10:04 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
+  "[10:04 IST] name map: Jammu And Kashmir vs Hyderabad Cc -> Jammu and Kashmir vs Hyderabad (2026-12-21T03:30:00Z)",
+  "[10:04 IST] name map: Eastern Cape Linyathi vs Eastern Storm -> Eastern Cape Iinyathi vs Eastern Storm (2026-12-20T08:00:00Z)",
+  "[10:04 IST] name map: Northern Cape vs AET Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T08:00:00Z)",
+  "[10:04 IST] name map: Jammu and Kashmir vs Hyderabad CA -> Jammu and Kashmir vs Hyderabad (2026-12-21T03:30:00Z)",
+  "[10:04 IST] name map: Northern Cape vs Tuskers -> Northern Cape Heat vs Tuskers (2026-12-20T07:30:00Z)",
+  "[10:04 IST] name map: Jammu & Kashmir vs Hyderabad Cc -> Jammu and Kashmir vs Hyderabad (2026-12-21T03:30:00Z)",
+  "[10:04 IST] one name per match: 235 rows renamed",
+  "[10:04 IST] held back 28 player and 2 fancy lines first priced after their match started (not pre-match prices)",
+  "[10:04 IST] book lines: 502 player lines from 8 source(s)",
+  "[10:04 IST] 72 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[10:04 IST] weather: forecasts for 15 events, 0 failed",
+  "[10:04 IST] prop model: 1529 prop selections modelled, 104 milestone ladder prices anchored to O/U",
+  "[10:04 IST] ledger upsert model: {'upserted': 4, 'skipped_settled': 0}"
  ]
 }
