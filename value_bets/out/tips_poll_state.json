@@ -1,26 +1,4 @@
 {
-  "held": [
-    {
-      "entry": true,
-      "first_held_at": "2026-12-20T08:04:45.036203+00:00",
-      "id": "x:2134557783962112266",
-      "image": "",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-20T07:53:28Z",
-        "source": "twitter",
-        "url": "https://x.com/iamenaam/status/2134557783962112266"
-      },
-      "last_try_at": "2026-12-20T08:09:24.204032+00:00",
-      "photo_url": "",
-      "public": true,
-      "text": "Well after Litchfield if you haven't taken UNDERS, what are you doing guys?\n\nAnd those who took OVERS and didn't Exit after Litchfield wkt, God bless you.\n\nNice win to start, let's go....\u2705\ufe0f\n\nAUSTRALIA WOMEN 365.5 UNDERS @ 1.87 HALF STAKE Take it in sportsbook or premium...",
-      "thread": "Quoted post: AUSTRALIA WOMEN 365.5 UNDERS @ 1.87 HALF STAKE Take it in sportsbook or premium...",
-      "tipster_key": "x_iamenaam",
-      "tries": 2,
-      "why": "rules read entry, the models read chatter"
-    }
-  ],
   "held_dropped": [
     {
       "entry": false,
@@ -246,7 +224,7 @@
   "tg": {
     "-1002046338074": 4331,
     "-1003486087344": 1232,
-    "-1004459104170": 704,
+    "-1004459104170": 705,
     "Rockingbets0105": 2836,
     "ValueBets_28": 4182,
     "match_adda_plays": 243
@@ -254,7 +232,7 @@
   "x": {
     "CricketRahul7": 2133852567377760337,
     "Cricket___07": 2134250224050995230,
-    "TradeCric": 2134312822494593293,
+    "TradeCric": 2134562938312679510,
     "iamenaam": 2134559207550582847,
     "kad75263": 2133890430035251674
   }
