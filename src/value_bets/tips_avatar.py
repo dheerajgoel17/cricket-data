@@ -1,6 +1,7 @@
 """Tipster profile photos → public `avatars` bucket (`tipsters/{key}.jpg`)."""
 from __future__ import annotations
 
+import hashlib
 import os
 import urllib.error
 import urllib.request
@@ -20,6 +21,20 @@ def upload_tipster_avatar(tipster_key: str, body: bytes, content_type: str = "im
         return ""
     base, key = sb
     path = f"tipsters/{tipster_key}.jpg"
+    public_url = f"{base}/storage/v1/object/public/avatars/{path}"
+    # A tips poll runs every five minutes. Rewriting an unchanged avatar deletes and re-creates the object on
+    # Storage and was the largest write-amplification loop in the database's disk-IO budget (6k PUTs + 6.8k
+    # deletes on 20 Dec). The public object's ETag is the md5 of its bytes; skip the POST when it already matches.
+    digest = hashlib.md5(body, usedforsecurity=False).hexdigest()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(public_url, method="HEAD"), timeout=10) as r:
+            etag = (r.headers.get("ETag") or "").strip()
+            if etag.startswith("W/"):
+                etag = etag[2:]
+            if etag.strip('"').lower() == digest:
+                return public_url
+    except (urllib.error.URLError, TimeoutError, OSError):
+        pass
     req = urllib.request.Request(
         f"{base}/storage/v1/object/avatars/{path}",
         data=body,
@@ -38,7 +53,7 @@ def upload_tipster_avatar(tipster_key: str, body: bytes, content_type: str = "im
                 return ""
     except (urllib.error.URLError, TimeoutError, OSError):
         return ""
-    return f"{base}/storage/v1/object/public/avatars/{path}"
+    return public_url
 
 
 def upload_from_url(tipster_key: str, url: str) -> str:
