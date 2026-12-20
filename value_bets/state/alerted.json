@@ -9,11 +9,6 @@
   "start_utc": "2026-12-20T22:00:00Z",
   "alerted_at": "2026-12-18T19:14:33.749507+00:00"
  },
- "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|batter_runs||Sagar Kalyan under 15.5|15.5|under": {
-  "edge": 0.062,
-  "start_utc": "2026-12-20T14:30:00Z",
-  "alerted_at": "2026-12-19T01:35:22.131969+00:00"
- },
  "female|Bangladesh Women|New Zealand Women|2026-12-20|batter_milestone||Nigar Sultana 50+ yes|49.5|over": {
   "edge": 0.0826,
   "start_utc": "2026-12-20T22:00:00Z",
