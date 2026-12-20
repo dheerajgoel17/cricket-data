@@ -128,6 +128,8 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
   const hereMatches = (n: number): number[] => (hist ? fancySample(store, { fmt: fmtIdx, gender, teams, scope, lastN: n, venue: venueIdx }) as number[] : []);
   const useHere = here && venueIdx.length > 0;
   const ms = useMemo(() => (hist ? fancySample(store, { fmt: fmtIdx, gender, teams, scope, lastN: win, venue: useHere ? venueIdx : undefined }) as number[] : []), [hist, store, teams, scope, fmtIdx, win, useHere, venueIdx]);
+  // the "If bats first" rows take their own last `win` bat-first matches, not the bat-first slice of `ms`
+  const bfMs = useMemo(() => (hist ? fancySample(store, { fmt: fmtIdx, gender, teams, scope, lastN: win, venue: useHere ? venueIdx : undefined, batFirst: true }) as number[] : []), [hist, store, teams, scope, fmtIdx, win, useHere, venueIdx]);
   const bookedNow = useMemo(() => {
     if (!key || key === "top_batter") return [];
     const pre = fancyLines(doc, fxInfo, key, team?.[0] ?? null, inn);
@@ -135,7 +137,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
     return [...pre, ...extra];
   }, [doc, fxInfo, key, team, inn, scope, fx.a, fx.b]);
   const batFirstNow = batFirstBooked(bookedNow, inn, scope) as boolean;
-  const scoredMs = useMemo(() => (hist && batFirstNow ? (firstInnsMs(store, ms, scope) as number[]) : ms), [ms, batFirstNow, hist, store, scope]);
+  const scoredMs = useMemo(() => (hist && batFirstNow ? bfMs : ms), [ms, bfMs, batFirstNow, hist]);
   const run = (k: string, line?: number | null, from = scoredMs): any => (scoreMarket as any)(store, from, scope, k, line, inn);
 
   // every market the books price, scored on the same matches and ranked by the better side's edge
@@ -144,7 +146,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
     const ground = venueIdx.length ? hereMatches(10) : undefined;
     const inns = scope < 0 ? [0] : (FANCY_INNS as number[]);
     const fancyDoc = doc?.fancy || [];
-    return inns.flatMap((n) => (buildOverview as any)({ store, doc, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : TEAM_KEYS, label: marketLabel, ground, inn: n }))
+    return inns.flatMap((n) => (buildOverview as any)({ store, doc, fxInfo, ms, bfMs, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : TEAM_KEYS, label: marketLabel, ground, inn: n }))
       .map((r: any) => {
         const dual = !!r.live && isDualLiveFancy(fancyDoc, r);
         const settleLine = r.live && !dual && r.opened != null ? r.opened : r.line;
@@ -152,7 +154,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
         return { ...r, venue: fx.venue, standing: displayStanding(raw, !!r.live, { dual }) };
       })
       .sort((x: any, y: any) => (y.edge ?? -9) - (x.edge ?? -9));
-  }, [doc, ms, fxInfo, team, scope, hist, store, liveMatch, venueIdx, fx.venue]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [doc, ms, bfMs, fxInfo, team, scope, hist, store, liveMatch, venueIdx, fx.venue]); // eslint-disable-line react-hooks/exhaustive-deps
   const listRows = overview; // phase tabs split live vs pre; toss has its own tab (ui/toss.tsx)
 
   const liveList = useMemo(() => (mode === "list" ? (liveRows as (d: any, f: any) => any[])(doc, { a: fx.a, b: fx.b }) : []), [doc, fx.a, fx.b, mode]);
