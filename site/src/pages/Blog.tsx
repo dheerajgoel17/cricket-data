@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { BLOG_POSTS, blogDocumentTitle, formatBlogDate, getBlogPost, getFeaturedPost, getNextPosts, type BlogPost } from "@/lib/blog";
+import { BLOG_POSTS, blogAgo, blogDocumentTitle, formatBlogDate, getBlogPost, getFeaturedPost, getNextPosts, type BlogPost } from "@/lib/blog";
 import { BrandMark } from "@/components/layout/Header";
+import { blogIndexHref, blogSectionHref, blogStoryHref, productHref } from "@/lib/blog-host";
 import "./blog.css";
 
 function setMeta(attr: "name" | "property", key: string, value: string) {
@@ -11,7 +12,7 @@ function setMeta(attr: "name" | "property", key: string, value: string) {
 }
 
 function useJournalMeta(post?: BlogPost, category = "") {
-  const path = post ? `/blog/${post.slug}` : "/blog";
+  const path = post ? blogStoryHref(post.slug) : blogIndexHref();
   const title = blogDocumentTitle(post);
   const description = post?.excerpt || "Fancy.cash Journal: cricket notes, markets and the stories around the numbers. Slow reads, clear workings and the occasional argument with a scorecard.";
   useEffect(() => {
@@ -41,23 +42,26 @@ function useScrollTop(key: string | undefined) {
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [key]);
 }
 
-function Masthead() {
+const sections = () => [...new Set(BLOG_POSTS.map((p) => p.category))];
+const Arrow = () => <svg className="fj-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4 12.5 8l-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
+function Header({ category }: { category?: string }) {
   return (
     <>
-      <div className="fj-topline">
-        <span>Fancy.cash Journal</span>
-        <span className="fj-topline-mid">Cricket notes · numbers · context</span>
-        <span>December 2026</span>
-      </div>
-      <header className="fj-masthead">
-        <Link to="/blog" className="fj-brand" aria-label="Fancy.cash Journal home">
-          <BrandMark className="fj-brandmark" />
-          <span className="fj-wordmark">Fancy.cash</span>
-          <span className="fj-wordmark-journal">Journal</span>
-        </Link>
-        <p className="fj-masthead-line">Cricket, prices and the spaces in between.</p>
-        <a href="/" className="fj-site-link">Open Fancy.cash <span aria-hidden="true">↗</span></a>
+      <header className="fj-head">
+        <div className="fj-head-in">
+          <Link to={blogIndexHref()} className="fj-brand" aria-label="Fancy.cash Journal home">
+            <BrandMark className="fj-brandmark" />
+            <span className="fj-wordmark">Fancy.cash</span>
+            <span className="fj-wordmark-journal">Journal</span>
+          </Link>
+          <a href={productHref("/")} className="fj-cta">Fancy.cash <Arrow /></a>
+        </div>
       </header>
+      <nav className="fj-chips" aria-label="Journal sections">
+        <Link className={!category ? "is-current" : ""} to={blogIndexHref()}>Latest</Link>
+        {sections().map((c) => <Link key={c} className={category === c ? "is-current" : ""} to={blogSectionHref(c)}>{c}</Link>)}
+      </nav>
     </>
   );
 }
@@ -65,32 +69,48 @@ function Masthead() {
 function JournalFooter() {
   return (
     <footer className="fj-footer">
-      <div>
-        <p className="fj-footer-mark">Fancy.cash <span>Journal</span></p>
-        <p className="fj-footer-note">The cricket notebook from the people who build Fancy.cash. Stats, context and an honest look at the small print.</p>
+      <div className="fj-footer-in">
+        <div className="fj-footer-about">
+          <p className="fj-footer-mark">Fancy.cash <span>Journal</span></p>
+          <p>The Fancy.cash blog: match notes, tipster news and track records, explainers and product updates, with the working shown.</p>
+        </div>
+        <nav aria-label="Sections"><h2>Sections</h2>{sections().map((c) => <Link key={c} to={blogSectionHref(c)}>{c}</Link>)}</nav>
+        <nav aria-label="Fancy.cash"><h2>Fancy.cash</h2><a href={productHref("/")}>Fixtures</a><a href={productHref("/props")}>Props</a><a href={productHref("/glossary")}>Glossary</a><a href={productHref("/about")}>How the numbers work</a></nav>
+        <p className="fj-footer-legal">Fancy.cash is a stats and market-data site; nothing here is betting advice. Prices quoted in a story are correct at publication and liable to change. Please play responsibly. © 2026 Fancy.cash.</p>
       </div>
-      <nav aria-label="Journal footer">
-        <Link to="/blog">All stories</Link>
-        <a href="/">Fixtures</a>
-        <a href="/glossary">Glossary</a>
-        <a href="/about">How the numbers work</a>
-      </nav>
-      <p className="fj-footer-legal">Published by Fancy.cash. Cricket stats and market data, not betting advice. © 2026.</p>
     </footer>
   );
 }
 
-function StoryCard({ post, number }: { post: BlogPost; number: number }) {
+const byline = (post: BlogPost) => <p className="fj-meta"><span className="fj-meta-cat">{post.category}</span><span>{blogAgo(post.date)}</span></p>;
+const storyLink = (post: BlogPost) => blogStoryHref(post.slug);
+
+function Tile({ post }: { post: BlogPost }) {
   return (
-    <article className="fj-card">
-      <Link to={`/blog/${post.slug}`} className="fj-card-art" tabIndex={-1} aria-hidden="true">
-        <img src={post.cover} alt="" loading="lazy" />
-      </Link>
-      <p className="fj-kicker">{String(number).padStart(2, "0")} / {post.category}</p>
-      <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
-      <p className="fj-card-deck">{post.excerpt}</p>
-      <p className="fj-card-meta">{formatBlogDate(post.date)} · {post.readingMinutes} min read</p>
+    <article className="fj-tile">
+      <Link to={storyLink(post)} className="fj-tile-art" tabIndex={-1} aria-hidden="true"><img src={post.cover} alt="" loading="lazy" /></Link>
+      <div className="fj-tile-copy">
+        <h3><Link to={storyLink(post)}>{post.title}</Link></h3>
+        {byline(post)}
+      </div>
     </article>
+  );
+}
+
+function RailBox({ currentSlug }: { currentSlug?: string }) {
+  const list = BLOG_POSTS.filter((p) => p.slug !== currentSlug).slice(0, 5);
+  return (
+    <aside className="fj-railbox" aria-label="More from the Journal">
+      <section className="fj-panel">
+        <h2 className="fj-panel-h">Headlines</h2>
+        <ol className="fj-headlines">{list.map((p, i) => <li key={p.slug}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><div><p className="fj-cat">{p.category}</p><Link to={storyLink(p)}>{p.title}</Link></div></li>)}</ol>
+      </section>
+      <section className="fj-panel fj-promo">
+        <h2 className="fj-panel-h">On Fancy.cash</h2>
+        <p>Live lines, hit rates and player history for every match, free.</p>
+        <a href={productHref("/")} className="fj-cta fj-cta-solid">Open the stats <Arrow /></a>
+      </section>
+    </aside>
   );
 }
 
@@ -98,54 +118,37 @@ export function BlogIndexPage() {
   useScrollTop("index");
   useJournalMeta();
   const [params] = useSearchParams();
-  const categories = useMemo(() => [...new Set(BLOG_POSTS.map((p) => p.category))], []);
   const category = params.get("c") || "";
-  const categoryPosts = category ? BLOG_POSTS.filter((p) => p.category === category) : BLOG_POSTS;
-  const featured = getFeaturedPost();
-  const list = category ? categoryPosts : categoryPosts.filter((p) => p.slug !== featured?.slug);
+  const posts = category ? BLOG_POSTS.filter((p) => p.category === category) : BLOG_POSTS;
+  const lead = category ? undefined : getFeaturedPost();
+  const grid = lead ? BLOG_POSTS.filter((p) => p.slug !== lead.slug) : posts;
 
   return (
     <div className="fj">
-      <Masthead />
-      <main id="fj-main" className="fj-main">
-        {featured && !category ? (
-          <section className="fj-front" aria-labelledby="fj-cover-title">
-            <div className="fj-front-copy">
-              <p className="fj-kicker">Cover story / {featured.category}</p>
-              <h1 id="fj-cover-title" className="fj-front-title">{featured.title}</h1>
-              <p className="fj-front-deck">{featured.excerpt}</p>
-              <p className="fj-front-meta">By {featured.author} <span>·</span> {formatBlogDate(featured.date)} <span>·</span> {featured.readingMinutes} min read</p>
-              <Link to={`/blog/${featured.slug}`} className="fj-button">Read the story <span aria-hidden="true">→</span></Link>
-            </div>
-            <div className="fj-front-art">
-              <img src={featured.cover} alt={featured.coverAlt} />
-              <p>{featured.coverAlt}</p>
-            </div>
+      <Header category={category} />
+      <main id="fj-main" className="fj-wrap">
+        {category ? (
+          <h1 className="fj-h1">{category}</h1>
+        ) : <h1 className="fj-sr">Fancy.cash Journal: cricket news, tips, tipster track records and explainers</h1>}
+
+        {lead ? (
+          <section className="fj-top" aria-labelledby="fj-top-title">
+            <h2 id="fj-top-title" className="fj-h2">Top Stories</h2>
+            <article className="fj-hero">
+              <Link to={storyLink(lead)} className="fj-hero-art" tabIndex={-1} aria-hidden="true"><img src={lead.cover} alt={lead.coverAlt} /></Link>
+              <div className="fj-hero-copy">
+                <h3><Link to={storyLink(lead)}>{lead.title}</Link></h3>
+                <p className="fj-deck">{lead.excerpt}</p>
+                {byline(lead)}
+              </div>
+            </article>
           </section>
         ) : null}
 
-        <section className="fj-latest" aria-labelledby="fj-latest-title">
-          <header className="fj-section-head">
-            <div>
-              <p className="fj-kicker">The latest</p>
-              <h2 id="fj-latest-title">{category ? category : "Fresh from the notebook"}</h2>
-            </div>
-            <p className="fj-section-deck">{category ? `${categoryPosts.length} story${categoryPosts.length === 1 ? "" : "s"} filed under ${category}.` : "New reading, filed as we go."}</p>
-          </header>
-          <nav className="fj-topics" aria-label="Journal categories">
-            <Link className={category ? "" : "is-current"} to="/blog">All</Link>
-            {categories.map((c) => <Link key={c} className={category === c ? "is-current" : ""} to={`/blog?c=${encodeURIComponent(c)}`}>{c}</Link>)}
-          </nav>
-          {list.length ? <div className="fj-grid">{list.map((post, i) => <StoryCard key={post.slug} post={post} number={i + 1} />)}</div> : <p className="fj-empty">Nothing filed under that label yet.</p>}
+        <section aria-labelledby="fj-feed-title">
+          <h2 id="fj-feed-title" className="fj-h2">{category ? "All stories" : "Latest"}</h2>
+          {grid.length ? <div className="fj-grid">{grid.map((p) => <Tile key={p.slug} post={p} />)}</div> : <p className="fj-empty">{posts.length ? "That is everything for now. New stories land here first." : "Nothing filed under that label yet."}</p>}
         </section>
-
-        {!category ? (
-          <section className="fj-manifesto" aria-label="About Fancy.cash Journal">
-            <p className="fj-manifesto-mark" aria-hidden="true">“</p>
-            <p className="fj-manifesto-quote">A scorecard is a record, not a forecast.</p>
-            <p className="fj-manifesto-copy">Fancy.cash Journal is a slower place for cricket&apos;s numbers: why a market did what it did, what a rule really says, and the bits of the game a column of figures cannot hold. Written by the people who build Fancy.cash.</p>
-          </section>
-        ) : null}
       </main>
       <JournalFooter />
     </div>
@@ -167,22 +170,34 @@ function ReadingProgress() {
   return <div className="fj-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>;
 }
 
+function Share({ post }: { post: BlogPost }) {
+  const url = encodeURIComponent(`${location.origin}${blogStoryHref(post.slug)}`);
+  const text = encodeURIComponent(post.title);
+  return (
+    <div className="fj-share" aria-label="Share this story">
+      <span>Share</span>
+      <a href={`https://twitter.com/intent/tweet?url=${url}&text=${text}`} rel="noopener noreferrer" target="_blank">X</a>
+      <a href={`https://wa.me/?text=${text}%20${url}`} rel="noopener noreferrer" target="_blank">WhatsApp</a>
+      <a href={`https://t.me/share/url?url=${url}&text=${text}`} rel="noopener noreferrer" target="_blank">Telegram</a>
+    </div>
+  );
+}
+
 export function BlogPostPage() {
   const { slug } = useParams();
   const post = getBlogPost(slug);
   useScrollTop(slug);
   useJournalMeta(post);
-  const next = post ? getNextPosts(post.slug) : [];
+  const next = post ? getNextPosts(post.slug, 3) : [];
 
   if (!post) {
     return (
       <div className="fj">
-        <Masthead />
-        <main className="fj-main fj-missing">
-          <p className="fj-kicker">Fancy.cash Journal / 404</p>
+        <Header />
+        <main className="fj-wrap fj-missing">
           <h1>That story is not in the notebook.</h1>
           <p>It may have moved, or it may not have been filed yet.</p>
-          <Link className="fj-button" to="/blog">Back to the Journal <span aria-hidden="true">→</span></Link>
+          <Link className="fj-cta fj-cta-solid" to={blogIndexHref()}>Back to the Journal <Arrow /></Link>
         </main>
         <JournalFooter />
       </div>
@@ -192,37 +207,34 @@ export function BlogPostPage() {
   return (
     <div className="fj">
       <ReadingProgress />
-      <Masthead />
-      <main className="fj-main">
-        <article className="fj-story">
-          <nav className="fj-breadcrumb" aria-label="Breadcrumb"><Link to="/blog">Journal</Link><span aria-hidden="true">/</span><span>{post.category}</span></nav>
-          <header className="fj-story-head">
-            <p className="fj-kicker">{post.category} / {post.readingMinutes} min read</p>
-            <h1>{post.title}</h1>
-            <p className="fj-story-deck">{post.excerpt}</p>
-            <p className="fj-story-meta">By {post.author} <span>·</span> {formatBlogDate(post.date)}</p>
-          </header>
-          {post.keyPoints.length ? (
-            <aside className="fj-takeaways" aria-label="Key points">
-              <p className="fj-takeaways-label">Key points</p>
-              <ul>{post.keyPoints.map((point) => <li key={point}>{point}</li>)}</ul>
-            </aside>
-          ) : null}
-          <figure className="fj-story-cover">
-            <img src={post.cover} alt={post.coverAlt} />
-            <figcaption>{post.coverAlt}</figcaption>
-          </figure>
-          <div className="fj-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
-          <footer className="fj-story-foot">
-            <p>Filed under <Link to={`/blog?c=${encodeURIComponent(post.category)}`}>{post.category}</Link>. First published {formatBlogDate(post.date)}.</p>
-            <Link to="/blog" className="fj-text-link">← Back to the Journal</Link>
-          </footer>
-        </article>
-
+      <Header category={post.category} />
+      <main className="fj-wrap">
+        <nav className="fj-crumbs" aria-label="Breadcrumb"><Link to={blogIndexHref()}>Journal</Link><span aria-hidden="true">›</span><Link to={blogSectionHref(post.category)}>{post.category}</Link></nav>
+        <div className="fj-cols fj-cols-story">
+          <article className="fj-story">
+            <header className="fj-story-head">
+              <p className="fj-chip">{post.category}</p>
+              <h1>{post.title}</h1>
+              <p className="fj-published">By {post.author} · {formatBlogDate(post.date)} · {post.readingMinutes} min read</p>
+            </header>
+            <figure className="fj-story-cover"><img src={post.cover} alt={post.coverAlt} /></figure>
+            {post.keyPoints.length ? (
+              <aside className="fj-takeaways" aria-label="Key points">
+                <p className="fj-takeaways-title">{post.excerpt}</p>
+                <ul>{post.keyPoints.map((point) => <li key={point}>{point}</li>)}</ul>
+              </aside>
+            ) : <p className="fj-takeaways fj-takeaways-title">{post.excerpt}</p>}
+            <div className="fj-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+            <p className="fj-notice" role="note"><span aria-hidden="true">i</span>Prices quoted in a story are market data, correct at the time of publication but liable to change. Not betting advice.</p>
+            <Share post={post} />
+            <p className="fj-filed">Filed under <Link to={blogSectionHref(post.category)}>{post.category}</Link>. <Link to={blogIndexHref()}>← Back to the Journal</Link></p>
+          </article>
+          <RailBox currentSlug={post.slug} />
+        </div>
         {next.length ? (
-          <section className="fj-next" aria-labelledby="fj-next-title">
-            <header className="fj-section-head"><div><p className="fj-kicker">Keep reading</p><h2 id="fj-next-title">Next from the Journal</h2></div></header>
-            <div className="fj-grid">{next.map((p, i) => <StoryCard key={p.slug} post={p} number={i + 1} />)}</div>
+          <section className="fj-more" aria-labelledby="fj-next-title">
+            <h2 id="fj-next-title" className="fj-h2">Keep reading</h2>
+            <div className="fj-next-grid">{next.map((p) => <Tile key={p.slug} post={p} />)}</div>
           </section>
         ) : null}
       </main>

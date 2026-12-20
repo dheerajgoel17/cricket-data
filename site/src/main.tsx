@@ -18,11 +18,12 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { reportError } from "@/lib/analytics";
 import { loadBookManifest } from "@/lib/books";
+import { isBlogHost } from "@/lib/blog-host";
 
 const DesignSystem = lazy(() => import("@/pages/DesignSystem").then(({ DesignSystemPage }) => ({ default: DesignSystemPage })));
 const designHost = DESIGN_SYSTEM_HOST;
 const isDesignPage = location.hostname === designHost;
-const isJournal = /^\/blog(?:\/|$)/.test(location.pathname);
+const isJournal = isBlogHost() || /^\/blog(?:\/|$)/.test(location.pathname);
 if (isDesignPage) {
   document.documentElement.classList.replace("dark", "design-light");
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", "light");

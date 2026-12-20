@@ -14,6 +14,16 @@
       "destination": "/api/og?path=:path*"
     },
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "blog\\..*" }],
+      "destination": "/blog"
+    },
+    {
+      "source": "/:slug((?!blog$)[a-z0-9-]+)",
+      "has": [{ "type": "host", "value": "blog\\..*" }],
+      "destination": "/blog/:slug"
+    },
+    {
       "source": "/((?!api/|_vercel/|\\.well-known/).*)",
       "destination": "/"
     }

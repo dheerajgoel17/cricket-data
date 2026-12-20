@@ -1,23 +1,22 @@
 # Fancy.cash Journal (the blog)
 
-**URL: `/blog` on fancy.cash.** The Journal is Fancy.cash's editorial surface: same brand mark, dark canvas, brand green, Satoshi and Barlow Condensed as the product, with a more magazine-like layout and without the stats Shell (sidebar, tab bar, header, search or filters). A direct visit does not wait for the stats data files.
+**The Journal is its own site, the way a bookmaker's news site is separate from its sportsbook.** It is the Fancy.cash blog: tips when there are some, and also tipster news, the tipster competition, tipster track records, explainers and product updates. It has its own header (brand, sections, one button back to the stats), its own footer and no product chrome (no Shell, tab bar, search, filters or stats rail). A direct visit does not wait for the stats data files.
 
-`blog.fancy.cash` is not configured here. If it is wanted later, map that host to the same site and redirect its root to `/blog`; the canonical URL and `og:url` are built from the current path, so change those to the subdomain before treating it as the canonical address.
+**Hosts.** On the product host it lives at `/blog` and `/blog/<slug>`. On a `blog.` host (for example `blog.<your domain>`, added to the same Vercel project as a domain) it lives at the root: `/` and `/<slug>`, set by the two host-conditioned rewrites in `site/vercel.json`; `isBlogHost` in `site/src/lib/blog-host.ts` makes the app render the Journal routes and build every link for the host it is on (`blogStoryHref`, `blogSectionHref`, `productHref`). `/blog/...` on the blog host redirects to the root form. Static HTML, canonicals and the sitemap are still the `/blog/...` pages on the product host: when the subdomain goes live, decide whether its canonical is the blog host (then `seo.mjs` and `build_sitemap` need a blog base URL) or the product host (nothing to change). Setting up the domain (DNS, adding it in Vercel) is done by hand.
 
 ## Design at a glance
 
-![Fancy.cash Journal index](readme/journal.jpg)
+**Light page, dark chrome:** the page is white (`#fff`, soft green-grey surfaces, dark ink) with the brand green for fills and a deeper green (`--fj-green`) for text accents; the header and footer stay the product's dark. The dark cover posters sit on it as the contrast. This is the one place the Journal departs from the product's dark canvas, on purpose: it reads like a news site, not the app. The dark theme is one variable block in `blog.css` (`.fj`).
 
-![Fancy.cash Journal story](readme/journal-story.jpg)
+Layout follows a sports news site (slim header, section chips, top stories, image-led grid), drawn in Fancy.cash's own dark canvas, green and Satoshi. No third-party colours, assets or copy.
 
-- **Brand:** the real Fancy.cash mark (`BrandMark`) plus a Fancy.cash wordmark and a green `Journal` label. The top strap says Fancy.cash Journal; there is no separate publication name.
-- **Palette:** the product's own `--background` (#0C0C0E), `--card` (#1C1C1E), `--primary` (#27DA8E), `--muted-foreground` and border tokens. White display type, green kickers/links, a subtle green radial wash at the top; no warm paper or second palette.
-- **Type:** Satoshi is the reading face; Barlow Condensed is the display face (headlines, kickers, table headers, buttons). This is the same pairing as the product.
-- **Index (`/blog`):** green brand strap, a masthead with the Fancy.cash mark, one large cover story, a `Fresh from the notebook` grid with pill category filters, a manifesto band and a product-toned footer.
-- **Story (`/blog/<slug>`):** breadcrumb, centred display headline, standfirst and byline, optional **Key points** summary, 1200 × 630 cover, a 690 px Satoshi reading column with a green drop cap, styled blockquotes, image figures with captions, responsive data tables, ordered/unordered lists, code and links, then next-story cards.
-- **Reference structure:** the supplied match-tips article (headline → deck → short key-points summary → byline/date → scannable subheads and quick verdict) informed the story header: `keyPoints` is the four-bullet at-a-glance summary. The visual identity and all components remain Fancy.cash's.
-- **Motion:** a short rise-in for lead copy and a thin green reading-progress line. `prefers-reduced-motion` turns motion off.
-- **Responsive:** sport is read on a phone first. The cover story, cards, takeaway panel, table wrapper and manifesto collapse to one column at 700 px; only the table wrapper scrolls horizontally.
+- **Header:** slim sticky bar with a green top edge: the `BrandMark`, the Fancy.cash wordmark with a green `Journal` label, and a `Fancy.cash` button to the stats app. Under it a row of pill chips for the sections (`Latest` plus one per category, `?c=`; sections are the categories used in the stories' frontmatter).
+- **Home:** `Top Stories` (the featured story: large cover left, headline, standfirst and meta right), then a `Latest` two-column grid of flat, image-led tiles (16:9 cover, bold headline, `Category • 3d ago` meta). One column on a phone. A section page is a title and the same grid. Times are by day (`Today`, `3d ago`, then the date).
+- **Story:** breadcrumb, category chip, bold headline, byline and reading time, the cover, a **Key points** card (standfirst in bold, green-dot bullets), the Satoshi reading column (`h2` sections divided by hairlines), teal price chips, a market-data notice, share links and a rail of numbered headlines and a Fancy.cash promo; `Keep reading` tiles below.
+- **Price chips:** write a decimal price as `[[1.85]]` in Markdown. Decimal only; a chip is market data, never a recommendation (rule 1).
+- **Type:** Satoshi, 700 for headlines.
+- **Motion:** a thin reading-progress line and a slow image zoom on hover; `prefers-reduced-motion` turns them off.
+- **Responsive:** rail and top stories stack under 1100 px; the header, tiles and feed collapse again under 720 px.
 
 The blog styling lives in [`site/src/pages/blog.css`](../site/src/pages/blog.css) and is scoped under `.fj` (plus `html.fj-on` only while a blog route is mounted). `useJournalMeta` adds that class, switches `theme-color` to the product canvas and restores it when leaving. The design-system changelog has entries for this surface.
 
@@ -56,6 +55,7 @@ The parser in [`site/packages/engine/blog.js`](../site/packages/engine/blog.js) 
 - blockquotes and horizontal rules
 - fenced code blocks
 - pipe tables (they get a tabindex wrapper for horizontal scrolling): use a separator row such as `| --- | ---: |`
+- price chips: `[[1.85]]`
 - image figures: `![Alt text](/blog/covers/scorebook.svg "Caption")` on their own line
 - bare URLs are not linkified; write `[label](url)`. Unknown HTML is escaped as text.
 
@@ -82,7 +82,7 @@ The story appears at `/blog/<slug>` automatically; no index edit is needed. To p
 | Post loader, metadata helpers | `site/src/lib/blog.ts` |
 | Index and story UI | `site/src/pages/Blog.tsx` |
 | Scoped editorial design | `site/src/pages/blog.css` |
-| Routes (`/blog`, `/blog/:slug`) | `site/src/App.tsx` (outside `Shell`) |
+| Routes (`/blog`, `/blog/:slug`; `/`, `/:slug` on a `blog.` host) | `site/src/App.tsx` (outside `Shell`), `site/src/lib/blog-host.ts`, `site/vercel.json` |
 | Direct-visit data bypass | `site/src/lib/data.tsx`, `site/src/main.tsx` |
 | Static HTML, Article JSON-LD | `site/scripts/seo.mjs` |
 | Sitemap URLs | `src/cricket_site/build.py` → `build_sitemap` |
