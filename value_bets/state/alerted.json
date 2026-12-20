@@ -118,5 +118,15 @@
   "edge": 0.0614,
   "start_utc": "2026-12-21T08:15:00Z",
   "alerted_at": "2026-12-20T00:34:57.573102+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-20|batter_milestone||Sharmin Akhter Supta 50+ yes|49.5|over": {
+  "edge": 0.0651,
+  "start_utc": "2026-12-20T22:00:00Z",
+  "alerted_at": "2026-12-20T01:25:49.868374+00:00"
+ },
+ "female|Bangladesh|New Zealand Women|2026-12-20|batter_milestone||Sharmin Akhter 50+ yes|49.5|over": {
+  "edge": 0.0639,
+  "start_utc": "2026-12-20T22:00:00Z",
+  "alerted_at": "2026-12-20T01:25:49.868374+00:00"
  }
 }
