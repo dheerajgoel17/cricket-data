@@ -1,24 +1,4 @@
 {
-  "held": [
-    {
-      "entry": true,
-      "first_held_at": "2026-12-20T12:15:23.389115+00:00",
-      "id": "x:2134622585237193012",
-      "kwargs": {
-        "parent_id": "",
-        "posted_at": "2026-12-20T12:10:58Z",
-        "source": "twitter",
-        "url": "https://x.com/TradeCric/status/2134622585237193012"
-      },
-      "last_try_at": "2026-12-20T12:15:23.389115+00:00",
-      "public": false,
-      "sealed": "cReJTNOGAwzLTc7x+88aQe90kw3Wpzg0ik4kMjSk+AGMRP/H60j0pmPmd+llxu1BzUAqdOwas7djakYcFy1NhiFnpO16gZSNh3ACwZA48l9X2L9qZlgXa3mBY33BHDeXyNL/a1Le9fa7rZfKOpQ4Yk4Vwq3XX9FILmMvSBJEGKg59iovbG/ktbmDN1c77bb+AlRi3XJxTrXXFuxVKLWLYfw=",
-      "thread": "",
-      "tipster_key": "tc_edge",
-      "tries": 1,
-      "why": "the models disagree"
-    }
-  ],
   "held_dropped": [
     {
       "entry": false,
@@ -244,7 +224,7 @@
   "tg": {
     "-1002046338074": 4331,
     "-1003486087344": 1233,
-    "-1004459104170": 706,
+    "-1004459104170": 707,
     "Rockingbets0105": 2836,
     "ValueBets_28": 4182,
     "match_adda_plays": 243
