@@ -24,6 +24,7 @@ function inline(src) {
     if (!href) return text;
     return keep(`<a href="${_esc(href)}"${title ? ` title="${title}"` : ""}>${text}</a>`);
   });
+  s = s.replace(/\[\[([0-9]+(?:\.[0-9]+)?)\]\]/g, (_, price) => keep(`<span class="fj-price">${price}</span>`));
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
   s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => stash[Number(i)]);

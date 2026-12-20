@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
 import { BlogIndexPage, BlogPostPage } from "./Blog";
@@ -19,9 +19,10 @@ describe("Fancy.cash Journal pages", () => {
 
   it("renders the editable publication home without the stats chrome", () => {
     at("/blog");
-    expect(screen.getByRole("heading", { level: 1, name: /Cricket is a long conversation/ })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /Fresh from the notebook/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Open Fancy.cash/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("heading", { level: 1, name: /Fancy.cash Journal/ })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /Cricket is a long conversation/ })[0]).toHaveAttribute("href", "/blog/the-notebook");
+    expect(screen.getByRole("navigation", { name: "Journal sections" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Fancy\.cash$/ })).toHaveAttribute("href", "/");
     expect(screen.queryByText("Player props")).not.toBeInTheDocument();
     expect(document.title).toMatch(/^Fancy\.cash Journal:/);
     expect(document.documentElement).toHaveClass("fj-on");
@@ -29,9 +30,10 @@ describe("Fancy.cash Journal pages", () => {
 
   it("filters the index by category and renders an article table and figure", () => {
     at("/blog?c=Explainer");
-    expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Explainer" })).toBeInTheDocument();
     expect(screen.getAllByText("The 80% rule, without the small print").length).toBeGreaterThan(0);
-    expect(screen.queryByText("What a scorecard still cannot tell you")).not.toBeInTheDocument();
+    const feed = screen.getByRole("heading", { name: "All stories" }).closest("section")!;
+    expect(within(feed).queryByText("What a scorecard still cannot tell you")).not.toBeInTheDocument();
 
     at("/blog/the-80-percent-rule");
     expect(screen.getByRole("heading", { level: 1, name: "The 80% rule, without the small print" })).toBeInTheDocument();

@@ -9,7 +9,7 @@ author: "The Fancy Desk"
 cover: "/blog/covers/price.svg"
 coverAlt: "A dark poster with a large green 1.85 and a 54.1% panel"
 ---
-Decimal odds look like a probability, and for a first approximation they almost are. Divide one by the price and you get the break-even chance: a price of 2.00 needs 50%, and 1.85 needs 54.1%.
+Decimal odds look like a probability, and for a first approximation they almost are. Divide one by the price and you get the break-even chance: a price of [[2.00]] needs 50%, and [[1.85]] needs 54.1%.
 
 But a bookmaker's price is not a clean forecast. It contains a margin, and it contains the book's read of which way money is likely to move.
 

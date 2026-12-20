@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
+import { isBlogHost } from "@/lib/blog-host";
 import { Shell } from "@/components/layout/Shell";
 import { syncAds } from "@/lib/ads";
 import { AppSkeleton, PageSkeleton } from "@/components/app/skeletons";
@@ -81,7 +82,27 @@ function HistoryGate() {
   return <Outlet />;
 }
 
+function BlogRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={`/${slug}`} replace />;
+}
+
 export function App() {
+  if (isBlogHost()) {
+    return (
+      <>
+        <Analytics />
+        <ErrorBoundary><Suspense fallback={<AppSkeleton />}>
+          <Routes>
+            <Route index element={<BlogIndexPage />} />
+            <Route path="blog" element={<Navigate to="/" replace />} />
+            <Route path="blog/:slug" element={<BlogRedirect />} />
+            <Route path=":slug" element={<BlogPostPage />} />
+          </Routes>
+        </Suspense></ErrorBoundary>
+      </>
+    );
+  }
   return (
     <>
       <LegacyHash />

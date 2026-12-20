@@ -71,3 +71,12 @@ export const formatBlogDate = (date: string) => {
 
 /** The story's share title (the Journal masthead is the brand; the page title still names Fancy.cash for search). */
 export const blogDocumentTitle = (post?: BlogPost) => post ? `${post.title} | Fancy.cash` : "Fancy.cash Journal: cricket notes, markets and the stories around them";
+
+/** "Today", "3d ago", else the date: stories are filed by day, so nothing finer is claimed. */
+export const blogAgo = (date: string, now = Date.now()) => {
+  const t = new Date(`${date}T00:00:00Z`).getTime();
+  if (Number.isNaN(t)) return date;
+  const days = Math.floor((now - t) / 86_400_000);
+  if (days <= 0) return "Today";
+  return days < 7 ? `${days}d ago` : formatBlogDate(date);
+};

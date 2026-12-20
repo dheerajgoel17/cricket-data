@@ -53,6 +53,11 @@ raw <tag>
   assert.match(html, /<pre><code class="language-txt">raw &lt;tag&gt;<\/code><\/pre>/);
 });
 
+test("a price in double brackets becomes a price chip, not inside code", () => {
+  assert.match(markdownToHtml("At [[1.85]] it needs 54%."), /<span class="fj-price">1\.85<\/span>/);
+  assert.doesNotMatch(markdownToHtml("`[[1.85]]`"), /fj-price/);
+});
+
 test("unknown HTML is escaped and bare image markdown becomes a figure; reading time is at least one", () => {
   assert.equal(markdownToHtml("<script>x</script>"), "<p>&lt;script&gt;x&lt;/script&gt;</p>");
   assert.match(markdownToHtml("![Alt](/x.png)"), /<figure class="fj-figure"><img src="\/x.png"/);
