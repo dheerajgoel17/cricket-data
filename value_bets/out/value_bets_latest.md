@@ -1,24 +1,24 @@
-# Cricket value bets - 2026-12-20 17:00 IST
+# Cricket value bets - 2026-12-20 18:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 22 prices
-- **smarkets**: ok, 459 prices
-- **feedl**: ok, 795 prices, 16 events
-- **feedk**: ok, 180 prices, 6 events
+- **feedk**: error - HTTPError: HTTP Error 410: Gone
+- **smarkets**: ok, 482 prices
+- **feedl**: ok, 815 prices, 17 events
 - **feedg**: ok, 32 prices, 4 events
 - **feedf**: ok, 330 prices, 6 events
-- **feede**: ok, 696 prices, 15 events
-- **feedh**: ok, 1579 prices, 41 events
-- **feedj**: ok, 884 prices, 13 events
-- **feedi**: ok, 2151 prices, 24 events
+- **feede**: ok, 752 prices, 16 events
+- **feedh**: ok, 1714 prices, 45 events
+- **feedj**: ok, 806 prices, 12 events
+- **feedi**: ok, 2277 prices, 29 events
 
-Matches starting in next 168h: **22**, markets priced: **437**, value bets: **4** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **24**, markets priced: **466**, value bets: **4** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-20 23:30 IST | West Indies W vs Pakistan W | 1st innings - Grimmond, Realeanna total | Realeanna Grimmond under 21.5 | 1.90 @ feedf_p | 1.78 | 0.6374 | 6.8% | 1.87% | medium |
+| 12-20 23:30 IST | West Indies W vs Pakistan W | 1st innings - Grimmond, Realeanna total | Realeanna Grimmond under 21.5 | 1.90 @ feedf_p | 1.78 | 0.6374 | 6.7% | 1.87% | medium |
 | 12-21 03:30 IST | New Zealand W vs Bangladesh W | 1st innings - Sultana Joty, Nigar to score 50 | Nigar Sultana Joty 50+ yes | 4.85 @ feedf_p | 4.30 | 0.2216 | 12.7% | 0.83% | medium |
 | 12-21 08:45 IST | Nepal vs Kuwait | Meet Bhavsar To Score 50 | Meet Bhavsar 50+ yes | 4.50 @ feede_lb | 4.09 | 0.2508 | 10.1% | 0.72% | medium |
 | 12-22 17:30 IST | South Africa (Women) vs India (Women) | To score 50 - Harmanpreet Kaur | Harmanpreet Kaur 50+ no | 1.50 @ feedi_d | 1.42 | 0.7831 | 5.8% | 2.00% | medium |
@@ -30,11 +30,10 @@ Matches starting in next 168h: **22**, markets priced: **437**, value bets: **4*
 - **South Africa (Women) vs India (Women) / To score 50 - Harmanpreet Kaur / Harmanpreet Kaur 50+ no** - why: Model 78% vs market 64% for 50+ runs; form 44.9 runs/inn recency-weighted ODI (n_eff 23.5; last 5: 98, 110, 126, 25, 54), bats in 85% of games played; venue unknown/unmatched (venue terms neutral); vs South Africa Women: 2 inns avg 42.0. Notes: 3 market source(s) for fair price; model 0.783 vs market 0.641; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-21 13:45 IST Melbourne Stars vs Brisbane Heat / PI Walter (Melbourne Stars) to Score a Fifty in the Match / PI Walter 50+ yes @ 6.90 (feedl): edge 34.5%, model 0.1563, market 0.2265
-- 12-21 13:45 IST Melbourne Stars vs Brisbane Heat / To score at least 50 Runs / Paul Walter 50+ yes @ 7.50 (feedk_leoal): edge 37.1%, model 0.1563, market 0.2044
-- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 33.8%, model 0.1088, market 0.1285
-- 12-20 23:00 IST West Indies (Women) vs Pakistan (Women) / G2520 / Fatima Sana @ 13.50 (feedi_d): edge 44.0%, model 0.1007, market 0.1099
+- 12-21 13:45 IST Melbourne Stars vs Brisbane Heat / PI Walter (Melbourne Stars) to Score a Fifty in the Match / PI Walter 50+ yes @ 6.90 (feedl): edge 35.0%, model 0.1563, market 0.2278
+- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 33.7%, model 0.1085, market 0.1285
+- 12-20 23:00 IST West Indies (Women) vs Pakistan (Women) / G2520 / Fatima Sana @ 13.50 (feedi_d): edge 43.5%, model 0.0996, market 0.1099
 
-Unmatched team names (add to mappings/teams.csv): Amucc (male), Dm Jamali Region (male), Melbourne Pirates (male), Melbourne Wolves (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female)
+Unmatched team names (add to mappings/teams.csv): Amucc (male), Dm Jamali Region (male), Melbourne Pirates (male), Melbourne Wolves (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Victorian Royals (male)
 
-Runtime 205.3s. Snapshot: `odds_20261220T113047Z.jsonl.gz`
+Runtime 175.8s. Snapshot: `odds_20261220T123058Z.jsonl.gz`
