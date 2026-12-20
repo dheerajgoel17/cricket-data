@@ -6,8 +6,8 @@
   "match_type": "MDM",
   "player_of_match": "",
   "players": [],
-  "result": "",
-  "result_margin": "",
+  "result": "win",
+  "result_margin": "5 wickets",
   "source": "crex",
   "status": "provisional",
   "team_a": "Boland",
@@ -16,5 +16,5 @@
   "toss_decision": "bat",
   "toss_winner": "Lions",
   "venue": "Boland Park, Paarl",
-  "winner": ""
+  "winner": "Lions"
 }
