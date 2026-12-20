@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-20 — Blog light reading canvas
+
+- **Path:** `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`
+- **Change:** the blog uses the shared light semantic roles, with a soft page background, white cards and a deep green accent. Blog HTML and browser chrome declare the light theme on direct visits; the product retains its dark theme.
+- **Callers:** `/blog`, blog articles and tipster reports on the product and blog hosts. Check contrast and cover balance at phone and desktop widths.
+
 ### 2026-12-20 — Cricket blog lead and report feed compatibility
 
 - **Path:** `site/src/pages/Blog.tsx`, `site/src/components/app/blog-editorial.tsx`, `site/src/lib/tip-report-feed.ts`, `site/src/index.css`, `site/content/blog/`, `site/public/blog/covers/`

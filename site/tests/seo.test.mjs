@@ -5,6 +5,7 @@ import { headTags, journalPosts, pages, render } from "../scripts/seo.mjs";
 import { ROUTES, UNLISTED, fullTitle, pageMeta, clipDesc, shareMetas, THEME, CARD_W, CARD_H } from "../src/lib/seo.js";
 
 const TPL = "<html><head><!--seo-head--></head><body><div id=\"root\"><!--seo-body--></div></body></html>";
+const BLOG_TPL = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const fx = [{ id: "2026-10-29-afghanistan-v-zimbabwe", a: "Afghanistan", b: "Zimbabwe", start: "2026-10-29T14:30Z", venue: "Sharjah Cricket Stadium, Sharjah", status: "Upcoming" }];
 const index = { players: { nm: ["A Name", "Harry Brook"] }, teams: [{ n: "India", g: 0 }, { n: "India", g: 1 }], events: ["Global T20 Canada 2026"], venues: ["Sharjah Cricket Stadium, Sharjah"] };
 const SITE = "https://fancy.cash";
@@ -63,14 +64,18 @@ test("every page gets its own title, description, canonical link and structured 
 
 test("Fancy.cash Blog is pre-rendered: an index of stories and article pages with Article metadata and real tables", () => {
   const by = Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: [] }));
-  const indexHtml = render(TPL, by.blog);
+  const indexHtml = render(BLOG_TPL, by.blog);
   assert.match(indexHtml, /<title>Fancy\.cash Blog: cricket stories and analysis<\/title>/);
+  assert.match(indexHtml, /<html lang="en" class="blog-light">/);
+  assert.match(indexHtml, /<meta name="color-scheme" content="light"/);
   assert.match(indexHtml, /<link rel="canonical" href="https:\/\/fancy\.cash\/blog"/);
   assert.match(indexHtml, /href="\/blog\/reading-a-cricket-chase"/);
   assert.match(indexHtml, /href="\/blog\/tipster-report-week"/);
-  const story = render(TPL, by["blog/reading-a-cricket-chase"]);
+  const story = render(BLOG_TPL, by["blog/reading-a-cricket-chase"]);
+  assert.match(story, /<html lang="en" class="blog-light">/);
   assert.match(story, /<meta property="og:image" content="https:\/\/fancy\.cash\/blog\/covers\/chase\.webp"/);
-  const report = render(TPL, by["blog/tipster-report-month"]);
+  const report = render(BLOG_TPL, by["blog/tipster-report-month"]);
+  assert.match(report, /<html lang="en" class="blog-light">/);
   assert.match(report, /<title>Monthly tipster record \| Fancy\.cash<\/title>/);
   assert.match(report, /<meta property="og:image" content="https:\/\/fancy\.cash\/blog\/covers\/tipster-month\.webp"/);
   assert.match(report, /<meta property="og:type" content="article"/);

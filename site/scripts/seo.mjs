@@ -50,7 +50,10 @@ export function bodyHtml(h1, text) {
 
 export function render(template, page) {
   if (!template.includes("<!--seo-head-->") || !template.includes("<!--seo-body-->")) throw new Error("index.html lost its seo markers");
-  return template.replace("<!--seo-head-->", headTags(page)).replace("<!--seo-body-->", () => page.body || bodyHtml(page.h1 || page.title, page.description));
+  const themed = page.blogLight ? template.replace('<html lang="en" class="dark">', '<html lang="en" class="blog-light">')
+    .replace('<meta name="color-scheme" content="dark" />', '<meta name="color-scheme" content="light" />')
+    .replace('<meta name="theme-color" content="#000000" />', '<meta name="theme-color" content="#f7faf8" />') : template;
+  return themed.replace("<!--seo-head-->", headTags(page)).replace("<!--seo-body-->", () => page.body || bodyHtml(page.h1 || page.title, page.description));
 }
 
 /** A first paint older than this is dropped in the browser (the app's own loading cards show instead), so a page built hours ago never shows old matches as live. */
@@ -98,6 +101,7 @@ export function pages({ site, index, fixtures, sitemap }) {
   const posts = journalPosts();
   const blogIndex = out.find(([path]) => path === "blog");
   if (blogIndex) {
+    blogIndex[1].blogLight = true;
     blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Blog</p><h1>Cricket stories &amp; analysis</h1><p>Match context, player form and ground guides, alongside tipster records counted from the data.</p>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}<article><h2><a href="/blog/tipster-report-week">Weekly tipster record</a></h2></article><article><h2><a href="/blog/tipster-report-month">Monthly tipster record</a></h2></article></main>`;
   }
   for (const p of posts) {
@@ -105,7 +109,7 @@ export function pages({ site, index, fixtures, sitemap }) {
     const title = `${p.title} | ${BRAND}`;
     const description = p.excerpt || pageMeta(path, title).description;
     out.push([`blog/${p.slug}`, {
-      title, description, url: abs(path), ogUrl: abs(path), image: site ? `${site}${p.cover || "/og.png"}` : "",
+      title, description, url: abs(path), ogUrl: abs(path), image: site ? `${site}${p.cover || "/og.png"}` : "", blogLight: true,
       type: "article", h1: p.title,
       body: `<main><p><a href="/blog">Fancy.cash Blog</a> / ${esc(p.category)}</p><article><h1>${esc(p.title)}</h1><p>${esc(p.excerpt)}</p>${Array.isArray(p.keyPoints) && p.keyPoints.length ? `<aside aria-label="Key points"><p>Key points</p><ul>${p.keyPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></aside>` : ""}${p.html}</article></main>`,
       jsonld: [
@@ -120,7 +124,7 @@ export function pages({ site, index, fixtures, sitemap }) {
   // the two tipster reports that are always live: the page is filled in by the browser from settled tips, the head and share image are fixed here for crawlers
   for (const [kind, h1, text] of [["week", "Weekly tipster record", "How every tracked tipster did this week: record, form, picks and streaks, counted from settled tips."], ["month", "Monthly tipster record", "The month in tipster results: leaderboard, week-by-week form, markets and prices, counted from settled tips."]]) {
     const path = `/blog/tipster-report-${kind}`;
-    out.push([`blog/tipster-report-${kind}`, { title: `${h1} | ${BRAND}`, description: text, url: abs(path), ogUrl: abs(path), image: site ? `${site}/blog/covers/tipster-${kind}.webp` : "", type: "article", h1,
+    out.push([`blog/tipster-report-${kind}`, { title: `${h1} | ${BRAND}`, description: text, url: abs(path), ogUrl: abs(path), image: site ? `${site}/blog/covers/tipster-${kind}.webp` : "", type: "article", h1, blogLight: true,
       body: `<main><p><a href="/blog">Fancy.cash Blog</a> / Tipster reports</p><article><h1>${esc(h1)}</h1><p>${esc(text)}</p></article></main>`,
       jsonld: site ? [crumbs(site, [[BRAND, "/"], ["Fancy.cash Blog", "/blog"], [h1, path]])] : [] }]);
   }

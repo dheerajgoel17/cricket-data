@@ -302,8 +302,8 @@ html, body, #root {
   color: var(--foreground);
 }
 
-/* Documentation surfaces on the standalone design host. Product tokens stay dark. */
-:root.design-light {
+/* Light surfaces share semantic roles; the product keeps its dark tokens. */
+:root.design-light, :root.blog-light {
   color-scheme: light;
   --background: #ffffff;
   --foreground: #172522;
@@ -343,7 +343,12 @@ html, body, #root {
   --sidebar-ring: #08734e;
 }
 
-/* The blog shares the product's dark palette and uses an editorial layout. */
+:root.blog-light {
+  --background: #f7faf8;
+  --card: #ffffff;
+}
+
+/* The blog uses the shared light roles and an editorial layout. */
 .journal {
   background: var(--background);
   color: var(--foreground);
