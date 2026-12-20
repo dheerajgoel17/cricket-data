@@ -73,5 +73,10 @@
   "edge": 0.0551,
   "start_utc": "2026-12-22T12:00:00Z",
   "alerted_at": "2026-12-20T06:34:26.524832+00:00"
+ },
+ "female|India Women|South Africa Women|2026-12-22|batter_milestone||Pratika Rawal 50+ no|49.5|under": {
+  "edge": 0.0578,
+  "start_utc": "2026-12-22T12:00:00Z",
+  "alerted_at": "2026-12-20T13:50:54.707218+00:00"
  }
 }
