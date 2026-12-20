@@ -70,7 +70,7 @@ export const formatBlogDate = (date: string) => {
 };
 
 /** The story's share title keeps the Fancy.cash name for search. */
-export const blogDocumentTitle = (post?: BlogPost) => post ? `${post.title} | Fancy.cash` : "Fancy.cash Blog: cricket tips and tipster reports";
+export const blogDocumentTitle = (post?: BlogPost) => post ? `${post.title} | Fancy.cash` : "Fancy.cash Blog: cricket stories and analysis";
 
 /** "Today", "3d ago", else the date: stories are filed by day, so nothing finer is claimed. */
 export const blogAgo = (date: string, now = Date.now()) => {

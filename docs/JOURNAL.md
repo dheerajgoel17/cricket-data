@@ -6,10 +6,10 @@
 
 ## Design at a glance
 
-The blog uses the Fancy.cash dark palette, fonts and green accent. Its scoped `.journal` CSS rules live in `site/src/index.css`; report tables still use the shared table and skeleton styles. A slim header and a left section rail frame the listing and articles on desktop. The rail disappears on phones. The blog has no stats Shell or tab bar. `BlogLayout`, `BlogArticleFrame`, `BlogCover` and `BlogSectionHeading` live in `site/src/components/app/blog-editorial.tsx` and use shared shadcn Card and Button primitives.
+The blog uses the Fancy.cash dark palette, fonts and green accent. Its scoped `.journal` CSS rules live in `site/src/index.css`; report tables still use the shared table and skeleton styles. A slim header and section navigation frame the listing and articles. There is no sidebar, stats Shell or tab bar. `BlogLayout`, `BlogArticleFrame`, `BlogCover` and `BlogSectionHeading` live in `site/src/components/app/blog-editorial.tsx` and use shared shadcn Card and Button primitives.
 
-- **Home:** a compact page title and section navigation, then a large weekly cover story beside compact monthly and previous-week headlines. Published Markdown stories appear in a separate latest-stories grid; weekly and monthly archive lists sit below.
-- **Report article:** category, headline, standfirst, byline and cover lead into a narrow reading column. Related reports follow the article. The body has key points, paragraphs, simple tables (leaderboard, day by day or week by week, markets, price bands, picks) and a written note on each tipster's form. No charts or scroll animations. A skeleton shaped like the article shows while the figures are counted.
+- **Home:** a cricket-wide title and section navigation, then a lead cricket story beside compact latest headlines. Weekly and monthly tipster reports follow as a smaller section. The report archive appears when the Tipster reports category is selected.
+- **Report article:** category, headline, standfirst and byline sit beside the branded cover on desktop, then the body uses a centered wide canvas so the tables have room. On phones the cover follows the heading. Related cricket stories follow the article. The body has key points, paragraphs, simple tables (leaderboard, day by day or week by week, markets, price bands, picks) and a written note on each tipster's form. No charts or scroll animations. A skeleton shaped like the article shows while the figures are counted.
 - **Separate articles:** every week and every month is its own page; there is no week or month switcher.
 - **Price chips:** write a decimal price as `[[1.85]]` in Markdown. Decimal only; a chip is market data, never a recommendation (rule 1).
 
@@ -56,7 +56,7 @@ Video embeds are not part of this pass. The article schema leaves room for a fut
 
 ### Images
 
-Put image files under `site/public/blog/…` and reference them with a root path such as `/blog/covers/notebook.svg`. The seed covers are 1200 × 630 SVGs (also usable as `og:image`); an inline image may use any sensible aspect ratio. Use descriptive alt text. There is no upload UI: the repository is the CMS.
+Put image files under `site/public/blog/…` and reference them with a root path such as `/blog/covers/chase.webp`. Covers use the same dark green, cricket ball and bold type treatment as the tipster report images; only the related headline changes. An inline image may use any sensible aspect ratio. Use descriptive alt text. There is no upload UI: the repository is the CMS.
 
 ### Publishing
 
@@ -69,7 +69,7 @@ The story appears at `/blog/<slug>` automatically; no index edit is needed. To p
 
 ## Tipster reports (weekly and monthly)
 
-`/blog/tipster-report-week` and `/blog/tipster-report-month` are always the running week (Monday to Sunday) and calendar month, India time, rebuilt in the browser every minute from settled tips (`GET /api/tips?record=1&from=&to=`: settled and open tips of the window, no post text). Past windows keep a permanent page: `tipster-report-week-2026-12-14` (the Monday), `tipster-report-month-2026-11`. All figures are counted in `site/packages/engine/tip-report.js` (hand-computed tests in `site/tests/tip-report.test.mjs`); the sentences only report them. A pick belongs to the window it was posted in. Form tags: streak (3+ wins in a row to close), cold (3+ losses), off a cold start (opened 0-3 or worse, finished in profit), faded, back in form, too few picks (under 3 decided). Covers are `site/public/blog/covers/tipster-{week,month}.webp`. A story's share image is its own `cover` (fallback `notebook.svg`); crawlers read it from the pre-rendered head (`seo.mjs`). Social networks do not render SVG, so give a story a PNG, JPG or WebP cover if it should preview.
+`/blog/tipster-report-week` and `/blog/tipster-report-month` are always the running week (Monday to Sunday) and calendar month, India time, rebuilt in the browser every minute from settled tips (`GET /api/tips?record=1&from=&to=`: settled and open tips of the window, no post text). A local preview pointed at an older production API reads bounded date slices from the regular tips feed; it fails rather than publish partial totals if a slice reaches the feed cap. Past windows keep a permanent page: `tipster-report-week-2026-12-14` (the Monday), `tipster-report-month-2026-11`. All figures are counted in `site/packages/engine/tip-report.js` (hand-computed tests in `site/tests/tip-report.test.mjs`); the sentences only report them. A pick belongs to the window it was posted in. Form tags: streak (3+ wins in a row to close), cold (3+ losses), off a cold start (opened 0-3 or worse, finished in profit), faded, back in form, too few picks (under 3 decided). Covers are `site/public/blog/covers/tipster-{week,month}.webp`. A story's share image is its own `cover`; crawlers read it from the pre-rendered head (`seo.mjs`).
 
 ## Implementation map
 

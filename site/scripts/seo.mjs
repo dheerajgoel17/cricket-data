@@ -98,7 +98,7 @@ export function pages({ site, index, fixtures, sitemap }) {
   const posts = journalPosts();
   const blogIndex = out.find(([path]) => path === "blog");
   if (blogIndex) {
-    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Blog</p><h1>Cricket tips &amp; tipster reports</h1><p>Stories behind the scores, with tipster records and clear explanations of the numbers.</p><article><h2><a href="/blog/tipster-report-week">Weekly tipster record</a></h2></article><article><h2><a href="/blog/tipster-report-month">Monthly tipster record</a></h2></article>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}</main>`;
+    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Blog</p><h1>Cricket stories &amp; analysis</h1><p>Match context, player form and ground guides, alongside tipster records counted from the data.</p>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}<article><h2><a href="/blog/tipster-report-week">Weekly tipster record</a></h2></article><article><h2><a href="/blog/tipster-report-month">Monthly tipster record</a></h2></article></main>`;
   }
   for (const p of posts) {
     const path = `/blog/${p.slug}`;

@@ -17,13 +17,31 @@ export type Report = {
   weekly?: { key: string; name: string; weeks: { picks: number; units: number }[] }[]; weekLabels?: string[];
 };
 
-type RecordFeed = { record?: TipRow[]; open?: TipRow[]; first?: string; error?: string };
-async function read(from: string, to: string): Promise<RecordFeed> {
-  const r = await fetch(`/api/tips?record=1&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`, { credentials: "same-origin", headers: { accept: "application/json" } });
+type RecordFeed = { record?: TipRow[]; open?: TipRow[]; tips?: TipRow[]; first?: string; error?: string };
+async function fetchFeed(url: string): Promise<RecordFeed> {
+  const r = await fetch(url, { credentials: "same-origin", headers: { accept: "application/json" } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const body = (await readJson(r)) as RecordFeed;
   if (body.error) throw new Error(body.error);
   return body;
+}
+
+async function read(from: string, to: string): Promise<RecordFeed> {
+  const params = (start: string, end: string) => `from=${encodeURIComponent(start)}&to=${encodeURIComponent(end)}`;
+  const body = await fetchFeed(`/api/tips?record=1&${params(from, to)}`);
+  if (Array.isArray(body.record)) return body;
+  // A local preview can still be proxying an older API. Read short slices so its 300-row feed cap cannot silently truncate a report.
+  const rows: TipRow[] = [];
+  for (let at = Date.parse(from); at < Date.parse(to); at += 7 * 86_400_000) {
+    const end = Math.min(at + 7 * 86_400_000, Date.parse(to));
+    const part = await fetchFeed(`/api/tips?${params(new Date(at).toISOString(), new Date(end).toISOString())}&limit=300`);
+    if (!Array.isArray(part.tips) || part.tips.length >= 300) throw new Error("Report feed unavailable");
+    rows.push(...part.tips);
+  }
+  return {
+    record: rows.filter((tip) => ["won", "lost", "push"].includes(tip.status) && tip.pnl_u != null && Number.isFinite(Number(tip.pnl_u))),
+    open: rows.filter((tip) => tip.status === "open"), first: body.first,
+  };
 }
 
 /** One report, counted in the engine from the window's settled tips and the window before it. */

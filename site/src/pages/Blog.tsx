@@ -16,40 +16,31 @@ const KIND_NAME = { week: "Weekly", month: "Monthly" } as const;
 const storyHref = blogStoryHref;
 
 
-/** The live weekly report is the lead story; the monthly report stays alongside it. */
-function ReportCard({ kind, lead = false }: { kind: "week" | "month"; lead?: boolean }) {
+function ReportCard({ kind }: { kind: "week" | "month" }) {
   const key = currentKey(kind);
   const w = reportWindow(kind, key);
   const data = useReport(kind, key, true);
   const r = data.data?.report;
-  if (lead) return <Card className="journal-lead gap-0 overflow-hidden rounded-md py-0 shadow-none">
-    <Link to={storyHref(REPORT_LIVE[kind])} className="journal-lead-link">
-      <BlogCover src={COVER[kind]} alt="" />
-      <h2 className="sr-only">{KIND_NAME[kind]} tipster record</h2>
-    </Link>
-    <div className="journal-lead-caption"><p className="journal-kicker">Tipster reports <span aria-hidden="true">/</span> {w?.label || KIND_NAME[kind]}</p><p className="journal-byline">The Fancy Desk · Updated as results settle</p>
-      {r ? <p className="journal-deck">{r.standfirst}</p> : data.isError ? <p className="journal-deck">Open the report for this {kind}'s record.</p> : <Skeleton className="mt-snug h-4 w-3/4" />}
-    </div>
-  </Card>;
   return (
-    <div className="journal-secondary">
+    <Card className="journal-report-card gap-0 overflow-hidden rounded-md py-0 shadow-none">
+      <Link to={storyHref(REPORT_LIVE[kind])} className="journal-report-art" aria-label={`${KIND_NAME[kind]} tipster record cover`}><BlogCover src={COVER[kind]} alt="" /></Link>
       <div className="journal-story-copy">
         <p className="journal-kicker">Tipster reports <span aria-hidden="true">/</span> {w?.label || KIND_NAME[kind]}</p>
         <h2 className="journal-secondary-title"><Link to={storyHref(REPORT_LIVE[kind])}>{KIND_NAME[kind]} tipster record</Link></h2>
+        {r ? <p className="journal-deck">{r.standfirst}</p> : data.isError ? <p className="journal-deck">Open the report for this {kind}'s record.</p> : <Skeleton className="h-4 w-3/4" />}
         <p className="journal-byline">The Fancy Desk <span aria-hidden="true">·</span> Updated as results settle</p>
       </div>
-      <Link to={storyHref(REPORT_LIVE[kind])} className="journal-secondary-art" aria-label={`${KIND_NAME[kind]} tipster record cover`}><BlogCover src={COVER[kind]} alt="" /></Link>
-    </div>
+    </Card>
   );
 }
 
-function StoryCard({ post }: { post: BlogPost }) {
+function StoryLead({ post }: { post: BlogPost }) {
   return (
-    <Card className="journal-story-card gap-0 overflow-hidden rounded-md py-0 shadow-none">
-      <Link to={storyHref(post.slug)} className="block overflow-hidden"><BlogCover src={post.cover} alt="" /></Link>
-      <div className="journal-story-copy">
+    <Card className="journal-lead gap-0 overflow-hidden rounded-md py-0 shadow-none">
+      <Link to={storyHref(post.slug)} className="journal-lead-link" aria-label={post.title}><BlogCover src={post.cover} alt="" /></Link>
+      <div className="journal-lead-caption">
         <p className="journal-kicker">{post.category} <span aria-hidden="true">/</span> {blogAgo(post.date)}</p>
-        <h3 className="journal-secondary-title"><Link to={storyHref(post.slug)}>{post.title}</Link></h3>
+        <h3 className="journal-lead-title"><Link to={storyHref(post.slug)}>{post.title}</Link></h3>
         <p className="journal-deck">{post.excerpt}</p>
         <p className="journal-byline">By {post.author} <span aria-hidden="true">·</span> {post.readingMinutes} min read</p>
       </div>
@@ -57,20 +48,30 @@ function StoryCard({ post }: { post: BlogPost }) {
   );
 }
 
+function StoryTeaser({ post }: { post: BlogPost }) {
+  return <article className="journal-secondary">
+    <div className="journal-story-copy"><p className="journal-kicker">{post.category} <span aria-hidden="true">/</span> {blogAgo(post.date)}</p>
+      <h3 className="journal-secondary-title"><Link to={storyHref(post.slug)}>{post.title}</Link></h3>
+      <p className="journal-byline">By {post.author} · {post.readingMinutes} min read</p></div>
+    <Link to={storyHref(post.slug)} className="journal-secondary-art" aria-label={`${post.title} cover`}><BlogCover src={post.cover} alt="" /></Link>
+  </article>;
+}
+
 const REPORTS = BLOG_REPORTS;
 
 function IndexPage() {
-  setTitle("Blog: tips, tipster records and cricket stats");
-  useShare(COVER.week, "Tips, weekly and monthly tipster records, news and explainers from Fancy.cash, with every number counted from the data.");
+  setTitle("Blog: cricket stories and analysis");
+  useShare(BLOG_POSTS[0]?.cover || COVER.week, "Cricket stories, match analysis, player form, ground guides and tipster reports from Fancy.cash.");
   const [params] = useSearchParams();
   const category = params.get("c") || "";
   const first = useReport("week", currentKey("week"), true).data?.first || "";
   const start = Date.parse(first) || Date.now();
   // every finished window since the first settled tip; a week that began before the data did is left to its month
   const past = (kind: "week" | "month") => reportKeys(kind, first || new Date().toISOString()).slice(1).filter((k: string) => { const w = reportWindow(kind, k); return w && (kind === "month" || w.fromMs >= start); });
-  const categories = [REPORTS, ...new Set(BLOG_POSTS.map((p) => p.category))];
+  const categories = [...new Set(BLOG_POSTS.map((p) => p.category)), REPORTS];
   const showReports = !category || category === REPORTS;
   const posts = category ? BLOG_POSTS.filter((p) => p.category === category) : BLOG_POSTS;
+  const lead = posts.find((p) => p.featured) || posts[0];
   const archive = (kind: "week" | "month") => <div className="journal-archive-list">
     <h3>{KIND_NAME[kind]} tipster records</h3>
     {past(kind).length ? <ol>{past(kind).map((k: string) => <li key={k}>
@@ -80,26 +81,25 @@ function IndexPage() {
   return (
     <div className="journal-index">
       <div className="journal-intro">
-        <p className="journal-kicker">Cricket / Tipster intelligence / Field notes</p>
-        <h1>Cricket tips &amp; tipster reports</h1>
-        <p>Stories behind the scores, with tipster records and clear explanations of the numbers.</p>
+        <h1>Cricket stories &amp; analysis</h1>
+        <p>Match context, player form and ground guides, alongside tipster records counted from the data.</p>
       </div>
       <nav className="journal-sections" aria-label="Sections">
         <Link to={blogIndexHref()} aria-current={!category ? "page" : undefined}>Latest</Link>
         {categories.map((c) => <Link key={c} to={`${blogIndexHref()}?c=${encodeURIComponent(c)}`} aria-current={category === c ? "page" : undefined}>{c}</Link>)}
       </nav>
-      {showReports ? <section aria-labelledby="journal-lead-heading" className="journal-feature">
-        <BlogSectionHeading id="journal-lead-heading" title="Featured reports" detail="Updated with results" />
-        <Card className="journal-feature-grid gap-0 overflow-hidden rounded-md py-0 shadow-none"><ReportCard kind="week" lead /><div className="journal-feature-list">
-          <ReportCard kind="month" />
-          {past("week").slice(0, 3).map((k: string) => <article className="journal-feature-archive" key={k}><div className="journal-story-copy"><p className="journal-kicker">Tipster reports <span aria-hidden="true">/</span> {reportWindow("week", k)?.label || k}</p><h3 className="journal-secondary-title"><Link to={storyHref(reportSlug("week", k))}>Weekly tipster record: {reportWindow("week", k)?.label || k}</Link></h3><p className="journal-byline">The Fancy Desk · Final record</p></div><Link to={storyHref(reportSlug("week", k))} aria-label={`Weekly tipster record: ${reportWindow("week", k)?.label || k}`}><span aria-hidden="true">→</span></Link></article>)}
+      {lead ? <section aria-labelledby="journal-latest-heading" className="journal-latest">
+        <BlogSectionHeading id="journal-latest-heading" title={category || "Latest stories"} detail={`${String(posts.length).padStart(2, "0")} stories`} />
+        <Card className={`journal-feature-grid gap-0 overflow-hidden rounded-md py-0 shadow-none${posts.length === 1 ? " journal-feature-single" : ""}`}><StoryLead post={lead} /><div className="journal-feature-list">
+          {posts.filter((p) => p.slug !== lead.slug).map((p) => <StoryTeaser key={p.slug} post={p} />)}
         </div></Card>
       </section> : null}
-      {posts.length ? <section aria-labelledby="journal-latest-heading" className="journal-latest">
-        <BlogSectionHeading id="journal-latest-heading" title={category || "Latest stories"} detail={`${String(posts.length).padStart(2, "0")} stories`} />
-        <div className="journal-story-grid">{posts.map((p) => <StoryCard key={p.slug} post={p} />)}</div>
+      {showReports ? <section aria-labelledby="journal-reports-heading" className="journal-feature">
+        <BlogSectionHeading id="journal-reports-heading" title="Tipster reports" detail="Updated with results" />
+        <div className="journal-report-grid"><ReportCard kind="week" /><ReportCard kind="month" /></div>
+        {!category ? <Link className="journal-read-link" to={`${blogIndexHref()}?c=${encodeURIComponent(REPORTS)}`}>Browse report archive →</Link> : null}
       </section> : null}
-      {showReports ? <section aria-labelledby="journal-archive-heading" className="journal-archive">
+      {category === REPORTS ? <section aria-labelledby="journal-archive-heading" className="journal-archive">
         <BlogSectionHeading id="journal-archive-heading" title="From the archive" detail="Every finished window" />
         <div className="grid gap-section md:grid-cols-2">
           {archive("week")}{archive("month")}

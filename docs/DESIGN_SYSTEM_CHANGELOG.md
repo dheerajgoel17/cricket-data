@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-20 — Cricket blog lead and report feed compatibility
+
+- **Path:** `site/src/pages/Blog.tsx`, `site/src/components/app/blog-editorial.tsx`, `site/src/lib/tip-report-feed.ts`, `site/src/index.css`, `site/content/blog/`, `site/public/blog/covers/`
+- **Change:** the index now leads with cricket analysis stories and places tipster reports in a smaller section; the left sidebar and the tipster-first eyebrow are removed. New cricket covers keep the existing dark green cricket-ball treatment and bold headline type. The article uses a centered wide desktop canvas with the headline beside the cover and full-width tables. The report client reads bounded slices from an older tips feed when the dedicated record response is absent, and refuses partial totals.
+- **Callers:** `/blog`, cricket story routes and weekly/monthly tipster report routes. Review at phone and desktop widths.
+
 ### 2026-12-20 — Blog editorial hierarchy
 
 - **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`

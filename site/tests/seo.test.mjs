@@ -64,9 +64,12 @@ test("every page gets its own title, description, canonical link and structured 
 test("Fancy.cash Blog is pre-rendered: an index of stories and article pages with Article metadata and real tables", () => {
   const by = Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: [] }));
   const indexHtml = render(TPL, by.blog);
-  assert.match(indexHtml, /<title>Fancy\.cash Blog: cricket tips and tipster reports<\/title>/);
+  assert.match(indexHtml, /<title>Fancy\.cash Blog: cricket stories and analysis<\/title>/);
   assert.match(indexHtml, /<link rel="canonical" href="https:\/\/fancy\.cash\/blog"/);
+  assert.match(indexHtml, /href="\/blog\/reading-a-cricket-chase"/);
   assert.match(indexHtml, /href="\/blog\/tipster-report-week"/);
+  const story = render(TPL, by["blog/reading-a-cricket-chase"]);
+  assert.match(story, /<meta property="og:image" content="https:\/\/fancy\.cash\/blog\/covers\/chase\.webp"/);
   const report = render(TPL, by["blog/tipster-report-month"]);
   assert.match(report, /<title>Monthly tipster record \| Fancy\.cash<\/title>/);
   assert.match(report, /<meta property="og:image" content="https:\/\/fancy\.cash\/blog\/covers\/tipster-month\.webp"/);

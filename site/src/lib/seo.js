@@ -62,7 +62,7 @@ export const ROUTES = {
   glossary: { title: "Cricket stats terms explained", description: "Hit rate, fair price, edge, fancy lines, void rules and the other terms used on the site, in plain words." },
   about: { title: "Rules, data and how it works", description: "Where the numbers come from, how void and settlement rules work, and what the site does not do." },
   pair: { title: "Batting partnerships", description: "Who is dismissed first, how big the stands are and how a pair does by format, opposition and venue." },
-  blog: { title: "Fancy.cash Blog: cricket tips and tipster reports", description: "Cricket tips, tipster reports, explainers and product updates from Fancy.cash, with the numbers counted from the data." },
+  blog: { title: "Fancy.cash Blog: cricket stories and analysis", description: "Match analysis, player form, ground guides and tipster reports from Fancy.cash." },
 };
 
 /** Nested paths that must stay out of search (not first-segment ROUTES). */

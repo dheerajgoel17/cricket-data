@@ -637,10 +637,10 @@ export function DesignSystemPage() {
       <>
         <PreviewFrame title="Blog editorial" description="Shared section heading and cover on the blog listing and article routes. The Card surface uses the product tokens." source="components/app/blog-editorial.tsx · components/ui/card.tsx" canvasClassName="items-stretch bg-background">
           <div className="journal w-full max-w-xl">
-            <BlogSectionHeading title="Featured reports" detail="Updated with results" />
+            <BlogSectionHeading title="Latest stories" detail="Cricket analysis" />
             <Card className="gap-0 overflow-hidden rounded-md py-0 shadow-none">
-              <BlogCover src="/blog/covers/tipster-week.webp" alt="Weekly tipster report cover" />
-              <div className="p-inset"><p className="journal-kicker">Tipster reports</p><h3 className="text-title font-emphasis">Weekly tipster record</h3></div>
+              <BlogCover src="/blog/covers/chase.webp" alt="Reading a cricket chase cover" />
+              <div className="p-inset"><p className="journal-kicker">Match analysis</p><h3 className="text-title font-emphasis">Reading a cricket chase beyond the required rate</h3></div>
             </Card>
           </div>
         </PreviewFrame>
