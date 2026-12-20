@@ -1,244 +1,201 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { BLOG_POSTS, blogAgo, blogDocumentTitle, formatBlogDate, getBlogPost, getFeaturedPost, getNextPosts, type BlogPost } from "@/lib/blog";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Crumbs, DirectoryList, Section } from "@/components/app/page";
+import { PillGroup } from "@/components/app/pill-group";
+import { EmptyState } from "@/components/app/empty-state";
 import { BrandMark } from "@/components/layout/Header";
-import { blogIndexHref, blogSectionHref, blogStoryHref, productHref } from "@/lib/blog-host";
-import "./blog.css";
+import { blogIndexHref, blogStoryHref, productHref } from "@/lib/blog-host";
+import { BLOG_POSTS, blogAgo, formatBlogDate, getBlogPost, type BlogPost } from "@/lib/blog";
+import { setTitle, useShare } from "@/lib/title";
+import { REPORT_LIVE, currentKey, parseReportSlug, reportKeys, reportSlug, reportWindow } from "@cricket/engine/tip-report.js";
+import { ReportBody, ReportSkeleton, useReport } from "./TipsterReport";
 
-function setMeta(attr: "name" | "property", key: string, value: string) {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-  if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
-  el.setAttribute("content", value);
-}
+const COVER = { week: "/blog/covers/tipster-week.webp", month: "/blog/covers/tipster-month.webp" } as const;
+const KIND_NAME = { week: "Weekly", month: "Monthly" } as const;
+const storyHref = blogStoryHref;
 
-function useJournalMeta(post?: BlogPost, category = "") {
-  const path = post ? blogStoryHref(post.slug) : blogIndexHref();
-  const title = blogDocumentTitle(post);
-  const description = post?.excerpt || "Fancy.cash Journal: cricket notes, markets and the stories around the numbers. Slow reads, clear workings and the occasional argument with a scorecard.";
-  useEffect(() => {
-    document.documentElement.classList.add("fj-on");
-    setMeta("name", "theme-color", "#0c0c0e");
-    document.title = title;
-    setMeta("name", "description", description);
-    setMeta("name", "robots", "index, follow, max-image-preview:large");
-    setMeta("property", "og:type", post ? "article" : "website");
-    setMeta("property", "og:title", title);
-    setMeta("property", "og:description", description);
-    setMeta("property", "og:url", `${location.origin}${path}`);
-    setMeta("property", "og:image", `${location.origin}/og.png`);
-    setMeta("name", "twitter:card", "summary_large_image");
-    setMeta("name", "twitter:title", title);
-    setMeta("name", "twitter:description", description);
-    setMeta("name", "twitter:image", `${location.origin}/og.png`);
-    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
-    link.href = `${location.origin}${path}`;
-    return () => { document.documentElement.classList.remove("fj-on"); };
-  }, [title, description, path, post]);
-  return { title, description, category };
-}
 
-function useScrollTop(key: string | undefined) {
-  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [key]);
-}
-
-const sections = () => [...new Set(BLOG_POSTS.map((p) => p.category))];
-const Arrow = () => <svg className="fj-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4 12.5 8l-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-
-function Header({ category }: { category?: string }) {
+/** The Journal's own frame: Fancy.cash colours, type and motion, but its own header and footer (like a news site beside a sportsbook), outside the app's sidebar and tab bar. */
+function JournalLayout({ children }: { children: ReactNode }) {
+  const product = (path: string, label: string) => <a href={productHref(path)} className="text-callout text-muted-foreground transition-colors hover:text-foreground">{label}</a>;
   return (
-    <>
-      <header className="fj-head">
-        <div className="fj-head-in">
-          <Link to={blogIndexHref()} className="fj-brand" aria-label="Fancy.cash Journal home">
-            <BrandMark className="fj-brandmark" />
-            <span className="fj-wordmark">Fancy.cash</span>
-            <span className="fj-wordmark-journal">Journal</span>
+    <div className="flex min-h-svh flex-col bg-background text-foreground">
+      <a href="#journal-main" className="sr-only z-[70] focus:not-sr-only focus:fixed focus:left-gutter focus:top-snug focus:rounded-lg focus:bg-card focus:p-snug">Skip to content</a>
+      <header className="chrome-bar sticky top-0 z-50 shadow-[0_0.5px_0_var(--hairline)]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+        <div className="mx-auto flex h-header max-w-5xl items-center gap-inset px-gutter">
+          <Link to={blogIndexHref()} className="group flex items-center gap-snug" aria-label="Fancy.cash blog">
+            <BrandMark className="size-9 transition-transform duration-150 group-hover:-rotate-6" />
+            <span className="flex flex-col leading-none"><span className="text-title font-emphasis">fancy.cash</span><span className="label-cap text-caption text-primary">Blog</span></span>
           </Link>
-          <a href={productHref("/")} className="fj-cta">Fancy.cash <Arrow /></a>
+          <nav aria-label="Tipster records" className="ml-auto hidden items-center gap-inset sm:flex">
+            <Link to={storyHref(REPORT_LIVE.week)} className="text-callout text-muted-foreground transition-colors hover:text-foreground">This week</Link>
+            <Link to={storyHref(REPORT_LIVE.month)} className="text-callout text-muted-foreground transition-colors hover:text-foreground">This month</Link>
+          </nav>
+          <Button asChild size="sm" className="ml-auto sm:ml-0"><a href={productHref("/")}>Open fancy.cash</a></Button>
         </div>
       </header>
-      <nav className="fj-chips" aria-label="Journal sections">
-        <Link className={!category ? "is-current" : ""} to={blogIndexHref()}>Latest</Link>
-        {sections().map((c) => <Link key={c} className={category === c ? "is-current" : ""} to={blogSectionHref(c)}>{c}</Link>)}
-      </nav>
-    </>
-  );
-}
-
-function JournalFooter() {
-  return (
-    <footer className="fj-footer">
-      <div className="fj-footer-in">
-        <div className="fj-footer-about">
-          <p className="fj-footer-mark">Fancy.cash <span>Journal</span></p>
-          <p>The Fancy.cash blog: match notes, tipster news and track records, explainers and product updates, with the working shown.</p>
+      <main id="journal-main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-gutter pb-section pt-stack">{children}</main>
+      <footer className="border-t border-hairline bg-card/50">
+        <div className="mx-auto grid max-w-5xl gap-stack px-gutter py-section md:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="flex flex-col gap-snug">
+            <span className="flex items-center gap-snug"><BrandMark className="size-8" /><span className="text-title font-emphasis">fancy.cash</span></span>
+            <p className="max-w-md text-callout text-muted-foreground">Tips, tipster records and cricket stats, with every number counted from the data. Market data only, never betting advice. Please play responsibly.</p>
+          </div>
+          <nav aria-label="Blog" className="flex flex-col gap-snug"><h2 className="label-cap text-footnote text-muted-foreground">Blog</h2>
+            <Link to={storyHref(REPORT_LIVE.week)} className="text-callout text-muted-foreground hover:text-foreground">Weekly record</Link>
+            <Link to={storyHref(REPORT_LIVE.month)} className="text-callout text-muted-foreground hover:text-foreground">Monthly record</Link>
+            <Link to={blogIndexHref()} className="text-callout text-muted-foreground hover:text-foreground">All posts</Link></nav>
+          <nav aria-label="Fancy.cash" className="flex flex-col gap-snug"><h2 className="label-cap text-footnote text-muted-foreground">Fancy.cash</h2>
+            {product("/", "Fixtures")}{product("/props", "Player props")}{product("/tips", "Live tipster feed")}{product("/glossary", "Stats explained")}{product("/about", "How the numbers work")}</nav>
         </div>
-        <nav aria-label="Sections"><h2>Sections</h2>{sections().map((c) => <Link key={c} to={blogSectionHref(c)}>{c}</Link>)}</nav>
-        <nav aria-label="Fancy.cash"><h2>Fancy.cash</h2><a href={productHref("/")}>Fixtures</a><a href={productHref("/props")}>Props</a><a href={productHref("/glossary")}>Glossary</a><a href={productHref("/about")}>How the numbers work</a></nav>
-        <p className="fj-footer-legal">Fancy.cash is a stats and market-data site; nothing here is betting advice. Prices quoted in a story are correct at publication and liable to change. Please play responsibly. © 2026 Fancy.cash.</p>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }
 
-const byline = (post: BlogPost) => <p className="fj-meta"><span className="fj-meta-cat">{post.category}</span><span>{blogAgo(post.date)}</span></p>;
-const storyLink = (post: BlogPost) => blogStoryHref(post.slug);
-
-function Tile({ post }: { post: BlogPost }) {
+/** A cover with its date range laid over the artwork, so every report shows which week or month it is. */
+function Cover({ src, alt, date, className }: { src: string; alt: string; date?: string; className?: string }) {
   return (
-    <article className="fj-tile">
-      <Link to={storyLink(post)} className="fj-tile-art" tabIndex={-1} aria-hidden="true"><img src={post.cover} alt="" loading="lazy" /></Link>
-      <div className="fj-tile-copy">
-        <h3><Link to={storyLink(post)}>{post.title}</Link></h3>
-        {byline(post)}
+    <div className={`relative overflow-hidden rounded-2xl bg-card ring-1 ring-hairline ${className || ""}`}>
+      <img src={src} alt={alt} className="aspect-video w-full object-cover" />
+      {date ? <span className="absolute bottom-[5%] right-[3%] rounded-full bg-black/60 px-3 py-1 label-cap text-callout text-primary backdrop-blur-sm sm:px-4 sm:py-1.5 sm:text-body">{date}</span> : null}
+    </div>
+  );
+}
+
+function ShareRow({ title, path }: { title: string; path: string }) {
+  const url = encodeURIComponent(`${location.origin}${path}`), text = encodeURIComponent(title);
+  const links: [string, string][] = [["X", `https://twitter.com/intent/tweet?url=${url}&text=${text}`], ["WhatsApp", `https://wa.me/?text=${text}%20${url}`], ["Telegram", `https://t.me/share/url?url=${url}&text=${text}`]];
+  return (
+    <div className="flex flex-wrap items-center gap-snug" aria-label="Share">
+      <span className="label-cap text-footnote text-muted-foreground">Share</span>
+      {links.map(([name, href]) => <Button key={name} asChild variant="secondary" size="sm"><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></Button>)}
+    </div>
+  );
+}
+
+/** One report as a card: the cover with its dates, the headline and, once counted, the running figures. */
+function ReportCard({ kind }: { kind: "week" | "month" }) {
+  const key = currentKey(kind);
+  const w = reportWindow(kind, key);
+  const data = useReport(kind, key, true);
+  const r = data.data?.report;
+  const body = (
+    <Link to={storyHref(REPORT_LIVE[kind])} className="group flex flex-col gap-snug">
+      <Cover src={COVER[kind]} alt={`${KIND_NAME[kind]} tipster record`} date={w?.label} className="" />
+      <div className="flex flex-col gap-tight">
+        <p className="label-cap text-footnote text-primary">Live · updated as results settle</p>
+        <h2 className="text-title font-emphasis leading-tight group-hover:underline">{KIND_NAME[kind]} tipster record</h2>
+        {r ? <p className="text-callout text-muted-foreground">{r.standfirst}</p> : data.isError ? <p className="text-callout text-muted-foreground">Open the report for this {kind}'s record.</p> : <Skeleton className="h-4 w-3/4" />}
       </div>
+    </Link>
+  );
+  return body;
+}
+
+function StoryCard({ post }: { post: BlogPost }) {
+  return (
+    <Link to={storyHref(post.slug)} className="group flex flex-col gap-snug">
+      <Cover src={post.cover} alt={post.coverAlt} />
+      <div className="flex flex-col gap-tight">
+        <p className="label-cap text-footnote text-primary">{post.category} · {blogAgo(post.date)}</p>
+        <h3 className="text-title font-emphasis leading-tight group-hover:underline">{post.title}</h3>
+        <p className="text-callout text-muted-foreground">{post.excerpt}</p>
+      </div>
+    </Link>
+  );
+}
+
+const REPORTS = "Tipster reports";
+
+function IndexPage() {
+  setTitle("Blog: tips, tipster records and cricket stats");
+  useShare(COVER.week, "Tips, weekly and monthly tipster records, news and explainers from Fancy.cash, with every number counted from the data.");
+  const [params, setParams] = useSearchParams();
+  const category = params.get("c") || "";
+  const first = useReport("week", currentKey("week"), true).data?.first || "";
+  const start = Date.parse(first) || Date.now();
+  // every finished window since the first settled tip; a week that began before the data did is left to its month
+  const past = (kind: "week" | "month") => reportKeys(kind, first || new Date().toISOString()).slice(1).filter((k: string) => { const w = reportWindow(kind, k); return w && (kind === "month" || w.fromMs >= start); });
+  const categories = [REPORTS, ...new Set(BLOG_POSTS.map((p) => p.category))];
+  const showReports = !category || category === REPORTS;
+  const posts = category ? BLOG_POSTS.filter((p) => p.category === category) : BLOG_POSTS;
+  const rows = (kind: "week" | "month") => past(kind).map((k: string) => ({ key: k, to: storyHref(reportSlug(kind, k)), title: reportWindow(kind, k)?.label || k, sub: kind === "week" ? "Weekly tipster record" : "Monthly tipster record" }));
+  return (
+    <div className="flex flex-col gap-stack">
+      <h1 className="sr-only">Fancy.cash blog: tips, tipster records, news and explainers</h1>
+      <div className="-mx-gutter"><PillGroup chips className="px-gutter" layoutId="blog-section" label="Sections" value={category || "all"} onChange={(v) => setParams(v === "all" ? {} : { c: v })} items={[["all", "Latest"], ...categories.map((c): [string, ReactNode] => [c, c])]} /></div>
+      <div className="grid gap-stack md:grid-cols-2">
+        {showReports ? <><ReportCard kind="week" /><ReportCard kind="month" /></> : null}
+        {posts.map((p) => <StoryCard key={p.slug} post={p} />)}
+      </div>
+      {showReports ? (
+        <div className="grid gap-stack md:grid-cols-2">
+          <Section title="Weekly tipster records">{past("week").length ? <DirectoryList label="Weekly records" rows={rows("week")} /> : <p className="text-callout text-muted-foreground">Finished weeks appear here, each as its own article.</p>}</Section>
+          <Section title="Monthly tipster records">{past("month").length ? <DirectoryList label="Monthly records" rows={rows("month")} /> : <p className="text-callout text-muted-foreground">Finished months appear here, each as its own article.</p>}</Section>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function ReportPageInner({ kind, slugKey }: { kind: "week" | "month"; slugKey: string | null }) {
+  const key = slugKey || currentKey(kind);
+  const w = reportWindow(kind, key);
+  const slug = slugKey ? reportSlug(kind, key) : REPORT_LIVE[kind];
+  const title = `${KIND_NAME[kind]} tipster record${w ? `: ${w.label}` : ""}`;
+  setTitle(title);
+  const description = kind === "week" ? "How every tracked tipster did this week: the record, the form, the streaks and every pick, counted from settled tips." : "The month in tipster results: leaderboard, week-by-week form, markets and prices, counted from settled tips.";
+  useShare(COVER[kind], description);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
+  const data = useReport(kind, key, !!w && Date.now() < w.toMs);
+  const report = data.data?.report;
+  const stamp = report ? new Date(report.asOf).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "";
+  if (!w) return <EmptyState title="That report does not exist" body="Weekly records start on a Monday; monthly ones on the 1st." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>All posts</Link></Button>} />;
+  return (
+    <article className="flex flex-col gap-stack">
+      <Crumbs items={[["Blog", blogIndexHref()], [title]]} />
+      <header className="flex flex-col gap-snug">
+        <p className="label-cap text-footnote text-primary">{report?.live ? "Live" : KIND_NAME[kind]} tipster record</p>
+        <h1 className="large-title">{title}</h1>
+        <p className="text-callout text-muted-foreground">By The Fancy Desk{report ? ` · ${report.live ? "updated" : "final as of"} ${stamp} IST` : ""}</p>
+      </header>
+      <Cover src={COVER[kind]} alt={`${KIND_NAME[kind]} tipster record, ${w.label}`} date={w.label} />
+      {report ? <ReportBody report={report} /> : data.isError ? <EmptyState title="Could not load this report" body="Try again in a minute." action={<Button variant="secondary" size="sm" onClick={() => void data.refetch()}>Try again</Button>} /> : <ReportSkeleton />}
+      <ShareRow title={title} path={storyHref(slug)} />
     </article>
   );
 }
 
-function RailBox({ currentSlug }: { currentSlug?: string }) {
-  const list = BLOG_POSTS.filter((p) => p.slug !== currentSlug).slice(0, 5);
+function StoryPageInner({ slug }: { slug?: string }) {
+  const post = getBlogPost(slug);
+  setTitle(post ? post.title : "Story not found");
+  useShare(post?.cover || "", post?.excerpt || "");
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
+  if (!post) return <EmptyState title="That story does not exist" body="It may have moved." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>All posts</Link></Button>} />;
   return (
-    <aside className="fj-railbox" aria-label="More from the Journal">
-      <section className="fj-panel">
-        <h2 className="fj-panel-h">Headlines</h2>
-        <ol className="fj-headlines">{list.map((p, i) => <li key={p.slug}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><div><p className="fj-cat">{p.category}</p><Link to={storyLink(p)}>{p.title}</Link></div></li>)}</ol>
-      </section>
-      <section className="fj-panel fj-promo">
-        <h2 className="fj-panel-h">On Fancy.cash</h2>
-        <p>Live lines, hit rates and player history for every match, free.</p>
-        <a href={productHref("/")} className="fj-cta fj-cta-solid">Open the stats <Arrow /></a>
-      </section>
-    </aside>
+    <article className="flex flex-col gap-stack">
+      <Crumbs items={[["Blog", blogIndexHref()], [post.title]]} />
+      <header className="flex flex-col gap-snug">
+        <p className="label-cap text-footnote text-primary">{post.category}</p>
+        <h1 className="large-title">{post.title}</h1>
+        <p className="text-callout text-muted-foreground">By {post.author} · {formatBlogDate(post.date)} · {post.readingMinutes} min read</p>
+      </header>
+      <Cover src={post.cover} alt={post.coverAlt} />
+      <p className="text-title font-emphasis leading-snug">{post.excerpt}</p>
+      <div className="journal-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+      <ShareRow title={post.title} path={storyHref(post.slug)} />
+    </article>
   );
 }
 
-export function BlogIndexPage() {
-  useScrollTop("index");
-  useJournalMeta();
-  const [params] = useSearchParams();
-  const category = params.get("c") || "";
-  const posts = category ? BLOG_POSTS.filter((p) => p.category === category) : BLOG_POSTS;
-  const lead = category ? undefined : getFeaturedPost();
-  const grid = lead ? BLOG_POSTS.filter((p) => p.slug !== lead.slug) : posts;
-
-  return (
-    <div className="fj">
-      <Header category={category} />
-      <main id="fj-main" className="fj-wrap">
-        {category ? (
-          <h1 className="fj-h1">{category}</h1>
-        ) : <h1 className="fj-sr">Fancy.cash Journal: cricket news, tips, tipster track records and explainers</h1>}
-
-        {lead ? (
-          <section className="fj-top" aria-labelledby="fj-top-title">
-            <h2 id="fj-top-title" className="fj-h2">Top Stories</h2>
-            <article className="fj-hero">
-              <Link to={storyLink(lead)} className="fj-hero-art" tabIndex={-1} aria-hidden="true"><img src={lead.cover} alt={lead.coverAlt} /></Link>
-              <div className="fj-hero-copy">
-                <h3><Link to={storyLink(lead)}>{lead.title}</Link></h3>
-                <p className="fj-deck">{lead.excerpt}</p>
-                {byline(lead)}
-              </div>
-            </article>
-          </section>
-        ) : null}
-
-        <section aria-labelledby="fj-feed-title">
-          <h2 id="fj-feed-title" className="fj-h2">{category ? "All stories" : "Latest"}</h2>
-          {grid.length ? <div className="fj-grid">{grid.map((p) => <Tile key={p.slug} post={p} />)}</div> : <p className="fj-empty">{posts.length ? "That is everything for now. New stories land here first." : "Nothing filed under that label yet."}</p>}
-        </section>
-      </main>
-      <JournalFooter />
-    </div>
-  );
-}
-
-function ReadingProgress() {
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
-  }, []);
-  return <div className="fj-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>;
-}
-
-function Share({ post }: { post: BlogPost }) {
-  const url = encodeURIComponent(`${location.origin}${blogStoryHref(post.slug)}`);
-  const text = encodeURIComponent(post.title);
-  return (
-    <div className="fj-share" aria-label="Share this story">
-      <span>Share</span>
-      <a href={`https://twitter.com/intent/tweet?url=${url}&text=${text}`} rel="noopener noreferrer" target="_blank">X</a>
-      <a href={`https://wa.me/?text=${text}%20${url}`} rel="noopener noreferrer" target="_blank">WhatsApp</a>
-      <a href={`https://t.me/share/url?url=${url}&text=${text}`} rel="noopener noreferrer" target="_blank">Telegram</a>
-    </div>
-  );
-}
+export const BlogIndexPage = () => <JournalLayout><IndexPage /></JournalLayout>;
 
 export function BlogPostPage() {
   const { slug } = useParams();
-  const post = getBlogPost(slug);
-  useScrollTop(slug);
-  useJournalMeta(post);
-  const next = post ? getNextPosts(post.slug, 3) : [];
-
-  if (!post) {
-    return (
-      <div className="fj">
-        <Header />
-        <main className="fj-wrap fj-missing">
-          <h1>That story is not in the notebook.</h1>
-          <p>It may have moved, or it may not have been filed yet.</p>
-          <Link className="fj-cta fj-cta-solid" to={blogIndexHref()}>Back to the Journal <Arrow /></Link>
-        </main>
-        <JournalFooter />
-      </div>
-    );
-  }
-
-  return (
-    <div className="fj">
-      <ReadingProgress />
-      <Header category={post.category} />
-      <main className="fj-wrap">
-        <nav className="fj-crumbs" aria-label="Breadcrumb"><Link to={blogIndexHref()}>Journal</Link><span aria-hidden="true">›</span><Link to={blogSectionHref(post.category)}>{post.category}</Link></nav>
-        <div className="fj-cols fj-cols-story">
-          <article className="fj-story">
-            <header className="fj-story-head">
-              <p className="fj-chip">{post.category}</p>
-              <h1>{post.title}</h1>
-              <p className="fj-published">By {post.author} · {formatBlogDate(post.date)} · {post.readingMinutes} min read</p>
-            </header>
-            <figure className="fj-story-cover"><img src={post.cover} alt={post.coverAlt} /></figure>
-            {post.keyPoints.length ? (
-              <aside className="fj-takeaways" aria-label="Key points">
-                <p className="fj-takeaways-title">{post.excerpt}</p>
-                <ul>{post.keyPoints.map((point) => <li key={point}>{point}</li>)}</ul>
-              </aside>
-            ) : <p className="fj-takeaways fj-takeaways-title">{post.excerpt}</p>}
-            <div className="fj-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
-            <p className="fj-notice" role="note"><span aria-hidden="true">i</span>Prices quoted in a story are market data, correct at the time of publication but liable to change. Not betting advice.</p>
-            <Share post={post} />
-            <p className="fj-filed">Filed under <Link to={blogSectionHref(post.category)}>{post.category}</Link>. <Link to={blogIndexHref()}>← Back to the Journal</Link></p>
-          </article>
-          <RailBox currentSlug={post.slug} />
-        </div>
-        {next.length ? (
-          <section className="fj-more" aria-labelledby="fj-next-title">
-            <h2 id="fj-next-title" className="fj-h2">Keep reading</h2>
-            <div className="fj-next-grid">{next.map((p) => <Tile key={p.slug} post={p} />)}</div>
-          </section>
-        ) : null}
-      </main>
-      <JournalFooter />
-    </div>
-  );
+  const report = parseReportSlug(slug);
+  return <JournalLayout>{report ? <ReportPageInner kind={report.kind === "month" ? "month" : "week"} slugKey={report.key} /> : <StoryPageInner slug={slug} />}</JournalLayout>;
 }

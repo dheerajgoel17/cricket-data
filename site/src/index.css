@@ -342,3 +342,26 @@ html, body, #root {
   --sidebar-border: #d0dbd4;
   --sidebar-ring: #08734e;
 }
+
+/* Journal stories written in Markdown (site/content/blog): tables, price chips, figures, quotes, code. Tokens only. */
+.journal-prose { display: flex; flex-direction: column; gap: var(--spacing-stack); font-size: var(--text-body); line-height: 1.65; }
+.journal-prose h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; padding-top: var(--spacing-stack); border-top: 1px solid var(--hairline); }
+.journal-prose h2:first-child { border-top: 0; padding-top: 0; }
+.journal-prose h3 { font-size: 1.2rem; font-weight: 700; }
+.journal-prose a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.journal-prose ul, .journal-prose ol { padding-left: 1.4rem; display: flex; flex-direction: column; gap: var(--spacing-tight); }
+.journal-prose ul { list-style: disc; } .journal-prose ol { list-style: decimal; }
+.journal-prose li::marker { color: var(--primary); }
+.journal-prose blockquote { border-left: 3px solid var(--primary); padding-left: var(--spacing-inset); color: var(--muted-foreground); font-style: italic; }
+.journal-prose code { background: var(--secondary); border-radius: 6px; padding: 1px 6px; font-size: .9em; }
+.journal-prose pre { background: var(--card); border-radius: 12px; padding: var(--spacing-inset); overflow-x: auto; box-shadow: 0 0 0 1px var(--hairline); }
+.journal-prose pre code { background: transparent; padding: 0; }
+.journal-prose .fj-price { display: inline-block; background: color-mix(in oklab, var(--primary) 15%, transparent); color: var(--primary); border-radius: 6px; padding: 0 6px; font-family: var(--font-condensed); font-variant-numeric: tabular-nums; font-weight: 700; }
+.journal-prose .fj-figure { display: flex; flex-direction: column; gap: var(--spacing-tight); }
+.journal-prose .fj-figure img { border-radius: 16px; width: 100%; }
+.journal-prose .fj-figure figcaption { font-size: var(--text-footnote); color: var(--muted-foreground); }
+.journal-prose .fj-table-wrap { overflow-x: auto; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--hairline); }
+.journal-prose .fj-table { width: 100%; border-collapse: collapse; font-size: var(--text-callout); }
+.journal-prose .fj-table th { text-align: left; font-family: var(--font-condensed); text-transform: uppercase; letter-spacing: .04em; font-size: var(--text-footnote); color: var(--muted-foreground); padding: 10px 14px; white-space: nowrap; }
+.journal-prose .fj-table td { padding: 10px 14px; border-top: 1px solid var(--hairline); font-variant-numeric: tabular-nums; }
+.journal-prose .fj-table tbody tr:hover { background: color-mix(in oklab, var(--accent) 40%, transparent); }

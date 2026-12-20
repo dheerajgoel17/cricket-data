@@ -22,7 +22,7 @@ export function clipDesc(s, n = 180) {
  */
 export function shareMetas({ title, description, url = "", image = "", alt = "" }) {
   const t = String(title || BRAND), d = clipDesc(description), a = String(alt || t);
-  const jpeg = /\.jpe?g(\?|$)/i.test(image), svg = /\.svg(\?|$)/i.test(image);
+  const jpeg = /\.jpe?g(\?|$)/i.test(image), svg = /\.svg(\?|$)/i.test(image), webp = /\.webp(\?|$)/i.test(image);
   const out = [
     ["property", "og:type", "website"],
     ["property", "og:site_name", BRAND],
@@ -32,7 +32,7 @@ export function shareMetas({ title, description, url = "", image = "", alt = "" 
     url ? ["property", "og:url", url] : null,
     image ? ["property", "og:image", image] : null,
     image ? ["property", "og:image:secure_url", image] : null,
-    image ? ["property", "og:image:type", jpeg ? "image/jpeg" : svg ? "image/svg+xml" : "image/png"] : null,
+    image ? ["property", "og:image:type", jpeg ? "image/jpeg" : webp ? "image/webp" : svg ? "image/svg+xml" : "image/png"] : null,
     image ? ["property", "og:image:width", String(CARD_W)] : null,
     image ? ["property", "og:image:height", String(CARD_H)] : null,
     image ? ["property", "og:image:alt", a] : null,

@@ -103,6 +103,38 @@ export async function loadTips(query = {}, client = db()) {
 
   const headers = { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA };
   const read = (path) => fetch(`${client.base}/rest/v1/${path}`, { headers, signal: AbortSignal.timeout(FETCH_MS) });
+  // ?record=1&from=&to=: every settled tip of the window (and the open ones), for the Journal's tipster reports. Never the posts' words.
+  if (String(query.record) === "1") {
+    if (!from || !to) return empty({ error: "record needs from and to" });
+    const cols = "id,parent_id,trade_leg,posted_at,source,start_utc,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action";
+    const win = `posted_at=gte.${encodeURIComponent(from)}&posted_at=lt.${encodeURIComponent(to)}`;
+    const rowsOf = async (filter) => {
+      const rows = [];
+      for (let offset = 0; offset < 10000; offset += 1000) {
+        const r = await read(`tips?select=${cols}&${filter}&${win}&order=posted_at,id&limit=1000&offset=${offset}`);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const part = await r.json();
+        if (!Array.isArray(part)) break;
+        rows.push(...part);
+        if (part.length < 1000) break;
+      }
+      return rows;
+    };
+    const [done, open, firstRow] = await Promise.all([
+      rowsOf("status=in.(won,lost,push,void)"), rowsOf("status=eq.open&kind=in.(prop,fancy,parlay)"),
+      read("tips?select=posted_at&status=in.(won,lost,push)&order=posted_at.asc&limit=1").then((r) => (r.ok ? r.json() : [])),
+    ]);
+    const settledTips = dedupeTips(done.filter(isTip));
+    const positions = cashoutPositions(settledTips);
+    const words = ({ text, url, tipsters: join, ...rest }) => rest; // eslint-disable-line no-unused-vars
+    return {
+      asOf: new Date().toISOString(), tips: [], tipsters: [],
+      record: settledTips.map((t) => (positions.has(t.id) ? { ...t, ...positions.get(t.id) } : t))
+        .filter((t) => CASHOUT_STATUSES.includes(t.status) && Number.isFinite(t.pnl_u)).map(words),
+      open: dedupeTips(open.filter(isTip)).map(words),
+      first: Array.isArray(firstRow) && firstRow[0] ? firstRow[0].posted_at : "",
+    };
+  }
   // The wider record window covers linked entries even when only one fits on the feed page.
   const aggQs = "select=id,parent_id,trade_leg,posted_at,source,start_utc,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action&status=in.(won,lost,push,void)&order=posted_at.desc,id&limit=2000";
   const [ar, faces, ur] = await Promise.all([read(`tips?${aggQs}`), read("tipsters?select=tipster_key,avatar,sources"),

@@ -98,7 +98,7 @@ export function pages({ site, index, fixtures, sitemap }) {
   const posts = journalPosts();
   const blogIndex = out.find(([path]) => path === "blog");
   if (blogIndex) {
-    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Fancy.cash Journal</p><h1>Fancy.cash Journal</h1><p>Cricket, prices and the spaces in between.</p>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}</main>`;
+    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Fancy.cash Journal</p><h1>Fancy.cash Journal</h1><p>Cricket, prices and the spaces in between.</p><article><h2><a href="/blog/tipster-report-week">Weekly tipster record</a></h2></article><article><h2><a href="/blog/tipster-report-month">Monthly tipster record</a></h2></article>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}</main>`;
   }
   for (const p of posts) {
     const path = `/blog/${p.slug}`;
@@ -116,6 +116,13 @@ export function pages({ site, index, fixtures, sitemap }) {
         ...(site ? [crumbs(site, [[BRAND, "/"], ["Fancy.cash Journal", "/blog"], [p.title, path]])] : []),
       ],
     }]);
+  }
+  // the two tipster reports that are always live: the page is filled in by the browser from settled tips, the head and share image are fixed here for crawlers
+  for (const [kind, h1, text] of [["week", "Weekly tipster record", "How every tracked tipster did this week: record, form, picks and streaks, counted from settled tips."], ["month", "Monthly tipster record", "The month in tipster results: leaderboard, week-by-week form, markets and prices, counted from settled tips."]]) {
+    const path = `/blog/tipster-report-${kind}`;
+    out.push([`blog/tipster-report-${kind}`, { title: `${h1} | ${BRAND}`, description: text, url: abs(path), ogUrl: abs(path), image: site ? `${site}/blog/covers/tipster-${kind}.webp` : "", type: "article", h1,
+      body: `<main><p><a href="/blog">Fancy.cash Journal</a> / Tipster reports</p><article><h1>${esc(h1)}</h1><p>${esc(text)}</p></article></main>`,
+      jsonld: site ? [crumbs(site, [[BRAND, "/"], ["Fancy.cash Journal", "/blog"], [h1, path]])] : [] }]);
   }
   for (const f of Array.isArray(fixtures) ? fixtures : []) {
     const name = `${f.a} v ${f.b}`, path = `/fixture/${f.id}`;

@@ -3552,7 +3552,14 @@
       "BlogPostPage"
     ],
     "dependencies": [
-      "site/src/components/layout/Header.tsx"
+      "site/src/components/ui/card.tsx",
+      "site/src/components/ui/button.tsx",
+      "site/src/components/ui/skeleton.tsx",
+      "site/src/components/app/page.tsx",
+      "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/layout/Header.tsx",
+      "site/src/pages/TipsterReport.tsx"
     ]
   },
   {
@@ -3834,6 +3841,19 @@
       "site/src/components/app/forms.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/skeletons.tsx"
+    ]
+  },
+  {
+    "path": "site/src/pages/TipsterReport.tsx",
+    "platform": "web",
+    "route": true,
+    "exports": [
+      "ReportBody",
+      "ReportSkeleton"
+    ],
+    "dependencies": [
+      "site/src/components/ui/card.tsx",
+      "site/src/components/ui/skeleton.tsx"
     ]
   },
   {

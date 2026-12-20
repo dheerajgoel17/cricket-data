@@ -1,24 +1,17 @@
 # Fancy.cash Journal (the blog)
 
-**The Journal is its own site, the way a bookmaker's news site is separate from its sportsbook.** It is the Fancy.cash blog: tips when there are some, and also tipster news, the tipster competition, tipster track records, explainers and product updates. It has its own header (brand, sections, one button back to the stats), its own footer and no product chrome (no Shell, tab bar, search, filters or stats rail). A direct visit does not wait for the stats data files.
+**The Journal is its own site in Fancy.cash colours, the way a bookmaker's news site sits beside its sportsbook.** It is the Fancy.cash blog: tips when there are some, and also tipster news, the tipster competition, tipster track records, explainers and product updates. It has its own header (brand, sections, one button back to the stats), its own footer and no product chrome (no Shell, tab bar, search, filters or stats rail). A direct visit does not wait for the stats data files.
 
 **Hosts.** On the product host it lives at `/blog` and `/blog/<slug>`. On a `blog.` host (for example `blog.<your domain>`, added to the same Vercel project as a domain) it lives at the root: `/` and `/<slug>`, set by the two host-conditioned rewrites in `site/vercel.json`; `isBlogHost` in `site/src/lib/blog-host.ts` makes the app render the Journal routes and build every link for the host it is on (`blogStoryHref`, `blogSectionHref`, `productHref`). `/blog/...` on the blog host redirects to the root form. Static HTML, canonicals and the sitemap are still the `/blog/...` pages on the product host: when the subdomain goes live, decide whether its canonical is the blog host (then `seo.mjs` and `build_sitemap` need a blog base URL) or the product host (nothing to change). Setting up the domain (DNS, adding it in Vercel) is done by hand.
 
 ## Design at a glance
 
-**Light page, dark chrome:** the page is white (`#fff`, soft green-grey surfaces, dark ink) with the brand green for fills and a deeper green (`--fj-green`) for text accents; the header and footer stay the product's dark. The dark cover posters sit on it as the contrast. This is the one place the Journal departs from the product's dark canvas, on purpose: it reads like a news site, not the app. The dark theme is one variable block in `blog.css` (`.fj`).
+The Journal uses the app's own tokens, fonts, dark canvas, cards, tables, skeletons and motion (`site/src/index.css`, `components/ui`, `components/app/page.tsx`, `lib/motion.ts`); it has no stylesheet of its own except `.journal-prose` in `index.css` for Markdown stories. It is a separate site only in its frame: a slim sticky header (brand, This week / This month, an `Open fancy.cash` button) and a footer (records, product links, disclaimer), no sidebar or tab bar (`JournalLayout` in `site/src/pages/Blog.tsx`).
 
-Layout follows a sports news site (slim header, section chips, top stories, image-led grid), drawn in Fancy.cash's own dark canvas, green and Satoshi. No third-party colours, assets or copy.
-
-- **Header:** slim sticky bar with a green top edge: the `BrandMark`, the Fancy.cash wordmark with a green `Journal` label, and a `Fancy.cash` button to the stats app. Under it a row of pill chips for the sections (`Latest` plus one per category, `?c=`; sections are the categories used in the stories' frontmatter).
-- **Home:** `Top Stories` (the featured story: large cover left, headline, standfirst and meta right), then a `Latest` two-column grid of flat, image-led tiles (16:9 cover, bold headline, `Category • 3d ago` meta). One column on a phone. A section page is a title and the same grid. Times are by day (`Today`, `3d ago`, then the date).
-- **Story:** breadcrumb, category chip, bold headline, byline and reading time, the cover, a **Key points** card (standfirst in bold, green-dot bullets), the Satoshi reading column (`h2` sections divided by hairlines), teal price chips, a market-data notice, share links and a rail of numbered headlines and a Fancy.cash promo; `Keep reading` tiles below.
+- **Home:** a general blog feed under section chips (Latest, Tipster reports, then each story category). The live weekly and monthly records are two cards among the stories (the cover carries its date range, the headline numbers load under it); the weekly and monthly archive lists sit below. Tips, news and explainers are Markdown stories in the same feed.
+- **Report article:** plain blog text: headline, cover with its date, a Key points box, paragraphs, then simple tables (leaderboard, day by day or week by week, markets, price bands, picks) and a short written note on each tipster's form (streak, cold run, off a cold start). No charts, tiles or scroll animations. A skeleton shaped like the article shows while the figures are counted.
+- **Separate articles:** every week and every month is its own page; there is no week or month switcher.
 - **Price chips:** write a decimal price as `[[1.85]]` in Markdown. Decimal only; a chip is market data, never a recommendation (rule 1).
-- **Type:** Satoshi, 700 for headlines.
-- **Motion:** a thin reading-progress line and a slow image zoom on hover; `prefers-reduced-motion` turns them off.
-- **Responsive:** rail and top stories stack under 1100 px; the header, tiles and feed collapse again under 720 px.
-
-The blog styling lives in [`site/src/pages/blog.css`](../site/src/pages/blog.css) and is scoped under `.fj` (plus `html.fj-on` only while a blog route is mounted). `useJournalMeta` adds that class, switches `theme-color` to the product canvas and restores it when leaving. The design-system changelog has entries for this surface.
 
 ## Writing a story
 
@@ -73,6 +66,10 @@ Put image files under `site/public/blog/…` and reference them with a root path
 4. No database, server or CMS is involved. The page reads the posts from the Vite bundle; search and link previews read the pre-rendered HTML.
 
 The story appears at `/blog/<slug>` automatically; no index edit is needed. To preview locally run `cd site && npm run dev` and open `/blog`.
+
+## Tipster reports (weekly and monthly)
+
+`/blog/tipster-report-week` and `/blog/tipster-report-month` are always the running week (Monday to Sunday) and calendar month, India time, rebuilt in the browser every minute from settled tips (`GET /api/tips?record=1&from=&to=`: settled and open tips of the window, no post text). Past windows keep a permanent page: `tipster-report-week-2026-12-14` (the Monday), `tipster-report-month-2026-11`. All figures are counted in `site/packages/engine/tip-report.js` (hand-computed tests in `site/tests/tip-report.test.mjs`); the sentences only report them. A pick belongs to the window it was posted in. Form tags: streak (3+ wins in a row to close), cold (3+ losses), off a cold start (opened 0-3 or worse, finished in profit), faded, back in form, too few picks (under 3 decided). Covers are `site/public/blog/covers/tipster-{week,month}.webp`. A story's share image is its own `cover` (fallback `notebook.svg`); crawlers read it from the pre-rendered head (`seo.mjs`). Social networks do not render SVG, so give a story a PNG, JPG or WebP cover if it should preview.
 
 ## Implementation map
 
