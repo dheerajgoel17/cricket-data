@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-21 01:00 IST
+# Cricket value bets - 2026-12-21 02:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 26 prices
-- **smarkets**: ok, 423 prices
+- **smarkets**: ok, 456 prices
 - **feedk**: ok, 175 prices, 5 events
 - **feedl**: ok, 812 prices, 30 events
-- **feedg**: ok, 32 prices, 5 events
+- **feedg**: ok, 48 prices, 6 events
 - **feedf**: ok, 202 prices, 6 events
-- **feedh**: ok, 2274 prices, 62 events
+- **feedh**: ok, 2323 prices, 63 events
 - **feede**: ok, 1302 prices, 26 events
 - **feedj**: ok, 748 prices, 13 events
-- **feedi**: ok, 3093 prices, 41 events
+- **feedi**: ok, 3090 prices, 41 events
 
-Matches starting in next 168h: **39**, markets priced: **589**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **40**, markets priced: **599**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,8 +37,8 @@ Matches starting in next 168h: **39**, markets priced: **589**, value bets: **7*
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-21 13:45 IST Melbourne Stars vs Brisbane Heat / To score at least 50 Runs / Paul Walter 50+ yes @ 7.50 (feedk_leoal): edge 48.5%, model 0.1563, market 0.2321
-- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 34.2%, model 0.11, market 0.1285
+- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 32.8%, model 0.1063, market 0.1285
 
 Unmatched team names (add to mappings/teams.csv): Amucc (male), Delhi U23 (male), Melbourne Pirates (male), Melbourne Wolves (male), Punjab U23 (male), Tamil Nadu U23 (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female), Uttar Pradesh U23 (male), Victorian Royals (male)
 
-Runtime 316.1s. Snapshot: `odds_20261220T193040Z.jsonl.gz`
+Runtime 324.1s. Snapshot: `odds_20261220T203046Z.jsonl.gz`
