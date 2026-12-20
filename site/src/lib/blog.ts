@@ -44,7 +44,7 @@ export const BLOG_POSTS: BlogPost[] = sortBlogPosts(
       slug: doc.slug,
       title: doc.title,
       excerpt: doc.excerpt || "",
-      category: doc.category || "Journal",
+      category: doc.category || "Blog",
       date: doc.date || "",
       author: doc.author || "The Fancy Desk",
       cover: doc.cover || "/blog/covers/notebook.svg",
@@ -69,8 +69,8 @@ export const formatBlogDate = (date: string) => {
   return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 };
 
-/** The story's share title (the Journal masthead is the brand; the page title still names Fancy.cash for search). */
-export const blogDocumentTitle = (post?: BlogPost) => post ? `${post.title} | Fancy.cash` : "Fancy.cash Journal: cricket notes, markets and the stories around them";
+/** The story's share title keeps the Fancy.cash name for search. */
+export const blogDocumentTitle = (post?: BlogPost) => post ? `${post.title} | Fancy.cash` : "Fancy.cash Blog: cricket tips and tipster reports";
 
 /** "Today", "3d ago", else the date: stories are filed by day, so nothing finer is claimed. */
 export const blogAgo = (date: string, now = Date.now()) => {

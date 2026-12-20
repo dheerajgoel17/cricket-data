@@ -1,15 +1,15 @@
-# Fancy.cash Journal (the blog)
+# Fancy.cash Blog
 
-**The Journal is its own site in Fancy.cash colours, the way a bookmaker's news site sits beside its sportsbook.** It is the Fancy.cash blog: tips when there are some, and also tipster news, the tipster competition, tipster track records, explainers and product updates. It has its own header (brand, sections, one button back to the stats), its own footer and no product chrome (no Shell, tab bar, search, filters or stats rail). A direct visit does not wait for the stats data files.
+**The blog is its own editorial surface in Fancy.cash colours.** It carries tips when there are some, tipster news and track records, explainers and product updates. It has its own header, section navigation and footer, with no product Shell or tab bar. A direct visit does not wait for the stats data files.
 
-**Hosts.** On the product host it lives at `/blog` and `/blog/<slug>`. On a `blog.` host (for example `blog.<your domain>`, added to the same Vercel project as a domain) it lives at the root: `/` and `/<slug>`, set by the two host-conditioned rewrites in `site/vercel.json`; `isBlogHost` in `site/src/lib/blog-host.ts` makes the app render the Journal routes and build every link for the host it is on (`blogStoryHref`, `blogSectionHref`, `productHref`). `/blog/...` on the blog host redirects to the root form. Static HTML, canonicals and the sitemap are still the `/blog/...` pages on the product host: when the subdomain goes live, decide whether its canonical is the blog host (then `seo.mjs` and `build_sitemap` need a blog base URL) or the product host (nothing to change). Setting up the domain (DNS, adding it in Vercel) is done by hand.
+**Hosts.** On the product host it lives at `/blog` and `/blog/<slug>`. On a `blog.` host (for example `blog.<your domain>`, added to the same Vercel project as a domain) it lives at the root: `/` and `/<slug>`, set by the two host-conditioned rewrites in `site/vercel.json`; `isBlogHost` in `site/src/lib/blog-host.ts` makes the app render the blog routes and build every link for the host it is on (`blogStoryHref`, `blogSectionHref`, `productHref`). `/blog/...` on the blog host redirects to the root form. Static HTML, canonicals and the sitemap are still the `/blog/...` pages on the product host: when the subdomain goes live, decide whether its canonical is the blog host (then `seo.mjs` and `build_sitemap` need a blog base URL) or the product host (nothing to change). Setting up the domain (DNS, adding it in Vercel) is done by hand.
 
 ## Design at a glance
 
-The Journal uses the Fancy.cash fonts and green with a light reading canvas, dark masthead and footer. Its scoped `.journal` rules live in `site/src/index.css`; report tables still use the shared table and skeleton styles. It has its own header (brand, Latest / Weekly report / Monthly report, and an `Open fancy.cash` button) and footer, with no stats sidebar or tab bar (`JournalLayout` in `site/src/pages/Blog.tsx`).
+The blog uses the Fancy.cash dark palette, fonts and green accent. Its scoped `.journal` CSS rules live in `site/src/index.css`; report tables still use the shared table and skeleton styles. A slim header and a left section rail frame the listing and articles on desktop. The rail disappears on phones. The blog has no stats Shell or tab bar. `BlogLayout`, `BlogArticleFrame`, `BlogCover` and `BlogSectionHeading` live in `site/src/components/app/blog-editorial.tsx` and use shared shadcn Card and Button primitives.
 
-- **Home:** a visible publication title and section navigation, then a weekly lead story beside the monthly story. Published Markdown stories appear in a separate latest-stories grid; weekly and monthly archive lists sit below. Each report's date range is in the editorial copy, not over its cover artwork.
-- **Report article:** category, headline, standfirst, byline and cover lead into a narrow reading column. A related-reading rail sits beside it on wide screens and follows the article on phones. The body has key points, paragraphs, simple tables (leaderboard, day by day or week by week, markets, price bands, picks) and a written note on each tipster's form. No charts or scroll animations. A skeleton shaped like the article shows while the figures are counted.
+- **Home:** a compact page title and section navigation, then a large weekly cover story beside compact monthly and previous-week headlines. Published Markdown stories appear in a separate latest-stories grid; weekly and monthly archive lists sit below.
+- **Report article:** category, headline, standfirst, byline and cover lead into a narrow reading column. Related reports follow the article. The body has key points, paragraphs, simple tables (leaderboard, day by day or week by week, markets, price bands, picks) and a written note on each tipster's form. No charts or scroll animations. A skeleton shaped like the article shows while the figures are counted.
 - **Separate articles:** every week and every month is its own page; there is no week or month switcher.
 - **Price chips:** write a decimal price as `[[1.85]]` in Markdown. Decimal only; a chip is market data, never a recommendation (rule 1).
 
@@ -77,7 +77,7 @@ The story appears at `/blog/<slug>` automatically; no index edit is needed. To p
 | --- | --- |
 | Markdown/frontmatter parser, reading time | `site/packages/engine/blog.js` |
 | Post loader, metadata helpers | `site/src/lib/blog.ts` |
-| Index and story UI | `site/src/pages/Blog.tsx` |
+| Index and story UI | `site/src/pages/Blog.tsx`, `site/src/components/app/blog-editorial.tsx` |
 | Scoped editorial design | `.journal*` rules in `site/src/index.css` |
 | Routes (`/blog`, `/blog/:slug`; `/`, `/:slug` on a `blog.` host) | `site/src/App.tsx` (outside `Shell`), `site/src/lib/blog-host.ts`, `site/vercel.json` |
 | Direct-visit data bypass | `site/src/lib/data.tsx`, `site/src/main.tsx` |

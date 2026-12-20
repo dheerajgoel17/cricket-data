@@ -1,4 +1,4 @@
-// Tipster reports for the Journal: one week or one month of settled tips as a record, a form guide and a picks table.
+// Tipster reports for the blog: one week or one month of settled tips as a record, a form guide and a picks table.
 // Pure; no DOM. Every number is counted from the settled tips handed in (never from a model); the sentences are built from those counts.
 // Windows are calendar weeks (Monday to Sunday) and months in India Standard Time, so a report reads the same wherever it is opened.
 // Units are the feed's flat paper units: a back's stake, a lay's liability (see tips.js). Pushes and voids never count as a win or a loss.
@@ -339,7 +339,7 @@ export function buildReport({ kind, key, tips = [], prev = [], now = Date.now() 
   return report;
 }
 
-/** The slugs of the Journal's tipster reports: the two live ones (always the running week and month) and a permanent one per past window. */
+/** The slugs of the blog's tipster reports: the two live ones (always the running week and month) and a permanent one per past window. */
 export const REPORT_LIVE = { week: "tipster-report-week", month: "tipster-report-month" };
 export const reportSlug = (kind, key) => `tipster-report-${kind}-${key}`;
 /** A report slug read back: { kind, key } (key null for the live one), or null when the slug is not a report. */

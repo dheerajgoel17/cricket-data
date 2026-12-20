@@ -23,7 +23,7 @@ import { isBlogHost } from "@/lib/blog-host";
 const DesignSystem = lazy(() => import("@/pages/DesignSystem").then(({ DesignSystemPage }) => ({ default: DesignSystemPage })));
 const designHost = DESIGN_SYSTEM_HOST;
 const isDesignPage = location.hostname === designHost;
-const isJournal = isBlogHost() || /^\/blog(?:\/|$)/.test(location.pathname);
+const isBlog = isBlogHost() || /^\/blog(?:\/|$)/.test(location.pathname);
 if (isDesignPage) {
   document.documentElement.classList.replace("dark", "design-light");
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", "light");
@@ -42,7 +42,7 @@ function DesignAuthHandoff() {
 
 const client = new QueryClient({ defaultOptions: { queries: { staleTime: 5 * 60_000, refetchOnWindowFocus: false, retry: 1 } } });
 // Design host needs feeds for GlobalSearch; product host prefetches by route as before.
-if (!isJournal && (isDesignPage || !/^\/design-system\/?$/.test(location.pathname))) prefetchFeeds(client, isDesignPage ? "/" : location.pathname);
+if (!isBlog && (isDesignPage || !/^\/design-system\/?$/.test(location.pathname))) prefetchFeeds(client, isDesignPage ? "/" : location.pathname);
 window.addEventListener("vite:preloadError", (e) => { e.preventDefault(); reportError("chunk"); reloadOnce(); });
 window.addEventListener("error", (e) => reportError("script", e.error ?? e.message));
 window.addEventListener("unhandledrejection", (e) => reportError("promise", e.reason)); // a script of an older deploy is gone: the new deploy has the page, so reload once
@@ -79,7 +79,7 @@ createRoot(document.getElementById("root")!).render(
         <TooltipProvider>
           <BrowserRouter>
             <AuthProvider>
-              <DataProvider bypass={isJournal}><App /></DataProvider>
+              <DataProvider bypass={isBlog}><App /></DataProvider>
               <SignInSheet />
             </AuthProvider>
           </BrowserRouter>

@@ -61,10 +61,10 @@ test("every page gets its own title, description, canonical link and structured 
   assert.doesNotMatch(render(TPL, by[""]), /href="\/privacy|href="\/docs|href="\/terms/);
 });
 
-test("Fancy.cash Journal is pre-rendered: an index of stories and article pages with Article metadata and real tables", () => {
+test("Fancy.cash Blog is pre-rendered: an index of stories and article pages with Article metadata and real tables", () => {
   const by = Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: [] }));
   const indexHtml = render(TPL, by.blog);
-  assert.match(indexHtml, /<title>Fancy\.cash Journal: cricket notes, markets and the stories around them<\/title>/);
+  assert.match(indexHtml, /<title>Fancy\.cash Blog: cricket tips and tipster reports<\/title>/);
   assert.match(indexHtml, /<link rel="canonical" href="https:\/\/fancy\.cash\/blog"/);
   assert.match(indexHtml, /href="\/blog\/tipster-report-week"/);
   const report = render(TPL, by["blog/tipster-report-month"]);

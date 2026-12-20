@@ -162,7 +162,7 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Skeletons | `skeletons.tsx` | Route-shaped loading |
 | Sheets / drawers | shadcn `Sheet` | Filters, game detail — not primary navigation |
 | Tab bar / sidebar | `IosTabBar`, desktop source list | Shell chrome |
-| Journal editorial layout | `JournalLayout`, `ReportCard`, `JournalRail` (`pages/Blog.tsx`) with scoped `.journal*` rules in `index.css` | Blog listing and article routes only; light reading canvas, dark masthead, shared brand/type and report tables |
+| Blog editorial layout | `BlogLayout`, `BlogArticleFrame`, `BlogCover`, `BlogSectionHeading` (`components/app/blog-editorial.tsx`) built on shadcn `Card` and `Button`; scoped `.journal*` rules in `index.css` | Blog listing and article routes only; dark reading canvas, left section rail, lead story and report tables. Catalogue preview under Data. |
 
 See [Floating navigation dock](#floating-navigation-dock) for the shared app and mobile web behavior.
 | Star / save | `star.tsx` (Heroicons) | Saved props / players / teams |

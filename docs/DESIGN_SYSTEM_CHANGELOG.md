@@ -15,10 +15,10 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
-### 2026-12-20 — Journal editorial hierarchy
+### 2026-12-20 — Blog editorial hierarchy
 
-- **Path:** `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
-- **Change:** the existing Journal routes use a light reading canvas with a dark masthead, a weekly lead report beside the monthly report, editorial archive rows, and a narrower article column with related reading. Report figures and tables still come from the same engine and shared components. The design-host guidance links to the Journal and documents its scoped pattern.
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
+- **Change:** the existing blog routes use a dark reading canvas, a desktop section rail, a large weekly lead report beside compact monthly and previous-week headlines, editorial archive rows, and a narrow article column with related reading. `BlogLayout`, `BlogArticleFrame`, `BlogCover` and `BlogSectionHeading` centralize the frame; listing and rail cards use shadcn `Card`, and actions use shadcn `Button`. The catalogue previews the shared heading and cover. Visible branding says Blog throughout.
 - **Callers:** `/blog` and `/blog/<slug>` on the product host, plus root and story routes on the blog host. Review at phone and desktop widths.
 
 ### 2026-12-19 — Fancy.cash Journal: brand alignment

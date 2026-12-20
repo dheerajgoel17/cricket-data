@@ -15,7 +15,7 @@ const linkRel = (rel: string, href: string) => {
 };
 
 let share = { image: "", description: "" };
-/** A page with its own share picture and description (a Journal story): set while it is open, `syncMeta` reads it. */
+/** A page with its own share picture and description (a blog story): set while it is open, `syncMeta` reads it. */
 export const useShare = (image: string, description: string) => useEffect(() => {
   share = { image, description };
   syncMeta(location.pathname);
