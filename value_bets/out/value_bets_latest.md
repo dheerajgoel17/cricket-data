@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-21 07:59 IST
+# Cricket value bets - 2026-12-21 08:11 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -9,12 +9,12 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedk**: ok, 215 prices, 4 events
 - **feedl**: ok, 729 prices, 28 events
 - **feedg**: ok, 32 prices, 4 events
-- **feedf**: ok, 314 prices, 8 events
 - **feedh**: ok, 2148 prices, 54 events
+- **feedf**: ok, 314 prices, 8 events
 - **feede**: ok, 1198 prices, 24 events
-- **feedi**: ok, 1237 prices, 25 events
+- **feedi**: ok, 1236 prices, 24 events
 
-Matches starting in next 168h: **34**, markets priced: **493**, value bets: **5** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **32**, markets priced: **418**, value bets: **5** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -33,8 +33,8 @@ Matches starting in next 168h: **34**, markets priced: **493**, value bets: **5*
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-21 13:45 IST Melbourne Stars vs Brisbane Heat / To score at least 50 Runs / Paul Walter 50+ yes @ 7.50 (feedk_leoal): edge 42.5%, model 0.1563, market 0.2177
-- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 34.2%, model 0.1101, market 0.1285
+- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 33.0%, model 0.1069, market 0.1285
 
 Unmatched team names (add to mappings/teams.csv): Amucc (male), Delhi U23 (male), Melbourne Pirates (male), Punjab U23 (male), Tamil Nadu U23 (male), Tasmania (W) (female), Uttar Pradesh U23 (male), Victorian Royals (male)
 
-Runtime 280.4s. Snapshot: `odds_20261221T022906Z.jsonl.gz`
+Runtime 176.2s. Snapshot: `odds_20261221T024107Z.jsonl.gz`
