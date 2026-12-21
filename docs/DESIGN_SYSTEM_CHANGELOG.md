@@ -1561,3 +1561,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/pages/{Blog.tsx,TipsterReport.tsx}`, `site/src/lib/{tip-report-feed.ts,title.ts}`, `site/src/index.css` (`.journal-prose`), `site/packages/engine/tip-report.js`, `site/public/blog/covers/tipster-{week,month}.webp`. The bespoke `blog.css` light theme is removed.
 - **Change:** the Journal drops its own palette and uses the app's tokens, `Card`, `Table`, `Section`, `DirectoryList` and `Skeleton`; its frame is a slim header and a footer (no sidebar or tab bar). A weekly and a monthly tipster record, each week and month its own article, as plain blog text and tables with a report skeleton and a date over the cover. A story's share image and description come from the story (`useShare`).
 - **Callers:** `/blog`, `/blog/tipster-report-*`, and the `blog.` host. No new shared component; `ReportSkeleton` stays in the report page file.
+
+### 2026-12-21 — Blog reports as articles
+- **Path:** `site/src/pages/{Blog.tsx,TipsterReport.tsx,DesignSystem.tsx}`, `site/src/index.css`, `docs/{JOURNAL.md,DESIGN_SYSTEM.md}`.
+- **Change:** finished weekly and monthly reports use the compact cricket story teaser in one date-ordered list. Report articles keep selected calls and a supporting timeline table; the archive list and record appendix are removed. The design catalogue describes the slimmer article recipe.
+- **Callers:** `/blog`, the Tipster reports category, and weekly and monthly report articles. No shared component API or token changed.

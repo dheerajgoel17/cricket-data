@@ -13,20 +13,22 @@ describe("tipster report article", () => {
   const originalFetch = globalThis.fetch;
   afterEach(() => { globalThis.fetch = originalFetch; });
 
-  it("leads with published calls and prose, then keeps the complete record in an appendix", () => {
+  it("leads with published calls and prose without a record appendix", () => {
     const report = buildReport({ kind: "week", key: "2026-12-14", now: Date.parse("2026-12-21T00:00:00Z"), tips: [
       { ...base, id: "settled", status: "won", pnl_u: 1, note: "Batting position changed before the match." },
       { ...base, id: "open", status: "open", pnl_u: null, posted_at: "2026-12-16T10:00:00Z", note: "The next game is at a different ground." },
     ] as never[] }) as unknown as Report;
-    render(<ReportBody report={report} />);
+    render(<ReportBody report={report} news={[{ title: "Match preview", url: "https://example.invalid/story", snippet: '<a href="https://example.invalid">Read more</a>' }]} />);
     expect(screen.getByRole("heading", { name: "The week in context" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Tips still on the board" })).toBeInTheDocument();
     expect(screen.getByText(/The next game is at a different ground/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "The calls behind the record" })).toBeInTheDocument();
     expect(screen.getByText(/Batting position changed before the match/)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "The record book" })).toBeInTheDocument();
-    expect(screen.getByText("Markets, prices and every settled tip")).toBeInTheDocument();
-    expect(screen.getAllByRole("table", { hidden: true })).toHaveLength(5);
+    expect(screen.getByRole("link", { name: "Match preview" })).toHaveAttribute("href", "https://example.invalid/story");
+    expect(screen.queryByText(/<a href/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "The record book" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Markets, prices and every settled tip")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("table")).toHaveLength(1);
   });
 
   it("includes only dated, relevant external coverage when a fixture is named", async () => {
