@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2026-12-21T07:30:46Z",
- "generated_at_ist": "2026-12-21 13:00 IST",
- "runtime_secs": 99.0,
+ "generated_at_utc": "2026-12-21T08:30:44Z",
+ "generated_at_ist": "2026-12-21 14:00 IST",
+ "runtime_secs": 87.1,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-21",
-  "commit": "3e427f7220"
+  "commit": "a2469144a4"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 10,
-   "secs": 0.3,
-   "listed": 10,
+   "rows": 8,
+   "secs": 0.6,
+   "listed": 9,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-21T07:30:46Z"
+   "last_ok_utc": "2026-12-21T08:30:44Z"
   },
   "smarkets": {
    "status": "ok",
    "rows": 202,
-   "secs": 1.2,
-   "listed": 20,
-   "last_ok_utc": "2026-12-21T07:30:46Z"
+   "secs": 0.7,
+   "listed": 18,
+   "last_ok_utc": "2026-12-21T08:30:44Z"
   },
   "feedl": {
    "status": "ok",
    "rows": 353,
-   "secs": 3.4,
-   "listed": 61,
+   "secs": 3.0,
+   "listed": 57,
    "events": 5,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-21T07:30:46Z"
+   "last_ok_utc": "2026-12-21T08:30:44Z"
   },
   "feedk": {
    "status": "ok",
-   "rows": 215,
-   "secs": 11.2,
-   "listed": 7,
-   "events": 4,
+   "rows": 155,
+   "secs": 7.9,
+   "listed": 6,
+   "events": 3,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-21T07:30:46Z"
+   "last_ok_utc": "2026-12-21T08:30:44Z"
   },
   "feede": {
    "status": "ok",
    "rows": 164,
-   "secs": 17.3,
-   "listed": 6,
-   "events": 6,
+   "secs": 13.7,
+   "listed": 5,
+   "events": 5,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-21T07:30:46Z"
+   "last_ok_utc": "2026-12-21T08:30:44Z"
   },
   "feedg": {
    "status": "ok",
    "rows": 24,
-   "secs": 18.5,
-   "listed": 75,
+   "secs": 15.0,
+   "listed": 70,
    "events": 3,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-21T07:30:46Z"
-  },
-  "feedj": {
-   "status": "ok",
-   "rows": 325,
-   "secs": 29.1,
-   "listed": 13,
-   "events": 3,
-   "books": [
-    "bc.game"
-   ],
-   "last_ok_utc": "2026-12-21T07:30:46Z"
-  },
-  "feedh": {
-   "status": "ok",
-   "rows": 624,
-   "secs": 33.1,
-   "listed": 19,
-   "events": 6,
-   "books": [
-    "Dafabet"
-   ],
-   "last_ok_utc": "2026-12-21T07:30:46Z"
+   "last_ok_utc": "2026-12-21T08:30:44Z"
   },
   "feedf": {
    "status": "ok",
-   "rows": 238,
-   "secs": 37.7,
-   "listed": 9,
-   "events": 6,
+   "rows": 230,
+   "secs": 20.1,
+   "listed": 8,
+   "events": 3,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-21T07:30:46Z"
+   "last_ok_utc": "2026-12-21T08:30:44Z"
+  },
+  "feedj": {
+   "status": "ok",
+   "rows": 414,
+   "secs": 27.0,
+   "listed": 11,
+   "events": 4,
+   "books": [
+    "bc.game"
+   ],
+   "last_ok_utc": "2026-12-21T08:30:44Z"
+  },
+  "feedh": {
+   "status": "ok",
+   "rows": 624,
+   "secs": 28.8,
+   "listed": 20,
+   "events": 6,
+   "books": [
+    "Dafabet"
+   ],
+   "last_ok_utc": "2026-12-21T08:30:44Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 944,
-   "secs": 59.9,
-   "listed": 27,
-   "events": 12,
+   "rows": 932,
+   "secs": 46.8,
+   "listed": 25,
+   "events": 10,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-21T07:30:46Z"
+   "last_ok_utc": "2026-12-21T08:30:44Z"
   }
  },
- "snapshot": "odds_20261221T073046Z.jsonl.gz",
+ "snapshot": "odds_20261221T083044Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -197,74 +197,74 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 7,
-  "rows_in_window": 2960,
-  "selections_with_model": 1108,
-  "selections_with_market_fair": 1170,
-  "markets_in_window": 190,
-  "value_bets": 9,
+  "events_in_window": 6,
+  "rows_in_window": 2963,
+  "selections_with_model": 1061,
+  "selections_with_market_fair": 1133,
+  "markets_in_window": 183,
+  "value_bets": 8,
   "dropped_by_filter": {
-   "model_market_gap": 569,
-   "odds_range": 88,
+   "model_market_gap": 565,
+   "odds_range": 87,
    "rarely_selected": 5,
    "policy_max_odds": 1,
    "small_sample": 8,
-   "suspect_edge": 2,
-   "model_only_no_market": 11,
-   "model_disagrees": 4,
+   "suspect_edge": 1,
+   "model_disagrees": 2,
    "loose_name_match": 2,
-   "policy_min_edge": 2
+   "policy_min_edge": 2,
+   "model_only_no_market": 1
   },
-  "suspect_edges": 2,
+  "suspect_edges": 1,
   "innings_milestones_unmodelled": 40,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 334,
+    "n_prices": 365,
     "mean_model_p": 0.082,
     "mean_market_p": 0.065,
-    "mean_logit_diff_model_minus_market": 0.513,
-    "mean_abs_logit_diff": 0.734,
-    "corr": 0.81
+    "mean_logit_diff_model_minus_market": 0.48,
+    "mean_abs_logit_diff": 0.703,
+    "corr": 0.815
    },
    "batter_milestone": {
-    "n_prices": 456,
-    "mean_model_p": 0.462,
-    "mean_market_p": 0.472,
-    "mean_logit_diff_model_minus_market": -0.084,
-    "mean_abs_logit_diff": 0.567,
+    "n_prices": 430,
+    "mean_model_p": 0.475,
+    "mean_market_p": 0.482,
+    "mean_logit_diff_model_minus_market": -0.052,
+    "mean_abs_logit_diff": 0.569,
     "corr": 0.991
    },
    "top_bowler_match": {
-    "n_prices": 342,
+    "n_prices": 344,
     "mean_model_p": 0.049,
-    "mean_market_p": 0.042,
+    "mean_market_p": 0.041,
     "mean_logit_diff_model_minus_market": -0.45,
-    "mean_abs_logit_diff": 1.417,
-    "corr": 0.053
-   },
-   "top_batter_match": {
-    "n_prices": 475,
-    "mean_model_p": 0.029,
-    "mean_market_p": 0.03,
-    "mean_logit_diff_model_minus_market": -0.118,
-    "mean_abs_logit_diff": 0.779,
-    "corr": 0.708
+    "mean_abs_logit_diff": 1.437,
+    "corr": 0.059
    },
    "top_bowler_team": {
-    "n_prices": 221,
-    "mean_model_p": 0.115,
+    "n_prices": 239,
+    "mean_model_p": 0.114,
     "mean_market_p": 0.109,
-    "mean_logit_diff_model_minus_market": -0.033,
-    "mean_abs_logit_diff": 0.415,
-    "corr": 0.653
+    "mean_logit_diff_model_minus_market": -0.048,
+    "mean_abs_logit_diff": 0.422,
+    "corr": 0.647
+   },
+   "top_batter_match": {
+    "n_prices": 477,
+    "mean_model_p": 0.029,
+    "mean_market_p": 0.03,
+    "mean_logit_diff_model_minus_market": -0.123,
+    "mean_abs_logit_diff": 0.803,
+    "corr": 0.713
    },
    "batter_runs": {
     "n_prices": 418,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.311,
-    "corr": 0.328
+    "mean_abs_logit_diff": 0.312,
+    "corr": 0.302
    },
    "batter_sixes": {
     "n_prices": 97,
@@ -293,22 +293,6 @@
   }
  },
  "events_in_window": [
-  {
-   "event": "male|Brisbane Heat|Melbourne Stars|2026-12-21",
-   "start_ist": "2026-12-21 13:45 IST",
-   "format": "T20",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Brisbane Heat",
-    "Melbourne Stars"
-   ],
-   "sources": [
-    "feedf_f",
-    "feedk_leoal",
-    "moviodds_bet365",
-    "smarkets"
-   ]
-  },
   {
    "event": "male|amucc|victorian royals|2026-12-21",
    "start_ist": "2026-12-22 04:30 IST",
@@ -400,6 +384,7 @@
     "feede_lb",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedl",
     "moviodds_bet365",
     "smarkets"
@@ -487,63 +472,6 @@
    "format": "T20",
    "gender": "male",
    "market_type": "batter_runs",
-   "market": "Oliver Davies Runs Adv",
-   "team_scope": "",
-   "selection": "Oliver Davies under 18.5",
-   "player_matched_as": "O Davies",
-   "player_id": "0ea54eca",
-   "player_team": "Sydney Sixers",
-   "stat": "runs",
-   "inn": 0,
-   "line": 18.5,
-   "side": "under",
-   "best_odds": 1.909,
-   "best_source": "feedg_f",
-   "effective_odds_after_commission": 1.909,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0502,
-   "implied_prob": 0.5238,
-   "fair_odds": 1.815,
-   "fair_prob": 0.551,
-   "model_prob": 0.6135,
-   "market_prob": 0.4998,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0518,
-   "edge_pct": 5.18,
-   "kelly_quarter_stake_pct": 1.42,
-   "n_sources": 7,
-   "confidence": "medium",
-   "why": "Model 61% vs market 50% for under 18.5 runs; form 19.1 runs/inn recency-weighted T20 (n_eff 11.4; last 5: 7, 35, 2, 26, 36), bats in 92% of games played; at Sydney Cricket Ground, Sydney: 3 inns avg 6.0; vs Melbourne Renegades: 5 inns avg 18.6; context adj: opposition strength +4%; weather: high humidity 75%",
-   "notes": "7 market source(s) for fair price; model 0.613 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
-   "model_detail": {
-    "n_eff": 11.4,
-    "expected": 20.41,
-    "nb_alpha": 1.213,
-    "p_bats_or_bowls": 0.919,
-    "venue_matched": "sydney cricket ground",
-    "context_terms": [
-     "p_bat",
-     "oppstr_runs"
-    ]
-   },
-   "rain_risk": false,
-   "weather": {
-    "rain_prob_max_pct": 0,
-    "rain_mm_in_window": 0.0,
-    "humidity_pct": 75,
-    "cloud_pct": 2,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "male|Melbourne Renegades|Sydney Sixers|2026-12-22",
-   "match": "Sydney Sixers vs Melbourne Renegades",
-   "start_utc": "2026-12-22T08:15:00Z",
-   "start_ist": "2026-12-22 13:45 IST",
-   "format": "T20",
-   "gender": "male",
-   "market_type": "batter_runs",
    "market": "O Davies  Run Adv",
    "team_scope": "",
    "selection": "O Davies under 18.5",
@@ -561,18 +489,18 @@
    "back_liquidity": null,
    "overround": 0.0502,
    "implied_prob": 0.5238,
-   "fair_odds": 1.815,
-   "fair_prob": 0.551,
+   "fair_odds": 1.812,
+   "fair_prob": 0.5519,
    "model_prob": 0.6135,
-   "market_prob": 0.4998,
+   "market_prob": 0.5015,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0518,
-   "edge_pct": 5.18,
-   "kelly_quarter_stake_pct": 1.42,
+   "edge": 0.0536,
+   "edge_pct": 5.36,
+   "kelly_quarter_stake_pct": 1.47,
    "n_sources": 7,
    "confidence": "medium",
    "why": "Model 61% vs market 50% for under 18.5 runs; form 19.1 runs/inn recency-weighted T20 (n_eff 11.4; last 5: 7, 35, 2, 26, 36), bats in 92% of games played; at Sydney Cricket Ground, Sydney: 3 inns avg 6.0; vs Melbourne Renegades: 5 inns avg 18.6; context adj: opposition strength +4%; weather: high humidity 75%",
-   "notes": "7 market source(s) for fair price; model 0.613 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
+   "notes": "7 market source(s) for fair price; model 0.613 vs market 0.501; assumes bet void if player doesn't bat/bowl - check book rules",
    "model_detail": {
     "n_eff": 11.4,
     "expected": 20.41,
@@ -601,40 +529,40 @@
    "format": "ODI",
    "gender": "female",
    "market_type": "batter_milestone",
-   "market": "To score 50 - Sune Luus",
+   "market": "To score 50 - Harmanpreet Kaur",
    "team_scope": "",
-   "selection": "Sune Luus 50+ yes",
-   "player_matched_as": "Sune Luus",
-   "player_id": "6d76bc23",
-   "player_team": "South Africa Women",
+   "selection": "Harmanpreet Kaur 50+ no",
+   "player_matched_as": "Harmanpreet Kaur",
+   "player_id": "53cd8da6",
+   "player_team": "India Women",
    "stat": "runs",
    "inn": 0,
    "line": 49.5,
-   "side": "over",
-   "best_odds": 5.0,
+   "side": "under",
+   "best_odds": 1.5,
    "best_source": "feedi_d",
-   "effective_odds_after_commission": 5.0,
+   "effective_odds_after_commission": 1.5,
    "lay_odds": null,
    "back_liquidity": null,
-   "overround": 0.0569,
-   "implied_prob": 0.2,
-   "fair_odds": 4.272,
-   "fair_prob": 0.2341,
-   "model_prob": 0.2115,
-   "market_prob": 0.2525,
+   "overround": 0.0667,
+   "implied_prob": 0.6667,
+   "fair_odds": 1.412,
+   "fair_prob": 0.7082,
+   "model_prob": 0.7829,
+   "market_prob": 0.6471,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.1703,
-   "edge_pct": 17.03,
-   "kelly_quarter_stake_pct": 1.06,
+   "edge": 0.0624,
+   "edge_pct": 6.24,
+   "kelly_quarter_stake_pct": 2.0,
    "n_sources": 4,
    "confidence": "medium",
-   "why": "Model 21% vs market 25% for 50+ runs; form 32.5 runs/inn recency-weighted ODI (n_eff 30.3; last 5: 33, 55, 1, 54, 67), bats in 93% of games played; at Mangaung Oval, Bloemfontein: 1 inns avg 93.0",
-   "notes": "4 market source(s) for fair price; model 0.211 vs market 0.253; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "why": "Model 78% vs market 65% for 50+ runs; form 44.9 runs/inn recency-weighted ODI (n_eff 23.4; last 5: 98, 110, 126, 25, 54), bats in 85% of games played; vs South Africa Women: 2 inns avg 42.0",
+   "notes": "4 market source(s) for fair price; model 0.783 vs market 0.647; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
    "model_detail": {
-    "n_eff": 30.3,
-    "expected": 33.21,
+    "n_eff": 23.4,
+    "expected": 36.46,
     "nb_alpha": 1.313,
-    "p_bats_or_bowls": 0.927,
+    "p_bats_or_bowls": 0.849,
     "venue_matched": "mangaung oval",
     "context_terms": [
      "p_bat"
@@ -946,27 +874,12 @@
    "selection": "Deepti Sharma",
    "odds": 11.0,
    "source": "feedi_d",
-   "fair_prob": 0.1203,
-   "model_prob": 0.1052,
+   "fair_prob": 0.1205,
+   "model_prob": 0.1058,
    "market_prob": 0.1285,
-   "edge_pct": 32.38,
+   "edge_pct": 32.59,
    "fair_basis": "blend 0.35 model + 0.65 market",
    "market_fair_from": null
-  },
-  {
-   "match": "Melbourne Stars vs Brisbane Heat",
-   "start_ist": "2026-12-21 13:45 IST",
-   "market_type": "batter_milestone",
-   "market": "To score at least 50 Runs",
-   "selection": "Paul Walter 50+ yes",
-   "odds": 7.5,
-   "source": "feedk_leoal",
-   "fair_prob": 0.1869,
-   "model_prob": 0.1563,
-   "market_prob": 0.2119,
-   "edge_pct": 40.15,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "market_fair_from": "anchored on feedk_leoal O/U 20.5 (de-vigged 0.503)"
   }
  ],
  "unmatched_teams": [
@@ -1115,6 +1028,13 @@
     "start": "2026-12-22T13:30:00Z"
    }
   ],
+  "Mitchell Perry": [
+   {
+    "match": "Adelaide Strikers vs Sydney Thunder",
+    "competition": "Big Bash League",
+    "start": "2026-12-23T08:15:00Z"
+   }
+  ],
   "Kishan": [
    {
     "match": "India vs Sri Lanka",
@@ -1183,13 +1103,6 @@
     "match": "Sydney Sixers vs Melbourne Renegades",
     "competition": "Big Bash League",
     "start": "2026-12-22T08:15:00Z"
-   }
-  ],
-  "Mitchell Perry": [
-   {
-    "match": "Adelaide Strikers vs Sydney Thunder",
-    "competition": "Big Bash League",
-    "start": "2026-12-23T08:15:00Z"
    }
   ],
   "Aidan O\u2019Connor": [
@@ -1366,26 +1279,26 @@
   }
  },
  "log": [
-  "[13:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[13:01 IST] history: 25026 matches, last 2026-12-21, players 454825",
-  "[13:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 10, 'secs': 0.3, 'listed': 10}",
-  "[13:02 IST] source smarkets: {'status': 'ok', 'rows': 202, 'secs': 1.2, 'listed': 20}",
-  "[13:02 IST] source feedl: {'status': 'ok', 'rows': 353, 'secs': 3.4, 'listed': 61, 'events': 5}",
-  "[13:02 IST] source feedk: {'status': 'ok', 'rows': 215, 'secs': 11.2, 'listed': 7, 'events': 4}",
-  "[13:02 IST] source feede: {'status': 'ok', 'rows': 164, 'secs': 17.3, 'listed': 6, 'events': 6}",
-  "[13:02 IST] source feedg: {'status': 'ok', 'rows': 24, 'secs': 18.5, 'listed': 75, 'events': 3}",
-  "[13:02 IST] source feedj: {'status': 'ok', 'rows': 325, 'secs': 29.1, 'listed': 13, 'events': 3}",
-  "[13:02 IST] source feedh: {'status': 'ok', 'rows': 624, 'secs': 33.1, 'listed': 19, 'events': 6}",
-  "[13:02 IST] source feedf: {'status': 'ok', 'rows': 238, 'secs': 37.7, 'listed': 9, 'events': 6}",
-  "[13:02 IST] source feedi: {'status': 'ok', 'rows': 944, 'secs': 59.9, 'listed': 27, 'events': 12}",
-  "[13:02 IST] prop model: trained through 2026-12-20, 15 stat/format models",
-  "[13:02 IST] 104 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[13:02 IST] 40 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[13:02 IST] one name per match: 96 rows renamed",
-  "[13:02 IST] book lines: 256 player lines from 8 source(s)",
-  "[13:02 IST] 88 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[13:02 IST] weather: forecasts for 5 events, 0 failed",
-  "[13:02 IST] prop model: 557 prop selections modelled, 86 milestone ladder prices anchored to O/U",
-  "[13:02 IST] ledger upsert model: {'upserted': 9, 'skipped_settled': 0}"
+  "[14:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[14:01 IST] history: 25026 matches, last 2026-12-21, players 454825",
+  "[14:01 IST] source moviodds_bet365: {'status': 'ok', 'rows': 8, 'secs': 0.6, 'listed': 9}",
+  "[14:01 IST] source smarkets: {'status': 'ok', 'rows': 202, 'secs': 0.7, 'listed': 18}",
+  "[14:01 IST] source feedl: {'status': 'ok', 'rows': 353, 'secs': 3.0, 'listed': 57, 'events': 5}",
+  "[14:01 IST] source feedk: {'status': 'ok', 'rows': 155, 'secs': 7.9, 'listed': 6, 'events': 3}",
+  "[14:01 IST] source feede: {'status': 'ok', 'rows': 164, 'secs': 13.7, 'listed': 5, 'events': 5}",
+  "[14:01 IST] source feedg: {'status': 'ok', 'rows': 24, 'secs': 15.0, 'listed': 70, 'events': 3}",
+  "[14:01 IST] source feedf: {'status': 'ok', 'rows': 230, 'secs': 20.1, 'listed': 8, 'events': 3}",
+  "[14:01 IST] source feedj: {'status': 'ok', 'rows': 414, 'secs': 27.0, 'listed': 11, 'events': 4}",
+  "[14:01 IST] source feedh: {'status': 'ok', 'rows': 624, 'secs': 28.8, 'listed': 20, 'events': 6}",
+  "[14:01 IST] source feedi: {'status': 'ok', 'rows': 932, 'secs': 46.8, 'listed': 25, 'events': 10}",
+  "[14:02 IST] prop model: trained through 2026-12-20, 15 stat/format models",
+  "[14:02 IST] 104 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[14:02 IST] 40 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[14:02 IST] one name per match: 96 rows renamed",
+  "[14:02 IST] book lines: 249 player lines from 8 source(s)",
+  "[14:02 IST] 88 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[14:02 IST] weather: forecasts for 4 events, 0 failed",
+  "[14:02 IST] prop model: 505 prop selections modelled, 56 milestone ladder prices anchored to O/U",
+  "[14:02 IST] ledger upsert model: {'upserted': 8, 'skipped_settled': 0}"
  ]
 }
