@@ -15,6 +15,14 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-21 — AndroidAppBanner removed
+
+- **Path:** deleted `site/src/components/app/android-app-banner.tsx`, `site/src/lib/android-app.ts`, `site/src/lib/android-app.test.ts`; `site/src/components/layout/Shell.tsx`, `site/src/pages/DesignSystem.tsx`, `site/src/lib/design-tokens.test.ts`, `site/src/components/design-system/inventory.generated.json`, `.github/workflows/site.yml`, `docs/SITE.md`, `docs/OPERATIONS.md`
+- **Change:** removed the Android web install banner (Download / dismiss strip above the header) and its eligibility and download helpers. `ANDROID_APP_URL` / `VITE_ANDROID_APP_URL` is no longer read. Asset Links + `related_applications` stay for Android App Links.
+- **Callers:** none — product shell and the `/design-system` catalogue no longer mount it.
+
+---
+
 ### 2026-12-20 — Blog color alignment with product
 
 - **Path:** `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
@@ -50,7 +58,6 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
 - **Change:** the existing blog routes use a dark reading canvas, a desktop section rail, a large weekly lead report beside compact monthly and previous-week headlines, editorial archive rows, and a narrow article column with related reading. `BlogLayout`, `BlogArticleFrame`, `BlogCover` and `BlogSectionHeading` centralize the frame; listing and rail cards use shadcn `Card`, and actions use shadcn `Button`. The catalogue previews the shared heading and cover. Visible branding says Blog throughout.
 - **Callers:** `/blog` and `/blog/<slug>` on the product host, plus root and story routes on the blog host. Review at phone and desktop widths.
-
 ### 2026-12-19 — Fancy.cash Journal: brand alignment
 
 - **Path:** `site/src/pages/Blog.tsx`, `site/src/pages/blog.css`, `site/src/lib/blog.ts`, `site/content/blog/*.md`, `site/public/blog/covers/*.svg`, `docs/JOURNAL.md`

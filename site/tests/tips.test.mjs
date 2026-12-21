@@ -157,6 +157,16 @@ test("dedupeTips: one bet posted on two channels is one tip, keeping the copy wi
   assert.equal(dedupeTips([tg, { ...x, tipster_key: "o" }]).length, 2);  // another tipster is another bet
 });
 
+test("dedupeTips: once both copies of Melbourne Stars 3 Wkt Runs read fow_3, they count once", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "tc_edge", kind: "fancy", market: "fow_3", team: "Melbourne Stars", side: "under", line: 79.5,
+    action: "back", odds: 2, status: "lost", text: "Melbourne Stars 3 Wkt Runs\n\n80 Not 🔻" };
+  const tg = { ...base, id: "tg:-1004459104170:697", posted_at: "2026-12-18T09:46:12Z" };
+  const x = { ...base, id: "x:2133861335138291964", posted_at: "2026-12-18T09:46:02Z" };
+  assert.equal(dedupeTips([tg, x]).length, 1);
+  assert.equal(dedupeTips([x, tg]).length, 1);
+});
+
 test("dedupeTips: the X copy with hashtags and a link is the same post as the Telegram one", async () => {
   const { dedupeTips } = await import("../packages/engine/tips.js");
   const words = "Total sixes under 17.5 \n\nEngland vs Australia \n\n18 high line there ..line will down for sure \n\nSo take fastt guyss \n\nStarts tomorrow 1 pm";
@@ -335,4 +345,34 @@ test("a batter's runs line with no stat word is a prop, a side's stays a team to
     assert.equal(pick.player_name, name, text);
   }
   for (const text of ["Karnataka over 65.5", "Perth over 60.5", "India over 406"]) assert.equal(parseTipText(text).kind, "fancy", text);
+});
+
+
+test("dedupeTips: a newer corrected sheet row wins even when the stale row already has a non-default price", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "edgegod", source: "sheet", tipster_name: "EdgeGod", kind: "prop", market: "", team: "",
+    match_key: "Sydney Thunder vs Adelaide Strikers", start_utc: "2026-12-16T08:15:00Z", player_name: "Mark Chapman", stat: "points",
+    side: "over", line: 25.5, inn: 0, action: "back", status: "won", units: 1, result_value: 59 };
+  const stale = { ...base, id: "sheet:edgegod:20261216:83cd61d0d79b", posted_at: "2026-12-16T12:00:00Z", odds: 2, pnl_u: 1,
+    created_at: "2026-12-16T05:00:20.444081+00:00", text: "SYT vs ADS\nMark Chapman 26 yes @ 2 · 1u" };
+  const corrected = { ...base, id: "sheet:edgegod:20261216:9084b1fcaad3", posted_at: "2026-12-16T12:00:00Z", odds: 1.83, pnl_u: 0.83,
+    created_at: "2026-12-16T09:57:21.413025+00:00", text: "SYT vs ADS\nMark Chapman 26 yes @ 1.83 · 1u" };
+  assert.deepEqual(dedupeTips([stale, corrected]).map((t) => t.id), [corrected.id]);
+  assert.deepEqual(dedupeTips([corrected, stale]).map((t) => t.id), [corrected.id]);
+});
+
+
+test("dedupeTips: a corrected sheet row wins over both its stale row and a Telegram duplicate", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "edgegod", kind: "prop", market: "", team: "", player_name: "Rovman Powell", stat: "points",
+    match_key: "MI Emirates vs Dubai Capitals", start_utc: "2026-12-17T14:30:00Z", side: "over", line: 19.5, inn: 0,
+    action: "back", status: "lost", result_value: 17 };
+  const stale = { ...base, id: "sheet:edgegod:20261217:3ad497103031", source: "sheet", posted_at: "2026-12-17T14:00:00Z",
+    odds: 2, units: 1, pnl_u: -1, created_at: "2026-12-17T11:49:38.815267+00:00", text: "MIE vs DC\nRovman Powell 20 Yes @ 2 · 1u" };
+  const corrected = { ...stale, id: "sheet:edgegod:20261217:d63676fcd4f5", units: 2, pnl_u: -2,
+    created_at: "2026-12-17T18:31:59.827004+00:00", text: "MIE vs DC\nRovman Powell 20 Yes n MI to win @ 2 · 2u" };
+  const tg = { ...base, id: "tg:-1003486087344:1223", source: "telegram", posted_at: "2026-12-17T16:45:00Z",
+    odds: 2, units: 1, pnl_u: -1, text: "Rovman Powell 20 Yes PPP OVERS @2.00 1U" };
+  assert.deepEqual(dedupeTips([stale, tg, corrected]).map((t) => t.id), [corrected.id]);
+  assert.deepEqual(dedupeTips([corrected, stale, tg]).map((t) => t.id), [corrected.id]);
 });

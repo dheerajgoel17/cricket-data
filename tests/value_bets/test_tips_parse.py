@@ -514,3 +514,22 @@ def test_a_players_to_face_balls_line_is_the_balls_she_faces():
         assert (pick["kind"], pick["player_name"], pick["stat"], pick["line"]) == ("prop", name, "balls", line)
     assert parse_tip_text("Sam Cole Over 30.5 Balls @ 1.9")["stat"] == "balls"
     assert parse_tip_text("Sam Cole To Score Over 30.5 @ 1.9")["stat"] == "runs"
+
+
+def test_a_short_3_wkt_runs_line_is_the_fall_of_wicket_score_not_a_team_total():
+    pick = parse_tip_text("Melbourne Stars 3 Wkt Runs\n\n80 Not 🔻")
+    assert pick is not None and pick["intent"] == "tip"
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"], pick["odds"]) == (
+        "fancy", "fow_3", "Melbourne Stars", "under", 79.5, 2
+    )
+
+
+def test_a_second_innings_session_after_the_line_is_a_team_session_not_a_player_prop():
+    text = ("Australia over 48.5 in 15 overs - 2nd Innings of the current test \n\n2U \n\nDepends 70% on Travis Head who will go for the win. "
+            "If that doesn't work out, AUS will shut shop. \n\n3s RR for 12 overs is worth the go here")
+    pick = parse_tip_text(text)
+    assert pick is not None and pick["intent"] == "tip"
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"], pick["inn"], pick["units"]) == (
+        "fancy", "overs_15", "Australia", "over", 48.5, 2, 2.0
+    )
+    assert parse_tip_text("Australia over 48.5 in 15 overs")["market"] == "overs_15"

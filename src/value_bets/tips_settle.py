@@ -678,6 +678,11 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         row = rows[0]
         if not (row["wkts"] >= 10 or innings.index(row) < len(innings) - 1 or m.get("res") in (0, 1)):
             return None, False
+    elif m.get("dls") and stat in ("runs", "fours", "sixes"):
+        # An Indian-fancy team total is void when DLS reduces the match, even if it
+        # reaches the 80% threshold (owner ruling, Sydney Thunder over 172.5).
+        # settle_one still settles a line already passed before the reduction.
+        return None, True
     elif not qualifies(m):
         return None, True
     field = {"runs": "runs", "fours": "f4", "sixes": "f6", "dismissals": "wkts"}[stat]
@@ -1824,7 +1829,7 @@ def reread(tip: dict) -> dict[str, Any] | None:
         if pick["kind"] == "prop" and pick.get("stat") == "points" and tip.get("stat") != "points":
             return {"stat": "points", "player_name": tip.get("player_name") or pick.get("player_name") or ""}
         return None
-    return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": pick.get("units") or tip.get("units") or 1,
+    return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": tip.get("units") or pick.get("units") or 1,
             "odds": tip.get("odds") or pick.get("odds"), **sides}
 
 
