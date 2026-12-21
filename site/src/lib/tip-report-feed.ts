@@ -2,7 +2,7 @@ import { readJson } from "@/lib/wrap-key";
 import { buildReport, reportWindow } from "@cricket/engine/tip-report.js";
 import type { TipRow } from "@/components/app/tip-card";
 
-export type ReportPick = { id: string; tipster: string; tipsterKey: string; title: string; match: string; odds: number | null; status: string; units: number | null; at: number; note: string };
+export type ReportPick = { id: string; tipster: string; tipsterKey: string; title: string; match: string; odds: number | null; status: string; units: number | null; at: number; note: string; grading: "position" | "result" | "unknown" };
 type Tally = { won: number; lost: number; push: number; settled: number; units: number; staked: number; strike: number | null; roi: number | null };
 export type ReportTipster = Tally & {
   key: string; name: string; rank: number; results: string[]; series: number[]; bestWin: number; worstLoss: number; story: string; vsPrev: number | null;
@@ -12,7 +12,7 @@ export type ReportTipster = Tally & {
 export type Report = {
   kind: "week" | "month"; key: string; label: string; title: string; from: string; to: string; prevKey: string; nextKey: string; live: boolean; asOf: string;
   totals: Tally; prevTotals: Tally | null; openCount: number; tipsters: ReportTipster[]; leader: string | null; laggard: string | null; hottest: string | null; coldest: string | null;
-  picks: ReportPick[]; openPicks: ReportPick[]; biggestHits: ReportPick[]; biggestMisses: ReportPick[]; markets: (Tally & { label: string })[]; oddsBands: (Tally & { label: string })[];
+  picks: ReportPick[]; openPicks: ReportPick[]; featured: ReportPick[]; biggestHits: ReportPick[]; biggestMisses: ReportPick[]; markets: (Tally & { label: string })[]; oddsBands: (Tally & { label: string })[];
   timeline: { label: string; units: number; picks: number; future: boolean }[]; keyPoints: string[]; paragraphs: string[]; standfirst: string;
   weekly?: { key: string; name: string; weeks: { picks: number; units: number }[] }[]; weekLabels?: string[];
 };
