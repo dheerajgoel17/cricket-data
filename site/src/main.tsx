@@ -28,9 +28,6 @@ if (isDesignPage) {
   document.documentElement.classList.replace("dark", "design-light");
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", "light");
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#ffffff");
-} else if (isBlog) {
-  document.documentElement.classList.add("blog-dark");
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#18181a");
 } else if (/^\/design-system\/?$/.test(location.pathname)) {
   location.replace(`https://${designHost}/${location.search}${location.hash}`);
 }

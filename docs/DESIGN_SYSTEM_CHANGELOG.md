@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-20 — Blog color alignment with product
+
+- **Path:** `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
+- **Change:** the editorial layout now inherits the shared product dark tokens for canvas, cards, green accent and browser theme. The separate yellow and charcoal blog palette and `blog-dark` class are removed; the catalogue preview reads the values from `tokens.json`.
+- **Callers:** `/blog`, all blog articles and tipster reports on both hosts.
+
 ### 2026-12-20 — Blog reading components
 
 - **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/components/app/skeletons.tsx`, `site/src/pages/TipsterReport.tsx`, `site/src/pages/Blog.tsx`, `site/src/App.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`
