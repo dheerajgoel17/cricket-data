@@ -62,7 +62,7 @@ test("every page gets its own title, description, canonical link and structured 
   assert.doesNotMatch(render(TPL, by[""]), /href="\/privacy|href="\/docs|href="\/terms/);
 });
 
-test("Fancy.cash Blog is pre-rendered: an index of stories and article pages with Article metadata and real tables", () => {
+test("Fancy.cash Blog pre-renders the reports without seed stories", () => {
   const by = Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: [] }));
   const indexHtml = render(BLOG_TPL, by.blog);
   assert.match(indexHtml, /<title>Fancy\.cash Blog: cricket stories and analysis<\/title>/);
@@ -70,14 +70,12 @@ test("Fancy.cash Blog is pre-rendered: an index of stories and article pages wit
   assert.match(indexHtml, /<meta name="color-scheme" content="dark"/);
   assert.match(indexHtml, /<meta name="theme-color" content="#27da8e"/);
   assert.match(indexHtml, /<link rel="canonical" href="https:\/\/fancy\.cash\/blog"/);
-  assert.match(indexHtml, /href="\/blog\/reading-a-cricket-chase"/);
+  assert.doesNotMatch(indexHtml, /href="\/blog\/reading-a-cricket-chase"/);
   assert.match(indexHtml, /href="\/blog\/tipster-report-week"/);
-  const story = render(BLOG_TPL, by["blog/reading-a-cricket-chase"]);
-  assert.match(story, /<html lang="en" class="dark">/);
-  assert.match(story, /<meta property="og:image" content="https:\/\/fancy\.cash\/blog\/covers\/chase\.webp"/);
+  assert.ok(!by["blog/reading-a-cricket-chase"] && !by["blog/reading-player-form"] && !by["blog/ground-context-in-cricket"]);
   const report = render(BLOG_TPL, by["blog/tipster-report-month"]);
   assert.match(report, /<html lang="en" class="dark">/);
-  assert.match(report, /<title>Monthly tipster record \| Fancy\.cash<\/title>/);
+  assert.match(report, /<title>Monthly tipster report \| Fancy\.cash<\/title>/);
   assert.match(report, /<meta property="og:image" content="https:\/\/fancy\.cash\/blog\/covers\/tipster-month\.webp"/);
   assert.match(report, /<meta property="og:type" content="article"/);
   assert.ok(by["blog/tipster-report-week"]);

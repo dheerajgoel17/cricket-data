@@ -1,15 +1,15 @@
 # Fancy.cash Blog
 
-**The blog is its own editorial surface in Fancy.cash colours.** It carries tips when there are some, tipster news and track records, explainers and product updates. It has its own header, section navigation and footer, with no product Shell or tab bar. A direct visit does not wait for the stats data files.
+**The blog is its own editorial surface in Fancy.cash colours.** It currently carries weekly and monthly cricket tipster reports; Markdown stories can be published later. It has its own header and footer, with no product Shell or tab bar. A direct visit does not wait for the stats data files.
 
 **Hosts.** On the product host it lives at `/blog` and `/blog/<slug>`. On a `blog.` host (for example `blog.<your domain>`, added to the same Vercel project as a domain) it lives at the root: `/` and `/<slug>`, set by the two host-conditioned rewrites in `site/vercel.json`; `isBlogHost` in `site/src/lib/blog-host.ts` makes the app render the blog routes and build every link for the host it is on (`blogStoryHref`, `blogSectionHref`, `productHref`). `/blog/...` on the blog host redirects to the root form. Static HTML, canonicals and the sitemap are still the `/blog/...` pages on the product host: when the subdomain goes live, decide whether its canonical is the blog host (then `seo.mjs` and `build_sitemap` need a blog base URL) or the product host (nothing to change). Setting up the domain (DNS, adding it in Vercel) is done by hand.
 
 ## Design at a glance
 
-The blog uses the product's dark tokens: elevated canvas, card surfaces, white text, muted metadata and a green masthead. The supplied cricket blog reference informs the layout without changing Fancy.cash colors. Existing green cricket-ball covers retain the brand. A two-row header, section tabs, image-led feature and stacked headlines give the listing a news-site hierarchy. There is no sidebar, ad placement, stats Shell or tab bar. `BlogLayout`, `BlogArticleFrame`, `BlogCover`, `BlogSectionHeading`, `BlogCategoryTabs`, `BlogKeyPoints` and `BlogDataTable` live in `site/src/components/app/blog-editorial.tsx` and use shared shadcn Card, Button and Table primitives. The blog's page-shaped loading fallback and report skeleton use static token-colored blocks; Markdown and live report tables share one flat table treatment.
+The blog uses the product's dark tokens: elevated canvas, card surfaces, white text, muted metadata and a green masthead. The supplied cricket blog reference informs the layout without changing Fancy.cash colors. Existing green cricket-ball covers retain the brand. A two-row header, two current report cards and compact dated story teasers give the listing a news-site hierarchy. There is no sidebar, ad placement, stats Shell, category tab bar or view-all link. `BlogLayout`, `BlogArticleFrame`, `BlogCover`, `BlogSectionHeading`, `BlogKeyPoints` and `BlogDataTable` live in `site/src/components/app/blog-editorial.tsx` and use shared shadcn Card, Button and Table primitives. The blog's page-shaped loading fallback and report skeleton use static token-colored blocks; Markdown and live report tables share one flat table treatment.
 
-- **Home:** a cricket-wide title and section navigation, then a lead cricket story beside compact latest headlines. Weekly and monthly tipster reports follow as a smaller section. The Tipster reports category lists each finished week and month as a compact story teaser in date order.
-- **Report article:** category, headline and byline lead; the branded cover, author card and standfirst follow in one 900px desktop column. Related cricket stories sit below the article. The body reads like a period-specific story: key points, the week's or month's context, selected open and settled calls with any public post notes, form and timeline prose with one supporting table. No record appendix, charts or scroll animations. A skeleton shaped like the article shows while the figures are counted.
+- **Home:** a cricket-wide title, the current weekly and monthly reports, then every finished week and month as a compact story teaser in date order. There are no seed articles or extra navigation step to reach older reports.
+- **Report article:** category, headline and byline lead; the branded cover, author card and standfirst follow in one 900px desktop column. Related reports sit below the article. The body reads like a period-specific story: key points, the week's or month's context, selected open and settled calls with any public post notes, form and timeline prose with one supporting table. No record appendix, charts or scroll animations. A skeleton shaped like the article shows while the figures are counted.
 - **Separate articles:** every week and every month is its own page; there is no week or month switcher.
 - **Price chips:** write a decimal price as `[[1.85]]` in Markdown. Decimal only; a chip is market data, never a recommendation (rule 1).
 
@@ -56,7 +56,7 @@ Video embeds are not part of this pass. The article schema leaves room for a fut
 
 ### Images
 
-Put image files under `site/public/blog/…` and reference them with a root path such as `/blog/covers/chase.webp`. Covers use the same dark green, cricket ball and bold type treatment as the tipster report images; only the related headline changes. An inline image may use any sensible aspect ratio. Use descriptive alt text. There is no upload UI: the repository is the CMS.
+Put image files under `site/public/blog/…` and reference them with a root path such as `/blog/covers/tipster-week.webp`. Covers use the same dark green, cricket ball and bold type treatment as the tipster report images; only the related headline changes. An inline image may use any sensible aspect ratio. Use descriptive alt text. There is no upload UI: the repository is the CMS.
 
 ### Publishing
 
@@ -83,4 +83,4 @@ The story appears at `/blog/<slug>` automatically; no index edit is needed. To p
 | Direct-visit data bypass | `site/src/lib/data.tsx`, `site/src/main.tsx` |
 | Static HTML, Article JSON-LD | `site/scripts/seo.mjs` |
 | Sitemap URLs | `src/cricket_site/build.py` → `build_sitemap` |
-| Seed content and covers | `site/content/blog/`, `site/public/blog/covers/` |
+| Story content and covers | `site/content/blog/`, `site/public/blog/covers/` |

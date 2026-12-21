@@ -15,8 +15,9 @@ export function BlogPageSkeleton({ article = false }: { article?: boolean }) {
         <div className="journal-loading-cover" /><Skeleton className="h-16 w-full" />
       </div> : <>
         <Skeleton className="h-8 w-72 max-w-full" />
-        <div className="journal-sections flex gap-inset p-inset"><Skeleton className="h-4 w-14" /><Skeleton className="h-4 w-24" /><Skeleton className="h-4 w-20" /></div>
-        <div className="journal-loading-grid"><div className="journal-loading-cover" /><div className="grid gap-hair">{[0, 1].map((n) => <div key={n} className="flex items-center gap-inset bg-card p-inset"><div className="grid flex-1 gap-snug"><Skeleton className="h-3 w-20" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-3 w-1/2" /></div><Skeleton className="h-16 w-24" /></div>)}</div></div>
+        <Skeleton className="h-6 w-40" />
+        <div className="journal-report-grid">{[0, 1].map((n) => <div key={n} className="overflow-hidden bg-card"><div className="journal-loading-cover" /><div className="grid gap-snug p-inset"><Skeleton className="h-3 w-32" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-3 w-1/2" /></div></div>)}</div>
+        <div className="grid gap-hair">{[0, 1, 2].map((n) => <div key={n} className="flex items-center gap-inset bg-card p-inset"><div className="grid flex-1 gap-snug"><Skeleton className="h-3 w-20" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-3 w-1/2" /></div><Skeleton className="h-16 w-24" /></div>)}</div>
       </>}
     </main>
   </div>;

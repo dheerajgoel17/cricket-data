@@ -98,7 +98,7 @@ export function pages({ site, index, fixtures, sitemap }) {
   const posts = journalPosts();
   const blogIndex = out.find(([path]) => path === "blog");
   if (blogIndex) {
-    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Blog</p><h1>Cricket stories &amp; analysis</h1><p>Match context, player form and ground guides, alongside tipster records counted from the data.</p>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}<article><h2><a href="/blog/tipster-report-week">Weekly tipster record</a></h2></article><article><h2><a href="/blog/tipster-report-month">Monthly tipster record</a></h2></article></main>`;
+    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Blog</p><h1>Cricket stories &amp; analysis</h1><p>Weekly and monthly cricket reports with published calls, match context and tipster form.</p>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}<article><h2><a href="/blog/tipster-report-week">Weekly tipster report</a></h2></article><article><h2><a href="/blog/tipster-report-month">Monthly tipster report</a></h2></article></main>`;
   }
   for (const p of posts) {
     const path = `/blog/${p.slug}`;
@@ -118,7 +118,7 @@ export function pages({ site, index, fixtures, sitemap }) {
     }]);
   }
   // the two tipster reports that are always live: the page is filled in by the browser from settled tips, the head and share image are fixed here for crawlers
-  for (const [kind, h1, text] of [["week", "Weekly tipster record", "How every tracked tipster did this week: record, form, picks and streaks, counted from settled tips."], ["month", "Monthly tipster record", "The month in tipster results: leaderboard, week-by-week form, markets and prices, counted from settled tips."]]) {
+  for (const [kind, h1, text] of [["week", "Weekly tipster report", "The week's published calls, cricket context and tipster form, counted from settled tips."], ["month", "Monthly tipster report", "The month's published calls, cricket context and tipster form, counted from settled tips."]]) {
     const path = `/blog/tipster-report-${kind}`;
     out.push([`blog/tipster-report-${kind}`, { title: `${h1} | ${BRAND}`, description: text, url: abs(path), ogUrl: abs(path), image: site ? `${site}/blog/covers/tipster-${kind}.webp` : "", type: "article", h1,
       body: `<main><p><a href="/blog">Fancy.cash Blog</a> / Tipster reports</p><article><h1>${esc(h1)}</h1><p>${esc(text)}</p></article></main>`,
