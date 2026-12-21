@@ -346,3 +346,17 @@ test("a batter's runs line with no stat word is a prop, a side's stays a team to
   }
   for (const text of ["Karnataka over 65.5", "Perth over 60.5", "India over 406"]) assert.equal(parseTipText(text).kind, "fancy", text);
 });
+
+
+test("dedupeTips: a newer corrected sheet row wins even when the stale row already has a non-default price", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const base = { tipster_key: "edgegod", source: "sheet", tipster_name: "EdgeGod", kind: "prop", market: "", team: "",
+    match_key: "Sydney Thunder vs Adelaide Strikers", start_utc: "2026-12-16T08:15:00Z", player_name: "Mark Chapman", stat: "points",
+    side: "over", line: 25.5, inn: 0, action: "back", status: "won", units: 1, result_value: 59 };
+  const stale = { ...base, id: "sheet:edgegod:20261216:83cd61d0d79b", posted_at: "2026-12-16T12:00:00Z", odds: 2, pnl_u: 1,
+    created_at: "2026-12-16T05:00:20.444081+00:00", text: "SYT vs ADS\nMark Chapman 26 yes @ 2 · 1u" };
+  const corrected = { ...base, id: "sheet:edgegod:20261216:9084b1fcaad3", posted_at: "2026-12-16T12:00:00Z", odds: 1.83, pnl_u: 0.83,
+    created_at: "2026-12-16T09:57:21.413025+00:00", text: "SYT vs ADS\nMark Chapman 26 yes @ 1.83 · 1u" };
+  assert.deepEqual(dedupeTips([stale, corrected]).map((t) => t.id), [corrected.id]);
+  assert.deepEqual(dedupeTips([corrected, stale]).map((t) => t.id), [corrected.id]);
+});

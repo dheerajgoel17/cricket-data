@@ -283,7 +283,14 @@ export function dedupeTips(tips) {
       if (c.length < 2) continue;
       const best = Math.max(...c.map(gradeRank));
       const graded = c.filter((t) => gradeRank(t) === best);
-      const keep = graded.find((t) => parents.has(t.id)) ||
+      // A corrected sheet cell gets a new row id while the old row stays. Both may carry a non-default price, so the
+      // generic "has its own price" preference below would keep the stale one. For an all-sheet tie prefer the copy
+      // ingested last (created_at), the sheet's current wording; mixed sheet/Telegram pairs keep the usual precedence.
+      const newestSheet = graded.length > 1 && graded.every((t) => t.source === "sheet")
+        ? [...graded].sort((a, b) => (Date.parse(b.created_at || "") || 0) - (Date.parse(a.created_at || "") || 0)
+            || Date.parse(b.posted_at) - Date.parse(a.posted_at))[0]
+        : null;
+      const keep = graded.find((t) => parents.has(t.id)) || newestSheet ||
         graded.find((t) => Number.isFinite(Number(t.odds)) && Number(t.odds) !== DEFAULT_ODDS) || graded[0];
       for (const t of c) if (t !== keep) drop.add(t);
     }
