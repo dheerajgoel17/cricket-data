@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-21T02:57:41Z",
+ "generated_at_utc": "2026-12-21T03:02:30Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -124,7 +124,7 @@
    "start_utc": "2026-12-20T14:30Z",
    "format": "T20",
    "ended_utc": "2026-12-20T18:53:10Z",
-   "hours_after_end": 8.1,
+   "hours_after_end": 8.2,
    "kind": "prop",
    "market": ""
   }
