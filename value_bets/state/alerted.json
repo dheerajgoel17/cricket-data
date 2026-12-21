@@ -4,11 +4,6 @@
   "start_utc": "2026-12-21T08:15:00Z",
   "alerted_at": "2026-12-19T07:33:25.168414+00:00"
  },
- "male|Brisbane Heat|Melbourne Stars|2026-12-21|batter_milestone||GJ Maxwell 50+ no|49.5|under": {
-  "edge": 0.1073,
-  "start_utc": "2026-12-21T07:30:00Z",
-  "alerted_at": "2026-12-21T02:33:44.969715+00:00"
- },
  "female|India Women|South Africa Women|2026-12-22|batter_milestone||Sune Luus 50+ yes|49.5|over": {
   "edge": 0.1871,
   "start_utc": "2026-12-22T12:00:00Z",
@@ -53,5 +48,20 @@
   "edge": 0.0517,
   "start_utc": "2026-12-22T08:15:00Z",
   "alerted_at": "2026-12-21T05:32:38.233498+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-22|batter_sixes||Ishan Kishan under 0.5|0.5|under": {
+  "edge": 0.0887,
+  "start_utc": "2026-12-22T13:30:00Z",
+  "alerted_at": "2026-12-21T07:32:24.005269+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-22|batter_fours||Pathum Nissanka under 2.5|2.5|under": {
+  "edge": 0.0511,
+  "start_utc": "2026-12-22T13:30:00Z",
+  "alerted_at": "2026-12-21T07:32:24.005269+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-22|batter_fours||Abhishek Sharma under 2.5|2.5|under": {
+  "edge": 0.051,
+  "start_utc": "2026-12-22T13:30:00Z",
+  "alerted_at": "2026-12-21T07:32:24.005269+00:00"
  }
 }
