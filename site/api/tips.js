@@ -111,7 +111,7 @@ export async function loadTips(query = {}, client = db()) {
   // ?record=1&from=&to=: every settled tip of the window (and the open ones). A short public post note may accompany a pick; private transcripts stay hidden.
   if (String(query.record) === "1") {
     if (!from || !to) return empty({ error: "record needs from and to" });
-    const cols = "id,parent_id,trade_leg,posted_at,source,start_utc,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action";
+    const cols = "id,parent_id,trade_leg,posted_at,created_at,source,start_utc,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action";
     const win = `posted_at=gte.${encodeURIComponent(from)}&posted_at=lt.${encodeURIComponent(to)}`;
     const rowsOf = async (filter) => {
       const rows = [];
