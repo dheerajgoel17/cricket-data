@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-21 21:01 IST
+# Cricket value bets - 2026-12-21 22:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 22 prices
-- **smarkets**: ok, 311 prices
-- **feedl**: ok, 508 prices, 10 events
+- **smarkets**: ok, 342 prices
+- **feedl**: ok, 558 prices, 12 events
 - **feedk**: ok, 163 prices, 4 events
-- **feedg**: ok, 32 prices, 4 events
-- **feede**: ok, 254 prices, 8 events
 - **feedf**: ok, 254 prices, 3 events
+- **feede**: ok, 254 prices, 8 events
+- **feedg**: ok, 32 prices, 4 events
 - **feedj**: ok, 577 prices, 6 events
-- **feedh**: ok, 1124 prices, 33 events
-- **feedi**: ok, 1585 prices, 17 events
+- **feedh**: ok, 1179 prices, 51 events
+- **feedi**: ok, 1653 prices, 18 events
 
-Matches starting in next 168h: **19**, markets priced: **278**, value bets: **9** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **18**, markets priced: **295**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,8 +40,8 @@ Matches starting in next 168h: **19**, markets priced: **278**, value bets: **9*
 - **New Zealand vs Bangladesh / Nigar Sultana Joty To Score 50 / Nigar Sultana Joty 50+ yes** - why: Model 22% vs market 26% for 50+ runs; form 30.7 runs/inn recency-weighted ODI (n_eff 20.3; last 5: 14, 56, 3, 74, 29), bats in 96% of games played; at Bay Oval, Mount Maunganui: 2 inns avg 19.5; vs New Zealand Women: 1 inns avg 14.0. Notes: 3 market source(s) for fair price; model 0.219 vs market 0.261; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 32.9%, model 0.1066, market 0.1285
+- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 33.4%, model 0.1078, market 0.1285
 
-Unmatched team names (add to mappings/teams.csv): Amucc (male), Delhi U23 (male), Melbourne Pirates (male), Rawalpindi CC (male), Tamil Nadu U23 (male), Victorian Royals (male)
+Unmatched team names (add to mappings/teams.csv): Amucc (male), Melbourne Pirates (male), Rawalpindi CC (male), Victorian Royals (male)
 
-Runtime 156.9s. Snapshot: `odds_20261221T153107Z.jsonl.gz`
+Runtime 159.1s. Snapshot: `odds_20261221T163049Z.jsonl.gz`
