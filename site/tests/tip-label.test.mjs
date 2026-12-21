@@ -71,3 +71,11 @@ test("a tip's match names South Africa in full and leaves other sides alone", ()
   for (const same of ["Bangladesh vs South Africa", "West Africa vs Kenya", "Africa A vs India A", "Ban vs East Africa"]) assert.equal(match(same), same);
   assert.equal(tipMatch({}), "");
 });
+
+
+test("most-expensive-player auction picks and match top-score parlays label cleanly", () => {
+  const top = { kind: "fancy", market: "ipl_auction_2027_most_expensive", player_name: "Ben Stokes", side: "over", line: 0.5, result_value: 28_00_00_000 };
+  assert.equal(tipTitle(top), "Ben Stokes · IPL 2027 most expensive player");
+  assert.equal(tipResult(top), "₹28 crore");
+  assert.equal(tipTitle({ kind: "fancy", market: "match_top_score", side: "over", line: 99.5 }), "Highest batter score in the match over 99.5");
+});
