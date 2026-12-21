@@ -76,3 +76,46 @@ def test_protected_channel_reads_only_after_export_and_emits_public_key(monkeypa
     assert requests == [{"limit": 100, "min_id": 10}]
     assert [(p["channel"], p["id"], p["url"]) for p in posts] == [(key, 15, ""), (key, 12, "")]
     assert [(p["channel"], p["id"]) for p in seen] == [(key, 15), (key, 12), (key, 11)]
+
+
+def test_a_media_enabled_normal_poll_still_reads_the_forward_bound_channel(monkeypatch):
+    """The normal poll calls media=True for reader images; that must not count as an audit/backfill skip."""
+
+    import sys
+    from types import SimpleNamespace
+
+    from value_bets import tips_tg_private as tg
+
+    class Client:
+        def __init__(self, *args):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def iter_dialogs(self):
+            for dialog in ():
+                yield dialog
+
+        async def get_entity(self, peer):
+            assert peer == -10012345
+            return object()
+
+        async def get_messages(self, entity, **kwargs):
+            assert kwargs == {"limit": 100, "min_id": 10}
+            return [SimpleNamespace(id=12, message="🏏 Close", date=None),
+                    SimpleNamespace(id=11, message="🏏 Old", date=None)]
+
+    monkeypatch.setitem(sys.modules, "telethon", SimpleNamespace(TelegramClient=Client, utils=None))
+    monkeypatch.setitem(sys.modules, "telethon.sessions", SimpleNamespace(StringSession=str))
+    for k in ("TIPS_TG_API_ID", "TIPS_TG_API_HASH", "TIPS_TG_SESSION"):
+        monkeypatch.setenv(k, "1")
+    monkeypatch.setenv("TIPS_MATCH_ADDA_BINDING", "-10012345:10")
+    key = "match_adda_plays"
+    config = [{"tipster_key": key, "tg_channel": key, "name": "Match Adda | Plays"}]
+    posts = tg.fetch_private_channels(config, {key: 11}, avatars=False, media=True)
+    assert [(p["channel"], p["id"]) for p in posts] == [(key, 12)]
+    assert tg.fetch_private_channels(config, {key: 11}, avatars=False, media=True, audit=True) == []
