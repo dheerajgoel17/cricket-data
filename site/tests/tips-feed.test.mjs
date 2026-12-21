@@ -245,8 +245,24 @@ test("record mode returns the window's settled and open tips without the posts' 
     assert.deepEqual(feed.open.map((t) => t.id), ["r2"]);
     assert.equal(feed.first, "2026-11-01T00:00:00Z");
     assert.equal("text" in feed.record[0], false);
+    assert.match(feed.record[0].note, /Kohli over 24\.5 runs/);
     assert.ok(urls.every((u) => !u.includes("record=")));
     assert.equal((await loadTips({ record: "1" }, { base: "https://example.invalid", key: "k" })).error, "record needs from and to");
+  } finally {
+    global.fetch = original;
+  }
+});
+
+test("record mode never exposes a private tipster's post as a note", async () => {
+  const tip = { id: "private", kind: "prop", side: "over", line: 24.5, player_name: "Batter", stat: "runs",
+    status: "won", pnl_u: 1, odds: 2, tipster_key: "match_adda_plays", posted_at: "2026-12-15T10:00:00Z", text: "Batter over 24.5 runs. Private reasoning behind this pick" };
+  const original = global.fetch;
+  global.fetch = async (url) => ({ ok: true, json: async () => String(url).includes("status=in.(won,lost,push,void)") ? [tip] : [] });
+  try {
+    const feed = await loadTips({ record: "1", from: "2026-12-14T00:00:00Z", to: "2026-12-21T00:00:00Z" }, { base: "https://example.invalid", key: "k" });
+    assert.equal(feed.record.length, 1);
+    assert.equal("note" in feed.record[0], false);
+    assert.doesNotMatch(JSON.stringify(feed), /Private reasoning/);
   } finally {
     global.fetch = original;
   }

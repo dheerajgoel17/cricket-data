@@ -2,7 +2,7 @@
 // Pure; no DOM. Every number is counted from the settled tips handed in (never from a model); the sentences are built from those counts.
 // Windows are calendar weeks (Monday to Sunday) and months in India Standard Time, so a report reads the same wherever it is opened.
 // Units are the feed's flat paper units: a back's stake, a lay's liability (see tips.js). Pushes and voids never count as a win or a loss.
-import { tipMatch, tipTitle } from "./tip-label.js";
+import { tipMatch, tipPosted, tipTitle } from "./tip-label.js";
 
 const IST_MS = 330 * 60_000;
 const DAY = 86_400_000;
@@ -149,7 +149,7 @@ function tallyOf(rows) {
   return s;
 }
 
-const pickOf = (t) => ({ id: t.id, tipster: t.tipster_name || t.tipster_key, tipsterKey: t.tipster_key, title: tipTitle(t) || "Pick", match: tipMatch(t), odds: Number.isFinite(Number(t.odds)) ? Number(t.odds) : null, status: t.status, units: r2(Number(t.pnl_u)), at: when(t) });
+const pickOf = (t) => ({ id: t.id, tipster: t.tipster_name || t.tipster_key, tipsterKey: t.tipster_key, title: tipTitle(t) || "Pick", match: tipMatch(t), odds: t.odds != null && Number.isFinite(Number(t.odds)) ? Number(t.odds) : null, status: t.status, units: t.pnl_u != null && Number.isFinite(Number(t.pnl_u)) ? r2(Number(t.pnl_u)) : null, at: when(t), note: t.note || tipPosted(t) });
 
 /** What the tipster's window looks like in one line of form: a streak, a cold run, a slow start that turned, and so on. */
 function formOf(s, carry) {
@@ -246,13 +246,13 @@ const bandOf = (t) => {
 };
 
 /** Net units by India day across the window (a week) or by week (a month). */
-function timeline(rows, w) {
+function timeline(rows, w, now) {
   const step = w.kind === "week" ? DAY : 7 * DAY;
   const out = [];
   for (let at = w.fromMs; at < w.toMs; at += step) {
     const inside = rows.filter((t) => when(t) >= at && when(t) < Math.min(at + step, w.toMs));
     const lastDay = Math.min(at + step, w.toMs) - DAY;
-    out.push({ label: w.kind === "week" ? dayLabel(at) : `${dayLabel(at)}–${dayLabel(lastDay)}`, from: new Date(at).toISOString(), units: r2(inside.reduce((n, t) => n + Number(t.pnl_u), 0)), picks: inside.length, future: at > Date.now() });
+    out.push({ label: w.kind === "week" ? dayLabel(at) : `${dayLabel(at)}–${dayLabel(lastDay)}`, from: new Date(at).toISOString(), units: r2(inside.reduce((n, t) => n + Number(t.pnl_u), 0)), picks: inside.length, future: at > now });
   }
   return out;
 }
@@ -280,11 +280,12 @@ export function buildReport({ kind, key, tips = [], prev = [], now = Date.now() 
   const coldest = [...tipsters].filter((s) => s.end.type === "L" && s.end.n >= 3).sort((a, b) => b.end.n - a.end.n)[0] || null;
   const busiest = [...tipsters].sort((a, b) => b.settled - a.settled || a.key.localeCompare(b.key))[0] || null;
   const picks = [...rows].sort((a, b) => when(b) - when(a)).map(pickOf);
+  const openPicks = [...open].sort((a, b) => when(b) - when(a)).map(pickOf);
   const byUnits = [...rows].sort((a, b) => Number(b.pnl_u) - Number(a.pnl_u));
   const biggestHits = byUnits.filter((t) => Number(t.pnl_u) > 0).slice(0, 3).map(pickOf);
   const biggestMisses = [...byUnits].reverse().filter((t) => Number(t.pnl_u) < 0).slice(0, 3).map(pickOf);
   const profitable = tipsters.filter((s) => s.units > 0).length;
-  const line = timeline(rows, w);
+  const line = timeline(rows, w, now);
 
   const unitWord = kind === "week" ? "week" : "month";
   const keyPoints = [];
@@ -299,11 +300,11 @@ export function buildReport({ kind, key, tips = [], prev = [], now = Date.now() 
     if (keyPoints.length < 4 && laggard && laggard.units < 0) keyPoints.push(`${laggard.name} had the toughest ${unitWord} at ${u(laggard.units)}`);
 
     paragraphs.push(
-      `${live ? `So far this ${unitWord}, ` : `Over the ${unitWord}, `}${plural(tipsters.length, "tipster")} had ${plural(totals.settled, "pick")} settled: ${record(totals)}${totals.strike == null ? "" : `, a ${pct(totals.strike)} strike rate`}, for ${u(totals.units)} at one unit a pick${totals.roi == null ? "" : ` (${pct(totals.roi)} return on the units staked)`}. ${profitable} of ${tipsters.length} finished ${live ? "in profit so far" : "in profit"}.`,
+      `${live ? `So far this ${unitWord}, ` : `Over the ${unitWord}, `}${plural(tipsters.length, "tipster")} had ${plural(totals.settled, "pick")} settled: ${record(totals)}${totals.strike == null ? "" : `, a ${pct(totals.strike)} strike rate`}, for ${u(totals.units)} in flat paper units${totals.roi == null ? "" : ` (${pct(totals.roi)} return on the units staked)`}. ${profitable} of ${tipsters.length} finished ${live ? "in profit so far" : "in profit"}.`,
     );
     if (prevTotals && prevTotals.settled) {
       const d = r2(totals.units - prevTotals.units);
-      paragraphs.push(`The ${unitWord} before, the same group went ${record(prevTotals)} for ${u(prevTotals.units)}${live ? "" : d === 0 ? `, so this ${unitWord} was level with it` : `, so this ${unitWord} was ${d > 0 ? "better" : "worse"} by ${Math.abs(d).toFixed(2)}u`}.`);
+      paragraphs.push(`The ${unitWord} before, tracked tipsters went ${record(prevTotals)} for ${u(prevTotals.units)}${live ? "" : d === 0 ? `, so this ${unitWord} was level with it` : `, so this ${unitWord} was ${d > 0 ? "better" : "worse"} by ${Math.abs(d).toFixed(2)}u`}.`);
     }
     if (leader) paragraphs.push(`${leader.name} took top spot with ${u(leader.units)} from ${record(leader)}.${laggard && laggard.key !== leader.key ? ` ${laggard.name} was at the other end on ${u(laggard.units)}.` : ""}`);
     if (open.length) paragraphs.push(`${plural(open.length, "pick")} from this ${unitWord} ${open.length === 1 ? "is" : "are"} still open and will be counted when ${open.length === 1 ? "it settles" : "they settle"}.`);
@@ -312,11 +313,12 @@ export function buildReport({ kind, key, tips = [], prev = [], now = Date.now() 
   const report = {
     ...w, live, asOf: new Date(now).toISOString(),
     totals, prevTotals, openCount: open.length, tipsters, leader: leader?.key || null, laggard: laggard?.key || null, hottest: hottest?.key || null, coldest: coldest?.key || null, busiest: busiest?.key || null,
-    picks, biggestHits, biggestMisses, markets: groupBy(rows, marketLabel), oddsBands: groupBy(rows, bandOf, (a, b) => String(a.label).localeCompare(String(b.label))),
+    picks, openPicks, biggestHits, biggestMisses, markets: groupBy(rows, marketLabel), oddsBands: groupBy(rows, bandOf, (a, b) => String(a.label).localeCompare(String(b.label))),
     timeline: line, keyPoints, paragraphs,
     standfirst: rows.length
-      ? `${live ? "Live: " : ""}${plural(totals.settled, "settled pick")}, ${record(totals)}, ${u(totals.units)}${leader ? `. ${leader.name} leads` : ""}.`
-      : live ? `Live: nothing settled yet this ${unitWord}.` : `No settled picks this ${unitWord}.`,
+      ? `${live ? "Following" : "Looking back on"} the calls, matchups and turning points behind ${plural(totals.settled, "settled tip")} this ${unitWord}. The full record is below.`
+      : open.length ? `${plural(open.length, "tip")} posted this ${unitWord} and still awaiting a result. The calls and any public post notes are below.`
+        : live ? `The ${unitWord} is under way; this article will grow as tracked tips arrive and results settle.` : `No tracked tips settled in this ${unitWord}.`,
   };
   if (kind === "month") {
     const weeks = [];

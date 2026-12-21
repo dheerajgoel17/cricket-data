@@ -5,6 +5,7 @@ import { classifyTipIntent, isRecapPost } from "@cricket/engine/tips-parse.js";
 import { dedupeTips, tipsterAggregates } from "@cricket/engine/tips.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
 import { tipsterSetting } from "@cricket/engine/tipster-settings.js";
+import { tipPosted } from "@cricket/engine/tip-label.js";
 
 const UA = "cricket-props-hub-tips/0.1 (server)";
 const FETCH_MS = 8000;
@@ -107,7 +108,7 @@ export async function loadTips(query = {}, client = db()) {
 
   const headers = { apikey: client.key, Authorization: `Bearer ${client.key}`, Accept: "application/json", "User-Agent": UA };
   const read = (path) => fetch(`${client.base}/rest/v1/${path}`, { headers, signal: AbortSignal.timeout(FETCH_MS) });
-  // ?record=1&from=&to=: every settled tip of the window (and the open ones), for the Journal's tipster reports. Never the posts' words.
+  // ?record=1&from=&to=: every settled tip of the window (and the open ones). A short public post note may accompany a pick; private transcripts stay hidden.
   if (String(query.record) === "1") {
     if (!from || !to) return empty({ error: "record needs from and to" });
     const cols = "id,parent_id,trade_leg,posted_at,source,start_utc,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action";
@@ -130,7 +131,10 @@ export async function loadTips(query = {}, client = db()) {
     ]);
     const settledTips = dedupeTips(done.filter(isTip));
     const positions = cashoutPositions(settledTips);
-    const words = ({ text, url, tipsters: join, ...rest }) => rest; // eslint-disable-line no-unused-vars
+    const words = ({ text, url, tipsters: join, ...rest }) => { // eslint-disable-line no-unused-vars
+      const note = tipsterSetting(rest.tipster_key, "private_transcript") ? "" : tipPosted({ ...rest, text });
+      return note ? { ...rest, note } : rest;
+    };
     return {
       asOf: new Date().toISOString(), tips: [], tipsters: [],
       record: settledTips.map((t) => (positions.has(t.id) ? { ...t, ...positions.get(t.id) } : t))

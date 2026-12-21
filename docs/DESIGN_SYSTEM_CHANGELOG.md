@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-21 — Report articles with attributed tip context
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/TipsterReport.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `site/packages/engine/tip-report.js`, `site/api/tips.js`
+- **Change:** weekly and monthly articles now lead with prose and selected open and settled calls. `BlogTipCallout` uses shared Card and product colors for the pick, result and a cleaned public post note; private transcripts remain hidden. Recent, relevant match news links appear only when available. The complete market, price and pick tables move to a native details appendix. The design catalogue previews the shared callout.
+- **Callers:** live and archived week and month report articles on both hosts. Check a report with open tips, settled tips and no tips.
+
 ### 2026-12-21 — Web surfaces: no glass, one solid recipe
 
 - **Path:** `site/src/index.css`, `site/packages/tokens/tokens.json` (removes `material` / `material-border`), `site/src/components/ui/{dialog,sheet,popover,dropdown-menu,select,sonner}.tsx`, `site/src/components/layout/{Header,Shell}.tsx`, `site/src/components/app/page.tsx`, `site/src/pages/blog.css`, `site/src/pages/DesignSystem.tsx`, `site/src/lib/design-tokens.test.ts`, `docs/DESIGN_SYSTEM.md`, `docs/SITE.md`, `docs/IOS_AUDIT.md`

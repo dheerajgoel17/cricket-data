@@ -9,7 +9,7 @@ import { blogIndexHref, blogStoryHref } from "@/lib/blog-host";
 import { BLOG_POSTS, blogAgo, formatBlogDate, getBlogPost, type BlogPost } from "@/lib/blog";
 import { setTitle, useShare } from "@/lib/title";
 import { REPORT_LIVE, currentKey, parseReportSlug, reportKeys, reportSlug, reportWindow } from "@cricket/engine/tip-report.js";
-import { ReportBody, ReportSkeleton, useReport } from "./TipsterReport";
+import { ReportBody, ReportSkeleton, useReport, useReportNews } from "./TipsterReport";
 
 const COVER = { week: "/blog/covers/tipster-week.webp", month: "/blog/covers/tipster-month.webp" } as const;
 const KIND_NAME = { week: "Weekly", month: "Monthly" } as const;
@@ -119,6 +119,7 @@ function ReportPageInner({ kind, slugKey }: { kind: "week" | "month"; slugKey: s
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
   const data = useReport(kind, key, !!w && Date.now() < w.toMs);
   const report = data.data?.report;
+  const news = useReportNews(report);
   const stamp = report ? new Date(report.asOf).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "";
   if (!w) return <EmptyState title="That report does not exist" body="Weekly records start on a Monday; monthly ones on the 1st." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>All posts</Link></Button>} />;
   return <BlogArticleFrame
@@ -129,7 +130,7 @@ function ReportPageInner({ kind, slugKey }: { kind: "week" | "month"; slugKey: s
     cover={COVER[kind]}
     coverAlt={`${KIND_NAME[kind]} tipster record cover`}
     slug={slug}
-  >{report ? <ReportBody report={report} /> : data.isError ? <EmptyState title="Could not load this report" body="Try again in a minute." action={<Button variant="secondary" size="sm" onClick={() => void data.refetch()}>Try again</Button>} /> : <ReportSkeleton />}</BlogArticleFrame>;
+  >{report ? <ReportBody report={report} news={news.data} /> : data.isError ? <EmptyState title="Could not load this report" body="Try again in a minute." action={<Button variant="secondary" size="sm" onClick={() => void data.refetch()}>Try again</Button>} /> : <ReportSkeleton />}</BlogArticleFrame>;
 }
 
 function StoryPageInner({ slug }: { slug?: string }) {
