@@ -31,6 +31,7 @@ export function tipTitle(t) {
     return pick ? `${t.exit_how === "green" ? "Green-up" : "Exit"} · ${pick}` : t.exit_how === "green" ? "Green-up" : "Exit";
   }
   if (t?.kind === "parlay") return t.legs?.length ? `${t.legs?.length}-leg parlay` : "Parlay";
+  if (t?.market === "team_most_fours") return `${t.team || "Team"} most fours`;
   if (!t || t.line == null || !t.side) return null;
   const end = `${t.side} ${num(Number(t.line))}`;
   if (t.kind === "prop") return upper(`${t.player_name || "Player"} ${end}${t.stat ? ` ${STAT[t.stat] || t.stat}` : ""}`);
