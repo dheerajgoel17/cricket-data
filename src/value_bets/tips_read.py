@@ -81,6 +81,7 @@ PROMPT = (
     "A franchise name (MI Emirates, Desert Vipers) is a team on its own: write it as the post does, never as a country that shares a word. "
     "A line starting IMG: is the text OCR read from the image attached to the post; it can hold unrelated screen text (a phone's status bar, other markets). Use only the part that matches what the post's own words say (the market, the stake); "
     "the post's words decide the market and the stake, the IMG text can supply the line and the price. When the image itself is attached, read the slip or board in it as well as the IMG text; the same word and number checks apply. ""PPP (player performance points) is a whole-match total, both innings together in a Test, not one innings: the runs, wickets, catches and stumping points the match adds up. "
+    'Every play needs a quote copied from THIS POST or its image, never from the earlier-posts context. If a stake is a range such as "0.4 or 0.3 unit", do not choose one: return no play for it and say so in note. '
     'When today\'s matches are listed and the post is about a team (by any nickname or short form), put in "side" that team exactly as the list spells it; otherwise "".'
 )
 BREAKER_SECONDS = 600  # a reader that is refused (limit reached, outage) is not asked again for 10 minutes
@@ -462,7 +463,8 @@ def parser_hint(rows: list[dict], rules: str = "") -> str:
 
 
 def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: str = "", photo_url: str = "", fixtures: list[dict] | None = None,
-        context: Any = None, rebuild: Any = None, untracked: Any = None, thread: str = "", photo_data: dict | None = None) -> list[dict]:
+        context: Any = None, rebuild: Any = None, untracked: Any = None, thread: str = "", photo_data: dict | None = None,
+        rules_text: str = "") -> list[dict]:
     """The rows to send for one post: all of them when rules and both models agree (or the models are unavailable), none when held for review."""
     if not enabled():
         return rows
@@ -471,15 +473,24 @@ def vet(rows: list[dict], text: str, tipster_key: str, ext_id: str, parent_id: s
         seen_posts, open_entries = context(tipster_key)
         _STATE["history"].setdefault(tipster_key, [])[:0] = seen_posts
         _STATE["entries"].setdefault(tipster_key, [])[:0] = open_entries
-    rules = rules_intent(text, (rows[0].get("pick") if rows else None) or None)
+    source_text = rules_text.strip() or text
+    rules = rules_intent(source_text, (rows[0].get("pick") if rows else None) or None)
     img = image_text(photo_url)
     a, b = read(text, tipster_key, photo_url, fixtures, rules, img, thread=thread, hint=parser_hint(rows, rules), photo_data=photo_data)
     checked = f"{text}\n{img}" if img else text  # a play may quote the post or its image
     state, why = verdict(rules, a, b, parent_id)
     intents = {m["intent"] for m in (a, b) if m}
-    picks = agreed_plays(a, b, checked) if plays_enabled() and rebuild and intents == {"entry"} and not tips_parse.is_recap_post(text) else []  # a recap is never turned into a play
+    picks = agreed_plays(a, b, checked) if plays_enabled() and rebuild and intents == {"entry"} and not tips_parse.is_recap_post(source_text) else []  # a recap is never turned into a play
     if picks:  # a model play has no innings field: carry the parser's inn when both read the same selection
         picks = inherit_scope(picks, rows)
+        from . import tips_verify
+
+        problems = [(p, why) for p in picks if (why := tips_verify.validate_play(p, checked, fixtures))]
+        if problems:
+            why = " | ".join(f"{p.get('market') or p.get('stat')}: {reason}" for p, reason in problems)
+            _STATE.setdefault("validation_held", []).append({"id": ext_id, "why": why})
+            _STATE["held"].append({"id": ext_id, "rules": rules, "models": [m and m["intent"] for m in (a, b)], "why": "validator: " + why})
+            return []
     if picks and rules != "entry":  # the rules saw no new tip: a play that only repeats an open line of this tipster's is that same bet, not a second one
         repeats = [p for p in picks if restates(p, _STATE["entries"].get(tipster_key, []))]
         if repeats:

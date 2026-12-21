@@ -670,3 +670,14 @@ def test_vet_passes_the_parser_reading_to_the_reader(monkeypatch):
     tips_read.vet(rows, "some post", "t", "x:1")
     assert "overs_10_bf" in seen.get("hint", "") and "entry" in seen.get("hint", "")
 
+
+
+def test_validator_holds_an_ambiguous_stake_play_instead_of_guessing(monkeypatch):
+    post = "BANGLADESH Over 233.5 @ Evens\n\nIf u bet 0.8 unit on Ben stokes So invest shai hope on 0.4 or 0.3 unit"
+    reading = {"intent": "entry", "closes": None, "side": "", "plays": [RAHUL_PLAYS[0]], "note": ""}
+    _gate_setup(monkeypatch, reading)
+    rows = [{"id": "tg:c:1", "pick": {"kind": "fancy", "market": "team_total_runs", "team": "Bangladesh", "side": "over",
+                                      "line": 233.5, "action": "back", "units": 1, "intent": "tip"}}]
+    out = tips_read.vet(rows, post, "t", "tg:c:1", rebuild=_REBUILT, untracked=_TEXT_ONLY)
+    assert out == []
+    assert any(h["why"].startswith("validator:") and "ambiguous stake: 0.4 or 0.3 units" in h["why"] for h in tips_read._STATE["held"])
