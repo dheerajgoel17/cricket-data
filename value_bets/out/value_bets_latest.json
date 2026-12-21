@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2026-12-21T03:30:57Z",
- "generated_at_ist": "2026-12-21 09:00 IST",
- "runtime_secs": 114.5,
+ "generated_at_utc": "2026-12-21T04:30:56Z",
+ "generated_at_ist": "2026-12-21 10:00 IST",
+ "runtime_secs": 99.5,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-20",
-  "commit": "d83958d64e"
+  "commit": "5e67745ed2"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 18,
-   "secs": 0.5,
-   "listed": 14,
+   "rows": 14,
+   "secs": 0.1,
+   "listed": 12,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-21T03:30:57Z"
+   "last_ok_utc": "2026-12-21T04:30:56Z"
   },
   "smarkets": {
    "status": "ok",
-   "rows": 382,
-   "secs": 2.3,
+   "rows": 369,
+   "secs": 2.5,
    "listed": 23,
-   "last_ok_utc": "2026-12-21T03:30:57Z"
+   "last_ok_utc": "2026-12-21T04:30:56Z"
   },
   "feedl": {
    "status": "ok",
-   "rows": 471,
-   "secs": 6.4,
-   "listed": 72,
-   "events": 10,
+   "rows": 486,
+   "secs": 5.8,
+   "listed": 64,
+   "events": 11,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-21T03:30:57Z"
+   "last_ok_utc": "2026-12-21T04:30:56Z"
   },
   "feedk": {
    "status": "ok",
    "rows": 215,
-   "secs": 12.2,
+   "secs": 10.6,
    "listed": 8,
    "events": 4,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-21T03:30:57Z"
+   "last_ok_utc": "2026-12-21T04:30:56Z"
   },
   "feede": {
    "status": "ok",
    "rows": 190,
-   "secs": 16.8,
+   "secs": 15.9,
    "listed": 6,
    "events": 6,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-21T03:30:57Z"
+   "last_ok_utc": "2026-12-21T04:30:56Z"
   },
   "feedg": {
    "status": "ok",
    "rows": 32,
-   "secs": 21.6,
-   "listed": 78,
+   "secs": 20.2,
+   "listed": 60,
    "events": 4,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-21T03:30:57Z"
-  },
-  "feedh": {
-   "status": "ok",
-   "rows": 969,
-   "secs": 34.7,
-   "listed": 20,
-   "events": 15,
-   "books": [
-    "Dafabet"
-   ],
-   "last_ok_utc": "2026-12-21T03:30:57Z"
-  },
-  "feedj": {
-   "status": "ok",
-   "rows": 508,
-   "secs": 37.7,
-   "listed": 15,
-   "events": 5,
-   "books": [
-    "bc.game"
-   ],
-   "last_ok_utc": "2026-12-21T03:30:57Z"
+   "last_ok_utc": "2026-12-21T04:30:56Z"
   },
   "feedf": {
    "status": "ok",
    "rows": 202,
-   "secs": 37.8,
+   "secs": 35.7,
    "listed": 11,
    "events": 6,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-21T03:30:57Z"
+   "last_ok_utc": "2026-12-21T04:30:56Z"
+  },
+  "feedh": {
+   "status": "ok",
+   "rows": 969,
+   "secs": 36.5,
+   "listed": 21,
+   "events": 15,
+   "books": [
+    "Dafabet"
+   ],
+   "last_ok_utc": "2026-12-21T04:30:56Z"
+  },
+  "feedj": {
+   "status": "ok",
+   "rows": 508,
+   "secs": 42.4,
+   "listed": 17,
+   "events": 5,
+   "books": [
+    "bc.game"
+   ],
+   "last_ok_utc": "2026-12-21T04:30:56Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 1244,
-   "secs": 77.6,
+   "rows": 1222,
+   "secs": 66.3,
    "listed": 33,
    "events": 18,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-21T03:30:57Z"
+   "last_ok_utc": "2026-12-21T04:30:56Z"
   }
  },
- "snapshot": "odds_20261221T033057Z.jsonl.gz",
+ "snapshot": "odds_20261221T043056Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -198,19 +198,19 @@
  },
  "stats": {
   "events_in_window": 14,
-  "rows_in_window": 4057,
-  "selections_with_model": 1431,
-  "selections_with_market_fair": 1669,
-  "markets_in_window": 247,
+  "rows_in_window": 4050,
+  "selections_with_model": 1432,
+  "selections_with_market_fair": 1656,
+  "markets_in_window": 246,
   "value_bets": 5,
   "dropped_by_filter": {
-   "model_market_gap": 883,
-   "odds_range": 105,
-   "rarely_selected": 6,
+   "odds_range": 108,
+   "model_market_gap": 884,
+   "rarely_selected": 5,
    "policy_max_odds": 1,
    "small_sample": 10,
-   "model_disagrees": 3,
    "suspect_edge": 2,
+   "model_disagrees": 3,
    "model_only_no_market": 2,
    "loose_name_match": 3,
    "market_disabled": 1,
@@ -223,9 +223,17 @@
     "n_prices": 488,
     "mean_model_p": 0.084,
     "mean_market_p": 0.065,
-    "mean_logit_diff_model_minus_market": 0.566,
-    "mean_abs_logit_diff": 0.783,
+    "mean_logit_diff_model_minus_market": 0.568,
+    "mean_abs_logit_diff": 0.785,
     "corr": 0.812
+   },
+   "top_batter_match": {
+    "n_prices": 601,
+    "mean_model_p": 0.028,
+    "mean_market_p": 0.031,
+    "mean_logit_diff_model_minus_market": -0.08,
+    "mean_abs_logit_diff": 0.816,
+    "corr": 0.642
    },
    "batter_milestone": {
     "n_prices": 586,
@@ -235,29 +243,21 @@
     "mean_abs_logit_diff": 0.671,
     "corr": 0.99
    },
-   "top_bowler_match": {
-    "n_prices": 437,
-    "mean_model_p": 0.049,
-    "mean_market_p": 0.043,
-    "mean_logit_diff_model_minus_market": -0.442,
-    "mean_abs_logit_diff": 1.498,
-    "corr": 0.043
-   },
    "top_bowler_team": {
-    "n_prices": 342,
-    "mean_model_p": 0.119,
-    "mean_market_p": 0.114,
-    "mean_logit_diff_model_minus_market": -0.044,
-    "mean_abs_logit_diff": 0.426,
-    "corr": 0.626
+    "n_prices": 349,
+    "mean_model_p": 0.12,
+    "mean_market_p": 0.115,
+    "mean_logit_diff_model_minus_market": -0.042,
+    "mean_abs_logit_diff": 0.421,
+    "corr": 0.621
    },
-   "top_batter_match": {
-    "n_prices": 602,
-    "mean_model_p": 0.027,
-    "mean_market_p": 0.031,
-    "mean_logit_diff_model_minus_market": -0.081,
-    "mean_abs_logit_diff": 0.811,
-    "corr": 0.646
+   "top_bowler_match": {
+    "n_prices": 440,
+    "mean_model_p": 0.049,
+    "mean_market_p": 0.042,
+    "mean_logit_diff_model_minus_market": -0.446,
+    "mean_abs_logit_diff": 1.519,
+    "corr": 0.046
    },
    "batter_runs": {
     "n_prices": 604,
@@ -312,7 +312,6 @@
    "teams_matched": null,
    "sources": [
     "feedh_d",
-    "feedi_d",
     "smarkets"
    ]
   },
@@ -364,19 +363,6 @@
    ]
   },
   {
-   "event": "male|Hyderabad Hawks|Quetta Bears|2026-12-21",
-   "start_ist": "2026-12-21 12:00 IST",
-   "format": "T20",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Hyderabad Hawks",
-    "Quetta Bears"
-   ],
-   "sources": [
-    "smarkets"
-   ]
-  },
-  {
    "event": "male|Peshawar Markhors|Rawalpindi Region|2026-12-21",
    "start_ist": "2026-12-21 12:00 IST",
    "format": "T20",
@@ -387,6 +373,20 @@
    ],
    "sources": [
     "feedh_d",
+    "feedl",
+    "smarkets"
+   ]
+  },
+  {
+   "event": "male|Hyderabad Hawks|Quetta Bears|2026-12-21",
+   "start_ist": "2026-12-21 12:00 IST",
+   "format": "T20",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Hyderabad Hawks",
+    "Quetta Bears"
+   ],
+   "sources": [
     "smarkets"
    ]
   },
@@ -831,10 +831,10 @@
    "selection": "Deepti Sharma",
    "odds": 11.0,
    "source": "feedi_d",
-   "fair_prob": 0.121,
-   "model_prob": 0.107,
+   "fair_prob": 0.122,
+   "model_prob": 0.1101,
    "market_prob": 0.1285,
-   "edge_pct": 33.07,
+   "edge_pct": 34.24,
    "fair_basis": "blend 0.35 model + 0.65 market",
    "market_fair_from": null
   }
@@ -867,7 +867,6 @@
   "Bairstow",
   "Ben McKinney",
   "Ben Stewart McKinney",
-  "Bhavy Goyal",
   "Bhavya Goyal",
   "Fraser-McGurk",
   "Hamad Islam",
@@ -941,6 +940,32 @@
     "start": "2026-12-21T08:15:00Z"
    }
   ],
+  "Mawia Bin": [
+   {
+    "match": "Ajk Jaguars vs Peshawar Panthers",
+    "competition": "national-t20-cup-silver",
+    "start": "2026-12-21T06:30:00Z"
+   },
+   {
+    "match": "AJK Jaguars vs Peshawar Panthers",
+    "competition": "Pakistan Cup. Silver",
+    "start": "2026-12-21T06:30:00Z"
+   }
+  ],
+  "Mohammad Imran": [
+   {
+    "match": "Ajk Jaguars vs Peshawar Panthers",
+    "competition": "national-t20-cup-silver",
+    "start": "2026-12-21T06:30:00Z"
+   }
+  ],
+  "Muhammad Abbas Afridi": [
+   {
+    "match": "Ajk Jaguars vs Peshawar Panthers",
+    "competition": "national-t20-cup-silver",
+    "start": "2026-12-21T06:30:00Z"
+   }
+  ],
   "Najab Khan": [
    {
     "match": "Ajk Jaguars vs Peshawar Panthers",
@@ -974,32 +999,6 @@
    {
     "match": "AJK Jaguars vs Peshawar Panthers",
     "competition": "Pakistan Cup. Silver",
-    "start": "2026-12-21T06:30:00Z"
-   }
-  ],
-  "Mawia Bin": [
-   {
-    "match": "Ajk Jaguars vs Peshawar Panthers",
-    "competition": "national-t20-cup-silver",
-    "start": "2026-12-21T06:30:00Z"
-   },
-   {
-    "match": "AJK Jaguars vs Peshawar Panthers",
-    "competition": "Pakistan Cup. Silver",
-    "start": "2026-12-21T06:30:00Z"
-   }
-  ],
-  "Mohammad Imran": [
-   {
-    "match": "Ajk Jaguars vs Peshawar Panthers",
-    "competition": "national-t20-cup-silver",
-    "start": "2026-12-21T06:30:00Z"
-   }
-  ],
-  "Muhammad Abbas Afridi": [
-   {
-    "match": "Ajk Jaguars vs Peshawar Panthers",
-    "competition": "national-t20-cup-silver",
     "start": "2026-12-21T06:30:00Z"
    }
   ],
@@ -1217,6 +1216,11 @@
     "match": "Rawalpindi Region vs Peshawar Markhors",
     "competition": "national-t20-cup-silver",
     "start": "2026-12-21T06:30:00Z"
+   },
+   {
+    "match": "Rawalpindi CC vs Peshawar Markhors",
+    "competition": "",
+    "start": "2026-12-21T06:00:00Z"
    }
   ],
   "Adil Khan": [
@@ -1231,6 +1235,11 @@
     "match": "Rawalpindi Region vs Peshawar Markhors",
     "competition": "national-t20-cup-silver",
     "start": "2026-12-21T06:30:00Z"
+   },
+   {
+    "match": "Rawalpindi CC vs Peshawar Markhors",
+    "competition": "",
+    "start": "2026-12-21T06:00:00Z"
    }
   ],
   "Israrullah": [
@@ -1245,6 +1254,11 @@
     "match": "Rawalpindi Region vs Peshawar Markhors",
     "competition": "national-t20-cup-silver",
     "start": "2026-12-21T06:30:00Z"
+   },
+   {
+    "match": "Rawalpindi CC vs Peshawar Markhors",
+    "competition": "",
+    "start": "2026-12-21T06:00:00Z"
    }
   ],
   "O' Neill,Fergus": [
@@ -1457,13 +1471,6 @@
     "start": "2026-12-26T08:00:00Z"
    }
   ],
-  "Bhavy Goyal": [
-   {
-    "match": "Punjab U23 vs Uttar Pradesh U23",
-    "competition": "India. State A Trophy U23",
-    "start": "2026-12-21T05:30:00Z"
-   }
-  ],
   "Hamad Islam": [
    {
     "match": "AJK Jaguars vs Peshawar Panthers",
@@ -1638,28 +1645,29 @@
   }
  },
  "log": [
-  "[09:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[09:01 IST] history: 25024 matches, last 2026-12-20, players 454781",
-  "[09:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 18, 'secs': 0.5, 'listed': 14}",
-  "[09:02 IST] source smarkets: {'status': 'ok', 'rows': 382, 'secs': 2.3, 'listed': 23}",
-  "[09:02 IST] source feedl: {'status': 'ok', 'rows': 471, 'secs': 6.4, 'listed': 72, 'events': 10}",
-  "[09:02 IST] source feedk: {'status': 'ok', 'rows': 215, 'secs': 12.2, 'listed': 8, 'events': 4}",
-  "[09:02 IST] source feede: {'status': 'ok', 'rows': 190, 'secs': 16.8, 'listed': 6, 'events': 6}",
-  "[09:02 IST] source feedg: {'status': 'ok', 'rows': 32, 'secs': 21.6, 'listed': 78, 'events': 4}",
-  "[09:02 IST] source feedh: {'status': 'ok', 'rows': 969, 'secs': 34.7, 'listed': 20, 'events': 15}",
-  "[09:02 IST] source feedj: {'status': 'ok', 'rows': 508, 'secs': 37.7, 'listed': 15, 'events': 5}",
-  "[09:02 IST] source feedf: {'status': 'ok', 'rows': 202, 'secs': 37.8, 'listed': 11, 'events': 6}",
-  "[09:02 IST] source feedi: {'status': 'ok', 'rows': 1244, 'secs': 77.6, 'listed': 33, 'events': 18}",
-  "[09:02 IST] prop model: trained through 2026-12-20, 15 stat/format models",
-  "[09:02 IST] 104 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[09:02 IST] 40 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[09:02 IST] name map: Rawalpindi Region vs Peshawar Markhors -> Rawalpindi Rams vs Peshawar Markhors (2026-12-21T06:00:00Z)",
-  "[09:02 IST] name map: Rawalpindi Region vs Peshawar Markhors -> Rawalpindi Rams vs Peshawar Markhors (2026-12-21T06:30:00Z)",
-  "[09:02 IST] one name per match: 86 rows renamed",
-  "[09:02 IST] book lines: 306 player lines from 8 source(s)",
-  "[09:02 IST] 88 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[09:02 IST] weather: forecasts for 7 events, 0 failed",
-  "[09:02 IST] prop model: 683 prop selections modelled, 96 milestone ladder prices anchored to O/U",
-  "[09:02 IST] ledger upsert model: {'upserted': 5, 'skipped_settled': 0}"
+  "[10:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[10:01 IST] history: 25024 matches, last 2026-12-20, players 454781",
+  "[10:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 14, 'secs': 0.1, 'listed': 12}",
+  "[10:02 IST] source smarkets: {'status': 'ok', 'rows': 369, 'secs': 2.5, 'listed': 23}",
+  "[10:02 IST] source feedl: {'status': 'ok', 'rows': 486, 'secs': 5.8, 'listed': 64, 'events': 11}",
+  "[10:02 IST] source feedk: {'status': 'ok', 'rows': 215, 'secs': 10.6, 'listed': 8, 'events': 4}",
+  "[10:02 IST] source feede: {'status': 'ok', 'rows': 190, 'secs': 15.9, 'listed': 6, 'events': 6}",
+  "[10:02 IST] source feedg: {'status': 'ok', 'rows': 32, 'secs': 20.2, 'listed': 60, 'events': 4}",
+  "[10:02 IST] source feedf: {'status': 'ok', 'rows': 202, 'secs': 35.7, 'listed': 11, 'events': 6}",
+  "[10:02 IST] source feedh: {'status': 'ok', 'rows': 969, 'secs': 36.5, 'listed': 21, 'events': 15}",
+  "[10:02 IST] source feedj: {'status': 'ok', 'rows': 508, 'secs': 42.4, 'listed': 17, 'events': 5}",
+  "[10:02 IST] source feedi: {'status': 'ok', 'rows': 1222, 'secs': 66.3, 'listed': 33, 'events': 18}",
+  "[10:02 IST] prop model: trained through 2026-12-20, 15 stat/format models",
+  "[10:02 IST] 104 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[10:02 IST] 40 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[10:02 IST] name map: Rawalpindi Region vs Peshawar Markhors -> Rawalpindi Rams vs Peshawar Markhors (2026-12-21T06:00:00Z)",
+  "[10:02 IST] name map: Rawalpindi Region vs Peshawar Markhors -> Rawalpindi Rams vs Peshawar Markhors (2026-12-21T06:30:00Z)",
+  "[10:02 IST] name map: Rawalpindi CC vs Peshawar Markhors -> Rawalpindi Rams vs Peshawar Markhors (2026-12-21T06:00:00Z)",
+  "[10:02 IST] one name per match: 86 rows renamed",
+  "[10:02 IST] book lines: 306 player lines from 8 source(s)",
+  "[10:02 IST] 88 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[10:02 IST] weather: forecasts for 7 events, 0 failed",
+  "[10:02 IST] prop model: 683 prop selections modelled, 96 milestone ladder prices anchored to O/U",
+  "[10:02 IST] ledger upsert model: {'upserted': 5, 'skipped_settled': 0}"
  ]
 }

@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-21 09:00 IST
+# Cricket value bets - 2026-12-21 10:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 18 prices
-- **smarkets**: ok, 382 prices
-- **feedl**: ok, 471 prices, 10 events
+- **moviodds_bet365**: ok, 14 prices
+- **smarkets**: ok, 369 prices
+- **feedl**: ok, 486 prices, 11 events
 - **feedk**: ok, 215 prices, 4 events
 - **feede**: ok, 190 prices, 6 events
 - **feedg**: ok, 32 prices, 4 events
+- **feedf**: ok, 202 prices, 6 events
 - **feedh**: ok, 969 prices, 15 events
 - **feedj**: ok, 508 prices, 5 events
-- **feedf**: ok, 202 prices, 6 events
-- **feedi**: ok, 1244 prices, 18 events
+- **feedi**: ok, 1222 prices, 18 events
 
-Matches starting in next 168h: **14**, markets priced: **247**, value bets: **5** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **14**, markets priced: **246**, value bets: **5** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -33,8 +33,8 @@ Matches starting in next 168h: **14**, markets priced: **247**, value bets: **5*
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-21 13:00 IST Melbourne Stars vs Brisbane Heat / To score at least 50 Runs / Paul Walter 50+ yes @ 7.50 (feedk_leoal): edge 48.5%, model 0.1563, market 0.2321
-- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 33.1%, model 0.107, market 0.1285
+- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 34.2%, model 0.1101, market 0.1285
 
 Unmatched team names (add to mappings/teams.csv): Amucc (male), Delhi U23 (male), Melbourne Pirates (male), Punjab U23 (male), Tamil Nadu U23 (male), Tasmania (W) (female), Uttar Pradesh U23 (male), Victorian Royals (male)
 
-Runtime 114.5s. Snapshot: `odds_20261221T033057Z.jsonl.gz`
+Runtime 99.5s. Snapshot: `odds_20261221T043056Z.jsonl.gz`
