@@ -1,0 +1,48 @@
+name: One-off tips audit evidence
+
+on:
+  push:
+    branches: [ops/tips-audit-evidence-20261221]
+    paths: [scripts/tips_audit_export_20261221.py]
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    if: github.ref == 'refs/heads/ops/tips-audit-evidence-20261221'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      TIPS_INGEST_TOKEN: ${{ secrets.TIPS_INGEST_TOKEN }}
+      TIPS_X_FEED_BASE: ${{ vars.TIPS_X_FEED_BASE }}
+      TIPS_X_SYNDICATION_BASE: ${{ secrets.TIPS_X_SYNDICATION_BASE }}
+      TIPS_X_SYNDICATION_PATH: ${{ secrets.TIPS_X_SYNDICATION_PATH }}
+      TIPS_X_OEMBED_URL: ${{ vars.TIPS_X_OEMBED_URL }}
+      TIPS_X_RELAY_URL: ${{ vars.TIPS_X_RELAY == '1' && vars.SITE_URL && format('{0}/api/x-feed', vars.SITE_URL) || '' }}
+      TIPS_TG_PREVIEW_BASE: ${{ secrets.TIPS_TG_PREVIEW_BASE }}
+      TIPS_TG_API_ID: ${{ secrets.TIPS_TG_API_ID }}
+      TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
+      TIPS_MATCH_ADDA_BINDING: ${{ secrets.TIPS_MATCH_ADDA_BINDING }}
+      TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
+      TIPS_EDGEGOD_SHEET_CSV: ${{ vars.TIPS_EDGEGOD_SHEET_CSV }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Tesseract
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+      - name: Install
+        run: pip install -e ".[tips]"
+      - name: Export source posts
+        run: python scripts/tips_audit_export_20261221.py
+      - name: Upload evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: tips-audit-evidence-20261221
+          path: /tmp/tips_audit_evidence_20261221.json
+          retention-days: 2
