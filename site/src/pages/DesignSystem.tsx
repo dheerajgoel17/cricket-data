@@ -30,7 +30,6 @@ import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
 import { Note } from "@/components/app/note";
-import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
@@ -739,12 +738,6 @@ export function DesignSystemPage() {
           </div>
         </PreviewFrame>
 
-        <PreviewFrame title="AndroidAppBanner" description="OS-style smart app banner (icon · title/blurb · Download · × last) above the shell header. Android mobile web only — hidden from lg up, iPhone, standalone PWA, when the native package is already installed (getInstalledRelatedApps), and inside the app. × collapses for this visit only (sessionStorage); next visit promotes again. Download resolves the latest release APK (GitHub API) and starts the file download." source="components/app/android-app-banner.tsx · lib/android-app.ts" canvasClassName="items-stretch bg-background p-0">
-          <div className="w-full overflow-hidden rounded-lg border border-hairline">
-            <AndroidAppBanner force />
-            <div className="flex h-12 items-center gap-snug bg-background px-gutter text-callout font-label text-muted-foreground">Header sits under the banner</div>
-          </div>
-        </PreviewFrame>
         <PreviewFrame title="StickyFilterBand + flush header" description="Sticky chip/filter band under the shell header. When the band is the first surface under the bar, pair with useHeaderFlush(true) so the top bar uses bg-card and drops its hairline (Player, Match Fancy detail, Ground, Fixture tabs). Tab pages put their title in the shell via TabTitle (app AppHeader twin); /props does not flush." source="components/app/page.tsx + lib/header-slot.tsx" canvasClassName="items-stretch bg-background">
           <div className="w-full overflow-hidden rounded-lg border border-hairline">
             <div className="flex h-12 items-center gap-snug bg-card px-gutter text-callout font-label">Flush header (bg-card)</div>

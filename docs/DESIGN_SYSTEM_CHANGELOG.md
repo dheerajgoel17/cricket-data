@@ -15,6 +15,14 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-21 — AndroidAppBanner removed
+
+- **Path:** deleted `site/src/components/app/android-app-banner.tsx`, `site/src/lib/android-app.ts`, `site/src/lib/android-app.test.ts`; `site/src/components/layout/Shell.tsx`, `site/src/pages/DesignSystem.tsx`, `site/src/lib/design-tokens.test.ts`, `site/src/components/design-system/inventory.generated.json`, `.github/workflows/site.yml`, `docs/SITE.md`, `docs/OPERATIONS.md`
+- **Change:** removed the Android web install banner (Download / dismiss strip above the header) and its eligibility and download helpers. `ANDROID_APP_URL` / `VITE_ANDROID_APP_URL` is no longer read. Asset Links + `related_applications` stay for Android App Links.
+- **Callers:** none — product shell and the `/design-system` catalogue no longer mount it.
+
+---
+
 ### 2026-12-19 — Fancy.cash Journal: brand alignment
 
 - **Path:** `site/src/pages/Blog.tsx`, `site/src/pages/blog.css`, `site/src/lib/blog.ts`, `site/content/blog/*.md`, `site/public/blog/covers/*.svg`, `docs/JOURNAL.md`

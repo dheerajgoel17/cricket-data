@@ -100,7 +100,7 @@ Live-poll hitch check: with PERF on, watch `[perf-span]` for `/api/live` and `/a
 
 ## Store readiness checklist
 Confirm before TestFlight / Play closed testing (Phase 3):
-* Bundle id / package `cash.fancy.app` in `app.json` (cannot change after first store upload). Android App Links (`intentFilters` for `https://fancy.cash`) plus the site’s `/.well-known/assetlinks.json` let Chrome hide the mobile-web install banner when the package is already on the phone.
+* Bundle id / package `cash.fancy.app` in `app.json` (cannot change after first store upload). Android App Links (`intentFilters` for `https://fancy.cash`) plus the site’s `/.well-known/assetlinks.json` open fancy.cash links in the app. After rotating the Android signing key, update that fingerprint from the new APK.
 * 1024 px App Store icon (site 512 px stands in today).
 * Release build + `EXPO_PUBLIC_PERF=1` on a mid-range Android and a physical iPhone (see Measuring start-up).
 * VoiceOver / TalkBack pass on Home, Props, Fixture, Player.
@@ -120,4 +120,3 @@ Phase 0 (this): the Home tab as described under Look (pull to refresh, last live
 * **Android predictive back (checked 2026-11-24, not enabled):** in Expo SDK 58 the predictive back gesture ships with Expo Router's alpha `ExperimentalStack` (plus `android.predictiveBackGestureEnabled` in the app config), which supports only `title` and `headerShown`. The app's stack relies on `presentation: "formSheet"`, per-screen animations and a nested fixture stack, so it stays on `Stack` with `ios_from_right` until the experimental stack covers them. Revisit at the next SDK.
 * **Lint:** `npm run lint` (ESLint, Expo config) runs in CI: errors fail, the React Compiler findings (setState in effects, impure render calls) are warnings and the backlog.
 * **Home opens on the right phase (2026-11-24):** the rail is not shown until the live feed has spoken (`useRail().settled`: a kept body, the first poll, or a failed poll with nothing kept; at most 3.5 s), so Home never opens on Pre-match with one card and then flips to In play. The phase the live feed picks is kept (`opened` in `(tabs)/index.tsx`); only a tap on the bar changes it. On Android the first live poll is deferred only when a kept body (under 30 min old) can paint meanwhile (`use-live.ts`); with none it is fetched at once.
-

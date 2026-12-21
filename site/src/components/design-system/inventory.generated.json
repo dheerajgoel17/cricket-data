@@ -1909,17 +1909,6 @@
     ]
   },
   {
-    "path": "site/src/components/app/android-app-banner.tsx",
-    "platform": "web",
-    "route": false,
-    "exports": [
-      "AndroidAppBanner"
-    ],
-    "dependencies": [
-      "site/src/components/layout/Header.tsx"
-    ]
-  },
-  {
     "path": "site/src/components/app/animated-height.tsx",
     "platform": "web",
     "route": false,
@@ -3062,7 +3051,6 @@
     "dependencies": [
       "site/src/components/app/skeletons.tsx",
       "site/src/components/ui/sidebar.tsx",
-      "site/src/components/app/android-app-banner.tsx",
       "site/src/components/layout/Header.tsx",
       "site/src/components/layout/IosTabBar.tsx"
     ]
@@ -3577,7 +3565,6 @@
       "site/src/components/app/match-scoreboard.tsx",
       "site/src/components/app/market-panel.tsx",
       "site/src/components/app/note.tsx",
-      "site/src/components/app/android-app-banner.tsx",
       "site/src/components/app/status-label.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/chart.tsx",
