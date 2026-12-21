@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-21T05:15:32Z",
+ "generated_at_utc": "2026-12-21T05:25:19Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-11-10T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-10T18:00:00Z",
-   "hours_after_end": 971.3,
+   "hours_after_end": 971.4,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-11-12T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-12T18:00:00Z",
-   "hours_after_end": 923.3,
+   "hours_after_end": 923.4,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -25,7 +25,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 895.3,
+   "hours_after_end": 895.4,
    "kind": "prop",
    "market": ""
   },
@@ -34,7 +34,7 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 895.3,
+   "hours_after_end": 895.4,
    "kind": "prop",
    "market": ""
   },
@@ -43,7 +43,7 @@
    "start_utc": "2026-11-14T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-14T18:00:00Z",
-   "hours_after_end": 875.3,
+   "hours_after_end": 875.4,
    "kind": "fancy",
    "market": "match_winner"
   },
@@ -52,7 +52,7 @@
    "start_utc": "2026-11-15T12:00Z",
    "format": "ODI",
    "ended_utc": "2026-11-16T00:00:00Z",
-   "hours_after_end": 845.3,
+   "hours_after_end": 845.4,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -61,7 +61,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 707.3,
+   "hours_after_end": 707.4,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -70,7 +70,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 707.3,
+   "hours_after_end": 707.4,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -79,7 +79,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 707.3,
+   "hours_after_end": 707.4,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -88,7 +88,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 655.3,
+   "hours_after_end": 655.4,
    "kind": "prop",
    "market": ""
   },
@@ -97,7 +97,7 @@
    "start_utc": "2026-11-19T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 655.3,
+   "hours_after_end": 655.4,
    "kind": "prop",
    "market": ""
   },
@@ -106,7 +106,7 @@
    "start_utc": "2026-11-27T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-27T18:00:00Z",
-   "hours_after_end": 563.3,
+   "hours_after_end": 563.4,
    "kind": "fancy",
    "market": "team_total_fours"
   },
@@ -115,7 +115,7 @@
    "start_utc": "2026-11-28T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-28T18:00:00Z",
-   "hours_after_end": 539.3,
+   "hours_after_end": 539.4,
    "kind": "fancy",
    "market": "overs_20"
   },
@@ -124,7 +124,7 @@
    "start_utc": "2026-12-20T14:30Z",
    "format": "T20",
    "ended_utc": "2026-12-20T18:53:10Z",
-   "hours_after_end": 10.4,
+   "hours_after_end": 10.5,
    "kind": "prop",
    "market": ""
   }
@@ -352,6 +352,7 @@
   "slwu19-vs-uaewu19-7th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EW": "2026-12-16T14:37:06Z",
   "sys-vs-syt-6th-t20-big-bash-league-2026-27-match-updates-1306": "2026-12-19T11:49:04Z",
   "tas-w-vs-vic-w-11th-one-day-womens-national-cricket-league-2026-27-match-updates-14I4": "2026-12-19T05:18:16Z",
+  "tas-w-vs-vic-w-12th-one-day-womens-national-cricket-league-2026-27-match-updates-14I5": "2026-12-21T05:25:16Z",
   "tn-vs-utk-27th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1425": "2026-12-16T14:37:06Z",
   "uae-vs-ugn-24th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156M": "2026-12-18T07:18:39Z",
   "utk-vs-vid-44th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142M": "2026-12-19T09:17:56Z"
