@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-21 10:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-21 11:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Melbourne Renegades|Sydney Sixers|2026-12-22",
+   "match": "Sydney Sixers vs Melbourne Renegades",
+   "start_utc": "2026-12-22T08:15:00Z",
+   "start_ist": "2026-12-22 13:45 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_runs",
+   "market": "O Davies  Run Adv",
+   "team_scope": "",
+   "selection": "O Davies under 18.5",
+   "player_matched_as": "O Davies",
+   "player_id": "0ea54eca",
+   "player_team": "Sydney Sixers",
+   "stat": "runs",
+   "inn": 0,
+   "line": 18.5,
+   "side": "under",
+   "best_odds": 1.909,
+   "best_source": "feedf_f",
+   "effective_odds_after_commission": 1.909,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0502,
+   "implied_prob": 0.5238,
+   "fair_odds": 1.815,
+   "fair_prob": 0.5509,
+   "model_prob": 0.6135,
+   "market_prob": 0.4998,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0517,
+   "edge_pct": 5.17,
+   "kelly_quarter_stake_pct": 1.42,
+   "n_sources": 6,
+   "confidence": "medium",
+   "why": "Model 61% vs market 50% for under 18.5 runs; form 19.1 runs/inn recency-weighted T20 (n_eff 11.4; last 5: 7, 35, 2, 26, 36), bats in 92% of games played; at Sydney Cricket Ground, Sydney: 3 inns avg 6.0; vs Melbourne Renegades: 5 inns avg 18.6; context adj: opposition strength +4%; weather: high humidity 79%",
+   "notes": "6 market source(s) for fair price; model 0.613 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 11.4,
+    "expected": 20.41,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.919,
+    "venue_matched": "sydney cricket ground",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 79,
+    "cloud_pct": 2,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "1eadcd0e7af4dfe1",
+   "alert_key": "male|Melbourne Renegades|Sydney Sixers|2026-12-22|batter_runs||O Davies under 18.5|18.5|under",
+   "alerted_at_ist": "2026-12-21 11:02 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
