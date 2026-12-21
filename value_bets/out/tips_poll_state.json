@@ -1,4 +1,26 @@
 {
+  "held": [
+    {
+      "entry": true,
+      "first_held_at": "2026-12-21T05:55:54.909568+00:00",
+      "id": "x:2134889734367588583",
+      "image": "",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-21T05:52:31Z",
+        "source": "twitter",
+        "url": "https://x.com/iamenaam/status/2134889734367588583"
+      },
+      "last_try_at": "2026-12-21T06:00:02.839032+00:00",
+      "photo_url": "",
+      "public": true,
+      "text": "Wtf this Akhil ba**ard is doing is beyond me\n\nKERALA 262 YES ONE FULL STAKE #VijayHazareTrophy",
+      "thread": "Quoted post: KERALA 262 YES ONE FULL STAKE #VijayHazareTrophy",
+      "tipster_key": "x_iamenaam",
+      "tries": 2,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -240,7 +262,7 @@
     "CricketRahul7": 2134636297616794023,
     "Cricket___07": 2134250224050995230,
     "TradeCric": 2134885839041925368,
-    "iamenaam": 2134860156639101402,
+    "iamenaam": 2134889734367588583,
     "kad75263": 2134700288095522878
   }
 }
