@@ -40,8 +40,8 @@ def main() -> int:
     os.environ["TIPS_AI_RECOVER"] = ""
     since = datetime(2026, 12, 14, tzinfo=timezone.utc)
     until = datetime.now(timezone.utc)
-    tipsters = tips_poll.load_tipsters()
-    state = tips_poll.load_state()
+    tipsters = tips_poll.load_tipsters(Path("config/tipsters.json"))
+    state = tips_poll.load_state(Path("value_bets/out/tips_poll_state.json"))
 
     seen: list[dict] = []
     original = tips_poll._announced_rows
