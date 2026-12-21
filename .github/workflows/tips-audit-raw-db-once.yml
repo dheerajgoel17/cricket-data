@@ -1,0 +1,20 @@
+name: One-off tips raw DB dump
+on:
+  push:
+    branches: [ops/raw-tips-dump-20261221]
+    paths: [scripts/tips_audit_raw_db_dump.py]
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python scripts/tips_audit_raw_db_dump.py
+      - uses: actions/upload-artifact@v4
+        with: { name: tips-audit-raw-db-20261221, path: /tmp/tips_audit_raw_db.json, retention-days: 2 }
