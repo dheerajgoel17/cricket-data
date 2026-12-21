@@ -15,7 +15,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         error: <XCircleIcon className="size-4" />,
         loading: <ArrowPathIcon className="size-4 animate-spin" />,
       }}
-      toastOptions={{ classNames: { toast: "material !rounded-full !border-0 !shadow-xl !px-4" } }}
+      toastOptions={{ classNames: { toast: "overlay-surface !rounded-full !border-0 !shadow-xl !px-4" } }}
       style={
         {
           "--normal-bg": "transparent",

@@ -34,7 +34,7 @@ html.fj-on ::selection { background: #27da8e; color: #0f0f0f; }
 .fj-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Header */
-.fj-head { position: sticky; top: 0; z-index: 60; background: rgba(12,12,14,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--fj-line); box-shadow: inset 0 3px 0 var(--fj-accent); }
+.fj-head { position: sticky; top: 0; z-index: 60; background: #0c0c0e; border-bottom: 1px solid var(--fj-line); box-shadow: inset 0 3px 0 var(--fj-accent); }
 .fj-head-in { display: flex; align-items: center; justify-content: space-between; gap: 28px; max-width: 1280px; margin: 0 auto; padding: 0 24px; min-height: 66px; }
 .fj-brand { display: flex; align-items: center; gap: 10px; flex: none; }
 .fj-brandmark { width: 34px; height: 34px; flex: none; }

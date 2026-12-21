@@ -1,5 +1,4 @@
 import { PageSkeleton } from "@/components/app/skeletons";
-import { cn } from "@/lib/utils";
 import { Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail } from "@/components/ui/sidebar";
@@ -15,9 +14,8 @@ const navBtn = "h-control rounded-lg text-callout font-label hover:bg-white/5 da
 /** shadcn Sidebar under the header: full labels at xl, collapses to an icon rail (Ctrl/Cmd+B or the header trigger). Phones and tablets use the tab bar instead. */
 function AppSidebar() {
   const { pathname } = useLocation();
-  const clear = !!usePageWashColor(); // on a tinted page the rail shows the tint
   return (
-    <Sidebar collapsible="icon" aria-label="Main" className={cn("top-header h-[calc(100svh-var(--header-h))] border-0 [&_[data-sidebar=sidebar]]:transition-colors [&_[data-sidebar=sidebar]]:duration-200", clear ? "[&_[data-sidebar=sidebar]]:bg-transparent" : "[&_[data-sidebar=sidebar]]:bg-sidebar/60 [&_[data-sidebar=sidebar]]:backdrop-blur-2xl [&_[data-sidebar=sidebar]]:backdrop-saturate-[1.8]")}>
+    <Sidebar collapsible="icon" aria-label="Main" className="top-header h-[calc(100svh-var(--header-h))] border-0 [&_[data-sidebar=sidebar]]:bg-transparent">
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel className="text-footnote font-emphasis text-muted-foreground">Play</SidebarGroupLabel>

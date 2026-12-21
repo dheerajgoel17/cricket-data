@@ -45,7 +45,7 @@ Radii: `radius-sm` 8 · `radius` 12 (`radius.control`) · card 16 · sheet 24 ·
 
 ### iOS feel (web, 2026-12-11; audit in [IOS_AUDIT.md](IOS_AUDIT.md))
 
-* **Materials:** `material` (menus, alerts, sheets, toasts: `--material` + blur 30 / saturate 1.8 + hairline), `chrome-bar` (the header once content scrolls under it; hairline only then), the dock and the desktop sidebar are blurred layers. Nothing is a bordered box.
+* **Surfaces (web, 2026-12-21):** opaque only — the web has no backdrop blur. `overlay-surface` is the one opaque popover tone for menus, alerts, sheets and toasts; `chrome-bar` is the solid canvas for the header and sticky filter band once content scrolls under them; the phone dock uses the opaque `card` tone and the desktop sidebar shows the page canvas. iOS 26 `Glass` stays native-exclusive. Nothing is a bordered box.
 * **Large Title:** tab pages (`TabTitle`) and `PageTitle` show the 34 px Large Title in the page; on phones the bar shows the small title only after it scrolls away. Fixtures and Home keep the wordmark.
 * **Segmented control:** section / phase switches (`PillGroup sub`, `HomePhaseBar`, shadcn `Tabs`) are the grey-track, raised-thumb control, never an underline. Chips stay for filters.
 * **Grouped lists:** a set of navigation rows (`DirectoryList`) is an inset grouped card with separators inset to the text. Dense data (Props rows, stats tables) stays flat and full-bleed.
@@ -176,6 +176,21 @@ See [Floating navigation dock](#floating-navigation-dock) for the shared app and
 | `lg` (1024+) | Sidebar nav; `DetailSplit` + `StickyPanel` (asymmetric chart \| Lines rail); Fancy `CardGrid`; Fixture Form two teams; `lg:mx-0` ends table bleed |
 
 Details per surface: [Endpoint matrix (web)](#endpoint-matrix-web).
+
+### Surfaces and chrome (no glass)
+
+The web has one surface rule: **opaque, token-backed layers**. It uses no backdrop blur (`backdrop-filter`, `backdrop-blur-*`, `backdrop-saturate-*`) anywhere; `design-tokens.test.ts` fails on a new one.
+
+| Job | Recipe | Token |
+| --- | --- | --- |
+| Menus, dialogs, sheets, popovers, toasts, account menu | `overlay-surface` | `--popover` + 0.5px inset `--hairline` |
+| Header and `StickyFilterBand` once content is underneath | `chrome-bar` | `--background` (page-tinted on entity pages) |
+| Header flush with a card (`useHeaderFlush`) | `bg-card` | `--card` |
+| Desktop sidebar | transparent over the canvas | `--background` |
+| Phone dock | opaque capsule | `--card` + `--hairline` + shadow |
+| Journal header | solid ink | `#0c0c0e` |
+
+Cleared chrome at rest on a tinted entity page is allowed and turns solid on scroll; it is transparency, not blur. Alpha is for tints (chips, heat cells, hover fills), never for a surface that content scrolls under.
 
 ### Layer order and responsive guards
 
