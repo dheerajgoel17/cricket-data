@@ -1,4 +1,66 @@
 {
- "generated_at_ist": "2026-12-21 22:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-21 23:00 IST",
+ "alerts": [
+  {
+   "event_key": "female|Bangladesh Women|New Zealand Women|2026-12-22",
+   "match": "New Zealand (Women) vs Bangladesh (Women)",
+   "start_utc": "2026-12-22T22:00:00Z",
+   "start_ist": "2026-12-23 03:30 IST",
+   "format": "ODI",
+   "gender": "female",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Nigar Sultana",
+   "team_scope": "",
+   "selection": "Nigar Sultana 50+ yes",
+   "player_matched_as": "Nigar Sultana",
+   "player_id": "3827f6a2",
+   "player_team": "Bangladesh Women",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "over",
+   "best_odds": 5.0,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 5.0,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0696,
+   "implied_prob": 0.2,
+   "fair_odds": 4.461,
+   "fair_prob": 0.2242,
+   "model_prob": 0.2187,
+   "market_prob": 0.2287,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.1209,
+   "edge_pct": 12.09,
+   "kelly_quarter_stake_pct": 0.76,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 22% vs market 23% for 50+ runs; form 30.7 runs/inn recency-weighted ODI (n_eff 20.3; last 5: 14, 56, 3, 74, 29), bats in 96% of games played; at Bay Oval, Mount Maunganui: 2 inns avg 19.5; vs New Zealand Women: 1 inns avg 14.0",
+   "notes": "3 market source(s) for fair price; model 0.219 vs market 0.229; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 20.3,
+    "expected": 33.24,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.957,
+    "venue_matched": "bay oval",
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 58,
+    "cloud_pct": 23,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "55ef1867694d039d",
+   "alert_key": "female|Bangladesh Women|New Zealand Women|2026-12-22|batter_milestone||Nigar Sultana 50+ yes|49.5|over",
+   "alerted_at_ist": "2026-12-21 23:03 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
