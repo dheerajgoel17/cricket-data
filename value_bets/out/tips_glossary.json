@@ -42,6 +42,16 @@
     "seen": 2
    }
   },
+  "match_adda_plays": {
+   "hobart": {
+    "name": "Hobart Hurricanes",
+    "seen": 1
+   },
+   "slw": {
+    "name": "Sri Lanka Women",
+    "seen": 1
+   }
+  },
   "rocking_bets": {
    "sydney": {
     "name": "Sydney Sixers",
