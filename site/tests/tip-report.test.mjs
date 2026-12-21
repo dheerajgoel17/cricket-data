@@ -57,6 +57,10 @@ test("totals, ranking and the form of each tipster (hand-counted)", () => {
   assert.equal(r.totals.units, 2);
   assert.equal(r.totals.strike, 13 / 24);
   assert.equal(r.openCount, 1);
+  assert.equal(r.openPicks.length, 1);
+  assert.equal(r.openPicks[0].status, "open");
+  assert.equal(r.openPicks[0].units, null);
+  assert.equal(r.openPicks[0].match, "IND vs AUS");
   assert.deepEqual(r.tipsters.map((s) => s.key), ["beta", "alpha", "gamma", "delta"]); // beta and alpha tie on units; beta settled more
   const [beta, alpha, gamma, delta] = r.tipsters;
   assert.equal(alpha.units, 1);
@@ -75,10 +79,22 @@ test("totals, ranking and the form of each tipster (hand-counted)", () => {
   assert.equal(r.hottest, "alpha");
   assert.equal(r.coldest, "gamma");
   assert.equal(r.picks.length, 24);
+  assert.equal(r.picks[0].title, "Kohli over 24.5 runs");
   assert.equal(r.timeline.length, 7);
   assert.equal(r.timeline.reduce((n, d) => n + d.picks, 0), 24);
+  assert.equal(r.timeline.at(-1).future, true); // the Sunday row is ahead of the supplied Friday clock
   assert.ok(r.keyPoints.some((k) => /Beta led at \+1\.00u from 9 picks/.test(k)));
   assert.ok(r.paragraphs[0].startsWith("So far this week, 4 tipsters had 24 picks settled: 13-11, a 54.2% strike rate, for +2.00u"));
+});
+
+test("report picks retain a public post note and each window has its own article content", () => {
+  const withNote = pick("alpha", "W", 0, { text: "Kohli over 24.5 runs. He is opening today" });
+  const week = buildReport({ kind: "week", key: "2026-12-14", tips: [withNote], now: Date.parse("2026-12-21T00:00:00Z") });
+  const month = buildReport({ kind: "month", key: "2026-12", tips: [withNote], now: Date.parse("2027-01-01T00:00:00Z") });
+  assert.match(week.picks[0].note, /He is opening today/);
+  assert.equal(week.label, "14–20 Dec 2026");
+  assert.equal(month.label, "December 2026");
+  assert.notEqual(week.standfirst, month.standfirst);
 });
 
 test("a push is not a win or a loss and breaks no run", () => {

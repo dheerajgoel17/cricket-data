@@ -69,6 +69,13 @@ export function BlogKeyPoints({ items }: { items: string[] }) {
   return <Card className="journal-key-points gap-0 rounded-sm py-0 shadow-none"><aside aria-label="Key points"><h2>Key points</h2><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></aside></Card>;
 }
 
+export function BlogTipCallout({ meta, title, detail, note }: { meta: string; title: string; detail: string; note?: string }) {
+  return <Card className="journal-report-call gap-0 rounded-sm shadow-none">
+    <p className="journal-kicker">{meta}</p><h3>{title}</h3><p>{detail}</p>
+    {note ? <blockquote><strong>From the post:</strong> {note}</blockquote> : null}
+  </Card>;
+}
+
 export function BlogDataTable({ head, rows, right = [] }: { head: string[]; rows: (string | number)[][]; right?: number[] }) {
   return <div className="fj-table-wrap" role="region" aria-label="Data table" tabIndex={0}>
     <Table className={`fj-table${head.length >= 5 ? " journal-table-wide" : ""}`}>

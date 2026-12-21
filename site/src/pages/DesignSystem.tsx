@@ -30,7 +30,7 @@ import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
 import { Note } from "@/components/app/note";
-import { BlogCategoryTabs, BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading } from "@/components/app/blog-editorial";
+import { BlogCategoryTabs, BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading, BlogTipCallout } from "@/components/app/blog-editorial";
 import { Card } from "@/components/ui/card";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
@@ -635,7 +635,7 @@ export function DesignSystemPage() {
 
     data: (
       <>
-        <PreviewFrame title="Blog editorial" description="Product dark tokens, shared category links, story cover, key points and data table on blog routes." source="components/app/blog-editorial.tsx · components/ui/card.tsx · components/ui/table.tsx" canvasClassName="items-stretch bg-background">
+        <PreviewFrame title="Blog editorial" description="Product dark tokens, shared category links, story cover, tip callout, key points and data table on blog routes." source="components/app/blog-editorial.tsx · components/ui/card.tsx · components/ui/table.tsx" canvasClassName="items-stretch bg-background">
           <div className="journal w-full max-w-2xl p-4" style={productPreviewColors}>
             <BlogCategoryTabs categories={["Match analysis", "Player form"]} selected="" />
             <BlogSectionHeading title="Latest stories" detail="Cricket analysis" />
@@ -644,6 +644,7 @@ export function DesignSystemPage() {
               <div className="p-inset"><p className="journal-kicker">Match analysis</p><h3 className="text-title font-emphasis">Reading a cricket chase beyond the required rate</h3></div>
             </Card>
             <div className="journal-prose mt-4"><BlogKeyPoints items={["Wickets in hand change the shape of a chase.", "Compare the target with the overs still available."]} />
+              <BlogTipCallout meta="Open · The Fancy Desk · Example match" title="Batter over 24.5 runs" detail="Posted at a listed decimal price of 2.00. The outcome has not been graded." note="The batter is expected to open." />
               <BlogDataTable head={["Section", "What to read"]} rows={[["Chase", "Wickets in hand"], ["Ground", "Conditions"]]} />
             </div>
           </div>

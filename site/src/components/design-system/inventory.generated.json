@@ -1955,7 +1955,8 @@
       "BlogDataTable",
       "BlogKeyPoints",
       "BlogLayout",
-      "BlogSectionHeading"
+      "BlogSectionHeading",
+      "BlogTipCallout"
     ],
     "dependencies": [
       "site/src/components/ui/card.tsx",

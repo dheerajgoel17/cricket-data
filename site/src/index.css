@@ -482,6 +482,14 @@ html, body, #root {
 .journal-prose { display: flex; flex-direction: column; gap: 1.3rem; color: color-mix(in srgb, var(--foreground) 85%, var(--background)); font-size: 1rem; line-height: 1.7; }
 .journal-prose > div:not(.fj-table-wrap), .journal-prose section { display: flex; flex-direction: column; gap: 1.15rem; }
 .journal-prose section { padding-top: 1.3rem; border-top: 1px solid var(--hairline); }
+.journal-prose section > h2 { border-top: 0; padding-top: 0; }
+.journal-prose .journal-report-call { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; border: 1px solid var(--hairline); border-left: 3px solid var(--primary); background: var(--card); padding: 1rem 1.2rem; }
+.journal-prose .journal-report-call h3 { margin: 0; }
+.journal-prose .journal-report-call p { margin: 0; }
+.journal-prose .journal-report-call blockquote { margin: .3rem 0 0; font-size: .92rem; }
+.journal-prose .journal-report-appendix { border: 1px solid var(--hairline); background: var(--card); padding: 0 1rem; }
+.journal-prose .journal-report-appendix summary { cursor: pointer; color: var(--primary); font-weight: 700; padding: .9rem 0; }
+.journal-prose .journal-report-appendix > div { display: flex; flex-direction: column; gap: .8rem; padding: 1rem 0; border-top: 1px solid var(--hairline); }
 .journal-prose h2 { color: var(--foreground); font-size: 1.5rem; line-height: 1.25; font-weight: 800; letter-spacing: -.02em; padding-top: 1.4rem; border-top: 1px solid var(--hairline); }
 .journal-prose h3 { color: var(--foreground); font-size: 1.18rem; line-height: 1.3; font-weight: 800; }
 .journal-prose p { max-width: 78ch; }

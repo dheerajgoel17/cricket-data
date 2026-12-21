@@ -1,0 +1,46 @@
+import { render, renderHook, screen, waitFor } from "@testing-library/react";
+import { buildReport } from "@cricket/engine/tip-report.js";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ReportBody, useReportNews } from "./TipsterReport";
+import type { Report } from "@/lib/tip-report-feed";
+
+const posted_at = "2026-12-15T10:00:00Z";
+const base = { tipster_key: "one", tipster_name: "One", posted_at, match_key: "India vs Australia",
+  kind: "prop", player_name: "Batter", stat: "runs", side: "over", line: 24.5, odds: 2 };
+
+describe("tipster report article", () => {
+  const originalFetch = globalThis.fetch;
+  afterEach(() => { globalThis.fetch = originalFetch; });
+
+  it("leads with published calls and prose, then keeps the complete record in an appendix", () => {
+    const report = buildReport({ kind: "week", key: "2026-12-14", now: Date.parse("2026-12-21T00:00:00Z"), tips: [
+      { ...base, id: "settled", status: "won", pnl_u: 1, note: "Batting position changed before the match." },
+      { ...base, id: "open", status: "open", pnl_u: null, posted_at: "2026-12-16T10:00:00Z", note: "The next game is at a different ground." },
+    ] as never[] }) as unknown as Report;
+    render(<ReportBody report={report} />);
+    expect(screen.getByRole("heading", { name: "The week in context" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Tips still on the board" })).toBeInTheDocument();
+    expect(screen.getByText(/The next game is at a different ground/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The calls behind the record" })).toBeInTheDocument();
+    expect(screen.getByText(/Batting position changed before the match/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The record book" })).toBeInTheDocument();
+    expect(screen.getByText("Markets, prices and every settled tip")).toBeInTheDocument();
+    expect(screen.getAllByRole("table", { hidden: true })).toHaveLength(5);
+  });
+
+  it("includes only dated, relevant external coverage when a fixture is named", async () => {
+    const report = buildReport({ kind: "week", key: "2026-12-14", tips: [
+      { ...base, id: "settled", match_key: "Sydney Thunder vs Sydney Sixers", status: "won", pnl_u: 1 },
+    ] as never[] }) as unknown as Report;
+    globalThis.fetch = vi.fn(async () => Response.json({ items: [
+      { title: "Sydney Thunder v Sydney Sixers selection update", url: "https://example.invalid/relevant", published: "2026-12-16T08:00:00Z" },
+      { title: "Other cricket preview", url: "https://example.invalid/other", published: "2026-12-16T08:00:00Z" },
+      { title: "Sydney Thunder v Sydney Sixers later update", url: "https://example.invalid/later", published: "2026-12-24T08:00:00Z" },
+    ] })) as typeof fetch;
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const { result } = renderHook(() => useReportNews(report), { wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider> });
+    await waitFor(() => expect(result.current.data).toHaveLength(1));
+    expect(result.current.data?.[0].title).toBe("Sydney Thunder v Sydney Sixers selection update");
+  });
+});
