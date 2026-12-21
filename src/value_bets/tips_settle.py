@@ -759,6 +759,8 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
         return None, True
     if stat == "first_innings_top_score":
         return max((b["r"] for b in innings[0].get("bat", {}).values()), default=None), False
+    if stat == "match_top_score":
+        return max((b["r"] for i in innings for b in i.get("bat", {}).values()), default=None), False
     if stat == "first_innings_runs_premium":
         return innings[0]["runs"], False
     if stat == "runs":

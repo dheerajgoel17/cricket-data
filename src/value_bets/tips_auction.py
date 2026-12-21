@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 MARKET = re.compile(r"^ipl_auction_(20\d{2})_winning_bid$")
+MOST_EXPENSIVE = re.compile(r"^ipl_auction_(20\d{2})_most_expensive$")
 BID = re.compile(r"\bplayer\s+auction\s+winning\s+bid\b", re.I)
 EVENT = re.compile(r"\bIPL\s+(20\d{2})\s+(?:player\s+)?auction\b", re.I)
 AMOUNT = re.compile(r"\b(over|under)\s*(₹|INR|Rs\.?|[$€£])?\s*(\d+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?)\b", re.I)
@@ -70,7 +71,8 @@ def auction_pick(text: str, source: str, url: str) -> dict | None:
 
 
 def is_auction_tip(tip: dict) -> bool:
-    return bool(MARKET.fullmatch(str(tip.get("market") or "")) or is_auction_bid(str(tip.get("text") or "")))
+    return bool(MARKET.fullmatch(str(tip.get("market") or "")) or MOST_EXPENSIVE.fullmatch(str(tip.get("market") or ""))
+                or is_auction_bid(str(tip.get("text") or "")))
 
 
 def official_auction_rows(path: Path) -> list[dict]:
@@ -82,7 +84,39 @@ def official_auction_rows(path: Path) -> list[dict]:
     return [row for row in doc if isinstance(row, dict)] if isinstance(doc, list) else []
 
 
+def most_expensive_result(tip: dict, rows: list[dict]) -> tuple[str, int] | None:
+    """A “most expensive player” auction prop: over = the named player tops the final sold list; under = he does not."""
+    match = MOST_EXPENSIVE.fullmatch(str(tip.get("market") or ""))
+    player = " ".join(str(tip.get("player_name") or "").casefold().split())
+    if (not match or tip.get("kind") != "fancy" or tip.get("side") not in ("over", "under") or not player
+            or tip.get("match_key") != f"IPL {int(match[1])} Player Auction"):
+        return None
+    season = int(match[1])
+    sold = []
+    for row in rows or []:
+        if not isinstance(row, dict) or row.get("season") != season or row.get("state") != "sold" or row.get("final") is not True:
+            continue
+        try:
+            source = urlsplit(str(row.get("official_url") or ""))
+        except ValueError:
+            continue
+        if (source.scheme, source.netloc, source.path.rstrip("/")) != ("https", "www.iplt20.com", f"/auction/{season}"):
+            continue
+        amount = row.get("sold_inr")
+        name = " ".join(str(row.get("player") or "").casefold().split())
+        if name and type(amount) is int and amount > 0:
+            sold.append((name, amount))
+    if not sold:
+        return None
+    top = max(amount for _, amount in sold)
+    winners = {name for name, amount in sold if amount == top}
+    won = (player in winners) == (tip["side"] == "over")
+    return ("won" if won else "lost", top)
+
+
 def auction_result(tip: dict, rows: list[dict]) -> tuple[str, int | None] | None:
+    if MOST_EXPENSIVE.fullmatch(str(tip.get("market") or "")):
+        return most_expensive_result(tip, rows)
     match = MARKET.fullmatch(str(tip.get("market") or ""))
     line, player, side = tip.get("line"), str(tip.get("player_name") or ""), tip.get("side")
     if (not match or not player or side not in ("over", "under") or tip.get("kind") != "fancy"
