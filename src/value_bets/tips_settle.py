@@ -1829,7 +1829,7 @@ def reread(tip: dict) -> dict[str, Any] | None:
         if pick["kind"] == "prop" and pick.get("stat") == "points" and tip.get("stat") != "points":
             return {"stat": "points", "player_name": tip.get("player_name") or pick.get("player_name") or ""}
         return None
-    return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": pick.get("units") or tip.get("units") or 1,
+    return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": tip.get("units") or pick.get("units") or 1,
             "odds": tip.get("odds") or pick.get("odds"), **sides}
 
 

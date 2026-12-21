@@ -40,6 +40,9 @@ _TEAM_MARKET = re.compile(
     r"\s*[:–—-]?\s*(?:(?P<side>over|under|overs|unders|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>over|under|overs|unders|yes|not|no|o|u))"
     r"(?=$|[\s✅🔻@])", re.I,
 )
+_SESSION_IN_OVERS = re.compile(  # "Australia over 48.5 in 15 overs - 2nd Innings of the current test": a side's session, not a player "Australia"
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,45}?(?:\s+U19)?)\s+(?P<side>over|under|o|u|yes|not|no)\s+(?P<line>\d+(?:\.\d+)?)\s+in\s+(?P<overs>\d{1,2})\s*overs?(?=$|[\s✅🔻@,–—-])", re.I,
+)
 _TO_SCORE = re.compile(
     r"^(?:backed|laid)\s+(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+to\s+score\s+(?P<line>\d+(?:\.\d+)?)\s+"
     r"(?P<side>yes|not|no|over|under)\s+in\s+(?P<overs>\d{1,2})\s+overs?(?=$|[\s✅🔻@])", re.I,
@@ -759,6 +762,14 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": "", "market": "match_total_bowler_dots", "inn": 0,
                 "side": "over" if side in ("over", "yes") else "under",
                 "line": _half(side, float(dots["line"] or dots["xline"])), **stake_bits, **match_bits}
+    session_in_overs = on_lines(_SESSION_IN_OVERS)
+    if not pick and session_in_overs:
+        side = _side(session_in_overs["side"])
+        if side:
+            scope = re.search(r"\b(1st|first|2nd|second)\s+innings?\b", raw, re.I)
+            inn = 2 if scope and scope.group(1).lower().startswith(("2", "second")) else 1 if scope else 0
+            pick = {"kind": "fancy", "team": _clean(session_in_overs["team"]), "market": f"overs_{int(session_in_overs['overs'])}",
+                    "inn": inn, "side": side, "line": _half(side, float(session_in_overs["line"])), **stake_bits, **match_bits}
     prop = _PROP.search(raw)
     if not pick and prop:
         side = _side(prop.group(2))
