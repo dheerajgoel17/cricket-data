@@ -149,7 +149,7 @@ function tallyOf(rows) {
   return s;
 }
 
-const pickOf = (t) => ({ id: t.id, tipster: t.tipster_name || t.tipster_key, tipsterKey: t.tipster_key, title: tipTitle(t) || "Pick", match: tipMatch(t), odds: t.odds != null && Number.isFinite(Number(t.odds)) ? Number(t.odds) : null, status: t.status, units: t.pnl_u != null && Number.isFinite(Number(t.pnl_u)) ? r2(Number(t.pnl_u)) : null, at: when(t), note: t.note || tipPosted(t) });
+const pickOf = (t) => ({ id: t.id, tipster: t.tipster_name || t.tipster_key, tipsterKey: t.tipster_key, title: tipTitle(t) || "Pick", match: tipMatch(t), odds: t.odds != null && Number.isFinite(Number(t.odds)) ? Number(t.odds) : null, status: t.status, units: t.pnl_u != null && Number.isFinite(Number(t.pnl_u)) ? r2(Number(t.pnl_u)) : null, at: when(t), note: t.note || tipPosted(t), grading: t.result_value === null ? "position" : Number.isFinite(Number(t.result_value)) && t.result_value != null ? "result" : "unknown" });
 
 /** What the tipster's window looks like in one line of form: a streak, a cold run, a slow start that turned, and so on. */
 function formOf(s, carry) {
@@ -284,6 +284,20 @@ export function buildReport({ kind, key, tips = [], prev = [], now = Date.now() 
   const byUnits = [...rows].sort((a, b) => Number(b.pnl_u) - Number(a.pnl_u));
   const biggestHits = byUnits.filter((t) => Number(t.pnl_u) > 0).slice(0, 3).map(pickOf);
   const biggestMisses = [...byUnits].reverse().filter((t) => Number(t.pnl_u) < 0).slice(0, 3).map(pickOf);
+  const featured = [];
+  const addFeatured = (pick) => { if (pick && !featured.some((p) => p.id === pick.id)) featured.push(pick); };
+  addFeatured(picks[0]);
+  addFeatured(biggestHits[0]);
+  addFeatured(biggestMisses[0]);
+  for (const tipster of tipsters) {
+    if (featured.length >= 6) break;
+    addFeatured(tipster.best || tipster.worst);
+  }
+  for (const pick of picks) {
+    if (featured.length >= 6) break;
+    if (!featured.some((p) => p.match === pick.match)) addFeatured(pick);
+  }
+  featured.sort((a, b) => b.at - a.at);
   const profitable = tipsters.filter((s) => s.units > 0).length;
   const line = timeline(rows, w, now);
 
@@ -300,7 +314,7 @@ export function buildReport({ kind, key, tips = [], prev = [], now = Date.now() 
     if (keyPoints.length < 4 && laggard && laggard.units < 0) keyPoints.push(`${laggard.name} had the toughest ${unitWord} at ${u(laggard.units)}`);
 
     paragraphs.push(
-      `${live ? `So far this ${unitWord}, ` : `Over the ${unitWord}, `}${plural(tipsters.length, "tipster")} had ${plural(totals.settled, "pick")} settled: ${record(totals)}${totals.strike == null ? "" : `, a ${pct(totals.strike)} strike rate`}, for ${u(totals.units)} in flat paper units${totals.roi == null ? "" : ` (${pct(totals.roi)} return on the units staked)`}. ${profitable} of ${tipsters.length} finished ${live ? "in profit so far" : "in profit"}.`,
+      `${live ? `So far this ${unitWord}, ` : `Over the ${unitWord}, `}${plural(tipsters.length, "tipster")} had ${plural(totals.settled, "pick")} settled: ${record(totals)}${totals.strike == null ? "" : `, a ${pct(totals.strike)} strike rate`}, for ${u(totals.units)} in flat paper units${totals.roi == null ? "" : ` (${pct(totals.roi)} return on the units staked)`}. ${profitable} of ${tipsters.length} ${live ? "are in profit so far" : "finished in profit"}.`,
     );
     if (prevTotals && prevTotals.settled) {
       const d = r2(totals.units - prevTotals.units);
@@ -313,7 +327,7 @@ export function buildReport({ kind, key, tips = [], prev = [], now = Date.now() 
   const report = {
     ...w, live, asOf: new Date(now).toISOString(),
     totals, prevTotals, openCount: open.length, tipsters, leader: leader?.key || null, laggard: laggard?.key || null, hottest: hottest?.key || null, coldest: coldest?.key || null, busiest: busiest?.key || null,
-    picks, openPicks, biggestHits, biggestMisses, markets: groupBy(rows, marketLabel), oddsBands: groupBy(rows, bandOf, (a, b) => String(a.label).localeCompare(String(b.label))),
+    picks, openPicks, featured, biggestHits, biggestMisses, markets: groupBy(rows, marketLabel), oddsBands: groupBy(rows, bandOf, (a, b) => String(a.label).localeCompare(String(b.label))),
     timeline: line, keyPoints, paragraphs,
     standfirst: rows.length
       ? `${live ? "Following" : "Looking back on"} the calls, matchups and turning points behind ${plural(totals.settled, "settled tip")} this ${unitWord}.`

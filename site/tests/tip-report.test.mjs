@@ -97,6 +97,21 @@ test("report picks retain a public post note and each window has its own article
   assert.notEqual(week.standfirst, month.standfirst);
 });
 
+test("article selections cover more tipsters and label result grades separately from closed positions", () => {
+  const rows = [
+    pick("alpha", "W", 0, { result_value: 31, pnl_u: 1.2 }),
+    pick("beta", "L", 3, { result_value: null, pnl_u: -2.5, match_key: "ENG vs NZ" }),
+    pick("gamma", "W", 6, { result_value: 40, pnl_u: 3, match_key: "SA vs AUS" }),
+    pick("delta", "L", 9, { result_value: 11, pnl_u: -1, match_key: "PAK vs SL" }),
+  ];
+  const r = buildReport({ kind: "week", key: "2026-12-14", tips: rows, now: Date.parse("2026-12-21T00:00:00Z") });
+  assert.equal(r.totals.units, 0.7);
+  assert.equal(r.picks.find((p) => p.tipsterKey === "beta").grading, "position");
+  assert.equal(r.picks.find((p) => p.tipsterKey === "alpha").grading, "result");
+  assert.deepEqual(new Set(r.featured.map((p) => p.tipsterKey)), new Set(["alpha", "beta", "gamma", "delta"]));
+  assert.equal(r.featured.length, 4);
+});
+
 test("a push is not a win or a loss and breaks no run", () => {
   const r = buildReport({ kind: "week", key: "2026-12-14", tips: seq("alpha", "WWPWL"), now: Date.parse("2026-12-21T00:00:00Z") });
   const a = r.tipsters[0];

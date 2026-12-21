@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-21 — Fuller graded report articles
+
+- **Path:** `site/packages/engine/tip-report.js`, `site/src/pages/TipsterReport.tsx`, `site/src/lib/tip-report-feed.ts`, `docs/JOURNAL.md`, `docs/DESIGN_SYSTEM.md`
+- **Change:** report articles now draw selected calls from more tipsters, describe the busiest markets and include every tipster's form. Pick detail distinguishes a recorded result from a linked position close, and the period prose follows the corrected grade totals. The existing editorial components, tokens and catalogue remain the shared presentation.
+- **Callers:** live and past weekly and monthly report articles; check periods with both result and position grades.
+
 ### 2026-12-21 — Report articles with attributed tip context
 
 - **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/TipsterReport.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `site/packages/engine/tip-report.js`, `site/api/tips.js`
