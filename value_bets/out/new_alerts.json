@@ -1,4 +1,66 @@
 {
- "generated_at_ist": "2026-12-21 06:01 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-21 07:00 IST",
+ "alerts": [
+  {
+   "event_key": "female|India Women|South Africa Women|2026-12-22",
+   "match": "South Africa W vs India W",
+   "start_utc": "2026-12-22T12:00:00Z",
+   "start_ist": "2026-12-22 17:30 IST",
+   "format": "ODI",
+   "gender": "female",
+   "market_type": "batter_runs",
+   "market": "1st innings - Bosch, Anneke total",
+   "team_scope": "",
+   "selection": "Anneke Bosch under 21.5",
+   "player_matched_as": "Anneke Bosch",
+   "player_id": "dcf0e8f4",
+   "player_team": "South Africa Women",
+   "stat": "runs",
+   "inn": 0,
+   "line": 21.5,
+   "side": "under",
+   "best_odds": 1.9,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 1.9,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": null,
+   "implied_prob": 0.5263,
+   "fair_odds": 1.789,
+   "fair_prob": 0.5589,
+   "model_prob": 0.622,
+   "market_prob": 0.5072,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0619,
+   "edge_pct": 6.19,
+   "kelly_quarter_stake_pct": 1.72,
+   "n_sources": 5,
+   "confidence": "medium",
+   "why": "Model 62% vs market 51% for under 21.5 runs; form 20.9 runs/inn recency-weighted ODI (n_eff 13.2; last 5: 10, 42, 32, 0, 3), bats in 92% of games played",
+   "notes": "5 market source(s) for fair price; model 0.622 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 13.2,
+    "expected": 23.59,
+    "nb_alpha": 1.313,
+    "p_bats_or_bowls": 0.921,
+    "venue_matched": "mangaung oval",
+    "context_terms": [
+     "p_bat"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 14,
+    "cloud_pct": 23,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "414385d937d4dca4",
+   "alert_key": "female|India Women|South Africa Women|2026-12-22|batter_runs||Anneke Bosch under 21.5|21.5|under",
+   "alerted_at_ist": "2026-12-21 07:05 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
