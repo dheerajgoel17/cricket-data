@@ -223,14 +223,14 @@ test("one Not cross-post survives source-specific Back and Lay labels at even od
   ]) assert.equal(dedupeTips([tg, { ...x, ...distinct }]).length, 2);
 });
 
-test("dedupeTips: an EdgeGod sheet row and its Telegram copy are the same bet even when the wording differs", async () => {
+test("dedupeTips: an EdgeGod sheet row and its Telegram copy are separate picks even when the wording differs", async () => {
   const { dedupeTips } = await import("../packages/engine/tips.js");
   const sheet = { id: "sheet:edgegod:20261204:aa", source: "sheet", tipster_key: "edgegod", kind: "fancy", market: "team_total_runs",
     team: "England A", side: "over", line: 281.5, action: "back", posted_at: "2026-12-04T07:30:00Z",
     text: "SA vs ENG A\nEngland 282 Yes @ 2 · 1.5u", odds: 2, units: 1.5 };
   const tg = { ...sheet, id: "tg:-1003486087344:1226", source: "telegram", posted_at: "2026-12-04T07:31:00Z",
     text: "England 282 Yes", odds: 1.85 };
-  assert.equal(dedupeTips([sheet, tg]).length, 1);
+  assert.equal(dedupeTips([sheet, tg]).length, 2);
   assert.equal(dedupeTips([sheet, { ...tg, line: 282.5 }]).length, 2);
   assert.equal(dedupeTips([sheet, { ...tg, posted_at: "2026-12-05T07:31:00Z" }]).length, 2);
 });
@@ -362,7 +362,7 @@ test("dedupeTips: a newer corrected sheet row wins even when the stale row alrea
 });
 
 
-test("dedupeTips: a corrected sheet row wins over both its stale row and a Telegram duplicate", async () => {
+test("dedupeTips: a corrected sheet row replaces its stale row but leaves the Telegram pick separate", async () => {
   const { dedupeTips } = await import("../packages/engine/tips.js");
   const base = { tipster_key: "edgegod", kind: "prop", market: "", team: "", player_name: "Rovman Powell", stat: "points",
     match_key: "MI Emirates vs Dubai Capitals", start_utc: "2026-12-17T14:30:00Z", side: "over", line: 19.5, inn: 0,
@@ -373,6 +373,6 @@ test("dedupeTips: a corrected sheet row wins over both its stale row and a Teleg
     created_at: "2026-12-17T18:31:59.827004+00:00", text: "MIE vs DC\nRovman Powell 20 Yes n MI to win @ 2 · 2u" };
   const tg = { ...base, id: "tg:-1003486087344:1223", source: "telegram", posted_at: "2026-12-17T16:45:00Z",
     odds: 2, units: 1, pnl_u: -1, text: "Rovman Powell 20 Yes PPP OVERS @2.00 1U" };
-  assert.deepEqual(dedupeTips([stale, tg, corrected]).map((t) => t.id), [corrected.id]);
-  assert.deepEqual(dedupeTips([corrected, stale, tg]).map((t) => t.id), [corrected.id]);
+  assert.deepEqual(dedupeTips([stale, tg, corrected]).map((t) => t.id), [tg.id, corrected.id]);
+  assert.deepEqual(dedupeTips([corrected, stale, tg]).map((t) => t.id), [corrected.id, tg.id]);
 });

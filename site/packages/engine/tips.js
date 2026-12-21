@@ -252,7 +252,7 @@ function exchangeCopyKey(t) {
 }
 
 /**
- * One bet posted twice (Telegram and X, or a re-post) is one tip: the same tipster and pick, the same words (ignoring links, hashtags and a trailing footer), within 12 hours.
+ * One bet posted twice on the same channel family (Telegram and X, or a re-post) is one tip: the same tipster and pick, the same words (ignoring links, hashtags and a trailing footer), within 12 hours. A sheet row and a Telegram row are separate picks even when they describe the same line (owner ruling, 2026-12-21).
  * A graded copy (won / lost / push) is kept over a void one, and a void one over an ungraded one; among those, the copy an exit or add replies to, then the copy with a price of its own (not the 1.85 default), else the earliest.
  * A cross-post a moment later that changes only the line is the same bet too. Rows are never deleted; the feed and the record just count the bet once.
  * Returns the rows in their order.
@@ -263,7 +263,9 @@ export function dedupeTips(tips) {
   const groups = new Map();
   for (const t of rows) {
     if (!t?.tipster_key || t.kind === "parlay" || !t.side || t.line == null || !canonText(t) || !Number.isFinite(Date.parse(t.posted_at))) continue;
-    const key = [pickKey(t), t.action || "back"].join("|");
+    // Owner ruling: a sheet pick and a Telegram pick are separate bets even when they describe the same line.
+    const source = t.source === "sheet" ? "sheet" : "other";
+    const key = [pickKey(t), t.action || "back", source].join("|");
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(t);
   }
@@ -272,11 +274,8 @@ export function dedupeTips(tips) {
     const clusters = [];
     for (const t of [...list].sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
       const words = canonText(t);
-      // The EdgeGod sheet rewrites the same tip in its own wording, so its source is the normaliser: a sheet row and a
-      // Telegram row with the same pick key in the same window are the same bet even when the words differ.
-      const sheetCopy = (a, b) => (a.source === "sheet" || b.source === "sheet") && Math.abs(Date.parse(a.posted_at) - Date.parse(b.posted_at)) <= SAME_POST_MS;
       const home = clusters.find((c) => Date.parse(t.posted_at) - Date.parse(c[0].posted_at) <= SAME_POST_MS &&
-        (sameWords(words, canonText(c[0])) || sheetCopy(t, c[0])));
+        sameWords(words, canonText(c[0])));
       if (home) home.push(t); else clusters.push([t]);
     }
     for (const c of clusters) {
@@ -325,8 +324,8 @@ export function dedupeTips(tips) {
     const sorted = [...list].sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at));
     for (let i = 1; i < sorted.length; i++) {
       const a = sorted[i - 1], b = sorted[i];
-      if (drop.has(a) || drop.has(b) || a.source === b.source || Number(a.line) === Number(b.line) ||
-          Date.parse(b.posted_at) - Date.parse(a.posted_at) > RELINE_MS) continue;
+      if (drop.has(a) || drop.has(b) || a.source === b.source || (a.source === "sheet") !== (b.source === "sheet") ||
+          Number(a.line) === Number(b.line) || Date.parse(b.posted_at) - Date.parse(a.posted_at) > RELINE_MS) continue;
       const keep = parents.has(a.id) && !parents.has(b.id) ? a : gradeRank(a) > gradeRank(b) ? a : b;
       drop.add(keep === a ? b : a);
     }
@@ -342,7 +341,7 @@ export function dedupeTips(tips) {
   for (const group of copies.values()) {
     for (const a of group) {
       if (drop.has(a)) continue;
-      const b = group.find((t) => t !== a && !drop.has(t) && t.source !== a.source && t.action !== a.action &&
+      const b = group.find((t) => t !== a && !drop.has(t) && t.source !== a.source && (t.source === "sheet") === (a.source === "sheet") && t.action !== a.action &&
         Math.abs(Date.parse(t.posted_at) - Date.parse(a.posted_at)) <= CROSS_POST_MS &&
         (!t.start_utc || !a.start_utc || Date.parse(t.start_utc) === Date.parse(a.start_utc)) &&
         (gradeRank(t) !== gradeRank(a) || t.status === a.status));
