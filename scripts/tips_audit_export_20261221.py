@@ -24,7 +24,7 @@ def _db_rows():
     if not base or not key:
         return []
     q = urllib.parse.urlencode({
-        "select": "id,source,channel,message_id,posted_at,last_seen_at,text,edited_text,deleted_seen_at",
+        "select": "id,source,tipster_key,channel,message_id,posted_at,last_seen_at,edited_at,text,edited_text,deleted_seen_at,rule",
         "posted_at": "gte.2026-12-14T00:00:00Z", "order": "posted_at.asc", "limit": "5000",
     })
     req = urllib.request.Request(f"{base}/rest/v1/tip_posts?{q}", headers={"apikey": key, "Authorization": f"Bearer {key}"})
@@ -85,7 +85,8 @@ def main() -> int:
                            "url": p.get("url") or "", "reply_to": p.get("reply_to"), "quoted_text": p.get("quoted_text") or ""})
 
     out = {"window": {"since": since.isoformat(), "until": until.isoformat()},
-           "captured": seen, "x_posts": xposts, "tip_posts": _db_rows(), "diagnostics": diagnostics}
+           "captured": seen, "x_posts": xposts, "tip_posts": _db_rows(), "diagnostics": diagnostics,
+           "sheet_tips": [r for r in tips if r.get("source") == "sheet"]}
     Path("/tmp/tips_audit_evidence_20261221.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"captured": len(seen), "x_posts": len(xposts), "tip_posts": len(out["tip_posts"])}))
     return 0
