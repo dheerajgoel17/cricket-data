@@ -82,6 +82,18 @@ test("Fancy.cash Blog pre-renders the reports without seed stories", () => {
   assert.ok(!by["blog/not-a-story"]);
 });
 
+test("archived tipster report URLs from the sitemap get a pre-rendered page", () => {
+  const sm = ["/blog/tipster-report-week", "/blog/tipster-report-week-2026-12-14", "/blog/tipster-report-month-2026-11", "/blog/tipster-report-month-2026-12", "/blog/not-a-story"];
+  const by = Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: sm }));
+  const week = render(BLOG_TPL, by["blog/tipster-report-week-2026-12-14"]);
+  assert.match(week, /<title>Weekly tipster report: 14–20 Dec 2026 \| Fancy\.cash<\/title>/);
+  assert.match(week, /<link rel="canonical" href="https:\/\/fancy\.cash\/blog\/tipster-report-week-2026-12-14"/);
+  assert.match(week, /<meta property="og:image" content="https:\/\/fancy\.cash\/blog\/covers\/tipster-week\.webp"/);
+  assert.match(render(BLOG_TPL, by["blog/tipster-report-month-2026-12"]), /Monthly tipster report: December 2026/);
+  assert.ok(by["blog/tipster-report-week"]);
+  assert.ok(!by["blog/not-a-story"]);
+});
+
 test("the home page has no canonical link (the app shell also serves unknown paths) but has the site data", () => {
   const home = render(TPL, Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: [] }))[""]);
   assert.doesNotMatch(home, /rel="canonical"/);

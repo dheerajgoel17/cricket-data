@@ -10,6 +10,7 @@ import { BRAND, DEFAULT_DESC, ROUTES, TAGLINE, fullTitle, pageMeta, shareMetas }
 import { bookFixtures, fixtureInBooks } from "@cricket/engine/live.js";
 import { isFixtureId, keepMsFor } from "@cricket/engine/lines.js";
 import { cardPath } from "@cricket/engine/card-path.js";
+import { reportWindow } from "@cricket/engine/tip-report.js";
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
@@ -121,6 +122,20 @@ export function pages({ site, index, fixtures, sitemap }) {
   for (const [kind, h1, text] of [["week", "Weekly tipster report", "The week's published calls, cricket context and tipster form, counted from settled tips."], ["month", "Monthly tipster report", "The month's published calls, cricket context and tipster form, counted from settled tips."]]) {
     const path = `/blog/tipster-report-${kind}`;
     out.push([`blog/tipster-report-${kind}`, { title: `${h1} | ${BRAND}`, description: text, url: abs(path), ogUrl: abs(path), image: site ? `${site}/blog/covers/tipster-${kind}.webp` : "", type: "article", h1,
+      body: `<main><p><a href="/blog">Fancy.cash Blog</a> / Tipster reports</p><article><h1>${esc(h1)}</h1><p>${esc(text)}</p></article></main>`,
+      jsonld: site ? [crumbs(site, [[BRAND, "/"], ["Fancy.cash Blog", "/blog"], [h1, path]])] : [] }]);
+  }
+  // Past weeks/months get the same static shell as the live reports. The app fills in the counts; without this the sitemap
+  // and the blog index link to slugs that have no HTML and direct requests fall through to a 404.
+  for (const p of sitemap) {
+    const m = /^\/blog\/(tipster-report-(week|month))-(\d{4}-\d{2}(?:-\d{2})?)\/?$/.exec(p);
+    if (!m) continue;
+    const kind = m[2], key = m[3], w = reportWindow(kind, key);
+    if (!w) continue;
+    const slug = `${m[1]}-${key}`, path = `/blog/${slug}`;
+    const h1 = `${kind === "week" ? "Weekly" : "Monthly"} tipster report: ${w.label}`;
+    const text = kind === "week" ? "The week's published calls, cricket context and tipster form, counted from settled tips." : "The month's published calls, cricket context and tipster form, counted from settled tips.";
+    out.push([`blog/${slug}`, { title: `${h1} | ${BRAND}`, description: text, url: abs(path), ogUrl: abs(path), image: site ? `${site}/blog/covers/tipster-${kind}.webp` : "", type: "article", h1,
       body: `<main><p><a href="/blog">Fancy.cash Blog</a> / Tipster reports</p><article><h1>${esc(h1)}</h1><p>${esc(text)}</p></article></main>`,
       jsonld: site ? [crumbs(site, [[BRAND, "/"], ["Fancy.cash Blog", "/blog"], [h1, path]])] : [] }]);
   }
