@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 import { Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail } from "@/components/ui/sidebar";
-import { AndroidAppBanner } from "@/components/app/android-app-banner";
 import { Header } from "./Header";
 import { IosTabBar } from "./IosTabBar";
 import { MAIN_NAV } from "./nav";
@@ -112,7 +111,6 @@ export function Shell() {
       <a href="#main" className="sr-only z-[70] focus:not-sr-only focus:fixed focus:left-gutter focus:top-snug focus:rounded-lg focus:bg-card focus:p-snug">Skip to content</a>
       <PageWashLayer />
       <div className="sticky top-0 z-50">
-        <AndroidAppBanner />
         <Header />
       </div>
       <div className="flex flex-1">
