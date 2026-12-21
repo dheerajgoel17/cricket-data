@@ -654,7 +654,7 @@ export function DesignSystemPage() {
             <PageTitle sub="Supporting line in callout muted.">Example page title</PageTitle>
           </div>
         </PreviewFrame>
-        <PreviewFrame title="iOS controls" description="Large Title, filled / tinted / plain buttons (44 pt, press scale), segmented control, filled field, switch, material layer." source="components/ui/*" canvasClassName="items-stretch bg-background">
+        <PreviewFrame title="iOS controls" description="Large Title, filled / tinted / plain buttons (44 pt, press scale), segmented control, filled field, switch, opaque overlay surface. Web surfaces never blur what is behind them." source="components/ui/*" canvasClassName="items-stretch bg-background">
           <div className="grid w-full gap-stack">
             <h2 className="large-title">Large Title</h2>
             <div className="flex flex-wrap items-center gap-snug">
@@ -663,7 +663,7 @@ export function DesignSystemPage() {
             <Tabs defaultValue="a"><TabsList className="w-full"><TabsTrigger value="a">In play</TabsTrigger><TabsTrigger value="b">Pre-match</TabsTrigger><TabsTrigger value="c">Completed</TabsTrigger></TabsList></Tabs>
             <Input placeholder="Filled field" aria-label="Filled field" />
             <div className="flex items-center gap-snug"><Switch defaultChecked aria-label="On" /><Switch aria-label="Off" /></div>
-            <div className="material rounded-2xl p-stack text-callout">Material: blurred layer for menus, alerts, sheets, dock and toasts.</div>
+            <div className="overlay-surface rounded-2xl p-stack text-callout">Overlay surface: one opaque popover tone for menus, dialogs, sheets and toasts. No backdrop blur on the web.</div>
           </div>
         </PreviewFrame>
         <PreviewFrame title="StatTile + Panel" description="Glance figures and titled reference blocks." canvasClassName="items-stretch">

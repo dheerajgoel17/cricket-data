@@ -23,6 +23,7 @@ const GOVERNED = [
   "pages/AdminAds.tsx", "pages/AuthCallback.tsx",
 ];
 const sources = import.meta.glob("../**/*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const styleSources = import.meta.glob("../**/*.css", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const src = (f: string) => sources[`../${f}`] ?? "";
 
 // text-[13px], and Tailwind's own sizes (text-sm...): only the named scale is allowed
@@ -68,5 +69,27 @@ describe("responsive layer guards", () => {
 
   it("touch fields are 16px, even at md+, so Safari never zooms on focus", () => {
     expect(css).toMatch(/@media \(pointer: coarse\) \{\s*input, textarea, select \{ font-size: 1rem; \}/);
+  });
+});
+
+describe("web surface standard", () => {
+  it("web surfaces stay solid: no source uses backdrop blur", () => {
+    const files = { ...sources, ...styleSources };
+    const hits = Object.entries(files).filter(([, text]) => /backdrop-(?:filter|blur|saturate)|(?:webkit)?backdropFilter/i.test(text)).map(([name]) => name);
+    expect(hits, hits.join(", ")).toEqual([]);
+  });
+
+  it("every portaled menu, dialog, sheet and toast shares one opaque overlay surface", () => {
+    expect(css).toContain("@utility overlay-surface { background: var(--popover); box-shadow: inset 0 0 0 0.5px var(--hairline); }");
+    for (const f of ["components/ui/dialog.tsx", "components/ui/sheet.tsx", "components/ui/popover.tsx", "components/ui/dropdown-menu.tsx", "components/ui/select.tsx", "components/ui/sonner.tsx"]) {
+      expect(src(f), f).toContain("overlay-surface");
+      expect(src(f), f).not.toContain("material");
+    }
+  });
+
+  it("the header and sticky filter band share the solid chrome bar", () => {
+    expect(css).toContain("@utility chrome-bar { background: var(--background); }");
+    expect(src("components/layout/Header.tsx")).toContain("chrome-bar");
+    expect(src("components/app/page.tsx")).toContain("chrome-bar");
   });
 });

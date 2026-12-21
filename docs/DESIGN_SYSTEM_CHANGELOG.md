@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-21 — Web surfaces: no glass, one solid recipe
+
+- **Path:** `site/src/index.css`, `site/packages/tokens/tokens.json` (removes `material` / `material-border`), `site/src/components/ui/{dialog,sheet,popover,dropdown-menu,select,sonner}.tsx`, `site/src/components/layout/{Header,Shell}.tsx`, `site/src/components/app/page.tsx`, `site/src/pages/blog.css`, `site/src/pages/DesignSystem.tsx`, `site/src/lib/design-tokens.test.ts`, `docs/DESIGN_SYSTEM.md`, `docs/SITE.md`, `docs/IOS_AUDIT.md`
+- **Change:** audited every web backdrop-filter surface and removed glass from the web. Menus, dialogs, sheets, popovers, toasts and the account menu share the opaque `overlay-surface` (popover tone + inset hairline); the scrolled `Header` and `StickyFilterBand` share the solid `chrome-bar` (`--background`); the phone dock is solid `--card`; the desktop sidebar shows the page canvas; the Journal header is solid ink. Removed the `material` / `material-border` tokens and `.material` utility. The design-token test now fails if web source uses `backdrop-filter`, `backdrop-blur` or `backdrop-saturate` again.
+- **Callers:** every dialog / sheet / popover / dropdown / select / toast, the phone dock, header and sticky bands, sidebar, `/blog` header, `/design-system` iOS controls stage. Re-check at 390 and 1280, including a tinted player page.
+
 ### 2026-12-21 — AndroidAppBanner removed
 
 - **Path:** deleted `site/src/components/app/android-app-banner.tsx`, `site/src/lib/android-app.ts`, `site/src/lib/android-app.test.ts`; `site/src/components/layout/Shell.tsx`, `site/src/pages/DesignSystem.tsx`, `site/src/lib/design-tokens.test.ts`, `site/src/components/design-system/inventory.generated.json`, `.github/workflows/site.yml`, `docs/SITE.md`, `docs/OPERATIONS.md`

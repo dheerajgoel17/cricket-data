@@ -50,7 +50,7 @@ function AccountControl() {
         <UserCircleIcon className="size-5 text-primary" />
       </button>
       {open && (
-        <div className="absolute right-0 top-[calc(100%+var(--spacing-tight))] z-50 min-w-48 overflow-hidden rounded-2xl material py-tight shadow-xl" role="menu">
+        <div className="absolute right-0 top-[calc(100%+var(--spacing-tight))] z-50 min-w-48 overflow-hidden rounded-2xl overlay-surface py-tight shadow-xl" role="menu">
           <p className="truncate px-inset py-tight text-footnote text-muted-foreground" title={label}>{label}</p>
           <button type="button" role="menuitem" className="block w-full px-inset py-snug text-left text-callout hover:bg-muted" onClick={() => { setOpen(false); void signOut(); }}>Sign out</button>
         </div>
