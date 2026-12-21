@@ -522,3 +522,14 @@ def test_a_short_3_wkt_runs_line_is_the_fall_of_wicket_score_not_a_team_total():
     assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"], pick["odds"]) == (
         "fancy", "fow_3", "Melbourne Stars", "under", 79.5, 2
     )
+
+
+def test_a_second_innings_session_after_the_line_is_a_team_session_not_a_player_prop():
+    text = ("Australia over 48.5 in 15 overs - 2nd Innings of the current test \n\n2U \n\nDepends 70% on Travis Head who will go for the win. "
+            "If that doesn't work out, AUS will shut shop. \n\n3s RR for 12 overs is worth the go here")
+    pick = parse_tip_text(text)
+    assert pick is not None and pick["intent"] == "tip"
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"], pick["inn"], pick["units"]) == (
+        "fancy", "overs_15", "Australia", "over", 48.5, 2, 2.0
+    )
+    assert parse_tip_text("Australia over 48.5 in 15 overs")["market"] == "overs_15"
