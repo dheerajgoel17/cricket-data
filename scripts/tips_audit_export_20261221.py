@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only seven-day source-post export for the owner-requested tipster audit.
+"""Read-only seven-day source-post export for the owner-requested tipster audit. (branch run)
 
 Reads every source through the same collectors the poller uses, but never writes tips, states or cursors.
 The wrapper around tips_poll._announced_rows captures the raw text that each source supplied (before parsing).
