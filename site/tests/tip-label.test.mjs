@@ -4,6 +4,7 @@ import { tipExitNote, tipPosted, tipResult, tipStake, tipTitle, tipType, tipMatc
 
 test("a team's fours line says what it counts and which innings", () => {
   assert.equal(tipTitle({ kind: "fancy", market: "team_total_fours", team: "PAK A", side: "under", line: 19.5 }), "PAK A fours under 19.5");
+  assert.equal(tipTitle({ kind: "fancy", market: "team_most_fours", team: "Sydney Thunder", side: "over", line: 0.5 }), "Sydney Thunder most fours");
   assert.equal(tipTitle({ kind: "fancy", market: "team_total_fours", team: "Eastern Storm", inn: 1, side: "over", line: 11.5 }), "Eastern Storm 1st inns fours over 11.5");
   assert.equal(tipTitle({ kind: "fancy", market: "overs_25", team: "Bangladesh", inn: 2, side: "over", line: 77.5 }), "Bangladesh 2nd inns 25 over runs over 77.5");
   assert.equal(tipTitle({ kind: "fancy", market: "overs_20_bf", team: "WAR", side: "over", line: 213.5 }), "WAR 20 over runs over 213.5");
