@@ -1,0 +1,23 @@
+name: One-off TC Edge Telegram gap recheck
+on:
+  push:
+    branches: [ops/tc-gap-recheck-20261221]
+    paths: [scripts/tips_audit_tc_gap.py]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    env:
+      TIPS_TG_API_ID: ${{ secrets.TIPS_TG_API_ID }}
+      TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
+      TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+      - run: pip install -e ".[tips]"
+      - run: python scripts/tips_audit_tc_gap.py
+      - uses: actions/upload-artifact@v4
+        with: { name: tips-audit-tc-gap-20261221, path: /tmp/tips_audit_tc_gap.json, retention-days: 2 }
