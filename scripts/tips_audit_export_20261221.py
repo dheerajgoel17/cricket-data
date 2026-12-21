@@ -12,6 +12,7 @@ import os
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+import time
 from pathlib import Path
 
 from value_bets import tips_poll, tips_x
@@ -54,16 +55,15 @@ def main() -> int:
         return original(tipster, **kw)
 
     tips_poll._announced_rows = capture
-    posts = []
     diagnostics: dict = {}
-    tips, new_state = tips_poll.collect(tipsters, state, since=since, until=until, diagnostics=diagnostics, avatars=False, audit_posts=posts)
+    tips, new_state = tips_poll.collect(tipsters, state, since=since, until=until, diagnostics=diagnostics, avatars=False)
 
     # Forward-bound Match Adda is deliberately read only through the protected peer (not via --since):
     # a second no-since pass with an empty state reads from the binding floor through the current message.
     m = [t for t in tipsters if t.get("tipster_key") == "match_adda_plays"]
     if m:
-        seen.clear()
-        tips2, _ = tips_poll.collect(m, {"tg": {}}, diagnostics=diagnostics, avatars=False, audit_posts=posts)
+        # No audit/evidence flags and no since: forward-bound Match Adda reads normally on this pass.
+        tips2, _ = tips_poll.collect(m, {"tg": {}}, diagnostics=diagnostics, avatars=False)
         tips += tips2
 
     # X posts are not part of audit_posts; read the public feed directly too so every X source has its originals.
@@ -74,6 +74,11 @@ def main() -> int:
             continue
         diag = {}
         feed = tips_x.fetch_handle_timeline(handle, since=since, diagnostics=diag)
+        if not feed:
+            time.sleep(3)
+            retry = {}
+            feed = tips_x.fetch_handle_timeline(handle, since=since, diagnostics=retry)
+            diag.update({f"retry_{k}": v for k, v in retry.items()})
         for p in feed:
             xposts.append({"tipster_key": t["tipster_key"], "handle": handle, "id": str(p.get("id")),
                            "posted_at": p.get("posted_at"), "text": p.get("text") or "",
