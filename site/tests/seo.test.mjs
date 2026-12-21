@@ -83,7 +83,7 @@ test("Fancy.cash Blog pre-renders the reports without seed stories", () => {
 });
 
 test("archived tipster report URLs from the sitemap get a pre-rendered page", () => {
-  const sm = ["/blog/tipster-report-week", "/blog/tipster-report-week-2026-12-14", "/blog/tipster-report-month-2026-11", "/blog/tipster-report-month-2026-12", "/blog/not-a-story"];
+  const sm = ["/blog/tipster-report-week", "//fancy.cash/blog/tipster-report-week-2026-12-14", "/blog/tipster-report-month-2026-11", "/blog/tipster-report-month-2026-12", "/blog/not-a-story"];
   const by = Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: sm }));
   const week = render(BLOG_TPL, by["blog/tipster-report-week-2026-12-14"]);
   assert.match(week, /<title>Weekly tipster report: 14–20 Dec 2026 \| Fancy\.cash<\/title>/);

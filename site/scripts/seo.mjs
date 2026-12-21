@@ -127,7 +127,9 @@ export function pages({ site, index, fixtures, sitemap }) {
   }
   // Past weeks/months get the same static shell as the live reports. The app fills in the counts; without this the sitemap
   // and the blog index link to slugs that have no HTML and direct requests fall through to a 404.
-  for (const p of sitemap) {
+  for (const raw of sitemap) {
+    // build()'s loc regex can leave a protocol-relative host (//fancy.cash/blog/...); normalize before matching.
+    const p = raw.replace(/^(?:https?:)?\/\/[^/]+/, "");
     const m = /^\/blog\/(tipster-report-(week|month))-(\d{4}-\d{2}(?:-\d{2})?)\/?$/.exec(p);
     if (!m) continue;
     const kind = m[2], key = m[3], w = reportWindow(kind, key);
