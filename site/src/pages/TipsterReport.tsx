@@ -6,8 +6,6 @@ import { loadReport, type Report, type ReportPick } from "@/lib/tip-report-feed"
 import { productHref } from "@/lib/blog-host";
 
 const u = (n: number) => `${n > 0 ? "+" : ""}${n.toFixed(2)}u`;
-const pct = (n: number | null) => (n == null ? "–" : `${(n * 100).toFixed(1)}%`);
-const rec = (s: { won: number; lost: number; push: number }) => `${s.won}-${s.lost}${s.push ? `-${s.push}` : ""}`;
 const when = (at: number) => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
 const RESULT: Record<string, string> = { won: "Won", lost: "Lost", push: "Push" };
 type ReportNewsItem = { title: string; url: string; snippet?: string; published?: string | null };
@@ -67,12 +65,7 @@ export function ReportSkeleton() {
   );
 }
 
-const picksTable = (picks: ReportPick[]) => (
-  <BlogDataTable head={["Posted", "Tipster", "Pick", "Price", "Result", "Units"]} right={[3, 5]}
-    rows={picks.map((p) => [when(p.at), p.tipster, `${p.title}${p.match ? ` (${p.match})` : ""}`, p.odds ? p.odds.toFixed(2) : "–", RESULT[p.status] || p.status, p.units == null ? "–" : u(p.units)])} />
-);
-
-/** The article leads with the calls and their context; the complete counted record follows as an appendix. */
+/** The article keeps a few supporting figures alongside the published calls and context. */
 export function ReportBody({ report, news = [] }: { report: Report; news?: ReportNewsItem[] }) {
   const unit = report.kind === "week" ? "week" : "month";
   const empty = !report.totals.settled;
@@ -112,7 +105,7 @@ export function ReportBody({ report, news = [] }: { report: Report; news?: Repor
       {news.length ? <section aria-labelledby="report-news-heading">
         <h2 id="report-news-heading">Related coverage</h2>
         <p>These reports were published around this article's fixtures. They add background; the tip record is counted separately from the scorecards.</p>
-        {news.map((item) => <p key={item.url}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>{item.snippet ? ` — ${item.snippet}` : ""}</p>)}
+        {news.map((item) => <p key={item.url}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a></p>)}
       </section> : null}
       {empty ? null : (
         <>
@@ -127,26 +120,14 @@ export function ReportBody({ report, news = [] }: { report: Report; news?: Repor
           </section>
           <section aria-labelledby="report-form-heading">
             <h2 id="report-form-heading">The tipsters' form</h2>
-            <p>{hot.length ? `Finding a rhythm: ${names(hot)}.` : `Nobody closed the ${unit} on three straight wins.`} {cold.length ? `On a difficult run: ${names(cold)}.` : `Nobody closed the ${unit} on three straight losses.`}</p>
+            <p>{hot.length ? `Finding a rhythm: ${names(hot)}.` : report.live ? "No tipster is currently on three straight wins." : `No tipster finished the ${unit} on three straight wins.`} {cold.length ? `On a difficult run: ${names(cold)}.` : report.live ? "No tipster is currently on three straight losses." : `No tipster finished the ${unit} on three straight losses.`}</p>
             {report.tipsters.slice(0, 3).map((s) => <p key={s.key}><strong>{s.name}.</strong> {s.story}{s.best ? ` One of the stronger calls was ${s.best.title}${s.best.match ? ` in ${s.best.match}` : ""}.` : ""}</p>)}
-            {report.tipsters.length > 3 ? <p>The complete ranking, including every tracked tipster, is in the record book below.</p> : null}
+            {report.tipsters.length > 3 ? <p>More tipsters and their calls are available in the <a href={productHref("/tips")}>tipster feed</a>.</p> : null}
           </section>
           <section aria-labelledby="report-timeline-heading">
             <h2 id="report-timeline-heading">How the {unit} moved</h2>
             <p>{bestPeriod ? `${bestPeriod.label} produced the strongest ${month ? "stretch" : "day"} at ${u(bestPeriod.units)} from ${bestPeriod.picks} settled ${bestPeriod.picks === 1 ? "tip" : "tips"}. ` : ""}{busiestMarket ? `The busiest market was ${busiestMarket.label}, with ${busiestMarket.settled} settled ${busiestMarket.settled === 1 ? "call" : "calls"}.` : ""}</p>
             <BlogDataTable head={[month ? "Week" : "Day", "Settled tips", "Units"]} right={[1, 2]} rows={report.timeline.filter((r) => !r.future).map((r) => [r.label, r.picks, r.picks ? u(r.units) : "–"])} />
-          </section>
-          <section aria-labelledby="report-record-heading">
-            <h2 id="report-record-heading">The record book</h2>
-            <p>The ranking counts settled tips only. Open calls above enter the record when graded; pushes do not count as wins or losses.</p>
-            <BlogDataTable head={["#", "Tipster", "W-L", "Strike", "Units", ...(month ? ["Green weeks"] : []), "Form"]} right={[2, 3, 4, ...(month ? [5] : [])]}
-              rows={report.tipsters.map((s) => [s.rank, s.name, rec(s), pct(s.strike), u(s.units), ...(month ? [s.activeWeeks ? `${s.profitableWeeks} of ${s.activeWeeks}` : "–"] : []), s.form.label])} />
-            <details className="journal-report-appendix">
-              <summary>Markets, prices and every settled tip</summary>
-              <div><h3>Markets</h3><BlogDataTable head={["Market", "Tips", "W-L", "Strike", "Units"]} right={[1, 2, 3, 4]} rows={report.markets.map((r) => [r.label, r.settled, rec(r), pct(r.strike), u(r.units)])} /></div>
-              <div><h3>Listed prices</h3><BlogDataTable head={["Price", "Tips", "W-L", "Strike", "Units"]} right={[1, 2, 3, 4]} rows={report.oddsBands.map((r) => [r.label, r.settled, rec(r), pct(r.strike), u(r.units)])} /></div>
-              <div><h3>Every settled tip</h3>{picksTable(report.picks)}</div>
-            </details>
           </section>
         </>
       )}

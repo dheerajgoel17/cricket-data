@@ -316,7 +316,7 @@ export function buildReport({ kind, key, tips = [], prev = [], now = Date.now() 
     picks, openPicks, biggestHits, biggestMisses, markets: groupBy(rows, marketLabel), oddsBands: groupBy(rows, bandOf, (a, b) => String(a.label).localeCompare(String(b.label))),
     timeline: line, keyPoints, paragraphs,
     standfirst: rows.length
-      ? `${live ? "Following" : "Looking back on"} the calls, matchups and turning points behind ${plural(totals.settled, "settled tip")} this ${unitWord}. The full record is below.`
+      ? `${live ? "Following" : "Looking back on"} the calls, matchups and turning points behind ${plural(totals.settled, "settled tip")} this ${unitWord}.`
       : open.length ? `${plural(open.length, "tip")} posted this ${unitWord} and still awaiting a result. The calls and any public post notes are below.`
         : live ? `The ${unitWord} is under way; this article will grow as tracked tips arrive and results settle.` : `No tracked tips settled in this ${unitWord}.`,
   };

@@ -97,8 +97,8 @@ function BlogShare({ title, path }: { title: string; path: string }) {
 function BlogRelated({ current }: { current: string }) {
   const links = [
     ...BLOG_POSTS.map((p) => ({ slug: p.slug, title: p.title, label: p.category })),
-    { slug: REPORT_LIVE.week, title: "Weekly tipster record", label: "Tipster reports" },
-    { slug: REPORT_LIVE.month, title: "Monthly tipster record", label: "Tipster reports" },
+    { slug: REPORT_LIVE.week, title: "Weekly tipster report", label: "Tipster reports" },
+    { slug: REPORT_LIVE.month, title: "Monthly tipster report", label: "Tipster reports" },
   ].filter((p) => p.slug !== current).slice(0, 4);
   return <section className="journal-rail" aria-label="More from the Blog">
     <BlogSectionHeading title="Keep reading" />

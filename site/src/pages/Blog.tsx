@@ -16,22 +16,27 @@ const KIND_NAME = { week: "Weekly", month: "Monthly" } as const;
 const storyHref = blogStoryHref;
 
 
-function ReportCard({ kind }: { kind: "week" | "month" }) {
-  const key = currentKey(kind);
-  const w = reportWindow(kind, key);
-  const data = useReport(kind, key, true);
-  const r = data.data?.report;
+function ReportCardView({ kind, periodKey, standfirst }: { kind: "week" | "month"; periodKey: string; standfirst?: string }) {
+  const w = reportWindow(kind, periodKey);
+  const slug = REPORT_LIVE[kind];
+  const title = `${KIND_NAME[kind]} tipster report`;
   return (
     <Card className="journal-report-card gap-0 overflow-hidden rounded-md py-0 shadow-none">
-      <Link to={storyHref(REPORT_LIVE[kind])} className="journal-report-art" aria-label={`${KIND_NAME[kind]} tipster record cover`}><BlogCover src={COVER[kind]} alt="" /></Link>
+      <Link to={storyHref(slug)} className="journal-report-art" aria-label={`${title} cover`}><BlogCover src={COVER[kind]} alt="" /></Link>
       <div className="journal-story-copy">
         <p className="journal-kicker">Tipster reports <span aria-hidden="true">/</span> {w?.label || KIND_NAME[kind]}</p>
-        <h2 className="journal-secondary-title"><Link to={storyHref(REPORT_LIVE[kind])}>{KIND_NAME[kind]} tipster record</Link></h2>
-        {r ? <p className="journal-deck">{r.standfirst}</p> : data.isError ? <p className="journal-deck">Open the report for this {kind}'s record.</p> : <Skeleton className="h-4 w-3/4" />}
+        <h2 className="journal-secondary-title"><Link to={storyHref(slug)}>{title}</Link></h2>
+        {standfirst ? <p className="journal-deck">{standfirst}</p> : <Skeleton className="h-4 w-3/4" />}
         <p className="journal-byline">The Fancy Desk <span aria-hidden="true">·</span> Updated as results settle</p>
       </div>
     </Card>
   );
+}
+
+function CurrentReportCard({ kind }: { kind: "week" | "month" }) {
+  const periodKey = currentKey(kind);
+  const data = useReport(kind, periodKey, true);
+  return <ReportCardView kind={kind} periodKey={periodKey} standfirst={data.data?.report.standfirst || (data.isError ? `Read this ${kind}'s published calls and results.` : undefined)} />;
 }
 
 function StoryLead({ post }: { post: BlogPost }) {
@@ -48,13 +53,13 @@ function StoryLead({ post }: { post: BlogPost }) {
   );
 }
 
-function StoryTeaser({ post }: { post: BlogPost }) {
+function StoryTeaser({ title, category, age, excerpt, byline, cover, href }: { title: string; category: string; age: string; excerpt: string; byline: string; cover: string; href: string }) {
   return <article className="journal-secondary">
-    <div className="journal-story-copy"><p className="journal-kicker">{post.category} <span aria-hidden="true">/</span> {blogAgo(post.date)}</p>
-      <h3 className="journal-secondary-title"><Link to={storyHref(post.slug)}>{post.title}</Link></h3>
-      <p className="journal-deck">{post.excerpt}</p>
-      <p className="journal-byline">By {post.author} · {post.readingMinutes} min read</p></div>
-    <Link to={storyHref(post.slug)} className="journal-secondary-art" aria-label={`${post.title} cover`}><BlogCover src={post.cover} alt="" /></Link>
+    <div className="journal-story-copy"><p className="journal-kicker">{category} <span aria-hidden="true">/</span> {age}</p>
+      <h3 className="journal-secondary-title"><Link to={href}>{title}</Link></h3>
+      <p className="journal-deck">{excerpt}</p>
+      <p className="journal-byline">{byline}</p></div>
+    <Link to={href} className="journal-secondary-art" aria-label={`${title} cover`}><BlogCover src={cover} alt="" /></Link>
   </article>;
 }
 
@@ -73,12 +78,8 @@ function IndexPage() {
   const showReports = !category || category === REPORTS;
   const posts = category ? BLOG_POSTS.filter((p) => p.category === category) : BLOG_POSTS;
   const lead = posts.find((p) => p.featured) || posts[0];
-  const archive = (kind: "week" | "month") => <div className="journal-archive-list">
-    <h3>{KIND_NAME[kind]} tipster records</h3>
-    {past(kind).length ? <ol>{past(kind).map((k: string) => <li key={k}>
-      <Link to={storyHref(reportSlug(kind, k))}><span>{reportWindow(kind, k)?.label || k}</span><span aria-hidden="true">→</span></Link>
-    </li>)}</ol> : <p>Finished {kind === "week" ? "weeks" : "months"} appear here, each as its own article.</p>}
-  </div>;
+  const earlierReports = ([...past("week").map((key: string) => ({ kind: "week" as const, key })), ...past("month").map((key: string) => ({ kind: "month" as const, key }))])
+    .sort((a, b) => (reportWindow(b.kind, b.key)?.fromMs || 0) - (reportWindow(a.kind, a.key)?.fromMs || 0));
   return (
     <div className="journal-index">
       <div className="journal-intro">
@@ -89,19 +90,20 @@ function IndexPage() {
       {lead ? <section aria-labelledby="journal-latest-heading" className="journal-latest">
         <BlogSectionHeading id="journal-latest-heading" title={category || "Latest stories"} detail={`${String(posts.length).padStart(2, "0")} stories`} />
         <Card className={`journal-feature-grid gap-0 overflow-hidden rounded-md py-0 shadow-none${posts.length === 1 ? " journal-feature-single" : ""}`}><StoryLead post={lead} /><div className="journal-feature-list">
-          {posts.filter((p) => p.slug !== lead.slug).map((p) => <StoryTeaser key={p.slug} post={p} />)}
+          {posts.filter((p) => p.slug !== lead.slug).map((p) => <StoryTeaser key={p.slug} title={p.title} category={p.category} age={blogAgo(p.date)} excerpt={p.excerpt} byline={`By ${p.author} · ${p.readingMinutes} min read`} cover={p.cover} href={storyHref(p.slug)} />)}
         </div></Card>
       </section> : null}
       {showReports ? <section aria-labelledby="journal-reports-heading" className="journal-feature">
         <BlogSectionHeading id="journal-reports-heading" title="Tipster reports" detail="Updated with results" />
-        <div className="journal-report-grid"><ReportCard kind="week" /><ReportCard kind="month" /></div>
-        {!category ? <Link className="journal-read-link" to={`${blogIndexHref()}?c=${encodeURIComponent(REPORTS)}`}>Browse report archive →</Link> : null}
-      </section> : null}
-      {category === REPORTS ? <section aria-labelledby="journal-archive-heading" className="journal-archive">
-        <BlogSectionHeading id="journal-archive-heading" title="From the archive" detail="Every finished window" />
-        <div className="grid gap-section md:grid-cols-2">
-          {archive("week")}{archive("month")}
-        </div>
+        <div className="journal-report-grid"><CurrentReportCard kind="week" /><CurrentReportCard kind="month" /></div>
+        {category === REPORTS && earlierReports.length ? <Card className="mt-4 gap-0 overflow-hidden rounded-md py-0 shadow-none"><div className="journal-feature-list">
+          {earlierReports.map(({ kind, key }) => {
+            const window = reportWindow(kind, key);
+            const title = `${KIND_NAME[kind]} tipster report: ${window?.label || key}`;
+            return <StoryTeaser key={`${kind}-${key}`} title={title} category="Tipster reports" age={window?.label || key} excerpt={`Cricket context and published calls from ${window?.label || key}.`} byline="By The Fancy Desk" cover={COVER[kind]} href={storyHref(reportSlug(kind, key))} />;
+          })}
+        </div></Card> : null}
+        {!category ? <Link className="journal-read-link" to={`${blogIndexHref()}?c=${encodeURIComponent(REPORTS)}`}>All tipster reports →</Link> : null}
       </section> : null}
       {category && !showReports && !posts.length ? <p className="journal-deck">Nothing filed under this section yet.</p> : null}
     </div>
@@ -112,9 +114,9 @@ function ReportPageInner({ kind, slugKey }: { kind: "week" | "month"; slugKey: s
   const key = slugKey || currentKey(kind);
   const w = reportWindow(kind, key);
   const slug = slugKey ? reportSlug(kind, key) : REPORT_LIVE[kind];
-  const title = `${KIND_NAME[kind]} tipster record${w ? `: ${w.label}` : ""}`;
+  const title = `${KIND_NAME[kind]} tipster report${w ? `: ${w.label}` : ""}`;
   setTitle(title);
-  const description = kind === "week" ? "How every tracked tipster did this week: the record, the form, the streaks and every pick, counted from settled tips." : "The month in tipster results: leaderboard, week-by-week form, markets and prices, counted from settled tips.";
+  const description = kind === "week" ? "The week's published calls, cricket context and tipster form, counted from settled tips." : "The month's published calls, cricket context and tipster form, counted from settled tips.";
   useShare(COVER[kind], description);
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
   const data = useReport(kind, key, !!w && Date.now() < w.toMs);
@@ -124,11 +126,11 @@ function ReportPageInner({ kind, slugKey }: { kind: "week" | "month"; slugKey: s
   if (!w) return <EmptyState title="That report does not exist" body="Weekly records start on a Monday; monthly ones on the 1st." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>All posts</Link></Button>} />;
   return <BlogArticleFrame
     title={title}
-    category={`Tipster reports / ${report?.live ? "Live record" : w.label}`}
+    category={`Tipster reports / ${w.label}`}
     summary={report?.standfirst || description}
     byline={`By The Fancy Desk · ${w.label}${report ? ` · ${report.live ? "Updated" : "Final as of"} ${stamp} IST` : ""}`}
     cover={COVER[kind]}
-    coverAlt={`${KIND_NAME[kind]} tipster record cover`}
+    coverAlt={`${KIND_NAME[kind]} tipster report cover`}
     slug={slug}
   >{report ? <ReportBody report={report} news={news.data} /> : data.isError ? <EmptyState title="Could not load this report" body="Try again in a minute." action={<Button variant="secondary" size="sm" onClick={() => void data.refetch()}>Try again</Button>} /> : <ReportSkeleton />}</BlogArticleFrame>;
 }

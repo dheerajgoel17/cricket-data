@@ -635,7 +635,7 @@ export function DesignSystemPage() {
 
     data: (
       <>
-        <PreviewFrame title="Blog editorial" description="Product dark tokens, shared category links, story cover, tip callout, key points and data table on blog routes." source="components/app/blog-editorial.tsx · components/ui/card.tsx · components/ui/table.tsx" canvasClassName="items-stretch bg-background">
+        <PreviewFrame title="Blog editorial" description="Product dark tokens, article cards, tip callouts and one supporting table in report stories." source="components/app/blog-editorial.tsx · components/ui/card.tsx · components/ui/table.tsx" canvasClassName="items-stretch bg-background">
           <div className="journal w-full max-w-2xl p-4" style={productPreviewColors}>
             <BlogCategoryTabs categories={["Match analysis", "Player form"]} selected="" />
             <BlogSectionHeading title="Latest stories" detail="Cricket analysis" />
@@ -645,7 +645,7 @@ export function DesignSystemPage() {
             </Card>
             <div className="journal-prose mt-4"><BlogKeyPoints items={["Wickets in hand change the shape of a chase.", "Compare the target with the overs still available."]} />
               <BlogTipCallout meta="Open · The Fancy Desk · Example match" title="Batter over 24.5 runs" detail="Posted at a listed decimal price of 2.00. The outcome has not been graded." note="The batter is expected to open." />
-              <BlogDataTable head={["Section", "What to read"]} rows={[["Chase", "Wickets in hand"], ["Ground", "Conditions"]]} />
+              <BlogDataTable head={["Day", "Story focus"]} rows={[["Monday", "Opening calls"], ["Tuesday", "Results and form"]]} />
             </div>
           </div>
         </PreviewFrame>
