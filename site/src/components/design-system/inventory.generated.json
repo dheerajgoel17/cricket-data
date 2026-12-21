@@ -1948,9 +1948,7 @@
     "platform": "web",
     "route": false,
     "exports": [
-      "BLOG",
       "BlogArticleFrame",
-      "BlogCategoryTabs",
       "BlogCover",
       "BlogDataTable",
       "BlogKeyPoints",

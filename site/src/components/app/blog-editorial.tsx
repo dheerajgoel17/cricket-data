@@ -9,8 +9,6 @@ import { BLOG_POSTS } from "@/lib/blog";
 import { blogIndexHref, blogStoryHref, productHref } from "@/lib/blog-host";
 import { REPORT_LIVE } from "@cricket/engine/tip-report.js";
 
-export const BLOG_REPORTS = "Tipster reports";
-
 export function BlogLayout({ children }: { children: ReactNode }) {
   const product = (path: string, label: string) => <a href={productHref(path)} className="text-callout text-muted-foreground transition-colors hover:text-foreground">{label}</a>;
   return <div className="journal flex min-h-svh flex-col">
@@ -38,11 +36,12 @@ export function BlogLayout({ children }: { children: ReactNode }) {
       <div className="mx-auto grid max-w-7xl gap-stack px-gutter py-section md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-snug">
           <span className="flex items-center gap-snug"><BrandMark className="size-8" /><span className="text-title font-emphasis">fancy.cash</span></span>
-          <p className="max-w-md text-callout text-muted-foreground">Cricket stories, match context, player form, ground guides and tipster records. Market data only, never betting advice. Please play responsibly.</p>
+          <p className="max-w-md text-callout text-muted-foreground">Cricket reports, published calls and match context. Market data only, never betting advice. Please play responsibly.</p>
         </div>
         <nav aria-label="Blog" className="flex flex-col gap-snug"><h2 className="label-cap text-footnote text-muted-foreground">Blog</h2>
-          {BLOG_POSTS.slice(0, 2).map((post) => <Link key={post.slug} to={blogStoryHref(post.slug)} className="text-callout text-muted-foreground hover:text-foreground">{post.title}</Link>)}
-          <Link to={blogIndexHref()} className="text-callout text-muted-foreground hover:text-foreground">All posts</Link></nav>
+          <Link to={blogIndexHref()} className="text-callout text-muted-foreground hover:text-foreground">Blog home</Link>
+          <Link to={blogStoryHref(REPORT_LIVE.week)} className="text-callout text-muted-foreground hover:text-foreground">Weekly report</Link>
+          <Link to={blogStoryHref(REPORT_LIVE.month)} className="text-callout text-muted-foreground hover:text-foreground">Monthly report</Link></nav>
         <nav aria-label="Fancy.cash" className="flex flex-col gap-snug"><h2 className="label-cap text-footnote text-muted-foreground">Fancy.cash</h2>
           {product("/", "Fixtures")}{product("/props", "Player props")}{product("/tips", "Live tipster feed")}{product("/glossary", "Stats explained")}{product("/about", "How the numbers work")}</nav>
       </div>
@@ -56,13 +55,6 @@ export function BlogCover({ src, alt }: { src: string; alt: string }) {
 
 export function BlogSectionHeading({ id, title, detail }: { id?: string; title: string; detail?: string }) {
   return <h2 id={id} className="journal-section-heading"><span>{title}</span>{detail ? <span>{detail}</span> : null}</h2>;
-}
-
-export function BlogCategoryTabs({ categories, selected }: { categories: string[]; selected: string }) {
-  return <nav className="journal-sections" aria-label="Sections">
-    <Link to={blogIndexHref()} aria-current={!selected ? "page" : undefined}>Latest</Link>
-    {categories.map((category) => <Link key={category} to={`${blogIndexHref()}?c=${encodeURIComponent(category)}`} aria-current={selected === category ? "page" : undefined}>{category}</Link>)}
-  </nav>;
 }
 
 export function BlogKeyPoints({ items }: { items: string[] }) {

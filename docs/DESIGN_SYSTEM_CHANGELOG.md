@@ -1566,3 +1566,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/pages/{Blog.tsx,TipsterReport.tsx,DesignSystem.tsx}`, `site/src/index.css`, `docs/{JOURNAL.md,DESIGN_SYSTEM.md}`.
 - **Change:** finished weekly and monthly reports use the compact cricket story teaser in one date-ordered list. Report articles keep selected calls and a supporting timeline table; the archive list and record appendix are removed. The design catalogue describes the slimmer article recipe.
 - **Callers:** `/blog`, the Tipster reports category, and weekly and monthly report articles. No shared component API or token changed.
+
+### 2026-12-21 — Reports visible on the Blog home
+- **Path:** `site/src/components/app/{blog-editorial.tsx,skeletons.tsx}`, `site/src/pages/{Blog.tsx,DesignSystem.tsx}`, `site/src/index.css`, `docs/{DESIGN_SYSTEM.md,JOURNAL.md}`.
+- **Change:** the three seed stories and their covers are removed. The Blog home shows the current reports and every finished period in one list, with no category tabs or view-all link. The shared blog frame footer and loading state now match the reports-only index; the catalogue preview uses the report cover.
+- **Callers:** `/blog`, report articles and the design catalogue. No token or new variant.

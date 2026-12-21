@@ -1,10 +1,10 @@
 import { useEffect } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/app/empty-state";
-import { BlogArticleFrame, BlogCategoryTabs, BlogCover, BlogKeyPoints, BlogLayout, BlogSectionHeading, BLOG_REPORTS } from "@/components/app/blog-editorial";
+import { BlogArticleFrame, BlogCover, BlogKeyPoints, BlogLayout, BlogSectionHeading } from "@/components/app/blog-editorial";
 import { blogIndexHref, blogStoryHref } from "@/lib/blog-host";
 import { BLOG_POSTS, blogAgo, formatBlogDate, getBlogPost, type BlogPost } from "@/lib/blog";
 import { setTitle, useShare } from "@/lib/title";
@@ -63,20 +63,14 @@ function StoryTeaser({ title, category, age, excerpt, byline, cover, href }: { t
   </article>;
 }
 
-const REPORTS = BLOG_REPORTS;
-
 function IndexPage() {
   setTitle("Blog: cricket stories and analysis");
-  useShare(BLOG_POSTS[0]?.cover || COVER.week, "Cricket stories, match analysis, player form, ground guides and tipster reports from Fancy.cash.");
-  const [params] = useSearchParams();
-  const category = params.get("c") || "";
+  useShare(BLOG_POSTS[0]?.cover || COVER.week, "Cricket stories and weekly and monthly tipster reports from Fancy.cash.");
   const first = useReport("week", currentKey("week"), true).data?.first || "";
   const start = Date.parse(first) || Date.now();
   // every finished window since the first settled tip; a week that began before the data did is left to its month
   const past = (kind: "week" | "month") => reportKeys(kind, first || new Date().toISOString()).slice(1).filter((k: string) => { const w = reportWindow(kind, k); return w && (kind === "month" || w.fromMs >= start); });
-  const categories = [...new Set(BLOG_POSTS.map((p) => p.category)), REPORTS];
-  const showReports = !category || category === REPORTS;
-  const posts = category ? BLOG_POSTS.filter((p) => p.category === category) : BLOG_POSTS;
+  const posts = BLOG_POSTS;
   const lead = posts.find((p) => p.featured) || posts[0];
   const earlierReports = ([...past("week").map((key: string) => ({ kind: "week" as const, key })), ...past("month").map((key: string) => ({ kind: "month" as const, key }))])
     .sort((a, b) => (reportWindow(b.kind, b.key)?.fromMs || 0) - (reportWindow(a.kind, a.key)?.fromMs || 0));
@@ -84,28 +78,25 @@ function IndexPage() {
     <div className="journal-index">
       <div className="journal-intro">
         <h1>Cricket stories &amp; analysis</h1>
-        <p>Match context, player form and ground guides, alongside tipster records counted from the data.</p>
+        <p>Weekly and monthly cricket reports with published calls, match context and tipster form.</p>
       </div>
-      <BlogCategoryTabs categories={categories} selected={category} />
       {lead ? <section aria-labelledby="journal-latest-heading" className="journal-latest">
-        <BlogSectionHeading id="journal-latest-heading" title={category || "Latest stories"} detail={`${String(posts.length).padStart(2, "0")} stories`} />
+        <BlogSectionHeading id="journal-latest-heading" title="Latest stories" detail={`${String(posts.length).padStart(2, "0")} stories`} />
         <Card className={`journal-feature-grid gap-0 overflow-hidden rounded-md py-0 shadow-none${posts.length === 1 ? " journal-feature-single" : ""}`}><StoryLead post={lead} /><div className="journal-feature-list">
           {posts.filter((p) => p.slug !== lead.slug).map((p) => <StoryTeaser key={p.slug} title={p.title} category={p.category} age={blogAgo(p.date)} excerpt={p.excerpt} byline={`By ${p.author} · ${p.readingMinutes} min read`} cover={p.cover} href={storyHref(p.slug)} />)}
         </div></Card>
       </section> : null}
-      {showReports ? <section aria-labelledby="journal-reports-heading" className="journal-feature">
+      <section aria-labelledby="journal-reports-heading" className="journal-feature">
         <BlogSectionHeading id="journal-reports-heading" title="Tipster reports" detail="Updated with results" />
         <div className="journal-report-grid"><CurrentReportCard kind="week" /><CurrentReportCard kind="month" /></div>
-        {category === REPORTS && earlierReports.length ? <Card className="mt-4 gap-0 overflow-hidden rounded-md py-0 shadow-none"><div className="journal-feature-list">
+        {earlierReports.length ? <Card className="mt-4 gap-0 overflow-hidden rounded-md py-0 shadow-none"><div className="journal-feature-list">
           {earlierReports.map(({ kind, key }) => {
             const window = reportWindow(kind, key);
             const title = `${KIND_NAME[kind]} tipster report: ${window?.label || key}`;
             return <StoryTeaser key={`${kind}-${key}`} title={title} category="Tipster reports" age={window?.label || key} excerpt={`Cricket context and published calls from ${window?.label || key}.`} byline="By The Fancy Desk" cover={COVER[kind]} href={storyHref(reportSlug(kind, key))} />;
           })}
         </div></Card> : null}
-        {!category ? <Link className="journal-read-link" to={`${blogIndexHref()}?c=${encodeURIComponent(REPORTS)}`}>All tipster reports →</Link> : null}
-      </section> : null}
-      {category && !showReports && !posts.length ? <p className="journal-deck">Nothing filed under this section yet.</p> : null}
+      </section>
     </div>
   );
 }
@@ -123,7 +114,7 @@ function ReportPageInner({ kind, slugKey }: { kind: "week" | "month"; slugKey: s
   const report = data.data?.report;
   const news = useReportNews(report);
   const stamp = report ? new Date(report.asOf).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "";
-  if (!w) return <EmptyState title="That report does not exist" body="Weekly records start on a Monday; monthly ones on the 1st." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>All posts</Link></Button>} />;
+  if (!w) return <EmptyState title="That report does not exist" body="Weekly records start on a Monday; monthly ones on the 1st." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>Blog home</Link></Button>} />;
   return <BlogArticleFrame
     title={title}
     category={`Tipster reports / ${w.label}`}
@@ -140,7 +131,7 @@ function StoryPageInner({ slug }: { slug?: string }) {
   setTitle(post ? post.title : "Story not found");
   useShare(post?.cover || "", post?.excerpt || "");
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
-  if (!post) return <EmptyState title="That story does not exist" body="It may have moved." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>All posts</Link></Button>} />;
+  if (!post) return <EmptyState title="That story does not exist" body="It may have moved." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>Blog home</Link></Button>} />;
   return <BlogArticleFrame
     title={post.title}
     category={`${post.category} / ${formatBlogDate(post.date)}`}

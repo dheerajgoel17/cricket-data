@@ -30,7 +30,7 @@ import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
 import { Note } from "@/components/app/note";
-import { BlogCategoryTabs, BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading, BlogTipCallout } from "@/components/app/blog-editorial";
+import { BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading, BlogTipCallout } from "@/components/app/blog-editorial";
 import { Card } from "@/components/ui/card";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
@@ -637,11 +637,10 @@ export function DesignSystemPage() {
       <>
         <PreviewFrame title="Blog editorial" description="Product dark tokens, article cards, tip callouts and one supporting table in report stories." source="components/app/blog-editorial.tsx · components/ui/card.tsx · components/ui/table.tsx" canvasClassName="items-stretch bg-background">
           <div className="journal w-full max-w-2xl p-4" style={productPreviewColors}>
-            <BlogCategoryTabs categories={["Match analysis", "Player form"]} selected="" />
-            <BlogSectionHeading title="Latest stories" detail="Cricket analysis" />
+            <BlogSectionHeading title="Tipster reports" detail="Updated with results" />
             <Card className="gap-0 overflow-hidden rounded-md py-0 shadow-none">
-              <BlogCover src="/blog/covers/chase.webp" alt="Reading a cricket chase cover" />
-              <div className="p-inset"><p className="journal-kicker">Match analysis</p><h3 className="text-title font-emphasis">Reading a cricket chase beyond the required rate</h3></div>
+              <BlogCover src="/blog/covers/tipster-week.webp" alt="Weekly tipster report cover" />
+              <div className="p-inset"><p className="journal-kicker">Tipster reports</p><h3 className="text-title font-emphasis">Weekly tipster report</h3></div>
             </Card>
             <div className="journal-prose mt-4"><BlogKeyPoints items={["Wickets in hand change the shape of a chase.", "Compare the target with the overs still available."]} />
               <BlogTipCallout meta="Open · The Fancy Desk · Example match" title="Batter over 24.5 runs" detail="Posted at a listed decimal price of 2.00. The outcome has not been graded." note="The batter is expected to open." />
