@@ -1,31 +1,13 @@
 {
- "generated_at_utc": "2026-12-21T11:21:09Z",
+ "generated_at_utc": "2026-12-21T11:38:37Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
-   "match": "Hobart Hurricanes v Adelaide Strikers",
-   "start_utc": "2026-11-10T12:00Z",
-   "format": "T20",
-   "ended_utc": "2026-11-10T18:00:00Z",
-   "hours_after_end": 977.4,
-   "kind": "fancy",
-   "market": "team_total_fours"
-  },
-  {
-   "match": "Melbourne Stars v Brisbane Heat",
-   "start_utc": "2026-11-12T12:00Z",
-   "format": "T20",
-   "ended_utc": "2026-11-12T18:00:00Z",
-   "hours_after_end": 929.4,
-   "kind": "fancy",
-   "market": "match_winner"
-  },
-  {
    "match": "Pakistan v Sri Lanka",
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 901.4,
+   "hours_after_end": 901.6,
    "kind": "prop",
    "market": ""
   },
@@ -34,34 +16,16 @@
    "start_utc": "2026-11-09T12:00Z",
    "format": "Test",
    "ended_utc": "2026-11-13T22:00:00Z",
-   "hours_after_end": 901.4,
+   "hours_after_end": 901.6,
    "kind": "prop",
    "market": ""
-  },
-  {
-   "match": "Adelaide Strikers v Perth Scorchers",
-   "start_utc": "2026-11-14T12:00Z",
-   "format": "T20",
-   "ended_utc": "2026-11-14T18:00:00Z",
-   "hours_after_end": 881.4,
-   "kind": "fancy",
-   "market": "match_winner"
-  },
-  {
-   "match": "India v New Zealand",
-   "start_utc": "2026-11-15T12:00Z",
-   "format": "ODI",
-   "ended_utc": "2026-11-16T00:00:00Z",
-   "hours_after_end": 851.4,
-   "kind": "fancy",
-   "market": "team_total_fours"
   },
   {
    "match": "England v Australia",
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 713.4,
+   "hours_after_end": 713.6,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -70,7 +34,7 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 713.4,
+   "hours_after_end": 713.6,
    "kind": "fancy",
    "market": "team_total_runs"
   },
@@ -79,45 +43,18 @@
    "start_utc": "2026-11-21T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-21T18:00:00Z",
-   "hours_after_end": 713.4,
+   "hours_after_end": 713.6,
    "kind": "fancy",
    "market": "team_total_runs"
-  },
-  {
-   "match": "New Zealand v India",
-   "start_utc": "2026-11-19T12:00Z",
-   "format": "Test",
-   "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 661.4,
-   "kind": "prop",
-   "market": ""
-  },
-  {
-   "match": "New Zealand v India",
-   "start_utc": "2026-11-19T12:00Z",
-   "format": "Test",
-   "ended_utc": "2026-11-23T22:00:00Z",
-   "hours_after_end": 661.4,
-   "kind": "prop",
-   "market": ""
   },
   {
    "match": "Australia v England",
    "start_utc": "2026-11-27T12:00Z",
    "format": "T20",
    "ended_utc": "2026-11-27T18:00:00Z",
-   "hours_after_end": 569.4,
+   "hours_after_end": 569.6,
    "kind": "fancy",
    "market": "team_total_fours"
-  },
-  {
-   "match": "Sydney Sixers v Sydney Thunder",
-   "start_utc": "2026-11-28T12:00Z",
-   "format": "T20",
-   "ended_utc": "2026-11-28T18:00:00Z",
-   "hours_after_end": 545.4,
-   "kind": "fancy",
-   "market": "overs_20"
   }
  ],
  "ended": {
@@ -239,6 +176,7 @@
   "brd-vs-utk-61st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1433": "2026-12-21T09:24:17Z",
   "brd-vs-vid-5th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141F": "2026-12-16T14:37:06Z",
   "brh-vs-hbh-4th-t20-big-bash-league-2026-27-match-updates-1304": "2026-12-17T11:49:55Z",
+  "brh-vs-mls-8th-t20-big-bash-league-2026-27-match-updates-1308": "2026-12-21T11:38:36Z",
   "brh-vs-sys-2nd-t20-big-bash-league-2026-27-match-updates-1302": "2026-12-16T14:37:06Z",
   "cam-vs-idn-5th-t20i-cambodia-tour-of-indonesia-2026-match-updates-15J8": "2026-12-16T14:37:06Z",
   "can-vs-jsy-22nd-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156K": "2026-12-17T09:09:09Z",
