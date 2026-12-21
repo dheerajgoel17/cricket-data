@@ -22,7 +22,7 @@ export function clipDesc(s, n = 180) {
  */
 export function shareMetas({ title, description, url = "", image = "", alt = "" }) {
   const t = String(title || BRAND), d = clipDesc(description), a = String(alt || t);
-  const jpeg = /\.jpe?g(\?|$)/i.test(image), svg = /\.svg(\?|$)/i.test(image);
+  const jpeg = /\.jpe?g(\?|$)/i.test(image), svg = /\.svg(\?|$)/i.test(image), webp = /\.webp(\?|$)/i.test(image);
   const out = [
     ["property", "og:type", "website"],
     ["property", "og:site_name", BRAND],
@@ -32,7 +32,7 @@ export function shareMetas({ title, description, url = "", image = "", alt = "" 
     url ? ["property", "og:url", url] : null,
     image ? ["property", "og:image", image] : null,
     image ? ["property", "og:image:secure_url", image] : null,
-    image ? ["property", "og:image:type", jpeg ? "image/jpeg" : svg ? "image/svg+xml" : "image/png"] : null,
+    image ? ["property", "og:image:type", jpeg ? "image/jpeg" : webp ? "image/webp" : svg ? "image/svg+xml" : "image/png"] : null,
     image ? ["property", "og:image:width", String(CARD_W)] : null,
     image ? ["property", "og:image:height", String(CARD_H)] : null,
     image ? ["property", "og:image:alt", a] : null,
@@ -62,7 +62,7 @@ export const ROUTES = {
   glossary: { title: "Cricket stats terms explained", description: "Hit rate, fair price, edge, fancy lines, void rules and the other terms used on the site, in plain words." },
   about: { title: "Rules, data and how it works", description: "Where the numbers come from, how void and settlement rules work, and what the site does not do." },
   pair: { title: "Batting partnerships", description: "Who is dismissed first, how big the stands are and how a pair does by format, opposition and venue." },
-  blog: { title: "Fancy.cash Journal: cricket notes, markets and the stories around them", description: "Fancy.cash Journal is the editorial notebook from Fancy.cash: explainers, field notes and product updates about cricket, its numbers and its markets." },
+  blog: { title: "Fancy.cash Blog: cricket stories and analysis", description: "Match analysis, player form, ground guides and tipster reports from Fancy.cash." },
 };
 
 /** Nested paths that must stay out of search (not first-segment ROUTES). */
@@ -93,6 +93,6 @@ export function pageMeta(pathname, pageTitle = "") {
   const name = String(pageTitle || "").split(" | ")[0].split(": ")[0].trim(); // "Harry Brook: stats, hit rates and form | Fancy.cash" -> "Harry Brook"
   if (hidden && !/\//.test(path.replace(/^\/+|\/+$/g, ""))) return { description: hidden.description, noindex: true };
   if (fixed && !/\//.test(path.replace(/^\/+|\/+$/g, ""))) return { description: fixed.description, noindex: !!fixed.noindex };
-  const by = { player: "hit rates over any line, recent form and listed lines", fixture: "player stats, hit rates and listed lines", team: "form, venue record and the player grid", venue: "ground stats, runs, sixes and fours", league: "season stats (most runs, most wickets, best figures), team tables, match totals and top scores", blog: "a Fancy.cash Journal story" };
+  const by = { player: "hit rates over any line, recent form and listed lines", fixture: "player stats, hit rates and listed lines", team: "form, venue record and the player grid", venue: "ground stats, runs, sixes and fours", league: "season stats (most runs, most wickets, best figures), team tables, match totals and top scores", blog: "a Fancy.cash Blog story" };
   return { description: `${name || BRAND}: ${by[seg] || "stats, hit rates and fair prices"}. Free on ${BRAND}.`, noindex: false };
 }

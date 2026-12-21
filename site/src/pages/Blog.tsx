@@ -1,244 +1,161 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { BLOG_POSTS, blogAgo, blogDocumentTitle, formatBlogDate, getBlogPost, getFeaturedPost, getNextPosts, type BlogPost } from "@/lib/blog";
-import { BrandMark } from "@/components/layout/Header";
-import { blogIndexHref, blogSectionHref, blogStoryHref, productHref } from "@/lib/blog-host";
-import "./blog.css";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/app/empty-state";
+import { BlogArticleFrame, BlogCategoryTabs, BlogCover, BlogKeyPoints, BlogLayout, BlogSectionHeading, BLOG_REPORTS } from "@/components/app/blog-editorial";
+import { blogIndexHref, blogStoryHref } from "@/lib/blog-host";
+import { BLOG_POSTS, blogAgo, formatBlogDate, getBlogPost, type BlogPost } from "@/lib/blog";
+import { setTitle, useShare } from "@/lib/title";
+import { REPORT_LIVE, currentKey, parseReportSlug, reportKeys, reportSlug, reportWindow } from "@cricket/engine/tip-report.js";
+import { ReportBody, ReportSkeleton, useReport } from "./TipsterReport";
 
-function setMeta(attr: "name" | "property", key: string, value: string) {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-  if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
-  el.setAttribute("content", value);
-}
+const COVER = { week: "/blog/covers/tipster-week.webp", month: "/blog/covers/tipster-month.webp" } as const;
+const KIND_NAME = { week: "Weekly", month: "Monthly" } as const;
+const storyHref = blogStoryHref;
 
-function useJournalMeta(post?: BlogPost, category = "") {
-  const path = post ? blogStoryHref(post.slug) : blogIndexHref();
-  const title = blogDocumentTitle(post);
-  const description = post?.excerpt || "Fancy.cash Journal: cricket notes, markets and the stories around the numbers. Slow reads, clear workings and the occasional argument with a scorecard.";
-  useEffect(() => {
-    document.documentElement.classList.add("fj-on");
-    setMeta("name", "theme-color", "#0c0c0e");
-    document.title = title;
-    setMeta("name", "description", description);
-    setMeta("name", "robots", "index, follow, max-image-preview:large");
-    setMeta("property", "og:type", post ? "article" : "website");
-    setMeta("property", "og:title", title);
-    setMeta("property", "og:description", description);
-    setMeta("property", "og:url", `${location.origin}${path}`);
-    setMeta("property", "og:image", `${location.origin}/og.png`);
-    setMeta("name", "twitter:card", "summary_large_image");
-    setMeta("name", "twitter:title", title);
-    setMeta("name", "twitter:description", description);
-    setMeta("name", "twitter:image", `${location.origin}/og.png`);
-    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
-    link.href = `${location.origin}${path}`;
-    return () => { document.documentElement.classList.remove("fj-on"); };
-  }, [title, description, path, post]);
-  return { title, description, category };
-}
 
-function useScrollTop(key: string | undefined) {
-  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [key]);
-}
-
-const sections = () => [...new Set(BLOG_POSTS.map((p) => p.category))];
-const Arrow = () => <svg className="fj-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4 12.5 8l-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-
-function Header({ category }: { category?: string }) {
+function ReportCard({ kind }: { kind: "week" | "month" }) {
+  const key = currentKey(kind);
+  const w = reportWindow(kind, key);
+  const data = useReport(kind, key, true);
+  const r = data.data?.report;
   return (
-    <>
-      <header className="fj-head">
-        <div className="fj-head-in">
-          <Link to={blogIndexHref()} className="fj-brand" aria-label="Fancy.cash Journal home">
-            <BrandMark className="fj-brandmark" />
-            <span className="fj-wordmark">Fancy.cash</span>
-            <span className="fj-wordmark-journal">Journal</span>
-          </Link>
-          <a href={productHref("/")} className="fj-cta">Fancy.cash <Arrow /></a>
-        </div>
-      </header>
-      <nav className="fj-chips" aria-label="Journal sections">
-        <Link className={!category ? "is-current" : ""} to={blogIndexHref()}>Latest</Link>
-        {sections().map((c) => <Link key={c} className={category === c ? "is-current" : ""} to={blogSectionHref(c)}>{c}</Link>)}
-      </nav>
-    </>
-  );
-}
-
-function JournalFooter() {
-  return (
-    <footer className="fj-footer">
-      <div className="fj-footer-in">
-        <div className="fj-footer-about">
-          <p className="fj-footer-mark">Fancy.cash <span>Journal</span></p>
-          <p>The Fancy.cash blog: match notes, tipster news and track records, explainers and product updates, with the working shown.</p>
-        </div>
-        <nav aria-label="Sections"><h2>Sections</h2>{sections().map((c) => <Link key={c} to={blogSectionHref(c)}>{c}</Link>)}</nav>
-        <nav aria-label="Fancy.cash"><h2>Fancy.cash</h2><a href={productHref("/")}>Fixtures</a><a href={productHref("/props")}>Props</a><a href={productHref("/glossary")}>Glossary</a><a href={productHref("/about")}>How the numbers work</a></nav>
-        <p className="fj-footer-legal">Fancy.cash is a stats and market-data site; nothing here is betting advice. Prices quoted in a story are correct at publication and liable to change. Please play responsibly. © 2026 Fancy.cash.</p>
+    <Card className="journal-report-card gap-0 overflow-hidden rounded-md py-0 shadow-none">
+      <Link to={storyHref(REPORT_LIVE[kind])} className="journal-report-art" aria-label={`${KIND_NAME[kind]} tipster record cover`}><BlogCover src={COVER[kind]} alt="" /></Link>
+      <div className="journal-story-copy">
+        <p className="journal-kicker">Tipster reports <span aria-hidden="true">/</span> {w?.label || KIND_NAME[kind]}</p>
+        <h2 className="journal-secondary-title"><Link to={storyHref(REPORT_LIVE[kind])}>{KIND_NAME[kind]} tipster record</Link></h2>
+        {r ? <p className="journal-deck">{r.standfirst}</p> : data.isError ? <p className="journal-deck">Open the report for this {kind}'s record.</p> : <Skeleton className="h-4 w-3/4" />}
+        <p className="journal-byline">The Fancy Desk <span aria-hidden="true">·</span> Updated as results settle</p>
       </div>
-    </footer>
+    </Card>
   );
 }
 
-const byline = (post: BlogPost) => <p className="fj-meta"><span className="fj-meta-cat">{post.category}</span><span>{blogAgo(post.date)}</span></p>;
-const storyLink = (post: BlogPost) => blogStoryHref(post.slug);
-
-function Tile({ post }: { post: BlogPost }) {
+function StoryLead({ post }: { post: BlogPost }) {
   return (
-    <article className="fj-tile">
-      <Link to={storyLink(post)} className="fj-tile-art" tabIndex={-1} aria-hidden="true"><img src={post.cover} alt="" loading="lazy" /></Link>
-      <div className="fj-tile-copy">
-        <h3><Link to={storyLink(post)}>{post.title}</Link></h3>
-        {byline(post)}
+    <Card className="journal-lead gap-0 overflow-hidden rounded-md py-0 shadow-none">
+      <Link to={storyHref(post.slug)} className="journal-lead-link" aria-label={post.title}><BlogCover src={post.cover} alt="" /></Link>
+      <div className="journal-lead-caption">
+        <p className="journal-kicker">{post.category} <span aria-hidden="true">/</span> {blogAgo(post.date)}</p>
+        <h3 className="journal-lead-title"><Link to={storyHref(post.slug)}>{post.title}</Link></h3>
+        <p className="journal-deck">{post.excerpt}</p>
+        <p className="journal-byline">By {post.author} <span aria-hidden="true">·</span> {post.readingMinutes} min read</p>
       </div>
-    </article>
+    </Card>
   );
 }
 
-function RailBox({ currentSlug }: { currentSlug?: string }) {
-  const list = BLOG_POSTS.filter((p) => p.slug !== currentSlug).slice(0, 5);
-  return (
-    <aside className="fj-railbox" aria-label="More from the Journal">
-      <section className="fj-panel">
-        <h2 className="fj-panel-h">Headlines</h2>
-        <ol className="fj-headlines">{list.map((p, i) => <li key={p.slug}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><div><p className="fj-cat">{p.category}</p><Link to={storyLink(p)}>{p.title}</Link></div></li>)}</ol>
-      </section>
-      <section className="fj-panel fj-promo">
-        <h2 className="fj-panel-h">On Fancy.cash</h2>
-        <p>Live lines, hit rates and player history for every match, free.</p>
-        <a href={productHref("/")} className="fj-cta fj-cta-solid">Open the stats <Arrow /></a>
-      </section>
-    </aside>
-  );
+function StoryTeaser({ post }: { post: BlogPost }) {
+  return <article className="journal-secondary">
+    <div className="journal-story-copy"><p className="journal-kicker">{post.category} <span aria-hidden="true">/</span> {blogAgo(post.date)}</p>
+      <h3 className="journal-secondary-title"><Link to={storyHref(post.slug)}>{post.title}</Link></h3>
+      <p className="journal-deck">{post.excerpt}</p>
+      <p className="journal-byline">By {post.author} · {post.readingMinutes} min read</p></div>
+    <Link to={storyHref(post.slug)} className="journal-secondary-art" aria-label={`${post.title} cover`}><BlogCover src={post.cover} alt="" /></Link>
+  </article>;
 }
 
-export function BlogIndexPage() {
-  useScrollTop("index");
-  useJournalMeta();
+const REPORTS = BLOG_REPORTS;
+
+function IndexPage() {
+  setTitle("Blog: cricket stories and analysis");
+  useShare(BLOG_POSTS[0]?.cover || COVER.week, "Cricket stories, match analysis, player form, ground guides and tipster reports from Fancy.cash.");
   const [params] = useSearchParams();
   const category = params.get("c") || "";
+  const first = useReport("week", currentKey("week"), true).data?.first || "";
+  const start = Date.parse(first) || Date.now();
+  // every finished window since the first settled tip; a week that began before the data did is left to its month
+  const past = (kind: "week" | "month") => reportKeys(kind, first || new Date().toISOString()).slice(1).filter((k: string) => { const w = reportWindow(kind, k); return w && (kind === "month" || w.fromMs >= start); });
+  const categories = [...new Set(BLOG_POSTS.map((p) => p.category)), REPORTS];
+  const showReports = !category || category === REPORTS;
   const posts = category ? BLOG_POSTS.filter((p) => p.category === category) : BLOG_POSTS;
-  const lead = category ? undefined : getFeaturedPost();
-  const grid = lead ? BLOG_POSTS.filter((p) => p.slug !== lead.slug) : posts;
-
+  const lead = posts.find((p) => p.featured) || posts[0];
+  const archive = (kind: "week" | "month") => <div className="journal-archive-list">
+    <h3>{KIND_NAME[kind]} tipster records</h3>
+    {past(kind).length ? <ol>{past(kind).map((k: string) => <li key={k}>
+      <Link to={storyHref(reportSlug(kind, k))}><span>{reportWindow(kind, k)?.label || k}</span><span aria-hidden="true">→</span></Link>
+    </li>)}</ol> : <p>Finished {kind === "week" ? "weeks" : "months"} appear here, each as its own article.</p>}
+  </div>;
   return (
-    <div className="fj">
-      <Header category={category} />
-      <main id="fj-main" className="fj-wrap">
-        {category ? (
-          <h1 className="fj-h1">{category}</h1>
-        ) : <h1 className="fj-sr">Fancy.cash Journal: cricket news, tips, tipster track records and explainers</h1>}
-
-        {lead ? (
-          <section className="fj-top" aria-labelledby="fj-top-title">
-            <h2 id="fj-top-title" className="fj-h2">Top Stories</h2>
-            <article className="fj-hero">
-              <Link to={storyLink(lead)} className="fj-hero-art" tabIndex={-1} aria-hidden="true"><img src={lead.cover} alt={lead.coverAlt} /></Link>
-              <div className="fj-hero-copy">
-                <h3><Link to={storyLink(lead)}>{lead.title}</Link></h3>
-                <p className="fj-deck">{lead.excerpt}</p>
-                {byline(lead)}
-              </div>
-            </article>
-          </section>
-        ) : null}
-
-        <section aria-labelledby="fj-feed-title">
-          <h2 id="fj-feed-title" className="fj-h2">{category ? "All stories" : "Latest"}</h2>
-          {grid.length ? <div className="fj-grid">{grid.map((p) => <Tile key={p.slug} post={p} />)}</div> : <p className="fj-empty">{posts.length ? "That is everything for now. New stories land here first." : "Nothing filed under that label yet."}</p>}
-        </section>
-      </main>
-      <JournalFooter />
+    <div className="journal-index">
+      <div className="journal-intro">
+        <h1>Cricket stories &amp; analysis</h1>
+        <p>Match context, player form and ground guides, alongside tipster records counted from the data.</p>
+      </div>
+      <BlogCategoryTabs categories={categories} selected={category} />
+      {lead ? <section aria-labelledby="journal-latest-heading" className="journal-latest">
+        <BlogSectionHeading id="journal-latest-heading" title={category || "Latest stories"} detail={`${String(posts.length).padStart(2, "0")} stories`} />
+        <Card className={`journal-feature-grid gap-0 overflow-hidden rounded-md py-0 shadow-none${posts.length === 1 ? " journal-feature-single" : ""}`}><StoryLead post={lead} /><div className="journal-feature-list">
+          {posts.filter((p) => p.slug !== lead.slug).map((p) => <StoryTeaser key={p.slug} post={p} />)}
+        </div></Card>
+      </section> : null}
+      {showReports ? <section aria-labelledby="journal-reports-heading" className="journal-feature">
+        <BlogSectionHeading id="journal-reports-heading" title="Tipster reports" detail="Updated with results" />
+        <div className="journal-report-grid"><ReportCard kind="week" /><ReportCard kind="month" /></div>
+        {!category ? <Link className="journal-read-link" to={`${blogIndexHref()}?c=${encodeURIComponent(REPORTS)}`}>Browse report archive →</Link> : null}
+      </section> : null}
+      {category === REPORTS ? <section aria-labelledby="journal-archive-heading" className="journal-archive">
+        <BlogSectionHeading id="journal-archive-heading" title="From the archive" detail="Every finished window" />
+        <div className="grid gap-section md:grid-cols-2">
+          {archive("week")}{archive("month")}
+        </div>
+      </section> : null}
+      {category && !showReports && !posts.length ? <p className="journal-deck">Nothing filed under this section yet.</p> : null}
     </div>
   );
 }
 
-function ReadingProgress() {
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
-  }, []);
-  return <div className="fj-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>;
+function ReportPageInner({ kind, slugKey }: { kind: "week" | "month"; slugKey: string | null }) {
+  const key = slugKey || currentKey(kind);
+  const w = reportWindow(kind, key);
+  const slug = slugKey ? reportSlug(kind, key) : REPORT_LIVE[kind];
+  const title = `${KIND_NAME[kind]} tipster record${w ? `: ${w.label}` : ""}`;
+  setTitle(title);
+  const description = kind === "week" ? "How every tracked tipster did this week: the record, the form, the streaks and every pick, counted from settled tips." : "The month in tipster results: leaderboard, week-by-week form, markets and prices, counted from settled tips.";
+  useShare(COVER[kind], description);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
+  const data = useReport(kind, key, !!w && Date.now() < w.toMs);
+  const report = data.data?.report;
+  const stamp = report ? new Date(report.asOf).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "";
+  if (!w) return <EmptyState title="That report does not exist" body="Weekly records start on a Monday; monthly ones on the 1st." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>All posts</Link></Button>} />;
+  return <BlogArticleFrame
+    title={title}
+    category={`Tipster reports / ${report?.live ? "Live record" : w.label}`}
+    summary={report?.standfirst || description}
+    byline={`By The Fancy Desk · ${w.label}${report ? ` · ${report.live ? "Updated" : "Final as of"} ${stamp} IST` : ""}`}
+    cover={COVER[kind]}
+    coverAlt={`${KIND_NAME[kind]} tipster record cover`}
+    slug={slug}
+  >{report ? <ReportBody report={report} /> : data.isError ? <EmptyState title="Could not load this report" body="Try again in a minute." action={<Button variant="secondary" size="sm" onClick={() => void data.refetch()}>Try again</Button>} /> : <ReportSkeleton />}</BlogArticleFrame>;
 }
 
-function Share({ post }: { post: BlogPost }) {
-  const url = encodeURIComponent(`${location.origin}${blogStoryHref(post.slug)}`);
-  const text = encodeURIComponent(post.title);
-  return (
-    <div className="fj-share" aria-label="Share this story">
-      <span>Share</span>
-      <a href={`https://twitter.com/intent/tweet?url=${url}&text=${text}`} rel="noopener noreferrer" target="_blank">X</a>
-      <a href={`https://wa.me/?text=${text}%20${url}`} rel="noopener noreferrer" target="_blank">WhatsApp</a>
-      <a href={`https://t.me/share/url?url=${url}&text=${text}`} rel="noopener noreferrer" target="_blank">Telegram</a>
-    </div>
-  );
+function StoryPageInner({ slug }: { slug?: string }) {
+  const post = getBlogPost(slug);
+  setTitle(post ? post.title : "Story not found");
+  useShare(post?.cover || "", post?.excerpt || "");
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
+  if (!post) return <EmptyState title="That story does not exist" body="It may have moved." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>All posts</Link></Button>} />;
+  return <BlogArticleFrame
+    title={post.title}
+    category={`${post.category} / ${formatBlogDate(post.date)}`}
+    summary={post.excerpt}
+    byline={`By ${post.author} · ${formatBlogDate(post.date)} · ${post.readingMinutes} min read`}
+    cover={post.cover}
+    coverAlt={post.coverAlt}
+    slug={post.slug}
+  ><div className="journal-prose">
+    {post.keyPoints.length ? <BlogKeyPoints items={post.keyPoints} /> : null}
+    <div dangerouslySetInnerHTML={{ __html: post.html }} />
+  </div></BlogArticleFrame>;
 }
+
+export const BlogIndexPage = () => <BlogLayout><IndexPage /></BlogLayout>;
 
 export function BlogPostPage() {
   const { slug } = useParams();
-  const post = getBlogPost(slug);
-  useScrollTop(slug);
-  useJournalMeta(post);
-  const next = post ? getNextPosts(post.slug, 3) : [];
-
-  if (!post) {
-    return (
-      <div className="fj">
-        <Header />
-        <main className="fj-wrap fj-missing">
-          <h1>That story is not in the notebook.</h1>
-          <p>It may have moved, or it may not have been filed yet.</p>
-          <Link className="fj-cta fj-cta-solid" to={blogIndexHref()}>Back to the Journal <Arrow /></Link>
-        </main>
-        <JournalFooter />
-      </div>
-    );
-  }
-
-  return (
-    <div className="fj">
-      <ReadingProgress />
-      <Header category={post.category} />
-      <main className="fj-wrap">
-        <nav className="fj-crumbs" aria-label="Breadcrumb"><Link to={blogIndexHref()}>Journal</Link><span aria-hidden="true">›</span><Link to={blogSectionHref(post.category)}>{post.category}</Link></nav>
-        <div className="fj-cols fj-cols-story">
-          <article className="fj-story">
-            <header className="fj-story-head">
-              <p className="fj-chip">{post.category}</p>
-              <h1>{post.title}</h1>
-              <p className="fj-published">By {post.author} · {formatBlogDate(post.date)} · {post.readingMinutes} min read</p>
-            </header>
-            <figure className="fj-story-cover"><img src={post.cover} alt={post.coverAlt} /></figure>
-            {post.keyPoints.length ? (
-              <aside className="fj-takeaways" aria-label="Key points">
-                <p className="fj-takeaways-title">{post.excerpt}</p>
-                <ul>{post.keyPoints.map((point) => <li key={point}>{point}</li>)}</ul>
-              </aside>
-            ) : <p className="fj-takeaways fj-takeaways-title">{post.excerpt}</p>}
-            <div className="fj-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
-            <p className="fj-notice" role="note"><span aria-hidden="true">i</span>Prices quoted in a story are market data, correct at the time of publication but liable to change. Not betting advice.</p>
-            <Share post={post} />
-            <p className="fj-filed">Filed under <Link to={blogSectionHref(post.category)}>{post.category}</Link>. <Link to={blogIndexHref()}>← Back to the Journal</Link></p>
-          </article>
-          <RailBox currentSlug={post.slug} />
-        </div>
-        {next.length ? (
-          <section className="fj-more" aria-labelledby="fj-next-title">
-            <h2 id="fj-next-title" className="fj-h2">Keep reading</h2>
-            <div className="fj-next-grid">{next.map((p) => <Tile key={p.slug} post={p} />)}</div>
-          </section>
-        ) : null}
-      </main>
-      <JournalFooter />
-    </div>
-  );
+  const report = parseReportSlug(slug);
+  return <BlogLayout>{report ? <ReportPageInner kind={report.kind === "month" ? "month" : "week"} slugKey={report.key} /> : <StoryPageInner slug={slug} />}</BlogLayout>;
 }

@@ -6,7 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 import { DesignReference, TypographyReference, referenceSections } from "@/components/design-system/reference";
 import { MotionDemos } from "@/components/design-system/motion-demos";
 import { RowDensityDemos } from "@/components/design-system/row-density-demos";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeftIcon,
@@ -30,6 +30,8 @@ import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
 import { Note } from "@/components/app/note";
+import { BlogCategoryTabs, BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading } from "@/components/app/blog-editorial";
+import { Card } from "@/components/ui/card";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
@@ -108,6 +110,7 @@ const GROUPS: readonly { title: string; sections: readonly (readonly [string, st
   { title: "Reference", sections: referenceSections },
   { title: "Guidance", sections: [["rules", "Usage rules"]] },
 ] as const;
+const productPreviewColors = Object.fromEntries(Object.entries(tokens.color).map(([name, value]) => [`--${name}`, value])) as CSSProperties;
 
 const PAGE_BLURB: Record<string, string> = {
   type: "Satoshi for UI. Barlow Condensed for scoreboard figures.",
@@ -632,6 +635,19 @@ export function DesignSystemPage() {
 
     data: (
       <>
+        <PreviewFrame title="Blog editorial" description="Product dark tokens, shared category links, story cover, key points and data table on blog routes." source="components/app/blog-editorial.tsx · components/ui/card.tsx · components/ui/table.tsx" canvasClassName="items-stretch bg-background">
+          <div className="journal w-full max-w-2xl p-4" style={productPreviewColors}>
+            <BlogCategoryTabs categories={["Match analysis", "Player form"]} selected="" />
+            <BlogSectionHeading title="Latest stories" detail="Cricket analysis" />
+            <Card className="gap-0 overflow-hidden rounded-md py-0 shadow-none">
+              <BlogCover src="/blog/covers/chase.webp" alt="Reading a cricket chase cover" />
+              <div className="p-inset"><p className="journal-kicker">Match analysis</p><h3 className="text-title font-emphasis">Reading a cricket chase beyond the required rate</h3></div>
+            </Card>
+            <div className="journal-prose mt-4"><BlogKeyPoints items={["Wickets in hand change the shape of a chase.", "Compare the target with the overs still available."]} />
+              <BlogDataTable head={["Section", "What to read"]} rows={[["Chase", "Wickets in hand"], ["Ground", "Conditions"]]} />
+            </div>
+          </div>
+        </PreviewFrame>
         <PreviewFrame title="PageTitle + Crumbs" description="Drill-in hierarchy on desktop." source="components/app/page.tsx" canvasClassName="items-stretch bg-background">
           <div className="grid w-full gap-snug">
             <Crumbs items={[["Examples"], ["Example"]]} />
@@ -975,6 +991,7 @@ export function DesignSystemPage() {
             <li>All numbers on the site come from the engine / data — never from an LLM.</li>
             <li>Named type and space roles only on GOVERNED files (design-tokens.test.ts).</li>
             <li>Empty lists use EmptyState; tables use TABLE_HEAD + optional bleed.</li>
+            <li>The Blog uses the product's green and dark tokens with an editorial layout: no sidebar, a lead cricket story and a wide article column. <Link className="text-primary underline" to="/blog">View the Blog</Link>; its scoped rules and content contract live in <code className="text-foreground">docs/JOURNAL.md</code>.</li>
             <li>Web + app share jobs; native twins when DOM cannot run (Segmented, FlashList, blur).</li>
             <li>Before merge to main: centralize UI in shared components; ask before adding a variant; update the catalogue and <code className="text-foreground">docs/DESIGN_SYSTEM_CHANGELOG.md</code>.</li>
             <li>Docs: <code className="text-foreground">docs/DESIGN_SYSTEM.md</code>, <code className="text-foreground">docs/SITE.md</code>, <code className="text-foreground">.cursor/rules/design-system-centralization.mdc</code>.</li>

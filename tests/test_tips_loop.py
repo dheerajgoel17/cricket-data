@@ -1,5 +1,6 @@
 """scripts/tips_loop.sh with stand-ins for python and git: a failed settle is a GitHub error that fails the run, after the loop finishes."""
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -22,7 +23,7 @@ def run(tmp_path, settle_exit):
 def test_a_failed_settle_is_an_error_and_fails_the_run_after_the_loop(tmp_path):
     done, calls = run(tmp_path, settle_exit=1)
     assert done.returncode == 1
-    assert "::error::tips settle failed (0 s)" in done.stdout
+    assert re.search(r"^::error::tips settle failed \(\d+ s\)$", done.stdout, re.MULTILINE)
     assert done.stdout.rstrip().endswith("::error::tips settle failed 1 time(s) in this run")
     assert sum("tips_poll" in c for c in calls) >= 2  # the loop went on polling after the failure
     assert calls[-1].startswith("git diff")  # and the closing cursor commit still ran

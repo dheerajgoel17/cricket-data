@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { LightBulbIcon } from "@heroicons/react/24/outline";
 import { StickyFilterBand } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
@@ -77,6 +78,7 @@ export function TipsPage() {
   return (
     <div className="flex flex-col gap-stack">
       <TabTitle>Tips</TabTitle>
+      <Link to="/blog" className="text-callout text-primary hover:underline">Weekly and monthly tipster records →</Link>
       {(chipTipsters.length > 0 || tipster) && (
         <>
           <div className="-mx-gutter">

@@ -1104,13 +1104,28 @@ AI_CRAWLERS = ("GPTBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Go
                "SemrushBot", "AhrefsBot", "MJ12bot", "DotBot", "DataForSeoBot", "PetalBot")
 
 
+def tipster_report_paths(now: datetime, first: str = "2026-11-02") -> list[str]:
+    """One page per finished week (Monday, India time) and month of the tipster reports, from the first full week of data."""
+    ist = now + timedelta(hours=5, minutes=30)
+    day = datetime.strptime(first, "%Y-%m-%d")
+    today = datetime(ist.year, ist.month, ist.day)
+    out: list[str] = []
+    while day + timedelta(days=7) <= today:
+        out.append(f"/blog/tipster-report-week-{day:%Y-%m-%d}")
+        day += timedelta(days=7)
+    y, m = 2026, 11
+    while (y, m) < (ist.year, ist.month):
+        out.append(f"/blog/tipster-report-month-{y}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
 def journal_paths() -> list[str]:
     """The Fancy Journal index plus every Markdown story in site/content/blog (slug is the frontmatter value, else the filename)."""
     root = Path(__file__).resolve().parents[2] / "site" / "content" / "blog"
-    if not root.is_dir():
-        return []
-    paths = ["/blog"]
-    for file in sorted(root.glob("*.md")):
+    paths = ["/blog", "/blog/tipster-report-week", "/blog/tipster-report-month"]  # the two reports that are always live (built in the browser from settled tips)
+    paths += tipster_report_paths(datetime.now(timezone.utc))
+    for file in sorted(root.glob("*.md")) if root.is_dir() else []:
         text = file.read_text(encoding="utf-8")
         found = re.search(r"^slug:\s*[\"']?([^\"'\n]+)", text, re.M)
         paths.append(f"/blog/{(found.group(1) if found else file.stem).strip()}")

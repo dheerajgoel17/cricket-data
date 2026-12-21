@@ -229,3 +229,25 @@ test("Match Adda cards expose attribution and structured legs without original p
     global.fetch = original;
   }
 });
+
+test("record mode returns the window's settled and open tips without the posts' words", async () => {
+  const tip = { id: "r1", kind: "prop", side: "over", line: 24.5, status: "won", pnl_u: 1, odds: 2, tipster_key: "a", posted_at: "2026-12-15T10:00:00Z", text: "Kohli over 24.5 runs @ 2.00" };
+  const open = { ...tip, id: "r2", status: "open", pnl_u: null };
+  const original = global.fetch, urls = [];
+  global.fetch = async (url) => {
+    urls.push(String(url));
+    const u = String(url);
+    return { ok: true, json: async () => (u.includes("status=in.(won,lost,push,void)") && u.includes("&limit=1000") ? [tip] : u.includes("status=eq.open") ? [open] : u.includes("order=posted_at.asc&limit=1") ? [{ posted_at: "2026-11-01T00:00:00Z" }] : []) };
+  };
+  try {
+    const feed = await loadTips({ record: "1", from: "2026-12-14T00:00:00Z", to: "2026-12-21T00:00:00Z" }, { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(feed.record.map((t) => t.id), ["r1"]);
+    assert.deepEqual(feed.open.map((t) => t.id), ["r2"]);
+    assert.equal(feed.first, "2026-11-01T00:00:00Z");
+    assert.equal("text" in feed.record[0], false);
+    assert.ok(urls.every((u) => !u.includes("record=")));
+    assert.equal((await loadTips({ record: "1" }, { base: "https://example.invalid", key: "k" })).error, "record needs from and to");
+  } finally {
+    global.fetch = original;
+  }
+});

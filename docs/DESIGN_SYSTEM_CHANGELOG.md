@@ -29,6 +29,41 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-20 — Blog color alignment with product
+
+- **Path:** `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
+- **Change:** the editorial layout now inherits the shared product dark tokens for canvas, cards, green accent and browser theme. The separate yellow and charcoal blog palette and `blog-dark` class are removed; the catalogue preview reads the values from `tokens.json`.
+- **Callers:** `/blog`, all blog articles and tipster reports on both hosts.
+
+### 2026-12-20 — Blog reading components
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/components/app/skeletons.tsx`, `site/src/pages/TipsterReport.tsx`, `site/src/pages/Blog.tsx`, `site/src/App.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`
+- **Change:** category links, key points and report tables are shared blog components; report tables use the shadcn Table primitive and match Markdown tables. The blog has its own static route and report skeletons, replacing the stats Shell loading flash. Article text, headings and table rows use one dark editorial style.
+- **Callers:** listing categories, all blog articles and live or archived tipster reports. Catalogue preview under Data.
+
+### 2026-12-20 — Dark cricket blog publication
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`, `site/src/pages/DesignSystem.tsx`
+- **Change:** the blog adopts the supplied dark cricket publication's yellow masthead, charcoal canvas, category tabs, image-led feature with overlaid headline, compact side headlines and article order (headline, metadata, full-width cover, author, summary, body). It keeps Fancy.cash branding and green covers, with no sidebar or ads. Blog colors are isolated under `blog-dark`.
+- **Callers:** `/blog`, cricket articles and tipster reports on both hosts. Check 390px and desktop widths.
+
+### 2026-12-20 — Blog light reading canvas
+
+- **Path:** `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`
+- **Change:** the blog uses the shared light semantic roles, with a soft page background, white cards and a deep green accent. Blog HTML and browser chrome declare the light theme on direct visits; the product retains its dark theme.
+- **Callers:** `/blog`, blog articles and tipster reports on the product and blog hosts. Check contrast and cover balance at phone and desktop widths.
+
+### 2026-12-20 — Cricket blog lead and report feed compatibility
+
+- **Path:** `site/src/pages/Blog.tsx`, `site/src/components/app/blog-editorial.tsx`, `site/src/lib/tip-report-feed.ts`, `site/src/index.css`, `site/content/blog/`, `site/public/blog/covers/`
+- **Change:** the index now leads with cricket analysis stories and places tipster reports in a smaller section; the left sidebar and the tipster-first eyebrow are removed. New cricket covers keep the existing dark green cricket-ball treatment and bold headline type. The article uses a centered wide desktop canvas with the headline beside the cover and full-width tables. The report client reads bounded slices from an older tips feed when the dedicated record response is absent, and refuses partial totals.
+- **Callers:** `/blog`, cricket story routes and weekly/monthly tipster report routes. Review at phone and desktop widths.
+
+### 2026-12-20 — Blog editorial hierarchy
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
+- **Change:** the existing blog routes use a dark reading canvas, a desktop section rail, a large weekly lead report beside compact monthly and previous-week headlines, editorial archive rows, and a narrow article column with related reading. `BlogLayout`, `BlogArticleFrame`, `BlogCover` and `BlogSectionHeading` centralize the frame; listing and rail cards use shadcn `Card`, and actions use shadcn `Button`. The catalogue previews the shared heading and cover. Visible branding says Blog throughout.
+- **Callers:** `/blog` and `/blog/<slug>` on the product host, plus root and story routes on the blog host. Review at phone and desktop widths.
 ### 2026-12-19 — Fancy.cash Journal: brand alignment
 
 - **Path:** `site/src/pages/Blog.tsx`, `site/src/pages/blog.css`, `site/src/lib/blog.ts`, `site/content/blog/*.md`, `site/public/blog/covers/*.svg`, `docs/JOURNAL.md`
@@ -1515,3 +1550,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/pages/{Blog.tsx,blog.css,Blog.test.tsx}`, `site/src/lib/blog-host.ts`, `site/src/{App,main}.tsx`, `site/vercel.json`, `site/packages/engine/blog.js` (`[[1.85]]` price chip), `docs/JOURNAL.md`
 - **Change:** the Journal is re-laid-out as a separate news site rather than an app section: slim header with one button back to the stats, section pill chips, `Top Stories` and a flat image-led `Latest` grid (relative day times, `blogAgo`), story page with the Key points card, teal price chips, a market-data notice and share links. It can be served from a `blog.` host at the root (host rewrites in `vercel.json`, `isBlogHost` in the app). The page is light (white, soft green-grey surfaces, dark ink) with a dark header and footer; the theme is one variable block under `.fj`. Still scoped under `.fj`; product tokens unchanged; the condensed headings and the editorial masthead are gone.
 - **Callers:** `/blog`, `/blog/<slug>` and, once the domain is added, the `blog.` host. No shared component added; `BrandMark` is still imported from `layout/Header`.
+
+### 2026-12-20 — Journal: tipster reports on the app's own system
+- **Path:** `site/src/pages/{Blog.tsx,TipsterReport.tsx}`, `site/src/lib/{tip-report-feed.ts,title.ts}`, `site/src/index.css` (`.journal-prose`), `site/packages/engine/tip-report.js`, `site/public/blog/covers/tipster-{week,month}.webp`. The bespoke `blog.css` light theme is removed.
+- **Change:** the Journal drops its own palette and uses the app's tokens, `Card`, `Table`, `Section`, `DirectoryList` and `Skeleton`; its frame is a slim header and a footer (no sidebar or tab bar). A weekly and a monthly tipster record, each week and month its own article, as plain blog text and tables with a report skeleton and a date over the cover. A story's share image and description come from the story (`useShare`).
+- **Callers:** `/blog`, `/blog/tipster-report-*`, and the `blog.` host. No new shared component; `ReportSkeleton` stays in the report page file.

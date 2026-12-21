@@ -3,7 +3,7 @@ import { blogIndexHref, blogSectionHref, blogStoryHref, isBlogHost, productHref 
 
 const at = (hostname: string, port = "") => vi.stubGlobal("location", { hostname, protocol: "https:", port });
 
-describe("Journal host", () => {
+describe("Blog host", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("lives under /blog on the product host", () => {
