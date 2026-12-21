@@ -1,0 +1,20 @@
+name: One-off audited tips corrections
+on:
+  push:
+    branches: [ops/tips-audit-corrections-20261221]
+    paths: [scripts/tips_audit_apply_corrections_20261221.py]
+permissions:
+  contents: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Apply guarded corrections
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          TIPS_AUDIT_PATCH_JSON: ${{ secrets.TIPS_AUDIT_PATCH_JSON }}
+        run: python scripts/tips_audit_apply_corrections_20261221.py
