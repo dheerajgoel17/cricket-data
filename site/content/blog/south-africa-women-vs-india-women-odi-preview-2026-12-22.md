@@ -5,7 +5,8 @@ excerpt: "India Women, already 2-0 up, meet South Africa Women in the final ODI 
 category: "Match preview"
 date: "2026-12-22"
 author: "The Fancy Desk"
-cover: "/blog/covers/match-preview.svg"
+cover: "/blog/covers/preview-south-africa-women-vs-india-women-odi-preview-2026-12-22.webp"
+coverText: ["South Africa Women", "India Women", "ODI"]
 coverAlt: "South Africa Women v India Women ODI match preview"
 featured: false
 tags: ["match preview","South Africa Women","India Women","India Women tour of South Africa 2026"]

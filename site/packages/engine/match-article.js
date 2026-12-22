@@ -263,7 +263,7 @@ export function renderStory({ fx, article, sources, hash, now }) {
   const date = String(fx.start).slice(0, 10);
   const front = [
     `slug: ${q(articleSlug(fx))}`, `title: ${q(article.title)}`, `excerpt: ${q(article.excerpt)}`, `category: "Match preview"`, `date: ${q(date)}`, `author: "The Fancy Desk"`,
-    `cover: "/blog/covers/match-preview.svg"`, `coverAlt: ${q(`${fx.a} v ${fx.b} ${fmtLabel(fx)} match preview`)}`, `featured: false`,
+    `cover: ${q(`/blog/covers/preview-${articleSlug(fx)}.webp`)}`, `coverText: ${JSON.stringify([fx.a, fx.b, fmtLabel(fx)])}`, `coverAlt: ${q(`${fx.a} v ${fx.b} ${fmtLabel(fx)} match preview`)}`, `featured: false`,
     `tags: ${JSON.stringify(["match preview", fx.a, fx.b].concat(fx.series ? [fx.series] : []))}`,
     ...(article.keyPoints.length ? [`keyPoints: ${JSON.stringify(article.keyPoints)}`] : []),
     `previewFixture: ${q(fx.id)}`, `previewInputs: ${q(hash)}`, `previewUpdated: ${q(new Date(now).toISOString().slice(0, 16) + "Z")}`,

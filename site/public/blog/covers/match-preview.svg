@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Match preview">
-  <rect width="1200" height="630" fill="#0b1f14"/>
-  <circle cx="930" cy="315" r="190" fill="#14532d"/>
-  <path d="M790 215c60 40 60 160 0 200M1070 215c-60 40-60 160 0 200" fill="none" stroke="#bbf7d0" stroke-width="8" stroke-linecap="round"/>
-  <text x="80" y="300" font-family="Inter, Arial, sans-serif" font-size="96" font-weight="800" fill="#ffffff">Match</text>
-  <text x="80" y="400" font-family="Inter, Arial, sans-serif" font-size="96" font-weight="800" fill="#4ade80">preview</text>
-</svg>
