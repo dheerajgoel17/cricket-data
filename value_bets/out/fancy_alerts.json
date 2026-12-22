@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-22T11:35:19Z",
+ "generated_at_utc": "2026-12-22T11:45:35Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -27,6 +27,29 @@
    "chance": 0.5661,
    "edge": 0.3473,
    "edge_pct": 34.7,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-25-australia-v-new-zealand|overs_5|Australia|1|under",
+   "fixture_id": "2026-12-25-australia-v-new-zealand",
+   "match": "Australia vs New Zealand",
+   "format": "Test",
+   "series": "",
+   "start_utc": "2026-12-25T23:30:00Z",
+   "start_ist": "2026-12-26 05:00 IST",
+   "key": "overs_5",
+   "team": "Australia",
+   "inn": 1,
+   "side": "under",
+   "line": 11.5,
+   "best_odds": 3.8,
+   "best_source": "Dafabet",
+   "hits": 8,
+   "played": 20,
+   "window": 20,
+   "chance": 0.3482,
+   "edge": 0.3231,
+   "edge_pct": 32.3,
    "bat_first": false
   },
   {
@@ -162,9 +185,9 @@
    "hits": 16,
    "played": 33,
    "window": 20,
-   "chance": 0.4572,
-   "edge": 0.2344,
-   "edge_pct": 23.4,
+   "chance": 0.4611,
+   "edge": 0.245,
+   "edge_pct": 24.5,
    "bat_first": false
   },
   {
@@ -349,6 +372,29 @@
    "chance": 0.5811,
    "edge": 0.1622,
    "edge_pct": 16.2,
+   "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-25-australia-v-new-zealand|overs_1|New Zealand|1|over",
+   "fixture_id": "2026-12-25-australia-v-new-zealand",
+   "match": "Australia vs New Zealand",
+   "format": "Test",
+   "series": "",
+   "start_utc": "2026-12-25T23:30:00Z",
+   "start_ist": "2026-12-26 05:00 IST",
+   "key": "overs_1",
+   "team": "New Zealand",
+   "inn": 1,
+   "side": "over",
+   "line": 1.5,
+   "best_odds": 1.69,
+   "best_source": "Dafabet",
+   "hits": 15,
+   "played": 20,
+   "window": 20,
+   "chance": 0.6847,
+   "edge": 0.1571,
+   "edge_pct": 15.7,
    "bat_first": false
   }
  ]
