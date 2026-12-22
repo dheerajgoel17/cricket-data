@@ -27,12 +27,11 @@ const og = () => document.head.querySelector('meta[property="og:image"]')?.getAt
 describe("Fancy.cash Blog pages", () => {
   beforeEach(() => { Object.defineProperty(window, "scrollTo", { value: () => {}, writable: true }); Element.prototype.scrollTo = () => {}; });
 
-  it("shows the report index without seed stories or a view-all link", () => {
+  it("shows the report index without seed stories or a view-all link (written match previews may list under Latest stories)", () => {
     at("/blog");
     expect(screen.getByRole("heading", { level: 1, name: "Cricket stories & analysis" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Weekly tipster report" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Monthly tipster report" })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: /Latest stories/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Sections" })).not.toBeInTheDocument();
     expect(screen.getByRole("banner")).toHaveTextContent("Open fancy.cash");
     expect(screen.getByRole("contentinfo")).toHaveTextContent("never betting advice");
