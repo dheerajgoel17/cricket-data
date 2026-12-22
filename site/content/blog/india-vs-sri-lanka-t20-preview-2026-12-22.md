@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-22"
-title: "India vs Sri Lanka, 1st T20I: Rajkot hosts series opener"
-excerpt: "India, the reigning T20 world champions, begin a three-match T20 series against Sri Lanka at the Niranjan Shah Cricket Stadium in Rajkot."
+title: "India vs Sri Lanka, 1st T20I: Rajkot hosts the series opener"
+excerpt: "India and Sri Lanka begin their three-match T20 series in Rajkot, with India's squad showing a new look and Sri Lanka leaning on captain Kusal Mendis."
 category: "Match preview"
 date: "2026-12-22"
 author: "The Fancy Desk"
@@ -10,33 +10,37 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","Sri Lanka tour of India 2026"]
-keyPoints: ["India won 3 of their last 5 T20s, Sri Lanka 2 of 5","India lead the last 8 meetings 5-1, with 2 undecided","Rajkot has hosted 5 matches, averaging 157 for the first innings","Abhishek Sharma and Kusal Mendis are the headline names"]
+keyPoints: ["India have won 3 of their last 5 T20s; Sri Lanka have won 2 of their last 5","India lead the last 8 meetings in this format 5-1, with 2 undecided","Vaibhav Sooryavanshi is in line for a first international game at home"]
 previewFixture: "2026-12-22-india-v-sri-lanka"
-previewInputs: "1ec6yxm"
-previewUpdated: "2026-12-22T11:20Z"
+previewInputs: "1mrm0kh"
+previewUpdated: "2026-12-22T12:20Z"
 ---
 
 ## Match overview
 
-India host Sri Lanka in the first of a three-match T20 series at the Niranjan Shah Cricket Stadium in Rajkot, with the match starting at 19:00 IST. Al Jazeera notes that India arrive after a come-from-behind ODI series win and that the reigning T20 world champions are turning to the shortest format to close out the year.
+India and Sri Lanka open a three-match T20 series at the Niranjan Shah Cricket Stadium in Rajkot on Tuesday, with the first ball scheduled for 7:00 PM IST. The series follows a three-match ODI contest that India won after losing the opener, according to Al Jazeera.
 
-Al Jazeera reports that Shreyas Iyer captains India, with Abhishek Sharma and 15-year-old Vaibhav Sooryavanshi in the squad, while Sanju Samson has been left out and Prabhsimran Singh comes in. Sri Lanka are led by Kusal Mendis, with Dasun Shanaka also named.
+Sportstar reports that India's squad has a different look from the one that toured New Zealand: Sanju Samson has been dropped and Prabhsimran Singh brought in, while Shahbaz Ahmed returns to the squad.
 
-*From: Al Jazeera.*
+*From: Sportstar, Al Jazeera.*
 
 ## Form and head-to-head
 
-India have won 3 and lost 2 of their last 5 T20s, all against New Zealand, taking the first three before losing the last two. Sri Lanka have won 2 and lost 3 of their last 5, including a loss to India on 1 October and two defeats to Pakistan.
+India have won 3 and lost 2 of their last 5 T20s, all against New Zealand, with the sequence reading three wins followed by two defeats. Sri Lanka have won 2 and lost 3 of their last 5, including a loss to India and a win and two losses against Pakistan.
 
-## Key players
+In the last 8 meetings between the sides in this format, India have won 5, Sri Lanka 1, and 2 were not decided.
 
-The ICC reports that India's spin bowling coach Sairaj Bahutule called Mohammed Siraj an experienced bowler who remains in contention for the 2027 World Cup, and praised the pace combination of Siraj and Jasprit Bumrah alongside Arshdeep Singh.
+## Expected XIs
 
-*From: Al Jazeera, ICC.*
+Sportstar lists Ishan Kishan as wicketkeeper.
+
+Neither outlet names a confirmed XI.
+
+*From: Sportstar, Al Jazeera.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
+- [India vs Sri Lanka, 1st T20I LIVE streaming info: When, where to watch IND vs SL match?](https://sportstar.thehindu.com/cricket/india-vs-sri-lanka-first-t20i-venue-match-details-start-time-toss-squads-playing-xis/article71844313.ece) (Sportstar)
 - [India vs Sri Lanka T20 cricket series: Schedule, time, teams, livestreaming](https://www.aljazeera.com/sports/2026/12/21/india-sri-lanka-cricket-t20-series-schedule-time-teams-livestreaming) (Al Jazeera)
-- [Siraj firmly in contention for CWC27, says India coach](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/siraj-firmly-in-contention-for-cwc27-says-india-coach) (ICC)
