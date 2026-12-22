@@ -10,25 +10,37 @@ coverText: ["Adelaide Strikers","Sydney Thunder","T20"]
 coverAlt: "Adelaide Strikers v Sydney Thunder T20 match preview"
 featured: false
 tags: ["match preview","Adelaide Strikers","Sydney Thunder","Big Bash League 2026-27"]
-keyPoints: ["Strikers have won 7 of the last 8 meetings with the Thunder in this format","Both teams sit at one win and one loss in BBL|16","Henry Thornton is out injured for the Strikers; Tom Straker comes into the squad","Sam Konstas and James Bazley are out of the Thunder squad, with Wes Agar and Aidan O'Connor in"]
+keyPoints: ["Strikers have won 7 of the last 8 meetings with the Thunder","Both teams sit on one win and one loss in BBL|16","Henry Thornton (knee) is replaced by Tom Straker in the Strikers squad","Thunder lose Sam Konstas to the Test squad and James Bazley to injury"]
 previewFixture: "2026-12-23-adelaide-strikers-v-sydney-thunder"
-previewInputs: "zg5kmq"
-previewUpdated: "2026-12-22T14:20Z"
+previewInputs: "1n0zmp9"
+previewUpdated: "2026-12-22T15:20Z"
 ---
 
 ## Match overview
 
-The match is the 10th of BBL|16, per Cricket World's listing.
+The Strikers have won 7 of the last 8 meetings between the sides.
 
-The Thunder have also won one and lost one in the campaign.
-
-*From: cricket.com.au, Cricket World.*
+*From: cricket.com.au.*
 
 ## Form and head-to-head
 
-Across their last 5 matches, the Strikers have 2 wins and 3 losses, while the Thunder have 2 wins and 3 losses over the same span. The two sides met on 16 December, when the Strikers won; the Thunder then beat the Sydney Sixers on 19 December, and the Strikers lost to the Melbourne Stars on 18 December.
+Adelaide Strikers have 2 wins and 3 losses in their last 5 matches, including a win over the Thunder on 16 December and a loss to the Melbourne Stars on 18 December.
 
-In the last 8 meetings in this format, the Strikers have won 7 and the Thunder 1.
+Sydney Thunder also have 2 wins and 3 losses in their last 5, with a loss to the Strikers on 16 December followed by a win over the Sydney Sixers on 19 December.
+
+*From: cricket.com.au.*
+
+## Expected XIs
+
+Cricket.com.au reports that the Strikers' 14-player squad is unchanged apart from Tom Straker replacing Henry Thornton, who has a knee injury.
+
+The Thunder have made two squad changes: Wes Agar and Aidan O'Connor come in for Sam Konstas, who was called up to the Test squad, and James Bazley, who has a minor groin strain. David Warner is named as skipper.
+
+*From: cricket.com.au.*
+
+## Key players
+
+Cricket.com.au singles out Ben Stokes, who opened the batting and bowling against the Thunder last week and made 34 off 26 deliveries.
 
 *From: cricket.com.au.*
 
@@ -36,5 +48,4 @@ In the last 8 meetings in this format, the Strikers have won 7 and the Thunder 1
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [Adelaide Strikers v Sydney Thunder: match preview](https://www.cricket.com.au/news/4627250/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
-- [Match Predictions: Big Bash League 2026-27 - 10th Match - Adelaide Strikers vs Sydney Thunder - December 23rd](https://www.cricketworld.com/match-predictions-big-bash-league-2026-27-10th-match-adelaide-strikers-vs-sydney-thunder-december-23rd/114941.htm) (Cricket World)
+- [Adelaide Strikers v Sydney Thunder: match preview](https://www.cricket.com.au/news/4627250/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets?) (cricket.com.au)
