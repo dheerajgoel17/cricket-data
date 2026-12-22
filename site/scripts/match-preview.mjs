@@ -166,6 +166,7 @@ export async function run({ dataDir, site, out, now = Date.now(), max = 6, only 
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = (name, d = "") => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] : d; };
+  if (!providers().length) { console.log("no model key is set (AI_GATEWAY_API_KEY + AI_GATEWAY_URL, or GROQ_API_KEY): nothing to do"); process.exit(0); }
   const report = await run({
     dataDir: arg("data"), site: process.env.SITE_URL, out: arg("out", join(import.meta.dirname, "..", "content", "blog")),
     now: arg("now") ? Date.parse(arg("now")) : Date.now(), max: Number(arg("max", "6")), only: arg("only"), dryRun: process.argv.includes("--dry-run"),
