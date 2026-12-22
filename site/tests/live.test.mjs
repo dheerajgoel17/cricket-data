@@ -1970,7 +1970,7 @@ test("scheduledLive: a first-class match our schedule still calls Live five days
   assert.equal(scheduledLive([], [row("Test")], "", at(5.2)).length, 1);
 });
 
-test("scheduledLive: a Test or first-class game our schedule carries as Started is asked of its page; a Started one-day game is not", async () => {
+test("scheduledLive: a Test or first-class game our schedule carries as Started is asked of its page; a Started limited-overs one only within its longest length", async () => {
   const { scheduledLive } = await import("@cricket/engine/live.js");
   const row = (format, status = "Started") => ({ status, url: "/x/c-v-d-2", match_id: "2", team_a: "Northside", team_b: "Southside", start_utc: "2026-12-13T04:30:00Z", format });
   const now = Date.parse("2026-12-15T13:00:00Z");
@@ -1978,7 +1978,8 @@ test("scheduledLive: a Test or first-class game our schedule carries as Started 
   assert.equal(fc.id, "2");
   assert.equal(fc.status, "live"); // a candidate only: the feed shows it once its own page says play is on (`proven`)
   assert.equal(scheduledLive([], [row("Test")], "", now).length, 1);
-  assert.equal(scheduledLive([], [row("T20")], "", Date.parse("2026-12-13T06:00:00Z")).length, 0);
+  assert.equal(scheduledLive([], [row("T20")], "", Date.parse("2026-12-13T06:00:00Z")).length, 1);
+  assert.equal(scheduledLive([], [row("T20")], "", now).length, 0);
   assert.equal(scheduledLive([], [row("FC", "Completed")], "", now).length, 0);
 });
 

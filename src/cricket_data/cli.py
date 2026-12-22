@@ -465,6 +465,8 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
                     archive_root: Path | None = None, reconciled: set[str] | None = None) -> list[dict]:
     """The schedule page only reaches ~1-2 days ahead. Rows we already hold that start after its horizon (e.g. tours announced weeks
     ahead) are kept until they pass; anything inside the horizon is replaced by the page, so cancelled or moved games drop out."""
+    from .crex_schedule import max_play_hours
+
     if not path.exists() or not fresh:
         return fresh
     horizon = max(r["start_utc"] for r in fresh)
@@ -506,7 +508,10 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
         result = (r.get("result") or "").strip()
         if r.get("status") == "Upcoming" and not result:
             continue  # a missing fixture that was never seen playing has no finish to carry
-        if r.get("format") in ("Test", "FC") and not result:
+        # A limited-overs match the lists drop mid-game is not over: Started (no word on play) until its longest length has passed, so its match page is asked
+        playing = (r.get("status") in ("Live", "Started")
+                   and r["start_utc"] > (now_dt - timedelta(hours=max_play_hours(r.get("format") or ""))).strftime("%Y-%m-%dT%H:%MZ"))
+        if not result and (r.get("format") in ("Test", "FC") or playing):
             done.append({**r, "status": "Started"})
         else:
             done.append({**r, "status": "Completed"})
