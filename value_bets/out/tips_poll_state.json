@@ -11,12 +11,12 @@
         "source": "twitter",
         "url": "https://x.com/TradeCric/status/2135305991638204589"
       },
-      "last_try_at": "2026-12-22T09:32:29.972869+00:00",
+      "last_try_at": "2026-12-22T09:41:06.075912+00:00",
       "public": false,
       "sealed": "vosOic+l8l3rwN7nY8rsle/HN8mzvyBCPTv0H2HnEILLzs//PBtzRWnNrGJ+DMp5TaIVs9GBUZce8BYhTIoUYmnc59f0NEoMjkoNj/hypjooTI/1vw3/JCLeDNug8TMownRr7zTTdTB8QbJcUxP+JFXEGRmFXrCNNV0IjKyQQUSrpRDRSyuv6s+NELiIHaUrMjNie4Ox/0pi",
       "thread": "",
       "tipster_key": "tc_edge",
-      "tries": 1,
+      "tries": 3,
       "why": "rules read entry, the models read chatter"
     }
   ],
