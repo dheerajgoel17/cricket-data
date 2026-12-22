@@ -1,0 +1,93 @@
+name: Match previews
+
+# Hourly at :20 (started by the scheduler Worker): for every major match starting in the next 36 hours, read the press the free news search finds and publish ONE collective
+# preview story on the blog (site/content/blog/<slug>.md). A story is rewritten only when the press changed (previewInputs hash) and never once the match has started.
+# Off until SITE_URL, a news search variable and a model key are set. Commits the Markdown to main and starts the site workflow so the story is deployed within minutes.
+on:
+  schedule:
+    - cron: "20 * * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only this fixture id (e.g. 2026-12-22-india-v-sri-lanka)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Write nothing: print what would be written"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - "site/scripts/match-preview.mjs"
+      - "site/packages/engine/match-article.js"
+      - ".github/workflows/match-preview.yml"
+
+permissions:
+  contents: write
+  actions: write  # to start the site workflow after a story is committed
+
+concurrency:
+  group: match-preview
+  cancel-in-progress: false
+
+env:
+  SITE_URL: ${{ vars.SITE_URL }}
+  DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
+  NEWS_SEARCH_URL: ${{ vars.NEWS_SEARCH_URL }}
+  NEWS_RSS_URL: ${{ vars.NEWS_RSS_URL }}
+  NEWS_RSS_SEARCH_URL: ${{ vars.NEWS_RSS_SEARCH_URL }}
+  SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
+  SEARCH_CX: ${{ vars.SEARCH_CX }}
+  SEARCH_API_URL: ${{ vars.SEARCH_API_URL }}
+  AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+  AI_GATEWAY_URL: ${{ vars.AI_GATEWAY_URL }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install site dependencies
+        working-directory: site
+        run: npm ci
+      - name: Write the previews
+        working-directory: site
+        shell: bash
+        env:
+          ONLY: ${{ inputs.only || '' }}
+          DRY: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
+        run: |
+          ARGS=()
+          if [ -n "$ONLY" ]; then ARGS+=(--only "$ONLY"); fi
+          if [ "$DRY" = "true" ]; then ARGS+=(--dry-run); fi
+          if [ -z "$SITE_URL" ]; then echo "SITE_URL is not set: nothing to do"; exit 0; fi
+          node scripts/match-preview.mjs "${ARGS[@]}" | tee ../preview.log
+      - name: Commit the stories
+        if: github.event_name != 'pull_request' && inputs.dry_run != true
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/content/blog
+          if git diff --cached --quiet; then echo "Nothing new."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          N=$(git diff --cached --name-only | wc -l)
+          git commit -m "blog: match previews ($N, $(date -u +%F)) [skip ci]"
+          # other jobs push to main too; one pull&&push loses the race
+          for i in 1 2 3; do
+            if git pull --rebase -q && git push -q; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          echo "::error::push failed after retries"; exit 1
+      - name: Deploy the new stories (the site workflow also runs hourly at :50)
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main

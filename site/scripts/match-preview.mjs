@@ -1,0 +1,177 @@
+// Writes (or refreshes) the blog's match-preview article for every major match about to start: reads the fixtures and the stats store from the built data, collects the press the
+// news search finds, has the model write one synthesis (figures come from the engine, press claims are attributed), checks the draft and writes site/content/blog/<slug>.md.
+// Nothing here touches the props tables, the archive or settlement. docs/SITE.md "Match preview articles", docs/OPERATIONS.md "Match preview articles".
+//   node scripts/match-preview.mjs [--data DIR | SITE_URL in the env] [--out ../site/content/blog] [--now ISO] [--max 6] [--only FIXTURE_ID] [--dry-run]
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { loadMatchNews } from "../api/match-news.js";
+import { articleSlug, articleText, checkDraft, inputsHash, matchFacts, needsWrite, parseDraft, relevantSource, renderStory, selectMajor, splitTitle, SYSTEM_PROMPT, userPrompt } from "../packages/engine/match-article.js";
+import { createStore } from "../packages/engine/store.js";
+import { unwrap } from "../packages/engine/wrap.js";
+
+const UA = "Mozilla/5.0 (compatible; cricket-props-hub/0.2; +https://github.com/dheerajgoel17/cricket-data)";
+const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+const MAX_SOURCES = 10;
+const FRESH_MS = 5 * 864e5; // press older than this before the match is not about this match
+
+// ---- the built data ---------------------------------------------------------------------------------------------------------------------------------
+
+/** A reader for the built data: a local directory, else the site's /data (browser-like headers and the gate key, as the app does). */
+export async function dataReader({ dir, site, wrapKey = process.env.DATA_WRAP_KEY, fetchImpl = fetch }) {
+  if (dir) return async (p) => JSON.parse(await readFile(join(dir, p), "utf8"));
+  const base = String(site || "").replace(/\/+$/, "");
+  if (!base) throw new Error("set SITE_URL or pass --data DIR");
+  const headers = { "user-agent": BROWSER_UA, "sec-fetch-site": "same-origin", accept: "application/json" };
+  const gate = await fetchImpl(`${base}/api/gate`, { headers });
+  const key = gate.headers.get("x-cd-k") || wrapKey || "";
+  const cookie = (gate.headers.getSetCookie?.() || []).map((c) => c.split(";")[0]).join("; ");
+  return async (p) => {
+    const r = await fetchImpl(`${base}/data/${p}`, { headers: { ...headers, ...(cookie ? { cookie } : {}) }, signal: AbortSignal.timeout(60_000) });
+    if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`);
+    return unwrap(await r.json(), key);
+  };
+}
+
+// ---- the press --------------------------------------------------------------------------------------------------------------------------------------
+
+/** Best effort: the publisher's own address behind a news-search redirect link (the search host's own two-step lookup). "" when it will not say. The host is the link's own. */
+export async function resolveRedirect(url, fetchImpl = fetch) {
+  try {
+    const u = new URL(url), id = u.pathname.split("/").pop();
+    if (!/\/rss\/articles\//.test(u.pathname) || !id) return "";
+    const page = await (await fetchImpl(`${u.origin}/rss/articles/${id}?hl=en-US&gl=US&ceid=US:en`, { headers: { "user-agent": BROWSER_UA }, signal: AbortSignal.timeout(15_000) })).text();
+    const sg = /data-n-a-sg="([^"]+)"/.exec(page)?.[1], ts = /data-n-a-ts="([^"]+)"/.exec(page)?.[1];
+    if (!sg || !ts) return "";
+    const inner = JSON.stringify(["garturlreq", [["X", "X", ["X", "X"], null, null, 1, 1, "US:en", null, 1, null, null, null, null, null, 0, 1], "X", "X", 1, [1, 1, 1], 1, 1, null, 0, 0, null, 0], id, Number(ts), sg]);
+    const body = `f.req=${encodeURIComponent(JSON.stringify([[["Fbv4je", inner, null, "generic"]]]))}`;
+    const r = await fetchImpl(`${u.origin}/_/DotsSplashUi/data/batchexecute`, { method: "POST", headers: { "user-agent": BROWSER_UA, "content-type": "application/x-www-form-urlencoded;charset=UTF-8" }, body, signal: AbortSignal.timeout(15_000) });
+    const text = await r.text();
+    const row = JSON.parse(text.split("\n\n")[1])[0][2];
+    const out = JSON.parse(row)[1];
+    return /^https?:\/\//.test(out) && new URL(out).origin !== u.origin ? out : "";
+  } catch {
+    return "";
+  }
+}
+
+async function pageText(url, fetchImpl = fetch) {
+  try {
+    const r = await fetchImpl(url, { headers: { "user-agent": UA, accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(20_000) });
+    if (!r.ok || !/html/i.test(r.headers.get("content-type") || "html")) return "";
+    return articleText(await r.text());
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * The press for one fixture: the news search's items for the sides (with extra words for pitch, XI and prediction), fresh only, the redirect resolved and the page read where it can be.
+ * A source whose page cannot be read stays as a headline (the writer is told so). At most MAX_SOURCES, readable ones first.
+ */
+export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetch, now = Date.now() } = {}) {
+  const got = await news({ a: fx.a, b: fx.b, series: fx.series, terms: "pitch report playing XI prediction preview" });
+  const start = Date.parse(fx.start);
+  const fresh = (got.items || []).filter((i) => { const t = Date.parse(i.published || ""); return !Number.isFinite(t) || (t >= start - FRESH_MS && t <= now + 36e5); });
+  const out = [];
+  for (const it of fresh) {
+    if (out.length >= MAX_SOURCES + 4) break;
+    const { headline, outlet } = splitTitle(it.title, it.url);
+    if (!relevantSource(fx, { headline })) continue; // a cheap look at the headline before any page is fetched
+    const real = (await resolveRedirect(it.url, fetchImpl)) || "";
+    const text = real ? await pageText(real, fetchImpl) : (/news\.google\./.test(it.url) ? "" : await pageText(it.url, fetchImpl));
+    const src = { url: real || it.url, headline, outlet, published: it.published || "", text, kind: it.kind };
+    if (relevantSource(fx, src, { both: true })) out.push(src);
+  }
+  const rank = (s) => (s.text ? 0 : 1) + (s.kind === "preview" || s.kind === "squad" ? 0 : 0.5);
+  return out.sort((a, b) => rank(a) - rank(b)).slice(0, MAX_SOURCES);
+}
+
+// ---- the model --------------------------------------------------------------------------------------------------------------------------------------
+
+/** The OpenAI-style chat endpoints that have a key set, in the order tried. Hosts and models come from the environment, never from the tree (the gateway) or are the free Groq default. */
+export function providers(env = process.env) {
+  const out = [];
+  if (env.AI_GATEWAY_API_KEY && env.AI_GATEWAY_URL) out.push({ name: "gateway", url: env.AI_GATEWAY_URL, key: env.AI_GATEWAY_API_KEY, model: env.PREVIEW_MODEL || env.AI_GATEWAY_MODEL || "" });
+  if (env.GROQ_API_KEY) out.push({ name: "groq", url: env.GROQ_URL || "https://api.groq.com/openai/v1/chat/completions", key: env.GROQ_API_KEY, model: env.PREVIEW_GROQ_MODEL || "llama-3.3-70b-versatile" });
+  return out;
+}
+
+/** One reply from the first provider that answers. `fetchImpl` is injectable for tests. Throws when none does. */
+export async function chat(messages, { env = process.env, fetchImpl = fetch } = {}) {
+  const errors = [];
+  for (const p of providers(env)) {
+    try {
+      const r = await fetchImpl(p.url, {
+        method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${p.key}` }, signal: AbortSignal.timeout(120_000),
+        body: JSON.stringify({ ...(p.model ? { model: p.model } : {}), messages, temperature: 0.3, response_format: { type: "json_object" } }),
+      });
+      if (!r.ok) { errors.push(`${p.name}: HTTP ${r.status}`); continue; }
+      const text = (await r.json())?.choices?.[0]?.message?.content;
+      if (text) return text;
+      errors.push(`${p.name}: empty reply`);
+    } catch (e) {
+      errors.push(`${p.name}: ${e?.message || e}`);
+    }
+  }
+  throw new Error(errors.length ? errors.join("; ") : "no model key is set (AI_GATEWAY_API_KEY + AI_GATEWAY_URL, or GROQ_API_KEY)");
+}
+
+/** The draft for one fixture: asks, checks, and asks once more with the reasons when the first draft fails the checks. */
+export async function writeArticle(facts, sources, { ask = chat } = {}) {
+  const messages = [{ role: "system", content: SYSTEM_PROMPT }, { role: "user", content: userPrompt(facts, sources) }];
+  let last;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const reply = await ask(messages);
+    last = checkDraft(parseDraft(reply), { facts, sources });
+    if (last.ok) return last;
+    messages.push({ role: "assistant", content: reply }, { role: "user", content: `Rejected: ${last.reasons.join("; ")}. Write it again as JSON, keeping to the rules.` });
+  }
+  return last;
+}
+
+// ---- the run ----------------------------------------------------------------------------------------------------------------------------------------
+
+/** The hash a stored story carries, "" when there is none. */
+async function storedHash(dir, slug) {
+  try { return /^previewInputs:\s*"([^"]*)"/m.exec(await readFile(join(dir, `${slug}.md`), "utf8"))?.[1] || ""; } catch { return ""; }
+}
+
+export async function run({ dataDir, site, out, now = Date.now(), max = 6, only = "", dryRun = false, deps = {} } = {}) {
+  const read = deps.read || (await dataReader({ dir: dataDir, site }));
+  const store = await createStore({ fetchJson: read });
+  const fixtures = await store.loadFixtures();
+  const picks = selectMajor(fixtures, now, { max }).filter((f) => !only || f.id === only);
+  await mkdir(out, { recursive: true });
+  const report = [];
+  for (const fx of picks) {
+    const slug = articleSlug(fx);
+    try {
+      const sources = await (deps.gather || gatherSources)(fx, { now });
+      if (sources.length < 2) { report.push({ slug, status: "skipped", why: `only ${sources.length} source(s)` }); continue; }
+      const hash = inputsHash(sources);
+      if (!needsWrite(await storedHash(out, slug), hash, Date.parse(fx.start), now)) { report.push({ slug, status: "unchanged" }); continue; }
+      const facts = matchFacts(store, fx);
+      const res = await writeArticle(facts, sources, { ask: deps.ask });
+      if (!res.ok) { report.push({ slug, status: "rejected", why: res.reasons.join("; ") }); continue; }
+      const md = renderStory({ fx, article: res.article, sources, hash, now });
+      if (!dryRun) await writeFile(join(out, `${slug}.md`), md, "utf8");
+      report.push({ slug, status: dryRun ? "dry-run" : "written", sources: sources.length, dropped: res.dropped.length });
+    } catch (e) {
+      report.push({ slug, status: "failed", why: String(e?.message || e) });
+    }
+  }
+  return report;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const arg = (name, d = "") => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] : d; };
+  const report = await run({
+    dataDir: arg("data"), site: process.env.SITE_URL, out: arg("out", join(import.meta.dirname, "..", "content", "blog")),
+    now: arg("now") ? Date.parse(arg("now")) : Date.now(), max: Number(arg("max", "6")), only: arg("only"), dryRun: process.argv.includes("--dry-run"),
+  });
+  for (const r of report) console.log(JSON.stringify(r));
+  if (!report.length) console.log("no major match is about to start");
+  // a failed or rejected article is reported, not fatal: the next hourly run tries again, and the previous version of a story stays published
+  if (report.some((r) => r.status === "failed")) process.exitCode = 1;
+}
