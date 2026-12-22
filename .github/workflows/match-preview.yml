@@ -68,13 +68,21 @@ jobs:
           if [ "$DRY" = "true" ]; then ARGS+=(--dry-run); fi
           if [ -z "$SITE_URL" ]; then echo "SITE_URL is not set: nothing to do"; exit 0; fi
           node scripts/match-preview.mjs "${ARGS[@]}" | tee ../preview.log
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Draw the covers
+        if: github.event_name != 'pull_request' && inputs.dry_run != true
+        run: |
+          pip install -q pillow
+          python scripts/match_cover.py
       - name: Commit the stories
         if: github.event_name != 'pull_request' && inputs.dry_run != true
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/content/blog
+          git add site/content/blog site/public/blog/covers
           if git diff --cached --quiet; then echo "Nothing new."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           N=$(git diff --cached --name-only | wc -l)
           git commit -m "blog: match previews ($N, $(date -u +%F)) [skip ci]"

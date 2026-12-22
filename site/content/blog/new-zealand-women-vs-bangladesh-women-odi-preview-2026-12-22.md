@@ -5,7 +5,8 @@ excerpt: "New Zealand Women, unbeaten in the series and dominant in recent meeti
 category: "Match preview"
 date: "2026-12-22"
 author: "The Fancy Desk"
-cover: "/blog/covers/match-preview.svg"
+cover: "/blog/covers/preview-new-zealand-women-vs-bangladesh-women-odi-preview-2026-12-22.webp"
+coverText: ["New Zealand Women", "Bangladesh Women", "ODI"]
 coverAlt: "New Zealand Women v Bangladesh Women ODI match preview"
 featured: false
 tags: ["match preview","New Zealand Women","Bangladesh Women","Bangladesh Women tour of New Zealand 2026"]

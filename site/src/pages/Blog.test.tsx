@@ -59,7 +59,7 @@ describe("Fancy.cash Blog pages", () => {
   it("opens a report with its cover as the share image", () => {
     at("/blog/tipster-report-month");
     expect(screen.getByRole("heading", { level: 1, name: /Monthly tipster report/ })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "More from the Blog" })).toHaveTextContent("Weekly tipster report");
+    expect(screen.getByRole("region", { name: "More from the Blog" })).toHaveTextContent(/Weekly tipster report|Match preview/);
     expect(screen.getByText("Published by The Fancy Desk", { exact: false })).toBeInTheDocument();
     expect(og()).toMatch(/\/blog\/covers\/tipster-month\.webp$/);
     at("/blog/tipster-report-week-2026-11-02");

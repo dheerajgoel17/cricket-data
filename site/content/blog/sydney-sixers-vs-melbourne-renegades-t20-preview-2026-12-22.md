@@ -5,7 +5,8 @@ excerpt: "The Sixers host the Renegades at the SCG on Tuesday, with the home sid
 category: "Match preview"
 date: "2026-12-22"
 author: "The Fancy Desk"
-cover: "/blog/covers/match-preview.svg"
+cover: "/blog/covers/preview-sydney-sixers-vs-melbourne-renegades-t20-preview-2026-12-22.webp"
+coverText: ["Sydney Sixers", "Melbourne Renegades", "T20"]
 coverAlt: "Sydney Sixers v Melbourne Renegades T20 match preview"
 featured: false
 tags: ["match preview","Sydney Sixers","Melbourne Renegades","Big Bash League 2026-27"]

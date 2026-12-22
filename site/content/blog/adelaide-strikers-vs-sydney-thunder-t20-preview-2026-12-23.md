@@ -5,7 +5,8 @@ excerpt: "Adelaide Strikers host Sydney Thunder at Adelaide Oval with both sides
 category: "Match preview"
 date: "2026-12-23"
 author: "The Fancy Desk"
-cover: "/blog/covers/match-preview.svg"
+cover: "/blog/covers/preview-adelaide-strikers-vs-sydney-thunder-t20-preview-2026-12-23.webp"
+coverText: ["Adelaide Strikers", "Sydney Thunder", "T20"]
 coverAlt: "Adelaide Strikers v Sydney Thunder T20 match preview"
 featured: false
 tags: ["match preview","Adelaide Strikers","Sydney Thunder","Big Bash League 2026-27"]

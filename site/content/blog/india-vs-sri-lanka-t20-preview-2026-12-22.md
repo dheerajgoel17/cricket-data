@@ -5,7 +5,8 @@ excerpt: "India, fresh from a 2-1 ODI series win, meet Sri Lanka in the first of
 category: "Match preview"
 date: "2026-12-22"
 author: "The Fancy Desk"
-cover: "/blog/covers/match-preview.svg"
+cover: "/blog/covers/preview-india-vs-sri-lanka-t20-preview-2026-12-22.webp"
+coverText: ["India", "Sri Lanka", "T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","Sri Lanka tour of India 2026"]
