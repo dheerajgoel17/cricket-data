@@ -1,5 +1,5 @@
 {
- "generated_at_ist": "2026-12-22 06:00 IST",
+ "generated_at_ist": "2026-12-22 07:00 IST",
  "alerts": [
   {
    "event_key": "female|Bangladesh|New Zealand Women|2026-12-22",
@@ -26,18 +26,18 @@
    "back_liquidity": null,
    "overround": 0.0772,
    "implied_prob": 0.2,
-   "fair_odds": 4.57,
-   "fair_prob": 0.2188,
+   "fair_odds": 4.377,
+   "fair_prob": 0.2285,
    "model_prob": 0.2186,
-   "market_prob": 0.2189,
+   "market_prob": 0.2365,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.094,
-   "edge_pct": 9.4,
-   "kelly_quarter_stake_pct": 0.59,
-   "n_sources": 3,
+   "edge": 0.1424,
+   "edge_pct": 14.24,
+   "kelly_quarter_stake_pct": 0.89,
+   "n_sources": 4,
    "confidence": "medium",
-   "why": "Model 22% vs market 22% for 50+ runs; form 30.7 runs/inn recency-weighted ODI (n_eff 20.3; last 5: 14, 56, 3, 74, 29), bats in 96% of games played; at Bay Oval, Mount Maunganui: 2 inns avg 19.5",
-   "notes": "3 market source(s) for fair price; model 0.219 vs market 0.219; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "why": "Model 22% vs market 24% for 50+ runs; form 30.7 runs/inn recency-weighted ODI (n_eff 20.3; last 5: 14, 56, 3, 74, 29), bats in 96% of games played; at Bay Oval, Mount Maunganui: 2 inns avg 19.5",
+   "notes": "4 market source(s) for fair price; model 0.219 vs market 0.237; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
    "model_detail": {
     "n_eff": 20.3,
     "expected": 33.24,
@@ -56,11 +56,11 @@
     "cloud_pct": 44,
     "source": "Open-Meteo forecast"
    },
-   "alert_id": "8dda7e4d572b768a",
+   "alert_id": "ed0d4290992151c2",
    "alert_key": "female|Bangladesh|New Zealand Women|2026-12-22|batter_milestone||Nigar Sultana Joty 50+ yes|49.5|over",
-   "alerted_at_ist": "2026-12-22 06:03 IST",
-   "realert": false,
-   "previous_edge": null
+   "alerted_at_ist": "2026-12-22 07:03 IST",
+   "realert": true,
+   "previous_edge": 0.094
   }
  ]
 }
