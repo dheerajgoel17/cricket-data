@@ -1,7 +1,7 @@
 ---
 slug: "adelaide-strikers-vs-sydney-thunder-t20-preview-2026-12-23"
-title: "Adelaide Strikers vs Sydney Thunder: BBL|16 preview"
-excerpt: "Both sides sit on two points and one win from two games in BBL|16, with the Strikers hosting the Thunder at Adelaide Oval on 23 December."
+title: "Adelaide Strikers vs Sydney Thunder: BBL 2026-27 match preview"
+excerpt: "Adelaide Strikers host Sydney Thunder at Adelaide Oval, with both sides on two wins from five and the Strikers holding a 7-1 edge in recent head-to-head meetings."
 category: "Match preview"
 date: "2026-12-23"
 author: "The Fancy Desk"
@@ -10,49 +10,39 @@ coverText: ["Adelaide Strikers","Sydney Thunder","T20"]
 coverAlt: "Adelaide Strikers v Sydney Thunder T20 match preview"
 featured: false
 tags: ["match preview","Adelaide Strikers","Sydney Thunder","Big Bash League 2026-27"]
-keyPoints: ["Adelaide Strikers and Sydney Thunder meet at Adelaide Oval on 23 December 2026.","Both teams have one win and one loss so far in BBL|16, per cricket.com.au.","The Strikers have won 7 of the last 8 meetings between the sides.","Henry Thornton is out of the Strikers squad with a knee injury; Sam Konstas and James Bazley are out for the Thunder."]
+keyPoints: ["Adelaide Strikers and Sydney Thunder have each won 2 of their last 5 matches.","The Strikers lead the last 8 meetings in this format 7-1.","The match is the 10th of the Big Bash League 2026-27 season.","Cricket World has published match predictions for the fixture."]
 previewFixture: "2026-12-23-adelaide-strikers-v-sydney-thunder"
-previewInputs: "1mvelbz"
-previewUpdated: "2026-12-22T13:20Z"
+previewInputs: "1akqjm7"
+previewUpdated: "2026-12-22T14:18Z"
 ---
 
 ## Match overview
 
-Adelaide Strikers host Sydney Thunder at Adelaide Oval in the Big Bash League on 23 December 2026.
+Adelaide Strikers meet Sydney Thunder at Adelaide Oval in the 10th match of the Big Bash League 2026-27. Both teams arrive with identical recent records of 2 wins and 3 losses from their last 5 games.
 
-The Strikers went down to Melbourne Stars at the MCG on Friday, according to cricket.com.au, while the Thunder arrive after a Sydney Smash win over the Sixers on Saturday. The Stats Zone says the Thunder won that shortened derby by five runs, with Lockie Ferguson taking three wickets.
+The Strikers won the most recent meeting between the sides on 16 December 2026, while the Thunder beat Sydney Sixers on 19 December 2026.
 
-*From: The Stats Zone, cricket.com.au.*
-
-## Venue, pitch and conditions
-
-The Stats Zone's preview reports cloudy but dry weather in Adelaide, with highs of 17c. No pitch report is given in the sources.
-
-*From: The Stats Zone.*
+*From: Cricket World, cricket.com.au.*
 
 ## Form and head-to-head
 
-The figures show both teams with 2 wins and 3 losses from their last 5 matches. Adelaide Strikers' run reads L, L, W, W, L, including a win over Sydney Thunder on 16 December and a loss to Melbourne Stars on 18 December.
+Adelaide Strikers have 2 wins and 3 losses from their last 5 matches, with defeats to Perth Scorchers, Melbourne Stars and Melbourne Stars, and wins over Melbourne Renegades and Sydney Thunder.
 
-Sydney Thunder's last 5 read L, W, L, L, W, with the 16 December defeat to the Strikers followed by a win over Sydney Sixers on 19 December. In the last 8 meetings in this format, the Strikers have won 7 and the Thunder 1.
+Sydney Thunder also have 2 wins and 3 losses from their last 5, beating Melbourne Renegades and Sydney Sixers and losing to Brisbane Heat, Sydney Sixers and Adelaide Strikers.
 
-## Expected XIs
+In the last 8 meetings in this format, Adelaide Strikers have won 7 and Sydney Thunder 1.
 
-The same source says the Thunder have made two squad changes: Sam Konstas is with the Test squad and James Bazley has a minor groin strain, with Wes Agar and Aidan O'Connor coming in.
+*From: Cricket World, cricket.com.au.*
 
-No confirmed playing XIs are reported.
+## What the previews predict
 
-*From: cricket.com.au.*
+Cricket World's headline frames the fixture as a match predictions piece, though no specific winner is stated in the available text.
 
-## Key players
-
-The Stats Zone singles out Warner as the main threat for the Thunder, and also notes Glenn Maxwell's 53 for the Stars against the Strikers on Friday.
-
-*From: The Stats Zone, cricket.com.au.*
+*From: Cricket World.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [Adelaide Strikers vs Sydney Thunder Preview &amp; Prediction | BBL|16 | League Stage](https://www.thestatszone.com/adelaide-strikers-vs-sydney-thunder-preview-prediction-bbl-16-league-stage-254438) (The Stats Zone)
-- [Adelaide Strikers v Sydney Thunder: match preview](https://www.cricket.com.au/news/4627250/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
+- [Match Predictions: Big Bash League 2026-27 - 10th Match - Adelaide Strikers vs Sydney Thunder - December 23rd](https://www.cricketworld.com/match-predictions-big-bash-league-2026-27-10th-match-adelaide-strikers-vs-sydney-thunder-december-23rd/114941.htm) (Cricket World)
+- [Adelaide Strikers v Sydney Thunder: match preview](https://news.google.com/rss/articles/CBMixAFBVV95cUxQcmxkem4yRUhWTjRGTGM1bDA5dkN3aTlQOGdpaXZEZTFFakkyWUVPN1dLRGRFV0kzVGVGMnlJNmNnTXRuN3Q3SkRPajhIRDQzWXltaE1WQXdVNDdOUGR6anhOOHk3RnNvWFJPaThLNGVkWDN1NnJYU1NNU3psT0hqQWZhT254bjJvcU9MdFQyYjdpWFRTSHJGM0k2cnQ5SkNwUEdYaFo5Z24ya01yWm9VY284b05OMGhrbDlmZk5QVTRzOWo0?oc=5) (cricket.com.au)
