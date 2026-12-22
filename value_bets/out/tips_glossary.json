@@ -55,7 +55,7 @@
   "rocking_bets": {
    "sydney": {
     "name": "Sydney Sixers",
-    "seen": 1
+    "seen": 2
    }
   },
   "tc_edge": {
@@ -96,6 +96,10 @@
    "heat": {
     "name": "Brisbane Heat",
     "seen": 2
+   },
+   "renegades": {
+    "name": "Melbourne Renegades",
+    "seen": 1
    },
    "stars": {
     "name": "Melbourne Stars",
