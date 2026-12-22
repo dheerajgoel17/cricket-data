@@ -1466,6 +1466,15 @@ test("lineStanding: the server's settled entry first, then the archive's stored 
   assert.equal(lineStanding(noValue, line, CHASE_IDN, { stored: 12 }).v, 12, "a ruled-out entry has no value to show");
 });
 
+test("lineStanding: a limited-overs XI batter yet to bat is 0 so far, then void once the innings ends without him batting", () => {
+  const m = { ...xiMatch(XI), status: "live", fmt: "T20", innings: [{ n: 1, team: "Sri Lanka", runs: 0, wkts: 0, overs: 0 }] };
+  const line = { pid: "p0", player: "Kusal Mendis", team: "Sri Lanka", stat: "runs", line: 25.5 };
+  assert.deepEqual(lineStanding(m, line), { v: 0, state: "live", verdict: null });
+  assert.equal(lineStanding({ ...m, status: "upcoming" }, line), null, "nothing stands before the match starts");
+  const allOut = { ...m, innings: [{ ...m.innings[0], runs: 60, wkts: 10, overs: 12.3 }] };
+  assert.deepEqual(lineStanding(allOut, line), { v: null, state: "void", verdict: null });
+});
+
 test("lineNotIn: the server's word when it settled the player, the browser's reading of the card otherwise", () => {
   const m = xiMatch(XI), line = { pid: "sh", player: "Dasun Shanaka", team: "Sri Lanka", stat: "runs", line: 10.5 };
   assert.equal(lineNotIn(m, line), true, "no entry: read off the card, nobody of that surname among the eleven");

@@ -1789,13 +1789,33 @@ function inningsRow(match, l, idn, books, sid) {
   return { p, state: over ? "final" : p.out ? "out" : "live" };
 }
 
-/** One priced line read off the match's card, by the player's id through the identity table (names only for a player it does not know): `{value, state, verdict}`; a player the named XI rules out is `{value: null, notInXI: true}`; null when he has no row (he may not have batted yet). `l`: {pid, player, book_name, team, stat, line, inn?}; with `inn` it is the Test innings's own number. */
+const ONE_INNINGS = new Set(["T20", "ODI", "Hundred", "T10", "O60"]);
+
+/**
+ * His card innings when a limited-overs side lists him in yet-to-bat (the whole XI is listed before the innings starts), else null. That is a zero so far from
+ * the first ball of the side's innings: there is no batter row until he faces one. A Test's two turns are not this simple (one turn's yet-to-bat beside an
+ * earlier turn's runs); those lines keep their per-innings rows.
+ */
+function yetToBatTurn(match, l, idn, books, sid) {
+  if (l.inn || !ONE_INNINGS.has(match?.fmt) || !["live", "final"].includes(match?.status)) return null;
+  const team = l.team || linePlayerTeam(match, l, idn);
+  const turn = (match?.card || []).find((i) => teamKey(i.team) === teamKey(team));
+  const names = (turn?.yetToBat || []).map((n) => (typeof n === "string" ? n : n?.name)).filter(Boolean);
+  if (!names.length) return null;
+  const known = sid ? (turn.xi || []).filter((p) => p.id === sid).map((p) => p.name) : [];
+  const asked = [...new Set([l.player, ...books, ...known].filter(Boolean))];
+  return asked.some((n) => names.some((x) => namesMatch(x, n))) ? turn : null;
+}
+
+/** One priced line read off the match's card, by the player's id through the identity table (names only for a player it does not know): `{value, state, verdict}`; a player the named XI rules out is `{value: null, notInXI: true}`; null when he has no row. `l`: {pid, player, book_name, team, stat, line, inn?}; with `inn` it is the Test innings's own number. */
 function readLine(match, l, idn) {
   const sid = idn.sourceOf(l.pid), books = [l.book_name, ...idn.bookNames(l.pid)].filter(Boolean);
   const actualTeam = l.inn ? linePlayerTeam(match, l, idn) : "";
   const got = l.inn ? inningsRow(match, actualTeam ? { ...l, team: actualTeam } : l, idn, books, sid) : null;
   const p = l.inn ? got?.p : livePlayer(match, l.player, l.stat, books, sid, idn.isLinked), value = liveStat(p, l.stat);
   if (value != null) { const state = l.inn ? got.state : liveState(match, p, l.stat); return { value, state, verdict: lineVerdict(value, l.line, state) }; }
+  const yet = yetToBatTurn(match, l, idn, books, sid);
+  if (yet) return inningsOver(match, l.team || yet.team) ? { value: null, state: "void", verdict: null } : { value: 0, state: "live", verdict: null };
   return notInXI(match, l.player, l.team, sid, books, idn.isLinked) ? { value: null, state: "live", verdict: null, notInXI: true } : null;
 }
 
@@ -1865,6 +1885,7 @@ export function lineStanding(match, l, idn = NO_IDENTITY, known = {}) {
   if (stored != null) return done(stored);
   const own = readLine(match, l, idn);
   if (own?.value != null) return { v: own.value, state: own.state, verdict: own.verdict };
+  if (own?.state === "void") return { v: null, state: "void", verdict: null };
   return settled != null ? done(settled) : null;
 }
 
