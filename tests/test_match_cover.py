@@ -1,7 +1,9 @@
 import importlib.util
 from pathlib import Path
 
-from PIL import Image
+import pytest
+
+Image = pytest.importorskip("PIL.Image")  # Pillow is installed by the preview workflow, not by the test extras
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("match_cover", ROOT / "scripts" / "match_cover.py")
