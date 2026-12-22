@@ -544,3 +544,8 @@ def test_fall_of_wicket_after_chatter_and_result_leads():
         assert (pick["market"], pick["line"], pick["intent"]) == (market, line, "tip")
     for text in ("Loss BAN 10 Over Runs 66 Yes \u2705\ufe0f Available at x.invalid", "Done \u2705\ufe0f SA 10 Over Runs 61 Yes", "Easily Done \u2705\ufe0f HH 20 Over Runs 200 Yes"):
         assert parse_tip_text(text)["intent"] == "result_update"
+
+
+def test_team_10_over_line_with_pick_suffix_and_quote_on_next_line():
+    got = parse_tip_text("SA W 10 Over Runs #Pick1\n\n58 Yes ✅️\n\nAvailable at https://FairWin247.pro\n\n#SAWvINDW")
+    assert (got["kind"], got["team"], got["market"], got["side"], got["line"], got["odds"], got["units"]) == ("fancy", "SA W", "overs_10", "over", 57.5, 2.0, 1.0)
