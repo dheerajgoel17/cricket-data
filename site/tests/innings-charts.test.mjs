@@ -171,6 +171,30 @@ test("an adjacent-day tie is decided only by the fixture's unique source match_i
   assert.equal(matchIndexForFixture(store, { ...fx, match_id: "" }), -1);
 });
 
+test("an upcoming fixture never takes the previous day's meeting as its stored scorecard", () => {
+  const store = {
+    n: 1,
+    teams: [{ n: "Alpha" }, { n: "Beta" }],
+    index: { formats: ["T20", "ODI"] },
+    teamName: (i) => (i === 0 ? "Alpha" : "Beta"),
+    M: {
+      id: ["1539525"],
+      d: ["2026-12-21"],
+      f: [1],
+      a: [1],
+      b: [0],
+      w: [0],
+      r: [0],
+      inn: [[[1, 194, 9, 276], [0, 197, 3, 203]]],
+      bpo: [6],
+    },
+  };
+  const fx = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-22T22:00Z", fmt: "ODI", status: "Upcoming" };
+  assert.equal(matchIndexForFixture(store, fx), -1);
+  assert.equal(archivedFinalFromStore(store, fx), null);
+  assert.equal(matchIndexForFixture(store, { ...fx, status: "Completed" }), 0);
+});
+
 test("archivedFinalFromStore leaves a missing ball count blank and never says a nameless side won", () => {
   const store = {
     n: 1,
