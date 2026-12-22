@@ -214,7 +214,9 @@ test("parseSchedule: second innings bats the side that did not bat first; toss-t
 
 test("parseSchedule: the schedule's own bare Live is live before the first score; a toss-time row with no word is not", () => {
   const row = { team1: "Sydney Sixers Women", team2: "Melbourne Stars Women", t: Date.parse("2026-11-26T08:10:00Z"), status: 1, fo: "T20", mf: "12Y2" };
-  assert.equal(parseSchedule(pageHtml({ [FIXTURE]: [{ ...row, statusText: "Live" }] }))[0].status, "live");
+  const bare = parseSchedule(pageHtml({ [FIXTURE]: [{ ...row, statusText: "Live" }] }))[0];
+  assert.equal(bare.status, "live");
+  assert.equal(liveOnHome(bare), false, "a bare Live with no score or toss word waits for evidence");
   assert.equal(parseSchedule(pageHtml({ [FIXTURE]: [row] }))[0].status, "upcoming");
 });
 
@@ -231,6 +233,7 @@ test("parseSchedule: toss delay / rain delay / toss-complete are live before the
   assert.equal(tossDone.status, "live");
   assert.equal(tossDone.session, "");
   assert.equal(tossDone.summary, "Sydney Thunder Women won the toss and elected to bowl");
+  assert.equal(liveOnHome(tossDone), true, "a completed toss is enough for Home before the first ball");
   const page = parseMatchPage(pageHtml({ [LIVE]: {
     team1_f_n: "Sydney Thunder Women", team2_f_n: "Sydney Sixers Women", status: 0, comment1: "Toss Delay",
   } }));
@@ -1979,9 +1982,10 @@ test("source and schedule ids may spell the same match as a short key or a long 
   assert.equal(sameSourceMatchId("", ""), false);
 });
 
-test("liveOnHome keeps a live match only once the source has score evidence or names a session break", () => {
+test("liveOnHome keeps a live match once the source has a score, a completed toss or a named session break", () => {
   assert.equal(liveOnHome({ status: "live", teams: [{ name: "A", display: "12/1" }, { name: "B", display: "" }] }), true);
-  assert.equal(liveOnHome({ status: "live", teams: [{ name: "A", display: "" }, { name: "B", display: "" }] }), false, "the toss only, both yet to bat: keep it off Home");
+  assert.equal(liveOnHome({ status: "live", teams: [{ name: "A", display: "" }, { name: "B", display: "" }] }), false, "a bare scoreless Live is not evidence");
+  assert.equal(liveOnHome({ status: "live", summary: "IND opt to Bowl", teams: [{ name: "A", display: "" }, { name: "B", display: "" }] }), true, "a completed toss is live evidence before the first ball");
   assert.equal(liveOnHome({ status: "live", teams: [], session: "Stumps" }), true);
   assert.equal(liveOnHome({ status: "live", teams: [], session: "Score paused", scorePaused: true }), false, "our own paused badge is not source evidence");
   assert.equal(liveOnHome({ status: "final", teams: [{ name: "A", display: "12/1" }] }), false);

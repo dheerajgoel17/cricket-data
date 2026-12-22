@@ -1404,13 +1404,13 @@ export function teamTotalsPresent(match) {
 }
 
 /**
- * Home shows a live match only when the source is giving live evidence for it: a side's score on the card, or a named
- * session break (Stumps, Lunch, Tea, Drinks, Rain delay, Innings break). A row the source still calls Live with only
- * the toss done and both sides "yet to bat" stays in /api/live, search and its fixture page, and comes onto Home when
- * a score arrives. Our own `Score paused` badge is not a source session.
+ * Home shows a live match once the source has live evidence for it: a side's score on the card, a completed toss
+ * ("India opt to Bowl") before the first ball, or a named session break (Stumps, Lunch, Tea, Drinks, Rain delay,
+ * Innings break). A bare scoreless Live stays in /api/live, search and its fixture page. Our own `Score paused` badge
+ * is not a source session.
  */
 export function liveOnHome(hit) {
-  return hit?.status === "live" && !hit.scorePaused && (!!hit.session || (hit.teams || []).some((t) => String(t?.display || "").trim() !== ""));
+  return hit?.status === "live" && !hit.scorePaused && (!!hit.session || isTossComplete(hit.summary) || (hit.teams || []).some((t) => String(t?.display || "").trim() !== ""));
 }
 
 /**
