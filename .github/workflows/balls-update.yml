@@ -13,7 +13,7 @@ on:
         default: "12"
       days:
         description: "Look back this many days for provisional matches"
-        default: "3"
+        default: "45"
       sides:
         description: "Only the last 10 matches per format of these sides, comma-separated (instead of recent matches)"
         default: ""
@@ -59,7 +59,7 @@ jobs:
         shell: bash
         env:
           LIMIT: ${{ inputs.limit || '12' }}
-          DAYS: ${{ inputs.days || '3' }}
+          DAYS: ${{ inputs.days || '45' }}
           TESTS: ${{ inputs.tests || '' }}
           SIDES: ${{ inputs.sides || '' }}
         run: |
