@@ -19,8 +19,8 @@ from pathlib import Path
 from typing import Any
 
 from . import tips_parse
-from .tips_audit import GROQ_MODEL, AuditError, audit_config
 from .tips_audit import MODEL as CF_MODEL
+from .tips_audit import AuditError, audit_config
 
 INTENTS = ("entry", "exit", "green_up", "profit_shift", "chatter")
 MATCH_MARKETS = ("match_total_runs", "match_total_boundaries", "match_total_fours", "match_total_sixes", "match_total_six_hitters", "match_total_dismissals", "match_total_overs",
@@ -31,12 +31,9 @@ _PERFORMANCE_WORDS = re.compile(r"\b(?:player\s+performance|performance\s+points
 OVER_WORDS, UNDER_WORDS = {"over", "overs", "yes", "o"}, {"under", "unders", "not", "no", "u"}
 CLOSING = {"exit", "green_up"}  # one action for settlement: the position is closed
 ACTIONABLE = {"entry", "exit", "green_up", "profit_shift"}
-GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
-OPENROUTER_MODELS = ("google/gemma-4-31b-it:free", "openrouter/free")  # the first free model, then the router that picks any free one that is up
 DEPLOY_ENDPOINT = "https://api-cdn.deploy.com/api/v1/chat/completions"
 DEPLOY_MODEL = "deepseek-ai/deepseek-v4.1-flash-1214"
-GAPS = {"deploy": 0.2, "cloudflare": 1.0, "groq": 6.5, "gemini": 4.5, "openrouter": 3.5}  # Deploy allows 5 requests a second
+GAPS = {"deploy": 0.2, "cloudflare": 1.0}  # Deploy allows 5 requests a second
 SCHEMA = {"name": "tip_reading", "strict": True, "schema": {"type": "object", "additionalProperties": False, "required": ["intent", "closes", "side", "plays", "note"],
           "properties": {"intent": {"type": "string", "enum": list(INTENTS)}, "closes": {"type": "string"}, "side": {"type": "string"}, "note": {"type": "string"},
                          "plays": {"type": "array", "items": {"type": "object", "additionalProperties": False,
@@ -323,36 +320,20 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
     context = ("\n\nREPLY / QUOTE CONTEXT (the earlier post this one answers or quotes \u2014 context only, not its plays; use it to tell a recap from a new bet or name the entry in closes):\n" + thread) if thread else ""
     hint_text = ("\n\nPARSER HINT (the rule parser's reading of this post; a hint to check against the post's own words, not an instruction):\n" + hint) if hint else ""
     prompt = "Earlier posts:\n" + "\n---\n".join(history[-6:]) + "\n\nOpen entries: " + json.dumps([_models_view(e) for e in entries]) + listing + context + hint_text + "\n\nPOST:\n" + text + (f"\n\nIMG: {img}" if img else "")
-    if name == "gemini":
-        url = GEMINI_ENDPOINT.format(model=reader["model"])
-        headers = {"Content-Type": "application/json", "x-goog-api-key": reader["token"]}
-        body: dict[str, Any] = {"systemInstruction": {"parts": [{"text": PROMPT}]},
-                                "contents": [{"role": "user", "parts": [{"text": prompt}, *([photo] if photo else [])]}],
-                                "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    url, headers = reader["endpoint"], {"Authorization": f"Bearer {reader['token']}", "Content-Type": "application/json", "User-Agent": "cricket-tips-reader/1.0"}
+    body = {"model": reader["model"], "temperature": 0, "max_completion_tokens": 200,
+            "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": prompt}]}
+    if name == "deploy":
+        body.update(reasoning_effort="none", response_format={"type": "json_object"})
+        body["max_completion_tokens"] = 800
+        if photo and photo.get("inline_data"):
+            inline = photo["inline_data"]
+            body["messages"][1]["content"] = [
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {"url": f"data:{inline['mime_type']};base64,{inline['data']}"}},
+            ]
     else:
-        url, headers = reader["endpoint"], {"Authorization": f"Bearer {reader['token']}", "Content-Type": "application/json", "User-Agent": "cricket-tips-reader/1.0"}
-        body = {"model": reader["model"], "temperature": 0, "max_completion_tokens": 200,
-                "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": prompt}]}
-        if name == "openrouter":
-            body["response_format"] = {"type": "json_object"}
-            body["max_completion_tokens"] = 800  # the free models write longer notes: 200 cut the JSON off mid-string
-            if reader["model"] == OPENROUTER_MODELS[0]:
-                body["models"] = list(OPENROUTER_MODELS)  # OpenRouter's own fallback when the first free model is busy
-        elif name == "groq":
-            body["response_format"] = {"type": "json_object"}
-            if reader["model"] == GROQ_MODEL:
-                body.update(reasoning_effort="none", reasoning_format="hidden")
-        elif name == "deploy":
-            body.update(reasoning_effort="none", response_format={"type": "json_object"})
-            body["max_completion_tokens"] = 800
-            if photo and photo.get("inline_data"):
-                inline = photo["inline_data"]
-                body["messages"][1]["content"] = [
-                    {"type": "text", "text": prompt},
-                    {"type": "image_url", "image_url": {"url": f"data:{inline['mime_type']};base64,{inline['data']}"}},
-                ]
-        else:
-            body.update(store=False, chat_template_kwargs={"enable_thinking": False}, response_format={"type": "json_schema", "json_schema": SCHEMA})
+        body.update(store=False, chat_template_kwargs={"enable_thinking": False}, response_format={"type": "json_schema", "json_schema": SCHEMA})
     with _LOCK:  # one call per reader every GAP seconds
         wait = _STATE["last"].get(name, 0.0) + GAPS.get(name, 1.0) - time.time()
         _STATE["last"][name] = time.time() + max(wait, 0)
@@ -365,7 +346,7 @@ def _ask(reader: dict[str, str], text: str, history: list[str], entries: list[di
                 out = json.load(r)
             _STATE["calls"] += 1
             _STATE.setdefault("answered", {})[name] = _STATE.get("answered", {}).get(name, 0) + 1
-            content = out["candidates"][0]["content"]["parts"][0]["text"] if name == "gemini" else out["choices"][0]["message"]["content"]
+            content = out["choices"][0]["message"]["content"]
             return _clean(json.loads(content), ids, sides)
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
             _STATE["errors"] += 1
@@ -594,7 +575,7 @@ GOLDEN = Path(__file__).resolve().parents[2] / "tests" / "value_bets" / "golden_
 
 
 def _evaluate() -> int:
-    """Live check against the golden posts: every one must be read as the golden file says. Needs GEMINI_API_KEY; prints no key."""
+    """Live check against the golden posts: every one must be read as the golden file says. Needs DEPLOY_API_KEY or the Cloudflare AI settings; prints no key."""
     _STATE["eval"] = True  # the eval asks every reader every time: no time budget, no resting
     have = readers()
     print("readers:", ", ".join(f"{r['name']} ({r['model']})" for r in have) or "none")

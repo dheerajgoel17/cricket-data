@@ -165,8 +165,9 @@ export async function loadMatchNews(query = {}, { readSnapshot } = {}) {
   const a = String(query.a || "").trim();
   const b = String(query.b || "").trim();
   const series = String(query.series || "").trim();
+  const terms = String(query.terms || "").replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80); // extra search words (the article writer asks for pitch, XI, prediction)
   if (!a && !b) return empty({ error: "a and b required" });
-  const key = `${a}|${b}|${series}`.toLowerCase();
+  const key = `${a}|${b}|${series}|${terms}`.toLowerCase();
   const hit = cache.get(key);
   if (hit && Date.now() - hit.t < hit.ttl) return hit.body;
 
@@ -185,6 +186,7 @@ export async function loadMatchNews(query = {}, { readSnapshot } = {}) {
   }
 
   const queries = newsQueries(a, b, series || "Big Bash");
+  if (terms && queries.length) queries.splice(1, 1, `${queries[0]} (${terms.split(" ").join(" OR ")})`);
   // RSS search first (fast, free); static RSS; DOC artlist last (slow + rate-limited)
   const rssSearchLists = await pullRssSearch(queries, newsLocale(a, b, series));
   const rss = retained ? snapshot.items : await pullRss();
