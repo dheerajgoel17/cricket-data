@@ -1,7 +1,7 @@
 ---
 slug: "sydney-sixers-vs-melbourne-renegades-t20-preview-2026-12-22"
-title: "Sydney Sixers v Melbourne Renegades, BBL 2026-27 Match 9: preview"
-excerpt: "The Sixers host the Renegades at the SCG on Tuesday, with the home side's recent form and head-to-head record making them the pick of the previews."
+title: "Sydney Sixers v Melbourne Renegades: BBL|16 Match 9 preview"
+excerpt: "The Sixers, second on the ladder, host a winless Renegades side at the SCG, with previews expecting the home team to extend a long head-to-head run."
 category: "Match preview"
 date: "2026-12-22"
 author: "The Fancy Desk"
@@ -9,45 +9,65 @@ cover: "/blog/covers/match-preview.svg"
 coverAlt: "Sydney Sixers v Melbourne Renegades T20 match preview"
 featured: false
 tags: ["match preview","Sydney Sixers","Melbourne Renegades","Big Bash League 2026-27"]
-keyPoints: ["Sixers have won the last five meetings and lead the head-to-head 12 to 5","Renegades have lost their last five BBL matches and sit seventh with no points","Chris Jordan is expected to join the Sixers squad; Brendan Doggett is away on Test cover","One preview expects the toss winner to bowl first at the SCG"]
+keyPoints: ["Sixers have won the last 8 meetings in this format, per the figures","Renegades have lost their last 5 matches and sit without a point","Previews expect the toss winner to bowl first at the SCG"]
 previewFixture: "2026-12-22-sydney-sixers-v-melbourne-renegades"
-previewInputs: "ruwtn3"
-previewUpdated: "2026-12-22T06:20Z"
+previewInputs: "1tt1lar"
+previewUpdated: "2026-12-22T07:20Z"
 ---
 
 ## Match overview
 
-The Sixers, led by Jack Edwards, have won one of their first two matches, while the Renegades, captained by Will Sutherland, lost their opening game in Chennai to the Perth Scorchers.
+Match 9 of the 2026-27 Big Bash League brings the Sydney Sixers and Melbourne Renegades to the Sydney Cricket Ground on Tuesday, 22 December, with first ball at 7:15pm AEDT.
 
-The Sixers opened with a 56-run win over the Brisbane Heat before falling five runs short against the Sydney Thunder under the DLS method.
+The Sixers sit second on the standings after one win and one defeat, while the Renegades are seventh and still searching for a first win of the campaign.
 
-*From: Betseeker, BDCricTime, cricket.com.au.*
+*From: BDCricTime, cricket.com.au.*
+
+## Venue, pitch and conditions
+
+One preview describes the SCG as a balanced surface where batters can score once set, with the pitch slowing and offering grip later; it suggests pacers may find early movement under lights and cutters and spin could work through the middle.
+
+The same preview forecasts sunny, warm conditions of around 31°C, dipping to 21°C, and expects a full contest.
+
+*From: BDCricTime.*
 
 ## Form and head-to-head
 
-The Sixers have won two of their last five matches, with their most recent outing a five-run DLS defeat to the Sydney Thunder after a 56-run win over the Brisbane Heat. The Renegades have lost their last five matches, including a four-wicket defeat to the Perth Scorchers in their BBL 16 opener.
+The Sixers have won 2 and lost 3 of their last 5 matches, including a 56-run win over the Brisbane Heat and a five-run DLS defeat to the Sydney Thunder.
 
-The Sixers have won all eight of the last eight meetings between the sides in this format, and the overall head-to-head stands at 12 wins to 5 in their favour.
+The Renegades have lost all 5 of their last 5, most recently going down by four wickets to the Perth Scorchers in Chennai.
 
-*From: Betseeker, BDCricTime, cricket.com.au.*
+The figures show the Sixers have won all 8 of the last 8 meetings between the sides in this format.
+
+*From: Betseeker, BDCricTime.*
 
 ## Expected XIs
 
-Mustafizur Rahman is not in the squad and is set to miss this game, according to one report.
+Cricket.com.au reports Chris Jordan as the only addition to the Sixers squad, expected to play his first BBL|16 game after MI Emirates were eliminated from the ILT20.
 
-*From: BDCricTime, cricket.com.au, Honeyball.*
+One preview lists an expected Sixers XI including Philippe, Seifert, Edwards and Dwarshuis, and a likely Renegades XI built around Fraser-McGurk, Lynn, Bairstow, Bracewell and Sutherland.
+
+*From: BDCricTime, cricket.com.au.*
+
+## Toss view
+
+One preview reads the slight edge to chasing sides at the SCG as a reason for the toss winner to bowl first.
+
+*From: BDCricTime.*
 
 ## What the previews predict
 
-Another preview says everything points to the home side and expects the Sixers to make it six wins in a row against the Renegades.
+Another outlet's preview also expects the home side to prevail, pointing to the Sixers' recent form and the Renegades' losing run.
 
 *From: Betseeker, BDCricTime.*
 
 ## Key players
 
-One preview highlights Josh Philippe, who tops the BBL 16 run list after scores of 94 not out and 42, and notes Ben Dwarshuis and Jack Edwards as wicket-takers. It also singles out Ollie Davies as an overlooked name in the Sixers order.
+Cricket.com.au highlights Josh Philippe, who tops the Golden Cap standings after scores of 94\* and 42, and Jake Fraser-McGurk, who fell for eight in Chennai but remains one of the Renegades' most important players.
 
-Another preview names Jake Fraser-McGurk as one of the Renegades' most important players despite his eight in Chennai, and notes Michael Bracewell and Will Sutherland as their leading run-scorers so far, with Tom Rogers and Brendan Doggett taking two wickets apiece in the opener.
+One preview singles out Philippe as the tournament's leading run-scorer, with Jack Edwards, Ben Dwarshuis and Hayden Kerr each on four wickets, and notes Ollie Davies as an underrated option in the Sixers order.
+
+The same preview names Michael Bracewell and Will Sutherland as the Renegades' leading run-scorers, with Tom Rogers and Brendan Doggett taking two wickets apiece in the opener.
 
 *From: Betseeker, BDCricTime, cricket.com.au.*
 
@@ -58,4 +78,3 @@ This preview is our own summary of what these outlets published; team form, head
 - [BBL Tips - Sydney Sixers v Melbourne Renegades - Match 9](https://www.betseeker.com.au/cricket-tips/bbl-tips/bbl-tips-sydney-sixers-v-melbourne-renegades-match-9/) (Betseeker)
 - [Sydney Sixers vs Melbourne Renegades BBL 2026-27 Match 9, Dream 11 Prediction Fantasy Cricket](https://bdcrictime.com/sydney-sixers-vs-melbourne-renegades-bbl-2026-27-match-9-dream-11-prediction-fantasy-cricket) (BDCricTime)
 - [Sydney Sixers v Melbourne Renegades: match preview](https://www.cricket.com.au/news/4626749/sydney-sixers-melbourne-renegades-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
-- [Early Mail: Sixers &amp; Renegades squads, Mustafizur to miss, Jordan in](https://honeyball.com.au/2026/12/21/early-mail-sixers-renegades-squads-mustafizur-to-miss-jordan-in/) (Honeyball)

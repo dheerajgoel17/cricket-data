@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-22"
-title: "India vs Sri Lanka, 1st T20I: Rajkot hosts the T20 leg after an ODI run-fest"
-excerpt: "India, fresh from a 2-1 ODI series win, meet Sri Lanka in the first of three T20Is at the Niranjan Shah Cricket Stadium in Rajkot."
+title: "India vs Sri Lanka, 1st T20I: Rajkot opens the three-match series"
+excerpt: "India, the reigning T20 world champions, begin a three-match T20 series against Sri Lanka in Rajkot with a squad reshaped after the ODI leg."
 category: "Match preview"
 date: "2026-12-22"
 author: "The Fancy Desk"
@@ -9,57 +9,41 @@ cover: "/blog/covers/match-preview.svg"
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","Sri Lanka tour of India 2026"]
-keyPoints: ["India won the ODI series 2-1 after losing the opener","India's last five T20Is: three wins, two defeats","Sri Lanka's last five: two wins, three defeats","Rajkot has hosted 5 matches, with an average first-innings score of 157"]
+keyPoints: ["First T20I at Niranjan Shah Cricket Stadium, Rajkot, on 22 December 2026","India won 3 of their last 5 T20s; Sri Lanka won 2 of their last 5","India lead the last 8 meetings in this format 5-1, with 2 undecided","Shreyas Iyer captains India; Kusal Mendis leads Sri Lanka"]
 previewFixture: "2026-12-22-india-v-sri-lanka"
-previewInputs: "h28vek"
-previewUpdated: "2026-12-22T06:20Z"
+previewInputs: "1mvm0g8"
+previewUpdated: "2026-12-22T07:20Z"
 ---
 
 ## Match overview
 
-India and Sri Lanka switch to the shortest format for a three-match T20I series that begins in Rajkot on Tuesday, with the first ball at 19:00 IST. The hosts arrive after overturning an ODI series defeat in the opener to win 2-1, while Sri Lanka look to regroup after letting that 50-over contest slip.
+India host Sri Lanka in the opening T20I of a three-match series at the Niranjan Shah Cricket Stadium in Rajkot, with the match starting at 19:00 IST. Al Jazeera notes that India, the reigning T20 world champions, turn to the shortest format to close out the year after a come-from-behind ODI series win.
 
-The Hindu notes that the ODI leg was dominated by batting, with both sides passing 300 in all three innings, and that several senior names from that series will not feature in the T20Is. Al Jazeera frames the T20 leg as the reigning world champions wrapping up the year against their South Asian neighbours.
-
-*From: The Hindu, Al Jazeera.*
-
-## Venue, pitch and conditions
-
-CricTracker's preview describes the Niranjan Shah Stadium as a ground known for high-scoring games, with some early swing in winter conditions before the flat surface allows runs to flow. It adds that dew is expected as the evening progresses, which the preview says favours the side chasing, and that no significant rain is forecast.
-
-Figures for the ground show 5 matches played there, an average first-innings total of 157, and a 50 per cent win rate for teams batting first across 4 decided games.
-
-*From: CricTracker.*
+The Hindu frames the T20 leg as a shift to younger faces, with several senior ODI names absent. Al Jazeera reports that Shreyas Iyer captains India, with Abhishek Sharma and Vaibhav Sooryavanshi in the squad, while Kusal Mendis leads Sri Lanka.
 
 ## Form and head-to-head
 
-India's last five T20Is, all against New Zealand, brought three wins and two defeats, including a 3-2 series victory under Shreyas Iyer as CricTracker recalls. Sri Lanka's recent five-match run returned two wins and three losses, with a win over India in October followed by defeats to Bangladesh and Pakistan before a closing win over Pakistan.
+India's last five T20s brought 3 wins and 2 losses, all against New Zealand in October and November 2026. Sri Lanka's last five produced 2 wins and 3 losses, including a defeat to India on 1 October and a win over Pakistan on 13 October.
 
-In the last 8 meetings between the sides in this format, India have won 5 and Sri Lanka 1, with 2 left undecided.
-
-*From: CricTracker.*
+In the last 8 meetings in this format, India have won 5, Sri Lanka 1, and 2 were undecided.
 
 ## Expected XIs
 
-CricTracker's expected India XI has Sooryavanshi and Abhishek Sharma opening, with Ishan Kishan keeping wicket and Siraj, Prince Yadav, Varun Chakravarthy and Arshdeep Singh in the attack. Its expected Sri Lanka XI pairs Nissanka with Sineth Jayawardena at the top, Kusal Mendis keeping and captaining, and Theekshana and Nuwan Thushara in the spin and pace mix.
+It reports that Sanju Samson has been left out, with Prabhsimran Singh coming in, and that Shahbaz Ahmed and Mohammed Siraj have earned spots.
 
-The Hindu reports that Rohit Sharma, Virat Kohli, Shubman Gill and Jasprit Bumrah will not play in the T20Is, with Bumrah rested and managed ahead of a busy schedule.
+The Indian Express headline suggests Sooryavanshi's home debut is on the cards, though no confirmed XI is reported.
 
-*From: Al Jazeera, CricTracker, The Hindu.*
+The Hindu notes that Rohit Sharma, Virat Kohli, Shubman Gill and Jasprit Bumrah will not feature in the T20Is, with Bumrah rested and managed ahead of a busy schedule.
 
-## Toss view
-
-CricTracker's preview suggests that with dew expected later in the evening, the team winning the toss may prefer to chase, since batting second is seen as the better option at the venue.
-
-*From: CricTracker.*
+*From: The Hindu, Al Jazeera, The Indian Express.*
 
 ## Key players
 
-It also points to Kusal Mendis, who struck two centuries in the ODI series, and Dasun Shanaka, who had the best economy among the Sri Lankan bowlers.
+It also points to Mohammed Siraj, whose last T20I came during the World Cup in February.
 
-CricTracker expects Sooryavanshi to open alongside Abhishek Sharma and set the tempo, and singles out Maheesh Theekshana's four overs as crucial given his experience on Indian pitches. The Hindu notes that the ODI series was shaped by Rohit Sharma and Virat Kohli's centuries, Kusal Mendis's hundreds and Jasprit Bumrah's bowling, none of whom will feature here.
+The ICC reports that India's spin bowling coach Sairaj Bahutule called Siraj and Bumrah the most experienced bowlers in the unit and said Siraj remains in contention for the 2027 World Cup.
 
-*From: Al Jazeera, CricTracker, The Hindu.*
+*From: Al Jazeera, ICC.*
 
 ## Sources and credits
 
@@ -67,4 +51,5 @@ This preview is our own summary of what these outlets published; team form, head
 
 - [India and Sri Lanka brace for a tempestuous ride](https://www.thehindu.com/sport/cricket/india-and-sri-lanka-brace-for-a-tempestuous-ride/article71842707.ece) (The Hindu)
 - [India vs Sri Lanka T20 cricket series: Schedule, time, teams, livestreaming](https://www.aljazeera.com/sports/2026/12/21/india-sri-lanka-cricket-t20-series-schedule-time-teams-livestreaming) (Al Jazeera)
-- [India vs Sri Lanka Match Prediction, 1st T20I – Who will win today’s match between IND vs SL?](https://www.crictracker.com/cricket-match-predictions/india-vs-sri-lanka-match-prediction-1st-t20i-who-will-win-todays-match-between-ind-vs-sl-2859/) (CricTracker)
+- [Siraj firmly in contention for CWC27, says India coach](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/siraj-firmly-in-contention-for-cwc27-says-india-coach) (ICC)
+- [India vs Sri Lanka 1st T20I Playing 11 Today Match: Sooryavanshi’s home debut on the cards](https://indianexpress.com/article/sports/cricket/india-vs-sri-lanka-1st-t20i-playing-11-today-match-vaibhav-sooryavanshi-shreyas-iyer-11015845/) (The Indian Express)
