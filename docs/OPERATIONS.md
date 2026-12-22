@@ -41,6 +41,7 @@ The existing production Site job refreshes the configured static cricket RSS URL
 | `BOARD_IN_BASE`/`BOARD_IN_FEED`, `BOARD_EN_*`, `BOARD_ZA_*`, `BOARD_AU_*` | GitHub **secrets** (optional) | National-board JSON host + relative path when one becomes robots-allowed / key-proxied. Defaults: IN `/feed/v1/matches/live`, EN `/api/v2/matches.json`; ZA/AU empty until a public feed exists. Hosts never in the tree. | Same board-scores step; series hints prefer ZA for CSA/SA20, IN for IPL, etc. |
 | `LIVE_SOURCE_BASE`, `VITE_IMG_CDN` | Vercel env (Production, Preview) | `vercel env add` | `site/api/live.js` (runtime), `site/src/lib/photos.js` (build time) |
 | (repository variables `NEWS_RSS_SEARCH_URL`, `NEWS_RSS_URL`: `site.yml` writes them into the Worker secrets at deploy) `NEWS_SEARCH_URL`, `NEWS_RSS_URL`, `NEWS_RSS_SEARCH_URL`, `SEARCH_API_KEY`, `SEARCH_CX`, `SEARCH_API_URL` | Cloudflare Worker secrets / vars (and Vercel if that path is used) | hosts and keys never in the tree; see "Match Preview news" below | `site/api/match-news.js` |
+| `PREVIEW_DEPLOY_MODEL` (optional variable) | GitHub variable | overrides the model the blog's match previews use; the key is the existing `DEPLOY_API_KEY` secret (same as the tip reader) | `match-preview.yml` ("Match preview articles" below) |
 | `IDENTITY_URL` | Vercel env (optional) | `vercel env add` | `site/api/live.js`: where to fetch the identity table when the file shipped with the function is missing (default: the production domain's `/data/identity.json`) |
 | `CV_SOURCES` | GitHub variable | repo Settings -> Variables | value-bets adapter list |
 | `ODDS_API_KEY`, `BETFAIR_*`, `CRICKETDATA_API_KEY`, `RAPIDAPI_CRICKET_KEY` | GitHub secrets (all optional) | | value-bets / scraper extras |
@@ -285,6 +286,17 @@ Each alert's `alert_id` is the schedule's fixture id plus market, team, innings 
 4. Check before it posts anything: `curl -H "x-state-key: <STATE_WRITE_TOKEN>" "https://match-state.<account>.workers.dev/"` runs one sync and **previews** the alerts: `alerts.messages` is the text that would be sent, nothing is sent or marked, and it works before the bot exists. `?alerts=post` posts now, `?alerts=off` skips them.
 Without `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` the scheduled run posts nothing and reads no alert file. To stop posting: delete those two secrets (`wrangler secret delete`). Telegram allows about 20 messages a minute to one chat; the cap above stays well under it.
 
+## Match preview articles
+`.github/workflows/match-preview.yml` (hourly at :20; started by the scheduler Worker, so a change to its cron means the same change in `scheduler/slots.js`, then `cd scheduler && npx wrangler deploy`) runs `site/scripts/match-preview.mjs`. Which matches count as major, the checks on the draft and the update rule are in docs/SITE.md "Match preview articles".
+
+**Needs (all optional; with any missing it does nothing):** repository variable `SITE_URL` (the built data and fixtures are read from the site's `/data`, with the `DATA_WRAP_KEY` secret as fallback key), the news variables of "Match Preview news" (`NEWS_RSS_SEARCH_URL`, `NEWS_RSS_URL`, `NEWS_SEARCH_URL`), and the `DEPLOY_API_KEY` secret.
+
+**What a run does.** Reads fixtures and the stats store, picks the major matches about to start, gathers and filters the press, and for each match whose press hash changed asks the model for one JSON draft, checks it and writes `site/content/blog/<slug>.md`. It commits `site/content/blog` to main (`[skip ci]`) and starts `site.yml` so the story deploys without waiting for :50. Log lines, one JSON per match: `written`, `unchanged`, `skipped` (fewer than two relevant sources), `rejected` (the draft failed the checks twice), `failed`. A failed or rejected match leaves its previous story published and is retried next hour; only `failed` turns the run red.
+
+**Run it by hand.** Actions -> Match previews -> Run workflow (`only` = a fixture id such as `2026-12-22-india-v-sri-lanka`, `dry_run` writes nothing). Locally: `cd site && SITE_URL=... node scripts/match-preview.mjs --dry-run --only <id>` with the news variables and a model key exported (the git-ignored `site/.env.local` holds the hosts).
+
+**Turn it off.** Disable the workflow (or unset the model keys). Stories already written stay; delete a file in `site/content/blog` to withdraw one. Nothing here reads or writes settlement, the archive or the props tables.
+
 ## Match Preview news (free search)
 
 Fixture **Preview** needs web/news search for tournament squads and availability; Source A supplies the **match sheet** (named squad / playing XI, form `tf`, H2H `hth`, broadcast) when getIV4 lists them. `GET /api/match-news?a=&b=&series=` (`site/api/match-news.js`, engine `match-news.js`) returns linked headlines with soft tags and optional `image` (RSS media/enclosure, CSE og:image, DOC socialimage). Settlement / Not in XI never read this route. Locally set `LIVE_LOCAL=1` with `LIVE_SOURCE_BASE` so `/api/live` parses Source A here while `SITE_URL` still proxies `/data`.
@@ -387,6 +399,7 @@ In a three-way market, a single price on another selection cannot close an entry
 | `balls-update.yml` | minute 47 of every second hour (00, 02, ... 22) |
 | `tips-poll.yml` | every five minutes |
 | `balls-live.yml` | every five minutes |
+| `match-preview.yml` | minute 20 of every hour |
 | `inplay.yml` | every minute (a run takes about a minute, so the next one starts when it finishes) |
 
 **Live ball log.** `balls-live.yml` reads the newest commentary pages for priced matches in play and appends changed

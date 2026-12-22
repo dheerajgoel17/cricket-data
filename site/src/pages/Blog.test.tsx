@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -27,12 +27,11 @@ const og = () => document.head.querySelector('meta[property="og:image"]')?.getAt
 describe("Fancy.cash Blog pages", () => {
   beforeEach(() => { Object.defineProperty(window, "scrollTo", { value: () => {}, writable: true }); Element.prototype.scrollTo = () => {}; });
 
-  it("shows the report index without seed stories or a view-all link", () => {
+  it("shows the report index without seed stories or a view-all link (written match previews may list under Latest stories)", () => {
     at("/blog");
     expect(screen.getByRole("heading", { level: 1, name: "Cricket stories & analysis" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Weekly tipster report" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Monthly tipster report" })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: /Latest stories/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Sections" })).not.toBeInTheDocument();
     expect(screen.getByRole("banner")).toHaveTextContent("Open fancy.cash");
     expect(screen.getByRole("contentinfo")).toHaveTextContent("never betting advice");
@@ -60,7 +59,7 @@ describe("Fancy.cash Blog pages", () => {
   it("opens a report with its cover as the share image", () => {
     at("/blog/tipster-report-month");
     expect(screen.getByRole("heading", { level: 1, name: /Monthly tipster report/ })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "More from the Blog" })).toHaveTextContent("Weekly tipster report");
+    expect(within(screen.getByRole("region", { name: "More from the Blog" })).getAllByRole("link").length).toBeGreaterThan(0);
     expect(screen.getByText("Published by The Fancy Desk", { exact: false })).toBeInTheDocument();
     expect(og()).toMatch(/\/blog\/covers\/tipster-month\.webp$/);
     at("/blog/tipster-report-week-2026-11-02");
