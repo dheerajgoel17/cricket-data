@@ -430,7 +430,7 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
 }
 
 /**
- * Matches our own schedule file marks `Live` (or, for a Test / first-class game it carries after the source's lists dropped it, `Started`) that nothing else here lists: the
+ * Matches our own schedule file marks `Live` (or `Started`, after the source's lists dropped it) that nothing else here lists: the
  * source's home list and schedule page leave first-class games out, so a day of them had no row at all.
  * The schedule word alone is not evidence (it can be an hour old), so the feed keeps one only when its own match page says play is on.
  */
@@ -439,8 +439,8 @@ export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
   const out = [];
   for (const f of schedule || []) {
     const t = Date.parse(f.start_utc || "");
-    // a Test / first-class game our schedule carries as Started (no longer on the source's lists, no result) is asked too: its page alone says at stumps, in play or over
-    const asked = f.status === "Live" || (f.status === "Started" && (f.format === "Test" || f.format === "FC"));
+    // a match our schedule carries as Started (no longer on the source's lists, no result) is asked too: its page alone says at stumps, in play or over
+    const asked = f.status === "Live" || f.status === "Started";
     if (!asked || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || isPastMaxLength(f, now)) continue; // our Live word is not moved on for every match: past its longest length a match is over
     const there = ids.has(String(f.match_id)) || ids.has(sourceMatchKey(f.match_id)) || (rows || []).some((m) => {
       const n = (m.teams || []).map((x) => teamKey(x.name));

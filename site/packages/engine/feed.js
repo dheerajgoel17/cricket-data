@@ -73,17 +73,18 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       for (const name of unread) console.error(`::error::live feed: the source's ${name} page lists matches but none could be read (its format may have changed)`);
       const books = bookFixtures(booksDoc), listed = pricedLive(available, books);
       const sourceLive = available.filter((m) => m.status === "live");
-      const livePriced = new Set();
-      for (const offer of inplay?.matches || []) {
-        if (!(offer.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs" || shownLive(l))) continue;
+      const offers = (inplay?.matches || []).filter((o) => (o.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs" || shownLive(l)));
+      // the one row of `rows` an in-play offer is for: both sides and a start close by; null when none or more than one
+      const offered = (offer, rows) => {
         const a = teamKey(offer.home), b = teamKey(offer.away), at = Date.parse(offer.kickoff);
-        if (!a || !b || a === b || !Number.isFinite(at)) continue;
-        const candidates = sourceLive.filter((m) => {
+        if (!a || !b || a === b || !Number.isFinite(at)) return null;
+        const candidates = rows.filter((m) => {
           const names = m.teams.map((t) => teamKey(t.name));
           return names.includes(a) && names.includes(b) && Math.abs(Date.parse(m.start) - at) <= LIVE_BOOK_START_MS;
         });
-        if (candidates.length === 1) livePriced.add(candidates[0]);
-      }
+        return candidates.length === 1 ? candidates[0] : null;
+      };
+      const livePriced = new Set(offers.map((o) => offered(o, sourceLive)).filter(Boolean));
       for (const m of livePriced) if (!listed.includes(m)) listed.push(m);
       const mine = parseFixtureCsv(ours);
       const gaps = unlistedRows(listed, books, mine, base(), now());
@@ -95,7 +96,13 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       const scheduled = scheduledLive([...listed, ...gaps, ...others, ...available], mine, base(), now());
       for (const m of [...gaps, ...scheduled]) m.url = relinkByName(m.url, homeHtml, schedule); // the source may link the match by a newer id than our schedule has
       for (const m of scheduled) if (cache.get(m.url)?.pages.live?.status === "final") m.status = "final"; // our Live row is behind: its page is not asked again every round
-      const unpriced = new Set([...others, ...scheduled]);
+      // a match the source's lists dropped mid-game is shown from its page (a gap or schedule row): its in-play lines count as much as a listed one's
+      for (const offer of offers) {
+        if (offered(offer, sourceLive)) continue;
+        const m = offered(offer, [...gaps, ...scheduled].filter((x) => x.status === "live"));
+        if (m) livePriced.add(m);
+      }
+      const unpriced = new Set([...others, ...scheduled].filter((m) => !livePriced.has(m)));
       const rows = [...listed, ...gaps, ...unpriced];
       const pages = new Map(), fresh = new Set(), fast = new Set(), polls = new Set();
       const timed = (p) => { let id; return Promise.race([p, new Promise((_, rej) => { id = setTimeout(() => rej(new Error("timeout")), pageMs); })]).finally(() => clearTimeout(id)); };

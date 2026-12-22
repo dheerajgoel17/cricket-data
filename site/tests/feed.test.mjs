@@ -59,6 +59,27 @@ test("qualifying in-play quotes can open a source-live scorecard without pre-mat
   }
 });
 
+test("a match the source's lists dropped mid-game keeps its in-play flag once its page proves it live", async () => {
+  // 22 Dec 2026: the schedule file read Completed (no result) mid-chase, the lists no longer had the match, and every in-play line left the site
+  const offer = { home: "West Indies", away: "Bangladesh", kickoff: START, lines: [{ kind: "player_runs", player: "Kavem Hodge", line: 24.5 }] };
+  for (const status of ["Completed", "Started"]) {
+    const csv = `start_utc,match_id,format,team_a,team_b,status,url,result\n${START},LIVE1,Test,West Indies,Bangladesh,${status},/match/live,\n`;
+    const body = await createFeed({
+      base: () => "https://src.test",
+      booksUrl: "books",
+      scheduleUrl: "schedule.csv",
+      getJson: async () => ({ lines: [{ match: "West Indies vs Bangladesh", start_utc: START, fmt: "Test" }] }),
+      getText: async () => csv,
+      loadIdentity: async () => NO_IDENTITY,
+      loadInplay: async () => ({ matches: [offer] }),
+      getHtml: async (url) => (url.includes("/match/live") ? livePage : ""),
+      cardBudgetMs: Infinity,
+      now: () => Date.parse(START) + 3600e3,
+    }).snapshot();
+    assert.deepEqual(body.matches.map((m) => [m.id, m.status, !!m.inplayPriced]), [["LIVE1", "live", true]], status);
+  }
+});
+
 test("snapshot returns live cards without waiting on a slow finished card", async () => {
   assert.equal(CARD_BUDGET_MS, 700);
   const calls = [];
