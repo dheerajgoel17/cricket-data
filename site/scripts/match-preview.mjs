@@ -89,22 +89,24 @@ export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetc
 
 // ---- the model --------------------------------------------------------------------------------------------------------------------------------------
 
-/** The OpenAI-style chat endpoints that have a key set, in the order tried. Hosts and models come from the environment, never from the tree (the gateway) or are the free Groq default. */
+// The repo's one model: DeepSeek through Deploy, the same endpoint, key and model as the tip reader (src/value_bets/tips_read.py).
+const DEPLOY_ENDPOINT = "https://api-cdn.deploy.com/api/v1/chat/completions";
+const DEPLOY_MODEL = "deepseek-ai/deepseek-v4.1-flash-1214";
+
+/** The chat endpoints that have a key set: just Deploy (`DEPLOY_API_KEY`; the model can be changed with `PREVIEW_DEPLOY_MODEL`). */
 export function providers(env = process.env) {
-  const out = [];
-  if (env.AI_GATEWAY_API_KEY && env.AI_GATEWAY_URL) out.push({ name: "gateway", url: env.AI_GATEWAY_URL, key: env.AI_GATEWAY_API_KEY, model: env.PREVIEW_MODEL || env.AI_GATEWAY_MODEL || "" });
-  if (env.GROQ_API_KEY) out.push({ name: "groq", url: env.GROQ_URL || "https://api.groq.com/openai/v1/chat/completions", key: env.GROQ_API_KEY, model: env.PREVIEW_GROQ_MODEL || "llama-3.3-70b-versatile" });
-  return out;
+  const key = String(env.DEPLOY_API_KEY || "").trim();
+  return key ? [{ name: "deploy", url: DEPLOY_ENDPOINT, key, model: env.PREVIEW_DEPLOY_MODEL || DEPLOY_MODEL }] : [];
 }
 
-/** One reply from the first provider that answers. `fetchImpl` is injectable for tests. Throws when none does. */
+/** One JSON reply from the model (OpenAI-style chat completions, no reasoning). `fetchImpl` is injectable for tests. Throws when it does not answer. */
 export async function chat(messages, { env = process.env, fetchImpl = fetch } = {}) {
   const errors = [];
   for (const p of providers(env)) {
     try {
       const r = await fetchImpl(p.url, {
         method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${p.key}` }, signal: AbortSignal.timeout(120_000),
-        body: JSON.stringify({ ...(p.model ? { model: p.model } : {}), messages, temperature: 0.3, response_format: { type: "json_object" } }),
+        body: JSON.stringify({ model: p.model, messages, temperature: 0.3, reasoning_effort: "none", response_format: { type: "json_object" } }),
       });
       if (!r.ok) { errors.push(`${p.name}: HTTP ${r.status}`); continue; }
       const text = (await r.json())?.choices?.[0]?.message?.content;
@@ -114,7 +116,7 @@ export async function chat(messages, { env = process.env, fetchImpl = fetch } = 
       errors.push(`${p.name}: ${e?.message || e}`);
     }
   }
-  throw new Error(errors.length ? errors.join("; ") : "no model key is set (AI_GATEWAY_API_KEY + AI_GATEWAY_URL, or GROQ_API_KEY)");
+  throw new Error(errors.length ? errors.join("; ") : "no model key is set (DEPLOY_API_KEY)");
 }
 
 /** The draft for one fixture: asks, checks, and asks once more with the reasons when the first draft fails the checks. */
@@ -166,7 +168,7 @@ export async function run({ dataDir, site, out, now = Date.now(), max = 6, only 
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = (name, d = "") => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] : d; };
-  if (!providers().length) { console.log("no model key is set (AI_GATEWAY_API_KEY + AI_GATEWAY_URL, or GROQ_API_KEY): nothing to do"); process.exit(0); }
+  if (!providers().length) { console.log("no model key is set (DEPLOY_API_KEY): nothing to do"); process.exit(0); }
   const report = await run({
     dataDir: arg("data"), site: process.env.SITE_URL, out: arg("out", join(import.meta.dirname, "..", "content", "blog")),
     now: arg("now") ? Date.parse(arg("now")) : Date.now(), max: Number(arg("max", "6")), only: arg("only"), dryRun: process.argv.includes("--dry-run"),

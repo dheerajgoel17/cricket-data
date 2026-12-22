@@ -190,15 +190,19 @@ test("titles, page text and slugs", () => {
 
 const reply = (obj) => ({ ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify(obj) } }] }) });
 
-test("model providers: gateway first when its url is set, then the free one; first answer wins; a refusal falls through", async () => {
+test("model: the repo's one key (DEPLOY_API_KEY), an OpenAI-style call with no reasoning and JSON output", async () => {
   assert.deepEqual(providers({}), []);
-  const env = { AI_GATEWAY_API_KEY: "k1", AI_GATEWAY_URL: "https://gateway.test/v1/chat", GROQ_API_KEY: "k2" };
-  assert.deepEqual(providers(env).map((p) => p.name), ["gateway", "groq"]);
-  const seen = [];
-  const out = await chat([{ role: "user", content: "x" }], { env, fetchImpl: async (url) => { seen.push(url); return url.includes("gateway.test") ? { ok: false, status: 503 } : reply({ ok: 1 }); } });
-  assert.equal(seen.length, 2);
+  assert.deepEqual(providers({ GROQ_API_KEY: "g", AI_GATEWAY_API_KEY: "a" }), [], "the deleted keys are not read");
+  const env = { DEPLOY_API_KEY: " k1 ", PREVIEW_DEPLOY_MODEL: "m-x" };
+  assert.deepEqual(providers(env).map((p) => [p.name, p.key, p.model]), [["deploy", "k1", "m-x"]]);
+  let sent;
+  const out = await chat([{ role: "user", content: "x" }], { env, fetchImpl: async (url, init) => { sent = { url, init }; return reply({ ok: 1 }); } });
   assert.equal(out, '{"ok":1}');
+  const body = JSON.parse(sent.init.body);
+  assert.equal(sent.init.headers.authorization, "Bearer k1");
+  assert.deepEqual([body.model, body.reasoning_effort, body.response_format], ["m-x", "none", { type: "json_object" }]);
   await assert.rejects(chat([], { env: {} }), /no model key/);
+  await assert.rejects(chat([], { env, fetchImpl: async () => ({ ok: false, status: 503 }) }), /HTTP 503/);
 });
 
 test("a rejected first draft is retried once with the reasons, and the second is used", async () => {

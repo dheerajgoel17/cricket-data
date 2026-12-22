@@ -39,9 +39,8 @@ env:
   SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
   SEARCH_CX: ${{ vars.SEARCH_CX }}
   SEARCH_API_URL: ${{ vars.SEARCH_API_URL }}
-  AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
-  AI_GATEWAY_URL: ${{ vars.AI_GATEWAY_URL }}
-  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  DEPLOY_API_KEY: ${{ secrets.DEPLOY_API_KEY }}
+  PREVIEW_DEPLOY_MODEL: ${{ vars.PREVIEW_DEPLOY_MODEL }}
 
 jobs:
   preview:
