@@ -1,4 +1,25 @@
 {
+  "held": [
+    {
+      "caption": "IND W Total Fours\n\nOver 26.5 \u2705\ufe0f\n\n#SAWvINDW",
+      "entry": true,
+      "first_held_at": "2026-12-22T12:33:51.380475+00:00",
+      "id": "x:2135352100477661683",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-22T12:29:48Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2135352100477661683"
+      },
+      "last_try_at": "2026-12-22T12:42:41.099402+00:00",
+      "public": false,
+      "sealed": "ogSXDAtQHqfQcsD4bGv2tgXTqhTfphZeHCu0bGGSAgr0N1uTEFdo64iB8uOZpnrkD665/IGOoNLR6yZ6+/N8GM7h3jagFugu+J6ZaqVCGYHwBCNtgzKq1cNCtoAdibm6QYJCltlikqxKiOUlhgkN2mJ6",
+      "thread": "",
+      "tipster_key": "tc_edge",
+      "tries": 3,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -250,7 +271,7 @@
   "x": {
     "CricketRahul7": 2135295032370630868,
     "Cricket___07": 2134250224050995230,
-    "TradeCric": 2135305991638204589,
+    "TradeCric": 2135352100477661683,
     "iamenaam": 2135331259585011863,
     "kad75263": 2135288403294138553
   }
