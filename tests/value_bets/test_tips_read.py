@@ -471,6 +471,11 @@ def test_the_prompt_explains_the_image_text():
     assert "IMG:" in tips_read.PROMPT
 
 
+def test_the_prompt_reads_a_tick_after_an_exchange_selection_as_a_pick_marker():
+    assert "tick after an exchange selection is a pick marker" in tips_read.PROMPT
+    assert "SA W 10 Over Runs #Pick1 58 Yes" in tips_read.PROMPT
+
+
 def test_the_reader_prompt_carries_the_reply_or_quote_context(monkeypatch, tmp_path):
     import io
     seen = {}
