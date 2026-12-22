@@ -533,3 +533,14 @@ def test_a_second_innings_session_after_the_line_is_a_team_session_not_a_player_
         "fancy", "overs_15", "Australia", "over", 48.5, 2, 2.0
     )
     assert parse_tip_text("Australia over 48.5 in 15 overs")["market"] == "overs_15"
+
+
+def test_fall_of_wicket_after_chatter_and_result_leads():
+    for text, market, line in (
+        ("They Are So Bad That Couldn\u2019t Perform At There Home \U0001F3CF Australia Fall Of 5 Wickets Over 179.5 @ 1.90 \U0001F3CF #AUSvENG", "fow_5", 179.5),
+        ("Soft Dismissal For Kartik Sharma \u274c Rajasthan Fall Of 4th Wicket Over 93.5 @ 1.90 \U0001F3CF #SMAT", "fow_4", 93.5),
+    ):
+        pick = parse_tip_text(text)
+        assert (pick["market"], pick["line"], pick["intent"]) == (market, line, "tip")
+    for text in ("Loss BAN 10 Over Runs 66 Yes \u2705\ufe0f Available at x.invalid", "Done \u2705\ufe0f SA 10 Over Runs 61 Yes", "Easily Done \u2705\ufe0f HH 20 Over Runs 200 Yes"):
+        assert parse_tip_text(text)["intent"] == "result_update"

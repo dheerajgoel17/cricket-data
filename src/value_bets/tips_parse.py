@@ -450,7 +450,7 @@ _RESULT_MARK = re.compile(r"[❌✅🏆]")
 
 def is_outcome_caption(text: str) -> bool:
     """An explicit outcome starts the original caption, never a new paid selection."""
-    return bool(re.match(r"^\W*(?:void(?:ed)?(?!\s+if\b)|straight\s+loss|settled\s+(?:won|lost|void))\b", text.lstrip(), re.I))
+    return bool(re.match(r"^\W*(?:void(?:ed)?(?!\s+if\b)|straight\s+loss|loss(?!\s+remov)(?=[^\n]*\d)|(?:easily\s+)?done(?=\s*[✅❌])|settled\s+(?:won|lost|void))\b", text.lstrip(), re.I))
 
 
 _RESULT_LEAD = re.compile(
@@ -624,7 +624,8 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
 
     def on_lines(rx: re.Pattern[str]):
         """The anchored pattern on the line that carries the pick: a line of chatter above it ("Loss", "You Beauty") is not part of the side's name."""
-        return next((m for ln in lines if (m := rx.match(_FILLER.sub("", " ".join(ln.split()))))), None) or rx.match(raw)
+        return next((m for ln in lines if (m := rx.match(_FILLER.sub("", " ".join(ln.split()))))), None) or rx.match(raw) or next(
+            (m for ln in lines for seg in re.split("[\U0001F3CF\u274c\u2705]\ufe0f?", ln) if (m := rx.match(_FILLER.sub("", " ".join(seg.split()))))), None)  # "Chatter 🏏 Team Fall Of 5 Wickets Over 179.5 @ 1.90 🏏 #TAG": the pick sits between a bat, tick or cross
 
     selection = lines[1] if len(lines) > 1 and _PREMATCH.match(first) else first
     pick: dict[str, Any] | None = None
