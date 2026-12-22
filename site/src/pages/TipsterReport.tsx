@@ -73,13 +73,11 @@ export function ReportBody({ report, news = [] }: { report: Report; news?: Repor
   const hot = report.tipsters.filter((s) => ["hot", "turn"].includes(s.form.tone));
   const cold = report.tipsters.filter((s) => s.form.tone === "cold");
   const names = (list: typeof hot) => list.map((s) => `${s.name} (${s.form.label.toLowerCase()})`).join("; ");
-  const featured = [report.picks[0], report.biggestHits[0], report.biggestMisses[0]]
-    .filter((p): p is ReportPick => !!p)
-    .filter((p, i, list) => list.findIndex((item) => item.id === p.id) === i)
-    .sort((a, b) => b.at - a.at);
+  const featured = report.featured;
   const periods = report.timeline.filter((r) => !r.future && r.picks);
   const bestPeriod = [...periods].sort((a, b) => b.units - a.units)[0];
-  const busiestMarket = report.markets[0];
+  const worstPeriod = [...periods].sort((a, b) => a.units - b.units)[0];
+  const leadingMarkets = report.markets.slice(0, 2);
   const matchGroups = report.openPicks.reduce((groups, pick) => {
     if (pick.match) groups.set(pick.match, [...(groups.get(pick.match) || []), pick]);
     return groups;
@@ -91,6 +89,7 @@ export function ReportBody({ report, news = [] }: { report: Report; news?: Repor
       <h2>The {unit} in context</h2>
       <p>{empty && report.openPicks.length ? `The first calls of ${report.label} are on the board, but none has a final result yet. This article follows those published selections as the matches unfold.` : report.paragraphs[0]}</p>
       {report.paragraphs[1] ? <p>{report.paragraphs[1]}</p> : null}
+      {report.paragraphs[2] ? <p>{report.paragraphs[2]}</p> : null}
       {focusMatch ? <p>{focusMatch[1].length > 1 ? `Several calls centre on ${focusMatch[0]}: ${focusMatch[1].slice(0, 2).map((pick) => pick.title).join(" and ")}. Both remain open until a result is recorded.` : `One of the current calls is on ${focusMatch[0]}: ${focusMatch[1][0].title}. It remains open while the result is pending.`}</p> : null}
       {report.openPicks.length ? <section aria-labelledby="report-open-heading">
         <h2 id="report-open-heading">Tips still on the board</h2>
@@ -111,27 +110,30 @@ export function ReportBody({ report, news = [] }: { report: Report; news?: Repor
         <>
           <section aria-labelledby="report-calls-heading">
             <h2 id="report-calls-heading">The calls behind the record</h2>
-            <p>The headline figures combine different players, matches and markets. These settled calls show how the record took shape; a listed price is the one captured with the original tip.</p>
+            <p>The headline figures combine different matches and markets. The calls below include the latest result, the largest gain and loss, and more of the tipsters' defining picks. The listed price is the one captured with the original tip.</p>
             {featured.map((pick) => <BlogTipCallout key={pick.id}
               meta={`${RESULT[pick.status] || pick.status} · ${pick.tipster}${pick.match ? ` · ${pick.match}` : ""}`}
               title={pick.title}
-              detail={`Posted ${when(pick.at)}${pick.odds ? ` at ${pick.odds.toFixed(2)}` : ""}. The settled return was ${pick.units == null ? "unavailable" : u(pick.units)} in flat units.`}
+              detail={`${pick.tipster} posted this on ${when(pick.at)}${pick.odds ? ` at ${pick.odds.toFixed(2)}` : ""}. ${pick.grading === "position" ? "The recorded position close" : pick.grading === "result" ? "The recorded result" : "The settled pick"} returned ${pick.units == null ? "an unavailable amount" : u(pick.units)} in flat units.`}
               note={pick.note} />)}
           </section>
+          {leadingMarkets.length ? <section aria-labelledby="report-markets-heading">
+            <h2 id="report-markets-heading">Where the calls clustered</h2>
+            <p>{leadingMarkets.map((market) => `${market.label} accounted for ${market.settled} settled ${market.settled === 1 ? "call" : "calls"} and ${u(market.units)}`).join("; ")}. They were the busiest markets in this {unit}.</p>
+          </section> : null}
           <section aria-labelledby="report-form-heading">
             <h2 id="report-form-heading">The tipsters' form</h2>
             <p>{hot.length ? `Finding a rhythm: ${names(hot)}.` : report.live ? "No tipster is currently on three straight wins." : `No tipster finished the ${unit} on three straight wins.`} {cold.length ? `On a difficult run: ${names(cold)}.` : report.live ? "No tipster is currently on three straight losses." : `No tipster finished the ${unit} on three straight losses.`}</p>
-            {report.tipsters.slice(0, 3).map((s) => <p key={s.key}><strong>{s.name}.</strong> {s.story}{s.best ? ` One of the stronger calls was ${s.best.title}${s.best.match ? ` in ${s.best.match}` : ""}.` : ""}</p>)}
-            {report.tipsters.length > 3 ? <p>More tipsters and their calls are available in the <a href={productHref("/tips")}>tipster feed</a>.</p> : null}
+            {report.tipsters.map((s) => <p key={s.key}>{s.story}{s.best ? ` One of the stronger calls was ${s.best.title}${s.best.match ? ` in ${s.best.match}` : ""}.` : ""}</p>)}
           </section>
           <section aria-labelledby="report-timeline-heading">
             <h2 id="report-timeline-heading">How the {unit} moved</h2>
-            <p>{bestPeriod ? `${bestPeriod.label} produced the strongest ${month ? "stretch" : "day"} at ${u(bestPeriod.units)} from ${bestPeriod.picks} settled ${bestPeriod.picks === 1 ? "tip" : "tips"}. ` : ""}{busiestMarket ? `The busiest market was ${busiestMarket.label}, with ${busiestMarket.settled} settled ${busiestMarket.settled === 1 ? "call" : "calls"}.` : ""}</p>
+            <p>{bestPeriod ? `${bestPeriod.label} ${month ? "brought" : "closed at"} ${u(bestPeriod.units)} from ${bestPeriod.picks} settled ${bestPeriod.picks === 1 ? "tip" : "tips"}.` : ""}{worstPeriod && worstPeriod !== bestPeriod ? ` ${worstPeriod.label} was the other end of the range at ${u(worstPeriod.units)} from ${worstPeriod.picks} settled ${worstPeriod.picks === 1 ? "tip" : "tips"}.` : ""}</p>
             <BlogDataTable head={[month ? "Week" : "Day", "Settled tips", "Units"]} right={[1, 2]} rows={report.timeline.filter((r) => !r.future).map((r) => [r.label, r.picks, r.picks ? u(r.units) : "–"])} />
           </section>
         </>
       )}
-      <p className="text-footnote text-muted-foreground">Units are flat paper units: one unit on a back, the liability on a lay. Picks belong to the {unit} they were posted in and are graded from the finished scorecard, never from the tipster's own claim. Pushes and voids are neither a win nor a loss. A past record is no promise of the next one.</p>
+      <p className="text-footnote text-muted-foreground">Back stakes and lay liabilities are expressed in flat paper units. Picks belong to the {unit} they were posted in. Recorded results and linked position closes determine the grades; a tipster's own result claim does not. Pushes and voids are neither a win nor a loss. A past record is no promise of the next one.</p>
     </div>
   );
 }

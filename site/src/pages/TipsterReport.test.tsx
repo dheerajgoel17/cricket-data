@@ -31,6 +31,17 @@ describe("tipster report article", () => {
     expect(screen.getAllByRole("table")).toHaveLength(1);
   });
 
+  it("shows the full tipster form and names the basis of a closed position", () => {
+    const report = buildReport({ kind: "week", key: "2026-12-14", now: Date.parse("2026-12-21T00:00:00Z"), tips: [
+      ...["one", "two", "three", "four"].map((name, i) => ({ ...base, id: name, tipster_key: name, tipster_name: name.toUpperCase(), posted_at: new Date(Date.parse(posted_at) + i * 3_600_000).toISOString(), status: i === 0 ? "won" : "lost", pnl_u: i === 0 ? 1 : -1, result_value: i === 3 ? null : 31 })),
+    ] as never[] }) as unknown as Report;
+    render(<ReportBody report={report} />);
+    expect(screen.getByRole("heading", { name: "Where the calls clustered" })).toBeInTheDocument();
+    expect(screen.getByText(/FOUR went 0-1/)).toBeInTheDocument();
+    expect(screen.getByText(/recorded position close returned -1\.00u/)).toBeInTheDocument();
+    expect(screen.getByText(/Recorded results and linked position closes determine the grades/)).toBeInTheDocument();
+  });
+
   it("includes only dated, relevant external coverage when a fixture is named", async () => {
     const report = buildReport({ kind: "week", key: "2026-12-14", tips: [
       { ...base, id: "settled", match_key: "Sydney Thunder vs Sydney Sixers", status: "won", pnl_u: 1 },
