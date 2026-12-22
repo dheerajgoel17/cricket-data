@@ -1,4 +1,25 @@
 {
+  "held": [
+    {
+      "caption": "Melbourne Renegades 20 Over Runs\n\n240 Yes \u2705\ufe0f\n\nAvailable at https://FairWin247.pro",
+      "entry": true,
+      "first_held_at": "2026-12-22T09:32:29.972869+00:00",
+      "id": "x:2135305991638204589",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-22T09:26:35Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2135305991638204589"
+      },
+      "last_try_at": "2026-12-22T09:32:29.972869+00:00",
+      "public": false,
+      "sealed": "vosOic+l8l3rwN7nY8rsle/HN8mzvyBCPTv0H2HnEILLzs//PBtzRWnNrGJ+DMp5TaIVs9GBUZce8BYhTIoUYmnc59f0NEoMjkoNj/hypjooTI/1vw3/JCLeDNug8TMownRr7zTTdTB8QbJcUxP+JFXEGRmFXrCNNV0IjKyQQUSrpRDRSyuv6s+NELiIHaUrMjNie4Ox/0pi",
+      "thread": "",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -229,16 +250,20 @@
       "sheet:edgegod:20261221:b76930d80773",
       "sheet:edgegod:20261221:f5c5f33f8cc1",
       "sheet:edgegod:20261222:0f66ebc955c4",
+      "sheet:edgegod:20261222:1c95a59baa28",
       "sheet:edgegod:20261222:343a2cd5faef",
+      "sheet:edgegod:20261222:35b11210a7ce",
       "sheet:edgegod:20261222:3d0484dd3e20",
+      "sheet:edgegod:20261222:68be97b986b9",
       "sheet:edgegod:20261222:89acd2fecead",
+      "sheet:edgegod:20261222:9ed915a13bef",
       "sheet:edgegod:20261222:a7091c165472"
     ]
   },
   "tg": {
     "-1002046338074": 4335,
     "-1003486087344": 1248,
-    "-1004459104170": 711,
+    "-1004459104170": 712,
     "Rockingbets0105": 2841,
     "ValueBets_28": 4182,
     "match_adda_plays": 260
@@ -246,7 +271,7 @@
   "x": {
     "CricketRahul7": 2135295032370630868,
     "Cricket___07": 2134250224050995230,
-    "TradeCric": 2135283161214951847,
+    "TradeCric": 2135305991638204589,
     "iamenaam": 2135257795239023059,
     "kad75263": 2135288403294138553
   }
