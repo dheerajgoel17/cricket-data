@@ -98,7 +98,7 @@ def test_an_entry_is_clear_only_when_its_plays_check_out_against_the_post():
 
 
 def test_readers_put_deploy_first_and_cloudflare_second(monkeypatch):
-    for k in ("OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "DEPLOY_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
+    for k in ("DEPLOY_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
         monkeypatch.delenv(k, raising=False)
     assert tips_read.readers() == []
     monkeypatch.setenv("DEPLOY_API_KEY", "d")
@@ -108,10 +108,6 @@ def test_readers_put_deploy_first_and_cloudflare_second(monkeypatch):
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
     assert [r["name"] for r in tips_read.readers()] == ["deploy", "cloudflare"]
-    monkeypatch.setenv("GROQ_API_KEY", "g")
-    monkeypatch.setenv("GEMINI_API_KEY", "m")
-    monkeypatch.setenv("OPENROUTER_API_KEY", "o")
-    assert [r["name"] for r in tips_read.readers()] == ["deploy", "cloudflare"]  # dropped: no Groq, Gemini or OpenRouter
     monkeypatch.setenv("TIPS_AI_READERS", "cloudflare,deploy")
     assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "deploy"]
     monkeypatch.setenv("TIPS_AI_READ", "1")
@@ -250,7 +246,7 @@ def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypat
 
 def _reader_call(monkeypatch, tmp_path, behaviour):
     monkeypatch.setattr(tips_read, "BREAKER_FILE", tmp_path / "breaker.json")
-    monkeypatch.setattr(tips_read, "GAPS", {"cloudflare": 0, "groq": 0, "gemini": 0})
+    monkeypatch.setattr(tips_read, "GAPS", {"cloudflare": 0, "deploy": 0})
     monkeypatch.setattr(tips_read.time, "sleep", lambda s: None)
     tips_read._STATE.update({"calls": 0, "errors": 0, "spent": 0.0, "skipped": 0, "tripped": [], "last": {}, "eval": False})
     calls = []
@@ -273,7 +269,7 @@ def test_a_provider_that_says_limit_reached_is_rested_not_retried_on_every_post(
     assert len(calls) == 1 and tips_read._STATE["tripped"] == ["cloudflare"]  # one call, no retry waits
     assert tips_read._ask(reader, "post 2", [], [], None) is None
     assert len(calls) == 1 and tips_read._STATE["skipped"] == 1  # rested: not asked again
-    assert tips_read._breaker_open("cloudflare") and not tips_read._breaker_open("groq")
+    assert tips_read._breaker_open("cloudflare") and not tips_read._breaker_open("deploy")
 
 
 def test_a_busy_moment_gets_one_retry_and_a_good_answer_resets_nothing_else(monkeypatch, tmp_path):
@@ -295,7 +291,7 @@ def test_a_busy_moment_gets_one_retry_and_a_good_answer_resets_nothing_else(monk
             return False
 
     calls = _reader_call(monkeypatch, tmp_path, lambda req: (Ctx(flaky(req).read())))
-    reader = {"name": "groq", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
+    reader = {"name": "deploy", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
     got = tips_read._ask(reader, "Some batting", [], [], None)
     assert got and got["intent"] == "chatter" and len(calls) == 2 and not tips_read._STATE["tripped"]
 
@@ -303,7 +299,7 @@ def test_a_busy_moment_gets_one_retry_and_a_good_answer_resets_nothing_else(monk
 def test_past_the_time_budget_the_models_are_skipped_and_the_rules_decide(monkeypatch, tmp_path):
     calls = _reader_call(monkeypatch, tmp_path, lambda req: (_ for _ in ()).throw(AssertionError("must not be called")))
     tips_read._STATE["spent"] = tips_read.BUDGET_SECONDS + 1
-    reader = {"name": "groq", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
+    reader = {"name": "deploy", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
     assert tips_read._ask(reader, "post", [], [], None) is None and calls == []
 
 
@@ -433,14 +429,14 @@ def test_a_whole_match_line_the_parser_missed_is_read_from_the_models_plays_with
 
 
 def test_the_poll_log_line_says_which_readers_answered_and_what_fell_back(monkeypatch):
-    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "cloudflare"}, {"name": "groq"}])
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "cloudflare"}, {"name": "deploy"}])
     saved = dict(tips_read._STATE)
     try:
         tips_read._STATE.update({"calls": 0, "errors": 0, "skipped": 0, "unverified": 0, "answered": {}, "held": [], "solo": 0, "plays_used": 0})
         assert tips_read.status_line() == ""  # nothing read: no line
-        tips_read._STATE.update({"calls": 2, "errors": 1, "answered": {"groq": 2}, "solo": 2, "last_error": "cloudflare: HTTPError 429"})
+        tips_read._STATE.update({"calls": 2, "errors": 1, "answered": {"deploy": 2}, "solo": 2, "last_error": "cloudflare: HTTPError 429"})
         line = tips_read.status_line()
-        assert line.startswith("AI READER answered[cloudflare=0 groq=2]") and "one_reader=2" in line and "last_error=cloudflare: HTTPError 429" in line
+        assert line.startswith("AI READER answered[cloudflare=0 deploy=2]") and "one_reader=2" in line and "last_error=cloudflare: HTTPError 429" in line
     finally:
         tips_read._STATE.clear()
         tips_read._STATE.update(saved)
