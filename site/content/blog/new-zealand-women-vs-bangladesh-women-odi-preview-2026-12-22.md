@@ -1,7 +1,7 @@
 ---
 slug: "new-zealand-women-vs-bangladesh-women-odi-preview-2026-12-22"
-title: "New Zealand Women vs Bangladesh Women, 3rd ODI: Match Preview"
-excerpt: "New Zealand Women, unbeaten in this series and on a four-win run, meet a Bangladesh Women side still searching for a first win on tour at Bay Oval."
+title: "New Zealand Women vs Bangladesh Women, 3rd ODI: White Ferns seek series sweep at Bay Oval"
+excerpt: "New Zealand Women, unbeaten in the series and dominant in recent meetings, meet a Bangladesh Women side still searching for a first win on the tour in the final ODI at Bay Oval."
 category: "Match preview"
 date: "2026-12-22"
 author: "The Fancy Desk"
@@ -10,45 +10,47 @@ coverText: ["New Zealand Women","Bangladesh Women","ODI"]
 coverAlt: "New Zealand Women v Bangladesh Women ODI match preview"
 featured: false
 tags: ["match preview","New Zealand Women","Bangladesh Women","Bangladesh Women tour of New Zealand 2026"]
-keyPoints: ["New Zealand Women have won 4 of their last 5 ODIs, including both games of this series.","Bangladesh Women have lost all 5 of their most recent ODIs.","Bay Oval has hosted 33 ODIs, with an average first-innings score of 236.","New Zealand Women lead the recent head-to-head 5-0, with 2 of 7 meetings undecided."]
+keyPoints: ["New Zealand Women have won 4 of their last 5 ODIs, including both games of this series.","Bangladesh Women have lost their last 5 ODIs, including the two completed matches against New Zealand.","New Zealand Women lead the recent head-to-head 5-0 with 2 games undecided in the last 8 meetings.","Bay Oval has hosted 33 ODIs, with an average first-innings score of 236."]
 previewFixture: "2026-12-22-new-zealand-women-v-bangladesh-women"
-previewInputs: "11d9dru"
-previewUpdated: "2026-12-22T16:20Z"
+previewInputs: "g9znbb"
+previewUpdated: "2026-12-22T17:20Z"
 ---
 
 ## Match overview
 
-New Zealand Women and Bangladesh Women meet in the 3rd ODI of the Bangladesh Women tour of New Zealand 2026 at Bay Oval, Mount Maunganui, starting 2026-12-22 22:00 UTC.
+New Zealand Women and Bangladesh Women meet in the third ODI of the Bangladesh Women tour of New Zealand 2026 at Bay Oval, Mount Maunganui. New Zealand have already secured the series, and a win here would complete a clean sweep.
 
-New Zealand Women have won both completed games of the series so far, on 2026-12-18 and 2026-12-21, and a Cricket World headline credits Maddy Green and Amelia Kerr with starring in the second of those wins.
+The same outlet's earlier preview noted New Zealand's 1-0 lead after an eight-wicket win in the first ODI.
 
 *From: Cricket World.*
 
 ## Venue, pitch and conditions
 
-Bay Oval has staged 33 ODIs, with an average first-innings score of 236 and a bat-first win percentage of 48 across 33 decided matches.
+Cricket World's report on the second ODI at the Mount lists a green pitch with average batting, pace and bounce for the quicks and slow spin for the spinners. The same report records cloudy conditions, a temperature of 20.0°C, humidity of 58% and wind speed of 17.27mph.
+
+Figures for Bay Oval show 33 ODIs, an average first-innings score of 236 and a bat-first win percentage of 48.
 
 *From: Cricket World.*
 
 ## Form and head-to-head
 
-New Zealand Women have won 4 of their last 5 ODIs, with the only defeat coming against England on 2026-05-10; they beat South Africa on 2026-04-04 and England on 2026-05-16 before the two wins over Bangladesh.
+New Zealand Women have won 4 of their last 5 ODIs, with their only defeat in that run coming against England in May. They have beaten Bangladesh in both completed matches of this series.
 
-Bangladesh Women have lost all 5 of their most recent ODIs, three against Australia in October and the two games of this series.
-
-In the last 8 meetings in this format, New Zealand Women hold 5 wins to Bangladesh Women's 0, with 2 games not decided.
+Bangladesh Women have lost all 5 of their most recent ODIs, including three against Australia in October and the two defeats to New Zealand this month. In the last 8 meetings in this format, New Zealand have won 5 and Bangladesh none, with 2 games undecided.
 
 *From: Cricket World.*
 
 ## What the previews predict
 
-Cricket World has published a match predictions piece for this 3rd ODI, as it did for the 2nd ODI, though the available source text is headline only.
+Cricket World's preview for the second ODI framed New Zealand as the side in front, citing their 1-0 series lead, and the match duly went their way. A headline-only item from the same outlet previews the third ODI without further detail.
 
 *From: Cricket World.*
 
 ## Key players
 
-A Cricket World headline on the 2nd ODI singles out Maddy Green and Amelia Kerr as the stars of New Zealand Women's seven-wicket win.
+Cricket World's second-ODI report singles out Maddy Green, who finished unbeaten on 94, Amelia Kerr with 66 and Brooke Halliday with 30 not out in the New Zealand chase.
+
+The same outlet's series preview names Georgia Plimmer as New Zealand's top run scorer with 112 runs and Hannah Rowe as their top wicket taker with 2 scalps. For Bangladesh it identifies Nigar Sultana as the leading run scorer with 56 runs and Habiba Islam as the top wicket taker with 1 scalp.
 
 *From: Cricket World.*
 
@@ -56,6 +58,6 @@ A Cricket World headline on the 2nd ODI singles out Maddy Green and Amelia Kerr 
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [Match Predictions: Bangladesh Women Tour of New Zealand 2026 - 3rd ODI Match - New Zealand Women vs Bangladesh Women - December 22nd](https://news.google.com/rss/articles/CBMi-AFBVV95cUxQLWtSVzRIVHgtNmpyVXlwRi14dFJkWmoxd25XcDF5amJXejNZTnQ0TGQ0RkNsZmYwMnlFMURzT0o3SzNETnZjVkxCS3BSWnQyUjJPWUdhZU5nRGxHTHZVWlVnUUpwcFhkcmUxTFZVV2pScm0zOTFIQzM3cGFkcFVoRnpuX2dUY2ZNeVVfQXhuOFNPLWdGa1Z6LS1LMkUtUndQeEpRRUVmZ1pIaHo2ZEpUSUV1QkM3YlpuN1I4U0FxYTA4RnFaMHhkVk5haWUwTVBIS0hUWGJrMUpKMi1RVXg5ZzNFWTFuZ3B0RzBxSkJXUkFVdGN6N0pORQ?oc=5) (Cricket World)
-- [New Zealand Women vs Bangladesh Women, 2nd ODI: Maddy Green and Amelia Kerr star in seven-wicket win](https://news.google.com/rss/articles/CBMi1AFBVV95cUxQR29yRFZFaFlkUVBDNmJYc2prQkRpTzlsOF9lNHo5b19PS0dZY0ZKM1c4bmp2dW1JTUZkODRnU3dyeEVpOTRackswZG9kODRzQ01WVUdDMDZiVGltclFfM2N1MndKX1BrTlZsX2ViaGlRd0s5ZlpQRlZwYW1DQWRtNmgzN2VOZTlwSVNINlpJUjRTclZSOVdxLUhPQ3BfeVYtZEpaRHhwWlpEWGMwOExHSG1mV2ZTNTl5M2M5YW96VDlRR0FjcWtLaDFGWmhiTWduLV8xNQ?oc=5) (Cricket World)
+- [New Zealand Women vs Bangladesh Women, 2nd ODI: Maddy Green and Amelia Kerr star in seven-wicket win](https://www.cricketworld.com/new-zealand-women-vs-bangladesh-women-2nd-odi-maddy-green-and-amelia-kerr-star-in-seven-wicket-win/114912.htm) (Cricket World)
 - [Match Predictions: Bangladesh Women Tour of New Zealand 2026 - 2nd ODI Match - New Zealand Women vs Bangladesh Women - December 20th](https://www.cricketworld.com/match-predictions-bangladesh-women-tour-of-new-zealand-2026-2nd-odi-match-new-zealand-women-vs-bangladesh-women-december-20th/114900.htm) (Cricket World)
+- [Match Predictions: Bangladesh Women Tour of New Zealand 2026 - 3rd ODI Match - New Zealand Women vs Bangladesh Women - December 22nd](https://www.cricketworld.com/match-predictions-bangladesh-women-tour-of-new-zealand-2026-3rd-odi-match-new-zealand-women-vs-bangladesh-women-december-22nd/114927.htm) (Cricket World)
