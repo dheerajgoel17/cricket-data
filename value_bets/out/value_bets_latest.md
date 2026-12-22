@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-22 19:01 IST
+# Cricket value bets - 2026-12-22 20:01 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 20 prices
-- **smarkets**: ok, 306 prices
-- **feedl**: ok, 472 prices, 8 events
+- **moviodds_bet365**: ok, 18 prices
+- **smarkets**: ok, 344 prices
+- **feedl**: ok, 468 prices, 9 events
 - **feedg**: ok, 16 prices, 2 events
 - **feedk**: ok, 119 prices, 5 events
-- **feedf**: ok, 110 prices, 3 events
+- **feedf**: ok, 108 prices, 3 events
 - **feede**: ok, 170 prices, 7 events
-- **feedj**: ok, 389 prices, 4 events
-- **feedh**: ok, 890 prices, 50 events
-- **feedi**: ok, 1254 prices, 14 events
+- **feedj**: ok, 476 prices, 5 events
+- **feedh**: ok, 926 prices, 52 events
+- **feedi**: ok, 1413 prices, 16 events
 
-Matches starting in next 168h: **12**, markets priced: **152**, value bets: **1** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **14**, markets priced: **176**, value bets: **1** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -23,6 +23,6 @@ Matches starting in next 168h: **12**, markets priced: **152**, value bets: **1*
 ### Why / notes per bet
 - **New Zealand vs Bangladesh / Nigar Sultana Joty To Score 50 / Nigar Sultana Joty 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 30.7 runs/inn recency-weighted ODI (n_eff 20.3; last 5: 14, 56, 3, 74, 29), bats in 96% of games played; at Bay Oval, Mount Maunganui: 2 inns avg 19.5. Notes: 4 market source(s) for fair price; model 0.219 vs market 0.237; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
-Unmatched team names (add to mappings/teams.csv): Amucc (male), Melbourne Pirates (male), Victorian Royals (male)
+Unmatched team names (add to mappings/teams.csv): Amucc (male), GHK Properties (male), Melbourne Pirates (male), Victorian Royals (male), Z Sports (male)
 
-Runtime 132.3s. Snapshot: `odds_20261222T133109Z.jsonl.gz`
+Runtime 146.1s. Snapshot: `odds_20261222T143104Z.jsonl.gz`
