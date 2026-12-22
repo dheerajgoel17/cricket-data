@@ -1,7 +1,7 @@
 ---
 slug: "melbourne-renegades-vs-hobart-hurricanes-t20-preview-2026-12-24"
-title: "Renegades host Hurricanes at Junction Oval after McGurk's record century"
-excerpt: "Melbourne Renegades meet Hobart Hurricanes at Junction Oval on Christmas Eve, with both sides carrying one win from their last five matches and the Hurricanes missing key players."
+title: "Melbourne Renegades vs Hobart Hurricanes: BBL preview"
+excerpt: "Both sides arrive at the Junction Oval with one win from five recent games, though the Renegades carry the momentum of a record-breaking victory over the Sixers."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,43 +10,47 @@ coverText: ["Melbourne Renegades","Hobart Hurricanes","T20"]
 coverAlt: "Melbourne Renegades v Hobart Hurricanes T20 match preview"
 featured: false
 tags: ["match preview","Melbourne Renegades","Hobart Hurricanes","BBL 2026-27"]
-keyPoints: ["Both teams have one win and four losses in their last five matches.","Hobart Hurricanes are without Mitch Owen and Riley Meredith through injury, per the club.","The Hurricanes have won 6 of the last 8 meetings between the sides."]
+keyPoints: ["The Hurricanes are without Mitch Owen and Riley Meredith, who are sidelined with injuries, according to their club report.","The Renegades have won 2 of the last 8 meetings between the sides, with the Hurricanes winning 6.","At the Junction Oval, 71 matches have produced an average first-innings score of 145."]
 previewFixture: "2026-12-24-melbourne-renegades-v-hobart-hurricanes"
-previewInputs: "otvqz6"
-previewUpdated: "2026-12-22T20:20Z"
+previewInputs: "xeazk"
+previewUpdated: "2026-12-22T21:20Z"
 ---
 
 ## Match overview
 
-Melbourne Renegades face Hobart Hurricanes in a BBL 2026-27 T20 at Junction Oval, Melbourne, on 24 December 2026. The Renegades arrive after a 25-run win over Sydney Sixers, while the Hurricanes were beaten by Perth Scorchers in their previous outing.
+Melbourne Renegades host Hobart Hurricanes at the Junction Oval on Christmas Eve, with both teams seeking to build on a single win in their last five matches. The Renegades beat Sydney Sixers by 25 runs on Tuesday, while the Hurricanes were beaten by Perth Scorchers on Sunday.
 
-The two sides have met 8 times in this format, with the Hurricanes winning 6 and the Renegades 2.
+The Tribune and The Age both report that Jake Fraser-McGurk struck the fastest century in BBL history, reaching triple figures in 32 balls, as the Renegades posted 228/9. The Hurricanes' club report says they were bowled out for 130 at Optus Stadium.
 
 *From: The Tribune, The Age, Hobart Hurricanes.*
 
-> "I think it was a huge monkey off the back" (The Age)
+## Venue, pitch and conditions
+
+The figures show 71 matches at the Junction Oval, with an average first-innings score of 145 and a bat-first win percentage of 43. No source provides a pitch report or weather forecast for this fixture.
+
+*From: The Tribune, The Age, Hobart Hurricanes.*
 
 ## Form and head-to-head
 
-Melbourne Renegades have 1 win and 4 losses in their last 5 matches, including a 25-run victory over Sydney Sixers on 22 December 2026.
+The Renegades have one win and four losses in their last five matches, according to the figures, with their most recent result a win over Sydney Sixers. The Hurricanes also have one win and four losses in their last five, having lost to Perth Scorchers in their most recent outing.
 
-Hobart Hurricanes also have 1 win and 4 losses in their last 5 matches, their most recent result a six-wicket defeat to Perth Scorchers on 20 December 2026.
+In the last 8 meetings between the teams, the Hurricanes have won 6 and the Renegades 2.
 
-*From: The Tribune, Hobart Hurricanes.*
+*From: The Tribune, The Age, Hobart Hurricanes.*
 
 ## Expected XIs
 
-The Age reports that the Renegades lost Chris Lynn in the warm-up before their match against the Sixers, with Josh Brown dismissed for a golden duck.
+The Hurricanes' club report says the side is already without Mitch Owen, who has an ankle syndesmosis injury, and Riley Meredith, who has a latissimus dorsi injury, following their opening defeat to Brisbane Heat.
 
-*From: The Age, Hobart Hurricanes.*
+The Tribune reports that the Renegades lost Chris Lynn in the warm-up before their match against the Sixers, and that Jonny Bairstow batted for the Renegades. No source names an expected or probable XI for this fixture.
+
+*From: The Tribune, The Age, Hobart Hurricanes.*
 
 ## Key players
 
-The Tribune and The Age both single out Jake Fraser-McGurk, whose 136 off 50 balls included the fastest BBL century, reached in 32 balls. The Tribune notes he has 144 runs in two matches so far this season.
+The Tribune and The Age single out Jake Fraser-McGurk, who scored 136 off 50 balls against the Sixers and was named Player of the Match by The Tribune. The Tribune also notes Sam Elliott and Will Sutherland took three wickets each in that match.
 
-The Tribune credits Sam Elliott and skipper Will Sutherland with three wickets each in the Renegades' win, while The Age notes Ollie Davies (56 off 23) and Josh Philippe (40 off 27) offered resistance for the Sixers.
-
-The Hurricanes' club report names Shai Hope (27 from 23 balls) as top scorer against Perth, with Nikhil Chaudhary (24 off 18) also contributing.
+The Hurricanes' club report names Shai Hope as top-scorer against Perth with 27 from 23 balls, and says Lance Morris took 5-11 for the Scorchers.
 
 *From: The Tribune, The Age, Hobart Hurricanes.*
 
