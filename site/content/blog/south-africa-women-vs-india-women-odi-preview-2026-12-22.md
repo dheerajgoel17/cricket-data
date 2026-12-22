@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-women-vs-india-women-odi-preview-2026-12-22"
 title: "South Africa Women vs India Women, 3rd ODI: India eye clean sweep in Bloemfontein"
-excerpt: "India Women, already 2-0 up, meet South Africa Women at Mangaung Oval on Tuesday with a series whitewash in sight."
+excerpt: "India Women, already 2-0 up, meet South Africa Women in the final ODI at Mangaung Oval, with the hosts hoping to avoid a home whitewash."
 category: "Match preview"
 date: "2026-12-22"
 author: "The Fancy Desk"
@@ -10,53 +10,63 @@ coverText: ["South Africa Women","India Women","ODI"]
 coverAlt: "South Africa Women v India Women ODI match preview"
 featured: false
 tags: ["match preview","South Africa Women","India Women","India Women tour of South Africa 2026"]
-keyPoints: ["India Women have won all of their last 5 ODIs, including the first two of this series.","South Africa Women have lost 4 of their last 5 completed ODIs.","India Women lead the last 8 meetings in this format 7-1.","Mangaung Oval has averaged 263 for the first innings across 21 matches."]
+keyPoints: ["South Africa Women have lost four of their last five completed ODIs.","India have won 7 of the last 8 meetings between the sides in this format.","Mangaung Oval has hosted 21 ODIs, with an average first-innings score of 263."]
 previewFixture: "2026-12-22-south-africa-women-v-india-women"
-previewInputs: "1dxeoro"
-previewUpdated: "2026-12-22T09:20Z"
+previewInputs: "1aq74jf"
+previewUpdated: "2026-12-22T10:20Z"
 ---
 
 ## Match overview
 
-India Women have already sealed the series and now chase a 3-0 clean sweep in the final ODI at Mangaung Oval, Bloemfontein on Tuesday.
+India Women have already sealed the series and arrive in Bloemfontein chasing a 3-0 clean sweep, while South Africa Women are playing to avoid a home whitewash. The visitors won the opening two ODIs by 80 runs and 130 runs, and the sources agree they start as clear favourites.
 
-South Africa Women, captained by Laura Wolvaardt, are playing to avoid a home whitewash. Outlook India says the hosts have struggled against the new ball in both chases, while Khel Now points to repeated top-order collapses.
+The third ODI is scheduled for Tuesday, December 22 at Mangaung Oval, Bloemfontein, with a start time of 17:30 IST.
 
-*From: Khel Now, Outlook India.*
+*From: Khel Now, Outlook India, CricTracker.*
 
 ## Venue, pitch and conditions
 
-Khel Now's preview describes the Mangaung Oval pitch as an even one that offers a good contest between bat and ball: seam movement early with the new ball, then a flatter surface for batters, and drying conditions that should suit the slow bowlers.
+One preview describes the Mangaung Oval surface as an even one that should produce a contest between bat and ball, with seam movement available early before the pitch flattens out for the batters. It adds that hot weather is likely to dry the surface and help the slow bowlers.
 
-Both Khel Now and Outlook India report hot, dry weather in Bloemfontein, with temperatures around 34°C and low humidity, according to their forecasts.
+Another preview says the ground has hosted just two women's ODIs and that teams posting big first-innings totals have usually won there.
 
-*From: Khel Now, Outlook India.*
+*From: Khel Now, Outlook India, CricTracker.*
 
 ## Form and head-to-head
 
-India Women have won their last 5 ODIs, including the two completed matches of this series against South Africa. South Africa Women have won 1 and lost 4 of their last 5 completed ODIs, with the two most recent defeats coming against India.
+India Women have won their last five ODIs, including both completed games of this series. South Africa Women have won one and lost four of their last five, with the two most recent defeats coming against India.
 
-In the last 8 meetings in this format, India Women hold a 7-1 advantage over South Africa Women.
+In the last 8 meetings between the sides in this format, India Women have won 7 and South Africa Women 1.
 
 ## Expected XIs
 
-Outlook India refers to Harmanpreet Kaur as India's captain.
+Cricket World's squad list is broader and includes Harleen Deol, Yastika Bhatia, Vaishnavi Sharma, Nandni Sharma and Jintimani Kalita.
 
-*From: Khel Now, Outlook India.*
+*From: Khel Now, CricTracker, Cricket World.*
+
+## Toss view
+
+CricTracker's preview expects the captain winning the toss to bat first, pointing to the venue's record of favouring big first-innings scores. Outlook India notes that India's winning approach has been to bat first and apply scoreboard pressure, and suggests the toss could again matter.
+
+Cricket World's prediction page expects India Women to win the toss.
+
+*From: Outlook India, CricTracker, Cricket World.*
 
 ## What the previews predict
 
-Outlook India frames the match as India's chance to complete a 3-0 clean sweep, while noting South Africa need early breakthroughs and a big top-order knock to avoid a whitewash.
+CricTracker also expects India to be too strong, though it notes South Africa have a chance to sign off the ODI leg with a consolation win.
 
-*From: Khel Now, Outlook India.*
+Cricket World's prediction page expects India to win the toss and lists Shafali Verma as its player of the match pick.
+
+*From: Khel Now, Outlook India, CricTracker, Cricket World.*
 
 ## Key players
 
-Khel Now highlights Harmanpreet Kaur, who fell two runs short of a third century on the tour, and Sayali Satghare, who took 4/43 in the second ODI.
+Harmanpreet Kaur is singled out across the sources: she made 110 in the first ODI and 98 in the second, and Cricket World puts her series tally at 208 runs. Sayali Satghare is also highlighted, with 4/43 in the second ODI and 7 wickets across the series according to Cricket World.
 
-Outlook India singles out Satghare as the standout bowler, with a three-wicket haul in Paarl followed by 4/43 at Newlands, and notes Harmanpreet's 98 off 98 balls alongside half-centuries from Smriti Mandhana, Shafali Verma and Richa Ghosh.
+For South Africa, the sources point to Sune Luus as the leading run-scorer with 88 runs and Marizanne Kapp as the leading wicket-taker with 4 scalps. CricTracker expects Kapp to be the hosts' best bowler, while Cricket World's prediction page names Shafali Verma and Sune Luus as its top batter picks.
 
-*From: Khel Now, Outlook India.*
+*From: Khel Now, Outlook India, CricTracker, Cricket World.*
 
 ## Sources and credits
 
@@ -64,3 +74,6 @@ This preview is our own summary of what these outlets published; team form, head
 
 - [SA-W vs IND-W Dream11 Prediction, Dream11 Playing XI, Today 3rd ODI, India Women tour of South Africa 2026](https://khelnow.com/cricket/sa-w-vs-ind-w-dream11-prediction-3rd-odi-202612) (Khel Now)
 - [India Women Vs South Africa Women 3rd ODI 2026 Live Streaming: When And Where To Watch On TV And Online](https://www.outlookindia.com/sports/cricket/india-women-vs-south-africa-women-3rd-odi-2026-live-streaming-preview) (Outlook India)
+- [South Africa Women vs India Women Prediction, 3rd ODI – Who will win today’s match between SA W vs IND W?](https://www.crictracker.com/cricket-match-predictions/south-africa-women-vs-india-women-prediction-3rd-odi-who-will-win-todays-match-between-sa-w-vs-ind-w-0557/) (CricTracker)
+- [Match Predictions: India Women Tour of South Africa 2026 - 3rd ODI Match - South Africa Women vs India Women - December 22nd](https://www.cricketworld.com/match-predictions-india-women-tour-of-south-africa-2026-3rd-odi-match-south-africa-women-vs-india-women-december-22nd/114924.htm) (Cricket World)
+- [South Africa Women vs India Women, 2nd ODI: Harmanpreet Kaur and Richa Ghosh star in emphatic India win](https://www.cricketworld.com/south-africa-women-vs-india-women-2nd-odi-harmanpreet-kaur-and-richa-ghosh-star-in-emphatic-india-win/114904.htm) (Cricket World)
