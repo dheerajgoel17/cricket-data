@@ -1,7 +1,7 @@
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { RowEndLink } from "@/components/app/chip";
-import { StickyFilterBand } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
 import { tipsterNote } from "@cricket/engine/tipster-note.js";
 import { Note } from "@/components/app/note";
@@ -84,24 +84,23 @@ export function TipsPage() {
       <TabTitle>Tips</TabTitle>
       {(chipTipsters.length > 0 || tipster) && (
         <>
-          <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter">
-            <PillGroup className="min-w-0 flex-1" layoutId="tips-tipster" label="Tipster" value={tipster || "all"}
+          <FilterBar><ChipRow end={<RowEndLink to="/blog" label="Weekly and monthly tipster reports">Reports</RowEndLink>}>
+            <PillGroup layoutId="tips-tipster" label="Tipster" value={tipster || "all"}
               onChange={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { tipster: next }); setQ({ t: next }); }}
               items={[["all", "All tipsters"], ...chipTipsters.map((a): [string, ReactNode] => [a.tipster_key, <TipsterLabel key={a.tipster_key} a={a} />])]} />
-            <RowEndLink to="/blog" label="Weekly and monthly tipster reports">Reports</RowEndLink>
-          </div>
+          </ChipRow></FilterBar>
           <TipsHero name={tipster ? seen.current.tipsters.get(tipster)?.tipster_name || tipster : "All tipsters"} sum={sum} series={pnl}
             periods={monthChips(seen.current.first)} period={period}
             onPeriod={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { period: next }); setQ({ p: next }); }} />
           {note ? <Note title={note.title} items={note.items} /> : null}
         </>
       )}
-      <StickyFilterBand>
-        <div className="flex min-w-0 items-center px-gutter py-snug">
-          <PillGroup chips className="min-w-0 flex-1" layoutId="tips-status" label="Status" value={status || "all"}
+      <FilterBar sticky>
+        <ChipRow>
+          <PillGroup chips layoutId="tips-status" label="Status" value={status || "all"}
             onChange={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { status: next }); setQ({ s: next }); }} items={STATUS_ITEMS} />
-        </div>
-      </StickyFilterBand>
+        </ChipRow>
+      </FilterBar>
       {loading ? <RowsSkeleton /> : null}
       {failed && (
         <EmptyState title="Could not load tips"

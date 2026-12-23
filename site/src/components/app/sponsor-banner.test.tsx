@@ -232,3 +232,17 @@ test("a placement that leaves the page gives its message back", () => {
   leave();
   expect(nextCopy("phone_strip", "/props").id).toBe("offer");
 });
+
+it("keeps an ad inside each kind of page the foot of the page skips", async () => {
+  const { readFileSync } = await import("node:fs");
+  for (const [file, slot] of [["pages/Team.tsx", "team_page"], ["components/app/fixture-ground.tsx", "venue_page"], ["pages/Player.tsx", "player_page"], ["pages/Fixtures.tsx", "match_page"], ["components/app/tournament-stats.tsx", "league_page"]])
+    expect(readFileSync(`src/${file}`, "utf8"), file).toContain(`<SponsorFeed chart slot="${slot}"`);
+});
+
+it("has the blog's ads: the strip, beside a story, inside it and after it, and on the index and reports", async () => {
+  const { readFileSync } = await import("node:fs");
+  const has = (file: string, ...parts: string[]) => { const s = readFileSync(`src/${file}`, "utf8"); for (const part of parts) expect(s, `${file} ${part}`).toContain(part); };
+  has("components/app/blog-editorial.tsx", "<SponsorStrip always />", "<SponsorStorySide />", 'slot="blog_story"');
+  has("pages/Blog.tsx", 'slot="blog_index"', 'slot="blog_reports"', 'slot="blog_mid"');
+  has("pages/TipsterReport.tsx", 'slot="blog_mid"');
+});

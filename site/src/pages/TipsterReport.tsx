@@ -1,3 +1,4 @@
+import { SponsorStory } from "@/components/app/sponsor-banner";
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -83,7 +84,9 @@ export function ReportBody({ report, news = [] }: { report: Report; news?: Repor
     return groups;
   }, new Map<string, ReportPick[]>());
   const focusMatch = [...matchGroups].sort((a, b) => b[1].length - a[1].length)[0];
+  const method = <p className="text-footnote text-muted-foreground">Back stakes and lay liabilities are expressed in flat paper units. Picks belong to the {unit} they were posted in. Recorded results and linked position closes determine the grades; a tipster's own result claim does not. Pushes and voids are neither a win nor a loss. A past record is no promise of the next one.</p>;
   return (
+    <>
     <div className="journal-prose">
       {report.keyPoints.length ? <BlogKeyPoints items={report.keyPoints} /> : null}
       <h2>The {unit} in context</h2>
@@ -106,8 +109,7 @@ export function ReportBody({ report, news = [] }: { report: Report; news?: Repor
         <p>These reports were published around this article's fixtures. They add background; the tip record is counted separately from the scorecards.</p>
         {news.map((item) => <p key={item.url}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a></p>)}
       </section> : null}
-      {empty ? null : (
-        <>
+      {empty ? method : (
           <section aria-labelledby="report-calls-heading">
             <h2 id="report-calls-heading">The calls behind the record</h2>
             <p>The headline figures combine different matches and markets. The calls below include the latest result, the largest gain and loss, and more of the tipsters' defining picks. The listed price is the one captured with the original tip.</p>
@@ -117,6 +119,12 @@ export function ReportBody({ report, news = [] }: { report: Report; news?: Repor
               detail={`${pick.tipster} posted this on ${when(pick.at)}${pick.odds ? ` at ${pick.odds.toFixed(2)}` : ""}. ${pick.grading === "position" ? "The recorded position close" : pick.grading === "result" ? "The recorded result" : "The settled pick"} returned ${pick.units == null ? "an unavailable amount" : u(pick.units)} in flat units.`}
               note={pick.note} />)}
           </section>
+      )}
+    </div>
+      {empty ? null : (
+        <>
+        <div className="py-section empty:hidden"><SponsorStory slot="blog_mid" look="orange" /></div>
+        <div className="journal-prose">
           {leadingMarkets.length ? <section aria-labelledby="report-markets-heading">
             <h2 id="report-markets-heading">Where the calls clustered</h2>
             <p>{leadingMarkets.map((market) => `${market.label} accounted for ${market.settled} settled ${market.settled === 1 ? "call" : "calls"} and ${u(market.units)}`).join("; ")}. They were the busiest markets in this {unit}.</p>
@@ -131,9 +139,10 @@ export function ReportBody({ report, news = [] }: { report: Report; news?: Repor
             <p>{bestPeriod ? `${bestPeriod.label} ${month ? "brought" : "closed at"} ${u(bestPeriod.units)} from ${bestPeriod.picks} settled ${bestPeriod.picks === 1 ? "tip" : "tips"}.` : ""}{worstPeriod && worstPeriod !== bestPeriod ? ` ${worstPeriod.label} was the other end of the range at ${u(worstPeriod.units)} from ${worstPeriod.picks} settled ${worstPeriod.picks === 1 ? "tip" : "tips"}.` : ""}</p>
             <BlogDataTable head={[month ? "Week" : "Day", "Settled tips", "Units"]} right={[1, 2]} rows={report.timeline.filter((r) => !r.future).map((r) => [r.label, r.picks, r.picks ? u(r.units) : "–"])} />
           </section>
+          {method}
+        </div>
         </>
       )}
-      <p className="text-footnote text-muted-foreground">Back stakes and lay liabilities are expressed in flat paper units. Picks belong to the {unit} they were posted in. Recorded results and linked position closes determine the grades; a tipster's own result claim does not. Pushes and voids are neither a win nor a loss. A past record is no promise of the next one.</p>
-    </div>
+    </>
   );
 }

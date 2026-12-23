@@ -281,12 +281,11 @@ export function PlayerSkeleton() {
 export function GroundSkeleton() {
   return (
     <div data-skeleton="ground" aria-hidden className="flex flex-col gap-stack">
-      <Skeleton className="h-6 w-56" />
-      <Skeleton className="h-3.5 w-40" />
-      <div className="grid grid-cols-2 gap-snug sm:grid-cols-4">
-        {[0, 1, 2, 3].map((n) => <Skeleton key={n} className="h-[72px] rounded-2xl" />)}
+      <div className="flex items-center gap-stack py-stack"><Skeleton className="size-16 rounded-full md:size-24" /><div className="grid gap-tight"><Skeleton className="h-6 w-56" /><Skeleton className="h-3.5 w-32" /></div></div>
+      <Skeleton className="h-14 rounded-2xl" />
+      <div className="grid gap-stack lg:grid-cols-2">
+        {[0, 1, 2, 3].map((n) => <Skeleton key={n} className="h-40 rounded-2xl" />)}
       </div>
-      <ListSkeleton rows={4} />
     </div>
   );
 }

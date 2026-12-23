@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { FilterButton } from "@/components/app/chip";
-import { ScrollRow } from "@/components/app/scroll-row";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -22,7 +22,7 @@ import { BookBadge } from "./book-badge";
 import { LineStepper } from "./line-stepper";
 import { BookTable } from "./book-table";
 import { LadderRow, type LadderPriced } from "./line-ladder";
-import { DetailSplit, StickyFilterBand, StickyPanel, TABLE_HEAD } from "./page";
+import { DetailSplit, StickyPanel, TABLE_HEAD } from "./page";
 import { askedSessionChip, FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, teamFancyKeys, BAT_FIRST_TAG, batFirstBooked, batFirstSamples, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS, isMultiDay } from "@cricket/engine/util.js";
@@ -35,7 +35,6 @@ import { abbr, fixtureStart, num, odds, pc, shortVenue } from "@/lib/format";
 import { LINE_PHASES, pickLinePhase, type LinePhase } from "@/lib/line-phase";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
-import { ActiveChip } from "./chip";
 import { FancyFilters } from "./fancy-filters";
 import { AnimatedHeight } from "./animated-height";
 import { AnimatedNumber } from "./animated-number";
@@ -308,6 +307,8 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
   const fancyListPath = `/fixture/${fx.id}?tab=fancy`;
   const trailAt = { a: fx.a, b: fx.b, start: fx.start || "", live: liveMatch?.status === "live" };
   const matchPath = `/fixture/${fx.id}`;
+  const phased = mode === "list" && (listRows.length > 0 || shownLive.length > 0); // the line-phase switch leads, and the filter button sits with it
+  const filterBtn = <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />;
   return (
     <div className="flex min-w-0 flex-col gap-snug" {...(mode === "detail" ? { "data-flush": true } : {})}>
       {mode === "detail" && (
@@ -329,66 +330,22 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
           <Crumbs items={[[`${abbr(fx.a)} v ${abbr(fx.b)}`, matchPath], ["Match Fancy", fancyListPath], [key ? marketLabel(key) : "Market"]]} />
         </div>
       )}
-      {mode === "detail" ? (
-        <StickyFilterBand className="border-b border-hairline">
-          <div className="flex min-w-0 items-center gap-snug px-gutter py-snug">
+      <FilterBar sticky={mode === "detail"} active={activeFilters.map((f) => ({ ...f, onRemove: () => set(f.key === "mw" ? { mw: "" } : { mv: "" }) }))} onClear={() => set({ mw: "", mv: "" })}>
+        {phased ? (
+          <ChipRow end={filterBtn}>
+            <PillGroup segmented layoutId="fancy-line-phase" label="Line phase" value={linePhase} onChange={(v) => setLinePhase(v as LinePhase)} items={phaseItems} />
+          </ChipRow>
+        ) : null}
+        {scopes.length > 1 || !phased ? (
+          <ChipRow end={phased ? null : filterBtn}>
             {scopes.length > 1 ? (
               <PillGroup chips layoutId="fancy-scope" label="Scope" resetValue="-1" value={String(scope)} onChange={setScope}
-                className="min-w-0 flex-1"
                 items={scopes.map(([v, label]) => [v, v === "-1" ? "Match" : <span key={v} className="flex items-center gap-tight"><TeamBadge name={label} size="xs" />{abbr(label)}</span>] as [string, React.ReactNode])} />
-            ) : <span className="min-w-0 flex-1" />}
-            <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />
-          </div>
-          {keyList.length > 1 && (
-            <div className="px-gutter py-snug">
-              <PillGroup chips layoutId="fancy-market" label="Market" value={fm} onChange={setMarket} items={keyList} className="min-w-0" />
-            </div>
-          )}
-          {activeFilters.length > 0 && (
-            <ScrollRow className="flex items-center gap-snug px-gutter pb-snug" aria-label="Active filters">
-              {activeFilters.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => set(f.key === "mw" ? { mw: "" } : { mv: "" })} />)}
-              <button type="button" onClick={() => set({ mw: "", mv: "" })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
-            </ScrollRow>
-          )}
-        </StickyFilterBand>
-      ) : (
-        <div className="flex flex-col gap-tight">
-          {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
-            <div className="-mx-gutter flex min-w-0 items-center gap-snug border-b border-hairline px-gutter py-tight">
-              <PillGroup
-                segmented
-                layoutId="fancy-line-phase"
-                label="Line phase"
-                value={linePhase}
-                onChange={(v) => setLinePhase(v as LinePhase)}
-                className="min-w-0"
-                items={phaseItems}
-              />
-              <span className="ml-auto shrink-0">
-                <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />
-              </span>
-            </div>
-          ) : scopes.length > 1 ? null : (
-            <div className="-mx-gutter flex min-w-0 items-center justify-end gap-snug px-gutter py-tight">
-              <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />
-            </div>
-          )}
-          {scopes.length > 1 ? (
-            <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter py-tight">
-              <PillGroup chips layoutId="fancy-scope" label="Scope" resetValue="-1" value={String(scope)} onChange={setScope}
-                className="min-w-0 flex-1"
-                items={scopes.map(([v, label]) => [v, v === "-1" ? "Match" : <span key={v} className="flex items-center gap-tight"><TeamBadge name={label} size="xs" />{abbr(label)}</span>] as [string, React.ReactNode])} />
-              {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? null : <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />}
-            </div>
-          ) : null}
-          {activeFilters.length > 0 && (
-            <ScrollRow className="-mx-gutter flex items-center gap-snug px-gutter pb-tight" aria-label="Active filters">
-              {activeFilters.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => set(f.key === "mw" ? { mw: "" } : { mv: "" })} />)}
-              <button type="button" onClick={() => set({ mw: "", mv: "" })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
-            </ScrollRow>
-          )}
-        </div>
-      )}
+            ) : null}
+          </ChipRow>
+        ) : null}
+        {mode === "detail" && keyList.length > 1 ? <ChipRow><PillGroup chips layoutId="fancy-market" label="Market" value={fm} onChange={setMarket} items={keyList} /></ChipRow> : null}
+      </FilterBar>
       <FancyFilters open={filtersOpen} onOpenChange={setFiltersOpen} win={win} here={here} venueName={venueName} hasVenue={venueIdx.length > 0}
         onApply={({ win: w, here: h }) => set({ mw: w === 10 ? "" : String(w), mv: h ? "1" : "" })} />
 
