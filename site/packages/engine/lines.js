@@ -344,6 +344,24 @@ export function fixtureMoves(doc, fixture, now = Date.now()) {
   return (doc?.moves || []).filter((m) => m && m.open != null && m.line != null && Date.parse(m.start_utc) > now && sameFixture(m, fixture, doc)).sort((a, b) => (b.at || "").localeCompare(a.at || ""));
 }
 
+/**
+ * The site-wide tape of moved lines, from a doc that `withMoves` stamped: only moves whose new line a source still quotes, on matches that have not started, one per market (its latest move),
+ * newest first (the bigger share of the old line first among those of one run). `{ t, match, start_utc, ..., from, to, at }`.
+ */
+export function tickerMoves(doc, now = Date.now(), max = 24) {
+  const by = new Map();
+  const add = (t, l, moved) => {
+    if (!moved || moved.from === moved.to || !(Date.parse(l.start_utc) > now)) return;
+    const k = [t, l.match, l.start_utc, l.pid || l.player || l.key, l.stat || l.scope, l.team || "", l.inn || 0].join("|");
+    const { pid, player, stat, key, team, inn, fmt, match, start_utc } = l;
+    if (!by.has(k) || (moved.at || "") > (by.get(k).at || "")) by.set(k, { t, pid, player, stat, key, team, inn, fmt, match, start_utc, from: moved.from, to: moved.to, at: moved.at });
+  };
+  for (const l of doc?.lines || []) for (const b of l.books || []) if (!b.live) add("line", l, b.moved);
+  for (const l of doc?.fancy || []) if (!l.live) add("fancy", l, l.moved);
+  const share = (m) => Math.abs(m.to - m.from) / Math.max(1, Math.abs(m.from));
+  return [...by.values()].sort((a, b) => (b.at || "").localeCompare(a.at || "") || share(b) - share(a)).slice(0, max);
+}
+
 /** The best price of a side among the books quoting it, or null when none does (an exchange quotes Yes and No on lines a gap apart, so a line can be one-sided). */
 const bestPrice = (books, side) => { const p = books.map((b) => b[side]).filter((x) => x > 1); return p.length ? Math.max(...p) : null; };
 

@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Tape of moved lines under the header
+
+- **Path:** `site/src/components/app/line-ticker.tsx`, `site/src/components/app/line-moves.tsx` (`moveLabel`), `site/src/components/layout/Shell.tsx`, `site/packages/engine/lines.js` (`tickerMoves`), `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`
+- **Change:** adds `LineTape`, a 36 px moving strip of real pre-match line moves (market, old line, new line, change), at the maintainer's request. Green for up and red for down, as on a price tape; the "was 16.5" marks on rows stay amber.
+- **Callers:** Shell, on Fixtures, Player props and Fancy. Re-check at 375, 820 and 1440, and with reduced motion.
+
 ### 2026-12-23 — Fancy's date row sits where Player props' does
 
 - **Path:** `site/src/pages/Lists.tsx`

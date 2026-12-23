@@ -8,7 +8,7 @@ type Move = { t: "line" | "fancy"; player?: string; stat?: string; key?: string;
 
 const MAX = 6;
 const words = (k: string) => k.replace(/_bf$/, "").replace(/^(team|match)_/, "").replace(/_/g, " ");
-const what = (m: Move) => (m.t === "line" ? `${m.player ?? ""} ${((STATS as any)[m.stat || ""]?.label || m.stat || "").toLowerCase()}` : `${m.team ? `${m.team} ` : ""}${words(m.key || "")}`).trim();
+export const moveLabel = (m: Move) => (m.t === "line" ? `${m.player ?? ""} ${((STATS as any)[m.stat || ""]?.label || m.stat || "").toLowerCase()}` : `${m.team ? `${m.team} ` : ""}${words(m.key || "")}`).trim();
 
 /** One market, however many sources moved it: the latest move of each, so a line two books moved shows once. */
 export function distinctMoves(moves: Move[]): Move[] {
@@ -30,9 +30,9 @@ export function LineMovesStrip({ doc, fx, className }: { doc: any; fx: any; clas
         {shown.slice(0, MAX).map((m, i) => {
           const up = m.line > m.open;
           return (
-            <li key={i} className="inline-flex items-center gap-tight rounded-full bg-amber/15 px-snug py-hair text-footnote font-label text-amber" aria-label={`${what(m)} line moved ${up ? "up" : "down"} from ${m.open} to ${m.line}`}>
+            <li key={i} className="inline-flex items-center gap-tight rounded-full bg-amber/15 px-snug py-hair text-footnote font-label text-amber" aria-label={`${moveLabel(m)} line moved ${up ? "up" : "down"} from ${m.open} to ${m.line}`}>
               <svg viewBox="0 0 12 12" className={cn("size-3 shrink-0", !up && "rotate-180")} aria-hidden><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              <span className="max-w-40 truncate capitalize">{what(m)}</span>
+              <span className="max-w-40 truncate capitalize">{moveLabel(m)}</span>
               <span className="tabular-nums"><span className="opacity-70">{m.open}</span> → {m.line}</span>
             </li>
           );
