@@ -85,13 +85,15 @@ jobs:
           restore-keys: |
             site-dl7-${{ steps.day.outputs.d }}-
             site-dl7-  # an earlier day's archive stands in when today's download fails (it is only replaced by a download that validated)
-      - name: Download Base ball-by-ball and the people register (once a day, and when the records change)
+      - name: Download Base ball-by-ball and the registers (once a day, and when the records change)
         id: base_download
         if: steps.dl.outputs.cache-hit != 'true'
         continue-on-error: true
         run: |
           python scripts/download_base_archive.py .sitecache/all_json.zip
-          curl -fsSL --retry 3 -o .sitecache/people.csv "$BASE_DATA_URL/register/people.csv" || echo "::warning::people.csv unavailable, so no player photos"
+          for f in people.csv names.csv venues.csv venue_names.csv; do
+            curl -fsSL --retry 3 -o ".sitecache/$f" "$BASE_DATA_URL/register/$f" || echo "::warning::$f unavailable, so its register enrichment is skipped"
+          done
       - name: Keep today's Base download
         # The downloader creates the final path only after validating the ZIP and its members.
         if: steps.base_download.outcome == 'success'

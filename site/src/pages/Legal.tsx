@@ -108,7 +108,7 @@ export function TermsPage() {
       </ul>
 
       <h2>Software and data</h2>
-      <p>The website software is source-available under the Functional Source License. Match files keep the licence the canonical source publishes (CC BY-SA for those files). Photos belong to their owners.</p>
+      <p>The website software is source-available under the Functional Source License. Match data is derived from Cricsheet and distributed under the Open Data Commons Attribution License 1.0 (ODC-By 1.0); see the data licence for attribution and the source's current terms. Photos belong to their owners.</p>
 
       <h2>Liability</h2>
       <p>The site is provided free, as is. We are not liable for decisions you make from a number on the page, or for missed or stale data. If a part of these terms cannot be enforced, the rest still applies.</p>
