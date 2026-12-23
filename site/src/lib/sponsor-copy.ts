@@ -34,12 +34,15 @@ const counts = () => {
   if (!seen) { try { seen = JSON.parse(sessionStorage.getItem(KEY) ?? "{}") as Record<string, number>; } catch { seen = {}; } }
   return (seen ??= {});
 };
+/** Both say how the credit is paid, so they never share a screen. */
+const CREDIT = ["offer", "first_trade"];
 /** Which message each placement holds, so two ads on one screen never say the same thing. */
 const held = new Map<string, string>();
 
 /** The next message for a placement: not one another placement holds, then the least seen this visit, then one about this page, then chance. */
 export function nextCopy(slot: string, pathname: string): SponsorCopy {
   const others = new Set([...held].filter(([s]) => s !== slot).map(([, id]) => id)), n = counts();
+  if (CREDIT.some((id) => others.has(id))) CREDIT.forEach((id) => others.add(id));
   const [best] = SPONSOR_COPY
     .map((c) => ({ c, rank: [others.has(c.id) ? 1 : 0, n[c.id] ?? 0, c.fits?.test(pathname) ? 0 : 1, Math.random()] }))
     .sort((a, b) => { const i = a.rank.findIndex((v, k) => v !== b.rank[k]); return i < 0 ? 0 : a.rank[i]! - b.rank[i]!; });

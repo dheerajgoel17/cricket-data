@@ -3,10 +3,11 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useLocation } from "react-router-dom";
 import { track } from "@/lib/analytics";
 import { isDesignHost } from "@/lib/design-host";
-import { railPath, SPONSOR, sponsorAllowed, stripPath } from "@/lib/sponsor";
+import { orangeAt, railPath, SPONSOR, sponsorAllowed, stripPath } from "@/lib/sponsor";
 import { markCopySeen, nextCopy, type SponsorCopy } from "@/lib/sponsor-copy";
 import { useGeo } from "@/lib/useCountry";
 import { cn } from "@/lib/utils";
+import { SponsorMarket } from "./sponsor-market";
 import { TipRunIcon, TipRunLogo } from "./tiprun-logo";
 import "./sponsor-banner.css";
 
@@ -25,6 +26,12 @@ const Frames = ({ copy, say, className }: { copy: SponsorCopy; say?: boolean; cl
 function useCopy(slot: string, fixed?: SponsorCopy): SponsorCopy {
   const { pathname } = useLocation();
   return useMemo(() => fixed ?? nextCopy(slot, pathname), [slot, pathname, fixed]);
+}
+
+/** The card's look on this page, or the one given (the design catalogue). */
+function useLook(fixed?: "orange" | "dark") {
+  const { pathname } = useLocation();
+  return (fixed ? fixed === "orange" : orangeAt(pathname)) ? "sp-orange" : "";
 }
 
 const link = (slot: string, copy: SponsorCopy) => ({ href: SPONSOR.href, target: "_blank", rel: "noopener noreferrer sponsored", onClick: () => track("ad_click", { slot, source: SPONSOR.id, copy: copy.id }) });
@@ -54,10 +61,10 @@ function useAdView(slot: string, copy: string) {
 const Terms = () => <a href={SPONSOR.terms} target="_blank" rel="noopener noreferrer nofollow" className="relative z-10 underline underline-offset-2">TipRun’s terms apply</a>;
 
 /** The static banner, in the sponsor's own look, always labelled as an ad with its age limit and the risk. */
-export function SponsorCard({ slot, className, copy: fixed }: { slot: string; className?: string; copy?: SponsorCopy }) {
-  const copy = useCopy(slot, fixed);
+export function SponsorCard({ slot, className, copy: fixed, look: given }: { slot: string; className?: string; copy?: SponsorCopy; look?: "orange" | "dark" }) {
+  const copy = useCopy(slot, fixed), look = useLook(given);
   return (
-    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className={cn("tiprun-panel flex flex-col gap-snug p-inset", className)}>
+    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className={cn("tiprun-panel flex flex-col gap-snug p-inset", look, className)}>
       <div className="flex items-center justify-between gap-snug">
         <TipRunLogo />
         <span className="sp-muted shrink-0 text-caption">Sponsored · 18+</span>
@@ -75,10 +82,10 @@ export function SponsorCard({ slot, className, copy: fixed }: { slot: string; cl
 }
 
 /** Animated, the size of a match card: the second card in Home's match rail. The whole card is the link. */
-export function SponsorMatchCard({ slot, copy: fixed }: { slot: string; copy?: SponsorCopy }) {
-  const copy = useCopy(slot, fixed);
+export function SponsorMatchCard({ slot, copy: fixed, look: given }: { slot: string; copy?: SponsorCopy; look?: "orange" | "dark" }) {
+  const copy = useCopy(slot, fixed), look = useLook(given);
   return (
-    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex h-full flex-col justify-between gap-snug p-inset">
+    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className={cn("tiprun-panel relative flex h-full flex-col justify-between gap-snug p-inset", look)}>
       <div className="flex items-center justify-between gap-snug">
         <TipRunLogo />
         <span className="sp-muted shrink-0 text-caption">Sponsored · 18+</span>
@@ -111,11 +118,11 @@ export function SponsorStripBar({ slot, onClose, copy: fixed }: { slot: string; 
   );
 }
 
-/** Animated, tall and narrow: the desktop side column. The whole card is the link. */
+/** Animated, tall and narrow: the desktop side column, as tall as its place, with an example trading screen taking the room between the message and the button. The whole card is the link. */
 export function SponsorTowerCard({ slot, copy: fixed }: { slot: string; copy?: SponsorCopy }) {
   const copy = useCopy(slot, fixed);
   return (
-    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex flex-col gap-section p-inset">
+    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex h-full flex-col gap-stack p-inset">
       <div className="flex flex-col items-start gap-snug">
         <span className="sp-muted text-caption">Sponsored · 18+</span>
         <TipRunLogo />
@@ -124,7 +131,8 @@ export function SponsorTowerCard({ slot, copy: fixed }: { slot: string; copy?: S
         <Frames copy={copy} className="text-display leading-tight" />
         <span className="text-footnote">{copy.sub}</span>
       </div>
-      <a {...link(slot, copy)} className="sp-cta sp-shine flex min-h-control items-center justify-center text-callout outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">{copy.cta}</a>
+      <SponsorMarket key={copy.id} />
+      <a {...link(slot, copy)} className="sp-cta sp-shine mt-auto flex min-h-control items-center justify-center text-callout outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">{copy.cta}</a>
       <p className="sp-muted text-caption">Real-money trading: you can lose what you put in. <Terms />.</p>
     </aside>
   );
@@ -138,7 +146,7 @@ export function SponsorRail() {
   if (!(useSponsor() && railPath(pathname))) return null;
   return (
     <div data-rail className="hidden w-64 shrink-0 border-l border-hairline p-snug min-[1400px]:block">
-      <div className="sticky top-[calc(var(--header-h)+var(--space-snug))]"><SponsorTowerCard slot="side_rail" /></div>
+      <div className="sticky top-[calc(var(--header-h)+var(--space-snug))] h-[calc(100dvh-var(--header-h)-2*var(--space-snug))]"><SponsorTowerCard slot="side_rail" /></div>
     </div>
   );
 }

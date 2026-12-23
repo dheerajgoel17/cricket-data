@@ -18,7 +18,7 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 ### 2026-12-23 — Sponsor messages that change
 
 - **Path:** `site/src/lib/sponsor-copy.ts`, `site/src/components/app/sponsor-banner.tsx`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`
-- **Change:** the four sponsor creatives take their words from a pool of 11 messages: a new one on every page, one about the page first, never the same on two ads at once. The creatives accept a fixed `copy` for the catalogue, which shows every message. The welcome credit now says it is paid back as fee rebates. Look and sizes are unchanged.
+- **Change:** the four sponsor creatives take their words from a pool of 11 messages: a new one on every page, one about the page first, never the same on two ads at once. The creatives accept a fixed `copy` for the catalogue, which shows every message. The welcome credit now says it is paid back as fee rebates. The cards are the sponsor's orange on some pages and near-black on others (`orangeAt` in `lib/sponsor.ts`; the kit's white logo on both); the phone strip and the side column stay near-black. `SponsorTowerCard` fills the window's height, with an example trading screen (`sponsor-market.tsx`: price line, Yes / No, order book) that moves for 28 seconds and rests; reduced motion keeps it still.
 - **Callers:** Home, the phone strip, the side column and the static banner. Re-check the longest lines at 375.
 
 ### 2026-12-23 — Sponsor side column on desktop inside pages

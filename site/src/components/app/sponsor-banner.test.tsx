@@ -2,9 +2,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest";
 import { adsAllowed } from "@/lib/ads";
-import { railPath, sponsorAllowed, stripPath } from "@/lib/sponsor";
+import { orangeAt, railPath, sponsorAllowed, stripPath } from "@/lib/sponsor";
 import { markCopySeen, nextCopy, resetCopy, SPONSOR_COPY } from "@/lib/sponsor-copy";
 import { MemoryRouter, useNavigate } from "react-router-dom";
+import { examplePrice } from "./sponsor-market";
 import { SponsorBanner, SponsorRail, SponsorStrip } from "./sponsor-banner";
 
 const at = (country: string, region = "") => sponsorAllowed({ country, region });
@@ -133,6 +134,12 @@ describe("the messages", () => {
   it("differ between two ads on one screen", () => {
     for (let i = 0; i < 30; i++) { resetCopy(); expect(nextCopy("home_card", "/tips").id).not.toBe(nextCopy("phone_strip", "/tips").id); }
   });
+  it("never put the two credit messages on one screen", () => {
+    SPONSOR_COPY.filter((c) => !/credit/.test(c.sub)).forEach((c) => markCopySeen(c.id)); // the credit ones are due next
+    const first = nextCopy("home_card", "/").id;
+    expect(["offer", "first_trade"]).toContain(first);
+    expect(["offer", "first_trade"]).not.toContain(nextCopy("phone_strip", "/").id);
+  });
   it("carry on after a reload", () => {
     const first = nextCopy("side_rail", "/tips").id;
     markCopySeen(first);
@@ -149,4 +156,24 @@ test("the side column says something new on the next page", async () => {
   expect(["fifty", "player_call"]).toContain(said(ad)!.id);
   fireEvent.click(screen.getByRole("button", { name: "go" }));
   expect(said(screen.getByRole("complementary", { name: "Sponsored by TipRun" }))!.id).toBe("own_tip");
+});
+
+test("the side column's trading screen is marked as an example and its prices stay in range", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ country: "IN" }) }));
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/props"]}><SponsorRail /></MemoryRouter></QueryClientProvider>);
+  const screenEl = (await screen.findByText("Example, not live prices")).parentElement!;
+  expect(screenEl).toHaveAttribute("aria-hidden", "true");
+  const [, yes, no] = /Yes(\d+)¢No(\d+)¢/.exec(screenEl.textContent ?? "")!;
+  expect(Number(yes) + Number(no)).toBe(100);
+  for (let i = 0; i < 80; i++) { expect(examplePrice(i)).toBeGreaterThan(25); expect(examplePrice(i)).toBeLessThan(85); }
+});
+
+test("the cards are orange on some pages, and the side column never is", async () => {
+  for (const p of ["/", "/fancy", "/tips", "/team/3"]) expect(orangeAt(p), p).toBe(true);
+  for (const p of ["/props", "/fixture/x", "/fixture/x/fancy", "/player/42", "/leagues"]) expect(orangeAt(p), p).toBe(false);
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ country: "IN" }) }));
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/fancy"]}><SponsorRail /><SponsorBanner slot="fancy" /></MemoryRouter></QueryClientProvider>);
+  const [column, banner] = await screen.findAllByRole("complementary", { name: "Sponsored by TipRun" });
+  expect(column).not.toHaveClass("sp-orange");
+  expect(banner).toHaveClass("sp-orange");
 });

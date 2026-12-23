@@ -630,9 +630,10 @@ export function DesignSystemPage() {
           <EmptyState compact title="Couldn’t load props" body="Check the connection and try again." action={<Button type="button" variant="secondary" size="sm">Retry</Button>} />
         </PreviewFrame>
         <PreviewFrame title="SponsorBanner" description="A direct sponsor, in the sponsor’s own colours and type (scoped to its CSS file, never product tokens). Always marked Sponsored · 18+ with the risk. The message changes on every page; the strips below show all of them. Draws nothing where the viewer cannot sign up." canvasClassName="items-stretch" source="components/app/sponsor-banner.tsx">
-          <SponsorCard slot="design_system" copy={SPONSOR_COPY[0]} />
-          <div className="w-(--fixture-card)"><SponsorMatchCard slot="design_system" copy={SPONSOR_COPY[4]} /></div>
-          <div className="w-58"><SponsorTowerCard slot="design_system" copy={SPONSOR_COPY[7]} /></div>
+          <SponsorCard slot="design_system" copy={SPONSOR_COPY[0]} look="orange" />
+          <SponsorCard slot="design_system" copy={SPONSOR_COPY[2]} look="dark" />
+          <div className="w-(--fixture-card)"><SponsorMatchCard slot="design_system" copy={SPONSOR_COPY[4]} look="orange" /></div>
+          <div className="h-200 w-58"><SponsorTowerCard slot="design_system" copy={SPONSOR_COPY[7]} /></div>
           {SPONSOR_COPY.map((c) => <SponsorStripBar key={c.id} slot="design_system" copy={c} />)}
         </PreviewFrame>
         <PreviewFrame title="Note" description="How numbers are worked out — not warnings." source="components/app/note.tsx">
