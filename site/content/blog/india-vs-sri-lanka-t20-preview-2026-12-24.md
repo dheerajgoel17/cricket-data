@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-24"
-title: "India eye series lead in Cuttack as Sri Lanka seek response"
-excerpt: "India, 1-0 up after a five-wicket win in Rajkot, meet Sri Lanka in the second T20I at Barabati Stadium, Cuttack, with the hosts holding a 5-1 edge in the last 8 meetings."
+title: "India vs Sri Lanka, 2nd T20I: Cuttack hosts series leaders after Rajkot win"
+excerpt: "India lead the three-match T20I series after a five-wicket win in Rajkot and meet Sri Lanka again at Barabati Stadium, Cuttack."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,41 +10,46 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","SL vs IND 2026"]
-keyPoints: ["India have 3 wins in their last 5 T20Is; Sri Lanka have 2.","Barabati Stadium has hosted 35 matches, with an average first-innings score of 157."]
 previewFixture: "2026-12-24-india-v-sri-lanka"
-previewInputs: "ftbp95"
-previewUpdated: "2026-12-23T02:20Z"
+previewInputs: "mkrvhr"
+previewUpdated: "2026-12-23T03:20Z"
 ---
 
 ## Match overview
 
-The match is scheduled for 19:00 local time on 24 December 2026.
+India and Sri Lanka meet in the second T20I of their three-match series at Barabati Stadium, Cuttack, with India ahead after winning the opener in Rajkot by five wickets with 21 balls remaining.
 
-Al Jazeera reports that India, the reigning T20 world champions, are using the series to wrap up the year, while Sri Lanka arrive after a 2-1 ODI series defeat to the hosts.
+The same report notes that Kamindu Mendis made 58 from 26 balls and Lahiru Udara 45 for Sri Lanka, while Naman Dhir finished unbeaten on 28.
 
-*From: Al Jazeera.*
+*From: Al Jazeera, Cricinfo.*
 
 ## Venue, pitch and conditions
 
-Barabati Stadium has hosted 35 T20 matches, with an average first-innings score of 157 and a bat-first win percentage of 51.
+Barabati Stadium has hosted 35 matches, with an average first-innings score of 157 and a bat-first win percentage of 51; all 35 have been decided.
 
-NDTV Sports reports that elaborate security arrangements are in place for the Cuttack match.
+Odisha TV reports that both teams are due to arrive in Odisha on 23 December and stay in Bhubaneswar until 25 December ahead of the match at Barabati Stadium.
 
-*From: NDTV Sports.*
+*From: Odisha TV.*
 
 ## Form and head-to-head
 
-India have won 3 of their last 5 T20Is, including a five-wicket victory over Sri Lanka on 22 December, while Sri Lanka have won 2 of their last 5.
+India have won 3 and lost 2 of their last 5 T20Is, including a win over Sri Lanka on 22 December. Sri Lanka have won 2 and lost 3 of their last 5, with that defeat to India the most recent result.
 
-In the last 8 meetings in this format, India have won 5 and Sri Lanka 1, with 2 matches not decided.
+In the last 8 meetings in this format, India have won 5 and Sri Lanka 1, with 2 not decided.
+
+## Expected XIs
+
+Al Jazeera reports that Sanju Samson was left out of the series for Prabhsimran Singh, and that Shahbaz Ahmed and Mohammed Siraj are in the squad.
+
+*From: Al Jazeera.*
 
 ## Key players
 
-Al Jazeera's report on the opener singles out Axar Patel for career-best figures of 4-26, Abhishek Sharma for a 48 off 19 balls, and Vaibhav Sooryavanshi for a nine-ball 23, while Kamindu Mendis made a 26-ball 58 for Sri Lanka.
+The ICC reports that Varun Chakravarthy took 1/20 in Rajkot and said he wants to push for a place at the 2027 Cricket World Cup after a frustrating year of injuries.
 
-The ICC reports that Varun Chakravarthy took 1/20 in Rajkot and said he wants to push for a place in next year's 50-over World Cup, adding that he bowls in the Powerplay and at the death.
+Daily Excelsior reports that Sooryavanshi became the youngest cricketer to play a men's international in India, at 15 years and 270 days, during the first T20I in Rajkot.
 
-*From: ICC, Daily Excelsior, Al Jazeera.*
+*From: Al Jazeera, ICC, Daily Excelsior.*
 
 ## Sources and credits
 
@@ -53,5 +58,6 @@ This preview is our own summary of what these outlets published; team form, head
 - [India spinner reveals CWC27 goal after frustrating period](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/india-spinner-reveals-cwc27-goal-after-frustrating-period) (ICC)
 - [Sooryavanshi becomes youngest to play men’s Int’l cricket in India](https://www.dailyexcelsior.com/sooryavanshi-becomes-youngest-to-play-mens-intl-cricket-in-india/) (Daily Excelsior)
 - [India beat Sri Lanka by 5 wickets as Axar, Abhishek and Sooryavanshi shine](https://www.aljazeera.com/sports/2026/12/22/india-beat-sri-lanka-by-5-wickets-as-axar-abhishek-and-sooryavanshi-shine) (Al Jazeera)
+- [India, Sri Lanka players to get traditional Odia welcome at Bhubaneswar's Mayfair Hotel](https://odishatv.in/odisha/india-sri-lanka-players-to-get-traditional-odia-welcome-at-bhubaneswars-mayfair-hotel-12936825) (Odisha TV)
 - [India vs Sri Lanka T20 cricket series: Schedule, time, teams, livestreaming](https://www.aljazeera.com/sports/2026/12/21/india-sri-lanka-cricket-t20-series-schedule-time-teams-livestreaming) (Al Jazeera)
-- [Elaborate Security Arrangements In Place For India-Sri Lanka T20 Match In Cuttack](https://sports.ndtv.com/cricket/elaborate-security-arrangements-in-place-for-india-sri-lanka-t20-match-in-cuttack-12500467) (NDTV Sports)
+- [India beat Sri Lanka, India won by 5 wickets (with 21 balls remaining)](https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-1st-t20i-1529238/live-cricket-score) (Cricinfo)
