@@ -5,8 +5,8 @@ export const KIND_LABEL = ["not out", "bowled", "caught", "caught and bowled", "
 export const UNKNOWN_KIND = "not recorded";
 /** Bowler-credited kinds packed on a spell's `kd` (same order as KINDS[1:7] / parse.BOWL_KIND_ORDER). */
 export const BOWL_KIND_KEYS = ["bowled", "caught", "caught and bowled", "lbw", "stumped", "hit wicket"];
-/** Token names for slices (web `var(--tone)`, app `color[tone]`). `muted` → muted-foreground. */
-export const KIND_TONES = ["primary", "amber", "miss", "hit", "dnp", "muted"];
+/** Token names for slices, never two of one colour side by side (`hit` is the same green as `primary`) (web `var(--tone)`, app `color[tone]`). `muted` → muted-foreground. */
+export const KIND_TONES = ["primary", "amber", "miss", "foreground", "dnp", "muted"];
 
 export function kindLabel(k) {
   if (k == null || k < 0) return UNKNOWN_KIND;

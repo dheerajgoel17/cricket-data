@@ -96,3 +96,11 @@ def test_player_runs_short_of_the_line_in_a_shortened_match_are_void_unless_out(
 def test_player_runs_in_a_full_match_stand_as_before():
     m = match(players=players(22))
     assert settle_one(PLAYER, [], [m], scorecard=lambda _: card((120, 170, 9), (120, 160, 7)))["status"] == "lost"
+
+
+def test_a_dls_reduced_fancy_team_total_is_void_even_at_85_percent_overs():
+    # The reviewed Sydney Thunder case: 17 overs a side from a 20-over match,
+    # with DLS used. A fancy team total is void, unlike the book's 80% rule.
+    cut = card((102, 163, 6), (102, 163, 7), overs=20, dls=1)
+    out = settle_one({**TEAM, "side": "over", "line": 172.5}, [], [match(dls=1)], scorecard=lambda _: cut)
+    assert (out["status"], out["pnl_u"]) == ("void", 0)

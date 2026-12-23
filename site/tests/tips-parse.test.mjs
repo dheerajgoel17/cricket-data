@@ -317,6 +317,8 @@ test("team and match sixes are distinct with a fixture header", () => {
 test("an outcome caption is not a new tip; Holder PP Yes is player performance", () => {
   assert.notEqual(parseTipText("Void\nBAN W 20 Over Runs 148 Yes")?.intent, "tip");
   assert.notEqual(parseTipText("Straight loss\nBAN W 20 Over Runs 148 Yes")?.intent, "tip");
+  assert.notEqual(parseTipText("Loss BAN 10 Over Runs 66 Yes ✅️ Available at x.invalid")?.intent, "tip");
+  assert.notEqual(parseTipText("Done ✅️ SA 10 Over Runs 61 Yes ✅️ Available at x.invalid")?.intent, "tip");
   const pick = parseTipText("WI v NZ\nJason Holder PP Yes 52");
   assert.deepEqual([pick.kind, pick.player_name, pick.stat, pick.line], ["prop", "Jason Holder", "points", 51.5]);
 });

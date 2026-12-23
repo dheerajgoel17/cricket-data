@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { StatusLabel } from "@/components/app/status-label";
 import { FilterButton } from "@/components/app/chip";
-import { ScrollRow } from "@/components/app/scroll-row";
-import { useCallback, useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { Fragment, useCallback, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { ChartBarIcon, ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
@@ -29,13 +29,14 @@ import { arrangeFixtures, homeTeam } from "@/lib/priority";
 import { useFixtures } from "@/hooks/useEngine";
 import { loadJson, useData } from "@/lib/data";
 import { EmptyState } from "./empty-state";
-import { StickyFilterBand } from "./page";
 import { EMPTY_PHASE } from "./home-phase-bar";
 import { anyAge, byShard, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder, matchChipId, norm, otherHotCount, pool, prioritizeHotGroups } from "@/lib/hot-lines";
 import { lineHomePhase, type HomePhase } from "@/lib/home-phase";
 import { abbr, odds, shortVenue } from "@/lib/format";
 import { useLinesLive } from "@/hooks/useLinesLive";
+import { feedSpots } from "@/lib/sponsor";
 import { cn } from "@/lib/utils";
+import { SponsorFeed, useFeedAds } from "@/components/app/sponsor-banner";
 import { Button } from "@/components/ui/button";
 import { BookBadge } from "./book-badge";
 import { BookTable, SubLines, type SubLine } from "./book-table";
@@ -46,7 +47,6 @@ import { PillGroup } from "./pill-group";
 import { MiniBars, MiniBarsSlot, SCAN_ROW_GRID, ScanEdge } from "./mini-bars";
 import { ResultStamp, sideStamp } from "./result-stamp";
 import { MatchChip } from "./fixture-card";
-import { ActiveChip } from "./chip";
 import { ScreenerFilters } from "./screener-filters";
 import { PropStar } from "./star";
 import { resolveBookPlayer } from "@/lib/book-player";
@@ -55,6 +55,7 @@ import { BatterSpot, InPlayBadge, LineMove } from "./live-spot";
 import { PlayerAvatar } from "./portrait";
 import { DEFAULTS, activeFilters, clearFilter, enoughHistory, narrow, options, order, parseScreener, screenerParams, type Screener } from "@/lib/screener";
 import { T_ENTER } from "@/lib/motion";
+import { useKept } from "@/lib/use-kept";
 
 const MAX_ROWS = 30;
 type Win = "season" | "h2h" | "ven" | "l5" | "l10";
@@ -360,7 +361,7 @@ export function NbFitMark({ expected, modelProb, className }: { expected?: numbe
 }
 
 export function RateCell({ p, n }: { p: number | null; n?: number }) {
-  return <span className={cn("font-condensed text-body font-label tabular-nums", pctClass(p))}>{pct(p)}{n != null && n > 0 && n < 10 ? <span className="font-copy text-muted-foreground"> · {n}</span> : null}</span>;
+  return <span className={cn("min-[1400px]:whitespace-nowrap font-condensed text-body font-label tabular-nums", pctClass(p))}>{pct(p)}{n != null && n > 0 && n < 10 ? <span className="font-copy text-muted-foreground"> · {n}</span> : null}</span>;
 }
 
 /** Player deep-link used by PropLines dense + Home dense mix. */
@@ -407,11 +408,14 @@ function CompactPropItem({ r, soFar, out, linePhase }: { r: Row; soFar: SoFar | 
   );
 }
 
-function CompactPropList({ rows, soFarOf, outOf, linePhase }: { rows: Row[]; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean; linePhase?: LinePhase }) {
+function CompactPropList({ rows, soFarOf, outOf, linePhase, ads = [] }: { rows: Row[]; ads?: number[]; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean; linePhase?: LinePhase }) {
   return (
     <ul className="-mx-gutter">
-      {rows.map((r) => (
-        <CompactPropItem key={rowKey(r)} r={r} soFar={soFarOf(r)} out={outOf(r)} linePhase={linePhase} />
+      {rows.map((r, i) => (
+        <Fragment key={rowKey(r)}>
+          <CompactPropItem r={r} soFar={soFarOf(r)} out={outOf(r)} linePhase={linePhase} />
+          {ads.includes(i) ? <li className="px-gutter py-snug"><SponsorFeed slot={`props_feed_${ads.indexOf(i) + 1}`} /></li> : null}
+        </Fragment>
       ))}
     </ul>
   );
@@ -456,7 +460,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
                   </span>
                 </td>
                 {bars ? <td className={TD_MID}><PropBarsSlot r={r} soFar={soFar} out={out} /></td> : null}
-                <td className={cn(TD_MID, "font-condensed text-title font-label tabular-nums")}>{out ? "–" : <>{r.over > 1 && <Tick quiet value={r.over}>{r.stat === "caught" ? "Yes " : ""}{odds(r.over)}</Tick>}{r.under > 1 && <span className={cn("text-callout font-label text-muted-foreground", r.over > 1 && "ml-snug")}>{propSideLabel(r.stat, true)} {odds(r.under)}</span>}</>}</td>
+                <td className={cn(TD_MID, "min-[1400px]:whitespace-nowrap font-condensed text-title font-label tabular-nums")}>{out ? "–" : <>{r.over > 1 && <Tick quiet value={r.over}>{r.stat === "caught" ? "Yes " : ""}{odds(r.over)}</Tick>}{r.under > 1 && <span className={cn("text-callout font-label text-muted-foreground", r.over > 1 && "ml-snug")}>{propSideLabel(r.stat, true)} {odds(r.under)}</span>}</>}</td>
                 <td className={TD_MID}><RateCell p={r.season.p} n={r.season.played} /></td>
                 <td className={TD_MID}><RateCell p={r.h2h.p} n={r.h2h.played} /></td>
                 <td className={TD_MID} title={r.venue}><span className="grid min-w-0 gap-hair"><RateCell p={r.ven.p} n={r.ven.played} />{ground ? <span className="truncate text-caption text-muted-foreground">{ground}</span> : null}</span></td>
@@ -480,6 +484,7 @@ export type PropLinesDensity = "auto" | "compact" | "dense";
  */
 export function PropLines({
   rows, win = "l10", onWin, bars = true, soFarOf, outOf, density = "auto", linePhase,
+  ads,
 }: {
   rows: Row[];
   win?: Win;
@@ -489,6 +494,8 @@ export function PropLines({
   outOf: (r: Row) => boolean;
   density?: PropLinesDensity;
   linePhase?: LinePhase;
+  /** Rows of the compact list with an ad after them (`feedSpots`). */
+  ads?: number[];
 }) {
   const showCompact = density === "auto" || density === "compact";
   const showDense = density === "auto" || density === "dense";
@@ -497,7 +504,7 @@ export function PropLines({
     <>
       {showCompact ? (
         <div className={density === "auto" ? "lg:hidden" : undefined}>
-          <CompactPropList rows={rows} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} />
+          <CompactPropList rows={rows} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} ads={ads} />
         </div>
       ) : null}
       {showDense ? (
@@ -523,7 +530,7 @@ export function PropTable(props: { rows: Row[]; win: Win; onWin: (w: Win) => voi
 export function HotProps({ teams, start, fmt, archive, saved, archivedScore, phase, syncUrl }: { teams?: [string, string]; start?: string; fmt?: string; archive?: any; saved?: any; archivedScore?: any; phase?: HomePhase; syncUrl?: boolean } = {}) {
   // The screener's filters: in the URL on the Props page (a link or a refresh restores the view, and going to a player and back keeps it), plain state elsewhere (home, a fixture's own page).
   const [params, setParams] = useSearchParams();
-  const [local, setLocal] = useState<Screener>(DEFAULTS);
+  const [local, setLocal] = useKept<Screener>(`screener:${teams?.join() ?? ""}`, DEFAULTS);
   const urlState = !!syncUrl && !teams;
   const paramText = params.toString();
   const sc = useMemo(() => (urlState ? parseScreener(new URLSearchParams(paramText)) : local), [urlState, paramText, local]);
@@ -537,6 +544,7 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
     } else setLocal(next);
   }, [sc, urlState, setParams, params]);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const feedAds = useFeedAds();
   const { day, stat, win, bars, team } = sc;
   const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns, undefined, undefined, false, { start, fmt });
   const onThis = (r: Row) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: teams![0], b: teams![1], start, fmt }); // this match: the same two sides, a Test on any of its days, not the series' next game
@@ -638,24 +646,24 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
   const active = activeFilters(sc, { day: (d) => hotDayLabels().find(([k]) => k === d)?.[1] ?? d, match: (id) => choices.matches.find((m) => m.id === id)?.label ?? id });
   const calm = useReducedMotion();
   const priced = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : true)), [data, teams, start]);
-  if (!isLoading && !scoring && !priced.length && !otherDay && !quoted.length) return onFixture ? <EmptyState icon={<ChartBarIcon />} title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
+  if (!isLoading && !scoring && !priced.length && !otherDay && !quoted.length) return onFixture ? <EmptyState title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
   const waiting = !ordered.length && (isLoading || scoring); // rows are still coming in and none of those so far is in this window: not "no rows" yet
   const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   const filterBtn = <FilterButton count={active.length} onClick={() => setFiltersOpen(true)} />;
   const chipsRow = (
-    <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter py-tight">
-      <PillGroup chips layoutId="hot-stat" label="Prop type" resetValue={teams ? "all" : undefined} value={stat} onChange={(v) => update({ stat: v })} items={tabs} className="min-w-0 flex-1" />
-      {!showPhase ? filterBtn : null}
-    </div>
+    <FilterBar sticky={urlState} active={active.map((f) => ({ ...f, onRemove: () => update(clearFilter(sc, f.key)) }))} onClear={() => update({ ...DEFAULTS, stat: sc.stat })}>
+      {showPhase ? (
+        <ChipRow end={filterBtn}>
+          <PillGroup segmented layoutId="hot-line-phase" label="Line phase" value={linePhase} onChange={(v) => setLinePhase(v as LinePhase)} items={phaseItems} />
+        </ChipRow>
+      ) : null}
+      <ChipRow end={!showPhase ? filterBtn : null}>
+        <PillGroup chips layoutId="hot-stat" label="Prop type" resetValue={teams ? "all" : undefined} value={stat} onChange={(v) => update({ stat: v })} items={tabs} />
+      </ChipRow>
+    </FilterBar>
   );
-  const activeRow = active.length > 0 ? (
-    <ScrollRow className="-mx-gutter flex items-center gap-snug px-gutter pb-tight" aria-label="Active filters">
-      {active.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => update(clearFilter(sc, f.key))} />)}
-      <button type="button" onClick={() => update({ ...DEFAULTS, stat: sc.stat })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
-    </ScrollRow>
-  ) : null;
   return (
-    <section aria-label="Player props" className="flex flex-col gap-tight">
+    <section aria-label="Player props" className="flex flex-col gap-snug">
       {urlState && isLoading && <DateStripSkeleton flush />}
       {urlState && !isLoading && (
         <DateStrip layoutId="hot-day" label="Day" value={day} onChange={(v) => update({ day: v, match: "all" })} cells={hotDayCells()} flush />
@@ -666,46 +674,22 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
           label="Matches"
           value={pick}
           onChange={(v) => update({ match: v })}
-          className="w-auto max-w-full px-gutter"
+          className="-mx-gutter w-auto max-w-none px-gutter pt-tight"
           itemClassName="h-auto min-h-control whitespace-normal px-snug py-tight"
           items={[["all", "All"], ...matchChips.map((f) => [f.id, <MatchChip key={f.id} f={f} />] as [string, ReactNode])]}
         />
       )}
-      {showPhase ? (
-        <div className="-mx-gutter flex min-w-0 items-center gap-snug border-b border-hairline px-gutter py-tight">
-          <PillGroup
-            segmented
-            layoutId="hot-line-phase"
-            label="Line phase"
-            value={linePhase}
-            onChange={(v) => setLinePhase(v as LinePhase)}
-            className="min-w-0"
-            items={phaseItems}
-          />
-          <span className="ml-auto shrink-0">{filterBtn}</span>
-        </div>
-      ) : null}
-      {urlState ? (
-        <StickyFilterBand>
-          {chipsRow}
-          {activeRow}
-        </StickyFilterBand>
-      ) : (
-        <div className="flex flex-col">
-          {chipsRow}
-          {activeRow}
-        </div>
-      )}
+      {chipsRow}
       <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={update} choices={choices} />
       <AnimatedHeight>
         <motion.div key={`${day}-${linePhase}-${waiting ? "wait" : "rows"}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER, ease: "easeOut" }}>
         {waiting ? <RowsSkeleton /> : !rows.length ? (
           <div className="px-inset py-stack">
             <EmptyState
-              icon={<ChartBarIcon />}
               title={phase ? EMPTY_PHASE[phase].title : linePhase === "inplay" ? "No in-play lines" : active.length ? "No props match these filters" : "No rows in this window"}
-              body={phase ? EMPTY_PHASE[phase].body : linePhase === "inplay" ? "Switch to Pre-match for frozen lines, or wait for live prices." : active.length ? "Clear a filter to see the rest of the day's lines." : "Open Filters to widen the day, match or sample window."}
-              action={active.length ? <button type="button" className="text-callout font-label text-primary underline-offset-2 hover:underline" onClick={() => update({ ...DEFAULTS, stat: sc.stat })}>Clear filters</button> : undefined}
+              body={phase ? EMPTY_PHASE[phase].body : linePhase === "inplay" ? "Live prices show here as the books list them." : active.length ? "Clear a filter to see the rest of the day's lines." : "Open Filters to widen the day, match or sample window."}
+              action={active.length ? <Button variant="secondary" className="h-control rounded-full px-inset text-callout" onClick={() => update({ ...DEFAULTS, stat: sc.stat })}>Clear filters</Button>
+                : linePhase === "inplay" && showPhase ? <Button variant="secondary" className="h-control rounded-full px-inset text-callout" onClick={() => setLinePhase("pre")}>See pre-match</Button> : undefined}
             />
           </div>
         ) : (
@@ -715,6 +699,7 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
             onWin={(w) => update({ win: w })}
             bars={bars}
             linePhase={showPhase ? linePhase : undefined}
+            ads={feedAds ? feedSpots(rows.length, 5, 12) : undefined}
             soFarOf={soFarOf}
             outOf={(r) => lineNotIn(matchOf(r), asLine(r), identity)}
           />

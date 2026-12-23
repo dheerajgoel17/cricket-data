@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-22",
   "date": "2026-11-07",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CGC",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "45",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "KE",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "77",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "8IC",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "13",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "K6",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CJ3",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "16",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "KWP",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "2"
@@ -149,6 +156,7 @@
       "runs": "8",
       "runs_conceded": "25",
       "sixes": "1",
+      "source_player_id": "76G",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "H42",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "73G",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "2"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "FN0",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "3"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CMC",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "6",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "1EY",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "5",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "2PF",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "2ON",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "6",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "5M6",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "1",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "5XX",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "1"
@@ -339,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "1G9",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "73I",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "42",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "882",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "57",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "M0L",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73P",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2OV",
       "stumpings": "0",
       "team": "Rocks",
       "wickets": "0"

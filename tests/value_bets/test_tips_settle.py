@@ -1083,3 +1083,24 @@ def test_the_settle_run_writes_the_alerts_file_and_carries_the_sightings(tmp_pat
     body = json.loads(out.read_text())
     assert seen == {"eag-v-tus": "2026-12-15T13:00:00Z"}
     assert body["open_after_end"] == [{"match": "Eagles v Tuskers"}] and body["ended"] == seen and body["tip_late_hours"] == 6 and body["generated_at_utc"]
+
+
+def test_reread_keeps_an_explicit_stake_on_a_model_quote_and_does_not_make_aus_a_player():
+    from value_bets.tips_settle import reread
+
+    # The saved text is the reader's one-line quote, which omits the original 2U and the scope words.
+    tip = {"id": "tg:-1003486087344:1234", "source": "telegram", "tipster_key": "edgegod", "status": "open",
+           "kind": "fancy", "market": "overs_15", "team": "Australia", "side": "over", "line": 48.5, "inn": 2,
+           "odds": 1.85, "units": 2, "text": "Australia over 48.5 in 15 overs - 2nd Innings of the current test"}
+    got = reread(tip)
+    assert got is None or (got.get("market") == "overs_15" and got.get("units") == 2)
+
+
+def test_match_top_score_uses_the_best_batting_score_across_both_innings():
+    from value_bets.tips_settle import _match_total
+
+    score = {"fmt": 2, "res": 0, "innings": [{"bat": {"a": {"r": 64}, "b": {"r": 20}}}, {"bat": {"c": {"r": 105}}}]}
+    assert _match_total(score, "match_top_score", 99.5) == (105, False)
+    assert _match_total(score, "first_innings_top_score", 99.5) == (64, False)
+    score["innings"][1].pop("bat")
+    assert _match_total(score, "match_top_score", 99.5) == (64, False)

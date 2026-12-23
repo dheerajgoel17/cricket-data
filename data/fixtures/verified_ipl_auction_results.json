@@ -1,1 +1,546 @@
-[]
+[
+  {
+    "season": 2027,
+    "player": "Matheesha Pathirana",
+    "state": "sold",
+    "sold_inr": 280000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Sonny Baker",
+    "state": "sold",
+    "sold_inr": 240000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Siddharth Joon",
+    "state": "sold",
+    "sold_inr": 197500000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Bailapudi Yeswanth",
+    "state": "sold",
+    "sold_inr": 152500000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Nahid Rana",
+    "state": "sold",
+    "sold_inr": 150000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Ben Stokes",
+    "state": "sold",
+    "sold_inr": 140000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Dan Lawrence",
+    "state": "sold",
+    "sold_inr": 90000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "James Coles",
+    "state": "sold",
+    "sold_inr": 72000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Uday Saharan",
+    "state": "sold",
+    "sold_inr": 64000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Nehal Wadhera",
+    "state": "sold",
+    "sold_inr": 60000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Paul Walter",
+    "state": "sold",
+    "sold_inr": 52000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Samant Jakhar",
+    "state": "sold",
+    "sold_inr": 52000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Trent Boult",
+    "state": "sold",
+    "sold_inr": 52000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Mahli Beardman",
+    "state": "sold",
+    "sold_inr": 44000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Deepak Chahar",
+    "state": "sold",
+    "sold_inr": 40000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Shai Hope",
+    "state": "sold",
+    "sold_inr": 38000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Akash Deep",
+    "state": "sold",
+    "sold_inr": 32000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Anrich Nortje",
+    "state": "sold",
+    "sold_inr": 32000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Avesh Khan",
+    "state": "sold",
+    "sold_inr": 32000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Ravi Singh",
+    "state": "sold",
+    "sold_inr": 32000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Tushar Deshpande",
+    "state": "sold",
+    "sold_inr": 32000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Abishek Porel",
+    "state": "sold",
+    "sold_inr": 30000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Vikalp Tiwari",
+    "state": "sold",
+    "sold_inr": 26000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Nathan Smith",
+    "state": "sold",
+    "sold_inr": 20000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Rachin Ravindra",
+    "state": "sold",
+    "sold_inr": 20000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Shimron Hetmyer",
+    "state": "sold",
+    "sold_inr": 20000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Spencer Johnson",
+    "state": "sold",
+    "sold_inr": 20000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Tom Curran",
+    "state": "sold",
+    "sold_inr": 20000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Shahrukh Khan",
+    "state": "sold",
+    "sold_inr": 16000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Richard Gleeson",
+    "state": "sold",
+    "sold_inr": 15000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Dushmantha Chameera",
+    "state": "sold",
+    "sold_inr": 10000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Jaydev Unadkat",
+    "state": "sold",
+    "sold_inr": 10000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Nikhil Chaudhary",
+    "state": "sold",
+    "sold_inr": 10000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Sukhdeep Singh Bajwa",
+    "state": "sold",
+    "sold_inr": 10000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Tejasvi Dahiya",
+    "state": "sold",
+    "sold_inr": 8000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Rahul Tripathi",
+    "state": "sold",
+    "sold_inr": 7500000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Shamar Joseph",
+    "state": "sold",
+    "sold_inr": 7500000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Kartik Chadha",
+    "state": "sold",
+    "sold_inr": 6500000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Nitish Rana",
+    "state": "sold",
+    "sold_inr": 5000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Abhilash Shetty",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Aman Khan",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Aryaman Singh",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Ashwin Hebbar",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Badal Rawat",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Daksh Kamra",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Divyansh Joshi",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Emanjot Singh Chahal",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "JJ Basson",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Jhathavedh Subramanyan",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Kartik Yadav",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Kodimela Himateja",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Krish Bhagat",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Manvanth Kumar",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Md Kounain Quraishi",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Navpreet Singh",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Onkar Tarmale",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Prashant Veer",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Pratyush Kumar",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Pukhraj Mann",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Rahul Kumar",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Raj Limbani",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Rohan Rana",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "SDNV Prasad",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Sahil Parakh",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Sairaj Patil",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Vivek Shelar",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Yash Rathod",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  },
+  {
+    "season": 2027,
+    "player": "Yudhvir Singh",
+    "state": "sold",
+    "sold_inr": 3000000,
+    "official_url": "https://www.iplt20.com/auction/2027",
+    "final": true
+  }
+]

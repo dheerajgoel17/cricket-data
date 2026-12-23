@@ -6,7 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 import { DesignReference, TypographyReference, referenceSections } from "@/components/design-system/reference";
 import { MotionDemos } from "@/components/design-system/motion-demos";
 import { RowDensityDemos } from "@/components/design-system/row-density-demos";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeftIcon,
@@ -21,7 +21,10 @@ import { LeagueBadge, PlayerFace, TeamBadge, TeamFlag } from "@/components/app/b
 import { BroadcasterBadge } from "@/components/app/broadcaster-badge";
 import { FormChips } from "@/components/app/recent-form";
 import { BookTable } from "@/components/app/book-table";
-import { ActiveChip, Chip } from "@/components/app/chip";
+import { ActiveChip, Chip, FilterButton, RowEndLink } from "@/components/app/chip";
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
+import { GroundMark } from "@/components/app/ground-mark";
+import { InsightCard, RangeRow, RateRows, SplitBar } from "@/components/app/insight-cards";
 import { EmptyState } from "@/components/app/empty-state";
 import { FancyFilters } from "@/components/app/fancy-filters";
 import { Field, LiveForm, NativeSelect } from "@/components/app/forms";
@@ -29,8 +32,12 @@ import { HeroWash, sideAccent } from "@/components/app/hero-wash";
 import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
+import { LineTape } from "@/components/app/line-ticker";
+import { SPONSOR_COPY } from "@/lib/sponsor-copy";
+import { SponsorCard, SponsorMatchCard, SponsorStripBar, SponsorTowerCard } from "@/components/app/sponsor-banner";
 import { Note } from "@/components/app/note";
-import { AndroidAppBanner } from "@/components/app/android-app-banner";
+import { BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading, BlogTipCallout } from "@/components/app/blog-editorial";
+import { Card } from "@/components/ui/card";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
 import { ChartBars } from "@/components/app/chart";
@@ -109,6 +116,7 @@ const GROUPS: readonly { title: string; sections: readonly (readonly [string, st
   { title: "Reference", sections: referenceSections },
   { title: "Guidance", sections: [["rules", "Usage rules"]] },
 ] as const;
+const productPreviewColors = Object.fromEntries(Object.entries(tokens.color).map(([name, value]) => [`--${name}`, value])) as CSSProperties;
 
 const PAGE_BLURB: Record<string, string> = {
   type: "Satoshi for UI. Barlow Condensed for scoreboard figures.",
@@ -449,6 +457,16 @@ export function DesignSystemPage() {
         <div className="grid grid-cols-2 gap-snug sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {colors.map(([name, value]) => <Swatch key={name} name={name} value={String(value)} />)}
         </div>
+        <PreviewFrame title="InsightCard" description="Team and ground pages: one question a card. SplitBar for two shares of a whole, RateRows for separate rates, RangeRow for a usual range with its average.">
+          <div className="grid w-full gap-stack sm:grid-cols-3">
+            <InsightCard title="Who wins here" aside="Example"><SplitBar a={{ label: "Batting first", pct: 46 }} b={{ label: "Chasing", pct: 54 }} /></InsightCard>
+            <InsightCard title="Won batting first or chasing" aside="Example"><RateRows rows={[{ label: "Batting first", pct: 43, sub: "3 of 7" }, { label: "Chasing", pct: 77, sub: "10 of 13" }]} /></InsightCard>
+            <InsightCard title="Runs an innings" aside="Example"><RangeRow label="1st innings" low={110} high={184} avg={150} max={200} /></InsightCard>
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="GroundMark · RowEndLink" description="Our own ground picture (the ground page's crest); and the one extra link of a page, at the end of its pill row.">
+          <div className="flex items-center gap-stack"><GroundMark /><RowEndLink to="/competitions" label="All competitions">See all</RowEndLink></div>
+        </PreviewFrame>
         <PreviewFrame title="HeroWash" description="Hero-bound wash in document flow (app EntityHeroWash twin). Scrolls away with identity — not a fixed screen wash. Player / team heroes only. Sticky app chrome: BlurBar merge clear at rest, useChromeScrim solid elevated after scroll (fixture + player). Unknown sides soft-brand." source="components/app/hero-wash.tsx · engine/entity-accents.js · mobile ui/blur-bar.tsx" canvasClassName="items-stretch bg-background p-0">
           <div className="grid w-full gap-stack sm:grid-cols-2">
             <HeroWash accent={sideAccent("India")} className="overflow-hidden rounded-[var(--card-radius)] border border-hairline">
@@ -523,6 +541,9 @@ export function DesignSystemPage() {
           <Badge variant="hit">Hit</Badge>
           <Badge variant="pending">Open</Badge>
         </PreviewFrame>
+        <PreviewFrame title="LineTape" description="The tape under the header on Fixtures, Player props and Fancy: live match odds (red dot), then moved lines and moved prices, newest first; green up, red down. It stops under the pointer, on focus and with its button; a row to scroll with reduced motion. Example moves here.">
+          <div className="w-full min-w-0"><LineTape hrefOf={() => "/props"} moves={[{ what: "odds" as const, t: "line" as const, player: "Home", match: "Home v Away", start_utc: "", from: 2.01, to: 1.71 }, { what: "price" as const, t: "line" as const, player: "F Bowler", stat: "wickets", line: 1.5, match: "Home v Away", start_utc: "", from: 1.67, to: 1.83 }, ...[["A Batter", 23.5, 20.5], ["B Opener", 21.5, 22.5], ["C Keeper", 28.5, 24.5], ["D Finisher", 16.5, 17.5], ["E Captain", 26.5, 29.5]].map(([player, from, to]) => ({ what: "line" as const, t: "line" as const, player: player as string, stat: "runs", match: "Home v Away", start_utc: "", from: from as number, to: to as number }))]} /></div>
+        </PreviewFrame>
         <PreviewFrame title="LineMove" description="A book moved a pre-match line (amber, arrow = direction, 'was' = the line it left). Beside the name on prop and fancy rows; LineMovesStrip lists a match's moves above its tabs." source="components/app/live-spot.tsx">
           <div className="flex flex-wrap items-center gap-snug">
             <LineMove from={16.5} line={17.5} />
@@ -557,13 +578,22 @@ export function DesignSystemPage() {
           <Chip on={!chipOn} onClick={() => setChipOn((v) => !v)}>Wickets</Chip>
           <ActiveChip label="Format" value="T20" onRemove={() => undefined} />
         </PreviewFrame>
+        <PreviewFrame title="FilterBar + ChipRow" description="The control rows of every page: gutter, gaps, the button at the right and the applied filters are set here, never by the page. sticky puts it in the band under the header." source="components/app/filter-bar.tsx" canvasClassName="items-stretch">
+          <div className="w-full overflow-hidden px-gutter">
+            <FilterBar active={[{ key: "g", label: "Gender", value: "Men", onRemove: () => undefined }]} onClear={() => undefined}>
+              <ChipRow end={<FilterButton count={1} onClick={() => undefined} />}>
+                <PillGroup chips layoutId="ds-bar" label="Format" value={pill} onChange={setPill} items={[["t20", "T20"], ["odi", "ODI"], ["test", "Test"]]} />
+              </ChipRow>
+            </FilterBar>
+          </div>
+        </PreviewFrame>
         <PreviewFrame title="PillGroup — default" description="Parent filters; selected = primary fill." source="components/app/pill-group.tsx">
           <PillGroup layoutId="ds-pill" label="Format" value={pill} onChange={setPill} items={[["t20", "T20"], ["odi", "ODI"], ["test", "Test"]]} />
         </PreviewFrame>
         <PreviewFrame title="PillGroup — segmented" description="Raised thumb in a track (Over / Under).">
           <PillGroup segmented layoutId="ds-seg" label="Side" value={seg} onChange={setSeg} items={[["over", "Over"], ["under", "Under"]]} />
         </PreviewFrame>
-        <PreviewFrame title="PillGroup — sub" description="Quiet underline row. Put hairline on the parent. Fixture Props / Match Fancy use this for Pre-match | In-play (`linePhase`); on the In-play tab the In play line badge is hidden (Suspended still shows)." canvasClassName="items-end bg-background">
+        <PreviewFrame title="PillGroup — sub" description="Grey track, raised thumb: section and phase switches. Fixture Props / Match Fancy use this for Pre-match | In-play (`linePhase`); on the In-play tab the In play line badge is hidden (Suspended still shows)." canvasClassName="items-end bg-background">
           <div className="w-full border-b border-hairline">
             <PillGroup sub layoutId="ds-sub" label="Line phase" value={sub} onChange={setSub} items={[["inplay", "In-play"], ["pre", "Pre-match"]]} />
           </div>
@@ -603,7 +633,7 @@ export function DesignSystemPage() {
         <PreviewFrame title="DateStrip" description="Day filter on Props and Fancy: weekday over two-digit date, selected = primary pill behind the number + underline on the row hairline." source="components/app/date-strip.tsx" canvasClassName="items-end bg-background">
           <div className="w-full px-gutter"><DateStrip layoutId="ds-day" label="Day" value={day} onChange={setDay} cells={hotDayCells()} /></div>
         </PreviewFrame>
-        <PreviewFrame title="PillTabs" description="Twin of PillGroup for TabsContent panels." source="components/app/pill-tabs.tsx">
+        <PreviewFrame title="PillTabs" description="Section tabs: PillGroup sub over TabsContent panels. filters takes the page's sticky FilterBar." source="components/app/pill-tabs.tsx">
           <PillTabs layoutId="ds-tabs" value={tab} onChange={setTab} tabs={[["log", "Game log"], ["splits", "Splits"], ["hits", "When it hits"]]}>
             <p className="text-callout text-muted-foreground">Active panel: {tab}</p>
           </PillTabs>
@@ -625,6 +655,14 @@ export function DesignSystemPage() {
         <PreviewFrame title="Unknown / error" description="Same EmptyState job with a retry action.">
           <EmptyState compact title="Couldn’t load props" body="Check the connection and try again." action={<Button type="button" variant="secondary" size="sm">Retry</Button>} />
         </PreviewFrame>
+        <PreviewFrame title="SponsorBanner" description="A direct sponsor, in the sponsor’s own colours and type (scoped to its CSS file, never product tokens). Always marked Sponsored · 18+ with the risk. The message changes on every page; the strips below show all of them. Draws nothing where the viewer cannot sign up." canvasClassName="items-stretch" source="components/app/sponsor-banner.tsx">
+          <SponsorCard slot="design_system" copy={SPONSOR_COPY[0]} look="orange" />
+          <SponsorCard slot="design_system" copy={SPONSOR_COPY[2]} look="dark" />
+          <div className="w-(--fixture-card)"><SponsorMatchCard slot="design_system" copy={SPONSOR_COPY[4]} look="orange" /></div>
+          <div className="w-(--fixture-card)"><SponsorMatchCard slot="design_system" copy={SPONSOR_COPY[6]} look="dark" chart /></div>
+          <div className="h-200 w-58"><SponsorTowerCard slot="design_system" copy={SPONSOR_COPY[7]} /></div>
+          {SPONSOR_COPY.map((c) => <SponsorStripBar key={c.id} slot="design_system" copy={c} />)}
+        </PreviewFrame>
         <PreviewFrame title="Note" description="How numbers are worked out — not warnings." source="components/app/note.tsx">
           <Note title="Reading tip" items={["Fair price is 1 ÷ historical hit rate.", "Void and DNP rules stay intact across formats."]} />
         </PreviewFrame>
@@ -633,13 +671,26 @@ export function DesignSystemPage() {
 
     data: (
       <>
+        <PreviewFrame title="Blog editorial" description="Product dark tokens, article cards, tip callouts and one supporting table in report stories." source="components/app/blog-editorial.tsx · components/ui/card.tsx · components/ui/table.tsx" canvasClassName="items-stretch bg-background">
+          <div className="journal w-full max-w-2xl p-4" style={productPreviewColors}>
+            <BlogSectionHeading title="Tipster reports" detail="Updated with results" />
+            <Card className="gap-0 overflow-hidden rounded-md py-0 shadow-none">
+              <BlogCover src="/blog/covers/tipster-week.webp" alt="Weekly tipster report cover" />
+              <div className="p-inset"><p className="journal-kicker">Tipster reports</p><h3 className="text-title font-emphasis">Weekly tipster report</h3></div>
+            </Card>
+            <div className="journal-prose mt-4"><BlogKeyPoints items={["Wickets in hand change the shape of a chase.", "Compare the target with the overs still available."]} />
+              <BlogTipCallout meta="Open · The Fancy Desk · Example match" title="Batter over 24.5 runs" detail="Posted at a listed decimal price of 2.00. The outcome has not been graded." note="The batter is expected to open." />
+              <BlogDataTable head={["Day", "Story focus"]} rows={[["Monday", "Opening calls"], ["Tuesday", "Results and form"]]} />
+            </div>
+          </div>
+        </PreviewFrame>
         <PreviewFrame title="PageTitle + Crumbs" description="Drill-in hierarchy on desktop." source="components/app/page.tsx" canvasClassName="items-stretch bg-background">
           <div className="grid w-full gap-snug">
             <Crumbs items={[["Examples"], ["Example"]]} />
             <PageTitle sub="Supporting line in callout muted.">Example page title</PageTitle>
           </div>
         </PreviewFrame>
-        <PreviewFrame title="iOS controls" description="Large Title, filled / tinted / plain buttons (44 pt, press scale), segmented control, filled field, switch, material layer." source="components/ui/*" canvasClassName="items-stretch bg-background">
+        <PreviewFrame title="iOS controls" description="Large Title, filled / tinted / plain buttons (44 pt, press scale), segmented control, filled field, switch, opaque overlay surface. Web surfaces never blur what is behind them." source="components/ui/*" canvasClassName="items-stretch bg-background">
           <div className="grid w-full gap-stack">
             <h2 className="large-title">Large Title</h2>
             <div className="flex flex-wrap items-center gap-snug">
@@ -648,7 +699,7 @@ export function DesignSystemPage() {
             <Tabs defaultValue="a"><TabsList className="w-full"><TabsTrigger value="a">In play</TabsTrigger><TabsTrigger value="b">Pre-match</TabsTrigger><TabsTrigger value="c">Completed</TabsTrigger></TabsList></Tabs>
             <Input placeholder="Filled field" aria-label="Filled field" />
             <div className="flex items-center gap-snug"><Switch defaultChecked aria-label="On" /><Switch aria-label="Off" /></div>
-            <div className="material rounded-2xl p-stack text-callout">Material: blurred layer for menus, alerts, sheets, dock and toasts.</div>
+            <div className="overlay-surface rounded-2xl p-stack text-callout">Overlay surface: one opaque popover tone for menus, dialogs, sheets and toasts. No backdrop blur on the web.</div>
           </div>
         </PreviewFrame>
         <PreviewFrame title="StatTile + Panel" description="Glance figures and titled reference blocks." canvasClassName="items-stretch">
@@ -739,12 +790,6 @@ export function DesignSystemPage() {
           </div>
         </PreviewFrame>
 
-        <PreviewFrame title="AndroidAppBanner" description="OS-style smart app banner (icon · title/blurb · Download · × last) above the shell header. Android mobile web only — hidden from lg up, iPhone, standalone PWA, when the native package is already installed (getInstalledRelatedApps), and inside the app. × collapses for this visit only (sessionStorage); next visit promotes again. Download resolves the latest release APK (GitHub API) and starts the file download." source="components/app/android-app-banner.tsx · lib/android-app.ts" canvasClassName="items-stretch bg-background p-0">
-          <div className="w-full overflow-hidden rounded-lg border border-hairline">
-            <AndroidAppBanner force />
-            <div className="flex h-12 items-center gap-snug bg-background px-gutter text-callout font-label text-muted-foreground">Header sits under the banner</div>
-          </div>
-        </PreviewFrame>
         <PreviewFrame title="StickyFilterBand + flush header" description="Sticky chip/filter band under the shell header. When the band is the first surface under the bar, pair with useHeaderFlush(true) so the top bar uses bg-card and drops its hairline (Player, Match Fancy detail, Ground, Fixture tabs). Tab pages put their title in the shell via TabTitle (app AppHeader twin); /props does not flush." source="components/app/page.tsx + lib/header-slot.tsx" canvasClassName="items-stretch bg-background">
           <div className="w-full overflow-hidden rounded-lg border border-hairline">
             <div className="flex h-12 items-center gap-snug bg-card px-gutter text-callout font-label">Flush header (bg-card)</div>
@@ -982,6 +1027,7 @@ export function DesignSystemPage() {
             <li>All numbers on the site come from the engine / data — never from an LLM.</li>
             <li>Named type and space roles only on GOVERNED files (design-tokens.test.ts).</li>
             <li>Empty lists use EmptyState; tables use TABLE_HEAD + optional bleed.</li>
+            <li>The Blog uses the product's green and dark tokens with an editorial layout: no sidebar, a lead cricket story and a wide article column. <Link className="text-primary underline" to="/blog">View the Blog</Link>; its scoped rules and content contract live in <code className="text-foreground">docs/JOURNAL.md</code>.</li>
             <li>Web + app share jobs; native twins when DOM cannot run (Segmented, FlashList, blur).</li>
             <li>Before merge to main: centralize UI in shared components; ask before adding a variant; update the catalogue and <code className="text-foreground">docs/DESIGN_SYSTEM_CHANGELOG.md</code>.</li>
             <li>Docs: <code className="text-foreground">docs/DESIGN_SYSTEM.md</code>, <code className="text-foreground">docs/SITE.md</code>, <code className="text-foreground">.cursor/rules/design-system-centralization.mdc</code>.</li>

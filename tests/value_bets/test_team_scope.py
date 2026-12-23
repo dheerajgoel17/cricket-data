@@ -2,7 +2,7 @@
 import datetime as dt
 
 from cricket_site.sides import alike, find_scheduled, match_gender, scoped_sides
-from value_bets import archive
+from value_bets import archive, pipeline
 from value_bets.booklines import map_to_schedule
 from value_bets.names import TeamResolver, norm_team
 from value_bets.pipeline import resolve_events
@@ -106,3 +106,13 @@ def test_verified_fixture_aliases_require_the_original_date_and_opponent():
     assert scoped_sides("Zimbabwe A", "Republic of Ireland A", None, "male", "2026-11-18T07:30:00Z") == (
         "Zimbabwe A", "Ireland A")
     assert scoped_sides("Zimbabwe", "Republic of Ireland A", None, "male", "2026-11-18T07:30:00Z")[1] == "Republic of Ireland A"
+
+
+def test_super_smash_nicknames_resolve_to_base_sides_and_t20():
+    tres = TeamResolver({"male": {"Central Stags": 40, "Northern Districts": 68, "Northern Brave": 11},
+                               "female": {"Central Districts": 38, "Northern Districts": 38}})
+    assert tres.resolve("Central Districts Stags") == "Central Stags"
+    assert tres.resolve("Northern Districts Knights") == "Northern Districts"
+    assert tres.resolve("Central Hinds (Women)", "female") == "Central Districts"
+    assert scoped_sides("Central", "Wellington", "Super Smash", "male") == ("Central Stags", "Wellington")
+    assert pipeline.detect_fmt(["Super Smash. Women", "match winner"], False, None, None) == ("T20", "name")

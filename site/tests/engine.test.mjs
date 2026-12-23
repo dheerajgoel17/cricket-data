@@ -4,7 +4,7 @@ import { loadFixture, sum } from "./helpers.mjs";
 import { runPlan } from "@cricket/engine/plan.js";
 import { playerReport } from "@cricket/engine/props.js";
 import { howOutProfile } from "@cricket/engine/how-out.js";
-import { teamForm } from "@cricket/engine/form.js";
+import { teamForm, teamRecord } from "@cricket/engine/form.js";
 import { MATCH_MARKETS, dayReport, dayValues, marketReport, oversScore, selectMatches, teamFowReport, teamOversReport, teamTotalReport, topBatters } from "@cricket/engine/markets.js";
 
 const BROOK_F6 = [0, 2, 1, 0, 0, 3, 1, 0, 2, 0];
@@ -154,6 +154,22 @@ test("team form: last results in one format, oldest first", async () => {
   assert.ok(a.every((x) => /^\d+\/\d+/.test(x.own) && /^\d+\/\d+/.test(x.theirs)), "scores come from the innings");
   assert.equal(teamForm(store, alpha, 0, 3).length, 3, "closed headline is last 3");
   assert.deepEqual(teamForm(store, alpha, 3, 5), [], "no Hundred matches, and formats are never mixed");
+});
+
+test("team record: wins split by batting first and chasing, totals only from full games, one format", () => {
+  // team 1: bat first 180 won, bat first 120 lost, chased 150 won, a rain-short 60 batting first won (no total), a no result, and one ODI that must not count
+  const inn = (t, r) => [t, r, 5];
+  const store = { n: 6, M: { f: [0, 0, 0, 0, 0, 1], a: [1, 1, 2, 1, 1, 1], b: [2, 2, 1, 2, 2, 2], w: [1, 2, 1, 1, -1, 1], r: [0, 0, 0, 0, 2, 0], fi: [1, 1, 2, 1, 1, 1], q: [1, 1, 1, 0, 0, 1], pv: [0, 0, 0, 0, 0, 0],
+    d: ["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04", "2026-01-05", "2026-01-06"], e: [0, 0, 0, 0, 0, 0],
+    inn: [[inn(1, 180), inn(2, 160)], [inn(1, 120), inn(2, 121)], [inn(2, 150), inn(1, 151)], [inn(1, 60), inn(2, 50)], [], [inn(1, 300), inn(2, 200)]] } };
+  const r = teamRecord(store, 1, 0, 20);
+  assert.deepEqual([r.n, r.won, r.lost, r.other, r.winPct], [5, 3, 1, 1, 75]);
+  assert.deepEqual(r.first, { n: 3, won: 2, winPct: 66.7 });
+  assert.deepEqual(r.chase, { n: 1, won: 1, winPct: 100 });
+  assert.deepEqual(r.firsts.map((x) => x.runs), [180, 120]);
+  assert.deepEqual([r.firstAvg, r.concededAvg], [150, 150]);
+  const none = teamRecord(store, 1, 3, 20);
+  assert.deepEqual([none.n, none.winPct, none.firstAvg, none.first.winPct], [0, null, null, null]);
 });
 
 test("top batter counts sole vs tied", async () => {

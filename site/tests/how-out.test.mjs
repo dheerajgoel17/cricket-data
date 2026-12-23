@@ -34,3 +34,9 @@ test("bowler kd sums known spells and ignores totals-only rows", () => {
   assert.equal(p.unknown, 1);
   assert.deepEqual(p.buckets.map((b) => [b.key, b.n]), [["caught", 3], ["bowled", 1], ["caught and bowled", 1]]);
 });
+
+test("howOutSlices gives neighbouring kinds different colours", () => {
+  const tones = howOutSlices({ buckets: ["caught", "bowled", "caught and bowled", "stumped", "lbw"].map((key) => ({ key, n: 1 })) }).map((s) => s.tone);
+  assert.equal(new Set(tones).size, 5);
+  assert.ok(!(tones.includes("hit") && tones.includes("primary"))); // one green
+});

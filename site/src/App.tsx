@@ -3,7 +3,7 @@ import { Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate, usePar
 import { isBlogHost } from "@/lib/blog-host";
 import { Shell } from "@/components/layout/Shell";
 import { syncAds } from "@/lib/ads";
-import { AppSkeleton, PageSkeleton } from "@/components/app/skeletons";
+import { AppSkeleton, BlogPageSkeleton, PageSkeleton } from "@/components/app/skeletons";
 import { ErrorBoundary } from "@/components/app/error-boundary";
 import { HomePage } from "@/pages/Home";
 import { EmptyState } from "@/components/app/empty-state";
@@ -18,6 +18,7 @@ function NotFoundPage() {
   return (
     <EmptyState
       titleAs="h1"
+      art="search"
       title="Page not found"
       body="This address may have changed."
       action={<Button asChild variant="secondary" className="h-control rounded-full"><Link to="/">Back to fixtures</Link></Button>}
@@ -39,7 +40,7 @@ const AboutPage = page(() => import("@/pages/Simple"), "AboutPage"), PlayersPage
 const UmpiresPage = page(() => import("@/pages/Simple"), "UmpiresPage");
 const AuthCallbackPage = page(() => import("@/pages/AuthCallback"), "AuthCallbackPage");
 const PrivacyPage = page(() => import("@/pages/Legal"), "PrivacyPage"), TermsPage = page(() => import("@/pages/Legal"), "TermsPage"), DisclaimerPage = page(() => import("@/pages/Legal"), "DisclaimerPage");
-const TeamPage = lazy(() => import("@/pages/Markets").then((m) => ({ default: () => <m.MarketPage kind="team" /> })));
+const TeamPage = lazy(() => import("@/pages/Team").then((m) => ({ default: m.TeamPage })));
 const VenuePage = lazy(() => import("@/components/app/fixture-ground").then((m) => ({ default: m.VenueGroundPage })));
 const Umpire = lazy(() => import("@/pages/Umpire").then((m) => ({ default: m.UmpirePage })));
 const AdminAdsPage = page(() => import("@/pages/AdminAds"), "AdminAdsPage");
@@ -92,12 +93,12 @@ export function App() {
     return (
       <>
         <Analytics />
-        <ErrorBoundary><Suspense fallback={<AppSkeleton />}>
+        <ErrorBoundary><Suspense fallback={<BlogPageSkeleton />}>
           <Routes>
             <Route index element={<BlogIndexPage />} />
             <Route path="blog" element={<Navigate to="/" replace />} />
             <Route path="blog/:slug" element={<BlogRedirect />} />
-            <Route path=":slug" element={<BlogPostPage />} />
+            <Route path=":slug" element={<Suspense fallback={<BlogPageSkeleton article />}><BlogPostPage /></Suspense>} />
           </Routes>
         </Suspense></ErrorBoundary>
       </>
@@ -110,8 +111,8 @@ export function App() {
       <Analytics />
       <ErrorBoundary><Suspense fallback={<AppSkeleton />}>
         <Routes>
-          <Route path="blog" element={<BlogIndexPage />} />
-          <Route path="blog/:slug" element={<BlogPostPage />} />
+          <Route path="blog" element={<Suspense fallback={<BlogPageSkeleton />}><BlogIndexPage /></Suspense>} />
+          <Route path="blog/:slug" element={<Suspense fallback={<BlogPageSkeleton article />}><BlogPostPage /></Suspense>} />
           <Route element={<Shell />}>
             <Route index element={<HomePage />} />
             <Route path="tips" element={<TipsPage />} />

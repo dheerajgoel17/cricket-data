@@ -1,82 +1,27 @@
 {
- "female|Bangladesh Women|New Zealand Women|2026-12-20|batter_milestone||Nigar Sultana Joty 50+ yes|49.5|over": {
-  "edge": 0.2162,
-  "start_utc": "2026-12-20T22:00:00Z",
-  "alerted_at": "2026-12-18T19:14:33.749507+00:00"
+ "male|Brisbane Heat|Sydney Sixers|2026-12-26|batter_milestone||Josh Philippe 50+ no|49.5|under": {
+  "edge": 0.0737,
+  "start_utc": "2026-12-26T07:05:00Z",
+  "alerted_at": "2026-12-23T04:33:53.349248+00:00"
  },
- "female|Bangladesh Women|New Zealand Women|2026-12-20|top_batter_team|New Zealand Women|Brooke Halliday||": {
-  "edge": 0.0872,
-  "start_utc": "2026-12-20T22:00:00Z",
-  "alerted_at": "2026-12-18T19:14:33.749507+00:00"
+ "male|Brisbane Heat|Sydney Sixers|2026-12-26|batter_milestone||UT Khawaja 50+ no|49.5|under": {
+  "edge": 0.051,
+  "start_utc": "2026-12-26T07:05:00Z",
+  "alerted_at": "2026-12-23T05:33:56.025792+00:00"
  },
- "male|Abu Dhabi Knight Riders|Gulf Giants|2026-12-20|batter_runs||Sagar Kalyan under 15.5|15.5|under": {
-  "edge": 0.062,
-  "start_utc": "2026-12-20T14:30:00Z",
-  "alerted_at": "2026-12-19T01:35:22.131969+00:00"
+ "male|India|Sri Lanka|2026-12-24|batter_sixes||Ishan Kishan under 0.5|0.5|under": {
+  "edge": 0.1333,
+  "start_utc": "2026-12-24T13:30:00Z",
+  "alerted_at": "2026-12-23T11:34:05.843338+00:00"
  },
- "female|Bangladesh Women|New Zealand Women|2026-12-20|batter_milestone||Nigar Sultana 50+ yes|49.5|over": {
-  "edge": 0.0826,
-  "start_utc": "2026-12-20T22:00:00Z",
-  "alerted_at": "2026-12-19T03:33:46.356711+00:00"
+ "male|India|Sri Lanka|2026-12-24|batter_fours||Abhishek Sharma under 2.5|2.5|under": {
+  "edge": 0.0521,
+  "start_utc": "2026-12-24T13:30:00Z",
+  "alerted_at": "2026-12-23T11:34:05.843338+00:00"
  },
- "male|Brisbane Heat|Melbourne Stars|2026-12-21|batter_milestone||Glenn Maxwell 50+ no|49.5|under": {
-  "edge": 0.0649,
-  "start_utc": "2026-12-21T08:15:00Z",
-  "alerted_at": "2026-12-19T07:33:25.168414+00:00"
- },
- "female|Pakistan Women|West Indies Women|2026-12-20|batter_runs||Realeanna Grimmond under 21.5|21.5|under": {
-  "edge": 0.0675,
-  "start_utc": "2026-12-20T18:00:00Z",
-  "alerted_at": "2026-12-19T10:33:14.813722+00:00"
- },
- "male|Kuwait|Nepal|2026-12-21|batter_milestone||Meet Bhavsar 50+ yes|49.5|over": {
-  "edge": 0.1011,
-  "start_utc": "2026-12-21T03:15:00Z",
-  "alerted_at": "2026-12-19T19:18:37.391526+00:00"
- },
- "female|Bangladesh Women|New Zealand Women|2026-12-20|batter_milestone||Sharmin Akhter Supta 50+ yes|49.5|over": {
-  "edge": 0.0652,
-  "start_utc": "2026-12-20T22:00:00Z",
-  "alerted_at": "2026-12-19T23:35:46.650613+00:00"
- },
- "female|Bangladesh Women|New Zealand Women|2026-12-20|batter_milestone||Sharmin Akhter 50+ yes|49.5|over": {
-  "edge": 0.064,
-  "start_utc": "2026-12-20T22:00:00Z",
-  "alerted_at": "2026-12-19T23:35:46.650613+00:00"
- },
- "female|Bangladesh|New Zealand Women|2026-12-20|batter_milestone||Nigar Sultana Joty 50+ yes|49.5|over": {
-  "edge": 0.1274,
-  "start_utc": "2026-12-20T22:00:00Z",
-  "alerted_at": "2026-12-20T00:34:57.573102+00:00"
- },
- "male|Brisbane Heat|Melbourne Stars|2026-12-21|batter_milestone||GJ Maxwell 50+ no|49.5|under": {
-  "edge": 0.0614,
-  "start_utc": "2026-12-21T08:15:00Z",
-  "alerted_at": "2026-12-20T00:34:57.573102+00:00"
- },
- "female|Bangladesh|New Zealand Women|2026-12-20|batter_milestone||Sharmin Akhter Supta 50+ yes|49.5|over": {
-  "edge": 0.0651,
-  "start_utc": "2026-12-20T22:00:00Z",
-  "alerted_at": "2026-12-20T01:25:49.868374+00:00"
- },
- "female|Bangladesh|New Zealand Women|2026-12-20|batter_milestone||Sharmin Akhter 50+ yes|49.5|over": {
-  "edge": 0.0639,
-  "start_utc": "2026-12-20T22:00:00Z",
-  "alerted_at": "2026-12-20T01:25:49.868374+00:00"
- },
- "female|India U19-Women|Sri Lanka U19-Women|2026-12-20|batter_runs||Vimoksha Balasuriya under 13.5|13.5|under": {
-  "edge": 0.0587,
-  "start_utc": "2026-12-20T08:30:00Z",
-  "alerted_at": "2026-12-20T06:34:26.524832+00:00"
- },
- "female|India Women|South Africa Women|2026-12-22|batter_milestone||Sune Luus 50+ yes|49.5|over": {
-  "edge": 0.1871,
-  "start_utc": "2026-12-22T12:00:00Z",
-  "alerted_at": "2026-12-20T06:34:26.524832+00:00"
- },
- "female|India Women|South Africa Women|2026-12-22|batter_milestone||Harmanpreet Kaur 50+ no|49.5|under": {
-  "edge": 0.0551,
-  "start_utc": "2026-12-22T12:00:00Z",
-  "alerted_at": "2026-12-20T06:34:26.524832+00:00"
+ "male|India|Sri Lanka|2026-12-24|batter_fours||Ishan Kishan under 2.5|2.5|under": {
+  "edge": 0.0503,
+  "start_utc": "2026-12-24T13:30:00Z",
+  "alerted_at": "2026-12-23T11:34:05.843338+00:00"
  }
 }

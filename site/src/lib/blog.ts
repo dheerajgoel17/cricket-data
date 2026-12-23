@@ -44,7 +44,7 @@ export const BLOG_POSTS: BlogPost[] = sortBlogPosts(
       slug: doc.slug,
       title: doc.title,
       excerpt: doc.excerpt || "",
-      category: doc.category || "Journal",
+      category: doc.category || "Blog",
       date: doc.date || "",
       author: doc.author || "The Fancy Desk",
       cover: doc.cover || "/blog/covers/notebook.svg",
@@ -59,6 +59,14 @@ export const BLOG_POSTS: BlogPost[] = sortBlogPosts(
   }),
 ).filter((post) => post.slug) as BlogPost[];
 
+/** A story in two parts, cut at the section heading nearest its middle, for the ad between them. One with fewer than three headings after its opening stays whole. */
+export function splitStory(html: string): [string, string] {
+  const at = [...html.matchAll(/<h2[ >]/g)].map((m) => m.index).filter((i) => i > 0);
+  if (at.length < 3) return [html, ""];
+  const cut = at.reduce((best, i) => (Math.abs(i - html.length / 2) < Math.abs(best - html.length / 2) ? i : best));
+  return [html.slice(0, cut), html.slice(cut)];
+}
+
 export const getBlogPost = (slug?: string) => BLOG_POSTS.find((p) => p.slug === slug);
 export const getFeaturedPost = () => BLOG_POSTS.find((p) => p.featured) || BLOG_POSTS[0];
 export const getNextPosts = (slug: string, count = 2) => BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, count);
@@ -69,8 +77,8 @@ export const formatBlogDate = (date: string) => {
   return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 };
 
-/** The story's share title (the Journal masthead is the brand; the page title still names Fancy.cash for search). */
-export const blogDocumentTitle = (post?: BlogPost) => post ? `${post.title} | Fancy.cash` : "Fancy.cash Journal: cricket notes, markets and the stories around them";
+/** The story's share title keeps the Fancy.cash name for search. */
+export const blogDocumentTitle = (post?: BlogPost) => post ? `${post.title} | Fancy.cash` : "Fancy.cash Blog: cricket stories and analysis";
 
 /** "Today", "3d ago", else the date: stories are filed by day, so nothing finer is claimed. */
 export const blogAgo = (date: string, now = Date.now()) => {

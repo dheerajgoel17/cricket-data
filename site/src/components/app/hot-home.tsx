@@ -1,7 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import { feedSpots } from "@/lib/sponsor";
+import { SponsorFeed, useFeedAds } from "@/components/app/sponsor-banner";
 import { useNavigate } from "react-router-dom";
-import { ChartBarIcon } from "@heroicons/react/24/outline";
+import { Button } from "@/components/ui/button";
 import { modelSide, sideRate } from "@cricket/engine/props-view.js";
 import { sameFixture } from "@cricket/engine/lines.js";
 import { liveForFixture, lineNotIn, lineStanding } from "@cricket/engine/live.js";
@@ -22,6 +24,7 @@ import { HOME_TOP, mixHomeRows } from "@/lib/hot-lines";
 import { fancyRowPath } from "@/lib/fancy-path";
 import { lineHomePhase, phaseOf, type HomePhase } from "@/lib/home-phase";
 import { HomePropsSkeleton } from "./skeletons";
+import { useKept } from "@/lib/use-kept";
 
 type MixItem =
   | { kind: "player"; key: string; live: boolean; edge: number | null; p: number; r: any }
@@ -34,7 +37,7 @@ type FxBlock = { f: any; items: MixItem[] };
  * Compact scan list below `lg`; one dense mixed table from `lg` (not separate PropLines / FancyLines).
  * Fixture pages keep full PropLines / FancyLines.
  */
-export function HotHome({ phase }: { phase?: HomePhase } = {}) {
+export function HotHome({ phase, onPhase }: { phase?: HomePhase; onPhase?: (p: HomePhase) => void } = {}) {
   const nav = useNavigate();
   const live = useLiveDoc();
   const { identity } = useData();
@@ -86,10 +89,11 @@ export function HotHome({ phase }: { phase?: HomePhase } = {}) {
     return out;
   }, [fixtures, props, fancyById, live.data, phase]);
 
-  const [pick, setPick] = useState("");
+  const [pick, setPick] = useKept("home-fx", "");
   const sel = blocks.some((b) => b.f.id === pick) ? pick : (blocks[0]?.f.id || "");
   const block = blocks.find((b) => b.f.id === sel) || null;
 
+  const ads = useFeedAds() ? feedSpots(block?.items.length ?? 0, 5, 12) : [];
   const loading = !blocks.length && (isLoading || tomorrow.isLoading || today.scoring || tomorrow.scoring || !ready);
   return (
     <Section title="Props" count={blocks.reduce((n, b) => n + b.items.length, 0)} label="Props" className="gap-stack">
@@ -105,16 +109,18 @@ export function HotHome({ phase }: { phase?: HomePhase } = {}) {
           {block ? (
             <>
               <ul className="-mx-gutter lg:hidden">
-                {block.items.map((item) => item.kind === "player"
-                  ? <PropRow key={item.key} r={item.r} win="l10" wl="L10" soFar={soFarOf(item.r)} out={false} hideMatch />
+                {block.items.map((item, i) => <Fragment key={item.key}>{item.kind === "player"
+                  ? <PropRow r={item.r} win="l10" wl="L10" soFar={soFarOf(item.r)} out={false} hideMatch />
                   : (
-                    <li key={item.key} className="border-t border-hairline">
+                    <li className="border-t border-hairline">
                       <OverviewRow
                         r={item.r}
                         onOpen={() => nav(fancyRowPath(item.f.id, item.r))}
                       />
                     </li>
-                  ))}
+                  )}
+                  {ads.includes(i) ? <li className="px-gutter py-snug"><SponsorFeed slot={`home_feed_${ads.indexOf(i) + 1}`} /></li> : null}
+                </Fragment>)}
               </ul>
               <div className="hidden lg:block">
                 <HomeMixDenseTable
@@ -129,7 +135,8 @@ export function HotHome({ phase }: { phase?: HomePhase } = {}) {
         </div>
       ) : (
         <EmptyState
-          icon={<ChartBarIcon />}
+          art={phase === "live" ? "match" : "rows"}
+          action={phase && phase !== "pre" && onPhase ? <Button variant="secondary" className="h-control rounded-full px-inset text-callout" onClick={() => onPhase("pre")}>See pre-match</Button> : undefined}
           title={phase ? EMPTY_PHASE[phase].title : "No priced lines yet"}
           body={phase ? EMPTY_PHASE[phase].body : "Player props and fancy for today's fixtures show up here once the books list them."}
         />

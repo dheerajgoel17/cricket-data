@@ -18,7 +18,7 @@ draft: false
 
 Odds are **not** a promise. See [the glossary](/glossary) and \`80%\`.
 
-![A scorebook](/blog/covers/scorebook.svg "A caption")
+![A scorebook](/blog/covers/example.webp "A caption")
 
 | Overs | 80% | Stands? |
 | ---: | ---: | :--- |
@@ -44,7 +44,7 @@ raw <tag>
   assert.match(html, /<strong>not<\/strong>/);
   assert.match(html, /<a href="\/glossary">the glossary<\/a>/);
   assert.match(html, /<code>80%<\/code>/);
-  assert.match(html, /<figure class="fj-figure"><img src="\/blog\/covers\/scorebook.svg" alt="A scorebook" loading="lazy" \/><figcaption>A caption<\/figcaption><\/figure>/);
+  assert.match(html, /<figure class="fj-figure"><img src="\/blog\/covers\/example.webp" alt="A scorebook" loading="lazy" \/><figcaption>A caption<\/figcaption><\/figure>/);
   assert.match(html, /<div class="fj-table-wrap"[^>]*><table class="fj-table">/);
   assert.match(html, /<th scope="col">Overs<\/th>/);
   assert.match(html, /<td>50<\/td><td>40<\/td><td>Yes<\/td>/);

@@ -1,6 +1,10 @@
 {
  "aliases": {
   "edgegod": {
+   "abudhabifinals": {
+    "name": "Abu Dhabi Knight Riders",
+    "seen": 1
+   },
    "adelaide": {
     "name": "Adelaide Strikers",
     "seen": 1
@@ -38,10 +42,20 @@
     "seen": 2
    }
   },
+  "match_adda_plays": {
+   "hobart": {
+    "name": "Hobart Hurricanes",
+    "seen": 1
+   },
+   "slw": {
+    "name": "Sri Lanka Women",
+    "seen": 1
+   }
+  },
   "rocking_bets": {
    "sydney": {
     "name": "Sydney Sixers",
-    "seen": 1
+    "seen": 2
    }
   },
   "tc_edge": {
@@ -53,9 +67,17 @@
     "name": "Brisbane Heat",
     "seen": 1
    },
+   "eng": {
+    "name": "England",
+    "seen": 1
+   },
    "ind": {
     "name": "India",
     "seen": 1
+   },
+   "sa": {
+    "name": "South Africa",
+    "seen": 2
    },
    "sl": {
     "name": "Sri Lanka Women",
@@ -75,6 +97,10 @@
     "name": "Brisbane Heat",
     "seen": 2
    },
+   "renegades": {
+    "name": "Melbourne Renegades",
+    "seen": 1
+   },
    "stars": {
     "name": "Melbourne Stars",
     "seen": 1
@@ -93,6 +119,10 @@
    "adelaide": {
     "name": "Adelaide Strikers",
     "seen": 2
+   },
+   "hobart": {
+    "name": "Hobart Hurricanes",
+    "seen": 1
    }
   }
  }

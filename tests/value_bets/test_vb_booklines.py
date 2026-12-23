@@ -631,6 +631,26 @@ def test_the_old_line_carried_beside_the_new_one_does_not_hide_the_next_move():
     assert (m["open"], m["line"], m["n"]) == (16.5, 18.5, 2)
 
 
+def test_a_price_that_changes_at_the_same_line_is_tracked_from_its_opening_price():
+    from value_bets.booklines import track_prices
+
+    def at(over, line=16.5, start="2026-10-27T07:00:00Z", **extra):
+        d = _book(line, start=start)
+        d["lines"][0]["books"][0]["over"] = over
+        return {**d, **extra}
+    h = [dt.datetime(2026, 10, 27, i, tzinfo=dt.timezone.utc) for i in range(8)]
+    (m,) = track_prices(at(1.83), at(1.67), h[1])
+    assert (m["t"], m["pid"], m["stat"], m["source"], m["line"], m["open"], m["price"], m["n"], m["at"]) == ("line", "ab12", "fours", "bet365", 16.5, 1.67, 1.83, 1, "2026-10-27T01:00:00Z")
+    (same,) = track_prices(at(1.83), at(1.83, price_moves=[m]), h[2])
+    assert same == m  # nothing new: the time and the count stay
+    (m2,) = track_prices(at(1.95), at(1.83, price_moves=[m]), h[2])
+    assert (m2["open"], m2["price"], m2["n"], m2["at"]) == (1.67, 1.95, 2, "2026-10-27T02:00:00Z")
+    assert track_prices(at(1.67), at(1.95, price_moves=[m2]), h[3]) == []  # back to where it opened
+    assert track_prices(at(1.95, line=17.5), at(1.83, price_moves=[m]), h[2]) == []  # another line is another price (track_moves has it)
+    assert track_prices(at(1.95), at(1.83, price_moves=[m]), h[7]) == []  # started
+    assert track_prices(at(1.95), None, h[1]) == []
+
+
 def test_a_fancy_line_move_is_tracked_and_moves_go_with_their_match():
     from value_bets.booklines import track_moves
     def f(line):

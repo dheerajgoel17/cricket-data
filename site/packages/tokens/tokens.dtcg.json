@@ -192,14 +192,6 @@
       "$type": "color",
       "$value": "#0f0f0f"
     },
-    "material": {
-      "$type": "color",
-      "$value": "rgba(44, 44, 46, 0.72)"
-    },
-    "material-border": {
-      "$type": "color",
-      "$value": "rgba(255, 255, 255, 0.08)"
-    },
     "fill-field": {
       "$type": "color",
       "$value": "rgba(118, 118, 128, 0.24)"

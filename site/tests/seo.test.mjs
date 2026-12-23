@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { headTags, journalPosts, pages, render } from "../scripts/seo.mjs";
+import { headTags, journalPosts, pages, render, relatedPosts } from "../scripts/seo.mjs";
 import { ROUTES, UNLISTED, fullTitle, pageMeta, clipDesc, shareMetas, THEME, CARD_W, CARD_H } from "../src/lib/seo.js";
 
 const TPL = "<html><head><!--seo-head--></head><body><div id=\"root\"><!--seo-body--></div></body></html>";
+const BLOG_TPL = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const fx = [{ id: "2026-10-29-afghanistan-v-zimbabwe", a: "Afghanistan", b: "Zimbabwe", start: "2026-10-29T14:30Z", venue: "Sharjah Cricket Stadium, Sharjah", status: "Upcoming" }];
 const index = { players: { nm: ["A Name", "Harry Brook"] }, teams: [{ n: "India", g: 0 }, { n: "India", g: 1 }], events: ["Global T20 Canada 2026"], venues: ["Sharjah Cricket Stadium, Sharjah"] };
 const SITE = "https://fancy.cash";
@@ -61,19 +62,35 @@ test("every page gets its own title, description, canonical link and structured 
   assert.doesNotMatch(render(TPL, by[""]), /href="\/privacy|href="\/docs|href="\/terms/);
 });
 
-test("Fancy.cash Journal is pre-rendered: an index of stories and article pages with Article metadata and real tables", () => {
+test("Fancy.cash Blog pre-renders the reports without seed stories", () => {
   const by = Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: [] }));
-  const indexHtml = render(TPL, by.blog);
-  assert.match(indexHtml, /<title>Fancy\.cash Journal: cricket notes, markets and the stories around them<\/title>/);
+  const indexHtml = render(BLOG_TPL, by.blog);
+  assert.match(indexHtml, /<title>Fancy\.cash Blog: cricket stories and analysis<\/title>/);
+  assert.match(indexHtml, /<html lang="en" class="dark">/);
+  assert.match(indexHtml, /<meta name="color-scheme" content="dark"/);
+  assert.match(indexHtml, /<meta name="theme-color" content="#27da8e"/);
   assert.match(indexHtml, /<link rel="canonical" href="https:\/\/fancy\.cash\/blog"/);
-  assert.match(indexHtml, /href="\/blog\/the-notebook"/);
-  const article = render(TPL, by["blog/the-notebook"]);
-  assert.match(article, /<title>Cricket is a long conversation\. This is our notebook\. \| Fancy\.cash<\/title>/);
-  assert.match(article, /<meta property="og:type" content="article"/);
-  assert.match(article, /"@type":"BlogPosting"/);
-  assert.match(article, /<h1>Cricket is a long conversation\. This is our notebook\.<\/h1>/);
-  assert.match(article, /<table class="fj-table">/); // the story's Markdown table is in the crawler HTML
-  assert.ok(by["blog/the-80-percent-rule"] && by["blog/odds-are-a-price"] && by["blog/what-a-scorecard-misses"]);
+  assert.doesNotMatch(indexHtml, /href="\/blog\/reading-a-cricket-chase"/);
+  assert.match(indexHtml, /href="\/blog\/tipster-report-week"/);
+  assert.ok(!by["blog/reading-a-cricket-chase"] && !by["blog/reading-player-form"] && !by["blog/ground-context-in-cricket"]);
+  const report = render(BLOG_TPL, by["blog/tipster-report-month"]);
+  assert.match(report, /<html lang="en" class="dark">/);
+  assert.match(report, /<title>Monthly tipster report \| Fancy\.cash<\/title>/);
+  assert.match(report, /<meta property="og:image" content="https:\/\/fancy\.cash\/blog\/covers\/tipster-month\.webp"/);
+  assert.match(report, /<meta property="og:type" content="article"/);
+  assert.ok(by["blog/tipster-report-week"]);
+  assert.ok(!by["blog/not-a-story"]);
+});
+
+test("archived tipster report URLs from the sitemap get a pre-rendered page", () => {
+  const sm = ["/blog/tipster-report-week", "//fancy.cash/blog/tipster-report-week-2026-12-14", "/blog/tipster-report-month-2026-11", "/blog/tipster-report-month-2026-12", "/blog/not-a-story"];
+  const by = Object.fromEntries(pages({ site: SITE, index, fixtures: [], sitemap: sm }));
+  const week = render(BLOG_TPL, by["blog/tipster-report-week-2026-12-14"]);
+  assert.match(week, /<title>Weekly tipster report: 14–20 Dec 2026 \| Fancy\.cash<\/title>/);
+  assert.match(week, /<link rel="canonical" href="https:\/\/fancy\.cash\/blog\/tipster-report-week-2026-12-14"/);
+  assert.match(week, /<meta property="og:image" content="https:\/\/fancy\.cash\/blog\/covers\/tipster-week\.webp"/);
+  assert.match(render(BLOG_TPL, by["blog/tipster-report-month-2026-12"]), /Monthly tipster report: December 2026/);
+  assert.ok(by["blog/tipster-report-week"]);
   assert.ok(!by["blog/not-a-story"]);
 });
 
@@ -120,7 +137,7 @@ test("wrapped fixtures.json is unwrapped for SEO, and a wrap with no key does no
   writeFileSync(join(d2, "index.html"), TPL);
   writeFileSync(join(d2, "data/fixtures.json"), JSON.stringify(wrapped));
   writeFileSync(join(d2, "data/index.json"), JSON.stringify(index));
-  assert.equal(build(d2, SITE, ""), Object.keys(ROUTES).length + journalPosts().length, "no key: skip wrapped fixtures rather than throw");
+  assert.equal(build(d2, SITE, ""), Object.keys(ROUTES).length + journalPosts().length + 2, "no key: skip wrapped fixtures rather than throw");
 });
 
 test("the site address is SITE_URL, else the one in the sitemap the data build wrote", async () => {
@@ -133,4 +150,16 @@ test("the site address is SITE_URL, else the one in the sitemap the data build w
   writeFileSync(join(d, "sitemap.xml"), '<urlset><url><loc>https://fancy.cash/</loc></url><url><loc>https://fancy.cash/players</loc></url></urlset>');
   assert.equal(siteOf(d, ""), "https://fancy.cash");
   assert.equal(siteOf(d, "https://other.test/"), "https://other.test");
+});
+
+test("a blog story names its publisher as author, its real cover size and related stories", () => {
+  const list = pages({ site: "https://fancy.cash", index: {}, fixtures: [], sitemap: [] });
+  const posts = journalPosts();
+  const post = posts.find((p) => p.cover);
+  const html = render(BLOG_TPL, Object.fromEntries(list)[`blog/${post.slug}`]);
+  assert.match(html, /"author":\{"@type":"Organization"/);
+  assert.match(html, /<meta property="og:image:width" content="1672"/);
+  assert.match(html, /<meta property="article:published_time"/);
+  assert.match(html, /<nav aria-label="Related stories">/);
+  assert.ok(relatedPosts(post, posts).every((r) => r.slug !== post.slug));
 });

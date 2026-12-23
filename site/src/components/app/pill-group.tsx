@@ -4,6 +4,10 @@ import { motion, useReducedMotion } from "motion/react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 
+/** The grey track and raised thumb of a segmented control, shared with `PillTabs` so section tabs look the same on every page. */
+export const SEGMENT_TRACK = "h-auto w-full gap-0 rounded-[var(--chip-radius)] bg-fill-field p-0.5 md:w-fit md:max-w-full";
+export const SEGMENT_THUMB = "absolute inset-0 rounded-[var(--chip-radius)] bg-segment-thumb shadow-[0_3px_8px_rgba(0,0,0,0.12),0_3px_1px_rgba(0,0,0,0.04)]";
+
 /**
  * Single-select pill group (shadcn ToggleGroup). Variants:
  * - default / outlined: filled primary selected pill (parent filters)
@@ -38,11 +42,11 @@ export function PillGroup({ items, value, onChange, layoutId, label, className, 
   }, [value, reduce]);
   const thumb = reduce || !ready ? { duration: 0 } : { type: "spring" as const, stiffness: 500, damping: 38 };
   return (
-    <ToggleGroup ref={ref} type="single" value={value} onValueChange={(v) => { if (v) onChange(v); else if (resetValue != null && value !== resetValue) onChange(resetValue); }} variant="outline" spacing={segmented || sub ? 0 : 2} aria-label={label}
+    <ToggleGroup ref={ref} type="single" value={value} onValueChange={(v) => { if (v) onChange(v); else if (resetValue != null && value !== resetValue) onChange(resetValue); }} data-bleed={segmented || sub ? undefined : ""} variant="outline" spacing={segmented || sub ? 0 : 2} aria-label={label}
       className={cn("justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         segmented ? "h-control w-fit max-w-full rounded-[var(--chip-radius)] bg-card p-0.5"
           : chips ? "h-auto w-full gap-tight bg-transparent"
-          : sub ? "h-auto w-full gap-0 rounded-[var(--chip-radius)] bg-fill-field p-0.5 md:w-fit md:max-w-full"
+          : sub ? SEGMENT_TRACK
             : "h-auto w-full gap-tight bg-transparent",
         className)}>
       {items.map(([v, l]) => {
@@ -53,7 +57,7 @@ export function PillGroup({ items, value, onChange, layoutId, label, className, 
             className={cn(
               "group relative shrink-0 font-label transition-colors",
               chips
-                ? "h-8 rounded-[var(--chip-radius)] border! border-hairline! bg-transparent! px-3 text-footnote text-muted-foreground! shadow-none hover:text-foreground! data-[state=on]:border-action! data-[state=on]:bg-card! data-[state=on]:text-foreground!"
+                ? "h-control rounded-[var(--chip-radius)] border! border-hairline! bg-transparent! px-3.5 text-callout text-muted-foreground! shadow-none hover:text-foreground! data-[state=on]:border-action! data-[state=on]:bg-card! data-[state=on]:text-foreground!"
               : sub
                 ? "h-8 grow shrink-0 basis-auto whitespace-nowrap rounded-[var(--chip-radius)] border-0 bg-transparent px-3 text-callout shadow-none data-[spacing=0]:rounded-[var(--chip-radius)] data-[spacing=0]:first:rounded-[var(--chip-radius)] data-[spacing=0]:last:rounded-[var(--chip-radius)] hover:bg-transparent hover:text-foreground data-[state=on]:bg-transparent data-[state=on]:text-foreground data-[state=off]:text-muted-foreground"
                 : outlined
@@ -64,7 +68,7 @@ export function PillGroup({ items, value, onChange, layoutId, label, className, 
               itemClassName,
             )}>
             {on && !sub && !chips && <motion.span layoutId={layoutId} aria-hidden className={cn("absolute inset-0 rounded-[var(--chip-radius)]", segmented ? "bg-secondary shadow-sm" : "bg-action")} transition={thumb} />}
-            {on && sub && <motion.span layoutId={layoutId} aria-hidden className="absolute inset-0 rounded-[var(--chip-radius)] bg-segment-thumb shadow-[0_3px_8px_rgba(0,0,0,0.12),0_3px_1px_rgba(0,0,0,0.04)]" transition={thumb} />}
+            {on && sub && <motion.span layoutId={layoutId} aria-hidden className={SEGMENT_THUMB} transition={thumb} />}
             <span className="relative flex items-center gap-hair">{l}{clearable && <XMarkIcon className="size-3.5 shrink-0 opacity-70" aria-hidden />}</span>
           </ToggleGroupItem>
         );

@@ -80,6 +80,17 @@ describe("useHomeRail", () => {
     expect(result.current.priced.fixtures.some((f: any) => f.a === "Namibia")).toBe(true);
   });
 
+  it("shows a toss-complete match under In play before the first ball", async () => {
+    const { result } = run();
+    feeds.fixtures.resolve(SCHEDULE); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);
+    const body: any = liveBody(["Namibia", "Oman", 1, "live"]);
+    body.matches[0].teams = body.matches[0].teams.map((t: any) => ({ ...t, display: "", runs: null, wkts: null }));
+    body.matches[0].summary = "Namibia opt to Bowl";
+    feeds.live.resolve(body);
+    await flush();
+    expect(names({ current: result.current.rail })[0]).toBe("Namibia v Oman");
+  });
+
   it("keeps a live Test at stumps on Home, whatever the old home-strip flag said", async () => {
     const { result } = run();
     const test = fx("Australia", "New Zealand", -1, { fmt: "Test", id: "ausnz" });

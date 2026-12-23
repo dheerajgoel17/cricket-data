@@ -605,7 +605,7 @@
           "id": "w1",
           "text": "Melbourne Stars 3 Wkt Runs\n\n80 Not 🔻",
           "want": "entry",
-          "rules": "chatter",
+          "rules": "entry",
           "plays": [
             [
               "fow_3",
@@ -621,8 +621,7 @@
               "intent": "entry"
             }
           ],
-          "state": "hold",
-          "parser_misses": true
+          "state": "accept"
         }
       ]
     }

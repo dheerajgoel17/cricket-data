@@ -212,7 +212,7 @@ export function classifyTipIntent(raw, pick) {
   if (!hasPick || CONDITIONAL_ENTRY.test(t)) return "commentary";
   const caption = tipCaption(t);
   if (/^[^\n]{1,80}\bpinned\s+«/i.test(caption) ||
-      /^\W*(?:void(?:ed)?(?!\s+if\b)|straight\s+loss|settled\s+(?:won|lost|void))\b/i.test(t) || isRecapPost(t) || CASHOUT.test(caption) || ADJUSTMENT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
+      /^\W*(?:void(?:ed)?(?!\s+if\b)|straight\s+loss|loss(?!\s+remov)(?=[^\n]*\d)|(?:easily\s+)?done(?=\s*[✅❌])|settled\s+(?:won|lost|void))\b/i.test(t) || isRecapPost(t) || CASHOUT.test(caption) || ADJUSTMENT.test(caption) || RECAP.test(caption) || SLIP.test(caption)) return "result_update";
   return "tip";
 }
 

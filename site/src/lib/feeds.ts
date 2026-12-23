@@ -180,9 +180,9 @@ export async function loadInplay(now = Date.now()): Promise<any | null> {
 }
 
 /** One match's logged source prices as chart series ({ asOf, fav, match[], session[], lambi[] }) from /api/market, or null when the route is down. The sides are the live source's own names. */
-export async function loadMarket(a: string, b: string, start: string, id = ""): Promise<any | null> {
+export async function loadMarket(a: string, b: string, start: string, id = "", brief = false): Promise<any | null> {
   try {
-    const r = await fetch(`/api/market?${new URLSearchParams({ a, b, start, ...(id ? { id } : {}) })}`, { credentials: "same-origin", headers: { accept: "application/json" } });
+    const r = await fetch(`/api/market?${new URLSearchParams({ a, b, start, ...(id ? { id } : {}), ...(brief ? { brief: "1" } : {}) })}`, { credentials: "same-origin", headers: { accept: "application/json" } });
     return r.ok ? await readJson(r) : null;
   } catch { return null; }
 }

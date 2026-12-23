@@ -27,6 +27,17 @@ test("Athapaththu (playing name) resolves to AC Jayangani, not a namesake", asyn
   assert.equal(rz.player("Jayangani", { gender: 1 })?.name, "AC Jayangani");
 });
 
+test("an alias for an initials name beats a same-surname namesake for the full and short spellings", async () => {
+  const extra = structuredClone(data);
+  extra["index.json"].players = {
+    id: ["ig", "su"], nm: ["LU Igalagamage", "Shakthi Udara"], g: [0, 0], last: ["2026-11-17", "2026-09-13"], n: [40, 37], tm: [0, 0], fm: [1, 1],
+  };
+  extra["index.json"].aliases = { 0: ["Lahiru Udara"] };
+  extra["index.json"].teams = [{ n: "Sri Lanka", g: 0 }, { n: "Other", g: 0 }];
+  const rz = new Resolver(await createStore({ fetchJson: async (p) => structuredClone(extra[p]) }));
+  for (const q of ["Lahiru Udara", "L Udara"]) assert.equal(rz.players(q, { team: 0 })[0].name, "LU Igalagamage", q);
+});
+
 test("a given name and a short surname prefix beat a popular Shah", async () => {
   const extra = structuredClone(data);
   extra["index.json"].players = {

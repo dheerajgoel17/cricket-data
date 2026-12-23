@@ -5,6 +5,24 @@ import { routeShape } from "@/lib/skeleton-routes";
 
 // Skeletons shaped like the real content (same row heights, radii and grids), so the page does not jump when data arrives.
 
+export function BlogPageSkeleton({ article = false }: { article?: boolean }) {
+  return <div className="journal journal-page-loading" role="status" aria-label="Loading Blog">
+    <div className="journal-masthead"><div className="mx-auto flex h-header max-w-7xl items-center px-gutter text-title font-emphasis">fancy.cash</div></div>
+    <div className="journal-nav-bar"><div className="mx-auto flex h-13 max-w-7xl items-center gap-inset px-gutter" aria-hidden><Skeleton className="h-3 w-12" /><Skeleton className="h-3 w-16" /><Skeleton className="h-3 w-20" /></div></div>
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-section px-gutter py-section" aria-hidden>
+      {article ? <div className="journal-loading-article flex w-full flex-col gap-stack">
+        <Skeleton className="h-3 w-28" /><Skeleton className="h-9 w-4/5" /><Skeleton className="h-3 w-56 max-w-full" />
+        <div className="journal-loading-cover" /><Skeleton className="h-16 w-full" />
+      </div> : <>
+        <Skeleton className="h-8 w-72 max-w-full" />
+        <Skeleton className="h-6 w-40" />
+        <div className="journal-report-grid">{[0, 1].map((n) => <div key={n} className="overflow-hidden bg-card"><div className="journal-loading-cover" /><div className="grid gap-snug p-inset"><Skeleton className="h-3 w-32" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-3 w-1/2" /></div></div>)}</div>
+        <div className="grid gap-hair">{[0, 1, 2].map((n) => <div key={n} className="flex items-center gap-inset bg-card p-inset"><div className="grid flex-1 gap-snug"><Skeleton className="h-3 w-20" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-3 w-1/2" /></div><Skeleton className="h-16 w-24" /></div>)}</div>
+      </>}
+    </main>
+  </div>;
+}
+
 /** Props / trends list rows: photo, two text lines, so-far pill, edge. */
 export function RowsSkeleton({ rows = 6 }: { rows?: number }) {
   return (
@@ -29,11 +47,11 @@ export function RowsSkeleton({ rows = 6 }: { rows?: number }) {
 /** Day strip (DateStrip): weekday over a date circle on the row hairline, edge to edge — same height as the real strip. */
 export function DateStripSkeleton({ cells = 7, flush }: { cells?: number; flush?: boolean }) {
   return (
-    <div data-skeleton="date-strip" aria-hidden className={cn("-mx-gutter flex items-start overflow-hidden border-b border-hairline px-gutter", flush && "-mt-stack")}>
+    <div data-skeleton="date-strip" aria-hidden className={cn("-mx-gutter flex items-start overflow-hidden border-b border-hairline px-gutter lg:mx-0 lg:h-control lg:w-160 lg:max-w-full lg:items-center lg:rounded-full lg:border-b-0 lg:bg-card", flush && "max-lg:-mt-stack")}>
       {Array.from({ length: cells }, (_, i) => (
-        <div key={i} className="flex w-[calc(100%/7)] flex-none flex-col items-center gap-tight pb-snug pt-snug" style={{ opacity: 1 - i * 0.08 }}>
+        <div key={i} className="flex w-[calc(100%/7)] flex-none flex-col items-center gap-tight pb-snug pt-snug lg:py-0" style={{ opacity: 1 - i * 0.08 }}>
           <Skeleton className="h-3 w-8" />
-          <Skeleton className="size-6 rounded-full" />
+          <Skeleton className="size-6 rounded-full lg:hidden" />
         </div>
       ))}
     </div>
@@ -263,12 +281,11 @@ export function PlayerSkeleton() {
 export function GroundSkeleton() {
   return (
     <div data-skeleton="ground" aria-hidden className="flex flex-col gap-stack">
-      <Skeleton className="h-6 w-56" />
-      <Skeleton className="h-3.5 w-40" />
-      <div className="grid grid-cols-2 gap-snug sm:grid-cols-4">
-        {[0, 1, 2, 3].map((n) => <Skeleton key={n} className="h-[72px] rounded-2xl" />)}
+      <div className="flex items-center gap-stack py-stack"><Skeleton className="size-16 rounded-full md:size-24" /><div className="grid gap-tight"><Skeleton className="h-6 w-56" /><Skeleton className="h-3.5 w-32" /></div></div>
+      <Skeleton className="h-14 rounded-2xl" />
+      <div className="grid gap-stack lg:grid-cols-2">
+        {[0, 1, 2, 3].map((n) => <Skeleton key={n} className="h-40 rounded-2xl" />)}
       </div>
-      <ListSkeleton rows={4} />
     </div>
   );
 }

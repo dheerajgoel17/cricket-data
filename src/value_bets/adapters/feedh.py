@@ -324,6 +324,17 @@ def _ou(market: dict) -> tuple[float, dict[str, float]] | None:
     return (line, sides) if line is not None and len(sides) == 2 else None
 
 
+def _yes_no(market: dict) -> dict[str, float] | None:
+    """-> {"over": yes price, "under": no price} of a two-sided Yes/No market, else None."""
+    sides = {}
+    for o in market.get("outcomes") or []:
+        d, p = (o.get("description") or "").strip().lower(), _price(o)
+        if d not in ("yes", "no") or p is None:
+            return None
+        sides["over" if d == "yes" else "under"] = p
+    return sides if len(sides) == 2 else None
+
+
 def _named(market: dict) -> list[tuple[str, float]]:
     """[(outcome name, decimal price)] of open named runners (top batter/bowler)."""
     out = []
@@ -390,8 +401,8 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
     pending_fours = []
     hint = [None]  # the innings the market in hand names (its period or either end of its name)
 
-    def add_ou(name, player, team, mapped, mt=None, fancy_key=None, scope="match", inn=None, ms_scope=None, require_scope=False):
-        got = _ou(m)
+    def add_ou(name, player, team, mapped, mt=None, fancy_key=None, scope="match", inn=None, ms_scope=None, require_scope=False, got=None):
+        got = got or _ou(m)
         if not got:
             left[name] += 1
             catalogue.append(_cat(common, name, player, team, None, None, None, None))
@@ -459,7 +470,8 @@ def parse_event(ev: dict, src: str, fetched_at: str) -> tuple[list[dict], list[d
             continue
         if (mm := TO_SCORE.match(name)) and not COMBO.search(mm["p"]):
             player, line = flip(mm["p"]), int(mm["n"]) - 0.5
-            add_ou(name, player, None, "batter_milestone", mt="batter_milestone", ms_scope="match")
+            yn = _yes_no(m)  # the book prices these as Yes / No as well as Over / Under N-0.5
+            add_ou(name, player, None, "batter_milestone", mt="batter_milestone", ms_scope="match", got=(line, yn) if yn else None)
             for r in rows[-2:]:
                 if r.get("market_type") == "batter_milestone" and r.get("player") == player:
                     r["line"], r["ms_scope"] = line, "match"

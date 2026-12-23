@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* Odd / Even tab: each side's score after N overs, odd or even, from the history (engine/parity.js). Laid out like Form (a heading per side, hairline rows) under Ground's control row (chips + one filter button). */
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { useMemo, useState } from "react";
 import { MapPinIcon } from "@heroicons/react/24/outline";
 import { PillGroup } from "@/components/app/pill-group";
@@ -57,10 +58,11 @@ export function OddEven({ fx, q = {}, setQ, embedded = false }: { fx: any; q?: R
     <div className="flex min-w-0 flex-col gap-snug">
       {!embedded && <div className="hidden pt-stack lg:block"><Crumbs items={[[`${abbr(fx.a)} v ${abbr(fx.b)}`, "#"], ["Match Fancy", "#"], ["Odd / Even"]]} /></div>}
       {/* one control row, as on Ground: the choice as chips, the one filter button at the right */}
-      <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter">
-        <PillGroup chips layoutId="oe-over" label="Overs" value={String(overs)} onChange={setOver} className="min-w-0 flex-1" items={cuts.map((n) => [String(n), `${n} ov`] as [string, string])} />
-        <FilterButton label={`L${win}`} count={win !== 10 ? 1 : 0} onClick={() => setFiltersOpen(true)} />
-      </div>
+      <FilterBar>
+        <ChipRow end={<FilterButton label={`L${win}`} count={win !== 10 ? 1 : 0} onClick={() => setFiltersOpen(true)} />}>
+          <PillGroup chips layoutId="oe-over" label="Overs" value={String(overs)} onChange={setOver} items={cuts.map((n) => [String(n), `${n} ov`] as [string, string])} />
+        </ChipRow>
+      </FilterBar>
       <FancyFilters open={filtersOpen} onOpenChange={setFiltersOpen} win={win} here={false} venueName={ground} hasVenue={false} onApply={({ win: w }) => setQ?.({ mw: w === 10 ? "" : String(w) })} />
       {empty ? <EmptyState title="No history yet" body={`No ${fx.fmt} matches with an over-by-over score to read.`} /> : (
         <div className="grid gap-stack lg:grid-cols-2 lg:items-start">

@@ -1,44 +1,36 @@
-# Cricket value bets - 2026-12-20 13:00 IST
+# Cricket value bets - 2026-12-23 20:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 28 prices
-- **smarkets**: ok, 501 prices
-- **feedl**: ok, 809 prices, 19 events
-- **feedk**: ok, 236 prices, 7 events
-- **feedg**: ok, 32 prices, 4 events
-- **feedh**: ok, 1591 prices, 45 events
-- **feede**: ok, 696 prices, 18 events
-- **feedf**: ok, 388 prices, 11 events
-- **feedj**: ok, 792 prices, 11 events
-- **feedi**: ok, 2038 prices, 34 events
+- **moviodds_bet365**: ok, 26 prices
+- **smarkets**: ok, 489 prices
+- **feedg**: ok, 16 prices, 2 events
+- **feedk**: ok, 308 prices, 5 events
+- **feedf**: ok, 150 prices, 2 events
+- **feedl**: ok, 1228 prices, 36 events
+- **feedh**: ok, 2904 prices, 63 events
+- **feedj**: ok, 621 prices, 9 events
+- **feede**: ok, 1166 prices, 32 events
+- **feedi**: ok, 3733 prices, 42 events
 
-Matches starting in next 168h: **27**, markets priced: **410**, value bets: **6** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **51**, markets priced: **588**, value bets: **5** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-20 14:00 IST | Sri Lanka U19 W vs India U19 W | 1st innings - Balasuriya, Vimoksha total | Vimoksha Balasuriya under 13.5 | 1.90 @ feedf_p | 1.79 | 0.6271 | 5.9% | 1.63% | low |
-| 12-20 23:00 IST | West Indies W vs Pakistan W | 1st innings - Grimmond, Realeanna total | Realeanna Grimmond under 21.5 | 1.90 @ feedf_p | 1.78 | 0.6374 | 6.8% | 1.87% | medium |
-| 12-21 03:30 IST | New Zealand W vs Bangladesh W | 1st innings - Sultana Joty, Nigar to score 50 | Nigar Sultana Joty 50+ yes | 4.85 @ feedf_p | 4.30 | 0.2216 | 12.7% | 0.83% | medium |
-| 12-21 08:45 IST | Nepal vs Kuwait | Meet Bhavsar To Score 50 | Meet Bhavsar 50+ yes | 4.50 @ feede_lb | 4.09 | 0.2508 | 10.1% | 0.72% | medium |
-| 12-21 13:45 IST | Melbourne Stars vs Brisbane Heat | GJ Maxwell (Melbourne Stars) to Score a Fifty in the Match | GJ Maxwell 50+ no | 1.29 @ feedl | 1.22 | 0.8793 | 6.1% | 2.00% | medium |
-| 12-22 17:30 IST | South Africa (Women) vs India (Women) | To score 50 - Harmanpreet Kaur | Harmanpreet Kaur 50+ no | 1.50 @ feedi_d | 1.42 | 0.7831 | 5.8% | 2.00% | medium |
+| 12-24 19:00 IST | India vs Sri Lanka | G9181 batter_sixes | Ishan Kishan under 0.5 | 2.75 @ feedi_d | 2.43 | 0.488 | 13.3% | 1.90% | medium |
+| 12-24 19:00 IST | India vs Sri Lanka | G9182 batter_fours | Abhishek Sharma under 2.5 | 2.10 @ feedi_d | 2.00 | 0.5523 | 5.2% | 1.18% | medium |
+| 12-24 19:00 IST | India vs Sri Lanka | G9182 batter_fours | Ishan Kishan under 2.5 | 2.10 @ feedi_d | 2.00 | 0.5504 | 5.0% | 1.14% | medium |
+| 12-26 12:35 IST | Sydney Sixers vs Brisbane Heat | To score 50 - Josh Philippe | Josh Philippe 50+ no | 1.36 @ feedi_d | 1.29 | 0.8483 | 5.5% | 2.00% | medium |
+| 12-26 12:35 IST | Sydney Sixers vs Brisbane Heat | UT Khawaja (Brisbane Heat) to Score a Fifty in the Match | UT Khawaja 50+ no | 1.31 @ feedl | 1.25 | 0.8741 | 5.1% | 2.00% | medium |
 
 ### Why / notes per bet
-- **Sri Lanka U19 W vs India U19 W / 1st innings - Balasuriya, Vimoksha total / Vimoksha Balasuriya under 13.5** - why: Model 63% vs market 50% for under 13.5 runs; form 14.7 runs/inn recency-weighted T20 (n_eff 8.5; last 5: 4, 7, 2, 23, 23), bats in 94% of games played; at Cricket Academy Ground No 2, Dubai: 4 inns avg 9.0; context adj: opposition strength -11%. Notes: 1 market source(s) for fair price; model 0.627 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **West Indies W vs Pakistan W / 1st innings - Grimmond, Realeanna total / Realeanna Grimmond under 21.5** - why: Model 64% vs market 50% for under 21.5 runs; form 20.2 runs/inn recency-weighted ODI (n_eff 9.8; last 5: 5, 4, 3, 4, 53), bats in 90% of games played; at Windsor Park, Roseau, Dominica: 2 inns avg 4.5; vs Pakistan Women: 1 inns avg 5.0; weather: rain chance up to 53%, high humidity 88%. Notes: 3 market source(s) for fair price; model 0.637 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 53% rain chance, 0.8 mm forecast during the match - shortened match or void props possible
-- **New Zealand W vs Bangladesh W / 1st innings - Sultana Joty, Nigar to score 50 / Nigar Sultana Joty 50+ yes** - why: Model 22% vs market 24% for 50+ runs; form 31.6 runs/inn recency-weighted ODI (n_eff 19.3; last 5: 56, 3, 74, 29, 40), bats in 96% of games played; at Bay Oval, Mount Maunganui: 1 inns avg 25.0; weather: rain chance up to 90%, cloud cover 87%. Notes: 4 market source(s) for fair price; model 0.222 vs market 0.241; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 90% rain chance, 0.5 mm forecast during the match - shortened match or void props possible
-- **Nepal vs Kuwait / Meet Bhavsar To Score 50 / Meet Bhavsar 50+ yes** - why: Model 25% vs market 24% for 50+ runs; form 35.5 runs/inn recency-weighted ODI (n_eff 14.7; last 5: 0, 37, 38, 1, 8), bats in 96% of games played; at Tribhuvan University International Cricket Ground, Kirtipur: 3 inns avg 15.3; weather: cloud cover 72%. Notes: 3 market source(s) for fair price; model 0.251 vs market 0.240; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **Melbourne Stars vs Brisbane Heat / GJ Maxwell (Melbourne Stars) to Score a Fifty in the Match / GJ Maxwell 50+ no** - why: Model 88% vs market 78% for 50+ runs; form 20.6 runs/inn recency-weighted T20 (n_eff 73.2; last 5: 53, 3, 21, 82, 13), bats in 90% of games played; at Melbourne Cricket Ground (MCG), Melbourne: 41 inns avg 32.7; vs Brisbane Heat: 13 inns avg 19.9; context adj: opposition strength +5%. Notes: 3 market source(s) for fair price; model 0.879 vs market 0.776; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **South Africa (Women) vs India (Women) / To score 50 - Harmanpreet Kaur / Harmanpreet Kaur 50+ no** - why: Model 78% vs market 64% for 50+ runs; form 44.9 runs/inn recency-weighted ODI (n_eff 23.5; last 5: 98, 110, 126, 25, 54), bats in 85% of games played; venue unknown/unmatched (venue terms neutral); vs South Africa Women: 2 inns avg 42.0. Notes: 3 market source(s) for fair price; model 0.783 vs market 0.641; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **India vs Sri Lanka / G9181 batter_sixes / Ishan Kishan under 0.5** - why: Model 49% vs market 35% for under 0.5 sixes; form 1.7 sixes/inn recency-weighted T20 (n_eff 70.4; last 5: 2, 5, 0, 0, 2), bats in 96% of games played; at Barabati Stadium, Cuttack: 1 inns avg 3.0; vs Sri Lanka: 8 inns avg 1.6; context adj: venue environment -18%; weather: high humidity 86%. Notes: 2 market source(s) for fair price; model 0.488 vs market 0.350; assumes bet void if player doesn't bat/bowl - check book rules
+- **India vs Sri Lanka / G9182 batter_fours / Abhishek Sharma under 2.5** - why: Model 55% vs market 46% for under 2.5 fours; form 3.2 fours/inn recency-weighted T20 (n_eff 84.2; last 5: 4, 4, 12, 0, 0), bats in 98% of games played; at Barabati Stadium, Cuttack: 1 inns avg 2.0; vs Sri Lanka: 3 inns avg 4.0; context adj: venue environment +3%, at this venue -1%; weather: high humidity 86%. Notes: 2 market source(s) for fair price; model 0.552 vs market 0.459; assumes bet void if player doesn't bat/bowl - check book rules
+- **India vs Sri Lanka / G9182 batter_fours / Ishan Kishan under 2.5** - why: Model 55% vs market 46% for under 2.5 fours; form 3.4 fours/inn recency-weighted T20 (n_eff 70.4; last 5: 5, 5, 0, 0, 3), bats in 96% of games played; at Barabati Stadium, Cuttack: 1 inns avg 2.0; vs Sri Lanka: 8 inns avg 3.1; context adj: venue environment +3%, at this venue -1%; weather: high humidity 86%. Notes: 2 market source(s) for fair price; model 0.550 vs market 0.459; assumes bet void if player doesn't bat/bowl - check book rules
+- **Sydney Sixers vs Brisbane Heat / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 71% for 50+ runs; form 26.4 runs/inn recency-weighted T20 (n_eff 40.7; last 5: 40, 42, 94, 19, 33), bats in 92% of games played; at Sydney Cricket Ground, Sydney: 41 inns avg 27.6; vs Brisbane Heat: 17 inns avg 26.5; context adj: opposition strength +4%. Notes: 3 market source(s) for fair price; model 0.848 vs market 0.712; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **Sydney Sixers vs Brisbane Heat / UT Khawaja (Brisbane Heat) to Score a Fifty in the Match / UT Khawaja 50+ no** - why: Model 87% vs market 74% for 50+ runs; form 23.8 runs/inn recency-weighted T20 (n_eff 11.9; last 5: 3, 5, 17, 66, 2), bats in 96% of games played; at Sydney Cricket Ground, Sydney: 3 inns avg 14.0; vs Sydney Sixers: 7 inns avg 11.0; context adj: opposition strength -1%. Notes: 3 market source(s) for fair price; model 0.874 vs market 0.744; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
-### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-21 13:45 IST Melbourne Stars vs Brisbane Heat / PI Walter (Melbourne Stars) to Score a Fifty in the Match / PI Walter 50+ yes @ 6.90 (feedl): edge 31.4%, model 0.1563, market 0.2183
-- 12-21 13:45 IST Melbourne Stars vs Brisbane Heat / To score at least 50 Runs / Paul Walter 50+ yes @ 7.50 (feedk_leoal): edge 33.7%, model 0.1563, market 0.1962
-- 12-22 17:30 IST South Africa (Women) vs India (Women) / G1007 / Deepti Sharma @ 11.00 (feedi_d): edge 33.1%, model 0.1071, market 0.1285
-- 12-20 23:00 IST West Indies (Women) vs Pakistan (Women) / G2520 / Fatima Sana @ 13.50 (feedi_d): edge 42.2%, model 0.0968, market 0.1099
+Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Acme (male), Amucc (male), Central (male), Central Districts Stags (male), Central Hinds (W) (female), GHK Properties (male), Karwan Cricket Club (male), Melbourne Pirates (male), Northern Districts Knights (male), Seven Rings Cement (male), Victorian Royals (male), Walton (male), Z Sports (male)
 
-Unmatched team names (add to mappings/teams.csv): Amucc (male), Dm Jamali Region (male), Melbourne Wolves (male), Tasmania (W) (female), Tasmania (female), Tasmania W (female)
-
-Runtime 176.5s. Snapshot: `odds_20261220T073049Z.jsonl.gz`
+Runtime 268.4s. Snapshot: `odds_20261223T143049Z.jsonl.gz`
