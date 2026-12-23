@@ -65,7 +65,7 @@ export function PrivacyPage() {
         <li><b>Host analytics</b> (when enabled on the host) counts visits without cookies and without personal data.</li>
         <li><b>Google Analytics 4</b> loads only when a measurement id is configured at build. The tag records the path, referrer, device class, language, and an anonymous country/region from the edge request headers. Headless and crawler browsers are flagged as bots. You can block the tag with a browser privacy tool.</li>
         <li><b>Google AdSense</b> shows ads on some pages. Google and its partners may use cookies or similar identifiers to serve and measure ads, including ads based on your earlier visits to this and other sites. Where the law requires it (for example in the EEA and the UK) ads load only after you choose in the consent message. You can manage ad personalisation at Google's ad settings page or opt out with a browser privacy tool.</li>
-        <li><b>Direct ads</b> (for example a creative hosted by us for a partner) may appear on some pages, marked as sponsored. Those use a click-through link the partner supplies, which can carry our referral code; they are not AdSense. We use the country and region from the edge request to decide whether to show one, and count taps on it.</li>
+        <li><b>Direct ads</b> (for example a creative hosted by us for a partner) may appear on some pages, marked as sponsored. Those use a click-through link the partner supplies, which can carry our referral code; they are not AdSense. We use the country and region from the edge request to decide whether to show one, and count how often it is seen and tapped.</li>
       </ul>
 
       <h2>What we do not do</h2>

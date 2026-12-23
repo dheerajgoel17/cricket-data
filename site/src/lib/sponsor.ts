@@ -16,3 +16,6 @@ export function sponsorAllowed({ country, region }: Geo): boolean {
   if (country === "CA") return !!region && region !== "ON";
   return true;
 }
+
+/** Pages with the phone strip: the five tabs, a match and a player. Never the legal, account or admin pages. */
+export const stripPath = (pathname: string): boolean => /^\/(?:(?:props|fancy|tips|leagues)\/?|(?:fixture|player)\/.+)?$/.test(pathname);

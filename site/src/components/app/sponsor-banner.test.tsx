@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, test, vi } from "vitest";
 import { adsAllowed } from "@/lib/ads";
-import { sponsorAllowed } from "@/lib/sponsor";
-import { SponsorBanner } from "./sponsor-banner";
+import { sponsorAllowed, stripPath } from "@/lib/sponsor";
+import { MemoryRouter } from "react-router-dom";
+import { SponsorBanner, SponsorStrip } from "./sponsor-banner";
 
 const at = (country: string, region = "") => sponsorAllowed({ country, region });
 const show = (geo: unknown, ok = true) => {
@@ -44,3 +45,25 @@ test.each([[{ country: "AU" }, true], [{ country: "" }, true], [{}, false]])("no
 });
 
 test("sponsor pages do not load the ad network", () => { for (const p of ["/props", "/fancy", "/fixture/x"]) expect(adsAllowed(p)).toBe(false); });
+
+test("the phone strip is on the tabs, a match and a player, never on legal or admin pages", () => {
+  for (const p of ["/", "/props", "/fancy", "/tips", "/leagues", "/fixture/x", "/player/42"]) expect(stripPath(p), p).toBe(true);
+  for (const p of ["/terms-of-use", "/privacy-policy", "/docs", "/admin/ads", "/auth/callback", "/about"]) expect(stripPath(p), p).toBe(false);
+});
+
+test("the phone strip states the whole offer to a screen reader and stays closed for the visit", async () => {
+  sessionStorage.clear();
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ country: "IN" }) }));
+  const strip = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><SponsorStrip /></MemoryRouter></QueryClientProvider>);
+  const first = strip();
+  const ad = await screen.findByRole("complementary", { name: "Advertisement" });
+  expect(ad).toHaveTextContent("$5 at sign-up, $5 after your first trade");
+  expect(ad).toHaveTextContent("Sponsored · 18+");
+  fireEvent.click(screen.getByRole("button", { name: "Close ad" }));
+  expect(screen.queryByRole("complementary")).toBeNull();
+  first.unmount();
+  const again = strip();
+  await new Promise((r) => setTimeout(r, 20));
+  expect(again.container).toBeEmptyDOMElement();
+  sessionStorage.clear();
+});

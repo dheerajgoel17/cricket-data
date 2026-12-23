@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { AvatarGroup } from "@/components/ui/avatar";
@@ -139,8 +140,8 @@ export function MatchChip({ f }: { f: any }) {
   );
 }
 
-/** Native snap rail of FixtureCards (iOS momentum, one-card snap). On a phone each card is `--fixture-card` (80% of the screen) so the next match peeks; from `lg` the token is a fixed rem. The home phase tabs (In play / Pre-match / Completed) pick which cards sit here. */
-export function FixtureRail({ fx }: { fx: any[] }) {
+/** Native snap rail of FixtureCards (iOS momentum, one-card snap). On a phone each card is `--fixture-card` (80% of the screen) so the next match peeks; from `lg` the token is a fixed rem. The home phase tabs (In play / Pre-match / Completed) pick which cards sit here. `second` is one extra card after the first match (the sponsor). */
+export function FixtureRail({ fx, second }: { fx: any[]; second?: ReactNode }) {
   usePreloadTeams(fx.slice(0, 8).flatMap((f) => [f.a, f.b]));
   if (!fx.length) return null;
   return (
@@ -151,9 +152,12 @@ export function FixtureRail({ fx }: { fx: any[] }) {
         className="-mx-gutter flex snap-x snap-mandatory gap-snug overflow-x-auto overscroll-x-contain px-gutter [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [scroll-padding-inline:var(--gutter)] [&::-webkit-scrollbar]:hidden"
       >
         {fx.map((f, i) => (
-          <div key={`${f.id}${f.a}${f.b}`} role="listitem" className="w-(--fixture-card) shrink-0 snap-start">
-            <FixtureCard f={f} i={i} />
-          </div>
+          <Fragment key={`${f.id}${f.a}${f.b}`}>
+            <div role="listitem" className="w-(--fixture-card) shrink-0 snap-start">
+              <FixtureCard f={f} i={i} />
+            </div>
+            {i === 0 && second ? <div role="listitem" className="w-(--fixture-card) shrink-0 snap-start">{second}</div> : null}
+          </Fragment>
         ))}
       </div>
     </motion.section>

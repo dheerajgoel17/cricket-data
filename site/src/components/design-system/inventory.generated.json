@@ -2908,7 +2908,10 @@
     "route": false,
     "exports": [
       "SponsorBanner",
-      "SponsorCard"
+      "SponsorCard",
+      "SponsorMatchCard",
+      "SponsorStrip",
+      "SponsorStripBar"
     ],
     "dependencies": []
   },
@@ -3084,6 +3087,7 @@
       "site/src/components/app/skeletons.tsx",
       "site/src/components/ui/sidebar.tsx",
       "site/src/components/layout/Header.tsx",
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/layout/IosTabBar.tsx"
     ]
   },
@@ -3680,6 +3684,7 @@
       "site/src/components/app/forms.tsx",
       "site/src/components/app/home-phase-bar.tsx",
       "site/src/components/app/fixture-card.tsx",
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/app/skeletons.tsx"
     ]
   },
