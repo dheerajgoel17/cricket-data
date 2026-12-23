@@ -26,8 +26,8 @@ const inside = new RegExp(`^/(?:(?:${SECTIONS})/?|(?:${ONE})/.+)$`);
 /** Desktop inside pages with the side column: every section, directory, tool, match, player, team, league, ground and umpire page. Home has its own card; legal, about, account and admin pages have none. */
 export const railPath = (pathname: string): boolean => inside.test(pathname);
 
-/** Pages with the phone strip: the same ones, Home and the blog. */
-export const stripPath = (pathname: string): boolean => pathname === "/" || inside.test(pathname) || /^\/blog(?:\/|$)/.test(pathname);
+/** Pages with the phone strip: the same ones and Home. The blog asks for it itself (`SponsorStrip always`): on its own host its paths are `/` and `/<slug>`. */
+export const stripPath = (pathname: string): boolean => pathname === "/" || inside.test(pathname);
 
 /** Phone pages whose ad sits at the foot of the page (Shell): a match's own sub pages, an umpire and the tools. The other pages place theirs inside their content. */
 export const footPath = (pathname: string): boolean => /^\/(?:(?:trends|odds|glossary|pair)\/?|umpire\/.+|fixture\/[^/]+\/[^/]+.*)$/.test(pathname);

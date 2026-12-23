@@ -73,6 +73,7 @@ import { PlayerMatchupSplits } from "@/components/app/matchup-splits";
 import { Tick, TrendArrow } from "@/components/app/tick";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { EASE, T_ENTER } from "@/lib/motion";
+import { useKept } from "@/lib/use-kept";
 
 const CLEAR_HISTORY = { opp: "", venue: "", vt: "", inn: "", pos: "", since: "", until: "", last: "", comp: "", lvl: "" };
 
@@ -392,14 +393,14 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
   const entries: any[] = c ? c.entries : [];
   const [line, setLine] = useState<number>(c ? c.line : 0.5);
   const [side, setSide] = useState<string>(c ? c.side : "over");
-  const [win, setWin] = useState<number>(entries.length >= 10 ? 10 : 0) // the last 10 games first;
+  const [win, setWin] = useKept<number>("player-window", entries.length >= 10 ? 10 : 0) // the last 10 games first;
   const phone = useIsMobile();
   const [tab, setTab] = useState<string>(["logs", "splits", "corr", "lines"].includes(q.tab) ? q.tab : "logs");
   const [game, setGame] = useState<{ e: any; s: string } | null>(null);
   const [logCount, setLogCount] = useState(30);
   const tabRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const keep = (patch: Record<string, unknown>) => { const next = new URLSearchParams(location.search); for (const [k, v] of Object.entries(patch)) { if (v === "" || v == null) next.delete(k); else next.set(k, String(v)); } history.replaceState(null, "", `${location.pathname}?${next}`); };
+  const keep = (patch: Record<string, unknown>) => { const next = new URLSearchParams(location.search); for (const [k, v] of Object.entries(patch)) { if (v === "" || v == null) next.delete(k); else next.set(k, String(v)); } history.replaceState(history.state, "", `${location.pathname}?${next}`); }; // the router's own state stays, or Back loses what this page was showing
   const switchTab = (t: string) => {
     setTab(t); keep({ tab: t });
     requestAnimationFrame(() => tabRef.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }));

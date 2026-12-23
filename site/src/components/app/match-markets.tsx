@@ -8,6 +8,7 @@ import { useData } from "@/lib/data";
 import { odds, pc } from "@/lib/format";
 import { MARKET_CHIPS } from "@/lib/ground";
 import { EASE, T_ENTER } from "@/lib/motion";
+import { useKept } from "@/lib/use-kept";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { AnimatedNumber } from "./animated-number";
@@ -33,7 +34,7 @@ export function MatchMarkets({ ms, fmt, team, market: asked, line: askedLine, wh
 }) {
   const { store } = useData();
   const reduce = useReducedMotion();
-  const [market, setMarket] = useState(asked && chips.some(([k]) => k === asked) ? asked : "match_runs");
+  const [market, setMarket] = useKept("match-market", asked && chips.some(([k]) => k === asked) ? asked : "match_runs");
   const [line, setLine] = useState<number | null>(askedLine ?? null);
   const fmtName = fmt;
   const first = useRef(true);

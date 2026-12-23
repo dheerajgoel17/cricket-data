@@ -59,7 +59,7 @@ export const BLOG_POSTS: BlogPost[] = sortBlogPosts(
   }),
 ).filter((post) => post.slug) as BlogPost[];
 
-/** A story in two parts, cut at the section heading nearest its middle, for the ad between them. One with fewer than four sections stays whole. */
+/** A story in two parts, cut at the section heading nearest its middle, for the ad between them. One with fewer than three headings after its opening stays whole. */
 export function splitStory(html: string): [string, string] {
   const at = [...html.matchAll(/<h2[ >]/g)].map((m) => m.index).filter((i) => i > 0);
   if (at.length < 3) return [html, ""];

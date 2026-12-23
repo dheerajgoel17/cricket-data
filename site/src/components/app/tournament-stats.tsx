@@ -22,6 +22,7 @@ import { StatStrip } from "./page";
 import { PlayerName } from "./player-name";
 import { PlayerAvatar } from "./portrait";
 import { LeagueSkeleton } from "./skeletons";
+import { useKept } from "@/lib/use-kept";
 
 const SHOWN = 5;
 const SPACE = " ", DASH = `${SPACE}–${SPACE}`;
@@ -125,7 +126,7 @@ function Loading({ done, total }: { done: number; total: number }) {
 function Lists({ ed, result }: { ed: any; result: any }) {
   const id = useId();
   const groups = result.groups.filter((g: any) => g.boards.length);
-  const [tab, setTab] = useState("bat");
+  const [tab, setTab] = useKept(`stats-group:${ed?.name ?? ""}`, "bat");
   const group = groups.find((g: any) => g.id === tab) ?? groups[0];
   return (
     <>
@@ -236,7 +237,7 @@ function BoardCard({ b }: { b: Board }) {
 /** One measure for every season of this competition (same format and gender), oldest on the left; tap a bar to look at that season. */
 function Trends({ points, current, onPick }: { points: any[]; current: string; onPick: (key: string) => void }) {
   const id = useId();
-  const [metric, setMetric] = useState(TREND_METRICS[0].id);
+  const [metric, setMetric] = useKept<string>("stats-trend", TREND_METRICS[0].id);
   const m = TREND_METRICS.find((x: any) => x.id === metric) ?? TREND_METRICS[0];
   const vals = points.map((p) => p[m.id] as number | null);
   const top = Math.max(1, ...vals.map((v) => v ?? 0));

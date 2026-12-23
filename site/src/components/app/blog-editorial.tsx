@@ -47,7 +47,7 @@ export function BlogLayout({ children }: { children: ReactNode }) {
           {product("/", "Fixtures")}{product("/props", "Player props")}{product("/tips", "Live tipster feed")}{product("/glossary", "Stats explained")}{product("/about", "How the numbers work")}</nav>
       </div>
     </footer>
-    <SponsorStrip />
+    <SponsorStrip always />
   </div>;
 }
 

@@ -44,6 +44,7 @@ import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { SponsorFeed } from "@/components/app/sponsor-banner";
 import { MatchMarkets } from "@/components/app/match-markets";
 import { PillTabs } from "@/components/app/pill-tabs";
+import { useKept } from "@/lib/use-kept";
 
 export { fixtureHasGround, genderFilterLabel, tourDatesAtGround, tourStatusAtGround } from "@/lib/ground";
 export type { GenderFilter } from "@/lib/ground";
@@ -140,13 +141,17 @@ const MATCH_PAGE_FULL = 8;
 function GroundMatches({ list, pageSize, preferUpcoming }: { list: any[]; pageSize: number; preferUpcoming?: boolean }) {
   const now = useNow(30_000);
   const parts = useMemo(() => partitionGroundMatches(list, now), [list, now]);
-  const [phase, setPhase] = useState<GroundMatchPhase>(() => defaultGroundMatchPhase(parts, !!preferUpcoming));
-  const [shown, setShown] = useState(pageSize);
-  // Reset tab + page when format/gender list or embed context changes (not on every clock tick).
+  const [phase, setPhase] = useKept<GroundMatchPhase>("ground-phase", () => defaultGroundMatchPhase(parts, !!preferUpcoming));
+  const [shown, setShown] = useKept("ground-shown", pageSize);
+  // Reset tab + page when format/gender list or embed context changes (not on every clock tick, and not on coming Back to the same list).
+  const listed = `${list.length}:${list[0]?.id ?? ""}:${list[list.length - 1]?.id ?? ""}:${pageSize}:${!!preferUpcoming}`;
+  const [seen, setSeen] = useKept("ground-listed", listed);
   useEffect(() => {
+    if (seen === listed) return;
+    setSeen(listed);
     setPhase(defaultGroundMatchPhase(partitionGroundMatches(list, Date.now()), !!preferUpcoming));
     setShown(pageSize);
-  }, [list, pageSize, preferUpcoming]);
+  }, [listed, seen]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!parts[phase].length) {
       const next = defaultGroundMatchPhase(parts, !!preferUpcoming);
@@ -285,10 +290,10 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
   const { store } = useData();
   const { primary, venueIndices, label, known, atGround, isLoading } = useVenueGround(venue);
   const majorityFmt = useMemo(() => majorityFormat(atGround), [atGround]);
-  const [fmt, setFmt] = useState("");
+  const [fmt, setFmt] = useKept("ground-fmt", "");
   const preferredFmt = from?.fmt ?? "";
   const activeFmt = FORMATS.includes(fmt) ? fmt : FORMATS.includes(preferredFmt) ? preferredFmt : majorityFmt;
-  const [gender, setGender] = useState<GenderFilter>("");
+  const [gender, setGender] = useKept<GenderFilter>("ground-gender", "");
   const shown = useMemo(() => filterGames(atGround, activeFmt, gender), [atGround, activeFmt, gender]);
   const name = label || venue || "Ground";
   const { ground, city } = venueParts(name);

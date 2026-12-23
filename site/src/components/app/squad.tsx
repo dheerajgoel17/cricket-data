@@ -13,6 +13,7 @@ import { PillGroup } from "./pill-group";
 import { PlayerBadge } from "./badges";
 import { PlayerName } from "./player-name";
 import { TeamPhaseHeat } from "./phase-heat";
+import { useKept } from "@/lib/use-kept";
 
 /** Matches behind the team page's record, leaders and squad figures. */
 export const TEAM_WINDOW = 20;
@@ -37,7 +38,7 @@ function SquadFigure({ f, group }: { f: any; group: string | null }) {
 export function Squad({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
   const { store } = useData();
   const profiles = useQuery({ queryKey: ["profiles"], queryFn: () => loadJson("/data/profiles.json"), staleTime: 60 * 60_000 }).data;
-  const [group, setGroup] = useState("all");
+  const [group, setGroup] = useKept("squad-role", "all");
   const rows = useMemo(
     () => squadRows(squadPlayers(store, teamIdx, FORMATS.indexOf(fmt)), { idOf: (p: number) => store.P.id[p], nameOf: (p: number) => store.playerName?.(p) ?? "", profiles }),
     [store, teamIdx, fmt, profiles],

@@ -24,6 +24,7 @@ import { HOME_TOP, mixHomeRows } from "@/lib/hot-lines";
 import { fancyRowPath } from "@/lib/fancy-path";
 import { lineHomePhase, phaseOf, type HomePhase } from "@/lib/home-phase";
 import { HomePropsSkeleton } from "./skeletons";
+import { useKept } from "@/lib/use-kept";
 
 type MixItem =
   | { kind: "player"; key: string; live: boolean; edge: number | null; p: number; r: any }
@@ -88,7 +89,7 @@ export function HotHome({ phase, onPhase }: { phase?: HomePhase; onPhase?: (p: H
     return out;
   }, [fixtures, props, fancyById, live.data, phase]);
 
-  const [pick, setPick] = useState("");
+  const [pick, setPick] = useKept("home-fx", "");
   const sel = blocks.some((b) => b.f.id === pick) ? pick : (blocks[0]?.f.id || "");
   const block = blocks.find((b) => b.f.id === sel) || null;
 

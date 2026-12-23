@@ -23,7 +23,7 @@ import { LineStepper } from "./line-stepper";
 import { BookTable } from "./book-table";
 import { LadderRow, type LadderPriced } from "./line-ladder";
 import { DetailSplit, StickyPanel, TABLE_HEAD } from "./page";
-import { askedSessionChip, FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, teamFancyKeys, BAT_FIRST_TAG, batFirstBooked, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, firstInnsMs as firstInns, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
+import { askedSessionChip, FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, teamFancyKeys, BAT_FIRST_TAG, batFirstBooked, batFirstSamples, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS, isMultiDay } from "@cricket/engine/util.js";
 import { useLiveMatch } from "@/hooks/useLive";
@@ -63,7 +63,6 @@ const HERE_MIN = 3;
 const DIFFERS = 0.3; // how far (as a share of matches) the ground's hit rate must sit from the teams' form to be called out
 // the engine is plain JS: give its results the loose shape this view reads
 const scoreMarket = score as (store: any, ms: number[], scope: number, k: string, line?: number | null, inn?: number) => any;
-const firstInnsMs = firstInns as (store: any, ms: number[], scope: number) => number[];
 const topList = topBatters as (store: any, ms: number[], o: { team?: number | null; scope: string }) => { n: number; rows: any[] };
 const fancyLines = fancyFor as (doc: any, fixture: any, key: string, team?: string | null, inn?: number) => { line: number; over: number; under: number; source: string; bat_first?: boolean }[];
 type BookLine = LadderPriced;
@@ -83,10 +82,11 @@ const mainBookLine = (book: BookLine[]) => {
 };
 
 /** Every market the books price on these matches, scored on the same matches and ranked by the better side's edge: one row per market with the book's line(s), the edge, and the last ten results against the line (`engine/fancy-edge.js`). `inn` 1 or 2 is that side's own innings, scored only on that turn, never mixed into the match total. Live so-far is overlaid later (`fancyStanding`), not baked in here. */
-export const buildOverview = buildOverviewRows as (o: { store: any; doc: any; fxInfo: any; ms: number[]; scope: number; teamName: string | null; keys: [string, string][]; label: (k: string) => string; ground?: number[]; inn?: number; nameInLabel?: boolean }) => any[];
+type BatFirstOf = (team: number) => { ms: number[]; ground?: number[] };
+export const buildOverview = buildOverviewRows as (o: { store: any; doc: any; fxInfo: any; ms: number[]; scope: number; teamName: string | null; keys: [string, string][]; label: (k: string) => string; ground?: number[]; inn?: number; nameInLabel?: boolean; batFirstOf?: BatFirstOf }) => any[];
 
 /** Whole-match markets plus each side's team totals, including a Test's own 1st/2nd innings lines, ranked by edge. */
-export const collectOverview = collectOverviewRows as (o: { store: any; doc: any; fxInfo: any; ms: number[]; teams: [string, number][]; ground?: number[] }) => any[];
+export const collectOverview = collectOverviewRows as (o: { store: any; doc: any; fxInfo: any; ms: number[]; teams: [string, number][]; ground?: number[]; batFirstOf?: BatFirstOf }) => any[];
 
 const bookSrc = (preferred?: string, books?: { source: string }[]) => preferred || books?.[0]?.source;
 
@@ -189,7 +189,9 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
     return [...pre, ...extra];
   }, [doc.data, fxInfo, key, team, inn, scope, fx.a, fx.b]);
   const batFirstNow = batFirstBooked(bookedNow, inn, scope);
-  const scoredMs = useMemo(() => (batFirstNow ? firstInnsMs(store, ms, scope) : ms), [ms, batFirstNow, store, scope]);
+  // "If bats first" lines read their own history: the side's last `win` batting first
+  const batFirstOf = useMemo(() => (batFirstSamples as any)(store, { fmt: fmtIdx, gender, lastN: win, venue: here ? venueIdx : undefined, here: venueIdx }) as BatFirstOf, [store, fmtIdx, gender, win, here, venueIdx]);
+  const scoredMs = useMemo(() => (batFirstNow ? batFirstOf(scope).ms : ms), [ms, batFirstNow, batFirstOf, scope]);
   const run = (k: string, line?: number | null, ms_ = scoredMs) => scoreMarket(store, ms_, scope, k, line, inn);
 
   // every market the books price, scored on the same matches and ranked by the better side's edge (like the props list ranks by hit rate)
@@ -197,7 +199,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
     const ground = venueIdx.length ? hereMatches(10) : undefined;
     const inns = scope < 0 ? [0] : FANCY_INNS;
     const fancyDoc = doc.data?.fancy || [];
-    return inns.flatMap((n) => buildOverview({ store, doc: doc.data, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : teamKeys, label: marketLabel, ground, inn: n }))
+    return inns.flatMap((n) => buildOverview({ store, doc: doc.data, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : teamKeys, label: marketLabel, ground, inn: n, batFirstOf }))
       .map((r: any) => {
         const dual = !!r.live && isDualLiveFancy(fancyDoc, r);
         const settleLine = r.live && !dual && r.opened != null ? r.opened : r.line;
@@ -205,7 +207,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
         return { ...r, venue: fx.venue, standing: displayStanding(raw, !!r.live, { dual }) };
       })
       .sort((x: any, y: any) => (y.edge ?? -9) - (x.edge ?? -9));
-  }, [doc.data, ms, fxInfo, team, scope, store, liveMatch, venueIdx, fx.venue, teamKeys]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [doc.data, ms, fxInfo, team, scope, store, liveMatch, venueIdx, fx.venue, teamKeys, batFirstOf]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const listRows = overview; // phase tabs split live vs pre; toss has its own tab (pages/Toss.tsx)
   const book = useMemo(() => byLine(bookedNow), [bookedNow]);
@@ -266,7 +268,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
     track("share", { kind: "fancy" });
     const pO = rep.summary.pOver, pU = rep.summary.pUnder;
     const lean = pO != null && pU != null && pO !== pU ? (pO > pU ? "over" : "under") : null;
-    const vms = venueIdx.length ? (batFirstNow ? firstInnsMs(store, hereMatches(10), scope) : hereMatches(10)) : [];
+    const vms = venueIdx.length ? (batFirstNow ? batFirstOf(scope).ground ?? [] : hereMatches(10)) : [];
     const url = shareFancyUrl(location.origin, fx.id, fm, scope);
     const text = fancyShareText({ a: fx.a, b: fx.b, label: [innTag(inn, isMultiDay(fx.fmt), key), batFirstNow ? BAT_FIRST_TAG : "", team ? `${team[0]} ` : "", marketLabel(key)].filter(Boolean).join(" ").replace(/\s+/g, " "), line, side: lean, price: lean ? (bookHere as any)?.[lean] : null, values: rep.values, ground: venueName, groundValues: vms.length ? run(key, line, vms).values : [], url });
     void sendShare(text || url, `${fx.a} v ${fx.b}`, () => toast("Copied"));
@@ -274,7 +276,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
   // how this market has gone at the ground, set against the sample on screen: a ground can sit far from the teams' form (a small, slow one)
   const ground = useMemo(() => {
     if (!rep || key === "top_batter" || venueIdx.length === 0) return null;
-    const vms = batFirstNow ? firstInnsMs(store, hereMatches(10), scope) : hereMatches(10);
+    const vms = batFirstNow ? batFirstOf(scope).ground ?? [] : hereMatches(10);
     if (vms.length < HERE_MIN) return null;
     const r = run(key, line, vms).summary, n = vms.length;
     const share = (hit: number, total: number) => (total ? hit / total : 0);

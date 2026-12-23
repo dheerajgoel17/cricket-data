@@ -222,10 +222,10 @@ const CLOSED = "sponsor-strip-closed";
 const wasClosed = () => { try { return sessionStorage.getItem(CLOSED) === "1"; } catch { return false; } };
 
 /** Phones and tablets: the strip above the bottom bar. Closing it lasts for the visit. Its height goes to `--phone-ad-h`, which Shell adds to the foot of the page. */
-export function SponsorStrip() {
+export function SponsorStrip({ always }: { always?: boolean }) {
   const { pathname } = useLocation();
   const [closed, setClosed] = useState(wasClosed);
-  const on = useSponsor() && !closed && stripPath(pathname) && !isDesignHost();
+  const on = useSponsor() && !closed && (always || stripPath(pathname)) && !isDesignHost();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = box.current, root = document.documentElement;

@@ -2993,6 +2993,7 @@
       "SponsorMatchCard",
       "SponsorRail",
       "SponsorStory",
+      "SponsorStorySide",
       "SponsorStrip",
       "SponsorStripBar",
       "SponsorTowerCard"
@@ -4039,6 +4040,7 @@
       "ReportSkeleton"
     ],
     "dependencies": [
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/ui/card.tsx",
       "site/src/components/ui/skeleton.tsx",
       "site/src/components/app/blog-editorial.tsx"

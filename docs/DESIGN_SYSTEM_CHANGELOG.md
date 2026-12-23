@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Sponsor ads through the blog
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx` (`SponsorStorySide`, `SponsorStory` `look`), `blog-editorial.tsx`, `pages/Blog.tsx`, `pages/TipsterReport.tsx`, `lib/blog.ts` (`splitStory`).
+- **Change:** the blog has the phone strip (at the very bottom: it has no tab bar), the tall card beside a story from 1280 px, one card in the middle of a story or report, and one before the older reports.
+- **Callers:** blog index, stories, tipster reports. Re-check at 375, 1024 and 1440.
+
 ### 2026-12-23 — FilterBar and ChipRow, one filter row
 
 - **Path:** new `site/src/components/app/filter-bar.tsx`; `pill-group.tsx`, `pill-tabs.tsx`.

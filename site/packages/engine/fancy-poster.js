@@ -1,10 +1,11 @@
 // The shareable Match Fancy poster (1080x1350, 4:5), the fancy twin of poster.js: one market of one fixture, from the engine's own `marketRow` (the numbers the Match Fancy tab shows).
 // Rows: sides + crests / market and scope / Over and Under tiles (line, best price, book) / stat row (hit rate of the better side, at the ground, fair price) / last ten results against the line / brand.
 import { drawBrand, visibleBounds } from "./brand-draw.js";
-import { MATCH_KEYS, TEAM_KEYS, fancyInputs, fancySample, marketRow, parseFm } from "./fancy-edge.js";
+import { MATCH_KEYS, TEAM_KEYS, batFirstSamples, fancyInputs, fancySample, marketRow, parseFm } from "./fancy-edge.js";
 import { bookName } from "./lines.js";
 import { bookLogoStem } from "./books.js";
 import { FORMATS } from "./util.js";
+import { venueIndices } from "./markets.js";
 
 const W = 1080, H = 1350, M = 44;
 const GREEN = "#27da8e", RED = "#ff4444", AMBER = "#f5a524", MUTED = "#8e8e93", BG = "#0f0f0f", HAIR = "#2c2c2e", PANEL = "#161618";
@@ -22,7 +23,8 @@ export function fancyPosterFields(store, doc, fixtures, { id, fm, sc = -1, lastN
   if (scope >= 0 && !teamName) return null;
   const ms = fancySample(store, { fmt: FORMATS.indexOf(f.fmt), gender: f.gender === "female" ? 1 : 0, teams, scope, lastN });
   const startMs = Date.parse(f.start);
-  const r = ms.length ? marketRow({ store, doc, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, scope, teamName, key, ground, inn }) : null;
+  const batFirstOf = batFirstSamples(store, { fmt: FORMATS.indexOf(f.fmt), gender: f.gender === "female" ? 1 : 0, lastN, here: venueIndices(store, f.venue) });
+  const r = ms.length ? marketRow({ store, doc, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, scope, teamName, key, ground, inn, batFirstOf }) : null;
   if (!r) return null;
   const mine = r.side === "over" ? r.over : r.under;
   return { kind: "fancy", id, key, inn, scope, label: labelOf(key, scope), team: teamName, a: f.a, b: f.b, fmt: f.fmt, series: f.series || "", female: f.gender === "female", batFirst: r.batFirst,
