@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -55,13 +56,7 @@ export function UmpirePage() {
         {name}
       </PageTitle>
       {fmtItems.length > 1 ? (
-        <PillGroup
-          layoutId="ump-fmt"
-          label="Format"
-          value={fmt == null ? "" : String(fmt)}
-          onChange={(k) => setQ({ fmt: k })}
-          items={fmtItems}
-        />
+        <FilterBar><ChipRow><PillGroup chips layoutId="ump-fmt" label="Format" value={fmt == null ? "" : String(fmt)} onChange={(k) => setQ({ fmt: k })} items={fmtItems} /></ChipRow></FilterBar>
       ) : fmtItems.length === 1 ? (
         <Muted>{FORMATS[fmtOpts[0]]}</Muted>
       ) : null}

@@ -1,3 +1,4 @@
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { useMemo, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
@@ -48,11 +49,10 @@ export function LeaguesPage() {
   return (
     <div className="flex flex-col gap-section">
       <TabTitle>Leagues</TabTitle>
-      <section aria-label="Leagues" className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter">
-        <PillGroup className="min-w-0 flex-1" layoutId="leagues-pick" label="League" value={String(e)} onChange={(v) => { track("leagues_pick", { league: store.events[Number(v)] ?? "" }); setQ({ c: v, season: "" }); }}
+      <FilterBar><ChipRow end={<RowEndLink to="/competitions" label="All competitions">See all</RowEndLink>}>
+        <PillGroup layoutId="leagues-pick" label="League" value={String(e)} onChange={(v) => { track("leagues_pick", { league: store.events[Number(v)] ?? "" }); setQ({ c: v, season: "" }); }}
           items={picks.map((x) => [String(x.e), <span key={x.e} className="flex items-center gap-tight"><LeagueBadge name={x.name} size="xs" />{x.name}{x.tag && <Tag tag={x.tag} />}</span>] as [string, ReactNode])} />
-        <RowEndLink to="/competitions" label="All competitions">See all</RowEndLink>
-      </section>
+      </ChipRow></FilterBar>
       <section className="flex flex-col gap-stack">
         <header className="flex items-center justify-between gap-snug">
           <h2 className="flex min-w-0 items-center gap-snug text-display font-emphasis tracking-tight"><LeagueBadge name={store.events[e]} size="md" /><span className="truncate">{store.events[e]}</span></h2>

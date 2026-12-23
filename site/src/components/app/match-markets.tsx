@@ -12,9 +12,10 @@ import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { AnimatedNumber } from "./animated-number";
 import { PlayerBadge } from "./badges";
-import { Chip } from "./chip";
 import { EmptyState } from "./empty-state";
+import { ChipRow, FilterBar } from "./filter-bar";
 import { ValueBars } from "./mini-bars";
+import { PillGroup } from "./pill-group";
 import { DetailSplit, Section, StickyPanel, TABLE_HEAD } from "./page";
 
 /** Bars that stay readable on a phone; more than this and each is thinner than its gap. */
@@ -48,11 +49,7 @@ export function MatchMarkets({ ms, fmt, team, market: asked, line: askedLine, wh
 
   return (
     <Section title="Markets">
-      <div className="flex flex-nowrap items-center gap-tight overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="toolbar" aria-label="Market">
-        {chips.map(([k, label]) => (
-          <Chip key={k} on={market === k} onClick={() => { setMarket(k); setLine(null); }}>{label}</Chip>
-        ))}
-      </div>
+      <FilterBar><ChipRow><PillGroup chips layoutId="match-market" label="Market" value={market} onChange={(k) => { setMarket(k); setLine(null); }} items={chips} /></ChipRow></FilterBar>
       {!ms.length ? (
         <EmptyState compact title="No matches" body={`Nothing in ${fmtName} ${where}.`} />
       ) : isTop && tops ? (

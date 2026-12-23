@@ -18,6 +18,7 @@ import { PlayerBadge, TeamBadge } from "@/components/app/badges";
 import { FilterButton } from "@/components/app/chip";
 import { EmptyState } from "@/components/app/empty-state";
 import { EntityHero } from "@/components/app/entity-hero";
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { FixtureCard } from "@/components/app/fixture-card";
 import { Field, HOME_AWAY, LiveForm, NativeSelect, useQ } from "@/components/app/forms";
 import { HeroWash } from "@/components/app/hero-wash";
@@ -122,13 +123,14 @@ export function TeamPage() {
       <HeroWash page side={store.teams[idx].n} className="-mx-gutter px-gutter">
         <EntityHero badge={<TeamBadge name={store.teams[idx].n} size="xl" eager className="md:size-24" />} name={label} sub={`${gender ? "Women's cricket" : "Men's cricket"}${total ? ` · ${matchCount(total)}` : ""}`} save={<StarButton kind="team" idx={idx} />} />
       </HeroWash>
-      <PillTabs layoutId="team-tab" scrollable tabs={TABS} value={tab} onChange={(t) => setQ({ tab: t })}>
-        {offered.length > 1 || tab === "markets" ? (
-          <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter">
-            <PillGroup chips className="min-w-0 flex-1" layoutId="team-format" label="Format" value={fmt} onChange={(v) => setQ({ fmt: v })} items={(offered.length ? offered : [fmt]).map((f) => [f, f])} />
-            {tab === "markets" ? <FilterButton label={filtersOpen ? "Hide" : "Filters"} count={active} onClick={() => setFiltersOpen((o) => !o)} /> : null}
-          </div>
-        ) : null}
+      <PillTabs layoutId="team-tab" tabs={TABS} value={tab} onChange={(t) => setQ({ tab: t })}
+        filters={offered.length > 1 || tab === "markets" ? (
+          <FilterBar sticky>
+            <ChipRow end={tab === "markets" ? <FilterButton label={filtersOpen ? "Hide" : "Filters"} count={active} onClick={() => setFiltersOpen((o) => !o)} /> : null}>
+              <PillGroup chips layoutId="team-format" label="Format" value={fmt} onChange={(v) => setQ({ fmt: v })} items={(offered.length ? offered : [fmt]).map((f) => [f, f])} />
+            </ChipRow>
+          </FilterBar>
+        ) : null}>
         <TabsContent value="overview" className="flex flex-col gap-stack"><Overview teamIdx={idx} fmt={fmt} next={next} /></TabsContent>
         <TabsContent value="results"><Results teamIdx={idx} fmt={fmt} /></TabsContent>
         <TabsContent value="squad"><Squad teamIdx={idx} fmt={fmt} /></TabsContent>

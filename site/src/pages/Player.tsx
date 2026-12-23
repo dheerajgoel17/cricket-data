@@ -1,3 +1,4 @@
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { FilterSheet } from "@/components/app/filter-sheet";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { LineTrail } from "@/components/app/market-panel";
@@ -59,7 +60,7 @@ import { PlayerName, isHexPlayerId, resolvePlayerLabel } from "@/components/app/
 import { PlayerPortrait } from "@/components/app/portrait";
 import { sendShare, sendShareImage, sharePlayerUrl } from "@/lib/share";
 import { shareText } from "@cricket/engine/share-text.js";
-import { Crumbs, DataTable, DetailSplit, StickyFilterBand, StickyPanel, TABLE_BLEED, TABLE_HEAD } from "@/components/app/page";
+import { Crumbs, DataTable, DetailSplit, StickyPanel, TABLE_BLEED, TABLE_HEAD } from "@/components/app/page";
 import { EmptyState } from "@/components/app/empty-state";
 import { LadderTable, SplitTables } from "@/components/app/result";
 import { PlayerSkeleton } from "@/components/app/skeletons";
@@ -70,7 +71,6 @@ import { PlayerPhaseHeat } from "@/components/app/phase-heat";
 import { PlayerMatchupSplits } from "@/components/app/matchup-splits";
 import { Tick, TrendArrow } from "@/components/app/tick";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { ActiveChip } from "@/components/app/chip";
 import { EASE, T_ENTER } from "@/lib/motion";
 
 const CLEAR_HISTORY = { opp: "", venue: "", vt: "", inn: "", pos: "", since: "", until: "", last: "", comp: "", lvl: "" };
@@ -272,9 +272,8 @@ function PlayerScreen({ idx }: { idx: number }) {
         <Crumbs items={[["Player props", "/props"], [name], [statLabel]]} />
       </div>
       {/* Sticky chrome stays solid elevated when stuck (shell flush). Wash is hero-bound only — scrolls away with identity (app EntityHeroWash twin). */}
-      <StickyFilterBand>
-        <div className="flex flex-col gap-snug px-gutter py-snug">
-          <div className="flex min-w-0 flex-col gap-snug md:flex-row md:items-center">
+      <FilterBar sticky active={activeFilters.map(([k, v], i) => ({ key: String(i), label: k || "Filter", value: String(v), onRemove: () => navigateWith(CHIP_CLEAR[k] || CLEAR_HISTORY) }))} onClear={clearFilters}>
+          <div className="flex min-w-0 flex-col gap-snug px-gutter empty:hidden md:flex-row md:items-center">
             {fmts.length > 1 && (
               <PillGroup sub layoutId="pl-fmt" label="Format" value={String(fmtVal)} onChange={(v) => navigateWith({ fmt: v, line: "", scope: "", start: "" })}
                 items={fmts.map(([i, f]) => [String(i), f])} />
@@ -284,24 +283,13 @@ function PlayerScreen({ idx }: { idx: number }) {
                 items={[0, 1, 2].map((n) => [String(n), SCOPE_LABEL[n]] as [string, string])} />
             )}
           </div>
-          <div className="flex min-w-0 items-center gap-snug">
-            <PillGroup chips className="min-w-0 flex-1" layoutId="pl-stat" label="Prop" value={stat} onChange={(k) => { track("player_stat", { stat: k, offered: pricedSet.has(k) ? 1 : 0 }); navigateWith({ stat: k, line: "", side: q.side }); }} items={statItems} />
-            <FilterButton count={activeFilters.length} onClick={() => {
-              setDraftFilters(Object.fromEntries(Object.keys(CLEAR_HISTORY).map((key) => [key, q[key] || ""])));
-              setFiltersOpen(true);
-            }} />
-          </div>
-        </div>
-        {activeFilters.length > 0 && (
-          <div className="flex items-center gap-snug overflow-x-auto px-gutter pb-snug [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Active filters">
-            {activeFilters.map(([k, v], i) => (
-              <ActiveChip key={i} label={k || "Filter"} value={String(v)}
-                onRemove={() => navigateWith(CHIP_CLEAR[k] || CLEAR_HISTORY)} />
-            ))}
-            <button type="button" onClick={clearFilters} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
-          </div>
-        )}
-      </StickyFilterBand>
+          <ChipRow end={<FilterButton count={activeFilters.length} onClick={() => {
+            setDraftFilters(Object.fromEntries(Object.keys(CLEAR_HISTORY).map((key) => [key, q[key] || ""])));
+            setFiltersOpen(true);
+          }} />}>
+            <PillGroup chips layoutId="pl-stat" label="Prop" value={stat} onChange={(k) => { track("player_stat", { stat: k, offered: pricedSet.has(k) ? 1 : 0 }); navigateWith({ stat: k, line: "", side: q.side }); }} items={statItems} />
+          </ChipRow>
+      </FilterBar>
       <HeroWash page side={side} className="-mx-gutter px-gutter">
         <PlayerHeader {...{ idx, name, fmts }} team={side} teamIx={sideIx} test={isMultiDay(fmtVal)} />
       </HeroWash>

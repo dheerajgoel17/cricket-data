@@ -23,10 +23,9 @@ import { setTitle } from "@/lib/title";
 import { fetchVenueWx, groundClock } from "@/lib/venue-wx";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { ActiveChip } from "@/components/app/chip";
 import { FixtureCard } from "@/components/app/fixture-card";
 import { TeamBadge } from "@/components/app/badges";
-import { Section, StatStrip, StickyFilterBand } from "@/components/app/page";
+import { Section, StatStrip } from "@/components/app/page";
 import { EmptyState } from "@/components/app/empty-state";
 import { PillGroup } from "@/components/app/pill-group";
 import { cn } from "@/lib/utils";
@@ -41,6 +40,7 @@ import { useQ } from "@/components/app/forms";
 import { GroundMark } from "@/components/app/ground-mark";
 import { HeroWash } from "@/components/app/hero-wash";
 import { FactRows, InsightCard, PhaseBars, RangeRow, SplitBar } from "@/components/app/insight-cards";
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { MatchMarkets } from "@/components/app/match-markets";
 import { PillTabs } from "@/components/app/pill-tabs";
 
@@ -166,7 +166,7 @@ function GroundMatches({ list, pageSize, preferUpcoming }: { list: any[]; pageSi
         <EmptyState compact title="No matches" body="Nothing at this ground for the filters you picked." />
       ) : (
         <>
-          <div className="-mx-gutter border-b border-hairline px-gutter">
+          <div>
             <PillGroup
               sub
               layoutId="ground-match-phase"
@@ -205,7 +205,8 @@ function GroundMatches({ list, pageSize, preferUpcoming }: { list: any[]; pageSi
 }
 
 /** Format chips + optional gender Filters button (AdjustmentsHorizontal + Men/Women/All). */
-function GroundFilterBar({ fx, fmt, gender, onFmt, onGender }: {
+function GroundFilterBar({ fx, fmt, gender, onFmt, onGender, sticky }: {
+  sticky?: boolean;
   fx: any[]; fmt: string; gender: GenderFilter;
   onFmt: (v: string) => void; onGender: (v: GenderFilter) => void;
 }) {
@@ -220,25 +221,18 @@ function GroundFilterBar({ fx, fmt, gender, onFmt, onGender }: {
   const both = hasMen && hasWomen;
   const gl = genderFilterLabel(gender);
   return (
-    <div className="flex flex-col gap-snug">
-      <div className="-mx-gutter flex items-center gap-snug px-gutter">
-        <PillGroup chips layoutId="ground-format" label="Format" value={fmt} onChange={onFmt} className="min-w-0 flex-1"
-          items={formats.flatMap(([f, n]) => {
-            const count = gender ? fx.filter((x) => (x.fmt || "T20") === f && (x.gender === gender || (!x.gender && gender === "male"))).length : n;
-            return gender && !count ? [] : [[f, <span key={f} className="flex items-center gap-tight">{f}<span className="text-footnote">{count}</span></span>] as [string, React.ReactNode]];
-          })} />
-        {both ? (
-          <FilterButton label={gl} count={(gender ? 1 : 0)} onClick={() => setOpen(true)} />
-        ) : null}
-      </div>
-      {both && gender ? (
-        <div className="-mx-gutter flex items-center gap-snug overflow-x-auto px-gutter [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Active filters">
-          <ActiveChip label="Gender" value={gl} onRemove={() => onGender("")} />
-          <button type="button" onClick={() => onGender("")} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
-        </div>
-      ) : null}
+    <>
+      <FilterBar sticky={sticky} active={both && gender ? [{ key: "gender", label: "Gender", value: gl, onRemove: () => onGender("") }] : []} onClear={() => onGender("")}>
+        <ChipRow end={both ? <FilterButton label={gl} count={gender ? 1 : 0} onClick={() => setOpen(true)} /> : null}>
+          <PillGroup chips layoutId="ground-format" label="Format" value={fmt} onChange={onFmt}
+            items={formats.flatMap(([f, n]) => {
+              const count = gender ? fx.filter((x) => (x.fmt || "T20") === f && (x.gender === gender || (!x.gender && gender === "male"))).length : n;
+              return gender && !count ? [] : [[f, <span key={f} className="flex items-center gap-tight">{f}<span className="text-footnote">{count}</span></span>] as [string, React.ReactNode]];
+            })} />
+        </ChipRow>
+      </FilterBar>
       {both ? <GroundGenderSheet open={open} onOpenChange={setOpen} gender={gender} onApply={onGender} /> : null}
-    </div>
+    </>
   );
 }
 
@@ -320,7 +314,7 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
 
   // no weather for this ground: its two main formats fill the strip, never two blanks
   const topFormats = FORMATS.map((f): [string, ReactNode] => [f, atGround.filter((g: any) => (g.fmt || "T20") === f).length]).filter(([, c]) => c).sort((a, b) => Number(b[1]) - Number(a[1])).slice(0, 2);
-  const filters = atGround.length ? <GroundFilterBar fx={atGround} fmt={activeFmt} gender={gender} onFmt={setFmt} onGender={setGender} /> : null;
+  const filters = atGround.length ? <GroundFilterBar fx={atGround} fmt={activeFmt} gender={gender} onFmt={setFmt} onGender={setGender} sticky={!embedded} /> : null;
   const stats = primary >= 0 ? <GroundStats store={store} venueIndexes={venueIndices} fmt={activeFmt} gender={gender} fx={from} /> : <EmptyState compact title="No ground stats yet" body="This ground has fixtures but no past matches in the data." />;
   const markets = primary >= 0 ? <GroundMarkets store={store} venueIndexes={venueIndices} fmt={activeFmt} gender={gender} /> : embedded ? null : <EmptyState compact title="No markets yet" body="This ground has no past matches in the data." />;
   const matches = (
@@ -365,11 +359,10 @@ export function FixtureGroundPanel({ venue, fixtureId, from, embedded }: {
 
       {embedded ? filters : null}
       {embedded ? <>{stats}{markets}{matches}</> : (
-        <PillTabs layoutId="ground-tab" scrollable tabs={[["overview", "Overview"], ["matches", "Matches"], ["markets", "Markets"]]} value={tab} onChange={(t) => setQ({ tab: t })}>
-          {filters ? <StickyFilterBand className="px-gutter py-tight">{filters}</StickyFilterBand> : null}
-          <TabsContent value="overview" className="pt-tight">{stats}</TabsContent>
-          <TabsContent value="matches" className="pt-tight">{matches}</TabsContent>
-          <TabsContent value="markets" className="pt-tight">{markets}</TabsContent>
+        <PillTabs layoutId="ground-tab" filters={filters} tabs={[["overview", "Overview"], ["matches", "Matches"], ["markets", "Markets"]]} value={tab} onChange={(t) => setQ({ tab: t })}>
+          <TabsContent value="overview">{stats}</TabsContent>
+          <TabsContent value="matches">{matches}</TabsContent>
+          <TabsContent value="markets">{markets}</TabsContent>
         </PillTabs>
       )}
     </div>

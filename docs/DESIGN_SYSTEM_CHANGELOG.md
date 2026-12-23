@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — FilterBar and ChipRow, one filter row
+
+- **Path:** new `site/src/components/app/filter-bar.tsx`; `pill-group.tsx`, `pill-tabs.tsx`.
+- **Change:** a page's chip row is `FilterBar` > `ChipRow`; the gutter, gaps, sticky band, button at the right and applied filters are set there. `PillGroup chips` is the control height (was 32 px beside a 36 px button). `PillTabs` is the segmented control, no longer an underline, and takes the page's filters in `filters`; `scrollable` is gone (it always scrolls). The team squad's role filter is a segmented switch beside its heading. `filter-bar.test.tsx` fails on a hand-built row.
+- **Callers:** Props, Match Fancy, Player, Tips, Leagues, Grid / Custom line, Odd / Even, Umpire, Team, Ground, the shared market explorer, league page tabs. The fixture page's tab bar keeps `StickyFilterBand` (it holds the pinned score strip).
+
 ### 2026-12-23 — Team and ground pages, one layout
 
 - **Path:** `site/src/pages/Team.tsx` (was the team half of `Markets.tsx`), `components/app/fixture-ground.tsx`, new `components/app/insight-cards.tsx`, `match-markets.tsx`, `ground-mark.tsx`.

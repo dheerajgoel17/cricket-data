@@ -8,6 +8,7 @@ import { FORMATS } from "@cricket/engine/util.js";
 import { loadJson, useData } from "@/lib/data";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { EmptyState } from "./empty-state";
+import { Section } from "./page";
 import { PillGroup } from "./pill-group";
 import { PlayerBadge } from "./badges";
 import { PlayerName } from "./player-name";
@@ -48,8 +49,8 @@ export function Squad({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
   const lately = (r: any) => (figures?.has(r.p) ? 0 : 1);
   const shown = [...filterSquad(rows, group)].sort((x: any, y: any) => lately(x) - lately(y));
   return (
-    <div className="flex flex-col gap-snug">
-      <PillGroup chips layoutId="squad-role" label="Role" value={group} onChange={setGroup} items={(SQUAD_GROUPS as string[][]).map(([id, label]) => [id, `${label} ${counts[id]}`])} />
+    <div className="flex flex-col gap-stack">
+      <Section title="Squad" count={shown.length} aside={<PillGroup segmented layoutId="squad-role" label="Role" value={group} onChange={setGroup} items={(SQUAD_GROUPS as string[][]).filter(([id]) => counts[id]).map(([id, label]) => [id, label])} />}>
       <ul className="-mx-gutter overflow-hidden sm:mx-0 sm:rounded-2xl sm:bg-card lg:grid lg:grid-cols-2">
         {shown.map((r: any) => (
           <li key={r.p} className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+3.5rem)] after:right-0 after:h-px after:bg-hairline last:after:hidden">
@@ -67,6 +68,7 @@ export function Squad({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
         ))}
       </ul>
       {figures?.size ? <p className="text-footnote text-muted-foreground">Runs and wickets for this side in its last {TEAM_WINDOW} {fmt} matches.</p> : null}
+      </Section>
       <TeamPhaseHeat store={store} teamIdx={teamIdx} fmt={fmt} />
     </div>
   );

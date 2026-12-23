@@ -61,7 +61,7 @@ export function LeaguePage() {
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], ["Competitions", "/competitions"], [name]]} />
       <EntityHero badge={<LeagueBadge name={name} size="xl" />} name={name} sub={`${data.ms.length} matches · ${data.seasons[data.seasons.length - 1]}–${data.seasons[0]}`} meta={[data.fmtName, `${data.tt.size} teams`]} />
-      <PillTabs layoutId="lg-tab" scrollable tabs={[["stats", "Stats"], ["overview", "Markets"], ["teams", "Teams"], ["results", "Results"]]} value={tab} onChange={(t) => setQ({ tab: t })}>
+      <PillTabs layoutId="lg-tab" tabs={[["stats", "Stats"], ["overview", "Markets"], ["teams", "Teams"], ["results", "Results"]]} value={tab} onChange={(t) => setQ({ tab: t })}>
         <TabsContent value="stats"><TournamentStats eventIdx={e} season={q.season} onSeason={(k) => setQ({ season: k })} /></TabsContent>
         <TabsContent value="overview" className="flex flex-col gap-snug"><DataTable bleed columns={["Market", "Median", "Mean", "Matches"]} rows={data.mk} /><Muted>{data.fmtName} matches that count for summary markets (void games excluded).</Muted></TabsContent>
         <TabsContent value="teams"><DataTable bleed columns={["Team", "Played", "Won", "Lost", "Win %"]} rows={data.teams.map(([t, r]: any) => [<Link key={t} className="text-primary" to={`/team/${t}?fmt=${data.fmtName}`}>{store.teamName(t)}</Link>, r.n, r.w, r.l, pc(r.n ? r.w / r.n : null)])} /></TabsContent>

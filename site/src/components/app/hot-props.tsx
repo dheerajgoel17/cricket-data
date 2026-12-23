@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { StatusLabel } from "@/components/app/status-label";
 import { FilterButton } from "@/components/app/chip";
-import { ScrollRow } from "@/components/app/scroll-row";
 import { useCallback, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
@@ -29,7 +29,6 @@ import { arrangeFixtures, homeTeam } from "@/lib/priority";
 import { useFixtures } from "@/hooks/useEngine";
 import { loadJson, useData } from "@/lib/data";
 import { EmptyState } from "./empty-state";
-import { StickyFilterBand } from "./page";
 import { EMPTY_PHASE } from "./home-phase-bar";
 import { anyAge, byShard, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder, matchChipId, norm, otherHotCount, pool, prioritizeHotGroups } from "@/lib/hot-lines";
 import { lineHomePhase, type HomePhase } from "@/lib/home-phase";
@@ -46,7 +45,6 @@ import { PillGroup } from "./pill-group";
 import { MiniBars, MiniBarsSlot, SCAN_ROW_GRID, ScanEdge } from "./mini-bars";
 import { ResultStamp, sideStamp } from "./result-stamp";
 import { MatchChip } from "./fixture-card";
-import { ActiveChip } from "./chip";
 import { ScreenerFilters } from "./screener-filters";
 import { PropStar } from "./star";
 import { resolveBookPlayer } from "@/lib/book-player";
@@ -643,19 +641,19 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
   const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   const filterBtn = <FilterButton count={active.length} onClick={() => setFiltersOpen(true)} />;
   const chipsRow = (
-    <div className={cn("flex min-w-0 items-center gap-snug px-gutter py-tight", !urlState && "-mx-gutter")}>
-      <PillGroup chips layoutId="hot-stat" label="Prop type" resetValue={teams ? "all" : undefined} value={stat} onChange={(v) => update({ stat: v })} items={tabs} className="min-w-0 flex-1" />
-      {!showPhase ? filterBtn : null}
-    </div>
+    <FilterBar sticky={urlState} active={active.map((f) => ({ ...f, onRemove: () => update(clearFilter(sc, f.key)) }))} onClear={() => update({ ...DEFAULTS, stat: sc.stat })}>
+      {showPhase ? (
+        <ChipRow end={filterBtn}>
+          <PillGroup segmented layoutId="hot-line-phase" label="Line phase" value={linePhase} onChange={(v) => setLinePhase(v as LinePhase)} items={phaseItems} />
+        </ChipRow>
+      ) : null}
+      <ChipRow end={!showPhase ? filterBtn : null}>
+        <PillGroup chips layoutId="hot-stat" label="Prop type" resetValue={teams ? "all" : undefined} value={stat} onChange={(v) => update({ stat: v })} items={tabs} />
+      </ChipRow>
+    </FilterBar>
   );
-  const activeRow = active.length > 0 ? (
-    <ScrollRow className={cn("flex items-center gap-snug px-gutter pb-tight", !urlState && "-mx-gutter")} aria-label="Active filters">
-      {active.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => update(clearFilter(sc, f.key))} />)}
-      <button type="button" onClick={() => update({ ...DEFAULTS, stat: sc.stat })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
-    </ScrollRow>
-  ) : null;
   return (
-    <section aria-label="Player props" className="flex flex-col gap-tight">
+    <section aria-label="Player props" className="flex flex-col gap-snug">
       {urlState && isLoading && <DateStripSkeleton flush />}
       {urlState && !isLoading && (
         <DateStrip layoutId="hot-day" label="Day" value={day} onChange={(v) => update({ day: v, match: "all" })} cells={hotDayCells()} flush />
@@ -671,31 +669,7 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
           items={[["all", "All"], ...matchChips.map((f) => [f.id, <MatchChip key={f.id} f={f} />] as [string, ReactNode])]}
         />
       )}
-      {showPhase ? (
-        <div className="-mx-gutter flex min-w-0 items-center gap-snug border-b border-hairline px-gutter py-tight">
-          <PillGroup
-            segmented
-            layoutId="hot-line-phase"
-            label="Line phase"
-            value={linePhase}
-            onChange={(v) => setLinePhase(v as LinePhase)}
-            className="min-w-0"
-            items={phaseItems}
-          />
-          <span className="ml-auto shrink-0">{filterBtn}</span>
-        </div>
-      ) : null}
-      {urlState ? (
-        <StickyFilterBand>
-          {chipsRow}
-          {activeRow}
-        </StickyFilterBand>
-      ) : (
-        <div className="flex flex-col">
-          {chipsRow}
-          {activeRow}
-        </div>
-      )}
+      {chipsRow}
       <ScreenerFilters open={filtersOpen} onOpenChange={setFiltersOpen} state={sc} onApply={update} choices={choices} />
       <AnimatedHeight>
         <motion.div key={`${day}-${linePhase}-${waiting ? "wait" : "rows"}`} initial={calm ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER, ease: "easeOut" }}>
