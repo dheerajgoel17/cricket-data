@@ -10,6 +10,7 @@ import { TabTitle } from "@/lib/header-slot";
 import { setTitle } from "@/lib/title";
 import { cn } from "@/lib/utils";
 import { LeagueBadge } from "@/components/app/badges";
+import { RowEndLink } from "@/components/app/chip";
 import { EmptyState } from "@/components/app/empty-state";
 import { useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
@@ -47,12 +48,10 @@ export function LeaguesPage() {
   return (
     <div className="flex flex-col gap-section">
       <TabTitle>Leagues</TabTitle>
-      <section aria-label="Leagues" className="flex flex-col gap-snug">
-        <div className="flex items-center justify-end">
-          <Link to="/competitions" className={more}>All competitions<ArrowRightIcon className="size-3.5" aria-hidden /></Link>
-        </div>
-        <PillGroup layoutId="leagues-pick" label="League" value={String(e)} onChange={(v) => { track("leagues_pick", { league: store.events[Number(v)] ?? "" }); setQ({ c: v, season: "" }); }}
+      <section aria-label="Leagues" className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter">
+        <PillGroup className="min-w-0 flex-1" layoutId="leagues-pick" label="League" value={String(e)} onChange={(v) => { track("leagues_pick", { league: store.events[Number(v)] ?? "" }); setQ({ c: v, season: "" }); }}
           items={picks.map((x) => [String(x.e), <span key={x.e} className="flex items-center gap-tight"><LeagueBadge name={x.name} size="xs" />{x.name}{x.tag && <Tag tag={x.tag} />}</span>] as [string, ReactNode])} />
+        <RowEndLink to="/competitions" label="All competitions">See all</RowEndLink>
       </section>
       <section className="flex flex-col gap-stack">
         <header className="flex items-center justify-between gap-snug">

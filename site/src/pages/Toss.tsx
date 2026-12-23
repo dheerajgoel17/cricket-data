@@ -54,9 +54,6 @@ export function Toss({ fx, doc, q = {}, setQ }: { fx: any; doc: any; q?: Record<
   const none = !sides.some((s) => s.last?.length);
   return (
     <div className="flex min-w-0 flex-col gap-snug">
-      <div className="-mx-gutter flex min-w-0 items-center justify-end gap-snug px-gutter">
-        <FilterButton label={`L${win}`} count={win !== 10 ? 1 : 0} onClick={() => setFiltersOpen(true)} />
-      </div>
       <FancyFilters open={filtersOpen} onOpenChange={setFiltersOpen} win={win} here={false} venueName={ground} hasVenue={false} onApply={({ win: w }) => setQ?.({ mw: w === 10 ? "" : String(w) })} />
       <Section
         label="Toss impact"
@@ -86,6 +83,7 @@ export function Toss({ fx, doc, q = {}, setQ }: { fx: any; doc: any; q?: Record<
           </>
         )}
       </Section>
+      <Section title="Tosses by team" aside={<FilterButton label={`L${win}`} count={win !== 10 ? 1 : 0} onClick={() => setFiltersOpen(true)} />}>
       <div className="grid gap-stack lg:grid-cols-2 lg:items-start">
         {sides.map((s) => (
           <MarkSection key={s.name} label={s.name} head={<><TeamBadge name={s.name} size="sm" /><span className="min-w-0 flex-1 truncate text-callout font-label">{s.name}</span></>}>
@@ -96,6 +94,7 @@ export function Toss({ fx, doc, q = {}, setQ }: { fx: any; doc: any; q?: Record<
           </MarkSection>
         ))}
       </div>
+      </Section>
       {none && <EmptyState title="No toss history yet" body={`No ${fx.fmt} matches with a recorded toss for these sides.`} />}
     </div>
   );
